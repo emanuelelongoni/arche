@@ -1,0 +1,45 @@
+id: chem.shapes.one-form.proof
+kind: proof
+cluster: chem-shapes
+status: draft
+title: A symmetry keeps the distance
+gist: Places that can be exchanged for others have the same distance as those.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\{A,B\}$ and $\{C,D\}$ be two pairs of places, which may have a place in common. By assumption a symmetry takes one pair to the other, and it keeps the distance. So all six distances are equal, and the four places are the corners of a regular tetrahedron. This is (a).
+
+  *Step 2.* Let $A$ and $B$ be two corners of a regular tetrahedron. All points at equal distances from $A$ and $B$ form a plane, and the two other corners lie in it. The reflection in this plane exchanges $A$ with $B$ and leaves the two others where they are. Such exchanges make up all $24$ permutations of the corners. So any pair can be taken to any other, and there is one form with two equal changes. An exchange is not a turn. The four corners do not lie in a plane, so a permutation of them determines the symmetry, and it is a turn exactly if it is made of an even number of exchanges. There are $12$ of these. The $24$ ways to put four different labels are moved freely by them, and so they fall into $24/12=2$ forms. Up to mirror images there is one. By [[chem.shapes.mirror]] the two are handed.
+
+  *Step 3.* In a square two corners are neighbours or opposite, and any two neighbours can be taken to any other two, and any opposite pair to the other one. This gives two forms with two equal changes. The square has eight symmetries on its corners, and each is carried out by a turn, if one may turn the square over. They move the $24$ ways to put four different labels freely, so there are $24/8=3$ forms. The square lies in a plane, so by [[chem.shapes.mirror]] none is handed. $\blacksquare$
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+proves: chem.shapes.one-form
+requires:
+- atom: chem.shapes.mirror
+  capability: apply
+  reason: Pairs of handed forms are forms minus forms up to mirror images, and a plane has none.
+- atom: grp.actions.free-action
+  capability: read
+  reason: If only the identity leaves a labelling unchanged, every form consists of as many labellings as there
+    are turns.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The four places are the corners of a regular tetrahedron.
+  title: All distances are equal
+- id: s2
+  output: It has one form with two equal labels, and two with four different ones.
+  title: The tetrahedron
+- id: s3
+  output: It has two forms with two equal labels, and three with four different ones.
+  title: The square
+lean:
+  path: lean/Arche/Lessons/Astra/ChemShapes1/OneForm.lean
+  declaration: Arche.Lessons.Astra.ChemShapes1.OneForm.certificate
+  scope: Pair transitivity forces equal distances. Reflections and determinant parity give tetrahedral actions,
+    and centered squares of any radius give dihedral actions. Counts and handedness via cosets.

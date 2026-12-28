@@ -1,0 +1,66 @@
+id: geo.circles.fourth-circle.proof
+kind: proof
+cluster: geo-circles
+status: draft
+title: One direction is left
+gist: Three vectors with known products span three dimensions out of four, and the condition on the fourth circle
+  leaves two points on a line.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Choose any vectors $v_i$ with $K_{v_i}=K_i$. By [[geo.inversion.coaxal]] the numbers $\langle v_i,v_j\rangle$ are $1$ or $-1$. Change the signs of $v_2$ and $v_3$ so that $\langle v_1,v_2\rangle=\langle v_1,v_3\rangle=-1$. We show $\langle v_2,v_3\rangle=-1$. Suppose that it is $1$. Put $x=v_1+v_2$ and $y=v_1+v_3$. Then $\langle x,x\rangle=\langle y,y\rangle=0$ and $\langle x,y\rangle=1-1-1+1=0$, and $x,y\ne0$, since the circles are different. By Step 2 of [[geo.inversion.coaxal.proof]] $x$ is a multiple of $p(z)$ for a point $z$, and $y$, which is orthogonal to $p(z)$ and has length zero, is a multiple of $p(z)$ too. Since $\langle v_1,x\rangle=\langle v_2,x\rangle=0$, the point $z$ is on $K_1$ and $K_2$, and in the same way on $K_3$. So two of the points of contact are equal, against the assumption. If the signs are changed so that all three products stay $-1$, then all three are changed or none.
+
+  *Step 2.* Part (b) holds. Let $s=v_1+v_2+v_3$. Then $\langle s,v_i\rangle=-1$ and $\langle s,s\rangle=-3$. The vectors $v_i$ are linearly independent. For if $x=\sum c_iv_i=0$, then $0=\langle x,v_i\rangle=2c_i-(c_1+c_2+c_3)$ for each $i$, so all $c_i$ are equal to one number $c$ with $2c=3c$. The three linear conditions $\langle d,v_i\rangle=0$ on the space $E$ of dimension $4$ are independent as well, because the form is not degenerate. So their solutions form a line $\mathbb Rd_0$. We show $\langle d_0,d_0\rangle>0$. The vectors $s$ and $d_0$ are orthogonal, and $\langle s,s\rangle<0$. So $d_0$ is not a multiple of $s$, and the two span a plane. If $\langle d_0,d_0\rangle\le0$, the form would not be positive for any vector of this plane. But on the subspace of all $(k,w,-k)$, which has dimension $3$, the form is $|w|^2+k^2$, and this subspace has a vector different from $0$ in common with every plane. So $\langle d_0,d_0\rangle>0$, and exactly two multiples of $d_0$ have length one. The point $z$ of contact of $K_i$ and $K_j$ has $p(z)$ as a multiple of $v_i+v_j$, by the calculation in the first step. So $\langle d,p(z)\rangle=0$, and $z\in K_d$.
+
+  *Step 3.* Part (c) holds. Let $K_u$ touch all three and be different from them. Then $\langle u,v_i\rangle$ is $1$ or $-1$ for each $i$. Two of the three signs agree. After a change of the sign of $u$ at least two of them are $-1$. Suppose that the third, say $\langle u,v_3\rangle$, is $1$. The vector $v_3$ has the same three products with $v_1,v_2,v_3$. So $u-v_3$ is a multiple $td$ by the second step, and $1=\langle u,u\rangle=1+t^2$. So $u=v_3$, which was excluded. So all three products are $-1$. The vector $s$ has the same products, so $u=s+td$, and $1=\langle u,u\rangle=-3+t^2$ gives $t=\pm2$. Conversely $u_+$ and $u_-$ have length one and the products $-1$ with each $v_i$. Neither is $\pm v_i$, since $s$, $d$ and $v_i$ are linearly independent. So $K_{u_+}$ and $K_{u_-}$ touch all three by [[geo.inversion.coaxal]]. They are different, because $s$ and $d$ are linearly independent. The reflection $x\mapsto x-2\langle x,d\rangle d$ fixes $v_1,v_2,v_3$ and exchanges $u_+$ and $u_-$. Now use [[geo.inversion.touching]].
+
+  *Step 4.* Part (d) holds. The first equation is the first entry of $u_++u_-=2s$. Let $e=p(\infty)=(0,0,1)$. The curvature of a vector $v$ is $-2\langle v,e\rangle$. Let $k_d$ be that of $d$. The vector
+  $$e'=-\tfrac14\sum_i\bigl(k_i-(k_1+k_2+k_3)\bigr)v_i-\tfrac12k_d\,d$$
+  has the same products with $v_1,v_2,v_3,d$ as $e$, namely $-\frac12k_i$ and $-\frac12k_d$. So $e=e'$, and $0=\langle e,e\rangle=\langle e,e'\rangle=\frac18\sum_i\bigl(k_i-(k_1+k_2+k_3)\bigr)k_i+\frac14k_d^2$. This gives $k_d^2=k_1k_2+k_2k_3+k_3k_1$. The first entry of $u_\pm$ is $k_1+k_2+k_3\pm2k_d$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.circles.fourth-circle
+requires:
+- atom: geo.inversion.touching
+  capability: apply
+  reason: Inversion is a reflection of the vectors.
+- atom: geo.inversion.coaxal
+  capability: apply
+  reason: Two different circles touch exactly if the inner product is one or minus one.
+- atom: geo.inversion.coaxal.proof
+  capability: apply
+  reason: Vectors of length zero are multiples of vectors of points.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The signs
+- id: s2
+  output: Part (b) holds.
+  title: The direction that is left
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The two circles
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: The curvatures
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N10Circles/FourthCircle.lean
+  declaration: Arche.Lessons.Next.N10Circles.FourthCircle.fourth_circle
+  scope: 'All four parts, by the steps of the prose, for three generalised circles that touch in three different
+    points: the vectors up to a common sign; the vector d, unique up to its sign, and K_d as the only generalised
+    circle through the three points; the set of circles that touch all three is exactly the two given ones, and
+    the inversion in K_d exchanges them and keeps each K_i; the curvatures. One difference: the three linear conditions
+    are shown to be independent by solving them with a combination of the v_i, not from the non-degenerate form.'

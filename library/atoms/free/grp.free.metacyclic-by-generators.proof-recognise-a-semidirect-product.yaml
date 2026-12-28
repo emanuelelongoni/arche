@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof C of the existence part: recognise a semidirect product.**
+  **Proof of the existence part: recognise a semidirect product.**
 
   *Idea.* The rule $b a b^{-1} = a^t$ says that $b$ acts on $\langle a \rangle \cong C_m$ by the automorphism $x \mapsto x^t$. When $t^n \equiv 1$, the $n$-th power of that automorphism is the identity, so $C_n$ acts on $C_m$, and the semidirect product has the required multiplication.
 
@@ -40,8 +40,8 @@ references:
 - grp.products.semidirect-product
 annotations:
   uses_note:
-  - '[[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.free.model-gives-lower-bound]],
-    [[grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]] (Steps 1, 2 and 4).'
+  - '[[grp.homs.aut-of-cyclic]], [[grp.products.semidirect-product]], [[grp.free.model-gives-lower-bound]], [[grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs]]
+    (Steps 1, 2 and 4).'
   packaging:
   - 'Direct: an instance of a general construction.'
 requires:
@@ -56,5 +56,10 @@ requires:
   reason: Give the constructed semidirect product its group structure and order.
 - atom: grp.products.semidirect-structure
   capability: apply
-  reason: Use the standard embeddings and pair factorisation for the generators, their orders and the
-    conjugation relation.
+  reason: Use the standard embeddings and pair factorisation for the generators, their orders and the conjugation
+    relation.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeWordsAndRelations1/Models.lean
+  declaration: Arche.Lessons.Astra.FreeWordsAndRelations1.Models.semi
+  scope: The existence statement, using a unit acting on a cyclic group in a semidirect product. Includes exact
+    orders, generation, unique coordinates and both multiplication formulas.

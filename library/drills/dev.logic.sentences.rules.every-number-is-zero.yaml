@@ -4,9 +4,7 @@ piles:
   title: Which assumptions are open?
   show: 2
   place: after "no idea of what it is about"
-  note: '*Look at the left half.* An assumption is opened by "assume" or by "call it $x$". It is closed when the proof has
-    used it up: at the "so, if …, then", at the end of a case, at the contradiction, or when a claim is reached that no
-    longer speaks of this $x$.'
+  note: '*Look at the left half.* An assumption is opened by "assume" or by "call it $x$", and it stays open until a rule closes it, even in lines that do not mention it. Ask of each line: what still stands on its left?'
   items:
   - id: dev.logic.sentences.rules.every-number-is-zero/what-is-still-assumed
     marks: {purpose: open-assumptions, capability: recognise, about: [logic.sentences.rules], needs: [], world: a proof
@@ -37,7 +35,7 @@ piles:
       declaration: Arche.Drills.Items.EveryNumberIsZero.what_is_still_assumed
       scope: The six lines are written as derivable lines Γ ⊢ φ in the language of + and ·, with one rule of calculation
         as a known sentence and 2k written as k + k. That n is even stands among the open assumptions in lines 3 and 4 and
-        not in lines 5 and 6, and without it lines 3 and 4 cannot be derived. That these lines render the words of the proof
+        not in lines 5 and 6, and from the rule of calculation alone neither line 3 nor line 4 can be derived. That these lines render the words of the proof
         is left to judgement.
   - id: dev.logic.sentences.rules.every-number-is-zero/which-rule-is-it
     marks: {purpose: name-rule, capability: explain, about: [logic.sentences.rules], needs: [], world: existence without
@@ -146,10 +144,10 @@ piles:
     many: true
     question: Which of these sentences are derivable without assumptions? ($P$ and $Q$ are relation symbols with one place.)
     options:
-    - $\exists x \, (P(x) \to Q(x)) \to \bigl( \exists x \, P(x) \to \exists x \, Q(x) \bigr)$
-    - $\exists x \, (P(x) \land Q(x)) \to \bigl( \exists x \, P(x) \land \exists x \, Q(x) \bigr)$
-    - $\bigl( \forall x \, P(x) \to \forall x \, Q(x) \bigr) \to \forall x \, (P(x) \to Q(x))$
-    - $\forall x \, (P(x) \land Q(x)) \to \bigl( \forall x \, P(x) \land \forall x \, Q(x) \bigr)$
+    - $\bigl( \exists x \, (P(x) \to Q(x)) \bigr) \to \bigl( (\exists x \, P(x)) \to (\exists x \, Q(x)) \bigr)$
+    - $\bigl( \exists x \, (P(x) \land Q(x)) \bigr) \to \bigl( (\exists x \, P(x)) \land (\exists x \, Q(x)) \bigr)$
+    - $\bigl( (\forall x \, P(x)) \to (\forall x \, Q(x)) \bigr) \to \forall x \, (P(x) \to Q(x))$
+    - $\bigl( \forall x \, (P(x) \land Q(x)) \bigr) \to \bigl( (\forall x \, P(x)) \land (\forall x \, Q(x)) \bigr)$
     notes:
     - What if $P(x)$ is false for the $x$ that is found?
     - ''
@@ -193,7 +191,7 @@ piles:
     - 1
     explanation: What is derivable without assumptions is true in every structure. $\varphi$ is false in one, and $\neg
       \, \varphi$ is false in the other. So neither has a derivation. That it is true in the integers does not give it a
-      derivation, and nothing at all is said about other structures.
+      derivation, and it need not be false in every finite structure. That not every element is twice something is true in the integers, false on this clock, and true on the clock with two hours.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/EveryNumberIsZero.lean

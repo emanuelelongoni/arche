@@ -1,0 +1,52 @@
+.windfield .wind,
+.windfield .followed {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.windfield .followed {
+  stroke: var(--canopy);
+  stroke-width: 2.6;
+}
+.windfield .shore {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 1.4;
+}
+.windfield .shore[data-hit] {
+  stroke: var(--fruit);
+  stroke-width: 3;
+}
+.windfield .nought text {
+  fill: var(--ink);
+  font-size: 17px;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--wash, #eef2e2);
+  stroke-width: 4px;
+}
+.angle .level {
+  stroke: var(--ink-4);
+  stroke-width: 0.6;
+}
+.angle .level[data-zero] {
+  stroke-width: 1.4;
+}
+.angle text {
+  fill: var(--ink-2);
+  font-size: 13px;
+  text-anchor: end;
+}
+.angle .heap {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 2.4;
+}
+.angle .last {
+  fill: var(--canopy);
+}
+.art.angle:not(.art--square) text {
+  font-size: 14px;
+}

@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A: a subgroup of index $2$ would contain too many squares.**
+  **Proof: a subgroup of index $2$ would contain too many squares.**
 
   *Idea.* A subgroup of index $2$ contains every square. In $SL_2(\mathbb{F}_3)$ every element of order $3$ is a square, and so is $-I$; together with their products this is already more than twelve elements.
 
@@ -14,18 +14,17 @@ source:
   last: 408
 cited_uses:
 - atom: grp.zoo.index-two-subgroup-contains-squares
-  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.sl2-f3-data-sheet]] (the element
-    counts only).'
+  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.sl2-f3-data-sheet]] (the element counts
+    only).'
 - atom: grp.zoo.sl2-f3-data-sheet
-  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.sl2-f3-data-sheet]] (the element
-    counts only).'
+  citation: '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.sl2-f3-data-sheet]] (the element counts
+    only).'
 references:
 - grp.zoo.index-two-subgroup-contains-squares
 - grp.zoo.sl2-f3-data-sheet
 annotations:
   uses_note:
-  - '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.sl2-f3-data-sheet]] (the element counts
-    only).'
+  - '[[grp.zoo.index-two-subgroup-contains-squares]], [[grp.zoo.sl2-f3-data-sheet]] (the element counts only).'
   packaging:
   - Contradiction.
 proves: grp.zoo.sl2-f3-no-subgroup-of-order-12
@@ -35,5 +34,9 @@ requires:
   reason: Force the squares of all elements into a putative subgroup of index two.
 - atom: grp.zoo.sl2-f3-data-sheet
   capability: apply
-  reason: Count the distinct odd-order elements and their products with the central
-    involution.
+  reason: Count the distinct odd-order elements and their products with the central involution.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooMatrixGroupsOverSmallFields1/Index.lean
+  declaration: Arche.Lessons.Astra.ZooMatrixGroupsOverSmallFields1.Index.no_twelve
+  scope: No order-twelve subgroup of SL₂ over three elements, by the index-two square argument forcing the eighteen
+    elements of orders one, two, three and six.

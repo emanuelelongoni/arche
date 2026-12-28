@@ -1,0 +1,80 @@
+.art .corner {
+  cursor: pointer;
+}
+.art .corner:focus {
+  outline: none;
+}
+.art .corner circle {
+  fill: var(--air-2);
+  stroke: var(--ink-4);
+  stroke-width: 1.5;
+}
+.art .corner text {
+  fill: var(--ink);
+}
+.art .corner[data-low] circle {
+  fill: var(--canopy);
+  stroke: var(--canopy);
+}
+.art .corner[data-low] text {
+  fill: var(--air);
+}
+.art .corner[data-kind="peak"] circle {
+  fill: #f3cf9f;
+  stroke: var(--other);
+}
+.art .corner[data-kind="pit"] circle {
+  fill: var(--evergreen);
+  stroke: var(--evergreen);
+}
+.art .corner[data-kind="pit"] text {
+  fill: var(--air);
+}
+.art .corner[data-kind="pass"] circle {
+  stroke: var(--other);
+  stroke-width: 5;
+}
+.art .corner[data-on] circle {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.art .corner:focus-visible circle {
+  stroke: var(--canopy);
+  stroke-width: 4;
+}
+.art .corner[data-ghost] {
+  cursor: default;
+}
+.art .corner[data-ghost] circle {
+  fill: var(--moss-soft);
+  stroke: var(--moss);
+  stroke-width: 1.5;
+}
+.art .corner[data-ghost] text {
+  fill: var(--ink-4);
+}
+.art .net {
+  stroke: var(--moss);
+  stroke-width: 1.6;
+}
+.art .net[data-wet] {
+  stroke: #4c8fa8;
+  stroke-width: 4;
+}
+.art .tile {
+  fill: transparent;
+}
+.art .tile[data-wet] {
+  fill: #4c8fa8;
+  fill-opacity: 0.28;
+}
+.art .shore {
+  fill: #4c8fa8;
+  fill-opacity: 0.12;
+}
+.art .corner[data-wet] circle {
+  fill: #4c8fa8;
+}
+.art .corner[data-wet] text:not(.num--goal) {
+  fill: var(--air);
+}

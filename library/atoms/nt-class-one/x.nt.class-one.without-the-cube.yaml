@@ -1,0 +1,31 @@
+id: x.nt.class-one.without-the-cube
+kind: problem
+cluster: nt-class-one
+status: draft
+title: What if one forgets that j is a cube?
+gist: With only one of the two facts about j the equation in integers has infinitely many solutions.
+body: |-
+  Let $p>3$ be a prime number with $p\equiv3\pmod8$ such that every ideal of the ring of integers $\mathcal O$ of $\mathbb Q(\sqrt{-p})$ is principal. The equation $(X-16)^3=j(\mathcal O)X$ has the real solution $t=w^4$ with $w\in\mathbb Q(t)$. Suppose that one knows this, and that $j(\mathcal O)$ is an integer, but not that it is a cube.
+
+  (a) Show that $w$, or $-w$, is a root of a polynomial $X^3-aX^2+bX-8$ with integers $a,b$, whose roots $w_1,w_2,w_3$ satisfy $w_1^4+w_2^4+w_3^4=48$.
+
+  (b) Show that this condition on $a$ and $b$ is the equation $2(b-a^2)^2=(a-2)^2(a^2+4a+12)$.
+
+  (c) Show that the equation in (b) has infinitely many solutions in integers. What does this say about the proof that there are only nine fields?
+source:
+  path: docs/commissions/trust-2026-12/20-the-last-one.md
+  original: true
+references: []
+exercises:
+- atom: nt.class-one.six-values
+  capability: reconstruct
+- atom: nt.class-one.nine
+  capability: explain
+cue: hinted
+difficulty:
+- coordination
+- length
+requires:
+- atom: nt.class-one.fourth-power
+  capability: read
+  reason: Know the number $w$.

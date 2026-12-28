@@ -1,0 +1,26 @@
+id: x.ana.steps.two-steps
+kind: problem
+cluster: ana-steps
+status: draft
+title: A rule that remembers one value
+gist: Find the weights, and check that the rule cannot grow by itself.
+body: |-
+  One looks for a method of the form $z_{k+2}=z_{k+1}+h\bigl(b_1f(t_{k+1},z_{k+1})+b_0f(t_k,z_k)\bigr)$.
+
+  (a) For which $b_0,b_1$ does it give the exact new value for $y=1$, $y=t$ and $y=t^2$, if the old values are exact?
+
+  (b) Is it then convergent?
+
+  (c) Which methods of this form are convergent at all?
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: ana.steps.multistep
+  capability: apply
+- atom: ana.steps.dahlquist
+  capability: apply
+cue: named
+difficulty:
+- coordination

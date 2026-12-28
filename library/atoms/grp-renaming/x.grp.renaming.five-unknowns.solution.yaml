@@ -1,0 +1,58 @@
+id: x.grp.renaming.five-unknowns.solution
+kind: solution
+cluster: grp-renaming
+status: draft
+title: Pentagons, and half the difference of two values
+gist: The first polynomials are counted by drawings on five points, three and four values are excluded by the list
+  of small indices, and the difference of two values vanishes when two unknowns are equal.
+body: |-
+  *The argument*
+
+  *Step 1.* We solve (a). A value of $x_1x_2+x_3x_4$ is given by the unknown that does not occur and by a division of the other four into two pairs. There are $5\cdot3=15$. A value of $p$ is given by the five pairs of neighbours when $1,\dots,5$ are placed on a circle. There are $5!$ orders, and $10$ of them, by turning and reflecting, have the same neighbours. So there are $12$ values.
+
+  *Step 2.* We solve (b). The polynomial $s$ has one value. So for $\sigma\in S_5$
+  $$p(s-p)-\sigma\bigl(p(s-p)\bigr)=p(s-p)-\sigma p\,(s-\sigma p)=(p-\sigma p)(s-p-\sigma p) .$$
+  This is $0$ exactly if $\sigma p=p$ or $\sigma p=s-p$. The polynomial $s-p=x_1x_3+x_3x_5+x_5x_2+x_2x_4+x_4x_1$ is also a value of $p$, and it is different from $p$. So the $\sigma$ that leave $p(s-p)$ alone are the $10$ that leave $p$ alone and $10$ others that carry $p$ to $s-p$. The number of values is $120:20=6$.
+
+  *Step 3.* We solve (c). By [[grp.renaming.values]] the number of values is the index of a subgroup of $S_5$. By [[grp.permutations.small-index-in-sn]] a proper subgroup with an index less than $5$ is $A_5$, with the index $2$. So $3$ and $4$ do not occur.
+
+  *Step 4.* We solve (d). By Step 3 the group that leaves $f$ alone is $A_5$. Let $f'$ be the other value, so $\sigma f=f'$ and $\sigma f'=f$ for all odd $\sigma$. Put $g=\frac12(f+f')$ and $d=\frac12(f-f')$. Then $f=g+d$, $g$ has one value, and $\sigma d=-d$ for all odd $\sigma$. If one writes $x_i$ for $x_j$ in $d=-(i\,j)d$, both sides become the same up to the sign, so $d$ becomes $0$. Hence $x_i-x_j$ divides $d$ for all $i<j$. These ten polynomials are irreducible, and none is a multiple of another. The ring of polynomials has unique factorisation, so their product $\Delta$ divides $d$. Let $d=h\Delta$. The transposition $(1\,2)$ changes the sign of the factor $x_1-x_2$, exchanges $x_1-x_j$ and $x_2-x_j$ for $j>2$, and leaves the other factors alone. So it sends $\Delta$ to $-\Delta$. Every $\sigma$ permutes the ten factors up to their signs, so it sends $\Delta$ to $\Delta$ or $-\Delta$, and this sign respects products. All transpositions are conjugate, so each of them sends $\Delta$ to $-\Delta$. As $\sigma d=-d$ and $\sigma\Delta=-\Delta$ for every transposition $\sigma$, we get $\sigma h=h$. So $h$ has only one value, and $h\ne0$ because $f\ne f'$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.renaming.five-unknowns
+requires:
+- atom: grp.renaming.values
+  capability: apply
+  reason: The number of values is an index.
+- atom: grp.permutations.small-index-in-sn
+  capability: apply
+  reason: Below five only the index two occurs, with the even permutations.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We solve (a).
+  title: Pairs and pentagons
+- id: s2
+  output: We solve (b).
+  title: Six values
+  after:
+  - s1
+- id: s3
+  output: We solve (c).
+  title: Three and four
+- id: s4
+  output: We solve (d).
+  title: Two values
+lean:
+  path: lean/Arche/Lessons/Next/N2Renaming/FiveUnknowns.lean
+  declaration: Arche.Lessons.Next.N2Renaming.FiveUnknowns.solution
+  scope: 'All four parts for polynomials over Q. The finite counts of Steps 1 and 2 (15 choices of a missing unknown
+    and a division; 10 permutations that keep the pentagon and 10 others that carry p to s - p) are checked by evaluation
+    over the 120 permutations, the formula for p(s-p) - σ(p(s-p)) as in the prose. Part (c) uses the certified theorem
+    on small indices in S_n. Part (d) follows Step 4: half the difference, x_i for x_j, irreducible factors, sign
+    of the product. That every σ sends the product to itself or its negative, which the prose states without a reason,
+    is proved by its square.'

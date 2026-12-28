@@ -1,0 +1,60 @@
+id: x.prob.codes.squeezed-twice.solution
+kind: solution
+cluster: prob-codes
+status: draft
+title: Every beginning has the right chance
+gist: The words of the code fill the whole tree, so each beginning of the row has the chance two to the power minus
+  its length.
+body: |-
+  *The answer*
+
+  (b) No. The first $m$ digits have the entropy $m$, so no prefix code for them has an average length below $m$.
+
+  *The argument*
+
+  For a finite word $v$ let $f(v)$ be the chance that the row begins with $v$. It is enough to show $f(v)=2^{-|v|}$ for all $v$, where $|v|$ is the length. For then all rows of $m$ digits are equally likely, and this says that the first $m$ digits are independent and fair.
+
+  *Step 1.* Suppose that no word of the code is a beginning of $v$ and different from $v$. Then the row begins with $v$ exactly if the first word $w_i$ begins with $v$. Let $S$ be the sum of $2^{-l_i}$ over these $i$, so that $f(v)=S$. The words $w_i$ that begin with $v$ form a prefix code. Leave out $v$ at the beginning of each. By [[prob.finite.source-coding]] (a) $2^{|v|}S\le1$. In the same way, replace all words that begin with $v$ by the one word $v$. This is still a prefix code, since no other word is a beginning of $v$ and none of the others begins with $v$. If $S<2^{-|v|}$, then the sum for the new code would be $1-S+2^{-|v|}>1$, which is impossible. So $S=2^{-|v|}$.
+
+  *Step 2.* The equation holds for every $v$, by induction on the length of $v$. If $v$ is not covered by Step 1, it has the form $v=w_iv'$ with a word $w_i$ of the code and a shorter $v'$. The word $w_i$ is the only one of the code that begins $v$, and no word of the code begins with $w_i$ and is longer. So the row begins with $v$ exactly if the first letter is $i$ and the row of the later letters begins with $v'$. This has the chance $2^{-l_i}f(v')=2^{-l_i}2^{-|v'|}=2^{-|v|}$.
+
+  *Step 3.* Part (b). By Step 2 the first $m$ digits take each of the $2^m$ values with the same chance. So their entropy is $m$. By [[prob.codes.excess]] (a) the average length of any prefix code for them is at least $m$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.codes.squeezed-twice
+requires:
+- atom: prob.codes.excess
+  capability: apply
+  reason: The average length is at least the entropy.
+- atom: prob.finite.source-coding
+  capability: apply
+  reason: The words of a prefix code need at most the whole room.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Suppose that no word of the code is a beginning of $v$ and different from $v$.
+  title: Beginnings that contain no whole word
+- id: s2
+  output: The equation holds for every $v$, by induction on the length of $v$.
+  title: All beginnings
+  after:
+  - s1
+- id: s3
+  output: Part (b).
+  title: Nothing more to gain
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Entropy/SqueezedTwice.lean
+  declaration: Arche.Lessons.Next.N12Entropy.SqueezedTwice.squeezed_twice
+  scope: Independent letters on any probability space, with the digits as an endless row that continues all rows
+    of written words. By the steps of the prose (the words fill the tree, then induction on the length) each finite
+    word v is a beginning of the row with the chance 2^-|v|. (a) All digits together are independent and fair; the
+    step from the beginnings to independence uses the certificate for endless tossing. (b) The first m digits have
+    the entropy m, and every prefix code for them has a mean length of at least m.

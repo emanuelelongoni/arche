@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof D of (3) implies (1): too many elements of order $p$.**
+  **Proof of (3) implies (1): too many elements of order $p$.**
 
   *Idea.* A prime dividing both $m$ and $n$ gives a copy of $C_p \times C_p$ inside the product, with $p^2 - 1$ elements of order $p$, while a cyclic group has at most $p - 1$.
 
@@ -39,3 +39,10 @@ requires:
 - atom: grp.foundations.elements-of-order-d-in-cyclic-count
   capability: apply
   reason: Compare with only p−1 elements of order p in a cyclic group of the same size.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsCrt1/OrderPCount.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsCrt1.OrderPCount.not_cyclic_by_count
+  scope: 'If the positive integers m and n have a common prime divisor, then Z/m x Z/n is not cyclic. The proof
+    is the count of the text: the residues killed by p are the p multiples of m/p, so the product has p^2 - 1 elements
+    of order p, while a cyclic group of order mn has p - 1. The second count is Mathlib''s theorem on elements of
+    a given order in a cyclic group.'

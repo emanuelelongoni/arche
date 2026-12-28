@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof A of the theorem on modular lattices: Dedekind's law, with joins read as products.**
+  **Proof of the theorem on modular lattices: Dedekind's law, with joins read as products.**
 
   *Idea.* For permuting subgroups the join is the product set, and for product sets Dedekind's law $H(K \cap L) = HK \cap L$ holds whenever $H \le L$.
 
@@ -25,32 +25,25 @@ source:
 cited_uses:
 - atom: grp.cosets.dedekind-law
   citation: '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
-    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
-    [[grp.zoo.q8-hamiltonian]].'
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]], [[grp.zoo.q8-hamiltonian]].'
 - atom: grp.order.join-of-subgroups
   citation: '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
-    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
-    [[grp.zoo.q8-hamiltonian]].'
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]], [[grp.zoo.q8-hamiltonian]].'
 - atom: grp.order.lattice
   citation: '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
-    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
-    [[grp.zoo.q8-hamiltonian]].'
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]], [[grp.zoo.q8-hamiltonian]].'
 - atom: grp.order.lattice-inequalities
   citation: '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
-    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
-    [[grp.zoo.q8-hamiltonian]].'
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]], [[grp.zoo.q8-hamiltonian]].'
 - atom: grp.order.normal-subgroup-lattice
   citation: '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
-    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
-    [[grp.zoo.q8-hamiltonian]].'
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]], [[grp.zoo.q8-hamiltonian]].'
 - atom: grp.order.sublattice-and-homomorphism
   citation: '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
-    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
-    [[grp.zoo.q8-hamiltonian]].'
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]], [[grp.zoo.q8-hamiltonian]].'
 - atom: grp.zoo.q8-hamiltonian
   citation: '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
-    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
-    [[grp.zoo.q8-hamiltonian]].'
+    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]], [[grp.zoo.q8-hamiltonian]].'
 proves: grp.order.modular-lattice
 scope_review: reconciled
 references:
@@ -63,23 +56,20 @@ references:
 - grp.zoo.q8-hamiltonian
 annotations:
   uses_note:
-  - '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]],
-    [[grp.order.join-of-subgroups]], [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]],
-    [[grp.zoo.q8-hamiltonian]].'
+  - '[[grp.order.lattice-inequalities]], [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]], [[grp.order.join-of-subgroups]],
+    [[grp.cosets.dedekind-law]], [[grp.order.normal-subgroup-lattice]], [[grp.zoo.q8-hamiltonian]].'
   packaging:
   - Direct.
 requires:
 - atom: grp.order.lattice-inequalities
   capability: apply
-  reason: The usual inequality with the smaller expression on the left reduces modularity to the reverse
-    comparison.
+  reason: The usual inequality with the smaller expression on the left reduces modularity to the reverse comparison.
 - atom: grp.order.lattice
   capability: apply
   reason: Meet and join interchange in the dual.
 - atom: grp.order.sublattice-and-homomorphism
   capability: apply
-  reason: The operations of a sublattice agree with the ambient operations, so it inherits the modular
-    identity.
+  reason: The operations of a sublattice agree with the ambient operations, so it inherits the modular identity.
 - atom: grp.order.join-of-subgroups
   capability: apply
   reason: Two permuting subgroups have their product as join.
@@ -92,3 +82,13 @@ requires:
 - atom: grp.zoo.q8-hamiltonian
   capability: apply
   reason: Every subgroup of Q_8 is normal, making the result apply to its full subgroup lattice.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ModularSubgroupLattices.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ModularSubgroupLattices.modular_lattices
+  scope: 'All three statements: the reverse inequality as a criterion, duality, sublattices and intervals, and for
+    every group the description of joins as products and the modular law for sublattices of permuting subgroups,
+    with the cases of normal subgroups, of groups with all subgroups normal, of abelian groups and of the quaternion
+    group of order 8. The proof is that of the prose, with Dedekind''s law proved by following one element; that
+    conjugates in the quaternion group are x or its inverse is checked by computation over all pairs. The reading
+    of the law for two permuting subgroups is also proved; the remarks that the law can fail and that modularity
+    does not force subgroups to permute belong to other atoms and are left out.'

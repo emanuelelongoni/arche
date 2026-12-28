@@ -1,0 +1,42 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: M
+  says: $f$ respects products
+- id: O
+  says: $f$ reaches every element of $Q$
+- id: H
+  says: the subgroup $H$ contains $N$
+lines:
+- says: If $H$ is a subgroup of $G$, then $f(H)$ is a subgroup of $Q$.
+  uses: [M]
+- says: If $S$ is a subgroup of $Q$, then $f^{-1}(S)$ is a subgroup of $G$, and it contains $N$.
+  uses: [M]
+- says: 'Up and down: $f(f^{-1}(S)) = S$.'
+  uses: [O]
+- says: 'Down and up: if $f(x) = f(h)$ with $h \in H$, then $h^{-1}x \in N \subseteq H$, so $x \in H$. Hence $f^{-1}(f(H))
+    = H$.'
+  uses: [M, H]
+- says: So the subgroups of $Q$ correspond to the subgroups of $G$ that contain $N$.
+  uses: [1, 2, 3, 4]
+without:
+  M:
+    instead: $f$ is only some map onto $Q$, with $f(e) = e$
+    stands: [3]
+    why: 'The first line falls at once: the image of a subgroup need not be closed under products. The second and the fourth
+      fall as well.'
+    still: The third line is about sets. It holds for every map that reaches everything.
+    example: Let $f \colon \mathbb Z \to \mathbb Z$ exchange $1$ and $2$ and leave all other numbers alone. The image of
+      the even numbers contains $1$ but not $1 + 1$.
+  O:
+    instead: $f$ may miss some elements of $Q$
+    stands: [1, 2, 4]
+    why: The third line falls. Coming back down, one finds only those elements of $S$ that $f$ reaches.
+    still: The other lines never ask whether everything is reached.
+    example: Let $G$ have one element and $Q$ two. Then $G$ has one subgroup and $Q$ has two.
+  H:
+    instead: $H$ may be any subgroup of $G$
+    stands: [1, 2, 3]
+    why: The fourth line falls. Going up again, one finds $HN$, and this may be larger than $H$.
+    still: The images are subgroups all the same, and going up first and then down changes nothing.
+    example: From $\mathbb Z$ to the last digits, that is, to $\mathbb Z/10\mathbb Z$, the subgroups $3\mathbb Z$ and $\mathbb
+      Z$ have the same image.

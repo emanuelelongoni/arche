@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B: $HN$ as a quotient of an extension of $N$ by $H$.**
+  **Proof: $HN$ as a quotient of an extension of $N$ by $H$.**
 
   *Idea.* First build a group that is an extension of $N$ by all of $H$, the semidirect product with $H$ acting on $N$ by conjugation, and then map it onto $HN$.
 
@@ -60,8 +60,15 @@ requires:
   reason: Apply normality to the kernel of the semidirect product projection onto H.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: Identify the quotient of the semidirect product by N with H and its quotient by the multiplication
-    map's kernel with the image NH.
+  reason: Identify the quotient of the semidirect product by N with H and its quotient by the multiplication map's
+    kernel with the image NH.
 - atom: grp.cosets.subgroup-times-normal
   capability: apply
   reason: Interchange the factors in the product set to identify the image NH with HN.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/ClosedClasses.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.ClosedClasses.product_by_semidirect_product
+  scope: A class of groups is a property of the groups in one universe, closed under isomorphism, quotients and
+    extensions; for H and a normal N in the class, the set HN is a subgroup in the class. As in the prose, the semidirect
+    product of N by H under conjugation is an extension of a copy of N by H, and (n, h) goes to nh is a homomorphism
+    onto NH = HN. The remarks on the need for the conditions, which belong to other atoms, are left out.

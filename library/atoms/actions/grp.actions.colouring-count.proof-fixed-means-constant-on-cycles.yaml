@@ -36,11 +36,16 @@ annotations:
   - '[[grp.actions.colouring-action]], [[grp.actions.orbit-counting]], [[grp.permutations.cycle-decomposition]].'
   packaging:
   - 'Direct: a chain of equivalences, then a count.'
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: Colourings up to symmetry are orbits, so their number is the average number of colourings fixed by an
+    element. An element with $c$ cycles fixes $k^c$ colourings, one free colour for each cycle.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.actions.colouring-action
   capability: apply
-  reason: Rewrite fixing a colouring as invariance of its values when moving each point by the acting
-    element.
+  reason: Rewrite fixing a colouring as invariance of its values when moving each point by the acting element.
 - atom: grp.actions.two-forms-agree
   capability: apply
   reason: Reindex the equality of colours by the acting permutation of the points.
@@ -53,3 +58,11 @@ requires:
 - atom: grp.actions.cycle-index
   capability: apply
   reason: Specialise each cycle-count variable to k and use the identity term to see the degree.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/ColouringCount.lean
+  declaration: Arche.Lessons.Catalogue.Actions.ColouringCount.certificate
+  scope: 'For a finite group acting on a finite set: a colouring is fixed by g exactly when it is constant on each
+    cycle of g, there are k to the power c(g) of these, the colourings up to symmetry are counted by the average
+    and by the cycle index with every variable equal to k, and the count is a rational polynomial in k of degree
+    the size of the set. It follows the prose, including the powers of g, the choice of one colour for each cycle
+    and the leading coefficient; the orbit-counting lemma is taken from Mathlib.'

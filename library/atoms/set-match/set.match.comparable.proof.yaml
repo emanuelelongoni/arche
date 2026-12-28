@@ -1,0 +1,53 @@
+id: set.match.comparable.proof
+kind: proof
+cluster: set-match
+status: draft
+title: A matching that cannot be continued, and a set too long to fit
+gist: In one direction match elements as long as possible, in the other compare every set with a well-ordered one
+  that does not fit into it.
+body: |-
+  *The argument*
+
+  *Step 1.* Statement (b) follows from (a). By [[grp.order.zorn-equivalents]] we may use Zorn's lemma. Consider the *partial matchings* of $X$ with $Y$: sets $g$ of pairs $(x,y)$ with $x\in X$ and $y\in Y$ in which no $x$ and no $y$ occurs twice. The empty set is one. The union of a chain of partial matchings is one, because two of its pairs lie together in one member of the chain. So there is a partial matching $g$ that is contained in no other. If some $x\in X$ and some $y\in Y$ did not occur in $g$, one could add the pair $(x,y)$. So all $x$ occur, and $g$ is an injective map $X\to Y$, or all $y$ occur, and $g$ read backwards is an injective map $Y\to X$.
+
+  *Step 2.* Statement (a) follows from (b). By part (b) of [[set.size.hartogs]] every set can be well-ordered if any two sets can be compared. Let $(X_i)_{i\in I}$ be a family of nonempty sets. Take one well-ordering of the union of all $X_i$, and choose from each $X_i$ its least element. This is a rule. Only one well-ordering was taken, and no further choice was made. $\blacksquare$
+
+  *Remarks*
+
+  For finite sets one takes elements out of both sets in turn until one set is empty. For infinite sets this does not end after the steps $1,2,3,\ldots$, and both sets may still have elements. In Step 1 the words "until one set is empty" are replaced by "a matching that cannot be continued".
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: set.match.comparable
+requires:
+- atom: x.grp.order.zorn-equivalents.15.solution
+  capability: reconstruct
+  reason: A maximal partial matching uses up one of the two sets.
+- atom: grp.order.zorn-equivalents
+  capability: apply
+  reason: Zorn's lemma follows from the axiom of choice, and the axiom follows if every set can be well-ordered.
+- atom: set.size.hartogs
+  capability: apply
+  reason: If any two sets can be compared, then every set can be well-ordered.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Statement (b) follows from (a).
+  title: From choosing to comparing
+- id: s2
+  output: Statement (a) follows from (b).
+  title: From comparing to choosing
+lean:
+  path: lean/Arche/Lessons/Next/N8Sizes/Comparable.lean
+  declaration: Arche.Lessons.Next.N8Sizes.Comparable.comparable
+  scope: 'Each implication between the two universal statements, over all sets of one universe, and the steps in
+    between: Zorn''s lemma, as a hypothesis, gives a partial matching that is contained in no other and so the comparison;
+    the comparison gives well-orderings through Hartogs'' set (imported from Archē); one well-ordering of the union
+    gives each set its least element. The logic of Lean contains the axiom of choice, so the claim that the equivalence
+    is provable without choice is not certified, and the cited implication from choice to Zorn''s lemma is Mathlib''s
+    theorem, which does not use its hypothesis. The remark on finite sets is not formalised.'

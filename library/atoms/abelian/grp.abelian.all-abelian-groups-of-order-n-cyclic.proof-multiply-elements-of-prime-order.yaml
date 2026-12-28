@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B: build a generator, and a witness for the converse.**
+  **Proof: build a generator, and a witness for the converse.**
 
   *Idea.* If $n$ is squarefree, an element of order $p$ for each prime $p$ dividing $n$ multiplies to a generator. If $p^2 \mid n$, the group $C_p \times C_{n/p}$ has every element order dividing $n/p$.
 
@@ -42,3 +42,12 @@ requires:
 - atom: grp.products.direct-product
   capability: apply
   reason: When a square divides the order, a two-factor product supplies a noncyclic example of that order.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/AllCyclic.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.AllCyclic.by_elements
+  scope: 'For n > 0: every CommGroup of order n (in any fixed universe) is cyclic if and only if p^2 divides n for
+    no prime p. Route of the atom: if n is squarefree, the certified Cauchy theorem for abelian groups gives an
+    element of order p for each prime p dividing n, and by induction over the primes their product has the product
+    of the primes as its order (Mathlib''s theorem on commuting elements of coprime orders); if p^2 divides n, the
+    group C_p × C_{n/p} has order n and all its elements are killed by n/p, so it is not cyclic. The remark on S_3
+    in the second paragraph is left out.'

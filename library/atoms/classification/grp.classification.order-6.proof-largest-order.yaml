@@ -3,7 +3,7 @@ kind: proof
 cluster: classification
 status: draft
 body: |-
-  **Proof A for order 6: by the largest order of an element.**
+  **Proof for order 6: by the largest order of an element.**
 
   *Idea.* Run the method. The largest order $m$ is $6$, $3$ or $2$. The case $6$ is cyclic and the case $2$ is impossible. In the case $3$ the element of order $3$ generates a normal subgroup of index $2$; an element outside it must be an involution, and it must invert $a$, because if it commuted with $a$ their product would have order $6$.
 
@@ -75,5 +75,9 @@ requires:
   reason: Rule out trivial conjugation by making the commuting pair produce an element of order six.
 - atom: grp.zoo.s3
   capability: interpret
-  reason: Compare the resulting normal forms and inversion relation with those of the symmetric group on three
-    letters.
+  reason: Compare the resulting normal forms and inversion relation with those of the symmetric group on three letters.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrdersUpTo1/SixLargest.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrdersUpTo1.SixLargest.certificate
+  scope: Maximal order, doubling and index two give the two models and the nonabelian relations, using dihedral
+    normal forms.

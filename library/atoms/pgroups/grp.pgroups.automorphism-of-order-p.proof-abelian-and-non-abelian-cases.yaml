@@ -3,11 +3,11 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof A of the theorem on an automorphism of order $p$: three cases.**
+  **Proof of the theorem on an automorphism of order $p$: three cases.**
 
   *Idea.* A non-abelian group has inner automorphisms of order $p$. A cyclic group has the power map $x \mapsto x^{1 + p^{n-1}}$. An abelian group that is not cyclic has a shear: move one cyclic factor by an element of order $p$ of another.
 
-  *Part 2, and part 1 for non-abelian $G$.* Let $G$ be non-abelian. By [[grp.homs.inner-automorphisms]], $\operatorname{Inn}(G) \cong G/Z(G)$, and $[G : Z(G)] \ge p^2$ by [[grp.pgroups.centre-index-at-least-p-squared]]. That $\operatorname{Inn}(G) \le K$ is part 2 of [[grp.pgroups.aut-acts-on-frattini-quotient]], proved in Proof A of that theorem. So $\lvert \operatorname{Inn}(G) \rvert$, which is at least $p^2$ and a power of $p$, divides $\lvert K \rvert$, which divides $\lvert \operatorname{Aut}(G) \rvert$. For part 1: a non-identity element of the $p$-group $\operatorname{Inn}(G)$ has order $p^k$ with $k \ge 1$, and its $p^{k-1}$-th power is an automorphism of order $p$.
+  *Part 2, and part 1 for non-abelian $G$.* Let $G$ be non-abelian. By [[grp.homs.inner-automorphisms]], $\operatorname{Inn}(G) \cong G/Z(G)$, and $[G : Z(G)] \ge p^2$ by [[grp.pgroups.centre-index-at-least-p-squared]]. That $\operatorname{Inn}(G) \le K$ is part 2 of [[grp.pgroups.aut-acts-on-frattini-quotient]], proved in the free-action proof of that theorem. So $\lvert \operatorname{Inn}(G) \rvert$, which is at least $p^2$ and a power of $p$, divides $\lvert K \rvert$, which divides $\lvert \operatorname{Aut}(G) \rvert$. For part 1: a non-identity element of the $p$-group $\operatorname{Inn}(G)$ has order $p^k$ with $k \ge 1$, and its $p^{k-1}$-th power is an automorphism of order $p$.
 
   *Part 1 for cyclic $G$.* Let $G = \langle x \rangle$ have order $p^n$ with $n \ge 2$, and put $u = 1 + p^{n-1}$. Since $n \ge 2$, $u$ is prime to $p$, so $\alpha \colon g \mapsto g^u$ is an automorphism ([[grp.homs.aut-of-cyclic]]). By the binomial theorem $u^k = 1 + k p^{n-1} + (\text{terms divisible by } p^{2(n-1)})$, and $2(n-1) \ge n$; so $u^k \equiv 1 + k p^{n-1} \pmod{p^n}$. Hence $\alpha^k$, the map $g \mapsto g^{u^k}$, is the identity exactly when $p$ divides $k$: the order of $\alpha$ is $p$.
 
@@ -62,3 +62,11 @@ requires:
 - atom: grp.abelian.finite-structure
   capability: apply
   reason: Two cyclic factors of a noncyclic abelian p-group permit a nontrivial shear of order p.
+lean:
+  path: lean/Arche/Lessons/PGroups/AutomorphismOfOrderP.lean
+  declaration: Arche.Lessons.PGroups.AutomorphismOfOrderP.abelian_and_non_abelian_cases
+  scope: 'Parts 1 and 2 for every prime p and every finite p-group of order at least p^2, with K the kernel of the
+    action of Aut(G) on the quotient by the Frattini subgroup. The three cases are those of the prose: inner automorphisms,
+    the power map with exponent 1 + p^(n-1), and the shear of one cyclic factor by an element of order p of another.
+    The remarks after part 2 of the theorem (that the bounds are needed, and the claim about all groups of order
+    at least p^3) are not proved in the prose and are not formalised.'

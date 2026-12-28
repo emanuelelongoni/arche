@@ -3,7 +3,7 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof A of the test on generators: the elements normalising $N$ form a subgroup.**
+  **Proof of the test on generators: the elements normalising $N$ form a subgroup.**
 
   *Idea.* The elements $g$ with $g N g^{-1} = N$ form a subgroup of $G$. A subgroup that contains $T$ contains $\langle T \rangle = G$. So it is enough to show that each $t \in T$ normalises $N$, and for that it is enough to look at the generators of $N$, because conjugation by $t$ carries $\langle S \rangle$ to $\langle t S t^{-1} \rangle$.
 
@@ -60,6 +60,12 @@ annotations:
     [[grp.cosets.conjugate-subgroup]], [[grp.cosets.index-multiplicative]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - 'Direct: find a subgroup containing the generators.'
+techniques:
+- atom: tech.check-on-generators
+  citation: The elements $g$ with $gNg^{-1}=N$ form a subgroup. If it contains the generators $t$ of $G$, it is
+    all of $G$, and for each $t$ only the generators of $N$ have to be tested.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.conjugation-respects-meets-and-joins
   capability: apply
@@ -78,5 +84,13 @@ requires:
   reason: Conditions 1 and 2 are the form in which normality is tested and concluded.
 - atom: grp.cosets.conjugation-preserves-structure
   capability: apply
-  reason: Part 7 composes conjugations to show the normalising elements are closed under products and
-    inverses.
+  reason: Part 7 composes conjugations to show the normalising elements are closed under products and inverses.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/NormalityTests.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.NormalityTests.normality_on_generators
+  scope: 'For arbitrary subsets S and T with T generating G, the two-sided test and the one-sided test in each listed
+    case: inverses of T as words in T, elements of T of finite order, G finite, T closed under inverses, N finite,
+    N of finite index. As in the prose, the normalising elements form a subgroup containing T, and part 2 uses products,
+    a count of elements, or the tower law. The closing remark is proved with an example in the maps x to 2^n x +
+    a of the rational line, which the prose only links; part 3 has no formal content beyond the fact that no condition
+    on inverses or orders of elements of S appears.'

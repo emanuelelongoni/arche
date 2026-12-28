@@ -377,8 +377,8 @@ theorem degree_of_the_shortest :
 
 /-- **What follows from `P² = P`.** On every real vector space `(1 - P)² = 1 - P`, `(2P - 1)² = 1`, and
 `Pw = w` for every `w` in the image. The operator `P(x, y) = (x, 0)` on the plane satisfies `P² = P`; it
-is neither `0` nor `1`, and it is not injective. The last part is not in the drill: always the image of
-`1 - P` is the kernel of `P`, and if `P` is injective, or surjective, then `P = 1`. -/
+is neither `0` nor `1`, and it is not injective. The last part: always the image of `1 - P` is the kernel of `P`. Not in the drill: `Pw = w` on the image,
+and if `P` is injective, or surjective, then `P = 1`. -/
 theorem what_follows :
     (∀ {V : Type*} [AddCommGroup V] [Module ℝ V] (P : End ℝ V), P ^ 2 = P →
       (1 - P) ^ 2 = 1 - P ∧ (2 * P - 1) ^ 2 = 1 ∧ ∀ w ∈ LinearMap.range P, P w = w) ∧

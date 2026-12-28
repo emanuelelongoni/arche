@@ -1,0 +1,67 @@
+id: x.set.match.how-many.solution
+kind: solution
+cluster: set-match
+status: draft
+title: Countably much information
+gist: Three of the sets consist of things that are known from countably many yes-or-no answers, and in the fourth
+  every set of positive numbers can be hidden.
+body: |-
+  *The answer*
+
+  The sets in (a), (b) and (c) have the size of $\mathbb R$. The set in (d) is larger.
+
+  *The argument*
+
+  In (a), (b) and (c) it is enough by [[set.size.schroeder-bernstein]] to find injective maps in both directions between the set and one of the sets in [[set.size.continuum]].
+
+  *Step 1.* The set in (a) has the size of $\mathbb R$. An open set $U$ is the union of all intervals $(p,q)\subseteq U$ with rational $p<q$. So $U$ is known if one knows the set of these pairs $(p,q)$. This gives an injective map to $\mathcal P(\mathbb Q\times\mathbb Q)$, which has the size of $\mathcal P(\mathbb N)$. Conversely $x\mapsto(x,x+1)$ is an injective map from $\mathbb R$ to the open sets.
+
+  *Step 2.* The set in (b) has the size of $\mathbb R$. It is a subset of $\mathbb N^{\mathbb N}$. Conversely assign to $A\subseteq\mathbb N$ the bijection that exchanges $2n$ and $2n+1$ for all $n\in A$ and fixes all other numbers. Different sets give different bijections.
+
+  *Step 3.* The set in (c) has the size of $\mathbb R$. Let $f$ be such a function, and let $J$ be the set of the points where it is not continuous. It is countable. At a point $x\notin J$ the value $f(x)$ is the limit of the values at rational points that approach $x$. So $f$ is known from its restriction to $\mathbb Q$ and the values at the points of $J$. Choose for each $f$ a sequence of pairs $(x_n,f(x_n))$ of real numbers in which $x_n$ runs through $\mathbb Q\cup J$. Different functions have different sequences: if $f$ and $g$ have the same sequence, they agree on $\mathbb Q$ and at all points where one of them is not continuous, and so everywhere. This is an injective map to the sequences in $\mathbb R^2$, a set of the size of $\mathbb R^{\mathbb N}$. Conversely the constant functions are a copy of $\mathbb R$.
+
+  *Step 4.* The set in (d) is larger than $\mathbb R$. For a set $A$ of positive real numbers let $h_A$ be the bijection that exchanges $x$ and $-x$ for all $x\in A$ and fixes all other numbers. Different sets give different bijections. So there are at least as many bijections as subsets of $(0,\infty)$. This interval has the size of $\mathbb R$, for example by $x\mapsto2^x$. So its subsets are more than $\mathbb R$ has elements, by [[set.match.missing-set]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.set.match.how-many
+requires:
+- atom: set.size.continuum
+  capability: apply
+  reason: Sequences of real numbers and sets of whole numbers are as many as real numbers.
+- atom: set.size.schroeder-bernstein
+  capability: apply
+  reason: Injective maps in both directions give a bijection.
+- atom: set.match.missing-set
+  capability: apply
+  reason: The set of subsets is larger than the set.
+- atom: ana.line.dense
+  capability: apply
+  reason: There are rational numbers between any two real numbers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set in (a) has the size of $\mathbb R$.
+  title: Open sets
+- id: s2
+  output: The set in (b) has the size of $\mathbb R$.
+  title: Rearrangements
+- id: s3
+  output: The set in (c) has the size of $\mathbb R$.
+  title: Increasing functions
+- id: s4
+  output: The set in (d) is larger than $\mathbb R$.
+  title: All bijections
+lean:
+  path: lean/Arche/Lessons/Next/N8Sizes/HowMany.lean
+  declaration: Arche.Lessons.Next.N8Sizes.HowMany.how_many
+  scope: 'All four parts, with the maps of the prose: the rational intervals inside an open set and x to (x,x+1),
+    the exchange of 2n and 2n+1, a sequence of pairs (x_n, f(x_n)) through the rational points and the jumps together
+    with the constant functions, and the exchange of x and -x with the map x to 2^x. That a monotone function is
+    continuous except at countably many points, which the problem gives, and the sizes of the sets of subsets and
+    of sequences are taken from Mathlib.'

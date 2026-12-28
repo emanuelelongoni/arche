@@ -1,0 +1,105 @@
+id: tech.choose-coordinates-that-fit
+kind: technique
+cluster: techniques
+status: draft
+title: Choose coordinates that fit
+gist: The same thing can be described in many ways. Choose the description in which the question becomes easy.
+body: |-
+  *What one sees*
+
+  A calculation is long, but the thing behind it is simple. The equation $x^2+xy+y^2=1$ looks complicated, because its axes do not suit the curve. With $u=x+y$ and $v=x-y$ it becomes $3u^2+v^2=4$. In the same way $x^2+6x+7=0$ becomes $t^2=2$ if one writes $t=x+3$.
+
+  *The move*
+
+  (a) Ask which descriptions are possible: other axes, another basis, another generator, other names for the points.
+
+  (b) Look for what the thing itself marks out: a centre, a fixed point, a direction that is kept, a symmetry. Use it as origin, axis or basis. This is the hard step. It often helps to say first how the answer should look, and then to ask in which description it looks like that.
+
+  (c) Check that the choice is allowed. The new description must exist, and the question must have the same answer in it. If a quantity changes, as an area does, find out by which factor.
+
+  (d) Solve the easy question, and translate the answer back.
+
+  *The same move in different places*
+
+  | | The description chosen | What one sees in it | Why one may choose it |
+  |---|---|---|---|
+  | [[fld.extensions.quadratic.proof|Fields of degree two]] | $s=a-\frac p2$ in place of $a$, if $a^2=pa+q$ and $1+1\ne0$ | $s^2$ lies in the smaller field | $a$ and $s$ generate the same field |
+  | [[ana.integral.gaussian.proof-by-polar-coordinates|The area under the bell curve]] | distance $r$ and angle, for the squared integral | $e^{-r^2}r$ has the antiderivative $-\frac12e^{-r^2}$ | areas are kept if the factor $r$ is included |
+  | [[grp.permutations.power-of-a-cycle.proof-model-the-cycle-as-addition-mod-k|Powers of a cycle]] | the $k$ points are named by remainders modulo $k$ | the $m$-th power is adding $m$ | names do not change the lengths of cycles |
+  | [[geo.projective.quadrilateral.proof|Three diagonal points]] | the four corners, no three on a line, are $(1:0:0)$, $(0:1:0)$, $(0:0:1)$, $(1:1:1)$ | one determinant, equal to $-2$, decides | invertible linear maps keep lines |
+  | [[lin.charpoly.trace-sum.proof|Trace and eigenvalues]] | a basis with a triangular matrix, if all eigenvalues lie in the field | the eigenvalues stand on the diagonal | another basis does not change trace and determinant |
+  | [[ana.complex-dynamics.newton.proof|Newton's method for two zeros]] | $w=\frac{z-a}{z-b}$ in place of $z$ | a step is $w\mapsto w^2$ | $z$ can be computed from $w$ |
+
+  The last column is different in every row. It says how much freedom there is, and each kind of question allows its own changes. The middle columns show how the choice is found: the zeros $a$ and $b$, the four corners and the eigenvalues belong to the thing, and the new description begins with them.
+
+  *Where it fails*
+
+  *There may be fewer free choices than one thinks.* Let $T(x,y)=(y,0)$. With one basis for the source and another for the target, $T$ has a matrix with a single $1$ and otherwise zeros. With the same basis on both sides it has no diagonal matrix. Indeed $T\circ T=0$, so the square of the diagonal matrix would be zero, and then the matrix too. But $T\ne0$. See [[lin.bases.false-one-basis]].
+
+  *The question may depend on the description.* Let $T(x)=x$ on the rational numbers. Measured with the unit $1$ on both sides it has the determinant $1$. With the unit $2$ in the target the determinant is $\frac12$. So (c) is false for "the determinant of a map between two spaces". See [[lin.volume.false-two-spaces]].
+
+  *The good position may be out of reach.* An invertible linear map cannot carry $(1:0:0)$, $(0:1:0)$, $(1:1:0)$ to $(1:0:0)$, $(0:1:0)$, $(0:0:1)$, because the first three points lie on one line and the others do not. See [[grp.linear.false-pgl3-three-transitive]].
+
+  *Not the same*
+
+  Can one go back from the new description to the old one? If not, something was forgotten: see [[tech.send-it-through-a-map]]. Is the thing itself changed, and not only its description? Then it is [[tech.correct-it-by-a-known-element]]. If one only divides by the size, see [[tech.scale-to-size-one]].
+
+  *Try it*
+
+  - [[geo.infinity.desargues]]: two triangles are seen from one point. A point is given by a vector, and only up to a factor. How would you use this freedom?
+  - [[nt.continued-fractions.closest]]: a fraction $\frac pq$ is compared with a convergent $\frac{p_k}{q_k}$. Which two numbers describe the pair $(p,q)$ better than $p$ and $q$ do?
+  - [[lin.spectral.positive]]: a positive operator is $S^*S$ for some $S$. For which matrices can you write down such an $S$ at once?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.complex-dynamics.newton.proof
+- ana.integral.gaussian.proof-by-polar-coordinates
+- fld.extensions.quadratic.proof
+- geo.infinity.desargues
+- geo.projective.quadrilateral.proof
+- grp.linear.false-pgl3-three-transitive
+- grp.permutations.power-of-a-cycle.proof-model-the-cycle-as-addition-mod-k
+- lin.bases.false-one-basis
+- lin.charpoly.trace-sum.proof
+- lin.spectral.positive
+- lin.volume.false-two-spaces
+- nt.continued-fractions.closest
+- tech.correct-it-by-a-known-element
+- tech.scale-to-size-one
+- tech.send-it-through-a-map
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.choose-coordinates-that-fit
+  name: Choose coordinates that fit
+  cue: The answer does not depend on how the thing is described, and the given description is awkward.
+  move: The same thing can be described in many ways. Choose the description in which the question becomes easy.
+  near:
+  - tech.send-it-through-a-map
+  - tech.correct-it-by-a-known-element
+  - tech.scale-to-size-one
+relations:
+- relation: confusable-with
+  target: tech.send-it-through-a-map
+  reason: There a map may forget something, and less remains to be seen. Here nothing is forgotten, and one can go back
+    from the new description to the old one.
+- relation: confusable-with
+  target: tech.correct-it-by-a-known-element
+  reason: There the element itself is changed, and the change is undone at the end. Here the element stays, and only
+    its description changes.
+- relation: confusable-with
+  target: tech.scale-to-size-one
+  reason: There only one kind of freedom is used, a factor. One divides by the size.

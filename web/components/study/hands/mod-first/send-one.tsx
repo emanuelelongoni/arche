@@ -1,0 +1,50 @@
+"use client";
+
+import { useState } from "react";
+import { Choose, Scrub } from "../kit";
+import { and, gcd, mod, upTo } from "../ring-quotient/integers";
+import "../ring-quotient/cells.css";
+
+const GIVEN = [
+  { n: 6, m: 9, x: 3 },
+  { n: 6, m: 9, x: 2 },
+  { n: 4, m: 12, x: 9 },
+  { n: 5, m: 7, x: 1 },
+];
+
+/** A map from one clock to another that respects sums: it is known by where 1 goes, and not every place is allowed. */
+export default function SendOne() {
+  const [{ n, m, x }, set] = useState(GIVEN[0]);
+  const g = gcd(n, m);
+  const end = mod(n * x, m);
+  const good = upTo(g).map((k) => (k * m) / g);
+  return (
+    <>
+      <p>
+        From a clock with <Scrub value={n} min={1} max={12} label="The hours of the first clock" on={(v) => set({ n: v, m, x })} /> hours to one with <Scrub value={m} min={1} max={24} label="The hours of the second clock" on={(v) => set({ n, m: v, x: Math.min(x, v - 1) })} />. Let 1 go to <Scrub value={x} min={0} max={m - 1} label="Where 1 goes" on={(v) => set({ n, m, x: v })} />. Then the others must go to
+      </p>
+      <Choose names={GIVEN.map((v) => `${v.n} to ${v.m}, by ${v.x}`)} at={GIVEN.findIndex((v) => v.n === n && v.m === m && v.x === x)} on={(i) => set(GIVEN[i])} label="A map to begin with" />
+      <div className="places" style={{ "--n": 13, "--few": 5 } as React.CSSProperties}>
+        {upTo(n + 1).map((k) => (
+          <span key={k} data-on={k === n ? (end ? "none" : "full") : "part"}>
+            <span>
+              {k === n ? `${k} = 0` : k}
+              <small>↦ {mod(k * x, m)}</small>
+            </span>
+          </span>
+        ))}
+      </div>
+      <div className="duo__say" aria-live="polite" style={{ "--say": "8em" } as React.CSSProperties}>
+        <p className="big">{end ? "This does not make sense." : "This is a linear map."}</p>
+        <p>
+          {end
+            ? `On the first clock ${n} is the hour 0, which must go to 0. But ${n} · ${x} = ${n * x} is the hour ${end} of the second clock.`
+            : `${n} kills the hour 1 of the first clock, and it kills ${x} too, for ${n} · ${x} = ${n * x} is 0 on the second clock.`}
+        </p>
+        <p>
+          {g === 1 ? "Here 1 can go only to 0. There is only the map that sends everything to 0." : `Here 1 can go to ${g > 8 ? `the ${g} multiples of ${m / g}` : and(good)}. So there are ${g} linear maps.`}
+        </p>
+      </div>
+    </>
+  );
+}

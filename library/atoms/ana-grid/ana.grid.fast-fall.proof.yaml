@@ -1,0 +1,56 @@
+id: ana.grid.fast-fall.proof
+kind: proof
+cluster: ana-grid
+status: draft
+title: Move the path of integration
+gist: The integral for a coefficient does not change if the path is moved up or down, and there the wave itself
+  is small.
+body: |-
+  *The idea*
+
+  On the line at the height $-b$ the function $e^{-\mathrm ijz}$ has the absolute value $e^{-jb}$.
+
+  *The argument*
+
+  *Step 1.* We have $|c_j|\le Me^{-a|j|}$. Let $j\ge0$ and $0<b<a$. The integral of $f(z)e^{-\mathrm ijz}$ over the border of the rectangle with the corners $0$, $2\pi$, $2\pi-\mathrm ib$, $-\mathrm ib$ is $0$ by Cauchy's theorem. The two upright sides cancel because of the period. So
+  $$c_j=\frac1{2\pi}\int_0^{2\pi}f(x-\mathrm ib)\,e^{-\mathrm ijx}e^{-jb}\,dx,$$
+  and $|c_j|\le Me^{-jb}$. Let $b$ tend to $a$. For $j<0$ go up instead.
+
+  *Step 2.* The bound for the error follows. By [[ana.grid.aliasing]] the error is at most
+  $$2\sum_{|j|>n}|c_j|\le4M\sum_{j>n}e^{-aj}=4M\,\frac{e^{-a(n+1)}}{1-e^{-a}}=\frac{4M}{e^a-1}\,e^{-an}.$$
+  $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.grid.fast-fall
+requires:
+- atom: ana.grid.aliasing
+  capability: apply
+  reason: The error is at most twice the sum of the coefficients that are left out.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $|c_j|\le Me^{-a|j|}$.
+  title: The coefficients
+- id: s2
+  output: The bound for the error follows.
+  title: The error
+  after:
+  - s1
+hypotheses:
+- hypothesis: The function is holomorphic and bounded in the strip
+  used_in:
+  - s1
+- hypothesis: It has the period 2π in the strip
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaGridComputation1/FastFall.lean
+  declaration: Arche.Lessons.Astra.AnaGridComputation1.FastFall.certificate
+  scope: Both bounds by contour shift, a limit to the strip edge, and summing both geometric tails using the proved
+    grid error estimate.

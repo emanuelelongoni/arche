@@ -1,0 +1,22 @@
+id: ana.pieces.string-exact
+kind: statement
+cluster: ana-pieces
+status: draft
+title: A string that is right at the corners
+gist: If the shape of a loaded string is calculated with straight pieces, the corners lie exactly on the true shape, however
+  few there are.
+body: |-
+  Let $f:[0,1]\to\mathbb R$ be continuous, and let $u$ be the twice continuously differentiable function with $-u''=f$ and $u(0)=u(1)=0$. Let $0=x_0<x_1<\dots<x_m=1$ with $m\ge1$, and let $V$ be the space of the continuous functions on $[0,1]$ that are $0$ at $0$ and $1$ and straight on each $[x_{i-1},x_i]$. There is exactly one $u_V\in V$ with
+  $$\int_0^1u_V'v'\,dx=\int_0^1fv\,dx\qquad\text{for all }v\in V.$$
+
+  (a) $u_V(x_i)=u(x_i)$ for all $i$.
+
+  (b) Let $h$ be the length of the longest piece and $|f|\le M$. Then $|u-u_V|\le\frac{Mh^2}8$ everywhere, and $|u'-u_V'|\le\frac{Mh}2$ inside each piece.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ode.boundary
+  capability: read
+  reason: Know the loaded string.

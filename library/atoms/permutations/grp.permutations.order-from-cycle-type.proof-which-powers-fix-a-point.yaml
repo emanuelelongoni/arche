@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof B of the order theorem: ask which powers fix each point.**
+  **Proof of the order theorem: ask which powers fix each point.**
 
   *Idea.* A permutation is the identity when it fixes every point. A point in a cycle of length $k$ comes back to itself under $\sigma^m$ exactly when $k$ divides $m$.
 
@@ -39,3 +39,10 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: Identify the order as the least positive common multiple.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Orders.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Orders.whichPowersFixAPoint
+  scope: 'Same formal statement as the proof that powers the cycles separately. The proof never powers the factors:
+    it shows that σ advances the entries of each cycle of length at least 2 by one place, that σ^m returns such
+    an entry iff the length divides m, by the induction for a cycle run with σ, and that σ^m = 1 iff every point
+    is fixed; points moved by no factor are fixed points.'

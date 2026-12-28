@@ -1,0 +1,26 @@
+id: grp.portrait.polygon-relabellings
+kind: statement
+cluster: grp-portraits
+status: draft
+title: The relabellings of a polygon
+gist: The permutations of the corners that carry the group of a polygon to itself are the maps that multiply by
+  a unit and add a constant.
+body: |-
+  Let $n\ge3$, and let $D_n$ be the group of the $2n$ permutations $x\mapsto\pm x+b$ of the corners $\mathbb Z/n$ ([[grp.zoo.dn-vertex-labelling]]).
+
+  (a) A permutation $\pi$ of $\mathbb Z/n$ satisfies $\pi D_n\pi^{-1}=D_n$ if and only if there are a unit $a$ modulo $n$ and some $b\in\mathbb Z/n$ with $\pi(x)=ax+b$ for all $x$. So there are $n\varphi(n)$ relabellings, and $2n$ of them lie in $D_n$.
+
+  (b) If $n$ is odd, different relabellings give different automorphisms, and every automorphism of $D_n$ is visible on the corners.
+
+  (c) If $n$ is even, each visible automorphism comes from exactly two relabellings, and exactly half of the automorphisms of $D_n$ are visible on the corners.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.zoo.dn-vertex-labelling
+  capability: apply
+  reason: The group consists of the maps $x\mapsto\pm x+b$ on the corners.
+- atom: grp.portrait.relabelling
+  capability: read
+  reason: Relabellings and visible automorphisms are determined here for polygons.

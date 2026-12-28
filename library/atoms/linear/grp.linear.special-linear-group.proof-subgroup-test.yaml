@@ -26,8 +26,13 @@ proves: grp.linear.special-linear-group-subgroup
 requires:
 - atom: grp.linear.determinant-laws
   capability: apply
-  reason: Use multiplicativity and the value on the identity to preserve determinant one under products and
-    inverses.
+  reason: Use multiplicativity and the value on the identity to preserve determinant one under products and inverses.
 - atom: grp.foundations.subgroup
   capability: apply
   reason: Conclude that determinant-one matrices form a subgroup.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/SpecialLinear.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.SpecialLinear.subgroup
+  scope: 'For every field F and every n, some subgroup of GL_n(F) has as its elements exactly the matrices of determinant
+    1. As in the atom: det I = 1, the product rule gives closure, and det A det A^-1 = det I = 1 gives inverses.
+    The product rule for determinants is Mathlib''s, as the prose cites it.'

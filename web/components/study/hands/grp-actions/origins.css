@@ -1,0 +1,43 @@
+.origins path {
+  fill: none;
+  stroke-width: 2;
+}
+.origins .side {
+  stroke: var(--ink-5);
+  stroke-width: 1.4;
+}
+.origins .from-a {
+  stroke: var(--canopy);
+}
+.origins .from-b {
+  stroke: var(--other);
+  stroke-dasharray: 7 5;
+}
+.origins .corner {
+  fill: var(--ink);
+}
+.regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.regions span {
+  padding: 3px 9px;
+  font-size: 16px;
+  color: var(--ink-4);
+  border: 1px dashed var(--rule-strong);
+  border-radius: 9px;
+}
+.regions [data-on] {
+  color: var(--air);
+  background: var(--canopy);
+  border-color: var(--canopy);
+}
+/* The names stay legible where a line passes behind them, and a name never catches a press meant for a point. */
+.origins .cap {
+  paint-order: stroke;
+  stroke: var(--field);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}

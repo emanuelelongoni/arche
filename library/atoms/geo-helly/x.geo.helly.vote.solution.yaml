@@ -1,0 +1,47 @@
+id: x.geo.helly.vote.solution
+kind: solution
+cluster: geo-helly
+status: draft
+title: Those who prefer another place
+gist: The people who are nearer to y than to c live in an open half-space without c.
+body: |-
+  *The answer*
+
+  (b) The point $c$ of [[geo.helly.middle]] has this property.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $p$ be a place. The three side lines of the triangle have no common point. So $p$ is not on one of them, say not on the line $AB$. Let $q$ be the foot of the perpendicular from $p$ to this line. By the theorem of Pythagoras $q$ is nearer to $A$ and to $B$ than $p$. So $q$ gets at least two votes, and $p$ gets at most one.
+
+  *Step 2.* Part (b) holds. Let $c$ be as in [[geo.helly.middle]], and let $y\ne c$. A point $x$ is nearer to $y$ than to $c$ exactly if $|x-y|^2<|x-c|^2$, that is, $2x\cdot(y-c)>|y|^2-|c|^2$. The points that do not satisfy this form a closed half-space, and it contains $c$. So at least $\frac n{d+1}$ of the people live there and do not vote for $y$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.helly.vote
+requires:
+- atom: geo.helly.middle
+  capability: apply
+  reason: It gives a place with many points in every half-space around it.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A triangle
+- id: s2
+  output: Part (b) holds.
+  title: The place
+lean:
+  path: lean/Arche/Lessons/Next/N10Helly/Vote.lean
+  declaration: Arche.Lessons.Next.N10Helly.Vote.vote
+  scope: 'Both parts of the problem, (b) along the prose. The prose proof of (a) is one part of the theorem: some
+    side line does not contain p, and the foot of the perpendicular from p to it is nearer to the two corners on
+    it than p, so it gets at least two votes and p at most one (this last count is not written out for the foot).
+    For (a) itself the Lean theorem proves more than the problem asks: there is a place with exactly two votes,
+    while p gets at most one. For this the proof takes another point than the foot if p is more than twice as far
+    from the side line as the third corner, namely the mirror image of p in the parallel through that corner. That
+    the foot can get three votes is shown for p = (10,10) and the triangle (0,0), (1,0), (0,1).'

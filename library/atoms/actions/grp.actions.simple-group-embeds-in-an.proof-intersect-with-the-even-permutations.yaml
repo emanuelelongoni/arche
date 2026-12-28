@@ -46,17 +46,16 @@ annotations:
   - '[[grp.actions.n-factorial]], [[grp.homs.simple-group]], [[grp.permutations.sign]], [[grp.permutations.alternating-group]],
     [[grp.cosets.lagrange]].'
   packaging:
-  - 'Direct. The technique is [[tech.list-the-possible-kernels]], used twice. The slug of this proof describes
-    the second use in other words: $\psi(G) \cap A_n$ is a normal subgroup of $\psi(G)$ of index $1$ or
-    $2$, and index $2$ is impossible in a simple group with more than two elements.'
+  - 'Direct. The technique is [[tech.list-the-possible-kernels]], used twice. The slug of this proof describes the
+    second use in other words: $\psi(G) \cap A_n$ is a normal subgroup of $\psi(G)$ of index $1$ or $2$, and index
+    $2$ is impossible in a simple group with more than two elements.'
 requires:
 - atom: grp.actions.n-factorial
   capability: apply
   reason: Use the coset representation whose kernel is the proper core and whose image lies in S_n.
 - atom: grp.homs.simple-group
   capability: apply
-  reason: Restrict the kernel of each representation of the simple group to the trivial subgroup or all
-    of G.
+  reason: Restrict the kernel of each representation of the simple group to the trivial subgroup or all of G.
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: Use normality of the kernel of the composite with the sign.
@@ -69,3 +68,10 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Deduce divisibility from the inclusion of the isomorphic image in A_n.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/SimpleGroupIndex.lean
+  declaration: Arche.Lessons.Catalogue.Actions.SimpleGroupIndex.intersectWithEvenPermutations
+  scope: 'For a simple group with more than two elements, not assumed finite, and a subgroup of finite index n >
+    1: an isomorphism with a subgroup of the alternating group on n labels, finiteness, and divisibility of n!/2
+    by the order. As in the prose, the kernel of the coset action and the kernel of its composite with the sign
+    are tested by simplicity. The closing remarks on where each hypothesis is used are not formalised.'

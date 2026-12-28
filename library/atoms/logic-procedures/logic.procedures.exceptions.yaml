@@ -1,0 +1,18 @@
+id: logic.procedures.exceptions
+kind: statement
+cluster: logic-procedures
+status: draft
+title: Finitely many exceptions do not matter
+gist: Finitely many answers can be written into a program, so only infinitely many cases can make a question undecidable.
+body: |-
+  (a) Let $S\subseteq\mathbb N$ be decidable, and let $S'\subseteq\mathbb N$ be a set such that only finitely many numbers belong to exactly one of the sets $S$ and $S'$. Then $S'$ is decidable. In particular all finite sets are decidable.
+
+  (b) Let $S\subseteq\mathbb N$ be a set such that $n\in S$ whenever $n+1\in S$. Then $S$ is decidable.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Know decidable sets.

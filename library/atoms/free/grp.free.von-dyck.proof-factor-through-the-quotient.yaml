@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof A of von Dyck's theorem: extend to the free group, then factor through the quotient.**
+  **Proof of von Dyck's theorem: extend to the free group, then factor through the quotient.**
 
   *Idea.* The map $\varphi$ extends to a homomorphism out of $F(X)$ with no condition at all. Its kernel is a normal subgroup; it contains $R$ exactly when the relators go to $e$; and then it contains the normal closure $N$, so the homomorphism passes to $F(X)/N$.
 
@@ -22,23 +22,23 @@ source:
   last: 255
 cited_uses:
 - atom: grp.cosets.normal-closure
-  citation: '[[grp.free.universal-property]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-closure]],
-    [[grp.homs.homomorphism]], [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
+  citation: '[[grp.free.universal-property]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-closure]], [[grp.homs.homomorphism]],
+    [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
 - atom: grp.cosets.quotient-group
-  citation: '[[grp.free.universal-property]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-closure]],
-    [[grp.homs.homomorphism]], [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
+  citation: '[[grp.free.universal-property]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-closure]], [[grp.homs.homomorphism]],
+    [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
 - atom: grp.foundations.check-on-generators
-  citation: '[[grp.free.universal-property]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-closure]],
-    [[grp.homs.homomorphism]], [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
+  citation: '[[grp.free.universal-property]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-closure]], [[grp.homs.homomorphism]],
+    [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
 - atom: grp.free.universal-property
-  citation: '[[grp.free.universal-property]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-closure]],
-    [[grp.homs.homomorphism]], [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
+  citation: '[[grp.free.universal-property]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-closure]], [[grp.homs.homomorphism]],
+    [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
 - atom: grp.homs.homomorphism
-  citation: '[[grp.free.universal-property]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-closure]],
-    [[grp.homs.homomorphism]], [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
+  citation: '[[grp.free.universal-property]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-closure]], [[grp.homs.homomorphism]],
+    [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
 - atom: grp.homs.quotient-universal-property
-  citation: '[[grp.free.universal-property]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-closure]],
-    [[grp.homs.homomorphism]], [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
+  citation: '[[grp.free.universal-property]], [[grp.cosets.quotient-group]], [[grp.cosets.normal-closure]], [[grp.homs.homomorphism]],
+    [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
 proves: grp.free.von-dyck
 scope_review: reconciled
 references:
@@ -54,6 +54,17 @@ annotations:
     [[grp.homs.quotient-universal-property]], [[grp.foundations.check-on-generators]].'
   packaging:
   - Direct, in both directions; uniqueness from generators.
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: G is F(X)/N. The homomorphism from the free group F(X) to H sends every relator to e, so its kernel
+    contains the normal closure N, and it passes to the quotient G.
+  distance: 1
+  span: whole
+- atom: tech.extend-from-a-free-basis
+  citation: The images φ(x) are first used to define a homomorphism on the free group F(X), where nothing has to
+    be checked. The relators come in only afterwards.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.free.presentation
   capability: apply
@@ -70,3 +81,7 @@ requires:
 - atom: grp.homs.determined-on-generators
   capability: apply
   reason: Verify uniqueness from the generating images of the free symbols.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeVonDyck1/Factor.lean
+  declaration: Arche.Lessons.Astra.FreeVonDyck1.Factor.certificate
+  scope: Free lift and normal closure inside its kernel give the quotient map. Same full statement as the word proof.

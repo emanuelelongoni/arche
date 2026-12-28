@@ -2,13 +2,13 @@ id: grp.actions.rotation-group-orders.proof-use-duality-and-the-three-rotation-m
 kind: proof
 cluster: actions
 status: draft
-body: 'The three exhibited faithful permutation models have orders 12, 24 and 60. Passing to the regular
-  dual by taking the face centres preserves the rotation group: a rotation of the original permutes its
-  face centres, and applying duality again recovers the original up to scaling. This gives the octahedral
-  and dodecahedral orders. The edge counts are 6, 12, 12, 30 and 30. For the dodecahedron, turning through
-  a fifth of a turn about opposite pentagonal face centres or a third of a turn about opposite three-face
-  vertices preserves the solid; half turns exchange the endpoints of opposite edges. These axes give 6·4
-  + 10·2 + 15·1 distinct nonidentity rotations and exhaust the 59 available.'
+body: 'The three exhibited faithful permutation models have orders 12, 24 and 60. Passing to the regular dual by
+  taking the face centres preserves the rotation group: a rotation of the original permutes its face centres, and
+  applying duality again recovers the original up to scaling. This gives the octahedral and dodecahedral orders.
+  The edge counts are 6, 12, 12, 30 and 30. For the dodecahedron, turning through a fifth of a turn about opposite
+  pentagonal face centres or a third of a turn about opposite three-face vertices preserves the solid; half turns
+  exchange the endpoints of opposite edges. These axes give 6·4 + 10·2 + 15·1 distinct nonidentity rotations and
+  exhaust the 59 available.'
 source:
   path: migration/source/blueprint/grp.actions.yaml
 references: []
@@ -24,3 +24,14 @@ requires:
   capability: apply
 proves: grp.actions.rotation-group-orders
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/SolidRotationOrders.lean
+  declaration: Arche.Lessons.Catalogue.Actions.SolidRotationOrders.rotationGroupOrders
+  scope: For the five solids with the standard coordinates, the vertices of the dodecahedron being, up to scale,
+    the face centres of the icosahedron. The orders 12, 24, 60 come from the certified permutation models; the octahedron
+    and the dodecahedron follow because dual solids have the same rotations, which is checked on coordinates and
+    not by a general duality argument. Edges and faces are defined by supporting planes, and the edges are counted
+    as 6, 12, 12, 30, 30, half the order each time. The dodecahedron has 6 face axes, 10 vertex axes and 15 edge
+    axes, with cyclic groups of rotations of orders 5, 3, 2; these contain 24, 20, 15 rotations and exhaust those
+    other than the identity. Orders of these cyclic groups stand for the angles of the prose. That the five sets
+    of points are regular solids, and that every regular solid is similar to one of them, is taken as known.

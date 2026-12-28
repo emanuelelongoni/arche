@@ -1,0 +1,39 @@
+id: comb.degrees.false-even-sum.witness
+kind: witness
+cluster: comb-degrees
+status: draft
+title: Four who know too many
+gist: The list 4,4,4,4,1,1 has the sum 18, but four people cannot have so many friends if the two others have only
+  one each.
+body: |-
+  *The example*
+
+  Take $n=6$ and the numbers $4,4,4,4,1,1$. Their sum is $18$, the largest possible degree $5$ does not occur, and neither does $0$. Suppose that a graph has these degrees, and let $S$ be the set of the four vertices of degree $4$. The degrees in $S$ have the sum $16$. This sum counts each edge inside $S$ twice and each edge that leaves $S$ once. There are at most $6$ edges inside $S$, and at most $2$ edges leave $S$, because the two other vertices have the degree $1$. So the sum is at most $12+2=14$. This is a contradiction.
+
+  *Where the argument breaks*
+
+  Every condition of the claim looks at one or two numbers or at the whole sum. The list fails because of a group of vertices. Its members can use only each other and what the others offer them. By [[comb.degrees.erdos-gallai]] this is the only thing that can go wrong with an even sum.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: comb.degrees.false-even-sum
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: Each edge has two ends.
+- atom: comb.degrees.erdos-gallai
+  capability: compare
+  reason: It says which groups have to be looked at.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N7Degrees/Gallai.lean
+  declaration: Arche.Lessons.Next.N7Degrees.Gallai.falseEvenSum
+  scope: 'The claim is refuted by the list 4, 4, 4, 4, 1, 1: the sum is 18, neither 0 nor 5 occurs, and no graph
+    has these degrees. The contradiction is the count of the prose, 16 against at most 12 + 2, where the bound 12
+    is found as 4 times 3 instead of twice the number of edges inside S. The remarks under "Where the argument breaks"
+    are not formalised.'

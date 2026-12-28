@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof B of statements 2 and 4: fixed points are roots of a quadratic.**
+  **Proof of statements 2 and 4: fixed points are roots of a quadratic.**
 
   *Idea.* $z = (az + b)/(cz + d)$ clears to a quadratic equation in $z$; when its leading coefficient vanishes it becomes linear and $\infty$ is fixed instead.
 
@@ -32,3 +32,9 @@ requires:
 - atom: grp.linear.projective-line-coordinate-action
   capability: apply
   reason: Clear the fractional linear denominator at a finite fixed point and determine when infinity is fixed.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearProjectiveLine1/Fixed.lean
+  declaration: Arche.Lessons.Astra.LinearProjectiveLine1.Fixed.quadratic
+  scope: For any invertible representative, the finite fixed-point equation and infinity criterion, both discriminant
+    expressions, the two-point upper bound in every characteristic for nonidentity classes, and the exact classification
+    by squares outside characteristic two.

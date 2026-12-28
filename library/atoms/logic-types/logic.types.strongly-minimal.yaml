@@ -2,38 +2,31 @@ id: logic.types.strongly-minimal
 kind: statement
 cluster: logic-types
 status: draft
-title: Theories in which one can count dimensions
-gist: If every definable set of elements is finite or has a finite complement, each model has a dimension that determines
-  it.
+title: Strongly minimal theories are categorical in every uncountable size
+gist: When every definable set of elements is finite or cofinite, the algebraic closure behaves like a span in linear
+  algebra, and an uncountable model is determined by its dimension.
 body: |-
-  Let $T$ be a complete theory in a countable language, all of whose models are infinite. $T$ is called *strongly minimal* if for every model $M$ of $T$, every formula $\varphi(x,y_1,\ldots,y_m)$ and every $c\in M^m$ the set
-  $$\varphi(M,c)=\{x\in M:M\models\varphi(x,c)\}$$
-  is finite or has a finite complement in $M$.
+  Let $L$ be a countable language and $T$ a complete $L$-theory with infinite models. $T$ is *strongly minimal* if for every model $M$ of $T$, every formula $\varphi(x,y_1,\ldots,y_k)$ and all $b_1,\ldots,b_k\in M$ the set $\varphi(M,\bar b)=\{a\in M:M\models\varphi(a,\bar b)\}$ is finite or its complement in $M$ is finite.
 
-  Let $M$ be a model of a strongly minimal theory $T$. For $A\subseteq M$ let $\operatorname{acl}(A)$ be the union of all finite sets $\varphi(M,c)$, where $c$ consists of elements of $A$. A set $B\subseteq M$ is *independent* if $b\notin\operatorname{acl}(B\setminus\{b\})$ for all $b\in B$. An independent set $B$ with $\operatorname{acl}(B)=M$ is a *basis* of $M$.
+  For $A\subseteq M$ let $\operatorname{acl}(A)$, the *algebraic closure*, be the set of the $a\in M$ for which there is a formula $\varphi(x,\bar c)$ with parameters $\bar c$ from $A$ such that $\varphi(M,\bar c)$ is finite and contains $a$. A set $A\subseteq M$ is *independent* if no $a\in A$ lies in $\operatorname{acl}(A\setminus\{a\})$.
 
-  (a) (Exchange) If $A\subseteq M$ and $b,c\in M$ with $c\in\operatorname{acl}(A\cup\{b\})$ and $c\notin\operatorname{acl}(A)$, then $b\in\operatorname{acl}(A\cup\{c\})$.
+  Let $T$ be strongly minimal and $M$ a model.
 
-  (b) $M$ has a basis, and any two bases have the same cardinality. It is called the *dimension* of $M$.
+  (a) (Exchange) For $A\subseteq M$ and $a,b\in M$: if $a\in\operatorname{acl}(A\cup\{b\})$ and $a\notin\operatorname{acl}(A)$, then $b\in\operatorname{acl}(A\cup\{a\})$.
 
-  (c) Two models of $T$ with the same dimension are isomorphic.
+  (b) $M$ has an independent subset $B$ with $\operatorname{acl}(B)=M$. If $M$ is uncountable, every such $B$ has $|B|=|M|$.
 
-  (d) For every uncountable cardinal $\kappa$ the theory $T$ has a model with $\kappa$ elements, and any two such models are isomorphic.
+  (c) $T$ is $\kappa$-categorical for every uncountable cardinal $\kappa$.
 
-  *Examples*
-
-  The theory of infinite vector spaces over a fixed countable field $K$, with a function symbol for the multiplication by each element of $K$, is strongly minimal. Here $\operatorname{acl}(A)$ is the subspace that $A$ generates. The theory $ACF_p$ of the algebraically closed fields of characteristic $p$ is strongly minimal, and there the dimension is the transcendence degree.
+  Examples are the theory of algebraically closed fields of a fixed characteristic, where $\operatorname{acl}$ is the relative algebraic closure and $|B|$ the transcendence degree, the theory of infinite vector spaces over a fixed countable field, and the theory of an infinite set without structure.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true
 references: []
 requires:
-- atom: logic.types.type
-  capability: read
-  reason: Use formulas with parameters and the description of an element by all formulas that hold for it.
 - atom: logic.models.structure
   capability: read
-  reason: Use structures, complete theories and elementary substructures.
-parts:
-- id: examples
-  title: Examples
+  reason: Know formulas with parameters, models and elementary substructures.
+- atom: logic.models.compactness
+  capability: read
+  reason: Know that a finitely satisfiable set of sentences has a model.

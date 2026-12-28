@@ -40,8 +40,8 @@ references:
 - grp.foundations.order-of-element
 annotations:
   uses_note:
-  - '[[grp.abelian.exponent-of-a-group]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]].
-    The exponent theorem is not used: the hypothesis supplies $u$.'
+  - '[[grp.abelian.exponent-of-a-group]], [[grp.foundations.order-of-element]], [[grp.cosets.quotient-group]]. The
+    exponent theorem is not used: the hypothesis supplies $u$.'
   packaging:
   - 'Direct: the element is constructed.'
 requires:
@@ -50,9 +50,15 @@ requires:
   reason: The exponent kills every element and therefore every coset.
 - atom: grp.cosets.quotient-group
   capability: apply
-  reason: Taking powers in the quotient determines whether a power of a representative lies in the cyclic
-    subgroup.
+  reason: Taking powers in the quotient determines whether a power of a representative lies in the cyclic subgroup.
 - atom: grp.foundations.order-of-element
   capability: apply
-  reason: Divisibility of exponents makes the needed correction a power of the chosen generator and forces
-    the exact lift order.
+  reason: Divisibility of exponents makes the needed correction a power of the chosen generator and forces the exact
+    lift order.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/LiftCosets.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.LiftCosets.lift_coset
+  scope: 'For a finite CommGroup G, u of order Monoid.exponent G, and b whose coset has order n in G/⟨u⟩: n divides
+    the exponent, and the coset of b contains an element of order n. The proof is the one of the atom: b^n = u^k,
+    raising to the power E/n gives n | k, and b u^(-t) with k = tn has order n. The example in C_4 and the comparison
+    with p-groups in the second paragraph are left out.'

@@ -1,0 +1,87 @@
+/* The game with the boxes: a plan on the left, what becomes of it on the right. */
+.plate .og {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: start;
+}
+.plate .og-person + .og-person {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--canopy) 18%, transparent);
+}
+.plate .og-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 4px;
+}
+.plate .og-line--then {
+  padding-left: 18px;
+  color: var(--ink-3);
+}
+.plate .og-line .choose {
+  flex: none;
+  margin: 0;
+}
+.plate .og-line .choose button {
+  min-width: 40px;
+  padding-inline: 8px;
+}
+.plate .og-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-feature-settings: "lnum";
+}
+.plate .og-table :is(th, td) {
+  padding: 7px 8px 7px 0;
+  text-align: left;
+  vertical-align: middle;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--canopy) 18%, transparent);
+}
+.plate .og-table th {
+  font-size: 15px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--ink-3);
+}
+.plate .og-box {
+  display: inline-block;
+  width: 27px;
+  margin-right: 4px;
+  line-height: 27px;
+  text-align: center;
+  background: var(--air-2);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--sage);
+}
+.plate .og-turn {
+  white-space: nowrap;
+}
+.plate .og-turn + .og-turn {
+  margin-left: 7px;
+  padding-left: 8px;
+  border-left: 2px solid var(--canopy);
+}
+.plate .og-good {
+  color: var(--ink);
+}
+.plate .og-bad {
+  color: var(--miss);
+}
+.plate .og-say {
+  --say: 9.4em;
+  margin-top: 16px;
+}
+@media (max-width: 999.98px) {
+  .plate .og {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .plate .og-say {
+    --say: 12.5em;
+  }
+}

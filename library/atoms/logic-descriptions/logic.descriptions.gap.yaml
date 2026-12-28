@@ -1,0 +1,23 @@
+id: logic.descriptions.gap
+kind: definition
+cluster: logic-descriptions
+status: draft
+title: Sentences with gaps
+gist: A sentence may be true, false or neither in a situation, and what it presupposes is what must hold for it
+  to be one of the two.
+body: |-
+  Let $\Omega$ be a set, whose elements are called *situations*. A *sentence with gaps* is a map $S:\Omega\to\{1,0,*\}$. In the situation $w$ the sentence is *true* if $S(w)=1$, *false* if $S(w)=0$, and *neither* if $S(w)=*$. If the value $*$ does not occur, $S$ *has no gap*.
+
+  *The denial* $\overline S$ is false where $S$ is true, true where $S$ is false, and neither where $S$ is neither.
+
+  Let $P\subseteq\Omega$ be the set of the situations in which some condition holds. The sentence $S$ *presupposes* $P$ if $S(w)\neq *$ holds only for $w\in P$.
+
+  *Example.* Let $\Omega$ consist of the situations in which a country has no king, one king who is bald, or one king who is not bald. The sentence that is neither in the first, true in the second and false in the third presupposes that there is a king, and so does its denial.
+source:
+  path: docs/proposals/philosophy/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.values
+  capability: recognise
+  reason: For sentences without a gap the denial is the one in the table for "not".

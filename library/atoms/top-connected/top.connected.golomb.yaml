@@ -1,0 +1,31 @@
+id: top.connected.golomb
+kind: statement
+cluster: top-connected
+status: draft
+title: Countably many points in one piece
+gist: Progressions whose first term and step have no common factor give the positive integers a topology that separates
+  points by open sets and in which every continuous real function is constant.
+body: |-
+  Let $\mathbb N^+$ be the set of the positive integers. For $a,b\in\mathbb N^+$ let
+  $$B(a,b)=\{a,\ a+b,\ a+2b,\ \dots\}.$$
+
+  (a) The sets $B(a,b)$ with $\gcd(a,b)=1$ are a base of a topology on $\mathbb N^+$, and with this topology $\mathbb N^+$ is a Hausdorff space.
+
+  (b) Let $\gcd(a,b)=1$. Every multiple $m\in\mathbb N^+$ of $b$ lies in the closure of $B(a,b)$. So the closures of any two nonempty open sets have a common point.
+
+  (c) Every continuous map from this space to a metric space is constant. In particular the space is connected.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.nearness.base-criterion
+  capability: read
+  reason: The topology is given by a base.
+relations:
+- relation: illuminates
+  target: top.nearness.eg-progressions
+  reason: There every progression is open, and here only those whose terms have no common factor with the step.
+- relation: illuminates
+  target: top.sep.cofinite-space
+  reason: That countable connected space is not Hausdorff, and this one is.

@@ -1,0 +1,169 @@
+# What the text states in its own words and no atom was found to hold, with its certificates. A gate on the wires i < j of a list of numbers puts the smaller entry on the wire i and the larger one on the wire j; a network is a finite sequence of gates.
+- id: five
+  place: 'Try five'
+  claim: 'No network with at most four gates sorts every list of four real numbers, and the network with the gates $(1,2), (3,4), (1,3), (2,4), (2,3)$ does.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Sorting.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Sorting.five
+    scope: "Comparison histories give the lower bound. The five specified gates sort by the zero-one theorem."
+- id: gate
+  place: 'Try gate'
+  claim: 'For a network $N$ on $n$ wires and a monotone function $f : \mathbb R \to \mathbb R$, $N(f(x)) = f(N(x))$ for every list $x$ of $n$ real numbers.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Sorting.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Sorting.gate
+    scope: "All monotone maps between linear orders, including real maps."
+- id: zero-one
+  place: 'The law "Zeros and ones are enough"'
+  claim: 'If a network on $n$ wires sorts every list of zeros and ones, then it sorts every list of $n$ elements of any linear order.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Sorting.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Sorting.zero_one
+    scope: "Tests on Fin 2 imply sorted output and preservation of entries by a permutation for any linear order."
+- id: one-list
+  place: 'The law "One list for each length"'
+  claim: 'Let $n \ge 1$, let $X$ be a set with at least $n + 1$ elements that contains $1, \dots, n$, and let $k \ge 0$ and $F : X^n \to X^k$ fit together with every map $f : X \to X$, that is $F(f \circ x) = f \circ F(x)$. Then there is exactly one map $r : \{1, \dots, k\} \to \{1, \dots, n\}$ with $F(x) = x \circ r$ for all $x$. Conversely every such $r$ gives a map that fits.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Lists.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Lists.one_list
+    scope: "Both directions and uniqueness with n distinct labels. A spare element is unnecessary."
+- id: undo
+  place: 'Try undo'
+  claim: 'Let $X$ have at least two elements and let $r$ be a map from $\{1, \dots, n\}$ to itself. The map $x \mapsto x \circ r$ on $X^n$ is injective if and only if $r$ is a permutation.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Lists.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Lists.undo
+    scope: "All lengths and nontrivial sets, in both directions."
+- id: only
+  place: 'Try only'
+  claim: 'A map that assigns to every set of three points of the real plane, not on one line, a point of the plane and commutes with every invertible affine map of the plane is the map that assigns the centroid.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Plane.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Plane.only
+    scope: "All unordered noncollinear triples via cyclic symmetry of the standard triangle and affine transport."
+- id: seventh
+  place: 'Try seventh'
+  claim: 'Let $A, B, C$ be points of the plane, not on one line, $D = B + \frac13(C - B)$, $E = C + \frac13(A - C)$, $F = A + \frac13(B - A)$. The triangle enclosed by the lines $AD$, $BE$ and $CF$ has one seventh of the area of $ABC$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Plane.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Plane.seventh
+    scope: "All three unique line intersections and unsigned area ratio by determinants in arbitrary coordinates."
+- id: pendulum
+  place: 'Try pendulum'
+  claim: 'Let $F : (0, \infty)^3 \to (0, \infty)$ satisfy $c\,F(l, m, g) = F(al, bm, a c^{-2} g)$ for all positive $a, b, c, l, m, g$. Then $F(l, m, g) = F(1, 1, 1)\sqrt{l/g}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Scales.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Scales.pendulum
+    scope: "Scaling from the unit triple to any positive inputs, without needing positivity of the output."
+- id: temperature
+  place: 'Try temperature'
+  claim: 'Let $M : \mathbb R^2 \to \mathbb R$ satisfy $M(ax + b, ay + b) = a\,M(x, y) + b$ for all $a > 0$ and all $b, x, y$. With $c = M(0, 1)$ and $c'' = M(1, 0)$, $M(x, y) = x + (y - x)c$ for $x \le y$ and $M(x, y) = y + (x - y)c''$ for $x \ge y$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Scales.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Scales.temperature
+    scope: "Both weak inequalities, including the common diagonal value."
+- id: increasing
+  place: 'Try increasing'
+  claim: 'Let $M : \mathbb R^2 \to \mathbb R$ satisfy $M(f(x), f(y)) = f(M(x, y))$ for every strictly increasing $f : \mathbb R \to \mathbb R$. Then $M$ is one of the four functions $\min$, $\max$, the first and the second coordinate.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Scales.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Scales.increasing
+    scope: "All strictly increasing changes of variable force one of the four functions, using two cubics and affine changes."
+- id: not-same
+  place: 'Try notsame'
+  claim: 'For a finite set $S$ with at least two elements there is no bijection from the linear orders on $S$ to the permutations of $S$ that commutes with the action of all permutations of $S$, by transport on orders and by conjugation on permutations.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Lists.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Lists.not_same
+    scope: "Transport of linear orders and conjugation on permutations. No finiteness needed."
+- id: joyal
+  place: 'Try joyal'
+  claim: 'For every $n \ge 1$ there are $n^n$ triples of a tree with the vertices $1, \dots, n$ and two of its vertices, not necessarily different.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Trees.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Trees.joyal
+    scope: "Labelled trees with two ordered marks, repetition allowed, by the Arche Joyal equivalence."
+- id: cayley
+  place: 'The law "Cayley''s number"'
+  claim: 'For every $n \ge 1$ there are exactly $n^{n-2}$ trees with the vertices $1, \dots, n$ (for $n = 1$ this number is $1$).'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Trees.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Trees.cayley
+    scope: "All positive orders by cancellation of the marks with the singleton handled separately."
+- id: twins
+  place: 'Try twins'
+  claim: 'Let $n \ge 2$ and let $n$ computers in a ring follow the same step function, which gives the new state from the own state and the states of the left and the right neighbour. If all are in the same state at the beginning, then all are in the same state after every number of steps.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Rings.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Rings.twins
+    scope: "All synchronous steps with arbitrary state type and a constant initial configuration."
+- id: coins
+  place: 'Try coins'
+  claim: 'In each round every player who is left tosses a fair coin, independently. Those with a one stay if there is at least one of them, otherwise nothing changes. The expected number of rounds until one player is left is $2$ for two players and $\frac73$ for three.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Coins.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Coins.certificate
+    scope: "Convergent tail sums over equiprobable bit records, ignoring the third bit while two players remain."
+- id: unknown
+  place: 'Try unknown'
+  claim: 'Let the computers $i$ and $i + n$ in a ring of $2n$ start in the state of the computer $i$ in a ring of $n \ge 2$ and get the same coins in every step as $i$. If all follow the same step function of the own state, the coin and the states of the two neighbours, then after every step $i$ and $i + n$ are in the state of $i$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Rings.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Rings.unknown
+    scope: "Matching states at both copies in the doubled ring at every time for any common step function and coupled coins."
+- id: peel
+  place: 'Try peel'
+  claim: 'If one removes from a finite tree with at least three vertices all vertices of degree one, a non-empty tree is left. So every automorphism of a finite tree with at least one vertex fixes a vertex or maps an edge to itself.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Trees.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Trees.peel
+    scope: "Induced tree after removing all leaves and a common fixed vertex or invariant edge for all automorphisms."
+- id: basket
+  place: 'Try basket'
+  claim: 'Let $V$ be a real vector space and $\beta : V \times V \to \mathbb R$ bilinear with $\beta(gx, gy) = \beta(x, y)$ for every linear automorphism $g$ of $V$. Then $\beta = 0$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Scales.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Scales.basket
+    scope: "All real vector spaces by applying the automorphism that doubles both inputs."
+- id: columns
+  place: 'Try columns'
+  claim: 'If one sorts every row of a finite table of real numbers and then every column, the rows are still sorted.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Sorting.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Sorting.columns
+    scope: "All finite tables over any linear order via threshold counts and sorting permutations."
+- id: necklace
+  place: 'Try necklace'
+  claim: 'Let $c$ be a colouring of $\mathbb Z/n$, $n \ge 1$. The $n$ lists $(c(i), c(i+1), \dots, c(i+n-1))$ are pairwise different if and only if no $d \not\equiv 0$ satisfies $c(i + d) = c(i)$ for all $i$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Rings.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Rings.necklace
+    scope: "Full equivalence with lists indexed by residues, including the one-element ring."
+- id: three
+  place: 'Try three'
+  claim: 'Let $M : \mathbb R^3 \to \mathbb R$ be symmetric and additive, $M(v + w) = M(v) + M(w)$, with $M(ax + b, ay + b, az + b) = a\,M(x, y, z) + b$ for all $a \ne 0$ and all $b$. Then $M(x, y, z) = \frac{x + y + z}3$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSameEverywhere1/Scales.lean
+    declaration: Arche.Lessons.Astra.ClaimsSameEverywhere1.Scales.three
+    scope: "For symmetric additive rules respecting affine changes, only cyclic symmetry and translations are used."

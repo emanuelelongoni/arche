@@ -1,0 +1,99 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Law or accident"
+  claim: In Z/3 and in Z/6 a^3 = a for all a, and (a+b)^3 = a^3 + b^3 for all a, b. In Z/4, (1+1)^4 is not 1^4 + 1^4. In the polynomials over Z/6, (X+1)^3
+    is not X^3 + 1; over Z/3 it is.
+  lean:
+    path: lean/Arche/Developments/ALostMark/Claim1.lean
+    declaration: Arche.Developments.ALostMark.Claim1.certificate
+    scope: Proved as claimed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"A law in prime characteristic" and "Powers of the prime"'
+  claim: Let p be a prime. p divides the binomial coefficient (p choose k) for 0 < k < p. In every commutative ring of characteristic p, (a+b)^(p^k) = a^(p^k)
+    + b^(p^k) for all a, b and k >= 0.
+  lean:
+    path: lean/Arche/Developments/ALostMark/Claim2.lean
+    declaration: Arche.Developments.ALostMark.Claim2.certificate
+    scope: Proved as claimed, for every prime p. The case k = 1 is stated separately.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The numbers in the middle", the translation'
+  claim: Let m, n >= 2. The formula (a+b)^n = a^n + b^n holds in all commutative rings of characteristic m if and only if m divides (n choose i) for all
+    0 < i < n.
+  lean:
+    path: lean/Arche/Developments/ALostMark/Claim3.lean
+    declaration: Arche.Developments.ALostMark.Claim3.certificate
+    scope: Proved as claimed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Are there others?", the two steps'
+  claim: Let q be a prime, n >= 2. If (X+1)^n = X^n + 1 over Z/q, then n is a power q^j with j >= 1. If n = q^j with j >= 1, then q divides (n choose n/q)
+    and q^2 does not. Over Z/3, (X+1)^12 is not X^12 + 1.
+  lean:
+    path: lean/Arche/Developments/ALostMark/Claim4.lean
+    declaration: Arche.Developments.ALostMark.Claim4.certificate
+    scope: Proved as claimed.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"When the wrong formula is a law"'
+  claim: Let m, n >= 2. (a+b)^n = a^n + b^n holds for all elements of all commutative rings of characteristic m if and only if m is a prime and n = m^k
+    with k >= 1. In every ring of characteristic 0 and for every n >= 2, (1+1)^n is not 1 + 1.
+  lean:
+    path: lean/Arche/Developments/ALostMark/Claim5.lean
+    declaration: Arche.Developments.ALostMark.Claim5.certificate
+    scope: Proved as claimed. The part on characteristic 0 is proved for every ring, commutative or not.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The table of clocks
+  claim: 'For 2 <= m, n <= 9 the formula (a+b)^n = a^n + b^n holds for all a, b in Z/m exactly at the marked pairs (m, n): for m = 2 all n, for m = 3 the
+    odd n, for m = 5 n = 5 and 9, for m = 6 the odd n, for m = 7 n = 7, and for m = 4, 8, 9 no n.'
+  lean:
+    path: lean/Arche/Developments/ALostMark/Claim6.lean
+    declaration: Arche.Developments.ALostMark.Claim6.certificate
+    scope: Proved as claimed, by checking all pairs of hours for each of the 64 pairs (m, n). Which marked pairs come from the law is not part of it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Turning instead of calculating"
+  claim: Let p be a prime and S a set of k elements of Z/p with 0 < k < p. If S + d = S for a d in Z/p, then d = 0. So the p translates of S are different.
+    In Z/4 the set {0, 2} has two translates and {0, 1} has four.
+  lean:
+    path: lean/Arche/Developments/ALostMark/Claim7.lean
+    declaration: Arche.Developments.ALostMark.Claim7.certificate
+    scope: Proved as claimed. That the pictures fall into families of p pictures, so that p divides their number, is not part of it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

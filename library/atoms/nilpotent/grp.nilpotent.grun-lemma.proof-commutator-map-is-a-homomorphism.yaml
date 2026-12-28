@@ -3,11 +3,11 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof A of Grün's lemma: the commutator with an element of $Z_2$ is a homomorphism.**
+  **Proof of Grün's lemma: the commutator with an element of $Z_2$ is a homomorphism.**
 
   *Idea.* For $x \in Z_2$, the map $g \mapsto [x, g]$ is a homomorphism from $G$ to the abelian group $Z(G)$, so it kills $G'$; if $G' = G$ it kills everything, and $x$ is central.
 
-  Let $x \in Z_2(G)$ and define $\varphi(g) = [x, g]$. By the element criterion, $\varphi(g) \in Z(G)$ for every $g$. For $g,h\in G$, expanding the right-action commutators gives
+  Let $x \in Z_2(G)$ and define $\varphi(g) = [x, g]$. By the element criterion, $\varphi(g) \in Z(G)$ for every $g$. Here $[a,b]=a^{-1}b^{-1}ab$ and $a^b=b^{-1}ab$, so that $[a,bc]=[a,c]\,[a,b]^c$. For $g,h\in G$ this gives
 
   $$\varphi(gh) = [x, gh] = [x, h]\, [x, g]^h = [x, h]\, [x, g] = [x, g]\, [x, h] = \varphi(g)\, \varphi(h),$$
 
@@ -37,5 +37,10 @@ requires:
   reason: An element of the second upper term has all its commutators in the centre.
 - atom: grp.solvable.derived-subgroup
   capability: apply
-  reason: Every homomorphism to an abelian group kills the derived subgroup, which is the entire perfect
-    group.
+  reason: Every homomorphism to an abelian group kills the derived subgroup, which is the entire perfect group.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/LowerSeriesAgainstUpper.lean
+  declaration: Arche.Lessons.Nilpotent.LowerSeriesAgainstUpper.commutator_map_is_a_homomorphism
+  scope: 'For every group with G = G'': Z_2(G) = Z(G), the centre of G/Z(G) is trivial, and Z_i(G) = Z(G) for all
+    i ≥ 1. As in the prose, g ↦ [x, g] is built as a homomorphism to the centre for x in Z_2(G), its kernel contains
+    G'', and stalling of the upper series gives the last assertion.'

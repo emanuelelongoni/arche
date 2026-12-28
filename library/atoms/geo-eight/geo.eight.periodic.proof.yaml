@@ -1,0 +1,68 @@
+id: geo.eight.periodic.proof
+kind: proof
+cluster: geo-eight
+status: draft
+title: Cut out a good cube and repeat it
+gist: Some cube holds at least as many centres as the average, and with a narrow border around it copies of this
+  cube fill the space.
+body: |-
+  *The idea*
+
+  If one moves a large cube through the space, it contains on average as many centres as the density tells. So some position is at least as good. The centres in this cube are repeated periodically. A border of width $2$ keeps the copies apart, and for a large cube it costs little.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $F=A[0,1)^n$ and let $d$ be the diameter of $F$. The sets $x+F$ with $x\in\Lambda$ are disjoint, cover $\mathbb R^n$, and have the volume $|\det A|$ by [[ana.lebesgue.linear]]. The same holds for $x\in v_j+\Lambda$. The sets $x+F$ with $x\in v_j+\Lambda$ and $|x|\le R$ lie in the ball of radius $R+d$ around $0$, and for $R>d$ they cover the ball of radius $R-d$. So the number of these $x$ is between $\frac{V_n(R-d)^n}{|\det A|}$ and $\frac{V_n(R+d)^n}{|\det A|}$. Divide by $R^n$, let $R\to\infty$, and add the results for $j=1,\ldots,N$.
+
+  *Step 2.* Let $0\le\eta'<\delta(P)$, let $S>0$ and $Q=[0,S)^n$. Then there is $u\in\mathbb R^n$ such that $u+Q$ contains at least $\eta'\frac{S^n}{V_n}$ points of $P$. Let $P_R$ be the set of the $p\in P$ with $|p|\le R$. A point $p$ is in $u+Q$ exactly if $u\in p-Q$. This set has the volume $S^n$, and for $|p|\le R$ it lies in the ball $B$ of radius $R+S\sqrt n$ around $0$. So
+  $$\int_B|P\cap(u+Q)|\,du\ge|P_R|\,S^n.$$
+  So there is $u\in B$ with $|P\cap(u+Q)|\ge\frac{|P_R|S^n}{V_n(R+S\sqrt n)^n}$. Choose $\eta''$ with $\eta'<\eta''<\delta(P)$. There are arbitrarily large $R$ with $|P_R|\ge\eta''R^n$, and for large $R$ also $\eta''\frac{R^n}{(R+S\sqrt n)^n}\ge\eta'$.
+
+  *Step 3.* Part (b) holds. If $\eta<0$, every periodic packing has a greater density. So let $\eta\ge0$. Choose $\eta'$ with $\eta<\eta'<\delta(P)$ and then $S$ so large that $\eta'\bigl(\frac S{S+2}\bigr)^n>\eta$. Take $u$ from the second step, let $v_1,\ldots,v_N$ be the points of $P$ in $u+Q$, and let $\Lambda=(S+2)\mathbb Z^n$. As $\eta'>0$, we have $N\ge1$. Two different points $v_i,v_j$ have at least the distance $2$. For $\lambda\ne\lambda'$ in $\Lambda$ some coordinate of $\lambda-\lambda'$ has at least the absolute value $S+2$, and the same coordinate of $v_i-v_j$ has an absolute value less than $S$. So the distance between $v_i+\lambda$ and $v_j+\lambda'$ is greater than $2$. So the union of the sets $v_j+\Lambda$ is a periodic packing. By the first step its density is $\frac{NV_n}{(S+2)^n}\ge\eta'\bigl(\frac S{S+2}\bigr)^n>\eta$. $\blacksquare$
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+proves: geo.eight.periodic
+requires:
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: Compute the volume of a cell of the lattice.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange the integral over the positions of the cube with the sum over the centres.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The density of a periodic packing
+  output: Part (a) holds.
+- id: s2
+  title: A good cube
+  output: For $0\le\eta'<\delta(P)$ and every cube of side $S$ some translate of the cube contains at least $\eta'\frac{S^n}{V_n}$
+    points of $P$.
+- id: s3
+  title: Repeat the cube
+  output: Part (b) holds.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: Two different centres have at least the distance $2$.
+  used_in:
+  - s3
+techniques:
+- atom: tech.average-forces-a-good-one
+  citation: The integral over all positions $u$ gives the average number of centres in the cube $u+Q$, and one position
+    reaches it.
+  span:
+  - s2
+  distance: 1
+lean:
+  path: lean/Arche/Lessons/Astra/GeoEight1/Periodic.lean
+  declaration: Arche.Lessons.Astra.GeoEight1.Periodic.certificate
+  scope: Density for disjoint translates of any nonsingular matrix lattice, translated half-open cubes by averaging
+    indicators, and periodic approximants with a border of width two for every strict lower density target.

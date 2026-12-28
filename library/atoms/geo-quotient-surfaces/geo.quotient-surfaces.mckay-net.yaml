@@ -1,0 +1,42 @@
+id: geo.quotient-surfaces.mckay-net
+kind: statement
+cluster: geo-quotient-surfaces
+status: draft
+title: The net of lines is the net of the linear actions
+gist: If one invariant adds its curve as one more knot, the net of lines becomes the balanced net that McKay made from
+  the characters.
+body: |-
+  Let $G$ be a finite subgroup of $SU(2)$ with more than one element, and let $X$ be its resolution as in [[geo.quotient-surfaces.balance]]. If $G$ contains $-e$ and has three orbits of poles with the numbers $(p,q,r)$, let $F$ be the following polynomial, where $F_1,F_2,F_3$ are the forms of [[geo.quotient-surfaces.orbit-forms]]. If $G$ is cyclic, let $x,y$ be the coordinates of an orthonormal basis of common eigenvectors.
+
+  | $G$ | $F$ |
+  |---|---|
+  | cyclic | $xy$ |
+  | $(2,2,n)$ | $x^2y^2+x^{2n}+y^{2n}$, in an orthonormal basis for which $G$ contains $x\mapsto y$, $y\mapsto-x$ and the stabiliser of the line $y=0$ is of order $2n$ |
+  | $(2,3,3)$ | $F_1$, of degree $6$ |
+  | $(2,3,4)$ | $F_2$, of degree $8$ |
+  | $(2,3,5)$ | $F_3$, of degree $12$ |
+
+  (a) $F$ does not change under $G$. Take the net of the lines of $X$, and give each knot $E$ the order $v_E$ of $F$ as its weight. Add one knot of weight $1$ for the curve $F=0$, and join it to $E$ by $s_E$ threads, where $s_E$ is the number in [[geo.quotient-surfaces.balance]]. Then for every knot twice its weight is the sum of the weights of its neighbours, where a neighbour counts once for each thread. The net is $\widetilde A_{|G|-1}$, $\widetilde D_{n+2}$, $\widetilde E_6$, $\widetilde E_7$ or $\widetilde E_8$ in the five rows.
+
+  (b) There is an isomorphism from this net to the McKay graph of $G$ that carries the added knot to the trivial character and the weights to the degrees of the characters. So the net of the lines is the McKay graph without its trivial knot.
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+requires:
+- atom: geo.quotient-surfaces.orbit-forms
+  capability: read
+  reason: Know the forms that belong to the orbits of poles.
+- atom: geo.quotient-surfaces.balance
+  capability: read
+  reason: Know the equation for the orders along the lines.
+- atom: grp.root-systems.mckay
+  capability: read
+  reason: Know the graph that is made from the characters.
+- atom: grp.root-systems.extended
+  capability: read
+  reason: Know the balanced graphs and their weights.
+relations:
+- relation: illuminates
+  target: grp.root-systems.mckay
+  reason: It finds the same graph in the geometry of the quotient.

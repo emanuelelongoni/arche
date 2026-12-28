@@ -7,7 +7,8 @@ set_option autoImplicit false
 
 /-!
 Certificate for the claim `m6` of `dev.ana.deriv.taylor.wandering-centre`, stated in the section
-"When the polynomials never arrive" and in the last pause of "Signs are enough".
+"When the polynomials never arrive", in the last pause of "Signs are enough" and in part 2 of the
+problem "Peak, valley or neither?".
 -/
 
 namespace Arche.Developments.WanderingCentre.Claim6
@@ -84,15 +85,25 @@ lemma cut_iterated (n : ℕ) : iteratedDeriv n (cut f) = cut (iteratedDeriv n f)
     rw [iteratedDeriv_succ, ih]
     exact funext fun x => (cut_deriv n x).deriv
 
+/-- The glued function has derivatives of all orders. -/
+lemma cut_smooth : ContDiff ℝ ∞ (cut f) := by
+  refine contDiff_of_differentiable_iteratedDeriv fun n _ => ?_
+  rw [cut_iterated]
+  exact fun x => (cut_deriv n x).differentiableAt
+
+lemma cut_eq : cut f = fun x : ℝ => if 0 < x then exp (-(1 / x ^ 2)) else 0 := by
+  funext x
+  by_cases h : 0 < x
+  · simp [cut, f, h, h.ne']
+  · simp [cut, h]
+
 /-- The argument of the pause: if no derivative of `f` were negative between 0 and `b`, then with 0
 in the place of `f` on the left the signs would be enough between `-b` and `b`. -/
 lemma some_negative {b : ℝ} (hb : 0 < b) :
     ∃ n : ℕ, ∃ x ∈ Set.Ioo 0 b, iteratedDeriv n f x < 0 := by
   by_contra! none
   have mono : Arche.Lessons.SecondProofs.AbsolutelyMonotone.AbsMono (cut f) (-b) b := by
-    refine ⟨(contDiff_of_differentiable_iteratedDeriv fun n _ => ?_).contDiffOn, fun n x hx => ?_⟩
-    · rw [cut_iterated]
-      exact fun x => (cut_deriv n x).differentiableAt
+    refine ⟨cut_smooth.contDiffOn, fun n x hx => ?_⟩
     · rw [cut_iterated, cut]
       split_ifs with h
       · exact none n x ⟨h, hx.2⟩
@@ -119,11 +130,28 @@ theorem certificate :
     -- `f(0.1) = e^(-100)` lies between `10^(-44)` and `10^(-43)`: exactly 43 zeros after the point
     (f 0.1 = exp (-100) ∧ 1 / 10 ^ 44 < exp (-100) ∧ exp (-100) < 1 / 10 ^ 43) ∧
     -- on every interval from 0 to the right some derivative is negative somewhere
-    (∀ b > 0, ∃ n : ℕ, ∃ x ∈ Set.Ioo 0 b, iteratedDeriv n f x < 0) := by
+    (∀ b > 0, ∃ n : ℕ, ∃ x ∈ Set.Ioo 0 b, iteratedDeriv n f x < 0) ∧
+    -- `e^(-1/x²)` to the right of 0 and 0 elsewhere: derivatives of all orders, all 0 at 0
+    (ContDiff ℝ ∞ (fun x : ℝ => if 0 < x then exp (-(1 / x ^ 2)) else 0) ∧
+      ∀ n : ℕ, iteratedDeriv n (fun x : ℝ => if 0 < x then exp (-(1 / x ^ 2)) else 0) 0 = 0) ∧
+    -- `f` and `-f` have the same derivatives at 0, all 0; but at 0 the one has a strict valley and
+    -- the other a strict peak
+    (ContDiff ℝ ∞ (fun x => -f x) ∧
+      (∀ n : ℕ, iteratedDeriv n (fun x => -f x) 0 = 0 ∧
+        iteratedDeriv n (fun x => -f x) 0 = iteratedDeriv n f 0) ∧
+      (∀ x, x ≠ 0 → f 0 < f x) ∧ ∀ x, x ≠ 0 → -f x < -f 0) := by
+  have f0 : f 0 = 0 := by simp [f]
+  have sm : ContDiff ℝ ∞ f := contDiff_of_differentiable_iteratedDeriv fun n _ => (smooth n).1
+  have neg (n : ℕ) : iteratedDeriv n (fun x => -f x) 0 = 0 := by
+    rw [iteratedDeriv_fun_neg, (smooth n).2, neg_zero]
   have e : exp 100 = (exp 1 ^ 10) ^ 10 := by rw [← pow_mul]; rw [← exp_natCast_mul]; norm_num
-  refine ⟨⟨contDiff_of_differentiable_iteratedDeriv fun n _ => (smooth n).1, fun n => (smooth n).2⟩,
+  refine ⟨⟨sm, fun n => (smooth n).2⟩,
     fun n x => by simp [taylorPoly, (smooth _).2], powers, fun x hx => positive hx,
-    ⟨by norm_num [f], ?_, ?_⟩, fun b hb => some_negative hb⟩
+    ⟨by norm_num [f], ?_, ?_⟩, fun b hb => some_negative hb,
+    cut_eq ▸ ⟨cut_smooth, fun n => by simp [cut_iterated, cut]⟩,
+    sm.neg, fun n => ⟨neg n, (neg n).trans (smooth n).2.symm⟩,
+    fun x hx => f0.trans_lt (positive hx),
+    fun x hx => neg_lt_neg (f0.trans_lt (positive hx))⟩
   · rw [exp_neg, ← one_div, e]
     refine one_div_lt_one_div_of_lt (by positivity) ?_
     have ten : exp 1 ^ 10 < 22027 :=

@@ -1,0 +1,73 @@
+id: cat.looks.two-letters.proof
+kind: proof
+cluster: cat-looks
+status: draft
+title: Three maps of the free group to itself
+gist: Two maps that repeat a letter show that the answer is given element by element, and the map to the product
+  of the letters shows that it respects products.
+body: |-
+  *The idea*
+
+  A homomorphism $g:F\to G$ is a pair $(x,y)=(g(a),g(b))$, and by [[grp.free.homs-from-a-free-group]] every pair occurs. Composition with $\varphi$ replaces the pair by two words in $x$ and $y$. One of these words is $xy$.
+
+  *The argument*
+
+  *Step 1.* There is a map $j:G\to H$ such that $\tau$ sends the pair $(x,y)$ to $(j(x),j(y))$ for all $x,y\in G$. Let $\tau(x,y)=(p,q)$. The homomorphism $\varphi$ with $a\mapsto a$, $b\mapsto a$ turns $(x,y)$ into $(x,x)$ and $(p,q)$ into $(p,p)$. So $\tau(x,x)=(p,p)$, and $p$ depends only on $x$. Call it $j(x)$. The homomorphism with $a\mapsto b$, $b\mapsto b$ gives $\tau(y,y)=(q,q)$ in the same way, so $q=j(y)$.
+
+  *Step 2.* The map $j$ is a homomorphism. Take the $\varphi$ with $a\mapsto ab$ and $b\mapsto ab$. It turns $(x,y)$ into $(xy,xy)$ and $(j(x),j(y))$ into the pair with both entries $j(x)j(y)$. So $\tau(xy,xy)$ has the entries $j(x)j(y)$. By step 1 its entries are $j(xy)$.
+
+  *Step 3.* We have $\tau(g)=j\circ g$ for all $g$, and $j$ is the only homomorphism with this property. Both sides are homomorphisms $F\to H$ with the values $j(g(a))$ and $j(g(b))$ at the letters, so they are equal. If $j'$ has the property too, then for each $x$ the pair $\tau(x,x)$ has the entries $j(x)$ and also $j'(x)$.
+
+  *Step 4.* $\tau$ is bijective if and only if $j$ is. In pairs $\tau$ is the map $(x,y)\mapsto(j(x),j(y))$ from $G\times G$ to $H\times H$. If $j$ is bijective, so is this map. Conversely let it be bijective. If $j(x)=j(x')$, then $(x,x)$ and $(x',x')$ have the same image, so $x=x'$. For $z\in H$ the pair $(z,z)$ is the image of some $(x,y)$, so $z=j(x)$. A bijective homomorphism of groups is an isomorphism. $\blacksquare$
+
+  *Remarks*
+
+  Only three maps of $F$ to itself were used, and only the third looks at the multiplication.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.looks.two-letters
+requires:
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: A homomorphism from the free group is given by the images of the two letters, which are arbitrary.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a map $j:G\to H$ such that $\tau$ sends the pair $(x,y)$ to $(j(x),j(y))$ for all $x,y\in G$.
+  title: The answer for a pair comes from its two entries
+- id: s2
+  output: The map $j$ is a homomorphism.
+  title: The map j is a homomorphism
+  after:
+  - s1
+- id: s3
+  output: We have $\tau(g)=j\circ g$ for all $g$, and $j$ is the only homomorphism with this property.
+  title: The equation and uniqueness
+  after:
+  - s1
+  - s2
+- id: s4
+  output: $\tau$ is bijective if and only if $j$ is.
+  title: Bijective
+  after:
+  - s3
+hypotheses:
+- hypothesis: $\tau$ respects composition with all homomorphisms from $F$ to $F$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N6Looks/TwoLetters.lean
+  declaration: Arche.Lessons.Next.N6Looks.TwoLetters.known_from_two_letters
+  scope: 'The full statement for groups in arbitrary universes: exactly one homomorphism j with τ(g) = j∘g, and
+    τ is bijective if and only if j is an isomorphism. The steps are those of the prose, with the three maps of
+    the free group (a,a), (b,b), (ab,ab). The remark that only three maps were used is visible in the proof and
+    not stated separately.'

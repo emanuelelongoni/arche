@@ -1,0 +1,29 @@
+id: x.grp.portrait.two-shuffles
+kind: problem
+cluster: grp-portraits
+status: draft
+title: Two shuffles that undo themselves
+gist: Two ways of exchanging neighbouring cards are used in turn, and one asks how many orders of the cards ever
+  appear.
+body: |-
+  There are $m\ge3$ cards in a row, at the places $1,2,\dots,m$. The shuffle $x$ exchanges the cards at the places $1$ and $2$, those at $3$ and $4$, and so on. The shuffle $y$ exchanges those at $2$ and $3$, those at $4$ and $5$, and so on. A card at the end that has no partner stays where it is.
+
+  (a) Take $m=5$. Do $x$ and $y$ in turn, beginning with $x$, and write down the orders of the cards until the first returns.
+
+  (b) How many of the $m!$ orders can be reached by using $x$ and $y$ as often as one likes, in any order?
+
+  (c) Where is the polygon?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.zoo.dn-two-involutions
+  capability: apply
+  reason: Two elements of order two whose product has order $n$ generate a copy of $D_n$.
+exercises:
+- atom: grp.zoo.dn-two-involutions
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

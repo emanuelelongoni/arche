@@ -1,0 +1,26 @@
+id: prob.independence.zeta
+kind: statement
+cluster: prob-independence
+status: draft
+title: A random number whose prime factors know nothing of each other
+gist: If the chances of the whole numbers fall like a power, the exponents of the prime numbers are independent,
+  and Euler's product is the chance of drawing one.
+body: |-
+  Let $s>1$ be a real number and $\zeta(s)=\sum_{n\ge1}n^{-s}$. Give each positive integer $n$ the weight $P(n)=\frac{n^{-s}}{\zeta(s)}$. For a prime number $p$ let $v_p(n)$ be the exponent of $p$ in $n$.
+
+  (a) For every integer $d\ge1$ the number $d$ divides $n$ with the chance $d^{-s}$. If one learns that $d$ divides $n$, then $\frac nd$ has the same law that $n$ had before.
+
+  (b) The random variables $v_p$, for all prime numbers $p$, are independent, and $P(v_p=k)=(1-p^{-s})\,p^{-ks}$ for $k\ge0$.
+
+  (c) (Euler) If $p_1<p_2<\cdots$ are all prime numbers, then $\displaystyle\prod_{i=1}^r\bigl(1-p_i^{-s}\bigr)\to\frac1{\zeta(s)}$ for $r\to\infty$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.independence.definition
+  capability: read
+  reason: The exponents of infinitely many primes are independent if those of any finitely many are.
+- atom: nt.division.exponents
+  capability: read
+  reason: Every positive integer is known from the exponents of its prime factors.

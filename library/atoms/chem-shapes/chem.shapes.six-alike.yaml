@@ -1,0 +1,32 @@
+id: chem.shapes.six-alike
+kind: statement
+cluster: chem-shapes
+status: draft
+title: Three shapes that no count can tell apart
+gist: A hexagon, a triangular prism and six places in two planes have the same twelve symmetries on their numbered places.
+body: |-
+  Let six places be numbered from $1$ to $6$, and count with the numbers modulo $6$. Look at three ways to set them in space.
+
+  - *Hexagon:* the corners of a regular hexagon, in this order.
+  - *Prism:* the corners of an upright prism over an equilateral triangle. The corners of the upper triangle are $1$, $3$, $5$, and under them stand $4$, $6$, $2$, in this order.
+  - *Two planes:* the corners of a regular hexagon in this order, with $1$, $3$, $5$ lifted by a height $t>0$ and $2$, $4$, $6$ lowered by $t$. Let $r$ be the distance of the corners from the middle of the hexagon, and let $2t^2\ne r^2$.
+
+  (a) In all three the symmetries move the places in the same twelve ways, $i\mapsto k+i$ and $i\mapsto k-i$ for $k=0,\dots,5$.
+
+  (b) In the hexagon each of the twelve can be carried out by a turn. In the prism and in the two planes exactly six can: $i\mapsto k+i$ with even $k$, and $i\mapsto k-i$ with odd $k$.
+
+  (c) So for any labels the three shapes have equally many forms up to mirror images, and labels are changed into one another in the same way. The prism and the two planes also have equally many forms if left and right are counted separately.
+
+  If $2t^2=r^2$, the six places in two planes are the corners of a regular octahedron, which has more symmetries.
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+requires:
+- atom: chem.shapes.forms
+  capability: apply
+  reason: Know which symmetries count as turns.
+relations:
+- relation: same-idea-as
+  target: grp.actions.bracelet-count
+  reason: There the same twelve permutations sort the colourings of a ring of six beads.

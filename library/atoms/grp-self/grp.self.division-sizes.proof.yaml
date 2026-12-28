@@ -1,0 +1,47 @@
+id: grp.self.division-sizes.proof
+kind: proof
+cluster: grp-self
+status: draft
+title: Multiply by b over a
+gist: Multiplication from the left by b times the inverse of a is an automorphism of the addition that sends a to
+  b.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $a,b\ne0$ and $c=ba^{-1}$. Then $c\ne0$, since $ca=b\ne0$. The map $x\mapsto cx$ respects sums by the distributive law, and it is bijective with inverse $x\mapsto c^{-1}x$. So it is an automorphism of the additive group of $R$, and it sends $a$ to $b$.
+
+  *Step 2.* By [[grp.self.all-alike]] the additive group of $R$ is trivial or isomorphic to $C_p^n$ with a prime $p$ and $n\ge1$. As $1\ne0$, it is not trivial. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.self.division-sizes
+requires:
+- atom: grp.self.all-alike
+  capability: apply
+  reason: It names the finite groups in which all elements other than the identity are alike.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $a,b\ne0$ and $c=ba^{-1}$.
+  title: All nonzero elements are alike
+- id: s2
+  output: By [[grp.self.all-alike]] the additive group of $R$ is trivial or isomorphic to $C_p^n$ with a prime $p$
+    and $n\ge1$.
+  title: The group
+  after:
+  - s1
+hypotheses:
+- hypothesis: Every nonzero element has an inverse
+  used_in:
+  - s1
+  note: For the factor and for its inverse map.
+lean:
+  path: lean/Arche/Lessons/Next/N2Self/DivisionSizes.lean
+  declaration: Arche.Lessons.Next.N2Self.DivisionSizes.certificate
+  scope: Every finite ring with 1 different from 0 in which each nonzero element has a two-sided inverse; commutativity
+    is not assumed. The additive group is C_p^n with n >= 1, the ring has p^n elements, and no field has 6, 10 or
+    12 elements. The automorphism is multiplication by b/a from the left, and Step 2 uses the certified theorem
+    grp.self.all-alike.

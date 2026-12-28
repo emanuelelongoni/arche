@@ -1,0 +1,62 @@
+.finer .small {
+  fill: transparent;
+  stroke: var(--moss-soft);
+  stroke-width: 1;
+}
+.finer .small[data-between] {
+  fill: var(--moss);
+  fill-opacity: 0.55;
+}
+.finer :is(.old, .mine, .image, .thread) {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.finer .old {
+  stroke: var(--moss);
+  stroke-width: 1.6;
+}
+.finer .image {
+  stroke: var(--other);
+  stroke-width: 7;
+  stroke-dasharray: 2 11;
+}
+.finer .mine {
+  stroke: var(--canopy);
+  stroke-width: 3.4;
+}
+.finer .thread {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-dasharray: 0.1 4.5;
+}
+.finer .corner {
+  fill: var(--field);
+}
+.finer .now {
+  fill: var(--canopy);
+}
+.finer .nowtext {
+  fill: var(--air);
+}
+.finer .reach {
+  fill: transparent;
+}
+.finer .spot {
+  fill: var(--air-2);
+  stroke: var(--canopy);
+  stroke-width: 1.6;
+}
+.finer text {
+  pointer-events: none;
+}
+.finer [role="button"] {
+  cursor: pointer;
+}
+.finer [role="button"]:focus {
+  outline: none;
+}
+.finer [role="button"]:focus-visible .reach {
+  stroke: var(--canopy);
+  stroke-width: 3;
+}

@@ -1,0 +1,74 @@
+id: x.ana.ends.squeeze.solution
+kind: solution
+cluster: ana-ends
+status: draft
+title: A trial shape from above, all tones from below
+gist: Any shape gives an upper bound. The sum of all reciprocals gives a lower one.
+body: |-
+  *The answer*
+
+  The shape $u=x(1-x)$ gives $\lambda_1\le\frac{45}7<6.43$, and the sum of the reciprocals gives $\lambda_1>\frac1{0.3240}>3.08$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let the eigenfunctions be normed, and let $c_n=\int wuu_n$. By [[ana.ends.identity]] (b) $\int u_n\,Lu=\int u\,Lu_n=\lambda_nc_n$. So $\frac{Lu}w$ has the coefficients $\lambda_nc_n$, and by [[ana.ends.basis]] (a)
+  $$\begin{aligned}\int_a^bpu'^2\,dx&=\int_a^bu\,Lu\,dx=\sum_n\lambda_nc_n^2\\&\ge\lambda_1\sum_nc_n^2=\lambda_1\int_a^bwu^2\,dx.\end{aligned}$$
+
+  *Step 2.* The upper bound holds. For $u=x(1-x)$ we have $\int_0^1u^2=\frac1{30}$, $\int_0^1(1-2x)^2dx=\frac13$ and $\int_0^1x(1-2x)^2dx=\frac16$. So $\int pu'^2=\frac1{21}+\frac16=\frac3{14}$, and $\lambda_1\le30\cdot\frac3{14}=\frac{45}7=6.428\ldots$
+
+  *Step 3.* The lower bound holds. The solution $\ln(1+7x)$ of $Lu=0$ is $0$ at $0$, and $\ln8-\ln(1+7x)$ is $0$ at $1$. By [[ana.ends.green]] $c=\bigl(\frac17+x\bigr)\frac7{1+7x}\ln8=\ln8$, so $G(x,x)=\frac{t(\ln8-t)}{\ln8}$ with $t=\ln(1+7x)$. All $\lambda_n$ are positive by the first step. With $y=1+7x$
+  $$\begin{aligned}\sum_n\frac1{\lambda_n}&=\int_0^1G(x,x)\,dx\\&=\frac17\int_1^8\Bigl(\ln y-\frac{\ln^2y}{\ln8}\Bigr)dy\\&=\frac97-\frac2{\ln8}<0.3240.\end{aligned}$$
+  So $\frac1{\lambda_1}<0.3240$. $\blacksquare$
+
+  *Remarks*
+
+  The true value is about $5.03$. The first number of the sum has a part of about $0.61$ of the whole.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+solves: x.ana.ends.squeeze
+requires:
+- atom: x.ana.ends.squeeze
+  capability: read
+  reason: Know the question.
+- atom: ana.ends.identity
+  capability: apply
+  reason: Move the operator to the other factor.
+- atom: ana.ends.basis
+  capability: apply
+  reason: Calculate with coefficients.
+- atom: ana.ends.green
+  capability: apply
+  reason: Build the kernel.
+- atom: ana.ends.trace
+  capability: apply
+  reason: Sum the reciprocals.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Every shape is an upper bound
+- id: s2
+  output: The upper bound holds.
+  title: A trial shape
+  after:
+  - s1
+- id: s3
+  output: The lower bound holds.
+  title: The sum over all tones
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaEndsTwoEnds1/Squeeze.lean
+  declaration: Arche.Lessons.Astra.AnaEndsTwoEnds1.Squeeze.squeeze
+  scope: Constructs a least real eigenvalue in flux form by shooting. Proves the energy inequality for all continuously
+    differentiable held shapes, the stated quadratic trial bound and a stronger lower bound of 3.1 using a polynomial
+    supersolution. No spectral or trace formula assumed. The informal numerical remarks are outside the requested
+    bounds.

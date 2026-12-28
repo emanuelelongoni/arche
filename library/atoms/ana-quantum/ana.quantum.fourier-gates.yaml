@@ -1,0 +1,29 @@
+id: ana.quantum.fourier-gates
+kind: statement
+cluster: ana-quantum
+status: draft
+title: The Fourier transform in a few small steps
+gist: On n quantum bits the Fourier transform of length two to the n is a product of about half n squared operators
+  that touch at most two bits each.
+body: |-
+  Let $n\ge1$ and $N=2^n$, and let $H$ be the tensor product of $n$ copies of $\mathbb C^2$, each with the orthonormal basis $e_0,e_1$. For $0\le x<N$ with the binary digits $x=\sum_{k=1}^nx_k2^{n-k}$ let $e_x=e_{x_1}\otimes\cdots\otimes e_{x_n}$. These vectors are an orthonormal basis of $H$. We call the $k$-th factor the *$k$-th bit*. Let $\Phi$ be the linear map with
+  $$\Phi e_x=\frac1{\sqrt N}\sum_{y=0}^{N-1}e^{2\pi ixy/N}e_y.$$
+
+  (a) With $\vartheta_k=\dfrac{x}{2^k}$ we have
+  $$\Phi e_x=\bigotimes_{k=1}^n\frac{e_0+e^{2\pi i\vartheta_k}e_1}{\sqrt2}.$$
+  In particular $\Phi$ is unitary.
+
+  (b) $\Phi$ is a product of $n$ operators that act on one bit, of $\frac{n(n-1)}2$ operators that act on two bits, and of the operator that reverses the order of the bits. The last one is a product of $\lfloor\frac n2\rfloor$ exchanges of two bits.
+
+  So about $\frac{n^2}2$ steps are enough, although the vectors have $2^n$ coordinates. But the coordinates of $\Phi v$ cannot be read off. One can only measure.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.transform
+  capability: read
+  reason: Know the Fourier transform of the numbers modulo N.
+- atom: ana.quantum.state
+  capability: read
+  reason: Know the space of a composed system and measurements in a basis.

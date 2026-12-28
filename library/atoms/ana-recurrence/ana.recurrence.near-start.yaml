@@ -1,0 +1,23 @@
+id: ana.recurrence.near-start
+kind: statement
+cluster: ana-recurrence
+status: draft
+title: Almost every point comes back near itself
+gist: In a metric space with a countable dense set and a finite measure that the step keeps, the orbit of almost
+  every point comes back to its start as closely as one likes.
+body: |-
+  Let $X$ be a metric space with a countable dense set, $\mu$ a measure on the Borel sets of $X$ with $\mu(X)<\infty$, and let $T:X\to X$ preserve $\mu$. Then for almost every $x\in X$ there are integers $1\le n_1<n_2<\cdots$ with
+  $$T^{n_k}(x)\to x\qquad(k\to\infty).$$
+  It is not required that $T$ is continuous.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.recurrence.words
+  capability: read
+  reason: It says what it means that a step keeps a measure.
+relations:
+- relation: generalises
+  target: ana.measure.recurrence
+  reason: The region to which the point returns is no longer fixed. It shrinks to the point itself.

@@ -1,0 +1,43 @@
+id: lin.canonical.eg-field-of-two
+kind: example
+cluster: lin-canonical
+status: draft
+title: The 168 invertible matrices of size three over the field with two elements
+gist: Six lists of polynomials are possible, so there are six classes of similar matrices, and what commutes with
+  a matrix gives the size of its class.
+body: |-
+  Let $K$ be the field with two elements. A $3$ by $3$ matrix over $K$ is invertible exactly if its columns are independent, so there are $(8-1)(8-2)(8-4)=168$ invertible ones.
+
+  *The lists*
+
+  By [[mod.pid.rational-form]] a class of similar matrices is a list $f_1\mid\cdots\mid f_k$ of monic polynomials of positive degree with $\deg f_1+\cdots+\deg f_k=3$. The matrices are invertible exactly if $f_k(0)=1$. One member has degree $3$: there are four such polynomials, $t^3+t+1$, $t^3+t^2+1$, $t^3+1$ and $t^3+t^2+t+1=(t+1)^3$. Two members: $f_1=t+1$ and $f_2$ is a multiple of $t+1$ of degree $2$ with $f_2(0)=1$, so $f_2=(t+1)^2$. Three members: each is $t+1$, and the matrix is $I$. So there are six classes.
+
+  *Their sizes*
+
+  If the list has one member $f$, the matrix $A$ has a cyclic vector, and by [[lin.operator.commutant]] only the eight polynomials in $A$ commute with it. The invertible ones among them are those that are coprime to $f$: there are $7$, $7$, $3$ and $4$ for the four polynomials, in the order given. The class of $A$ has $168$ divided by this number of members. So the sizes are $24$, $24$, $56$ and $42$.
+
+  The matrices with the list $t+1,(t+1)^2$ are $I+N$ with $N^2=0$ and $N$ of rank $1$. Such an $N$ is $x\mapsto\varphi(x)u$ with a vector $u\ne0$ and a linear function $\varphi\ne0$ with $\varphi(u)=0$. There are $7$ choices for $u$ and then $3$ for $\varphi$, and different choices give different $N$. So this class has $21$ members. The class of $I$ has one. Indeed $1+21+42+56+24+24=168$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.pid.rational-form
+  capability: apply
+  reason: List the classes by polynomials that divide each other.
+- atom: lin.operator.commutant
+  capability: apply
+  reason: Count what commutes with a matrix that has a cyclic vector.
+parts:
+- id: the-lists
+  title: The lists
+- id: their-sizes
+  title: Their sizes
+lean:
+  path: lean/Arche/Lessons/Next/LinCanonical/FieldOfTwo.lean
+  declaration: Arche.Lessons.Next.LinCanonical.FieldOfTwo.fieldOfTwo
+  scope: The number 168, the correspondence of classes and lists, the six lists and the sizes 24, 24, 56, 42, 21
+    and 1 are formalised by the route of the text. For a list with one member this uses a cyclic vector, the eight
+    polynomials that commute with the matrix, the invertible ones as those coprime to f, and the count of the orbit;
+    the numbers 7, 7, 3, 4 come from a finite check of eight determinants for each polynomial. The class of 21 is
+    counted by the pairs of a vector u and a linear function φ, each matrix N coming from exactly one pair.

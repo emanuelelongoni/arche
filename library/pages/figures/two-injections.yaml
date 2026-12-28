@@ -1,0 +1,44 @@
+# How the two proofs on the page of the theorem of Cantor, Schröder and Bernstein hang together (web/lib/proofmap.ts). A
+# strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs that two sets which fit into each other can be paired. Both lead to the same cut: one map is used on a part of
+  X, the other one backwards on the rest. One finds the cut by tracing each element back, the other as a union of sets that
+  solves an equation.
+caption: 'The two proofs find the same kind of cut. Only the ways to it differ.'
+height: {wide: 640, narrow: 860}
+ground: {wide: 500, narrow: 706}
+rooms:
+  goal:
+    text: '$X$ and $Y$ can be paired'
+    wide: [50, 46, 38, 72]
+    narrow: [50, 46, 70, 74]
+    tone: goal
+  cut:
+    text: 'Cut $X$ into two parts: use $f$ on one,<br>and $g$ backwards on the other'
+    wide: [50, 190, 54, 84]
+    narrow: [50, 208, 86, 110]
+  ancestors:
+    text: '**Ancestors**<br>where does the line<br>of each element begin?'
+    wide: [23, 370, 34, 112]
+    narrow: [22, 440, 42, 180]
+  equation:
+    text: '**An equation for a set**<br>a union of attempts<br>solves it'
+    wide: [77, 370, 34, 112]
+    narrow: [78.5, 440, 41, 180]
+  injective:
+    text: 'Both maps are one-to-one'
+    wide: [34, 580, 40, 76]
+    narrow: [30, 790, 46, 100]
+    tone: ground
+  grows:
+    text: '$\Phi(A)$ grows with $A$'
+    wide: [80, 580, 32, 76]
+    narrow: [79, 790, 38, 100]
+    tone: ground
+struts:
+  - [cut, goal, 15, 0]
+  - [ancestors, cut, 14, -34]
+  - [equation, cut, 14, 34]
+  - [injective, ancestors, 13, -10]
+  - [injective, cut, 13, [30, 110]]
+  - [grows, equation, 13, 0]

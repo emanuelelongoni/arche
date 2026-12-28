@@ -22,7 +22,7 @@ export function Kept() {
       const words = new DOMParser();
       set(
         found
-          .filter((p) => /^\/(read|atom|inquiry|treatise|day|plan|drill|family|library)\//.test(p.path))
+          .filter((p) => /^\/(read|guide|atom|inquiry|treatise|day|plan|drill|family|library)\//.test(p.path))
           .map((p) => ({ ...p, title: (words.parseFromString(p.title, "text/html").body.textContent ?? "").replace(/ · Archē$/, "") }))
           .sort((a, b) => b.at - a.at),
       );

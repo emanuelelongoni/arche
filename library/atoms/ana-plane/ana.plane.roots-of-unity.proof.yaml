@@ -1,0 +1,51 @@
+id: ana.plane.roots-of-unity.proof
+kind: proof
+cluster: ana-plane
+status: draft
+title: Averages of powers over a regular polygon
+gist: The average of a power over the corners is one or zero, so the average picks out one coefficient.
+body: |-
+  *The idea*
+
+  If the corners of a regular polygon are multiplied by one of them, they change places. So the sum of a power over all corners is $0$, unless the power is constant.
+
+  *The argument*
+
+  *Step 1.* For an integer $m$ with $0<|m|<n$ we have $\sum_{\omega\in\Omega}\omega^m=0$, and for $m=0$ the sum is $n$. Let $\zeta=e^{2\pi i/n}$. If $\omega$ runs through $\Omega$, so does $\zeta\omega$. So the sum does not change if it is multiplied by $\zeta^m$. As $\zeta^m\ne1$ for $0<|m|<n$, it is $0$.
+
+  *Step 2.* The formula holds. Let $p(z)=\sum_{j<n}c_jz^j$. As $\bar\omega=\omega^{-1}$, the right side is
+  $$\sum_{k<n}z^k\sum_{j<n}c_j\cdot\frac1n\sum_{\omega\in\Omega}\omega^{j-k}.$$
+  Here $|j-k|<n$. By the first step only $j=k$ remains, and the sum is $p(z)$. For $z=0$ all brackets are $1$. If $z\notin\Omega$, then $z\bar\omega\ne1$, and the bracket is a geometric sum with $(z\bar\omega)^n=z^n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.plane.roots-of-unity
+requires:
+- atom: ana.plane.roots-of-unity
+  capability: read
+  reason: Prove the formula.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The average of a power
+  output: The sum of $\omega^m$ over $\Omega$ is $0$ for $0<|m|<n$ and $n$ for $m=0$.
+- id: s2
+  title: Pick out the coefficients
+  output: The formula holds.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The degree of $p$ is less than $n$
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/CxPlane/RootsOfUnity.lean
+  declaration: Arche.Lessons.Next.CxPlane.RootsOfUnity.rootsOfUnity
+  scope: 'The full statement for every n ≥ 1, every complex polynomial of degree less than n (the zero polynomial
+    included) and every z: Ω has n elements, the formula, the average at z = 0, and the bracket as a quotient for
+    z outside Ω. The sum of the m-th powers over Ω for 0 < |m| < n is part of the theorem.'

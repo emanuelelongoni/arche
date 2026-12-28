@@ -1,0 +1,68 @@
+id: x.top.sheets.laid-out.solution
+kind: solution
+cluster: top-sheets
+status: draft
+title: A hexagon with doubled sides
+gist: The six orderings of three sheets form a ring in which a and b alternate, and the rank is seven.
+body: |-
+  *The answer*
+
+  (b) $\widehat E$ is a ring of six vertices in which neighbours are joined by two edges, alternately two copies of $a$ and two copies of $b$. The rank is $7$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The covering $q$ has $|P|$ sheets, where $P$ is the group of the permutations of the fibre $F$ over $x$ by loops. Let $e\in F$, let $H$ be its stabiliser in $\pi_1(X,x)$, and let $K$ be the kernel of the action on $F$. By [[top.coverings.fibre-action]] $n$ is the index of $H$, and $|P|$ is the index of $K$. We have $K\subseteq H$, and the indices are finite. So $|P|=n$ exactly if $H=K$. If $H=K$, then $H$ is normal. If $H$ is normal, it is the stabiliser $g^{-1}Hg$ of every point $e\cdot g$, so $H=K$. By [[top.coverings.deck]] this says that $p$ is normal. For $n=2$ the order $|P|$ is a multiple of $2$ and a divisor of $2!$, so it is $2$.
+
+  *Step 2.* The graph in (b) has six vertices, the orderings of $1,2,3$. The permutations $\sigma=(1\,2)$ and $\tau=(2\,3)$ generate $S_3$, so all six orderings are joined. From each vertex an edge $a$ goes to the ordering in which $1$ and $2$ are exchanged, and an edge $a$ comes back from there. So these two vertices are joined by two edges $a$. In the same way each vertex is joined by two edges $b$ to another one. Going on with $a$ and $b$ in turn one passes through all six vertices before one comes back, because $\sigma\tau$ has the order $3$. The covering has $6$ vertices and $6\cdot2=12$ edges. By [[top.coverings.graph-free]] the rank is $12-6+1=7$.
+
+  *Step 3.* Part (c) holds. For $n=1$ take the identity. For $n\ge2$ let $\sigma=(1\,2)$ and $\tau=(1\,2\,\dots\,n)$. Take the graph with the vertices $1,\dots,n$, with an edge $a$ from $i$ to $\sigma(i)$ and an edge $b$ from $i$ to $\tau(i)$ for each $i$. Send all vertices to the one vertex of the figure eight, and each edge to the edge with the same letter. This is a covering with $n$ sheets. Over the middle part of an edge there are $n$ copies of it. Over a small neighbourhood of the vertex there is one copy around each $i$, because at each $i$ exactly one edge $a$ and one edge $b$ begin, and one of each end. The graph is connected by the edges $b$. The loops $a$ and $b$ permute the fibre by $\sigma$ and $\tau$. These generate all permutations by [[grp.permutations.two-standard-generators-for-sn]]. A short reason is that by conjugating $(1\,2)$ with the powers of $\tau$ one gets the exchanges of all neighbours, and these generate all permutations. So $P$ is the group of all permutations, and $\widehat E$ has $n!$ sheets. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.sheets.laid-out
+requires:
+- atom: top.sheets.closure
+  capability: apply
+  reason: The number of sheets is the order of the group of permutations.
+- atom: top.coverings.fibre-action
+  capability: apply
+  reason: Stabilisers and the number of sheets.
+- atom: top.coverings.deck
+  capability: apply
+  reason: Normal coverings.
+- atom: top.coverings.graph-free
+  capability: apply
+  reason: The rank of the fundamental group of a finite graph.
+- atom: top.coverings.graph
+  capability: apply
+  reason: Graphs as spaces.
+- atom: grp.permutations.two-standard-generators-for-sn
+  capability: apply
+  reason: Two permutations that generate all.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Its own closure
+- id: s2
+  output: The graph in (b) has six vertices, the orderings of $1,2,3$.
+  title: The hexagon
+- id: s3
+  output: Part (c) holds.
+  title: All permutations
+lean:
+  path: lean/Arche/Lessons/Next/N4Sheets/LaidOut.lean
+  declaration: Arche.Lessons.Next.N4Sheets.LaidOut.laidOut
+  scope: Parts (a), (b) and (c), with the space Ê that the certificate of top.sheets.closure constructs. (a) For
+    every covering as in the problem, by comparing the indices of the stabiliser and of the kernel. (b) Ê is isomorphic
+    over the figure eight to the graph of the six orderings, these form a ring in which neighbours are joined by
+    two edges, alternately two a and two b, and the fundamental group of Ê is free on 7 generators, one for each
+    edge outside a tree of five edges. (c) The identity for n = 1, and for n ≥ 2 the graph of the text with (1 2)
+    and the n-cycle. The sheets are numbered from 0; in (b) and (c) Ê is formed at any point over the vertex of
+    the figure eight, not over other points. That the graphs are coverings and how the loops a and b permute the
+    sheets is proved in SharedGraph.lean.

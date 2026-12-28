@@ -11,6 +11,7 @@ const PLACES = [
   ["/next", "What next?"],
   ["/desk", "Your desk"],
   ["/library", "All subjects"],
+  ["/techniques", "Techniques"],
   ["/account", "Your account"],
 ];
 /** Whether a key pressed here is a letter of something being written. */

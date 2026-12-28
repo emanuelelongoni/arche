@@ -1,0 +1,114 @@
+id: tech.send-it-through-a-map
+kind: technique
+cluster: techniques
+status: draft
+title: Send it through a map
+gist: Apply a map that respects the structure. In the simpler place the question becomes easy to see.
+body: |-
+  *What one sees*
+
+  An equation is claimed in a large place: between matrices, polynomials, functions or elements of a group. There are too many unknown entries to try them all. But not every detail matters. For example, a sum of whole numbers can be even only if the number of odd terms is even, and to see this one need not know the terms.
+
+  *The move*
+
+  (a) Write the question as an equation, or as another relation that a map can carry over.
+
+  (b) Choose a map to a simpler place: to numbers, to remainders, to a smaller group. It must respect the operations that occur in the equation. If the equation has products, the image of a product must be known from the images of the factors.
+
+  (c) Apply the map to both sides.
+
+  (d) Read the answer. Often the new equation is false, and then the old one was false too. In other cases it says something about the old elements, for example that they lie in the kernel.
+
+  The hard step is (b). The map has to forget enough to make things easy, but not the reason for the answer. Ask which operations hold the equation together. Then ask which maps respect them. Remainders respect sums and products. The determinant respects products of matrices. The trace respects sums, and it does not see the order of two factors. A functor respects composition, so it keeps every equation between composites, by [[cat.natural.preserves]].
+
+  *The same move in different places*
+
+  | | The question | The map | What it becomes |
+  |---|---|---|---|
+  | [[nt.approx.root-two.proof-by-counting-twos|The square root of two]] | $p^2=2q^2$ in whole numbers, $q\ne0$? | how often $2$ divides a number | an even number equal to an odd one |
+  | [[lin.charpoly.commutator.proof-by-the-trace|Matrices in two orders]] | $AB-BA=I$, in characteristic $0$? | the trace | $0=n$ |
+  | [[ring.content.gauss.proof|Products of integer polynomials]] | all coefficients of $fg$ are divisible by $p$, not all of $f$, not all of $g$? | coefficients modulo $p$ | $0$ as a product of nonzero polynomials over a field |
+  | [[grp.sylow.normaliser-p-elements.proof-no-p-part-in-the-quotient|Elements that normalise a Sylow subgroup $S$]] | does a $p$-group $T$ in the normaliser $N$ lie in $S$? | $N\to N/S$ | $T$ becomes trivial, since the order of $N/S$ is prime to $p$ |
+  | [[top.sheaves.exponential.proof|A logarithm around zero]] | $z=e^f$ for all $z\ne0$, with $f$ holomorphic? | $h\mapsto\frac1{2\pi i}\int\frac{h'}h\,dz$ on the unit circle | $1=0$ |
+  | [[geo.polytopes.euler.proof-by-additivity|Counting the faces of a polytope]] | how are the numbers $f_i$ of faces of dimension $i$ related? | $\chi$, additive and $1$ on each nonempty polytope | $1=f_0-f_1+f_2-\cdots$ |
+
+  In each row the map forgets nearly everything: which matrices, which polynomials, which function. It keeps the operations that hold the equation together, and this is all that the argument needs. In the last row the map has to be made first, and this is most of the work.
+
+  *Where it fails*
+
+  *The image may show nothing wrong.* The polynomial $(x^2+1)(x^2-2)(x^2+2)$ has a root modulo every prime. But it has no rational root. So no reduction modulo a prime shows that there is none. A possible image does not make the original possible. See [[nt.reciprocity.false-root-modulo-every-prime.witness]].
+
+  *The place may be too small to see the difference.* The trace excludes $AB-BA=I$ only if $n\ne0$ in the field. Over the field with two elements let $A$ have a single $1$ at the upper right, and $B$ a single $1$ at the lower left, both of size $2$. Then $AB-BA$ is the diagonal matrix with $1$ and $-1$. This is $I$, because $-1=1$. The trace says only $0=2$, which is true there.
+
+  *The map may not respect what one needs.* A functor keeps equations. It need not keep injective maps. The inclusion $A_3\to S_3$ is injective. If both groups are made abelian, it becomes the trivial map from a group with three elements. See [[cat.natural.false-monic.witness]].
+
+  *Not the same*
+
+  Does one want to go on working in the image and lift the result? Then see [[tech.work-in-a-quotient]]. Does every single map lose too much? Then see [[tech.look-through-every-map]]. Is one coefficient wanted out of many? Then see [[tech.kill-all-but-one]].
+
+  *Try it*
+
+  Find the map before you open the proof, and say which operation it respects.
+
+  - [[nt.squares.not-three]]: which numbers are not sums of three squares? The remainder modulo $2$ is too coarse. What is fine enough?
+  - [[ring.gauss.split]]: when is a prime number a product of two Gaussian integers that are not units? How large can the factors be?
+  - [[lin.exterior.surjective-injective]]: over a commutative ring, a surjective square matrix is injective. Surjective means that $AB=I$ for some $B$. In which place is the order of the factors of no importance?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- cat.natural.false-monic.witness
+- cat.natural.preserves
+- geo.polytopes.euler.proof-by-additivity
+- grp.sylow.normaliser-p-elements.proof-no-p-part-in-the-quotient
+- lin.charpoly.commutator.proof-by-the-trace
+- lin.exterior.surjective-injective
+- nt.approx.root-two.proof-by-counting-twos
+- nt.reciprocity.false-root-modulo-every-prime.witness
+- nt.squares.not-three
+- ring.content.gauss.proof
+- ring.gauss.split
+- tech.kill-all-but-one
+- tech.look-through-every-map
+- tech.work-in-a-quotient
+- top.sheaves.exponential.proof
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.send-it-through-a-map
+  name: Send it through a map
+  cue: Where the question stands there is too much to see, but there is a map to a place where less remains.
+  move: Apply a map that respects the structure. In the simpler place the question becomes easy to see.
+  near:
+  - tech.work-in-a-quotient
+  - tech.look-through-every-map
+  - tech.find-an-invariant-of-the-moves
+  - tech.kill-all-but-one
+relations:
+- relation: confusable-with
+  target: tech.work-in-a-quotient
+  reason: There one map is fixed, the one that makes a known part trivial, and one goes on working in its image. Here
+    any map that respects the structure will do, and often one look at the image is enough.
+- relation: confusable-with
+  target: tech.look-through-every-map
+  reason: There no single map is enough, and one uses a whole family that together loses nothing. Here one map is enough,
+    although it loses much.
+- relation: confusable-with
+  target: tech.find-an-invariant-of-the-moves
+  reason: There a value is followed through a sequence of steps. Here there is one equation, and the map is applied to
+    it once.
+- relation: confusable-with
+  target: tech.kill-all-but-one
+  reason: There the map is chosen so that one wanted term survives. Here one wants the whole equation in an easier place.

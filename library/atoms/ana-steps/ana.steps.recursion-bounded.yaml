@@ -1,0 +1,21 @@
+id: ana.steps.recursion-bounded
+kind: statement
+cluster: ana-steps
+status: draft
+title: When do all solutions of a recursion stay bounded?
+gist: A linear recursion has only bounded solutions exactly if no zero of its polynomial lies outside the unit circle
+  and those on it are simple.
+body: |-
+  Let $m\ge1$, $a_0,\ldots,a_{m-1}\in\mathbb C$, $a_m=1$ and $\varrho(w)=\sum_{j=0}^ma_jw^j$. All sequences $x_0,x_1,\ldots$ of complex numbers with
+  $$\sum_{j=0}^ma_jx_{k+j}=0\qquad(k\ge0)$$
+  are bounded if and only if every zero $w$ of $\varrho$ satisfies $|w|\le1$, and those with $|w|=1$ are simple. If the $a_j$ are real, it is enough that all real sequences of this kind are bounded.
+
+  In this case there is a number $K$ with $|x_k|\le K\max_{j<m}|x_j|$ for all $k$ and all such sequences.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.steps.multistep
+  capability: read
+  reason: The root condition.

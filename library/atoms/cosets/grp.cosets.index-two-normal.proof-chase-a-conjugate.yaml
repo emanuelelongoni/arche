@@ -3,11 +3,11 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof B of part 2: chase one conjugate.**
+  **Proof of part 2: chase one conjugate.**
 
   *Idea.* If a conjugate $g h g^{-1}$ escaped from $H$, it would lie in the other left coset $gH$, and cancelling $g$ would put $g^{-1}$ into $H$.
 
-  Let $g \in G$ and $h \in H$; we show $g h g^{-1} \in H$, which is condition 2 of [[grp.cosets.normal-subgroup]]. If $g \in H$, then $g h g^{-1}$ is a product of elements of $H$, so it lies in $H$. Let $g \notin H$. As in the first paragraph of Proof A, which uses left cosets only, $gH = G \setminus H$. Suppose $g h g^{-1} \notin H$. Then $g h g^{-1} \in gH$, so $g h g^{-1} = g k$ for some $k \in H$. Cancelling $g$ on the left gives $h g^{-1} = k$, so $g^{-1} = h^{-1} k \in H$, and then $g = (g^{-1})^{-1} \in H$. This contradicts $g \notin H$. So $g h g^{-1} \in H$. $\blacksquare$
+  Let $g \in G$ and $h \in H$; we show $g h g^{-1} \in H$, which is condition 2 of [[grp.cosets.normal-subgroup]]. If $g \in H$, then $g h g^{-1}$ is a product of elements of $H$, so it lies in $H$. Let $g \notin H$. As in the first paragraph of the complement proof, which uses left cosets only, $gH = G \setminus H$. Suppose $g h g^{-1} \notin H$. Then $g h g^{-1} \in gH$, so $g h g^{-1} = g k$ for some $k \in H$. Cancelling $g$ on the left gives $h g^{-1} = k$, so $g^{-1} = h^{-1} k \in H$, and then $g = (g^{-1})^{-1} \in H$. This contradicts $g \notin H$. So $g h g^{-1} \in H$. $\blacksquare$
 
   Part 1 of the theorem follows from part 2: for $a \notin H$, $Ha = (a H a^{-1}) a = aH = G \setminus H$, using $a H a^{-1} = H$ (condition 1, equivalent to condition 2).
 source:
@@ -36,3 +36,10 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: The conjugation criterion implies normality and equality of left and right cosets.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/IndexTwoNormality.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.IndexTwoNormality.index_two_normal_by_chasing
+  scope: 'Both parts of the theorem in an arbitrary group: outside cosets on either side are the complement, the
+    group is the disjoint union, the left and the right cosets are the same two sets, and every conjugate of H equals
+    H. Normality is proved first by chasing one conjugate with left cosets only, and the right cosets are then obtained
+    from normality, as in the last paragraph of the prose.'

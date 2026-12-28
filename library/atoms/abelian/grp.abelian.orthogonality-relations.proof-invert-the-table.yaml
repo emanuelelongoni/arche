@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of the orthogonality relations: sum over the image, then invert the table.**
+  **Proof of the orthogonality relations: sum over the image, then invert the table.**
 
   *Idea.* For relation 1, push the sum forward to the image of $\chi$, a group of roots of unity, whose sum is a geometric series. For relation 2, the row relations say that a square matrix times its conjugate transpose is $|G|$ times the identity; a one-sided inverse of a square matrix is two-sided, which gives the column relations.
 
@@ -13,7 +13,7 @@ body: |-
 
   If $\chi = 1$ then $m = 1$ and the sum is $|G|$. Otherwise $m > 1$, so $\zeta \ne 1$, and $(\zeta - 1)(1 + \zeta + \cdots + \zeta^{m-1}) = \zeta^m - 1 = 0$ gives a sum of $0$.
 
-  *Relation 2 and the second half of relation 3.* Let $n = |G|$, which equals $|\widehat{G}|$ by part 3 of [[grp.abelian.character-extension]]. Let $A$ be the $n \times n$ matrix with rows indexed by $\widehat{G}$ and columns by $G$ (in any fixed orders), with entry $\chi(g)$, and let $A^\ast$ be its conjugate transpose. The entry of $A A^\ast$ in row $\chi$ and column $\psi$ is $\sum_g \chi(g) \overline{\psi(g)}$, which by relation 1 applied to $\chi\psi^{-1}$ (as in Proof A, relation 3) is $n$ if $\chi = \psi$ and $0$ otherwise. So $A \cdot (\tfrac{1}{n} A^\ast) = I$. For square matrices a right inverse is also a left inverse (a fact of linear algebra, taken as known), so $\tfrac{1}{n} A^\ast A = I$. The entry of $A^\ast A$ in row $g$ and column $h$ is $\sum_\chi \overline{\chi(g)} \chi(h)$. So this sum is $n$ if $g = h$ and $0$ otherwise; taking complex conjugates gives the second half of relation 3, and $h = e$ gives relation 2. $\blacksquare$
+  *Relation 2 and the second half of relation 3.* Let $n = |G|$, which equals $|\widehat{G}|$ by part 3 of [[grp.abelian.character-extension]]. Let $A$ be the $n \times n$ matrix with rows indexed by $\widehat{G}$ and columns by $G$ (in any fixed orders), with entry $\chi(g)$, and let $A^\ast$ be its conjugate transpose. The entry of $A A^\ast$ in row $\chi$ and column $\psi$ is $\sum_g \chi(g) \overline{\psi(g)}$, which by relation 1 applied to $\chi\psi^{-1}$ (as in the translation proof, relation 3) is $n$ if $\chi = \psi$ and $0$ otherwise. So $A \cdot (\tfrac{1}{n} A^\ast) = I$. For square matrices a right inverse is also a left inverse (a fact of linear algebra, taken as known), so $\tfrac{1}{n} A^\ast A = I$. The entry of $A^\ast A$ in row $g$ and column $h$ is $\sum_\chi \overline{\chi(g)} \chi(h)$. So this sum is $n$ if $g = h$ and $0$ otherwise; taking complex conjugates gives the second half of relation 3, and $h = e$ gives relation 2. $\blacksquare$
 source:
   path: lessons/groups/abelian/08-characters.md
   first: 434
@@ -60,3 +60,11 @@ requires:
 - atom: grp.zoo.roots-of-unity-cyclic
   capability: apply
   reason: The image of order m consists of all m-th roots of unity, whose values form a geometric series.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/OrthogonalityMatrix.lean
+  declaration: Arche.Lessons.CertFour.AbDual.OrthogonalityMatrix.orthogonality
+  scope: 'The same Shared.OrthogonalityStatement. As in the atom: relation 1 by summing over the image of χ, which
+    is the group of m-th roots of unity, each value taken card(ker χ) times, and the geometric series; then the
+    character table A satisfies A (A*/n) = 1, and since card(dual G) = card(G) Mathlib''s fact on one-sided inverses
+    of square matrices gives the column relations. The identity χ(g) conj ψ(g) = (χψ⁻¹)(g) is shared with the other
+    proof. The remark on S_3 is left out.'

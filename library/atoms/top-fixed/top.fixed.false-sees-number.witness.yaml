@@ -1,0 +1,40 @@
+id: top.fixed.false-sees-number.witness
+kind: witness
+cluster: top-fixed
+status: draft
+title: Halves become thirds
+gist: A power with a suitable exponent turns halving into division by three.
+body: |-
+  *The example*
+
+  Let $\lambda=\frac12$, $\mu=\frac13$ and $\alpha=\frac{\ln3}{\ln2}$. Let $h(x)=x^\alpha$ for $x\ge0$ and $h(x)=-|x|^\alpha$ for $x<0$.
+
+  *Why it refutes the claim*
+
+  As $\alpha>0$, $h$ is continuous and strictly increasing, and it takes all real values. The inverse is given by the same formula with $\frac1\alpha$. So $h$ is a homeomorphism. We have $\bigl(\frac12\bigr)^\alpha=e^{-\ln3}=\frac13$. So $h(\frac x2)=\frac13h(x)$ for all $x$.
+
+  *Where the argument breaks*
+
+  The factor says how fast the orbits come in, and a homeomorphism may change this speed. Here $h$ has the derivative $0$ at $0$, since $\alpha>1$. By [[top.fixed.derivative-kept]] the derivative of such an $h$ at $0$ can only be zero or fail to exist.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.fixed.false-sees-number
+requires:
+- atom: top.fixed.derivative-kept
+  capability: apply
+  reason: Such a change of names cannot have a derivative at zero that is different from zero.
+parts:
+- id: the-example
+  title: The example
+- id: why-it-refutes-the-claim
+  title: Why it refutes the claim
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/DerivativeKept.lean
+  declaration: Arche.Lessons.Next.N14Fixed.DerivativeKept.false_sees_number
+  scope: 'The negation of the claim with λ = 1/2, μ = 1/3 and the power with α = ln 3/ln 2 of the prose: homeomorphism,
+    strictly increasing, inverse of the same form with 1/α, derivative 0 at 0. Also that every homeomorphism with
+    this equation that is differentiable at 0 has the derivative 0 there.'

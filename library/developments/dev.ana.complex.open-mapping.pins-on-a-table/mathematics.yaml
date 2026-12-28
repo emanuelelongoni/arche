@@ -1,0 +1,49 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"What must the values on the circle be?"'
+  claim: >-
+    Let f be continuous with complex values on 0 <= t <= 2 pi, with |f(t)| <= |c| for all t, and let c be the average of f. Then f(t) = c for all t. So a function
+    f, holomorphic on a connected open set, whose absolute value has a local maximum at a point, is constant.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexOpenMappingPinsOnATable1/Average.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable1.Average.certificate
+    scope: "Equality throughout the entire interval, including endpoints and the zero average case. Uses this on small circles and extends constancy across the domain by the identity theorem."
+- id: m2
+  place: '"What does this say about the table?"'
+  claim: >-
+    Let n >= 1 pins stand at points of the circle |z| = 1. Then the product of the distances to the pins has at some point of the circle a value larger than 1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexOpenMappingPinsOnATable1/Pins.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable1.Pins.certificate
+    scope: "For any positive number of pins on the unit circle including repetitions, proves a boundary point where the product exceeds 1 and in fact is at least 2 by averaging over a rotated polygon."
+- id: m3
+  place: '"Every hollow is a zero"'
+  claim: >-
+    Let f be holomorphic on a connected open set and not constant. If |f| has a local minimum at a, then f(a) = 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexOpenMappingPinsOnATable1/Hollow.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable1.Hollow.certificate
+    scope: "Local minimum in the given open connected domain forces a zero. The reciprocal is taken only near the point and the identity theorem propagates local constancy."
+- id: m4
+  place: Problem "The hottest place of a plate"
+  claim: >-
+    Let u be real and continuous on the closed disc |z| <= 1, and for |z| < 1 the real part of a holomorphic function. Then u has its largest and its least value
+    on the circle |z| = 1. Two such functions with the same values on the circle are equal. For u(e^{it}) = cos 2t the values are u(1/2) = 1/4 and u(0) = 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexOpenMappingPinsOnATable1/Plate.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable1.Plate.certificate
+    scope: "Both extrema attained on the circle, uniqueness on the closed disc, and the full cosine example with the two requested values. Only the real temperature extends continuously to the edge."
+- id: m5
+  place: 'The tool under "No peak", pins that divide the edge evenly'
+  claim: >-
+    Let n >= 1 and |c| = 1, and let the pins stand at the n points with zeta^n = c. Then the largest product of the distances to the pins over the circle |z| =
+    1 is exactly 2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexOpenMappingPinsOnATable3/Even.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexOpenMappingPinsOnATable3.Even.certificate
+    scope: "The n distinct complex roots all have norm one. The distance product on the unit circle has greatest value two, attained at a root of minus c."

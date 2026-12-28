@@ -1,0 +1,19 @@
+id: cat.sides.false-least-around
+kind: refuted-claim
+cluster: cat-sides
+status: draft
+title: Is there a smallest open set around every set?
+gist: It is claimed that a family of sets with a greatest member inside every set also has a smallest member around
+  every set.
+body: |-
+  Let $S$ be a family of subsets of a set $X$ that contains $X$, and let every subset of $X$ have a greatest member of $S$ inside it. Then every subset of $X$ has a smallest member of $S$ around it.
+
+  *Why it is tempting.* The family contains all unions of its members, so with inclusion as order it is a complete lattice, and in it every set of members has an infimum. One is inclined to take the infimum of all members around the given set.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.sides.both
+  capability: read
+  reason: The two conditions are separated there.

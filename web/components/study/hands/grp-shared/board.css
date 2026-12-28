@@ -1,0 +1,120 @@
+/* The elements of a group in boxes: cosets, classes, subgroups. Each element can be pressed, and so can the head of a box. */
+.boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: stretch;
+}
+.boxes__one {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 4px 6px 7px;
+  border: 1.5px solid color-mix(in srgb, var(--canopy) 24%, transparent);
+  border-radius: var(--r-md);
+}
+.boxes__one[data-tone="on"] {
+  border-color: var(--canopy);
+  background: color-mix(in srgb, var(--canopy) 9%, transparent);
+}
+.boxes__one[data-tone="pale"] {
+  border-style: dashed;
+}
+.boxes__one[data-now] {
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.boxes__head {
+  min-height: 34px;
+  padding: 0 4px;
+  font-size: 15.5px;
+  line-height: 1.25;
+  text-align: left;
+  color: var(--ink-3);
+}
+button.boxes__head {
+  font-family: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+button.boxes__head:hover {
+  color: var(--canopy-deep);
+}
+.boxes__in {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.chip {
+  min-width: 38px;
+  min-height: 36px;
+  padding: 2px 7px;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 15.5px;
+  line-height: 1.2;
+  font-feature-settings: "lnum";
+  white-space: nowrap;
+  color: var(--ink-2);
+  background: var(--air-2);
+  border: 0;
+  border-radius: 9px;
+}
+button.chip {
+  cursor: pointer;
+}
+button.chip:hover {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+span.chip {
+  display: inline-grid;
+  place-items: center;
+}
+.chip[data-mark="on"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.chip[data-mark="found"] {
+  color: var(--ink);
+  background: var(--fruit);
+}
+.chip[data-mark="other"] {
+  color: var(--ink);
+  background: #f3cf9f;
+}
+.chip[data-mark="pale"] {
+  color: var(--ink-4);
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+.chip[data-now] {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 1px;
+}
+/* Boxes stand at the top beside their words, since they are many or few. */
+.duo--top {
+  align-items: start;
+}
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 14px;
+}
+.pick > .lab {
+  min-width: 4.4em;
+}
+.pick .choose {
+  margin-bottom: 10px;
+}
+@media (max-width: 720px) {
+  .boxes {
+    gap: 6px;
+  }
+  .chip {
+    padding: 2px 5px;
+    font-size: 14.5px;
+  }
+}

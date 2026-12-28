@@ -1,0 +1,57 @@
+id: x.grp.letters.rings.solution
+kind: solution
+cluster: grp-letters
+status: draft
+title: Peel one letter off each end
+gist: A reduced word that does not close is a shorter word between a letter and its inverse, and the number of possible
+  letters is two or three according to whether the shorter word closes.
+body: |-
+  *Step 1.* There are $4\cdot3^{n-1}$ reduced words of length $n$, since the first letter is arbitrary and every other letter may be anything except the inverse of the one before. Let $n\ge3$. A reduced word of length $n$ that does not close to a ring ends with the inverse of its first letter. So it is $yuy^{-1}$ with a reduced word $u$ of length $n-2\ge1$. For a given $u$ with first letter $p$ and last letter $q$, the word $yuy^{-1}$ is reduced exactly if $y\ne p^{-1}$ and $y\ne q$. If $u$ closes, then $q\ne p^{-1}$, and two of the four letters are excluded. If $u$ does not close, then $q=p^{-1}$, and one is excluded. So
+  $$4\cdot3^{n-1}-r_n=2\,r_{n-2}+3\,(4\cdot3^{n-3}-r_{n-2})=4\cdot3^{n-2}-r_{n-2},$$
+  and $r_n=r_{n-2}+4\cdot3^{n-1}-4\cdot3^{n-2}=r_{n-2}+8\cdot3^{n-2}$.
+
+  *Step 2.* The formulas give $3+1=4$ for $n=1$ and $9+3=12$ for $n=2$. Since $3^{n-2}+8\cdot3^{n-2}=3^n$, they hold for $n$ if they hold for $n-2$. This proves (a).
+
+  *Step 3.* By [[grp.free.conjugacy-in-free-groups]] the shortest elements of a conjugacy class are cyclically reduced, and they are all rotations of one of them. So we count the $3^p+1$ words of length $p$ up to rotation. If a rotation by $k$ places with $0<k<p$ leaves a word as it is, then so does every multiple of it, and because $p$ is prime these are all rotations. Then all letters are equal. The four words $a^p,a^{-p},b^p,b^{-p}$ are of this kind. All others have $p$ different rotations. So there are
+  $$4+\frac{3^p+1-4}p=4+\frac{3^p-3}p$$
+  classes. This is a whole number, so $p$ divides $3^p-3$. $\blacksquare$
+
+  *Remarks*
+
+  For $p=3$ these are $12$ classes, and for $p=7$ there are $316$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.letters.rings
+requires:
+- atom: grp.free.conjugacy-in-free-groups
+  capability: apply
+  reason: The classes correspond to the cyclically reduced words up to rotation.
+parts:
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are $4\cdot3^{n-1}$ reduced words of length $n$, since the first letter is arbitrary and every other
+    letter may be anything except the inverse of the one before.
+  title: The recursion
+- id: s2
+  output: The formulas give $3+1=4$ for $n=1$ and $9+3=12$ for $n=2$.
+  title: The formula
+  after:
+  - s1
+- id: s3
+  output: By [[grp.free.conjugacy-in-free-groups]] the shortest elements of a conjugacy class are cyclically reduced,
+    and they are all rotations of one of them.
+  title: Rings of prime length
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N2Letters/Rings.lean
+  declaration: Arche.Lessons.Next.N2Letters.Rings.solution
+  scope: 'Parts (a) and (b) and the two values of the remark: the values r₁ and r₂, the recursion, both formulas,
+    the number of conjugacy classes of the free group on two letters whose shortest elements have length p, and
+    the divisibility, for every odd prime p. The proof follows Steps 1 to 3: words y u y⁻¹ are counted by the inner
+    word u, and the words of length p are counted by their rotations. The theorem on conjugacy in free groups is
+    taken from TauCeti.'

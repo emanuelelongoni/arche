@@ -1,0 +1,42 @@
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  max-width: 340px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 6px;
+  gap: 4px;
+  background: color-mix(in srgb, var(--canopy) 30%, transparent);
+  border-radius: var(--r-md);
+}
+.tiles button {
+  aspect-ratio: 1;
+  padding: 0;
+  font: inherit;
+  font-size: 1.35em;
+  font-feature-settings: "lnum";
+  color: var(--ink);
+  background: var(--air-2);
+  border: 0;
+  border-radius: 5px;
+}
+.tiles [data-dark] {
+  background: #d6e2c4;
+}
+.tiles [data-free] {
+  cursor: pointer;
+}
+.tiles [data-free]:hover {
+  box-shadow: inset 0 0 0 2px var(--canopy);
+}
+.tiles [data-wrong] {
+  color: #8c4a0c;
+  font-weight: 600;
+}
+.tiles [data-empty] {
+  background: var(--evergreen);
+}
+.tiles [data-empty]:not([data-dark]) {
+  background: color-mix(in srgb, var(--evergreen) 55%, var(--air-2));
+}

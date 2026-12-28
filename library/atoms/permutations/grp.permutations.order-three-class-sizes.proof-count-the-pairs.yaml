@@ -1,0 +1,72 @@
+id: grp.permutations.order-three-class-sizes.proof-count-the-pairs
+kind: proof
+cluster: permutations
+status: draft
+title: Take one cycle out and count the ways to complete it
+gist: >-
+  Compare the classes through the pairs of a cycle and a permutation that contains it. The same count serves elements of order 2 and of order 3.
+body: |-
+  *The idea*
+
+  Parts 1 and 2 are read from the cycle type. For part 3 one does not need the formula. Count the pairs of a 3-cycle and an element of $D_k$ that contains it. Each element of $D_k$ contains $k$ of them. So the classes are equally large exactly if each 3-cycle can be completed in $k$ ways.
+
+  *The argument*
+
+  *Step 1.* Part 1 holds. The order of a permutation is the least common multiple of its cycle lengths [[grp.permutations.order-from-cycle-type]]. It is $3$ exactly if all cycles have length $1$ or $3$ and at least one has length $3$. The permutations of one cycle type form one conjugacy class [[grp.permutations.conjugacy-is-cycle-type]], and $D_k$ is not empty, because $3k\le n$. A $3$-cycle is even [[grp.permutations.sign-of-a-cycle]], so the elements of $D_k$ are even. If $n\le5$, then $3k\le n$ gives $k=1$, and the $3$-cycles are the only class of elements of order $3$.
+
+  *Step 2.* Part 2 holds. This is the formula of [[grp.permutations.count-by-cycle-type]] for $k$ cycles of length $3$ and $n-3k$ fixed points. For $k=1$ it is $n(n-1)(n-2)/3$.
+
+  *Step 3.* Part 3 holds. This is [[grp.permutations.cycles-of-equal-length]] for $m=3$. It gives equality only for $k=2$ and $n=6$. For $n=6$ both sizes are $6\cdot5\cdot4/3=40$. The case of that theorem in which the class with $k$ cycles is smaller has $m=2$ and does not occur here. In all other cases $D_k$ is larger. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+proves: grp.permutations.order-three-class-sizes
+requires:
+- atom: grp.permutations.cycles-of-equal-length
+  capability: apply
+  reason: Compare the sizes for cycles of length 3.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Read the order from the cycle lengths.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Each cycle type is one conjugacy class.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: Count the permutations of one cycle type.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: A 3-cycle is even.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: >-
+    Part 1 holds.
+  title: Orders and classes
+- id: s2
+  output: >-
+    Part 2 holds.
+  title: The formula
+- id: s3
+  output: >-
+    Part 3 holds.
+  title: The comparison
+hypotheses:
+- hypothesis: >-
+    $n\ge 3$
+  used_in:
+  - s2
+- hypothesis: >-
+    $k\ge2$ in part 3
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Illuminations/EqualCycles.lean
+  declaration: Arche.Lessons.Illuminations.EqualCycles.order_three
+  scope: >-
+    Step 3 only, which is part 3, for Perm (Fin n), k at least 2 and 3k at most n. Parts 1 and 2 are proved in Arche.Lessons.Permutations.AutOfSn.orderThreeClassSizes.

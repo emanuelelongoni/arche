@@ -1,0 +1,39 @@
+id: grp.portrait.visible-automorphisms
+kind: statement
+cluster: grp-portraits
+status: draft
+title: Which automorphisms are relabellings of the points
+gist: For a transitive group of permutations, an automorphism comes from a relabelling of the points exactly if
+  it carries the stabiliser of one point to the stabiliser of a point.
+body: |-
+  Let $X$ be a non-empty set and $G$ a transitive group of permutations of $X$. Write $G_x$ for the stabiliser of the point $x$. Let $\alpha$ be an automorphism of $G$.
+
+  *When it is visible*
+
+  The following are equivalent.
+
+  (a) $\alpha$ is visible on $X$ ([[grp.portrait.relabelling]]).
+
+  (b) For every $x\in X$ the subgroup $\alpha(G_x)$ is the stabiliser of some point.
+
+  (c) For some $x\in X$ the subgroup $\alpha(G_x)$ is the stabiliser of some point.
+
+  *How many relabellings give it*
+
+  Fix $x\in X$. Then $\pi\mapsto\pi(x)$ is a bijection from the set of the relabellings $\pi$ with $\alpha_\pi=\alpha$ to the set of the points $y$ with $G_y=\alpha(G_x)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.portrait.relabelling
+  capability: read
+  reason: The statement decides which automorphisms are visible.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Stabilisers are what the automorphism has to respect.
+parts:
+- id: when-it-is-visible
+  title: When it is visible
+- id: how-many-relabellings-give-it
+  title: How many relabellings give it

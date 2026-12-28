@@ -1,0 +1,25 @@
+id: ana.spread.string
+kind: statement
+cluster: ana-spread
+status: draft
+title: A string between two walls
+gist: Continue the start as an odd function over the walls, and the string between them moves as a piece of an endless one.
+body: |-
+  Let $L,c>0$. Let $f:[0,L]\to\mathbb R$ have a continuous second derivative and $g:[0,L]\to\mathbb R$ a continuous first derivative, with $f=f''=g=0$ at $0$ and at $L$. Let $F$ and $G$ be the odd functions on $\mathbb R$ with the period $2L$ that are equal to $f$ and $g$ on $[0,L]$.
+
+  (a) There is exactly one function $u$ on $[0,L]\times[0,\infty)$ with continuous partial derivatives up to the second order, $u_{tt}=c^2u_{xx}$, $u(0,t)=u(L,t)=0$, $u(x,0)=f(x)$ and $u_t(x,0)=g(x)$. It is
+  $$u(x,t)=\frac{F(x+ct)+F(x-ct)}2+\frac1{2c}\int_{x-ct}^{x+ct}G(s)\,ds.$$
+
+  (b) For all $x$ and $t$
+  $$u\Bigl(x,t+\frac Lc\Bigr)=-u(L-x,t).$$
+  So after the time $\frac Lc$ the shape stands upside down and mirrored, and after the time $\frac{2L}c$ the motion begins again.
+
+  If $f$ is only continuous with $f(0)=f(L)=0$, and $g=0$, the formula in (a) still defines a continuous function, and (b) holds for it. It is the uniform limit of solutions as in (a). An example is a string that is plucked at one point.
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+requires:
+- atom: ana.pde.wave
+  capability: apply
+  reason: Know the endless string.

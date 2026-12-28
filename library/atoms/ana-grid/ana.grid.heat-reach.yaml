@@ -1,0 +1,20 @@
+id: ana.grid.heat-reach
+kind: statement
+cluster: ana-grid
+status: draft
+title: Heat is felt everywhere at once, a grid is not
+gist: If each step asks only a fixed number of neighbours, the step in time must become short compared with the distance
+  of the grid points.
+body: |-
+  Let $p\ge1$ be an integer. For each $k$ with $0<k\le k_0$ let $h(k)>0$, and let a step be given by
+  $$(S_kv)(x)=\sum_{m=-p}^pa_m(k)\,v(x-mh(k)).$$
+  For a continuous $f:\mathbb R\to\mathbb R$ that is $0$ outside a bounded interval let $u$ be the solution of $u_t=u_{xx}$ from [[ana.pde.heat-kernel]] with the start $f$. Suppose that there are $x$ and $t>0$ such that $(S_k^nf)(x)\to u(x,t)$ for $k=\frac tn$ and $n\to\infty$, for each such $f$ with $f\ge0$. Then
+  $$\frac k{h(k)}\to0\qquad\text{for }k=\tfrac tn,\ n\to\infty.$$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.pde.heat-kernel
+  capability: read
+  reason: Know the solution and that it is positive everywhere.

@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A that $PSL_2(\mathbb{F}_9) \cong A_6$: $A_6$ acts on ten splittings.**
+  **Proof that $PSL_2(\mathbb{F}_9) \cong A_6$: $A_6$ acts on ten splittings.**
 
   *Idea.* $P^1(\mathbb{F}_9)$ has ten points, so look for ten things that $A_6$ permutes: the ten ways to split six points into two triples ([[tech.build-a-set-to-act-on]]). The two $3$-cycles $(1\ 2\ 3)$ and $(4\ 5\ 6)$ fix one splitting and move the other nine as the translations $z \mapsto z + 1$ and $z \mapsto z + i$ move $\mathbb{F}_9$; the labelling of the theorem is chosen to make this so ([[tech.label-by-the-projective-line]]). One more generator is checked by a table.
 
@@ -70,3 +70,9 @@ requires:
 - atom: grp.linear.projective-groups
   capability: apply
   reason: Compare the image of the faithful action with the projective group order.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearExceptionalIsomorphisms1/Nine.lean
+  declaration: Arche.Lessons.Astra.LinearExceptionalIsomorphisms1.Nine.certificate
+  scope: For any field of order nine proves both group orders, classifies unordered balanced splittings by the same-side
+    relation, proves the S₆ action faithful and identifies the A₆ action with PSL₂ including the three specified
+    generators. Points 1 through 6 use zero-based indices.

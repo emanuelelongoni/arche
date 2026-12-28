@@ -1,0 +1,24 @@
+id: logic.complexity.graph-non-isomorphism
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Convincing someone that two graphs are different
+gist: If a stranger can always tell which of two graphs was shuffled, the graphs are not isomorphic.
+body: |-
+  Let $G_0$ and $G_1$ be graphs with the same set $\{1,\ldots,n\}$ of vertices. For a permutation $\pi$ of the vertices let $\pi(G)$ be the graph in which $\pi(i)$ and $\pi(j)$ are joined exactly if $i$ and $j$ are joined in $G$. The graphs are *isomorphic* if $G_1=\pi(G_0)$ for some $\pi$.
+
+  *The protocol.* The verifier chooses $b\in\{0,1\}$ and a permutation $\pi$ at random, independently and uniformly, and sends $H=\pi(G_b)$. The prover answers with a number $b'\in\{0,1\}$. The verifier accepts if $b'=b$.
+
+  (a) If $G_0$ and $G_1$ are not isomorphic, there is a prover with whom the verifier always accepts.
+
+  (b) If they are isomorphic, the verifier accepts with the probability $\frac12$, whatever the prover does.
+
+  So the problem whether two given graphs are not isomorphic is in $\mathbf{IP}$: ask two questions one after another and accept if both answers are right.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.interactive-proof
+  capability: apply
+  reason: Check the two demands on an interactive proof.

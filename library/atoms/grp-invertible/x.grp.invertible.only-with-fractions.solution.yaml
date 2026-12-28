@@ -1,0 +1,48 @@
+id: x.grp.invertible.only-with-fractions.solution
+kind: solution
+cluster: grp-invertible
+status: draft
+title: A quadratic form tells them apart
+gist: The determinant of a vector and its image is a quadratic form that conjugation only changes by a sign over
+  the integers, and one of the two forms takes the value one while the other does not.
+body: |-
+  *Part (a)*
+
+  Follow the vector $e_1$. We have $Ae_1=e_2$ and $Be_1=(1,2)$. Let $P$ carry $e_1$ to $e_1$ and $e_2=Ae_1$ to $Be_1$, so
+  $$P=\begin{pmatrix}1&1\\0&2\end{pmatrix}.$$
+  Then $PAe_1=BPe_1$ by the choice of $P$. Also $PAe_2=P(-5,0)=(-5,0)$ and $BPe_2=B(1,2)=(-5,0)$. So $PA=BP$.
+
+  *Part (b)*
+
+  From $Av=(-5y,x)$ and $Bv=(x-3y,2x-y)$ we get
+  $$f_A(x,y)=x^2+5y^2,\qquad f_B(x,y)=x(2x-y)-y(x-3y)=2x^2-2xy+3y^2 .$$
+  The matrix with the columns $Pv$ and $PgP^{-1}Pv=Pgv$ is $P$ times the matrix with the columns $v$ and $gv$. So $f_{PgP^{-1}}(Pv)=\det P\cdot f_g(v)$.
+
+  *Part (c)*
+
+  No. If $P$ and $P^{-1}$ have integer entries, then $\det P$ and its inverse are integers, so $\det P=\pm1$. Suppose that $PAP^{-1}=B$. Then $Pe_1=(x,y)$ is an integer vector with $f_B(x,y)=\pm f_A(e_1)=\pm1$. But
+  $$2f_B(x,y)=4x^2-4xy+6y^2=(2x-y)^2+5y^2 .$$
+  This is never $-2$. It would be $2$ only with $y=0$ and $4x^2=2$, because for $y\ne0$ it is at least $5$. No integer $x$ satisfies $4x^2=2$. So no such $P$ exists.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.invertible.only-with-fractions
+requires:
+- atom: grp.zoo.two-by-two-normal-form
+  capability: apply
+  reason: The conjugating matrix is found from one vector and its image.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)
+- id: part-c
+  title: Part (c)
+lean:
+  path: lean/Arche/Lessons/Next/N11Invertible/OnlyWithFractions.lean
+  declaration: Arche.Lessons.Next.N11Invertible.OnlyWithFractions.solution
+  scope: 'Parts (a), (b) and (c), by the steps of the prose: PA = BP is checked on e₁ and e₂, the two forms and
+    the rule f_{PgP⁻¹}(Pv) = det P · f_g(v) are proved over every commutative ring, and (c) follows from 2f_B =
+    (2x−y)² + 5y² at the integer vector Pe₁. Part (c) is stated for rational matrices such that they and their inverses
+    have integer entries.'

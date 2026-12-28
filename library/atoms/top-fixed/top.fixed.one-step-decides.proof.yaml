@@ -1,0 +1,73 @@
+id: top.fixed.one-step-decides.proof
+kind: proof
+cluster: top-fixed
+status: draft
+title: Prescribe one step and carry it on
+gist: Every positive number is reached from the first step in exactly one way, so the names given there spread to
+  all others.
+body: |-
+  *The argument*
+
+  Let $a_n=f^n(a)$ and $b_n=g^n(b)$.
+
+  *Step 1.* The intervals $(a_{n+1},a_n]$ with $n\ge0$ fill $(0,a]$, no two of them meet, and $f^n$ maps $(a_1,a_0]$ bijectively onto $(a_{n+1},a_n]$. The same holds for $g$ and $b_n$. As $f$ is strictly increasing with $f(0)=0$, all $a_n$ are positive, and $a_{n+1}=f(a_n)<a_n$. The limit of $a_n$ is a fixed point of $f$ by continuity, so it is $0$. The function $f^n$ is continuous and strictly increasing, with $f^n(a_1)=a_{n+1}$ and $f^n(a_0)=a_n$.
+
+  *Step 2.* There is exactly one possible $h$, and it is an increasing bijection. The equation gives $h(f^n(x))=g^n(h_0(x))$ for $x\in(a_1,a_0]$, so by Step 1 it determines $h$ on $(0,a]$. Also $h(0)=0$, as $h$ is an increasing bijection. Define $h$ in this way. It maps $(a_{n+1},a_n]$ increasingly onto $(b_{n+1},b_n]$. As these intervals lie in the same order on both sides, $h$ is an increasing bijection from $[0,a]$ to $[0,b]$. At $a_1$ the definition gives $h(a_1)=g(h_0(a))=g(b)=b_1=h_0(a_1)$, so $h$ agrees with $h_0$ on the closed interval $[a_1,a]$ too.
+
+  *Step 3.* $h\circ f=g\circ h$. For $x=0$ both sides are $0$. Let $x=f^n(z)$ with $z\in(a_1,a_0]$. Then $h(f(x))=g^{n+1}(h_0(z))=g(h(x))$.
+
+  *Step 4.* $h$ and its inverse are continuous. An increasing bijection between two intervals leaves out no value, so it has no jump. $\blacksquare$
+
+  *Remarks*
+
+  For example, the sine on $[0,1]$ and $x\mapsto\frac x2$ on $[0,1]$ satisfy the conditions. So the orbits of the sine, which tend to $0$ like $\sqrt{3/n}$, and those of halving, which tend to $0$ like $2^{-n}$, differ only in the names of the points.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.fixed.one-step-decides
+requires:
+- atom: ana.line.monotone
+  capability: apply
+  reason: The orbit of $a$ decreases and stays above zero, so it converges.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The intervals $(a_{n+1},a_n]$ with $n\ge0$ fill $(0,a]$, no two of them meet, and $f^n$ maps $(a_1,a_0]$
+    bijectively onto $(a_{n+1},a_n]$.
+  title: The steps fill the interval
+- id: s2
+  output: There is exactly one possible $h$, and it is an increasing bijection.
+  title: The names spread
+  after:
+  - s1
+- id: s3
+  output: $h\circ f=g\circ h$.
+  title: The two steps match
+  after:
+  - s2
+- id: s4
+  output: $h$ and its inverse are continuous.
+  title: Continuity
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ and $g$ are continuous and strictly increasing
+  used_in:
+  - s1
+  - s2
+- hypothesis: $f(x)<x$ and $g(x)<x$
+  used_in:
+  - s1
+  note: There must be no other fixed point.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/OneStep.lean
+  declaration: Arche.Lessons.Next.N14Fixed.OneStep.one_step_decides
+  scope: 'The whole statement for functions on ℝ with the hypotheses on [0,a] and [0,b]: h exists, is unique as
+    a function on [0,a], and is a homeomorphism of the closed intervals; f and g are conjugate, with an affine first
+    step as h₀. The lemmas follow Steps 1 to 4 with the same intervals and the same definition of h; the remark
+    on the sine is not formalised.'

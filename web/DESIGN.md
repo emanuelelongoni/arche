@@ -13,13 +13,22 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/read/<development>` | One development, to be read like a chapter; or, while it is only gathered, its question and the atoms it will be built from. |
 | `/atom/<atom>` | One atom of the catalogue, with what belongs to it. |
 | `/inquiry/<name>` | One inquiry: its question, the answer it teaches, its spine and its side branches, what it takes from other inquiries. |
+| `/inquiry/<name>/<number>` | One chapter of an inquiry that is written out: text, tasks with hints, things to work with, and its question, which is asked again as the reader knows more. Then `/inquiry/<name>` lists the chapters in place of the answer. |
 | `/plan`, `/plan/<tree>` | The whole plan: every subject with its treatises and inquiries, designed or only outlined, the ideas that run through several subjects, and the seven questions. |
+| `/treatise/<name>` | A treatise that has a text of its own: one argument beside one scene, which the text moves. |
+| `/subject/<tree>` | A subject that has a text of its own: its history beside one scene, then its neighbours, then its parts. |
 | `/library/<subject>` | What the library has of a subject, in the order of chapters; a page for each chapter. Only ring theory has one. |
+| `/techniques` | The techniques that serve in every subject, by what one wants to do. What one sees stands on the left, the name on the right, since a reader comes with the first. |
+| `/techniques/practice` | A theorem without its proof, and four things one may see in it. Afterwards what its proofs do. Nothing is counted, and no choice is called wrong. |
 | `/next` | What to do now, for 15, 30 or 60 minutes: what comes back, how to go on, a step deeper or across. Assessments of each subject, and where one is. |
 | `/next/path` | Where one wants to go: four goals proposed, one's own words, or the whole list. Then the path in at most nine stations, and three ways to compare. |
 | `/find` | The whole library: by name, by another name, by a formula or by a question. The crown holds what the plan has thought about; this and the next are the ways to the rest. |
 | `/library` | All subjects, each with its families, which are the clusters of the catalogue. |
 | `/family/<cluster>` | One family: its definitions and statements, each after what it needs, then its examples, false claims and exercises, folded. |
+
+A treatise is the one page with a style of its own: its subject chooses paper, ink, type and medium. The frame is the same for all. The picture stands and the text passes beside it; on a phone the picture stands above. The rule for writing one is in `library/treatises/README.md`, the scenes are in `scenes/`, one file each and fetched only by its page.
+
+A chapter of an inquiry has white paper and one colour, which is that of its inquiry. The reader does something before a sentence says it. Hints and our answer are folded, and the place for the reader's own answer is open where the question of the whole inquiry is asked. What one wrote the last time stands above it. The pieces are plain scripts (`library/inquiries/<name>/pieces.js`), each in a shadow tree, so that the style of thirty inquiries and that of the site never meet (`inquiry/index.js`).
 
 The front page is for beginning, the map for finding one's place, and the others are for reading. The reading pages have no graph. Every page has the same line at the top: home, where one is, **Go to…** (Command or Control with K, or a slash), the map opened at this place, and the desk.
 
@@ -148,6 +157,8 @@ A question of yes or no has a bubble with *Yes*, *No* and *Not sure* instead (`A
 - there are two shapes, wide and narrow, from one description, and no label is shrunk to fit.
 
 The description is a YAML file of rooms and struts; the body is computed when the site is built, so the next one costs a dozen lines.
+
+**What the reader takes in hand** (`app/hands.css`, `study/hands/<area>/`, no list of them: `study/Live.tsx` finds a tool by its name, `Bench.tsx`, `Worlds.tsx`, `ComeBack.tsx`; the forms are in [library/developments](../library/developments/README.md)). A plate is as wide as the text and its margin, on a pale green ground, without a border; the bench alone is dark, because there a proof is worked on. At most one thing at a time asks to be touched: a number that can be pulled has a green ground and a line below it, a point that can be pulled is larger than the others. The first walker is canopy and solid, the second is amber and hollow, so that they differ without colour. Everything works with the arrow keys and says its result in words. A plate keeps its height while its words change. The pencil does not write on it. Class names are looked up in the other style sheets before they are taken: `.board` was a whiteboard already.
 
 ## What next
 

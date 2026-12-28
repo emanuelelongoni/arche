@@ -22,16 +22,16 @@ source:
   last: 383
 cited_uses:
 - atom: grp.extensions.linear-representation
-  citation: '[[grp.extensions.linear-representation]]; the facts (T2) and the trace of a block-diagonal
-    matrix, from linear algebra.'
+  citation: '[[grp.extensions.linear-representation]]; the facts (T2) and the trace of a block-diagonal matrix,
+    from linear algebra.'
 proves: grp.extensions.character-basic-properties
 scope_review: reconciled
 references:
 - grp.extensions.linear-representation
 annotations:
   uses_note:
-  - '[[grp.extensions.linear-representation]]; the facts (T2) and the trace of a block-diagonal matrix,
-    from linear algebra.'
+  - '[[grp.extensions.linear-representation]]; the facts (T2) and the trace of a block-diagonal matrix, from linear
+    algebra.'
   packaging:
   - Direct.
 requires:
@@ -42,3 +42,11 @@ requires:
 - atom: grp.extensions.elementary-trace-identities
   capability: apply
   reason: Use trace invariance under conjugation and compute the sum of the traces of the invariant blocks.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsCharacters1/CharacterProperties.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsCharacters1.CharacterProperties.five_properties
+  scope: The five numbered properties are certified for finite-dimensional complex representations of any group,
+    infinite groups included, by the trace arguments of the text; property 4 is proved for finitely many invariant
+    subspaces and for the external direct sum of two representations. The trace of a block diagonal map and the
+    invariance of the trace under a linear isomorphism are taken from Mathlib. The remarks on class functions, on
+    the inner product and on the character table in the definition are not part of this certificate.

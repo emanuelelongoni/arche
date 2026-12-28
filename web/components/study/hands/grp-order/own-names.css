@@ -1,0 +1,22 @@
+.nametable {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 92px));
+  gap: 6px;
+  justify-content: center;
+  text-align: center;
+}
+.nametable > * {
+  padding: 9px 2px;
+  border-radius: var(--r-md);
+}
+.nametable > :is(b, span) {
+  color: var(--ink-3);
+  font-weight: 400;
+  font-style: italic;
+}
+.nametable > div {
+  background: var(--air-2);
+}
+.nametable > [data-e] {
+  background: var(--moss-soft);
+}

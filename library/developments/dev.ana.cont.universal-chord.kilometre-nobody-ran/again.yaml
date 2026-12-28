@@ -1,0 +1,55 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Three kilometres'
+  ask: >-
+    Why must some kilometre of the race take exactly the average time, although the three from marker to marker
+    may all miss it?
+  say: >-
+    The three together take three times the average. So if none of them takes it, one is above and one is below.
+    The window slides from the one to the other, and its time changes without a jump, since she never stops. So on
+    the way it shows the average.
+- part: 'Two and a half kilometres'
+  ask: >-
+    What goes wrong with the same argument for two and a half kilometres?
+  say: >-
+    The slide is as good as before, but the account fails. Windows of one kilometre, laid side by side, leave half
+    a kilometre over. If this half is slow and the pattern repeats after each kilometre, every kilometre takes the
+    same time, and less than the average.
+- part: 'What does "no jump" mean?'
+  ask: >-
+    What does it mean that a function is continuous at a point, and what does this give for the points nearby?
+  say: >-
+    For every $\varepsilon > 0$ there is a $\delta > 0$ such that the value changes by less than $\varepsilon$ at
+    all points of the domain closer than $\delta$. So if the value at the point is above $c$, it is above $c$ at
+    all points of the domain that are close enough. The same holds for below.
+- part: 'The last point that is not above'
+  ask: >-
+    Let $f$ be continuous on $[a, b]$ with $f(a) < c < f(b)$. Which point does the proof lay its finger on, and
+    why is the value there $c$?
+  say: >-
+    The least upper bound $s$ of all points with $f(x) \le c$. If $f(s) > c$, the function is above $c$ near $s$,
+    and a smaller number would be an upper bound too. If $f(s) < c$, it is below $c$ a little to the right of $s$,
+    so $s$ is not an upper bound. The proof needs a line without gaps.
+- part: 'Any race'
+  ask: >-
+    For which lengths of the race, from one kilometre on, can one be sure of a kilometre with the average time?
+    Why not for the others?
+  say: >-
+    Exactly for the whole numbers. There the windows side by side fill the way. For a length $k + r$ with $0 < r <
+    1$ let the first part of each kilometre, of length $r$, be slow and the rest fast. Then all kilometres take
+    the same time, but the race has one slow part more. A race of one kilometre is itself the kilometre with the
+    average time. For the longer whole numbers one can be sure if the time is continuous. With a rest it is not, and
+    then the average can be left out.
+- part: 'Choose the function'
+  ask: >-
+    A continuous map takes the interval $[a, b]$ to itself. Why does some point stay where it is?
+  say: >-
+    Look at $f(x) - x$. At the left end it is not negative, since nothing lies farther to the left, and at the
+    right end it is not positive. It is continuous, so it is $0$ somewhere. The art is to find the function to
+    which one can apply the theorem.
+- part: 'Is it the same as being continuous?'
+  ask: >-
+    Is a function that skips no value continuous?
+  say: >-
+    No. Let $f(0) = 0$ and $f(x) = \sin\frac1x$ for $x \ne 0$. On every interval that contains $0$ and is longer
+    than a point it takes all values from $-1$ to $1$, so it skips nothing. But as close to $0$ as one likes the
+    value is $1$, and so it is not continuous at $0$.

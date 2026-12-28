@@ -1,0 +1,22 @@
+id: cat.sides.double-adjoint
+kind: statement
+cluster: cat-sides
+status: draft
+title: Undoing the undoing of a map of the integers
+gist: Two steps of best undoing move the graph of a map of the integers by one place along both axes.
+body: |-
+  For monotone maps $f,g:\mathbb Z\to\mathbb Z$ say that $g$ is the *upper adjoint* of $f$ if $f(x)\le y$ is equivalent to $x\le g(y)$ for all integers $x,y$. Then $g(y)$ is the greatest $x$ with $f(x)\le y$, so $f$ has at most one upper adjoint.
+
+  (a) A monotone map $f:\mathbb Z\to\mathbb Z$ has an upper adjoint if and only if it takes arbitrarily large and arbitrarily small values. Its upper adjoint then has the same property. So one can go on without end.
+
+  (b) Let $g$ be the upper adjoint of $f$. The upper adjoint of $g$ is the map $x\mapsto f(x+1)-1$.
+
+  (c) After $2k$ steps, $k\ge1$, one has the map $x\mapsto f(x+k)-k$. It is $f$ if and only if $f(x+k)=f(x)+k$ for all $x$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.posets
+  capability: read
+  reason: The maps that undo as well as possible are adjoints between orders.

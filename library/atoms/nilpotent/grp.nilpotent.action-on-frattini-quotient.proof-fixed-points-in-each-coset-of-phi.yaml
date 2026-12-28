@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof B of parts 1 (without the bound) and 2: the fixed points of a $p'$-automorphism meet every coset of $\Phi$.**
+  **Proof of parts 1 (without the bound) and 2: the fixed points of a $p'$-automorphism meet every coset of $\Phi$.**
 
   *Idea.* An element of $K$ of prime order $q \ne p$ permutes each coset of $\Phi$, whose size is a power of $p$, so it fixes a point in each. Its fixed points then form a subgroup whose image is all of $P/\Phi$, and a subgroup that maps onto $P/\Phi$ is $P$.
 
@@ -35,22 +35,28 @@ annotations:
 relations:
 - relation: same-idea-as
   target: grp.nilpotent.stability-group-coprime.proof-fixed-points-in-each-coset
-  reason: Both let an automorphism of prime order q act on each coset of a subgroup of order prime to
-    q and take a fixed point in each coset; the coprime proof then spreads the fixed point over its coset,
-    while the Frattini proof lets the subgroup of fixed points map onto P/Phi(P) and concludes with the
-    Burnside basis theorem.
+  reason: Both let an automorphism of prime order q act on each coset of a subgroup of order prime to q and take
+    a fixed point in each coset; the coprime proof then spreads the fixed point over its coset, while the Frattini
+    proof lets the subgroup of fixed points map onto P/Phi(P) and concludes with the Burnside basis theorem.
 requires:
 - atom: grp.actions.fixed-point-congruence
   capability: apply
-  reason: A prime-order automorphism of order distinct from p fixes an element in each Frattini coset
-    of p-power size.
+  reason: A prime-order automorphism of order distinct from p fixes an element in each Frattini coset of p-power
+    size.
 - atom: grp.pgroups.burnside-basis
   capability: apply
-  reason: The fixed-point subgroup meeting every Frattini coset generates the entire group and equals
-    it.
+  reason: The fixed-point subgroup meeting every Frattini coset generates the entire group and equals it.
 - atom: grp.actions.cauchy
   capability: apply
   reason: Excluding prime orders distinct from p proves the kernel is a p-group.
 - atom: grp.foundations.order-of-power
   capability: apply
   reason: An automorphism of nontrivial coprime order has a power of prime order distinct from p.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FrattiniQuotientAutomorphisms.lean
+  declaration: Arche.Lessons.Nilpotent.FrattiniQuotientAutomorphisms.fixedPoints
+  scope: 'The whole of the statement that this proof proves, grp.nilpotent.frattini-action-prime-support: for a
+    finite p-group the automorphisms inducing the identity on the Frattini quotient form a p-group, and one of order
+    prime to p is the identity. The proof follows the text: an automorphism of prime order q different from p fixes
+    a point in each coset of Φ(P), so its fixed points are all of P; then Cauchy''s theorem, and a power of prime
+    order, conclude. It does not use the count of proof A.'

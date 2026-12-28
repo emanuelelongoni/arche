@@ -8,8 +8,7 @@ set_option autoImplicit false
 namespace Arche.Developments.WriteItOnce.Claim4
 
 /-!
-Certificate for the claim `m4` of `dev.cat.universal.initial.write-it-once`, the problem "The kernel,
-without elements". `j.comp h` is `j ∘ h`, and `1 : B →* K` sends everything to the neutral element.
+Certificate for the claim `m4` of `dev.cat.universal.initial.write-it-once`, the problem "The kernel, seen through maps". `j.comp h` is `j ∘ h`, and `1 : B →* K` sends everything to the neutral element.
 The groups may lie in different universes, and the solutions `B` in any universe `w`.
 -/
 

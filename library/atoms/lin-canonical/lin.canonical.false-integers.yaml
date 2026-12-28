@@ -1,0 +1,20 @@
+id: lin.canonical.false-integers
+kind: refuted-claim
+cluster: lin-canonical
+status: draft
+title: Are integer matrices similar over the integers if they are similar over the rational numbers?
+gist: A change of basis with fractions may exist where one with whole numbers does not.
+body: Let $A$ and $B$ be square matrices with integer entries, and let $B=P^{-1}AP$ for an invertible matrix $P$
+  with rational entries. Then there is such a matrix $P$ for which $P$ and $P^{-1}$ have integer entries.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.pid.rational-form
+  capability: read
+  reason: Compare with the theorem on a field inside a larger field.
+relations:
+- relation: contrasts-with
+  target: mod.pid.rational-form
+  reason: There a smaller field is enough, and here the smaller ring is no field.

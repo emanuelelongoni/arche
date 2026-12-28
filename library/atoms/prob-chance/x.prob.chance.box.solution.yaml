@@ -1,0 +1,64 @@
+id: x.prob.chance.box.solution
+kind: solution
+cluster: prob-chance
+status: draft
+title: Three pairs, or a pair and a ring
+gist: The orbits of the sides are three pairs, or two squares and a ring of four, or all six together.
+body: |-
+  *The answer*
+
+  (a) All choices in which opposite sides have the same chance: $p,p,q,q,r,r$ with $p,q,r\ge0$ and $p+q+r=\frac12$. (b) Each square has the chance $p$ and each other side the chance $q$, with $p,q\ge0$ and $2p+4q=1$. (c) Only for the cube. (d) No.
+
+  *The argument*
+
+  *Step 1.* If the three edge lengths are different, the orbits of the sides are the three pairs of opposite sides. A rotation that keeps the box carries an edge to an edge of the same length, so it carries each side to itself or to the opposite one. The half turn about the line through the centres of two opposite sides exchanges the two sides of each other pair. So any two opposite sides are exchanged by one of the three half turns. Now use [[prob.chance.symmetry]].
+
+  *Step 2.* If the base is a square and the height is different, there are two orbits, the two squares and the four other sides. The squares are the only sides whose edges all have the same length, so a rotation carries squares to squares. Quarter turns about the vertical axis carry the four other sides to one another, and a half turn about a horizontal axis through the centres of two opposite upright sides exchanges the squares. Again use [[prob.chance.symmetry]].
+
+  *Step 3.* The chances are determined only for the cube. By the first two steps there are at least two orbits if the box is not a cube, whichever two edges are equal. For the cube, quarter turns about the three axes carry each side to every other. So there is one orbit, and each side has the chance $\frac16$.
+
+  *Step 4.* The symmetries of the box in (d) do not prove that it is fair. They are the same for each height other than the side of the square, and they allow all the chances in (b). If the box is fair at some height, this is a fact about how boxes fall, and symmetry says nothing about it. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.chance.box
+requires:
+- atom: prob.chance.symmetry
+  capability: apply
+  reason: It turns the list of orbits into the list of possible chances.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the three edge lengths are different, the orbits of the sides are the three pairs of opposite sides.
+  title: Different edges
+- id: s2
+  output: If the base is a square and the height is different, there are two orbits, the two squares and the four
+    other sides.
+  title: A square base
+- id: s3
+  output: The chances are determined only for the cube.
+  title: Which boxes
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The symmetries of the box in (d) do not prove that it is fair.
+  title: A fair box without the symmetry
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/Box.lean
+  declaration: Arche.Lessons.Next.N12Chance.Box.box
+  scope: 'All four parts. The box has its centre at the origin and edges along the axes; the group consists of all
+    matrices in SO(3) that carry the solid box onto itself. It is proved that these are the signed permutation matrices
+    of determinant one that keep the edge lengths (mem_rotations), and that the action is the one on the sides as
+    sets of points (image_side). Orbits come from the half turns and quarter turns of the prose. In (c) a box that
+    is not a cube has more than one orbit directly because edge lengths are kept, without the case distinction of
+    the prose. Not formalised: that a rotation of space that keeps the box fixes its centre, and the remarks on
+    how real boxes fall. For (d) it is shown that the group is the same for all heights other than the side of the
+    square, and that both the equal chances and unequal ones are invariant.'

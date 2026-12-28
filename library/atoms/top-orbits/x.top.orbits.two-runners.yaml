@@ -1,0 +1,28 @@
+id: x.top.orbits.two-runners
+kind: problem
+cluster: top-orbits
+status: draft
+title: Two runners on an unknown track
+gist: A cycle is found, and its beginning too, by two walkers of different speed who remember only where they are.
+body: |-
+  Let $T:X\to X$ be a map of a set to itself, and let $x\in X$ be eventually periodic with a tail of the length $t$ and a cycle of the length $p$. You can apply $T$ and compare two points, but besides the start $x$ you can remember only two points at a time and a counter.
+
+  (a) One runner is at $T^n(x)$ at the time $n$, the other at $T^{2n}(x)$. For which $n\ge1$ do they meet?
+
+  (b) Let $n\ge1$ be a time at which they meet. Now the first runner goes back to $x$, and the second stays at the meeting point. From now on both take single steps. Show that they first stand on the same point after exactly $t$ steps.
+
+  (c) How do you find $p$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.tail-and-cycle
+  capability: apply
+  reason: Compare two times on one orbit.
+exercises:
+- atom: top.orbits.tail-and-cycle
+  capability: apply
+cue: named
+difficulty:
+- idea

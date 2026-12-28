@@ -1,0 +1,107 @@
+id: tech.integer-between-zero-and-one
+kind: technique
+cluster: techniques
+status: draft
+title: Trap a whole number
+gist: Show that a number is whole, and that it lies in a short interval. Few whole numbers lie there, or none.
+body: |-
+  *What one sees*
+
+  Something is to be shown impossible, for example that a number like $\sqrt2$ is a fraction. Or only one value should be possible. In the calculation there is a number that must be whole, for a reason of algebra. For quite another reason, a matter of size, it lies in a short interval. Together the two facts leave little.
+
+  *The move*
+
+  (a) Find a number that is whole, perhaps only under the assumption that is to be refuted. Often it is a fraction multiplied by its denominator, or it is built from whole numbers by sums and products.
+
+  (b) Estimate it from below and from above.
+
+  (c) List the whole numbers in the interval. Strictly between $0$ and $1$ there is none, strictly between $-1$ and $1$ only $0$, strictly between $0$ and $2$ only $1$. A positive whole number is at least $1$, and this is a bound too.
+
+  (d) If a contradiction is wanted, prove that the number is not $0$. This often needs a reason of its own.
+
+  The hard step is (a), because the number must be whole and small at once. Begin with something that is small by itself: a high power of a number below $1$, the rest of a series that converges fast, an integral of a small function. Then ask by what it must be multiplied to become whole, and whether it is still small afterwards.
+
+  *The same move in different places*
+
+  | | The whole number | Where it lies | What follows |
+  |---|---|---|---|
+  | [[nt.approx.root-two.proof-by-small-powers|$\sqrt2$ is not a fraction]] | $q(\sqrt2-1)^k$, if $\sqrt2=\frac pq$ | above $0$, at most $\frac q{2^k}$ | impossible for large $k$ |
+  | [[ring.euclid.integer-division.proof|Division has only one result]] | the difference of two possible quotients | above $-1$, below $1$ | it is $0$: the quotients are equal |
+  | [[ring.gauss.fermat.proof-small-pair|A prime as a sum of two squares]] | $\frac{x^2+y^2}p$ for a well chosen pair | above $0$, below $2$ | it is $1$, so $p=x^2+y^2$ |
+  | [[grp.root-systems.angles.proof|Angles between two vectors of a root system]] | a product of two whole numbers, equal to $4\cos^2\theta$ | at least $0$, and below $4$ if they are not multiples | $0$, $1$, $2$ or $3$: only a few angles $\theta$ |
+  | [[nt.elementary-primes.chebyshev.proof|The least common multiple $L$ of $1,\ldots,2k+1$]] | $L\int_0^1x^k(1-x)^k\,dx$ | above $0$, at most $\frac L{4^k}$ | it is at least $1$, so $L\ge4^k$ |
+  | [[grp.chars.average.proof|An average $\alpha$ of roots of unity]] | the product of $\alpha$ and its conjugates, if $\alpha$ is an algebraic integer | absolute value below $1$, if $\lvert\alpha\rvert<1$ | it is $0$, so $\alpha=0$ |
+
+  The first row refutes an assumption. The same two facts also show that something is unique, give an exact value, leave a short list, or turn a small number into a large bound.
+
+  *Where it fails*
+
+  *The number may be $0$.* Then (d) is missing. As with $\sqrt2$, every power $(2-\sqrt4)^k$ with $k\ge1$ has the form $a+b\sqrt4$ with whole numbers $a$ and $b$, and it is as small as one likes. But this does not show that $\sqrt4$ is not a fraction. All these powers are $0$.
+
+  *The factor that makes it whole may be too large.* For $\zeta(3)=1+\frac1{2^3}+\frac1{3^3}+\cdots$ there are positive numbers $I_n\le2\zeta(3)/27^n$. If $\zeta(3)$ had the denominator $b$, then $b\,d_n^3I_n$ would be whole, where $d_n$ is the least common multiple of $1,\ldots,n$. The estimate $d_n\le4^n$ allows the factor $64^n$. As $64>27$, nothing follows. The better estimate $d_n\le e^{1.05n}$ for large $n$ is enough, because $3\cdot1.05=3.15$ and $e^{3.15}<24<27$. See [[nt.approx.zeta-three.proof]].
+
+  *An algebraic integer need not be a whole number.* [[grp.chars.integers|Algebraic integers]] are roots of polynomials with whole coefficients and leading coefficient $1$. One of them is $\sqrt2-1$, a root of $X^2+2X-1$, and it lies between $0$ and $1$. Step (c) holds only for the rational ones. So the last row multiplies $\alpha$ by its conjugates, the other roots of its polynomial of least degree. Here the product is $(\sqrt2-1)(-\sqrt2-1)=-1$.
+
+  *Not the same*
+
+  Does the whole number depend continuously on something? Then it cannot jump, and one need not estimate it. See [[tech.deform-and-watch]], and as an example [[ana.complex.rouche.proof|the number of zeros in a disc]]. Does each solution lead to a smaller one? Then see [[tech.take-a-minimal-counterexample]]. Is the small number an average over many candidates? Then see [[tech.average-forces-a-good-one]].
+
+  *Try it*
+
+  - [[nt.approx.e]]: the number $e=1+\frac1{1!}+\frac1{2!}+\cdots$ is not a fraction. By what must one multiply if the denominator is $q$, and which part of the series is left over?
+  - [[nt.approx.liouville]]: an irrational root of a polynomial with whole coefficients keeps its distance from all fractions. What becomes whole when a fraction is put into the polynomial?
+  - [[nt.approx.pi]]: the number $\pi$ is not a fraction. Here the small number is an integral. Why must it be positive?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.complex.rouche.proof
+- grp.chars.average.proof
+- grp.chars.integers
+- grp.root-systems.angles.proof
+- nt.approx.e
+- nt.approx.liouville
+- nt.approx.pi
+- nt.approx.root-two.proof-by-small-powers
+- nt.approx.zeta-three.proof
+- nt.elementary-primes.chebyshev.proof
+- ring.euclid.integer-division.proof
+- ring.gauss.fermat.proof-small-pair
+- tech.average-forces-a-good-one
+- tech.deform-and-watch
+- tech.take-a-minimal-counterexample
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.integer-between-zero-and-one
+  name: Trap a whole number
+  cue: A number would have to be whole, and it can be made as small as one likes.
+  move: Show that a number is whole, and that it lies in a short interval. Few whole numbers lie there, or none.
+  near:
+  - tech.deform-and-watch
+  - tech.take-a-minimal-counterexample
+  - tech.average-forces-a-good-one
+relations:
+- relation: confusable-with
+  target: tech.deform-and-watch
+  reason: There a whole number changes continuously with a parameter, and so it stays the same. Here a single whole number
+    is estimated, and nothing moves.
+- relation: confusable-with
+  target: tech.take-a-minimal-counterexample
+  reason: There one makes a positive whole number smaller again and again, which must end. Here one estimates one number
+    and needs no descent.
+- relation: confusable-with
+  target: tech.average-forces-a-good-one
+  reason: There the estimate is an average. That a whole number below one is at most zero is often the last step there.

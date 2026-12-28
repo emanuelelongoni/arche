@@ -1,0 +1,51 @@
+id: ring.gauss.power.proof
+kind: proof
+cluster: ring-gaussian
+status: draft
+title: Only the power of i matters
+gist: The p-th power respects sums modulo p and fixes the integers, so the result depends on the p-th power of i
+  alone.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $z=x+yi$. In the ring $\mathbb Z[i]/(p)$ we have $p=0$. So by [[ring.characteristic.additive-power]] and by Fermat's little theorem [[grp.cosets.fermat-euler]]
+  $$z^p\equiv x^p+y^pi^p\equiv x+y\,i^p\pmod p .$$
+
+  *Step 2.* Since $i^4=1$, we have $i^p=i$ if $p\equiv1\pmod4$ and $i^p=i^3=-i$ if $p\equiv3\pmod4$.
+
+  *Step 3.* In the first case $z^p\equiv x+yi=z$. In the second case $z^p\equiv x-yi=\bar z$, and $z^{p+1}\equiv\bar z z=N(z)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.gauss.power
+requires:
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: In characteristic p the p-th power of a sum is the sum of the p-th powers.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: An integer is congruent to its own p-th power.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $z=x+yi$.
+  title: The power of a sum
+- id: s2
+  output: Since $i^4=1$, we have $i^p=i$ if $p\equiv1\pmod4$ and $i^p=i^3=-i$ if $p\equiv3\pmod4$.
+  title: The power of i
+- id: s3
+  output: In the first case $z^p\equiv x+yi=z$.
+  title: The two cases
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N1Gaussian/Power.lean
+  declaration: Arche.Lessons.Next.N1Gaussian.Power.power
+  scope: 'All three congruences for every Gaussian integer z, as divisibility by p in Z[i], with N(z) = x^2 + y^2,
+    and the two examples with 2 + i. The proof runs in Z[i]/(p) as in the prose: additivity of the p-th power and
+    Fermat''s little theorem (both cited, from Mathlib), i^p by the exponent modulo 4, then the conjugate times
+    z.'

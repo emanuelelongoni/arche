@@ -1,0 +1,50 @@
+id: x.prob.codes.two-beliefs.solution
+kind: solution
+cluster: prob-codes
+status: draft
+title: Make the code for the mean of both
+gist: The mean of two distributions gives each message at least half of its chance in either world, and this costs
+  at most one bit.
+body: |-
+  *The answer*
+
+  (b) Less than $\frac2n$ bits for each toss. So for long rows one pays almost nothing for not knowing the coin.
+
+  *The argument*
+
+  *Step 1.* Part (a). Let $r(x)=\frac12(p(x)+p'(x))$. These numbers are positive with the sum $1$. Take the code of [[prob.codes.excess]] (b) for $r$. Since $r(x)\ge\frac12p(x)$, we have $\log_2\frac{p(x)}{r(x)}\le1$ for every $x$. So $D_2(p\,\|\,r)\le1$, and the average length under $p$ is less than $H(p)+2$. The same holds for $p'$.
+
+  *Step 2.* Part (b). Let $S$ be the set of the rows of $n$ tosses. For independent tosses the entropy of the row is $n$ times the entropy of one toss, by [[prob.finite.entropy]] (b). By Step 1 the code needs less than $2$ bits more than this for the whole row, whichever coin it is. Divide by $n$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.codes.two-beliefs
+requires:
+- atom: prob.codes.excess
+  capability: apply
+  reason: What a code costs that is made for other chances.
+- atom: prob.finite.entropy
+  capability: apply
+  reason: The entropy of independent tosses is the sum of their entropies.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a).
+  title: The mean
+- id: s2
+  output: Part (b).
+  title: Many tosses
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N12Entropy/Rows.lean
+  declaration: Arche.Lessons.Next.N12Entropy.Rows.two_beliefs
+  scope: 'Part (a) for every finite set with at least two elements, with the code whose lengths are the rounded
+    logarithms for the mean of both distributions. Part (b) for the same code on the rows of n independent tosses
+    with the chance 1/2 or 9/10: the entropy of the row is n times that of one toss, the loss for each toss is at
+    least 0 and less than 2/n for every n >= 1, and it tends to 0.'

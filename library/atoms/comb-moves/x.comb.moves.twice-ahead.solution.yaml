@@ -1,0 +1,48 @@
+id: x.comb.moves.twice-ahead.solution
+kind: solution
+cluster: comb-moves
+status: draft
+title: A vote for B takes k steps down
+gist: Give a vote for the second candidate the value minus k and rotate every order, which gives the likelihood
+  (a - kb)/(a + b).
+body: |-
+  *The answer*
+
+  The likelihood is $\frac{a-kb}{a+b}$. For $k=2$, $a=5$, $b=2$ this is $\frac17$, or $3$ of $21$ orders.
+
+  *The argument*
+
+  *Step 1.* After every vote $A$ has more than $k$ times as many votes as $B$ exactly if all partial sums are positive when a vote for $A$ is counted as $1$ and a vote for $B$ as $-k$. After $u$ votes for $A$ and $v$ votes for $B$ the partial sum is $u-kv$.
+
+  *Step 2.* The number of such orders is $\frac{a-kb}{a+b}\binom{a+b}a$. The sum of all $m=a+b$ steps is $s=a-kb>0$, and no step is greater than $1$. By part (a) of [[comb.paths.cycle]] exactly $s$ of the $m$ starting places of an order are good. Count the pairs of an order and a good starting place. There are $s\binom ma$. On the other hand, for each of the $m$ places the rotation to this place is a bijection from the set of orders to itself. So there are $m$ times as many pairs as good orders. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.comb.moves.twice-ahead
+requires:
+- atom: comb.paths.cycle
+  capability: apply
+  reason: If no step is greater than one, the number of good rotations is the sum of all steps.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: After every vote $A$ has more than $k$ times as many votes as $B$ exactly if all partial sums are positive
+    when a vote for $A$ is counted as $1$ and a vote for $B$ as $-k$.
+  title: Orders and paths
+- id: s2
+  output: The number of such orders is $\frac{a-kb}{a+b}\binom{a+b}a$.
+  title: Count pairs
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Moves/TwiceAhead.lean
+  declaration: Arche.Lessons.Next.N7Moves.TwiceAhead.twiceAhead
+  scope: For all k >= 1 and a > kb the number of orders, the number of good ones and their quotient (a-kb)/(a+b),
+    and the case k = 2, a = 5, b = 2 with 3 of 21 orders. Orders are words in the two letters. As in the prose,
+    the votes become steps 1 and -k, part (a) of comb.paths.cycle is cited from its own certificate, and the pairs
+    of an order and a good place are counted in two ways, with the lemma on rotations of that certificate.

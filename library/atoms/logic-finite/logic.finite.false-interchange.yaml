@@ -1,0 +1,16 @@
+id: logic.finite.false-interchange
+kind: refuted-claim
+cluster: logic-finite
+status: draft
+title: May words that lead to the same state be exchanged everywhere?
+gist: The claim that the state reached from the beginning says everything about a word.
+body: Let $u$ and $v$ be words that lead from the initial state of the smallest deterministic automaton for $L$
+  to the same state. Then for all words $x$ and $y$ we have $xuy\in L$ if and only if $xvy\in L$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.automata.automaton
+  capability: read
+  reason: Know how a word leads from the initial state to another state.

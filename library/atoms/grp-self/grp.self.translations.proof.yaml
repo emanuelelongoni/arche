@@ -1,0 +1,48 @@
+id: grp.self.translations.proof
+kind: proof
+cluster: grp-self
+status: draft
+title: Apply both sides to one element
+gist: Applied to the identity the conjugated multiplication shows which element it multiplies with, and applied
+  to another element it shows that products are respected.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $f$ be an automorphism. For $x\in G$
+  $$f\lambda_gf^{-1}(x)=f\bigl(g\,f^{-1}(x)\bigr)=f(g)\,x .$$
+  So $f\lambda_gf^{-1}=\lambda_{f(g)}$. As $f(g)$ runs through $G$ when $g$ does, (b) follows.
+
+  *Step 2.* Suppose (b), and let $g\in G$. There is $h\in G$ with $f\lambda_gf^{-1}=\lambda_h$. We apply both sides to $e$. As $f^{-1}(e)=e$, we get $f(g)=h$. Now we apply both sides to $f(x)$ and get $f(gx)=h\,f(x)=f(g)f(x)$. So $f$ respects products, and it is an automorphism.
+
+  *Step 3.* By its definition $N$ contains $\lambda(G)$ as a normal subgroup. An automorphism of $\lambda(G)$ has the form $\lambda_g\mapsto\lambda_{f(g)}$ with an automorphism $f$ of $G$, because $g\mapsto\lambda_g$ is an isomorphism. By Step 1 it is conjugation by $f$, and $f\in N$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.self.translations
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: An automorphism is a permutation of the set that respects products.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f$ be an automorphism.
+  title: From (a) to (b)
+- id: s2
+  output: Suppose (b), and let $g\in G$.
+  title: From (b) to (a)
+- id: s3
+  output: By its definition $N$ contains $\lambda(G)$ as a normal subgroup.
+  title: The larger group
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N2Self/Translations.lean
+  declaration: Arche.Lessons.Next.N2Self.Translations.translations
+  scope: 'For every group G, finite or infinite: the equivalence of (a) and (b) for a permutation f with f(e) =
+    e, the formula f λ_g f^-1 = λ_{f(g)}, λ(G) as a copy of G, λ(G) normal in N, and every automorphism of λ(G)
+    as conjugation by an element of N. The three steps are those of the prose, with the same evaluations at e and
+    at f(x). Nothing is left out.'

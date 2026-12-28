@@ -1,0 +1,28 @@
+id: x.geo.walls.orders
+kind: problem
+cluster: geo-walls
+status: draft
+title: The solid of all orders
+gist: The orders of the numbers 1 to n are the corners of a simple polytope.
+body: |-
+  Let $n\ge2$. Each order of the numbers $1,\dots,n$ is a point of $\mathbb R^n$, for example $(2,3,1)$ for $n=3$. Let $P$ be the convex hull of these $n!$ points.
+
+  (a) Let $c\in\mathbb R^n$. At which orders is $\sum c_jx_j$ largest?
+
+  (b) Show that $P$ is a simple polytope of dimension $n-1$, and describe its edges.
+
+  (c) Describe the numbers $h_i$ of [[geo.polytopes.dehn-sommerville]] by orders. Which statement about orders is $h_i=h_{n-1-i}$? Find the $h_i$ for $n=4$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.dehn-sommerville
+  capability: apply
+  reason: It defines simple polytopes and the numbers of arriving edges.
+exercises:
+- atom: geo.polytopes.dehn-sommerville
+  capability: apply
+cue: named
+difficulty:
+- coordination

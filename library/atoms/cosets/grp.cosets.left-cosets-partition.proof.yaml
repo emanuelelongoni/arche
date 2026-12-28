@@ -1,7 +1,7 @@
 id: grp.cosets.left-cosets-partition.proof
 kind: proof
-body: Every element belongs to its own coset since e belongs to H. If the cosets of a and b share an element
-  t, the coset equality criterion identifies both with the coset of t. Thus distinct cosets are disjoint.
+body: Every element belongs to its own coset since e belongs to H. If the cosets of a and b share an element t,
+  the coset equality criterion identifies both with the coset of t. Thus distinct cosets are disjoint.
 cluster: cosets
 status: draft
 source:
@@ -14,3 +14,9 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: A representative in the intersection identifies the two cosets.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/CosetPartitionInversion.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.CosetPartitionInversion.left_cosets_partition
+  scope: For any subgroup of any group the set of left cosets has non-empty members, their union is the group, and
+    two different ones are disjoint. As in the prose, the identity puts an element into its own coset, and a common
+    element of two cosets identifies both by the criterion for equal cosets, which is taken from Mathlib.

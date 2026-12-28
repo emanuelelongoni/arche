@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof A of the theorem on chains: climb inside the normaliser.**
+  **Proof of the theorem on chains: climb inside the normaliser.**
 
   *Idea.* $H$ is normal in $N_G(H)$, and $N_G(H)/H$ is a non-trivial $p$-group. A subgroup of order $p$ of that quotient pulls back to a subgroup in which $H$ is normal of index $p$. Repeat.
 
@@ -39,5 +39,10 @@ requires:
   reason: The quotient of the normaliser by the subgroup contains a subgroup of order p.
 - atom: grp.homs.correspondence
   capability: apply
-  reason: Pulling back the order-p subgroup gives the next step with the preceding subgroup normal of
-    index p.
+  reason: Pulling back the order-p subgroup gives the next step with the preceding subgroup normal of index p.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsNormalisersGrow1/Climb.lean
+  declaration: Arche.Lessons.Astra.PgroupsNormalisersGrow1.Climb.certificate
+  scope: For prime p, induction on n minus k prepends the preimage of a cyclic order-p subgroup of the normaliser
+    quotient. Includes exact orders, strict normal steps of relative index p, the first overgroup, subnormality
+    of every subgroup and the order-16 dihedral counterexample to ambient normality.

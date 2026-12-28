@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof B: compare the two series term by term.**
+  **Proof: compare the two series term by term.**
 
   *Idea.* The derived series brackets a term with itself; the lower central series brackets it with all of $G$. The second bracket is larger, so the lower series falls more slowly.
 
@@ -47,3 +47,9 @@ requires:
 - atom: grp.solvable.solvable-group
   capability: apply
   reason: Termination of the derived series is equivalent to solvability.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/NilpotentImpliesSolvable.lean
+  declaration: Arche.Lessons.Nilpotent.NilpotentImpliesSolvable.compare_derived_and_lower_series
+  scope: 'The same statement as for the central-factors proof, for every group, by the direct induction of the prose:
+    the bracket of a derived term with itself lies in the bracket of the lower central term with all of G. The remarks
+    on sharpness and on the converse are not formalised.'

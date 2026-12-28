@@ -1,0 +1,108 @@
+/* What three hands have written, over three sets of a cover. */
+.art .hand {
+  fill: none;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.art .hand--0 {
+  stroke: var(--canopy);
+}
+.art .hand--1 {
+  stroke: var(--other);
+}
+.art .hand--2 {
+  stroke: var(--ink-3);
+}
+.art .turn-line {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+.art .strip__edge {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-dasharray: 5 5;
+}
+.art .pointer {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+/* A pattern of overlaps. */
+.art .full {
+  fill: color-mix(in srgb, var(--moss) 34%, transparent);
+}
+.art .wire,
+.art .ply {
+  cursor: pointer;
+  outline: none;
+}
+.wire path {
+  fill: none;
+}
+.art .wire__hit {
+  stroke: transparent;
+  stroke-width: 26;
+}
+.art .wire:hover .wire__hit,
+.art .wire:focus-visible .wire__hit {
+  stroke: color-mix(in srgb, var(--moss) 22%, transparent);
+}
+.art .wire__off {
+  stroke: var(--rule-strong);
+  stroke-dasharray: 3 6;
+}
+.art .wire__on {
+  stroke: var(--canopy);
+  stroke-width: 2.5;
+}
+.art .wire__on--tree {
+  stroke-width: 7;
+}
+.art .set-point {
+  fill: var(--field);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+/* Places with the same germ, and places with the same value only. */
+.art .agree {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 9;
+}
+.art .only-value {
+  fill: var(--field);
+  stroke: var(--other);
+  stroke-width: 2.5;
+}
+
+/* A ring of paper strips and its joints. */
+.art .ply__up {
+  fill: color-mix(in srgb, var(--moss) 40%, var(--field));
+}
+.art .ply__down {
+  fill: var(--field);
+  stroke: var(--moss);
+  stroke-width: 1.5;
+}
+.art .glue {
+  fill: var(--field);
+  stroke: var(--canopy);
+  stroke-width: 2.5;
+}
+.art .glue--no {
+  stroke: var(--other);
+  stroke-width: 4;
+}
+.art .ply:focus-visible > :first-child {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+@media (max-width: 720px) {
+  .art.way-round text {
+    font-size: 28px;
+  }
+}

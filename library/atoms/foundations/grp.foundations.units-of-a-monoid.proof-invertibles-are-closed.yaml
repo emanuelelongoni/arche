@@ -24,18 +24,18 @@ source:
   last: 185
 cited_uses:
 - atom: grp.foundations.group
-  citation: '`grp.foundations.monoid`, `grp.foundations.generalised-associativity`, [[grp.foundations.group]].
-    The computation under *Products* is the second half of `grp.foundations.inverse-in-a-monoid-unique`,
-    repeated here so that the proof can be read alone.'
+  citation: '`grp.foundations.monoid`, `grp.foundations.generalised-associativity`, [[grp.foundations.group]]. The
+    computation under *Products* is the second half of `grp.foundations.inverse-in-a-monoid-unique`, repeated here
+    so that the proof can be read alone.'
 proves: grp.foundations.units-of-a-monoid
 scope_review: reconciled
 references:
 - grp.foundations.group
 annotations:
   uses_note:
-  - '`grp.foundations.monoid`, `grp.foundations.generalised-associativity`, [[grp.foundations.group]].
-    The computation under *Products* is the second half of `grp.foundations.inverse-in-a-monoid-unique`,
-    repeated here so that the proof can be read alone.'
+  - '`grp.foundations.monoid`, `grp.foundations.generalised-associativity`, [[grp.foundations.group]]. The computation
+    under *Products* is the second half of `grp.foundations.inverse-in-a-monoid-unique`, repeated here so that the
+    proof can be read alone.'
   packaging:
   - Direct.
 requires:
@@ -47,5 +47,11 @@ requires:
   reason: Regroup the proposed product inverse to place the two inverse pairs next to each other.
 - atom: grp.foundations.group
   capability: recognise
-  reason: Check that the restricted multiplication, its identity and its inverses satisfy the three group
-    axioms.
+  reason: Check that the restricted multiplication, its identity and its inverses satisfy the three group axioms.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/UnitsOfMonoidsAndResidues.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.UnitsOfMonoidsAndResidues.units_of_a_monoid
+  scope: 'For any monoid: the neutral element, products and inverses of invertible elements are invertible, the
+    invertible elements form a group under the operation of the monoid, and this group is abelian if the operation
+    is commutative. Invertible means having a two-sided inverse, and the group is built from the computations of
+    the prose without using the units of Mathlib.'

@@ -1,0 +1,48 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Few marks are high'
+  ask: >-
+    Over each fraction $\frac pq$ in lowest terms, with $q \ge 1$, stands a mark of height $\frac1q$. Why is the
+    height continuous at $\sqrt2$ and not at $\frac12$?
+  say: >-
+    On a bounded stretch only finitely many marks are as high as a given positive height or higher. None stands
+    over $\sqrt2$, so a small window around it contains none of them, and the heights sink to $0$, the height at
+    the place itself. Over $\frac12$ stands a mark of height $\frac12$, and as close as one likes there are places
+    without a mark, where the height is $0$.
+- part: 'One number for the trouble'
+  ask: >-
+    What is the oscillation of a function at a point, and what does it tell?
+  say: >-
+    In a window around the point take the least upper bound of the differences of any two values. When the window
+    shrinks, this spread can only sink, and the oscillation is what it sinks to, perhaps infinity. It is $0$
+    exactly if the function is continuous at the point.
+- part: 'Catching a calm point'
+  ask: >-
+    A function on the line is continuous at every fraction. Why is it continuous at some other point as well?
+  say: >-
+    Put the fractions in a list. Build a nest of closed intervals, each inside the one before and away from its
+    ends, such that on the $n$th the values differ by at most $\frac1n$ and the $n$th fraction is outside. This is
+    possible because every open interval that is not empty contains fractions, and the function is continuous
+    there. The point in all the intervals is no fraction, and the function is continuous there.
+- part: 'A law makes it all or nothing'
+  ask: >-
+    Let $f(x + y) = f(x) + f(y)$ for all real $x$ and $y$. Why is one point at which $f$ is continuous enough to
+    know $f$ everywhere?
+  say: >-
+    If one goes from $x$ to $x + h$, the value changes by $f(h)$, wherever one is. So the oscillation is the same
+    everywhere, and $f$ is continuous at every point. For every fraction $r$ the law gives $f(r) = r f(1)$. As
+    there are fractions near every number, $f(x) = x f(1)$ for all $x$.
+- part: 'The wild shop'
+  ask: >-
+    Suppose that $f(x + y) = f(x) + f(y)$ for all real $x$ and $y$, but $f(a) \ne a f(1)$ for some $a$. What does
+    the graph look like?
+  say: >-
+    It comes as close as one likes to every point of the plane. The arrows to $(1, f(1))$ and to $(a, f(a))$ do
+    not lie on one line, and all their combinations with fractions belong to the graph. That there is such a
+    function is a theorem that uses the axiom of choice.
+- part: 'Calm is not smooth'
+  ask: >-
+    Must a continuous function have a slope at most points?
+  say: >-
+    No. There are continuous functions on $[0, 1]$ that have no slope at any point. They are not rare: as close as
+    one likes to every continuous function on $[0, 1]$ there is one, if the distance is the largest difference of
+    the values.

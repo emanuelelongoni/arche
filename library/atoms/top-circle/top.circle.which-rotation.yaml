@@ -1,0 +1,25 @@
+id: top.circle.which-rotation
+kind: statement
+cluster: top-circle
+status: draft
+title: A rotation cannot hide its angle
+gist: Two rotations of the circle are the same up to a continuous change of names exactly if their angles are equal
+  or opposite, up to whole turns.
+body: For real $\alpha$ let $R_\alpha:\mathbb R/\mathbb Z\to\mathbb R/\mathbb Z$, $R_\alpha(x)=x+\alpha$. There
+  is a homeomorphism $\varphi$ of the circle with $\varphi\circ R_\alpha=R_\beta\circ\varphi$ if and only if $\alpha-\beta$
+  or $\alpha+\beta$ is an integer.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.map-of-systems
+  capability: read
+  reason: Know what topologically conjugate means.
+- atom: top.dynamics.rotation-number
+  capability: read
+  reason: Know the rotation number.
+relations:
+- relation: contrasts-with
+  target: top.fixed.false-sees-number
+  reason: On the line a continuous change of names can turn one factor into another.

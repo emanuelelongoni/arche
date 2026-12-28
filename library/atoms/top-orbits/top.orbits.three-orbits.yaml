@@ -1,0 +1,31 @@
+id: top.orbits.three-orbits
+kind: statement
+cluster: top-orbits
+status: draft
+title: Three kinds of orbits of a flow
+gist: In a flow a point rests, or goes round a circle, or never comes back to a place where it was.
+body: |-
+  Let $\varphi$ be a flow on a Hausdorff space $X$, and let $x\in X$. Exactly one of the following is true.
+
+  (a) $x$ is fixed.
+
+  (b) There is a number $p>0$ such that $\varphi_s(x)=\varphi_t(x)$ if and only if $s-t$ is an integer multiple of $p$. Then the orbit of $x$, with the topology of $X$, is homeomorphic to a circle.
+
+  (c) $\varphi_s(x)\ne\varphi_t(x)$ for all $s\ne t$.
+
+  In all three cases every point of the orbit of $x$ is in the same case, in (b) with the same $p$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.orbits.flow
+  capability: read
+  reason: Know flows.
+relations:
+- relation: contrasts-with
+  target: top.orbits.tail-and-cycle
+  reason: In discrete time a tail is possible, because a step need not be invertible.
+- relation: illuminates
+  target: grp.actions.stabiliser
+  reason: The times at which a point is back form its stabiliser.

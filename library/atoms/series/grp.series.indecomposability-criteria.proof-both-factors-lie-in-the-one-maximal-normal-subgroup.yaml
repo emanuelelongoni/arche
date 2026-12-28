@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B of part 3: both factors would lie in the one maximal normal subgroup.**
+  **Proof of part 3: both factors would lie in the one maximal normal subgroup.**
 
   *Idea.* In a finite group every normal subgroup other than the whole group lies in a maximal normal subgroup. If there is only one of those, it contains every such normal subgroup, so two of them cannot multiply to the whole group.
 
@@ -31,3 +31,8 @@ requires:
 - atom: grp.products.internal-direct-product
   capability: interpret
   reason: Recognise that both factors of a nontrivial product decomposition would be proper normal subgroups.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesIndecomposableGroups2/Containment.lean
+  declaration: Arche.Lessons.Astra.SeriesIndecomposableGroups2.Containment.certificate
+  scope: In a finite group with exactly one maximal normal subgroup, no two proper normal subgroups have product
+    the whole group. Nontriviality and indecomposability both follow without further assumptions.

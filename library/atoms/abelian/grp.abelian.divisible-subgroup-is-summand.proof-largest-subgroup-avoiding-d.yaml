@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of the summand theorem: a maximal subgroup that meets $D$ in $0$.**
+  **Proof of the summand theorem: a maximal subgroup that meets $D$ in $0$.**
 
   *Idea.* Take $M$ as large as possible with $M \cap D = 0$. Maximality says that adding any element to $M$ creates an element of $D$; divisibility of $D$ turns that into $D + M = G$.
 
@@ -28,30 +28,25 @@ source:
   last: 418
 cited_uses:
 - atom: grp.abelian.divisible-group
-  citation: '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma
-    ([[grp.order.zorn]]) in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]];
-    [[grp.foundations.subgroups-of-cyclic]]; the definition [[grp.abelian.divisible-group]], used once,
-    in Step 3, and only for a prime.'
+  citation: '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma ([[grp.order.zorn]])
+    in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]]; [[grp.foundations.subgroups-of-cyclic]];
+    the definition [[grp.abelian.divisible-group]], used once, in Step 3, and only for a prime.'
 - atom: grp.foundations.subgroups-of-cyclic
-  citation: '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma
-    ([[grp.order.zorn]]) in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]];
-    [[grp.foundations.subgroups-of-cyclic]]; the definition [[grp.abelian.divisible-group]], used once,
-    in Step 3, and only for a prime.'
+  citation: '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma ([[grp.order.zorn]])
+    in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]]; [[grp.foundations.subgroups-of-cyclic]];
+    the definition [[grp.abelian.divisible-group]], used once, in Step 3, and only for a prime.'
 - atom: grp.order.inductive-properties-of-subgroups
-  citation: '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma
-    ([[grp.order.zorn]]) in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]];
-    [[grp.foundations.subgroups-of-cyclic]]; the definition [[grp.abelian.divisible-group]], used once,
-    in Step 3, and only for a prime.'
+  citation: '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma ([[grp.order.zorn]])
+    in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]]; [[grp.foundations.subgroups-of-cyclic]];
+    the definition [[grp.abelian.divisible-group]], used once, in Step 3, and only for a prime.'
 - atom: grp.order.zorn
-  citation: '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma
-    ([[grp.order.zorn]]) in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]];
-    [[grp.foundations.subgroups-of-cyclic]]; the definition [[grp.abelian.divisible-group]], used once,
-    in Step 3, and only for a prime.'
+  citation: '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma ([[grp.order.zorn]])
+    in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]]; [[grp.foundations.subgroups-of-cyclic]];
+    the definition [[grp.abelian.divisible-group]], used once, in Step 3, and only for a prime.'
 - atom: grp.products.internal-direct-product
-  citation: '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma
-    ([[grp.order.zorn]]) in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]];
-    [[grp.foundations.subgroups-of-cyclic]]; the definition [[grp.abelian.divisible-group]], used once,
-    in Step 3, and only for a prime.'
+  citation: '[[grp.order.inductive-properties-of-subgroups]], item (d), which is proved by Zorn''s lemma ([[grp.order.zorn]])
+    in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]]; [[grp.foundations.subgroups-of-cyclic]];
+    the definition [[grp.abelian.divisible-group]], used once, in Step 3, and only for a prime.'
 proves: grp.abelian.divisible-subgroup-is-summand
 scope_review: reconciled
 references:
@@ -68,8 +63,8 @@ annotations:
     in a cluster outside the dependencies of this one; [[grp.products.internal-direct-product]]; [[grp.foundations.subgroups-of-cyclic]];
     the definition [[grp.abelian.divisible-group]], used once, in Step 3, and only for a prime.'
   packaging:
-  - A maximal object, then contradiction. The techniques are [[tech.take-a-maximal-object-by-zorn]] and,
-    in Step 4, [[tech.bezout-on-exponents]].
+  - A maximal object, then contradiction. The techniques are [[tech.take-a-maximal-object-by-zorn]] and, in Step
+    4, [[tech.bezout-on-exponents]].
 requires:
 - atom: grp.abelian.divisible-group
   capability: apply
@@ -86,3 +81,8 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: A complement maps bijectively to the quotient by D under the natural projection.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianDivisible1/Avoid.lean
+  declaration: Arche.Lessons.Astra.AbelianDivisible1.Avoid.avoiding
+  scope: Zorn gives a maximal subgroup disjoint from D above K. A prime multiple, divisibility and Bézout force
+    a complement. The quotient restriction identifies every complement.

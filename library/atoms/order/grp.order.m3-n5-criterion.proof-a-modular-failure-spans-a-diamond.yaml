@@ -57,11 +57,10 @@ references:
 - tech.dualise-the-statement
 annotations:
   uses_note:
-  - '[[grp.order.pentagon-criterion]], [[grp.order.modular-lattice]] (statement 2), [[grp.order.lattice]],
-    [[grp.order.sublattice-and-homomorphism]].'
+  - '[[grp.order.pentagon-criterion]], [[grp.order.modular-lattice]] (statement 2), [[grp.order.lattice]], [[grp.order.sublattice-and-homomorphism]].'
   packaging:
-  - A cycle of three implications; the last by contradiction, with the diamond built explicitly and its
-    joins obtained from its meets by duality ([[tech.dualise-the-statement]]).
+  - A cycle of three implications; the last by contradiction, with the diamond built explicitly and its joins obtained
+    from its meets by duality ([[tech.dualise-the-statement]]).
 requires:
 - atom: grp.order.lattice
   capability: apply
@@ -71,8 +70,15 @@ requires:
   reason: Modularity rewrites nested meet and join expressions when their endpoints are comparable.
 - atom: grp.order.pentagon-criterion
   capability: apply
-  reason: The absence of a pentagon implies modularity before testing an instance where distributivity
-    fails.
+  reason: The absence of a pentagon implies modularity before testing an instance where distributivity fails.
 - atom: grp.order.sublattice-and-homomorphism
   capability: apply
   reason: The meet and join computations put the five displayed elements in a diamond sublattice.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/DiamondCriterion.lean
+  declaration: Arche.Lessons.GroupProofs.Order.DiamondCriterion.pentagon_diamond_criterion
+  scope: The equivalence of distributivity, cancellation and the absence of sublattices isomorphic to the pentagon
+    or the diamond, and the explicit diamond spanned by a failure of distributivity in a modular lattice, for every
+    lattice. The proof follows steps (a) to (g) of the prose, the joins being obtained from the meets in the dual
+    lattice. The cited fact that a lattice without a pentagon is modular is proved in the file, and the two five-element
+    lattices are defined by their tables, whose lattice axioms Lean checks by enumeration.

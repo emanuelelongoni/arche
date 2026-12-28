@@ -1,0 +1,30 @@
+id: top.turns.follow-roots
+kind: statement
+cluster: top-turns
+status: draft
+title: The roots of a cubic can be followed
+gist: While w moves over a path or a square and avoids 2 and -2, each root of z^3-3z=w moves along in exactly one
+  continuous way.
+body: |-
+  For $w\in\mathbb C$ consider the equation $z^3-3z=w$.
+
+  (a) For $w\ne2,-2$ it has three different roots. If $K$ is a compact space and $w:K\to\mathbb C\setminus\{2,-2\}$ is continuous, there is $\delta>0$ such that for each $p\in K$ the roots for $w(p)$ have distances of at least $\delta$ from each other.
+
+  (b) Let $w:[0,1]\to\mathbb C\setminus\{2,-2\}$ be continuous and $z_0^3-3z_0=w(0)$. There is exactly one continuous $Z:[0,1]\to\mathbb C$ with $Z(0)=z_0$ and $Z(s)^3-3Z(s)=w(s)$ for all $s$.
+
+  (c) The same holds for continuous $w:[0,1]^2\to\mathbb C\setminus\{2,-2\}$ and a root $z_0$ for $w(0,0)$. There is exactly one continuous $Z$ on the square with $Z(0,0)=z_0$ whose values are roots for $w$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.compact.heine-cantor
+  capability: read
+  reason: One size of steps for the whole square.
+relations:
+- relation: illuminates
+  target: top.loops.lifting
+  reason: Angles are followed over a square in the same way.
+- relation: illuminates
+  target: fld.parameter.loops
+  reason: There the coefficients of a polynomial of any degree move.

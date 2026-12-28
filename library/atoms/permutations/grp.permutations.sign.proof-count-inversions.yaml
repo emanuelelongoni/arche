@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof C of the parity theorem: follow the number of inversions.**
+  **Proof of the parity theorem: follow the number of inversions.**
 
   *Idea.* An adjacent transposition changes the number of inversions by exactly one, and every transposition is a product of an odd number of adjacent ones. So every transposition flips the parity of the number of inversions.
 
@@ -24,14 +24,14 @@ source:
   last: 273
 cited_uses:
 - atom: grp.permutations.adjacent-length-is-inversions
-  citation: '[[grp.permutations.adjacent-length-is-inversions]] (the lemma in its proof, repeated in Step
-    1), [[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]].'
+  citation: '[[grp.permutations.adjacent-length-is-inversions]] (the lemma in its proof, repeated in Step 1), [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.parity-reduces-to-the-identity]].'
 - atom: grp.permutations.conjugation-relabels
-  citation: '[[grp.permutations.adjacent-length-is-inversions]] (the lemma in its proof, repeated in Step
-    1), [[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]].'
+  citation: '[[grp.permutations.adjacent-length-is-inversions]] (the lemma in its proof, repeated in Step 1), [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.parity-reduces-to-the-identity]].'
 - atom: grp.permutations.parity-reduces-to-the-identity
-  citation: '[[grp.permutations.adjacent-length-is-inversions]] (the lemma in its proof, repeated in Step
-    1), [[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]].'
+  citation: '[[grp.permutations.adjacent-length-is-inversions]] (the lemma in its proof, repeated in Step 1), [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.parity-reduces-to-the-identity]].'
 proves: grp.permutations.sign
 scope_review: reconciled
 references:
@@ -40,24 +40,40 @@ references:
 - grp.permutations.parity-reduces-to-the-identity
 annotations:
   uses_note:
-  - '[[grp.permutations.adjacent-length-is-inversions]] (the lemma in its proof, repeated in Step 1),
-    [[grp.permutations.conjugation-relabels]], [[grp.permutations.parity-reduces-to-the-identity]].'
+  - '[[grp.permutations.adjacent-length-is-inversions]] (the lemma in its proof, repeated in Step 1), [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.parity-reduces-to-the-identity]].'
   packaging:
-  - 'Direct: as in Proof B, a quantity with two values that every factor flips, with a reduction from
-    all transpositions to adjacent ones.'
+  - 'Direct: as in the cycle-counting proof, a quantity with two values that every factor flips, with a reduction
+    from all transpositions to adjacent ones.'
+techniques:
+- atom: tech.track-a-parity-invariant
+  citation: Every transposition flips the parity of the number of inversions, since it is an odd number of swaps
+    of neighbours. So this parity records whether the number of factors is odd.
+  distance: 1
+  span: whole
 relations:
 - relation: uses
   target: grp.permutations.adjacent-length-is-inversions
-  reason: Proof C tracks (-1)^inv along a product of adjacent transpositions, using the lemma inside the
-    proof of that theorem that each one changes inv by exactly one.
+  reason: The inversion-counting proof tracks (-1)^inv along a product of adjacent transpositions, using the lemma
+    inside the proof of that theorem that each one changes inv by exactly one.
 requires:
 - atom: grp.permutations.inversions
   capability: apply
-  reason: Check that a single adjacent swap changes inversion parity, starting from the inversion-free
-    identity.
+  reason: Check that a single adjacent swap changes inversion parity, starting from the inversion-free identity.
 - atom: grp.permutations.conjugation-relabels
   capability: apply
   reason: Express any transposition as an odd-length conjugate word in adjacent transpositions.
 - atom: grp.permutations.parity-reduces-to-the-identity
   capability: apply
   reason: Obtain the other parity claims and the sign from the established factorisation parity.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/SignInversions.lean
+  declaration: Arche.Lessons.CertFour.PermSign.SignInversions.parityByInversions
+  scope: 'Statement: Parity (Fin n) for every n: no odd-length list of transpositions (Mathlib''s IsSwap) has product
+    1; two lists with one product have lengths congruent mod 2; no permutation is both even and odd; there is exactly
+    one homomorphism to the units of the integers that is -1 on transpositions, it equals sgn (defined in Shared
+    by factorisations, not Mathlib''s sign), and sgn is onto if Fin n has two points. Mathlib''s sign is not used.
+    Proof as in the atom: an adjacent transposition changes the number of inversions by one (Shared); (a b) is the
+    palindromic word s_a s_(a+1) ... s_(b-1) ... s_a of 2(b-a)-1 adjacent transpositions, by induction on b-a, conjugating
+    by s_a at each step; so every transposition flips (-1)^inv and (-1)^m = (-1)^inv; this is part 2, and the certificate
+    ParityReduces gives the rest. The formula sgn = (-1)^inv is the lemma sgn_eq.'

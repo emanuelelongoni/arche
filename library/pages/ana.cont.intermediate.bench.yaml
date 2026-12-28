@@ -1,0 +1,42 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: $c$ lies between $f(a)$ and $f(b)$
+- id: B
+  says: $f$ is continuous
+- id: C
+  says: the interval has no gaps
+lines:
+- says: The points $x$ with $f(x) \le c$ form a set $S$ that contains $a$.
+  uses: [A]
+- says: $S$ has a least upper bound $s$ in the interval.
+  uses: [1, C]
+- says: '$f(s) > c$ is impossible: all values near $s$ would be greater than $c$, and a number smaller than $s$ would be
+    an upper bound of $S$.'
+  uses: [2, B]
+- says: '$f(s) < c$ is impossible: then $s$ is not the right end, since $f(b) \ge c$. The values just to the right of $s$
+    would be smaller than $c$, so $S$ would go on beyond $s$.'
+  uses: [2, A, B]
+- says: So $f(s) = c$.
+  uses: [3, 4]
+without:
+  A:
+    instead: $c$ may be any number
+    stands: []
+    why: The very first line falls. If $c$ is smaller than all values, $S$ is empty.
+    example: Let $f(x) = x$ on the numbers from $0$ to $1$, and $c = 2$. Here $S$ is the whole interval and $s = 1$, but
+      $f(1)$ is smaller than $2$. The function never has the value $2$.
+  B:
+    instead: $f$ may jump
+    stands: [1, 2]
+    why: Line 3 falls. Near $s$ there may be values on both sides of $c$, whatever $f(s)$ is.
+    still: Lines 1 and 2 only speak of a set of numbers and its least upper bound. They stand for every function.
+    example: On the numbers from $0$ to $2$ let $f(x) = 0$ for $x < 1$ and $f(x) = 1$ for $x \ge 1$, and let $c = \tfrac12$.
+      Then $s = 1$ and $f(s) = 1$. The value $\tfrac12$ is skipped.
+  C:
+    instead: the domain may have gaps
+    stands: [1]
+    why: Line 2 falls. The place where $S$ ends may be missing.
+    still: Line 1 needs only the point $a$.
+    example: Let the domain be the fractions from $1$ to $2$, let $f(x) = x^2$ and $c = 2$. The set $S$ contains $1$, but
+      among the fractions it has no least upper bound. No fraction has the square $2$.

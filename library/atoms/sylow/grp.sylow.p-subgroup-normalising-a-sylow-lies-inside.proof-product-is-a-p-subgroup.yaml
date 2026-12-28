@@ -76,6 +76,12 @@ references:
 - grp.cosets.product-formula
 - grp.cosets.product-is-subgroup
 - grp.sylow.product-with-normal-p-subgroup
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: $T$ normalises $S$, so $ST$ is a subgroup of order $|S||T|/|S \cap T|$, a power of $p$. It contains
+    the maximal $p$-subgroup $S$, so $ST = S$ and $T$ lies in $S$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
   capability: read

@@ -1,0 +1,32 @@
+id: x.prob.chance.friends
+kind: problem
+cluster: prob-chance
+status: draft
+title: Do your friends have more friends than you?
+gist: Compare the average number of friends with the average number of friends of a friend.
+body: |-
+  In a finite group of people, friendship is mutual, nobody counts as a friend of oneself, and there is at least one friendship. Let $d(v)$ be the number of friends of the person $v$, and let $\mu$ be the mean of $d(v)$ over all persons $v$.
+
+  (a) Choose one of the friendships at random, and then one of the two persons in it at random, each time with equal chances. Show that the expectation of $d$ for this person is at least $\mu$. When is it equal to $\mu$?
+
+  (b) Suppose that everybody has a friend. For each person $v$ let $f(v)$ be the mean of $d(u)$ over the friends $u$ of $v$. Show that the mean of $f(v)$ over all persons $v$ is at least $\mu$. When is it equal to $\mu$?
+
+  (c) Must there be more persons with $f(v)>d(v)$ than persons with $f(v)<d(v)$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.asking-inside
+  capability: apply
+  reason: Choosing an end of a friendship chooses persons with weights that grow with their number of friends.
+- atom: comb.count.handshake
+  capability: apply
+  reason: The number of friendships is half the sum of the numbers of friends.
+exercises:
+- atom: prob.chance.asking-inside
+  capability: apply
+cue: hinted
+difficulty:
+- idea
+- coordination

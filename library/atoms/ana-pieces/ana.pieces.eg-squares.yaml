@@ -1,0 +1,32 @@
+id: ana.pieces.eg-squares
+kind: example
+cluster: ana-pieces
+status: draft
+title: Triangles that give back the grid
+gist: Cut each square of a grid by a diagonal. Then the equations of the calculated solution are those that one
+  writes down for the grid itself.
+body: |-
+  Let the unit square be divided into $m\times m$ small squares with the side $h=\frac1m$, and each of them by the diagonal from the lower left to the upper right corner. For each grid point $P$ inside let $\varphi_P$ be the continuous function that is $1$ at $P$, $0$ at all other grid points, and of the form $\alpha+\beta\cdot x$ on each triangle. These functions form a basis of the space $V$ of [[ana.pieces.mesh]].
+
+  Around $P$ there are six triangles, each with the area $\frac{h^2}2$. The slope of $\varphi_P$ has the length $\frac1h$ on four of them and $\frac{\sqrt2}h$ on the other two. So
+  $$\int|\nabla\varphi_P|^2=\frac{h^2}2\Bigl(\frac4{h^2}+\frac{2\cdot2}{h^2}\Bigr)=4.$$
+  For a neighbour $Q$ of $P$ to the right, to the left, above or below $\int\nabla\varphi_P\cdot\nabla\varphi_Q=-1$. For the two neighbours along the diagonal the integral is $0$. With $f=1$ the right side is $\int\varphi_P=h^2$. So $u_V$ has at the grid points the values $U_P$ with
+  $$4U_P-U_{\text{right}}-U_{\text{left}}-U_{\text{above}}-U_{\text{below}}=h^2.$$
+  Divided by $h^2$, this is the equation $-u_{xx}-u_{yy}=1$ with both second derivatives replaced by differences.
+
+  For $m=2$ there is one inner point, and $4U=\frac14$. So $U=\frac1{16}$ in the middle, where the true solution has approximately $0.0737$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.pieces.galerkin
+  capability: apply
+  reason: The system of linear equations.
+lean:
+  path: lean/Arche/Lessons/Astra/AnaPiecesComputation4/Squares.lean
+  declaration: Arche.Lessons.Astra.AnaPiecesComputation4.Squares.certificate
+  scope: Nodal basis in grid units, triangle integrals in local physical coordinates, assembled stiffness, load,
+    five-point equations and m = 2 midpoint. Proves the rounded continuous midpoint for classical solutions on the
+    rescaled square. No weak-to-classical regularity theorem. The integrals are assembled cell by cell in local
+    coordinates by definition.

@@ -3,11 +3,11 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B of the theorem on sums of nilpotents: the kernel of $b$ is fixed by $a$.**
+  **Proof of the theorem on sums of nilpotents: the kernel of $b$ is fixed by $a$.**
 
   *Idea.* If $a + b = \mathrm{id}$, an element killed by $b$ is fixed by $a$. A nilpotent map fixes only $e$. So $b$ is injective, and then it cannot be nilpotent.
 
-  Suppose, for a contradiction, that $h = f + g$ is an automorphism, and define $a$ and $b$ as in the set-up of Proof A. As shown there, $a$ and $b$ are nilpotent normal endomorphisms and $x = a(x)\, b(x)$ for all $x \in G$.
+  Suppose, for a contradiction, that $h = f + g$ is an automorphism, and define $a$ and $b$ as in the set-up of the expansion proof. As shown there, $a$ and $b$ are nilpotent normal endomorphisms and $x = a(x)\, b(x)$ for all $x \in G$.
 
   Let $x \in \ker b$. Then $x = a(x)\, b(x) = a(x)$. Applying $a$ repeatedly, $x = a(x) = a^2(x) = \cdots = a^r(x) = e$, where $a^r = 0$. So $\ker b = 1$ and $b$ is injective. But $b$ is nilpotent and $G \ne 1$, so $b$ is not injective (remark 4 of [[grp.series.normal-endomorphism]]). This is a contradiction. So $h$ is not an automorphism, and by [[grp.series.indecomposable-normal-endomorphisms]] it is nilpotent. $\blacksquare$
 source:
@@ -16,14 +16,14 @@ source:
   last: 430
 cited_uses:
 - atom: grp.series.indecomposable-normal-endomorphisms
-  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
-    [[grp.series.normal-endomorphism-properties]], part 1.'
+  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]]; [[grp.series.normal-endomorphism-properties]],
+    part 1.'
 - atom: grp.series.normal-endomorphism-properties
-  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
-    [[grp.series.normal-endomorphism-properties]], part 1.'
+  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]]; [[grp.series.normal-endomorphism-properties]],
+    part 1.'
 - atom: grp.series.sum-of-endomorphisms
-  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]];
-    [[grp.series.normal-endomorphism-properties]], part 1.'
+  citation: '[[grp.series.indecomposable-normal-endomorphisms]]; [[grp.series.sum-of-endomorphisms]]; [[grp.series.normal-endomorphism-properties]],
+    part 1.'
 proves: grp.series.sum-of-nilpotent-normal-endomorphisms
 scope_review: reconciled
 references:
@@ -40,16 +40,20 @@ annotations:
 requires:
 - atom: grp.series.sum-of-endomorphisms
   capability: apply
-  reason: Compose the summands with the inverse of the hypothetical automorphism so their pointwise product
-    is the identity.
+  reason: Compose the summands with the inverse of the hypothetical automorphism so their pointwise product is the
+    identity.
 - atom: grp.series.normal-endomorphism-properties
   capability: apply
-  reason: Use normality of that inverse and of compositions to retain normalised summands in the dichotomy's
-    domain.
+  reason: Use normality of that inverse and of compositions to retain normalised summands in the dichotomy's domain.
 - atom: grp.series.indecomposable-normal-endomorphisms
   capability: apply
-  reason: Use noninjectivity to make the normalised summands nilpotent and conclude the surviving possibility
-    for the original sum.
+  reason: Use noninjectivity to make the normalised summands nilpotent and conclude the surviving possibility for
+    the original sum.
 - atom: grp.series.normal-endomorphism
   capability: apply
   reason: Iterate the fixed endomorphism on a kernel element until nilpotence forces it to be the identity.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesFittingLemma1/Sums.lean
+  declaration: Arche.Lessons.Astra.SeriesFittingLemma1.Sums.kernel
+  scope: Both nilpotent and automorphism formulations via division by the sum, dichotomy and the fixed kernel. Companion
+    results cover a nilpotent plus an automorphism and the C2 example.

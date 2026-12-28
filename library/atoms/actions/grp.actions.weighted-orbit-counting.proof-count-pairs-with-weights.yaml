@@ -30,8 +30,7 @@ references:
 - grp.actions.orbits-partition
 annotations:
   uses_note:
-  - '[[grp.actions.fixing-pairs-count]] (the same sorting, with weights), [[grp.actions.orbits-partition]],
-    [[grp.actions.orbit-stabiliser-finite-count]].'
+  - '[[grp.actions.fixing-pairs-count]] (the same sorting, with weights), [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-finite-count]].'
   packaging:
   - 'Direct: a weighted count of one set in two ways.'
 requires:
@@ -44,3 +43,9 @@ requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: Replace each stabiliser order by the ratio of the acting group order to the orbit size.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/WeightedOrbitCounting.lean
+  declaration: Arche.Lessons.Catalogue.Actions.WeightedOrbitCounting.certificate
+  scope: 'The weighted formula for a finite group acting on a finite set and a weight with values in any abelian
+    group, constant on each orbit; also the average for rational weights and the case of weight one. It follows
+    the prose: the sum over fixing pairs is sorted by the group element, then by the point, then by orbits.'

@@ -87,3 +87,10 @@ def test_rules_across_atoms():
 
 def test_an_inherited_atom_is_only_compared():
     assert rules([dict(OLD, body=OLD["body"] + " As shown above.")], [OLD]) == (set(), set())
+
+
+def test_no_proof_is_called_by_a_letter():
+    lettered = dict(OLD, body=OLD["body"] + " Proof B needs less.")
+    assert rules([lettered], [OLD])[0] == {"proof-letter"}
+    assert rules([dict(OLD, relations=[{"relation": "uses", "target": "t.lemma", "reason": "Proofs A and B rest on it."}])], [OLD])[0] == {"proof-letter"}
+    assert rules([dict(OLD, body=OLD["body"] + " The counting proof needs less.")], [OLD])[0] == set()

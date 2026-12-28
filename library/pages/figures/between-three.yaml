@@ -1,0 +1,53 @@
+# How the three proofs on the page of the intermediate value theorem hang together (web/lib/proofmap.ts). A strut from
+# below says that the statement above uses the one below.
+alt: >-
+  Three proofs that a continuous function takes the value c, drawn as three stems. All three rest on two common grounds, that
+  the line has no gaps and that f does not jump. The proofs by the last point and by two open parts also share a middle step:
+  values that lie on one side of c stay there on a whole stretch.
+caption: 'All three stand on the same two feet. What differs is the form in which the line without gaps is used.'
+height: {wide: 700, narrow: 900}
+ground: {wide: 548, narrow: 742}
+rooms:
+  goal:
+    text: 'Some $x$ has $f(x) = c$'
+    wide: [50, 50, 40, 70]
+    narrow: [50, 46, 74, 66]
+    tone: goal
+  halving:
+    text: '**Halving**<br>shorter and shorter intervals<br>close in on one point'
+    wide: [17, 206, 31, 112]
+    narrow: [15.5, 226, 30, 180]
+  last:
+    text: '**The last point**<br>where $f \le c$: neither<br>above $c$ nor below'
+    wide: [51, 206, 29, 112]
+    narrow: [50, 226, 28, 180]
+  parts:
+    text: '**Two open parts**<br>would tear<br>the interval'
+    wide: [84, 206, 27, 112]
+    narrow: [85, 226, 28, 170]
+  near:
+    text: 'What is above or below $c$<br>stays so nearby'
+    wide: [68, 388, 34, 84]
+    narrow: [70, 470, 54, 96]
+    tone: shared
+  gaps:
+    text: 'The line has no gaps'
+    wide: [28, 630, 36, 76]
+    narrow: [27, 826, 48, 84]
+    tone: ground
+  jumps:
+    text: '$f$ does not jump'
+    wide: [74, 630, 34, 76]
+    narrow: [77, 826, 42, 84]
+    tone: ground
+struts:
+  - [halving, goal, 14, [-36, -10]]
+  - [last, goal, 14, 0]
+  - [parts, goal, 14, [36, 10]]
+  - [near, last, 13, [0, 0]]
+  - [near, parts, 13, [14, 6]]
+  - [jumps, near, 16, 0]
+  - [jumps, halving, 12, [-20, -30]]
+  - [gaps, halving, 15, [-20, -40]]
+  - [gaps, last, 13, [-10, -20]]
+  - [gaps, parts, 11, [190, 175]]

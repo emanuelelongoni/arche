@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of the invariant factor theorem: collect one prime power for each prime.**
+  **Proof of the invariant factor theorem: collect one prime power for each prime.**
 
   *Idea.* Start from a decomposition into cyclic factors of prime power order. Merge the largest factor for each prime into one cyclic factor, then the next largest, and so on; coprime orders make each merged factor cyclic, and the sorting makes each merged order divide the one before. For uniqueness, split any divisor chain back into prime powers and compare with the elementary divisors, which are unique.
 
@@ -33,17 +33,17 @@ source:
   last: 190
 cited_uses:
 - atom: grp.abelian.finite-structure
-  citation: '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness
-    of its orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
+  citation: '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness of its
+    orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
 - atom: grp.foundations.subgroups-of-cyclic
-  citation: '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness
-    of its orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
+  citation: '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness of its
+    orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
 - atom: grp.products.crt
-  citation: '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness
-    of its orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
+  citation: '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness of its
+    orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
 - atom: grp.products.internal-product-of-many
-  citation: '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness
-    of its orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
+  citation: '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness of its
+    orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
 proves: grp.abelian.invariant-factors
 scope_review: reconciled
 references:
@@ -53,25 +53,29 @@ references:
 - grp.products.internal-product-of-many
 annotations:
   uses_note:
-  - '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness of its
-    orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
+  - '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness of its orders),
+    [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - Direct. Existence by construction; uniqueness by reduction to the uniqueness of elementary divisors.
 requires:
 - atom: grp.abelian.finite-structure
   capability: apply
-  reason: Existence and uniqueness of elementary divisors allow the prime-power factors to be regrouped
-    and later recovered.
+  reason: Existence and uniqueness of elementary divisors allow the prime-power factors to be regrouped and later
+    recovered.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
   reason: The prime-power parts of a cyclic group are its cyclic subgroups of those orders.
 - atom: grp.products.crt
   capability: apply
-  reason: A product of cyclic groups of pairwise coprime orders is cyclic, with order the product of the
-    orders.
+  reason: A product of cyclic groups of pairwise coprime orders is cyclic, with order the product of the orders.
 - atom: grp.products.internal-product-of-many
   capability: apply
   reason: Regrouping factors of an internal direct product preserves uniqueness of component expressions.
 - atom: grp.abelian.exponent-of-a-group
   capability: apply
   reason: The largest factor order is the least positive common exponent of the divisor chain.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianInvariantFactors1/Collection.lean
+  declaration: Arche.Lessons.Astra.AbelianInvariantFactors1.Collection.certificate
+  scope: All parts via collecting prime powers, internal coordinate images, CRT splitting, and sorted exponents.
+    Killed counts prove the needed elementary divisor multiplicities.

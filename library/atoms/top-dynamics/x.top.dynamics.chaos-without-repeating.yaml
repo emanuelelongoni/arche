@@ -1,0 +1,28 @@
+id: x.top.dynamics.chaos-without-repeating
+kind: problem
+cluster: top-dynamics
+status: draft
+title: The chaos game without repeating
+gist: Play the game on a triangle, but never choose the same corner twice in a row, and find out which part of the
+  picture is left.
+body: |-
+  Let $P_1,P_2,P_3$ be the corners of a triangle in the plane, and let $f_i(x)=\frac{x+P_i}2$. For a sequence $a=(a_1,a_2,\ldots)$ in $\{1,2,3\}$ let $\pi(a)$ be the limit of $f_{a_1}f_{a_2}\cdots f_{a_n}(x)$, which does not depend on $x$. Start at a point $x_0$ of the plane, choose $i_1,i_2,\ldots$ and let $x_n=f_{i_n}(x_{n-1})$. The rule is that $i_{n+1}\ne i_n$ for all $n$.
+
+  (a) Show that there is $\delta>0$ such that, whatever one chooses according to the rule, $x_n$ has at least the distance $\delta$ from every corner for all large $n$. How does the share that a corner has in $x_n$ change when the corner is chosen, and when it is not?
+
+  (b) Let the first choice be any corner, and let each later choice be one of the two allowed corners with the probability $\frac12$, whatever has been chosen before. Show that with probability $1$ the limits of the convergent subsequences of $x_0,x_1,\ldots$ are exactly the points $\pi(a)$ with $a_{n+1}\ne a_n$ for all $n\ge1$.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.chaos-game
+  capability: read
+  reason: Know the game in which all choices are allowed.
+exercises:
+- atom: top.dynamics.chaos-game
+  capability: apply
+cue: hinted
+difficulty:
+- idea
+- coordination

@@ -1,0 +1,63 @@
+id: grp.renaming.false-class-sums.witness
+kind: witness
+cluster: grp-renaming
+status: draft
+title: Nine points
+gist: In the alternating group of degree nine eight classes have together one third of all elements.
+body: |-
+  *The example*
+
+  Let $n=9$, so $|A_9|=181440$. Let $U$ consist of $e$, of all permutations with the cycle lengths $2,2,1,1,1,1,1$, or $2,2,2,2,1$, or $3,3,3$, or $4,2,1,1,1$, or $4,4,1$, or $7,1,1$, and of one of the two classes of $A_9$ with the lengths $5,3,1$.
+
+  *The argument*
+
+  *Step 1.* All these permutations are even. Only the lengths $5,3,1$ are odd and different, so by [[grp.permutations.class-splitting-in-an]] these permutations form two classes of the same size in $A_9$, and each of the other shapes forms one class. By [[grp.permutations.count-by-cycle-type]] the sizes are
+
+  | Lengths | Elements in the class |
+  | --- | --- |
+  | $2,2,1,1,1,1,1$ | $\frac{9!}{4\cdot2\cdot120}=378$ |
+  | $2,2,2,2,1$ | $\frac{9!}{16\cdot24}=945$ |
+  | $3,3,3$ | $\frac{9!}{27\cdot6}=2240$ |
+  | $4,2,1,1,1$ | $\frac{9!}{4\cdot2\cdot6}=7560$ |
+  | $4,4,1$ | $\frac{9!}{16\cdot2}=11340$ |
+  | $5,3,1$ | $\frac12\cdot\frac{9!}{15}=12096$ |
+  | $7,1,1$ | $\frac{9!}{7\cdot2}=25920$ |
+
+  *Step 2.* So $|U|=1+378+945+2240+7560+11340+12096+25920=60480$, and $3\cdot60480=181440$. So $|U|$ divides $|A_9|$, although $U$ is neither $\{e\}$ nor $A_9$. It is not a subgroup, since $A_9$ is simple by [[grp.permutations.an-simple]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: grp.renaming.false-class-sums
+requires:
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The number of permutations with given cycle lengths is calculated.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: It shows that the union is not a subgroup.
+- atom: grp.permutations.class-splitting-in-an
+  capability: apply
+  reason: A class of the symmetric group splits exactly if the lengths are odd and different.
+parts:
+- id: the-example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All these permutations are even.
+  title: Sizes
+- id: s2
+  output: So $|U|=1+378+945+2240+7560+11340+12096+25920=60480$, and $3\cdot60480=181440$.
+  title: The sum
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N2Renaming/NinePoints.lean
+  declaration: Arche.Lessons.Next.N2Renaming.NinePoints.witness
+  scope: 'The negation of the claim, and the whole example for n = 9: the seven sizes of the table, that six shapes
+    are single classes of A_9 and that the shape 5,3,1 is two classes of size 12096, |U| = 60480 = |A_9|/3, and
+    that U is a union of classes and not a subgroup. The numbers of elements of a cycle type and the criterion for
+    a centraliser inside A_n are taken from Mathlib; the splitting itself is proved in the file. The simplicity
+    of A_9 is the certified theorem.'

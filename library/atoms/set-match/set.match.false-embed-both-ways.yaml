@@ -1,0 +1,21 @@
+id: set.match.false-embed-both-ways
+kind: refuted-claim
+cluster: set-match
+status: draft
+title: If each fits into the other, are they alike?
+gist: It is claimed that the theorem on two injections holds for ordered sets and for groups.
+body: |-
+  (a) Let $P$ and $Q$ be totally ordered sets, and let there be injective order-preserving maps $P\to Q$ and $Q\to P$. Then there is a bijection $P\to Q$ that preserves the order.
+
+  (b) Let $X$ and $Y$ be commutative groups, and let there be injective homomorphisms $X\to Y$ and $Y\to X$. Then $X$ and $Y$ are isomorphic.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.size.schroeder-bernstein
+  capability: compare
+  reason: For sets without further structure it is true.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Maps between ordered sets that respect the order.

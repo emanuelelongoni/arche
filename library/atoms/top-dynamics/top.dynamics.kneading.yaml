@@ -2,22 +2,23 @@ id: top.dynamics.kneading
 kind: statement
 cluster: top-dynamics
 status: draft
-title: Itineraries and the kneading sequence
-gist: Recording on which side of the peak an orbit falls gives a sequence of letters, and an order on these sequences
-  reproduces the order of the points.
+title: Itineraries are ordered like the points
+gist: For a map of an interval that rises and then falls, the sequence of sides visited by an orbit is monotone
+  in the starting point, in an order that is reversed after each visit to the falling side.
 body: |-
-  Let $f:[0,1]\to[0,1]$ be continuous with $f(0)=f(1)=0$, strictly increasing on $[0,\frac12]$ and strictly decreasing on $[\frac12,1]$. A point gets the letter $L$ if it is smaller than $\frac12$, the letter $C$ if it is $\frac12$, and the letter $R$ if it is greater. The *itinerary* $I(x)$ is the sequence of the letters of $x,f(x),f^2(x),\ldots$. It stops after the first $C$, if there is one. The *kneading sequence* of $f$ is $K(f)=I(f(\tfrac12))$.
+  Let $I=[0,1]$ and let $q:I\to I$ be continuous, strictly increasing on $[0,\frac12]$ and strictly decreasing on $[\frac12,1]$. For $x\in I$ let its *itinerary* $\iota(x)=s_0s_1s_2\ldots$ be the sequence with $s_n=L$ if $q^n(x)<\frac12$, $s_n=C$ if $q^n(x)=\frac12$, and $s_n=R$ if $q^n(x)>\frac12$. Order the symbols by $L<C<R$. Compare two different sequences of symbols at the first place $k$ where they differ: if the common part $s_0\cdots s_{k-1}$ contains an even number of $R$, the sequence with the larger symbol at $k$ is larger; if the number is odd, it is smaller. This is the *signed order*.
 
-  Let $L<C<R$. For two different itineraries $s$ and $t$ let $w$ be the longest word with which both begin, and let $s'$ and $t'$ be the letters that follow $w$ in $s$ and in $t$. If the number of the letters $R$ in $w$ is even, let $s\prec t$ mean $s'<t'$. If it is odd, let $s\prec t$ mean $s'>t'$.
+  (a) If $0\le x<y\le1$, then $\iota(x)\le\iota(y)$ in the signed order.
 
-  (a) For $x,y\in[0,1]$, if $I(x)\prec I(y)$, then $x<y$. So if $x<y$, then $I(x)=I(y)$ or $I(x)\prec I(y)$.
+  (b) The *kneading sequence* of $q$ is $\kappa(q)=\iota(q(\frac12))$. Every itinerary $\iota(x)$ satisfies $\sigma^n\iota(x)\le\kappa(q)$ for all $n\ge1$ with $s_{n-1}\ne C$, where $\sigma$ removes the first symbol.
 
-  (b) For every $x\in[0,1]$ and $n\ge1$ the itinerary $I(f^n(x))$ is equal to $K(f)$ or $I(f^n(x))\prec K(f)$. In particular this holds for the sequences that arise from $K(f)$ by deleting the first $n$ letters, if $K(f)$ has more than $n$ letters.
+  *The quadratic family* (quoted)
 
-  (c) Let $q_a(x)=ax(1-x)$ with $0<a\le4$. We write $W^\infty$ for the word $W$ repeated without end. Then
-  $$K(q_a)=\begin{cases}L^\infty&\text{for }0<a<2,\\ C&\text{for }a=2,\\ R^\infty&\text{for }2<a<1+\sqrt5,\\ RC&\text{for }a=1+\sqrt5,\end{cases}$$
-  and $K(q_a)$ begins with $RL$ for $1+\sqrt5<a\le4$. There is $a$ with $1+\sqrt5<a<4$ and $K(q_a)=RLC$. Finally $K(q_4)=RL^\infty$. In the order $\prec$
-  $$L^\infty\prec C\prec R^\infty\prec RC\prec RLC\prec RL^\infty.$$
+  For $q_\lambda(x)=\lambda x(1-x)$ with $0<\lambda\le4$, Milnor and Thurston proved, with a step due to Douady, Hubbard and Sullivan, that $\lambda\mapsto\kappa(q_\lambda)$ is nondecreasing in the signed order. So the orbits that can occur for $q_\lambda$, which are governed by (b), can only increase with $\lambda$: the kneading sequence decides the order in which periodic orbits appear. This is quoted here and not proved.
+
+  *First cases*
+
+  For $\lambda=2$ the point $\frac12$ is fixed and $\kappa=CCC\ldots$. For $\lambda=1+\sqrt5$ we have $q_\lambda(\frac12)=\frac\lambda4$ and $q_\lambda(\frac\lambda4)=\frac{\lambda^2(4-\lambda)}{16}=\frac12$, because $(6+2\sqrt5)(3-\sqrt5)=8$; so $\kappa=RCRC\ldots$, and $\frac12$ has period $2$. For $\lambda=4$ we have $q(\frac12)=1$ and $q(1)=0=q(0)$, so $\kappa=RLLL\ldots$, the largest possible value, and by (b) it allows every itinerary.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true
@@ -25,4 +26,7 @@ references: []
 requires:
 - atom: top.dynamics.system
   capability: read
-  reason: Use the notation for iterates and orbits.
+  reason: Know orbits and periodic points.
+parts:
+- id: first-cases
+  title: First cases

@@ -1,0 +1,40 @@
+.marks {
+  display: grid;
+  grid-template-columns: minmax(5.4em, auto) repeat(5, minmax(0, 1fr)) 2.4em;
+  gap: 2px 4px;
+  align-items: center;
+  font-size: 15.5px;
+}
+.marks[data-many] {
+  font-size: 12.5px;
+  line-height: 1.15;
+}
+.marks > * {
+  display: grid;
+  place-items: center;
+}
+.marks > b {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.marks > i {
+  height: 28px;
+  background: var(--air-2);
+}
+.marks[data-many] > i {
+  height: 15px;
+}
+.marks > i[data-orbit="1"] {
+  background: color-mix(in srgb, var(--canopy) 17%, var(--air-2));
+}
+.marks > i[data-on]::after {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border-radius: 7px;
+  background: var(--canopy-deep);
+}
+.marks[data-many] > i[data-on]::after {
+  width: 10px;
+  height: 10px;
+}

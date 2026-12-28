@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of the embedding theorem: enough homomorphisms to $\mathbb{Q}/\mathbb{Z}$.**
+  **Proof of the embedding theorem: enough homomorphisms to $\mathbb{Q}/\mathbb{Z}$.**
 
   *Idea.* For each non-zero $x$ there is a homomorphism $G \to \mathbb{Q}/\mathbb{Z}$ that does not kill $x$: build it on $\langle x \rangle$ and extend. All these homomorphisms together form one injective homomorphism into a product of copies of $\mathbb{Q}/\mathbb{Z}$.
 
@@ -17,20 +17,20 @@ source:
 cited_uses:
 - atom: grp.abelian.divisible-closure
   citation: '[[grp.abelian.homomorphisms-into-divisible-extend]], and through it Zorn''s lemma ([[grp.order.zorn]]);
-    parts 1 and 2 of [[grp.abelian.divisible-closure]]. Step 2 chooses one homomorphism for every non-zero
-    element at once, which is a further appeal to the axiom of choice ([[grp.order.axiom-of-choice]]).'
+    parts 1 and 2 of [[grp.abelian.divisible-closure]]. Step 2 chooses one homomorphism for every non-zero element
+    at once, which is a further appeal to the axiom of choice ([[grp.order.axiom-of-choice]]).'
 - atom: grp.abelian.homomorphisms-into-divisible-extend
   citation: '[[grp.abelian.homomorphisms-into-divisible-extend]], and through it Zorn''s lemma ([[grp.order.zorn]]);
-    parts 1 and 2 of [[grp.abelian.divisible-closure]]. Step 2 chooses one homomorphism for every non-zero
-    element at once, which is a further appeal to the axiom of choice ([[grp.order.axiom-of-choice]]).'
+    parts 1 and 2 of [[grp.abelian.divisible-closure]]. Step 2 chooses one homomorphism for every non-zero element
+    at once, which is a further appeal to the axiom of choice ([[grp.order.axiom-of-choice]]).'
 - atom: grp.order.axiom-of-choice
   citation: '[[grp.abelian.homomorphisms-into-divisible-extend]], and through it Zorn''s lemma ([[grp.order.zorn]]);
-    parts 1 and 2 of [[grp.abelian.divisible-closure]]. Step 2 chooses one homomorphism for every non-zero
-    element at once, which is a further appeal to the axiom of choice ([[grp.order.axiom-of-choice]]).'
+    parts 1 and 2 of [[grp.abelian.divisible-closure]]. Step 2 chooses one homomorphism for every non-zero element
+    at once, which is a further appeal to the axiom of choice ([[grp.order.axiom-of-choice]]).'
 - atom: grp.order.zorn
   citation: '[[grp.abelian.homomorphisms-into-divisible-extend]], and through it Zorn''s lemma ([[grp.order.zorn]]);
-    parts 1 and 2 of [[grp.abelian.divisible-closure]]. Step 2 chooses one homomorphism for every non-zero
-    element at once, which is a further appeal to the axiom of choice ([[grp.order.axiom-of-choice]]).'
+    parts 1 and 2 of [[grp.abelian.divisible-closure]]. Step 2 chooses one homomorphism for every non-zero element
+    at once, which is a further appeal to the axiom of choice ([[grp.order.axiom-of-choice]]).'
 references:
 - grp.abelian.divisible-closure
 - grp.abelian.homomorphisms-into-divisible-extend
@@ -39,9 +39,9 @@ references:
 - tech.map-into-a-product-by-components
 annotations:
   uses_note:
-  - '[[grp.abelian.homomorphisms-into-divisible-extend]], and through it Zorn''s lemma ([[grp.order.zorn]]);
-    parts 1 and 2 of [[grp.abelian.divisible-closure]]. Step 2 chooses one homomorphism for every non-zero
-    element at once, which is a further appeal to the axiom of choice ([[grp.order.axiom-of-choice]]).'
+  - '[[grp.abelian.homomorphisms-into-divisible-extend]], and through it Zorn''s lemma ([[grp.order.zorn]]); parts
+    1 and 2 of [[grp.abelian.divisible-closure]]. Step 2 chooses one homomorphism for every non-zero element at
+    once, which is a further appeal to the axiom of choice ([[grp.order.axiom-of-choice]]).'
   packaging:
   - Direct. The technique of Step 2 is [[tech.map-into-a-product-by-components]].
 proves: grp.abelian.embeds-in-divisible
@@ -51,5 +51,9 @@ requires:
   reason: Extend the separating homomorphism on a cyclic subgroup to the entire group.
 - atom: grp.abelian.divisible-closure
   capability: apply
-  reason: Establish divisibility of the product of the target copies of the rationals
-    modulo the integers.
+  reason: Establish divisibility of the product of the target copies of the rationals modulo the integers.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianDivisible2/Embedding.lean
+  declaration: Arche.Lessons.Astra.AbelianDivisible2.Embedding.characters
+  scope: Each nonzero point maps to the class of 1/n for its finite order n or to 1/2 for infinite order. Extending
+    the cyclic maps and taking the product embeds the whole group in a divisible group.

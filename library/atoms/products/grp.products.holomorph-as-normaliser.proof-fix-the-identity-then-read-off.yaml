@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof A of the normaliser theorem: move $e$ back, then read off an automorphism.**
+  **Proof of the normaliser theorem: move $e$ back, then read off an automorphism.**
 
   *Idea.* A permutation that normalises $L$ can be corrected by a translation so that it fixes $e$. A normalising permutation $\tau$ that fixes $e$ satisfies $\tau\lambda(g)\tau^{-1} = \lambda(\tau(g))$, and evaluating the two sides at a point shows that $\tau$ respects products.
 
@@ -37,28 +37,22 @@ source:
 cited_uses:
 - atom: grp.cosets.normaliser
   citation: '[[grp.products.semidirect-universal-property]], [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]]
-    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]],
-    [[grp.products.semidirect-decomposition]].'
+    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]], [[grp.products.semidirect-decomposition]].'
 - atom: grp.homs.injective-iff-trivial-kernel
   citation: '[[grp.products.semidirect-universal-property]], [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]]
-    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]],
-    [[grp.products.semidirect-decomposition]].'
+    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]], [[grp.products.semidirect-decomposition]].'
 - atom: grp.permutations.cayley
   citation: '[[grp.products.semidirect-universal-property]], [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]]
-    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]],
-    [[grp.products.semidirect-decomposition]].'
+    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]], [[grp.products.semidirect-decomposition]].'
 - atom: grp.permutations.regular-representations-centralise
   citation: '[[grp.products.semidirect-universal-property]], [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]]
-    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]],
-    [[grp.products.semidirect-decomposition]].'
+    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]], [[grp.products.semidirect-decomposition]].'
 - atom: grp.products.semidirect-decomposition
   citation: '[[grp.products.semidirect-universal-property]], [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]]
-    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]],
-    [[grp.products.semidirect-decomposition]].'
+    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]], [[grp.products.semidirect-decomposition]].'
 - atom: grp.products.semidirect-universal-property
   citation: '[[grp.products.semidirect-universal-property]], [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]]
-    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]],
-    [[grp.products.semidirect-decomposition]].'
+    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]], [[grp.products.semidirect-decomposition]].'
 proves: grp.products.holomorph-as-normaliser
 scope_review: reconciled
 references:
@@ -72,8 +66,7 @@ references:
 annotations:
   uses_note:
   - '[[grp.products.semidirect-universal-property]], [[grp.permutations.cayley]], [[grp.permutations.regular-representations-centralise]]
-    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]],
-    [[grp.products.semidirect-decomposition]].'
+    (the conjugation by $\iota$ only), [[grp.homs.injective-iff-trivial-kernel]], [[grp.cosets.normaliser]], [[grp.products.semidirect-decomposition]].'
   packaging:
   - Direct.
 requires:
@@ -82,8 +75,8 @@ requires:
   reason: Interpret the holomorph and its two factors using the given action and the regular translations.
 - atom: grp.products.semidirect-universal-property
   capability: apply
-  reason: Extend the inclusion of the automorphism group and the left regular representation using the
-    conjugation compatibility rule.
+  reason: Extend the inclusion of the automorphism group and the left regular representation using the conjugation
+    compatibility rule.
 - atom: grp.permutations.cayley
   capability: apply
   reason: Use the left regular representation as an injective homomorphism.
@@ -92,8 +85,8 @@ requires:
   reason: Evaluate at the identity to prove that the affine permutation representation has trivial kernel.
 - atom: grp.actions.conjugation-on-subgroups
   capability: apply
-  reason: Correct a normalising permutation by a left translation and use that the normalised subgroup
-    is normal inside its normaliser.
+  reason: Correct a normalising permutation by a left translation and use that the normalised subgroup is normal
+    inside its normaliser.
 - atom: grp.permutations.regular-representations-centralise
   capability: apply
   reason: Switch left and right translations by conjugating by inversion.
@@ -102,5 +95,13 @@ requires:
   reason: Move inverses and identities through automorphisms when computing conjugates of translations.
 - atom: grp.products.semidirect-decomposition
   capability: apply
-  reason: Use full product and trivial intersection with the normal translation subgroup to obtain each
-    internal decomposition.
+  reason: Use full product and trivial intersection with the normal translation subgroup to obtain each internal
+    decomposition.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsSemidirect2/HolomorphNormaliser.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsSemidirect2.HolomorphNormaliser.fixTheIdentityThenReadOff
+  scope: 'All four parts for any group G, infinite ones included, with Hol(G) as the external semidirect product
+    of G and Aut(G). The proof follows the text: a normalising permutation is moved back to fix the identity and
+    is then an automorphism by evaluating one equation at two points, and part 4 is carried over by inversion. The
+    conjugation formulas of part 1 and the effect of inversion on the translations and on the automorphisms are
+    taken from an earlier Archē file.'

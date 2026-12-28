@@ -3,25 +3,23 @@ kind: statement
 cluster: ana-conformal
 status: draft
 title: The Mandelbrot set is connected
-gist: The outside of the Mandelbrot set is a disc with the centre at infinity, so the set has no separate parts.
+gist: The map that measures how fast the critical point escapes is a conformal bijection from the outside of the
+  Mandelbrot set to the outside of the disc.
 body: |-
-  For $c\in\mathbb C$ let $f_c(z)=z^2+c$. The *Mandelbrot set* $M$ is the set of all $c$ for which the sequence $0,f_c(0),f_c(f_c(0)),\ldots$ is bounded.
+  For $c\in\mathbb C$ let $f_c(z)=z^2+c$, and let the *Mandelbrot set* $\mathcal M$ be the set of all $c$ for which the orbit $0,f_c(0),f_c^2(0),\ldots$ is bounded. Let $\overline D$ be the closed unit disc.
 
-  (a) $M$ consists of the $c$ for which all members of this sequence have at most the absolute value $2$. It is compact.
+  (Douady, Hubbard; quoted) For $c\notin\mathcal M$ let $\varphi_c$ be the Böttcher coordinate of $f_c$ near $\infty$, the holomorphic function with $\varphi_c(f_c(z))=\varphi_c(z)^2$ and $\varphi_c(z)/z\to1$ as $z\to\infty$. It is defined on the set of the $z$ whose escape rate $G_c(z)=\lim_n2^{-n}\ln|f_c^n(z)|$ is larger than $G_c(0)$, and $c$ lies in this set. The map
+  $$\Phi(c)=\varphi_c(c)$$
+  is a holomorphic bijection from $\mathbb C\setminus\mathcal M$ onto $\mathbb C\setminus\overline D$ with $\Phi(c)/c\to1$ as $c\to\infty$. Consequently $\mathcal M$ is connected, and $\mathbb C\setminus\mathcal M$ is connected and simply connected.
 
-  (b) (Douady and Hubbard) Let $\varphi_c$ be Böttcher's coordinate of $f_c$. The function $\Phi(c)=\varphi_c(c)$ is a bijective holomorphic map from $\mathbb C\setminus M$ to $\{w:|w|>1\}$, and $\frac{\Phi(c)}c\to1$ for $|c|\to\infty$.
+  The consequence follows from the bijection like this. $\mathbb C\setminus\overline D$ together with $\infty$ is a disc on the Riemann sphere, so $\widehat{\mathbb C}\setminus\mathcal M$ is homeomorphic to a disc. Its complement $\mathcal M$ is then compact and connected: if $\mathcal M=K_1\cup K_2$ with disjoint nonempty compact sets, a loop in $\mathbb C\setminus\mathcal M$ around $K_1$ alone could not be contracted in $\mathbb C\setminus\mathcal M$, because its winding number about a point of $K_1$ is $1$.
 
-  (c) $M$ is connected, and $\mathbb C\setminus M$ is connected.
-
-  Part (a) and the second claim of (c) are also in [[ana.complex-dynamics.mandelbrot]], with a different proof for the complement. New here are the coordinate in (b) and the connectedness of $M$ itself.
+  The theorem is not proved in this library. Whether $\mathcal M$ is locally connected is a famous open question.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true
 references: []
 requires:
-- atom: ana.conformal.boettcher
+- atom: ana.conformal.riemann
   capability: read
-  reason: Use the rate of escape and the coordinate near infinity.
-- atom: ana.complex-dynamics.mandelbrot
-  capability: read
-  reason: Know the test with the number two, compactness and the connected complement.
+  reason: Compare with the Riemann map of a simply connected domain.

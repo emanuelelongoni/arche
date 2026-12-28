@@ -66,3 +66,14 @@ requires:
 - atom: grp.foundations.maximal-subgroup
   capability: interpret
   reason: Use maximality to reduce the overgroups of a point stabiliser to the two endpoints.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinIwasawa/Blocks.lean
+  declaration: Arche.Lessons.CertFour.LinIwasawa.Blocks.blocksAreOrbitsOfOvergroups
+  scope: 'For a transitive action and a point x, all four statements in one conjunction: H·x is a block through
+    x for every H above G_x; the elements with gB = B form a subgroup above G_x for every block B through x; the
+    two maps are inverse to each other and match G_x with {x} and G with X; with at least two points the action
+    is primitive iff G_x is maximal (IsCoatom). Primitive (own structure in Shared.lean: at least two points, transitive,
+    and the blocks are exactly the singletons and the full set, a block being a nonempty B with each gB equal to
+    B or disjoint from it). The proof follows the atom step by step, including the translate gB of a block in statement
+    4. Mathlib supplies orbits, stabilisers and pointwise translates only; its block and primitivity theory is not
+    used.'

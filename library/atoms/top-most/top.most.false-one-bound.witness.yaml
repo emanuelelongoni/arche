@@ -1,0 +1,28 @@
+id: top.most.false-one-bound.witness
+kind: witness
+cluster: top-most
+status: draft
+title: Tents that run into the corner
+gist: The nth tent has height n and stands over the interval from zero to two over n.
+body: |-
+  Let $X=[0,1]$ and let $T$ consist of the functions
+  $$f_n(x)=\max\bigl(0,\;n-n^2\bigl|x-\tfrac1n\bigr|\bigr)\qquad(n\ge1).$$
+  The function $f_n$ is $0$ at $0$ and at all $x\ge\frac2n$. So $f_n(0)=0$ for all $n$. For $x>0$ only the finitely many $n<\frac2x$ have $f_n(x)\ne0$. So the numbers $f_n(x)$ are bounded for each $x$. But $f_n(\frac1n)=n$.
+
+  *What fails*
+
+  Compactness turns a bound near each point into one bound. Here there is a bound at each point, but near $0$ there is none. On the interval $(\frac12,1]$ all $f_n$ with $n\ge4$ are $0$, and there one bound serves.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: top.most.false-one-bound
+parts:
+- id: what-fails
+  title: What fails
+lean:
+  path: lean/Arche/Lessons/Next/N4Most/FalseOneBound.lean
+  declaration: Arche.Lessons.Next.N4Most.FalseOneBound.false_one_bound
+  scope: 'The refuted claim (for spaces in the lowest universe) is false, by the functions f_n on [0,1]. Each assertion
+    of the prose is a part of the theorem: the zeros of f_n, the finitely many n with f_n(x) ≠ 0, the bound at each
+    point, f_n(1/n) = n, no bound on any open set around 0, and one bound on (1/2,1], where all f_n with n ≥ 4 vanish.'

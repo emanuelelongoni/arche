@@ -1,0 +1,61 @@
+id: top.surgery.drawing
+kind: definition
+cluster: top-surgery
+status: draft
+title: Words as curves with bridges
+gist: A word is drawn as a closed polygon around the holes of a plane figure, one strand of each crossing goes over a
+  bridge, and a thin tube is laid around it.
+body: |-
+  Let $n\ge0$, and let $P_1^\circ$ and $X_n$ be the figure and the space of [[top.surgery.spun-plane]]. We regard $W=P_1^\circ\times(-1,1)^2\subseteq\mathbb R^4$ as an open part of $X_n$, by $(q,u,v)\mapsto(q,(u,v,1))$. The number $u$ is called the *height* and $v$ the *level*. All constructions here use rational numbers only.
+
+  *The polygon*
+
+  Let $w$ be a word in $x_1,\ldots,x_n$ and their inverses. For the empty word take the triangle with the corners $(0,-\frac12)$, $(\frac14,-\frac12)$, $(0,-\frac14)$. For another word run through the polygons $\lambda_i$ of [[top.surgery.spun-plane]] one after the other, one for each letter, backwards for the letter $x_i^{-1}$. Then move all corners by small amounts, each occurrence of a corner by itself, so that the following holds. Neighbouring edges are not parallel. No corner lies on an edge that does not end there. Two edges that are not neighbours meet in at most one point, and no point lies on three edges.
+
+  The moves are so small that all corners can go back to their old places in straight lines without an edge leaving $P_1^\circ$. So the polygon, as a closed curve, is homotopic in $P_1^\circ$ to the loop that belongs to $w$.
+
+  Such moves exist. Each of the finitely many conditions excludes only the zeros of a polynomial in the coordinates of the corners that is not the zero polynomial. A procedure finds them by trying finer and finer rational moves.
+
+  *The bridges*
+
+  Neighbouring edges meet only in their common corner. For each point in which two other edges cross, raise the edge that comes later in the polygon. Choose four rational points on it, two on each side of the crossing, so near that the segment between the outer ones contains no corner and no other crossing, and so that the segments that belong to different crossings are disjoint. Make them corners of the polygon. Let the height be $\frac12$ at the two inner ones and $0$ at all other corners. With a fixed level $v$ this gives a closed polygon in $W$ with the corners $p_i=(q_i,u_i,v)$, $i\in\mathbb Z/N$. It does not meet itself, because at each crossing the two strands have the heights $\frac12$ and $0$.
+
+  *The tube*
+
+  Give each edge of the plane polygon, before it was divided for the bridges, the normal vector $(-\eta,\xi)$, where $(\xi,\eta)$ is the vector from its beginning to its end. It arises from this vector by a quarter turn to the left, it is rational, and its length need not be $1$. For each $i$ let $m_i\in\mathbb R^2$ be the vector whose scalar product with the normals of the edges before and after $q_i$ is $1$. If $q_i$ is one of the new corners, the two normals agree, and then let $m_i$ be a multiple of this normal. For $w=(x,y,z)\in\mathbb R^3$ let
+  $$L_iw=(x\,m_i,\ y,\ z)\in\mathbb R^2\times\mathbb R\times\mathbb R.$$
+  There are numbers $\mu_i$ with $L_{i+1}w-L_iw=\mu_ix\,(p_{i+1}-p_i)$. Indeed $m_{i+1}-m_i$ is orthogonal to the normal of the edge from $q_i$ to $q_{i+1}$. On a sloping edge $m_{i+1}=m_i$ and $\mu_i=0$, and the other edges have a constant height.
+
+  Let $K=[-\delta,\delta]^3$ with a rational $\delta>0$ such that all $|\mu_i|\delta<\frac12$. The set
+  $$T_i=\{p_i+L_iw+t(p_{i+1}-p_i):w\in K,\ 0\le t\le1+\mu_ix\}$$
+  is a convex polytope. It has the two ends $p_i+L_iK$ and $p_{i+1}+L_{i+1}K$, and its other edges are parallel to the edge of the polygon. If $\delta$ is small enough, the $T_i$ lie in $W$, and two of them meet only if they are neighbours, and then only in the common end. A procedure can test this for $\delta=1,\frac12,\frac14,\ldots$, and it takes the first $\delta$ that is good.
+
+  Choose a smooth function $\beta:[0,1]\to[0,1]$ that is $0$ near $0$, $1$ near $1$ and has $0\le\beta'\le\frac32$. With $S^1=\mathbb R/N\mathbb Z$ let
+  $$\varphi(i+t,w)=p_i+L_iw+\bigl(t+\mu_ix\,\beta(t)\bigr)(p_{i+1}-p_i)\qquad(0\le t\le1,\ w\in K).$$
+  Since $t+\mu_ix\beta(t)$ increases from $0$ to $1+\mu_ix$, the map $\varphi$ is a homeomorphism from $S^1\times K$ onto the union of the $T_i$. It sends $[i,i+1]\times f$ to a face of $T_i$ for each face $f$ of $K$. The image of $S^1\times(K\setminus\partial K)$ is open. Inside a $T_i$ this is clear. At a common end $T_{i-1}$ and $T_i$ lie on different sides of the hyperplane $p_i+L_i(\mathbb R^3)$, because $m_i$ lies to the left of both edges, so together they contain a neighbourhood of each point $p_i+L_iw$ with $w$ in the interior of $K$. So $(s,v)\mapsto\varphi(s,\frac\delta2v)$ with $|v|<2$ is a tube whose core is the polygon. Its image contains $\varphi(S^1\times K')$ with the smaller cube $K'=[-\frac\delta4,\frac\delta4]^3$, which is a union of polytopes of the same form.
+
+  *Several words*
+
+  For words $w_1,\ldots,w_k$ draw $w_j$ at the level $-1+\frac{2j}{k+1}$, with $\delta<\frac1{k+1}$. Then the tubes are disjoint. Let
+  $$X_n(w_1,\ldots,w_k)$$
+  be the result of the surgeries on $X_n$ along these $k$ tubes.
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+requires:
+- atom: top.surgery.spun-plane
+  capability: apply
+  reason: The figure with holes, and the part of the space in which one can draw.
+- atom: top.surgery.tube
+  capability: apply
+  reason: Tubes and surgeries.
+parts:
+- id: the-polygon
+  title: The polygon
+- id: the-bridges
+  title: The bridges
+- id: the-tube
+  title: The tube
+- id: several-words
+  title: Several words

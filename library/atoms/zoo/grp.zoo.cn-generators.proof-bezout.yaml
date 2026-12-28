@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A of the generator theorem: Bezout's identity.**
+  **Proof of the generator theorem: Bezout's identity.**
 
   *Idea.* $k$ and $g = \gcd(k, n)$ generate the same subgroup of $\mathbb{Z}/n$, because $g$ is an integer combination of $k$ and $n$, and $n$ is $0$ in $\mathbb{Z}/n$. The order of $k$ can then be read off the lattice.
 
@@ -41,8 +41,7 @@ references:
 - grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
 annotations:
   uses_note:
-  - '[[grp.zoo.z-subgroups]] (Bezout''s identity), [[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-subgroup-lattice]],
-    [[grp.foundations.order-of-element]].'
+  - '[[grp.zoo.z-subgroups]] (Bezout''s identity), [[grp.zoo.zn-is-a-group]], [[grp.zoo.cn-subgroup-lattice]], [[grp.foundations.order-of-element]].'
   packaging:
   - Direct.
 requires:
@@ -52,3 +51,8 @@ requires:
 - atom: grp.zoo.cn-subgroup-lattice
   capability: apply
   reason: Identifies the unique subgroup of each possible order.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooCyclicGroupsAndIntegers2/Generators.lean
+  declaration: Arche.Lessons.Astra.ZooCyclicGroupsAndIntegers2.Generators.by_bezout
+  scope: All four parts via the Bezout subgroup identity and the cyclic isomorphism onto the order d subgroup, summing
+    the counts by order.

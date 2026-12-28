@@ -20,20 +20,20 @@ source:
   last: 265
 cited_uses:
 - atom: grp.actions.fixed-point-congruence
-  citation: '[[grp.actions.fixed-point-congruence]], [[grp.cosets.coset]], [[grp.cosets.coset-equality]],
-    [[grp.cosets.normaliser]], [[grp.cosets.lagrange]].'
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.normaliser]],
+    [[grp.cosets.lagrange]].'
 - atom: grp.cosets.coset
-  citation: '[[grp.actions.fixed-point-congruence]], [[grp.cosets.coset]], [[grp.cosets.coset-equality]],
-    [[grp.cosets.normaliser]], [[grp.cosets.lagrange]].'
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.normaliser]],
+    [[grp.cosets.lagrange]].'
 - atom: grp.cosets.coset-equality
-  citation: '[[grp.actions.fixed-point-congruence]], [[grp.cosets.coset]], [[grp.cosets.coset-equality]],
-    [[grp.cosets.normaliser]], [[grp.cosets.lagrange]].'
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.normaliser]],
+    [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.actions.fixed-point-congruence]], [[grp.cosets.coset]], [[grp.cosets.coset-equality]],
-    [[grp.cosets.normaliser]], [[grp.cosets.lagrange]].'
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.normaliser]],
+    [[grp.cosets.lagrange]].'
 - atom: grp.cosets.normaliser
-  citation: '[[grp.actions.fixed-point-congruence]], [[grp.cosets.coset]], [[grp.cosets.coset-equality]],
-    [[grp.cosets.normaliser]], [[grp.cosets.lagrange]].'
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.normaliser]],
+    [[grp.cosets.lagrange]].'
 proves: grp.actions.p-subgroup-normaliser-congruence
 scope_review: reconciled
 references:
@@ -64,3 +64,10 @@ requires:
 - atom: grp.actions.fixed-point-congruence
   capability: apply
   reason: Compare the total and fixed-point counts for the acting p-subgroup.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/NormaliserCosets.lean
+  declaration: Arche.Lessons.Catalogue.Actions.NormaliserCosets.normaliserCongruence
+  scope: For a subgroup H of order p^m in a finite group, the index of H in its normaliser is congruent modulo p
+    to its index in the group; if p divides the latter it divides the former, and the normaliser is strictly larger
+    than H. As in the prose, H acts on its own left cosets, the fixed cosets are shown to be those inside the normaliser,
+    and the fixed point congruence for p-groups is taken from Mathlib.

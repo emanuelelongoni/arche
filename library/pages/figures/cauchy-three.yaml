@@ -1,0 +1,49 @@
+# How the three proofs on the page of Cauchy's theorem hang together (web/lib/proofmap.ts). A strut from below says that
+# the statement above uses the one below.
+alt: >-
+  Three proofs that a finite group has an element of order p, drawn as three stems. All of them rest on the sizes of orbits.
+  The proof with rings needs nothing else. The proof by the centre also needs the commutative case, and the proof by subsets
+  needs a binomial coefficient modulo p.
+caption: 'One motor drives all three. The proof with rings needs nothing else, and each of the others needs one thing more.'
+height: {wide: 690, narrow: 810}
+ground: {wide: 540, narrow: 628}
+rooms:
+  goal:
+    text: 'Some $a$ in $G$<br>has order $p$'
+    wide: [50, 52, 34, 82]
+    narrow: [50, 48, 62, 78]
+    tone: goal
+  rings:
+    text: '**Rings**<br>a second list with<br>product $e$ stays'
+    wide: [16, 206, 28, 112]
+    narrow: [15, 230, 28, 170]
+  centre:
+    text: '**The centre**<br>or a smaller group<br>has such an element'
+    wide: [50, 206, 30, 112]
+    narrow: [50, 230, 28, 170]
+  subsets:
+    text: '**Subsets**<br>one is kept by<br>exactly $p^k$ elements'
+    wide: [84, 206, 30, 112]
+    narrow: [85, 230, 28, 170]
+  commutative:
+    text: 'The theorem<br>if always $ab = ba$'
+    wide: [42.3, 384, 19, 78]
+    narrow: [49, 450, 27, 110]
+  binomial:
+    text: 'The number of subsets with $p^k$ elements is no multiple of $p$'
+    wide: [88, 384, 23, 120]
+    narrow: [87, 470, 26, 190]
+  orbits:
+    text: 'The size of an orbit divides the number<br>of elements of the group that moves it'
+    wide: [50, 622, 52, 88]
+    narrow: [50, 720, 82, 100]
+    tone: ground
+struts:
+  - [rings, goal, 14, [-36, -10]]
+  - [centre, goal, 14, 0]
+  - [subsets, goal, 14, [36, 10]]
+  - [commutative, centre, 12, 0]
+  - [binomial, subsets, 12, 0]
+  - [orbits, rings, 15, [-70, -6]]
+  - [orbits, centre, 14, [96, 0]]
+  - [orbits, subsets, 13, [0, -20]]

@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of coprime splitting: Bezout on the exponent.**
+  **Proof of coprime splitting: Bezout on the exponent.**
 
   *Idea.* $a = a^{1} = a^{um + vn} = a^{um} a^{vn}$, and each factor is killed by the right power.
 
@@ -37,8 +37,7 @@ annotations:
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Bézout's identity turns a single element into the product of two powers in the respective killed
-    subgroups.
+  reason: Bézout's identity turns a single element into the product of two powers in the respective killed subgroups.
 - atom: grp.abelian.power-and-torsion-subgroups
   capability: apply
   reason: The sets of elements killed by m and n are subgroups.
@@ -48,3 +47,13 @@ requires:
 - atom: grp.abelian.order-divides-power-of-exponent
   capability: apply
   reason: Every prime dividing the size of a finite killed subgroup divides the exponent that kills it.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/CoprimeSplitting.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.CoprimeSplitting.by_bezout
+  scope: 'For any CommGroup A, coprime positive m, n with a^(mn) = 1 for all a, and integers u, v with 1 = um +
+    vn: (1) A is the internal direct product of A[m] and A[n] (both normal, product set is A, intersection trivial),
+    a^(vn) lies in A[m], a^(um) in A[n], their product is a, and they are the only such components; (2) A[m] = A^n
+    and A[n] = A^m; (3) if A is finite of order mn then |A[m]| = m and |A[n]| = n. A[k] and A^k are the kernel and
+    the range of the k-th power map. Route of the atom: Bezout on the exponent for 1 and 2; for 3 the covering argument
+    (a finite group killed by k has order dividing a power of k, from the surjection of a product of cyclic groups)
+    and the arithmetic of coprime divisors.'

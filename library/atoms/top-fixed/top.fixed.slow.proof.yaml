@@ -1,0 +1,72 @@
+id: top.fixed.slow.proof
+kind: proof
+cluster: top-fixed
+status: draft
+title: Count in other units
+gist: A negative power of x grows by nearly the same amount in each step, and so it grows like the time.
+body: |-
+  *The idea*
+
+  If time ran without steps, one would solve $x'=-cx^{q+1}$. Its solutions satisfy $(x^{-q})'=qc$. So $u=x^{-q}$ is the right quantity to watch.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For small $x$ the quotient $\frac{x-f(x)}{x^{q+1}}$ lies between $\frac c2$ and $2c$, so $f(x)<x$. The values of $f$ are positive by assumption. If $f$ is continuous on $(0,\delta]$, an orbit there decreases, so it has a limit $\ell$ with $0\le\ell\le\delta$. If $\ell>0$, then $f(\ell)=\ell$ by continuity, and this is impossible.
+
+  *Step 2.* With $u_n=x_n^{-q}$ we have $u_{n+1}-u_n\to qc$. Let $t_n=\frac{x_n-f(x_n)}{x_n}$. Then $x_{n+1}=x_n(1-t_n)$, and $t_nu_n=\frac{x_n-f(x_n)}{x_n^{q+1}}\to c$. As $u_n\to\infty$, we have $t_n\to0$, and $t_n>0$ for large $n$. Now
+  $$u_{n+1}-u_n=u_n\bigl((1-t_n)^{-q}-1\bigr)=u_nt_n\cdot\frac{(1-t_n)^{-q}-1}{t_n}.$$
+  The last quotient tends to the derivative of $(1-t)^{-q}$ at $t=0$, which is $q$. So the product tends to $cq$.
+
+  *Step 3.* Part (b) holds. By [[ana.series.stolz]], used for the sequences $u_n$ and $n$, we get $\frac{u_n}n\to qc$. So $n^{1/q}x_n=\bigl(\frac{u_n}n\bigr)^{-1/q}\to(qc)^{-1/q}$. $\blacksquare$
+
+  *Remarks*
+
+  For $f(x)=x-x^2$ on $(0,\frac12]$ we have $q=c=1$, so $nx_n\to1$. For $f(x)=x-x^3$ we have $q=2$, $c=1$ and $\sqrt n\,x_n\to\frac1{\sqrt2}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.fixed.slow
+requires:
+- atom: ana.series.stolz
+  capability: apply
+  reason: If the increases of a sequence tend to a number, the sequence divided by n tends to it as well.
+- atom: ana.line.monotone
+  capability: apply
+  reason: The monotone orbit has a limit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The orbit falls to zero
+- id: s2
+  output: With $u_n=x_n^{-q}$ we have $u_{n+1}-u_n\to qc$.
+  title: One step in the new unit
+- id: s3
+  output: Part (b) holds.
+  title: Many steps
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuous near zero
+  used_in:
+  - s1
+  note: Only for the claim that every orbit from there tends to zero.
+- hypothesis: $x_n\to0$
+  used_in:
+  - s2
+  note: The step is known only near zero.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/Slow.lean
+  declaration: Arche.Lessons.Next.N14Fixed.Slow.slow
+  scope: 'Both parts, for a real function whose values outside (0, r] play no part. (a) and (b) follow Steps 1 to
+    3: the quotient exceeds c/2 near zero, the decreasing orbit has a limit that cannot be positive, the increase
+    of u = x^(-q) tends to qc through the derivative of (1-t)^(-q) at 0, and u_n/n tends to qc. The lemma of Stolz
+    is used for the sequences u_n and n only, and there it is Mathlib''s theorem on averages. The two remarks are
+    the separate theorems remark_square and remark_cube, for starts in (0, 1/2].'

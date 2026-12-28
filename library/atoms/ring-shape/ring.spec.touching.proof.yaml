@@ -1,0 +1,67 @@
+id: ring.spec.touching.proof
+kind: proof
+cluster: ring-shape
+status: draft
+title: The fourth rule is the word prime
+gist: Three of the rules hold for every set of proper ideals, and the rule on the union of two sets uses that a
+  prime ideal contains no product of two outsiders.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $c(\varnothing)=\varnothing$, since no prime ideal contains $R$. If $P\in A$, then $\bigcap A\subseteq P$, so $A\subseteq c(A)$. Every $P\in c(A)$ contains $\bigcap A$, and $A\subseteq c(A)$. Therefore $\bigcap c(A)=\bigcap A$ and $c(c(A))=c(A)$.
+
+  *Step 2.* We show $c(A\cup B)=c(A)\cup c(B)$. If $P$ touches $A$, then $\bigcap(A\cup B)\subseteq\bigcap A\subseteq P$, so $P$ touches $A\cup B$. The same holds for $B$. Conversely let $P$ touch neither $A$ nor $B$. Then there are $f\in\bigcap A$ and $g\in\bigcap B$ outside $P$. The product $fg$ lies in $\bigcap(A\cup B)$. It does not lie in $P$, because $P$ is prime. So $P$ does not touch $A\cup B$. With Step 1 this proves (a).
+
+  *Step 3.* If $c(A)=A$, then $A=V(\bigcap A)$. Conversely let $A=V(I)$. Then $I\subseteq\bigcap A$, so every $P\in c(A)$ contains $I$ and lies in $A$. Hence $c(A)=A$. So the closed sets are the sets $V(I)$.
+
+  *Step 4.* The complement of $D(a)$ is $V(aR)$, so $D(a)$ is open. The complement of $V(I)$ is the union of the $D(a)$ with $a\in I$. For a prime ideal $P$ we have $ab\notin P$ exactly if $a\notin P$ and $b\notin P$. This proves (b).
+
+  *Step 5.* As $\bigcap\{Q\}=Q$, the first claim of (c) is the definition. So $\{P\}$ is closed exactly if no other prime ideal contains $P$. This holds for a maximal ideal. If $P$ is not maximal, then it is contained in a larger proper ideal, which lies in a maximal ideal by [[ring.maximal.above]], and this is prime by [[ring.spec.maximal]]. So another point touches $\{P\}$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.spec.touching
+requires:
+- atom: ring.spec.prime
+  capability: apply
+  reason: A product outside whose factors are outside is what a prime ideal guarantees.
+- atom: ring.maximal.above
+  capability: apply
+  reason: Every proper ideal lies in a maximal ideal.
+- atom: ring.spec.maximal
+  capability: apply
+  reason: A maximal ideal is prime.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $c(\varnothing)=\varnothing$, since no prime ideal contains $R$.
+  title: Three rules
+- id: s2
+  output: We show $c(A\cup B)=c(A)\cup c(B)$.
+  title: The union of two sets
+- id: s3
+  output: If $c(A)=A$, then $A=V(\bigcap A)$.
+  title: Closed sets
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The complement of $D(a)$ is $V(aR)$, so $D(a)$ is open.
+  title: Basic open sets
+  after:
+  - s3
+- id: s5
+  output: As $\bigcap\{Q\}=Q$, the first claim of (c) is the definition.
+  title: One point
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N1Shape/Touching.lean
+  declaration: Arche.Lessons.Next.N1Shape.Touching.touching
+  scope: 'Parts (a), (b), (c) for every commutative ring: the operation c is defined by intersections of prime ideals
+    alone, its four rules are proved by Steps 1 and 2, and the topology comes from the certified theorem top.nearness.kuratowski,
+    as in the prose. Closed sets, the sets D(a) and closed points then follow Steps 3 to 5 in any topology with
+    these closures; the lemma closure_eq adds that this is Mathlib''s Zariski topology.'

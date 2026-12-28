@@ -1,0 +1,67 @@
+id: ring.climb.test-words.proof
+kind: proof
+cluster: ring-climb
+status: draft
+title: A pair of codes is a point, and a word is four equations
+gist: Codes are turned into integer matrices, so that agreement on a word becomes polynomial equations between their
+  entries, and finitely many of these suffice.
+body: |-
+  *The idea*
+
+  This statement was conjectured by Ehrenfeucht and proved in 1985 by Albert and Lawrence and, independently, by Guba, whose paper appeared in 1986. The proof uses no property of $S$. It looks at the pairs of codes and describes each one by finitely many integers.
+
+  *The argument*
+
+  *Step 1.* For each word $w$ there are four polynomials with integer coefficients that vanish at a system of matrices exactly if two products are equal. For each $\sigma\in\Sigma$ take two matrices $X_\sigma$ and $Y_\sigma$ with two rows and two columns whose entries are different variables, $8|\Sigma|$ variables in all. For $w=\sigma_1\cdots\sigma_k$ let $X_w=X_{\sigma_1}\cdots X_{\sigma_k}$ and $Y_w=Y_{\sigma_1}\cdots Y_{\sigma_k}$. Let $E_w$ be the set of the four entries of $X_w-Y_w$. If integer matrices are put in place of the variables, then the polynomials in $E_w$ become $0$ exactly if the two products along $w$ are equal.
+
+  *Step 2.* There is a finite $T\subseteq S$ such that every integer point at which all polynomials in $E_w$ with $w\in T$ vanish is a zero of $E_w$ for all $w\in S$. The ring $\mathbb Z$ is Noetherian. By [[ring.climb.equations]] the set $\bigcup_{w\in S}E_w$ has a finite subset with the same zeros. Let $T$ contain for each of its polynomials one word from which it comes.
+
+  *Step 3.* This $T$ has the required property. Let $g$ and $h$ agree on $T$. The words $g(\sigma)$ and $h(\sigma)$ use only finitely many letters. By [[ring.climb.words-as-matrices]] there is an injective map $\mu$ from the words over these letters to integer matrices that respects products. Put $\mu(g(\sigma))$ in place of $X_\sigma$ and $\mu(h(\sigma))$ in place of $Y_\sigma$. Then $X_w$ becomes $\mu(g(w))$ and $Y_w$ becomes $\mu(h(w))$. So all polynomials in $E_w$ with $w\in T$ vanish. By Step 2 this holds for all $w\in S$. So $\mu(g(w))=\mu(h(w))$ and $g(w)=h(w)$. $\blacksquare$
+
+  *Remarks*
+
+  The proof gives no way to find $T$, and no bound for its size. It uses the set $S$ in Step 2 only through the ideal that its equations generate.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.climb.test-words
+requires:
+- atom: ring.climb.words-as-matrices
+  capability: apply
+  reason: Words over finitely many letters are integer matrices.
+- atom: ring.climb.equations
+  capability: apply
+  reason: Finitely many of the equations have the same solutions as all.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For each word $w$ there are four polynomials with integer coefficients that vanish at a system of matrices
+    exactly if two products are equal.
+  title: The equations of a word
+- id: s2
+  output: There is a finite $T\subseteq S$ such that every integer point at which all polynomials in $E_w$ with
+    $w\in T$ vanish is a zero of $E_w$ for all $w\in S$.
+  title: Finitely many words
+  after:
+  - s1
+- id: s3
+  output: This $T$ has the required property.
+  title: They test every pair
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N9Climb/TestWords.lean
+  declaration: Arche.Lessons.Next.N9Climb.TestWords.test_words
+  scope: 'The full statement, for any finite alphabet and any set S of words; the values of the two codes are words
+    over an arbitrary, possibly infinite, alphabet. The three steps follow the prose: the four entries of X_w -
+    Y_w, a finite part of all these equations over the integers and one word for each, and the matrices of ring.climb.words-as-matrices
+    put in place of the variables. Letters that no value of the two codes uses are sent to one extra letter, so
+    that the map to matrices is defined on all words. The historical remark and the closing remarks are not formalised.'

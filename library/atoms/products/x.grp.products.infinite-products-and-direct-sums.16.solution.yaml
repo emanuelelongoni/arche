@@ -7,7 +7,7 @@ body: |-
 
   (a) $2x = 0$ for every $x$ in $P$, so for every coset. $Q$ is not trivial, since $(1, 1, 1, \dots) \notin W$, so the exponent is not $1$.
 
-  (d) A coset $x + W$ is in bijection with $W$ by $w \mapsto x + w$, and $W$ is countably infinite. For it is infinite, and the finite sets of places can be listed: first those with largest place $1$, then those with largest place $2$, and so on.
+  (d) A coset $x + W$ is in bijection with $W$ by $w \mapsto x + w$, and $W$ is countably infinite. For it is infinite, and the finite sets of places can be listed: first the empty set, then those with largest place $1$, then those with largest place $2$, and so on.
 
   (b) A short route: $P$ is the union of the cosets of $W$, each countable by (d); if there were only countably many cosets, $P$ would be a countable union of countable sets, hence countable, which it is not. That route uses the axiom of choice, to pick a listing of each of countably many cosets. A route with no choice puts an uncountable set inside $Q$ directly.
 
@@ -26,10 +26,16 @@ references:
 - grp.products.pair-binary-sequences
 annotations:
   technique_note:
-  - None from the registry. (b) compares cardinalities, either through countable unions or by sending
-    each infinite sequence to the set of codes of its beginnings, a family of infinite sets any two of
-    which meet in a finite set.
+  - None from the registry. (b) compares cardinalities, either through countable unions or by sending each infinite
+    sequence to the set of codes of its beginnings, a family of infinite sets any two of which meet in a finite
+    set.
   related_uses:
-  - $Q$ is the target of the map in [[grp.products.false-map-out-of-product-determined-by-factors]]; Exercise
-    17 shows that $Q$, like every group of exponent $2$, is a direct sum of copies of $C_2$; Exercise
-    12 studies the analogous quotient $\prod_p \mathbb{Z}/p \big/ \bigoplus_p \mathbb{Z}/p$.
+  - $Q$ is the target of the map in [[grp.products.false-map-out-of-product-determined-by-factors]]; Exercise 17
+    shows that $Q$, like every group of exponent $2$, is a direct sum of copies of $C_2$; Exercise 12 studies the
+    analogous quotient $\prod_p \mathbb{Z}/p \big/ \bigoplus_p \mathbb{Z}/p$.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsInfiniteProductsAndDirectSums1/States.lean
+  declaration: Arche.Lessons.Astra.ProductsInfiniteProductsAndDirectSums1.States.certificate
+  scope: All four answers for the quotient of binary sequences by finite support. Two is the least positive annihilator,
+    the quotient is uncountable, the alternating states are distinct modulo finite support, and every coset is countably
+    infinite. Uses the countable-union route.

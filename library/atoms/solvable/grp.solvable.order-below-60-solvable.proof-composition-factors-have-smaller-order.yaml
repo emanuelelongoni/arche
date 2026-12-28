@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof A for orders below 60: look at all composition factors at once.**
+  **Proof for orders below 60: look at all composition factors at once.**
 
   *Idea.* A composition factor of $G$ is a simple group whose order divides $|G|$. Below $60$ the only simple groups are the groups of prime order.
 
@@ -14,20 +14,20 @@ source:
   last: 266
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]],
-    [[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.solvable-equivalent-definitions]].'
+  citation: '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]], [[grp.solvable.solvable-simple-is-prime-order]],
+    [[grp.solvable.solvable-equivalent-definitions]].'
 - atom: grp.series.composition-series
-  citation: '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]],
-    [[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.solvable-equivalent-definitions]].'
+  citation: '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]], [[grp.solvable.solvable-simple-is-prime-order]],
+    [[grp.solvable.solvable-equivalent-definitions]].'
 - atom: grp.solvable.solvable-equivalent-definitions
-  citation: '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]],
-    [[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.solvable-equivalent-definitions]].'
+  citation: '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]], [[grp.solvable.solvable-simple-is-prime-order]],
+    [[grp.solvable.solvable-equivalent-definitions]].'
 - atom: grp.solvable.solvable-simple-is-prime-order
-  citation: '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]],
-    [[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.solvable-equivalent-definitions]].'
+  citation: '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]], [[grp.solvable.solvable-simple-is-prime-order]],
+    [[grp.solvable.solvable-equivalent-definitions]].'
 - atom: grp.sylow.no-simple-below-60
-  citation: '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]],
-    [[grp.solvable.solvable-simple-is-prime-order]], [[grp.solvable.solvable-equivalent-definitions]].'
+  citation: '[[grp.series.composition-series]], [[grp.cosets.lagrange]], [[grp.sylow.no-simple-below-60]], [[grp.solvable.solvable-simple-is-prime-order]],
+    [[grp.solvable.solvable-equivalent-definitions]].'
 references:
 - grp.cosets.lagrange
 - grp.series.composition-series
@@ -61,3 +61,7 @@ requires:
 - atom: grp.solvable.derived-length-and-abelian-series
   capability: apply
   reason: Infer solvability from that series.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableOrdersAndSymmetricGroups1/Orders.lean
+  declaration: Arche.Lessons.Astra.SolvableOrdersAndSymmetricGroups1.Orders.factors
+  scope: Every finite group of order below 60 via the prime orders of all factors in a composition series

@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A of the theorem on classes: cycle types.**
+  **Proof of the theorem on classes: cycle types.**
 
   *Idea.* In a symmetric group, conjugacy is the same as having the same cycle type, and $S_3$ has three cycle types.
 
@@ -53,3 +53,8 @@ requires:
 - atom: grp.solvable.derived-subgroup
   capability: apply
   reason: The sign quotient and a nontrivial commutator identify the derived subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooSymmetricGroupS31/Classes.lean
+  declaration: Arche.Lessons.Astra.ZooSymmetricGroupS31.Classes.cycles
+  scope: All three classes by cycle type, centre by singleton classes, derived subgroup by one commutator and the
+    abelian quotient, and cyclic abelianisation of order two.

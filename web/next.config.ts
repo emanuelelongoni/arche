@@ -18,12 +18,16 @@ const SEARCH = [".pack/{search,meaning}*", "node_modules/onnxruntime-node/bin/na
 
 const config: NextConfig = {
   // The design system and the library live beside this folder, not in it.
-  turbopack: { root: path.join(import.meta.dirname, "..") },
+  turbopack: {
+    root: path.join(import.meta.dirname, ".."),
+    // The pieces of inquiries take their style as text into a shadow tree: inquiry/index.js.
+    rules: { "*.css": { condition: { query: "?raw" }, type: "text" } },
+  },
   outputFileTracingRoot: path.join(import.meta.dirname, ".."),
   // What the server reads at run time, for a deployment that has only the files it is given.
   // The atoms and the plan come from the pack that `npm run build` writes.
   outputFileTracingIncludes: {
-    "/**": [".pack/{atoms.bin,index.json,plan.json,welcome.json}", "../library/developments/*.md", "../library/developments/*/figures/*", "../library/pages/*", "../library/pages/figures/*", "../library/placement/*", "../library/paths/*", "../library/inquiries/*.yaml", "../library/rubrics/*.yaml", "../library/drills/*.yaml", "../library/drills/families/*", "../library/drills/figures/*", "../library/index/**/*.json"],
+    "/**": [".pack/{atoms.bin,index.json,plan.json,welcome.json}", "../library/developments/*.md", "../library/developments/*/figures/*", "../library/pages/*", "../library/pages/figures/*", "../library/placement/*", "../library/paths/*", "../library/inquiries/*.yaml", "../library/inquiries/*/text.md", "../library/rubrics/*.yaml", "../library/drills/*.yaml", "../library/drills/families/*", "../library/drills/figures/*", "../library/techniques/*.yaml", "../library/index/**/*.json"],
     "/mcp": ["lib/mcp/skills/**/*", ...SEARCH],
     "/api/find": SEARCH,
   },

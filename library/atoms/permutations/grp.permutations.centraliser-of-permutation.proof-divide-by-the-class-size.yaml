@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof B of part 1: divide the order of the group by the size of the class.**
+  **Proof of part 1: divide the order of the group by the size of the class.**
 
   *Idea.* The conjugates of $\tau$ correspond to the left cosets of its centraliser, and the conjugates of $\tau$ are known: they are all the permutations of its cycle type, which have already been counted.
 
@@ -51,3 +51,8 @@ requires:
 - atom: grp.permutations.count-by-cycle-type
   capability: apply
   reason: Equate its enumerated size with the index formula.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsConjugacy2/Divide.lean
+  declaration: Arche.Lessons.Astra.PermutationsConjugacy2.Divide.certificate
+  scope: Centralizer order from the cycle-type count and Lagrange by cancelling the positive class size. Multiplicities
+    include singleton orbits.

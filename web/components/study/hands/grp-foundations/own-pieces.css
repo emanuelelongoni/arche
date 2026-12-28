@@ -1,0 +1,30 @@
+.page .plate svg.turns {
+  max-width: 440px;
+  margin: 0 auto;
+}
+.turns :is(circle, path) {
+  fill: none;
+}
+.turns__ring {
+  stroke: var(--rule-strong);
+}
+.turns__tick {
+  stroke: var(--ink-4);
+}
+.turns__arc {
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.turns__arc:nth-of-type(3n + 1) {
+  stroke: var(--canopy);
+}
+.turns__arc:nth-of-type(3n + 2) {
+  stroke: var(--other);
+}
+.turns__arc:nth-of-type(3n) {
+  stroke: #e0a458;
+}
+.turns circle.turns__end {
+  fill: var(--ink);
+}

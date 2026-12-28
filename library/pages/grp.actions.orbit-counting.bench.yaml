@@ -1,0 +1,45 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: F
+  says: the group $G$ is finite
+- id: X
+  says: the set $X$ is finite
+- id: A
+  says: each movement can be undone by one in $G$
+lines:
+- says: Make a list of all pairs $(g, x)$ with $gx = x$. It is finite.
+  uses: [F, X]
+- says: Sorted by $g$, it has $\sum_g |\operatorname{Fix}(g)|$ entries.
+  uses: [1]
+- says: Sorted by $x$, it has $\sum_x |G_x|$ entries.
+  uses: [1]
+- says: Each point of the orbit of $x$ is reached from $x$ by exactly $|G_x|$ elements of $G$. So if the orbit has $m$ points,
+    then $|G_x| = \frac{|G|}m$.
+  uses: [F, A]
+- says: So the $m$ points of an orbit contribute $m \cdot \frac{|G|}m = |G|$ entries together.
+  uses: [3, 4]
+- says: So $\sum_g |\operatorname{Fix}(g)|$ is $|G|$ times the number of orbits. Divide by $|G|$.
+  uses: [2, 5]
+without:
+  F:
+    instead: $G$ may be infinite
+    stands: []
+    why: 'The first line falls, and the fourth too: one cannot divide an infinite number by $m$. There is also no average
+      over infinitely many elements in the plain sense.'
+    example: The integers act on the remainders modulo $3$ by adding. There is one orbit. The multiples of $3$ leave three
+      points in place and all others none, and the sum $3 + 3 + 3 + \dots$ has no value that one could divide.
+  X:
+    instead: $X$ may be infinite
+    stands: [4]
+    why: The first line falls. The element $e$ alone already gives infinitely many pairs.
+    still: The fourth line speaks of the orbit of one point. It has at most $|G|$ points, whatever $X$ is.
+    example: The group with two elements acts on the integers by $x \mapsto -x$. There are infinitely many orbits, and $e$
+      leaves infinitely many points in place. The formula says only that both sides are infinite.
+  A:
+    instead: a finite collection of maps from $X$ to itself, which contains the identity and with two maps also the one
+      after the other
+    stands: [1, 2, 3]
+    why: The fourth line falls. Points may be reached by different numbers of maps, and one may not come back.
+    still: The first three lines only sort a finite list.
+    example: On the points $0$ and $1$ take the identity and the map that sends both points to $0$. They leave two points
+      and one point in place. The average is $\frac32$, and this is no number of orbits.

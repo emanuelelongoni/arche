@@ -1,0 +1,45 @@
+id: chem.shapes.found.proof
+kind: proof
+cluster: chem-shapes
+status: draft
+title: Exchange two names
+gist: If the numbers are smaller, two names can be exchanged without contradiction.
+body: |-
+  *The argument*
+
+  *Step 1.* What was found from a bottle exists. So its number is at most the number that the true name allows. This is (a), and it also shows that one bottle has given at most one, one at most two and one at most three products.
+
+  *Step 2.* Let the numbers be $3$, $2$ and $1$ in some order. Only the pair with one place between allows three products, so the first bottle has this name. Of the two others only the neighbours allow two. So the second name is certain too, and the third is the one that is left.
+
+  *Step 3.* If no bottle has given three products, the bottles with the neighbours and with the pair with one place between have given at most two each. Then these two names can be exchanged, and the result still fits. If one bottle has given three products and each of the others only one, the names of these two others can be exchanged. By Step 1 there is no further case. So in all other cases at least two ways to name the bottles fit. $\blacksquare$
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+proves: chem.shapes.found
+requires:
+- atom: chem.shapes.third-change
+  capability: apply
+  reason: Know how many products each pair allows.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: No bottle has given more than its true name allows.
+  title: The truth fits
+- id: s2
+  output: With $3$, $2$ and $1$ only one way fits.
+  title: Three and two are enough
+  after:
+  - s1
+- id: s3
+  output: In every other case two names can be exchanged.
+  title: Less is not enough
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/ChemShapes1/Found.lean
+  declaration: Arche.Lessons.Astra.ChemShapes1.Found.certificate
+  scope: Index bottles by true name. Positive observed subset sizes always fit and force a unique assignment exactly
+    for a permutation of 1,2,3, using both exchanges.

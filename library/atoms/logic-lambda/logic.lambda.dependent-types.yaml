@@ -3,36 +3,26 @@ kind: definition
 cluster: logic-lambda
 status: draft
 title: Dependent types
-gist: Types may depend on elements of other types, and then statements with quantifiers and equations become types
-  too.
+gist: In a dependent type theory a type may depend on a term, so functions can have result types that vary with
+  their argument, and propositions, including equations, are types.
 body: |-
-  In simple type theory a type is formed without looking at terms. Here a type $B(x)$ may contain a variable $x$ of another type $A$. We describe a system with functions, pairs, equations and numbers. There are four kinds of judgements in a context $\Gamma=(x_1:A_1,\ldots,x_n:A_n)$, where $A_i$ may contain $x_1,\ldots,x_{i-1}$:
-  $$\Gamma\vdash A\ \text{type},\qquad\Gamma\vdash a:A,\qquad\Gamma\vdash A\equiv A',\qquad\Gamma\vdash a\equiv a':A.$$
-  The last two are called *equality by computation*. They are the smallest equivalence relations that contain the computation rules below and are compatible with all the ways to form types and terms. If $a:A$ and $A\equiv A'$, then $a:A'$. A variable $x_i$ has the type $A_i$. We leave out $\Gamma$. For each kind of type there are rules that say how to form it, how to make elements, how to use them, and what is computed.
+  A *dependent type theory* has judgements of four forms in a context $\Gamma=x_1:A_1,\ldots,x_n:A_n$, in which each $A_i$ may mention $x_1,\ldots,x_{i-1}$:
+  $$\Gamma\vdash A\ \mathsf{type},\qquad\Gamma\vdash a:A,\qquad\Gamma\vdash A\equiv B,\qquad\Gamma\vdash a\equiv b:A.$$
+  The last two are *definitional equality*: equality by computation, which the checker decides. A term of type $A$ may be used where $B$ is expected if $A\equiv B$. We write $B[a/x]$ for $B$ with $a$ substituted for $x$.
 
-  *Functions*
+  *Dependent functions* $\Pi$. If $\Gamma\vdash A\ \mathsf{type}$ and $\Gamma,x:A\vdash B\ \mathsf{type}$, then $\Gamma\vdash\Pi_{x:A}B\ \mathsf{type}$. If $\Gamma,x:A\vdash b:B$, then $\Gamma\vdash\lambda x.b:\Pi_{x:A}B$. If $f:\Pi_{x:A}B$ and $a:A$, then $f\,a:B[a/x]$. Computation: $(\lambda x.b)\,a\equiv b[a/x]$. When $B$ does not mention $x$ this is $A\to B$ of [[logic.lambda.simple-types]].
 
-  Let $B(x)$ be a type for $x:A$. Then $\prod_{x:A}B(x)$ is a type. If $b(x):B(x)$ for $x:A$, then $\lambda x.b(x):\prod_{x:A}B(x)$. If $f:\prod_{x:A}B(x)$ and $a:A$, then $f\,a:B(a)$. We have $(\lambda x.b(x))\,a\equiv b(a)$. If $B$ does not depend on $x$, one writes $A\to B$.
+  *Dependent pairs* $\Sigma$. Under the same conditions $\Sigma_{x:A}B$ is a type. If $a:A$ and $b:B[a/x]$, then $(a,b):\Sigma_{x:A}B$. There are projections $\pi_1:\Sigma_{x:A}B\to A$ and $\pi_2(p):B[\pi_1(p)/x]$ with $\pi_1(a,b)\equiv a$ and $\pi_2(a,b)\equiv b$.
 
-  *Pairs*
+  *Identity types.* If $a,b:A$, then $\mathrm{Id}_A(a,b)$ is a type, with the term $\mathrm{refl}_a:\mathrm{Id}_A(a,a)$. Its eliminator says: given a family $C(x,y,e)$ of types for $x,y:A$ and $e:\mathrm{Id}_A(x,y)$, and a term $c(x):C(x,x,\mathrm{refl}_x)$, there is $J(c,a,b,e):C(a,b,e)$, with $J(c,a,a,\mathrm{refl}_a)\equiv c(a)$. From $J$ one gets that identity is symmetric and transitive and that every function respects it: from $e:\mathrm{Id}_A(a,b)$ and $u:B(a)$ one obtains a term of $B(b)$, the *transport* of $u$ along $e$.
 
-  $\sum_{x:A}B(x)$ is a type. If $a:A$ and $b:B(a)$, then $(a,b):\sum_{x:A}B(x)$. If $p:\sum_{x:A}B(x)$, then $\pi_1p:A$ and $\pi_2p:B(\pi_1p)$. We have $\pi_1(a,b)\equiv a$ and $\pi_2(a,b)\equiv b$.
+  *Natural numbers as an inductive type.* $\mathbb N$ is a type with $0:\mathbb N$ and $\mathrm{succ}:\mathbb N\to\mathbb N$. Its eliminator is induction and recursion at once: for a family $C(n)$ of types, $c_0:C(0)$ and $c_s:\Pi_{n:\mathbb N}(C(n)\to C(\mathrm{succ}\,n))$ there is $\mathrm{rec}(c_0,c_s):\Pi_{n:\mathbb N}C(n)$ with
+  $$\mathrm{rec}(c_0,c_s)\,0\equiv c_0,\qquad\mathrm{rec}(c_0,c_s)\,(\mathrm{succ}\,n)\equiv c_s\,n\,(\mathrm{rec}(c_0,c_s)\,n).$$
+  When $C$ is a proposition this is proof by induction; when $C$ is constant it is definition by primitive recursion, as in [[logic.lambda.system-t]], now with result types that may vary.
 
-  *Equations*
+  *Reading as logic.* A proposition is a type and a proof is a term. $\Pi_{x:A}B$ is "for all $x$ in $A$, $B$", $\Sigma_{x:A}B$ is "there is $x$ in $A$ with $B$", together with the witness, and $\mathrm{Id}_A(a,b)$ is "$a$ equals $b$". For example $\Pi_{n:\mathbb N}\,\mathrm{Id}_{\mathbb N}(n+0,n)$ has the term $\lambda n.\mathrm{refl}_n$ when $+$ is defined by recursion on its second argument, because $n+0\equiv n$; but $\Pi_{n:\mathbb N}\,\mathrm{Id}_{\mathbb N}(0+n,n)$ needs a proof by induction, because $0+n$ does not compute for a variable $n$.
 
-  If $a,a':A$, then $a=_Aa'$ is a type. If $a:A$, then $\operatorname{refl}_a:a=_Aa$. Let $C(x,y,q)$ be a type for $x,y:A$ and $q:x=_Ay$. If $d(x):C(x,x,\operatorname{refl}_x)$ for $x:A$, then $J(d,q):C(a,a',q)$ for all $a,a':A$ and $q:a=_Aa'$. We have $J(d,\operatorname{refl}_a)\equiv d(a)$.
-
-  *Numbers*
-
-  $\mathsf N$ is a type, $0:\mathsf N$, and if $n:\mathsf N$, then $s\,n:\mathsf N$. Let $C(n)$ be a type for $n:\mathsf N$. If $c:C(0)$ and $e(n,u):C(s\,n)$ for $n:\mathsf N$ and $u:C(n)$, then $\operatorname{rec}(c,e,n):C(n)$ for $n:\mathsf N$. We have $\operatorname{rec}(c,e,0)\equiv c$ and $\operatorname{rec}(c,e,s\,n)\equiv e(n,\operatorname{rec}(c,e,n))$.
-
-  *An empty type and a type of small types*
-
-  $\bot$ is a type. If $z:\bot$ and $C$ is a type, then $\operatorname{abort}_C(z):C$. $\mathsf U$ is a type whose elements are codes: $\bot$ and $\mathsf N$ have codes, and with $A$ and $B(x)$ for $x:A$ also $\prod_{x:A}B(x)$ and $\sum_{x:A}B(x)$, and with $A$ and $a,a':A$ also $a=_Aa'$. We write a code and its type in the same way.
-
-  *How this is read*
-
-  As in [[logic.lambda.curry-howard]] a type is read as a statement and its elements as the proofs. Then $\prod_{x:A}B(x)$ says "for all $x$ in $A$, $B(x)$", and $\sum_{x:A}B(x)$ says "there is $x$ in $A$ with $B(x)$", where a proof contains the example. The rule for $\mathsf N$ is recursion if $C$ is a type of data, and it is induction if $C(n)$ is a statement. The rule for equations says: to prove something about all $x,y$ and all proofs of $x=y$, it is enough to consider $x$, $x$ and $\operatorname{refl}_x$.
+  *Universes.* To speak of families of types, a type $\mathcal U$ whose terms are (codes of) types is added, with $\mathcal U_0:\mathcal U_1:\cdots$ to avoid the paradox of a type of all types. Lean, Coq and Agda are built on such theories; Lean's variant has a universe $\mathrm{Prop}$ of propositions in which any two proofs of one proposition are definitionally equal.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true
@@ -40,27 +30,11 @@ references: []
 requires:
 - atom: logic.lambda.simple-types
   capability: read
-  reason: Start from types, contexts and the typing rules for functions.
-- atom: logic.lambda.system-t
+  reason: Know typing judgements and the rules for functions.
+- atom: logic.lambda.curry-howard
   capability: read
-  reason: Compare the recursion rule for numbers.
-parts:
-- id: functions
-  title: Functions
-- id: pairs
-  title: Pairs
-- id: equations
-  title: Equations
-- id: numbers
-  title: Numbers
-- id: an-empty-type-and-a-type-of-small-types
-  title: An empty type and a type of small types
-- id: how-this-is-read
-  title: How this is read
-lean:
-  path: lean/Arche/Lessons/TypesAndTruth/DependentTypes.lean
-  declaration: Arche.Lessons.TypesAndTruth.DependentTypes.Der
-  scope: 'The definition: expressions with numbered variables, and the judgements of the text generated by all rules
-    for functions, pairs, equations, numbers, the empty type and small types, with equality by computation compatible
-    with every way to form expressions. The type of the variable in a lambda term and the element a in J(d,q) are
-    written as parts of the term. The paragraph on reading types as statements is not formalised.'
+  reason: Read types as propositions and terms as proofs.
+relations:
+- relation: generalises
+  target: logic.lambda.system-t
+  reason: The recursor of the natural numbers with a varying result type extends primitive recursion in system T.

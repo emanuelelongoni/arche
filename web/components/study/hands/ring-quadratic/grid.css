@@ -1,0 +1,115 @@
+.art .rq-dot {
+  fill: var(--ink-4);
+  opacity: 0.55;
+}
+.art .rq-on {
+  fill: var(--canopy);
+}
+.art .rq-zero {
+  fill: var(--field);
+  stroke: var(--other);
+  stroke-width: 2;
+}
+.art .rq-stone {
+  fill: var(--ink-3);
+}
+.art .rq-disc {
+  fill: var(--moss);
+  opacity: 0.32;
+}
+.art .rq-rim {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 1.6;
+}
+.art .rq-line {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 1;
+}
+.art .rq-path {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.art .rq-far {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2;
+}
+.art .rq-field {
+  fill: var(--air-2);
+}
+.art .rq-cell {
+  fill: var(--air-2);
+  stroke: var(--field);
+  stroke-width: 2;
+}
+.art .rq-cell--zero {
+  fill: var(--canopy);
+}
+.art .rq-cell--in {
+  fill: var(--moss);
+}
+.art .rq-cell--copy {
+  fill: var(--moss-soft);
+}
+.art .rq-cell--odd {
+  fill: color-mix(in srgb, var(--moss) 45%, var(--air-2));
+}
+.art .rq-cell--twice {
+  fill: #f3cf9f;
+}
+.art .rq-press {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.art .rq-press:focus {
+  outline: none;
+}
+.art .rq-press:focus-visible {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.art text.rq-n {
+  font-size: 19px;
+  fill: var(--ink-2);
+  pointer-events: none;
+}
+.art text.rq-n--on {
+  fill: var(--air);
+}
+.art text.rq-s {
+  font-size: 15px;
+  pointer-events: none;
+}
+.page .plate .rq-lines {
+  margin: 0.5em 0;
+  font-size: 0.95em;
+  line-height: 1.55;
+  font-feature-settings: "lnum";
+}
+.rq-lines span {
+  display: block;
+}
+.art .rq-hold .dot-a {
+  fill: transparent;
+}
+.art .rq-hold .rq-far {
+  stroke-width: 3.5;
+}
+.art .rq-step {
+  fill: transparent;
+  stroke: var(--ink-4);
+  stroke-width: 1.4;
+  cursor: pointer;
+}
+.art .rq-step[data-new] {
+  stroke: var(--canopy);
+  stroke-width: 2.6;
+}
+.art .rq-step:is(:hover, :focus-visible) {
+  fill: color-mix(in srgb, var(--moss) 35%, transparent);
+  outline: none;
+}

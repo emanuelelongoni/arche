@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A of the refinement theorem: refine each series by the grid.**
+  **Proof of the refinement theorem: refine each series by the grid.**
 
   *Idea.* Refine $\mathcal{H}$ to $\mathcal{H}^\ast$ and $\mathcal{K}$ to $\mathcal{K}^\ast$. Cell $(i,j)$ of the first and cell $(j,i)$ of the second are the two wings of one butterfly, so the swap $(i,j) \mapsto (j,i)$ matches isomorphic factors. Trivial factors match trivial factors, so the repetitions can be deleted on both sides at once.
 
@@ -41,9 +41,17 @@ requires:
   reason: Use the two subnormal grid refinements and match isomorphic factors in transposed cells.
 - atom: grp.series.refinement
   capability: apply
-  reason: Use the factor-position bijection for equivalence and check that original terms remain at increasing
-    positions after deleting repetitions.
+  reason: Use the factor-position bijection for equivalence and check that original terms remain at increasing positions
+    after deleting repetitions.
 - atom: grp.series.subnormal-subgroup
   capability: interpret
-  reason: Identify a repeated adjacent term with a trivial factor and see why deleting it leaves a subnormal
-    series.
+  reason: Identify a repeated adjacent term with a trivial factor and see why deleting it leaves a subnormal series.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/SchreierRefinement.lean
+  declaration: Arche.Lessons.GroupSeries.SchreierRefinement.schreier_by_grid
+  scope: 'Both parts of the theorem, for two subnormal series of length at least 1 of an arbitrary group: equivalent
+    subnormal refinements, and such refinements without repeated terms when neither series has one. It follows the
+    prose: the grid of length mn, one butterfly for each cell, the swap of the two indices as the bijection, and
+    the deletion of all repeated terms, done here in one step instead of one term at a time. The grid theorem that
+    the prose cites is proved in the file as far as it is used. The remarks on series of length 0 are the separate
+    theorems one_le_length and no_equivalent_refinements.'

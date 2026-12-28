@@ -1,0 +1,41 @@
+id: geo.table.folds.proof
+kind: proof
+cluster: geo-table
+status: draft
+title: The broken way is unfolded
+gist: On the crease the distances to the focus and to the point of the circle agree, so the sum of the two focal
+  distances is the radius.
+body: |-
+  *The argument*
+
+  Let $2c$ be the distance of the foci, so $c<a$.
+
+  *Step 1.* Part (b) holds. Let $\ell$ be the tangent at $P$, and let $G$ be the mirror image of $F_1$ in $\ell$. By [[geo.conics.reflection]] (b) $|F_2-G|=2a$, so $G\in K$. As $|F_2-F_1|=2c<2a$, we have $G\ne F_1$. So $\ell$ is the line of the points with the same distance from $F_1$ and $G$, and this is $\ell_G$. The line $\ell_G$ determines $G$ as the mirror image of $F_1$.
+
+  *Step 2.* Part (a) holds. Let $G\in K$. The point $F_2$ is nearer to $F_1$ than to $G$, and $G$ is nearer to itself. So $F_2$ and $G$ are on different sides of $\ell_G$, and the segment between them meets $\ell_G$ in one point $P\ne F_2$. Then $|P-F_1|+|P-F_2|=|P-G|+|P-F_2|=2a$, so $P\in S$. Let $F_1'$ be the mirror image of $F_1$ in the tangent at $P$. By [[geo.conics.reflection]] (b) $P$ is on the segment from $F_2$ to $F_1'$, and $|F_2-F_1'|=2a$. So $F_1'$ lies on the ray from $F_2$ through $P$ at the distance $2a$, as $G$ does. So $F_1'=G$, and the tangent at $P$ is $\ell_G$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.table.folds
+requires:
+- atom: geo.conics.reflection
+  capability: apply
+  reason: The mirror image of one focus in a tangent lies on the circle.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (b) holds.
+  title: Every tangent is a crease
+- id: s2
+  output: Part (a) holds.
+  title: Every crease is a tangent
+lean:
+  path: lean/Arche/Lessons/Next/N10Table/Folds.lean
+  declaration: Arche.Lessons.Next.N10Table.Folds.folds
+  scope: Parts (a) and (b), in the order (b), (a) of the proof, and that the reflection in ℓ_G maps F₁ to G. The
+    line ℓ_G is Mathlib's perpendicular bisector, and the point of (a) exists and is unique. The foci are F₁ = (c,
+    0) and F₂ = (-c, 0) as in geo.conics.reflection, which is imported; the other naming follows by symmetry and
+    is not stated.

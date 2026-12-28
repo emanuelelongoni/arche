@@ -70,9 +70,8 @@ references:
 - grp.permutations.sym-depends-only-on-cardinality
 annotations:
   uses_note:
-  - '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle-as-transpositions]],
-    [[grp.permutations.orbits-of-a-permutation]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]],
-    [[grp.permutations.sign-formulas]], [[grp.homs.homomorphism]].'
+  - '[[grp.permutations.sym-depends-only-on-cardinality]], [[grp.permutations.cycle-as-transpositions]], [[grp.permutations.orbits-of-a-permutation]],
+    [[grp.permutations.cycle-decomposition]], [[grp.permutations.sign]], [[grp.permutations.sign-formulas]], [[grp.homs.homomorphism]].'
   packaging:
   - 'Direct: transport of structure along a bijection.'
 requires:
@@ -91,3 +90,14 @@ requires:
 - atom: grp.permutations.sign-formulas
   capability: apply
   reason: Use the cycle count and the even-length-cycle parity on the numbered set.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/SignOnFiniteSet.lean
+  declaration: Arche.Lessons.CertFour.PermSign.SignOnFiniteSet.byNumbering
+  scope: 'Statement for every finite set X (empty X allowed): two words of transpositions of X with one product
+    have lengths congruent mod 2, sgn is (-1)^m on a word of length m, and every permutation has such a word; sgn(p)
+    = sgn(b p b^-1) for every bijection b from X to Fin N; sgn is a homomorphism with value -1 on transpositions;
+    sgn(p) = (-1)^(N-c(p)), and p is odd if and only if it has an odd number of cycles of even length, cycles being
+    the classes of SameCycle with fixed points included. Proof as in the atom: conjugation by a numbering is an
+    isomorphism that carries transpositions to transpositions and words to words, the parity theorem in S_N, and
+    b matches the cycles of p with those of b p b^-1 with their lengths, then the certificate SignFormulas. That
+    general cycles go to cycles is replaced by the statement on orbits, which is what part 4 uses.'

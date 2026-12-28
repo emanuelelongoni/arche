@@ -41,7 +41,8 @@ requires:
   reason: The proof works with supports and with the sets FSym(X) and Sym_Y.
 - atom: grp.permutations.sign-on-a-finite-set
   capability: apply
-  reason: Uses the cycle-count formula, the homomorphism property and the transport by a numbering, on a finite set.
+  reason: Uses the cycle-count formula, the homomorphism property and the transport by a numbering, on a finite
+    set.
 - atom: grp.foundations.subgroup-tests
   capability: apply
   reason: FSym(X) and Sym_Y are shown to contain e and to be closed under products and inverses.
@@ -89,3 +90,16 @@ steps:
   - restrict
   - compare
   technique: tech.transport-structure-along-an-isomorphism
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/FinitarySign.lean
+  declaration: Arche.Lessons.CertFour.PermSign.FinitarySign.finitarySign
+  scope: 'Statement for every set X: FSym(X) and Sym_Y are subgroups with the stated elements, and Sym_Y is in FSym(X)
+    for Y finite; every s in Sym_Y maps Y onto Y and restriction, bundled as the group isomorphism ''restrict''
+    from Sym_Y to Perm Y, has the values of s; for finite Y, Y'' containing the support the signs (defined by factorisations)
+    of the two restrictions agree; there is a homomorphism s on FSym(X) with this common value, equal to (-1)^(k-1)
+    on a k-cycle (List.formPerm of k distinct points), -1 on transpositions, 1 on 3-cycles; for finite Y and a numbering
+    b by Fin m the map s -> b (s restricted to Y) b^-1 is an isomorphism onto Perm (Fin m) that keeps the sign and
+    carries the elements of sign 1 onto alternatingGroup (Fin m); for X finite it is the sign on X. Empty X and
+    Y are allowed, which is more than the claim. Proof as in the atom: supports, a new point is one more cycle so
+    N - c is unchanged, one point at a time, comparison through the union, one finite set for two permutations,
+    transport by a numbering; it uses the certificate SignOnFiniteSet.'

@@ -1,0 +1,63 @@
+id: phys.observers.one-constant.proof
+kind: proof
+cluster: phys-observers
+status: draft
+title: Choose the units so that every number is 1
+gist: Independent dimensions leave enough freedom to make all the given numbers equal to 1.
+body: |-
+  *The idea*
+
+  Nobody forbids units in which all the given quantities have the number $1$. In these units the law has only one value to tell, and this is the constant.
+
+  *The argument*
+
+  *Step 1.* For every list $p_1,\dots,p_m$ of positive numbers there is a change of units $\lambda$ with $\lambda^{a_i}p_i=1$ for all $i$. Write $\lambda_j=e^{\mu_j}$. Then the conditions say $a_i\cdot\mu=-\log p_i$ for $i=1,\dots,m$. This is a system of $m$ linear equations with linearly independent rows, so it has a solution $\mu\in\mathbb R^b$.
+
+  *Step 2.* If there is a law, then $a$ is a linear combination of $a_1,\dots,a_m$. Suppose not. Then $a_1,\dots,a_m,a$ are linearly independent, and as in Step 1 there is a change of units $\lambda$ with $\lambda^{a_i}=1$ for all $i$ and $\lambda^a=2$. It changes no $p_i$, so $f(p_1,\dots,p_m)=2f(p_1,\dots,p_m)$. This is impossible for a positive number. This proves (b) and the first part of (a).
+
+  *Step 3.* Let $a=\sum c_ia_i$, let $C=f(1,\dots,1)$, and take $\lambda$ as in Step 1. Then $\lambda^{a_i}=p_i^{-1}$, so $\lambda^a=\prod(\lambda^{a_i})^{c_i}=\prod p_i^{-c_i}$. The law says $C=f(1,\dots,1)=\lambda^af(p_1,\dots,p_m)$. Hence $f(p_1,\dots,p_m)=C\,p_1^{c_1}\cdots p_m^{c_m}$. The value at $(1,\dots,1)$ shows that no other constant is possible. This proves (a).
+
+  *Step 4.* For (c) put $f(p)=C\prod p_i^{c_i}$. Then $f(\lambda^{a_1}p_1,\dots,\lambda^{a_m}p_m)=\prod(\lambda^{a_i})^{c_i}f(p)=\lambda^af(p)$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: phys.observers.one-constant
+requires:
+- atom: phys.observers.units
+  capability: apply
+  reason: A change of units multiplies each number by a known power.
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: A system of equations with independent rows can be solved for every right side.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every list $p_1,\dots,p_m$ of positive numbers there is a change of units $\lambda$ with $\lambda^{a_i}p_i=1$
+    for all $i$.
+  title: Units that make everything 1
+- id: s2
+  output: If there is a law, then $a$ is a linear combination of $a_1,\dots,a_m$.
+  title: Without a combination there is no law
+  after:
+  - s1
+- id: s3
+  output: $f(p_1,\dots,p_m)=C\,p_1^{c_1}\cdots p_m^{c_m}$ with $C=f(1,\dots,1)$, and no other constant is possible.
+  title: One value tells all
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Each such formula is a law independent of units.
+  title: The converse
+lean:
+  path: lean/Arche/Lessons/Physics/Units.lean
+  declaration: Arche.Lessons.Physics.Units.one_constant
+  scope: 'All three parts, for any number m of given quantities and b of base units, with real exponents; the dimensions,
+    changes of units and laws are defined as in phys.observers.units. The four steps are those of the prose: units that
+    make every number 1, by solving linear equations with independent rows; the change of units with factor 2 if there
+    is no linear combination; the value at (1,…,1); the converse.'

@@ -32,3 +32,12 @@ requires:
 - atom: grp.cosets.product-is-subgroup
   capability: apply
   reason: Use normality to make the product with the subgroup of the stabiliser a subgroup.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinIwasawa/Iwasawa.lean
+  declaration: Arche.Lessons.CertFour.LinIwasawa.Iwasawa.normaliseProduct
+  scope: 'For a primitive action, a subgroup A of G_x normal in it whose conjugates by G generate G, and N normal
+    in G: N lies in the kernel or G is the product set NA. Primitive (own structure in Shared.lean: at least two
+    points, transitive, and the blocks are exactly the singletons and the full set, a block being a nonempty B with
+    each gB equal to B or disjoint from it). Steps 1 to 4 of the atom: N transitive (from NormalSubgroups.lean),
+    G = N G_x, NA normalised by G_x and by N, NA contains all conjugates of A. Mathlib supplies that NA is a subgroup;
+    its Iwasawa theorem is not used.'

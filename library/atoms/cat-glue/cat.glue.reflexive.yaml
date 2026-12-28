@@ -1,0 +1,33 @@
+id: cat.glue.reflexive
+kind: statement
+cluster: cat-glue
+status: draft
+title: Equations that contain x = x
+gist: If a list of equations contains every trivial equation and all products of its members, the quotient of a
+  group or monoid is made on the quotient of the set.
+body: |-
+  Let $f,g:X\to Y$ be homomorphisms with a common section, that is, a homomorphism $s:Y\to X$ with $f\circ s=g\circ s=1_Y$. Let $R=\{(f(x),g(x)):x\in X\}$.
+
+  (a) If $X$ and $Y$ are groups, then $R$ is an equivalence relation on $Y$, and it is a congruence. The group $Y/R$ of its classes, with the projection, is a coequaliser of $f$ and $g$ among groups and also among sets.
+
+  (b) If $X$ and $Y$ are monoids, then $R$ need not be symmetric. But the equivalence relation $E$ on $Y$ that $R$ generates is a congruence. The monoid $Y/E$ with the projection is a coequaliser of $f$ and $g$ among monoids and also among sets.
+
+  (c) Let $f,g:X\to Y$ be any two arrows of a category in which $X$ and $Y$ have a coproduct $X+Y$. Let $[f,1],[g,1]:X+Y\to Y$ be the arrows that are $f$ and $g$ on $X$ and the identity on $Y$. They have a common section, the injection of $Y$. An arrow $k$ from $Y$ satisfies $k\circ f=k\circ g$ if and only if $k\circ[f,1]=k\circ[g,1]$. So both pairs have the same coequalisers.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: read
+  reason: The statement compares coequalisers in different categories.
+- atom: cat.cocomplete.monoids
+  capability: read
+  reason: The classes are multiplied by representatives.
+relations:
+- relation: illuminates
+  target: cat.coequalisers.groups-and-sets
+  reason: There the trivial equations are missing, and the two quotients are different.
+- relation: illuminates
+  target: grp.products.diagonal-subgroup
+  reason: The normal subgroups of a group are found there in the subgroups that contain the diagonal.

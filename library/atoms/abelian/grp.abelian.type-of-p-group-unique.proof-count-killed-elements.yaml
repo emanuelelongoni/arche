@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of uniqueness for $p$-groups: read the orders off the sizes of $P[p^k]$.**
+  **Proof of uniqueness for $p$-groups: read the orders off the sizes of $P[p^k]$.**
 
   *Idea.* The number of factors of order at least $p^k$ is the exponent of $|P[p^k]| / |P[p^{k-1}]|$, and $P[p^k]$ is defined without any decomposition.
 
@@ -35,5 +35,11 @@ annotations:
 requires:
 - atom: grp.abelian.size-of-killed-subgroup
   capability: apply
-  reason: The ratio of consecutive killed-subgroup sizes counts a contribution of p from each factor of
-    sufficiently large order.
+  reason: The ratio of consecutive killed-subgroup sizes counts a contribution of p from each factor of sufficiently
+    large order.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianFiniteStructure1/Unique.lean
+  declaration: Arche.Lessons.Astra.AbelianFiniteStructure1.Unique.killed
+  scope: For any internal product of nontrivial cyclic groups of orders p^e, read the counts at every positive level
+    from the killed subgroup ratios. Recover the length from p-torsion and match both exponents and orders bijectively
+    in any second decomposition, including the empty case.

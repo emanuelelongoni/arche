@@ -22,6 +22,19 @@ source:
   original: true
 references: []
 proves: mod.sequences.graph
+techniques:
+- atom: tech.telescope
+  citation: Each edge of a walk contributes the vertex where it arrives minus the vertex where it leaves. In the
+    sum all vertices in between cancel, and end minus beginning remains.
+  distance: 1
+  span:
+  - s1
+- atom: tech.more-things-than-places
+  citation: A walk along edges with coefficients other than $0$ can always go on. There are only finitely many vertices,
+    so it meets one for the second time, and the part in between is a loop.
+  distance: 2
+  span:
+  - s5
 requires:
 - atom: mod.sequences.splice
   capability: recognise

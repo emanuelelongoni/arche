@@ -1,0 +1,27 @@
+id: x.top.sheets.cube-walks
+kind: problem
+cluster: top-sheets
+status: draft
+title: A spider on the edges of a cube
+gist: The walks on the edges of a cube, up to deformation, form a free group on five generators, and the walks around
+  any five faces can serve as generators.
+body: |-
+  A spider walks along the edges of a cube made of wire. It begins and ends at one corner $v$ and leaves a thread behind. The thread can be moved along the wire but not leave it.
+
+  (a) Show that there are five loops at $v$ such that every loop is homotopic to a product of these five and their reverses, and such that no product in which a loop never stands next to its own reverse is homotopic to a constant loop, except the empty product.
+
+  (b) Show that four loops are never enough to get every loop.
+
+  (c) The cube has six faces. Choose five of them. Show that one can choose for each of the five a walk from $v$ to one of its corners, such that the five loops that go this way, then once around the face, and then the same way back generate all loops.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.graph
+  capability: read
+  reason: Graphs as spaces.
+exercises:
+- atom: top.coverings.graph-free
+  capability: apply
+cue: hinted

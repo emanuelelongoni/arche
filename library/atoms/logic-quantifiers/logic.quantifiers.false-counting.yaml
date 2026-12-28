@@ -1,0 +1,23 @@
+id: logic.quantifiers.false-counting
+kind: refuted-claim
+cluster: logic-quantifiers
+status: draft
+title: What only counts is conservative
+gist: A relation that treats all elements alike may still look outside the first set.
+body: |-
+  Let $E$ be a set and $Q$ a relation between two subsets of $E$. If $Q$ treats all elements alike, that is, if $Q(A,B)$ and $Q(h(A),h(B))$ have the same value for every bijection $h:E\to E$, then $Q$ is conservative.
+
+  *Why it is tempting*
+
+  "Every", "some", "no" and "most" treat all elements alike, and all of them are conservative. So it may seem that a relation of pure logic has no other choice.
+source:
+  path: docs/proposals/linguistics/README.md
+  original: true
+references: []
+requires:
+- atom: logic.quantifiers.conservative
+  capability: recognise
+  reason: The property that is claimed.
+parts:
+- id: why-it-is-tempting
+  title: Why it is tempting

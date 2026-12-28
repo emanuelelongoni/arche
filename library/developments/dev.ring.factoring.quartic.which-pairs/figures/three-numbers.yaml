@@ -1,0 +1,42 @@
+# Two proofs that X⁴ + 1 is irreducible over the rational numbers.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one ground and meet below the goal. The ground: two factors have the degrees 2 and 2, or one of them has degree 1 and gives a
+  root. Left stem: a factorisation is a grouping of the four complex roots. Right stem: one compares the coefficients of two factors. Both arrive at the same
+  room: a factorisation needs a square root of -1, of 2 or of -2. The rational numbers have none of these, so X to the 4 plus 1 is irreducible over them.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. Both ways end at the same three numbers. The left one needs all complex roots, and the right one works over every field.'
+height: {wide: 640, narrow: 710}
+ground: {wide: 506, narrow: 566}
+rooms:
+  goal:
+    text: '$X^4 + 1$ is irreducible<br>over the rational numbers'
+    wide: [50, 50, 44, 78]
+    narrow: [50, 50, 76, 80]
+    tone: goal
+  squares:
+    text: 'A factorisation needs a square<br>root of $-1$, of $2$ or of $-2$'
+    wide: [50, 194, 48, 86]
+    narrow: [50, 200, 82, 90]
+    tone: shared
+  roots:
+    text: 'A factorisation is a grouping<br>of the four roots'
+    wide: [23, 362, 38, 88]
+    narrow: [24, 384, 45, 112]
+  compare:
+    text: 'Compare the coefficients<br>of two factors'
+    wide: [77, 362, 38, 88]
+    narrow: [76, 384, 45, 112]
+  degrees:
+    text: 'The degrees are $2$ and $2$,<br>or there is a root'
+    wide: [50, 570, 50, 88]
+    narrow: [50, 638, 84, 94]
+    tone: ground
+struts:
+  - [squares, goal, 17, 0]
+  - [roots, squares, 14, -20]
+  - [compare, squares, 14, 20]
+  - [degrees, roots, 14, -20]
+  - [degrees, compare, 14, 20]
+routes:
+  - {text: draw, wide: [9, 280], narrow: [11, 296]}
+  - {text: calculate, wide: [91, 280], narrow: [88, 296]}

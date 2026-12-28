@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A of the theorem on order $p^2 q$: count the elements of order $q$.**
+  **Proof of the theorem on order $p^2 q$: count the elements of order $q$.**
 
   *Idea.* When the larger prime $q$ has as many Sylow subgroups as the arithmetic allows, their elements of order $q$ leave exactly $p^2$ others, which is room for one Sylow $p$-subgroup and no more.
 
@@ -20,17 +20,13 @@ source:
   last: 262
 cited_uses:
 - atom: grp.sylow.counting
-  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]],
-    [[grp.sylow.no-room-for-a-second-sylow]].'
+  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]].'
 - atom: grp.sylow.elements-of-order-p
-  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]],
-    [[grp.sylow.no-room-for-a-second-sylow]].'
+  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]].'
 - atom: grp.sylow.no-room-for-a-second-sylow
-  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]],
-    [[grp.sylow.no-room-for-a-second-sylow]].'
+  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]].'
 - atom: grp.sylow.order-p-times-q-power
-  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]],
-    [[grp.sylow.no-room-for-a-second-sylow]].'
+  citation: '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]].'
 proves: grp.sylow.order-p2q-normal-sylow
 scope_review: reconciled
 references:
@@ -43,6 +39,12 @@ annotations:
   - '[[grp.sylow.order-p-times-q-power]], [[grp.sylow.counting]], [[grp.sylow.elements-of-order-p]], [[grp.sylow.no-room-for-a-second-sylow]].'
   packaging:
   - Direct, by cases on which prime is larger.
+techniques:
+- atom: tech.count-elements-until-no-room
+  citation: If there are $p^2$ Sylow $q$-subgroups, they hold $p^2(q-1)$ elements of order $q$. Only $p^2$ elements
+    are left, which is room for just one Sylow $p$-subgroup.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.sylow.order-p-times-q-power
   capability: apply
@@ -59,3 +61,9 @@ requires:
 - atom: grp.sylow.normal-iff-unique
   capability: apply
   reason: The unique Sylow subgroup in each alternative is a nontrivial proper normal subgroup.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderPSquaredQ.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderPSquaredQ.by_counting_elements
+  scope: 'The full statement, by the route of the prose: both cases, a normal Sylow subgroup different from the
+    trivial group and from G, and that G is not simple. The count of the p^2 (q - 1) elements of order q and the
+    fact that only one Sylow p-subgroup fits into the remaining p^2 elements are proved in the file and in SharedS05.'

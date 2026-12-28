@@ -52,3 +52,11 @@ requires:
 - atom: grp.permutations.order-of-sn
   capability: apply
   reason: Deduce the factorial order when the set is finite and nonempty.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/SymmetricGroup.lean
+  declaration: Arche.Lessons.CertFour.PermSign.SymmetricGroup.relabel
+  scope: 'Statement: for a bijection f from X to Y the map s -> f s f^-1 is a group isomorphism from Perm X to Perm
+    Y, and it sends f(x) to f(s(x)); if Nat.card X = n >= 1 then Perm X is isomorphic to Perm (Fin n) and has n!
+    elements; for X empty, Perm X has one element. Proof as in the atom: the inverse r -> f^-1 r f, the product
+    rule, a numbering of X, and the order from OrderOfSn. The remark in the proof on the image of a cycle is left
+    out.'

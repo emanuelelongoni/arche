@@ -3,11 +3,11 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A of the theorem on normal subgroups: sums of class sizes.**
+  **Proof of the theorem on normal subgroups: sums of class sizes.**
 
   *Idea.* A normal subgroup is a union of classes containing $\lbrace e \rbrace$ whose total divides 12; only the totals $1$, $4$ and $12$ survive.
 
-  Let $N \trianglelefteq A_4$. Then $N$ is a union of conjugacy classes and contains $\lbrace e \rbrace$ ([[grp.cosets.normal-subgroup]]). The possible totals were listed in Proof B of the subgroup theorem: $1, 4, 5, 8, 9, 12$. By Lagrange's theorem $|N|$ divides 12, which leaves $1, 4, 12$.
+  Let $N \trianglelefteq A_4$. Then $N$ is a union of conjugacy classes and contains $\lbrace e \rbrace$ ([[grp.cosets.normal-subgroup]]). The possible totals were listed in the class-size proof of the subgroup theorem: $1, 4, 5, 8, 9, 12$. By Lagrange's theorem $|N|$ divides 12, which leaves $1, 4, 12$.
 
   If $|N| = 1$ then $N = 1$; if $|N| = 12$ then $N = A_4$. A total of 4 arises only as $1 + 3$, so a normal subgroup of order 4 is $\lbrace e \rbrace \cup \lbrace a, b, c \rbrace = V$. Conversely $V$ is a subgroup and a union of classes, so it is closed under conjugation and is normal. $\blacksquare$
 source:
@@ -16,17 +16,13 @@ source:
   last: 335
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]],
-    [[grp.zoo.v4]].'
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]], [[grp.zoo.v4]].'
 - atom: grp.cosets.normal-subgroup
-  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]],
-    [[grp.zoo.v4]].'
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]], [[grp.zoo.v4]].'
 - atom: grp.zoo.a4-elements-and-classes
-  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]],
-    [[grp.zoo.v4]].'
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]], [[grp.zoo.v4]].'
 - atom: grp.zoo.v4
-  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]],
-    [[grp.zoo.v4]].'
+  citation: '[[grp.cosets.normal-subgroup]], [[grp.cosets.lagrange]], [[grp.zoo.a4-elements-and-classes]], [[grp.zoo.v4]].'
 proves: grp.zoo.a4-normal-subgroups
 scope_review: reconciled
 references:
@@ -43,3 +39,8 @@ requires:
 - atom: grp.zoo.a4-elements-and-classes
   capability: apply
   reason: A normal subgroup is a union of these four classes and its size divides twelve.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooAlternatingGroupA41/Subgroups.lean
+  declaration: Arche.Lessons.Astra.ZooAlternatingGroupA41.Subgroups.byClasses
+  scope: Uses the possible sums of class sizes and Lagrange. A four-element class cannot fit alongside the identity
+    at order four. V is the union of the identity and double transposition classes.

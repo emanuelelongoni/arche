@@ -1,0 +1,24 @@
+id: prob.independence.conditioning
+kind: statement
+cluster: prob-independence
+status: draft
+title: What learning an event does to the weights
+gist: The only new weights that rule out what did not happen and keep all proportions among the rest are the old
+  ones, enlarged by a common factor.
+body: |-
+  Let $P$ be a probability on a countable set $\Omega$, and let $B$ be an event with $P(B)>0$.
+
+  (a) There is exactly one probability $Q$ on $\Omega$ with $Q(B)=1$ and
+  $$Q(\omega)\,P(\omega')=Q(\omega')\,P(\omega)\qquad\text{for all }\omega,\omega'\in B.$$
+  For every event $A$ it gives $Q(A)=P(A\mid B)$.
+
+  (b) Let $B_1,B_2,\ldots$ be finitely or countably many disjoint events with positive probabilities whose union is $\Omega$, and let the real random variable $X$ have an expectation. Then
+  $$E(X)=\sum_jP(B_j)\,E(X\mid B_j).$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.independence.definition
+  capability: read
+  reason: Conditional chances and expectations are defined there.

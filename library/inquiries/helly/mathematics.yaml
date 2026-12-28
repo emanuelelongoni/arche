@@ -1,0 +1,73 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: gallery
+  place: 'Try gallery'
+  claim: 'Let a room be a polygon without holes. If for any three pictures, one in the middle of each wall, there is a place from which all three are seen, then there is a place from which the entire room is seen.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHelly1/Gallery.lean
+    declaration: Arche.Lessons.Astra.ClaimsHelly1.Gallery.certificate
+    scope: "Closed polygonal rooms represented locally by interiors, wall half-planes and intersections or unions of two inner half-planes at corners. From visibility of every triple of wall midpoints proves full segment visibility, including the boundary."
+- id: whole-points
+  place: 'The law "Four at a time for whole points"'
+  claim: 'Let finitely many convex sets be given in the plane, at least four. If any four of them share a point with whole coordinates, then all of them do. Three at a time are not enough for this.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHelly1/Whole.lean
+    declaration: Arche.Lessons.Astra.ClaimsHelly1.Whole.certificate
+    scope: "For arbitrary finite families of at least four planar convex sets with the integer lattice, including the example of four triangles in a unit square proving that triples do not suffice."
+- id: smallest-coin
+  place: 'Try rim, try jung, the law "One coin for all cases"'
+  claim: 'The centre of a smallest disc that covers finitely many points of the plane is a mix of those points that lie on its rim. If no two of the points are more than $D$ apart, a disc of radius $\frac D{\sqrt3}$ covers them, and for the corners of a triangle with equal sides $D$ no smaller one does.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHelly1/Coin.lean
+    declaration: Arche.Lessons.Astra.ClaimsHelly1.Coin.certificate
+    scope: "Every minimal enclosing disc of a nonempty finite set has its centre in the hull of the rim points. Proves existence, the radius bound for arbitrary finite sets and sharpness for equilateral triangles."
+- id: common-disc
+  place: 'The chapter on the common little disc'
+  claim: 'If any three of finitely many convex sets of the plane, at least three, contain a common disc of radius $r$, then all of them contain a common disc of radius $r$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHelly1/Push.lean
+    declaration: Arche.Lessons.Astra.ClaimsHelly1.Push.disc
+    scope: "All finite families of at least three convex sets in the Euclidean plane and any common closed disc radius."
+- id: cookie-cutter
+  place: 'Try cookies'
+  claim: 'Let $K$ be a convex set of the plane. If any three of finitely many points, at least three, can be covered by a pushed copy of $K$, then all can. If for any three of finitely many convex sets, at least three, there is a pushed copy of a set $K$, convex or not, inside all three, then there is one inside all.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHelly1/Push.lean
+    declaration: Arche.Lessons.Astra.ClaimsHelly1.Push.cookies
+    scope: "Both covering points by translations of a convex cutter and fitting a translate of any shape inside convex frames. No rotation or regularity hypotheses."
+- id: ropes
+  place: 'Try ropes'
+  claim: 'If finitely many forces in the plane, at least one, have the sum $0$, then at most three of them satisfy an equation with weights that are not negative and not all $0$. In space at most four do.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHelly1/Ropes.lean
+    declaration: Arche.Lessons.Astra.ClaimsHelly1.Ropes.certificate
+    scope: "For arbitrary finite nonempty zero-sum indexed forces, finds subsets of size at most three in the plane and four in space with nonnegative weights summing to one and weighted sum zero."
+- id: sheep
+  place: 'Try sheep'
+  claim: 'Finitely many red and blue points of the plane are given, at least four in all. If for any four of them a line has the red ones strictly on one side and the blue ones strictly on the other, then one line does so for all. Three at a time are not enough.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHelly1/Sheep.lean
+    declaration: Arche.Lessons.Astra.ClaimsHelly1.Sheep.certificate
+    scope: "Strict separation for four at a time, including single-colour inputs and a nonzero normal vector. The alternating square admits explicit separators for every triple but none for the four."
+- id: best-line
+  place: 'Try measured, try alternate'
+  claim: 'Let at least three points $(x_i, y_i)$ with different $x_i$ be given. Among them are three for which no line has a smaller greatest error, measured in the direction of $y$, than the best line for all of them.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHelly1/Line.lean
+    declaration: Arche.Lessons.Astra.ClaimsHelly1.Line.certificate
+    scope: "For finite data with distinct abscissae a triple has the same attained minimum vertical error as the full sample. Includes the half-gap optimum and alternating residuals for each ordered triple."
+- id: vote
+  place: 'Try vote, try cycle'
+  claim: 'For finitely many voters at points of the plane, each of whom votes for the nearer of two proposals, there is a proposal $z$ against which no other gets more than two thirds of the votes. For three equal groups at the corners of a triangle, each proposal $z$ loses two thirds of the votes to some other.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHelly1/Vote.lean
+    declaration: Arche.Lessons.Astra.ClaimsHelly1.Vote.certificate
+    scope: "For arbitrary finite voter lists proves the two-thirds upper bound even counting ties for a distinct challenger. At any triangle with equal groups every proposal loses exactly two thirds to a suitable challenger with no ties."

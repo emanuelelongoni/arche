@@ -1,0 +1,28 @@
+id: x.ana.contract.bounded-distance
+kind: problem
+cluster: ana-contraction
+status: draft
+title: An invented distance with a bound
+gist: Find out for which maps one can invent a complete distance that is bounded and that the map shrinks.
+body: |-
+  Let $X$ be a set, $T:X\to X$ a map and $p\in X$. We look for a distance $d$ on $X$ with these properties: $X$ is complete, $T$ is a contraction with the fixed point $p$, and there is a number $M$ with $d(x,y)\le M$ for all $x,y\in X$. Let $T^n(X)$ be the set of all $T^nx$ with $x\in X$.
+
+  (a) Suppose that there is such a distance. Show that $p$ is the only point that belongs to $T^n(X)$ for every $n\ge1$.
+
+  (b) Suppose that $p$ is the only point that belongs to $T^n(X)$ for every $n\ge1$. Find such a distance. How early can one know that a point has walked for a long time?
+
+  (c) Is there such a distance for $T(x)=\frac x2$ on $\mathbb R$? Is there one for $T(x)=\frac x2$ on $[0,1]$?
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.bessaga.proof
+  capability: read
+  reason: Know how a distance is made from heights.
+exercises:
+- atom: ana.contract.bessaga.proof
+  capability: apply
+cue: hinted
+difficulty:
+- idea

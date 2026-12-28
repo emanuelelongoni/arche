@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof B of part 1: map $G$ into the product of its two quotients.**
+  **Proof of part 1: map $G$ into the product of its two quotients.**
 
   *Idea.* Send $g$ to the pair of cosets $(gH, gK)$. This is a homomorphism for any normal $H$ and $K$; its kernel is $H \cap K$, it is onto because $HK = G$, and the second isomorphism theorem identifies the two quotients with $K$ and $H$.
 
@@ -70,3 +70,9 @@ requires:
 - atom: grp.products.product-isomorphism-swap-and-relabel
   capability: apply
   reason: Apply the inverse coordinate isomorphisms and swap factors to construct the inverse of multiplication.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsInternalDirectProduct1/Quotients.lean
+  declaration: Arche.Lessons.Astra.ProductsInternalDirectProduct1.Quotients.multiplication
+  scope: For two normal subgroups with full product and trivial intersection, constructs multiplication as the inverse
+    of the paired quotient map after the restricted projection isomorphisms and swap. Checks their kernels and images
+    directly.

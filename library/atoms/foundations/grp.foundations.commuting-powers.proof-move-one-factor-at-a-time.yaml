@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A of the theorem on commuting powers: move one factor at a time.**
+  **Proof of the theorem on commuting powers: move one factor at a time.**
 
   *Idea.* Move $a$ past the copies of $b$ one at a time to get $a b^n = b^n a$. Then $b^n$ and $a$ are a commuting pair, and the same argument moves $b^n$ past the copies of $a$.
 
@@ -40,5 +40,12 @@ annotations:
 requires:
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: Expand the next power in the induction, cancel opposite powers for negative exponents, and apply
-    the product power law.
+  reason: Expand the next power in the induction, cancel opposite powers for negative exponents, and apply the product
+    power law.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CommutingPairs.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CommutingPairs.powers_commute_by_moving
+  scope: 'Statements 1 and 2 for all integer exponents in an arbitrary group. Statement 1 follows the prose: induction
+    moves a past the copies of b, negative exponents follow by multiplying on both sides, and the step is applied
+    again to the pair b^n, a. Statement 2, which the prose cites, is Mathlib''s law for powers of a commuting product;
+    the remarks on converses are left out.'

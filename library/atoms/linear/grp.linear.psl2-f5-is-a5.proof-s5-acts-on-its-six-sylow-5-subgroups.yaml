@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof C, from the other side: $S_5$ acts on its six subgroups of order $5$.**
+  **Proof, from the other side: $S_5$ acts on its six subgroups of order $5$.**
 
   *Idea.* Start from $S_5$ and look for six things, to play the part of the six points of $P^1(\mathbb{F}_5)$. The six subgroups of order $5$ serve. Label them by the points of the line in such a way that a $5$-cycle acts as $z \mapsto z + 1$; then one more generator has to be checked ([[tech.label-by-the-projective-line]]).
 
@@ -90,3 +90,8 @@ requires:
 - atom: grp.permutations.unique-subgroup-of-index-two
   capability: apply
   reason: Match that unique index-two subgroup with the image of the alternating subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearExceptionalIsomorphisms2/Sylow.lean
+  declaration: Arche.Lessons.Astra.LinearExceptionalIsomorphisms2.Sylow.certificate
+  scope: Labels all six subgroups of order five by the projective points, proves the conjugation law, both generator
+    actions at every point and the image of A₅ as PSL₂ inside PGL₂. Letters are numbered from zero.

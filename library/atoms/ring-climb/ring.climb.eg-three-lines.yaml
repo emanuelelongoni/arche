@@ -1,0 +1,34 @@
+id: ring.climb.eg-three-lines
+kind: example
+cluster: ring-climb
+status: draft
+title: An ideal covered by three smaller ones
+gist: In a ring with eight elements an ideal is the union of three ideals and lies in none of them, so the word
+  prime is needed when an ideal is covered.
+body: |-
+  Let $\mathbb F_2$ be the field with two elements and $R=\mathbb F_2[x,y]/(x^2,xy,y^2)$. Write $x$ and $y$ for the classes. The ring has the eight elements $c+dx+ey$ with $c,d,e\in\mathbb F_2$. The ideal $M=(x,y)$ consists of $0,x,y,x+y$. The product of any two elements of $M$ is $0$. So for $m\in M$ the multiples of $m$ are $0$ and $m$, and
+  $$M=\{0,x\}\cup\{0,y\}\cup\{0,x+y\}$$
+  is a union of three ideals. None of them contains $M$.
+
+  They are not prime, since $x^2=0$ lies in $\{0,y\}$ and $x$ does not. The only prime ideal of $R$ is $M$. Every element of $M$ has the square $0$ and so lies in every prime ideal, and $M$ is maximal, since $R/M$ has two elements.
+
+  With two ideals this cannot happen. If $M\subseteq I\cup J$, with $a\in M$ outside $I$ and $b\in M$ outside $J$, then $a\in J$ and $b\in I$, and $a+b$ lies in neither.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.avoidance
+  capability: compare
+  reason: An ideal that is covered by finitely many prime ideals lies in one of them.
+relations:
+- relation: contrasts-with
+  target: ring.comm.avoidance
+  reason: Here the covering ideals are not prime, and the conclusion fails.
+lean:
+  path: lean/Arche/Lessons/Next/N9Climb/ThreeLines.lean
+  declaration: Arche.Lessons.Next.N9Climb.ThreeLines.three_lines
+  scope: 'The whole example in the quotient of the polynomial ring: the eight elements, M and its products, the
+    three lines, their union, that none contains M or is prime, that M is the only prime ideal, and the statement
+    on two ideals for every commutative ring. That the eight elements differ is shown by a map to a model in which
+    x and y are visible, and that M is maximal by inverses of 1+dx+ey.'

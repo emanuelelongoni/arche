@@ -12,5 +12,10 @@ proves: grp.foundations.cayley-table-identity
 requires:
 - atom: grp.foundations.group
   capability: apply
-  reason: Evaluate both products with the identity using the left and right identity
-    laws.
+  reason: Evaluate both products with the identity using the left and right identity laws.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CayleyTables.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CayleyTables.identity_row_and_column
+  scope: The table is taken for any list of all elements of G, each once (a bijection from 1..n to G, so G is finite).
+    There is exactly one index labelled by the identity; its row repeats the column labels and its column repeats
+    the row labels, by the two identity laws.

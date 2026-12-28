@@ -1,0 +1,33 @@
+id: ana.flux.edges
+kind: statement
+cluster: ana-flux
+status: draft
+title: Maxwell's equations as laws about edges
+gist: Each of the four laws at a point says the same as a law about all spheres, or about all circles, that do not move.
+body: |-
+  Let $\varepsilon_0,\mu_0>0$, let $E,B:\mathbb R\times\mathbb R^3\to\mathbb R^3$ have continuous first partial derivatives, and let $\rho:\mathbb R\times\mathbb R^3\to\mathbb R$ and $j:\mathbb R\times\mathbb R^3\to\mathbb R^3$ be continuous. The first variable is the time $t$, and curl and divergence are taken for the three others. Consider
+  $$\text{(1)}\ \ \operatorname{div}E=\frac\rho{\varepsilon_0},\qquad\text{(2)}\ \ \operatorname{div}B=0,\qquad\text{(3)}\ \ \operatorname{curl}E=-\frac{\partial B}{\partial t},\qquad\text{(4)}\ \ \operatorname{curl}B=\mu_0\,j+\varepsilon_0\mu_0\frac{\partial E}{\partial t}.$$
+  For a closed ball $K$ of positive radius let $\Phi_K(F)$ be the flux of a field $F$ outwards through its surface. For a flat disc $D$ of positive radius with a unit vector $n$ perpendicular to it let $\Phi_D(F)=\int_D\langle F,n\rangle$, and let $\Omega_D(F)$ be the work of $F$ along the border of $D$, run through once counterclockwise as seen from the side to which $n$ points. The ball and the disc do not move.
+
+  (1) holds everywhere if and only if $\Phi_K(E)=\frac1{\varepsilon_0}\int_K\rho$ for all $K$ and all times.
+
+  (2) holds everywhere if and only if $\Phi_K(B)=0$ for all $K$ and all times.
+
+  (3) holds everywhere if and only if $\Omega_D(E)=-\frac d{dt}\Phi_D(B)$ for all $D$, $n$ and all times.
+
+  (4) holds everywhere if and only if $\Omega_D(B)=\mu_0\,\Phi_D(j)+\varepsilon_0\mu_0\frac d{dt}\Phi_D(E)$ for all $D$, $n$ and all times.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.forms.divergence
+  capability: apply
+  reason: The flux through a sphere adds up the divergence inside.
+- atom: ana.flux.green
+  capability: apply
+  reason: The work round a circle adds up the curl inside.
+relations:
+- relation: illuminates
+  target: ana.forms.maxwell
+  reason: There the four laws are two equations between forms, in units in which the constants are 1.

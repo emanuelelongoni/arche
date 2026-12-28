@@ -1,0 +1,57 @@
+id: logic.machines.counter-cost.proof
+kind: proof
+cluster: logic-machines
+status: draft
+title: Save for the long steps
+gist: The sum of the digits grows slowly in the cheap steps and is spent in the expensive ones.
+body: |-
+  *The idea*
+
+  A step is long if many digits $b-1$ stand at the end. Each of them was put there by earlier steps that were shorter than this one. The sum of the digits keeps the account.
+
+  *The argument*
+
+  *Step 1.* If $n-1$ ends with exactly $r$ digits $b-1$, then going to $n$ changes $r+1$ digits, $r=z(n)$, and $s(n)=s(n-1)+1-(b-1)r$. The last $r$ digits become $0$, the digit before them, which is smaller than $b-1$ and may be a zero in an empty place, grows by $1$, and all others stay. So $n$ ends with exactly $r$ zeros, since the digit before them is at least $1$. The sum loses $r(b-1)$ and wins $1$. This is (a).
+
+  *Step 2.* From $0$ to $n$ the number of all changes is $n+\frac{n-s(n)}{b-1}$. Add the equations for $s$ from $1$ to $n$. Since $s(0)=0$, we get
+  $$s(n)=n-(b-1)\bigl(z(1)+z(2)+\cdots+z(n)\bigr).$$
+  So $z(1)+\cdots+z(n)=\frac{n-s(n)}{b-1}$. By Step 1 the number of changes is $n$ more than this sum. For $n\ge1$ we have $s(n)\ge1$, so it is less than $n+\frac n{b-1}=\frac b{b-1}n$. And $\frac b{b-1}\le2$. $\blacksquare$
+
+  *Remarks*
+
+  If $b=p$ is prime, $z(m)$ is the exponent of $p$ in $m$. Then $z(1)+\cdots+z(n)$ is the exponent of $p$ in $n!$, and Step 2 contains Legendre's formula: this exponent is $\frac{n-s(n)}{p-1}$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.machines.counter-cost
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $n-1$ ends with exactly $r$ digits $b-1$, then going to $n$ changes $r+1$ digits, $r=z(n)$, and $s(n)=s(n-1)+1-(b-1)r$.
+  title: One step
+- id: s2
+  output: From $0$ to $n$ the number of all changes is $n+\frac{n-s(n)}{b-1}$.
+  title: All steps
+  after:
+  - s1
+hypotheses:
+- hypothesis: The base is at least 2
+  used_in:
+  - s1
+  - s2
+- hypothesis: The counter begins at zero
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Counter.lean
+  declaration: Arche.Lessons.Next.N13Machines.Counter.cost
+  scope: Parts (a) and (b) for every base b >= 2. The number of changed digits is defined as the number of places
+    where the digits of n-1 and n differ, and proved equal to z(n)+1 from the explicit digits of both numbers; the
+    total follows by adding the equations for s, as in the prose. The remark on Legendre's formula is not formalised.

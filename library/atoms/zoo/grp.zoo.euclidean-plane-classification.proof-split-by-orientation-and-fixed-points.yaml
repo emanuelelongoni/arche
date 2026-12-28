@@ -2,18 +2,23 @@ id: grp.zoo.euclidean-plane-classification.proof-split-by-orientation-and-fixed-
 kind: proof
 cluster: zoo
 status: draft
-body: 'Write the map as x ↦ Ax+b. If det A = 1, then A is a rotation. For A=I this is a translation. Otherwise
-  I−A is invertible, so there is a unique fixed point (I−A)⁻¹b; in coordinates centred there the map is
-  a rotation. If det A = −1, use orthonormal coordinates in the +1 and −1 eigenlines of A. The map is
-  (x,y) ↦ (x+c,−y+d): reflection about y=d/2 followed by translation by c along the axis. It has fixed
-  points exactly when c=0. Orientation, fixed points and the identity exclusion separate the four cases.
-  A rotation about a point is a product of two reflections in intersecting lines through that point making
-  half its rotation angle. A translation is a product of two reflections in parallel lines perpendicular
-  to the translation and spaced at half its length. Composing that pair with the axis reflection gives
-  at most three for a glide reflection.'
+body: 'Write the map as x ↦ Ax+b. If det A = 1, then A is a rotation. For A=I this is a translation. Otherwise I−A
+  is invertible, so there is a unique fixed point (I−A)⁻¹b; in coordinates centred there the map is a rotation.
+  If det A = −1, use orthonormal coordinates in the +1 and −1 eigenlines of A. The map is (x,y) ↦ (x+c,−y+d): reflection
+  about y=d/2 followed by translation by c along the axis. It has fixed points exactly when c=0. Orientation, fixed
+  points and the identity exclusion separate the four cases. A rotation about a point is a product of two reflections
+  in intersecting lines through that point making half its rotation angle. A translation is a product of two reflections
+  in parallel lines perpendicular to the translation and spaced at half its length. Composing that pair with the
+  axis reflection gives at most three for a glide reflection.'
 source:
   path: migration/source/groups/zoo/plan.yaml
 references: []
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: For a map $x \mapsto Ax+b$ the origin is put at the fixed point, or the axes along the eigenlines of
+    $A$. In these coordinates one sees a rotation, or a reflection with a shift along its axis.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.linear.euclidean-group-decomposition
   reason: Separate the translation and orthogonal linear parts.
@@ -23,3 +28,8 @@ requires:
   capability: apply
 proves: grp.zoo.euclidean-plane-classification
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Astra/ZooPlan1/Plane.lean
+  declaration: Arche.Lessons.Astra.ZooPlan1.Plane.certificate
+  scope: All four cases with exclusivity and at most three line reflections. Uses the complex plane and the images
+    of a unit frame to identify the two orientations and the fixed point cases.

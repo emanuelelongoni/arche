@@ -25,20 +25,20 @@ source:
   last: 477
 cited_uses:
 - atom: grp.products.internal-product-of-many
-  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[grp.series.minimal-normal-subgroup]], [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]].'
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]], [[grp.series.minimal-normal-subgroup]],
+    [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]].'
 - atom: grp.series.direct-factors-and-normality
-  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[grp.series.minimal-normal-subgroup]], [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]].'
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]], [[grp.series.minimal-normal-subgroup]],
+    [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]].'
 - atom: grp.series.minimal-normal-subgroup
-  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[grp.series.minimal-normal-subgroup]], [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]].'
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]], [[grp.series.minimal-normal-subgroup]],
+    [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]].'
 - atom: grp.series.minimal-normal-subgroup-exists
-  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[grp.series.minimal-normal-subgroup]], [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]].'
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]], [[grp.series.minimal-normal-subgroup]],
+    [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]].'
 - atom: grp.series.minimal-normal-subgroups-commute
-  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]],
-    [[grp.series.minimal-normal-subgroup]], [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]].'
+  citation: '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]], [[grp.series.minimal-normal-subgroup]],
+    [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]].'
 proves: grp.series.socle
 scope_review: reconciled
 references:
@@ -53,28 +53,34 @@ annotations:
   - '[[grp.series.minimal-normal-subgroup-exists]], [[grp.series.minimal-normal-subgroups-commute]], [[grp.series.minimal-normal-subgroup]],
     [[grp.series.direct-factors-and-normality]], [[grp.products.internal-product-of-many]].'
   packaging:
-  - Part 2 is a construction in $n$ steps (an induction on $j$). It could also be packaged as in Proof
-    A of the structure theorem, by choosing a longest list of minimal normal subgroups whose product is
-    direct; that is the same idea, not a second one.
+  - Part 2 is a construction in $n$ steps (an induction on $j$). It could also be packaged as in the largest-product
+    proof of the structure theorem, by choosing a longest list of minimal normal subgroups whose product is direct;
+    that is the same idea, not a second one.
 requires:
 - atom: grp.series.minimal-normal-subgroup-exists
   capability: apply
-  reason: Transport all minimal normal subgroups under automorphisms and find one contained in each nontrivial
-    normal subgroup of a finite group.
+  reason: Transport all minimal normal subgroups under automorphisms and find one contained in each nontrivial normal
+    subgroup of a finite group.
 - atom: grp.series.minimal-normal-subgroups-commute
   capability: apply
-  reason: When a minimal subgroup is not already contained in the product, use its trivial intersection to
-    add it as a direct factor.
+  reason: When a minimal subgroup is not already contained in the product, use its trivial intersection to add it
+    as a direct factor.
 - atom: grp.cosets.normal-intersection-and-product
   capability: apply
   reason: Maintain normality as the kept factors are multiplied.
 - atom: grp.products.internal-product-of-many
   capability: apply
-  reason: Recognise successive disjoint normal extensions as an internal direct product and then combine the
-    decompositions of its factors.
+  reason: Recognise successive disjoint normal extensions as an internal direct product and then combine the decompositions
+    of its factors.
 - atom: grp.series.minimal-normal-subgroup
   capability: apply
   reason: Decompose each finite minimal normal factor into simple factors.
 - atom: grp.series.direct-factors-and-normality
   capability: apply
   reason: Pass normality and elementwise commutation to the simple factors when flattening the product.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesMinimalNormalSubgroups1/Socle.lean
+  declaration: Arche.Lessons.Astra.SeriesMinimalNormalSubgroups1.Socle.socle
+  scope: Characteristic for any group. For finite groups, essentiality and both decompositions by explicit multiplication
+    isomorphisms, including the empty product. Does not address the trailing infinite-group remark or examples of
+    omitted factors.

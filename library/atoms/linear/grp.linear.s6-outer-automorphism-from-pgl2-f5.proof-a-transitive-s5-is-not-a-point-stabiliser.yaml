@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A of the theorem on $S_6$: a transitive subgroup is not a point stabiliser.**
+  **Proof of the theorem on $S_6$: a transitive subgroup is not a point stabiliser.**
 
   *Idea.* Let $S_6$ act on the six cosets of $H$ ([[tech.act-on-cosets]]). This turns $H$ into the stabiliser of a point. An inner automorphism cannot do that, because it carries transitive subgroups to transitive subgroups.
 
@@ -39,8 +39,7 @@ references:
 - tech.act-on-cosets
 annotations:
   uses_note:
-  - '[[grp.linear.psl2-f5-is-a5]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.coset-action]],
-    [[grp.permutations.normal-subgroups-of-sn]].'
+  - '[[grp.linear.psl2-f5-is-a5]], [[grp.linear.pgl2-sharply-three-transitive]], [[grp.actions.coset-action]], [[grp.permutations.normal-subgroups-of-sn]].'
   packaging:
   - Statements 1 and 2 direct; the last step by contradiction.
 requires:
@@ -55,15 +54,16 @@ requires:
   reason: Realise the subgroup as the stabiliser of its identity coset.
 - atom: grp.permutations.normal-subgroups-of-sn
   capability: apply
-  reason: Every nontrivial normal subgroup of the symmetric group of degree six is too large to lie in the subgroup of order 120.
+  reason: Every nontrivial normal subgroup of the symmetric group of degree six is too large to lie in the subgroup
+    of order 120.
 steps:
 - id: index
   output: H = PGL₂(𝔽₅) has index 6 in S₆, is isomorphic to S₅ and is transitive on the six points.
 - id: coset-action
   inputs:
   - the set X of the six left cosets of H
-  output: Left multiplication is a homomorphism θ from S₆ to Sym(X) whose kernel K is a normal subgroup
-    of S₆ contained in H.
+  output: Left multiplication is a homomorphism θ from S₆ to Sym(X) whose kernel K is a normal subgroup of S₆ contained
+    in H.
   after:
   - index
   technique: tech.act-on-cosets
@@ -76,8 +76,7 @@ steps:
   - coset-action
   technique: tech.list-the-possible-kernels
 - id: stabiliser
-  output: θ(H) is the stabiliser of the point H of X. With H numbered 1, α(H) is the stabiliser of 1 in
-    S₆.
+  output: θ(H) is the stabiliser of the point H of X. With H numbered 1, α(H) is the stabiliser of 1 in S₆.
   after:
   - kernel
 - id: not-inner
@@ -88,3 +87,9 @@ steps:
   after:
   - index
   - stabiliser
+lean:
+  path: lean/Arche/Lessons/Astra/LinearExceptionalIsomorphisms2/Stabilizer.lean
+  declaration: Arche.Lessons.Astra.LinearExceptionalIsomorphisms2.Stabilizer.certificate
+  scope: For every numbering of the projective line, embeds PGL₂ as a transitive index-six S₅. The coset action
+    is bijective, and every coset numbering yields an outer automorphism carrying that subgroup to the indicated
+    stabilizer. Identifies S₅ via the point stabilizer after the faithful action.

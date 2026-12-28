@@ -1,0 +1,53 @@
+id: prob.walks.first-return.proof
+kind: proof
+cluster: prob-walks
+status: draft
+title: Differences of one sequence
+gist: To be home and not to have been home yet have the same chance, so the first return is a difference of two
+  such chances.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. A walk can be at $0$ only after an even number of steps. By [[prob.finite.no-return]] the chance that it does not come back within $2n$ steps is $a_n$, for every $n\ge0$. A walk that comes back for the first time at the step $2n$ is one that has not come back within $2n-2$ steps, but has within $2n$. So $f_{2n}=a_{n-1}-a_n$. By [[prob.walks.at-home]](a) $a_{n-1}=\frac{2n}{2n-1}a_n$, and the second formula follows.
+
+  *Step 2.* Part (b) holds. The chance of a return within $2n$ steps is $1-a_n$, as was just said. By [[prob.walks.at-home]](b) $a_n\to0$.
+
+  *Step 3.* Part (c) holds. Let $T$ be the number of steps. It is at most $2N$. By [[prob.chance.tail-sum]] $E(T)=\sum_{t=0}^{2N-1}P(T>t)$. For $0\le k<N$ the event $T>2k$ says that the walk has not come back within $2k$ steps. It has the chance $a_k$. The event $T>2k+1$ is the same event, since the walk is not at $0$ after an odd number of steps. So $E(T)=2(a_0+\cdots+a_{N-1})$, and this is $4Na_N$ by [[prob.walks.at-home]](c). As $na_n^2$ increases, $Na_N^2\ge a_1^2=\frac14$, so $4Na_N\ge2\sqrt N$. The time of the first return is at least $T$ for every $N$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: prob.walks.first-return
+requires:
+- atom: prob.finite.no-return
+  capability: apply
+  reason: It gives the chance that the walk has not come back within 2n steps.
+- atom: prob.walks.at-home
+  capability: apply
+  reason: It gives the size of the chance to be level, and the sum of these chances.
+- atom: prob.chance.tail-sum
+  capability: apply
+  reason: A mean time is the sum of the chances of waiting longer.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The first return
+- id: s2
+  output: Part (b) holds.
+  title: It is certain
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The mean time
+lean:
+  path: lean/Arche/Lessons/Next/N12Walks/FirstReturn.lean
+  declaration: Arche.Lessons.Next.N12Walks.FirstReturn.first_return
+  scope: All three parts, for the walk made from any infinite sequence of independent fair tosses on a probability
+    space, by the steps of the prose. The path counts in the certificate of prob.finite.no-return are first turned
+    into chances for this walk. The mean in (c) is the expectation of the stopped time, computed as the sum of the
+    chances P(T > t). The unstopped time, with the value infinity if there is no return, has an infinite expectation.
+    It is also proved that the walk returns almost surely.

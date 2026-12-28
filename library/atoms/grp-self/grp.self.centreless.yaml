@@ -1,0 +1,33 @@
+id: grp.self.centreless
+kind: statement
+cluster: grp-self
+status: draft
+title: When the symmetries have only their own conjugations
+gist: For a group with trivial centre the automorphism group is complete exactly when its automorphisms keep the
+  inner ones, and for a simple group that is not abelian this always holds.
+body: |-
+  Let $G$ be a group with trivial centre, $A=\operatorname{Aut}(G)$ and $I=\operatorname{Inn}(G)$.
+
+  (a) Only the identity of $A$ commutes with all elements of $I$. In particular the centre of $A$ is trivial.
+
+  (b) $A$ is complete if and only if $I$ is characteristic in $A$.
+
+  (c) If $G$ is simple and not abelian, then $A$ is complete.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.complete-group
+  capability: read
+  reason: Complete means that the centre is trivial and every automorphism is a conjugation.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: A characteristic subgroup is kept by every automorphism.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (c) is about simple groups.
+relations:
+- relation: uses
+  target: grp.homs.inner-automorphisms
+  reason: An automorphism conjugates the conjugation by an element into the conjugation by its image.

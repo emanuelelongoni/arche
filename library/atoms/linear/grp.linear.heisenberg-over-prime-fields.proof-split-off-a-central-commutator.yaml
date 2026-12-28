@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof B of the power formula: split off a central commutator.**
+  **Proof of the power formula: split off a central commutator.**
 
   *Idea.* Write $(a, b, c)$ as a product $uw$ of two elements whose own powers are obvious, and use the rule for $(uw)^k$ that holds whenever the commutator of $u$ and $w$ commutes with both.
 
@@ -42,3 +42,11 @@ requires:
 - atom: grp.linear.heisenberg-triple-laws
   capability: apply
   reason: Factor a triple into two elements with a central commutator and compute the power of each factor.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/CentralCommutator.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.CentralCommutator.powerFormula
+  scope: The power formula for every commutative ring R, every natural number k and all a, b, c, with the binomial
+    coefficient a natural number cast into R. First the general rule in any group, (uw)^k = u^k w^k d^(k choose
+    2) when d = [w,u] commutes with u and w (lemmas move and generalRule, both by induction as in the prose), then
+    the factorisation (a,b,c) = (a,0,0)(0,b,c-ab) with d = (0,0,-ab), the powers of the two factors, and k² - k
+    = 2 (k choose 2). It does not use the induction on the exponent of the other proof.

@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B of the theorem on commuting generators: check on generators twice.**
+  **Proof of the theorem on commuting generators: check on generators twice.**
 
   *Idea.* Apply part 2 of [[grp.foundations.check-on-generators]] once to move from "commutes with the generators" to "commutes with everything generated", and a second time with the roles reversed. No word is written down for part 1.
 
@@ -16,17 +16,17 @@ source:
   last: 299
 cited_uses:
 - atom: grp.foundations.check-on-generators
-  citation: '[[grp.foundations.check-on-generators]] (parts 1 and 2), [[grp.foundations.generated-subgroup]]
-    (part 3), [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]].'
+  citation: '[[grp.foundations.check-on-generators]] (parts 1 and 2), [[grp.foundations.generated-subgroup]] (part
+    3), [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]].'
 - atom: grp.foundations.generated-subgroup
-  citation: '[[grp.foundations.check-on-generators]] (parts 1 and 2), [[grp.foundations.generated-subgroup]]
-    (part 3), [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]].'
+  citation: '[[grp.foundations.check-on-generators]] (parts 1 and 2), [[grp.foundations.generated-subgroup]] (part
+    3), [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]].'
 - atom: grp.foundations.inverse-of-product
-  citation: '[[grp.foundations.check-on-generators]] (parts 1 and 2), [[grp.foundations.generated-subgroup]]
-    (part 3), [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]].'
+  citation: '[[grp.foundations.check-on-generators]] (parts 1 and 2), [[grp.foundations.generated-subgroup]] (part
+    3), [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]].'
 - atom: grp.foundations.laws-of-exponents
-  citation: '[[grp.foundations.check-on-generators]] (parts 1 and 2), [[grp.foundations.generated-subgroup]]
-    (part 3), [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]].'
+  citation: '[[grp.foundations.check-on-generators]] (parts 1 and 2), [[grp.foundations.generated-subgroup]] (part
+    3), [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]].'
 proves: grp.foundations.generated-by-commuting
 scope_review: reconciled
 references:
@@ -38,15 +38,21 @@ references:
 - grp.foundations.subgroup-tests
 annotations:
   uses_note:
-  - '[[grp.foundations.check-on-generators]] (parts 1 and 2), [[grp.foundations.generated-subgroup]] (part
-    3), [[grp.foundations.inverse-of-product]], [[grp.foundations.laws-of-exponents]].'
+  - '[[grp.foundations.check-on-generators]] (parts 1 and 2), [[grp.foundations.generated-subgroup]] (part 3), [[grp.foundations.inverse-of-product]],
+    [[grp.foundations.laws-of-exponents]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.check-on-generators
+  citation: What commutes with all of $S$ commutes with all that $S$ generates. This is used first for an element
+    of $S$, and then for any element $y$ of $\langle S\rangle$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.commuting-with-generators
   capability: apply
-  reason: Extend commutation from each generator to every generated element, then from each generated
-    element back across the generating set.
+  reason: Extend commutation from each generator to every generated element, then from each generated element back
+    across the generating set.
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Use the power-product description and minimality to identify the subgroup of collected products.
@@ -62,3 +68,11 @@ requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
   reason: Use the identity and closure of the collected products to show that they form a subgroup.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CommutingGenerators.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CommutingGenerators.centralise_twice
+  scope: For a set S of pairwise commuting elements of any group, the generated subgroup is abelian, its elements
+    are exactly the products of integer powers of distinct elements of S, and for finite S = {a_1, ..., a_r} they
+    are the products a_1^k_1 ... a_r^k_r, with the additive version in an abelian group. Part 1 checks on generators
+    twice through centralisers; part 2 shows that the products of powers form a subgroup, collecting exponents with
+    finitely supported functions. The remark on two elements of S_3 belongs to another atom and is left out.

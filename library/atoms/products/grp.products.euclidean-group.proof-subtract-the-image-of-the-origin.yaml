@@ -60,12 +60,12 @@ references:
 - grp.products.semidirect-relabel-factors
 annotations:
   uses_note:
-  - '[[grp.linear.orthogonal-group]], [[grp.homs.kernel-normal]], [[grp.products.semidirect-decomposition]],
-    [[grp.products.internal-semidirect-product]], [[grp.products.semidirect-relabel-factors]].'
+  - '[[grp.linear.orthogonal-group]], [[grp.homs.kernel-normal]], [[grp.products.semidirect-decomposition]], [[grp.products.internal-semidirect-product]],
+    [[grp.products.semidirect-relabel-factors]].'
   packaging:
-  - Direct. One proof is given. Another route to step 3 shows first that an isometry carries the point
-    dividing a segment in a given ratio to the point dividing the image segment in the same ratio; it
-    reaches the same linear map and the rest of the proof is unchanged, so it is not written out.
+  - Direct. One proof is given. Another route to step 3 shows first that an isometry carries the point dividing
+    a segment in a given ratio to the point dividing the image segment in the same ratio; it reaches the same linear
+    map and the rest of the proof is unchanged, so it is not written out.
 requires:
 - atom: grp.linear.general-linear-group-group-laws
   capability: apply
@@ -85,3 +85,11 @@ requires:
 - atom: grp.products.semidirect-relabel-factors
   capability: apply
   reason: Relabel the translation subgroup by its vectors.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsSemidirect2/EuclideanIsometries.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsSemidirect2.EuclideanIsometries.subtractTheImageOfTheOrigin
+  scope: 'All three parts for every n, with 0 allowed, for maps of which only the preservation of distances is assumed,
+    and with O(n) as the group of real matrices whose transpose is a left inverse. The proof follows the text: lengths,
+    inner products, linearity by expanding a square, the orthogonal matrix, the group of isometries, and the semidirect
+    product with the conjugation formula and the linear part. The description of E(n) as the affine bijections with
+    orthogonal matrix is included; the comparison with the separate atoms on the plane is not.'

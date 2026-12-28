@@ -1,0 +1,30 @@
+id: fld.layers.rings-of-maps
+kind: statement
+cluster: fld-layers
+status: draft
+title: Subfields are rings of maps
+gist: A ring of additive maps of a field that contains all multiplications and has finite dimension consists of
+  all maps that are linear over a subfield, and the dimension is the degree.
+body: |-
+  Let $L$ be a field, and let $\operatorname{End}(L)$ be the ring of all additive maps from $L$ to $L$, with composition as the product. For $a\in L$ let $\ell_a$ be the multiplication by $a$. A subring $A\subseteq\operatorname{End}(L)$ that contains all $\ell_a$ is a vector space over $L$, with $aT=\ell_a\circ T$.
+
+  (a) Let $A$ be such a subring of finite dimension $r$ over $L$. Then
+  $$M=\{m\in L:T(my)=m\,T(y)\text{ for all }T\in A,\ y\in L\}$$
+  is a subfield of $L$ with $[L:M]=r$, and $A$ is the ring of all maps $L\to L$ that are linear over $M$.
+
+  (b) So the subfields $M$ of $L$ with $[L:M]$ finite correspond to the subrings of $\operatorname{End}(L)$ that contain all multiplications and have finite dimension over $L$. A larger field belongs to a smaller ring.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Linear maps over a subfield are the subject of the statement.
+relations:
+- relation: generalises
+  target: fld.galois.artin
+  reason: The combinations of the automorphisms in a finite group form such a ring.
+- relation: generalises
+  target: fld.inseparable.jacobson
+  reason: Derivations that are closed under two operations generate such a ring.

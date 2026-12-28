@@ -25,6 +25,19 @@ source:
   original: true
 references: []
 proves: ana.series.abel
+techniques:
+- atom: tech.split-into-few-and-small
+  citation: The error is a weighted sum of the errors $s_n-s$ of the partial sums. Those after $N$ are at most $\varepsilon$,
+    and the finitely many others lose their weight as $x\to1$.
+  distance: 1
+  span:
+  - s2
+- atom: tech.move-it-to-the-other-side
+  citation: The $a_n$ are written as differences of partial sums. The difference is moved to the powers $x^n$, which
+    gives the factor $1-x$. So $f(x)$ is a weighted mean of the partial sums.
+  distance: 1
+  span:
+  - s1
 requires:
 - atom: ana.series.abel
   capability: read

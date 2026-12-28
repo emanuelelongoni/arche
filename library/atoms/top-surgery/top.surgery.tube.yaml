@@ -1,0 +1,44 @@
+id: top.surgery.tube
+kind: definition
+cluster: top-surgery
+status: draft
+title: A sphere in the place of a curve
+gist: Near a closed curve in a space of dimension four a point has a place along the curve and a direction, and a surgery
+  exchanges the parts of the two.
+body: |-
+  Let $S^1$ be the unit circle in $\mathbb C$, let $B=\{v\in\mathbb R^3:|v|<2\}$, and let $E=\{z\in\mathbb C:|z|<2\}$. Let $Y$ be a compact Hausdorff space in which each point has a neighbourhood homeomorphic to an open ball in $\mathbb R^4$.
+
+  *Tubes*
+
+  A *tube* in $Y$ is a map $\varphi:S^1\times B\to Y$ that is a homeomorphism onto an open subset. Its *core* is the curve $s\mapsto\varphi(s,0)$. If $Y$ is a manifold with smooth charts and $\varphi$ is a diffeomorphism onto an open subset, the tube is called *smooth*. For $0<\varepsilon\le1$ the map $(s,v)\mapsto\varphi(s,\varepsilon v)$ is a thinner tube with the same core.
+
+  *The exchange*
+
+  Let $\varphi$ be a tube and $c=\varphi(S^1\times\{0\})$ the image of its core. A point of the tube that is not on $c$ is $\varphi(s,r\omega)$ with exactly one place $s\in S^1$, one distance $r\in(0,2)$ and one direction $\omega\in S^2$. For $r\to0$ the direction loses its meaning, and the place remains. We now let the place lose its meaning. Let
+  $$Y_\varphi=(Y\setminus c)\cup S^2$$
+  as a set, where $S^2$ is a new sphere, and let
+  $$\varphi^*:E\times S^2\to Y_\varphi,\qquad\varphi^*(rs,\omega)=\varphi(s,r\omega)\ \text{ for }r>0,\qquad\varphi^*(0,\omega)=\omega.$$
+  A set $U\subseteq Y_\varphi$ is open if $U\setminus S^2$ is open in $Y\setminus c$ and $(\varphi^*)^{-1}(U)$ is open in $E\times S^2$. We say that $Y_\varphi$ arises from $Y$ by *surgery* along $\varphi$.
+
+  A sequence of points $\varphi(s_k,r_k\omega_k)$ with $r_k\to0$ and $\omega_k\to\omega$ converges in $Y_\varphi$ to $\omega$, whatever the $s_k$ do. In $Y$ the $s_k$ would decide, and not the $\omega_k$.
+
+  A thinner tube gives the same space, because it leads to the same open sets.
+
+  *Several tubes*
+
+  If the images of the tubes $\varphi_1,\ldots,\varphi_k$ are disjoint, one can do all surgeries at once or one after the other in any order. The result $Y_{\varphi_1\cdots\varphi_k}$ is the same.
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.manifold
+  capability: read
+  reason: Know manifolds with smooth charts.
+parts:
+- id: tubes
+  title: Tubes
+- id: the-exchange
+  title: The exchange
+- id: several-tubes
+  title: Several tubes

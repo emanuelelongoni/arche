@@ -1,0 +1,38 @@
+id: top.most.countable-complete.proof
+kind: proof
+cluster: top-most
+status: draft
+title: The points are too thin
+gist: The space is the union of its points, and none of them is open.
+body: |-
+  *The idea*
+
+  Baire's theorem assumes a complete metric, but its conclusion speaks only about open and closed sets.
+
+  *The argument*
+
+  *Step 1.* Suppose that $X$ has a complete metric with the same open sets. The sets $\{x\}$ with $x\in X$ are closed, there are countably many of them, and they cover $X$. By [[top.most.baire]] (b), with $U=X$, one of them contains a nonempty open set. So $\{x\}$ is open for some $x$, and $x$ is isolated, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.most.countable-complete
+requires:
+- atom: top.most.baire
+  capability: apply
+  reason: One of countably many closed sets that cover the space contains a nonempty open set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Suppose that $X$ has a complete metric with the same open sets.
+  title: Use the theorem for the points
+lean:
+  path: lean/Arche/Lessons/Next/N4Most/CountableComplete.lean
+  declaration: Arche.Lessons.Next.N4Most.CountableComplete.countable_complete
+  scope: 'The general statement and the case of the rational numbers, by the step of the prose: the one-point sets
+    are closed and cover the space, and part (b) of Baire''s theorem of Baire.lean gives an isolated point. "The
+    same open sets" is equality of the topologies.'

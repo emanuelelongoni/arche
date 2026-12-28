@@ -1,0 +1,18 @@
+id: logic.real.components
+kind: statement
+cluster: logic-real
+status: draft
+title: A semialgebraic set has finitely many components
+gist: Each cell is connected, so a set made of finitely many cells has at most as many connected components.
+body: |-
+  Let $S\subseteq\mathbb R^n$ be semialgebraic. Then $S$ has finitely many connected components, at most as many as there are cells in a cell decomposition adapted to $S$, and each component is semialgebraic.
+
+  So a single polynomial inequality $p(x)>0$ in any number of variables cuts $\mathbb R^n$ into finitely many connected pieces, while a set like $\{(x,y):y=\sin x\}\cap\{y=0\}$, which has infinitely many points, is not semialgebraic.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.real.cell-decomposition
+  capability: read
+  reason: Know cells and that semialgebraic sets are finite unions of them.

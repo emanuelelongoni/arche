@@ -3,7 +3,7 @@ kind: proof
 cluster: classification
 status: draft
 body: |-
-  **Proof B of completeness: every cyclic group is a quotient of $\mathbb{Z}$.**
+  **Proof of completeness: every cyclic group is a quotient of $\mathbb{Z}$.**
 
   *Idea.* Compare each cyclic group with one standard group, $\mathbb{Z}/n$ or $\mathbb{Z}$, instead of with each other.
 
@@ -34,3 +34,8 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Identify the cyclic group with the quotient of the integers by that kernel.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationWhatClassifyingMeans1/Cyclic.lean
+  declaration: Arche.Lessons.Astra.ClassificationWhatClassifyingMeans1.Cyclic.quotient
+  scope: Same full claim. Compares the two quotients of the integers via the first isomorphism theorem. Both kernels
+    consist of multiples of the common order, including the zero subgroup for infinite order.

@@ -1,0 +1,53 @@
+id: x.grp.self.dihedral-tower.solution
+kind: solution
+cluster: grp-self
+status: draft
+title: Halve the step
+gist: The images of a shift and of a reflection are a shift by one and any reflection, and these are reached by
+  conjugating with a shift by half an integer.
+body: |-
+  *Step 1.* Let $t(x)=x+1$ and $s(x)=-x$. They generate $D$, because $x\mapsto x+b$ is $t^b$ and $x\mapsto-x+b$ is $t^bs$. Let $f$ be an automorphism of $D$. All maps $x\mapsto-x+b$ have order $2$, and the shifts other than the identity have infinite order. So $f$ sends the group $\langle t\rangle$ of shifts to itself, and $f(t)$ generates it. Hence $f(t)(x)=x+\varepsilon$ with $\varepsilon=\pm1$. And $f(s)$ has order $2$, so $f(s)(x)=-x+k$ with $k\in\mathbb Z$.
+
+  *Step 2.* Let $u(x)=\varepsilon x+c$ with $\varepsilon=\pm1$ and $c\in\frac12\mathbb Z$. Its inverse is $x\mapsto\varepsilon(x-c)$. So
+  $$utu^{-1}(x)=x+\varepsilon,\qquad usu^{-1}(x)=-(x-c)+c=-x+2c .$$
+  Both maps lie in $D$, and so do $u^{-1}tu$ and $u^{-1}su$. So conjugation by $u$ is an automorphism of $D$. It agrees with $f$ on $t$ and $s$, hence everywhere, exactly when $\varepsilon$ is the one from Step 1 and $c=k/2$. This proves (a).
+
+  *Step 3.* So $u\mapsto(\text{conjugation by }u)$ is a bijection from $D'$ to $\operatorname{Aut}(D)$. It respects products, as in [[grp.homs.conjugation-automorphism]]. The elements of $D$ give the inner automorphisms, and $D$ has index $2$ in $D'$, the other coset being the maps with $b\in\frac12+\mathbb Z$. So $\operatorname{Inn}(D)$ has index $2$ in $\operatorname{Aut}(D)$, and $D$ is not complete. Doubling all lengths, that is conjugation by $x\mapsto2x$, is an isomorphism from $D'$ to $D$. So $\operatorname{Aut}(D)\cong D$. Therefore all groups of the sequence are isomorphic to $D$, and none is complete. $\blacksquare$
+
+  *Remarks*
+
+  The maps $g\mapsto c_g$ make each group of the sequence a subgroup of index $2$ in the next. In the picture the points $\mathbb Z$ are followed by $\frac12\mathbb Z$, then by $\frac14\mathbb Z$, and so on. One can continue the sequence beyond all finite steps, with the union of the groups so far as the next group. Thomas proved in 1985 that it then becomes constant at some step for every group with trivial centre. This is not proved here.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.self.dihedral-tower
+requires:
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by a product is the product of the conjugations.
+parts:
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $t(x)=x+1$ and $s(x)=-x$.
+  title: Where the generators go
+- id: s2
+  output: Let $u(x)=\varepsilon x+c$ with $\varepsilon=\pm1$ and $c\in\frac12\mathbb Z$.
+  title: The conjugating map
+  after:
+  - s1
+- id: s3
+  output: So $u\mapsto(\text{conjugation by }u)$ is a bijection from $D'$ to $\operatorname{Aut}(D)$.
+  title: The tower
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N2Self/DihedralTower.lean
+  declaration: Arche.Lessons.Next.N2Self.DihedralTower.solution
+  scope: 'D and D'' are groups of permutations of the real line. Certified are (a), with the converse that each
+    element of D'' gives an automorphism, and (b): Aut(D) is isomorphic to D, Inn(D) has index 2, and in the recursively
+    defined sequence every group is isomorphic to D and none is complete. The first remark is included: conjugation
+    embeds each group with index 2 in the next. The remark on the picture of the points Z, (1/2)Z, (1/4)Z is not
+    formalised.'

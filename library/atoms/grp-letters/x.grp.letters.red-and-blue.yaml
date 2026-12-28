@@ -1,0 +1,32 @@
+id: x.grp.letters.red-and-blue
+kind: problem
+cluster: grp-letters
+status: draft
+title: Two red nails and two blue ones
+gist: Find a short word that falls exactly when both nails of one colour are out.
+body: |-
+  A picture hangs on two red nails $r_1,r_2$ and two blue nails $b_1,b_2$. It is to fall exactly if both red nails or both blue nails are out, or more than these.
+
+  (a) Find a word with $8$ letters that does this, and check it.
+
+  (b) Which word does [[grp.letters.falling-rules]] (c) give, and how long is it?
+
+  (c) For three nails, find a word that falls exactly if at least two of them are out, and has $8$ letters.
+
+  *Hint.* For (a), what does it take to make $r_1r_2$ disappear?
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+requires:
+- atom: grp.letters.falling-rules
+  capability: read
+  reason: Rules for falling, and one word for each of them.
+exercises:
+- atom: grp.letters.falling-rules
+  capability: apply
+- atom: grp.letters.nails
+  capability: apply
+cue: hinted
+difficulty:
+- idea

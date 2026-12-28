@@ -1,0 +1,25 @@
+id: geo.shapes.chords
+kind: statement
+cluster: geo-shapes
+status: draft
+title: Chords of the unit circle
+gist: The direction of a chord is known from the product of its two ends, and this turns angles in a circle into
+  quotients of points.
+body: |-
+  (a) Let $x\ne y$ and $z\ne w$ be complex numbers of the absolute value $1$. Then $\dfrac{x-y}{\overline{x-y}}=-xy$. The chords $xy$ and $zw$ are parallel or on the same line if and only if $xy=zw$, and perpendicular if and only if $xy=-zw$.
+
+  (b) Let $a,b,c$ be three different complex numbers of the absolute value $1$, and let $\theta$ be an argument of $\frac{c-a}{b-a}$. Then $e^{2i\theta}=\frac cb$. So the angle under which the chord $bc$ is seen from the point $a$ of the circle is, up to half turns, half the angle under which it is seen from the centre.
+
+  (c) A triangle with the circumradius $R$ has the sides $2R\sin A$, $2R\sin B$ and $2R\sin C$, where $A,B,C$ are the angles opposite to them.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.triangles.centres
+  capability: read
+  reason: The circumcircle and its radius are used in the last part.
+relations:
+- relation: illuminates
+  target: geo.triangles.pedal.proof
+  reason: The same rule, that a point of the unit circle has its conjugate as inverse, makes that calculation possible.

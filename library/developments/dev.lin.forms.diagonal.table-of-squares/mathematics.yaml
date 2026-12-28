@@ -1,0 +1,53 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: 'For integers x, y: floor((x+y)^2/4) - floor((x-y)^2/4) = xy.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinFormsDiagonalTableOfSquares1/QuarterSquares.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares1.QuarterSquares.product
+    scope: "The two real quarter squares differ by the integer product, so their floors do too for all integer inputs."
+- id: m2
+  place: '"Where two is nothing"'
+  claim: 'Over a field with 1 + 1 = 0 every quadratic form is additive: q(v + w) = q(v) + q(w). So over the field with two elements xy is no sum a_1 l_1^2
+    + ... + a_k l_k^2 with linear functions l_i.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinFormsDiagonalTableOfSquares1/Forms.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares1.Forms.characteristicTwo
+    scope: "Uses the reading definition q(v) = b(v,v) with symmetric bilinear b. Proves additivity in characteristic two and excludes every finite weighted sum of squared linear forms for xy over F₂."
+- id: m3
+  place: '"One good vector is enough"'
+  claim: Let 1 + 1 != 0 and let e_1, ..., e_n be a basis. If q(e_i) = 0 for all i and q(e_i + e_j) = 0 for all i < j, then q = 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinFormsDiagonalTableOfSquares1/Forms.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares1.Forms.basisTest
+    scope: "Tests the basis vectors and pair sums for any linearly ordered basis in characteristic different from two, using bilinearity and symmetry."
+- id: m4
+  place: '"What the coefficients do not say"'
+  claim: If two diagonal matrices D, E are related by E = P^T D P with invertible P, then det E = (det P)^2 det D.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinFormsDiagonalTableOfSquares1/Determinant.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares1.Determinant.change
+    scope: "Determinant identity for any square matrices over a commutative ring, with no need for diagonality or invertibility."
+- id: m5
+  place: The problem "Three times as much"
+  claim: Over the rational numbers 2x^2 + 2y^2 is x^2 + y^2 in other coordinates. There is no rational solution of r^2 + s^2 = 3, so 3x^2 + 3y^2 is not
+    x^2 + y^2 in other coordinates, although 9 is a square.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinFormsDiagonalTableOfSquares1/Rational.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares1.Rational.certificate
+    scope: "Explicit rational coordinate equivalence for factor two, square determinant ratio for three, descent modulo three and both directions of non-equivalence."
+- id: m6
+  place: >-
+    What the tool "own-form" says under "What the coefficients do not say"
+  claim: >-
+    Let q(x, y) = ax^2 + 2hxy + cy^2 be a real quadratic form with the symmetric product b, let q(e) be not 0, and let f be a vector other than 0 with b(e, f) = 0. Then e, f is a basis, q(se + tf) = q(e)s^2 + q(f)t^2, and q(e)q(f) = (ac - h^2) k^2, where k is the determinant of e and f.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinFormsDiagonalTableOfSquares3/Form.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinFormsDiagonalTableOfSquares3.Form.certificate
+    scope: "For every real binary quadratic form with the given orthogonality and nonvanishing hypotheses, constructs the stated basis and proves the diagonal expression and determinant identity, including degenerate forms. Full claim."

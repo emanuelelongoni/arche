@@ -1,0 +1,76 @@
+id: ana.orbit-means.triangle-of-coins.proof
+kind: proof
+cluster: ana-orbit-means
+status: draft
+title: Cells are polynomials
+gist: The place in column i and row j is the polynomial u to the i times one plus u to the j over the field with
+  two elements, and independence of coins is linear independence.
+body: |-
+  *The idea*
+
+  Each $c(i,j)$ is a sum of coins of the row $0$. Write down which ones as the exponents of a polynomial.
+
+  *The argument*
+
+  Let $K$ be the field with two elements, and $V=K[u,u^{-1}]$ the space of the finite sums $r=\sum_kr_ku^k$ with $k\in\mathbb Z$ and $r_k\in K$. For $r\in V$ let $c(r)=\sum_kr_kc(k,0)$ modulo $2$. This is additive in $r$. The rule gives by induction on $j$
+  $$c(i,j)=c\bigl(u^i(1+u)^j\bigr),\qquad\text{because}\qquad u^i(1+u)^{j+1}=u^i(1+u)^j+u^{i+1}(1+u)^j .$$
+
+  *Step 1.* If $r_1,\ldots,r_s\in V$ are linearly independent over $K$, then $c(r_1),\ldots,c(r_s)$ are independent, and each is $0$ or $1$ with the chance $\frac12$. Only finitely many coins $c(k,0)$ occur, say $N$ of them. The map that sends their $2^N$ outcomes to $(c(r_1),\ldots,c(r_s))$ is linear over $K$. It is onto $K^s$, because its $s$ rows are linearly independent. So each value is taken by $2^{N-s}$ outcomes.
+
+  *Step 2.* Part (a) holds. Moving by $(a,b)$ replaces $c(r)$ by $c(m\,r)$ with $m=u^a(1+u)^b$. Multiplication by $m\ne0$ is linear and sends only $0$ to $0$. So a family $r_1,\ldots,r_s$ and the family $mr_1,\ldots,mr_s$ satisfy the same linear equations. By the first step the values $c(r_1),\ldots,c(r_s)$ and $c(mr_1),\ldots,c(mr_s)$ have the same joint law: choose a largest linearly independent part and express the others by it. So finitely many cells and the moved cells have the same joint law. Two finite measures that agree on the events described by finitely many cells agree on all events. The polynomials $u^i(1+u)^j$ with a fixed $j$ are linearly independent, since the $u^i$ are.
+
+  *Step 3.* Part (b) holds. First let $E$ and $F$ be described by finitely many cells. Let $V_E$ and $V_F$ be the spaces that are spanned by their polynomials. They are finite. If $mV_E$ and $V_F$ have only $0$ in common, a basis of $mV_E$ and a basis of $V_F$ are together linearly independent. By the first step the moved event and $F$ are independent, and the chance is $P(E)P(F)$. Otherwise $m\,r=s$ with $r\in V_E$ and $s\in V_F$, both not $0$. Compare the difference between the highest and the lowest exponent. For $m\,r$ it is that of $r$ plus $b$. So $r$ and $s$ determine $b$, and the lowest exponents then determine $a$. There are only finitely many pairs $(r,s)$, so this happens for finitely many $(a,b)$ only. Every event can be approximated by events that are described by finitely many cells. The passage to all events is the one in step 2 of [[ana.ergodic.mixing.proof]], since moving keeps chances by (a).
+
+  *Step 4.* Part (c) holds. In $K[u]$ we have $(1+u)^2=1+u^2$, and by induction $(1+u)^{2^n}=1+u^{2^n}$. So
+  $$u^i(1+u)^{j+2^n}=u^i(1+u)^j+u^{i+2^n}(1+u)^j .$$
+  Apply $c$. The polynomials of $(i,j)$ and $(i+2^n,j)$ are linearly independent. So the two values are independent, both are $0$ with the chance $\frac14$, and then the third is $0$ too. $\blacksquare$
+
+  *Remarks*
+
+  The three places in (c) have distances of at least $2^n$ from each other. For one map and one direction of time the question whether mixing for two sets implies the same for three was asked by Rokhlin in 1949. A survey of 2024 still calls it open.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ana.orbit-means.triangle-of-coins
+requires:
+- atom: ana.ergodic.mixing.proof
+  capability: apply
+  reason: If overlaps settle for a family of sets that approximates all sets, they settle for all sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $r_1,\ldots,r_s\in V$ are linearly independent over $K$, then $c(r_1),\ldots,c(r_s)$ are independent,
+    and each is $0$ or $1$ with the chance $\frac12$.
+  title: Independence is linear algebra
+- id: s2
+  output: Part (a) holds.
+  title: Moving is multiplication
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Two far windows
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Three places
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N14Ergodic/Triangle.lean
+  declaration: Arche.Lessons.Next.N14Ergodic.Triangle.triangle_of_coins
+  scope: All three parts, for independent fair coins on any probability space, with Laurent polynomials over the
+    field with two elements and the four steps of the prose. An event is given by a measurable set S of configurations
+    of all cells, and the moved event replaces each c(i,j) by c(i+a,j+b) in this description; that (a,b) leaves
+    every finite set is convergence along the cofinite filter. The approximation step uses the lemma behind step
+    2 of Archē's certificate of ana.ergodic.mixing.proof. The remarks (the distances of the three places, Rokhlin's
+    question) are not formalised.

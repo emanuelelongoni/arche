@@ -5,10 +5,12 @@ status: draft
 commission: the reading "why-row-rank-column-rank" of the inquiry "rank" in docs/proposals/levels (issue 1297)
 checks: dev.lin.rank.rows.thousand-rows/checks/
 mathematics: dev.lin.rank.rows.thousand-rows/mathematics.yaml
+raised: 2026-12-28
+mathematics-changed: no
 assumes: []
 ---
 
-Imagine a table with a thousand rows and a thousand columns. In row $i$ and column $j$ stands the number $(i + j)^2$. So the table holds a million numbers.
+Imagine a table of rational numbers with a thousand rows and a thousand columns, numbered from $1$. In row $i$ and column $j$ stands the number $(i + j)^2$. So the table holds a million numbers.
 
 Somebody wants to keep as few of the columns as possible, but so that every other column can be calculated from them as a combination. How many are needed? Three are enough. Look at the formula
 
@@ -43,7 +45,9 @@ The column $j$ of $BC$ is the combination of the columns of $B$ with the coeffic
 For the other direction let the columns of $B$ be a basis of the span of the columns of $A$. Each column of $A$ is a combination of them. Write its coefficients into the corresponding column of $C$. This gives $A = BC$ with width $r$. For a greater width fill up with zeros.
 :::
 
-For the table with the entries $(i + j)^2$ the rank is at most $3$. It is $3$, because the first three columns are independent: already in the first three rows, $(4, 9, 16)$, $(9, 16, 25)$ and $(16, 25, 36)$, [they satisfy no relation][^relation]. So two columns are not enough.
+For the table with the entries $(i + j)^2$ the rank is at most $3$. It is $3$, because the first three columns are independent: already in the first three rows, $(4, 9, 16)$, $(9, 16, 25)$ and $(16, 25, 36)$, [they satisfy no relation][^relation]. So [two columns are not enough][^elsewhere].
+
+[^elsewhere]: The column $j$ is the sequence of the squares, moved by $j$ places. For the whole sequence $a_n = n^2$ one finds the rule $a_{n+3} = 3a_{n+2} - 3a_{n+1} + a_n$. There is no shorter [rule of this kind](/read/dev.comb.genfun.solutions.recurrence-knows), which adds fixed multiples of the terms before and nothing else: it would be a relation between the first three columns.
 
 [^relation]: Let $x, y, z$ be the coefficients of a relation between the three columns. So $4x + 9y + 16z = 0$, $9x + 16y + 25z = 0$ and $16x + 25y + 36z = 0$. The differences of neighbouring lines are $5x + 7y + 9z = 0$ and $7x + 9y + 11z = 0$. The difference of these is $2x + 2y + 2z = 0$. So $x = -y - z$, then $2y + 4z = 0$, so $y = -2z$ and $x = z$. The first line gives $2z = 0$. So all three are $0$.
 
@@ -63,6 +67,8 @@ Its entry at $j$ is $\sum_l b_{il}c_{lj}$. So [the row $i$ of $BC$][^rows] is th
   The shaded row of the table is made from the shaded row of $B$ and all of $C$.
 
 If $A$ has rank $r$, we can choose the product with width $r$. Then $C$ has $r$ rows. So all rows of $A$ are combinations of $r$ rows. That is the whole idea: *a product is a statement about columns and a statement about rows at the same time.*
+
+::live lin-rank/own-width
 
 :::atom lin.rank.row-is-column | Row rank equals column rank
 Let $A$ be an $m$ by $n$ matrix over a field $K$. The *column rank* of $A$ is the dimension of the subspace of $K^m$ spanned by its $n$ columns. This is the rank of $A$. The *row rank* is the dimension of the subspace of $K^n$ spanned by its $m$ rows. The two numbers are equal.
@@ -96,7 +102,7 @@ What does each proof give?
 
 - The *pivots* give a method: calculate, and count. But the equality looks like a lucky property of the final shape.
 - The *product* gives the reason in one line. From $A = BC$ follows $A^{\mathsf T} = C^{\mathsf T}B^{\mathsf T}$, with the same width. So the least width does not prefer rows or columns, and the theorem is no surprise any more.
-- The *measurements* say what the rows are: the image of the dual map. For every linear map $T$ between spaces of finite dimension this gives $\dim \operatorname{im} T^* = \dim \operatorname{im} T$, before anybody has written a table.
+- The *measurements* say what the rows span: the image of the dual map. For every linear map $T$ between spaces of finite dimension this gives $\dim \operatorname{im} T^* = \dim \operatorname{im} T$, before anybody has written a table.
 
 ::proofs two-readings
 

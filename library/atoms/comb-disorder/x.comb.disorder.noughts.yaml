@@ -1,0 +1,31 @@
+id: x.comb.disorder.noughts
+kind: problem
+cluster: comb-disorder
+status: draft
+title: Noughts and crosses in high dimension
+gist: Show that a full board can lack a line in two dimensions, and that the first player can force a win if the
+  dimension is large.
+body: |-
+  Let $k\ge3$. A board of dimension $n$ has the cells $[k]^n$, where $[k]=\{1,\ldots,k\}$.
+
+  (a) Fill the cells of a square board, with $k$ rows and $k$ columns, with crosses and noughts such that each row, each column and each of the two diagonals contains both signs.
+
+  (b) Two players take turns to put their own sign into an empty cell of $[k]^n$. The first one who fills a line in the sense of [[comb.ramsey.hales-jewett]] with their own signs wins. If the board is full and there is no such line, the game is a draw. Show that for some $n$ the first player has a winning strategy.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.hales-jewett
+  capability: apply
+  reason: It excludes a full board without a line in a high dimension.
+- atom: comb.games.game
+  capability: read
+  reason: It says what a strategy is.
+relations:
+- relation: uses
+  target: comb.games.chomp
+  reason: The strategy is stolen in the same way.
+cue: unnamed
+difficulty:
+- idea

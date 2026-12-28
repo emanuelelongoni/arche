@@ -1,0 +1,30 @@
+id: top.fixed.common-time
+kind: statement
+cluster: top-fixed
+status: draft
+title: Attraction in a common time
+gist: For a continuous map and a fixed point with a compact ball around it, the point is stable and attracting exactly
+  if, for every distance, all points near it are closer than that from a common time on.
+body: |-
+  Let $X$ be a metric space, $T:X\to X$ continuous and $p$ a fixed point of $T$. Consider the following statement.
+
+  (U) There is $\delta>0$ such that for every $\varepsilon>0$ there is $N$ with $d(T^n(x),p)<\varepsilon$ for all $n\ge N$ and all $x$ with $d(x,p)<\delta$.
+
+  (a) If (U) holds, then $p$ is asymptotically stable.
+
+  (b) If $p$ is asymptotically stable and some closed ball $\{x:d(x,p)\le r\}$ with $r>0$ is compact, then (U) holds.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.fixed.words
+  capability: read
+  reason: The words stable and attracting for a map.
+- atom: top.compact.three-forms
+  capability: read
+  reason: Know compact metric spaces.
+relations:
+- relation: illuminates
+  target: top.fixed.false-attracts
+  reason: It says what is missing there.

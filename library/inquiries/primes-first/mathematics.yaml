@@ -1,0 +1,110 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: bill
+  place: 'The law "The bill must be paid"'
+  claim: 'For every whole $n \ge 1$ the sum of $\frac{\ln p}{p-1}$ over the primes $p \le n$ is more than $\ln n - 1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsPrimesFirst1/Bill.lean
+    declaration: Arche.Lessons.Astra.ClaimsPrimesFirst1.Bill.certificate
+    scope: "Strict lower bound for all positive n by counting prime powers in the factorial, retaining the extra 1/n."
+- id: account
+  place: 'The law "The account of the primes"'
+  claim: 'For every $x \ge 1$, $\left|\sum_{p \le x}\frac{\ln p}p - \ln x\right| < 3$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsPrimesFirst1/Account.lean
+    declaration: Arche.Lessons.Astra.ClaimsPrimesFirst1.Account.certificate
+    scope: "Strict absolute error below three for every real x at least one, with the sum through its floor."
+- id: how-many
+  place: 'The law "How many primes there are"'
+  claim: 'For every $x \ge 2$, $\frac13 \cdot \frac x{\ln x} \le \pi(x) \le 7 \cdot \frac x{\ln x}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsPrimesFirst1/Many.lean
+    declaration: Arche.Lessons.Astra.ClaimsPrimesFirst1.Many.certificate
+    scope: "Both explicit constants for all real x at least two, counting primes through the floor of x."
+- id: no-carry-division
+  place: 'Try division, try unique'
+  claim: 'In the world of the binary numbers with adding without carrying ($\oplus$) and the product $\circ$ that belongs to it: for all $a$ and $b \ne 0$ there are $q$, $r$ with $a = (q \circ b) \oplus r$ and $r = 0$ or $r$ shorter than $b$. Each number other than $0$ is a product of primes of this world in only one way, up to the order.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsPrimesFirst1/Binary.lean
+    declaration: Arche.Lessons.Astra.ClaimsPrimesFirst1.Binary.certificate
+    scope: "Binary digits as polynomial coefficients over ZMod 2. Digit rules, lengths, division, prime divisor lemma and uniqueness of a multiset of primes."
+- id: no-carry-count
+  place: 'The law "The law without rounding", try exact'
+  claim: 'Let $N_d$ be the number of primes of length $d$ in this world, where the length of $1$ is $0$ and that of a number with $n+1$ binary digits is $n$. Then the sum of $d \cdot N_d$ over all divisors $d$ of $n$ is $2^n$, for every $n \ge 1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsPrimesFirst1/Count.lean
+    declaration: Arche.Lessons.Astra.ClaimsPrimesFirst1.Count.certificate
+    scope: "Finiteness at each length, the exact rational count by prime powers and divisor identity via the existing irreducible polynomial count."
+- id: bricks
+  place: 'Try even, try fails'
+  claim: 'In the world of the even numbers and $1$ the bricks, those not $1$ and not a product of two smaller numbers of the world, are exactly the even numbers that are not divisible by $4$. $60 = 2 \cdot 30 = 6 \cdot 10$ has two different decompositions.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsPrimesFirst1/Bricks.lean
+    declaration: Arche.Lessons.Astra.ClaimsPrimesFirst1.Bricks.certificate
+    scope: "Classifies indecomposable members of the positive even numbers together with one, including two distinct multisets of bricks for sixty."
+- id: reciprocals
+  place: 'The law "The reciprocals of the primes"'
+  claim: 'For $2 \le y < x$ the sum of $\frac1p$ over the primes with $y < p \le x$ differs from $\ln\frac{\ln x}{\ln y}$ by at most $\frac6{\ln y}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsPrimesFirst1/Reciprocals.lean
+    declaration: Arche.Lessons.Astra.ClaimsPrimesFirst1.Reciprocals.certificate
+    scope: "Full reciprocal sum estimate on the half-open prime interval, by partial summation using the weighted estimate."
+- id: typical-omega
+  place: 'The law "The typical number", try spread, try typical'
+  claim: 'Let $A = \sum_{p \le N}\frac1p$ and let $\omega(m)$ be the number of different primes that divide $m$. Then $\sum_{m \le N}(\omega(m) - A)^2 \le 3AN$, and the share of the $m \le N$ with $|\omega(m) - A| \ge \frac A4$ is at most $\frac{48}A$.'
+  lean:
+    status: open
+- id: empty-table
+  place: 'The law "The table is nearly empty", try fewer'
+  claim: 'The number of different products $ab$ with $1 \le a, b \le N$, divided by $N^2$, tends to $0$ as $N \to \infty$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsPrimesFirst1/Table.lean
+    declaration: Arche.Lessons.Astra.ClaimsPrimesFirst1.Table.certificate
+    scope: "Cardinality of the product image of the full square divided by N squared tends to zero, via the existing multiplication table proof."
+- id: typical-divisors
+  place: 'Try rich'
+  claim: 'The average number of divisors of $1, \dots, N$ differs from $\ln N$ by at most $1$. The share of the $m \le N$ with fewer than $(\ln N)^{0.96}$ divisors tends to $1$ as $N \to \infty$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsPrimesFirst1/Divisors.lean
+    declaration: Arche.Lessons.Astra.ClaimsPrimesFirst1.Divisors.certificate
+    scope: "Mean divisor count within one of log N for every positive N. Density one strictly below the real power of log N with exponent 0.96."
+- id: large-prime-factor
+  place: 'Try bigprime'
+  claim: 'The share of the numbers up to $N$ that have a prime factor above $\sqrt N$ tends to $\ln 2$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsPrimesFirst1/Large.lean
+    declaration: Arche.Lessons.Astra.ClaimsPrimesFirst1.Large.certificate
+    scope: "Limit log 2 for the share with a prime divisor strictly above the square root via the complement of the smooth-number count."
+- id: prime-sums
+  place: 'Try pairs'
+  claim: 'For every $n \ge 1$ the numbers $1, \dots, 2n$ can be put into $n$ pairs whose sums are primes.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsPrimesFirst1/Pairs.lean
+    declaration: Arche.Lessons.Astra.ClaimsPrimesFirst1.Pairs.certificate
+    scope: "Fixed-point-free involution on 1 through 2n with prime pair sums and exactly n smaller representatives."
+- id: never-whole
+  place: 'Try whole'
+  claim: 'For $n \ge 2$ neither $1 + \frac12 + \dots + \frac1n$ is a whole number nor $n!$ a square.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsPrimesFirst1/Whole.lean
+    declaration: Arche.Lessons.Astra.ClaimsPrimesFirst1.Whole.certificate
+    scope: "Harmonic number not integral by the 2-adic valuation, and factorial not an integer square by the existing Bertrand proof, for every n at least two."
+- id: beads
+  place: 'Try beads'
+  claim: 'The numbers $M_d$ of rings of $d$ black or white beads that look different after every turn except the full one satisfy $\sum_{d \mid n}d\,M_d = 2^n$ for every $n \ge 1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsPrimesFirst1/Beads.lean
+    declaration: Arche.Lessons.Astra.ClaimsPrimesFirst1.Beads.certificate
+    scope: "Binary rings are rotation orbits of periodic streams with least period d. Each has d cuts and counting rows by least period gives the divisor identity."

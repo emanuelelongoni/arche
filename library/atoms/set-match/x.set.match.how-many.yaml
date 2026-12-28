@@ -1,0 +1,37 @@
+id: x.set.match.how-many
+kind: problem
+cluster: set-match
+status: draft
+title: As many as the points of the line, or more?
+gist: Compare the number of open sets, of rearrangements, of increasing functions and of all bijections with the
+  number of real numbers.
+body: |-
+  Which of the following sets have the size of $\mathbb R$, and which are larger?
+
+  (a) The set of all open subsets of $\mathbb R$.
+
+  (b) The set of all bijections $\mathbb N\to\mathbb N$.
+
+  (c) The set of all functions $f:\mathbb R\to\mathbb R$ with $f(x)\le f(y)$ for all $x\le y$. They may have jumps. (Such a function is continuous except at countably many points.)
+
+  (d) The set of all bijections $\mathbb R\to\mathbb R$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: set.size.continuum
+  capability: apply
+  reason: Many sets with the size of the line are listed there.
+- atom: set.size.schroeder-bernstein
+  capability: apply
+  reason: Two injective maps are enough.
+exercises:
+- atom: set.size.schroeder-bernstein
+  capability: apply
+- atom: set.size.continuum
+  capability: apply
+cue: hinted
+difficulty:
+- idea
+- coordination

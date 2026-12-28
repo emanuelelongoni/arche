@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof B of associativity: both bracketings are the reduced form of $uvw$.**
+  **Proof of associativity: both bracketings are the reduced form of $uvw$.**
 
   *Idea.* Reducing part of a word first does not change the final reduced form. Both $(u \ast v) \ast w$ and $u \ast (v \ast w)$ are reached from the one word $uvw$ by deleting inverse pairs, so both are its reduced form.
 
@@ -15,7 +15,7 @@ body: |-
 
   $$(u \ast v) \ast w = \rho(\rho(uv)\, w) = \rho(uvw) = \rho(u \rho(vw)) = u \ast (v \ast w) . \qquad \blacksquare$$
 
-  The identity, the inverses and statements 2 and 3 are proved as in the last two paragraphs of Proof A, where the inverse law may instead be read off from $u u^{-1} \sim \epsilon$ (delete the middle inverse pair $k$ times).
+  The identity, the inverses and statements 2 and 3 are proved as in the last two paragraphs of the transport proof, where the inverse law may instead be read off from $u u^{-1} \sim \epsilon$ (delete the middle inverse pair $k$ times).
 
   The same argument can be told as a quotient. The set of all words is a monoid under concatenation: associative, with identity $\epsilon$. Free equivalence is a *congruence*: if $u \sim u'$ and $v \sim v'$ then $uv \sim u'v'$, because a step turning $u$ into $u'$ is also a step turning $uv$ into $u'v$, and likewise for $v$. So the classes form a monoid, with $[u][v] = [uv]$, associative because concatenation is. By [[grp.free.reduced-words]] and [[grp.free.free-equivalence-by-reduced-form]], each class contains exactly one reduced word, and the reduced word in the class $[u][v] = [uv]$ is $\rho(uv) = u \ast v$. So $F(X)$ is this quotient monoid with each class named by its reduced word, and it inherits associativity from concatenation.
 source:
@@ -44,3 +44,10 @@ requires:
 - atom: grp.free.word-monoid
   capability: apply
   reason: Use associativity of ordinary concatenation before reducing.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords1/ReducedProduct.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords1.ReducedProduct.star_associative
+  scope: 'For reduced words u, v, w both bracketings equal the reduced form of uvw, and the product of reduced words
+    is associative. The proof follows the text: free equivalence is a congruence for concatenation, and freely equivalent
+    words have the same reduced form. The closing remarks of the text on identity, inverses and the quotient monoid
+    are not formalised here; they are not part of the statement that this proof proves.'

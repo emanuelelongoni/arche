@@ -3,7 +3,7 @@ kind: proof
 cluster: classification
 status: draft
 body: |-
-  **Proof B: count homomorphisms.**
+  **Proof: count homomorphisms.**
 
   *Idea.* A finite group is determined by how many homomorphisms there are into it from every finite group, and a direct factor multiplies those numbers by a fixed non-zero amount.
 
@@ -35,9 +35,13 @@ annotations:
 requires:
 - atom: grp.products.direct-product
   capability: apply
-  reason: Express a homomorphism into a direct product as its two component homomorphisms and multiply the
-    two counts.
+  reason: Express a homomorphism into a direct product as its two component homomorphisms and multiply the two counts.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: Partition the homomorphisms by kernel and identify the maps in each part with the injective maps
-    out of the corresponding quotient.
+  reason: Partition the homomorphisms by kernel and identify the maps in each part with the injective maps out of
+    the corresponding quotient.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrdersToAndCounting1/Cancel.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrdersToAndCounting1.Cancel.homomorphisms
+  scope: Cancels positive hom counts, counts injections by kernel induction, then proves the class injection and
+    both gnu inequalities.

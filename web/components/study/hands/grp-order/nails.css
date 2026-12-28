@@ -1,0 +1,43 @@
+.page .plate svg.nails {
+  max-width: 560px;
+  margin: 0 auto;
+}
+.nails path {
+  fill: none;
+  stroke-linejoin: round;
+}
+.nails__both {
+  stroke: var(--ink-4);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+}
+.nails__a {
+  stroke: var(--canopy);
+  stroke-width: 3;
+}
+.nails__b {
+  stroke: var(--other);
+  stroke-width: 3;
+}
+.nails__peg {
+  cursor: pointer;
+}
+.nails__peg:focus {
+  outline: none;
+}
+.nails__peg:focus-visible .hit {
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.nails__o {
+  fill: var(--ink-5);
+}
+.nails [data-in="a"] .nails__o {
+  fill: var(--canopy);
+}
+.nails [data-in="b"] .nails__o {
+  fill: var(--other);
+}
+.nails [data-in="new"] .nails__o {
+  fill: #e0a458;
+}

@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of the lemma: chase one element.**
+  **Proof of the lemma: chase one element.**
 
   *Idea.* An element of $C$ that is a product $ay$ with $a \in A_0$ and $y \in A \cap B_0$ forces $a$ into $B$, because $a = xy^{-1}$ and both $x$ and $y$ lie in $B$.
 
@@ -35,3 +35,10 @@ requires:
   capability: apply
   reason: Move the A0 factor past the C factor by conjugation to express each wing element with its representative
     in C.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/ButterflyConfiguration.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.ButterflyConfiguration.body_meets_wings_by_chasing
+  scope: Both parts for any butterfly configuration, with the wings as literal products of sets; the remark on cosets
+    is proved for left and for right cosets. As in the prose, a is moved past x by conjugation, the second order
+    of the product comes from taking inverses, and part 2 finds a = xy⁻¹ in B, with the mirror case written out.
+    The normality theorem it cites is the certificate by conjugation in the same file.

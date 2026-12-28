@@ -1,0 +1,91 @@
+id: ana.ends.basis.proof
+kind: proof
+cluster: ana-ends
+status: draft
+title: Turn the operator round
+gist: The operator has arbitrarily large eigenvalues and no greatest stretch. Its inverse is an integral with a
+  continuous kernel, and there the spectral theorem applies.
+body: |-
+  *The idea*
+
+  One would like to look for the function that $L$ stretches most. There is none, for the eigenvalues have no bound. The inverse of $L$ turns the largest into the smallest. It is integration against Green's function, a compact operator.
+
+  *The argument*
+
+  *Step 1.* We may assume that $0$ is not an eigenvalue. Choose a real $\kappa$ that is not an eigenvalue and replace $q$ by $q-\kappa w$. This subtracts $\kappa$ from each eigenvalue and changes neither the eigenfunctions nor the claim. So Green's function $G$ of [[ana.ends.green]] exists, and all $\lambda_n\ne0$.
+
+  *Step 2.* On $H=L^2([a,b])$ let $(Tg)(x)=\int_a^bk(x,s)g(s)\,ds$ with $k(x,s)=\sqrt{w(x)}\,G(x,s)\sqrt{w(s)}$. The eigenvectors of $T$ for eigenvalues different from $0$ are the multiples of $\sqrt wu_n$, for the eigenvalue $\frac1{\lambda_n}$. The kernel $k$ is continuous, real and symmetric. So $T$ is compact and self-adjoint by [[ana.hilbert.integral-operators]], after a change of the variable from $[a,b]$ to $[0,1]$. Let $Tg=\mu g$ with $\mu\ne0$ and $g\ne0$. The function $Tg$ is continuous, so $g$ may be taken continuous. Let $u(x)=\int_a^bG(x,s)\sqrt{w(s)}g(s)\,ds$. Then $u$ is admissible with $Lu=\sqrt wg$, and $\sqrt wu=Tg=\mu g$. So $Lu=\frac1\mu wu$, and $u$ is an eigenfunction. Conversely $Lu_n=\lambda_nwu_n$ gives $u_n(x)=\lambda_n\int_a^bG(x,s)w(s)u_n(s)\,ds$, and so $T(\sqrt wu_n)=\frac1{\lambda_n}\sqrt wu_n$.
+
+  *Step 3.* If $Tg=0$, then $g=0$. Let $\varphi$ have a continuous second derivative and be $0$ near $a$ and near $b$. It is admissible, so $\varphi(x)=\int_a^bG(x,s)(L\varphi)(s)\,ds$. This means $\sqrt w\varphi=Th$ with $h=\frac{L\varphi}{\sqrt w}$. So $\int_a^bg\sqrt w\bar\varphi=\langle g,Th\rangle=\langle Tg,h\rangle=0$. The function that is $1$ on an interval $J\subset(a,b)$ with $\overline J\subset(a,b)$ and $0$ elsewhere is a limit, almost everywhere, of such $\varphi$ with values in $[0,1]$. By [[ana.measure.dominated]] $\int_Jg\sqrt w=0$ for all these $J$. So $g\sqrt w=0$ almost everywhere by [[ana.lebesgue.differentiation]].
+
+  *Step 4.* Part (a) holds. By [[ana.hilbert.spectral]] the normed eigenvectors of $T$ for eigenvalues different from $0$, together with the kernel of $T$, span a dense subspace, and the kernel is $0$. So the functions $\sqrt wu_n$ are an orthonormal basis of $H$. The map $f\mapsto\sqrt wf$ carries the space in (a) to $H$ and keeps inner products. Use [[ana.hilbert.orthonormal]].
+
+  *Step 5.* Part (b) holds. Let $h=\frac{Lf}{\sqrt w}$, a continuous function, and let $h_n=\int_a^bh\sqrt wu_n=\int_a^bu_n\,Lf$ be its coefficients. By [[ana.ends.identity]] (b) $h_n=\int_a^bf\,Lu_n=\lambda_nc_n$. For fixed $x$ the numbers $\frac{u_n(x)}{\lambda_n}=\int_a^bG(x,s)\sqrt{w(s)}\cdot\sqrt{w(s)}u_n(s)\,ds$ are the coefficients of the function $s\mapsto G(x,s)\sqrt{w(s)}$. So by [[ana.hilbert.orthonormal]] $\sum_n\frac{u_n(x)^2}{\lambda_n^2}=\int_a^bG(x,s)^2w(s)\,ds\le C$ with a number $C$ that does not depend on $x$. By the inequality of Cauchy and Schwarz
+  $$\sum_{n>N}|c_nu_n(x)|=\sum_{n>N}|h_n|\frac{|u_n(x)|}{|\lambda_n|}\le\Bigl(\sum_{n>N}|h_n|^2\Bigr)^{1/2}\sqrt C,$$
+  and this tends to $0$ uniformly in $x$. So the series has a continuous sum. By (a) it is equal to $f$ almost everywhere, and so everywhere. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+proves: ana.ends.basis
+requires:
+- atom: ana.ends.basis
+  capability: read
+  reason: Know the claim.
+- atom: ana.ends.green
+  capability: apply
+  reason: Write the inverse as an integral.
+- atom: ana.ends.identity
+  capability: apply
+  reason: Move the operator to the other factor.
+- atom: ana.hilbert.integral-operators
+  capability: apply
+  reason: See that the integral is a compact operator.
+- atom: ana.hilbert.spectral
+  capability: apply
+  reason: Find a basis of eigenvectors.
+- atom: ana.hilbert.orthonormal
+  capability: apply
+  reason: Pass from a basis to series.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Pass from smooth functions to an interval.
+- atom: ana.lebesgue.differentiation
+  capability: apply
+  reason: A function with integral zero over each interval is zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that $0$ is not an eigenvalue.
+  title: Shift the tones
+- id: s2
+  output: On $H=L^2([a,b])$ let $(Tg)(x)=\int_a^bk(x,s)g(s)\,ds$ with $k(x,s)=\sqrt{w(x)}\,G(x,s)\sqrt{w(s)}$.
+  title: The inverse has the same shapes
+  after:
+  - s1
+- id: s3
+  output: If $Tg=0$, then $g=0$.
+  title: Nothing is lost
+  after:
+  - s1
+- id: s4
+  output: Part (a) holds.
+  title: A basis
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Uniform convergence
+  after:
+  - s1
+  - s4
+lean:
+  path: lean/Arche/Lessons/Astra/AnaEndsTwoEnds2/Basis.lean
+  declaration: Arche.Lessons.Astra.AnaEndsTwoEnds2.Basis.certificate
+  scope: Normalized real eigenfunctions in weighted L² modulo a.e. equality, realized by square-root multiplication.
+    Hilbert basis, mean-square expansion, Parseval, absolute and uniform convergence for admissible functions.

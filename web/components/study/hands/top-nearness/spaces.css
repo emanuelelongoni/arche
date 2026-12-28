@@ -1,0 +1,251 @@
+/* A strip of pixels: the set, and under it the pixels around which it lies. */
+.pixels {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+  margin: 2px 0 14px;
+}
+.pixels button {
+  height: 46px;
+  padding: 0;
+  font: inherit;
+  font-feature-settings: "lnum";
+  color: var(--ink-3);
+  background: var(--air-2);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.pixels button:hover {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+.pixels button[aria-pressed="true"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.pixels i {
+  height: 14px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--canopy) 9%, transparent);
+}
+.pixels i[data-in] {
+  background: var(--moss);
+}
+.pixels i[data-in="lost"] {
+  background: #f3cf9f;
+}
+
+/* Sets of real numbers, drawn on a line. */
+.art .numbers {
+  stroke: var(--canopy);
+  stroke-width: 6;
+}
+.art .numbers--frac {
+  stroke-dasharray: 2 4;
+}
+.art .numbers--rest {
+  stroke-dasharray: 4 2;
+}
+.art .numbers--two {
+  stroke: var(--other);
+}
+.art circle.numbers {
+  fill: var(--canopy);
+  stroke: none;
+}
+.art circle.numbers--two {
+  fill: var(--other);
+}
+.art circle.numbers--no {
+  fill: var(--field);
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.art circle.numbers--no.numbers--two {
+  stroke: var(--other);
+}
+.art .press {
+  cursor: pointer;
+  outline: none;
+}
+.art .press .area {
+  fill: transparent;
+}
+.art .press:hover .area {
+  fill: color-mix(in srgb, var(--moss) 22%, transparent);
+}
+.art .press:focus-visible .area {
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+
+@media (max-width: 720px) {
+  .plate .numbers__edit text {
+    font-size: 30px;
+  }
+}
+
+/* Arrows between the points of a finite space. */
+.art .slot {
+  fill: none;
+  stroke: var(--ink-5);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+}
+.art .slot__hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 24;
+}
+.art .press:hover .slot__hit,
+.art .press:focus-visible .slot__hit {
+  stroke: color-mix(in srgb, var(--moss) 26%, transparent);
+}
+.art .slot--on {
+  stroke: var(--canopy);
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+.art .slot--new {
+  stroke: var(--other);
+}
+.art .place {
+  fill: var(--air-2);
+  stroke: var(--ink-4);
+  stroke-width: 1.5;
+}
+.art .place--limit {
+  fill: #f3cf9f;
+}
+
+/* Subsets of three points, as cards. */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0 16px;
+}
+.cards button,
+.cards span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  height: 46px;
+  padding: 0 12px;
+  font: inherit;
+  font-feature-settings: "lnum";
+  color: var(--ink-3);
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+}
+.cards button {
+  cursor: pointer;
+}
+.cards button:hover {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+.cards button[aria-pressed="true"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.cards span {
+  height: 36px;
+  color: var(--ink);
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+.cards span[data-new] {
+  background: #f3cf9f;
+  box-shadow: none;
+}
+
+/* Figures of seven strokes. */
+.art .stroke {
+  stroke: var(--ink-5);
+  stroke-width: 2;
+  stroke-dasharray: 2 6;
+}
+.art .stroke--gate {
+  stroke: var(--canopy);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: none;
+}
+.art .stroke--free {
+  stroke: var(--other);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: none;
+}
+.art .corner--gate {
+  fill: var(--canopy);
+}
+.art .corner--free {
+  fill: var(--field);
+  stroke: var(--other);
+  stroke-width: 4;
+}
+.display {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 14px;
+}
+.display button {
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.display button:hover {
+  background: var(--air-2);
+}
+.display svg {
+  display: block;
+  height: 44px;
+  margin: 0 auto;
+}
+.display path {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.display [data-same] {
+  background: var(--canopy-tint);
+}
+.display [data-same] path {
+  stroke: var(--canopy-deep);
+}
+
+/* The sets that have come up in the game. */
+.page .plate .fourteen {
+  display: grid;
+  grid: repeat(7, 30px) / auto-flow minmax(0, 1fr);
+  gap: 2px 34px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+.page .fourteen li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  box-shadow: inset 0 -1px 0 var(--rule);
+}
+.fourteen li[data-now] {
+  background: var(--air-2);
+}
+.fourteen svg {
+  max-height: 26px;
+}
+@media (max-width: 720px) {
+  .page .plate .fourteen {
+    gap: 2px 10px;
+  }
+}

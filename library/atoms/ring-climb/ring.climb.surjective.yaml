@@ -1,0 +1,23 @@
+id: ring.climb.surjective
+kind: statement
+cluster: ring-climb
+status: draft
+title: Onto means one to one if nothing climbs for ever
+gist: If every climb of submodules stops, then a linear map of the module onto itself is injective.
+body: Let $R$ be a ring with $1$ and $M$ a left $R$-module such that every sequence $N_1\subseteq N_2\subseteq\cdots$
+  of submodules becomes constant. Then every surjective linear map $f:M\to M$ is injective.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: Linear maps of a module to itself.
+relations:
+- relation: same-idea-as
+  target: grp.series.max-normal-implies-hopfian
+  reason: There normal subgroups take the place of submodules, and the proof is the same.
+- relation: contrasts-with
+  target: lin.exterior.surjective-injective
+  reason: There the module is R^n over a commutative ring R, and nothing is assumed about chains.

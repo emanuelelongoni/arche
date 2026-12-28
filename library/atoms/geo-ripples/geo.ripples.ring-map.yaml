@@ -1,0 +1,35 @@
+id: geo.ripples.ring-map
+kind: definition
+cluster: geo-ripples
+status: draft
+title: Rings drawn on a square
+gist: A map that repeats itself in both directions bends a square with glued sides into space, and a two by two
+  matrix at each point says what it does to lengths.
+body: |-
+  A *ring map* is a continuously differentiable map $F:\mathbb R^2\to\mathbb R^3$ with $F(x+z)=F(x)$ for all $x\in\mathbb R^2$ and $z\in\mathbb Z^2$. So $F$ is known from its values on the square $[0,1]^2$, and it takes the same values at opposite points of opposite sides. The points $x$ and $x+z$ with $z\in\mathbb Z^2$ count as one point of the *square ring* $\mathbb R^2/\mathbb Z^2$.
+
+  The *matrix of lengths* of $F$ is the symmetric matrix
+  $$g_F(x)=DF(x)^{\mathsf T}DF(x)=\begin{pmatrix}|F_u|^2&\langle F_u,F_v\rangle\\\langle F_u,F_v\rangle&|F_v|^2\end{pmatrix},$$
+  where $F_u$ and $F_v$ are the partial derivatives at $x$. For every $w\in\mathbb R^2$ we have $|DF(x)w|^2=w^{\mathsf T}g_F(x)w$.
+
+  - $F$ is *immersed* if $F_u$ and $F_v$ are linearly independent at every point, that is, if $g_F(x)$ is positive definite for every $x$. Then they span the *tangent plane* at $x$. It turns without jumps, since $F_u$ and $F_v$ are continuous.
+  - $F$ is *without crossings* if $F(x)=F(y)$ holds only for $x-y\in\mathbb Z^2$. Then $F$ gives a homeomorphism from the square ring onto $F(\mathbb R^2)$, by [[top.built.recognise]].
+  - $F$ *keeps lengths* if $g_F(x)=I$ for every $x$.
+
+  A *flat ring in space* is a ring map that is without crossings and keeps lengths. *Smooth* means that partial derivatives of all orders exist. For matrices, $\|A\|$ is the largest value of $|Aw|$ for $|w|=1$.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.total-derivative
+  capability: read
+  reason: A ring map has a derivative $DF(x)$ at each point.
+- atom: top.built.recognise
+  capability: apply
+  reason: See that a ring map without crossings is a copy of the square ring in space.
+relations:
+- relation: specialises
+  target: geo.surfaces.patch
+  reason: An immersed ring map with three continuous derivatives is a patch near each point, and its matrix of lengths
+    is the first fundamental form.

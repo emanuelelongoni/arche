@@ -1,0 +1,81 @@
+id: logic.complexity.sum-check.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: A lie has to survive a random point
+gist: Two different polynomials of degree d agree at no more than d points, so a false claim is almost surely followed
+  by a false claim.
+body: |-
+  *The idea*
+
+  In each round the claim about a sum over $n$ variables is replaced by a claim about a sum over one variable less. The new claim is the old one at a random point. If the old one is false, the new one is almost surely false too. At the end there is no sum left, and the verifier can look for itself.
+
+  *The argument*
+
+  For $r_1,\ldots,r_{i-1}\in F$ let
+  $$g_i(T)=\sum_{x_{i+1},\ldots,x_n\in\{0,1\}}g(r_1,\ldots,r_{i-1},T,x_{i+1},\ldots,x_n)\in F[T].$$
+  This polynomial has a degree of at most $d$. Let $(\ast_i)$ for $0\le i\le n$ be the claim that the sum of $g(r_1,\ldots,r_i,x_{i+1},\ldots,x_n)$ over all $x_{i+1},\ldots,x_n\in\{0,1\}$ is $a_i$. So $(\ast_0)$ is $(\ast)$, and $(\ast_n)$ says $g(r_1,\ldots,r_n)=a_n$. For $i\ge1$ the claim $(\ast_i)$ says $g_i(r_i)=a_i$, and $(\ast_{i-1})$ says $g_i(0)+g_i(1)=a_{i-1}$.
+
+  *Step 1.* Part (a) holds. The prover sends $h_i=g_i$ in each round. Then $a_i=g_i(r_i)$, so $(\ast_i)$ is true for all $i$, and the verifier never finds a contradiction.
+
+  *Step 2.* If $(\ast_{i-1})$ is false and the verifier does not reject in round $i$, then $(\ast_i)$ is true with a probability of at most $\frac dq$. We have $h_i(0)+h_i(1)=a_{i-1}\ne g_i(0)+g_i(1)$, so $h_i\ne g_i$. The claim $(\ast_i)$ says $g_i(r_i)=h_i(r_i)$. So $r_i$ is a root of $h_i-g_i$, a polynomial of a degree of at most $d$ that is not $0$. It has at most $d$ roots by [[ring.poly.root-bound]]. Both polynomials are fixed before $r_i$ is chosen.
+
+  *Step 3.* Part (b) holds. If $(\ast_0)$ is false and the verifier accepts, then $(\ast_n)$ is true. So there is a first $i$ for which $(\ast_i)$ is true. For each $i$ this happens with a probability of at most $\frac dq$ by the second step. Add these $n$ bounds.
+
+  *Step 4.* Part (c) holds. The value $h_i(r)$ is computed with $d$ multiplications and $d$ additions by the scheme of Horner, $h_i(1)$ is a sum of $d+1$ coefficients, and $h_i(0)$ is a coefficient. Then there is one more addition and one comparison. These are at most $3d+2$ operations in each round. $\blacksquare$
+
+  *Remarks*
+
+  The random numbers $r_i$ may be sent openly. Shamir extended the method and proved that $\mathbf{IP}$ consists of all problems that can be decided with a polynomial amount of space. This is quoted here and not proved.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.complexity.sum-check
+requires:
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Use that a nonzero polynomial of degree d has at most d roots in a field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The honest prover ;
+- id: s2
+  output: If $(\ast_{i-1})$ is false and the verifier does not reject in round $i$, then $(\ast_i)$ is true with
+    a probability of at most $\frac dq$.
+  title: A false claim stays false ;
+- id: s3
+  output: Part (b) holds.
+  title: The probability of an error
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The work of the verifier ;
+hypotheses:
+- hypothesis: the degree of g in each variable is at most d
+  used_in:
+  - s1
+  - s2
+- hypothesis: the numbers r are chosen after the polynomials are sent
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Complexity/SumCheck.lean
+  declaration: Arche.Lessons.Complexity.SumCheck.certificate
+  scope: 'g is an MvPolynomial over a finite field with degree at most d in each variable, rounds are counted from
+    0, r : Fin n → F is uniform and the probability is a count over the q^n choices; a prover is an arbitrary function
+    of the earlier r''s sending polynomials of degree at most d (a randomized prover is a mixture of these and not
+    treated separately). (a) the honest prover of step 1; (b) step 2 per round (for fixed other r_j, r_i is a root
+    of the nonzero h_i - g_i, bounded by the certified root bound Arche.RightDivision.bound) and step 3 by the first
+    false claim followed by a true one, giving at most n d q^(n-1) accepted choices; (c) is a count of operations
+    in an explicit model of one round (Horner 2d, sum of coefficients d, one addition, one comparison: 3d+2) with
+    n(3d+2) ≤ 4nd+4n.'

@@ -1,0 +1,77 @@
+/* A run, and the window that slides along it. */
+.art .window-km {
+  fill: color-mix(in srgb, var(--other) 14%, transparent);
+}
+.art .halfkm {
+  fill: color-mix(in srgb, var(--moss) 55%, transparent);
+}
+.art .over-bar {
+  fill: var(--ink);
+}
+.art .shown {
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.art .lamppost {
+  stroke: var(--fruit);
+  stroke-width: 3;
+}
+.art .tale {
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.art .unlit {
+  fill: var(--air-2);
+  stroke: var(--ink-4);
+}
+.art .post-key {
+  cursor: pointer;
+}
+.art .post-key:focus {
+  outline: none;
+}
+.art .post-key:focus-visible .hit {
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+/* A function without an end, or with one value moved. */
+.art .missing {
+  fill: var(--field);
+  stroke: var(--canopy);
+  stroke-width: 2;
+  pointer-events: none;
+}
+/* It leads from a point of the graph to the mark above it, so that the point itself stays in sight. */
+.art .hit-line {
+  stroke: var(--fruit);
+  stroke-width: 2;
+  pointer-events: none;
+}
+/* The value that a function has at a jump. */
+.art .taken {
+  fill: var(--canopy);
+  pointer-events: none;
+}
+.art .crowned {
+  fill: none;
+  stroke: var(--fruit);
+  stroke-width: 3;
+  pointer-events: none;
+}
+/* The marks of the ruler, and the dust of a wild graph. */
+.art .tooth {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 1.6;
+}
+.art .tooth-own {
+  stroke: var(--other);
+  stroke-width: 4;
+}
+.art .dust {
+  fill: none;
+  stroke: var(--moss);
+  stroke-width: 4;
+  stroke-linecap: round;
+}

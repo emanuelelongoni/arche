@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A of the main theorem: order by order.**
+  **Proof of the main theorem: order by order.**
 
   *Idea.* An order below $60$ that is not prime falls to one of four arguments: a group of prime power order has a centre; most orders are forced at some prime; at $12$, $24$, $36$ and $48$ the action on the Sylow subgroups has too small an image; and at $30$ and $56$ elements are counted. The table [[grp.sylow.eg-table-below-60]] names the argument for each order.
 
@@ -88,6 +88,17 @@ annotations:
     [[grp.sylow.order-30]], [[grp.sylow.mersenne-order]].'
   packaging:
   - Contradiction, by cases on the order.
+techniques:
+- atom: tech.narrow-the-sylow-count
+  citation: The number $n_p$ divides the index of a Sylow $p$-subgroup and is 1 modulo $p$. For most composite orders
+    below 60, some prime $p$ leaves only $n_p = 1$, so that Sylow subgroup is normal.
+  distance: 2
+  span: whole
+- atom: tech.compare-the-order-with-n-factorial
+  citation: At orders 12, 24 and 48 there may be 3 Sylow 2-subgroups, and at 36 there may be 4 Sylow 3-subgroups.
+    The group order does not divide $3!$ or $4!$, so the action on them has a kernel.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
@@ -112,11 +123,18 @@ requires:
   reason: A Sylow count of one produces a proper normal subgroup.
 - atom: grp.sylow.sylow-count-factorial
   capability: apply
-  reason: For the remaining possible counts at those orders, the permutation representation must have
-    nontrivial kernel.
+  reason: For the remaining possible counts at those orders, the permutation representation must have nontrivial
+    kernel.
 - atom: grp.sylow.order-30
   capability: apply
   reason: The order-thirty theorem supplies a normal subgroup of order three.
 - atom: grp.sylow.mersenne-order
   capability: apply
   reason: The case k=3 supplies a normal Sylow subgroup in order fifty-six.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/NoSimpleGroupBelowSixty.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.NoSimpleGroupBelowSixty.order_by_order
+  scope: 'A finite simple group of order below 60 has prime order, is cyclic and is abelian. The proof follows steps
+    (a) to (f): prime powers by the centre and Cauchy''s theorem, forced orders, the action on the Sylow subgroups
+    at 12, 24, 48 and 36, a normal subgroup of order 3 at 30, a count of elements at 56. The cited theorem on order
+    30 is proved through a normal subgroup of order 15, which comes from Burnside''s transfer theorem in Mathlib.'

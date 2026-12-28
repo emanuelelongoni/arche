@@ -3,7 +3,7 @@ kind: proof
 cluster: extensions
 status: draft
 body: |-
-  **Proof B of the Schur–Zassenhaus theorem: let $G$ act on classes of transversals.**
+  **Proof of the Schur–Zassenhaus theorem: let $G$ act on classes of transversals.**
 
   *Idea.* Let $G$ act on the set of all transversals of $A$ by left multiplication. Measure the difference of two transversals by one element of $A$, and call two transversals equivalent when the difference is $e$. Then $A$ moves the classes by $n$-th powers, which coprimality makes a regular action; so the stabiliser of a class meets every coset of $A$ once, and is a complement.
 
@@ -81,19 +81,24 @@ requires:
   reason: Identify a transversal by its choice of one element from each coset of the abelian kernel.
 - atom: grp.actions.action
   capability: apply
-  reason: Descend the translation action to equivalence classes of transversals after checking invariance of
-    their difference.
+  reason: Descend the translation action to equivalence classes of transversals after checking invariance of their
+    difference.
 - atom: grp.extensions.order-kills-cohomology
   capability: apply
-  reason: Use invertibility of the quotient-order power map to make the abelian kernel act regularly on those
-    classes.
+  reason: Use invertibility of the quotient-order power map to make the abelian kernel act regularly on those classes.
 - atom: grp.actions.stabiliser
   capability: apply
-  reason: Obtain a complement as a point stabiliser with trivial intersection with the kernel and recognise
-    all complements as such stabilisers.
+  reason: Obtain a complement as a point stabiliser with trivial intersection with the kernel and recognise all
+    complements as such stabilisers.
 - atom: grp.actions.stabilisers-conjugate
   capability: apply
   reason: Conjugate the complements along the orbit by elements of the abelian kernel.
 - atom: grp.solvable.complement-of-normal-hall-subgroup-by-order
   capability: apply
   reason: Identify all complements by their order.
+lean:
+  path: lean/Arche/Lessons/Astra/ExtensionsDerivationsAndSchurZassenhaus1/Hall.lean
+  declaration: Arche.Lessons.Astra.ExtensionsDerivationsAndSchurZassenhaus1.Hall.transversals
+  scope: For finite groups with abelian normal Hall subgroup, existence, conjugacy by a kernel element and characterization
+    by order via the regular action on transversal classes. Uses inverse representatives for the right-action library
+    API.

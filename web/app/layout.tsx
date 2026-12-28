@@ -8,6 +8,7 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 import "./reading.css";
 import "./study.css";
+import "./hands.css";
 import "./days.css";
 import Counted from "../components/Counted";
 import { Foot } from "../components/foot/Foot";

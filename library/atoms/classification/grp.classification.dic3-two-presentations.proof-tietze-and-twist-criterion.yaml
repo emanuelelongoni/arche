@@ -3,7 +3,7 @@ kind: proof
 cluster: classification
 status: draft
 body: |-
-  **Proof B: Tietze moves, and the criterion for the twist family.**
+  **Proof: Tietze moves, and the criterion for the twist family.**
 
   *Idea.* Rewrite one presentation into the other by adding a generator and deleting one. For the order, recognise $G_2$ as a member of the family $x^m = y^n = e$, $y x y^{-1} = x^t$, whose order is known to be $mn$ when $t^n \equiv 1 \pmod m$; then compute in its normal form.
 
@@ -49,8 +49,8 @@ annotations:
 requires:
 - atom: grp.free.tietze
   capability: apply
-  reason: Add and remove generators and implied relations while preserving the presented group and tracking
-    the stated substitutions.
+  reason: Add and remove generators and implied relations while preserving the presented group and tracking the
+    stated substitutions.
 - atom: grp.free.metacyclic-by-generators
   capability: apply
   reason: Get the order and distinct normal forms in the second presentation once the twist satisfies the modular
@@ -58,3 +58,9 @@ requires:
 - atom: grp.classification.twist-determines-the-group
   capability: apply
   reason: Compute products in the second presentation to determine its involutions and centre.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationFiveGroupsOfOrder1/Tietze.lean
+  declaration: Arche.Lessons.Astra.ClassificationFiveGroupsOfOrder1.Tietze.certificate
+  scope: Both presentations with both generator maps, orders, normal forms, noncommutativity, unique involution
+    and centre. Checks the Tietze changes on solutions in every group, proves the needed twist criterion for 3,4,2
+    by its permutation model and uses the G₂ multiplication law.

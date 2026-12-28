@@ -20,8 +20,7 @@ source:
   last: 578
 cited_uses:
 - atom: grp.permutations.order-from-cycle-type
-  citation: '[[grp.permutations.order-from-cycle-type]]; the Cayley–Hamilton theorem for $2 \times 2$
-    matrices.'
+  citation: '[[grp.permutations.order-from-cycle-type]]; the Cayley–Hamilton theorem for $2 \times 2$ matrices.'
 proves: grp.linear.linear-over-f3-different-from-symmetric-models
 scope_review: reconciled
 references:
@@ -33,10 +32,9 @@ annotations:
   uses_note:
   - '[[grp.permutations.order-from-cycle-type]]; the Cayley–Hamilton theorem for $2 \times 2$ matrices.'
   packaging:
-  - 'Direct. The lemma needs the size $2$: in $SL_3(\mathbb{F}_3)$ the matrix $\mathrm{diag}(1, -1, -1)$
-    has square $I$ and is not $\pm I$. The zoo proves statement 1 by sorting the $24$ matrices by trace
-    ([[grp.zoo.sl2-f3-not-s4.proof-count-involutions]]); that is the same invariant, reached by listing,
-    where the lemma reaches it for all fields at once.'
+  - 'Direct. The lemma needs the size $2$: in $SL_3(\mathbb{F}_3)$ the matrix $\mathrm{diag}(1, -1, -1)$ has square
+    $I$ and is not $\pm I$. The zoo proves statement 1 by sorting the $24$ matrices by trace ([[grp.zoo.sl2-f3-not-s4.proof-count-involutions]]);
+    that is the same invariant, reached by listing, where the lemma reaches it for all fields at once.'
 requires:
 - atom: grp.linear.two-by-two-trace-determinant-identity
   capability: apply
@@ -44,3 +42,12 @@ requires:
 - atom: grp.permutations.order-from-cycle-type
   capability: apply
   reason: Count the symmetric involutions and exclude an order-eight element in the direct product.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinIwasawa/OrderTwo.lean
+  declaration: Arche.Lessons.CertFour.LinIwasawa.OrderTwo.linearOverF3
+  scope: 'All parts of the claim over ZMod 3: an element of SL(2) has order 2 iff it is -I; the permutations of
+    Fin 4 of order 2 are nine in number; the two groups are not isomorphic; the matrix with rows (0,1),(1,1) has
+    order 8 in GL(2); no element of S₄ × C₂ has order 8; those two groups are not isomorphic. The lemma of the atom
+    is proved over every field with 1 ≠ -1 from the identity A² - τA + I = 0, so τA = 2I and A is scalar. The order
+    8 comes from h² and h⁴ = -I, the bound on orders from the least common multiple of the two orders. The counts
+    in S₄ are done by the kernel through cycle types: a transposition or a product of two disjoint ones.'

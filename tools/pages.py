@@ -70,7 +70,7 @@ def check(path, atoms, root=ROOT):
 
     said = [*strings(front), body]
     for t in said:
-        for a in re.findall(r"\[\[([\w.\-]+)\]\]|\]\(/atom/([\w.\-]+)\)", t):
+        for a in re.findall(r"\[\[([\w.\-]+)(?:\|[^\]]+)?\]\]|\]\(/atom/([\w.\-]+)\)", t):
             if (a[0] or a[1]) not in atoms:
                 bad.append(f"no atom {a[0] or a[1]}")
         for f in re.findall(r"!\[([\w-]+)\]", t):
@@ -106,7 +106,7 @@ def main():
     pages = sorted(p for p in (ROOT / "library/pages").glob("*.md") if p.name != "README.md")
     faults = [f"{p.stem}: {f}" for p in pages for f in check(p, atoms)]
     faults += [f"{p.name}: has no page" for p in (ROOT / "library/pages").glob("*.yaml")
-               if not p.with_name(p.name.replace(".mathematics.yaml", ".md")).is_file()]
+               if not p.with_name(re.sub(r"\.(?:mathematics|bench|again)\.yaml$", ".md", p.name)).is_file()]
     print("\n".join(faults) or f"{len(pages)} pages, no fault")
     return 1 if faults else 0
 

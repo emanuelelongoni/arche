@@ -165,7 +165,8 @@ noncomputable def curve : Fin 4 → ℝ → ℝ :=
 /-- `above-or-below`: over the whole numbers from `1` to `10` the sum with half ends is larger than
 the area exactly for `x³` and `1/x`; for `√x` and `ln x` it is smaller. The slopes of the first two
 rise and their graphs lie below their chords, the slopes of the other two fall and the chords lie
-below the graph. The slope of `1/x` is `-1/x²`, although `1/x` falls. -/
+below the graph. The slope of `1/x` is `-1/x²`, although `1/x` falls. The rule behind it holds for
+every continuous function whose slope rises, or falls, between two whole numbers. -/
 theorem above_or_below :
     {i | ∫ x in (1 : ℝ)..10, curve i x < halfEnds (curve i) 1 10} = {0, 2} ∧
     (∀ i ∈ ({1, 3} : Set (Fin 4)),
@@ -174,7 +175,15 @@ theorem above_or_below :
       StrictConvexOn ℝ (Icc 1 10) (curve i)) ∧
     (∀ i ∈ ({1, 3} : Set (Fin 4)), StrictAntiOn (deriv (curve i)) (Icc 1 10) ∧
       StrictConcaveOn ℝ (Icc 1 10) (curve i)) ∧
-    (∀ x : ℝ, deriv (curve 2) x = -1 / x ^ 2) ∧ StrictAntiOn (curve 2) (Icc 1 10) := by
+    (∀ x : ℝ, deriv (curve 2) x = -1 / x ^ 2) ∧ StrictAntiOn (curve 2) (Icc 1 10) ∧
+    -- the rule: if the slope rises, the graph lies below its chords, and the chords have more area
+    (∀ (f : ℝ → ℝ) (m n : ℕ), m < n → ContinuousOn f (Icc m n) →
+      StrictMonoOn (deriv f) (Ioo m n) →
+      StrictConvexOn ℝ (Icc (m : ℝ) n) f ∧ ∫ x in (m : ℝ)..n, f x < halfEnds f m n) ∧
+    -- if the slope falls, the chords lie below the graph, and they have less area
+    (∀ (f : ℝ → ℝ) (m n : ℕ), m < n → ContinuousOn f (Icc m n) →
+      StrictAntiOn (deriv f) (Ioo m n) →
+      StrictConcaveOn ℝ (Icc (m : ℝ) n) f ∧ halfEnds f m n < ∫ x in (m : ℝ)..n, f x) := by
   have pos : ∀ x ∈ Icc (1 : ℝ) 10, 0 < x := fun x hx => by linarith [hx.1]
   have ne : ∀ x ∈ Icc (1 : ℝ) 10, x ≠ 0 := fun x hx => (pos x hx).ne'
   have d2 : ∀ x : ℝ, deriv (curve 2) x = -1 / x ^ 2 := by
@@ -224,7 +233,8 @@ theorem above_or_below :
     have := slope_falls (f := curve i) (m := 1) (n := 10) (by norm_num)
       (by simpa using hc) (by simpa using hm.mono Ioo_subset_Icc_self)
     simpa using this
-  refine ⟨?_, ?_, ?_, ?_, d2, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, d2, ?_, fun f m n h hc hf => slope_rises h hc hf,
+    fun f m n h hc hf => slope_falls h hc hf⟩
   · ext i
     simp only [mem_ofPred_eq, mem_insert_iff, mem_singleton_iff]
     fin_cases i

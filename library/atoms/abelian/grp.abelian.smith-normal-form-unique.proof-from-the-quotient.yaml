@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B that $A$ has exactly one Smith normal form: the matrix determines the group, and the group determines the matrix.**
+  **Proof that $A$ has exactly one Smith normal form: the matrix determines the group, and the group determines the matrix.**
 
   *Idea.* A Smith normal form of $A$ describes the group $\mathbb{Z}^n / R(A)$, which does not depend on the choice of $P$ and $Q$. The invariants of that group are unique, and they determine the diagonal.
 
@@ -34,9 +34,15 @@ annotations:
 requires:
 - atom: grp.abelian.quotient-from-the-diagonal
   capability: apply
-  reason: Each proposed diagonal describes the same quotient of the original integer lattice by the original
-    row subgroup.
+  reason: Each proposed diagonal describes the same quotient of the original integer lattice by the original row
+    subgroup.
 - atom: grp.abelian.finitely-generated-invariants-unique
   capability: apply
-  reason: The free rank and nontrivial invariant factors recover the diagonal, including how many entries
-    equal one.
+  reason: The free rank and nontrivial invariant factors recover the diagonal, including how many entries equal
+    one.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianSmithNormalForm3/Quotient.lean
+  declaration: Arche.Lessons.Astra.AbelianSmithNormalForm3.Quotient.fromTheQuotient
+  scope: Compares the two row quotients, removes trivial cyclic factors, applies uniqueness of the free rank and
+    nontrivial invariant factors and restores the leading ones. Proves equality of the positive counts, ordered
+    diagonals and full matrices.

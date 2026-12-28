@@ -1,0 +1,85 @@
+id: ana.laplace.rules.proof
+kind: proof
+cluster: ana-laplace
+status: draft
+title: Cut the square along its diagonals
+gist: The product of two sums over all times is ordered by the total time.
+body: |-
+  *The idea*
+
+  For (d) write the product of the two transforms as an integral over all pairs of times. The factor $e^{-p(r+s)}$ depends only on the sum $t=r+s$. Collect the pairs with the same sum. This is how one multiplies two power series.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\operatorname{Re}p\ge b>a$. Then $|e^{-pt}f(t)|\le|f(t)|$ on $(0,1]$ and $\le Ce^{-(b-a)t}$ on $[1,\infty)$, which is integrable. The integrals over $[\frac1n,n]$ are holomorphic in $p$ by [[ana.complex.morera]] (a), since the integral over a triangle may be exchanged with the one over $t$, and they converge uniformly for $\operatorname{Re}p\ge b$. So $F$ is holomorphic by [[ana.complex.morera]] (b), and its derivative is the limit of the derivatives, $-\int e^{-pt}tf(t)\,dt$. For real $p\to\infty$ the integrand tends to $0$ at each $t>0$, and by [[ana.measure.dominated]] so does $F(p)$.
+
+  *Step 2.* Part (b) holds. Integrate by parts over $[\varepsilon,T]$:
+  $$\int_\varepsilon^Te^{-pt}f'(t)\,dt=e^{-pT}f(T)-e^{-p\varepsilon}f(\varepsilon)+p\int_\varepsilon^Te^{-pt}f(t)\,dt.$$
+  For $T\to\infty$ the first term tends to $0$, because $|e^{-pT}f(T)|\le Ce^{(a-\operatorname{Re}p)T}$. For $\varepsilon\to0$ the second one tends to $-f(0)$.
+
+  *Step 3.* Part (c) holds. The first claim is $e^{-pt}e^{bt}=e^{-(p-b)t}$. For the second put $x=pt$ in $\int_0^\infty e^{-pt}t^{s-1}dt$. It becomes $p^{-s}\int_0^\infty e^{-x}x^{s-1}dx$.
+
+  *Step 4.* The function $f*g$ is continuous and has moderate growth. We have
+  $$(f*g)(t)=\int_0^{t/2}f(t-s)\,g(s)\,ds+\int_0^{t/2}g(t-s)\,f(s)\,ds.$$
+  In the first integral $t-s\ge\frac t2$. So if $t$ stays in a closed interval in $(0,\infty)$, then $f(t-s)$ is bounded there, and $|g|$ is integrable near $0$. By [[ana.measure.dominated]] the integral is continuous in $t$. The same holds for the second one. Now let $b>a$ and $t\ge2$. Then $|f(r)|e^{-br}$ and $|g(r)|e^{-br}$ are at most a constant $C$ for $r\ge1$ and have finite integrals $I$ and $J$ over $(0,\infty)$. So $|(f*g)(t)|e^{-bt}\le CJ+CI$. On $[1,2]$ the function is bounded as it is continuous. That it is integrable near $0$ follows from the next step with $|f|$ and $|g|$.
+
+  *Step 5.* The transform is the product. Let $\operatorname{Re}p>a$. The function $e^{-pr}f(r)\,e^{-ps}g(s)$ is absolutely integrable over all pairs $r,s>0$. By [[ana.measure.fubini]] its integral is $F(p)G(p)$. Put $r=t-s$, for fixed $s$, and exchange the integrals:
+  $$F(p)G(p)=\int_0^\infty\int_s^\infty e^{-pt}f(t-s)g(s)\,dt\,ds=\int_0^\infty e^{-pt}\int_0^tf(t-s)g(s)\,ds\,dt.$$
+  The inner integral on the right is $(f*g)(t)$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+proves: ana.laplace.rules
+requires:
+- atom: ana.laplace.rules
+  capability: read
+  reason: Know the claim.
+- atom: ana.complex.morera
+  capability: apply
+  reason: Show that the transform is holomorphic.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Take limits under the integral.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate over pairs of times in another order.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The transform exists
+- id: s2
+  output: Part (b) holds.
+  title: Derivative
+- id: s3
+  output: Part (c) holds.
+  title: Shift and powers
+- id: s4
+  output: The function $f*g$ is continuous and has moderate growth.
+  title: The convolution is a function of the same kind
+- id: s5
+  output: The transform is the product.
+  title: Product
+  after:
+  - s4
+hypotheses:
+- hypothesis: $|f(t)|\le Ce^{at}$ for $t\ge1$
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: $\int_0^1|f|<\infty$
+  used_in:
+  - s1
+  - s4
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLaplaceToAlgebra1/Rules.lean
+  declaration: Arche.Lessons.Astra.AnaLaplaceToAlgebra1.Rules.certificate
+  scope: All four parts for complex signals. Uniform limits on smaller half-planes with cuts at the upper end and
+    dominated differentiation on finite cuts in place of triangles. Half-line FTC, Gamma scaling, split convolution
+    estimates and positive convolution Fubini.

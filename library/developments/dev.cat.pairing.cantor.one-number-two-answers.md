@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-can-pair-encode" of the inquiry "uniqueness" in docs/proposals/levels, lane categories of docs/commissions/first-readings/README.md
 checks: dev.cat.pairing.cantor.one-number-two-answers/checks/
 mathematics: dev.cat.pairing.cantor.one-number-two-answers/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -51,6 +53,8 @@ Can one hide three numbers in one?
 Yes. First hide $a$ and $b$ in $c(a, b)$. Then hide this and the third number in $c(c(a, b), e)$. One could also begin with the last two and take $c(a, c(b, e))$. This gives other numbers in general, but [it serves as well](/read/dev.cat.families.regroup.brackets).
 :::
 
+::live cat-pairing/one-word
+
 :::pause
 For a *finite* set $X$, can the elements of $X$ stand for all pairs of elements of $X$?
 +++
@@ -70,7 +74,9 @@ Let $X$ and $Y$ be sets. A *pairing scheme* consists of a set $O$ of *codes*, a 
 The maps $\pi_1$ and $\pi_2$ are called the *projections*.
 :::
 
-The first rule says that nothing is lost. The second says that every element of $O$ is the code of something.
+The first rule says that nothing is lost. The second says that [every element of $O$ is the code of something][^elsewhere].
+
+[^elsewhere]: What if $X$, $Y$ and $O$ are one set, as for the numbers? Then these rules are laws of an algebra. If it is generated freely by one element, it is also generated freely by two. [Can one see how many generators a free algebra has?](/read/dev.alg.laws.rank.one-equals-two)
 
 There are many schemes. For numbers one can also take [$2^m 3^n$](/atom/cat.pairing.number-codes). From $72 = 2^3 \cdot 3^2$ one reads off $3$ and $2$. Here not every number is a code, for instance $5$ is not. So one takes for $O$ only the numbers of this form.
 
@@ -112,7 +118,9 @@ In this way one can speak of a multiplication without leaving the arrows: it is 
 
 ## Copy and exchange
 
-Two arrows come with products, however the pairs are coded. One makes two out of one, and goes from $X$ to a product of $X$ with itself. The other exchanges the two, and goes from a product of $X$ and $Y$ to one of $Y$ and $X$. In any category in which these products exist let $\delta = \langle 1_X, 1_X \rangle : X \to X \times X$, and let $w = \langle q, p \rangle : X \times Y \to Y \times X$, where $p$ and $q$ are the projections of $X \times Y$. With the diagonals $\delta$ takes $n$ to $c(n, n)$, so $0, 1, 2, 3$ to $0, 4, 12, 24$. And $w$ takes $17$ to $18$.
+Two arrows come with products, however the pairs are coded. One makes two out of one, and goes from $X$ to a product of $X$ with itself. The other exchanges the two, and goes from a product of $X$ and $Y$ to one of $Y$ and $X$. In any [category][^category] in which these products exist let $\delta = \langle 1_X, 1_X \rangle : X \to X \times X$, and let $w = \langle q, p \rangle : X \times Y \to Y \times X$, where $p$ and $q$ are the projections of $X \times Y$. With the diagonals $\delta$ takes $n$ to $c(n, n)$, so $0, 1, 2, 3$ to $0, 4, 12, 24$. And $w$ takes $17$ to $18$.
+
+[^category]: Objects and arrows. If $f$ ends where $g$ begins, there is a composite $g \circ f$, first $f$ and then $g$. Brackets do not matter, and each object $A$ has an identity $1_A$. [More about it](/read/dev.cat.products.arrows.one-after-another)
 
 What happens if one works on the two things, with $f$ on the first and $g$ on the second? For $f : X \to X'$ and $g : Y \to Y'$ the arrow $f \times g : X \times Y \to X' \times Y'$ [does this](/atom/cat.pairing.times). Its two components, that is, what one gets with the two projections, are $f \circ p$ and $g \circ q$.
 
@@ -228,5 +236,5 @@ We have a pairing scheme for the numbers $0, 1, 2, \dots$ with themselves, whose
 +++ hint
 Rename the codes.
 +++
-Let $c$ be our scheme, and let $\sigma$ be any bijection from the set of the numbers $0, 1, 2, \dots$ to itself. Then $\sigma(c(m, n))$ is again a scheme whose codes are exactly the numbers. Conversely let $c'$ be another such scheme. Then, as for any two schemes, there is exactly one bijection $\sigma$ with $c'(m, n) = \sigma(c(m, n))$. So there are as many schemes as bijections, and these are infinitely many. For instance one can exchange $0$ with $1$, or with $2$, or with $3$, and so on. The diagonals are pretty, but for the two rules all these schemes are equally good.
+Let $c$ be our scheme, and let $\sigma$ be any bijection from the set of the numbers $0, 1, 2, \dots$ to itself. Then $\sigma(c(m, n))$ is again a scheme whose codes are exactly the numbers. Conversely let $c'$ be another such scheme. Then, as for any two schemes, there is exactly one bijection $\sigma$ with $c'(m, n) = \sigma(c(m, n))$. The projections need no choice of their own. Every number is the code of exactly one pair, and by the first rule they have to give its two entries. So there are as many schemes as bijections, and these are infinitely many. For instance one can exchange $0$ with $1$, or with $2$, or with $3$, and so on. The diagonals are pretty, but for the two rules all these schemes are equally good.
 :::

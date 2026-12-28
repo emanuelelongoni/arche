@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof A of the criterion: pull a central series back.**
+  **Proof of the criterion: pull a central series back.**
 
   *Idea.* The preimages in $G$ of a central series of $G/N$ form a chain from $N$ to $G$ whose steps are central. Since $N$ is central, one more step from $\lbrace e \rbrace$ to $N$ completes a central series of $G$.
 
@@ -63,5 +63,12 @@ requires:
   reason: Adjoining the central kernel adds one to the length bound for a central series.
 - atom: grp.nilpotent.series-terms-characteristic
   capability: apply
-  reason: The terminal term of the lower series maps to the terminal term of the corresponding quotient
-    series.
+  reason: The terminal term of the lower series maps to the terminal term of the corresponding quotient series.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/CentralQuotientCriterion.lean
+  declaration: Arche.Lessons.Nilpotent.CentralQuotientCriterion.pull_back_a_central_series
+  scope: 'Both parts for an arbitrary group G, finite or not, together with the remark that a subgroup of the centre
+    is normal. The proof follows the text: the preimages of a central series of G/N, preceded by the trivial group,
+    are checked to form a central series of G of length c + 1; the exact class of G/Z(G) then comes from this bound
+    and from the last non-trivial term of the lower series being central. The closing remarks of the statement (what
+    the condition c ≥ 1 excludes, and the failure for a normal subgroup that is not central) are not formalised.'

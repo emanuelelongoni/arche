@@ -1,0 +1,70 @@
+id: logic.finite.primes.proof
+kind: proof
+cluster: logic-finite
+status: draft
+title: Repeat a piece of a prime p times
+gist: Repeating a piece of the binary form of a prime p exactly p times does not change the remainder modulo p,
+  by Fermat's theorem.
+body: |-
+  *The idea*
+
+  Pumping gives longer and longer numbers that should all be prime. One chooses how often to repeat so that the new number is divisible by the old one.
+
+  *The argument*
+
+  For any word $u$ over $\{0,1\}$ let $[u]$ be the number that its digits give, where zeros in front are allowed and $[\varepsilon]=0$. Suppose that a deterministic automaton with $n\ge1$ states accepts the language.
+
+  *Step 1.* There are a prime number $p$ with the binary form $xyz$ and a number $l=|y|$ with $1\le l\le n$ such that $p$ does not divide $2^l-1$ and $xy^kz$ is accepted for all $k\ge0$. Choose a prime $p>2^n$ by [[nt.primes.infinite]]. Its binary form has more than $n$ digits. By [[logic.automata.pumping]] it can be written as $xyz$ with $|xy|\le n$ and $y\ne\varepsilon$ such that all $xy^kz$ are accepted. We have $0<2^l-1<2^n<p$.
+
+  *Step 2.* The number $[xy^pz]$ is divisible by $p$. For $k\ge1$ let $s_k=1+2^l+2^{2l}+\cdots+2^{(k-1)l}$. Then
+  $$[xy^kz]=[x]\,2^{kl+|z|}+[y]\,2^{|z|}\,s_k+[z].$$
+  By Fermat's theorem $2^{pl}=(2^l)^p$ has the same remainder as $2^l$ modulo $p$. We have $(2^l-1)s_p=2^{pl}-1$, so modulo $p$ this is $2^l-1$. Since $p$ does not divide $2^l-1$, the number $s_p$ has the remainder $1=s_1$. So $[xy^pz]$ and $[xyz]=p$ have the same remainder modulo $p$, and this is $0$.
+
+  *Step 3.* The word $xy^pz$ is accepted, but its number is not prime. It begins with $1$ like $xyz$, since $xy$ is not empty and its first letter is the first letter of both. It is longer than $xyz$, because $p\ge2$ and $y\neq\varepsilon$. So $[xy^pz]>p$. By Step 2 it is a multiple of $p$. So it is not prime. This contradicts Step 1. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.finite.primes
+requires:
+- atom: logic.automata.pumping
+  capability: apply
+  reason: It gives a piece near the beginning that can be repeated.
+- atom: nt.primes.infinite
+  capability: apply
+  reason: There is a prime number as large as one wants.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: The power of two with exponent p times l has the same remainder modulo p as the one with exponent l.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are a prime number $p$ with the binary form $xyz$ and a number $l=|y|$ with $1\le l\le n$ such that
+    $p$ does not divide $2^l-1$ and $xy^kz$ is accepted for all $k\ge0$.
+  title: The piece to repeat
+- id: s2
+  output: The number $[xy^pz]$ is divisible by $p$.
+  title: The remainder does not change
+  after:
+  - s1
+- id: s3
+  output: The word $xy^pz$ is accepted, but its number is not prime.
+  title: The contradiction
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: An automaton with n states accepts the language
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N13Memory/Primes.lean
+  declaration: Arche.Lessons.Next.N13Memory.Primes.primes_not_regular
+  scope: 'The words over {0,1} that begin with 1 and have a prime number as binary value are not a regular language.
+    The lemmas piece, remainder and composite are Steps 1 to 3: a prime above 2^n and the certified pumping lemma,
+    the displayed formula with s_k and Fermat''s theorem modulo p, and the comparison of lengths. The value of a
+    word is defined for all words, also the empty one and those that begin with 0.'

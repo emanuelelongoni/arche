@@ -23,6 +23,14 @@ source:
   original: true
 references: []
 proves: lin.svd.hadamard
+techniques:
+- atom: tech.scale-to-size-one
+  citation: Both sides grow in proportion when a column of $A$ is stretched. So each column is divided by its length,
+    $|\det C|\le1$ is shown for columns of length $1$, and the lengths are multiplied back.
+  distance: 1
+  span:
+  - s1
+  - s2
 requires:
 - atom: ana.ineq.amgm
   capability: apply

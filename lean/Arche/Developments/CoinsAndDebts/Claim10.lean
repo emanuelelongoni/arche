@@ -173,6 +173,36 @@ theorem row (j : ℕ) :
   refine (tendsto_add_atTop_iff_nat (j + 1)).1 (h.congr fun m => ?_)
   rw [← partial_row, add_comm m]
 
+/-- Off the diagonal the entry is at most `1/(j + k)` in size, because `|j² - k²| = |j - k| (j + k)`
+and `|j - k| ≥ 1`. -/
+theorem entry_small (j k : ℕ) : |entry j k| ≤ 1 / ((j : ℝ) + k) := by
+  unfold entry
+  split_ifs with h
+  · rw [abs_zero]
+    positivity
+  · have h1 : (1 : ℝ) ≤ |(j : ℝ) - k| := by
+      have : (1 : ℤ) ≤ |(j : ℤ) - k| := Int.one_le_abs (by omega)
+      exact_mod_cast this
+    have h2 : (0 : ℝ) < (j : ℝ) + k := by
+      have : 0 < j + k := by omega
+      exact_mod_cast this
+    rw [abs_div, abs_one, sq_sub_sq, abs_mul, abs_of_pos h2]
+    exact one_div_le_one_div_of_le h2 (le_mul_of_one_le_right h2.le h1)
+
+/-- For each `ε > 0` only finitely many entries have a size of `ε` or more. -/
+theorem entry_tendsto : Tendsto (fun p : ℕ × ℕ => entry p.1 p.2) cofinite (𝓝 0) := by
+  rw [Metric.tendsto_nhds]
+  intro ε hε
+  obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)
+  rw [eventually_cofinite]
+  refine ((Set.finite_Iio N).prod (Set.finite_Iio N)).subset fun p hp => ?_
+  simp only [Set.mem_ofPred_eq, not_lt, Real.dist_eq, sub_zero] at hp
+  have h := hp.trans (entry_small p.1 p.2)
+  have h0 : (0 : ℝ) < (p.1 : ℝ) + p.2 := one_div_pos.1 (hε.trans_le h)
+  have h1 : (p.1 : ℝ) + p.2 < N := ((le_one_div hε h0).1 h).trans_lt hN
+  have h2 : p.1 + p.2 < N := by exact_mod_cast h1
+  exact ⟨Set.mem_Iio.2 (by omega), Set.mem_Iio.2 (by omega)⟩
+
 /-- The claim `m10`. -/
 theorem certificate :
     -- for every table of real numbers with `a j k = -a k j`
@@ -192,7 +222,10 @@ theorem certificate :
       ColumnsFirst (fun j k => entry (j + 1) (k + 1)) (-(-(3 / 4) * Z)) ∧
       -(-(3 / 4) * Z) ≠ -(3 / 4) * Z) ∧
     -- so the finite sums of the sizes have no bound
-    ¬ ∃ M, ∀ F : Finset (ℕ × ℕ), ∑ p ∈ F, |entry (p.1 + 1) (p.2 + 1)| ≤ M := by
+    (¬ ∃ M, ∀ F : Finset (ℕ × ℕ), ∑ p ∈ F, |entry (p.1 + 1) (p.2 + 1)| ≤ M) ∧
+    -- although the entries become small in every direction: for each `ε > 0` all but finitely many
+    -- entries of the table are smaller than `ε` in size
+    Tendsto (fun p : ℕ × ℕ => entry (p.1 + 1) (p.2 + 1)) cofinite (𝓝 0) := by
   have hs : Summable fun j : ℕ => 1 / ((j + 1 : ℕ) : ℝ) ^ 2 :=
     (summable_nat_add_iff 1).2 (Real.summable_one_div_nat_pow.2 one_lt_two)
   have hm : ∀ j k, entry (j + 1) (k + 1) = -entry (k + 1) (j + 1) := fun j k => entry_mirror _ _
@@ -207,7 +240,8 @@ theorem certificate :
     push_cast
     field_simp
   refine ⟨fun a ha R h => ⟨mirror ha h, zero_of_bounded ha h⟩, entry_mirror, ?_,
-    ⟨_, hZ, hR, by linarith, mirror hm hR, by linarith⟩, fun hM => ?_⟩
+    ⟨_, hZ, hR, by linarith, mirror hm hR, by linarith⟩, fun hM => ?_,
+    entry_tendsto.comp (((add_left_injective 1).prodMap (add_left_injective 1)).tendsto_cofinite)⟩
   · rintro (_ | j) hj
     · omega
     · simpa using row j

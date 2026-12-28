@@ -1,0 +1,18 @@
+id: cat.looks.false-one-place
+kind: refuted-claim
+cluster: cat-looks
+status: draft
+title: Is it enough that every point has an inverse?
+gist: It is claimed that a continuous multiplication on a space which makes its points a group has continuous inverses.
+body: |-
+  Let $M$ be a topological space with a continuous map $m:M\times M\to M$, where $M\times M$ has the product topology. Suppose that the points of $M$ form a group under $m$. Then the map $x\mapsto x^{-1}$ is continuous.
+
+  *Why it is tempting.* In a group the inverse of $x$ is determined by the multiplication. If the arrows from every space to $M$ formed a group, the inverse would indeed be an arrow.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: The claim is about continuous maps.

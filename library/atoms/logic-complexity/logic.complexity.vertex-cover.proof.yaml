@@ -1,0 +1,63 @@
+id: logic.complexity.vertex-cover.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: The chosen edges need different vertices
+gist: The edges that were chosen have no common ends, so every cover must have a vertex for each of them.
+body: |-
+  *The idea*
+
+  We do not know the smallest cover. But we know a number that it cannot be smaller than: the number of edges that were chosen.
+
+  *The argument*
+
+  *Step 1.* At the end $C$ is a vertex cover. When an edge is looked at, it has an end in $C$ already, or both its ends are put into $C$. Nothing is ever removed.
+
+  *Step 2.* If $k$ edges were chosen, then $|C|=2k$ and $\tau\ge k$. When an edge is chosen, none of its ends is in $C$, so it has no end in common with the edges chosen before. So the chosen edges have $2k$ different ends. Every vertex cover contains an end of each chosen edge, and these are $k$ different vertices. So $|C|=2k\le2\tau$.
+
+  *Step 3.* For a graph with $2n$ vertices and $n$ edges without common ends the method gives $|C|=2n$, and $\tau=n$. Every edge is chosen, in every order. One end of each edge is a cover with $n$ vertices, and by the second step no cover is smaller. $\blacksquare$
+
+  *Remarks*
+
+  It is NP-complete to decide whether $\tau\le k$ for given $G$ and $k$: the complement of a vertex cover is a set of vertices of which no two are joined, and this is a clique in the graph with the other edges, so one can use [[logic.complexity.graphs]]. Nevertheless a cover of at most twice the best size is found at once.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.complexity.vertex-cover
+relations:
+- relation: illuminates
+  target: logic.complexity.graphs
+  reason: The clique problem proved NP-complete there is the source of the reduction.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: At the end $C$ is a vertex cover.
+  title: The result is a cover ;
+- id: s2
+  output: If $k$ edges were chosen, then $|C|=2k$ and $\tau\ge k$.
+  title: Compare with a smallest cover ;
+- id: s3
+  output: For a graph with $2n$ vertices and $n$ edges without common ends the method gives $|C|=2n$, and $\tau=n$.
+  title: The factor two occurs
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Complexity/VertexCover.lean
+  declaration: Arche.Lessons.Complexity.VertexCover.certificate
+  scope: 'A finite graph is a finite vertex type with its list of edges (pairs of different vertices) in the order
+    in which the method looks at them, and the method is the fold over that list. Step 1 (the result is a cover),
+    step 2 (the chosen edges have 2k different ends, every cover has an end of each, so |C| = 2k ≤ 2τ, τ the least
+    size of a cover) and step 3 (the graph of n disjoint edges on 2n vertices: every edge is chosen in every order
+    of the list, |C| = 2n, τ = n) follow the prose.'

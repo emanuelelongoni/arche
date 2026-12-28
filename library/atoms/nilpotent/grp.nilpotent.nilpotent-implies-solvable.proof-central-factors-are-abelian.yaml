@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof A that nilpotent groups are solvable: central factors are abelian.**
+  **Proof that nilpotent groups are solvable: central factors are abelian.**
 
   *Idea.* A central series is in particular a normal series whose factors are abelian, and a normal series of length $c$ with abelian factors forces the $c$-th derived subgroup to be trivial. For the inclusion in an arbitrary group, apply this to the nilpotent quotient $G/\gamma_{i+1}(G)$.
 
@@ -63,5 +63,13 @@ requires:
   reason: The lower terms map onto the lower terms of the quotient.
 - atom: grp.solvable.derived-series
   capability: apply
-  reason: The derived series maps onto the derived series of the quotient, placing the indicated term
-    in its kernel.
+  reason: The derived series maps onto the derived series of the quotient, placing the indicated term in its kernel.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/NilpotentImpliesSolvable.lean
+  declaration: Arche.Lessons.Nilpotent.NilpotentImpliesSolvable.central_factors_are_abelian
+  scope: 'The whole theorem: the i-th derived subgroup lies in the lower central term with index i + 1 (numbered
+    from 1) for every group and every i >= 0, and a nilpotent group of class c has trivial c-th derived subgroup,
+    is solvable and has derived length at most c. As in the prose, the derived series is compared with an arbitrary
+    central series, and the inclusion in a general group is obtained in the quotient by the lower term, onto whose
+    derived series that of G is mapped. The remarks that the bound is not sharp and that the converse fails belong
+    to other atoms.'

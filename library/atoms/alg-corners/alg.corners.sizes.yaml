@@ -1,0 +1,25 @@
+id: alg.corners.sizes
+kind: statement
+cluster: alg-corners
+status: draft
+title: Sizes multiply
+gist: The finite sizes that occur in a class described by equations can be multiplied, so no choice of operations
+  describes all fields by equations.
+body: |-
+  Let $\mathcal V$ be a variety, of any signature. Let $S$ be the set of the whole numbers $n\ge1$ such that $\mathcal V$ has a member with exactly $n$ elements.
+
+  (a) $1\in S$, and with $m$ and $n$ also $mn$ belongs to $S$.
+
+  (b) $S$ is not the set that consists of $1$ and of the numbers of elements of the finite fields. So it is impossible to choose a signature, and to give every field operations of this signature, in such a way that the algebras isomorphic to one of these or to an algebra with one element form a variety.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Signatures, identities and varieties.
+relations:
+- relation: illuminates
+  target: alg.universal.birkhoff
+  reason: Closure under products, used to show that there are no identities.

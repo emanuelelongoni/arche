@@ -1,0 +1,47 @@
+.art .ball {
+  fill: var(--air-2);
+  stroke: var(--ink-4);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 5;
+}
+.art .ball--in {
+  fill: var(--moss-soft);
+  stroke: var(--canopy);
+}
+
+/* A curve, a strip of heights, and the places that are sent into it. */
+.art .strip {
+  fill: color-mix(in srgb, var(--moss) 24%, transparent);
+}
+.art .strip__edge {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-dasharray: 5 5;
+}
+.art .graph {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.art .landing {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 7;
+}
+.art circle.landing {
+  fill: var(--field);
+  stroke-width: 2.5;
+}
+.art circle.landing--in {
+  fill: var(--fruit);
+}
+.art .value {
+  fill: var(--ink);
+  pointer-events: none;
+}
+.art .value--no {
+  fill: var(--field);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}

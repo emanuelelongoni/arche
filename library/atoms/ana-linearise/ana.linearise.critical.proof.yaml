@@ -1,0 +1,82 @@
+id: ana.linearise.critical.proof
+kind: proof
+cluster: ana-linearise
+status: draft
+title: One margin for all directions
+gist: A form that is positive on the unit sphere has a least value there, and this margin beats the error of the
+  approximation.
+body: |-
+  *The idea*
+
+  Near $a$ the function is $f(a)+\frac12Q(h)$, up to an error that is small in comparison with $|h|^2$. If $Q$ is positive in every direction, it is at least $m|h|^2$ with one number $m>0$ for all directions. This is larger than the error.
+
+  *The argument*
+
+  By [[ana.linearise.second-order]] we have $f(a+h)=f(a)+\frac12Q(h)+r(h)$ with $\frac{|r(h)|}{|h|^2}\to0$ as $h\to0$.
+
+  *Step 1.* If $Q(h)>0$ for all $h\ne0$, there is $m>0$ with $Q(h)\ge m|h|^2$ for all $h$. The function $Q$ is a polynomial of degree $2$ in the coordinates of $h$, so it is continuous. Let $m\ge0$ be the greatest lower bound of $Q$ on the unit sphere, and let $u_1,u_2,\ldots$ be unit vectors with $Q(u_k)\to m$. All their coordinates lie in $[-1,1]$. By [[ana.line.bolzano-weierstrass]], used for one coordinate after the other, some subsequence converges to a vector $u$. Then $|u|=1$ and $Q(u)=m$, so $m>0$. For $h\ne0$ we have $Q(h)=|h|^2Q\bigl(\frac h{|h|}\bigr)\ge m|h|^2$.
+
+  *Step 2.* Parts (a) and (b) hold. Choose $\delta>0$ such that for $0<|h|<\delta$ we have $a+h\in U$ and $|r(h)|\le\frac m4|h|^2$. For these $h$
+  $$f(a+h)-f(a)\ge\frac m2|h|^2-\frac m4|h|^2>0.$$
+  For (b) apply (a) to $-f$.
+
+  *Step 3.* If $Q(h)<0$ for some $h$, then $f(a+th)<f(a)$ for all small $t\ne0$. We have $\frac{f(a+th)-f(a)}{t^2}=\frac12Q(h)+\frac{r(th)}{t^2}$, and the last term tends to $0$ as $t\to0$. In the same way $f(a+th)>f(a)$ for all small $t\ne0$ if $Q(h)>0$.
+
+  *Step 4.* Parts (c) and (d) hold. Both follow from the third step. $\blacksquare$
+
+  *Remarks*
+
+  Only the first step uses that the dimension is finite. If $Q(h)\ge0$ for all $h$ and $Q(h)=0$ for some $h\ne0$, nothing is decided: at $0$ the functions $x^2+y^4$, $x^2-y^4$ and $x^2+y^3$ have the same second derivative, the first has a strict local minimum there, and the other two have none.
+source:
+  path: docs/proposals/levels/designs/second-order.yaml
+  original: true
+references: []
+proves: ana.linearise.critical
+requires:
+- atom: ana.linearise.second-order
+  capability: apply
+  reason: Compare the function with its quadratic part.
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: Find the direction in which the form is least.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: A common margin
+  output: If $Q(h)>0$ for all $h\ne0$, there is $m>0$ with $Q(h)\ge m|h|^2$ for all $h$.
+- id: s2
+  title: The margin beats the error
+  output: Parts (a) and (b) hold.
+  after:
+  - s1
+- id: s3
+  title: One direction is enough to go down
+  output: If $Q(h)<0$ for some $h$, then $f(a+th)<f(a)$ for all small $t\ne0$.
+- id: s4
+  title: Passes, and the converse
+  output: Parts (c) and (d) hold.
+  after:
+  - s3
+hypotheses:
+- hypothesis: The dimension $n$ is finite.
+  used_in:
+  - s1
+- hypothesis: $Df(a)=0$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $Df$ is differentiable at $a$.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLineariseSecondOrder1/Critical.lean
+  declaration: Arche.Lessons.Astra.AnaLineariseSecondOrder1.Critical.certificate
+  scope: All four conclusions for nontrivial finite-dimensional real normed spaces, using a minimizing sequence
+    on the sphere and directional estimates.

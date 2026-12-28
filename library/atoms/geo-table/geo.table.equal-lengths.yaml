@@ -1,0 +1,23 @@
+id: geo.table.equal-lengths
+kind: statement
+cluster: geo-table
+status: draft
+title: Closed paths of the same kind have the same length
+gist: If the paths of a ball around an inner ellipse with the same foci close after n bounces, all of them are equally
+  long.
+body: |-
+  Let $S$ and $D$ be ellipses with the same foci and different half axes such that $D$ lies in the interior of $S$, and let $T\colon S\to S$ be the map of [[geo.conics.poncelet]]. Let $n\ge3$, and suppose that $T^n$ is the identity. Then the number
+  $$|T(P)-P|+|T^2(P)-T(P)|+\dots+|T^n(P)-T^{n-1}(P)|$$
+  is the same for all $P\in S$. The points $P,T(P),T^2(P),\dots$ are the path of a ball in $S$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.poncelet
+  capability: read
+  reason: It defines the map T and says that all paths close if one does.
+relations:
+- relation: generalises
+  target: geo.table.box
+  reason: There the case of four bounces is computed.

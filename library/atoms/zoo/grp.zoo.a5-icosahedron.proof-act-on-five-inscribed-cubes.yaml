@@ -113,6 +113,21 @@ annotations:
   packaging:
   - 'Direct: a count by orbit and stabiliser, a sorting by axes, and a faithful action whose image is
     identified by its order.'
+techniques:
+- atom: tech.compute-order-by-orbit-and-stabiliser
+  citation: The rotations carry one vertex to all twelve vertices, and exactly five of them leave it in place. So
+    the group has $12 \cdot 5 = 60$ elements.
+  distance: 1
+  span:
+  - group-and-orbit
+  - order
+- atom: tech.identify-by-a-faithful-action-and-order
+  citation: The rotations permute five triples of perpendicular axes, and only the identity fixes all five. So the
+    group is a subgroup of $S_5$ of order 60, and it is $A_5$.
+  distance: 1
+  span:
+  - action-on-triples
+  - image
 requires:
 - atom: grp.linear.euler-rotation-theorem
   capability: apply

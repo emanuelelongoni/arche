@@ -3,36 +3,30 @@ kind: statement
 cluster: logic-diagonal
 status: draft
 title: Gödel's second incompleteness theorem
-gist: A theory that contains arithmetic and has no contradiction cannot prove that it has none.
+gist: A consistent theory that contains arithmetic and whose axioms can be listed cannot prove its own consistency.
 body: |-
-  Let $T$ be a set of sentences in the language of $\mathrm{PA}$ that contains the axioms of $\mathrm{PA}$ and is primitive recursive, which means that there is a primitive recursive function that decides from the number of a sentence whether it belongs to $T$. We write $T\vdash A$ if $A$ can be proved from $T$.
+  Let $T$ be a theory in the language of arithmetic ($0$, successor, $+$, $\cdot$) whose axioms include those of Peano arithmetic and form a decidable set of sentences. For a sentence $A$ let $\ulcorner A\urcorner$ be its number and $\operatorname{Prov}_T(\ulcorner A\urcorner)$ the arithmetical sentence that says "there is a number that codes a proof of $A$ from the axioms of $T$". Write $\Box A$ for it, and $T\vdash A$ if $T$ proves $A$. Let $\operatorname{Con}_T$ be the sentence $\neg\Box\bot$, where $\bot$ is $0=1$.
 
-  Finite proofs are numbered in a simple way. There is a function symbol $\operatorname{th}$ such that $\operatorname{th}(p)$ is the number of the sentence that the proof with the number $p$ proves. For a sentence $A$ let $\Box A$ be the sentence $\exists p\ \operatorname{th}(p)=\ulcorner A\urcorner$. It says that $A$ is provable from $T$. For a suitable numbering of the proofs, described in the proof, the following holds.
+  *The derivability conditions* (Hilbert, Bernays, Löb). For all sentences $A$ and $B$:
 
-  (a) (Conditions of Hilbert, Bernays and Löb) For all sentences $A$ and $B$:
+  (D1) if $T\vdash A$, then $T\vdash\Box A$;
 
-  1. If $T\vdash A$, then $\mathrm{PA}\vdash\Box A$.
-  2. $\mathrm{PA}\vdash\Box(A\to B)\to(\Box A\to\Box B)$.
-  3. $\mathrm{PA}\vdash\Box A\to\Box\Box A$.
+  (D2) $T\vdash\Box(A\to B)\to(\Box A\to\Box B)$;
 
-  (b) (Löb) If $T\vdash\Box A\to A$, then $T\vdash A$.
+  (D3) $T\vdash\Box A\to\Box\Box A$.
 
-  (c) (Gödel) Let $\operatorname{Con}_T$ be the sentence $\neg\Box(0=S0)$, which says that no contradiction follows from $T$. If $0=S0$ is not provable from $T$, then $T$ does not prove $\operatorname{Con}_T$.
+  *The diagonal lemma.* For every formula $\varphi(x)$ with one free variable there is a sentence $G$ with $T\vdash G\leftrightarrow\varphi(\ulcorner G\urcorner)$.
 
-  *On the sentence that expresses consistency*
+  These two facts are quoted here. (D1) holds because a proof can be checked by a computation that arithmetic can verify, (D2) says that arithmetic knows modus ponens, and (D3) is (D1) proved inside arithmetic, which needs that $T$ proves every true sentence of the form "there is a number with a decidable property".
 
-  The theorem depends on the formula that is chosen for "provable", not only on the set of the provable sentences. Let $\Box'A$ say that there is a proof of $A$ with a number $p$ such that no proof with a number at most $p$ proves $0=S0$. If $T$ is free of contradiction, exactly the provable sentences $A$ satisfy $\Box'A$. But $\mathrm{PA}$ proves $\neg\Box'(0=S0)$ immediately. So for such a $T$ the sign $\Box'$ cannot satisfy all three conditions.
+  (a) (Gödel) If $T$ is consistent, then $T$ does not prove $\operatorname{Con}_T$.
+
+  (b) If $T$ is consistent, then so is $T+\neg\operatorname{Con}_T$. This theory is consistent and proves that it, or rather $T$, is inconsistent; so its models are not the natural numbers.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true
 references: []
 requires:
-- atom: logic.proof-theory.arithmetic
-  capability: read
-  reason: Use the theory and its formulas.
 - atom: logic.modal.loeb
   capability: read
-  reason: Know the three conditions on a provability sign and what follows from them.
-parts:
-- id: on-the-sentence-that-expresses-consistency
-  title: On the sentence that expresses consistency
+  reason: Know the conditions of Hilbert, Bernays and Löb and what follows from them.

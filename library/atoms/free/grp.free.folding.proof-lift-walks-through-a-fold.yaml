@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof B of statement 2 of the theorem on folding: lift walks through a fold.**
+  **Proof of statement 2 of the theorem on folding: lift walks through a fold.**
 
   *Idea.* Do not use the coset graph. Show directly that the wedge has subgroup $H$, and that a closed walk in the folded graph can be lifted to the graph before the fold at the cost of inserting detours that read $x^{-1}x$ or $xx^{-1}$.
 
@@ -35,9 +35,15 @@ annotations:
 requires:
 - atom: grp.free.labelled-graph
   capability: apply
-  reason: Lift successive steps through the edge identification and preserve each label value by inserting
-    inverse-letter detours.
+  reason: Lift successive steps through the edge identification and preserve each label value by inserting inverse-letter
+    detours.
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: Identify the label values of closed walks in the original wedge with products of the chosen
-    generators and their inverses.
+  reason: Identify the label values of closed walks in the original wedge with products of the chosen generators
+    and their inverses.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeSchreierIndexFormula2/Lift.lean
+  declaration: Arche.Lessons.Astra.FreeSchreierIndexFormula2.Lift.certificate
+  scope: Arbitrary based graph folds in either direction, including parallel edges, by lifting walks with cancelling
+    detours. Finite wedges described by petal incidences, with their subgroup computed by cutting reduced walks
+    into full petals or inverses.

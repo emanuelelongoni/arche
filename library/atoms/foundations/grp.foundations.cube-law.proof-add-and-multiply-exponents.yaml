@@ -1,0 +1,78 @@
+id: grp.foundations.cube-law.proof-add-and-multiply-exponents
+kind: proof
+cluster: foundations
+status: draft
+title: Four is three plus one, and also the square of minus two
+gist: >-
+  Among the exponents that respect products are 3, then 1 - 3 = -2, then 4. Since 4 = 3 + 1, cubes commute with everything.
+body: |-
+  *The idea*
+
+  Let $E$ be the set of integers $n$ with $(xy)^n=x^ny^n$ for all $x,y\in G$. It is closed under products and under $n\mapsto1-n$, and it contains $1$. If a sum of two of its members belongs to it, the corresponding powers commute [[grp.foundations.exponents-of-power-homomorphisms]]. So the cube law follows by calculating with $3$, $-2$ and $4$.
+
+  *The argument*
+
+  *Step 1.* Statement 1 holds. As $3\in E$, also $1-3=-2\in E$. So $(ab)^{-2}=a^{-2}b^{-2}$. Take inverses.
+
+  *Step 2.* Statement 2 holds. With $-2$ also $(-2)(-2)=4$ belongs to $E$.
+
+  *Step 3.* Statement 3 holds. The numbers $3$, $1$ and $3+1=4$ belong to $E$. So every cube commutes with every first power, that is, with every element.
+
+  *Step 4.* Statement 4 holds. The map $f(x)=x^3$ is a homomorphism. An element with $x^3=e$ has order $1$ or $3$, so $f$ is injective if no element has order $3$. By Step 3 we have $f(ab)=a^3b^3=b^3a^3=f(ba)$, so $ab=ba$. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+proves: grp.foundations.cube-law
+requires:
+- atom: grp.foundations.exponents-of-power-homomorphisms
+  capability: apply
+  reason: Products and sums of exponents, and one minus an exponent.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: An element with trivial cube has order 1 or 3.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: >-
+    Statement 1 holds.
+  title: One minus three
+- id: s2
+  output: >-
+    Statement 2 holds.
+  title: The square of minus two
+  after:
+  - s1
+- id: s3
+  output: >-
+    Statement 3 holds.
+  title: Three plus one
+  after:
+  - s2
+- id: s4
+  output: >-
+    Statement 4 holds.
+  title: Cubing is injective
+  after:
+  - s3
+hypotheses:
+- hypothesis: >-
+    $(ab)^3=a^3b^3$ for all $a,b$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: >-
+    No element has order $3$, in statement 4
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Illuminations/PowerExponents.lean
+  declaration: Arche.Lessons.Illuminations.PowerExponents.cube_law_four
+  scope: >-
+    Statement 4 for every group, with the hypothesis that no element has order 3. Statements 1 to 3 are cube_law_one, cube_law_two and cube_law_three in the same file.

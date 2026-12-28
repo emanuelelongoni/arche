@@ -1,0 +1,27 @@
+id: nt.remainders.one-modulus
+kind: statement
+cluster: nt-remainders
+status: draft
+title: One modulus decides a linear equation
+gist: A linear equation with integer coefficients has an integer solution exactly if it has one modulo the greatest
+  common divisor of the coefficients.
+body: |-
+  Let $a_1,\ldots,a_k$ be integers, not all $0$, let $g$ be their greatest common divisor, and let $c$ be an integer. The following are equivalent.
+
+  (a) There are integers $x_1,\ldots,x_k$ with $a_1x_1+\cdots+a_kx_k=c$.
+
+  (b) For every $m\ge1$ there are integers $x_1,\ldots,x_k$ with $a_1x_1+\cdots+a_kx_k\equiv c\pmod m$.
+
+  (c) There are integers $x_1,\ldots,x_k$ with $a_1x_1+\cdots+a_kx_k\equiv c\pmod g$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.congruence
+  capability: read
+  reason: Solutions modulo a number are compared with solutions in integers.
+relations:
+- relation: specialises
+  target: mod.pid.solve-integers
+  reason: Several linear equations at once are treated there, and here one equation is settled by one modulus.

@@ -1,0 +1,78 @@
+id: ana.laplace.impulse.proof
+kind: proof
+cluster: ana-laplace
+status: draft
+title: Add the answers, each with its age
+gist: The push at the time s has the age t minus s at the time t.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $x$ be the integral. If $j\le n-1$, then $x^{(j)}(t)=\int_0^tk^{(j)}(t-s)g(s)\,ds$. This is clear for $j=0$. If it is known for $j-1$, differentiate: the upper end contributes $k^{(j-1)}(0)g(t)$, which is $0$ for $j\le n-1$. One more derivative gives $x^{(n)}(t)=g(t)+\int_0^tk^{(n)}(t-s)g(s)\,ds$. So $P(D)x=g+\int_0^t(P(D)k)(t-s)g(s)\,ds=g$, and at $t=0$ the integrals are $0$. The difference $y$ of two answers satisfies $P(D)y=0$ and is $0$ at $0$ together with its first $n-1$ derivatives. The vector $(y,y',\ldots,y^{(n-1)})$ solves a system $v'=Av$ with $v(0)=0$. By [[ana.ode.exponential]] (b) it is $0$.
+
+  *Step 2.* Part (b) holds. For $t\ge\delta$ and $\varepsilon\le\delta$ we have $x_\varepsilon(t)-k(t)=\int_0^\varepsilon\bigl(k(t-s)-k(t)\bigr)g_\varepsilon(s)\,ds$. This is at most the largest $|k(t-s)-k(t)|$ with $0\le s\le\varepsilon$ and $t\le T$. As $k$ is uniformly continuous on $[0,T]$, it tends to $0$.
+
+  *Step 3.* Part (c) holds. By [[ana.ode.constant-coefficients]] $k$ is a linear combination of functions $t^je^{\lambda t}$ with roots $\lambda$ of $P$. So for each $b>\max\operatorname{Re}\lambda$ the functions $k^{(j)}(t)e^{-bt}$ are bounded, and we may use [[ana.laplace.rules]] for $e^{-bt}k(t)$, or directly integrate by parts. With $K=\mathcal Lk$ the transform of $k^{(j)}$ is $p^jK$ for $j\le n-1$, and that of $k^{(n)}$ is $p^nK-1$. Add them up with the coefficients of $P$. This gives $0=P(p)K(p)-1$.
+
+  *Step 4.* If all roots have a negative real part, bounded pushes have bounded answers. Then $|k(t)|\le Ce^{-\alpha t}$ with some $\alpha>0$, so $|x(t)|\le\sup|g|\int_0^\infty|k|$.
+
+  *Step 5.* If a root $\lambda=\sigma+i\omega$ has $\sigma\ge0$, then $g(t)=e^{i\omega t}$ has an unbounded answer. Suppose that $|x|\le M$. Then $X=\mathcal Lx$ is holomorphic for $\operatorname{Re}p>0$, and $|X(p)|\le\frac M{\operatorname{Re}p}$. For large $\operatorname{Re}p$ we have $X(p)=\frac1{P(p)(p-i\omega)}$, by (a), (c) and the rule for convolutions. So $P(p)(p-i\omega)X(p)=1$ for these $p$, and by [[ana.complex.identity]] for all $p$ with $\operatorname{Re}p>0$. If $\sigma>0$, put $p=\lambda$. The left side is $0$, a contradiction. If $\sigma=0$, put $p=i\omega+r$ with small $r>0$. As $P(i\omega)=0$, there is a $C$ with $|P(p)|\le Cr$. So $1\le Cr\cdot r\cdot\frac Mr=CMr$ for all small $r$, a contradiction. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+proves: ana.laplace.impulse
+requires:
+- atom: ana.laplace.impulse
+  capability: read
+  reason: Know the claim.
+- atom: ana.ode.exponential
+  capability: apply
+  reason: There is only one solution at rest.
+- atom: ana.ode.constant-coefficients
+  capability: apply
+  reason: Know how the answer to a push looks.
+- atom: ana.laplace.rules
+  capability: apply
+  reason: Turn derivatives and convolutions into products.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Carry an equation over to a larger half plane.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The answer from rest
+- id: s2
+  output: Part (b) holds.
+  title: A short push
+- id: s3
+  output: Part (c) holds.
+  title: One over P
+- id: s4
+  output: If all roots have a negative real part, bounded pushes have bounded answers.
+  title: Roots on the left
+  after:
+  - s1
+- id: s5
+  output: If a root $\lambda=\sigma+i\omega$ has $\sigma\ge0$, then $g(t)=e^{i\omega t}$ has an unbounded answer.
+  title: A root that is not on the left
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $k^{(j)}(0)=0$ for $j\le n-2$
+  used_in:
+  - s1
+  - s3
+- hypothesis: $k^{(n-1)}(0)=1$
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLaplaceToAlgebra1/Stability.lean
+  declaration: Arche.Lessons.Astra.AnaLaplaceToAlgebra1.Stability.impulse
+  scope: All four parts for the given smooth homogeneous kernel. Answers use right derivatives at zero and equality
+    on nonnegative time. Uses the companion system, uniform pulse estimate, integration by parts and analytic continuation
+    with a rightward limit at a nonnegative root.

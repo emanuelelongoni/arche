@@ -28,5 +28,13 @@ annotations:
 requires:
 - atom: grp.abelian.subgroup-and-quotient-types
   capability: apply
-  reason: The bounds describe allowable subgroup and quotient types, and the construction realises each
-    allowed type both ways.
+  reason: The bounds describe allowable subgroup and quotient types, and the construction realises each allowed
+    type both ways.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/SubgroupsAndQuotients.lean
+  declaration: Arche.Lessons.CertFour.AbDual.SubgroupsAndQuotients.fromTypes
+  scope: 'For finite abelian G: every subgroup is isomorphic to a quotient G/N, and every quotient G/N is isomorphic
+    to a subgroup. As in the atom, by domination of elementary divisors: the number divisible by p^k does not grow
+    on passing to a subgroup or a quotient, and dominated types occur as a subgroup and as a quotient. This cited
+    theorem is proved in Types.lean, with domination stated by the counts r_{p,k}, Hall''s theorem for the matching
+    of the factors in place of sorted lists, and Mathlib''s structure theorem. The dual group is not used.'

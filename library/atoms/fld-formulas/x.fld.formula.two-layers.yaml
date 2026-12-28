@@ -1,0 +1,34 @@
+id: x.fld.formula.two-layers
+kind: problem
+cluster: fld-formulas
+status: draft
+title: A commutator that a logarithm notices
+gist: A logarithm of an expression with a square root is carried round two loops and back, and one asks what has
+  changed.
+body: |-
+  Let $t_0=4$, and near $4$ let $u_1=\sqrt t$ with $u_1(4)=2$ and $u_2=\log(u_1-1)$ with $u_2(4)=0$. Let $\alpha$ be the circle with the centre $0$ through $4$, run once counterclockwise. Let $\beta$ go from $4$ on the segment to a point near $1$, once counterclockwise round $1$ on a small circle, and back on the segment.
+
+  (a) What are the results of the continuation of $u_1$ and $u_2$ along $\alpha$? Give their values at $4$.
+
+  (b) What are they along $\beta$? And what happens to the other pair, $\sqrt t=-2$ and a logarithm of $-3$, along $\beta$?
+
+  (c) Follow $u_1$ and $u_2$ along $\alpha\beta\bar\alpha\bar\beta$. Which of them comes home?
+
+  (d) Both $\alpha\alpha$ and $\beta$ bring $u_1$ home. What does their commutator do to $u_2$?
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: fld.formula.formula
+  capability: read
+  reason: Know a formula with two choices.
+- atom: fld.formula.commutator
+  capability: read
+  reason: Know what a commutator does to a formula.
+exercises:
+- atom: fld.formula.commutator
+  capability: apply
+cue: named
+difficulty:
+- coordination

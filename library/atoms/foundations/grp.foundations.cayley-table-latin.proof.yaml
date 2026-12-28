@@ -5,12 +5,24 @@ source:
   first: 287
   last: 300
 references: []
-body: In the row indexed by a, the entries are the images of every element under left translation by a.
-  Its inverse is left translation by a⁻¹. Use right translation by a for the column.
+body: In the row indexed by a, the entries are the images of every element under left translation by a. Its inverse
+  is left translation by a⁻¹. Use right translation by a for the column.
 kind: proof
 status: draft
 proves: grp.foundations.cayley-table-latin
+techniques:
+- atom: tech.write-down-the-way-back
+  citation: The row of $a$ lists the values of $x\mapsto ax$. The map $x\mapsto a^{-1}x$ undoes it, so each element
+    of the group stands in the row exactly once.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.translations-are-bijections
   capability: apply
   reason: Read each row and column as the list of values of a bijective translation.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CayleyTables.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CayleyTables.latin_square
+  scope: For any list of all elements of a finite group, each once, every element stands in exactly one place of
+    each row and of each column. As in the prose, rows and columns are the values of left and right translations,
+    whose inverses are the translations by the inverse element.

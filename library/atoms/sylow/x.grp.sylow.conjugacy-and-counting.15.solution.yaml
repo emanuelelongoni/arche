@@ -7,7 +7,7 @@ body: |-
 
   *Both $P$ and $gPg^{-1}$ lie in $C$.* Every element of $P$ commutes with $y$, so $P \le C$. For $w \in P$, the element $gwg^{-1}$ commutes with $gxg^{-1} = y$, because $w$ commutes with $x$: $(gwg^{-1})(gxg^{-1}) = g(wx)g^{-1} = g(xw)g^{-1} = (gxg^{-1})(gwg^{-1})$. So $gPg^{-1} \le C$.
 
-  *Both are Sylow $p$-subgroups of $C$.* $P$ and $gPg^{-1}$ are Sylow $p$-subgroups of $G$ (the second by (F2)). A $p$-subgroup of $C$ containing one of them is a $p$-subgroup of $G$ containing it, so equals it.
+  *Both are Sylow $p$-subgroups of $C$.* $P$ and $gPg^{-1}$ are Sylow $p$-subgroups of $G$ (the second by [[grp.sylow.first-facts]], part (b)). A $p$-subgroup of $C$ containing one of them is a $p$-subgroup of $G$ containing it, so equals it.
 
   *Correct $g$ inside $C$.* By [[grp.sylow.conjugacy]] applied to the group $C$, there is $c \in C$ with $c\,(gPg^{-1})\,c^{-1} = P$. Put $u = cg$. Then $uPu^{-1} = P$, so $u \in N_G(P)$, and
 
@@ -25,23 +25,30 @@ source:
 solves: x.grp.sylow.conjugacy-and-counting.15
 techniques:
 - atom: tech.frattini-argument
-  citation: None from the registry fits exactly. The move is to apply the conjugacy theorem inside a subgroup
-    that contains two Sylow $p$-subgroups of $G$ (here a centraliser), and to use the element found there
-    to correct the given conjugating element. Its nearest relative in the registry is [[tech.frattini-argument]].
+  citation: None from the registry fits exactly. The move is to apply the conjugacy theorem inside a subgroup that
+    contains two Sylow $p$-subgroups of $G$ (here a centraliser), and to use the element found there to correct
+    the given conjugating element. Its nearest relative in the registry is [[tech.frattini-argument]].
 references:
 - grp.cosets.centraliser
 - grp.extensions.burnside-normal-complement
 - grp.permutations.conjugacy-is-cycle-type
 - grp.sylow.conjugacy
 - grp.sylow.eg-sylow-subgroups-of-s4
+- grp.sylow.first-facts
 - grp.sylow.frattini-argument
 - tech.frattini-argument
 annotations:
   technique_note:
-  - None from the registry fits exactly. The move is to apply the conjugacy theorem inside a subgroup
-    that contains two Sylow $p$-subgroups of $G$ (here a centraliser), and to use the element found there
-    to correct the given conjugating element. Its nearest relative in the registry is [[tech.frattini-argument]].
+  - None from the registry fits exactly. The move is to apply the conjugacy theorem inside a subgroup that contains
+    two Sylow $p$-subgroups of $G$ (here a centraliser), and to use the element found there to correct the given
+    conjugating element. Its nearest relative in the registry is [[tech.frattini-argument]].
   related_uses:
-  - In [[grp.sylow.frattini-argument]] the subgroup is a normal subgroup $N$ and the two Sylow subgroups
-    are $P$ and $gPg^{-1}$ inside $N$. The statement (b) is what lets one compute a transfer into an abelian
-    Sylow subgroup, on the way to [[grp.extensions.burnside-normal-complement]].
+  - In [[grp.sylow.frattini-argument]] the subgroup is a normal subgroup $N$ and the two Sylow subgroups are $P$
+    and $gPg^{-1}$ inside $N$. The statement (b) is what lets one compute a transfer into an abelian Sylow subgroup,
+    on the way to [[grp.extensions.burnside-normal-complement]].
+lean:
+  path: lean/Arche/Lessons/Astra/SylowConjugacyAndCounting1/Fusion.lean
+  declaration: Arche.Lessons.Astra.SylowConjugacyAndCounting1.Fusion.certificate
+  scope: For arbitrary finite groups and prime p, conjugacy of elements centralizing a Sylow subgroup is realized
+    by its normalizer. Deduces the abelian case and verifies the exact S4 counterexample with labels shifted down
+    by one.

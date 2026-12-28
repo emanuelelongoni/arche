@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof A that $F_n$ needs $n$ generators: map onto $C_2^n$.**
+  **Proof that $F_n$ needs $n$ generators: map onto $C_2^n$.**
 
   *Idea.* $F_n$ maps onto $C_2^n$, which has $2^n$ elements, and $k$ elements of $C_2^n$ generate at most $2^k$.
 
@@ -41,8 +41,13 @@ requires:
   reason: Use the n independent coordinates of the product of groups of order two.
 - atom: grp.foundations.generated-by-commuting
   capability: apply
-  reason: Write each word in the chosen image generators as a subset sum after reducing the exponents
-    modulo two.
+  reason: Write each word in the chosen image generators as a subset sum after reducing the exponents modulo two.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Identify any surjective image with the quotient by its kernel.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeRank1/Generators.lean
+  declaration: Arche.Lessons.Astra.FreeRank1.Generators.byVectors
+  scope: Map onto the binary vector group using the unit vectors. Binary coefficient sums cover the image of any
+    generating tuple. Includes both quotient equivalences and the least quotient rank for every finitely generated
+    group.

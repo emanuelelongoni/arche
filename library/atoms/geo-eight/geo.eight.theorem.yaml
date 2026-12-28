@@ -1,0 +1,25 @@
+id: geo.eight.theorem
+kind: statement
+cluster: geo-eight
+status: draft
+title: No denser packing in eight dimensions
+gist: The balls round the points of the lattice E₈ fill as much of eight-dimensional space as equal balls can.
+body: |-
+  (Viazovska) Every packing of unit balls in $\mathbb R^8$ has at most the upper density
+  $$\frac{\pi^4}{384}=0.2536\ldots$$
+  The lattice $\sqrt2\,E_8$ is a packing with this density. Here $E_8$ is the lattice in [[nt.modforms.e8]].
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+requires:
+- atom: geo.packing.density
+  capability: read
+  reason: Know packings and their upper density.
+- atom: nt.modforms.e8
+  capability: read
+  reason: Know the lattice $E_8$.
+relations:
+- relation: illuminates
+  target: geo.packing.delsarte
+  reason: The same lattice also has the greatest possible number of balls that touch one ball.

@@ -1,0 +1,43 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: $G$ has finitely many elements
+- id: B
+  says: $p$ divides $|G|$
+- id: C
+  says: $p$ is prime
+lines:
+- says: Take all lists $(x_1, \dots, x_p)$ with $x_1 \cdots x_p = e$. If the first entry moves to the end, the product is
+    still $e$, and after $p$ moves the list is as before.
+  uses: []
+- says: There are $|G|^{p-1}$ such lists, a multiple of $p$.
+  uses: [1, A, B]
+- says: Moving the entries round, each list belongs to a family of $p$ lists, or it stays as it is.
+  uses: [1, C]
+- says: So the number of lists that stay is a multiple of $p$.
+  uses: [2, 3]
+- says: The list $(e, \dots, e)$ stays. So another one does, and it is $(a, \dots, a)$ with $a \ne e$ and $a^p = e$.
+  uses: [4]
+- says: The order of $a$ divides $p$ and is not $1$. So it is $p$.
+  uses: [5, C]
+without:
+  A:
+    instead: $G$ is infinite, and there is no number to divide
+    stands: [1, 3]
+    why: Line 2 falls. There are infinitely many lists, and nothing can be said about what is left over.
+    still: Line 1 is a calculation in any group. Line 3 speaks of one list at a time.
+    example: The integers with addition. No integer other than $0$ gives $0$ when it is added to itself $p$ times.
+  B:
+    instead: $p$ is some other prime
+    stands: [1, 3]
+    why: Line 2 falls. The number of lists is not a multiple of $p$.
+    still: Lines 1 and 3 only use that a list has $p$ entries, and that $p$ is prime.
+    example: The three rotations of an equilateral triangle, and $p = 2$. There are three pairs with product $e$, and only
+      $(e, e)$ stays.
+  C:
+    instead: $p$ is some number greater than $1$
+    stands: [1, 2]
+    why: Line 3 falls. If $p = 4$, a list such as $(a, b, a, b)$ with $a \ne b$ belongs to a family of two.
+    still: Lines 1 and 2 count and move lists of any length greater than $1$.
+    example: The four symmetries of a rectangle that is not a square, and $4$ in the place of $p$. Each symmetry other than
+      $e$ has order $2$.

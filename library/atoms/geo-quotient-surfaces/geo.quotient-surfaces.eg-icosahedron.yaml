@@ -1,0 +1,42 @@
+id: geo.quotient-surfaces.eg-icosahedron
+kind: example
+cluster: geo-quotient-surfaces
+status: draft
+title: Eight lines for the icosahedron
+gist: The orders of the three invariants along the eight lines, read off from corners, faces and edges.
+body: |-
+  Let $G$ be the group of $120$ matrices that belongs to the $60$ rotations of an icosahedron. The poles are the midpoints of the $30$ edges, with the number $2$, the centres of the $20$ faces, with the number $3$, and the $12$ corners, with the number $5$. The forms $F_1,F_2,F_3$ that are $0$ at these points have the degrees $30$, $20$ and $12$. They do not change under $G$, and with suitable factors $F_1^2+F_2^3+F_3^5=0$.
+
+  The resolution of $\mathbb C^2/G$ has one line in the middle and, on it, chains of one, two and four lines. The orders are, on each arm from the end to the middle:
+
+  | | edges | faces | corners |
+  |---|---|---|---|
+  | $F_1$ | $8,15$ | $5,10,15$ | $3,6,9,12,15$ |
+  | $F_2$ | $5,10$ | $4,7,10$ | $2,4,6,8,10$ |
+  | $F_3$ | $3,6$ | $2,4,6$ | $2,3,4,5,6$ |
+
+  On every line at least two of the three numbers $2v(F_1)$, $3v(F_2)$, $5v(F_3)$ are equal, and the third is not smaller. On the lines at the ends of the arms, for instance, they are $16,15,15$ and $10,12,10$ and $6,6,10$. It must be so, because the sum of the three powers is $0$, and one term cannot be the only one of lowest order.
+
+  In each row the curve on which the form is $0$ meets only the line at the end of one arm, because $2\cdot8-15=1$, $2\cdot4-7=1$ and $2\cdot2-3=1$, while at all other places twice the order is the sum of the neighbours. For the middle line this says $8+10+12=30$, $5+7+8=20$ and $3+4+5=12$.
+
+  The last row, with one more knot of weight $1$ at the end of the long arm, consists of the degrees $1,2,3,4,5,6,4,2,3$ of the nine irreducible characters of $G$. The sum of their squares is $120$.
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+requires:
+- atom: geo.quotient-surfaces.three-chains
+  capability: recognise
+  reason: See the three chains for one group, with the orders.
+- atom: geo.quotient-surfaces.balance
+  capability: recognise
+  reason: Check the equation on each line.
+- atom: geo.quotient-surfaces.mckay-net
+  capability: recognise
+  reason: Compare the last row with the degrees of the characters.
+lean:
+  path: lean/Arche/Lessons/Astra/GeoQuotientSurfacesPNetsOfSolids5/Icosahedron.lean
+  declaration: Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids5.Icosahedron.certificate
+  scope: Klein group order, exceptional invariant forms and scaled identity, eight-line table from the three-chains
+    formula, minima and all balance contacts, degrees and square sum under the McKay correspondence. Takes the pole
+    geometry, resolution and correspondence from the cited theory.

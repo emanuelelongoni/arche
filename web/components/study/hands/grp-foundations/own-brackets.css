@@ -1,0 +1,28 @@
+.page .plate svg.brackets {
+  max-width: 480px;
+  margin: 0 auto;
+}
+.brackets__line {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 1.6;
+}
+.brackets__dot circle:not(.hit) {
+  fill: var(--ink-4);
+}
+.brackets__dot[data-open] {
+  cursor: pointer;
+}
+.brackets__dot[data-open] circle:not(.hit) {
+  fill: var(--canopy);
+}
+.brackets__dot[data-open]:hover circle:not(.hit) {
+  fill: var(--evergreen);
+}
+.brackets__dot:focus {
+  outline: none;
+}
+.brackets__dot:focus-visible .hit {
+  stroke: var(--canopy);
+  stroke-width: 2;
+}

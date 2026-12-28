@@ -1,0 +1,49 @@
+# How the three proofs of dim V = dim ker T + dim im T hang together. The format is that of web/lib/proofmap.ts:
+# rooms are [x, y, width, height], x and width in hundredths of the width. A strut is a true dependence.
+alt: >-
+  Three proofs drawn as three stems that lead to one room and from there to the theorem dim V = dim ker T + dim im T. Left:
+  begin with a basis of the kernel and complete it. Middle: begin with a basis of the image and choose a vector over each member.
+  Right: the unit vectors at the columns with a leading 1. Each gives vectors whose span C is a partner of the kernel. The room in the
+  middle says that T carries a partner of the kernel one to one onto the image. Under the ground: bases of two partners
+  together are a basis of the whole space.
+caption: 'What stands lower is used by what stands higher. Each of the three stems finds a partner of the kernel. From there on it is one proof.'
+height: {wide: 720, narrow: 860}
+ground: {wide: 500, narrow: 632}
+rooms:
+  goal:
+    text: '$\dim V = \dim \ker T + \dim \operatorname{im} T$'
+    wide: [50, 50, 52, 78]
+    narrow: [50, 46, 92, 70]
+    tone: goal
+  partner:
+    text: 'There is a partner $C$ of the kernel, and $T$ carries it one to one onto the image'
+    wide: [50, 210, 46, 100]
+    narrow: [50, 184, 84, 104]
+    tone: shared
+  complete:
+    text: 'Complete a basis of the kernel. The added vectors span $C$'
+    wide: [16, 384, 29, 116]
+    narrow: [21, 372, 39, 150]
+  lift:
+    text: 'Choose a vector over each member of a basis of the image'
+    wide: [50, 394, 28, 112]
+    narrow: [69, 356, 50, 118]
+  columns:
+    text: 'Take the vectors $e_j$ at the columns with a leading $1$'
+    wide: [84, 384, 28, 112]
+    narrow: [66, 530, 56, 104]
+  both:
+    text: 'bases of two partners together: a basis of $V$'
+    wide: [50, 610, 62, 120]
+    narrow: [50, 746, 94, 130]
+    tone: ground
+struts:
+  - [partner, goal, 14]
+  - [complete, partner, 14, -20]
+  - [lift, partner, 14]
+  - [columns, partner, 14, 20]
+  - [both, goal, 14, [-46, -44]]
+routes:
+  - {text: kernel, wide: [18, 296], narrow: [10, 270]}
+  - {text: image, wide: [55, 300], narrow: [78, 268]}
+  - {text: columns, wide: [83, 296], narrow: [84, 452]}

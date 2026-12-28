@@ -46,5 +46,14 @@ requires:
     coordinate-sum kernel.
 - atom: grp.extensions.maschke
   capability: apply
-  reason: Supply the reverse implication of the final equivalence in the characteristic where the group order
-    is invertible.
+  reason: Supply the reverse implication of the final equivalence in the characteristic where the group order is
+    invertible.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsCharacters2/MaschkeConverse.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsCharacters2.MaschkeConverse.maschke_converse
+  scope: 'The subspace S of coordinate sum 0 of the regular representation is invariant, has dimension one less
+    than the order of the group, and has no invariant complement when the characteristic divides the order; the
+    second clause is the equivalence stated after the theorem. The steps are those of the text: S is complemented
+    by the line of the basis vector at the identity, an invariant complement consists of fixed vectors, and a fixed
+    vector has equal coefficients, so sum 0. The regular representation is written on the functions from G to F;
+    in the equivalence the spaces range over the universe that contains this one.'

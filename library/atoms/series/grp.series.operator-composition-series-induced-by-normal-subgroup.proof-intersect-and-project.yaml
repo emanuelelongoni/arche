@@ -40,7 +40,8 @@ references:
 requires:
 - atom: grp.series.operator-isomorphism-theorems
   capability: apply
-  reason: Check that the intersected and projected series remain operator series and compute their relative quotients by equivariant isomorphisms.
+  reason: Check that the intersected and projected series remain operator series and compute their relative quotients
+    by equivariant isomorphisms.
 - atom: grp.cosets.normal-intersection-and-product
   capability: apply
   reason: Form the normal products in the intersection calculation before passing to the simple operator factor.
@@ -50,3 +51,13 @@ requires:
 - atom: grp.series.equivalence-ignores-trivial-factors
   capability: apply
   reason: Delete repeated terms in the two induced chains and retain each indexed nontrivial factor with its multiplicity.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/OperatorSeriesCutByIndex.lean
+  declaration: Arche.Lessons.GroupSeries.OperatorSeriesCutByIndex.induced_by_index
+  scope: 'The whole proposition, for an arbitrary group with operators from any set: both induced series without
+    their repetitions are operator composition series, a bijection sends each index of the given series to the step
+    that it induces in exactly one of them, with an operator isomorphism of the factors, and the lengths add. It
+    follows the prose: the second isomorphism theorem for the intersections, the kernel of the map to the quotient
+    for the products with N, and Dedekind''s argument that the two steps at an index are not both trivial. The isomorphism
+    with the step in G/N is given in one map instead of through the products in G. The deletion of repeated terms
+    uses a lemma of an earlier certificate.'

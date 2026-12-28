@@ -1,0 +1,84 @@
+id: logic.machines.fractions.proof
+kind: proof
+cluster: logic-machines
+status: draft
+title: Exponents are registers
+gist: One prime number holds each register, and one more prime factor says in which line the machine is.
+body: |-
+  *The idea*
+
+  The number $2^x3^y$ remembers both $x$ and $y$. Multiplying by $3$ adds $1$ to $y$, and dividing by $2$ subtracts $1$ from $x$. Whether $x>0$ is seen from whether the division succeeds.
+
+  *The argument*
+
+  *Step 1.* Let the machine have the lines $1,\ldots,l$. We choose different primes $r_1,\ldots,r_k$ for the registers and two primes $p_a$ and $p_a'$ for each line $a$, all different, and we describe the line $a$ with the contents $x$ by the number $p_a\,r_1^{x_1}\cdots r_k^{x_k}$ or by $p_a'\,r_1^{x_1}\cdots r_k^{x_k}$. The two primes for one line are used in turn. We put $p=p_1$. By unique factorisation the number determines the line and the contents.
+
+  *Step 2.* The list consists of the following fractions, line after line. For a line $a$ of the form $R_j+1\to b$ take
+  $$\frac{p_b'\,r_j}{p_a},\quad\frac{p_b\,r_j}{p_a'}.$$
+  For a line $a$ of the form $R_j-1\to b\mid c$ take in this order
+  $$\frac{p_b'}{p_a\,r_j},\quad\frac{p_c'}{p_a},\quad\frac{p_b}{p_a'\,r_j},\quad\frac{p_c}{p_a'}.$$
+  For the last line $l$ take $\frac1{p_l}$ and $\frac1{p_l'}$. All these fractions are in lowest terms. This is the reason for the two primes for each line. With one prime a line that leads back to itself would give $\frac{p_ar_j}{p_a}=r_j$, which can always be used.
+
+  *Step 3.* If the machine goes in one step from the line $a$ with the contents $x$ to the line $b$ with the contents $y$, then the list goes in one step from $p_a\,r_1^{x_1}\cdots r_k^{x_k}$ to $p_b'\,r_1^{y_1}\cdots r_k^{y_k}$, and in the same way from $p_a'$ to $p_b$. A fraction in lowest terms gives a whole number if and only if its denominator divides the number. The number contains exactly one prime that belongs to a line, namely $p_a$, once. So only fractions with $p_a$ in the denominator can be used. For a line that adds there is one, and it does what the line says. For a line that subtracts the first one can be used exactly if $r_j$ divides the number, that is, if $x_j>0$. If $x_j=0$, the second one is used.
+
+  *Step 4.* The run of the list stops if and only if the machine stops, and then at $r_1^{y_1}\cdots r_k^{y_k}$. By Step 3 the list follows the machine step by step. If the machine never stops, neither does the list. If the machine stops with the contents $y$, the list has reached $p_l\,r_1^{y_1}\cdots r_k^{y_k}$ or the same with $p_l'$. The next step divides by $p_l$ or $p_l'$. Then the number contains no prime that belongs to a line. All denominators contain one, so no fraction can be used. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.machines.fractions
+requires:
+- atom: logic.diagonal.register-machine
+  capability: apply
+  reason: Each of the two forms of lines is turned into fractions.
+- atom: nt.division.exponents
+  capability: apply
+  reason: Multiplying numbers adds the exponents of each prime, so exponents can serve as registers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let the machine have the lines $1,\ldots,l$.
+  title: The code
+- id: s2
+  output: The list consists of the following fractions, line after line.
+  title: The fractions
+  after:
+  - s1
+- id: s3
+  output: If the machine goes in one step from the line $a$ with the contents $x$ to the line $b$ with the contents
+    $y$, then the list goes in one step from $p_a\,r_1^{x_1}\cdots r_k^{x_k}$ to $p_b'\,r_1^{y_1}\cdots r_k^{y_k}$,
+    and in the same way from $p_a'$ to $p_b$.
+  title: One step for one step
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The run of the list stops if and only if the machine stops, and then at $r_1^{y_1}\cdots r_k^{y_k}$.
+  title: The end
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The primes for the registers and the lines are different
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: The order of the list, with the subtraction before the test for zero
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Fractions.lean
+  declaration: Arche.Lessons.Next.N13Machines.Fractions.fractions
+  scope: 'For every register machine with k registers: a finite list of positive fractions, a prime p and k different
+    primes r_i, all different from p, such that for all contents x the machine halts from its first line exactly
+    if the list halts from p times the product of the r_i^x_i, and if the machine stops with y the list stops at
+    the product of the r_i^y_i. The fractions with two primes for each line, the simulation of one step by one step
+    and the last step are those of the prose; the lines are numbered from 0, fractions are pairs of positive numerator
+    and denominator, and instead of lowest terms the proof uses that each denominator contains a prime of its line
+    that is not in the numerator.'

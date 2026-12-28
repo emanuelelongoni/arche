@@ -1,0 +1,45 @@
+id: fld.layers.eg-powers
+kind: example
+cluster: fld-layers
+status: draft
+title: Six roots, three roots, two roots
+gist: The same polynomial of degree 6 has six, three or two different roots, according to the characteristic, and
+  a polynomial of degree 9 may have three.
+body: |-
+  *A polynomial of degree six*
+
+  Let $t$ be a variable and $f=X^6-t$ over $F(t)$, where $F$ is $\mathbb Q$ or a field $\mathbb F_p$ with a prime number $p$ of elements. As a polynomial in $t$ it has degree $1$ and no nonconstant factor in $F[X]$. So it is irreducible in $F[X][t]$, and by Gauss's lemma over $F(t)$ too.
+
+  - Over $\mathbb Q(t)$, and over $\mathbb F_p(t)$ with $p\ge5$, there are six different roots. The derivative $6X^5$ is not $0$.
+  - Over $\mathbb F_2(t)$ let $c^2=t$. Then $f=(X^3-c)^2$, and $f$ has three different roots, each twice.
+  - Over $\mathbb F_3(t)$ let $c^3=t$. Then $f=(X^2-c)^3$, and $f$ has two different roots, each three times.
+
+  An irreducible polynomial of degree $6$ never has exactly five, four or one different roots. The number of roots times a power of $p$ is $6$.
+
+  *Two polynomials of degree nine*
+
+  Over $\mathbb F_3(t)$ let $f_1=X^9-t$ and $f_2=X^9+tX^3+t$. Both have degree $1$ in $t$, and $f_2=X^9+t(X^3+1)$, where $X^9$ and $X^3+1$ have no common factor. So both are irreducible. Both have the derivative $0$.
+
+  With $c^9=t$ we have $f_1=(X-c)^9$, so there is one root, nine times. For $f_2$ put $Y=X^3$. The polynomial $g=Y^3+tY+t$ has the derivative $t\ne0$. So $g$ is separable, and $f_2$ has three different roots, each three times.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.layers.equal-multiplicity
+  capability: apply
+  reason: The multiplicity is read off from the exponents.
+- atom: ring.multiple.largest
+  capability: apply
+  reason: Taking out the largest power of the characteristic leaves a separable polynomial.
+parts:
+- id: a-polynomial-of-degree-six
+  title: A polynomial of degree six
+- id: two-polynomials-of-degree-nine
+  title: Two polynomials of degree nine
+lean:
+  path: lean/Arche/Lessons/Next/N3Layers/Powers.lean
+  declaration: Arche.Lessons.Next.N3Layers.Powers.eg_powers
+  scope: 'All claims on X^6-t over Q(t) and F_p(t), on irreducible polynomials of degree 6, and on X^9-t and X^9+tX^3+t
+    over F_3(t). Irreducibility follows the prose: degree 1 in t, coprime coefficients, Gauss''s lemma. The numbers
+    of roots and the multiplicities hold in every extension over which the polynomial splits.'

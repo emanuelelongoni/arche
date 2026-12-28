@@ -22,24 +22,26 @@ Work only the ticket or task named in your prompt. If you were given none, ask t
 |---|---|---|---|
 | Writer | Opus 5.6 | Claude Code, in the cloud or in a local worktree | Writes new draft atoms for one ticket, and developments, and fixes them after review. |
 | Verifier | Opus 5.6 | Subagents of the writer's session in Claude Code, local or in the cloud | Gives the drafted atoms a first mathematical read and produces their evidence: the SageMath replay and the Lean certificate. Writes evidence files only, in the writer's worktree. At most four at once on the owner's machine; in the cloud, as many as the machine carries. |
-| Reviewer | GPT-6.3 Astra | OpenAI Codex, in its own local worktrees | Curates the inherited catalogue (proof targets, prerequisites, citations) and reviews Opus 5.6's mathematics independently on the PR. |
+| Reviewer, and certifier in batches | GPT-6.3 Astra | OpenAI Codex, in cloud sessions started by the owner | Writes the missing Lean certificates in batches (since 25 December 2026). Curates the inherited catalogue (proof targets, prerequisites, citations) and reviews Opus 5.6's mathematics independently on the PR. |
 | The owner | | GitHub | Assigns tickets, samples the result, merges. Only the owner changes an atom's status away from `draft`. |
 
 This table decides which model holds a role. The skills mostly name the role; where one names a model, it follows this table. Older tickets and documents say "Fable" for the writer and "Sol" for the verifier or reviewer: read them as the roles above.
 
 **Sign with the model that ran, name and version**: "Opus 5.6", "GPT-6.3 Astra", "Fable 5.2", never "Opus", "Astra" or "Fable" alone. This holds for commits, claims, reviews and PR text, and for a subagent's work ("read by an Opus 5.6 subagent"). If you do not know which model you are, or which one a run used, say so. Leave signatures already written as they are.
 
-Since 23 December 2026 GPT-6.3 Astra is kept for the independent review of the mathematics, and Opus 5.6 subagents write the Sage replays and the Lean certificates. A subagent is briefed by the writer, runs on the writer's model and works before the PR, so its reading does not count as the independent review. That review still happens on the PR, by a session the writer did not brief.
+Since 25 December 2026 the owner leaves missing Lean certificates, of old and new proofs, and the extensive reviews to GPT-6.3 Astra's batches, so that sessions here can give their time to ideas, designs and explanation. Where a piece of work cannot wait, Opus 5.6 subagents still write its Sage replay and its Lean certificate. A subagent is briefed by the writer, runs on the writer's model and works before the PR, so its reading does not count as the independent review. That review still happens on the PR, by a session the writer did not brief.
 
 The writer of a piece of mathematics never reviews it. A reviewer who wants changes either posts a review on the PR, headed with the reviewer's name and the commit reviewed ("GPT-6.3 Astra review of `<sha>`"), or publishes a corrected revision on `codex/revise-pr-<number>` and says in that PR what changed and why. All agents may post through the same GitHub account, so sign reviews and claims as above.
 
-**Astra reviews in batches only (the owner, 24 December 2026).** Do not ask for a review on a pull request, neither with `/astra` nor with `@codex review`, and that holds for code too. This ends when the owner says that the API credits work. Until then:
+**Astra works in batches only (the owner, 24 and 25 December 2026).** It certifies proofs and reviews texts. Do not ask for a review on a pull request, neither with `/astra` nor with `@codex review`, and that holds for code too. This ends when the owner says that the API credits work. Until then:
 
-- Readings, pages and drills enter the queue for Astra by themselves when they are merged, and again when their text changes. Atoms do not: once your pull request is finished, run `python3 tools/astra.py want --pr <number>`.
-- Do not hold a merge for the review. Write in the PR that no independent review has happened yet.
-- The owner starts the batches in Codex. The reviews arrive on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242). Check each finding on your text before you act on it, and answer there or in the PR that corrects it.
+- What is merged into `claude/inquiry-uniform-fibres` or `main` enters the work for Astra by itself: proofs without a certificate, and readings, treatises, pages, inquiries, designs and drills, again if and only if their mathematics changes (next point). New atoms are reviewed only if someone asks: once your pull request is finished, run `python3 tools/astra.py want --pr <number>`.
+- **Astra reviews a change if and only if it changes the mathematics** (the owner, 27 December 2026). Mathematics is every statement, hypothesis, proof step, example, number, question and answer, and every reason given for one. Design, tools that only show what the text says, repaired markup, and wording that leaves the meaning alone are not. Say it with the change: a raised reading with `mathematics-changed: no` in its front matter, anything else with `python3 tools/astra.py same --pr <number> <kind>:<id> … --why "<what changed, who compared>"`. If you are not sure, it changed. Without a word, a changed text is reviewed. A text that keeps the mathematics of one that Astra has not read still gets that reading.
+- **How a text gets online** (the owner, 27 December 2026): certified, settled by Astra, read once for the house style by a session that did not write it, then by one of three routes, and only with the owner's yes for the release. Read [docs/releases/README.md](docs/releases/README.md) before you publish, ask the owner to read something, or answer one of their comments. Do not ask the owner to read a text that is not finished.
+- Nothing unverified goes online (the owner, 25 December 2026). Say in the PR what has no certificate and that no independent review has happened yet. A pull request that waits for Astra stays open and is not a draft; Astra then takes it first.
+- The owner starts the batches in Codex. Certificates arrive as pull requests from `codex/cert-…`, reviews as comments on the PR they concern, or on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242) if the text is merged already. The board on [issue 1686](https://github.com/emanuelelongoni/arche/issues/1686) says whose turn it is. Check each finding on your text before you act on it, and answer with `tools/astra_work.py answer`, so that Astra looks again.
 
-How batches work, and the two ways that are switched off: [docs/agents/astra-reviews.md](docs/agents/astra-reviews.md).
+How batches work, how a certificate is accepted, and the two ways that are switched off: [docs/agents/astra-reviews.md](docs/agents/astra-reviews.md).
 
 Four things are different and none implies the next: the validators pass; a Sage, GAP or Lean check passed for a stated scope; another agent reviewed the mathematics; the owner accepted it. Say which of these happened. Do not write "verified" for a structural check.
 
@@ -69,22 +71,27 @@ Change them only as far as your ticket requires. After merging `origin/main`, do
 ## Checks before you ask for review
 
 ```sh
-python3 tools/validate_atoms.py            # atom schema, IDs, targets, cycles, ledgers; must exit 0
+python3 tools/check.py                     # --base origin/claude/inquiry-uniform-fibres for a pull request into that branch
 python3 tools/validate_atoms.py --report   # paste the changed cluster rows into the PR
-python3 tools/validate.py                  # the frozen graph must still pass
-python3 tools/gen_anchor_check.py --check
 python3 tools/lint_atom_edits.py --base <base>   # each atom you changed against its earlier version; paste the table into the PR
-python3 tools/affected_tests.py --run      # the Python tests your change can affect; often none
-(cd lean && lake build)                    # when you add or change a Lean certificate; CI runs it anyway
 ```
 
-Do not run the full Python suite (`python3 -m pytest -q tests`) as a routine check. It takes minutes and mostly retests content you did not touch.
+**GitHub checks no pull request and no merge** (the owner, 26 December 2026): its minutes are billed in a private repository, so the session that makes a change does the work. `tools/check.py` runs what the change can affect and nothing else:
 
-- **Content only** (`library/`, `lean/`, `docs/`): run the validators, the Lean build of what you added, and `tools/affected_tests.py --run`. That last command compares your worktree with `origin/main` and runs only the tests that name a file you changed, which for new atoms is none.
-- **Tools, schema or tests**: run `tools/affected_tests.py --run` locally and leave the full suite to CI, which runs it after the merge to `main`.
-- **On a pull request CI runs only the Lean job (`anchors`).** The validators, the linters and the full Python suite (`graph`) and the site checks (`web`) run only after a merge to `main`. So run the checks above yourself before a merge: nothing on GitHub catches an error in them earlier. A check that runs only on `main` never holds up a merge, but if it fails there after yours, the fix is yours.
+- the validators and linters on the whole library, about half a minute;
+- the Python tests that [`tools/affected_tests.py`](tools/affected_tests.py) selects, often none;
+- Lean: the modules you changed, those that import them, those your atoms name, and each declaration named there;
+- for a change in `web/`, the types, tests and build of the site, and every page of it.
 
-Certificates may use TauCeti, Hex and Foundation beside Mathlib. Search them and our own files with `tools/lean_search.py`, and share lemmas instead of copying them: [docs/agents/lean-libraries.md](docs/agents/lean-libraries.md) says for what and how. A fresh worktree has no Mathlib. Copy the packages of a checkout that has built it, as [delegate-verification](.claude/skills/delegate-verification/SKILL.md) describes under "Prepare the worktree"; `lake exe cache get` downloads it again and has taken twenty minutes. `python3 tools/show_atom.py <id>` prints an atom, its body, or where it is cited. `git config core.hooksPath .githooks` makes each commit refuse conflict markers and home-directory paths; CI reports them only after a merge to `main`. The atom validator also refuses `§` where a LaTeX backslash was lost (`§subseteq`).
+Before a merge:
+
+1. Merge the newest base branch into yours and commit. The result of the merge is what must pass.
+2. Push and open the pull request, then run `python3 tools/check.py --record` (with `--base` as above). It must end with 0 failed. `--record` writes the commit and the result into the description of the open pull request, as "Checks in the session". Whoever merges compares that commit with the newest one, and runs the command if they differ or the line is missing.
+3. Do not wait for a check from GitHub: none will come.
+
+While you work, `--only content`, `tests`, `lean` or `web` runs one part. Do not run the full Python suite as a routine: it mostly retests content you did not touch. The safety net on GitHub ([`validate.yml`](.github/workflows/validate.yml)) builds all of Lean and runs the full suite on `main`, Monday and Thursday night. If it fails after a merge of yours, the fix is yours. Lean is not ready in a fresh cloud checkout until `bash tools/cloud_lean.sh` has run.
+
+Certificates may use TauCeti, Hex and Foundation beside Mathlib, and since 28 December 2026 any other library that passes the check for cheating. Search them and our own files with `tools/lean_search.py`, and share lemmas instead of copying them: [docs/agents/lean-libraries.md](docs/agents/lean-libraries.md) says for what and how. A fresh worktree has no Mathlib. Copy the packages of a checkout that has built it, as [delegate-verification](.claude/skills/delegate-verification/SKILL.md) describes under "Prepare the worktree"; `lake exe cache get` downloads it again and has taken twenty minutes. `python3 tools/show_atom.py <id>` prints an atom, its body, or where it is cited. `git config core.hooksPath .githooks` makes each commit refuse conflict markers and home-directory paths; `tools/check.py` looks for them too. The atom validator also refuses `§` where a LaTeX backslash was lost (`§subseteq`).
 
 Fix every error, and every warning your change introduced. Computational evidence goes in `library/evidence/replays/` with the command, tool version, result and the exact atom IDs it covers. Prefer local SageMath or GAP to a remote service.
 
@@ -109,7 +116,7 @@ These rules are for every reviewer. Astra reports every finding, not only P0 and
 
 ### Lean and computed evidence (`lean/`, `library/evidence/`)
 
-- P1: a Lean theorem that says less than, or something other than, the claim that cites it: a special case, an added assumption, hypotheses that cannot all hold, a changed definition. Compare it with the prose, and check that `scope` admits what is left out. That it compiles is for CI.
+- P1: a Lean theorem that says less than, or something other than, the claim that cites it: a special case, an added assumption, hypotheses that cannot all hold, a changed definition. Compare it with the prose, and check that `scope` admits what is left out. That it compiles is for `tools/check.py`, whose result the pull request shows.
 - P1: `sorry`, `native_decide` or a new axiom behind a claim presented as proved.
 
 ### Code (`web/`, `tools/`)

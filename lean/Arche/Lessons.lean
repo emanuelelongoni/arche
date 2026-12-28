@@ -315,6 +315,7 @@ import Arche.Lessons.Topology.TopologicalGroups
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Loops
+import Arche.Lessons.Winding
 import Arche.Lessons.Gear
 import Arche.Lessons.Interchange
 import Arche.Lessons.Family
@@ -1826,6 +1827,7 @@ import Arche.Lessons.Pde.PoissonBall
 import Arche.Lessons.Surfaces.Clairaut
 import Arche.Lessons.Surfaces.Compact
 import Arche.Lessons.Surfaces.Torus
+import Arche.Lessons.Index.Astra
 import Arche.Lessons.Index.C01
 import Arche.Lessons.Index.C02
 import Arche.Lessons.Index.C03
@@ -1991,6 +1993,7 @@ import Arche.Lessons.Transform.Sampling
 import Arche.Lessons.Transform.Sinc
 import Arche.Lessons.Index.C25
 import Arche.Lessons.Index.C26
+import Arche.Lessons.Index.Cert5
 import Arche.Lessons.Index.T01
 import Arche.Lessons.Index.L81
 import Arche.Lessons.Index.MissingGeometry
@@ -2310,10 +2313,21 @@ import Arche.Lessons.Index.Next_n5
 import Arche.Lessons.Index.Next_n6
 import Arche.Lessons.Index.Next_n7
 import Arche.Lessons.Index.Next_n8
+import Arche.Lessons.Index.Next_linear
 import Arche.Lessons.Index.Next_n9
 import Arche.Lessons.Index.Next_n10
 import Arche.Lessons.Index.Next_n11
 import Arche.Lessons.Index.Next_n12
 import Arche.Lessons.Index.Next_n13
 import Arche.Lessons.Index.Next_n14
+import Arche.Lessons.Index.Next_c4
+import Arche.Lessons.Index.Next_cx
 import Arche.Lessons.Index.Illuminating
+import Arche.Lessons.Descriptions
+import Arche.Lessons.Index.Cert_3
+import Arche.Lessons.Index.CatalogueSmallGroups
+import Arche.Lessons.Index.SecondLane
+import Arche.Lessons.Index.Physics
+import Arche.Lessons.Index.Cert2
+import Arche.Lessons.Index.Cert_four
+import Arche.Lessons.Index.Astra

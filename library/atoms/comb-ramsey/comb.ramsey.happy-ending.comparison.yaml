@@ -1,0 +1,53 @@
+id: comb.ramsey.happy-ending.comparison
+kind: comparison
+cluster: comb-ramsey
+status: draft
+title: Two points in a triangle, or half a turn
+gist: >-
+  One proof looks at the hull of the five points and needs a line. The other looks at the relations between the points and also counts.
+body: |-
+  *What each proof does*
+
+  Both proofs treat part (b) in the same way, by Ramsey's theorem for sets of four points. They differ for five points.
+
+  [[comb.ramsey.happy-ending.proof]] distinguishes how many corners the hull has. Only a triangle with two points inside needs an argument, and the line through the two points gives it. This is short and can be drawn.
+
+  [[comb.ramsey.happy-ending.proof-turn-a-relation]] has no cases. It turns a relation between the five points into its negative and watches the signs. It takes more preparation, but it shows more: the number of convex quadrilaterals among five points, no three on a line, is always odd. For each such quadrilateral has exactly one pair of segments without a common end that meet, its diagonals.
+
+  *How far it reaches*
+
+  The half turn does not use the plane. For $2k+3$ points in $\mathbb R^{2k}$ it gives two disjoint sets of $k+1$ points whose hulls meet [[comb.topological.linear-van-kampen-flores]]. For $k=1$ this shows that the complete graph with five vertices cannot be drawn in the plane with straight edges and without crossings. For $k=2$ it says that among any seven points in general position in $\mathbb R^4$ there are two triangles without a common corner that meet.
+
+  The theorem of van Kampen and Flores says for all continuous maps of the $k$-dimensional faces of a simplex with $2k+3$ corners that two disjoint faces meet [[comb.topological.van-kampen-flores]]. It does not count them. There the relations are missing, and topology takes their place.
+
+  *Where it stops*
+
+  The proof uses that the relations form a plane, so that there is only one way to turn. With more points the space of relations is larger. How many points guarantee a convex polygon with $n$ corners is a different question, and the half turn does not answer it.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+compares:
+- comb.ramsey.happy-ending.proof
+- comb.ramsey.happy-ending.proof-turn-a-relation
+requires:
+- atom: comb.ramsey.happy-ending.proof
+  capability: read
+  reason: The proof with the line through two points.
+- atom: comb.ramsey.happy-ending.proof-turn-a-relation
+  capability: read
+  reason: The proof with the plane of relations.
+- atom: comb.topological.linear-van-kampen-flores
+  capability: read
+  reason: The same argument in every even dimension.
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+relations:
+- relation: illuminates
+  target: comb.topological.van-kampen-flores
+  reason: The existence of a meeting pair, for all continuous maps.

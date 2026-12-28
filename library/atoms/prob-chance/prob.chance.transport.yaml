@@ -1,0 +1,24 @@
+id: prob.chance.transport
+kind: statement
+cluster: prob-chance
+status: draft
+title: What a map does to a law
+gist: A map carries weight from each value to its image, and an average of the new values can be calculated before
+  or after the map.
+body: |-
+  Let $X:\Omega\to S$ be a random variable on a finite probability space, and let $S$ be a finite set.
+
+  (a) With the weights $P(X=s)$ for $s\in S$ the set $S$ is a finite probability space. The probability of an event $B\subseteq S$ in it is $P_X(B)=P(X\in B)$.
+
+  (b) Let $g:S\to T$ be a map. The law of $g(X)$ is the law of $g$ on the probability space $S$ of part (a). So it depends only on $g$ and on the law of $X$: for $C\subseteq T$ we have $P(g(X)\in C)=P_X(g^{-1}(C))$.
+
+  (c) If $g:S\to\mathbb R$, then
+  $$E(g(X))=\sum_{s\in S}g(s)\,P(X=s).$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.law
+  capability: read
+  reason: The statement says how laws behave when one map follows another.

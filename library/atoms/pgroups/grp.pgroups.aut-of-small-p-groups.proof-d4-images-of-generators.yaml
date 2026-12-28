@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof A of part 4: the eight automorphisms of $D_4$ are the conjugations by $D_8$.**
+  **Proof of part 4: the eight automorphisms of $D_4$ are the conjugations by $D_8$.**
 
   *Idea.* An automorphism of $D_4$ sends $r$ to $r^{\pm 1}$ and $s$ to one of four reflections. Put $D_4$ inside $D_8$ as a subgroup of index $2$: conjugation by the sixteen elements of $D_8$ produces all eight candidates, and two elements of $D_8$ give the same automorphism exactly when they differ by the centre of $D_8$.
 
@@ -26,20 +26,20 @@ source:
   last: 462
 cited_uses:
 - atom: grp.cosets.index-two-normal
-  citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]],
-    [[grp.homs.first-isomorphism]], [[grp.homs.inner-automorphisms]].'
+  citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.inner-automorphisms]].'
 - atom: grp.homs.determined-on-generators
-  citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]],
-    [[grp.homs.first-isomorphism]], [[grp.homs.inner-automorphisms]].'
+  citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.inner-automorphisms]].'
 - atom: grp.homs.first-isomorphism
-  citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]],
-    [[grp.homs.first-isomorphism]], [[grp.homs.inner-automorphisms]].'
+  citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.inner-automorphisms]].'
 - atom: grp.homs.inner-automorphisms
-  citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]],
-    [[grp.homs.first-isomorphism]], [[grp.homs.inner-automorphisms]].'
+  citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.inner-automorphisms]].'
 - atom: grp.homs.n-over-c
-  citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]],
-    [[grp.homs.first-isomorphism]], [[grp.homs.inner-automorphisms]].'
+  citation: '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]],
+    [[grp.homs.inner-automorphisms]].'
 proves: grp.pgroups.aut-of-dihedral-order-eight
 scope_review: reconciled
 references:
@@ -54,23 +54,28 @@ annotations:
   - '[[grp.homs.determined-on-generators]], [[grp.cosets.index-two-normal]], [[grp.homs.n-over-c]], [[grp.homs.first-isomorphism]],
     [[grp.homs.inner-automorphisms]].'
   packaging:
-  - 'Direct: an upper bound from generator images, then a realisation of every candidate inside a larger
-    group ([[tech.realise-inside-a-concrete-group]]).'
+  - 'Direct: an upper bound from generator images, then a realisation of every candidate inside a larger group ([[tech.realise-inside-a-concrete-group]]).'
 requires:
 - atom: grp.homs.determined-on-generators
   capability: apply
   reason: The rotation and a reflection determine the automorphism.
 - atom: grp.cosets.index-two-normal
   capability: apply
-  reason: The copy of D4 is normal inside the dihedral group of order sixteen, enabling the conjugation
-    action.
+  reason: The copy of D4 is normal inside the dihedral group of order sixteen, enabling the conjugation action.
 - atom: grp.homs.n-over-c
   capability: apply
   reason: The conjugation action has kernel equal to the centraliser of the embedded subgroup.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: The quotient by the conjugation kernel identifies the full automorphism group with a dihedral
-    group.
+  reason: The quotient by the conjugation kernel identifies the full automorphism group with a dihedral group.
 - atom: grp.homs.inner-automorphisms
   capability: apply
   reason: The quotient by the centre identifies the subgroup of inner automorphisms.
+lean:
+  path: lean/Arche/Lessons/PGroups/AutOfD4InsideD8.lean
+  declaration: Arche.Lessons.PGroups.AutOfD4InsideD8.images_of_generators
+  scope: Aut(D4) is isomorphic to D4, by the explicit map of the prose that sends the generators to the conjugations
+    by a rotation of order 8 and by a reflection of the dihedral group D8 of order sixteen; Inn(D4) is normal of
+    index two and isomorphic to V4, and Out(D4) has order two. The proof embeds D4 in D8, shows that conjugation
+    by D8 gives every automorphism with kernel of order two, and deduces the count of eight; the reflections are
+    written s r^a instead of r^a s, and identities between single elements of D8 are finite checks.

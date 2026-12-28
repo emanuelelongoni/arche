@@ -1,0 +1,131 @@
+id: geo.quotient-surfaces.three-chains.proof
+kind: proof
+cluster: geo-quotient-surfaces
+status: draft
+title: Blow up first, then divide
+gist: If the origin is replaced by its sphere of directions before one divides by the group, only cyclic corners
+  are left, one for each orbit of poles.
+body: |-
+  *The idea*
+
+  Dividing $\mathbb C^2$ by $G$ makes one complicated corner at $0$. Replace $0$ first by the line of all directions, a sphere, and then divide. The group acts on the sphere by rotations. Away from the poles nothing is fixed, and the quotient is smooth. At a pole only the rotations about this pole are left, a cyclic group, and its corner is repaired by a chain.
+
+  *The argument*
+
+  *Step 1.* Blow up and divide by $-e$. Let $B$ be the blow-up of $\mathbb C^2$ at $0$, the set of the pairs $(v,\ell)$ of a line $\ell\in\mathbb P^1$ and a vector $v\in\ell$. Let $L$ be the set of the pairs $(\pm v,\ell)$. For each orthonormal basis with coordinates $x,y$ the part of $L$ in which $\ell$ is not $x=0$ is a copy of $\mathbb C^2$ with the coordinates
+  $$w=x^2,\qquad t=\frac yx .$$
+  Two such charts together, with $\frac1t$ and $wt^2=y^2$ in the second one, cover $L$, and all changes of coordinates are holomorphic. So $L$ is a complex surface. The set $E=\{(0,\ell)\}$ is a copy of $\mathbb P^1$ in it, given by $w=0$. The map $L\to\mathbb C^2/\{e,-e\}$, $(\pm v,\ell)\mapsto\pm v$, has compact preimages of compact sets, because $\mathbb P^1$ is compact. Outside $E$ it is bijective, and holomorphic in both directions.
+
+  *Step 2.* The group $\Gamma=G/\{e,-e\}$ of order $N$ acts on $L$, and only the points $(0,p)$, where $p$ is a pole, are fixed by an element of $\Gamma$ different from the identity. If $g(\pm v,\ell)=(\pm v,\ell)$ with $v\ne0$, then $gv=v$ or $-gv=v$. An element of $SU(2)$ that fixes a vector different from $0$ is $e$. So $g=\pm e$. For $v=0$ the condition is $g\ell=\ell$. So on $L^\circ$, which is $L$ without the points $(0,p)$, the group acts without fixed points, and $L^\circ/\Gamma$ is a complex surface.
+
+  *Step 3.* Near a pole one has the cyclic case. Let $p\in O_j$ and $n=n_j$, and take an orthonormal basis whose first vector lies in $p$. Then $(0,p)$ is the point $w=t=0$. The generator $g_p$ sends $(x,y)$ to $(e^{\pi i/n}x,e^{-\pi i/n}y)$, so it sends $(w,t)$ to $(\eta w,\eta^{-1}t)$ with $\eta=e^{2\pi i/n}$. This is the action in [[geo.quotient-surfaces.chain]] with $s=w$. Let $\varepsilon>0$, and let $V_p$ be the set $|t|<\varepsilon$. It consists of the pairs whose line $\ell$ makes with $p$ an angle with a tangent less than $\varepsilon$. As $\Gamma$ preserves angles, $gV_p=V_{gp}$ for $g\in G$. If $\varepsilon$ is small enough, the sets $V_p$ for the finitely many poles are disjoint. So $V_p/C_n$ is an open subset of $L/\Gamma$.
+
+  *Step 4.* The surface $X$. Choose a pole $p_j$ in each orbit $O_j$, and let $Y_j$ be the preimage of $V_{p_j}/C_{n_j}$ in the resolution $Y_{n_j}$ of [[geo.quotient-surfaces.chain]]. Outside its lines $Y_j$ is the same as $V_{p_j}/C_{n_j}$ without the point $w=t=0$, and this is an open subset of $L^\circ/\Gamma$. Glue $Y_1,\ldots,Y_k$ to $L^\circ/\Gamma$ along these sets. The result $X$ has a continuous map to $L/\Gamma$. It is Hausdorff: two points with different images in the Hausdorff space $L/\Gamma$ can be separated, and two points with the same image lie together in one $Y_j$. So $X$ is a complex surface. The preimage in $X$ of a compact set $K\subseteq L/\Gamma$ is compact. For $K$ is the union of its part outside the images of the sets $|t|<\frac\varepsilon2$, which is a compact part of $L^\circ/\Gamma$, and its parts in the images of $|t|\le\frac\varepsilon2$, whose preimages in $Y_j$ are compact. Also $L/\Gamma\to\mathbb C^2/G$ has compact preimages of compact sets, by Step 1. So the composed map $\pi:X\to\mathbb C^2/G$ has this property. Over the orbits different from $0$ nothing was changed after Step 1. So there $\pi$ is a bijection, holomorphic in both directions.
+
+  *Step 5.* The middle line. Let $E_0$ be the image of $E\cap L^\circ$ in $X$ together with the curve $s=0$ of each $Y_j$, which is called $E_0$ in [[geo.quotient-surfaces.chain]] too. It is a compact curve without singular points. We show that it is a line. For $N=1$ it is $E$. Let $N\ge2$, and let $\psi=F_1^{n_1}/F_2^{n_2}$ with the forms of [[geo.quotient-surfaces.orbit-forms]]. By (b) there, $\psi:\mathbb P^1\to\mathbb P^1$ is constant on the orbits. For each value $c$ the set $\psi=c$ consists of the zeros of a form of the space described there, so it is exactly one orbit. So $\psi$ gives a bijection from $E_0$ to $\mathbb P^1$. It is holomorphic on the image of $E\cap L^\circ$. Near the point of $E_0$ in $Y_j$ the function $b_1=t^{n_j}$ is a coordinate on $E_0$. There $\psi$ is a holomorphic function of $t$, with values in $\mathbb P^1$, that does not change if $t$ is multiplied by $\eta$. So it is a holomorphic function of $t^{n_j}$. A bijective holomorphic map between Riemann surfaces has a holomorphic inverse. So $E_0$ is a line.
+
+  *Step 6.* Parts (a) and (b) hold. Over $0$ lie the points of $E_0$ and the lines of the $Y_j$. Let $E_{j,m}$ be the line of $Y_j$ that is called $E_{n_j-m}$ in [[geo.quotient-surfaces.chain]]. By (a) and (c) there, the lines cross as stated: $E_{j,n_j-1}$ is the first line of the chain, and it crosses the curve $s=0$, which is $E_0$. Lines in different $Y_j$ have no common point. For three orbits the net is a middle knot with three arms, and the arm $j$ has $n_j-1$ knots besides the middle. For $(N,N)$ it is a chain with $2(N-1)+1=|G|-1$ knots, and for $N=1$ a single knot. If $G$ is cyclic, it is $\{e,-e\}$ or it has two orbits of poles, because its elements different from $\pm e$ have the same two eigenlines.
+
+  *Step 7.* Part (c) holds. The degrees of the monomials of $F$ are even, because $F$ does not change under $-e$. We have $x^ay^b=w^{(a+b)/2}t^b$. So the order along $w=0$ is the least $\frac{a+b}2$. By part (d) of [[geo.quotient-surfaces.chain]], with the exponents $\frac{a+b}2$ of $s$ and $b$ of $t$, the order of $x^ay^b$ along $E_{j,m}$, where $k=n-m$, is
+  $$\frac1n\Bigl(m\,\frac{a+b}2+(n-m)b\Bigr)=\frac{ma+(2n-m)b}{2n},$$
+  and the order of $F$ is the least of these numbers. If $F$ is homogeneous of degree $d$, then $a=d-b$, and the number is $b+\frac{m(d-2b)}{2n}$. It increases with $b$, as $m<n$. The least $b$ that occurs is the multiplicity $e$ of the zero of $F$ at $p$, which is given by $y=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+proves: geo.quotient-surfaces.three-chains
+requires:
+- atom: geo.quotient-surfaces.chain
+  capability: apply
+  reason: Repair the corner at each pole by a chain.
+- atom: geo.quotient-surfaces.orbit-forms
+  capability: apply
+  reason: A quotient of two forms identifies the divided sphere with a line.
+- atom: geo.quotient-surfaces.poles
+  capability: apply
+  reason: Only poles are fixed, and the stabiliser of a pole is cyclic.
+- atom: geo.blow-ups.blow-up
+  capability: apply
+  reason: Replace the origin by the line of all directions.
+- atom: geo.riemann-surfaces.surface
+  capability: apply
+  reason: A bijective holomorphic map of Riemann surfaces is an isomorphism.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Blow up
+  output: $L$ is a complex surface, and outside the line $E$ it is $\mathbb C^2/\{e,-e\}$ without $0$.
+- id: s2
+  title: The fixed points
+  output: The group $\Gamma=G/\{e,-e\}$ acts on $L$, and only the points $(0,p)$, where $p$ is a pole, are fixed
+    by an element different from the identity.
+  after:
+  - s1
+- id: s3
+  title: Near a pole
+  output: Near a pole one has the cyclic case of order $n_j$.
+  after:
+  - s2
+- id: s4
+  title: Glue the chains in
+  output: $X$ is a complex surface, and the map $\pi$ satisfies (a) and (b) of the definition of a resolution.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  title: The middle line
+  output: $E_0$ is a line.
+  after:
+  - s4
+- id: s6
+  title: The net
+  output: Parts (a) and (b) hold.
+  after:
+  - s4
+  - s5
+- id: s7
+  title: Orders
+  output: Part (c) holds.
+  after:
+  - s3
+  - s6
+hypotheses:
+- hypothesis: $G$ is finite
+  used_in:
+  - s2
+  - s3
+  - s4
+  note: There are finitely many poles, and the quotients are surfaces.
+- hypothesis: The matrices are unitary with determinant $1$
+  used_in:
+  - s2
+  - s3
+  note: At a pole the two coordinates are multiplied by inverse numbers. So each corner is one of those that a chain
+    without gaps repairs.
+- hypothesis: $G$ contains $-e$
+  used_in:
+  - s1
+  - s7
+  note: Then one can divide by $-e$ first. A group without $-e$ is cyclic, and [[geo.quotient-surfaces.chain]] applies
+    to it directly.
+techniques:
+- atom: tech.agree-on-overlaps-and-glue
+  citation: Step 4
+  span:
+  - s4
+- atom: tech.choose-coordinates-that-fit
+  citation: 'Step 3: coordinates in which the rotation about the pole is diagonal'
+  span:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Astra/GeoQuotientSurfacesPNetsOfSolids1/Solid.lean
+  declaration: Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.Solid.certificate
+  scope: Constructs the finite orbit quotient and proper resolution in explicit complex charts, with inverse germs
+    off zero, the middle projective line in both coordinates, all arms and crossings, and diagram counts. Orders
+    use finite supports in the chosen pole frames with sign and generator invariance as inputs. Uses disjoint open
+    neighbourhoods instead of angular discs.

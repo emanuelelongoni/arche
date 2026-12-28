@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B that a group with a composition series satisfies Max-sn and Min-sn: assemble along the series.**
+  **Proof that a group with a composition series satisfies Max-sn and Min-sn: assemble along the series.**
 
   *Idea.* A simple group has only two subnormal subgroups, so it satisfies every chain condition on them. A group with a composition series is built from simple groups by finitely many extensions, and Max-sn and Min-sn survive extensions.
 
@@ -34,8 +34,8 @@ annotations:
 requires:
 - atom: grp.homs.simple-group
   capability: interpret
-  reason: Use that the only allowed proper normal term in a simple group is trivial when considering arbitrary
-    subnormal chains.
+  reason: Use that the only allowed proper normal term in a simple group is trivial when considering arbitrary subnormal
+    chains.
 - atom: grp.series.composition-series
   capability: interpret
   reason: Use the first normal step and its simple quotient to set up induction on series length.
@@ -43,3 +43,11 @@ requires:
   capability: apply
   reason: Combine the two conditions on subnormal chains of the first term and of the simple quotient by extension
     closure.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/CompositionSeriesChainConditions.lean
+  declaration: Arche.Lessons.GroupSeries.CompositionSeriesChainConditions.conditions_by_assembling
+  scope: 'The full claim of the proposition that this proof proves: a group with a composition series, finite or
+    not, satisfies both chain conditions on subnormal subgroups. It follows the prose: a simple group has only two
+    subnormal subgroups, then induction on the length of the series through its second term and the simple quotient.
+    The closure of both conditions under extensions, which the prose cites, is proved in the file by comparing intersections
+    and images.'

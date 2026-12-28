@@ -1,0 +1,23 @@
+id: x.cat.sides.string-of-sets
+kind: problem
+cluster: cat-sides
+status: draft
+title: Image, inverse image, and how much further?
+gist: Decide when the third map of a string of adjoints between sets of subsets has an upper adjoint in its turn.
+body: |-
+  Let $r:X\to Y$ be a function. For $A\subseteq X$ and $B\subseteq Y$ let $r[A]$ be the image of $A$, let $r^{-1}[B]$ be the inverse image of $B$, and let $H(A)$ be the set of all $y\in Y$ such that every $x$ with $r(x)=y$ lies in $A$.
+
+  (a) Show that $r[A]\subseteq B\iff A\subseteq r^{-1}[B]$ and $r^{-1}[B]\subseteq A\iff B\subseteq H(A)$.
+
+  (b) For which functions $r$ is there a map $J:\mathcal P(Y)\to\mathcal P(X)$ with $H(A)\subseteq B\iff A\subseteq J(B)$ for all $A$ and $B$? What is $J$ then?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.sides.surely
+  capability: apply
+  reason: The theorem is applied to the relation read backwards.
+cue: hinted
+difficulty:
+- idea

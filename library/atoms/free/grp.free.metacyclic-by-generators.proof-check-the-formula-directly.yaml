@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof B of the existence part: check the product rule directly.**
+  **Proof of the existence part: check the product rule directly.**
 
   *Idea.* Take the product rule as a definition on pairs of residues and verify the group axioms by hand. The only delicate point is that the rule makes sense, and that is where $t^n \equiv 1$ is used.
 
@@ -54,3 +54,8 @@ requires:
 - atom: grp.foundations.cyclic-group
   capability: apply
   reason: Use residue representatives as exponent coordinates to exhibit the orders and normal forms.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeWordsAndRelations1/Models.lean
+  declaration: Arche.Lessons.Astra.FreeWordsAndRelations1.Models.direct
+  scope: The existence statement, via the direct residue pair group law. Includes exact orders, generation, unique
+    coordinates and both multiplication formulas.

@@ -1,0 +1,45 @@
+.divisors .edge {
+  stroke: var(--ink-5);
+  stroke-width: 2;
+}
+.divisors .edge[data-is="new"],
+.divisors .edge[data-is="lost"] {
+  stroke: var(--other);
+  stroke-width: 4;
+}
+.divisors .face {
+  fill: var(--air-2);
+  stroke: var(--canopy);
+  stroke-width: 1.8;
+}
+.divisors [data-held] .face {
+  fill: var(--canopy);
+}
+.divisors [data-held] .name {
+  fill: var(--air);
+}
+.divisors [data-pair] .face {
+  stroke: var(--other);
+  stroke-width: 4;
+}
+.divisors [role="button"] {
+  cursor: pointer;
+}
+.divisors [role="button"]:focus {
+  outline: none;
+}
+.divisors [role="button"]:focus-visible .face {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.art.divisors text {
+  font-size: 19px;
+  fill: var(--ink);
+}
+.art.divisors .to {
+  font-style: italic;
+  fill: var(--canopy-deep);
+  stroke: var(--field);
+  stroke-width: 5;
+  paint-order: stroke;
+}

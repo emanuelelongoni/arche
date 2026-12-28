@@ -42,18 +42,21 @@ references:
 - grp.pgroups.cyclic-index-p-normal-form
 annotations:
   uses_note:
-  - '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 5 and 6), [[grp.foundations.order-of-power]],
-    [[grp.foundations.subgroups-of-cyclic]].'
+  - '[[grp.pgroups.cyclic-index-p-normal-form]] (parts 2, 5 and 6), [[grp.foundations.order-of-power]], [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - Direct, one family at a time.
 requires:
 - atom: grp.pgroups.cyclic-index-p-normal-form
   capability: apply
-  reason: The normal form and its power, centre, and commutator formulas compute the invariants from the
-    two parameters.
+  reason: The normal form and its power, centre, and commutator formulas compute the invariants from the two parameters.
 - atom: grp.foundations.order-of-power
   capability: apply
   reason: The order of each indicated power of the cyclic generator gives the orders of the derived subgroups.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
   reason: The cyclic subgroup has a unique involution, counted separately from the outside involutions.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsCyclicMaximalSubgroup1/Families.lean
+  declaration: Arche.Lessons.Astra.PgroupsCyclicMaximalSubgroup1.Families.certificate
+  scope: All four columns for arbitrary standard pairs, outside forms, small D and Q, centre, derived group, class
+    and general bounds via the cyclic index and lower series results

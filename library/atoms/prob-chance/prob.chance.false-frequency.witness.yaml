@@ -1,0 +1,34 @@
+id: prob.chance.false-frequency.witness
+kind: witness
+cluster: prob-chance
+status: draft
+title: One number at a time
+gist: Each single number has the share zero, and all of them together have the share one.
+body: |-
+  Let $A_k=\{k\}$. For $n\ge k$ we have $a_n(A_k)=\frac1n$, so $A_k$ has the share $0$. The union of all $A_k$ is the set of all positive integers, and its share is $1$. But $0+0+0+\cdots=0$.
+
+  *What is true*
+
+  For finitely many disjoint sets that have shares, the union has the sum of the shares, since the limit of a finite sum is the sum of the limits. The tempting argument exchanges the limit over $n$ with an infinite sum. For each $n$ the numbers $a_n(A_1),a_n(A_2),\ldots$ have the sum $1$, but this $1$ is spread over $n$ places, and as $n$ grows less and less of it remains at each of them. By [[prob.chance.no-equal-weights]] no rule that gives the whole set a one, and no set less than zero, treats all positive integers alike and adds up over sequences.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.chance.false-frequency
+requires:
+- atom: prob.chance.false-frequency
+  capability: read
+  reason: The sets with one element are put into this claim.
+- atom: prob.chance.no-equal-weights
+  capability: recognise
+  reason: It says that no other rule can repair this.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N12Chance/NoEqualWeights.lean
+  declaration: Arche.Lessons.Next.N12Chance.NoEqualWeights.false_frequency
+  scope: The sets {k} have the share 0, their union has the share 1, and this refutes the claim. Also proved are
+    the rule for finitely many disjoint sets, that the parts of the sets {k} for a fixed n are 1/n at n places with
+    the sum 1, and that no nonnegative countably additive function on the sets of positive integers with total 1
+    gives all points the same weight.

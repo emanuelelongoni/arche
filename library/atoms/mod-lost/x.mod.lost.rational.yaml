@@ -1,0 +1,29 @@
+id: x.mod.lost.rational
+kind: problem
+cluster: mod-lost
+status: draft
+title: Real solutions and rational ones
+gist: Use that the real numbers are flat over the integers, and decide which finite cyclic groups are flat.
+body: |-
+  (a) For which $n\ge1$ is $\mathbb Z/n$ flat over $\mathbb Z$? Is $\mathbb Z/2$ flat over $\mathbb Z/4$, and over $\mathbb Z/6$?
+
+  (b) Let $A$ be a matrix with integer entries. Show that every real solution of $Ay=0$ is a combination of integer solutions with real coefficients.
+
+  (c) Let $Ay=0$ have a real solution in which all entries are positive. Show that it has a solution in which all entries are positive whole numbers.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.lost.flat-equations
+  capability: apply
+  reason: Solutions are combinations of solutions in the ring.
+- atom: mod.exact.flat
+  capability: apply
+  reason: Over a principal ideal domain flat means without torsion.
+exercises:
+- atom: mod.lost.flat-equations
+  capability: apply
+cue: hinted
+difficulty:
+- idea

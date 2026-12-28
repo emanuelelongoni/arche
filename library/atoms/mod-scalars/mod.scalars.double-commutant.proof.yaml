@@ -1,0 +1,65 @@
+id: mod.scalars.double-commutant.proof
+kind: proof
+cluster: mod-scalars
+status: draft
+title: A summand that is a copy of the ring
+gist: A vector that needs the whole equation of T spans a copy of the ring of polynomials modulo this equation,
+  and this copy has a complement that T maps to itself.
+body: |-
+  *The argument*
+
+  *Step 1.* Statement (b) implies (a). If an operator commutes with $T$, then it commutes with all powers of $T$ and with their combinations.
+
+  Now assume (a). If $V=0$, take $p=0$. Let $V\ne0$, let $\mu$ be the minimal polynomial of $T$ and $k\ge1$ its degree, and let $R=K[t]/(\mu)$. As $\mu(T)=0$, the space $V$ is an $R$-module on which the class of $t$ acts as $T$. The $R$-linear maps $V\to V$ are the operators that commute with $T$.
+
+  *Step 2.* There is a vector $v$ such that $g+(\mu)\mapsto g(T)v$ is an isomorphism of $R$ onto the submodule $W=\{g(T)v:g\in K[t]\}$, and $v,Tv,\dots,T^{k-1}v$ is a basis of $W$. By part (c) of [[lin.annihilate.vector]] there is $v\in V$ such that $g(T)v=0$ only if $\mu$ divides $g$. So the map is injective, and it is surjective by definition. The classes of $1,t,\dots,t^{k-1}$ are a basis of $R$.
+
+  *Step 3.* There is a submodule $C$ of $V$ with $V=W\oplus C$. Choose a linear functional $\varphi:V\to K$ with $\varphi(T^iv)=0$ for $0\le i<k-1$ and $\varphi(T^{k-1}v)=1$, and let
+  $$C=\{x\in V:\varphi(T^ix)=0\text{ for all }i\ge0\}.$$
+  Then $T(C)\subseteq C$. As $T^k$ is a combination of $1,T,\dots,T^{k-1}$, the conditions for $0\le i<k$ are enough, so $\dim C\ge\dim V-k$. Moreover $W\cap C=0$. An element of $W$ other than $0$ is $g(T)v$ with a polynomial $g\ne0$ of a degree $j<k$ and leading coefficient $c$. Then $T^{k-1-j}g(T)v$ is $c\,T^{k-1}v$ plus a combination of the $T^iv$ with $i<k-1$, so $\varphi$ has the value $c\ne0$ at it. So $g(T)v\notin C$. As $\dim W=k$, we get $V=W\oplus C$.
+
+  *Step 4.* The operator $S$ is a polynomial in $T$. The projection $V\to W$ along $C$ is $R$-linear, because $W$ and $C$ are submodules. Followed by the inverse of the isomorphism $R\to W$ it is an $R$-linear map $u:V\to R$ with $u(v)=1$. By (a) the additive map $S$ commutes with all $R$-linear maps $V\to V$. By [[mod.scalars.one-module]] $S$ is multiplication by an element of $R$. If this is the class of $p$, then $S=p(T)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: mod.scalars.double-commutant
+requires:
+- atom: lin.annihilate.vector
+  capability: apply
+  reason: There is a vector that is killed by no polynomial in T of smaller degree than the minimal polynomial.
+- atom: mod.scalars.one-module
+  capability: apply
+  reason: A linear map to the ring with the value one makes every commuting map a multiplication.
+- atom: mod.operator.maps
+  capability: read
+  reason: Maps that commute with T are the linear maps over the polynomials.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Statement (b) implies (a).
+  title: Polynomials do it
+- id: s2
+  output: There is a vector $v$ such that $g+(\mu)\mapsto g(T)v$ is an isomorphism of $R$ onto the submodule $W=\{g(T)v:g\in
+    K[t]\}$, and $v,Tv,\dots,T^{k-1}v$ is a basis of $W$.
+  title: A copy of the ring
+- id: s3
+  output: There is a submodule $C$ of $V$ with $V=W\oplus C$.
+  title: A complement
+  after:
+  - s2
+- id: s4
+  output: The operator $S$ is a polynomial in $T$.
+  title: The end
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/DoubleCommutant.lean
+  declaration: Arche.Lessons.Next.N9Scalars.DoubleCommutant.double_commutant
+  scope: 'The full equivalence for operators on a finite-dimensional space over any field, the zero space included.
+    It follows the prose: a vector v with the minimal polynomial of T (from the certificate of lin.annihilate.vector),
+    the basis v, Tv, … of W, the functional φ, the submodule C with W ∩ C = 0 and dim C ≥ dim V − k, the linear
+    map u to R = K[t]/(μ) with u(v) = 1, and then the certificate of mod.scalars.one-module.'

@@ -1,0 +1,28 @@
+id: geo.shapes.from-sides
+kind: statement
+cluster: geo-shapes
+status: draft
+title: Which three numbers are the sides of a triangle
+gist: One product decides if three positive numbers are the sides of a triangle, and among all triangles with one
+  perimeter the equilateral one has the largest area.
+body: |-
+  Let $a,b,c>0$ be real numbers, and let
+  $$D=(a+b+c)(-a+b+c)(a-b+c)(a+b-c).$$
+
+  (a) There is a triangle in the plane with the sides $a,b,c$ if and only if $D>0$.
+
+  (b) With $x=a^2$, $y=b^2$, $z=c^2$ we have $D=(x+y+z)^2-2(x^2+y^2+z^2)$.
+
+  (c) A triangle with the sides $a,b,c$ has an area of at most $\dfrac{(a+b+c)^2}{12\sqrt3}$. Equality holds exactly for the equilateral triangles.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.heron
+  capability: apply
+  reason: The product that decides is sixteen times the square of the area.
+relations:
+- relation: illuminates
+  target: geo.plane.heron
+  reason: The formula gives an area, and here its sign tells if there is a triangle at all.

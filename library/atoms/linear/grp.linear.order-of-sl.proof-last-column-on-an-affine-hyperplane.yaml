@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof B of the order of $SL_n(\mathbb{F}_q)$: count column by column, with a condition on the last column.**
+  **Proof of the order of $SL_n(\mathbb{F}_q)$: count column by column, with a condition on the last column.**
 
   *Idea.* Choose the first $n - 1$ columns as for $GL_n$. The determinant is then a non-zero linear function of the last column, and it takes the value $1$ on exactly $q^{n-1}$ vectors.
 
@@ -20,8 +20,8 @@ source:
   last: 266
 cited_uses:
 - atom: grp.linear.count-independent-tuples
-  citation: '[[grp.linear.count-independent-tuples]], and from linear algebra: the determinant is linear
-    in each column, and the dimension of the kernel of a linear map.'
+  citation: '[[grp.linear.count-independent-tuples]], and from linear algebra: the determinant is linear in each
+    column, and the dimension of the kernel of a linear map.'
 proves: grp.linear.order-of-sl
 scope_review: reconciled
 references:
@@ -29,8 +29,8 @@ references:
 - grp.linear.order-of-gl
 annotations:
   uses_note:
-  - '[[grp.linear.count-independent-tuples]], and from linear algebra: the determinant is linear in each
-    column, and the dimension of the kernel of a linear map.'
+  - '[[grp.linear.count-independent-tuples]], and from linear algebra: the determinant is linear in each column,
+    and the dimension of the kernel of a linear map.'
   packaging:
   - Direct; a count by successive choices.
 requires:
@@ -45,8 +45,16 @@ requires:
   reason: Use linearity in the last column and nonzero determinant for an invertible matrix.
 - atom: grp.linear.rank-nullity
   capability: apply
-  reason: Count the dimension of the kernel of the nonzero determinant functional and hence the size of each
-    fibre.
+  reason: Count the dimension of the kernel of the nonzero determinant functional and hence the size of each fibre.
 - atom: grp.linear.order-of-gl
   capability: apply
   reason: Compare the resulting order with the two equivalent product formulas for the general linear group.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/OrderSLByColumns.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.OrderSLByColumns.order
+  scope: 'The same statement OrderOfSL for n >= 1. As in the atom: a matrix of determinant 1 is a list of n - 1
+    independent columns and a last column v with lambda(v) = 1, where lambda(v) = det(c_1..c_{n-1}, v) is linear
+    and not zero because the list extends to a basis; the vectors with lambda = 1 are a translate of the kernel,
+    which has q^(n-1) elements by rank and nullity; the product with the count of independent (n-1)-tuples is compared
+    with the order of GL_n(F), imported from its proof by ordered bases. Mathlib supplies linearity of the determinant in a column
+    and rank-nullity.'

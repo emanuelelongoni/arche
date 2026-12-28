@@ -1,0 +1,27 @@
+id: nt.remainders.one-prime-power
+kind: statement
+cluster: nt-remainders
+status: draft
+title: Solutions modulo coprime numbers multiply
+gist: The number of solutions of polynomial equations modulo a product of coprime numbers is the product of the
+  two numbers of solutions, so one prime power is enough to exclude them.
+body: |-
+  Let $f_1,\ldots,f_r$ be polynomials with integer coefficients in $k\ge1$ variables. For $m\ge1$ let $N(m)$ be the number of $x\in(\mathbb Z/m)^k$ with $f_1(x)=\cdots=f_r(x)=0$.
+
+  (a) If $m$ and $m'$ are coprime, then $N(mm')=N(m)N(m')$.
+
+  (b) If $N(m)=0$, then $m>1$, and $N(p^e)=0$ for a prime $p$ that divides $m$ and the largest power $p^e$ of it that divides $m$.
+
+  So a modulus with several prime factors excludes nothing that one of its prime powers does not exclude. For example, $33$ excludes the equation $y^5=x^2+4$ only because $11$ does.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.congruence
+  capability: read
+  reason: A polynomial with integer coefficients respects congruent numbers.
+relations:
+- relation: uses
+  target: grp.products.crt-congruences
+  reason: The solutions for the two moduli are put together coordinate by coordinate.

@@ -1,0 +1,28 @@
+id: x.fld.reach.two-quartics
+kind: problem
+cluster: fld-reach
+status: draft
+title: One sign makes the difference
+gist: Two equations of degree 4 that differ in one sign are tested, and a number is found whose own field is a tower
+  but does not contain all its conjugates.
+body: |-
+  (a) Each of the equations $x^4-4x-1=0$ and $x^4-4x+1=0$ has two real solutions. Which of these four numbers can be constructed with ruler and compass? Write those that can with square roots.
+
+  (b) Let $z=\sqrt{1+\sqrt2}$. Find the field $N$ that all roots of the minimal polynomial of $z$ generate, and its degree. Is $\mathbb Q(z)$ Galois over $\mathbb Q$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.reach.quartic-test
+  capability: apply
+  reason: A cubic decides about a quartic.
+- atom: fld.reach.galois-criterion
+  capability: apply
+  reason: All roots together decide.
+exercises:
+- atom: fld.reach.quartic-test
+  capability: apply
+cue: named
+difficulty:
+- length

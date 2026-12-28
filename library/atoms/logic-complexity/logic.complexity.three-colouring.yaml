@@ -1,0 +1,40 @@
+id: logic.complexity.three-colouring
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Showing that a map can be coloured without showing the colours
+gist: Lock the colours of all vertices in boxes, open two neighbouring boxes on demand, and exchange the names of
+  the colours each time.
+body: |-
+  Let $G$ be a graph with the vertices $1,\ldots,n$ and $m\ge1$ edges. A *colouring* is a function $c:\{1,\ldots,n\}\to\{1,2,3\}$ with $c(i)\ne c(j)$ for each edge $ij$.
+
+  *The protocol* (Goldreich, Micali, Wigderson). It uses boxes that can be locked. A locked box shows nothing about its contents, and the contents cannot be changed any more. One round is as follows.
+
+  (1) The prover, who knows a colouring $c$, chooses a permutation $\pi$ of $\{1,2,3\}$ uniformly, puts the number $\pi(c(i))$ into the box $i$ for each $i$, locks the boxes and hands them over.
+
+  (2) The verifier chooses an edge $ij$ uniformly.
+
+  (3) The prover opens the boxes $i$ and $j$. The verifier accepts the round if they contain two different numbers in $\{1,2,3\}$.
+
+  The two repeat this $r$ times with new random choices, and the verifier accepts if all rounds are accepted.
+
+  (a) If $G$ has a colouring and the prover follows the rules, the verifier always accepts.
+
+  (b) If $G$ has no colouring, then the verifier accepts with a probability of at most $\bigl(1-\frac1m\bigr)^r$, whatever the prover does. For $r\ge2m$ this is less than $\frac17$.
+
+  (c) For each edge $ij$ that the verifier names in a round, by whatever rule, what it sees in the two open boxes is uniformly distributed among the six pairs of different numbers in $\{1,2,3\}$, independently of all that it saw before. So a simulator that does not know a colouring produces the same distribution.
+
+  *Without boxes*
+
+  In a conversation of words the boxes must be replaced by a cipher. If there are functions that are easy to compute and hard to invert, such *commitments* exist. Then the views are no longer equal in distribution, but no method in polynomial time can tell them apart. As 3-COL is NP-complete, it follows that every problem in $\mathbf{NP}$ has a zero-knowledge proof in this weaker sense. This is quoted here and not proved.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.zero-knowledge
+  capability: apply
+  reason: Say what it means that the verifier learns nothing.
+parts:
+- id: without-boxes
+  title: Without boxes

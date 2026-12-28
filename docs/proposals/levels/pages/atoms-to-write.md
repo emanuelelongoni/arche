@@ -2,35 +2,16 @@
 
 # Atoms still to be written
 
-69 atoms that the proposed readings need and the library does not hold: 51 statement, 8 definition, 1 example, 6 proof, 1 construction, 2 comparison.
+330 atoms that the proposed readings need and the library does not hold: 315 statement, 5 definition, 2 example, 5 proof, 1 construction, 2 refuted-claim.
+106 atoms that the proposed readings need and the library does not hold: 93 statement, 6 definition, 1 example, 5 proof, 1 construction.
+331 atoms that the proposed readings need and the library does not hold: 316 statement, 5 definition, 2 example, 5 proof, 1 construction, 2 refuted-claim.
+334 atoms that the proposed readings need and the library does not hold: 320 statement, 5 definition, 1 example, 5 proof, 1 construction, 2 refuted-claim.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
-## Iteration 2: The inquiries that already hold readings, complete
-
-2 atoms.
-
-### Linear algebra in iteration 2
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | An invertible square matrix over a field has a factorisation $A = LU$, with ones on the diagonal of $L$, exactly when all its leading principal minors are nonzero | When is elimination a factorisation? | The library defines the factorisation, shows one matrix without it, and proves uniqueness. It has no test for existence. |
-| statement | For every invertible square matrix $A$ over a field there is a permutation matrix $P$ with $PA = LU$. The permutation need not be unique | When is elimination a factorisation? | It says what elimination with exchanges gives. The rows $(1,0)$ and $(1,1)$ in either order show that $P$ is not unique. |
-
-## Iteration 3: The first arc from end to end, with pieces and averages
-
-2 atoms.
-
-### Groups in iteration 3
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| definition | The Hall polynomial: the number of subgroups of type $\mu$ with quotient of type $\nu$ in a finite abelian $p$-group of type $\lambda$ | How many subgroups does it have? | The bridge to symmetric functions; the library counts subgroups case by case. |
-| statement | Hall's algebra: the products of types under Hall polynomials are associative and commutative | How many subgroups does it have? | Carries the bridge from abelian groups to partitions and tableaux. |
-
 ## Iteration 4: The first treatises
 
-4 atoms.
+3 atoms.
 
 ### Groups in iteration 4
 
@@ -43,19 +24,19 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| comparison | The Baer sum of module extensions beside that of group extensions (grp.cohomology.baer-sum, which is held): one construction, with the place where commutativity of the kernel is used | What is common to extensions of modules and of groups? | The bridge's whole content. |
 | statement | The balance of Tor read from the two spectral sequences of a double complex (mod.spectral.double, which is held) | What does a filtered complex converge to? | First use, and a second proof of a theorem already held. |
 
 ## Later
 
-61 atoms.
+327 atoms.
+101 atoms.
+328 atoms.
+331 atoms.
 
 ### Groups
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| comparison | Jordan–Hölder for groups with operators, for modules and for subspaces: the same refinement, with what each instance adds | How is the same argument used for modules and for groups? | The bridge reading would otherwise invent the comparison in prose. |
-| proof | Huppert: a finite group whose maximal subgroups all have prime index is supersolvable | What does it mean that every chief factor is cyclic? | `grp.solvable.huppert-converse` proves two steps and leaves the last case. |
 | statement | Ulm's theorem for countable abelian $p$-groups (statement, Ulm invariants, and the case of finite length) | When does a group fail to be a sum? | Says how far the description does reach; without it the inquiry has no end. |
 | statement | Frobenius's criterion for a normal $p$-complement | When does a normal complement at a prime exist? | The library has Burnside's; the reading compares them. |
 | statement | Alperin's fusion theorem: conjugation of subsets of a Sylow subgroup is a chain of conjugations in normalisers of its subgroups | Where is the conjugacy of $p$-elements decided? | The atlas asks whether the pattern can be studied without the group. This is the first theorem of that study. |
@@ -69,9 +50,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | example | The Schreier–Sims run for the group of the $2\times2\times2$ cube | What does a base with stabilisers say about the order? | One worked case the reader can follow by hand. |
 | definition | A building as a set of chambers with a distance in a Coxeter group | Which axioms does this pattern satisfy? | The question of the atlas "of which geometry is it the shadow" cannot be stated without it. |
 | statement | A group with a BN-pair acts strongly transitively on a building, and a strongly transitive action on a thick building gives a BN-pair | Which axioms does this pattern satisfy? | The answer. |
-| statement | The seventeen plane crystallographic groups up to isomorphism (with the point groups and the lattice types; classification proved for one point group in full) | How many patterns can fill the plane? | The library stops at the possible rotations. |
-| statement | Bieberbach's first theorem: a crystallographic group contains a lattice of translations of finite index | How many patterns can fill the plane? | Turns a pattern into an extension; joins this inquiry to cocycles. |
-| statement | A Coxeter group acts faithfully on its Tits cone, so every Coxeter group is linear | What does the element that turns everything over do? | The library proves the relations for finite groups; the infinite ones need this. |
 | statement | Congruence subgroups: reduction $\mathrm{SL}_n(\mathbb{Z}) \to \mathrm{SL}_n(\mathbb{Z}/m)$ is onto | Does some congruence see every subgroup of finite index? | Needed for every statement about finite quotients of integer matrices. |
 | statement | The congruence subgroup property fails for $\mathrm{SL}_2(\mathbb{Z})$ (a subgroup of finite index that is not a congruence subgroup) | Does some congruence see every subgroup of finite index? | The surprise on which the inquiry turns; holds from free quotients already in the library. |
 | proof | $\mathrm{GL}_4(\mathbb{F}_2) \cong A_8$ | When are two simple groups the same? | `grp.linear.exceptional-isomorphisms` lists it and leaves this row unproved. |
@@ -89,12 +67,30 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | The principal series and cuspidal pattern for $\mathrm{GL}_n(\mathbb{F}_q)$: every irreducible lies in the induction of a cuspidal of a Levi subgroup | Which do not? | Says what of the $2\times2$ case is general. |
 | definition | Blocks of a group algebra and the defect group | How do the modules fall into blocks? | The last step of the inquiry: how the modules are linked. |
 | statement | Brauer's first main theorem | How do the modules fall into blocks? | What the defect groups are for. |
+| statement | A homomorphism between the Lie algebras of two closed groups of matrices comes from a homomorphism of the groups if the first one is connected and simply connected | When are two groups the same near the identity and yet different? | The covering of SO(3) by SU(2) shows why the hypothesis is needed. |
+| statement | The connected Lie subgroups of a Lie group correspond to the subalgebras of its Lie algebra | Which subgroups does the Lie algebra see? | Rests on the theorem of Frobenius on fields of planes. |
+| statement | In a compact connected Lie group every element lies in a maximal torus, and all maximal tori are conjugate | Why does every element turn about some axis? | The spectral theorem for unitary matrices is the first case. |
+| statement | Weyl's integration formula for the unitary groups | What does the torus remember of a representation? | It turns characters into symmetric functions. |
+| statement | The Jordan decomposition in a linear algebraic group over an algebraically closed field stays inside the group and is respected by homomorphisms | Can every element be split into a semisimple and a unipotent part? | The first theorem that uses the equations and not only the matrices. |
+| statement | Borel's fixed point theorem: a connected solvable linear algebraic group over an algebraically closed field has a fixed point on every nonempty projective variety on which it acts | Why has a connected solvable group a fixed point? | It generalises the common eigenvector and gives the conjugacy of Borel subgroups. |
 
 ### Algebras
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | The Lindenbaum–Tarski algebra: the propositional formulas up to provable equivalence form the free Boolean algebra on the variables, and a formula is provable exactly if it equals 1 there | Is a proof with "and", "or" and "not" a calculation in an algebra? | The bridge is on this theorem. Completeness then says that the algebra with two elements satisfies no law that is not derivable. |
+| statement | The deformations of the first order of an associative algebra, up to equivalence, are the second Hochschild cohomology group | What must the first step of a deformation satisfy? | The same pattern as extensions of groups, one subject further. |
+| statement | The loop algebra of a simple complex Lie algebra has, up to equivalence and scale, one nontrivial central extension by a line | Why does a term appear that commutes with everything? | The beginning of affine Lie algebras. |
+
+### Topology
+
+| Kind | What | For | Why |
+|---|---|---|---|
+| statement | A filtered finite complex has, over a field, a homology that splits into intervals in one way | What does it mean that a hole lasts? | The structure theorem over a principal ideal domain, read as a bar code. |
+| statement | The bar codes of two functions on a finite complex are no further apart than the functions | What does it mean that a hole lasts? | Stability makes the picture usable for data with errors. |
+| statement | Every closed orientable triangulated three-manifold has a Heegaard splitting | Why can every closed three-dimensional space be cut into two simple halves? | The first general statement about three-manifolds. |
+| statement | Every closed orientable three-manifold is a connected sum of finitely many prime ones (Kneser), in one way up to order (Milnor) | What are the prime pieces? | May have to be quoted in part. |
+| statement | Freudenthal's suspension theorem | When do homotopy groups stop changing? | It makes the stable groups possible. |
+| statement | The Steenrod squares: existence and the rules that determine them | What does cohomology know beyond its product? | They show that some maps of spheres are essential after every suspension. |
 
 ### Geometry
 
@@ -103,6 +99,35 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | construction | The reduced basis of Lenstra, Lenstra and Lovász, with its bounds and running time | Can a set without lattice points be thick? | Ticket 1004 (X46, lattices and reduction) was set aside. This and the next two lines stand for it. |
 | statement | Minkowski's second theorem on successive minima | Can a set without lattice points be thick? | Part of ticket 1004. |
 | statement | Babai's nearest plane algorithm and its error; an integer relation or a small root found by reduction | Can a set without lattice points be thick? | Part of ticket 1004. |
+| statement | Darboux's theorem: near every point a symplectic form has the standard form in suitable coordinates | Why has a symplectic space no local shape? | It is the contrast to curvature. |
+| statement | The reduction of Marsden and Weinstein for a free and proper action at a regular value of the moment map | What happens to a phase space when a symmetry is divided out? | It explains why each symmetry removes two dimensions. |
+| statement | Hodge's theorem: on a closed oriented Riemannian manifold every class of closed forms contains one harmonic form | Why does every class contain exactly one harmonic form? | The method of the nearest point, for cohomology. |
+| statement | The Hodge decomposition of the cohomology of a compact Kähler manifold | How do complex coordinates split the holes? | May have to be quoted; Riemann surfaces are the case that the library proves. |
+| statement | The cohomology of the line bundles on projective space over a field | What is the cohomology of projective space? | The calculation on which all finiteness theorems rest. |
+| statement | Serre's theorem: the cohomology of a coherent sheaf on a projective scheme over a field has finite dimension and vanishes after enough twisting | Why is it always finite? | It gives the Hilbert polynomial its meaning. |
+| statement | There is one symmetric bilinear intersection number for divisors on a smooth projective surface that respects linear equivalence and counts the points of transversal curves | How does one count when nothing can be moved? | It makes sense of the self-intersection minus one. |
+| statement | A fan of rational cones determines a normal toric variety, complete exactly if the cones fill the space | What does a picture of cones know about a variety? | The dictionary between polytopes and varieties. |
+| statement | The Weil conjectures for curves: rationality, functional equation and the bound for the zeros of the zeta function | How can one count points by a trace? | Proved for elliptic curves here; the general case may have to be quoted. |
+
+### Analysis
+
+| Kind | What | For | Why |
+|---|---|---|---|
+| statement | Let $f$ and $g_1,\ldots,g_m$ be continuously differentiable on an open set of $n$-space, and let $f(a)$ be the largest or the least value of $f$ on the set where all $g_i$ vanish. If the derivatives $Dg_1(a),\ldots,Dg_m(a)$ are linearly independent, then $Df(a)$ is a linear combination of them | What is a best point on a surface? | The library has one condition only. With several, one sees what the linear dependence means, and the proof is the same with a map to a space of dimension $m+1$. |
+| statement | Let $U$ be an open set of a normed space, $f:U\to\mathbb R$ differentiable, and let $Df$ be differentiable at $a$. Then $f(a+h)=f(a)+Df(a)h+\frac12D^2f(a)(h,h)+r(h)$ with $\frac{r(h)}{\|h\|^2}\to0$ as $h\to0$ | What does the second derivative decide? | The library has the formula in one variable and the symmetry of the second derivative, but not this step between them. |
+| statement | Let $f$ be a differentiable function on an open set of $n$-space with $Df(a)=0$, and let $Df$ be differentiable at $a$. If $D^2f(a)(h,h)>0$ for all $h\ne0$, then $f$ has a strict local minimum at $a$. If it is negative for all $h\ne0$, a strict local maximum, and if it takes both signs, neither | What does the second derivative decide? | The test by the matrix of second derivatives is in every first course on several variables. |
+| refuted-claim | If a function of two variables restricted to every line through a point has a strict local minimum there, then it has a local minimum at the point | What does the second derivative decide? | The function $(y-x^2)(y-2x^2)$ refutes it. It shows why the test needs the least value on the whole sphere of directions. |
+| statement | Let $f$ be a real function on an open convex set $U$ of $n$-space, twice differentiable at every point. Then $f$ is convex if and only if $D^2f(x)(h,h)\ge0$ for all $x\in U$ and all $h$ | When is a lowest point nearby the lowest of all? | The test in one variable is here; the test in several is used by the pages on descent. |
+| refuted-claim | If a differentiable function on the plane has exactly one critical point, and this is a strict local minimum, then it is the least value on the plane | When is a lowest point nearby the lowest of all? | The function $x^2+y^2(1-x)^3$ refutes it. In one variable the claim is true. |
+| statement | For an integral of an analytic function along a path that can be moved through a simple saddle, so that the real part of the exponent is greatest only there, the first term of the asymptotic expansion is given by the saddle | Which way leads through the pass? | The method of steepest descent joins the two methods before it. |
+| statement | A linear equation of second order with a large parameter and a positive smooth coefficient on a closed interval has two solutions given by the Liouville–Green formula, with a bounded relative error | What does a fast wave do in a medium that changes slowly? | The WKB method away from turning points. |
+| statement | For the linear problem with a small positive coefficient before the second derivative and a coefficient of the first derivative that is bounded below by a positive number, the solution is close to the reduced solution outside a thin layer at one end, and the layer has the width of the small coefficient | Where does the solution hurry? | The simplest boundary layer that can be proved in full. |
+| statement | Kantorovich's duality: for a continuous cost on compact metric spaces the least cost of a plan is the greatest value of a pair of prices | What do prices prove about the cheapest plan? | The infinite form of the duality of linear programs. |
+| statement | On a compact metric space the least cost of transport, with the distance as cost, is a metric for the convergence of laws | How far apart are two heaps? | It gives the space of probability measures a geometry. |
+| statement | Brenier's theorem: for the square of the distance and a source with a density, the cheapest plan is the gradient of a convex function | How far apart are two heaps? | The theorem that joins transport to convexity and to the Monge–Ampère equation. |
+| statement | The heat equation is the steepest descent of the entropy in the metric of transport with squared distance (Jordan, Kinderlehrer and Otto) | Is the spreading of heat a way downhill? | May have to be quoted. |
+| statement | The travelling waves of the Korteweg–de Vries equation that vanish at infinity with their derivatives, and their speed as a function of their height | Why does a lonely wave keep its shape? | A calculation that shows the balance between steepening and spreading. |
+| statement | If a self-adjoint family satisfies Lax's equation with a skew-adjoint partner that generates a unitary propagator, its spectrum does not change | What stays constant in a pair of operators that move together? | It explains the infinitely many conserved quantities. |
 
 ### Numbers
 
@@ -115,6 +140,10 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | Kind | What | For | Why |
 |---|---|---|---|
 | statement | Donsker's theorem: rescaled random walks converge to Brownian motion | Why do all walks have the same limit? | The question of the inquiry is this theorem. |
+| statement | In a one-period market with finitely many states there is no arbitrage exactly if there is a law with positive weights under which discounted prices are fair | What does it force that nobody wins for nothing? | The separation of convex sets, read as a statement about prices. |
+| statement | The price of a European call in the model of Black and Scholes, as the expectation under the fair law and as the solution of a heat equation | Why does the growth of the share not matter? | It needs the change of measure and shows what it is for. |
+| statement | A stochastic differential equation with Lipschitz coefficients of at most linear growth has one strong solution, up to events of probability zero | Does the noise fix the path? | The contraction theorem on a space of processes. |
+| statement | The formula of Feynman and Kac for the heat equation with a bounded continuous potential | Why is a solution of an equation an average over paths? | It lets chance solve equations and equations find chances. |
 
 ### Dynamics
 
@@ -122,7 +151,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 |---|---|---|---|
 | statement | Period doubling in a one-parameter family of interval maps (the bifurcation theorem) | What does period three imply? | The library has the start and the end of the passage. |
 | statement | The kneading sequence decides the order of the quadratic family (statement, first cases) | What does period three imply? | Links intervals to symbols. |
-| statement | Furstenberg's correspondence principle | What does Furstenberg's idea say about numbers? | The bridge between dense sets of integers and measure-preserving systems. |
 | statement | The variational principle: topological entropy is the supremum of the measure entropies | How fast do orbits separate? | Both entropies are held and never compared. |
 | statement | The Mandelbrot set is connected (Douady and Hubbard) | What does the map of all the parameters look like? | The family has the dichotomy and the definition; this is the theorem of the picture. |
 | statement | Mahler's compactness criterion | What is the space of lattices? | The first theorem on the space of lattices. |
@@ -134,19 +162,239 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | The class BPP has polynomial circuits (Adleman) and lies in the second level of the polynomial hierarchy (Sipser, Gács, Lautemann) | Can the coins be replaced? | The question of the title. |
-| statement | A two-approximation for vertex cover, a logarithmic one for set cover, and the $0.878$ approximation of Goemans and Williamson for the largest cut | When does a simple rule come close? | The inquiry has no approximation algorithm at all. |
-| statement | If the travelling salesman problem without the triangle inequality has a polynomial-time approximation within a constant factor then P = NP | When does a simple rule come close? | The other half. |
-| statement | The group of an elliptic curve in key exchange, and why the generic square-root methods are the best generic ones (Shoup) | How hard is it to undo a power? | The library has the methods and the curve; the bound that gives trust is missing. |
-| definition | An interactive proof and a zero-knowledge proof, with the protocols for graph non-isomorphism and three-colouring | What does an interactive proof add? | No atom on the inquiry. |
-| statement | The sum-check protocol | What does an interactive proof add? | The one algebraic idea behind the strong theorems. |
-| statement | Shor's algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction from factoring | What does one question instead of many mean? | The finite Fourier transform and continued fractions are held; the algorithm everyone asks for is absent. |
+| statement | The theorem on proofs that are checked by reading a few places (Arora, Lund, Motwani, Sudan and Szegedy, with Safra), and with it that no fixed share of the largest clique can be guaranteed quickly unless P is equal to NP | Whoever always finds half, can they find 99 per cent? | It explains in general where gaps come from. This page quotes it. |
+| statement | A method that uses only the operations of a group of prime order $p$ needs at least a multiple of $\sqrt p$ operations to find the exponent with a fixed probability (Shoup) | How hard is it to undo a power? | It says that the square root cannot be improved by a method that knows nothing special about the group. That nothing special helps for the curves that are used is a hope and not a theorem. |
+| statement | Exactly the problems that can be decided with a polynomial amount of space have interactive proofs (Shamir, with the shorter proof by Shen) | How does one show that a puzzle has no solution? | It says how far conversations reach. The library has the check of a sum and the count of solutions. Missing are the class of problems with polynomial space, a complete problem for it (formulas with "for all" and "there is"), and the step that lowers the degree after each quantifier. For the other direction the best chance of a prover has to be calculated in polynomial space, by a recursion over all conversations. |
+| statement | Shor's algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction from factoring | What does one question instead of many mean? | The outline asks for it. This lane has left it out, and it can become a page of its own after this one. |
 
 ### Mathematics of nature
 
 | Kind | What | For | Why |
 |---|---|---|---|
+| statement | The angular momentum of a system about a fixed point changes at the rate of the total torque if the inner forces act along the joining lines | Why does a spinning wheel not fall over? | The library does not state it. |
+| statement | A heavy symmetric top can turn steadily about the vertical, and the slow rate is nearly torque over angular momentum when it spins fast | Why does a spinning wheel not fall over? | The library does not state it. |
+| statement | The tensor of inertia of a rigid body is symmetric, and its eigenvectors are perpendicular axes of free rotation | Why does a thrown book tumble about only one of its axes? | The library does not state it. |
+| statement | In a steadily rotating frame the equation of motion gains exactly two terms, one for the distance from the axis and one for the velocity | What pushes someone who stands on a turntable? | The library does not state it. |
+| statement | The plane of a long pendulum turns at the rate of the Earth times the sine of the latitude, to first order in that rate | What pushes someone who stands on a turntable? | The library does not state it. |
 | statement | The Legendre transform carries the Lagrangian equations to Hamilton's | What is phase space? | Both sides are held and the passage is not. |
-| statement | The Lorentz group as the isometries of the form $t^2 - x^2 - y^2 - z^2$, its components, and its double cover by $\mathrm{SL}_2(\mathbb{C})$ | What follows if light has the same speed for everyone? | Forms, spinors and Möbius maps are held; the example that joins them is absent. |
-| statement | Addition of velocities, time dilation and the reversed triangle inequality | What follows if light has the same speed for everyone? | The physical content. |
-| definition | A connection on a vector bundle, its curvature, and Maxwell's equations as $dF = 0$, $d{\star}F = J$ | What does parallel transport measure? | The question of the inquiry. |
+| statement | A change of coordinates keeps the form of Hamilton's equations for every energy if its derivative keeps the symplectic form | Which changes of coordinates keep the laws of motion? | The library does not state it. |
+| statement | A function of the old places and the new momenta whose mixed derivatives form an invertible matrix generates such a change | Which changes of coordinates keep the laws of motion? | The library does not state it. |
+| statement | For an oscillator whose frequency changes slowly by a given factor, energy divided by frequency changes as little as one likes if the change is slow enough | What does a swing keep while its thread is slowly shortened? | The library does not state it. |
+| statement | The normal frequencies of a loaded string with fixed ends tend to those of the continuous string as the beads get finer | When does a row of beads become a string? | The library does not state it. |
+| statement | Every one-parameter symmetry of the Lagrangian of a field gives a current whose divergence is zero on solutions | What does a symmetry of a field keep? | The library does not state it. |
+| statement | Small motions about a lowest point of a potential that is kept by rotations contain one of frequency zero, if the rotations move that point | How can a symmetric law have a one-sided answer? | The library does not state it. |
+| statement | At the joint of two strings a wave is split into a returning and a passing part, and the energies add up | What does a pulse do at the end of its rope? | The library does not state it. |
+| statement | A packet with a narrow band of frequencies moves at the derivative of frequency by wave number, up to a spreading that is bounded by the second derivative | How fast is a wave that is made of waves? | The library does not state it. |
+| statement | A pipe that is closed at one end has only the odd multiples of its lowest frequency | Which notes does a string, a pipe or a drum have? | The library does not state it. |
+| statement | At a plane boundary the path of stationary time is the one that obeys the law of refraction, and no other | Why does light seem to choose the shortest time? | The library does not state it. |
+| statement | In the approximation of small angles every row of lenses is a matrix, of determinant one in suitable units, and an image is formed where its upper right entry is zero | How does a lens bring the rays together? | The library does not state it. |
+| statement | The envelope of the rays reflected in a circle is found by a vanishing derivative, and the brightness grows like one over the square root of the distance to it, away from its cusps | Where do the bright curves in a cup come from? | The library does not state it. |
+| statement | The mean brightness of two waves of the same frequency is the sum of the two and a term with the cosine of their phase difference | Why do two slits make stripes? | The library does not state it. |
+| statement | Far behind a screen the amplitude is the Fourier transform of the opening, and the error is small when the distance is large compared with the square of the width over the wavelength | What does a compact disc do to light? | The library does not state it. |
+| statement | The first dark ring behind a round opening lies at an angle of about 1.22 times wavelength over width | What does a compact disc do to light? | The library does not state it. |
+| statement | For equal brightness the contrast of the stripes is the modulus of the normalised correlation of the two waves | Why do two lamps make no stripes? | The library does not state it. |
+| statement | The correlation in time of a steady light is the Fourier transform of its spectrum | Why do two lamps make no stripes? | The library does not state it. |
+| statement | A polariser lets through the square of the cosine of the angle, and a third one between two crossed ones lets light through again | What do three pairs of sunglasses know about light? | The library does not state it. |
+| statement | States of polarisation are the points of a sphere, on which plates act as rotations | What do three pairs of sunglasses know about light? | The library does not state it. |
+| statement | In a cavity without charges in a conductor the field is zero | Why is one safe in a car when lightning strikes? | The library does not state it. |
+| statement | The potential outside given conductors is determined by their voltages, if it fades far away | Why is one safe in a car when lightning strikes? | The library does not state it. |
+| statement | Outside a ball that holds all charges the potential is a sum of terms that fall like the powers of the distance, with spherical harmonics as coefficients | What does a heap of charges look like from afar? | The library does not state it. |
+| statement | The magnetic field of a steady current is the integral over the current with the inverse square, and it satisfies Ampère's law | What goes round a wire? | The library does not state it. |
+| statement | In a constant magnetic field a charge moves on a helix with a period that does not depend on its speed | Why does a charge run in circles? | The library does not state it. |
+| statement | In slowly varying fields the centre of the circle drifts, at a rate given to first order | Why does a charge run in circles? | The library does not state it. |
+| statement | The rate of the flux through a moving loop is the sum of a part from the changing field and a part from the motion of the loop | How does a magnet make a current? | The library does not state it. |
+| statement | Without the added term the equations contradict the conservation of charge when a capacitor is charged | What does one more term save? | The library does not state it. |
+| statement | The equations keep the two that contain no rates true for all times if they are true once | What does one more term save? | The library does not state it. |
+| statement | In empty space each component of the two fields solves the wave equation, and a plane wave has both fields perpendicular to its direction and to each other | Why is there light in empty space? | The library does not state it. |
+| statement | The energy of the fields in a region changes by the flux of a vector through its edge and by the work on the charges | Where is the energy of a lamp on its way to the eye? | The library does not state it. |
+| statement | The momentum that light carries gives a pressure of its flux divided by its speed | Where is the energy of a lamp on its way to the eye? | The library does not state it. |
+| statement | A thin gas of damped oscillators has a refractive index that rises with the frequency outside its lines | What does an atom do when a wave passes? | The library does not state it. |
+| statement | The returned part of a plane wave at a plane boundary is given by the two indices and the angle, and for one polarisation there is an angle at which nothing returns | What does a surface send back? | The library does not state it. |
+| statement | In a good conductor a wave falls by a fixed factor over a depth that goes like one over the square root of the frequency | How far does a wave get into a metal? | The library does not state it. |
+| statement | If an answer never comes before its cause, the real and the imaginary part of the response determine each other | Why does every filter need a delay? | The library does not state it. |
+| statement | The wave equation in space with a source has the solution that uses the source at the earlier time, and it is the only one that is zero before the source begins | What does one see of a charge that has already moved on? | The library does not state it. |
+| statement | The radiated power of a slowly moving charge is proportional to the square of its acceleration, with the angle's sine squared as its pattern | How much does an accelerated charge radiate? | The library does not state it. |
+| statement | Light scattered by things much smaller than its wavelength goes with the inverse fourth power of the wavelength | Why is the sky blue? | The library does not state it. |
+| statement | A capacitor and a resistor obey the equation of a memory that fades | Why does the small lamp fade and not go out? | The library does not state it. |
+| statement | The width of a resonance divided by its frequency is one over the quality, up to terms of higher order | How does a radio choose one station? | The library does not state it. |
+| statement | Among all flows with given inlet and outlet, not only those that come from a voltage, the electric one loses the least energy | How does a current divide among many ways? | The library does not state it. |
+| statement | With strong feedback the gain of an amplifier is given by the feedback alone, up to one over the open gain | How can a weak signal steer a strong one? | The library does not state it. |
+| statement | The four components of the Lorentz group in space and time, and its double cover by $\mathrm{SL}_2(\mathbb{C})$ | What follows if light has the same speed for everyone? | The motions of one line and time are held in geo.spacetime.lorentz, and forms, spinors and Möbius maps too; the example that joins them in four dimensions is absent. |
+| statement | The mass of a system of two particles is at least the sum of their masses, with equality only if they move together | What do very fast collisions keep? | The library does not state it. |
+| statement | The change of wavelength of light that is scattered by an electron at rest depends on the angle alone | How can light push an electron? | The library does not state it. |
+| statement | The least energy of a beam that makes given particles from a target at rest is found from the invariant mass | What does it take to make something heavy? | The library does not state it. |
+| statement | Under a change of steady observer the electric and magnetic fields are parts of one two-form, and two combinations of them stay the same | Are there two fields or one? | The library does not state it. |
+| statement | The force of a current on a charge that moves along with it is the electric force in the frame of the charge | Why does a neutral wire pull a moving charge? | The library does not state it. |
+| statement | Two potentials give the same field on a simply connected region exactly if they differ by a gradient | Why keep potentials that cannot be measured? | The library does not state it. |
+| statement | The phase of a wave round a solenoid depends on the flux inside, although the field outside is zero | Why keep potentials that cannot be measured? | The library does not state it. |
+| statement | From the equivalence of a lift and a field follows the shift of a frequency between two heights, to first order | Why does a clock upstairs run faster? | The library does not state it. |
+| statement | In a static metric that is nearly flat, slow geodesics obey Newton's law with the potential in the coefficient of time | How can an orbit be a straight line? | The library does not state it. |
+| statement | The relative acceleration of neighbouring free bodies is given by the curvature | What do the tides know that a falling lift does not? | The library does not state it. |
+| statement | The Einstein tensor has divergence zero for every metric | Which law can curvature obey? | The library does not state it. |
+| statement | In the limit of slow bodies and weak fields Einstein's equation becomes Poisson's | Which law can curvature obey? | The library does not state it. |
+| statement | A round solution of Einstein's equation in empty space is the one that Schwarzschild found, and it is static outside its critical radius | What does a round mass do to space and time? | The library does not state it. |
+| statement | The first correction to a Kepler orbit in this metric turns it by an angle proportional to mass over semi-latus rectum | Why does the orbit of Mercury not close? | The library does not state it. |
+| statement | Light that passes a star is bent by twice the angle that a falling body at its speed would have in Newton's theory | Why does the orbit of Mercury not close? | The library does not state it. |
+| statement | At the critical radius the metric can be continued in other coordinates, and no path into the future leads back out | What is so special about the horizon? | The library does not state it. |
+| statement | In empty space small changes of the metric obey the wave equation in suitable coordinates, and two polarisations remain | What moves when geometry has a wave? | The library does not state it. |
+| statement | With the quadrupole formula the frequency of two circling masses grows by a law whose time to the end is an integral that is finite | Why does the pitch rise at the end? | The library does not state it. |
+| statement | If light gives its energy in portions proportional to the frequency, the greatest energy of the electrons is a straight line with the same slope for all metals | Why does dim blue light do what bright red light cannot? | The library does not state it. |
+| statement | Probabilities that come from the square of a sum differ from sums of probabilities by a term that can be negative | What do single particles draw on a screen? | The library does not state it. |
+| statement | Differences of terms of the form one over a whole square give all the lines of hydrogen, with sums of some two of their frequencies as further lines | Why does a gas shine in a few colours only? | The library does not state it. |
+| statement | Every well on the line, however shallow, holds at least one bound state | Why does being shut in make steps? | The library does not state it. |
+| statement | The part that passes a rectangular barrier falls exponentially with its width, up to a bounded factor | How can something get through a wall it cannot climb? | The library does not state it. |
+| statement | Passing and returned parts add up to one for a barrier of any shape | How can something get through a wall it cannot climb? | The library does not state it. |
+| statement | From the commutation rule and a lowest state follows the whole ladder of the oscillator, with even steps | Why are the steps of a swing all alike? | The library does not state it. |
+| statement | The width of a free packet grows, and the square of it is a quadratic polynomial in the time | Why does a free particle spread? | The library does not state it. |
+| statement | The mean of an observable that commutes with the energy does not change | Why does every steady change have one energy behind it? | The library does not state it. |
+| statement | The means of place and momentum obey Newton's law with the mean of the force, and with the force at the mean if the potential is at most quadratic | When do the means move like a thrown ball? | The library does not state it. |
+| statement | A spin one half in a constant field turns on its sphere at a rate proportional to the field | What does a spin do in a magnetic field? | The library does not state it. |
+| statement | A small field that turns at the right rate flips the spin completely, however small it is | What does a spin do in a magnetic field? | The library does not state it. |
+| statement | In the functions on a sphere each ladder of odd length occurs once, and none of even length | Why does turning come in steps? | The library does not state it. |
+| statement | The bound energies of the hydrogen atom are minus a constant over a whole square, each with the square as its multiplicity | Which energies can hydrogen have? | The library does not state it. |
+| statement | The additional multiplicity comes from a second conserved vector, as in Kepler's problem | Which energies can hydrogen have? | The library does not state it. |
+| statement | The alternating states of two particles are zero where both are in the same state | What does it mean to swap two electrons? | The library does not state it. |
+| statement | For two electrons in different states the exchange term lowers the energy of the alternating spatial state | Why are there two kinds of helium lines? | The library does not state it. |
+| statement | A simple eigenvalue changes to first order by the mean of the change, with a bound for the rest | What does a small change do to the steps? | The library does not state it. |
+| statement | A small change of size g mixes two levels that are closer than g, and they do not cross | What does a small change do to the steps? | The library does not state it. |
+| statement | A weak uniform field splits a level of size j into evenly spaced levels, twice j and one of them | What does a magnet do to the colours of a flame? | The library does not state it. |
+| statement | The mean energy of any state is at least the lowest energy, and an error of the state enters only in the square | Why is a guess always too high? | The library does not state it. |
+| statement | In the approximation of short waves a well with two soft ends encloses in the plane of place and momentum a whole number and a half of units | When does a wave behave like a ray again? | The library does not state it. |
+| statement | Under a weak steady push into a continuum the rate of leaving is constant for times that are neither too short nor too long | How often does an atom jump? | The library does not state it. |
+| statement | The classical cross-section of the inverse square goes with the inverse fourth power of the sine of half the angle | What does a cross-section measure? | The library does not state it. |
+| statement | To first order the scattered amplitude is the Fourier transform of the potential | What does a weak target show of its inside? | The library does not state it. |
+| statement | The total cross-section is given by the forward amplitude | What do slow waves see? | The library does not state it. |
+| statement | At low energy one number, the scattering length, is enough | What do slow waves see? | The library does not state it. |
+| statement | A two-level system in resonance goes up and down completely, and off resonance only in part | What does an atom do in steady light? | The library does not state it. |
+| statement | In balance with thermal light the rates of the three processes are bound by two relations | Why does a laser need three levels? | The library does not state it. |
+| statement | With two levels light alone cannot hold more than half of the atoms above in the steady state | Why does a laser need three levels? | The library does not state it. |
+| statement | Two opposite beams below resonance act as a friction for slow atoms | How can light cool a gas? | The library does not state it. |
+| statement | For light of any changing brightness two detectors click together at least as often as by chance; a single atom never makes both click at once | When does light come in grains? | The library does not state it. |
+| statement | A part of a pure state is pure exactly if the state is a product | What does a part of a system know? | The library does not state it. |
+| statement | A steady change of states without memory has a generator of one form | What happens when the surroundings look? | The library does not state it. |
+| statement | Off the diagonal the state of a system fades when its surroundings tell the alternatives apart | What happens when the surroundings look? | The library does not state it. |
+| statement | Each of the main accounts gives up at least one of three assumptions that together contradict the predictions | Which accounts of a measurement are there? | The library does not state it. |
+| statement | The product formula for the unitary motion of a particle in a potential | How does a sum over paths come out of small steps? | The library does not state it. |
+| statement | The heat equation with a potential is solved by a mean over Brownian paths | What becomes better in imaginary time? | The library does not state it. |
+| statement | For quadratic energies the sum over paths is given exactly by the classical path | Where does the one path come back? | The library does not state it. |
+| statement | All reversible engines between two temperatures have the same yield, and it defines the scale of temperature | Why can no engine be better than the best? | The library does not state it. |
+| statement | Heat divided by temperature is the differential of a function of the state on a simply connected region of states | What is it that does not depend on the way? | The library does not state it. |
+| statement | The free energy is the Legendre transform of the energy, and it is smallest in balance | Which energy counts at a given temperature? | The library does not state it. |
+| statement | Along the line of balance of two phases the slope is latent heat over temperature and change of volume | Why does water boil sooner on a mountain? | The library does not state it. |
+| statement | For the equation of van der Waals the two densities that stand side by side are found from two equal areas | When does a gas become a liquid? | The library does not state it. |
+| statement | Mean and variance of the energy are derivatives of the logarithm of the partition function | How can one sum know everything? | The library does not state it. |
+| statement | Each quadratic term of the energy holds half a unit of temperature in the classical limit, and less in a quantum oscillator | Why do some motions freeze? | The library does not state it. |
+| statement | Without the division by the permutations the entropy of a gas is not additive | Does it matter whether atoms have names? | The library does not state it. |
+| statement | The energy of light in balance is finite with quantised oscillators and infinite without | What does the glow of an oven know? | The library does not state it. |
+| statement | Its total goes with the fourth power of the temperature | What does the glow of an oven know? | The library does not state it. |
+| statement | The heat capacity of free fermions is linear in the temperature near zero | Why do the electrons of a metal hold so little heat? | The library does not state it. |
+| statement | In three dimensions free bosons fill their lowest state below a critical temperature, in one and two not | When do all atoms choose the same state? | The library does not state it. |
+| statement | In balance the strength of the noise is fixed by friction and temperature | Why does what pushes a grain also slow it? | The library does not state it. |
+| statement | The mean square way of a kicked particle grows first with the square of the time and then linearly | Why does what pushes a grain also slow it? | The library does not state it. |
+| statement | The mean time to leave a well grows exponentially with its depth over the temperature | How long does it take to leave a valley by chance? | The library does not state it. |
+| statement | The mean of the exponential of minus the work over temperature is given by the difference of the free energies | What still holds far from balance? | The library does not state it. |
+| statement | For Boltzmann's equation the entropy does not go down, and it stands still only for Maxwell's distributions | Where does the direction of time come in? | The library does not state it. |
+| statement | In a gas of hard balls the viscosity does not depend on the density, in the approximation of the mean free path | Why is thin air as sticky as thick air? | The library does not state it. |
+| statement | The first moments of Boltzmann's equation give the balances of mass, momentum and energy | How does a gas become a fluid? | The library does not state it. |
+| statement | For a smooth symmetric free energy with a positive term of fourth order the magnetisation grows like the square root below the critical point | What does every simple model of a change have in common? | The library does not state it. |
+| statement | Summing over every second spin of a chain gives a chain again, with another strength | What happens when one steps back again and again? | The library does not state it. |
+| statement | Exponents are given by the derivative of the step at its fixed point | What happens when one steps back again and again? | The library does not state it. |
+| statement | In two dimensions a continuous symmetry is not broken at positive temperature, for forces of short range | Why does the dimension decide? | The library does not state it. |
+| statement | Along a line of a steady flow without friction the sum of pressure, height and half the square of the speed is constant | Why is the pressure low where the flow is fast? | The library does not state it. |
+| statement | In a flow without friction the circulation along a loop that moves with the fluid does not change | Why does a smoke ring keep its shape? | The library does not state it. |
+| statement | A flow without curl round a profile exerts a force proportional to the circulation, and none against the stream | What holds up a wing? | The library does not state it. |
+| statement | A slow ball feels a drag proportional to its speed | What changes when water is sticky? | The library does not state it. |
+| statement | In a pipe the steady flow is a paraboloid, and goes with the fourth power of the radius | What changes when water is sticky? | The library does not state it. |
+| statement | Two flows of the same shape and the same Reynolds number are the same up to units | Which number decides? | The library does not state it. |
+| statement | Between two layers that slide on each other every small wave grows, and the shorter the faster, if nothing else acts | Why do small waves grow? | The library does not state it. |
+| statement | In shallow water mass and momentum decide which jumps can stand | What is the ring in the kitchen sink? | The library does not state it. |
+| statement | If only the flow of energy counts, the spectrum goes with a power of minus five thirds, by units | How do large whirls feed small ones? | The library does not state it. |
+| statement | The force on a small surface is linear in its normal, and the matrix is symmetric | What does a push inside a body look like? | The library does not state it. |
+| statement | A loaded beam obeys an equation of fourth order, and the end sags with a power of the length | Why does a ruler twice as long sag so much more? | The library does not state it. |
+| statement | The least load at which a column buckles is an eigenvalue and goes with the inverse square of the length | When does a column buckle? | The library does not state it. |
+| statement | In a solid that is the same in all directions there are two kinds of waves, and the pressing one is the faster | What do two waves of one earthquake tell? | The library does not state it. |
+| statement | The waves that a grid sends out strongly are the points of its dual grid | What do the spots of X-rays know? | The library does not state it. |
+| statement | A chain with two kinds of atoms has two bands of frequencies with a gap | How does a crystal tremble? | The library does not state it. |
+| statement | At low temperature the heat capacity of a solid goes with the third power of the temperature | How does a crystal tremble? | The library does not state it. |
+| statement | The bounded solutions of an equation of second order with a periodic potential are built from waves times periodic functions | What does a periodic field do to a wave? | The library does not state it. |
+| statement | Their energies fill bands, with gaps between them | What does a periodic field do to a wave? | The library does not state it. |
+| statement | A full band carries no current | Why must a band be half full? | The library does not state it. |
+| statement | A band with one empty state answers fields like one particle of positive charge | How can nothing carry a current? | The library does not state it. |
+| statement | The sign of the carriers is read from the voltage across a strip in a magnetic field | How can nothing carry a current? | The library does not state it. |
+| statement | The product of the numbers of electrons and holes depends on the temperature alone | What do a few foreign atoms do? | The library does not state it. |
+| statement | The current through an ideal junction is an exponential of the voltage minus one | Why does a junction let current through one way only? | The library does not state it. |
+| statement | A voltage on a plate opens a channel, and two such switches make every logical table | How does one crystal switch another? | The library does not state it. |
+| statement | The exchange energy of two electrons can be written as a product of their spins | What makes neighbouring spins agree? | The library does not state it. |
+| statement | The lowest excitations of a chain of equal spins that all point one way are waves whose energy goes with the square of the wave number while that is small | How does a disturbance travel through a magnet? | The library does not state it. |
+| statement | Walls between regions have a width that balances two energies | Why does a piece of iron not pull another? | The library does not state it. |
+| statement | In a superconductor a magnetic field falls exponentially below the surface | Why does a magnet float above a cold disc? | The library does not state it. |
+| statement | Above a filled sea any attraction, however weak, binds two electrons, and the energy is not analytic in the strength | How can the weakest pull make a pair? | The library does not state it. |
+| statement | Round a ring the phase of a single-valued wave turns a whole number of times | Why does the flux come in steps? | The library does not state it. |
+| statement | In a constant magnetic field the energies are those of an oscillator, each with as many states as there are flux units | What does a strong field do to electrons in a plane? | The library does not state it. |
+| statement | The Hall conductance of a full band is the Chern number of a line bundle over a torus | Where does the whole number come from? | The library does not state it. |
+| statement | Between two regions with different Chern numbers a chain model has states at the edge that cannot be removed | What must happen at the edge? | The library does not state it. |
+| statement | Operators that add and remove a particle generate all others, by their commutation rules | How does one count without names? | The library does not state it. |
+| statement | Near the edge of a filled sea the rate of collisions goes with the square of the distance to the edge | Why does a crowd behave like single electrons? | The library does not state it. |
+| statement | For two sites and two electrons a strong repulsion leaves an exchange of the spins only | When do electrons stop although there is room? | The library does not state it. |
+| statement | A random chain with held ends pulls with a force that is proportional to the temperature and to the extension | How can disorder pull? | The library does not state it. |
+| statement | For long thin rods the balance of two entropies gives a jump to an ordered state | When do rods agree on a direction? | The library does not state it. |
+| statement | In a flow without inertia a motion that is retraced leads nowhere | How does one swim where nothing coasts? | The library does not state it. |
+| statement | The steady flow by diffusion into a ball is proportional to its radius and not to its surface | How big can a cell be that waits for its food? | The library does not state it. |
+| statement | A system of a fast and a slow variable has a threshold and returns to rest after a large excursion | How does a nerve send a signal that does not fade? | The library does not state it. |
+| statement | The formula for the mass of a drop has one line of stable nuclei and a greatest binding for each particle | Why is iron the end of the road? | The library does not state it. |
+| statement | A chain of decays with very different rates with a long-lived first member comes to a balance in which all rates of decay nearly agree | How can chance keep such good time? | The library does not state it. |
+| statement | The logarithm of the half-life of alpha decay is nearly linear in one over the square root of the energy | Why do some nuclei live for microseconds and others for ages? | The library does not state it. |
+| statement | The width of a resonance and the lifetime have a product of one unit of action | How does one find what lives too short to be seen? | The library does not state it. |
+| statement | The product of three copies of the standard representation of SU(3) splits into one, two eights and a ten | Why do the particles come in eights and tens? | The library does not state it. |
+| statement | A mean of a spin times a momentum is zero if the mirror image is as likely | What does a mirror not show? | The library does not state it. |
+| statement | For two kinds the chance of a change is a sine squared of distance over energy | How can a particle change its kind on the way? | The library does not state it. |
+| statement | A free field in a box is a family of independent oscillators, and their steps add like particles | How does a field come to have particles? | The library does not state it. |
+| statement | A first-order equation whose square is the wave equation with mass needs matrices of size four in space and time | What did Dirac ask for? | The library does not state it. |
+| statement | For a free field, commutators vanish at distances that light cannot cover only if both kinds of waves are kept | Why must there be antimatter? | The library does not state it. |
+| statement | The irreducible unitary representations of the motions of spacetime with positive mass are given by a mass and a spin | What do mass and spin label? | The library does not state it. |
+| statement | The series for the integral of the exponential of minus a square and a small fourth power counts graphs, divided by their symmetries, and diverges | What does a field at a single point already show? | The library does not state it. |
+| statement | To lowest order the exchange of a light particle of mass m gives a force of range one over m | What do two electrons do to each other? | The library does not state it. |
+| statement | A sum of whole numbers with a smooth cut-off is a term that grows and a constant that does not depend on the cut-off | What does a cut-off hide? | The library does not state it. |
+| statement | A coupling whose rate of change with the logarithm of the scale is proportional to its square blows up at a finite scale in one direction and fades slowly in the other | Why does a strength depend on the distance? | The library does not state it. |
+| statement | Terms of higher dimension fade with the inverse powers of the large mass | What does a far observer not need to know? | The library does not state it. |
+| statement | For a group that does not commute the curvature contains a term in which the field meets itself | What does a freedom at every point force? | The library does not state it. |
+| statement | If a gauge field is coupled to a field with a circle of lowest points, the motion along the circle disappears and the gauge field gains a mass | How can empty space give a mass? | The library does not state it. |
+| statement | With the known kinds of quarks the coupling of the strong force falls at short distances, to lowest order | Why does nobody see a single quark? | The library does not state it. |
+| statement | For small angles distance is base over angle, and the relative errors agree to first order | How far do two eyes reach? | The library does not state it. |
+| statement | In a chain of comparisons the squares of the relative errors add if the errors are independent | How does one step carry the next? | The library does not state it. |
+| statement | The shift of a spectral line of a moving source is the factor by which clocks and distances change together | What does the colour of a galaxy tell? | The library does not state it. |
+| statement | A ball of gas in balance that loses energy gets hotter if its pressure is that of an ordinary gas of single atoms | Why does the sun not fall in? | The library does not state it. |
+| statement | Under stated laws of transport the brightness grows with a power of the mass that is greater than one | Why do big stars die young? | The library does not state it. |
+| statement | For the pressure of very fast electrons there is a balance for one mass only | Why can a dead star not be heavier than a limit? | The library does not state it. |
+| statement | A flat curve of speeds means a mass that grows in proportion to the distance, if the mass is round | How does one weigh what does not shine? | The library does not state it. |
+| statement | In a uniform gas waves longer than a certain length grow, in Jeans' calculation, whose background is not a solution | When does a cloud fall in? | The library does not state it. |
+| statement | A lens on the line of sight makes a ring whose angle goes with the root of the mass | How does a galaxy draw a ring? | The library does not state it. |
+| statement | The only field of velocities that looks the same from every point that moves with it is linear | How can everything move away without a centre? | The library does not state it. |
+| statement | In flat space with matter alone the scale grows with the power two thirds, and with a constant term exponentially | How does the filling decide the future? | The library does not state it. |
+| statement | Thermal light stays thermal when the universe grows, with a temperature that falls with the scale | What does the oldest light know? | The library does not state it. |
+| statement | If the balance of neutrons and protons freezes at a ratio, the share of helium by mass follows | Why is a quarter of the matter helium? | The library does not state it. |
+| statement | Depth and length of a transit give the size of the planet against its star and the density of the star, on a circular orbit | What does a tiny dip in the light tell? | The library does not state it. |
+| statement | The speed of the star gives the mass of the planet times the sine of an unknown angle | What does a wobble tell? | The library does not state it. |
+| statement | A planet that takes up light and gives off heat has a temperature with the fourth root of the received light | How warm is it there? | The library does not state it. |
+| statement | In a hot gas of charges the potential of one falls exponentially beyond a certain length | Why do charges hide one another? | The library does not state it. |
+| statement | Displaced electrons swing with a frequency given by their density alone | How does a gas of charges ring? | The library does not state it. |
+| statement | For the linearised equation without collisions the field fades while the distribution does not | How can a wave fade although nothing rubs? | The library does not state it. |
+| statement | In a perfect conductor that moves the flux through every moving loop is constant | Why are field lines carried along? | The library does not state it. |
+| statement | The balance of a ball that takes up light over a disc and gives off heat over a sphere gives a factor of four | How cold would it be without air? | The library does not state it. |
+| statement | In a grey atmosphere in balance the temperature at the ground grows with the optical depth | What does a gas do that lets light in and holds heat? | The library does not state it. |
+| statement | Feedbacks add in the denominator, so an even error in them is not an even error in the warming | What does a doubling do? | The library does not state it. |
+| statement | Two layers with different capacities approach the balance with two times | How long does it take? | The library does not state it. |
+| statement | In a slow flow on a turning body pressure and turning balance, and the wind blows along the lines of equal pressure | Why along the lines and not across them? | The library does not state it. |
+| statement | Air that rises without exchange of heat cools at a rate given by gravity and heat capacity | Why is it colder on the mountain? | The library does not state it. |
+| statement | If errors double in a fixed time, better instruments add only a fixed time each time they are twice as good | How far ahead can the weather be known? | The library does not state it. |
+| statement | The mean of n independent errors is spread by one over the square root of n | What does the spread of twenty readings tell? | The library does not state it. |
+| statement | To first order the variance of a function is given by its derivative, and the page shows when that fails | How does an error travel through a formula? | The library does not state it. |
+| statement | A common shift of all readings is not reduced by repeating | Which error does not shrink? | The library does not state it. |
+| statement | If one looks in many places, a rare reading somewhere is not rare | When is a surprise large enough? | The library does not state it. |
+| statement | In noise that is equally strong at all pitches, among all linear filters the one that is matched to the signal has the greatest ratio of signal to noise | What does it help to know the pitch? | The library does not state it. |
+| statement | The number of independent arrivals has a spread that is the root of its mean | Which noise can never be removed? | The library does not state it. |
+| statement | A step that keeps the symplectic form keeps a nearby energy for a long time | Why do the planets on the screen spiral away? | The library does not state it. |
+| statement | Euler's step multiplies the energy of a swing by a factor greater than one | Why do the planets on the screen spiral away? | The library does not state it. |
+| statement | If the error goes with a power of the step, three step sizes show the power and the limit | What does one check before one believes? | The library does not state it. |
+| statement | Fixing seven constants fixes seven units, if the matrix of the exponents is invertible | Which numbers are true by agreement? | The library does not state it. |
+| statement | With three independent clocks the instability of each is found from the three comparisons | How does one tell which of two clocks is wrong? | The library does not state it. |

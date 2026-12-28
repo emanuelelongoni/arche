@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof A of the lemma on orders: look at the coset $xN$ in $G/N$.**
+  **Proof of the lemma on orders: look at the coset $xN$ in $G/N$.**
 
   *Idea.* The order of the coset $xN$, as an element of the quotient group, divides the order of $x$ and also divides the order of the quotient group. Two coprime numbers have only $1$ as a common divisor.
 
@@ -21,17 +21,13 @@ source:
   last: 218
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]],
-    [[grp.foundations.order-of-element]].'
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-element]].'
 - atom: grp.cosets.order-in-quotient
-  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]],
-    [[grp.foundations.order-of-element]].'
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-element]].'
 - atom: grp.cosets.quotient-group
-  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]],
-    [[grp.foundations.order-of-element]].'
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-element]].'
 - atom: grp.foundations.order-of-element
-  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]],
-    [[grp.foundations.order-of-element]].'
+  citation: '[[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]], [[grp.cosets.lagrange]], [[grp.foundations.order-of-element]].'
 proves: grp.permutations.orders-in-a-quotient
 scope_review: reconciled
 references:
@@ -56,3 +52,11 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Bound the possible order of the image and derive the divisibility statements for finite groups.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Quotients.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Quotients.imageOrderDividesBoth
+  scope: 'For any group G and N normal of finite index d: every x of finite order coprime to d is in N; for a prime
+    p not dividing d every element of p-power order is in N, and for finite G every subgroup of p-power order is
+    in N and every power of p dividing card(G) divides card(N). Also the example of the claim: {e,(1 2)} has index
+    3 in S_3 and does not contain (1 3), of order 2. The proof bounds the order of xN by the order of x and by card(G/N)
+    as in the atom; the consequences follow with Lagrange from Mathlib.'

@@ -1,0 +1,26 @@
+id: fld.power.false-four-in-eight.witness
+kind: witness
+cluster: fld-power
+status: draft
+title: Three does not divide seven
+gist: The three nonzero elements of a field with four elements would form a subgroup in a group with seven elements.
+body: |-
+  Take fields with $4$ and with $8$ elements. Both have characteristic $2$. Suppose the second one, $L$, had a subfield $S$ with $4$ elements. Take $x\in S$ different from $0$ and $1$. The group $S^\times$ has $3$ elements, so $x^3=1$ [[grp.foundations.order-divides-group-order]]. But $L^\times$ has $7$ elements, so $x^7=1$ as well. Then $x=x^7\cdot(x^3)^{-2}=1$, a contradiction.
+
+  In other words, $x^4=x$ has only the solutions $0$ and $1$ in $L$. The addition would allow a subfield with $4$ elements, and the multiplication does not.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: fld.power.false-four-in-eight
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The order of an element divides the order of the group.
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/FourInEight.lean
+  declaration: Arche.Lessons.Next.N3Finite.FourInEight.four_in_eight
+  scope: 'For all fields K with 4 and L with 8 elements: both have characteristic 2, L has no subfield with 4 elements
+    and none isomorphic to K, and x^4=x has only the solutions 0 and 1 in L. The argument is that of the prose with
+    x^3=1 and x^7=1. Such fields exist by Mathlib''s Galois fields, so the claim is refuted. The remark on addition
+    is included: L has an additive subgroup with 4 elements that is isomorphic to K.'

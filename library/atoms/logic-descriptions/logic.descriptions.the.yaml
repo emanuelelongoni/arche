@@ -1,0 +1,29 @@
+id: logic.descriptions.the
+kind: definition
+cluster: logic-descriptions
+status: draft
+title: The F is G, taken apart
+gist: 'A sentence with "the" is read as three claims at once: there is one, there is no other, and it has the property.'
+body: |-
+  Let $M$ be a set, possibly empty, and let $F$ and $G$ be properties that each element of $M$ has or does not have.
+
+  *Exactly one element is $F$* if there is an $x\in M$ with $F(x)$ such that every $y\in M$ with $F(y)$ is equal to $x$.
+
+  *The $F$ is $G$*, in Russell's reading, is the sentence
+  $$\exists x\,\bigl(F(x)\land\forall y\,(F(y)\to y=x)\land G(x)\bigr).$$
+  It says three things: at least one element is $F$, at most one is, and one that is $F$ is also $G$.
+
+  "The $F$ is not $G$" can then be read in two ways.
+
+  - *The narrow denial* is $\exists x\,\bigl(F(x)\land\forall y\,(F(y)\to y=x)\land\neg G(x)\bigr)$: exactly one element is $F$, and it is not $G$.
+  - *The wide denial* is $\neg\exists x\,\bigl(F(x)\land\forall y\,(F(y)\to y=x)\land G(x)\bigr)$: it is not so that exactly one element is $F$ and that it is $G$.
+
+  *Example.* In $\mathbb Z$, "the solution of $x+3=5$ is even" is true. "The solution of $x\cdot x=1$ is odd" is false in this reading, although both solutions are odd, because there are two.
+source:
+  path: docs/proposals/philosophy/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.quantifiers
+  capability: read
+  reason: The reading is written with "for every" and "there is", and its denial with their rules.

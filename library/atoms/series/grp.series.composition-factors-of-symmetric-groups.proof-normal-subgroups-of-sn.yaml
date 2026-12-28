@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A: read the maximal normal subgroup off the list of normal subgroups.**
+  **Proof: read the maximal normal subgroup off the list of normal subgroups.**
 
   *Idea.* The second term of a composition series is a maximal normal subgroup, and for $n \ge 5$ the list of normal subgroups of $S_n$ leaves only $A_n$.
 
@@ -46,13 +46,16 @@ requires:
   reason: Identify the first descent in a composition series by its simple quotient.
 - atom: grp.permutations.an-simple
   capability: apply
-  reason: Simplicity forces every normal subgroup of the alternating group in degree
-    at least five to be trivial or the whole group.
+  reason: Simplicity forces every normal subgroup of the alternating group in degree at least five to be trivial
+    or the whole group.
 - atom: grp.permutations.normal-subgroups-of-sn
   capability: apply
-  reason: The normal subgroup list leaves only the alternating group as a proper nontrivial
-    term.
+  reason: The normal subgroup list leaves only the alternating group as a proper nontrivial term.
 - atom: grp.series.eg-s3-a4-s4
   capability: apply
-  reason: Read the composition factors in degrees three and four directly from their
-    series.
+  reason: Read the composition factors in degrees three and four directly from their series.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesCompositionFactorsInPractice1/Symmetric.lean
+  declaration: Arche.Lessons.Astra.SeriesCompositionFactorsInPractice1.Symmetric.normal_subgroups
+  scope: Every positive degree, with the list of normal subgroups in high degree, explicit chains and factor isomorphisms,
+    and all three possibilities in degree four indexed by the nonidentity elements of the Klein group.

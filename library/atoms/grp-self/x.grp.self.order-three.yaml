@@ -1,0 +1,31 @@
+id: x.grp.self.order-three
+kind: problem
+cluster: grp-self
+status: draft
+title: A symmetry of order three that fixes nothing
+gist: If an automorphism has cube the identity and fixes only the identity element, each element of a finite group
+  commutes with its image, but the group need not be abelian.
+body: |-
+  Let $G$ be a finite group and $f$ an automorphism of $G$ with $f(f(f(x)))=x$ for all $x$. Suppose that $f(x)=x$ only for $x=e$.
+
+  (a) Show that $x\,f(x)\,f(f(x))=e$ for all $x$.
+
+  (b) Show that $x$ and $f(x)$ commute for all $x$.
+
+  (c) Show that $G$ need not be abelian. Consider the matrices
+  $$[x,y,z]=\begin{pmatrix}1&x&z\\0&1&y\\0&0&1\end{pmatrix}$$
+  over the field with $7$ elements, and $[x,y,z]\mapsto[2x,2y,4z]$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.homs.fixed-point-free-automorphism
+  capability: apply
+  reason: Every element is the quotient of an element's image by the element.
+exercises:
+- atom: grp.homs.fixed-point-free-automorphism
+  capability: apply
+cue: named
+difficulty:
+- idea

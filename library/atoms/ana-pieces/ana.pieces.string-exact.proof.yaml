@@ -1,0 +1,70 @@
+id: ana.pieces.string-exact.proof
+kind: proof
+cluster: ana-pieces
+status: draft
+title: A slope that is constant on each piece
+gist: The difference between the true shape and the chords has slopes with mean zero on each piece, and the test
+  functions have constant slopes there.
+body: |-
+  *The idea*
+
+  Do not calculate. Take the polygon through the true values and show that it passes the test.
+
+  *The argument*
+
+  *Step 1.* The true $u$ satisfies $\int_0^1u'v'=\int_0^1fv$ for all $v\in V$. Integrate by parts on each piece and add. At the inner corners the terms cancel, since $u'$ and $v$ are continuous, and at the ends $v=0$.
+
+  *Step 2.* Let $w\in V$ have the values $w(x_i)=u(x_i)$. Then $\int_0^1(u-w)'v'=0$ for all $v\in V$. On each piece $v'$ is a constant $\beta_i$, and $\int_{x_{i-1}}^{x_i}(u-w)'\,\beta_i=\beta_i\bigl[(u-w)(x_i)-(u-w)(x_{i-1})\bigr]=0$.
+
+  *Step 3.* Part (a) holds. By the first two steps $w$ satisfies the condition. There is only one such function: if $d\in V$ is the difference of two, then $\int d'^2=0$, so $d$ is constant on each piece, and $d=0$.
+
+  *Step 4.* Part (b) holds. On a piece $[\alpha,\beta]$ of the length $L\le h$ the function $u_V$ is the chord of $u$. By [[ana.approx.interpolation]] $|u(x)-u_V(x)|\le\frac M2(x-\alpha)(\beta-x)\le\frac{ML^2}8$. The slope of the chord is the mean of $u'$, so
+  $$|u'(x)-u_V'(x)|\le\frac1L\int_\alpha^\beta|u'(x)-u'(y)|\,dy\le\frac ML\int_\alpha^\beta|x-y|\,dy\le\frac{ML}2.$$
+  $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.pieces.string-exact
+requires:
+- atom: ana.approx.interpolation
+  capability: apply
+  reason: The error of a chord.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The true $u$ satisfies $\int_0^1u'v'=\int_0^1fv$ for all $v\in V$.
+  title: The true shape passes the test
+- id: s2
+  output: Let $w\in V$ have the values $w(x_i)=u(x_i)$.
+  title: The polygon through the true values
+- id: s3
+  output: Part (a) holds.
+  title: It is the calculated shape
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Between the corners
+  after:
+  - s3
+hypotheses:
+- hypothesis: The slopes of the test functions are constant on each piece
+  used_in:
+  - s2
+- hypothesis: The equation is $-u''=f$, without further terms
+  used_in:
+  - s1
+- hypothesis: '|f| is at most M'
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Astra/AnaPiecesComputation1/StringExact.lean
+  declaration: Arche.Lessons.Astra.AnaPiecesComputation1.StringExact.certificate
+  scope: All claims on arbitrary strictly increasing meshes, using nodal coordinates, cell integrals and Taylor
+    remainders to bound the value and slope errors.

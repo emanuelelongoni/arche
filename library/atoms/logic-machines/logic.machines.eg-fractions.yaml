@@ -1,0 +1,42 @@
+id: logic.machines.eg-fractions
+kind: example
+cluster: logic-machines
+status: draft
+title: Adding, multiplying and more with a few fractions
+gist: A list with one fraction adds two numbers, and a list with six multiplies them.
+body: |-
+  *One fraction that adds*
+
+  The list has only the fraction $\frac32$. From $2^a3^b$ each step makes $2^{a-1}3^{b+1}$ as long as $a>0$. So the run stops at $3^{a+b}$.
+
+  *Two registers at work*
+
+  The list $\frac5{6},\frac12,\frac13$ first removes a factor $2$ and a factor $3$ together, as long as both are there, and writes a factor $5$ for them. Then it removes what is left. So from $2^a3^b$ it goes to $5^{\min(a,b)}$. For $2^33^2=72$ the run is $72,60,50,25$.
+
+  *Six fractions that multiply*
+
+  The list
+  $$\frac{455}{33},\ \frac{11}{13},\ \frac1{11},\ \frac37,\ \frac{11}2,\ \frac13$$
+  leads from $2^a3^b$ to $5^{ab}$. Here $11$ and $13$ take turns as the mark of one line. The first fraction is $\frac{5\cdot7\cdot13}{3\cdot11}$. It moves a factor $3$ to $7$ and adds a factor $5$. When there is no factor $3$ left, $\frac1{11}$ removes the mark, and $\frac37$ brings the factors $7$ back to $3$. Then $\frac{11}2$ uses up one factor $2$ and begins the next round. So the exponent $b$ is added $a$ times to the exponent of $5$. When no factor $2$ is left, $\frac13$ removes the factors $3$. If $a=0$, the list only removes the factors $3$ and stops at $5^0=1$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.machines.fractions
+  capability: read
+  reason: Know how a list of fractions is used on a whole number.
+parts:
+- id: one-fraction-that-adds
+  title: One fraction that adds
+- id: two-registers-at-work
+  title: Two registers at work
+- id: six-fractions-that-multiply
+  title: Six fractions that multiply
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/FractionExamples.lean
+  declaration: Arche.Lessons.Next.N13Machines.FractionExamples.examples
+  scope: 'For all a, b: each step of 3/2 leads from 2^(a+1) 3^b to 2^a 3^(b+1), and the run from 2^a 3^b stops at
+    3^(a+b); the list 5/6, 1/2, 1/3 stops at 5^min(a,b), with the run 72, 60, 50, 25; the six fractions stop at
+    5^(ab). The proof for the six fractions follows the rounds of the prose: the marks 11 and 13 take turns, 3/7
+    brings the factors back, 11/2 begins the next round, 1/3 clears.'

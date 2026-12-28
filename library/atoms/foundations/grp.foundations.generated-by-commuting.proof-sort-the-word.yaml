@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof A of the theorem on commuting generators: sort the letters of a word.**
+  **Proof of the theorem on commuting generators: sort the letters of a word.**
 
   *Idea.* Commuting letters can be put in any order without changing the value of a word; so collect all the letters equal to one element of $S$ into a single power.
 
@@ -20,17 +20,17 @@ source:
   last: 285
 cited_uses:
 - atom: grp.foundations.commuting-powers
-  citation: '[[grp.foundations.generated-subgroup]] (parts 2 and 3), [[grp.foundations.commuting-powers]],
-    [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
+  citation: '[[grp.foundations.generated-subgroup]] (parts 2 and 3), [[grp.foundations.commuting-powers]], [[grp.foundations.generalised-associativity]],
+    [[grp.foundations.laws-of-exponents]].'
 - atom: grp.foundations.generalised-associativity
-  citation: '[[grp.foundations.generated-subgroup]] (parts 2 and 3), [[grp.foundations.commuting-powers]],
-    [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
+  citation: '[[grp.foundations.generated-subgroup]] (parts 2 and 3), [[grp.foundations.commuting-powers]], [[grp.foundations.generalised-associativity]],
+    [[grp.foundations.laws-of-exponents]].'
 - atom: grp.foundations.generated-subgroup
-  citation: '[[grp.foundations.generated-subgroup]] (parts 2 and 3), [[grp.foundations.commuting-powers]],
-    [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
+  citation: '[[grp.foundations.generated-subgroup]] (parts 2 and 3), [[grp.foundations.commuting-powers]], [[grp.foundations.generalised-associativity]],
+    [[grp.foundations.laws-of-exponents]].'
 - atom: grp.foundations.laws-of-exponents
-  citation: '[[grp.foundations.generated-subgroup]] (parts 2 and 3), [[grp.foundations.commuting-powers]],
-    [[grp.foundations.generalised-associativity]], [[grp.foundations.laws-of-exponents]].'
+  citation: '[[grp.foundations.generated-subgroup]] (parts 2 and 3), [[grp.foundations.commuting-powers]], [[grp.foundations.generalised-associativity]],
+    [[grp.foundations.laws-of-exponents]].'
 proves: grp.foundations.generated-by-commuting
 scope_review: reconciled
 references:
@@ -43,8 +43,13 @@ annotations:
   - '[[grp.foundations.generated-subgroup]] (parts 2 and 3), [[grp.foundations.commuting-powers]], [[grp.foundations.generalised-associativity]],
     [[grp.foundations.laws-of-exponents]].'
   packaging:
-  - Direct; the claim that adjacent swaps reach every rearrangement is an induction on the length of the
-    sequence.
+  - Direct; the claim that adjacent swaps reach every rearrangement is an induction on the length of the sequence.
+techniques:
+- atom: tech.rewrite-to-a-normal-form
+  citation: As the letters commute, every word can be sorted without changing its value. Equal letters come together,
+    and the word becomes $s_1^{k_1}\cdots s_r^{k_r}$ with distinct $s_i$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.commuting-powers
   capability: apply
@@ -57,5 +62,11 @@ requires:
   reason: Combine every block of equal generators into one integer power.
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: Express generated elements as words and verify each proposed normal-form product belongs to
-    the subgroup.
+  reason: Express generated elements as words and verify each proposed normal-form product belongs to the subgroup.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/CommutingGenerators.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.CommutingGenerators.sort_the_word
+  scope: The same full claim, including finite S and the additive version, by words. The value of a word is unchanged
+    when adjacent commuting letters are swapped, hence under every rearrangement; the letters are collected into
+    one power for each element that occurs, and the words uv and vu are rearrangements of each other. The remark
+    on two elements of S_3 belongs to another atom and is left out.

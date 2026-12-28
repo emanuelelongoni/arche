@@ -1,0 +1,44 @@
+id: mod.scalars.eg-near-misses
+kind: example
+cluster: mod-scalars
+status: draft
+title: Two constructions that are almost tensor products
+gist: The elements killed by two keep direct sums and not cokernels, and sequences in a group keep cokernels and
+  not direct sums, and in both cases the value at the integers predicts too little.
+body: |-
+  *Elements that two kills*
+
+  For an abelian group $M$ let $F(M)=\{x\in M:2x=0\}$, and let $F(f)$ be the restriction of $f$. This respects composites and sums of maps, and $F(\bigoplus M_i)=\bigoplus F(M_i)$. We have $F(\mathbb Z)=0$. So if $F$ were a tensor product, all its values would be $0$. But $F(\mathbb Z/2)=\mathbb Z/2$.
+
+  The hypothesis on cokernels fails. The sequence $\mathbb Z\xrightarrow2\mathbb Z\to\mathbb Z/2\to0$ is exact, and $F$ makes from it $0\to0\to\mathbb Z/2\to0$, which is not exact.
+
+  *Sequences*
+
+  For an abelian group $M$ let $F(M)$ be the group of all sequences $(x_1,x_2,\dots)$ in $M$, and let $F(f)$ apply $f$ to each entry. This respects composites and sums of maps, and it keeps exact sequences. For if $g(y_k)=0$ for all $k$ and $\ker g=\operatorname{im}f$, one may choose $x_k$ with $f(x_k)=y_k$ for each $k$. The comparison map for $M=\mathbb Q$ is
+  $$F(\mathbb Z)\otimes\mathbb Q\to F(\mathbb Q),\qquad(x_k)\otimes q\mapsto(x_kq).$$
+  A sum of finitely many such elements is a sequence whose entries have a common denominator. The sequence $1,\frac12,\frac13,\frac14,\dots$ is not of this kind. So the comparison map is not surjective.
+
+  The hypothesis on direct sums fails. In $\bigoplus_{k\ge1}\mathbb Z$ the sequence of the basis elements $e_1,e_2,e_3,\dots$ does not lie in a sum of finitely many of the groups $F(\mathbb Z e_k)$. For finite direct sums $F$ is all right.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.scalars.watts
+  capability: compare
+  reason: Each construction has all of its hypotheses but one.
+relations:
+- relation: contrasts-with
+  target: mod.scalars.watts
+  reason: Neither of the last two hypotheses can be left out.
+parts:
+- id: elements-that-two-kills
+  title: Elements that two kills
+- id: sequences
+  title: Sequences
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/NearMisses.lean
+  declaration: Arche.Lessons.Next.N9Scalars.NearMisses.near_misses
+  scope: Every claim of the example, with the hypotheses in the form of the certificate of mod.scalars.watts. Sequences
+    are numbered from 0, so the last sequences are 1/(k+1) and e_k for k≥0. It is proved in addition that the group
+    of sequences is not naturally isomorphic to any P⊗M. Tensor products over the integers are those of Mathlib.

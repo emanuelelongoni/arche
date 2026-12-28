@@ -1,0 +1,52 @@
+id: ana.recurrence.false-multiples.witness
+kind: witness
+cluster: ana-recurrence
+status: draft
+title: A rotation that dislikes factorials
+gist: There is an angle such that after one factorial, two factorial, three factorial steps the circle is always
+  turned by at least an eighth.
+body: |-
+  Let $R$ be the set of the factorials $1!,2!,3!,\ldots$ It contains the multiple $q!$ of $q$. Write $\lfloor t\rfloor$ for the largest integer that is at most $t$, and let
+  $$\alpha=\sum_{k\ge2}\frac{\lfloor k/2\rfloor}{k!}.$$
+
+  *The angle after $n!$ steps*
+
+  Let $n\ge1$. The members of $n!\,\alpha$ with $k\le n$ are integers. So up to an integer $n!\,\alpha$ is
+  $$\rho_n=\frac{\lfloor(n+1)/2\rfloor}{n+1}+\sum_{k\ge n+2}\frac{\lfloor k/2\rfloor\,n!}{k!}.$$
+  The first member is $\frac12$ if $n$ is odd, and $\frac12-\frac1{2(n+1)}\ge\frac13$ if $n$ is even. The other members are at least $0$, and their sum is at most
+  $$\frac12\sum_{k\ge n+2}\frac{n!}{(k-1)!}<\frac1{2(n+1)}\Bigl(1+\frac1{n+2}+\frac1{(n+2)^2}+\cdots\Bigr)=\frac{n+2}{2(n+1)^2}\le\frac38 .$$
+  So $\frac13\le\rho_n<\frac78$.
+
+  *The arc*
+
+  Let $T(x)=x+\alpha$ on $\mathbb R/\mathbb Z$ with the length as measure, and let $A$ be the arc of the points $x$ with $0\le x<\frac18$. If $x$ and $T^{n!}(x)$ both lay in $A$, then $\rho_n$ would have a distance less than $\frac18$ from an integer. This is not so. So $A\cap T^{-n!}(A)=\varnothing$ for all $n\ge1$, and $R$ can be avoided.
+
+  *What is true*
+
+  A set that contains no multiple of some $q\ge2$ can be avoided by a cycle. The converse fails, as we have seen. For the squares more than multiples of every $q$ is needed, and the proof of [[ana.ergodic.squares]] shows what.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: ana.recurrence.false-multiples
+requires:
+- atom: ana.recurrence.words
+  capability: read
+  reason: A rotation of the circle keeps length.
+- atom: ana.ergodic.squares
+  capability: read
+  reason: For the squares the multiples are used together with a second idea.
+parts:
+- id: the-angle-after-n-steps
+  title: The angle after $n!$ steps
+- id: the-arc
+  title: The arc
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/FalseMultiples.lean
+  declaration: Arche.Lessons.Next.N14Return.FalseMultiples.falseMultiples
+  scope: 'The whole witness: the angle as the sum of its series (the members with k = 0 and k = 1 are 0), n!α =
+    ρ_n up to an integer, 1/3 ≤ ρ_n < 7/8 by the geometric series of the text, the rotation of ℝ/ℤ, the arc of the
+    measure 1/8 and its empty intersections. It is included that a set without a multiple of some q ≥ 2 can be avoided
+    by a cycle. The last remark, on what is needed for the squares, is not formalised.'

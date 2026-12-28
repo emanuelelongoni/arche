@@ -1,0 +1,22 @@
+id: top.most.one-bound
+kind: statement
+cluster: top-most
+status: draft
+title: If each point has a bound, some ball has one
+gist: Continuous functions on a complete metric space that are bounded at each point are bounded by one number on
+  some open part of every open set.
+body: |-
+  Let $X$ be a complete metric space, and let $T$ be a set of continuous functions $X\to\mathbb R$. Suppose that for each $x\in X$ there is a number $c$ with $|f(x)|\le c$ for all $f\in T$. Then each nonempty open subset of $X$ contains a nonempty open set $U$ for which there is a number $c$ with
+  $$|f(x)|\le c\qquad\text{for all }f\in T\text{ and all }x\in U.$$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.most.baire
+  capability: read
+  reason: Closed sets that cover an open set.
+relations:
+- relation: illuminates
+  target: ana.fourier.uniform-boundedness
+  reason: For linear maps one ball is enough, because it can be moved and stretched.

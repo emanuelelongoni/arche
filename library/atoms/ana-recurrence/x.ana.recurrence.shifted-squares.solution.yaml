@@ -1,0 +1,71 @@
+id: x.ana.recurrence.shifted-squares.solution
+kind: solution
+cluster: ana-recurrence
+status: draft
+title: The multiples of q that are needed
+gist: If n minus k is a multiple of q, then the square of n minus the square of k is a multiple of q, and its differences
+  are still linear.
+body: |-
+  *The answer*
+
+  (a) Take $n=qm+k$. Then $n^2-k^2=q^2m^2+2kqm$ is a multiple of $q$, and the proof for the squares runs again. (b) A cycle of three points avoids the numbers $n^2-2$, and a cycle of four points the numbers $n^2-3$. (c) No number $n^2-2$ is a multiple of $3$, and no number $n^2-3$ is a multiple of $4$.
+
+  *The argument*
+
+  Let $T$ preserve $\mu$ with $\mu(X)=1$, let $\mu(A)>0$ and $f=1_A$. In $L^2(\mu)$ let $Ug=g\circ T$, let $F_q$ be the space of the $g$ with $U^qg=g$, and let $P_q$ be the projection to $F_q$. For $m\ge1$ let $t_m=q^2m^2+2kqm$, which is $n^2-k^2$ for $n=qm+k$.
+
+  *Step 1.* If $x$ is perpendicular to all $F_r$ with $r\ge1$, then $\frac1N\sum_{m\le N}U^{t_m}x\to0$. Let $u_m=U^{t_m}x$ and $h\ge1$. We have $t_{m+h}-t_m=2q^2hm+c$ with $c=q^2h^2+2kqh$. As $U$ preserves the scalar product, $\langle u_{m+h},u_m\rangle=\langle U^{2q^2hm}U^cx,x\rangle$. By [[ana.measure.mean-ergodic]] for $U^{2q^2h}$ the mean over $m$ tends to $\langle P_rU^cx,x\rangle$ with $r=2q^2h$. The vector $P_rU^cx$ lies in $F_r$, so this number is $0$. Use [[ana.ergodic.van-der-corput]].
+
+  *Step 2.* Part (a) holds. The spaces $F_{1!}\subseteq F_{2!}\subseteq\cdots$ increase. Let $y$ be the projection of $f$ to the closure of their union, and $x=f-y$. Each $F_r$ lies in $F_{r!}$, so $x$ is perpendicular to all $F_r$. Let $\varepsilon>0$, and choose $q$ among the factorials with $\|y-P_qf\|\le\varepsilon$. As $q$ divides $t_m$, we have $U^{t_m}P_qf=P_qf$. So by the first step
+  $$\liminf_{N\to\infty}\frac1N\sum_{m\le N}\langle U^{t_m}f,f\rangle\ge\langle P_qf,f\rangle-\varepsilon\|f\|\ge\|P_qf\|^2-\varepsilon.$$
+  The constant function $1$ lies in $F_q$. So $\|P_qf\|\ge\langle P_qf,1\rangle=\langle f,1\rangle=\mu(A)$. For $\varepsilon<\mu(A)^2$ there is an $m$ with $\langle U^{t_m}f,f\rangle=\mu(A\cap T^{-t_m}(A))>0$.
+
+  *Step 3.* Part (b) holds. A square leaves the remainder $0$ or $1$ on division by $3$, and also on division by $4$. So $n^2-2$ leaves $1$ or $2$ on division by $3$, and $n^2-3$ leaves $1$ or $2$ on division by $4$. By [[ana.recurrence.times]] a cycle of three points avoids the first list, and a cycle of four points the second.
+
+  *Step 4.* For part (c) look at the second step. It needs for the chosen $q$ infinitely many $n$, equally spaced, for which the time is a multiple of $q$. For $n^2-2$ and a multiple $q$ of $3$ there is none, and for $n^2-3$ and a multiple $q$ of $4$ there is none either. So nothing keeps the periodic part in its place. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ana.recurrence.shifted-squares
+requires:
+- atom: ana.ergodic.van-der-corput
+  capability: apply
+  reason: If the products of the vectors with their shifts vanish in the mean, so does the mean of the vectors.
+- atom: ana.measure.mean-ergodic
+  capability: apply
+  reason: The averages of the images of a vector tend to its projection to the fixed vectors.
+- atom: ana.recurrence.times
+  capability: apply
+  reason: A cycle of q points avoids all numbers that are no multiples of q.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x$ is perpendicular to all $F_r$ with $r\ge1$, then $\frac1N\sum_{m\le N}U^{t_m}x\to0$.
+  title: The part without periods vanishes in the mean
+- id: s2
+  output: Part (a) holds.
+  title: The periodic part gives a positive overlap
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Two lists that a cycle avoids
+- id: s4
+  output: For part (c) look at the second step.
+  title: The place where the proof breaks
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N14Return/ShiftedSquares.lean
+  declaration: Arche.Lessons.Next.N14Return.ShiftedSquares.shifted_squares
+  scope: 'Parts (a) and (b) whole, by the steps of the prose: van der Corput and the mean ergodic theorem (Mathlib''s)
+    for the times q²m² + 2kqm, the projection to the closure of the union of the spaces F_{j!}, the bound ‖P_q f‖
+    ≥ μ(A), and the cycles of three and of four points. The lower limit of step 2 is not stated; its bound is used
+    for one large N, with ε = μ(A)²/2. Of the remark (c) it is proved that every n = qm + k gives in (a) a multiple
+    of q, while n² - 2 is never a multiple of a q divisible by 3, nor n² - 3 of a q divisible by 4; that the proof
+    breaks there is not a formal statement.'

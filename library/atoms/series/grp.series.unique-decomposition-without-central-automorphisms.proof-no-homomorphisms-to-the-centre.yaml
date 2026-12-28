@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A of the uniqueness theorem (part 2): there is no central automorphism to move the factors.**
+  **Proof of the uniqueness theorem (part 2): there is no central automorphism to move the factors.**
 
   *Idea.* Two Remak decompositions differ by a central automorphism, and a central automorphism is $x \mapsto x z(x)$ for a homomorphism $z$ into the centre. If there is no such $z$ except the trivial one, the two decompositions are the same.
 
@@ -18,29 +18,23 @@ source:
   last: 449
 cited_uses:
 - atom: grp.products.direct-factor-quotient
-  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]],
-    [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
-    [[grp.products.direct-factor-quotient]].'
+  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]], [[grp.series.central-automorphism]],
+    [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]], [[grp.products.direct-factor-quotient]].'
 - atom: grp.series.central-automorphism
-  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]],
-    [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
-    [[grp.products.direct-factor-quotient]].'
+  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]], [[grp.series.central-automorphism]],
+    [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]], [[grp.products.direct-factor-quotient]].'
 - atom: grp.series.direct-decomposition-exists
-  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]],
-    [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
-    [[grp.products.direct-factor-quotient]].'
+  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]], [[grp.series.central-automorphism]],
+    [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]], [[grp.products.direct-factor-quotient]].'
 - atom: grp.series.direct-factors-compose
-  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]],
-    [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
-    [[grp.products.direct-factor-quotient]].'
+  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]], [[grp.series.central-automorphism]],
+    [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]], [[grp.products.direct-factor-quotient]].'
 - atom: grp.series.exchange-property
-  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]],
-    [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
-    [[grp.products.direct-factor-quotient]].'
+  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]], [[grp.series.central-automorphism]],
+    [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]], [[grp.products.direct-factor-quotient]].'
 - atom: grp.series.remak-decompositions-and-central-automorphisms
-  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]],
-    [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
-    [[grp.products.direct-factor-quotient]].'
+  citation: '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]], [[grp.series.central-automorphism]],
+    [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]], [[grp.products.direct-factor-quotient]].'
 proves: grp.series.unique-remak-decomposition-without-homs-to-centre
 scope_review: reconciled
 references:
@@ -52,16 +46,15 @@ references:
 - grp.series.remak-decompositions-and-central-automorphisms
 annotations:
   uses_note:
-  - '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]],
-    [[grp.series.central-automorphism]], [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]],
-    [[grp.products.direct-factor-quotient]].'
+  - '[[grp.series.exchange-property]], [[grp.series.remak-decompositions-and-central-automorphisms]], [[grp.series.central-automorphism]],
+    [[grp.series.direct-decomposition-exists]], [[grp.series.direct-factors-compose]], [[grp.products.direct-factor-quotient]].'
   packaging:
   - Direct.
 requires:
 - atom: grp.series.central-automorphism
   capability: apply
-  reason: Express the central automorphism as the identity plus a centre-valued map and verify the sufficient
-    vanishing hypotheses.
+  reason: Express the central automorphism as the identity plus a centre-valued map and verify the sufficient vanishing
+    hypotheses.
 - atom: grp.series.direct-decomposition-exists
   capability: apply
   reason: Find Remak decompositions of the whole group and each nontrivial complementary factor.
@@ -77,3 +70,9 @@ requires:
 - atom: grp.series.direct-factors-compose
   capability: apply
   reason: Combine the indecomposable factor and the decomposition of its complement.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesKrullRemakSchmidt2/NoMaps.lean
+  declaration: Arche.Lessons.Astra.SeriesKrullRemakSchmidt2.NoMaps.certificate
+  scope: For nontrivial G with Max-n and Min-n, vanishing of homomorphisms to the centre forces central automorphisms
+    to be trivial, giving a unique Remak set containing every indecomposable direct factor. Includes both sufficient
+    conditions and treats the trivial complement by the empty family.

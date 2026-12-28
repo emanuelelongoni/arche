@@ -1,0 +1,61 @@
+id: ana.pieces.heights.proof
+kind: proof
+cluster: ana-pieces
+status: draft
+title: The error asks about itself
+gist: Take the error as a load. The answer to it is known nearly as well as the first solution, and the two errors
+  are multiplied.
+body: |-
+  *The idea*
+
+  (Aubin, Nitsche) The norm of the error $e$ is a question: how large is $\int e\cdot e$? Take for the question the load $e$.
+
+  *The argument*
+
+  *Step 1.* Let $e=u-u_V$, and let $z$ be the weak solution of $-\Delta z=e$. For each $w\in V$ we have $\|e\|^2=\int\nabla e\cdot\nabla(z-w)$. This is [[ana.pieces.question]] for the question $\ell(v)=\int ev$, which has the value $\|e\|^2$ at $e$.
+
+  *Step 2.* The claim follows. Let $w=z_V$ be the calculated solution for the load $e$, and let $K=13\frac h\sigma$. By [[ana.pieces.mesh]], used for $u$ and for $z$,
+  $$\|e\|^2\le\|\nabla e\|\,\|\nabla(z-z_V)\|\le K\,\|D^2u\|\cdot K\,\|D^2z\|\le K^2B\|f\|\cdot B\|e\|.$$
+  If $e\ne0$, divide by $\|e\|$. $\blacksquare$
+
+  *Remarks*
+
+  For a convex region the assumption holds with $B=1$, by the theorem that is quoted in the remarks to [[ana.pieces.mesh.proof]].
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.pieces.heights
+requires:
+- atom: ana.pieces.mesh
+  capability: apply
+  reason: Used twice.
+- atom: ana.pieces.question
+  capability: apply
+  reason: The error as a question.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $e=u-u_V$, and let $z$ be the weak solution of $-\Delta z=e$.
+  title: The question
+- id: s2
+  output: The claim follows.
+  title: Two errors
+  after:
+  - s1
+hypotheses:
+- hypothesis: Every load gives square integrable second derivatives
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaPiecesComputation1/Heights.lean
+  declaration: Arche.Lessons.Astra.AnaPiecesComputation1.Heights.certificate
+  scope: Full L² estimate for the same region, mesh and weak derivatives with a regular solution operator for all
+    L² loads. Uses Mesh.certificate on the primal and its proved interpolant estimate for the free dual test w instead
+    of the dual Galerkin projection.

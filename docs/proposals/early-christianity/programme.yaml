@@ -1,0 +1,533 @@
+# The coverage of a master's degree in Early Christian Studies, laid out on the levels 0 to 6.
+# An outline: questions and names of things to know, no claims of fact. programme.py checks it and writes programme.md.
+# theses: the twenty themes of the final examination at the Augustinianum in Rome (Ordo 2026/27, pp. 21-22), in our words.
+# asks:   what other programmes require, with the page we read.
+theses:
+  1: What the study of the Fathers is, and its method
+  2: Christian identity in the first and second centuries, towards Judaism, classical culture, the empire and gnosticism
+  3: Scripture in the Church, the Old Testament, the canon, the apocrypha
+  4: Exegesis between letter and allegory
+  5: The doctrine of the Trinity
+  6: The doctrine of Christ
+  7: The doctrine of the human being
+  8: The turn under Constantine and what followed from it
+  9: Christians in Alexandria
+  10: Christians in Antioch
+  11: Christians in Africa
+  12: Christians in Asia
+  13: The Latin Fathers of the fourth and fifth centuries
+  14: Christianity beyond the borders of the Roman empire
+  15: Augustine, his life and his debates
+  16: Christianity in the age of the Roman and barbarian kingdoms
+  17: Byzantine Christianity
+  18: From the principal churches to the patriarchates, and the primacy of Rome
+  19: Holiness and the literature about saints
+  20: Monasticism
+asks:
+  greek-latin: Greek and Latin, well enough to translate at sight (Augustinianum, entrance; Catholic University, final examination)
+  third: A further ancient language such as Syriac, Coptic or Hebrew (Oxford, Notre Dame; for the Christian East at Duke)
+  modern: One or two modern languages for scholarship, first of all French or German (all four)
+  roman-history: The history and institutions of Rome (Augustinianum, preparatory year)
+  philosophy: Ancient philosophy (Augustinianum, preparatory year)
+  literature: Greek and Latin literature (Augustinianum, preparatory year)
+  method: A course on method (Augustinianum), a proseminar (Notre Dame), an introduction to the field (Catholic University)
+  thought: The history of early Christian thought (Catholic University), theology (Notre Dame)
+  liturgy: Liturgy (Notre Dame)
+  late-antiquity: The Mediterranean world of late antiquity (Catholic University, Oxford)
+  near-east: The history of the Christian Near East (Catholic University)
+  material: Archaeology and visual culture (Oxford), Christian archaeology (Augustinianum, elective)
+  skills: Papyrology, inscriptions, old handwriting, coins, critical editions (Oxford; Augustinianum for doctoral students)
+  rhetoric: Ancient rhetoric in the Fathers (Augustinianum)
+  politics: Christianity and political institutions (Augustinianum, elective)
+  jews: Jews and Christians, history and exegesis (Augustinianum, elective)
+
+prerequisites:
+  - id: greek
+    title: Greek
+    covers: [greek-latin]
+    why: Nearly every quarrel in the field turns on a Greek word. The entrance test in Rome is a translation without help.
+    readings:
+      - How does a Greek sentence say who does what, when the words can stand in any order?
+      - What does a Greek verb tell that an English verb leaves out?
+      - How do the participles of a long sentence hang together?
+      - What changes between the Greek of Mark, of Origen and of Gregory of Nazianzus?
+    atoms: [the alphabet and the breathings, the article, the five cases, aspect, the participle, the genitive absolute, "indirect speech", the optative, a dictionary entry in Liddell and Scott, a dictionary entry in Lampe]
+  - id: latin
+    title: Latin
+    covers: [greek-latin]
+    why: The language of Tertullian, Augustine and Jerome, and the only one in which many Greek works survive.
+    readings:
+      - How does a Latin sentence keep its reader waiting?
+      - How does one say in Latin what somebody else said?
+      - What became new in Latin when Christians began to write it?
+      - What does a translator from Greek into Latin have to choose?
+    atoms: [the six cases, the ablative absolute, the subjunctive, "accusative and infinitive", the periodic sentence, "a rhythm at the end of a sentence (clausula)", Old Latin Bible, Vulgate]
+  - id: third-language
+    title: A third ancient language
+    covers: [third]
+    why: Syriac opens the Christian East, Coptic opens Egypt, Hebrew opens the Bible and its Jewish readers. One is enough to begin with.
+    readings:
+      - Which third language opens which door?
+      - How does one read a script that writes hardly any vowels?
+      - What does a Syriac translation keep of a Greek book that is lost?
+    atoms: [the Syriac scripts, a Semitic root, the Coptic alphabet, the dialects of Coptic, Peshitta]
+  - id: modern-languages
+    title: Reading French, German and Italian
+    covers: [modern]
+    why: Much of the scholarship, and many of the introductions to editions, exist in no other language.
+    readings:
+      - How does one read a scholarly page in a language one cannot speak?
+    atoms: ["false friends in scholarly French", "the German sentence with its verb at the end", Sources chrétiennes, Realencyklopädie and Reallexikon]
+  - id: rome
+    title: The Roman empire, from Augustus to Justinian
+    covers: [roman-history, late-antiquity]
+    why: Bishops lived in cities with governors, taxes, courts and games.
+    readings:
+      - Who ran a province, and with how many people?
+      - What was a city, to those who lived in it?
+      - What did a Roman think religion was for?
+      - What happened to the empire in the third century, and who put it together again?
+      - How was a law made, and who heard of it?
+    atoms: [provincia and governor, citizenship and the edict of 212, the tetrarchy, consuls and the names of years, how a year is written, the Theodosian Code, a household and its slaves, patronage]
+  - id: ancient-philosophy
+    title: Ancient philosophy, as Christians met it
+    covers: [philosophy]
+    why: The Fathers argue with Plato, Aristotle and the Stoics, and in their words.
+    readings:
+      - What is a thing, for Aristotle, and what is said of it?
+      - Can something be a body and be everywhere? The Stoics on God
+      - What comes after the One? Plotinus
+      - What was a philosophical school, seen from inside?
+    atoms: [ousia, hypostasis, "logos", nous, participation, the categories, "the passions, and being free of them", Middle Platonism, Neoplatonism]
+  - id: letters
+    title: Greek and Latin letters, and the art of speaking
+    covers: [literature, rhetoric]
+    why: Most of the Fathers had been to the same school as everybody else, and wrote for readers who had.
+    readings:
+      - What did a boy learn at school, and what did it make of him?
+      - How is a speech built?
+      - When does a letter want to be read by others?
+    atoms: [paideia, status theory, the three kinds of speech, ekphrasis, the diatribe, the literary letter, the dialogue as a form]
+  - id: bible
+    title: The Bible and the Judaism of the Second Temple
+    covers: [jews]
+    why: The Fathers know the Bible by heart, mostly in Greek or Latin, and quote it without saying so.
+    readings:
+      - What was in the Bible of a Jew of the first century?
+      - Why did Jews translate their Scriptures into Greek?
+      - What was expected, and of whom? Messiahs, plural
+      - How do the four Gospels go together, and where do they not?
+      - What was Paul writing against?
+    atoms: [Septuagint, Second Temple, synagogue, Pharisees, Qumran, the Synoptic problem, apocalypse, midrash, the numbering of the Psalms]
+
+treatises:
+  - id: knowing
+    title: How do we know anything about them?
+    argument: Nothing reaches us by itself. Each kind of witness lies in its own way, and the craft is to know which way.
+    inquiries:
+      - id: transmission
+        title: How does a sentence of the second century reach us?
+        covers: [1, skills, method]
+        needs: [greek]
+        readings:
+          - What can one learn from a scrap of papyrus?
+          - Why did Christians prefer the codex?
+          - How does one get back from the copies to the lost original?
+          - Can one rebuild a book from the enemies who quote it?
+          - Why would a Christian write under a false name?
+        atoms: [Papyrus 52, critical apparatus, codex, nomina sacra, stemma, variant reading, uncial and minuscule, catena, versio, pseudepigraphon, florilegium, dating by handwriting]
+      - id: things
+        title: What do stone, paint and rubbish tell that books do not?
+        covers: [material, skills, 1]
+        needs: [rome]
+        readings:
+          - What did a Christian want on a gravestone?
+          - A painted room by the Euphrates, or what a house church looked like
+          - What do private letters on papyrus know of the faith?
+          - How does one tell that a picture is Christian?
+        atoms: [Dura-Europos, catacomb, inscription of Abercius, the chi-rho, sarcophagus, ostracon, libellus, basilica, baptistery, reused stone]
+      - id: craft
+        title: How does one read a Father today?
+        covers: [1, method, modern, rhetoric]
+        needs: [greek, latin, letters]
+        readings:
+          - What do the letters and numbers after a quotation mean?
+          - Which edition should one trust, and how does one tell?
+          - What does a translation decide for its reader?
+          - Did he say it, or does he say that others say it?
+        atoms: [Clavis Patrum, Patrologia Graeca, the great series of critical editions, how to cite a Father, a translation and its date, Church Father, patrology and patristics]
+      - id: field
+        title: What has this field called itself, and why?
+        covers: [1, method]
+        needs: [craft]
+        readings:
+          - Patristics, patrology, early Christian studies, or what is in a name?
+          - What changed when historians began to ask about women, bodies and the poor?
+          - What does a historian owe to those who believe, and to those who do not?
+        atoms: [the Oxford Patristics Conference, late antiquity as a period, social history, "lived religion", the linguistic turn]
+  - id: beginnings
+    title: When did it become something of its own?
+    argument: There was no first day. What later looked like one thing was sorted out of many, and those who did the sorting wrote most of what we have.
+    inquiries:
+      - id: parting
+        title: When did Jews and Christians part, if they did?
+        covers: [2, jews, 12]
+        needs: [bible]
+        readings:
+          - Who was called a Christian first, and by whom?
+          - What does Ignatius fear when he writes against living in the Jewish way?
+          - Why does a bishop of Antioch preach against his own people going to synagogue?
+          - A fence, a crossroads or a family? Pictures for a parting
+        atoms: [the name Christian, "God-fearers", Epistle of Barnabas, Dialogue with Trypho, Melito On Pascha, the war of 66 to 73, Ebionites]
+      - id: gathering
+        title: What did they do when they met?
+        covers: [liturgy, 2, 18]
+        needs: [bible, rome]
+        readings:
+          - What happens on the day named after the sun?
+          - Who may give thanks over the bread?
+          - How did one man come to lead?
+          - What offices did women hold, and what do the words prove?
+        atoms: [Didache, First Clement, bishop and presbyter, deacon, eucharist, agape, letters of Ignatius, Apostolic Tradition, widows]
+      - id: many
+        title: Was there one Christianity at the beginning, or many?
+        covers: [2, 3, 12]
+        needs: [transmission]
+        readings:
+          - What did the word heresy mean before it was an accusation?
+          - What did Marcion want to cut away, and why?
+          - Is there such a thing as gnosticism?
+          - Bauer's reversal, and what became of it
+        atoms: [hairesis, rule of faith, Valentinus, Marcion, Nag Hammadi library, Montanism, Irenaeus Against Heresies, apostolic succession, demiurge]
+  - id: empire
+    title: What did the empire see when it looked at them?
+    argument: First a nuisance, then a danger, then a partner, and in the end itself.
+    inquiries:
+      - id: nuisance
+        title: Why were they punished?
+        covers: [2, 8, politics]
+        needs: [rome]
+        readings:
+          - What was the crime? A governor asks his emperor
+          - How many, how often, and who says so?
+          - What did it cost to sacrifice a pinch of incense?
+          - What do pagans say of Christians, and how do we know?
+        atoms: [Pliny's letter on the Christians, delatio, the edict of Decius, the persecution under Diocletian, True Doctrine of Celsus, atheism as a charge, imperial cult]
+      - id: martyrs
+        title: Who writes when a martyr dies?
+        covers: [19, 11]
+        needs: [nuisance, latin]
+        readings:
+          - Who is speaking in the prison diary of Perpetua?
+          - How is a trial turned into a story?
+          - What does the date of a death do to a calendar?
+        atoms: [Passion of Perpetua and Felicity, Martyrdom of Polycarp, Acts of the Scillitan Martyrs, martyr as a word, confessor, the lapsed]
+      - id: constantine
+        title: What did Constantine change?
+        covers: [8, politics, late-antiquity]
+        needs: [nuisance]
+        readings:
+          - What did he see, and who told us?
+          - What does a bishop do in a court of law?
+          - What does an emperor want from a council?
+          - How does one close a temple?
+        atoms: [the letter of Milan 313, Life of Constantine, ecumenical council, episcopal court, Julian, the altar of Victory, Edict of Thessalonica 380]
+      - id: africa
+        title: Can a church be too pure for the empire?
+        covers: [11, 8]
+        needs: [constantine]
+        readings:
+          - What does Tertullian mean by asking what Athens has to do with Jerusalem?
+          - Who may forgive those who gave in? Cyprian
+          - Why did the Donatists say that the others had no baptism?
+          - When may the state force a conscience? Augustine changes his mind
+        atoms: [Tertullian, Cyprian, traditor, Donatism, Circumcellions, conference of Carthage 411, coge intrare]
+  - id: book
+    title: Which book, and who may read it how?
+    argument: A list and a way of reading grew together. To say what belongs in the book is to say how it is read.
+    inquiries:
+      - id: canon
+        title: Who decided what is in the Bible?
+        covers: [3]
+        needs: [bible]
+        readings:
+          - When did the New Testament have twenty-seven books?
+          - Whose Old Testament, the shorter or the longer?
+          - What did people read that is not in it?
+        atoms: [canon, Festal Letter 39 of Athanasius, Muratorian fragment, Diatessaron, Gospel of Thomas, Shepherd of Hermas, deuterocanonical, Codex Sinaiticus]
+      - id: exegesis
+        title: What does a text say when it does not mean what it says?
+        covers: [4, 9, 10]
+        needs: [canon, letters]
+        readings:
+          - Why does Origen say that some things in Scripture did not happen?
+          - What did Antioch have against Alexandria, and is the opposition real?
+          - What are six columns for? The Hexapla
+          - How does one psalm become a prayer about Christ?
+        atoms: [allegory, typology, theoria, Hexapla, Origen On First Principles 4, Diodore of Tarsus, Theodore of Mopsuestia, homily, the four senses]
+      - id: jerome
+        title: What may a translator change?
+        covers: [13, 3, 4]
+        needs: [latin, exegesis]
+        readings:
+          - Why did a gourd start a riot?
+          - Word for word or sense for sense?
+          - What did Rufinus leave out of Origen, and does he say so?
+        atoms: [Jerome, Rufinus, Hebrew truth, Epistle 57 of Jerome, prologues of Jerome, Old Latin Bible]
+  - id: god
+    title: How can one say it without saying too much?
+    argument: Each word that shuts out one error lets in another, and the next council begins where the last word failed.
+    inquiries:
+      - id: one-god
+        title: How did they keep to one God before Nicaea?
+        covers: [5, thought, 9]
+        needs: [ancient-philosophy]
+        readings:
+          - Whom does the Word belong to? Justin and the philosophers
+          - What was wrong with saying that the Father suffered?
+          - What does Origen mean by eternal begetting?
+        atoms: [Logos, monarchy of God, modalism, adoptionism, Origen, Trinity as a word, Paul of Samosata, subordination]
+      - id: battle-at-night
+        title: What did they hear in the word homoousios?
+        built: https://claude.ai/artifact/K6LD6kU8muuE39sETvom9Q
+        covers: [5, 8, 9]
+        needs: [one-god, constantine]
+        readings:
+          - (one page, carried through by a single word)
+        atoms: [homoousios, hypostasis, creed, Creed of Nicaea, Arius, Athanasius, anathema, homoiousios]
+      - id: spirit
+        title: How does one count to three without adding?
+        covers: [5, 12]
+        needs: [battle-at-night]
+        readings:
+          - Is the Spirit counted with the Father and the Son, or under them?
+          - What does Gregory of Nyssa answer to a man who says "three gods"?
+          - Where does the West begin? Augustine and the mind
+        atoms: [Basil On the Holy Spirit, Gregory of Nazianzus, Gregory of Nyssa, Macrina, Creed of Constantinople, Eunomius, perichoresis]
+      - id: christ
+        title: Who was it that slept in the boat?
+        covers: [6, 9, 10, near-east]
+        needs: [spirit]
+        readings:
+          - What did Apollinarius think he was protecting?
+          - May one call Mary the mother of God?
+          - What does Chalcedon say, and what does it only shut out?
+          - Why did Egypt, Syria and Armenia say no?
+          - What does Maximus see in the garden of Gethsemane?
+        atoms: [Apollinarius, Theotokos, Nestorius, Cyril of Alexandria, Tome of Leo, Definition of Chalcedon, physis, miaphysite, Church of the East, Severus of Antioch, Maximus the Confessor, communication of idioms]
+      - id: human
+        title: What is a human being, that it can be saved?
+        covers: [7, thought]
+        needs: [ancient-philosophy, bible]
+        readings:
+          - Image and likeness, one thing or two?
+          - Will it be this body?
+          - Where do souls come from?
+          - Can everything be saved in the end?
+        atoms: [image of God, resurrection of the flesh, pre-existence of souls, garments of skin, deification, apokatastasis, Tertullian On the Soul]
+  - id: living
+    title: What did it do to a life?
+    argument: The faith is seen in what people did with their days, their bodies and their dead before it is seen in what they wrote.
+    inquiries:
+      - id: fourteenth-day
+        title: Why was the date of Easter disputed?
+        built: https://claude.ai/artifact/11ADWrLuetradrX7tiHHyt
+        covers: [liturgy, 12]
+        needs: [parting]
+        readings:
+          - (one page, carried through by a single day)
+        atoms: [Pascha, Quartodecimans, Easter table, the calendar of Ravenna, fast, computus]
+      - id: water
+        title: What did it take to become a Christian?
+        covers: [liturgy, 19]
+        needs: [gathering]
+        readings:
+          - Why did it take three years?
+          - What was hidden from those who were not yet baptised?
+          - Why did some wait until they were dying?
+        atoms: [catechumen, baptism, exorcism, chrism, Egeria, mystagogy, infant baptism]
+      - id: desert
+        title: Why did they leave for the desert?
+        covers: [20, 9]
+        needs: [constantine]
+        readings:
+          - Was Antony the first?
+          - What does one fight in a cell? Evagrius and the thoughts
+          - Who washes the dishes among five thousand? Pachomius
+          - Daughters and sons of the covenant, or asceticism without a desert
+          - How did the desert come to the West?
+        atoms: [Life of Antony, Sayings of the Desert Fathers, Pachomius, Shenoute, Evagrius, apatheia, John Cassian, Rule of Benedict, stylite, encratite]
+      - id: household
+        title: What became of marriage, money and slaves?
+        covers: [7, late-antiquity]
+        needs: [rome, desert]
+        readings:
+          - Is it better not to marry? Jerome against Jovinian
+          - How do we hear a woman whom only men have written about?
+          - Who are the poor in the sermons of John Chrysostom?
+          - Did anyone say that slavery was wrong?
+        atoms: [virginity, Melania, Thecla, almsgiving, John Chrysostom, Basil's hospital, manumission in church]
+      - id: saints
+        title: What can the dead do for the living?
+        covers: [19, material]
+        needs: [martyrs]
+        readings:
+          - Why was a grave a place to go to?
+          - How does one write the life of a saint?
+          - What was brought home from Jerusalem?
+          - May one paint what one adores?
+        atoms: [relics, hagiography, pilgrimage, ampulla, Life of Martin, Bollandists, icon, topos]
+  - id: places
+    title: How many centres does it have?
+    argument: Seen from Rome or Constantinople there is one story. Seen from Nisibis, Aksum or Carthage there are others, and they are not at the edge.
+    inquiries:
+      - id: alexandria
+        title: What could be thought only in Alexandria?
+        covers: [9]
+        needs: [one-god, exegesis]
+        readings:
+          - Was there a school of Alexandria?
+          - What did a library do for a theologian?
+          - Who killed Hypatia, and what do we know?
+          - What happened in Egypt when one wrote Coptic?
+        atoms: [Clement of Alexandria, Philo, Didymus the Blind, Theophilus, Serapeum, White Monastery]
+      - id: antioch-asia
+        title: What did a city of the East sound like on a Sunday?
+        covers: [10, 12]
+        needs: [household]
+        readings:
+          - Why did Antioch have three bishops at once?
+          - What did John say after the statues had been pulled down?
+          - Why was Asia Minor the home of so many new beginnings?
+        atoms: [Libanius, schism of Antioch, Homilies on the Statues, Theodoret, Cappadocia, Ephesus]
+      - id: syriac
+        title: What does theology look like when it is sung?
+        covers: [14, near-east, third]
+        needs: [third-language]
+        readings:
+          - Did a king of Edessa write to Jesus?
+          - Why does Ephrem write hymns against a heresy?
+          - What did it mean to be a Christian under the Persian king?
+          - How did a stone in China come to speak of the faith in Syriac?
+        atoms: [Ephrem, Aphrahat, Bardaisan, Abgar legend, school of Nisibis, stele of Xi'an, Narsai, Odes of Solomon]
+      - id: beyond
+        title: What happened where no emperor of Rome could command?
+        covers: [14, near-east]
+        needs: [constantine]
+        readings:
+          - Which kingdom was the first, and why is that a bad question?
+          - Why does a church need an alphabet?
+          - What did Aksum have that Rome did not?
+        atoms: [Gregory the Illuminator, Mashtots, Ezana, Garima Gospels, Nino, Ulfilas, Nubia]
+      - id: rome-see
+        title: How did the bishop of Rome come to speak for Peter?
+        covers: [18, 13]
+        needs: [gathering, christ]
+        readings:
+          - Who led the church of Rome before there was a pope?
+          - What does Leo claim, and who agreed?
+          - Why five patriarchs?
+        atoms: [pope as a word, Damasus, Leo the Great, canon 28 of Chalcedon, pentarchy, appeal to Rome, canon 6 of Nicaea]
+  - id: west
+    title: What did one man's restlessness do to the West?
+    argument: From Milan to the monasteries of the barbarian kingdoms, the Latin West reads itself through Augustine, and through its quarrels with him.
+    inquiries:
+      - id: milan
+        title: How did a bishop make an emperor weep?
+        covers: [13, 8]
+        needs: [constantine, latin]
+        readings:
+          - What happened at Milan in the year 390, and who says so?
+          - Who sang the first Latin hymns?
+          - What does Ambrose take from Basil without saying so?
+        atoms: [Ambrose, Hilary of Poitiers, Theodosius, hymn, Symmachus]
+      - id: confessions
+        title: Whom is Augustine talking to?
+        covers: [15]
+        needs: [latin, ancient-philosophy]
+        readings:
+          - Why confess to someone who knows already?
+          - What did the Manichees offer to a clever young man?
+          - What happened in the garden?
+          - What is time, if nobody asks me?
+        atoms: [Confessions, Manichaeism, conversion, Monnica, Retractationes, Cassiciacum]
+      - id: grace
+        title: Can I want the good by myself?
+        covers: [15, 7, 11, 13]
+        needs: [confessions, human]
+        readings:
+          - What did Pelagius actually say?
+          - What is wrong with a new-born child?
+          - Does God choose?
+          - What did the monks of Gaul answer?
+        atoms: [Pelagius, original sin, predestination, Julian of Eclanum, Council of Orange 529, Faustus of Riez, massa damnata]
+      - id: two-cities
+        title: What falls when Rome falls?
+        covers: [15, 16, politics]
+        needs: [grace, rome]
+        readings:
+          - What was said when Rome was sacked in 410?
+          - Two cities, or two loves?
+          - What does an Arian king want from Catholic bishops?
+          - How did books survive the sixth century?
+        atoms: [City of God, sack of Rome 410, Orosius, Boethius, Cassiodorus, Caesarius of Arles, Gregory of Tours, Gregory the Great, Isidore of Seville, Leander]
+  - id: east
+    title: Does it have an end?
+    argument: Where one stops, at Chalcedon, at the coming of Islam or with John of Damascus, decides what the whole story was about.
+    inquiries:
+      - id: justinian
+        title: Can an emperor make peace by writing theology?
+        covers: [17, 6, politics]
+        needs: [christ]
+        readings:
+          - What did the emperor want from the dead? The Three Chapters
+          - Who is Dionysius the Areopagite, and why did it matter so much?
+          - What does the great church say without words?
+        atoms: [Justinian, Three Chapters, Dionysius the Areopagite, Hagia Sophia, Romanos the Melodist, Leontius, Second Council of Constantinople]
+      - id: islam
+        title: What did Christians see when the Arabs came?
+        covers: [17, 14, near-east, late-antiquity]
+        needs: [syriac, justinian]
+        readings:
+          - What do the first Christian witnesses call the newcomers?
+          - How does one argue with a caliph?
+          - Who translated Aristotle into Arabic, and out of what?
+        atoms: [John of Damascus, Timothy the Catholicos, dhimmi, Anastasius of Sinai, Apocalypse of Pseudo-Methodius, Doctrina Jacobi]
+      - id: images
+        title: Can one paint the invisible?
+        covers: [17, 6, material]
+        needs: [islam, saints]
+        readings:
+          - What did those who broke images believe?
+          - What does John of Damascus say that matter is good for?
+          - How does an old quarrel about Christ come back as one about paint?
+        atoms: [iconoclasm, icon, Second Council of Nicaea, Libri Carolini, latreia and proskynesis, John Climacus]
+
+trees:
+  - title: Early Christian Studies
+    says: Its own history first, from the monks who edited the Fathers in the seventeenth century, through the quarrels about dogma and history, to the field that studies women, bodies, papyri and Syriac beside bishops. Then its neighbours.
+  - title: The neighbours it cannot do without
+    says: Greek, Latin and a third language; Roman history; ancient philosophy; Jewish studies and the Bible. Each is a tree of its own, and each prerequisite above is the branch of it that this degree uses.
+  - title: The neighbours that change it
+    says: Archaeology and art history, papyrology, liturgy, law, Islamic studies, and theology as it is practised today.
+arcs:
+  - title: How does a word become a term?
+    through: philosophy, grammar, theology, mathematics
+    says: Ousia was property before it was being. A group was a crowd before it was a group. What is gained and what is lost when a common word is tied down?
+  - title: What does a copy know of its original?
+    through: textual criticism, biology, information theory
+    says: A family tree of manuscripts and a family tree of species are drawn by the same reasoning, and they fail in the same places.
+  - title: Who keeps the time?
+    through: astronomy, arithmetic, liturgy, law
+    says: From the moon to the Easter table, and to a year that begins with the consuls, with Diocletian or with Christ.
+  - title: When is a witness to be believed?
+    through: history, law, probability, theology
+    says: Two witnesses who copied from one another are one witness. Each subject has its own way of finding that out.
+  - title: What may one do with a text that is holy?
+    through: Jewish, Christian and Muslim reading, law, literature
+    says: Rules for reading that forbid some readings and make others possible.
+atlas:
+  - title: What does your subject accept as a reason?
+    says: One question put to every subject, with this one's answer beside that of mathematics and physics. A proof, a measurement, a passage, a better explanation of the same passages.
+  - title: What does your subject do when it does not know?
+    says: Lacunae, open problems, error bars and silence.

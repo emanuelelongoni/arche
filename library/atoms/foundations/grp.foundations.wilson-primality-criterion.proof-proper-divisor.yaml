@@ -2,8 +2,9 @@ id: grp.foundations.wilson-primality-criterion.proof-proper-divisor
 kind: proof
 cluster: foundations
 status: draft
-body: |-
-  Wilson’s theorem gives the congruence for a prime $n$. If $n$ is composite, take a divisor $d$ with $1<d<n$. Then $d$ divides $(n-1)!$. If $(n-1)!\equiv-1\pmod n$, then $d$ also divides $(n-1)!+1$, since $d$ divides $n$. Thus $d$ divides $1$, which is impossible.
+body: Wilson’s theorem gives the congruence for a prime $n$. If $n$ is composite, take a divisor $d$ with $1<d<n$.
+  Then $d$ divides $(n-1)!$. If $(n-1)!\equiv-1\pmod n$, then $d$ also divides $(n-1)!+1$, since $d$ divides $n$.
+  Thus $d$ divides $1$, which is impossible.
 source:
   path: lessons/groups/foundations/15-mixed-sheet.md
   first: 330
@@ -16,3 +17,9 @@ requires:
 - atom: grp.foundations.wilson-theorem
   capability: apply
   reason: Supply the factorial congruence when n is prime.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/WilsonThreeWays.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.WilsonThreeWays.wilson_primality_criterion
+  scope: For every integer n at least 2, (n-1)! is congruent to -1 modulo n if and only if n is prime. As in the
+    prose, the prime case is Wilson's theorem, taken from our certificate by the product theorem, and a proper divisor
+    of a composite n would divide 1.

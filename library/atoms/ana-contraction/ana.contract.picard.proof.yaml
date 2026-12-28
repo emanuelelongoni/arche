@@ -31,6 +31,12 @@ source:
   original: true
 references: []
 proves: ana.contract.picard
+techniques:
+- atom: tech.iterate-until-it-settles
+  citation: A solution is a function that is left unchanged when it is put into $x_0+\int_{t_0}^tF(s,x(s))\,ds$.
+    Some power of this step is a contraction, so there is exactly one such function.
+  distance: 1
+  span: whole
 requires:
 - atom: ana.contract.power
   capability: apply

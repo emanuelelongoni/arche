@@ -24,6 +24,20 @@ source:
   original: true
 references: []
 proves: grp.small-simple.brauer-fowler
+techniques:
+- atom: tech.average-forces-a-good-one
+  citation: There are $n(n-1)$ pairs of different conjugates of $t$, but fewer than $|G|$ possible products. So
+    some $g \ne 1$ is a product of many pairs, and this makes its centraliser large.
+  distance: 2
+  span:
+  - s1
+  - s2
+- atom: tech.act-on-cosets
+  citation: The simple group $G$ acts on the $k$ cosets of the centraliser $C_G(g)$. The kernel lies in this proper
+    subgroup, so it is trivial, and $|G|$ is at most $k!$.
+  distance: 1
+  span:
+  - s3
 requires:
 - atom: grp.actions.class-size-is-centraliser-index
   capability: apply

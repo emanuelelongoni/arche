@@ -1,0 +1,67 @@
+id: top.orbits.counts-decide.proof
+kind: proof
+cluster: top-orbits
+status: draft
+title: From returns to cycles
+gist: The numbers of returns determine the numbers of cycles of each length, and cycles of one length can be matched.
+body: |-
+  *The argument*
+
+  *Step 1.* If the systems are conjugate, the numbers agree. This is [[top.orbits.what-maps-keep]] (c).
+
+  *Step 2.* If the numbers agree, then for each $n\ge1$ there are as many points of the least period $n$ in $X$ as in $Y$. Let $c_n$ be the number of points of the least period $n$ in $X$. A point satisfies $T^n(x)=x$ exactly if its least period divides $n$. So the number of these points is $\sum_{d\mid n}c_d$, and $c_n$ is this number minus the sum of $c_d$ over the divisors $d<n$ of $n$. By induction on $n$ all $c_n$ are determined by the given numbers. The same calculation holds in $Y$.
+
+  *Step 3.* The set $X$ is the disjoint union of the cycles of $T$. By [[top.orbits.no-tail]] every point is periodic, so it lies on a cycle. If two cycles have a common point $z$, each of them is the orbit of $z$, because one reaches every point of a cycle from every other. So they are equal. The same holds for $Y$ and $S$.
+
+  *Step 4.* If $T$ and $S$ have for each $n$ as many points of the least period $n$, there is a conjugacy. A cycle of the length $n$ has $n$ points, all of the least period $n$. So $T$ has $\frac{c_n}n$ cycles of the length $n$, and $S$ has as many. Match the cycles of $T$ with those of $S$ of the same length. In each cycle choose a point. If $x$ and $y$ are the chosen points of two matched cycles of the length $n$, let $h(T^k(x))=S^k(y)$ for $0\le k<n$. This respects the steps, also from $k=n-1$ to $T^n(x)=x$. By Step 3 the maps for all cycles together are a bijection $X\to Y$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.orbits.counts-decide
+requires:
+- atom: top.orbits.what-maps-keep
+  capability: apply
+  reason: A conjugacy matches the points that are back after $n$ steps.
+- atom: top.orbits.no-tail
+  capability: apply
+  reason: Every point lies on a cycle.
+- atom: top.orbits.tail-and-cycle
+  capability: apply
+  reason: A cycle of length $n$ consists of $n$ points, and a point is back exactly at the multiples of $n$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the systems are conjugate, the numbers agree.
+  title: One direction
+- id: s2
+  output: If the numbers agree, then for each $n\ge1$ there are as many points of the least period $n$ in $X$ as
+    in $Y$.
+  title: Points of a given least period
+- id: s3
+  output: The set $X$ is the disjoint union of the cycles of $T$.
+  title: The cycles cut the set into pieces
+- id: s4
+  output: If $T$ and $S$ have for each $n$ as many points of the least period $n$, there is a conjugacy.
+  title: Matching the cycles
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $X$ and $Y$ are finite
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: $T$ and $S$ are bijective
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/CountsDecide.lean
+  declaration: Arche.Lessons.Next.N14Orbits.CountsDecide.counts_decide
+  scope: 'The full equivalence for bijections of finite sets, along the four steps of the prose: the divisor sum
+    and induction for the points of each least period, the cycles as classes of an equivalence relation, c_n = n
+    times the number of cycles of length n, and the conjugacy built from chosen points of matched cycles. That every
+    point is periodic (cited from top.orbits.no-tail) and the basic facts on least periods are taken from Mathlib.'

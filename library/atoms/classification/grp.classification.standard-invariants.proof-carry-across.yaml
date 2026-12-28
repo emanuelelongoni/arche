@@ -29,17 +29,13 @@ source:
   last: 220
 cited_uses:
 - atom: grp.cosets.centre
-  citation: '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]],
-    [[grp.cosets.centre]].'
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]], [[grp.cosets.centre]].'
 - atom: grp.foundations.order-of-element
-  citation: '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]],
-    [[grp.cosets.centre]].'
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]], [[grp.cosets.centre]].'
 - atom: grp.foundations.subgroup
-  citation: '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]],
-    [[grp.cosets.centre]].'
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]], [[grp.cosets.centre]].'
 - atom: grp.homs.homomorphism
-  citation: '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]],
-    [[grp.cosets.centre]].'
+  citation: '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]], [[grp.cosets.centre]].'
 proves: grp.classification.standard-invariants
 scope_review: reconciled
 references:
@@ -52,6 +48,12 @@ annotations:
   - '[[grp.homs.homomorphism]], [[grp.foundations.order-of-element]], [[grp.foundations.subgroup]], [[grp.cosets.centre]].'
   packaging:
   - Direct, five times over.
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: An isomorphism renames the elements and keeps the product. So it carries commuting pairs, element orders,
+    subgroups and the centre of $G$ to those of $H$, and its inverse carries them back.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.homs.homomorphism
   capability: apply
@@ -68,3 +70,9 @@ requires:
 - atom: grp.cosets.centre
   capability: interpret
   reason: Compare membership of the two centres by transporting commutation with every group element.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationWhatClassifyingMeans1/Invariants.lean
+  declaration: Arche.Lessons.Astra.ClassificationWhatClassifyingMeans1.Invariants.carryAcross
+  scope: All five invariants, using actual bijections on the underlying groups, elements of each order, subgroups
+    of each positive order and centres. No finiteness assumption. Order zero denotes infinite order. The illustrative
+    closing list of further invariants is outside the five claims.

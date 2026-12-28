@@ -1,0 +1,46 @@
+id: fld.power.eg-twenty-five
+kind: example
+cluster: fld-power
+status: draft
+title: Two square roots modulo 5 and two cubics modulo 2
+gist: Over the residues modulo 5 the square roots of 2 and of 3 generate the same field, although the rational numbers
+  keep them apart.
+body: |-
+  *Twenty-five elements*
+
+  The squares modulo $5$ are $0,1,4$. So neither $X^2-2$ nor $X^2-3$ has a root in $\mathbb F_5$, and both are irreducible. Adjoin a root $r$ of the first one. The field $\mathbb F_5(r)$ has the $25$ elements $a+br$ [[ring.splitting.quotient]]. Now
+  $$(2r)^2=4r^2=8=3 .$$
+  So $\pm2r$ are square roots of $3$, and they were there from the beginning. If $s$ is a root of $X^2-3$, then $a+bs\mapsto a+2br$ is an isomorphism from $\mathbb F_5(s)$ to $\mathbb F_5(r)$.
+
+  Over the rational numbers this fails. The fields $\mathbb Q(\sqrt2)$ and $\mathbb Q(\sqrt3)$ are not isomorphic, since $3$ is not a square in the first one. From $(a+b\sqrt2)^2=3$ one gets $ab=0$, and neither $a^2=3$ nor $2b^2=3$ has a rational solution.
+
+  *Eight elements*
+
+  Modulo $2$ the cubics $X^3+X+1$ and $X^3+X^2+1$ have no root, so both are irreducible. Let $a$ be a root of the first one in a field with $8$ elements. Then
+  $$(a+1)^3+(a+1)^2+1=(a^3+a^2+a+1)+(a^2+1)+1=a^3+a+1=0 .$$
+  So $a+1$ is a root of the second one, and both cubics lead to the same field.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: The remainders modulo an irreducible polynomial form a field.
+relations:
+- relation: illuminates
+  target: fld.power.one-field
+  reason: Two descriptions give one field each time.
+parts:
+- id: twenty-five-elements
+  title: Twenty-five elements
+- id: eight-elements
+  title: Eight elements
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/TwentyFive.lean
+  declaration: Arche.Lessons.Next.N3Finite.TwentyFive.example_twenty_five
+  scope: 'Both halves, with the fields as quotients of polynomial rings: irreducibility from the missing roots,
+    the 25 elements a + br, (2r)^2 = 4r^2 = 8 = 3, the isomorphism a + bs to a + 2br, and the calculation with a
+    + 1 in any field with 8 elements. Over the rational numbers the two fields are subfields of the real numbers,
+    and the proof goes through ab = 0 as in the prose. That both cubics lead to the same field is stated as an isomorphism
+    of the two quotients that sends the class of X to a + 1.'

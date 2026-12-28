@@ -1,0 +1,49 @@
+id: x.grp.self.order-three.solution
+kind: solution
+cluster: grp-self
+status: draft
+title: The same product, read with the square
+gist: The product along an orbit telescopes to the identity for the automorphism and for its square, and comparing
+  the two gives that neighbours commute.
+body: |-
+  *Step 1.* By part 1 of [[grp.homs.fixed-point-free-automorphism]] there is $a\in G$ with $x=a^{-1}f(a)$. Then
+  $$x\,f(x)\,f^2(x)=a^{-1}f(a)\cdot f(a)^{-1}f^2(a)\cdot f^2(a)^{-1}f^3(a)=a^{-1}f^3(a)=e .$$
+
+  *Step 2.* The automorphism $f^2$ also has cube the identity. If $f^2(x)=x$, then applying $f$ gives $x=f(x)$, so $x=e$. So Step 1 holds for $f^2$ as well. As $f^4=f$, it says $x\,f^2(x)\,f(x)=e$. Comparing with Step 1 we get $f(x)f^2(x)=x^{-1}=f^2(x)f(x)$. We apply $f^{-1}$ and find $x\,f(x)=f(x)\,x$.
+
+  *Step 3.* The product is $[x,y,z][x',y',z']=[x+x',\,y+y',\,z+z'+xy']$. The map $f$ respects it, because $(2x)(2y')=4xy'$. Applied three times it multiplies the entries by $8$, $8$ and $64$, and all three numbers are $1$ modulo $7$. A fixed matrix has $x=2x$, $y=2y$ and $z=4z$. As $1$ and $3$ are not divisible by $7$, all three entries are $0$. So $f$ has the required properties. The group is not abelian, since $[1,0,0][0,1,0]=[1,1,1]$ and $[0,1,0][1,0,0]=[1,1,0]$. $\blacksquare$
+
+  *Remarks*
+
+  Thompson proved in 1959 that a finite group with an automorphism of prime order that fixes only $e$ is nilpotent. In (c) the group has $7^3$ elements, a power of a prime.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.self.order-three
+requires:
+- atom: grp.homs.fixed-point-free-automorphism
+  capability: apply
+  reason: Its first part writes every element as a quotient.
+parts:
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: By part 1 of [[grp.homs.fixed-point-free-automorphism]] there is $a\in G$ with $x=a^{-1}f(a)$.
+  title: The product telescopes
+- id: s2
+  output: The automorphism $f^2$ also has cube the identity.
+  title: The square of the automorphism
+  after:
+  - s1
+- id: s3
+  output: The product is $[x,y,z][x',y',z']=[x+x',\,y+y',\,z+z'+xy']$.
+  title: The example
+lean:
+  path: lean/Arche/Lessons/Next/N2Self/OrderThree.lean
+  declaration: Arche.Lessons.Next.N2Self.OrderThree.solution
+  scope: All of (a), (b) and (c), by the three steps of the prose. The cited fact that every element is a^-1 f(a)
+    is proved again in the file. In (c) the group is the subgroup of the 3 by 3 matrices of determinant 1 over the
+    field with 7 elements that consists of the matrices [x,y,z]; that it has 7^3 elements is proved too. Thompson's
+    theorem, named in the remarks, is not formalised.

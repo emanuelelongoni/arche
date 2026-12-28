@@ -30,23 +30,23 @@ source:
   last: 390
 cited_uses:
 - atom: grp.classification.f4p
-  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]],
-    [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
+  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]], [[grp.classification.f4p]],
+    [[grp.zoo.dn]], [[grp.zoo.dicn]].'
 - atom: grp.classification.twist-determines-the-group
-  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]],
-    [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
+  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]], [[grp.classification.f4p]],
+    [[grp.zoo.dn]], [[grp.zoo.dicn]].'
 - atom: grp.products.crt
-  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]],
-    [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
+  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]], [[grp.classification.f4p]],
+    [[grp.zoo.dn]], [[grp.zoo.dicn]].'
 - atom: grp.sylow.conjugacy
-  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]],
-    [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
+  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]], [[grp.classification.f4p]],
+    [[grp.zoo.dn]], [[grp.zoo.dicn]].'
 - atom: grp.zoo.dicn
-  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]],
-    [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
+  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]], [[grp.classification.f4p]],
+    [[grp.zoo.dn]], [[grp.zoo.dicn]].'
 - atom: grp.zoo.dn
-  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]],
-    [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
+  citation: '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]], [[grp.classification.f4p]],
+    [[grp.zoo.dn]], [[grp.zoo.dicn]].'
 proves: grp.classification.order-4p-distinct
 scope_review: reconciled
 references:
@@ -58,10 +58,16 @@ references:
 - grp.zoo.dn
 annotations:
   uses_note:
-  - '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]],
-    [[grp.classification.f4p]], [[grp.zoo.dn]], [[grp.zoo.dicn]].'
+  - '[[grp.sylow.conjugacy]], [[grp.products.crt]], [[grp.classification.twist-determines-the-group]], [[grp.classification.f4p]],
+    [[grp.zoo.dn]], [[grp.zoo.dicn]].'
   packaging:
   - Direct computation, then comparison of invariants.
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: For each of the five groups the order of the centre and the type of the Sylow $2$-subgroup are computed.
+    An isomorphism preserves both, and no two of the groups agree in both.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.sylow.conjugacy
   capability: apply
@@ -80,8 +86,7 @@ requires:
   reason: Use the rotation and reflection normal form to compute the dihedral centre and element orders.
 - atom: grp.zoo.dicn
   capability: apply
-  reason: Use the square of the outside generator in the dicyclic group to compute orders outside its cyclic
-    subgroup.
+  reason: Use the square of the outside generator in the dicyclic group to compute orders outside its cyclic subgroup.
 - atom: grp.products.crt
   capability: apply
   reason: Separate each abelian model into its two Sylow factors.
@@ -91,3 +96,8 @@ requires:
 - atom: grp.classification.twist-determines-the-group
   capability: apply
   reason: Compute powers in the faithful model from its twist and normal form.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrders4pAndPSquaredQ1/Compare.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrders4pAndPSquaredQ1.Compare.certificate
+  scope: All five rows including every Sylow 2-subgroup, ten pairwise distinctions and existence for the faithful
+    case

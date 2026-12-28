@@ -16,20 +16,20 @@ source:
   last: 358
 cited_uses:
 - atom: grp.nilpotent.finite-characterisation
-  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]],
-    [[grp.sylow.first-facts]], [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]], [[grp.sylow.first-facts]],
+    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
 - atom: grp.nilpotent.subgroups-split-over-primes
-  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]],
-    [[grp.sylow.first-facts]], [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]], [[grp.sylow.first-facts]],
+    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
 - atom: grp.pgroups.subgroups-of-every-order
-  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]],
-    [[grp.sylow.first-facts]], [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]], [[grp.sylow.first-facts]],
+    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
 - atom: grp.sylow.first-facts
-  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]],
-    [[grp.sylow.first-facts]], [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]], [[grp.sylow.first-facts]],
+    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
 - atom: grp.sylow.normal-iff-unique
-  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]],
-    [[grp.sylow.first-facts]], [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
+  citation: '[[grp.pgroups.subgroups-of-every-order]], [[grp.nilpotent.subgroups-split-over-primes]], [[grp.sylow.first-facts]],
+    [[grp.sylow.normal-iff-unique]], [[grp.nilpotent.finite-characterisation]].'
 proves: grp.nilpotent.converse-of-lagrange
 scope_review: reconciled
 references:
@@ -47,12 +47,20 @@ annotations:
 requires:
 - atom: grp.nilpotent.finite-characterisation
   capability: apply
-  reason: The finite nilpotent group is a product of its Sylow subgroups, and normality of all Sylow subgroups
-    gives the converse.
+  reason: The finite nilpotent group is a product of its Sylow subgroups, and normality of all Sylow subgroups gives
+    the converse.
 - atom: grp.pgroups.subgroups-of-every-order
   capability: apply
   reason: Each Sylow factor contains a normal subgroup of the desired prime-power order.
 - atom: grp.nilpotent.subgroups-split-over-primes
   capability: apply
-  reason: Multiplying the chosen subgroups across the factors gives a subgroup of the required order,
-    normal because each prime component is normal in its factor.
+  reason: Multiplying the chosen subgroups across the factors gives a subgroup of the required order, normal because
+    each prime component is normal in its factor.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/NormalSubgroupsOfEveryOrder.lean
+  declaration: Arche.Lessons.Nilpotent.NormalSubgroupsOfEveryOrder.onePrimeAtATime
+  scope: Both parts for every finite group, with the last sentence of part 2. Part 1 chooses a normal subgroup of
+    the right prime-power order in each Sylow subgroup (that p-group fact is proved in the file) and takes their
+    product inside the direct product of the Sylow subgroups, from Mathlib; the intersections of the product with
+    the Sylow subgroups are not stated. Part 2 shows that all Sylow subgroups are normal and uses Mathlib's direct
+    product. The remarks on what cannot be dropped are not included.

@@ -1,0 +1,51 @@
+id: cat.mirror.spaces.proof
+kind: proof
+cluster: cat-mirror
+status: draft
+title: Nothing goes to the empty space
+gist: Every arrow to an initial object is an isomorphism among spaces, and the mirror image of this sentence is
+  false.
+body: |-
+  *The argument*
+
+  *Step 1.* In the category of spaces every arrow whose target is an initial object is an isomorphism. The empty space is initial, so every initial object is isomorphic to it and is empty. A space with a map to an empty space has no points, and a map between two empty spaces is a homeomorphism.
+
+  *Step 2.* In the opposite category this sentence is false. There an initial object is a terminal object of the category of spaces, and the sentence would say that every continuous map from a terminal object is a homeomorphism. A space with one point is terminal, and a map from it to a space with two points is not a homeomorphism.
+
+  *Step 3.* If the category of spaces were equivalent to its opposite, the sentence would hold in both or in neither. Let $D$ be an equivalence from the opposite category to the category of spaces, and let $f:X\to A$ be an arrow of the opposite category with $A$ initial there. By [[cat.natural.equivalence-keeps]] $D(A)$ is initial. By step 1 $D(f)$ is an isomorphism, so $f$ is one too. This contradicts step 2. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.mirror.spaces
+requires:
+- atom: cat.natural.equivalence-keeps
+  capability: apply
+  reason: An equivalence keeps isomorphisms, initial and terminal objects.
+- atom: cat.duality.notions
+  capability: apply
+  reason: Initial and terminal change places in the opposite category.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In the category of spaces every arrow whose target is an initial object is an isomorphism.
+  title: A true sentence
+- id: s2
+  output: In the opposite category this sentence is false.
+  title: Its mirror image is false
+- id: s3
+  output: If the category of spaces were equivalent to its opposite, the sentence would hold in both or in neither.
+  title: No equivalence
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N6Mirror/EmptySpace.lean
+  declaration: Arche.Lessons.Next.N6Mirror.EmptySpace.spaces
+  scope: 'There is no equivalence, in either direction, between Mathlib''s category TopCat, in any universe, and
+    its opposite. The three steps are followed: every arrow to an initial object is an isomorphism among spaces;
+    this is false in the opposite category, by the map from the point to a space with two points; and an equivalence
+    carries the sentence over. That equivalences keep initial objects and isomorphisms, and that initial and terminal
+    change places in the opposite category, is taken from the certificates of the cited atoms.'

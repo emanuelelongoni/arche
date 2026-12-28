@@ -1,0 +1,31 @@
+id: ring.quadratic.discs
+kind: statement
+cluster: ring-gaussian
+status: draft
+title: How far from the grid can a point be?
+gist: For the half-integral grid of the square root of −m the worst point has the squared distance (m+1)²/(16m),
+  and this is less than 1 exactly for m = 3, 7, 11.
+body: |-
+  Let $m\equiv3\pmod4$ be a positive integer, $w=\frac{1+i\sqrt m}2$ and $R=\mathbb Z+\mathbb Zw$.
+
+  (a) For every complex number $z$ there is $q\in R$ with
+  $$|z-q|^2\le\frac{(m+1)^2}{16m}.$$
+
+  (b) For $z=\frac12+\frac{m-1}{4\sqrt m}\,i$, which is a quotient of two elements of $R$, no $q\in R$ is nearer than this.
+
+  (c) So $R$ with $N(z)=|z|^2$ has division with remainder, as in [[ring.euclid.norm]], if and only if $m$ is $3$, $7$ or $11$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.quadratic.halves
+  capability: read
+  reason: For these m the half-integral grid is a ring.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Division with a smaller remainder is meant for the squared absolute value.
+relations:
+- relation: illuminates
+  target: ring.quadratic.division
+  reason: That is the same question for the rectangular grids.

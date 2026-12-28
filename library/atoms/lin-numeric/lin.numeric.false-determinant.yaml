@@ -1,0 +1,16 @@
+id: lin.numeric.false-determinant
+kind: refuted-claim
+cluster: lin-numeric
+status: draft
+title: Does a small determinant warn of a difficult system?
+gist: A determinant of zero forbids an inverse, so a small one looks like a danger.
+body: Of two invertible real matrices with the same number of rows, the one whose determinant has the smaller absolute
+  value has the larger condition number.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.approx.condition
+  capability: read
+  reason: The condition number is what measures the difficulty.

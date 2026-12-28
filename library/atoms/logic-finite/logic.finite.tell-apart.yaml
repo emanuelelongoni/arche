@@ -1,0 +1,20 @@
+id: logic.finite.tell-apart
+kind: statement
+cluster: logic-finite
+status: draft
+title: Two automata that agree on short words agree
+gist: Whether two automata accept the same language can be found out by testing finitely many words.
+body: |-
+  Let $q$ and $q'$ be states of a deterministic automaton. A word $w$ *tells them apart* if exactly one of the states $q\cdot w$ and $q'\cdot w$ is accepting.
+
+  (a) In a deterministic automaton with $n\ge2$ states, if some word tells $q$ and $q'$ apart, then a word of length at most $n-2$ does.
+
+  (b) If two deterministic automata over the same alphabet, with $m\ge1$ and $n\ge1$ states, agree on all words of length at most $m+n-2$, then they accept the same language.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.automata.automaton
+  capability: read
+  reason: Know deterministic automata and the languages that they accept.

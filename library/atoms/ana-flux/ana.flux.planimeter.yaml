@@ -1,0 +1,27 @@
+id: ana.flux.planimeter
+kind: statement
+cluster: ana-flux
+status: draft
+title: How a wheel measures a lake
+gist: A rod that is led round a region sweeps over its area, and a wheel on the rod counts it, if neither the rod nor
+  the arm that holds it makes a full turn.
+body: |-
+  Let $a,b>0$ and $c\in\mathbb R$. An arm of the length $a$ is fixed with one end at the pole $0\in\mathbb R^2$ and turns around it. At its other end, the elbow $J$, a rod is hinged. With $e=(\cos\theta,\sin\theta)$ and $n=(-\sin\theta,\cos\theta)$ the pin on the rod is at $p=J+b\,e$. A wheel, whose axis is the line of the rod, touches the paper at $q=J+c\,e$. It rolls when $q$ moves in the direction $n$, and slides without turning when $q$ moves in the direction $e$. So its *travel* during a motion is $W=\int\langle q'(t),n(t)\rangle\,dt$.
+
+  Let the pin run once round a bounded open set $D$ with the inside on its left, along a border of finitely many pieces with continuous derivatives. Let $|a-b|<|p|<a+b$ all the time, so that the arm and the rod are never in one line, and let the elbow be always on the same side of the line from $0$ to $p$.
+
+  (a) If the pole lies outside of $D$, then the area of $D$ is $b\,W$.
+
+  (b) If the pole lies in $D$, then the area of $D$ is $b\,W+\pi\,(a^2+b^2-2bc)$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.flux.green
+  capability: read
+  reason: Know the area as an integral along the border, and what it means that the inside is on the left.
+relations:
+- relation: illuminates
+  target: x.ana.forms.polygon
+  reason: There a walker adds up numbers to find the area of a lake. Here a wheel does it.

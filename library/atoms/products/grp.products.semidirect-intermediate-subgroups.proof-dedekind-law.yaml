@@ -24,17 +24,13 @@ source:
   last: 418
 cited_uses:
 - atom: grp.cosets.dedekind-law
-  citation: '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]],
-    [[grp.cosets.quotient-group]].'
+  citation: '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
 - atom: grp.cosets.normal-subgroup
-  citation: '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]],
-    [[grp.cosets.quotient-group]].'
+  citation: '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
 - atom: grp.cosets.quotient-group
-  citation: '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]],
-    [[grp.cosets.quotient-group]].'
+  citation: '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
 - atom: grp.homs.second-isomorphism
-  citation: '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]],
-    [[grp.cosets.quotient-group]].'
+  citation: '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
 proves: grp.products.semidirect-intermediate-subgroups
 scope_review: reconciled
 references:
@@ -47,14 +43,20 @@ annotations:
   - '[[grp.cosets.dedekind-law]], [[grp.homs.second-isomorphism]], [[grp.cosets.normal-subgroup]], [[grp.cosets.quotient-group]].'
   packaging:
   - Direct.
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: The factorisation $G = NH$ is intersected with a subgroup $K$ that contains $N$. This gives $K = N(K
+    \cap H)$, so every subgroup above $N$ is again a semidirect product.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.dedekind-law
   capability: apply
   reason: Intersect each relevant product set with an intermediate subgroup or one of the factors.
 - atom: grp.homs.second-isomorphism
   capability: apply
-  reason: Show the requisite normal-factor product sets are subgroups and identify HM/M with H modulo
-    the trivial intersection.
+  reason: Show the requisite normal-factor product sets are subgroups and identify HM/M with H modulo the trivial
+    intersection.
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Check conjugation in G and its quotient to track normality.
@@ -64,3 +66,8 @@ requires:
 - atom: grp.products.semidirect-decomposition
   capability: apply
   reason: Recognise both decompositions from normality, full product and trivial intersection.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsInternalSemidirectProduct1/Intermediate.lean
+  declaration: Arche.Lessons.Astra.ProductsInternalSemidirectProduct1.Intermediate.certificate
+  scope: Both parts by Dedekind, including the actual inverse maps, normality equivalence, quotient complement,
+    and its isomorphism taking h to hM via the restricted projection with trivial kernel.

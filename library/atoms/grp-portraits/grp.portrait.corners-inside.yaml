@@ -1,0 +1,25 @@
+id: grp.portrait.corners-inside
+kind: statement
+cluster: grp-portraits
+status: draft
+title: The corners of a polygon inside its group
+gist: The mirror through a corner is carried along with the corner, so an odd polygon has its corners again as the
+  elements of order two of its group, and an even one has them only in opposite pairs.
+body: |-
+  Let $n\ge3$. Number the corners of a regular $n$-gon by $\mathbb Z/n$. Its group $D_n$ consists of the $2n$ maps $x\mapsto\varepsilon x+b$ with $\varepsilon=\pm1$ and $b\in\mathbb Z/n$ ([[grp.zoo.dn-vertex-labelling]]). For a corner $c$ let $s_c$ be the map $x\mapsto2c-x$. It is an element of $D_n$ of order $2$, and it fixes $c$.
+
+  (a) For every $g\in D_n$ and every corner $c$ one has $g\,s_c\,g^{-1}=s_{g(c)}$.
+
+  (b) If $n$ is odd, $c\mapsto s_c$ is a bijection from the corners to the elements of order $2$ in $D_n$.
+
+  (c) If $n$ is even, $s_c=s_d$ holds exactly if $d=c$ or $d=c+\frac n2$. So there are $\frac n2$ different elements $s_c$, one for each pair of opposite corners, and the other $\frac n2$ reflections $x\mapsto b-x$ with odd $b$ fix no corner.
+
+  So for odd $n$ the group acts on its own elements of order $2$ by conjugation just as it acts on the corners.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.zoo.dn-vertex-labelling
+  capability: apply
+  reason: The symmetries are the maps $x\mapsto\pm x+b$ on the corners.

@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof B for $p$-groups: a chain of subgroups of index $p$.**
+  **Proof for $p$-groups: a chain of subgroups of index $p$.**
 
   *Idea.* A group of order $p^m$ with $m \ge 1$ has a normal subgroup of index $p$. Take one, then one inside it, and so on: the chain has factors of order $p$, which are cyclic.
 
@@ -38,8 +38,8 @@ references:
 - grp.solvable.solvable-simple-is-prime-order
 annotations:
   uses_note:
-  - '[[grp.pgroups.subgroups-of-every-order]], [[grp.cosets.lagrange]], [[grp.pgroups.centre-nontrivial]],
-    [[grp.solvable.solvable-simple-is-prime-order]], definition (b) of [[grp.solvable.solvable-group]].'
+  - '[[grp.pgroups.subgroups-of-every-order]], [[grp.cosets.lagrange]], [[grp.pgroups.centre-nontrivial]], [[grp.solvable.solvable-simple-is-prime-order]],
+    definition (b) of [[grp.solvable.solvable-group]].'
   packaging:
   - Direct; a construction in $n$ steps.
 requires:
@@ -61,3 +61,8 @@ requires:
 - atom: grp.homs.simple-abelian-iff-cyclic-prime-order
   capability: apply
   reason: Identify the possible order of an abelian simple composition factor.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableOrdersAndSymmetricGroups1/PGroups.lean
+  declaration: Arche.Lessons.Astra.SolvableOrdersAndSymmetricGroups1.PGroups.chain
+  scope: Normal index-p descent, solvability and strict series, every composition series has length n and all factors
+    order p

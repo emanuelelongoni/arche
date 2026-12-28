@@ -1,0 +1,21 @@
+id: ana.spread.cole-hopf
+kind: statement
+cluster: ana-spread
+status: draft
+title: A wave with friction is heat in disguise
+gist: The logarithm of a temperature solves the equation of a wave that breaks, with viscosity.
+body: |-
+  (Cole, Hopf) Let $\varepsilon>0$, let $U\subseteq\mathbb R\times(0,\infty)$ be open, and let $\varphi:U\to\mathbb R$ be positive with continuous partial derivatives up to the third order and
+  $$\varphi_t=\varepsilon\,\varphi_{xx}.$$
+  Then $u=-2\varepsilon\,\dfrac{\varphi_x}\varphi$ satisfies
+  $$u_t+u\,u_x=\varepsilon\,u_{xx}.$$
+
+  For example $\varphi=e^{-(x-t/2)/(2\varepsilon)}+1$ solves the first equation, and $u=\dfrac1{1+e^{(x-t/2)/(2\varepsilon)}}$ is a wave that falls from $1$ to $0$ and travels with the speed $\frac12$.
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+requires:
+- atom: ana.conservation.viscous-profile
+  capability: read
+  reason: Know the wave that travels.

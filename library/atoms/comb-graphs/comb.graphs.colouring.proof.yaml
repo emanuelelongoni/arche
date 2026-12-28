@@ -37,6 +37,18 @@ steps:
 - id: s2
   output: Part (b) holds.
   title: The lower bound
+techniques:
+- atom: tech.more-things-than-places
+  citation: A vertex has at most $D$ neighbours and there are $D+1$ colours, so one colour is free. Also $n$ vertices
+    are sorted into $\chi(G)$ colours with at most $a$ in each, so $a\,\chi(G)\ge n$.
+  distance: 1
+  span: whole
+- atom: tech.solve-for-one-piece-at-a-time
+  citation: The vertices are coloured one after another. When a vertex is reached, its neighbours forbid at most
+    $D$ colours, so one of the $D+1$ colours is free.
+  distance: 1
+  span:
+  - s1
 lean:
   path: lean/Arche/Lessons/Graphs/Colouring.lean
   declaration: Arche.Lessons.Graphs.Colouring.bounds

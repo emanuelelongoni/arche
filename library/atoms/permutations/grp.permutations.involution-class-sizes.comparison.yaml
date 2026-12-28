@@ -1,0 +1,59 @@
+id: grp.permutations.involution-class-sizes.comparison
+kind: comparison
+cluster: permutations
+status: draft
+title: Divide two formulas, or count pairs
+gist: >-
+  The quotient of the two sizes shows where degree 6 appears. The pairs show what is being counted, and explain both coincidences together.
+body: |-
+  *What each proof does*
+
+  [[grp.permutations.involution-class-sizes.proof-compare-the-two-counts]] writes both sizes as fractions with factorials and studies their quotient. It grows if a fixed point is added and, when there are no fixed points, if a further $2$-cycle is added. On the way it takes the value $1$ once. The same plan with a new calculation serves the elements of order $3$ [[grp.permutations.order-three-class-sizes]]. Degree $6$ appears twice, and one does not see why.
+
+  [[grp.permutations.involution-class-sizes.proof-count-the-pairs]] gives the quotient a meaning. It is $N/k$, where $N$ is the number of ways to complete one cycle to a permutation with $k$ cycles. So the question is when a cycle can be completed in exactly $k$ ways. The answers for order $2$ and for order $3$ come from one argument for cycles of any length [[grp.permutations.cycles-of-equal-length]]. If points are left over, there are always too many ways. If none is left over, the only solutions are $2\cdot3$ and $3\cdot2$.
+
+  There is still a comparison of numbers at the end, but it is short and is done once.
+
+  *How far it reaches*
+
+  In $S_6$ the pairs form a symmetric pattern. There are $15$ transpositions and $15$ products of three disjoint transpositions, each transposition occurs in $3$ products, and each product contains $3$ transpositions. A transposition occurs in such a product exactly if the two commute. An outer automorphism of $S_6$ exchanges the two classes [[grp.permutations.outer-automorphism-of-s6]] and respects commuting. So it exchanges the two kinds of objects of the pattern and keeps the pattern. Equal numbers are necessary for this, and here they are not an accident without consequences.
+
+  For cycles of length $m\ge4$ there is no coincidence. So the comparison with the class of one $p$-cycle gives the exception $n=6$ for elements of order $p=2$ and $p=3$, and no class of equal size for any other prime $p$. For transpositions this comparison is a step to the theorem that $S_n$ has only inner automorphisms for $n\ne6$ [[grp.permutations.aut-of-sn]].
+
+  *Where it stops*
+
+  The products of $k$ disjoint $m$-cycles are compared only with single $m$-cycles. Two classes with several cycles each can be equally large in other degrees: $S_7$ has $105$ products of two disjoint transpositions and $105$ products of three. So can classes with different cycle lengths: $S_4$ has $6$ transpositions and $6$ cycles of length $4$. And equal sizes do not give an automorphism. That the exchange in $S_6$ really exists needs a construction.
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+compares:
+- grp.permutations.involution-class-sizes.proof-compare-the-two-counts
+- grp.permutations.involution-class-sizes.proof-count-the-pairs
+requires:
+- atom: grp.permutations.involution-class-sizes.proof-compare-the-two-counts
+  capability: read
+  reason: The proof with the quotient, for order 2.
+- atom: grp.permutations.involution-class-sizes.proof-count-the-pairs
+  capability: read
+  reason: The proof with pairs, for order 2.
+- atom: grp.permutations.order-three-class-sizes
+  capability: read
+  reason: The same question for elements of order 3.
+- atom: grp.permutations.cycles-of-equal-length
+  capability: read
+  reason: The common theorem for cycles of any length.
+parts:
+- id: what-each-proof-does
+  title: What each proof does
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+relations:
+- relation: illuminates
+  target: grp.permutations.outer-automorphism-of-s6
+  reason: It exchanges the two kinds of objects that are counted.
+- relation: illuminates
+  target: grp.permutations.aut-of-sn
+  reason: The comparison of sizes is a step of its proof.

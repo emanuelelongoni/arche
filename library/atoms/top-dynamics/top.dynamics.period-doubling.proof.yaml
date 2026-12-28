@@ -2,39 +2,37 @@ id: top.dynamics.period-doubling.proof
 kind: proof
 cluster: top-dynamics
 status: draft
-title: Divide by the solution one knows
-gist: Away from the fixed point, the points of period two are the zeros of one function of two variables, and this
-  equation can be solved for the parameter.
+title: Divide by the fixed point and solve for the parameter
+gist: After division by x the equation for points of period two has a nonzero derivative in the parameter, and the
+  theorem on implicit functions gives the curve.
 body: |-
   *The idea*
 
-  A point of period $2$ solves $f(a,f(a,x))=x$. The fixed point solves this equation too. We move the fixed point to $0$ and divide by $x$. What is left has near $(0,0)$ only the points of period $2$ as zeros, and the point $(0,0)$ itself.
+  The points with $f_\mu(f_\mu(x))=x$ include the fixed point $0$ for every $\mu$. Dividing the equation by $x$ removes it. What remains can be solved for $\mu$, because the slope of the second iterate at $0$ moves with $\mu$.
 
   *The argument*
 
-  *Step 1.* Part (a) holds, and we may assume that $p(a)=0$ for all $a$. The function $F(a,x)=f(a,x)-x$ has $F(0,0)=0$ and $\frac{\partial F}{\partial x}(0,0)=-2\ne0$. So [[ana.contract.implicit-function]] gives intervals $|a|<\eta$, $|x|<\delta$ and a continuously differentiable $p$ as in (a), with
-  $$p'(a)=-\frac{F_a(a,p(a))}{F_x(a,p(a))}.$$
-  The partial derivatives of $F$ are twice continuously differentiable. So if $p$ is $k$ times continuously differentiable with $k\le2$, the right side is too, and $p$ is $k+1$ times continuously differentiable. Now let $g(a,x)=f(a,p(a)+x)-p(a)$. This function is three times continuously differentiable near $(0,0)$, and $g(a,0)=0$. Adding $p(a)$ carries the orbits of $g(a,\cdot)$ to those of $f(a,\cdot)$. We have $g_x(a,0)=\lambda(a)$, and at $(0,0)$ the derivatives $g_{xx}$ and $g_{xxx}$ are those of $f$. So it is enough to prove (b) and (c) for $g$, with $p=0$. The condition $|x|<\delta$ is moved by $p(a)$, which tends to $0$ with $a$. So if the claims hold for $g$ with some $\delta$, they hold for $f$ with $\frac\delta2$ and a smaller $\eta$, because the points $x_\pm$ also tend to $0$.
+  Let $g(x,\mu)=f(f(x,\mu),\mu)$. It has continuous partial derivatives up to the order $4$.
 
-  *Step 2.* The equation for the points with $g(a,g(a,x))=x$ can be divided by $x$, and the quotient $k$ satisfies $k=0$, $k_a=-2\lambda'(0)$, $k_x=0$ and $k_{xx}=-2c$ at $(0,0)$. Let $h(a,x)=g(a,g(a,x))$ and
-  $$k(a,x)=\int_0^1\bigl(h_x(a,tx)-1\bigr)\,dt.$$
-  Then $h(a,x)-x=x\,k(a,x)$, the function $k$ is twice continuously differentiable near $(0,0)$, and at $(0,0)$ we have $k=0$, $k_a=-2\lambda'(0)$, $k_x=0$, $k_{xx}=-2c$. The first claim holds because $h(a,0)=0$. The second holds because $h_x$ is twice continuously differentiable, and one may differentiate under the integral. By the chain rule $h_x(a,0)=\lambda(a)^2$. So $k(a,0)=\lambda(a)^2-1$, which is $0$ for $a=0$ and has the derivative $2\lambda(0)\lambda'(0)=-2\lambda'(0)$ there. Write $g',g'',g'''$ for the derivatives of $g(0,\cdot)$ at $0$, with $g'=-1$. Differentiating $g(g(x))$ twice and three times at $0$ gives
-  $$h_{xx}=g''(g')^2+g'g''=0,\qquad h_{xxx}=g'''(g')^3+3g''g'g''+g'g'''=-2g'''-3(g'')^2=-6c.$$
-  From the integral $k_x(0,0)=\int_0^1t\,h_{xx}\,dt=\frac12h_{xx}=0$ and $k_{xx}(0,0)=\int_0^1t^2h_{xxx}\,dt=\frac13h_{xxx}=-2c$.
+  *Step 1.* We have $g(0,\mu)=0$, $\frac{\partial g}{\partial x}(0,\mu)=\bigl(\frac{\partial f}{\partial x}(0,\mu)\bigr)^2$, and at $\mu=0$
+  $$g(x,0)=x-2cx^3+O(x^4).$$
+  The first two follow from (1) and the chain rule. By [[ana.integral.taylor]] $f(x,0)=-x+Ax^2+Bx^3+O(x^4)$. Insert this into itself: $f(f(x,0),0)=-f(x,0)+Af(x,0)^2+Bf(x,0)^3+O(x^4)$, and $f(x,0)^2=x^2-2Ax^3+O(x^4)$, $f(x,0)^3=-x^3+O(x^4)$. So $g(x,0)=x-Ax^2-Bx^3+Ax^2-2A^2x^3-Bx^3+O(x^4)$.
 
-  *Step 3.* There are $\delta,\eta>0$ and a twice continuously differentiable function $\alpha$ on $(-\delta,\delta)$ such that for $|x|<\delta$ and $|a|<\eta$ we have $k(a,x)=0$ exactly if $a=\alpha(x)$, and $\alpha(0)=0$, $\alpha'(0)=0$, $\alpha''(0)=-\frac c{\lambda'(0)}$. As $k_a(0,0)\ne0$, [[ana.contract.implicit-function]] can be used with the roles of the variables exchanged. It gives $\alpha$, first continuously differentiable, with $\alpha'=-k_x/k_a$ along the curve, and so twice. So $\alpha'(0)=0$. Differentiating $k(\alpha(x),x)=0$ twice at $0$ and using $\alpha'(0)=0$ gives $k_a\alpha''(0)+k_{xx}=0$.
+  *Step 2.* There is a function $h$ with continuous partial derivatives up to the order $3$ such that $g(x,\mu)-x=x\,h(x,\mu)$, and $h(0,0)=0$, $\frac{\partial h}{\partial\mu}(0,0)=-2a$. Let
+  $$h(x,\mu)=\int_0^1\Bigl(\frac{\partial g}{\partial x}(tx,\mu)-1\Bigr)dt.$$
+  Since $g(0,\mu)=0$, the fundamental theorem of calculus gives $g(x,\mu)-x=x\,h(x,\mu)$. We quote that an integral over $[0,1]$ may be differentiated under the integral sign when the integrand has continuous partial derivatives; so $h$ has continuous partial derivatives up to the order $3$. By the first step $h(0,\mu)=\bigl(\frac{\partial f}{\partial x}(0,\mu)\bigr)^2-1$. At $\mu=0$ this is $0$, and its derivative in $\mu$ is $2\cdot(-1)\cdot a$.
 
-  *Step 4.* Part (b) holds. We make $\delta$ so small that $\alpha''$ has no zero on $(-\delta,\delta)$. Then $\alpha'$ is strictly monotone with $\alpha'(0)=0$. So $\alpha$ is strictly monotone on $[0,\delta)$ and on $(-\delta,0]$, and for $x\ne0$ the number $\alpha(x)$ has the sign of $\alpha''(0)$, which is the sign of $-c\lambda'(0)$. A point $x$ with $|x|<\delta$ whose orbit has the least period $2$ is not $0$ and satisfies $k(a,x)=0$, so $a=\alpha(x)$. If $c\lambda'(0)a>0$, this is impossible.
+  *Step 3.* There are $r,s>0$ and a function $m:(-r,r)\to(-s,s)$ with continuous second derivative such that for $|x|<r$ and $|\mu|<s$ we have $h(x,\mu)=0$ exactly if $\mu=m(x)$. By the second step and $a\ne0$, [[ana.contract.implicit-function]] applies to $h$ at $(0,0)$ and gives $m$ with a continuous first derivative and $m'(x)=-\frac{\partial h/\partial x}{\partial h/\partial\mu}(x,m(x))$. The right side has a continuous first derivative, so $m$ has a continuous second one. As $h(0,0)=0$, we have $m(0)=0$.
 
-  Let $c\lambda'(0)a<0$. Choose $\delta'\le\delta$ and $\eta'\le\eta$ with $|g(a,x)|<\delta$ for $|x|<\delta'$ and $|a|<\eta'$, and with $\eta'\le|\alpha(\pm\frac{\delta'}2)|$. For $0<|a|<\eta'$ the equation $\alpha(x)=a$ then has exactly one solution $x_+$ in $(0,\delta)$ and exactly one solution $x_-$ in $(-\delta,0)$, and $|x_\pm|<\delta'$. They tend to $0$ for $a\to0$, because $\alpha$ is strictly monotone on both sides and continuous. The point $y=g(a,x_+)$ satisfies $|y|<\delta$ and $g(a,y)=x_+$. So $y\ne0$ and $h(a,y)=y$, and therefore $y\in\{x_+,x_-\}$. For small $\eta'$ the only fixed point of $g(a,\cdot)$ in $(-\delta,\delta)$ is $0$, by the first step. So $y=x_-$. This is an orbit with the least period $2$, and there is no other one.
+  *Step 4.* $m'(0)=0$ and $m''(0)=-\frac{2c}a$. For $x\ne0$ we have $h(x,0)=\frac{g(x,0)-x}x=-2cx^2+O(x^3)$ by the first step, and $h$ is continuous. So $\frac{\partial h}{\partial x}(0,0)=0$ and $\frac{\partial^2h}{\partial x^2}(0,0)=-4c$. This gives $m'(0)=0$. Differentiate $h(x,m(x))=0$ twice at $x=0$. Since $m'(0)=0$, the terms with $m'$ vanish, and $\frac{\partial^2h}{\partial x^2}(0,0)+\frac{\partial h}{\partial\mu}(0,0)\,m''(0)=0$. So $-4c-2a\,m''(0)=0$.
 
-  *Step 5.* Part (c) holds. As $\lambda(0)=-1$, for small $a\ne0$ we have $|\lambda(a)|>1$ exactly if $\lambda'(0)a<0$. If $c>0$, this is the side on which the orbit exists, and if $c<0$, it is the other one. The derivative of $h(a,\cdot)$ at $x=x_\pm$ is $1+k(a,x)+x\,k_x(a,x)=1+x\,k_x(\alpha(x),x)$. The function $x\mapsto k_x(\alpha(x),x)$ is $0$ at $0$ and has there the derivative $k_{xa}\alpha'(0)+k_{xx}=-2c$. So the derivative of $h(a,\cdot)$ is
-  $$1-2cx^2+x^2r(x)\qquad\text{with }r(x)\to0\text{ for }x\to0.$$
-  For small $x\ne0$ this lies between $0$ and $1$ if $c>0$, and it is greater than $1$ if $c<0$. We make $\eta$ so small that $x_\pm$ is small enough. $\blacksquare$
+  *Step 5.* After making $r$ and $s$ smaller, $f_\mu(x)\ne x$ for $0<|x|<r$ and $|\mu|<s$. In the same way as in the second step, $f(x,\mu)-x=x\,k(x,\mu)$ with a continuous $k$ and $k(0,0)=\frac{\partial f}{\partial x}(0,0)-1=-2$. So $k\ne0$ near $(0,0)$.
+
+  *Step 6.* Parts (a) and (b) hold. For $x\ne0$ the equation $g(x,\mu)=x$ says $h(x,\mu)=0$, and the third and fifth steps give (a). Since $m''(0)\ne0$ and $m''$ is continuous, after making $r$ smaller $m''$ has the sign of $-\frac ca$ on $(-r,r)$. So $m$ is strictly monotone on $[0,r)$ and on $(-r,0]$, with the value $0$ at $0$ and values of the sign of $-\frac ca$ elsewhere. For $\mu$ of this sign and small $|\mu|$ there is exactly one $x\in(0,r)$ and exactly one $x\in(-r,0)$ with $m(x)=\mu$, and for the other sign there is none. Let $x$ be one of them and $y=f_\mu(x)$. Then $y\ne x$, $f_\mu(y)=g(x,\mu)=x$, and $y$ is close to $0$ when $x$ and $\mu$ are, since $f$ is continuous and $f(0,0)=0$. So $y$ is the other point. $\blacksquare$
 
   *Remarks*
 
-  For every small $a$ the equation $h(a,x)=x$ has the solution $x=0$. But all its solutions near $(0,0)$ together do not form the graph of one function of $a$, since by the fourth step there are three of them on one side of $a=0$. After the division the equation can be solved for $a$. The curve $a=\alpha(x)$ is close to a parabola, so the two points move apart like the square root of $|a|$.
+  For $f(x,\mu)=-(1+\mu)x+x^2$ we have $a=-1$, $A=1$, $B=0$, $c=1$, and $m(x)\approx x^2$: the orbit appears for $\mu>0$, that is, when the slope has passed below $-1$. The proof uses only the second iterate. The same argument applied to $f_\mu^{2^k}$ at a point of period $2^k$ gives the later doublings, when their conditions hold.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true
@@ -43,7 +41,10 @@ proves: top.dynamics.period-doubling
 requires:
 - atom: ana.contract.implicit-function
   capability: apply
-  reason: Solve for the fixed point, and then for the parameter as a function of the point of period two.
+  reason: Solve the reduced equation for the parameter as a function of x.
+- atom: ana.integral.taylor
+  capability: apply
+  reason: Write a function that vanishes at 0 as x times an integral, and expand the second iterate.
 parts:
 - id: idea
   title: The idea
@@ -53,59 +54,64 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Part (a) holds, and we may assume that $p(a)=0$ for all $a$.
-  title: The fixed point
+  output: We have $g(0,\mu)=0$, $\frac{\partial g}{\partial x}(0,\mu)=\bigl(\frac{\partial f}{\partial x}(0,\mu)\bigr)^2$,
+    and at $\mu=0$ $g(x,0)=x-2cx^3+O(x^4)$.
+  title: The second iterate near zero ;
 - id: s2
-  output: The equation for the points with $g(a,g(a,x))=x$ can be divided by $x$, and the quotient $k$ satisfies
-    $k=0$, $k_a=-2\lambda'(0)$, $k_x=0$ and $k_{xx}=-2c$ at $(0,0)$.
-  title: The quotient
+  output: There is a function $h$ with continuous partial derivatives up to the order $3$ such that $g(x,\mu)-x=x\,h(x,\mu)$,
+    and $h(0,0)=0$, $\frac{\partial h}{\partial\mu}(0,0)=-2a$.
+  title: Divide by x
   after:
   - s1
 - id: s3
-  output: There are $\delta,\eta>0$ and a twice continuously differentiable function $\alpha$ on $(-\delta,\delta)$
-    such that for $|x|<\delta$ and $|a|<\eta$ we have $k(a,x)=0$ exactly if $a=\alpha(x)$, and $\alpha(0)=0$, $\alpha'(0)=0$,
-    $\alpha''(0)=-\frac c{\lambda'(0)}$.
-  title: The curve of the points of period two
+  output: There are $r,s>0$ and a function $m:(-r,r)\to(-s,s)$ with continuous second derivative such that for $|x|<r$
+    and $|\mu|<s$ we have $h(x,\mu)=0$ exactly if $\mu=m(x)$.
+  title: Solve for the parameter
   after:
   - s2
 - id: s4
-  output: Part (b) holds.
-  title: Counting
+  output: $m'(0)=0$ and $m''(0)=-\frac{2c}a$.
+  title: The derivatives of the curve
   after:
+  - s1
   - s3
 - id: s5
-  output: Part (c) holds.
-  title: The derivative along the orbit
+  output: After making $r$ and $s$ smaller, $f_\mu(x)\ne x$ for $0<|x|<r$ and $|\mu|<s$.
+  title: No fixed points but zero ;
+- id: s6
+  output: Parts (a) and (b) hold.
+  title: Two points of period two
   after:
   - s3
   - s4
+  - s5
 hypotheses:
-- hypothesis: f is three times continuously differentiable near (0,0)
+- hypothesis: zero is fixed for all parameters
   used_in:
   - s1
   - s2
-  - s3
-- hypothesis: f(0,0) = 0 and the derivative there is -1
+  - s5
+- hypothesis: the slope at zero is minus one
   used_in:
   - s1
-  - s2
-- hypothesis: the derivative of λ at 0 is not 0
+  - s3
+  - s4
+- hypothesis: a is not zero
   used_in:
   - s3
   - s4
-  - s5
-- hypothesis: c is not 0
+- hypothesis: c is not zero
   used_in:
-  - s3
   - s4
-  - s5
+  - s6
 lean:
-  path: lean/Arche/Lessons/IntervalAndLattices/PeriodDoubling.lean
-  declaration: Arche.Lessons.IntervalAndLattices.PeriodDoubling.cert
-  scope: 'Parts (a), (b) and (c) for a function that is three times continuously differentiable near (0,0), with
-    one pair η, δ for (b) and (c), and the limits of both points for a → 0. The five steps are followed: the implicit
-    function theorem (from the certificate of ana.contract.implicit-function) with the higher derivatives one after
-    the other, the translation of the fixed point, the quotient k as an integral with differentiation under the
-    integral, the curve a = α(x), the count by monotony, and the derivative 1 + x k_x along the orbit. Two technical
-    differences: the translated function is first replaced by one that is smooth on the whole plane and agrees with
-    it near the origin, and α is multiplied by a constant so that its second derivative at 0 is 1.'
+  path: lean/Arche/Lessons/DynamicsTwo/PeriodDoubling.lean
+  declaration: Arche.Lessons.DynamicsTwo.PeriodDoubling.certificate
+  scope: 'The statement with all its parts (r, s, m : (-r,r) → (-s,s) C² with m(0) = 0, m''(0) = 0, m''''(0) = -2c/a,
+    (a), and (b) with exactly one solution on each side, exchanged by f_μ, and none for the other sign); partial
+    derivatives are derivatives of sections, a = ∂_μ(∂_x f(0,μ)) at 0, A, B by iteratedDeriv. Differences: f is
+    assumed C⁴ on all of ℝ² rather than near (0,0); the expansion g(x,0) = x - 2cx³ + O(x⁴) of steps 1 and 4 is
+    replaced by the derivatives of order ≤ 3 at 0 (chain rule, and three differentiations of x h(x,0) = g(x,0) -
+    x); step 3 uses Mathlib''s C² implicit function theorem (ContDiffAt.implicitFunction) instead of deriving m''''
+    from m'' = -h_x/h_μ; h and k are the integrals of steps 2 and 5, smooth by Mathlib''s ContDiff.parametric_intervalIntegral;
+    in step 6 the sign of m'' comes from m''(x)/x → m''''(0) instead of the continuity of m''''.'

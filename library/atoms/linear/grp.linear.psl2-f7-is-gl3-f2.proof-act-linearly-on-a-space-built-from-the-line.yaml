@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof B, from the other side: a space of dimension $3$ over $\mathbb{F}_2$ made of subsets of the line.**
+  **Proof, from the other side: a space of dimension $3$ over $\mathbb{F}_2$ made of subsets of the line.**
 
   *Idea.* To map $PSL_2(\mathbb{F}_7)$ into $GL_3(\mathbb{F}_2)$ one needs a three-dimensional space over $\mathbb{F}_2$ on which it acts. The subsets of the eight points of the line form a vector space over $\mathbb{F}_2$ under symmetric difference, of dimension $8$, on which every permutation acts linearly. Inside it there is a subspace of dimension $4$ that $PSL_2(\mathbb{F}_7)$ preserves, and it contains the line spanned by the whole set ([[tech.build-a-set-to-act-on]], [[tech.do-linear-algebra-over-fp]]).
 
@@ -69,8 +69,7 @@ requires:
   reason: Calculate the action of translation, dilation and inversion on the eight points and their subsets.
 - atom: grp.linear.transvections-generate
   capability: apply
-  reason: Generate the projective special linear group over the prime field using the unit translation and
-    inversion.
+  reason: Generate the projective special linear group over the prime field using the unit translation and inversion.
 - atom: grp.linear.rank-nullity
   capability: apply
   reason: Compute the quotient dimension after finding the invariant line spanned by the full set.
@@ -81,3 +80,9 @@ requires:
 - atom: grp.linear.orders-of-simple-psl
   capability: apply
   reason: Compare the two group orders after establishing faithfulness.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearExceptionalIsomorphisms1/Code.lean
+  declaration: Arche.Lessons.Astra.LinearExceptionalIsomorphisms1.Code.certificate
+  scope: Uses indicators over F₂ with pointwise addition for symmetric difference, proves the specific sixteen sets
+    form an invariant code and forms the quotient by constants. Identifies its basis, action, matrices, dimensions,
+    orders and the resulting isomorphism.

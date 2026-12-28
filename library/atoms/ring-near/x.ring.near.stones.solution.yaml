@@ -1,0 +1,66 @@
+id: x.ring.near.stones.solution
+kind: solution
+cluster: ring-near
+status: draft
+title: The matrix is almost all ones modulo two
+gist: Modulo two the matrix has ones outside its diagonal, so it has a minor with twelve rows that is odd, and the
+  rank over the real numbers is twelve.
+body: |-
+  *The argument*
+
+  *Step 1.* We begin with (a). For each $i$ choose a division of the stones other than $i$ into two groups of six with the same weight. Let row $i$ of the matrix $A$ have the entry $0$ at the place $i$, the entry $1$ for the stones of one group and $-1$ for those of the other. If $w$ is the column of the weights and $e$ the column with thirteen ones, then $Aw=0$, and $Ae=0$ because the groups have equal size.
+
+  *Step 2.* Modulo $2$ all entries of $A$ outside the diagonal are $1$, and those on the diagonal are $0$. Let $B$ be the part with the first twelve rows and columns. Modulo $2$ it is $J-I$, where $J$ has only ones. Since $J^2=12J$, we get $(J-I)^2=12J-2J+I$, and this is $I$ modulo $2$. So $(\det B)^2$ is odd, and $\det B$ is odd.
+
+  *Step 3.* So $\det B\ne0$, and by [[lin.rank.minors]] the rank of $A$ over the real numbers is at least $12$. The solutions of $Ax=0$ in $\mathbb R^{13}$ form a space of dimension at most $1$. It contains $e$. So $w$ is a multiple of $e$, and all weights are equal.
+
+  *Step 4.* We solve (b). It is false. The sum of the weights $1,3,5,7,9,11,13$ is $49$. The other six can be divided as follows.
+
+  | Taken away | One group | The other group |
+  | --- | --- | --- |
+  | $1$ | $11,13$ | $3,5,7,9$ |
+  | $3$ | $1,9,13$ | $5,7,11$ |
+  | $5$ | $9,13$ | $1,3,7,11$ |
+  | $7$ | $3,5,13$ | $1,9,11$ |
+  | $9$ | $7,13$ | $1,3,5,11$ |
+  | $11$ | $1,5,13$ | $3,7,9$ |
+  | $13$ | $7,11$ | $1,3,5,9$ |
+
+  Here the groups may have different sizes, so $e$ need not be a solution. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.ring.near.stones
+requires:
+- atom: lin.rank.minors
+  capability: apply
+  reason: A minor other than zero gives a lower bound for the rank.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We begin with (a).
+  title: A matrix
+- id: s2
+  output: Modulo $2$ all entries of $A$ outside the diagonal are $1$, and those on the diagonal are $0$.
+  title: An odd minor
+  after:
+  - s1
+- id: s3
+  output: So $\det B\ne0$, and by [[lin.rank.minors]] the rank of $A$ over the real numbers is at least $12$.
+  title: One solution
+  after:
+  - s1
+  - s2
+- id: s4
+  output: We solve (b).
+  title: Without groups of six
+lean:
+  path: lean/Arche/Lessons/Next/N1Near/Stones.lean
+  declaration: Arche.Lessons.Next.N1Near.Stones.solution
+  scope: (a) for thirteen positive real weights, with the integer matrix A, its 12 by 12 part B equal to J - I modulo
+    2, the identity (J - I)^2 = I modulo 2, the certified theorem on minors and the solution space of dimension
+    at most 1; (b) the seven weights 1, 3, ..., 13 with the table of the prose, checked row by row. The positivity
+    of the weights is a hypothesis that the proof does not use.

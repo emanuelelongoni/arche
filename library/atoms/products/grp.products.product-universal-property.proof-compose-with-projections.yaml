@@ -36,8 +36,7 @@ annotations:
   uses_note:
   - '[[grp.products.direct-product]], [[grp.homs.homomorphism]].'
   packaging:
-  - 'Direct: an explicit construction, then uniqueness from the fact that a pair is determined by its
-    entries.'
+  - 'Direct: an explicit construction, then uniqueness from the fact that a pair is determined by its entries.'
 requires:
 - atom: grp.products.direct-product
   capability: apply
@@ -45,3 +44,10 @@ requires:
 - atom: grp.homs.homomorphism
   capability: apply
   reason: Verify preservation of products for the pair of component maps.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect5/UniversalProperty.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect5.UniversalProperty.maps_into_product
+  scope: 'For arbitrary groups K, G and H: the projections are homomorphisms, the map x to (alpha(x), beta(x)) is
+    a homomorphism with the given projections, it is the only one and even the only map with them, and composing
+    with the projections is a bijection from homomorphisms to pairs of homomorphisms. The steps are those of the
+    text.'

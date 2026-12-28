@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B: $V_4$ is a plane over the field with two elements.**
+  **Proof: $V_4$ is a plane over the field with two elements.**
 
   *Idea.* Writing $V_4$ additively as pairs of bits makes it the vector space $\mathbb{F}_2^2$, and its automorphisms become the invertible $2 \times 2$ matrices, which are counted by choosing a basis.
 
@@ -11,7 +11,7 @@ body: |-
 
   An invertible linear map is fixed by the images of the basis vectors $a, b$, and these images must form a basis. Choose the image of $a$: any of the $3$ non-zero vectors. Choose the image of $b$: a non-zero vector that is not a multiple of the first; over $\mathbb{F}_2$ the only non-zero multiple of a vector is the vector itself, so there are $3 - 1 = 2$ choices. So $|\mathrm{GL}_2(\mathbb{F}_2)| = 3 \times 2 = 6$.
 
-  Each automorphism permutes the three non-zero vectors, and the restriction map $\rho$ of Proof A is a homomorphism into the symmetric group on them. It is injective, because an automorphism fixing $a$ and $b$ is the identity ([[grp.homs.determined-on-generators]]). An injective map between two sets of $6$ elements is a bijection, so $\rho$ is an isomorphism onto a copy of $S_3$. $\blacksquare$
+  Each automorphism permutes the three non-zero vectors, and the restriction map $\rho$ of the table-checking proof is a homomorphism into the symmetric group on them. It is injective, because an automorphism fixing $a$ and $b$ is the identity ([[grp.homs.determined-on-generators]]). An injective map between two sets of $6$ elements is a bijection, so $\rho$ is an isomorphism onto a copy of $S_3$. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/09-automorphisms.md
   first: 370
@@ -34,8 +34,17 @@ requires:
   reason: Use the model of the four-group as two-dimensional vectors with coordinatewise addition modulo two.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: Use additivity and preservation of zero to identify a group homomorphism with a linear map over the
-    two-element field.
+  reason: Use additivity and preservation of zero to identify a group homomorphism with a linear map over the two-element
+    field.
 - atom: grp.homs.determined-on-generators
   capability: apply
   reason: Prove that fixing both basis vectors forces the automorphism to be the identity.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/AutomorphismsOfTheFourGroup.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.AutomorphismsOfTheFourGroup.restriction_by_linear_algebra
+  scope: 'The proposition this proof is attached to, for any group of order 4 and exponent 2: restriction is an
+    isomorphism onto the symmetric group of the three non-identity elements, and every permutation extends uniquely.
+    As in the prose, automorphisms are identified with invertible linear maps of the plane over the field with two
+    elements, these are counted as 3 times 2 images of a basis, and an injective map between sets of six elements
+    is bijective. Injectivity of restriction is read off from all three non-identity elements rather than from a
+    and b alone; Mathlib supplies the isomorphism of the four-group with the plane.'

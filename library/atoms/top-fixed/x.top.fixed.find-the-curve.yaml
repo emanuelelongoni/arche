@@ -1,0 +1,31 @@
+id: x.top.fixed.find-the-curve
+kind: problem
+cluster: top-fixed
+status: draft
+title: The points that still come in
+gist: For a simple map with a saddle the curve of all points that tend to the fixed point can be computed, and it
+  is not the line of the eigenvector.
+body: |-
+  Let $F(x,y)=\bigl(\frac x2,\ 2y+x^2\bigr)$.
+
+  (a) Show that no point $(x,0)$ with $x\ne0$ tends to $(0,0)$ under repetition of $F$.
+
+  (b) Look for a curve $y=cx^2$ that $F$ maps into itself. Which $c$ is possible? Show that this curve consists exactly of the points whose orbits tend to $(0,0)$.
+
+  (c) Find polynomial coordinates in which $F$ is linear.
+
+  (d) Try the same with $G(x,y)=\bigl(\frac x2,\ \frac y4+x^2\bigr)$. What goes wrong?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.hyperbolic-dynamics.stable
+  capability: read
+  reason: Know that the points that come in form a curve tangent to the stable space.
+exercises:
+- atom: top.hyperbolic-dynamics.stable
+  capability: apply
+cue: named
+difficulty:
+- length

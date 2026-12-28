@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 /-!
 Certificate for the claim `m4` of `dev.ana.near.nested.nowhere-to-meet`, stated in the section
-"Four walls and no gap": the way up from dimension to dimension.
+"No gap in the wall": the way up from dimension to dimension.
 
 Of the scalars only completeness is used. Mathlib's theorems on finite-dimensional normed spaces are
 not used, and nothing is compact.

@@ -1,0 +1,51 @@
+id: comb.chains.sperner-equality.proof
+kind: proof
+cluster: comb-chains
+status: draft
+title: Every way up must meet the family
+gist: Equality in the count of full chains means that every full chain meets the family, and then two neighbouring
+  sets of the same size are both members or neither is.
+body: |-
+  *The argument*
+
+  A *full chain* is a chain $\varnothing\subset\{e_1\}\subset\{e_1,e_2\}\subset\cdots\subset\{1,\ldots,n\}$ in which one element is added at a time. There are $n!$ of them, and $|S|!\,(n-|S|)!$ pass through a given set $S$.
+
+  *Step 1.* Every member of $\mathcal F$ has $\frac n2$ elements if $n$ is even and $\frac{n-1}2$ or $\frac{n+1}2$ if $n$ is odd, and every full chain contains a member of $\mathcal F$. By the first step of [[comb.order.sperner.proof-by-random-chains]] the sum of $\binom n{|S|}^{-1}$ over all $S\in\mathcal F$ is at most $1$. Each term is at least $\binom n{\lfloor n/2\rfloor}^{-1}$, and there are $\binom n{\lfloor n/2\rfloor}$ terms. So all terms have this least value and the sum is $1$. The largest binomial coefficients $\binom nk$ are those with the values of $k$ named above. No full chain contains two members, so $\sum_{S\in\mathcal F}|S|!\,(n-|S|)!=n!$ is the number of full chains with a member. These are all full chains.
+
+  *Step 2.* The claim holds for even $n$. All members have $\frac n2$ elements, and there are as many members as sets of this size.
+
+  *Step 3.* The claim holds for $n=2m+1$. Suppose that $\mathcal F$ contains some sets with $m$ elements and does not contain others. One gets from a set with $m$ elements to any other one by replacing one element at a time. So there are sets $S\in\mathcal F$ and $S'\notin\mathcal F$ with $m$ elements for which $T=S\cup S'$ has $m+1$ elements. Since $T$ contains $S$, it is not in $\mathcal F$. A full chain through $S'$ and $T$ contains no other sets with $m$ or $m+1$ elements, so it contains no member of $\mathcal F$. This contradicts the first step. So $\mathcal F$ contains all sets with $m$ elements or none. In both cases all members have the same size, since every set with $m+1$ elements contains one with $m$ elements. By their number they are all sets of this size. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.chains.sperner-equality
+requires:
+- atom: comb.order.sperner.proof-by-random-chains
+  capability: apply
+  reason: Its first step bounds a sum over the members, and its count of full chains is used again.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every member of $\mathcal F$ has $\frac n2$ elements if $n$ is even and $\frac{n-1}2$ or $\frac{n+1}2$
+    if $n$ is odd, and every full chain contains a member of $\mathcal F$.
+  title: Sizes and full chains
+- id: s2
+  output: The claim holds for even $n$.
+  title: Even n
+  after:
+  - s1
+- id: s3
+  output: The claim holds for $n=2m+1$.
+  title: Odd n
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N7Chains/Sperner.lean
+  declaration: Arche.Lessons.Next.N7Chains.Sperner.equality
+  scope: The full statement for every n >= 0, by the three steps of the prose. A full chain is given by the order
+    in which the elements are added, that is, by a permutation, and the inequality for the sum over the family is
+    the certified first step of the proof by random chains. The sum is taken over |S|!(n-|S|)! and not over the
+    inverse binomial coefficients, which is the same inequality multiplied by n!.

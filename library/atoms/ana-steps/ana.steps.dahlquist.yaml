@@ -1,0 +1,19 @@
+id: ana.steps.dahlquist
+kind: statement
+cluster: ana-steps
+status: draft
+title: Dahlquist's theorem
+gist: A method that remembers converges exactly if it is consistent and its own recursion stays bounded.
+body: An explicit linear method with $m$ steps is convergent if and only if it is consistent and satisfies the root
+  condition.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.steps.multistep
+  capability: prove
+  reason: The definition of the methods, of the two conditions and of convergence.
+- atom: ana.steps.recursion-bounded
+  capability: read
+  reason: The root condition says that the recursion without a right side stays bounded.

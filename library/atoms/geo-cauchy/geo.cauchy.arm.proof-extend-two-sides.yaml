@@ -1,0 +1,56 @@
+id: geo.cauchy.arm.proof-extend-two-sides
+kind: proof
+cluster: geo-cauchy
+status: draft
+title: Cut off a side by extending its neighbours
+gist: Extend two sides of the old polygon until they meet. Then the old distance is a difference of two distances from
+  one point, and the triangle inequality bounds the new distance.
+body: |-
+  *The idea*
+
+  Let $n\ge4$; for $n=3$ the law of cosines is enough. Extend the side $p_np_1$ beyond $p_1$ and the side $p_3p_2$ beyond $p_2$ until they meet in a point $N$. Then $|p_1p_n|=|Np_n|-|Np_1|$. Opening the arm at $p_2$ makes $|Np_1|$ smaller, by the law of cosines in one triangle. Opening it at the other joints makes $|Np_n|$ larger, by the lemma for the polygon $N,p_3,\ldots,p_n$ with one corner less. The new polygon has a corresponding point $N'$ on the extension of $p'_3p'_2$, and so
+  $$|p'_1p'_n|\ge|N'p'_n|-|N'p'_1|\ge|Np_n|-|Np_1|=|p_1p_n|.$$
+
+  *The argument*
+
+  *Step 1.* The new polygon satisfies the hypotheses of [[geo.cauchy.arm-any-chain]]. Its corners are unit vectors in $E=\mathbb R^3$. By assumption its sides except the last one are as long as those of $p_1,\ldots,p_n$, and $\alpha_i\le\alpha'_i$ for $2\le i\le n-1$. The convexity of the new polygon is not needed.
+
+  *Step 2.* The arm lemma holds. The conclusion of [[geo.cauchy.arm-any-chain]] is the inequality $|p_1p_n|\le|p'_1p'_n|$, with equality only if $\alpha_i=\alpha'_i$ for $2\le i\le n-1$. Its proof carries out the idea above: it shows that $N$ exists and that $N,p_3,\ldots,p_n$ is convex. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+proves: geo.cauchy.arm
+requires:
+- atom: geo.cauchy.arm-any-chain
+  capability: apply
+  reason: The same inequality for every second chain, proved by extending two sides.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The new polygon satisfies the hypotheses of [[geo.cauchy.arm-any-chain]].
+  title: A polygon is a chain
+- id: s2
+  output: The arm lemma holds.
+  title: The conclusion
+  after:
+  - s1
+hypotheses:
+- hypothesis: The first polygon is convex
+  used_in:
+  - s2
+- hypothesis: The sides $p_ip_{i+1}$ and $p'_ip'_{i+1}$ are equally long for $i\le n-1$
+  used_in:
+  - s1
+- hypothesis: $\alpha_i\le\alpha'_i$ for $2\le i\le n-1$
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Illuminations/ArmAnyChain.lean
+  declaration: Arche.Lessons.Illuminations.ArmAnyChain.arm
+  scope: The whole of geo.cauchy.arm, the inequality and the case of equality, as a special case of arm_any_chain in
+    the same file. Of the second polygon only the unit length of its corners is used, not its convexity.

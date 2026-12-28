@@ -1,0 +1,69 @@
+id: nt.irrational.exponential.proof
+kind: proof
+cluster: nt-irrational
+status: draft
+title: A polynomial that is flat at both ends
+gist: The integral of the exponential function times a polynomial that vanishes at both ends to a high order is
+  a combination of one and the power of e with integer coefficients.
+body: |-
+  *The idea*
+
+  If $e^s=\frac pq$, then every number $ae^s-b$ with integers $a,b$ is a multiple of $\frac1q$. So one looks for such numbers that are small and not $0$. Multiplied by $n!$, what the first $n$ terms of the series leave does not tend to $0$ for $s\ge2$. An integral gives better numbers.
+
+  *The argument*
+
+  *Step 1.* It is enough to show that $e^s$ is irrational for integers $s\ge1$. If $r=\frac st$ with integers $s\ne0$ and $t\ge1$ and $e^r$ is rational, then $e^s=(e^r)^t$ is rational too, and so is $e^{-s}$.
+
+  *Step 2.* For $n\ge1$ let $f(x)=\frac{x^n(1-x)^n}{n!}$. Then all numbers $f^{(j)}(0)$ and $f^{(j)}(1)$ with $j\ge0$ are integers. The polynomial $n!f$ has integer coefficients and only the powers $x^n,\ldots,x^{2n}$. So $f^{(j)}(0)$ is $0$ for $j<n$, and it is an integer times $\frac{j!}{n!}$ for $j\ge n$. Since $f(1-x)=f(x)$, the values at $1$ are the same up to signs.
+
+  *Step 3.* Let $s\ge1$ be an integer and
+  $$F=s^{2n}f-s^{2n-1}f'+s^{2n-2}f''-\cdots+f^{(2n)}.$$
+  Then $s^{2n+1}\int_0^1f(x)e^{sx}\,dx=F(1)e^s-F(0)$ with integers $F(0),F(1)$. In $F'+sF$ all members cancel except $s^{2n+1}f$, because $f^{(2n+1)}=0$. So $(Fe^{sx})'=s^{2n+1}fe^{sx}$. The values of $F$ are integers by the second step.
+
+  *Step 4.* The number $e^s$ is irrational for every integer $s\ge1$. Suppose that $e^s=\frac pq$ with integers $p,q\ge1$. Then $q\bigl(F(1)e^s-F(0)\bigr)$ is an integer for every $n$. It is positive, because the integrand is positive for $0<x<1$. But $f\le\frac1{n!}$ on $[0,1]$, so it is at most $q\,\frac{s^{2n+1}e^s}{n!}$. This is less than $1$ for large $n$. With the first step this proves (a).
+
+  *Step 5.* If $r>0$ is rational and $r\ne1$, then $\ln r$ is irrational. Otherwise $\ln r$ is a rational number different from $0$, and $e^{\ln r}=r$ would be irrational by (a). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.irrational.exponential
+relations:
+- relation: generalises
+  target: nt.approx.e.proof-by-an-integral
+  reason: For the exponent one it is the proof for e.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to show that $e^s$ is irrational for integers $s\ge1$.
+  title: It is enough to treat positive integers
+- id: s2
+  output: For $n\ge1$ let $f(x)=\frac{x^n(1-x)^n}{n!}$.
+  title: The derivatives at the ends are integers
+- id: s3
+  output: Let $s\ge1$ be an integer and $F=s^{2n}f-s^{2n-1}f'+s^{2n-2}f''-\cdots+f^{(2n)}$.
+  title: The integral is a combination with integer coefficients
+  after:
+  - s2
+- id: s4
+  output: The number $e^s$ is irrational for every integer $s\ge1$.
+  title: The integral is too small
+  after:
+  - s1
+  - s3
+- id: s5
+  output: If $r>0$ is rational and $r\ne1$, then $\ln r$ is irrational.
+  title: Logarithms
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N5Irrational/Exponential.lean
+  declaration: Arche.Lessons.Next.N5Irrational.Exponential.exponential
+  scope: 'Parts (a) and (b): e^r is irrational for every rational r ≠ 0, and ln r is irrational for every rational
+    r > 0 with r ≠ 1. The proof has the five steps of the prose, with f = x^n(1-x)^n/n!, the integer derivatives
+    at both ends, the alternating sum F and the integral s^(2n+1)∫f e^(sx) = F(1)e^s - F(0); the theorem of Lindemann
+    and Weierstrass is not used. The paragraph "The idea" is not formalised.'

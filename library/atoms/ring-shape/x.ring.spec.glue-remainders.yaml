@@ -1,0 +1,28 @@
+id: x.ring.spec.glue-remainders
+kind: problem
+cluster: ring-shape
+status: draft
+title: Three gluings
+gist: Glue a rational function that is a polynomial after two multiplications, two remainders, and two fractions
+  for which the first attempt fails.
+body: |-
+  (a) Let $K$ be a field and let $r$ be a rational function in $X$ over $K$ such that $X^5r$ and $(1-X)^5r$ are polynomials. Show that $r$ is a polynomial. Write $r$ as a combination of the two given polynomials.
+
+  (b) In the ring $\mathbb Z/6$ describe the rings of fractions with the powers of $2$ and with the powers of $3$ as denominators. What does [[ring.spec.glue]] say for $f_1=2$ and $f_2=3$?
+
+  (c) Let $R=\mathbb Z[X]/(6X)$. The fraction $\frac X2$ is given on $D(2)$ and the fraction $\frac03$ on $D(3)$. Show that they agree on $D(6)$. Somebody uses $1=(-1)\cdot2+1\cdot3$ and glues them to $(-1)\cdot X+1\cdot0=-X$. Show that this is wrong. Find the element that belongs to the two fractions.
+
+  *Hint for (a).* Expand $(X+(1-X))^9$.
+
+  *Hint for (b).* Where is $6$ invertible?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.glue
+  capability: apply
+  reason: Fractions that agree on the overlaps come from one element.
+cue: hinted
+difficulty:
+- idea

@@ -1,0 +1,21 @@
+id: grp.renaming.false-class-sums
+kind: refuted-claim
+cluster: grp-renaming
+status: draft
+title: Do the sizes of the classes always show that the group is simple?
+gist: It is claimed that in every alternating group from degree five on no sum of class sizes with the class of
+  the identity divides the order, except the trivial ones.
+body: Let $n\ge5$, and let $U$ be a union of conjugacy classes of $A_n$ that contains $e$. If $|U|$ divides $|A_n|$,
+  then $U=\{e\}$ or $U=A_n$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.normal-iff-union-of-classes
+  capability: read
+  reason: A normal subgroup is a union of classes, so its order is such a sum.
+relations:
+- relation: contrasts-with
+  target: grp.permutations.a5-simple
+  reason: In degree five this is a proof, and it also works for the degrees six, seven and eight.

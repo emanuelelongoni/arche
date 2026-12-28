@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A that an index below $p$ forces normality: the order is forced.**
+  **Proof that an index below $p$ forces normality: the order is forced.**
 
   *Idea.* A divisor of $m$ that is $1$ modulo $p$ and larger than $1$ is at least $p + 1$, and $m$ is too small to have one.
 
@@ -27,5 +27,11 @@ annotations:
 requires:
 - atom: grp.sylow.forced-means-normal
   capability: apply
-  reason: The bound on the prime-to-p factor leaves only one eligible count, so the Sylow subgroup is
-    unique and normal.
+  reason: The bound on the prime-to-p factor leaves only one eligible count, so the Sylow subgroup is unique and
+    normal.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/ForcedOrders.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.ForcedOrders.index_below_p_by_counting
+  scope: For every order p^a m with a at least 1 and 1 <= m < p, there is exactly one Sylow p-subgroup and it is
+    normal; that p does not divide m is proved, not assumed. As in the prose, a divisor of m that is 1 modulo p
+    and larger than 1 would exceed m, so the order is forced and the preceding theorem applies.

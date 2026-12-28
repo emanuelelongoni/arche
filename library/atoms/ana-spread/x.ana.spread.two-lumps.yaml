@@ -1,0 +1,30 @@
+id: x.ana.spread.two-lumps
+kind: problem
+cluster: ana-spread
+status: draft
+title: When do two warm places become one?
+gist: Follow the sum of two bells, and find the moment at which the valley between them disappears.
+body: |-
+  Let $K_t(x)=\frac1{\sqrt{4\pi t}}e^{-x^2/(4t)}$. At the time $0$ the same amount of heat is put at the points $-1$ and $1$ of a long rod, so that the temperature is $u(x,t)=K_t(x-1)+K_t(x+1)$ for $t>0$.
+
+  (a) When is it warmest at the point $0$?
+
+  (b) For which $t$ has $u(\cdot,t)$ two warmest places, and for which $t$ only one?
+
+  (c) The two moments are the same. Why?
+
+  (d) If all heat had been put at $0$, the temperature would be $2K_t(x)$. How large is the quotient of the two temperatures at $x=0$ for $t=25$?
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+requires:
+- atom: ana.pde.heat-kernel
+  capability: read
+  reason: Know the bell of heat.
+exercises:
+- atom: ana.pde.heat-kernel
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

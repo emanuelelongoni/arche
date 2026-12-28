@@ -1,0 +1,31 @@
+id: prob.independence.false-disjoint.witness
+kind: witness
+cluster: prob-independence
+status: draft
+title: Heads and tails
+gist: If heads has come, tails has not, and this is all that one can know about tails.
+body: |-
+  Toss a fair coin once. Let $A$ be heads and $B$ tails. They have no outcome in common. But $P(A\cap B)=0$, and $P(A)P(B)=\frac14$.
+
+  *What is true*
+
+  Events $A$ and $B$ without a common outcome are independent if and only if one of them has the chance $0$, because $P(A\cap B)=0$ and independence means $P(A)P(B)=0$. The tempting argument mixes up two pictures. In a drawing of sets, disjoint sets lie apart. In the drawing for independence, $A$ is a band of the square from top to bottom, $B$ is a band from left to right, and they cross.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: prob.independence.false-disjoint
+requires:
+- atom: prob.independence.false-disjoint
+  capability: read
+  reason: Two events of one toss are put into this claim.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N12Independence/SumSeven.lean
+  declaration: Arche.Lessons.Next.N12Independence.SumSeven.heads_and_tails
+  scope: 'The fair coin: heads and tails are disjoint, P(A∩B)=0, P(A)P(B)=1/4, they are not independent in the sense
+    of the indicator variables, and the general claim is false. The first sentence of "What is true" (disjoint events
+    are independent if and only if one has the chance 0) is the separate theorem what_is_true. The remarks on the
+    two drawings are not formalised.'

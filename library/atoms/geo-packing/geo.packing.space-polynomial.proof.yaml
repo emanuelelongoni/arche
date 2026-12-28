@@ -1,0 +1,107 @@
+id: geo.packing.space-polynomial.proof
+kind: proof
+cluster: geo-packing
+status: draft
+title: Cut the interval until all coefficients are positive
+gist: Written in powers of the distances from the two ends of a short interval, each polynomial has only positive
+  coefficients.
+body: |-
+  *The idea*
+
+  Let $p$ be a polynomial of degree at most $9$ and $u<v$. With $x=\frac{t-u}{v-u}$ there are unique numbers $b_0,\ldots,b_9$ with
+  $$p(t)=\sum_{i=0}^9\binom9ib_i\,x^i(1-x)^{9-i} .$$
+  If all $b_i$ are positive, then $p>0$ on $[u,v]$, because there $x$ and $1-x$ are not negative and not both $0$. The numbers $b_i$ are found by exact calculation with fractions: if $p(u+(v-u)x)=\sum_jc_jx^j$, then $b_i=\sum_{j\le i}\binom ij\binom9j^{-1}c_j$. For a polynomial that is positive on an interval this test succeeds as soon as the interval is cut into sufficiently short pieces. Here four and three pieces are enough.
+
+  *The argument*
+
+  *Step 1.* The formula for $F$ holds, and $F(1)=1095$. From $(n+1)P_{n+1}=(2n+1)tP_n-nP_{n-1}$ one gets
+  $$\begin{aligned}P_2&=\tfrac12(3t^2-1),\qquad P_3=\tfrac12(5t^3-3t),\qquad P_4=\tfrac18(35t^4-30t^2+3),\\P_9&=\tfrac1{128}(12155t^9-25740t^7+18018t^5-4620t^3+315t).\end{aligned}$$
+  Add. The coefficients have the sum $105+186+368+182+209+45=1095$.
+
+  *Step 2.* Part (a) holds. Since $2\cdot29^2=1682>1681=41^2$, we have $\frac1{\sqrt2}<\frac{29}{41}$. It is enough to show $-128F>0$ on $[-\frac{29}{41},\frac12]$. The table gives the $b_i$ for $-128F$ on four pieces, rounded down.
+
+  | $u$ | $v$ | $b_0$ | $b_1$ | $b_2$ | $b_3$ | $b_4$ | $b_5$ | $b_6$ | $b_7$ | $b_8$ | $b_9$ |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | $-\frac{29}{41}$ | $-\frac{5}{12}$ | 5.4 | 1216 | 1646 | 1536 | 1159 | 726 | 362 | 123 | 12 | 6.7 |
+  | $-\frac{5}{12}$ | $-\frac{1}{8}$ | 6.7 | 0.8 | 100 | 281 | 491 | 671 | 780 | 799 | 739 | 626 |
+  | $-\frac{1}{8}$ | $\frac{1}{20}$ | 626 | 558 | 472 | 372 | 267 | 167 | 82 | 24 | 1.1 | 19 |
+  | $\frac{1}{20}$ | $\frac{1}{2}$ | 19 | 68 | 394 | 1112 | 2237 | 3567 | 4622 | 4720 | 3290 | 12 |
+
+  *Step 3.* Part (b) holds. Since $2\cdot12^2=288<289=17^2$, we have $\frac{12}{17}<\frac1{\sqrt2}$. It is enough to look at $[\frac{12}{17},1]$. The next three tables belong to $128(270-g)$, $128(q_2-g)$ and $128(q_3-g)$, rounded down.
+
+  | $u$ | $v$ | $b_0$ | $b_1$ | $b_2$ | $b_3$ | $b_4$ | $b_5$ | $b_6$ | $b_7$ | $b_8$ | $b_9$ |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | $\frac{12}{17}$ | $\frac{9}{10}$ | 34618 | 33830 | 32698 | 31150 | 29121 | 26566 | 23475 | 19909 | 16035 | 12184 |
+  | $\frac{9}{10}$ | $\frac{12}{13}$ | 12184 | 11726 | 11268 | 10812 | 10357 | 9904 | 9453 | 9007 | 8564 | 8126 |
+  | $\frac{12}{13}$ | $1$ | 8126 | 6668 | 5265 | 3946 | 2745 | 1701 | 860 | 276 | 8.7 | 128 |
+
+  | $u$ | $v$ | $b_0$ | $b_1$ | $b_2$ | $b_3$ | $b_4$ | $b_5$ | $b_6$ | $b_7$ | $b_8$ | $b_9$ |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | $\frac{12}{17}$ | $\frac{9}{10}$ | 63 | 732 | 1319 | 1751 | 1964 | 1911 | 1584 | 1043 | 455 | 152 |
+  | $\frac{9}{10}$ | $\frac{12}{13}$ | 152 | 115 | 83 | 56 | 34 | 17 | 7.6 | 4.7 | 9.8 | 23 |
+  | $\frac{12}{13}$ | $1$ | 23 | 69 | 211 | 478 | 904 | 1529 | 2398 | 3564 | 5088 | 7040 |
+
+  | $u$ | $v$ | $b_0$ | $b_1$ | $b_2$ | $b_3$ | $b_4$ | $b_5$ | $b_6$ | $b_7$ | $b_8$ | $b_9$ |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | $\frac{12}{17}$ | $\frac{9}{10}$ | 94 | 1105 | 1959 | 2585 | 2917 | 2910 | 2557 | 1915 | 1152 | 600 |
+  | $\frac{9}{10}$ | $\frac{12}{13}$ | 600 | 534 | 471 | 412 | 357 | 307 | 262 | 224 | 192 | 168 |
+  | $\frac{12}{13}$ | $1$ | 168 | 87 | 91 | 209 | 475 | 927 | 1612 | 2582 | 3899 | 5632 |
+
+  *Step 4.* Part (c) holds. For the three pairs the sums of $q_2$ are
+  $$3148-2225\sqrt2<2,\qquad3148+\tfrac{975}2\sqrt3-\tfrac{2225}4\bigl(\sqrt6+3\sqrt2\bigr)<270,\qquad4123-2225\sqrt3<270 .$$
+  For the three triples the sums of $q_3$ are
+  $$2814-\tfrac{3975}2\sqrt2<4,\qquad\tfrac{30226}9-\tfrac{6625}3\sqrt2<236,\qquad3514-1325\sqrt6<269 .$$
+  The numerical bounds follow from $1.4142<\sqrt2$, $1.732<\sqrt3<1.7321$ and $2.4494<\sqrt6$. $\blacksquare$
+
+  *Remarks*
+
+  The numbers leave little room. The two parabolas and the number $270$ come close to $g$: the smallest differences are about $0.08$, $1.0$ and $0.8$. And $F(\frac12)$ is about $-0.09$. The coefficients of $F$ were found by linear programming and then rounded to whole numbers.
+source:
+  path: docs/commissions/atoms-2026-12/o-touching-balls.md
+  original: true
+references: []
+proves: geo.packing.space-polynomial
+requires:
+- atom: geo.packing.space-polynomial
+  capability: read
+  reason: Know the claims.
+- atom: ana.approx.legendre
+  capability: apply
+  reason: Compute the polynomials by the recursion.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The coefficients
+  output: The formula for $F$ holds, and $F(1)=1095$.
+- id: s2
+  title: Negative in the middle
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: Below a number and two parabolas
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s4
+  title: The corners
+  output: Part (c) holds.
+hypotheses:
+- hypothesis: $-\frac1{\sqrt2}\le t\le\frac12$ in (a)
+  used_in:
+  - s2
+- hypothesis: $\frac1{\sqrt2}\le a\le1$ in (b)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Astra/GeoPackingOTouchingBalls1/Space.lean
+  declaration: Arche.Lessons.Astra.GeoPackingOTouchingBalls1.Space.certificate
+  scope: Full Legendre expansion and value at one, strict interval inequalities from positive Bernstein coefficients
+    on the same subdivisions, and all six quadratic sum bounds. Binomial factors and positive scalings are absorbed
+    into the exact coefficients.

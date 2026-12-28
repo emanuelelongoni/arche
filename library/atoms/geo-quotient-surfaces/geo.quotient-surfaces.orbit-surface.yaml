@@ -1,0 +1,43 @@
+id: geo.quotient-surfaces.orbit-surface
+kind: definition
+cluster: geo-quotient-surfaces
+status: draft
+title: The surface of the orbits, and its resolutions
+gist: Points of the complex plane that a finite group exchanges become one point, and the only corner that arises is
+  repaired by putting curves in its place.
+body: |-
+  Let $G$ be a finite subgroup of $SU(2)$ with more than one element. It acts on $\mathbb C^2$. We write $\mathbb C^2/G$ for the set of the orbits, with the topology in which a set of orbits is open if its union is open in $\mathbb C^2$. This space is Hausdorff, since $G$ is finite.
+
+  A *complex surface* is a Hausdorff space with charts that are homeomorphisms from open sets to open sets of $\mathbb C^2$, whose domains cover the space, and for which all changes of coordinates are holomorphic.
+
+  *Away from $0$ the orbits form a complex surface.* A matrix $g\in G$ is diagonal in a suitable orthonormal basis, with entries $\zeta$ and $\zeta^{-1}$. If $gv=v$ for some $v\ne0$, one entry is $1$, so both are, and $g=e$. So every $v\ne0$ has a ball around it whose images under the elements of $G$ are disjoint, and this ball is mapped homeomorphically to an open set of orbits. The inverses of these maps are the charts. Two of them differ by an element of $G$, which is holomorphic.
+
+  A *line* in a complex surface $X$ is the image of an injective holomorphic map $\mathbb P^1\to X$ whose derivative is nowhere $0$. Two lines *cross* at $q$ if there are coordinates $(a,b)$ near $q$, with $q$ at $a=b=0$, in which one line is $a=0$ and the other is $b=0$.
+
+  A *resolution* of $\mathbb C^2/G$ is a complex surface $X$ with a continuous map $\pi:X\to\mathbb C^2/G$ such that
+
+  - (a) the preimage of every compact set is compact,
+  - (b) outside $\pi^{-1}(0)$ the map $\pi$ is a bijection to the orbits different from $0$, holomorphic in both directions,
+  - (c) $\pi^{-1}(0)$ is a union of finitely many lines. Two of them have at most one common point and cross there, and no point lies on three of them.
+
+  The *net* of the resolution has a knot for each line and a thread between two knots if the lines cross.
+
+  *Orders.* Let $F\ne0$ be a polynomial on $\mathbb C^2$ that does not change under $G$. It is a function on $\mathbb C^2/G$. The function $F\circ\pi$ on $X$ is continuous, and outside the lines it is holomorphic. So it is holomorphic everywhere: near a point of a line it is holomorphic in each of two coordinates when the other one is fixed, because a continuous function of one variable that is holomorphic except at one point is holomorphic there too, and because a uniform limit of holomorphic functions is holomorphic. Near a point of a line $E$ that lies on no other line let $E$ be given by $b=0$. The largest $v$ for which $b^v$ divides $F\circ\pi$ there is the same at all these points of $E$, because they form a connected set and nearby points have the same $v$. It is called the *order* of $F$ along $E$ and written $v_E(F)$.
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+requires:
+- atom: geo.blow-ups.blow-up
+  capability: read
+  reason: See the first case of a point that is replaced by a line.
+- atom: ana.several-complex.cauchy
+  capability: read
+  reason: Know that a continuous function that is holomorphic in each variable is holomorphic.
+- atom: grp.actions.orbit-counting
+  capability: read
+  reason: Know group actions and orbits.
+relations:
+- relation: illuminates
+  target: geo.riemann-surfaces.surface
+  reason: The same definition with two complex coordinates in place of one.

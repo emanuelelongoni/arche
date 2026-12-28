@@ -1,0 +1,59 @@
+id: x.prob.independence.before-the-six.solution
+kind: solution
+cluster: prob-independence
+status: draft
+title: Three on average, not three and a half
+gist: Who stops before the six must have seen it coming.
+body: |-
+  *The answer*
+
+  (a) $E(\tau)=6\bigl(1-(\frac56)^n\bigr)$, and the sum has the expectation $21\bigl(1-(\frac56)^n\bigr)$. (b) $3\,E(\sigma)=15\bigl(1-(\frac56)^n\bigr)$. (c) Because $\sigma$ is not a stopping time.
+
+  *The argument*
+
+  Let $q=\frac56$.
+
+  *Step 1.* The results in (a) hold. Throw $t\le n$ takes place exactly if there is no six among the first $t-1$ throws, with the chance $q^{t-1}$. By [[prob.chance.tail-sum]] $E(\tau)=1+q+\cdots+q^{n-1}=6(1-q^n)$. Whether $\tau\le t$ is known after $t$ throws. So [[prob.independence.stopped-sum]] applies with $\mu=\frac72$.
+
+  *Step 2.* The result in (b) holds. Throw $t$ is among the first $\sigma$ exactly if the first $t$ throws show no six. So $P(\sigma\ge t)=q^t$ and $E(\sigma)=q+\cdots+q^n=5(1-q^n)$. The number thrown at $t$ contributes to the sum only if it is one of $1,\ldots,5$ and there was no six before. By [[prob.independence.product]] this contributes $\frac{1+2+3+4+5}6\cdot q^{t-1}=\frac52q^{t-1}=3q^t$ to the expectation. The sum over $t\le n$ is $3E(\sigma)$.
+
+  *Step 3.* The rule $\sigma$ is not a stopping time. The event $\sigma\le0$ means that the first throw is a six, and it is not determined before the first throw. Given that a throw counts, it is not a six, and so its mean is $3$ and not $\frac72$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.prob.independence.before-the-six
+requires:
+- atom: prob.independence.stopped-sum
+  capability: apply
+  reason: It needs a rule that is decided by the throws so far.
+- atom: prob.chance.tail-sum
+  capability: apply
+  reason: It gives the mean number of throws.
+- atom: prob.independence.product
+  capability: apply
+  reason: What is thrown now is independent of whether there was a six before.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The results in (a) hold.
+  title: Until the six
+- id: s2
+  output: The result in (b) holds.
+  title: Before the six
+- id: s3
+  output: The rule $\sigma$ is not a stopping time.
+  title: No stopping time
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N12Independence/BeforeTheSix.lean
+  declaration: Arche.Lessons.Next.N12Independence.BeforeTheSix.before_the_six
+  scope: All three parts for every n >= 1, on the space of all sequences of n equally likely throws. Part (a) uses
+    the tail sum and the theorem on stopped sums, part (b) adds the contributions 5/2 q^(t-1) of the single throws.
+    For (c) it is proved that the event sigma <= 0 says that the first throw is a six, that sigma is not a stopping
+    time, that the mean of a throw that counts is 3, and that the mean sum differs from 7/2 E(sigma).

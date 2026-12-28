@@ -1,0 +1,29 @@
+id: chem.shapes.two-forms
+kind: statement
+cluster: chem-shapes
+status: draft
+title: Exactly two forms make an octahedron
+gist: Six equal places in space that allow just two forms with two equal changes are the corners of a regular octahedron.
+body: |-
+  Let $P$ be a set of six places in space. Suppose that
+
+  (i) every place can be taken to every other by a symmetry of $P$, and
+
+  (ii) with two equal changes there are exactly two forms, up to mirror images.
+
+  Then $P$ is the set of corners of a regular octahedron.
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+requires:
+- atom: chem.shapes.forms
+  capability: apply
+  reason: Condition (ii) says that the symmetries sort the fifteen pairs into two classes.
+relations:
+- relation: generalises
+  target: chem.shapes.one-form
+  reason: There one class of pairs forces four places into a tetrahedron. Here two classes force six into an octahedron.
+- relation: contrasts-with
+  target: chem.shapes.six-alike
+  reason: With three classes of pairs the shape is not determined.

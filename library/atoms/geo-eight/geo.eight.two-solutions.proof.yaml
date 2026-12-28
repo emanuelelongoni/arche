@@ -1,0 +1,102 @@
+id: geo.eight.two-solutions.proof
+kind: proof
+cluster: geo-eight
+status: draft
+title: Compute with the two basic maps
+gist: The first function produces a polynomial of degree two with periodic coefficients, whose second difference
+  is what is wanted, and for the second one three permutations suffice.
+body: |-
+  *The idea*
+
+  The second difference $\Phi(z+1)-2\Phi(z)+\Phi(z-1)$ of $z^2$ is $2$, and that of $z$ and of $1$ is $0$. So one looks for a function $\Phi$ that is a polynomial of degree two in $z$ with periodic coefficients. The correction of $E_2$ produces such a function if $E_2$ occurs twice.
+
+  *The argument*
+
+  *Step 1.* Let $A=E_2E_4-E_6$, $P=\frac{AE_4}\Delta$ and $Q=\frac{E_4^2}\Delta$. Then
+  $$\Phi_+(z)=z^2\varphi(z)-\frac{12i}\pi zP(z)-\frac{36}{\pi^2}Q(z).$$
+  By [[nt.modforms.eisenstein-two]] $A(-\frac1z)=\bigl(z^2E_2+\frac{6z}{\pi i}\bigr)z^4E_4-z^6E_6=z^6A+\frac{6z^5}{\pi i}E_4$, where the functions on the right side are taken at $z$. Square this, divide by $\Delta(-\frac1z)=z^{12}\Delta(z)$, and multiply by $z^2$. The coefficients are $2\cdot\frac6{\pi i}=-\frac{12i}\pi$ and $\bigl(\frac6{\pi i}\bigr)^2=-\frac{36}{\pi^2}$.
+
+  *Step 2.* The function $\varphi$ satisfies the conditions with $\varepsilon=1$, and $\Phi_+$ satisfies the additional bound. The functions $\varphi$, $P$, $Q$ have the period $1$. The second difference of $z^2\varphi$ is $\bigl((z+1)^2-2z^2+(z-1)^2\bigr)\varphi=2\varphi$, that of $zP$ is $0$, and that of $Q$ is $0$. The power series are
+  $$A=720q+\cdots,\quad\Delta=q-24q^2+\cdots,\quad\varphi=720^2q+\cdots,\quad P=720+\cdots,\quad Q=\frac1q+504+\cdots,$$
+  because $240-24+504=720$ and $480+24=504$. As $\Delta$ has no zeros, $\frac\varphi q$, $P$ and $qQ$ are holomorphic functions of $q$ for $|q|<1$, and so bounded for $|q|\le e^{-\pi}$. So $|\varphi|\le Ce^{-2\pi\operatorname{Im}z}$ for $\operatorname{Im}z\ge\frac12$. In the same region $|P|\le C$ and $|Q|\le Ce^{2\pi\operatorname{Im}z}$. With the first step this gives the bound for $\Phi_+$.
+
+  *Step 3.* The function $\psi$ satisfies the conditions with $\varepsilon=-1$, the formula for $\Phi_-$ in (b) holds, and $\Phi_-$ satisfies the additional bound. By [[nt.modforms.level-two]] (b)
+  $$\psi(z+1)=128\Bigl(\frac{W-U}{V^2}+\frac{-U-V}{W^2}\Bigr)=-\psi(z),$$
+  $$-z^2\psi\Bigl(-\frac1z\Bigr)=-z^2\cdot128\Bigl(\frac{-z^2(W+V)}{z^4U^2}+\frac{-z^2(W-U)}{z^4V^2}\Bigr)=128\Bigl(\frac{V+W}{U^2}+\frac{W-U}{V^2}\Bigr).$$
+  So $\Phi_-(z+1)=128\bigl(\frac{V+W}{U^2}+\frac{U+V}{W^2}\bigr)$, and $\Phi_-(z-1)$ is the same, because all functions have the period $2$. The difference is
+  $$\Phi_-(z\pm1)-\Phi_-(z)=128\Bigl(\frac{U+V}{W^2}-\frac{W-U}{V^2}\Bigr)=\psi(z).$$
+  So the second difference is $2\psi$. For the bounds write everything over one denominator. With $V=U+W$
+  $$\psi=\frac{128\bigl((U+V)V^2+(U-W)W^2\bigr)}{V^2W^2}=\frac{128\,U(2U^2+5UW+5W^2)}{V^2W^2}.$$
+  The functions $U$, $V$, $W$ are holomorphic functions of $p=e^{\pi iz}$ for $|p|<1$, and $V$ and $W$ have no zeros there, also not at $p=0$. As $U$ is divisible by $p$, we get $|\psi|\le Ce^{-\pi\operatorname{Im}z}$ for $\operatorname{Im}z\ge\frac12$. The only zero of $U$ for $|p|<1$ is the simple one at $p=0$. So $p^2\Phi_-$ is holomorphic for $|p|<1$, and $|\Phi_-|\le Ce^{2\pi\operatorname{Im}z}$ for $\operatorname{Im}z\ge1$.
+
+  *Step 4.* Part (c) holds. For $z=it$ the first step gives
+  $$\Phi_+(it)=-t^2\varphi(it)+\frac{12}\pi tP(it)-\frac{36}{\pi^2}Q(it).$$
+  Here $t^2\varphi(it)$, $t(P(it)-720)$ and $Q(it)-e^{2\pi t}-504$ are at most $C(1+t^2)e^{-2\pi t}$ in absolute value, and this is at most $C'e^{-\pi t}$. We have $12\cdot720=8640$ and $36\cdot504=18144$. For $\Phi_-$ use $\sigma_1(3)=4$, $r_4(1)=8$ and $r_4(2)=24$. So
+  $$V+W=2+48p^2+\cdots,\qquad U=16p(1+4p^2+\cdots),\qquad\frac{128(V+W)}{U^2}=\frac{1+24p^2+\cdots}{p^2(1+8p^2+\cdots)}=\frac1{p^2}+16+\cdots,$$
+  where the dots stand for even powers of $p$ with a larger exponent. And $\frac{128(W-U)}{V^2}=128+\cdots$. So $p^2\Phi_-=1+144p^2+p^3H(p)$ with a function $H$ that is holomorphic for $|p|<1$. For $p=e^{-\pi t}$ this is the claim. $\blacksquare$
+
+  *Remarks*
+
+  Maryna Viazovska found these two functions in 2016. In her paper the first one is written with $E_4^3-E_6^2=1728\Delta$, and the second one with theta functions, whose fourth powers are $U$, $V$ and $W$.
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+proves: geo.eight.two-solutions
+requires:
+- atom: nt.modforms.eisenstein-two
+  capability: apply
+  reason: Know the additional term of $E_2$.
+- atom: nt.modforms.level-two
+  capability: apply
+  reason: Permute the three functions.
+- atom: nt.modforms.delta
+  capability: apply
+  reason: Divide by $\Delta$, which has no zeros.
+- atom: nt.modforms.eisenstein
+  capability: apply
+  reason: Know the first coefficients.
+- atom: nt.modforms.four-squares
+  capability: apply
+  reason: Compute $r_4(1)$ and $r_4(2)$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: A polynomial of degree two
+  output: We have $\Phi_+(z)=z^2\varphi(z)-\frac{12i}\pi zP(z)-\frac{36}{\pi^2}Q(z)$.
+- id: s2
+  title: The sign plus
+  output: The function $\varphi$ satisfies the conditions with $\varepsilon=1$, and $\Phi_+$ satisfies the additional
+    bound.
+  after:
+  - s1
+- id: s3
+  title: The sign minus
+  output: The function $\psi$ satisfies the conditions with $\varepsilon=-1$, the formula for $\Phi_-$ holds, and
+    $\Phi_-$ satisfies the additional bound.
+- id: s4
+  title: High up on the imaginary axis
+  output: Part (c) holds.
+  after:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.let-the-conditions-force-it
+  citation: The equation for the second difference suggests a polynomial of degree two in $z$ with periodic coefficients.
+    Two factors $E_2$ produce it.
+  span:
+  - s1
+  - s2
+  distance: 2
+lean:
+  path: lean/Arche/Lessons/Astra/GeoEight2/Concrete.lean
+  declaration: Arche.Lessons.Astra.GeoEight2.Concrete.certificate
+  scope: No hypotheses. Concrete Eisenstein, discriminant and level-two functions, both signs, second differences,
+    explicit minus transform, growth and both axis errors with a common constant. Includes the series tails.

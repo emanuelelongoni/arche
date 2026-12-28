@@ -1,0 +1,64 @@
+id: geo.eight.theorem.proof
+kind: proof
+cluster: geo-eight
+status: draft
+title: Put the function into the bound
+gist: The radius of the function is the shortest length in the lattice, and the volume per ball in the lattice is
+  one.
+body: |-
+  *The idea*
+
+  The bound of Cohn and Elkies needs a function, and now there is one.
+
+  *The argument*
+
+  *Step 1.* Every packing of unit balls in $\mathbb R^8$ has at most the upper density $\frac{\pi^4}{384}$. By [[geo.eight.magic]] the function $g$ is continuous and has real values, and $g$ and $\hat g$ decrease faster than $(1+|x|)^{-9}$. For $|x|\ge\sqrt2$ we have $g(x)\le0$. The function $\hat g$ is nowhere negative, and $\hat g(0)>0$. So [[geo.eight.linear-bound]] with $r=\sqrt2$ gives the bound
+  $$V_8\Bigl(\frac{\sqrt2}2\Bigr)^8\frac{g(0)}{\hat g(0)}=\frac{V_8}{16}.$$
+  By [[ana.gamma.ball]] $V_8=\frac{\pi^4}{\Gamma(5)}=\frac{\pi^4}{24}$.
+
+  *Step 2.* The lattice $\sqrt2\,E_8$ is a packing with the density $\frac{\pi^4}{384}$. By [[nt.modforms.e8]] a basis of $E_8$ has the determinant $\pm1$, and $|x|^2$ is an even integer for all $x\in E_8$. So the vectors other than $0$ have at least the length $\sqrt2$, and in $\sqrt2\,E_8$ at least the length $2$. The covolume of $\sqrt2\,E_8$ is $(\sqrt2)^8=16$. So the density is $\frac{V_8}{16}$. $\blacksquare$
+
+  *Remarks*
+
+  The proof does not show that $E_8$ is the only packing with this density, and among all packings it is not: one may take a ball away. It says how well one can fill space, and not in how many ways.
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+proves: geo.eight.theorem
+requires:
+- atom: geo.eight.magic
+  capability: apply
+  reason: Take the function.
+- atom: geo.eight.linear-bound
+  capability: apply
+  reason: Get the bound.
+- atom: ana.gamma.ball
+  capability: apply
+  reason: Know the volume of the unit ball in dimension eight.
+- atom: nt.modforms.e8
+  capability: apply
+  reason: Know the covolume and the shortest vectors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The bound
+  output: Every packing of unit balls in $\mathbb R^8$ has at most the upper density $\frac{\pi^4}{384}$.
+- id: s2
+  title: The lattice
+  output: The lattice $\sqrt2\,E_8$ is a packing with the density $\frac{\pi^4}{384}$.
+hypotheses:
+- hypothesis: Two different centres have at least the distance $2$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/GeoEight2/Optimal.lean
+  declaration: Arche.Lessons.Astra.GeoEight2.Optimal.certificate
+  scope: No hypotheses. Upper density bound for all unit ball packings in dimension eight, separation of scaled
+    E8, convergence of its counting ratio and attainment of the bound.

@@ -257,6 +257,28 @@ theorem f_area {b : ℝ} (hb : 1 ≤ b) : ∫ x in (1 : ℝ)..b, f x < 1 / 2 := 
   have : (0 : ℝ) < 1 / 2 ^ N := by positivity
   linarith
 
+/-- At every `x` the sum of the peaks converges, for all but finitely many are `0` there. -/
+theorem f_sum (x : ℝ) : HasSum (fun n => peak n x) (f x) := by
+  obtain ⟨N, hN⟩ := exists_nat_ge x
+  rw [f_eq N hN]
+  refine hasSum_sum_of_ne_finset_zero fun n hn => peak_far ?_
+  rw [Finset.mem_range, not_lt] at hn
+  have : (N : ℝ) ≤ n := by exact_mod_cast hn
+  rw [abs_of_nonpos (by linarith)]
+  linarith
+
+theorem f_nat' (n : ℕ) (hn : 1 ≤ n) : f n = 1 := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  push_cast
+  exact f_nat m
+
+/-- The areas of the peaks add up to `1/2`. -/
+theorem areas : HasSum (fun n : ℕ => ∫ x : ℝ, peak n x) (1 / 2) := by
+  have h := (hasSum_geometric_two' (1 / 2 : ℝ))
+  refine h.congr_fun fun n => ?_
+  rw [(peak_area n).1, pow_succ]
+  field_simp
+
 /-- The claim `m9`. -/
 theorem certificate :
     -- (1) the sum from `n = 2` on has a value if and only if `p > 1`
@@ -273,12 +295,32 @@ theorem certificate :
     (∀ p : ℝ, p < 1 → ∀ n : ℕ, 3 ≤ n →
       1 / ((n : ℝ) * Real.log n ^ (1 : ℝ)) < 1 / ((n : ℝ) * Real.log n ^ p)) ∧
     -- (2) a function with peaks
-    ∃ f : ℝ → ℝ, Continuous f ∧ (∀ x, 0 ≤ f x) ∧ (∀ n : ℕ, 1 ≤ n → f n = 1) ∧
-      ∀ b : ℝ, 1 ≤ b → ∫ x in (1 : ℝ)..b, f x < 1 := by
+    (∃ f : ℝ → ℝ, Continuous f ∧ (∀ x, 0 ≤ f x) ∧ (∀ n : ℕ, 1 ≤ n → f n = 1) ∧
+      ∀ b : ℝ, 1 ≤ b → ∫ x in (1 : ℝ)..b, f x < 1) ∧
+    -- the function of the solution: `peak m` is the triangle over `n = m + 1`. It has the height `1`
+    -- in the middle `n` of its base, which has the width `2^(-n)`, falls evenly to both sides, and is
+    -- `0` outside
+    (∀ m : ℕ, peak m (m + 1) = 1 ∧
+      (∀ x : ℝ, |x - (m + 1)| ≤ 1 / 2 * (1 / 2 ^ (m + 1)) →
+        peak m x = 1 - |x - (m + 1)| / (1 / 2 * (1 / 2 ^ (m + 1)))) ∧
+      ∀ x : ℝ, 1 / 2 * (1 / 2 ^ (m + 1)) ≤ |x - (m + 1)| → peak m x = 0) ∧
+    -- its area is half of `2^(-n)`, and all these areas together are `1/2`, less than `1`
+    (∀ m : ℕ, ∫ x : ℝ, peak m x = 1 / 2 * (1 / 2 ^ (m + 1))) ∧
+    HasSum (fun m : ℕ => ∫ x : ℝ, peak m x) (1 / 2) ∧
+    -- `f` is the sum of the triangles; it is continuous, not negative, `1` at `1, 2, 3, …`, and its
+    -- areas stay below `1`, although the sum `f 1 + f 2 + ⋯` has no value
+    (∀ x : ℝ, HasSum (fun m => peak m x) (f x)) ∧ Continuous f ∧ (∀ x, 0 ≤ f x) ∧
+    (∀ n : ℕ, 1 ≤ n → f n = 1) ∧ (∀ b : ℝ, 1 ≤ b → ∫ x in (1 : ℝ)..b, f x < 1) ∧
+    ¬ Summable fun n : ℕ => f (n + 1) := by
+  have base (m : ℕ) : (1 / 2 * (1 / 2 ^ (m + 1)) : ℝ) = 1 / 2 ^ (m + 2) := by
+    rw [pow_succ _ (m + 1)]
+    field_simp
   refine ⟨fun p hp => ?_, fun p hp => F_anti hp, fun p hp b hb => area_lt hp hb,
     fun b hb => area_one hb, tendsto_atTop_add_const_right _ _ loglog, fun p hp n hn => compare hp hn,
-    f, f_cont, fun x => tsum_nonneg fun n => peak_nonneg n x, ?_, fun b hb =>
-      (f_area hb).trans (by norm_num)⟩
+    ⟨f, f_cont, fun x => tsum_nonneg fun n => peak_nonneg n x, f_nat', fun b hb =>
+      (f_area hb).trans (by norm_num)⟩, fun m => ⟨by simp [peak], fun x hx => ?_, fun x hx => ?_⟩,
+    fun m => (peak_area m).1, areas, f_sum, f_cont, fun x => tsum_nonneg fun n => peak_nonneg n x,
+    f_nat', fun b hb => (f_area hb).trans (by norm_num), fun h => ?_⟩
   · simp only [add_comm _ (2 : ℝ)]
     change (Summable fun n : ℕ => F p (2 + n)) ↔ 1 < p
     refine ⟨fun s => ?_, conv⟩
@@ -286,9 +328,14 @@ theorem certificate :
     rcases (not_lt.1 h).lt_or_eq with h | rfl
     · exact div_lt h s
     · exact div_one s
-  · intro n hn
-    obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-    push_cast
-    exact f_nat m
+  · rw [base] at hx ⊢
+    have w : |x - (m + 1)| / (1 / 2 ^ (m + 2)) = 2 ^ (m + 2) * |x - (m + 1)| := by field_simp
+    rw [le_div_iff₀ (by positivity)] at hx
+    rw [peak, w, max_eq_right (by linarith)]
+  · rw [base] at hx
+    exact peak_zero hx
+  · have t := h.tendsto_atTop_zero
+    simp only [f_nat] at t
+    exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds t)
 
 end Arche.Developments.UnderTheBell.Claim9

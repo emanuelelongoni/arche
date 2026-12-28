@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof B of identity 3: count the exchanges.**
+  **Proof of identity 3: count the exchanges.**
 
   *Idea.* Sort the word $xyxy \cdots xy$ into $x^n y^n$ by exchanging adjacent letters; each exchange of a $y$ with an $x$ to its right costs one central factor $[y, x]$, and the number of exchanges is the number of pairs that start in the wrong order.
 
@@ -20,23 +20,30 @@ source:
   last: 236
 cited_uses:
 - atom: grp.solvable.commutator
-  citation: (C2) of [[grp.solvable.commutator]]; the hypothesis that $[y, x]$ is central. For $n \ge 1$
-    not parts 1 and 2; the step to negative $n$ borrows part 2 from Proof A.
+  citation: (C2) of [[grp.solvable.commutator]]; the hypothesis that $[y, x]$ is central. For $n \ge 1$ not parts
+    1 and 2; the step to negative $n$ borrows part 2 from the inductive proof.
 proves: grp.nilpotent.class-two-product-powers
 scope_review: reconciled
 references:
 - grp.solvable.commutator
 annotations:
   uses_note:
-  - (C2) of [[grp.solvable.commutator]]; the hypothesis that $[y, x]$ is central. For $n \ge 1$ not parts
-    1 and 2; the step to negative $n$ borrows part 2 from Proof A.
+  - (C2) of [[grp.solvable.commutator]]; the hypothesis that $[y, x]$ is central. For $n \ge 1$ not parts 1 and
+    2; the step to negative $n$ borrows part 2 from the inductive proof.
   packaging:
   - 'Direct: a count of the inversions of a word.'
 requires:
 - atom: grp.nilpotent.class-two-inner-automorphisms
   capability: apply
-  reason: All commutators are central when the nilpotency class is at most two, allowing the swap factors
-    to be collected.
+  reason: All commutators are central when the nilpotency class is at most two, allowing the swap factors to be
+    collected.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
   reason: Inverting the positive-power identity and commuting two powers gives the negative-power identity.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/ClassTwoIdentities.lean
+  declaration: Arche.Lessons.Nilpotent.ClassTwoIdentities.product_powers_by_counting_inversions
+  scope: 'The formula for (xy)^n for every integer n, in class at most 2, with the commutator written out as y^-1
+    x^-1 y x. Words are lists of two letters: each exchange of an adjacent yx costs one central factor and removes
+    exactly one inversion, and the word xy...xy has n(n-1)/2 inversions. For negative n the formula is inverted
+    as in the prose, and the factor c^(m^2) is counted as the inversions of the word y^m x^m.'

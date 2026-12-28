@@ -1,0 +1,41 @@
+id: x.grp.centres.order-five.solution
+kind: solution
+cluster: grp-centres
+status: draft
+title: Count matrices modulo three
+gist: An integer matrix of order five would give an element of order five in a finite group whose order is not divisible
+  by five.
+body: |-
+  *Part (a)*
+
+  We have $c(e_i)=e_{i+1}$ for $i\le4$ and $c(e_5)=e_1$. So $c(b_1)=b_2$, $c(b_2)=b_3$, $c(b_3)=b_4$, and $c(b_4)=e_5-e_1=-(b_1+b_2+b_3+b_4)$. The matrix is
+  $$\begin{pmatrix}0&0&0&-1\\1&0&0&-1\\0&1&0&-1\\0&0&1&-1\end{pmatrix}.$$
+  Its trace is $-1$. Its order is $5$, because $c^5=1$ and $c\ne1$ on $L$.
+
+  *Part (b)*
+
+  Suppose that $M$ is such a matrix. Its powers form a finite group of integer matrices with integer inverses. By [[grp.linear.finite-subgroups-of-integer-matrices]] this group is mapped injectively into $GL_m(\mathbb F_3)$ if one calculates modulo $3$. So $GL_m(\mathbb F_3)$ has an element of order $5$, and by Lagrange $5$ divides its order. By [[grp.linear.order-of-gl]] the orders for $m=1,2,3$ are $2$, $8\cdot6=48$ and $26\cdot24\cdot18=11232$. None of them is divisible by $5$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.centres.order-five
+requires:
+- atom: grp.linear.finite-subgroups-of-integer-matrices
+  capability: apply
+  reason: Reduction modulo three is injective on a finite group of integer matrices.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives the orders for sizes one, two and three.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)
+lean:
+  path: lean/Arche/Lessons/Next/N11Centres/OrderFive.lean
+  declaration: Arche.Lessons.Next.N11Centres.OrderFive.solution
+  scope: 'Both parts. The vectors e_i - e_(i+1) are shown to be a basis of L, the images of the basis vectors give
+    the matrix, and its trace -1 and order 5 are proved. Part (b) follows the prose for every m ≤ 3: reduction modulo
+    3 is injective on the group of the powers by the imported theorem, and the order of GL_m over the field with
+    three elements, taken from the same theorem, is not divisible by 5.'

@@ -1,0 +1,40 @@
+id: x.lin.numeric.growth.solution
+kind: solution
+cluster: lin-numeric
+status: draft
+title: A multiplier of at most one
+gist: An entry becomes the difference of two entries, one of them made smaller.
+body: |-
+  *The answer*
+
+  (a) Each step at most doubles the largest absolute value. (b) The largest number is $4$ if one looks only at the columns, and $2$ if one looks at the whole remaining matrix.
+
+  *The argument*
+
+  *Step 1.* If all entries have absolute values at most $K$ before a step, they are at most $2K$ after it. The new entry is $a_{ij}-l\,a_{pj}$ with $l=\frac{a_{iq}}{a_{pq}}$, where $a_{pq}$ is the pivot. As the pivot is largest in its column, $|l|\le1$. So the absolute value is at most $K+K$. The pivot row does not change. After $k$ steps the bound is $2^kM$.
+
+  *Step 2.* In the example the largest number is $2$ or $4$. All entries have absolute value at most $1$, so the entry in the corner may be the first pivot. What remains is $\begin{pmatrix}1&2\\-1&2\end{pmatrix}$. The largest entry is a $2$. Exchange the two columns, with the pivot $2$ in the first row. Then the last entry becomes $-1-1=-2$. With exchange of rows only, the pivot would be $1$ and the last entry $2+2=4$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.lin.numeric.growth
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If all entries have absolute values at most $K$ before a step, they are at most $2K$ after it.
+  title: One step
+- id: s2
+  output: In the example the largest number is $2$ or $4$.
+  title: The example with three rows
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/PivotGrowth.lean
+  declaration: Arche.Lessons.Next.C4Numeric.PivotGrowth.growth
+  scope: 'Part (a) for every matrix and every allowed choice of pivots, with a set of rows not yet used in place
+    of an exchange of rows, and with a step left out if its column is 0. Part (b) for the matrix of the problem:
+    the largest number is 4 or 2 for every allowed second pivot, not only for the one chosen in the prose; the exchange
+    of columns is modelled by the choice of the pivot column.'

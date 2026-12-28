@@ -1,0 +1,37 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: F
+  says: $f \colon X \to Y$ is one-to-one
+- id: G
+  says: $g \colon Y \to X$ is one-to-one
+lines:
+- says: Each element of $Y$ has at most one parent in $X$, the $x$ with $f(x) = y$.
+  uses: [F]
+- says: Each element of $X$ has at most one parent in $Y$, the $y$ with $g(y) = x$.
+  uses: [G]
+- says: So each element has one line of ancestors. It begins in $X$, or it begins in $Y$, or it has no beginning. An element
+    and its parent are of the same kind.
+  uses: [1, 2]
+- says: If the line begins in $X$ or has no beginning, each $y$ of this kind has a parent. So $f$ pairs the $x$ and the
+    $y$ of this kind.
+  uses: [3, F]
+- says: If the line begins in $Y$, each $x$ of this kind has a parent. So $g$ pairs the $y$ and the $x$ of this kind.
+  uses: [3, G]
+- says: Put together, this pairs all of $X$ with all of $Y$.
+  uses: [4, 5]
+without:
+  F:
+    instead: $f$ is any map from $X$ to $Y$
+    stands: [2]
+    why: The first line falls. An element of $Y$ may have many parents, and there is no longer *one* line that one could
+      trace back.
+    still: The second line speaks only of $g$.
+    example: Let $X$ have two elements and $Y$ one. There is a map from $X$ to $Y$, and a one-to-one map from $Y$ to $X$.
+      There is no pairing.
+  G:
+    instead: $g$ is a map from $Y$ *onto* $X$
+    stands: [1]
+    why: The second line falls. Several elements of $Y$ may be sent to the same $x$.
+    still: The first line speaks only of $f$.
+    example: Let $X$ have one element and $Y$ two. Then $X$ fits into $Y$, and $Y$ can be mapped onto $X$. Both say only
+      that $Y$ is not smaller than $X$.

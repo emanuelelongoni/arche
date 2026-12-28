@@ -1,0 +1,162 @@
+owner: lin.charpoly.cayley-hamilton
+piles:
+- name: apply
+  title: Go on without looking
+  show: 2
+  note: '*The matrix can stay hidden.* Its characteristic polynomial is enough to continue a list of numbers, or to shorten
+    a power. Write the theorem as a rule for the highest power first.'
+  items:
+  - id: lin.charpoly.cayley-hamilton/continue
+    marks: {purpose: use-the-equation, capability: apply, about: [lin.charpoly.cayley-hamilton], needs: [], world: R, load: 2,
+      belief: One must know $A$ and $v$ to go on.}
+    form: numbers
+    question: A real matrix $A$ of size three has $\chi_A(t) = t^3 - 2t^2 + 5$. Let $x_m$ be the first entry of $A^mv$,
+      for some vector $v$. You know $x_0 = 1$, $x_1 = 0$ and $x_2 = 3$. Find the next two numbers.
+    rows:
+    - $x_3 = \square$
+    - $x_4 = \square$
+    answer:
+    - 1
+    - 2
+    explanation: $A^3 = 2A^2 - 5I$, so $x_{m+3} = 2x_{m+2} - 5x_m$. This gives $x_3 = 6 - 5 = 1$ and $x_4 = 2 - 0 = 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/Apply.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.Apply.nextTerms
+      scope: "Both next entries by the matrix relation and its right multiple."
+  - id: lin.charpoly.cayley-hamilton/t-cubed-minus-t
+    marks: {purpose: use-the-equation, capability: apply, about: [lin.charpoly.cayley-hamilton], needs: [], world: R, load: 2,
+      belief: From $A^3 = A$ one may cancel $A$.}
+    form: choice
+    many: true
+    question: A real matrix $A$ of size three has $\chi_A(t) = t^3 - t$. Which of these equations must hold?
+    options:
+    - $A^3 = A$
+    - $A^5 = A$
+    - $A^2 = I$
+    - $A^2 = A$
+    answer:
+    - 0
+    - 1
+    explanation: The theorem gives $A^3 = A$, and so $A^5 = A^2 \cdot A^3 = A^3 = A$. The determinant is $0$, so $A^2 =
+      I$ is impossible. And $-1$ is an eigenvalue, but it is no root of $t^2 - t$, so $A^2 = A$ is impossible too.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/Apply.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.Apply.cubic
+      scope: "All four options using Cayley–Hamilton and eigenvectors at zero and minus one."
+- name: powers
+  title: Run it backwards
+  show: 1
+  note: '*An inverse without division.* If the constant term has an inverse, the equation can be sorted so that $I$ stands
+    alone on one side and $A$ is a factor on the other.'
+  items:
+  - id: lin.charpoly.cayley-hamilton/inverse
+    marks: {purpose: use-the-equation, capability: apply, about: [lin.charpoly.cayley-hamilton], needs: [], world: Q, load: 2,
+      belief: The inverse cannot be known without the entries of $A$.}
+    form: choice
+    question: A matrix $A$ of rational numbers has $\chi_A(t) = t^3 - 4t + 2$. What is $A^{-1}$?
+    options:
+    - $2I - \tfrac12A^2$
+    - $\tfrac12A^2 - 2I$
+    - $A^2 - 4I$
+    - $\chi_A$ does not say enough about it
+    answer: 0
+    explanation: $A^3 - 4A = -2I$, so $A(A^2 - 4I) = -2I$. Hence $A^{-1} = -\tfrac12(A^2 - 4I) = 2I - \tfrac12A^2$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/Apply.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.Apply.inverse
+      scope: "Inverse from a right inverse and exclusion of both alternative expressions for every size."
+- name: inside
+  title: Inside the proofs
+  show: 2
+  note: '*Look at one vector.* In two of the proofs each vector has its own way to $0$. Follow it, and ask which part of
+    $\chi_A$ sends it there.'
+  items:
+  - id: lin.charpoly.cayley-hamilton/first-relation
+    marks: {purpose: follow-a-proof, capability: reconstruct, about: [lin.charpoly.cayley-hamilton], needs: [], world: Q,
+      load: 2, belief: One vector says nothing about the whole matrix.}
+    form: yesno
+    question: Let $A$ be a matrix of rational numbers of size five, and let $v$ be a vector for which $v$ and $Av$ are independent
+      and $A^2v = v + Av$. Must $t^2 - t - 1$ divide $\chi_A$?
+    answer: true
+    explanation: This is the first relation between the images of $v$. With $v, Av$ at the beginning of a basis one gets
+      a block with this characteristic polynomial, and $\chi_A$ is the product of it and the polynomial of the other block.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/First.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.First.certificate
+      scope: "Divisibility for the independent pair by polynomial remainder and Cayley–Hamilton instead of block extension."
+  - id: lin.charpoly.cayley-hamilton/second-stair
+    marks: {purpose: follow-a-proof, capability: reconstruct, about: [lin.charpoly.cayley-hamilton], needs: [], world: R,
+      load: 2, belief: The factor that belongs to the place of the vector is enough.}
+    form: choice
+    question: Let $T$ be an upper triangular matrix of real numbers with the diagonal $1, 2, 3$. Which product sends the
+      second basis vector $e_2$ to $0$ for *every* such $T$?
+    options:
+    - $T - 2I$
+    - $(T - I)(T - 2I)$
+    - $(T - 2I)(T - 3I)$
+    - $(T - I)(T - 3I)$
+    answer: 1
+    explanation: $T - 2I$ sends $e_2$ to a multiple of $e_1$, and $T - I$ sends this to $0$. The factors commute, so without
+      $T - I$ something of $e_1$ may be left. And without $T - 2I$ the second coordinate is always $(2 - 1)(2 - 3) = -1$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/Apply.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.Apply.secondStair
+      scope: "Arbitrary three upper entries and one example excluding each other product."
+- name: careful
+  title: How much does it say?
+  show: 3
+  note: '*An equation, not the equation.* Ask of each sentence whether it speaks of one polynomial, of all, or of the shortest.
+    And ask in which cases a proof really works.'
+  items:
+  - id: lin.charpoly.cayley-hamilton/almost
+    marks: {purpose: what-it-says, capability: explain, about: [lin.charpoly.cayley-hamilton], needs: [], world: C, load: 2,
+      belief: Over the complex numbers every matrix can be made diagonal.}
+    form: fault
+    question: Somebody proves the theorem for all complex matrices of size $n \ge 1$. Find the first line that is false.
+    lines:
+    - For a diagonal matrix $D$ each entry on the diagonal is a root of $\chi_D$. So $\chi_D(D) = 0$.
+    - If $A = PDP^{-1}$, then $\chi_A = \chi_D$ and $\chi_A(A) = P\chi_D(D)P^{-1} = 0$.
+    - Over the complex numbers $\chi_A$ has a root, so $A$ has an eigenvector.
+    - So every complex matrix $A$ has the form $PDP^{-1}$ with a diagonal matrix $D$.
+    - So $\chi_A(A) = 0$ for every complex matrix $A$.
+    answer: 3
+    explanation: 'The matrix with the rows $(0, 1)$ and $(0, 0)$ has no such form: $D$ would have to be $0$, and then $A
+      = 0$. One can only reach a triangular matrix. That is what the proof with the stairs uses.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/Careful.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.Careful.almost
+      scope: "All five lines, including the non-diagonalizable nilpotent and independent truth of the conclusion."
+  - id: lin.charpoly.cayley-hamilton/same-degree
+    marks: {purpose: what-it-says, capability: apply, about: [lin.charpoly.cayley-hamilton], needs: [], world: R, load: 1,
+      belief: The equation of degree $n$ is unique.}
+    form: yesno
+    question: Let $A$ be a real matrix of size $n$, and let $f$ be a real polynomial of degree $n$ with leading coefficient
+      $1$ and $f(A) = 0$. Must $f$ be the characteristic polynomial of $A$?
+    answer: false
+    explanation: Take $A = I$ of size two and $f(t) = (t - 1)(t - 5)$. Then $f(A) = 0 \cdot (-4I) = 0$, but $\chi_A = (t
+      - 1)^2$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/Careful.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.Careful.sameDegree
+      scope: "Monic degree two annihilator of the identity distinct from its characteristic polynomial."
+  - id: lin.charpoly.cayley-hamilton/two-with-one-polynomial
+    marks: {purpose: what-it-says, capability: apply, about: [lin.charpoly.cayley-hamilton], needs: [], world: R, load: 1,
+      belief: $\chi_A$ gives $0$ only at $A$ and at matrices similar to it.}
+    form: yesno
+    question: Two real matrices $A$ and $C$ of the same size have the same characteristic polynomial. Must $\chi_A(C) =
+      0$?
+    answer: true
+    explanation: $\chi_A = \chi_C$, and $\chi_C(C) = 0$ by the theorem for $C$. It does not matter whether $A$ and $C$ are
+      similar.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton1/Apply.lean
+      declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton1.Apply.same
+      scope: "Equal characteristic polynomials transfer annihilation in every real dimension."

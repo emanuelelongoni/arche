@@ -1,0 +1,89 @@
+# What the page states in its own words and no atom was found to hold. Certificates are left to GPT-6.3 Astra (R16).
+- id: plates
+  place: A plate with a rim
+  claim: Let h send a point of the closed unit disc at a distance 2^(−n) from the centre, n ≥ 0, to its half, and leave
+    all other points in place. Then h is a bijection from the closed to the open unit disc.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein2/Plane.lean
+    declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein2.Plane.plates
+    scope: "Exact dyadic halving bijection between closed and open unit discs in the complex plane."
+- id: table
+  place: the table
+  claim: (1) Sending a non-empty word in 26 letters to the number with the digits 1 to 26 in base 27, and the empty word
+    to 27, is one-to-one. (2) Sending p/q in lowest terms, p, q ≥ 1, to 2^p·3^q is one-to-one.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein2/Codes.lean
+    declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein2.Codes.table
+    scope: "Base 27 with digits 1 through 26 and empty code 27, and prime powers for reduced positive rationals."
+- id: numbers-sets
+  place: The move it allows
+  claim: '(1) Sending S ⊆ ℕ to the sum of 3^(−n) over n in S is one-to-one. (2) If q₀, q₁, … lists all rational numbers,
+    then sending x to {n : qₙ < x} is one-to-one from ℝ to the subsets of ℕ.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein2/Codes.lean
+    declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein2.Codes.numbers_sets
+    scope: "Ternary subsums from index zero by scaling to Cantor digits and rational cuts for any surjective enumeration."
+- id: fixed
+  place: Two proofs
+  claim: 'Let f : X → Y and g : Y → X be maps. There is A ⊆ X with X \ A = g(Y \ f(A)). If f and g are one-to-one, the map
+    that is f on A and g backwards on X \ A is a bijection from X onto Y.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein2/Cuts.lean
+    declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein2.Cuts.fixed
+    scope: "For arbitrary maps the cut exists by the greatest fixed point construction. For injections every solution gives a bijection with both prescribed restrictions."
+- id: largest
+  place: Two proofs
+  claim: Let f and g be one-to-one and X, Y disjoint. The largest A ⊆ X with A = X \ g(Y \ f(A)) consists of those x whose
+    line of ancestors begins in X or does not begin.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein2/Cuts.lean
+    declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein2.Cuts.largest
+    scope: "Separate types distinguish sides. X starts have a finite chain from outside the range of g and endless histories have predecessors at every even depth. This union is the greatest solution."
+- id: groups
+  place: More than sets?
+  claim: There are injective homomorphisms between the free groups of rank 2 and rank 3 in both directions, and the two
+    groups are not isomorphic.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein2/Groups.lean
+    declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein2.Groups.certificate
+    scope: "Embeddings of the two free groups by inclusion and conjugates and nonisomorphism by counting maps to C₂."
+- id: continuous
+  place: No word can be spared
+  claim: The closed and the open unit disc in the plane are not homeomorphic.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein2/Plane.lean
+    declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein2.Plane.continuous
+    scope: "Compactness excludes a homeomorphism between these discs."
+- id: bench
+  place: the bench
+  claim: (1) For X = {1, 2} and Y = {1} there are a map from X to Y and a one-to-one map from Y to X, and no bijection.
+    (2) For X = {1} and Y = {1, 2} there are a one-to-one map from X to Y and a map from Y onto X, and no bijection.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein2/Cuts.lean
+    declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein2.Cuts.bench
+    scope: "Both failures with the sets relabelled as Fin 1 and Fin 2 including surjectivity in the second case."
+- id: holes
+  place: Problems
+  claim: If C is a countable subset of the plane, then the complement of C in the plane has the size of ℝ.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein2/Plane.lean
+    declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein2.Plane.holes
+    scope: "A vertical line avoiding any countable subset gives the lower bound for the cardinality of its complement in the plane."
+- id: disc-square
+  place: Problems
+  claim: Let X be a closed disc of positive radius and Y a closed full square of positive side length in the plane. There are partitions X = A ∪ A′ and Y = B ∪ B′
+    and similarities of the plane that send A onto B and A′ onto B′.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein2/Geometry.lean
+    declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein2.Geometry.certificate
+    scope: "Positive radius and positive side length, arbitrary orientation. Both pieces nonempty with contracting and expanding similarities."

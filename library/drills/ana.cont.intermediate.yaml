@@ -1,0 +1,171 @@
+owner: ana.cont.intermediate
+piles:
+- name: apply
+  title: Must the value occur?
+  show: 2
+  note: '*Look for two places.* The theorem needs a function without jumps, an interval without gaps, and two points of
+    it with values on different sides. A formula alone tells you none of this.'
+  items:
+  - id: ana.cont.intermediate/which-values
+    marks: {purpose: does-the-theorem-apply, capability: recognise, about: [ana.cont.intermediate], needs: [], world: R,
+      load: 2, belief: A change of sign is enough on any domain.}
+    form: choice
+    many: true
+    question: Which of these statements follow from the intermediate value theorem?
+    options:
+    - A continuous function on the numbers from $0$ to $2$ with $f(0) = -1$ and $f(2) = 3$ is $0$ somewhere.
+    - A continuous function on the numbers from $0$ to $1$ with $f(0) = 0$ and $f(1) = 1$ is $2$ somewhere.
+    - A continuous function on the real numbers other than $0$ with $f(-1) = -1$ and $f(1) = 1$ is $0$ somewhere.
+    - A continuous function on the numbers from $0$ to $1$ whose values all lie from $0$ to $1$ satisfies $f(x) = x^2$ for
+      some $x$.
+    notes:
+    - ''
+    - The number $2$ does not lie between $f(0)$ and $f(1)$.
+    - The domain is not an interval.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: In the first, $0$ lies between $f(0) = -1$ and $f(2) = 3$. In the last, $f(x) - x^2$ is continuous, at
+      least $0$ at $0$ and at most $0$ at $1$. The second function may be $f(x) = x$. The third may be the function with
+      $f(x) = -1$ for $x < 0$ and $f(x) = 1$ for $x > 0$, which is continuous at each point of its domain.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Values.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Values.which_values
+      scope: "All four options with identity and sign counterexamples, and two applications of the intermediate value theorem."
+  - id: ana.cont.intermediate/two-functions
+    marks: {purpose: does-the-theorem-apply, capability: apply, about: [ana.cont.intermediate], needs: [], world: R, load: 1,
+      belief: The theorem only speaks of one function and one number.}
+    form: yesno
+    question: Let $f$ and $g$ be continuous on the numbers from $0$ to $1$, with $f(0) < g(0)$ and $f(1) > g(1)$. Must there
+      be an $x$ with $f(x) = g(x)$?
+    answer: true
+    explanation: The difference $f - g$ is continuous, negative at $0$ and positive at $1$. So it is $0$ somewhere.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Values.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Values.two_functions
+      scope: "Equality at an interior point by applying the theorem to the difference."
+- name: signs
+  title: How many must there be?
+  show: 2
+  note: '*At least, and never exactly.* From a few values you can read off how many solutions there must be. How many there
+    are is another question, and values at single points can never settle it.'
+  items:
+  - id: ana.cont.intermediate/six-values
+    marks: {purpose: count-by-changes-of-sign, capability: apply, about: [ana.cont.intermediate], needs: [], world: R, load: 1,
+      belief: Each interval between two known values contains a solution.}
+    form: numbers
+    question: 'A continuous function on the numbers from $0$ to $5$ has these values: $f(0) = 1$, $f(1) = -2$, $f(2) = 3$,
+      $f(3) = 1$, $f(4) = -1$, $f(5) = -4$. What is the smallest number of points $x$ with $f(x) = 0$ that it can have?'
+    rows:
+    - at least $\square$ points
+    answer:
+    - 3
+    explanation: The sign changes between $0$ and $1$, between $1$ and $2$, and between $3$ and $4$. This gives three different
+      points. If you join the six points of the graph by straight lines, there are exactly three.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Values.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Values.six_values
+      scope: "Three disjoint intervals with roots and the entire three-point zero set of the linear interpolant."
+  - id: ana.cont.intermediate/no-change
+    marks: {purpose: count-by-changes-of-sign, capability: apply, about: [ana.cont.intermediate], needs: [], world: R, load: 1,
+      belief: No change of sign means no solution.}
+    form: yesno
+    question: A continuous function on the numbers from $0$ to $1$ has $f(0) = 1$ and $f(1) = 1$. Does it follow that $f(x)
+      \ne 0$ for all $x$?
+    answer: false
+    explanation: The function $f(x) = (2x - 1)^2$ has these values, and it is $0$ at $\tfrac12$. Two equal signs at the ends alone
+      do not tell whether there is a zero, for the constant function $1$ has the same two values and no zero.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Values.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Values.no_change
+      scope: "The stated quadratic has both endpoint values one and a zero at one half."
+- name: which-proof
+  title: What does the proof tell you?
+  show: 2
+  note: '*A proof is also a method, or it is not.* Follow two of the proofs with a function that has several solutions,
+    and watch at which of them you arrive.'
+  items:
+  - id: ana.cont.intermediate/which-root
+    marks: {purpose: what-a-proof-gives, capability: explain, about: [ana.cont.intermediate], needs: [], world: R, load: 2,
+      belief: All proofs of the theorem find the same solution.}
+    form: choice
+    question: Let $f(x) = (x - 1)(x - 2)\left(x - \tfrac52\right)$ for $x$ from $0$ to $3$, and $c = 0$. Which solution
+      does the proof by halving find, and which one the proof by the last point with $f(x) \le 0$?
+    options:
+    - Both find $1$.
+    - Halving finds $1$, the last point is $\tfrac52$.
+    - Halving finds $2$, the last point is $\tfrac52$.
+    - Both find $\tfrac52$.
+    answer: 1
+    explanation: The first middle is $\tfrac32$, and $f\left(\tfrac32\right) = \tfrac12 \cdot \left(-\tfrac12\right) \cdot
+      (-1) > 0$. So one keeps the left half, and in it only $1$ is a solution. The last point with $f(x) \le 0$ is $\tfrac52$,
+      since beyond it all three factors are positive.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Halving.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Halving.which_root
+      scope: "Both bisection endpoints converge to one after the indicated first cut. The greatest nonpositive point is five halves."
+  - id: ana.cont.intermediate/how-many-halvings
+    marks: {purpose: what-a-proof-gives, capability: apply, about: [ana.cont.intermediate], needs: [], world: R, load: 1,
+      belief: Each new decimal place costs as much as all before it.}
+    form: numbers
+    question: You look for the solution of $x^2 = 2$ by halving, and begin with the interval from $1$ to $2$. How many steps
+      does it take until the interval is shorter than $\tfrac1{1000}$?
+    rows:
+    - $\square$ steps
+    answer:
+    - 10
+    explanation: After $n$ steps the length is $\tfrac1{2^n}$. We have $2^9 = 512$ and $2^{10} = 1024$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Halving.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Halving.how_many_halvings
+      scope: "Exact length of every iterate for the square root search and least step with length strictly below one thousandth."
+- name: words
+  title: Where does it fail?
+  show: 2
+  note: '*Small gaps.* The proof speaks of points near $s$ on both sides. If the domain has a hole or an end there, this
+    may be empty talk. Watch where the proof uses that there are points.'
+  items:
+  - id: ana.cont.intermediate/two-pieces
+    marks: {purpose: where-it-stops, capability: explain, about: [ana.cont.intermediate], needs: [], world: R, load: 2,
+      belief: The proof only needs the least upper bound.}
+    form: fault
+    question: Let $X$ consist of the numbers from $0$ to $1$ and those from $2$ to $3$, and let $f$ be continuous on $X$
+      with $f(0) < c < f(3)$. Somebody wants to show that $f(x) = c$ for some $x$ in $X$. Find the first line that does
+      not follow.
+    lines:
+    - The set $S$ of all $x$ in $X$ with $f(x) \le c$ contains $0$ and is bounded. Let $s$ be its least upper bound.
+    - The point $s$ lies in $X$.
+    - If $f(s) > c$, the values near $s$ are greater than $c$ too, and $s$ would not be the least upper bound. So $f(s)
+      \le c$.
+    - If $f(s) < c$, there are points of $X$ to the right of $s$ with values below $c$, and $s$ would be no upper bound.
+      So $f(s) \ge c$.
+    - Therefore $f(s) = c$.
+    answer: 3
+    explanation: If $s = 1$, there are points of $X$ to the right of $s$, but none near $s$. So $f(1) < c$ is possible.
+      For example, $f$ may be $0$ on the first piece and $1$ on the second, with $c = \tfrac12$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Gaps.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Gaps.two_pieces
+      scope: "First three conclusions for any such function, then the two constant pieces with supremum one refute line four."
+  - id: ana.cont.intermediate/skips-nothing
+    marks: {purpose: where-it-stops, capability: apply, about: [ana.cont.intermediate], needs: [], world: R, load: 1, belief: The
+        theorem can be read backwards.}
+    form: yesno
+    question: A function $f$ on the numbers from $0$ to $1$ has $f(0) = 0$ and $f(1) = 1$, and it takes every value between
+      $0$ and $1$. Must it be continuous?
+    answer: false
+    explanation: Let $f(x) = 2x$ for $x \le \tfrac12$, let $f(x) = 0$ for $\tfrac12 < x < 1$, and $f(1) = 1$. Every value
+      from $0$ to $1$ occurs already on the left half, and $f$ jumps at $\tfrac12$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaContIntermediate1/Gaps.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaContIntermediate1.Gaps.skips_nothing
+      scope: "The given map covers the interval on its left half and fails continuity at the midpoint."

@@ -1,0 +1,47 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: 'one may multiply out: $\langle a - tb, c \rangle = \langle a, c \rangle - t\langle b, c \rangle$, and the same
+    on the right'
+- id: B
+  says: $\langle a, b \rangle = \langle b, a \rangle$
+- id: C
+  says: $\langle v, v \rangle \ge 0$ for all $v$
+lines:
+- says: For each real $t$, $\langle a - tb, a - tb \rangle = \langle a, a \rangle - t\langle a, b \rangle - t\langle b,
+    a \rangle + t^2\langle b, b \rangle$.
+  uses: [A]
+- says: This is $\langle a, a \rangle - 2t\langle a, b \rangle + t^2\langle b, b \rangle$.
+  uses: [1, B]
+- says: It is never negative, whatever $t$ is.
+  uses: [2, C]
+- says: If $\langle b, b \rangle = 0$, then $\langle a, b \rangle = 0$. For a straight line that never goes below $0$ is
+    level.
+  uses: [3]
+- says: If $\langle b, b \rangle > 0$, take $t = \frac{\langle a, b \rangle}{\langle b, b \rangle}$. This gives $0 \le \langle
+    a, a \rangle - \frac{\langle a, b \rangle^2}{\langle b, b \rangle}$.
+  uses: [3]
+- says: In both cases $\langle a, b \rangle^2 \le \langle a, a \rangle \langle b, b \rangle$.
+  uses: [4, 5, C]
+without:
+  A:
+    instead: $\langle a, b \rangle$ is some number for each pair
+    stands: []
+    why: The very first line falls. Nothing connects $\langle a - tb, a - tb \rangle$ with the other numbers.
+    example: For real numbers let $\langle x, x \rangle = x^2$, and $\langle x, y \rangle = 2xy$ if $x \ne y$. Then $\langle
+      1, 2 \rangle^2 = 16$, but $\langle 1, 1 \rangle \langle 2, 2 \rangle = 4$.
+  B:
+    instead: $\langle a, b \rangle$ and $\langle b, a \rangle$ may differ
+    stands: [1]
+    why: Line 2 falls. The two terms in the middle need not be equal.
+    still: Line 1 only multiplies out.
+    example: For pairs of real numbers let $\langle a, b \rangle = a_1b_1 + a_2b_2 + 2(a_1b_2 - a_2b_1)$. Here $\langle
+      a, a \rangle = a_1^2 + a_2^2$. For $a = (1, 0)$ and $b = (0, 1)$ we get $\langle a, b \rangle^2 = 4$, and $\langle
+      a, a \rangle \langle b, b \rangle = 1$.
+  C:
+    instead: $\langle v, v \rangle$ may be negative
+    stands: [1, 2]
+    why: Line 3 falls. It is the only place where something is said to be not negative.
+    still: Lines 1 and 2 are calculations.
+    example: For pairs of real numbers let $\langle a, b \rangle = a_1b_1 - a_2b_2$. For $a = (1, 0)$ and $b = (5, 4)$ we
+      get $\langle a, b \rangle^2 = 25$, and $\langle a, a \rangle \langle b, b \rangle = 1 \cdot 9$.

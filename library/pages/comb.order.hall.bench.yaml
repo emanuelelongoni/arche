@@ -1,0 +1,36 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: there are finitely many people
+- id: B
+  says: '*no* group is too large for its wishes'
+lines:
+- says: Take a plan that serves as many people as possible. Suppose that $a_0$ is left over.
+  uses: [A]
+- says: Go from $a_0$ to the owners of the things that suit $a_0$, from them to the owners of the things that suit them,
+    and so on. Let $S$ be the group of $a_0$ and all who are reached.
+  uses: [1]
+- says: Each thing that suits somebody in $S$ is owned by somebody. For otherwise everybody on the way there could move
+    on by one thing, and $a_0$ would be served as well.
+  uses: [1, 2]
+- says: The owner belongs to $S$ and is not $a_0$.
+  uses: [2, 3]
+- says: So the group $S$ has at most $|S| - 1$ things.
+  uses: [4, A]
+- says: This cannot be. So nobody is left over.
+  uses: [5, B]
+without:
+  A:
+    instead: there may be infinitely many people
+    stands: []
+    why: The very first line falls. A plan that serves infinitely many people may still leave one out, and there need not
+      be one that cannot be improved.
+    example: The person $0$ accepts every thing $1, 2, 3, \dots$, and the person $n$ wants only the thing $n$. No finite
+      group is too large for its wishes. But whatever $0$ takes, somebody else needs it.
+  B:
+    instead: only all people *together* are not too many
+    stands: [1, 2, 3, 4, 5]
+    why: Only the last line falls. The proof has found a group $S$ that is too large, and this is now allowed.
+    still: The first five lines never use the condition. They hold for any wishes, and they find the group that is to blame.
+    example: Two people want only Monday, and a third would take Tuesday, Wednesday or Thursday. Together they have four
+      nights, and one of the first two is left over.

@@ -1,0 +1,147 @@
+owner: set.size.schroeder-bernstein
+piles:
+- name: apply
+  title: Who has a place?
+  show: 2
+  note: '*Look for a place, not for a partner.* Each thing needs only a place of its own in the other set. Places may stay
+    empty. Then do the same in the other direction.'
+  items:
+  - id: set.size.schroeder-bernstein/plate-points
+    marks: {purpose: two-maps, capability: apply, about: [set.size.schroeder-bernstein], needs: [], world: plane, load: 1,
+      belief: All points move inwards.}
+    form: numbers
+    question: In the pairing of the two plates the points at the distances $1, \tfrac12, \tfrac14, \dots$ from the centre
+      go halfway to the centre, and all others stay. At which distances do points of the first plate arrive that start at
+      the distances $\tfrac14$ and $\tfrac13$?
+    rows:
+    - from $\tfrac14$ to $1/\square$
+    - from $\tfrac13$ to $1/\square$
+    answer:
+    - 8
+    - 3
+    explanation: $\tfrac14$ belongs to the list, so its points go to $\tfrac18$. $\tfrac13$ does not, so its points stay.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein1/Maps.lean
+      declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein1.Maps.plate_points
+      scope: "The specified radial map sends norm one quarter to one eighth and fixes all points of norm one third in any real normed space."
+  - id: set.size.schroeder-bernstein/as-many-as-n
+    marks: {purpose: two-maps, capability: recognise, about: [set.size.schroeder-bernstein], needs: [], world: N, load: 2,
+      belief: All infinite sets have the same size.}
+    form: choice
+    many: true
+    question: Which of these sets have the same size as the set of natural numbers?
+    options:
+    - the finite sets of natural numbers
+    - the endless words in the letters $a$ and $b$
+    - the polynomials with integer coefficients
+    - the real numbers from $0$ to $1$
+    answer:
+    - 0
+    - 2
+    explanation: A finite set of natural numbers can be sent to the number $\sum 2^n$ over its elements $n$, and a polynomial
+      can be written as a finite word in finitely many signs. Endless words in $a$ and $b$ are as many as all sets of natural
+      numbers, and these are more. The same holds for the numbers from $0$ to $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein1/Counting.lean
+      declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein1.Counting.as_many_as_n
+      scope: "All four cardinalities with binary codes for finite subsets and integer polynomials and strict inequalities for infinite words and the real interval."
+- name: wasteful
+  title: Between two sets
+  show: 1
+  note: '*Leave things where they are.* If one set is a part of another, one of the two maps costs nothing. All the work
+    is in the other one.'
+  items:
+  - id: set.size.schroeder-bernstein/sandwich
+    marks: {purpose: two-maps, capability: apply, about: [set.size.schroeder-bernstein], needs: [], world: sets, load: 1,
+      belief: A set in the middle may have a size in the middle.}
+    form: yesno
+    question: Let $X \subseteq Y \subseteq Z$, and let $X$ and $Z$ have the same size. Must $Y$ have this size too?
+    answer: true
+    explanation: Leaving each element in place gives $|X| \le |Y| \le |Z|$, and $|Z| = |X|$. So $|X| \le |Y|$ and $|Y| \le
+      |X|$, and the theorem applies.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein1/Maps.lean
+      declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein1.Maps.sandwich
+      scope: "Both equivalences by inclusion, composition and Schroeder-Bernstein, including empty sets."
+- name: histories
+  title: Histories
+  show: 2
+  note: '*Where does the line begin?* Write the elements of the two sets in two rows, and go back from one row to the other
+    until there is no parent. Then you know which map to use.'
+  items:
+  - id: set.size.schroeder-bernstein/two-copies
+    marks: {purpose: trace-ancestors, capability: reconstruct, about: [set.size.schroeder-bernstein], needs: [], world: N,
+      load: 2, belief: The pairing uses the same map for all elements.}
+    form: numbers
+    question: Let $X$ and $Y$ be two copies of $\lbrace 0, 1, 2, \dots \rbrace$. Both maps, $f$ from $X$ to $Y$ and $g$
+      from $Y$ to $X$, send $n$ to $n + 1$. Which partners in $Y$ do $4$ and $5$ in $X$ get in the proof with ancestors?
+    rows:
+    - 'partner of $4$: $\square$'
+    - 'partner of $5$: $\square$'
+    answer:
+    - 5
+    - 4
+    explanation: The line of $4 \in X$ goes back over $3 \in Y$, $2 \in X$, $1 \in Y$ to $0 \in X$. It begins in $X$, so
+      $f$ is used, and $4$ goes to $5$. The line of $5 \in X$ ends with $0 \in Y$. So $g$ is used backwards, and $5$ goes
+      to $4$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein1/Maps.lean
+      declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein1.Maps.two_copies
+      scope: "Following parents alternates rows. The resulting bijection uses the successor on even indices and its inverse on odd ones, pairing 4 with 5 and 5 with 4."
+  - id: set.size.schroeder-bernstein/finite-sets
+    marks: {purpose: trace-ancestors, capability: reconstruct, about: [set.size.schroeder-bernstein], needs: [], world: sets,
+      load: 2, belief: Every line of ancestors must begin somewhere.}
+    form: yesno
+    question: Let $X$ and $Y$ be finite sets without common elements, with one-to-one maps in both directions. Can there
+      be an element without a parent?
+    answer: false
+    explanation: The sets have equally many elements, so both maps reach everything. Every element has a parent, and each
+      line goes round in a circle.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein1/Maps.lean
+      declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein1.Maps.finite_sets
+      scope: "Both maps are bijections and every alternating chain cycles on the finite tagged sets."
+- name: careful
+  title: More than sets?
+  show: 2
+  note: '*A map made of two parts.* On each part the new map behaves as well as the old one did. Ask what happens when two
+    elements come from different parts.'
+  items:
+  - id: set.size.schroeder-bernstein/groups
+    marks: {purpose: only-sets, capability: explain, about: [set.size.schroeder-bernstein], needs: [], world: any, load: 2,
+      belief: 'If both maps respect the operation, so does the map made from them.'}
+    form: fault
+    question: Let $G$ and $H$ be groups, and let there be homomorphisms $f \colon G \to H$ and $g \colon H \to G$ that are
+      one-to-one. Somebody claims that $G$ and $H$ are isomorphic. Find the first line that does not follow.
+    lines:
+    - Let $h$ be the map from $G$ to $H$ that the proof with ancestors makes from $f$ and $g$. It is one-to-one and onto.
+    - For each $x$ the value $h(x)$ is $f(x)$, or it is the element that $g$ sends to $x$.
+    - Since $f$ and $g$ respect products, $h(xy) = h(x)h(y)$ for all $x$ and $y$.
+    - So $h$ is an isomorphism.
+    answer: 2
+    explanation: 'If $x$ belongs to the part where $f$ is used and $y$ to the other, nothing connects $h(xy)$ with $h(x)h(y)$.
+      The claim is false: the free groups with two and with three generators fit into each other, and they are not isomorphic.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein1/Groups.lean
+      declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein1.Groups.groups
+      scope: "The first two lines hold jointly. Free groups on two and three generators embed into each other with a piecewise bijection violating multiplication and no isomorphism."
+  - id: set.size.schroeder-bernstein/onto-both
+    marks: {purpose: only-sets, capability: apply, about: [set.size.schroeder-bernstein], needs: [], world: sets, load: 2,
+      belief: Maps onto a set say nothing about one-to-one maps.}
+    form: yesno
+    question: There are maps from $X$ *onto* $Y$ and from $Y$ *onto* $X$. Assume the axiom of choice. Must $X$ and $Y$ have
+      the same size?
+    answer: true
+    explanation: Choose for each $y$ one $x$ that is sent to $y$. This gives a one-to-one map from $Y$ into $X$. In the
+      same way one gets one from $X$ into $Y$. Now use the theorem.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein1/Maps.lean
+      declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein1.Maps.onto_both
+      scope: "Injective sections chosen for both surjections and the resulting equivalence."

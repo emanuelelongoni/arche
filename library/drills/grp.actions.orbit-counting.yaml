@@ -1,0 +1,170 @@
+owner: grp.actions.orbit-counting
+piles:
+- name: apply
+  title: Strips and marks
+  show: 2
+  note: '*Ask each movement, not each thing.* For every element of the group write down how many points it leaves in place.
+    The one that does nothing belongs to the list as well.'
+  items:
+  - id: grp.actions.orbit-counting/strips
+    marks: {purpose: count-orbits, capability: apply, about: [grp.actions.orbit-counting], needs: [], world: strings, load: 1,
+      belief: One divides the number of patterns by two.}
+    form: numbers
+    question: A strip consists of four fields in a row, and each field has one of three colours. Two strips count as the
+      same if one is the other read from the other end. How many strips are there?
+    rows:
+    - $\square$ strips
+    answer:
+    - 45
+    explanation: The group has two elements. One leaves all $3^4 = 81$ patterns unchanged. The other leaves those unchanged
+      that read the same from both ends, $3^2 = 9$. The average is $\tfrac{81 + 9}2 = 45$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpActionsOrbitCounting1/Strips.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Strips.certificate
+      scope: "All 81 strips and 9 palindromes. Counts 45 quotient classes directly via canonical representatives and proves their equivalence relation is equality up to reversal."
+  - id: grp.actions.orbit-counting/missing-number
+    marks: {purpose: count-orbits, capability: apply, about: [grp.actions.orbit-counting], needs: [], world: any, load: 2,
+      belief: The numbers of fixed points of different elements have nothing to do with each other.}
+    form: choice
+    question: A group with four elements acts on ten points. The elements leave $10$, $2$, $4$ and $x$ points in place.
+      Which of these numbers can $x$ be, if any?
+    options:
+    - $1$
+    - $2$
+    - $4$
+    - $6$
+    answer: 2
+    explanation: 'The sum $16 + x$ must be divisible by $4$. Of the given numbers only $4$ does this. It really occurs:
+      let $a, b, c$ be the elements other than $e$, each its own inverse, and take five orbits of two points. On one of
+      them $a$ leaves both points in place, on two others $b$ does, and on the last two $c$ does.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpActionsOrbitCounting1/Klein.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Klein.missingNumber
+      scope: "Divisibility for every such action and a concrete action on five pairs realizing the only possible option."
+- name: backwards
+  title: From the average to the elements
+  show: 2
+  note: '*An average is seldom reached by all.* You know the value for the element that does nothing. What must the others
+    do to make up for it?'
+  items:
+  - id: grp.actions.orbit-counting/all-arrangements
+    marks: {purpose: read-the-average-backwards, capability: apply, about: [grp.actions.orbit-counting], needs: [], world: S5,
+      load: 1, belief: One has to sort the permutations by their fixed points.}
+    form: numbers
+    question: Five people have fixed places at a table. They sit down in each of the $120$ possible ways, once in each.
+      Each time you count how many people sit at their own place. What is the sum of all these numbers?
+    rows:
+    - $\square$
+    answer:
+    - 120
+    explanation: The $120$ permutations have a single orbit on the five places. So the average is $1$, and the sum is $120$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpActionsOrbitCounting1/Permutations.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Permutations.all_arrangements
+      scope: "Transitivity and the fixed point total for all 120 permutations."
+  - id: grp.actions.orbit-counting/two-orbits
+    marks: {purpose: read-the-average-backwards, capability: apply, about: [grp.actions.orbit-counting], needs: [], world: any,
+      load: 2, belief: With more than one orbit nothing can be said about single elements.}
+    form: yesno
+    question: A finite group acts on a finite set with at least three points, and there are exactly two orbits. Must some
+      element leave fewer than two points in place?
+    answer: true
+    explanation: The average is $2$. The element $e$ leaves at least three points in place, so it lies above the average,
+      and some other element must lie below it.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpActionsOrbitCounting1/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Counts.twoOrbits
+      scope: "The identity lies strictly above the two-orbit average, so some group element fixes fewer than two points."
+- name: inside
+  title: Inside the proofs
+  show: 2
+  note: '*Pairs, shares, entries.* The same number appears in several forms. Say what is being counted before you calculate,
+    and ask what each proof has to divide by.'
+  items:
+  - id: grp.actions.orbit-counting/pairs
+    marks: {purpose: follow-a-proof, capability: reconstruct, about: [grp.actions.orbit-counting], needs: [], world: any,
+      load: 1, belief: A larger orbit contributes more pairs.}
+    form: numbers
+    question: A group with $12$ elements acts on seven points, with one orbit of three points and one of four. How many
+      pairs $(g, x)$ with $gx = x$ are there? And how many of them belong to one given point in the orbit of three?
+    rows:
+    - 'pairs: $\square$'
+    - 'for the point: $\square$'
+    answer:
+    - 24
+    - 4
+    explanation: Each orbit contributes $12$ pairs, whatever its size is. In the orbit of three they are shared by three
+      points, so each has $4$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpActionsOrbitCounting1/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Counts.pairs
+      scope: "For arbitrary actions with the stated orbit sizes, count actual fixing pairs by summing stabilizer sizes on both orbits."
+  - id: grp.actions.orbit-counting/two-elements
+    marks: {purpose: follow-a-proof, capability: select, about: [grp.actions.orbit-counting], needs: [], world: F2, load: 2,
+      belief: A proof with matrices works over every field.}
+    form: choice
+    many: true
+    question: A group with two elements acts on a finite set. All counts and
+      their quotients stay ordinary numbers. But wherever a proof uses matrices, somebody takes their entries from the field
+      with two elements in place of the rational numbers. Which proofs break down?
+    options:
+    - a share for each point
+    - on the diagonal
+    - what stays
+    - one orbit at a time
+    answer:
+    - 1
+    - 2
+    explanation: The average $P$ divides by $|G| = 2$, and in this field $2 = 0$. The other two proofs
+      use no matrices, so nothing changes for them.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpActionsOrbitCounting1/TwoElements.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.TwoElements.certificate
+      scope: "The normalizing scalar required for P in both matrix proofs exists in the rationals and cannot exist in F₂. For every action of a group of order two, the ordinary share sum, single-orbit stabilizer sum and final average hold in the rationals."
+- name: careful
+  title: Which average?
+  show: 2
+  note: '*Every element counts once.* Watch over what the average is taken, and what a statement about each single element
+    says about all of them together.'
+  items:
+  - id: grp.actions.orbit-counting/kinds
+    marks: {purpose: what-the-average-is, capability: explain, about: [grp.actions.orbit-counting], needs: [], world: S3,
+      load: 2, belief: One representative of each class is enough for the average.}
+    form: fault
+    question: Let $S_3$ be the group of all permutations of three things. It has a single orbit on them. Somebody calculates
+      another number. Find the first line that does not follow.
+    lines:
+    - Conjugate elements leave equally many things in place.
+    - So one element from each conjugacy class tells us all the numbers.
+    - There are three classes, and their elements leave $3$, $1$ and $0$ things in place.
+    - So the average over the group is $\tfrac{3 + 1 + 0}3 = \tfrac43$.
+    answer: 3
+    explanation: There are one element of the first kind, three of the second and two of the third. The average over the
+      group is $\tfrac{1 \cdot 3 + 3 \cdot 1 + 2 \cdot 0}6 = 1$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpActionsOrbitCounting1/Permutations.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Permutations.kinds
+      scope: "Conjugacy classification by fixed point count in S3, class sizes and the discrepancy between weighted and unweighted averages."
+  - id: grp.actions.orbit-counting/each-has-one
+    marks: {purpose: what-the-average-is, capability: apply, about: [grp.actions.orbit-counting], needs: [], world: V4,
+      load: 2, belief: “Each leaves a point in place” and “a point is left in place by each” say the same.}
+    form: yesno
+    question: A finite group acts on a finite set, and each element of the group leaves at least one point in place. Must
+      there be a point that *all* elements leave in place?
+    answer: false
+    explanation: Let $G$ consist of $e$ and three elements $a, b, c$ with $a^2 = b^2 = c^2 = e$ and $ab = c$. Let it act
+      on the cosets of $\lbrace e, a \rbrace$, of $\lbrace e, b \rbrace$ and of $\lbrace e, c \rbrace$, six points together.
+      The element $a$ leaves the two cosets of $\lbrace e, a \rbrace$ in place, and so on. But each of the three orbits
+      has two points.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpActionsOrbitCounting1/Klein.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Klein.eachHasOne
+      scope: "Six-point Klein group action on three pairs via the three nonzero binary characters. Each element fixes a point but no point is globally fixed."

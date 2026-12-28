@@ -1,0 +1,90 @@
+# What the page states in its own words and no atom was found to hold. Certificates are left to GPT-6.3 Astra (R16).
+- id: ball
+  place: the table
+  claim: For r > 0 the derivative of (4/3)πr³ is 4πr². For b ≥ 1 the integral of 1/x² from 1 to b is 1 − 1/b.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo2/Basic.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo2.Basic.ball
+    scope: "Derivative for every positive radius and reciprocal-square interval integral for b at least one."
+- id: bound
+  place: The move it allows
+  claim: Let F be differentiable at every point of [a, b] with |F′| ≤ M. Then |F(b) − F(a)| ≤ M(b − a).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo2/Basic.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo2.Basic.bound
+    scope: "Derivative bound using within derivatives also at the endpoints and including equal endpoints."
+- id: between
+  place: Two proofs
+  claim: Let F be continuous on [a, b] and differentiable at every point strictly between, with F′ bounded there (with any
+    values at the ends). For every partition the number F(b) − F(a) lies between the lower and the upper sum of F′; if F′
+    is integrable, its integral is F(b) − F(a).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo2/Sums.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo2.Sums.between
+    scope: "Mean value bounds for every partition with arbitrary endpoint values, and both Riemann and interval integral identities."
+- id: inner
+  place: No word can be spared
+  claim: Let F be continuous on [a, b] and differentiable at all but finitely many points, and let f be an integrable function
+    on [a, b] that equals F′ at all other points. Then the integral of f is F(b) − F(a).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo2/Sums.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo2.Sums.inner
+    scope: "Split at each interior exception for both integral conventions, with no conditions on endpoint derivatives."
+- id: discontinuous
+  place: Two proofs
+  claim: The function F(x) = x² sin(1/x) for x ≠ 0, F(0) = 0, is differentiable on [0, 1], and F′ is bounded and integrable,
+    but not continuous at 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo2/Waves.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo2.Waves.discontinuous
+    scope: "Bound by three, differentiability and failure of derivative continuity at zero, with both Riemann and interval integrability."
+- id: hole
+  place: No word can be spared
+  claim: The function 1/x² on the points x ≠ 0 of [−1, 1], with any value at 0, is not Riemann integrable on [−1, 1], since
+    it is not bounded.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo2/Basic.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo2.Basic.hole
+    scope: "Unbounded and not Riemann integrable for any value at the origin."
+- id: staircase
+  place: the bench
+  claim: There is a continuous function on [0, 1] with F(0) = 0 and F(1) = 1 that has the derivative 0 at every point outside
+    a closed set of length 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo2/Basic.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo2.Basic.staircase
+    scope: "Cantor staircase with endpoint values and zero derivative off a closed null subset of the unit interval."
+- id: bench
+  place: the bench
+  claim: (1) F(x) = 0 for x < 1 and F(1) = 1 has the derivative 0 at every point strictly between 0 and 1, and F(1) − F(0)
+    = 1. (2) F(x) = x² sin(1/x²) for x ≠ 0, F(0) = 0, is differentiable at every point of [0, 1], F′ is not bounded, and
+    F(1) − F(0) = sin 1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo2/Waves.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo2.Waves.bench
+    scope: "Both examples with endpoint changes, interior flatness and unbounded derivative of the second example."
+- id: roots
+  place: Problems
+  claim: 18 < Σ 1/√k < 19, the sum over k = 1, …, 100.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo2/Problems.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo2.Problems.roots
+    scope: "Both strict bounds on the sum of 100 reciprocal square roots by telescoping adjacent square-root differences."
+- id: poincare
+  place: Problems
+  claim: Let F have a continuous derivative on [0, 1] with F(0) = 0. Then the integral of F² is at most half the integral
+    of (F′)².
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo2/Problems.lean
+    declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo2.Problems.poincare
+    scope: "Unit interval inequality with the stated half constant and continuous within derivative, using the interval integral."

@@ -1,0 +1,27 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: The statement
+  ask: A square matrix has its entries in a commutative ring. Which equation does it satisfy?
+  say: $\chi_A(A) = 0$, where $\chi_A(t) = \det(tI - A)$. The degree of the equation is the size of the matrix.
+- part: Three columns, one rule
+  ask: A state with $n$ numbers goes on by a matrix from year to year. You see only one of the numbers. Why can you still
+    predict it?
+  say: $A^n$ is a combination of the lower powers. So the state after $n$ years is the same combination of the $n$ states
+    before, and this holds for each single number.
+- part: The move it allows
+  ask: How does the inverse of $A$ come out of the equation?
+  say: Sort it so that $c_0I$ stands alone. The rest has $A$ as a factor. If $c_0$ has an inverse, divide by $-c_0$.
+- part: Three proofs
+  ask: Why is it no proof to put $A$ for $t$ in $\det(tI - A)$? And what does each of the proofs do in its place?
+  say: There $t$ is a number on the diagonal, and the result would be a number, not a matrix. One proof compares coefficients
+    in $(tI - A)B(t) = \chi_A(t)I$. One shows that the first relation of each vector divides $\chi_A$. One goes down the
+    stairs of a triangular matrix.
+- part: No word can be spared
+  ask: Where does the proof with the adjugate use that $A$, and no other matrix, is put in?
+  say: 'When the terms cancel: $A^i$ times $A$ must be $A^{i+1}$.'
+- part: Techniques
+  ask: A formula with integer coefficients holds for all complex matrices. Why does it hold over every commutative ring?
+  say: It says that some polynomials in the entries, with integer coefficients, are $0$ for all complex numbers. Then they
+    are the polynomial $0$, and one may put in what one likes.
+- part: Its neighbours
+  ask: How is the minimal polynomial related to $\chi_A$ over a field?
+  say: It divides $\chi_A$ and has the same irreducible factors, but perhaps with smaller exponents.

@@ -156,8 +156,8 @@ export function Bridge() {
           <g key={label}>
             <path className="fq" d={`M0 ${y + 5}H92L112 ${y + 46}H0ZM${W} ${y + 5}H${W - 92}L${W - 112} ${y + 46}H${W}ZM${W - 92} ${y - gap}h12V${y + 6}h-12Z`} />
             <path className="water" d={`M108 ${y + 38}q11 -6 22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0`} />
-            <path className="l thick" d={path([[70, y], [234, y]])} />
-            <path className="a thick" d={path([[246, y - gap], [W - 70, y - gap]])} />
+            <path className="l thick" d={path([[70, y], [gap ? 234 : 240, y]])} />
+            <path className="a thick" d={path([[gap ? 246 : 240, y - gap], [W - 70, y - gap]])} />
             {gap > 0 && <path className="q" d={path([[240, y], [240, y - gap]])} />}
             {gap > 0 && <text x={228} y={y - gap / 2 + 1} textAnchor="end">{gap} cm</text>}
             <text className="tq" x={240} y={y + 64} textAnchor="middle">{label}</text>

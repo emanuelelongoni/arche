@@ -38,7 +38,7 @@ export default function Fifths({ post }: PostProps) {
       : n < 12
         ? `${n} ${n === 1 ? "fifth" : "fifths"}: from ${NAMES[0]} to ${NAMES[n]}.`
         : left < 0.05
-          ? "The star is closed. Every fifth is now a little narrower than a pure one, by a fiftieth of a semitone."
+          ? "The star is closed. Every fifth is now a little narrower than a pure one, by about a fiftieth of a semitone."
           : `Twelve fifths, and the last note is too high, by ${left.toFixed(1)} hundredths of a semitone.`;
   return (
     <Stage

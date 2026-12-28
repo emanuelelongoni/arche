@@ -19,7 +19,7 @@ theorem conic :
         have : y*(y-1) = 0 := by linarith
         exact (mul_eq_zero.mp this).imp_right sub_eq_zero.mp
       right
-      have hn : x+1 ≠ 0 := by linarith
+      have hn : x+1 ≠ 0 := fun e => hx (by linarith)
       refine ⟨y/(x+1),?_,?_⟩ <;> rw [eq_div_iff (pos _)] <;> field_simp
       · linear_combination (x+1)*h
       · linear_combination y*h

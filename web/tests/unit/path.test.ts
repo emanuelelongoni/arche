@@ -1,55 +1,11 @@
 import assert from "node:assert/strict";
-import path from "node:path";
 import { test } from "node:test";
-import { courses, placed } from "../../lib/placed.ts";
-import { readPlan } from "../../lib/plan.ts";
 import type { Logged } from "../../lib/study/drilled.ts";
-import { believe, type Belief } from "../../lib/study/known.ts";
-import { choose, type NextData, type NextReading, type Said } from "../../lib/study/next.ts";
+import { believe } from "../../lib/study/known.ts";
+import { choose } from "../../lib/study/next.ts";
 import { aims, offer, pathOf, suggest } from "../../lib/study/path.ts";
 import { below, legs, WAYS } from "../../lib/study/way.ts";
-
-const root = path.join(import.meta.dirname, "..", "..", "..");
-const plan = readPlan(root);
-const all = placed(root, plan);
-const { backgrounds, paths } = courses(root, all);
-const trees = [...new Set(all.map((r) => r.tree))];
-/** The real plan, without its texts as HTML. */
-const d: NextData = {
-  subjects: trees.map((id) => ({ id, title: id })),
-  readings: all.map((r) => ({
-    id: r.id,
-    slug: r.id,
-    href: `/read/${r.id}`,
-    written: true,
-    title: r.reading.question,
-    plain: r.reading.question,
-    inquiry: r.inquiry.id,
-    role: r.reading.role,
-    needs: r.needs,
-    because: r.needs.map((j) => r.reading.needs[all[j].id] ?? ""),
-    helps: all.flatMap((x, j) => (x.id in r.reading.helps ? [j] : [])),
-    able: r.reading.able[0],
-    tree: trees.indexOf(r.tree),
-    opens: 0,
-    minutes: 30,
-    recall: false,
-    questions: r.questions.map((q) => ({ id: (q.drill ?? q.check)!, guess: 0.2, needs: [] })),
-    at: [0, 0],
-  })) as NextReading[],
-  further: [],
-  inquiries: [...new Set(all.map((r) => r.inquiry))].map((q) => ({ id: q.id, title: q.title ?? q.question, question: q.question, answer: q.answer ?? "" })),
-  ideas: paths,
-  grounds: Object.keys(backgrounds).map((id) => ({ id, title: backgrounds[id] })),
-  owner: Object.fromEntries(all.flatMap((r, i) => r.questions.flatMap((q) => (q.drill ? [[q.drill, i]] : [])))),
-  devs: Object.fromEntries(all.flatMap((r, i) => (r.reading.exists ? [[r.reading.exists, i]] : []))),
-  background: [],
-};
-const now = 1.75e12;
-const said = (more: Partial<Said> = {}): Said => ({ v: 1, from: null, far: {}, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, way: null, grounds: [], set: {}, ...more });
-/** A belief that is certain: these, and nothing else. */
-const sure = (has: (i: number) => boolean): Belief => ({ ...believe(d.readings, d.subjects.map(() => 0), [], 20), held: d.readings.map((_, i) => (has(i) ? 1 : 0)) });
-const at = (id: string) => d.readings.findIndex((r) => r.id === id);
+import { all, at, d, now, paths, said, sure } from "./real.ts";
 
 test("on every way to every aim each reading comes after what it needs, and only once", () => {
   for (const g of aims(d))

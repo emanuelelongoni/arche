@@ -2,8 +2,12 @@
 import { drawer, reader, WHO } from "./reader.ts";
 
 export const TRAIL = "arche-trail";
-/** Where door.ts keeps what the front page opens with. */
-export const DOOR = "arche-door";
+/** Where door.ts keeps what the front page opens with. Under its first name, `arche-door`, it stood there also for those who had not chosen. */
+export const DOOR = "arche-opens";
+/** Whoever has an account, or has said on `/next` what they study, finds their own work first until they choose otherwise. In the page as text too. */
+export function usual(kept: Pick<Storage, "getItem">, drawer: string): "work" | "day" {
+  return drawer || kept.getItem("arche-next" + drawer) ? "work" : "day";
+}
 /**
  * Whether somebody studies here: they are signed in, they said something about themselves or answered something, or they read
  * three pages. Whoever has not is a visitor, and the front page tells them what this place is. It stands in the page as text
@@ -17,7 +21,7 @@ export function begun(kept: Pick<Storage, "getItem">, drawer: string): boolean {
   return !!drawer || size("arche-next") > 0 || size("arche-drills") > 0 || size("arche-trail") > 2;
 }
 /** Runs before the front page is drawn, so that nobody sees a page they did not ask for. */
-export const FIRST_LOOK = `try{var r=JSON.parse(localStorage.getItem(${JSON.stringify(WHO)})||"null"),d=localStorage.getItem(${JSON.stringify(DOOR)}+(r&&r.id?"."+r.id:""));document.documentElement.dataset.door=d||"day";if((${begun.toString()})(localStorage,r&&r.id?"."+r.id:""))document.documentElement.dataset.begun=""}catch(e){}`;
+export const FIRST_LOOK = `try{var r=JSON.parse(localStorage.getItem(${JSON.stringify(WHO)})||"null"),k=r&&r.id?"."+r.id:"";document.documentElement.dataset.door=localStorage.getItem(${JSON.stringify(DOOR)}+k)||(${usual.toString()})(localStorage,k);if((${begun.toString()})(localStorage,k))document.documentElement.dataset.begun=""}catch(e){}`;
 export interface Step {
   href: string;
   title: string;

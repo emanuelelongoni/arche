@@ -19,6 +19,7 @@ lemma step (n : ℕ) (hn : 145 ≤ n) :
   have p := Nat.choose_pos (show 60 ≤ n by omega)
   have q := Nat.choose_pos (show 60 ≤ n+1 by omega)
   unfold L
+  rw [show n+1-100 = n-99 by omega]
   field_simp
   linear_combination ((100:ℕ).choose 15:ℝ) * n.choose 60 * (n+1:ℝ) * a -
     ((100:ℕ).choose 15:ℝ) * (n-100).choose 45 * (n-99:ℝ) * b

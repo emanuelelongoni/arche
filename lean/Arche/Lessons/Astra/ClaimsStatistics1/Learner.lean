@@ -108,3 +108,111 @@ lemma nine (x : ℕ → Bool) (hx : heads x 12 = 9) :
   rw [formula, hx, show Nat.choose 12 9 = 220 by decide]
   norm_num
 
+/-- For the empirical success rate p, the chance of exactly k successes
+under parameter p is at most one, also when p is zero or one. -/
+lemma entropy_bound (n k : ℕ) (hn : 0 < n) (hk : k ≤ n) :
+    Real.exp (-(binEntropy (k/n : ℝ))*n) * n.choose k ≤ 1 := by
+  by_cases hk0 : k = 0
+  · simp [hk0]
+  by_cases hkn : k = n
+  · have hn' : (n : ℝ) ≠ 0 := by positivity
+    simp [hkn, hn']
+  let p : ℝ := k/n
+  have hp : 0 < p := by unfold p; positivity
+  have hnp : 0 < (n : ℝ) := by positivity
+  have hp1 : p < 1 := by
+    unfold p
+    rw [div_lt_one hnp]
+    exact_mod_cast lt_of_le_of_ne hk hkn
+  have hq := sub_pos.mpr hp1
+  have hm : p * n = (k : ℝ) := div_mul_cancel₀ _ hnp.ne'
+  have hm' : (1-p) * n = ((n-k : ℕ) : ℝ) := by rw [Nat.cast_sub hk]; linarith
+  have he : -(binEntropy p)*n = Real.log p * k + Real.log (1-p) * (n-k : ℕ) := by
+    rw [binEntropy, log_inv, log_inv]
+    linear_combination Real.log p * hm + Real.log (1-p) * hm'
+  change Real.exp (-(binEntropy p) * n) * n.choose k ≤ 1
+  rw [he, Real.exp_add, Real.exp_mul_natCast, Real.exp_mul_natCast,
+    Real.exp_log hp, Real.exp_log hq]
+  calc
+    _ ≤ ∑ j ∈ range (n+1), p ^ j * (1-p) ^ (n-j) * n.choose j :=
+      single_le_sum (f := fun j => p ^ j * (1-p) ^ (n-j) * n.choose j)
+        (fun j _ => by positivity) (mem_range.mpr (by omega))
+    _ = 1 := by rw [← add_pow, add_sub_cancel, one_pow]
+
+lemma lower (x : ℕ → Bool) (n : ℕ) (hn : 0 < n) :
+    Real.exp ((Real.log 2 - binEntropy (heads x n / n : ℝ)) * n) / (n+1) ≤ fortune x n := by
+  have ch : 0 < (n.choose (heads x n) : ℝ) := by exact_mod_cast Nat.choose_pos (le x n)
+  rw [formula, div_le_div_iff₀ (by positivity) (by positivity), sub_eq_add_neg, add_mul,
+    Real.exp_add, Real.exp_mul_natCast, Real.exp_log two_pos]
+  have h := mul_le_mul_of_nonneg_left (entropy_bound n _ hn (le x n))
+    (show 0 ≤ (2:ℝ)^n * (n+1) by positivity)
+  linarith
+
+lemma growth (x : ℕ → Bool) {c : ℝ} (hc : c ≠ 1/2)
+    (hx : Tendsto (fun n : ℕ => heads x n / n : ℕ → ℝ) atTop (𝓝 c)) :
+    Tendsto (fortune x) atTop atTop := by
+  have gap : 0 < Real.log 2 - binEntropy c :=
+    sub_pos.mpr (binEntropy_lt_log_two.mpr (by simpa [one_div] using hc))
+  obtain ⟨d,hd,hd'⟩ := exists_between gap
+  have t : Tendsto (fun n : ℕ => Real.log 2 - binEntropy (heads x n / n : ℝ))
+      atTop (𝓝 (Real.log 2 - binEntropy c)) :=
+    tendsto_const_nhds.sub (binEntropy_continuous.continuousAt.tendsto.comp hx)
+  have ex : Tendsto (fun n : ℕ => Real.exp (d*n) / (n:ℝ)) atTop atTop := by
+    simpa [Function.comp_def] using (tendsto_exp_mul_div_rpow_atTop 1 d hd).comp
+      tendsto_natCast_atTop_atTop
+  refine tendsto_atTop_mono' atTop ?_ (ex.const_mul_atTop (by norm_num : (0:ℝ) < 1/2))
+  filter_upwards [eventually_ge_atTop (1:ℕ), t.eventually (gt_mem_nhds hd')] with n hn h
+  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have hpos : 0 < (n : ℝ) := by linarith
+  refine le_trans ?_ (lower x n hn)
+  calc
+    _ = Real.exp (d*n) / (2*(n:ℝ)) := by ring
+    _ ≤ _ := by
+      gcongr
+      · exact le_of_lt h
+      · linarith
+
+variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+
+lemma growth_ae (X : ℕ → Ω → Bool) (meas : ∀ i, Measurable (X i))
+    (hi : iIndepFun X P) {c : ℝ} (hc : c ≠ 1/2)
+    (prob : ∀ i, P.real {ω | X i ω = true} = c) :
+    ∀ᵐ ω ∂P, Tendsto (fortune (fun i => X i ω)) atTop atTop := by
+  let u (b : Bool) : ℝ := if b then 1 else 0
+  let Y (i : ℕ) := u ∘ X i
+  have mu : Measurable u := measurable_of_countable _
+  have idd (i : ℕ) : IdentDistrib (X i) (X 0) P P := by
+    refine ⟨(meas i).aemeasurable, (meas 0).aemeasurable, Measure.ext_of_singleton fun b => ?_⟩
+    rw [Measure.map_apply (meas i) (measurableSet_singleton _),
+      Measure.map_apply (meas 0) (measurableSet_singleton _)]
+    apply (measureReal_eq_measureReal_iff _ _).mp
+    cases b
+    · have eq (j : ℕ) : X j ⁻¹' {false} = {ω | X j ω = true}ᶜ := by ext; simp
+      have m (j) : MeasurableSet {ω | X j ω = true} :=
+        (meas j) (measurableSet_singleton _)
+      rw [eq, eq, measureReal_compl (m i), measureReal_compl (m 0), prob, prob]
+    · exact (prob i).trans (prob 0).symm
+  have hm : MeasurableSet {ω | X 0 ω = true} := (meas 0) (measurableSet_singleton _)
+  have he : Y 0 = Set.indicator {ω | X 0 ω = true} (fun _ => (1:ℝ)) := by
+    ext ω
+    simp [Y,u,Set.indicator]
+  have ih : iIndepFun Y P := hi.comp (fun _ => u) (fun _ => mu)
+  have hint : Integrable (Y 0) P := by rw [he]; exact (integrable_const _).indicator hm
+  have mean : (∫ ω, Y 0 ω ∂P) = c := by
+    rw [he, integral_indicator hm, setIntegral_const, prob, smul_eq_mul, mul_one]
+  have sl := strong_law_ae_real Y hint (fun _ _ h => ih.indepFun h)
+    (fun i => (idd i).comp mu)
+  rw [mean] at sl
+  filter_upwards [sl] with ω hw
+  apply growth _ hc
+  simpa [heads,Y,u] using hw
+
+theorem learner :
+    (∀ (x : ℕ → Bool) (n k : ℕ), heads x n = k →
+      fortune x n = 2^n / (((n:ℝ)+1) * n.choose k)) ∧
+    (∀ (X : ℕ → Ω → Bool), (∀ i, Measurable (X i)) → iIndepFun X P →
+      ∀ c : ℝ, c ≠ 1/2 → (∀ i, P.real {ω | X i ω = true} = c) →
+      ∀ᵐ ω ∂P, Tendsto (fortune (fun i => X i ω)) atTop atTop) := by
+  exact ⟨fun x n _ h => h ▸ formula x n, fun X m i _ hc => growth_ae X m i hc⟩
+
+end Arche.Lessons.Astra.ClaimsStatistics1.Learner

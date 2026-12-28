@@ -121,3 +121,41 @@ theorem only_rule (h : ℕ → ℝ) (hh : Unbiased (fun s => h (M s))) (m : ℕ)
   have hc : 0 < (n.choose 3 : ℝ) := by exact_mod_cast Nat.choose_pos (show 3 ≤ n by omega)
   exact sub_eq_zero.mp ((mul_eq_zero.mp e).resolve_left hc.ne')
 
+/-- Orthogonality to every function of the maximum. -/
+lemma orthogonal {g : Finset ℕ → ℝ} (hg : Unbiased g) (f : ℕ → ℝ) (N : ℕ) :
+    (∑ s ∈ draws 4 N, (g s - G (M s)) * f (M s)) = 0 := by
+  induction N with
+  | zero =>
+    have e : draws 4 0 = ∅ := card_eq_zero.mp (by rw [count]; decide)
+    simp [e]
+  | succ N ih =>
+    rw [step,ih,add_zero]
+    calc
+      _ = ∑ s ∈ layer 4 N, (g s - G (M s)) * f (N+1) :=
+        sum_congr rfl fun s hs => by rw [maximum hs]
+      _ = 0 := by rw [← sum_mul, layer_zero hg,zero_mul]
+
+theorem best_unbiased (g : Finset ℕ → ℝ) (hg : Unbiased g) (N : ℕ) (hN : 4 ≤ N) :
+    mse N (fun s => 5/4*(M s:ℝ)-1) ≤ mse N g := by
+  unfold mse mean
+  apply div_le_div_of_nonneg_right _ (count_pos N hN).le
+  have he := orthogonal hg (fun m => 2 * (G m - N)) N
+  rw [← add_zero (∑ s ∈ draws 4 N, (5/4*(M s:ℝ)-1-N)^2), ← he, ← sum_add_distrib]
+  apply sum_le_sum
+  intro s _
+  unfold G
+  linarith [sq_nonneg (g s - (5/4*(M s:ℝ)-1))]
+
+lemma rising (k N : ℕ) :
+    (∑ s ∈ draws (k+1) N, (M s:ℝ)*((M s:ℝ)+1)) =
+      ((N+2).choose (k+3) : ℝ) * (k+2:ℝ) * (k+1:ℝ) := by
+  induction N with
+  | zero =>
+    have e : draws (k+1) 0 = ∅ := card_eq_zero.mp (by rw [count,Nat.choose_eq_zero_of_lt (by omega)])
+    simp [e,Nat.choose_eq_zero_of_lt (show 2 < k+3 by omega)]
+  | succ N ih =>
+    rw [step,ih,layer_sum k N (fun m => (m:ℝ)*(m+1:ℝ)), Nat.choose_succ_succ (N+2) (k+2)]
+    have he := choose_inc (N+1) (k+1)
+    push_cast at he ⊢
+    linear_combination ((N:ℝ)+2) * choose_inc N k + ((k:ℝ)+1) * he
+

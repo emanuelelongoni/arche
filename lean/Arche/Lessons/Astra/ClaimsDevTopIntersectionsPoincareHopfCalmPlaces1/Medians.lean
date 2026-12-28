@@ -31,8 +31,8 @@ lemma inside {A B : ℂ} (h : 0 < cross A B) {s q r t : ℝ} (hs : s ≤ q)
   positivity
 
 lemma ends (A B : ℂ) (s q r : ℝ) :
-    relative A B s q r 0 = ↑(s*((1-r)*r^2*‖A‖^2)) ∧
-    relative A B s q r 1 = ↑(q*((1-r)*r^2*‖B‖^2)) := by
+    relative A B s q r 0 = Complex.ofReal (s*((1-r)*r^2*‖A‖^2)) ∧
+    relative A B s q r 1 = Complex.ofReal (q*((1-r)*r^2*‖B‖^2)) := by
   constructor <;> rw [Complex.sq_norm] <;> apply Complex.ext <;>
     simp [relative,Complex.mul_re,Complex.mul_im,Complex.normSq_apply] <;> ring
 
@@ -56,8 +56,8 @@ lemma sector {A B : ℂ} (h : 0 < cross A B) {s q r : ℝ} (hs : s ≤ q)
     exact ⟨fun a => by rw [a] at g; simp at g,g.le⟩
   rw [rot_upper zero_le_one (by unfold relative; fun_prop)
     (fun t ht => (both t ht).1) (fun t ht => (both t ht).2),u,v]
-  rw [Complex.ofReal_mul,Complex.ofReal_mul,Complex.arg_mul_ofReal_of_pos _ pb,
-    Complex.arg_mul_ofReal_of_pos _ pa]
+  rw [Complex.ofReal_mul q,Complex.ofReal_mul s,Complex.arg_mul_ofReal _ pb,
+    Complex.arg_mul_ofReal _ pa]
 
 end
 end Arche.Lessons.Astra.ClaimsDevTopIntersectionsPoincareHopfCalmPlaces1.Medians

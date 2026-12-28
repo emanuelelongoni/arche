@@ -1,0 +1,44 @@
+id: comb.lozenges.triangle
+kind: statement
+cluster: comb-lozenges
+status: draft
+title: The triangle behind a random tiling
+gist: Near each point of a large hexagon the three kinds of lozenges occur in the proportion of the angles of a triangle.
+body: |-
+  *The three numbers*
+
+  Let $\alpha,\beta,\gamma>0$, and let $P=(\tau,\xi)$ be a point in the interior of the hexagon $H(\alpha,\beta,\gamma)$ of [[comb.lozenges.hexagon]]. For $i=1,2,3$ let $u_i$ be the product of the distances of $P$ from the two sides with the direction $(i)$, where a distance is measured in rows of the grid. So
+  $$u_1=\tau(\alpha+\beta-\tau),\qquad u_2=\xi(\alpha+\gamma-\xi),\qquad u_3=(\beta+\xi-\tau)(\gamma+\tau-\xi).$$
+  In the picture all distances are smaller by the same factor $\frac{\sqrt3}2$, so the ratios of the $u_i$ are those of the usual distances.
+
+  *The three proportions*
+
+  Let $i,j,k$ be the numbers $1,2,3$ in some order. Let $p_i\in[0,1]$ be the number with
+  $$\cos(\pi p_i)=\frac{u_j+u_k-u_i}{2\sqrt{u_ju_k}},$$
+  where the fraction is replaced by $1$ if it is larger and by $-1$ if it is smaller than $-1$.
+
+  (a) If there is a triangle with the sides $\sqrt{u_1},\sqrt{u_2},\sqrt{u_3}$, then $\pi p_1,\pi p_2,\pi p_3$ are its angles, and $\pi p_i$ lies opposite to $\sqrt{u_i}$. So the three numbers are positive with the sum $1$. If there is none, then one side is too long, say $\sqrt{u_i}\ge\sqrt{u_j}+\sqrt{u_k}$, and $p_i=1$, $p_j=p_k=0$.
+
+  *The theorem*
+
+  (b) Let $a_n,b_n,c_n$ be positive integers with $\frac{a_n}n\to\alpha$, $\frac{b_n}n\to\beta$, $\frac{c_n}n\to\gamma$ for $n\to\infty$, and let all tilings of $H(a_n,b_n,c_n)$ have the same chance. Let $\sigma_n$ be a unit segment of the direction $(i)$ in this hexagon, with an end $(t_n,x_n)$ such that $\bigl(\frac{t_n}n,\frac{x_n}n\bigr)\to P$. Then
+  $$P(\sigma_n\text{ is the short diagonal of a lozenge of the tiling})\to p_i .$$
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+relations:
+- relation: same-idea-as
+  target: prob.concentration.semicircle
+  reason: There too the moments of a random spectrum are found by counting closed walks.
+requires:
+- atom: comb.lozenges.hexagon
+  capability: read
+  reason: Know the coordinates, the three directions and the kinds of lozenges.
+parts:
+- id: the-three-numbers
+  title: The three numbers
+- id: the-three-proportions
+  title: The three proportions
+- id: the-theorem
+  title: The theorem

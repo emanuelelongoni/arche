@@ -1,0 +1,106 @@
+id: comb.lozenges.typical.proof
+kind: proof
+cluster: comb-lozenges
+status: draft
+title: Little variance on each line
+gist: The number of walks in a set on one line varies little, so the counts are close to their means, and the means are
+  known.
+body: |-
+  *The idea*
+
+  The theorem on the triangle gives means. A mean alone does not say what a typical tiling looks like, for two very different halves can have it together. But on each vertical line the number of walks in a given set is a sum of independent tosses, so it stays near its mean.
+
+  *The argument*
+
+  Write $a,b,c$ for $a_n,b_n,c_n$, and $L=a+b+c$.
+
+  *Step 1.* Let $A$ be any set of unit segments of one direction in $H(a,b,c)$ and $N_A$ the number of those that are short diagonals of the random tiling; then $\operatorname{Var}(N_A)\le L^3$. By a turn $R$ of [[comb.lozenges.hexagon]], used once or twice if necessary, we may assume that the segments are vertical, since $L$ does not change. The segments with $t=0$ and $t=a+b$ are never diagonals, so we may leave them out. For $0<t<a+b$ let $A_t$ be the set of the $x$ for which the segment from $(t,x)$ to $(t,x+1)$ belongs to $A$. It has at most $a+c$ elements. By [[comb.lozenges.walks]] the number of diagonals among them is $|A_t|-|X_t\cap A_t|$. By [[comb.lozenges.low-modes]] and (c) of [[prob.finite.subspace-set]] its variance is that of $|X_t\cap A_t|$ and at most $E|X_t\cap A_t|\le a+c$. The standard deviation of a sum is at most the sum of the standard deviations, by the inequality of Cauchy and Schwarz. There are fewer than $a+b$ lines. So $\operatorname{Var}(N_A)\le(a+b)^2(a+c)\le L^3$.
+
+  *Step 2.* We have $\frac1{n^2}E(N_i(U))\to\int_Up_i$ for each closed $U\subseteq H(\alpha,\beta,\gamma)$ whose boundary has the area $0$. For a point $(\tau,\xi)$ let $(t,x)$ be the grid point with $t\le n\tau<t+1$ and $x\le n\xi<x+1$. Let $g_n(\tau,\xi)$ be the chance that the segment of the direction $(i)$ that begins at $(t,x)$ is a short diagonal, if $(t,x)\in nU$ and the segment lies in $H(a,b,c)$, and $0$ otherwise. Each grid point belongs to a square of the area $\frac1{n^2}$, so $\int g_n=\frac1{n^2}E(N_i(U))$. If $(\tau,\xi)$ is an inner point of $U$, then for large $n$ the segment is counted, and $g_n(\tau,\xi)\to p_i(\tau,\xi)$ by (b) of [[comb.lozenges.triangle]]. If it does not lie in $U$, then $g_n(\tau,\xi)=0$ for large $n$, as $U$ is closed. The remaining points lie on the boundary and have the area $0$. All $g_n$ are at most $1$ and vanish outside of one bounded set. So [[ana.measure.dominated]] gives the claim.
+
+  *Step 3.* Part (a) holds. By the second step the difference between $\frac1{n^2}E(N_i(U))$ and the integral is smaller than $\frac\varepsilon2$ for large $n$. By [[prob.finite.markov-chebyshev]] and the first step the chance that $\frac1{n^2}N_i(U)$ differs from its mean by at least $\frac\varepsilon2$ is at most $\frac{4L^3}{\varepsilon^2n^4}$. This tends to $0$, because $\frac Ln$ tends to $\alpha+\beta+\gamma$.
+
+  *Step 4.* Part (b) holds. Let $U$ be the closure of $Z$. Its boundary consists of a piece of the ellipse and two segments, and has the area $0$. By (d) of [[comb.lozenges.ellipse]] and (a) of [[comb.lozenges.triangle]] we have $p_j=p_k=0$ on $Z$. So by the third step the shares of the tilings with $N_j(U)>\frac\varepsilon2n^2$ and with $N_k(U)>\frac\varepsilon2n^2$ tend to $0$.
+
+  *Step 5.* Parts (c) and (d) hold. Inside of the ellipse $0<p_i<1$ by the theorems on the triangle and the ellipse. The functions $p_i$ are continuous in the interior of the hexagon, so $\int_Up_i>0$ for a disc $U$. The second claim of (c) is (a). With $\varepsilon=\frac12\int_Up_i$ it shows that $N_i(U)>0$, for all three $i$, up to a share of tilings that tends to $0$. Part (d) is (c) of [[comb.lozenges.ellipse]]. $\blacksquare$
+
+  *Remarks*
+
+  The first step does not use what the limit looks like. The theorem does not forbid single exceptions far outside of the ellipse, and says nothing about how many there are beyond the bound $\varepsilon n^2$. The tilings of the claim [[comb.lozenges.false-every-tiling]] are such exceptions on a large scale, but very few among all.
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+proves: comb.lozenges.typical
+relations:
+- relation: contrasts-with
+  target: comb.lozenges.false-every-tiling
+  reason: The theorem speaks of nearly all tilings, and the claim of all.
+requires:
+- atom: prob.finite.subspace-set
+  capability: apply
+  reason: Bound the variance on one line by the mean.
+- atom: comb.lozenges.low-modes
+  capability: apply
+  reason: Know that the walks on one line are such a random set.
+- atom: comb.lozenges.walks
+  capability: apply
+  reason: Read the diagonals on one line as places without a walk.
+- atom: comb.lozenges.hexagon
+  capability: apply
+  reason: Turn the hexagon to pass to vertical diagonals.
+- atom: comb.lozenges.triangle
+  capability: apply
+  reason: Take the limit of the chance at each point.
+- atom: comb.lozenges.ellipse
+  capability: apply
+  reason: Know which proportion is 1 near a corner.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Pass from single points to areas.
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Pass from the variance to rare exceptions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The variance
+  output: Let $A$ be any set of unit segments of one direction in $H(a,b,c)$ and $N_A$ the number of those that are short
+    diagonals of the random tiling; then $\operatorname{Var}(N_A)\le L^3$.
+- id: s2
+  title: The mean
+  output: We have $\frac1{n^2}E(N_i(U))\to\int_Up_i$ for each closed $U\subseteq H(\alpha,\beta,\gamma)$ whose boundary
+    has the area $0$.
+- id: s3
+  title: Close to the mean
+  output: Part (a) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Order outside
+  output: Part (b) holds.
+  after:
+  - s3
+- id: s5
+  title: Mixture inside
+  output: Parts (c) and (d) hold.
+  after:
+  - s3
+hypotheses:
+- hypothesis: All tilings have the same weight.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The boundary of $U$ has the area $0$.
+  used_in:
+  - s2
+- hypothesis: $U$ is closed.
+  used_in:
+  - s2

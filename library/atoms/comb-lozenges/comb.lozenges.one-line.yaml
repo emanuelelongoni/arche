@@ -1,0 +1,19 @@
+id: comb.lozenges.one-line
+kind: statement
+cluster: comb-lozenges
+status: draft
+title: What one vertical line sees
+gist: 'On one vertical line of a random tiling the walkers repel each other: the chance of a set of places contains the
+  squares of all differences.'
+body: |-
+  Let $a,b,c$ be positive integers, and let all tilings of the hexagon $H(a,b,c)$ have the same chance. Let $0\le t\le a+b$, let $X_t$ be the set of the $c$ places of the walks of [[comb.lozenges.walks]] on the line $t$, and let $I_t$ be the set of the integers $x$ with $\max(0,t-b)\le x\le c-1+\min(a,t)$. Then for every set $S=\{x_1,\ldots,x_c\}\subseteq I_t$ with $c$ elements
+  $$P(X_t=S)=\frac1Z\prod_{i<j}(x_i-x_j)^2\prod_iw(x_i),\qquad w(x)=\frac1{x!\,(t+c-1-x)!\,(a+c-1-x)!\,(b-t+x)!},$$
+  where $Z$ does not depend on $S$. All arguments of the factorials are at least $0$ for $x\in I_t$.
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+requires:
+- atom: comb.lozenges.walks
+  capability: read
+  reason: Know the walks that belong to a tiling.

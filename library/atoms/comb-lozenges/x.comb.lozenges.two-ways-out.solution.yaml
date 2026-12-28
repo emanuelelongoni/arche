@@ -1,0 +1,52 @@
+id: x.comb.lozenges.two-ways-out.solution
+kind: solution
+cluster: comb-lozenges
+status: draft
+title: Distances from three pairs of sides
+gist: On both ways two of the three products of distances stay equal, so one cosine is enough.
+body: |-
+  *The answer*
+
+  (a) A third each.
+
+  (b) The proportion is $\frac1\pi\arccos\frac{2+r^2}{4-r^2}$. It falls from $\frac13$ to $0$, and each of the other two kinds tends to $\frac12$.
+
+  (c) Half of them at the distance $\sqrt{\frac23}\approx0.816$, and nearly all from the distance $1$ on. The corner has the distance $\frac2{\sqrt3}\approx1.155$.
+
+  *The argument*
+
+  If a point has the distance $h$ from the line through the centre that is parallel to two opposite sides, its distances from these sides are $1-h$ and $1+h$. So the product is $1-h^2$. Let $u$ be the product for the pair of sides with the chosen direction, and $v,v'$ the other two. By [[comb.lozenges.triangle]] the proportion $p$ of upright lozenges is given by $\cos(\pi p)=\frac{v+v'-u}{2\sqrt{vv'}}$, cut off at $1$ and $-1$.
+
+  *Step 1.* Part (a) holds. In the centre $u=v=v'=1$. The triangle has equal sides, and each angle is $\frac\pi3$.
+
+  *Step 2.* Part (b) holds. The way is perpendicular to the chosen direction, so $h=r$ for this pair of sides. The perpendiculars to the other two directions form angles of $60^\circ$ with the way, so $h=\frac r2$ for them. Hence $u=1-r^2$ and $v=v'=1-\frac{r^2}4$, and
+  $$\cos(\pi p)=1-\frac{u}{2v}=1-\frac{2(1-r^2)}{4-r^2}=\frac{2+r^2}{4-r^2}.$$
+  For $r=0$ this is $\frac12$. It increases with $r$ and tends to $1$, so $p$ falls and tends to $0$. The other two kinds have equal proportions, since $v=v'$, and the sum of all is $1$.
+
+  *Step 3.* Part (c) holds. The way is parallel to the chosen direction. So $h=0$ for this pair of sides, and $u=1$. For the other two the angle between the way and the perpendicular is $30^\circ$, so $h=\frac{\sqrt3}2r$ and $v=v'=1-\frac34r^2$. Now
+  $$\cos(\pi p)=1-\frac1{2v}=1-\frac2{4-3r^2}.$$
+  For $p=\frac12$ this must be $0$, so $3r^2=2$. It is $-1$ exactly for $r=1$, and for larger $r$ it is smaller before it is cut off, so $p=1$. The corner is where $v=0$, so $r=\frac2{\sqrt3}$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+solves: x.comb.lozenges.two-ways-out
+requires:
+- atom: comb.lozenges.triangle
+  capability: apply
+  reason: Compute an angle from three products of distances.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The centre
+  output: Part (a) holds.
+- id: s2
+  title: To the middle of a side
+  output: Part (b) holds.
+- id: s3
+  title: To a corner
+  output: Part (c) holds.

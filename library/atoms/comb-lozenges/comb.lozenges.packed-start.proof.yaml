@@ -1,0 +1,67 @@
+id: comb.lozenges.packed-start.proof
+kind: proof
+cluster: comb-lozenges
+status: draft
+title: Rows of polynomials
+gist: Row operations turn the binomial coefficients into polynomials of different degrees, and so the determinant is
+  that of Vandermonde.
+body: |-
+  *The idea*
+
+  The ways are counted by a determinant of binomial coefficients. Pascal's rule allows one to change its rows, until they are polynomials in $x$ with a common factor.
+
+  *The argument*
+
+  *Step 1.* The number is $\det\binom t{x_j-k}$ with the rows $k=0,\ldots,c-1$ and the columns $j=1,\ldots,c$. Use the graph with the vertices $(s,x)$ for $0\le s\le t$, with edges from $(s,x)$ to $(s+1,x)$ and $(s+1,x+1)$. From $(0,k)$ to $(t,x)$ there are $\binom t{x-k}$ paths, where the binomial coefficient is $0$ if $x-k<0$ or $x-k>t$. If two walkers never meet, their order stays the same, because their distance changes by at most $1$ in each step. So in [[comb.tableaux.paths]] only the families in which the $i$-th start is joined to the $i$-th end occur, each with the sign $+1$. If some place $x_i$ lies outside $0\le x\le t+c-1$, no walker can reach it.
+
+  *Step 2.* The determinant does not change if the row $k$ is replaced by $\binom{t+k}{x_j}$. We have $\binom{t+k}x=\sum_{l=0}^k\binom kl\binom t{x-l}$, since one can choose $x$ of $t+k$ things by choosing $l$ of the last $k$. So the new row is the old row $k$ plus a combination of the rows before it.
+
+  *Step 3.* For $0\le x\le t+c-1$ we have $\binom{t+k}x=\frac{(t+k)!}{x!\,(t+c-1-x)!}\,q_k(x)$ with $q_k(x)=\prod_{l=k+1}^{c-1}(t+l-x)$. For $x\le t+k$ the product $q_k(x)$ is $\frac{(t+c-1-x)!}{(t+k-x)!}$. For $t+k<x\le t+c-1$ one factor of $q_k(x)$ is $0$, and the binomial coefficient is $0$ too.
+
+  *Step 4.* The formula holds. By the steps before, the number is
+  $$\prod_{k=0}^{c-1}(t+k)!\cdot\prod_j\frac1{x_j!\,(t+c-1-x_j)!}\cdot\det\bigl(q_k(x_j)\bigr).$$
+  The polynomial $q_k$ has the degree $c-1-k$ and the leading coefficient $(-1)^{c-1-k}$. By adding multiples of later rows each $q_k$ can be replaced by its leading term. So the determinant is $\prod_k(-1)^{c-1-k}$ times the determinant with the rows $x_j^{c-1},\ldots,x_j,1$. The product of the signs is $(-1)^{c(c-1)/2}$. To put the rows into the opposite order takes $\frac{c(c-1)}2$ exchanges and gives the same sign again. What remains is $\prod_{i<j}(x_j-x_i)$ by [[lin.exterior.vandermonde]]. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+proves: comb.lozenges.packed-start
+requires:
+- atom: comb.tableaux.paths
+  capability: apply
+  reason: Count the families of walks by a determinant.
+- atom: lin.exterior.vandermonde
+  capability: apply
+  reason: Evaluate the determinant of powers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A determinant
+  output: The number is $\det\binom t{x_j-k}$ with the rows $k=0,\ldots,c-1$ and the columns $j=1,\ldots,c$.
+- id: s2
+  title: Change the rows
+  output: The determinant does not change if the row $k$ is replaced by $\binom{t+k}{x_j}$.
+  after:
+  - s1
+- id: s3
+  title: A common factor
+  output: For $0\le x\le t+c-1$ we have $\binom{t+k}x=\frac{(t+k)!}{x!\,(t+c-1-x)!}\,q_k(x)$ with $q_k(x)=\prod_{l=k+1}^{c-1}(t+l-x)$.
+- id: s4
+  title: Vandermonde
+  output: The formula holds.
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The walkers begin on neighbouring places.
+  used_in:
+  - s1
+  - s2
+- hypothesis: No two walkers are at the same place at the same time.
+  used_in:
+  - s1

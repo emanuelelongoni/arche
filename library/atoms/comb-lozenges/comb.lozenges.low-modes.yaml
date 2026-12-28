@@ -1,0 +1,29 @@
+id: comb.lozenges.low-modes
+kind: statement
+cluster: comb-lozenges
+status: draft
+title: The walkers fill the lowest eigenvectors
+gist: On each vertical line of a random tiling the places of the walkers come from the first eigenvectors of a matrix
+  with three diagonals.
+body: |-
+  Let $a,b,c$ be positive integers, $0\le t\le a+b$, and let $I=I_t$ be the set of the integers $x$ with $\max(0,t-b)\le x\le c-1+\min(a,t)$. Put
+  $$B(x)=(t+c-1-x)(a+c-1-x),\qquad E(x)=x\,(b-t+x).$$
+  Let $J$ be the symmetric matrix with rows and columns numbered by $I$ and with the entries
+  $$J(x,x)=B(x)+E(x),\qquad J(x,x+1)=J(x+1,x)=-\sqrt{B(x)\,E(x+1)},$$
+  and $0$ elsewhere.
+
+  (a) The eigenvalues of $J$ are $\lambda_k=k\,(a+b+2c-1-k)$ for $k=0,1,\ldots,|I|-1$. They increase strictly with $k$.
+
+  (b) Let $\varphi_k$ be an eigenvector of length $1$ for $\lambda_k$, and let $V$ be the space spanned by $\varphi_0,\ldots,\varphi_{c-1}$. If all tilings of the hexagon $H(a,b,c)$ have the same chance, then the set $X_t$ of the walks on the line $t$ is the random set that belongs to $V$ by [[prob.finite.subspace-set]]. In particular
+  $$P(x\in X_t)=\sum_{k=0}^{c-1}\varphi_k(x)^2\qquad(x\in I).$$
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+requires:
+- atom: comb.lozenges.one-line
+  capability: read
+  reason: Know the distribution of the walks on one line.
+- atom: prob.finite.subspace-set
+  capability: read
+  reason: Know the random set that belongs to a space of functions.

@@ -1,0 +1,30 @@
+id: comb.lozenges.typical
+kind: statement
+cluster: comb-lozenges
+status: draft
+title: Nearly all tilings look alike
+gist: In nearly every tiling of a large hexagon one kind of lozenges rules near each corner, and inside the ellipse all
+  three are mixed in fixed proportions.
+body: |-
+  Let $\alpha,\beta,\gamma>0$ and let $a_n,b_n,c_n$ be positive integers with $\frac{a_n}n\to\alpha$, $\frac{b_n}n\to\beta$, $\frac{c_n}n\to\gamma$. For a tiling of $H(a_n,b_n,c_n)$, a set $U\subseteq H(\alpha,\beta,\gamma)$ and $i=1,2,3$ let $N_i(U)$ be the number of the lozenges of the kind $i$ whose short diagonal has its left end, or for $i=1$ its lower end, in the set $nU$ that is $n$ times as large. Let $p_1,p_2,p_3$ be the proportions of [[comb.lozenges.triangle]], as functions on the interior of $H(\alpha,\beta,\gamma)$.
+
+  (a) Let $U$ be a closed set whose boundary has the area $0$, for example a disc or a polygon. For each $\varepsilon>0$ the share of the tilings with
+  $$\Bigl|\frac{N_i(U)}{n^2}-\int_Up_i\Bigr|\ge\varepsilon$$
+  among all tilings of $H(a_n,b_n,c_n)$ tends to $0$ for $n\to\infty$.
+
+  (b) *Order outside.* Let $Z$ be one of the six pieces between the ellipse of [[comb.lozenges.ellipse]] and the corners of $H(\alpha,\beta,\gamma)$, and let $(i)$ be the direction that wins there. For each $\varepsilon>0$ the share of the tilings in which more than $\varepsilon n^2$ lozenges of the two other kinds have the end named above in $nZ$ tends to $0$.
+
+  (c) *Mixture inside.* For each disc $U$ with a positive radius inside the ellipse the share of the tilings in which all three kinds occur in $nU$ tends to $1$. In all but a share of tilings that tends to $0$ the number of the lozenges of the kind $i$ there is $n^2\int_Up_i$ up to an error of $\varepsilon n^2$, and $0<p_i<1$ on $U$.
+
+  (d) *The circle.* For $\alpha=\beta=\gamma$ the border between the two is in the picture the circle that touches the six sides of the hexagon.
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+requires:
+- atom: comb.lozenges.triangle
+  capability: read
+  reason: Know the limits of the chances at single places.
+- atom: comb.lozenges.ellipse
+  capability: read
+  reason: Know where one kind wins and where all three occur.

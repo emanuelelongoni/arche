@@ -1,0 +1,29 @@
+id: prob.finite.subspace-set
+kind: statement
+cluster: prob-finite
+status: draft
+title: A random set from a subspace
+gist: A subspace of functions chooses a random set, and the number of its points in any region is a sum of independent
+  tosses.
+body: |-
+  Let $\Omega$ be a finite set, and let $V\subseteq\mathbb R^\Omega$ be a subspace of dimension $m\ge1$ of the space of functions on $\Omega$, with the inner product $\sum_xf(x)g(x)$. Let $\varphi_1,\ldots,\varphi_m$ be an orthonormal basis of $V$. For each set $S\subseteq\Omega$ of $m$ elements put
+  $$q(S)=\bigl(\det(\varphi_i(x))_{1\le i\le m,\ x\in S}\bigr)^2 .$$
+  The order of the elements of $S$ does not matter, because of the square.
+
+  (a) The numbers $q(S)$ do not depend on the choice of the orthonormal basis, and their sum is $1$. So there is a random set $X$ of $m$ elements with $P(X=S)=q(S)$ for all $S$.
+
+  (b) For $A\subseteq\Omega$ let $M_A$ be the $m\times m$ matrix with the entries $\sum_{x\in A}\varphi_i(x)\varphi_j(x)$. Its eigenvalues $\mu_1,\ldots,\mu_m$ lie between $0$ and $1$. The number $|X\cap A|$ has the same distribution as the number of heads in $m$ independent tosses of coins that show heads with the chances $\mu_1,\ldots,\mu_m$.
+
+  (c) $P(x\in X)=\sum_i\varphi_i(x)^2$ for each $x\in\Omega$, and for each $A\subseteq\Omega$
+  $$\operatorname{Var}|X\cap A|\le E|X\cap A|=\sum_{x\in A}\sum_i\varphi_i(x)^2 .$$
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.cauchy-binet
+  capability: read
+  reason: Know the determinants of the square parts of a rectangular matrix.
+- atom: prob.finite.expectation
+  capability: read
+  reason: Know expectation, variance and independent variables.

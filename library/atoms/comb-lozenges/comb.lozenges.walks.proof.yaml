@@ -1,0 +1,62 @@
+id: comb.lozenges.walks.proof
+kind: proof
+cluster: comb-lozenges
+status: draft
+title: Each triangle has one vertical side
+gist: A lozenge with vertical sides joins two of them, so one can go on from line to line and cannot lose the way.
+body: |-
+  *The idea*
+
+  Every triangle has exactly one vertical side. A vertical segment inside the hexagon lies between two triangles. Either they form one lozenge, or each of them belongs to a lozenge that leads on to the next vertical line.
+
+  *The argument*
+
+  Denote by $s(t,x)$ the segment from $(t,x)$ to $(t,x+1)$. To the right of it lies the triangle with the third corner $(t+1,x+1)$, and to the left the one with the third corner $(t-1,x)$.
+
+  *Step 1.* If $s(t,x)$ lies in $H$ and $t<a+b$, the triangle to its right lies in $H$, and if $t>0$, the one to its left does. For the right one, $t+1\le a+b$, $0\le x+1\le a+c$, and $(x+1)-(t+1)=x-t$ lies between $-b$ and $c$. For the left one, $t-1\ge0$, $0\le x\le a+c$, and $x-(t-1)=(x+1)-t$ lies between $-b$ and $c$, because $(t,x+1)$ lies in $H$.
+
+  *Step 2.* Every tiling gives a family of walks. Call a vertical segment of $H$ *used* if it is not a diagonal of the tiling. If $s(t,x)$ is used and $t<a+b$, the triangle to its right lies in a lozenge of the kind $2$ or $3$. The other vertical side of this lozenge is $s(t+1,x+1)$ for the kind $2$, and $s(t+1,x)$ for the kind $3$. It is used, because the triangle to its left lies in this lozenge and not in one of the kind $1$. In the same way one finds from each used segment with $t>0$ exactly one used segment on the line before, and the two rules undo each other. So on all vertical lines there are equally many used segments. For $t=0$ all $c$ segments $s(0,0),\ldots,s(0,c-1)$ are used, as there is no triangle of $H$ to the left of them. For $t=a+b$ the used ones are $s(a+b,a),\ldots,s(a+b,a+c-1)$. If one follows the segments from left to right, one gets $c$ walks that never meet. The distance of two walks changes by at most $1$ in each step and is never $0$, so their order remains the same. Hence the $i$-th from below arrives as the $i$-th from below.
+
+  *Step 3.* Part (b) holds. Since a walk rises by $0$ or $1$ in each step, $x_i(t)$ is at least $0$ and at least $a+i-1-(a+b-t)\ge t-b$, and it is at most $i-1+t\le c-1+t$ and at most $a+i-1\le a+c-1$. The segment $s(t,x)$ lies in $H$ exactly if $x\ge0$, $x+1\le a+c$, $x-t\ge-b$ and $x+1-t\le c$. These are the same bounds.
+
+  *Step 4.* Every family of walks comes from exactly one tiling. Take for each step of each walk the lozenge of the kind $2$ or $3$ between the two segments, and for each segment $s(t,x)$ of $H$ with $0<t<a+b$ and $x\notin X_t$ the lozenge of the kind $1$ around it. The latter lies in $H$ by the first step. The former lies in $H$ because by the third step both its vertical sides do, and $H$ is convex. Each triangle of $H$ has one vertical side $s(t,x)$. If $x\in X_t$, the triangle lies in the lozenge of the one step that leaves or reaches this segment on its side. If not, then $0<t<a+b$, because for $t=0$ and $t=a+b$ all segments belong to walks, and the triangle lies in the lozenge around $s(t,x)$. In both cases it lies in no other one of the lozenges. So this is a tiling, and it gives back the walks. By the second step a tiling with these walks must contain exactly these lozenges. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+proves: comb.lozenges.walks
+requires:
+- atom: comb.lozenges.hexagon
+  capability: apply
+  reason: Compute with the coordinates of segments, triangles and lozenges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Neighbours lie inside
+  output: If $s(t,x)$ lies in $H$ and $t<a+b$, the triangle to its right lies in $H$, and if $t>0$, the one to its left
+    does.
+- id: s2
+  title: From a tiling to walks
+  output: Every tiling gives a family of walks.
+  after:
+  - s1
+- id: s3
+  title: The bounds
+  output: Part (b) holds.
+- id: s4
+  title: From walks to a tiling
+  output: Every family of walks comes from exactly one tiling.
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $a,b,c$ are positive integers
+  used_in:
+  - s1
+  - s2
+  - s4

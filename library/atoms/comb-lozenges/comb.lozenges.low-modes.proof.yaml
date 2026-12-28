@@ -1,0 +1,90 @@
+id: comb.lozenges.low-modes.proof
+kind: proof
+cluster: comb-lozenges
+status: draft
+title: A rule for differences that keeps the degree
+gist: A second difference with the right weights sends polynomials to polynomials of the same degree, so its eigenvectors
+  come in the order of the degrees.
+body: |-
+  *The idea*
+
+  Up to the weight $\sqrt w$ the space that belongs to $X_t$ consists of the polynomials of a degree less than $c$. We look for a simple symmetric matrix that respects the degree of polynomials. Each step up from $x$ gets the factor $B(x)$ and each step down the factor $E(x)$. These factors are chosen such that they fit $w$, and such that the terms of too high a degree cancel.
+
+  *The argument*
+
+  Let $w$ be the function of [[comb.lozenges.one-line]]. It is positive on $I$. For a function $f$ on $I$ let
+  $$Df(x)=B(x)\bigl(f(x)-f(x+1)\bigr)+E(x)\bigl(f(x)-f(x-1)\bigr).$$
+
+  *Step 1.* The map $D$ is well defined on the functions on $I$, and $J(\sqrt w\,f)=\sqrt w\,Df$ for each $f$. At the upper end of $I$ we have $x=t+c-1$ or $x=a+c-1$, so $B(x)=0$. At the lower end $x=0$ or $x=t-b$, so $E(x)=0$. So values of $f$ outside of $I$ are never needed. All values of $B$ and $E$ on $I$ are at least $0$. From the definition of $w$ one reads off
+  $$\frac{w(x+1)}{w(x)}=\frac{(t+c-1-x)(a+c-1-x)}{(x+1)(b-t+x+1)}=\frac{B(x)}{E(x+1)}$$
+  if $x$ and $x+1$ lie in $I$. Hence $\sqrt{w(x)}\,B(x)=\sqrt{B(x)E(x+1)}\,\sqrt{w(x+1)}$, and in the same way $\sqrt{w(x)}\,E(x)=\sqrt{B(x-1)E(x)}\,\sqrt{w(x-1)}$. Insert this into $\sqrt{w(x)}\,Df(x)$.
+
+  *Step 2.* For $k\ge0$ the map $D$ sends the polynomial $x^k$ to $\lambda_kx^k$ plus a polynomial of a degree less than $k$. For $k=0$ this is clear. For $k\ge1$ we have, up to terms of a degree less than $k-2$,
+  $$(x+1)^k-x^k=kx^{k-1}+\tbinom k2x^{k-2}+\cdots,\qquad x^k-(x-1)^k=kx^{k-1}-\tbinom k2x^{k-2}+\cdots .$$
+  Moreover $B(x)=x^2-(t+a+2c-2)x+\cdots$ and $E(x)=x^2+(b-t)x$. So in $D(x^k)$ the terms with $x^{k+1}$ cancel, and the coefficient of $x^k$ is
+  $$k(t+a+2c-2)-\tbinom k2+k(b-t)-\tbinom k2=k(a+b+2c-2)-k(k-1)=\lambda_k .$$
+
+  *Step 3.* Part (a) holds. The interval $I$ has $N=c+\min(a,t)-\max(0,t-b)$ elements. Every function on $I$ is given by exactly one polynomial of a degree less than $N$. So $1,x,\ldots,x^{N-1}$ is a basis, and in it $D$ has a triangular matrix with $\lambda_0,\ldots,\lambda_{N-1}$ on the diagonal. These are the eigenvalues of $D$, and by the first step those of $J$. Furthermore $\lambda_{k+1}-\lambda_k=a+b+2c-2-2k$. From $\min(a,t)-\max(0,t-b)\le\min(a,b)$ it follows that $N\le c+\min(a,b)$. So for $k\le N-2$ this difference is at least $a+b-2\min(a,b)+2>0$.
+
+  *Step 4.* The space $V$ consists of the functions $\sqrt w\,p$ with a polynomial $p$ of a degree less than $c$. As $t\le a+b$, we have $N\ge c$. By the second step $D$ sends the space of the polynomials of a degree less than $c$ to itself, with the eigenvalues $\lambda_0,\ldots,\lambda_{c-1}$. These are different, so the space is spanned by eigenvectors for them. By the first step multiplication by $\sqrt w$ makes them eigenvectors of $J$, and each eigenspace of $J$ has the dimension $1$.
+
+  *Step 5.* Part (b) holds. By the fourth step each $\varphi_k$ with $k<c$ is a combination of the functions $\sqrt w\,x^j$ with $j<c$, with the same coefficients for all $x$. So for $S=\{x_1,\ldots,x_c\}$ the determinant $\det(\varphi_k(x_i))$ is $\prod_i\sqrt{w(x_i)}\cdot\det(x_i^{\,j})$ times a number that does not depend on $S$. By [[lin.exterior.vandermonde]] its square is a constant times $\prod_{i<j}(x_i-x_j)^2\prod_iw(x_i)$. So the chances that belong to $V$ and those of [[comb.lozenges.one-line]] are proportional. In both cases the sum is $1$, so they are equal. The formula for $P(x\in X_t)$ is part (c) of [[prob.finite.subspace-set]]. $\blacksquare$
+
+  *Remarks*
+
+  The polynomials that belong to the $\varphi_k$ are named after Hahn. Nothing about them is needed except that the degree and the eigenvalue increase together.
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+proves: comb.lozenges.low-modes
+requires:
+- atom: comb.lozenges.one-line
+  capability: apply
+  reason: Compare the chances of a set with a determinant.
+- atom: prob.finite.subspace-set
+  capability: apply
+  reason: Read off the chance of a single place.
+- atom: lin.exterior.vandermonde
+  capability: apply
+  reason: Recognise the product of the differences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: A map with weights
+  output: The map $D$ is well defined on the functions on $I$, and $J(\sqrt w\,f)=\sqrt w\,Df$ for each $f$.
+- id: s2
+  title: Degrees
+  output: For $k\ge0$ the map $D$ sends the polynomial $x^k$ to $\lambda_kx^k$ plus a polynomial of a degree less than
+    $k$.
+- id: s3
+  title: The eigenvalues
+  output: Part (a) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The first eigenvectors
+  output: The space $V$ consists of the functions $\sqrt w\,p$ with a polynomial $p$ of a degree less than $c$.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  title: The random set
+  output: Part (b) holds.
+  after:
+  - s4
+hypotheses:
+- hypothesis: All tilings have the same chance.
+  used_in:
+  - s5
+- hypothesis: $0\le t\le a+b$
+  used_in:
+  - s4

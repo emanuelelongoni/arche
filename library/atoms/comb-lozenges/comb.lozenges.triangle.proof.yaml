@@ -1,0 +1,81 @@
+id: comb.lozenges.triangle.proof
+kind: proof
+cluster: comb-lozenges
+status: draft
+title: The matrix is nearly constant around a point
+gist: The chance of a vertical diagonal is a share of low eigenvalues, and one identity between distances turns the limit
+  into an angle.
+body: |-
+  *The idea*
+
+  On one vertical line the walks fill the first eigenvectors of a matrix whose entries change slowly from place to place. So at one point only two numbers of the matrix matter in the limit, and the share of the low eigenvalues is an arccosine. This settles the lozenges of the kind $1$. Turning the hexagon settles the others.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If there is a triangle with these sides, the formula is the law of cosines for the angle opposite to $\sqrt{u_i}$, and the fraction lies strictly between $-1$ and $1$. If there is none, one of the three lengths is at least the sum of the other two. All $u_i$ are positive, because $P$ lies in the interior. Let $\sqrt{u_i}\ge\sqrt{u_j}+\sqrt{u_k}$. Squaring gives $u_j+u_k-u_i\le-2\sqrt{u_ju_k}$, so $p_i=1$. Moreover $\sqrt{u_i}-\sqrt{u_k}\ge\sqrt{u_j}$ gives $u_i+u_k-u_j\ge2\sqrt{u_iu_k}$, so $p_j=0$. In the same way $p_k=0$.
+
+  *Step 2.* Let $\sigma_n$ be vertical; then its chance tends to $1-\frac1\pi\arccos r$ with $r=\frac{B+E-\Lambda}{2\sqrt{BE}}$, cut off at $1$ and $-1$, where $B=(\tau+\gamma-\xi)(\alpha+\gamma-\xi)$, $E=\xi(\beta-\tau+\xi)$ and $\Lambda=\gamma(\alpha+\beta+\gamma)$. Let $(t_n,x_n)$ be the lower end; if the upper end is given, one passes to the lower one, and the limit $P$ is the same. For large $n$ we have $0<t_n<a_n+b_n$. By [[comb.lozenges.walks]] the segment is a diagonal exactly if $x_n$ is not a place of a walk on the line $t_n$. By [[comb.lozenges.low-modes]] the chance that it is one equals the sum of $v(x_n)^2$ over the eigenvectors $v$ of an orthonormal basis for $J$ whose eigenvalue is at most $\lambda_{c_n-1}=(c_n-1)(a_n+b_n+c_n)$. Now apply [[lin.spectral.slow-band]] to the matrices $J_n=\frac1{n^2}J$. Their entries are bounded, because on $I_{t_n}$ all factors of $B(x)$ and $E(x)$ lie between $0$ and $a_n+b_n+c_n$. The distance of $x_n$ from the ends of $I_{t_n}$ tends to infinity, as $P$ lies in the interior. For fixed $j$ the entry at $(x_n+j,x_n+j)$ tends to $B+E$, and the one beside it to $-\sqrt{BE}$. This is not $0$, since $B$ and $E$ are products of distances of $P$ from sides. The levels $\frac1{n^2}\lambda_{c_n-1}$ tend to $\Lambda$. So the chance that $x_n$ is a place of a walk tends to $\frac1\pi\arccos r$.
+
+  *Step 3.* We have $u_2u_3=BE$ and $u_2+u_3-u_1=\Lambda-B-E$. Write $f=\tau+\gamma-\xi$, $g=\alpha+\gamma-\xi$, $h=\xi$, $k=\beta-\tau+\xi$ for the four factors. Then $B=fg$, $E=hk$, $u_2=hg$ and $u_3=kf$. This shows the first equation. For the second,
+  $$B+E+u_2+u_3=(f+h)(g+k)=(\tau+\gamma)(\alpha+\beta+\gamma-\tau)=\tau(\alpha+\beta-\tau)+\gamma(\alpha+\beta+\gamma)=u_1+\Lambda .$$
+
+  *Step 4.* Part (b) holds for $i=1$. By the third step the number $r$ of the second is $-\frac{u_2+u_3-u_1}{2\sqrt{u_2u_3}}$ before it is cut off. So $\cos(\pi p_1)=-r$, hence $\pi p_1=\pi-\arccos r$, and this is the limit of the second step times $\pi$.
+
+  *Step 5.* Part (b) holds for $i=2$ and $i=3$. The turn $R$ of [[comb.lozenges.hexagon]] sends $H(a_n,b_n,c_n)$ to a translate of $H(c_n,a_n,b_n)$ and tilings to tilings, so again all of them have the same chance. It sends segments and short diagonals of the direction (2) to vertical ones. It sends the two sides of the hexagon with the direction (2) to the vertical sides, and rows of the grid to rows. So $u_2$ becomes the first of the three numbers for the image of $P$, and $u_1,u_3$ become the other two. In the formula for $p_1$ these occur symmetrically. So the case $i=1$ for the turned hexagon is the case $i=2$. For $i=3$ apply $R$ twice. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+proves: comb.lozenges.triangle
+requires:
+- atom: comb.lozenges.walks
+  capability: apply
+  reason: Read a vertical diagonal as a place without a walk.
+- atom: comb.lozenges.low-modes
+  capability: apply
+  reason: Write the chance of a place as a sum over the first eigenvectors.
+- atom: lin.spectral.slow-band
+  capability: apply
+  reason: Find the limit of this sum.
+- atom: comb.lozenges.hexagon
+  capability: apply
+  reason: Turn the hexagon to pass from one direction to another.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Angles or a side that is too long
+  output: Part (a) holds.
+- id: s2
+  title: Vertical diagonals
+  output: Let $\sigma_n$ be vertical; then its chance tends to $1-\frac1\pi\arccos r$ with $r=\frac{B+E-\Lambda}{2\sqrt{BE}}$,
+    cut off at $1$ and $-1$, where $B=(\tau+\gamma-\xi)(\alpha+\gamma-\xi)$, $E=\xi(\beta-\tau+\xi)$ and $\Lambda=\gamma(\alpha+\beta+\gamma)$.
+- id: s3
+  title: An identity between distances
+  output: We have $u_2u_3=BE$ and $u_2+u_3-u_1=\Lambda-B-E$.
+- id: s4
+  title: The first kind
+  output: Part (b) holds for $i=1$.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Turn the hexagon
+  output: Part (b) holds for $i=2$ and $i=3$.
+  after:
+  - s4
+hypotheses:
+- hypothesis: $P$ lies in the interior.
+  used_in:
+  - s1
+  - s2
+- hypothesis: All tilings have the same chance.
+  used_in:
+  - s2
+  - s5
+- hypothesis: $\frac{a_n}n\to\alpha$, $\frac{b_n}n\to\beta$, $\frac{c_n}n\to\gamma$
+  used_in:
+  - s2

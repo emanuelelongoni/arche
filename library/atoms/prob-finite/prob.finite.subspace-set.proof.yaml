@@ -1,0 +1,81 @@
+id: prob.finite.subspace-set.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: One determinant for all sets at once
+gist: Give the points of a region a weight; the sum over all sets becomes a determinant that splits into one factor for
+  each coin.
+body: |-
+  *The idea*
+
+  The distribution of a number is known as soon as one knows the polynomial $\sum_kP(\text{number}=k)\,z^k$. For $|X\cap A|$ this polynomial is a sum over all sets $S$, and the formula of Cauchy and Binet turns it into one determinant.
+
+  *The argument*
+
+  Let $\Phi$ be the matrix with the rows $1,\ldots,m$, the columns $x\in\Omega$ and the entries $\varphi_i(x)$. That the $\varphi_i$ are orthonormal means $\Phi\Phi^{\mathsf T}=I$.
+
+  *Step 1.* For every $A\subseteq\Omega$ and all real $s$ we have $\sum_Sq(S)(1+s)^{|S\cap A|}=\det(I+sM_A)$. Let $D$ be the diagonal matrix with the entry $1+s$ at the places $x\in A$ and $1$ at the others. The square part of $\Phi D$ with the columns $S$ has the determinant $(1+s)^{|S\cap A|}\det(\varphi_i(x))_{x\in S}$. So by [[lin.exterior.cauchy-binet]] the left side is $\det(\Phi D\Phi^{\mathsf T})$. And $\Phi D\Phi^{\mathsf T}=\Phi\Phi^{\mathsf T}+sM_A=I+sM_A$.
+
+  *Step 2.* Part (a) holds. For $s=0$ the first step gives $\sum_Sq(S)=1$. Another orthonormal basis of $V$ gives a matrix $O\Phi$ with an orthogonal matrix $O$. All determinants are multiplied by $\det O=\pm1$, and the squares stay as they are.
+
+  *Step 3.* The eigenvalues of $M_A$ lie between $0$ and $1$. The matrix $M_A$ is symmetric, so it has an orthonormal basis of eigenvectors by [[lin.spectral.real-spectral]]. For $v\in\mathbb R^m$ we have
+  $$v^{\mathsf T}M_Av=\sum_{x\in A}\Bigl(\sum_iv_i\varphi_i(x)\Bigr)^2,$$
+  and this lies between $0$ and the same sum over all $x\in\Omega$, which is $v^{\mathsf T}v$. For an eigenvector $v$ of length $1$ the left side is its eigenvalue.
+
+  *Step 4.* Part (b) holds. The determinant of $I+sM_A$ is the product of its eigenvalues $1+s\mu_k$. With $z=1+s$ the first step says
+  $$\sum_{k}P(|X\cap A|=k)\,z^k=\prod_{k=1}^m\bigl((1-\mu_k)+\mu_kz\bigr)$$
+  for all real $z$. Multiply the product out. The coefficient of $z^k$ is the chance of exactly $k$ heads in independent tosses with the chances $\mu_1,\ldots,\mu_m$. Two polynomials that agree for all real $z$ have the same coefficients.
+
+  *Step 5.* Part (c) holds. One toss with the chance $\mu$ has the mean $\mu$ and the variance $\mu(1-\mu)\le\mu$. The tosses are independent, so by [[prob.finite.expectation]] the means and the variances add up. Hence $E|X\cap A|=\sum_k\mu_k$, which is the trace of $M_A$, and this is $\sum_{x\in A}\sum_i\varphi_i(x)^2$. The variance is $\sum_k\mu_k(1-\mu_k)$, which is not larger. For $A=\{x\}$ the mean is $P(x\in X)$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+proves: prob.finite.subspace-set
+requires:
+- atom: lin.exterior.cauchy-binet
+  capability: apply
+  reason: Turn the sum over all sets into one determinant.
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Find the eigenvalues that become the chances of the coins.
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Add the means and variances of independent tosses.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A weighted sum
+  output: For every $A\subseteq\Omega$ and all real $s$ we have $\sum_Sq(S)(1+s)^{|S\cap A|}=\det(I+sM_A)$.
+- id: s2
+  title: The chances add up to one
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: Chances of coins
+  output: The eigenvalues of $M_A$ lie between $0$ and $1$.
+- id: s4
+  title: Compare coefficients
+  output: Part (b) holds.
+  after:
+  - s1
+  - s3
+- id: s5
+  title: Mean and variance
+  output: Part (c) holds.
+  after:
+  - s4
+hypotheses:
+- hypothesis: $\varphi_1,\ldots,\varphi_m$ are orthonormal
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $\Omega$ is finite
+  used_in:
+  - s1

@@ -1,0 +1,28 @@
+id: lin.spectral.slow-band
+kind: statement
+cluster: lin-spectral
+status: draft
+title: The share of a place in the low eigenvalues
+gist: If a matrix with three diagonals is nearly constant around a place, an arccosine tells how much of the place lies
+  in the low eigenvectors.
+body: |-
+  For each $n$ let $I_n$ be a finite interval of integers, let $x_n\in I_n$, and let $J_n$ be a real symmetric matrix with rows and columns numbered by $I_n$ whose entries $J_n(x,y)$ with $|x-y|\ge2$ are $0$. Suppose that
+
+  (i) there is a number $M$ such that all entries of all $J_n$ have an absolute value of at most $M$;
+
+  (ii) the distance of $x_n$ from both ends of $I_n$ tends to infinity;
+
+  (iii) there are real numbers $d$ and $e\ne0$ such that for each fixed integer $j$
+  $$J_n(x_n+j,\,x_n+j)\to d,\qquad J_n(x_n+j,\,x_n+j+1)\to e .$$
+
+  Choose an orthonormal basis of eigenvectors of $J_n$. For a real number $\ell$ let $s_n(\ell)$ be the sum of $v(x_n)^2$ over all $v$ in the basis whose eigenvalue is at most $\ell$. This number does not depend on the choice of the basis. If $\ell_n\to\ell$, then
+  $$s_n(\ell_n)\to\frac1\pi\arccos\frac{d-\ell}{2|e|},$$
+  where the fraction is replaced by $1$ if it is larger than $1$, and by $-1$ if it is smaller than $-1$.
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.real-spectral
+  capability: read
+  reason: Know that a symmetric matrix has an orthonormal basis of eigenvectors.

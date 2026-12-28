@@ -1,0 +1,94 @@
+id: lin.spectral.slow-band.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: Closed walks see only the neighbourhood
+gist: The powers of the matrix at one place count short walks around it, and these numbers determine how the place is
+  shared among the eigenvalues.
+body: |-
+  *The idea*
+
+  The squares $v(x_n)^2$ add up to $1$. So they share one unit of mass among the eigenvalues. The moments of this mass are entries of powers of $J_n$, and such an entry is a sum over walks that begin and end at $x_n$. A short walk does not see the ends of the interval, and near $x_n$ the matrix is nearly constant.
+
+  *The argument*
+
+  *Step 1.* The numbers $v(x_n)^2$ are a distribution of the mass $1$ on the eigenvalues, all eigenvalues lie in $[-3M,3M]$, and $\sum_v\lambda_v^m\,v(x_n)^2=(J_n^m)(x_n,x_n)$ for $m\ge0$, where $\lambda_v$ is the eigenvalue of $v$. Let $\delta$ be the function that is $1$ at $x_n$ and $0$ elsewhere. Then $v(x_n)$ is the coefficient of $\delta$ at $v$, so $\delta=\sum_vv(x_n)\,v$ and $J_n^m\delta=\sum_v\lambda_v^mv(x_n)\,v$. The value at $x_n$ is the formula, and $m=0$ gives the total mass $1$. If $\lambda$ is an eigenvalue and $v$ an eigenvector, take a place where $|v|$ is largest. In the row of this place there are at most three entries that are not $0$, so $|\lambda|\le3M$. The part of the mass that belongs to one eigenvalue is the value at $x_n$ of the orthogonal projection of $\delta$ to its eigenspace. So it does not depend on the basis.
+
+  *Step 2.* For each $m$ the number $(J_n^m)(x_n,x_n)$ tends to $c_m=\frac1{2\pi}\int_0^{2\pi}(d+2e\cos\theta)^m\,d\theta$. The entry is a sum over all walks of $m$ steps from $x_n$ to $x_n$, where each step stays or goes to a neighbour. The summand is the product of the entries of $J_n$ that belong to the steps. By (ii) all walks of $m$ steps that begin at $x_n$ stay in $I_n$ if $n$ is large, and by (iii) each of the finitely many products converges: a step that stays gives $d$ in the limit, and one to a neighbour gives $e$. Now multiply out
+  $$(d+2e\cos\theta)^m=(d+e\,e^{i\theta}+e\,e^{-i\theta})^m .$$
+  Choose $d$ for a step that stays, $e\,e^{i\theta}$ for one to the right and $e\,e^{-i\theta}$ for one to the left. A walk that ends $k$ places to the right of its beginning has the factor $e^{ik\theta}$. The mean over $\theta$ is $0$ for $k\ne0$ and $1$ for $k=0$. So exactly the closed walks remain.
+
+  *Step 3.* For every continuous function $f$ on $\mathbb R$ the sum $\sum_vf(\lambda_v)\,v(x_n)^2$ tends to $\frac1{2\pi}\int_0^{2\pi}f(d+2e\cos\theta)\,d\theta$. For polynomials this is the second step with the first. By (i) and (iii) $|d|\le M$ and $|e|\le M$, so all numbers that occur lie in $[-3M,3M]$. By [[ana.integral.weierstrass]] there is a polynomial that differs from $f$ by at most $\varepsilon$ on this interval. Replacing $f$ by it changes both sides by at most $\varepsilon$.
+
+  *Step 4.* For real $y$ let $G(y)$ be the share of the angles $\theta\in[0,2\pi]$ with $d+2e\cos\theta\le y$; then $s_n(\ell_n)\to G(\ell)$. Let $\varepsilon>0$. Take the continuous function $f$ that is $1$ up to $\ell+\varepsilon$, is $0$ from $\ell+2\varepsilon$ on, and is linear between. For large $n$ we have $\ell_n\le\ell+\varepsilon$, so $s_n(\ell_n)\le\sum_vf(\lambda_v)v(x_n)^2$. By the third step the upper limit of $s_n(\ell_n)$ is at most the mean of $f(d+2e\cos\theta)$, which is at most $G(\ell+2\varepsilon)$. In the same way the lower limit is at least $G(\ell-2\varepsilon)$. Since $e\ne0$, the function $d+2e\cos\theta$ takes each value for at most two angles in $[0,2\pi]$. So the angles where it is $\ell$ have length $0$, and $G$ is continuous at $\ell$. Let $\varepsilon\to0$.
+
+  *Step 5.* $G(\ell)=\frac1\pi\arccos r$ for $r=\frac{d-\ell}{2|e|}$, with $r$ cut off at $1$ and $-1$. Replacing $e$ by $-e$ is the same as replacing $\theta$ by $\pi-\theta$ and changes no share, so let $e>0$. By the symmetry of the cosine it is enough to look at $0\le\theta\le\pi$. The condition is $\cos\theta\le-r$. If $|r|\le1$, it says $\theta\ge\arccos(-r)=\pi-\arccos r$, and this is a share of $\frac1\pi\arccos r$. If $r>1$, no angle satisfies it, and if $r<-1$, all do. $\blacksquare$
+
+  *Remarks*
+
+  The size of the eigenvalues far away from the place $x_n$ and their number play no role. Condition (ii) is needed only in the weak form that every fixed distance is exceeded in the end.
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+proves: lin.spectral.slow-band
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Write the unit vector at one place in a basis of eigenvectors.
+- atom: ana.integral.weierstrass
+  capability: apply
+  reason: Pass from powers to all continuous functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Mass on the eigenvalues
+  output: The numbers $v(x_n)^2$ are a distribution of the mass $1$ on the eigenvalues, all eigenvalues lie in $[-3M,3M]$,
+    and $\sum_v\lambda_v^m\,v(x_n)^2=(J_n^m)(x_n,x_n)$ for $m\ge0$, where $\lambda_v$ is the eigenvalue of $v$.
+- id: s2
+  title: Walks that return
+  output: For each $m$ the number $(J_n^m)(x_n,x_n)$ tends to $c_m=\frac1{2\pi}\int_0^{2\pi}(d+2e\cos\theta)^m\,d\theta$.
+  after:
+  - s1
+- id: s3
+  title: From powers to continuous functions
+  output: For every continuous function $f$ on $\mathbb R$ the sum $\sum_vf(\lambda_v)\,v(x_n)^2$ tends to $\frac1{2\pi}\int_0^{2\pi}f(d+2e\cos\theta)\,d\theta$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Cut at a level
+  output: For real $y$ let $G(y)$ be the share of the angles $\theta\in[0,2\pi]$ with $d+2e\cos\theta\le y$; then $s_n(\ell_n)\to
+    G(\ell)$.
+  after:
+  - s3
+- id: s5
+  title: The share of the angles
+  output: $G(\ell)=\frac1\pi\arccos r$ for $r=\frac{d-\ell}{2|e|}$, with $r$ cut off at $1$ and $-1$.
+  after:
+  - s4
+hypotheses:
+- hypothesis: The entries are bounded by one number $M$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The distance of $x_n$ from the ends tends to infinity.
+  used_in:
+  - s2
+- hypothesis: Near $x_n$ the entries tend to $d$ and $e$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $e\ne0$
+  used_in:
+  - s4
+  - s5
+- hypothesis: $\ell_n\to\ell$
+  used_in:
+  - s4

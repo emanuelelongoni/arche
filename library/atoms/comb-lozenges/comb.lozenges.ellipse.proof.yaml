@@ -1,0 +1,91 @@
+id: comb.lozenges.ellipse.proof
+kind: proof
+cluster: comb-lozenges
+status: draft
+title: A square on each side
+gist: The polynomial has only the degree 2, and on the line of each side it is minus a square with one zero.
+body: |-
+  *The idea*
+
+  Each $u_i$ has the degree $2$, so $F$ seems to have the degree $4$. But the terms of the degrees $4$ and $3$ cancel. Then one only has to look at $F$ on the six lines.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have
+  $$F=(\sqrt{u_1}+\sqrt{u_2}+\sqrt{u_3})(-\sqrt{u_1}+\sqrt{u_2}+\sqrt{u_3})(\sqrt{u_1}-\sqrt{u_2}+\sqrt{u_3})(\sqrt{u_1}+\sqrt{u_2}-\sqrt{u_3}),$$
+  as one sees by multiplying out. The first factor is positive. At most one of the others is at most $0$, since the sum of any two is twice a positive root. So $F>0$ exactly if all are positive, and these are the triangle inequalities.
+
+  *Step 2.* $F$ is a polynomial of the degree $2$ in $(\tau,\xi)$ whose part of the degree $2$ is negative for $(\tau,\xi)\ne(0,0)$. Let $B$, $E$ and $\Lambda$ be as in [[comb.lozenges.triangle.proof]], where $u_2u_3=BE$ and $u_2+u_3-u_1=\Lambda-B-E$ are shown. So
+  $$F=4u_2u_3-(u_2+u_3-u_1)^2=4BE-(B+E-\Lambda)^2=2\Lambda(B+E)-(B-E)^2-\Lambda^2 .$$
+  Both $B$ and $E$ have the part $\xi^2-\tau\xi$ of the degree $2$. So $B-E$ has the degree $1$, with the linear part $(\alpha+\gamma)\tau-(\alpha+\beta+2\gamma)\xi$. The part of the degree $2$ of $F$ is
+  $$4\Lambda(\xi^2-\tau\xi)-\bigl((\alpha+\gamma)\tau-(\alpha+\beta+2\gamma)\xi\bigr)^2=-\bigl(m_1^2\xi^2-2m\,\xi\tau+m_2^2\tau^2\bigr)$$
+  with $m_1=\alpha+\beta$, $m_2=\alpha+\gamma$ and $m=\alpha^2+\alpha\beta+\alpha\gamma-\beta\gamma$. Since $m_1m_2=\alpha^2+\alpha\beta+\alpha\gamma+\beta\gamma$,
+  $$m_1^2m_2^2-m^2=(m_1m_2-m)(m_1m_2+m)=4\alpha\beta\gamma(\alpha+\beta+\gamma)>0 .$$
+  So the form in the brackets is positive except at $(0,0)$.
+
+  *Step 3.* On the line of each side of the hexagon $F\le0$, with equality in exactly one point, and this point lies inside the side. On the line $\tau=0$ we have $u_1=0$, so $F=-(u_2-u_3)^2$. There
+  $$u_2-u_3=\xi(\alpha+\gamma-\xi)-(\beta+\xi)(\gamma-\xi)=(\alpha+\beta)\xi-\beta\gamma .$$
+  This is $0$ only for $\xi=\frac{\beta\gamma}{\alpha+\beta}$, which lies between $0$ and $\gamma$. The half turn around the centre exchanges opposite sides and changes no $u_i$. This gives the side opposite. The turn $R$ of [[comb.lozenges.hexagon]] sends the hexagon to one of the same sort and exchanges the numbers $u_i$ among themselves, and $F$ is symmetric in them. This gives the other four sides.
+
+  *Step 4.* Part (b) holds. By the second step a polynomial with such a part of the degree $2$ has a largest value at one point, and the points where it is larger than a given smaller number form the inside of an ellipse around it. By the third step $F$ has at least two zeros, so its largest value is positive. Let $K$ be the set of the points with $F\ge0$, an ellipse with its inside. The inside is connected and meets none of the six lines. So it lies on one side of each line, and $K$ on this side or on the line. As $K$ contains a point of the opposite side of the hexagon, it is the side on which the hexagon lies. So $K$ lies in the hexagon, and each of the lines meets it in one point, which is to touch it.
+
+  *Step 5.* Part (c) holds. For $\alpha=\beta=\gamma$ the turn by $120^\circ$ around the centre of the hexagon sends the hexagon to itself and exchanges the $u_i$. So it sends the ellipse to itself. An ellipse that is not a circle is sent to itself only by turns by multiples of $180^\circ$ about its centre. So here it is a circle, and by the fourth step it touches all six sides.
+
+  *Step 6.* Part (d) holds. Let $T_1,\ldots,T_6$ be the points of contact, in this order around the hexagon. They lie in $K$, and $K$ is convex. So the interior of the hexagon outside of $K$ lies in the six triangles that have a corner $C$ of the hexagon and the two points of contact beside it as corners. Let $P$ be a point of such a triangle in the interior of the hexagon and outside of $K$, and let $Q$ be a point between $P$ and $C$. If $Q$ were in $K$, continue the ray from $C$ through $Q$ and $P$ until it meets the segment between the two points of contact, which lies in $K$. Then $P$ would lie between two points of $K$, a contradiction. So the whole segment from $P$ to $C$, without $C$, belongs to the piece, and the piece is connected.
+  By the first step and (a) of [[comb.lozenges.triangle]], in each point of the piece exactly one of the three inequalities $\sqrt{u_i}\ge\sqrt{u_j}+\sqrt{u_k}$ holds, for two of them would give $u_k\le0$ for the third number. Each of them holds on a closed part of the piece. So one of them holds on the whole piece. Near the corner where the sides of the directions $(j)$ and $(k)$ meet, $u_j$ and $u_k$ tend to $0$ and $u_i$ to a positive number. So it is the one with $\sqrt{u_i}$ on the left. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
+  original: true
+references: []
+proves: comb.lozenges.ellipse
+requires:
+- atom: comb.lozenges.triangle.proof
+  capability: read
+  reason: Take the two equations between the products of distances.
+- atom: comb.lozenges.triangle
+  capability: apply
+  reason: Know when there is a triangle and which side is too long.
+- atom: comb.lozenges.hexagon
+  capability: apply
+  reason: Turn the hexagon to pass from one side to the others.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Four factors
+  output: Part (a) holds.
+- id: s2
+  title: Only the degree 2
+  output: $F$ is a polynomial of the degree $2$ in $(\tau,\xi)$ whose part of the degree $2$ is negative for $(\tau,\xi)\ne(0,0)$.
+- id: s3
+  title: On the six lines
+  output: On the line of each side of the hexagon $F\le0$, with equality in exactly one point, and this point lies inside
+    the side.
+- id: s4
+  title: An ellipse in the hexagon
+  output: Part (b) holds.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Equal sides
+  output: Part (c) holds.
+  after:
+  - s4
+- id: s6
+  title: Six pieces
+  output: Part (d) holds.
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: $\alpha,\beta,\gamma>0$
+  used_in:
+  - s2
+  - s3
+- hypothesis: $\alpha=\beta=\gamma$, in part (c)
+  used_in:
+  - s5

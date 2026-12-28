@@ -985,6 +985,7 @@ theorem same_order_conjugate_witness :
     (∀ g : DihedralGroup 4, g * r 2 = r 2 * g) ∧
     (∀ y : DihedralGroup 4, IsConj (r 2) y ↔ y = r 2) ∧
     ¬ IsConj (r 2 : DihedralGroup 4) (sr 0) ∧
+    (¬ ∀ x y : DihedralGroup 4, x * y = y * x) ∧
     ¬ (∀ (G : Type) [Group G] (x y : G), orderOf x = orderOf y → IsConj x y) := by
   intro a b
   have ha : orderOf a = 3 := by
@@ -1009,7 +1010,7 @@ theorem same_order_conjugate_witness :
     · rintro rfl; exact IsConj.refl _
   have no : ¬ IsConj (r 2 : DihedralGroup 4) (sr 0) := by
     rw [cls]; decide
-  refine ⟨ha, hb, fun x y => isConj_iff_eq, ab, s2, r2, cen, cls, no, fun h => ?_⟩
+  refine ⟨ha, hb, fun x y => isConj_iff_eq, ab, s2, r2, cen, cls, no, by decide, fun h => ?_⟩
   exact ab (h _ a b (ha.trans hb.symm))
 
 abbrev V := Multiplicative (ZMod 2 × ZMod 2)
@@ -1036,6 +1037,7 @@ theorem same_order_subgroups_witness :
     Nonempty (Subgroup.zpowers va ≃* Subgroup.zpowers vb) ∧
     Nonempty (Subgroup.zpowers (sr 0 : DihedralGroup 4) ≃*
       Subgroup.zpowers (r 2 : DihedralGroup 4)) ∧
+    (¬ ∀ x y : DihedralGroup 4, x * y = y * x) ∧
     ¬ (∀ (G : Type) [Group G] (H K : Subgroup G), Nat.card H = Nat.card K →
       ∃ g : G, H.map (MulAut.conj g).toMonoidHom = K) := by
   have hV : Nat.card V = 4 := by
@@ -1104,7 +1106,7 @@ theorem same_order_subgroups_witness :
   refine ⟨hV, triv, three, nab, ne va (va * vb) (by decide) (by decide),
     ne vb (va * vb) (by decide) (by decide), c1, c2, fix, nconj,
     ⟨mulEquivOfCyclicCardEq (ca.trans cb.symm)⟩, ⟨mulEquivOfCyclicCardEq (c1.trans c2.symm)⟩,
-    fun h => ?_⟩
+    by decide, fun h => ?_⟩
   obtain ⟨g, hg⟩ := h V _ _ (ca.trans cb.symm)
   rw [triv] at hg
   exact nab hg

@@ -245,30 +245,25 @@ theorem sol05 :
     (∀ (G : Type*) [Group G] [Fintype G] [DecidableEq G],
       (∀ d, d ∣ Fintype.card G →
         (Finset.univ.filter (fun x : G => x ^ d = 1)).card ≤ d) →
-      -- line A
-      ((∀ x : G, orderOf x ∣ Fintype.card G) ∧
-        Fintype.card G = ∑ d ∈ (Fintype.card G).divisors,
-          (Finset.univ.filter (fun x : G => orderOf x = d)).card) ∧
-      -- lines C and F
-      (∀ d, d ∣ Fintype.card G → ∀ a : G, orderOf a = d →
-        (∀ x : G, x ^ d = 1 ↔ x ∈ Subgroup.zpowers a) ∧
-        (∀ x : G, orderOf x = d → Subgroup.zpowers x = Subgroup.zpowers a)) ∧
-      (∀ d, d ∣ Fintype.card G →
-        ((Finset.univ.filter (fun x : G => orderOf x = d)).card = 0 ∨
-          (Finset.univ.filter (fun x : G => orderOf x = d)).card = d.totient) ∧
-        (Finset.univ.filter (fun x : G => orderOf x = d)).card ≤ d.totient) ∧
-      -- line E
-      (∑ d ∈ (Fintype.card G).divisors,
-          (Finset.univ.filter (fun x : G => orderOf x = d)).card
-        ≤ ∑ d ∈ (Fintype.card G).divisors, d.totient ∧
-        ∑ d ∈ (Fintype.card G).divisors, d.totient = Fintype.card G) ∧
-      -- line B
-      (∀ d, d ∣ Fintype.card G →
-        (Finset.univ.filter (fun x : G => orderOf x = d)).card = d.totient) ∧
-      1 ≤ (Fintype.card G).totient ∧
-      -- line G and the conclusion
-      (∀ a : G, orderOf a = Fintype.card G → ∀ x : G, x ∈ Subgroup.zpowers a) ∧
-      IsCyclic G) ∧
+      let N : ℕ → ℕ := fun d => (Finset.univ.filter (fun x : G => orderOf x = d)).card;
+      let lineA : Prop := (∀ x : G, orderOf x ∣ Fintype.card G) ∧
+        Fintype.card G = ∑ d ∈ (Fintype.card G).divisors, N d;
+      let lineC : Prop := ∀ d, d ∣ Fintype.card G → ∀ a : G, orderOf a = d →
+        ∀ x : G, x ^ d = 1 ↔ x ∈ Subgroup.zpowers a;
+      let lineF : Prop :=
+        (∀ d, d ∣ Fintype.card G → ∀ a : G, orderOf a = d →
+          ∀ x : G, orderOf x = d → Subgroup.zpowers x = Subgroup.zpowers a) ∧
+        ∀ d, d ∣ Fintype.card G → (N d = 0 ∨ N d = d.totient) ∧ N d ≤ d.totient;
+      let lineE : Prop := Fintype.card G = ∑ d ∈ (Fintype.card G).divisors, N d ∧
+        ∑ d ∈ (Fintype.card G).divisors, N d
+          ≤ ∑ d ∈ (Fintype.card G).divisors, d.totient ∧
+        ∑ d ∈ (Fintype.card G).divisors, d.totient = Fintype.card G;
+      let lineB : Prop := (∀ d, d ∣ Fintype.card G → N d = d.totient) ∧
+        N (Fintype.card G) = (Fintype.card G).totient ∧ 1 ≤ (Fintype.card G).totient;
+      let lineG : Prop := ∀ a : G, orderOf a = Fintype.card G → ∀ x : G, x ∈ Subgroup.zpowers a;
+      -- the order of the lines: C, then F; A on its own; F and A, then E; then B, then G
+      lineC ∧ (lineC → lineF) ∧ lineA ∧ (lineA → lineF → lineE) ∧ (lineE → lineF → lineB) ∧
+        lineG ∧ (lineB → lineG → IsCyclic G)) ∧
     -- line D is false
     ((∀ d : ℕ, d.totient ≤ d) ∧ (∀ d : ℕ, 1 ≤ d → d ≤ d.totient → d = 1)) ∧
     -- line H: the bound at d = n holds in every finite group, and V4 has no element of order 4
@@ -278,7 +273,7 @@ theorem sol05 :
       (Finset.univ.filter
         (fun x : Multiplicative (ZMod 2 × ZMod 2) => orderOf x = 4)).card = 0) := by
   refine ⟨?_, ⟨Nat.totient_le, ?_⟩, ?_, by decide, ?_⟩
-  · intro G _ _ _ h
+  · intro G _ _ _ h N lineA lineC lineF lineE lineB lineG
     have hA : Fintype.card G = ∑ d ∈ (Fintype.card G).divisors,
         (Finset.univ.filter (fun x : G => orderOf x = d)).card := by
       rw [← Finset.card_univ]
@@ -306,9 +301,9 @@ theorem sol05 :
       rw [Set.mem_toFinset, Finset.mem_filter] at this
       simp only [Finset.mem_univ, true_and, SetLike.mem_coe] at this
       exact this.symm
-    have hF : ∀ d, d ∣ Fintype.card G → ∀ a : G, orderOf a = d →
+    have hF : lineC → ∀ d, d ∣ Fintype.card G → ∀ a : G, orderOf a = d →
         ∀ x : G, orderOf x = d → Subgroup.zpowers x = Subgroup.zpowers a := by
-      intro d hd a ha x hx
+      intro hC d hd a ha x hx
       have hmem : x ∈ Subgroup.zpowers a := (hC d hd a ha x).1 (hx ▸ pow_orderOf_eq_one x)
       apply SetLike.coe_injective
       refine Set.eq_of_subset_of_ncard_le (Subgroup.zpowers_le.2 hmem) ?_ (Set.toFinite _)
@@ -316,10 +311,10 @@ theorem sol05 :
       exact le_of_eq (by
         show Nat.card (Subgroup.zpowers a) = Nat.card (Subgroup.zpowers x)
         rw [Nat.card_zpowers, Nat.card_zpowers, ha, hx])
-    have hN : ∀ d, d ∣ Fintype.card G →
+    have hN : lineC → ∀ d, d ∣ Fintype.card G →
         (Finset.univ.filter (fun x : G => orderOf x = d)).card = 0 ∨
           (Finset.univ.filter (fun x : G => orderOf x = d)).card = d.totient := by
-      intro d hd
+      intro hC d hd
       rcases (Finset.univ.filter (fun x : G => orderOf x = d)).eq_empty_or_nonempty with h0 | ⟨a, ha⟩
       · left; rw [h0, Finset.card_empty]
       right
@@ -341,38 +336,37 @@ theorem sol05 :
         refine ⟨⟨y, hmem⟩, ?_, rfl⟩
         rw [Finset.mem_filter]
         exact ⟨Finset.mem_univ _, by rw [Subgroup.orderOf_mk]; exact hy.2⟩
-    have hle : ∀ d, d ∣ Fintype.card G →
-        (Finset.univ.filter (fun x : G => orderOf x = d)).card ≤ d.totient := by
-      intro d hd
-      rcases hN d hd with h0 | h0 <;> omega
+    have hCF : lineC → lineF := by
+      intro hc
+      refine ⟨hF hc, fun d hd => ⟨hN hc d hd, ?_⟩⟩
+      rcases hN hc d hd with h0 | h0
+      · exact h0.le.trans (Nat.zero_le _)
+      · exact h0.le
     have hsum := Nat.sum_totient (Fintype.card G)
-    have hE : ∑ d ∈ (Fintype.card G).divisors,
-          (Finset.univ.filter (fun x : G => orderOf x = d)).card
-        ≤ ∑ d ∈ (Fintype.card G).divisors, d.totient :=
-      Finset.sum_le_sum (fun d hd => hle d (Nat.dvd_of_mem_divisors hd))
-    have hB : ∀ d, d ∣ Fintype.card G →
-        (Finset.univ.filter (fun x : G => orderOf x = d)).card = d.totient := by
-      intro d hd
-      have := (Finset.sum_eq_sum_iff_of_le
-        (fun e he => hle e (Nat.dvd_of_mem_divisors he))).1 (by rw [← hA, hsum])
-      exact this d (Nat.mem_divisors.2 ⟨hd, Fintype.card_ne_zero⟩)
-    have hpos : 0 < (Fintype.card G).totient := Nat.totient_pos.2 Fintype.card_pos
-    have hG : ∀ a : G, orderOf a = Fintype.card G → ∀ x : G, x ∈ Subgroup.zpowers a := by
+    have hE : lineA → lineF → lineE := fun ha hf =>
+      ⟨ha.2, Finset.sum_le_sum (fun d hd => (hf.2 d (Nat.dvd_of_mem_divisors hd)).2), hsum⟩
+    have hB : lineE → lineF → lineB := by
+      intro he hf
+      have all : ∀ d, d ∣ Fintype.card G → N d = d.totient := by
+        intro d hd
+        have := (Finset.sum_eq_sum_iff_of_le
+          (fun e he => (hf.2 e (Nat.dvd_of_mem_divisors he)).2)).1 (by rw [← he.1, he.2.2])
+        exact this d (Nat.mem_divisors.2 ⟨hd, Fintype.card_ne_zero⟩)
+      exact ⟨all, all _ dvd_rfl, Nat.totient_pos.2 Fintype.card_pos⟩
+    have hG : lineG := by
       intro a ha x
       have htop : Subgroup.zpowers a = ⊤ := by
         apply Subgroup.eq_top_of_card_eq
         rw [Nat.card_zpowers, ha, Nat.card_eq_fintype_card]
       rw [htop]; trivial
-    have hcyc : IsCyclic G := by
-      have h1 := hB _ dvd_rfl
-      have h2 : 0 < (Finset.univ.filter (fun x : G => orderOf x = Fintype.card G)).card := by
-        rw [h1]; exact hpos
-      obtain ⟨g, hg⟩ := Finset.card_pos.1 h2
-      rw [Finset.mem_filter] at hg
-      exact ⟨g, hG g hg.2⟩
-    exact ⟨⟨fun x => orderOf_dvd_card, hA⟩,
-      fun d hd a ha => ⟨hC d hd a ha, hF d hd a ha⟩,
-      fun d hd => ⟨hN d hd, hle d hd⟩, ⟨hE, hsum⟩, hB, hpos, hG, hcyc⟩
+    have hcyc : lineB → lineG → IsCyclic G := by
+      intro hb hg
+      have h2 : 0 < (Finset.univ.filter (fun x : G => orderOf x = Fintype.card G)).card :=
+        Nat.lt_of_lt_of_le hb.2.2 hb.2.1.ge
+      obtain ⟨g, hgm⟩ := Finset.card_pos.1 h2
+      rw [Finset.mem_filter] at hgm
+      exact ⟨g, hg g hgm.2⟩
+    exact ⟨hC, hCF, ⟨fun x => orderOf_dvd_card, hA⟩, hE, hB, hG, hcyc⟩
   · intro d hd h
     by_contra hne
     exact absurd (Nat.totient_lt d (by omega)) (not_lt.2 h)
@@ -493,6 +487,11 @@ theorem sol07 (G : Type*) [Group G] [Fintype G] [DecidableEq G]
     (∀ x : G, x ^ d = 1 ↔ orderOf x ∣ d) ∧
     (Finset.univ.filter (fun x : G => x ^ d = 1)).card =
       ∑ k ∈ d.divisors, (Finset.univ.filter (fun x : G => orderOf x = k)).card ∧
+    -- the reason for step (2): N_k is phi(k) times the number of cyclic subgroups of order k,
+    -- and that number is 0 or 1
+    (∀ k, 1 ≤ k → (Finset.univ.filter (fun x : G => orderOf x = k)).card =
+        k.totient * Nat.card {H : Subgroup G // IsCyclic H ∧ Nat.card H = k} ∧
+      Nat.card {H : Subgroup G // IsCyclic H ∧ Nat.card H = k} ≤ 1) ∧
     -- step (2), the missing one
     (∀ k, 1 ≤ k → (Finset.univ.filter (fun x : G => orderOf x = k)).card ≤ k.totient) ∧
     -- steps (3) and (4)
@@ -549,7 +548,40 @@ theorem sol07 (G : Type*) [Group G] [Fintype G] [DecidableEq G]
   have h3 : (Finset.univ.filter (fun x : G => x ^ d = 1)).card ≤ ∑ k ∈ d.divisors, k.totient := by
     rw [h1]
     exact Finset.sum_le_sum (fun k hk => hstep2 k (Nat.pos_of_mem_divisors hk))
-  exact ⟨hblock, fun x => orderOf_dvd_iff_pow_eq_one.symm, h1, hstep2, h3, Nat.sum_totient d,
+  have hcount : ∀ k, 1 ≤ k → (Finset.univ.filter (fun x : G => orderOf x = k)).card =
+        k.totient * Nat.card {H : Subgroup G // IsCyclic H ∧ Nat.card H = k} ∧
+      Nat.card {H : Subgroup G // IsCyclic H ∧ Nat.card H = k} ≤ 1 := by
+    intro k _
+    have gen : ∀ H : {H : Subgroup G // IsCyclic H ∧ Nat.card H = k},
+        ∃ a : G, orderOf a = k ∧ Subgroup.zpowers a = H.1 := by
+      rintro ⟨H, hc, hk⟩
+      obtain ⟨a, ha⟩ := (Subgroup.isCyclic_iff_exists_zpowers_eq_top H).1 hc
+      exact ⟨a, by rw [← Nat.card_zpowers, ha, hk], ha⟩
+    have sub : Subsingleton {H : Subgroup G // IsCyclic H ∧ Nat.card H = k} := by
+      refine ⟨fun H K => Subtype.ext ?_⟩
+      obtain ⟨a, ha, ha'⟩ := gen H
+      obtain ⟨b, hb, hb'⟩ := gen K
+      rw [← ha', ← hb']
+      exact h a b (ha.trans hb.symm)
+    refine ⟨?_, Finite.card_le_one_iff_subsingleton.2 sub⟩
+    rcases (Finset.univ.filter (fun x : G => orderOf x = k)).eq_empty_or_nonempty with h0 | ⟨a, ha⟩
+    · have : IsEmpty {H : Subgroup G // IsCyclic H ∧ Nat.card H = k} := by
+        refine ⟨fun H => ?_⟩
+        obtain ⟨a, ha, _⟩ := gen H
+        have : a ∈ Finset.univ.filter (fun x : G => orderOf x = k) :=
+          Finset.mem_filter.2 ⟨Finset.mem_univ _, ha⟩
+        rw [h0] at this
+        simp at this
+      rw [h0, Finset.card_empty, Nat.card_of_isEmpty, mul_zero]
+    · rw [Finset.mem_filter] at ha
+      have hne : Nonempty {H : Subgroup G // IsCyclic H ∧ Nat.card H = k} :=
+        ⟨⟨Subgroup.zpowers a, inferInstance, by rw [Nat.card_zpowers, ha.2]⟩⟩
+      rw [Nat.card_of_subsingleton hne.some, mul_one, ← ha.2, ← hblock a]
+      congr 1
+      ext x
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      exact ⟨fun hx => ⟨hx, h _ _ hx⟩, fun hx => hx.1⟩
+  exact ⟨hblock, fun x => orderOf_dvd_iff_pow_eq_one.symm, h1, hcount, hstep2, h3, Nat.sum_totient d,
     h3.trans_eq (Nat.sum_totient d)⟩
 
 /-! ## Exercise 8: powers of 2 mod 13 -/

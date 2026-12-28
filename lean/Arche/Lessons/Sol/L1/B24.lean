@@ -385,21 +385,21 @@ theorem order_01 (G : Type u) [Group G] :
 
 /-- x.grp.foundations.order-of-element.02.solution -/
 theorem order_02 :
-    (∃ (G : Type) (_ : Group G) (g : G), g ^ 12 = 1 ∧ orderOf g = 2) ∧
+    ((12 : ℕ) • (6 : ZMod 12) = 0 ∧ addOrderOf (6 : ZMod 12) = 2) ∧
     (∀ (G : Type u) [Group G] (g : G), g ^ 12 = 1 → g ^ 18 = 1 → g ^ 6 = 1) ∧
     (∀ (G : Type u) [Group G] (g : G), g ^ 4 ≠ 1 → g ^ 8 = 1 → orderOf g = 8) ∧
-    (∃ (G : Type) (_ : Group G) (g : G), g ^ 6 ≠ 1 ∧ g ^ 12 = 1 ∧ orderOf g = 4) := by
-  refine ⟨⟨Multiplicative (ZMod 12), inferInstance, Multiplicative.ofAdd 6, by decide,
-      orderOf_eq_prime (by decide) (by decide)⟩, ?_, ?_,
-    ⟨Multiplicative (ZMod 12), inferInstance, Multiplicative.ofAdd 3, by decide, by decide, ?_⟩⟩
+    ((6 : ℕ) • (3 : ZMod 12) ≠ 0 ∧ (12 : ℕ) • (3 : ZMod 12) = 0 ∧
+      addOrderOf (3 : ZMod 12) = 4) := by
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  refine ⟨⟨by decide, addOrderOf_eq_prime (by decide) (by decide)⟩, ?_, ?_,
+    by decide, by decide, ?_⟩
   · intro G _ g h1 h2
     have := Nat.dvd_gcd (orderOf_dvd_of_pow_eq_one h1) (orderOf_dvd_of_pow_eq_one h2)
     exact orderOf_dvd_iff_pow_eq_one.1 this
   · intro G _ g h1 h2
     have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     exact orderOf_eq_prime_pow (p := 2) (n := 2) h1 h2
-  · have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-    exact orderOf_eq_prime_pow (p := 2) (n := 1) (by decide) (by decide)
+  · exact addOrderOf_eq_prime_pow (p := 2) (n := 1) (by decide) (by decide)
 
 /-- x.grp.foundations.order-of-element.05.solution -/
 theorem order_05 (G : Type u) [Group G] (a b : G) :
@@ -532,12 +532,14 @@ theorem conj_iterate {G : Type*} [Group G] (a b : G) (k : ℕ) (h : a * b * a⁻
 theorem order_10 :
     (∀ (G : Type u) [Group G],
       ¬ ∃ a b : G, orderOf a = 3 ∧ orderOf b = 7 ∧ a * b * a⁻¹ = b ^ 3) ∧
-    (∃ (G : Type) (_ : Group G) (a b : G), orderOf a = 3 ∧ orderOf b = 7 ∧
-      a * b * a⁻¹ = b ^ 4) ∧
+    (∃ a b : Equiv.Perm (ZMod 7), (∀ x, a x = 4 * x) ∧ (∀ x, b x = x + 1) ∧
+      orderOf a = 3 ∧ orderOf b = 7 ∧ a * b * a⁻¹ = b ^ 4) ∧
     (∀ (G : Type u) [Group G],
       ¬ ∃ a b : G, orderOf a = 2 ∧ orderOf b = 5 ∧ a * b * a⁻¹ = b ^ 2) ∧
-    (∃ (G : Type) (_ : Group G) (a b : G), orderOf a = 2 ∧ orderOf b = 5 ∧
-      a * b * a⁻¹ = b ^ 4) := by
+    (orderOf (DihedralGroup.sr 0 : DihedralGroup 5) = 2 ∧
+      orderOf (DihedralGroup.r 1 : DihedralGroup 5) = 5 ∧
+      (DihedralGroup.sr 0 : DihedralGroup 5) * DihedralGroup.r 1 * (DihedralGroup.sr 0)⁻¹
+        = DihedralGroup.r 1 ^ 4) := by
   have no : ∀ (G : Type u) [Group G] (p q k : ℕ), ¬ k ^ p ≡ 1 [MOD q] →
       ¬ ∃ a b : G, orderOf a = p ∧ orderOf b = q ∧ a * b * a⁻¹ = b ^ k := by
     rintro G _ p q k hk ⟨a, b, ha, hb, h⟩
@@ -553,7 +555,7 @@ theorem order_10 :
     let b : Equiv.Perm (ZMod 7) := Equiv.addRight 1
     have : Fact (Nat.Prime 3) := ⟨by norm_num⟩
     have : Fact (Nat.Prime 7) := ⟨by norm_num⟩
-    refine ⟨Equiv.Perm (ZMod 7), inferInstance, a, b, orderOf_eq_prime ?_ ?_,
+    refine ⟨a, b, fun _ => rfl, fun _ => rfl, orderOf_eq_prime ?_ ?_,
       orderOf_eq_prime ?_ ?_, ?_⟩
     · decide
     · decide
@@ -561,8 +563,7 @@ theorem order_10 :
     · decide
     · decide
   · have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-    refine ⟨DihedralGroup 5, inferInstance, DihedralGroup.sr 0, DihedralGroup.r 1,
-      orderOf_eq_prime (by decide) (by decide), DihedralGroup.orderOf_r_one, by decide⟩
+    refine ⟨orderOf_eq_prime (by decide) (by decide), DihedralGroup.orderOf_r_one, by decide⟩
 
 /-- x.grp.foundations.order-of-element.11.solution -/
 theorem order_11 :
@@ -634,7 +635,13 @@ theorem order_11 :
         omega
 
 theorem part_b (n : ℕ) (hn : 0 < n) :
-    ∃ (G : Type) (_ : Group G), Infinite G ∧ Nat.card {x : G // IsOfFinOrder x} = n := by
+    ∃ H : Subgroup ℂˣ,
+      (∀ x : ℂˣ, x ∈ H ↔ ∃ j < n, ∃ k : ℤ,
+        (x : ℂ) = Complex.exp (2 * Real.pi * Complex.I / n) ^ j * 2 ^ k) ∧
+      Infinite H ∧
+      (∀ x : H, IsOfFinOrder x ↔
+        ∃ j < n, ((x : ℂˣ) : ℂ) = Complex.exp (2 * Real.pi * Complex.I / n) ^ j) ∧
+      Nat.card {x : H // IsOfFinOrder x} = n := by
   set z : ℂ := Complex.exp (2 * Real.pi * Complex.I / n) with hz
   have prim : IsPrimitiveRoot z n := Complex.isPrimitiveRoot_exp n hn.ne'
   set ζ : ℂˣ := Units.mk0 z (Complex.exp_ne_zero _) with hζ
@@ -685,7 +692,20 @@ theorem part_b (n : ℕ) (hn : 0 < n) :
       exact ⟨⟨j, hj⟩, by rw [hx, hk, zpow_zero, mul_one]⟩
     · rintro ⟨j, hj⟩
       rw [hj]; exact hfin.pow
-  refine ⟨H, inferInstance, ?_, ?_⟩
+  have cast : ∀ (j : ℕ) (k : ℤ), ((ζ ^ j * τ ^ k : ℂˣ) : ℂ) = z ^ j * 2 ^ k := by
+    intro j k
+    rw [Units.val_mul, Units.val_pow_eq_pow_val, Units.val_zpow_eq_zpow_val, hζ, hτ,
+      Units.val_mk0, Units.val_mk0]
+  refine ⟨H, ?_, ?_, ?_, ?_⟩
+  · intro x
+    constructor
+    · intro hx
+      obtain ⟨j, hj, k, h⟩ := form x hx
+      exact ⟨j, hj, k, by rw [h, cast]⟩
+    · rintro ⟨j, _, k, h⟩
+      have : x = ζ ^ j * τ ^ k := Units.ext (by rw [h, cast])
+      rw [this]
+      exact H.mul_mem (H.pow_mem hζH _) (H.zpow_mem hτH _)
   · refine Infinite.of_injective (fun k : ℤ => (⟨τ ^ k, H.zpow_mem hτH k⟩ : H)) ?_
     intro k l h
     have h' : τ ^ k = τ ^ l := congrArg Subtype.val h
@@ -693,6 +713,13 @@ theorem part_b (n : ℕ) (hn : 0 < n) :
     have h2 := nval 0 l
     rw [h'] at h1
     exact zpow_right_injective₀ (by norm_num : (0:ℝ) < 2) (by norm_num) (h1.symm.trans h2)
+  · intro x
+    rw [finiff]
+    constructor
+    · rintro ⟨j, hj⟩
+      exact ⟨j, j.2, by rw [hj, Units.val_pow_eq_pow_val, hζ, Units.val_mk0]⟩
+    · rintro ⟨j, hj, h⟩
+      exact ⟨⟨j, hj⟩, Units.ext (by rw [h, Units.val_pow_eq_pow_val, hζ, Units.val_mk0])⟩
   · let f : Fin n → {x : H // IsOfFinOrder x} := fun j =>
       ⟨⟨ζ ^ (j : ℕ), H.pow_mem hζH _⟩, (finiff _).2 ⟨j, rfl⟩⟩
     have bij : Function.Bijective f := by
@@ -708,12 +735,20 @@ theorem part_b (n : ℕ) (hn : 0 < n) :
 
 /-- x.grp.foundations.order-of-element.13.solution -/
 theorem order_13 :
-    (∃ (G : Type) (_ : Group G), Infinite G ∧ (∀ x : G, IsOfFinOrder x) ∧
-      ∀ n : ℕ, 0 < n → ∃ x : G, orderOf x = n) ∧
+    (∃ U : Subgroup ℂˣ, (∀ z : ℂˣ, z ∈ U ↔ ∃ m : ℕ, 0 < m ∧ z ^ m = 1) ∧
+      Infinite U ∧ (∀ x : U, IsOfFinOrder x) ∧
+      ∀ n : ℕ, 0 < n → ∃ x : U, ((x : ℂˣ) : ℂ) = Complex.exp (2 * Real.pi * Complex.I / n) ∧ orderOf x = n) ∧
     (∀ n : ℕ, 0 < n →
-      ∃ (G : Type) (_ : Group G), Infinite G ∧ Nat.card {x : G // IsOfFinOrder x} = n) := by
+      ∃ H : Subgroup ℂˣ,
+        (∀ x : ℂˣ, x ∈ H ↔ ∃ j < n, ∃ k : ℤ,
+          (x : ℂ) = Complex.exp (2 * Real.pi * Complex.I / n) ^ j * 2 ^ k) ∧
+        Infinite H ∧
+        (∀ x : H, IsOfFinOrder x ↔
+          ∃ j < n, ((x : ℂˣ) : ℂ) = Complex.exp (2 * Real.pi * Complex.I / n) ^ j) ∧
+        Nat.card {x : H // IsOfFinOrder x} = n) := by
   refine ⟨?_, part_b⟩
-  have ex : ∀ n : ℕ, 0 < n → ∃ x : CommGroup.torsion ℂˣ, orderOf x = n := by
+  have ex : ∀ n : ℕ, 0 < n → ∃ x : CommGroup.torsion ℂˣ,
+      ((x : ℂˣ) : ℂ) = Complex.exp (2 * Real.pi * Complex.I / n) ∧ orderOf x = n := by
     intro n hn
     have prim : IsPrimitiveRoot (Complex.exp (2 * Real.pi * Complex.I / n)) n :=
       Complex.isPrimitiveRoot_exp n hn.ne'
@@ -721,11 +756,13 @@ theorem order_13 :
     have hord : orderOf ζ = n := by
       rw [← orderOf_units]; exact prim.eq_orderOf.symm
     have hfin : IsOfFinOrder ζ := orderOf_pos_iff.1 (hord.symm ▸ hn)
-    exact ⟨⟨ζ, hfin⟩, by rw [← Subgroup.orderOf_coe]; exact hord⟩
-  refine ⟨CommGroup.torsion ℂˣ, inferInstance, ?_, ?_, ex⟩
+    exact ⟨⟨ζ, hfin⟩, rfl, by rw [← Subgroup.orderOf_coe]; exact hord⟩
+  refine ⟨CommGroup.torsion ℂˣ, fun z => ?_, ?_, ?_, ex⟩
+  · change IsOfFinOrder z ↔ _
+    exact isOfFinOrder_iff_pow_eq_one
   · rw [← not_finite_iff_infinite]
     intro h
-    obtain ⟨x, hx⟩ := ex (Nat.card (CommGroup.torsion ℂˣ) + 1) (Nat.succ_pos _)
+    obtain ⟨x, _, hx⟩ := ex (Nat.card (CommGroup.torsion ℂˣ) + 1) (Nat.succ_pos _)
     have := orderOf_le_card (x := x)
     omega
   · intro x

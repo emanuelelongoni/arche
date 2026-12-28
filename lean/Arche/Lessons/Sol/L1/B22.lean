@@ -271,14 +271,45 @@ theorem groupsInsideResidues :
       let G : Set (ZMod n) := {s | k ∣ s.val ∧ Nat.Coprime s.val m};
       n = k * m ∧ Nat.Coprime k m ∧ IsMulGroup G e ∧ Nat.card G = m.totient ∧
         (∃ f : G ≃ (ZMod m)ˣ, ∀ s : G, ((f s : (ZMod m)ˣ) : ZMod m) = (s.val.val : ZMod m)) ∧
-        (∀ T : Set (ZMod n), IsMulGroup T e → T ⊆ G)) := by
-  refine ⟨?_, by decide, ?_, fun n _ e he => idempotentGroups n e he⟩
+        (∀ T : Set (ZMod n), IsMulGroup T e → T ⊆ G)) ∧
+    (∀ (n : ℕ) [NeZero n] (e f : ZMod n), e * e = e → f * f = f → e ≠ f →
+      Disjoint
+        {s : ZMod n | Nat.gcd n e.val ∣ s.val ∧ Nat.Coprime s.val (Int.gcd n ((e.val : ℤ) - 1))}
+        {s : ZMod n | Nat.gcd n f.val ∣ s.val ∧ Nat.Coprime s.val (Int.gcd n ((f.val : ℤ) - 1))}) ∧
+    (∀ s : ZMod 10, ∃ e : ZMod 10, e * e = e ∧
+      s ∈ {s : ZMod 10 | Nat.gcd 10 e.val ∣ s.val ∧
+        Nat.Coprime s.val (Int.gcd (10 : ℕ) ((e.val : ℤ) - 1))}) ∧
+    (∀ e : ZMod 4, e * e = e →
+      (2 : ZMod 4) ∉ {s : ZMod 4 | Nat.gcd 4 e.val ∣ s.val ∧
+        Nat.Coprime s.val (Int.gcd (4 : ℕ) ((e.val : ℤ) - 1))}) := by
+  refine ⟨?_, by decide, ?_, fun n _ e he => idempotentGroups n e he, ?_, ?_, ?_⟩
   · have := isMulGroup_coe ({2, 4, 6, 8} : Finset (ZMod 10)) 6 (by decide)
     simpa using this
   · intro p hp
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
     rcases hp with rfl | rfl | rfl | rfl <;>
       exact ⟨isMulGroup_coe _ _ (by decide), fun T hT => largest_of_dec _ _ (by decide) T hT⟩
+  · intro n _ e f he hf hef
+    have h1 := (idempotentGroups n e he).2.2.1
+    have h2 := (idempotentGroups n f hf).2.2.1
+    rw [Set.disjoint_left]
+    intro s hs hs'
+    apply hef
+    obtain ⟨t, _, ht, _⟩ := h1.2.2.2 s hs
+    obtain ⟨u, _, hu, _⟩ := h2.2.2.2 s hs'
+    have es : e * s = s := (h1.2.2.1 s hs).1
+    have fs : f * s = s := (h2.2.2.1 s hs').1
+    have a : e = f * e := by
+      calc e = s * t := ht.symm
+        _ = f * s * t := by rw [fs]
+        _ = f * e := by rw [mul_assoc, ht]
+    have b : f = e * f := by
+      calc f = s * u := hu.symm
+        _ = e * s * u := by rw [es]
+        _ = e * f := by rw [mul_assoc, hu]
+    exact a.trans ((mul_comm f e).trans b.symm)
+  · simp only [Set.mem_ofPred_eq]; decide
+  · simp only [Set.mem_ofPred_eq]; decide
 
 /-! ### group-axioms.16 -/
 
@@ -489,7 +520,43 @@ theorem countGroupOperations :
     Nat.card {f : Fin 4 → Fin 4 → Fin 4 | IsGroupOp f} = 16 ∧
     Nat.card {f : Fin 5 → Fin 5 → Fin 5 | IsGroupOp f} = 30 ∧
     (∀ (n : ℕ) (G : Type) [Group G] [Finite G], Nat.card G = n →
-      Nat.card (Set.range (fun σ : Fin n ≃ G => carry σ)) * Nat.card (MulAut G) = n.factorial) := by
+      Nat.card (Set.range (fun σ : Fin n ≃ G => carry σ)) * Nat.card (MulAut G) = n.factorial) ∧
+    (Nat.card (MulAut (Multiplicative (ZMod 3))) = 2 ∧ Nat.factorial 3 / 2 = 3) ∧
+    (Nat.card (MulAut (Multiplicative (ZMod 4))) = 2 ∧
+      Nat.card (Set.range (fun σ : Fin 4 ≃ Multiplicative (ZMod 4) => carry σ)) = 12 ∧
+      Nat.card (MulAut (Multiplicative (ZMod 2 × ZMod 2))) = 6 ∧
+      Nat.card (Set.range (fun σ : Fin 4 ≃ Multiplicative (ZMod 2 × ZMod 2) => carry σ)) = 4 ∧
+      12 + 4 = 16) ∧
+    ((∀ (G : Type) [Group G], Nat.card G = 5 → IsCyclic G ∧ Nat.card (MulAut G) = 4) ∧
+      Nat.factorial 5 / 4 = 30) := by
+  have cyc : ∀ n : ℕ, [NeZero n] → Nat.card (MulAut (Multiplicative (ZMod n))) = n.totient := by
+    intro n _
+    rw [IsCyclic.card_mulAut, Nat.card_congr Multiplicative.toAdd, Nat.card_zmod]
+  have a3 : Nat.card (MulAut (Multiplicative (ZMod 3))) = 2 := by rw [cyc]; decide
+  have a4 : Nat.card (MulAut (Multiplicative (ZMod 4))) = 2 := by rw [cyc]; decide
+  have av : Nat.card (MulAut (Multiplicative (ZMod 2 × ZMod 2))) = 6 := by
+    let E : MulAut (Multiplicative (ZMod 2 × ZMod 2)) ≃
+        {σ : Equiv.Perm (Multiplicative (ZMod 2 × ZMod 2)) // ∀ a b, σ (a * b) = σ a * σ b} :=
+      { toFun := fun f => ⟨f.toEquiv, fun a b => map_mul f a b⟩
+        invFun := fun σ => { σ.1 with map_mul' := σ.2 }
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl }
+    rw [Nat.card_congr E, Nat.card_eq_fintype_card]
+    decide
+  have c4 := card_carry (n := 4) (Multiplicative (ZMod 4))
+    (by rw [Nat.card_congr Multiplicative.toAdd, Nat.card_zmod])
+  have cv := card_carry (n := 4) (Multiplicative (ZMod 2 × ZMod 2))
+    (by rw [Nat.card_congr Multiplicative.toAdd, Nat.card_prod, Nat.card_zmod])
+  have f4 : Nat.factorial 4 = 24 := rfl
+  rw [a4, f4] at c4
+  rw [av, f4] at cv
+  have five : ∀ (G : Type) [Group G], Nat.card G = 5 → IsCyclic G ∧ Nat.card (MulAut G) = 4 := by
+    intro G _ h
+    have : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
+    have : IsCyclic G := isCyclic_of_prime_card (p := 5) h
+    have : Finite G := Nat.finite_of_card_ne_zero (by omega)
+    refine ⟨‹IsCyclic G›, ?_⟩
+    rw [IsCyclic.card_mulAut, h]; decide
   have h2 := count_prime 2
   have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   have h3 := count_prime 3
@@ -499,7 +566,8 @@ theorem countGroupOperations :
   have f3 : Nat.factorial 3 = 6 := rfl
   have f5 : Nat.factorial 5 = 120 := rfl
   exact ⟨count_one, by omega, by omega, count_four, by omega,
-    fun n G _ _ hn => card_carry G hn⟩
+    fun n G _ _ hn => card_carry G hn, ⟨a3, rfl⟩, ⟨a4, by omega, av, by omega, rfl⟩,
+    five, rfl⟩
 
 /-! ### mixed-sheet.01 -/
 
@@ -708,7 +776,8 @@ theorem trueOrFalse :
       (∀ (G : Type) [Group G] [Finite G], Nat.card G ≤ 5 → ∀ a b : G, a * b = b * a)) ∧
     (∀ n : ℕ, 2 ≤ n →
       (Nat.card {x : ZMod n | AddSubgroup.zmultiples x = ⊤} = n - 1 ↔ n.Prime)) ∧
-    ((∃ a b : Equiv.Perm ℤ, orderOf a = 2 ∧ orderOf b = 2 ∧ ¬ IsOfFinOrder (a * b) ∧
+    ((∃ a b : Equiv.Perm ℤ, (∀ x, a x = -x) ∧ (∀ x, b x = 1 - x) ∧
+        (∀ x, (a * b) x = x - 1) ∧ orderOf a = 2 ∧ orderOf b = 2 ∧ ¬ IsOfFinOrder (a * b) ∧
         Countable (Subgroup.closure ({a, b} : Set (Equiv.Perm ℤ))) ∧
         Infinite (Subgroup.closure ({a, b} : Set (Equiv.Perm ℤ)))) ∧
       (∀ (G : Type) [Group G] [Finite G] (x : G), IsOfFinOrder x)) ∧
@@ -804,7 +873,11 @@ theorem trueOrFalse :
       rw [hpow] at this
       simp at this
       omega
-    refine ⟨a, b, orderOf_eq_prime a2 a1, orderOf_eq_prime b2 b1, inf, ?_, ?_⟩
+    have ha : ∀ x, a x = -x := fun x => by simp [a]
+    have hb : ∀ x, b x = 1 - x := fun x => by simp [b]
+    have hab : ∀ x, (a * b) x = x - 1 := fun x => by
+      rw [Equiv.Perm.mul_apply, ha, hb]; ring
+    refine ⟨a, b, ha, hb, hab, orderOf_eq_prime a2 a1, orderOf_eq_prime b2 b1, inf, ?_, ?_⟩
     · have hr : (FreeGroup.lift ![a, b]).range = Subgroup.closure ({a, b} : Set (Equiv.Perm ℤ)) := by
         rw [FreeGroup.range_lift_eq_closure]
         simp [Set.pair_comm]

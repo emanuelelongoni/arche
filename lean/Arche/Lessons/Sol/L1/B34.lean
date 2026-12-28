@@ -786,12 +786,19 @@ theorem centreTrueFalse :
       centralizer {(DihedralGroup.r 2 : DihedralGroup 4)} = ⊤ ∧
       centralizer {(1 : DihedralGroup 4)} = ⊤) ∧
     (∀ (G : Type*) [Group G] (g : G), g ∉ center G → centralizer {g} ≠ ⊤) ∧
+    (∀ (G : Type*) [Group G] (g : G), g ∈ center G → centralizer {g} = ⊤) ∧
+    (∀ (G : Type*) [Group G], (∀ a b : G, a * b = b * a) →
+      center G = ⊤ ∧ ∀ g : G, centralizer {g} = ⊤) ∧
     -- (c) false
     (¬ ∀ g : Multiplicative (ZMod 4), center (Multiplicative (ZMod 4)) < centralizer {g}) ∧
     (∀ (G : Type*) [Group G],
       (∀ g : G, center G < centralizer {g}) ↔ ¬ ∀ a b : G, a * b = b * a) ∧
     -- (d) false
     (let g : alternatingGroup (Fin 4) := ⟨swap 0 1 * swap 2 3, Perm.mem_alternatingGroup.mpr (by decide)⟩;
+      center (alternatingGroup (Fin 4)) = ⊥ ∧
+      (∀ h : alternatingGroup (Fin 4), h ∈ centralizer {g} ↔
+        (h : Perm (Fin 4)) = 1 ∨ (h : Perm (Fin 4)) = swap 0 1 * swap 2 3 ∨
+        (h : Perm (Fin 4)) = swap 0 2 * swap 1 3 ∨ (h : Perm (Fin 4)) = swap 0 3 * swap 1 2) ∧
       g ∉ center (alternatingGroup (Fin 4)) ∧
       (closure ((center (alternatingGroup (Fin 4)) : Set _) ∪ {g}) : Set _) = {1, g} ∧
       Nat.card (centralizer {g}) = 4 ∧
@@ -804,13 +811,22 @@ theorem centreTrueFalse :
       closure ((center (QuaternionGroup 2) : Set _) ∪ {g}) = centralizer {g}) ∧
     (∀ (G : Type*) [Group G] (g : G), closure ((center G : Set G) ∪ {g}) ≤ centralizer {g}) := by
   refine ⟨fun G _ h g => ne_centralizer_of_nonabelian h g, ⟨by decide, ?_, ?_⟩, ?_, ?_, ?_, ?_,
-    ?_, ?_, ?_, ?_⟩
+    ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [centralizer_eq_top_iff_subset, Set.singleton_subset_iff, SetLike.mem_coe, mem_center_iff]
     decide
   · rw [centralizer_eq_top_iff_subset, Set.singleton_subset_iff]; exact one_mem _
   · intro G _ g hg h
     rw [centralizer_eq_top_iff_subset, Set.singleton_subset_iff] at h
     exact hg h
+  · intro G _ g hg
+    rw [centralizer_eq_top_iff_subset, Set.singleton_subset_iff]; exact hg
+  · intro G _ hab
+    have h1 : center G = ⊤ := by
+      rw [eq_top_iff]
+      intro x _
+      exact mem_center_iff.mpr fun y => hab y x
+    refine ⟨h1, fun g => ?_⟩
+    rw [centralizer_eq_top_iff_subset, Set.singleton_subset_iff, h1]; trivial
   · intro h
     have := (h 1).ne
     rw [CommGroup.center_eq_top] at this
@@ -851,7 +867,13 @@ theorem centreTrueFalse :
           ↑(Finset.univ.filter fun h : alternatingGroup (Fin 4) => h * g = g * h) := by
         ext x; simp [mem_cent]
       rw [← SetLike.coe_sort_coe, Nat.card_coe_set_eq, e, Set.ncard_coe_finset, this]
-    refine ⟨by rw [hZ, mem_bot]; exact hg1, hcl, hC, ?_⟩
+    have hV : ∀ h : alternatingGroup (Fin 4), h ∈ centralizer {g} ↔
+        (h : Perm (Fin 4)) = 1 ∨ (h : Perm (Fin 4)) = swap 0 1 * swap 2 3 ∨
+        (h : Perm (Fin 4)) = swap 0 2 * swap 1 3 ∨ (h : Perm (Fin 4)) = swap 0 3 * swap 1 2 := by
+      intro h
+      rw [mem_cent]
+      revert h; simp only [g]; decide
+    refine ⟨hZ, hV, by rw [hZ, mem_bot]; exact hg1, hcl, hC, ?_⟩
     intro e
     rw [← e] at hC
     have : Nat.card (closure ((center (alternatingGroup (Fin 4)) : Set _) ∪ {g})) = 2 := by

@@ -484,7 +484,10 @@ theorem lattice_14 :
     (∃ H K L : Subgroup (DihedralGroup 4), H ≤ L ∧ H ⊔ (K ⊓ L) < (H ⊔ K) ⊓ L ∧
       H < L ∧ K ⊓ L = ⊥ ∧ K ⊓ H = ⊥ ∧ H ⊔ K = ⊤ ∧ L ⊔ K = ⊤ ∧
       H = Subgroup.zpowers (.sr 0) ∧ K = Subgroup.zpowers (.sr 3) ∧
-      (H : Set (DihedralGroup 4)) * (K : Set (DihedralGroup 4)) ∩ L = H) ∧
+      (H : Set (DihedralGroup 4)) * (K : Set (DihedralGroup 4)) ∩ L = H ∧
+      (L : Set (DihedralGroup 4)) = {1, .r 2, .sr 0, .sr 2} ∧
+      (H : Set (DihedralGroup 4)) * (K : Set (DihedralGroup 4)) = {1, .sr 3, .sr 0, .r 3} ∧
+      (H ⊔ K) ⊓ L = L ∧ Nat.card (H ⊔ K : Subgroup (DihedralGroup 4)) = 8) ∧
     (∀ (G : Type u) [Group G] (H K L : Subgroup G), H ≤ L →
       (H : Set G) * ((K ⊓ L : Subgroup G) : Set G) = (H : Set G) * (K : Set G) ∩ (L : Set G)) ∧
     (∀ (G : Type u) [CommGroup G] (H K L : Subgroup G), H ≤ L →
@@ -532,7 +535,33 @@ theorem lattice_14 :
     obtain ⟨k, rfl | rfl⟩ := key x
     · exact pow_mem hr _
     · exact mul_mem h0 (pow_mem hr _)
-  refine ⟨H, K, L, hHL, ?_, hlt, hKL, hKH, htop, ?_, rfl, rfl, ?_⟩
+  have hLset : (L : Set (DihedralGroup 4)) = {1, .r 2, .sr 0, .sr 2} := by
+    ext x
+    rw [SetLike.mem_coe, memL]
+    simp [← DihedralGroup.r_zero]
+  have hprod : (H : Set (DihedralGroup 4)) * (K : Set (DihedralGroup 4))
+      = {1, .sr 3, .sr 0, .r 3} := by
+    ext x
+    constructor
+    · rintro ⟨h, hh, k, hk, rfl⟩
+      rcases two _ (by decide) h hh with rfl | rfl <;>
+        rcases two _ (by decide) k hk with rfl | rfl <;>
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff] <;> decide
+    · intro hx
+      have a1 : (1 : DihedralGroup 4) ∈ H := one_mem _
+      have b1 : (1 : DihedralGroup 4) ∈ K := one_mem _
+      have a2 : (.sr 0 : DihedralGroup 4) ∈ H := Subgroup.mem_zpowers _
+      have b2 : (.sr 3 : DihedralGroup 4) ∈ K := Subgroup.mem_zpowers _
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact ⟨1, a1, 1, b1, mul_one _⟩
+      · exact ⟨1, a1, _, b2, one_mul _⟩
+      · exact ⟨_, a2, 1, b1, mul_one _⟩
+      · exact ⟨_, a2, _, b2, show (.sr 0 * .sr 3 : DihedralGroup 4) = .r 3 by decide⟩
+  have hcard : Nat.card (H ⊔ K : Subgroup (DihedralGroup 4)) = 8 := by
+    rw [htop, Subgroup.card_top, DihedralGroup.nat_card]
+  refine ⟨H, K, L, hHL, ?_, hlt, hKL, hKH, htop, ?_, rfl, rfl, ?_, hLset, hprod,
+    by rw [htop, top_inf_eq], hcard⟩
   · rw [hKL, sup_bot_eq, htop, top_inf_eq]; exact hlt
   · exact eq_top_iff.2 (htop ▸ sup_le_sup_right hHL K)
   · rw [← dedekind_law H K L hHL, hKL]

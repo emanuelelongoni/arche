@@ -1167,6 +1167,10 @@ lemma mem_even {n : ℕ} (a : Fin n → ZMod 2) (x : Fin n → ℤ) :
 
 /-- x.grp.cosets.index.17.solution -/
 theorem index17 :
+    -- (p^n - 1)/(p - 1) is also the number of lines through 0 in F_p^n
+    (∀ (p : ℕ), p.Prime → ∀ n : ℕ,
+      Nat.card {L : Submodule (ZMod p) (Fin n → ZMod p) // Module.finrank (ZMod p) L = 1}
+        = (p ^ n - 1) / (p - 1)) ∧
     (∀ n : ℕ, Nat.card {H : AddSubgroup (Fin n → ℤ) // H.index = 2} = 2 ^ n - 1) ∧
     (Nat.card {H : AddSubgroup (Fin 1 → ℤ) // H.index = 2} = 1 ∧
       Nat.card {H : AddSubgroup (Fin 2 → ℤ) // H.index = 2} = 3 ∧
@@ -1184,6 +1188,11 @@ theorem index17 :
         ∃ a : Fin n → ZMod p, a ≠ 0 ∧ H = (phi p a).ker) ∧
       (∀ a a' : Fin n → ZMod p, a ≠ 0 → a' ≠ 0 →
         ((phi p a).ker = (phi p a').ker ↔ ∃ c : (ZMod p)ˣ, a' = c • a))) := by
+  refine ⟨fun p hp n => ?_, ?_⟩
+  · have : Fact p.Prime := ⟨hp⟩
+    rw [← Nat.card_congr (Projectivization.equivSubmodule (ZMod p) (Fin n → ZMod p)),
+      Projectivization.card_of_finrank (ZMod p) (Fin n → ZMod p) (n := n)
+        (Module.finrank_fin_fun _), Nat.card_zmod, Nat.geomSum_eq hp.two_le]
   have gen : ∀ (p : ℕ), p.Prime → ∀ n : ℕ,
       Nat.card {H : AddSubgroup (Fin n → ℤ) // H.index = p} = (p ^ n - 1) / (p - 1) := by
     intro p hp n

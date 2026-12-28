@@ -509,8 +509,20 @@ theorem true_or_false_on_product_orders :
     (∀ (G : Type*) [Group G] (a b : G), IsOfFinOrder a → IsOfFinOrder b → a * b = b * a →
       orderOf (a * b) = orderOf a * orderOf b → Nat.Coprime (orderOf a) (orderOf b)) ∧
     (¬ ∀ (G : Type) [Group G] (a b : G), IsOfFinOrder a → IsOfFinOrder b →
-      Nat.Coprime (orderOf a) (orderOf b) → orderOf (a * b) = orderOf a * orderOf b) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+      Nat.Coprime (orderOf a) (orderOf b) → orderOf (a * b) = orderOf a * orderOf b) ∧
+    -- the counterexample to (a): a = b = 1 in Z/2
+    (addOrderOf (1 : ZMod 2) = 2 ∧ (1 : ZMod 2) + 1 = 0 ∧ addOrderOf ((1 : ZMod 2) + 1) = 1 ∧
+      addOrderOf ((1 : ZMod 2) + 1) ≠ 4) ∧
+    -- the counterexample to (d): (12) and (123) in S3, with product (23)
+    (let a : Equiv.Perm (Fin 3) := Equiv.swap 0 1
+     let b : Equiv.Perm (Fin 3) := finRotate 3
+     orderOf a = 2 ∧ orderOf b = 3 ∧ a * b = Equiv.swap 1 2 ∧ orderOf (a * b) = 2) := by
+  have w2 : addOrderOf (1 : ZMod 2) = 2 := ZMod.addOrderOf_one 2
+  have w0 : (1 : ZMod 2) + 1 = 0 := by decide
+  have w1 : addOrderOf ((1 : ZMod 2) + 1) = 1 := by rw [w0, addOrderOf_zero]
+  refine ⟨?_, ?_, ?_, ?_, ⟨w2, w0, w1, by rw [w1]; decide⟩,
+    orderOf_eq_prime (by decide) (by decide), orderOf_eq_prime (by decide) (by decide),
+    by decide, orderOf_eq_prime (by decide) (by decide)⟩
   · intro h
     have o1 : orderOf (Multiplicative.ofAdd (1 : ZMod 2)) = 2 :=
       orderOf_eq_prime (by decide) (by decide)

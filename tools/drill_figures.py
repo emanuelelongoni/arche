@@ -837,3 +837,31 @@ with Fig("tworhythms", 236) as f:
                 f.path(f"M{66 + 44 * i} {y0}V{y0 - 6 * x}", "x" if k == 3 else "band", "" if k == 3 else ' fill="none" stroke="var(--moss-soft)" stroke-width="7"')
             f.dot(66 + 44 * i, y0 - 6 * x, "a", 3)
         y0 += (56, 48, 40, 0)[k]
+
+# Temperatures of three rooms now and one hour later, cut into the three patterns that keep their shape.
+with Fig("threerooms", 262) as f:
+    rows = [("", (12, 0, 0), (9, 3, 0)), ("_a_", (4, 4, 4), (4, 4, 4)), ("_b_", (6, 0, -6), (4.5, 0, -4.5)), ("_c_", (2, -4, 2), (.5, -1, .5))]
+    assert all(sum(r[k][i] for r in rows[1:]) == rows[0][k][i] for k in (1, 2) for i in range(3))
+    f.text(84, 14, "now", size=12.5); f.text(198, 14, "an hour later", size=12.5)
+    for (name, *cols), y0 in zip(rows, (72, 118, 172, 226)):
+        k = 4
+        f.text(20, y0 + 4, name)
+        for x0, row in zip((56, 170), cols):
+            f.line(x0 - 18, y0, x0 + 74, y0, "h")
+            for i, t in enumerate(row):
+                if t:
+                    f.path(f"M{x0 + 28 * i} {y0}V{n1(y0 - k * t)}", "band", ' fill="none" stroke="var(--moss-soft)" stroke-width="13"')
+                f.dot(x0 + 28 * i, y0 - k * t, "a", 3)
+
+# The contour lines of the height 2x + y, and the same map printed twice as wide.
+with Fig("widemap", 262) as f:
+    for wide, base in ((1, 112), (2, 246)):
+        X, u = 26 if wide == 2 else 77, 25.5
+        at = lambda x, y: (X + wide * u * x, base - u * y)
+        f.path("M" + "L".join(f"{n1(a)} {n1(b)}" for a, b in (at(0, 0), at(4, 0), at(4, 3.6), at(0, 3.6))) + "Z", "wash")
+        for c in range(1, 12):
+            pts = [(x, c - 2 * x) for x in (0, 4) if 0 <= c - 2 * x <= 3.6] + [((c - y) / 2, y) for y in (0, 3.6) if 0 < (c - y) / 2 < 4]
+            f.line(*at(*pts[0]), *at(*pts[1]), "h")
+        s, t = ((.3, .8), (1.3, 2.8)), ((2.1, .7), (3.5, 1.4))
+        assert (s[1][0] - s[0][0]) * 2 + s[1][1] - s[0][1] == 4 and abs((t[1][0] - t[0][0]) - 2 * (t[1][1] - t[0][1])) < 1e-9
+        f.arrow(*at(*s[0]), *at(*s[1]), 0, "l", (0, 0)); f.arrow(*at(*t[0]), *at(*t[1]), 0, "x", (0, 0))

@@ -74,7 +74,7 @@ How long must one wait? Kac answered in 1947. {kac} Suppose that for each region
 ## The two theorems pull
 The first theorem says that every region gets its share, and the start is forgotten. The second says that almost everything returns. Both are true of the same square, and there is no quarrel. Almost every point of a drop of ink returns, each at its own time. But let the drop have the area $A$, with $0<A<1$. What the drop has in common with its old place tends to $A^2$, and that is less than $A$. So from some step on they are never all at home at once.
 
-And now some physics. Boltzmann had explained why heat flows one way only. In 1896 Zermelo held Poincaré's theorem against him: a gas in a box, too, must come back near to where it was. Almost always it must. But for a gas that one can see, and a return that is at all exact, estimates of the time go far beyond the age of the universe.
+Boltzmann had explained why heat flows one way only. In 1896 Zermelo held Poincaré's theorem against him: a gas in a box, too, must come back near to where it was. Almost always it must. But for a gas that one can see, and a return that is at all exact, estimates of the time go far beyond the age of the universe.
 
 ## Where it goes
 ::inquiries

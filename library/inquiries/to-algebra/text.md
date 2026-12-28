@@ -629,7 +629,7 @@ So the integral is $\frac{\Gamma(a)\,\Gamma(b)}{\Gamma(a + b)}$. For $a = b = \f
 :::ours
 **Our answer.** If causes add up, if there is no clock, and if there is a first moment, one answer tells all others. Every sound is a row of claps, each push is a row of taps, and the answers are added up, each with its own age.
 
-This sum over the past is a product. For recordings it is the product of power series, and for streams the prices are multiplied, at each rate for itself. So one can divide. In this way one takes away an echo, solves an equation in which derivatives occur, and finds a hill from the times of the beads.
+This sum over the past is a product. For recordings it is the product of power series, and for streams the prices are multiplied, at each rate for itself. So one can often divide. In this way one takes away an echo, solves an equation in which derivatives occur, and finds a hill from the times of the beads.
 
 The prices know everything, and a coin shows how to get it back from them. But to know in principle is not the same as to know with a noisy microphone. What small errors do is told by the sum of the absolute values of the undoing answer, and this is finite or infinite according to where the zeros of a polynomial lie. The same kind of sum tells how far a swing can be driven by a push that never exceeds $1$.
 
@@ -638,7 +638,7 @@ Where time runs in a circle, some sounds teach little. Where there never was a b
 
 :::found
 - Why one bang is enough for a building, and which devices cannot be learned from one click
-- That any sound will do in place of a click, but a sound that begins softly is a bad question
+- That any sound except silence will do in place of a click, but a sound that begins softly is a bad question
 - How to take away an echo that is louder than the voice, from the end
 - How a crane starts so that its load does not swing
 - That a derivative becomes a multiplication and a sum over the past a product

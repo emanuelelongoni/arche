@@ -604,7 +604,7 @@ For the six numbers the factors are $2.5,\ 0.5,\ 2,\ 3,\ 1.5,\ 3.5$, with the pr
 :::
 
 :::ours
-**Our answer.** A sample does not name its source. It gives each possible source a chance, and what it says about two of them is the quotient of these two chances. If some part of it has the same chances for all sources once the rest is known, this part says nothing, and one does well to average over it.
+**Our answer.** A sample seldom names its source. It gives each possible source a chance, and what it says about two of them is the quotient of these two chances. If some part of it has the same chances for all sources once the rest is known, this part says nothing, and one does well to average over it.
 
 One can judge a rule by what it would do for each source, before the sample is seen. From this come the promises of statistics: right on average, an honest coin accused at most once in twenty times, the truth in the list with a chance of $95\%$. They belong to the method and to the plan. They say nothing about the case on the table, and one who looks again and again until it suits breaks them. A fortune won in a fair game may be watched as long as one likes.
 

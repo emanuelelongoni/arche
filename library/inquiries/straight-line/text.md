@@ -221,7 +221,7 @@ For better angles share the excess: $60^\circ, 51^\circ, 69^\circ$. This is the 
 The truth lies in a plane, because we know the sum. The results do not lie in it. What sticks out of the plane *cannot come from the truth*. It is pure error, and one can look at it.
 
 :::law What sticks out
-Let the true values form a point of a subspace $W$ with $r$ dimensions, in the space with $n > r$ dimensions. Let $PY$ be the shadow of the results $Y$ on $W$. Then the mean of $|Y - PY|^2$ is $(n - r)\,\sigma^2$.
+Let the true values form a point of a subspace $W$ with $r$ dimensions, in the space with $n > r$ dimensions. Let the errors have the mean $0$ and the mean square $\sigma^2$, and let no two hang together. Let $PY$ be the shadow of the results $Y$ on $W$. Then the mean of $|Y - PY|^2$ is $(n - r)\,\sigma^2$.
 :::
 
 :::try residual
@@ -332,7 +332,7 @@ The distance from the old points becomes smaller with each term, down to $0$. Th
 How large is the price of a term? Let $\mu$ be the list of the true values. This time $\mu$ need *not* lie in the subspace $W$ of the model, with its $r$ dimensions. Let $m$ be the square of its distance from $W$, that is, what the model cannot express.
 
 :::law Old points and new points
-Fit the model to the results $Y$, and let $Y'$ be new results from the same places, with errors of the same kind that do not hang together with the old ones. Then
+Let the errors have the mean $0$ and the mean square $\sigma^2$, and let no two hang together. Fit the model to the results $Y$, and let $Y'$ be new results from the same places, with errors of the same kind that do not hang together with the old ones. Then
 - the mean of the squared distance of $PY$ from the old results is $m + (n - r)\,\sigma^2$,
 - the mean of the squared distance of $PY$ from the new results is $m + (n + r)\,\sigma^2$.
 :::
@@ -389,7 +389,7 @@ $|Y|^2 = |\mu|^2 + 2\mu\cdot\varepsilon + |\varepsilon|^2$, and the mean is $|\m
 So perhaps one should shorten $Y$ a little. By how much? The length of $Y$ itself has to tell.
 
 :::law Shrink them together
-Let $d \ge 3$. Multiply all $d$ results by the same factor
+Let $d \ge 3$ results have independent normal errors with the mean $0$ and the mean square $1$. Multiply all of them by the same factor
 $$1 - \frac{d - 2}{|Y|^2} .$$
 Then the mean of the total squared error, the sum over all $d$ numbers, is smaller than for the results themselves, *whatever the $d$ true numbers are*.
 :::
@@ -578,7 +578,7 @@ It pays to weigh together. With two pans one gets further. Weigh $-a + b + c$, t
 
 If there are more measurements than unknowns, then something sticks out of the space of the possible. It cannot come from the truth, provided the model is right, and so it shows how large the errors are. For independent normal errors the answer and what sticks out know nothing of each other. Then the unknown size of the errors cancels, and even two measurements give an interval with an honest $95\%$.
 
-Whoever wants to know the next result, or many things at once, should not insist on the truth at any price. A true term that is smaller than the noise is better left out, and three or more independent normal results with the same known typical error become better in total if one shortens them together.
+Whoever wants to know the next result, or many things at once, should not insist on the truth at any price. A true term that is smaller than the noise is better left out, and three or more independent normal results with the same known typical error become better in total, on average, if one shortens them together.
 
 All this was paid for beforehand. That the errors do not hang together, that they have the mean $0$, and that the truth lies in the space that we have chosen, cannot be learnt completely from the results. A common error is invisible in them.
 :::
@@ -589,7 +589,7 @@ All this was paid for beforehand. That the errors do not hang together, that the
 - Where to measure, and why perfect plans need a multiple of four
 - How three angles that were measured once betray the instrument
 - Which independent errors look the same from all sides
-- An honest interval from two measurements, and even from one
+- An honest interval from two measurements with normal errors, and even from one
 - What each term of a model costs on the next data
 - Why three strangers are better estimated together, if one adds up their errors
 - What happens if errors hang together, have sharp ends, creep, or are blunders

@@ -227,7 +227,7 @@ The quotient of the *chances*, $\frac{A}{A + C} : \frac{B}{B + D}$, is what one 
 The quotient of the odds is the quotient of the chances multiplied by $\frac{1 - p_0}{1 - p_1}$, where $p_1$ and $p_0$ are the chances with and without the dust. If both are tiny, this factor is nearly $1$. For a common illness it is not. If $p_1 = 0.9$ and $p_0 = 0.6$, the chances have the quotient $1.5$ and the odds the quotient $6$. Whoever reads "the odds are six times as large" as "six times as likely" is badly mistaken there.
 :::
 
-Is there another number that survives, perhaps a better one? There is none.
+The quotients $\frac AB$ and $\frac CD$ survive this study too. But another study chooses the other way round, so many people with the dust and so many without, and there both are lost. Is there another number that survives both kinds of study, perhaps a better one? There is none, apart from what one can calculate from $\frac{AD}{BC}$.
 
 :::try only
 A rule assigns a number to each table with four positive entries. It does not change if a row is multiplied by a positive number, and it does not change if a column is multiplied by a positive number. Show that it depends only on $\frac{AD}{BC}$.
@@ -608,7 +608,7 @@ With only two results there are many others, for instance the square.
 :::
 
 :::ours
-**Our answer.** A single chance can hardly be refuted. Many of them can: among all cases with the same number, the thing should happen about so often. This is a good deal, but it is not enough. Whoever always names the average keeps this promise too, and with a coin one can keep it even against a weather that wants to spoil it. So a good chance also tells cases apart. An honest price like the square of the error measures both together, and it is made so that it pays to say what one believes.
+**Our answer.** A single chance can hardly be refuted. Many of them can: among all cases with the same number, the thing should happen about so often. This is a good deal, but it is not enough. Whoever always names the average keeps this promise too, and with a coin one can nearly keep it even against a weather that wants to spoil it. So a good chance also tells cases apart. An honest price like the square of the error measures both together, and it is made so that it pays to say what one believes.
 
 A chance is changed by a sign, and the sign acts on the odds as a factor. The factor belongs to the sign. The odds before belong to the place where one stands, and a study in which the shares were chosen by hand cannot know them. That is why quotients of odds survive such a study and chances do not. Even a true quotient does not say what is a cause.
 
@@ -622,9 +622,9 @@ And behind each fitted chance stands a form that was chosen by a person: a line 
 - That honest payments are the tangents of a curve that bends upwards
 - What the square of the error has to do with umbrellas
 - How a sign multiplies the odds, and where the S-shaped curve comes from
-- The only number that survives a study with the wrong shares
+- The only number that survives wrong shares of the ill and also wrong shares of the dust
 - That a perfectly clear case has no best curve
 - One hill for coins, telephones, pupils and tournaments, and when it has a top
 - When players have strengths, and three dice that have none
-- How to be calibrated against every weather without knowing anything
+- How to be nearly calibrated against every weather without knowing anything
 :::

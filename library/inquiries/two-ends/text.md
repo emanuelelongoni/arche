@@ -636,14 +636,14 @@ In some rhythms the two shapes are one and the same. Then the rope needs no push
 
 From this alone it follows that every shape is a mixture of tones. So already a push at rest contains all of them. If one pushes at every place and takes the mean of how far it gives way, one gets the sum of the reciprocals of all tones, for a string Euler's sum, and for a hanging chain just its length.
 
-All this needs ends that leave exactly one shape. If the pull dies away too fast, both solutions are bad, a wave never comes back, and there is no tone.
+All this needs ends that leave exactly one shape. If the pull dies away too fast, like $x^2$, both solutions are bad, a wave never comes back, and there is no tone.
 :::
 
 :::found
 - Why one may exchange the place of a push and the place where one looks
 - How to find the pull of a hidden rope
 - That a rope can move against the push
-- One tone for each number of bellies, whatever the rope is like
+- One tone for each number of bellies, on every rope that has pull and mass everywhere
 - How a free end chooses its shape by itself
 - That the still points prove that every shape is a mixture of tones
 - Euler's sum as the mean yielding of a string, and threads that are together as long as a chain

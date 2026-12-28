@@ -16,7 +16,7 @@ lemma envelope (s : ℝ) (hs : 0 ≤ s) : |2*s-1| * exp (-s) ≤ 1 := by
 
 variable {t : ℝ} {f : ℝ → ℝ}
 
-lemma firstD (ht : 0 < t) (x : ℝ) :
+lemma firstD (t : ℝ) (x : ℝ) :
     HasDerivAt (K t) (-x/(2*t)*K t x) x := by
   have hd := (((((hasDerivAt_id' x).pow 2).neg).div_const (4*t)).exp).const_mul (√(4*π*t))⁻¹
   convert hd using 1
@@ -27,8 +27,8 @@ lemma secondD (ht : 0 < t) (x : ℝ) :
     |iteratedDeriv 2 (K t) x| ≤ K t 0 / (2*t) := by
   let s := x^2/(4*t)
   have hs : 0 ≤ s := by unfold s; positivity
-  have hd := ((((hasDerivAt_id' x).neg).div_const (2*t)).mul (firstD ht x)).deriv
-  have eq : deriv (K t) = fun y => -y/(2*t)*K t y := funext fun y => (firstD ht y).deriv
+  have hd := ((((hasDerivAt_id' x).neg).div_const (2*t)).mul (firstD t x)).deriv
+  have eq : deriv (K t) = fun y => -y/(2*t)*K t y := funext fun y => (firstD t y).deriv
   have he : iteratedDeriv 2 (K t) x = K t 0 / (2*t) * (2*s-1) * exp (-s) := by
     rw [iteratedDeriv_succ,iteratedDeriv_one,eq]
     change deriv (fun y => -y/(2*t)*K t y) x = -1/(2*t)*K t x + -x/(2*t)*(-x/(2*t)*K t x) at hd

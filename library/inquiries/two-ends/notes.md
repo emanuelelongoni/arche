@@ -15,6 +15,7 @@ Looked up on 28 December 2026.
 | Convex drums, smooth drums: open | a search of 28 December 2026 (several sources say so) | search only. Look again before the text goes online |
 | Pólya's conjecture: tiles, balls | [Filonov, Levitin, Polterovich, Sher, 2203.07696](https://arxiv.org/abs/2203.07696) | abstract, in a search |
 | Pólya's conjecture for all planar drums without holes | [Tang and Wang, 2610.13139](https://arxiv.org/abs/2610.13139) | abstract. A preprint of October 2026. Look again before the text goes online |
+| Pólya's conjecture in all sufficiently high dimensions | [He, Tang and Wang, 2612.09612](https://hexagonmath.org/2612.09612v1) | abstract and comments, 27 December 2026, through an extract of the page. A preliminary draft; the authors report a formal version in Lean, not replayed here. Look again before the text goes online |
 
 ## Theorems
 

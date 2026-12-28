@@ -14,7 +14,8 @@ Looked up on 28 December 2026.
 | Zermelo 1928, chess tournaments; Bradley and Terry 1952 did not cite him; Elo's system in use by the World Chess Federation since the early 1970s | [M. Glickman, introductory note to Zermelo's paper](https://www.glicko.net/research/preface-z28.pdf) | the first pages. Others give 1929 as the year of the paper |
 | 400 points for a factor 10 | [Bradley–Terry model](https://en.wikipedia.org/wiki/Bradley%E2%80%93Terry_model) | page |
 | Foster and Vohra; $T^{2/3}$ for more than two decades; $0.662942288$ | [Dai and Fishelson, 2610.07623](https://arxiv.org/abs/2610.07623) | introduction, version 2 of October 2026. A preprint. Look again before the text goes online |
-| At least $T^{0.528}$ | [Qiao and Valiant, 2012.03454](https://arxiv.org/abs/2012.03454) | abstract. A somewhat larger number has been claimed since |
+| At least $T^{0.528}$ | [Qiao and Valiant, 2012.03454](https://arxiv.org/abs/2012.03454) | abstract. Improved since, see the next line |
+| Between $0.5548$ and $0.6558$ | [Chen, 2612.20611](https://arxiv.org/abs/2612.20611) | abstract, Corollary 6 ($0.655738$) and Theorem 14, version 1 of December 2026, through an extract of the page. A preprint, its numerical certificates not replayed. Look again before the text goes online |
 
 The town, the dust, the pupils, the lamps and the forecasters are made up, and the text says so of the dust.
 

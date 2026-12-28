@@ -14,6 +14,7 @@ Looked up on 28 December 2026.
 | Warner 1965 | [Randomized response](https://en.wikipedia.org/wiki/Randomized_response) | page. The design with two coins in the text is a later variant, so the text says "the first method of this kind" of Warner only |
 | Bahadur and Savage 1956 | [The nonexistence of certain statistical procedures in nonparametric problems](https://repository.ias.ac.in/27021) | the record of the paper and descriptions by others; the paper itself was not opened. The text says "theorems of this kind" |
 | Feige's conjecture, proof of July 2026, the question for other $\delta$ | [Nie and Wei, 2607.24528](https://arxiv.org/abs/2607.24528) | abstract and introduction. A preprint. A second proof by others is in 2607.23980 (not opened). Look again before the text goes online |
+| The sharp bound for every $\delta > 0$ | [Ling, 2608.18392](https://arxiv.org/abs/2608.18392) | Corollary 1.3 of version 2, 13 November 2026. A preprint, its proof not checked here; no formal version is mentioned there. That the two examples have the stated chances is calculated here. Look again before the text goes online |
 | Hidden groups: no quick method below $\sqrt n$ is known, widely believed | [Kunisky and Mao, 2609.24780](https://arxiv.org/abs/2609.24780) | abstract, September 2026. Look again before the text goes online |
 | Rao and Blackwell, Neyman and Pearson, Bayes, de Finetti | names only | as in the atoms |
 

@@ -12,20 +12,20 @@ const SPAN = W - 2 * L;
 /** The place of x between 0 and 1, and of a height, in a drawing whose middle line is at `mid`. */
 export const px = (x: number) => +(L + x * SPAN).toFixed(2);
 export const py = (y: number, mid = 130, one = 88) => +(mid - y * one).toFixed(2);
-const GRID = Array.from({ length: 241 }, (_, i) => i / 240);
+export const GRID = Array.from({ length: 241 }, (_, i) => i / 240);
 export const path = (f: (x: number) => number, mid?: number, one?: number) => `M${GRID.map((x) => `${px(x)} ${py(clamp(f(x), -9, 9), mid, one)}`).join("L")}`;
 /** The reader's function itself: straight lines between its heights. */
-export const drawn = (h: Heights) => `M${h.map((v, j) => `${px(j / NODES)} ${py(v)}`).join("L")}`;
+export const drawn = (h: Heights, one?: number) => `M${h.map((v, j) => `${px(j / NODES)} ${py(v, 130, one)}`).join("L")}`;
 
 const round = (v: number) => clamp(Math.round(v * 10) / 10, -1, 1);
 /** One height changed. The two ends of the round are one place, unless the function may jump there. */
 export const change = (h: Heights, j: number, v: number, jumps = false): Heights => h.map((o, i) => (i === j || (!jumps && i % NODES === j % NODES) ? round(v) : o));
 
 /** A drawing in which the heights can be pulled: anywhere above or below a mark, or with the arrow keys. */
-export function Pull({ h, set, jumps = false, free = () => true, height = 260, label, children }: { h: Heights; set: (h: Heights) => void; jumps?: boolean; free?: (j: number) => boolean; height?: number; label: string; children?: ReactNode }) {
+export function Pull({ h, set, jumps = false, free = () => true, height = 260, one = 88, label, children }: { h: Heights; set: (h: Heights) => void; jumps?: boolean; free?: (j: number) => boolean; height?: number; one?: number; label: string; children?: ReactNode }) {
   const svg = useRef<SVGSVGElement>(null);
   const held = useRef<number | null>(null);
-  const to = (j: number, y: number) => set(change(h, j, (130 - y) / 88, jumps));
+  const to = (j: number, y: number) => set(change(h, j, (130 - y) / one, jumps));
   return (
     <svg ref={svg} viewBox={`0 0 ${W} ${height}`} className="art art--square" role="group" aria-label={label}>
       <rect
@@ -48,7 +48,7 @@ export function Pull({ h, set, jumps = false, free = () => true, height = 260, l
       />
       <path className="axis" d={`M${L} 130H${W - L}`} />
       {children}
-      {h.map((v, j) => free(j) && <Grip key={j} svg={svg} x={px(j / NODES)} y={py(v)} now={v} min={-1} max={1} says={dec(v, 1)} kind="a" label={`Height at ${j} twelfths`} move={(_, y) => to(j, y)} nudge={(d) => set(change(h, j, v + d / 10, jumps))} />)}
+      {h.map((v, j) => free(j) && <Grip key={j} svg={svg} x={px(j / NODES)} y={py(v, 130, one)} now={v} min={-1} max={1} says={dec(v, 1)} kind="a" label={`Height at ${j} twelfths`} move={(_, y) => to(j, y)} nudge={(d) => set(change(h, j, v + d / 10, jumps))} />)}
     </svg>
   );
 }

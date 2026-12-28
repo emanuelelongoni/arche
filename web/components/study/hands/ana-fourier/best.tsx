@@ -2,7 +2,7 @@
 
 import { kept, Scrub } from "../kit";
 import { dec } from "../numbers";
-import { Begin, drawn, FLAT, HILL, path, Pull, ROUGH, Say, TURNED } from "./parts";
+import { Begin, drawn, FLAT, GRID, HILL, path, Pull, ROUGH, Say, TURNED } from "./parts";
 import { caught, meanSquare, shares, size, sum } from "./waves";
 
 const LAST = 8;
@@ -21,14 +21,17 @@ export default function Best() {
   const best = Math.max(0, whole - caught(c));
   const cost = (t - 1) ** 2 * last;
   const none = last < 1e-9;
+  const s = (x: number) => sum(c, x, (n) => (n === N ? t : 1));
+  // Up to twice the best share may be taken: then everything is drawn smaller, so that the sum stays in the drawing.
+  const one = Math.min(88, 114 / Math.max(...GRID.map((x) => Math.abs(s(x)))));
   return (
     <>
       <p>Draw a function on the circle: pull the points up and down. Then let more waves join. Or begin with</p>
       <Begin given={[HILL, ROUGH, TURNED, FLAT]} h={h} set={(x) => own.set({ h: x })} />
       <div className="duo">
-        <Pull h={h} set={(x) => own.set({ h: x })} height={390} label={`Your function and the sum of its waves up to ${N}`}>
-          <path className="wv-f" d={drawn(h)} />
-          <path className="wv-s" d={path((x) => sum(c, x, (n) => (n === N ? t : 1)))} />
+        <Pull h={h} set={(x) => own.set({ h: x })} height={390} one={one} label={`Your function and the sum of its waves up to ${N}`}>
+          <path className="wv-f" d={drawn(h, one)} />
+          <path className="wv-s" d={path(s, 130, one)} />
           {all.map((z, n) => (
             <g key={n}>
               <rect className={n > N ? "wv-off" : "wv-on"} x={34 + n * 48} width={22} y={362 - 84 * (size(z) / most) - 1} height={84 * (size(z) / most) + 1} />

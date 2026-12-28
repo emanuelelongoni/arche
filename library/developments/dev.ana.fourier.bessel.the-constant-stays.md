@@ -7,10 +7,10 @@ checks: dev.ana.fourier.bessel.the-constant-stays/checks/
 mathematics: dev.ana.fourier.bessel.the-constant-stays/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
-Which constant is closest to $x^4$ between $-1$ and $1$? Let us measure the distance in the mean square: take the difference, square it, and take the average over the interval. Then the best constant is the average of $x^4$, which is $\frac15$.
+Which constant is closest to $x^4$ between $-1$ and $1$? Let us measure the distance in the mean square: take the difference, square it, and take the average over the interval. The smaller this average is, the closer is the constant. Then the best constant is the average of $x^4$, which is $\frac15$.
 
 Now we allow more. We may use a constant and a multiple of $x^2$. The best choice is [$\frac67x^2 - \frac3{35}$][^stays]. The constant has changed, and even its sign.
 
@@ -25,11 +25,11 @@ What has $\cos\pi x$ that $x^2$ lacks? Make a guess. It has to do with the const
 
 ## Perpendicular
 
-To measure a distance by squares is to do geometry. The average of a product is a [product of vectors](/read/dev.lin.nearest.length.at-most-three), here for functions $f$ and $g$ on an interval:
+To measure a distance by squares is to do geometry. The average of a product is a [product of vectors](/read/dev.lin.nearest.length.at-most-three), here for continuous real functions $f$ and $g$ on an interval:
 
 $$\langle f, g\rangle = \text{average of } f \cdot g .$$
 
-Two functions are *perpendicular* if this is $0$. And the nearest point of a subspace is a [shadow](/read/dev.lin.nearest.shadow.stick-and-table): what is left over is perpendicular to the subspace.
+Two functions are *perpendicular* if this is $0$. And the nearest point of a subspace of finite dimension is a [shadow](/read/dev.lin.nearest.shadow.stick-and-table): what is left over is perpendicular to the subspace.
 
 :::pause
 Is $x^2$ perpendicular to the constant $1$? Is $\cos\pi x$?
@@ -54,12 +54,12 @@ The simplest such functions are [turns][^turn]: $e_n(x) = e^{2\pi inx}$. While $
 :::pause
 What is the average of $e_k$ over a full round, for $k \ne 0$? What is $e_n(x)\overline{e_m(x)}$?
 +++
-The average is $0$: for every point of the round the opposite value $-e_k(x)$ occurs half a turn later. (Or integrate: $\frac1{2\pi ik}e_k$ has the slope $e_k$ and the same value at both ends.)
+The average is $0$: at $x + \frac1{2|k|}$ the value has made half a turn, so it is the opposite one, $-e_k(x)$. So a shift changes the sign of the average, but it cannot change the average over a full round. (Or integrate: $\frac1{2\pi ik}e_k$ has the slope $e_k$ and the same value at both ends.)
 
 And $e_n\overline{e_m} = e_{n - m}$. So the average of $e_n\overline{e_m}$ is $0$ for $n \ne m$, and $1$ for $n = m$.
 :::
 
-As the values are complex, the product is $\langle f, g\rangle = \int_0^1f(x)\overline{g(x)}\,dx$. The integral over a full round is an average, because the round has length $1$. So *all* the waves are perpendicular to each other, and each has the length $1$. The shadow of $f$ in the direction of $e_n$ is $\langle f, e_n\rangle e_n$. This number has a name.
+As the values are complex, the product is $\langle f, g\rangle = \int_0^1f(x)\overline{g(x)}\,dx$. The integral over a full round is an average, because the round has length $1$. So *all* the waves are perpendicular to each other, and each has the length $1$. The shadow of $f$ in the direction of $e_n$ is $\langle f, e_n\rangle e_n$. The number in front of $e_n$ has a name.
 
 :::atom ana.fourier.coefficients | Fourier coefficients of a periodic function
 Let $f$ be continuous with complex values, and let $f(x + 1) = f(x)$ for all $x$. For a whole number $n$ the *Fourier coefficient* is
@@ -81,7 +81,7 @@ Let $f(x) = \cos2\pi x$. Which shares are not $0$? And what are the shares of $\
 $\cos2\pi x = \frac12e_1 + \frac12e_{-1}$. So the shares at $1$ and $-1$ are $\frac12$, and all others are $0$. And $\sin2\pi x = \frac1{2i}e_1 - \frac1{2i}e_{-1}$, so the shares are $-\frac i2$ at $1$ and $\frac i2$ at $-1$.
 :::
 
-If $f$ has real values, then $\hat f(-n) = \overline{\hat f(n)}$, for $\overline{e_n} = e_{-n}$. So the two waves $e_n$ and $e_{-n}$ come together. If $\hat f(n) = re^{i\varphi}$, they add up to a [single cosine][^pair], $2r\cos(2\pi nx + \varphi)$. The size of the share says how much there is of this frequency. Its direction says where the crests are.
+If $f$ has real values, then $\hat f(-n) = \overline{\hat f(n)}$, for $\overline{e_n} = e_{-n}$. So for $n > 0$ the two waves $e_n$ and $e_{-n}$ come together, while the constant stands alone. If $\hat f(n) = re^{i\varphi}$ with $r > 0$, the two add up to a [single cosine][^pair], $2r\cos(2\pi nx + \varphi)$. The size of the share says how much there is of this frequency. Its direction says where the crests are.
 
 [^pair]: A complex number plus its conjugate is twice its real part. Here the number is $re^{i\varphi}e^{2\pi inx}$, which has the real part $r\cos(2\pi nx + \varphi)$.
 
@@ -130,7 +130,7 @@ Look at what (b) says. The best number in front of $e_n$ is $\hat f(n)$, and in 
   A function (dark) and its best approximations with $N = 1$, $N = 2$ and $N = 5$ (red, from top to bottom). Below, the sizes $|\hat f(n)|$ of the shares for $n = 0, 1, \dots, 8$.
 
 :::note
-*Best in the mean, and not at each point.* Take $f(x) = \cos4\pi x + \cos6\pi x$. At $x = \frac12$ its value is $1 - 1 = 0$. The partial sum $S_1f = 0$ is exactly right there, and $S_2f = \cos4\pi x$ is wrong by $1$. The average error has become smaller all the same.
+*Best in the mean, and not at each point.* Take $f(x) = \cos4\pi x + \cos6\pi x$. At $x = \frac12$ its value is $1 - 1 = 0$. The partial sum $S_1f = 0$ is exactly right there, and $S_2f = \cos4\pi x$ is wrong by $1$. The mean square of the error has fallen from $1$ to $\frac12$ all the same.
 :::
 
 ::drills best
@@ -156,7 +156,7 @@ In the language of maps, $e_n$ is an [eigenvector](/read/dev.lin.invariant.field
 :::pause
 Try it for a single shift first. Which functions does the shift by $a = \frac12$ only multiply by a number? Find some that are no waves.
 +++
-Two such shifts are a full round, so the factor $c$ satisfies $c^2 = 1$. For $c = 1$ we get *every* function with $f(x + \frac12) = f(x)$. For example $e_2 + 5e_4$, or any pattern on half a round that is then repeated. For $c = -1$ we get all functions with $f(x + \frac12) = -f(x)$, such as $e_1 + e_3$.
+Two such shifts are a full round, so $f = c^2f$. If $f$ is not the zero function, then $c^2 = 1$. For $c = 1$ we get *every* function with $f(x + \frac12) = f(x)$. For example $e_2 + 5e_4$, or any pattern on half a round that is then repeated. For $c = -1$ we get all functions with $f(x + \frac12) = -f(x)$, such as $e_1 + e_3$.
 :::
 
 One shift leaves many functions. All shifts together leave no choice.
@@ -187,7 +187,7 @@ In part 3 differentiate both sides of part 2. The right side has the slope $c(x 
 4. The slope of $c(x)e^{-\lambda x}$ is $(\lambda c(x) - \lambda c(x))e^{-\lambda x} = 0$. So this function is constant, and its value at $0$ is $1$. Hence $c(x) = e^{\lambda x}$. From $c(1) = 1$ we get $e^\lambda = 1$, and this holds only for $\lambda = 2\pi in$ with a whole number $n$. So $f = f(0)c = f(0)e_n$.
 :::
 
-The second step is worth keeping. We knew only that $c$ is continuous. An average over a short piece has a slope, and by the rule $c(a + b) = c(a)c(b)$ the function *is* such an average, up to a factor.
+The second step is worth keeping. We knew only that $c$ is continuous. The average of a continuous function over the short piece from $x$ to $x + \delta$ has a slope as a function of $x$, and by the rule $c(a + b) = c(a)c(b)$ the function *is* such an average, up to a factor.
 
 ::drills shifts
 
@@ -222,8 +222,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - The average of a product is a product of vectors. With it one can speak of shadows of functions.
 - The waves are perpendicular. So the share of each wave can be found by itself, and it stays when others join.
-- The size of a share does not depend on where one begins to count. The waves and their multiples are the only continuous functions that every shift just multiplies.
-- A function that is an average over a short piece has a slope, even if one knew only that it is continuous.
+- The size of a share does not depend on where one begins to count. The waves and their multiples are the only continuous functions on the circle that every shift just multiplies.
+- If $g$ is continuous, its average over the piece from $x$ to $x + \delta$ has a slope as a function of $x$, even if $g$ has none.
 - Infinitely many perpendicular directions need not be enough.
 :::
 
@@ -247,8 +247,8 @@ $$(A_Nf)(x) = \frac1N\sum_{j = 0}^{N - 1}f\Bigl(x + \frac jN\Bigr) .$$
 This is the average of $f$ over the corners of a regular polygon.
 
 1. What is $A_Ne_n$?
-2. How do the shares of $A_Nf$ come from those of $f$?
-3. First average with $N$, then with $M$. Which shares are left? Guess from this what $A_MA_N$ is, and prove it for every function $f$ on the circle, continuous or not.
+2. Let $f$ be continuous. How do the shares of $A_Nf$ come from those of $f$?
+3. First average with $N$, then with $M$. Which shares of a continuous $f$ are left? Guess from this what $A_MA_N$ is, and prove it for every function $f$ on the circle, continuous or not.
 +++ hint
 For the third part ask how often each point occurs among the points $x + \frac jM + \frac kN$ of the circle.
 +++

@@ -131,13 +131,13 @@ The size of the matrix does not occur. A million equations with three different 
 
 ::live lin-numeric/three-zeros
 
-And if one knows nothing but the smallest eigenvalue $m$ and the largest $L$? Then one wants a polynomial that is small on the whole interval from $m$ to $L$. [The best ones are Chebyshev's][^cheb]. With $\kappa = \frac Lm$ they give
+And if one knows nothing but the smallest eigenvalue $m$ and the largest $L$? Then one wants a polynomial that is small on the whole interval from $m$ to $L$. [The best ones are Chebyshev's][^cheb]. With $\kappa = \frac Lm > 1$ they give
 
 $$|x_k - x_*|_A \le 2\left(\frac{\sqrt\kappa - 1}{\sqrt\kappa + 1}\right)^k|x_*|_A .$$
 
 For steepest descent the factor for each step is $\frac{\kappa - 1}{\kappa + 1}$ in the worst case. With $\kappa = 10\,000$ these are $0.9802$ and $0.9998$. To gain a given factor, one needs about $\sqrt\kappa$ steps where the other method may need $\kappa$.
 
-[^cheb]: They swing between two bounds as often as their degree allows. The proof of the estimate is [here](/atom/ana.optimisation.conjugate.proof).
+[^cheb]: Stretched to this interval and divided by its value at $0$, such a polynomial $P$ of degree $k$ takes the values $\pm M$ in turn at $k + 1$ points, where $M$ is its greatest absolute value there. If another $Q$ stayed below $M$, then $P - Q$ would change its sign from each of these points to the next. It would have $k$ zeros between them and one more at $0$, which is too many for its degree. The proof of the estimate is [here](/atom/ana.optimisation.conjugate.proof).
 
 ::drills polynomials
 

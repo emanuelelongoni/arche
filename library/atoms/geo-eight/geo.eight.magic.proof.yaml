@@ -3,8 +3,8 @@ kind: proof
 cluster: geo-eight
 status: draft
 title: Read the signs from the integrals
-gist: Both signs come from the comparison of the two solutions, and the constant makes the growing exponentials cancel,
-  so that the second integral converges for all vectors.
+gist: Both signs come from the comparison of the two solutions, and the constant makes the growing exponentials
+  cancel, so that the second integral converges for all vectors.
 body: |-
   *The idea*
 
@@ -71,7 +71,8 @@ parts:
 steps:
 - id: s1
   title: Real values and the transform
-  output: The functions $f_+$, $f_-$ and $g$ have real values, $\hat g=f_++\frac{36}{\pi^2}f_-$, and the bounds hold.
+  output: The functions $f_+$, $f_-$ and $g$ have real values, $\hat g=f_++\frac{36}{\pi^2}f_-$, and the bounds
+    hold.
 - id: s2
   title: The sign of the function
   output: Part (a) holds.
@@ -99,3 +100,9 @@ techniques:
   span:
   - s3
   distance: 2
+lean:
+  path: lean/Arche/Lessons/Astra/GeoEight1/Magic.lean
+  declaration: Arche.Lessons.Astra.GeoEight1.Magic.certificate
+  scope: The explicit function and Fourier transform in dimension eight, their reality, decay, continuity of g,
+    signs and values at the origin. Uses bounded remainders after the leading exponential and linear terms, reflection,
+    analytic continuation and the sine limit.

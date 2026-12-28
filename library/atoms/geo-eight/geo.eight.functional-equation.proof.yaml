@@ -75,12 +75,12 @@ steps:
   output: For $z\in\mathbb H$ the transform of $x\mapsto e_x(z)$ is $y\mapsto z^{-4}e_y\bigl(-\frac1z\bigr)$.
 - id: s3
   title: The symmetries
-  output: The map $w\mapsto-\frac1w$ exchanges $\Phi$ with $\varrho$, and $\Phi(\cdot+1)$ with $\Phi(\cdot-1)$, up
-    to the factors $\varepsilon$ and $w^2$.
+  output: The map $w\mapsto-\frac1w$ exchanges $\Phi$ with $\varrho$, and $\Phi(\cdot+1)$ with $\Phi(\cdot-1)$,
+    up to the factors $\varepsilon$ and $w^2$.
 - id: s4
   title: Moving a path near its end
-  output: The integral of $\Phi(w-1)e_x(w)$ from $1$ to $i$ is the same for all paths in $K$ that meet the real line
-    only at $1$.
+  output: The integral of $\Phi(w-1)e_x(w)$ from $1$ to $i$ is the same for all paths in $K$ that meet the real
+    line only at $1$.
 - id: s5
   title: The transform
   output: We have $\hat f=\varepsilon f$.
@@ -106,8 +106,14 @@ hypotheses:
   - s5
 techniques:
 - atom: tech.deform-and-watch
-  citation: The arc is moved into the segment. The integral does not change, because the function is holomorphic in
-    between and small near the common end on the real line.
+  citation: The arc is moved into the segment. The integral does not change, because the function is holomorphic
+    in between and small near the common end on the real line.
   span:
   - s4
   distance: 2
+lean:
+  path: lean/Arche/Lessons/Astra/GeoEight1/Functional.lean
+  declaration: Arche.Lessons.Astra.GeoEight1.Functional.certificate
+  scope: For both signs and all holomorphic data satisfying the stated conditions proves absolute convergence, continuity,
+    exponential decay and the Fourier equation. Uses the Gaussian identity, Fubini, inversion and primitive estimates
+    on the tangent discs. C is taken nonnegative as forced by its bound.

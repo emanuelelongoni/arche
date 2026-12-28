@@ -9,29 +9,6 @@ theorem strip {a : ℝ} (ha : 1/2 ≤ a) (ha1 : a < 1) (K : ℝ)
     (hb : (∀ᶠ x in atTop, ratio a x ≤ K) ∨ (∀ᶠ x in atTop, -K ≤ ratio a x))
     {s : ℂ} (hs : 0 < s.re) (ht : s.re < 1) (hz : riemannZeta s = 0) :
     1-a ≤ s.re ∧ s.re ≤ a := by
-  let U := {z : ℂ | 0 < z.re} ∩ {z : ℂ | R (z+a) ≠ 0}
-  have ho : IsOpen U := by
-    have hc : Continuous R := continuous_iff_continuousAt.mpr fun z => (ra z trivial).continuousAt
-    exact (isOpen_lt continuous_const continuous_re).inter
-      (isOpen_ne_fun (hc.comp (continuous_id.add continuous_const)) continuous_const)
-  have hu (x : ℝ) (hx : 0 < x) : (x:ℂ) ∈ U := by
-    refine ⟨hx,?_⟩
-    simpa using regular (x+a) (by linarith)
-  have hh : DifferentiableOn ℂ (fun z => H (z+a)) U := by
-    intro z hz
-    have hp : 0 < z.re := hz.1
-    have hn : R (z+a) ≠ 0 := hz.2
-    have hn' : z+a ≠ 0 := by
-      intro h
-      have := congrArg Complex.re h
-      simp at this
-      linarith
-    have hr := ra (z+a) trivial
-    have hd := hr.deriv.differentiableAt
-    have hd' := hr.differentiableAt
-    apply DifferentiableAt.differentiableWithinAt
-    unfold H
-    fun_prop
   have he (u : ℝ) : Mellin.err a u = ratio a (Real.exp u) := by
     rw [Mellin.err,ratio,Real.rpow_def_of_pos (Real.exp_pos _),Real.log_exp,
       neg_mul,Real.exp_neg,mul_comm a u,div_eq_mul_inv]
@@ -39,12 +16,21 @@ theorem strip {a : ℝ} (ha : 1/2 ≤ a) (ha1 : a < 1) (K : ℝ)
     simp_rw [he]
     exact hb.imp (fun h => Real.tendsto_exp_atTop.eventually h)
       (fun h => Real.tendsto_exp_atTop.eventually h)
-  obtain ⟨F,hF,hE⟩ := Bridge.bridge ha1 K _ _ ho hu hh
-    (fun z hz => eqH (by simp; linarith)) hk
+  obtain ⟨c,hc,hg⟩ : ∃ c : ℝ, c ≠ 0 ∧ ∀ᶠ u in atTop, 0 ≤ K + c * Mellin.err a u := by
+    rcases hk with h | h
+    · refine ⟨-1, by norm_num, ?_⟩
+      filter_upwards [h] with u hu
+      linarith
+    · refine ⟨1, one_ne_zero, ?_⟩
+      filter_upwards [h] with u hu
+      linarith
+  have ht' := Bridge.transform (by linarith : 0 < a) ha1 K c hc hg
   have right (w : ℂ) (hw : w.re < 1) (h : riemannZeta w = 0) : w.re ≤ a := by
     by_contra! hc
     have h1 : w ≠ 1 := fun e => by simp [e] at hw
-    exact exclude ha1 F hF hE hc (by rw [Regular.prod h1,h,mul_zero])
+    have hn := (ht' (w-a) (by simpa using sub_pos.mpr hc)).2.2
+    rw [sub_add_cancel,Regular.prod h1,h,mul_zero] at hn
+    exact hn rfl
   refine ⟨?_,right s ht hz⟩
   have h1 : s ≠ 1 := fun e => by simp [e] at ht
   have hn (n : ℕ) : s ≠ -↑n := fun e => by simp [e] at hs; exact (Nat.cast_nonneg n).not_gt hs

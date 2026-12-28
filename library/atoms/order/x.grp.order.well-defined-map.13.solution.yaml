@@ -30,7 +30,12 @@ annotations:
   - '[[tech.turn-coset-equality-into-membership]].'
   related_uses:
   - Part (b) is the step "translate to the identity" of [[grp.order.congruence-on-group.proof-class-of-the-identity]]
-    with only one side available. The relations of (a) are the equivalence relations whose classes are
-    permuted by left multiplication; that is the action of $G$ on $G/H$ ([[grp.actions.coset-action]]).
-    The witness [[grp.order.false-one-sided-compatibility]] is the case $G = S_3$, $H = \lbrace e, (1\,2)
-    \rbrace$.
+    with only one side available. The relations of (a) are the equivalence relations whose classes are permuted
+    by left multiplication; that is the action of $G$ on $G/H$ ([[grp.actions.coset-action]]). The witness [[grp.order.false-one-sided-compatibility]]
+    is the case $G = S_3$, $H = \lbrace e, (1\,2) \rbrace$.
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B34.lean
+  declaration: Arche.Lessons.Sol.L2.B34.left_compatible_relations
+  scope: All three parts for every group, including that x^-1 y in S is an equivalence relation only if S is a subgroup,
+    that the subgroup is unique and equals the class of e, that the classes are left cosets, right compatibility
+    exactly when H is normal, and the bijection between left compatible equivalence relations and subgroups.

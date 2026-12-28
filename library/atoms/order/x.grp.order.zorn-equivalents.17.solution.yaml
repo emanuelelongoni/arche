@@ -24,10 +24,16 @@ references:
 - grp.order.knaster-tarski
 annotations:
   technique_note:
-  - None from the registry. The solution restricts to the part of $P$ where $f$ is inflationary and applies
-    the fixed-point theorem there; that move, *fixed point of an inflationary map*, is not yet in the
-    registry (see Techniques in this lesson).
+  - None from the registry. The solution restricts to the part of $P$ where $f$ is inflationary and applies the
+    fixed-point theorem there; that move, *fixed point of an inflationary map*, is not yet in the registry (see
+    Techniques in this lesson).
   related_uses:
-  - The fixed-point proof of [[grp.order.hausdorff-maximality]], where the fixed-point theorem is applied to a map built
-    for the purpose; Exercise 19; [[grp.order.knaster-tarski]], fixed points of order-preserving maps
-    of complete lattices.
+  - The fixed-point proof of [[grp.order.hausdorff-maximality]], where the fixed-point theorem is applied to a map
+    built for the purpose; Exercise 19; [[grp.order.knaster-tarski]], fixed points of order-preserving maps of complete
+    lattices.
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B37.lean
+  declaration: Arche.Lessons.Sol.L2.B37.monotone_fixed_point
+  scope: Parts (a) and (b) for every poset whose non-empty chains have suprema, and the swap witness with no a below
+    its image. The fixed point is found with Zorn's lemma, not with the Bourbaki-Witt theorem, so choice is used
+    and the three intermediate claims about the set Q are not stated separately.

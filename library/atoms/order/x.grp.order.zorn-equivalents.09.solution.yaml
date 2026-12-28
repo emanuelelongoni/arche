@@ -15,9 +15,9 @@ source:
 solves: x.grp.order.zorn-equivalents.09
 techniques:
 - atom: tech.iterate-until-the-chain-stabilises
-  citation: None from the registry. The flaw is found by producing a poset where the step's conclusion
-    fails. The argument being criticised makes the move [[tech.iterate-until-the-chain-stabilises]] with
-    no chain condition to stop it.
+  citation: None from the registry. The flaw is found by producing a poset where the step's conclusion fails. The
+    argument being criticised makes the move [[tech.iterate-until-the-chain-stabilises]] with no chain condition
+    to stop it.
 references:
 - grp.order.acc-iff-maximal-condition
 - grp.order.zorn
@@ -25,10 +25,15 @@ references:
 - tech.iterate-until-the-chain-stabilises
 annotations:
   technique_note:
-  - None from the registry. The flaw is found by producing a poset where the step's conclusion fails.
-    The argument being criticised makes the move [[tech.iterate-until-the-chain-stabilises]] with no chain
-    condition to stop it.
+  - None from the registry. The flaw is found by producing a poset where the step's conclusion fails. The argument
+    being criticised makes the move [[tech.iterate-until-the-chain-stabilises]] with no chain condition to stop
+    it.
   related_uses:
-  - '[[grp.order.acc-iff-maximal-condition]], where the same countable climb is correct because the ascending
-    chain condition stops it; [[grp.order.zorn.proof-transfinite-climb]], where the climb is continued
-    through the ordinals.'
+  - '[[grp.order.acc-iff-maximal-condition]], where the same countable climb is correct because the ascending chain
+    condition stops it; [[grp.order.zorn.proof-transfinite-climb]], where the climb is continued through the ordinals.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B36.lean
+  declaration: Arche.Lessons.Sol.L2.B36.sol09
+  scope: Steps 1 to 4 hold in every poset with the hypothesis, and the real example in [0,1] with x_n = 1/2 - 1/(n+3)
+    has all stated properties, with 1/2 a non-maximal upper bound, so step 5 fails. The remarks on how to repair
+    the argument are left out.

@@ -38,9 +38,14 @@ references:
 - x.grp.order.poset.11
 annotations:
   technique_note:
-  - None from the registry. The solution counts divisors for the cyclic groups; for the others it covers
-    a non-cyclic group by its proper cyclic subgroups and then pins down the orders with Lagrange's theorem
-    and the product formula.
+  - None from the registry. The solution counts divisors for the cyclic groups; for the others it covers a non-cyclic
+    group by its proper cyclic subgroups and then pins down the orders with Lagrange's theorem and the product formula.
   related_uses:
   - '[[grp.order.false-every-lattice-is-a-subgroup-lattice]], which uses the case $n = 5$; [[x.grp.order.poset.11]];
     [[grp.order.one-maximal-subgroup]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B32.lean
+  declaration: Arche.Lessons.Sol.L2.B32.exactly_n_subgroups
+  scope: For every group, a characterisation of having exactly 1, 2, 3, 4 and 5 subgroups, matching the list. The
+    closing remark that S3, Q8 and C3 x C3 have six subgroups is the theorem six_subgroups; the remarks on how to
+    continue and on what the arithmetic alone allows are left out.

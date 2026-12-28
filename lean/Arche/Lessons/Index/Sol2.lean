@@ -22,7 +22,17 @@ import Arche.Lessons.Sol.L2.B28
 import Arche.Lessons.Sol.L2.B29
 import Arche.Lessons.Sol.L2.B3
 import Arche.Lessons.Sol.L2.B30
+import Arche.Lessons.Sol.L2.B31
+import Arche.Lessons.Sol.L2.B32
+import Arche.Lessons.Sol.L2.B33
+import Arche.Lessons.Sol.L2.B34
+import Arche.Lessons.Sol.L2.B35
+import Arche.Lessons.Sol.L2.B36
+import Arche.Lessons.Sol.L2.B37
+import Arche.Lessons.Sol.L2.B38
+import Arche.Lessons.Sol.L2.B39
 import Arche.Lessons.Sol.L2.B4
+import Arche.Lessons.Sol.L2.B40
 import Arche.Lessons.Sol.L2.B5
 import Arche.Lessons.Sol.L2.B6
 import Arche.Lessons.Sol.L2.B7

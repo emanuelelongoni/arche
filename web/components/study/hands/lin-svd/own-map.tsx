@@ -41,6 +41,8 @@ export default function OwnMap({ show = "turn" }: { show?: "turn" | "longest" | 
   /** A right angle after the pull too, and not only nearly: the images are perpendicular at the exact place alone, or in every position. */
   const square = none || everyCross(m) || Math.abs(at - exact - 90 * Math.round((at - exact) / 90)) < 1e-6;
   const angle = square ? "90°" : angleSaid(m, x, y);
+  /** The place of the cross in words. At the exact place it is only near a whole number of degrees. */
+  const place = Number.isInteger(at) ? `${dec(at, 0)} degrees` : `about ${dec(at, 0)} degrees${square && !none && !everyCross(m) ? ", exactly where the images are perpendicular" : ""}`;
   /** Whole degrees, but the exact place where there is a right angle after the pull too. */
   const turn = (to: number) => {
     const near = Math.round((to - exact) / 90) * 90 + exact;
@@ -76,12 +78,12 @@ export default function OwnMap({ show = "turn" }: { show?: "turn" | "longest" | 
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => (Object.keys(g.m) as (keyof Map2)[]).every((k) => g.m[k] === m[k]))} on={(i) => own.set(GIVEN[i].m)} label="A map to begin with" />
       <div className="duo duo--even">
-        <svg ref={before} viewBox="0 0 460 400" className="art art--square" role="group" aria-label={`Before: a cross, turned by ${dec(at, 0)} degrees`}>
+        <svg ref={before} viewBox="0 0 460 400" className="art art--square" role="group" aria-label={`Before: a cross, turned by ${place}`}>
           <path className="rim" d={`M${ROUND.map(P).join("L")}`} />
           {show === "eigen" && lines.map((e, i) => <Line key={i} v={e} />)}
           <Arm v={v} kind="a" />
           <Arm v={w} kind="b" />
-          <Grip svg={before} x={CX + v[0] * S} y={CY - v[1] * S} now={Math.round(at)} kind="a" label="Turn the cross" move={(px, py) => turn((Math.atan2(CY - py, px - CX) * 180) / Math.PI)} nudge={(d) => turn(Math.round(at) + d * 2)} />
+          <Grip svg={before} x={CX + v[0] * S} y={CY - v[1] * S} now={Math.round(at)} says={place} kind="a" label="Turn the cross" move={(px, py) => turn((Math.atan2(CY - py, px - CX) * 180) / Math.PI)} nudge={(d) => turn(Math.round(at) + d * 2)} />
           <text x={CX} y={390}>
             before
           </text>
@@ -116,17 +118,17 @@ export default function OwnMap({ show = "turn" }: { show?: "turn" | "longest" | 
         ) : (
           <>
             <p className="big">
-              {l.length ? `The eigenvalues are ${about(...l)}${digits(l[0])} and ${digits(l[1])}.` : "There are no real eigenvalues. No line stays where it is."} The singular values are {about(s1, s2)}
+              {l.length ? `The eigenvalues are ${about(...l)}${digits(l[0])} and ${digits(l[1])}.` : "There are no real eigenvalues. The map sends no line through 0 into itself."} The singular values are {about(s1, s2)}
               {digits(s1)} and {digits(s2)}.
             </p>
             <p>
               {!l.length
                 ? `The two eigenvalues are complex, and both have the absolute value ${about(Math.sqrt(m.a * m.d - m.b * m.c))}${digits(Math.sqrt(m.a * m.d - m.b * m.c))}.`
                 : !lines.length
-                  ? `Every line stays where it is, for every vector goes to ${dec(m.a, 1)} times itself.`
+                  ? `The map sends every line through 0 into itself, for every vector goes to ${dec(m.a, 1)} times itself.`
                   : Math.abs(m.b - m.c) < 1e-9
-                    ? "Your matrix is symmetric. The broken lines stay where they are, they are perpendicular, and the longest image lies on one of them."
-                    : "The broken lines stay where they are. The longest image need not lie on one of them."}{" "}
+                    ? `Your matrix is symmetric. The map sends each broken line into itself, and the two lines are perpendicular. ${everyCross(m) ? "The two singular values are equal, so every vector of length 1 has a longest image." : "The longest images lie on one of them."}`
+                    : "The map sends each broken line into itself. The longest images need not lie on one of them."}{" "}
               The product is {dec(Math.abs(m.a * m.d - m.b * m.c))} for the singular values and for the absolute values of the eigenvalues.
             </p>
           </>

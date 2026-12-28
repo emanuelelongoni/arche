@@ -44,5 +44,5 @@ export function angleSaid(m: Map2, x: Vec, y: Vec): string {
   const n = Math.round(angle);
   const flat = n === 0 || n === 180;
   if (flat ? Math.abs(m.a * m.d - m.b * m.c) > 1e-3 : n === 90) return `nearly ${n}°, but not quite`;
-  return `${flat || Math.abs(angle - n) < 1e-6 ? "" : "about "}${n}°`;
+  return `${flat ? "" : "about "}${n}°`;
 }

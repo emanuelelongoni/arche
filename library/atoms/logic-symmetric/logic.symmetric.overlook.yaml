@@ -1,0 +1,29 @@
+id: logic.symmetric.overlook
+kind: statement
+cluster: logic-symmetric
+status: draft
+title: A universe in which every set overlooks something
+gist: Add infinitely many sequences of zeros and ones, and keep only the sets that do not notice finitely many changes
+  in almost all of them.
+body: |-
+  Let $M$ be a countable transitive set in which the axioms of $\mathrm{ZFC}$ are true, let $P=\operatorname{Fn}(\mathbb N\times\mathbb N,\{0,1\})$ be the set of finite functions, and let $G$ be generic over $M$. Let $\mathcal G$ be the group of all functions $h:\mathbb N\times\mathbb N\to\{0,1\}$ that are $0$ at all but finitely many places, with addition modulo $2$. It acts on $P$ by
+  $$(hp)(n,m)=p(n,m)+h(n,m)\ \text{ modulo }2\quad\text{for }(n,m)\in\operatorname{dom}p.$$
+  Let $\mathcal F$ consist of the subgroups of $\mathcal G$ that contain, for some finite $D\subseteq\mathbb N$, all $h\in\mathcal G$ with $h(n,m)=0$ for all $n\in D$ and all $m$. This is a normal filter of subgroups. Let $N$ be the symmetric model of [[logic.symmetric.names]].
+
+  (a) In $N$ all axioms of $\mathrm{ZF}$ and the sentence (O) of [[set.choice.overlook]] are true. So in $N$ there is no lamp with endless switches, no plan for the hats, no transversal for sequences that differ in only finitely many places, and no free ultrafilter on $\mathbb N$, and the axiom of choice is false.
+
+  (b) In $M[G]$, where the axiom of choice is true, (O) still holds for every sequence $A_0,A_1,\ldots$ that is given by a formula with values from $M$, that is, if for some formula $\psi$ and some $v\in M$ and all $k$ the set $A_k$ consists of the $u$ for which $\psi(u,k,v)$ is true in $M[G]$.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+requires:
+- atom: logic.symmetric.zf
+  capability: apply
+  reason: Know that the axioms without choice are true in a symmetric model.
+- atom: set.choice.overlook
+  capability: read
+  reason: Know the sentence (O) and what it excludes.
+- atom: logic.forcing.order
+  capability: read
+  reason: Use the order of finite functions.

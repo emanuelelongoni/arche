@@ -1,0 +1,238 @@
+owner: dev.set.choice.symmetry.finitely-many-names
+piles:
+- name: world
+  title: How many names?
+  show: 2
+  place: after the pause on lists
+  note: '*Ask which exchange changes the set.* If a set contains sets, exchange the socks inside them first, and then
+    see whether the same sets are there as before.'
+  items:
+  - id: dev.set.choice.symmetry.finitely-many-names/which-need-few-names
+    marks:
+      purpose: find-the-names-a-set-needs
+      capability: recognise
+      about:
+      - logic.symmetric.things
+      needs: []
+      world: pairs of socks
+      load: 2
+      belief: A set of infinitely many socks can never be described with finitely many names.
+    form: choice
+    many: true
+    question: There is an endless row of pairs of socks with the numbers $0, 1, 2, \dots$ A set is called symmetric if
+      there are finitely many pairs such that every exchange of socks within the other pairs leaves the set as it is.
+      Which of these sets are symmetric?
+    options:
+    - The set of all socks in pairs with an even number
+    - One sock of pair $3$, together with all socks of the pairs $4, 5, 6, \dots$
+    - One sock from each pair with an even number, and no others
+    - The set whose elements are all the pairs
+    notes:
+    - ''
+    - ''
+    - Suppose that finitely many pairs are enough. Is there an even number among the others?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Exchanging the two socks of a pair changes a set of socks exactly if the set contains one of the two
+      and not the other. In the first set this happens for no pair, and in the second set for the pair $3$ only. In the
+      third set it happens for infinitely many pairs. The elements of the last set are pairs, and an exchange within
+      a pair leaves the pair as it is.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.choice.symmetry.finitely-many-names/how-many-pairs
+    marks:
+      purpose: find-the-names-a-set-needs
+      capability: apply
+      about:
+      - logic.symmetric.things
+      needs: []
+      world: pairs of socks
+      load: 2
+      belief: Whatever is built from a sock needs a name for this sock.
+    form: numbers
+    question: There is an endless row of pairs of socks. A finite set $D$ of pairs is *enough* for a set $S$ if every
+      exchange of socks within pairs outside $D$ leaves $S$ as it is. Let $x$ and $y$ be the two socks of one pair. How
+      many pairs are there in the smallest $D$ that is enough?
+    rows:
+    - for a set with both socks of ten pairs, one sock of each of five other pairs, and no others
+    - for the set $\{\{x\}, \{y\}\}$
+    - for the ordered pair $(x, y)$
+    answer:
+    - 5
+    - 0
+    - 1
+    explanation: 'The ten complete pairs need no name, but each of the five single socks does: exchanging it for its
+      partner changes the set. If $x$ and $y$ are exchanged, then $\{x\}$ becomes $\{y\}$ and $\{y\}$ becomes $\{x\}$,
+      so the set with these two elements is the same as before. The ordered pair $(x, y)$ becomes $(y, x)$, which is
+      another ordered pair.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.choice.symmetry.finitely-many-names/from-each-finite-part
+    marks:
+      purpose: see-where-a-choice-argument-breaks
+      capability: explain
+      about:
+      - logic.symmetric.things
+      - grp.order.finite-choice
+      needs: []
+      world: pairs of socks
+      load: 2
+      belief: If one can choose from the first $N$ sets for every $N$, one can choose from all.
+    form: fault
+    question: 'There is an endless row of pairs of socks, and only those sets are admitted that are symmetric, all the
+      way down: for each of them there are finitely many pairs such that no exchange within the other pairs changes it.
+      Somebody claims that an admitted function chooses one sock from every pair. Which is the first line that does not
+      follow?'
+    lines:
+    - Every pair has two elements, so there is a sock in it.
+    - For every number $N$ there is an admitted function that chooses a sock from each of the first $N$ pairs, because
+      $N$ pairs are enough for it.
+    - For every number $N$ the set of all such functions for the first $N$ pairs is admitted.
+    - So there is an admitted function that chooses a sock from every pair.
+    answer: 3
+    explanation: For the first $N$ pairs these $N$ pairs are enough. The set of all such functions is left alone by every
+      exchange, and its elements are admitted. But the $N$ grows, and a function on all pairs would need infinitely many
+      of them. The first three lines are true, and the last one is false.
+    lean:
+      scope: To be written.
+      status: open
+- name: sizes
+  title: Who stays?
+  show: 1
+  place: after the theorem on prime numbers
+  note: '*Look at one set at a time.* Which moves leave it as it is? Only these count, and the question is what they
+    do to its elements, one after another.'
+  items:
+  - id: dev.set.choice.symmetry.finitely-many-names/five-in-a-ring
+    marks:
+      purpose: decide-by-divisibility
+      capability: apply
+      about:
+      - logic.symmetric.things
+      needs: []
+      world: rings of five
+      load: 2
+      belief: Where one cannot choose from sets of five one cannot choose from larger sets either.
+    form: choice
+    many: true
+    question: In an endless row there are sets of five things, and each of these sets can be turned in a circle by itself.
+      Only those sets are admitted that are left alone by all turns outside of finitely many of these fives, and whose
+      elements are things or again admitted sets, all the way down. For which numbers $m$ does every admitted set of
+      $m$-element sets have an admitted choice function?
+    options:
+    - $m = 4$
+    - $m = 5$
+    - $m = 6$
+    - $m = 15$
+    notes:
+    - ''
+    - ''
+    - ''
+    - What is $15$ divisible by?
+    answer:
+    - 0
+    - 2
+    explanation: Under the turns that leave an $m$-element set as it is, its elements fall into groups whose sizes are
+      powers of $5$. If $m$ is not divisible by $5$, some group has the size $1$, and such an element can be chosen.
+      For $m = 5$ take the fives in the row. For $m = 15$ take the unions of three of them that stand next to each other,
+      always the next three.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.choice.symmetry.finitely-many-names/who-stays
+    marks:
+      purpose: find-the-elements-that-stay
+      capability: apply
+      about:
+      - logic.symmetric.things
+      needs: []
+      world: pairs of socks
+      load: 2
+      belief: In a set with an odd number of elements exactly one element stays.
+    form: numbers
+    question: There is an endless row of pairs of socks, and one may exchange the two socks in as many pairs as one likes.
+      Look at all exchanges that leave the set $P$ as it is, as a set. How many elements of $P$ are left in their places
+      by all of these exchanges?
+    rows:
+    - $P$ consists of both socks of one pair and one sock of another pair
+    - $P$ consists of three socks from three different pairs
+    - $P$ consists of both socks of one pair and both of another pair
+    answer:
+    - 1
+    - 3
+    - 0
+    explanation: In the first case the complete pair may be exchanged, and the single sock may not, because its partner
+      is not in $P$. In the second case none of the three pairs may be exchanged. So all three socks stay. In the third
+      case each pair may be exchanged, and nobody stays. The number of elements that stay is odd whenever $P$ has an
+      odd number of elements.
+    lean:
+      scope: To be written.
+      status: open
+- name: overlook
+  title: What does a set notice?
+  show: 1
+  place: after the proof that there is no plan
+  note: '*Change one place far away.* Look whether the sequence enters the set or leaves it. If this can happen however
+    far one goes, no finite list of places is enough.'
+  items:
+  - id: dev.set.choice.symmetry.finitely-many-names/overlook-at-zero
+    marks:
+      purpose: test-what-a-set-overlooks
+      capability: recognise
+      about:
+      - set.choice.overlook
+      needs: []
+      world: rows of digits
+      load: 2
+      belief: A set that contains very few sequences notices nothing.
+    form: choice
+    many: true
+    question: Let $u$ be the sequence $0, 0, 0, \dots$ A set $A$ of sequences of zeros and ones overlooks almost all
+      places at $u$ if there is a finite set $K$ of places such that every sequence that differs from $u$ in only finitely
+      many places, none of them in $K$, belongs to $A$ exactly if $u$ does. Which sets overlook almost all places at
+      this $u$?
+    options:
+    - The set of all sequences whose first hundred places are $0$
+    - The set of all sequences with infinitely many ones
+    - The set that contains only $u$
+    - The set of all sequences in which the number of ones is finite and even
+    notes:
+    - ''
+    - ''
+    - Change one place far away. Is the result still in the set?
+    - Change one place far away. How many ones are there now?
+    answer:
+    - 0
+    - 1
+    explanation: 'For the first set let $K$ consist of the first hundred places. For the second set $K$ may be empty:
+      $u$ does not belong to it, and after finitely many changes there are still only finitely many ones. The third and
+      the fourth set contain $u$, and they lose it if any single place is changed.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.choice.symmetry.finitely-many-names/somewhere-blind
+    marks:
+      purpose: test-what-a-set-overlooks
+      capability: explain
+      about:
+      - set.choice.overlook
+      needs: []
+      world: rows of digits
+      load: 2
+      belief: A set that notices every change at one sequence does so at all sequences.
+    form: yesno
+    question: Let $A$ be the set of all sequences of zeros and ones that contain a finite and even number of ones. Is
+      there a sequence $u$ and a finite set $K$ of places such that every sequence that differs from $u$ in only finitely
+      many places, none of them in $K$, belongs to $A$ exactly if $u$ does?
+    answer: true
+    explanation: Take for $u$ a sequence with infinitely many ones, for example $1, 1, 1, \dots$, and let $K$ be empty.
+      After finitely many changes there are still infinitely many ones. So neither $u$ nor any of these sequences belongs
+      to $A$. At sequences with finitely many ones $A$ notices every single change.
+    lean:
+      scope: To be written.
+      status: open

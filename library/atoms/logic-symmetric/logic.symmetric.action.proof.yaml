@@ -1,0 +1,71 @@
+id: logic.symmetric.action.proof
+kind: proof
+cluster: logic-symmetric
+status: draft
+title: Follow the recursion
+gist: The definition of forcing speaks only of the order of the conditions and of the structure of names, and a symmetry
+  respects both.
+body: |-
+  *The idea*
+
+  Nothing in the definition of forcing mentions a particular condition. And nothing in the proof of the forcing theorem uses that the quantifier runs over all names, only that the class of names is defined in $M$ and that the values of its members are the elements of the model.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds for $a=b$ and $a\in b$. Use induction along the recursion that defines both relations. The names that occur in $\pi a$ are the names $\pi c$ for $c$ that occur in $a$. The conditions $q'\le\pi p$ are the conditions $\pi q$ with $q\le p$. So $\pi p\Vdash\pi a=\pi b$ says: for all $c$ that occur in $a$ or $b$ and all $q\le p$ we have $\pi q\Vdash\pi c\in\pi a$ exactly if $\pi q\Vdash\pi c\in\pi b$. By induction this is $p\Vdash a=b$. In the same way $\pi p\Vdash\pi a\in\pi b$ says that the set of all $\pi q$ for which there is $(c,s)\in b$ with $\pi q\le\pi s$ and $\pi q\Vdash\pi a=\pi c$ is dense below $\pi p$. Since $\pi$ respects the order, this is $p\Vdash a\in b$.
+
+  *Step 2.* Part (a) holds for all formulas. For $\neg$ and $\wedge$ it follows by induction, again because the $q'\le\pi p$ are the $\pi q$ with $q\le p$. For $\forall x$ it follows because $\pi$ maps the class of all names in $M$ onto itself, and for $\Vdash_N$ because $\pi\in\mathcal G$ maps $HS$ onto itself.
+
+  *Step 3.* Part (b) holds. Since $P,\mathcal G,\mathcal F\in M$, the class $HS$ is defined in $M$ by a recursion on the rank. So the clause for $\forall$ is a quantifier over a class that is defined in $M$, and $\Vdash_N$ is definable in $M$ for each formula by [[logic.forcing.theorem]](a) for the atomic formulas. The two other claims are proved as in [[logic.forcing.theorem.proof]]. For atomic formulas they are the same claims. For $\neg\varphi$ let the $q$ with $q\Vdash_N\neg\varphi$ be dense below $p$. If some $q\le p$ forced $\varphi$, some $r\le q$ would force $\neg\varphi$, and also $\varphi$ by the first claim. For $\wedge$ and $\forall$ use induction.
+
+  *Step 4.* Part (c) holds. For atomic formulas this is [[logic.forcing.theorem]](c), because $x=y$ and $x\in y$ mean the same in $N$ and in $M[G]$. For $\varphi\wedge\psi$ take a common extension in $G$. For $\neg\varphi$ the set of all $p$ that force $\varphi$ or $\neg\varphi$ is dense and lies in $M$, so $G$ contains such a $p$, and no two conditions in $G$ force opposite things. By induction $\neg\varphi$ is true exactly if this $p$ forces $\neg\varphi$. For $\forall x\,\varphi(x)$: if $p\in G$ forces it, then $\varphi$ is true for all $a_G$ with $a\in HS$, and these are all elements of $N$. Conversely the set of all $p$ that force $\forall x\,\varphi(x)$, or force $\neg\varphi(a)$ for some $a\in HS$, lies in $M$ and is dense: if $p$ does not force $\forall x\,\varphi(x)$, there is $a\in HS$ such that $p$ does not force $\varphi(a)$, and by (b) some $q\le p$ forces $\neg\varphi(a)$. So $G$ contains such a $p$. If $\forall x\,\varphi(x)$ is true in $N$, the second case is impossible by induction. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+proves: logic.symmetric.action
+requires:
+- atom: logic.forcing.theorem.proof
+  capability: reconstruct
+  reason: The same induction is carried out with fewer names in the clause for the quantifier.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Atomic formulas
+  output: Part (a) holds for $a=b$ and $a\in b$.
+- id: s2
+  title: All formulas
+  output: Part (a) holds for all formulas.
+  after:
+  - s1
+- id: s3
+  title: Definability and density
+  output: Part (b) holds.
+- id: s4
+  title: Truth in the symmetric model
+  output: Part (c) holds.
+  after:
+  - s3
+hypotheses:
+- hypothesis: π is an automorphism of the order
+  used_in:
+  - s1
+  - s2
+- hypothesis: The group and the filter lie in M
+  used_in:
+  - s3
+- hypothesis: G is generic over M
+  used_in:
+  - s4
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: An automorphism of the conditions carries names to names and conditions to conditions, and it carries the
+    whole recursion with it.
+  distance: 1
+  span:
+  - s1
+  - s2

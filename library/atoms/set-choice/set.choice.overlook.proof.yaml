@@ -1,0 +1,70 @@
+id: set.choice.overlook.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: A lamp notices every switch
+gist: Each of the four things can be used to build something that notices every single change, and a set that overlooks
+  changes cannot do that.
+body: |-
+  *The idea*
+
+  A lamp notices the change of any single switch. A plan for the hats notices it too, but only from some place on. A transversal and an ultrafilter each give a lamp.
+
+  *The argument*
+
+  *Step 1.* If (O) is true, there is no lamp. Let $L$ be a lamp and $A_k=\{u:L(u)=1\}$ for all $k$. Take $u$ and $K_0$ as in (O), a place $m\notin K_0$, and let $u'$ be $u$ with the place $m$ changed. Then $u'\in A_0$ exactly if $u\in A_0$, so $L(u')=L(u)$. This contradicts the property of a lamp.
+
+  *Step 2.* If (O) is true, there is no plan for the hats. Let the maps $G_n$ be a plan, and let $A_k$ be the set of all $u$ with $G_n(u)=u_n$ for all $n\ge k$. Take $u$ and the sets $K_k$ as in (O). By the property of a plan $u\in A_k$ for some $k$. Take a place $m\ge k$ outside $K_k$, and let $u'$ be $u$ with the place $m$ changed. Then $u'\in A_k$, so $G_m(u')=u'_m$. But $G_m(u')=G_m(u)=u_m\ne u'_m$.
+
+  *Step 3.* A transversal gives a lamp. For $u\in\Omega$ let $t$ be the element of $T$ that differs from $u$ in only finitely many places, and let $L(u)$ be $0$ or $1$ as the number of these places is even or odd. If one place of $u$ is changed, $t$ stays the same, and the number changes by one.
+
+  *Step 4.* A free ultrafilter gives a lamp. For $u\in\Omega$ let $B(u)$ be the set of all $m$ for which $u_0+u_1+\cdots+u_m$ is odd, and let $L(u)=1$ if $B(u)\in\mathcal U$, and $L(u)=0$ otherwise. Let $u'$ be $u$ with the place $j$ changed. For $m\ge j$ exactly one of the two sums is odd. So $B(u')$ and $\mathbb N\setminus B(u)$ agree from $j$ on. Two sets that agree from some place on are both in $\mathcal U$ or both not in it: $\mathcal U$ contains the complement of every finite set, and so with one of them its intersection with $\{m:m\ge j\}$, and then the other one. So $B(u')\in\mathcal U$ exactly if $\mathbb N\setminus B(u)\in\mathcal U$, that is, if $B(u)\notin\mathcal U$. Hence $L(u')\ne L(u)$. So (O) excludes (c) and (d) by the first step.
+
+  *Step 5.* The axiom of choice gives all four, so it contradicts (O). It gives a transversal $T$ for the relation "different in only finitely many places", a lamp by the third step, and a plan: let $G_n(u)$ be the place $n$ of the element of $T$ that belongs to $u$. A free ultrafilter is one that contains the complements of all finite sets, see [[top.compact.ultrafilter]]. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+proves: set.choice.overlook
+requires:
+- atom: grp.order.choice-formulations
+  capability: apply
+  reason: The axiom of choice gives a transversal for each equivalence relation.
+- atom: top.compact.ultrafilter
+  capability: apply
+  reason: Get an ultrafilter that contains the complements of all finite sets, with the axiom of choice.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: No lamp
+  output: If (O) is true, there is no lamp.
+- id: s2
+  title: No plan for the hats
+  output: If (O) is true, there is no plan for the hats.
+- id: s3
+  title: From a transversal to a lamp
+  output: A transversal gives a lamp.
+- id: s4
+  title: From an ultrafilter to a lamp
+  output: A free ultrafilter gives a lamp.
+  after:
+  - s1
+  - s3
+- id: s5
+  title: What choice gives
+  output: The axiom of choice gives all four, so it contradicts (O).
+  after:
+  - s3
+hypotheses:
+- hypothesis: The sentence (O) is true.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The axiom of choice.
+  used_in:
+  - s5
+  note: It is used only for the last remark, that all four things exist if it holds.

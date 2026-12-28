@@ -1,0 +1,32 @@
+id: logic.symmetric.one-prime
+kind: statement
+cluster: logic-symmetric
+status: draft
+title: A universe in which one cannot choose from sets of r, but from all sets whose size is not divisible by r
+gist: For each prime number there is a model of set theory in which exactly the multiples of this prime make choosing
+  impossible.
+body: |-
+  Let $r$ be a prime number, and let $N$ be the model with rings of $r$ bags from [[logic.symmetric.bags]]. In $N$ all axioms of $\mathrm{ZF}$ are true, and for every $m\ge1$ the following two statements are equivalent:
+
+  (a) $m$ is not divisible by $r$,
+
+  (b) in $N$ every family of sets with $m$ elements has a choice function.
+
+  More exactly, the rings $T_0,T_1,\ldots$ of bags form a sequence in $N$ of sets with $r$ elements that has no choice function in $N$.
+
+  For $r=2$ one can choose in $N$ from every family of sets of three, but not from a certain sequence of pairs. For $r=3$ one can choose from every family of pairs, but not from a certain sequence of sets of three.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+requires:
+- atom: logic.symmetric.bags
+  capability: read
+  reason: Know the model.
+- atom: logic.symmetric.zf
+  capability: apply
+  reason: Know that the axioms without choice are true in it.
+relations:
+- relation: generalises
+  target: logic.symmetric.things
+  reason: The same result with things that are no sets. Here all objects are sets.

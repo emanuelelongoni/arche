@@ -1,0 +1,66 @@
+id: logic.symmetric.move.proof
+kind: proof
+cluster: logic-symmetric
+status: draft
+title: There is always a suitable ball
+gist: In every bag infinitely many sequences begin in any prescribed way, so each ball of which the condition speaks
+  finds a new place.
+body: |-
+  *The idea*
+
+  The condition speaks of finitely many balls. Each of them has to go to a ball that has the few prescribed values. As the sequences are generic, every bag contains infinitely many such balls.
+
+  *The argument*
+
+  *Step 1.* For each finite function $s$ from a part of $\mathbb N$ to $\{0,1\}$ and each bag there are infinitely many balls $\iota$ in the bag for which $x_\iota$ extends $s$. For every $l$ the set of conditions $q$ for which there is a ball $\iota=(n,i,j)$ in the bag with $j\ge l$ such that $q_\iota$ extends $s$ is dense: a given condition says nothing about some ball with a large number, so one can prescribe the values $s$ there. This set lies in $M$, so $G$ meets it.
+
+  *Step 2.* There is $\pi\in\mathcal G$ with the turn $z$ that continues $\gamma$ and such that $x_{\pi\iota}$ extends $p_\iota$ for every $\iota\in J$. There are finitely many $\iota\in J\setminus E$ for which $p_\iota$ is not empty. By the first step we can choose for them, one after the other, different balls $\gamma(\iota)$ that are not yet used, in the bag $(n,i+z(n))$ if $\iota$ lies in the bag $(n,i)$, such that $x_{\gamma(\iota)}$ extends $p_\iota$. Now $\gamma$ is an injective map on a finite set. For each bag $(n,i)$ it gives an injective map from finitely many of its balls to balls of $(n,i+z(n))$. In both bags infinitely many balls are left over, and they are numbered. So the map can be continued to a bijection between the bags. In the finitely many bags where $\gamma$ is defined at a ball we do this. In every other bag let $(n,i,j)$ go to $(n,i+z(n),j)$. This gives a bijection $\pi:J\to J$. It is described by finitely many data, so it lies in $M$ and in $\mathcal G$. For balls with empty $p_\iota$ nothing is required.
+
+  *Step 3.* The condition $\pi p$ lies in $G$, and sentences stay true. For each $\iota$ the sequence $x_{\pi\iota}$ extends $(\pi p)_{\pi\iota}=p_\iota$. By [[logic.symmetric.bags]] this means $\pi p\in G$. If $p\Vdash_N\varphi(a_1,\ldots,a_k)$, then $\pi p\Vdash_N\varphi(\pi a_1,\ldots,\pi a_k)$ by [[logic.symmetric.action]](a), and by (c) there the sentence is true. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+proves: logic.symmetric.move
+requires:
+- atom: logic.symmetric.bags
+  capability: apply
+  reason: A finite function is a condition in the filter if the sequences extend it.
+- atom: logic.symmetric.action
+  capability: apply
+  reason: Move a forced sentence by a symmetry.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Many balls begin in any given way
+  output: For each finite function $s$ from a part of $\mathbb N$ to $\{0,1\}$ and each bag there are infinitely many
+    balls $\iota$ in the bag for which $x_\iota$ extends $s$.
+- id: s2
+  title: The symmetry
+  output: There is $\pi\in\mathcal G$ with the turn $z$ that continues $\gamma$ and such that $x_{\pi\iota}$ extends
+    $p_\iota$ for every $\iota\in J$.
+  after:
+  - s1
+- id: s3
+  title: The moved condition is true
+  output: The condition $\pi p$ lies in $G$, and sentences stay true.
+  after:
+  - s2
+hypotheses:
+- hypothesis: G is generic over M
+  used_in:
+  - s1
+- hypothesis: γ respects the bags and what p says
+  used_in:
+  - s2
+- hypothesis: γ is injective on a finite set
+  used_in:
+  - s2
+- hypothesis: z is 0 at all but finitely many places
+  used_in:
+  - s2
+  note: It makes sure that the symmetry is described by finitely many data and lies in M.

@@ -1,0 +1,102 @@
+id: logic.symmetric.zf.proof
+kind: proof
+cluster: logic-symmetric
+status: draft
+title: The names of the full extension are symmetric
+gist: For each axiom the name that works in the full extension is built from given names by a rule, and a symmetry that
+  fixes the given names fixes it.
+body: |-
+  *The idea*
+
+  In [[logic.forcing.extension.proof]] a name is written down for every set that an axiom requires. Such a name is defined from the given names. So a symmetry that leaves the given names alone leaves it alone too. Only for choice a list of names was used, and a symmetry destroys a list.
+
+  *The argument*
+
+  We write $\operatorname{dom}a$ for the set of all $b$ that occur in a pair $(b,p)\in a$. If $\pi a=a$, then $\pi$ permutes $\operatorname{dom}a$.
+
+  *Step 1.* Part (a) holds, and extensionality, foundation and infinity are true in $N$. An element of $a_G$ with $a\in HS$ is $b_G$ with $b\in\operatorname{dom}a$, and $b\in HS$. So $N$ is transitive. $M\subseteq N$ was shown in [[logic.symmetric.names]], and $M[G]$ has no other ordinals than $M$. In a transitive set extensionality and foundation are true, and $\omega\in N$.
+
+  *Step 2.* Pairing and union are true in $N$. Pairs were treated in [[logic.symmetric.names]]. For $a\in HS$ let
+  $$c=\{(d,p):\text{there are }(b,q)\in a\text{ and }(d,r)\in b\text{ with }p\le q,\ p\le r\}.$$
+  As in the full extension, $c_G$ is the union of the elements of $a_G$. If $\pi a=a$, then $\pi c=c$. So $\operatorname{sym}(c)$ contains $\operatorname{sym}(a)$ and belongs to $\mathcal F$. The names $d$ lie in $HS$.
+
+  *Step 3.* Separation is true in $N$. Let $a,u\in HS$ and
+  $$c=\{(b,p):b\in\operatorname{dom}a,\ p\in P,\ p\Vdash_Nb\in a\wedge\varphi(b,u)\}.$$
+  By [[logic.symmetric.action]] this set lies in $M$, and $c_G$ is the set of all $x\in a_G$ for which $\varphi(x,u_G)$ is true in $N$. If $\pi$ fixes $a$ and $u$, then by part (a) there it fixes $c$. So $c\in HS$.
+
+  *Step 4.* Replacement is true in $N$. Suppose that for every $x\in a_G$ there is $y\in N$ for which $\varphi(x,y,u_G)$ is true in $N$, where $a,u\in HS$. In $M$ there is by replacement a set $S_0\subseteq HS$ such that for all $b\in\operatorname{dom}a$ and $p\in P$: if $p\Vdash_N\varphi(b,c,u)$ for some $c\in HS$, then for some $c\in S_0$. Let $S=\{\pi c:c\in S_0,\ \pi\in\mathcal G\}$, which is a set in $M$ and a subset of $HS$. Let $e=\{(c,p):c\in S,\ p\in P\}$. Every $\pi\in\mathcal G$ maps $S$ to itself, so $\pi e=e$ and $e\in HS$. For $x=b_G\in a_G$ some $p\in G$ and some $c\in HS$ satisfy $p\Vdash_N\varphi(b,c,u)$, so there is such a $c\in S$, and $c_G\in e_G$. So $e_G$ contains for every $x\in a_G$ a $y$ as required.
+
+  *Step 5.* The power set axiom is true in $N$. Let $a\in HS$, let $S$ be the set of all $d\in HS$ with $d\subseteq\operatorname{dom}a\times P$, and $e=\{(d,p):d\in S,\ p\in P\}$. If $\pi a=a$, then $\pi$ maps $\operatorname{dom}a\times P$ to itself, and $HS$ to itself, so $\pi e=e$. Hence $e\in HS$. Let $c\in HS$ with $c_G\subseteq a_G$. The name $d=\{(b,p):b\in\operatorname{dom}a,\ p\Vdash b\in c\}$ is fixed by $\operatorname{sym}(a)\cap\operatorname{sym}(c)$, so $d\in S$. As in the full extension $d_G=c_G$. So $c_G\in e_G$.
+
+  *Step 6.* Part (c) holds. Let $w=c_G$ with $c\in HS$, and let $\dot v_i$ be the names of the $v_i$ that are fixed by all of $\mathcal G$. Let $S=\{\pi b:b\in\operatorname{dom}c,\ \pi\in\mathcal G\}$ and
+  $$d=\{(b,p):b\in S,\ p\in P,\ p\Vdash_N\exists x\,(\varphi(x,\dot v_1,\ldots,\dot v_k)\wedge b\in x)\}.$$
+  Each $\pi\in\mathcal G$ maps $S$ to itself and fixes the $\dot v_i$, so $\pi d=d$ by [[logic.symmetric.action]](a). As $S\subseteq HS$, we have $d\in HS$. By part (c) there, $d_G$ consists of the $b_G$ with $b\in S$ that are elements of some $x$ for which $\varphi$ is true, so of $w$. All elements of $w$ are of this form, since $\operatorname{dom}c\subseteq S$. So $d_G=w$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+proves: logic.symmetric.zf
+requires:
+- atom: logic.forcing.extension.proof
+  capability: reconstruct
+  reason: The same names are used for unions, separation and power sets.
+- atom: logic.symmetric.action
+  capability: apply
+  reason: Truth in the symmetric model is forced, and symmetries respect forcing.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The shape of the model
+  output: Part (a) holds, and extensionality, foundation and infinity are true in $N$.
+- id: s2
+  title: Pairs and unions
+  output: Pairing and union are true in $N$.
+  after:
+  - s1
+- id: s3
+  title: Separation
+  output: Separation is true in $N$.
+  after:
+  - s1
+- id: s4
+  title: Replacement
+  output: Replacement is true in $N$.
+  after:
+  - s1
+- id: s5
+  title: Power sets
+  output: The power set axiom is true in $N$.
+  after:
+  - s1
+- id: s6
+  title: What is described without names has a fixed name
+  output: Part (c) holds.
+  after:
+  - s1
+hypotheses:
+- hypothesis: G is generic over M
+  used_in:
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+- hypothesis: The filter of subgroups is normal
+  used_in:
+  - s1
+  - s4
+  - s6
+- hypothesis: The axioms are true in M
+  used_in:
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+- hypothesis: w is the only set with its property, in (c)
+  used_in:
+  - s6

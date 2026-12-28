@@ -1,0 +1,86 @@
+id: logic.symmetric.things.proof
+kind: proof
+cluster: logic-symmetric
+status: draft
+title: Turn a ring that nobody has named
+gist: A choice would be described by finitely many names, and a turn of any other ring leaves the description and changes
+  the choice.
+body: |-
+  *The idea*
+
+  A set in $\mathcal S$ can use the names of the things in finitely many rings only. In every other ring all things look alike to it.
+
+  *The argument*
+
+  *Step 1.* If $x$ is supported by $D$ and $z$ is any turn, then $zx$ is supported by $D$; and a formula with quantifiers over $\mathcal S$ is true for $u$ exactly if it is true for $zu$. Turns can be done in any order. So if $z'$ is $0$ on $D$, then $z'zx=zz'x=zx$. Hence $z$ maps $\mathcal S$ to $\mathcal S$. It has the inverse $-z$, and $y\in x$ holds exactly if $zy\in zx$. So it is a symmetry of $\mathcal S$, and symmetries respect every formula.
+
+  *Step 2.* Parts (a) and (b) hold. If $x$ and $y$ are supported by $D$ and $D'$, then $\{x,y\}$ is supported by $D\cup D'$. Let $x$ be supported by $D$. A turn $z$ that is $0$ on $D$ maps the elements of $x$ to elements of $x$, so it leaves their union unchanged. It also permutes the subsets of $x$ in $\mathcal S$, by the first step. If $u$ is supported by $D'$ and $z$ is $0$ on $D\cup D'$, then $y\in x$ satisfies $\varphi(y,u)$ exactly if $zy\in x$ satisfies $\varphi(zy,u)$. In each case the elements of the new set lie in $\mathcal S$. For (b), every turn maps $T_n$ to $T_n$ and does not move $n$. So it does not move the pair of $n$ and $T_n$, and the sequence is supported by the empty set. A thing $a_{n,i}$ is not moved by turns that are $0$ at $n$.
+
+  *Step 3.* Part (c) holds. Suppose that $t\in\mathcal S$ chooses from every ring, and let $D$ support $t$. Take $n\notin D$ and the turn $z$ that is $1$ at $n$ and $0$ elsewhere. The pair of $n$ and $t(n)$ is an element of $t$. So the pair of $n$ and $z\,t(n)$ is an element of $zt=t$. As $t$ is a function, $z\,t(n)=t(n)$. But $z$ moves every thing in $T_n$, because $r\ge2$.
+
+  *Step 4.* Let $r$ be prime, let $D$ support $F$, and let $P\in F$; then some $x\in P$ satisfies $zx=x$ for every turn $z$ that is $0$ on $D$ and satisfies $zP=P$. These turns form a group $H$, and it acts on the $m$ elements of $P$. Let $x\in P$ have the stabiliser $H_x$. The orbit of $x$ has as many elements as $H/H_x$. In this finite abelian group $r$ times each element is $0$, so its order is a power of $r$. The orbits have $m$ elements together, and $m$ is not divisible by $r$. So some orbit has the size $1$.
+
+  *Step 5.* Part (d) holds. The turns that are $0$ on $D$ form a group $K$ that acts on $F$. Outside of $\mathcal S$ we may use the axiom of choice. In each orbit of $K$ on $F$ choose one set $P$ and an element $x\in P$ as in the fourth step, and let $c(zP)=zx$ for all $z\in K$. This is well defined: if $zP=z'P$, then $z'-z$ leaves $P$ unchanged, so it leaves $x$ unchanged, and $zx=z'x$. Now $c$ is a choice function for $F$, and $c$ is unchanged by every turn in $K$. So $D$ supports $c$. Its elements are pairs of members of $\mathcal S$. So $c\in\mathcal S$. $\blacksquare$
+
+  *Remarks*
+
+  Part (a) contains what the other axioms of set theory ask for in the most common cases. In this world the socks are not sets. In the usual theory everything is a set, and a set is known by its elements. Then the socks have to be made of something, and their insides could give them away. [[logic.symmetric.bags]] does this.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+proves: logic.symmetric.things
+requires:
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The size of an orbit is the index of the stabiliser.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Turns are symmetries of the world
+  output: If $x$ is supported by $D$ and $z$ is any turn, then $zx$ is supported by $D$; and a formula with quantifiers
+    over $\mathcal S$ is true for $u$ exactly if it is true for $zu$.
+- id: s2
+  title: What the world contains
+  output: Parts (a) and (b) hold.
+  after:
+  - s1
+- id: s3
+  title: No choice
+  output: Part (c) holds.
+- id: s4
+  title: A prime number of things in each ring
+  output: Let $r$ be prime, let $D$ support $F$, and let $P\in F$; then some $x\in P$ satisfies $zx=x$ for every turn
+    $z$ that is $0$ on $D$ and satisfies $zP=P$.
+- id: s5
+  title: Choices from sets of other sizes
+  output: Part (d) holds.
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: r ≥ 2
+  used_in:
+  - s3
+- hypothesis: r is a prime number, in (d)
+  used_in:
+  - s4
+- hypothesis: m is not divisible by r, in (d)
+  used_in:
+  - s4
+- hypothesis: The axiom of choice holds outside of the class.
+  used_in:
+  - s5
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: A group in which $r$ times everything is $0$ acts on a set whose size is not divisible by $r$, so some element
+    of the set stays where it is. It is the one to choose.
+  distance: 1
+  span:
+  - s4

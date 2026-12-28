@@ -1,0 +1,96 @@
+id: logic.symmetric.choice-unprovable.proof
+kind: proof
+cluster: logic-symmetric
+status: draft
+title: A contradiction would show in a countable model
+gist: A derivation uses finitely many axioms. They are true in a symmetric model over a countable model of finitely many
+  axioms, so nothing false can be derived from them.
+body: |-
+  *The idea*
+
+  We have models in which choice fails, but they start from a countable transitive model of all axioms, and one cannot prove that there is one. For a single derivation finitely many axioms are enough, and for them there is such a model.
+
+  *The argument*
+
+  *Step 1.* If $\mathrm{ZF}$ is free of contradiction, so is $\mathrm{ZFC}$. This is [[logic.sets.constructible-zf]](c).
+
+  *Step 2.* Let $\sigma$ be a sentence for which one proves, as in [[logic.symmetric.overlook]] or [[logic.symmetric.one-prime]], that it is true together with $\mathrm{ZF}$ in a symmetric model over every countable transitive model of $\mathrm{ZFC}$; if $\mathrm{ZFC}$ is free of contradiction, so is $\mathrm{ZF}$ together with $\sigma$. Suppose that a contradiction can be derived from $\mathrm{ZF}$ and $\sigma$. The derivation uses a finite set $T$ of axioms of $\mathrm{ZF}$. The proof that $\sigma$ and the axioms in $T$ are true in the symmetric model uses only finitely many axioms in $M$, among them instances of separation and replacement for the formulas that say which conditions force the members of $T$, the sentence $\sigma$ and their parts. Let $T'$ be a finite set of axioms of $\mathrm{ZFC}$ that contains these and extensionality. By [[logic.sets.reflection]](b) one proves in $\mathrm{ZFC}$ that there is a countable transitive set $M$ in which $T'$ is true. For it there is a generic filter by [[logic.forcing.dense]], and so a set $N$ in which $T$ and $\sigma$ are true. What is derived from true sentences is true. So $\mathrm{ZFC}$ would prove that a contradiction is true in a set, and $\mathrm{ZFC}$ would contain a contradiction.
+
+  *Step 3.* Parts (a), (b) and (c) hold. By the first two steps and [[logic.symmetric.overlook]](a), $\mathrm{ZF}$ together with (O) is free of contradiction. By [[set.choice.overlook]] $\mathrm{ZF}$ and (O) refute the axiom of choice and the existence of each of the four things. If one could prove one of these in $\mathrm{ZF}$, one could derive a contradiction from $\mathrm{ZF}$ and (O). If one could prove in $\mathrm{ZF}$ that every vector space has a basis, one could prove the axiom of choice by [[set.choice.bases]].
+
+  *Step 4.* Part (d) holds. Suppose that there is such a formula $\varphi$. As in the second step it is enough to find a contradiction from a countable transitive set $M$ in which the axioms of $\mathrm{ZFC}$ are true. Let $M[G]$ be the full extension in [[logic.symmetric.overlook]]. In it the axioms of $\mathrm{ZFC}$ are true by [[logic.forcing.extension]], so exactly one $x\in M[G]$ satisfies $\varphi$, and it is one of the four things. The proofs in [[set.choice.overlook]] apply (O) to a single sequence of sets $A_k$, and this sequence is described by a formula from $x$, so by a formula without further values. By part (b) of [[logic.symmetric.overlook]] the conclusion of (O) is true for this sequence in $M[G]$. So the proof there gives a contradiction.
+
+  *Step 5.* Part (e) holds. Let $\sigma$ be the sentence that some sequence of sets with $r$ elements has no choice function, while for all $m$ not divisible by $r$ every family of sets with $m$ elements has one. By [[logic.symmetric.one-prime]] it is true in a symmetric model. Use the first two steps. For $r=3$ and $m=2$, and for $r=2$ and $m=3$, one gets the two examples. $\blacksquare$
+
+  *Remarks*
+
+  Cohen's result and that of Gödel together say that the axiom of choice is independent of the others: they neither prove nor refute it, if they do not contradict each other. All of this is itself proved by finite manipulations of derivations. Nothing is assumed about infinite sets.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+proves: logic.symmetric.choice-unprovable
+requires:
+- atom: logic.sets.constructible-zf
+  capability: apply
+  reason: Pass from the axioms without choice to those with choice.
+- atom: logic.sets.reflection
+  capability: apply
+  reason: Find a countable transitive model of finitely many axioms.
+- atom: logic.forcing.dense
+  capability: apply
+  reason: Find a generic filter over a countable model.
+- atom: logic.forcing.extension
+  capability: apply
+  reason: In the full extension the axioms with choice are true.
+- atom: logic.symmetric.overlook
+  capability: apply
+  reason: A model in which every set overlooks something.
+- atom: logic.symmetric.one-prime
+  capability: apply
+  reason: A model in which exactly the multiples of a prime number make trouble.
+- atom: set.choice.overlook
+  capability: apply
+  reason: Draw the conclusions from the sentence (O).
+- atom: set.choice.bases
+  capability: apply
+  reason: Without choice some vector space has no basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Adding choice does no harm
+  output: If $\mathrm{ZF}$ is free of contradiction, so is $\mathrm{ZFC}$.
+- id: s2
+  title: From models to freedom of contradiction
+  output: Let $\sigma$ be a sentence for which one proves, as in [[logic.symmetric.overlook]] or [[logic.symmetric.one-prime]],
+    that it is true together with $\mathrm{ZF}$ in a symmetric model over every countable transitive model of $\mathrm{ZFC}$;
+    if $\mathrm{ZFC}$ is free of contradiction, so is $\mathrm{ZF}$ together with $\sigma$.
+- id: s3
+  title: Choice and its consequences
+  output: Parts (a), (b) and (c) hold.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: No description
+  output: Part (d) holds.
+  after:
+  - s1
+  - s2
+- id: s5
+  title: One prime number
+  output: Part (e) holds.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: ZF is free of contradiction.
+  used_in:
+  - s1
+  - s2

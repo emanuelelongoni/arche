@@ -1,0 +1,94 @@
+id: set.choice.bases.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: Which variables stand in the denominators
+gist: Take the elements of the given sets as variables. The coordinates of a variable, divided by it, do not depend on
+  the variable, and their denominators mark finitely many elements.
+body: |-
+  *The idea*
+
+  Let sets $X_i$ be given. We want a vector space whose basis cannot treat all elements of $X_i$ alike. Take the elements themselves as variables, and as scalars those rational functions that do not change if all variables of one $X_i$ are multiplied by the same number. Then all elements of $X_i$ are multiples of each other, so they have the same coordinates up to a factor. What is common to them must have a denominator, and a denominator contains only finitely many variables.
+
+  *The argument*
+
+  That (a) implies (b) is shown in [[lin.coords.between]] with Zorn's lemma. Let (b) be true. By [[set.choice.finite-parts]] it is enough to find finite nonempty parts $F_i\subseteq X_i$ for a given family $(X_i)_{i\in I}$ of nonempty sets. We may assume that the $X_i$ are disjoint, for otherwise we replace $X_i$ by the set of pairs $(i,x)$ with $x\in X_i$.
+
+  *Step 1.* The degree in $X_i$ of a homogeneous rational function is well defined, and the functions of degree $0$ form a field. Let $X$ be the union of the $X_i$, let $k$ be a field, for instance the rational numbers, and let $k(X)$ be the field of rational functions in the elements of $X$ as variables. Each such function contains only finitely many variables. The *$i$-degree* of a monomial is the sum of its exponents at variables from $X_i$. Call $f\ne0$ *$i$-homogeneous of degree $d$* if $f=p/q$ with nonzero polynomials such that all monomials of $p$ have the same $i$-degree $a$, all of $q$ the same $i$-degree $b$, and $a-b=d$. From $p/q=p'/q'$ follows $pq'=p'q$, so $d$ does not depend on the fraction. Let $K$ consist of $0$ and of all $f$ that are $i$-homogeneous of degree $0$ for every $i\in I$ at once, each time perhaps with another fraction. Products and inverses of elements of $K$ lie in $K$. If $f=p/q$ and $f'=p'/q'$ are fractions as above for the index $i$, all monomials of $pq'+p'q$ have the $i$-degree of $qq'$. So the sum lies in $K$ too, and $K$ is a field.
+
+  *Step 2.* Let $V$ be the set of all sums of products $fx$ with $f\in K$ and $x\in X$, and let $B$ be a basis of $V$ over $K$; then for each $i$ there are a finite nonempty set $B_i\subseteq B$ and rational functions $\beta_{i,b}\ne0$ for $b\in B_i$ with
+  $$x=\sum_{b\in B_i}x\,\beta_{i,b}\;b,\qquad x\,\beta_{i,b}\in K,\qquad\text{for every }x\in X_i.$$
+  $V$ is a vector space over $K$, so by (b) it has a basis $B$. Let $x,y\in X_i$. Write $x=\sum_ba_b(x)\,b$ with $a_b(x)\in K$, of which only finitely many are not $0$. The function $y/x$ lies in $K$: its $i$-degree is $1-1=0$, and no variable from another set occurs. So $y=\sum_b\frac yxa_b(x)\,b$, and since coordinates are unique, $a_b(y)=\frac yxa_b(x)$. Hence $a_b(x)/x$ is the same for all $x\in X_i$. Let $\beta_{i,b}$ be this function, and let $B_i$ be the set of the $b$ for which it is not $0$. It is finite, and it is not empty since $x\ne0$.
+
+  *Step 3.* The denominator of $\beta_{i,b}$ in lowest terms contains at least one variable from $X_i$. As $x\beta_{i,b}$ has $i$-degree $0$, $\beta_{i,b}$ is $i$-homogeneous of degree $-1$. Polynomials in finitely many variables over a field have unique factorisation. So $\beta_{i,b}=p/q$ in lowest terms, and $p$ and $q$ are determined up to a constant factor. If $\beta_{i,b}=p'/q'$ is any other fraction, then $p$ divides $p'$ and $q$ divides $q'$. A divisor of a polynomial whose monomials all have the same $i$-degree has the same property, because the parts of highest $i$-degree of two factors multiply to a part that is not $0$, and so do the parts of lowest $i$-degree. So all monomials of $q$ have the same $i$-degree, and it is larger by $1$ than that of $p$. So it is at least $1$.
+
+  *Step 4.* Finite nonempty parts exist, and so (b) implies (a). Let $F_i$ be the set of all elements of $X_i$ that occur in the denominator, in lowest terms, of $\beta_{i,b}$ for some $b\in B_i$. This set is finite, because $B_i$ is finite. It is not empty by the third step. It was defined from $B$ by one rule for all $i$. So the family $(F_i)$ exists, with no further choice. $\blacksquare$
+
+  *Remarks*
+
+  The basis was chosen once, for one space. The step from finite parts to single elements in [[set.choice.finite-parts]] uses the axiom of foundation.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+proves: set.choice.bases
+requires:
+- atom: lin.coords.between
+  capability: apply
+  reason: Zorn's lemma gives a basis of every vector space.
+- atom: set.choice.finite-parts
+  capability: apply
+  reason: It is enough to choose a finite part of each set.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Polynomials in finitely many variables over a field have unique factorisation.
+- atom: ring.fractions.field
+  capability: apply
+  reason: Rational functions are the fractions of polynomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The scalars
+  output: The degree in $X_i$ of a homogeneous rational function is well defined, and the functions of degree $0$ form
+    a field.
+- id: s2
+  title: One set of coordinates for each given set
+  output: Let $V$ be the set of all sums of products $fx$ with $f\in K$ and $x\in X$, and let $B$ be a basis of $V$ over
+    $K$; then for each $i$ there are a finite nonempty set $B_i\subseteq B$ and rational functions $\beta_{i,b}\ne0$
+    for $b\in B_i$ with $$x=\sum_{b\in B_i}x\,\beta_{i,b}\;b,\qquad x\,\beta_{i,b}\in K,\qquad\text{for every }x\in X_i.$$
+    $V$ is a vector space over $K$, so by (b) it has a basis $B$.
+  after:
+  - s1
+- id: s3
+  title: A variable in the denominator
+  output: The denominator of $\beta_{i,b}$ in lowest terms contains at least one variable from $X_i$.
+  after:
+  - s2
+- id: s4
+  title: The finite parts
+  output: Finite nonempty parts exist, and so (b) implies (a).
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: Every vector space has a basis.
+  used_in:
+  - s2
+  note: It is used for a single vector space.
+- hypothesis: The given sets are not empty.
+  used_in:
+  - s2
+  - s4
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The variable $y$ is written in the basis directly, and as a multiple of $x$. As coordinates are unique, the
+    two results agree.
+  distance: 1
+  span:
+  - s2

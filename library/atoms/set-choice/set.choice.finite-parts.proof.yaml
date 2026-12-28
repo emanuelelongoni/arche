@@ -1,0 +1,82 @@
+id: set.choice.finite-parts.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: Order the stages of the universe one after another
+gist: Finite parts are enough to choose from ordered sets, so all sets of ordinals can be well-ordered at once, and with
+  this every stage is well-ordered from the one before.
+body: |-
+  *The idea*
+
+  From a finite set of real numbers one can choose the smallest. So finite parts are enough wherever the elements are arranged in a line. The subsets of an ordinal can be arranged in a line. And every set can be reached by taking subsets again and again.
+
+  *The argument*
+
+  That (a) implies (b) is clear: take $F_i$ with one element. Let (b) be true.
+
+  *Step 1.* Every set $X$ with a total order can be well-ordered. For $X=\emptyset$ nothing is to be shown. Otherwise apply (b) to the family of all nonempty subsets $A$ of $X$, and let $c(A)$ be the least element of the finite set $F_A\subseteq A$. This is a choice function on the nonempty subsets of $X$, and [[set.choice.what-is-left]] gives a well-ordering.
+
+  *Step 2.* For every ordinal $\kappa$ the set $\mathcal P(\kappa)$ of all subsets of $\kappa$ can be well-ordered. For different $A,B\subseteq\kappa$ let $A<B$ if the least element that lies in exactly one of the two sets lies in $B$. This is a total order. For let $A<B$ and $B<C$, let $\alpha$ be the least place where $A$ and $B$ differ, and $\beta$ the one for $B$ and $C$. Then $\alpha\ne\beta$, since $\alpha\in B$ and $\beta\notin B$. At the smaller one of the two places $A$ and $C$ differ, below it all three agree, and this place lies in $C$ and not in $A$. So $A<C$. Now use the first step.
+
+  *Step 3.* Every stage $V_\beta$ of the hierarchy of sets can be well-ordered. By [[set.size.hartogs]] and [[logic.sets.ordinals]] there is an ordinal $\kappa$ without an injective map $\kappa\to V_\beta$. Fix *one* well-order $\prec$ of $\mathcal P(\kappa)$. We define by recursion a well-order $<_\gamma$ of $V_\gamma$ for each $\gamma\le\beta$, with no further choice. For $V_0=\emptyset$ there is nothing to do. Let $<_\gamma$ be given with $\gamma<\beta$. There are exactly one ordinal $\eta$ and exactly one bijection $V_\gamma\to\eta$ that preserves the order. As $\kappa$ does not fit into $V_\gamma\subseteq V_\beta$, we have $\eta<\kappa$. So each subset of $V_\gamma$ is mapped to a subset of $\eta\subseteq\kappa$. This is an injective map $V_{\gamma+1}\to\mathcal P(\kappa)$, and $\prec$ gives a well-order $<_{\gamma+1}$ of $V_{\gamma+1}$. Let $\gamma$ be a limit ordinal. Order the elements of $V_\gamma$ first by their rank $\rho$, and those of the same rank $\rho$ by $<_{\rho+1}$. This is a well-order $<_\gamma$.
+
+  *Step 4.* The axiom of choice holds. By foundation every set is a subset of some $V_\beta$, see [[logic.sets.zfc]]. So every set can be well-ordered by the third step. For a family $(X_i)$ of nonempty sets take a well-order of the union, and let $x_i$ be the least element of $X_i$. $\blacksquare$
+
+  *Remarks*
+
+  The one choice of $\prec$ before the recursion is what makes the proof work. To choose a new well-order at each step would again be infinitely many choices.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+proves: set.choice.finite-parts
+requires:
+- atom: set.choice.what-is-left
+  capability: apply
+  reason: A choice function on the nonempty subsets of a set gives a well-order.
+- atom: set.size.hartogs
+  capability: apply
+  reason: There is a well-ordered set that does not fit into a given set, without choice.
+- atom: logic.sets.ordinals
+  capability: apply
+  reason: Each well-ordered set has exactly one ordinal as its length.
+- atom: logic.sets.zfc
+  capability: apply
+  reason: Every set lies in some stage of the hierarchy of sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Sets in a line
+  output: Every set $X$ with a total order can be well-ordered.
+- id: s2
+  title: Subsets of an ordinal
+  output: For every ordinal $\kappa$ the set $\mathcal P(\kappa)$ of all subsets of $\kappa$ can be well-ordered.
+  after:
+  - s1
+- id: s3
+  title: All stages
+  output: Every stage $V_\beta$ of the hierarchy of sets can be well-ordered.
+  after:
+  - s2
+- id: s4
+  title: Choice
+  output: The axiom of choice holds.
+  after:
+  - s3
+hypotheses:
+- hypothesis: One can pick finite nonempty parts from each family of nonempty sets.
+  used_in:
+  - s1
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: Of a finite part of an ordered set the least element is taken. So finitely many candidates are as good as
+    one.
+  distance: 2
+  span:
+  - s1

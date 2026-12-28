@@ -1,0 +1,109 @@
+id: logic.symmetric.one-prime.proof
+kind: proof
+cluster: logic-symmetric
+status: draft
+title: The centre of gravity of the candidates
+gist: What remains to be told apart, after balls and names have been compared, are points of a space over the field with
+  r elements. If their number is not divisible by r, they have a centre of gravity, and from there one can number them.
+body: |-
+  *The idea*
+
+  The sequences of zeros and ones can be compared: one looks at the first place where they differ. So finite sets of balls can be compared too. Two sets that are described with different balls, or by different functions, can be told apart. Only sets that arise from one function by turning rings look alike. They form a space over the field with $r$ elements, without an origin. If the number of candidates is not divisible by $r$, their mean is a point of this space, and it serves as an origin.
+
+  *The argument*
+
+  *Step 1.* The sequence of the rings has no choice function in $N$, so (b) is false if $r$ divides $m$. Suppose that $t\in N$ is a function with $t(n)\in T_n$ for all $n$. Let $\dot t\in HS$ be a name with a finite support $E$. Take a ring $n$ that contains no ball of $E$. Let $t(n)=a_{n,i}$, and let $p\in G$ force $\dot t(\check n)=\dot a_{n,i}$. Let $z(n)=1$, and let $z$ be $0$ at all other places. By [[logic.symmetric.move]] there is $\pi$ with the turn $z$ and $\pi p\in G$ that fixes every ball of $E$. Then $\pi\dot t=\dot t$ and $\pi\dot a_{n,i}=\dot a_{n,i+1}$. So $t(n)=a_{n,i+1}$. This is another bag, a contradiction. If $m=rl$ and every family of sets with $m$ elements had a choice function, then so would every family of sets with $r$ elements by [[set.choice.pairs-to-four]](b).
+
+  From now on let $m$ not be divisible by $r$, and let $F\in N$ be a set whose elements are sets with $m$ elements. It is enough to find a choice function for such a set $F$, because a family assigns to each index a member of the set of its members. Let $Y$ be the union of $F$.
+
+  *Step 2.* There is in $N$ a family $(f_\lambda)_{\lambda<\mu}$ of invariant functions, indexed by an ordinal $\mu$, such that every $y\in Y$ is a value $f_\lambda(s)$ with the smallest possible number $k(y)$ of balls, where the balls of $s$ are listed in increasing order. Here a sequence $u$ is smaller than $v$ if $u$ is $0$ and $v$ is $1$ at the first place where they differ. Let $y\in N$. By [[logic.symmetric.few-balls]] there is a description $y=f(s)$ with $k(y)$ balls. If one lists the balls in another order, one gets a place of another type, and $f$ becomes another invariant function. So one can list them in increasing order. Let $\dot Y\in HS$ be a name of $Y$, and let $b$ be a name that occurs in $\dot Y$. For $p\in P$ and $k\in\mathbb N$ consider in $M$ the names $\dot f\in HS$ fixed by $\mathcal G$ for which there is a name $\dot s$ of a place with $k$ balls such that $p$ forces that $\dot f$ is a function, that $\dot s$ has its balls in increasing order, and that $\dot f(\dot s)=b$. If there are any, some have the least rank. By replacement in $M$ there is a set $\Lambda\in M$ of names that contains such a name for all $b$, $p$ and $k$ for which there is one. We may let $\Lambda$ contain with each name also its type, and only names whose value is always an invariant function: replace $\dot f$ by a name of the set that is $\dot f$ if this is a function on places of the type, and that is empty otherwise. In $M$ there is a bijection of an ordinal $\mu$ onto $\Lambda$. The name that consists of the pairs of $\check\lambda$ and the member number $\lambda$, with all conditions, is fixed by $\mathcal G$. Its value is the family that we want. For let $y\in Y$. Then $y=b_G$ for some such $b$. What holds for $y$ is forced by some $p\in G$, so $\Lambda$ contains a suitable name.
+
+  *Step 3.* Call two elements of $Y$ *alike* if they agree in three data: in the number $k(y)$; in the set $R(y)$ of the $k(y)$ balls that give $y$; and in the least $\lambda=\lambda(y)$ for which $y=f_\lambda(s)$ with the balls of $R(y)$ in increasing order. All these data can be defined in $N$, and the possible data can be put into a total order there. By [[logic.symmetric.few-balls]](b) the set $R(y)$ does not depend on the description. Compare first the numbers $k$, then the sets $R$ by their increasing lists, at the first position where these differ, and then the ordinals $\lambda$.
+
+  *Step 4.* Let $f=f_\lambda$ be of a type with the set $D$ of rings, and let $R$ be a finite set of balls with the increasing list $x$. The set $O$ of all values $f(\theta,x)$ is empty, or it is in a natural way a finite affine space over the field with $r$ elements: a finite group $W$ in which $r$ times each element is $0$ acts on it such that for $q,q'\in O$ exactly one $w\in W$ satisfies $q'=q+w$. Let $D_1\subseteq D$ be the set of the rings in which a ball of the type lies. For $n\in D_1$ the bag $\theta(n)$ is determined by $x$: it is found by turning the bag that contains the ball in question. Let $D_0=D\setminus D_1$ and $V=(\mathbb Z/r)^{D_0}$. For $v\in V$ let $\theta+v$ arise from $\theta$ if the ring $n$ is turned by $v(n)$ for each $n\in D_0$. The places with the list $x$ are, if there are any, all $(\theta+v,x)$ for one $\theta$. *Claim:* if for some $\theta$ and some $w\in V$ the function $f$ is defined at $(\theta,x)$, then so it is at $(\theta+v,x)$ for all $v\in V$; and if $f(\theta+w,x)=f(\theta,x)$, then $f(\theta+v+w,x)=f(\theta+v,x)$ for all $v\in V$. For let $p\in G$ force the sentence about $\theta$. Apply [[logic.symmetric.move]] to the set $E$ of the indices of the balls in $x$, which stay where they are, and to the turn that is $v$ on $D_0$ and $0$ elsewhere. The rings of these balls lie in $D_1$, so this is allowed. We get $\pi$ with $\pi p\in G$, and $\pi$ carries the names of $(\theta,x)$ and $(\theta+w,x)$ to names of $(\theta+v,x)$ and $(\theta+v+w,x)$.
+  So $U=\{w\in V:f(\theta+w,x)=f(\theta,x)\}$ is the same for all $\theta$, and it is a subgroup: for $w,w'\in U$ we have $f(\theta+w+w',x)=f(\theta+w,x)=f(\theta,x)$, and $V$ is finite. Let $W=V/U$ and $f(\theta,x)+(v+U)=f(\theta+v,x)$. If $f(\theta,x)=f(\theta',x)$, then $\theta'=\theta+w$ with $w\in U$, and so $f(\theta'+v,x)=f(\theta+v,x)$. So this is well defined, and it has the property claimed.
+
+  *Step 5.* Let $O$ and $W$ be as in the fourth step, and let $Q\subseteq O$ be a set whose number $l$ of elements is not divisible by $r$; then a rule names an element of $Q$. Since $r$ is prime, there is a whole number $l'$ with $l'l\equiv1$ modulo $r$. For $q\in Q$ write each $q'\in Q$ as $q'=q+w(q')$, and let
+  $$c=q+l'\sum_{q'\in Q}w(q').$$
+  This point of $O$ does not depend on $q$. For if one starts with $q_1=q+a$, one gets $w(q')-a$ in place of $w(q')$, and $q+a+l'\bigl(\sum w(q')-la\bigr)=c$. So $c$ is the centre of gravity of $Q$. The finite group $V$ consists of functions on a finite set of natural numbers with values in $\{0,\ldots,r-1\}$. Order these functions by the first place where they differ, and the elements of $W=V/U$ by their least members. Take the $q\in Q$ for which the $w\in W$ with $q=c+w$ is least.
+
+  *Step 6.* Every set $F\in N$ of sets with $m$ elements has a choice function in $N$, if $m$ is not divisible by $r$. Let $S\in F$. Divide its $m$ elements into classes of elements that are alike. The numbers of elements in the classes have the sum $m$. So in some class this number is not divisible by $r$. Take the first class of this kind, in the order of the third step. It is a subset of a set $O$ as in the fourth step. So the rule of the fifth step names one of its elements. All of this is described by one formula in $N$, from $F$, the family $(f_\lambda)$, the sequence of the rings with their turning maps, and the set of all balls. By separation in $N$ the choice function is an element of $N$. $\blacksquare$
+
+  *Remarks*
+
+  For $r=3$ and pairs the centre of gravity is the point halfway between the two candidates. Halving is possible because $2$ has an inverse modulo $3$. From the middle one of them lies at $w$ and the other one at $-w$, and these are different elements. The rule takes the one whose $w$ comes first. In a pair of socks, where $r=2$, there is no middle.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+proves: logic.symmetric.one-prime
+requires:
+- atom: logic.symmetric.zf
+  capability: apply
+  reason: The axioms without choice are true in the model.
+- atom: logic.symmetric.move
+  capability: apply
+  reason: Turn rings by a symmetry that keeps a condition true.
+- atom: logic.symmetric.few-balls
+  capability: apply
+  reason: The balls of a shortest description are determined.
+- atom: set.choice.pairs-to-four
+  capability: apply
+  reason: From choices for sets with $rl$ elements get choices for sets with $r$ elements.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The rings admit no choice
+  output: The sequence of the rings has no choice function in $N$, so (b) is false if $r$ divides $m$.
+- id: s2
+  title: A well-ordered family of descriptions
+  output: There is in $N$ a family $(f_\lambda)_{\lambda<\mu}$ of invariant functions, indexed by an ordinal $\mu$, such
+    that every $y\in Y$ is a value $f_\lambda(s)$ with the smallest possible number $k(y)$ of balls, where the balls
+    of $s$ are listed in increasing order.
+- id: s3
+  title: What can be compared
+  output: 'Call two elements of $Y$ *alike* if they agree in three data: in the number $k(y)$; in the set $R(y)$ of the
+    $k(y)$ balls that give $y$; and in the least $\lambda=\lambda(y)$ for which $y=f_\lambda(s)$ with the balls of $R(y)$
+    in increasing order.'
+  after:
+  - s2
+- id: s4
+  title: What cannot be compared is a space without origin
+  output: Let $f=f_\lambda$ be of a type with the set $D$ of rings, and let $R$ be a finite set of balls with the increasing
+    list $x$.
+- id: s5
+  title: A centre of gravity
+  output: Let $O$ and $W$ be as in the fourth step, and let $Q\subseteq O$ be a set whose number $l$ of elements is not
+    divisible by $r$; then a rule names an element of $Q$.
+  after:
+  - s4
+- id: s6
+  title: The choice function
+  output: Every set $F\in N$ of sets with $m$ elements has a choice function in $N$, if $m$ is not divisible by $r$.
+  after:
+  - s3
+  - s4
+  - s5
+hypotheses:
+- hypothesis: r is a prime number
+  used_in:
+  - s5
+  note: The first step needs only $r\ge2$. In the fifth step it would be enough that the number of candidates has no
+    common factor with $r$.
+- hypothesis: m is not divisible by r, in the direction from (a) to (b)
+  used_in:
+  - s6
+techniques:
+- atom: tech.do-linear-algebra-over-fp
+  citation: What the balls and the functions leave open is an affine space over the field with $r$ elements, and there
+    a set has a centre of gravity if $r$ does not divide its size.
+  distance: 1
+  span:
+  - s4
+  - s5

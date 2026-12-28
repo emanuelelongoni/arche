@@ -1,0 +1,59 @@
+id: logic.symmetric.names
+kind: definition
+cluster: logic-symmetric
+status: draft
+title: Symmetric names
+gist: Between a model of set theory and its generic extension lie the sets that have a name which almost all symmetries
+  of the conditions leave alone.
+body: |-
+  Let $M$ be a countable transitive set in which the axioms of $\mathrm{ZFC}$ are true, let $P\in M$ be a set of conditions, and let $G\subseteq P$ be generic over $M$, all as in [[logic.forcing.names]].
+
+  *Symmetries of names*
+
+  An *automorphism* of $P$ is a bijection $\pi:P\to P$ such that $p\le q$ holds exactly if $\pi p\le\pi q$. It acts on names by the recursion
+  $$\pi a=\{(\pi b,\pi p):(b,p)\in a\}.$$
+  For $x\in M$ the name $\check x$ contains the pairs $(\check y,p)$ with $y\in x$ and *all* $p\in P$. So $\pi\check x=\check x$ for every $\pi$.
+
+  *Many symmetries*
+
+  Let $\mathcal G\in M$ be a group of automorphisms of $P$. A *normal filter of subgroups* is a nonempty set $\mathcal F\in M$ of subgroups of $\mathcal G$ with these properties:
+
+  - if $H\in\mathcal F$ and $H\subseteq H'$ for a subgroup $H'$ of $\mathcal G$, then $H'\in\mathcal F$,
+  - if $H,H'\in\mathcal F$, then $H\cap H'\in\mathcal F$,
+  - if $H\in\mathcal F$ and $\pi\in\mathcal G$, then $\pi H\pi^{-1}\in\mathcal F$.
+
+  One thinks of the subgroups in $\mathcal F$ as large.
+
+  *The symmetric model*
+
+  A name $a\in M$ is *symmetric* if the group $\operatorname{sym}(a)=\{\pi\in\mathcal G:\pi a=a\}$ belongs to $\mathcal F$. It is *hereditarily symmetric* if in addition every $b$ that occurs in a pair $(b,p)\in a$ is hereditarily symmetric. Let $HS$ be the class of all hereditarily symmetric names in $M$. The *symmetric model* is
+  $$N=\{a_G:a\in HS\}\subseteq M[G].$$
+
+  *First properties*
+
+  Every $\pi\in\mathcal G$ maps $HS$ to $HS$, because $\operatorname{sym}(\pi a)=\pi\operatorname{sym}(a)\pi^{-1}$. Every $\check x$ lies in $HS$, so $M\subseteq N$. If $a,b\in HS$, then the name $\{(a,p),(b,p):p\in P\}$ of the set $\{a_G,b_G\}$ lies in $HS$, since it is fixed by $\operatorname{sym}(a)\cap\operatorname{sym}(b)$. So for $a,b\in HS$ there is also a name in $HS$ for the ordered pair of $a_G$ and $b_G$. We write it $\langle a,b\rangle$. Then $\pi\langle a,b\rangle=\langle\pi a,\pi b\rangle$.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.names
+  capability: apply
+  reason: Names, their values and the generic extension are taken from there.
+- atom: logic.forcing.order
+  capability: read
+  reason: Know conditions and filters.
+relations:
+- relation: generalises
+  target: logic.symmetric.things
+  reason: The turns of rings of things become symmetries of the conditions, and the finite set of rings becomes a large
+    subgroup.
+parts:
+- id: symmetries-of-names
+  title: Symmetries of names
+- id: many-symmetries
+  title: Many symmetries
+- id: the-symmetric-model
+  title: The symmetric model
+- id: first-properties
+  title: First properties

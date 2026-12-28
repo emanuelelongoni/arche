@@ -1,0 +1,60 @@
+id: set.choice.hats-chance.proof
+kind: proof
+cluster: set-choice
+status: draft
+title: Half and nearly one
+gist: An event of being right has the chance one half, but if there were infinitely many of them, all from some place
+  on would happen together with a chance near one.
+body: |-
+  *The idea*
+
+  A single guess is as good as a coin. But all guesses together are almost always right. For infinitely many events with a probability these two facts do not go together.
+
+  *The argument*
+
+  *Step 1.* If $E_n$ is an event, then $P(E_n)=\frac12$. Let $\tau$ change the place $n$ of a sequence. Then $G_n(\tau u)=G_n(u)$, but the place $n$ of $\tau u$ is not $u_n$. As there are only two colours, $\tau$ maps $E_n$ onto its complement. The probability does not change under $\tau$. So $E_n$ and its complement have the same probability.
+
+  *Step 2.* Only finitely many $E_n$ are events. Suppose that $E_n$ is an event for all $n$ in an infinite set $I$. For $m\in\mathbb N$ let $B_m$ be the intersection of all $E_n$ with $n\in I$ and $n\ge m$. Then $B_0\subseteq B_1\subseteq\cdots$. Every $u$ lies in some $B_m$, because only finitely many people are wrong. So $P(B_m)$ tends to $1$. But $B_m$ is contained in $E_n$ for some $n\in I$, so $P(B_m)\le\frac12$ for every $m$. This is a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  It makes no difference if one also admits all sets that differ from an event by a part of an event with probability $0$. The proof uses only that the probability does not change under $\tau$ and adds over sequences of disjoint events.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+proves: set.choice.hats-chance
+requires:
+- atom: prob.chance.endless
+  capability: apply
+  reason: The probability does not change if one throw is turned over.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: One half
+  output: If $E_n$ is an event, then $P(E_n)=\frac12$.
+- id: s2
+  title: A limit that cannot be
+  output: Only finitely many $E_n$ are events.
+  after:
+  - s1
+hypotheses:
+- hypothesis: No guess depends on the own colour.
+  used_in:
+  - s1
+- hypothesis: For every sequence only finitely many guesses are wrong.
+  used_in:
+  - s2
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: Turning over one throw exchanges the cases in which the person is right with those in which the person is
+    wrong.
+  distance: 1
+  span:
+  - s1

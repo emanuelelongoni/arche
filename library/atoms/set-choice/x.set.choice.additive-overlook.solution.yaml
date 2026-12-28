@@ -1,0 +1,45 @@
+id: x.set.choice.additive-overlook.solution
+kind: solution
+cluster: set-choice
+status: draft
+title: Move the sequence by one place
+gist: An additive map notices the change of a place exactly if it is one on the sequence with a single one there.
+body: |-
+  *The answer*
+
+  (a) Extend the $e_m$ to a basis. (b) The set where $\lambda$ is $0$ overlooks almost all places at some sequence. (c) Such a basis would give the map of (a).
+
+  *The argument*
+
+  *Step 1.* With the axiom of choice there is an additive map $\lambda$ with $\lambda(e_m)=1$ for all $m$. The $e_m$ are linearly independent, since a finite sum of different ones is not $0$. So there is a basis $B$ that contains them, by [[lin.coords.between]]. Let $\lambda(u)$ be $0$ or $1$ as the number of basis vectors that are needed for $u$ is even or odd. The coordinates of $u+v$ are the sums of the coordinates modulo $2$, so $\lambda$ is additive, and $\lambda(b)=1$ for every $b\in B$.
+
+  *Step 2.* If (O) is true and $\lambda$ is additive, then $\lambda(e_m)=0$ for all but finitely many $m$. Let every $A_k$ be the set of all $u$ with $\lambda(u)=0$. By (O) there are $u$ and a finite set $K$ such that $A_0$ overlooks at $u$ the places outside $K$. For $m\notin K$ the sequences $u$ and $u+e_m$ differ only at the place $m$. So $\lambda(u+e_m)=\lambda(u)$, and $\lambda(e_m)=0$.
+
+  *Step 3.* If (O) is true, no basis contains all $e_m$. From such a basis one gets an additive map with $\lambda(e_m)=1$ for all $m$ as in the first step, where the axiom of choice was used only to find the basis. This contradicts the second step. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+solves: x.set.choice.additive-overlook
+requires:
+- atom: lin.coords.between
+  capability: apply
+  reason: Extend an independent set to a basis, with the axiom of choice.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A basis gives a lamp
+  output: With the axiom of choice there is an additive map $\lambda$ with $\lambda(e_m)=1$ for all $m$.
+- id: s2
+  title: Additive maps overlook almost all places
+  output: If (O) is true and $\lambda$ is additive, then $\lambda(e_m)=0$ for all but finitely many $m$.
+- id: s3
+  title: No basis contains the simplest sequences
+  output: If (O) is true, no basis contains all $e_m$.
+  after:
+  - s1
+  - s2

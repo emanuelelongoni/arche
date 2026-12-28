@@ -1,0 +1,37 @@
+id: logic.symmetric.choice-unprovable
+kind: statement
+cluster: logic-symmetric
+status: draft
+title: The axiom of choice cannot be proved
+gist: If the axioms without choice are free of contradiction, they stay so when one adds that choice fails, and even
+  that lamps, plans for hats, free ultrafilters or bases are missing.
+body: |-
+  Suppose that $\mathrm{ZF}$ is free of contradiction.
+
+  (a) (Cohen, 1963) $\mathrm{ZF}$ together with the negation of the axiom of choice is free of contradiction. So the axiom of choice cannot be proved in $\mathrm{ZF}$.
+
+  (b) $\mathrm{ZF}$ together with the sentence (O) of [[set.choice.overlook]] is free of contradiction. So one cannot prove in $\mathrm{ZF}$ that there is a lamp with endless switches, or a plan for the hats, or a set that contains exactly one of the sequences of zeros and ones from each class of sequences that differ in only finitely many places, or a free ultrafilter on $\mathbb N$.
+
+  (c) One cannot prove in $\mathrm{ZF}$ that every vector space has a basis.
+
+  (d) There is no formula $\varphi(x)$ for which one can prove in $\mathrm{ZFC}$ that exactly one set $x$ satisfies $\varphi(x)$ and that this $x$ is one of the four things in (b). So with the axiom of choice these things exist, and nobody can describe one and prove that the description fits.
+
+  (e) Let $r$ be a prime number. $\mathrm{ZF}$ remains free of contradiction if one adds that some sequence of sets with $r$ elements has no choice function and that for every $m\ge1$ not divisible by $r$ every family of sets with $m$ elements has one. So from choices for all families of pairs one cannot derive choices for sets of three, and from choices for sets of three one cannot derive choices for pairs.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.zfc
+  capability: read
+  reason: Know the two theories.
+- atom: set.choice.overlook
+  capability: read
+  reason: Know the sentence (O) and the four things that it excludes.
+relations:
+- relation: contrasts-with
+  target: logic.sets.constructible-zf
+  reason: That the axiom of choice cannot be refuted is shown there, by making the universe as small as possible.
+- relation: contrasts-with
+  target: set.choice.pairs-to-four
+  reason: From pairs one gets sets of four. Sets of three one does not get.

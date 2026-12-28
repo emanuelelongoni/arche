@@ -1,0 +1,23 @@
+id: logic.symmetric.few-balls
+kind: statement
+cluster: logic-symmetric
+status: draft
+title: Every set is given by finitely many balls, and the smallest number of balls is always reached by the same ones
+gist: In the model with rings of bags each set is the value of a function that needs no names, at finitely many bags
+  and balls. If as few balls as possible are used, they are determined.
+body: |-
+  Let $J,\mathcal G,HS,N$ and the rings $T_n$ of bags be as in [[logic.symmetric.bags]].
+
+  A *type* $e$ consists of a finite set $D\subseteq\mathbb N$ and a finite list $\iota_1,\ldots,\iota_k$ of different balls in rings with numbers in $D$. A *place* of type $e$ is a pair $s=(\theta,x)$, for which there is $\pi\in\mathcal G$ with a turn $z$ such that $\theta$ assigns to each $n\in D$ the bag $a_{n,z(n)}$, and $x=(x_{\pi\iota_1},\ldots,x_{\pi\iota_k})$. The entries of $x$ are called its *balls*. An *invariant function* of type $e$ is a function $f\in N$ whose arguments are places of type $e$, not necessarily all of them, and which has a name in $HS$ that is fixed by every $\pi\in\mathcal G$.
+
+  (a) Every $y\in N$ is a value $f(s)$ of some invariant function.
+
+  (b) Let $y\in N$, and let $k$ be the smallest number of balls with which (a) is possible for $y$. If $y=f(s)=f'(s')$ for invariant functions $f$ and $f'$ and places $s$ and $s'$, each with $k$ balls, then $s$ and $s'$ have the same set of balls.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+requires:
+- atom: logic.symmetric.bags
+  capability: read
+  reason: Use the balls, the bags and the group.

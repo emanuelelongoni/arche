@@ -1,0 +1,27 @@
+id: logic.symmetric.move
+kind: statement
+cluster: logic-symmetric
+status: draft
+title: Finitely many balls can be moved by a symmetry that respects the truth
+gist: If balls are replaced by others of which a condition says the same, a symmetry does this and keeps the condition
+  true.
+body: |-
+  Let $J,P,G,\mathcal G$ and the $x_\iota$ be as in [[logic.symmetric.bags]]. Let $p\in G$, let $E\subseteq J$ be finite, and let $z:\mathbb N\to\mathbb Z/r$ be $0$ at all but finitely many places. Let $\gamma:E\to J$ be injective such that for every $\iota\in E$
+
+  - if $\iota$ is a ball in the bag $(n,i)$, then $\gamma(\iota)$ is a ball in the bag $(n,i+z(n))$,
+  - the sequence $x_{\gamma(\iota)}$ extends the finite function $p_\iota$.
+
+  Then there is $\pi\in\mathcal G$ with the turn $z$, with $\pi\iota=\gamma(\iota)$ for all $\iota\in E$, and with $\pi p\in G$.
+
+  So if $p\Vdash_N\varphi(a_1,\ldots,a_k)$ for names $a_1,\ldots,a_k\in HS$, then $\varphi$ is true in $N$ also for the values of $\pi a_1,\ldots,\pi a_k$.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+requires:
+- atom: logic.symmetric.bags
+  capability: read
+  reason: Use the balls, the bags and the group.
+- atom: logic.symmetric.action
+  capability: read
+  reason: Know the relation between conditions and truth in the symmetric model.

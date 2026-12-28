@@ -1,0 +1,31 @@
+id: x.set.choice.additive-overlook
+kind: problem
+cluster: set-choice
+status: draft
+title: Additive maps on endless rows of switches
+gist: What can be said about maps that respect the addition of sequences, in a universe where every set overlooks something?
+body: |-
+  Let $\Omega$ be the set of all sequences of zeros and ones, added place by place modulo $2$. Let $e_m$ be the sequence that is $1$ at the place $m$ and $0$ elsewhere. A map $\lambda:\Omega\to\{0,1\}$ is *additive* if $\lambda(u+v)=\lambda(u)+\lambda(v)$ modulo $2$ for all $u,v$.
+
+  (a) Assume the axiom of choice. Show that there is an additive map $\lambda$ with $\lambda(e_m)=1$ for all $m$.
+
+  (b) Do not assume it, but assume the sentence (O) of [[set.choice.overlook]]. Let $\lambda$ be additive. Show that $\lambda(e_m)=0$ for all but finitely many $m$.
+
+  (c) Show with (O) that there is no basis of the vector space $\Omega$ over the field with two elements that contains all $e_m$.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+exercises:
+- atom: set.choice.overlook
+  capability: apply
+cue: hinted
+difficulty:
+- idea
+requires:
+- atom: set.choice.overlook
+  capability: apply
+  reason: Use the sentence (O).
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Know what a basis is when it may be infinite.

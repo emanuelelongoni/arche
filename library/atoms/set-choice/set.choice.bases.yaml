@@ -1,0 +1,33 @@
+id: set.choice.bases
+kind: statement
+cluster: set-choice
+status: draft
+title: That every vector space has a basis is the axiom of choice
+gist: A basis writes each vector with finitely many basis vectors, and in a suitable space these mark finitely many elements
+  in each of given sets.
+body: |-
+  (Blass) In $\mathrm{ZF}$ the following two statements are equivalent.
+
+  (a) The axiom of choice.
+
+  (b) Every vector space over every field has a basis.
+
+  So if the axiom of choice is false, some vector space has no basis.
+source:
+  path: docs/commissions/trust-2026-12/15-choice.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Know what a basis is when it may be infinite.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: Know the axiom of choice.
+relations:
+- relation: uses
+  target: lin.coords.between
+  reason: That choice gives bases is proved there.
+- relation: same-idea-as
+  target: set.choice.spanning-tree
+  reason: There too one builds an object from given sets such that every solution contains a choice.

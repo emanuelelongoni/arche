@@ -167,7 +167,7 @@ Here is another reason why a prime $p$ divides $\binom pk$ for $0 < k < p$. Pain
 +++ hint
 Suppose that turning by $d$ hours, with $0 < d < p$, changes nothing. By which other numbers of hours can you turn then?
 +++
-We show that the pictures after $0, 1, \dots, p - 1$ turns are all different. If two of them are equal, then turning by some $d$ with $0 < d < p$ changes nothing. Then turning by any multiple of $d$ hours changes nothing. As $p$ is a prime and does not divide $d$, the two have no common factor, and [some multiple](/read/dev.nt.division.linear-equation.reached-from-two) of $d$ is $1$ on the clock with $p$ hours. So turning by one hour changes nothing. Then all hours have the same colour. But $0 < k < p$, so there are black hours and white ones.
+We show that the pictures after $0, 1, \dots, p - 1$ turns are all different. If two of them are equal, then turning by some $d$ with $0 < d < p$ changes nothing. Then turning by any multiple of $d$ hours changes nothing. As $p$ is a prime and does not divide $d$, the two have no common factor greater than $1$, and [some multiple](/read/dev.nt.division.linear-equation.reached-from-two) of $d$ is $1$ on the clock with $p$ hours. So turning by one hour changes nothing. Then all hours have the same colour. But $0 < k < p$, so there are black hours and white ones.
 
 So the $\binom pk$ pictures fall into families of exactly $p$ pictures, those that arise from each other by turning. Hence $p$ divides $\binom pk$.
 

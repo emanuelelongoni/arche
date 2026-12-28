@@ -34,7 +34,7 @@ private lemma bounded (K c A : ℝ) :
         (show |Real.exp u| ≤ Real.exp A by rwa [abs_of_pos (Real.exp_pos _)]))
   gcongr
 
-private lemma Hlim (x : ℝ) (hn : ∀ z : ℂ, 0 < z.re → R (z + ((1/2:ℝ):ℂ)) ≠ 0) :
+lemma Hlim (x : ℝ) (hn : ∀ z : ℂ, 0 < z.re → R (z + ((1/2:ℝ):ℂ)) ≠ 0) :
     Tendsto (fun d : ℝ => (d:ℂ) * H (d + I*x + ((1/2:ℝ):ℂ))) (𝓝[>] 0)
       (𝓝 (res 1 ((1/2:ℂ)+x*I))) := by
   let p := (1/2:ℂ)+x*I
@@ -66,7 +66,7 @@ private lemma Hlim (x : ℝ) (hn : ∀ z : ℂ, 0 < z.re → R (z + ((1/2:ℝ):�
   rw [eq,H_alt h1' h0 (right_ne_zero_of_mul nz)]
   simp [mul_sub]
 
-private lemma rZero : res 1 (1/2) = 0 := by
+lemma rZero : res 1 (1/2) = 0 := by
   have h1 : (1/2:ℂ) ≠ 1 := by norm_num
   have hr := regular (1/2) (by norm_num)
   push_cast at hr

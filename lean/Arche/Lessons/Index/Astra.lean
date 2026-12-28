@@ -1242,6 +1242,7 @@ import Arche.Lessons.Astra.NilpotentStabilityGroups1.Two
 import Arche.Lessons.Astra.NtExplicit1.Mobius
 import Arche.Lessons.Astra.NtExplicit1.Prime
 import Arche.Lessons.Astra.NtOscillation1.Landau
+import Arche.Lessons.Astra.NtOscillation1.Littlewood
 import Arche.Lessons.Astra.NtOscillation1.Returning
 import Arche.Lessons.Astra.NtOscillation1.Sided
 import Arche.Lessons.Astra.NtOscillation1.Zeros

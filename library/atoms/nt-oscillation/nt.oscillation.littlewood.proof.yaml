@@ -94,8 +94,8 @@ parts:
 steps:
 - id: s1
   title: The waves near the start
-  output: If all zeros in the strip have the real part $\frac12$, the numbers $W_T(v)$ are real and bounded neither above
-    nor below.
+  output: If all zeros in the strip have the real part $\frac12$, the numbers $W_T(v)$ are real and bounded neither
+    above nor below.
 - id: s2
   title: The weighted count
   output: Part (a) holds.
@@ -107,8 +107,8 @@ steps:
     where $D$ is holomorphic for $\operatorname{Re}s>\frac13$.
 - id: s4
   title: A bound puts the zeros on the line
-  output: If $k$ is bounded above or below for large $u$, all zeros in the strip have the real part $\frac12$, and the
-    transform of $k$ converges absolutely for $\operatorname{Re}z>0$.
+  output: If $k$ is bounded above or below for large $u$, all zeros in the strip have the real part $\frac12$, and
+    the transform of $k$ converges absolutely for $\operatorname{Re}z>0$.
   after:
   - s3
 - id: s5
@@ -125,8 +125,15 @@ steps:
   - s5
 techniques:
 - atom: tech.exchange-the-order
-  citation: The mean of $W_T(v)$ over $v>0$ with the weight $be^{-bv}$ is computed wave by wave. That gives a sum over
-    the zeros which is known.
+  citation: The mean of $W_T(v)$ over $v>0$ with the weight $be^{-bv}$ is computed wave by wave. That gives a sum
+    over the zeros which is known.
   distance: 2
   span:
   - s1
+lean:
+  path: lean/Arche/Lessons/Astra/NtOscillation1/Littlewood.lean
+  declaration: Arche.Lessons.Astra.NtOscillation1.Littlewood.certificate
+  scope: Both unbounded tails for both quotients, the sign changes after any additive shift and the symmetric principal
+    value at 1. Steps 3–5 use the same transform, continuation, Landau argument and boundary residues. Abel summation
+    and Fubini give the derivative in logarithmic coordinates, with the convergent remainder expressed as the Mellin
+    integral of the odd prime powers of exponent at least three.

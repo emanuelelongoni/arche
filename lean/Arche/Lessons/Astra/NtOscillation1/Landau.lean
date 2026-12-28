@@ -314,5 +314,24 @@ theorem certificate {σ₀ σ₁ : ℝ} {U : Set ℂ} {H : ℂ → ℂ} (g : ℝ
     rw [eq]
     exact (analytic hpos combined).differentiableOn
 
+/-- The first moment and the derivative of the Laplace transform. -/
+theorem firstMoment {z : ℂ} (h : IntegrableOn (kernel g b) (Ici 0)) (hz : b < z.re) :
+    IntegrableOn (kernel (fun u => u * g u) z) (Ici 0) ∧
+    HasDerivAt (laplace g) (-laplace (fun u => u * g u) z) z := by
+  let m := volume.restrict (Ici (0:ℝ))
+  have pos : ∀ᵐ u ∂m, 0 ≤ u := ae_restrict_mem measurableSet_Ici
+  have E : term g 1 z = fun u => -kernel (fun u => u * g u) z u := by
+    funext u
+    simp [term, kernel, mul_assoc]
+  have hi := moments pos h 1 z hz
+  have hd := diff pos h 0 z hz
+  rw [E] at hi
+  have ea : sum m g 0 = laplace g := funext (base g m)
+  have eb : sum m g (0+1) z = -laplace (fun u => u * g u) z := by
+    rw [sum, E, integral_neg]
+    rfl
+  rw [ea, eb] at hd
+  exact ⟨integrable_neg_iff.mp hi, hd⟩
+
 end
 end Arche.Lessons.Astra.NtOscillation1.Landau

@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Choose, Grip } from "../kit";
 import { clamp, dec } from "../numbers";
 import { meeting, pairs, value, walking } from "./knots";
+import { spot } from "./race";
 import "./cont.css";
 
 const GIVEN = [
@@ -26,7 +27,8 @@ export default function PairWalk() {
   const [x, y] = walking(p, q, t);
   const h = value(k, y) - value(k, x);
   const meet = both ? meeting(k, p, q) : null;
-  const agree = meet !== null && Math.abs(t - meet) < 0.004;
+  const same = Math.abs(h) < 1e-9;
+  const agree = meet !== null && same;
   const [mx, my] = meet === null ? [0, 0] : walking(p, q, meet);
   const lift = (i: number, v: number) => setK(k.map((o, j) => (j === i ? clamp(Math.round(v * 20) / 20, 0, 1) : o)));
   return (
@@ -46,7 +48,7 @@ export default function PairWalk() {
           ))}
           <path className={agree ? "goal" : "guide"} d={`M${X(x)} ${Y(value(k, x))}H${X(y)}`} />
           <text x={X((x + y) / 2)} y={B + 44} className="cap">
-            {h > 1e-9 ? "goes up" : h < -1e-9 ? "goes down" : "level"}
+            {same ? "level" : h > 0 ? "goes up" : "goes down"}
           </text>
           {k.map((v, i) => (
             <Grip key={i} svg={svg} x={X(i / 4)} y={Y(v)} now={v} min={0} max={1} kind="a" label={`Value ${i + 1}`} move={(_, py) => lift(i, (B - py) / H)} nudge={(d) => lift(i, v + d / 20)} />
@@ -65,7 +67,7 @@ export default function PairWalk() {
               <p className="big">{agree ? "Here both have the same value." : "One pair goes up, and another goes down."}</p>
               <p>
                 {agree
-                  ? `The value ${dec(value(k, x), 2)} is taken at ${dec(x, 2)} and at ${dec(y, 2)}. The pair had to pass such a moment, for the difference of the values changes its sign.`
+                  ? `At ${spot(x)} and at ${spot(y)} the function has the same value, ${spot(value(k, x))}. The pair had to pass such a moment, for the difference of the values changes its sign.`
                   : `Let the pair walk from ${dec(p[0], 2)} and ${dec(p[1], 2)} to ${dec(q[0], 2)} and ${dec(q[1], 2)}. On the way it must become level.`}
               </p>
             </>
@@ -84,7 +86,7 @@ export default function PairWalk() {
       {meet !== null && !level && (
         <p className="hands__acts">
           <button type="button" className="drill__link" onClick={() => setT(meet)}>
-            Go to the level pair, {dec(mx, 2)} and {dec(my, 2)}
+            Go to the level pair, {spot(mx)} and {spot(my)}
           </button>
         </p>
       )}

@@ -48,6 +48,11 @@ test("first arrivals: rests at lamp posts, and a pair that becomes level", async
   const pair = plate(page, "Value 1");
   await pair.getByRole("button", { name: /Go to the level pair/ }).click();
   await expect(pair).toContainText("Here both have the same value.");
+  await expect(pair).toContainText("At about 0.42 and at about 0.67 the function has the same value, about 0.76.");
+  // Very near is not level: the slider at 0.85, and the pair is level at 11/13.
+  await pair.getByRole("slider", { name: "the pair walks" }).fill("0.85");
+  await expect(pair).toContainText("goes down");
+  await expect(pair).not.toContainText("Here both have the same value.");
   await pair.getByRole("button", { name: "up and up" }).click();
   await expect(pair).toContainText("every pair goes up");
 });

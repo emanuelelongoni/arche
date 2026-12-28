@@ -1,4 +1,4 @@
-import { inline, el, S, picture, line, buttons, choice, slider, press } from "../draw.js";
+import { inline, el, S, picture, line, buttons, choice, slider, press, focused } from "../draw.js";
 import * as m from "./math.js";
 
 const say = (p, text) => (p.innerHTML = inline(text));
@@ -55,7 +55,7 @@ export const pieces = {
     const says = line(), art = picture(box, "0 0 640 250", "Two sets of numbers, and below how often each number is a sum");
     art.removeAttribute("role");
     const draw = () => {
-      const old = art.contains(document.activeElement) ? document.activeElement.getAttribute("aria-label") : null;
+      const was = focused(art), old = art.contains(was) ? was.getAttribute("aria-label") : null;
       art.replaceChildren();
       [[A, "A", 0], [B, "B", 62]].forEach(([set, name, y]) => {
         text({ x: 16, y: y + 36, class: "ruler__name" }, name, art);

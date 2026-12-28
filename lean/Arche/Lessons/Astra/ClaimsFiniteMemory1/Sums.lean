@@ -82,11 +82,11 @@ def body (v : A → ℕ) : Term A → ℕ
 
 theorem decompose (v : A → ℕ) (t : Term A) : t.eval v = t.offset + t.body v := by
   unfold offset
-  induction t <;> simp_all [eval, body] <;> omega
+  induction t <;> simp_all [eval, body]; omega
 
 theorem next (d : Col A) (w : List (Col A)) (t : Term A) :
     t.body (values (d :: w)) = t.bit d + 2 * t.body (values w) := by
-  induction t <;> simp_all [values, bit, body] <;> omega
+  induction t <;> simp_all [values, bit, body]; omega
 
 theorem zero (t : Term A) : t.body (values []) = 0 := by
   induction t <;> simp_all [values, body]
@@ -100,7 +100,7 @@ def carry (t : Term A) (c : t.Carry) (d : Col A) : t.Carry :=
 
 end Term
 
-def equal (l r : Term A) : Machine A where
+abbrev equal (l r : Term A) : Machine A where
   Q := Option (l.Carry × r.Carry)
   start := some (l.initial,r.initial)
   step q d := match q with
@@ -137,5 +137,65 @@ theorem equal_run (l r : Term A) (w : List (Col A)) :
         omega
   rw [Term.decompose, Term.decompose (values w) r]
   exact aux l.initial r.initial
+
+/-- Guess the new bit, retaining all possible successor states. -/
+variable (M : Machine (Option A))
+
+def successors (s : Finset M.Q) (d : Col A) : Finset M.Q :=
+  s.biUnion fun q => {M.step q (extend false d), M.step q (extend true d)}
+
+def pad (q : M.Q) (b : Bool) := M.step q (extend b (fun _ => false))
+
+def project : Machine A where
+  Q := Finset M.Q
+  start := {M.start}
+  step := successors M
+  accept s := s.toList.any (Reach.reach (pad M) M.accept)
+
+def path (q : M.Q) : List (Col A) → Prop
+  | [] => ∃ u : List Bool, M.accept (u.foldl (pad M) q) = true
+  | d :: w => ∃ b, path (M.step q (extend b d)) w
+
+theorem paths (s : Finset M.Q) (w : List (Col A)) :
+    (project M).accept (w.foldl (successors M) s) = true ↔ ∃ q ∈ s, path M q w := by
+  induction w generalizing s with
+  | nil => simp [project, List.any_eq_true, Reach.correct, path]
+  | cons d w ih =>
+    rw [List.foldl_cons, ih]
+    simp only [successors, Finset.mem_biUnion, Finset.mem_insert, Finset.mem_singleton, path]
+    constructor
+    · rintro ⟨r, ⟨q,hq,rfl|rfl⟩,h⟩
+      · exact ⟨q,hq,false,h⟩
+      · exact ⟨q,hq,true,h⟩
+    · rintro ⟨q,hq,(_|_),h⟩
+      · exact ⟨_,⟨q,hq,Or.inl rfl⟩,h⟩
+      · exact ⟨_,⟨q,hq,Or.inr rfl⟩,h⟩
+
+def binary : List Bool → ℕ
+  | [] => 0
+  | b :: w => b.toNat + 2 * binary w
+
+theorem bits (y : ℕ) : ∃ w, binary w = y := by
+  induction y using Nat.strong_induction_on with
+  | h y ih =>
+    by_cases hy : y = 0
+    · exact ⟨[],hy.symm⟩
+    obtain ⟨w,hw⟩ := ih (y/2) (by omega)
+    refine ⟨decide (y % 2 = 1) :: w, ?_⟩
+    rw [binary, hw]
+    by_cases h : y % 2 = 1 <;> simp [h] <;> omega
+
+def padded (u : List Bool) : List (Col (Option A)) :=
+  u.map fun b => extend b fun _ => false
+
+theorem padded_values (u : List Bool) :
+    values (padded (A := A) u) = extend (binary u) (fun _ => 0) := by
+  induction u with
+  | nil => funext i; cases i <;> rfl
+  | cons b u ih =>
+    rw [show padded (A := A) (b :: u) = extend b (fun _ => false) :: padded u from rfl]
+    funext i
+    rw [values, ih]
+    cases i <;> simp [extend,binary]
 
 end Arche.Lessons.Astra.ClaimsFiniteMemory1.Sums

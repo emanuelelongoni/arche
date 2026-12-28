@@ -45,6 +45,7 @@ lemma shorten [Fintype Q] (step : Q → Bool → Q) (q : Q) (w : List Bool) :
   change M.evalFrom q (a ++ c) = M.evalFrom q w
   rw [DFA.evalFrom_of_append, ha, hc]
 termination_by w.length
+decreasing_by exact smaller
 
 def reach [Fintype Q] (step : Q → Bool → Q) (accept : Q → Bool) (q : Q) : Bool :=
   search step accept (Fintype.card Q - 1) q

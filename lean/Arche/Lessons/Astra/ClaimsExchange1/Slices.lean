@@ -16,17 +16,89 @@ inductive Cut (f : ℝ → ℝ → ℝ) (ε : ℝ) : ℝ → ℝ → ℝ → ℝ
 
 variable {f : ℝ → ℝ → ℝ} {ε a b c d : ℝ}
 
-#check Metric.uniformContinuousOn_iff
-#check Prod.dist_eq
-#check Real.dist_eq
-#check IsCompact.uniformContinuousOn_of_continuous
-#check IsCompact.uniformContinuousOn_of_continuousOn
-#check exists_pow_lt_of_lt_one
-#check pow_unbounded_of_one_lt
-#check ContinuousOn.comp_continuous
-#check ContinuousOn.comp_continuousOn
-#check ContinuousOn.comp
-#check Set.MapsTo
-#check le_of_forall_pos_le_mul
-#check intervalIntegral.integral_symm
+
+/-- Quartering. A uniform continuity radius on the closed rectangle
+bounds the number of cuts needed on every branch at once. -/
+lemma spread (ab : a ≤ b) (cd : c ≤ d) (hf : ContinuousOn (Function.uncurry f) (Rect a b c d))
+    (he : 0 < ε) : Cut f ε a b c d := by
+  obtain ⟨δ,hδ,h⟩ := Metric.uniformContinuousOn_iff.mp
+    ((isCompact_Icc.prod isCompact_Icc).uniformContinuousOn_of_continuous hf) ε he
+  have step (n : ℕ) : ∀ u v w z : ℝ, a ≤ u → u ≤ v → v ≤ b → c ≤ w → w ≤ z → z ≤ d →
+      v-u < 2^n*δ → z-w < 2^n*δ → Cut f ε u v w z := by
+    induction n with
+    | zero =>
+      intro u v w z au uv vb cw wz zd hu hw
+      simp only [pow_zero,one_mul] at hu hw
+      have inc : Rect u v w z ⊆ Rect a b c d :=
+        Set.prod_mono (Icc_subset_Icc au vb) (Icc_subset_Icc cw zd)
+      refine .small uv wz ?_
+      rintro ⟨x,y⟩ hx ⟨x',y'⟩ hy
+      apply h _ (inc hx) _ (inc hy)
+      rw [Prod.dist_eq,max_lt_iff,Real.dist_eq,Real.dist_eq]
+      obtain ⟨⟨x1,x2⟩,⟨y1,y2⟩⟩ := hx
+      obtain ⟨⟨x3,x4⟩,⟨y3,y4⟩⟩ := hy
+      dsimp at *
+      constructor <;> rw [abs_lt] <;> constructor <;> linarith
+    | succ n ih =>
+      intro u v w z au uv vb cw wz zd hu hw
+      rw [pow_succ] at hu hw
+      refine .vert (m := (u+v)/2) (.horiz (m := (w+z)/2) ?_ ?_) (.horiz (m := (w+z)/2) ?_ ?_)
+      all_goals apply ih <;> linarith
+  obtain ⟨n,hn⟩ := pow_unbounded_of_one_lt (max (b-a) (d-c) / δ) (show (1:ℝ) < 2 by norm_num)
+  rw [div_lt_iff₀ hδ,max_lt_iff] at hn
+  exact step n a b c d le_rfl ab le_rfl le_rfl cd le_rfl hn.1 hn.2
+
+lemma ordered (q : Cut f ε a b c d) : a ≤ b ∧ c ≤ d := by
+  induction q with
+  | small h k _ => exact ⟨h,k⟩
+  | vert _ _ h k => exact ⟨h.1.trans k.1,h.2⟩
+  | horiz _ _ h k => exact ⟨h.1,h.2.trans k.2⟩
+
+def J (f : ℝ → ℝ → ℝ) (a b c d : ℝ) := ∫ x in a..b, ∫ y in c..d, f x y
+
+lemma flip (hf : Continuous (Function.uncurry f)) :
+    Continuous (Function.uncurry (Function.swap f)) :=
+  hf.comp (show Continuous (Prod.swap : ℝ × ℝ → _) from continuous_swap)
+
+lemma inner_cont (hf : Continuous (Function.uncurry f)) (cd : c ≤ d) :
+    Continuous fun x => ∫ y in c..d, f x y := by
+  simp_rw [intervalIntegral.integral_of_le cd, ← integral_Icc_eq_integral_Ioc]
+  exact continuous_parametric_integral_of_continuous hf isCompact_Icc
+
+lemma split_left (hf : Continuous (Function.uncurry f)) (a b m : ℝ) (cd : c ≤ d) :
+    J f a b c d = J f a m c d + J f m b c d :=
+  (intervalIntegral.integral_add_adjacent_intervals ((inner_cont hf cd).intervalIntegrable _ _)
+    ((inner_cont hf cd).intervalIntegrable _ _)).symm
+
+lemma split_right (hf : Continuous (Function.uncurry f)) (a b : ℝ) {m : ℝ}
+    (cm : c ≤ m) (md : m ≤ d) :
+    J f a b c d = J f a b c m + J f a b m d := by
+  have eq (x : ℝ) : (∫ y in c..d, f x y) = (∫ y in c..m, f x y) + ∫ y in m..d, f x y := by
+    have hx : Continuous (f x) := hf.comp (continuous_const.prodMk continuous_id)
+    exact (intervalIntegral.integral_add_adjacent_intervals
+      (hx.intervalIntegrable _ _) (hx.intervalIntegrable _ _)).symm
+  unfold J
+  simp_rw [eq]
+  exact intervalIntegral.integral_add ((inner_cont hf cm).intervalIntegrable _ _)
+    ((inner_cont hf md).intervalIntegrable _ _)
+
+lemma between (hf : Continuous (Function.uncurry f)) (ab : a ≤ b) (cd : c ≤ d)
+    {u v : ℝ} (h : ∀ x ∈ Icc a b, ∀ y ∈ Icc c d, f x y ∈ Icc u v) :
+    J f a b c d ∈ Icc ((b-a)*(d-c)*u) ((b-a)*(d-c)*v) := by
+  have rect (r : ℝ) : (b-a)*(d-c)*r = ∫ _ in a..b, ∫ _ in c..d, r := by
+    rw [intervalIntegral.integral_const,intervalIntegral.integral_const,smul_eq_mul,smul_eq_mul]
+    ring
+  have hx (x : ℝ) : Continuous (f x) := hf.comp (continuous_const.prodMk continuous_id)
+  rw [rect u,rect v]
+  constructor
+  · apply intervalIntegral.integral_mono_on ab (continuous_const.intervalIntegrable _ _)
+      ((inner_cont hf cd).intervalIntegrable _ _)
+    intro x xh
+    exact intervalIntegral.integral_mono_on cd (continuous_const.intervalIntegrable _ _)
+      ((hx x).intervalIntegrable _ _) (fun y yh => (h x xh y yh).1)
+  · apply intervalIntegral.integral_mono_on ab ((inner_cont hf cd).intervalIntegrable _ _)
+      (continuous_const.intervalIntegrable _ _)
+    intro x xh
+    exact intervalIntegral.integral_mono_on cd ((hx x).intervalIntegrable _ _)
+      (continuous_const.intervalIntegrable _ _) (fun y yh => (h x xh y yh).2)
 

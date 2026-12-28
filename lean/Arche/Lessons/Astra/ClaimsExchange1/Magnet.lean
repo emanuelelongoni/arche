@@ -137,7 +137,7 @@ lemma undecided_bound (hn : 0 < n) (hh : 0 ≤ h) :
       · exact (exp_pos _).le
     _ = exp (n * log 2) * exp (n * (1 / 4 + h / 2)) := by
       simp only [Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
-      simp [State, Fintype.card_fun]
+      simp [State]
     _ ≤ exp (-(n : ℝ) * 0.05) * exp (n * (1 + h)) := by
       rw [← exp_add, ← exp_add, exp_le_exp]
       have lb : log 2 ≤ 0.7 := by linarith [Real.log_two_lt_d9]

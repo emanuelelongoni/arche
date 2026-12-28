@@ -24,6 +24,7 @@ private theorem table : HasSum piece 1 := by
   have row (m : ℕ) : HasSum (fun k => piece (m,k)) (r m) := by
     have hm : 1 < (m : ℝ) + 2 := by linarith [Nat.cast_nonneg (α := ℝ) m]
     have key : 1 - 1 / ((m : ℝ) + 2) = (m + 1) / (m + 2) := by field_simp; ring
+    change HasSum (fun k : ℕ => 1 / ((m : ℝ) + 2) ^ (k + 2)) (r m)
     convert geometric _ hm 2 using 1
     dsimp [r]
     rw [key]
@@ -56,3 +57,36 @@ theorem stick_of_powers :
     HasSum (fun k : ℕ => ∑' m : ℕ, 1 / ((m : ℝ) + 2) ^ (k + 2)) 1 := by
   have h := (Equiv.prodComm ℕ ℕ).hasSum_iff.mpr table
   exact ⟨h.summable.prod_factor, h.prod_fiberwise (fun k => (h.summable.prod_factor k).hasSum)⟩
+
+private abbrev Root := {r : ℕ // 2 ≤ r ∧ ∀ c i : ℕ, r = c ^ i → i = 1}
+
+private theorem base_ge {c i : ℕ} (h : 2 ≤ c ^ i) : 2 ≤ c := by
+  by_contra! h'
+  interval_cases c
+  · cases i <;> simp at h
+  · simp at h
+
+private theorem root_exists (m : ℕ) (hm : 2 ≤ m) :
+    ∃ (r : Root) (i : ℕ), 1 ≤ i ∧ m = r.val ^ i := by
+  induction m using Nat.strong_induction_on with
+  | h m ih =>
+    by_cases h : ∀ c i : ℕ, m = c ^ i → i = 1
+    · exact ⟨⟨m,hm,h⟩, 1, le_rfl, (pow_one _).symm⟩
+    push Not at h
+    obtain ⟨c, i, rfl, hi⟩ := h
+    have hc := base_ge hm
+    have h2 : 1 < i := by
+      have : i ≠ 0 := by rintro rfl; simp at hm
+      omega
+    have lt : c < c ^ i := by simpa using Nat.pow_lt_pow_right (a := c) hc h2
+    obtain ⟨r,j,hj,rfl⟩ := ih c lt hc
+    exact ⟨r, j*i, Nat.mul_pos hj (by omega), (pow_mul _ _ _).symm⟩
+
+private theorem unique {r s : Root} {i j : ℕ} (hi : 1 ≤ i) (h : r.val ^ i = s.val ^ j) :
+    r = s ∧ i = j := by
+  obtain ⟨c,hr,hs⟩ := Nat.exists_eq_pow_of_pow_eq_pow (.inl (by omega)) h
+  rw [r.property.2 _ _ hr, pow_one] at hr
+  rw [s.property.2 _ _ hs, pow_one] at hs
+  have he : r = s := Subtype.ext (hr.trans hs.symm)
+  subst s
+  exact ⟨rfl, Nat.pow_right_injective r.property.1 h⟩

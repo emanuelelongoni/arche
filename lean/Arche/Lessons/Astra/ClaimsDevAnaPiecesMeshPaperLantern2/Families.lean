@@ -15,7 +15,7 @@ def error (u : E → ℝ) (A : E →L[ℝ] ℝ) (c : ℝ) (x : E) :=
   ‖gradient u x - gradient (fun y => A y + c) x‖
 
 structure Fits (p a b : E) (M : ℝ) (u : E → ℝ) (A : E →L[ℝ] ℝ) (c : ℝ) : Prop where
-  smooth : ∀ x ∈ triangle p a b, ContDiffAt ℝ 2 u x
+  smooth : ∀ x ∈ triangle p a b, DifferentiableAt ℝ u x ∧ DifferentiableAt ℝ (fderiv ℝ u) x
   hess : ∀ x ∈ triangle p a b, ∀ v w : E,
     |fderiv ℝ (fderiv ℝ u) x v w| ≤ M * ‖v‖ * ‖w‖
   corners : ∀ x ∈ vertices p a b, u x = A x + c
@@ -99,9 +99,9 @@ lemma slope (fit : Fits p a b M u A c) (hM : 0 ≤ M) (ha : 0 < ‖a‖) (hb : 0
     (x : E) (hx : x ∈ triangle p a b) :
     error u A c x ≤ 2 * M * diam (vertices p a b) / Real.sin γ := by
   have cv : Convex ℝ (triangle p a b) := convex_convexHull _ _
-  have du (y) (hy : y ∈ triangle p a b) := (fit.smooth y hy).differentiableAt (by norm_num)
+  have du (y) (hy : y ∈ triangle p a b) := (fit.smooth y hy).1
   have dd (y) (hy : y ∈ triangle p a b) : DifferentiableAt ℝ (fderiv ℝ u) y :=
-    ((fit.smooth y hy).fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+    (fit.smooth y hy).2
   have bound (y) (hy : y ∈ triangle p a b) : ‖fderiv ℝ (fderiv ℝ u) y‖ ≤ M := by
     apply ContinuousLinearMap.opNorm_le_bound _ hM
     intro v
@@ -194,3 +194,126 @@ lemma equal_safe : Safe equal := by
   have he := norm_sub_sq_real a b
   rw [ha,hb,hc] at he
   linarith
+
+def X : E →L[ℝ] ℝ := EuclideanSpace.proj 0
+def Y : E →L[ℝ] ℝ := EuclideanSpace.proj 1
+def valley (z : E) := X z * X z
+def tilt := (-1/4:ℝ) • Y
+
+lemma dv (z : E) :
+    HasFDerivAt valley (X z • X + X z • X) z := X.hasFDerivAt.mul X.hasFDerivAt
+
+lemma ddv (z : E) : HasFDerivAt (fderiv ℝ valley) (X.smulRight X + X.smulRight X) z := by
+  have e : fderiv ℝ valley = fun y => X y • X + X y • X := funext fun y => (dv y).fderiv
+  have d := (X.hasFDerivAt (x := z)).smul_const X
+  rw [e]
+  exact d.add d
+
+lemma valley_bound (z v w : E) :
+    |fderiv ℝ (fderiv ℝ valley) z v w| ≤ 2 * ‖v‖ * ‖w‖ := by
+  rw [(ddv z).fderiv]
+  change |X v * X w + X v * X w| ≤ _
+  rw [← two_mul,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<2),abs_mul,← mul_assoc]
+  have bd (y : E) : |X y| ≤ ‖y‖ := by rw [← Real.norm_eq_abs]; exact PiLp.norm_apply_le y 0
+  gcongr <;> apply bd
+
+lemma tilted (z : E) (k : ℝ) : 1/4 ≤ error valley tilt k z := by
+  let e : E := !₂[0,1]
+  have hn : ‖e‖ = 1 := by simp [e,EuclideanSpace.norm_eq,Fin.sum_univ_two]
+  have h := abs_real_inner_le_norm
+    (gradient valley z - gradient (fun y => tilt y + k) z) e
+  have ha : HasFDerivAt (fun y => tilt y + k) tilt z := tilt.hasFDerivAt.add_const k
+  rw [hn,mul_one,inner_sub_left,← (dv z).differentiableAt.hasGradientAt.fderiv_apply,
+    ← ha.differentiableAt.hasGradientAt.fderiv_apply,(dv z).fderiv,ha.fderiv] at h
+  have h0 : X e = 0 := rfl
+  have h1 : Y e = 1 := rfl
+  unfold error
+  norm_num [tilt,h0,h1,abs_div] at h ⊢
+  exact h
+
+/-- Here h denotes the entire base length, so the two base vertices have
+height h²/4, and the plane falls by h²/4 over the altitude h². -/
+lemma valley_example (h : ℝ) (hh : 0 < h) (hh' : h ≤ 1/2) :
+    ∃ p a b : E, flat h a b ∧ diam (vertices p a b) ≤ 2*h ∧
+      Fits p a b 2 valley tilt (h^2/4) ∧
+      ∀ x ∈ triangle p a b, 1/4 ≤ error valley tilt (h^2/4) x := by
+  let p : E := !₂[-h/2,0]
+  let a : E := !₂[h,0]
+  let b : E := !₂[h/2,h^2]
+  have ha : ‖a‖ = h := by simp [a,EuclideanSpace.norm_eq,Fin.sum_univ_two,Real.sqrt_sq hh.le]
+  have e : b - (1/2:ℝ) • a = !₂[0,h^2] := by
+    ext i
+    fin_cases i <;> simp [a,b] ; ring
+  have hb : ‖b - (1/2:ℝ) • a‖ = h^2 := by
+    rw [e]
+    simp [EuclideanSpace.norm_eq, Fin.sum_univ_two,Real.sqrt_sq (sq_nonneg h)]
+  have hb' : ‖b‖ ≤ h := by
+    have G := norm_le_norm_sub_add b ((1/2:ℝ) • a)
+    rw [hb,norm_smul,ha,Real.norm_of_nonneg (by norm_num)] at G
+    nlinarith
+  refine ⟨p,a,b,⟨ha,hb,?_⟩,size_bound ha.le hb' p,⟨?_,?_,?_⟩,fun x _ => tilted _ _⟩
+  · rw [e]
+    simp [a, PiLp.inner_apply,Fin.sum_univ_two]
+  · exact fun x _ => ⟨(dv x).differentiableAt,(ddv x).differentiableAt⟩
+  · exact fun x _ => valley_bound x
+  · intro x hx
+    change x 0 * x 0 = -1/4 * x 1 + h^2/4
+    rcases hx with rfl | rfl | h'
+    · simp [p]; ring
+    · simp [p,a]; ring
+    · rw [show x = p+b from h']
+      simp [p,b]; ring
+
+lemma not_safe : ¬ Safe flat := by
+  intro h
+  obtain ⟨δ,hδ,H⟩ := h 2 (by norm_num) (1/4) (by norm_num)
+  let t := min (δ/2) (1/2)
+  have ht : 0 < t := by unfold t; positivity
+  obtain ⟨p,a,b,hf,_,fit,err⟩ := valley_example t ht (min_le_right _ _)
+  have hp : p ∈ triangle p a b := subset_convexHull ℝ _ (by simp [vertices])
+  exact (not_lt_of_ge (err p hp)) (H t ht ((min_le_left _ _).trans_lt (by linarith))
+    p a b hf _ _ _ fit _ hp)
+
+open Filter Topology
+
+/-- Seen from the elevated vertex, the base subtends an angle tending to π. -/
+lemma flatten (a b : ℝ → E) (hf : ∀ h > 0, flat h (a h) (b h)) :
+    Tendsto (fun h => InnerProductGeometry.angle (a h - b h) (-(b h))) (𝓝[>] 0) (𝓝 π) := by
+  let f (h : ℝ) := Real.arccos ((4*h^2 - 1)/(4*h^2 + 1))
+  have hc : Continuous f := by unfold f; fun_prop (disch := intros; positivity)
+  have he : f 0 = π := by norm_num [f,Real.arccos_neg_one]
+  have hl : Tendsto f (𝓝[>] 0) (𝓝 π) := he ▸ hc.continuousWithinAt.tendsto
+  apply hl.congr'
+  filter_upwards [self_mem_nhdsWithin] with h hh
+  change 0 < h at hh
+  obtain ⟨ha,hb,ho⟩ := hf h hh
+  rw [inner_sub_right,real_inner_smul_right,real_inner_self_eq_norm_sq,ha] at ho
+  have hn := norm_sub_sq_real (b h) ((1/2:ℝ) • a h)
+  rw [hb,real_inner_smul_right,real_inner_comm (a h),norm_smul,ha,
+    Real.norm_of_nonneg (by norm_num)] at hn
+  have heq : ‖a h - b h‖ = ‖b h‖ := by
+    apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+    rw [norm_sub_sq_real,ha]
+    linarith
+  unfold f InnerProductGeometry.angle
+  rw [inner_neg_right,inner_sub_left,real_inner_self_eq_norm_sq,heq,norm_neg,← sq]
+  have hb' : ‖b h‖^2 = h^4 + h^2/4 := by linarith
+  rw [hb',sub_eq_zero.mp ho]
+  congr 1
+  field_simp
+  ring
+
+theorem certificate :
+    (∀ p a b M u A c, Fits p a b M u A c → 0 ≤ M → 0 < ‖a‖ → 0 < ‖b‖ →
+      0 < Real.sin (InnerProductGeometry.angle a b) → ∀ x ∈ triangle p a b,
+      error u A c x ≤ 2*M*diam (vertices p a b) / Real.sin (InnerProductGeometry.angle a b)) ∧
+    Safe right ∧ Safe obtuse ∧ ¬ Safe flat ∧ Safe equal ∧
+    (∀ a b : ℝ → E, (∀ h > 0, flat h (a h) (b h)) →
+      Tendsto (fun h => InnerProductGeometry.angle (a h - b h) (-(b h))) (𝓝[>] 0) (𝓝 π)) ∧
+    (∀ h : ℝ, 0 < h → h ≤ 1/2 → ∃ p a b : E, flat h a b ∧ diam (vertices p a b) ≤ 2*h ∧
+      Fits p a b 2 valley tilt (h^2/4) ∧ ∀ x ∈ triangle p a b, 1/4 ≤ error valley tilt (h^2/4) x) :=
+  ⟨fun _ a b _ _ _ _ fit hM ha hb => slope fit hM ha hb
+    (InnerProductGeometry.cos_angle_mul_norm_mul_norm a b).symm,
+    right_safe,obtuse_safe,not_safe,equal_safe,flatten,valley_example⟩
+
+end Arche.Lessons.Astra.ClaimsDevAnaPiecesMeshPaperLantern2.Families

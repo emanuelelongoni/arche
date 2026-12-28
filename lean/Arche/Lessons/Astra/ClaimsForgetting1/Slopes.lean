@@ -73,4 +73,77 @@ def right (o : Op) (a : Poly n) : Poly n := if o = .mul then a else if o = .sub 
 lemma chain (o : Op) (a b p : Poly n) (i : Fin n) :
     p * pderiv i (o.run a b) =
       p * left o b * pderiv i a + p * right o a * pderiv i b := by
-  cases o <;> simp [Op.run,left,right,pderiv_mul] <;> ring
+  cases o <;> simp [Op.run,left,right] <;> ring
+
+lemma remove_last (P : Prog (Fin n) ℝ s) (o : Op) (a b : Wire n s)
+    (w : Wire n (s+1) → Poly n) (i : Fin n) :
+    let p := w (.value (Fin.last s))
+    let u := fun c : Wire n s => w (c.lift 1)
+    total (P.step o a b) w i =
+      total P (credit (credit u a (p * left o (valOf P b))) b (p * right o (valOf P a))) i := by
+  dsimp only
+  rw [total_credit,total_credit,← add_assoc]
+  unfold total
+  rw [Fin.sum_univ_castSucc]
+  simp only [value_castSucc,value_last,chain,Src.lift,valOf]
+  simp only [add_assoc]
+  rfl
+
+lemma val_old (P : Prog (Fin n) ℝ s) (o : Op) (a b c : Wire n s) :
+    valOf (P.step o a b) (c.lift 1) = valOf P c := by
+  cases c with
+  | value j => exact value_castSucc _ _ _ _ _ _ _
+  | _ => rfl
+
+/-- Process the last instruction first. Two successive credits also handle
+an instruction with identical operands. Multiplication by ±1 is allowed,
+so exactly four instructions suffice for every kind of step. -/
+lemma unwind (P : Prog (Fin n) ℝ s) (v : I → Poly n) (Q : Prog I ℝ k)
+    (w : Wire n s → Poly n) (saved : ∀ a, Ready v Q (valOf P a))
+    (priced : ∀ a, Ready v Q (w a)) :
+    ∃ U : Prog I ℝ (k + 4*s), ∀ i, Ready v U (total P w i) := by
+  induction P generalizing k with
+  | nil =>
+    exact ⟨Q,fun i => by simpa [total] using priced (.input i)⟩
+  | @step s P o a b ih =>
+    let p := w (.value (Fin.last s))
+    let u := fun c : Wire n s => w (c.lift 1)
+    have old : ∀ c, Ready v Q (valOf P c) := fun c => by
+      rw [← val_old P o a b c]
+      exact saved _
+    have hl : Ready v Q (left o (valOf P b)) := by
+      unfold left
+      split
+      · exact old b
+      · simpa using constant v Q 1
+    have hr : Ready v Q (right o (valOf P a)) := by
+      unfold right
+      split
+      · exact old a
+      split
+      · simpa using constant v Q (-1)
+      · simpa using constant v Q 1
+    have hp : Ready v Q p := priced _
+    obtain ⟨A,ha,keep⟩ := credit_steps u a (fun c => priced _) hp hl
+    obtain ⟨B,hb,keep'⟩ := credit_steps _ b ha (keep _ hp) (keep _ hr)
+    obtain ⟨U,hu⟩ := ih B _ (fun c => keep' _ (keep _ (old c))) hb
+    rw [show k + 4*(s+1) = k+2+2+4*s by omega]
+    refine ⟨U,fun i => ?_⟩
+    rw [remove_last]
+    exact hu i
+
+theorem symbolic (P : Prog (Fin n) ℝ s) (a : Wire n s) :
+    ∃ Q : Prog (Wire n s) ℝ (4*s), ∃ out : Fin n → Src (Wire n s) ℝ (4*s),
+      ∀ i, (out i).read C (valOf P) (Q.value C (valOf P)) = pderiv i (valOf P a) := by
+  let w := credit (fun _ => 0) a 1
+  have hw : ∀ c, Ready (valOf P) .nil (w c) := by
+    intro c
+    simp only [w,credit,zero_add]
+    split
+    · simpa using constant (valOf P) .nil 1
+    · simpa using constant (valOf P) .nil 0
+  obtain ⟨U,hu⟩ := unwind P (valOf P) .nil w (fun c => ⟨.input c,rfl⟩) hw
+  rw [zero_add] at U hu
+  refine ⟨U,fun i => (hu i).choose,fun i => ?_⟩
+  rw [(hu i).choose_spec]
+  simp [w,total_credit,show total P (fun _ => 0) i = 0 by simp [total]]

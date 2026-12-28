@@ -58,6 +58,7 @@ private lemma transform : 𝓕 kernel = fun x => (cauchyPDFReal 0 1 x : ℂ) := 
     unfold a b
     ring_nf
     simp only [Complex.I_sq]
+    field_simp [hn]
     ring
 
 private lemma characteristic (t : ℝ) :
@@ -86,3 +87,68 @@ private lemma characteristic (t : ℝ) :
   push_cast
   rfl
 
+
+lemma cauchy_mass (s : Set ℝ) (hs : MeasurableSet s) :
+    cauchyMeasure 0 1 s = ENNReal.ofReal π⁻¹ * volume (arctan '' s) := by
+  have h := lintegral_deriv_eq_volume_image_of_monotoneOn hs
+    (fun x _ => (hasDerivAt_arctan' x).hasDerivWithinAt) (arctan_mono.monotoneOn s)
+  rw [cauchyMeasure_of_scale_ne_zero _ one_ne_zero, withDensity_apply _ hs, ← h,
+    ← lintegral_const_mul _ (by fun_prop)]
+  apply lintegral_congr
+  intro x
+  simp [cauchyPDF_def, cauchyPDFReal_def', ENNReal.ofReal_mul (by positivity : 0 ≤ π⁻¹)]
+
+def angles : Measure ℝ := ENNReal.ofReal π⁻¹ • volume.restrict (Ioo (-(π/2)) (π/2))
+
+lemma arctan_map : (cauchyMeasure 0 1).map arctan = angles := by
+  ext s hs
+  rw [Measure.map_apply continuous_arctan.measurable hs,
+    cauchy_mass _ (continuous_arctan.measurable hs), image_preimage_eq_inter_range,
+    range_arctan, angles, smul_apply, Measure.restrict_apply hs]
+  rfl
+
+def star (x : ℝ) : ℂ := (1+I*x)/(1-I*x)
+def turn (θ : ℝ) : ℂ := Complex.exp ((↑(2*θ) : ℂ)*I)
+
+lemma star_eq : star = turn ∘ arctan := by
+  funext x
+  have h (y : ℝ) : Complex.exp (↑(arctan y)*I) =
+      (1 + I*y) / ↑(√(1+y^2)) := by
+    rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin,
+      cos_arctan, sin_arctan]
+    push_cast
+    ring
+  have hz := h (-x)
+  rw [arctan_neg, Complex.ofReal_neg, neg_mul, Complex.ofReal_neg, mul_neg,
+    ← sub_eq_add_neg, neg_sq] at hz
+  have hn : (↑(√(1+x^2)) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (by positivity)
+  rw [Function.comp_apply, turn, show (↑(2*arctan x) : ℂ)*I =
+    ↑(arctan x)*I - -(↑(arctan x)*I) by push_cast; ring, Complex.exp_sub, h, hz, star,
+    div_div_div_cancel_right₀ hn]
+
+def avg {Ω : Type*} {n : ℕ} (X : Fin n → Ω → ℝ) (ω : Ω) := (∑ i, X i ω) / (n : ℝ)
+
+theorem certificate {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {n : ℕ} (hn : 0 < n) (X : Fin n → Ω → ℝ) (hm : ∀ i, Measurable (X i))
+    (hi : iIndepFun X P) (hd : ∀ i, P.map (X i) = cauchyMeasure 0 1) :
+    P.map (avg X) = cauchyMeasure 0 1 ∧ P.map (star ∘ avg X) = angles.map turn := by
+  have hs : Measurable (fun ω => ∑ i, X i ω) := by fun_prop
+  have hav : P.map (avg X) = cauchyMeasure 0 1 := by
+    apply Measure.ext_of_charFun
+    funext t
+    unfold avg; simp only [div_eq_inv_mul]
+    rw [charFun_map_mul_comp hs.aemeasurable, hi.charFun_map_fun_sum_eq_prod
+      (fun i => (hm i).aemeasurable)]
+    simp only [hd, Finset.prod_const, Finset.card_univ, Fintype.card_fin, Pi.pow_apply,
+      characteristic, ← Complex.ofReal_pow, ← Real.exp_natCast_mul]
+    have hp : (0:ℝ) < n := by positivity
+    rw [abs_mul, abs_inv, abs_of_pos hp, show (n:ℝ) * -((n:ℝ)⁻¹ * |t|) = -|t| by field_simp]
+  refine ⟨hav, ?_⟩
+  have hmav : Measurable (avg X) := by unfold avg; fun_prop
+  have hturn : Measurable turn := by unfold turn; fun_prop
+  rw [star_eq, ← Measure.map_map (hturn.comp continuous_arctan.measurable) hmav, hav,
+    ← Measure.map_map hturn continuous_arctan.measurable, arctan_map]
+
+end
+
+end Arche.Lessons.Astra.ClaimsAveragesSettle1.Pointer

@@ -8,7 +8,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasur
 def Tail (P : Measure Ω) (X : Ω → ℕ) : Prop :=
   ∀ k : ℕ, 0 < k → P.real {ω | k ≤ X ω} = 1 / k
 
-def cap (b n : ℕ) : ℝ := min n b
+def cap (b n : ℕ) : ℝ := ↑(min n b : ℕ)
 
 lemma mc (b : ℕ) : Measurable (cap b) := measurable_of_countable _
 lemma lp {X : Ω → ℕ} (h : Measurable X) (b : ℕ) : MemLp (cap b ∘ X) 2 P :=
@@ -25,11 +25,11 @@ lemma mean {X : Ω → ℕ} (h : Measurable X) (t : Tail P X) (b : ℕ) :
     have ms : MeasurableSet s := measurableSet_le measurable_const h
     have eq (ω) : cap (b+1) (X ω) = cap b (X ω) + s.indicator (1 : Ω → ℝ) ω := by
       by_cases e : b+1 ≤ X ω
-      · simp [s,cap, e, min_eq_right (show b ≤ X ω by omega)]
-      · simp [s,cap,e,min_eq_left (show X ω ≤ b by omega),min_eq_left (show X ω ≤ b+1 by omega)]
+      · rw [indicator_of_mem (show ω ∈ s from e), cap, cap,min_eq_right e,min_eq_right (show b ≤ X ω by omega)]; simp
+      · rw [indicator_of_notMem (show ω ∉ s from e),cap,cap,min_eq_left (show X ω ≤ b+1 by omega),min_eq_left (show X ω ≤ b by omega),add_zero]
     simp_rw [eq]
-    rw [integral_add ((lp h b).integrable (by norm_num))
-      ((integrable_const (1 : ℝ)).indicator ms), integral_indicator_one ms, ih,
+    rw [integral_add (f := fun ω => cap b (X ω)) (g := s.indicator (1 : Ω → ℝ))
+      ((lp h b).integrable (by norm_num)) ((integrable_const (1 : ℝ)).indicator ms), integral_indicator_one ms, ih,
       t _ (by omega), harmonic_succ]
     simp [one_div]
 
@@ -81,3 +81,9 @@ theorem friends_average (h : ∀ i, Measurable (X i)) (t : Tail P (X 0))
   filter_upwards [(hw b).eventually (lt_mem_nhds hb)] with n hn
   exact le_trans (le_of_lt hn) (div_le_div_of_nonneg_right
     (Finset.sum_le_sum fun i _ => Nat.cast_le.mpr (min_le_left (X i ω) b)) (Nat.cast_nonneg _))
+#check ENNReal.summable_toReal
+#check summable_condensed_iff_of_nonneg
+#check Real.not_summable_one_div_natCast
+#check Real.not_summable_one_div_natCast_add_one
+#check ENNReal.tsum_le_tsum
+#check ENNReal.tsum_eq_iSup_nat

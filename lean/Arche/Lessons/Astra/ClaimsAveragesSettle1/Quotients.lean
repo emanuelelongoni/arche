@@ -59,7 +59,7 @@ private lemma shape (a : ℕ → ℕ) (n : ℕ) (ha : ∀ i < n, 0 < a i) :
       have := (rem_mem hx.1 (n+1)).1
       unfold mob
       field_simp
-      <;> ring
+      ring
     · intro t ht
       have bt : 1 < b+t := by linarith [ht.1]
       have pos : 0 < b+t := by linarith
@@ -68,7 +68,7 @@ private lemma shape (a : ℕ → ℕ) (n : ℕ) (ha : ∀ i < n, 0 < a i) :
       have eq : mob p r q s (b+t)⁻¹ = mob (p*b+r) p (q*b+s) q t := by
         unfold mob
         field_simp
-        <;> ring
+        ring
       rw [← eq]
       have d : digit (mob p r q s (b+t)⁻¹) n = a n := by
         rw [digit,rx,inv_inv,Nat.floor_eq_iff pos.le]
@@ -101,8 +101,8 @@ private lemma length {p r q s L : ℝ} (hq : 0 < q) (hs : 0 ≤ s)
     · apply cont.image_uIcc_of_monotoneOn
       rw [uIcc_of_le hl.le]
       intro a ha b hb ab
-      rw [show f a = _ from (rfl : f a = (p+r*a)/(q+s*a)),
-        show f b = _ from (rfl : f b = (p+r*b)/(q+s*b)), div_le_div_iff₀ (pos a ha) (pos b hb)]
+      change (p+r*a)/(q+s*a) ≤ (p+r*b)/(q+s*b)
+      rw [div_le_div_iff₀ (pos a ha) (pos b hb)]
       linarith only [mul_nonneg h (sub_nonneg.mpr ab)]
     · apply cont.image_uIcc_of_antitoneOn
       rw [uIcc_of_le hl.le]
@@ -155,7 +155,6 @@ theorem next_quotient (a : ℕ → ℕ) (n k : ℕ) (ha : ∀ i < n, 0 < a i) (h
   rw [tail,len,mul_one]
   have ratio : (k:ℝ)⁻¹/(q*(q+s*(k:ℝ)⁻¹))/(1/(q*(q+s))) = (q+s)/(k*q+s) := by
     field_simp
-    <;> ring
   rw [ratio]
   refine ⟨by positivity,?_ ,?_⟩
   · rw [div_le_div_iff₀ pk (by positivity)]

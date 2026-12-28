@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode, type RefObject } from "react";
-import { clamp } from "./numbers";
+import { clamp, gcd } from "./numbers";
 
 const ARROWS: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 };
 /** Arrow keys as steps up and down, and whether it was one of the two upright ones. */
@@ -140,4 +140,19 @@ export function kept<T extends object>(first: T) {
         () => first,
       ),
   };
+}
+
+/** A fraction in lowest terms. */
+export function Frac({ n, d }: { n: number; d: number }) {
+  const g = gcd(n, d) * Math.sign(d);
+  const [p, q] = [n / g, d / g];
+  if (q === 1) return <>{signed(p)}</>;
+  return (
+    <>
+      {p < 0 && "−"}
+      <span className="fr">
+        <sup>{Math.abs(p)}</sup>⁄<sub>{q}</sub>
+      </span>
+    </>
+  );
 }

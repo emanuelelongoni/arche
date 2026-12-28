@@ -108,7 +108,7 @@ export default function OwnMap({ show = "fibres" }: { show?: "fibres" | "after" 
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.m === m && g.f.join() === f.join())} on={(i) => own.set({ f: GIVEN[i].f, m: GIVEN[i].m })} label="A map to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox={`0 0 ${W} 306`} className="art" role="img" aria-label={n ? f.map((v, i) => `${LETTERS[i]} goes to ${v + 1}`).join(", ") : "No arrows"}>
+        <svg ref={svg} viewBox={`0 0 ${W} 306`} className="art" role="group" aria-label={n ? f.map((v, i) => `${LETTERS[i]} goes to ${v + 1}`).join(", ") : "No arrows"}>
           {f.map((v, i) => {
             const [x, y, up] = [spread(i, n), spread(v, m), used(i)];
             // The heads that arrive at one point stand side by side.
@@ -143,6 +143,8 @@ export default function OwnMap({ show = "fibres" }: { show?: "fibres" | "after" 
                 x={spread(i, n)}
                 y={TOP}
                 now={v + 1}
+                min={1}
+                max={m}
                 kind="a"
                 label={`Where ${LETTERS[i]} goes`}
                 move={(x) => send(i, Math.round((x - spread(0, m)) / 104))}

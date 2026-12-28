@@ -80,20 +80,23 @@ function Everywhere({ rule, N }: { rule: Rule; N: number }) {
   const same = near(mine, UNBIASED);
   /** The drawing ends at this quotient. */
   const top = 2.4;
-  const outside = SIZES.slice(1).every((n) => against(n) > top);
+  const outside = SIZES.slice(1).every((n) => against(n) > top + 1e-9);
   return (
     <div className="duo">
-      <svg viewBox="0 0 600 300" className="art" role="img" aria-label="The mean squared error of your averaged rule divided by that of 1.25 times the largest ticket minus 1, for boxes with 5 to 60 tickets">
+      <svg viewBox="0 -30 600 330" className="art" role="img" aria-label="The mean squared error of your averaged rule divided by that of 1.25 times the largest ticket minus 1, for boxes with 5 to 60 tickets">
         <path className="axis" d="M34 250H580M34 250V20" />
         <path className="guide" d={`M${X(N)} 250V20`} />
         <path className="pb-line pb-line--other" d={`M${X(4)} ${Y(1)}H${X(60)}`} />
-        <path className="pb-line" d={graph(against, 5, 60, X, Y, 0, top, 55)} />
+        {/* The whole curve, cut at the top of the drawing: a part between two sizes stays visible, also if only one of them lies below. */}
+        <svg x={0} y={Y(top) - 3} width={600} height={255 - Y(top)} viewBox={`0 ${Y(top) - 3} 600 ${255 - Y(top)}`}>
+          <path className="pb-line" d={graph(against, 5, 60, X, Y, 0, Infinity, 55)} />
+        </svg>
         {[4, 20, 40, 60].map((n) => (
           <text key={n} x={X(n)} y={288}>
             {n}
           </text>
         ))}
-        <text x={52} y={34} data-start="">
+        <text x={34} y={3} data-start="">
           quotient of the errors, up to {top}
         </text>
         {outside && (

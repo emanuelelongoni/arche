@@ -19,7 +19,8 @@ theorem certificate {R : ℝ} (hr : 0 < R) {a b c : Vec}
   have hc : det c a b ≠ 0 := by rw [det_cycle]; exact hb
   rw [whole,(lune hr ha).2,(lune hr hb).2,(lune hr hc).2,(girard hr li).2.2.2.2.2.2]
   unfold degrees
-  split_ands <;> field_simp <;> ring
+  split_ands <;> field_simp
+  ring
 
 end
 end Arche.Lessons.Astra.ClaimsRotations1.Lunes

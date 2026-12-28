@@ -14,8 +14,10 @@ piles:
     answer: [9, 6, 4]
     explanation: 'Two neighbours of radius $r$ are seen from the centre under an angle of at least $\theta$, where $\sin\frac\theta2 = \frac r{1 + r}$. For the three radii $\theta$ is about $38.9^\circ$, exactly $60^\circ$, and about $83.6^\circ$. It fits $9$, $6$ and $4$ times into $360^\circ$, and of these three sizes only the equal coins leave nothing over.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoPackingTouchingAThirteenthBall2/Coins.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall2.Coins.other_sizes
+      scope: "For arbitrary plane centres gives finiteness and sharp bounds 9, 6 and 4 with attaining regular polygons. Proves the angle formula, rounded degree values and slack."
   - id: dev.geo.packing.touching.a-thirteenth-ball/five-coins
     marks: {purpose: angles-round-a-coin, capability: explain, about: [x.geo.packing.six], needs: [], world: plane, load: 1, belief: Coins that touch one coin are always held in place.}
     form: yesno
@@ -23,8 +25,10 @@ piles:
     answer: true
     explanation: 'Put the five at equal distances, $72^\circ$ apart. A sixth coin needs $60^\circ$ on both sides, so a gap of $120^\circ$. There is enough room in all, but it is not in one place.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoPackingTouchingAThirteenthBall2/Coins.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall2.Coins.five_coins
+      scope: "Constructs a regular pentagon of five nonoverlapping tangent coins and proves every further tangent centre is too close to some vertex."
 - name: caps
   title: Room on a sphere
   show: 2
@@ -43,8 +47,10 @@ piles:
     answer: 2
     explanation: 'Fourteen caps have less area than the sphere, but round caps leave gaps between them, and the gaps may need more than what is left. Area can only exclude: it shows that fifteen are too many.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoPackingTouchingAThirteenthBall2/Caps.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall2.Caps.fourteen_by_area
+      scope: "Relates rays, open caps and ball interiors in both directions. Computes the area fraction and area bound of fourteen, then rules out fourteen with the three-dimensional kissing bound."
   - id: dev.geo.packing.touching.a-thirteenth-ball/rolled-too-far
     marks: {purpose: test-by-scalar-product, capability: apply, about: [geo.packing.false-twelve-one-way], needs: [], world: space, load: 2, belief: The twelve balls can be rolled on without end.}
     form: yesno
@@ -52,8 +58,10 @@ piles:
     answer: true
     explanation: 'The vectors $(0, 1, 2)$ and $(0, -1, 2)$ have the length $\sqrt5$ and the scalar product $3$. So the cosine of their angle is $\frac35$, which is more than $\frac12$, and the angle is only about $53^\circ$.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoPackingTouchingAThirteenthBall2/Rolled.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall2.Rolled.certificate
+      scope: "Checks the given directions, dot product, norms, cosine, angle within half a degree of 53 degrees and actual open-ball overlap of the two indicated touching balls."
 - name: scores
   title: Which scores are fair
   show: 2
@@ -70,8 +78,10 @@ piles:
     answer: [0, 2]
     explanation: 'For $t$ the sum is $\bigl|\sum x_i\bigr|^2$. For $t^3$ it is a sum of squares too: with the coordinates $x_{i1}, x_{i2}, x_{i3}$ of $x_i$ it is the sum of $\bigl(\sum_i x_{ia}x_{ib}x_{ic}\bigr)^2$ over all $a, b, c$. For $t - \frac12$ two opposite points give $0 - 4 \cdot \frac12 = -2$. For $\frac13 - t^2$ one point gives $-\frac23$.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoPackingTouchingAThirteenthBall2/Scores.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall2.Scores.never_negative
+      scope: "For all finite families in real three-space proves both sums of squares identities and nonnegativity. Exhibits antipodal and singleton unit configurations giving the two negative scores."
   - id: dev.geo.packing.touching.a-thirteenth-ball/wide-angles
     marks: {purpose: use-the-bound, capability: apply, about: [geo.packing.delsarte], needs: [], world: space, load: 2, belief: The bound needs a complicated polynomial.}
     form: numbers
@@ -80,8 +90,10 @@ piles:
     answer: [2, 3, 4]
     explanation: 'For $t \le -s$ the score is not positive, and $f = s + P_1$ has the coefficients $c_0 = s$ and $c_1 = 1$. So the bound is $\frac{1 + s}s = 1 + \frac1s$. It is attained by two opposite points, by three on a great circle, and by the corners of a regular tetrahedron.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoPackingTouchingAThirteenthBall2/Scores.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall2.Scores.wide_angles
+      scope: "Proves finiteness and the general score bound for any positive s on the unit sphere in three-space. Antipodes, an equatorial triangle and a regular tetrahedron attain the three bounds."
 - name: behind
   title: The place behind
   show: 2
@@ -96,8 +108,10 @@ piles:
     answer: [1, 3, 4]
     explanation: 'Two points closer than $30^\circ$ to $p$ are less than $60^\circ$ apart. Three points at $36^\circ$, evenly round $p$, are more than $60^\circ$ apart, and four closer than $45^\circ$ are impossible. At exactly $45^\circ$ four points at right angles round $p$ have the scalar products $\frac12$ and $0$. If one point lies at $p$ itself, all others are at least $60^\circ$ away. Of five others, some two would have directions less than $90^\circ$ apart, and then a scalar product greater than $\frac12$.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoPackingTouchingAThirteenthBall2/Near.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall2.Near.certificate
+      scope: "For any unit pole, sharp maxima 1, 3 and 4 for the open thirty, open forty-five and closed forty-five degree caps. Exhibits the pole, a triangle at thirty-six degrees and a square on the boundary."
   - id: dev.geo.packing.touching.a-thirteenth-ball/a-smaller-average
     marks: {purpose: compare-rows-with-the-average, capability: apply, about: [geo.packing.twelve-in-space], needs: [], world: space, load: 1, belief: Any polynomial with these signs excludes the thirteenth ball.}
     form: choice
@@ -105,10 +119,12 @@ piles:
     options: ['$N \le 12$', '$N \le 13$', '$N \le 14$, and no better bound', 'nothing']
     notes: ['What is $13 \cdot 100$?', '', 'Divide $1365$ by $100$.', 'Compare the two estimates of the sum of all scores.']
     answer: 1
-    explanation: 'From $100N^2 < 1365N$ we get $N < 13.65$, so $N \le 13$. The thirteenth ball is excluded only if the bound for a row is at most thirteen times the average that is needed. With $105$ this is exactly so.'
+    explanation: 'If there is at least one ball, then $100N^2 < 1365N$, so $N < 13.65$ and $N \le 13$. The thirteenth ball is excluded only if the bound for a row is at most thirteen times the average that is needed. With $105$ this is exactly so.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoPackingTouchingAThirteenthBall2/Average.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall2.Average.certificate
+      scope: "The row and total hypotheses alone give N at most 13, with constant polynomial 100 possible at 13. Proves the exact cutoff for excluding 13 and the bound of 12 with coefficient 105, including the empty case."
 - name: zeros
   title: Nothing lost
   show: 2
@@ -124,8 +140,10 @@ piles:
     answer: 2
     explanation: 'If the bound is attained, the scores of different points add up to $0$, and none is positive. So each is $0$, and every scalar product is a zero of $f$. The angles are $90^\circ$ and $180^\circ$.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoPackingTouchingAThirteenthBall2/Angles.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall2.Angles.certificate
+      scope: "Derives the bound 2n in any positive dimension n, and zero off-diagonal scores at equality with the two possible scalar products and angles. Both occur on the square."
   - id: dev.geo.packing.touching.a-thirteenth-ball/sees-of-two-kinds
     marks: {purpose: count-in-dimension-eight, capability: apply, about: [geo.packing.delsarte], needs: [], world: dimension eight, load: 2, belief: All balls next to a ball are of the same kind as it.}
     form: numbers
@@ -134,5 +152,7 @@ piles:
     answer: [24, 32]
     explanation: 'A vector of the first kind must have a $1$ at one of the first two places and $0$ at the other. That leaves $2 \cdot 6 \cdot 2 = 24$. One of the second kind must begin with $\frac12, \frac12$. The other six signs have an even number of minus signs, so there are $2^5 = 32$. Together these are the $56$ balls at $60^\circ$.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoPackingTouchingAThirteenthBall2/Kinds.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall2.Kinds.certificate
+      scope: "Counts the two families of distinct E8 roots separately at scalar product one with the specified vector. Of the 112 integer roots 24 qualify, and of the 128 half-integer roots 32 qualify, for a total of 56."

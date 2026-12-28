@@ -146,7 +146,7 @@ One could now hope for more. Let $f$ be continuous and $f(0) = 0$. Then near $0$
 
 Look at the weight. [We know][^weight] that $S_Nf(0)$ is an average of the values $f(t)$ with the weight $D_N(t)$.
 
-[^weight]: $S_Nf(x) = \int_{-1/2}^{1/2}f(x - t)D_N(t)\,dt$ with $D_N = e_{-N} + \dots + e_N$. The weight has negative parts. [Can a function hide from all waves?](/read/dev.ana.fourier.unique.invisible-to-powers)
+[^weight]: $S_Nf(x) = \int_{-1/2}^{1/2}f(x - t)D_N(t)\,dt$ with $D_N = e_{-N} + \dots + e_N$. For $N \ge 1$ the weight has negative parts. [Can a function hide from all waves?](/read/dev.ana.fourier.unique.invisible-to-powers)
 
 :::pause
 Collapse the sum: what is $(e_1 - 1)D_N$? Find a formula for $D_N(t)$ with two sines.
@@ -186,7 +186,7 @@ We have
 
 $$S_Nf(0) = \int_0^{1/2}\frac{\varphi(t)}{\sin\pi t}\sin((2N + 1)\pi t)\,dt .$$
 
-Let $\varepsilon > 0$. The part from $0$ to $\eta$ is at most $\int_0^\eta\frac{|\varphi(t)|}{2t}\,dt$, whatever $N$ is. As the integral in the condition is finite, this is less than $\varepsilon$ for a small $\eta$. Fix this $\eta$. On $[\eta, \frac12]$ the quotient is continuous, and it does not depend on $N$. So the second part tends to $0$, because fast waves average out. For large $N$ the whole is less than $2\varepsilon$.
+Let $\varepsilon > 0$. The absolute value of the part from $0$ to $\eta$ is at most $\int_0^\eta\frac{|\varphi(t)|}{2t}\,dt$, whatever $N$ is. As the integral in the condition is finite, this is less than $\varepsilon$ for a small $\eta$. Fix this $\eta$. On $[\eta, \frac12]$ the quotient is continuous, and it does not depend on $N$. So the second part tends to $0$, because fast waves average out. For large $N$ the absolute value of the whole is less than $2\varepsilon$.
 :::
 
 So the sums come back at a corner: there $|f(x + t) - f(x)| \le C|t|$. They come back for $\sqrt{|t|}$, which rises vertically. For our example this answers the question at $x = \frac14$.

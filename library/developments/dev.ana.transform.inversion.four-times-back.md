@@ -66,7 +66,7 @@ And if one multiplies $f(x)$ by a wave $e^{2\pi iax}$, the exponents add up, and
 
 The last two lines are almost the same, with the two sides exchanged. It looks as if $f$ and $\hat f$ were partners with equal rights. This also shows that [$\hat f$ is again in $\mathcal S$][^again].
 
-[^again]: Up to a constant $\xi^k\hat f^{(m)}(\xi)$ is the transform of the $k$th derivative of $x^mf(x)$. This is a function in $\mathcal S$, and a transform is always bounded, by $\int|f|$.
+[^again]: Up to a constant $\xi^k\hat f^{(m)}(\xi)$ is the transform of the $k$th derivative of $x^mf(x)$. This derivative is a function $g$ in $\mathcal S$, and $|\hat g(\xi)| \le \int|g|$ for all $\xi$.
 
 ## The function that stays
 
@@ -122,13 +122,13 @@ Let $f$ be in $\mathcal S$, and
 $$I_\varepsilon(x) = \int\hat f(\xi)e^{2\pi i\xi x}e^{-\pi\varepsilon^2\xi^2}\,d\xi .$$
 
 1. Put in the definition of $\hat f$ and exchange the integrals. Now this is allowed. What is the inner integral?
-2. Show that $I_\varepsilon(x)$ is an average of values of $f$, with a positive weight. Where is the weight large?
+2. Show that $I_\varepsilon(x)$ is an average of values of $f$, with a positive weight. Where does nearly all of the weight lie?
 3. Let $\varepsilon \to 0$ on both sides.
 +++ hint
 The inner integral is the transform of the bell $e^{-\pi\varepsilon^2\xi^2}$, taken at the point $y - x$.
 +++
 1. $I_\varepsilon(x) = \int f(y)\Bigl(\int e^{-\pi\varepsilon^2\xi^2}e^{-2\pi i\xi(y - x)}\,d\xi\Bigr)dy$. The inner integral is $\frac1\varepsilon e^{-\pi(y - x)^2/\varepsilon^2}$, a narrow bell. The exchange is allowed because the integral of $|f(y)|e^{-\pi\varepsilon^2\xi^2}$ over the plane is finite.
-2. The weight $\frac1\varepsilon e^{-\pi(y - x)^2/\varepsilon^2}$ is positive, and its integral over all $y$ is $1$. It is large only where $|y - x|$ is about as small as $\varepsilon$, or smaller. With $y = x + \varepsilon t$ we get
+2. The weight $\frac1\varepsilon e^{-\pi(y - x)^2/\varepsilon^2}$ is positive, and its integral over all $y$ is $1$. Nearly all of it lies where $|y - x|$ is at most a few times $\varepsilon$: from $x - C\varepsilon$ to $x + C\varepsilon$ the area is $\int_{-C}^Ce^{-\pi t^2}\,dt$, for every $\varepsilon$, and this is as close to $1$ as one likes, if $C$ is large. With $y = x + \varepsilon t$ we get
 
   $$I_\varepsilon(x) = \int f(x + \varepsilon t)e^{-\pi t^2}\,dt .$$
 3. On the right $f(x + \varepsilon t) \to f(x)$ for each $t$. As $f$ is bounded, the values for large $|t|$ add little, for all $\varepsilon$ at once. So the right side tends to $f(x)\int e^{-\pi t^2}dt = f(x)$. On the left the factor tends to $1$, and $|\hat f|$ has a finite integral, so again the parts far out do not matter. The left side tends to $\int\hat f(\xi)e^{2\pi i\xi x}\,d\xi$.
@@ -190,11 +190,11 @@ For part 2 compare $f$ with a multiple of the bell $\gamma$ that has the same va
 
 [^divide]: Near $a$ one has $g(x) = \int_0^1f'(a + t(x - a))\,dt$, and this has derivatives of all orders. Away from $a$ one divides by $x - a$, and $g$ falls as fast as $f$.
 
-So the way back is right because *nothing else is possible*. Whatever respects both multiplying and differentiating is a number, and one test function tells us which.
+So the way back is right because *nothing else is possible*. Every complex-linear map from $\mathcal S$ to itself that respects both multiplying and differentiating multiplies by a number, and one test function tells us which.
 
 ::proofs two-proofs
 
-Which of the two proofs is better? The first one works for more functions, also for some that are not smooth. The second shows where the theorem comes from. In quantum mechanics the multiplication by $x$ stands for the position of a particle, and the derivative, up to a factor, for its momentum. Then the exercise says: what commutes with position and momentum is only a number.
+Which of the two proofs is better? The first one works for more functions, also for some that are not smooth. The second shows where the theorem comes from. In quantum mechanics the multiplication by $x$ stands for the position of a particle, and the derivative, up to a factor, for its momentum. Then the exercise says: a complex-linear map that commutes with position and momentum only multiplies by a number.
 
 ## Lengths stay
 
@@ -282,7 +282,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Shifting becomes a factor, differentiating becomes multiplying, narrow becomes wide.
 - The way back is the same integral with the other sign. Twice gives the mirror image, four times the function.
 - If the inner integral has no value, damp the outer formula. Then narrow bells with the area $1$ give $f(x)$ in the limit, and for the other side one must show that the damping may be taken away.
-- What commutes with multiplying by $x$ and with differentiating is only a number.
+- A complex-linear map on Schwartz functions that commutes with multiplying by $x$ and with differentiating only multiplies by a number.
 - Lengths and angles stay the same. The bell stays what it is.
 :::
 

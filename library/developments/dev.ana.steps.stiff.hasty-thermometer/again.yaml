@@ -14,10 +14,12 @@
     So it is unbounded for $h\lambda \to -\infty$. If $|\lambda|h$ is too large, the calculated values grow while the solution dies out.
 - part: "Ask at the other end"
   ask: >-
-    What does the implicit method keep from the law, and what follows for its error?
+    Let $\langle f(t, x) - f(t, w), x - w\rangle \le 0$ for all $t$, $x$ and $w$. What does the implicit method keep from such a law, and what
+    follows for its error?
   say: >-
-    If two solutions never move apart, two calculations in implicit steps do not either, however large the step is, as long as the equations have solutions. So old errors do not grow, and the errors
-    of the single steps only add up: at most $\frac{tM}{2}h$, if $\|y''\| \le M$. The price is an equation to solve in each step.
+    Two calculations in implicit steps with the same times never move apart, however large the steps are, whenever their equations have
+    solutions. So old errors do not grow, and the errors of the single steps only add up. If the calculation begins exactly on a solution with
+    $\|y''\| \le M$, its error at the time $t = kh$ is at most $\frac{tM}{2}h$. The price is an equation to solve in each step.
 - part: "Halfway"
   ask: >-
     The trapezium rule has the higher order. In what is the implicit method better?

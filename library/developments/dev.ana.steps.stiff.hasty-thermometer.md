@@ -122,7 +122,7 @@ That is the first part. It does not say that the equation for $x$ [has a solutio
 
 Compare this bound with the usual one for Euler's method. There the factor $e^{Lt}$ appears, and here $L$ would be $1000$. Now neither $L$ nor any exponential is in the bound. The [size of $f$ does not matter][^second], only how much the solution bends.
 
-[^second]: At the very start our solution bends strongly, since it rushes from $0$ to $1$. From the time $0.02$ on this no longer counts, and there $M$ can be taken near $1$. An error that the calculation has at that time cannot grow, as the theorem says, and here each step even divides it by $1 + 1000h$.
+[^second]: At the very start our solution bends strongly, since it rushes from $0$ to $1$. From the time $0.02$ on this no longer counts, and there $M$ can be taken near $1$. An error that the calculation has at that time cannot grow, as the theorem says, and here each step even divides it by $1 + 1000h$, before the step adds its own small error.
 
 [^jump]: If $f$ jumps, there may be none. Let $f(x) = 1$ for $x < 0$ and $f(x) = -1$ for $x \ge 0$. This function decreases, but with $z = 0$ and $h = 1$ no $x$ satisfies $x = f(x)$.
 

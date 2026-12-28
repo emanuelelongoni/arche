@@ -2,7 +2,7 @@ import Mathlib
 
 namespace Arche.Lessons.Astra.ClaimsPrimesFirst1.Binary
 
-open Polynomial UniqueFactorizationMonoid
+open Polynomial UniqueFactorizationMonoid Finset
 
 /-- Each coefficient is one digit, with the units digit at index zero. -/
 abbrev Word := Polynomial (ZMod 2)
@@ -52,7 +52,7 @@ lemma unique (a : Word) (ha : a ≠ 0) :
 
 theorem certificate :
     (∀ (a b : Word) (n : ℕ), (a+b).coeff n = a.coeff n + b.coeff n ∧
-      (a*b).coeff n = ∑ x ∈ Finset.antidiagonal n, a.coeff x.1 * b.coeff x.2) ∧
+      (a*b).coeff n = ∑ x ∈ antidiagonal n, a.coeff x.1 * b.coeff x.2) ∧
     (∀ a b : Word, a ≠ 0 → b ≠ 0 → (a*b).natDegree = a.natDegree + b.natDegree) ∧
     (∀ a b : Word, b ≠ 0 → ∃ q r : Word, a = q*b + r ∧ (r = 0 ∨ r.natDegree < b.natDegree)) ∧
     (∀ p a b : Word, IsWordPrime p → p ∣ a*b → ¬ p ∣ a → p ∣ b) ∧

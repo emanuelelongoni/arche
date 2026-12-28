@@ -33,3 +33,5 @@ The texts and the proofs as they stand are our own. The ideas come from these pl
 - R. Boppana, "A useful inequality for the binary entropy function", [arXiv 2301.09664](https://arxiv.org/abs/2301.09664). A proof of the inequality in one variable by calculus.
 - M. Krishnapur, Y. Peres, "Recurrent graphs where two independent random walks collide finitely often", [arXiv math/0406487](https://arxiv.org/abs/math/0406487). The theorem on the comb, and that the mean is infinite. Their proof cuts time and height into blocks; ours gives each meeting a weight.
 - P. Erdős, "Some asymptotic formulas in number theory", *Journal of the Indian Mathematical Society* 12 (1948), 75–78. Known to us from later papers only; the article itself was not opened. The proof in the entry does not use it.
+
+The reading `dev.prob.walks.comb.last-meeting` tells the proof about the two walkers, with drills and a tool. It is the tangent `do-two-walkers-meet-again` of the inquiry `walks`.

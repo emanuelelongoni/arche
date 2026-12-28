@@ -199,3 +199,30 @@ readings:
       marked. Say that in about one year out of ten the last tie comes in the first nine days, since $\frac2\pi\arcsin\sqrt{9/365}\approx0.100$. The limit theorem may be folded after its first step, but tell its trick, that the two ends
       of the bath have the same weight, so that one need not look into them. Close with x.prob.walks.time-ahead, where the time ahead has the same law as the last tie, and with its last part: in ten tosses at least eight belong to one
       player with a chance of $76.6\%$.
+
+  - id: do-two-walkers-meet-again
+    exists: dev.prob.walks.comb.last-meeting
+    question: Do two walkers meet again and again?
+    role: tangent
+    answer: >-
+      On the line and in the square grid they do, since the difference of two walkers is a walk that surely comes home. On the comb each of the two still surely comes home again and again, and yet they surely meet only finitely often.
+      Their mean number of meetings is infinite there, because meetings high up in a tooth come in crowds.
+    opening: >-
+      Pólya kept meeting the same young couple on his walks in the woods, and he asked how likely this is when nobody has a plan. On squared paper two walkers meet again and again. Now close all streets from east to west except one avenue.
+      Each walker still surely comes home. Will the two still meet for ever?
+    able:
+      - say why an infinite mean number of meetings does not show that there are infinitely many
+      - prove that something surely stops by giving each occurrence a weight
+      - see the height of a walker on the comb as the distance of a fair walk from a gate
+    needs:
+      walks/does-it-return: The chance of a fair walk to be at one place, and how long it waits for the first step across.
+      walks/how-often-home: The mean number of visits, and why the walk begins afresh at each of them.
+      walks/can-closed-streets-lose-him: Closing streets does not make a certain return uncertain.
+    atoms: [prob.walks.comb, prob.walks.gate]
+    shows:
+      proofs: [prob.walks.comb.proof, prob.walks.gate.proof]
+      refutes: [prob.walks.false-meet-again]
+    note: >-
+      The wrong turn is the infinite mean. It is computed first and looks like a proof, and a random number of presents shows that it is none. The tool then shows where the mean comes from: two walkers who meet at the height $h$ meet
+      about $h$ times before one of them can see the avenue. With the weight $\frac1h$ for each meeting every crowd counts about the same. The theorem is due to M. Krishnapur and Y. Peres (2004), who count blocks of time and height.
+      The proof here uses the weights instead. Close with x.prob.walks.places-alike.

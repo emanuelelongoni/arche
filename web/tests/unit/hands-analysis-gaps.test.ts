@@ -215,7 +215,7 @@ test("best approximation: the levelled error is a bound from below, and the tabl
         assert.ok(Math.abs(h) >= before - 1e-9);
         before = Math.abs(h);
         const all = tops((x) => f(x) - p(x), [0, 1]);
-        done = Math.max(...all.map((t) => Math.abs(t.e))) - before < 5e-5;
+        done = Math.max(...all.map((t) => Math.abs(t.e))) * 0.995 < before;
         const next = choose(all, n + 2);
         assert.ok(next);
         at = next;

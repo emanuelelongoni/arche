@@ -5,16 +5,16 @@
     twice. For a convex or concave curve join the ends by a line, and push the line halfway to the place where the curve is furthest away.'
 - part: When nothing can be improved
   ask: By what does one recognise the best polynomial of degree at most $n$, and why is there only one?
-  say: 'Its greatest error is reached at $n + 2$ points or more, with alternating signs. A better polynomial would differ from it by a polynomial with $n + 1$ zeros. If the signs change at most $n$ times,
+  say: 'Unless the function is itself such a polynomial, its greatest error is reached at $n + 2$ points or more, with alternating signs. A better polynomial would differ from it by a polynomial with $n + 1$ zeros. If the signs change at most $n$ times,
     a small multiple of a polynomial with these changes of sign repairs the error. For two best ones the middle is best too, and at its $n + 2$ worst points all three agree.'
 - part: Level the errors
   ask: How do $n + 2$ values of a function give a bound that holds for all polynomials of degree at most $n$ together?
-  say: 'Add the values with alternating signs and with the weights $\lambda_k$, the products of the $\frac1{|t_k - t_j|}$. A polynomial of degree at most $n$ gives $0$. So the sum, divided by the sum of the weights, is at most
+  say: 'Add the values with alternating signs and with the weights $\lambda_k$, the products of the $\frac1{|t_k - t_j|}$. A polynomial of degree at most $n$ gives $0$. So the size of the sum, divided by the sum of the weights, is at most
     the greatest error of any such polynomial.'
 - part: The smallest wave
-  ask: Which polynomial of degree $n$ with the first coefficient $1$ stays smallest on $[-1, 1]$, and why?
+  ask: Which polynomial of degree $n$ with the leading coefficient $1$ stays smallest on $[-1, 1]$, and why?
   say: 'It is $2^{1-n}T_n$, where $T_n(\cos\varphi) = \cos n\varphi$. It is alternately $2^{1-n}$ and $-2^{1-n}$ at $n + 1$ points. So $x^n - 2^{1-n}T_n$ is the best polynomial of degree at most $n - 1$ for $x^n$.'
 - part: How fast?
-  ask: What does a bound for the slopes give for the best error, and what does one derivative more give?
-  say: 'With slopes of at most $L$ the best error is at most $\frac{88L}n$, by an average over shifts on the half circle, whose weight is about $\frac1n$ wide. If $f$ has a continuous derivative, the best error of $f$ for degree $n$ is at most
+  ask: On $[-1, 1]$, what does a bound for the slopes give for the best error, and what does one derivative more give?
+  say: 'With slopes of at most $L$ the best error for degree $n \ge 1$ is at most $\frac{88L}n$, by an average over shifts on the half circle, whose weight is about $\frac1n$ wide. If $f$ has a continuous derivative, the best error of $f$ for degree $n$ is at most
     $\frac{88}n$ times the best error of $f''$ for degree $n - 1$.'

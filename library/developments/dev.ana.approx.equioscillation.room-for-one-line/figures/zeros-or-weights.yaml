@@ -3,7 +3,7 @@
 alt: >-
   Two proofs that no polynomial of degree at most n is better than one with alternating errors, drawn as two stems. The left one counts the zeros of a difference.
   The right one adds the values at the points with alternating weights. Both rest on n + 2 points and on the zeros that a polynomial can have.
-caption: 'On the left one supposes a better polynomial and gets too many zeros. On the right one calculates a number from the values of $f$ alone, and no polynomial is mentioned.'
+caption: 'On the left one supposes a better polynomial and gets too many zeros. On the right one calculates a bound from the values of $f$ alone, and the alternating errors of $p$ show that $p$ reaches it.'
 height: {wide: 660, narrow: 780}
 ground: {wide: 530, narrow: 630}
 rooms:
@@ -37,6 +37,7 @@ struts:
   - [zeros, goal, 14, -20]
   - [weights, goal, 14, 20]
   - [signs, zeros, 12, 0]
+  - [signs, weights, 12, 0]
   - [unseen, weights, 12, 0]
   - [ground, zeros, 14, -40]
   - [ground, unseen, 14, 40]

@@ -6,10 +6,10 @@ import { needed, SPEEDS, type Curve } from "./speeds";
 import "./functions.css";
 
 const CURVES: { id: Curve; name: string; says: string }[] = [
-  { id: "corner", name: "|x|, a corner", says: "The slope jumps. The errors fall about like 1/n." },
-  { id: "bend", name: "x|x|, the corner in the slope", says: "The slope is a corner. The errors fall about like 1/n²." },
-  { id: "growth", name: "eˣ, smooth", says: "All derivatives exist and stay below 3. The errors fall faster than any power of 1/n." },
-  { id: "hill", name: "1/(1 + 25x²), a smooth hill", says: "All derivatives exist, but the higher ones are huge. From degree 2 to degree 17 the hill is harder than the corner, and from degree 18 on it is easier." },
+  { id: "corner", name: "|x|, a corner", says: "The slope jumps. Twice the degree leaves about half of the error." },
+  { id: "bend", name: "x|x|, the corner in the slope", says: "The slope is a corner. Twice the degree leaves about a quarter of the error." },
+  { id: "growth", name: "eˣ, smooth", says: "All derivatives exist and stay below 3. Here each degree more divides the error by more than 4, and soon by more than 10." },
+  { id: "hill", name: "1/(1 + 25x²), a smooth hill", says: "All derivatives exist, but the higher ones are huge. From degree 2 to degree 17 the hill is harder than the corner, and from degree 18 to 31 it is easier." },
 ];
 const TOLERANCES = [0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001];
 const [L, R, TOP, FLOOR] = [66, 440, 30, 290];
@@ -33,7 +33,7 @@ export default function NeededDegree() {
         The error may be at most <Scrub value={t} min={0} max={TOLERANCES.length - 1} px={22} label="The greatest error that is allowed" show={(i) => String(TOLERANCES[i])} on={setT} />.
       </p>
       <div className="duo">
-        <svg viewBox="0 0 460 350" className="art art--square" role="img" aria-label={`The best errors for the degrees 0 to ${LAST}, and the tolerance ${tol}`}>
+        <svg viewBox="0 0 460 350" className="art art--square" role="img" aria-label={`The best errors down to 0.0001 for the degrees up to ${LAST}, and the tolerance ${tol}`}>
           <path className="axis" d={`M${L} ${TOP}V${FLOOR}H${R}`} />
           {[1, 0.1, 0.01, 0.001, 0.0001].map((e) => (
             <g key={e}>

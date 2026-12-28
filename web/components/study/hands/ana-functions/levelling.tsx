@@ -19,9 +19,10 @@ const ON: [number, number] = [0, 1];
 const LEAST = 0.02;
 const X = (x: number) => L + x * (R - L);
 const equal = (n: number) => Array.from({ length: n + 2 }, (_, k) => Math.round((100 * k) / (n + 1)) / 100);
-/** Four decimals, rounded down for a bound from below and up for one from above. */
-const down = (v: number) => dec(Math.floor(v * 1e4 + 1e-6) / 1e4, 4);
-const up = (v: number) => dec(Math.ceil(v * 1e4 - 1e-6) / 1e4, 4);
+/** Four decimals, or six for small numbers, rounded down for a bound from below and up for one from above. */
+const places = (v: number) => (v < 0.01 ? 6 : 4);
+const down = (v: number) => dec(Math.floor(v * 10 ** places(v) + 1e-6) / 10 ** places(v), places(v));
+const up = (v: number) => dec(Math.ceil(v * 10 ** places(v) - 1e-6) / 10 ** places(v), places(v));
 
 /** Errors of one size at n + 2 points: the reader moves the points to where the error is largest. */
 export default function Levelling() {
@@ -38,7 +39,7 @@ export default function Levelling() {
     const path = Array.from({ length: 401 }, (_, i) => `${X(i / 400).toFixed(1)} ${(MID - (e(i / 400) / high) * HALF).toFixed(1)}`).join("L");
     return { h: Math.abs(h), high, path, next: choose(all, at.length) };
   }, [c, at]);
-  const done = high - h < 5e-5;
+  const done = high - h < 0.005 * high;
   const none = h < 1e-9;
   const y = (h / high) * HALF;
   const put = (i: number, x: number) => setAt((a) => a.map((t, k) => (k === i ? clamp(Math.round(x * 100) / 100, i ? a[i - 1] + LEAST : 0, i < a.length - 1 ? a[i + 1] - LEAST : 1) : t)));
@@ -69,7 +70,7 @@ export default function Levelling() {
           {none ? (
             <p className="big">A polynomial of this degree meets the curve at all your points. They give no bound.</p>
           ) : (
-            <p className="big">{done ? `The best error is about ${dec(h, 4)}.` : `The best error is at least ${down(h)} and at most ${up(high)}.`}</p>
+            <p className="big">{done ? `The best error is about ${dec(h, places(h))}.` : `The best error is at least ${down(h)} and at most ${up(high)}.`}</p>
           )}
           <p>{none ? "Move one of the points." : done ? "The errors at your points are, as nearly as one can see, the greatest ones, and they alternate. Nothing can be improved." : "At your points the error has the size of the light band. Elsewhere it goes further, up to the dashed lines."}</p>
           <p>

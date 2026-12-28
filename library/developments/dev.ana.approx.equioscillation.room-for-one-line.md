@@ -19,7 +19,7 @@ The line $x$ itself is right at $0$ and at $1$. In between it is too low, and at
 ::live ana-functions/own-line
 
 :::write guess line
-How small can you make the greatest error? What do you notice when no small move helps any more?
+How small can you make the greatest error? Move both ends, one after the other and more than once. At how many places is it reached for your best line?
 :::
 
 ## Three errors of the same size
@@ -78,7 +78,7 @@ $$(e - \delta q)^2 = e^2 - 2\delta\,e\,q + \delta^2q^2 \le E^2 - 2\delta\eta + \
 
 and this is less than $E^2$ if $\delta$ is small. The points with $e\,q \le \eta$ form a closed set without worst points. So $|e| \le E'$ on it for some $E' < E$, and a change by at most $\delta Q$ does no harm if $\delta$ is small. Hence $p + \delta q$ is better than $p$. A best polynomial must therefore have worst points with at least $n + 1$ changes of sign, and this gives the $n + 2$ points.
 
-*There is a best one.* The zero polynomial has the greatest error $\max|f|$. A polynomial that is at least as good stays below $2\max|f|$ in size, and the polynomials of degree at most $n$ with this bound form a closed bounded set. Every sequence in it has a subsequence that converges to one of its members, since [in finite dimension only the coordinates count](/atom/ana.near.finite-dimension). The greatest error depends continuously on the polynomial, so somewhere in this set it is least.
+*There is a best one.* The zero polynomial has the greatest error $\max|f|$. A polynomial that is at least as good is at most $2\max|f|$ in size, and the polynomials of degree at most $n$ with this bound form a closed bounded set. Every sequence in it has a subsequence that converges to one of its members, since [in finite dimension only the coordinates count](/atom/ana.near.finite-dimension). The greatest error depends continuously on the polynomial, so somewhere in this set it is least.
 
 *There is only one.* Let $p$ and $q$ both have the least possible greatest error $E$, with $E > 0$. Their middle $\frac{p + q}2$ is no worse, because its error is the middle of the two errors. So it is a best one too, and there are $n + 2$ points where its error is $E$ or $-E$. The middle of two numbers between $-E$ and $E$ is $E$ only if both are $E$, and in the same way for $-E$. So at these points $f - p = f - q$. Hence $p$ and $q$ agree at $n + 2$ points, and $p = q$. If $E = 0$, both are $f$. $\blacksquare$
 
@@ -86,9 +86,9 @@ and this is less than $E^2$ if $\delta$ is small. The points with $e\,q \le \eta
 
 ## Level the errors
 
-How does one find the best polynomial if there is no trick? The theorem says what to look for. Choose $n + 2$ points. Ask for a polynomial of degree at most $n$ whose errors at these points have one common size $h$ and alternate in sign. There are $n + 1$ coefficients and the number $h$ to find, from $n + 2$ linear equations, and there is always exactly one solution. Then look at the error everywhere, not only at the points.
+How does one find the best polynomial if there is no trick? The theorem says what to look for. Choose $n + 2$ points. Ask for a polynomial of degree at most $n$ whose errors at these points are $h, -h, h, -h, \dots$ with some number $h$, which may also turn out negative or $0$. There are $n + 1$ coefficients and the number $h$ to find, from $n + 2$ linear equations, and there is always exactly one solution. Then look at the error everywhere, not only at the points.
 
-If the greatest error is $M$, the best error lies between $h$ and $M$. Move the points to where the error is largest, and level again.
+If the greatest error is $M$, the best error lies between $|h|$ and $M$. Move the points to where the error is largest, and level again.
 
 ::live ana-functions/levelling
 
@@ -106,7 +106,7 @@ Any $n + 2$ values at the points are taken by [exactly one polynomial](/atom/rin
 
 $$\begin{aligned}\Bigl|\sum_k(-1)^k\lambda_kf(t_k)\Bigr| &= \Bigl|\sum_k(-1)^k\lambda_k\bigl(f(t_k) - q(t_k)\bigr)\Bigr| \\ &\le \sum_k\lambda_k\cdot\max|f - q| .\end{aligned}$$
 
-On the left there is no $q$. So the left side, divided by the sum of the weights, is a bound for all polynomials of degree at most $n$ together. For the levelled one all terms in the middle have the same sign, and the bound is exactly $h$.
+On the left there is no $q$. So the left side, divided by the sum of the weights, is a bound for all polynomials of degree at most $n$ together. For the levelled one all terms in the middle have the same sign, and the bound is exactly $|h|$.
 
 :::pause
 Do it for $\sqrt x$ and the points $0, \frac14, 1$.
@@ -116,7 +116,7 @@ The weights are $\frac1{\frac14\cdot1} = 4$, then $\frac1{\frac14\cdot\frac34} =
 
 ::proofs zeros-or-weights
 
-The weights also show why moving the points helps. Let $p$ be levelled with the size $h > 0$, and move the points to places where its errors still alternate, are at least $h$ in size, and at one place are larger. The new bound is the average of these sizes with the new weights, all of them positive. So it is larger than $h$. The lower bound climbs with every step.
+The weights also show why moving the points helps. Let the levelled $p$ have errors of the size $h > 0$ at the old points, and move the points to places where its errors still alternate, are at least $h$ in size, and at one place are larger. The new bound is the average of these sizes with the new weights, all of them positive. So it is larger than $h$. The lower bound climbs with every step.
 
 ## The smallest wave
 
@@ -126,10 +126,10 @@ By the theorem we should look for one that swings evenly, between $E$ and $-E$, 
 
 $$\cos(n + 1)\varphi = 2\cos\varphi\cos n\varphi - \cos(n - 1)\varphi$$
 
-one gets, step by step, polynomials $T_n$ of degree $n$ with $T_n(\cos\varphi) = \cos n\varphi$. Each step doubles the first coefficient, so for $n \ge 1$ it is $2^{n-1}$.
+one gets, step by step, polynomials $T_n$ of degree $n$ with $T_n(\cos\varphi) = \cos n\varphi$. Each step doubles the *leading* coefficient, the one of the highest power, so for $n \ge 1$ it is $2^{n-1}$.
 
 :::atom ana.approx.chebyshev | Chebyshev's polynomials
-Let $n \ge 1$. If a polynomial $p$ has the degree $n$ and the first coefficient $1$, then $|p(x)| \ge 2^{1-n}$ for some $x$ in $[-1, 1]$. Only $2^{1-n}T_n$ stays within this bound everywhere.
+Let $n \ge 1$. If a polynomial $p$ has the degree $n$ and the leading coefficient $1$, then $|p(x)| \ge 2^{1-n}$ for some $x$ in $[-1, 1]$. Only $2^{1-n}T_n$ stays within this bound everywhere.
 :::
 
 :::pause
@@ -138,12 +138,12 @@ Prove it with the theorem on best approximation.
 Let $E = 2^{1-n}$. At the $n + 1$ points $\cos\frac{k\pi}n$ with $k = 0, \dots, n$ the polynomial $E\,T_n$ is alternately $E$ and $-E$, and it is nowhere larger in size, because all values are cosines times $E$. The difference $x^n - E\,T_n$ has a degree of at most $n - 1$. So it is a polynomial of degree at most $n - 1$ whose error, compared with $x^n$, alternates at $(n - 1) + 2$ points. It is the best one, and the only best one.
 :::
 
-[The wave $T_5$][^wave] shows why polynomials are so willing to swing near the ends of an interval. The turns are the shadows of equal steps on a half circle, so they are crowded at the ends. If one lets a polynomial pass through given points of a curve, the zeros of $T_n$ are therefore often a much better choice than equal steps.
+[The wave $T_5$][^wave] shows why polynomials are so willing to swing near the ends of an interval. The places where $T_n$ is $1$ or $-1$ are the shadows of equal steps on a half circle, so they are crowded at the ends. If one lets a polynomial pass through given points of a curve, the zeros of $T_n$ are therefore often a much better choice than equal steps.
 
 [^wave]: ![wave]
-  The polynomial $T_5$ swings evenly between $1$ and $-1$. Its six turning places lie below equal steps on the half circle.
+  The polynomial $T_5$ swings evenly between $1$ and $-1$. The six places where it is $1$ or $-1$, the two ends among them, lie below equal steps on the half circle.
 
-How much better? Let $f$ have $n + 1$ derivatives on $[-1, 1]$, the last one at most $M$ in size, and let $p$ be the polynomial of degree at most $n$ through the points of the curve over the $n + 1$ zeros of $T_{n+1}$. By [the formula for the error](/atom/ana.approx.interpolation) $f(x) - p(x)$ is a value of the last derivative, divided by $(n + 1)!$, times the product of the distances from the points. This product is $2^{-n}T_{n+1}(x)$. So
+How much better? Let $f$ have $n + 1$ derivatives on $[-1, 1]$, the last one at most $M$ in size, and let $p$ be the polynomial of degree at most $n$ through the points of the curve over the $n + 1$ zeros of $T_{n+1}$. By [the formula for the error](/atom/ana.approx.interpolation) $f(x) - p(x)$ is a value of the last derivative, divided by $(n + 1)!$, times the product of the differences between $x$ and the points. This product is $2^{-n}T_{n+1}(x)$. So
 
 $$|f(x) - p(x)| \le \frac M{2^n(n+1)!}\qquad(-1 \le x \le 1) .$$
 
@@ -201,11 +201,11 @@ This was your guess about the line for the square root.
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- The best polynomial of degree at most $n$ is recognised by its errors: at least $n + 2$ greatest errors of the same size, with alternating signs. There is exactly one.
+- If $f$ is not itself a polynomial of degree at most $n$, the best such polynomial is recognised by its errors: the greatest error is reached at $n + 2$ points or more, with alternating signs. There is exactly one best polynomial.
 - To show that nothing better exists, count the zeros of a difference.
-- Alternating errors of any polynomial at $n + 2$ points bound the best error from below.
-- $2^{1-n}T_n$ is the smallest polynomial on $[-1, 1]$ with the first coefficient $1$.
-- Bounded slopes give an error of the order $\frac1n$ at worst, and each further derivative a further factor of this kind.
+- If the errors of any polynomial of degree at most $n$ alternate at $n + 2$ points, the smallest of them in size is a lower bound for the best error.
+- $2^{1-n}T_n$ stays smallest on $[-1, 1]$ among the polynomials of degree $n \ge 1$ with the leading coefficient $1$.
+- On $[-1, 1]$ bounded slopes give an error of the order $\frac1n$ at worst, and each further derivative a further factor of this kind.
 :::
 
 ## Problems
@@ -223,15 +223,15 @@ with the greatest error $\frac34 - \frac1{\sqrt2}$, which is about $0.043$. It i
 :::
 
 :::write length-four proof | An interval of length four
-Let $p$ be a polynomial of degree $n \ge 1$ with the first coefficient $1$. Prove that on every interval of length $4$ it reaches a size of at least $2$. For which lengths can one find such polynomials, of suitable degrees, that stay as small as one likes?
+Let $p$ be a polynomial of degree $n \ge 1$ with the leading coefficient $1$. Prove that on every closed interval of length $4$ it reaches a size of at least $2$. For which lengths can one find such polynomials, of suitable degrees, that stay as small as one likes?
 +++ hint
-Stretch the interval to $[-1, 1]$. What happens to the first coefficient?
+Stretch the interval to $[-1, 1]$. What happens to the leading coefficient?
 +++
-Let the interval have the middle $c$ and the length $\ell$. Then $q(y) = p\bigl(c + \frac\ell2y\bigr)$ for $-1 \le y \le 1$ has the first coefficient $\bigl(\frac\ell2\bigr)^n$. By Chebyshev's theorem it reaches the size
+Let the interval have the middle $c$ and the length $\ell$. Then $q(y) = p\bigl(c + \frac\ell2y\bigr)$ for $-1 \le y \le 1$ has the leading coefficient $\bigl(\frac\ell2\bigr)^n$. By Chebyshev's theorem it reaches the size
 
 $$\Bigl(\frac\ell2\Bigr)^n\cdot2^{1-n} = 2\Bigl(\frac\ell4\Bigr)^n ,$$
 
-and a multiple of $T_n$ does not exceed it. For $\ell = 4$ this is $2$ for every degree. For $\ell < 4$ it tends to $0$ as $n$ grows, so there one can go as low as one likes. For $\ell > 4$ it is always more than $2$.
+and a multiple of $T_n$, stretched back to the interval, does not exceed it. For $\ell = 4$ this is $2$ for every degree. For $\ell < 4$ it tends to $0$ as $n$ grows, so there one can go as low as one likes. For $\ell > 4$ it is always more than $2$.
 :::
 
 :::write mirror proof | The same on both sides
@@ -243,15 +243,15 @@ The polynomial $p(-x)$ has a degree of at most $n$, and its error at $x$ is $f(x
 
 Then $p$ has only even powers. So the best polynomial for the degree $2k + 1$ has in fact a degree of at most $2k$, and the best errors for $2k$ and $2k + 1$ are the same.
 
-Write $p(x) = q(x^2)$, where $q$ has a degree of at most $k$. With $t = x^2$ the greatest value of $\bigl||x| - q(x^2)\bigr|$ on $[-1, 1]$ is the greatest value of $|\sqrt t - q(t)|$ on $[0, 1]$. So the best error for $|x|$ and degree $2k$ is the best error for $\sqrt t$ and degree $k$. For $k = 1$ both are $\frac18$.
+Let $q$ be any polynomial of degree at most $k$. With $t = x^2$ the greatest value of $\bigl||x| - q(x^2)\bigr|$ on $[-1, 1]$ is the greatest value of $|\sqrt t - q(t)|$ on $[0, 1]$. The best $p$ for $|x|$ and the degree $2k$ is of the form $q(x^2)$, as it has only even powers. So the best error for $|x|$ and the degree $2k$ is the best error for $\sqrt t$ and the degree $k$. For $k = 1$ both are $\frac18$.
 :::
 
 :::write from-below proof | A bound from the other side
 Let $f$ have $n + 1$ derivatives on $[-1, 1]$, and let the last one be at least $m > 0$ everywhere. Prove that no polynomial of degree at most $n$ has a greatest error on $[-1, 1]$ below $\frac m{2^n(n+1)!}$. Between which bounds does this place the best error for $e^x$ and degree $5$?
 +++ hint
-Take the weights for the $n + 2$ turning points of $T_{n+1}$. What is the alternating sum for $T_{n+1}$ itself, and what is it for $f$?
+Take the weights for the $n + 2$ points where $T_{n+1}$ is $1$ or $-1$, the two ends among them. What is the alternating sum for $T_{n+1}$ itself, and what is it for $f$?
 +++
-Let $t_0 < \cdots < t_{n+1}$ be the turning points $\cos\frac{k\pi}{n+1}$ in increasing order, and $\lambda_k$ their weights. The alternating sum of the values of a function is, up to the sign, the coefficient $c$ of $x^{n+1}$ in the polynomial of degree at most $n + 1$ through these values.
+Let $t_0 < \cdots < t_{n+1}$ be the points $\cos\frac{k\pi}{n+1}$ in increasing order, and $\lambda_k$ their weights. The alternating sum of the values of a function is, up to the sign, the coefficient $c$ of $x^{n+1}$ in the polynomial of degree at most $n + 1$ through these values.
 
 For $T_{n+1}$ all terms have the same sign, and the sum is $\sum\lambda_k = 2^n$ in size.
 

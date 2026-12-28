@@ -175,8 +175,7 @@ lemma growth (x : ℕ → Bool) {c : ℝ} (hc : c ≠ 1/2)
     _ = Real.exp (d*n) / (2*(n:ℝ)) := by ring
     _ ≤ _ := by
       gcongr
-      · exact le_of_lt h
-      · linarith
+      linarith
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 

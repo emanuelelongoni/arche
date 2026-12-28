@@ -52,7 +52,7 @@ theorem sums (ha : A.IsSymm) (q : OrthonormalBasis (Fin n) ℝ (EuclideanSpace �
     rw [Finset.sum_comm,LinearMap.trace_eq_sum_inner _ u]
     apply Finset.sum_congr rfl
     intro j _
-    rw [← Arche.Drills.Claims.PerpendicularAxes.norm_eq, LinearMap.comp_apply, ← h]
+    rw [← Arche.Drills.Claims.PerpendicularAxes.norm_eq, LinearMap.comp_apply, h (u j) (T (u j))]
   change (∑ i, ⟪q i,T (q i)⟫) = _ ∧ (∑ i, ∑ j, ⟪q i,T (q j)⟫ ^ 2) = _
   simp_rw [← coord]
   rw [tr,tr,← LinearMap.trace_eq_sum_inner,← LinearMap.trace_eq_sum_inner]

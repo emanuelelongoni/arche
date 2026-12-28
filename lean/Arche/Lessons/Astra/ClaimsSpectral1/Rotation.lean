@@ -22,7 +22,7 @@ variable {p q : ι}
 
 lemma pair (hp : p ≠ q) (B : Matrix ι ι ℝ) (t : ℝ) (j : ι) :
     rows p q B t p j ^ 2 + rows p q B t q j ^ 2 = B p j ^ 2 + B q j ^ 2 := by
-  simp only [rows, of_apply, if_true, if_neg hp.symm]
+  simp [rows, hp.symm]
   linear_combination (B p j ^ 2 + B q j ^ 2) * sin_sq_add_cos_sq t
 
 variable [Fintype ι]
@@ -45,6 +45,7 @@ lemma same (hp : p ≠ q) (B : Matrix ι ι ℝ) (t : ℝ) :
   refine sum_congr rfl fun j _ => sub_eq_zero.mp ?_
   rw [apart hp _ _ (by intro i hi hj; simp [rows, hi, hj]), pair hp, sub_self]
 
+omit [DecidableEq ι] in
 lemma trans (B : Matrix ι ι ℝ) : total Bᵀ = total B := by
   unfold total
   rw [sum_comm]
@@ -82,7 +83,7 @@ theorem certificate (B : Matrix ι ι ℝ) (h : B.IsSymm) (hp : p ≠ q) :
   refine ⟨t, ht, hzero, ?_⟩
   have hz' : A q p = 0 := by
     rw [← hzero]
-    simp [A, turn, rows, hp.symm, hs]
+    simp [A, turn, rows, hp.symm, hs, Function.swap]
     ring
   have diag : A p p ^ 2 + A q q ^ 2 = B p p ^ 2 + B q q ^ 2 + 2 * B p q ^ 2 := by
     have h1 := pair hp (rows p q B t)ᵀ t p

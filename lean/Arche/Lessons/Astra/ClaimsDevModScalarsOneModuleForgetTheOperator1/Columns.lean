@@ -60,7 +60,7 @@ lemma shape {u : V K →+ M K} (hu : TrMap u) :
   rw [unit_hit] at h
   rw [h]
   ext i j
-  fin_cases j <;> simp [mul_apply,entry,hu.1,mul_comm]
+  fin_cases j <;> simp [Matrix.mul_apply,entry,hu.1,mul_comm]
 
 theorem triangular :
     (∀ f : V K →+ V K, TrEnd f ↔ ∃ c : K, ∀ x, f x = c • x) ∧
@@ -88,6 +88,7 @@ theorem triangular :
       intro i _
       obtain ⟨c,hc⟩ := shape (hu i)
       simp [hc,entry]
-    simp [h] at z
+    rw [h] at z
+    simp at z
 end
 end Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator1.Columns

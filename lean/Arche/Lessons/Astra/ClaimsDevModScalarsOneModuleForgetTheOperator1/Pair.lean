@@ -224,12 +224,14 @@ private lemma basis (u v : K) (hn : u ≠ 0 ∨ v ≠ 0) :
     all_goals
       ext i j
       fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two,h]
-      ring
+    field_simp
+    ring
   · refine ⟨!![u,1;v,0], !![0,v⁻¹;1,-u/v], ?_, ?_, rfl, rfl⟩
     all_goals
       ext i j
       fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two,h]
-      ring
+    field_simp
+    ring
 
 private lemma triangular_of_card (h : Fintype.card R = 27) : triangular R := by
   obtain ⟨u,v,hn,hv⟩ := invariant hK R h

@@ -43,12 +43,3 @@ theorem certificate : ¬ ∃ p : ℝ[X], ∀ q : ℝ[X], loss p ≤ loss q := by
   linarith [hp q]
 end
 end Arche.Lessons.Astra.ClaimsNearest1.Nonearest
-#check IntervalIntegrable.congr_uIoo
-#check ContinuousOn.intervalIntegrable_of_Icc
-#check intervalIntegral.integral_add_adjacent_intervals
-#check intervalIntegral.integral_congr_Ioo_of_le
-#check IntervalIntegrable.const_mul
-#check HasDerivAt.congr_of_eventuallyEq
-#check IntervalIntegrable.sub
-#check intervalIntegral.integral_add
-#check Set.uIoo_of_le

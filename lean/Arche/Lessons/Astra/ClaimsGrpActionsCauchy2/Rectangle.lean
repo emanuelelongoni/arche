@@ -54,7 +54,7 @@ theorem counterexamples :
       have q := h.ne (by decide : (0:Fin 3) ≠ 2)
       have r := h.ne (by decide : (1:Fin 3) ≠ 2)
       rcases range 0 with a|a|a <;> rcases range 1 with b|b|b <;> rcases range 2 with c|c|c <;>
-        first | solve | contradiction | grind | (left; ext i; fin_cases i <;> simp [sq,a,b,c])
+        first | grind | (left; ext i; fin_cases i <;> simp [sq,a,b,c])
               | (right; ext i; fin_cases i <;> simp [pow_succ,a,b,c])
     intro σ he
     rcases small σ with h|h <;> have d := orderOf_dvd_of_pow_eq_one h <;> rw [he] at d <;> contradiction

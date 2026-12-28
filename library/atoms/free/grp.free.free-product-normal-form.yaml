@@ -33,3 +33,13 @@ relations:
     of non-zero powers of symbols with neighbouring symbols different, which is a reduced word with its
     runs of equal letters collected; the uniqueness of the reduced sequence is then the uniqueness of
     the reduced word.
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The theorem describes the elements of a free product, which is defined by its homomorphisms.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: A sequence is rewritten by these steps until it is reduced.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The property that characterises the free product is about homomorphisms.

@@ -18,3 +18,13 @@ references:
 - grp.linear.false-normaliser-of-torus-over-f2
 - grp.linear.permutation-matrices-and-inversions
 - grp.products.wreath-product
+requires:
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: It defines the permutation matrices and their conjugation of diagonal ones.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The diagonal matrices form the normal factor.
+- atom: grp.products.internal-semidirect-product
+  capability: read
+  reason: The monomial matrices split in this way.

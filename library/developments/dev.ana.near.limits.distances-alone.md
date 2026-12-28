@@ -21,7 +21,7 @@ $$1 + 2 + 4 + 8 + \cdots = -1 .$$
 
 Is this a joke? [Your computer lives by it][^computer]. We only decided what *close* should mean, and then used the words "as close as you like" as everybody does. But surely we cannot call just anything close. What must a notion of nearness obey, before one may speak of limits? And how much of what is true about limits do we then get for nothing?
 
-[^computer]: A counter with eight binary digits that shows $11111111$ has counted $1 + 2 + 4 + \cdots + 128 = 255$. Add $1$, and it shows $00000000$. So on this counter $11111111$ behaves as $-1$ should. If it is to hold negative numbers too, this is how it writes $-1$.
+[^computer]: A counter with eight binary digits starts at $0$. After $1 + 2 + 4 + \cdots + 128 = 255$ steps it shows $11111111$, and after one more it shows $00000000$ again. So on this counter $255$ behaves as $-1$ should. Computers use this: in the usual way of writing whole numbers with a sign (*two's complement*), $11111111$ stands for $-1$.
 
 ::drills halvings
 

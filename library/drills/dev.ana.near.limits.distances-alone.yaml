@@ -436,10 +436,11 @@ piles:
     question: Two distances on a set have the same convergent sequences, with the same limits. Must they have the same Cauchy
       sequences?
     answer: false
-    explanation: Take the numbers $1, 2, 3, \dots$ with $|m - n|$ and with $\left|\tfrac1m - \tfrac1n\right|$. In both a
-      small ball around $n$ contains only $n$, so they have the same limits. But $1, 2, 3, \dots$ is a Cauchy sequence for
-      the second, because $\tfrac1m$ and $\tfrac1n$ are both small when $m$ and $n$ are large. It converges to none of these
-      numbers.
+    explanation: Take the numbers $1, 2, 3, \dots$ with $|m - n|$ and with $\left|\tfrac1m - \tfrac1n\right|$. In both the
+      ball around $n$ with radius $\tfrac1{n(n+1)}$ contains only $n$, for the nearest other number to $\tfrac1n$ among
+      $1, \tfrac12, \tfrac13, \dots$ is $\tfrac1{n+1}$. So a sequence converges only if it is constant from some place on,
+      and they have the same limits. But $1, 2, 3, \dots$ is a Cauchy sequence for the second, because its distances from the
+      $N$th term on are below $\tfrac1N$. For the first it is not, because neighbouring terms always have the distance $1$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/DistancesAlone.lean

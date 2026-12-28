@@ -2,12 +2,12 @@
 - id: soft-edges
   title: How sharp, how smooth?
   question: |-
-    The partial sums draw a jump steeply, but they rise too high beside it. The averages never rise too high, but they draw the jump less steeply. Look for something in between.
+    Let $w$ be the saw: $w(x) = \frac12 - x$ for $0 < x < 1$, $w(0) = 0$, with the period $1$. Its partial sums draw the jump steeply, but they rise too high beside it. The averages $\sigma_Nw$ of $S_0w, \dots, S_{N - 1}w$ never rise too high, but they draw the jump less steeply. Look for something in between.
 
-    1. Let $\varphi$ be a continuous function on $[0, 1]$ with $\varphi(0) = 1$, and let $T_Nf = \sum_{|n| \le N}\varphi\bigl(\frac{|n|}N\bigr)\hat f(n)e_n$. Which $\varphi$ belongs, nearly, to the averages, and which one would belong to the partial sums?
-    2. Write a program that draws $T_Nf$ for a function with a jump. Try at least four functions $\varphi$. Measure two things: how much the curve rises too high, and how wide the region is in which it climbs.
-    3. Look at the jump through a microscope that magnifies $N$ times. Find a formula, with an integral over $[0, 1]$, for the curve that one sees in the limit.
-    4. When does $T_N$ never leave the range of the values of $f$? Give a condition on the weight that belongs to $T_N$, and prove that it is enough.
+    1. Let $\varphi$ be a continuous function on $[0, 1]$ with $\varphi(0) = 1$, and let $T_Nf = \sum_{|n| \le N}\varphi\bigl(\frac{|n|}N\bigr)\hat f(n)e_n$. Which $\varphi$ gives the averages $\sigma_Nf$, and which one the partial sums $S_Nf$?
+    2. Write a program that draws $T_Nw$. Try at least four functions $\varphi$. Measure two things: how much the curve rises too high, and how wide the region is in which it climbs.
+    3. Look at the jump of $T_Nw$ through a microscope that magnifies $N$ times. Find a formula, with an integral over $[0, 1]$, for the curve that one sees in the limit.
+    4. When do the values of $T_Nf$ stay between the infimum and the supremum of $f$, for *every* bounded and integrable real function $f$? Give a condition on the weight that belongs to $T_N$, and prove that it is enough.
     5. Can both faults be small at the same time? Say what you have proved, what you have measured, and what you only believe.
   good:
     - "The way in which the width of the climb is measured is stated, and it is the same for all functions $\\varphi$."
@@ -15,7 +15,7 @@
     - "The condition in the fourth part is tested on the averages."
     - "Proofs, measurements and conjectures are kept apart."
   note: |-
-    For the saw with the coefficients $\frac1{\pi n}$ of $\sin2\pi nx$ put $x = \frac s{2N}$. The sum becomes a sum of areas of rectangles.
+    The saw has the coefficients $\frac1{\pi n}$ of $\sin2\pi nx$. Put $x = \frac s{2N}$. The sum becomes a sum of areas of rectangles.
   why: |-
     *A choice, not a fault.* The shares of a function do not say how it should be put together again. Every rule has a price, and one can calculate it.
 - id: worse

@@ -15,9 +15,13 @@ export function wound(w: number, x: number) {
   for (let n = -40; n <= 40; n++) s += Math.exp(-Math.PI * ((x - Math.round(x) + n) / w) ** 2);
   return s;
 }
-/** The same sum minus the area w, from the transform. */
+/** cos 2πt, exactly 0 at the quarters: what is left there of a rounded cosine would drown the later terms. */
+function crest(t: number) {
+  return Math.abs((t % 0.5) - 0.25) < 1e-9 ? 0 : Math.cos(2 * Math.PI * t);
+}
+/** The same sum minus the area w, from the transform, for x >= 0. */
 export function error(w: number, x: number) {
   let s = 0;
-  for (let k = 40; k >= 1; k--) s += 2 * w * Math.exp(-Math.PI * k * k * w * w) * Math.cos(2 * Math.PI * k * x);
+  for (let k = 40; k >= 1; k--) s += 2 * w * Math.exp(-Math.PI * k * k * w * w) * crest(k * x);
   return s;
 }

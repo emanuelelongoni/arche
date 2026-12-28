@@ -43,7 +43,7 @@ export default function Widths() {
             It differs from the area by {Math.abs(e) >= 0.001 ? dec(Math.abs(e), 4) : Math.abs(e) < 1e-300 ? "less than one can compute here" : <>{dec(Math.abs(e) / 10 ** p, 1)} · 10<sup>−{-p}</sup></>}
             {e < 0 ? ", and is smaller" : ""}.
           </p>
-          <p>{w < 0.75 ? "This bell is so narrow that the sum depends on where the places lie. Make it wider." : w < 1.5 ? "The sum still moves up and down a little with the shift." : "Now the shift changes nothing that one could see, although the values themselves are quite different ones."}</p>
+          <p>{w < 0.75 ? "This bell is so narrow that the sum depends on where the places lie. Make it wider." : w < 1.5 ? "The sum still moves up and down a little with the shift." : "In the picture one hardly sees any more that the shift changes the sum, although the values themselves are quite different ones."}</p>
         </Say>
       </div>
       <p className="lab">Green: the bell. Orange: the sum for every shift. Dotted: the area.</p>

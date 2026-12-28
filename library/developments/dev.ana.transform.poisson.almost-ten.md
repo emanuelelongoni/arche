@@ -7,7 +7,7 @@ checks: dev.ana.transform.poisson.almost-ten/checks/
 mathematics: dev.ana.transform.poisson.almost-ten/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 Take the numbers $e^{-\pi n^2/100}$ for all whole numbers $n$, positive and negative, and add them up:
@@ -83,7 +83,7 @@ On the right the term with $k = 0$ is $10$. The next two together are $20e^{-100
 :::
 
 :::recall guess
-With $400$ in place of $100$ the sum is almost exactly $\sqrt{400} = 20$, and the error begins only after more than $500$ zeros. The ten is $\hat f(0)$, the area below the bell. The error consists of the values of $\hat f$ at $1, -1, 2, -2, \dots$ A wide and smooth function [contains almost nothing of these fast waves][^wrap].
+With $400$ in place of $100$ the sum is almost exactly $\sqrt{400} = 20$, and the error begins only after more than $500$ zeros. The ten is $\hat f(0)$, the area below the bell. The error consists of the values of $\hat f$ at $1, -1, 2, -2, \dots$ Our wide bell [contains almost nothing of these fast waves][^wrap].
 :::
 
 ::live ana-transform/widths
@@ -99,11 +99,11 @@ For small $t$ the left series is terribly slow. The right one is then very fast.
 
 [^zeta]: From the symmetry between $t$ and $\frac1t$ Riemann derived in 1859 a symmetry of the zeta function $\sum\frac1{n^s}$.
 
-And we learn something about sums of rectangles in general. With the step $h$ the formula says
+And we learn something about sums of rectangles in general. With the step $h > 0$ the formula says
 
 $$h\sum_nf(hn) = \sum_k\hat f\Bigl(\frac kh\Bigr) = \int f + \text{error} ,$$
 
-where the error consists of the values $\hat f(\frac kh)$ with $k \ne 0$. For $f$ in $\mathcal S$ it falls faster than every power of $h$. On the whole line one cannot do much better than with plain rectangles.
+where the error consists of the values $\hat f(\frac kh)$ with $k \ne 0$. For $f$ in $\mathcal S$ and $h \to 0$ it falls faster than every power of $h$, because $\hat f$ is in $\mathcal S$, too. On the whole line one cannot do much better than with plain rectangles.
 
 ::drills sums
 
@@ -128,7 +128,7 @@ for whole numbers $m$ and $n$. The frequencies $\xi$ and $\xi + m$ [cannot be to
 [^alias]: ![alias]
   Two waves, with $0.2$ and with $1.2$ crests in the unit. At the whole numbers they have the same values.
 
-So the values at the whole numbers see each frequency only up to whole numbers. They can determine $f$ only if we know beforehand in which interval of length $1$ the frequencies lie. Let us suppose exactly this. Let $f$ be made of frequencies between $-\frac12$ and $\frac12$:
+So the values at the whole numbers see each frequency only up to whole numbers. If they are to determine $f$, we must know more about its frequencies. The simplest way is to prescribe an interval of length $1$ for them. Let $f$ be made of frequencies between $-\frac12$ and $\frac12$:
 
 $$f(x) = \int_{-1/2}^{1/2}g(\xi)e^{2\pi i\xi x}\,d\xi , \tag{2}$$
 
@@ -171,12 +171,12 @@ and the series converges uniformly.
 The function $s$ is $1$ at $0$ and $0$ at all other whole numbers. So at the whole numbers the formula is trivial. Between them [many small waves work together][^sinc].
 
 [^sinc]: ![sinc]
-  A function whose frequencies lie between $-\frac12$ and $\frac12$ (red), and the pieces $f(n)s(x - n)$ for five whole numbers $n$. At each whole number only one piece is not $0$.
+  A function whose frequencies lie between $-\frac12$ and $\frac12$ (red), and the pieces $f(n)s(x - n)$ for five whole numbers $n$. At each whole number at most one piece is not $0$.
 
-This is how music is stored. A sound has frequencies up to some limit. If one measures the pressure of the air more than twice as often per second as this limit, nothing is lost, in theory. The ear hears up to about $20\,000$ vibrations a second. On a compact disc there are $44\,100$ measurements a second, and not just a few more than $40\,000$. Why the difference?
+This is how music is stored. One first takes away all frequencies above some limit, because nobody hears them. If one then measures what is left more than twice as often per second as this limit, and exactly, nothing more is lost, in theory. The ear hears up to about $20\,000$ vibrations a second. On a compact disc there are $44\,100$ measurements a second, and not just a few more than $40\,000$. Why the difference?
 
 :::write errors proof | The price of being exact
-Every measured value has a small error. Let the errors be $\varepsilon_n$ with $|\varepsilon_n| \le \varepsilon$. By how much can they change the rebuilt value at $x = \frac12$, if we use the formula of the theorem? Take only finitely many errors, but as many as you like.
+Every measured value has a small error. Let $\varepsilon > 0$, and let the errors be $\varepsilon_n$ with $|\varepsilon_n| \le \varepsilon$. By how much can they change the rebuilt value at $x = \frac12$, if we use the formula of the theorem? Take only finitely many errors, but as many as you like.
 +++ hint
 Choose the sign of each error so that all contributions have the same sign.
 +++
@@ -187,9 +187,9 @@ $$\frac\varepsilon\pi\sum_n\frac1{|n - \frac12|} .$$
 This is a harmonic sum. It [passes every bound](/read/dev.ana.series.blocks.over-the-edge) if one takes enough terms. So tiny errors may add up to a large one.
 :::
 
-If one measures a little more often than necessary, this can no longer happen. Then there is room between the frequencies that occur and the limit, and [in this room one may bend the formula][^over] until the pieces fall like $\frac1{x^2}$. The sum of the errors stays bounded.
+The way out is to measure a little more often than necessary, and to change the formula as well. There is now room between the frequencies that occur and the limit. This room allows [another formula, with pieces that fall like $\frac1{x^2}$][^over]. With it the change that the errors make stays below a fixed multiple of $\varepsilon$, however many there are.
 
-[^over]: The function that is $1$ on $[-\frac12, \frac12]$ and $0$ elsewhere has jumps, and so $s$ falls only like $\frac1x$. With some room one replaces it by a function that comes down along a slope. Without jumps [the transform falls faster](/read/dev.ana.fourier.smooth.same-waves-moved).
+[^over]: The function that is $1$ on $[-\frac12, \frac12]$ and $0$ elsewhere has jumps, and so $s$ falls only like $\frac1x$. With some room one replaces it by a continuous function that is $1$ on the frequencies that occur and comes down to $0$ along two straight lines. If one integrates by parts twice, one sees that [its transform falls like $\frac1{x^2}$](/atom/ana.wavelets.oversampling).
 
 ::drills samples
 
@@ -198,11 +198,11 @@ If one measures a little more often than necessary, this can no longer happen. T
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Add up all shifts of a function by whole numbers, and you have a function on the circle. Its shares are the values of the transform at the whole numbers.
-- So $\sum f(n) = \sum\hat f(k)$. A slow sum becomes a fast one.
-- For a smooth function that falls fast a sum of rectangles is almost exactly the integral. The error consists of the fast waves in $f$.
+- Add up all shifts of a Schwartz function by whole numbers, and you have a function on the circle. Its shares are the values of the transform at the whole numbers.
+- So $\sum f(n) = \sum\hat f(k)$ for such a function. A slow sum can become a fast one.
+- For a Schwartz function the sum of rectangles $h\sum f(hn)$ tends to the integral faster than every power of $h$, if $h > 0$ tends to $0$. The error is the sum of the values $\hat f(\frac kh)$ with $k \ne 0$.
 - At the whole numbers one cannot tell $\xi$ from $\xi + 1$.
-- If all frequencies lie between $-\frac12$ and $\frac12$, the values at the whole numbers determine the function.
+- If $f(x) = \int_{-1/2}^{1/2}g(\xi)e^{2\pi i\xi x}\,d\xi$ with a continuous $g$ that is $0$ outside this interval, the values at the whole numbers determine $f$.
 :::
 
 ## Problems
@@ -218,7 +218,7 @@ Let $a > 0$ and $f(x) = e^{-2\pi a|x|}$.
 In part 3 there is a geometric series on the other side. For part 4 take away the term with $k = 0$. For small $u$ we have $u\,\frac{e^u + e^{-u}}{e^u - e^{-u}} = 1 + \frac{u^2}3 + \dots$
 +++
 1. The part for $x > 0$ is $\int_0^\infty e^{-2\pi x(a + i\xi)}\,dx = \frac1{2\pi(a + i\xi)}$, and the part for $x < 0$ is its complex conjugate. The sum is $\frac{2a}{2\pi(a^2 + \xi^2)}$.
-2. We needed that $\sum f(x + n)$ converges uniformly and is continuous. This holds, since $f$ is continuous and falls like a geometric series. And we needed that the numbers $\hat f(k)$ have a finite sum. They do, since $\hat f(k)$ is at most $\frac a{\pi k^2}$ for $k \ne 0$. Nothing else was used.
+2. We needed that $\sum f(x + n)$ converges uniformly for $0 \le x \le 1$ and is continuous. This holds, since $f$ is continuous and falls like a geometric series. And we needed that the numbers $\hat f(k)$ have a finite sum. They do, since $\hat f(k)$ is at most $\frac a{\pi k^2}$ for $k \ne 0$. Nothing else was used.
 3. With $q = e^{-2\pi a}$ the left side is $1 + 2(q + q^2 + \dots) = \frac{1 + q}{1 - q}$. So
 
   $$\sum_k\frac1{k^2 + a^2} = \frac\pi a \cdot \frac{e^{\pi a} + e^{-\pi a}}{e^{\pi a} - e^{-\pi a}} .$$

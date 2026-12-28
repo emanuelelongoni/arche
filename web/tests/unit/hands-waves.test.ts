@@ -141,6 +141,8 @@ test("bells: each transform is the integral of the one before, and the sums at t
       near(midpoints((y) => mul(after(k, b, y), turn(y))[1], -9, 9, 6000), after(k + 1, b, x)[1]);
     }
   for (const w of [0.3, 0.6, 1, 2]) for (const x of [0, 0.25, 0.5, 1]) near(wound(w, x) - w, error(w, x), 1e-9);
+  // At the quarters every odd wave is exactly 0, and what is left is far below the rounding of the others.
+  for (const x of [0.25, 0.75]) near(error(3, x) / (-6 * Math.exp(-36 * Math.PI)), 1, 1e-9);
 });
 
 test("zeros on the border: the leash that just reaches, and moved zeros too near the edge", () => {

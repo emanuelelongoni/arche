@@ -458,7 +458,7 @@ if reading("dev.ana.transform.poisson.almost-ten"):
 
     with Fig("sinc", 190) as f:
         s = lambda x: math.sin(math.pi * x) / (math.pi * x) if abs(x) > 1e-9 else 1
-        v = {-2: .35, -1: .8, 0: 1.1, 1: .3, 2: -.5}
+        v = {-2: .35, -1: .8, 0: 1.25, 1: .3, 2: -.5}  # the alternating sum is 0, so the density is continuous
         p = Graph(f, 128, 120, 27, 76)
         p.line(-4.6, 0, 4.6, 0)
         for n, c in v.items():

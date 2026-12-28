@@ -24,7 +24,7 @@ theorem certificate (c ε : ℝ) (hc : 1 < c) (he : 0 ≤ ε)
         rw [eq,hu _ (by omega), hu _ (by omega)]
         ring
     simp_rw [eq] at hf ⊢
-    rw [Finset.sum_range_sub' (fun i => (-1/c)^i * u (n+i)),hu _ (by omega)] at hf
+    rw [Finset.sum_range_sub' (fun i => (-1/c)^i * u (n+i)),hu (n+N) (by omega)] at hf
     simpa using hf
   have r : 1/c < 1 := (div_lt_iff₀ cp).mpr (by linarith)
   have g := (hasSum_geometric_of_lt_one (by positivity) r).mul_right (ε/c)
@@ -41,7 +41,6 @@ theorem certificate (c ε : ℝ) (hc : 1 < c) (he : 0 ≤ ε)
   apply (hs.norm.tsum_le_tsum bound g.summable).trans_eq
   rw [g.tsum_eq]
   field_simp
-  ring
 
 end
 end Arche.Lessons.Astra.ClaimsToAlgebra1.Back

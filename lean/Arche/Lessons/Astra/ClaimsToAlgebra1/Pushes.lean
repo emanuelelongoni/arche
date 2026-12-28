@@ -80,7 +80,7 @@ theorem certificate (k : ℝ → ℝ) (hc : ContinuousOn k (Ici 0)) :
     · simp [h]
     rw [ENNReal.ofReal_le_iff_le_toReal h]
     have lim : Tendsto (fun ε : ℝ => (gain k).toReal + n*ε) (𝓝[>] (0:ℝ)) (𝓝 (gain k).toReal) := by
-      simpa using ((show Continuous (fun ε : ℝ => (gain k).toReal + n*ε) by fun_prop).continuousWithinAt (x := 0) (s := Ioi 0))
+      simpa [ContinuousWithinAt] using ((show Continuous (fun ε : ℝ => (gain k).toReal + n*ε) by fun_prop).continuousWithinAt (x := 0) (s := Ioi 0))
     apply ge_of_tendsto lim
     filter_upwards [self_mem_nhdsWithin] with ε he
     obtain ⟨g,hg,hg'⟩ := near hc ht he

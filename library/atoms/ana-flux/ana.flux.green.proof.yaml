@@ -1,0 +1,70 @@
+id: ana.flux.green.proof
+kind: proof
+cluster: ana-flux
+status: draft
+title: Every function is a sum of poles
+gist: A function with bounded support is an integral of the functions 1/(z−ζ), and the integral of such a function
+  along a closed path counts turns.
+body: |-
+  *The idea*
+
+  Write $z=x+iy$. The integral of $\frac1{z-\zeta}$ along a closed path counts how often the path goes round $\zeta$. A function that is $0$ far out is a sum of such functions, with weights that are derivatives of the function. So its integral along the path is the sum of these weights, each taken as often as the path goes round.
+
+  *The argument*
+
+  *Step 1.* We may assume that $P$ and $Q$ are defined on the whole plane, have continuous first partial derivatives and are $0$ outside of a bounded set. Let $K$ consist of the points of $\gamma$ and of all $z$ with $w(z)\ne0$. The function $w$ is constant near each point outside of $\gamma$, and $0$ outside of a disc that contains $\gamma$. So $K$ is bounded and closed, and it lies in $U$. There is a smooth function $\chi$ on the plane that is $1$ on an open set containing $K$ and $0$ outside of a bounded closed subset of $U$. If $P$ and $Q$ are replaced by $\chi P$ and $\chi Q$, continued by $0$, neither side of the formula changes.
+
+  *Step 2.* Let $f:\mathbb C\to\mathbb R$ have continuous first partial derivatives and be $0$ outside of a bounded set, and put $\bar\partial f=\frac12\bigl(\frac{\partial f}{\partial x}+i\frac{\partial f}{\partial y}\bigr)$. Then for all $z$
+  $$f(z)=\frac1\pi\int_{\mathbb C}\frac{\bar\partial f(\zeta)}{z-\zeta}\,d\zeta,$$
+  where $d\zeta$ stands for the area. For with $\zeta=z+re^{i\theta}$ we have $\bar\partial f=\frac12e^{i\theta}\bigl(\frac{\partial f}{\partial r}+\frac ir\frac{\partial f}{\partial\theta}\bigr)$ and $z-\zeta=-re^{i\theta}$, and the area is $r\,dr\,d\theta$. So the right side is
+  $$-\frac1{2\pi}\int_0^{2\pi}\int_0^\infty\frac{\partial f}{\partial r}\,dr\,d\theta-\frac i{2\pi}\lim_{\varepsilon\to0}\int_\varepsilon^\infty\frac1r\int_0^{2\pi}\frac{\partial f}{\partial\theta}\,d\theta\,dr.$$
+  The first inner integral is $-f(z)$, and in the second one the integral over $\theta$ is $0$ for each $r$.
+
+  *Step 3.* Integrate this formula along $\gamma$. The function $\frac1{|z-\zeta|}$ has an integral over $\zeta$ in a fixed disc that is bounded independently of $z$, so the two integrations may be exchanged. The path $\gamma$ itself has the area $0$. For $\zeta$ outside of $\gamma$ we have $\int_\gamma\frac{dz}{z-\zeta}=2\pi i\,w(\zeta)$: the imaginary part is $2\pi$ times the integral in [[ana.forms.winding]], with $\zeta$ in place of $0$, and the real part is the change of $\log|z-\zeta|$ along a closed path. So
+  $$\int_\gamma f\,dx+i\int_\gamma f\,dy=\int_{\mathbb C}2i\,\bar\partial f(\zeta)\,w(\zeta)\,d\zeta=\int_{\mathbb C}w\,\Bigl(i\,\frac{\partial f}{\partial x}-\frac{\partial f}{\partial y}\Bigr)d\zeta.$$
+
+  *Step 4.* The real part of this for $f=P$ is $\int_\gamma P\,dx=-\int w\frac{\partial P}{\partial y}$. The imaginary part for $f=Q$ is $\int_\gamma Q\,dy=\int w\frac{\partial Q}{\partial x}$. The sum is the first formula. The second is the case in which $w$ is $1$ on $D$ and $0$ outside, since $\gamma$ has the area $0$. For $P=-\frac y2$ and $Q=\frac x2$ the difference of the derivatives is $1$. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: ana.flux.green
+requires:
+- atom: ana.forms.winding
+  capability: apply
+  reason: The integral of the angular form counts turns.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange the integral along the path with the one over the plane.
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Integrate over the plane in polar coordinates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that $P$ and $Q$ are defined on the plane and $0$ outside of a bounded set.
+  title: Cut off
+- id: s2
+  output: $f(z)=\frac1\pi\int\frac{\bar\partial f(\zeta)}{z-\zeta}\,d\zeta$ for $f$ with continuous derivatives
+    that is $0$ far out.
+  title: A sum of poles
+- id: s3
+  output: $\int_\gamma f\,dz=\int w\,\bigl(i\frac{\partial f}{\partial x}-\frac{\partial f}{\partial y}\bigr)$.
+  title: Count turns
+  after:
+  - s2
+- id: s4
+  output: The formula for $P\,dx+Q\,dy$, and the area for the field $\frac12(-y,x)$.
+  title: Two components
+  after:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaFlux2/Green.lean
+  declaration: Arche.Lessons.Astra.AnaFlux2.Green.certificate
+  scope: General closed piecewise C¹ walks, winding-weighted curl, unit-winding region and area by cutoff and polar
+    Pompeiu. Uses independent continuous extensions of each arc and velocity and combines P and Q as P-iQ

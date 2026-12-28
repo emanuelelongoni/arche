@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof B of part 1 of the product theorem: one factor at a time.**
+  **Proof of part 1 of the product theorem: one factor at a time.**
 
   *Idea.* A product of $n$ groups is an extension of a product of $n - 1$ of them by the last one, so part 3 of the closure theorem and induction on $n$ do the work.
 
@@ -36,5 +36,9 @@ requires:
   reason: Identify the quotient by the kernel of that projection with the final group.
 - atom: grp.solvable.closure-properties
   capability: apply
-  reason: Bound the derived length above by iterating the extension bound and below by the derived lengths
-    of the embedded factors.
+  reason: Bound the derived length above by iterating the extension bound and below by the derived lengths of the
+    embedded factors.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableClosureProperties1/Extensions.lean
+  declaration: Arche.Lessons.Astra.SolvableClosureProperties1.Extensions.certificate
+  scope: Solvability and both length bounds by extensions along the last projection and embeddings of the factors.

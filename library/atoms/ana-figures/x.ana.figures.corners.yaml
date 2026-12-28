@@ -1,0 +1,25 @@
+id: x.ana.figures.corners
+kind: problem
+cluster: ana-figures
+status: draft
+title: The corners of all squares
+gist: Find all continuous functions for which opposite corners of every square of side 1 have the same sum.
+body: |-
+  Find all continuous functions $f:\mathbb C\to\mathbb C$ with
+  $$f(A)+f(C)=f(B)+f(D)$$
+  for every square $ABCD$ in the plane with sides of length $1$. (By [[ana.figures.corners]] every such $f(x+iy)$ is a polynomial in $x$ and $y$.)
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+requires:
+- atom: ana.figures.corners
+  capability: state
+  reason: Know that the solutions are polynomials.
+exercises:
+- atom: ana.figures.corners
+  capability: apply
+cue: hinted
+difficulty:
+- idea
+- coordination

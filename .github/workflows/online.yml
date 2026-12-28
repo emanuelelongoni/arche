@@ -1,14 +1,12 @@
 name: online
 
-# Brings main to the site, a few times a day instead of at every merge.
+# Brings main to the site, by hand and only after a look at what is new (web/README.md, "Online").
+# Nothing unverified goes online (the owner, 25 December 2026), and main holds content that waits for its review.
 # Vercel builds what stands on the branch `online`; this moves that branch to main.
 # Why: each build of the site is billed, and each deployment is kept as a gigabyte of pages.
-# To bring something online at once: Actions, "online", "Run workflow".
+# To run it: Actions, "online", "Run workflow".
 
 on:
-  schedule:
-    # 06:10, 13:10 and 20:10 in Rome (an hour later in summer)
-    - cron: "10 5,12,19 * * *"
   workflow_dispatch:
 
 permissions:

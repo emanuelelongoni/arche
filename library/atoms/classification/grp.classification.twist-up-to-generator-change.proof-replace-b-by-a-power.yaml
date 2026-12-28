@@ -3,7 +3,7 @@ kind: proof
 cluster: classification
 status: draft
 body: |-
-  **Proof A of the change-of-generator theorem: replace $b$ by a power of $b$.**
+  **Proof of the change-of-generator theorem: replace $b$ by a power of $b$.**
 
   *Idea.* The twist belongs to a chosen generator, not to the group. A different generator $b^k$ of the same cyclic subgroup has twist $t^k$, and every non-trivial solution of $t^p \equiv 1 \pmod q$ is a power of any other.
 
@@ -38,8 +38,7 @@ references:
 - grp.foundations.order-of-power
 annotations:
   uses_note:
-  - '[[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]],
-    [[grp.classification.twist-determines-the-group]].'
+  - '[[grp.foundations.order-of-power]], [[grp.cosets.lagrange]], [[grp.classification.twist-congruence]], [[grp.classification.twist-determines-the-group]].'
   packaging:
   - Direct.
 requires:
@@ -48,11 +47,17 @@ requires:
   reason: Verify the new generator has unchanged order because its exponent is coprime to n.
 - atom: grp.classification.twist-congruence
   capability: apply
-  reason: Compute the changed twist and use the unique subgroup of order p of the prime-field units in the
-    two-prime case.
+  reason: Compute the changed twist and use the unique subgroup of order p of the prime-field units in the two-prime
+    case.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Force the two subgroups of prime orders to have trivial intersection.
 - atom: grp.classification.twist-determines-the-group
   capability: apply
   reason: Identify the two isomorphism types once their chosen twists agree.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrders2pPqAndPSquared1/Change.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrders2pPqAndPSquared1.Change.certificate
+  scope: All three parts. A coprime power gives the same cyclic subgroup, the powered twist and the isomorphism
+    via normal forms. For primes p < q choose a nonzero exponent below p in the unique order-p subgroup of units.
+    The twist relation suffices without separately assuming normality.

@@ -1,0 +1,26 @@
+id: logic.machines.one-search
+kind: statement
+cluster: logic-machines
+status: draft
+title: One search is enough
+gist: What a register machine computes is a computable function, and all waiting in a program can be put into a
+  single loop.
+body: |-
+  Let $f:\mathbb N^n\rightharpoonup\mathbb N$ be computed by a register machine. There are primitive recursive functions $g,u:\mathbb N^{n+1}\to\mathbb N$ such that for all $x\in\mathbb N^n$:
+
+  (a) $f(x)$ is defined if and only if there is $t$ with $g(x,t)=0$;
+
+  (b) if $g(x,t)=0$, then $f(x)=u(x,t)$, and $g(x,t')=0$ for all $t'\ge t$.
+
+  So $f$ is computable. Together with [[logic.diagonal.register-machine]] this shows that register machines compute exactly the computable partial functions, and that each of these can be built with a single search.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Know primitive recursion and search.
+- atom: logic.diagonal.register-machine
+  capability: read
+  reason: Know when such a machine computes a partial function.

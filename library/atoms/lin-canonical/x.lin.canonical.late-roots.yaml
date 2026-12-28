@@ -1,0 +1,30 @@
+id: x.lin.canonical.late-roots
+kind: problem
+cluster: lin-canonical
+status: draft
+title: Roots of high order
+gist: What does it say about an operator if it is a very high power of another one?
+body: |-
+  Let $T$ be an operator on a vector space $V$ of dimension $n\ge1$ over a field, and let $m\ge n$.
+
+  (a) Suppose that $T=S^m$ for an operator $S$ on $V$. Show that $T$ and $T^2$ have the same rank.
+
+  (b) Conclude that a nilpotent operator $N\ne0$ on $V$ is not an $m$-th power.
+
+  (c) Let $n\ge2$. Give a nilpotent operator $N\ne0$ on a space of dimension $n$ that is an $(n-1)$-th power.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Compare the ranks of an operator and of its square.
+exercises:
+- atom: lin.systems.rank
+  capability: apply
+- atom: lin.operator.chain-lengths
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

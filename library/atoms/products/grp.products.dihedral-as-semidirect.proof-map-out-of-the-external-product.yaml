@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof B of the theorem on dihedral groups: a map out of the external product.**
+  **Proof of the theorem on dihedral groups: a map out of the external product.**
 
   *Idea.* Start from $C_n \rtimes_{-1} C_2$ and send $(i, j)$ to $r^i s^j$. The one condition for this to be a homomorphism is $s r s^{-1} = r^{-1}$. It is injective by looking at where the corner $0$ goes, and then a bijection because both groups have $2n$ elements.
 
@@ -71,3 +71,11 @@ requires:
 - atom: grp.products.internal-semidirect-product
   capability: apply
   reason: Transport the coordinate subgroups of the external product into the internal decomposition.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsSemidirect2/DihedralCoordinates.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsSemidirect2.DihedralCoordinates.mapOutOfTheExternalProduct
+  scope: 'The full statement for every n at least 3, with D_n as the group of the isometries of the complex plane
+    that map the n-th roots of unity, the vertices, onto themselves. The proof follows the text: the homomorphism
+    comes from the universal property, its kernel is trivial by looking at the label 0, and it is onto because both
+    groups have 2n elements. The order of D_n and the action of r and s on the labels, which the text cites, are
+    proved in a separate file.'

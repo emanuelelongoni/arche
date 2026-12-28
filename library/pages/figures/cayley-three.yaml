@@ -1,0 +1,55 @@
+# How the three proofs on the page of the Cayley–Hamilton theorem hang together (web/lib/proofmap.ts). A strut from below
+# says that the statement above uses the one below.
+alt: >-
+  Three proofs that a square matrix is a root of its characteristic polynomial, drawn as three stems. The proof with the
+  adjugate rises from one identity between a matrix and its adjugate. The other two pass over single vectors, one through
+  the first relation between the images of a vector, the other through a triangular form over a larger field. Two of them
+  stand on the determinant of a matrix in blocks.
+caption: 'Two stems pass through single vectors. The one on the left passes them by.'
+height: {wide: 640, narrow: 770}
+ground: {wide: 492, narrow: 596}
+rooms:
+  goal:
+    text: '$\chi_A(A) = 0$'
+    wide: [50, 48, 34, 76]
+    narrow: [50, 46, 60, 74]
+    tone: goal
+  adjugate:
+    text: '**With the adjugate**<br>all coefficients<br>cancel'
+    wide: [17, 212, 28, 112]
+    narrow: [15, 230, 28, 170]
+  vector:
+    text: '**One vector at a time**<br>its own equation<br>divides $\chi_A$'
+    wide: [50, 212, 28, 112]
+    narrow: [50, 230, 28, 170]
+  stairs:
+    text: '**Down the stairs**<br>each root carries<br>one step down'
+    wide: [83, 212, 27, 112]
+    narrow: [85, 230, 28, 170]
+  identity:
+    text: '$M \operatorname{adj}(M) = \det(M)\,I$'
+    wide: [17, 392, 30, 76]
+    narrow: [15, 450, 29, 120]
+  relation:
+    text: 'The first relation of<br>$v, Av, A^2v, \dots$'
+    wide: [51, 392, 27, 80]
+    narrow: [50, 450, 27, 120]
+  triangle:
+    text: 'All roots, and a<br>triangular form'
+    wide: [84, 392, 25, 80]
+    narrow: [85, 450, 28, 120]
+  rules:
+    text: 'How determinants are calculated'
+    wide: [50, 576, 50, 80]
+    narrow: [50, 690, 80, 76]
+    tone: ground
+struts:
+  - [adjugate, goal, 14, [-34, -10]]
+  - [vector, goal, 14, 0]
+  - [stairs, goal, 14, [34, 10]]
+  - [identity, adjugate, 13, 0]
+  - [relation, vector, 13, 0]
+  - [triangle, stairs, 13, 0]
+  - [rules, identity, 13, [-20, 0]]
+  - [rules, relation, 13, 0]
+  - [rules, triangle, 13, [20, 0]]

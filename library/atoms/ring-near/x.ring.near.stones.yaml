@@ -1,0 +1,26 @@
+id: x.ring.near.stones
+kind: problem
+cluster: ring-near
+status: draft
+title: Thirteen stones
+gist: If any twelve of thirteen stones can be divided into two groups of six with equal weight, then all stones
+  weigh the same, and this is proved with odd and even numbers.
+body: |-
+  Thirteen stones have positive real numbers as weights. Whichever stone is taken away, the other twelve can be divided into two groups of six with the same total weight.
+
+  (a) Show that all stones have the same weight.
+
+  (b) Is this also true if only "two groups with the same total weight" is required, for seven stones in place of thirteen? Try the weights $1,3,5,7,9,11,13$.
+
+  *Hint.* Write the thirteen conditions as a matrix with the entries $0$, $1$ and $-1$, and look at it modulo $2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.near.rank
+  capability: apply
+  reason: A minor that is odd is not zero.
+cue: hinted
+difficulty:
+- idea

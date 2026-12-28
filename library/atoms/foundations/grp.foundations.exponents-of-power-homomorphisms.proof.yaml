@@ -1,0 +1,84 @@
+id: grp.foundations.exponents-of-power-homomorphisms.proof
+kind: proof
+cluster: foundations
+status: draft
+title: Calculate with exponents instead of words
+gist: >-
+  Each rule is one cancellation. After that one adds and multiplies integers.
+body: |-
+  *The idea*
+
+  For $n\in E(G)$ the map $x\mapsto x^n$ is a homomorphism. Two such maps can be composed, and this multiplies the exponents. The products of their values, $x^mx^n$, are again a homomorphism only if the values commute. The number $1$ always belongs to $E(G)$, and $1=n+(1-n)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $m,n\in E(G)$, then $(xy)^{mn}=(x^my^m)^n=x^{mn}y^{mn}$. Now let $n\in E(G)$. We have $(xy)^n=x(yx)^{n-1}y$ by [[grp.foundations.shifted-power-law]]. Compare this with $x^ny^n$ and cancel $x$ on the left and $y$ on the right. This gives $(yx)^{n-1}=x^{n-1}y^{n-1}$. The inverses are $(yx)^{1-n}=y^{1-n}x^{1-n}$. Since $x$ and $y$ are arbitrary, $1-n\in E(G)$.
+
+  *Step 2.* Part (b) holds. For $m,n\in E(G)$
+  $$(xy)^{m+n}=(xy)^m(xy)^n=x^m\,y^mx^n\,y^n,\qquad x^{m+n}y^{m+n}=x^m\,x^ny^m\,y^n.$$
+  After cancelling, the two are equal for all $x,y$ exactly if $y^mx^n=x^ny^m$ for all $x,y$.
+
+  *Step 3.* Part (c) holds. By (a) the numbers $n$ and $1-n$ belong to $E(G)$, and so does their sum $1$. By (b) every $n$-th power commutes with every $(1-n)$-th power. The $(n-1)$-th powers are the same elements as the $(1-n)$-th powers, because $x^{n-1}=(x^{-1})^{1-n}$. Now let $z=y^{n(n-1)}$. It is an $n$-th power and an $(n-1)$-th power. So it commutes with $x^{n-1}$ and with $x^n$, and therefore with $x=x^n(x^{n-1})^{-1}$.
+
+  *Step 4.* Part (d) holds. The map $f(x)=x^n$ is a homomorphism, and by assumption it is injective. Let $x,y\in G$. By (c) the element $f(y^{n-1})=y^{n(n-1)}$ is central. So
+  $$f(xy^{n-1})=f(x)f(y^{n-1})=f(y^{n-1})f(x)=f(y^{n-1}x),$$
+  and $xy^{n-1}=y^{n-1}x$. Hence $y^{n-1}$ is central.
+
+  Suppose also that $x^{n-1}=e$ only for $x=e$. Then the homomorphism $g(x)=x^{1-n}$ is injective too, and its values are central. So $g(xy)=g(x)g(y)=g(y)g(x)=g(yx)$, and $xy=yx$. $\blacksquare$
+source:
+  path: docs/proposals/illuminating-proofs/records/2026-12-25-second-lane.md
+  original: true
+references: []
+proves: grp.foundations.exponents-of-power-homomorphisms
+requires:
+- atom: grp.foundations.shifted-power-law
+  capability: apply
+  reason: Pull one factor out on each side of a power of a product.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Add and multiply exponents of one element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: >-
+    Part (a) holds.
+  title: Products, and one minus n
+- id: s2
+  output: >-
+    Part (b) holds.
+  title: Sums
+- id: s3
+  output: >-
+    Part (c) holds.
+  title: One as a sum
+  after:
+  - s1
+  - s2
+- id: s4
+  output: >-
+    Part (d) holds.
+  title: Injective powers
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: >-
+    $n\in E(G)$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: >-
+    $x^n=e$ only for $x=e$, in (d)
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Illuminations/PowerExponents.lean
+  declaration: Arche.Lessons.Illuminations.PowerExponents.comm_of_no_torsion
+  scope: >-
+    The second half of (d), for every group and every integer n. The other parts are mul_mem_E and one_sub_mem_E for (a), add_mem_E_iff for (b), pow_comm_pow_sub_one and pow_mul_sub_one_mem_center for (c), and pow_sub_one_mem_center for the first half of (d), in the same file.

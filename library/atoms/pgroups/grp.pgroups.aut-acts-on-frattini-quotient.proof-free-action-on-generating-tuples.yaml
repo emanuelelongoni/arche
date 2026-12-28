@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof A of the theorem on the Frattini quotient: the kernel moves lifted bases freely.**
+  **Proof of the theorem on the Frattini quotient: the kernel moves lifted bases freely.**
 
   *Idea.* An automorphism is known once the images of $d$ generators are known. One in the kernel $K$ moves each generator inside its coset of $\Phi$, and every way of moving $d$ generators inside their cosets gives a generating tuple again. So $K$ permutes a set of $\lvert \Phi \rvert^d$ generating tuples and no element of $K$ but the identity fixes any of them.
 
@@ -69,9 +69,8 @@ references:
 - grp.pgroups.frattini-of-p-group
 annotations:
   uses_note:
-  - '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.burnside-basis]],
-    [[grp.homs.characteristic-subgroup]], [[grp.homs.determined-on-generators]], [[grp.actions.orbit-stabiliser-finite-count]],
-    [[grp.homs.first-isomorphism]].'
+  - '[[grp.pgroups.frattini-of-p-group]], [[grp.pgroups.elementary-abelian]], [[grp.pgroups.burnside-basis]], [[grp.homs.characteristic-subgroup]],
+    [[grp.homs.determined-on-generators]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.homs.first-isomorphism]].'
   packaging:
   - Direct; the divisibility is a count of a set that $K$ permutes with trivial stabilisers.
 requires:
@@ -93,3 +92,13 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The quotient by the kernel is the image in the invertible linear group.
+lean:
+  path: lean/Arche/Lessons/PGroups/AutOnFrattiniQuotient.lean
+  declaration: Arche.Lessons.PGroups.AutOnFrattiniQuotient.free_action_on_generating_tuples
+  scope: 'Parts 1, 2 and 3 for every prime p and every group G of order p^n, with d the least number of generators;
+    that [G : Phi(G)] = p^d is proved as well. A basis of V = G/Phi(G) is given as an isomorphism from V to the
+    vectors of length d over the field with p elements, and for each basis Aut(V) is identified with the invertible
+    matrices acting on coordinates. The proof follows the prose: the kernel acts with trivial stabilisers on the
+    tuples that lift a fixed generating family of V, and the number of these tuples is the d-th power of the order
+    of Phi(G). The remarks after part 3 (the example of order 4, the extreme cases, the comments on the size of
+    the kernel and of the image) are not formalised.'

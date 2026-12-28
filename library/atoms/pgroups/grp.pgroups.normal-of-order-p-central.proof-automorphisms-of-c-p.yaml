@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof B of the corollary: $G$ has no room to act on $N$.**
+  **Proof of the corollary: $G$ has no room to act on $N$.**
 
   *Idea.* Conjugation gives a homomorphism from $G$ to $\mathrm{Aut}(N)$ with kernel $C_G(N)$. The image has order a power of $p$ and divides $|\mathrm{Aut}(C_p)| = p - 1$, so it is trivial.
 
@@ -14,17 +14,17 @@ source:
   last: 242
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main
-    theorem, and not [[grp.pgroups.centre-nontrivial]].'
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main theorem, and
+    not [[grp.pgroups.centre-nontrivial]].'
 - atom: grp.homs.aut-of-cyclic
-  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main
-    theorem, and not [[grp.pgroups.centre-nontrivial]].'
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main theorem, and
+    not [[grp.pgroups.centre-nontrivial]].'
 - atom: grp.homs.n-over-c
-  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main
-    theorem, and not [[grp.pgroups.centre-nontrivial]].'
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main theorem, and
+    not [[grp.pgroups.centre-nontrivial]].'
 - atom: grp.pgroups.centre-nontrivial
-  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main
-    theorem, and not [[grp.pgroups.centre-nontrivial]].'
+  citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main theorem, and
+    not [[grp.pgroups.centre-nontrivial]].'
 proves: grp.pgroups.normal-of-order-p-central
 scope_review: reconciled
 references:
@@ -34,23 +34,27 @@ references:
 - grp.pgroups.centre-nontrivial
 annotations:
   uses_note:
-  - '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main theorem,
-    and not [[grp.pgroups.centre-nontrivial]].'
+  - '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main theorem, and not [[grp.pgroups.centre-nontrivial]].'
   packaging:
   - Direct.
 relations:
 - relation: same-idea-as
   target: grp.actions.smallest-prime-index
-  reason: Both bound the image of a homomorphism out of G by the order of a target group (Aut(C_p), of
-    order p - 1, here; S_p there) that shares too few prime factors with |G| for the image to be large.
+  reason: Both bound the image of a homomorphism out of G by the order of a target group (Aut(C_p), of order p -
+    1, here; S_p there) that shares too few prime factors with |G| for the image to be large.
 requires:
 - atom: grp.homs.n-over-c
   capability: apply
-  reason: Conjugation identifies the quotient of G by the centraliser of N with a subgroup of the automorphism
-    group of N.
+  reason: Conjugation identifies the quotient of G by the centraliser of N with a subgroup of the automorphism group
+    of N.
 - atom: grp.homs.aut-of-cyclic
   capability: apply
   reason: A cyclic group of prime order has exactly p minus one automorphisms.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The conjugation image has order a power of p dividing p minus one, so it is trivial.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsNormalMeetsCentre1/Prime.lean
+  declaration: Arche.Lessons.Astra.PgroupsNormalMeetsCentre1.Prime.automorphisms
+  scope: Conjugation embeds the quotient by the centralizer in the automorphism group of a cyclic group of prime
+    order. The index divides both the group order and p minus one.

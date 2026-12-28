@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof B of the theorem on subgroups: conjugation reduces the count to normal subgroups.**
+  **Proof of the theorem on subgroups: conjugation reduces the count to normal subgroups.**
 
   *Idea.* $G$ permutes its subgroups of order $p^k$ by conjugation. Every orbit other than a fixed point has size divisible by $p$, and the fixed points are the normal subgroups. So $s_k \equiv \nu_k$, and $\nu_k \equiv 1$ by induction through the centre.
 
@@ -18,14 +18,11 @@ source:
   last: 277
 cited_uses:
 - atom: grp.actions.fixed-point-congruence
-  citation: '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.counting-normal-subgroups]] (with its
-    proof [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]]).'
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.counting-normal-subgroups]] (with its proof [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]]).'
 - atom: grp.pgroups.counting-normal-subgroups
-  citation: '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.counting-normal-subgroups]] (with its
-    proof [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]]).'
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.counting-normal-subgroups]] (with its proof [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]]).'
 - atom: grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p
-  citation: '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.counting-normal-subgroups]] (with its
-    proof [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]]).'
+  citation: '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.counting-normal-subgroups]] (with its proof [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]]).'
 proves: grp.pgroups.counting-subgroups
 scope_review: reconciled
 references:
@@ -34,8 +31,7 @@ references:
 - grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p
 annotations:
   uses_note:
-  - '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.counting-normal-subgroups]] (with its proof
-    [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]]).'
+  - '[[grp.actions.fixed-point-congruence]], [[grp.pgroups.counting-normal-subgroups]] (with its proof [[grp.pgroups.counting-normal-subgroups.proof-pairs-with-central-subgroups-of-order-p]]).'
   packaging:
   - Direct, given the theorem on normal subgroups, which is proved by induction on $n$.
 requires:
@@ -45,3 +41,10 @@ requires:
 - atom: grp.pgroups.counting-normal-subgroups
   capability: apply
   reason: The number of fixed points is congruent to one modulo p.
+lean:
+  path: lean/Arche/Lessons/PGroups/SubgroupCounts.lean
+  declaration: Arche.Lessons.PGroups.SubgroupCounts.conjugation
+  scope: The congruence for every k from 0 to n in a group of order p^n, and its consequence that there is a subgroup
+    of every order dividing the order of G. As in the prose, G acts by conjugation on its subgroups of order p^k,
+    the fixed points are the normal ones, and the theorem on normal subgroups (certified in the same file) finishes
+    the proof. The remarks of the statement on S_3 and on what each proof uses are not formalised.

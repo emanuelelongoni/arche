@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof B: divide by the whole centre.**
+  **Proof: divide by the whole centre.**
 
   *Idea.* Small orders are found inside the centre, where every subgroup is normal; large orders are found by pulling back from $G/Z(G)$. The centre is abelian, so the lemma supplies its subgroups.
 
@@ -60,5 +60,9 @@ requires:
   reason: The quotient by the centre is a smaller p-group.
 - atom: grp.homs.correspondence
   capability: apply
-  reason: Pulling back a normal subgroup of the quotient gives a normal subgroup of the requested larger
-    order.
+  reason: Pulling back a normal subgroup of the quotient gives a normal subgroup of the requested larger order.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsSubgroupsOfEveryOrder1/Orders.lean
+  declaration: Arche.Lessons.Astra.PgroupsSubgroupsOfEveryOrder1.Orders.throughTheWholeCentre
+  scope: Strong induction through the whole centre and the abelian lemma inside it. Covers all powers and all divisors,
+    with containment in the centre for smaller orders and containment of the centre for larger ones, including equality.

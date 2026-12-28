@@ -1,0 +1,21 @@
+id: top.fixed.false-cycle-eigenvalues
+kind: refuted-claim
+cluster: top-fixed
+status: draft
+title: Is a cycle safe if each of its points looks safe?
+gist: It is claimed that a cycle in the plane is stable if at each of its points the derivative has only small eigenvalues.
+body: Let $F:\mathbb R^2\to\mathbb R^2$ be a polynomial map and let $p\ne q$ be points with $F(p)=q$ and $F(q)=p$.
+  If all eigenvalues of $DF(p)$ and of $DF(q)$ have an absolute value less than $1$, then $p$ is a stable fixed
+  point of $F^2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.fixed.eigenvalues
+  capability: read
+  reason: For a single fixed point the claim is true.
+relations:
+- relation: contrasts-with
+  target: top.fixed.cycle-multiplier
+  reason: On the line the claim is true, because numbers commute.

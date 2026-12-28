@@ -6,8 +6,8 @@ source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 108
   last: 114
-body: For conjugation, the stabiliser of a consists precisely of the elements commuting with a. Applying
-  the transporter lemma with known solution h gives the coset h C_G(a).
+body: For conjugation, the stabiliser of a consists precisely of the elements commuting with a. Applying the transporter
+  lemma with known solution h gives the coset h C_G(a).
 proves: grp.actions.conjugator-fibre
 references:
 - grp.actions.transporter-is-coset
@@ -27,3 +27,9 @@ steps:
   - identify
   technique: tech.undo-one-solution
   output: h C_G(a)
+lean:
+  path: lean/Arche/Lessons/Catalogue/Actions/ConjugatorFibre.lean
+  declaration: Arche.Lessons.Catalogue.Actions.ConjugatorFibre.certificate
+  scope: For a, b, h in any group with h a h⁻¹ = b, the set of all g with g a g⁻¹ = b is the left coset of the centraliser
+    of a by h. As in the prose, the transporter lemma is proved for an arbitrary action by undoing the known solution
+    h, and is then applied to conjugation, whose stabilisers are identified with the centralisers.

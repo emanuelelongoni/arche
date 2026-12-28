@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof A for $p$-groups: induct through the centre.**
+  **Proof for $p$-groups: induct through the centre.**
 
   *Idea.* The centre of a non-trivial $p$-group is a non-trivial abelian normal subgroup. Divide by it, apply induction to the smaller quotient, and assemble.
 
@@ -52,8 +52,8 @@ requires:
   reason: Find a nontrivial abelian normal subgroup for the induction and use the same theorem on simple factors.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: Compute the order of the quotient by the centre and show orders of all factors are powers of the
-    same prime.
+  reason: Compute the order of the quotient by the centre and show orders of all factors are powers of the same
+    prime.
 - atom: grp.solvable.closure-properties
   capability: apply
   reason: Combine the solvable centre with the smaller solvable quotient.
@@ -69,3 +69,8 @@ requires:
 - atom: grp.homs.simple-abelian-iff-cyclic-prime-order
   capability: apply
   reason: Show each abelian simple composition factor has prime order.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableOrdersAndSymmetricGroups1/PGroups.lean
+  declaration: Arche.Lessons.Astra.SolvableOrdersAndSymmetricGroups1.PGroups.centre
+  scope: Induction through the centre, abelian series and refinement, length and all factor orders for every composition
+    series

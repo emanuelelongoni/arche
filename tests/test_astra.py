@@ -162,3 +162,98 @@ def test_a_link_in_the_tree_is_not_followed(repo):
     (repo / "library/developments/dev.z.md").symlink_to("/etc/passwd")
     commit(repo, {})
     assert "reading:dev.z" not in astra.Tree("HEAD").units()
+
+
+def test_a_subject_an_arc_and_an_atlas_are_one_page_of_prose(repo):
+    head = commit(repo, {"library/subjects/groups.md": "Groups.\n", "library/arcs/best.md": "Best.\n", "library/atlas/lists.md": "Lists.\n", "library/subjects/README.md": "No unit.\n"})
+    tree = astra.Tree(head)
+    assert [u for u in tree.units() if u.startswith("subject:")] == ["subject:groups"]
+    assert tree.parts("subject:groups") == ["library/subjects/groups.md"]
+    assert {"arc:best", "atlas:lists"} <= set(tree.units())
+    assert tree.parts("atlas:lists") == ["library/atlas/lists.md"]
+
+
+def test_a_story_of_the_day_comes_with_what_it_computes(repo):
+    stories = "web/components/days/stories"
+    head = commit(repo, {f"{stories}/Wager.tsx": 'import { Target } from "../Target";\n', "web/lib/days/target.ts": "export {};\n",
+                         "web/components/days/Target.tsx": "import { towards } from '../../lib/days/target';\n",
+                         "web/lib/days/other.ts": "export {};\n"})
+    tree = astra.Tree(head)
+    assert "story:Wager" in tree.units() and tree.parts("story:Wager") == [f"{stories}/Wager.tsx"]
+    assert tree.context("story:Wager") == ["web/components/days/Target.tsx", "web/lib/days/target.ts"]
+
+
+def test_the_drawing_of_a_story_is_read_with_it(repo):
+    days = "web/components/days"
+    before = astra.Tree(commit(repo, {f"{days}/stories/Pair.tsx": "text\n", f"{days}/pictures/Pair.tsx": "a drawing\n"}))
+    assert before.parts("story:Pair") == [f"{days}/pictures/Pair.tsx", f"{days}/stories/Pair.tsx"]
+    after = astra.Tree(commit(repo, {f"{days}/pictures/Pair.tsx": "another drawing\n", f"{days}/Pair.tsx": "to play with\n"}))
+    assert after.context("story:Pair") == [f"{days}/Pair.tsx"]
+    assert before.fingerprint("story:Pair") != after.fingerprint("story:Pair")
+
+
+def test_an_inquiry_in_chapters_is_read_with_its_pieces(repo):
+    at = "library/inquiries/homology"
+    head = commit(repo, {f"{at}/text.md": "# One\n", f"{at}/pieces.js": "export const pieces = {};\n", f"{at}/style.css": "", f"{at}/notes.md": "Sources.\n",
+                         f"{at}/check.mjs": "", "library/inquiries/draw.js": "", "library/inquiries/loops.yaml": "- id: a\n"})
+    tree = astra.Tree(head)
+    assert [u for u in tree.units() if u.startswith("inquiry:")] == ["inquiry:homology", "inquiry:loops"]
+    assert tree.parts("inquiry:homology") == [f"{at}/text.md", f"{at}/pieces.js", f"{at}/style.css"]
+    assert tree.context("inquiry:homology") == [f"{at}/notes.md"]
+    both = astra.Tree(commit(repo, {f"{at}.yaml": "- id: b\n"}))
+    assert f"{at}.yaml" in both.parts("inquiry:homology") and both.units().count("inquiry:homology") == 1
+
+
+def test_a_guide_is_read_with_its_claims(repo):
+    guide = "library/guides/reading-a-proof"
+    tree = astra.Tree(commit(repo, {f"{guide}.md": "Read.\n", f"{guide}.mathematics.yaml": "- id: one\n"}))
+    assert [u for u in tree.units() if u.startswith("guide:")] == ["guide:reading-a-proof"]
+    assert tree.parts("guide:reading-a-proof") == [f"{guide}.md", f"{guide}.mathematics.yaml"]
+
+
+def test_a_passing_refusal_is_tried_again_and_nothing_is_posted_twice(monkeypatch):
+    calls, answers = [], []
+
+    def run(args, **_):
+        calls.append(args)
+        code, text = answers.pop(0)
+        return subprocess.CompletedProcess(args, code, "{}", text)
+    monkeypatch.setattr(astra.subprocess, "run", run)
+    monkeypatch.setattr(astra, "PAUSES", (0, 0))
+
+    def tries(first, *more):
+        calls.clear()
+        answers[:] = [(1, first), (0, ""), (0, "")]
+        try:
+            astra.gh("issues/1/comments", *more)
+        except RuntimeError:
+            assert len(calls) == 1
+        return len(calls)
+    assert tries("gh: Bad credentials (HTTP 401)") == 2
+    assert tries("gh: Bad gateway (HTTP 502)") == 2
+    assert tries("gh: Not Found (HTTP 404)") == 1
+    new = {"body": "x"}
+    assert tries("gh: Forbidden (HTTP 403)", new) == 2
+    assert tries("error connecting to api.github.com", new) == 2
+    assert tries("gh: Bad gateway (HTTP 502)", new) == 1  # it may have been posted
+    assert tries("gh: Bad gateway (HTTP 502)", new, "PATCH") == 2
+
+
+def test_an_answer_that_is_still_the_same_costs_no_request(monkeypatch, tmp_path):
+    monkeypatch.setenv("ARCHE_GITHUB_CACHE", str(tmp_path / "kept"))
+    monkeypatch.delenv("ARCHE_GITHUB_STALE", raising=False)
+    monkeypatch.setattr(astra, "PAUSES", ())
+    calls, answers = [], [(0, 'HTTP/2.0 200 OK\r\nEtag: W/"1"\r\n\r\n[1]', ""), (1, "HTTP/2.0 304 Not Modified\r\n\r\n", "gh: HTTP 304"),
+                          (1, "", "gh: API rate limit exceeded (HTTP 403)"), (1, "", "gh: API rate limit exceeded (HTTP 403)")]
+
+    def run(args, **_):
+        calls.append(args)
+        return subprocess.CompletedProcess(args, *answers.pop(0))
+    monkeypatch.setattr(astra.subprocess, "run", run)
+    assert astra.gh("pulls?page=1") == [1]
+    assert astra.gh("pulls?page=1") == [1]
+    assert calls[1][-1] == 'If-None-Match: W/"1"'
+    with pytest.raises(RuntimeError):  # an old answer is not good enough to claim work with
+        astra.gh("pulls?page=1")
+    monkeypatch.setenv("ARCHE_GITHUB_STALE", "1")
+    assert astra.gh("pulls?page=1") == [1]

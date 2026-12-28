@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B: the only element equal to its own square is $e$.**
+  **Proof: the only element equal to its own square is $e$.**
 
   *Idea.* Show first that $xx = x$ forces $x = e$, using only the left-hand hypotheses. Then show that $ab$ is equal to its own square when $ba = e$.
 
@@ -19,7 +19,7 @@ body: |-
 
   by associativity, $ba = e$, and $eb = b$. So $ab$ equals its own square, and by the lemma $ab = e$.
 
-  *$e$ is a right identity.* As in Proof A: $ae = a(ba) = (ab)a = ea = a$.
+  *$e$ is a right identity.* As in the double-inverse proof: $ae = a(ba) = (ab)a = ea = a$.
 
   So $S$ is a group. For the right-hand version, set $a \circ b=ba$. The new operation is associative by the original associative law, and the original right identity and right inverses become left identities and left inverses for $\circ$. The left-hand result gives two-sided identities and inverses for $\circ$, hence for the original operation. $\blacksquare$
 source:
@@ -42,3 +42,10 @@ requires:
 - atom: grp.foundations.neutral-element
   capability: apply
   reason: Simplify left multiplication by e to prove that ab is idempotent and that ae = a.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/ExponentsAndOneSidedAxioms.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.ExponentsAndOneSidedAxioms.oneSidedAxioms_onlyIdempotent
+  scope: 'The same full statement as for the first proof: both one-sided versions, the converse with the equivalence,
+    and the example with mismatched sides. The Lean follows the second proof: the only element equal to its own
+    square is e, and ab is equal to its own square when ba = e. The passage to the reversed operation is a lemma
+    shared with the first proof.'

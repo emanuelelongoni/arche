@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof A that disjoint permutations commute: check at each point.**
+  **Proof that disjoint permutations commute: check at each point.**
 
   *Idea.* Each point is moved by $\sigma$, by $\tau$, or by neither, never by both. In each case one of the two permutations does nothing, both to the point and to its image.
 
@@ -39,3 +39,9 @@ requires:
 - atom: grp.permutations.symmetric-group
   capability: apply
   reason: Use bijectivity for the invariant-support lemma and evaluate both orders of composition.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Disjoint.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Disjoint.checkPointwise
+  scope: 'For any type X and permutations σ, τ whose sets of moved points are disjoint: στ = τσ, and the support
+    of στ is the union of the supports. Proved by the lemma that a permutation maps its support to itself and the
+    three cases of the atom.'

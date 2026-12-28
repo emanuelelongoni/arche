@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof B (well-order and keep what is new).**
+  **Proof (well-order and keep what is new).**
 
   *Idea.* Well-order $S$ with the elements of $I$ first, and keep each vector that is not in the span of the vectors before it. The kept vectors are independent, because the last vector in a relation would be in the span of earlier ones; they span, because a least vector outside their span would be in the span of earlier vectors, all of which are inside it.
 
@@ -24,17 +24,17 @@ source:
   last: 363
 cited_uses:
 - atom: grp.order.disjoint-and-ordinal-sum
-  citation: '[[grp.order.well-ordering-theorem]] (used and not proved here; proved in the next lesson),
-    [[grp.order.disjoint-and-ordinal-sum]], [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
+  citation: '[[grp.order.well-ordering-theorem]] (used and not proved here; proved in the next lesson), [[grp.order.disjoint-and-ordinal-sum]],
+    [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
 - atom: grp.order.finite-poset-has-maximal
-  citation: '[[grp.order.well-ordering-theorem]] (used and not proved here; proved in the next lesson),
-    [[grp.order.disjoint-and-ordinal-sum]], [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
+  citation: '[[grp.order.well-ordering-theorem]] (used and not proved here; proved in the next lesson), [[grp.order.disjoint-and-ordinal-sum]],
+    [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
 - atom: grp.order.maximal-and-greatest
-  citation: '[[grp.order.well-ordering-theorem]] (used and not proved here; proved in the next lesson),
-    [[grp.order.disjoint-and-ordinal-sum]], [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
+  citation: '[[grp.order.well-ordering-theorem]] (used and not proved here; proved in the next lesson), [[grp.order.disjoint-and-ordinal-sum]],
+    [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
 - atom: grp.order.well-ordering-theorem
-  citation: '[[grp.order.well-ordering-theorem]] (used and not proved here; proved in the next lesson),
-    [[grp.order.disjoint-and-ordinal-sum]], [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
+  citation: '[[grp.order.well-ordering-theorem]] (used and not proved here; proved in the next lesson), [[grp.order.disjoint-and-ordinal-sum]],
+    [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
 proves: grp.order.basis-exists
 scope_review: reconciled
 references:
@@ -48,9 +48,9 @@ annotations:
   - '[[grp.order.well-ordering-theorem]] (used and not proved here; proved in the next lesson), [[grp.order.disjoint-and-ordinal-sum]],
     [[grp.order.finite-poset-has-maximal]], [[grp.order.maximal-and-greatest]].'
   packaging:
-  - Direct definition of $B$; independence by taking the greatest vector of a relation, spanning by a
-    least counterexample in the well-ordering ([[tech.take-a-minimal-counterexample]], along a well-ordering
-    in place of the order of a group).
+  - Direct definition of $B$; independence by taking the greatest vector of a relation, spanning by a least counterexample
+    in the well-ordering ([[tech.take-a-minimal-counterexample]], along a well-ordering in place of the order of
+    a group).
 requires:
 - atom: grp.order.well-ordering-theorem
   capability: apply
@@ -63,5 +63,12 @@ requires:
   reason: A finite set of terms from the chosen vectors has a maximal member in the well-order.
 - atom: grp.order.maximal-and-greatest
   capability: apply
-  reason: The maximal vector among those terms comes last and lies in the span of earlier vectors if there
-    is any dependence.
+  reason: The maximal vector among those terms comes last and lies in the span of earlier vectors if there is any
+    dependence.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/BasesAndMaximalSubgroups.lean
+  declaration: Arche.Lessons.GroupProofs.Order.BasesAndMaximalSubgroups.basis_by_well_order
+  scope: The same statement as the first proof, by a different argument. The space is well-ordered with I first,
+    the vectors of S outside the span of the earlier vectors of S are kept, the greatest vector of a relation gives
+    independence, and induction along the order gives spanning. The order is put on the whole space and used on
+    S; the well-ordering theorem comes from Mathlib, and the remark on the integers is left out.

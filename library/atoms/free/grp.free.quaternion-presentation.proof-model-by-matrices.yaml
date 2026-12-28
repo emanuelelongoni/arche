@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof A of the quaternion presentations: normal forms and matrices.**
+  **Proof of the quaternion presentations: normal forms and matrices.**
 
   *Idea.* The three relators let $b$ jump over $a$, turn $b^2$ into $a^2$ and cap the powers of $a$, leaving eight shapes $a^i b^j$. The matrices $A$ and $B$ satisfy the relators and generate a group of order $8$.
 
@@ -18,23 +18,23 @@ source:
   last: 353
 cited_uses:
 - atom: grp.free.eg-q8-from-a-template
-  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]],
-    [[grp.zoo.q8-generators]], [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]], [[grp.zoo.q8-generators]],
+    [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
 - atom: grp.free.normal-forms-bound-order
-  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]],
-    [[grp.zoo.q8-generators]], [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]], [[grp.zoo.q8-generators]],
+    [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
 - atom: grp.free.presentation-recognition
-  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]],
-    [[grp.zoo.q8-generators]], [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]], [[grp.zoo.q8-generators]],
+    [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
 - atom: grp.zoo.q8
-  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]],
-    [[grp.zoo.q8-generators]], [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]], [[grp.zoo.q8-generators]],
+    [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
 - atom: grp.zoo.q8-generators
-  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]],
-    [[grp.zoo.q8-generators]], [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]], [[grp.zoo.q8-generators]],
+    [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
 - atom: x.grp.free.words-and-relations.19
-  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]],
-    [[grp.zoo.q8-generators]], [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
+  citation: '[[grp.free.presentation-recognition]], [[grp.free.normal-forms-bound-order]], [[grp.zoo.q8]], [[grp.zoo.q8-generators]],
+    [[grp.free.eg-q8-from-a-template]], [[x.grp.free.words-and-relations.19]].'
 proves: grp.free.quaternion-presentation
 scope_review: reconciled
 references:
@@ -63,3 +63,8 @@ requires:
 - atom: grp.free.normal-forms-bound-order
   capability: apply
   reason: Deduce exhaustiveness of the eight normal forms and then uniqueness.
+lean:
+  path: lean/Arche/Lessons/Astra/FreeVonDyck1/QuaternionMatrices.lean
+  declaration: Arche.Lessons.Astra.FreeVonDyck1.QuaternionMatrices.matrices
+  scope: Both relator sets and generator-preserving isomorphisms to the complex matrix subgroup. Specializes the
+    dicyclic normal forms and matrix proof, adjusting the sign of B by conjugation.

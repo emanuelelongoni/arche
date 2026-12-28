@@ -1,0 +1,21 @@
+id: ana.laplace.machine
+kind: statement
+cluster: ana-laplace
+status: draft
+title: A machine that does not know what day it is
+gist: If a linear rule for sequences does not care when the sequence begins, one short signal finds out everything about
+  it.
+body: |-
+  Let $V$ be the space of all complex sequences $u=(u_0,u_1,u_2,\ldots)$, and let $S$ be the delay $Su=(0,u_0,u_1,\ldots)$. Let $T:V\to V$ be linear with $TS=ST$. Let $\delta=(1,0,0,\ldots)$ and $k=T\delta$. Then for all $u\in V$ and $n\ge0$
+  $$(Tu)_n=\sum_{j=0}^nk_{n-j}\,u_j.$$
+  So $T$ is determined by $k$, and every sequence $k$ occurs.
+
+  If one writes sequences as power series $\sum u_nz^n$, then $T$ is the multiplication by $\sum k_nz^n$. In particular two such machines commute. The map $T$ is bijective if and only if $k_0\ne0$, and then $T^{-1}$ is such a machine too.
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+requires:
+- atom: comb.genfun.invertible
+  capability: read
+  reason: Know which power series can be inverted.

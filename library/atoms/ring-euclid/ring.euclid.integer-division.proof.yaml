@@ -27,6 +27,19 @@ source:
   first: 18
   last: 18
 references: []
+techniques:
+- atom: tech.look-at-the-difference
+  citation: Two divisions of b by a are subtracted. The number b disappears, and the difference of the quotients
+    times a equals a difference of remainders.
+  distance: 1
+  span:
+  - s3
+- atom: tech.integer-between-zero-and-one
+  citation: The difference of two quotients is an integer w − q. The remainders differ by less than |a|, so |w −
+    q| is less than 1 and must be 0.
+  distance: 1
+  span:
+  - s3
 requires:
 - atom: ring.residues.division
   reason: Obtain a quotient and remainder for the absolute values before adjusting either sign.

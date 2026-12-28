@@ -1,0 +1,22 @@
+id: logic.machines.fractions
+kind: statement
+cluster: logic-machines
+status: draft
+title: A program can be a list of fractions
+gist: Multiplying by the first fraction that gives a whole number, again and again, is enough to imitate every register
+  machine.
+body: |-
+  A finite list $q_1,\ldots,q_m$ of positive rational numbers gives a system on the positive integers. The step multiplies $n$ by the first $q_i$ in the list for which $q_in$ is an integer. If there is none, $n$ is final.
+
+  (Conway) For every register machine with $k$ registers there are a finite list of fractions and different prime numbers $p,r_1,\ldots,r_k$ with this property. Start the machine in line $1$ with $x_1,\ldots,x_k$ in its registers, and the list with the number $p\,r_1^{x_1}\cdots r_k^{x_k}$. Then the machine stops if and only if the run of the list stops. If the machine stops with $y_1,\ldots,y_k$ in the registers, then the list stops at $r_1^{y_1}\cdots r_k^{y_k}$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.register-machine
+  capability: read
+  reason: Know the machines that are to be imitated.
+- atom: logic.machines.system
+  capability: read
+  reason: A list of fractions is a system on the positive integers.

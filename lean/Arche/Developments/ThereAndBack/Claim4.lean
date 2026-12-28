@@ -8,8 +8,7 @@ set_option autoImplicit false
 namespace Arche.Developments.ThereAndBack.Claim4
 
 /-!
-Certificate for the claim `m4` of `dev.cat.iso.concrete.there-and-back`, the answer to "A finite order
-cannot surprise us".
+Certificate for the claim `m4` of `dev.cat.iso.concrete.there-and-back`, the answer to "A finite order and itself".
 -/
 
 /-- The argument of the answer. The map `(a, b) ↦ (f(a), f(b))` sends the set `R` of the pairs with

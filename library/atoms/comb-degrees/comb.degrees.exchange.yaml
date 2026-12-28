@@ -1,0 +1,19 @@
+id: comb.degrees.exchange
+kind: statement
+cluster: comb-degrees
+status: draft
+title: Give a vertex the largest neighbours
+gist: By exchanging pairs of edges one can join a vertex with those others that have the largest degrees, and no
+  degree changes.
+body: |-
+  Let $G$ be a graph. An *exchange* takes four different vertices $a,b,c,d$ for which $ab$ and $cd$ are edges and $ac$ and $bd$ are not, and replaces the edges $ab$ and $cd$ by $ac$ and $bd$. It changes no degree.
+
+  Let $v$ be a vertex of $G$, and list the other vertices as $x_1,\ldots,x_{n-1}$ such that $d(x_1)\ge d(x_2)\ge\cdots\ge d(x_{n-1})$. Then a finite number of exchanges leads from $G$ to a graph in which the neighbours of $v$ are exactly $x_1,\ldots,x_{d(v)}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Graphs and degrees are used in the statement.

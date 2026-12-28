@@ -1,0 +1,35 @@
+id: prob.sharing.scheme
+kind: definition
+cluster: prob-sharing
+status: draft
+title: Sharing a secret by a rule
+gist: Some groups of people shall find a secret from their shares, and all other groups shall learn nothing at all.
+body: |-
+  Let $P$ be a finite nonempty set of *people*. A *rule* is a set $\Gamma$ of subsets of $P$ with $\varnothing\notin\Gamma$ and $P\in\Gamma$ such that $A\in\Gamma$ and $A\subseteq B\subseteq P$ imply $B\in\Gamma$. The groups in $\Gamma$ are called *allowed*.
+
+  A *method* for the rule $\Gamma$ consists of random variables on a finite probability space: the *secret* $S$, which takes at least two values with positive probability, and for each $p\in P$ the *share* $X_p$. For $A\subseteq P$ let $X_A$ be the list of the $X_p$ with $p\in A$. Two conditions must hold.
+
+  (a) If $A\in\Gamma$, then $H(S\mid X_A)=0$. This says that the shares of $A$ determine the secret.
+
+  (b) If $A\notin\Gamma$, then $S$ and $X_A$ are independent. This says that the shares of $A$ tell nothing about the secret.
+
+  *How long a share is*
+
+  We measure shares by their entropy, compared with that of the secret:
+  $$f(A)=\frac{H(X_A)}{H(S)}\quad\text{for }A\subseteq P,\qquad f(p)=f(\{p\}).$$
+  If the share of $p$ is always written with $d$ binary digits, then $X_p$ takes at most $2^d$ values and $H(X_p)\le d$. So a lower bound for $f(p)$ is also one for the number of digits. If all values of $S$ are equally likely, $H(S)$ is the number of digits of the secret, up to rounding.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.entropy
+  capability: read
+  reason: Know the entropy, conditional entropy, and that equality in (b) there means independence.
+relations:
+- relation: generalises
+  target: nt.computation.secret
+  reason: There the allowed groups are those with at least k people.
+parts:
+- id: length
+  title: How long a share is

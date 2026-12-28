@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof B of statement 1 over $\mathbb{F}_q$: count, then compare sizes.**
+  **Proof of statement 1 over $\mathbb{F}_q$: count, then compare sizes.**
 
   *Idea.* The maps $z \mapsto az + b$ fix $\infty$ (their matrices have $c = 0$), and orbit–stabiliser says how many elements fix $\infty$; the two numbers agree.
 
@@ -37,3 +37,10 @@ requires:
 - atom: grp.linear.projective-line-coordinate-action
   capability: apply
   reason: Use matrices with triangular form to exhibit q times q minus one distinct maps fixing infinity.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinIwasawa/Stabilisers.lean
+  declaration: Arche.Lessons.CertFour.LinIwasawa.Stabilisers.countAndCompare
+  scope: 'For a finite field F of order q and PGL(2,F) acting on OnePoint F: the stabiliser of ∞ is the set of the
+    elements aff a b with a in F* and b in F, where aff a b fixes ∞ and sends z to az + b, and its order is q(q-1).
+    As in the atom: orbit and stabiliser with |PGL(2,F)| = (q+1)q(q-1) give the order; different pairs differ at
+    0 or at 1; a subset with as many elements is everything. Mathlib supplies the index of a stabiliser.'

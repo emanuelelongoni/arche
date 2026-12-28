@@ -1,0 +1,116 @@
+id: tech.too-many-for-the-dimension
+kind: technique
+cluster: techniques
+status: draft
+title: Turn them into independent vectors
+gist: Make a vector out of each thing. There are at most as many independent vectors as the dimension of the space.
+body: |-
+  *What one sees*
+
+  One wants to know how many things of a kind there can be at once. A condition holds for any two of them, and it sets each one apart from all the others. In a town with $n$ people every club has an odd number of members, and any two different clubs have an even number of members in common. It is easy to find $n$ clubs, one for each person alone. One finds no more, and does not see why.
+
+  *The move*
+
+  (a) Turn each thing into a vector: a list of numbers, a function, a polynomial or a matrix. Say from which field the coefficients are taken.
+
+  (b) Find a space that contains all these vectors, and its dimension over this field.
+
+  (c) Show that the vectors $v_1,\ldots,v_m$ are independent. Suppose that $c_1v_1+\cdots+c_mv_m=0$. Find for each $j$ a test that gives $0$ for all the other vectors and not for $v_j$. It shows $c_j=0$.
+
+  (d) In a space of dimension $n$ [[lin.exchange.steinitz|there are at most $n$ independent vectors]]. So $m\le n$.
+
+  The hard step is (a). Look at the condition that sets each thing apart from the others. It should become the test in (c), for example a product with $v_j$ or the value at a point. And the space should be small.
+
+  The move also works backwards. More than $n$ vectors in a space of dimension $n$ always satisfy a relation in which not all coefficients are $0$. If a relation is wanted, take enough vectors.
+
+  *The same move in different places*
+
+  | | What becomes a vector | Where the vectors lie | What follows |
+  |---|---|---|---|
+  | [[comb.algebraic.oddtown.proof|Clubs of odd size]] | each club, as a row of $0$ and $1$ modulo $2$ | rows of length $n$, one place for each person | the clubs are independent: at most $n$ |
+  | [[comb.algebraic.two-distances.proof|Points with only two distances]] | for each point a polynomial that is $0$ at the others | dimension at most $\frac{(n+1)(n+4)}2$ | they are independent: at most so many points |
+  | [[fld.extensions.finite-domain.proof-by-relation|An inverse for every element]] | the powers $1,a,\ldots,a^n$ | a ring of dimension $n$ over a field | a relation: a polynomial equation for $a$ |
+  | [[comb.algebraic.kakeya.proof|Lines in all directions]] | monomials of degree less than $q$, as functions on $E$ | functions on $E$: dimension $\lvert E\rvert$ | if $E$ is small, a relation: a polynomial that vanishes on $E$ |
+  | [[ring.comm.countable-dimension.proof|A field with no small extension]] | $\frac1{t-a}$ for each $a$ in the uncountable field $K$ | spanned by countably many elements | they would be independent, so there is no new $t$ |
+
+  The first, second and last row show that the vectors are independent and get a bound or a contradiction. The two others have more vectors than the dimension and use the relation. No question names a list of vectors. To find it is the main idea each time.
+
+  *Where it fails*
+
+  *The test may kill the wanted term too.* Then (c) breaks down. Let all clubs have an even number of members, and any two an even number in common. Now the product of each row with itself is $0$ modulo $2$, like all other products. Three couples who always join together can form $2^3=8$ clubs, if the empty one is counted, and they are only $6$ people. See [[comb.algebraic.false-even.witness]].
+
+  *Independent in pairs is not enough.* Of the vectors $(1,0)$, $(0,1)$ and $(1,1)$ any two are independent. Still they are three vectors in a space of dimension $2$, and the third is the sum of the others. In (c) all vectors must stand in one relation.
+
+  *The fields must agree.* The numbers $1$ and $\sqrt2$ are independent over the rational numbers, because [[nt.approx.root-two|$\sqrt2$ is not a fraction]]. The real numbers have dimension $1$ over the real numbers. This is no contradiction, since the coefficients in (c) and the dimension in (b) belong to different fields.
+
+  *Not the same*
+
+  Is it enough that two things agree? Then count places, see [[tech.more-things-than-places]]. For the clubs this gives far less, only that there are at most $2^n$. Do all things satisfy one equation in one unknown? Then see [[tech.polynomial-root-bound]]. Is one coefficient wanted, and no count? Then step (c) alone is enough, see [[tech.kill-all-but-one]].
+
+  *Try it*
+
+  - [[comb.algebraic.equiangular]]: at most $\frac{n(n+1)}2$ lines through $0$ in $\mathbb R^n$ form equal angles with one another. A line has two unit vectors $v$ and $-v$. What can be made from them that is the same for both?
+  - [[lin.invariant.real]]: every operator on a real space of finite dimension at least $1$ keeps a line or a plane. Which relation is wanted, and between which vectors?
+  - [[comb.algebraic.graham-pollak]]: one needs $n-1$ complete bipartite pieces to divide all edges between $n$ points. If there were fewer, what would have more unknowns than equations?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- comb.algebraic.equiangular
+- comb.algebraic.false-even.witness
+- comb.algebraic.graham-pollak
+- comb.algebraic.kakeya.proof
+- comb.algebraic.oddtown.proof
+- comb.algebraic.two-distances.proof
+- fld.extensions.finite-domain.proof-by-relation
+- lin.exchange.steinitz
+- lin.invariant.real
+- nt.approx.root-two
+- ring.comm.countable-dimension.proof
+- tech.kill-all-but-one
+- tech.more-things-than-places
+- tech.polynomial-root-bound
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.too-many-for-the-dimension
+  name: Turn them into independent vectors
+  cue: One wants to know how many there can be, and each differs from all the others in the same clear way.
+  move: Make a vector out of each thing. There are at most as many independent vectors as the dimension of the space.
+  near:
+  - tech.more-things-than-places
+  - tech.polynomial-root-bound
+  - tech.kill-all-but-one
+  - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: Says what it means that vectors are independent.
+relations:
+- relation: confusable-with
+  target: tech.more-things-than-places
+  reason: There two things that fall into the same place are wanted. Here all vectors may be different, and too many
+    of them still satisfy a linear relation.
+- relation: confusable-with
+  target: tech.polynomial-root-bound
+  reason: There the things are numbers that satisfy one polynomial, and its degree is the bound. Here each thing gives
+    a vector of its own, and the dimension is the bound.
+- relation: confusable-with
+  target: tech.kill-all-but-one
+  reason: That is the usual way to show that the vectors are independent. It is one step here, and the count comes afterwards.
+- relation: confusable-with
+  target: tech.compare-sizes-to-force-equality
+  reason: There the sizes are known to be equal, and two things are to be the same. Here one of the two sizes is unknown
+    and is to be bounded.

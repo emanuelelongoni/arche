@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A of the data sheet of $C_7 \rtimes C_3$: conjugate in the model.**
+  **Proof of the data sheet of $C_7 \rtimes C_3$: conjugate in the model.**
 
   *Idea.* In the model by maps of $\mathbb{Z}/7$, two conjugation formulas give every class: a multiplication scales a translation, (F3), and a translation moves the constant term of any other map through all of $\mathbb{Z}/7$, (F4).
 
@@ -26,17 +26,13 @@ source:
   last: 307
 cited_uses:
 - atom: grp.cosets.lagrange
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.cosets.normal-union-of-classes]],
-    [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
 - atom: grp.cosets.normal-union-of-classes
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.cosets.normal-union-of-classes]],
-    [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
 - atom: grp.solvable.derived-subgroup
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.cosets.normal-union-of-classes]],
-    [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
 - atom: grp.zoo.affine-group-of-fp
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.cosets.normal-union-of-classes]],
-    [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
 proves: grp.zoo.c7-c3-data-sheet
 scope_review: reconciled
 references:
@@ -46,11 +42,21 @@ references:
 - grp.zoo.affine-group-of-fp
 annotations:
   uses_note:
-  - '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.cosets.normal-union-of-classes]],
-    [[grp.solvable.derived-subgroup]].'
+  - '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
   packaging:
   - Direct computation in a model.
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: The group is taken as the maps $x \mapsto cx+k$ on $\mathbb Z/7$ with $c \in \{1,2,4\}$. Orders, classes
+    and subgroups are read off by composing maps and looking at their fixed points.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.zoo.affine-group-of-fp
   capability: apply
   reason: The affine multiplication and conjugation formulae compute classes and element orders.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooSmallNonabelianSemidirectProducts1/Order21.lean
+  declaration: Arche.Lessons.Astra.ZooSmallNonabelianSemidirectProducts1.Order21.certificate
+  scope: Full sheet in faithful affine coordinates, including generators, orders, classes, derived subgroup, stabilizers
+    and both subgroup counts.

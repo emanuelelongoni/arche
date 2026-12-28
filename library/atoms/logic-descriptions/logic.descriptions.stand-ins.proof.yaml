@@ -1,0 +1,47 @@
+id: logic.descriptions.stand-ins.proof
+kind: proof
+cluster: logic-descriptions
+status: draft
+title: The agreement is free where nothing is described
+gist: Where there is exactly one, the stand-in is it. Everywhere else one may change the agreement for a single
+  property.
+body: |-
+  *Step 1.* Statement (a) holds. If $x$ is the only element that is $F$, then $e(F)=x$. So $G(e(F))$ says that $x$ is $G$, and this is what "the $F$ is $G$" says when $x$ is the only element that is $F$.
+
+  *Step 2.* Statement (b) holds. $e(F)$ is an element of $M$, and every element is $G$ or is not $G$, and not both.
+
+  *Step 3.* Statement (c) holds. If "the $F$ is $G$" is true, exactly one element is $F$, and Step 1 applies. For the converse let $M=\mathbb Z$, let $F(x)$ be $x\cdot x=-1$, let $e$ give $0$ to every property that does not have exactly one element, and let $G(x)$ be $x=0$. Then $G(e(F))$ is true, and "the $F$ is $G$" is false, because no integer is $F$.
+
+  *Step 4.* Statement (d) holds. Let $u$ be $G$ and let $v$ not be $G$. Let $e_1$ and $e_2$ agree with $e$ for all properties but $F$, and let $e_1(F)=u$ and $e_2(F)=v$. Since it is not so that exactly one element is $F$, the definition demands nothing of the value at $F$, so both are choices of stand-ins. $\blacksquare$
+source:
+  path: docs/proposals/philosophy/README.md
+  original: true
+references: []
+proves: logic.descriptions.stand-ins
+requires:
+- atom: logic.descriptions.stand-in
+  capability: apply
+  reason: What is demanded of a stand-in, and what is not, decides each step.
+- atom: logic.descriptions.the
+  capability: apply
+  reason: The three claims are compared with the one about the stand-in.
+steps:
+- id: s1
+  output: Statement (a) holds.
+  title: Exactly one
+- id: s2
+  output: Statement (b) holds.
+  title: Always a value
+- id: s3
+  output: Statement (c) holds.
+  title: In one direction
+  after:
+  - s1
+- id: s4
+  output: Statement (d) holds.
+  title: The agreement decides
+lean:
+  path: lean/Arche/Lessons/Descriptions.lean
+  declaration: Arche.Lessons.Descriptions.stand_ins
+  scope: All of (a) to (d) for every choice of stand-ins on any type, and the counterexample in the integers to
+    the converse in (c). In (d) the two choices are also shown to agree with e at every property but F.

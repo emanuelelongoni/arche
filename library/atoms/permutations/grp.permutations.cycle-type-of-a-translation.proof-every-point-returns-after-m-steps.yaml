@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof B of the cycle type of a translation: every point returns after exactly $m$ steps.**
+  **Proof of the cycle type of a translation: every point returns after exactly $m$ steps.**
 
   *Idea.* The length of the cycle through $x$ is the least $k > 0$ with $\lambda(g)^k(x) = x$, and that equation does not depend on $x$.
 
@@ -14,14 +14,14 @@ source:
   last: 295
 cited_uses:
 - atom: grp.foundations.order-of-element
-  citation: '[[grp.permutations.cycle-decomposition]], [[grp.foundations.order-of-element]], and for statement
-    3 [[grp.permutations.sign-of-a-cycle]].'
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.foundations.order-of-element]], and for statement 3
+    [[grp.permutations.sign-of-a-cycle]].'
 - atom: grp.permutations.cycle-decomposition
-  citation: '[[grp.permutations.cycle-decomposition]], [[grp.foundations.order-of-element]], and for statement
-    3 [[grp.permutations.sign-of-a-cycle]].'
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.foundations.order-of-element]], and for statement 3
+    [[grp.permutations.sign-of-a-cycle]].'
 - atom: grp.permutations.sign-of-a-cycle
-  citation: '[[grp.permutations.cycle-decomposition]], [[grp.foundations.order-of-element]], and for statement
-    3 [[grp.permutations.sign-of-a-cycle]].'
+  citation: '[[grp.permutations.cycle-decomposition]], [[grp.foundations.order-of-element]], and for statement 3
+    [[grp.permutations.sign-of-a-cycle]].'
 proves: grp.permutations.cycle-type-of-a-translation
 scope_review: reconciled
 references:
@@ -30,8 +30,7 @@ references:
 - grp.permutations.sign-of-a-cycle
 annotations:
   uses_note:
-  - '[[grp.permutations.cycle-decomposition]], [[grp.foundations.order-of-element]], and for statement
-    3 [[grp.permutations.sign-of-a-cycle]].'
+  - '[[grp.permutations.cycle-decomposition]], [[grp.foundations.order-of-element]], and for statement 3 [[grp.permutations.sign-of-a-cycle]].'
   packaging:
   - Direct.
 requires:
@@ -47,3 +46,8 @@ requires:
 - atom: grp.permutations.sign-on-a-finite-set
   capability: apply
   reason: Determine the sign from the total number of cycles on the finite underlying set.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsCayley1/Translation.lean
+  declaration: Arche.Lessons.Astra.PermutationsCayley1.Translation.returns
+  scope: Both translations by return times, with cosets, partition including singletons, fixed points and sign formula
+    and criterion.

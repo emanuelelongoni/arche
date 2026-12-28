@@ -1,0 +1,69 @@
+# Mathematics that the page states in its own words and that no atom holds, with certificates by Opus 5.6 subagents.
+- id: m1
+  place: Opening and Marks
+  claim: Let D be the 8 symmetries of a square as permutations of its corners 0, 1, 2, 3 in order. On the 16 colourings
+    of the corners by two colours the numbers fixed are 16, 2, 4, 2 for the turns by 0, 1, 2, 3 quarters, 8 and
+    8 for the two diagonal reflections, 4 and 4 for the other two. The sum is 48 and there are 6 orbits. Turned
+    only (the 4 rotations) there are again 6 orbits.
+  lean:
+    path: lean/Arche/Developments/Levels/OrbitCounting.lean
+    declaration: Arche.Developments.Levels.OrbitCounting.m1
+    scope: The whole claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m2
+  place: Marks, colourings
+  claim: With three colours the sum is 168 and there are 21 orbits. The 24 rotations of a cube have exactly 10 orbits
+    on the colourings of its six faces by two colours.
+  lean:
+    path: lean/Arche/Developments/Levels/OrbitCounting.lean
+    declaration: Arche.Developments.Levels.OrbitCounting.m2
+    scope: The whole claim. The rotations of the cube are given by integer matrices.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m3
+  place: The corners
+  claim: D is transitive on the four corners, exactly 3 elements of D fix at least one corner, and the quarter turns
+    fix none. The stabiliser of a corner has 2 elements.
+  lean:
+    path: lean/Arche/Developments/Levels/OrbitCounting.lean
+    declaration: Arche.Developments.Levels.OrbitCounting.m3
+    scope: The whole claim. The general statement on finite transitive groups belongs to an atom.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m4
+  place: The eight ways themselves
+  claim: D has exactly 5 conjugacy classes, 40 of the 64 pairs commute, and the two quarter turns are conjugate
+    in D. Under conjugation by the 4 rotations each rotation is alone in its class.
+  lean:
+    path: lean/Arche/Developments/Levels/OrbitCounting.lean
+    declaration: Arche.Developments.Levels.OrbitCounting.m4
+    scope: The whole claim.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m5
+  place: The five eighths
+  claim: In every finite group in which some two elements do not commute, the number of commuting pairs is at most
+    5/8 of all pairs. (An atom may already certify this; then cite it.)
+  lean:
+    path: lean/Arche/Developments/Levels/OrbitCounting.lean
+    declaration: Arche.Developments.Levels.OrbitCounting.m5
+    scope: The whole claim, for every finite group that is not commutative. The atom grp.cosets.commuting-probability
+      has its own certificate.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound

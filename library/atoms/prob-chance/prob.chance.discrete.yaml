@@ -1,0 +1,52 @@
+id: prob.chance.discrete
+kind: definition
+cluster: prob-chance
+status: draft
+title: Chance on a countable set
+gist: Countably many outcomes with weights whose sum is one, and expectations that may be infinite or may fail to
+  exist.
+body: |-
+  *The space*
+
+  A *countable probability space* is a finite or countably infinite set $\Omega$ with numbers $P(\omega)\ge0$ for $\omega\in\Omega$ whose sum is $1$. The sum of countably many numbers $\ge0$ is the least upper bound of all sums of finitely many of them. It does not depend on an order, and it may be $\infty$. One may also add in groups, even in infinitely many ones, because both ways give the least upper bound of the same finite sums. An *event* is a subset $A\subseteq\Omega$, and $P(A)$ is the sum of $P(\omega)$ over $\omega\in A$. Random variables and their laws are defined as for finite $\Omega$.
+
+  *The expectation*
+
+  Let $X$ be a random variable with real values. If $X\ge0$, then
+  $$E(X)=\sum_{\omega\in\Omega}X(\omega)P(\omega)\in[0,\infty].$$
+  If $X$ also takes negative values, then we say that $X$ *has an expectation* if $E(|X|)<\infty$. In this case the series $\sum_\omega X(\omega)P(\omega)$ converges absolutely. Its sum is the same for every order of the outcomes by [[ana.series.rearrangement]], and it is the *expectation* $E(X)$. If $E(|X|)=\infty$ and $X$ takes positive and negative values, we do not speak of an expectation here.
+
+  *The rules that stay*
+
+  If $X$ and $Y$ have finite expectations and $a,b$ are real, then $E(aX+bY)=aE(X)+bE(Y)$. If $X\le Y$, then $E(X)\le E(Y)$. As for finite $\Omega$, one may collect the outcomes by the values $s$ of $X$, so that $E(X)=\sum_ss\,P(X=s)$.
+
+  *The first head*
+
+  A fair coin is tossed until heads appears for the first time. The outcome is the number $n\ge1$ of tosses. There are $2^n$ equally likely words of length $n$, and exactly one of them is $n-1$ tails followed by a head. So $n$ gets the weight $2^{-n}$, and $\frac12+\frac14+\frac18+\cdots=1$. The word of endless tails is not among the outcomes, and no weight is left for it.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: The finite case is the model, and the same words are used.
+- atom: ana.series.rearrangement
+  capability: apply
+  reason: A sum over outcomes needs no order if the absolute values have a finite sum.
+relations:
+- relation: generalises
+  target: prob.finite.space
+  reason: There the set of outcomes is finite.
+- relation: specialises
+  target: ana.measure.probability
+  reason: Every subset is an event, and the integral is a series.
+parts:
+- id: the-space
+  title: The space
+- id: the-expectation
+  title: The expectation
+- id: the-rules-that-stay
+  title: The rules that stay
+- id: the-first-head
+  title: The first head

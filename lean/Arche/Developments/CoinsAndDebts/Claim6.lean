@@ -104,6 +104,55 @@ theorem throws_exist :
     (measurableSet_singleton b).nullMeasurableSet
   exact this.trans (hμ b)
 
+/-- The chance that no head ever comes is at most `1/2^m` for every `m`, so it is `0`. -/
+theorem never {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : ℕ → Ω → Bool}
+    (h : FairThrows P X) : P {ω | ∀ i, X i ω = false} = 0 := by
+  have t : Tendsto (fun m : ℕ => (1 / 2 : ENNReal) ^ m) atTop (𝓝 0) :=
+    ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one (by simp)
+  refine le_antisymm (ge_of_tendsto' t fun m => ?_) zero_le
+  have := pattern h (fun _ => false) m
+  rw [one_div, ← ENNReal.inv_pow, ← one_div] at *
+  rw [← this]
+  exact measure_mono fun ω hω i _ => hω i
+
+/-- The chances that the throw `k + 1` takes place add up to `2`. -/
+theorem chances {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : ℕ → Ω → Bool}
+    (h : FairThrows P X) : ∑' k, P {ω | ∀ i < k, X i ω = false} = 2 := by
+  have e : ∀ k, P {ω | ∀ i < k, X i ω = false} = (2 : ENNReal)⁻¹ ^ k := fun k => by
+    rw [pattern h (fun _ => false) k, one_div, ENNReal.inv_pow]
+  rw [tsum_congr e, ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv]
+
+/-- The number of throws up to the first head is the sum over `k` of `1` or `0`, depending on whether
+the throw `k + 1` takes place. So its expectation is the sum of the chances for this. -/
+theorem average {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : ℕ → Ω → Bool}
+    (h : FairThrows P X) (N : Ω → ENNReal)
+    (hN : ∀ ω n, (∀ i < n, X i ω = false) → X n ω = true → N ω = n + 1) :
+    ∫⁻ ω, N ω ∂P = 2 := by
+  have meas : ∀ k, MeasurableSet {ω | ∀ i < k, X i ω = false} := fun k => by
+    have e : {ω | ∀ i < k, X i ω = false} = ⋂ i ∈ range k, X i ⁻¹' {false} := by
+      ext ω
+      simp
+    rw [e]
+    exact Finset.measurableSet_biInter _ fun i _ => h.measurable i (measurableSet_singleton _)
+  have ae : ∀ᵐ ω ∂P, N ω = ∑' k, {ω | ∀ i < k, X i ω = false}.indicator 1 ω := by
+    have := never h
+    filter_upwards [compl_mem_ae_iff.2 this] with ω hω
+    have ex : ∃ n, X n ω = true := by simpa using hω
+    have before : ∀ i < Nat.find ex, X i ω = false := fun i hi => by
+      simpa using Nat.find_min ex hi
+    rw [hN ω _ before (Nat.find_spec ex), tsum_eq_sum (s := range (Nat.find ex + 1))]
+    · rw [sum_congr rfl fun k hk => Set.indicator_of_mem (show ω ∈ {ω | ∀ i < k, X i ω = false} from
+        fun i hi => before i (hi.trans_le (Nat.le_of_lt_succ (mem_range.1 hk)))) _]
+      simp
+    · intro k hk
+      refine Set.indicator_of_notMem (fun c => ?_) _
+      have := c (Nat.find ex) (by simpa using hk)
+      rw [Nat.find_spec ex] at this
+      exact Bool.noConfusion this
+  rw [lintegral_congr_ae ae, lintegral_tsum fun k => (measurable_one.indicator (meas k)).aemeasurable]
+  simp_rw [lintegral_indicator_one (meas _)]
+  exact chances h
+
 /-- The claim `m6`. -/
 theorem certificate :
     -- the sum of all `n/2^n`, `n ≥ 1`, is `2`
@@ -121,7 +170,15 @@ theorem certificate :
       -- the chance of no head in the first `k - 1` throws is `1/2^(k-1)`
       (∀ k ≥ 1, P {ω | ∀ i < k - 1, X i ω = false} = 1 / 2 ^ (k - 1)) ∧
       -- and the chance that the first head comes at the throw `n` is `1/2^n`
-      (∀ n ≥ 1, P {ω | (∀ i < n - 1, X i ω = false) ∧ X (n - 1) ω = true} = 1 / 2 ^ n)) ∧
+      (∀ n ≥ 1, P {ω | (∀ i < n - 1, X i ω = false) ∧ X (n - 1) ω = true} = 1 / 2 ^ n) ∧
+      -- the chance that no head ever comes, so that the game does not end, is `0`
+      P {ω | ∀ i, X i ω = false} = 0 ∧
+      -- the chances that the throw `k ≥ 1` takes place add up to `2`
+      ∑' k, P {ω | ∀ i < k, X i ω = false} = 2 ∧
+      -- and `2` is the expectation of the number `N` of throws up to the first head, whatever value
+      -- `N` is given if no head ever comes
+      ∀ N : Ω → ENNReal, (∀ ω n, (∀ i < n, X i ω = false) → X n ω = true → N ω = n + 1) →
+        ∫⁻ ω, N ω ∂P = 2) ∧
     -- and such throws exist
     (∃ (P : Measure (ℕ → Bool)) (X : ℕ → (ℕ → Bool) → Bool),
       IsProbabilityMeasure P ∧ FairThrows P X) := by
@@ -136,7 +193,7 @@ theorem certificate :
   · exact (by simpa using geometric 0 : HasSum (fun k : ℕ => (1 : ℝ) / 2 ^ k) 2).tendsto_sum_nat
   · exact (by simpa using geometric 1 : HasSum (fun n : ℕ => (1 : ℝ) / 2 ^ (n + 1)) 1).tendsto_sum_nat
   · intro Ω _ P X h
-    refine ⟨fun k _ => pattern h (fun _ => false) (k - 1), ?_⟩
+    refine ⟨fun k _ => pattern h (fun _ => false) (k - 1), ?_, never h, chances h, average h⟩
     rintro (_ | n) hn
     · omega
     · rw [← pattern h (fun i => decide (i = n)) (n + 1)]

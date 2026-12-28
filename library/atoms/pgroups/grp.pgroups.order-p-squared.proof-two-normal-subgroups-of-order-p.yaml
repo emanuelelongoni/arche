@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof C of the theorem: two normal subgroups of order $p$.**
+  **Proof of the theorem: two normal subgroups of order $p$.**
 
   *Idea.* If no element has order $p^2$, take two different subgroups of order $p$. Each has index $p$, the smallest prime dividing $p^2$, so each is normal; they meet only in $e$, so their elements commute with one another, and together they fill $G$.
 
@@ -28,35 +28,29 @@ source:
   last: 219
 cited_uses:
 - atom: grp.actions.smallest-prime-index
-  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]],
-    [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]]
-    (a group of order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any
-    count of conjugacy classes.'
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]], [[grp.cosets.product-formula]];
+    [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]] (a group of order $p$
+    is $C_p$) only for the isomorphism type. It uses neither the centre nor any count of conjugacy classes.'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]],
-    [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]]
-    (a group of order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any
-    count of conjugacy classes.'
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]], [[grp.cosets.product-formula]];
+    [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]] (a group of order $p$
+    is $C_p$) only for the isomorphism type. It uses neither the centre nor any count of conjugacy classes.'
 - atom: grp.cosets.normal-subgroup
-  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]],
-    [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]]
-    (a group of order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any
-    count of conjugacy classes.'
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]], [[grp.cosets.product-formula]];
+    [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]] (a group of order $p$
+    is $C_p$) only for the isomorphism type. It uses neither the centre nor any count of conjugacy classes.'
 - atom: grp.cosets.product-formula
-  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]],
-    [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]]
-    (a group of order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any
-    count of conjugacy classes.'
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]], [[grp.cosets.product-formula]];
+    [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]] (a group of order $p$
+    is $C_p$) only for the isomorphism type. It uses neither the centre nor any count of conjugacy classes.'
 - atom: grp.foundations.cyclic-classification
-  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]],
-    [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]]
-    (a group of order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any
-    count of conjugacy classes.'
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]], [[grp.cosets.product-formula]];
+    [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]] (a group of order $p$
+    is $C_p$) only for the isomorphism type. It uses neither the centre nor any count of conjugacy classes.'
 - atom: grp.products.internal-direct-product
-  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]],
-    [[grp.cosets.product-formula]]; [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]]
-    (a group of order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any
-    count of conjugacy classes.'
+  citation: '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]], [[grp.cosets.product-formula]];
+    [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]] (a group of order $p$
+    is $C_p$) only for the isomorphism type. It uses neither the centre nor any count of conjugacy classes.'
 proves: grp.pgroups.order-p-squared
 scope_review: reconciled
 references:
@@ -70,23 +64,32 @@ references:
 annotations:
   uses_note:
   - '[[grp.cosets.lagrange]], [[grp.actions.smallest-prime-index]], [[grp.cosets.normal-subgroup]], [[grp.cosets.product-formula]];
-    [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]] (a group of
-    order $p$ is $C_p$) only for the isomorphism type. It uses neither the centre nor any count of conjugacy
-    classes.'
+    [[grp.products.internal-direct-product]] and [[grp.foundations.cyclic-classification]] (a group of order $p$
+    is $C_p$) only for the isomorphism type. It uses neither the centre nor any count of conjugacy classes.'
   packaging:
   - A case split on the largest order of an element; each case direct.
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: If no element has order $p^2$, there are two normal subgroups $H$ and $K$ of order $p$ that meet only
+    in $e$. Each $hkh^{-1}k^{-1}$ lies in both, so $h$ and $k$ commute.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: If there is no element of order p squared, every nonidentity element has order p.
 - atom: grp.actions.smallest-prime-index
   capability: apply
-  reason: The two cyclic subgroups of order p have index the smallest prime divisor of the group order
-    and are normal.
+  reason: The two cyclic subgroups of order p have index the smallest prime divisor of the group order and are normal.
 - atom: grp.cosets.product-formula
   capability: apply
   reason: The product of two subgroups of order p with trivial intersection has order p squared.
 - atom: grp.products.internal-direct-product
   capability: apply
-  reason: The two normal subgroups have trivial intersection, so they commute elementwise and give an
-    abelian direct product.
+  reason: The two normal subgroups have trivial intersection, so they commute elementwise and give an abelian direct
+    product.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsOrderPSquared1/Abelian.lean
+  declaration: Arche.Lessons.Astra.PgroupsOrderPSquared1.Abelian.two_normal
+  scope: Full order gives a cyclic group. Otherwise constructs disjoint order p subgroups normal by least prime
+    index, proves commutation and product coverage, including the direct product isomorphism.

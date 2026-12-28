@@ -1,0 +1,25 @@
+id: phys.observers.false-any-formula.witness
+kind: witness
+cluster: phys-observers
+status: draft
+title: Two lengths
+gist: With two lengths there is a pure number, and the law may depend on it.
+body: |-
+  Let $q$, $l$ and $d$ be lengths, and let $f(l,d)=l+d$. This law is independent of units, because $\lambda l+\lambda d=\lambda(l+d)$. The product $l^1d^0=l$ has the same dimension as $q$. But $f(l,d)=C\,l$ for all $l$ and $d$ is false: $f(1,1)=2$ and $f(1,2)=3$, although $l=1$ in both cases.
+
+  The dimensions of $l$ and $d$ are equal, so they are not independent. The quotient $\frac dl$ is a pure number, and $f(l,d)=l\,(1+\frac dl)$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+refutes: phys.observers.false-any-formula
+requires:
+- atom: phys.observers.units
+  capability: apply
+  reason: Check that the sum of two lengths is a law independent of units.
+lean:
+  path: lean/Arche/Lessons/Physics/Units.lean
+  declaration: Arche.Lessons.Physics.Units.two_lengths
+  scope: 'The sum of two lengths is a law independent of units, l has the fitting dimension, and no constant C works;
+    the refuted claim is then denied as a general statement. The remarks are included: the dimensions are not independent,
+    d/l is a pure number, and l + d = l(1 + d/l).'

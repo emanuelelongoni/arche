@@ -1,0 +1,29 @@
+id: x.grp.permutations.other-plans
+kind: problem
+cluster: permutations
+status: draft
+title: One box, all boxes but one, and another plan
+gist: Find the best chance in two extreme cases of the game with the boxes, and a second plan that is as good as the
+  first.
+body: |-
+  In the game of [[grp.permutations.best-plan]] there are $n\ge2$ people and $n$ boxes, and each may open at most $m$ of them.
+
+  (a) What is the greatest chance of winning if $m=1$? Describe all plans without chance that reach it.
+
+  (b) What is it if $m=n-1$?
+
+  (c) Let $\pi$ be a permutation of $1,\ldots,n$ on which the team agrees. Person $p$ opens box $\pi(p)$ first, and whoever finds the slip $q$ goes on to box $\pi(q)$. Show that this plan has the greatest possible chance for every $m$.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.best-plan
+  capability: read
+  reason: The game, its plans and the best chance.
+exercises:
+- atom: grp.permutations.best-plan
+  capability: apply
+cue: named
+difficulty:
+- idea

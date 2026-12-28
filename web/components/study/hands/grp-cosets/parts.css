@@ -1,0 +1,169 @@
+/* Elements of a group, to be touched or to be seen, and sets of them. */
+.cel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 42px;
+  padding: 2px 9px;
+  font: inherit;
+  font-size: 16.5px;
+  line-height: 1.1;
+  font-feature-settings: "lnum";
+  color: var(--ink-2);
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+}
+button.cel {
+  cursor: pointer;
+}
+button.cel:hover {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+.cel[data-look="on"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.cel[data-look="warm"] {
+  color: var(--ink);
+  background: #f3cf9f;
+}
+.cel[data-look="soft"] {
+  color: var(--ink);
+  background: var(--moss-soft);
+}
+.cel[data-look="out"] {
+  color: var(--ink-4);
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+.cel[data-ring] {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 1px;
+}
+.cels {
+  display: grid;
+  grid-template-columns: 1.6em minmax(0, 1fr);
+  align-items: baseline;
+  margin: 0 0 10px;
+}
+.cels--row {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cels > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cels__name {
+  font-size: 1.15em;
+  font-weight: 600;
+  color: var(--canopy-deep);
+}
+.cels__name[data-look="warm"] {
+  color: var(--other);
+}
+.cels__name[data-look="soft"] {
+  color: var(--ink-2);
+}
+.page .plate .cels__fill {
+  min-height: 44px;
+  margin: 0 0 14px;
+}
+.cpieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cpiece {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 7px;
+  border: 1px solid var(--moss);
+  border-radius: calc(var(--r-md) + 6px);
+}
+.cpiece[data-off] {
+  border-color: var(--rule-strong);
+}
+/* All products of two sets, one in each place. */
+.ctable {
+  display: grid;
+  grid-template-columns: auto repeat(var(--n), minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+}
+.ctable > i {
+  padding: 0 6px;
+  font-style: normal;
+  font-size: 15px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+.ctable .cel {
+  min-width: 0;
+  padding: 2px;
+}
+@media (max-width: 720px) {
+  .cel {
+    min-width: 40px;
+    padding: 2px 6px;
+    font-size: 15px;
+  }
+  .ctable {
+    gap: 3px;
+  }
+  .ctable > i {
+    padding: 0 3px;
+    font-size: 12.5px;
+  }
+  .ctable .cel {
+    font-size: 12.5px;
+  }
+}
+.cnum {
+  white-space: nowrap;
+}
+.page .plate .ckey {
+  margin: 12px 0 0;
+}
+.cel small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.2;
+  opacity: 0.8;
+}
+.cel--two {
+  flex-direction: column;
+}
+.points__right {
+  margin-top: 18px;
+}
+.points__table {
+  max-width: 30em;
+}
+.points__best {
+  margin-top: 14px !important;
+}
+.page .plate .points__key {
+  margin-bottom: 14px;
+}
+.csub {
+  font-size: 0.72em;
+  line-height: 0;
+}
+.ctable--few {
+  max-width: calc(3em + var(--n) * 64px);
+  align-self: center;
+}
+:is(.ctable, .cels, .hands__acts) + .duo__say {
+  margin-top: 16px;
+}
+.csup {
+  font-size: 0.7em;
+  line-height: 0;
+  vertical-align: 0.42em;
+}

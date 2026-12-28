@@ -1,0 +1,48 @@
+id: x.cat.partners.brackets.solution
+kind: solution
+cluster: cat-partners
+status: draft
+title: Transpose, use the sum, transpose back
+gist: An arrow out of a sum times B is an arrow out of the sum, and so a family of arrows.
+body: |-
+  *The argument*
+
+  *Step 1.* For (a), arrows $0\times B\to K$ correspond to arrows $0\to K^B$, and there is exactly one. This holds for every $K$.
+
+  *Step 2.* For (b), arrows $h:A\times B\to K$ correspond to arrows $h^\sharp:A\to K^B$, so to families of arrows $h^\sharp i_j:A_j\to K^B$. By [[cat.transpose.correspondence]], part 3, these are the transposes of $h(i_j\times1_B)$. So $h\mapsto(h(i_j\times1_B))_j$ is a bijection from the arrows $A\times B\to K$ to the families of arrows $A_j\times B\to K$. This is the property of a sum.
+
+  *Step 3.* For (c), only the group with one element has this property. If all exponentials by $B$ exist, then $0\times B$ is initial, where $0$ is the group with one element. This product is isomorphic to $B$. So there is only one homomorphism $B\to B$, the identity is the trivial homomorphism, and $B$ has one element. Conversely, if $B$ has one element, then $A\times B\cong A$, and $K$ itself, with the projection $K\times B\to K$ as evaluation, is an exponential. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.partners.brackets
+requires:
+- atom: cat.partners.distributive
+  capability: compare
+  reason: The three steps are those of its first step.
+- atom: cat.transpose.correspondence
+  capability: apply
+  reason: Transposing is a bijection and respects a change of the parameter.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For (a), arrows $0\times B\to K$ correspond to arrows $0\to K^B$, and there is exactly one.
+  title: Nothing times B
+- id: s2
+  output: For (b), arrows $h:A\times B\to K$ correspond to arrows $h^\sharp:A\to K^B$, so to families of arrows
+    $h^\sharp i_j:A_j\to K^B$.
+  title: Many summands
+- id: s3
+  output: For (c), only the group with one element has this property.
+  title: Groups
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N6Partners/Brackets.lean
+  declaration: Arche.Lessons.Next.N6Partners.Brackets.brackets
+  scope: Parts (a), (b) and (c) by the steps of the prose, with the exponentials of the one object B as the only
+    hypothesis on exponentials and families of any size in (b). Part (c) is an equivalence and holds for every choice
+    of the products of groups.

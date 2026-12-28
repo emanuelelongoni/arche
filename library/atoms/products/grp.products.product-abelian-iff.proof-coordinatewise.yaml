@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof A of the proposition on abelian and cyclic products: entry by entry, and through a projection.**
+  **Proof of the proposition on abelian and cyclic products: entry by entry, and through a projection.**
 
   *Idea.* Two pairs commute exactly when their first entries commute and their second entries commute. A quotient, or any image, of a cyclic group is cyclic, and each factor is an image of the product.
 
@@ -34,8 +34,8 @@ references:
 - grp.products.product-universal-property
 annotations:
   uses_note:
-  - '[[grp.products.direct-product]], [[grp.homs.homomorphism]], [[grp.products.product-universal-property]]
-    (that the projections are homomorphisms).'
+  - '[[grp.products.direct-product]], [[grp.homs.homomorphism]], [[grp.products.product-universal-property]] (that
+    the projections are homomorphisms).'
   packaging:
   - Direct.
 requires:
@@ -50,5 +50,11 @@ requires:
   reason: Send powers of the generator to powers of its images under the projections.
 - atom: grp.products.order-in-product
   capability: apply
-  reason: Check that all elements of the four-element product of two order-two groups have order at most
-    two.
+  reason: Check that all elements of the four-element product of two order-two groups have order at most two.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect5/AbelianAndCyclic.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect5.AbelianAndCyclic.abelian_cyclic_coordinatewise
+  scope: For arbitrary groups G and H, the product is abelian exactly when both factors are; if it is cyclic, both
+    factors are; C_2 is cyclic and C_2 x C_2 is not. As in the text, pairs commute exactly when their entries do,
+    the projections carry a generator and its powers to the factors, and the order of a pair in C_2 x C_2 is a least
+    common multiple dividing two while the group has four elements.

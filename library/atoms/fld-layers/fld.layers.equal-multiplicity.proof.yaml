@@ -1,0 +1,54 @@
+id: fld.layers.equal-multiplicity.proof
+kind: proof
+cluster: fld-layers
+status: draft
+title: A symmetry carries one root to another
+gist: An automorphism of the splitting field sends a chosen root to any other one and does not change the polynomial,
+  so it carries the multiplicity along.
+body: |-
+  *The argument*
+
+  *Step 1.* All roots of $f$ in $L$ have the same multiplicity. We may replace $L$ by the field generated over $K$ by the roots, which is a splitting field of $f$. Let $a$ and $b$ be roots, and let $f=(X-a)^eu$ with $u(a)\ne0$. By [[fld.symmetry.roots]] there is an automorphism $\sigma$ of $L$ over $K$ with $\sigma(a)=b$. Apply $\sigma$ to all coefficients. The polynomial $f$ does not change, and
+  $$f=(X-b)^e\,u^\sigma,\qquad u^\sigma(b)=\sigma(u(a))\ne0 .$$
+  So $b$ has the multiplicity $e$ too. The sum of the multiplicities is $\deg f$, so there are $\frac{\deg f}e$ roots.
+
+  *Step 2.* The common multiplicity is $1$ in characteristic $0$ and $p^d$ in characteristic $p$. In characteristic $0$ every algebraic element is separable [[fld.embeddings.perfect]]. In characteristic $p$ this is [[ring.multiple.order]]. $\blacksquare$
+
+  *Remarks*
+
+  The first step is an argument about a group that acts. A number that is preserved by the group is the same at all points of an orbit, and the roots of an irreducible polynomial form one orbit.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.layers.equal-multiplicity
+requires:
+- atom: fld.symmetry.roots
+  capability: apply
+  reason: Every root of an irreducible polynomial is carried to every other root by an automorphism of the splitting
+    field.
+- atom: ring.multiple.order
+  capability: apply
+  reason: In characteristic p the multiplicity is read off from the exponents.
+- atom: fld.embeddings.perfect
+  capability: apply
+  reason: In characteristic zero an irreducible polynomial has only simple roots.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: All roots of $f$ in $L$ have the same multiplicity.
+  title: The multiplicity is common
+- id: s2
+  output: The common multiplicity is $1$ in characteristic $0$ and $p^d$ in characteristic $p$.
+  title: Its value
+lean:
+  path: lean/Arche/Lessons/Next/N3Layers/Multiplicity.lean
+  declaration: Arche.Lessons.Next.N3Layers.Multiplicity.equal_multiplicity
+  scope: 'The full statement: one common multiplicity, the number of roots, and the values 1 and p^d with d largest.
+    As in the prose the field is replaced by the one that the roots generate, an automorphism from fld.symmetry.roots
+    carries one root to another, and the factorisation (X-a)^e u is carried with it; characteristic 0 uses separability,
+    characteristic p the certificate of ring.multiple.order. The remark on orbits is not formalised.'

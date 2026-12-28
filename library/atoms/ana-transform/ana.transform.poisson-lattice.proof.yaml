@@ -1,0 +1,99 @@
+id: ana.transform.poisson-lattice.proof
+kind: proof
+cluster: ana-transform
+status: draft
+title: Make the function periodic in all directions
+gist: The sum over all translates is a periodic function, and its Fourier coefficients are values of the transform.
+body: |-
+  *The idea*
+
+  After a change of coordinates the lattice is $\mathbb Z^n$. The sum of all translates of $f$ is then periodic in each variable, and a continuous periodic function is known when its Fourier coefficients are known.
+
+  *The argument*
+
+  *Step 1.* We have $L^*=(A^{\mathsf T})^{-1}\mathbb Z^n$, and both sums converge absolutely. A vector $y$ is in $L^*$ exactly if $\langle Am,y\rangle=\langle m,A^{\mathsf T}y\rangle$ is an integer for all $m\in\mathbb Z^n$, that is, if $A^{\mathsf T}y\in\mathbb Z^n$. There is $c>0$ with $|As|\ge c|s|$ for all $s$. For $s$ in a bounded set and all but finitely many $m\in\mathbb Z^n$ this gives $|A(s+m)|\ge\frac c2|m|$, so that $|f(A(s+m))|\le C'(1+|m|)^{-n-1}$ with a constant $C'$. The series $\sum_m(1+|m|)^{-n-1}$ converges, because at most $(2k+1)^n-(2k-1)^n\le C''k^{n-1}$ points $m$ have $\max|m_j|=k$. The same holds for $\hat f$ and the matrix $(A^{\mathsf T})^{-1}$.
+
+  *Step 2.* The function $h(s)=\sum_{m\in\mathbb Z^n}f(A(s+m))$ is continuous, it has the period $1$ in each variable, and its Fourier coefficient for $k\in\mathbb Z^n$ is $\frac1D\hat f\bigl((A^{\mathsf T})^{-1}k\bigr)$. By the first step the series converges uniformly on bounded sets. So $h$ is continuous, and one may integrate member by member. The translates of the cube $[0,1]^n$ by $\mathbb Z^n$ cover $\mathbb R^n$ and overlap only in sets of volume $0$. So
+  $$\int_{[0,1]^n}h(s)e^{-2\pi i\langle k,s\rangle}\,ds=\int_{\mathbb R^n}f(As)e^{-2\pi i\langle k,s\rangle}\,ds=\frac1D\int_{\mathbb R^n}f(x)e^{-2\pi i\langle (A^{\mathsf T})^{-1}k,x\rangle}\,dx.$$
+  The last equation is the substitution $x=As$, by [[ana.lebesgue.linear]], with $\langle k,A^{-1}x\rangle=\langle(A^{\mathsf T})^{-1}k,x\rangle$.
+
+  *Step 3.* A continuous function $d$ on $\mathbb R^n$ that has the period $1$ in each variable, and whose Fourier coefficients are all $0$, is $0$. For $n=1$ this is [[ana.fourier.unique]]. Let $n>1$. Fix integers $k_2,\ldots,k_n$. The function
+  $$s_1\mapsto\int_{[0,1]^{n-1}}d(s_1,\ldots,s_n)e^{-2\pi i(k_2s_2+\cdots+k_ns_n)}\,ds_2\cdots ds_n$$
+  is continuous and has the period $1$, and its Fourier coefficients are coefficients of $d$. So it is $0$ for every $s_1$. For a fixed $s_1$ this says that the function $d(s_1,\cdot)$ of $n-1$ variables has only the Fourier coefficients $0$. By induction it is $0$.
+
+  *Step 4.* The formula holds. Let $H(s)=\frac1D\sum_{k\in\mathbb Z^n}\hat f\bigl((A^{\mathsf T})^{-1}k\bigr)e^{2\pi i\langle k,s\rangle}$. By the first step the series converges uniformly. So $H$ is continuous and has the same Fourier coefficients as $h$. By the third step $h=H$. For $s=A^{-1}v$ and $y=(A^{\mathsf T})^{-1}k$ we have $A(s+m)=v+Am$ and $\langle k,A^{-1}v\rangle=\langle y,v\rangle$. $\blacksquare$
+
+  *Remarks*
+
+  The proof does not use derivatives of $f$. The two bounds are enough, and for some useful functions they are much easier to see than the conditions on a Schwartz function.
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+proves: ana.transform.poisson-lattice
+requires:
+- atom: ana.fourier.unique
+  capability: apply
+  reason: Compare two periodic functions with the same coefficients, one variable at a time.
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: Change the coordinates in an integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Convergence
+  output: We have $L^*=(A^{\mathsf T})^{-1}\mathbb Z^n$, and both sums converge absolutely.
+- id: s2
+  title: The coefficients
+  output: The function $h(s)=\sum_{m\in\mathbb Z^n}f(A(s+m))$ is continuous, has the period $1$ in each variable,
+    and has the Fourier coefficients $\frac1D\hat f\bigl((A^{\mathsf T})^{-1}k\bigr)$.
+  after:
+  - s1
+- id: s3
+  title: Uniqueness
+  output: A continuous function that has the period $1$ in each variable, and whose Fourier coefficients are all
+    $0$, is $0$.
+- id: s4
+  title: The sum
+  output: The formula holds.
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The matrix $A$ is invertible.
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: The function $f$ is continuous.
+  used_in:
+  - s2
+- hypothesis: The bound for $f$
+  used_in:
+  - s1
+  - s2
+- hypothesis: The bound for $\hat f$
+  used_in:
+  - s1
+  - s4
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The periodic function $h$ is computed as a sum of translates of $f$ and again from its Fourier coefficients.
+    Its value at one point is the formula.
+  span:
+  - s2
+  - s4
+  distance: 1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaTransform1/Lattice.lean
+  declaration: Arche.Lessons.Astra.AnaTransform1.Lattice.certificate
+  scope: Full Euclidean decay hypotheses in every dimension and arbitrary invertible real matrix. Dual characterization,
+    integrability, absolute convergence and identity for every shift. Uses the lattice p-series estimate and Archē
+    torus uniqueness by induction.

@@ -32,23 +32,23 @@ source:
   last: 337
 cited_uses:
 - atom: grp.foundations.order-of-power
-  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]] (part
-    1), [[grp.homs.aut-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
+  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]] (part 1), [[grp.homs.aut-of-cyclic]],
+    [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
 - atom: grp.homs.aut-of-cyclic
-  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]] (part
-    1), [[grp.homs.aut-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
+  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]] (part 1), [[grp.homs.aut-of-cyclic]],
+    [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
 - atom: grp.products.equivalent-actions
-  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]] (part
-    1), [[grp.homs.aut-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
+  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]] (part 1), [[grp.homs.aut-of-cyclic]],
+    [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
 - atom: grp.products.semidirect-isomorphism-criterion
-  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]] (part
-    1), [[grp.homs.aut-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
+  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]] (part 1), [[grp.homs.aut-of-cyclic]],
+    [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
 - atom: grp.zoo.z-automorphisms
-  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]] (part
-    1), [[grp.homs.aut-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
+  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]] (part 1), [[grp.homs.aut-of-cyclic]],
+    [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
 - atom: tech.change-the-generator
-  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]] (part
-    1), [[grp.homs.aut-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
+  citation: '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]] (part 1), [[grp.homs.aut-of-cyclic]],
+    [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
 proves: grp.products.semidirect-cyclic-acting-group
 scope_review: reconciled
 references:
@@ -60,10 +60,16 @@ references:
 - tech.change-the-generator
 annotations:
   uses_note:
-  - '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]] (part 1),
-    [[grp.homs.aut-of-cyclic]], [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
+  - '[[grp.products.equivalent-actions]], [[grp.products.semidirect-isomorphism-criterion]] (part 1), [[grp.homs.aut-of-cyclic]],
+    [[grp.foundations.order-of-power]], [[grp.zoo.z-automorphisms]]; [[tech.change-the-generator]].'
   packaging:
   - Direct. The lemma is proved prime by prime.
+techniques:
+- atom: tech.classify-actions-up-to-equivalence
+  citation: Two actions of a finite cyclic group $\langle x \rangle$ on $N$ have conjugate images. An automorphism
+    of $N$ makes the images equal, and an automorphism $x \mapsto x^k$ then turns one action into the other.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.products.equivalent-actions
   capability: apply
@@ -83,3 +89,8 @@ requires:
 - atom: grp.products.equivalent-actions-give-isomorphism
   capability: apply
   reason: Use the finite cyclic generator change for the specified isomorphism.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsSemidirectIsomorphismCriterion1/Cyclic.lean
+  declaration: Arche.Lessons.Astra.ProductsSemidirectIsomorphismCriterion1.Cyclic.certificate
+  scope: Arbitrary group in the forward direction. For finite cyclic actors retain the specified conjugator and
+    lifted unit exponent on all normal forms, for infinite cyclic actors use both signs.

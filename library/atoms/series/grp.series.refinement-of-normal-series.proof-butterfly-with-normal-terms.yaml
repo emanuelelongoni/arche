@@ -3,11 +3,11 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof A of the theorem on normal series: the grid with normal terms.**
+  **Proof of the theorem on normal series: the grid with normal terms.**
 
   *Idea.* Every term of the grid is made from the $H_i$ and $K_j$ by intersections and products, and both operations keep normal subgroups normal.
 
-  Suppose every $H_i$ and every $K_j$ is normal in $G$. An intersection of two normal subgroups is normal, so $H_i \cap K_j \trianglelefteq G$. For normal subgroups $P$ and $Q$ of $G$ the product $PQ$ is a subgroup, because $PQ = QP$ ([[grp.cosets.product-is-subgroup]]), and it is normal, because $g PQ g^{-1} = (g P g^{-1})(g Q g^{-1}) = PQ$ for $g \in G$. Hence $H_{i,j} = H_{i+1}(H_i \cap K_j) \trianglelefteq G$, and likewise $K_{j,i} \trianglelefteq G$. So $\mathcal{H}^\ast$ and $\mathcal{K}^\ast$ are normal series. By Proof A of [[grp.series.schreier-refinement]] they are equivalent refinements of $\mathcal{H}$ and $\mathcal{K}$ through the matching $\sigma$, and by part 3 of [[grp.series.butterfly-grid]] each matched pair of factors is perspective to one common quotient $X_{i,j}/Y_{i,j}$, so the pair is projective. Deleting repeated terms removes terms and keeps the others, so the reduced series are still normal series. $\blacksquare$
+  Suppose every $H_i$ and every $K_j$ is normal in $G$. An intersection of two normal subgroups is normal, so $H_i \cap K_j \trianglelefteq G$. For normal subgroups $P$ and $Q$ of $G$ the product $PQ$ is a subgroup, because $PQ = QP$ ([[grp.cosets.product-is-subgroup]]), and it is normal, because $g PQ g^{-1} = (g P g^{-1})(g Q g^{-1}) = PQ$ for $g \in G$. Hence $H_{i,j} = H_{i+1}(H_i \cap K_j) \trianglelefteq G$, and likewise $K_{j,i} \trianglelefteq G$. So $\mathcal{H}^\ast$ and $\mathcal{K}^\ast$ are normal series. By the grid proof of [[grp.series.schreier-refinement]] they are equivalent refinements of $\mathcal{H}$ and $\mathcal{K}$ through the matching $\sigma$, and by part 3 of [[grp.series.butterfly-grid]] each matched pair of factors is perspective to one common quotient $X_{i,j}/Y_{i,j}$, so the pair is projective. Deleting repeated terms removes terms and keeps the others, so the reduced series are still normal series. $\blacksquare$
 source:
   path: lessons/groups/series/04-schreier-refinement.md
   first: 302
@@ -34,12 +34,21 @@ annotations:
 requires:
 - atom: grp.cosets.normal-intersection-and-product
   capability: apply
-  reason: Use closure of normal subgroups under intersections and products to obtain ambient normality of all
-    grid terms.
+  reason: Use closure of normal subgroups under intersections and products to obtain ambient normality of all grid
+    terms.
 - atom: grp.series.butterfly-grid
   capability: apply
   reason: Read perspectivity of both cell factors to the same body factor and obtain projectivity of the pair.
 - atom: grp.series.schreier-refinement.proof-butterfly-grid
   capability: apply
-  reason: Use the matching of transposed cells and the simultaneous deletion of repeated terms in the grid
-    route.
+  reason: Use the matching of transposed cells and the simultaneous deletion of repeated terms in the grid route.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/RefineNormalSeries.lean
+  declaration: Arche.Lessons.GroupSeries.RefineNormalSeries.by_normal_grid
+  scope: 'The whole theorem, for two normal series of length at least 1 of an arbitrary group: every term of both
+    refinement grids is normal in G and is the stated product, the two grid series are normal refinements, a bijection
+    of the positions matches factors that are isomorphic and projective (perspectivity and projectivity are defined
+    as in the text), and series without repeated terms have such refinements that are normal and without repeated
+    terms. As in the prose, normality comes from conjugating products and intersections, and the perspectivity of
+    each cell to the common quotient X/Y, which the text cites from the grid theorem, is proved with elements for
+    normal terms.'

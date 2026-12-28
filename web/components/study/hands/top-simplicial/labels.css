@@ -1,0 +1,45 @@
+.labels .room {
+  fill: transparent;
+  stroke: var(--moss);
+  stroke-width: 1;
+}
+.labels .room[data-sense="1"] {
+  fill: var(--moss);
+}
+.labels .room[data-sense="-1"] {
+  fill: #f3cf9f;
+  stroke: var(--other);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+.labels .spot {
+  fill: var(--air-2);
+  stroke: var(--ink-4);
+  stroke-width: 1;
+}
+.labels .own {
+  fill: var(--canopy);
+}
+.labels .own + text {
+  fill: var(--air);
+}
+.labels .reach {
+  fill: transparent;
+}
+.labels text {
+  pointer-events: none;
+}
+.labels [role="button"] {
+  cursor: pointer;
+}
+.labels [role="button"]:hover .spot {
+  stroke: var(--canopy);
+  stroke-width: 2.5;
+}
+.labels [role="button"]:focus {
+  outline: none;
+}
+.labels [role="button"]:focus-visible .spot {
+  stroke: var(--canopy);
+  stroke-width: 4;
+}

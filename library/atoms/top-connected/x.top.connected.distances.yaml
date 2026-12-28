@@ -1,0 +1,28 @@
+id: x.top.connected.distances
+kind: problem
+cluster: top-connected
+status: draft
+title: Two points in one piece with a distance bring uncountably many
+gist: In a connected metric space all distances between zero and the distance of two points occur.
+body: |-
+  Let $X$ be a metric space with the distance $d$ and with at least two points $x\ne y$.
+
+  (a) Suppose that $X$ is connected. Show that for every number $c$ with $0\le c\le d(x,y)$ there is a point $z$ with $d(x,z)=c$.
+
+  (b) Conclude that a connected metric space with at least two points is not countable.
+
+  (c) Now let $X$ be countable. Paint it in two colours, so that both are used and each point has a neighbourhood in its own colour.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.connected.in-one-piece
+  capability: read
+  reason: The space is in one piece.
+exercises:
+- atom: top.trace.image
+  capability: apply
+- atom: top.connected.intervals
+  capability: apply
+cue: hinted

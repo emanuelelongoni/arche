@@ -1,0 +1,20 @@
+id: x.comb.moves.twice-ahead
+kind: problem
+cluster: comb-moves
+status: draft
+title: More than twice as many votes, all the time
+gist: Count the orders of counting in which one candidate always has more than k times as many votes as the other.
+body: Let $k\ge1$ be an integer. In an election candidate $A$ gets $a$ votes and candidate $B$ gets $b$ votes, with
+  $a>kb$ and $b\ge0$. All $\binom{a+b}a$ orders of counting are equally likely. How likely is it that after every
+  vote $A$ has more than $k$ times as many votes as $B$? What do you get for $k=2$, $a=5$, $b=2$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.paths.cycle
+  capability: apply
+  reason: The number of good rotations is known for steps that go up by at most one.
+cue: hinted
+difficulty:
+- idea

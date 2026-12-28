@@ -1,0 +1,100 @@
+# id | topic | inquiries of plan.yaml | atoms the library already has under it, as mathematics (id patterns) | what is missing as mathematics
+= Sounds
+articulation | How speech sounds are made and written down (phonetic alphabet) | mouth | |
+acoustics | Sound waves of speech: source, resonance, spectrograms | vowel-wave | ana.fourier.* ana.transform.* | resonance of a tube, sampling of a signal in windows
+perception | How speech is perceived | vowel-wave, one-sound | |
+contrast | Contrast: when two sounds count as one | one-sound | set.maps.* |
+features | Distinctive features and natural classes | one-sound | order.* | the lattice of classes that a feature system defines
+rules | Phonological rules, their order, opacity | new-words, hidden-steps | logic.automata.* | finite-state transducers and their composition
+syllables | Syllables, permitted sequences | new-words | logic.automata.* | subregular classes of languages
+stress | Stress, metre, feet | beat | | metrical grids as a representation
+tone | Tone, harmony, features on separate tiers | tiers | logic.automata.* | tier-based automata
+intonation | Intonation, rhythm and phrasing | beat | |
+constraints | Ranked and weighted constraints (Optimality Theory) | constraints | comb.order.* set.order.* | ranking from data, the number of grammars a constraint set gives
+labphon | Fine phonetic detail and experiments in phonology | one-sound, constraints | |
+compphon | Computing and learning phonological patterns | hidden-steps, learnable | logic.automata.* | transducers, learning in the limit
+= Words
+morphemes | Parts of words, inflection and derivation | pieces | |
+allomorphy | One meaning in several forms, paradigms, syncretism | pieces, paradigm | |
+wordformation | Compounds, productivity, new words | new-words, pieces | |
+morphtheory | Theories of the word and its place in grammar | paradigm | |
+lexsem | Word meaning: senses, relations, prototypes, vagueness of use | word-sense | order.* |
+argstructure | Verbs and their participants, causatives, voice | who-does | |
+= Sentences
+constituents | Constituents, categories, phrase structure | hidden-tree | logic.automata.* | tree languages
+relations | Subject and object, case, agreement, ergativity | who-does | |
+movement | Questions, relative clauses, and where they are impossible (islands) | displaced | |
+binding | Pronouns and reflexives | who-is-she | comb.order.* | command relations on trees
+control | Control, raising, ellipsis, what is understood but not said | silent | |
+english | The grammar of English | hidden-tree, displaced | |
+synvar | How syntax varies between languages, parameters | order-of-words, who-does | |
+syntheories | Rival theories of syntax side by side | rival-syntax | | mildly context-sensitive grammars, unification
+= Meaning
+truthcond | Truth conditions, entailment, translation into logic | compose | logic.sentences.* logic.models.* |
+composition | Composing meanings with functions (lambda calculus, types) | compose | logic.lambda.* logic.typed.* | categorial grammar and Lambek's calculus
+quantifiers | Quantifiers, what no determiner means, words such as "any" | quantity, scope | set.maps.* logic.sentences.* | generalised quantifiers: conservativity, monotonicity, counting them
+scope | Scope, bound variables, logical form | scope | logic.sentences.* logic.lambda.* |
+tense | Tense, aspect, events | when | set.order.* logic.modal.* | interval structures
+modality | Modals, conditionals, belief reports | if-must, >philosophy | logic.modal.* | orderings of worlds, variably strict conditionals
+plurals | Plurals, mass nouns, degrees and measurement | how-many | order.* set.order.* | join semilattices of parts, scales
+= Use
+reference | Pointing words, definite and indefinite descriptions | who-is-meant | |
+implicature | What is suggested without being said | not-all | prob.statistics.bayes* comb.games.* | signalling games, speakers who reason about hearers
+presupposition | What is taken for granted, and how it survives embedding | granted | logic.typed.* | three-valued and dynamic connectives
+speechacts | Speech acts, imperatives | >philosophy | |
+politeness | Politeness and indirect requests | talk | |
+dynamics | Pronouns across sentences, discourse that updates | who-is-meant | | dynamic predicate logic, assignments as states
+focus | Focus, topic, questions and answers | granted | set.maps.* | questions as partitions
+discourse | Conversation, coherence, analysis of real talk and text | talk | |
+expmeaning | Experiments on meaning | quantity, not-all | prob.statistics.* |
+philang | Philosophy of language: meaning, reference, truth, use | >philosophy | |
+cognitive | Cognitive and usage-based linguistics, metaphor, constructions | word-sense, rival-syntax | |
+signs | Semiotics, gesture, language with images | sign-language, thinkers | |
+= Languages compared
+families | The languages of the world, families and areas | map-of-languages | |
+universals | Word order, typology, universals and their explanations | order-of-words | prob.statistics.* prob.chains.* | change along a tree, comparison that corrects for descent
+portrait | One unfamiliar language as a whole | >portraits | |
+fieldwork | Working with a speaker of an unknown language | field | |
+signlang | Sign languages | sign-language | |
+writing | Writing systems | writing | |
+endangered | Endangered languages, documentation, revival | field | |
+invented | Constructed languages | >assignment | |
+= Change and variation
+soundchange | Sound change and whether it is regular | regular-change | |
+reconstruction | Comparing languages and reconstructing their ancestor | ancestor | comb.graphs.* | rooted trees from distances and from characters
+gramchange | Change in grammar, grammaticalisation | grammar-grows | |
+semchange | Change in the meaning of words | grammar-grows | |
+contact | Contact, mixed codes, pidgins and creoles | contact | |
+historyeng | History of English, reading Old and Middle English | >portraits | |
+historylang | History of another language or branch: Scots, Romance, Germanic, Slavonic, Celtic | >portraits | |
+indoeuropean | Indo-European philology | ancestor | |
+variation | Variation and change in a living community | who-says | prob.statistics.* | logistic regression with groups
+dialects | Dialects, Englishes of the world | who-says, whose-language | |
+identity | Language with gender, class, politics and justice | who-says, whose-language | |
+multisociety | Multilingual societies, language policy | whose-language | |
+= Minds
+firstlang | How children acquire language | child | |
+learnability | What can be learned from examples | learnable | prob.learning.* logic.automata.* | identification in the limit, learning subregular languages
+secondlang | Learning a second language | second | |
+bilingual | Two languages in one mind | second | |
+processing | Understanding words and sentences in real time | next-word | prob.entropy.* prob.chains.* | surprisal, parsing strategies
+production | Planning and producing speech, slips of the tongue | slips | |
+neuro | Language in the brain | brain | |
+disorders | Language disorders | brain | |
+evolution | Origins and evolution of language, animal communication | origin | |
+iterated | Simulating how language is passed on | origin | prob.chains.* prob.statistics.bayes* | iterated learning as a Markov chain
+relativity | Language and thought | thought | |
+= Machines and formal grammar
+mathling | Sets, relations, logic, algebra and trees for linguists | quantity, compose, memory | set.maps.* set.order.* logic.sentences.* order.* |
+formalgrammar | Grammars and machines: how complex is a language? | memory | logic.automata.* logic.machines.* | tree-adjoining and multiple context-free grammars
+parsing | Parsing, and grammars with probabilities | parse | logic.automata.* prob.chains.* | chart parsing, probabilistic grammars, inside and outside sums
+nlp | Computational linguistics and language models | next-word, machine-knows | prob.entropy.* prob.learning.* | neural sequence models, attention
+speechtech | Recognising and synthesising speech | parse | prob.chains.* ana.transform.* | hidden Markov models, best path by dynamic programming
+programming | Programming for linguists | >left out | |
+= The study itself
+argument | What counts as evidence and argument in linguistics | judgement | |
+statistics | Design of experiments and statistics | judgement | prob.statistics.* | mixed models
+corpora | Corpora | judgement | |
+histling | History of linguistics | thinkers | |
+philling | What a linguistic theory is a theory of | what-is-known | |
+applied | Applied linguistics, language teaching, translation | >left out | |

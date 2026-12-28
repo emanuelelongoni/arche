@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof B of the closure theorem: carry a central series across.**
+  **Proof of the closure theorem: carry a central series across.**
 
   *Idea.* Take any central series of $G$. Intersecting its terms with $H$ gives a central series of $H$; taking their images in $G/N$ gives a central series of $G/N$; and the terms of central series of the factors, multiplied together, give one of the product. In each case the condition $[G_{i+1}, G] \le G_i$ survives.
 
@@ -43,8 +43,7 @@ annotations:
 requires:
 - atom: grp.nilpotent.central-series-central-factors
   capability: apply
-  reason: The commutator condition is preserved when a series is intersected with a subgroup or mapped
-    to a quotient.
+  reason: The commutator condition is preserved when a series is intersected with a subgroup or mapped to a quotient.
 - atom: grp.nilpotent.nilpotent-group
   capability: apply
   reason: A central series of given length bounds the nilpotency class.
@@ -54,3 +53,11 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Every homomorphic image is isomorphic to a quotient by a normal subgroup.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/ClosureOfNilpotency.lean
+  declaration: Arche.Lessons.Nilpotent.ClosureOfNilpotency.intersect_and_push_a_central_series
+  scope: 'The same three parts by the second route: a central series is intersected with the subgroup, mapped to
+    the image, lengthened at the top and multiplied together factor by factor, and the lower bound for a product
+    comes from embedding each factor. That the class is the least length of a central series is proved in the file
+    from the upper central series. The remarks after the theorem on infinitely many factors are not part of this
+    certificate.'

@@ -1,0 +1,174 @@
+# What the text states in its own words and no atom was found to hold, with its certificates. A net is a finite simple graph unless something else is said, a map is a graph homomorphism.
+- id: stars
+  place: 'Try stars'
+  claim: 'Let two finite simple graphs have the same number of homomorphisms from the star with $k$ rays, for every $k \ge 0$. Then for each $d$ they have the same number of vertices of degree $d$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Stars.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Stars.stars
+    scope: "All degree multiplicities from the star counts, including the star with zero rays and isolated vertices."
+- id: blind
+  place: 'Try blind'
+  claim: 'For every finite tree with $e$ edges there are $6 \cdot 2^e$ homomorphisms into the cycle of six vertices, and as many into two disjoint triangles.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Trees.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Trees.blind
+    scope: "Both homomorphism counts for every finite tree via the regular target formula and leaf removal."
+- id: split
+  place: 'Try split'
+  claim: 'For finite simple graphs $T$ and $G$ the number of homomorphisms $T \to G$ is the sum, over all partitions $\theta$ of the vertices of $T$ into independent sets, of the number of injective homomorphisms $T/\theta \to G$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Graphs.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Graphs.split
+    scope: "Sum over independent equivalence relations. Quotient vertices are classes and adjacency is witnessed by an edge between their representatives."
+- id: lovasz
+  place: 'The law "The numbers are enough (Lovász)"'
+  claim: 'Let $G$ and $H$ be non-empty finite simple graphs that receive equally many homomorphisms from every non-empty finite simple graph with at most as many vertices as $G$. Then $G$ and $H$ are isomorphic.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Graphs.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Graphs.lovasz
+    scope: "Nonempty finite simple graphs using only nonempty tests of order at most that of G. The one-point test gives equal vertex counts."
+- id: lovasz-groups
+  place: 'Try finitegroups'
+  claim: 'Two finite groups that receive equally many homomorphisms from every finite group are isomorphic.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Groups.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Groups.lovasz_groups
+    scope: "All finite groups by induction on test group order after sorting by normal kernels."
+- id: square-root
+  place: 'Try root'
+  claim: 'Let $A$ and $B$ be finite simple graphs whose categorical (tensor) squares $A \times A$ and $B \times B$ are isomorphic. Then $A$ and $B$ are isomorphic.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Graphs.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Graphs.square
+    scope: "Categorical graph squares, using coordinate projections and cancellation of equal squares of natural homomorphism counts."
+- id: cancel-groups
+  place: 'Try cancelgroups'
+  claim: 'If $G$, $H$, $K$ are finite groups and $G \times K \cong H \times K$, then $G \cong H$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Groups.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Groups.cancel_groups
+    scope: "Finite group direct product cancellation via positive homomorphism counts."
+- id: ring-times-line
+  place: 'Try rings'
+  claim: 'Let $n \ge 3$. The tensor product of the cycle $C_n$ with a single edge is $C_{2n}$ if $n$ is odd, and two disjoint copies of $C_n$ if $n$ is even.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Rings.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Rings.certificate
+    scope: "Cycles on residues and tensor with a single edge represented by two rows. Explicit isomorphisms in both parity cases."
+- id: half
+  place: 'Try half'
+  claim: 'For finite simple graphs $G$ and $H$ and the graph $K$ with two vertices and one edge, $G \times K \cong H \times K$ exactly if every finite bipartite graph has equally many homomorphisms into $G$ and $H$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Graphs.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Graphs.half
+    scope: "Tensor with the complete graph on two vertices, both directions for every finite bipartite test including empty tests."
+- id: only-one
+  place: 'Try only'
+  claim: 'Two finite graphs, in which loops are allowed, that receive equally many homomorphisms from every finite graph, loops allowed, are isomorphic.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Graphs.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Graphs.loops
+    scope: "All finite symmetric adjacency relations with unrestricted loops, using all partitions and mutual injective homomorphisms."
+- id: infinite
+  place: 'Try paths'
+  claim: 'Let $G$ be the disjoint union of the paths with $1, 2, 3, \dots$ vertices and $H$ the disjoint union of the paths with $2, 3, 4, \dots$ vertices. For every non-empty finite graph $T$ the sets of homomorphisms from $T$ to $G$ and to $H$ have the same cardinality, and $G$ and $H$ are not isomorphic.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Paths.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Paths.certificate
+    scope: "Bijection of homomorphism sets for every test by mutual injections and Schroeder-Bernstein, but only one union has an isolated vertex."
+- id: point-and-line
+  place: 'Try two'
+  claim: 'Let $G$ and $H$ be simple graphs. Every pair of maps, from the vertices of $G$ to those of $H$ and from the ordered pairs of adjacent vertices of $G$ to those of $H$, that respects the first and the second vertex of each pair comes from exactly one homomorphism $G \to H$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Point.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Point.certificate
+    scope: "Unique homomorphism inducing the given vertex and ordered adjacent pair maps for arbitrary simple graphs."
+- id: equations
+  place: 'The law "An equation is its solutions, seen from everywhere"'
+  claim: 'Let $f, g \in \mathbb Z[x_1, \dots, x_n]$. If in every commutative ring each zero of $f$ is a zero of $g$, then $f$ divides $g$. If $f$ and $g$ have the same zeros in every commutative ring, then $g = f$ or $g = -f$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Polynomials.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Polynomials.equations
+    scope: "Divisibility and equality up to sign in any finite number of variables by the universal quotient and polynomial units."
+- id: complex-zeros
+  place: 'Try complex'
+  claim: 'Let $f, g \in \mathbb C[x]$, $f$ not constant, and let every zero of $f$ be a zero of $g$. Then $f$ divides $g^n$, where $n$ is the degree of $f$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Polynomials.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Polynomials.complex_zeros
+    scope: "The power with exponent the degree of f via all complex roots counted with multiplicity."
+- id: identities
+  place: 'Try identity'
+  claim: 'A polynomial in finitely many unknowns with whole coefficients that is $0$ at all lists of whole numbers is the polynomial $0$, and so it is $0$ at all lists of elements of every commutative ring.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Polynomials.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Polynomials.identities
+    scope: "Integer evaluations determine the polynomial and vanishing transfers to all commutative rings."
+- id: colours-trees
+  place: 'Try trees'
+  claim: 'Let $G$ and $H$ be finite simple graphs in which after every round of colour refinement each colour occurs equally often. Then every finite tree has equally many homomorphisms into $G$ and $H$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Trees.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Trees.colours_trees
+    scope: "Arbitrary finite trees via a bijection of maps from the tree after matching colour counts at each round of refinement."
+- id: two-of-27
+  place: 'Try cubes'
+  claim: 'The rule $(a, b, c)(a'', b'', c'') = (a + a'', b + b'', c + c'' + ab'')$ makes the triples of elements of $\mathbb Z/3$ a group in which every element satisfies $x^3 = 1$ and in which exactly $297$ ordered pairs of elements commute.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Groups.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Groups.two_of_27
+    scope: "Explicit group on triples modulo three, all cubes one and 297 ordered commuting pairs."
+- id: beside
+  place: 'Try tails'
+  claim: 'If $G$, $H$, $K$ are finite simple graphs and the disjoint unions $G + K$ and $H + K$ are isomorphic, then $G$ and $H$ are isomorphic.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Beside.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Beside.beside
+    scope: "Cancellation by following the isomorphism through the common summand until it exits. Only the common summand needs to be finite."
+- id: kelly
+  place: 'Try cards'
+  claim: 'Let $G$ be a finite simple graph with $n$ vertices and $T$ one with $t < n$ vertices. Then the sum over all vertices $v$ of $G$ of the number of injective homomorphisms $T \to G - v$ is $n - t$ times the number of injective homomorphisms $T \to G$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Kelly.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Kelly.certificate
+    scope: "Double count of injective homomorphisms into induced vertex deletions via omitted vertices, including all t less than n."
+- id: clocks
+  place: 'Try clocks'
+  claim: 'Let $n_1, \dots, n_r$ and $m_1, \dots, m_s$ be positive whole numbers. The groups $\prod \mathbb Z/n_i$ and $\prod \mathbb Z/m_j$ are isomorphic exactly if for every prime power $q > 1$ as many of the $n_i$ as of the $m_j$ are divisible by $q$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Clocks.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Clocks.clocks
+    scope: "Both directions for all finite products of cyclic groups, including factors of size one, by prime power counts and Chinese remaindering."
+- id: outwards
+  place: 'Try mirror'
+  claim: 'Let $G$ and $H$ be finite simple graphs such that for every finite simple graph $K$ there are equally many homomorphisms $G \to K$ and $H \to K$. Then $G$ and $H$ are isomorphic.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsArrowsFirst1/Graphs.lean
+    declaration: Arche.Lessons.Astra.ClaimsArrowsFirst1.Graphs.outwards
+    scope: "All finite simple graphs. Sort by vertex image in induced subgraphs and use mutual surjections instead of tracking edge images in the induction."
+- id: back
+  place: 'Law "Trees see what the colours see"'
+  claim: 'Let $G$ and $H$ be finite simple graphs. All vertices have one colour after round $0$. Two vertices, of the same graph or not, have the same colour after round $k+1$ exactly if they have the same colour after round $k$ and equally many neighbours of each colour of round $k$. Then $G$ and $H$ have for every finite tree $T$ equally many homomorphisms $T \to G$ and $T \to H$ exactly if for every $k$ and every colour of round $k$ they have equally many vertices of this colour. (The entry `comb.graphs.trees-and-colours`, part (c).)'
+  lean:
+    status: open

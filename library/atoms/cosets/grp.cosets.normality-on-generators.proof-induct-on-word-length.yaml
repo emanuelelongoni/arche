@@ -3,7 +3,7 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof B of part 1 of the test on generators: by induction on the length of a word.**
+  **Proof of part 1 of the test on generators: by induction on the length of a word.**
 
   *Idea.* Write $g$ as a word in $T$ and the inverses of elements of $T$, and conjugate one letter at a time; write each element of $N$ as a word in $S$ and conjugate one letter at a time.
 
@@ -17,7 +17,7 @@ body: |-
 
   *Step 2: a word.* Every $g \in G$ is a product $u_1 u_2 \cdots u_k$ of letters as in Step 1, with $k \ge 0$ and the empty product equal to $e$. Induction on $k$ shows $g N g^{-1} \subseteq N$. For $k = 0$, $e N e^{-1} = N$. If the claim holds for $g' = u_2 \cdots u_k$, then $g N g^{-1} = u_1 (g' N g'^{-1}) u_1^{-1}$ (part 7 of [[grp.cosets.conjugation-preserves-structure]]: conjugating by $u_1 g'$ is conjugating by $g'$ and then by $u_1$), and $u_1 (g' N g'^{-1}) u_1^{-1} \subseteq u_1 N u_1^{-1} \subseteq N$, using that conjugation by $u_1$ preserves inclusions and then Step 1.
 
-  So condition 2 holds, and $N \trianglelefteq G$ by [[grp.cosets.normal-subgroup]]. The converse is as in Proof A. $\blacksquare$
+  So condition 2 holds, and $N \trianglelefteq G$ by [[grp.cosets.normal-subgroup]]. The converse is as in the normaliser proof. $\blacksquare$
 source:
   path: lessons/groups/cosets/08-normal-subgroups.md
   first: 294
@@ -50,3 +50,9 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Condition 2 is the form in which normality is concluded.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/NormalityTests.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.NormalityTests.normality_two_sided_test
+  scope: The two-sided test for arbitrary generating subsets S and T. As in the prose, an element of N is written
+    as a word in S and conjugated letter by letter, and an induction on the length of a word in T and the inverses
+    of its elements then gives normality.

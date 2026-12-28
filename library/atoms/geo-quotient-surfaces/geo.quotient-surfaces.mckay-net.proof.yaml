@@ -1,0 +1,108 @@
+id: geo.quotient-surfaces.mckay-net.proof
+kind: proof
+cluster: geo-quotient-surfaces
+status: draft
+title: Compute the weights, then compare two numbers
+gist: The number of knots and the sum of the squares of the weights are enough to tell which balanced net one has.
+body: |-
+  *The argument*
+
+  *Step 1.* In the last three rows the net with the added knot is balanced, and it is as stated. The forms $F$ named there do not change under $G$, by [[geo.quotient-surfaces.three-invariants]]. In each case $F$ is one of the forms $F_i$. It is homogeneous of degree $d$, and its zeros are the poles in $O_i$, each simple. So by [[geo.quotient-surfaces.three-chains]] (c) the order along $E_{j,m}$ is $\frac{md}{2n_j}$ for $j\ne i$ and $1+\frac{m(d-2)}{2n_i}$ for $j=i$, and $\frac d2$ on the middle line. The weights from the end to the middle are:
+
+  | | arm $O_1$ | arm $O_2$ | arm $O_3$ |
+  |---|---|---|---|
+  | $(2,3,3)$, $d=6$, $i=1$ | $2,3$ | $1,2,3$ | $1,2,3$ |
+  | $(2,3,4)$, $d=8$, $i=2$ | $2,4$ | $2,3,4$ | $1,2,3,4$ |
+  | $(2,3,5)$, $d=12$, $i=3$ | $3,6$ | $2,4,6$ | $2,3,4,5,6$ |
+
+  The number $s_E=2v_E-\sum v_{E'}$ is $1$ for the line at the end of the arm $O_i$ and $0$ for all others. So the added knot lengthens this arm by one knot of weight $1$. The end line has the weight $2$, so the equation holds for the added knot too. The nets are $\widetilde E_6$, $\widetilde E_7$ and $\widetilde E_8$, with arms of $3,3,3$, of $2,4,4$ and of $2,3,6$ knots.
+
+  *Step 2.* The same holds in the row $(2,2,n)$. A basis as described exists by Step 2 of the proof [[geo.quotient-surfaces.three-invariants.proof]]. The monomials $x^ay^b$ of $F$ have $2n\mid a-b$, and $F$ does not change under $x\mapsto y$, $y\mapsto-x$. These two facts say that $F$ does not change under $G$. Let $O_3$ be the orbit of the pole $y=0$. The least degree of the monomials is $4$, so the order along $E_0$ is $2$. Along $E_{3,m}$ the three monomials have the orders $2$, $m$ and $2n-m$, so $F$ has the order $\min(2,m)$. For $j=1,2$ and $p\in O_j$ let $x',y'$ be the coordinates that belong to $p$. The line $E_{j,1}$ has the order $\min\frac{a+3b}4$ over the monomials $x'^ay'^b$ of $F$. We have $a+3b\ge a+b\ge4$, so this is at least $1$. It is $1$ if the monomial $x'^4$ occurs, that is, if the part of degree $4$ of $F$ is not $0$ at $p$. For $n\ge3$ this part is $x^2y^2$, and $p$ is neither $x=0$ nor $y=0$, because these two points form $O_3$. For $n=2$ it is $x^4+x^2y^2+y^4$. Here $|G|=8$, and besides $\pm e$ the group has the six elements $\pm i$, $\pm j$, $\pm k$ of the quaternion group, so $O_1$ and $O_2$ consist of the eigenlines of $x\mapsto y$, $y\mapsto-x$ and of its product with $\operatorname{diag}(i,-i)$. These are the points $\frac yx=\pm i$ and $\frac yx=\pm1$. There the form has the values $1$ and $3$ for $x=1$. So the weights are $1,2$ on the arms $O_1$ and $O_2$ and $1,2,2,\ldots,2$ on the arm $O_3$, each read from the end to the middle. The numbers $s_E$ are $0$ except for one line. This is $E_{3,2}$ if $n\ge3$ and $E_0$ if $n=2$, and there $s_E=1$ and the weight is $2$. So the added knot of weight $1$ is balanced too, and the net is $\widetilde D_{n+2}$.
+
+  *Step 3.* It also holds for cyclic $G$. The monomial $xy$ has the order $1$ along every line, by the formulas in [[geo.quotient-surfaces.three-chains]] and [[geo.quotient-surfaces.chain]]. The net is a chain of $|G|-1$ knots. So $s_E$ is $1$ at the two ends and $0$ between them, and $2$ if there is only one line. The added knot has two threads, each to a knot of weight $1$. This is $\widetilde A_{|G|-1}$. With Steps 1 and 2 this proves (a).
+
+  *Step 4.* The McKay graph of $G$ is of the same type. By [[grp.root-systems.mckay]] it is one of $\widetilde A$, $\widetilde D$, $\widetilde E$, with the degrees as weights, and the sum of their squares is $|G|$. The number of its knots is the number of the irreducible characters, which is the number of the conjugacy classes by [[grp.extensions.character-table-facts]]. By [[geo.quotient-surfaces.lines-and-classes]], or for odd $|G|$ because $G$ is abelian, this is one more than the number of lines. So the McKay graph and the net in (a) have equally many knots. The number of knots and the sum of the squares are
+  $$\widetilde A_l:(l+1,\,l+1),\quad\widetilde D_l:(l+1,\,4l-8),\quad\widetilde E_6:(7,24),\quad\widetilde E_7:(8,48),\quad\widetilde E_8:(9,120).$$
+  These pairs are all different: $l+1=4l-8$ gives $l=3$, and $\widetilde D_l$ has $l\ge4$; and $\widetilde D_6,\widetilde D_7,\widetilde D_8$ have the sums $16$, $20$ and $24$. For the net in (a) the pairs are $(|G|,|G|)$, $(n+3,4n)$, $(7,24)$, $(8,48)$ and $(9,120)$. So the second number is $|G|$ in each row, and the two nets have the same type.
+
+  *Step 5.* Part (b) holds. By Step 4 there is an isomorphism of the two nets. It carries weights to weights, because the balanced weights are determined up to a factor by [[grp.root-systems.extended]], and in both nets their smallest value is $1$. The added knot has the weight $1$, and so has the trivial character. In each of the nets any two knots of weight $1$ are exchanged by some symmetry of the net: turn the ring $\widetilde A_l$; exchange the two ends at one end of the path of $\widetilde D_l$, or reverse the path; exchange the arms of equal length of $\widetilde E_6$ and $\widetilde E_7$; and $\widetilde E_8$ has only one such knot. So the isomorphism can be chosen so that the added knot goes to the trivial character. $\blacksquare$
+
+  *Remarks*
+
+  The proof compares two lists. It does not say which action of $G$ belongs to which line, and where the net has symmetries it does not choose among them.
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+proves: geo.quotient-surfaces.mckay-net
+requires:
+- atom: geo.quotient-surfaces.chain
+  capability: apply
+  reason: Compute the orders for a cyclic group of odd order.
+- atom: geo.quotient-surfaces.balance
+  capability: apply
+  reason: Find where the curve meets the lines.
+- atom: geo.quotient-surfaces.three-chains
+  capability: apply
+  reason: Compute the orders along the lines.
+- atom: geo.quotient-surfaces.three-invariants
+  capability: apply
+  reason: The three forms do not change under the group.
+- atom: geo.quotient-surfaces.lines-and-classes
+  capability: apply
+  reason: There is one line for each class different from that of the identity.
+- atom: grp.root-systems.mckay
+  capability: apply
+  reason: The graph of the characters is one of the balanced graphs.
+- atom: grp.root-systems.extended
+  capability: apply
+  reason: The weights of a balanced graph are determined up to a factor.
+- atom: grp.extensions.character-table-facts
+  capability: apply
+  reason: There are as many irreducible characters as conjugacy classes.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Three rows
+  output: In the last three rows the net with the added knot is balanced, and it is as stated.
+- id: s2
+  title: The row (2, 2, n)
+  output: The same holds in the row $(2,2,n)$.
+- id: s3
+  title: Cyclic groups
+  output: It also holds for cyclic $G$.
+- id: s4
+  title: Two numbers
+  output: The McKay graph of $G$ is of the same type.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  title: Match the knots
+  output: Part (b) holds.
+  after:
+  - s4
+hypotheses:
+- hypothesis: $G$ is a finite subgroup of $SU(2)$ with more than one element
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: It is used through the cited statements.
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: 'Step 4: the number of knots and the sum of the squares'
+  span:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Astra/GeoQuotientSurfacesPNetsOfSolids1/McKay.lean
+  declaration: Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.McKay.certificate
+  scope: From the stated chart rules, orbit factors, balance and character counts, computes the five graphs and
+    a marked weight-preserving isomorphism. Derives the short-arm order from the actual polynomial in pole coordinates.
+    Uses exceptional invariance from three-invariants.

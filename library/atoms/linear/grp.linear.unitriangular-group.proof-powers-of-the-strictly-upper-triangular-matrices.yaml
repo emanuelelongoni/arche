@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A of the theorem on $U_n(F)$: the leading term of a commutator.**
+  **Proof of the theorem on $U_n(F)$: the leading term of a commutator.**
 
   *Idea.* Write $x = I + A$ and $y = I + B$. Up to terms of higher level, $[x, y] - I$ is the matrix commutator $AB - BA$. That gives every inclusion, the commutator relation among elementary matrices gives the reverse inclusions, and one well-chosen $AB - BA$ detects the upper central series.
 
@@ -66,13 +66,12 @@ annotations:
   - '[[grp.linear.superdiagonal-filtration]], [[grp.linear.elementary-matrix-relations]], [[grp.nilpotent.lower-central-series]],
     [[grp.nilpotent.upper-central-series]], [[grp.nilpotent.nilpotent-group]].'
   packaging:
-  - Direct; inductions on $k$ in Steps 3 and 5, and a contradiction inside the induction step of Step
-    5.
+  - Direct; inductions on $k$ in Steps 3 and 5, and a contradiction inside the induction step of Step 5.
 requires:
 - atom: grp.linear.superdiagonal-filtration
   capability: apply
-  reason: Use the multiplication rule on levels for forward containment and the elementary generators for the
-    reverse containment.
+  reason: Use the multiplication rule on levels for forward containment and the elementary generators for the reverse
+    containment.
 - atom: grp.linear.elementary-matrix-relations
   capability: apply
   reason: Write each elementary matrix at level i plus j as a commutator of matrices at levels i and j.
@@ -85,3 +84,9 @@ requires:
 - atom: grp.nilpotent.nilpotent-group
   capability: interpret
   reason: Read the class from the first trivial term of the lower central series.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearUnitriangularAndHeisenberg1/Series.lean
+  declaration: Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Series.certificate
+  scope: Computes the leading commutator and both detecting cases. Proves equality for every pair of levels by chaining
+    elementary matrices, identifies both central series, the class, derived group and exact upper-right centre over
+    all fields.

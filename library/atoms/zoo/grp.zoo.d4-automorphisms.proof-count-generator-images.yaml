@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A of the automorphism theorem: where can $r$ and $s$ go?**
+  **Proof of the automorphism theorem: where can $r$ and $s$ go?**
 
   *Idea.* An automorphism is fixed by the images of $r$ and $s$; orders leave $2 \times 4$ candidates, and the recognition lemma shows every candidate works.
 
@@ -45,8 +45,7 @@ references:
 - grp.zoo.d4-recognition
 annotations:
   uses_note:
-  - '[[grp.zoo.d4-recognition]], [[grp.zoo.d4-elements-and-classes]], [[grp.homs.inner-automorphisms]],
-    [[grp.zoo.d4-quotient-by-centre]].'
+  - '[[grp.zoo.d4-recognition]], [[grp.zoo.d4-elements-and-classes]], [[grp.homs.inner-automorphisms]], [[grp.zoo.d4-quotient-by-centre]].'
   packaging:
   - 'Direct: an upper bound by counting candidates, met by checking each.'
 requires:
@@ -56,3 +55,8 @@ requires:
 - atom: grp.homs.inner-automorphisms
   capability: apply
   reason: Relates inner automorphisms to the central quotient.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooDihedralGroupOfOrder1/Automorphisms.lean
+  declaration: Arche.Lessons.Astra.ZooDihedralGroupOfOrder1.Automorphisms.certificate
+  scope: All eight generator assignments, recognition of the automorphism group, explicit inner group and conjugators,
+    class and Klein subgroup swaps and outer quotient order.

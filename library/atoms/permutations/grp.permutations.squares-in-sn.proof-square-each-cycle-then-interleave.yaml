@@ -40,6 +40,12 @@ annotations:
   - '[[grp.permutations.power-of-a-cycle]] (parts 1, 2 and 3), [[grp.permutations.disjoint-permutations-commute]].'
   packaging:
   - Two directions, both direct; the converse by construction.
+techniques:
+- atom: tech.bezout-on-exponents
+  citation: 'A cycle $c$ of odd length $L$ has a square root among its own powers: with $u = (L+1)/2$ one gets $(c^u)^2
+    = c^{L+1} = c$. Cycles of even length are instead treated in pairs.'
+  distance: 3
+  span: whole
 requires:
 - atom: grp.permutations.power-of-a-cycle
   capability: apply
@@ -53,3 +59,11 @@ requires:
 - atom: grp.permutations.disjoint-permutations-commutation
   capability: apply
   reason: Square the product of disjoint constructed roots one factor at a time.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Squares.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Squares.squareEachCycleThenInterleave
+  scope: 'A permutation σ of Fin n is τ² for some τ iff for every even ℓ the number of cycles of σ of length ℓ (its
+    multiplicity in Mathlib''s cycle type) is even. Necessity: that number is twice the number of cycles of τ of
+    length 2ℓ, from the cycle type of a power. Sufficiency: an odd cycle c of length L has the root c^((L+1)/2),
+    two cycles of equal even length are interleaved into one, and the roots, having disjoint supports, multiply.
+    The steps are Archē lemmas in Permutations.OrderAndCycleType.'

@@ -2,8 +2,10 @@ id: grp.permutations.commutator-shrinks-support.proof-regroup-the-commutator
 kind: proof
 cluster: permutations
 status: draft
-body: |-
-  Read the commutator as $(gxg^{-1})x^{-1}$. Both factors are in $N$ by normality and closure under inverses. Read it again as $g(xg^{-1}x^{-1})$. A point fixed by both factors is fixed by their product. A point is moved by the second factor exactly when its preimage under $x$ is moved by $g^{-1}$, and $g^{-1}$ moves the same points as $g$. This gives the stated containment and the bound.
+body: Read the commutator as $(gxg^{-1})x^{-1}$. Both factors are in $N$ by normality and closure under inverses.
+  Read it again as $g(xg^{-1}x^{-1})$. A point fixed by both factors is fixed by their product. A point is moved
+  by the second factor exactly when its preimage under $x$ is moved by $g^{-1}$, and $g^{-1}$ moves the same points
+  as $g$. This gives the stated containment and the bound.
 source:
   path: lessons/groups/permutations/01-cycles.md
   first: 564
@@ -21,3 +23,10 @@ requires:
   reason: Test whether a point is fixed by each factor and hence by the product.
 proves: grp.permutations.commutator-shrinks-support
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Commutators.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Commutators.regroupTheCommutator
+  scope: 'For G ≤ Sym(X), X any type, N normal in G, x in N and g in G: g x g⁻¹ x⁻¹ is in N, its support lies in
+    supp(g) ∪ x(supp(g)), and if supp(g) is finite the commutator moves finitely many points, at most twice as many
+    as g. The proof uses the two groupings of the atom. The numerical bound is stated for finite supp(g), as the
+    text intends by m points.'

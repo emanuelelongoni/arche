@@ -315,10 +315,15 @@ private lemma leaves_out (F : Set (Set ℝ)) (fin : F.Finite) (sub : F ⊆ fromT
     · exact fun c => absurd c.1 (not_lt.2 (hy.trans (min_le_right _ _)))
     · exact h y (hy.trans (min_le_left _ _)) U hU
 
+/-- The intervals from `-n` to `n`, without their ends, for `n = 1, 2, 3, …`. -/
+def growing : Set (Set ℝ) := {U | ∃ n : ℕ, 1 ≤ n ∧ U = Ioo (-(n : ℝ)) n}
+
 /-- `…/when-finitely-many`: all four families cover. In the first two all sets are open and finitely
 many are enough, by the theorem on closed intervals; in the second the set round `0` and the interval
 with `n = 101` do it. In the third `{0}` is not open, and finitely many of the other sets leave out
-a piece next to `0`, so finitely many are not enough. In the last they are not enough either. -/
+a piece next to `0`, so finitely many are not enough. In the last they are not enough either. The
+interval must be closed and bounded too: the open intervals from `1/n` to `2` cover the numbers
+`0 < y ≤ 1`, and those from `-n` to `n` cover the line, but finitely many of them do not. -/
 theorem when_finitely_many :
     -- right: the intervals round each point
     (Covers tenths ∧ (∀ U ∈ tenths, IsOpen U) ∧ FinitelyMany tenths) ∧
@@ -334,7 +339,13 @@ theorem when_finitely_many :
     -- wrong: the single points
     (Covers points ∧ ¬ FinitelyMany points) ∧
     -- the theorem on closed intervals, which settles the first two
-    (∀ 𝒰 : Set (Set ℝ), (∀ U ∈ 𝒰, IsOpen U) → Covers 𝒰 → FinitelyMany 𝒰) := by
+    (∀ 𝒰 : Set (Set ℝ), (∀ U ∈ 𝒰, IsOpen U) → Covers 𝒰 → FinitelyMany 𝒰) ∧
+    -- not without the end `0`
+    ((∀ U ∈ fromTheRight, IsOpen U) ∧ Ioc (0 : ℝ) 1 ⊆ ⋃₀ fromTheRight ∧
+      ¬ ∃ F ⊆ fromTheRight, F.Finite ∧ Ioc (0 : ℝ) 1 ⊆ ⋃₀ F) ∧
+    -- not for the whole line, which has no bounds
+    ((∀ U ∈ growing, IsOpen U) ∧ ⋃₀ growing = univ ∧
+      ¬ ∃ F ⊆ growing, F.Finite ∧ ⋃₀ F = univ) := by
   have hb : ∀ 𝒰 : Set (Set ℝ), (∀ U ∈ 𝒰, IsOpen U) → Covers 𝒰 → FinitelyMany 𝒰 := by
     intro 𝒰 op cov
     obtain ⟨F, hF⟩ := Compact.supremum (fun U : 𝒰 => (U : Set ℝ)) zero_le_one
@@ -359,7 +370,8 @@ theorem when_finitely_many :
     rintro _ rfl
     exact ⟨101, by norm_num, rfl⟩
   refine ⟨⟨t1, t2, hb _ t2 t1⟩, ⟨s0.trans (sUnion_subset_sUnion s1), ?_, s0,
-    ⟨_, s1, by simp, s0⟩⟩, ⟨?_, ?_, fun F hF fin => leaves_out F fin hF, ?_⟩, ⟨?_, ?_⟩, hb⟩
+    ⟨_, s1, by simp, s0⟩⟩, ⟨?_, ?_, fun F hF fin => leaves_out F fin hF, ?_⟩, ⟨?_, ?_⟩, hb,
+    ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩
   · rintro _ (rfl | ⟨n, -, rfl⟩) <;> exact isOpen_Ioo
   · intro x hx
     rcases hx.1.eq_or_lt with rfl | h
@@ -382,6 +394,25 @@ theorem when_finitely_many :
     refine (Icc_infinite (zero_lt_one' ℝ)) ((fin.sUnion fun U hU => ?_).subset cov)
     obtain ⟨x, -, rfl⟩ := hF hU
     exact finite_singleton x
+  · rintro _ ⟨n, -, rfl⟩
+    exact isOpen_Ioo
+  · intro x hx
+    obtain ⟨n, hn⟩ := exists_nat_one_div_lt hx.1
+    exact ⟨_, ⟨n + 1, by omega, rfl⟩, by push_cast; exact hn, by linarith [hx.2]⟩
+  · rintro ⟨F, hF, fin, cov⟩
+    obtain ⟨d, hd, hd1, h⟩ := leaves_out F fin hF
+    obtain ⟨U, hU, hy⟩ := cov ⟨hd, hd1⟩
+    exact h d le_rfl U hU hy
+  · rintro _ ⟨n, -, rfl⟩
+    exact isOpen_Ioo
+  · refine eq_univ_of_forall fun x => ?_
+    obtain ⟨n, hn⟩ := exists_nat_gt |x|
+    have : (0 : ℝ) < n := (abs_nonneg x).trans_lt hn
+    exact ⟨_, ⟨n, by exact_mod_cast this, rfl⟩, abs_lt.1 hn⟩
+  · rintro ⟨F, hF, fin, cov⟩
+    refine NormedSpace.unbounded_univ ℝ ℝ (cov ▸ (Bornology.isBounded_sUnion fin).2 fun U hU => ?_)
+    obtain ⟨n, -, rfl⟩ := hF hU
+    exact Metric.isBounded_Ioo _ _
 
 /-! ### Covering the irrational numbers -/
 

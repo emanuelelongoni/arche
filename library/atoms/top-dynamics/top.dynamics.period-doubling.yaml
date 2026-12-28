@@ -2,27 +2,37 @@ id: top.dynamics.period-doubling
 kind: statement
 cluster: top-dynamics
 status: draft
-title: Period doubling
-gist: When the derivative at a fixed point passes through minus one, an orbit of period two is born on one side.
+title: A fixed point that turns over gives birth to an orbit of period two
+gist: When the slope at a fixed point passes through minus one, a pair of points that are exchanged by the map appears
+  on one side of the parameter.
 body: |-
-  Let $f$ be a real function of $(a,x)$ that is three times continuously differentiable in a neighbourhood of $(0,0)$ in $\mathbb R^2$. We regard $a$ as a parameter and $x\mapsto f(a,x)$ as a map. Let $f(0,0)=0$ and $\frac{\partial f}{\partial x}(0,0)=-1$.
+  Let $f(x,\mu)$ be a real function of $x$ and of the parameter $\mu$, defined near $(0,0)$, with continuous partial derivatives up to the order $4$. Write $f_\mu(x)=f(x,\mu)$. Suppose:
 
-  (a) There are $\eta>0$ and $\delta>0$ such that for $|a|<\eta$ the map $f(a,\cdot)$ has exactly one fixed point $p(a)$ with $|p(a)|<\delta$. The function $p$ is three times continuously differentiable, and $p(0)=0$.
+  (1) $f(0,\mu)=0$ for all $\mu$, so $0$ is a fixed point of every $f_\mu$;
 
-  Let $\lambda(a)=\frac{\partial f}{\partial x}(a,p(a))$, and let
-  $$c=\frac12\Bigl(\frac{\partial^2f}{\partial x^2}(0,0)\Bigr)^2+\frac13\,\frac{\partial^3f}{\partial x^3}(0,0).$$
-  Suppose that $\lambda'(0)\ne0$ and $c\ne0$.
+  (2) $\dfrac{\partial f}{\partial x}(0,0)=-1$;
 
-  (b) The numbers $\eta$ and $\delta$ can be chosen such that the following holds for $0<|a|<\eta$. If $c\lambda'(0)a>0$, there is no point $x$ with the least period $2$ whose orbit lies in $|x|<\delta$. If $c\lambda'(0)a<0$, there is exactly one orbit $\{x_-,x_+\}$ with the least period $2$ in $|x|<\delta$, and $x_-<p(a)<x_+$. Both points tend to $0$ for $a\to0$.
+  (3) $a=\dfrac{\partial^2f}{\partial x\,\partial\mu}(0,0)\ne0$, so the slope at $0$ passes through $-1$ with nonzero speed;
 
-  (c) If $c>0$, this orbit exists for those $a$ for which $|\lambda(a)|>1$, and the derivative of $x\mapsto f(a,f(a,x))$ at its points lies between $0$ and $1$. If $c<0$, it exists for those $a$ for which $|\lambda(a)|<1$, and the derivative is greater than $1$.
+  (4) $c=A^2+B\ne0$, where $A=\frac12\frac{\partial^2f}{\partial x^2}(0,0)$ and $B=\frac16\frac{\partial^3f}{\partial x^3}(0,0)$.
 
-  So for $c>0$ the fixed point stops being attracting, and an attracting orbit of period $2$ takes its place.
+  Then there are $r>0$, $s>0$ and a function $m:(-r,r)\to(-s,s)$ with continuous second derivative and
+  $$m(0)=0,\qquad m'(0)=0,\qquad m''(0)=-\frac{2c}a,$$
+  such that for $|x|<r$, $x\ne0$, and $|\mu|<s$:
+
+  (a) $f_\mu(f_\mu(x))=x$ if and only if $\mu=m(x)$, and then $f_\mu(x)\ne x$.
+
+  (b) If $\mu\ne0$ and $|\mu|$ is small enough, there are two such $x$ for $\mu$ with the sign of $-\frac ca$, one positive and one negative, which $f_\mu$ exchanges, and there is none for $\mu$ with the other sign.
+
+  So a fixed point whose slope passes through $-1$ gives birth to an orbit of least period $2$ on one side of $\mu=0$. In the family $x\mapsto\lambda x(1-x)$ this happens at $\lambda=3$, and the same happens again for the orbit of period $2$, for the orbit of period $4$, and so on; this is the *cascade of period doublings*.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true
 references: []
 requires:
 - atom: ana.contract.implicit-function
-  capability: apply
-  reason: Follow the fixed point as a function of the parameter.
+  capability: read
+  reason: Know the theorem that solves an equation for one variable.
+- atom: top.dynamics.system
+  capability: read
+  reason: Know periodic points and least periods.

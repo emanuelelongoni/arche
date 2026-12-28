@@ -1,0 +1,25 @@
+id: x.ana.pde.five-dimensions
+kind: problem
+cluster: ana-pde
+status: draft
+title: A push in five dimensions
+gist: Find out whether a push that is nowhere negative can be heard as suction.
+body: |-
+  Let $g\ge0$ be a smooth function on $\mathbb R^n$ that is $0$ for $|y|\ge1$, with $g(0)>0$. Let $u$ be the solution of $u_{tt}=\Delta u$ with $u=0$ and $u_t=g$ for $t=0$.
+
+  (a) Show that $u\ge0$ everywhere for $n=3$.
+
+  (b) Let $n=5$, and let $m(r)$ be the mean of $g$ over the sphere with the radius $r$ around $0$. Show that
+  $$u(0,t)=\frac1{3t}\,\frac d{dt}\bigl(t^3m(t)\bigr)\qquad(t>0).$$
+
+  (c) Show that for $n=5$ the listener at $0$ hears a pressure $u(0,t)>0$ at some time and $u(0,t)<0$ at some later time $t<1$.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+exercises:
+- atom: ana.pde.wave-dimensions
+  capability: apply
+cue: named
+difficulty:
+- idea

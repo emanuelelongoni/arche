@@ -23,21 +23,21 @@ source:
   last: 342
 cited_uses:
 - atom: grp.linear.elementary-matrix-relations
-  citation: '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts
-    2 and 4), [[grp.linear.sl-normal-in-gl]], [[grp.solvable.derived-subgroup]]; that a polynomial of
-    degree $2$ over a field has at most two roots.'
+  citation: '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts 2 and 4),
+    [[grp.linear.sl-normal-in-gl]], [[grp.solvable.derived-subgroup]]; that a polynomial of degree $2$ over a field
+    has at most two roots.'
 - atom: grp.linear.sl-normal-in-gl
-  citation: '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts
-    2 and 4), [[grp.linear.sl-normal-in-gl]], [[grp.solvable.derived-subgroup]]; that a polynomial of
-    degree $2$ over a field has at most two roots.'
+  citation: '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts 2 and 4),
+    [[grp.linear.sl-normal-in-gl]], [[grp.solvable.derived-subgroup]]; that a polynomial of degree $2$ over a field
+    has at most two roots.'
 - atom: grp.linear.transvections-generate
-  citation: '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts
-    2 and 4), [[grp.linear.sl-normal-in-gl]], [[grp.solvable.derived-subgroup]]; that a polynomial of
-    degree $2$ over a field has at most two roots.'
+  citation: '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts 2 and 4),
+    [[grp.linear.sl-normal-in-gl]], [[grp.solvable.derived-subgroup]]; that a polynomial of degree $2$ over a field
+    has at most two roots.'
 - atom: grp.solvable.derived-subgroup
-  citation: '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts
-    2 and 4), [[grp.linear.sl-normal-in-gl]], [[grp.solvable.derived-subgroup]]; that a polynomial of
-    degree $2$ over a field has at most two roots.'
+  citation: '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts 2 and 4),
+    [[grp.linear.sl-normal-in-gl]], [[grp.solvable.derived-subgroup]]; that a polynomial of degree $2$ over a field
+    has at most two roots.'
 proves: grp.linear.sl-perfect
 scope_review: reconciled
 references:
@@ -48,9 +48,8 @@ references:
 - grp.solvable.derived-subgroup
 annotations:
   uses_note:
-  - '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts 2 and 4),
-    [[grp.linear.sl-normal-in-gl]], [[grp.solvable.derived-subgroup]]; that a polynomial of degree $2$
-    over a field has at most two roots.'
+  - '[[grp.linear.transvections-generate]], [[grp.linear.elementary-matrix-relations]] (parts 2 and 4), [[grp.linear.sl-normal-in-gl]],
+    [[grp.solvable.derived-subgroup]]; that a polynomial of degree $2$ over a field has at most two roots.'
   packaging:
   - Direct, by cases on $n$ and on the size of $F$.
 requires:
@@ -74,5 +73,11 @@ requires:
   reason: Use the explicit exceptional derived subgroups of indices two and three.
 - atom: grp.linear.false-derived-subgroup-of-gl2-f2.witness
   capability: apply
-  reason: Identify the remaining general linear exception using the coincidence of the two matrix groups over
-    the field of two elements.
+  reason: Identify the remaining general linear exception using the coincidence of the two matrix groups over the
+    field of two elements.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearTransvections1/Perfect.lean
+  declaration: Arche.Lessons.Astra.LinearTransvections1.Perfect.certificate
+  scope: Both derived subgroup results over arbitrary fields in all positive dimensions, including the two exceptional
+    indices and GL₂ exception. Uses a third index for SL in higher dimension and for GL over two elements, diagonal
+    scaling otherwise, and explicit small projective group identifications.

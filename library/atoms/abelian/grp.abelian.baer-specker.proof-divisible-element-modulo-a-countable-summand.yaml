@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof B of part 3 (a quotient of $\Pi$ that would be free and has an element divisible by every $n$).**
+  **Proof of part 3 (a quotient of $\Pi$ that would be free and has an element divisible by every $n$).**
 
   *Idea.* If $\Pi$ had a basis, countably many basis elements would already account for $\Sigma$, and the quotient by what they generate would again be free. But modulo $\Sigma$ a sequence such as $(1!, 2!, 3!, \dots)$ is divisible by every $n$, and a free abelian group has no such element except $0$.
 
@@ -24,23 +24,23 @@ source:
   last: 405
 cited_uses:
 - atom: grp.abelian.free-abelian-group
-  citation: '[[grp.abelian.free-abelian-group]], [[grp.abelian.properties-of-sums-of-cyclics]] (part 2);
-    (C1) to (C4). **Not** fact (ii) of [[grp.abelian.rank-of-free-abelian]], and not Zorn''s lemma. (C2),
-    that a union of a sequence of finite sets is countable, is here applied to finite sets of sequences
-    of integers; these can each be listed by a fixed rule (compare sequences at the first term where they
-    differ), so no choice is needed for it.'
+  citation: '[[grp.abelian.free-abelian-group]], [[grp.abelian.properties-of-sums-of-cyclics]] (part 2); (C1) to
+    (C4). **Not** fact (ii) of [[grp.abelian.rank-of-free-abelian]], and not Zorn''s lemma. (C2), that a union of
+    a sequence of finite sets is countable, is here applied to finite sets of sequences of integers; these can each
+    be listed by a fixed rule (compare sequences at the first term where they differ), so no choice is needed for
+    it.'
 - atom: grp.abelian.properties-of-sums-of-cyclics
-  citation: '[[grp.abelian.free-abelian-group]], [[grp.abelian.properties-of-sums-of-cyclics]] (part 2);
-    (C1) to (C4). **Not** fact (ii) of [[grp.abelian.rank-of-free-abelian]], and not Zorn''s lemma. (C2),
-    that a union of a sequence of finite sets is countable, is here applied to finite sets of sequences
-    of integers; these can each be listed by a fixed rule (compare sequences at the first term where they
-    differ), so no choice is needed for it.'
+  citation: '[[grp.abelian.free-abelian-group]], [[grp.abelian.properties-of-sums-of-cyclics]] (part 2); (C1) to
+    (C4). **Not** fact (ii) of [[grp.abelian.rank-of-free-abelian]], and not Zorn''s lemma. (C2), that a union of
+    a sequence of finite sets is countable, is here applied to finite sets of sequences of integers; these can each
+    be listed by a fixed rule (compare sequences at the first term where they differ), so no choice is needed for
+    it.'
 - atom: grp.abelian.rank-of-free-abelian
-  citation: '[[grp.abelian.free-abelian-group]], [[grp.abelian.properties-of-sums-of-cyclics]] (part 2);
-    (C1) to (C4). **Not** fact (ii) of [[grp.abelian.rank-of-free-abelian]], and not Zorn''s lemma. (C2),
-    that a union of a sequence of finite sets is countable, is here applied to finite sets of sequences
-    of integers; these can each be listed by a fixed rule (compare sequences at the first term where they
-    differ), so no choice is needed for it.'
+  citation: '[[grp.abelian.free-abelian-group]], [[grp.abelian.properties-of-sums-of-cyclics]] (part 2); (C1) to
+    (C4). **Not** fact (ii) of [[grp.abelian.rank-of-free-abelian]], and not Zorn''s lemma. (C2), that a union of
+    a sequence of finite sets is countable, is here applied to finite sets of sequences of integers; these can each
+    be listed by a fixed rule (compare sequences at the first term where they differ), so no choice is needed for
+    it.'
 proves: grp.abelian.baer-specker-product-nonfree
 scope_review: reconciled
 references:
@@ -49,19 +49,23 @@ references:
 - grp.abelian.rank-of-free-abelian
 annotations:
   uses_note:
-  - '[[grp.abelian.free-abelian-group]], [[grp.abelian.properties-of-sums-of-cyclics]] (part 2); (C1)
-    to (C4). **Not** fact (ii) of [[grp.abelian.rank-of-free-abelian]], and not Zorn''s lemma. (C2), that
-    a union of a sequence of finite sets is countable, is here applied to finite sets of sequences of
-    integers; these can each be listed by a fixed rule (compare sequences at the first term where they
-    differ), so no choice is needed for it.'
+  - '[[grp.abelian.free-abelian-group]], [[grp.abelian.properties-of-sums-of-cyclics]] (part 2); (C1) to (C4). **Not**
+    fact (ii) of [[grp.abelian.rank-of-free-abelian]], and not Zorn''s lemma. (C2), that a union of a sequence of
+    finite sets is countable, is here applied to finite sets of sequences of integers; these can each be listed
+    by a fixed rule (compare sequences at the first term where they differ), so no choice is needed for it.'
   packaging:
   - Contradiction.
 requires:
 - atom: grp.abelian.free-abelian-group
   capability: apply
-  reason: The hypothetical basis has finite coordinate supports, allowing the finitely supported sequences
-    to lie in the subgroup on a countable subbasis.
+  reason: The hypothetical basis has finite coordinate supports, allowing the finitely supported sequences to lie
+    in the subgroup on a countable subbasis.
 - atom: grp.abelian.properties-of-sums-of-cyclics
   capability: apply
-  reason: The quotient by that subbasis would be free abelian, where a nonzero element divisible by every
-    integer cannot occur.
+  reason: The quotient by that subbasis would be free abelian, where a nonzero element divisible by every integer
+    cannot occur.
+lean:
+  path: lean/Arche/Lessons/Astra/AbelianNotSumsOfCyclics1/Sequences.lean
+  declaration: Arche.Lessons.Astra.AbelianNotSumsOfCyclics1.Sequences.divisibleElementModuloACountableSummand
+  scope: Both nonfreeness and exclusion of cyclic sums by projecting onto complementary basis coordinates and finding
+    a binary factorial sequence divisible modulo the countable kernel.

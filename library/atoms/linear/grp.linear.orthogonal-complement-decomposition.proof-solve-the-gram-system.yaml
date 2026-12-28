@@ -4,11 +4,11 @@ cluster: linear
 status: draft
 source:
   path: migration/source/groups/extensions/plan.yaml
-body: 'Choose a basis w₁,…,wᵣ of W. Write w = Σ cᵢwᵢ. The map from the coefficient column to the list
-  (⟨w,wⱼ⟩)ⱼ is linear. Its kernel is zero: a vector w orthogonal to the entire basis is orthogonal to
-  itself, hence zero by positive definiteness. This is a linear map between spaces of the same finite
-  dimension, so it is onto. For each v, solve uniquely for the coefficients such that ⟨w,wⱼ⟩ = ⟨v,wⱼ⟩
-  for every j. Then u = v − w is in W⊥. Uniqueness follows from the same zero-kernel calculation.'
+body: 'Choose a basis w₁,…,wᵣ of W. Write w = Σ cᵢwᵢ. The map from the coefficient column to the list (⟨w,wⱼ⟩)ⱼ
+  is linear. Its kernel is zero: a vector w orthogonal to the entire basis is orthogonal to itself, hence zero by
+  positive definiteness. This is a linear map between spaces of the same finite dimension, so it is onto. For each
+  v, solve uniquely for the coefficients such that ⟨w,wⱼ⟩ = ⟨v,wⱼ⟩ for every j. Then u = v − w is in W⊥. Uniqueness
+  follows from the same zero-kernel calculation.'
 references: []
 proves: grp.linear.orthogonal-complement-decomposition
 requires:
@@ -22,3 +22,13 @@ requires:
   capability: apply
   reason: Positive definiteness forces W and its perpendicular to meet only at zero.
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/InnerProducts.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.InnerProducts.orthogonalDecomposition
+  scope: 'V is a finite-dimensional vector space over ℝ or ℂ (RCLike) with any function that is an inner product
+    in the sense of the library''s definition (IsInner: linear in the first variable, conjugate symmetric, positive),
+    and W any subspace. For every v there is exactly one pair (w, u) with w in W, ⟨u, x⟩ = 0 for all x in W, and
+    v = w + u. The proof takes a basis of W and the linear map from the coefficients of w to the list ⟨w, wⱼ⟩, shows
+    that its kernel is zero by positivity, concludes that it is onto because the dimensions are equal (Mathlib),
+    solves for the coefficients, and gets uniqueness from the same kernel computation. Mathlib''s orthogonal projection
+    is not used.'

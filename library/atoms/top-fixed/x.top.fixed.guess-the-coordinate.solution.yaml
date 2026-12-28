@@ -1,0 +1,59 @@
+id: x.top.fixed.guess-the-coordinate.solution
+kind: solution
+cluster: top-fixed
+status: draft
+title: Look for a second name of the map
+gist: The first map is squaring seen from the point one, the second fixes a second point, and the third is the formula
+  for the cosine of the double angle.
+body: |-
+  *Answer*
+
+  (a) $\varphi(z)=\log(1+z)$ with the principal branch, and $f^n(z)=(1+z)^{2^n}-1$. (b) $\varphi(z)=\frac z{1-z}$ with the factor $\frac12$, and $g^n(z)=\frac z{2^n-(2^n-1)z}$. (c) $\varphi(z)=\frac z{1+\sqrt{1-z^2}}$ with the root that is $1$ at $z=0$.
+
+  *The argument*
+
+  *Step 1.* The function in (a) has the claimed properties. We have $1+f(z)=(1+z)^2$. So $1+f^n(z)=(1+z)^{2^n}$ by induction. For small $z$ the numbers $1+z$ and $(1+z)^2$ are near $1$, and there $\log((1+z)^2)=2\log(1+z)$. The derivative of $\log(1+z)$ at $0$ is $1$.
+
+  *Step 2.* The function in (b) has the claimed properties with $g'(0)=\frac12$. We compute
+  $$\varphi(g(z))=\frac{\frac z{2-z}}{1-\frac z{2-z}}=\frac z{2-2z}=\tfrac12\varphi(z).$$
+  So $\varphi(g^n(z))=2^{-n}\varphi(z)$. From $w=\frac z{1-z}$ we get $z=\frac w{1+w}$, and this gives
+  $$g^n(z)=\frac{2^{-n}z}{1-z+2^{-n}z}=\frac z{2^n-(2^n-1)z}.$$
+
+  *Step 3.* The function in (c) has the claimed properties. Near $0$ it is holomorphic, and $\varphi'(0)=\frac12$. The number $u=\varphi(z)$ satisfies $z=\frac{2u}{1+u^2}$: with $q=\sqrt{1-z^2}$ we have $u^2=\frac{z^2}{(1+q)^2}=\frac{1-q}{1+q}$, so $1+u^2=\frac2{1+q}$ and $\frac{2u}{1+u^2}=z$. In a small disc around $0$ this equation has only one small solution $u$, because $u\mapsto\frac{2u}{1+u^2}$ has the derivative $2$ at $0$ and is injective near $0$. Now
+  $$k(z)=\frac{4u^2}{2(1+u^2)^2-4u^2}=\frac{2u^2}{1+u^4}.$$
+  So $u^2$ is the small solution for $k(z)$, and $\varphi(k(z))=u^2$.
+
+  *Step 4.* With $z=\frac1t$ the map $k$ becomes $t\mapsto2t^2-1$. Indeed $\frac1{k(z)}=\frac{2-z^2}{z^2}=2t^2-1$. This is the rule $\cos2\theta=2\cos^2\theta-1$. In the same way $\frac1z=\frac12\bigl(u+\frac1u\bigr)$ is Euler's formula for the cosine with $u=e^{i\theta}$, and doubling the angle squares $u$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.fixed.guess-the-coordinate
+requires:
+- atom: ana.complex-dynamics.koenigs
+  capability: read
+  reason: The function in (a) and in (b) is the only one.
+- atom: ana.complex-dynamics.boettcher
+  capability: read
+  reason: For a zero of order two the function in (c) is the only one.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function in (a) has the claimed properties.
+- id: s2
+  output: The function in (b) has the claimed properties with $g'(0)=\frac12$.
+- id: s3
+  output: The function in (c) has the claimed properties.
+- id: s4
+  output: With $z=\frac1t$ the map $k$ becomes $t\mapsto2t^2-1$.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/GuessCoordinate.lean
+  declaration: Arche.Lessons.Next.N14Fixed.GuessCoordinate.guess_the_coordinate
+  scope: Parts (a) to (c) with the coordinates of the answer, each analytic at 0 with the stated value and derivative,
+    and Step 4 on the double angle. The equations of (a) and (c) hold in some neighbourhood of 0; the formula for
+    fⁿ holds for all z, and (b) with the formula for gⁿ is proved in the unit disc. In (c) the equation z = 2u/(1+u²)
+    has one small solution by the inverse function theorem, as in the prose.

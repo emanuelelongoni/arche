@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import "./foot.css";
 
 /** The pages that hold mathematics, and those about the site itself. */
-const HOLDS = /^\/(read|atom|inquiry|drill|family|library|plan)\//;
+const HOLDS = /^\/(read|guide|atom|inquiry|drill|family|library|plan)\//;
 const ABOUT = /^\/(about|account|privacy)$/;
 
 /** What was selected on the page, in one line. A press on the button would clear it, so it is remembered as it is made. */
@@ -86,6 +86,11 @@ export function Foot() {
     <footer className="foot">
       <Mistake key={path} page={path} />
       <nav aria-label="About the site">
+        {HOLDS.test(path) && path !== "/guide/reading-a-proof" && (
+          <Link href="/guide/reading-a-proof" prefetch={false}>
+            How to read a proof
+          </Link>
+        )}
         <Link href="/about" prefetch={false}>
           What Archē is
         </Link>

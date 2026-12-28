@@ -1,0 +1,41 @@
+id: fld.layers.first-order.proof
+kind: proof
+cluster: fld-layers
+status: draft
+title: Multiply out, and insert the element into its equation
+gist: The square of the small element drops out, and the derivative of the minimal polynomial does not vanish at
+  a separable element.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. The map is additive exactly if $D$ is. The product of two values is
+  $$(a+D(a)\varepsilon)(b+D(b)\varepsilon)=ab+(D(a)b+aD(b))\varepsilon,$$
+  because $\varepsilon^2=0$. So the map respects products exactly if $D$ satisfies the product rule. It fixes the elements of $M$ exactly if $D$ is $0$ on $M$. If $D$ satisfies the product rule, then being $0$ on $M$ and being linear over $M$ are the same for an additive $D$: one gets $D(mb)=D(m)b+mD(b)$, and $D(1)=0$ follows from $1\cdot1=1$.
+
+  *Step 2.* Part (b) holds. Let $f=\sum c_iX^i$ be the minimal polynomial of $a$ over $M$. By the product rule $D(a^i)=i\,a^{i-1}D(a)$. So $0=D(f(a))=\sum c_iD(a^i)=f'(a)D(a)$. As $a$ is a simple root of $f$, $f'(a)\ne0$ by [[ring.multiple.test]]. So $D(a)=0$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.layers.first-order
+requires:
+- atom: ring.multiple.test
+  capability: apply
+  reason: At a simple root the derivative does not vanish.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The product rule
+- id: s2
+  output: Part (b) holds.
+  title: Separable elements
+lean:
+  path: lean/Arche/Lessons/Next/N3Layers/FirstOrder.lean
+  declaration: Arche.Lessons.Next.N3Layers.FirstOrder.first_order
+  scope: 'Parts (a) and (b) for every field L over a field M, with Mathlib''s ring of dual numbers as L[ε] and with
+    derivations written out as M-linear maps with the product rule. Follows both steps: the product of two values,
+    additivity, constants and linearity over M separately; then D(a^i) = i a^(i-1) D(a) and 0 = D(f(a)) = f''(a)
+    D(a) for the minimal polynomial f.'

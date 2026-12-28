@@ -35,10 +35,16 @@ annotations:
   uses_note:
   - '[[grp.foundations.subgroup-tests]] (closure under products and inverses).'
   packaging:
-  - 'The "only if" is a contrapositive: from "neither contains the other" to "the union is not closed".
-    The consequence is by contradiction.'
+  - 'The "only if" is a contrapositive: from "neither contains the other" to "the union is not closed". The consequence
+    is by contradiction.'
 requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
-  reason: If the union were a subgroup, its product hk would land in one member, where closure under inverses
-    and products forces the other factor to belong.
+  reason: If the union were a subgroup, its product hk would land in one member, where closure under inverses and
+    products forces the other factor to belong.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/UnionsAndUniqueElements.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.UnionsAndUniqueElements.union_of_two
+  scope: The union of two subgroups is a subgroup if and only if one contains the other, and no group is the union
+    of two proper subgroups. The proof multiplies an element of each difference as in the prose. The alternative
+    packaging at the end and the reference to unions of three subgroups are left out.

@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof B of the number of classes: the average order of a centraliser.**
+  **Proof of the number of classes: the average order of a centraliser.**
 
   *Idea.* The number of conjugacy classes of a finite group is the average of $|C_G(x)|$ over $x \in G$. Here a centraliser is the preimage of the subspace $\bar x^\perp$, which is a hyperplane when $\bar x \ne 0$.
 
@@ -39,5 +39,14 @@ requires:
   reason: The number of conjugacy classes equals the average order of the centralisers.
 - atom: grp.pgroups.extraspecial-symplectic-form
   capability: apply
-  reason: A noncentral vector determines a nonzero functional, whose kernel is a hyperplane lifting to
-    the corresponding centraliser.
+  reason: A noncentral vector determines a nonzero functional, whose kernel is a hyperplane lifting to the corresponding
+    centraliser.
+lean:
+  path: lean/Arche/Lessons/PGroups/ExtraspecialClasses.lean
+  declaration: Arche.Lessons.PGroups.ExtraspecialClasses.average_the_centraliser_orders
+  scope: 'An extraspecial p-group (finite p-group whose centre, derived subgroup and Frattini subgroup coincide
+    and have order p) of order p^(1+2n) has p^(2n)+p-1 conjugacy classes. The proof is that of the text: the number
+    of classes times the order of G is the sum of the orders of the centralisers (the orbit count, from Mathlib
+    in the form of the count of commuting pairs), and the centraliser of a non-central x is the preimage of the
+    kernel of the nonzero functional f(x,.) of the commutator form, hence of order p^(2n). The commutator form is
+    constructed in the file ExtraspecialTools.'

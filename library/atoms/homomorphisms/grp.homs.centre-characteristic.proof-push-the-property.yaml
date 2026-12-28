@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A of the theorem on subgroups described without choices: push the description through $f$.**
+  **Proof of the theorem on subgroups described without choices: push the description through $f$.**
 
   *Idea.* Each subgroup is the set of elements, or the only subgroup, with a property stated in terms of multiplication alone; an automorphism carries an element or subgroup with the property to one with the property.
 
@@ -56,3 +56,10 @@ requires:
 - atom: grp.homs.characteristic-equivalent-forms
   capability: apply
   reason: Conclude characteristicity from inclusion of each subgroup image in the original subgroup.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/CharacteristicAndConjugation.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.CharacteristicAndConjugation.described_without_choices
+  scope: 'All three parts for an arbitrary group and an arbitrary integer m; having the same order is expressed
+    by the existence of a bijection, so infinite subgroups are included. Each property is pushed through f as in
+    the prose. The two closing remarks of the statement are also proved: six solutions of x² = e in the dihedral
+    group of order 8, which form no subgroup, and the abelian case.'

@@ -1,0 +1,64 @@
+id: geo.circles.pairs.proof
+kind: proof
+cluster: geo-circles
+status: draft
+title: Compare the three simple forms
+gist: Every pair can be moved to two crossing lines, two parallel lines or two circles with one centre, and in each
+  form the number tells the pair.
+body: |-
+  *The argument*
+
+  *Step 1.* If $f$ is a product of inversions, then $\gamma(f(K_1),f(K_2))=\gamma(K_1,K_2)$. By [[geo.inversion.touching]] an inversion carries the circles of $v_1$ and $v_2$ to those of two vectors with the same inner product. Another choice of the vectors changes at most the sign.
+
+  *Step 2.* Shifts, turns about a point, and stretchings $z\mapsto a+t(z-a)$ with $t>0$ are products of two inversions. For a shift take two parallel lines, for a turn two lines through the point. For the stretching take the inversions in the circles around $a$ with the radii $1$ and $\sqrt t$, one after the other. With $w=z-a$ they are $w\mapsto\frac1{\bar w}$ and $w\mapsto\frac t{\bar w}$, and together $w\mapsto tw$.
+
+  *Step 3.* If the numbers agree, there is such an $f$. By [[geo.inversion.coaxal]] we may assume that each pair consists of two lines that cross in $\mathbb C$, two parallel lines, or two circles with one centre. By part (a) there, these are the cases $\gamma<1$, $\gamma=1$ and $\gamma>1$, so both pairs have the same form.
+
+  Lines with the vectors $(0,w,m)$ and $(0,w',m')$ have the number $|\operatorname{Re}(w\bar w')|$, and this is $|\cos\theta|$ for the angle $\theta$ between them. If the lines cross, a shift and a turn carry $K_1$ to $L_1$ and the point of intersection to the other one. The second line makes the same angle with the first in both pairs, so the two second lines are equal or mirror images in $L_1$. In the second case use the reflection in $L_1$ too. Two parallel lines are carried to two parallel lines by a stretching, a turn and a shift. For two circles with one centre and the quotient $\rho$ of the radii the number is $\frac12(\rho+\frac1\rho)$. It determines $\rho$ up to $\rho\mapsto\frac1\rho$. The inversion in the circle with the same centre and the radius $\sqrt{RR'}$ exchanges the circles with the radii $R$ and $R'$. So we may assume that the quotients agree, and then a stretching and a shift are enough.
+
+  *Step 4.* The two formulas hold. The first is part (b) of [[geo.inversion.touching]]. If the circles cross, an inversion around a common point turns them into lines that cross at the same angle by [[geo.inversion.circles]] (e), and for lines the number is $|\cos\theta|$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.circles.pairs
+requires:
+- atom: geo.inversion.touching
+  capability: apply
+  reason: Inversions keep the inner product up to the sign.
+- atom: geo.inversion.coaxal
+  capability: apply
+  reason: An inversion brings each pair to one of three forms.
+- atom: geo.inversion.circles
+  capability: apply
+  reason: Inversions keep the size of angles.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ is a product of inversions, then $\gamma(f(K_1),f(K_2))=\gamma(K_1,K_2)$.
+  title: The number does not change
+- id: s2
+  output: Shifts, turns about a point, and stretchings $z\mapsto a+t(z-a)$ with $t>0$ are products of two inversions.
+  title: Shifts, turns and stretchings
+- id: s3
+  output: If the numbers agree, there is such an $f$.
+  title: The three forms
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The two formulas hold.
+  title: The formulas
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N10Circles/Pairs.lean
+  declaration: Arche.Lessons.Next.N10Circles.Pairs.pairs
+  scope: 'The whole statement in the extended plane: the number does not depend on the vectors, the equivalence,
+    the formula for two circles and the formula for the angle. A product of inversions is the composition of a finite
+    list of them; the empty list gives the identity. The four steps of the prose, with shifts, turns and stretchings
+    as products of two inversions and the three simple forms taken from the certified geo.inversion.coaxal. The
+    angle is the angle between directions of the tangents at a finite common point; the formula is proved for lines
+    too, and also when the two circles touch there.'

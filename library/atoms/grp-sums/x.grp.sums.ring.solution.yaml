@@ -1,0 +1,45 @@
+id: x.grp.sums.ring.solution
+kind: solution
+cluster: grp-sums
+status: draft
+title: A lever around the table
+gist: The sum of seat number times coins does not change modulo n, and it separates the classes because there are
+  exactly n of them.
+body: |-
+  *The argument*
+
+  *Step 1.* For a vector $v\in\mathbb Z^n$ let $f(v)=\sum_i i\,v_i$ modulo $n$. If the friend $i$ gives one coin to each neighbour, then $f$ changes by $(i-1)+(i+1)-2i=0$. Between the seats $n$ and $1$ this holds modulo $n$ too, because the seat numbers matter only modulo $n$. So $f$ gives a homomorphism $K\to\mathbb Z/n$.
+
+  *Step 2.* The vector with $-1$ at the seat $1$ and $1$ at the seat $2$ has the sum $0$ and goes to $1$. So the homomorphism is onto. A spanning tree of the ring is the ring without one edge, so there are $n$ of them, and $|K|=n$ by [[grp.sums.coins]]. So the homomorphism is an isomorphism, and $K$ is cyclic with $n$ elements.
+
+  *Step 3.* Taking $c$ coins from the seat $i$ to the seat $i+s$ changes the position by a vector with the sum $0$ whose value is $f=cs$ modulo $n$. By Step 2 moves can do this exactly if $n$ divides $cs$. For $n=5$ and three coins it is impossible for every $s$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.sums.ring
+requires:
+- atom: grp.sums.coins
+  capability: apply
+  reason: The number of classes is the number of spanning trees, here n.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a vector $v\in\mathbb Z^n$ let $f(v)=\sum_i i\,v_i$ modulo $n$.
+  title: The number that is kept
+- id: s2
+  output: The vector with $-1$ at the seat $1$ and $1$ at the seat $2$ has the sum $0$ and goes to $1$.
+  title: The classes
+- id: s3
+  output: Taking $c$ coins from the seat $i$ to the seat $i+s$ changes the position by a vector with the sum $0$
+    whose value is $f=cs$ modulo $n$.
+  title: Bringing the coins
+lean:
+  path: lean/Arche/Lessons/Next/N2Sums/Ring.lean
+  declaration: Arche.Lessons.Next.N2Sums.Ring.ring
+  scope: 'Both parts for n = k + 3 friends, with the friend i of 0, …, n-1 on the seat i + 1 of Mathlib''s cycle
+    graph. As in the prose: the lever f gives a homomorphism onto ℤ/n, the spanning trees are the ring without one
+    edge, and |K| = n comes from the coins theorem; then n | cs, with c any integer, and the case of five friends
+    and three coins.'

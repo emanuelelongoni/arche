@@ -1,0 +1,20 @@
+id: chem.shapes.false-shape
+kind: refuted-claim
+cluster: chem-shapes
+status: draft
+title: Do the numbers of forms determine the shape?
+gist: If all counts agree, one might take the shapes to be the same.
+body: Let $P$ and $Q$ be sets of six places in space. If for every choice of labels they have equally many forms, with mirror
+  images counted separately, then $P$ and $Q$ have the same shape, that is, one can be moved and scaled to cover the other.
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+requires:
+- atom: chem.shapes.forms
+  capability: read
+  reason: Know what is counted.
+relations:
+- relation: contrasts-with
+  target: chem.shapes.two-forms
+  reason: If there are exactly two forms with two equal changes and the places are equal, the shape is determined.

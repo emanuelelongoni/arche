@@ -1,0 +1,29 @@
+id: x.fld.reach.thirteen
+kind: problem
+cluster: fld-reach
+status: draft
+title: How far does the method go for thirteen?
+gist: The first square root for the polygon with 13 sides is found as for 17, and then the method must stop.
+body: |-
+  (a) For which $n$ with $3\le n\le20$ can the regular polygon with $n$ sides be drawn with ruler and compass?
+
+  (b) Let $c_k=2\cos\frac{2\pi k}{13}$. Find a quadratic equation with integer coefficients for $c_1+c_3+c_4$, and solve it.
+
+  (c) Which degree has $c_1$ over $\mathbb Q(\sqrt{13})$? Why does the method that worked for $17$ stop here?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.constructions.seventeen.proof
+  capability: adapt
+  reason: The sums over halves of the cosines solve a quadratic equation.
+- atom: geo.constructions.gauss-wantzel
+  capability: apply
+  reason: Which polygons can be drawn.
+exercises:
+- atom: geo.constructions.gauss-wantzel
+  capability: apply
+cue: named
+difficulty:
+- length

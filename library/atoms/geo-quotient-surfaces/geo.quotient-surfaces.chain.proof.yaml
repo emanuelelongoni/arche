@@ -1,0 +1,88 @@
+id: geo.quotient-surfaces.chain.proof
+kind: proof
+cluster: geo-quotient-surfaces
+status: draft
+title: Charts made of quotients of powers
+gist: Between the two axes there is room for n charts, and neighbouring charts share a line.
+body: |-
+  *The idea*
+
+  The invariant $\frac{s^k}{t^{n-k}}$ takes every value near $0$, so at $0$ it has no value of its own. Give the point $0$ a whole line of values for each $k$ from $1$ to $n-1$.
+
+  *The argument*
+
+  *Step 1.* The orbits are the points $(A,B,C)\in\mathbb C^3$ with $AB=C^n$, where $A=s^n$, $B=t^n$, $C=st$. The three functions are invariant. If $A\ne0$, choose $s$ with $s^n=A$ and $t=\frac Cs$; then $t^n=\frac{C^n}A=B$, and the other choices of $s$ give the points of the same orbit. If $A=0$, then $C=0$, so $s=0$, and the $t$ with $t^n=B$ form one orbit. So $(A,B,C)$ is a bijection from $\mathbb C^2/C_n$ to this set. It is continuous, and bounded sets have bounded preimages. So it is a homeomorphism.
+
+  *Step 2.* The space $Y_n$ is Hausdorff and has the charts of (b). Let $U_k$ be a copy of $\mathbb C^2$ with the coordinates $a_k,b_k$, and define functions on it by
+  $$A=a_k^{\,n-k+1}b_k^{\,n-k},\quad B=a_k^{\,k-1}b_k^{\,k},\quad C=a_kb_k,\quad\lambda_i=a_k^{\,i-k+1}b_k^{\,i-k}\quad(1\le i\le n-1).$$
+  These are the formulas for $s^n$, $t^n$, $st$ and $\frac{s^i}{t^{n-i}}$. For $i\ge k$ both exponents in $\lambda_i$ are at least $0$, and for $i<k$ both are at most $0$. So $\lambda_i$ has a value in $\mathbb P^1=\mathbb C\cup\{\infty\}$ everywhere. In particular $\lambda_k=a_k$ and $\lambda_{k-1}=\frac1{b_k}$. Moreover $B=b_1$ on $U_1$ and $A=a_n$ on $U_n$. So $(A,B,C,\lambda_1,\ldots,\lambda_{n-1})$ maps each $U_k$ injectively into $\mathbb C^3\times(\mathbb P^1)^{n-1}$, with a continuous inverse. Identify $U_k$ with its image, and let $Y_n$ be the union of the images, a subspace of a Hausdorff space.
+
+  $U_k$ consists of the points of $Y_n$ with $\lambda_k\ne\infty$ (if $k\le n-1$) and $\lambda_{k-1}\ne0$ (if $k\ge2$). Clearly its points satisfy this. Let a point of $U_l$ with $l>k$ satisfy it. As $\lambda_k=\frac1{a_l^{\,l-1-k}b_l^{\,l-k}}$ is not $\infty$, we have $b_l\ne0$, and also $a_l\ne0$ if $l>k+1$. If $a_l\ne0$ and $b_l\ne0$, the point comes from some $(s,t)$ with $s,t\ne0$, and then it lies in every chart. If $l=k+1$ and $b_l\ne0$, let $a_k=\frac1{b_l}$ and $b_k=a_lb_l^2$. All functions have the same values at this point of $U_k$. For $l<k$ exchange $s$ and $t$; this exchanges $U_k$ with $U_{n+1-k}$ and $a$ with $b$. So each $U_k$ is open in $Y_n$. The changes of coordinates are given by quotients of monomials where these are defined, so they are holomorphic.
+
+  *Step 3.* The map $\pi=(A,B,C)$ from $Y_n$ to $\mathbb C^2/C_n$ satisfies (a) and (b) of the definition of a resolution. Let $|A|,|B|\le R$ with $R\ge1$. Given a point of $Y_n$ over this set, let $k$ be the least index with $|\lambda_k|\le1$, or $k=n$ if there is none. Then $|\lambda_{k-1}|>1$ if $k\ge2$. So the point lies in $U_k$. Here $|a_k|\le1$ if $k<n$, and $|a_n|=|A|\le R$; $|b_k|<1$ if $k\ge2$, and $|b_1|=|B|\le R$. So the preimage of a compact set is a closed subset of a union of $n$ compact sets. Now consider an orbit different from $0$. If $s,t\ne0$, exactly one point of $Y_n$ lies over it: on it all $\lambda_i$ are determined, since $ab\ne0$ in each chart. The exponents in $a_k,b_k$ have the determinant $k(n-k+1)-(k-1)(n-k)=n\ne0$, so $(s,t)\mapsto(a_k,b_k)$ has an invertible derivative. If $t=0$, then $B=C=0$ and $A\ne0$. In $U_k$ with $k<n$ we would have $n-k\geq1$, so $A\ne0$ gives $a_k,b_k\ne0$ and $C\ne0$. So the point lies in $U_n$ only, with $a_n=s^n$ and $b_n=\frac t{s^{n-1}}=0$, and these functions of $(s,t)$ again have an invertible derivative at $t=0$. The case $s=0$ is the same with $U_1$.
+
+  *Step 4.* The lines are as stated in (a), (b) and (c). For $1\le k\le n-1$ let $E_k$ be the set $b_k=0$ in $U_k$ together with $a_{k+1}=0$ in $U_{k+1}$. On both parts $\lambda_k$ is a coordinate, $\lambda_k=a_k$ and $\lambda_k=\frac1{b_{k+1}}$, and they fit together to a copy of $\mathbb P^1$. Over $0$ lie the points with $A=B=C=0$. In $U_k$ this means $a_kb_k=0$, and moreover $b_1=0$ if $k=1$, and $a_n=0$ if $k=n$. So in $U_k$ the points over $0$ are those of $E_{k-1}$, given by $a_k=0$, if $k\ge2$, and those of $E_k$, given by $b_k=0$, if $k\le n-1$. So $\pi^{-1}(0)=E_1\cup\cdots\cup E_{n-1}$, and $E_{k-1}$ and $E_k$ cross at the point $a_k=b_k=0$. There are no other common points. In $U_1$ the set $a_1=0$ is $E_0$. It is closed in $Y_n$, because it is given by $s=0$, that is, $A=C=0$, together with $\lambda_1=0$, and all points of $Y_n$ with $\lambda_1=0$ lie in $U_1$. It meets $U_1\cap\pi^{-1}(0)$ only at $b_1=0$. The same holds for $E_n$.
+
+  *Step 5.* Part (d) holds. The generator multiplies $s^at^b$ by $\eta^{a-b}$. Suppose that $n$ divides $a-b$. In $U_k$ we have $s^at^b=a_k^\alpha b_k^\beta$ with $k\alpha-(k-1)\beta=a$ and $-(n-k)\alpha+(n-k+1)\beta=b$. The solution is
+  $$\alpha=\frac{(n-k+1)a+(k-1)b}n,\qquad\beta=\frac{(n-k)a+kb}n .$$
+  These are integers, since $a\equiv b$ modulo $n$. The order along $E_k$, given by $b_k=0$, is $\beta$, and the order along $E_{k-1}$, given by $a_k=0$, is $\alpha$. This agrees with the formula. Different monomials $s^at^b$ give different $a_k^\alpha b_k^\beta$. So in a sum of them nothing cancels, and the order is the smallest one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+proves: geo.quotient-surfaces.chain
+requires:
+- atom: geo.quotient-surfaces.orbit-surface
+  capability: apply
+  reason: Check the conditions for a resolution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The orbits
+  output: The orbits are the points $(A,B,C)\in\mathbb C^3$ with $AB=C^n$, where $A=s^n$, $B=t^n$, $C=st$.
+- id: s2
+  title: The charts
+  output: The space $Y_n$ is Hausdorff and has the charts of (b).
+- id: s3
+  title: The map
+  output: The map $\pi=(A,B,C)$ satisfies (a) and (b) of the definition of a resolution.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The lines
+  output: The lines are as stated in (a), (b) and (c).
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Orders
+  output: Part (d) holds.
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: The generator multiplies the two coordinates by $\eta$ and $\eta^{-1}$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  note: With other pairs of roots of unity the quotients of powers in the charts are not invariant.
+techniques:
+- atom: tech.agree-on-overlaps-and-glue
+  citation: Steps 2 to 4
+  span:
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/Astra/GeoQuotientSurfacesPNetsOfSolids1/Chain.lean
+  declaration: Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.Chain.certificate
+  scope: Constructs the cyclic quotient model and proper resolution, chart transitions and holomorphic inverse lifts
+    off zero, projective lines and all crossings including both ends, monomial exponents and local holomorphic orders
+    of invariant polynomials. Chart k uses the zero-based index k for U_(k+1).

@@ -1,0 +1,26 @@
+id: alg.points.stone-round
+kind: statement
+cluster: alg-points
+status: draft
+title: From the space to the algebra and back
+gist: A compact space whose points are separated by sets that are open and closed is the space of the ultrafilters
+  of these sets, and homomorphisms of Boolean algebras are continuous maps in the other direction.
+body: |-
+  (a) Let $X$ be a compact space that is not empty. For any two different points let there be a set that is open and closed and contains only one of them. Let $B$ be the Boolean algebra of the sets that are open and closed, and $S(B)$ the space of its ultrafilters. Then $x\mapsto\{C\in B:x\in C\}$ is a homeomorphism $X\to S(B)$.
+
+  (b) Let $B$ and $B'$ be Boolean algebras with $0\ne1$. For a homomorphism $\varphi:B\to B'$, which respects $\wedge$, $\vee$, complements, $0$ and $1$, let $\varphi^*(F)=\varphi^{-1}(F)$. Then $\varphi\mapsto\varphi^*$ is a bijection from the homomorphisms $B\to B'$ to the continuous maps $S(B')\to S(B)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: logic.models.stone
+  capability: read
+  reason: The space of a Boolean algebra.
+relations:
+- relation: illuminates
+  target: logic.models.stone
+  reason: The way back, and the maps.
+- relation: same-idea-as
+  target: cat.mirror.finite-orders
+  reason: Homomorphisms are inverse images there too.

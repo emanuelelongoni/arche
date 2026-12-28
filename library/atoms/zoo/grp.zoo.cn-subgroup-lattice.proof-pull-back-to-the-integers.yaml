@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof B of parts 2 and 3: pull subgroups back to $\mathbb{Z}$.**
+  **Proof of parts 2 and 3: pull subgroups back to $\mathbb{Z}$.**
 
   *Idea.* $\mathbb{Z}/n$ is a quotient of $\mathbb{Z}$ by $n\mathbb{Z}$, so its subgroups match the subgroups of $\mathbb{Z}$ that contain $n\mathbb{Z}$, and those are already known: $m\mathbb{Z}$ with $m$ dividing $n$.
 
@@ -39,3 +39,8 @@ requires:
 - atom: grp.zoo.z-subgroups
   capability: apply
   reason: Determines inclusion of those integer subgroups by divisibility.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooCyclicGroupsAndIntegers1/Lattice.lean
+  declaration: Arche.Lessons.Astra.ZooCyclicGroupsAndIntegers1.Lattice.pull_back
+  scope: Pulls subgroups back along integer reduction and uses divisibility of generators for classification and
+    inclusion. Includes the order of each subgroup from the common order calculation.

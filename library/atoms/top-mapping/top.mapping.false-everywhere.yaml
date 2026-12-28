@@ -1,0 +1,22 @@
+id: top.mapping.false-everywhere
+kind: refuted-claim
+cluster: top-mapping
+status: draft
+title: Does a continuous law always have a solution, also in infinite dimension?
+gist: In the space of the sequences with limit zero there is a continuous law without any solution from the start
+  zero.
+body: Let $E$ be a real vector space with a norm in which every Cauchy sequence converges, let $F:E\to E$ be continuous,
+  and let $x_0\in E$. Then there are $h>0$ and a differentiable $x:[0,h]\to E$ with $x'(t)=F(x(t))$ for all $t$
+  and $x(0)=x_0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.peano
+  capability: read
+  reason: In finite dimension there is always a solution for a short time.
+relations:
+- relation: illuminates
+  target: top.mapping.attempts
+  reason: In finite dimension the values lie in a compact ball.

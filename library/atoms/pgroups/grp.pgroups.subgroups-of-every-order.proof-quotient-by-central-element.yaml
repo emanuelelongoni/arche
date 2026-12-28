@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof A: divide by a central subgroup of order $p$.**
+  **Proof: divide by a central subgroup of order $p$.**
 
   *Idea.* A central element $z$ of order $p$ generates a normal subgroup $Z$. The quotient $G/Z$ is one step smaller; a normal subgroup of order $p^{k-1}$ there pulls back to a normal subgroup of order $p^k$ in $G$.
 
@@ -44,8 +44,7 @@ references:
 - grp.pgroups.centre-nontrivial
 annotations:
   uses_note:
-  - '[[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]],
-    [[grp.homs.correspondence]].'
+  - '[[grp.pgroups.centre-nontrivial]], [[grp.foundations.order-of-power]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]].'
   packaging:
   - Induction on $n$, the exponent of the order.
 requires:
@@ -64,3 +63,8 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The preimage order gains the factor p from the cyclic kernel.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsSubgroupsOfEveryOrder1/Orders.lean
+  declaration: Arche.Lessons.Astra.PgroupsSubgroupsOfEveryOrder1.Orders.quotientByCentralElement
+  scope: Every prime-power order through the group order and every divisor. Takes a central power of order p and
+    lifts from the quotient by its cyclic subgroup, including the trivial case.

@@ -1,0 +1,23 @@
+id: grp.renaming.no-sign
+kind: statement
+cluster: grp-renaming
+status: draft
+title: There is no sign on an infinite set
+gist: A homomorphism from the group of all permutations of an infinite set to a commutative group sends every permutation
+  that moves only finitely many points to the identity.
+body: |-
+  Let $X$ be an infinite set, let $B$ be a commutative group with the identity $1$, and let $\varphi:\operatorname{Sym}(X)\to B$ be a homomorphism. Then $\varphi(\sigma)=1$ for every permutation $\sigma$ of $X$ that moves only finitely many points.
+
+  So there is no homomorphism $\operatorname{Sym}(X)\to\{1,-1\}$ that sends the exchanges of two points to $-1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.finitary-permutation
+  capability: read
+  reason: Finitary permutations move only finitely many points.
+relations:
+- relation: contrasts-with
+  target: grp.permutations.finitary-sign
+  reason: On the finitary permutations alone the sign exists, and it does not extend to all permutations.

@@ -1,0 +1,63 @@
+id: logic.complexity.set-cover.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: Share the cost among the new points
+gist: Each step costs one, divided equally among the points it covers, and no set of the best cover has to pay more
+  than a harmonic sum.
+body: |-
+  *The idea*
+
+  A step that covers many new points is cheap for each of them. A point in a set $S$ is never more expensive than it would have been if the greedy method had taken $S$ at that moment.
+
+  *The argument*
+
+  *Step 1.* If a step covers $k$ new points, give each of these points the price $\frac1k$; then the sum of all prices is $g$. Since the union of all sets is $U$, a set with at least one new point exists as long as $U$ is not covered. So $k\ge1$ in each step, each step has the total price $1$, and each point gets a price once.
+
+  *Step 2.* For each set $S=S_i$ the sum of the prices of its points is at most $H_d$. Let $S$ have $s$ elements, and order them $x_s,x_{s-1},\ldots,x_1$ in the order in which they are covered, with any order for points that are covered in the same step. Just before the step in which $x_j$ is covered, the $j$ points $x_j,\ldots,x_1$ are not yet covered. So $S$ would cover at least $j$ new points. The greedy method covers at least as many, and the price of $x_j$ is at most $\frac1j$. The sum is at most $H_s\le H_d$.
+
+  *Step 3.* We have $g\le H_d\tau$. Take a cover with $\tau$ sets. Each point of $U$ is in at least one of them. So the sum of all prices, which is $g$, is at most the sum over these sets of the prices of their points, and this is at most $\tau H_d$.
+
+  *Step 4.* For $d\ge1$ we have $H_d\le1+\ln d$. For $j\ge2$ we have $\frac1j\le\int_{j-1}^j\frac{dt}t$. Add these inequalities. If $U\ne\emptyset$, then $1\le d\le|U|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.complexity.set-cover
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If a step covers $k$ new points, give each of these points the price $\frac1k$; then the sum of all prices
+    is $g$.
+  title: The price of a point ;
+- id: s2
+  output: For each set $S=S_i$ the sum of the prices of its points is at most $H_d$.
+  title: The points of one set
+  after:
+  - s1
+- id: s3
+  output: We have $g\le H_d\tau$.
+  title: Compare with the best cover
+  after:
+  - s2
+- id: s4
+  output: For $d\ge1$ we have $H_d\le1+\ln d$.
+  title: The logarithm ;
+hypotheses:
+- hypothesis: the sets have the union U
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Complexity/SetCover.lean
+  declaration: Arche.Lessons.Complexity.SetCover.certificate
+  scope: A run of the greedy method is any list of indices that takes, while U is not covered, a set with the most
+    new points (ties arbitrary) and ends when U is covered; the theorem gives g ≤ H_d τ for every run, and H_d ≤
+    1 + ln d ≤ 1 + ln |U| for U nonempty. Prices are defined as in step 1; step 2 bounds the prices of the points
+    of one set per step, by (a-b)/a ≤ H_a - H_b, which groups the prose's bound 1/j for the j-th last point by the
+    step in which it is covered; step 4 uses 1/j ≤ log j - log(j-1) from 1 - 1/x ≤ log x instead of the integral
+    of 1/t.

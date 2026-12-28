@@ -1,0 +1,46 @@
+id: ring.climb.powers-of-two-letters.proof
+kind: proof
+cluster: ring-climb
+status: draft
+title: What one word has too much, the other lacks
+gist: The surplus of the first image over the second commutes with its neighbours, and then it can be moved.
+body: |-
+  *The argument*
+
+  Let $x=g(a)$, $y=g(b)$, $u=h(a)$ and $v=h(b)$. We may assume that $x$ is at least as long as $u$.
+
+  *Step 1.* There is a word $z$ with $x=uz$ and $v=zy$. The words $xy$ and $uv$ are equal and $u$ is not longer than $x$. So $u$ is the beginning of $x$, and $x=uz$. From $uzy=uv$ we get $v=zy$.
+
+  *Step 2.* We have $zu=uz$ and $zy=yz$. The equation $xxyy=uuvv$ is $uz\,uz\,yy=uu\,zy\,zy$. Cancel $u$ at the beginning and $y$ at the end. This leaves $zu\,zy=uz\,yz$. The words $zu$ and $uz$ have the same length, so they are equal, and so are the rests.
+
+  *Step 3.* For all $n\ge0$ we have $x^ny^n=u^nv^n$. As $z$ commutes with $u$ and with $y$,
+  $$x^ny^n=(uz)^ny^n=u^nz^ny^n=u^n(zy)^n=u^nv^n .$$
+  This is $g(a^nb^n)=h(a^nb^n)$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.climb.powers-of-two-letters
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a word $z$ with $x=uz$ and $v=zy$.
+  title: The surplus
+- id: s2
+  output: We have $zu=uz$ and $zy=yz$.
+  title: It commutes
+  after:
+  - s1
+- id: s3
+  output: For all $n\ge0$ we have $x^ny^n=u^nv^n$.
+  title: All powers
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N9Climb/Words.lean
+  declaration: Arche.Lessons.Next.N9Climb.Words.powers_of_two_letters
+  scope: The statement for codes into words over any alphabet, and the example that ab alone is not enough, with
+    all four values. The surplus z, its commuting with u and with y, and the powers follow the three steps of the
+    prose; the case in which x is shorter than u is done by exchanging the two codes.

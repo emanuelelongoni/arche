@@ -40,3 +40,11 @@ requires:
 - atom: grp.homs.simple-group
   capability: apply
   reason: Rule out simplicity by this proper nontrivial normal subgroup.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSmall/A4NotSimple.lean
+  declaration: Arche.Lessons.CertFour.PermSmall.A4NotSimple.notSimple
+  scope: 'A4 is nontrivial; V is a normal subgroup of A4, different from {e} and A4; A4 is not simple. Also the
+    second paragraph of the claim: |A3| = 3 and its only subgroups are {e} and A3, and for n at least 3, An is simple
+    iff n is not 4. As in the atom, normality of V in A4 is restricted from its normality in S4 (certified in KleinFour.lean)
+    and V is proper because its order 4 is neither 1 nor 12. Simplicity of An for n at least 5 is cited in the claim
+    and taken from Mathlib (alternatingGroup.isSimpleGroup); A3 is treated by its prime order.'

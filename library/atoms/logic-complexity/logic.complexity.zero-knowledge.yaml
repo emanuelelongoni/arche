@@ -1,0 +1,44 @@
+id: logic.complexity.zero-knowledge
+kind: definition
+cluster: logic-complexity
+status: draft
+title: Convincing without telling anything
+gist: A conversation gives away nothing if the listener could have written down a conversation with the same distribution
+  alone.
+body: |-
+  Let $V$ and $P$ be the verifier and the honest prover of an interactive proof for a problem $L$.
+
+  *The view of the verifier*
+
+  For $x\in L$ the *view* of $V$ is the list of its random bits and all the messages that are exchanged with $P$. It is a random variable.
+
+  *The definition*
+
+  The proof is *perfect zero-knowledge for the honest verifier* if there is a method $S$ with random bits, the *simulator*, with these properties. It runs in polynomial time, and for each $x\in L$ its output, computed from $x$ alone, has the same distribution as the view of $V$.
+
+  The proof is *perfect zero-knowledge* if this also holds for each verifier $V^*$ that does not follow the rules: for every method $V^*$ with random bits and polynomial time there is a simulator $S^*$ with random bits for the view of $V^*$ in the conversation with $P$. Here one allows that the running time of $S^*$ is random and that its mean is bounded by a polynomial in $|x|$.
+
+  *Why this says that nothing is learned*
+
+  Whatever $V$ can compute after the conversation, it could compute without it: it runs the simulator and works with the result. The simulator does not know why $x\in L$. That the conversation convinces nevertheless is no contradiction. The simulator may produce the messages in any order, for example the question after the answer. In the real conversation the question comes first.
+
+  *An example*
+
+  Let $G_0,G_1$ be isomorphic graphs, and let the prover know $\sigma$ with $G_1=\sigma(G_0)$. The prover sends $H=\pi(G_1)$ with a random permutation $\pi$. The verifier sends a random $b\in\{0,1\}$. The prover answers with $\rho=\pi$ if $b=1$ and with $\rho=\pi\sigma$ if $b=0$. The verifier accepts if $H=\rho(G_b)$. If the graphs are not isomorphic, there is for each $H$ at most one $b$ for which an answer exists, so a false claim is accepted with a probability of at most $\frac12$. The simulator chooses first $b$ and a random permutation $\rho$ and then writes $H=\rho(G_b)$. In the real conversation $\rho$ is uniform for each $b$ too, and $H=\rho(G_b)$. So the views $(b,H,\rho)$ have the same distribution.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.interactive-proof
+  capability: apply
+  reason: Start from a conversation of a prover and a verifier.
+parts:
+- id: the-view-of-the-verifier
+  title: The view of the verifier
+- id: the-definition
+  title: The definition
+- id: why-this-says-that-nothing-is-learned
+  title: Why this says that nothing is learned
+- id: an-example
+  title: An example

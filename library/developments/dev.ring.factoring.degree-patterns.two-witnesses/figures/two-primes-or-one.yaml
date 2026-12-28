@@ -1,0 +1,45 @@
+# Two proofs that X^4 + X^3 + X + 2 is irreducible over the rational numbers.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Three stems rise from one ground: a rational factor leaves a factor of the same degree modulo p. Modulo 2 there is no factor of degree 2, and modulo 3 there is none of degree 1 or 3.
+  These two meet in one room: only the degrees 0 and 4 are left. The third stem goes to the goal alone: modulo 11 the polynomial cannot be split. The goal: X to the 4 plus X cubed plus
+  X plus 2 is irreducible over the rational numbers.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. The primes $2$ and $3$ need each other, and $11$ does it alone.'
+height: {wide: 630, narrow: 690}
+ground: {wide: 494, narrow: 540}
+rooms:
+  goal:
+    text: '$X^4 + X^3 + X + 2$<br>is irreducible over the<br>rational numbers'
+    wide: [50, 60, 42, 100]
+    narrow: [50, 60, 72, 104]
+    tone: goal
+  left:
+    text: 'Only the degrees<br>$0$ and $4$ are left'
+    wide: [32, 224, 36, 82]
+    narrow: [31, 236, 50, 88]
+    tone: shared
+  two:
+    text: 'Modulo $2$:<br>no degree $2$'
+    wide: [16, 384, 26, 84]
+    narrow: [16, 410, 30, 92]
+  three:
+    text: 'Modulo $3$:<br>no $1$, no $3$'
+    wide: [50, 384, 26, 84]
+    narrow: [54, 410, 30, 92]
+  eleven:
+    text: 'Modulo $11$:<br>not split'
+    wide: [84, 320, 24, 84]
+    narrow: [85, 330, 28, 92]
+  factor:
+    text: 'A rational factor leaves<br>a factor of the same<br>degree modulo $p$'
+    wide: [50, 566, 46, 104]
+    narrow: [50, 620, 76, 110]
+    tone: ground
+struts:
+  - [left, goal, 17, -12]
+  - [eleven, goal, 15, 22]
+  - [two, left, 14, -8]
+  - [three, left, 14, 8]
+  - [factor, two, 13, -16]
+  - [factor, three, 13, 0]
+  - [factor, eleven, 13, 18]

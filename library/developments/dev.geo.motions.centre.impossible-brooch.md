@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-figures-have-which-groups" of the inquiry "plane-motions" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.motions.centre.impossible-brooch/checks/
 mathematics: dev.geo.motions.centre.impossible-brooch/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -42,7 +44,7 @@ This is not $0$. With $|PQ| = 1$ cm each round moves the brooch by almost $3.5$ 
 [^walk]: ![walk]
   The way of $P$. It goes to $1$ by the half turn about $Q$, to $2$ by a third of a turn backwards about $P$, and to $3$ by the half turn once more. The arrow shows the result.
 
-*Two turns about different centres hide a shift.* The jeweller did not look for a brooch and fail. She found something that every such brooch must do. If one gives the customer what they want, [it goes on without end][^wish].
+*Two turns about different centres, neither by a whole number of full turns, hide a shift by a vector that is not $0$.* The jeweller did not look for a brooch and fail. She found something that every such brooch must do. If one gives the customer what they want, [it goes on without end][^wish].
 
 [^wish]: ![wish]
   A piece of what the customer ordered. The dark dot is the centre $P$ for thirds, the hollow one the centre $Q$ for halves. Look for points about which one can turn it by a sixth.
@@ -63,7 +65,7 @@ So the shifts form a normal subgroup of the group of all these maps. It is the k
 
 In our four moves two parts and their inverses are multiplied. Two turns about $0$ can be exchanged, and so everything cancels. What is left is in the kernel: a shift.
 
-:::pause yes
+:::pause no
 Every $f$ is a shift after its part $A$, in exactly one way. So one could think: such a map is a pair, and its two members have nothing to do with each other. Test this with a sheet of paper. Push it one step to the right, and then turn it by half a turn about a point of the table. Now first turn, and then push it one step to the right. Is it the same?
 +++
 No. Compare with a sheet that is only turned. In the first case the turn carries the step along, and our sheet lies one step to the left of that one. In the second case it lies one step to the right. So the two results are two steps apart.
@@ -82,6 +84,8 @@ So the four moves always end with a shift by a vector that is not $0$. No bounde
 :::
 
 ::drills parts
+
+::live geo-moves/two-turns
 
 ## Four kinds of maps
 
@@ -115,9 +119,11 @@ Every map of the plane that keeps distances and moves at least one point is exac
 | reflection | yes | the points of a line | moves nothing the second time |
 | glide | yes | no point | is a shift the second time |
 
-*So if a map moves something, one knows its kind from two questions: does it turn the plane over, and does it leave a point alone?* A bounded brooch has no shift, and so no glide either. Apart from the map that moves nothing, only turns and reflections remain, and all these turns have the same centre.
+*So if a map moves something, one knows its kind from two questions: does it turn the plane over, and does it leave a point alone?* For a bounded brooch with at least one point, no shift by a vector other than $0$ is a symmetry, and so no glide is one either, since a glide done twice is such a shift. Apart from the map that moves nothing, only turns and reflections remain, and all these turns have the same centre.
 
 ::drills kinds
+
+::live geo-moves/which-kind
 
 ## The middle
 
@@ -175,9 +181,11 @@ Let $H$ be a finite group of maps of the plane that keep distances and leave $0$
 | $5$ | a pinwheel with five wings | a regular pentagon |
 | $6$ | a pinwheel with six wings | a snowflake |
 
-In a brooch every number of turns is possible. In a pattern that repeats like a crystal [most numbers are impossible](/read/dev.geo.motions.right-angle.squared-paper) for the turns about one point, and five is the first.
+In a brooch every number of turns is possible. In a crystal, where the places are the points $k\,p + l\,q$ with whole numbers $k$ and $l$ for two fixed vectors $p$ and $q$ that are not parallel, [most numbers are impossible](/read/dev.geo.motions.right-angle.squared-paper), and five is the first. If the turn by $\frac{360°}m$ about some point, with $m \ge 3$, is a symmetry of the crystal, it carries every place that is not its centre around a regular polygon with $m$ corners, all of them places. The problem at the end of that reading shows that there is no such polygon for $m = 5$ and for $m \ge 7$.
 
 ::drills catalogue
+
+::live geo-moves/arrow-brooch
 
 :::recall guess
 This was your guess about the jeweller. What would you say now?
@@ -213,4 +221,4 @@ For the third part take one point of a circle, and turn it by an angle again and
 3. Take the points of the circle with radius $1$ about $0$ at the angles $k\sqrt2$ degrees, for all whole numbers $k$, the negative ones too. The turn by $\sqrt2$ degrees sends this set to itself, and its multiples are all different, because $\sqrt2$ is irrational, and so $k\sqrt2$ is a multiple of $360$ only for $k = 0$. The point at the angle $0°$ is in the set. The point at $180°$ is not, because $k\sqrt2 = 180 + 360\,l$ is impossible for whole numbers $k$ and $l$, for the same reason. By the second part all symmetries leave the centre of the smallest disc alone. The turn leaves only $0$ alone, so this centre is $0$. The half turn about it does not send the set to itself.
 :::
 
-[^smallest]: The radius of a disc about $M$ that just contains the brooch depends continuously on $M$, and it is large if $M$ is far away. So it has a smallest value, for the same reason as [a continuous function on a closed interval](/atom/ana.cont.extreme).
+[^smallest]: Let $\rho(M)$ be the radius of the smallest disc about $M$ that contains the brooch. If $M$ moves by $s$, then $\rho(M)$ changes by at most $s$. So $\rho$ is continuous. Fix a point $X$ of the brooch. Then $\rho(M) \ge |XM|$, and this is larger than $\rho(X)$ if $M$ lies outside the closed disc about $X$ with the radius $\rho(X)$. On this disc $\rho$ has a smallest value, because the disc is closed and bounded. For an interval this is [the theorem on the smallest value](/atom/ana.cont.extreme), and it holds for a closed disc, too.

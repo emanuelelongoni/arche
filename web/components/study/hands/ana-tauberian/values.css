@@ -1,0 +1,27 @@
+/* Eight digits in a row. */
+.plate .digits {
+  display: flex;
+  gap: clamp(2px, 0.8vw, 8px);
+}
+.plate .digit {
+  display: grid;
+  justify-items: center;
+  flex: 1 1 0;
+  max-width: 4em;
+  padding: 0.35em 0;
+  border: 1.5px solid var(--ink-4);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.plate .digit span {
+  font-size: 1.5em;
+}
+.plate .digit small {
+  color: var(--ink-3);
+}
+.plate .digit[aria-pressed="true"] {
+  border-color: var(--canopy);
+  background: color-mix(in srgb, var(--moss) 28%, transparent);
+}

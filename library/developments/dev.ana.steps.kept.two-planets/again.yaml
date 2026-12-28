@@ -1,0 +1,34 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: "A swing"
+  ask: >-
+    Two methods of order $1$ calculate a swing. With steps of a length $h$ between $0$ and $2$, and from a start other than $(0, 0)$, one runs away and
+    the other one never does. What is the difference?
+  say: >-
+    Euler's step multiplies $q^2 + p^2$ by $1 + h^2$ every time. If the new speed is used for the place, the step keeps $q^2 + p^2 - hqp$
+    exactly. For $0 < h < 2$ this holds the points on an ellipse for ever.
+- part: "Two shears"
+  ask: >-
+    Why can "push, then drift" be undone, for any force that depends only on the place? And when does it keep volumes?
+  say: >-
+    Each half changes only one of the coordinates $q$ and $p$, by an amount that depends only on the other one. That is a shear. What was
+    added can be calculated again and subtracted. If both amounts depend on their coordinates in a continuously differentiable way, each
+    shear keeps volumes, and so does the step.
+- part: "Rounding, for once without loss"
+  ask: >-
+    How can one round in every step and still lose nothing?
+  say: >-
+    Round only the amount that is added. It depends only on the coordinate that is still there, so one can calculate it again and subtract
+    it. The step is then a bijection of the grid. If the points stay in a bounded region, the calculation returns exactly to its start.
+- part: "The same backwards"
+  ask: >-
+    Why has a step that is undone by the same step with $-h$ an even order?
+  say: >-
+    Let the first error term be $c\,h^{p+1}$ with a continuous $c$ that is not $0$ at our point, and let the step depend smoothly on $h$ and
+    on the point. Go forward with the true motion and back with the method. This term then belongs to the step $-h$ with a minus
+    sign, and by the formula it is $c\,(-h)^{p+1}$. Both can only be true if $p$ is even.
+- part: "What the planet keeps"
+  ask: >-
+    What does the calculated planet keep exactly, and for what do we have only an experiment?
+  say: >-
+    It sweeps out equal areas in equal times, for every step size, because a push towards the sun adds a multiple of $q$ to $p$, a drift
+    adds a multiple of $p$ to $q$, and both keep $\det(q, p)$, which fixes the area for a given step. That its energy stays near the true one for a thousand turns is something we have only seen.

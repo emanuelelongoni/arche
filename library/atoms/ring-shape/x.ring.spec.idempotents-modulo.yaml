@@ -1,0 +1,26 @@
+id: x.ring.spec.idempotents-modulo
+kind: problem
+cluster: ring-shape
+status: draft
+title: The eight idempotents modulo 360
+gist: Find all numbers modulo 360 that are equal to their squares, and say which set of points each belongs to.
+body: |-
+  (a) Let $n\ge2$ have exactly $k$ different prime divisors. Show that $\mathbb Z/n$ has exactly $2^k$ elements $e$ with $e^2=e$.
+
+  (b) Find the idempotent of $\mathbb Z/360$ that is $1$ at the points $(2)$ and $(5)$ and $0$ at the point $(3)$. Then list all idempotents of $\mathbb Z/360$ with their sets $D(e)$.
+
+  (c) How can one get the list in (b) from the three idempotents that are $1$ at one point only?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.primary.spectrum-topology
+  capability: apply
+  reason: Idempotents correspond to the sets of points that are open and closed.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Congruences modulo coprime numbers can be solved together.
+cue: named
+difficulty:
+- coordination

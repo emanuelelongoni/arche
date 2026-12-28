@@ -1,0 +1,39 @@
+id: geo.quotient-surfaces.false-factor-two.witness
+kind: witness
+cluster: geo-quotient-surfaces
+status: draft
+title: Three scalar matrices
+gist: If the group consists of the scalar matrices of order three, the factor is three.
+body: |-
+  Let $\omega=e^{2\pi i/3}$ and $G=\{e,\omega e,\omega^2e\}$. The determinant of $\omega e$ is $\omega^2\ne1$. Only $e$ fixes a vector different from $0$. Let $X$ be the set of the pairs $(Gv,\ell)$ of a line $\ell\in\mathbb P^1$ and the orbit of a vector $v\in\ell$. Where $\ell$ is not $x=0$, it has the coordinates $w=x^3$ and $t=\frac yx$; where $\ell$ is not $y=0$, it has $\frac1t$ and $y^3=wt^3$. So $X$ is a complex surface, and $(Gv,\ell)\mapsto Gv$ is a resolution of $\mathbb C^2/G$ with one line $E$, given by $w=0$.
+
+  A form $F$ of degree $d$ does not change under $G$ if and only if $3$ divides $d$. We have $F=x^dF(1,t)=w^{d/3}F(1,t)$. So its order along $E$ is $v=\frac d3$, and its contacts with $E$ are its $d$ zeros in $\mathbb P^1$. Their number is $3v$. For $F=x^3$ it is $3$ and not $2$.
+
+  *What is true*
+
+  For a finite subgroup of $SU(2)$ the factor is $2$ on every line of the resolution in [[geo.quotient-surfaces.balance]]. For the group of the scalar matrices $\zeta e$ with $\zeta^k=1$ the same calculation gives the factor $k$. It is $2$ only for $\{e,-e\}$, and among the groups with $k\ge2$ this is the only one in $SU(2)$.
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+refutes: geo.quotient-surfaces.false-factor-two
+requires:
+- atom: geo.quotient-surfaces.balance
+  capability: read
+  reason: Compare the factor with that for matrices with determinant 1.
+- atom: geo.quotient-surfaces.false-factor-two
+  capability: read
+  reason: Test the claim on scalar matrices.
+- atom: geo.quotient-surfaces.orbit-surface
+  capability: apply
+  reason: Check that the surface is a resolution.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/GeoQuotientSurfacesPNetsOfSolids3/Witness.lean
+  declaration: Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids3.Witness.certificate
+  scope: Scalar groups of order k ≥ 2, quotient topology, explicit resolution charts and properness, nonzero binary
+    forms by coefficients, order and contacts with multiplicity, and the invariant cubic with three contacts instead
+    of two. The inverse charts off zero are written out where x is not zero; the other case exchanges x and y. Does
+    not reprove the cited general SU(2) balance theorem.

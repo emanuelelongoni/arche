@@ -1,0 +1,29 @@
+id: chem.shapes.three-clamps
+kind: statement
+cluster: chem-shapes
+status: draft
+title: Three clamps give a left and a right
+gist: Three clamps on an octahedron can be put on in one way and its mirror image, on a hexagon and on a prism in two ways
+  that are not handed.
+body: |-
+  On a set of six places put three clamps. Each clamp holds two places, and each place is held by one clamp. No clamp may join two places that are at the greatest distance from each other. All clamps are alike.
+
+  (a) On the corners of a regular octahedron there are two forms. They are handed and mirror images of each other.
+
+  (b) On the corners of a regular hexagon there are two forms, and neither is handed.
+
+  (c) On the corners of an upright prism over an equilateral triangle there are two forms, and neither is handed.
+
+  If the places lie in a plane, no form is handed, however far a clamp may reach.
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+requires:
+- atom: chem.shapes.mirror
+  capability: apply
+  reason: Decide by the symmetries that fix a form whether it is handed.
+relations:
+- relation: illuminates
+  target: chem.shapes.two-forms
+  reason: That statement needs to know that there is no third form. Here it is enough to have found two.

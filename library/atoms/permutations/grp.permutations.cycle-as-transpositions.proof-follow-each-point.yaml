@@ -38,3 +38,13 @@ requires:
 - atom: grp.permutations.cycle-decomposition
   capability: apply
   reason: Use the disjoint cycles of a permutation to add the constituent factorisation lengths.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Transpositions.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Transpositions.followEachPoint
+  scope: 'For k ≥ 2 distinct points a_0,…,a_{k-1} of Fin n (a function on ℕ injective below k): the cycle that sends
+    each a_i to the next and fixes the rest exists and equals both products, each a list of k-1 transpositions;
+    for n ≥ 1 every σ in S_n is a product of n - c(σ) transpositions, where the sum of k_j - 1 over the cycle type
+    equals n - c(σ) and c(σ) is the number of orbits; n - c(e) = 0; and e = (0 1)(0 1) for n ≥ 2. Both formulas
+    are proved by following each point through the factors. The consequence replaces each cycle of the disjoint
+    decomposition (an existing Archē lemma) by the first formula and adds the lengths. The closing remark that factorisations
+    are far from unique, a pointer to an example, is left out.'

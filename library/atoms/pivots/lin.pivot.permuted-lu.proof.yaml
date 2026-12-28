@@ -29,6 +29,14 @@ source:
   original: true
 references: []
 proves: lin.pivot.permuted-lu
+techniques:
+- atom: tech.split-off-one-piece
+  citation: One exchange of rows and one round of clearing take away the first row and column. What remains is an
+    invertible matrix $S$ of size $n-1$, which is factored in the same way.
+  distance: 1
+  span:
+  - s1
+  - s3
 requires:
 - atom: lin.pivot.product
   capability: apply

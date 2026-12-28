@@ -1,0 +1,52 @@
+id: x.lin.numeric.summation.solution
+kind: solution
+cluster: lin-numeric
+status: draft
+title: The first numbers are rounded most often
+gist: The roundings are moved into the numbers, and small numbers should come first.
+body: |-
+  *The answer*
+
+  (a) The number $x_i$ is touched by $n-i+1$ roundings for $i\ge2$, and $x_1$ by $n-1$. (b) One adds the small numbers first. (c) One gets $1000$, and in the other order $1000$ too, since $4+1000=1004$ is rounded to $1000$. With forty numbers $0.4$ one gets $1000$ in the first order and $1020$ in the other. The exact sum is then $1016$.
+
+  *The argument*
+
+  *Step 1.* We have $s_n=\sum_ix_i(1+\theta_i)$, where $1+\theta_i$ is the product of the factors $1+\varepsilon_k$ for $k\ge\max(i,2)$. This follows by induction from $s_k=(s_{k-1}+x_k)(1+\varepsilon_k)$. There are at most $n-1$ factors, so $|\theta_i|\le\gamma_{n-1}$ by [[lin.numeric.many-roundings]].
+
+  *Step 2.* If all $x_i>0$, then $|s_n-\sum x_i|\le\gamma_{n-1}\sum x_i$. The error is $\sum x_i\theta_i$, and all $x_i$ are positive. The bound for $|\theta_i|$ is largest for the numbers that come first, so the bound for the whole error is smallest if the numbers come in increasing order.
+
+  *Step 3.* The results in part (c) are right. With three digits the numbers of $F$ near $1000$, from $1000$ on, are $1000,1010,1020,\ldots$ So $1000+0.4$ is rounded to $1000$, each time. In the other order $0.4,0.8,\ldots,4$ are exact, and $1004$ is rounded to $1000$. With forty numbers the partial sums up to $16$ are exact too, because they have at most three digits, and $1016$ is rounded to $1020$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.lin.numeric.summation
+requires:
+- atom: lin.numeric.many-roundings
+  capability: apply
+  reason: Gather the roundings of one summand.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $s_n=\sum_ix_i(1+\theta_i)$, where $1+\theta_i$ is the product of the factors $1+\varepsilon_k$
+    for $k\ge\max(i,2)$.
+  title: The roundings of one number
+- id: s2
+  output: If all $x_i>0$, then $|s_n-\sum x_i|\le\gamma_{n-1}\sum x_i$.
+  title: Positive numbers
+  after:
+  - s1
+- id: s3
+  output: The results in part (c) are right.
+  title: The example
+lean:
+  path: lean/Arche/Lessons/Next/C4Numeric/Summation.lean
+  declaration: Arche.Lessons.Next.C4Numeric.Summation.summation
+  scope: Part (a) with the explicit set of roundings that touch each number and its size, by the induction of the
+    prose and lin.numeric.many-roundings; part (b) with the bound for the relative error, and the increasing order
+    as the one with the smallest bound among all permutations (by the rearrangement inequality); part (c) for ten
+    and for forty numbers 0.4 in both orders, for every rule that rounds to a nearest number.

@@ -1,0 +1,56 @@
+id: x.top.orbits.no-cycle-without-stretching.solution
+kind: solution
+cluster: top-orbits
+status: draft
+title: A cycle would see everything
+gist: Without stretching a cycle is carried near every place by its neighbours, and a finite set cannot be near
+  every place of an infinite space.
+body: |-
+  *Answer*
+
+  (a) No error ever grows. (b) If there were a periodic point, every point of $X$ would lie on its cycle, and $X$ would be finite.
+
+  *The argument*
+
+  *Step 1.* For all $x,y\in X$ and $n\ge0$ we have $d(T^n(x),T^n(y))\le d(x,y)$. This follows by induction on $n$. So for $c>0$ no point $y$ with $d(x,y)<c$ has an orbit that is ever at the distance $c$ from that of $x$, and $T$ does not depend sensitively on the start.
+
+  *Step 2.* If $p$ is periodic, then every point $z\in X$ lies on the cycle of $p$. Let $\varepsilon>0$. There are a point $y$ with $d(p,y)<\varepsilon$ and $n\ge0$ with $d(T^n(y),z)<\varepsilon$. By Step 1 $d(T^n(p),T^n(y))<\varepsilon$, so $d(T^n(p),z)<2\varepsilon$. So points of the cycle come as near to $z$ as one likes. The cycle is finite, so one of its points has the distance $0$ from $z$.
+
+  *Step 3.* The map $T$ has no periodic point. Otherwise $X$ would be a finite set by Step 2. $\blacksquare$
+
+  *Remarks*
+
+  The turn of the circle by an irrational number is an example of such a map.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.orbits.no-cycle-without-stretching
+requires:
+- atom: top.orbits.sensitive
+  capability: apply
+  reason: Compare the distances of two orbits with the distance of the starts.
+- atom: top.orbits.tail-and-cycle
+  capability: apply
+  reason: The orbit of a periodic point is finite.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For all $x,y\in X$ and $n\ge0$ we have $d(T^n(x),T^n(y))\le d(x,y)$.
+- id: s2
+  output: If $p$ is periodic, then every point $z\in X$ lies on the cycle of $p$.
+- id: s3
+  output: The map $T$ has no periodic point.
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/NoStretching.lean
+  declaration: Arche.Lessons.Next.N14Orbits.NoStretching.no_stretching
+  scope: 'Parts (a) and (b) for an infinite metric space, by Steps 1 to 3: the induction on n, the neighbour of
+    p that is carried near z, and the point of the finite cycle nearest to z, whose distance must be 0; the cycle
+    is finite by top.orbits.tail-and-cycle. The remark, that an irrational turn of the circle satisfies all the
+    hypotheses, is the separate theorem remark_turn.'

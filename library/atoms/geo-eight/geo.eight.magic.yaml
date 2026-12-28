@@ -1,0 +1,31 @@
+id: geo.eight.magic
+kind: statement
+cluster: geo-eight
+status: draft
+title: The function for dimension eight
+gist: A difference of two eigenfunctions of the Fourier transform has all the properties that the bound asks for,
+  with the radius of the shortest vectors of the lattice.
+body: |-
+  Let $f_+$ and $f_-$ be the functions on $\mathbb R^8$ that belong by [[geo.eight.functional-equation]] to $\varphi$ and to $\psi$ in [[geo.eight.two-solutions]]. Let
+  $$g=f_+-\frac{36}{\pi^2}f_-.$$
+  Then $g$ has real values and is continuous, $\hat g=f_++\frac{36}{\pi^2}f_-$, and there is a number $C$ with $|g(x)|\le Ce^{-\sqrt2\pi|x|}$ and $|\hat g(x)|\le Ce^{-\sqrt2\pi|x|}$ for all $x$. Moreover
+
+  (a) $g(x)\le0$ for all $x$ with $|x|\ge\sqrt2$,
+
+  (b) $\hat g(x)\ge0$ for all $x$,
+
+  (c) $g(0)=\hat g(0)=\dfrac{8640}\pi$.
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+requires:
+- atom: geo.eight.two-solutions
+  capability: read
+  reason: Know the two solutions.
+- atom: geo.eight.functional-equation
+  capability: read
+  reason: Know the function on $\mathbb R^8$ that belongs to a solution.
+- atom: geo.eight.linear-bound
+  capability: read
+  reason: Know what the function is good for.

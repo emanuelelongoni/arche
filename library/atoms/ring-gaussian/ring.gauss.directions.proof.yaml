@@ -1,0 +1,91 @@
+id: ring.gauss.directions.proof
+kind: proof
+cluster: ring-gaussian
+status: draft
+title: A question about angles, answered by factors
+gist: If a product of the chosen primes were real, a Gaussian prime would divide a product of other primes.
+body: |-
+  *The argument*
+
+  *Step 1.* Existence in (a). Each $\pi_p$ is a Gaussian prime by [[ring.gauss.prime-norm]], because its norm is a prime number. So is $\bar\pi_p$. Let $w$ be a nonzero Gaussian integer. It is a unit times a product of Gaussian primes by [[ring.quadratic.gaussian-unique]]. The units $1,i,-1,-i$ have the directions of $(1+i)^0,(1+i)^2,(1+i)^4,(1+i)^6$, because $(1+i)^2=2i$. By [[nt.whole.gaussian-table]] each Gaussian prime is a unit times $1+i$, or a prime number $p\equiv3\pmod4$, or one of $\pi_p$ and $\bar\pi_p$ for a prime number $p\equiv1\pmod4$. A positive number does not change the direction, and $\bar\pi_p$ has the direction of $\pi_p^{-1}$, since $\pi_p\bar\pi_p=p>0$. So a product as in (a) with some integer $e$ has the direction of $w$. As $(1+i)^8=16$, we may replace $e$ by its remainder modulo $8$.
+
+  *Step 2.* Suppose that $(1+i)^e\prod\pi_p^{n_p}$ has the direction of $1$, for some integer $e$. Put
+  $$P=\prod_{n_p>0}\pi_p^{\,n_p},\qquad Q=\prod_{n_p<0}\pi_p^{-n_p}.$$
+  Then $(1+i)^eP/Q$ is real. Since $(1+i)^4=-4$, the fourth power shows that $P^4/Q^4$ is real, and so is $P^4\bar Q^4=\frac{P^4}{Q^4}\,|Q|^8$. A real number equals its conjugate, hence
+  $$P^4\,\bar Q^4=\bar P^4\,Q^4 .$$
+
+  *Step 3.* All $n_p$ are $0$. Suppose $n_p>0$ for some $p$. The Gaussian prime $\pi_p$ divides the left side, so it divides a factor on the right. This factor is $\bar\pi_q$ with $n_q>0$ or $\pi_q$ with $n_q<0$. In both cases it divides $q$, so $q=p$ by [[ring.gauss.one-prime]]. As $n_p>0$, the factor is $\bar\pi_p$. Then $\pi_p$ divides $\bar\pi_p$, and as both are Gaussian primes they are associated, against [[ring.gauss.conjugate]]. If $n_p<0$, exchange $P$ and $Q$ in this argument.
+
+  *Step 4.* So $(1+i)^e$ is a positive number. Its angle is $e$ times an eighth of a turn, so $8$ divides $e$. If two products as in (a) have the same direction, their quotient has the direction of $1$. Then the exponents $n_p$ agree, and so do the numbers $e$ modulo $8$. This proves uniqueness in (a).
+
+  *Step 5.* By Step 1 the products with $\pi_p^{-1}$ in place of $\bar\pi_p$ have directions of Gaussian integers, and the exponents add when directions are multiplied. With Step 4 this is (b).
+
+  *Step 6.* The angle of $w=a+bi$ is a rational multiple of $\pi$ exactly if some power $w^m$ with $m\ge1$ has the direction of $1$. In the notation of (a) this means $mn_p=0$ for all $p$ and $8\mid me$. Such an $m$ exists exactly if all $n_p$ are $0$, so exactly if $w$ has the direction of a power of $1+i$. These are the directions of the axes and of the diagonals. This proves (c). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.gauss.directions
+requires:
+- atom: ring.quadratic.gaussian-unique
+  capability: apply
+  reason: Every Gaussian integer is a product of primes in essentially one way.
+- atom: nt.whole.gaussian-table
+  capability: apply
+  reason: All Gaussian primes are known up to units.
+- atom: ring.gauss.conjugate
+  capability: apply
+  reason: The prime π and its mirror image are not associated if the norm is a prime number that is 1 modulo 4.
+- atom: ring.gauss.one-prime
+  capability: apply
+  reason: A Gaussian prime divides only one prime number.
+- atom: ring.gauss.prime-norm
+  capability: apply
+  reason: A number whose norm is a prime number is a Gaussian prime.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Existence in (a).
+  title: Every direction occurs
+- id: s2
+  output: Suppose that $(1+i)^e\prod\pi_p^{n_p}$ has the direction of $1$, for some integer $e$.
+  title: A real quotient
+- id: s3
+  output: All $n_p$ are $0$.
+  title: No prime can occur
+  after:
+  - s2
+- id: s4
+  output: So $(1+i)^e$ is a positive number.
+  title: Uniqueness
+  after:
+  - s3
+- id: s5
+  output: By Step 1 the products with $\pi_p^{-1}$ in place of $\bar\pi_p$ have directions of Gaussian integers,
+    and the exponents add when directions are multiplied.
+  title: The group
+  after:
+  - s1
+  - s4
+- id: s6
+  output: The angle of $w=a+bi$ is a rational multiple of $\pi$ exactly if some power $w^m$ with $m\ge1$ has the
+    direction of $1$.
+  title: Rational angles
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N1Gaussian/Directions.lean
+  declaration: Arche.Lessons.Next.N1Gaussian.Directions.directions_theorem
+  scope: 'For every choice of Gaussian integers π_p of norm p, all of (a), (b), (c): each nonzero w is a positive
+    real multiple of (1+i)^e ∏ π_p^{n_p} for exactly one e in {0,...,7} and one finitely supported family of integers
+    n_p; the directions of the nonzero Gaussian integers form a subgroup of the nonzero complex numbers modulo the
+    positive real ones, isomorphic to Z/8 times the free abelian group on the primes p ≡ 1 mod 4, with 1+i and the
+    π_p as generators; the angle (principal argument) of a+bi is a rational multiple of π exactly if a = 0, b =
+    0 or |a| = |b|. Also: a choice of the π_p exists, the direction of the conjugate of π_p is inverse to that of
+    π_p, and the two examples. The proof takes the six steps of the prose, with P and Q and the fourth power in
+    Step 2; unique factorisation, the table of Gaussian primes and the two facts on the prime below and on conjugates
+    are cited from Mathlib and certified files. Two small differences: that the products lie in the group in (b)
+    follows from closure under conjugates and products, and for the converse in (c) the eighth power of a number
+    on an axis or a diagonal is computed directly.'

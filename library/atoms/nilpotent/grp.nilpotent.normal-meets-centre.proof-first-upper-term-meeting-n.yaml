@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof B that normal subgroups meet the centre: the first term of the upper series that meets $N$.**
+  **Proof that normal subgroups meet the centre: the first term of the upper series that meets $N$.**
 
   *Idea.* Climb the upper central series until it first meets $N$. The elements of $N$ found there have their commutators in $N$ and in the previous term, which $N$ misses, so those commutators are trivial.
 
@@ -37,3 +37,8 @@ requires:
 - atom: grp.nilpotent.commutator-subgroup-basics
   capability: apply
   reason: Commutators with members of a normal subgroup remain in that subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentNilpotentGroups1/Centre.lean
+  declaration: Arche.Lessons.Astra.NilpotentNilpotentGroups1.Centre.firstUpper
+  scope: For arbitrary nilpotent groups, the least upper central index meeting N nontrivially is one. Includes nontrivial
+    centre and centrality of every normal subgroup of prime order.

@@ -1,0 +1,56 @@
+id: grp.portrait.eg-rectangle-and-box
+kind: example
+cluster: grp-portraits
+status: draft
+title: A rectangle and a box with the same group
+gist: The three motions of a rectangle look different and those of a box look alike, but in the group of either
+  they can be exchanged at will.
+body: |-
+  *The rectangle*
+
+  A rectangle that is not a square has four symmetries, the identity, two reflections and a half turn. The half turn is a motion of another kind than the reflections. The product of any two of the three is the third, and each is its own inverse.
+
+  *The group*
+
+  So every permutation of the three elements different from $e$ is an automorphism of this group $V$. There are six. The group has no way to say which of the three is the half turn.
+
+  *On the corners*
+
+  $V$ acts on the four corners, transitively and with trivial stabilisers. An automorphism carries the trivial subgroup to itself. So every automorphism is visible on the corners ([[grp.portrait.visible-automorphisms]]), and each comes from four relabellings, one for each image of the first corner. Altogether there are $6\cdot4=24$ relabellings, and these are all permutations of the four corners. Such a permutation may carry a side of the rectangle to a diagonal.
+
+  *The box*
+
+  Take a box with three different edge lengths, and only the motions of space that are turns. There are again four, the identity and the half turns about the three axes. This is the same group, and now the three are motions of one kind. If the box is stretched into a cube, a third of a turn about a diagonal of space permutes the three axes in a circle. So three of the six automorphisms are produced by turns of space about one diagonal.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.zoo.v4-realisations
+  capability: recognise
+  reason: The symmetries of a rectangle form a Klein four-group.
+- atom: grp.portrait.visible-automorphisms
+  capability: apply
+  reason: On the four corners every automorphism is a relabelling.
+relations:
+- relation: example-of
+  target: grp.portrait.relabelling
+  reason: All 24 permutations of the four corners are relabellings, and they give all six automorphisms.
+parts:
+- id: the-rectangle
+  title: The rectangle
+- id: the-group
+  title: The group
+- id: on-the-corners
+  title: On the corners
+- id: the-box
+  title: The box
+lean:
+  path: lean/Arche/Lessons/Next/N11Portraits/Rectangle.lean
+  declaration: Arche.Lessons.Next.N11Portraits.Rectangle.rectangleAndBox
+  scope: 'All four parts: the four symmetries of a rectangle with two different side lengths and of a box with three
+    (orthogonal matrices that keep the figure, centre at the origin, for the box with determinant 1), the six automorphisms,
+    four relabellings for each and 24 in all by the count 6·4, the third of a turn of the cube and the three automorphisms
+    that its powers give. The group law, the transitivity, the trivial stabilisers and the side carried to a diagonal
+    are in the companion theorem group_and_corners. "A motion of another kind" is read as the determinant, -1 for
+    the reflections and 1 for the half turn. That a symmetry fixes the centre is assumed in the set-up.'

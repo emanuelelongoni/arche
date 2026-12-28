@@ -1,0 +1,23 @@
+id: logic.quantifiers.conservative
+kind: definition
+cluster: logic-quantifiers
+status: draft
+title: Conservative relations
+gist: To check a conservative relation one never has to look outside the first set.
+body: |-
+  Let $E$ be a set and $Q$ a relation between two subsets of $E$. It is *conservative* if for all $A,B\subseteq E$
+  $$Q(A,B)\quad\text{if and only if}\quad Q(A,A\cap B).$$
+
+  In words: "$Q$ $A$ are $B$" says the same as "$Q$ $A$ are $A$ that are $B$". Whether there are elements of $B$ outside $A$ makes no difference.
+
+  *Examples.* "Every" is conservative, since $A\subseteq B$ holds exactly if $A\subseteq A\cap B$. "Some", "no" and "most" are conservative, since $A\cap(A\cap B)=A\cap B$ and $A\setminus(A\cap B)=A\setminus B$.
+
+  *Not an example.* If $E$ is not empty, "only" is not conservative on $E$. For $A=\varnothing$ and $B=E$ the statement $B\subseteq A$ is false, and $A\cap B\subseteq A$ is true.
+source:
+  path: docs/proposals/linguistics/README.md
+  original: true
+references: []
+requires:
+- atom: logic.quantifiers.between
+  capability: recognise
+  reason: The relations and the examples are defined there.

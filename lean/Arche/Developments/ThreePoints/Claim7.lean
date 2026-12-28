@@ -26,6 +26,17 @@ def shift (s : V) (P : X) : X := s +ᵥ P
 
 end
 
+/-- A map `f` moves all points by the same shift if and only if it is a shift. -/
+theorem same_shift_iff {V X : Type*} [AddCommGroup V] [AddTorsor V X] (f : X → X) :
+    (∀ O O' : X, f O -ᵥ O = f O' -ᵥ O') ↔ ∃ s : V, f = shift s := by
+  constructor
+  · intro h
+    obtain ⟨O⟩ : Nonempty X := inferInstance
+    refine ⟨f O -ᵥ O, funext fun P => ?_⟩
+    rw [shift, h O P, vsub_vadd]
+  · rintro ⟨s, rfl⟩ O O'
+    rw [shift, shift, vadd_vsub, vadd_vsub]
+
 /-- The linear part of a quarter turn: `(x, y) ↦ (-y, x)`. -/
 def quarter : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ where
   toFun v := (-v.2, v.1)
@@ -43,12 +54,16 @@ theorem certificate :
         f = shift (f O -ᵥ O) ∘ around O L ∧
         -- and this is the only way to write `f` in this form
         ∀ (M : V →ₗ[K] V) (s : V), f = shift s ∘ around O M ↔ M = L ∧ s = f O -ᵥ O) ∧
+    -- the shift `f(O) - O` is the same for all points `O` if and only if `f` is itself a shift; this
+    -- holds for every map `f`, affine or not
+    (∀ (V X : Type*) [AddCommGroup V] [AddTorsor V X] (f : X → X),
+      (∀ O O' : X, f O -ᵥ O = f O' -ᵥ O') ↔ ∃ s : V, f = shift s) ∧
     -- the quarter turn about `C`, in either direction, is affine, and seen from `O` its shift
     -- `f(O) - O` is 0 if and only if `O = C`
     (∀ C O : ℝ × ℝ,
       HasLinearPart (around C quarter) quarter ∧ HasLinearPart (around C (-quarter)) (-quarter) ∧
       (around C quarter O - O = 0 ↔ O = C) ∧ (around C (-quarter) O - O = 0 ↔ O = C)) := by
-  constructor
+  refine ⟨?_, fun V X _ _ f => same_shift_iff f, ?_⟩
   · intro K V X _ _ _ _ f L hL O
     have h : f = shift (f O -ᵥ O) ∘ around O L := by
       funext P

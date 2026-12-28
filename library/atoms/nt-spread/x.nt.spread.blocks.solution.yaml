@@ -1,0 +1,52 @@
+id: x.nt.spread.blocks.solution
+kind: solution
+cluster: nt-spread
+status: draft
+title: Blocks that grow by a factor
+gist: The lower bound at the end of a long block is larger than the upper bound at its beginning, and the blocks
+  contribute like the harmonic series.
+body: |-
+  *The answer*
+
+  The factor $72$ is large enough for (a), and the blocks from $72^k$ to $72^{k+1}$ give (b).
+
+  *The argument*
+
+  *Step 1.* For every real $x\ge72$ there are at least $\frac x{\ln x}$ primes $p$ with $x<p\le72x$. Since $72\le x$, we have $\ln(72x)\le2\ln x$. So
+  $$\pi(72x)-\pi(x)\ge\frac16\cdot\frac{72x}{2\ln x}-5\cdot\frac x{\ln x}=\frac x{\ln x}.$$
+
+  *Step 2.* The sums of the reciprocals of finitely many primes are not bounded. For $k\ge1$ consider the primes $p$ with $72^k<p\le72^{k+1}$. By the first step there are at least $\frac{72^k}{k\ln72}$ of them, and each reciprocal is at least $\frac1{72^{k+1}}$. So this block contributes at least $\frac1{72\ln72}\cdot\frac1k$. The blocks for different $k$ have no prime in common. Together the blocks up to $k=K$ contribute at least $\frac1{72\ln72}\sum_{k\le K}\frac1k$, and this passes every bound [[nt.functions.harmonic-sum]]. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.nt.spread.blocks
+requires:
+- atom: nt.functions.chebyshev-order
+  capability: apply
+  reason: The two bounds are used at the two ends of a block.
+- atom: nt.functions.harmonic-sum
+  capability: apply
+  reason: The harmonic sum has no bound.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every real $x\ge72$ there are at least $\frac x{\ln x}$ primes $p$ with $x<p\le72x$.
+  title: Primes in a block
+- id: s2
+  output: The sums of the reciprocals of finitely many primes are not bounded.
+  title: The reciprocals
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N5Primes/Blocks.lean
+  declaration: Arche.Lessons.Next.N5Primes.Blocks.blocks
+  scope: '(a) For every real x ≥ 72 the primes p with x < p ≤ 72x form a finite set with at least x/ln x elements.
+    (b) For every real C a finite set of primes has a sum of reciprocals greater than C. The steps are those of
+    the prose: the difference π(72x) - π(x), and the disjoint blocks from 72^k to 72^(k+1) against the harmonic
+    sum. The two bounds for π(x) that the problem allows are not a hypothesis but are taken from the certificate
+    of nt.functions.chebyshev-order.'

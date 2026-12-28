@@ -42,6 +42,13 @@ hypotheses:
 - hypothesis: $\operatorname{vol}(S)>m$.
   used_in:
   - s1
+techniques:
+- atom: tech.average-forces-a-good-one
+  citation: All pieces of the set are moved into one unit cube. The average number of layers over a point of the
+    cube is the volume, which is more than $m$. So over some point there are more than $m$ layers.
+  distance: 1
+  span:
+  - s1
 lean:
   path: lean/Arche/Lessons/LatticePoints/Blichfeldt.lean
   declaration: Arche.Lessons.LatticePoints.Blichfeldt.cert

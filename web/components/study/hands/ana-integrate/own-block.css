@@ -1,0 +1,53 @@
+.art .block {
+  fill: var(--canopy);
+}
+.page .plate .verdict {
+  display: grid;
+  grid-template-columns: 11.5em 3em minmax(0, 1fr);
+  gap: 0 12px;
+  margin: 0;
+}
+.page .plate .verdict > * {
+  margin: 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule-strong);
+}
+.verdict b {
+  font-weight: 600;
+}
+.verdict [data-no] {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.knobs {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 14px;
+}
+.knobs > span {
+  font-style: italic;
+  color: var(--ink-3);
+}
+.plate .knobs .choose {
+  margin: 0;
+  justify-self: start;
+}
+@media (max-width: 720px) {
+  .knobs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .knobs .choose {
+    margin-bottom: 8px !important;
+  }
+  .page .plate .verdict {
+    grid-template-columns: minmax(0, 1fr) 2.6em;
+  }
+  .page .plate .verdict > :nth-child(3n) {
+    grid-column: 1 / -1;
+    padding-top: 0;
+    border-top: 0;
+  }
+}

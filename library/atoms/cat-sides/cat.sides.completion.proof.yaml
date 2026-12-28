@@ -1,0 +1,74 @@
+id: cat.sides.completion.proof
+kind: proof
+cluster: cat-sides
+status: draft
+title: Bounds of bounds
+gist: A set in the completion is known from its upper bounds, and these can be compared in every larger complete
+  lattice.
+body: |-
+  *The argument*
+
+  *Step 1.* The family $C(P)$ is a complete lattice, and its infima are intersections. The map $A\mapsto A^{ul}$ is the closure operator that belongs to the relation $\le$ on $P$. So intersections of members are members, and $P$ is one. By [[grp.order.complete-lattice]] this is enough.
+
+  *Step 2.* The map $x\mapsto{\downarrow}x$ is an embedding of $P$ in $C(P)$. The upper bounds of ${\downarrow}x$ are the elements that are at least $x$, and the lower bounds of these are the elements of ${\downarrow}x$. So ${\downarrow}x\in C(P)$. And ${\downarrow}x\subseteq{\downarrow}x'$ if and only if $x\le x'$.
+
+  *Step 3.* Suprema and infima that exist in $P$ are kept. Let $s$ be the supremum of $T\subseteq P$. A member of $C(P)$ that contains ${\downarrow}t$ for all $t\in T$ contains $T$, so it contains $T^{ul}$. Now $T^u$ is the set of all elements that are at least $s$, so $T^{ul}={\downarrow}s$. Hence ${\downarrow}s$ is the supremum of the sets ${\downarrow}t$. If $m$ is the infimum of $T$, then $y\le m$ if and only if $y\le t$ for all $t\in T$. So ${\downarrow}m$ is the intersection of the sets ${\downarrow}t$, or $P$ if $T$ is empty.
+
+  *Step 4.* The map $\varphi(A)=\sup j(A)$ is an embedding of $C(P)$ in $L$. If $A\subseteq B$, then $\varphi(A)\le\varphi(B)$. Conversely let $\varphi(A)\le\varphi(B)$. For $u\in B^u$ and $a\in A$ we have $j(a)\le\varphi(A)\le\varphi(B)\le j(u)$, so $a\le u$. Hence $a\in B^{ul}=B$, and $A\subseteq B$. The supremum of $j({\downarrow}x)$ is $j(x)$, since $j(x)$ is its greatest element.
+
+  *Step 5.* Under the hypothesis of (c) $\varphi$ is surjective. Let $\ell\in L$ and $A=\{x\in P:j(x)\le\ell\}$. Since $\ell$ is a supremum of elements $j(x)$, and all these $x$ are in $A$, we have $\ell=\varphi(A)$. Let $\ell=\inf j(U)$ with $U\subseteq P$. For $a\in A$ and $u\in U$ we have $j(a)\le\ell\le j(u)$, so $U\subseteq A^u$. If $x\in A^{ul}$, then $x\le u$ for all $u\in U$, so $j(x)\le\ell$ and $x\in A$. So $A\in C(P)$. A surjective embedding is an isomorphism. $\blacksquare$
+
+  *Remarks*
+
+  Let $P=\{2,3,12,18\}$ with divisibility as order. The members of $C(P)$ are $\varnothing$, $\{2\}$, $\{3\}$, $\{2,3\}$, $\{2,3,12\}$, $\{2,3,18\}$ and $P$. Three of them are new. The set $\{2,3\}$ lies above $2$ and $3$ and below $12$ and $18$, at the place where $6$ is missing.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: cat.sides.completion
+requires:
+- atom: alg.closure.from-relation
+  capability: apply
+  reason: The double question is a closure operator.
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: Infima of all subsets are enough for a complete lattice.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The family $C(P)$ is a complete lattice, and its infima are intersections.
+  title: A complete lattice
+- id: s2
+  output: The map $x\mapsto{\downarrow}x$ is an embedding of $P$ in $C(P)$.
+  title: The embedding
+- id: s3
+  output: Suprema and infima that exist in $P$ are kept.
+  title: Bounds that exist
+  after:
+  - s2
+- id: s4
+  output: The map $\varphi(A)=\sup j(A)$ is an embedding of $C(P)$ in $L$.
+  title: Into any complete lattice
+- id: s5
+  output: Under the hypothesis of (c) $\varphi$ is surjective.
+  title: The isomorphism
+  after:
+  - s4
+hypotheses:
+- hypothesis: $L$ is a complete lattice.
+  used_in:
+  - s4
+  - s5
+  note: It is used for the suprema of the sets $j(A)$.
+lean:
+  path: lean/Arche/Lessons/Next/N6Sides/Completion.lean
+  declaration: Arche.Lessons.Next.N6Sides.Completion.completion
+  scope: 'Parts (a), (b) and (c) for every partially ordered set P and complete lattices L in any universe, by the
+    five steps of the prose, with C(P) defined by the condition that A is the set of lower bounds of its upper bounds;
+    Mathlib''s Dedekind-MacNeille completion is not used. That suprema exist once all infima exist is taken from
+    Mathlib. The remark is included: the seven members for {2,3,12,18}, that three are new, and that {2,3} lies
+    strictly above ↓2 and ↓3 and strictly below ↓12 and ↓18; that 6 is the missing number there is only a comment.'

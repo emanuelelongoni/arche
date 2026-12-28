@@ -1,0 +1,27 @@
+id: x.lin.numeric.summation
+kind: problem
+cluster: lin-numeric
+status: draft
+title: Adding a long list
+gist: How the order of adding decides which errors count most.
+body: |-
+  The numbers $x_1,\ldots,x_n$ with $n\ge2$ are added one after the other with the accuracy $u$: $s_1=x_1$ and $s_k=(s_{k-1}+x_k)(1+\varepsilon_k)$ for $k\ge2$. Let $nu<1$.
+
+  (a) Show that $s_n$ is the exact sum of numbers $x_i(1+\theta_i)$ with $|\theta_i|\le\gamma_{n-1}$. How many roundings touch $x_i$?
+
+  (b) Let all $x_i$ be positive. Show that the relative error of the sum is at most $\gamma_{n-1}$. In which order would you add?
+
+  (c) Add $1000$, then $0.4$ ten times, with three decimal digits. Then add in the other order.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: lin.numeric.many-roundings
+  capability: apply
+- atom: lin.numeric.triangular
+  capability: explain
+cue: hinted
+difficulty:
+- idea
+- notation

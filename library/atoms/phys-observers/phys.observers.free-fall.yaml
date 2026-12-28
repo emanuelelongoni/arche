@@ -1,0 +1,23 @@
+id: phys.observers.free-fall
+kind: statement
+cluster: phys-observers
+status: draft
+title: A fall that begins again at every moment
+gist: If an observer who keeps the velocity that the body has at some moment always sees the same fall begin there and
+  then, the distance is proportional to the square of the time.
+body: |-
+  Let $V$ be a real vector space with a length, let $s:[0,\infty)\to V$ be a function with $\frac{s(h)}h\to0$ for $h\to0$, $h>0$, and let $v:[0,\infty)\to V$ be a function with
+  $$s(t+h)=s(t)+h\,v(t)+s(h)\qquad\text{for all }t,h\ge0.$$
+  Then there is exactly one $c\in V$ with
+  $$s(t)=t^2c,\qquad v(t)=2t\,c\qquad\text{for all }t\ge0.$$
+  Conversely, for each $c\in V$ these functions have the properties.
+
+  The meaning is this. A body is let go at the time $0$, and $s(t)$ is the way it has fallen. An observer who moves with the constant velocity $v(t)$ sees it at rest at the time $t$. The equation says that for this observer the same fall begins there and then. This is a hypothesis about nature. It asks for a pull that is the same everywhere, always and at every speed, and it fails in air.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: phys.observers.galilei
+  capability: read
+  reason: An observer who moves along uniformly describes the same motion with the velocity v(t) taken away.

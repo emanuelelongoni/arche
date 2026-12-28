@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A of the theorem on $O_2$: follow $e_1$ and $e_2$.**
+  **Proof of the theorem on $O_2$: follow $e_1$ and $e_2$.**
 
   *Idea.* An element of $O_2$ is pinned down by where it sends $e_1$ and $e_2$. Those images are perpendicular unit vectors, and there are only two kinds of such pairs, the columns of a rotation and the columns of a reflection.
 
@@ -25,13 +25,13 @@ source:
   last: 230
 cited_uses:
 - atom: grp.linear.isometry-determined-by-three-points
-  citation: '[[grp.linear.right-angle-by-distance]], [[grp.linear.isometry-determined-by-three-points]];
-    from linear algebra, that two perpendicular unit vectors form a basis and that a matrix $A$ with $A^{\mathsf{T}}
-    A = I$ is invertible.'
+  citation: '[[grp.linear.right-angle-by-distance]], [[grp.linear.isometry-determined-by-three-points]]; from linear
+    algebra, that two perpendicular unit vectors form a basis and that a matrix $A$ with $A^{\mathsf{T}} A = I$
+    is invertible.'
 - atom: grp.linear.right-angle-by-distance
-  citation: '[[grp.linear.right-angle-by-distance]], [[grp.linear.isometry-determined-by-three-points]];
-    from linear algebra, that two perpendicular unit vectors form a basis and that a matrix $A$ with $A^{\mathsf{T}}
-    A = I$ is invertible.'
+  citation: '[[grp.linear.right-angle-by-distance]], [[grp.linear.isometry-determined-by-three-points]]; from linear
+    algebra, that two perpendicular unit vectors form a basis and that a matrix $A$ with $A^{\mathsf{T}} A = I$
+    is invertible.'
 proves: grp.linear.o2-rotations-and-reflections
 scope_review: reconciled
 references:
@@ -39,9 +39,8 @@ references:
 - grp.linear.right-angle-by-distance
 annotations:
   uses_note:
-  - '[[grp.linear.right-angle-by-distance]], [[grp.linear.isometry-determined-by-three-points]]; from
-    linear algebra, that two perpendicular unit vectors form a basis and that a matrix $A$ with $A^{\mathsf{T}}
-    A = I$ is invertible.'
+  - '[[grp.linear.right-angle-by-distance]], [[grp.linear.isometry-determined-by-three-points]]; from linear algebra,
+    that two perpendicular unit vectors form a basis and that a matrix $A$ with $A^{\mathsf{T}} A = I$ is invertible.'
   packaging:
   - Direct, with a split into two cases by the sign of $s(e_2)$ relative to $u_2$.
 requires:
@@ -54,3 +53,15 @@ requires:
 - atom: grp.linear.positive-definite-inner-product
   capability: apply
   reason: Use the dot products of the columns to verify that the two proposed types of matrices are isometries.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/FollowBasis.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.FollowBasis.followBasis
+  scope: 'The plane is EuclideanSpace ℝ (Fin 2); an isometry is any map preserving the distance, assumed neither
+    linear nor bijective. All four parts and the closing sentence: an isometry fixing 0 is the map of some Rot(θ)
+    or Ref(φ); each of these is an isometry fixing 0; when two of them are equal, with angles modulo 2π and π; determinants
+    1 and -1; every element of O₂ is linear, given by a matrix with perpendicular unit columns, bijective, with
+    inverse in O₂; the inverses Rot(-θ) and Ref(φ), for matrices and for maps; O₂ is the disjoint union of SO₂ and
+    the reflections. The proof goes by AᵀA = 1, the two unit vectors perpendicular to (cos θ, sin θ), and the theorem
+    on three points, imported from our certificate. Mathlib supplies the angle of a unit vector (the argument of
+    a complex number) and that cosine and sine determine an angle modulo 2π. The remark on translations is left
+    out.'

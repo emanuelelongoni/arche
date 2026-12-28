@@ -1,0 +1,49 @@
+id: mod.scalars.eg-reaching-one
+kind: example
+cluster: mod-scalars
+status: draft
+title: When maps to the ring reach one
+gist: One module reaches one only by a sum of two values, one never reaches it and accepts too many scalars, and
+  one never reaches it and still knows its ring.
+body: |-
+  *A sum is needed*
+
+  Let $K$ be a field, $R$ the ring of all matrices with two rows and two columns over $K$, and $M=K^2$ the module of columns. Let $u:M\to R$ be linear. Any two columns that are not $0$ are carried to each other by matrices, and $e_1=E_{11}e_1$. So $u(e_1)=E_{11}u(e_1)$ has only its first row different from $0$. Its rank is at most $1$. If $m=Be_1$ with a matrix $B$, then $u(m)=Bu(e_1)$ also has a rank of at most $1$. So no single value is the identity matrix. But for $j=1,2$ let $u_j(m)$ be the matrix with $m$ as its column $j$ and $0$ elsewhere. These maps are linear, and $u_1(e_1)+u_2(e_2)=E_{11}+E_{22}=1$.
+
+  Here it matters that $t$ is assumed to be additive in [[mod.scalars.one-module]]. The linear maps $M\to M$ are the multiples of the identity. The map with $t(m)=m$ for the multiples $m$ of $e_1$ and $t(m)=0$ for all other $m$ commutes with all of them. It is not additive, and it is not the action of a matrix.
+
+  *One is out of reach, and there are too many scalars*
+
+  Let $A$ be the ring of the upper triangular matrices $\begin{pmatrix}a&b\\0&d\end{pmatrix}$ over $K$, again with $M=K^2$. Let $u:M\to A$ be linear. As $e_2=E_{22}e_2$, the matrix $u(e_2)=E_{22}u(e_2)$ has only its second row different from $0$, so it is a multiple of $E_{22}$. As $e_1=E_{12}e_2$, the matrix $u(e_1)=E_{12}u(e_2)$ is a multiple of $E_{12}$. So the first column of every value is $0$, and no sum of values is $1$. The linear maps $M\to M$ are the multiples of the identity also here. So all matrices commute with them, and not only the triangular ones.
+
+  *One is out of reach, and still nothing is added*
+
+  The condition is enough and not necessary. Let $M$ be the group of the fractions whose denominator in lowest terms is not divisible by the square of a prime number, as a module over $\mathbb Z$. An additive map $u:M\to\mathbb Z$ satisfies $u(x)=0$ for all $x\in M$. For if $x=\frac ab$ and $p$ is a prime number that does not divide $b$, then $\frac xp\in M$ and $u(x)=p\,u(\frac xp)$, so $u(x)$ is divisible by infinitely many prime numbers. On the other hand every additive map $f:M\to M$ is multiplication by the number $c=f(1)$. If $p$ divided the denominator of $c$, then $f(\frac1p)=\frac cp$ would have a denominator divisible by $p^2$. So $c$ is an integer, and every additive map of $M$ is multiplication by an integer.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.scalars.one-module
+  capability: compare
+  reason: Its condition is that values of linear maps to the ring add up to one.
+relations:
+- relation: illuminates
+  target: ring.noncomm.false-double
+  reason: The triangular matrices there are seen here as a module whose maps to the ring cannot reach one.
+parts:
+- id: a-sum-is-needed
+  title: A sum is needed
+- id: one-is-out-of-reach-and-there-are-too-many-scalars
+  title: One is out of reach, and there are too many scalars
+- id: one-is-out-of-reach-and-still-nothing-is-added
+  title: One is out of reach, and still nothing is added
+lean:
+  path: lean/Arche/Lessons/Next/N9Scalars/ReachingOne.lean
+  declaration: Arche.Lessons.Next.N9Scalars.ReachingOne.reaching_one
+  scope: 'All three parts, by the steps of the prose, over every field K. All matrices: every value of a linear
+    map to the ring has rank at most 1, the two column maps reach 1, and the map that keeps only the multiples of
+    e_1 commutes with all linear maps but is not additive. Triangular matrices: the first column of every value
+    is 0, so no sum of values is 1, and E_21 commutes with all linear maps but acts as no triangular matrix. Fractions
+    with squarefree denominators: additive maps to Z are 0, and every additive map of M is multiplication by exactly
+    one integer, f(1). Rows and columns are numbered from 0.'

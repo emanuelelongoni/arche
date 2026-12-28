@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof B of the number and length of the cycles of $c^m$ (part 2 without the displayed formula): the cycle permutes the cycles of its own power.**
+  **Proof of the number and length of the cycles of $c^m$ (part 2 without the displayed formula): the cycle permutes the cycles of its own power.**
 
   *Idea.* The cycle $c$ commutes with $c^m$, so it carries each cycle of $c^m$ onto another cycle of $c^m$, and it moves round all of its support. So all cycles of $c^m$ on the support have one length $L$. Then $L$ is the order of $c^m$, which is known to be $k/d$.
 
@@ -36,12 +36,20 @@ annotations:
 requires:
 - atom: grp.permutations.cycle
   capability: apply
-  reason: Use that the cycle permutes all of its listed points cyclically and therefore has order equal
-    to its length.
+  reason: Use that the cycle permutes all of its listed points cyclically and therefore has order equal to its length.
 - atom: grp.permutations.orbits-of-a-permutation
   capability: apply
-  reason: Interpret least positive return times as orbit sizes and transport the orbit under powers by
-    the original cycle.
+  reason: Interpret least positive return times as orbit sizes and transport the orbit under powers by the original
+    cycle.
 - atom: grp.foundations.order-of-power
   capability: apply
   reason: Calculate the common orbit length as the order of the power of the cycle.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermCycles/Powers.lean
+  declaration: Arche.Lessons.CertFour.PermCycles.Powers.sigmaPermutesTheCyclesOfItsPower
+  scope: 'For a k-cycle c in S_n, k ≥ 2, with entries a_i indexed modulo k, and an integer m: the orbits of c^m
+    on the entries are gcd(k,m) in number, they cover the entries, and each has k/gcd(k,m) points, fixed points
+    counted as orbits of size one. The proof shows that c, which commutes with c^m, carries orbits of c^m onto each
+    other, so that they have one size, that this size is the order of c^m, that this order is k/gcd(k,m) by Mathlib''s
+    formula for the order of a power, and divides k by it (Archē lemmas in Permutations.OrderAndCycleType). The
+    cycles are given as orbits, as the prose identifies them.'

@@ -1,0 +1,16 @@
+id: logic.finite.false-exchange
+kind: refuted-claim
+cluster: logic-finite
+status: draft
+title: Is the opposite of a guess again a guess?
+gist: Exchanging accepting and other states, as for deterministic automata, but for an automaton that may guess.
+body: Let a nondeterministic automaton accept the language $L$. If one exchanges the accepting and the other states,
+  the new automaton accepts $\Sigma^*\setminus L$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.automata.automaton
+  capability: read
+  reason: Know when a nondeterministic automaton accepts a word.

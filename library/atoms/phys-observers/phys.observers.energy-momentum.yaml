@@ -1,0 +1,22 @@
+id: phys.observers.energy-momentum
+kind: statement
+cluster: phys-observers
+status: draft
+title: Energy for everyone gives momentum
+gist: If all steady observers find the same loss of kinetic energy, then mass and momentum are conserved.
+body: |-
+  Let $V$ be a real vector space with a scalar product, not $0$. Before an encounter there are finitely many bodies with the masses $m_1,\dots,m_n>0$ and the velocities $v_1,\dots,v_n\in V$. Afterwards there are bodies with the masses $m'_1,\dots,m'_k>0$ and the velocities $v'_1,\dots,v'_k$. For an observer who adds the velocity $u\in V$ to all velocities the kinetic energies are
+  $$E(u)=\sum_i\tfrac12m_i|v_i+u|^2,\qquad E'(u)=\sum_j\tfrac12m'_j|v'_j+u|^2.$$
+  The following are equivalent.
+
+  (a) The loss $E(u)-E'(u)$ is the same number for all $u\in V$.
+
+  (b) $\sum_im_i=\sum_jm'_j$ and $\sum_im_iv_i=\sum_jm'_jv'_j$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: phys.observers.galilei
+  capability: read
+  reason: A steady change of observer adds one and the same velocity to all velocities.

@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof B of (i) ⇒ (ii): the multiplication map, all at once.**
+  **Proof of (i) ⇒ (ii): the multiplication map, all at once.**
 
   *Idea.* Independence makes the $H_i$ commute in pairs, so $\mu$ is a homomorphism, and it says exactly that the kernel of $\mu$ is trivial.
 
@@ -49,3 +49,12 @@ requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Use that every factor lies in the image and together they generate G.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ProductsDirect5/KernelByIndependence.lean
+  declaration: Arche.Lessons.GroupProofs.ProductsDirect5.KernelByIndependence.multiplication_isomorphism
+  scope: 'For independent normal subgroups H_1, ..., H_n that generate a group G (any group; n = 0 is included),
+    the map to the ordered product h_1 ... h_n is an isomorphism from the direct product onto G. The proof follows
+    the text: distinct members commute because they meet trivially, the factors of the second product are moved
+    left one at a time, factors equal to the identity are deleted and a product of non-identity elements of distinct
+    members is not the identity, and the image contains every H_i. The cited lemma on non-trivial products is proved
+    here too; that normal subgroups meeting trivially commute is taken from Mathlib.'

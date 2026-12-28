@@ -1,0 +1,27 @@
+id: x.comb.pairs.lie
+kind: problem
+cluster: comb-pairs
+status: draft
+title: A place that does not tell the truth
+gist: Run the procedure with offers for three applicants, find all stable matchings, and find out whether a place
+  can gain by a lie.
+body: |-
+  Three applicants $1,2,3$ and three places $x,y,z$ have the preferences
+
+  - $1$: $x,y,z$; $2$: $x,y,z$; $3$: $y,x,z$;
+  - $x$: $3,1,2$; $y$: $1,3,2$; $z$: $1,2,3$.
+
+  (a) The applicants ask, as in the proof of [[comb.order.stable]]. Which applicant does each place get? Which bijections are stable?
+
+  (b) The place $x$ wants the applicant $3$. Can it get this applicant by naming a false order of preference, while all others name the true ones?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.order.stable
+  capability: apply
+  reason: The procedure of its proof is used.
+cue: named
+difficulty:
+- idea

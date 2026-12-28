@@ -1,0 +1,101 @@
+.faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+}
+.sums .sums__goal {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2;
+}
+.sums .sums__bar {
+  fill: color-mix(in srgb, var(--canopy) 72%, var(--air));
+}
+.page .sums text {
+  text-anchor: middle;
+  font-size: 17px;
+}
+.terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0 14px;
+  font-feature-settings: "lnum";
+}
+.terms > span {
+  min-width: 2.6em;
+  padding: 3px 6px 5px;
+  text-align: center;
+  background: var(--air-2);
+  border-radius: 5px;
+}
+.terms small {
+  display: block;
+  font-size: 0.68em;
+  color: var(--ink-3);
+}
+.terms .terms__now {
+  background: #f3cf9f;
+}
+.terms .terms__from {
+  background: #cfe0cf;
+}
+.coins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.coins button {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  font: inherit;
+  color: var(--ink-3);
+  background: none;
+  border: 1.5px dashed var(--ink-4);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.coins button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--air-2);
+  border: 2px solid var(--canopy);
+}
+.share {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 18px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.share .choose {
+  margin: 0;
+  justify-self: start;
+}
+.plane .plane__phi {
+  stroke: var(--canopy);
+  stroke-width: 1.6;
+}
+.plane .plane__psi {
+  stroke: var(--other);
+  stroke-width: 1.6;
+}
+.plane .plane__grid {
+  fill: var(--ink-5);
+}
+.plane .plane__side {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-dasharray: 3 4;
+}
+.plane .plane__part {
+  fill: var(--field);
+  stroke: var(--ink-2, var(--ink));
+  stroke-width: 2;
+}
+.page .plane text {
+  font-size: 18px;
+  text-anchor: middle;
+}

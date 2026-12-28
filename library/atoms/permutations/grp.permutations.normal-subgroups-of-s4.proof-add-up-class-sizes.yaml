@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof A of the lists of normal subgroups: add up class sizes.**
+  **Proof of the lists of normal subgroups: add up class sizes.**
 
   *Idea.* A normal subgroup is a union of classes containing $\lbrace e \rbrace$, of an order dividing the order of the group. Few sums of class sizes pass that test.
 
@@ -23,17 +23,17 @@ source:
   last: 295
 cited_uses:
 - atom: grp.permutations.eg-class-splitting-a4
-  citation: '[[grp.permutations.eg-conjugacy-classes-of-s4]], [[grp.permutations.eg-class-splitting-a4]],
-    [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.klein-four-in-s4]].'
+  citation: '[[grp.permutations.eg-conjugacy-classes-of-s4]], [[grp.permutations.eg-class-splitting-a4]], [[grp.permutations.normal-iff-union-of-classes]],
+    [[grp.permutations.klein-four-in-s4]].'
 - atom: grp.permutations.eg-conjugacy-classes-of-s4
-  citation: '[[grp.permutations.eg-conjugacy-classes-of-s4]], [[grp.permutations.eg-class-splitting-a4]],
-    [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.klein-four-in-s4]].'
+  citation: '[[grp.permutations.eg-conjugacy-classes-of-s4]], [[grp.permutations.eg-class-splitting-a4]], [[grp.permutations.normal-iff-union-of-classes]],
+    [[grp.permutations.klein-four-in-s4]].'
 - atom: grp.permutations.klein-four-in-s4
-  citation: '[[grp.permutations.eg-conjugacy-classes-of-s4]], [[grp.permutations.eg-class-splitting-a4]],
-    [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.klein-four-in-s4]].'
+  citation: '[[grp.permutations.eg-conjugacy-classes-of-s4]], [[grp.permutations.eg-class-splitting-a4]], [[grp.permutations.normal-iff-union-of-classes]],
+    [[grp.permutations.klein-four-in-s4]].'
 - atom: grp.permutations.normal-iff-union-of-classes
-  citation: '[[grp.permutations.eg-conjugacy-classes-of-s4]], [[grp.permutations.eg-class-splitting-a4]],
-    [[grp.permutations.normal-iff-union-of-classes]], [[grp.permutations.klein-four-in-s4]].'
+  citation: '[[grp.permutations.eg-conjugacy-classes-of-s4]], [[grp.permutations.eg-class-splitting-a4]], [[grp.permutations.normal-iff-union-of-classes]],
+    [[grp.permutations.klein-four-in-s4]].'
 proves: grp.permutations.normal-subgroups-of-s4
 scope_review: reconciled
 references:
@@ -64,3 +64,12 @@ requires:
 - atom: grp.permutations.klein-four-in-s4
   capability: apply
   reason: Identify the candidate of order four with the actual normal Klein four subgroup.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSmall/NormalS4.lean
+  declaration: Arche.Lessons.CertFour.PermSmall.NormalS4.byClassSizes
+  scope: 'A subgroup of S4 is normal iff it is {e}, V, A4 or S4; a subgroup of A4 is normal iff it is {e}, V or
+    A4; both lists are strictly increasing chains. The Lean proof follows the atom: |N| is 1 plus a sum of some
+    of 3, 8, 6, 6 (for A4 of 3, 4, 4) and divides 24 (12), which leaves four (three) choices of classes, and these
+    give the listed subgroups; conversely each of them is a union of classes, since membership depends only on the
+    cycle type. The class tables come from the splitting criterion in Shared.lean (Arche''s ClassSplitting and Mathlib''s
+    centralizer_le_alternating_iff) and Mathlib''s count by cycle type.'

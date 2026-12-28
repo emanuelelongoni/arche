@@ -3,7 +3,7 @@ kind: proof
 cluster: free
 status: draft
 body: |-
-  **Proof B of statement 1: read off the reduced form.**
+  **Proof of statement 1: read off the reduced form.**
 
   *Idea.* In a product of powers of different conjugates, the $b^{-n}$ at the end of one factor and the $b^{n'}$ at the start of the next combine to $b^{n' - n}$, which is not empty because $n' \ne n$. What remains is visibly a reduced word containing a letter $a$.
 
@@ -45,3 +45,12 @@ requires:
 - atom: grp.homs.conjugation-automorphism
   capability: apply
   reason: Expand a power of each conjugate into a conjugate of the corresponding power.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeGraphs1/ConjugatesReadOff.lean
+  declaration: Arche.Lessons.GroupProofs.FreeGraphs1.ConjugatesReadOff.conjugates_free_basis
+  scope: 'For two different symbols a and b of any set X, so in particular in F(a, b), the elements bⁿ a b⁻ⁿ with
+    n in ℤ are pairwise different and are a free basis of the subgroup they generate. This is statement 1, which
+    is what the proof proves. The proof follows the text: the word that is left after b⁻ⁿ and bⁿ'' are combined
+    is written down, it is reduced and contains a letter a or its inverse, and the word of length two gives distinctness.
+    The product is taken letter by letter instead of in blocks of powers; for equal neighbouring n nothing stands
+    between the letters a, and their signs agree.'

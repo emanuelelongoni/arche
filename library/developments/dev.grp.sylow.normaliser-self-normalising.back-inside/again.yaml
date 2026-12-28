@@ -1,0 +1,29 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: There and back
+  ask: Let $N$ be a normal subgroup of a finite group $G$, and $P$ a Sylow $p$-subgroup of $N$. Why is every element of $G$ a product of one in
+    $N$ and one that carries $P$ to itself?
+  say: An element $g$ carries $P$ to $gPg^{-1}$, which lies in $N$ and is a Sylow $p$-subgroup of $N$ again. So some $x$ in $N$ carries $P$ to
+    the same place. Then $y = x^{-1}g$ carries $P$ to itself, and $g = xy$.
+- part: No other elements of $p$-power order
+  ask: Let $S$ be a Sylow $p$-subgroup of a finite group. Why does an element outside $S$ whose order is a power of $p$ never carry $S$ to itself?
+  say: Suppose that it did, and let $T$ be the subgroup that it generates. Then the products $ts$ would form a $p$-subgroup larger than $S$. But
+    $S$ has the full power of $p$ for its order.
+- part: Once more the normaliser
+  ask: Let $S$ be a Sylow $p$-subgroup of a finite group $G$. Why is the normaliser of $S$ its own normaliser?
+  say: Let $g$ carry $H = N_G(S)$ to itself. Then $gSg^{-1}$ lies in $H$ and is a Sylow $p$-subgroup of $H$, as $S$ is. So some $h$ in $H$ carries
+    $S$ to it, and $h^{-1}g$ carries $S$ to itself. So $h^{-1}g$ lies in $H$, and so does $g$.
+- part: How large is it?
+  ask: In a finite group of known order, how do the number of Sylow $p$-subgroups and the normaliser of one of them, $S$, determine each other?
+    When is the normaliser as small as it can be?
+  say: The number is the index of the normaliser. The normaliser contains $S$, so the number is at most the index of $S$. It is equal to this
+    index exactly if the normaliser of $S$ is $S$ itself.
+- part: One prime tells about another
+  ask: Let $P$ be a Sylow $p$-subgroup of a finite group $G$. Suppose that $N_G(P)$ has only one Sylow subgroup $Q$ for another prime $q$, and
+    that $Q$ is large enough to be one of $G$. What follows, and why?
+  say: Every element of $N_G(P)$ carries $Q$ to a Sylow $q$-subgroup of $N_G(P)$, and there is only $Q$. So $N_G(P)$ lies in $N_G(Q)$. The numbers
+    of Sylow subgroups are the indices of these two, and so $n_q$ divides $n_p$.
+- part: A sharper congruence
+  ask: Let a Sylow $p$-subgroup $S$ of a finite group act by conjugation on the others. How large is the orbit of $R$, and when does this give
+    more than $n_p \equiv 1$ modulo $p$?
+  say: 'What keeps $R$ in its place is $S \cap R$, so the orbit has $[S : S \cap R]$ members. If this is at least $p^j$ for every $R$ other than
+    $S$, then $n_p$ is $1$ modulo $p^j$. The converse is false.'

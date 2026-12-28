@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof B of part 2: a maximal abelian subgroup is its own orthogonal.**
+  **Proof of part 2: a maximal abelian subgroup is its own orthogonal.**
 
   *Idea.* For a maximal abelian subgroup $M$, the subgroup $L = M/Z$ of $A = G/Z$ equals its own orthogonal. Duality for finite abelian groups makes $[A : L^\perp] = \lvert L \rvert$, so $[A : L] = \lvert L \rvert$.
 
@@ -40,11 +40,19 @@ annotations:
 requires:
 - atom: grp.nilpotent.class-two-commutator-pairing
   capability: apply
-  reason: An abelian subgroup containing the centre is isotropic for the pairing, and maximality makes
-    it equal to its orthogonal complement.
+  reason: An abelian subgroup containing the centre is isotropic for the pairing, and maximality makes it equal
+    to its orthogonal complement.
 - atom: grp.abelian.dual-group
   capability: apply
   reason: The finite nondegenerate pairing identifies the quotient group with its dual.
 - atom: grp.abelian.annihilator-correspondence
   capability: apply
   reason: The index of an annihilator equals the size of the original subgroup, yielding the square index.
+lean:
+  path: lean/Arche/Lessons/Nilpotent/CentreIndexSquare.lean
+  declaration: Arche.Lessons.Nilpotent.CentreIndexSquare.maximal_abelian_subgroup_is_lagrangian
+  scope: 'The statement that this proof proves, grp.nilpotent.maximal-abelian-square-central-index, with M maximal
+    among all abelian subgroups of G. The proof follows the text: M is its own centraliser, homomorphisms into the
+    cyclic group G'' are counted as characters (with values in the non-zero complex numbers, where the text uses
+    the circle; the number of characters is Mathlib''s), and the restriction map is surjective by that count, so
+    L = M/Z(G) has index equal to its order.'

@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof B of part 2 (the order is $p^{1+2n}$): a maximal abelian subgroup sits exactly half way.**
+  **Proof of part 2 (the order is $p^{1+2n}$): a maximal abelian subgroup sits exactly half way.**
 
   *Idea.* Take an abelian subgroup $A$ that is as large as possible. Commutation pairs $G/A$ with $A/Z$, and each of the two embeds in the group of homomorphisms from the other to $Z$. A vector space and its space of functionals have the same size, so $|G/A| = |A/Z|$.
 
@@ -49,11 +49,19 @@ requires:
   reason: The product commutator identities make every pairing against a fixed element a homomorphism.
 - atom: grp.pgroups.elementary-abelian
   capability: apply
-  reason: Both quotients are vector spaces, so the sets of homomorphisms to a group of order p have the
-    same size as their respective domains.
+  reason: Both quotients are vector spaces, so the sets of homomorphisms to a group of order p have the same size
+    as their respective domains.
 - atom: grp.pgroups.frattini-of-p-group
   capability: apply
   reason: The entire central quotient is elementary abelian, and so are its subgroups and quotients.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Kernels of the two pairing maps identify the mutually embedded quotients.
+lean:
+  path: lean/Arche/Lessons/PGroups/ExtraspecialMaximalAbelian.lean
+  declaration: Arche.Lessons.PGroups.ExtraspecialMaximalAbelian.maximalAbelian
+  scope: 'The whole statement grp.pgroups.extraspecial-order-and-maximal-abelian-size, for every maximal abelian
+    subgroup A of an extraspecial p-group: Z(G) lies in A, G/A and A/Z(G) both have order p^n with n at least 1,
+    the order of G is p^(1+2n) and that of A is p^(n+1). The existence of such an A is proved too. The proof has
+    the five steps of the prose, with the two homomorphisms g to [.,g] and a to [a,.] and the count of the homomorphisms
+    from an elementary abelian group to a group of order p; it does not use the symplectic basis.'

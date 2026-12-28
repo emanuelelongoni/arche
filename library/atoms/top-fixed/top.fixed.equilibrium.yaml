@@ -1,0 +1,28 @@
+id: top.fixed.equilibrium
+kind: statement
+cluster: top-fixed
+status: draft
+title: One eigenvalue with a positive real part spoils stability
+gist: If the derivative of a continuously differentiable law of motion at a resting point has an eigenvalue with
+  a positive real part, the resting point is not stable.
+body: Let $n\ge1$, let $U\subseteq\mathbb R^n$ be open, let $f:U\to\mathbb R^n$ be continuously differentiable,
+  and let $p\in U$ with $f(p)=0$. If the matrix $A=Df(p)$ has an eigenvalue with a positive real part, then $p$
+  is not a stable equilibrium of $x'=f(x)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.fixed.eigenvalues
+  capability: read
+  reason: Know what one eigenvalue outside the unit circle does to a map.
+- atom: ana.plane-flows.flow
+  capability: read
+  reason: Know solutions, equilibria and when an equilibrium is stable.
+relations:
+- relation: generalises
+  target: ana.plane-flows.instability
+  reason: There the same is proved in the plane.
+- relation: contrasts-with
+  target: ana.ode.linearise
+  reason: There all real parts are negative, and the equilibrium is stable.

@@ -1,0 +1,22 @@
+id: top.finite.standing-still
+kind: statement
+cluster: top-finite
+status: draft
+title: Which sequences of ultrafilters converge?
+gist: In a space of all ultrafilters only the sequences that finally stand still converge, although the space is
+  compact and may be infinite.
+body: Let $X$ be a set and $\beta X$ the space of all ultrafilters on $X$, with the sets $\widehat A=\{\mathcal
+  U:A\in\mathcal U\}$ for $A\subseteq X$ as a base. A sequence $\mathcal U_1,\mathcal U_2,\dots$ in $\beta X$ converges
+  to $\mathcal U$ if and only if $\mathcal U_k=\mathcal U$ for all large $k$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.metrisation.ultrafilters
+  capability: read
+  reason: The sets of ultrafilters that contain a given set are a base of the topology.
+relations:
+- relation: generalises
+  target: x.top.metrisation.no-limits
+  reason: There the terms are old points, and here they may be any ultrafilters.

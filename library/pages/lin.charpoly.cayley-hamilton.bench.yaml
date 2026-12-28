@@ -1,0 +1,45 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: R
+  says: 'the entries commute with each other: $ab = ba$'
+- id: D
+  says: $\chi_A(t)$ is the *determinant* of $tI - A$
+- id: S
+  says: the matrix that is put into $\chi_A$ is $A$ itself
+lines:
+- says: There is a matrix $B(t)$ of polynomials in $t$ with $(tI - A)B(t) = \chi_A(t)\,I$, the adjugate of $tI - A$.
+  uses: [R, D]
+- says: Its entries have degree at most $n - 1$. So $B(t) = B_0 + B_1t + \dots + B_{n-1}t^{n-1}$.
+  uses: [1]
+- says: 'Compare the coefficients of $t^i$: $B_{i-1} - AB_i = c_iI$ for $i = 0, \dots, n$, with $B_{-1} = B_n = 0$ and $c_n
+    = 1$.'
+  uses: [2]
+- says: Multiply this from the left by the $i$-th power of the matrix that is put in, and add. On the right stands what
+    we want to know.
+  uses: [3]
+- says: On the left everything cancels, since the terms are $A^iB_{i-1} - A^{i+1}B_i$.
+  uses: [4, S]
+- says: So $\chi_A(A) = 0$.
+  uses: [4, 5]
+without:
+  R:
+    instead: the entries lie in a ring in which $ab$ and $ba$ may differ
+    stands: []
+    why: The first line falls. What a determinant is depends now on the order of the factors, and the adjugate no longer
+      does what it did.
+    example: Let $A$ have the entries $a, d$ on the diagonal and $0$ elsewhere, with $ad \ne da$. Put $A$ into $t^2 - (a
+      + d)t + ad$. The first entry of the result is $a^2 - (a + d)a + ad = ad - da$, and this is not $0$.
+  D:
+    instead: some other number is formed from $tI - A$, for instance with plus signs only
+    stands: []
+    why: The first line falls. The adjugate belongs to the determinant. For another function of the entries there need not
+      be any such $B(t)$.
+    example: Take the rows $(0, 1)$ and $(1, 0)$, and in place of $ad - bc$ calculate $ad + bc$. For $tI - A$ this gives
+      $f(t) = t^2 + 1$. But $A^2 = I$, so $f(A) = 2I$.
+  S:
+    instead: some other matrix $C$ of the same size may be put in
+    stands: [1, 2, 3, 4]
+    why: The fifth line falls. Now the terms are $C^iB_{i-1} - C^iAB_i$, and a term with $C^iA$ meets one with $C^{i+1}$.
+      They need not cancel.
+    still: The first four lines speak of $A$ and its polynomial, or of any matrix that one puts in.
+    example: For $A = I$ of size two, $\chi_A(t) = (t - 1)^2$. Put in $C = 0$. The result is $I$.

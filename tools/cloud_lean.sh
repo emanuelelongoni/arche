@@ -2,7 +2,7 @@
 # Make Lean and the pinned Mathlib ready on a fresh Linux machine, for example a Claude Code cloud session.
 #
 #   bash tools/cloud_lean.sh            inside a checkout: installs what is missing, then links the packages
-#   curl -sSfL <raw URL of this file> | bash -s -- <branch>     as an environment's setup script, before a checkout exists
+#   (cd arche && bash tools/cloud_lean.sh) || true              as an environment's setup script, which runs beside the checkout
 #
 # The packages live in $ARCHE_LEAN (default /opt/arche-lean), so a cached environment keeps them.
 # Hosts needed: github.com and its download hosts, and cache.mathlib.org.
@@ -32,6 +32,10 @@ fi
 grep -qs '.elan/bin' "$HOME/.bashrc" || echo 'export PATH="$HOME/.elan/bin:$PATH"' >> "$HOME/.bashrc"
 elan toolchain list | grep -q "${toolchain##*:}" || { say "installing $toolchain"; elan toolchain install "$toolchain" || fail "toolchain"; }
 python3 -c 'import yaml' 2>/dev/null || python3 -m pip install -q --break-system-packages pyyaml pytest 2>/dev/null || python3 -m pip install -q pyyaml pytest || say "install pyyaml by hand"
+
+# the fence for building and checking outside libraries (tools/lean_library.py, tools/lean_outside.py)
+command -v bwrap >/dev/null || { [ "$(id -u)" = 0 ] && command -v apt-get >/dev/null &&
+  { apt-get update && apt-get install -y bubblewrap; } >/dev/null 2>&1; } || say "no bubblewrap: outside libraries are built without a fence"
 
 work=$STORE/lean
 mkdir -p "$work/.lake/packages"

@@ -1,0 +1,38 @@
+id: geo.quotient-surfaces.three-chains
+kind: statement
+cluster: geo-quotient-surfaces
+status: draft
+title: Three chains of lines on one line in the middle
+gist: Over the three special points of the divided sphere lie three chains, and their lengths are the three numbers of
+  the solid.
+body: |-
+  Let $G$ be a finite subgroup of $SU(2)$ that contains $-e$, let $N=\frac12|G|$, and let $O_1,\ldots,O_k$ with the numbers $n_1,\ldots,n_k$ be its orbits of poles, as in [[geo.quotient-surfaces.poles]].
+
+  (a) $\mathbb C^2/G$ has a resolution $\pi:X\to\mathbb C^2/G$ whose lines are a line $E_0$ and, for each $j$, lines $E_{j,1},\ldots,E_{j,n_j-1}$. The following lines cross, and no others have a common point:
+  - $E_{j,m}$ and $E_{j,m+1}$ for $1\le m\le n_j-2$,
+  - $E_{j,n_j-1}$ and $E_0$.
+
+  (b) So if there are three orbits of poles, the net has three arms, and if one counts the knots of each arm together with the middle knot $E_0$, their numbers are $n_1,n_2,n_3$. For $(2,2,n)$ it is $D_{n+2}$, and for $(2,3,3)$, $(2,3,4)$, $(2,3,5)$ it is $E_6$, $E_7$, $E_8$. If $G$ is cyclic, the net is a chain with $|G|-1$ knots, $A_{|G|-1}$.
+
+  (c) Let $F\ne0$ be a polynomial that does not change under $G$. Its order along $E_0$ is $\frac d2$, where $d$ is the least degree of its monomials. Let $p\in O_j$ and $n=n_j$, and let $x,y$ be the coordinates of an orthonormal basis whose first vector lies in $p$. The order of $F$ along $E_{j,m}$ is the least value of
+  $$\frac{ma+(2n-m)b}{2n}$$
+  for the monomials $x^ay^b$ of $F$. If $F$ is homogeneous of degree $d$ and has at $p\in\mathbb P^1$ a zero of multiplicity $e$, this is
+  $$e+\frac{m(d-2e)}{2n}.$$
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+requires:
+- atom: geo.quotient-surfaces.poles
+  capability: read
+  reason: Know the orbits of poles and their numbers.
+- atom: geo.quotient-surfaces.orbit-surface
+  capability: read
+  reason: Know what a resolution, its net and orders are.
+- atom: grp.root-systems.extended
+  capability: read
+  reason: Know the diagrams with three arms.
+relations:
+- relation: uses
+  target: geo.quotient-surfaces.chain
+  reason: Each special point of the divided sphere carries a corner of this kind.

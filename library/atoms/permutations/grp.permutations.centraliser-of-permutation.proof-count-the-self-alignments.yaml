@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof A of the centraliser formula: write $\tau$ under itself.**
+  **Proof of the centraliser formula: write $\tau$ under itself.**
 
   *Idea.* $\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$, that is, when relabelling $\tau$ by $\sigma$ gives $\tau$ back. Such a relabelling must carry each cycle onto a cycle of the same length, starting anywhere on it. Count the choices.
 
@@ -24,17 +24,17 @@ source:
   last: 263
 cited_uses:
 - atom: grp.cosets.centraliser
-  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1}
-    = \tau$), [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
+  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$),
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
 - atom: grp.permutations.conjugation-relabels
-  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1}
-    = \tau$), [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
+  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$),
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
 - atom: grp.permutations.cycle-decomposition
-  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1}
-    = \tau$), [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
+  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$),
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
 - atom: grp.permutations.disjoint-permutations-commute
-  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1}
-    = \tau$), [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
+  citation: '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$),
+    [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
 proves: grp.permutations.centraliser-of-permutation
 scope_review: reconciled
 references:
@@ -44,21 +44,32 @@ references:
 - grp.permutations.disjoint-permutations-commute
 annotations:
   uses_note:
-  - '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$),
-    [[grp.permutations.conjugation-relabels]], [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
+  - '[[grp.cosets.centraliser]] ($\sigma$ commutes with $\tau$ exactly when $\sigma\tau\sigma^{-1} = \tau$), [[grp.permutations.conjugation-relabels]],
+    [[grp.permutations.cycle-decomposition]], [[grp.permutations.disjoint-permutations-commute]].'
   packaging:
   - 'Direct: a description of the set, then a count by successive choices.'
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: A permutation commuting with $\tau$ carries cycles of $\tau$ to cycles of the same length. One chooses
+    which cycle goes to which, then where each one starts, and multiplies the numbers of choices.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.conjugation-relabels
   capability: apply
   reason: Read the renamed cycles of the conjugate, including fixed points.
 - atom: grp.permutations.cycle-decomposition
   capability: apply
-  reason: Use uniqueness of the decomposition to match cycles up to rotations and permutations of equal
-    lengths.
+  reason: Use uniqueness of the decomposition to match cycles up to rotations and permutations of equal lengths.
 - atom: grp.cosets.centraliser
   capability: apply
   reason: Equate the centralising condition with equality to the conjugate.
 - atom: grp.permutations.disjoint-permutations-commutation
   capability: apply
   reason: Describe powers of the individual rotations as independent commuting products.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsConjugacy1/Align.lean
+  declaration: Arche.Lessons.Astra.PermutationsConjugacy1.Align.certificate
+  scope: Uses the existing cycle-coordinate bijection including singleton orbits. For every written ordering identifies
+    the generated rotation group and the position-preserving shuffles, counts them and proves unique factorisation.
+    Counts the centraliser via their product, including absent lengths.

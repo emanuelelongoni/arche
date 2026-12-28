@@ -1,0 +1,22 @@
+id: fld.radical.one-root-is-enough
+kind: statement
+cluster: fld-radicals
+status: draft
+title: A formula for one root is a formula for all
+gist: If one root of an irreducible equation can be reached with root signs, then all its roots can.
+body: |-
+  Let $K$ be a field of characteristic $0$, let $f$ be an irreducible polynomial over $K$, and let $K=K_0\subseteq K_1\subseteq\cdots\subseteq K_m$ be fields with $K_i=K_{i-1}(a_i)$ and $a_i^{n_i}\in K_{i-1}$ for some $n_i\ge1$. If $K_m$ contains a root of $f$, then $f$ is solvable by radicals.
+
+  So if the group of an irreducible equation is not solvable, not even one of its roots can be written with radicals.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.radicals
+  capability: read
+  reason: What it means to be solvable by radicals.
+relations:
+- relation: illuminates
+  target: fld.galois.radicals
+  reason: The definition there asks for all roots at once.

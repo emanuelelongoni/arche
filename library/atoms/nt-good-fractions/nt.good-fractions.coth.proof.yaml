@@ -1,0 +1,65 @@
+id: nt.good-fractions.coth.proof
+kind: proof
+cluster: nt-good-fractions
+status: draft
+title: Euclid's algorithm with integrals
+gist: A sequence of positive integrals satisfies the same recursion as the remainders in Euclid's algorithm.
+body: |-
+  *The idea*
+
+  In Euclid's algorithm $r_{n-1}=a_nr_n+r_{n+1}$ with positive numbers that decrease. Here integrals $K_n$ take the place of the remainders.
+
+  *The argument*
+
+  Let $c=\frac1s$, let
+  $$K_n=\frac{c^n}{2^n\,n!}\int_{-1}^1(1-t^2)^ne^{ct}\,dt\qquad(n\ge0),$$
+  and $K_{-1}=2s\cosh c$. All these numbers are positive.
+
+  *Step 1.* For all $n\ge0$ we have $K_{n-1}=(2n+1)s\,K_n+K_{n+1}$. For $n=0$ we have $K_0=2s\sinh c$. Integrating by parts twice gives $\int_{-1}^1(1-t^2)e^{ct}dt=4s^2\cosh c-4s^3\sinh c$, so $K_1=2s\cosh c-2s^2\sinh c=K_{-1}-sK_0$. For $n\ge1$ let $J_n=\int_{-1}^1(1-t^2)^ne^{ct}dt$. The second derivative of $(1-t^2)^{n+1}$ is
+  $$4n(n+1)(1-t^2)^{n-1}-2(n+1)(2n+1)(1-t^2)^n.$$
+  The function and its first derivative are $0$ at $\pm1$. So integrating by parts twice gives $c^2J_{n+1}=4n(n+1)J_{n-1}-2(n+1)(2n+1)J_n$. Multiply by $\frac{c^{n-1}}{2^{n+1}(n+1)!}$. This is $K_{n+1}=K_{n-1}-(2n+1)s\,K_n$.
+
+  *Step 2.* The partial quotients of $\coth c=\frac{K_{-1}}{K_0}$ are $s,3s,5s,\ldots$ Let $x_n=\frac{K_{n-1}}{K_n}$. By the first step $x_n=(2n+1)s+\frac1{x_{n+1}}$, and so $x_n>(2n+1)s\ge1$ for every $n\ge0$. So $0<\frac1{x_{n+1}}<1$, the greatest integer below $x_n$ is $(2n+1)s$, and $x_{n+1}$ is the next complete quotient.
+
+  *Step 3.* The numbers $\coth\frac1s$, $e$ and $e^2$ are irrational, and none is a root of a quadratic polynomial with integer coefficients. The digits of $\coth\frac1s$ do not end, so it is irrational by [[nt.digits.euclid]]. They grow, so they are not periodic from any place on. Use [[nt.units.periodic]]. If $e^{2/s}$ were rational or a root of a quadratic polynomial with integer coefficients, then so would be $\frac{e^{2/s}+1}{e^{2/s}-1}$. For $s=2$ and $s=1$ this concerns $e$ and $e^2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.good-fractions.coth
+requires:
+- atom: nt.units.periodic
+  capability: apply
+  reason: Digits that do not repeat belong to no quadratic number.
+- atom: nt.digits.euclid
+  capability: apply
+  reason: A rational number has only finitely many digits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all $n\ge0$ we have $K_{n-1}=(2n+1)s\,K_n+K_{n+1}$.
+  title: Three neighbouring integrals
+- id: s2
+  output: The partial quotients of $\coth c=\frac{K_{-1}}{K_0}$ are $s,3s,5s,\ldots$ Let $x_n=\frac{K_{n-1}}{K_n}$.
+  title: The digits
+  after:
+  - s1
+- id: s3
+  output: The numbers $\coth\frac1s$, $e$ and $e^2$ are irrational, and none is a root of a quadratic polynomial
+    with integer coefficients.
+  title: Irrational and not quadratic
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N5GoodFractions/Coth.lean
+  declaration: Arche.Lessons.Next.N5GoodFractions.Coth.coth
+  scope: 'For every integer s ≥ 1: coth(1/s) = (e^(2/s)+1)/(e^(2/s)-1), it is irrational, its n-th partial quotient
+    is (2n+1)s, its convergents tend to it, and it is no root of a quadratic polynomial with integer coefficients;
+    the digits 4n+2 and 2n+1 of the two examples; and e and e² are irrational and not quadratic. The route of the
+    prose: the integrals K_n, the recursion by integrating by parts twice (n = 0 apart), the quotients K_(n-1)/K_n
+    as complete quotients, and the certified theorem on periodic digits. That digits which do not end give an irrational
+    number is proved directly by decreasing denominators (Quotients.chain) instead of being taken from nt.digits.euclid.'

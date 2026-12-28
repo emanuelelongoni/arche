@@ -1,0 +1,74 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Numbers at the beginning
+  claim: Let f(x,y) = (x^2/100 + 199 y^2/100)/2. Steepest descent with exact line search from (100, 100/199) needs 688 steps
+    until |z|_A = sqrt(<z,Az>) first falls below a thousandth of its first value, and conjugate gradients from there reach the lowest point in
+    two steps.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericDescentNarrowValley1/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley1.Examples.valley
+    scope: "Explicit exact steepest descent, first crossing below one thousandth at step 688, and two conjugate gradient steps from the same start to the unique minimum."
+- id: m2
+  place: '"If x_* is the solution"'
+  claim: For a real symmetric A with Ax* = b and f(x) = <x,Ax>/2 - <b,x> one has f(x) = f(x*) + <x-x*, A(x-x*)>/2 for all
+    x. If all eigenvalues of A are positive, x* is the only lowest point.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericDescentNarrowValley1/Walk.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley1.Walk.solution
+    scope: "Quadratic identity for a symmetric real matrix and strict minimality under positive eigenvalues."
+- id: m3
+  place: '"if and only if <p, Aq> = 0"'
+  claim: Let <p, b-Ax> = 0. Then <p, b-A(x+tq)> = 0 for all real t if and only if <p,Aq> = 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericDescentNarrowValley1/Walk.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley1.Walk.conjugate
+    scope: "Persistence of residual orthogonality for every real step iff the directions are conjugate."
+- id: m4
+  place: '"Why is one correction enough?"'
+  claim: In the method of conjugate gradients with r_k != 0 the residual r_k satisfies <r_k, A p_i> = 0 for all i <= k-2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericDescentNarrowValley1/Residual.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley1.Residual.certificate
+    scope: "Krylov orthogonality for all reached iterates and i+2 ≤ k, including the terminating iterate."
+- id: m5
+  place: The example by hand
+  claim: For A with rows (2,1),(1,2) and b=(3,0) the method gives x1=(3/2,0), r1=(0,-3/2), p1=(3/4,-3/2), x2=(2,-1), and
+    A x2 = b.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericDescentNarrowValley1/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley1.Examples.byHand
+    scope: "Both conjugate-gradient updates from zero including step lengths, first residual and direction, second solution and its matrix product."
+- id: m6
+  place: '"in the worst case"'
+  claim: For a symmetric A with eigenvalues in [m,L], 0<m<L, one step of steepest descent with exact line search multiplies
+    |x-x*|_A by at most (kappa-1)/(kappa+1), kappa = L/m. If m and L are eigenvalues, there is a start for which equality
+    holds in every step.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericDescentNarrowValley1/Rate.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley1.Rate.certificate
+    scope: "In orthonormal eigenbasis error coordinates for any real symmetric matrix, prove the exact-search A-norm bound and an explicit nonzero endpoint trajectory attaining it at every step."
+- id: m7
+  place: Solution of "The lowest point stays the lowest"
+  claim: Let A be symmetric with positive eigenvalues, p_i nonzero with <p_i,Ap_j>=0 for i != j. Walking from x_0 along
+    p_0,...,p_(k-1), each time to the lowest point, ends at the only lowest point of f in x_0 + span(p_0,...,p_(k-1)).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericDescentNarrowValley1/Walk.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley1.Walk.walk
+    scope: "The endpoint of exact successive line minimisations is in the translated span and strictly beats every other point there."
+- id: m8
+  place: '"The best ones are Chebyshev''s", with its note'
+  claim: >-
+    Let 0 < m < L and k >= 1, let T_k be the Chebyshev polynomial of degree k and P(t) = T_k((L + m - 2t)/(L - m)) / T_k((L + m)/(L - m)). Then
+    P(0) = 1, and for every real polynomial Q of degree at most k with Q(0) = 1 the maximum of |Q| on [m, L] is at least the maximum of |P| on [m, L].
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericDescentNarrowValley3/Minimax.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericDescentNarrowValley3.Minimax.certificate
+    scope: "For all 0 < m < L and positive k, constructs the normalized Chebyshev polynomial, proves its value 1 at zero and compares attained absolute maxima with every eligible real polynomial by alternation and counting roots."

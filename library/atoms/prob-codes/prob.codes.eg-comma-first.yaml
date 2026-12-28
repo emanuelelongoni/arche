@@ -1,0 +1,40 @@
+id: prob.codes.eg-comma-first
+kind: example
+cluster: prob-codes
+status: draft
+title: Words that can be read without a comma
+gist: A code can be read in only one way although one of its words begins another, and four words of lengths one,
+  one, two, two cannot.
+body: |-
+  *Each word begins with a zero*
+
+  Take the words $0$, $01$ and $011$. Each of them begins the next one, so this is no prefix code. But each contains the letter $0$ only at its beginning. So a row of these words is read by cutting before each $0$. For example $0010110$ is $0\cdot01\cdot011\cdot0$, and there is no other way.
+
+  The lengths are $1,2,3$, and $\frac12+\frac14+\frac18=\frac78$. The prefix code $0,10,110$ has the same lengths. So one has not gained anything by the more cunning code.
+
+  *Four words that are too short*
+
+  Take the words $0,1,00,01$. As single words they are different. But $0100$ is $01\cdot00$ and also $0\cdot1\cdot00$. Here $\frac12+\frac12+\frac14+\frac14=\frac32$ is larger than $1$. So by [[prob.codes.mcmillan]] no other choice of four words with these lengths does better.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.source-coding
+  capability: read
+  reason: Prefix codes and their lengths.
+- atom: prob.codes.mcmillan
+  capability: read
+  reason: Codes in which each row of words can be read in only one way.
+parts:
+- id: each-word-begins-with-a-zero
+  title: Each word begins with a zero
+- id: four-words-that-are-too-short
+  title: Four words that are too short
+lean:
+  path: lean/Arche/Lessons/Next/N12Entropy/FewShorter.lean
+  declaration: Arche.Lessons.Next.N12Entropy.FewShorter.comma_first
+  scope: 'Both groups of words. The words 0, 01, 011 are no prefix code, and every row of them can be read in one
+    way only, by cutting before each 0; the row 0010110, the sum 7/8 and the prefix code 0, 10, 110 of the same
+    lengths are included. For 0, 1, 00, 01: the two readings of 0100, the sum 3/2, and by the certificate of prob.codes.mcmillan
+    no four words of these lengths can always be read.'

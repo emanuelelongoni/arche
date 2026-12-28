@@ -1,0 +1,39 @@
+id: grp.self.false-class-preserving.witness
+kind: witness
+cluster: grp-self
+status: draft
+title: Exchange all neighbours at once
+gist: On the permutations that move only finitely many numbers, exchanging infinitely many pairs acts on each element
+  like a conjugation from inside, but is none.
+body: |-
+  Let $F$ be the group of all permutations of $\{1,2,3,\dots\}$ that move only finitely many numbers. Let $\pi$ be the permutation that exchanges $1$ and $2$, $3$ and $4$, $5$ and $6$, and so on without end. It does not lie in $F$. If $x\in F$, then $\pi x\pi^{-1}$ moves only the images under $\pi$ of the numbers that $x$ moves, so it lies in $F$. Hence $f(x)=\pi x\pi^{-1}$ is an automorphism of $F$, and its inverse is itself.
+
+  *It keeps every class.* Let $x\in F$, and choose $k$ such that $x$ moves no number larger than $2k$. Let $\pi_k=(1\,2)(3\,4)\cdots(2k-1\ \,2k)\in F$. The permutations $\pi$ and $\pi_k$ agree on $\{1,\dots,2k\}$, and they send this set to itself. So $\pi x\pi^{-1}$ and $\pi_kx\pi_k^{-1}$ agree on this set, and both fix all larger numbers. Hence $f(x)=\pi_kx\pi_k^{-1}$ is a conjugate of $x$ in $F$.
+
+  *It is no conjugation.* Suppose that $f(x)=\sigma x\sigma^{-1}$ for all $x\in F$, with $\sigma\in F$. Choose an odd number $a$ such that $\sigma$ fixes $a$, $a+1$ and $a+2$, and let $x=(a\ \,a+2)$. Conjugation renames the points of a cycle ([[grp.permutations.conjugation-relabels]]), and the calculation is the same for permutations of an infinite set. So $\sigma x\sigma^{-1}=(a\ \,a+2)$, but $\pi x\pi^{-1}=(a+1\ \,a+3)$. This is a contradiction.
+
+  *Where the argument fails.* For each $x$ there is an element that does what $f$ does, but it depends on $x$. The larger the numbers are that $x$ moves, the longer $\pi_k$ must be, and no element of $F$ is long enough for all $x$.
+
+  *Remarks*
+
+  There are also finite groups with this property. The first were found by Burnside in 1913.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+refutes: grp.self.false-class-preserving
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating an exchange renames its two points.
+parts:
+- id: remarks
+  title: Remarks
+lean:
+  path: lean/Arche/Lessons/Next/N2Self/ClassPreserving.lean
+  declaration: Arche.Lessons.Next.N2Self.ClassPreserving.class_preserving
+  scope: The group F of permutations with finite support, the permutation π outside F, the automorphism f(x) = πxπ^-1
+    with f its own inverse, f(x) conjugate to x in F for every x, and f not a conjugation by an element of F; so
+    the general claim is false. The proof uses the finite products π_k and the transposition (a a+2), as in the
+    prose. The numbers start at 0 instead of 1, so the number a is even instead of odd. The remark on finite groups
+    and Burnside is not formalised.

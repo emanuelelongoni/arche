@@ -1,0 +1,20 @@
+id: prob.chance.fair-from-unfair
+kind: statement
+cluster: prob-chance
+status: draft
+title: A fair coin from an unfair one
+gist: Toss the coin twice, and begin again if both tosses agree. Nobody needs to know how unfair it is.
+body: |-
+  A coin shows heads with an unknown probability $p$, where $0<p<1$, and tails with the probability $q=1-p$. The tosses do not influence one another: a given word with $h$ heads and $t$ tails has the probability $p^hq^t$. Toss the coin in rounds of two tosses, and stop after the first round in which the two tosses are different. If this round is heads, tails, the result is $1$, and if it is tails, heads, the result is $0$.
+
+  (a) The probabilities of all possible ends have the sum $1$, and the results $1$ and $0$ have the probability $\frac12$ each.
+
+  (b) The expected number of tosses is $\frac1{pq}\ge4$, with equality only for $p=\frac12$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.discrete
+  capability: read
+  reason: The number of rounds has no bound, so the possible ends are countably many.

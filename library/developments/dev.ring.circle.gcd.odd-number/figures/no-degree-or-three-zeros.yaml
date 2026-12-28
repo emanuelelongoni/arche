@@ -1,0 +1,50 @@
+# Two proofs that sin t cos t and sin t (cos t + sin t - 1) have no greatest common divisor.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal: two functions have no greatest common divisor. Left stem: it would have a degree, and no degree fits. Right stem: the two functions
+  have three common zeros, and a common divisor can take only two of them, because every function in T has an even number of zeros on the circle. This last statement
+  has two stems of its own: zeros off the circle come in pairs, and after one turn the sign is back.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. The degrees show that there is no greatest common divisor. The zeros also show why, and that their number is even can again be seen in two ways.'
+height: {wide: 716, narrow: 800}
+ground: {wide: 578, narrow: 652}
+rooms:
+  goal:
+    text: '$f$ and $g$ have no<br>greatest common divisor'
+    wide: [50, 50, 42, 78]
+    narrow: [50, 50, 74, 80]
+    tone: goal
+  degrees:
+    text: 'It would have<br>a degree, and<br>none fits'
+    wide: [19, 300, 26, 112]
+    narrow: [19, 330, 34, 116]
+  zeros:
+    text: 'Three zeros are common,<br>and a divisor takes<br>only two of them'
+    wide: [68, 204, 42, 106]
+    narrow: [69, 204, 58, 112]
+  even:
+    text: 'The number of zeros<br>on the circle is even'
+    wide: [68, 358, 42, 80]
+    narrow: [71, 368, 56, 88]
+    tone: shared
+  pairs:
+    text: 'Zeros off it<br>come in pairs'
+    wide: [47, 494, 26, 78]
+    narrow: [48, 542, 36, 88]
+  sum:
+    text: 'Write the functions<br>with $u = e^{it}$'
+    wide: [30, 648, 38, 82]
+    narrow: [23, 728, 43, 92]
+    tone: ground
+  turn:
+    text: 'After one turn a function<br>has its old sign'
+    wide: [77, 648, 40, 82]
+    narrow: [79, 728, 40, 118]
+    tone: ground
+struts:
+  - [degrees, goal, 14, -20]
+  - [zeros, goal, 17, 12]
+  - [even, zeros, 16, 0]
+  - [pairs, even, 13, [-10, 0]]
+  - [turn, even, 13, [16, 24]]
+  - [sum, degrees, 13, [-14, -4]]
+  - [sum, pairs, 13, 8]

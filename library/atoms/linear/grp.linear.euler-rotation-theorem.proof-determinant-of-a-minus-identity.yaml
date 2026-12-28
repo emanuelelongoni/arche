@@ -78,6 +78,13 @@ hypotheses:
   used_in:
   - singular
   note: In even dimension the computation says nothing.
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The determinant of $A^{T}(A-I)=(I-A)^{T}$ is found from both sides. The left gives det(A − I) and the
+    right gives −det(A − I), so it is 0 and A fixes a vector.
+  distance: 2
+  span:
+  - singular
 requires:
 - atom: grp.linear.rank-nullity
   capability: apply

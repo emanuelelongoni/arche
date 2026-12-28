@@ -1,0 +1,31 @@
+id: x.grp.invertible.counting-homomorphisms
+kind: problem
+cluster: grp-invertible
+status: draft
+title: How many homomorphisms can leave the matrices?
+gist: Homomorphisms from the invertible matrices over a finite field to two small abelian groups are to be counted,
+  after a matrix of determinant one has been written with slides.
+body: |-
+  A *slide* is a square matrix with ones on the diagonal and at most one other entry that is not zero.
+
+  (a) Write the matrix $\begin{pmatrix}2&0\\0&3\end{pmatrix}$ over the field with five elements as a product of slides.
+
+  Let $F$ be a field with $q$ elements and $n\ge1$.
+
+  (b) How many homomorphisms are there from $GL_n(F)$ to $\{1,-1\}$?
+
+  (c) How many are there from $GL_n(F)$ to $F^\ast$?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.invertible.abelian-image
+  capability: apply
+  reason: Such a homomorphism is a function of the determinant, with one exception.
+exercises:
+- atom: grp.invertible.abelian-image
+  capability: apply
+cue: named
+difficulty:
+- idea

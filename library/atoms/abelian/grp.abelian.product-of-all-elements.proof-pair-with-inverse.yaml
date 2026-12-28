@@ -33,9 +33,15 @@ requires:
   reason: Commutativity allows the factors to be regrouped in inverse pairs.
 - atom: grp.foundations.inverse-of-product
   capability: apply
-  reason: The inverse of an inverse is the original element, so inversion is its own inverse and the
-    pairs are disjoint.
+  reason: The inverse of an inverse is the original element, so inversion is its own inverse and the pairs are disjoint.
 - atom: grp.foundations.generalised-associativity
   capability: apply
-  reason: Bracket the product of all elements freely so that, with commutativity, the factors regroup
-    into inverse pairs.
+  reason: Bracket the product of all elements freely so that, with commutativity, the factors regroup into inverse
+    pairs.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/ProductOfAllElements.lean
+  declaration: Arche.Lessons.CertFour.AbDual.ProductOfAllElements.productOfAllElements
+  scope: 'For finite abelian G: the product of all elements equals the product of the elements of order 2, it is
+    1 if there are none, and both products equal the product of any list without repetitions of the same elements,
+    in any order. As in the atom: T is the set of g with g = g⁻¹, the elements outside T cancel in pairs {g, g⁻¹}
+    (Mathlib''s Finset.prod_involution does the grouping), and T is 1 together with the elements of order 2.'

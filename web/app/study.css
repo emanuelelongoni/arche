@@ -1058,13 +1058,13 @@ ul.finder {
 .inkread {
   margin-top: 16px;
 }
-.page .inkread > p,
-.page .inkread__lines p {
+:is(.page, .inq__page) .inkread > p,
+:is(.page, .inq__page) .inkread__lines p {
   margin: 0 0 6px;
   font-size: 15px;
   color: var(--ink-3);
 }
-.page .inkread__lines {
+:is(.page, .inq__page) .inkread__lines {
   margin: 12px 0 14px;
   padding: 0;
   list-style: none;
@@ -1094,7 +1094,7 @@ ul.finder {
   text-decoration-color: var(--rule-strong);
   cursor: pointer;
 }
-.page .inkread__lines :is(.inkread__text, .inkread__other) p {
+:is(.page, .inq__page) .inkread__lines :is(.inkread__text, .inkread__other) p {
   display: inline;
   margin: 0;
   font-size: inherit;
@@ -1113,7 +1113,7 @@ ul.finder {
 .answer > div {
   margin-top: 12px;
 }
-.page .answer__acts {
+:is(.page, .inq__page) .answer__acts {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1129,8 +1129,8 @@ ul.finder {
 .sheet .answer {
   display: none;
 }
-.page .answer__note,
-.page .review__foot {
+:is(.page, .inq__page) .answer__note,
+:is(.page, .inq__page) .review__foot {
   margin: 10px 0 0;
   font-size: 14px;
   color: var(--ink-3);
@@ -2193,4 +2193,61 @@ ul.finder {
   font-size: 21px;
   font-weight: 500;
   font-style: italic;
+}
+
+/* ── Sums of a run (components/study/Runs.tsx) ───────────────────────────────────────────── */
+.runs__table {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 44px));
+  gap: 4px;
+}
+.runs__table button {
+  font: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  aspect-ratio: 1;
+  padding: 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+/* On a phone three digits stay on one line, inside their ring. */
+@media (max-width: 480px) {
+  .runs__table {
+    gap: 2px;
+  }
+  .runs__table button {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+.runs__table button:hover {
+  background: var(--rule-soft);
+}
+.runs__table button[data-none] {
+  border: 1px dashed var(--ink-4);
+}
+.runs__table button[aria-pressed="true"] {
+  background: var(--canopy-tint);
+  color: var(--canopy-deep);
+}
+.page .runs__say {
+  margin: 14px 0 4px;
+  min-height: 3.2em;
+}
+.runs__say > span {
+  display: block;
+}
+.page .runs__key {
+  font-size: 14px;
+  margin: 0;
+}
+.runs__step .btn {
+  margin-left: 6px;
+}
+.runs__step .btn[aria-pressed="true"] {
+  background: var(--canopy-tint);
+  color: var(--canopy-deep);
 }

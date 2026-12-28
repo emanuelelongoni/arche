@@ -2,27 +2,29 @@ id: logic.lambda.lean-kernel
 kind: explanation
 cluster: logic-lambda
 status: draft
-title: What a proof checker checks
-gist: A small program compares a term with a type, and everything else, above all the meaning of the definitions,
-  remains for the reader.
+title: What the Lean kernel checks, and what a certificate establishes
+gist: A certificate says that a small trusted program has type-checked a term against a stated type, using three
+  named axioms; whether that type says what the atom says is a separate question that a person has to check.
 body: |-
-  *The kernel*
+  *What the kernel is*
 
-  The proof assistant Lean is based on a system of dependent types. It has the types of [[logic.lambda.dependent-types]], a sequence of types of types, a special type of propositions in which any two proofs of the same proposition count as equal by computation, inductive types and quotients. A theorem is a pair: a type, the statement, and a term, the proof. Proofs are written with the help of programs, called tactics. These programs may be long and may contain errors. But they only produce a term. At the end the *kernel*, a comparatively small program, receives the term $t$ and the type $A$ and checks by the rules whether $t:A$. If a tactic produces a term that does not have the type $A$ by the rules and the declarations known so far, the kernel rejects it. But a faulty tactic can also produce a term of the right type that uses an axiom one does not want. So the axioms have to be looked at too.
+  Lean is a large system: a parser, an elaborator that fills in implicit arguments, runs tactics and searches for instances, and libraries such as Mathlib. None of this is trusted. Everything it produces is a *declaration*: a name, a type and, for a theorem, a term. The *kernel* is a small program that checks each declaration before it is added to the environment. It checks that the type is a well-formed type and that the term has this type, in the dependent type theory of [[logic.lambda.dependent-types]] with universes, inductive types and quotient types. To do so it decides definitional equality by computation: unfolding definitions, applying functions to arguments, running recursors on constructors, the rule that a function equals $\lambda x.f\,x$, and the rule that any two proofs of the same proposition are equal.
 
-  *What one has to trust*
+  *What it assumes*
 
-  - The rules are free of contradiction. The model in sets shows this for a system like the one described, under assumptions on large cardinals that go beyond the usual axioms.
-  - The kernel carries out the rules correctly, and so do the compiler and the computer. Independent kernels that check the same terms reduce this risk.
-  - The axioms that are used. In Lean's library Mathlib these are as a rule three: propositions that imply each other are equal, equivalent elements have the same class in a quotient, and a principle of choice, from which the law of the excluded middle follows. The command `#print axioms` lists the axioms on which a theorem depends. If a proof was left out with `sorry`, this list contains `sorryAx`. If a proof relies on the result of a compiled program, as with `native_decide`, this is visible there too.
+  Besides the rules of the theory, a declaration may depend on axioms. `#print axioms` lists the axioms that a theorem uses, through all the declarations it depends on. The three that ordinary mathematics in Lean uses are `propext` (equivalent propositions are equal), `Quot.sound` (related elements have equal classes in a quotient) and `Classical.choice` (a nonempty type has an element chosen by a function). The last one gives excluded middle. A certificate of this library may use these three and no others, unless the atom names another. The tactic `native_decide` is excluded: it adds an axiom saying that the compiled code of a computation returned the right value, which moves trust from the kernel to the compiler. `sorry` is an axiom too and is excluded.
 
-  *What the kernel does not check*
+  *What a certificate establishes*
 
-  The kernel does not know what the author meant. If a definition is wrong, or a hypothesis can never be satisfied, the theorem is still accepted. For example, division by $0$ gives $0$ in Mathlib. So a formula with a division may say something for a denominator $0$ that a reader does not expect. Whether the formal statement says the same as the sentence in words can only be judged by someone who reads both.
+  A certificate of an atom is a theorem in a file of the library, with a doc comment that names the atom. When the kernel has accepted it and its axioms are among the allowed ones, the following is established: the stated type has a term, under the definitions it uses. Here is what is not established by the kernel.
 
-  *What a certificate in this library means*
+  - That the type says what the atom says. The type is written in Lean's language with Mathlib's definitions, and a mistake there, such as a hypothesis that is too strong or a definition that means something else, gives a correct certificate of the wrong statement. In this library a person reads the main theorem next to the atom, and the *scope* of the certificate says in words what is formalised and what differs.
+  - That the proof follows the route of the atom. The rules ask for this, and the reader of the certificate checks it. The kernel only checks that the term is well typed.
+  - That the kernel, the compiler of Lean and the hardware work correctly. The kernel is small, and independent checkers for Lean's export format exist, which reduces this risk without removing it.
 
-  A certificate of an atom names a file, a declaration in it and a scope. The declaration is as a rule a theorem. Then the certificate establishes that the kernel has accepted a proof of this formal statement from the axioms on which it depends. For an atom that is a definition it can be the formal definition, and then the kernel has only accepted that it is well formed. The scope says in words what the formal statement is, how the formal proof follows the written one, and what has been left out. The certificate does not establish that the text is free of errors, that the formal statement is the intended one, or that the explanations and remarks are right. For this the atom is read by someone who did not write it. An atom without a certificate is not wrong. Its proof has only been read and not been checked by a machine.
+  *Why it is still worth having*
+
+  The checks that a person cannot do reliably, every case, every index and every inequality, are done by the machine, and what remains for a person is to compare two statements. That is what [[logic.diagonal.second-incompleteness]] leaves possible: no system proves its own soundness, but a small checker can be trusted on grounds outside it.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true
@@ -30,16 +32,17 @@ references: []
 requires:
 - atom: logic.lambda.dependent-types
   capability: read
-  reason: Know that proofs are terms and statements are types.
-- atom: logic.lambda.curry-howard
-  capability: explain
-  reason: See why checking a proof is the same as checking a type.
+  reason: Know the judgement that a term has a type.
+relations:
+- relation: illuminates
+  target: logic.diagonal.second-incompleteness
+  reason: The second incompleteness theorem explains why the kernel's soundness is argued outside the system.
 parts:
-- id: the-kernel
-  title: The kernel
-- id: what-one-has-to-trust
-  title: What one has to trust
-- id: what-the-kernel-does-not-check
-  title: What the kernel does not check
-- id: what-a-certificate-in-this-library-means
-  title: What a certificate in this library means
+- id: what-the-kernel-is
+  title: What the kernel is
+- id: what-it-assumes
+  title: What it assumes
+- id: what-a-certificate-establishes
+  title: What a certificate establishes
+- id: why-it-is-still-worth-having
+  title: Why it is still worth having

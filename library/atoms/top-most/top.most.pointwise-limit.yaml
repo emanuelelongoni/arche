@@ -1,0 +1,23 @@
+id: top.most.pointwise-limit
+kind: statement
+cluster: top-most
+status: draft
+title: A limit of continuous functions is continuous at most points
+gist: If continuous functions on a complete metric space converge at each point, the limit is continuous at most
+  points, and so is every derivative on the line.
+body: |-
+  Let $X$ be a complete metric space, and let $f_1,f_2,\dots:X\to\mathbb R$ be continuous functions such that $f_n(x)$ converges to $f(x)$ for each $x\in X$. Then $f$ is continuous at most points of $X$, and each nonempty open set contains a point at which $f$ is continuous.
+
+  In particular, if $g:\mathbb R\to\mathbb R$ is differentiable, then $g'$ is continuous at most points of $\mathbb R$, and at some point of each open interval.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.most.meagre
+  capability: read
+  reason: Most means all but a meagre set.
+relations:
+- relation: illuminates
+  target: ana.exchange.continuous
+  reason: Without uniform convergence the limit need not be continuous, but it is so at most points.

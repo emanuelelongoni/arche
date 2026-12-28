@@ -26,14 +26,11 @@ source:
   last: 328
 cited_uses:
 - atom: grp.foundations.check-on-generators
-  citation: Statements 1 and 2; [[grp.free.free-product-unique]], [[grp.foundations.check-on-generators]],
-    [[grp.homs.injective-iff-trivial-kernel]].
+  citation: Statements 1 and 2; [[grp.free.free-product-unique]], [[grp.foundations.check-on-generators]], [[grp.homs.injective-iff-trivial-kernel]].
 - atom: grp.free.free-product-unique
-  citation: Statements 1 and 2; [[grp.free.free-product-unique]], [[grp.foundations.check-on-generators]],
-    [[grp.homs.injective-iff-trivial-kernel]].
+  citation: Statements 1 and 2; [[grp.free.free-product-unique]], [[grp.foundations.check-on-generators]], [[grp.homs.injective-iff-trivial-kernel]].
 - atom: grp.homs.injective-iff-trivial-kernel
-  citation: Statements 1 and 2; [[grp.free.free-product-unique]], [[grp.foundations.check-on-generators]],
-    [[grp.homs.injective-iff-trivial-kernel]].
+  citation: Statements 1 and 2; [[grp.free.free-product-unique]], [[grp.foundations.check-on-generators]], [[grp.homs.injective-iff-trivial-kernel]].
 proves: grp.free.free-product-reduced-sequence-universal-property
 scope_review: reconciled
 references:
@@ -53,11 +50,20 @@ requires:
   reason: Use the group of reduced sequences and generation by the images of its factors.
 - atom: grp.free.free-product-unique
   capability: apply
-  reason: Transport the concrete reduced expressions to every free-product model and recognise the compatible
-    isomorphism.
+  reason: Transport the concrete reduced expressions to every free-product model and recognise the compatible isomorphism.
 - atom: grp.homs.determined-on-generators
   capability: apply
   reason: Deduce uniqueness of the extension from the union of the factor images.
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
   reason: Identify injectivity with nonempty reduced words avoiding the identity.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeProducts1/Evaluate.lean
+  declaration: Arche.Lessons.GroupProofs.FreeProducts1.Evaluate.universal_property
+  scope: 'Statements 3, 4 and 5 for any family of groups: evaluation of the terms is the only homomorphism extending
+    given ones, the factors of any free product embed and its elements have unique reduced expressions, and a target
+    is a free product exactly if the induced homomorphism is bijective, which holds exactly if the images generate
+    and non-empty reduced sequences have values other than the identity. The route is that of the text, with the
+    group structure from the diamond lemma; the isomorphism with any free product, which the text cites, is proved
+    here. The universal property is a definition of our own that quantifies over test groups in one universe, taken
+    large enough where it is a hypothesis.'

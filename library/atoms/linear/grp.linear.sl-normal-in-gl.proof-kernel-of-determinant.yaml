@@ -64,8 +64,8 @@ annotations:
 requires:
 - atom: grp.linear.determinant-laws
   capability: apply
-  reason: Use multiplicativity to make the determinant a homomorphism, and use the triangular formula on its
-    diagonal section.
+  reason: Use multiplicativity to make the determinant a homomorphism, and use the triangular formula on its diagonal
+    section.
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: Make the kernel of the determinant a normal subgroup.
@@ -75,3 +75,15 @@ requires:
 - atom: grp.products.internal-semidirect-product
   capability: apply
   reason: Recognise the determinant kernel and its diagonal complement as the two factors in the internal product.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/KernelOfDet.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.KernelOfDet.normal
+  scope: 'For every field F and n >= 1. (1) det is a homomorphism of GL_n(F) onto F^* with kernel SL_n(F), the subgroup
+    of matrices of determinant 1. (2) SL_n(F) is normal, the quotient is isomorphic to F^*, the index is the order
+    of F^*, and is q - 1 for F finite. (3) D, the matrices diag(d,1,..,1) with d in F^*, is a subgroup isomorphic
+    to F^*; it meets SL_n(F) trivially, together they generate GL_n(F), and every A is SM with S in SL_n(F) and
+    M in D in exactly one way; D is not normal when n >= 2 and F does not have exactly two elements. That the product
+    is not direct is stated as the failure of normality of D. As in the atom: the section d -> diag(d,1,..,1), kernels
+    are normal, the first isomorphism theorem, S = A s(det A)^-1, and the conjugate of s(d) by E_12(1) with entry
+    1 - d. The criterion for a semidirect product is not imported; the uniqueness of the factorisation is proved
+    from the trivial intersection.'

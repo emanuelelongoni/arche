@@ -88,6 +88,17 @@ lemma gamma (y : Plane) : Summable (fun n => |⟪v n, y⟫|) ↔ y 0 = 0 := by
     · simp only [e, h, abs_zero, zero_mul]; exact summable_zero
     · simp only [o]; exact halves.summable.mul_left _
 
+/-- The heights of the steps are not negative and add up to 1, so they do this in every order. -/
+lemma height (σ : Equiv.Perm ℕ) :
+    Tendsto (fun n => (∑ i ∈ range n, v (σ i)) 1) atTop (𝓝 1) := by
+  have h : HasSum (fun n => v n 1) (0 + 1) := by
+    refine HasSum.even_add_odd ?_ ?_
+    · simp [v_even]
+    · simpa [v_odd] using halves
+  rw [zero_add] at h
+  have := (σ.hasSum_iff.2 h).tendsto_sum_nat
+  simpa [Function.comp_def] using this
+
 /-- The claim `m6`. -/
 theorem certificate :
     -- the two kinds of steps, taken alternately
@@ -96,14 +107,16 @@ theorem certificate :
     (∃ S, Tendsto (fun n => ∑ i ∈ range n, v i) atTop (𝓝 S)) ∧
     -- and the values of all orders that have one are the points `(t, 1)`
     {S : Plane | ∃ σ : Equiv.Perm ℕ, Tendsto (fun n => ∑ i ∈ range n, v (σ i)) atTop (𝓝 S)} =
-      {S | ∃ t : ℝ, S = !₂[t, 1]} := by
+      {S | ∃ t : ℝ, S = !₂[t, 1]} ∧
+    -- the height goes to 1 in every order, also in one in which the sum has no value
+    (∀ σ : Equiv.Perm ℕ, Tendsto (fun n => (∑ i ∈ range n, v (σ i)) 1) atTop (𝓝 1)) := by
   obtain ⟨s, hs⟩ : ∃ s, Tendsto (fun n => ∑ i ∈ range n, SignedHarmonic.a i) atTop (𝓝 s) := by
     have anti : Antitone (fun n : ℕ => 1 / ((n:ℝ)+1)) := fun m n h =>
       one_div_le_one_div_of_le (by positivity) (by gcongr)
     obtain ⟨s, hs⟩ := anti.tendsto_alternating_series_of_tendsto_zero
       tendsto_one_div_add_atTop_nhds_zero_nat
     exact ⟨s, hs.congr (fun n => sum_congr rfl (fun i _ => by rw [SignedHarmonic.a, mul_one_div]))⟩
-  refine ⟨fun k => ⟨v_even k, by rw [v_odd, one_div_pow]⟩, ⟨_, value hs⟩, ?_⟩
+  refine ⟨fun k => ⟨v_even k, by rw [v_odd, one_div_pow]⟩, ⟨_, value hs⟩, ?_, height⟩
   rw [(Arche.Lessons.SecondProofs.LevySteinitz.levySteinitz one_le_two v _ (value hs)).2]
   simp only [gamma]
   ext S'

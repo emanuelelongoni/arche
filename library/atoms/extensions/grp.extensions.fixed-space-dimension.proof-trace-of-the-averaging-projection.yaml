@@ -22,25 +22,25 @@ source:
   last: 421
 cited_uses:
 - atom: grp.extensions.character
-  citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts
-    (T1) and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]].
-    Techniques: [[tech.average-over-the-group]], [[tech.take-the-trace]].'
+  citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts (T1)
+    and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]]. Techniques:
+    [[tech.average-over-the-group]], [[tech.take-the-trace]].'
 - atom: grp.extensions.linear-representation
-  citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts
-    (T1) and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]].
-    Techniques: [[tech.average-over-the-group]], [[tech.take-the-trace]].'
+  citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts (T1)
+    and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]]. Techniques:
+    [[tech.average-over-the-group]], [[tech.take-the-trace]].'
 - atom: tech.average-over-the-group
-  citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts
-    (T1) and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]].
-    Techniques: [[tech.average-over-the-group]], [[tech.take-the-trace]].'
+  citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts (T1)
+    and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]]. Techniques:
+    [[tech.average-over-the-group]], [[tech.take-the-trace]].'
 - atom: tech.take-the-trace
-  citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts
-    (T1) and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]].
-    Techniques: [[tech.average-over-the-group]], [[tech.take-the-trace]].'
+  citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts (T1)
+    and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]]. Techniques:
+    [[tech.average-over-the-group]], [[tech.take-the-trace]].'
 - atom: x.grp.extensions.representations-and-maschke.06
-  citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts
-    (T1) and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]].
-    Techniques: [[tech.average-over-the-group]], [[tech.take-the-trace]].'
+  citation: '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts (T1)
+    and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]]. Techniques:
+    [[tech.average-over-the-group]], [[tech.take-the-trace]].'
 proves: grp.extensions.fixed-space-dimension
 scope_review: reconciled
 references:
@@ -51,9 +51,9 @@ references:
 - x.grp.extensions.representations-and-maschke.06
 annotations:
   uses_note:
-  - '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts (T1)
-    and (T3). Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]]. Techniques:
-    [[tech.average-over-the-group]], [[tech.take-the-trace]].'
+  - '[[grp.extensions.linear-representation]] (fixed vectors), [[grp.extensions.character]]; facts (T1) and (T3).
+    Steps 1 and 2 are the content of [[x.grp.extensions.representations-and-maschke.06]]. Techniques: [[tech.average-over-the-group]],
+    [[tech.take-the-trace]].'
   packaging:
   - Direct.
 requires:
@@ -62,12 +62,20 @@ requires:
   reason: Recognise the invariant vectors as the image of the averaging operator.
 - atom: tech.average-over-the-group
   capability: apply
-  reason: Form the averaging projection and use translation of the finite sum to show every element of the
-    group fixes its image.
+  reason: Form the averaging projection and use translation of the finite sum to show every element of the group
+    fixes its image.
 - atom: grp.extensions.elementary-trace-identities
   capability: apply
-  reason: Take the trace in a basis adapted to the projection and compare it with the average of the traces
-    of the action operators.
+  reason: Take the trace in a basis adapted to the projection and compare it with the average of the traces of the
+    action operators.
 - atom: grp.extensions.character
   capability: interpret
   reason: Identify the average of the character with the inner product against the trivial character.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/ExtensionsCharacters1/FixedSpace.lean
+  declaration: Arche.Lessons.GroupProofs.ExtensionsCharacters1.FixedSpace.fixed_space_dimension
+  scope: 'The formula is certified in full for a finite-dimensional complex representation of a finite group, both
+    as an average and as the inner product with the trivial character. The proof follows the four steps of the text:
+    the average of the operators maps onto the fixed vectors and fixes them, the space is the direct sum of the
+    fixed space and the kernel, and the trace is computed in a basis adapted to this sum. That the average is a
+    non-negative integer is the equation itself, since the left side is a dimension.'

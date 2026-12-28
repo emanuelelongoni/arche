@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B of part 1: the refinement grid of two normal series.**
+  **Proof of part 1: the refinement grid of two normal series.**
 
   *Idea.* Refine each chief series by the other, as in Schreier's theorem. All subgroups in the grid are normal in $G$, so the refinements are normal series and the isomorphisms between matched factors commute with conjugation. A chief series cannot be properly refined, so each refinement is the series it came from, with repetitions.
 
@@ -62,8 +62,7 @@ annotations:
 requires:
 - atom: grp.series.perspective-factors
   capability: interpret
-  reason: Identify the product and intersection presentations in which the map on coset representatives can
-    be compared.
+  reason: Identify the product and intersection presentations in which the map on coset representatives can be compared.
 - atom: grp.homs.second-isomorphism
   capability: apply
   reason: Use the subgroup-induced isomorphism on representatives and check it commutes with ambient conjugation.
@@ -77,3 +76,11 @@ requires:
   capability: apply
   reason: Force a single nontrivial step in each original chief interval and use transposed matches to identify
     the original factors.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/ChiefJordanHolder.lean
+  declaration: Arche.Lessons.GroupSeries.ChiefJordanHolder.by_refinement_grid
+  scope: 'Any two chief series of an arbitrary group have the same length, and their factors are matched by a bijection
+    and by isomorphisms that commute with conjugation. It follows the three steps of the prose: the isomorphism
+    of perspective quotients is checked to commute with conjugation, transposed factors of the two grids are matched,
+    and each grid descends exactly once between consecutive terms of a chief series, which gives the two inverse
+    bijections. The grid is used cell by cell; the trivial group needs no separate case.'

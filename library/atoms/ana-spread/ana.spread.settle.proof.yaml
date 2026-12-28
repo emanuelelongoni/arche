@@ -1,0 +1,53 @@
+id: ana.spread.settle.proof
+kind: proof
+cluster: ana-spread
+status: draft
+title: A cooling cap above the difference
+gist: Put a solution over the difference that falls with a known speed.
+body: |-
+  *The argument*
+
+  *Step 1.* The function $w(x,t)=\frac A{\cos1}e^{-t/R^2}\cos\frac{x_1-a_1}R$ solves $w_t=\Delta w$, where $a$ is the centre of the ball and $A=\max|u(\cdot,0)-h|$. Both sides are $-\frac1{R^2}w$. On $\overline U$ we have $\bigl|\frac{x_1-a_1}R\bigr|\le1$, so the cosine is at least $\cos1>0$. So $w\ge0$ everywhere on $\overline U$, and $w(x,0)\ge A$.
+
+  *Step 2.* We have $u-h\le w$. The function $v=u-h-w$ is continuous on $\overline U\times[0,T]$ and solves $v_t=\Delta v$ in $U\times(0,T]$, because $\Delta h=0$. For $t=0$ it is at most $A-A=0$, and for $x\in\partial U$ it is $-w\le0$. By [[ana.pde.maximum]] (b) $v\le0$ everywhere. Here $T$ is arbitrary.
+
+  *Step 3.* The claim holds. The second step for $-u$ and $-h$ gives $h-u\le w$. And $w\le\frac A{\cos1}e^{-t/R^2}$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+proves: ana.spread.settle
+requires:
+- atom: ana.spread.settle
+  capability: read
+  reason: Know the claim.
+- atom: ana.pde.maximum
+  capability: apply
+  reason: Compare two solutions by their values at the start and on the border.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $w(x,t)=\frac A{\cos1}e^{-t/R^2}\cos\frac{x_1-a_1}R$ solves $w_t=\Delta w$, where $a$ is
+    the centre of the ball and $A=\max|u(\cdot,0)-h|$.
+  title: The cap
+- id: s2
+  output: We have $u-h\le w$.
+  title: The difference stays below
+  after:
+  - s1
+- id: s3
+  output: The claim holds.
+  title: From both sides
+  after:
+  - s2
+hypotheses:
+- hypothesis: $U$ lies in a ball of the radius $R$
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaSpreadHeatWave1/Settle.lean
+  declaration: Arche.Lessons.Astra.AnaSpreadHeatWave1.Settle.certificate
+  scope: Same positive dimension convention as ana.pde.maximum. Cooling cosine cap and both comparisons, even with
+    the weaker Heat derivative assumptions.

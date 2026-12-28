@@ -1,0 +1,43 @@
+# How the two proofs on the page of the fundamental theorem of calculus hang together (web/lib/proofmap.ts). A strut from
+# below says that the statement above uses the one below.
+alt: >-
+  Two proofs that the integral of a derivative is the whole change. Both stand on the mean value theorem. The first also
+  uses what an integral is, the one number between all sums. The second uses how the integral changes with its upper end,
+  and needs a continuous derivative.
+caption: 'One proof uses what an integral is, the other what it does.'
+height: {wide: 600, narrow: 800}
+ground: {wide: 458, narrow: 650}
+rooms:
+  goal:
+    text: '$\int_a^b F''(x)\,dx = F(b) - F(a)$'
+    wide: [50, 48, 40, 80]
+    narrow: [50, 48, 76, 80]
+    tone: goal
+  cuts:
+    text: '**Every cut at once**<br>the change lies between<br>all sums'
+    wide: [27, 206, 34, 112]
+    narrow: [24, 214, 45, 150]
+  roads:
+    text: '**Two roads**<br>with the same slope<br>differ by a constant'
+    wide: [73, 206, 34, 112]
+    narrow: [77, 214, 42, 150]
+  number:
+    text: 'Only one number<br>lies between all sums'
+    wide: [15, 370, 27, 84]
+    narrow: [17, 440, 32, 140]
+  upper:
+    text: 'If $f$ is continuous, $\int_a^x f$<br>has the slope $f(x)$'
+    wide: [84, 370, 30, 88]
+    narrow: [84, 440, 31, 160]
+  mean:
+    text: 'Somewhere inside, the slope<br>is the average slope'
+    wide: [50, 540, 42, 84]
+    narrow: [50, 738, 76, 88]
+    tone: ground
+struts:
+  - [cuts, goal, 14, -30]
+  - [roads, goal, 14, 30]
+  - [number, cuts, 13, -20]
+  - [upper, roads, 13, 20]
+  - [mean, cuts, 13, [-20, 60]]
+  - [mean, roads, 13, [20, -60]]

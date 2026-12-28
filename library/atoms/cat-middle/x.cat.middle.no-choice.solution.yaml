@@ -1,0 +1,49 @@
+id: x.cat.middle.no-choice.solution
+kind: solution
+cluster: cat-middle
+status: draft
+title: Multiples of n divided by the common divisor
+gist: The numbers behind the kernel form a copy of the integers, and a homomorphism can choose among them only if
+  n and d have no common divisor except 1.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $g$ be the greatest common divisor of $n$ and $d$. Then $\ker\gamma$ consists of the classes of the multiples of $\frac ng$, and $\delta$ sends the class of $x$ to the class of $\frac{dx}n$ modulo $d$. The class of $x$ lies in $\ker\gamma$ if and only if $n$ divides $dx$, so if and only if $\frac ng$ divides $x$. Then $dx=n\cdot\frac{dx}n$, and this is the property of $\delta$. If $\frac{dx}n=dy$ for an integer $y$, then $x=ny$. So $\delta$ is injective. For $n=4$ and $d=6$ the kernel has the two classes of $0$ and $2$, and $\delta$ sends the class of $2$ to the class of $3$.
+
+  *Step 2.* For (b), $P$ is the group of all multiples of $\frac ng$, and each is sent to its class modulo $n$. For $P$ consists of the pairs of an integer $x$ and an element of $\ker\gamma$ whose class is that of $x$. The group $\ker\gamma$ is finite, with $g$ elements, and only $0$ has finite order in $\mathbb Z$. So the only homomorphism $\ker\gamma\to\mathbb Z$ is $0$. It chooses a number behind each class if and only if $g=1$.
+
+  *Step 3.* In (c) the pullback is the set of the numbers that are $\ge0$ and $\le0$. So it is $\{0\}$, with its inclusion in the monoid $M$ of all numbers $\le0$. This is not epic, since the identity of $M$ and the homomorphism with the constant value $0$ agree on $0$ and are different. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.cat.middle.no-choice
+requires:
+- atom: cat.abelian.snake
+  capability: apply
+  reason: The defining property of the connecting morphism.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $g$ be the greatest common divisor of $n$ and $d$.
+  title: The kernel and the homomorphism
+- id: s2
+  output: For (b), $P$ is the group of all multiples of $\frac ng$, and each is sent to its class modulo $n$.
+  title: All choices
+  after:
+  - s1
+- id: s3
+  output: In (c) the pullback is the set of the numbers that are $\ge0$ and $\le0$.
+  title: Monoids
+lean:
+  path: lean/Arche/Lessons/Next/N6Middle/Choice.lean
+  declaration: Arche.Lessons.Next.N6Middle.Choice.noChoice
+  scope: Parts (a), (b) and (c) for all n, d ≥ 1, by the three steps of the prose. The rows are proved exact and
+    the squares commutative; δ is characterised by the property in part (a) of the snake lemma, with maps from arbitrary
+    abelian groups T, written out for this diagram of groups and not derived from the certificate for abelian categories.
+    Its existence, uniqueness, formula and injectivity are proved, also the case n = 4, d = 6. The pullbacks are
+    the groups or monoids of pairs with equal images, whose universal property is a separate lemma (pull_universal).
+    In (c) it is also proved that ℕ → ℤ is epic among all monoids, which the problem states without proof; the projection
+    from the pullback is not epic, not even among commutative monoids.

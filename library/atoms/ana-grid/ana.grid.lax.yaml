@@ -1,0 +1,19 @@
+id: ana.grid.lax
+kind: statement
+cluster: ana-grid
+status: draft
+title: The equivalence theorem of Lax
+gist: For a linear law of change, a scheme that is right in one step gives the right result for every start exactly if its
+  steps do not enlarge without bound.
+body: |-
+  Let a linear law of change on a Banach space $X$ and a consistent scheme $(S_k)$ be given, on the interval $[0,T]$ with $T>0$. The scheme is convergent if and only if it is stable.
+
+  A convergent scheme is stable even if one does not assume that it is consistent.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.grid.scheme
+  capability: read
+  reason: The three words, with their exact conditions.

@@ -28,14 +28,14 @@ source:
   last: 403
 cited_uses:
 - atom: grp.free.cayley-graph
-  citation: '[[grp.free.reduced-words]], [[grp.free.reduction-order]], [[grp.free.cayley-graph]] for the
-    language of walks.'
+  citation: '[[grp.free.reduced-words]], [[grp.free.reduction-order]], [[grp.free.cayley-graph]] for the language
+    of walks.'
 - atom: grp.free.reduced-words
-  citation: '[[grp.free.reduced-words]], [[grp.free.reduction-order]], [[grp.free.cayley-graph]] for the
-    language of walks.'
+  citation: '[[grp.free.reduced-words]], [[grp.free.reduction-order]], [[grp.free.cayley-graph]] for the language
+    of walks.'
 - atom: grp.free.reduction-order
-  citation: '[[grp.free.reduced-words]], [[grp.free.reduction-order]], [[grp.free.cayley-graph]] for the
-    language of walks.'
+  citation: '[[grp.free.reduced-words]], [[grp.free.reduction-order]], [[grp.free.cayley-graph]] for the language
+    of walks.'
 proves: grp.free.tree-of-reduced-words
 scope_review: reconciled
 references:
@@ -45,16 +45,14 @@ references:
 - grp.free.reduction-order
 annotations:
   uses_note:
-  - '[[grp.free.reduced-words]], [[grp.free.reduction-order]], [[grp.free.cayley-graph]] for the language
-    of walks.'
+  - '[[grp.free.reduced-words]], [[grp.free.reduction-order]], [[grp.free.cayley-graph]] for the language of walks.'
   packaging:
-  - 'Statement 1: direct for connectedness; for the absence of cycles, a contradiction from a vertex of
-    greatest length. Statements 2 and 3: direct, the second by induction on $i$.'
+  - 'Statement 1: direct for connectedness; for the absence of cycles, a contradiction from a vertex of greatest
+    length. Statements 2 and 3: direct, the second by induction on $i$.'
 requires:
 - atom: grp.free.word-monoid
   capability: apply
-  reason: Use the additive length of concatenation and read the unique prefix obtained by removing the
-    last letter.
+  reason: Use the additive length of concatenation and read the unique prefix obtained by removing the last letter.
 - atom: grp.free.elementary-reduction
   capability: apply
   reason: Read each next edge through the possible cancellation at the end of the current word.
@@ -63,5 +61,13 @@ requires:
   reason: Identify the endpoints of the successive walk with the unique reduced forms of the prefixes.
 - atom: grp.free.reduction-order
   capability: apply
-  reason: Compare the original and reduced lengths for the characterization of a walk that always moves
-    away from the root.
+  reason: Compare the original and reduced lengths for the characterization of a walk that always moves away from
+    the root.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords2/Tree.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords2.Tree.tree_of_reduced_words
+  scope: 'All three statements for words over any set. The absence of cycles is proved both in the form of the text
+    and as Mathlib''s notion of a tree, with the argument of the text: at a vertex of greatest length on a cycle
+    both neighbours would be the unique shorter neighbour. Statements 2 and 3 follow the text, with the labels of
+    the edges as a relation between two reduced words and a letter; the uniqueness of the reduced form, which the
+    text cites, comes from Mathlib.'

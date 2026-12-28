@@ -1,0 +1,53 @@
+id: fld.between.eg-heptagon
+kind: example
+cluster: fld-between
+status: draft
+title: Three corners of a heptagon, two corners of an octagon
+gist: The sum of the corners 1, 2 and 4 of a regular heptagon is a quadratic number, and an octagon hides three
+  square roots.
+body: |-
+  *Seven corners*
+
+  Let $\zeta=e^{2\pi i/7}$. The automorphisms of $\mathbb Q(\zeta)$ send $\zeta$ to $\zeta^k$ with $k=1,\dots,6$. The set $\{1,2,4\}$ is carried to itself by multiplication with $1,2,4$ modulo $7$, and to $\{3,5,6\}$ by multiplication with $3,5,6$. So $\eta=\zeta+\zeta^2+\zeta^4$ has only one other image, $\eta'=\zeta^3+\zeta^5+\zeta^6$. We have $\eta+\eta'=-1$. In the product $\eta\eta'$ there are nine terms. Three of them are $1$, namely $\zeta\zeta^6$, $\zeta^2\zeta^5$ and $\zeta^4\zeta^3$. The other six are $\zeta,\zeta^2,\dots,\zeta^6$, each once. So $\eta\eta'=3-1=2$, and
+  $$\eta^2+\eta+2=0,\qquad\eta=\frac{-1+\sqrt{-7}}2 .$$
+  For the sign of the square root note that the imaginary part of $\eta$ is $\sin\frac{2\pi}7+\sin\frac{4\pi}7-\sin\frac\pi7$, which is positive, because $\sin\frac{2\pi}7>\sin\frac\pi7$.
+
+  *Other sums of three corners*
+
+  The set $\{1,2,3\}$ is carried by multiplication with $1,\dots,6$ to six different sets. The numbers $\zeta,\dots,\zeta^6$ are linearly independent over $\mathbb Q$, so $\zeta+\zeta^2+\zeta^3$ has six different images and the degree $6$.
+
+  *Eight corners*
+
+  Let $\zeta=e^{2\pi i/8}$. The automorphisms multiply the exponents by $1,3,5,7$ modulo $8$, and each of them has the square $1$. So there are three subgroups with two elements, and three fields of degree $2$. The orbit sums of $\zeta$ are
+  $$\zeta+\zeta^7=\sqrt2,\qquad\zeta+\zeta^3=\sqrt{-2},\qquad\zeta+\zeta^5=0 .$$
+  The last one says nothing. But $\zeta^2=i$ is fixed by $\zeta\mapsto\zeta^5$ too. So the three fields are $\mathbb Q(\sqrt2)$, $\mathbb Q(\sqrt{-2})$ and $\mathbb Q(i)$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.cyclotomic
+  capability: apply
+  reason: The automorphisms multiply the numbers of the corners by a unit.
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: The degree of an element is the number of its images.
+relations:
+- relation: illuminates
+  target: fld.between.one-square-root
+  reason: For seven corners the square root is found by hand.
+parts:
+- id: seven-corners
+  title: Seven corners
+- id: other-sums-of-three-corners
+  title: Other sums of three corners
+- id: eight-corners
+  title: Eight corners
+lean:
+  path: lean/Arche/Lessons/Next/N3Between/Heptagon.lean
+  declaration: Arche.Lessons.Next.N3Between.Heptagon.heptagon
+  scope: 'All claims for seven and for eight corners: the products of the sets of exponents, the two images of eta,
+    their sum and product, the equation, the value with the sign of the root by the imaginary part, the independence
+    of zeta, ..., zeta^6, the six images and the degree 6 of zeta + zeta^2 + zeta^3; then the four automorphisms,
+    the three subgroups with two elements, the orbit sums, and exactly three fields of degree 2, which are different.
+    Products of sets of exponents are settled by a finite check.'

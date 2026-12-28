@@ -1,0 +1,59 @@
+id: x.geo.eight.line.solution
+kind: solution
+cluster: geo-eight
+status: draft
+title: A tent and the square of a sine
+gist: The transform of a tent is a square, so it is nowhere negative, and the bound is exact.
+body: |-
+  *The answer*
+
+  (a) $\hat f(\xi)=\bigl(\frac{\sin\pi\xi}{\pi\xi}\bigr)^2$ for $\xi\ne0$, and $\hat f(0)=1$. The bound is $1$, so it is exact.
+
+  (b) The zeros must include all integers except $0$. These are exactly the zeros of $\hat f$.
+
+  *The argument*
+
+  *Step 1.* The transform is as claimed. The function $f$ is even, so for $\xi\ne0$ an integration by parts gives
+  $$\begin{aligned} \hat f(\xi)&=2\int_0^1(1-x)\cos(2\pi x\xi)\,dx \\ &=\frac{1}{\pi\xi}\int_0^1\sin(2\pi x\xi)\,dx \\ &=\frac{1-\cos2\pi\xi}{2\pi^2\xi^2}=\frac{\sin^2\pi\xi}{\pi^2\xi^2}.\end{aligned}$$
+  And $\hat f(0)=\int f=1$.
+
+  *Step 2.* The bound is $1$. The function $f$ is continuous and it is $0$ for $|x|\ge1$. We have $0\le\hat f(\xi)\le1$ and $\hat f(\xi)\le\frac1{\pi^2\xi^2}$, so $\hat f(\xi)\le4(1+|\xi|)^{-2}$, and the same bound holds for $f$. So the conditions hold with $n=1$ and $r=1$. The bound is $V_1\cdot\frac12\cdot\frac{f(0)}{\hat f(0)}=2\cdot\frac12\cdot1=1$.
+
+  *Step 3.* Part (b) holds. The lattice $\mathbb Z$ has the covolume $1=\frac{\hat f(0)}{f(0)}$, and its vectors other than $0$ have at least the length $1$. By [[geo.eight.equality]] $f$ is $0$ at all integers other than $0$, and $\hat f$ is $0$ at all vectors other than $0$ of the dual lattice, which is $\mathbb Z$ again. Indeed $\sin\pi\xi=0$ exactly for integers $\xi$. $\blacksquare$
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+solves: x.geo.eight.line
+requires:
+- atom: geo.eight.linear-bound
+  capability: apply
+  reason: Get the bound.
+- atom: geo.eight.equality
+  capability: apply
+  reason: Find the necessary zeros.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The transform
+  output: The transform is as claimed.
+- id: s2
+  title: The bound
+  output: The bound is $1$.
+  after:
+  - s1
+- id: s3
+  title: The zeros
+  output: Part (b) holds.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Astra/GeoEight4/Line.lean
+  declaration: Arche.Lessons.Astra.GeoEight4.Line.certificate
+  scope: Real tent and its actual Fourier transform via convolution, normalization, signs, decay, bound value with
+    unit interval ball volume 2 and exact zero set of all nonzero integers. Uses the stated packing bound formula.

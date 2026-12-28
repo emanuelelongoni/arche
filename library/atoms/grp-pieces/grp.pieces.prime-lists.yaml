@@ -1,0 +1,32 @@
+id: grp.pieces.prime-lists
+kind: statement
+cluster: grp-pieces
+status: draft
+title: Which lists of primes belong to only one group
+gist: A list of groups of prime order is the list of pieces of exactly one group if and only if the primes are different
+  and none of them divides another one minus one.
+body: |-
+  Let $p_1,\dots,p_k$ be prime numbers, not necessarily different, with $k\ge0$. Up to isomorphism there is exactly one group with the composition factors $C_{p_1},\dots,C_{p_k}$ if and only if the following two conditions hold.
+
+  (1) The primes $p_1,\dots,p_k$ are different.
+
+  (2) No $p_i$ divides a number $p_j-1$.
+
+  The group is then cyclic with $p_1\cdots p_k$ elements.
+
+  For example, $3,5,17$ belong to one group only, and so do $5,7,13$. But $3,7$ belong to more than one group, because $3$ divides $7-1$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The pieces of a group.
+relations:
+- relation: generalises
+  target: grp.series.groups-with-given-small-factors
+  reason: Its first part is the case of two primes.
+- relation: contrasts-with
+  target: grp.series.false-factors-determine-the-group
+  reason: Here are the lists for which the group is determined.

@@ -1,0 +1,24 @@
+id: fld.layers.equal-multiplicity
+kind: statement
+cluster: fld-layers
+status: draft
+title: All roots of an irreducible polynomial are repeated equally often
+gist: The multiplicity of a root of an irreducible polynomial does not depend on the root, so the number of different
+  roots divides the degree.
+body: |-
+  Let $K$ be a field, and let $f\in K[X]$ be irreducible. Let $L$ be an extension of $K$ over which $f$ is a product of factors of degree $1$. Then all roots of $f$ in $L$ have the same multiplicity $e$, and $f$ has $\frac{\deg f}e$ different roots.
+
+  If the characteristic of $K$ is $0$, then $e=1$. If it is $p>0$, then $e=p^d$ for the largest $d\ge0$ such that all exponents in $f$ are divisible by $p^d$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.multiple.simple
+  capability: read
+  reason: The multiplicity of a root is used in the statement.
+relations:
+- relation: illuminates
+  target: ring.multiple.order
+  reason: There the common multiplicity is found to be a power of the characteristic, and here one sees only that
+    it is common.

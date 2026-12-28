@@ -25,11 +25,29 @@ references:
 - grp.cosets.fermat-euler.proof-order-in-the-unit-group
 annotations:
   uses_note:
-  - That an integer coprime to $n$ has an inverse modulo $n$ ([[grp.foundations.units-mod-n-form-a-group]]); no cosets
-    and no subgroups.
+  - That an integer coprime to $n$ has an inverse modulo $n$ ([[grp.foundations.units-mod-n-form-a-group]]); no
+    cosets and no subgroups.
   packaging:
   - 'Direct: one product evaluated in two ways.'
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The product of all $au_i$, with $u_i$ the units modulo $n$, is $a^{\varphi(n)}P$ when the factors $a$
+    are collected. It is also $P$, since multiplying by $a$ only reorders the units.
+  distance: 1
+  span: whole
+- atom: tech.evaluate-a-product-two-ways
+  citation: The product $(au_1)\cdots(au_k)$ over all units modulo $n$ equals $a^kP$ after regrouping, and it equals
+    $P$ because its factors are the units in another order. Cancelling $P$ gives $a^k\equiv1$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.foundations.units-mod-n-form-a-group
   capability: apply
   reason: Inverts the product of all units for the final modular cancellation.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/EulerTheorem.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.EulerTheorem.fermat_euler_by_product
+  scope: Euler's theorem for every modulus n at least 1 and every integer a coprime to n, and both forms of Fermat's
+    little theorem. As in the prose, multiplication by a permutes the integers from 1 to n coprime to n, their product
+    is evaluated in two ways, and one multiplies by an inverse modulo n. The step from Euler to Fermat is a lemma
+    shared with the other proof, as the prose says.

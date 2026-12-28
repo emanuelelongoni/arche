@@ -1,0 +1,28 @@
+id: ana.linearise.second-order
+kind: statement
+cluster: ana-linearise
+status: draft
+title: The approximation of second order
+gist: Near a point a map follows its value, its derivative and half its second derivative, with an error that is small
+  compared with the square of the step.
+body: |-
+  Let $V$ and $W$ be real normed spaces, let $U\subseteq V$ be open, and let $f:U\to W$ be differentiable at every point of $U$. Suppose that the map $Df:U\to L(V,W)$ is differentiable at $a\in U$, and write $D^2f(a)(h,k)=\bigl(D(Df)(a)h\bigr)k$. For $h$ with $a+h\in U$ let $r(h)$ be defined by
+  $$f(a+h)=f(a)+Df(a)h+\tfrac12D^2f(a)(h,h)+r(h).$$
+  Then $\frac{\|r(h)\|}{\|h\|^2}\to0$ as $h\to0$, $h\ne0$.
+
+  It is not assumed that $Df$ is differentiable at other points, or that the second derivative is continuous.
+source:
+  path: docs/proposals/levels/designs/second-order.yaml
+  original: true
+references: []
+requires:
+- atom: ana.linearise.derivative
+  capability: read
+  reason: The derivative of a map into a space of linear maps.
+- atom: ana.linearise.symmetric
+  capability: read
+  reason: The second derivative as a bilinear map.
+relations:
+- relation: generalises
+  target: ana.linearise.derivative
+  reason: The definition of the derivative says the same to first order.

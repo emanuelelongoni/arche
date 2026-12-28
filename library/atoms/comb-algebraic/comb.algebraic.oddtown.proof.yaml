@@ -35,6 +35,17 @@ hypotheses:
 - hypothesis: Two different clubs have an even number of common members.
   used_in:
   - s1
+techniques:
+- atom: tech.too-many-for-the-dimension
+  citation: Each club becomes a row of $0$ and $1$ modulo $2$ with $n$ places. The product with the row of one club
+    is $0$ for all others and $1$ for itself. So the rows are independent, and there are at most $n$.
+  distance: 1
+  span: whole
+- atom: tech.count-with-zero-and-one
+  citation: Each club becomes a row with a 1 for each member. Modulo 2 a row has the product 1 with itself and 0
+    with every other row, so the rows are independent and there are at most $n$.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/CountingAlgebra/Clubs.lean
   declaration: Arche.Lessons.CountingAlgebra.Clubs.oddtown

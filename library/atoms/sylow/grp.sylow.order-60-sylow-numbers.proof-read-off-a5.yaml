@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof B of the theorem on the Sylow numbers: read them off $A_5$.**
+  **Proof of the theorem on the Sylow numbers: read them off $A_5$.**
 
   *Idea.* An isomorphism carries Sylow subgroups to Sylow subgroups and normalisers to normalisers, and $G \cong A_5$.
 
@@ -39,8 +39,15 @@ requires:
   reason: The explicitly computed counts and normaliser sizes in A_5 give the values for G.
 - atom: grp.actions.coset-action
   capability: apply
-  reason: A subgroup of index at most four would yield a faithful action into a symmetric group too small
-    to hold G.
+  reason: A subgroup of index at most four would yield a faithful action into a symmetric group too small to hold
+    G.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: An image of order sixty cannot lie in S_k for any of the excluded indices.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderSixtySylowNumbers.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderSixtySylowNumbers.byReadingOffA5
+  scope: All three parts for every simple group of order 60, carried over from A5 by an isomorphism, which is proved
+    here too. In A5 the numbers for 3 and 5 come from counting cycles and the number for 2 from the normaliser of
+    the four-group on the first four points; the orders of the normalisers in A5 are computed from these numbers.
+    The remark that simplicity is needed is not formalised.

@@ -1,5 +1,6 @@
 import Arche.Developments.FourCorners.Basic
 import Arche.Developments.TwoAltimeters.Claim2
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 set_option autoImplicit false
@@ -82,6 +83,35 @@ theorem hasFDerivAt_angle {z : ℝ × ℝ} (hz : z ∈ cutPlane) : HasFDerivAt a
   refine HasFDerivAt.congr_fderiv (f := angle) h ?_
   ext <;> simp [g, form, p, q, TwoAltimeters.Claim2.D, Complex.normSq_mk, pow_two]
 
+/-- On the right half of the plane the angle is `arctan (y / x)`. -/
+theorem angle_right {x : ℝ} (y : ℝ) (hx : 0 < x) : angle (x, y) = Real.arctan (y / x) := by
+  have h := abs_lt.1 (Complex.abs_arg_lt_pi_div_two_iff.2 (Or.inl hx : 0 < (⟨x, y⟩ : ℂ).re ∨ _))
+  exact (Real.arctan_eq_of_tan_eq (Complex.tan_arg ⟨x, y⟩) h).symm
+
+/-- The tangent of `π/2` minus the angle is `x / y`. -/
+theorem tan_complement (x y : ℝ) : Real.tan (Real.pi / 2 - angle (x, y)) = x / y := by
+  rw [Real.tan_pi_div_two_sub, angle, Complex.tan_arg, inv_div]
+
+/-- On the upper half of the plane the angle is `π/2 - arctan (x / y)`. -/
+theorem angle_upper (x : ℝ) {y : ℝ} (hy : 0 < y) :
+    angle (x, y) = Real.pi / 2 - Real.arctan (x / y) := by
+  have h0 : 0 < angle (x, y) := by
+    refine lt_of_le_of_ne (Complex.arg_nonneg_iff.2 hy.le) fun h => ?_
+    exact hy.ne' (Complex.arg_eq_zero_iff.1 h.symm).2
+  have h1 : angle (x, y) < Real.pi := Complex.arg_lt_pi_iff.2 (Or.inr hy.ne')
+  rw [Real.arctan_eq_of_tan_eq (tan_complement x y) ⟨by linarith, by linarith⟩]
+  ring
+
+/-- On the lower half of the plane the angle is `-π/2 - arctan (x / y)`. -/
+theorem angle_lower (x : ℝ) {y : ℝ} (hy : y < 0) :
+    angle (x, y) = -(Real.pi / 2) - Real.arctan (x / y) := by
+  have h0 : angle (x, y) < 0 := Complex.arg_neg_iff.2 hy
+  have h1 : -Real.pi < angle (x, y) := Complex.neg_pi_lt_arg _
+  have t : Real.tan (Real.pi / 2 - angle (x, y) - Real.pi) = x / y := by
+    rw [Real.tan_sub_pi, tan_complement]
+  rw [Real.arctan_eq_of_tan_eq t ⟨by linarith, by linarith⟩]
+  ring
+
 /-- The claim `m6`. -/
 theorem certificate :
     -- `g` takes the step `(h, k)` to `(-y h + x k) / (x² + y²)`
@@ -105,13 +135,18 @@ theorem certificate :
     (∀ z ∈ cutPlane, (∀ θ : ℝ, (θ ∈ Ioo (-Real.pi) Real.pi ∧
         z.1 = √(z.1 ^ 2 + z.2 ^ 2) * Real.cos θ ∧ z.2 = √(z.1 ^ 2 + z.2 ^ 2) * Real.sin θ) ↔
           θ = angle z) ∧
-      HasFDerivAt angle (g z) z) := by
+      HasFDerivAt angle (g z) z) ∧
+    -- the three formulas for this angle
+    (∀ x y : ℝ, 0 < x → angle (x, y) = Real.arctan (y / x)) ∧
+    (∀ x y : ℝ, 0 < y → angle (x, y) = Real.pi / 2 - Real.arctan (x / y)) ∧
+    (∀ x y : ℝ, y < 0 → angle (x, y) = -(Real.pi / 2) - Real.arctan (x / y)) := by
   have round : (Real.cos (2 * Real.pi), Real.sin (2 * Real.pi)) = (Real.cos 0, Real.sin 0) := by
     simp
   have grow : ∀ u : ℝ → ℝ, (∀ t, HasDerivAt u 1 t) → u (2 * Real.pi) - u 0 = 2 * Real.pi :=
     fun u hu => by simpa using growth hu 0 (2 * Real.pi)
   refine ⟨fun x y h k => ?_, fun z hz => ⟨hasDerivAt_p hz, hasDerivAt_q hz⟩,
-    fun f t => velocity, grow, round, ?_, ?_, fun z hz => ⟨fun θ => ?_, hasFDerivAt_angle hz⟩⟩
+    fun f t => velocity, grow, round, ?_, ?_, fun z hz => ⟨fun θ => ?_, hasFDerivAt_angle hz⟩,
+    fun _ y hx => angle_right y hx, fun x _ hy => angle_upper x hy, fun x _ hy => angle_lower x hy⟩
   · simp only [g, form_apply, p, q]
     ring
   · rintro ⟨f, hf⟩

@@ -3,7 +3,7 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof B of the theorem on a conjugate inside a subgroup: iterate the conjugation.**
+  **Proof of the theorem on a conjugate inside a subgroup: iterate the conjugation.**
 
   *Idea.* Conjugating $gHg^{-1} \subseteq H$ by $g$ again and again pushes $H$ further inside itself; if $g^n = e$, then conjugation by $g^{-1}$ is conjugation by $g^{n-1}$, which also pushes $H$ inside itself, and that is the reverse inclusion.
 
@@ -15,7 +15,7 @@ body: |-
 
   *Case (c), $g$ of finite order $n \ge 1$.* Then $g^{-1} = g^{n-1}$, so $g^{-1}Hg = g^{n-1}Hg^{-(n-1)} \subseteq H$, by the claim with $k = n - 1$. Conjugating $g^{-1}Hg \subseteq H$ by $g$ gives $H \subseteq gHg^{-1}$. With the hypothesis, $gHg^{-1} = H$.
 
-  *The last consequence.* If every element of $G$ has finite order, the argument of Proof A for the consequence works with case (c) in place of (a) or (b), for any $H$. $\blacksquare$
+  *The last consequence.* If every element of $G$ has finite order, the argument of the size proof for the consequence works with case (c) in place of (a) or (b), for any $H$. $\blacksquare$
 source:
   path: lessons/groups/order/06-chains-and-antichains.md
   first: 301
@@ -39,3 +39,10 @@ requires:
 - atom: grp.homs.conjugation-automorphism
   capability: apply
   reason: Conjugation preserves inclusion, so the iterated containments can be translated back.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Order/ConjugatesAndSubsetRelations.lean
+  declaration: Arche.Lessons.GroupProofs.Order.ConjugatesAndSubsetRelations.conjugates_by_finite_order
+  scope: 'Both sentences, for every subgroup H of any group G: if g has finite order and gHg^-1 lies in H then the
+    two are equal, and if every element of G has finite order then distinct conjugates of any subgroup are incomparable.
+    As in the prose, g^k H g^-k lies in H by induction on k, the inverse of g is g^(n-1), and conjugating back gives
+    the reverse inclusion.'

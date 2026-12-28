@@ -11,6 +11,8 @@ export const maxDuration = 300;
 const KEPT = 30;
 const FOLDER = "nightly/";
 const say = (status: number, body: object) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
+/** The outcome also goes into the log, because nobody sees the answer: numbers and names of settings, nothing of what was copied. */
+const done = (status: number, body: object) => (console.log("nightly", status, JSON.stringify(body)), say(status, body));
 
 function allowed(request: Request) {
   const secret = process.env.CRON_SECRET;
@@ -22,8 +24,8 @@ function allowed(request: Request) {
 /** Vercel asks for this every night (vercel.json). It puts a copy of all accounts into the private store. */
 export async function GET(request: Request) {
   if (!allowed(request)) return say(401, { why: "Only the nightly schedule may ask for this, and only once CRON_SECRET is set." });
-  if (missing().length) return say(501, { missing: missing() });
-  if (!process.env.BLOB_STORE_ID && !process.env.BLOB_READ_WRITE_TOKEN) return say(501, { missing: ["BLOB_STORE_ID"] });
+  if (missing().length) return done(501, { missing: missing() });
+  if (!process.env.BLOB_STORE_ID && !process.env.BLOB_READ_WRITE_TOKEN) return done(501, { missing: ["BLOB_STORE_ID"] });
   try {
     await ready();
     // Packed piece by piece, so that only the packed form is ever held as a whole. Joined, the pieces are one gzip file.
@@ -49,7 +51,7 @@ export async function GET(request: Request) {
       cursor = page.hasMore ? page.cursor : undefined;
     } while (cursor);
     if (old.length) await del(old);
-    return say(200, { name, bytes: file.length, rows: step.value, thrownAway: old.length });
+    return done(200, { name, bytes: file.length, rows: step.value, thrownAway: old.length });
   } catch (e) {
     // The kind of error, and nothing of what was copied.
     console.error("nightly", e instanceof Error ? `${e.name} ${"code" in e ? e.code : ""}` : "unknown");

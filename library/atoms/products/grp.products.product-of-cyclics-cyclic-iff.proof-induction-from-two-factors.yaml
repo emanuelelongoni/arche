@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof B of Theorem 4: induction from two factors.**
+  **Proof of Theorem 4: induction from two factors.**
 
   *Idea.* Group the first $m - 1$ factors together; the product is then a product of two groups, and Theorem 1 decides whether it is cyclic.
 
@@ -42,6 +42,12 @@ annotations:
     [[grp.foundations.cyclic-classification]], (E1).'
   packaging:
   - Induction on the number of factors.
+techniques:
+- atom: tech.split-off-one-piece
+  citation: The last factor $G_m$ is separated from the product $P$ of the others. The theorem for two factors decides
+    about $P \times G_m$, and $P$ is a shorter product of the same kind.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.products.product-commutative-associative
   capability: apply
@@ -51,8 +57,12 @@ requires:
   reason: Use the implication that both factors of a cyclic product are cyclic.
 - atom: grp.foundations.cyclic-classification
   capability: apply
-  reason: Identify cyclic factors and the resulting cyclic group with the residue groups of the corresponding
-    orders.
+  reason: Identify cyclic factors and the resulting cyclic group with the residue groups of the corresponding orders.
 - atom: grp.products.crt
   capability: apply
   reason: Determine cyclicity for two residue factors by coprimality.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsCrt1/Product.lean
+  declaration: Arche.Lessons.Astra.ProductsCrt1.Product.inductionRoute
+  scope: All finite groups by splitting off the last factor and applying the two-factor criterion in Products.ChineseRemainder.
+    Includes cyclic models and the product-order isomorphism. See infiniteFactor for Exercise 6.

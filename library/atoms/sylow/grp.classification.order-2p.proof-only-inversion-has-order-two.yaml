@@ -24,20 +24,20 @@ source:
   last: 492
 cited_uses:
 - atom: grp.free.von-dyck
-  citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]],
-    [[grp.zoo.dn]], [[grp.free.von-dyck]].'
+  citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]], [[grp.zoo.dn]],
+    [[grp.free.von-dyck]].'
 - atom: grp.sylow.order-pq
-  citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]],
-    [[grp.zoo.dn]], [[grp.free.von-dyck]].'
+  citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]], [[grp.zoo.dn]],
+    [[grp.free.von-dyck]].'
 - atom: grp.sylow.order-pq-presentation
-  citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]],
-    [[grp.zoo.dn]], [[grp.free.von-dyck]].'
+  citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]], [[grp.zoo.dn]],
+    [[grp.free.von-dyck]].'
 - atom: grp.sylow.order-pq-relation
-  citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]],
-    [[grp.zoo.dn]], [[grp.free.von-dyck]].'
+  citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]], [[grp.zoo.dn]],
+    [[grp.free.von-dyck]].'
 - atom: grp.zoo.dn
-  citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]],
-    [[grp.zoo.dn]], [[grp.free.von-dyck]].'
+  citation: '[[grp.sylow.order-pq]], [[grp.sylow.order-pq-presentation]], [[grp.sylow.order-pq-relation]], [[grp.zoo.dn]],
+    [[grp.free.von-dyck]].'
 proves: grp.classification.order-2p
 scope_review: reconciled
 references:
@@ -54,11 +54,16 @@ annotations:
     [[grp.free.von-dyck]].'
   packaging:
   - Direct; a special case of the classification.
+techniques:
+- atom: tech.polynomial-root-bound
+  citation: The element of order $2$ acts on the subgroup of order $q$ as a power $t$ with $t^2\equiv1$ modulo $q$.
+    Modulo a prime only $1$ and $-1$ solve this, so in a non-abelian group it acts by inversion.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.sylow.order-pq
   capability: apply
-  reason: The classification with the smaller prime two gives the cyclic group and a unique nonabelian
-    group.
+  reason: The classification with the smaller prime two gives the cyclic group and a unique nonabelian group.
 - atom: grp.zoo.dn
   capability: apply
   reason: The dihedral group of this order is nonabelian, so it is the second isomorphism class.
@@ -71,3 +76,12 @@ requires:
 - atom: grp.free.von-dyck
   capability: apply
   reason: The rotation and reflection satisfying the relations give a map from the presented group.
+lean:
+  path: lean/Arche/Lessons/Catalogue/Sylow/OrderTwicePrime.lean
+  declaration: Arche.Lessons.Catalogue.Sylow.OrderTwicePrime.certificate
+  scope: 'For an odd prime q, every group of order 2q is isomorphic to the cyclic group of order 2q or to Mathlib''s
+    dihedral group of order 2q, these two are not isomorphic, and in the non-abelian case every element of order
+    2 inverts every element of the subgroup of order q. The step that a residue with square 1 is 1 or -1 is that
+    of the prose, but the classification of groups of order pq is not quoted: elements of orders q and 2 are chosen
+    directly, and the relations give a map from the dihedral group itself, not from the presented group. The recapitulation
+    of the case pq in the statement atom is not part of the theorem.'

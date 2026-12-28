@@ -1,0 +1,28 @@
+id: ring.quadratic.residue-count
+kind: statement
+cluster: ring-gaussian
+status: draft
+title: How many classes are left modulo z?
+gist: In an imaginary quadratic ring there are as many classes modulo z as the norm of z says.
+body: |-
+  Let $t,k$ be integers with $t^2<4k$, let $\theta\in\mathbb C$ be a root of $X^2-tX+k$, and let $R=\mathbb Z[\theta]$ with the norm $N(z)=|z|^2$ as in [[ring.quadratic.prime-from-root]]. Then for every $z\ne0$ in $R$ the ring $R/(z)$ has exactly $N(z)$ elements.
+
+  For example there are $5$ classes of Gaussian integers modulo $2+i$, and $25$ modulo $5$ as well as modulo $3+4i=(2+i)^2$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.quadratic.prime-from-root
+  capability: read
+  reason: The rings ℤ[θ] and their norms are defined there.
+- atom: ring.quotient.ring
+  capability: read
+  reason: The classes modulo the multiples of z form a ring.
+relations:
+- relation: illuminates
+  target: x.ring.quadratic.gaussian-quotient
+  reason: That problem shows that the quotient is finite, and here its size is found.
+- relation: illuminates
+  target: grp.cosets.eg-lattice-index
+  reason: The multiples of 2+i form a lattice with index 5 in the same way.

@@ -1,0 +1,25 @@
+id: ana.figures.sees
+kind: definition
+cluster: ana-figures
+status: draft
+title: Figures that miss nothing
+gist: A flat figure is moved and turned in the plane, and one asks whether the averages under it determine a function.
+body: |-
+  We write the points of the plane as complex numbers. A *motion* is a map $\varphi(z)=uz+a$ with $u,a\in\mathbb C$ and $|u|=1$. It turns and shifts the plane.
+
+  Let $D\subset\mathbb C$ be a bounded Borel set with a positive area. We say that $D$ *misses nothing* if $f=0$ is the only continuous function $f:\mathbb C\to\mathbb C$ with
+  $$\int_{\varphi(D)}f\,d\lambda=0\qquad\text{for all motions }\varphi.$$
+
+  If $D$ misses nothing, then the averages of a continuous function over all figures $\varphi(D)$ determine the function: if two functions have the same averages, apply the condition to their difference. In particular a function whose averages over all $\varphi(D)$ are one and the same number is constant.
+
+  *From a large figure to a small one.* Let $D$ be cut into finitely many figures $\varphi_1(D'),\ldots,\varphi_n(D')$ with motions $\varphi_i$, so that any two of them have at most a set of area $0$ in common. If $D$ misses nothing, then $D'$ misses nothing either. For if all integrals over moved copies of $D'$ are $0$, then so are those over moved copies of $D$.
+
+  The question which figures miss nothing goes back to Pompeiu.
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.polar
+  capability: read
+  reason: Know that motions of the plane keep areas.

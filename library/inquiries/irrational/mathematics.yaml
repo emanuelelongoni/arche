@@ -1,0 +1,78 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: lattice-polygons
+  place: 'The law "Which polygons fit into a lattice"'
+  claim: 'Let the corners of a regular $n$-gon belong to a lattice in a space of any dimension, that is, to the sums of whole multiples of finitely many independent arrows. Then $n$ is $3$, $4$ or $6$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsIrrational1/Polygon.lean
+    declaration: Arche.Lessons.Astra.ClaimsIrrational1.Polygon.certificate
+    scope: "In any real vector space, even a translated lattice with independent generators containing distinct vertices of an affine image of a regular n-gon forces n equal to 3, 4 or 6."
+- id: simple-angles
+  place: 'The law "Simple angles with simple cosines"'
+  claim: 'If $\varphi$ is a rational part of a full turn and $\cos\varphi$ is rational, then $\cos\varphi$ is one of $0, \pm\frac12, \pm1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsIrrational1/Angles.lean
+    declaration: Arche.Lessons.Astra.ClaimsIrrational1.Angles.certificate
+    scope: "The five rational cosine values for a rational multiple of a full turn, using Mathlib Niven."
+- id: tetrahedra
+  place: 'Try tetra'
+  claim: 'The angle between two faces of a regular tetrahedron has the cosine $\frac13$, and it is no rational part of a full turn. So no number of copies laid face to face round an edge ever closes.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsIrrational1/Tetra.lean
+    declaration: Arche.Lessons.Astra.ClaimsIrrational1.Tetra.certificate
+    scope: "Equal positive edge lengths give perpendicular heights, dihedral cosine one third and no positive number of dihedral angles making any integer number of turns."
+- id: primes-from-pi
+  place: 'Try prime'
+  claim: 'From $\sum\frac1{n^2} = \frac{\pi^2}6$ and the irrationality of $\pi^2$ it follows that there are infinitely many primes: otherwise the sum would be $\prod_p\frac{p^2}{p^2-1}$, a rational number.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsIrrational1/Basel.lean
+    declaration: Arche.Lessons.Astra.ClaimsIrrational1.Basel.certificate
+    scope: "Infinitude from the stated Basel sum and irrationality via a rational Euler product for any exhaustive finite set of primes. Also instantiates both hypotheses."
+- id: dying-table
+  place: 'Try matrix'
+  claim: 'If all entries of the powers of a square table of whole numbers tend to $0$, some power is $0$. If a polynomial $x^d + \dots + c_0$ with whole coefficients has only complex zeros of size less than $1$, it is $x^d$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsIrrational1/Dying.lean
+    declaration: Arche.Lessons.Astra.ClaimsIrrational1.Dying.certificate
+    scope: "A positive power of any finite integer matrix with entries tending to zero in its powers vanishes. For monic integer polynomials strip factors X using the product of complex roots."
+- id: only-fast-fraction
+  place: 'Try falling'
+  claim: 'Let $a_1 \ge 2$ and $a_{k+1} \ge a_k^2 - a_k + 1$ be whole numbers. If $\sum\frac1{a_k}$ is rational, then $a_{k+1} = a_k^2 - a_k + 1$ for all $k$ from some place on.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsIrrational1/Falling.lean
+    declaration: Arche.Lessons.Astra.ClaimsIrrational1.Falling.certificate
+    scope: "For integer denominators indexed from zero with the stated start and growth, a rational sum forces equality from some index onward."
+- id: common-multiple
+  place: 'The law "The least common multiple is large"'
+  claim: 'The least common multiple of $1, 2, \dots, 2n+1$ is at least $4^n$ for every $n \ge 1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsIrrational1/Multiple.lean
+    declaration: Arche.Lessons.Astra.ClaimsIrrational1.Multiple.certificate
+    scope: "Least common multiple up to 2n+1 bounds 4^n for n positive by the stronger Mathlib binomial divisibility estimate."
+- id: log-two
+  place: 'Try legendre'
+  claim: 'For $B_n = \int_0^1\left(\frac{x(1-x)}{1+x}\right)^n\frac{dx}{1+x}$ and the least common multiple $d_n$ of $1, \dots, n$, $d_nB_n$ is of the form $q\ln 2 - p$ with whole $p$, $q$, and $0 < B_n \le (3 - 2\sqrt2)^n$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsIrrational1/LogTwo.lean
+    declaration: Arche.Lessons.Astra.ClaimsIrrational1.LogTwo.certificate
+    scope: "Integral linear form after multiplying by the lcm, positivity and the stated upper bound for every n. Direct Laurent expansion after translating by one."
+- id: two-players
+  place: 'Try sum'
+  claim: 'Let $u$ and $v$ share the decimal digits of $\sqrt2$, with noughts elsewhere: the places from $k!$ to $(k+1)! - 1$ belong to $u$ for odd $k$ and to $v$ for even $k$, and $u$ also gets the $1$ before the point. Then $u + v = \sqrt2$, and both numbers are transcendental.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsIrrational1/Players.lean
+    declaration: Arche.Lessons.Astra.ClaimsIrrational1.Players.certificate
+    scope: "Exact factorial blocks via differences of decimal truncations of sqrt 2. The two monotone limits sum to sqrt 2 and are both transcendental over the rationals."
+- id: e-keeps-away
+  place: 'The end of the chapter "Too close"'
+  claim: 'For all whole numbers $p$ and $q \ge 1$ we have $\left|e - \frac pq\right| > \frac1{4q^3}$.'
+  lean:
+    status: open

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "numbers-from-parallels" of the inquiry "affine" in docs/proposals/levels, lane geometry of docs/commissions/first-readings/README.md
 checks: dev.geo.affine.coordinates.nine-players/checks/
 mathematics: dev.geo.affine.coordinates.nine-players/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -58,11 +60,13 @@ A *dilatation* of an affine plane is a bijection of its points that sends every 
 
 In the usual plane the dilatations are the shifts and [the homotheties](/read/dev.geo.affine.thales.without-a-ruler) with a ratio $\neq 0$. In any affine plane a dilatation is rigid: *if one knows it at two different points, one knows it everywhere*. For if $P$ and $Q$ go to $P'$ and $Q'$, then a third point $R$ goes to the parallel to $PR$ through $P'$, and to the parallel to $QR$ through $Q'$. If $R$ is not on the line $PQ$, these two have one common point. And from there one reaches the points of $PQ$, too.
 
-For a shift even one point is enough. All points [move along parallel lines][^traces], and the class of these lines is the *direction* of the shift. So a shift and the way back have the same direction. If we know where $P$ goes, the parallelogram gives the image of every point outside the line on which $P$ moves. For a point on this line we begin elsewhere, as we did for $B$.
+For a shift even one point is enough. If one point stays where it is, the shift is the identity. Otherwise every point moves, and all of them [move along parallel lines][^traces]. The class of these lines is the *direction* of the shift. So a shift and the way back have the same direction. If we know where $P$ goes, the parallelogram gives the image of every point outside the line on which $P$ moves. For a point on this line we begin elsewhere, as we did for $B$.
 
-[^traces]: Join a point $P$ to its image $P'$. This line goes to the parallel through $P'$, and that is the line itself. If two of these lines met in one point, this point would not move.
+[^traces]: Join a point $P$ to its image $P' \neq P$. This line goes to the parallel through $P'$, and that is the line itself. If two of these lines met in one point, this point would not move.
 
-Now do two shifts one after the other, $\tau$ in one direction and $\rho$ in another. From $P$, one first comes to $\tau(P)$ and then goes on along the direction of $\rho$. But $\rho$ also sends the line through $P$ and $\tau(P)$ to the parallel through $\rho(P)$. So one arrives at the corner opposite to $P$ in the parallelogram with the sides from $P$ to $\tau(P)$ and to $\rho(P)$. In the other order one arrives at the same corner. *Shifts in different directions may be exchanged.* If there are shifts in more than one direction, then [all may][^same]. From now on we write $\tau + \rho$ for doing one after the other, and $0$ for the identity.
+Now do two shifts one after the other, $\tau$ in one direction and $\rho$ in another. From $P$, one first comes to $\tau(P)$ and then goes on along the direction of $\rho$. But $\rho$ also sends the line through $P$ and $\tau(P)$ to the parallel through $\rho(P)$. So one arrives at the corner opposite to $P$ in the parallelogram with the sides from $P$ to $\tau(P)$ and to $\rho(P)$. In the other order one arrives at the same corner. *Shifts in different directions [may be exchanged][^elsewhere].* If there are shifts in more than one direction, then [all may][^same]. From now on we write $\tau + \rho$ for doing one after the other, and $0$ for the identity.
+
+[^elsewhere]: Each shift sends the lines of the other to parallel lines, and no shift except $0$ has both directions. No more is needed, in any group: two normal subgroups that share only the identity commute. [How does one recognise a direct product from inside?](/read/dev.grp.products.direct.normal-complement)
 
 [^same]: If $\tau$ and $\tau'$ have the same direction, take $\rho$ in another one. Then $\tau$ may be exchanged with $\rho$ and with $\rho + \tau'$, and so also with $\tau'$. The result of two shifts is again a shift: [the proof](/atom/geo.coordinates.rigid) uses the same rigidity.
 
@@ -89,6 +93,10 @@ So the points of such a plane are [a set that the group of shifts moves](/read/d
 
 ::drills shifts
 
+::live geo-affine/friends
+
+::live geo-affine/bent-figure
+
 ## What is a number?
 
 In the usual plane the number $3$ *does* something. It makes every shift three times as long. It respects sums, $3(\tau + \rho) = 3\tau + 3\rho$, and it never changes a direction. A quarter turn also respects sums, but it changes directions. The map that doubles only the first coordinate respects sums, too, and it changes most directions. The number $-1$ only turns a shift round, and by our definition this is the same direction.
@@ -100,7 +108,7 @@ Let the theorem of Desargues hold in an affine plane, and let $T$ be its group o
 
 $$(\alpha + \beta)(\tau) = \alpha(\tau) + \beta(\tau) , \qquad (\alpha\beta)(\tau) = \alpha(\beta(\tau)) .$$
 
-They form a division ring $K$. If $\tau \neq 0$ and $\rho$ have the same direction, or $\rho = 0$, there is exactly one number $\alpha$ with $\alpha(\tau) = \rho$.
+They form a division ring $K$. Let $\tau \neq 0$. If $\rho$ is $0$ or has the same direction as $\tau$, there is exactly one number $\alpha$ with $\alpha(\tau) = \rho$.
 :::
 
 A [division ring][^ring] obeys all the usual rules, with division, except perhaps $\alpha\beta = \beta\alpha$. The number $1$ is the map that leaves every shift as it is. And $1 + 1$ sends $\tau$ to $\tau + \tau$.

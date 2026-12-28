@@ -1,0 +1,54 @@
+id: top.most.two-mosts.proof
+kind: proof
+cluster: top-most
+status: draft
+title: Umbrellas over the fractions
+gist: Put an open interval over each fraction, all together short, make them shorter again and again, and take what
+  is covered at every stage.
+body: |-
+  *The idea*
+
+  An open set that contains all fractions is dense. Yet it can have a very small length. Countably many such sets still have most points in common, and what they have in common has no length.
+
+  *The argument*
+
+  *Step 1.* Let $q_1,q_2,\dots$ be a list of all rational numbers. For $m\ge1$ let $U_m$ be the union over $k\ge1$ of the open intervals with the centre $q_k$ and the length $2^{-(k+m)}$. Let $B$ be the intersection of all $U_m$, and $A=\mathbb R\setminus B$. Then $A$ and $B$ are as claimed. The lengths of the intervals of $U_m$ have the sum $2^{-m}$, and $B\subseteq U_m$. The set $A$ is the union of the closed sets $\mathbb R\setminus U_m$. None of them contains a rational number, so none contains a nonempty open set.
+
+  *Step 2.* Let $a<b$. The interval $[a,b]$ contains the nonempty open set $(a,b)$, which is not meagre by [[top.most.baire]]. By [[ana.line.length-cover]] countably many open intervals that cover $[a,b]$ have lengths with a sum greater than $b-a$. $\blacksquare$
+
+  *Remarks*
+
+  So $A$ is negligible in one sense and $B$ in another one, and together they are everything.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.most.two-mosts
+requires:
+- atom: top.most.baire
+  capability: apply
+  reason: A nonempty open set is not meagre.
+- atom: ana.line.length-cover
+  capability: apply
+  reason: Open intervals that cover an interval have a greater total length.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $q_1,q_2,\dots$ be a list of all rational numbers.
+  title: The two sets
+- id: s2
+  output: Let $a<b$.
+  title: Neither is large in the other sense
+lean:
+  path: lean/Arche/Lessons/Next/N4Most/TwoMosts.lean
+  declaration: Arche.Lessons.Next.N4Most.TwoMosts.two_mosts
+  scope: The whole statement, by the two steps of the prose with the same intervals around a list of the rational
+    numbers. That no interval is meagre comes from Archē's certificate of Baire's theorem (N4Most/Baire.lean), that
+    short intervals do not cover it from the certificate of ana.line.length-cover. "Countably many intervals" means
+    a family over any countable index set, finite ones included. The remark is not formalised.

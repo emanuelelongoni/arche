@@ -1,0 +1,28 @@
+id: x.geo.shapes.twins
+kind: problem
+cluster: geo-shapes
+status: draft
+title: Two rods and a third
+gist: Two rods of fixed length are joined at one end, and one asks which positions enclose the same area.
+body: |-
+  Two rods with the lengths $a$ and $b$ are joined by a hinge. The distance of their free ends is $t$.
+
+  (a) Let $a=b=5$. Compute the area of the triangle for $t=6$ and for $t=8$.
+
+  (b) For which pairs $t\ne t'$ do the rods enclose the same area, not equal to $0$?
+
+  (c) For which $t$ is the area largest?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.heron
+  capability: apply
+  reason: The area is found from the three sides.
+exercises:
+- atom: geo.plane.heron
+  capability: apply
+cue: named
+difficulty:
+- idea

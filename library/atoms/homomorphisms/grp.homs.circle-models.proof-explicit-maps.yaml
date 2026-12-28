@@ -27,17 +27,13 @@ source:
   last: 331
 cited_uses:
 - atom: grp.cosets.quotient-group
-  citation: '[[grp.cosets.quotient-group]], [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]],
-    [[grp.homs.isomorphism-equivalence]].'
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.homs.isomorphism-equivalence]].'
 - atom: grp.homs.homomorphism
-  citation: '[[grp.cosets.quotient-group]], [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]],
-    [[grp.homs.isomorphism-equivalence]].'
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.homs.isomorphism-equivalence]].'
 - atom: grp.homs.inverse-of-isomorphism
-  citation: '[[grp.cosets.quotient-group]], [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]],
-    [[grp.homs.isomorphism-equivalence]].'
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.homs.isomorphism-equivalence]].'
 - atom: grp.homs.isomorphism-equivalence
-  citation: '[[grp.cosets.quotient-group]], [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]],
-    [[grp.homs.isomorphism-equivalence]].'
+  citation: '[[grp.cosets.quotient-group]], [[grp.homs.homomorphism]], [[grp.homs.inverse-of-isomorphism]], [[grp.homs.isomorphism-equivalence]].'
 proves: grp.homs.circle-models
 scope_review: reconciled
 references:
@@ -68,3 +64,12 @@ requires:
 - atom: grp.homs.composite-of-homomorphisms
   capability: apply
   reason: Compose the two explicit isomorphisms to identify an additive coset with its rotation matrix.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/CircleModelsAndCyclicSources.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.CircleModelsAndCyclicSources.circle_models
+  scope: All three parts, with the quotient of the additive group of the reals by the integers, the complex numbers
+    with z times its conjugate equal to 1, and the real 2 by 2 matrices with AᵀA = I and determinant 1; the inverse
+    of Φ, the values of Ψ and of the composite are included, and that the rotation matrix acts on the plane as multiplication
+    by e^{iθ}. The maps and the checks are those of the prose, and the four facts on the exponential come from Mathlib.
+    For surjectivity of Ψ the second column is computed from the equations and the determinant instead of by comparing
+    two unit vectors.

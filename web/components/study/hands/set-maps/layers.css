@@ -1,0 +1,61 @@
+.layers .edge {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.layers .edge[data-on] {
+  stroke: var(--canopy);
+  stroke-width: 3.5;
+}
+.layers .edge[data-pale] {
+  stroke: var(--ink-5);
+  stroke-width: 1.6;
+}
+.layers .spot {
+  fill: var(--ink-4);
+}
+.layers [data-tone="a"] .spot {
+  fill: var(--canopy);
+}
+.layers [data-tone="b"] .spot {
+  fill: var(--other);
+}
+.layers [data-tone="ab"] .spot {
+  fill: var(--canopy);
+  stroke: var(--other);
+  stroke-width: 5;
+}
+.layers [data-tone="new"] .spot {
+  fill: var(--fruit);
+}
+.layers [data-tone="off"] .spot {
+  fill: var(--field);
+  stroke: var(--ink-4);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+.layers [data-tone="blue"] .spot {
+  fill: #4a78a8;
+}
+.layers [data-tone="gold"] .spot {
+  fill: #e0a52c;
+}
+.layers .point[tabindex] {
+  cursor: pointer;
+}
+.layers .point[data-pull] {
+  cursor: grab;
+  touch-action: none;
+}
+.layers .point:focus {
+  outline: none;
+}
+.layers .point:focus-visible .hit {
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+.art.layers .row {
+  text-anchor: start;
+  font-style: italic;
+}

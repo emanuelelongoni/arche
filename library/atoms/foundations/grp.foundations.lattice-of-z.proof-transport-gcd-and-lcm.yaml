@@ -3,7 +3,7 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B of parts 2 and 3: carry the gcd and the lcm across the order isomorphism.**
+  **Proof of parts 2 and 3: carry the gcd and the lcm across the order isomorphism.**
 
   *Idea.* Divisibility is a lattice in which the meet is the gcd and the join is the lcm, which can be read off from prime factorisations. Part 5 says that $n \mapsto n\mathbb{Z}$ is an order isomorphism onto the subgroups ordered by reverse inclusion, and order isomorphisms carry meets to meets.
 
@@ -22,14 +22,14 @@ source:
   last: 368
 cited_uses:
 - atom: grp.foundations.order-isomorphism-preserves-bounds
-  citation: '[[grp.foundations.subgroups-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]],
-    [[grp.foundations.subgroups-form-a-complete-lattice]], and unique factorisation into primes.'
+  citation: '[[grp.foundations.subgroups-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]], [[grp.foundations.subgroups-form-a-complete-lattice]],
+    and unique factorisation into primes.'
 - atom: grp.foundations.subgroups-form-a-complete-lattice
-  citation: '[[grp.foundations.subgroups-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]],
-    [[grp.foundations.subgroups-form-a-complete-lattice]], and unique factorisation into primes.'
+  citation: '[[grp.foundations.subgroups-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]], [[grp.foundations.subgroups-form-a-complete-lattice]],
+    and unique factorisation into primes.'
 - atom: grp.foundations.subgroups-of-z
-  citation: '[[grp.foundations.subgroups-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]],
-    [[grp.foundations.subgroups-form-a-complete-lattice]], and unique factorisation into primes.'
+  citation: '[[grp.foundations.subgroups-of-z]], [[grp.foundations.order-isomorphism-preserves-bounds]], [[grp.foundations.subgroups-form-a-complete-lattice]],
+    and unique factorisation into primes.'
 proves: grp.foundations.lattice-of-z-gcd-and-lcm
 scope_review: reconciled
 references:
@@ -48,8 +48,16 @@ requires:
   reason: Use uniqueness and existence of a nonnegative generator to make the divisibility map bijective.
 - atom: grp.foundations.subgroups-form-a-complete-lattice
   capability: apply
-  reason: Identify the meet in the ordinary subgroup order as its intersection and interpret the join
-    after reversing the order.
+  reason: Identify the meet in the ordinary subgroup order as its intersection and interpret the join after reversing
+    the order.
 - atom: grp.foundations.order-isomorphism-preserves-bounds
   capability: apply
   reason: Send the meet and join in the divisibility order to the join and meet for subgroup inclusion.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/IntegerLattice.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.IntegerLattice.latticeOfZ_transport
+  scope: The meet and join of mZ and nZ for all non-negative m and n, stated both as greatest lower and least upper
+    bounds and as lattice operations, with the conventions for 0. As in the prose, the products of prime powers
+    with the smaller and the larger exponents are the meet and join for divisibility, zero is treated separately,
+    and an order isomorphism onto the subgroups with reversed inclusion carries them across. Unique factorisation
+    and the cyclicity of subgroups of the integers are taken from Mathlib.

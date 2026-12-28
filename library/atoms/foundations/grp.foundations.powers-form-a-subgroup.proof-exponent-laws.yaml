@@ -50,8 +50,14 @@ requires:
   reason: Turn products and inverses of powers into powers indexed by sums and negatives.
 - atom: grp.foundations.subgroup-tests
   capability: apply
-  reason: Use closure under one-step quotients and read the closure properties of each subgroup containing
-    the generator.
+  reason: Use closure under one-step quotients and read the closure properties of each subgroup containing the generator.
 - atom: grp.foundations.distinct-powers
   capability: apply
   reason: Count the powers of the generator and determine when their integer indexing repeats elements.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/SubgroupOfPowers.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.SubgroupOfPowers.powers_form_a_subgroup
+  scope: 'All four statements in any group for the set of integer powers of a: it is an abelian subgroup and the
+    least one containing a, repetitions occur exactly in finite order, the elements and their number in finite and
+    infinite order, and the powers of a^m form a subgroup inside it. The Lean uses the one-step subgroup test, induction
+    on the exponent for minimality, and the distinct powers derived from the exponent criterion, as the prose does.'

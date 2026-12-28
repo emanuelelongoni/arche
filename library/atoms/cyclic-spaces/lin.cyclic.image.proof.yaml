@@ -32,6 +32,21 @@ references:
 - L.p281-284.invariant-submodules
 - L.p281-284.cyclic-submodule
 proves: lin.cyclic.image
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: The smallest subspace is wanted that contains $v$ and is kept by $T$. From the inside it consists of
+    the combinations of $v,Tv,T^2v,\ldots$, and every such subspace must contain these.
+  distance: 1
+  span:
+  - span
+  - smallest
+- atom: tech.check-on-generators
+  citation: Both sides of $e_v(xp)=Te_v(p)$ are linear in the polynomial $p$. So they are compared only at the powers
+    $x^n$, where both are $T^{n+1}v$.
+  distance: 2
+  span:
+  - shift
+  - multiply
 lean:
   path: lean/Arche/Lessons/Linear/CyclicSpace.lean
   declaration: Arche.Lessons.Linear.CyclicSpace.image

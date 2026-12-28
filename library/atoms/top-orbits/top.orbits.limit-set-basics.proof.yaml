@@ -1,0 +1,81 @@
+id: top.orbits.limit-set-basics.proof
+kind: proof
+cluster: top-orbits
+status: draft
+title: Pass to subsequences
+gist: Compactness gives a limit whenever one is needed, for the orbit, for the moments one step earlier, and against
+  every exception.
+body: |-
+  *The argument*
+
+  *Step 1.* $\omega(x)$ is closed. Let $q$ be a point such that every ball around $q$ contains a point of $\omega(x)$. Let $\varepsilon>0$ and $N$ be given. There is $p\in\omega(x)$ with $d(p,q)<\frac\varepsilon2$, and there is $n\ge N$ with $d(T^n(x),p)<\frac\varepsilon2$. So $d(T^n(x),q)<\varepsilon$, and $q\in\omega(x)$.
+
+  *Step 2.* $T(\omega(x))\subseteq\omega(x)$ and $\omega(T(x))=\omega(x)$. If $T^{n_k}(x)\to p$ with $n_1<n_2<\cdots$, then $T^{n_k+1}(x)\to T(p)$ by [[ana.near.sequences]] (a). The orbits of $x$ and of $T(x)$ differ only in the beginning, $T^n(T(x))=T^{n+1}(x)$, and the limit set speaks only of late times.
+
+  *Step 3.* If $T^n(x)\to p$, then $T(p)=p$. By continuity $T^{n+1}(x)\to T(p)$. But this sequence is the first one without its first member, so it converges to $p$ as well. A sequence has only one limit.
+
+  *Step 4.* If $X$ is compact, then $\omega(x)$ is not empty. The sequence $T^n(x)$ has a convergent subsequence, and its limit lies in $\omega(x)$.
+
+  *Step 5.* If $X$ is compact, then $\omega(x)\subseteq T(\omega(x))$. Let $T^{n_k}(x)\to p$ with $1\le n_1<n_2<\cdots$. The sequence $T^{n_k-1}(x)$ has a subsequence that converges to a point $q$. Then $q\in\omega(x)$. Along this subsequence $T^{n_k}(x)\to T(q)$, so $T(q)=p$. With Step 2 this gives $T(\omega(x))=\omega(x)$.
+
+  *Step 6.* If $X$ is compact and $\varepsilon>0$, then only finitely many $n$ satisfy $d(T^n(x),p)\ge\varepsilon$ for all $p\in\omega(x)$. If there were infinitely many, a subsequence of these $T^n(x)$ would converge to a point $q$. Then $q\in\omega(x)$, and some of these points would have a distance less than $\varepsilon$ from $q$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.orbits.limit-set-basics
+requires:
+- atom: top.orbits.limit-set
+  capability: apply
+  reason: A limit of the orbit along increasing times lies in the limit set.
+- atom: top.compact.three-forms
+  capability: apply
+  reason: In a compact metric space every sequence has a convergent subsequence.
+- atom: ana.near.sequences
+  capability: apply
+  reason: A continuous map sends convergent sequences to convergent sequences.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\omega(x)$ is closed.
+  title: The limit set is closed
+- id: s2
+  output: $T(\omega(x))\subseteq\omega(x)$ and $\omega(T(x))=\omega(x)$.
+  title: It is invariant
+- id: s3
+  output: If $T^n(x)\to p$, then $T(p)=p$.
+  title: Limits are fixed
+  after:
+  - s2
+- id: s4
+  output: If $X$ is compact, then $\omega(x)$ is not empty.
+  title: It is not empty
+- id: s5
+  output: If $X$ is compact, then $\omega(x)\subseteq T(\omega(x))$.
+  title: It is reached from itself
+  after:
+  - s2
+- id: s6
+  output: If $X$ is compact and $\varepsilon>0$, then only finitely many $n$ satisfy $d(T^n(x),p)\ge\varepsilon$
+    for all $p\in\omega(x)$.
+  title: The orbit approaches it
+hypotheses:
+- hypothesis: $T$ is continuous
+  used_in:
+  - s2
+  - s3
+  - s5
+- hypothesis: $X$ is compact
+  used_in:
+  - s4
+  - s5
+  - s6
+  note: Only for (c).
+lean:
+  path: lean/Arche/Lessons/Next/N14Orbits/LimitSetBasics.lean
+  declaration: Arche.Lessons.Next.N14Orbits.LimitSetBasics.limit_set_basics
+  scope: Parts (a), (b) and (c) for a continuous map of a metric space, with one lemma for each of the six steps
+    and the same passages to subsequences. The equality of the limit sets of x and T(x) is proved directly from
+    the definition by a shift of the time, and closedness is shown by the two halves of epsilon as in the prose.

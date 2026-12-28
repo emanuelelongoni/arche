@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof B of Part 3 only: characteristic in characteristic is characteristic.**
+  **Proof of Part 3 only: characteristic in characteristic is characteristic.**
 
   *Idea.* Each step of the derived series takes a characteristic subgroup of the term before, and a characteristic subgroup of a characteristic subgroup is characteristic.
 
@@ -42,3 +42,10 @@ requires:
 - atom: grp.homs.characteristic-subgroup
   capability: interpret
   reason: Read characteristicity from the asserted invariance under all automorphisms.
+lean:
+  path: lean/Arche/Lessons/Solvable/DerivedFunctoriality.lean
+  declaration: Arche.Lessons.Solvable.DerivedFunctoriality.derived_series_fully_invariant
+  scope: 'The whole statement on invariance of the derived series, for an arbitrary group: endomorphisms map each
+    term into itself, automorphisms map it onto itself, and each term is characteristic and normal. As in the prose,
+    the endomorphism or automorphism is restricted to a term, and the derived subgroup of that term is invariant
+    under the restriction; the results of the other proof are not used.'

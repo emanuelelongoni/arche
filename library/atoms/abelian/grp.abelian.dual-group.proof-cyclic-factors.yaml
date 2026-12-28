@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof A of the duality theorem: factor by factor.**
+  **Proof of the duality theorem: factor by factor.**
 
   *Idea.* Decompose $G$ into cyclic groups; each is isomorphic to its dual, and the dual of the product is the product of the duals.
 
@@ -69,3 +69,11 @@ requires:
 - atom: grp.abelian.character-group-properties
   capability: apply
   reason: Being killed by n in the dual is equivalent to being trivial on the subgroup of n-th powers.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/DualGroup.lean
+  declaration: Arche.Lessons.CertFour.AbDual.DualGroup.byFactors
+  scope: 'Shared.DualGroupStatement for finite abelian G: the dual is isomorphic to G; for n > 0, (dual G)[n] =
+    (G^n)^⊥ and card((dual G)[n]) = card(G[n]); for every d both groups have the same number of elements of order
+    d; for any two isomorphisms φ, ψ from G to the dual there is exactly one automorphism α of G with ψ = φ ∘ α.
+    As in the atom: cyclic decomposition (Mathlib''s structure theorem), dual of a product, each cyclic factor isomorphic
+    to its dual by order. The examples C_4, C_5 and the remark on finiteness are left out.'

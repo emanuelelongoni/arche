@@ -1,0 +1,24 @@
+id: x.ana.recurrence.second-arrival
+kind: problem
+cluster: ana-recurrence
+status: draft
+title: The passenger and the timetable
+gist: How long does a passenger wait who comes at a random time, compared with the gaps between the buses?
+body: |-
+  Let $\mu(X)=1$, let $T$ preserve $\mu$, let $\mu(A)>0$, and suppose that almost every point visits $A$. For $x\in X$ let $h(x)$ be the least $n\ge0$ with $T^n(x)\in A$.
+
+  (a) Show that $\displaystyle\int_Xh\,d\mu=\frac12\int_A\bigl(r_A^2-r_A\bigr)\,d\mu$, where both sides may be infinite. Use the numbers $a_n$ and $b_n$ from the proof of the formula for the mean wait.
+
+  (b) Buses leave with gaps that are alternately $1$ and $9$ minutes. Describe this by a motion on ten points, and compute the mean waiting time of a passenger who comes at a random full minute. Compare with a bus every $5$ minutes.
+
+  (c) Show that $\displaystyle\int_Xh\,d\mu\ge\frac12\Bigl(\frac1{\mu(A)}-1\Bigr)$, with equality if and only if $r_A$ is constant almost everywhere on $A$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+exercises:
+- atom: ana.recurrence.mean-wait
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

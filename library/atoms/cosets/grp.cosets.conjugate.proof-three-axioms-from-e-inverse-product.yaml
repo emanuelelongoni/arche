@@ -3,7 +3,7 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof A that conjugacy is an equivalence relation: one group axiom for each property.**
+  **Proof that conjugacy is an equivalence relation: one group axiom for each property.**
 
   *Idea.* Reflexivity comes from the identity, symmetry from inverses, transitivity from products.
 
@@ -37,3 +37,9 @@ requires:
 - atom: grp.foundations.inverse-of-product
   capability: apply
   reason: Combines successive conjugators and reverses the conjugation relation.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/OrbitsAndCosetPartitions.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.OrbitsAndCosetPartitions.conjugacy_three_axioms
+  scope: 'The same claim as for the proof by orbits: equivalence relation, description of the class of x, and partition
+    into classes, in an arbitrary group. The three properties are computed from the identity, inverses and products
+    as in the prose; that the classes of an equivalence relation partition the set is taken from Mathlib.'

@@ -1,0 +1,80 @@
+id: logic.machines.one-register.proof
+kind: proof
+cluster: logic-machines
+status: draft
+title: Far from zero the machine is blind
+gist: As long as the register is not empty, the run does not depend on its content, so the lines come to the end
+  or go round in a cycle.
+body: |-
+  *The idea*
+
+  A machine with one register learns something about its content only at the moment when the register is empty. Until then its lines follow one another in an order that is fixed in advance. This order comes to the last line or becomes periodic. So for large starts the run always ends in the same way, or the line in which the register is found empty depends periodically on the start.
+
+  *The argument*
+
+  *Step 1.* There is a sequence of lines $a_0,a_1,\ldots$ with $a_0=1$ and of integers $h_0=0,h_1,\ldots$, independent of $x$, such that the machine started with $x$ is after $t$ steps in line $a_t$ with the content $x+h_t$, as long as no line has found the register empty when it wanted to subtract. Follow the lines and suppose at each subtraction that the register is not empty. Then each line determines the next line and the change of the content by $1$ or $-1$. The sequence ends if it reaches the last line. We call it the blind run. For a real start $x$ it is followed up to the first $t$ at which $a_t$ is a line that subtracts and $x+h_t=0$. We call this $t$ the *moment of truth* for $x$. Since $h_t\ge-t$, it is not smaller than $x$.
+
+  *Step 2.* If the blind run reaches the last line, or if it is infinite and its content does not go down in the long run, then $S$ contains all sufficiently large $x$ or no sufficiently large $x$. If the last line is reached at the time $T$, then all $x>T$ have no moment of truth before $T$, and so they are in $S$. Now let the blind run be infinite. There are finitely many lines and each determines the next. So by [[logic.machines.bounded-run]] there are $t_0\ge0$ and $p\ge1$ with $a_{t+p}=a_t$ for all $t\ge t_0$, and then also $h_{t+p}=h_t+\delta$ for all $t\ge t_0$ with a fixed integer $\delta$. If $\delta\ge0$, then $h_t\ge-(t_0+p)$ for all $t$. For $x>t_0+p$ there is no moment of truth, and the machine never stops. In both cases $S$ is eventually periodic with $d=1$.
+
+  *Step 3.* If the blind run is infinite and $\delta<0$, then for all $x>t_0+p$ we have $x\in S\iff x+|\delta|\in S$. The numbers $x+h_t$ become negative at some time, and they change by $1$ in each step. So each $x$ has a moment of truth $\tau(x)$. For $x>t_0+p$ it is larger than $t_0+p$. For $t\ge t_0$ we have
+  $$x+|\delta|+h_{t+p}=x+h_t\quad\text{and}\quad a_{t+p}=a_t.$$
+  So the moments $t\ge t_0$ at which a line that subtracts meets the content $0$ for the start $x$ become the moments $t+p\ge t_0+p$ of the same kind for the start $x+|\delta|$. The start $x+|\delta|$ has none before. Therefore $\tau(x+|\delta|)=\tau(x)+p$. At these moments both runs are in the same line with the content $0$, that is, in the same configuration. So they both stop or both do not stop.
+
+  *Step 4.* Every eventually periodic set $S$ belongs to a machine with one register. Let $N$ and $d$ be as in the definition. The machine has the lines $q_0,\ldots,q_{N+d-1}$, a line $w$ that says $R_1+1\to w$, and the last line $e$. The line $q_i$ is
+  $$R_1-1\to q_{i+1}\mid b_i,\qquad b_i=e\text{ if }i\in S,\quad b_i=w\text{ if }i\notin S,$$
+  where $q_{N+d}$ means $q_N$. The machine begins in $q_0$. It subtracts until the register is empty and is then in a line $q_i$ with $i=x$, or with $i\ge N$ and $x-i$ a multiple of $d$ that is not negative. So $i\in S$ if and only if $x\in S$. From $q_i$ it goes to $e$ and stops if $x\in S$, and otherwise it stays in $w$ for ever. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: logic.machines.one-register
+requires:
+- atom: logic.diagonal.register-machine
+  capability: apply
+  reason: A line looks at the register only when it subtracts, and only to see whether it is zero.
+- atom: logic.machines.bounded-run
+  capability: apply
+  reason: A sequence of lines in which each determines the next becomes periodic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a sequence of lines $a_0,a_1,\ldots$ with $a_0=1$ and of integers $h_0=0,h_1,\ldots$, independent
+    of $x$, such that the machine started with $x$ is after $t$ steps in line $a_t$ with the content $x+h_t$, as
+    long as no line has found the register empty when it wanted to subtract.
+  title: The blind run
+- id: s2
+  output: If the blind run reaches the last line, or if it is infinite and its content does not go down in the long
+    run, then $S$ contains all sufficiently large $x$ or no sufficiently large $x$.
+  title: Two easy cases
+  after:
+  - s1
+- id: s3
+  output: If the blind run is infinite and $\delta<0$, then for all $x>t_0+p$ we have $x\in S\iff x+|\delta|\in
+    S$.
+  title: A cycle that goes down
+  after:
+  - s1
+- id: s4
+  output: Every eventually periodic set $S$ belongs to a machine with one register.
+  title: A machine for a given set
+hypotheses:
+- hypothesis: The machine has only one register
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The set is eventually periodic
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/OneRegister.lean
+  declaration: Arche.Lessons.Next.N13Machines.OneRegister.one_register
+  scope: 'Both directions of the theorem for well-formed programs with one register: a set is the set of the starts
+    from which such a machine stops if and only if it is eventually periodic. Steps 1 to 4 follow the text with
+    the blind run, the moment of truth, its shift by one period and the machine with the lines q_i, w and e; lines
+    are numbered from 0, and the repetition of the lines (cited from logic.machines.bounded-run) is proved here
+    with the pigeonhole principle.'

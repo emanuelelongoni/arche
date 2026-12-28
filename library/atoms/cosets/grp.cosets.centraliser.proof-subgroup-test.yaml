@@ -3,7 +3,7 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof A of the proposition on centralisers: the subgroup test.**
+  **Proof of the proposition on centralisers: the subgroup test.**
 
   *Idea.* If $a$ and $b$ commute with $x$, so do $ab$ and $a^{-1}$. And "$g$ commutes with $s$" is symmetric in $g$ and $s$, so an element $g$ centralises $S$ exactly when $S$ lies in the subgroup $C_G(g)$, which then contains $\langle S \rangle$.
 
@@ -38,11 +38,17 @@ proves: grp.cosets.centraliser-is-subgroup
 requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
-  reason: Check identity, products and inverses among the elements commuting with
-    a fixed element.
+  reason: Check identity, products and inverses among the elements commuting with a fixed element.
 - atom: grp.foundations.intersection-of-subgroups
   capability: apply
   reason: Take the intersection of element centralisers to centralise a subset.
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Part 2 uses that the generated subgroup is the smallest subgroup containing the set.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Cosets/CentraliserBasics.lean
+  declaration: Arche.Lessons.GroupProofs.Cosets.CentraliserBasics.centraliser_by_subgroup_test
+  scope: 'Besides the statement that the elements commuting with x form a subgroup, all four parts that the prose
+    proves are included: centralisers of sets, the empty set, the generated subgroup, inclusion reversal, and the
+    centraliser inside a subgroup. The subgroup test is done by hand, and the generated subgroup is placed inside
+    the centraliser of g as in the prose.'

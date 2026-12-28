@@ -1,0 +1,50 @@
+id: top.finite.standing-still.proof
+kind: proof
+cluster: top-finite
+status: draft
+title: Disjoint sets for the terms of the sequence
+gist: From a sequence of ultrafilters different from its limit one takes terms with disjoint sets, and the union
+  of every second set gives a contradiction.
+body: |-
+  *The idea*
+
+  Suppose the terms differ from the limit. Then late terms can be told apart by disjoint sets. A union of some of these sets is a question that the limit answers with yes or no. If one unites every second set, the answers of the terms never settle.
+
+  *The argument*
+
+  If $\mathcal U_k=\mathcal U$ for all large $k$, the sequence converges to $\mathcal U$. Conversely let $\mathcal U_k\to\mathcal U$, and suppose that $\mathcal U_k\ne\mathcal U$ for infinitely many $k$. Keep only these terms. They still converge to $\mathcal U$. So we may assume $\mathcal U_k\ne\mathcal U$ for all $k$. For a set $A\in\mathcal U$ the set $\widehat A$ is open and contains $\mathcal U$. So $A\in\mathcal U_k$ for all large $k$.
+
+  *Step 1.* There are indices $k_1<k_2<\cdots$ and pairwise disjoint sets $A_1,A_2,\dots\subseteq X$ with $A_j\in\mathcal U_{k_j}$ and $A_j\notin\mathcal U$ for all $j$. Suppose that $k_1,\dots,k_{j-1}$ and $A_1,\dots,A_{j-1}$ are found. As $\mathcal U$ is an ultrafilter, it contains the complement of each of these sets, and so it contains the set $B$ of all points outside $A_1\cup\dots\cup A_{j-1}$. For $j=1$ this is $X$. So $B\in\mathcal U_k$ for all large $k$. Choose such a $k_j$, larger than $k_{j-1}$. Since $\mathcal U_{k_j}\ne\mathcal U$, there is a set $C$ that belongs to $\mathcal U_{k_j}$ and not to $\mathcal U$. Indeed, if a set belongs to $\mathcal U$ and not to $\mathcal U_{k_j}$, take its complement. Let $A_j=B\cap C$. It belongs to $\mathcal U_{k_j}$. It does not belong to $\mathcal U$, for otherwise $C$ would. It is disjoint from the earlier sets.
+
+  *Step 2.* This leads to a contradiction. Let $E$ be the union of all $A_j$ with even $j$. If $E\in\mathcal U$, then $E\in\mathcal U_{k_j}$ for all large $j$. But for odd $j$ the ultrafilter $\mathcal U_{k_j}$ contains $A_j$, and $A_j\cap E=\varnothing$. If $E\notin\mathcal U$, then $X\setminus E\in\mathcal U$, so $X\setminus E\in\mathcal U_{k_j}$ for all large $j$. But for even $j$ the ultrafilter $\mathcal U_{k_j}$ contains $A_j\subseteq E$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: top.finite.standing-still
+requires:
+- atom: top.metrisation.ultrafilters
+  capability: apply
+  reason: A set in the limit belongs to all late terms of a convergent sequence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are indices $k_1<k_2<\cdots$ and pairwise disjoint sets $A_1,A_2,\dots\subseteq X$ with $A_j\in\mathcal
+    U_{k_j}$ and $A_j\notin\mathcal U$ for all $j$.
+  title: Disjoint sets
+- id: s2
+  output: This leads to a contradiction.
+  title: Every second set
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N4Finite/StandStill.lean
+  declaration: Arche.Lessons.Next.N4Finite.StandStill.standing_still
+  scope: 'For every set X, a sequence of ultrafilters on X converges to an ultrafilter if and only if all late terms
+    are equal to it. The proof follows the prose: it keeps the terms that differ from the limit, chooses terms with
+    pairwise disjoint sets, and unites every second set. The sets are numbered from 0, so the union is over the
+    even numbers counted from 0. The topology on the ultrafilters is Mathlib''s, with the same base.'

@@ -1,0 +1,17 @@
+id: prob.chance.false-zero
+kind: refuted-claim
+cluster: prob-chance
+status: draft
+title: Does something of chance zero never happen?
+gist: On a finite set one can leave out all outcomes of weight zero, and one would like to do so always.
+body: Let $P$ be a probability on a system of events of a set $\Omega$, and suppose that $\{\omega\}$ is an event
+  for each $\omega\in\Omega$. Then the set $N$ of all $\omega$ with $P(\{\omega\})=0$ is contained in an event of
+  probability $0$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: The claim is about events of a probability space.

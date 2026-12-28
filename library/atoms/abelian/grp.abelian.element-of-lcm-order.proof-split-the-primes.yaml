@@ -35,5 +35,15 @@ requires:
   reason: Taking the powers of a and b extracts the selected prime parts of their orders.
 - atom: grp.foundations.commuting-coprime-orders
   capability: apply
-  reason: The extracted elements commute and have coprime orders, so the order of their product is the
-    product of those orders.
+  reason: The extracted elements commute and have coprime orders, so the order of their product is the product of
+    those orders.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbFinite/LcmOrder.lean
+  declaration: Arche.Lessons.CertFour.AbFinite.LcmOrder.element_of_lcm_order
+  scope: 'For commuting a, b of finite orders m, n in any group: with m'' the product of the p-powers of m over
+    the primes where m has at least the exponent of n, and n'' the product of the p-powers of n over the other primes
+    (defined in the file, primes ranging over those of mn), m'' divides m, n'' divides n, gcd(m'', n'') = 1, m''n''
+    = lcm(m, n), and a^(m/m'') b^(n/n'') has order lcm(m, n). The proof is the one of the atom: factorisations with
+    max of the exponents, orders of powers, and Mathlib''s theorem on commuting elements of coprime orders. Mathlib''s
+    own lcm element is not used. The numerical example 12, 18, 36 is the separate theorem example_twelve_eighteen
+    in the same file.'

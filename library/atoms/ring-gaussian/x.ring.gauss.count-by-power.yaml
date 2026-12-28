@@ -1,0 +1,28 @@
+id: x.ring.gauss.count-by-power
+kind: problem
+cluster: ring-gaussian
+status: draft
+title: How many points on the circle, by a power
+gist: For primes 3 modulo 4, count the solutions of x²+y²=c by writing the norm as a power.
+body: |-
+  Let $p$ be a prime number with $p\equiv3\pmod4$ and let $F=\mathbb Z[i]/(p)$.
+
+  (a) Show that $N(x+yi)=x^2+y^2$ defines a homomorphism of groups from the units of $F$ to the units of $\mathbb F_p$, and that at most $p+1$ units are sent to $1$.
+
+  (b) Conclude that for every $c\ne0$ in $\mathbb F_p$ the equation $x^2+y^2=c$ has exactly $p+1$ solutions $(x,y)$ in $\mathbb F_p$.
+
+  (c) How many solutions are there for $c=0$? Check (b) and (c) for $p=3$ by listing.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.gauss.power
+  capability: apply
+  reason: Modulo p the norm of z is the power with exponent p+1.
+- atom: ring.gauss.three-worlds
+  capability: apply
+  reason: Modulo p the Gaussian integers form a field with p² elements.
+cue: named
+difficulty:
+- idea

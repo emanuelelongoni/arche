@@ -21,8 +21,8 @@ proves: grp.linear.determinant-laws
 scope_review: reconciled
 annotations:
   provenance:
-  - New supporting proof of the determinant criterion and related laws that the original source invokes as
-    elementary linear algebra.
+  - New supporting proof of the determinant criterion and related laws that the original source invokes as elementary
+    linear algebra.
 requires:
 - atom: grp.permutations.sign
   capability: apply
@@ -31,3 +31,17 @@ requires:
 - atom: grp.linear.rank-nullity
   capability: apply
   reason: Identify a singular endomorphism of a finite-dimensional vector space as one with nonzero kernel.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinBasics/DeterminantLaws.lean
+  declaration: Arche.Lessons.CertFour.LinBasics.DeterminantLaws.laws
+  scope: 'For every field F and every n, with D A defined in the file as the sum over permutations of sgn(s) times
+    the product of a_{s(j),j}: D is additive and homogeneous in each column and each row, is 0 when two columns
+    or two rows coincide, D I = 1, D of the transpose is D A, D(AB) = D A D B, A has a two-sided inverse exactly
+    when D A is not 0. Blocks are given by a function b from the n indices to k ordered labels: if a_ij = 0 whenever
+    b(j) < b(i), or whenever b(i) < b(j), then D A is the product over the labels of D of the diagonal block; this
+    contains the consecutive blocks of the atom. For an upper or lower triangular matrix D A is the product of the
+    diagonal entries. Everything is proved from the sum, without Mathlib''s determinant, by the steps of the atom:
+    the pairing by a transposition, inverses of permutations, the expansion of an alternating multilinear function
+    on the basis, a kernel vector for a singular matrix, permutations that preserve the blocks and their signs.
+    Mathlib supplies the calculus of alternating maps, including the sign under a permutation of the arguments,
+    and the sign homomorphism.'

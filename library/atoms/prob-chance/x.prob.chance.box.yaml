@@ -1,0 +1,30 @@
+id: x.prob.chance.box
+kind: problem
+cluster: prob-chance
+status: draft
+title: A die that is not a cube
+gist: Find out what the symmetries of a box say about the chances of its six sides.
+body: |-
+  A solid box is thrown like a die, and one asks which of its six sides lies on the ground at the end. We assume that a rotation of space that carries the box to itself does not change the chances of the sides.
+
+  (a) The three edge lengths of the box are different. Which probabilities on the six sides are still possible?
+
+  (b) The base is a square, and the height is different from the side of the square. Which probabilities are possible now?
+
+  (c) For which boxes does the assumption determine the chances?
+
+  (d) Someone says about (b): "If the box is very low, it nearly always lands on one of the two squares. If it is very high, it nearly always lands on one of the four other sides. So in between there is a height for which it is a fair die." Suppose that this is right. Do the symmetries of this box prove that it is fair?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.chance.symmetry
+  capability: apply
+  reason: The rotations of the box act on its six sides, and the orbits decide.
+exercises:
+- atom: prob.chance.symmetry
+  capability: apply
+cue: named
+difficulty:
+- idea

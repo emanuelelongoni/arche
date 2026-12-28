@@ -57,13 +57,21 @@ annotations:
 requires:
 - atom: grp.pgroups.class-two-identities
   capability: apply
-  reason: The central commutator correction of a product is trivial for odd p and gives the polarization
-    term for p equal to two.
+  reason: The central commutator correction of a product is trivial for odd p and gives the polarization term for
+    p equal to two.
 - atom: grp.pgroups.extraspecial-central-product-decomposition
   capability: apply
-  reason: The symplectic pairs give independent planes and commute across different planes, so the power
-    form is computed plane by plane.
+  reason: The symplectic pairs give independent planes and commute across different planes, so the power form is
+    computed plane by plane.
 - atom: grp.pgroups.extraspecial-symplectic-form
   capability: apply
-  reason: The alternating pairing gives the cross term for the quadratic power form in characteristic
-    two.
+  reason: The alternating pairing gives the cross term for the quadratic power form in characteristic two.
+lean:
+  path: lean/Arche/Lessons/PGroups/ExtraspecialPowerForm.lean
+  declaration: Arche.Lessons.PGroups.ExtraspecialPowerForm.powerForm
+  scope: 'The map q with x^p = z^q exists and is unique, and all four parts are proved: linearity for odd p, the
+    rule with the commutator form for p = 2, the count of the solutions of x^p = e by the zeros of q, and for a
+    symplectic family with given data the exponent, the numbers of solutions, the subgroup of index p for odd p,
+    and for p = 2 the numbers of zeros, of solutions and of elements of order 2. The proof expands the power of
+    a product and, for p = 2, evaluates the sum of (-1)^q as a product over the planes, as in the prose. The closing
+    remark of the theorem (q is not linear for p = 2, the examples of order 8) is not formalised.'

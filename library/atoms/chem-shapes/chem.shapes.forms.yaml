@@ -1,0 +1,29 @@
+id: chem.shapes.forms
+kind: definition
+cluster: chem-shapes
+status: draft
+title: Places, labels and forms
+gist: A molecule is described here by a few places in space and by what sits on each, and two descriptions count as one
+  form if a turn makes them agree.
+body: |-
+  Let $P$ be a finite set of points in space, called *places*. A *labelling* of $P$ puts a label on each place. The labels stand for atoms or groups of atoms, and the same label may be used several times.
+
+  A *symmetry* of $P$ is a distance-preserving map of space that takes $P$ to itself. It is a *turn* if it can be carried out by moving $P$ as a rigid body, so that it keeps left and right apart. A symmetry moves the labels together with the places.
+
+  Two labellings have the same *form* if a turn of $P$ takes one to the other. They are *equal up to a mirror image* if a symmetry of $P$ does so.
+
+  Suppose that $P$ has a symmetry $s$ that is not a turn. Then the mirror image of a labelling $f$ is again a labelling of $P$, namely $sf$. Its form does not depend on the choice of $s$, because $s's^{-1}$ is a turn for any other choice $s'$. The form of $f$ is called *handed* if $sf$ has another form than $f$.
+
+  If $P$ lies in a plane, the reflection in this plane is such a symmetry, and it moves no place at all.
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Symmetries act on places and on labellings, and forms are the orbits of the turns.
+relations:
+- relation: uses
+  target: geo.motions.isometry
+  reason: A distance-preserving map of space is an orthogonal map followed by a shift.

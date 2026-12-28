@@ -1,0 +1,169 @@
+owner: ana.exchange.uniform
+piles:
+- name: worst
+  title: Where is the worst place?
+  show: 2
+  note: '*First $n$, then the place.* Hold $n$ fixed, bound the errors, and look for places where they reach the bound or
+    come near it. Only then let $n$ grow. The convergence is uniform if the least bound tends to zero, and only then.'
+  items:
+  - id: ana.exchange.uniform/one-number
+    marks: {purpose: find-the-worst-place, capability: apply, about: [ana.exchange.uniform], needs: [], world: R, load: 2}
+    form: numbers
+    question: From which $n$ on is $x^n < \frac1{100}$? Give the smallest $N$ that serves for all $n \ge N$.
+    rows:
+    - at $x = \frac1{10}$ alone
+    - for all $x$ with $0 \le x \le \frac12$
+    - for all $x$ with $0 \le x \le \frac9{10}$
+    answer:
+    - 3
+    - 7
+    - 44
+    explanation: At $x = \frac1{10}$ we have $x^2 = \frac1{100}$, which is not less, so $N = 3$. For $0 \le x \le \frac12$
+      the worst place is $\frac12$, and $2^6 = 64$, $2^7 = 128$. For $0 \le x \le \frac9{10}$ the worst place is $\frac9{10}$,
+      where $x^{43} \approx 0.0108$ and $x^{44} \approx 0.0097$. If the end of the interval moves towards $1$, the least $N$ never becomes smaller, and in the end it exceeds every bound.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Examples.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Examples.one_number
+      scope: "Exact least indices 3, 7 and 44 by monotonicity and strict endpoint comparisons."
+  - id: ana.exchange.uniform/which-uniform
+    marks: {purpose: find-the-worst-place, capability: recognise, about: [ana.exchange.uniform], needs: [real-numbers],
+      world: R, load: 3, belief: A factor that vanishes at the bad end always makes the convergence uniform.}
+    form: choice
+    many: true
+    question: All these functions tend to $0$ at each $x$ with $0 \le x \le 1$. Which of them do so uniformly on this interval?
+    options:
+    - $x^n(1 - x)$
+    - $x^n(1 - x^n)$
+    - $\frac{\sin nx}n$
+    - $nx\,(1 - x)^n$
+    notes:
+    - ''
+    - Where $x^n = \frac12$, the value is $\frac14$, for every $n \ge 1$.
+    - ''
+    - At $x = \frac1n$ the value is $(1 - \frac1n)^n$. For $n \ge 2$ it is at least $\frac14$.
+    answer:
+    - 0
+    - 2
+    explanation: 'We have $x^n(1 - x) \le \frac1{n + 1}$: the numbers $x^n(1 - x), x^{n - 1}(1 - x), \dots, 1 - x$ do not
+      decrease, and their sum is $1 - x^{n + 1} \le 1$. And $\frac{\sin nx}n$ is at most $\frac1n$ in absolute value. The
+      other two have a place, depending on $n$, where the value stays away from $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Examples.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Examples.which_uniform
+      scope: "All four sequences converge pointwise to zero on [0,1]. Only the first and third do so uniformly. Includes the 1/(n+1) bound and the quarter witnesses for options two and four."
+- name: detour
+  title: What passes to the limit?
+  show: 3
+  note: '*Go by way of one of the maps.* Choose one late map whose errors are small at all places. What does this single
+    map have, and does a small error everywhere destroy it?'
+  items:
+  - id: ana.exchange.uniform/bounded
+    marks: {purpose: pass-to-the-limit, capability: explain, about: [ana.exchange.uniform], needs: [], world: R, load: 2}
+    form: yesno
+    question: 'Let $f_n : \mathbb R \to \mathbb R$ converge uniformly to $f$. Each $f_n$ is bounded: there is a number,
+      which may depend on $n$, that no $|f_n(x)|$ exceeds. Must $f$ be bounded?'
+    answer: true
+    explanation: 'Take one $n$ for which all errors are less than $1$. If $|f_n(x)| \le M$ for all $x$, then $|f(x)| \le
+      M + 1$ for all $x$. For pointwise convergence it is false: let $f_n(x) = x$ for $|x| \le n$ and $f_n(x) = 0$ elsewhere.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Closure.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Closure.bounded
+      scope: "A single late map bounds the limit. The pointwise lemma verifies the truncated identity counterexample."
+  - id: ana.exchange.uniform/jump-lost
+    marks: {purpose: pass-to-the-limit, capability: explain, about: [ana.exchange.uniform], needs: [], world: R, load: 1,
+      belief: A uniform limit is continuous only if the maps are.}
+    form: yesno
+    question: 'Let $f_n : \mathbb R \to \mathbb R$ converge uniformly to a continuous function $f$. Must $f_n$ be continuous
+      for all large $n$?'
+    answer: false
+    explanation: Let $f_n(x) = 0$ for $x < 0$ and $f_n(x) = \frac1n$ for $x \ge 0$. All errors from $0$ are at most $\frac1n$,
+      and each $f_n$ jumps at $0$. Uniform limits keep continuity, but they can also gain it.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Limits.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Limits.jump_lost
+      scope: "For each positive index the stated step jumps at zero with error at most 1/n. The limit is continuous and convergence uniform, yet continuity is not eventual."
+  - id: ana.exchange.uniform/order-of-choice
+    marks: {purpose: pass-to-the-limit, capability: explain, about: [ana.exchange.uniform], needs: [], world: R, load: 2,
+      belief: Pointwise convergence gives one index that serves for all points.}
+    form: fault
+    question: 'Let $f_n : \mathbb R \to \mathbb R$ be continuous, and let $f_n(x) \to f(x)$ for each $x$. Somebody shows
+      that $f$ is continuous at $a$. Which is the first line that does not follow?'
+    lines:
+    - Let $\varepsilon > 0$.
+    - As $f_n(x) \to f(x)$ for each $x$, there is an $n$ with $|f_n(x) - f(x)| < \frac\varepsilon3$ for all $x$.
+    - As $f_n$ is continuous at $a$, there is $\delta > 0$ with $|f_n(x) - f_n(a)| < \frac\varepsilon3$ for $|x - a| < \delta$.
+    - So $|f(x) - f(a)| < \varepsilon$ for $|x - a| < \delta$.
+    answer: 1
+    explanation: 'For each single $x$ there is such an $n$, but it depends on $x$. Pointwise convergence need not give even
+      one $n$ that serves for all $x$: a hump of height $1$ around the place $n$, for each $n$, always has an error of $1$
+      somewhere. Uniform convergence would give every $n$ that is large enough. The other lines follow from the ones before.
+      The result is false: the limit can jump.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Limits.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Limits.order_of_choice
+      scope: "Continuous ramps have a discontinuous pointwise limit. For ε = 1 no index works everywhere. The later implications are checked separately."
+- name: words
+  title: One number for all
+  show: 3
+  note: '*Who may depend on whom?* Read the sentence from left to right. What is chosen later may depend on everything before
+    it, and on nothing after it. Finitely many numbers $N$, each of which serves from there on, are harmless: take the largest.'
+  items:
+  - id: ana.exchange.uniform/negation
+    marks: {purpose: order-the-words, capability: recognise, about: [ana.exchange.uniform], needs: [], world: R, load: 2,
+      belief: Convergence that is not uniform must fail at some fixed point.}
+    form: choice
+    question: 'Which sentence is true exactly if the functions $f_n : S \to \mathbb R$ do *not* converge uniformly to $f$?'
+    options:
+    - There are $s \in S$ and $\varepsilon > 0$ with $|f_n(s) - f(s)| \ge \varepsilon$ for infinitely many $n$.
+    - There is $\varepsilon > 0$ such that for each $N$ there are $n \ge N$ and $s \in S$ with $|f_n(s) - f(s)| \ge \varepsilon$.
+    - For each $\varepsilon > 0$ and each $N$ there are $n \ge N$ and $s \in S$ with $|f_n(s) - f(s)| \ge \varepsilon$.
+    - There is $\varepsilon > 0$ such that for each $n$ and each $s \in S$ we have $|f_n(s) - f(s)| \ge \varepsilon$.
+    notes:
+    - 'This says that not even pointwise convergence holds. It is enough, but it is not necessary: think of the wave.'
+    - ''
+    - This asks for errors as large as one likes. For the wave no error exceeds its height, and still the convergence is
+      not uniform.
+    - This asks for a large error everywhere and always. It is enough that for infinitely many $n$ there is some place with
+      an error of at least $\varepsilon$, and this place may change with $n$.
+    answer: 1
+    explanation: 'Turn each part round. “For each $\varepsilon$ there is $N$ such that for all $n \ge N$ and all $s$ the
+      error is less than $\varepsilon$” becomes: there is an $\varepsilon$ such that for each $N$ there are $n \ge N$ and
+      $s$ with an error of at least $\varepsilon$. The place may change with $n$.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Logic.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Logic.negation
+      scope: "Option 2 is equivalent to failure of uniform convergence on any type including the empty type. The accompanying distractors theorem rules out the other three by a moving unit spike."
+  - id: ana.exchange.uniform/two-pieces
+    marks: {purpose: order-the-words, capability: recognise, about: [ana.exchange.uniform], needs: [], world: R, load: 1}
+    form: yesno
+    question: 'A set $S$ is the union of two sets $A$ and $B$. The functions $f_n : S \to \mathbb R$ converge to $f$ uniformly
+      on $A$ and uniformly on $B$. Must they converge uniformly on $S$?'
+    answer: true
+    explanation: 'For $\varepsilon > 0$ there is one number for $A$ and one for $B$. The larger of the two serves for all
+      places. With infinitely many pieces this fails: $x^n \to 0$ uniformly for $0 \le x \le 1 - \frac1k$, for each $k =
+      1, 2, \dots$, but not uniformly for $0 \le x < 1$.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Closure.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Closure.two_pieces
+      scope: "Take the larger cutoff on two sets covering any domain. The countable_cover lemma proves failure for the specified increasing cover of [0,1)."
+  - id: ana.exchange.uniform/product
+    marks: {purpose: order-the-words, capability: explain, about: [ana.exchange.uniform], needs: [], world: R, load: 2,
+      belief: Uniform convergence respects products as pointwise convergence does.}
+    form: yesno
+    question: Let $f_n \to f$ and $g_n \to g$ uniformly on $\mathbb R$. Must $f_n g_n \to f g$ uniformly on $\mathbb R$?
+    answer: false
+    explanation: Let $f_n(x) = g_n(x) = x + \frac1n$. The errors are $\frac1n$ everywhere. But $(x + \frac1n)^2 - x^2 =
+      \frac{2x}n + \frac1{n^2}$, and at $x = n$ this is more than $2$. If $f$ and $g$ are bounded, the answer is yes. For
+      sums it is always yes.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaExchangeUniform1/Closure.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Closure.product
+      scope: "Adding 1/n to the identity gives uniform convergence but squaring fails at x=n. The bounded_products and sums lemmas prove both positive assertions."

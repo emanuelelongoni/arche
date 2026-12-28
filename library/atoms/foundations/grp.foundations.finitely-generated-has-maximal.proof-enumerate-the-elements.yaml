@@ -3,9 +3,9 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B: list the elements and add them one at a time.**
+  **Proof: list the elements and add them one at a time.**
 
-  *Idea.* A finitely generated group is countable. Go through its elements in a list, adding each one to the subgroup built so far unless that would give the whole group. The union of what is built is proper for the same reason as in Proof A, and it is maximal because every element outside it was refused.
+  *Idea.* A finitely generated group is countable. Go through its elements in a list, adding each one to the subgroup built so far unless that would give the whole group. The union of what is built is proper for the same reason as in the Zorn proof, and it is maximal because every element outside it was refused.
 
   By [[grp.foundations.countable-generation]], $G$ is countable, so its elements can be listed as $g_1, g_2, g_3, \dots$ (a finite list if $G$ is finite; then read "for every $k$" below as "for $k$ up to the length of the list"). Let $H_0 = H$ and, for $k \ge 1$,
 
@@ -38,14 +38,27 @@ annotations:
   - '[[grp.foundations.countable-generation]], [[grp.foundations.union-of-chain]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - A construction by recursion along a list; properness by contradiction.
+techniques:
+- atom: tech.reduce-to-finitely-many
+  citation: If the union of the growing subgroups $H_k$ were $G$, it would contain the finitely many generators
+    of $G$. They would all lie in one $H_k$, and this $H_k$ would be $G$, but each is proper.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.foundations.countable-generation
   capability: apply
   reason: List the elements of the finitely generated group.
 - atom: grp.foundations.generated-subgroup
   capability: apply
-  reason: Adjoin one element at a time and use generator minimality to rule out the union being all of
-    G.
+  reason: Adjoin one element at a time and use generator minimality to rule out the union being all of G.
 - atom: grp.foundations.union-of-chain
   capability: apply
   reason: Use the increasing union as a subgroup containing all accepted elements.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Foundations/FinitelyGenerated.lean
+  declaration: Arche.Lessons.GroupProofs.Foundations.FinitelyGenerated.has_maximal_enumerate
+  scope: Every proper subgroup H of a finitely generated group lies in a maximal subgroup, a nontrivial finitely
+    generated group has a maximal subgroup, and every proper subgroup of a finite group lies in a maximal one. The
+    recursive construction, the properness and the maximality of the union follow the prose. The list of elements
+    is an infinite sequence that may repeat elements, so finite groups need no separate reading; the cited countability
+    of G is proved through words.

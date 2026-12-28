@@ -17,17 +17,13 @@ source:
   last: 253
 cited_uses:
 - atom: grp.abelian.converse-of-lagrange
-  citation: '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.quotient-group
-  citation: '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]].'
 - atom: grp.homs.correspondence
-  citation: '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]].'
 proves: grp.abelian.intermediate-subgroups
 scope_review: reconciled
 references:
@@ -37,8 +33,7 @@ references:
 - grp.homs.correspondence
 annotations:
   uses_note:
-  - '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]],
-    [[grp.cosets.lagrange]].'
+  - '[[grp.abelian.converse-of-lagrange]], [[grp.homs.correspondence]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
 requires:
@@ -54,3 +49,10 @@ requires:
 - atom: grp.homs.correspondence
   capability: apply
   reason: The preimage of that subgroup is the desired intermediate subgroup.
+lean:
+  path: lean/Arche/Lessons/CertFour/AbDual/IntermediateSubgroups.lean
+  declaration: Arche.Lessons.CertFour.AbDual.IntermediateSubgroups.intermediateSubgroups
+  scope: 'For finite abelian G and H ≤ K ≤ G: [K : H] = card(K) / card(H), and for every positive d dividing [K
+    : H] there is L with H ≤ L ≤ K and [L : H] = d. As in the atom: a subgroup of order d in K/H by the converse
+    of Lagrange, pulled back to K. The converse of Lagrange, which the atom cites, is proved in the file by Cauchy''s
+    theorem and induction in the quotient. The remarks on special cases are left out.'

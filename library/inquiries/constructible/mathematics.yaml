@@ -1,0 +1,78 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: twins
+  place: 'The law "Equations cannot tell twins apart"'
+  claim: 'Let $F$ be a field of real numbers, $d$ a positive element of $F$ that is no square in $F$, and $z = p + q\sqrt d$ with $p, q$ in $F$. If $z$ solves a polynomial equation with coefficients in $F$, then $p - q\sqrt d$ solves it too.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsConstructible1/Twins.lean
+    declaration: Arche.Lessons.Astra.ClaimsConstructible1.Twins.twins
+    scope: "All polynomials over any real subfield, with a positive nonsquare radicand. Evaluation on both signs uses the same two coefficients."
+- id: third-solution
+  place: 'The law "Cubic equations", try third'
+  claim: 'If a cubic equation with rational coefficients has no rational solution, then none of its real solutions lies in the last of finitely many fields that begin with the rational numbers and each arise from the one before by adding the square root of a positive element.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsConstructible1/Twins.lean
+    declaration: Arche.Lessons.Astra.ClaimsConstructible1.Twins.third_solution
+    scope: "All rational cubics without rational roots and all finite towers of positive square root adjunctions over the rationals in the reals, by descent using the third root."
+- id: middle-by-ruler
+  place: 'The law "A ruler alone cannot halve", try weights'
+  claim: 'Let $A$ and $B$ be two different points of the plane. There are points in the plane, as near to any given ones as one likes and as many as one likes, for which no row of lines through two points already reached and of crossings of two such lines ever reaches the middle of $AB$.'
+  lean:
+    status: open
+- id: beyond-three
+  place: 'The law "Which polygons can be folded", the direction "only if"'
+  claim: 'If a number is reached with ruler, compass and folds that solve cubic equations, its degree over the rational numbers has no prime factors except $2$ and $3$. So if the regular polygon with a prime number $p > 3$ of corners is reached, $p - 1$ has none others.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsConstructible1/Folds.lean
+    declaration: Arche.Lessons.Astra.ClaimsConstructible1.Folds.certificate
+    scope: "Proves both prime factor restrictions for complex field towers adjoining roots of nonzero polynomials of degree at most three, representing the polygon by a primitive root of unity. Does not derive the tower model from geometric moves."
+- id: fold-slope
+  place: 'Try slope'
+  claim: 'Let a line with the slope $t$ reflect $(a, 1)$ to a point of the line $y = -1$ and $(c, b)$ to a point of the line $x = -c$, with $c \ne 0$. Then $t^3 + at^2 + bt + c = 0$. And each real solution $t$ of this equation is the slope of such a line.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsConstructible1/Crease.lean
+    declaration: Arche.Lessons.Astra.ClaimsConstructible1.Crease.certificate
+    scope: "Equivalence for all real parameters, including c ≠ 0. Reflection across y = tx + m is expressed by midpoint incidence and displacement perpendicular to the crease."
+- id: stick
+  place: 'The law "What a stick cannot do", try totally'
+  claim: 'Let the numbers be reached from the rational ones by adding, subtracting, multiplying, dividing and $\sqrt{a^2 + b^2}$. Then all solutions, real or complex, of the smallest equation of such a number are real. $\sqrt{2\sqrt2 - 2} = 0.910\dots$ is reached with ruler and compass and not so.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsConstructible1/Stick.lean
+    declaration: Arche.Lessons.Astra.ClaimsConstructible1.Stick.certificate
+    scope: "All complex roots of each reached minimal polynomial are real. Proves the strict decimal bounds, impossibility by the stipulated operations and a ruler-and-compass construction from a unit segment."
+- id: thirteen
+  place: 'Try thirteen'
+  claim: 'Let $U, V, W$ be the three sums of four of the numbers $\zeta^k$, $\zeta = \cos\frac{360°}{13} + i\sin\frac{360°}{13}$, into which multiplication of the exponents by $5$ divides $k = 1, \dots, 12$. They are the three solutions of $t^3 + t^2 - 4t + 1 = 0$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsConstructible1/Periods.lean
+    declaration: Arche.Lessons.Astra.ClaimsConstructible1.Periods.certificate
+    scope: "Verifies the three exponent orbits and their union, then proves the sums of powers of exp(2πi/13) are distinct and give exactly all complex roots of the cubic."
+- id: given-seventh
+  place: 'Try seventh'
+  claim: 'From an angle of a seventh of a full turn one reaches a third of it with ruler and compass, as $\frac1{21} = \frac13 - \frac27$. A seventh of a full turn is itself not reachable.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsConstructible1/Seventh.lean
+    declaration: Arche.Lessons.Astra.ClaimsConstructible1.Seventh.certificate
+    scope: "Unit complex rotations and quadratic towers. Proves the turn identity, tripling, construction from the supplied seventh turn, and impossibility from rationals. Uses the algebraic model of ruler and compass."
+- id: nearly-whole
+  place: 'Try whole'
+  claim: 'For $a$ and $b > 0$ whole, $b$ not a square, the distance of $(a + \sqrt b)^n$ from the nearest whole number tends to $0$ if $|a - \sqrt b| < 1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsConstructible1/Nearest.lean
+    declaration: Arche.Lessons.Astra.ClaimsConstructible1.Nearest.certificate
+    scope: "Distance to the nearest integer tends to zero for all natural a and b under the stated absolute value bound. Does not require b nonsquare."
+- id: crate
+  place: 'Try crate'
+  claim: 'The ladder of $3$ metres over a crate of $1$ metre reaches the heights $x > 0$ for which there is a $y > 0$ with $\frac1x + \frac1y = 1$ and $x^2 + y^2 = 9$. With $\sigma = 1 + \sqrt{10}$ these are the two solutions of $T^2 - \sigma T + \sigma = 0$, both reachable.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsConstructible1/Crate.lean
+    declaration: Arche.Lessons.Astra.ClaimsConstructible1.Crate.certificate
+    scope: "For positive height and ground distance, classifies all length-three segments through the crate corner, the two quadratic roots, and their ruler-and-compass constructions."

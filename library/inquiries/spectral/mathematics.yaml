@@ -1,0 +1,145 @@
+# What the text states in its own words and no atom was found to hold, with its certificates. A table is a real matrix. The numbers of a symmetric matrix are its eigenvalues with multiplicity.
+- id: quarter-turn
+  place: 'Try falls'
+  claim: 'Let $B$ be a real symmetric matrix and $p \ne q$. There is a rotation in the plane of the coordinates $p$ and $q$ after which the entry $(p, q)$ is $0$, and the sum of the squares of all entries off the diagonal is then smaller by exactly $2b_{pq}^2$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/Rotation.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.Rotation.certificate
+    scope: "Explicit rotation of both indices with an angle between zero and pi/2 annihilates the chosen off-diagonal entry and subtracts twice its square from the off-diagonal energy."
+- id: same-sums
+  place: 'Try trace'
+  claim: 'Let $A$ be a real symmetric $n$ by $n$ matrix and $q_1, \dots, q_n$ an orthonormal basis of $\mathbb R^n$. Then $\sum_i q_i \cdot Aq_i = \sum_i a_{ii}$ and $\sum_{i,j}(q_i \cdot Aq_j)^2 = \sum_{i,j}a_{ij}^2$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/Axes.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.Axes.sums
+    scope: "In any orthonormal basis both the diagonal sum and the sum of all squared entries equal the corresponding standard basis sums."
+- id: shared-axes
+  place: 'Try shared'
+  claim: 'Two real symmetric $n$ by $n$ matrices $A$ and $B$ have a common orthonormal basis of eigenvectors exactly if $AB = BA$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/Axes.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.Axes.shared
+    scope: "For real symmetric matrices commutation is equivalent to having a common orthonormal eigenbasis, including repeated eigenvalues."
+- id: spin
+  place: 'Try middle'
+  claim: 'Let $c_1 > c_2 > c_3$ be real and let $L_1^2 + L_2^2 + L_3^2 = 1$ and $c_1L_1^2 + c_2L_2^2 + c_3L_3^2 = E$. Then $(c_1 - c_2)L_2^2 + (c_1 - c_3)L_3^2 = c_1 - E$ and $(c_1 - c_2)L_1^2 - (c_2 - c_3)L_3^2 = E - c_2$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/Elementary.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.Elementary.spin
+    scope: "Both identities from normalization and energy, even without ordering the three coefficients."
+- id: closed-walks
+  place: 'Try walks'
+  claim: 'Let $A$ be the adjacency matrix of a finite simple graph with the eigenvalues $\lambda_1, \dots, \lambda_n$. For $k \ge 0$ the number of closed walks of length $k$ is $\sum\lambda_i^k$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/Shift.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.Shift.walks
+    scope: "Counts closed walks with specified starting vertex summed over all vertices, for every length including zero, by the eigenvalue power sum."
+- id: largest-number
+  place: 'Try grow'
+  claim: 'The largest eigenvalue $\lambda_1$ of the adjacency matrix of a non-empty finite simple graph with $n$ vertices is at least the average degree and at most the largest degree, and the graph has at most $n\lambda_1^k$ walks of length $k$ for every $k \ge 1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/LapAdj.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.LapAdj.largest_number
+    scope: "Average and maximum degree bounds and the bound on all walks of every positive length on any nonempty finite simple graph."
+- id: friendship
+  place: 'The law "The friendship theorem"'
+  claim: 'Let a finite simple graph with at least three vertices be such that any two different vertices have exactly one common neighbour. Then some vertex is adjacent to all others.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/Friends.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.Friends.friendship
+    scope: "The unique common neighbor condition gives a universal vertex by the spectral friendship theorem."
+- id: interlacing
+  place: 'The law "Interlacing"'
+  claim: 'Let $A$ be a real symmetric $n$ by $n$ matrix with the eigenvalues $\lambda_1 \ge \dots \ge \lambda_n$ and $B$ a principal $m$ by $m$ submatrix with the eigenvalues $\mu_1 \ge \dots \ge \mu_m$. Then $\lambda_i \ge \mu_i \ge \lambda_{i+n-m}$ for $1 \le i \le m$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/MinMax.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.MinMax.interlacing
+    scope: "Both inequalities for arbitrary principal submatrices with eigenvalues listed in decreasing order with multiplicity."
+- id: half-cube
+  place: 'The law "More than half of a cube (Huang)"'
+  claim: 'Let $n \ge 1$ and let $S$ be a set of more than $2^{n-1}$ vertices of the $n$-dimensional cube graph. Then some vertex in $S$ has at least $\sqrt n$ neighbours in $S$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/MinMax.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.MinMax.halfCube
+    scope: "Every subset strictly larger than half the Boolean cube has a vertex with the required number of neighbors within the subset."
+- id: pieces
+  place: 'Try laplace'
+  claim: 'The eigenvalue $0$ of the Laplacian matrix of a finite simple graph has the multiplicity of the number of connected components.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/Lap.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.Lap.pieces
+    scope: "Counts zero Laplacian eigenvalues with multiplicity and identifies the count with the number of components."
+- id: shortest-lines
+  place: 'The law "The picture with the shortest lines"'
+  claim: 'Let $G$ be a connected finite simple graph with $n \ge 3$ vertices, whose Laplacian matrix has the eigenvalues $0 = \lambda_1 < \lambda_2 \le \lambda_3 \le \dots$. If $x, y \in \mathbb R^n$ are of length $1$, perpendicular to each other and to $(1, \dots, 1)$, then the sum over all edges $ij$ of $(x_i - x_j)^2 + (y_i - y_j)^2$ is at least $\lambda_2 + \lambda_3$, and this value is reached.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/LapMin.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.LapMin.shortest_lines
+    scope: "The second and third smallest Laplacian eigenvalues sum to the attained minimum over all orthonormal centered pairs. Each edge counted once."
+- id: thin-place
+  place: 'Try cut'
+  claim: 'If the $n$ vertices of a connected finite simple graph are divided into two non-empty parts with $s$ and $n - s$ vertices and $c$ edges between them, then the second smallest eigenvalue of the Laplacian matrix is at most $\frac{cn}{s(n-s)}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/LapMin.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.LapMin.thin_place
+    scope: "Bounds the second smallest Laplacian eigenvalue for every proper nonempty cut with edges counted once."
+- id: touch
+  place: 'Try eighth'
+  claim: 'Let $n \ge 1$. The complex eigenvalues of the $n$ by $n$ matrix that sends $(x_1, \dots, x_n)$ to $(x_2, \dots, x_n, \varepsilon x_1)$ are exactly the solutions of $\lambda^n = \varepsilon$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/Shift.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.Shift.touch
+    scope: "In positive dimension n+1, a nonzero vector satisfies the twisted shift eigenvector equations exactly for roots of z^(n+1) = epsilon, including epsilon zero."
+- id: calm
+  place: 'Try calm'
+  claim: 'Let $A$ and $B$ be real symmetric $n$ by $n$ matrices with $|x \cdot (A - B)x| \le \varepsilon$ for all $x$ of length $1$, and let $\lambda_i$ and $\mu_i$ be their eigenvalues in falling order. Then $|\lambda_i - \mu_i| \le \varepsilon$ for all $i$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/MinMax.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.MinMax.calm
+    scope: "Bounds each ordered eigenvalue change from the absolute quadratic error on all unit vectors."
+- id: multiply-by-t
+  place: 'Try noaxis'
+  claim: 'If $f$ is a continuous real function on $[0, 1]$ and $\lambda$ a real number with $tf(t) = \lambda f(t)$ for all $t$, then $f = 0$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/Elementary.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.Elementary.multiply
+    scope: "The only continuous solution on the closed interval vanishes everywhere, including the possible exceptional point."
+- id: strangers
+  place: 'Try strangers'
+  claim: 'Let $d \ge 2$, and let a finite non-empty simple graph be regular of degree $d$, such that adjacent vertices have no common neighbour and different vertices that are not adjacent have exactly one. Then it has $d^2 + 1$ vertices and $d$ is $2$, $3$, $7$ or $57$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/Friends.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.Friends.strangers
+    scope: "Counts the vertices via length two paths and applies the Moore equality classification to obtain exactly the stated list of possible degrees."
+- id: party
+  place: 'Try party'
+  claim: 'Let a finite simple graph with $n$ vertices be regular of degree $d \ge 1$, and let $-s$ be the smallest eigenvalue of its adjacency matrix. Then every independent set has at most $\frac{ns}{d+s}$ vertices.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/LapAdj.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.LapAdj.party
+    scope: "Independent set bound for regular graphs of positive degree from the least adjacency eigenvalue."
+- id: flat
+  place: 'Try flat'
+  claim: 'Let $A$ be a real symmetric $n$ by $n$ matrix whose diagonal has the sum $0$. Then there is an orthonormal basis $q_1, \dots, q_n$ of $\mathbb R^n$ with $q_i \cdot Aq_i = 0$ for all $i$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsSpectral1/MinMaxFlat.lean
+    declaration: Arche.Lessons.Astra.ClaimsSpectral1.MinMaxFlat.flat
+    scope: "Every real trace-zero matrix admits an orthonormal basis with zero quadratic values, even without symmetry."

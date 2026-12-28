@@ -1,0 +1,109 @@
+.fo-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 28px;
+}
+@media (max-width: 720px) {
+  .fo-two {
+    grid-template-columns: 1fr;
+  }
+}
+.page .plate .fo-two .lab {
+  margin: 2px 0 8px;
+  text-align: center;
+}
+.art .fo-cross {
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  pointer-events: none;
+}
+.art .fo-start {
+  stroke: var(--ink-5);
+  stroke-width: 1.6;
+}
+.art .fo-root {
+  fill: var(--canopy);
+}
+.art .fo-root--moved {
+  fill: var(--other);
+}
+.art text:is(.fo-name, .fo-num) {
+  text-anchor: middle;
+  pointer-events: none;
+}
+.art text.fo-name {
+  font-size: 19px;
+  font-weight: 600;
+  fill: var(--air-2);
+}
+.art text.fo-num {
+  font-size: 22px;
+  fill: var(--ink-2);
+}
+.fo-keys {
+  display: grid;
+  grid-template-columns: repeat(8, 46px);
+  gap: 6px;
+  margin: 8px 0;
+}
+@media (max-width: 720px) {
+  .fo-keys {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.fo-keys button {
+  min-height: 44px;
+  font: inherit;
+  font-size: 21px;
+  font-style: italic;
+  color: var(--ink);
+  background: var(--air-2);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(33, 51, 40, 0.18);
+  cursor: pointer;
+}
+.fo-back {
+  border-top: 1.5px solid currentColor;
+}
+.fo-word {
+  font-size: 1.2em;
+  font-style: italic;
+}
+.fo-word span {
+  margin-right: 0.18em;
+}
+.page .plate table.fo-lines {
+  width: auto;
+  margin: 0 0 14px;
+  border-collapse: collapse;
+}
+.fo-lines :is(th, td) {
+  padding: 5px 22px 5px 0;
+  font-weight: 400;
+  text-align: left;
+}
+.fo-lines thead th {
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.fo-lines tbody th {
+  font-style: italic;
+}
+.fo-lines td {
+  min-width: 7.2em;
+  font-feature-settings: "lnum";
+}
+.fo-lines td.fo-off {
+  color: var(--other);
+  font-weight: 600;
+}
+@media (max-width: 720px) {
+  .fo-lines :is(th, td) {
+    padding-right: 10px;
+  }
+  .fo-lines td {
+    min-width: 0;
+  }
+}

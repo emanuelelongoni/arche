@@ -3,7 +3,7 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof B of part 3: let $S_4$ act on the three pairings.**
+  **Proof of part 3: let $S_4$ act on the three pairings.**
 
   *Idea.* There are three ways to split four points into two pairs, and $S_4$ permutes them. The kernel of this action is $V$, and the permutations fixing the point $4$ act on the three pairings exactly as they act on $1, 2, 3$.
 
@@ -46,8 +46,7 @@ references:
 - grp.homs.kernel-normal
 annotations:
   uses_note:
-  - '[[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]],
-    [[grp.homs.kernel-normal]].'
+  - '[[grp.actions.action]], [[grp.actions.permutation-representation]], [[grp.homs.first-isomorphism]], [[grp.homs.kernel-normal]].'
   packaging:
   - Direct.
 requires:
@@ -69,3 +68,8 @@ requires:
 - atom: grp.products.semidirect-decomposition
   capability: apply
   reason: Use surjectivity on the stabiliser and trivial kernel intersection for the factorisation.
+lean:
+  path: lean/Arche/Lessons/Astra/ProductsSemidirectFamilies1/Four.lean
+  declaration: Arche.Lessons.Astra.ProductsSemidirectFamilies1.Four.pairings
+  scope: Both decompositions and quotient isomorphisms via the pairing kernel, lifts from the stabilizer and the
+    even restriction.

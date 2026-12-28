@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof B of the parity theorem: follow the number of cycles.**
+  **Proof of the parity theorem: follow the number of cycles.**
 
   *Idea.* Each transposition changes the number of cycles by exactly one, so it flips the parity of $n - c$. Starting from $e$, where $n - c = 0$, the parity of $n - c(\sigma)$ therefore records the parity of the number of factors in any factorisation of $\sigma$.
 
@@ -34,17 +34,22 @@ annotations:
   uses_note:
   - '[[grp.permutations.transposition-merges-or-splits]], [[grp.permutations.parity-reduces-to-the-identity]].'
   packaging:
-  - 'Direct: a quantity with two values that every factor flips, followed by induction on the number of
-    factors.'
+  - 'Direct: a quantity with two values that every factor flips, followed by induction on the number of factors.'
+techniques:
+- atom: tech.track-a-parity-invariant
+  citation: Multiplying by a transposition changes the number of cycles by exactly one. So the parity of $n$ minus
+    the number of cycles flips at each factor and records whether the number of factors is odd.
+  distance: 1
+  span: whole
 relations:
 - relation: uses
   target: grp.permutations.transposition-merges-or-splits
-  reason: Proof B tracks (-1)^(n - c) along a product of transpositions, and each factor changes c by
-    exactly one by that theorem.
+  reason: The cycle-counting proof tracks (-1)^(n - c) along a product of transpositions, and each factor changes
+    c by exactly one by that theorem.
 - relation: same-idea-as
   target: grp.permutations.minimal-transposition-length
-  reason: Both follow the number of cycles along a product of transpositions, one step at a time; the
-    least length needs the size of the change, the parity theorem only its parity.
+  reason: Both follow the number of cycles along a product of transpositions, one step at a time; the least length
+    needs the size of the change, the parity theorem only its parity.
 requires:
 - atom: grp.permutations.transposition-merges-or-splits
   capability: apply
@@ -52,3 +57,14 @@ requires:
 - atom: grp.permutations.parity-reduces-to-the-identity
   capability: apply
   reason: Obtain the other parity claims and the sign from the established factorisation parity.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/SignCycles.lean
+  declaration: Arche.Lessons.CertFour.PermSign.SignCycles.parityByCycles
+  scope: 'Statement: Parity (Fin n) for every n: no odd-length list of transpositions (Mathlib''s IsSwap) has product
+    1; two lists with one product have lengths congruent mod 2; no permutation is both even and odd; there is exactly
+    one homomorphism to the units of the integers that is -1 on transpositions, it equals sgn (defined in Shared
+    by factorisations, not Mathlib''s sign), and sgn is onto if Fin n has two points. Mathlib''s sign is not used.
+    Proof as in the atom: a transposition on the right changes the number of cycles (classes of SameCycle, fixed
+    points included) by exactly one, taken from lemmas of the Archē certificate Graphs.Genus (merge and splitCount);
+    so (-1)^m = (-1)^(n-c) for a product of m transpositions, by induction; this is part 2, and the certificate
+    ParityReduces gives the rest. The formula sgn = (-1)^(n-c) is the lemma sgn_eq.'

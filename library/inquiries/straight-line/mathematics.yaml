@@ -1,0 +1,150 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: two-stones
+  place: 'Try pair'
+  claim: 'Let $\varepsilon_1, \varepsilon_2$ be square integrable random numbers with mean $0$, mean square $\sigma^2$ and $E(\varepsilon_1\varepsilon_2) = 0$. For $S = a + b + \varepsilon_1$ and $D = a - b + \varepsilon_2$ the mean square errors of $\frac{S+D}2$ for $a$ and of $\frac{S-D}2$ for $b$ are both $\frac{\sigma^2}2$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Stones.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Stones.certificate
+    scope: "Both mean squared errors for arbitrary square integrable errors with the prescribed moments, without independence."
+- id: three-weighings
+  place: 'Try third'
+  claim: 'The real triples $w$ with $w_1a + w_2b + w_3(a+b) = a$ for all real $a, b$ are exactly $(1-t, -t, t)$, $t \in \mathbb R$. The sum of the squares is smallest exactly for $t = \frac13$, with the value $\frac23$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Three.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Three.certificate
+    scope: "Characterizes every unbiased triple and proves the unique minimizing parameter and minimum squared length."
+- id: sticks-out
+  place: 'The law "How far a column sticks out", try column'
+  claim: 'Let $x_1, \dots, x_r$ be vectors of $\mathbb R^n$ and $p$ the component of $x_1$ perpendicular to the span of $x_2, \dots, x_r$. A vector $a$ with $a\cdot x_1 = 1$ and $a \cdot x_j = 0$ for $j \ge 2$ exists if and only if $p \ne 0$, and then the smallest length of such a vector is $\frac1{|p|}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Projection.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Projection.certificate
+    scope: "Feasibility exactly for nonzero residual and attainment of the sharp reciprocal length, separating the first column from all remaining columns."
+- id: weighing-bound
+  place: 'The sentence after try column'
+  claim: 'Let all entries of an $n \times r$ real matrix have absolute value at most $1$, and let $a \in \mathbb R^n$ have scalar product $1$ with the first column. Then $|a| \ge \frac1{\sqrt n}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Bound.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Bound.certificate
+    scope: "The lower bound for the norm of every list with unit pairing against the first column of any matrix bounded entrywise by one in absolute value."
+- id: multiple-of-four
+  place: 'Try six'
+  claim: 'If a square matrix of size $n \ge 3$ with entries $\pm1$ has pairwise orthogonal columns, then $4$ divides $n$. If $H$ is such a matrix of size $n \geq 1$, then the block matrix with the rows $(H, H)$ and $(H, -H)$ is one of size $2n$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Four.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Four.certificate
+    scope: "Divisibility by four for sizes at least three and preservation of the sign and orthogonality properties under the stated block doubling."
+- id: slope
+  place: 'Try slope, try beyond'
+  claim: 'Let $x_1, \dots, x_n$ be real numbers, not all equal, with mean $\bar x$ and $X = \sum (x_i - \bar x)^2$. Among the lists $a$ with $\sum a_i(\alpha + \beta x_i) = \alpha + \beta x$ for all real $\alpha, \beta$ the smallest value of $\sum a_i^2$ is $\frac1n + \frac{(x - \bar x)^2}X$. Among those with $\sum a_i(\alpha + \beta x_i) = \beta$ it is $\frac1X$. If all $|x_i| \le 1$, then $X \le n$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Slope.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Slope.certificate
+    scope: "Both attained least sums of squares at every evaluation point for arbitrary nonconstant lists, and X at most n when every absolute value is at most one."
+- id: signs-spoil
+  place: 'Try spoiled'
+  claim: 'Let $\varepsilon_1, \varepsilon_2$ be independent, each $\pm1$ with chance $\frac12$. Then $E\big((\varepsilon_1 + \varepsilon_2)(\varepsilon_1 - \varepsilon_2)\big) = 0$, and $\varepsilon_1 + \varepsilon_2$ and $\varepsilon_1 - \varepsilon_2$ are not independent.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Signs.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Signs.certificate
+    scope: "The product of sum and difference is zero almost surely, but their events of taking the value two disprove independence."
+- id: round
+  place: 'Try maxwell'
+  claim: 'Let $f$ be a continuous positive density on $\mathbb R$ such that $f(x)f(y) = f(x'')f(y'')$ whenever $x^2 + y^2 = x''^2 + y''^2$. Then there is $c > 0$ with $f(x) = f(0)e^{-cx^2}$ for all $x$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Round.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Round.certificate
+    scope: "Every strictly positive continuous probability density with radial product has the stated Gaussian shape with strictly positive decay constant."
+- id: between
+  place: 'Try between'
+  claim: 'Let $\varepsilon_1, \varepsilon_2$ be independent random numbers, each positive with chance $\frac12$ and negative with chance $\frac12$. For every real $\mu$ the chance that $\mu$ lies strictly between $\mu + \varepsilon_1$ and $\mu + \varepsilon_2$ is $\frac12$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Between.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Between.certificate
+    scope: "Exact probability of strict bracketing for arbitrary independent measurable errors with equal sign probabilities, for every real centre."
+- id: two-measurements
+  place: 'Try twelve'
+  claim: 'Let $Y_1, Y_2$ be independent normal with mean $\mu$ and variance $\sigma^2 > 0$, and $c \ge 0$. Then $P\left(\left|\frac{Y_1 + Y_2}2 - \mu\right| \le c\,\frac{|Y_1 - Y_2|}2\right) = \frac2\pi\arctan c$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Measurements.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Measurements.certificate
+    scope: "Exact coverage for independent Gaussian measurements at every common mean and positive standard deviation, for all nonnegative c, by integrating two angular sectors."
+- id: shrink-together
+  place: 'The law "Shrink them together", try jamesstein'
+  claim: 'Let $d \ge 3$ and let $Y_1, \dots, Y_d$ be independent normal with means $\mu_1, \dots, \mu_d$ and variance $1$. Then $E\left|Y - (d-2)\frac Y{|Y|^2} - \mu\right|^2 = d - (d-2)^2\,E\frac1{|Y|^2} < d$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Shrink.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Shrink.certificate
+    scope: "Derives the risk for arbitrary shrinkage coefficients from the mixed moment identity for independent normals of variance one, with exact risk, strict improvement and integrability. The estimator is set to zero at the null event Y = 0."
+- id: shrink-to-average
+  place: 'Try centre'
+  claim: 'Let $d \ge 4$ and $Y$ as in shrink-together, $\bar Y$ the mean of its entries and $V = \sum(Y_i - \bar Y)^2$. The estimate with the entries $\bar Y + \left(1 - \frac{d-3}V\right)(Y_i - \bar Y)$ has a mean total squared error below $d$ for every $\mu$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Center.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Center.certificate
+    scope: "Full strict risk improvement at every mean in dimension at least four by rotating the mean axis and applying James–Stein on its orthogonal complement. Includes integrability and null probability of zero denominator."
+- id: midrange
+  place: 'Try sharp'
+  claim: 'Let $n \ge 1$ and let $U_1, \dots, U_n$ be independent and uniform on $[-1, 1]$. The mean square of $\frac{\min U_i + \max U_i}2$ is $\frac2{(n+1)(n+2)}$, and this is smaller than $\frac1{3n}$ if and only if $n \ge 3$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Midrange.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Midrange.certificate
+    scope: "Exact mean square of the sample midrange for every positive sample size under independent uniform sampling on the closed interval from minus one to one. Includes the strict comparison iff n is at least three."
+- id: blunders
+  place: 'Try blunder'
+  claim: 'Let $k \ge 0$, let $y_1, \dots, y_{2k+1}$ be real numbers and $G$ a set of at least $k + 1$ of the indices. The median of the $y_i$ lies between the smallest and the largest $y_i$ with $i \in G$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Median.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Median.certificate
+    scope: "The sorted middle value lies between the minimum and maximum of every majority subset, including ties and the single observation case."
+- id: creeping
+  place: 'Try creeping'
+  claim: 'Let $k \ge 1$ and let $s_1, \dots, s_n$ be real numbers with $\sum_t s_t t^j = 0$ for all $0 \le j < k$. Let $s_{n+t} = -s_t$ for $1 \le t \le n$. Then $\sum_{t=1}^{2n} s_t t^j = 0$ for all $0 \le j \le k$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Creeping.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Creeping.certificate
+    scope: "Binomial cancellation through degree k for all finite sequences, with s t representing the weight at time t+1."
+- id: tournament
+  place: 'Try tournament'
+  claim: 'Let $n \ge 2$ and give each pair $i < j$ of $\{1, \dots, n\}$ a real weight $w_{ij}$ such that $\sum_{i<j} w_{ij}(\theta_i - \theta_j) = \theta_1 - \theta_2$ for all $\theta \in \mathbb R^n$. Then $\sum w_{ij}^2 \ge \frac2n$, with equality for exactly one choice, and in it $w_{ij} = 0$ for $3 \le i < j$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Tournament.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Tournament.certificate
+    scope: "Sharp cost and unique attainment for all sizes at least two, with no weight on matches involving neither of the first two teams."
+- id: once
+  place: 'Try once'
+  claim: 'Let $X$ be normal with mean $\mu \in \mathbb R$ and standard deviation $\sigma > 0$. Then $P(|X - \mu| \le 11|X|) \ge 1 - \frac1{5\sqrt{2\pi e}} > 0.95$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Once.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Once.certificate
+    scope: "Uniform Gaussian coverage lower bound with the stated constant and strict comparison to 0.95, for every mean and positive standard deviation."
+- id: one-pan
+  place: 'Try sevenstones'
+  claim: 'The only list $w$ with $w_1(a+b) + w_2(a+c) + w_3(b+c) = a$ for all real $a, b, c$ is $\left(\frac12, \frac12, -\frac12\right)$, with the sum of squares $\frac34$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsStraightLine1/Pan.lean
+    declaration: Arche.Lessons.Astra.ClaimsStraightLine1.Pan.certificate
+    scope: "Unique weights for recovering the first stone from all three pair sums, with squared length three quarters."
+- id: no-rule-beats-the-average
+  place: 'Try nobetter'
+  claim: 'Let $n \ge 1$ and let $S : \mathbb R^n \to \mathbb R$ be measurable, such that for every $\mu \in \mathbb R$ and independent normal $Y_1, \dots, Y_n$ with mean $\mu$ and variance $1$ the mean of $S(Y_1, \dots, Y_n)$ exists and is $\mu$. Then for every $\mu$ the mean of $(S(Y_1, \dots, Y_n) - \mu)^2$ is at least $\frac1n$, where it may be infinite.'
+  lean:
+    status: open

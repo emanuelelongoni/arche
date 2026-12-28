@@ -83,6 +83,51 @@ theorem four_points {a b d : ℝ} (hab : a ≠ 0 ∨ b ≠ 0) {s : Finset (Fin 5
     simp [pts, anyLine] at e3
     exact hb (by linarith)
 
+/-- A line that contains two of the four points `(0,1)`, `(1,3)`, `(2,5)`, `(4,9)` is `y = 2x + 1`. -/
+theorem two_points {a b d : ℝ} (hab : a ≠ 0 ∨ b ≠ 0) {i j : Fin 5} (hi : i ≠ 3) (hj : j ≠ 3)
+    (hij : i ≠ j) (h1 : pts i ∈ anyLine a b d) (h2 : pts j ∈ anyLine a b d) :
+    anyLine a b d = lineOf (2, 1) := by
+  have on : ∀ i : Fin 5, i ≠ 3 → (pts i).2 = 2 * (pts i).1 + 1 := by
+    intro i hi
+    fin_cases i <;> first | exact absurd rfl hi | (norm_num [pts])
+  have inj : (pts i).1 - (pts j).1 ≠ 0 := by
+    intro h
+    fin_cases i <;> fin_cases j <;> first | exact hij rfl | (norm_num [pts] at h)
+  change a * (pts i).1 + b * (pts i).2 = d at h1
+  change a * (pts j).1 + b * (pts j).2 = d at h2
+  rw [on i hi] at h1
+  rw [on j hj] at h2
+  have ha : a = -2 * b := mul_right_cancel₀ inj (by linear_combination h1 - h2)
+  subst ha
+  obtain rfl : b = d := by linear_combination h1
+  have hb : b ≠ 0 := by
+    rintro rfl
+    simp at hab
+  ext p
+  change -2 * b * p.1 + b * p.2 = b ↔ p.2 = 2 * p.1 + 1
+  constructor
+  · intro h
+    exact mul_left_cancel₀ hb (by linear_combination h)
+  · intro h
+    rw [h]
+    ring
+
+open Classical in
+/-- Any other line contains at most one of these four points, and at most two of the five. -/
+theorem other_line {a b d : ℝ} (hab : a ≠ 0 ∨ b ≠ 0) (h : anyLine a b d ≠ lineOf (2, 1)) :
+    (Finset.univ.filter fun i => i ≠ 3 ∧ pts i ∈ anyLine a b d).card ≤ 1 ∧
+      (Finset.univ.filter fun i => pts i ∈ anyLine a b d).card ≤ 2 := by
+  have one : (Finset.univ.filter fun i => i ≠ 3 ∧ pts i ∈ anyLine a b d).card ≤ 1 := by
+    refine Finset.card_le_one.2 fun i hi j hj => by_contra fun hij => h ?_
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi hj
+    exact two_points hab hi.1 hj.1 hij hi.2 hj.2
+  refine ⟨one, ?_⟩
+  have sub : (Finset.univ.filter fun i => pts i ∈ anyLine a b d) ⊆
+      insert 3 (Finset.univ.filter fun i => i ≠ 3 ∧ pts i ∈ anyLine a b d) := by
+    intro i hi
+    by_cases h3 : i = 3 <;> simp_all
+  exact (Finset.card_le_card sub).trans ((Finset.card_insert_le _ _).trans (by omega))
+
 open Classical in
 /-- The claim `m6`. -/
 theorem certificate :
@@ -100,6 +145,11 @@ theorem certificate :
       (¬ ∀ i, pts i ∈ anyLine a b d) ∧
       (4 ≤ (Finset.univ.filter fun i => pts i ∈ anyLine a b d).card →
         anyLine a b d = lineOf (2, 1))) ∧
+    -- every other line, vertical or not, contains at most one of the four points `(0,1)`, `(1,3)`,
+    -- `(2,5)`, `(4,9)` (the points `pts i` with `i ≠ 3`), and at most two of the five
+    (∀ a b d : ℝ, a ≠ 0 ∨ b ≠ 0 → anyLine a b d ≠ lineOf (2, 1) →
+      (Finset.univ.filter fun i => i ≠ 3 ∧ pts i ∈ anyLine a b d).card ≤ 1 ∧
+      (Finset.univ.filter fun i => pts i ∈ anyLine a b d).card ≤ 2) ∧
     -- the four partner lines `c = 1`, `c = 3 - m`, `c = 5 - 2m`, `c = 9 - 4m` have exactly the common
     -- point `(2, 1)`, each two of them have only this one, and the fifth line does not contain it
     (partner (0, 1) = {q | q.2 = 1} ∧ partner (1, 3) = {q | q.2 = 3 - q.1} ∧
@@ -136,8 +186,8 @@ theorem certificate :
   have two : ∀ i j : Fin 5, i ≠ 3 → j ≠ 3 → i ≠ j →
       partner (pts i) ∩ partner (pts j) = {(2, 1)} := fun i j hi hj hij =>
     partner_inter (inj i j hij) (on i hi) (on j hj)
-  refine ⟨fun u v m₀ c₀ => mem_iff _ _, fun S => exists_congr (sets S), sets, ?_, ?_, ?_, ?_, ?_, ?_,
-    ?_, ?_⟩
+  refine ⟨fun u v m₀ c₀ => mem_iff _ _, fun S => exists_congr (sets S), sets, ?_, ?_,
+    fun a b d => other_line, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · simp only [lineOf, Set.mem_ofPred_eq]
     norm_num
   · intro a b d hab

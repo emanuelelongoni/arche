@@ -1,0 +1,43 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: C
+  says: $F$ is continuous from $a$ to $b$, also at the ends
+- id: D
+  says: $F$ has a derivative at every point strictly between $a$ and $b$
+- id: I
+  says: $F'$ is integrable
+lines:
+- says: Cut at $a = x_0 < \dots < x_n = b$. The changes on the pieces add up to $F(b) - F(a)$.
+  uses: []
+- says: On each piece there is a point $\xi_i$ with $F(x_i) - F(x_{i-1}) = F'(\xi_i)(x_i - x_{i-1})$.
+  uses: [C, D]
+- says: $F'(\xi_i)$ lies between the bounds of $F'$ on the piece. So $F(b) - F(a)$ lies between the lower and the upper
+    sum, for every cutting.
+  uses: [1, 2, I]
+- says: Only one number lies between all lower and all upper sums, and this is $\int_a^b F'(x)\,dx$.
+  uses: [I]
+- says: So $\int_a^b F'(x)\,dx = F(b) - F(a)$.
+  uses: [3, 4]
+without:
+  C:
+    instead: $F$ may jump at an end
+    stands: [1, 4]
+    why: The second line falls. On the last piece $F$ may change by a jump, and no slope inside the piece shows it.
+    still: The first line only adds and subtracts, and the fourth says what an integral is.
+    example: Let $F(x) = 0$ for $0 \le x < 1$, and $F(1) = 1$. The slope is $0$ at every point strictly between, so the
+      integral is $0$. But $F(1) - F(0) = 1$.
+  D:
+    instead: $F$ may lack a derivative at some points between, even at infinitely many
+    stands: [1, 4]
+    why: The second line falls. The mean value theorem says nothing about a piece with a point at which there is no slope.
+    still: The first and the fourth line do not speak of the slope at single points. For the fourth put any bounded values
+      at the missing points for which there is an integral.
+    example: The devil’s staircase is continuous and climbs from $0$ to $1$. Outside a set of length $0$ it has the slope
+      $0$. Put $0$ for the slope at the missing points. The integral is $0$, and the change is $1$.
+  I:
+    instead: $F'$ may be any derivative
+    stands: [1, 2]
+    why: The third line falls. $F'$ may have no bound on a piece, and then there is no upper or lower sum.
+    still: The first two lines hold for each function with a derivative.
+    example: Let $F(x) = x^2 \sin\frac1{x^2}$ for $x \ne 0$, and $F(0) = 0$. There is a derivative at every point from $0$
+      to $1$. But near $0$ it has no bound, so the integral does not exist, while $F(1) - F(0) = \sin 1$.

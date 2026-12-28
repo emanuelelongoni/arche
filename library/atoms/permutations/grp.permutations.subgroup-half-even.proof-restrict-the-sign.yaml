@@ -3,7 +3,7 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof A of the half-even theorem: restrict the sign.**
+  **Proof of the half-even theorem: restrict the sign.**
 
   *Idea.* The restriction of $\operatorname{sgn}$ to $H$ is a homomorphism whose image is a subgroup of a group of order $2$.
 
@@ -46,3 +46,12 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Count each coset using the index and determine the possible subgroups of the two-element image.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/AlternatingGroup.lean
+  declaration: Arche.Lessons.CertFour.PermSign.AlternatingGroup.halfEvenByKernel
+  scope: 'Statement for every subgroup H of Perm (Fin n): exactly one of ''H is in A_n'' and ''H has an odd element''
+    holds; in the second case twice the number of even elements is the order of H, H meet A_n is normal of index
+    2 in H, and for every odd h in H the odd elements of H are the coset h(H meet A_n). Proof as in the atom: the
+    sign restricted to H has kernel H meet A_n; its image is trivial or everything by Lagrange in a group of prime
+    order 2; in the second case the kernel is normal, the first isomorphism theorem (Archē certificate by_checking)
+    gives index 2 and Lagrange the number of even elements. The sign is Mathlib''s, identified with sgn.'

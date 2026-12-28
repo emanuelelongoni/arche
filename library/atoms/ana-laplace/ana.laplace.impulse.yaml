@@ -1,0 +1,30 @@
+id: ana.laplace.impulse
+kind: statement
+cluster: ana-laplace
+status: draft
+title: The answer to one push knows the answer to all
+gist: Each push is made of short ones. The answer is the sum of the answers to the short ones, each as old as it is.
+body: |-
+  Let $P(X)=X^n+a_{n-1}X^{n-1}+\cdots+a_0$ with $n\ge1$ and complex coefficients, and let $D$ be the derivative. Let $k$ be the solution of $P(D)k=0$ with
+  $$k(0)=k'(0)=\cdots=k^{(n-2)}(0)=0,\qquad k^{(n-1)}(0)=1.$$
+  For a continuous $g:[0,\infty)\to\mathbb C$ we say that $x$ *answers $g$ from rest* if $P(D)x=g$ on $[0,\infty)$ and $x(0)=x'(0)=\cdots=x^{(n-1)}(0)=0$.
+
+  (a) Exactly one $x$ answers $g$ from rest, namely $x(t)=\int_0^tk(t-s)\,g(s)\,ds$.
+
+  (b) $k$ is the answer to a sudden push. Let $g_\varepsilon\ge0$ be continuous with $g_\varepsilon(t)=0$ for $t\ge\varepsilon$ and $\int_0^\varepsilon g_\varepsilon=1$, and let $x_\varepsilon$ be its answer. For $0<\delta<T$ and $\varepsilon\to0$ we have $x_\varepsilon\to k$ uniformly on $[\delta,T]$.
+
+  (c) If $\operatorname{Re}p$ is larger than the real parts of all roots of $P$, then
+  $$\int_0^\infty e^{-pt}k(t)\,dt=\frac1{P(p)}.$$
+
+  (d) Every bounded continuous $g$ has a bounded answer from rest if and only if all roots of $P$ have a negative real part.
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ode.constant-coefficients
+  capability: read
+  reason: Know the solutions without a push.
+- atom: ana.laplace.rules
+  capability: read
+  reason: Know the transform.

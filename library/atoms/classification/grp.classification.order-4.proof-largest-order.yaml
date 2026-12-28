@@ -3,7 +3,7 @@ kind: proof
 cluster: classification
 status: draft
 body: |-
-  **Proof A for order 4: by the largest order of an element.**
+  **Proof for order 4: by the largest order of an element.**
 
   *Idea.* Run the method: the largest order $m$ is $4$ or $2$. If it is $4$ the group is cyclic; if it is $2$ the group is abelian with every square $e$, and that fixes the table.
 
@@ -46,3 +46,7 @@ requires:
 - atom: grp.homs.isomorphism-preserves-element-orders
   capability: apply
   reason: Distinguish the two groups by the existence of an element of order four.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrdersUpTo1/Four.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrdersUpTo1.Four.certificate
+  scope: Largest element order via Lagrange and explicit Klein table gives exclusive alternatives and commutativity.

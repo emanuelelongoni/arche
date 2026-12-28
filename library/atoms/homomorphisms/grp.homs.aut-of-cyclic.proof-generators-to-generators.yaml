@@ -3,7 +3,7 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B: an automorphism is the same as a choice of generator.**
+  **Proof: an automorphism is the same as a choice of generator.**
 
   *Idea.* Fix the generator $a$. An automorphism sends $a$ to a generator and is determined by it, and every generator is reached. So automorphisms correspond to generators, that is, to exponents $k$ coprime to $n$, and composing them multiplies exponents.
 
@@ -43,8 +43,13 @@ annotations:
   - '[[grp.homs.determined-on-generators]], [[grp.homs.homs-from-cyclic]], [[grp.homs.hom-preserves-structure]],
     [[grp.foundations.generators-of-cyclic]].'
   packaging:
-  - 'Direct: an explicit bijection with the set of generators, then a check that it turns composition
-    into multiplication.'
+  - 'Direct: an explicit bijection with the set of generators, then a check that it turns composition into multiplication.'
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: An automorphism of $C_n$ is fixed by the image of the generator a. That image must be a generator, and
+    every generator occurs. So the automorphisms are counted by the generators.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.homs.hom-preserves-structure
   capability: apply
@@ -64,3 +69,11 @@ requires:
 - atom: grp.foundations.units-mod-n-form-a-group
   capability: apply
   reason: Identify the target of the map assigning the exponent class as the unit group.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/Homomorphisms/AutomorphismsOfCyclicGroups.lean
+  declaration: Arche.Lessons.GroupProofs.Homomorphisms.AutomorphismsOfCyclicGroups.aut_of_cyclic_by_generators
+  scope: 'The same statement as for the other proof, proved again through the bijection that sends an automorphism
+    f to the generator f(a); the map f to [k] with f(a) = a^k is an isomorphism and its inverse is the map of the
+    theorem. Mathlib supplies the facts the prose cites: the homomorphism with a given value at a, which powers
+    of a are generators, and the order of the unit group. The two proofs share the final assembly of the infinite
+    case from the two automorphisms p_1 and p_-1.'

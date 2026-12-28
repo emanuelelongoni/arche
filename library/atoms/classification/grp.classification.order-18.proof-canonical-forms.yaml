@@ -3,7 +3,7 @@ kind: proof
 cluster: classification
 status: draft
 body: |-
-  **Proof A of the theorem on order 18: a matrix of order at most 2 has a canonical form.**
+  **Proof of the theorem on order 18: a matrix of order at most 2 has a canonical form.**
 
   *Idea.* The subgroup of order $9$ is normal and an involution acts on it by an automorphism of order at most $2$. For $C_9$ that is a twist with $t^2 \equiv 1 \pmod 9$; for $C_3 \times C_3$ it is a matrix $M$ with $M^2 = I$ over $\mathbb{F}_3$, and such a matrix is diagonal with entries $\pm 1$ in a suitable basis. Each case names a group.
 
@@ -115,11 +115,21 @@ annotations:
     [[grp.classification.split-data-determine-group]], [[grp.zoo.s3]].'
   packaging:
   - Direct, by cases on $P$ and on the canonical form.
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: The involution acts on $\mathbb F_3^2$ as a matrix $M$ with $M^2=I$. In a basis of fixed and negated
+    vectors $M$ is diagonal with entries $\pm1$, so only three cases are left.
+  distance: 1
+  span: whole
+- atom: tech.classify-actions-up-to-equivalence
+  citation: $G$ is $P$ of order $9$ with an involution acting on it. Actions conjugate in $\mathrm{Aut}(P)$ give
+    isomorphic groups, so one lists the automorphisms with square $1$ up to conjugacy.
+  distance: 2
+  span: whole
 requires:
 - atom: grp.sylow.counting
   capability: apply
-  reason: Use the congruence and the index-two divisibility bound to force a normal Sylow subgroup of order
-    nine.
+  reason: Use the congruence and the index-two divisibility bound to force a normal Sylow subgroup of order nine.
 - atom: grp.actions.cauchy
   capability: apply
   reason: Choose an involution outside the odd-order normal factor.
@@ -128,8 +138,8 @@ requires:
   reason: Distinguish the cyclic and elementary abelian possibilities for the normal factor.
 - atom: grp.pgroups.elementary-abelian
   capability: apply
-  reason: Treat the automorphism of the elementary abelian normal factor as a linear map over the field of
-    three elements.
+  reason: Treat the automorphism of the elementary abelian normal factor as a linear map over the field of three
+    elements.
 - atom: grp.classification.dihedral-from-inverting-involution
   capability: apply
   reason: Recognise the cyclic normal factor with inversion as the dihedral group of order eighteen.
@@ -148,3 +158,8 @@ requires:
 - atom: grp.classification.order-18-model-invariants
   capability: apply
   reason: Use the model comparison to recover every table entry and uniqueness.
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationOrders4pAndPSquaredQ1/Canonical18.lean
+  declaration: Arche.Lessons.Astra.ClassificationOrders4pAndPSquaredQ1.Canonical18.certificate
+  scope: Order 18 via the cyclic twist or the two eigenprojections and a diagonalising basis, with unique model
+    and full invariant table

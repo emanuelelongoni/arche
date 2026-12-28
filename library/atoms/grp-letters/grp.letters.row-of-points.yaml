@@ -1,0 +1,62 @@
+id: grp.letters.row-of-points
+kind: proof
+cluster: grp-letters
+status: draft
+title: Move one point along the word
+gist: A reduced word of length l prescribes a walk along l+1 points, the prescriptions for each letter never contradict
+  each other, and the permutations that extend them do not send the word to the identity.
+body: |-
+  *The argument*
+
+  Let $F$ be free on a set $X$, and let $g\ne e$ be an element of $F$. It is a reduced word $y_1y_2\cdots y_\ell$ with $\ell\ge1$, where each $y_i$ is a letter $x\in X$ or its inverse $x^{-1}$.
+
+  *Step 1.* Take the points $0,1,\dots,\ell$. We want permutations of these points, one for each letter, such that $y_\ell$ sends $0$ to $1$, $y_{\ell-1}$ sends $1$ to $2$, and so on, until $y_1$ sends $\ell-1$ to $\ell$. If $y_i=x$, this prescribes for the permutation of $x$ that $\ell-i\mapsto\ell-i+1$. If $y_i=x^{-1}$, it prescribes $\ell-i+1\mapsto\ell-i$. So all prescriptions for $x$ connect neighbouring points.
+
+  *Step 2.* Suppose that for some $x$ two prescriptions give one point $j$ two different images. These are $j-1$ and $j+1$. The image $j+1$ comes from $y_{\ell-j}=x$, and the image $j-1$ from $y_{\ell-j+1}=x^{-1}$. These two letters stand side by side in the word and are inverse to each other, which is impossible in a reduced word. Suppose that two different points have the same image $j$. The points are $j-1$ and $j+1$. The first comes from $y_{\ell-j+1}=x$ and the second from $y_{\ell-j}=x^{-1}$. This is impossible for the same reason. So the prescriptions for $x$ are an injective map from one subset of the $\ell+1$ points to another. Domain and image have the same number of points, so what is left over on both sides also has the same number of points. Hence the map can be completed to a permutation $\pi_x$. For letters $x$ that do not occur in the word let $\pi_x$ be the identity.
+
+  *Step 3.* By [[grp.free.universal-property]] there is a homomorphism $f$ from $F$ to the group of permutations of the $\ell+1$ points with $f(x)=\pi_x$ for all $x\in X$. Then $f(g)=f(y_1)\cdots f(y_\ell)$, where the last factor acts first, sends $0$ to $\ell$. As $\ell\ge1$, $f(g)$ is not the identity. The image of $f$ is a finite group and is isomorphic to the quotient of $F$ by the kernel, and $g$ is not $e$ in this quotient. $\blacksquare$
+
+  *Remarks*
+
+  For $g=aba^{-1}b^{-1}$ there are five points. The prescriptions are $1\mapsto0$ and $2\mapsto3$ for $b$, and $2\mapsto1$ and $3\mapsto4$ for $a$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.free.residually-finite
+requires:
+- atom: grp.free.reduced-words-form-a-group
+  capability: read
+  reason: The elements of the free group are the reduced words.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Permutations may be chosen freely for the letters.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Take the points $0,1,\dots,\ell$.
+  title: The prescriptions
+- id: s2
+  output: Suppose that for some $x$ two prescriptions give one point $j$ two different images.
+  title: They do not contradict each other
+  after:
+  - s1
+- id: s3
+  output: By [[grp.free.universal-property]] there is a homomorphism $f$ from $F$ to the group of permutations of
+    the $\ell+1$ points with $f(x)=\pi_x$ for all $x\in X$.
+  title: The finite group
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N2Letters/RowOfPoints.lean
+  declaration: Arche.Lessons.Next.N2Letters.RowOfPoints.free_residually_finite
+  scope: 'Every free group, on any set, finite or infinite or empty, is residually finite: each g ≠ e has an image
+    different from e in a quotient by a normal subgroup with finite quotient. The route is that of the prose: the
+    prescriptions for each letter on the points 0 to ℓ, no point with two images and no two points with one image
+    because the word is reduced, completion to a permutation by counting what is left over (the identity for a letter
+    that does not occur), the word sends 0 to ℓ, the quotient by the kernel. The remark on the prescriptions for
+    a b a^-1 b^-1 is the separate theorem `remark`.'

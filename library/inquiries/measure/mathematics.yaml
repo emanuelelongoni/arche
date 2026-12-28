@@ -1,0 +1,94 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: dots
+  place: 'Try dotrect and the chapter on counting dots'
+  claim: 'For a rectangle with the sides $a$ and $b$ parallel to the axes the number of points of the net with the width $\frac1n$ in it, divided by $n^2$, tends to $ab$. For a bounded figure with a thin border the limit exists, is additive, and does not change when the figure is moved or turned.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsMeasure1/Dots.lean
+    declaration: Arche.Lessons.Astra.ClaimsMeasure1.Dots.certificate
+    scope: "All bounded figures with thin border, using half-open grid cells. Identifies dot limits with Lebesgue area and derives additivity and rigid-motion invariance, using a determinant for rotations. Arbitrary rectangular boundary choices."
+- id: sheared
+  place: 'Try cat'
+  claim: 'A linear map of the plane that can be undone multiplies the areas of all bounded figures with a thin border by one factor. For $(x + ky, y)$ it is $1$. For stretching by $a, b > 0$ in the two directions it is $ab$, so the area of an ellipse with the half axes $a$ and $b$ is $\pi ab$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsMeasure1/Sheared.lean
+    declaration: Arche.Lessons.Astra.ClaimsMeasure1.Sheared.certificate
+    scope: "Positive common factor for each invertible real linear map, preserving bounded thin-border figures. Explicit shear and stretch factors and the ellipse image and dot-count area."
+- id: one-cut
+  place: 'The law "One cut"'
+  claim: 'For a set $A$ on the circle, whose whole length is $1$, let $p$ be the least price of covers by finitely or countably many arcs. $p(A) + p(\text{rest}) = 1$ holds exactly if for each $\varepsilon > 0$ there is a finite union $E$ of arcs with $p(A \mathbin{\triangle} E) < \varepsilon$. The sets of this kind are closed under countable unions, and $p$ adds up along each row of them without common points.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsMeasure1/Cut.lean
+    declaration: Arche.Lessons.Astra.ClaimsMeasure1.Cut.certificate
+    scope: "Identifies the price from countable arc covers with outer Haar volume on the unit circle. Proves the one-cut equivalence, countable closure and disjoint countable additivity."
+- id: circle-not-doubled
+  place: 'The law "The circle cannot be doubled", try room'
+  claim: 'The circle cannot be cut into finitely many parts $A_1, \dots, A_k, B_1, \dots, B_l$ without common points such that turned copies of the $A_i$ together make up the circle, and turned copies of the $B_j$ too. The proof only uses that $2^n > (n+1)^{k+l}$ for large $n$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsMeasure1/Circle.lean
+    declaration: Arche.Lessons.Astra.ClaimsMeasure1.Circle.certificate
+    scope: "No two groups of finitely many disjoint pieces can each cover the unit circle by rotations, even allowing overlap after rotation. Uses the eventual exponential versus polynomial bound and counts orders by multiplicities."
+- id: two-squares-disc
+  place: 'Try twosquares'
+  claim: 'Let $p$ be a prime that leaves $1$ on division by $4$, and $u^2 + 1$ divisible by $p$. The disc round $0$ with $r^2 = \frac32p$ contains a point $(x, y) \ne (0, 0)$ of the net of the points with $y \equiv ux$ modulo $p$, by Minkowski''s theorem, and then $x^2 + y^2 = p$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsMeasure1/Disc.lean
+    declaration: Arche.Lessons.Astra.ClaimsMeasure1.Disc.certificate
+    scope: "For each prime one modulo four and every allowed u, uses Minkowski with basis (1,u),(0,p) and the given open disc. Proves existence of u and the exact sum of squares."
+- id: dust
+  place: 'Try dust'
+  claim: 'From a stick of length $1$ take away the open middle piece of length $\frac14$, then from each of the $2$ rests one of length $\frac1{16}$, from each of the $4$ rests one of length $\frac1{64}$, and so on. What remains contains no interval and has the length $\frac12$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsMeasure1/Dust.lean
+    declaration: Arche.Lessons.Astra.ClaimsMeasure1.Dust.certificate
+    scope: "Iterated removal of open middle gaps of the stated lengths from the closed unit interval. The remaining closed set has measure one half, empty interior and no interval of positive length."
+- id: eight-corners
+  place: 'Try octagon'
+  claim: 'If a set on a circle costs less than an eighth of the circle, there is a regular octagon in the circle with no corner in the set. For exactly an eighth this can fail.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsMeasure1/Octagon.lean
+    declaration: Arche.Lessons.Astra.ClaimsMeasure1.Octagon.certificate
+    scope: "All subsets of the unit circle at arc-cover price below one eighth admit a regular octagon avoiding them. The half-open arc of price exactly one eighth contains exactly one vertex of every regular octagon."
+- id: whole-side
+  place: 'Try wholeside'
+  claim: 'If a rectangle is cut into finitely many rectangles with sides parallel to its own, each of which has a side of whole length, then it has a side of whole length.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsMeasure1/Side.lean
+    declaration: Arche.Lessons.Astra.ClaimsMeasure1.Side.certificate
+    scope: "Arbitrary finite axis-parallel rectangular tilings with disjoint interiors. Derives the quarter counts from geometric coverage, then applies the chessboard invariant."
+- id: close-fractions
+  place: 'Try fractions, second part'
+  claim: 'The numbers between $0$ and $1$ for which there are infinitely many fractions $\frac mq$, $q \ge 1$, with $\left|x - \frac mq\right| < \frac1{q^3}$ cost nothing.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsMeasure1/Fractions.lean
+    declaration: Arche.Lessons.Astra.ClaimsMeasure1.Fractions.certificate
+    scope: "Outer Lebesgue measure zero on the closed unit interval for infinitely many qualifying integer numerator and positive denominator pairs, with no coprimality restriction."
+- id: small-distances
+  place: 'Try distances'
+  claim: 'Let $A$ be a set on the circle that can be nearly drawn, with a length above $0$. Then there is a $\delta > 0$ such that for each $t$ with $0 < t < \delta$ there are $x$ with $x, x + t$ in $A$, and also $y$ with $y, y + t, y + 2t$ in $A$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsMeasure1/Distances.lean
+    declaration: Arche.Lessons.Astra.ClaimsMeasure1.Distances.certificate
+    scope: "For any nearly drawable set of positive arc-cover price, proves the pair and triple for each sufficiently small positive real step on the unit circle."
+- id: disc-not-doubled
+  place: 'The passage before the last chapter'
+  claim: 'Let $D$ be a disc in the plane with a positive radius. $D$ cannot be cut into finitely many parts from which motions of the plane, turning over allowed, make two discs of the same size as $D$, each point of the two discs coming from exactly one point of $D$. The parts may be any sets.'
+  lean:
+    status: open
+- id: halves-avoided
+  place: 'Still open, Which patterns must be there?'
+  claim: 'There is a set of positive length that contains no copy of the pattern $1, \frac12, \frac14, \frac18, \dots$, shifted and made larger or smaller.'
+  lean:
+    status: certified
+    path: library/evidence/outside-lean/DyadicAvoidance.lean
+    declaration: OAI.Problem310.dyadic_affine_avoidance
+    scope: "Proved in the project openai/math, not in this library, and checked here on 28 December 2026. For each real number strictly between 0 and 1, called eta, there is a compact subset of the unit interval with measure above 1 - eta in which, for every x and every s other than 0, some x + s/2^n with n at least 1 is missing. So already the pattern without its first point 1 is avoided. This one pattern only. The text reports the theorem and does not prove it."

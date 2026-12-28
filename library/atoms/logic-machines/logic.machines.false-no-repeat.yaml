@@ -1,0 +1,15 @@
+id: logic.machines.false-no-repeat
+kind: refuted-claim
+cluster: logic-machines
+status: draft
+title: Does a run stop if nothing returns?
+gist: The wrong converse of the rule that a repeated configuration means running for ever.
+body: If no configuration occurs twice in the run of a register machine, then the run stops.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.machines.system
+  capability: read
+  reason: Know what a run is and when it stops.

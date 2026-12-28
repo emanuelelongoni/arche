@@ -43,6 +43,12 @@ hypotheses:
 - hypothesis: $x,y,z$ are different from $0$ and $1$.
   used_in:
   - s2
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: Points are written as $\alpha A+\beta B+\gamma C$ with the corners of the triangle. Then $D$, $E$ and
+    $F$ each have a coordinate 0, and the determinant that decides has only two terms.
+  distance: 1
+  span: whole
 lean:
   path: lean/Arche/Lessons/PlaneGeometry/Menelaus.lean
   declaration: Arche.Lessons.PlaneGeometry.Menelaus.coordinates

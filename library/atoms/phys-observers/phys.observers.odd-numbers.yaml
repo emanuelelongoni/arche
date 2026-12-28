@@ -1,0 +1,26 @@
+id: phys.observers.odd-numbers
+kind: statement
+cluster: phys-observers
+status: draft
+title: Which progressions survive a change of the unit of time?
+gist: Among the simplest progressions only equal steps and the odd numbers look the same when intervals are joined in
+  pairs.
+body: |-
+  A body passes the positive distances $d_1,d_2,d_3,\dots$ in successive equal intervals of time. Let $S(n)=d_1+\cdots+d_n$. Suppose that the law of the distances does not depend on the interval chosen:
+  $$\frac{S(nk)}{S(k)}=\frac{S(n)}{S(1)}\qquad\text{for all }n,k\ge1.$$
+
+  (a) If $d_n=a+(n-1)x$ is an arithmetic progression, then $x=0$ or $x=2a$. So the distances are to each other as $1,1,1,\dots$ or as $1,3,5,7,\dots$
+
+  (b) If $d_n=aq^{n-1}$ is a geometric progression, then $q=1$.
+
+  (c) The progressions $1,1,1,\dots$ and $1,3,5,\dots$ have the property. So has the progression $d_n=n^p-(n-1)^p$ for every real number $p>0$.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires: []
+relations:
+- relation: illuminates
+  target: phys.observers.scale-free
+  reason: With no assumption on the kind of progression, except that no distance is negative, the sums are powers of
+    n.

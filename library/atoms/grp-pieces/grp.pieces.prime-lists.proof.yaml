@@ -1,0 +1,75 @@
+id: grp.pieces.prime-lists.proof
+kind: proof
+cluster: grp-pieces
+status: draft
+title: A group of prime order cannot act on the rest
+gist: By induction the lower part is cyclic, its automorphisms have an order prime to the top piece, so it lies
+  in the centre and the group is commutative.
+body: |-
+  *The argument*
+
+  Let $n=p_1\cdots p_k$. The cyclic group $C_n$ always has the pieces of the list, since it contains cyclic subgroups with $n/p_1$, $n/(p_1p_2)$, … elements.
+
+  *Step 1.* Let $p$ occur at least twice in the list. The group $C_p\times C_{n/p}$ has the same pieces by [[grp.series.length-additive]]. As $p$ divides $\frac np$, every element $g$ satisfies $g^{n/p}=e$. So the group is not isomorphic to $C_n$.
+
+  *Step 2.* Let $p$ and $q$ be in the list and let $p$ divide $q-1$. By [[grp.sylow.affine-group-of-order-pq]] the maps $x\mapsto ax+b$ of $\mathbb Z/q$ with $a^p=1$ form a group $F$ with $pq$ elements that is not commutative. The translations are a normal subgroup with $q$ elements. So $F\times C_{n/(pq)}$ has the pieces of the list and is not isomorphic to $C_n$.
+
+  *Step 3.* Now let (1) and (2) hold. We show by induction on $k$ that a group $G$ with these pieces is cyclic. For $k\le1$ this is clear. Let $k\ge2$, and let $M$ be the second term of a composition series, so that $G/M$ has $p$ elements for one $p$ of the list. Then $M$ has the other pieces, and the conditions hold for them. So $M$ is cyclic by induction, with $m=\frac np$ elements. The group $G$ acts on $M$ by conjugation, and $M$ acts trivially, since it is commutative. So the image of $G$ in $\operatorname{Aut}(M)$ has $1$ or $p$ elements ([[grp.homs.n-over-c]]). But $\operatorname{Aut}(M)$ has as many elements as there are units modulo $m$ ([[grp.zoo.cn-automorphisms]]). This is the product of the numbers $q-1$ over the primes $q$ that divide $m$, and by (2) it is not divisible by $p$. So the image is trivial, and $M$ lies in the centre of $G$. Then the quotient of $G$ by its centre is a quotient of $G/M$, so it is cyclic, and $G$ is commutative by [[grp.cosets.quotient-by-centre-cyclic]]. By [[grp.actions.cauchy]] there are elements of the orders $p_1,\dots,p_k$. They commute and their orders are different primes, so their product has the order $n$. So $G$ is cyclic. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.pieces.prime-lists
+requires:
+- atom: grp.series.length-additive
+  capability: apply
+  reason: It gives the pieces of a product.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: The group acts on a normal subgroup through its automorphisms.
+- atom: grp.zoo.cn-automorphisms
+  capability: apply
+  reason: The automorphisms of a cyclic group correspond to the units.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A group with a cyclic quotient by its centre is commutative.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: There is an element of each prime order.
+relations:
+- relation: uses
+  target: grp.sylow.affine-group-of-order-pq
+  reason: It gives the second group if one prime divides another one minus one.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $p$ occur at least twice in the list.
+  title: A repeated prime
+- id: s2
+  output: Let $p$ and $q$ be in the list and let $p$ divide $q-1$.
+  title: A prime that divides another one minus one
+- id: s3
+  output: Now let (1) and (2) hold.
+  title: The converse
+hypotheses:
+- hypothesis: The primes are different
+  used_in:
+  - s1
+  - s3
+  note: Otherwise a product of two cyclic groups is a second group.
+- hypothesis: No prime divides another one minus one
+  used_in:
+  - s2
+  - s3
+  note: Otherwise one piece can act on another.
+lean:
+  path: lean/Arche/Lessons/Next/N2Pieces/PrimeLists.lean
+  declaration: Arche.Lessons.Next.N2Pieces.PrimeLists.prime_lists
+  scope: 'For primes p_1, ..., p_k with k >= 0: exactly one group has these composition factors if and only if the
+    two conditions hold; the group is then cyclic with p_1...p_k elements, among all groups, finite or not. The
+    examples 3,5,17 and 5,7,13 (one group) and 3,7 (exactly two groups) are included. The three steps follow the
+    prose: C_p x C_(n/p), the affine group times a cyclic group, and the induction with the action of G on M. That
+    3,7 gives exactly two groups is not proved in the prose; it uses the certified classification of the nonabelian
+    groups of order pq. The additivity of the composition factors is TauCeti''s.'

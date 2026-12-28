@@ -1,0 +1,23 @@
+id: ana.grid.heat-implicit
+kind: statement
+cluster: ana-grid
+status: draft
+title: Asking the neighbours at the end of the step
+gist: If the new values are used for the exchange with the neighbours, one has to solve a system of equations, and then
+  every step size is safe.
+body: |-
+  Let $N\ge1$ and $s>0$. Write the places of a ring as remainders modulo $N$. For real numbers $v_j$ with $j\in\mathbb Z/N$ consider the equations
+  $$w_j-s\,(w_{j+1}-2w_j+w_{j-1})=v_j\qquad(j\in\mathbb Z/N).$$
+
+  (a) They have exactly one solution $w$, and $\min_iv_i\le w_j\le\max_iv_i$ for all $j$.
+
+  (b) Let $h,k>0$ and $s=\frac k{h^2}$. Let $u(x,t)$ for $x\in\mathbb R$, $0\le t\le T$ satisfy $u_t=u_{xx}$ and $u(x+Nh,t)=u(x,t)$, with continuous partial derivatives $u_{tt}$ and $u_{xxxx}$ that are at most $M$ in absolute value. Begin with $w^0_j=u(jh,0)$ and let $w^{n+1}$ be the solution for $v=w^n$. Then for $nk\le T$
+  $$|w^n_j-u(jh,nk)|\le nk\,M\Bigl(\frac k2+\frac{h^2}{12}\Bigr).$$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.grid.heat-steps
+  capability: read
+  reason: The same law with the old values.

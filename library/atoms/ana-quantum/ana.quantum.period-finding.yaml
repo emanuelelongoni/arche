@@ -1,0 +1,37 @@
+id: ana.quantum.period-finding
+kind: statement
+cluster: ana-quantum
+status: draft
+title: Finding a period with one measurement
+gist: The Fourier transform of a periodic state is concentrated near the multiples of one over the period, and a
+  measurement there reveals the period.
+body: |-
+  (Shor) Let $n\ge15$, let $f:\mathbb Z\to S$ be a function with values in a finite set $S$, and let $1\le r<n$ be such that $f(x)=f(x')$ if and only if $x\equiv x'$ modulo $r$. Let $N=2^\ell$ with $n^2\le N$. Let $H$ be the space with the orthonormal basis $e_x\otimes g_s$, where $0\le x<N$ and $s\in S$. Let $\Phi$ be the unitary map $\Phi e_x=\frac1{\sqrt N}\sum_ye^{2\pi ixy/N}e_y$ of the first factor.
+
+  Start with the unit vector
+  $$v=\frac1{\sqrt N}\sum_{x=0}^{N-1}e_x\otimes g_{f(x)},$$
+  apply $\Phi$ to the first factor, and measure the first factor in the basis $(e_y)$. The outcome is a number $y$ with $0\le y<N$.
+
+  (a) With a probability of at least $\dfrac{\varphi(r)}{3r}$ there is an integer $s$ without a common prime divisor with $r$ such that $0\le s<r$ and
+  $$\Bigl|\frac yN-\frac sr\Bigr|\le\frac1{2N}.$$
+  Here $\varphi$ is Euler's function, the number of the $s$ with $0\le s<r$ that have no common prime divisor with $r$, and $\varphi(1)=1$.
+
+  (b) If this happens, $\frac sr$ is the only fraction with a positive denominator less than $n$ whose distance from $\frac yN$ is at most $\frac1{2N}$. So $y$, $N$ and $n$ determine $r$.
+
+  *How the fraction is found*
+
+  By a theorem of Legendre, quoted here, each fraction $\frac sr$ in lowest terms with $\bigl|\frac yN-\frac sr\bigr|<\frac1{2r^2}$ is a convergent of the continued fraction of $\frac yN$. So it is found by the algorithm of Euclid for $y$ and $N$. A few repetitions are enough, since $\frac{\varphi(r)}r$ decreases at most like $\frac1{\ln\ln r}$, which is also quoted.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.quantum.state
+  capability: apply
+  reason: Compute the probabilities of the outcomes of a measurement.
+- atom: ana.quantum.fourier-gates
+  capability: read
+  reason: Know the Fourier transform as a unitary map.
+parts:
+- id: how-the-fraction-is-found
+  title: How the fraction is found

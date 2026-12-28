@@ -1,0 +1,32 @@
+id: x.top.fixed.cosine-key
+kind: problem
+cluster: top-fixed
+status: draft
+title: The key with cos on it
+gist: Whoever presses the cosine key again and again ends at the same number, and the derivative tells how many
+  presses give one more digit.
+body: |-
+  Enter any real number in a calculator and press the cosine key again and again, with angles in radians.
+
+  (a) Show that $\cos$ has exactly one fixed point $p$ in $\mathbb R$.
+
+  (b) Show that every start leads to $p$.
+
+  (c) Suppose that no number on the way is equal to $p$. The point is $p\approx0.739$. About how many presses does one more correct decimal digit cost in the long run, and do the numbers approach $p$ from one side?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: top.fixed.multiplier
+  capability: apply
+  reason: Compare the errors of two successive steps.
+- atom: ana.deriv.mean-value
+  capability: apply
+  reason: Bound a difference of two values by the derivative.
+exercises:
+- atom: top.fixed.multiplier
+  capability: apply
+cue: named
+difficulty:
+- coordination

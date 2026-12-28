@@ -1,0 +1,26 @@
+id: chem.shapes.octahedron
+kind: statement
+cluster: chem-shapes
+status: draft
+title: Two equal changes on an octahedron
+gist: The six corners of an octahedron allow two forms with two equal changes and two with three.
+body: |-
+  Let the six places be the corners of a regular octahedron.
+
+  (a) With two equal changes there are two forms: the changed places are neighbours, or they are opposite.
+
+  (b) With three equal changes there are two forms: two of the changed places are opposite, or no two of them are.
+
+  (c) None of these forms is handed, so the numbers are the same with and without mirror images.
+source:
+  path: docs/proposals/chemistry/README.md
+  original: true
+references: []
+requires:
+- atom: chem.shapes.mirror
+  capability: apply
+  reason: A form fixed by a reflection is not handed.
+relations:
+- relation: contrasts-with
+  target: chem.shapes.third-change
+  reason: On a ring of six there are three forms in both cases.

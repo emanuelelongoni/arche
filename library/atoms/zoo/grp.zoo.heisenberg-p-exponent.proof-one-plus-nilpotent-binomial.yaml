@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A of the power formula: one plus a nilpotent matrix.**
+  **Proof of the power formula: one plus a nilpotent matrix.**
 
   *Idea.* Write $U(a, b, c) = I + N$ with $N$ strictly upper triangular. Then $N^3 = 0$ and $I$ commutes with $N$, so the binomial theorem for $(I + N)^n$ stops after three terms.
 
@@ -42,3 +42,8 @@ requires:
 - atom: grp.zoo.d4-realisations
   capability: apply
   reason: The binary matrix group identifies the exceptional case.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooSmallNonabelianSemidirectProducts1/Powers.lean
+  declaration: Arche.Lessons.Astra.ZooSmallNonabelianSemidirectProducts1.Powers.onePlusNilpotentBinomial
+  scope: Expand I + N using N cubed zero. All n, odd prime orders and exponent, p = 2 orders, counts and dihedral
+    isomorphism.

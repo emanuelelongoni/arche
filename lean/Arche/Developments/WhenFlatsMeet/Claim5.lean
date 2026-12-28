@@ -73,6 +73,17 @@ theorem sup_eq_top [FiniteDimensional K V] {U W : Submodule K V}
 
 end Room
 
+/-- If every flat with the direction `U` meets every flat with the direction `W`, then `U + W` is
+everything: a shift `v` leads from `P` to `P + v`, and the flats through these points meet. -/
+theorem sup_eq_top_of_meet {K V X : Type*} [Field K] [AddCommGroup V] [Module K V] [AddTorsor V X]
+    {U W : Submodule K V} (h : ∀ P Q : X, (flat P U ∩ flat Q W).Nonempty) : U ⊔ W = ⊤ := by
+  refine eq_top_iff.2 fun v _ => ?_
+  obtain ⟨P⟩ : Nonempty X := inferInstance
+  obtain ⟨R, ⟨u, hu, e⟩, w, hw, e'⟩ := h P (v +ᵥ P)
+  rw [e, vadd_vadd] at e'
+  have hv : v = u + -w := by rw [vadd_right_cancel P e']; abel
+  exact hv ▸ Submodule.add_mem_sup hu (W.neg_mem hw)
+
 /-- The claim `m5`. -/
 theorem certificate :
     -- the tracks `(t, t)` and `(6 - t, 2t)` cross in the single point `(4, 4)`
@@ -95,6 +106,10 @@ theorem certificate :
       -- if `U + W = V`, any two flats with the directions `U` and `W` meet
       (U ⊔ W = ⊤ → ∀ (X : Type*) [AddTorsor V X] (P Q : X),
         (flat P U ∩ flat Q W).Nonempty) ∧
+      -- and this is the exact condition: `U + W = V` if and only if every flat with the direction
+      -- `U` meets every flat with the direction `W`
+      (∀ (X : Type*) [AddTorsor V X],
+        U ⊔ W = ⊤ ↔ ∀ P Q : X, (flat P U ∩ flat Q W).Nonempty) ∧
       -- dimension 2: two lines with different directions
       (finrank K V = 2 → finrank K U = 1 → finrank K W = 1 → U ≠ W → U ⊔ W = ⊤) ∧
       -- dimension 3: a plane and a line whose direction is not contained in that of the plane
@@ -121,7 +136,8 @@ theorem certificate :
     simp only [Prod.mk.injEq] at h
     linarith [h.1, h.2.1, h.2.2]
   · intro K V _ _ _ U W
-    refine ⟨fun h X _ P Q => meet_of_sup_eq_top P Q h, fun hV hU hW hne => ?_,
+    refine ⟨fun h X _ P Q => meet_of_sup_eq_top P Q h,
+      fun X _ => ⟨fun h P Q => meet_of_sup_eq_top P Q h, sup_eq_top_of_meet⟩, fun hV hU hW hne => ?_,
       fun hV hU hW h => ?_, fun hV hU hW hne => ?_, fun hV hU hW h => ?_⟩
     all_goals have : FiniteDimensional K V := .of_finrank_pos (by omega)
     · exact sup_eq_top (by omega) fun h => hne (Submodule.eq_of_le_of_finrank_eq h (by omega))

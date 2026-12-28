@@ -1,0 +1,21 @@
+id: comb.disorder.three-in-row
+kind: statement
+cluster: comb-disorder
+status: draft
+title: Nine numbers in two colours
+gist: If the numbers from 1 to 9 are coloured with two colours, three equally spaced ones have the same colour,
+  and for 8 numbers this can be avoided.
+body: If the numbers $1,\ldots,9$ are coloured red and blue, there are $a\ge1$ and $d\ge1$ such that $a$, $a+d$
+  and $a+2d$ have the same colour and $a+2d\le9$. For the numbers $1,\ldots,8$ this is false.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.van-der-waerden
+  capability: compare
+  reason: This is the first case that is not obvious, with the exact number.
+relations:
+- relation: specialises
+  target: comb.ramsey.van-der-waerden
+  reason: Three terms and two colours.

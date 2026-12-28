@@ -14,7 +14,7 @@ This is the working form of the gluing contract (second draft, in [docs/vision/g
 
 Rules for the body:
 
-- **No reference to position or to a page.** No "above", "below", "Exercise 6", "the previous proof". Mention another atom only as `[[atom-id]]`, which the reader shows as that atom's title. In an atom with a `title`, every such reference must resolve.
+- **No reference to position or to a page.** No "above", "below", "Exercise 6", "the previous proof". Mention another atom only as `[[atom-id]]`, which the reader shows as that atom's title. Where a theorem has several proofs, call each by its established name if it has one or by what it does ("the counting proof"), never "Proof A" or "Proof B". In an atom with a `title`, every such reference must resolve.
 - **A statement names its hypotheses before its conclusion.**
 - **A list is set as a list**, with (a), (b), (c) each on its own line.
 - **A proof has one `$\blacksquare$`, where its argument ends.** Only a last part `remarks` may follow it.
@@ -28,11 +28,13 @@ Rules for the body:
 |---|---|---|
 | `steps` | The steps in order: `id`, an optional `title`, and `output`, which is a statement of what the step establishes, not a description of activity. `after` lists the steps it depends on. In the body a step begins `*Step n.*` followed by the sentence saying what it establishes. | IDs unique; `after` names earlier steps. |
 | `hypotheses` | Each hypothesis of the statement proved, with `used_in`: the steps whose own argument uses it, directly or through a result the step cites. A hypothesis that is not used has `used_in: []` and a `note` saying so. | Steps exist; an unused hypothesis has a note. Needs `steps`. |
-| `techniques` | Each technique used: `atom`, `citation`, and `span`, which is `whole`, one step `[s3]`, or a range `[s1, s3]`. Spans may nest and overlap. | A span names real steps and a technique atom. |
+| `techniques` | Each technique the proof turns on: `atom`; `citation`, a sentence that says what plays which part here; `distance`, from 1 (a model of the technique) to 3 (the likeness must be looked for); and `span`, which is `whole`, one step `[s3]`, or a range `[s1, s3]`. Spans may nest and overlap. The rules are in [techniques/README.md](techniques/README.md). | A span names real steps and a technique atom; `distance` is 1, 2 or 3. |
 
 The usual parts of a proof are `idea`, `argument` and, where there is something to say, a last part `remarks` (what the proof did not use, how it compares with another, what it leaves open), which comes after the square. Step ids follow the order of the body, and a note or citation names a step by its id. A comparison may end with a part `reach`, with the title "How far it reaches", which says what else the idea proves; a part `stops`, "Where it stops", may follow it. The theorem's page shows both as a section of its own, and the rest of the comparison folded. A solution opens with a part `answer` that states the answer to every part of its problem; the argument follows.
 
 ## Techniques
+
+What a technique is, when it earns a page, and the form of the page: [techniques/README.md](techniques/README.md).
 
 | Field | What it holds | Checked |
 |---|---|---|
@@ -93,7 +95,7 @@ hypotheses:
   - {hypothesis: H is a subgroup of G, used_in: [s2]}
   - {hypothesis: G is finite, used_in: [], note: Not assumed; the argument never counts.}
 techniques:
-  - {atom: tech.translate-to-the-identity, citation: Step 1, span: [s1]}
+  - {atom: tech.translate-to-the-identity, citation: "Multiplying by $a^{-1}$ turns the coset $aH$ into $H$, where the question is easy.", distance: 1, span: [s1]}
 ```
 
 Checks are not atoms of the catalogue. They are stored with their development; see [developments/README.md](developments/README.md).

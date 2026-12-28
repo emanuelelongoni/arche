@@ -1,0 +1,19 @@
+id: logic.complexity.travelling-salesman
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Without the triangle inequality no factor can be guaranteed
+gist: A fast method whose round trips are at most a fixed number of times too long would solve every problem whose
+  solutions can be checked quickly.
+body: |-
+  For $n\ge3$ towns let a positive integer $d(i,j)=d(j,i)$ be given for all $i\ne j$, the *distance*. No further condition is made; in particular $d(i,k)\le d(i,j)+d(j,k)$ is not required. A *round trip* visits each town once and returns to the start, and its length is the sum of its $n$ distances. Let $m(d)$ be the smallest length.
+
+  Let $c\ge1$ be a number. If there is a method that finds in polynomial time for all such $d$ a round trip of a length of at most $c\cdot m(d)$, then $\mathbf P=\mathbf{NP}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.hamilton-cycle
+  capability: read
+  reason: Know the problem that is hidden in the distances.

@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof B: a subgroup of order $8$ exists and has no room to be anything else.**
+  **Proof: a subgroup of order $8$ exists and has no room to be anything else.**
 
   *Idea.* A Sylow $2$-subgroup has order $8$ and must consist of elements of $2$-power order, of which there are exactly eight; so it is unique, hence normal, and the counts inside it force $Q_8$.
 
@@ -47,3 +47,8 @@ requires:
 - atom: grp.zoo.q8-generators
   capability: apply
   reason: The generators satisfy the quaternion presentation, identifying the subgroup.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooMatrixGroupsOverSmallFields2/Quaternion.lean
+  declaration: Arche.Lessons.Astra.ZooMatrixGroupsOverSmallFields2.Quaternion.counting
+  scope: Sylow existence and counts force the unique normal subgroup of order eight, and the index two argument
+    derives the quaternion relations and isomorphism.

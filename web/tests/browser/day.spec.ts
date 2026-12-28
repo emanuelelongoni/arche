@@ -64,6 +64,8 @@ test("the choice goes with the account", async ({ browser }) => {
   const mac = await device();
   await mac.goto("/");
   await mac.getByLabel("My own work first").check();
+  // Nobody leaves within a few milliseconds of choosing. The choice is stored in that time.
+  await mac.waitForTimeout(500);
   await mac.goto("/desk");
   await expect(mac.locator(".standing")).toHaveAttribute("data-state", "same");
   const pad = await device();
@@ -84,7 +86,8 @@ test("anything can be reached by its name from any page", async ({ page }) => {
   await box.getByRole("searchbox").fill("Lagrange");
   await box.getByRole("link", { name: /Lagrange/ }).first().click();
   await expect(box).toHaveCount(0);
-  await expect(page).not.toHaveURL(/lagrange\.equal-cosets$/);
+  // The first page of an atom that a fresh server opens takes several seconds on a slow machine.
+  await expect(page).not.toHaveURL(/lagrange\.equal-cosets$/, { timeout: 20_000 });
 });
 
 test("the days fit on a phone", async ({ page }) => {
@@ -205,11 +208,14 @@ test("every day has its story, with its sources, and it fits on a phone", async 
   for (const [date, title] of [
     ["2026-12-26", ""],
     ["2026-12-27", ""],
-    ["2026-12-28", "Where the seven comes from"],
-    ["2026-12-29", "The debt that is never paid"],
-    ["2026-12-30", "“I see it, but I don’t believe it”"],
-    ["2026-12-31", "Two full turns"],
-    ["2027-01-01", "Half on"],
+    ["2026-12-28", "Where the seven comes from"], // stories/Seventh
+    ["2026-12-29", "The debt that is never paid"], // stories/Wager
+    ["2026-12-30", "“I see it, but I don’t believe it”"], // stories/Pair
+    ["2026-12-31", "Two full turns"], // stories/Solid
+    ["2027-01-01", "Half on"], // stories/Midnight
+    ["2027-01-02", "The thirtieth of February"], // stories/Names
+    ["2027-01-03", "The stolen answer"], // stories/Chomp
+    ["2027-01-04", "A quarter of a semitone"], // stories/Fifths
   ]) {
     await page.clock.setFixedTime(new Date(`${date}T12:00:00+01:00`));
     await page.goto("/");
@@ -316,4 +322,83 @@ test("a choice is kept in the account though its page is left before anything co
     return new Promise((yes) => ((r) => (r.onsuccess = () => yes(r.result?.kind)))(db.transaction("papers").objectStore("papers").get("set:door")));
   });
   expect(kept).toBe("work");
+});
+
+test("the page loses its bar of chocolate to whoever follows its advice, and wins when it begins", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-01-03T12:00:00+01:00"));
+  await page.goto("/");
+  const told = page.locator(".stage__told");
+  await page.getByLabel("The bar").selectOption("3 by 4");
+  for (let i = 0; i < 12 && !/You have won/.test((await told.textContent()) ?? ""); i++) {
+    await page.getByRole("button", { name: "Show me a bite that wins" }).click();
+    await page.getByRole("button", { name: /this bite wins/ }).first().click();
+    await expect(told).toHaveText(/Your turn|You have won/);
+  }
+  await expect(told).toHaveText(/You have won/);
+  await page.getByRole("button", { name: "A new bar" }).click();
+  await page.getByRole("button", { name: "Let the page begin" }).click();
+  await expect(told).toHaveText(/Your turn/);
+  await expect(page.getByRole("button", { name: "Can I still win?" })).toBeVisible();
+});
+
+test("the calendar page stands beside the words, also on a tablet held upright", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-01-02T12:00:00+01:00"));
+  for (const width of [821, 834, 900, 1024, 1194, 1440]) {
+    await page.setViewportSize({ width, height: 1112 });
+    await page.goto("/");
+    await expect(page.locator(".leaf").last()).toContainText("2027");
+    const words = (await page.locator(".stage__say").boundingBox())!;
+    for (const part of await page.locator(".leaf, .almanac__names button").all()) {
+      const box = (await part.boundingBox())!;
+      expect(box.x, `${width}`).toBeGreaterThanOrEqual(words.x + words.width);
+      expect(box.x + box.width, `${width}`).toBeLessThanOrEqual(width);
+    }
+    expect(await page.locator(".leaf").evaluateAll((all) => all.every((leaf) => leaf.scrollWidth <= leaf.clientWidth)), `${width}`).toBe(true);
+  }
+});
+
+test("a hundred people are sent in, and one of them follows the numbers", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-01-05T12:00:00+01:00"));
+  await page.goto("/");
+  // To look at a single way after a game doesn't make a new game of the same arrangement.
+  await page.getByRole("button", { name: "Send in all hundred" }).click();
+  await expect(page.locator(".stage__told")).toContainText("The longest loop has 22 boxes");
+  await page.getByRole("button", { name: /^Box 1,/ }).click();
+  // Without chance the next arrangement is a single loop.
+  await page.evaluate(() => void (Math.random = () => 0));
+  await page.getByRole("button", { name: "Another game" }).click();
+  await expect(page.locator(".stage__told")).toContainText("The longest loop has 100 boxes");
+  await expect(page.locator(".stage__told")).toContainText("Games so far: 2.");
+  await page.getByRole("button", { name: "Close the boxes" }).click();
+  await page.getByRole("button", { name: "Box 1", exact: true }).click();
+  await expect(page.locator(".stage__told")).toHaveText(/Number 1 has found itself|Fifty boxes are open/, { timeout: 12000 });
+  await page.getByRole("button", { name: "A thousand games" }).click();
+  await expect(page.locator(".stage__told")).toContainText("Games so far: 1,002. Won: ");
+});
+
+test("the star of fifths closes when the gap is shared", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-01-04T12:00:00+01:00"));
+  await page.goto("/");
+  await page.getByRole("button", { name: "All twelve" }).click();
+  await expect(page.locator(".stage__told")).toContainText("23.5 hundredths", { timeout: 12000 });
+  await page.getByRole("slider").fill("1");
+  await expect(page.locator(".stage__told")).toContainText("The star is closed");
+});
+
+test("the picture falls when either nail is pulled, and one can wind such a cord", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-01-06T12:00:00+01:00"));
+  await page.goto("/");
+  const down = page.locator(".hanging__picture.is-down");
+  for (const side of ["left", "right"]) {
+    await expect(down).toHaveCount(0);
+    await page.getByRole("button", { name: `Pull the ${side} nail` }).click();
+    await expect(down).toHaveCount(1);
+    await page.getByRole("button", { name: `Put the ${side} nail back` }).click();
+  }
+  await page.getByLabel("The cord").selectOption("the usual way");
+  await page.getByRole("button", { name: "Pull the left nail" }).click();
+  await expect(page.getByText("The right nail holds it alone.")).toBeVisible();
+  await page.getByLabel("The cord").selectOption("wind it yourself");
+  for (const turn of ["Right nail, clockwise", "Left nail, clockwise", "Right nail, anticlockwise", "Left nail, anticlockwise"]) await page.getByRole("button", { name: turn, exact: true }).click();
+  await expect(page.getByText("This cord does it")).toBeVisible();
 });

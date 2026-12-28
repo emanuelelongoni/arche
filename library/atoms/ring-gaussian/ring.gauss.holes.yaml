@@ -1,0 +1,20 @@
+id: ring.gauss.holes
+kind: statement
+cluster: ring-gaussian
+status: draft
+title: Discs without Gaussian primes
+gist: For every radius there is a disc in the plane that contains no Gaussian prime.
+body: For every real number $R>0$ there is a Gaussian integer $w$ such that no Gaussian prime $z$ satisfies $|z-w|\le
+  R$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.gauss.language
+  capability: read
+  reason: Gaussian primes are the prime elements among the grid points.
+relations:
+- relation: illuminates
+  target: nt.primes.gaps
+  reason: The same is true on the number line, with intervals in place of discs.

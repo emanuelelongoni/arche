@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof B of the theorem on $p$-subgroups, over a finite field: conjugate into a Sylow subgroup.**
+  **Proof of the theorem on $p$-subgroups, over a finite field: conjugate into a Sylow subgroup.**
 
   *Idea.* Over $\mathbb{F}_q$ the group $U_n(\mathbb{F}_q)$ is already a Sylow $p$-subgroup, and the Sylow theorems put every $p$-subgroup inside a conjugate of it.
 
@@ -53,3 +53,8 @@ requires:
   capability: apply
   reason: Embed a finite group of prime-power order via permutation matrices before conjugating into unitriangular
     form.
+lean:
+  path: lean/Arche/Lessons/Astra/LinearUnitriangularAndHeisenberg1/Fixed.lean
+  declaration: Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Fixed.finite_field
+  scope: For positive dimension over finite fields of characteristic p uses Sylow containment and conjugacy, the
+    first column, and translated flags. Includes embedding via Cayley and permutation matrices.

@@ -78,15 +78,17 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '"What the code has and the pair has not", the margin note and "Reading the sets"'
-  claim: 'For sets of elements of any type, {{m},{m,n}} = {{m''},{m'',n''}} iff m = m'' and n = n''; m is the only thing
-    that belongs to every element of k, and the things that belong to some element are m and n. With 0 the empty set, 1
-    = {0}, 2 = {0,1}: k(0,1) = {1,2}.'
+  claim: >-
+    For sets of elements of any type, {{m},{m,n}} = {{m'},{m',n'}} iff m = m' and n = n'; m is the only thing that
+    belongs to every element of k, and the things that belong to some element are m and n. With 0 the empty set, 1
+    = {0}, 2 = {0,1}: k(0,1) = {1,2}. And k(0,0) = {{0}} = {1}, of which 0 is not an element.
   lean:
     path: lean/Arche/Developments/OneNumber/Claim6.lean
     declaration: Arche.Developments.OneNumber.Claim6.certificate
-    scope: The whole claim. The equality of codes and the reading of m and n are proved for elements of any type. The equality
-      of codes is also proved where everything is a set, in Mathlib's model of Zermelo-Fraenkel set theory, and there k(0,
-      1) = {1, 2} is computed.
+    scope: >-
+      The whole claim. The equality of codes and the reading of m and n are proved for elements of any type. The
+      equality of codes is also proved where everything is a set, in Mathlib's model of Zermelo-Fraenkel set
+      theory, and there k(0, 1) = {1, 2} is computed. The case k(0,0) is proved in the same model.
     status: certified
     axioms:
     - propext
@@ -94,7 +96,7 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
-  place: '"For the remainders modulo 6 as codes"'
+  place: The pause "Take the remainders modulo 6 as codes"
   claim: The remainders modulo 6 with the remainders modulo 2 and modulo 3 are a pairing scheme for Z/2 and Z/3, and the
     operation on the codes that adds entry by entry is the addition modulo 6.
   lean:

@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof B of part 4: sort the word and count the swaps.**
+  **Proof of part 4: sort the word and count the swaps.**
 
   *Idea.* $(xy)^m$ is the word $xyxy \cdots xy$. Sort it into $x^m y^m$ by swapping adjacent letters $yx$ into $xy$; each swap costs one central factor $[y, x]$, and the number of swaps needed is the number of pairs "a $y$ to the left of an $x$", which is $0 + 1 + \cdots + (m - 1)$.
 
@@ -31,5 +31,11 @@ annotations:
 requires:
 - atom: grp.solvable.commutator
   capability: apply
-  reason: With c equal to the central commutator [y,x], replacing one adjacent yx by xy contributes a
-    factor of c.
+  reason: With c equal to the central commutator [y,x], replacing one adjacent yx by xy contributes a factor of
+    c.
+lean:
+  path: lean/Arche/Lessons/PGroups/ClassTwoCommutators.lean
+  declaration: Arche.Lessons.PGroups.ClassTwoCommutators.sortTheWord
+  scope: The formula for the m-th power of xy with m at least 0, which is the statement this proof is attached to.
+    Words are lists of two letters; as in the prose, the alternating word has m(m-1)/2 inversions, each swap of
+    adjacent letters removes one inversion and costs one commutator, and a word without inversions is sorted.

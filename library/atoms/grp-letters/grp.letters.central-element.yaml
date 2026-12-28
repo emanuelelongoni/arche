@@ -1,0 +1,55 @@
+id: grp.letters.central-element
+kind: proof
+cluster: grp-letters
+status: draft
+title: A free group with a central element
+gist: The centraliser of an element is a free group in whose centre the element lies, so it has rank one, and a
+  generator of it is the root.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $g\ne e$, and let $C$ be the centraliser of $g$ in $F$. By [[grp.free.nielsen-schreier]] $C$ is free. It is not trivial, and $g$ lies in its centre. By [[grp.free.free-group-small-rank]] a free group of rank at least $2$ has trivial centre. So $C$ has rank $1$, that is, $C$ is infinite cyclic. Let $t$ be a generator.
+
+  *Step 2.* We have $g=t^k$ with $k\ne0$. After replacing $t$ by $t^{-1}$ if necessary, $k\ge1$. If $t=h^m$ with $m\ge2$, then $h$ commutes with $t$ and so with $g$. So $h\in C$, say $h=t^j$, and $t=t^{jm}$. As $t$ has infinite order, $jm=1$, which is impossible for $m\ge2$. So $t$ is not a proper power. By part 1 of [[grp.free.roots-in-free-groups]] the root $r$ of $g$ is unique, so $r=t$ and $C=\langle r\rangle$.
+
+  *Step 3.* Let $u,v\ne e$ have the roots $r$ and $s$. If $u$ and $v$ commute, then $v\in\langle r\rangle$ by Step 2. So $v=r^j$ with $j\ne0$, that is, $v$ is a power with positive exponent of $r$ or of $r^{-1}$. Neither is a proper power, so $s=r$ or $s=r^{-1}$. Conversely, if $s=r^{\pm1}$, then $u$ and $v$ are powers of $r$ and commute. This is consequence 1. On the elements other than $e$ the relation that one root is the other or its inverse is an equivalence relation, and by consequence 1 it is the relation of commuting. This is consequence 2. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.free.centralisers-cyclic
+requires:
+- atom: grp.free.nielsen-schreier
+  capability: apply
+  reason: The centraliser is free.
+- atom: grp.free.free-group-small-rank
+  capability: apply
+  reason: From rank two on the centre is trivial, and rank one means infinite cyclic.
+- atom: grp.free.roots-in-free-groups
+  capability: apply
+  reason: The root of an element is unique.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $g\ne e$, and let $C$ be the centraliser of $g$ in $F$.
+  title: The centraliser is infinite cyclic
+- id: s2
+  output: We have $g=t^k$ with $k\ne0$.
+  title: The generator is the root
+  after:
+  - s1
+- id: s3
+  output: Let $u,v\ne e$ have the roots $r$ and $s$.
+  title: The two consequences
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Next/N2Letters/CentralElement.lean
+  declaration: Arche.Lessons.Next.N2Letters.CentralElement.centralisers_cyclic
+  scope: 'The complete theorem on centralisers with both consequences: the centraliser of g is the set of the powers
+    of its root and is isomorphic to the integers. The proof follows Steps 1 to 3 through the centre of the centraliser.
+    The Nielsen–Schreier theorem and the trivial centre in rank at least 2 come from Mathlib. The existence and
+    uniqueness of the root come from TauCeti, whose own proof uses centralisers, unlike the proof cited in the prose;
+    the theorems of both libraries on centralisers are not used in this file.'

@@ -1,0 +1,36 @@
+# Two reasons for the right angle at -2i. Every strut is a true dependence.
+alt: >-
+  At the top the parabolas cross at a right angle in minus 2i. Two reasons lead there. On the left the two directions are calculated, 2 plus 2i and i times 2 plus 2i. On the right the second line is turned by a half turn, and then it meets the first line in 1 minus i at a right angle. Both rest on the statement that a small step h at z becomes nearly the step 2z times h. The right one also rests on the equation that minus z and z have the same square.
+caption: 'Two reasons for one right angle. The left one calculates both directions. The right one sees that $-2i$ comes from a crossing of two lines, too.'
+height: {wide: 520, narrow: 580}
+ground: {wide: 375, narrow: 412}
+rooms:
+  goal:
+    text: 'The parabolas cross at<br>a right angle in $-2i$'
+    wide: [50, 76, 38, 92]
+    narrow: [50, 78, 66, 100]
+    tone: goal
+  count:
+    text: 'The directions are<br>$2 + 2i$ and $i(2 + 2i)$'
+    wide: [24, 250, 33, 96]
+    narrow: [25, 270, 46, 112]
+  turn:
+    text: 'The second line,<br>after a half turn,<br>meets the first<br>in $1 - i$'
+    wide: [76, 250, 33, 124]
+    narrow: [76, 270, 43, 112]
+  step:
+    text: 'A small step $h$<br>becomes nearly $2zh$'
+    wide: [36, 460, 38, 106]
+    narrow: [32, 506, 50, 124]
+    tone: ground
+  same:
+    text: '$(-z)^2 = z^2$'
+    wide: [82, 460, 24, 100]
+    narrow: [81, 506, 32, 116]
+    tone: ground
+struts:
+  - [step, count, 14, 0]
+  - [step, turn, 14, 0]
+  - [same, turn, 14, 0]
+  - [count, goal, 14, 0]
+  - [turn, goal, 14, 0]

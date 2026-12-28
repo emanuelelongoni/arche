@@ -84,7 +84,11 @@ theorem certificate :
     -- there is no whole number between 0 and 1, so `e` is not a fraction
     (¬ ∃ z : ℤ, (0 : ℝ) < z ∧ (z : ℝ) < 1) ∧
     (∀ (p : ℤ) (q : ℕ), 1 ≤ q → Real.exp 1 ≠ p / q) ∧
-    Irrational (Real.exp 1) := by
+    Irrational (Real.exp 1) ∧
+    -- and no fraction `a/b` is like that: from `m = b` on the sums, whose denominator is `m!`, are
+    -- closer to `e` than any fraction with the denominator `m!` can come to `a/b` without being `a/b`
+    (∀ (a : ℤ) (b : ℕ), 1 ≤ b → ∀ m : ℕ, b ≤ m → ∀ u : ℤ, (u : ℝ) / (m ! : ℝ) ≠ a / b →
+      0 < Real.exp 1 - s m ∧ Real.exp 1 - s m < |(u : ℝ) / (m ! : ℝ) - a / b|) := by
   have A (q : ℕ) (hq : 1 ≤ q) : (∃ z : ℤ, (z : ℝ) = (q ! : ℝ) * s q) ∧
       0 < (q ! : ℝ) * Real.exp 1 - (q ! : ℝ) * s q ∧
       (q ! : ℝ) * Real.exp 1 - (q ! : ℝ) * s q < 1 / q ∧ (1 / q : ℝ) ≤ 1 := by
@@ -117,8 +121,26 @@ theorem certificate :
     obtain ⟨-, z, hz⟩ := B p q hq h
     obtain ⟨-, lo, hi, le⟩ := A q hq
     exact C ⟨z, hz ▸ lo, hz ▸ hi.trans_le le⟩
-  refine ⟨A, B, C, D, ?_⟩
-  rintro ⟨r, hr⟩
-  exact D r.num r.den r.den_pos (by rw [← hr]; exact_mod_cast (Rat.num_div_den r).symm)
+  refine ⟨A, B, C, D, ?_, ?_⟩
+  · rintro ⟨r, hr⟩
+    exact D r.num r.den r.den_pos (by rw [← hr]; exact_mod_cast (Rat.num_div_den r).symm)
+  · intro a b hb m hm u hu
+    obtain ⟨lo, hi⟩ := missing m (hb.trans hm)
+    refine ⟨lo, hi.trans_le ?_⟩
+    have b0 : (0 : ℝ) < b := by exact_mod_cast hb
+    have f0 : (0 : ℝ) < m ! := by positivity
+    have bm : (b : ℝ) ≤ m := by exact_mod_cast hm
+    -- the difference is a whole number divided by `m! b`, and this whole number is not `0`
+    have e : (u : ℝ) / (m ! : ℝ) - a / b = ((u * b - a * m ! : ℤ) : ℝ) / (m ! * b) := by
+      push_cast
+      field_simp
+    have z : u * b - a * m ! ≠ 0 := by
+      intro z
+      rw [← sub_ne_zero, e, z] at hu
+      simp at hu
+    have one : (1 : ℝ) ≤ |((u * b - a * m ! : ℤ) : ℝ)| := by
+      exact_mod_cast Int.one_le_abs z
+    rw [e, abs_div, abs_of_pos (mul_pos f0 b0), one_div_mul_one_div]
+    gcongr
 
 end Arche.Developments.TheGenerousBank.Claim5

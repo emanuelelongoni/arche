@@ -1,0 +1,25 @@
+id: fld.power.larger-base
+kind: statement
+cluster: fld-power
+status: draft
+title: How an irreducible polynomial falls apart over a larger finite field
+gist: Over the field of degree m an irreducible polynomial of degree n becomes a product of equally large factors,
+  as many as the greatest common divisor of m and n.
+body: |-
+  Let $F\subseteq F'$ be finite fields with $q$ and $q^m$ elements. Let $f\in F[X]$ be monic and irreducible of degree $n$, and let $g$ be the greatest common divisor of $m$ and $n$.
+
+  In $F'[X]$ the polynomial $f$ is the product of $g$ different monic irreducible polynomials, each of degree $\frac ng$.
+
+  In particular $f$ stays irreducible over $F'$ exactly if $m$ and $n$ are coprime, and it splits into linear factors over $F'$ exactly if $n$ divides $m$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: fld.power.orbit-polynomial
+  capability: read
+  reason: Irreducible polynomials are orbits.
+relations:
+- relation: contrasts-with
+  target: fld.finite.splits-in-multiple
+  reason: There one looks for the fields in which the polynomial splits, and here all larger fields are compared.

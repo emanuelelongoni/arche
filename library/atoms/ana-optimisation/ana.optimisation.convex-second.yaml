@@ -1,0 +1,27 @@
+id: ana.optimisation.convex-second
+kind: statement
+cluster: ana-optimisation
+status: draft
+title: Convexity read off from the second derivative
+gist: A twice differentiable function on a convex open set is convex exactly if its second derivative is nowhere negative
+  in any direction.
+body: |-
+  Let $n\ge1$, let $U\subseteq\mathbb R^n$ be open and convex, let $f:U\to\mathbb R$ be differentiable at every point of $U$, and let $Df$ be differentiable at every point of $U$. The following are equivalent.
+
+  (a) $f$ is convex: $f((1-t)x+ty)\le(1-t)f(x)+tf(y)$ for all $x,y\in U$ and $0\le t\le1$.
+
+  (b) $D^2f(x)(h,h)\ge0$ for all $x\in U$ and all $h\in\mathbb R^n$.
+
+  It is not assumed that the second derivative is continuous.
+source:
+  path: docs/proposals/levels/designs/second-order.yaml
+  original: true
+references: []
+requires:
+- atom: ana.linearise.symmetric
+  capability: read
+  reason: The second derivative as a bilinear map.
+relations:
+- relation: generalises
+  target: ana.deriv.convex
+  reason: There the function has one variable, and the condition is that its second derivative is nowhere negative.

@@ -3,7 +3,7 @@ kind: proof
 cluster: solvable
 status: draft
 body: |-
-  **Proof A of the closure theorem: follow the derived series.**
+  **Proof of the closure theorem: follow the derived series.**
 
   *Idea.* The derived series is made from commutators, and commutators behave well under inclusion and under homomorphisms. So a subgroup's derived series lies inside the group's term by term, and a homomorphism carries the derived series of $G$ onto that of its image. Part 3 then comes from pushing $G^{(m)}$ into $N$.
 
@@ -61,6 +61,21 @@ annotations:
   - '[[grp.solvable.commutator]], [[grp.solvable.derived-series]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - Direct; facts (i) and (ii) by induction on $i$.
+techniques:
+- atom: tech.check-on-generators
+  citation: To show $f(A') = f(A)'$, each inclusion is tested only on commutators, which generate the derived subgroups.
+    A homomorphism carries $[x,y]$ to $[f(x),f(y)]$.
+  distance: 2
+  span:
+  - push
+  - lift
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: Since $G/N$ is solvable, the derived series of $G$ falls into $N$ after $m$ steps. Since $N$ is solvable,
+    $k$ more steps bring it down to the identity.
+  distance: 1
+  span:
+  - into-kernel
+  - extension
 requires:
 - atom: grp.solvable.solvable-group
   capability: interpret

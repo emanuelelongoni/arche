@@ -1,0 +1,19 @@
+id: grp.self.false-class-preserving
+kind: refuted-claim
+cluster: grp-self
+status: draft
+title: '"An automorphism that keeps every class is a conjugation"'
+gist: An automorphism may send each element to a conjugate of it without being a conjugation, because the conjugating
+  element may change with the element.
+body: |-
+  "If an automorphism $f$ of a group $G$ sends every element to a conjugate of this element, then $f$ is conjugation by an element of $G$."
+
+  *Why it is tempting.* A conjugation keeps every class ([[grp.homs.automorphisms-permute-classes]]), and one proves that an automorphism is not a conjugation mostly by a class that it moves.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.homs.automorphisms-permute-classes
+  capability: read
+  reason: Conjugations carry every class onto itself.

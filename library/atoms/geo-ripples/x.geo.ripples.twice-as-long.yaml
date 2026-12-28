@@ -1,0 +1,26 @@
+id: x.geo.ripples.twice-as-long
+kind: problem
+cluster: geo-ripples
+status: draft
+title: A circle that becomes twice as long
+gist: Find out how far the direction of a rippled circle must swing, however fine the ripples are.
+body: |-
+  The circle $\gamma(t)=\frac1{4\pi}e^{2\pi it}$, $0\le t\le1$, has the length $\frac12$. With ripples as in the proof of [[geo.ripples.longer-curve]] one makes closed curves near to it whose lengths tend to $1$. Their velocity is $r\,e^{i\theta}\gamma'$ up to an error that tends to $0$, with $\theta=\alpha\cos2\pi s$ for a fixed $\alpha\in(0,\pi)$ and a phase $s=Nt$.
+
+  (a) What are $r$ and the condition for $\alpha$?
+
+  (b) Show without a computer that $\sqrt2\le\alpha\le\frac\pi{\sqrt2}$. So the direction swings by more than $80^\circ$ to each side, however fine the ripples are.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+requires:
+- atom: geo.ripples.longer-curve
+  capability: read
+  reason: Know how ripples make a curve longer.
+exercises:
+- atom: geo.ripples.swing
+  capability: apply
+cue: named
+difficulty:
+- coordination

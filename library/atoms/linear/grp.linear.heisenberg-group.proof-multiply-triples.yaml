@@ -41,3 +41,13 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Identify the central quotient with the additive group of pairs.
+lean:
+  path: lean/Arche/Lessons/CertFour/LinEuclidean/HeisenbergGroup.lean
+  declaration: Arche.Lessons.CertFour.LinEuclidean.HeisenbergGroup.tripleLaws
+  scope: For every commutative ring R (the zero ring included), H(R) is the subgroup of GL₃(R) of the matrices with
+    rows (1,a,c), (0,1,b), (0,0,1). States the identity, the product and inverse laws, the commutator [g,h] = g
+    h g⁻¹ h⁻¹, that the centre and the derived subgroup are both the set of the (0,0,c), and that (a,b,c) ↦ (a,b)
+    is a surjective homomorphism onto the additive group R² whose kernel is the centre and which induces an isomorphism
+    from the quotient. One matrix multiplication gives the product rule and the rest is read off it as in the prose,
+    with the same test elements (1,0,0), (0,1,0) and (0,c,0). Mathlib supplies the first isomorphism theorem, which
+    the prose cites.

@@ -3,11 +3,11 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof C of part 2: $H$ is the kernel of an action on two points.**
+  **Proof of part 2: $H$ is the kernel of an action on two points.**
 
   *Idea.* $G$ permutes its two left cosets of $H$. An element of $H$ fixes the coset $H$, and a permutation of two points that fixes one fixes both; so $H$ is exactly the set of elements that move neither coset, the kernel of an action, and kernels are normal.
 
-  Let $X = \lbrace H, G \setminus H \rbrace$ be the set of left cosets of $H$ (two sets, by the first paragraph of Proof A). $G$ acts on $X$ by $x \cdot (yH) = (xy)H$ ([[grp.actions.coset-action]]). Let $N$ be the kernel of this action, the set of $x \in G$ with $x \cdot C = C$ for both cosets $C$; it is a normal subgroup of $G$ ([[grp.actions.permutation-representation]], [[grp.actions.kernel-is-intersection-of-stabilisers]]).
+  Let $X = \lbrace H, G \setminus H \rbrace$ be the set of left cosets of $H$ (two sets, by the first paragraph of the complement proof). $G$ acts on $X$ by $x \cdot (yH) = (xy)H$ ([[grp.actions.coset-action]]). Let $N$ be the kernel of this action, the set of $x \in G$ with $x \cdot C = C$ for both cosets $C$; it is a normal subgroup of $G$ ([[grp.actions.permutation-representation]], [[grp.actions.kernel-is-intersection-of-stabilisers]]).
 
   *$N \subseteq H$.* If $x \in N$ then $x \cdot H = xH = H$, so $x = xe \in H$.
 

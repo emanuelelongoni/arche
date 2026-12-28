@@ -39,3 +39,5 @@ import Arche.Lessons.Repairs.Projection
 import Arche.Lessons.Repairs.Walks
 
 -- Certificates of the entries that the readings needed.
+import Arche.Lessons.Next.OdeStability.SmallEntries
+import Arche.Lessons.Next.KeysOnAString.Constants

@@ -1,0 +1,50 @@
+# Two proofs of Eisenstein's criterion.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one ground to one goal, Eisenstein's criterion. The ground: in a product the exponents of p add up. Left stem: modulo p both factors are powers of X, so p divides
+  both constant terms, and its square divides their product. Right stem: the line of the polynomial falls by 1 and meets no whole point in between, so no factor can end there. The right stem
+  has a second branch, to X to the n plus 4 for odd n.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. The remainders give Eisenstein''s criterion quickly and stop there. The line gives it again, and also the polynomials $X^n + 4$ with odd $n$.'
+height: {wide: 640, narrow: 700}
+ground: {wide: 520, narrow: 572}
+rooms:
+  goal:
+    text: 'Eisenstein''s<br>criterion'
+    wide: [40, 48, 32, 78]
+    narrow: [31, 50, 46, 84]
+    tone: goal
+  four:
+    text: '$X^n + 4$ for<br>odd $n$'
+    wide: [82, 74, 26, 82]
+    narrow: [83, 82, 31, 92]
+    tone: goal
+  constant:
+    text: '$p^2$ divides<br>the constant<br>term'
+    wide: [30, 226, 28, 108]
+    narrow: [27, 240, 36, 116]
+  powers:
+    text: 'Modulo $p$ both<br>factors are<br>powers of $X$'
+    wide: [14, 402, 24, 110]
+    narrow: [17, 436, 32, 118]
+  point:
+    text: 'A factor ends at<br>a whole point<br>of the line'
+    wide: [74, 238, 34, 108]
+    narrow: [78, 252, 42, 116]
+    tone: shared
+  slope:
+    text: 'Gauss''s lemma<br>on a slope'
+    wide: [74, 402, 32, 86]
+    narrow: [78, 436, 42, 94]
+  exponents:
+    text: 'In a product the exponents of $p$ add up'
+    wide: [50, 584, 66, 66]
+    narrow: [50, 638, 92, 76]
+    tone: ground
+struts:
+  - [constant, goal, 15, 0]
+  - [powers, constant, 14, 0]
+  - [point, goal, 15, 14]
+  - [point, four, 14, 8]
+  - [slope, point, 15, 0]
+  - [exponents, constant, 13, 6]
+  - [exponents, slope, 14, 10]

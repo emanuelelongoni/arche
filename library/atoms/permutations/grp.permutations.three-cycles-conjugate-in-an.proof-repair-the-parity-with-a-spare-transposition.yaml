@@ -22,14 +22,11 @@ source:
   last: 385
 cited_uses:
 - atom: grp.permutations.conjugation-relabels
-  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]],
-    [[grp.permutations.sign]].'
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]].'
 - atom: grp.permutations.disjoint-permutations-commute
-  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]],
-    [[grp.permutations.sign]].'
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]].'
 - atom: grp.permutations.sign
-  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]],
-    [[grp.permutations.sign]].'
+  citation: '[[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]].'
 proves: grp.permutations.three-cycles-conjugate-in-an
 scope_review: reconciled
 references:
@@ -42,6 +39,12 @@ annotations:
   - '[[grp.permutations.conjugation-relabels]], [[grp.permutations.disjoint-permutations-commute]], [[grp.permutations.sign]].'
   packaging:
   - Direct, by cases on the parity of $\sigma$.
+techniques:
+- atom: tech.correct-it-by-a-known-element
+  citation: A permutation $\sigma$ carries the 3-cycle $x$ to $y$ but may be odd. Then it is multiplied by a transposition
+    of two points that $x$ does not move. This makes it even and still carries $x$ to $y$.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.conjugation-relabels
   capability: apply
@@ -52,3 +55,8 @@ requires:
 - atom: grp.permutations.sign
   capability: apply
   reason: Use the extra transposition to change an odd conjugator into an even one.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsAlternatingGroup1/Spare.lean
+  declaration: Arche.Lessons.Astra.PermutationsAlternatingGroup1.Spare.parity
+  scope: Any finite set of size at least five. Align the triples by successively swapping their labels, then correct
+    an odd conjugator by swapping two points outside the support.

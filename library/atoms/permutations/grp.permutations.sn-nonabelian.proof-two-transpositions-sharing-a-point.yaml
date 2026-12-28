@@ -38,5 +38,11 @@ requires:
   reason: Bound the size of the symmetric group when the set has at most two points.
 - atom: grp.foundations.abelian-group
   capability: apply
-  reason: Test commutativity using the two products and verify it directly for groups with at most two
-    elements.
+  reason: Test commutativity using the two products and verify it directly for groups with at most two elements.
+lean:
+  path: lean/Arche/Lessons/CertFour/PermSign/SymmetricGroup.lean
+  declaration: Arche.Lessons.CertFour.PermSign.SymmetricGroup.abelianIffAtMostTwoPoints
+  scope: 'Statement: for every set X, finite or not, all elements of Perm X commute if and only if X is finite with
+    at most two elements; Perm (Fin n) is abelian if and only if n <= 2. Proof as in the atom: the products (x y)(x
+    z) and (x z)(x y) differ at x; for at most two points the group has at most 2 elements, by the certificates
+    relabel and OrderOfSn, and such a group is abelian. The illustration in S_3 is left out.'

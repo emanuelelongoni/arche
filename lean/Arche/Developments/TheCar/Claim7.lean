@@ -133,6 +133,17 @@ theorem certificate {K : Type*} [Field K] :
       (f + g ≠ 0 → ∀ k : K, k = f * g / (f + g) →
         M g * N * M f = (-(f + g)) • M k ∧ 1 / k = 1 / f + 1 / g ∧
         ∃ hk : k ≠ 0, ∀ P, lens g hg (sign (lens f hf P)) = lens k hk P) ∧
+      -- if `f + g = 0`, the matrix is a multiple of the change of sign: the two lenses together send
+      -- every point to its partner under `a ↦ -a`, the place `a` to `-a` and infinity to infinity
+      (f + g = 0 →
+        M g * N * M f = (f * g) • N ∧
+        (∀ a : K, (M g * N * M f) *ᵥ ![1, a] = (f * g) • ![1, -a]) ∧
+        (∀ P, lens g hg (sign (lens f hf P)) = sign P) ∧
+        (∀ a : K, lens g hg (sign (lens f hf (place a))) = place (-a)) ∧
+        lens g hg (sign (lens f hf inf)) = inf ∧
+        -- the same with the two equations: the image `c` of the image is at `-a`
+        ∀ a b c : K, a ≠ 0 → b ≠ 0 → c ≠ 0 → 1 / a + 1 / b = 1 / f → 1 / (-b) + 1 / c = 1 / g →
+          c = -a) ∧
       -- the same with the equations
       (∀ a b c : K, a ≠ 0 → b ≠ 0 → c ≠ 0 → 1 / a + 1 / b = 1 / f → 1 / (-b) + 1 / c = 1 / g →
         1 / a + 1 / c = 1 / f + 1 / g) ∧
@@ -171,7 +182,7 @@ theorem certificate {K : Type*} [Field K] :
     ext i j
     fin_cases i <;> fin_cases j <;> simp [M, N, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
   refine ⟨fun b => N_mulVec 1 b, fun b => (isPt_sign (isPt_place b)).eq (isPt_place (-b)), ?_, hprod,
-    ?_, ?_, fun u => by ring⟩
+    ?_, fun hfg => ?_, ?_, fun u => by ring⟩
   · ext i j
     fin_cases i <;> fin_cases j <;> simp [N]
   · rintro hfg k rfl
@@ -186,6 +197,29 @@ theorem certificate {K : Type*} [Field K] :
       convert (isPt_lens hk hv).smul (neg_ne_zero.2 hfg) using 1
       ext i
       fin_cases i <;> simp <;> field_simp <;> ring
+  · have hm : M g * N * M f = (f * g) • N := by
+      rw [hprod, hfg]
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp [N]
+    have all : ∀ P, lens g hg (sign (lens f hf P)) = sign P := by
+      intro P
+      obtain ⟨v, hv⟩ := IsPt.exists P
+      obtain ⟨x, y, rfl⟩ : ∃ x y, v = ![x, y] := ⟨v 0, v 1, by ext i; fin_cases i <;> rfl⟩
+      refine (isPt_lens hg (isPt_sign (isPt_lens hf hv))).eq ?_
+      convert (isPt_sign hv).smul (mul_ne_zero hf hg) using 1
+      ext i
+      fin_cases i <;> simp <;> first | ring1 | linear_combination (-y) * hfg
+    refine ⟨hm, fun a => ?_, all, fun a => ?_, ?_, fun a b c ha _ hc e e' => ?_⟩
+    · rw [hm, Matrix.smul_mulVec, N_mulVec]
+    · rw [all]
+      exact (isPt_sign (isPt_place a)).eq (isPt_place (-a))
+    · rw [all]
+      exact eq_inf (isPt_sign isPt_inf)
+    · obtain rfl : g = -f := by linear_combination hfg
+      rw [one_div_neg_eq_neg_one_div, one_div_neg_eq_neg_one_div] at e'
+      have h : 1 / a + 1 / c = 0 := by linear_combination e + e'
+      field_simp at h
+      linear_combination h
   · intro a b c _ _ _ e e'
     rw [one_div_neg_eq_neg_one_div] at e'
     linear_combination e + e'

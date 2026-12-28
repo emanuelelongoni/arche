@@ -1,0 +1,112 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: X^4 + 4 = (X^2 - 2X + 2)(X^2 + 2X + 2), and x^4 + 4 is not 0 for real x.
+  lean:
+    path: lean/Arche/Developments/WhichPairs/Claim1.lean
+    declaration: Arche.Developments.WhichPairs.Claim1.certificate
+    scope: 'Proved as claimed, the factorisation over every commutative ring. Also proved: the right side is (X^2 + 2)^2 - (2X)^2, and x^4 + 4 is at least
+      4 for real x.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"No root, no factor?"'
+  claim: A polynomial of degree 2 or 3 over a field is irreducible if and only if it has no root in the field.
+  lean:
+    path: lean/Arche/Developments/WhichPairs/Claim2.lean
+    declaration: Arche.Developments.WhichPairs.Claim2.certificate
+    scope: 'Proved as claimed, over every field. Also proved: irreducible means of positive degree and not a product of two polynomials of positive degree,
+      and a polynomial has a root exactly if it has a factor of degree 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Draw the roots"'
+  claim: The complex roots of X^4 + 4 are 1+i, 1-i, -1+i, -1-i, and those of X^4 + 1 are these divided by sqrt 2. The three pairings give X^4 + 4 = (X^2-2X+2)(X^2+2X+2)
+    = (X^2-2iX-2)(X^2+2iX-2) = (X^2-2i)(X^2+2i) and X^4 + 1 = (X^2-sqrt2 X+1)(X^2+sqrt2 X+1) = (X^2-sqrt2 iX-1)(X^2+sqrt2 iX-1) = (X^2-i)(X^2+i).
+  lean:
+    path: lean/Arche/Developments/WhichPairs/Claim3.lean
+    declaration: Arche.Developments.WhichPairs.Claim3.certificate
+    scope: Proved as claimed. For both polynomials the two factors of each pairing are also calculated from the roots, as products (X - r)(X - s).
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"When does X^4 + c split?"'
+  claim: Over a field K, X^4 + c is a product of two polynomials of positive degree if and only if c = -s^2 for some s in K or c = 4b^4 for some b in K.
+    X^4 + 1 is so if and only if -1, 2 or -2 is a square in K. It is irreducible over the rational numbers.
+  lean:
+    path: lean/Arche/Developments/WhichPairs/Claim4.lean
+    declaration: Arche.Developments.WhichPairs.Claim4.certificate
+    scope: Proved as claimed, over every field, characteristic 2 included. The factors in the two cases are proved too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Over any field", three finite fields'
+  claim: X^4 + 1 = (X^2+X-1)(X^2-X-1) modulo 3, (X^2-2)(X^2+2) modulo 5 and (X^2-3X+1)(X^2+3X+1) modulo 7.
+  lean:
+    path: lean/Arche/Developments/WhichPairs/Claim5.lean
+    declaration: Arche.Developments.WhichPairs.Claim5.certificate
+    scope: 'Proved as claimed. Also proved: -2 = 1^2 modulo 3, -1 = 2^2 modulo 5 and 2 = 3^2 modulo 7.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"One polynomial, two fields"'
+  claim: If X^4 + 1 is a product of two real polynomials of positive degree with leading coefficient 1, these are X^2 - sqrt2 X + 1 and X^2 + sqrt2 X +
+    1 in some order.
+  lean:
+    path: lean/Arche/Developments/WhichPairs/Claim6.lean
+    declaration: Arche.Developments.WhichPairs.Claim6.certificate
+    scope: 'Proved as claimed, together with the converse: the two polynomials are such factors.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Fourth powers and primes"
+  claim: For whole n at least 1, n^4 + 4 is a prime number only for n = 1, and n^4 + 4^n is a prime number only for n = 1.
+  lean:
+    path: lean/Arche/Developments/WhichPairs/Claim7.lean
+    declaration: Arche.Developments.WhichPairs.Claim7.certificate
+    scope: Proved as claimed. For n = 1 both numbers are 5, which is prime.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "Four roots on a line"
+  claim: The roots of X^4 - 10X^2 + 1 are the four numbers +-sqrt2 +- sqrt3. The polynomial is irreducible over the rational numbers. It is a product of
+    two polynomials of degree 2 with coefficients in Q(sqrt2), and one with coefficients in Q(sqrt3), and it is irreducible over Q(sqrt5).
+  lean:
+    path: lean/Arche/Developments/WhichPairs/Claim8.lean
+    declaration: Arche.Developments.WhichPairs.Claim8.certificate
+    scope: Proved as claimed, with Q(sqrt d) as the field of all real numbers x + y sqrt d with rational x and y. The factors over Q(sqrt 2) and Q(sqrt
+      3) are named, and all three factorisations over the real numbers are proved.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

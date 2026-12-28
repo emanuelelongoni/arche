@@ -10,6 +10,9 @@ import lean_library as ll
 
 @pytest.fixture
 def packages(tmp_path, monkeypatch):
+    monkeypatch.setattr(ll, "LEAN", tmp_path)
+    ll.lean_outside.source.cache_clear()
+    tmp_path = tmp_path / ".lake/packages"
     monkeypatch.setattr(ll, "PACKAGES", tmp_path)
     files = {
         "TauCeti/TauCeti/A.lean": "module\n\npublic import Mathlib.Data.Nat.Basic\npublic import TauCeti.B\n",

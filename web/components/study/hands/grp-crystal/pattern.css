@@ -1,0 +1,52 @@
+.own-pattern {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 8px 32px;
+  min-height: 27em;
+}
+.page .plate .own-pattern .lab {
+  margin: 0 0 6px;
+}
+.own-pattern__marks {
+  display: block;
+  margin-top: 10px;
+}
+.pattern .foot {
+  fill: var(--canopy);
+}
+.pattern .foot--over {
+  fill: var(--other);
+}
+.pattern .foot--pale {
+  opacity: 0.35;
+}
+.pattern .foot-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.pattern .mirror {
+  stroke: var(--ink-3);
+  stroke-width: 2;
+}
+.pattern .glide {
+  stroke: var(--ink-3);
+  stroke-width: 1.4;
+  stroke-dasharray: 7 6;
+}
+.pattern .centre {
+  fill: var(--ink);
+}
+.pattern .centre--corner {
+  fill: var(--air-2);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.pattern .grab .dot-b {
+  opacity: 0;
+}
+@media (max-width: 720px) {
+  .own-pattern {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

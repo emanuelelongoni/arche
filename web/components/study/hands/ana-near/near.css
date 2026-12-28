@@ -1,0 +1,155 @@
+/* A walk, number by number, and the halving distance to the next. */
+.strides {
+  font-feature-settings: "tnum", "lnum";
+}
+.strides > div {
+  display: grid;
+  grid-template-columns: 5.2em 5.6em minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  min-height: 34px;
+}
+.strides .strides__head {
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.strides b,
+.strides [role="row"] > :nth-child(-n + 2) {
+  text-align: right;
+}
+.strides [role="cell"]:nth-child(2) {
+  color: var(--ink-3);
+}
+.strides__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.strides__bar i {
+  flex: none;
+  height: 9px;
+  min-width: 1px;
+  background: var(--canopy);
+  border-radius: 5px;
+}
+/* Two distances side by side. */
+.worlds2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px 12px;
+  align-items: baseline;
+}
+.worlds2 > i {
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--ink-3);
+}
+.worlds2 b {
+  font-size: 1.45em;
+  font-weight: 400;
+  font-feature-settings: "lnum";
+}
+.worlds2 small {
+  display: block;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+/* The branches of a tree that belong to a ball. */
+.art .limb {
+  fill: none;
+  stroke-linecap: round;
+}
+.art .limb-a {
+  stroke: var(--canopy);
+  stroke-width: 4;
+}
+.art .limb-b {
+  stroke: color-mix(in srgb, var(--other) 45%, var(--field));
+  stroke-width: 12;
+}
+.plate .ink-a {
+  color: var(--canopy-deep);
+}
+.plate .ink-b {
+  color: var(--other);
+}
+/* An evening that the reader proposes. */
+.art .between {
+  stroke: var(--moss);
+  stroke-width: 1.4;
+  opacity: 0.5;
+}
+.art .widest {
+  stroke: var(--fruit);
+  stroke-width: 4;
+}
+.art .yours {
+  stroke-width: 4;
+}
+/* Lamps beside a road. */
+.road .post {
+  stroke: var(--ink-3);
+  fill: none;
+}
+.road .bulb {
+  fill: color-mix(in srgb, #f2b544 var(--light), var(--evergreen));
+  stroke: var(--ink-3);
+  stroke-width: 0.8;
+}
+.road .lampkey {
+  cursor: pointer;
+}
+.road .lampkey:focus {
+  outline: none;
+}
+.road .lampkey:focus-visible .hit {
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+.wishes {
+  display: grid;
+  grid-template-columns: 5.4em minmax(0, 1fr);
+  gap: 6px 10px;
+  align-items: center;
+  justify-items: start;
+}
+.plate .wishes .choose {
+  margin: 0;
+}
+.plate .wishes .lab.ink-a {
+  color: var(--canopy-deep);
+}
+.plate .wishes .lab.ink-b {
+  color: var(--other);
+}
+@media (max-width: 720px) {
+  .wishes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* A star or a ball on squared paper. */
+.art .squares {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink-4) 28%, transparent);
+}
+.art .places {
+  fill: none;
+  stroke: var(--moss);
+  stroke-linecap: round;
+}
+.art .shape {
+  fill: color-mix(in srgb, var(--moss) 34%, transparent);
+  stroke: var(--canopy);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.art .origin {
+  fill: var(--ink);
+}
+.art .over {
+  paint-order: stroke;
+  stroke: var(--field);
+  stroke-width: 7;
+}

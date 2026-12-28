@@ -1,0 +1,39 @@
+id: x.grp.centres.hidden-glides.solution
+kind: solution
+cluster: grp-centres
+status: draft
+title: Half-way between two mirrors
+gist: An element that turns the plane over has a horizontal axis whose height is half of its vertical shift, and
+  one compares the vertical shifts of glides and of reflections.
+body: |-
+  In both groups the elements that turn the plane over are $f(x,y)=(x+a,\,b-y)$, where $(a,b)$ is in the lattice $L$ of the shifts, because $\sigma$ maps $L$ to itself. Such a map is the reflection in the line $y=\frac b2$, followed by the shift by $(a,0)$. So it is a reflection if $a=0$ and a glide otherwise.
+
+  *Part (a)*
+
+  The lattice of cm consists of the vectors $\bigl(\frac{k+l}2,\frac{k-l}2\bigr)$ with integers $k,l$. The vector $(\frac12,\frac12)$ gives the glide $(x,y)\mapsto(x+\frac12,\frac12-y)$ with the axis $y=\frac14$. For a reflection in cm we need $a=0$, so $l=-k$ and $b=k$. The lines of reflections are $y=\frac k2$ with integers $k$, and $y=\frac14$ is not among them. It lies half-way between two mirrors.
+
+  *Part (b)*
+
+  In pm the lattice is $\mathbb Z^2$. The axis of a glide with the vector $(a,b)$ is $y=\frac b2$. As $(0,b)$ is in $\mathbb Z^2$ too, pm contains the reflection $(x,y)\mapsto(x,b-y)$ in the same line.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.centres.hidden-glides
+requires:
+- atom: grp.crystal.rotations-and-one-reflection
+  capability: recognise
+  reason: The groups are given there by generators.
+parts:
+- id: part-a
+  title: Part (a)
+- id: part-b
+  title: Part (b)
+lean:
+  path: lean/Arche/Lessons/Next/N11Centres/HiddenGlides.lean
+  declaration: Arche.Lessons.Next.N11Centres.HiddenGlides.solution
+  scope: Both parts, for the groups pm and cm of the imported theorem on plane groups with one reflection, in the
+    complex plane; that their shifts form the stated lattices and that their linear parts are 1 and σ is taken from
+    there. Reflections and glides are defined for arbitrary lines, and it is proved that such an element has the
+    axis y = b/2 and is a reflection exactly if a = 0. For cm the lines of the reflections are shown to be exactly
+    y = k/2; for pm the axis of every glide is the line of a reflection.

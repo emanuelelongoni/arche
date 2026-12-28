@@ -1,0 +1,57 @@
+id: x.logic.machines.add-one.solution
+kind: solution
+cluster: logic-machines
+status: draft
+title: Walk to the end and carry
+gist: One state looks for the last digit, one carries, and one has nothing to do.
+body: |-
+  *The answer*
+
+  (a) The table is given in Step 1. For $199$ the machine makes $7$ steps and leaves $200$. (b) It makes $n+z+2$ steps.
+
+  *The argument*
+
+  *Step 1.* The following table for the states $r$, $c$ and $e$, with the start in $r$, leads from $x$ to $x+1$.
+
+  - For $(r,d)$ with a digit $d$: write $d$, go right, state $r$.
+  - For $(r,\text{blank})$: write the blank, go left, state $c$.
+  - For $(c,9)$: write $0$, go left, state $c$.
+  - For $(c,d)$ with $d\le8$: write $d+1$, go left, state $e$.
+  - For $(c,\text{blank})$: write $1$, go left, state $e$.
+  - For $e$ the table is empty.
+
+  In the state $r$ the head walks over all digits and comes back to the last one in the state $c$. There the machine does what one does by hand. The digits $9$ at the end become $0$, and the digit before them grows by $1$. If all digits are $9$, a new digit $1$ is written in front. For $199$ the head reaches the blank after $3$ steps, turns back in the fourth, and changes $9$, $9$ and $1$ to $0$, $0$ and $2$ in three more.
+
+  *Step 2.* If $x$ has $n$ digits and exactly $z$ digits $9$ at the end, the machine makes $n+z+2$ steps. It makes $n$ steps over the digits, one at the blank, $z$ steps at the digits $9$, and one at the cell before them. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+solves: x.logic.machines.add-one
+requires:
+- atom: logic.machines.tape
+  capability: apply
+  reason: A pair with an empty entry in the table is where the machine stops.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The following table for the states $r$, $c$ and $e$, with the start in $r$, leads from $x$ to $x+1$.
+  title: The table
+- id: s2
+  output: If $x$ has $n$ digits and exactly $z$ digits $9$ at the end, the machine makes $n+z+2$ steps.
+  title: The number of steps
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/AddOne.lean
+  declaration: Arche.Lessons.Next.N13Machines.AddOne.solution
+  scope: The table of the prose as a machine with one tape and three states. For every natural number x, 0 included,
+    with n digits and exactly z digits 9 at the end, and the first digit in any cell, the run stops after exactly
+    n+z+2 steps, and then the tape has the digits of x+1, the last one where that of x was, and blanks in all other
+    cells. The proof follows the walk to the blank, the turn and the carrying (an induction over the digits from
+    the last). For 199 the configurations after 3 and 4 steps are given, and the stop after 7 steps with 200. That
+    the digits used are the usual ones (value x, no 0 in front unless x = 0) is the lemma dig_usual.

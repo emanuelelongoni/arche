@@ -1,0 +1,24 @@
+id: prob.independence.subgroups
+kind: statement
+cluster: prob-independence
+status: draft
+title: When two subgroups are independent
+gist: For a random element of a finite group, two subgroups are independent events exactly if their products fill
+  the group.
+body: |-
+  Let $G$ be a finite group, and let one of its elements be chosen uniformly. Let $H$ and $K$ be subgroups.
+
+  (a) The events "the element lies in $H$" and "the element lies in $K$" are independent if and only if $HK=G$.
+
+  (b) If the indices $[G:H]$ and $[G:K]$ have no common divisor except $1$, then the two events are independent.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.independence.definition
+  capability: read
+  reason: Two events are independent if the chance of both is the product of the chances.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The set $HK$ consists of the products $hk$.

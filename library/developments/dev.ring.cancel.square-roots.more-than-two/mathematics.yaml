@@ -1,0 +1,87 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"An extra square root of one tells a secret"'
+  claim: Let n >= 2 and x be integers such that n divides x^2 - 1 and divides neither x - 1 nor x + 1. Then the greatest common divisor d of x - 1 and n
+    satisfies 1 < d < n.
+  lean:
+    path: lean/Arche/Developments/MoreThanTwo/Claim1.lean
+    declaration: Arche.Developments.MoreThanTwo.Claim1.certificate
+    scope: Proved as claimed, for all integers n >= 2 and x.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"To cancel, and to divide"'
+  claim: Let R be a ring, not necessarily commutative, and a, b in R with ba = 1. Then x -> ax is injective. Among the integers x -> 2x is injective and
+    2 is not a unit. In Z/8, 3 * 3 = 1 and 2 * 4 = 0.
+  lean:
+    path: lean/Arche/Developments/MoreThanTwo/Claim2.lean
+    declaration: Arche.Developments.MoreThanTwo.Claim2.certificate
+    scope: Proved as claimed; the first part for every ring and all a and b with ba = 1.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The matrices"'
+  claim: For a real number t let M be the matrix with rows (t, 1 - t^2) and (1, -t). M fixes the column (1 + t, 1) and sends the column (t - 1, 1) to its
+    negative, the two columns are linearly independent, and (1/2)(1 + M) fixes the first and sends the second to 0. Conversely let u, v be linearly independent
+    in the real plane. Then there is exactly one matrix M with Mu = u and Mv = -v, and M^2 = 1. Different lines of u, or different lines of v, give different
+    matrices.
+  lean:
+    path: lean/Arche/Developments/MoreThanTwo/Claim3.lean
+    declaration: Arche.Developments.MoreThanTwo.Claim3.certificate
+    scope: Proved as claimed, for every real t and for all linearly independent columns u and v. The line of a column is its span.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"A square root of one is a pair of signs"'
+  claim: For an integer x, 15 divides x^2 - 1 if and only if x leaves the remainder 1 or 2 on division by 3 and the remainder 1 or 4 on division by 5. All
+    four combinations occur among 0, ..., 14, for 1, 4, 11 and 14.
+  lean:
+    path: lean/Arche/Developments/MoreThanTwo/Claim4.lean
+    declaration: Arche.Developments.MoreThanTwo.Claim4.certificate
+    scope: Proved as claimed. Each of the four combinations belongs to exactly one of the numbers 0 to 14.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"How many hours have the square one on the clocks with 27, with 33 and with 24 hours?"'
+  claim: In Z/27, Z/33 and Z/24 the equation x^2 = 1 has exactly 2, 4 and 8 solutions; in Z/27 they are 1 and 26. In Z/24 x^2 = 1 holds if and only if it
+    holds modulo 8 and modulo 3. For n >= 1 the equation has at most two solutions in Z/n if and only if n is 1, 2, 4, p^k or 2p^k with an odd prime p and
+    k >= 1.
+  lean:
+    path: lean/Arche/Developments/MoreThanTwo/Claim5.lean
+    declaration: Arche.Developments.MoreThanTwo.Claim5.certificate
+    scope: Proved as claimed; the part on 8 and 3 for the hour of every integer x, and the last part for every n >= 1 in both directions.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "A product of all hours"
+  claim: For a prime p the product of all elements other than 0 of Z/p is -1. The product of all units of Z/8 is 1.
+  lean:
+    path: lean/Arche/Developments/MoreThanTwo/Claim6.lean
+    declaration: Arche.Developments.MoreThanTwo.Claim6.certificate
+    scope: Proved as claimed, for every prime p. The form of the problem, that p divides (p - 1)! + 1, is proved too.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

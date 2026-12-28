@@ -1,0 +1,23 @@
+id: prob.martingales.credit
+kind: statement
+cluster: prob-martingales
+status: draft
+title: What a credit can buy
+gist: A player in a fair game whose debts never exceed a credit c gains g with a chance of at most c divided by
+  c plus g.
+body: |-
+  Let $(M_n)_{n\ge0}$ be a martingale with $M_0=0$. Let $c\ge0$ and $g>0$, and suppose that almost surely $M_n\ge-c$ for all $n$.
+
+  (a) The chance that $M_n\ge g$ for some $n$ is at most $\dfrac c{c+g}$.
+
+  (b) Let $\tau$ be a random time such that for each $n$ one knows at the time $n$ whether $\tau\le n$. If $\tau$ is finite almost surely, then $M_\tau$ is integrable and $E(M_\tau)\le0$.
+
+  (c) A fair coin is tossed again and again, and a player bets on heads. Let $c,g\ge1$ be integers. If the player stakes one coin each time until the gain is $g$ or the loss is $c$, the gain $g$ is reached with the chance $\frac c{c+g}$, and the mean number of tosses is $cg$. Let $c=2^k-1$ with $k\ge1$. If the player stakes $1,2,4,\ldots,2^{k-1}$ until the first win, the gain $1$ is reached with the chance $\frac c{c+1}$ too, and the mean number of tosses is $2-2^{1-k}$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.martingale
+  capability: read
+  reason: Fair games with infinitely many rounds.

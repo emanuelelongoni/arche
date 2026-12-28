@@ -1,0 +1,21 @@
+id: logic.complexity.set-cover
+kind: statement
+cluster: logic-complexity
+status: draft
+title: The greedy cover is good up to a logarithm
+gist: Always take the set that covers the most new points; the number of sets is at most a harmonic sum times the
+  best possible.
+body: |-
+  Let $U$ be a finite set, and let $S_1,\ldots,S_m$ be subsets of $U$ with the union $U$. A *cover* is a choice of some of these sets with the union $U$. Let $\tau$ be the smallest number of sets in a cover. Let $d$ be the largest number of elements of a set $S_i$, and let $H_d=1+\frac12+\cdots+\frac1d$, with $H_0=0$.
+
+  The *greedy method* takes in each step a set $S_i$ that contains the largest number of points that are not yet covered, until all of $U$ is covered. If it takes $g$ sets, then
+  $$g\le H_d\,\tau.$$
+  For $U\ne\emptyset$ we have $H_d\le1+\ln d\le1+\ln|U|$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.series.harmonic
+  capability: read
+  reason: Know how slowly the harmonic sums grow.

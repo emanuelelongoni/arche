@@ -5,13 +5,13 @@ status: draft
 body: |-
   **Proof of the data sheet of $F_{20}$.**
 
-  *Idea.* A map outside the translations fixes exactly one point of $\mathbb{F}_5$ and is a multiplication centred at that point. Its order is the order of its multiplier, and the subgroups it generates are the stabilisers of points.
+  *Idea.* A map outside the translations fixes exactly one point of $\mathbb{F}_5$ and is a multiplication centred at that point. Its order is the order of its multiplier. It generates a subgroup of the stabiliser of its fixed point, and the whole stabiliser exactly when its multiplier has order $4$.
 
   $F_{20}$ is $\mathrm{Aff}(\mathbb{F}_5)$ of [[grp.zoo.affine-group-of-fp]], with multiplier map $\lambda$ onto $\mathbb{F}_5^\times = \lbrace 1, 2, 3, 4 \rbrace$. In $\mathbb{F}_5^\times$ the powers of $2$ are $2, 4, 3, 1$, so $2$ and $3$ have order $4$ and $4$ has order $2$ ($4^2 = 16 \equiv 1$). By (F1), $t^k m^j = t_k m_{2^j} = f_{2^j, k}$.
 
   *Orders.* A translation $t_k$ with $k \ne 0$ has order $5$, since $t_k^n = t_{nk}$. By part 5 of [[grp.zoo.affine-group-of-fp]], $f_{c,k}$ with $c \ne 1$ has the order of $c$: $2$ for the five maps $f_{4,k}$, and $4$ for the ten maps $f_{2,k}$, $f_{3,k}$. So there are $1, 5, 10, 4$ elements of orders $1, 2, 4, 5$.
 
-  *Classes.* By (F3), the conjugates of $t_s$ are the $t_{cs}$ for all $c \in \mathbb{F}_5^\times$, so the four translations other than $e$ form one class. As in Proof A for order $21$, conjugation keeps the multiplier, because $\lambda$ maps to an abelian group, and by (F4) conjugating $f_{c,k}$ ($c \ne 1$) by the translations gives all five $f_{c,k'}$. So the classes are $\lbrace e \rbrace$, the four translations, and for each $c \in \lbrace 2, 3, 4 \rbrace$ the five maps with multiplier $c$.
+  *Classes.* By (F3), the conjugates of $t_s$ are the $t_{cs}$ for all $c \in \mathbb{F}_5^\times$, so the four translations other than $e$ form one class. As in the direct proof for order $21$, conjugation keeps the multiplier, because $\lambda$ maps to an abelian group, and by (F4) conjugating $f_{c,k}$ ($c \ne 1$) by the translations gives all five $f_{c,k'}$. So the classes are $\lbrace e \rbrace$, the four translations, and for each $c \in \lbrace 2, 3, 4 \rbrace$ the five maps with multiplier $c$.
 
   *Centre.* Only $\lbrace e \rbrace$ is a class of one element, so $Z(F_{20}) = \lbrace e \rbrace$.
 
@@ -36,17 +36,17 @@ cited_uses:
   citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser-finite-count]],
     [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
-    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-union-of-classes]],
+    [[grp.solvable.derived-subgroup]].'
 - atom: grp.cosets.normal-union-of-classes
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
-    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-union-of-classes]],
+    [[grp.solvable.derived-subgroup]].'
 - atom: grp.solvable.derived-subgroup
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
-    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-union-of-classes]],
+    [[grp.solvable.derived-subgroup]].'
 - atom: grp.zoo.affine-group-of-fp
-  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]],
-    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  citation: '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.normal-union-of-classes]],
+    [[grp.solvable.derived-subgroup]].'
 proves: grp.zoo.f20-data-sheet
 scope_review: reconciled
 references:
@@ -58,11 +58,23 @@ references:
 - grp.zoo.eg-dihedral-inside-affine-group
 annotations:
   uses_note:
-  - '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser-finite-count]],
-    [[grp.cosets.normal-union-of-classes]], [[grp.solvable.derived-subgroup]].'
+  - '[[grp.zoo.affine-group-of-fp]], [[grp.cosets.lagrange]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.cosets.normal-union-of-classes]],
+    [[grp.solvable.derived-subgroup]].'
   packaging:
   - Direct; the subgroups are sorted by order.
+techniques:
+- atom: tech.realise-inside-a-concrete-group
+  citation: $F_{20}$ is taken as the maps $x \mapsto cx+k$ on $\mathbb F_5$. A map with $c \ne 1$ fixes exactly
+    one point, and so the subgroups of order 4 are seen to be the stabilisers of the five points.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.zoo.affine-group-of-fp
   capability: apply
   reason: Fixed points and multipliers control the orders and conjugates of all nontranslations.
+lean:
+  path: lean/Arche/Lessons/Astra/ZooSmallNonabelianSemidirectProducts1/F20Subgroups.lean
+  declaration: Arche.Lessons.Astra.ZooSmallNonabelianSemidirectProducts1.F20Subgroups.certificate
+  scope: Complete sheet in faithful affine coordinates including all fourteen subgroups, four normal ones, dihedral
+    isomorphism and corrected stabilizer criterion. Counts stabilizers by multipliers, uses Lagrange on multipliers
+    at orders five and ten, and conjugation by translation for nonnormality.

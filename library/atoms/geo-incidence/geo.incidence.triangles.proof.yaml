@@ -1,0 +1,72 @@
+id: geo.incidence.triangles.proof
+kind: proof
+cluster: geo-incidence
+status: draft
+title: Count the angles twice
+gist: The sum of all angles is known from the points and also from the triangles, so the shape of the triangles
+  does not matter.
+body: |-
+  *The idea*
+
+  Add up all angles of all triangles. Sorted by triangles they give $180^\circ$ for each triangle. Sorted by points they give a full turn for each inner point, and this does not depend on the triangles.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $p_1,\dots,p_k$ be the corners of $\operatorname{conv}S$ in their order, $k\ge3$. They are points of $S$. The triangles $p_1p_ip_{i+1}$ with $2\le i<k$ fill $\operatorname{conv}S$, and their interiors are disjoint. If a triangle $abc$ of the collection contains another point $q$ of $S$, replace it by those of the triangles $qab$, $qbc$, $qca$ whose corners do not lie on one line. They fill $abc$ and have disjoint interiors. Each of them contains fewer points of $S$ than $abc$, because it does not contain all of $a,b,c$. So one can repeat this only finitely often: a triangle that contains $m$ points of $S$ allows at most $1+3+\dots+3^{m-3}$ replacements in it and its parts. At the end no triangle contains a further point.
+
+  *Step 2.* Let $p\in S$, and add the angles at $p$ of all triangles of a division that have $p$ as a corner; the sum is $360^\circ$ if $p$ is in the interior of $\operatorname{conv}S$, $180^\circ$ if $p$ is on the boundary and not a corner of $\operatorname{conv}S$, and the angle of $\operatorname{conv}S$ at $p$ if $p$ is a corner of it. A triangle that contains $p$ has $p$ as a corner. So a small disc around $p$ meets only triangles with the corner $p$, and each in a sector with its angle. These sectors have disjoint interiors and fill the part of the disc in $\operatorname{conv}S$. This part is the disc, a half disc or a sector with the angle of $\operatorname{conv}S$.
+
+  *Step 3.* Part (b) holds. The angles of $\operatorname{conv}S$, a convex polygon with $k$ corners, have the sum $180^\circ\cdot(k-2)$. By the second step all angles together have the sum
+  $$360^\circ(n-h)+180^\circ(h-k)+180^\circ(k-2)=180^\circ(2n-h-2).$$
+  Each triangle contributes $180^\circ$.
+
+  *Step 4.* A side of a triangle of a division is a side of exactly one triangle if it lies on the boundary of $\operatorname{conv}S$, and of exactly two if not; the sides on the boundary are the $h$ segments between neighbouring points of $S$ on the boundary. No side contains a point of $S$ apart from its ends. Let $x$ be a point of a side $s$ of the triangle $T$ and not an end. Let $T'\ne T$ be another triangle that contains $x$. The point $x$ is no corner of $T'$, since it is not in $S$. It is not in the interior of $T'$, since then the interiors of $T$ and $T'$ would meet. So $x$ lies inside a side $s'$ of $T'$. Near $x$ both triangles are half discs, and these have disjoint interiors. So $s$ and $s'$ lie on one line, and the half discs are on different sides of it. As $x$ lies inside both segments and no end of one lies inside the other, $s=s'$. So there is at most one such $T'$. If $x$ is in the interior of $\operatorname{conv}S$, a disc around $x$ is filled, and there is one. If $x$ is on the boundary of $\operatorname{conv}S$, there is none, because $\operatorname{conv}S$ lies on one side of a line through $x$, and this line then contains $s$. If one point inside $s$ is on the boundary, so is all of $s$, by the same line. So the first claim holds. The points of $S$ on the boundary divide it into $h$ segments. Each point inside such a segment lies in a triangle, and there on a side, which lies on the boundary and has no points of $S$ inside. So this side is the segment.
+
+  *Step 5.* Part (c) holds. Let $E$ be the number of the sides, each counted once, and $N=2n-h-2$. Count the pairs of a triangle and one of its sides. By the fourth step $3N=2E-h$. So $E=\frac{3(2n-h-2)+h}2=3n-h-3$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.incidence.triangles
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A division exists
+- id: s2
+  output: Let $p\in S$, and add the angles at $p$ of all triangles of a division that have $p$ as a corner; the
+    sum is $360^\circ$ if $p$ is in the interior of $\operatorname{conv}S$, $180^\circ$ if $p$ is on the boundary
+    and not a corner of $\operatorname{conv}S$, and the angle of $\operatorname{conv}S$ at $p$ if $p$ is a corner
+    of it.
+  title: The angles around one point
+- id: s3
+  output: Part (b) holds.
+  title: The number of triangles
+  after:
+  - s2
+- id: s4
+  output: A side of a triangle of a division is a side of exactly one triangle if it lies on the boundary of $\operatorname{conv}S$,
+    and of exactly two if not; the sides on the boundary are the $h$ segments between neighbouring points of $S$
+    on the boundary.
+  title: Who shares a side
+- id: s5
+  output: Part (c) holds.
+  title: The number of sides
+  after:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Next/N10Incidence/Triangles.lean
+  declaration: Arche.Lessons.Next.N10Incidence.Triangles.triangles
+  scope: 'All three parts, for a finite set of points of the complex plane that do not all lie on one line; a triangle
+    is the convex hull of three points not on one line and is counted by its set of corners, a side is a segment.
+    The five steps of the prose: the fan and its refinement, the angles counted by points and by triangles, the
+    triangles that share a side, the count of the sides. An angle is measured as twice the area that its sector
+    cuts out of the unit disc. Three details differ: the fan runs over all points of S on the boundary, not only
+    over the corners; the angle sum of the convex hull, which the prose takes as known, is proved through the outer
+    angles, which add up to a full turn, so the number k of corners does not occur; the h boundary segments are
+    counted by sending each boundary point to the next one.'

@@ -1,0 +1,114 @@
+id: tech.let-the-conditions-force-it
+kind: technique
+cluster: techniques
+status: draft
+title: Let the conditions force it
+gist: Suppose that the thing exists and work out what it must be at each place. Then take this as its definition and
+  check it.
+body: |-
+  *What one sees*
+
+  A map is wanted, or a colouring, or a list of open sets, and it may not exist. But the conditions already say something about single places. A map from the whole numbers that respects sums and sends $1$ to $a$ must send $3=1+1+1$ to $a+a+a$. If neighbours in a graph must have different colours and only two colours are allowed, one coloured vertex settles the colour of each of its neighbours.
+
+  *The move*
+
+  (a) Suppose for a moment that the thing exists.
+
+  (b) Take any place and work out what the thing must be there. Use only the conditions.
+
+  (c) If this gives an answer at every place, there is at most one such thing.
+
+  (d) Now drop the assumption. Take the answers from (b) as the definition.
+
+  (e) Check two things. Each place must get only one value, whichever way one came to it. And all conditions must hold, also those that were not used in (b).
+
+  The hard step is (b). Start where the conditions name a value. Then ask how any other place is reached from there by steps that the conditions control: by sums, along edges, by averages. Part (c) says that there is at most one such thing, and part (e) that there is one. Neither replaces the other.
+
+  *The same move in different places*
+
+  | | What is wanted | What it must be | What is left to check |
+  |---|---|---|---|
+  | [[cat.ends-examples.algebras.proof|From the integers to a ring]] | a map to $R$ that respects sums, products and $1$ | $n$ goes to $n\cdot1_R$ | products are respected too |
+  | [[comb.graphs.bipartite.proof|Two colours for a graph]] | neighbours differ, and one vertex in each connected part has its colour | an even number of steps away the same colour, an odd number the other | no vertex is reached in both ways |
+  | [[geo.affine.determined.proof|An affine map of the plane]] | the corners of a triangle go to three given points | a weighted average of corners goes to the average of the given points with the same weights | this rule is affine |
+  | [[ana.duality.extension.proof|A complex linear function]] | its real part is a given real linear function $G$ | $F(x)=G(x)-iG(ix)$ | $F$ is complex linear and satisfies the same bound |
+  | [[top.nearness.axioms.proof|Open sets from neighbourhoods]] | a topology in which each point has the given neighbourhoods | a set is open if it is a given neighbourhood of each of its points | these sets form a topology with the given neighbourhoods |
+
+  The third column is found under the assumption that the thing exists, and the last one is proved without it. The last column also shows which hypothesis a theorem needs. For the graph it is that no cycle has odd length.
+
+  *Where it fails*
+
+  *One place may get two values.* Let $0,1,2$ stand on a circle, with steps from $0$ to $1$, from $1$ to $2$ and from $2$ back to $0$. A map $r$ to the whole numbers is to have $r(0)=0$ and to grow by $1$ at each step. Then $r(1)=1$ and $r(2)=2$, and the last step gives $r(0)=3$. So $0$ has two values, and there is no such map. See [[set.numbers.false-induction-suffices.witness]].
+
+  *A condition that was not used may be false.* A map $f$ from the integers to the integers is to respect sums and products, with $f(1)=2$. The sums force $f(n)=2n$. But $f(1\cdot1)=2$ and $f(1)f(1)=4$. The only candidate fails.
+
+  *The conditions may not reach every place.* A linear map $f$ from the plane to the numbers with $f(1,0)=1$ is known at the multiples of $(1,0)$ and nowhere else. The value at $(0,1)$ can be any number. Here (c) fails, and one has to choose.
+
+  *Not the same*
+
+  Do many things have the property, and is the smallest one wanted? See [[tech.define-the-smallest-such-object]]. Is each piece found from the pieces before it? See [[tech.solve-for-one-piece-at-a-time]]. Are two things given, and is it only asked whether they are equal? Then (b) and (c) are enough, as in [[tech.check-on-generators]]. Does (b) use a step that is not allowed, even if the thing exists? Then the answer is only a guess: see [[tech.guess-where-it-is-forbidden]].
+
+  *Try it*
+
+  - [[comb.heights.loops]]: the differences between neighbours are given, and heights are wanted. The height of one vertex is known. What must the height of another one be, and when do two answers disagree?
+  - [[lin.spectral.riesz]]: a vector $w$ is wanted with $f(v)=\langle v,w\rangle$ for all $v$. What do the vectors with $f(v)=0$ say about the direction of $w$?
+  - [[lin.volume.plane]]: only two rules for $D$ are given. Which pairs of vectors can be reached from $e_1,e_2$ by these rules?
+source:
+  path: library/techniques/README.md
+  original: true
+references:
+- ana.duality.extension.proof
+- cat.ends-examples.algebras.proof
+- comb.graphs.bipartite.proof
+- comb.heights.loops
+- geo.affine.determined.proof
+- lin.spectral.riesz
+- lin.volume.plane
+- set.numbers.false-induction-suffices.witness
+- tech.check-on-generators
+- tech.define-the-smallest-such-object
+- tech.guess-where-it-is-forbidden
+- tech.solve-for-one-piece-at-a-time
+- top.nearness.axioms.proof
+grain: strategy
+parts:
+- id: cue
+  title: What one sees
+- id: method
+  title: The move
+- id: places
+  title: The same move in different places
+- id: fails
+  title: Where it fails
+- id: near
+  title: Not the same
+- id: try
+  title: Try it
+details:
+  id: tech.let-the-conditions-force-it
+  name: Let the conditions force it
+  cue: Something is to be made, and the conditions on it say something about single places already.
+  move: Suppose that the thing exists and work out what it must be at each place. Then take this as its definition and
+    check it.
+  near:
+  - tech.define-the-smallest-such-object
+  - tech.solve-for-one-piece-at-a-time
+  - tech.check-on-generators
+  - tech.guess-where-it-is-forbidden
+relations:
+- relation: confusable-with
+  target: tech.define-the-smallest-such-object
+  reason: There the thing must contain something and be closed under certain steps, and many things do this. The smallest
+    one is taken. Here the conditions leave only one candidate.
+- relation: confusable-with
+  target: tech.solve-for-one-piece-at-a-time
+  reason: There each condition contains one new unknown piece, and the pieces are found in a fixed order, each from the
+    earlier ones. Here one formula or one rule gives the value at every place.
+- relation: confusable-with
+  target: tech.check-on-generators
+  reason: There two things are given already, and they are shown to agree because they agree at a few places. That is
+    the first half of the present move. Nothing has to be made.
+- relation: confusable-with
+  target: tech.guess-where-it-is-forbidden
+  reason: There the calculation that finds the answer uses a step that is not allowed. Here each step is allowed if the
+    thing exists, and only its existence is open.

@@ -1,0 +1,63 @@
+id: grp.pieces.cube.proof
+kind: proof
+cluster: grp-pieces
+status: draft
+title: Forget how the corners and edges are turned
+gist: The map to the two permutations has a commutative kernel, and its image has the product of two simple alternating
+  groups as a subgroup of index two.
+body: |-
+  *The argument*
+
+  *Step 1.* The product keeps the three conditions, because a permutation of the entries does not change their sum and the sign is a homomorphism. It is associative, the element $(0,0,e,e)$ is neutral, and $(-\sigma^{-1}x,-\tau^{-1}y,\sigma^{-1},\tau^{-1})$ is inverse to $(x,y,\sigma,\tau)$. So $B$ is a group.
+
+  *Step 2.* Let $f:B\to S_8\times S_{12}$ be the homomorphism $(x,y,\sigma,\tau)\mapsto(\sigma,\tau)$. Its kernel $K$ consists of the pairs $(x,y)$ with the two sums $0$, with addition as the product. The first seven entries of $x$ and the first eleven of $y$ are free, and the last ones are determined. So $K$ is commutative with $3^7\cdot2^{11}$ elements. By [[grp.series.abelian-composition-series]] its composition factors are $C_3$, seven times, and $C_2$, eleven times.
+
+  *Step 3.* The image of $f$ is the group $P$ of all pairs $(\sigma,\tau)$ with the same sign, since $(0,0,\sigma,\tau)\in B$ for such a pair. The map $(\sigma,\tau)\mapsto\operatorname{sgn}\sigma$ is a homomorphism of $P$ onto $\{1,-1\}$ with the kernel $A_8\times A_{12}$. This kernel has the normal subgroup $A_8\times\{e\}$ with a quotient isomorphic to $A_{12}$. Both groups are simple by [[grp.permutations.an-simple]]. So by [[grp.series.length-additive]], used twice, $P$ has the composition factors $C_2$, $A_8$, $A_{12}$. As $B/K\cong P$, the same theorem gives the factors of $B$, namely those of $K$ and of $P$ together.
+
+  *Step 4.* The number of elements is
+  $$|B|=3^7\cdot2^{11}\cdot\frac{8!\cdot12!}2=43\,252\,003\,274\,489\,856\,000 .$$
+  This proves all claims. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: grp.pieces.cube
+requires:
+- atom: grp.series.length-additive
+  capability: apply
+  reason: The pieces of a group are those of a normal subgroup and of its quotient.
+- atom: grp.series.abelian-composition-series
+  capability: apply
+  reason: The pieces of a finite commutative group are read from its order.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: The groups A_8 and A_12 are simple.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The product keeps the three conditions, because a permutation of the entries does not change their sum
+    and the sign is a homomorphism.
+  title: A group
+- id: s2
+  output: Let $f:B\to S_8\times S_{12}$ be the homomorphism $(x,y,\sigma,\tau)\mapsto(\sigma,\tau)$.
+  title: The kernel
+- id: s3
+  output: The image of $f$ is the group $P$ of all pairs $(\sigma,\tau)$ with the same sign, since $(0,0,\sigma,\tau)\in
+    B$ for such a pair.
+  title: The image
+- id: s4
+  output: The number of elements is $|B|=3^7\cdot2^{11}\cdot\frac{8!\cdot12!}2=43\,252\,003\,274\,489\,856\,000
+    $.
+  title: The number of elements
+lean:
+  path: lean/Arche/Lessons/Next/N2Pieces/CubeGroup.lean
+  declaration: Arche.Lessons.Next.N2Pieces.CubeGroup.cube
+  scope: 'The set B as a structure with the three conditions, its group law proved from the formula of the statement
+    (Step 1: closure, associativity, neutral element, left inverse), 43252003274489856000 elements, the multiset
+    of composition factors A8, A12, 12 times C2, 7 times C3, the four classes different, and length 21 for every
+    composition series. The steps are those of the prose: the kernel K with its free entries, the image P of the
+    pairs with the same sign, the sign with kernel A8 x A12, and the count. Composition series and the additivity
+    and uniqueness of their factors are taken from TauCeti, as the prose cites them. The remark on Rubik''s cube,
+    that the face turns generate a group isomorphic to B, is quoted there without proof and is not formalised.'

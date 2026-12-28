@@ -1,0 +1,28 @@
+id: comb.nets.puzzle
+kind: definition
+cluster: comb-nets
+status: draft
+title: Sliding tiles on a graph
+gist: Tiles lie on all places of a graph but one, and the walks of the free place permute them.
+body: |-
+  Let $G$ be a finite connected graph with at least two vertices, its *places*. On each place but one lies a tile, and all tiles are different. The place without a tile is the *hole*. A *move* shifts a tile along an edge into the hole, so that the tile and the hole change places. A *position* says where the hole is and which tile lies on which place.
+
+  In a sequence of moves the hole goes along a walk in $G$. The first position and this walk determine the last position. Let $v$ be a place. For a closed walk $\omega$ from $v$ to $v$ let $\pi_\omega$ be the permutation of $V\setminus\{v\}$ that sends $s$ to $t$ if the tile that lay on $s$ at the beginning lies on $t$ at the end. The *puzzle group* of $G$ at $v$ is
+  $$W_v(G)=\{\pi_\omega:\ \omega\text{ is a closed walk from }v\text{ to }v\}.$$
+
+  *Once round a cycle*
+
+  Let the hole go along a cycle $v,u_1,u_2,\ldots,u_m,v$. With its first step the tile of $u_1$ comes to $v$. Then the tile of $u_2$ comes to $u_1$, and so on, and when the hole returns to $v$, the tile that waits on $v$ comes to $u_m$. So
+  $$\pi_\omega=(u_m\ u_{m-1}\ \ldots\ u_1),$$
+  where each place in the bracket is sent to the next one and the last to the first. All tiles that lie beside the cycle stay where they are.
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know walks and cycles in a graph.
+parts:
+- id: cycle
+  title: Once round a cycle

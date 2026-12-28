@@ -1,0 +1,18 @@
+id: ana.grid.solve-by-waves
+kind: statement
+cluster: ana-grid
+status: draft
+title: An equation solved wave by wave
+gist: For each pure wave the equation is a division by a number. The grid makes no error except that it confuses waves.
+body: |-
+  Let $f$, $c_j$, $N=2n+1$ and $\gamma_j$ be as in [[ana.grid.aliasing]]. The equation $-u''+u=f$ has exactly one solution with period $2\pi$ and a continuous second derivative, namely $u(x)=\sum_j\frac{c_j}{1+j^2}e^{\mathrm ijx}$. The calculated function
+  $$U(x)=\sum_{|j|\le n}\frac{\gamma_j}{1+j^2}\,e^{\mathrm ijx}$$
+  satisfies $|u(x)-U(x)|\le2\sum_{|j|>n}|c_j|$ for all $x$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.grid.aliasing
+  capability: apply
+  reason: Know the error of the coefficients.

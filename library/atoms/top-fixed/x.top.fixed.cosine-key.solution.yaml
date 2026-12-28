@@ -1,0 +1,60 @@
+id: x.top.fixed.cosine-key.solution
+kind: solution
+cluster: top-fixed
+status: draft
+title: After two presses one is in an interval that shrinks
+gist: Two steps lead into the interval from zero to one, where the slope is at most sin 1 in absolute value.
+body: |-
+  *Answer*
+
+  (c) About six, and from alternating sides, since the multiplier is $-\sin p\approx-0.674$.
+
+  *The argument*
+
+  *Step 1.* After two presses the number lies in $[0,1]$. The first press leads into $[-1,1]$. There the cosine is positive, because $1<\frac\pi2$, and it is at most $1$.
+
+  *Step 2.* For $x,y\in[0,1]$ we have $|\cos x-\cos y|\le s|x-y|$ with $s=\sin1<1$. By the mean value theorem the quotient of the differences is $-\sin\xi$ with $\xi$ between $x$ and $y$, and the sine increases on $[0,1]$.
+
+  *Step 3.* There is exactly one fixed point $p$. The function $x-\cos x$ is negative at $0$ and positive at $1$, so it has a zero in $[0,1]$. By Step 1 every fixed point lies in $[0,1]$, since it does not change when one presses twice. For two of them $|p-p'|\le s|p-p'|$ by Step 2, so $p=p'$.
+
+  *Step 4.* Every orbit converges to $p$. Let $x$ be the number after two presses. By Step 2 and induction $|\cos^n(x)-p|\le s^n|x-p|$, where $\cos^n$ stands for $n$ presses.
+
+  *Step 5.* The quotient of two successive errors tends to $-\sin p\approx-0.674$. This is [[top.fixed.multiplier]] (c). So in the long run the signs of the errors alternate. After $k$ presses the size of the error is multiplied by about $0.674^k$, and this is $\frac1{10}$ for $k=\frac{\ln10}{-\ln0.674}\approx5.8$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.top.fixed.cosine-key
+requires:
+- atom: ana.deriv.mean-value
+  capability: apply
+  reason: Differences of values are bounded by the largest slope.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: A continuous function that changes sign has a zero.
+- atom: top.fixed.multiplier
+  capability: apply
+  reason: The quotient of successive errors tends to the multiplier.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: After two presses the number lies in $[0,1]$.
+- id: s2
+  output: For $x,y\in[0,1]$ we have $|\cos x-\cos y|\le s|x-y|$ with $s=\sin1<1$.
+- id: s3
+  output: There is exactly one fixed point $p$.
+- id: s4
+  output: Every orbit converges to $p$.
+- id: s5
+  output: The quotient of two successive errors tends to $-\sin p\approx-0.674$.
+lean:
+  path: lean/Arche/Lessons/Next/N14Fixed/CosineKey.lean
+  declaration: Arche.Lessons.Next.N14Fixed.CosineKey.cosine_key
+  scope: 'Parts (a), (b) and (c), by Steps 1 to 5 of the prose with the factor sin 1 and the theorem on the multiplier.
+    The approximate values are proved as bounds: p within 0.0005 of 0.739, the multiplier within 0.0005 of -0.674,
+    and the real number k with (sin p)^k = 1/10 within 0.05 of 5.8; the errors alternate in sign from some time
+    on, and k presses multiply the error by a factor that tends to (-sin p)^k.'

@@ -1,0 +1,44 @@
+id: x.geo.incidence.distinct-distances.solution
+kind: solution
+cluster: geo-incidence
+status: draft
+title: No distance is frequent enough
+gist: Every distance takes only a small part of all pairs, so there must be many distances.
+body: |-
+  *The answer*
+
+  There are at least $\frac{n^{2/3}}{36}$. The grid with $n=k^2$ points and $k\ge2$ has at most $\frac{k(k+1)}2-1<n$ different distances. This need not be the exact number, since for example $5^2+0^2=3^2+4^2$.
+
+  *The argument*
+
+  *Step 1.* The bound holds. If one stretches the plane, a distance $d>0$ becomes $1$. So by [[geo.incidence.unit-distances]] each distance occurs for at most $4n^{4/3}+5n\le9n^{4/3}$ pairs. There are $\frac{n(n-1)}2\ge\frac{n^2}4$ pairs. So there are at least $\frac{n^2}{36n^{4/3}}=\frac{n^{2/3}}{36}$ distances.
+
+  *Step 2.* The bound for the grid holds. The distances are $\sqrt{a^2+b^2}$ with $0\le b\le a\le k-1$ and $a\ge1$. There are $\frac{k(k+1)}2$ pairs $(a,b)$ with $0\le b\le a\le k-1$, and $(0,0)$ is left out. For $k\ge2$ this is less than $k^2$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.geo.incidence.distinct-distances
+requires:
+- atom: geo.incidence.unit-distances
+  capability: apply
+  reason: It says how often one distance can occur.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The bound holds.
+  title: The bound
+- id: s2
+  output: The bound for the grid holds.
+  title: The grid
+lean:
+  path: lean/Arche/Lessons/Next/N10Incidence/DistinctDistances.lean
+  declaration: Arche.Lessons.Next.N10Incidence.DistinctDistances.distinct_distances
+  scope: Both answers, along the two steps of the prose. The lower bound n^(2/3)/36 for n ≥ 2 points has the fact
+    on drawings of geo.incidence.unit-distances (DrawingFact, assumed and not proved) as an explicit hypothesis
+    and uses the certified bound of that atom after stretching the plane. The upper bound k(k+1)/2 - 1 < k² for
+    k ≥ 2 is proved without this hypothesis, for a square grid with any corner, direction and step.

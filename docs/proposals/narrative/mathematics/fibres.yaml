@@ -1,0 +1,84 @@
+# Mathematics that the page states in its own words and that no atom holds, with certificates by Opus 5.6 subagents.
+- id: m1
+  place: Uniform fibres, opening
+  claim: The rotation group R of a cube (the 24 signed permutation matrices of determinant 1 in dimension 3) acts
+    transitively on the 6 faces, the 8 corners and the 12 edges, and the elements that bring a given face (corner,
+    edge) to a given place number 4 (3, 2).
+  lean:
+    path: lean/Arche/Developments/Levels/Fibres.lean
+    declaration: Arche.Developments.Levels.Fibres.m1
+    scope: The whole claim. That these matrices are the rotations of a solid cube is taken as the definition.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m2
+  place: Two axes, first paragraph
+  claim: Let D be the 3 rotations about a long diagonal and U the 4 rotations about the upright axis. The products
+    ud (u in U, d in D) are 12 different elements and are not a subgroup.
+  lean:
+    path: lean/Arche/Developments/Levels/Fibres.lean
+    declaration: Arche.Developments.Levels.Fibres.m2
+    scope: The whole claim, for each long diagonal.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m3
+  place: Two axes, second paragraph
+  claim: Let K be the rotations that send the upright axis to itself and H those that send the axis from left to
+    right to itself. Each has 8 elements, they meet in the 4 rotations that send each of the three axes to itself
+    (the identity and the three half turns), there are 16 products kh, each is written in exactly 4 ways, namely
+    (k x^-1)(x h) with x in both.
+  lean:
+    path: lean/Arche/Developments/Levels/Fibres.lean
+    declaration: Arche.Developments.Levels.Fibres.m3
+    scope: The whole claim. A half turn is the only rotation about an axis, other than the identity, whose square
+      is the identity.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m4
+  place: Two axes, third paragraph
+  claim: With K as above and D the rotations about a long diagonal, every rotation is kd in exactly one way, and
+    dk in exactly one way.
+  lean:
+    path: lean/Arche/Developments/Levels/Fibres.lean
+    declaration: Arche.Developments.Levels.Fibres.m4
+    scope: The whole claim, for each long diagonal.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m5
+  place: A place to count from
+  claim: The 6 rotations that send a long diagonal to itself bring each face to the top exactly once. For the subgroup
+    T of the identity and the half turn about the upright axis, no subgroup contains exactly one element of each
+    left coset of T.
+  lean:
+    path: lean/Arche/Developments/Levels/Fibres.lean
+    declaration: Arche.Developments.Levels.Fibres.m5
+    scope: The whole claim, for each long diagonal. For a subgroup, left and right cosets of T make no difference
+      here.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+- id: m6
+  place: Around it
+  claim: 24 does not divide 64.
+  lean:
+    path: lean/Arche/Developments/Levels/Fibres.lean
+    declaration: Arche.Developments.Levels.Fibres.m6
+    scope: The claim, with the count of the 64 paintings.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound

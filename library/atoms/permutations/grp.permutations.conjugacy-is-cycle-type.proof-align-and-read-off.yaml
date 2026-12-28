@@ -54,6 +54,12 @@ annotations:
     [[grp.cosets.centraliser]].'
   packaging:
   - Direct, in each direction; the converse is a construction.
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: Two permutations with the same cycle lengths are written one under the other. The map that sends each
+    entry to the one below it renames the points, and it conjugates the first permutation into the second.
+  distance: 1
+  span: whole
 requires:
 - atom: grp.permutations.conjugation-relabels
   capability: apply
@@ -64,3 +70,8 @@ requires:
 - atom: grp.cosets.centraliser
   capability: apply
   reason: Identify the quotient of two conjugators as an element commuting with the initial permutation.
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsConjugacy1/Relabel.lean
+  declaration: Arche.Lessons.Astra.PermutationsConjugacy1.Relabel.align
+  scope: Both directions by matching written cycles and relabelling. Every aligned pair covering the points once
+    admits a slot map and every such map conjugates. All conjugators are exactly its left coset by the centraliser.

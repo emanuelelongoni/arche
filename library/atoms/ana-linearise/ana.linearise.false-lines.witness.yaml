@@ -1,0 +1,52 @@
+id: ana.linearise.false-lines.witness
+kind: witness
+cluster: ana-linearise
+status: draft
+title: Between two parabolas
+gist: Every line through the origin leaves the space between two parabolas for a while, so no line notices that
+  the ground is lower there.
+body: |-
+  Let $f(x,y)=(y-x^2)(y-2x^2)$.
+
+  *Along every line*
+
+  Let $v=(p,q)\ne0$. If $q=0$, then $f(tv)=2p^4t^4>0$ for $t\ne0$. If $q\ne0$, then
+  $$f(tv)=(tq-t^2p^2)(tq-2t^2p^2)=t^2(q-tp^2)(q-2tp^2).$$
+  Both brackets have the sign of $q$ if $2|t|p^2<|q|$. So $f(tv)>0=f(0)$ for these $t\ne0$. Along each line there is a strict local minimum at $0$.
+
+  *Between the parabolas*
+
+  At the points $\bigl(x,\frac32x^2\bigr)$ with $x\ne0$ we have $f=\frac12x^2\cdot\bigl(-\frac12x^2\bigr)=-\frac14x^4<0$. These points come as close to $0$ as one likes. So $f$ has no local minimum at $0$.
+
+  *Where the argument breaks*
+
+  Along the line through $v=(1,q)$ with $q>0$ the ground is higher than at $0$ for $0<t<\frac q2$, but lower for $\frac q2<t<q$. This width depends on the direction, and it tends to $0$ as the line turns towards the axis. The second derivative of $f$ at $0$ gives $Q(h_1,h_2)=2h_2^2$, which is $0$ along the axis. If it were positive for all $h\ne0$, [[ana.linearise.critical]] would give one radius for all directions.
+source:
+  path: docs/proposals/levels/designs/second-order.yaml
+  original: true
+references: []
+refutes: ana.linearise.false-lines
+requires:
+- atom: ana.linearise.false-lines
+  capability: read
+  reason: Find a function that rises along every line and still falls nearby.
+- atom: ana.linearise.critical
+  capability: explain
+  reason: Say which hypothesis would give a common width.
+parts:
+- id: along-every-line
+  title: Along every line
+- id: between-the-parabolas
+  title: Between the parabolas
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+relations:
+- relation: illuminates
+  target: ana.linearise.false-directions
+  reason: There, too, each line has a margin of its own, and the margins shrink to nothing as the line turns.
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLineariseSecondOrder2/Lines.lean
+  declaration: Arche.Lessons.Astra.AnaLineariseSecondOrder2.Lines.certificate
+  scope: The continuous polynomial has strict minima on every nonzero line but no local minimum in the plane. Proves
+    the parabolic values, Hessian quadratic form and shrinking first return q/2 with signs on each side. Rises means
+    above zero, not monotone. The hypothetical positive definite test is a separate cited theorem.

@@ -1,0 +1,54 @@
+id: fld.power.normal-basis.proof
+kind: proof
+cluster: fld-power
+status: draft
+title: An equation of smaller degree would have too many roots
+gist: A linear relation between the first n powers of the map would be a polynomial of small degree that vanishes
+  on the whole field.
+body: |-
+  *The argument*
+
+  The map $\varphi(x)=x^q$ is an automorphism of $K$ that fixes $F$, so it is a linear map of the vector space $K$ over $F$. This space has dimension $n$.
+
+  *Step 1.* The minimal polynomial of $\varphi$ over $F$ is $X^n-1$. We have $\varphi^n=\mathrm{id}$ [[fld.frobenius.finite]]. Suppose $c_0+c_1\varphi+\cdots+c_{n-1}\varphi^{n-1}=0$ with $c_i\in F$. Then the polynomial $c_0X+c_1X^q+\cdots+c_{n-1}X^{q^{n-1}}$ vanishes at all $q^n$ elements of $K$. Its degree is at most $q^{n-1}$, so it is the zero polynomial [[ring.poly.root-bound]], and all $c_i$ are $0$. So no nonzero polynomial of degree less than $n$ annihilates $\varphi$.
+
+  *Step 2.* Part (a) holds. By [[lin.annihilate.vector]] there is a $b\in K$ such that no nonzero polynomial $h$ of degree less than $n$ satisfies $h(\varphi)b=0$. This means that $b,\varphi(b),\ldots,\varphi^{n-1}(b)$ are linearly independent. There are $n$ of them, so they form a basis.
+
+  *Step 3.* Part (b) holds. Apply $\varphi$ to the sum. The coefficients are fixed, each power of $b$ moves to the next one, and $\varphi(b^{q^{n-1}})=\varphi^n(b)=b$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: fld.power.normal-basis
+requires:
+- atom: fld.frobenius.finite
+  capability: apply
+  reason: The qth power is an automorphism of order n that fixes F.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: A nonzero polynomial has at most as many roots as its degree.
+- atom: lin.annihilate.vector
+  capability: apply
+  reason: One vector has the minimal polynomial of the whole operator.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The minimal polynomial of $\varphi$ over $F$ is $X^n-1$.
+  title: The minimal polynomial of the map
+- id: s2
+  output: Part (a) holds.
+  title: One element for all
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The rotation
+lean:
+  path: lean/Arche/Lessons/Next/N3Finite/NormalBasis.lean
+  declaration: Arche.Lessons.Next.N3Finite.NormalBasis.normal_basis
+  scope: 'Both parts, for every field K with q^n elements over a field F with q elements. The steps are those of
+    the prose: a relation between the first n powers of the map would be a polynomial with too many roots, so the
+    minimal polynomial is X^n - 1; the vector comes from the certificate of lin.annihilate.vector.proof; then the
+    q-th power is applied to the sum. Part (b) is in fact proved for every b.'

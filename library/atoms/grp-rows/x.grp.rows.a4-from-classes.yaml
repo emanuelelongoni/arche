@@ -1,0 +1,29 @@
+id: x.grp.rows.a4-from-classes
+kind: problem
+cluster: grp-rows
+status: draft
+title: A table from multiplication alone
+gist: Find the character table of the alternating group on four letters from the way in which its classes multiply,
+  without looking at a single representation.
+body: |-
+  In $A_4$ let $T$ be the class of the three products of two disjoint transpositions. The eight cycles of three letters form two classes $C$ and $C'$ with four elements each, where $C$ contains $(1\,2\,3)$ and $C'$ contains $(1\,3\,2)$. The set $V=\{e\}\cup T$ is a normal subgroup, and $C$ and $C'$ are cosets of $V$.
+
+  (a) Find the numbers with which the classes multiply. In other words, write the products of the class sums $z_T$, $z_C$ and $z_{C'}$ as combinations of $e$, $z_T$, $z_C$ and $z_{C'}$.
+
+  (b) Find all solutions $(w_T,w_C,w_{C'})$ of the equations that belong to them.
+
+  (c) Find the character table of $A_4$ from (b).
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: grp.rows.class-numbers
+  capability: read
+  reason: The solutions of the equations are the rows.
+exercises:
+- atom: grp.rows.class-numbers
+  capability: apply
+cue: named
+difficulty:
+- coordination

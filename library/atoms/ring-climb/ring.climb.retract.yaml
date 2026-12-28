@@ -1,0 +1,26 @@
+id: ring.climb.retract
+kind: statement
+cluster: ring-climb
+status: draft
+title: A ring on which a Noetherian ring can be projected
+gist: If a Noetherian ring has a projection onto a subring that respects multiplication by the subring, then the
+  subring is Noetherian.
+body: Let $S$ be a commutative Noetherian ring and $A$ a subring with the same $1$. Suppose that there is an additive
+  map $\rho:S\to A$ with $\rho(1)=1$ and $\rho(as)=a\,\rho(s)$ for all $a\in A$ and $s\in S$. Then $A$ is Noetherian.
+  For each ideal $I$ of $A$ we have $IS\cap A=I$, where $IS$ is the ideal of $S$ that $I$ generates.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Noetherian rings.
+relations:
+- relation: contrasts-with
+  target: ring.climb.false-subring
+  reason: Without a projection the claim fails.
+- relation: illuminates
+  target: ring.invariants.hilbert
+  reason: For the invariants of a finite group whose order can be inverted, the average over the group is such a
+    projection.

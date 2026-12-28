@@ -1,0 +1,29 @@
+id: geo.quotient-surfaces.lines-and-classes
+kind: statement
+cluster: geo-quotient-surfaces
+status: draft
+title: One line for each kind of turn
+gist: The lines over the singular point correspond to the conjugacy classes other than the identity, and along each arm
+  stand the powers of one generator.
+body: |-
+  Let $G$ be a finite subgroup of $SU(2)$ that contains $-e$, and let $X$ be the resolution of $\mathbb C^2/G$ in [[geo.quotient-surfaces.three-chains]]. For a pole $p$ with the number $n$ let $g_p$ be the generator of its stabiliser that multiplies $p$ by $e^{\pi i/n}$.
+
+  (a) Assign to the line $E_{j,m}$ the conjugacy class of $g_p^m$ for $p\in O_j$, and to $E_0$ the class of $-e$. This is a bijection from the lines of $X$ to the conjugacy classes of $G$ different from $\{e\}$. Since $g_p^{n}=-e$, the arm that belongs to $O_j$, read from its end to the middle, is
+  $$g_p,\ g_p^2,\ \ldots,\ g_p^{n_j-1},\ g_p^{n_j}=-e .$$
+
+  (b) The class determines the orders along its line. Let $g$ be in the class, with the eigenvalues $e^{2\pi i\alpha}$ and $e^{2\pi i(1-\alpha)}$ and $0<\alpha\le\frac12$, and let $x,y$ be the coordinates of an orthonormal basis of eigenvectors for them, in this order. A polynomial $F\ne0$ that does not change under $G$ has along the line the order
+  $$\min\{\alpha a+(1-\alpha)b\},$$
+  taken over the monomials $x^ay^b$ of $F$.
+
+  (c) So if there are three orbits of poles with the numbers $p,q,r$, then $G$ has $p+q+r-1$ conjugacy classes, and the net has $p+q+r-2$ knots.
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+requires:
+- atom: geo.quotient-surfaces.three-chains
+  capability: read
+  reason: Know the lines of the resolution.
+- atom: geo.quotient-surfaces.poles
+  capability: read
+  reason: Know the conjugacy classes as powers of generators that belong to poles.

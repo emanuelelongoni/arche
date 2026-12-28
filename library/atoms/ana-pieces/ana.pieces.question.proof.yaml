@@ -1,0 +1,60 @@
+id: ana.pieces.question.proof
+kind: proof
+cluster: ana-pieces
+status: draft
+title: Ask with the form itself
+gist: The question is written as the form with a fixed second entry. There the space may be subtracted for free.
+body: |-
+  *The idea*
+
+  A linear question about $u-u_V$ becomes a value of $a$. The error is not seen by $V$, so one may subtract any element of $V$ on the other side.
+
+  *The argument*
+
+  *Step 1.* The element $z$ exists and is unique. The form $(v,w)\mapsto a(w,v)$ satisfies the same two inequalities as $a$, so [[ana.hilbert.lax-milgram]] applies to it.
+
+  *Step 2.* Parts (a) and (b) hold. We have $\ell(u)-\ell(u_V)=\ell(u-u_V)=a(u-u_V,z)$. For $w\in V$ we may subtract $a(u-u_V,w)=0$, by [[ana.pieces.cea]]. If $z\in V$, take $w=z$.
+
+  *Step 3.* Part (c) holds. For symmetric $a$ and $\ell=f$ we have $z=u$. With $w=u_V$ part (a) gives $f(u)-f(u_V)=a(u-u_V,u-u_V)$. $\blacksquare$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.pieces.question
+requires:
+- atom: ana.pieces.cea
+  capability: apply
+  reason: The error is perpendicular to V.
+- atom: ana.hilbert.lax-milgram
+  capability: apply
+  reason: Find the element that asks the question.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The element $z$ exists and is unique.
+  title: Who asks the question
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: Two errors
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The question that the load asks
+  after:
+  - s2
+hypotheses:
+- hypothesis: a is symmetric, for (c)
+  used_in:
+  - s3
+- hypothesis: $a(v,v)\ge c\|v\|^2$
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaPiecesComputation1/Question.lean
+  declaration: Arche.Lessons.Astra.AnaPiecesComputation1.Question.certificate
+  scope: Full dual problem, error identity, bound, exactness and symmetric work comparison including equality.

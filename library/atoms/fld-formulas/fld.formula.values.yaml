@@ -1,0 +1,44 @@
+id: fld.formula.values
+kind: definition
+cluster: fld-formulas
+status: draft
+title: A formula in several letters and its values
+gist: A list of steps with letters in it, together with all the numbers that can come out if every root and every
+  logarithm is chosen freely.
+body: |-
+  A *formula in the letters* $a_1,\ldots,a_n$ is a finite list of steps. The $i$th step says how a quantity $u_i$ is made, with $j,k<i$:
+
+  - (a) $u_i$ is a given complex number, or one of the letters;
+  - (b) $u_i$ is $u_j+u_k$, $u_j-u_k$ or $u_j\cdot u_k$;
+  - (c) $u_i$ is $u_j/u_k$;
+  - (d) $u_i$ is $\varphi(u_j)$ with a given holomorphic function $\varphi:\mathbb C\to\mathbb C$;
+  - (e) $u_i$ is an $m$th root of $u_j$, with a given $m\ge1$;
+  - (f) $u_i$ is a logarithm of $u_j$.
+
+  Now put numbers $a=(a_1,\ldots,a_n)\in\mathbb C^n$ for the letters. A *run* of the formula at $a$ is a list of complex numbers $u_1,\ldots,u_N$ that follows the steps. In (c) this asks that $u_k\ne0$, in (e) that $u_i^m=u_j$, and in (f) that $e^{u_i}=u_j$. A *value* of the formula at $a$ is the last number $u_N$ of a run at $a$.
+
+  *How many values*
+
+  A formula may have several values at a point, or infinitely many, or none. $\sqrt{a_1}$ has two values for $a_1\ne0$ and one for $a_1=0$. $\log a_1$ has infinitely many for $a_1\ne0$ and none for $a_1=0$. $\sqrt{\log a_1}$ has at $a_1=1$ the value $0$, and two square roots of each number $2\pi ik$ with $k\ne0$.
+
+  *Why all values*
+
+  Whoever says that a formula solves an equation may choose the signs and the logarithms anew for each equation. If one shows that no value is a solution, this excuse is gone.
+source:
+  path: docs/commissions/no-formula/README.md
+  original: true
+references: []
+requires:
+- atom: ana.several-complex.cauchy
+  capability: recognise
+  reason: The values will depend holomorphically on the letters.
+relations:
+- relation: contrasts-with
+  target: fld.formula.formula
+  reason: There the choices are made once, by functions on a disc, and integrals are allowed. Here the choices are
+    free at each point, and there are several letters.
+parts:
+- id: many
+  title: How many values
+- id: why
+  title: Why all values

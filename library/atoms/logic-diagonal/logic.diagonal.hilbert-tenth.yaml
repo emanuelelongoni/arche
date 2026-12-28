@@ -1,0 +1,24 @@
+id: logic.diagonal.hilbert-tenth
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Hilbert's tenth problem has no solution
+gist: No program can decide for every polynomial equation with integer coefficients whether it has a solution in
+  integers.
+body: |-
+  (a) Every Diophantine set is listable.
+
+  (b) There is a polynomial $p(x,y_1,\ldots,y_k)$ with integer coefficients such that the set of the $x\in\mathbb N$ for which $p(x,y)=0$ has a solution $y\in\mathbb N^k$ is not decidable.
+
+  (c) There is no program that decides for every polynomial with integer coefficients in any number of variables whether it has a zero with integer coordinates. This answers the tenth problem of Hilbert's list of 1900, in the negative.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.dprm
+  capability: read
+  reason: Know that listable sets are Diophantine.
+- atom: logic.diagonal.halting-listable
+  capability: read
+  reason: Know a listable set that is not decidable.

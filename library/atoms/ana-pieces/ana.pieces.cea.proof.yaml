@@ -1,0 +1,77 @@
+id: ana.pieces.cea.proof
+kind: proof
+cluster: ana-pieces
+status: draft
+title: The error does not see the space
+gist: Both solutions answer the questions of the subspace in the same way. So in one place of the form the calculated
+  solution may be replaced by any element of the subspace.
+body: |-
+  *The idea*
+
+  Subtract the two conditions. What remains says that the error is perpendicular to $V$, if one takes $a$ for an inner product.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. On $V$, which is a Hilbert space with the norm of $H$, the form $a$ satisfies the same two inequalities. So [[ana.hilbert.lax-milgram]] gives exactly one $u_V$. For $v\in V$ we have $a(u,v)=f(v)=a(u_V,v)$.
+
+  *Step 2.* Part (b) holds. Let $e=u-u_V$ and $v\in V$. Then $v-u_V\in V$, so $a(e,v-u_V)=0$ and
+  $$c\|e\|^2\le a(e,e)=a(e,u-v)+a(e,v-u_V)=a(e,u-v)\le C\|e\|\|u-v\|.$$
+  If $e\ne0$, divide by $c\|e\|$.
+
+  *Step 3.* Part (c) holds. Let $a$ be symmetric. Then $u-v=e+(u_V-v)$, where $a(e,u_V-v)=0$. So $\|u-v\|_a^2=\|e\|_a^2+\|u_V-v\|_a^2$. This gives the first claim, and the second one follows from $c\|e\|^2\le\|e\|_a^2\le\|u-v\|_a^2\le C\|u-v\|^2$. $\blacksquare$
+
+  *Remarks*
+
+  That $V$ has finite dimension was used only to have a Hilbert space again. A closed subspace is enough.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+proves: ana.pieces.cea
+requires:
+- atom: ana.pieces.galerkin
+  capability: apply
+  reason: Use the two conditions.
+- atom: ana.hilbert.lax-milgram
+  capability: apply
+  reason: Apply it to the subspace.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Existence and the central equation
+- id: s2
+  output: Part (b) holds.
+  title: Up to a factor
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The nearest one
+  after:
+  - s1
+hypotheses:
+- hypothesis: $a(v,v)\ge c\|v\|^2$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $|a(v,w)|\le C\|v\|\|w\|$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: a is symmetric, for (c)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaPiecesComputation1/Cea.lean
+  declaration: Arche.Lessons.Astra.AnaPiecesComputation1.Cea.certificate
+  scope: All three parts for a bounded coercive real bilinear form including the sharp energy comparison and equality
+    case.

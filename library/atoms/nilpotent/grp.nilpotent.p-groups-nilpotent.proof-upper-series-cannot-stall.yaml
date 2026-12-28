@@ -3,7 +3,7 @@ kind: proof
 cluster: nilpotent
 status: draft
 body: |-
-  **Proof B: the upper central series cannot stall.**
+  **Proof: the upper central series cannot stall.**
 
   *What it proves.* All three claims of the theorem.
 
@@ -48,3 +48,8 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Each strict inclusion of p-subgroups multiplies the order by at least p.
+lean:
+  path: lean/Arche/Lessons/Astra/NilpotentPGroupsNilpotent1/Upper.lean
+  declaration: Arche.Lessons.Astra.NilpotentPGroupsNilpotent1.Upper.cannotStall
+  scope: Nontrivial centres of successive quotients force strict growth, giving nilpotence, class at most n and
+    order at least p^i through the class, including the trivial case.

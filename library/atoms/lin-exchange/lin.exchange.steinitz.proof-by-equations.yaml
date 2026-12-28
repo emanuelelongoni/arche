@@ -21,6 +21,20 @@ source:
   original: true
 references: []
 proves: lin.exchange.steinitz
+techniques:
+- atom: tech.split-off-one-piece
+  citation: One equation is solved for one unknown, and the result is put into the others. What is left is a system
+    with one equation and one unknown less, still with more unknowns than equations.
+  distance: 1
+  span:
+  - s1
+- atom: tech.too-many-for-the-dimension
+  citation: If $m>n$, the $m$ vectors $u_j$ are combinations of only $n$ vectors $w_i$. A relation between them
+    is a solution of $n$ equations in $m$ unknowns, and there is one that is not zero.
+  distance: 2
+  span:
+  - s1
+  - s2
 requires:
 - atom: grp.linear.linear-independence
   capability: apply

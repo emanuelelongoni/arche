@@ -5,13 +5,15 @@ description: Hand the verification of drafted atoms (first mathematical read, Sa
 
 The writer writes atoms. The verifier, an Opus 5.6 subagent, produces their evidence. Do not write Sage replays or Lean certificates in the main session: brief a subagent, check what comes back, and commit it. The subagent is briefed by the writer and runs on the same model, so its reading is a pre-review. The independent review by GPT-6.3 Astra on the PR still happens (see review-group-atoms).
 
+Since 25 December 2026 the owner leaves Lean certificates to GPT-6.3 Astra's batches ([astra-reviews.md](../../../docs/agents/astra-reviews.md)): what is merged without one enters Astra's work by itself. Use this skill for a certificate only where the work cannot wait for a batch, and for the first read and the Sage replay as before.
+
 Until 23 December 2026 GPT-6.3 Astra held this role through the Codex plugin. It is now kept for reviews. Do not start plugin runs for evidence.
 
 ## Prepare the worktree
 
 - Lean must compile without the network. A fresh worktree has no `lean/.lake/`. Give it its own copy of the packages of a checkout that has built the pinned Mathlib: `mkdir -p lean/.lake && cp -cR <that checkout>/lean/.lake/packages lean/.lake/packages`. On macOS such a copy takes a minute and almost no space. First check that both `lean/lake-manifest.json` files are the same. Do not link to the other checkout: compiling a module of TauCeti or Hex would then write into it. `lean/.lake/` is git-ignored.
 - Scout first: `python3 tools/lean_search.py --scout <proof atoms> > build/scout.txt`, and name that file in the brief. It lists what Archē has already certified and what the libraries hold.
-- The verifier may use TauCeti, Hex and Foundation beside Mathlib: [docs/agents/lean-libraries.md](../../../docs/agents/lean-libraries.md) has the rules. If you know a module that helps, compile it before the run with `python3 tools/lean_library.py <module>` and name it in the brief.
+- The verifier may use TauCeti, Hex, Foundation and, once checked, any other library beside Mathlib: [docs/agents/lean-libraries.md](../../../docs/agents/lean-libraries.md) has the rules. If you know a module that helps, compile it before the run with `python3 tools/lean_library.py <module>` and name it in the brief.
 - The shell is zsh on macOS. Quote a `rev:path` argument (`git show "$B:library/x"`): unquoted, `$B:l` is a history modifier and the path loses its first letter. `sed -i` needs an empty suffix (`sed -i '' …`), and fails silently into building the unedited file if a subagent forgets. Say both in any brief to a subagent that edits or builds.
 - Sage must not write to the home directory. The brief tells the verifier to set `DOT_SAGE` to `build/dot_sage` inside the worktree. `build/` is git-ignored.
 

@@ -1,0 +1,34 @@
+id: x.mod.lost.snake
+kind: problem
+cluster: mod-lost
+status: draft
+title: Count with the snake
+gist: Compute the connecting map for multiplication by n on the fractions, count a quotient, find a rank from two
+  numbers, and compare three maps between short sequences.
+body: |-
+  (a) Multiply the sequence $0\to\mathbb Z\to\mathbb Q\to\mathbb Q/\mathbb Z\to0$ by $n\ge1$. Which map does the snake lemma give from the elements of $\mathbb Q/\mathbb Z$ that $n$ kills to $\mathbb Z/n$? Show that it is an isomorphism.
+
+  (b) How many elements has $A/4A$ for $A=\mathbb Z\oplus\mathbb Z/6$?
+
+  (c) Of a finitely generated abelian group $A$ one knows $|A/2A|=16$ and $|A[2]|=4$. How many elements has a basis of $A$ modulo the elements of finite order?
+
+  (d) A map between two short exact sequences is given by $\alpha,\beta,\gamma$. If two of the three are isomorphisms, must the third be one?
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.snake
+  capability: apply
+  reason: The six terms.
+- atom: mod.lost.index-count
+  capability: apply
+  reason: The count for finitely generated groups.
+exercises:
+- atom: mod.exact.snake
+  capability: apply
+- atom: mod.lost.index-count
+  capability: apply
+cue: named
+difficulty:
+- coordination

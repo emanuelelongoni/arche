@@ -1,0 +1,41 @@
+id: logic.machines.false-no-repeat.witness
+kind: witness
+cluster: logic-machines
+status: draft
+title: A machine that only counts
+gist: One line that adds one and returns to itself never stops and never repeats a configuration.
+body: |-
+  Take one register and the two lines
+
+  1: $R_1+1\to1$
+
+  2: *stop*
+
+  Started in line $1$ with $0$, the machine is after $t$ steps in line $1$ with the content $t$. So it never stops, and no configuration occurs twice.
+
+  *What is true*
+
+  If only finitely many configurations occur in a run and none occurs twice, then the run stops [[logic.machines.bounded-run]].
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+refutes: logic.machines.false-no-repeat
+requires:
+- atom: logic.diagonal.register-machine
+  capability: apply
+  reason: The two lines of the machine have the allowed forms.
+relations:
+- relation: contrasts-with
+  target: logic.machines.bounded-run
+  reason: There the memory is bounded, and then the claim is true.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Next/N13Machines/Runs.lean
+  declaration: Arche.Lessons.Next.N13Machines.Runs.noRepeat
+  scope: The machine with the line R_1+1→1 is well-formed with one register, is in the first line with content t
+    after t steps, never stops and never repeats a configuration; hence the claim for all register machines fails.
+    The paragraph "What is true" is the theorem noRepeat_true in the same file, proved from part (b) of the statement
+    on bounded runs.

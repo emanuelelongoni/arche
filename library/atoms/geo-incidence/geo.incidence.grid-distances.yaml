@@ -1,0 +1,24 @@
+id: geo.incidence.grid-distances
+kind: statement
+cluster: geo-incidence
+status: draft
+title: A grid in which one distance is very frequent
+gist: For every number C there are finite sets of points with more than C times as many unit distances as points.
+body: |-
+  Let $j\ge0$ and $m=5^j$, and let $k\ge4\sqrt m$ be an integer. The $n=k^2$ points
+  $$\frac1{\sqrt m}(x,y)\qquad(x,y\in\{1,\dots,k\})$$
+  of the plane have at least $(j+1)n$ pairs at the distance $1$.
+
+  So for every number $C$ there is a finite set of points in the plane with more than $C$ times as many pairs at the distance $1$ as points.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: nt.q-series.two-squares
+  capability: read
+  reason: It counts in how many ways a number is a sum of two squares.
+relations:
+- relation: contrasts-with
+  target: geo.incidence.unit-distances
+  reason: It bounds the number from above, and this example shows that it is not bounded by a multiple of n.

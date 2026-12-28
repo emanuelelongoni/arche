@@ -3,7 +3,7 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B of the theorem on induced series: one homomorphism for each step.**
+  **Proof of the theorem on induced series: one homomorphism for each step.**
 
   *Idea.* Each new factor is the image of a homomorphism defined on an old term. Kernels are normal, so most of the normality comes from kernels (one conjugation is still needed to make the quotients that serve as targets), and the first isomorphism theorem gives the factor. The argument works for the image of the series under any homomorphism, of which $G \to G/N$ is one case.
 
@@ -67,8 +67,15 @@ requires:
   reason: Descend each composite map to the original factor because the next term lies in its kernel.
 - atom: grp.cosets.dedekind-law
   capability: apply
-  reason: Rewrite the kernel intersection as the product of the next original term with the current term's
-    intersection with N.
+  reason: Rewrite the kernel intersection as the product of the next original term with the current term's intersection
+    with N.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Identify the targets of the surjections with the quotients by the explicitly computed kernels.
+lean:
+  path: lean/Arche/Lessons/GroupSeries/InducedSeries.lean
+  declaration: Arche.Lessons.GroupSeries.InducedSeries.induced_by_homomorphisms
+  scope: 'The same full claim as for the other proof, by the homomorphisms of this one: the restricted quotient
+    map with its kernel and image, the image of a step under an arbitrary homomorphism (the separate lemma image_factor_general),
+    and the three identifications of the quotient factor by the first isomorphism theorem. The closing remark that
+    the induced series may have repeated terms is not formalised.'

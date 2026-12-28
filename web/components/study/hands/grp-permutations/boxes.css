@@ -1,0 +1,32 @@
+.boxes .box {
+  fill: var(--moss);
+}
+.boxes .pway {
+  stroke: var(--moss);
+}
+.boxes [data-mine] :is(.pway, .box) {
+  stroke: var(--evergreen);
+}
+.boxes [data-mine] .pway {
+  stroke-width: 4;
+}
+.boxes [data-mine] .box {
+  fill: var(--evergreen);
+  stroke: none;
+}
+.boxes [data-bad] .pway {
+  stroke: var(--miss);
+}
+.boxes [data-bad] .box {
+  fill: var(--miss);
+}
+.boxes [data-bad][data-mine] .box {
+  fill: #7d2417;
+}
+.page .boxes [data-mine] text,
+.page .boxes [data-bad] text {
+  fill: var(--air);
+}
+.page .boxes text {
+  font-size: 24px;
+}

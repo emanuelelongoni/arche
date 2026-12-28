@@ -1,0 +1,43 @@
+id: ring.climb.equations.proof
+kind: proof
+cluster: ring-climb
+status: draft
+title: The generators need only finitely many members
+gist: The ideal has a finite list of generators, and each of them is a combination of finitely many members of the
+  set.
+body: |-
+  *The argument*
+
+  *Step 1.* Some finite $T\subseteq S$ generates the ideal $(S)$. By [[ring.chains.finitely-many]] and [[ring.chains.finish]] there are $g_1,\dots,g_k$ with $(S)=(g_1,\dots,g_k)$. Each $g_i$ is a sum of finitely many multiples of members of $S$. Let $T$ consist of all members that are used. Then $(S)=(g_1,\dots,g_k)\subseteq(T)\subseteq(S)$.
+
+  *Step 2.* The sets $S$ and $T$ have the same zeros in $L^n$. Let $c\in L^n$ be a zero of all $t\in T$. Each $s\in S$ is $\sum_tq_tt$ with polynomials $q_t$, so $s(c)=\sum_tq_t(c)t(c)=0$. The converse is clear, since $T\subseteq S$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: ring.climb.equations
+requires:
+- atom: ring.chains.finitely-many
+  capability: apply
+  reason: The ideal of S has a finite list of generators.
+- atom: ring.chains.finish
+  capability: apply
+  reason: In a Noetherian ring every ideal has finitely many generators.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Some finite $T\subseteq S$ generates the ideal $(S)$.
+  title: A finite part with the same ideal
+- id: s2
+  output: The sets $S$ and $T$ have the same zeros in $L^n$.
+  title: The same zeros
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N9Climb/Equations.lean
+  declaration: Arche.Lessons.Next.N9Climb.Equations.equations
+  scope: Both parts, for every set S of polynomials in n variables (n = 0 allowed) and every commutative ring L
+    with a homomorphism from R; one finite T serves all L. That R[x_1,...,x_n] is Noetherian, which the prose cites,
+    is taken from Mathlib. The finite part T consists of the members used by the finitely many generators.

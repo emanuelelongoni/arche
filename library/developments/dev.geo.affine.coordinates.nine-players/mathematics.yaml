@@ -70,22 +70,25 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
-  place: '"What is a number?": the numbers of the timetable'
+  place: '"What is a number?": the numbers of the timetable; and the last row of the dictionary in "What a picture says about calculation"'
   claim: >-
-    For the timetable plane there are exactly three maps of the group of shifts that respect sums and send every shift to one with the same direction or to 0; they
-    are 0, 1 and 1 + 1, they add and multiply like the remainders modulo 3, and 1 + 1 + 1 = 0. In the real plane R^2: a quarter turn and (x, y) -> (2x, y) respect
-    sums and do not keep all directions.
+    For the timetable plane there are exactly three maps of the group of shifts that respect sums and send every shift to one with the same direction or
+    to 0; they are 0, 1 and 1 + 1, they add and multiply like the remainders modulo 3, and 1 + 1 + 1 = 0. In the real plane R^2: a quarter turn and (x,
+    y) -> (2x, y) respect sums and do not keep all directions. In every affine plane with the theorem of Desargues, for every shift tau different from 0
+    and every natural number p: tau done p times is 0 if and only if 1 + 1 + ... + 1, with p ones, is 0 in the numbers of the plane.
   lean:
     path: lean/Arche/Developments/NinePlayers/Claim5.lean
     declaration: Arche.Developments.NinePlayers.Claim5.certificate
-    scope: All parts of the claim, for the plane of the timetable as defined in Claim1. That a map sends every shift to one with the same direction or to 0 is written
-      out with the lines that join a point to its images. In the real plane the two maps act on the group of shifts by sending the shift by v to the shift by the
-      image of v; for each it is shown that some shift changes its direction, not how many do.
+    scope: All parts of the claim, for the plane of the timetable as defined in Claim1. That a map sends every shift to one with the same direction or to
+      0 is written out with the lines that join a point to its images. In the real plane the two maps act on the group of shifts by sending the shift by
+      v to the shift by the image of v; for each it is shown that some shift changes its direction, not how many do. The last sentence is proved for every
+      affine plane, finite or not, in which the figure of Desargues with three parallel lines closes; the figure with three lines through a point is not
+      needed. The number p need not be prime.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '"Names for the players", with the figure'
@@ -124,8 +127,7 @@
   place: '"What a picture says about calculation": the sizes of planes'
   claim: >-
     A finite division ring is commutative and its number of elements is a prime power, so K x K has q^2 points with q a prime power; 6 and 10 are not prime powers.
-    There is no affine plane with 36 points if Mathlib or our files make the proof (Bruck-Ryser or Tarry) reasonable; if not, leave this one part out and say so in
-    the scope.
+    There is no affine plane with 36 points.
   lean:
     path: lean/Arche/Developments/NinePlayers/Claim8.lean
     declaration: Arche.Developments.NinePlayers.Claim8.certificate

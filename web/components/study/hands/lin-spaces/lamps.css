@@ -1,0 +1,34 @@
+.pulls {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+.pulls > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pulls .scrub {
+  min-width: 2.6em;
+  padding-block: 8px;
+  text-align: center;
+}
+.pulls button {
+  width: 48px;
+  height: 44px;
+  font: inherit;
+  font-style: italic;
+  color: inherit;
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.pulls button[aria-pressed="true"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.tied {
+  white-space: nowrap;
+  font-feature-settings: "lnum";
+}

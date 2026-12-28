@@ -1,0 +1,33 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A step becomes a step
+  ask: Two paths cross at a right angle. Why do their squares cross at a right angle too, and at which point does this reason fail?
+  say: From $z$ a small step $h$ becomes $2zh + h^2$, and $h^2$ is much smaller than $h$. So the velocities of all paths through $z$
+    are multiplied by one number, $2z$. If it is not $0$, it turns all of them by the same angle and stretches them by the same factor.
+    At $z = 0$ the number is $0$, and then only $h^2$ is left.
+- part: Two arrows
+  ask: What does every map of the plane that is linear over the real numbers do to a step $h$, and which of these maps multiply by a
+    complex number?
+  say: It is $ah + b\bar h$ with exactly one $a$ and one $b$. If neither is $0$, the first arrow turns with $h$, the second
+    against it, and so the circle $|h| = 1$ becomes an ellipse with the half axes $|a| + |b|$ and $\bigl||a| - |b|\bigr|$, or a segment if
+    $|a| = |b|$. The map multiplies by a complex number exactly if
+    $b = 0$.
+- part: One of them must go
+  ask: What do the equations of Cauchy and Riemann say about a step upwards, and what must be known besides?
+  say: 'The derivative takes the step upwards to the image of the step to the right, turned by a quarter: $\partial_yf = i\,\partial_xf$. This says that the
+    arrow with $\bar h$ is missing. If $f$ is differentiable at $z$ as a map of the plane, then $f''(z)$ exists exactly if this holds
+    at $z$.'
+- part: Only two directions
+  ask: Both equations hold at a point. Why may the complex derivative still be missing?
+  say: The equations look at two directions only. In $\frac{z^5}{|z|^4}$, with the value $0$ at $0$, the steps $t$ and $it$ go to themselves
+    for every real $t > 0$, and the step $t(1 + i)$ goes to $-t(1 + i)$. Divided by $t$, these are no values of one linear map. Two directions
+    tell all only of a linear map, so one must know first that there is a derivative
+    in the plane.
+- part: Angles
+  ask: At which points does a holomorphic function keep angles, and what can happen at the others?
+  say: 'Where $f''(z) \ne 0$, the velocities of all paths through $z$ are multiplied by this one number, so the angle between them and
+    its sense stay. Where $f''(z) = 0$ this says nothing: $z^2$ doubles the angles between rays from $0$.'
+- part: Sums of powers
+  ask: Why may one differentiate a power series term by term inside its disc?
+  say: Let $h \ne 0$, and let $z$ and $z + h$ both lie in the disc of a radius $s > 0$ that is smaller than the radius of convergence. For
+    the term $a_kz^k$ with $k \ge 2$ the quotient of the differences differs from $ka_kz^{k - 1}$ by at most $|h|\,|a_k|\,k^2s^{k - 2}$. The sum of these bounds is finite, because $k^2$ grows more slowly than any $q^{-k}$ with $0 < q
+    < 1$. So all errors together are at most a constant times $|h|$.

@@ -1,0 +1,17 @@
+id: logic.machines.false-idle-steps
+kind: refuted-claim
+cluster: logic-machines
+status: draft
+title: May a simulation stand still?
+gist: The rule on simulations, with the words "at least one step" left out.
+body: Let $(C,s)$ and $(D,s')$ be systems and $r:C\to D$ a map. Suppose that for $s(c)=c'$ the run from $r(c)$ reaches
+  $r(c')$, possibly after $0$ steps, and that the run from $r(c)$ stops if $c$ is final. Then the run from $c$ stops
+  if and only if the run from $r(c)$ stops.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: logic.machines.simulation
+  capability: read
+  reason: Compare the hypotheses.

@@ -1,0 +1,30 @@
+id: cat.match.subgroup
+kind: statement
+cluster: cat-match
+status: draft
+title: Every subgroup is the place where two homomorphisms agree
+gist: Two homomorphisms can agree exactly on any given subgroup, while the elements that one homomorphism sends
+  to the neutral element form a normal one.
+body: |-
+  Let $H$ be a group.
+
+  (a) For every subgroup $K$ of $H$ there are a group $L$ and homomorphisms $\lambda,\mu:H\to L$ with $K=\{y\in H:\lambda(y)=\mu(y)\}$.
+
+  (b) A homomorphism of groups is injective if and only if it is an equaliser of two homomorphisms in the category of groups.
+
+  (c) A subgroup $K$ of $H$ is the kernel of a homomorphism from $H$ to some group if and only if $K$ is normal.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+requires:
+- atom: cat.forks.equaliser
+  capability: read
+  reason: The places where two maps agree are compared with subgroups.
+relations:
+- relation: illuminates
+  target: cat.equalisers.subset
+  reason: There the same is shown for sets, with two answers yes and no.
+- relation: illuminates
+  target: cat.equaliser-examples.kernel
+  reason: If one of the two homomorphisms is trivial, only normal subgroups arise.

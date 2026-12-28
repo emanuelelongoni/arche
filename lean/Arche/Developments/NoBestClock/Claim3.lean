@@ -9,7 +9,7 @@ namespace Arche.Developments.NoBestClock.Claim3
 
 /-!
 Certificate for the claim `m3` of `dev.cat.universal.best-quotient.no-best-clock`, stated in the problem
-"A number that only the clocks know". The proof is the one of the solution.
+"Factorials on every clock". The proof is the one of the solution.
 -/
 
 open Finset Nat

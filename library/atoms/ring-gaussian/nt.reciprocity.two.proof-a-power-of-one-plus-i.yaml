@@ -1,0 +1,69 @@
+id: nt.reciprocity.two.proof-a-power-of-one-plus-i
+kind: proof
+cluster: ring-gaussian
+status: draft
+title: One power of 1+i, computed twice
+gist: The square of 1+i is 2i, so a high power of 1+i contains a power of 2, and modulo p the same power is known.
+body: |-
+  *The idea*
+
+  We have $(1+i)^2=2i$. So the power $(1+i)^p$ knows the number $2^{(p-1)/2}$, which decides the question.
+
+  *The argument*
+
+  Put $h=\frac{p-1}2$. We calculate in $\mathbb Z[i]/(p)$. Two integers are equal there only if they are congruent modulo $p$.
+
+  *Step 1.* On the one hand
+  $$(1+i)^p=(1+i)\bigl((1+i)^2\bigr)^h=(1+i)\,2^h\,i^h .$$
+  On the other hand $(1+i)^p$ is $1+i$ or $1-i=-i(1+i)$ by [[ring.gauss.power]]. The factor $1+i$ may be cancelled, because $(1+i)(1-i)=2$ is invertible modulo the odd number $p$.
+
+  *Step 2.* Let $p\equiv1\pmod4$. Then $2^h\,i^h=1$. Here $h$ is even, so $i^h=(-1)^{h/2}$ and $2^h\equiv(-1)^{(p-1)/4}\pmod p$. The exponent is even if $p\equiv1\pmod8$ and odd if $p\equiv5\pmod8$.
+
+  *Step 3.* Let $p\equiv3\pmod4$. Then $2^h\,i^h=-i$, so $2^h\,i^{h+1}=1$. Here $h+1$ is even, so $2^h\equiv(-1)^{(h+1)/2}=(-1)^{(p+1)/4}\pmod p$. The exponent is even if $p\equiv7\pmod8$ and odd if $p\equiv3\pmod8$.
+
+  *Step 4.* By [[nt.reciprocity.euler-criterion]] the number $2$ is a square modulo $p$ exactly if $2^h\equiv1\pmod p$. As $1\not\equiv-1$, this holds exactly for $p\equiv1$ and $p\equiv7\pmod8$. For all odd $p$ the sign found is $(-1)^{(p^2-1)/8}$, as the statement notes. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.reciprocity.two
+requires:
+- atom: ring.gauss.power
+  capability: apply
+  reason: Modulo p the p-th power leaves 1+i alone or reflects it.
+- atom: nt.reciprocity.euler-criterion
+  capability: apply
+  reason: The power with exponent (p−1)/2 decides whether 2 is a square.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: On the one hand $(1+i)^p=(1+i)\bigl((1+i)^2\bigr)^h=(1+i)\,2^h\,i^h $.
+  title: Two computations
+- id: s2
+  output: Let $p\equiv1\pmod4$.
+  title: The first case
+  after:
+  - s1
+- id: s3
+  output: Let $p\equiv3\pmod4$.
+  title: The second case
+  after:
+  - s1
+- id: s4
+  output: By [[nt.reciprocity.euler-criterion]] the number $2$ is a square modulo $p$ exactly if $2^h\equiv1\pmod
+    p$.
+  title: Euler's criterion
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Next/N1Gaussian/Two.lean
+  declaration: Arche.Lessons.Next.N1Gaussian.Two.two
+  scope: For every odd prime p both the criterion modulo 8 and the formula for the Legendre symbol, the parity of
+    (p^2 - 1)/8, and the numerical examples of the statement. The proof computes (1 + i)^p twice in Z[i]/(p), cancels
+    1 + i, reads off 2^((p-1)/2) for p = 1 and p = 3 mod 4, and ends with Euler's criterion from Mathlib, which
+    the prose cites; no theorem on the quadratic character of 2 is used.

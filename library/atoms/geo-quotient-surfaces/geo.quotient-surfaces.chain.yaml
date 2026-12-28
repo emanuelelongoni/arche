@@ -1,0 +1,32 @@
+id: geo.quotient-surfaces.chain
+kind: statement
+cluster: geo-quotient-surfaces
+status: draft
+title: A chain of lines for a cyclic group
+gist: Dividing the plane by a cyclic group of order n leaves a corner that n − 1 lines repair, each crossing the next.
+body: |-
+  Let $n\ge2$ and $\eta=e^{2\pi i/n}$, and let the cyclic group $C_n$ act on $\mathbb C^2$ with the coordinates $s,t$ so that a generator sends $(s,t)$ to $(\eta s,\eta^{-1}t)$.
+
+  (a) $\mathbb C^2/C_n$ has a resolution $\pi:Y_n\to\mathbb C^2/C_n$ with $n-1$ lines $E_1,\ldots,E_{n-1}$. For $1\le k\le n-2$ the lines $E_k$ and $E_{k+1}$ cross in one point, and there are no other common points. So its net is a chain with $n-1$ knots.
+
+  (b) $Y_n$ is covered by $n$ charts $U_1,\ldots,U_n$, each with all of $\mathbb C^2$ as its image. The coordinates of $U_k$ are
+  $$a_k=\frac{s^k}{t^{\,n-k}},\qquad b_k=\frac{t^{\,n-k+1}}{s^{\,k-1}},$$
+  and on the common part of $U_k$ and $U_{k+1}$ we have $b_{k+1}=\frac1{a_k}$ and $a_{k+1}=a_k^2b_k$. For $1\le k\le n-1$ the line $E_k$ is $b_k=0$ in $U_k$ and $a_{k+1}=0$ in $U_{k+1}$. In every other chart it has no point.
+
+  (c) Let $E_0$ be the set $a_1=0$ in $U_1$ and $E_n$ the set $b_n=0$ in $U_n$. These are closed curves in $Y_n$. They lie over $s=0$ and over $t=0$. The curve $E_0$ crosses $E_1$ at the point $a_1=b_1=0$ and meets no other line, and $E_n$ crosses $E_{n-1}$ at $a_n=b_n=0$ and meets no other line.
+
+  (d) A monomial $s^at^b$ does not change under $C_n$ if and only if $n$ divides $a-b$. Then its order along $E_k$ is
+  $$\frac{(n-k)a+kb}n\qquad(0\le k\le n).$$
+  An invariant polynomial that is not $0$ has along $E_k$ the smallest of the orders of its monomials.
+source:
+  path: docs/commissions/atoms-2026-12/p-nets-of-solids.md
+  original: true
+references: []
+requires:
+- atom: geo.quotient-surfaces.orbit-surface
+  capability: read
+  reason: Know what a resolution, its lines and orders are.
+relations:
+- relation: illuminates
+  target: geo.blow-ups.blow-up
+  reason: For n = 2 the two charts are those of a blow-up in which one coordinate is replaced by its square.

@@ -1,0 +1,43 @@
+id: x.grp.letters.shorter-cord.solution
+kind: solution
+cluster: grp-letters
+status: draft
+title: Commutators of commutators
+gist: If one word serves the first half of the letters and another the second half, their commutator serves all,
+  and its length is four times the length of each.
+body: |-
+  *Step 1.* Let $u$ be a reduced word, not empty, in some letters and $v$ a reduced word, not empty, in other letters. Suppose that $u$ becomes $e$ when any one of its letters is replaced by $e$, and the same for $v$. Then $uvu^{-1}v^{-1}$ is reduced, because at each of the three junctions a letter of $u^{\pm1}$ meets a letter of $v^{\pm1}$, and these are never inverse to each other. If a letter of $u$ is replaced by $e$, the word becomes $evev^{-1}=e$. If a letter of $v$ is replaced, it becomes $ueu^{-1}e=e$.
+
+  *Step 2.* Take $u=x_1x_2x_1^{-1}x_2^{-1}$ and $v=x_3x_4x_3^{-1}x_4^{-1}$. Both have the property, by Step 1 for single letters. So $uvu^{-1}v^{-1}$ solves (a), and it has $4\cdot4=16$ letters.
+
+  *Step 3.* For $k=0$ take the word $x_1$ with one letter. If there is a word with $4^k$ letters for $2^k$ letters, write it once in the first half and once in the second half of $2^{k+1}$ letters. Step 1 gives a word with $4\cdot4^k=4^{k+1}$ letters. As $4^k=n^2$ for $n=2^k$, this proves (b). A reduced word that is not empty is not $e$ ([[grp.free.reduced-words-form-a-group]]). $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+solves: x.grp.letters.shorter-cord
+requires:
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: Different reduced words are different elements.
+steps:
+- id: s1
+  output: Let $u$ be a reduced word, not empty, in some letters and $v$ a reduced word, not empty, in other letters.
+  title: Two halves
+- id: s2
+  output: Take $u=x_1x_2x_1^{-1}x_2^{-1}$ and $v=x_3x_4x_3^{-1}x_4^{-1}$.
+  title: Four letters
+  after:
+  - s1
+- id: s3
+  output: For $k=0$ take the word $x_1$ with one letter.
+  title: All powers of two
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Next/N2Letters/ShorterCord.lean
+  declaration: Arche.Lessons.Next.N2Letters.ShorterCord.shorter_cord
+  scope: 'Both parts, for reduced words as lists of letters: the commutator of the commutators of x1, x2 and of
+    x3, x4 is reduced, has 16 letters and becomes e when any one of the four letters is replaced by e; for n = 2^k
+    letters there is such a word with n^2 letters, not e, built by doubling. Step 1 of the prose is the lemma Cord.commutator.
+    That w4 has 22 letters is included.'

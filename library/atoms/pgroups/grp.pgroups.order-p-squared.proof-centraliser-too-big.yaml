@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof B of the theorem: no room for a centraliser.**
+  **Proof of the theorem: no room for a centraliser.**
 
   *Idea.* An element outside the centre would have a centraliser strictly between the centre and the group. With the centre of order at least $p$ and the group of order $p^2$, there is no room between them.
 
@@ -33,8 +33,7 @@ annotations:
 relations:
 - relation: same-idea-as
   target: grp.pgroups.centre-index-at-least-p-squared.proof-centraliser-of-outside-element
-  reason: Both place C_G(x) strictly between Z(G) and G for x outside the centre and find no room for
-    it.
+  reason: Both place C_G(x) strictly between Z(G) and G for x outside the centre and find no room for it.
 requires:
 - atom: grp.pgroups.centre-nontrivial
   capability: apply
@@ -44,5 +43,9 @@ requires:
   reason: A noncentral element would give two strict subgroup inclusions above the centre.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: Each strict inclusion multiplies the size by a nontrivial power of p, exceeding the available
-    total group order.
+  reason: Each strict inclusion multiplies the size by a nontrivial power of p, exceeding the available total group
+    order.
+lean:
+  path: lean/Arche/Lessons/Astra/PgroupsOrderPSquared1/Abelian.lean
+  declaration: Arche.Lessons.Astra.PgroupsOrderPSquared1.Abelian.centraliser
+  scope: Excludes a noncentral element by strict centraliser inclusions, divisibility and nontrivial centre.

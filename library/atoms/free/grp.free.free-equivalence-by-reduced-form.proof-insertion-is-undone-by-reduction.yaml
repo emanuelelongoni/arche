@@ -39,13 +39,18 @@ annotations:
 requires:
 - atom: grp.free.reduced-words
   capability: apply
-  reason: Use uniqueness of the reduced word below any word to retain the same reduced form after a removal
-    or insertion.
+  reason: Use uniqueness of the reduced word below any word to retain the same reduced form after a removal or insertion.
 - atom: grp.free.free-equivalence
   capability: apply
-  reason: Read insertion as backward removal and pass the one-step argument along a chain of equivalent
-    words.
+  reason: Read insertion as backward removal and pass the one-step argument along a chain of equivalent words.
 - atom: grp.free.reduction-order
   capability: apply
-  reason: Compare lengths to obtain the unique shortest representative and ensure every deletion sequence
-    terminates.
+  reason: Compare lengths to obtain the unique shortest representative and ensure every deletion sequence terminates.
+lean:
+  path: lean/Arche/Lessons/GroupProofs/FreeWords1/FreeEquivalence.lean
+  declaration: Arche.Lessons.GroupProofs.FreeWords1.FreeEquivalence.free_equivalence_by_reduced_form
+  scope: 'All three statements for words over any set, with free equivalence defined by finite lists of removal
+    and insertion steps; "in any order" is stated as a bound on the length of every removal sequence from w together
+    with the fact that every reduction of w without an inverse pair is the reduced word of the class. The proof
+    follows the text: a single move does not change the reduced form. The existence and uniqueness of the reduced
+    form, which the text cites, come from Mathlib.'

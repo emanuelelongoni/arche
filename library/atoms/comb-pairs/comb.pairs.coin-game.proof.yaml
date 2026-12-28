@@ -1,0 +1,45 @@
+id: comb.pairs.coin-game.proof
+kind: proof
+cluster: comb-pairs
+status: draft
+title: Always go to the partner
+gist: The player who can always answer with the partner in a matching never gets stuck, and Berge's theorem says
+  that the partner exists.
+body: |-
+  *The argument*
+
+  The game ends, because each vertex is visited at most once.
+
+  *Step 1.* Part (a) holds. Let $M$ be a perfect matching. The second player always moves the coin to the partner in $M$ of the vertex on which it lies. This is always possible. After each move of the second player the visited vertices are the ends of some edges of $M$. Then the first player moves to a new vertex $x$. The partner of $x$ has not been visited, because otherwise $x$ would have been visited too. The same holds at the beginning. So the second player always has a move, and the first player is the one who gets stuck.
+
+  *Step 2.* Part (b) holds. Let $M$ be a maximum matching. It is not perfect, so it misses a vertex $v_0$. The first player begins there and later always moves the coin to the partner in $M$. Let the way of the coin be $v_0,v_1,\ldots,v_k$, and let the second player have made the last move, to $v_k$. So far $v_1v_2,\ldots,v_{k-2}v_{k-1}$ are edges of $M$. If $M$ missed $v_k$, the way would be an augmenting path for $M$. This is impossible by [[comb.matchings.berge]]. So $v_k$ has a partner. It is not $v_0$, because $M$ misses $v_0$, and it is not one of $v_1,\ldots,v_{k-1}$, because these are partners of each other. So the first player always has a move. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: comb.pairs.coin-game
+requires:
+- atom: comb.matchings.berge
+  capability: apply
+  reason: A maximum matching has no augmenting path.
+- atom: comb.matchings.matching
+  capability: apply
+  reason: A maximum matching that is not perfect misses a vertex.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The second player
+- id: s2
+  output: Part (b) holds.
+  title: The first player
+lean:
+  path: lean/Arche/Lessons/Next/N7Pairs/Coin.lean
+  declaration: Arche.Lessons.Next.N7Pairs.Coin.coinGame
+  scope: 'For every finite graph: no play visits more vertices than there are, the second player can always win
+    if there is a perfect matching, and the first if there is none. A position is the whole way of the coin so far,
+    and "can always win" is defined inductively: there is a move after which the other player is stuck or after
+    each of whose replies one can always win again. As in the prose, the strategy is to go to the partner, and Berge''s
+    certified theorem excludes an augmenting way. The empty graph needs no exception.'

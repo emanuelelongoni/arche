@@ -378,7 +378,7 @@ function online() {
   const key = (texts) => texts.filter((t) => !/^(entries|site):/.test(t.id)).map((t) => t.id + t.mark).sort().join();
   const same = given && !some.length && key(given.texts) === key(go);
   const missing = (t) => (S.waits?.[t.id] ?? []).filter((id) => !taken.has(id)), stuck = go.filter((t) => missing(t).length);
-  const row = (t) => h(t.path ? "a.text" : "div.text.text--two", { href: t.path }, h("span.text__title", {}, rich(t.title), missing(t).length > 0 && h("small.after", {}, `Waits for ${missing(t).map((id) => `“${called(id)}”${block.has(id) ? ", a group below" : ""}`).join("; ")}`)), h("span.small", {}, t.why ?? stand(t)));
+  const row = (t) => h(t.path ? "a.text" : "div.text.text--two", { href: t.path }, h("span.text__title", {}, rich(t.title), missing(t).length > 0 && h("small.after", {}, `Waits for ${missing(t).map((id) => `“${called(id)}”${block.has(id) ? ", a group below" : ""}`).join("; ")}`), t.code && h("small.after", {}, "Its pull request also changes the site itself. A release takes that only once it is merged, so this text may have to wait.")), h("span.small", {}, t.why ?? stand(t)));
   const all = go.length + some.length;
   const open = (S.batches ?? []).map((b) => ({ ...b, left: S.texts.filter((t) => t.batch === b.name && t.asked && t.standing !== "approved").length, mates: S.texts.filter((t) => t.batch === b.name && !t.asked).length })).filter((b) => b.left);
   const count = (how) => go.filter((t) => how.includes(t.how)).length;

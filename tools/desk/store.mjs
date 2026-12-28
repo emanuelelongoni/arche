@@ -139,7 +139,7 @@ export function passes(text, kept, texts) {
 /** The next release: everything that may go online now. `beside` are exercises, which have no page at the desk. */
 export function release(kept, texts, beside = []) {
   return [...texts.map((t) => ({ ...t, how: passes(t, kept, texts) })), ...beside.map((t) => ({ ...t, how: t.ready ? "automatic" : null }))]
-    .filter((t) => t.how).map(({ id, mark, title, how, route, why, needs = [] }) => ({ id, mark, title, how, route, why, needs }));
+    .filter((t) => t.how).map(({ id, mark, title, how, route, why, needs = [], code = false }) => ({ id, mark, title, how, route, why, needs, code }));
 }
 
 /**

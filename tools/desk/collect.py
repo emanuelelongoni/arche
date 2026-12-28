@@ -138,7 +138,7 @@ for p in astra_work.pulls_open():
     if not p["head"]["ref"].startswith("codex/"):
         pulls[p["number"]] = p
 drafts = {n for n, p in pulls.items() if p["draft"]}
-held = {}
+held, coded = {}, set()  # which open pull request adds a file; those that change the site itself too
 refs = {p[end]["ref"] for p in pulls.values() for end in ("head", "base")}
 if refs:
     git("fetch", "-q", "origin", *[f"+refs/heads/{r}:refs/remotes/origin/{r}" for r in sorted(refs)])
@@ -147,6 +147,8 @@ for n, p in pulls.items():
     base = git("merge-base", head, f"origin/{p['base']['ref']}").strip()
     for f in git("diff", "--name-only", "--diff-filter=A", base, head).split("\n"):
         held.setdefault(f, n)
+    if git("diff", "--name-only", f"origin/main...{head}", "--", "web/").strip() and git("diff", "--name-only", f"{astra.AHEAD}...{head}", "--", "web/").strip():
+        coded.add(n)
 
 
 def review(unit):
@@ -258,11 +260,11 @@ unproved = set(release_tree.held_atoms(online, here))  # they stay behind althou
 
 
 def needs(units):
-    """What a text links to that is not online: readings, families of the library with new entries, and single entries that
-    no release can take."""
+    """What a text needs that is not online: readings that it shows, families of the library with new entries, and single
+    entries that no release can take. A plain link to a reading waits for nothing (`wants` in tools/release_tree.py)."""
     said = "\n".join(here.read(p) for u in units for p in here.parts(u) if not p.endswith(".svg"))
     words = set(re.findall(r"[\w-]+(?:\.[\w-]+)+", said))
-    readings = {f"reading:{r}" for r in words & (here.beside.keys() - online.beside.keys())}
+    readings = {f"reading:{r}" for r in set(re.findall(r"[\w-]+(?:\.[\w-]+)+", release_tree.LINK.sub("]", said))) & (here.beside.keys() - online.beside.keys())}
     fresh = words & (here.atoms.keys() - online.atoms.keys())
     families = {f"atom:{a}" if a in unproved else f"entries:{here.atoms[a].split('/')[2]}" for a in fresh}
     drilled = {f"family:{f}" for f in re.findall(r"\bfamily: *([\w-]+)", said)} & present.keys() - before.keys()
@@ -315,7 +317,7 @@ for unit in present:
         "title": designs[name]["title"] if kind == "design" else title_of(file, name),
         "mark": "-".join(present[u][:10] for u in [unit, *also]),
         "review": state, "lean": proved, "rests": rests.get(unit),
-        "said": claim.get("said") if claim else None, "pull": held.get(file), "draft": held.get(file) in drafts, "needs": needs([unit, *also]), **triage(unit),
+        "said": claim.get("said") if claim else None, "pull": held.get(file), "draft": held.get(file) in drafts, "code": held.get(file) in coded, "needs": needs([unit, *also]), **triage(unit),
     })
     if unit in trusting:
         texts[-1]["trust"] = trusting[unit]

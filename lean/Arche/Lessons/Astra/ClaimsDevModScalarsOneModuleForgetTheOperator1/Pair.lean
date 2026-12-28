@@ -20,7 +20,7 @@ def triangular (R : Subalgebra K (M K)) :=
 
 private lemma scalar_comm {X : M K} (h : scalarOnly X) (Y : M K) : X * Y = Y * X := by
   obtain ⟨a,rfl⟩ := h
-  simp [smul_mul_assoc, mul_smul_comm]
+  simp
 
 private lemma scalar_mem (R : Subalgebra K (M K)) (a : K) : a • (1 : M K) ∈ R :=
   R.smul_mem (one_mem R) a
@@ -46,7 +46,8 @@ private lemma affine {X Y : M K} (hx : ¬ scalarOnly X) (h : X * Y = Y * X) :
     obtain ⟨b, hb, hc, hd⟩ := this
     refine ⟨Y 1 1 - b * X 1 1, b, ?_⟩
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [hb, hc] <;> linear_combination hd
+    fin_cases i <;> fin_cases j <;> simp [hb, hc]
+    linear_combination hd
   rcases entries hx with u | u | u
   · refine ⟨Y 0 1 / X 0 1, ?_, ?_, ?_⟩
     · field_simp
@@ -80,7 +81,8 @@ private lemma affine_inj {X : M K} (hx : ¬ scalarOnly X) :
     refine ⟨(b-d)⁻¹ * (c-a), ?_⟩
     rw [mul_smul, ← hu, inv_smul_smul₀ (sub_ne_zero.mpr hne)]
   subst d
-  have ha := congrFun (congrFun (add_right_cancel he) 0) 0
+  have heq : a • (1 : M K) = c • (1 : M K) := add_right_cancel he
+  have ha := congrArg (fun X : M K => X 0 0) heq
   simpa using ha
 
 variable [Fintype K] (hK : Fintype.card K = 3) (R : Subalgebra K (M K))
@@ -102,7 +104,7 @@ private lemma sizes : Fintype.card R = 3 ∨ Fintype.card R = 9 ∨
     by_contra! h
     have := Nat.pow_le_pow_right (by decide : 0 < 3) (show 5 ≤ Module.finrank K R by omega)
     omega
-  interval_cases Module.finrank K R <;> norm_num at hl ⊢
+  interval_cases Module.finrank K R <;> first | norm_num | omega
 
 private lemma small (h : Fintype.card R = 3) :
     ∀ X ∈ R, scalarOnly X := by
@@ -158,3 +160,72 @@ private lemma full (h : Fintype.card R = 81) (X : M K) : X ∈ R := by
   obtain ⟨x,hx⟩ := ((Fintype.bijective_iff_injective_and_card
     (fun x : R => (x : M K))).mpr ⟨Subtype.val_injective,h.trans (size hK).symm⟩).2 X
   exact hx ▸ x.property
+
+/-- The first column cannot distinguish 27 matrices. Pick a nonzero matrix C
+with vanishing first column. If the first axis is not invariant, the matrices
+1, S, C form a basis, so XC is always a multiple of C. -/
+private lemma invariant (h : Fintype.card R = 27) :
+    ∃ u v : K, (u ≠ 0 ∨ v ≠ 0) ∧ ∀ X ∈ R, ∃ t : K,
+      X 0 0 * u + X 0 1 * v = t * u ∧ X 1 0 * u + X 1 1 * v = t * v := by
+  by_cases hs : ∀ X ∈ R, X 1 0 = 0
+  · exact ⟨1,0,Or.inl one_ne_zero,fun X hx => ⟨X 0 0, by simp [hs X hx]⟩⟩
+  push Not at hs
+  obtain ⟨S,hS,hs⟩ := hs
+  obtain ⟨A,B,hne,he⟩ := Fintype.exists_ne_map_eq_of_card_lt
+    (fun X : R => ((X : M K) 0 0, (X : M K) 1 0)) (by simp [hK,h])
+  let C := (A : M K) - B
+  have hc : C ∈ R := sub_mem A.property B.property
+  have h₀ : C 0 0 = 0 := sub_eq_zero.mpr (congrArg Prod.fst he)
+  have h₁ : C 1 0 = 0 := sub_eq_zero.mpr (congrArg Prod.snd he)
+  have hn : C ≠ 0 := sub_ne_zero.mpr (fun e => hne (Subtype.ext e))
+  have hv : C 0 1 ≠ 0 ∨ C 1 1 ≠ 0 := by
+    by_contra! hz
+    apply hn
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [h₀, h₁, hz.1, hz.2]
+  let f : K × K × K → R := fun p => ⟨_,
+    add_mem (add_mem (scalar_mem R p.1) (R.smul_mem hS p.2.1)) (R.smul_mem hc p.2.2)⟩
+  have hf : Function.Injective f := by
+    rintro ⟨a,b,c⟩ ⟨d,e,g⟩ heq
+    have eq (i j : Fin 2) := congrArg (fun X : R => (X : M K) i j) heq
+    have hb : b = e := by
+      apply mul_right_cancel₀ hs
+      simpa [f,h₁] using eq 1 0
+    subst e
+    have ha : a = d := by simpa [f,h₀] using eq 0 0
+    subst d
+    have hcg : c = g := by
+      rcases hv with hu | hu
+      · apply mul_right_cancel₀ hu
+        simpa [f] using eq 0 1
+      · apply mul_right_cancel₀ hu
+        simpa [f] using eq 1 1
+    rw [hcg]
+  have sur : Function.Surjective f :=
+    ((Fintype.bijective_iff_injective_and_card f).mpr ⟨hf, by simp [hK,h]⟩).2
+  refine ⟨C 0 1, C 1 1, hv, fun X hx => ?_⟩
+  obtain ⟨⟨a,b,c⟩,heq⟩ := sur ⟨X*C,mul_mem hx hc⟩
+  have eq (i j : Fin 2) := congrArg (fun Z : R => (Z : M K) i j) heq
+  have hb : b = 0 := by
+    apply mul_right_cancel₀ hs
+    simpa [f,h₀,h₁,Matrix.mul_apply,Fin.sum_univ_two] using eq 1 0
+  subst b
+  have ha : a = 0 := by simpa [f,h₀,h₁,Matrix.mul_apply,Fin.sum_univ_two] using eq 0 0
+  subst a
+  exact ⟨c, by simpa [f,Matrix.mul_apply,Fin.sum_univ_two] using (eq 0 1).symm,
+    by simpa [f,Matrix.mul_apply,Fin.sum_univ_two] using (eq 1 1).symm⟩
+
+omit hK in
+private lemma basis (u v : K) (hn : u ≠ 0 ∨ v ≠ 0) :
+    ∃ P Q : M K, P * Q = 1 ∧ Q * P = 1 ∧ P 0 0 = u ∧ P 1 0 = v := by
+  rcases hn with h | h
+  · refine ⟨!![u,0;v,1], !![u⁻¹,0;-v/u,1], ?_, ?_, rfl, rfl⟩
+    all_goals
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two,h] <;>
+        field_simp <;> ring
+  · refine ⟨!![u,1;v,0], !![0,v⁻¹;1,-u/v], ?_, ?_, rfl, rfl⟩
+    all_goals
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two,h] <;>
+        field_simp <;> ring

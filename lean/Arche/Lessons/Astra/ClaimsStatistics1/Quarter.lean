@@ -34,7 +34,7 @@ lemma moments (m : ℕ) :
     constructor <;> ring
 
 def flip (m : ℕ) : Tosses m ≃ Tosses m :=
-  ⟨fun x i => !(x i),fun x i => !(x i), by intros; simp, by intros; simp⟩
+  ⟨fun x i => !(x i),fun x i => !(x i), by intro x; funext i; exact Bool.not_not _, by intro x; funext i; exact Bool.not_not _⟩
 
 lemma neg {m : ℕ} (x : Tosses m) : S (flip m x) = -S x := by
   unfold S
@@ -63,3 +63,21 @@ lemma point (m : ℕ) (s : ℝ) :
         (show 0 ≤ Real.sqrt m / 2 + s by linarith)]
     nlinarith [mul_le_mul_of_nonneg_left hb hm, sq_nonneg (s^2)]
 
+theorem quarter (m : ℕ) (hm : 1 ≤ m) :
+    (3:ℝ)/32 ≤ ((univ.filter (fun x : Tosses m => Real.sqrt m / 2 ≤ S x)).card:ℝ) / 2^m := by
+  have symmetry : (∑ x : Tosses m, hit m (-S x)) = ∑ x : Tosses m, hit m (S x) := by
+    simpa only [neg] using (flip m).sum_comp (fun x => hit m (S x))
+  have hs := sum_le_sum (s := (univ : Finset (Tosses m))) (fun x _ => point m (S x))
+  simp only [sum_add_distrib,← mul_sum, symmetry,(moments m).1,(moments m).2,
+    sum_const,nsmul_eq_mul,card_univ,count] at hs
+  have hit_count : (∑ x : Tosses m, hit m (S x)) =
+      ((univ.filter (fun x : Tosses m => Real.sqrt m / 2 ≤ S x)).card:ℝ) := by
+    simp [hit]
+  rw [hit_count] at hs
+  push_cast at hs
+  have hp : (0:ℝ) < m := by exact_mod_cast hm
+  rw [le_div_iff₀ (by positivity)]
+  apply le_of_mul_le_mul_left _ (show (0:ℝ) < 32*(m:ℝ)^2 by positivity)
+  linarith [show (0:ℝ) ≤ 2^m * m by positivity]
+
+end Arche.Lessons.Astra.ClaimsStatistics1.Quarter

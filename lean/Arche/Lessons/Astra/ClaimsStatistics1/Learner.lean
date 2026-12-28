@@ -4,6 +4,7 @@ import Mathlib
 A row of length n is the prefix [0,n) of an arbitrary sequence of Booleans.
 The next share uses only the count in the preceding prefix. -/
 
+set_option autoImplicit false
 noncomputable section
 open Real MeasureTheory ProbabilityTheory Filter Topology Finset
 open scoped Nat
@@ -13,7 +14,7 @@ def heads (x : ℕ → Bool) (n : ℕ) : ℕ := ∑ i ∈ range n, if x i then 1
 
 lemma count (x : ℕ → Bool) (n : ℕ) :
     heads x n = ((range n).filter (fun i => x i = true)).card := by
-  simp [heads, ← sum_filter]
+  simp [heads]
 
 lemma succ (x : ℕ → Bool) (n : ℕ) :
     heads x (n+1) = heads x n + if x n then 1 else 0 := sum_range_succ _ _
@@ -60,11 +61,11 @@ lemma factorial (x : ℕ → Bool) (n : ℕ) :
     · simp only [Bool.false_eq_true, ite_false, add_zero,
         show n+1-heads x n = n-heads x n + 1 by omega, Nat.factorial_succ (n-heads x n)]
       push_cast
-      rw [show (n:ℝ)+1+1 = n+2 by ring]
+      rw [show (n:ℝ)+1+1 = n+2 by ring, div_mul_div_comm]
       ring
     · simp only [ite_true, Nat.add_sub_add_right, Nat.factorial_succ (heads x n)]
       push_cast
-      rw [show (n:ℝ)+1+1 = n+2 by ring]
+      rw [show (n:ℝ)+1+1 = n+2 by ring, div_mul_div_comm]
       ring
 
 lemma row (x : ℕ → Bool) (n : ℕ) :
@@ -78,7 +79,7 @@ lemma row (x : ℕ → Bool) (n : ℕ) :
   nlinarith
 
 lemma beta (k l : ℕ) :
-    (∫ c : ℝ in 0..1, c^k * (1-c)^l) = (k! : ℝ) * l! / ((k+l+1)! : ℝ) := by
+    (∫ c : ℝ in 0..1, c^k * (1-c)^l) = (k ! : ℝ) * l ! / ((k+l+1)! : ℝ) := by
   have hb := Complex.Gamma_mul_Gamma_eq_betaIntegral
     (s := (k:ℂ)+1) (t := (l:ℂ)+1) (by simp; positivity) (by simp; positivity)
   rw [show (k:ℂ)+1+(l+1) = ((k+l+1 : ℕ) : ℂ)+1 by push_cast; ring,
@@ -166,7 +167,7 @@ lemma growth (x : ℕ → Bool) {c : ℝ} (hc : c ≠ 1/2)
     simpa [Function.comp_def] using (tendsto_exp_mul_div_rpow_atTop 1 d hd).comp
       tendsto_natCast_atTop_atTop
   refine tendsto_atTop_mono' atTop ?_ (ex.const_mul_atTop (by norm_num : (0:ℝ) < 1/2))
-  filter_upwards [eventually_ge_atTop (1:ℕ), t.eventually (gt_mem_nhds hd')] with n hn h
+  filter_upwards [eventually_ge_atTop (1:ℕ), t.eventually (Ioi_mem_nhds hd')] with n hn h
   have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
   have hpos : 0 < (n : ℝ) := by linarith
   refine le_trans ?_ (lower x n hn)
@@ -183,6 +184,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasur
 def cylinder (X : ℕ → Ω → Bool) (x : ℕ → Bool) (n : ℕ) : Set Ω :=
   ⋂ i ∈ range n, X i ⁻¹' {x i}
 
+omit [MeasurableSpace Ω] in
 lemma cylinder_succ (X : ℕ → Ω → Bool) (x : ℕ → Bool) (n : ℕ) :
     cylinder X x (n+1) = cylinder X x n ∩ {ω | X n ω = x n} := by
   ext ω

@@ -59,7 +59,7 @@ theorem certificate : L 399 = L 400 ∧
   · rw [← e]
     have a : n ≤ 398 := by omega
     clear h h₁ h₂
-    induction n, a using Nat.decreasingInduction with
+    induction a using Nat.decreasingInduction with
     | self => exact (signs _ hn).1 (by omega)
     | of_succ k hk ih => exact ((signs _ hn).1 (by omega)).trans (ih (by omega))
   · have a : 401 ≤ n := by omega

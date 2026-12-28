@@ -129,7 +129,7 @@ private theorem agrees_consistent {s : State n} {x : Invite n} (h : Agrees s x) 
   intro g ht hf
   have h1 : x g = true := h _ ht
   have h2 : x g = false := h _ hf
-  exact Bool.true_ne_false (h1.symm.trans h2)
+  exact (by decide : true ≠ false) (h1.symm.trans h2)
 
 private theorem choose_spec {C : Cards n} {s : State n} (hs : Valid C s) (g : Guest n) :
     match choose C s g with
@@ -191,3 +191,59 @@ private theorem process_spec (C : Cards n) (l : List (Guest n)) (s : State n)
 /-- In a complete state membership of the positive wish reads off the invitation. -/
 def solve (C : Cards n) : Option (Invite n) :=
   (process C (List.finRange n) ∅).map fun s g => decide ((g,true) ∈ s)
+
+private theorem complete {s : State n} {C : Cards n} (hv : Valid C s)
+    (hd : ∀ g, Decided s g) : Models C (fun g => decide ((g,true) ∈ s)) := by
+  have readOff {a : Wish n} (ha : a ∈ s) : decide ((a.1,true) ∈ s) = a.2 := by
+    rcases a with ⟨g,b⟩
+    cases b
+    · have hn : (g,true) ∉ s := fun ht => hv.2 g ht ha
+      simp [hn]
+    · simp [ha]
+  intro c h
+  obtain ⟨b,hb⟩ := hd c.1.1
+  by_cases he : b = c.1.2
+  · rw [he] at hb
+    exact Or.inl (readOff (a := c.1) hb)
+  · have hn : b = (!c.1.2) := by cases b <;> cases e : c.1.2 <;> simp_all
+    rw [hn] at hb
+    right
+    apply readOff (a := c.2)
+    rw [← hv.1]
+    exact mem_union_right _ (mem_filter.mpr ⟨mem_univ _, c, h, Or.inl ⟨hb,rfl⟩⟩)
+
+/-- Returns an actual solution, or fails only when there is none.
+A single wish is represented by two equal wishes. -/
+theorem two_wishes (C : Cards n) :
+    match solve C with
+    | some x => Models C x
+    | none => ¬ ∃ x, Models C x := by
+  have start : Valid C ∅ := by simp [Valid, Consistent, scan]
+  have h := process_spec C (List.finRange n) ∅ start
+  unfold solve
+  cases e : process C (List.finRange n) ∅ with
+  | none => rw [e] at h; exact h
+  | some t =>
+    rw [e] at h
+    exact complete h.1 (fun g => h.2.2 g (by simp))
+
+/-- A Horn card consists of negative wishes (one per listed guest) and an optional
+positive wish. Repeated negative wishes can be discarded. -/
+abbrev Horn (n : ℕ) := Finset (Guest n) × Option (Guest n)
+
+def happy (s : Finset (Guest n)) (c : Horn n) : Prop :=
+  c.1 ⊆ s → ∃ g, c.2 = some g ∧ g ∈ s
+
+instance (s : Finset (Guest n)) (c : Horn n) : Decidable (happy s c) := by
+  unfold happy
+  infer_instance
+
+def AllHappy (C : List (Horn n)) (s : Finset (Guest n)) := ∀ c ∈ C, happy s c
+
+def invite (C : List (Horn n)) : ℕ → Finset (Guest n) → Option (Finset (Guest n))
+  | 0, _ => none
+  | k+1, s =>
+    match C.find? (fun c => decide (¬ happy s c)) with
+    | none => some s
+    | some (_,none) => none
+    | some (_,some g) => invite C k (insert g s)

@@ -24,7 +24,6 @@ lemma jump (a b k : ℤ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hk : 0 ≤ k)
       have : b^2 ≤ a*c := by nlinarith
       have kp : k ≠ 0 := by intro e; rw [e] at h; nlinarith
       have : 1 ≤ k := by omega
-      unfold c at this
       nlinarith
     exact ih (c+b).toNat (by omega) c b hc hb eq rfl
 

@@ -31,7 +31,7 @@ theorem jump (r x : ℝ) (hr : 0 < r) (hu : r < 1) :
     unfold a b
     have hp : 0 < 2-r := by linarith
     field_simp
-    <;> ring
+    ring
   have lim := (tendsto_pow_atTop_nhds_zero_of_lt_one (show 0 ≤ a by unfold a; positivity)
     (show a < 1 by unfold a; nlinarith)).mul_const (x-b)
   have t := lim.add_const b
@@ -43,6 +43,44 @@ theorem jump (r x : ℝ) (hr : 0 < r) (hu : r < 1) :
   | succ n ih =>
     rw [Function.iterate_succ_apply', ← ih, pow_succ]
     linarith
+theorem complete (s : Set E) (ne : s.Nonempty) (hc : IsComplete s)
+    (mid : ∀ p ∈ s, ∀ q ∈ s, (1/2:ℝ) • (p+q) ∈ s) (x : E) :
+    ∃! p, Best s x p := by
+  have cv : Convex ℝ s := by
+    have approx (n : ℕ) (p q : E) (hp : p ∈ s) (hq : q ∈ s)
+        (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a+b=1) :
+        ∃ z ∈ s, ‖a • p + b • q - z‖ ≤ (1/2:ℝ)^n * ‖p-q‖ := by
+      induction n generalizing p q a b with
+      | zero =>
+        refine ⟨q,hq,?_⟩
+        rw [show a • p + b • q - q = a • (p-q) by
+          rw [show b = 1-a by linarith]; module, norm_smul, Real.norm_eq_abs, abs_of_nonneg ha,pow_zero]
+        exact mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _)
+      | succ n ih =>
+        let w := (1/2:ℝ) • (p+q)
+        have hw : w ∈ s := mid p hp q hq
+        rcases le_total b a with h|h
+        · obtain ⟨z,hz,he⟩ := ih p w hp hw (a-b) (2*b) (by linarith) (by linarith) (by linarith)
+          rw [show (a-b) • p + (2*b) • w = a • p + b • q by unfold w; module,
+            show p-w = (1/2:ℝ) • (p-q) by unfold w; module, norm_smul,Real.norm_eq_abs,
+            abs_of_pos (by norm_num : 0 < (1/2:ℝ))] at he
+          exact ⟨z,hz,by rw [pow_succ]; linarith⟩
+        · obtain ⟨z,hz,he⟩ := ih w q hw hq (2*a) (b-a) (by linarith) (by linarith) (by linarith)
+          rw [show (2*a) • w + (b-a) • q = a • p + b • q by unfold w; module,
+            show w-q = (1/2:ℝ) • (p-q) by unfold w; module, norm_smul,Real.norm_eq_abs,
+            abs_of_pos (by norm_num : 0 < (1/2:ℝ))] at he
+          exact ⟨z,hz,by rw [pow_succ]; linarith⟩
+    intro p hp q hq a b ha hb hab
+    rw [← hc.isClosed.closure_eq, Metric.mem_closure_iff]
+    intro ε he
+    have t := (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 1/2)
+      (by norm_num)).mul_const ‖p-q‖
+    rw [zero_mul] at t
+    obtain ⟨n,hn⟩ := (t.eventually (gt_mem_nhds he)).exists
+    obtain ⟨z,hz,h⟩ := approx n p q hp hq a b ha hb hab
+    exact ⟨z,hz,by rw [dist_eq_norm]; exact h.trans_lt hn⟩
+  obtain ⟨p,hp,h⟩ := exists_norm_eq_iInf_of_complete_convex ne hc cv x
+  exact ⟨p,⟨hp,h⟩,fun _ hq => unique cv hq ⟨hp,h⟩⟩
 
 end
 end Arche.Lessons.Astra.ClaimsNearest1.Projection

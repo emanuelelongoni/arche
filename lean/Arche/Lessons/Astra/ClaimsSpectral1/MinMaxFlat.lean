@@ -21,9 +21,9 @@ lemma ortho (q : Frame n) {i j : Fin n} (hij : i ≠ j) (t : ℝ) :
   by_cases hai : a = i <;> by_cases haj : a = j <;>
     by_cases hbi : b = i <;> by_cases hbj : b = j <;>
     subst_vars <;>
-    simp_all [turn, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
+    simp_all [-real_inner_self_eq_norm_sq, turn, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right,
       real_inner_smul_left, real_inner_smul_right, Ne.symm] <;>
-    try nlinarith [Real.sin_sq_add_cos_sq t]
+    nlinarith [Real.sin_sq_add_cos_sq t]
 
 def bad (T : V n →ₗ[ℝ] V n) (q : Frame n) :=
   univ.filter fun i => ⟪q i, T (q i)⟫ ≠ 0
@@ -55,3 +55,32 @@ lemma improve (T : V n →ₗ[ℝ] V n) (q : Frame n) {i j : Fin n}
   · subst k
     exact mem_filter.mpr ⟨mem_univ _,hj.ne'⟩
   simpa [bad, hp, turn, hki, hkj] using hk
+
+/-- The diagonal can be made zero for any real trace-zero matrix. -/
+theorem flat (A : Matrix (Fin n) (Fin n) ℝ) (h : A.trace = 0) :
+    ∃ q : Frame n, ∀ i, ⟪q i, Matrix.toEuclideanLin A (q i)⟫ = 0 := by
+  classical
+  let T := Matrix.toEuclideanLin A
+  have ex : ∃ k, ∃ q : Frame n, (bad T q).card = k :=
+    ⟨_, EuclideanSpace.basisFun (Fin n) ℝ, rfl⟩
+  obtain ⟨q,hq⟩ := Nat.find_spec ex
+  refine ⟨q, ?_⟩
+  change ∀ i, ⟪q i,T (q i)⟫ = 0
+  have hz : ∑ i, ⟪q i,T (q i)⟫ = 0 := by
+    rw [← LinearMap.trace_eq_sum_inner]
+    exact (A.trace_toLin_eq (PiLp.basisFun 2 ℝ (Fin n))).trans h
+  by_contra! hbad
+  obtain ⟨k,hk⟩ := hbad
+  have hn : ∃ i, ⟪q i,T (q i)⟫ < 0 := by
+    by_contra! hn
+    exact hk ((sum_eq_zero_iff_of_nonneg fun i _ => hn i).mp hz k (mem_univ _))
+  have hp : ∃ j, 0 < ⟪q j,T (q j)⟫ := by
+    by_contra! hp
+    exact hk ((sum_eq_zero_iff_of_nonpos fun i _ => hp i).mp hz k (mem_univ _))
+  obtain ⟨i,hi⟩ := hn
+  obtain ⟨j,hj⟩ := hp
+  obtain ⟨p,hp⟩ := improve T q hi hj
+  exact Nat.find_min ex ((card_lt_card hp).trans_eq hq) ⟨p,rfl⟩
+
+end
+end Arche.Lessons.Astra.ClaimsSpectral1.MinMaxFlat

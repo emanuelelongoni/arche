@@ -481,7 +481,25 @@ Is "the middle between the smallest and the largest" a list of weights?
 +++ Ours
 $\frac2{(n+1)(n+2)} < \frac1{3n}$ means $6n < n^2 + 3n + 2$, that is, $n^2 - 3n + 2 > 0$, or $(n-1)(n-2) > 0$. So from $n = 3$ on the middle is better, and for a hundred measurements its mean square error is about seventeen times smaller.
 
-There is no contradiction. Which result is the smallest depends on the results, so this rule is no list of fixed weights. The theorem spoke only of lists. For normal errors, by the way, no rule that is right on average beats the average. *On trust:* this needs another proof.
+There is no contradiction. Which result is the smallest depends on the results, so this rule is no list of fixed weights. The theorem spoke only of lists.
+:::
+
+With normal errors nobody can win in this way.
+
+:::try nobetter
+Let the $n$ errors be independent and normal, and choose the units so that each has the mean square $1$. A rule calculates a number $S$ from the results, in whatever way it likes, and it is right on average, whatever the true length is. Show that its mean square error is never below $\frac1n$, the one of the average.
++++ A hint
+Compare two cases: the true length is $0$, or it is $\delta$. By which factor $L$ do the densities of the results differ? What is the mean of $S \cdot L$ if the true length is $0$?
++++ Another hint
+If the true length is $0$, the mean of $S\,(L - 1)$ is $\delta$. And the square of the mean of a product is at most the product of the means of the squares.
++++ Ours
+We may assume that the mean square error is finite. Let the true length be $0$ first. The density of the results $y_1, \dots, y_n$ for the length $\delta$ is the one for the length $0$, multiplied by
+$$L = e^{\delta(y_1 + \dots + y_n) - n\delta^2/2} .$$
+So the mean of $S \cdot L$ is the mean that $S$ has if the true length is $\delta$, and that is $\delta$. The mean of $S$ itself is $0$. So the mean of $S\,(L - 1)$ is $\delta$, and
+$$\delta^2 \le \left(\text{mean of } S^2\right) \cdot \left(\text{mean of } (L-1)^2\right) .$$
+The mean of $L$ is $1$. And $L^2$ is $e^{n\delta^2}$ times the factor that belongs to the length $2\delta$, whose mean is $1$ too. So the mean of $(L - 1)^2$ is $e^{n\delta^2} - 1$, and the mean of $S^2$ is at least $\frac{\delta^2}{e^{n\delta^2} - 1}$ for each $\delta \ne 0$. For $\delta \to 0$ this tends to $\frac1n$.
+
+If the true length is $\mu$, measure all lengths from $\mu$ on. The rule that adds $\mu$ to all results, applies $S$, and subtracts $\mu$ again is right on average too, and at the length $0$ it has the mean square error that $S$ has at $\mu$.
 :::
 
 **Some of them can be blunders.** Somebody reads the balance correctly nine times, and once writes $512$ in the place of $5.12$. No list of weights can defend itself against this. If the weight of that result is not $0$, its error goes into the answer in full proportion, however large it is.

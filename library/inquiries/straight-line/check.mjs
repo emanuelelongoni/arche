@@ -161,5 +161,15 @@ near("round the hills", 12 + 7 - 9 - 6, 4);
     ok(`one measurement, ${s}`, miss / 40000 < 0.0484 + 0.003);
   }
 }
+// No rule beats the average: the bound for each shift, by integration over the sum of the results
+for (const n of [1, 3, 10]) {
+  for (const d of [0.5, 0.1, 0.01]) {
+    const step = 0.01, z = range(2401).map((i) => (i - 1200) * step), w = z.map((v) => (Math.exp(-v * v / 2) / Math.sqrt(2 * Math.PI)) * step);
+    near("mean of (L - 1)^2", sum(z.map((v, i) => w[i] * (Math.exp(d * Math.sqrt(n) * v - (n * d * d) / 2) - 1) ** 2)), Math.exp(n * d * d) - 1, 1e-9);
+    ok("below 1/n", d * d / (Math.exp(n * d * d) - 1) < 1 / n);
+  }
+  near("the bound tends to 1/n", 1e-6 / Math.expm1(n * 1e-6), 1 / n, 1e-5);
+}
+
 console.log(`straight-line: ${done} tests, ${bad} wrong`);
 if (bad) throw new Error(`${bad} wrong in check.mjs`);

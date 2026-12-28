@@ -30,12 +30,12 @@ The statements of the atoms on PR 1716 (branch `claude/project-thread-lxtq30`) w
 | The shadow and what sticks out are independent for normal errors | `prob.line.split` | the text gives the reason (turn the axes) in one paragraph |
 | Student's factors 4.3 and 2.23 | `prob.line.student` | the text proves the case of two measurements only and quotes the two numbers |
 | Old points and new points | `prob.line.new-data` | the text allows a model that is not true |
-| The average is best for normal errors (on trust) | `prob.line.normal-best` | the case of one column |
+| The average is best for normal errors | `prob.line.normal-best` | the case of one column. The entry has a certificate, but it is not in this branch yet, so the text proves its case itself, in another way (try nobetter) |
 | Shrink them together | no atom | |
 
 Everything else that no atom holds is in `mathematics.yaml`.
 
-*On trust* in the text: that for normal errors no rule that is right on average beats the average. Quoted without proof: the factors 4.3, 2.23 and 1.96, the share 0.64 (that is $2/\pi$) for the middle result, and what stands under "Still open".
+Nothing is marked *On trust*. Quoted without proof: the factors 4.3, 2.23 and 1.96, the share 0.64 (that is $2/\pi$) for the middle result, and what stands under "Still open".
 
 Left to others on purpose: chances of classes and the logistic curve (`chance-as-answer`), samples and tests (`statistics`), nearest points and normal equations (`nearest`), averages without a mean (`averages-settle`).
 

@@ -476,7 +476,7 @@ Print white whenever a further dart lands to the left of the first one. That has
 
 The two machines give *every* row the same chance. No sample can tell them apart, neither a short one nor one with a billion letters. In the one a number was there from the beginning, and in the other there never was one. Only the draws themselves decide, little by little, where the share of white will settle.
 
-*On trust:* Bruno de Finetti showed how general this is. If the order of the results in an endless row of white and black means nothing to somebody, so that all rows of the same length with equally many white ones are equally likely to them, then their chances are just those of a coin with a secret, for some distribution of the secret. Whoever believes that the order tells nothing need not decide whether there "really" is a source behind it.
+Bruno de Finetti showed how general this is. If the order of the results in an endless row of white and black means nothing to somebody, so that all rows of the same length with equally many white ones are equally likely to them, then [their chances are just those of a coin with a secret](A:prob.statistics.de-finetti), for some distribution of the secret. Whoever believes that the order tells nothing need not decide whether there "really" is a source behind it.
 
 :::answer 2
 **What does a sample say about where it came from?** You can weigh the sources now. What comes from the sample, what comes from you, and what has turned out not to be a question at all?

@@ -37,12 +37,12 @@ The statements of the atoms on PR 1716 (branch `claude/project-thread-lxtq30`) w
 | The rule of Bayes | `prob.statistics.bayes` | finitely many sources |
 | The duel, the truth overtakes | `prob.statistics.affinity`, `prob.statistics.bayes-consistent` | the case of finitely many letters |
 | The urn and the coin with a secret | no atom | |
-| de Finetti (on trust) | `prob.statistics.de-finetti` | the same, in words |
+| de Finetti (linked in the text; both proofs have certificates) | `prob.statistics.de-finetti` | the same, in words |
 | The whole staircase at once | `prob.statistics.glivenko` | the atom has the limit, the text a bound for each $n$ |
 | No bound for the mean | no atom | |
 | Fish, bet on a mean | no atom | |
 
-*On trust* in the text: de Finetti's theorem. Quoted without proof: that the bar $1.96\sqrt n$ is passed with a chance of about $5\%$ for a single large $n$, and what stands under "Still open".
+Nothing is marked *On trust*. Quoted without proof: that the bar $1.96\sqrt n$ is passed with a chance of about $5\%$ for a single large $n$, and what stands under "Still open".
 
 Left to others on purpose: least squares and lines (`straight-line`), chances as answers (`chance-as-answer`), averages (`averages-settle`), bits (`entropy`).
 

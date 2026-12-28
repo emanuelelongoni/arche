@@ -14,7 +14,7 @@ const GIVEN: { name: string; w: [One, One] }[] = [
   { name: "0 on 9, 0 on 20", w: [{ n: 9, x: 0 }, { n: 20, x: 0 }] },
 ];
 
-/** Two walks on two clocks: at each hour stands after how many steps one comes there. Can the two be told apart? */
+/** Two walks on two clocks: at each hour that is reached stands after how many steps one comes there first. Can the two be told apart? */
 export default function Walk() {
   const [w, set] = useState(GIVEN[0].w);
   const [r, s] = w.map(({ n, x }) => period(x, n));

@@ -12,7 +12,7 @@ const GIVEN = [
   { n: 5, m: 7, x: 1 },
 ];
 
-/** A map from one clock to another that respects sums: it is known by where 1 goes, and not every place is allowed. */
+/** A map from one clock to another that respects sums: it is known by where 1 goes, and some places may not be allowed. */
 export default function SendOne() {
   const [{ n, m, x }, set] = useState(GIVEN[0]);
   const g = gcd(n, m);
@@ -21,8 +21,7 @@ export default function SendOne() {
   return (
     <>
       <p>
-        From a clock with <Scrub value={n} min={1} max={12} label="The hours of the first clock" on={(v) => set({ n: v, m, x })} /> hours to one with <Scrub value={m} min={1} max={24} label="The hours of the second clock" on={(v) => set({ n, m: v, x: Math.min(x, v - 1) })} />. Let 1 go to <Scrub value={x} min={0} max={m - 1} label="Where 1 goes" on={(v) => set({ n, m, x: v })} />. Then the others must go to
-      </p>
+        From a clock with <Scrub value={n} min={2} max={12} label="The hours of the first clock" on={(v) => set({ n: v, m, x })} /> hours to one with <Scrub value={m} min={1} max={24} label="The hours of the second clock" on={(v) => set({ n, m: v, x: Math.min(x, v - 1) })} />. Let 1 go to <Scrub value={x} min={0} max={m - 1} label="Where 1 goes" on={(v) => set({ n, m, x: v })} />. If sums are to be respected, this decides where the others go: </p>
       <Choose names={GIVEN.map((v) => `${v.n} to ${v.m}, by ${v.x}`)} at={GIVEN.findIndex((v) => v.n === n && v.m === m && v.x === x)} on={(i) => set(GIVEN[i])} label="A map to begin with" />
       <div className="places" style={{ "--n": 13, "--few": 5 } as React.CSSProperties}>
         {upTo(n + 1).map((k) => (
@@ -35,14 +34,17 @@ export default function SendOne() {
         ))}
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "8em" } as React.CSSProperties}>
-        <p className="big">{end ? "This does not make sense." : "This is a linear map."}</p>
+        <p className="big">{end ? "No map that respects sums does this." : "This is a linear map."}</p>
         <p>
           {end
             ? `On the first clock ${n} is the hour 0, which must go to 0. But ${n} · ${x} = ${n * x} is the hour ${end} of the second clock.`
-            : `${n} kills the hour 1 of the first clock, and it kills ${x} too, for ${n} · ${x} = ${n * x} is 0 on the second clock.`}
+            : `On the first clock ${n} times 1 is 0, and on the second ${n} times ${x} is 0 too, for ${n} · ${x} = ${n * x}${n * x ? ` is a multiple of ${m}` : ""}.`}
         </p>
         <p>
-          {g === 1 ? "Here 1 can go only to 0. There is only the map that sends everything to 0." : `Here 1 can go to ${g > 8 ? `the ${g} multiples of ${m / g}` : and(good)}. So there are ${g} linear maps.`}
+          {g === 1 ? "Here 1 can go only to 0. There is only the map that sends everything to 0."
+            : g === m
+              ? `Here 1 can go to every hour, for ${n} is a multiple of ${m}. So there are ${g} linear maps.`
+              : `Here 1 can go to ${g > 8 ? `the ${g} multiples of ${m / g}` : and(good)}, for ${n} times x is a multiple of ${m} exactly if x is a multiple of ${m / g}. So there are ${g} linear maps.`}
         </p>
       </div>
     </>

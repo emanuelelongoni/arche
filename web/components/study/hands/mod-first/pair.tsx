@@ -38,11 +38,11 @@ export default function Together() {
         })}
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "8em" } as React.CSSProperties}>
-        <p>The row is the hour of the first clock and the column that of the second. In each place stands the number of steps after which both show it.</p>
+        <p>The row is the hour of the first clock and the column that of the second. Where both come to show a place, the number of steps until the first time stands there. The other places are never reached.</p>
         <p className="big">{all ? `This one pair generates all ${m * n} positions.` : `This pair generates ${last} of the ${m * n} positions.`}</p>
         <p>
           {all
-            ? `No scalar smaller than ${last} brings both clocks back to 0 at once.`
+            ? `Both clocks are back at 0 for the first time after ${last} steps.`
             : gcd(m, n) === 1
               ? "Another pair does better, for example the one with the steps 1 and 1."
               : `No pair does better than ${best}, for after ${best} steps both clocks are back, whatever the steps are.${last < best ? " The steps 1 and 1 reach so many." : ""}`}

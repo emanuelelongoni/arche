@@ -11,13 +11,13 @@ namespace Arche.Drills.Items.OneGenerator
 /-!
 Certificates for the drills of `library/drills/dev.mod.first.cyclic.one-element.yaml`.
 
-The clock with `n` hours is `ZMod n`, and `ZMod m × ZMod n` are the pairs of hours, added place by place.
+The clock with `n ≥ 1` hours is `ZMod n`, and `ZMod m × ZMod n` are the pairs of hours, added place by place.
 Rings have a `1` and need not be commutative, and modules are left modules.
 -/
 
 /-! ### What is reached? -/
 
-/-- An integer multiple of an hour depends only on the remainder of the integer. -/
+/-- An integer multiple of an hour depends only on the class of the integer modulo `n`. -/
 theorem exists_int_iff {n : ℕ} (P : ZMod n → Prop) : (∃ a : ℤ, P a) ↔ ∃ a : ZMod n, P a :=
   ⟨fun ⟨a, h⟩ => ⟨a, h⟩, fun ⟨a, h⟩ => by
     obtain ⟨k, rfl⟩ := ZMod.intCast_surjective a
@@ -272,9 +272,9 @@ theorem count_the_maps :
 /-- The remainder of `k` modulo `m` depends only on the remainder of `k` modulo `12`. -/
 def MakesSense (m : ℤ) : Prop := ∀ k l : ℤ, k % 12 = l % 12 → k % m = l % m
 
-/-- Drill `dev.mod.first.cyclic.one-element/does-the-rule-make-sense`. The result does not depend on the
-`k` for `m = 4` and `m = 6`, and it does for `m = 5` and `m = 24`. In general it does not depend on it
-exactly when `m` divides `12`. The integers `0` and `12` leave `0` and `2` for `m = 5`, and `0` and `12` for
+/-- Drill `dev.mod.first.cyclic.one-element/does-the-rule-make-sense`. Integers with the same remainder modulo
+`12` have the same remainder modulo `m` for `m = 4` and `m = 6`, but not always for `m = 5` and `m = 24`. For
+`m ≥ 1` they always do exactly when `m` divides `12`. The integers `0` and `12` leave `0` and `2` for `m = 5`, and `0` and `12` for
 `m = 24`. -/
 theorem does_the_rule_make_sense :
     (MakesSense 4 ∧ ¬ MakesSense 5 ∧ MakesSense 6 ∧ ¬ MakesSense 24) ∧
@@ -371,7 +371,8 @@ theorem module_iff (n : ℕ) (A : Type*) [AddCommGroup A] :
 /-- Drill `dev.mod.first.cyclic.one-element/a-module-over-z-six`. The groups `ℤ/3`, `ℤ/2 × ℤ/3` and the even
 numbers in `ℤ/12` can be made modules over the ring `ℤ/6`, and `ℤ/4` and `ℤ/12` cannot. For every abelian
 group this is possible exactly when `6a = 0` for all `a`. In `ℤ/4` and `ℤ/12` the element `6 · 1` is `2` and
-`6`, and the even hours are the multiples of `2`, with `6 · 2 = 12`. -/
+`6`, and the even hours are the multiples of `2`, with `6 · 2 = 0`, since
+`12` is `0` there. -/
 theorem a_module_over_z_six :
     (Nonempty (Module (ZMod 6) (ZMod 3)) ∧ Nonempty (Module (ZMod 6) (ZMod 2 × ZMod 3)) ∧
       ¬ Nonempty (Module (ZMod 6) (ZMod 4)) ∧ ¬ Nonempty (Module (ZMod 6) (ZMod 12)) ∧

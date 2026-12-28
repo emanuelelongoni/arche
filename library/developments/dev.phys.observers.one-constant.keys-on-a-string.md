@@ -101,7 +101,7 @@ $$t = C'\sqrt{\frac hg} .$$
 
 It is the same formula, though falling and swinging are not the same. Only [the constants differ][^constants]. The argument did not look at the motion at all. It looked at the names of the quantities, and so it cannot tell a swing from a fall.
 
-[^constants]: *On trust, for now.* For the fall $C' = \sqrt2$, about $1.41$. For the swing $C$ depends on the width, and it tends to $2\pi$, about $6.28$, as the swings get narrower. Both follow from a law of motion. No change of units can find them.
+[^constants]: After the time $t$ the falling keys have the speed $gt$ and the way $\frac12gt^2$ behind them. So $h = \frac12gt^2$, and $C' = \sqrt2$, about $1.41$. For the swing $C$ depends on the width, and it tends to $2\pi$, about $6.28$, as the swings get narrower. That too follows from a law of motion. No change of units can find these numbers.
 
 That is the strength of the method, and its weakness: it is only as good as the list of names.
 
@@ -164,12 +164,16 @@ Enter what you have found. The picture shows the logarithms of the lengths and t
 *What the slope can tell.* A slope near $\frac12$ does not prove the law. But compare only the shortest and the longest thread, at the same place. Let the longest be exactly four times as long, and the two times be wrong by at most one part in a hundred. Then a slope of $0.6$ between these two points would show that something was forgotten, that the angle was not the same, or that the lengths were measured to the wrong point.
 :::
 
-If you take on trust that $C$ is nearly $2\pi$ for small swings, then each measurement gives an estimate: $g$ is about $4\pi^2\frac l{T^2}$. You have weighed the pull of the Earth with a bunch of keys. An error of one part in a hundred in $T$ makes about two parts in a hundred in $g$, because $T$ is squared.
+:::note
+*Where $2\pi$ comes from.* Units cannot tell. One needs a law of motion, and that is an assumption about the world: the weight is a point on a thread without mass, nothing brakes it, and only the part $g\sin\theta$ of the pull acts along the arc, where $\theta$ is the angle to the vertical. So $l\,\theta'' = -g\sin\theta$. For small angles $\sin\theta$ is nearly $\theta$, and $l\,\theta'' = -g\,\theta$ has the solution $\theta = \alpha\cos\bigl(\sqrt{g/l}\;t\bigr)$, which repeats after the time $2\pi\sqrt{l/g}$. The small difference between $\sin\theta$ and $\theta$ [does not spoil this](/atom/ana.rates.small-swings): $C(\alpha)$ tends to $2\pi$ as $\alpha$ tends to $0$. And for each width below $180$ degrees there is [an exact formula](/atom/x.ana.elliptic.pendulum).
+:::
+
+For small swings $C$ is nearly $2\pi$. So each measurement gives an estimate: $g$ is about $4\pi^2\frac l{T^2}$. You have weighed the pull of the Earth with a bunch of keys. An error of one part in a hundred in $T$ makes about two parts in a hundred in $g$, because $T$ is squared.
 
 Then take twice the weight, with the same length and the same angle. And at last pull the thread aside until it is nearly level, and count again. This time you should find [a difference][^wide]. (Tie the keys firmly for this, let them swing through the door and not towards its posts, and keep faces and glass out of the way.)
 
 [^wide]: ![wide]
-  *Calculated from the law of motion, not measured.* The time of a wide swing, divided by that of a very narrow one. At $30$ degrees the swing takes less than two parts in a hundred longer, at $90$ degrees about $18$. In air a wide swing soon gets narrower, and this makes the difference over ten swings smaller.
+  *Calculated from the law of motion with [the exact formula](/atom/x.ana.elliptic.pendulum), not measured.* The time of a wide swing, divided by that of a very narrow one. At $30$ degrees the swing takes less than two parts in a hundred longer, at $90$ degrees about $18$. In air a wide swing soon gets narrower, and this makes the difference over ten swings smaller.
 
 ## Look at the extremes
 
@@ -200,7 +204,7 @@ A theorem rests on its hypotheses. A statement about keys rests on more, and it 
 | **Assumed** | The time is determined by $l$, $m$, $g$ and the angle, and by nothing else that matters. The law holds in all units. |
 | **Follows** | $T = C(\alpha)\sqrt{l/g}$. The mass has no influence. |
 | **Measured** | That $g$ is the same for all falling things, about $9.8$ metres per second, per second. What your own keys did. |
-| **On trust** | $C(\alpha)$ tends to $2\pi$ for narrow swings, and the curve for wide ones. |
+| **Follows from a law of motion** | $C(\alpha)$ tends to $2\pi$ for narrow swings, and it is about $18$ parts in a hundred larger at $90$ degrees. |
 | **Ends where** | something else matters: a thick bunch of keys on a short thread, a feather in air, a heavy rope instead of a thread. |
 
 Suppose the keys had disobeyed: with the same angle and the same $g$ the time does not grow like $\sqrt l$, or it changes with the mass. The theorem would not have been wrong. Either the measurement was, or something assumed was, most likely the list, and this too is worth knowing. A constant other than $2\pi$ would be another matter, for units promise no constant.

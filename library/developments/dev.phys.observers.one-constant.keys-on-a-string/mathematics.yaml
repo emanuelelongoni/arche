@@ -105,3 +105,19 @@
     path: lean/Arche/Lessons/Astra/ClaimsDevPhysObserversOneConstantKeysOnAString1/Products.lean
     declaration: Arche.Lessons.Astra.ClaimsDevPhysObserversOneConstantKeysOnAString1.Products.certificate
     scope: "For arbitrary integer exponents, the sum of the five scaled dimension triples vanishes exactly under the three stated constraints and exactly when the product identity holds for all positive real inputs."
+- id: m8
+  place: The constants of the fall and of the swing, in the notes, the picture and the last table
+  claim: Let g, l, h > 0. (a) If y'' = -g, y(0) = h and y'(0) = 0, then the first time after 0 with y = 0 is √2 √(h/g). (b) There is a function C on the
+    interval from 0 to π, independent of g and l, such that for each α in it there is exactly one θ on the real line with θ'' = -(g/l) sin θ, θ(0) = α,
+    θ'(0) = 0, and the smallest positive period of θ is C(α) √(l/g). C(α) > 2π for each α, C(α) tends to 2π as α tends to 0, C(π/6) < 1.02 · 2π, and
+    1.179 · 2π < C(π/2) < 1.181 · 2π.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Next/KeysOnAString/Constants.lean
+    declaration: Arche.Lessons.Next.KeysOnAString.Constants.certificate
+    scope: "The whole claim. (a) For every y that satisfies y'' = -g for t >= 0 (one-sided at 0) with y(0) = h and y'(0) = 0, √2 √(h/g) is the least t > 0 with y(t) = 0; that such a y exists is not stated. (b) One function C, chosen before g and l, serves all g, l > 0 and all 0 < α < π: exactly one θ on the real line satisfies the equation and the initial values, and C(α) √(l/g) is the least of its positive periods. The bounds and the limit from the right are included. Outside 0 < α < π nothing is claimed about C."
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent of another session, read against the claim by the writer

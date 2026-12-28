@@ -155,13 +155,13 @@ $$\begin{aligned} \tfrac d{dt}V &= x^{\mathsf T}(A^{\mathsf T}P + PA)x + 2x^{\ma
 If $|x|$ is so small that $|r(x)| \le \frac{|x|}{4\|P\|}$, the last term is at most $\frac12|x|^2$.
 :::
 
-The rest is a story about a bowl. Let $c_1, c_2 > 0$ be the smallest and the largest value of $V$ for $|x| = 1$. Then $c_1|x|^2 \le V(x) \le c_2|x|^2$. Let $\varepsilon > 0$ be such that the closed ball $|x| \le \varepsilon$ lies in $U$ and the estimate of the slope holds there. If we begin so near to $0$ that $|x(0)| < \varepsilon$ and $V(x(0)) < c_1\varepsilon^2$, for example with $|x(0)| \le \frac\varepsilon2\sqrt{c_1/c_2}$, then $V$ falls, so it stays below $c_1\varepsilon^2$. And where $|x| = \varepsilon$, $V$ is at least $c_1\varepsilon^2$. So the solution never comes to the border where the estimate would end. [It exists for ever][^ever], and
+The rest is a story about a bowl. Let $c_1, c_2 > 0$ be the smallest and the largest value of $V$ for $|x| = 1$. Then $c_1|x|^2 \le V(x) \le c_2|x|^2$. Let $\varepsilon > 0$ be such that the closed ball $|x| \le 2\varepsilon$ lies in $U$ and the estimate of the slope holds for $|x| \le \varepsilon$. If we begin so near to $0$ that $|x(0)| < \varepsilon$ and $V(x(0)) < c_1\varepsilon^2$, for example with $|x(0)| \le \frac\varepsilon2\sqrt{c_1/c_2}$, then $V$ falls, so it stays below $c_1\varepsilon^2$. And where $|x| = \varepsilon$, $V$ is at least $c_1\varepsilon^2$. So the solution never comes to the border where the estimate would end. [It exists for ever][^ever], and
 
 $$\tfrac d{dt}V \le -\tfrac12|x|^2 \le -\frac1{2c_2}V .$$
 
 So $V$ falls at least as fast as $e^{-t/(2c_2)}$, and $|x|$ too, up to a constant and with half the exponent.
 
-[^ever]: Quoted from the theory of existence: near each start there is a solution for a short time, and as long as the solution stays in a closed ball in which $f$ is defined, this time does not become shorter and shorter. [When does a law of change fix the future?](/read/dev.ana.contract.picard.one-future)
+[^ever]: On the closed ball of radius $2\varepsilon$ the derivative of $f$ is bounded. So $f$ is bounded there and satisfies a Lipschitz condition, and [one and the same time $h > 0$](/read/dev.ana.contract.picard.one-future) serves for the short solutions that begin at any point with $|x| \le \varepsilon$. So a solution that stays among these points can always be continued by $h$, [and it never ends](/atom/ana.ode.linearise).
 
 With the usual length this proof can fail. It may go up for some time, and nobody could say how far the small terms would carry the solution before it comes back. *One finds the right ruler for the simple law and then trusts it for the true one.*
 

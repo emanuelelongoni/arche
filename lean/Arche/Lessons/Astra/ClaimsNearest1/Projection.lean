@@ -18,10 +18,30 @@ lemma unique {s : Set E} (hc : Convex ℝ s) {x p q : E}
   exact (sub_eq_zero.mp (norm_eq_zero.mp (by nlinarith : ‖q-p‖ = 0))).symm
 
 theorem angle (U : Submodule ℝ E) (x p : E) (hp : p ∈ U) :
-    (Best U x p ↔ ∀ w ∈ U, ⟪x-p,w⟫_ℝ = 0) ∧
+    (Best U x p ↔ ∀ w ∈ U, inner ℝ (x-p) w = 0) ∧
     (∀ q, Best U x p → Best U x q → p = q) := by
   refine ⟨?_,fun _ => unique U.convex⟩
   exact (and_iff_right hp).trans (U.norm_eq_iInf_iff_real_inner_eq_zero hp)
+
+theorem jump (r x : ℝ) (hr : 0 < r) (hu : r < 1) :
+    Tendsto (fun n : ℕ => (fun t : ℝ => (1-r)^2*t+2*r)^[n] x) atTop (𝓝 (2/(2-r))) := by
+  let a := (1-r)^2
+  let b := 2/(2-r)
+  have fix : a*b+2*r=b := by
+    unfold a b
+    field_simp
+    <;> ring
+  have lim := (tendsto_pow_atTop_nhds_zero_of_lt_one (show 0 ≤ a by unfold a; positivity)
+    (show a < 1 by unfold a; nlinarith)).mul_const (x-b)
+  have t := lim.add_const b
+  rw [zero_mul, zero_add] at t
+  refine t.congr (Eventually.of_forall fun n => ?_)
+  change a^n*(x-b)+b = (fun y => a*y+2*r)^[n] x
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', ← ih, pow_succ]
+    linarith
 
 end
 end Arche.Lessons.Astra.ClaimsNearest1.Projection

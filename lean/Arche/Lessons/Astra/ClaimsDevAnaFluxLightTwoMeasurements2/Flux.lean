@@ -64,7 +64,7 @@ theorem certificate (ε μ : ℝ) (hε : 0 < ε) (hμ : 0 < μ) :
       rw [time, time]
       simp [divF, curl, twisted, Prod.ext_iff]
       field_simp
-      simp
+      norm_num
     · intro t
       rw [around, around]
       exact ⟨by positivity, by positivity⟩

@@ -20,9 +20,9 @@ export function Story({ of, title, lead, sources, trust, children }: { of: PostI
   );
 }
 
-/** A way out of a story, into the library. */
+/** A way out of a story, into the library: to a reading, or to a single entry. */
 export const To = ({ id, children }: { id: string; children: ReactNode }) => (
-  <Link href={`/read/${id}`} prefetch={false}>
+  <Link href={`/${id.startsWith("dev.") ? "read" : "atom"}/${id}`} prefetch={false}>
     {children}
   </Link>
 );

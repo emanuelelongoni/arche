@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { dateAt } from "./lib/days/date";
+import { dateAt } from "./lib/days/days";
 
 /** The front page of the date where the reader is, from app/front/[date]. */
 export function proxy(request: NextRequest) {

@@ -664,7 +664,7 @@ A few numbers with unusually many prime factors are so rich in divisors that the
 
 **Between squares.** Is there always a prime between $n^2$ and $(n+1)^2$? As far as one has counted, there are plenty. A proof is missing.
 
-**How evenly.** $\frac{T(n)}n$ tends to $1$. How far can $T(n)$ be from $n$? If the Riemann hypothesis is true, the distance is not much larger than $\sqrt n$. In the world without carrying one sees something like this at once: there the error in $2^n$ is at most $2 \cdot 2^{n/2}$, twice the square root.
+**How evenly.** $\frac{T(n)}n$ tends to $1$. How far can $T(n)$ be from $n$? If the Riemann hypothesis is true, the distance is not much larger than $\sqrt n$. In November and December 2026 two proofs of this hypothesis were announced, both found with the help of computer systems. Computers have checked them step by step, and mathematicians are now working to understand them. In the world without carrying one sees something like this at once: there the error in $2^n$ is at most $2 \cdot 2^{n/2}$, twice the square root.
 
 :::answer 3
 **Who decides how many primes there are?** Answer for the last time. Say what is given, what follows from it, and what does not.

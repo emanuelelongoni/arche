@@ -23,6 +23,7 @@ Looked up on 27 December 2026. Of the original papers only those marked "paper" 
 | $x$, $y$, $x+y$, $xy$ in one list of fractions; Hindman's question of 1979 for whole numbers | [Bowen and Sabok](https://arxiv.org/abs/2210.12290) | paper |
 | Pythagorean triples: $7824$, $7825$, 200 terabytes; three colours open | the numbers: [Heule, Kullmann, Marek](https://www.cs.utexas.edu/~marijn/ptn/); what is open: [a survey by Frantzikinakis](https://arxiv.org/abs/2411.17523) | page; paper |
 | Paris and Harrington 1977 | [Paris–Harrington theorem](https://en.wikipedia.org/wiki/Paris%E2%80%93Harrington_theorem) | page |
+| Sums and products in one list, a preprint of September 2026 | [Preprint](https://github.com/openai/math/blob/main/preprints/Monochromatic-finite-sums-and-products-in-the-positive-integers-September-23-2026/paper.pdf), abstract read on 28 December 2026. The publisher lists no formal version. **This will date** | abstract |
 
 Without a source: Hindman's name for the theorem on all sums (the library has the theorem as an atom).
 

@@ -632,7 +632,7 @@ For $n = 30$ the corners are $2, 3, 5, 7, 11, 13, 17, 19, 23, 29$, ten of them. 
 
 ## Still open
 
-The shape made of numbers was studied by Anders Björner. Its alternating sum is $1$ less the sum of the $\mu(k)$, and how fast this last sum can grow is one of the deep questions about primes. If for every $\varepsilon > 0$ its absolute value is at most $n^{1/2 + \varepsilon}$ times a number that depends only on $\varepsilon$, then the Riemann hypothesis is true, and conversely. (*On trust.*) Nobody knows whether this is so. So one of the famous problems of mathematics asks how well the holes in even and in odd dimensions balance in a shape that a child can begin to draw.
+The shape made of numbers was studied by Anders Björner. Its alternating sum is $1$ less the sum of the $\mu(k)$, and how fast this last sum can grow is one of the deep questions about primes. If for every $\varepsilon > 0$ its absolute value is at most $n^{1/2 + \varepsilon}$ times a number that depends only on $\varepsilon$, then the Riemann hypothesis is true, and conversely. (*On trust.*) For more than a century and a half nobody knew whether this hypothesis is true. In November and December 2026 two proofs were announced, both found with the help of computer systems. Computers have checked them step by step, and mathematicians are now working to understand them. So one of the famous problems of mathematics asks how well the holes in even and in odd dimensions balance in a shape that a child can begin to draw.
 
 :::answer 3
 **What is a hole?** Answer for the last time. How is it found, with which numbers does one count it, and what does the count leave out?

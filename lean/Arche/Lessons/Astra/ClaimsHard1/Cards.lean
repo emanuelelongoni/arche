@@ -166,3 +166,130 @@ lemma cut_correct (C : List (Card α)) :
     obtain ⟨_,_,hv⟩ := complete f 0 C h (fun _ => false)
     exact ⟨_,hv⟩
 
+/-- Rectangular boards have two forward directions, right and down.
+Allowed kinds encode the rim. For an absent neighbour no check is made. -/
+structure Frame (P K : Type) where
+  next : P → Bool → Option P
+  fits : P → Bool → K → K → Bool
+  allowed : P → K → Bool
+
+namespace Frame
+variable {P K : Type}
+
+def valid (J : Frame P K) (u : P → K) :=
+  (∀ p, J.allowed p (u p) = true) ∧
+  ∀ p d q, J.next p d = some q → J.fits p d (u p) (u q) = true
+
+variable [Fintype P] [Fintype K] [DecidableEq K]
+noncomputable section
+
+def enum (A : Type) [Fintype A] := (Finset.univ : Finset A).toList
+
+@[simp] lemma mem_enum {A : Type} [Fintype A] (x : A) : x ∈ enum A := by simp [enum]
+@[simp] lemma len_enum (A : Type) [Fintype A] : (enum A).length = Fintype.card A := by simp [enum]
+
+def cards (J : Frame P K) : List (Card (P × K)) :=
+  (enum P).map (fun p => (enum K).map fun k => ((p,k),true)) ++
+  ((enum (P × K × K)).filter (fun x => x.2.1 != x.2.2)).map
+    (fun x => [((x.1,x.2.1),false),((x.1,x.2.2),false)]) ++
+  ((enum (P × Bool × K × K)).filter (fun x =>
+    (J.next x.1 x.2.1).isSome && !J.fits x.1 x.2.1 x.2.2.1 x.2.2.2)).map
+    (fun x => [((x.1,x.2.2.1),false),(((J.next x.1 x.2.1).getD x.1,x.2.2.2),false)]) ++
+  ((enum (P × K)).filter (fun x => !J.allowed x.1 x.2)).map (fun x => [(x,false)])
+
+omit [Fintype P] [Fintype K] [DecidableEq K] in
+lemma map_happy (f : P × K → Bool) (p : P) (L : List K) :
+    happy f (L.map fun k => ((p,k),true)) ↔ ∃ k ∈ L, f (p,k) = true := by
+  induction L with
+  | nil => simp [happy]
+  | cons k L ih => simp [happy,ih]
+
+lemma semantics (J : Frame P K) (f : P × K → Bool) :
+    all f J.cards ↔
+      (((∀ p, ∃ k, f (p,k) = true) ∧
+      (∀ p k l, k ≠ l → f (p,k) = false ∨ f (p,l) = false)) ∧
+      (∀ p d k l, (J.next p d).isSome = true → J.fits p d k l = false →
+        f (p,k) = false ∨ f ((J.next p d).getD p,l) = false)) ∧
+      (∀ p k, J.allowed p k = false → f (p,k) = false) := by
+  simp only [cards,all_append]
+  simp only [all,List.forall_mem_map]
+  simp [map_happy,happy,and_imp]
+
+lemma correct (J : Frame P K) : possible J.cards ↔ ∃ u, J.valid u := by
+  constructor
+  · rintro ⟨f,h⟩
+    obtain ⟨⟨⟨a,b⟩,c⟩,d⟩ := (semantics J f).mp h
+    choose u hu using a
+    refine ⟨u,?_,?_⟩
+    · intro p
+      cases he : J.allowed p (u p) with
+      | true => rfl
+      | false =>
+        have := d p (u p) he
+        simp [hu] at this
+    · intro p dir q hq
+      cases he : J.fits p dir (u p) (u q) with
+      | true => rfl
+      | false =>
+        have := c p dir (u p) (u q) (by simp [hq]) he
+        simp [hu,hq] at this
+  · rintro ⟨u,a,b⟩
+    refine ⟨fun x => decide (x.2 = u x.1),(semantics _ _).mpr ⟨⟨⟨?_,?_⟩,?_⟩,?_⟩⟩
+    · exact fun p => ⟨u p,by simp⟩
+    · intro p k l ne
+      simp only [decide_eq_false_iff_not]
+      grind
+    · intro p d k l hn he
+      cases hq : J.next p d with
+      | none => simp [hq] at hn
+      | some q =>
+        have := b p d q hq
+        simp only [Option.getD_some,decide_eq_false_iff_not]
+        grind
+    · intro p k no
+      have := a p
+      simp only [decide_eq_false_iff_not]
+      grind
+
+lemma size_append (A B : List (Card α)) : size (A ++ B) = size A + size B := by
+  simp [size]
+
+lemma size_of_map {β : Type} (L : List β) (g : β → Card α) {n : ℕ}
+    (h : ∀ x, (g x).length = n) : size (L.map g) = L.length * (n+1) := by
+  induction L with
+  | nil => simp [size]
+  | cons b L ih =>
+    change ((g b).length + 1) + size (L.map g) = _
+    rw [h,ih,List.length_cons]
+    ring
+
+lemma cost (J : Frame P K) :
+    size J.cards ≤ Fintype.card P * (1 + 3*Fintype.card K + 9*Fintype.card K^2) := by
+  simp only [cards,size_append]
+  rw [size_of_map _ _ (n := Fintype.card K) (by simp),
+    size_of_map _ _ (n := 2) (by simp),size_of_map _ _ (n := 2) (by simp),
+    size_of_map _ _ (n := 1) (by simp)]
+  have h {A : Type} [Fintype A] (g : A → Bool) : ((enum A).filter g).length ≤ Fintype.card A :=
+    (List.length_filter_le _ _).trans_eq (len_enum A)
+  apply le_trans (add_le_add (add_le_add
+    (add_le_add le_rfl (Nat.mul_le_mul_right _ (h _))) (Nat.mul_le_mul_right _ (h _)))
+      (Nat.mul_le_mul_right _ (h _)))
+  simp only [len_enum,Fintype.card_prod,Fintype.card_bool]
+  exact le_of_eq (by ring)
+
+end
+end Frame
+
+theorem certificate :
+    (∀ (α : Type) (C : List (Card α)),
+      short (cut 0 C) ∧ (cut 0 C).length ≤ size C ∧ (possible (cut 0 C) ↔ possible C)) ∧
+    (∀ (P K : Type) [Fintype P] [Fintype K] [DecidableEq K] (J : Frame P K),
+      short (cut 0 J.cards) ∧
+      (cut 0 J.cards).length ≤ Fintype.card P * (1 + 3*Fintype.card K + 9*Fintype.card K^2) ∧
+      (possible (cut 0 J.cards) ↔ ∃ u, J.valid u)) := by
+  refine ⟨fun _ => cut_correct,?_⟩
+  intro P K _ _ _ J
+  obtain ⟨h,l,e⟩ := cut_correct J.cards
+  exact ⟨h,l.trans J.cost,e.trans J.correct⟩
+
+end Arche.Lessons.Astra.ClaimsHard1.Cards

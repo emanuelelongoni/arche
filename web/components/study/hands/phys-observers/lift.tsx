@@ -17,6 +17,9 @@ const SAY = [
   "",
 ];
 
+/** A way in metres. A small one is not told as none. */
+const far = (s: number) => (s > 0 && s < 0.01 ? "less than 0.01" : dec(s));
+
 /** A thing that falls, and a lift that passes it at the time t with its velocity. What does the passenger see? */
 export default function Lift() {
   const [{ i, t }, set] = useState({ i: 0, t: 1 });
@@ -39,7 +42,7 @@ export default function Lift() {
       <Board
         h={320}
         box={box}
-        label={`Pictures of the first second after the release, seen from the hand, and of the first second after the meeting, seen from the lift. The ways are ${dec(hand, 1)} and ${dec(lift, 1)} metres`}
+        label={`Pictures of the first second after the release, seen from the hand, and of the first second after the meeting, seen from the lift. The ways are ${far(hand)} and ${far(lift)} metres`}
         over={<Grip svg={box} x={70} y={down(f.s(t))} now={Math.round(t * 10) / 10} min={0} max={LAST} says={`after ${dec(t, 1)} seconds`} kind="b" label="The moment at which the lift passes" move={(_, y) => go(when(y))} nudge={(d, upright) => go(t + (upright ? -d : d) / 10)} />}
       >
         <path className="pl-line" d="M70 30V280" />
@@ -62,7 +65,7 @@ export default function Lift() {
           The lift passes after {dec(t, 1)} seconds, with {dec(f.v(t), 1)} metres per second. Compare the first second after the release, seen from the hand, with the first second after the meeting, seen from the lift:
         </p>
         <p className="big">
-          {dec(hand)} metres from the hand, {dec(lift)} from the lift.
+          {far(hand)} metres from the hand, {far(lift)} from the lift.
         </p>
         <p>
           {t === 0 && i !== 1

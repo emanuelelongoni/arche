@@ -14,7 +14,7 @@ export interface Fall {
 export const FALLS: Fall[] = [
   { name: "a stone", s: (t) => (G / 2) * t * t, v: (t) => G * t },
   { name: "a stone thrown down", s: (t) => (G / 2) * t * t + 5 * t, v: (t) => G * t + 5 },
-  { name: "if the way were t³", s: (t) => (G / 2) * t ** 3, v: (t) => 1.5 * G * t * t },
+  { name: "if the way were 4.9 t³", s: (t) => (G / 2) * t ** 3, v: (t) => 1.5 * G * t * t },
   { name: "a paper case in air", s: (t) => lnCosh(G * t) / G, v: (t) => Math.tanh(G * t) },
 ];
 /** How far the thing has fallen, the time h after a lift with its velocity at the time t has passed it, as seen from the lift. */

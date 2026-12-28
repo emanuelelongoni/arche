@@ -30,8 +30,8 @@ lemma uniform {l : ℂ} (h : Tendsto (fun n => ∑ i ∈ range n, first χ i) at
       have g := hN (m+k) (by omega) m (by omega)
       rw [dist_eq_norm,sum_range_add,add_sub_cancel_left] at g
       exact g.le
-    refine lt_of_le_of_lt (TauCeti.norm_sum_range_smul_le_of_antitoneOn
-      (w := w) b (hw.antitoneOn _) (by unfold w; positivity)) ?_
+    refine lt_of_le_of_lt (Shared.weighted
+      (w := w) b hw (by unfold w; positivity)) ?_
     have e : w 0 ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos
       (by exact_mod_cast (show 1 ≤ m+0 by omega)) (neg_nonpos.mpr hs)
     exact (mul_le_of_le_one_right (half_pos he).le e).trans_lt (half_lt_self he)

@@ -1,7 +1,7 @@
 import Arche.Lessons.DedekindZeta.SharedCharacters
 import Arche.Lessons.ElementaryPrimes.MangoldtSums
 import Arche.Lessons.Series.Dirichlet
-import TauCeti.Analysis.Normed.Module.Basic
+import Arche.Lessons.Astra.NtProgressions1.Shared
 
 /-! Steps 1–3 of nt.progressions.product-in-order.proof. All conditional sums are in
 increasing order, with range n denoting the cutoff strictly below n. -/
@@ -56,8 +56,8 @@ lemma tail (hχ : χ ≠ 1) (m : ℕ) (hm : 0 < m) :
     intro i j h
     simpa only [w, one_div] using one_div_le_one_div_of_le (by positivity : 0 < (↑(m+i) : ℝ))
       (show (↑(m+i) : ℝ) ≤ ↑(m+j) by exact_mod_cast Nat.add_le_add_left h m)
-  have b := TauCeti.norm_sum_range_smul_le_of_antitoneOn (n := n) (w := w)
-    (fun k _ => run hχ m k) (hw.antitoneOn _) (by unfold w; positivity)
+  have b := Shared.weighted (n := n) (w := w)
+    (fun k _ => run hχ m k) hw (by unfold w; positivity)
   simpa only [w, Complex.real_smul, Complex.ofReal_inv, Complex.ofReal_natCast, Nat.add_zero,
     div_eq_mul_inv, mul_comm] using b
 

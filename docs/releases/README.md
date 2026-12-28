@@ -22,6 +22,16 @@ The owner decided this on 28 December 2026.
 
 A text that changes after step 4 is read again, and its note renewed. If its mathematics changed, Astra reads it again too.
 
+## What is taken on trust waits
+
+The owner decided this on 28 December 2026: **a text that takes mathematics on trust is not shown to them until Archē proves it.** Except in rare cases, the desk does not offer such a text for reading or approval, and takes back those that it had offered. Their approvals and comments are kept.
+
+- **Whoever has to write "on trust" gets the proof under way**: units on a lower level that prove it. Say what is missing, and which texts it holds back, to whoever keeps the list of what is still to be proved. When the units are there, link to them and take the mark away. A mark is never taken away for any other reason: words that hide the gap are worse than the mark.
+- The desk finds the usual marks by itself: "on trust" in the text, `{T:…}` and `{T0:…}` above the inquiries, `trust` of a story. `tools/desk/on-trust.yaml` names the texts that say it in other words, and the rare exceptions, each with its reason.
+- Not meant are a proof that stands in the library and is linked, what was observed or measured, and what history or a source reports.
+- A text may tell of a theorem whose proof is out of reach here, as history and with its source (who proved it, and when), if none of its arguments leans on it. Such a sentence carries no mark and does not hold the text back.
+- A text that is online stays there, and corrections still reach it. A yes that the owner has given stays valid for that version.
+
 ## The three routes
 
 | Route | The owner |

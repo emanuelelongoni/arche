@@ -1,0 +1,16 @@
+import Mathlib
+open Polynomial
+#check Polynomial.quotientSpanXSubCAlgEquiv
+#check Submodule.quotEquivOfEq
+#check LinearEquiv.restrictScalars
+#check Submodule.quotientEquiv
+#check Submodule.ideal_span_singleton_smul
+#check Submodule.smul_mem_pointwise_smul
+#check Submodule.mem_smul_pointwise_iff_exists
+#check Submodule.Quotient.mk_smul
+#check Submodule.Quotient.mk_eq_zero
+#check Submodule.smul_top_eq_map
+#check Ideal.mul_top
+#check Ideal.smul_eq_mul
+#check Ideal.smul_top_eq
+#check Ideal.Quotient.mk_surjective

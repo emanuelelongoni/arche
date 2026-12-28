@@ -280,8 +280,8 @@ lemma full : (rooms m n).Connected Set.univ := by
     | zero =>
       induction i using Fin.induction with
       | zero => exact .refl _
-      | succ i ih => exact ih.trans (.edge (.inl (i,0)) trivial)
-    | succ j ih => exact ih.trans (.edge (.inr (j,i)) trivial)
+      | succ i ih => exact ih.trans (.edge (.inl (i,0) : Place m n) trivial)
+    | succ j ih => exact ih.trans (.edge (.inr (j,i) : Place m n) trivial)
   exact fun x y => (reach x).symm.trans (reach y)
 
 /-- Inquiry claim ring. S marks the gaps and its complement the walls. -/
@@ -315,8 +315,8 @@ theorem certificate (S : Set (Place m n)) :
   have e := Fintype.card_subtype_compl (fun i => i ∈ S)
   have size : Fintype.card S + Fintype.card (↥(Sᶜ)) = Fintype.card (Place m n) := by
     change Fintype.card S + Fintype.card {i // i ∉ S} = _
-    rw [e,Nat.add_sub_of_le (Fintype.card_subtype_le _ _)]
-  simp [Room,Post,Place] at size ⊢
+    rw [e,Nat.add_sub_of_le (Fintype.card_subtype_le _)]
+  simp [Post,Place] at size ⊢
   have count : (m+1)*(n+1)+m*n = m*(n+1)+n*(m+1)+1 := by ring
   omega
 

@@ -64,7 +64,7 @@ lemma patches (p : E) (cover : ∀ x ∈ s, ∃ t : Set E, IsOpen t ∧ Convex �
     h1.diff h2.diff (fun z hz => (h1 z hz).fderiv.trans (h2 z hz).fderiv.symm)
     (show p ∈ U j ∩ U i from ⟨P j,P i⟩) ((Z j).trans (Z i).symm)
   dsimp only [f]
-  rw [dif_pos (sub hy')]
+  rw [dite_eq_left (sub hy')]
   exact same (show y ∈ U j ∩ U i from ⟨X j,hy⟩)
 
 lemma glue (hs : IsOpen s) (ht : IsOpen t) (hc : IsPreconnected (s ∩ t))
@@ -79,12 +79,86 @@ lemma glue (hs : IsOpen s) (ht : IsOpen t) (hc : IsPreconnected (s ∩ t))
   rintro x (h|h)
   · refine (hf x h).congr_of_eventuallyEq ?_
     filter_upwards [hs.mem_nhds h] with y hy
-    exact if_pos hy
+    exact ite_eq_left hy
   · refine ((hg x h).add_const a).congr_of_eventuallyEq ?_
     filter_upwards [ht.mem_nhds h] with y hy
     by_cases k : y ∈ s
-    · exact (if_pos k).trans (ha (show y ∈ s ∩ t from ⟨k,hy⟩))
+    · exact (ite_eq_left k).trans (ha (show y ∈ s ∩ t from ⟨k,hy⟩))
     exact ite_eq_right k
 
 end
 
+abbrev Space := ℂ × ℝ
+
+def cut (d : ℝ) := {x : Space | x.1 ≠ 0 ∨ 0 < d * x.2}
+
+lemma cut_open (d : ℝ) : IsOpen (cut d) :=
+  (show IsOpen {x : Space | x.1 ≠ 0} from isOpen_ne_fun continuous_fst continuous_const).union
+    (show IsOpen {x : Space | 0 < d * x.2} from isOpen_lt continuous_const (by fun_prop))
+
+lemma covers (d : ℝ) (hd : d ≠ 0) (x : Space) (hx : x ∈ cut d) :
+    ∃ t : Set Space, IsOpen t ∧ Convex ℝ t ∧ ((0:ℂ),d) ∈ t ∧ x ∈ t ∧ t ⊆ cut d := by
+  have sep : ∃ L : ℂ →L[ℝ] ℝ, 0 < L x.1 + d*x.2 := by
+    rcases hx with h|h
+    · have aux (A : ℂ →L[ℝ] ℝ) (ha : A x.1 ≠ 0) :
+          ∃ L : ℂ →L[ℝ] ℝ, 0 < L x.1 + d*x.2 := by
+        refine ⟨((1-d*x.2)/A x.1) • A,?_⟩
+        change 0 < (1-d*x.2)/A x.1 * A x.1 + d*x.2
+        rw [div_mul_cancel₀ _ ha]
+        linarith
+      by_cases k : x.1.re = 0
+      · apply aux Complex.imCLM
+        intro he
+        exact h (Complex.ext k he)
+      exact aux Complex.reCLM k
+    exact ⟨0, by simpa using h⟩
+  obtain ⟨L,hl⟩ := sep
+  let A : Space →L[ℝ] ℝ :=
+    L.comp (ContinuousLinearMap.fst ℝ ℂ ℝ) + d • ContinuousLinearMap.snd ℝ ℂ ℝ
+  refine ⟨{w | 0 < A w},isOpen_lt continuous_const A.continuous,
+    convex_halfSpace_gt A.isLinear 0,?_,hl,?_⟩
+  · simpa [A] using mul_self_pos.mpr hd
+  · intro y hy
+    change 0 < L y.1 + d*y.2 at hy
+    by_cases h : y.1 = 0
+    · exact Or.inr (by simpa [h] using hy)
+    exact Or.inl h
+
+lemma region : cut 1 ∪ cut (-1) = {z : Space | z ≠ 0} := by
+  ext x
+  change (x.1 ≠ 0 ∨ 0 < 1*x.2) ∨ (x.1 ≠ 0 ∨ 0 < -1*x.2) ↔ x ≠ 0
+  constructor
+  · rintro h rfl
+    simp at h
+  · intro h
+    by_contra hn
+    push Not at hn
+    exact h (Prod.ext (by exact hn.1.1) (show x.2 = 0 by linarith [hn.1.2,hn.2.2]))
+
+lemma overlap : IsPreconnected (cut 1 ∩ cut (-1)) := by
+  have eq : cut 1 ∩ cut (-1) = ({0}ᶜ : Set ℂ) ×ˢ (univ : Set ℝ) := by
+    ext x
+    change (x.1 ≠ 0 ∨ 0 < 1*x.2) ∧ (x.1 ≠ 0 ∨ 0 < -1*x.2) ↔ x.1 ≠ 0 ∧ True
+    constructor
+    · rintro ⟨h,k⟩
+      refine ⟨fun e => ?_,trivial⟩
+      linarith [h.resolve_left (not_not.mpr e), k.resolve_left (not_not.mpr e)]
+    · exact fun h => ⟨Or.inl h.1,Or.inl h.1⟩
+  rw [eq]
+  exact (isConnected_compl_singleton_of_one_lt_rank (by simp) (0 : ℂ)).isPreconnected.prod
+    isPreconnected_univ
+
+theorem positive : AllExact ℂ Set.univ ∧ AllExact (ℂ × ℝ) {z | z ≠ 0} := by
+  constructor
+  · intro W hw hd
+    exact finish isOpen_univ W hw (convex_primitive isOpen_univ convex_univ W hw hd)
+  · rw [← region]
+    intro W hw hd
+    refine finish ((cut_open 1).union (cut_open (-1))) W hw ?_
+    obtain ⟨f,hf⟩ := patches _ (covers 1 one_ne_zero) W
+      (fun z hz => hw z (Or.inl hz)) (fun z hz => hd z (Or.inl hz))
+    obtain ⟨g,hg⟩ := patches _ (covers (-1) (by norm_num)) W
+      (fun z hz => hw z (Or.inr hz)) (fun z hz => hd z (Or.inr hz))
+    exact glue (cut_open _) (cut_open _) overlap hf hg
+
+end Arche.Lessons.Astra.ClaimsDevAnaFormsWindingTongsAroundACable2.Positive

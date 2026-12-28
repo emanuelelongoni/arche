@@ -3,7 +3,7 @@ question: What does a determinant measure?
 answer: >-
   By how much a linear map multiplies volume, with a sign. In a space of dimension $n$ a volume gives a number to every $n$ vectors, is linear in each and
   is zero when two agree. All volumes are multiples of one. So a map from the space to itself changes all of them by the same factor, whatever basis is used,
-  and this factor is its determinant. Apart from the theorem on slides, nothing here divides, so it holds over every commutative ring. There one sees apart what a field confuses: a determinant that is not zero, one that
+  and this factor is its determinant. The rules for volumes and determinants need no division, so they hold over every commutative ring. The theorem on slides over a field, elimination, interpolation and the last step of Cramer's rule can divide. Over a ring one sees apart what a field confuses: a determinant that is not zero, one that
   kills nothing, and one that can be inverted.
 belongs: >-
   A reading belongs if it treats the determinant as an alternating function or as a factor of volume, or computes it by these rules. Exterior powers, which hold the volumes of smaller lists of vectors, belong
@@ -17,7 +17,7 @@ readings:
       Because areas over a common side are to be added. Then a side and its opposite must enclose areas that cancel. Two rules, that stretching a side stretches the area and that sliding a side
       along the other changes nothing, already force the area to be additive and fix it up to one factor. The next page does the same for $n$ vectors in $n$ dimensions.
     opening: >-
-      On the unit side $(1,0)$ stand two unit squares, one with the side $(0,1)$ and one with the side $(0,-1)$. The sides add up to zero. If areas add up as the sides do, one of the squares has the area $-1$.
+      On the unit side $(1,0)$ stand two unit squares, one with the side $(0,1)$ and one with the side $(0,-1)$. The sides add up to zero. Give the first square the area $1$. If areas add up as the sides do, the second has the area $-1$.
     able:
       - turn a parallelogram into a rectangle by slides and read off its area, with the sign
       - derive the formula $ad-bc$ from stretching and sliding
@@ -65,7 +65,7 @@ readings:
       lin.pivot.triangle: Follows from the rule for blocks, used once for each diagonal entry.
     leads:
       uniqueness/product-by-its-arrows: The rules for a volume decide it up to a factor. The rule for a product $P$ of $X$ and $Y$ with its two projections decides it up to isomorphism, and between two such products exactly one isomorphism respects the projections.
-      affine/averages-need-no-origin: A unit of volume is chosen as an origin is chosen. The quotient of two volumes needs no choice.
+      affine/averages-need-no-origin: A unit of volume is chosen as an origin is chosen. From one unit of volume to another leads exactly one invertible factor, and to find it no choice is needed.
     note: >-
       The picture shows the 27 terms as cells of a cube, with the six that survive. That the sum over permutations is itself alternating is step 2 of the proof and must not be skipped, since otherwise there might be no volume except zero.
       The page meets a commutative ring and a module. Say first that a module is a vector space whose numbers come from a ring, that it need not have a basis, and that only modules with a finite basis occur here. Lane w6 defines both words. The theorem on shears compares two functions that obey the same rules, which
@@ -77,7 +77,7 @@ readings:
     role: spine
     answer: >-
       It multiplies all of them by one number, the determinant of the map. The number can be computed in any basis, because its description mentions none. Two maps in a row multiply their numbers. If the map is applied to one vector at a time and the results are added, the factor
-      is the trace. A map between two different spaces of the same dimension has a determinant only after a unit of volume was chosen in each.
+      is the trace. Between two different spaces of the same dimension the number depends in general on the units of volume chosen in the two. Whether it is zero does not depend on them.
     opening: >-
       Multiplying by $3+\sqrt2$ is a linear map of the numbers $a+b\sqrt2$ with rational $a$ and $b$. In the basis $1,\sqrt2$ and in the basis $1,1+\sqrt2$ it has different matrices. Both have the determinant 7.
     able:
@@ -92,7 +92,7 @@ readings:
       examples: [lin.volume.eg-norm, lin.volume.false-two-spaces.witness]
       refutes: [lin.volume.false-two-spaces]
     leads:
-      exponential/how-linear-law-change-solved: A theorem joins the two numbers. When a linear law moves space, the trace of the law is the rate at which volume grows, and the determinant of the movement is the factor reached.
+      exponential/how-linear-law-change-solved: A theorem joins the two numbers. When the linear law $x'=Ax$ moves space, volume grows at each moment by the trace of $A$ times the volume reached. After the time $t$ the factor is the determinant of the movement, $e^{t\operatorname{tr}A}$.
       zeta-fields/how-many-ideals-have-given: Let $z=a+b\sqrt2\ne0$ with integers $a,b$. The size of the determinant of multiplication by $z$, $|a^2-2b^2|$, is the number of remainders modulo $z$. This is the norm of the ideal of all multiples of $z$, and there one counts ideals by their norm.
       measure/what-determinant-volume: The factor for sets of real space is the absolute value of the determinant.
     note: >-
@@ -111,12 +111,12 @@ readings:
       - solve a system by Cramer's rule and say over which rings the answer makes sense
       - invert a matrix modulo $m$, or find a column that is sent to zero
       - decide with a volume whether vectors form a basis, and whether two real bases have the same orientation
-      - prove that a surjective map of $R^n$ to itself is injective, and give an injective one that is not surjective
+      - prove that a surjective linear map of $R^n$ to itself is injective, and give a ring with an injective one that is not surjective
     needs:
       determinant/why-there-only-one-alternating: Linearity in one column, zero for two equal columns, and blocks of zeros.
       determinant/what-map-do-to-volume: The determinant of a product.
     helps:
-      affine/averages-need-no-origin: Between two points without an origin there is exactly one shift. In the same way exactly one invertible factor leads from one volume to another, if both have invertible values at bases. Neither the points nor these volumes have a preferred member.
+      affine/averages-need-no-origin: Between two points without an origin there is exactly one shift. In the same way exactly one invertible factor leads from one volume to another, if both have invertible values at bases. In general neither the points nor these volumes have a preferred member.
     atoms: [lin.exterior.adjugate, lin.volume.invertible, lin.volume.units, lin.volume.kernel, lin.exterior.surjective-injective]
     shows:
       proofs: [lin.exterior.adjugate.proof, lin.volume.invertible.proof, lin.volume.units.proof, lin.volume.kernel.proof, lin.exterior.surjective-injective.proof-by-the-determinant]
@@ -124,27 +124,27 @@ readings:
       refutes: [lin.exterior.false-injective-surjective]
     leaves:
       lin.pivot.unit: The case of a field, contained in lin.volume.invertible.
-      grp.linear.determinant-laws: The laws over a field, all proved here over commutative rings.
+      grp.linear.determinant-laws: The laws over a field. Here they are proved over commutative rings, where in the test for an inverse the determinant must be invertible and not only different from zero.
     leads:
       fg-abelian/how-matrix-describe-abelian-group: Let $A$ be a square integer matrix with $\det A\ne0$. Put two integer columns into one class if their difference is $Ax$ for some integer column $x$. The classes form a finite abelian group with $|\det A|$ elements.
       annihilate/why-operator-satisfy-own-polynomial: The adjugate of $t-A$ proves that a matrix satisfies its own polynomial.
     note: >-
       The picture is the grid of integer points with the points that are reached. The proof of lin.volume.kernel is the longest of the inquiry. Do it first for size two, where the row $(a,b)$ gives the column $(-b,a)$. Commutativity is used throughout. Say so, and do not claim anything about other rings.
-      The idea of a torsor is met here, and the page explains it: any two volumes that are not zero at bases differ by exactly one invertible factor, and none is preferred. Problem x.lin.volume.neighbours belongs here.
+      The idea of a torsor is met here, and the page explains it: any two volumes with invertible values at bases differ by exactly one invertible factor, and in general none is preferred. If 1 is the only invertible number of the ring, there is only one such volume. Problem x.lin.volume.neighbours belongs here.
 
   - id: how-determinant-computed-cleverly
     exists: dev.lin.det.clever.seventy-seven-years
     question: How is a determinant computed cleverly?
     role: spine
     answer: >-
-      Hardly ever from the sum over permutations, which has $n!$ terms. Over a field, slides and exchanges bring a matrix to triangular form, where the product of the diagonal is the answer. If both sides of a supposed formula are volumes, it is enough to compare them at one basis. If both are polynomials of the same degree and all factors of one
-      divide the other, it is enough to compare one coefficient.
+      Hardly ever from the sum over permutations, which has $n!$ terms. Over a field, slides and exchanges bring a matrix to triangular form, where one multiplies the diagonal entries and changes the sign once for each exchange. If both sides of a supposed formula are volumes, it is enough to compare them at one basis. If both are polynomials over the integers or over a field, neither is zero, their degrees agree and one
+      divides the other, they differ by a constant factor. One coefficient that is not zero shows it.
     opening: >-
       A matrix of size 20 has more than two million million million permutations. A computer that adds a thousand million terms in a second would need about 77 years. Elimination needs less than three thousand multiplications and divisions.
     able:
       - compute a determinant by slides, and count the exchanges
       - use the determinant of Vandermonde to prove that a polynomial of degree less than $n$ over a field is known by its values at $n$ different points
-      - pass from a determinant of size $m$ to one of size $n$ when a product is taken in the other order
+      - replace $\det(I_m+AB)$ by $\det(I_n+BA)$
     needs:
       determinant/why-there-only-one-alternating: Slides, and blocks of zeros.
       determinant/what-map-do-to-volume: Products, and comparing two volumes at one basis.
@@ -159,9 +159,9 @@ readings:
       lin.exterior.odd-alternating: Belongs with symplectic, where alternating matrices pair off the vectors.
     leads:
       spectra/what-electricity-know-about-spanning: Let $B$ have a column with $1$ and $-1$ for the ends of each edge of a finite graph, and leave out one row. By Cauchy and Binet $\det(BB^{\mathsf T})$ is a sum with $1$ for each spanning tree and $0$ for other sets of edges.
-      invariant/which-triangles-can-reached: A block of zeros below a square block on the diagonal is an invariant subspace, seen in a matrix.
+      invariant/which-triangles-can-reached: If in a square matrix the whole block below the leading $k$ by $k$ block is zero, the first $k$ basis vectors span an invariant subspace.
     note: >-
-      The picture shows an $m$ by $n$ matrix with one of its choices of $m$ columns marked. The formula of Cauchy and Binet for $m>n$ says that the determinant is zero, which is lin.volume.size once more. The proof of the determinant of Vandermonde by division needs unique factorisation of polynomials. The page takes the other proof and mentions this one.
+      The picture shows an $m$ by $n$ matrix with one of its choices of $m$ columns marked. The formula of Cauchy and Binet for $m>n$ says that the determinant is zero, which is lin.volume.size once more. One proof of the determinant of Vandermonde by division uses unique factorisation of polynomials with integer coefficients. The page takes the proof that puts monic polynomials in place of the powers.
       Interpolation is proved on the page: the matrix that sends coefficients to values is the matrix of Vandermonde.
 
   - id: what-if-all-signs-plus
@@ -169,8 +169,8 @@ readings:
     question: What if all the signs are plus?
     role: tangent
     answer: >-
-      The sum is called the permanent. It counts the ways to pair two sets along allowed pairs, and it is still linear in each column but not zero for two equal columns. So it is not multiplied when matrices are, and slides can change it. For some
-      patterns one can put factors such as $1$ and $i$ on the entries, so that a determinant counts all the same.
+      The sum is called the permanent. It counts the ways to pair two sets along allowed pairs, and it is still linear in each column, but two equal columns need not make it zero. Over the integers the rule for products can fail, and a slide can change the permanent. For some
+      patterns one can put factors such as $1$ and $i$ on the entries, so that the absolute value of a determinant counts all the same.
     opening: >-
       Three people and three tasks, and a list of who can do what. In how many ways can the tasks be given out? The answer is the formula for a determinant with every minus sign changed to plus.
     able:
@@ -188,6 +188,7 @@ readings:
     leaves:
       prob.entropy.permanent: A bound for permanents, proved with entropy. It belongs with entropy.
     leads:
-      spectra/what-electricity-know-about-spanning: Spanning trees are easier to count than perfect matchings. Put the degrees of a finite graph on the diagonal and $-1$ for each edge, and leave out one row and the same column. The determinant is the number of spanning trees.
+      spectra/what-electricity-know-about-spanning: A determinant counts spanning trees in polynomial time. For the exact number of perfect matchings in every graph no polynomial time method is known. Put the degrees of a finite graph on the diagonal and $-1$ for each edge, and leave out one row and the same column. The determinant is the number of spanning trees.
+      counting-means/how-count-overlaps: Put $0$ on the diagonal of a table and $1$ everywhere else. Its permanent counts the ways to hand out $n$ hats so that nobody gets their own. Its determinant is $\pm(n-1)$. So that number of ways is odd exactly if $n$ is even.
     note: >-
-      The page explains domino tilings of a board coloured in two colours, and what a bipartite graph is. It tells that no fast way to compute permanents is known. It quotes this and proves nothing about it.
+      The page explains domino tilings of a board coloured in two colours, and what a bipartite graph is. It tells that no fast way is known to compute exactly the permanent of every matrix of zeros and ones over the integers. It quotes this and proves nothing about it.

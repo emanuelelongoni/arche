@@ -272,7 +272,7 @@ private lemma angle_deriv {X Y : F} {x y t : ℝ} (dx : HasDerivAt X x t)
   have eq : 1 - (X t / R) ^ 2 = (Y t / R) ^ 2 := by
     rw [div_pow,div_pow,rs]
     field_simp
-    <;> ring
+    ring
   have g : 0 < 1 - (X t / R) ^ 2 := by rw [eq]; positivity
   have da := Real.hasDerivAt_arccos (x := X t / R)
     (fun e => by rw [e] at g; norm_num at g) (fun e => by rw [e] at g; norm_num at g)
@@ -416,6 +416,7 @@ private lemma motion (h : Tone p w u v l n) (r : Rope p w)
   · intro t ht
     have j : t ∈ J := Ioo_subset_Icc_self ht
     convert (h.dv t j).hasDerivAt (Icc_mem_nhds ht.1 ht.2) using 1
+    change -(A t) * (c t * u t) = _
     rw [eq t j]
     have pp := r.pp t j
     have cs : c t ^ 2 = l * (p t * w t) := by
@@ -438,6 +439,59 @@ private lemma motion (h : Tone p w u v l n) (r : Rope p w)
       <;> rw [sq_sqrt ps.le]
       <;> ring
     convert dc.mul ((h.du t j).hasDerivAt (Icc_mem_nhds ht.1 ht.2)) using 1
+    change A t * v t + _ * (c t * u t) = _
     rw [eq t j]
     change c t / p t * v t + _ * (c t * u t) = _
     ring
+
+private lemma speed_bound (H : Motion X Y A B) (t : ℝ) (ht : t ∈ J) :
+    |A t - speed X Y A B t| ≤ |B t| / 2 := by
+  have g : |X t * Y t| ≤ (X t ^ 2 + Y t ^ 2) / 2 :=
+    abs_le.mpr ⟨by nlinarith [sq_nonneg (X t + Y t)],by nlinarith [sq_nonneg (X t - Y t)]⟩
+  unfold speed
+  rw [sub_add_cancel_left,abs_neg,abs_mul,abs_div,abs_of_pos (H.nz t ht)]
+  calc
+    _ ≤ |B t| * (1/2) := mul_le_mul_of_nonneg_left ((div_le_iff₀ (H.nz t ht)).mpr
+      (by linarith)) (abs_nonneg _)
+    _ = _ := by ring
+
+/-- Write D for the continuous derivative of p*w. Only the product needs
+    this regularity, and the differential identity is needed only inside. -/
+theorem time_of_a_wave (r : Rope p w) (h : Tone p w u v l n)
+    (D : F) (cd : ContinuousOn D J)
+    (hd : ∀ t ∈ Ioo (0:ℝ) 1, HasDerivAt (fun x => p x * w x) (D t) t) :
+    |√l * (∫ t in (0:ℝ)..1, √(w t / p t)) - (n : ℝ) * π| ≤
+      ∫ t in (0:ℝ)..1, |D t| / (4 * p t * w t) := by
+  let c := fun t => √l * √(p t * w t)
+  let Y := fun t => c t * u t
+  let A := fun t => √l * √(w t / p t)
+  let B := fun t => D t / (2 * (p t * w t))
+  have H : Motion v Y A B := motion h r D cd hd
+  have cp (t) (ht : t ∈ J) : 0 < c t := mul_pos (sqrt_pos.2 (h.pos r))
+    (sqrt_pos.2 (mul_pos (r.pp t ht) (r.pw t ht)))
+  have total : (∫ t in (0:ℝ)..1, speed v Y A B t) = (n : ℝ) * π := by
+    rw [turns h H.cs (fun _ _ d => H.piece d r h c cp (fun _ _ => rfl)) le_rfl zero_lt_one
+      h.start, ← h.count]
+    push_cast
+    rfl
+  have ui : uIcc (0:ℝ) 1 = J := uIcc_of_le zero_le_one
+  have int {g : F} (cg : ContinuousOn g J) :
+      IntervalIntegrable g MeasureTheory.volume 0 1 :=
+    (cg.mono ui.subset).intervalIntegrable
+  have rhs : ContinuousOn (fun t => |D t| / (4 * p t * w t)) J :=
+    cd.abs.div ((continuousOn_const.mul r.cp).mul r.cw) (fun t ht =>
+      (mul_pos (mul_pos (by norm_num) (r.pp t ht)) (r.pw t ht)).ne')
+  rw [← total,← intervalIntegral.integral_const_mul,
+    ← intervalIntegral.integral_sub (int H.ca) (int H.cs)]
+  apply (intervalIntegral.abs_integral_le_integral_abs zero_le_one).trans
+  apply intervalIntegral.integral_mono_on zero_le_one (int (H.ca.sub H.cs).abs) (int rhs)
+  intro t ht
+  apply (speed_bound H t ht).trans_eq
+  have pp := r.pp t ht
+  have pw := r.pw t ht
+  unfold B
+  rw [abs_div,abs_of_pos (show 0 < 2 * (p t * w t) by positivity)]
+  ring
+
+end
+end Arche.Lessons.Astra.ClaimsTwoEnds1.Angles

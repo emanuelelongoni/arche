@@ -2,8 +2,9 @@ id: grp.linear.false-sylow-2-of-sl2-dihedral.witness
 kind: witness
 cluster: linear
 status: draft
-body: |-
-  Take $q=3$. The unique Sylow $2$-subgroup of $SL_2(\mathbb F_3)$ has order $8$ and is isomorphic to $Q_8$ ([[grp.zoo.sl2-f3-unique-quaternion-sylow]]). In $Q_8$ only the central element $-1$ has order $2$. A dihedral group of order $8$ has four reflections of order $2$, so the two groups are not isomorphic.
+body: Take $q=3$. The unique Sylow $2$-subgroup of $SL_2(\mathbb F_3)$ has order $8$ and is isomorphic to $Q_8$
+  ([[grp.zoo.sl2-f3-unique-quaternion-sylow]]). In $Q_8$ only the central element $-1$ has order $2$. A dihedral
+  group of order $8$ has four reflections of order $2$, so the two groups are not isomorphic.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 507
@@ -23,3 +24,9 @@ requires:
 - atom: grp.zoo.dn
   capability: interpret
   reason: In the dihedral group the reflections have order two.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B13.lean
+  declaration: Arche.Lessons.Sol.L4.B13.sylowNotDihedral
+  scope: SL_2(F_3) has a unique Sylow 2-subgroup, of order 8 and isomorphic to the quaternion group, whose only
+    element of order 2 is central, while the reflections of the dihedral group have order 2, so it is not dihedral
+    and the claim for all odd q is false.

@@ -1,0 +1,31 @@
+id: x.top.surgery.same-group
+kind: problem
+cluster: top-surgery
+status: draft
+title: Do the loops know the space?
+gist: Compare the closed spaces of dimension four that arise if empty words are added to a list of relations.
+body: |-
+  Let $w_1,\ldots,w_k$ be words in $x_1,\ldots,x_n$ and their inverses, and let $X_n(w_1,\ldots,w_k)$ be the closed space of dimension four that belongs to them.
+
+  (a) Compute the Euler characteristic of $X_n$ and of $X_n(w_1,\ldots,w_k)$.
+
+  (b) Show that for every finitely presented group $G$ there are infinitely many closed spaces of dimension four, no two of them homeomorphic, whose fundamental group is isomorphic to $G$.
+
+  (c) What does this say about a program that compares two closed spaces of dimension four by means of their fundamental groups alone, even if somebody tells it whether two groups are isomorphic?
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+exercises:
+- atom: top.surgery.basic
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination
+requires:
+- atom: top.surgery.every-group
+  capability: read
+  reason: Know the spaces that belong to lists of words.
+- atom: top.simplicial.euler
+  capability: read
+  reason: Know the Euler characteristic of a finite simplicial complex.

@@ -1,0 +1,70 @@
+id: top.surgery.every-group.proof
+kind: proof
+cluster: top-surgery
+status: draft
+title: Count cells instead of points
+gist: The space is divided into finitely many convex pieces with rational corners, and the list of the pieces with their
+  borders is all that a procedure needs.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. The space $X_n$ and the space after each surgery have the topological properties by [[top.surgery.spun-plane]] and (a) of [[top.surgery.basic]]. By (c) of [[top.surgery.basic]] each surgery adds one relation, the class of the core. As the tubes are disjoint, the core number $j$ lies in all earlier spaces, and in $X_n$ minus the other cores its class can be read off from its class in $X_n$: the proof of (c) shows that $X_n$ minus the cores has the same fundamental group as $X_n$. So $\pi_1(X_n(w_1,\ldots,w_k))$ is the quotient of $\pi_1(X_n)$ by the classes of all cores in $X_n$, up to conjugation.
+
+  In $X_n$ the core number $j$ is the curve $(q(t),(u(t),v_j,1))$ with the plane polygon $q$. If the height is lowered to $0$ and the level is moved to $0$, one gets a homotopic curve $(q(t),e)$ with $e=(0,0,1)$. The polygon $q$ is homotopic in $P_1^\circ$ to the loop that belongs to the word $w_j$. By (b) of [[top.surgery.spun-plane]] and [[top.turns.free-homotopy]] its class is conjugate to $w_j$ in the free group with the basis $x_1,\ldots,x_n$. So the group is the claimed one.
+
+  *Step 2.* A program can divide $X_n(w_1,\ldots,w_k)$ into finitely many cells, and it can write down which cells lie in the border of which. A *cell* is here a subset that is homeomorphic to a closed ball of some dimension, by a homeomorphism that sends the border of the ball to a union of cells of smaller dimension, and the interiors of the cells are disjoint and cover the space.
+
+  The space $X_n$ is a union of finitely many convex polytopes in $\mathbb R^5$ with rational corners, and so are the sets $\varphi_j(S^1\times K_j)$ in it, where $K_j$ is the smaller cube $K'$ that belongs to the tube number $j$ in [[top.surgery.drawing]]. Each of these polytopes, and each of their faces, is the set of solutions of finitely many linear equations and inequalities with rational coefficients. Cut $X_n$ along all hyperplanes in which equality holds in one of them. This gives a division of $X_n$ into convex polytopes and their faces in which each $\varphi_j([i,i+1]\times f)$ and each $\varphi_j(\{i\}\times f)$, for a face $f$ of the cube $K_j$ or $f=K_j$, is a union of cells. All this is a calculation with finitely many rational linear inequalities.
+
+  Now leave out all cells whose interior lies in one of the sets $\varphi_j(S^1\times(K_j\setminus\partial K_j))$. By (b) of [[top.surgery.basic]] the space $X_n(w_1,\ldots,w_k)$ arises if the products $\Delta\times\partial K_j$ are glued to the rest, where $\Delta$ is the closed disc with the border $S^1$. As new cells take all $\Delta\times f$, where $f$ is one of the $8$ corners, $12$ edges and $6$ squares of the cube $K_j$. The border of $\Delta\times f$ is $(S^1\times f)\cup(\Delta\times\partial f)$. The first part is glued to $\varphi_j(S^1\times f)$, which is a union of cells, and the second one is a union of new cells of smaller dimension. For this list the program needs no calculation with $\varphi_j$ itself, only the information which cells lie in $\varphi_j(S^1\times f)$.
+
+  *Step 3.* If a compact Hausdorff space $Z$ is divided into finitely many cells, it is homeomorphic to the space of the simplicial complex $K$ whose vertices are the cells and whose simplices are the sets of cells that can be ordered such that each one lies in the border of the next one. For a cell $\sigma$ let $K_\sigma$ consist of the simplices all of whose vertices lie in $\sigma$. We construct homeomorphisms $|K_\sigma|\to\sigma$ in the order of the dimension, each of which continues those for the cells in the border of $\sigma$. The simplices of $K_\sigma$ without the vertex $\sigma$ form the subcomplex that belongs to the border $\partial\sigma$. By the homeomorphisms constructed before, which agree on common cells, its space is mapped bijectively and continuously to $\partial\sigma$, so homeomorphically. The complex $K_\sigma$ is the cone over this subcomplex with the apex $\sigma$, and a closed ball is the cone over its border with the centre as apex. So the homeomorphism of the borders continues to one of the cones. For a cell of dimension $0$ there is nothing to do. Together these maps give a continuous bijection $|K|\to Z$ from a compact space to a Hausdorff space.
+
+  *Step 4.* Part (b) holds. The program finds the polygons, bridges and tubes as described in [[top.surgery.drawing]], the list of cells of the second step, and the complex of the third step. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+proves: top.surgery.every-group
+requires:
+- atom: top.surgery.drawing
+  capability: apply
+  reason: The polygons, the bridges and the tubes that the program finds.
+- atom: top.surgery.basic
+  capability: apply
+  reason: Each surgery adds one relation, and a cube can be cut out instead of a round tube.
+- atom: top.surgery.spun-plane
+  capability: apply
+  reason: Before the surgeries the group is free, and the basis is drawn in the figure.
+- atom: top.turns.free-homotopy
+  capability: apply
+  reason: A free deformation changes the class only by a conjugation.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The group
+  output: Part (a) holds.
+- id: s2
+  title: A division into cells
+  output: A program can divide $X_n(w_1,\ldots,w_k)$ into finitely many cells, and it can write down which cells lie
+    in the border of which.
+- id: s3
+  title: From cells to simplices
+  output: If a compact Hausdorff space $Z$ is divided into finitely many cells, it is homeomorphic to the space of the
+    simplicial complex $K$ whose vertices are the cells and whose simplices are the sets of cells that can be ordered
+    such that each one lies in the border of the next one.
+- id: s4
+  title: The program
+  output: Part (b) holds.
+  after:
+  - s2
+  - s3
+techniques:
+- atom: tech.reduce-to-finitely-many
+  citation: A space with infinitely many points is described by the finite list of its cells and their borders.
+  distance: 2
+  span:
+  - s2
+  - s4

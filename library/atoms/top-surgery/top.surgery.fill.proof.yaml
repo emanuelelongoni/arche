@@ -1,0 +1,51 @@
+id: top.surgery.fill.proof
+kind: proof
+cluster: top-surgery
+status: draft
+title: Homomorphisms out of the union
+gist: Both claims are read off from the homomorphisms that the group of the union has into all other groups.
+body: |-
+  *The argument*
+
+  Let $i:\pi_1(A)\to\pi_1(Y)$ be induced by the inclusion. By [[top.surfaces.van-kampen]] the homomorphisms $h:\pi_1(Y)\to G$ into a group $G$ correspond to the pairs of homomorphisms $f:\pi_1(A)\to G$ and $g:\pi_1(V)\to G$ that agree on the loops in $A\cap V$, and $f=h\circ i$.
+
+  *Step 1.* Part (a) holds. Let $j:\pi_1(A\cap V)\to\pi_1(V)$ be the isomorphism and $k:\pi_1(A\cap V)\to\pi_1(A)$ the map induced by the inclusion. For each $f$ there is exactly one $g$ that agrees with it, namely $g=f\circ k\circ j^{-1}$. So for each group $G$ and each homomorphism $f:\pi_1(A)\to G$ there is exactly one $h$ with $h\circ i=f$. For $G=\pi_1(A)$ and $f=\mathrm{id}$ this gives $h$ with $h\circ i=\mathrm{id}$. Then $i\circ h\circ i=i$. Both $i\circ h$ and the identity of $\pi_1(Y)$ are homomorphisms whose composite with $i$ is $i$, and there is only one of this kind. So $i\circ h=\mathrm{id}$.
+
+  *Step 2.* Part (b) holds. Now $g$ is trivial. So $f$ belongs to a pair exactly if it is trivial on the loops in $A\cap V$, that is, if $f[z]=1$, that is, if $f$ is trivial on $N$. In particular $i$ is trivial on $N$, because it belongs to $h=\mathrm{id}$. So $i$ induces a homomorphism $\bar\imath:\pi_1(A)/N\to\pi_1(Y)$, and each homomorphism $\bar f:\pi_1(A)/N\to G$ is $h\circ\bar\imath$ for exactly one $h$. As in the first step it follows that $\bar\imath$ is an isomorphism. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+proves: top.surgery.fill
+requires:
+- atom: top.surfaces.van-kampen
+  capability: apply
+  reason: It describes all homomorphisms from the group of a union of two open sets.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The same loops
+  output: Part (a) holds.
+- id: s2
+  title: One new relation
+  output: Part (b) holds.
+  after:
+  - s1
+hypotheses:
+- hypothesis: A, V and their intersection are open and path connected
+  used_in:
+  - s1
+  - s2
+- hypothesis: In (a) the loops of V come from the intersection, in exactly one way
+  used_in:
+  - s1
+- hypothesis: In (b) V is simply connected and one loop generates the group of the intersection
+  used_in:
+  - s2
+techniques:
+- atom: tech.replace-a-thing-by-what-it-does
+  citation: The group of the union is known as soon as its homomorphisms into all groups are known.
+  distance: 2
+  span: whole

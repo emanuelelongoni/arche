@@ -1,0 +1,19 @@
+id: top.surgery.finite-list
+kind: statement
+cluster: top-surgery
+status: draft
+title: If the group is trivial, only finitely many spaces are possible
+gist: Many different lists of words give the trivial group, but with some empty words added they lead to only finitely
+  many closed spaces of dimension four.
+body: |-
+  Let $n,m\ge0$. Among the spaces
+  $$X_n(r_1,\ldots,r_m,\underbrace{\varnothing,\ldots,\varnothing}_{n}),$$
+  where $r_1,\ldots,r_m$ are words with $\langle x_1,\ldots,x_n\mid r_1,\ldots,r_m\rangle=1$ and $\varnothing$ is the empty word, there are at most $2^{n+m}$ that are pairwise not homeomorphic.
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+requires:
+- atom: top.surgery.drawing
+  capability: read
+  reason: Know the space that belongs to a list of words.

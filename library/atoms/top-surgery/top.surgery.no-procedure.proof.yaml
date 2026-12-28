@@ -1,0 +1,87 @@
+id: top.surgery.no-procedure.proof
+kind: proof
+cluster: top-surgery
+status: draft
+title: A list of finitely many suspects
+gist: A program that recognised each space on a finite list would decide which lists of generators and relations define
+  the trivial group.
+body: |-
+  *The argument*
+
+  By [[grp.undecidable.fixed-size]] there are numbers $n$, $m$ and a program that computes, for each word $w$ in certain letters, $m$ words $r_1(w),\ldots,r_m(w)$ in $x_1,\ldots,x_n$ and their inverses, such that no program decides for each $w$ whether the group $G_w=\langle x_1,\ldots,x_n\mid r_1(w),\ldots,r_m(w)\rangle$ is trivial. Let
+  $$Z(w)=X_n\bigl(r_1(w),\ldots,r_m(w),\varnothing,\ldots,\varnothing\bigr)$$
+  with $n$ empty words.
+
+  *Step 1.* A program computes from $w$ a finite simplicial complex with the space $Z(w)$ up to homeomorphism. This space is a closed space of dimension $4$ with $\pi_1(Z(w))\cong G_w$. This is [[top.surgery.every-group]]. The empty words are relations that say nothing.
+
+  *Step 2.* There are finitely many finite simplicial complexes $L_1,\ldots,L_N$, whose spaces have trivial fundamental groups, such that $G_w=1$ if and only if $Z(w)$ is homeomorphic to one of the spaces $|L_i|$. By [[top.surgery.finite-list]] the $Z(w)$ with $G_w=1$ belong to finitely many classes of homeomorphic spaces. Choose for each class one complex that the program of the first step produces. If $G_w\ne1$, then $\pi_1(Z(w))\ne1$, and $Z(w)$ is not homeomorphic to any $|L_i|$. We have $N\ge1$, since otherwise $G_w\ne1$ for all $w$, and a program could say so.
+
+  *Step 3.* Parts (a), (b) and (c) hold. Suppose that for each $i$ there is a program $A_i$ that decides whether a closed space is homeomorphic to $|L_i|$. Then the following program decides whether $G_w=1$: compute the complex of $Z(w)$ and ask $A_1,\ldots,A_N$. The number $N$ and the programs $A_i$ are finitely many data that can be written into the program. That we do not know them does not matter, because it is enough that the program exists. This contradicts the choice of the $G_w$. So for at least one $i$ there is no such program, and $Z_0=|L_i|$ has the property in (a). A program as in (b) could be used with $Z_0$ as the second space, which contradicts (a). A program as in (c) would decide whether $G_w=1$.
+
+  *Step 4.* Part (d) holds. Homotopy equivalent path connected spaces have isomorphic fundamental groups by [[top.turns.homotopy-invariance]], and homeomorphic spaces are homotopy equivalent. So the second and the third step remain valid with *homotopy equivalent*. For $d=4+k$ with $k\ge1$ consider $Z(w)\times S^k$, where $S^k$ is the space of the border of a simplex. A program can divide the product into the products of the simplices, which are balls, and as in the third step of the proof [[top.surgery.every-group.proof]] it gets a simplicial complex. Homeomorphic $Z(w)$ have homeomorphic products, so for $G_w=1$ there are again finitely many classes. By [[top.loops.product]] the fundamental group of the product is $G_w\times\pi_1(S^k)$. For $k\ge2$ this is $G_w$ by [[top.loops.sphere]], and all steps go through. For $k=1$ it is $G_w\times\mathbb Z$. If $G_w=1$, it is $\mathbb Z$. If $G_w\times\mathbb Z\cong\mathbb Z$, the two factors become subgroups of $\mathbb Z$ whose only common element is $0$. Two subgroups of $\mathbb Z$ different from $\{0\}$ always have a common element different from $0$. So $G_w=1$. So the group still tells whether $G_w=1$, and the proof of (a) and (b) goes through. $\blacksquare$
+
+  *What the proof does not give*
+
+  It gives no example of a space $Z_0$, only a finite list in which there is one.
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+proves: top.surgery.no-procedure
+requires:
+- atom: grp.undecidable.fixed-size
+  capability: apply
+  reason: Start from groups of which no program can say whether they are trivial.
+- atom: top.surgery.every-group
+  capability: apply
+  reason: A program turns generators and relations into a closed space.
+- atom: top.surgery.every-group.proof
+  capability: apply
+  reason: A division into cells gives a simplicial complex.
+- atom: top.surgery.finite-list
+  capability: apply
+  reason: For the trivial group only finitely many spaces are possible.
+- atom: top.turns.homotopy-invariance
+  capability: apply
+  reason: Homotopy equivalent spaces have the same fundamental group.
+- atom: top.loops.product
+  capability: apply
+  reason: Find the fundamental group of the products in higher dimensions.
+- atom: top.loops.sphere
+  capability: apply
+  reason: Spheres of dimension at least two have no loops that count.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: What the proof does not give
+steps:
+- id: s1
+  title: From words to spaces
+  output: A program computes from $w$ a finite simplicial complex with the space $Z(w)$ up to homeomorphism.
+- id: s2
+  title: Finitely many suspects
+  output: There are finitely many finite simplicial complexes $L_1,\ldots,L_N$, whose spaces have trivial fundamental
+    groups, such that $G_w=1$ if and only if $Z(w)$ is homeomorphic to one of the spaces $|L_i|$.
+  after:
+  - s1
+- id: s3
+  title: The contradiction
+  output: Parts (a), (b) and (c) hold.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Weaker equality, higher dimensions
+  output: Part (d) holds.
+  after:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.reduce-to-finitely-many
+  citation: A question about all closed spaces is reduced to finitely many programs, one for each suspect.
+  distance: 2
+  span:
+  - s2
+  - s3

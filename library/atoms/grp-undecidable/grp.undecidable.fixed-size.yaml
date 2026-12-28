@@ -1,0 +1,22 @@
+id: grp.undecidable.fixed-size
+kind: statement
+cluster: grp-undecidable
+status: draft
+title: Undecidable with a fixed number of letters and laws
+gist: Already for groups with a fixed number of generators and relations no program can say which of them are trivial.
+body: |-
+  There are numbers $n,m\ge1$, a finite set of letters, and a program that computes, for each word $w$ in these letters and their inverses, $m$ words $r_1(w),\ldots,r_m(w)$ in $x_1,\ldots,x_n$ and their inverses, such that no program decides for each $w$ whether the group
+  $$\langle x_1,\ldots,x_n\mid r_1(w),\ldots,r_m(w)\rangle$$
+  is trivial.
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: grp.undecidable.adian-rabin
+  reason: For the property of being trivial it adds that the numbers of generators and relations can be fixed.
+requires:
+- atom: grp.undecidable.adian-rabin
+  capability: read
+  reason: Know that no program recognises the trivial group among all lists.

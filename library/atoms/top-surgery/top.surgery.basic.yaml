@@ -1,0 +1,30 @@
+id: top.surgery.basic
+kind: statement
+cluster: top-surgery
+status: draft
+title: What a surgery does
+gist: A surgery along a curve gives a closed space of dimension four again, and in its fundamental group the curve becomes
+  trivial and nothing else happens.
+body: |-
+  Let $Y$ be compact, connected and Hausdorff, and let each point of $Y$ have a neighbourhood homeomorphic to an open ball in $\mathbb R^4$. Let $\varphi$ be a tube in $Y$ and $Y_\varphi$ the result of the surgery along $\varphi$.
+
+  (a) $Y_\varphi$ is compact, connected and Hausdorff, and each point has a neighbourhood homeomorphic to an open ball in $\mathbb R^4$. If $Y$ is a smooth manifold and $\varphi$ is a smooth tube, then $Y_\varphi$ is a smooth manifold, with the charts of $Y\setminus c$ and those that $\varphi^*$ carries over from $E\times S^2$.
+
+  (b) Let $K\subseteq B$ be a compact convex set that contains $0$ in its interior, with the border $\partial K$, and let $\Delta$ be the closed unit disc in $\mathbb C$. Then $Y_\varphi$ is homeomorphic to the space that arises from $Y\setminus\varphi(S^1\times(K\setminus\partial K))$ and $\Delta\times\partial K$ if each point $(s,w)$ with $|s|=1$ and $w\in\partial K$ is glued to $\varphi(s,w)$.
+
+  (c) $\pi_1(Y_\varphi)\cong\pi_1(Y)/N$, where $N$ is the smallest normal subgroup that contains the class of the core, connected with the base point by some path.
+
+  (d) Let $\psi$ be another tube with the same core, $\varphi(s,0)=\psi(s,0)$ for all $s$. Suppose that $\psi$ gives the same directions as $\varphi$ near the core. This means: if $v_k\ne0$, $v_k\to0$, $v_k/|v_k|\to\omega$ and $s_k\in S^1$, and if $\varphi(s_k,v_k)=\psi(s_k',v_k')$ for all large $k$, then $v_k'/|v_k'|\to\omega$. Then $Y_\varphi$ and $Y_\psi$ are homeomorphic, by the identity on $Y\setminus c$ and on $S^2$.
+
+  (e) If $g:Y\to Y'$ is a homeomorphism, $Y_\varphi$ and $Y'_{g\circ\varphi}$ are homeomorphic.
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+requires:
+- atom: top.surgery.tube
+  capability: read
+  reason: Know tubes and the surgery along a tube.
+- atom: top.loops.group
+  capability: read
+  reason: Know the fundamental group.

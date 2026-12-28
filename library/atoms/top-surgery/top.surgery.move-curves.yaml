@@ -1,0 +1,21 @@
+id: top.surgery.move-curves
+kind: statement
+cluster: top-surgery
+status: draft
+title: In four dimensions a deformation can avoid all crossings
+gist: If two closed curves without double points can be deformed into each other in a closed space of dimension at least
+  four, a motion of the whole space carries one to the other.
+body: Let $Y$ be a compact connected smooth manifold of dimension $d\ge4$. Let $c_0,c_1:S^1\to Y$ be smooth and injective,
+  with $c_i'(s)\ne0$ for all $s$. If $c_0$ and $c_1$ are homotopic, there is a diffeomorphism $H:Y\to Y$ with $H(c_0(s))=c_1(s)$
+  for all $s\in S^1$.
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.manifold
+  capability: read
+  reason: Know smooth manifolds and diffeomorphisms.
+- atom: top.turns.free-homotopy
+  capability: read
+  reason: Know what it means that two closed curves are homotopic.

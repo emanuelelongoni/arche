@@ -1,0 +1,117 @@
+id: top.surgery.move-curves.proof
+kind: proof
+cluster: top-surgery
+status: draft
+title: Shake the deformation, then let the space flow
+gist: At each time a double point asks for more coincidences than three parameters can provide, and so a small general
+  change removes all of them.
+body: |-
+  *The idea*
+
+  A curve has a double point at the time $t$ if two places $s\ne s'$ have the same image. We have the three numbers $s,s',t$ at our disposal, and to agree in $Y$ means at least four equations. So in general there is no solution. A family of small changes makes this exact.
+
+  *The argument*
+
+  *Step 1.* There is a smooth homotopy $F:S^1\times[0,1]\to Y$ with $F(s,t)=c_0(s)$ for $t\le\frac13$ and $F(s,t)=c_1(s)$ for $t\ge\frac23$. Take a homotopy and run through it only between the times $\frac13$ and $\frac23$. This gives a continuous map $F$ that is constant in time near the ends, but it is perhaps not smooth for $t\in[\frac14,\frac34]$. Cover $S^1\times[\frac14,\frac34]$ by finitely many closed rectangles $Q_1,\ldots,Q_N$ that are so small that $F$ sends an open rectangle $Q_l'\supseteq Q_l$, together with its border, into the domain of a chart $\psi_l$ of $Y$, and let $Q_l'\subseteq S^1\times(\frac16,\frac56)$. We change $F$ in $N$ steps. In the step number $l$ let $f=\psi_l\circ F$ on $Q_l'$. By [[top.compact.stone-weierstrass]] there is a map $g$ whose coordinates are polynomials in $\cos\alpha$, $\sin\alpha$ and $t$, where $s=e^{i\alpha}$, and that is as near to $f$ on $Q_l'$ as we like. Let $\chi$ be a smooth function with values in $[0,1]$ that is $1$ near $Q_l$ and whose support is a compact subset of $Q_l'$. Replace $f$ by $f+\chi(g-f)$. The new map is smooth near $Q_l$ and near each point at which $F$ was smooth before. If $g$ is near enough to $f$, the new map still sends the closure of each $Q_m'$ into the domain of $\psi_m$. After $N$ steps $F$ is smooth everywhere, because it was smooth from the beginning at all points outside $S^1\times[\frac14,\frac34]$. Nothing has changed for $t\le\frac16$ and $t\ge\frac56$. Finally change the scale of time, such that the times $\frac16$ and $\frac56$ become $\frac13$ and $\frac23$.
+
+  *Step 2.* There are $N\ge1$, a smooth map $\Phi:\mathbb R^N\times Y\to Y$ with $\Phi(0,y)=y$ and a number $\rho>0$ such that for $|x|<\rho$ and $y\in Y$ the derivative of $x\mapsto\Phi(x,y)$ is surjective onto the tangent space. By compactness of $Y$ and [[geo.manifolds.partition]] there are finitely many smooth vector fields $V_1,\ldots,V_N$ on $Y$ that span the tangent space at each point: take the fields of the coordinates of finitely many charts, multiplied by suitable functions. On $\mathbb R^N\times Y$ consider the vector field that is $(0,\sum_ix_iV_i(y))$ at $(x,y)$. Its integral curves stay in the compact sets $\{x\}\times Y$, so by [[geo.manifolds.flow]] they exist for all times, and the flow is smooth. Let $(x,\Phi(x,y))$ be the point reached from $(x,y)$ at the time $1$. For $x=\tau e_i$ this is the point that the flow of $V_i$ reaches at the time $\tau$. So at $x=0$ the derivative sends $e_i$ to $V_i(y)$, and it is surjective. By continuity and compactness it is surjective for all $y$ if $|x|$ is small.
+
+  *Step 3.* There is a smooth homotopy $G:S^1\times[0,1]\to Y$, equal to $c_0$ for $t$ near $0$ and to $c_1$ for $t$ near $1$, such that each $G(\cdot,t)$ is injective with a derivative that is nowhere $0$. Let $\chi:[0,1]\to[0,1]$ be smooth, positive exactly for $\frac14<t<\frac34$. For $p=(a,b,c)\in(\mathbb R^N)^3$ and $s=e^{i\alpha}$ let $p(s)=a+b\cos\alpha+c\sin\alpha$, and let
+  $$G_p(s,t)=\Phi\bigl(\chi(t)p(s),F(s,t)\bigr).$$
+  Let $P$ be a ball around $0$ in $(\mathbb R^N)^3$ so small that $|p(s)|<\rho$ for $p\in P$ and all $s$. For $t\notin(\frac14,\frac34)$ the curve $G_p(\cdot,t)$ is $c_0$ or $c_1$, and there is nothing to show. So let $t\in(\frac14,\frac34)$.
+
+  *Double points.* Let $M$ be the manifold of all $(s,s',t)$ with $s\ne s'$ and $\frac14<t<\frac34$. It has the dimension $3$. Consider $M\times P\to Y\times Y$, $(s,s',t,p)\mapsto(G_p(s,t),G_p(s',t))$. For fixed $s\ne s'$ and $t$ the linear map $p\mapsto(p(s),p(s'))$ is surjective onto $\mathbb R^N\times\mathbb R^N$, because $(1,\cos\alpha,\sin\alpha)$ and $(1,\cos\alpha',\sin\alpha')$ are linearly independent. Since $\chi(t)\ne0$, the second step shows that the derivative in the direction of $p$ is surjective. So the map is transversal to the diagonal of $Y\times Y$, which is a submanifold of codimension $d$. By (b) of [[geo.manifolds.transversal]] the map $M\to Y\times Y$ is transversal to the diagonal for all $p\in P$ outside a set of measure $0$. By (a) there the preimage of the diagonal is then empty or a submanifold of codimension $d\ge4$ in a manifold of dimension $3$. So it is empty.
+
+  *Zeros of the derivative.* Consider the map from $S^1\times(\frac14,\frac34)\times P$ to the tangent bundle $TY$ that sends $(s,t,p)$ to the point $G_p(s,t)$ with the vector $\partial_\alpha G_p(s,t)$. For fixed $(s,t)$ the map $p\mapsto(p(s),p'(s))$, where $p'(s)=-b\sin\alpha+c\cos\alpha$, is surjective onto $\mathbb R^N\times\mathbb R^N$. If one changes $p$ such that $p(s)$ remains, the vector $\partial_\alpha G_p$ changes by $\chi(t)$ times the derivative of $\Phi(\cdot,F(s,t))$, applied to the change of $p'(s)$. So all vectors of the tangent space occur as changes, and the map is transversal to the set of all zero vectors. This is a submanifold of codimension $d$ of $TY$ by [[geo.manifolds.tangent-bundle]]. As $S^1\times(\frac14,\frac34)$ has only the dimension $2$, for all $p\in P$ outside a set of measure $0$ no vector $\partial_\alpha G_p(s,t)$ is $0$.
+
+  Choose $p\in P$ outside both sets, and let $G=G_p$.
+
+  *Step 4.* There is a diffeomorphism $H$ of $Y$ with $H(c_0(s))=c_1(s)$. Extend $G$ to $S^1\times\mathbb R$ by $c_0$ for $t<0$ and $c_1$ for $t>1$. The map $\Gamma(s,t)=(G(s,t),t)$ from $S^1\times\mathbb R$ to $Y\times\mathbb R$ is smooth, injective and proper, and its derivative is injective. So it is a homeomorphism onto a closed set $L$. Near each point of $L$ there is a smooth vector field on an open set in $Y\times\mathbb R$ that has the form $(v,1)$ and is equal to $\partial_t\Gamma=(\partial_tG,1)$ on $L$. Indeed by (b) of [[geo.manifolds.local-form]] there are charts in which $\Gamma$ is $x\mapsto(x,0)$, since $\Gamma$ is a homeomorphism onto $L$, and in such a chart the vectors on $L$ can be continued independently of the other coordinates. Then divide by the last component, which is $1$ on $L$. At points with $t<0$ or $t>1$, or outside $L$, take the field $(0,1)$. With a partition of unity we get a smooth vector field $W=(v,1)$ on $Y\times\mathbb R$ that is $\partial_t\Gamma$ on $L$. If we use the fields of the other kind only on open sets in $Y\times(-1,2)$, then $W=(0,1)$ outside $Y\times[-1,2]$.
+
+  The integral curves of $W$ move with speed $1$ in the direction of $\mathbb R$ and stay over the compact space $Y$. So by [[geo.manifolds.flow]] they exist for all times. After the time $1$ the flow sends $(y,0)$ to a point $(H(y),1)$. The map $H$ is a diffeomorphism, since one can flow back. The curves $t\mapsto\Gamma(s,t)$ are integral curves. So $H(G(s,0))=G(s,1)$. $\blacksquare$
+
+  *Where dimension three fails*
+
+  In dimension three the preimage of the diagonal would have the dimension $0$. So at single moments one part of the curve passes through another one, and a knot can be undone in this way. For surgery on curves this is the difference between the dimensions three and four.
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+proves: top.surgery.move-curves
+requires:
+- atom: geo.manifolds.transversal
+  capability: apply
+  reason: Almost every member of a family avoids a submanifold of too large codimension.
+- atom: geo.manifolds.flow
+  capability: apply
+  reason: Flows move points in all directions, and a flow carries one curve to the other.
+- atom: geo.manifolds.partition
+  capability: apply
+  reason: Put local vector fields together.
+- atom: geo.manifolds.local-form
+  capability: apply
+  reason: Straighten the surface that the moving curve describes.
+- atom: geo.manifolds.tangent-bundle
+  capability: apply
+  reason: The zero vectors form a submanifold.
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Approximate a continuous map by polynomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Where dimension three fails
+steps:
+- id: s1
+  title: A smooth deformation
+  output: There is a smooth homotopy $F:S^1\times[0,1]\to Y$ with $F(s,t)=c_0(s)$ for $t\le\frac13$ and $F(s,t)=c_1(s)$
+    for $t\ge\frac23$.
+- id: s2
+  title: Motions in all directions
+  output: There are $N\ge1$, a smooth map $\Phi:\mathbb R^N\times Y\to Y$ with $\Phi(0,y)=y$ and a number $\rho>0$ such
+    that for $|x|<\rho$ and $y\in Y$ the derivative of $x\mapsto\Phi(x,y)$ is surjective onto the tangent space.
+- id: s3
+  title: No double points
+  output: There is a smooth homotopy $G:S^1\times[0,1]\to Y$, equal to $c_0$ for $t$ near $0$ and to $c_1$ for $t$ near
+    $1$, such that each $G(\cdot,t)$ is injective with a derivative that is nowhere $0$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The space flows along
+  output: There is a diffeomorphism $H$ of $Y$ with $H(c_0(s))=c_1(s)$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: Y is compact
+  used_in:
+  - s2
+  - s4
+- hypothesis: Y is connected
+  used_in: []
+  note: Homotopic curves lie in one component, and the others can stay at rest.
+- hypothesis: d is at least 4
+  used_in:
+  - s3
+- hypothesis: The curves are smooth, injective and have no zero of the derivative
+  used_in:
+  - s3
+- hypothesis: The curves are homotopic
+  used_in:
+  - s1
+techniques:
+- atom: tech.deform-and-watch
+  citation: The deformation is changed a little, so that at no time the curve meets itself.
+  distance: 2
+  span:
+  - s1
+  - s4
+- atom: tech.finitely-many-choices-suffice
+  citation: Finitely many vector fields span all tangent spaces, and finitely many rectangles cover the deformation.
+  distance: 2
+  span:
+  - s1
+  - s2

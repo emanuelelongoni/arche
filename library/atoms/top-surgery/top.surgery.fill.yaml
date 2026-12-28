@@ -1,0 +1,21 @@
+id: top.surgery.fill
+kind: statement
+cluster: top-surgery
+status: draft
+title: Pieces that a loop does not notice
+gist: If an open piece is added whose loops all come from the overlap, the fundamental group stays the same or gets one
+  new relation.
+body: |-
+  Let $Y=A\cup V$ with open sets $A,V$ such that $A$, $V$ and $A\cap V$ are path connected, and let $a\in A\cap V$. All groups have the base point $a$.
+
+  (a) If the inclusion induces an isomorphism $\pi_1(A\cap V)\to\pi_1(V)$, then the inclusion induces an isomorphism $\pi_1(A)\to\pi_1(Y)$.
+
+  (b) If $V$ is simply connected and the class of one loop $z$ generates $\pi_1(A\cap V)$, then the inclusion induces an isomorphism $\pi_1(A)/N\to\pi_1(Y)$, where $N$ is the smallest normal subgroup of $\pi_1(A)$ that contains the class of $z$.
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+requires:
+- atom: top.loops.group
+  capability: read
+  reason: Know the fundamental group and the homomorphisms induced by inclusions.

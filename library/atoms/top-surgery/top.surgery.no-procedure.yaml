@@ -1,0 +1,31 @@
+id: top.surgery.no-procedure
+kind: statement
+cluster: top-surgery
+status: draft
+title: No procedure recognises spaces of dimension four
+gist: There is a closed space of dimension four, made of finitely many simplices, such that no program can decide of
+  every other such space whether it is the same.
+body: |-
+  (Markov) A *closed space of dimension $d$* is here the space of a finite simplicial complex that is connected and in which each point has a neighbourhood homeomorphic to an open ball in $\mathbb R^d$. A program gets the complex, that is, a finite list.
+
+  (a) There is a closed space $Z_0$ of dimension $4$, with a trivial fundamental group, for which no program decides of each closed space $Z$ of dimension $4$ whether $Z$ is homeomorphic to $Z_0$.
+
+  (b) So no program decides of each two closed spaces of dimension $4$ whether they are homeomorphic.
+
+  (c) No program decides of each closed space of dimension $4$ whether its fundamental group is trivial.
+
+  (d) The claims (a) and (b) remain true with *homotopy equivalent* in place of *homeomorphic*. With both words, (a) and (b) remain true for each dimension $d\ge4$ in place of $4$, and (c) for $d=4$ and $d\ge6$. Only for $d=5$ the space $Z_0$ that the proof finds has the fundamental group $\mathbb Z$ and not the trivial one.
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.complex
+  capability: read
+  reason: Know the space of a finite simplicial complex.
+- atom: logic.diagonal.computable
+  capability: recognise
+  reason: Know what a program can decide.
+- atom: top.homotopy.equivalence
+  capability: recognise
+  reason: Know homotopy equivalent spaces for the last part.

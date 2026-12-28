@@ -1,0 +1,94 @@
+id: top.surgery.spun-plane.proof
+kind: proof
+cluster: top-surgery
+status: draft
+title: An equation for the spun figure
+gist: With rounded corners the space is the set of solutions of one smooth equation in five variables.
+body: |-
+  *The argument*
+
+  *Step 1.* There are a compact set $Q\subseteq\mathbb R^2$ with $P_1\subseteq Q$ and a smooth function $h:\mathbb R^2\to\mathbb R$ with $Q=\{h\ge0\}$, $h=1$ on $P_1$, and $dh\ne0$ at all points with $h=0$. For $1\le i\le n$ let $f_i(x,y)=(x-i+\frac12)^4+(y-\frac12)^4-(\frac18)^4$, and let
+  $$f_0(x,y)=16-\Bigl(\frac{x-\frac n2}{\frac n2+1}\Bigr)^4-\Bigl(\frac{y-\frac12}{\frac32}\Bigr)^4.$$
+  On $P_1$ we have $f_0\ge14$ and $f_i\ge\gamma$ with $\gamma=(\frac16)^4-(\frac18)^4>0$. Let $\lambda:\mathbb R\to\mathbb R$ be a smooth function with $\lambda(0)=0$, $\lambda'(0)>0$, $\lambda<0$ on $(-\infty,0)$, $\lambda>0$ on $(0,\infty)$ and $\lambda(t)=1$ for $t\ge\gamma$. Let $h$ be the product of all $\lambda\circ f_i$ with $0\le i\le n$. The sets $\{f_0\le0\}$, $\{f_1\le0\},\ldots,\{f_n\le0\}$ are pairwise disjoint: where $f_i\le0$ with $i\ge1$ we have $\rho_i\le\frac18$, so these sets lie in disjoint small squares in $\{\rho_0<1\}$, and $f_0\le0$ implies $\rho_0>1$. So at each point at most one factor is not positive. Hence $h\ge0$ holds exactly where all $f_i\ge0$, and at a zero of $h$ exactly one factor is $0$. Its derivative is not $0$ there, because the derivative of $f_i$ vanishes only at the centre.
+
+  *Step 2.* The set $X=\{(q,y)\in\mathbb R^2\times\mathbb R^3:|y|^2=h(q)\}$, with the euclidean length $|y|$, is a compact smooth manifold of dimension $4$. It is closed, and it is bounded, since $q\in Q$. The derivative of $|y|^2-h(q)$ is not $0$ on $X$: if $y=0$, then $h(q)=0$ and $dh\ne0$. So [[geo.manifolds.regular-value]] applies.
+
+  *Step 3.* There is a homeomorphism $\Theta:X_n\to X$ with $\Theta(q,w)=(q,w/|w|)$ for $q\in P_1$ and $w\in\partial C$. The points of $P$ outside $P_1$ and those of $Q$ outside $P_1$ form $n+1$ rings around the centres $z_i$ and $z_0=(\frac n2,\frac12)$. Each ray from the centre meets the ring of $P$ in a segment from the border of $P_1$ to the border of $P$, and the ring of $Q$ in a segment from the border of $P_1$ to the border of $Q$. Let $\kappa(q)$, for $q\in P$, and $\kappa'(q)$, for $q\in Q$, be the numbers that are $1$ on $P_1$, $0$ on the outer end of these segments, meaning the border of $P$ and of $Q$, and linear between them. Both functions are continuous.
+
+  Let $\|w\|$ be the largest absolute value of the coordinates of $w\in\mathbb R^3$. To a point $(q,w)$ of $X_n$ we assign a point $q'\in Q$. If $q\in P_1$, let $q'=q$. Otherwise let $q'$ lie on the same ray as $q$, with
+  $$\kappa'(q')=\tfrac12\bigl(1+\kappa(q)\bigr)\ \text{ if }\|w\|=1,\qquad\kappa'(q')=\tfrac12\|w\|\ \text{ if }q\in\partial P.$$
+  If both conditions hold, both values are $\frac12$. Let $\Theta(q,w)=(q',\sqrt{h(q')}\,w/|w|)$ for $w\ne0$ and $\Theta(q,0)=(q',0)$. For $w\to0$ the point $q'$ tends to the border of $Q$, where $h=0$, so $\Theta$ is continuous. It is bijective: over $q'$ with $\kappa'(q')>0$ the ray and $\kappa'(q')$ determine $q$ and $\|w\|$, and the direction of $w$ is free; and over $q'\in\partial Q$ there is one point on each side. As $X_n$ is compact, $\Theta$ is a homeomorphism.
+
+  *Step 4.* Part (a) holds. We carry the smooth structure of $X$ over to $X_n$ by $\Theta$. In it the map in (a) becomes $(q,u,v)\mapsto(q,(u,v,1)/\sqrt{u^2+v^2+1})$. For $q\in P_1^\circ$ the set $X$ is locally $P_1^\circ\times S^2$, since $h=1$ there. And $(u,v)\mapsto(u,v,1)/\sqrt{u^2+v^2+1}$ is a diffeomorphism from the square to an open part of the sphere, because $u$ and $v$ are quotients of the coordinates of the image. The space $X_n$ is connected, since each point $(q,w)$ can be joined to $(q,e)$, in $\{q\}\times\partial C$ or, for $q\in\partial P$, in $\{q\}\times C$, and $P\times\{e\}$ is path connected.
+
+  *Step 5.* The inclusion $P_1\times S^2\to X$ induces an isomorphism of the fundamental groups. Let $D\subseteq X$ be the part over $\{\kappa'>0\}$. The spheres over $q'$ with $\kappa'(q')>0$ all have a positive radius, and $\{\kappa'>0\}$ can be pushed along the rays into $P_1$. So $P_1\times S^2$ is a deformation retract of $D$, and by [[top.turns.homotopy-invariance]] the inclusion gives an isomorphism of the groups. Now add to $D$, one after the other, the parts $V_i$ of $X$ over the ring number $i$ without its border on $P_1$, that is, over $\{\kappa'<1\}$. Such a part is homeomorphic to $S^1\times\{w\in\mathbb R^3:|w|<1\}$: send the point over $q'$ with the direction $\omega\in S^2$ to the ray of $q'$ and to $w=\kappa'(q')\,\omega$. Its intersection with $D$ is $S^1\times\{0<|w|<1\}$. The loops of both are counted by the number of turns along $S^1$, since $S^2$ is simply connected. So (a) of [[top.surgery.fill]] applies $n+1$ times.
+
+  *Step 6.* Part (b) holds. By [[top.loops.product]] and [[top.loops.sphere]] $\pi_1(P_1\times S^2)\cong\pi_1(P_1)$. The nearest point in the rectangle $[0,n]\times[0,1]$ gives a deformation retraction of $P_1$ to the part of $P_1$ in this rectangle. For $n\ge1$ this part consists of the unit squares $[i-1,i]\times[0,1]$ without a square hole in the middle. Pushing each of them away from $z_i$ to its border is a deformation retraction to a graph, a ladder with $n+1$ vertical edges, $n$ lower and $n$ upper edges. The vertical and the lower edges form a spanning tree. By [[top.coverings.graph-free]] the fundamental group with the base point $(0,0)$ is free, and a basis consists of the classes of the loops that go in the tree to $(i-1,0)$, then up and along the upper edge number $i$, down and back in the tree. On the way from $b$ to $(0,0)$ straight ahead these loops become loops at $b$. The loop number $i$ is homotopic to $\lambda_i$ in $P_1$: move each corner of $\lambda_i$ except $b$ in a straight line to the corner of the unit square next to it. The two edges at $b$ stay in the part of $P_1$ with $y<\frac13$, the two vertical ones stay between two neighbouring holes or beside them, and the upper one stays in the part with $y>\frac23$. For $n=0$ the rectangle is a segment, and the group is trivial. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+proves: top.surgery.spun-plane
+requires:
+- atom: geo.manifolds.regular-value
+  capability: apply
+  reason: The solutions of an equation without critical points form a manifold.
+- atom: top.surgery.fill
+  capability: apply
+  reason: The ends over the borders add no loops and no relations.
+- atom: top.coverings.graph-free
+  capability: apply
+  reason: The loops of the ladder form a free group.
+- atom: top.loops.product
+  capability: apply
+  reason: Separate the loops of the figure from those of the sphere.
+- atom: top.loops.sphere
+  capability: apply
+  reason: Loops on the sphere can be contracted.
+- atom: top.turns.homotopy-invariance
+  capability: apply
+  reason: A deformation retract has the same fundamental group.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Round the corners
+  output: There are a compact set $Q\subseteq\mathbb R^2$ with $P_1\subseteq Q$ and a smooth function $h:\mathbb R^2\to\mathbb
+    R$ with $Q=\{h\ge0\}$, $h=1$ on $P_1$, and $dh\ne0$ at all points with $h=0$.
+- id: s2
+  title: One equation
+  output: The set $X=\{(q,y)\in\mathbb R^2\times\mathbb R^3:|y|^2=h(q)\}$, with the euclidean length $|y|$, is a compact
+    smooth manifold of dimension $4$.
+  after:
+  - s1
+- id: s3
+  title: The two spaces agree
+  output: There is a homeomorphism $\Theta:X_n\to X$ with $\Theta(q,w)=(q,w/|w|)$ for $q\in P_1$ and $w\in\partial C$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The smooth structure
+  output: Part (a) holds.
+  after:
+  - s3
+- id: s5
+  title: The ends do not count
+  output: The inclusion $P_1\times S^2\to X$ induces an isomorphism of the fundamental groups.
+  after:
+  - s2
+- id: s6
+  title: A ladder
+  output: Part (b) holds.
+  after:
+  - s3
+  - s5
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: The equation shows that the space is smooth, and the border of a product shows how to divide it into straight
+    pieces.
+  distance: 2
+  span:
+  - s1
+  - s4

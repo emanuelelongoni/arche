@@ -101,7 +101,7 @@ For a function that is continuous everywhere and has a complex derivative everyw
 
 [^spared]: [When does a round trip cost nothing?](/read/dev.ana.complex.goursat.round-trip) There also: on a disc in which every triangle costs nothing, a continuous function has an antiderivative.
 
-[^exchange]: [Does it matter which limit is taken first?](/read/dev.ana.exchange.limits.syrup-and-water)
+[^exchange]: [The integral of a uniform limit is the limit of the integrals.](/atom/ana.integral.uniform-limit)
 
 :::atom ana.complex.cauchy-formula | Cauchy's formula
 Let $f$ be holomorphic on an open set that contains the closed disc with the centre $a$ and the radius $r > 0$. For every $z$ with $|z - a| < r$

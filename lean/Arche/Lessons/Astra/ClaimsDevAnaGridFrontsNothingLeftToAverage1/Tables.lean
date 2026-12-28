@@ -113,5 +113,14 @@ theorem eight :
       |heat parabola 8 i.val - (![95,106,117,99,56,21,5,1] i : ℝ)/100| < 1/200 := by
   intro i
   rw [exact_heat,exact_heat]
-  fin_cases i <;> norm_num [abs_lt] <;> norm_cast <;> decide +kernel
+  have h : ∀ j : Fin 8, num line 8 j.val = ![16777216,16711680,16187392,14352384,10682368,6094848,2424832,589824] j ∧
+      num parabola 8 j.val = ![15988995,17787357,19696365,16525701,9422325,3523257,828873,111537] j := by decide +kernel
+  rw [(h i).1,(h i).2]
+  fin_cases i <;> norm_num [abs_lt]
+
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 8192
+example : ∀ i : Fin 120, num look 40 (i.val-39 : ℤ) ≤ 8^40 ∧
+    (8^40 < 10 * num look 40 (i.val-39 : ℤ) ∧ 10 * num look 40 (i.val-39 : ℤ) < 9*8^40 ↔
+    58 ≤ i.val ∧ i.val ≤ 61) := by decide +kernel
 

@@ -185,8 +185,8 @@ lemma attains_on {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteD
     (hs : ∀ x : E, ∀ t : ℝ, 0 ≤ t → p (t • x) = t * p x)
     (hp : ∀ x : S, x ≠ 0 → 0 < p x) (hb : ∀ x, p x ≤ f x) :
     ∃ x : S, ∀ y : S, f x ≤ f y := by
-  apply attains (fun v : S => f v) (fun v => p v) (cf.comp continuous_subtype_val)
-    (cp.comp continuous_subtype_val) _ hp (fun v => hb v)
+  apply attains (fun v : S => f v) (fun v => p v) (cf.comp continuous_subtypeVal)
+    (cp.comp continuous_subtypeVal) _ hp (fun v => hb v)
   intro x t ht
   exact hs x t ht
 
@@ -207,3 +207,4 @@ theorem zermelo : (∃ r, Best w r) ↔ ¬ Bad w := by
     rw [← cost_gaps, ← cost_gaps, hb]
     exact hv ⟨_,c,rfl⟩
 
+end Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Strengths

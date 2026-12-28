@@ -23,5 +23,34 @@ theorem onlyOdds {Y : Type*} (F : ℝ → ℝ → ℝ → ℝ → Y) (h : invari
     congr 1 <;> field_simp
   rw [canon a b c d ha hb hc hd, canon A B C D hA hB hC hD, e]
 
+theorem circles {n : ℕ} (hn : 1 ≤ n) (o : Fin n → Fin n → ℝ)
+    (pos : ∀ i j, i ≠ j → 0 < o i j) (inv : ∀ i j, i ≠ j → o i j * o j i = 1) :
+    (∃ r : Fin n → ℝ, (∀ i, 0 < r i) ∧ ∀ i j, i ≠ j → o i j = r i / r j) ↔
+    ∀ i j k, i ≠ j → j ≠ k → k ≠ i → o i j * o j k * o k i = 1 := by
+  constructor
+  · rintro ⟨r,h,e⟩ i j k a b c
+    rw [e i j a, e j k b, e k i c]
+    have := h i
+    have := h j
+    have := h k
+    field_simp
+  · intro tri
+    let k : Fin n := ⟨0,hn⟩
+    refine ⟨fun i => if i = k then 1 else o i k, ?_, ?_⟩
+    · intro i
+      split
+      · exact one_pos
+      · exact pos _ _ ‹_›
+    intro i j a
+    by_cases b : j = k
+    · subst j
+      simp [a]
+    rw [if_neg b, eq_div_iff (pos j k b).ne']
+    split
+    · subst i
+      exact inv _ _ a
+    · exact mul_right_cancel₀ (pos k i (Ne.symm ‹i ≠ k›)).ne'
+        ((tri i j k a b (Ne.symm ‹i ≠ k›)).trans (inv i k ‹i ≠ k›).symm)
+
 end
 end Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Odds

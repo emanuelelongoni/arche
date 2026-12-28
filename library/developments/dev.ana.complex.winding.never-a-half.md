@@ -205,7 +205,7 @@ So the index changes exactly when $a$ goes over the circle. And there $f$ has a 
 Let $f$ be continuous on the circle $|z| = 1$, with complex values, and nowhere $0$. Let $n$ be the winding number around $0$ of the path of $f(z)$, while $z$ goes once round the circle counterclockwise. Then for $T_f$ both dimensions are finite, and the index of $T_f$ is $-n$.
 :::
 
-[The proof](/atom/ana.fredholm.toeplitz.proof) is the idea of this page, once more. The index is whole, and one can show that it does not change if $f$ is bent a little. So bend $f$ into $z^n$ without touching $0$, and for $z^n$ we have counted. Only the index is needed for this. For Fredholm operators in general, each of the two dimensions can jump if the operator changes a little, but both jump by the same amount.
+[The proof](/atom/ana.fredholm.toeplitz.proof) is the same idea once more. The index is whole, and one can show that it does not change if $f$ is bent a little. So bend $f$ into $z^n$ without touching $0$, and for $z^n$ we have counted. Only the index is needed for this. For Fredholm operators in general, each of the two dimensions can jump if the operator changes a little, but both jump by the same amount.
 
 If $f$ is a polynomial without zeros on the circle, then $n$ is [the number of its zeros inside](/read/dev.ana.complex.argument.dog-on-a-leash), counted with their orders. So we have the same whole number four times: as turns, as an integral, as a number of zeros and as a number of dimensions.
 

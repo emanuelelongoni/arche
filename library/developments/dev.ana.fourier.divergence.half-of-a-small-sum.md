@@ -206,7 +206,7 @@ Let $f$ be continuous with the period $1$.
 
 1. Show that $L_N \le 3 + \ln N$ for $N \ge 1$.
 2. Show that $\dfrac{S_Nf(0)}{\ln N} \to 0$ for $N \to \infty$.
-3. Compare with the function on this page: how large are $S_Nf(0)$ and $\ln N$ for $N = 2n_j$?
+3. Compare with the function $f = \sum_{j \ge 1}\frac1{j^2}Q_{n_j}$ from above: how large are $S_Nf(0)$ and $\ln N$ for $N = 2n_j$?
 +++ hint
 $|D_N|$ is at most $2N + 1$, and also at most $\frac1{2|t|}$ for $0 < |t| \le \frac12$. For the second part take a finite sum of waves that is close to $f$.
 +++

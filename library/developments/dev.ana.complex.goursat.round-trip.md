@@ -140,7 +140,7 @@ Let $f$ be continuous on $U$, and let it have a complex derivative at every poin
 Yes. If the corners of $\Delta$ lie on one line, all steps cancel. Otherwise cut $\Delta$ into $4^n$ small triangles. A small triangle without $p$ has the integral $0$. [At most six][^six] of them contain $p$. Let $|f| \le M$ on $\Delta$. Then the integral round each of these has at most the absolute value $M\,2^{-n}\ell$. So $|I(\Delta)| \le 6M\,2^{-n}\ell$ for every $n$, and this tends to $0$.
 :::
 
-[^six]: Six, if $p$ is a corner of the small triangles in the inside of $\Delta$. We shall need this case soon.
+[^six]: Six, if $p$ is a corner of the small triangles in the inside of $\Delta$. [Cauchy's formula](/read/dev.ana.complex.cauchy-formula.four-points) needs one such point.
 
 ::drills triangles
 

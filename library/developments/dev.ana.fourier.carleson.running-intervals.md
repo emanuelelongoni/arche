@@ -34,7 +34,7 @@ So "almost every" does not mean "all but finitely many". The exceptions may be i
 
 The words fit well to waves. The share $\hat f(n) = \int_0^1f(x)e^{-2\pi inx}\,dx$ does not change if $f$ is changed on a set of length zero. So for functions that are only [integrable][^integrable] one cannot hope to get back the value at a given point. Almost every point is the most that one can ask for.
 
-[^integrable]: On this page a function with the period $1$ is integrable if it is so [in the sense of Lebesgue](/read/dev.ana.measure.monotone.sorted-coins). This includes the continuous functions, and also those that are continuous but for finitely many jumps.
+[^integrable]: Here a function with the period $1$ is called integrable if it is so [in the sense of Lebesgue](/read/dev.ana.measure.monotone.sorted-coins). This includes the continuous functions, and also those that are continuous but for finitely many jumps.
 
 ## The averages come back
 
@@ -208,7 +208,6 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Small in the mean does not say that it is small at a single point in the end. Think of the interval that runs round.
 - To prove convergence at almost every point: an easy case, an approximation, and a bound for the *largest* member of the sequence.
 - If something fails, ask what the failure does not notice. Take this away first.
-- Say clearly what is proved and what is quoted.
 :::
 
 If two integrable functions agree near a point, the difference of their partial sums tends to $0$ there. A jump leaves a trace that never goes away, and a small function can have a large partial sum. And yet for every function with an integrable square everything ends well at almost every point.
@@ -220,7 +219,7 @@ Let $f$ have the period $1$ and an integrable square.
 
 1. Let $g_1, g_2, \dots$ be functions with the period $1$, with integrable squares and $\sum_k\|g_k\|^2 < \infty$. Show that $g_k(x) \to 0$ for almost every $x$.
 2. Conclude, without Carleson's theorem, that there are $N_1 < N_2 < \cdots$ with $S_{N_k}f(x) \to f(x)$ for almost every $x$.
-3. Find such numbers $k_1 < k_2 < \cdots$ for the running intervals $f_k$ of this page.
+3. Find such numbers $k_1 < k_2 < \cdots$ for the running intervals $f_k$.
 4. Does the second part prove that $S_Nf(x) \to f(x)$ for almost every $x$?
 +++ hint
 For the first part fix $t > 0$. How long is the set of all $x$ with $|g_k(x)| > t$ for at least one $k \ge m$?
@@ -239,7 +238,7 @@ Let $a_1, a_2, \dots$ be real numbers with $\sum a_k^2 < \infty$. Let $r_1, r_2,
 1. Show that the mean value of $s_n^2$ is $a_1^2 + \dots + a_n^2$.
 2. Let $t > 0$. Show that the chance that at least one of $|s_1|, \dots, |s_m|$ is larger than $t$ is at most $\frac1{t^2}(a_1^2 + \dots + a_m^2)$.
 3. Conclude that the series $\sum r_ka_k$ converges with the chance $1$.
-4. Where are the three parts of the pattern of this page?
+4. Where are the three parts of the pattern?
 +++ hint
 For the second part sort the cases by the *first* $n$ with $|s_n| > t$. In each of these cases compare $s_m^2$ with $s_n^2$. What is the mean of the product $s_n(s_m - s_n)$ over such a case?
 +++

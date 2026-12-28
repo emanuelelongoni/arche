@@ -113,8 +113,8 @@ def drawing (x y : V → ℝ) : ℝ :=
 
 lemma energy (x y : V → ℝ) :
     drawing G x y = x ⬝ᵥ G.lapMatrix ℝ *ᵥ x + y ⬝ᵥ G.lapMatrix ℝ *ᵥ y := by
-  rw [← toLinearMap₂'_apply', ← toLinearMap₂'_apply', G.lapMatrix_toLinearMap₂',
-    G.lapMatrix_toLinearMap₂', ← add_div]
+  rw [← toLinearMap₂'_apply', ← toLinearMap₂'_apply', G.lapMatrix_toLinearMap₂' ℝ,
+    G.lapMatrix_toLinearMap₂' ℝ, ← add_div]
   unfold drawing
   simp only [← sum_add_distrib]
   congr 1
@@ -147,3 +147,54 @@ theorem shortest_lines (hc : G.Connected) (hn : 2 < Fintype.card V) :
     have h := mul_le_mul_of_nonneg_left hb (sub_nonneg.mpr hle)
     unfold p at h
     linarith [third G hc hn x h1 hx, third G hc hn y h2 hy]
+
+/-- Each crossing edge is counted at its unique endpoint in S. -/
+def cut (S : Finset V) := ∑ i ∈ S, ((G.neighborFinset i).filter fun j => j ∉ S).card
+
+lemma cut_quad (S : Finset V) :
+    let x : V → ℝ := fun i => if i ∈ S then 1 else 0
+    x ⬝ᵥ G.lapMatrix ℝ *ᵥ x = cut G S := by
+  intro x
+  unfold cut dotProduct
+  push_cast
+  rw [← sum_filter_of_ne (p := fun i => i ∈ S) (by
+    intro i _
+    contrapose
+    intro hi
+    simp [x,hi])]
+  simp only [filter_mem_eq_inter, univ_inter]
+  apply sum_congr rfl
+  intro i hi
+  rw [G.lapMatrix_mulVec_apply', show x i = 1 by simp [x,hi], one_mul]
+  rw [← sum_boole]
+  apply sum_congr rfl
+  intro j _
+  by_cases h : j ∈ S <;> simp [x,h]
+
+theorem thin_place (hc : G.Connected) (S : Finset V)
+    (hs : 0 < S.card) (ht : S.card < Fintype.card V) :
+    eig G 1 (by omega) ≤ (cut G S : ℝ) * Fintype.card V /
+      (S.card * ((Fintype.card V : ℝ) - S.card)) := by
+  let x : V → ℝ := fun i => if i ∈ S then 1 else 0
+  have hx : x ⬝ᵥ x = S.card := (centered S).1
+  have hx' : x ⬝ᵥ 1 = S.card := (centered S).2
+  have hx'' : x ⬝ᵥ G.lapMatrix ℝ *ᵥ x = cut G S := cut_quad G S
+  have h1 : (1 : V → ℝ) ⬝ᵥ G.lapMatrix ℝ *ᵥ x = 0 := by
+    rw [sym (lap G), G.lapMatrix_mulVec_one_eq_zero ℝ, zero_dotProduct]
+  let y := (Fintype.card V : ℝ) • x - (S.card : ℝ) • (1 : V → ℝ)
+  have hy : y ⬝ᵥ 1 = 0 := by
+    unfold y
+    rw [sub_dotProduct,smul_dotProduct,smul_dotProduct,hx',ones]
+    simp [mul_comm]
+  have hN : (0:ℝ) < Fintype.card V := by exact_mod_cast hs.trans ht
+  have hm : (S.card : ℝ) < Fintype.card V := by exact_mod_cast ht
+  have he := second G hc (by omega) y hy
+  simp only [y, mulVec_sub, mulVec_smul, G.lapMatrix_mulVec_one_eq_zero ℝ, smul_zero,
+    sub_zero, sub_dotProduct, dotProduct_sub, smul_dotProduct, dotProduct_smul, smul_eq_mul,
+    hx,hx',hx'',h1,dotProduct_comm (1 : V → ℝ) x,ones] at he
+  apply (le_div_iff₀ (mul_pos (by positivity) (sub_pos.mpr hm))).mpr
+  apply le_of_mul_le_mul_left _ hN
+  linarith
+
+end
+end Arche.Lessons.Astra.ClaimsSpectral1.LapMin

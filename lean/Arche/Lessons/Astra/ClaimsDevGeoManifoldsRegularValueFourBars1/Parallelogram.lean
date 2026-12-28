@@ -89,3 +89,48 @@ private theorem lines (ha : 0 < a) (hd : 0 < d) (hne : a ≠ d) (t u : ℝ) :
     have h : (a : ℂ)*(m*sin w)-d*(m*sin x) = m*((a*sin w-d*sin x : ℝ) : ℂ) := by
       push_cast; ring
     rw [h, mul_eq_zero, or_iff_right hm, Complex.ofReal_eq_zero]
+
+private theorem meet (ha : 0 < a) (hd : 0 < d) (hne : a ≠ d) :
+    graph id ∩ graph (second ha hd hne) =
+      {(Circle.exp 0, Circle.exp 0), (Circle.exp π, Circle.exp π)} := by
+  have ep : Circle.exp π = -1 := Subtype.ext (by
+    simp [Circle.coe_exp, Complex.exp_pi_mul_I])
+  rw [ep, Circle.exp_zero]
+  ext ⟨z,y⟩
+  change (y = z ∧ y = second ha hd hne z) ↔ _
+  rw [eqSecond]
+  constructor
+  · rintro ⟨rfl,h⟩
+    have dd : (d : ℂ) ≠ 0 := by exact_mod_cast hd.ne'
+    have hh : y.val^2 = (1 : ℂ)^2 := by
+      rw [sub_self, mul_zero, zero_sub, neg_eq_zero, mul_eq_zero,
+        or_iff_right dd, sub_eq_zero] at h
+      simpa [sq] using h
+    rcases sq_eq_sq_iff_eq_or_eq_neg.mp hh with h1|h1
+    · have he : y = 1 := Subtype.ext h1
+      simp [he]
+    · have he : y = -1 := Subtype.ext h1
+      simp [he]
+  · simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq]
+    rintro (⟨rfl,rfl⟩ | ⟨rfl,rfl⟩) <;> simp
+
+theorem m5 (ha : 0 < a) (hd : 0 < d) (hne : a ≠ d) :
+    (∀ t u, G a a d t u - d^2 =
+      4*a*sin ((u-t)/2)*(a*sin ((u-t)/2)-d*sin ((t+u)/2))) ∧
+    ∃ S T : Set (Circle × Circle),
+      (∀ t u, ((Circle.exp t, Circle.exp u) ∈ S ↔ sin ((u-t)/2) = 0) ∧
+        ((Circle.exp t, Circle.exp u) ∈ T ↔ a*sin ((u-t)/2)-d*sin ((t+u)/2) = 0)) ∧
+      Positions a d a d = S ∪ T ∧ Nonempty (Circle ≃ₜ S) ∧ Nonempty (Circle ≃ₜ T) ∧
+      S ∩ T = {(Circle.exp 0, Circle.exp 0), (Circle.exp π, Circle.exp π)} := by
+  refine ⟨factor a d, graph id, graph (second ha hd hne), lines ha hd hne, ?_,
+    ⟨circleGraph _ continuous_id⟩, ⟨circleGraph _ (cont ha hd hne)⟩, meet ha hd hne⟩
+  ext ⟨z,y⟩
+  obtain ⟨t,rfl⟩ := Circle.exp_surjective z
+  obtain ⟨u,rfl⟩ := Circle.exp_surjective y
+  rw [Set.mem_union, (lines ha hd hne t u).1, (lines ha hd hne t u).2]
+  change ‖(a : ℂ)*(Circle.exp t).val-(d+(a : ℂ)*(Circle.exp u).val)‖ = d ↔ _
+  rw [← sq_eq_sq₀ (norm_nonneg _) hd.le, G_exp, ← sub_eq_zero, factor, mul_eq_zero,
+    mul_eq_zero (a := 4*a), or_iff_right (by positivity : 4*a ≠ 0)]
+
+end
+end Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars1.Parallelogram

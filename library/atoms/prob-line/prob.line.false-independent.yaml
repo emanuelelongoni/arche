@@ -1,0 +1,17 @@
+id: prob.line.false-independent
+kind: refuted-claim
+cluster: prob-line
+status: draft
+title: Is the residual always independent of the fit?
+gist: That the fit and the residual are uncorrelated looks like independence.
+body: Let $Y=X\beta+\varepsilon$, where the errors are independent and have the same law with the mean $0$ and a finite
+  variance. Let the columns of $X$ span a space of a dimension $r$ with $0<r<n$. Then the vector of the fitted values
+  and the residual sum of squares are independent.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.line.residual
+  capability: read
+  reason: The claim leaves out the normal law.

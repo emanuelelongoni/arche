@@ -15,8 +15,8 @@ source:
 solves: x.grp.order.chains-and-antichains.01
 techniques:
 - atom: tech.read-the-hasse-diagram
-  citation: '[[tech.read-the-hasse-diagram]]: maximal chains are read as upward paths of covers, and the
-    comparable pairs off the diagram.'
+  citation: '[[tech.read-the-hasse-diagram]]: maximal chains are read as upward paths of covers, and the comparable
+    pairs off the diagram.'
 references:
 - grp.order.eg-hasse-diagrams
 - grp.order.eg-height-and-width
@@ -24,8 +24,14 @@ references:
 - x.grp.order.poset.02
 annotations:
   technique_note:
-  - '[[tech.read-the-hasse-diagram]]: maximal chains are read as upward paths of covers, and the comparable
-    pairs off the diagram.'
+  - '[[tech.read-the-hasse-diagram]]: maximal chains are read as upward paths of covers, and the comparable pairs
+    off the diagram.'
   related_uses:
-  - '[[grp.order.eg-height-and-width]], which covers subgroup posets by chains in the same way; Exercise
-    6, which counts the maximal chains of all divisor posets $p^a q^b$.'
+  - '[[grp.order.eg-height-and-width]], which covers subgroup posets by chains in the same way; Exercise 6, which
+    counts the maximal chains of all divisor posets $p^a q^b$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B10.lean
+  declaration: Arche.Lessons.Sol.L2.B10.chains_of_divisors
+  scope: For the divisors of 12 and of 30 under divisibility the maximal chains, the height as longest chain size
+    minus one, the width and all largest antichains are as stated. The cover list, the chain coverings used as a
+    check and the identification of divisors of 30 with subsets of the primes are left out.

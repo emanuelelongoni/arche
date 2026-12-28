@@ -28,8 +28,8 @@ annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]].'
   related_uses:
-  - The statement is [[grp.zoo.dn-derived-subgroup-and-quotients]]; Exercise 3(b) is the case $n = 6$,
-    $d = 3$, and [[grp.cosets.eg-quotients-by-centre-d4-q8]] is the case $n = 4$, $d = 2$.
+  - The statement is [[grp.zoo.dn-derived-subgroup-and-quotients]]; Exercise 3(b) is the case $n = 6$, $d = 3$,
+    and [[grp.cosets.eg-quotients-by-centre-d4-q8]] is the case $n = 4$, $d = 2$.
 requires:
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
@@ -43,3 +43,9 @@ requires:
 - atom: grp.zoo.dn-presentation-rotation-reflection
   capability: apply
   reason: Part 3 recognises the quotient as dihedral.
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B1.lean
+  declaration: Arche.Lessons.Sol.L2.B1.sol16
+  scope: 'For every n at least 1 and every subgroup K of the rotation subgroup of D_n: K is normal and D_n/K is
+    isomorphic to D_d for a divisor d of n, of order 2d, with C_2 and V_4 for d = 1, 2. The proof uses the kernel
+    of reduction modulo d instead of a presentation.'

@@ -93,7 +93,7 @@ theorem basket {V : Type*} [AddCommGroup V] [Module ℝ V]
   let u := Units.mk0 (2:ℝ) (by norm_num)
   have e := inv (LinearEquiv.smulOfUnit u) x y
   change β ((2:ℝ) • x) ((2:ℝ) • y) = β x y at e
-  rw [map_smul,LinearMap.smul_apply,map_smul,smul_eq_mul,smul_eq_mul] at e
+  rw [map_smul,map_smul,LinearMap.smul_apply,smul_eq_mul,smul_eq_mul] at e
   change β x y = 0
   linarith
 

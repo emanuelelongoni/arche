@@ -129,3 +129,76 @@ theorem Along.trans (H : Along p f g) (K : Along q g h) : Along (p.trans q) f h 
     simpa only [J, hn, ite_false, hr] using k₁
 
 end Arche.Lessons.Astra.FldFormulas1.Shared
+
+namespace Arche.Lessons.Astra.FldFormulas1.Shared
+open Set Filter Metric
+open scoped Topology unitInterval
+
+/-! A list is indexed from 0. Only its first N entries are used.
+The types of the operands enforce that every reference points backwards. -/
+
+inductive Direct (i : ℕ) where
+  | const (a : ℂ)
+  | param
+  | add (j k : Fin i)
+  | sub (j k : Fin i)
+  | mul (j k : Fin i)
+  | div (j k : Fin i)
+  | entire (φ : Fn) (hol : Differentiable ℂ φ) (j : Fin i)
+
+inductive Pick where
+  | root (m : ℕ) (pos : 0 < m)
+  | log
+  | integral
+
+inductive Step (i : ℕ) where
+  | direct (d : Direct i)
+  | pick (k : Pick) (j : Fin i)
+
+abbrev Steps := ∀ i, Step i
+
+variable {i : ℕ}
+
+def Direct.value (u : ℕ → Fn) : Direct i → Fn
+  | .const a => fun _ => a
+  | .param => id
+  | .add j k => u j + u k
+  | .sub j k => u j - u k
+  | .mul j k => u j * u k
+  | .div j k => u j / u k
+  | .entire φ _ j => φ ∘ u j
+
+def Direct.den (u : ℕ → Fn) : Direct i → Fn
+  | .div _ k => u k
+  | _ => 1
+
+def Pick.op : Pick → Fn → Fn
+  | .root m _ => fun f z => (f z)^m
+  | .log => fun f => Complex.exp ∘ f
+  | .integral => deriv
+
+def Step.Holds (u : ℕ → Fn) (w : Fn) (z : ℂ) : Step i → Prop
+  | .direct d => d.den u z ≠ 0 ∧ w z = d.value u z
+  | .pick k j => k.op w z = u j z
+
+def Formula (N : ℕ) (D : Set ℂ) (s : Steps) (u : ℕ → Fn) : Prop :=
+  ∀ i < N, DifferentiableOn ℂ (u i) D ∧ ∀ z ∈ D, (s i).Holds u (u i) z
+
+variable {a b : ℂ}
+
+/-- The same steps on common smaller discs at every point of the path. -/
+def Continues (N : ℕ) (p : Path a b) (s : Steps) (u : ℕ → Fn) (U : ℕ → Family) : Prop :=
+  (∀ i < N, Follows p (U i) ∧ U i 0 =ᶠ[𝓝 a] u i) ∧
+  ∀ t, ∃ r : ℝ, 0 < r ∧ Formula N (ball (p t) r) s (fun i => U i t)
+
+def Avoids (N : ℕ) (D : Set ℂ) (s : Steps) (u : ℕ → Fn) (A : Set ℂ) : Prop :=
+  A.Countable ∧ ∀ ⦃x y : ℂ⦄, x ∈ D → ∀ p : Path x y, (∀ t, p t ∉ A) →
+    ∃ U, Continues N p s u U
+
+/-- All of the first i germs have returned to their starting values as germs. -/
+def Home (i : ℕ) (p : Path a a) (u : ℕ → Fn) : Prop :=
+  ∀ j < i, Along p (u j) (u j)
+
+def comm (p q : Path a a) : Path a a := (p.trans q).trans (p.symm.trans q.symm)
+
+end Arche.Lessons.Astra.FldFormulas1.Shared

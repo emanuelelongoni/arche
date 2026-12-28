@@ -28,6 +28,7 @@ import {
 import { aim as aimOf } from "../../lib/study/path";
 import { wayTo } from "../../lib/study/way";
 import { answered, Asking, Back, FromMemory } from "./Asked";
+import { Calendar } from "./Calendar";
 import { Grown } from "./Grown";
 import { Short } from "./Path";
 import { data } from "./readings";
@@ -235,7 +236,7 @@ function Known({ data: d }: { data: NextData }) {
   const planned = v.items.find((i) => i.kind === "step");
   const steps = (["deepen", "expand"] as const).map((kind) => further(d, belief, log, s, now, kind)).filter((x) => x !== null && x.id !== (planned?.kind === "step" ? planned.step.id : null)) as Further[];
   const known = (r: { id: string }, has: boolean) => change((x) => void (x.says[r.id] = { has, at: Date.now() }));
-  const Acts = ({ of }: { of: { id: string } }) => (
+  const Acts = ({ of, plan }: { of: { id: string }; plan?: NextReading }) => (
     <p className="next__acts">
       <button type="button" className="rows__let" onClick={() => known(of, true)}>
         I know this
@@ -243,6 +244,7 @@ function Known({ data: d }: { data: NextData }) {
       <button type="button" className="rows__let" onClick={() => change((x) => void (x.later[of.id] = Date.now() + 7 * DAY))}>
         Not this week
       </button>
+      {plan && <Calendar of={plan} />}
     </p>
   );
   const Offer = ({ of }: { of: number }) => (
@@ -251,7 +253,7 @@ function Known({ data: d }: { data: NextData }) {
         {name(d.readings[of])}
       </Link>
       <Why data={d} belief={belief} of={of} goal={s.goal} minutes={f.minutes} />
-      <Acts of={d.readings[of]} />
+      <Acts of={d.readings[of]} plan={d.readings[of]} />
     </>
   );
   const Step = ({ of: x }: { of: Further }) => (

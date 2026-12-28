@@ -6,7 +6,7 @@ interval can be assigned its own interior vertex, which does not appear later. -
 namespace Arche.Lessons.Astra.ClaimsPolytopes1.Sweep
 open Finset
 
-variable {V E : Type*} (A : Scan.Scan V E)
+variable {V E : Type*} (A : Scan.SweepData V E)
 
 private def Hit (e : E) (v : V) := A.l e = v ∨ A.r e = v
 private def Inside (e : E) (v : V) := A.b (A.l e) < A.b v ∧ A.b v < A.b (A.r e)
@@ -97,6 +97,7 @@ private theorem first_card (p : E → V) (z : V) (hz : ∀ e, p e ≠ z) :
       exact A.inj (le_antisymm ((mem_filter.mp he).2 f h.symm) ((mem_filter.mp hf).2 e h))
   exact (Nat.add_le_add_right h 1).trans_eq (by rw [card_erase_add_one (mem_univ z),card_univ])
 
+omit [Fintype V] in
 private theorem earlier (p : E → V) {e} (he : e ∉ first A p) :
     ∃ i, p i = p e ∧ A.t i < A.t e := by
   classical
@@ -111,8 +112,8 @@ private theorem count (lo hi : V) (low : ∀ v, A.b lo ≤ A.b v) (high : ∀ v,
     (w : V) (hw : Hit A last w) (hlo : w ≠ lo) (hhi : w ≠ hi) :
     Fintype.card E ≤ 3 * Fintype.card V - 6 := by
   classical
-  letI : Nonempty V := ⟨w⟩
-  letI : Nonempty E := ⟨last⟩
+  let _ : Nonempty V := ⟨w⟩
+  let _ : Nonempty E := ⟨last⟩
   have nl (e : E) : A.l e ≠ hi := by
     intro h
     have t := A.ord e
@@ -174,3 +175,63 @@ private theorem count (lo hi : V) (low : ∀ v, A.b lo ≤ A.b v) (high : ∀ v,
     (card_sdiff_add_card_eq_card (subset_univ _)).trans card_univ
   have unionCount := card_union_add_card_inter L R
   omega
+
+private def reverse : Scan.SweepData V E where
+  b := A.b
+  l := A.l
+  r := A.r
+  t i := -A.t i
+  sep := A.sep
+  ord := A.ord
+  uniq := A.uniq
+  inj := fun _ _ h => A.inj (neg_injective h)
+  gap := fun e v h₁ h₂ i j hi hj ti tj =>
+    A.gap e v h₁ h₂ j i hj hi (neg_le_neg_iff.mp tj) (neg_le_neg_iff.mp ti)
+
+private theorem outer (lo hi : V) (low : ∀ v, A.b lo ≤ A.b v) (high : ∀ v, A.b v ≤ A.b hi)
+    (last : E) (endtime : ∀ i, A.t i ≤ A.t last)
+    (bad : ¬ Fintype.card E ≤ 3 * Fintype.card V - 6) :
+    A.l last = lo ∧ A.r last = hi := by
+  constructor
+  · by_contra h
+    apply bad
+    refine count A lo hi low high last endtime (A.l last) (.inl rfl) h ?_
+    intro eq
+    have t := A.ord last
+    rw [eq] at t
+    exact t.not_ge (high _)
+  · by_contra h
+    apply bad
+    refine count A lo hi low high last endtime (A.r last) (.inr rfl) ?_ h
+    intro eq
+    have t := A.ord last
+    rw [eq] at t
+    exact t.not_ge (low _)
+
+include A in
+/-- There are at most 3n−6 intervals. If the last interval spans the two
+extremes, reverse time. The first and last cannot both span them unless
+there is only one interval. -/
+theorem bound (hn : 3 ≤ Fintype.card V) : Fintype.card E ≤ 3 * Fintype.card V - 6 := by
+  classical
+  by_contra bad
+  have vne : (univ : Finset V).Nonempty := card_pos.mp (by rw [card_univ]; omega)
+  have ene : (univ : Finset E).Nonempty := card_pos.mp (by rw [card_univ]; omega)
+  obtain ⟨lo,_,hlo⟩ := univ.exists_min_image A.b vne
+  obtain ⟨hi,_,hhi⟩ := univ.exists_max_image A.b vne
+  obtain ⟨i,_,he⟩ := univ.exists_min_image A.t ene
+  obtain ⟨j,_,hl⟩ := univ.exists_max_image A.t ene
+  have low := fun v => hlo v (mem_univ v)
+  have high := fun v => hhi v (mem_univ v)
+  have hj := outer A lo hi low high j (fun e => hl e (mem_univ _)) bad
+  have hi' := outer (reverse A) lo hi low high i
+    (fun e => neg_le_neg (he e (mem_univ _))) bad
+  have eq := A.uniq i j (hi'.1.trans hj.1.symm) (hi'.2.trans hj.2.symm)
+  subst j
+  have one : (univ : Finset E) ⊆ {i} := fun e h =>
+    mem_singleton.mpr (A.inj (le_antisymm (hl e h) (he e h)))
+  have le := card_le_card one
+  rw [card_univ,card_singleton] at le
+  omega
+
+end Arche.Lessons.Astra.ClaimsPolytopes1.Sweep

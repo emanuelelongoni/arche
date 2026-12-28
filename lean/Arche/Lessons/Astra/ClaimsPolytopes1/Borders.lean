@@ -1,5 +1,6 @@
 import Arche.Lessons.Astra.ClaimsPolytopes1.Bisect
 import Arche.Lessons.Astra.ClaimsPolytopes1.Scan
+import Arche.Lessons.Astra.ClaimsPolytopes1.Sweep
 
 open Real MeasureTheory Set Filter Topology Finset
 noncomputable section
@@ -13,7 +14,10 @@ def country (i : Fin n) := {x : P | ∀ j, dist x (p i) ≤ dist x (p j)}
 def Edge := {ij : Fin n × Fin n // ij.1 < ij.2 ∧
     (country p ij.1 ∩ country p ij.2).Nontrivial}
 
-noncomputable instance : Fintype (Edge p) := by unfold Edge; classical; infer_instance
+noncomputable instance : Fintype (Edge p) := by
+  classical
+  unfold Edge
+  infer_instance
 
 def Wins (x : P) (i : Fin n) := ∀ j, score (p j) x ≤ score (p i) x
 
@@ -93,5 +97,67 @@ lemma skip {l r v x y z : P} {g : ℝ} (a : slope g l < slope g v)
   · have h' := mul_nonneg h (sub_nonneg.mpr ty)
     rw [← eq] at h'
     exact (sub_neg.mpr ((neg y hy).trans_lt pos)).not_ge h'
+
+lemma scan_exists (hp : Function.Injective p) : Nonempty (Scan.SweepData (Fin n) (Edge p)) := by
+  classical
+  choose z hz using centre p hp
+  have inj : Function.Injective z := by
+    intro i j e
+    have inc (v) := (hz i v).symm.trans (by rw [e]; exact hz j v :
+      Wins p (z i) v ↔ j.val.1 = v ∨ j.val.2 = v)
+    have hi := i.property.1
+    have hj := j.property.1
+    have a := (inc i.val.1).mp (Or.inl rfl)
+    have b := (inc i.val.2).mp (Or.inr rfl)
+    exact Subtype.ext (Prod.ext (by omega) (by omega))
+  obtain ⟨g,sep,ti⟩ := generic p z hp inj
+  let B := slope g ∘ p
+  have orient (e : Edge p) : ∃ l r, B l < B r ∧
+      ∀ v, Wins p (z e) v ↔ l = v ∨ r = v := by
+    rcases lt_or_gt_of_ne (sep.ne e.property.1.ne) with h|h
+    · exact ⟨_,_,h,hz e⟩
+    · exact ⟨_,_,h,fun v => (hz e v).trans or_comm⟩
+  choose l r hr he using orient
+  refine ⟨⟨B,l,r,time g ∘ z,sep,hr,?_,ti,?_⟩⟩
+  · intro i j a b
+    have inc (v) := (hz i v).symm.trans ((he i v).trans
+      ((by rw [a,b]; exact (he j v).symm : l i = v ∨ r i = v ↔ Wins p (z j) v).trans (hz j v)))
+    have hi := i.property.1
+    have hj := j.property.1
+    have c := (inc i.val.1).mp (Or.inl rfl)
+    have d := (inc i.val.2).mp (Or.inr rfl)
+    exact Subtype.ext (Prod.ext (by omega) (by omega))
+  · intro e v a b i j u w s t
+    have x := (he i v).mpr u
+    have y := (he j v).mpr w
+    have lt (k) (hk : Wins p (z e) k) : score (p v) (z e) < score (p k) (z e) := by
+      apply lt_of_not_ge
+      intro h
+      rcases (he e v).mp (fun d => (hk d).trans h) with f|f
+      · exact a.ne (congrArg B f)
+      · exact b.ne (congrArg B f.symm)
+    exact skip (g := g) (l := p (l e)) (r := p (r e)) (v := p v) a b
+      ⟨x _,x _⟩ ⟨y _,y _⟩
+      ⟨lt _ ((he e _).mpr (Or.inl rfl)),lt _ ((he e _).mpr (Or.inr rfl))⟩ s t
+
+/-- Each shared nontrivial border contributes one neighbour at each end. -/
+def degree (i : Fin n) : ℕ :=
+  ∑ e : Edge p, ((if e.val.1 = i then 1 else 0) + if e.val.2 = i then 1 else 0)
+
+/-- Collinear sites are allowed as well. -/
+theorem borders (hp : Function.Injective p) (hn : 3 ≤ n) :
+    Fintype.card (Edge p) ≤ 3*n-6 ∧
+    (∑ i, degree p i : ℕ) = 2 * Fintype.card (Edge p) ∧
+    ((∑ i, degree p i : ℕ) : ℝ) / n < 6 := by
+  obtain ⟨A⟩ := scan_exists p hp
+  have h := Sweep.bound A (by simpa using hn)
+  rw [Fintype.card_fin] at h
+  have eq : ∑ i, degree p i = 2 * Fintype.card (Edge p) := by
+    unfold degree
+    rw [Finset.sum_comm]
+    simp [Finset.sum_add_distrib,mul_comm]
+  refine ⟨h,eq,?_⟩
+  rw [div_lt_iff₀ (by positivity : 0 < (n : ℝ))]
+  exact_mod_cast (show ∑ i, degree p i < 6 * n by omega)
 
 end Arche.Lessons.Astra.ClaimsPolytopes1.Borders

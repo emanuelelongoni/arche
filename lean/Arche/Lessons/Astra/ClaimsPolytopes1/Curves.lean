@@ -101,7 +101,8 @@ lemma reindex (d : ℕ) (t : Fin n → ℝ) (e : Equiv.Perm (Fin n)) :
   have vals (i) : value d (t ∘ e) i x = value d t (e i) x := rfl
   simp_rw [vals]
   rw [Equiv.sum_comp e (fun i => value d t i x)]
-  exact and_congr_left' e.surjective.forall
+  refine and_congr_left' ⟨fun h i => ?_, fun h i => h (e i)⟩
+  simpa using h (e.symm i)
 
 /-- The solid of curves. Points are the d+1 coefficients of the polynomial
 in the normalization hyperplane. No ordering of the distinct nodes is assumed. -/

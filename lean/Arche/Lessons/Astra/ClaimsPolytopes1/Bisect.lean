@@ -63,9 +63,9 @@ lemma triple {p q r x y : P} (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) (hx
     rw [add_comm] at oq or'
     rw [add_comm,mul_add,add_comm _ (2 * _),← mul_add] at eq er
     obtain ⟨e,f⟩ := unique h' (mt And.symm (ne q hpq)) (mt And.symm (ne r hpr)) oq eq or' er
-    exact hqr (ext (sub_right_inj.mp f) (sub_right_inj.mp e))
+    exact hqr (ext (sub_left_inj.mp f) (sub_left_inj.mp e))
   obtain ⟨e,f⟩ := unique h (ne q hpq) (ne r hpr) oq eq or' er
-  exact hqr (ext (sub_right_inj.mp e) (sub_right_inj.mp f))
+  exact hqr (ext (sub_left_inj.mp e) (sub_left_inj.mp f))
 
 end
 end Arche.Lessons.Astra.ClaimsPolytopes1.Bisect

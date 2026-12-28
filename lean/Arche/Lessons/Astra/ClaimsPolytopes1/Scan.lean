@@ -4,7 +4,7 @@ open Real MeasureTheory Set Filter Topology Finset
 noncomputable section
 namespace Arche.Lessons.Astra.ClaimsPolytopes1.Scan
 
-structure Scan (V E : Type*) where
+structure SweepData (V E : Type*) where
   b : V → ℝ
   l : E → V
   r : E → V

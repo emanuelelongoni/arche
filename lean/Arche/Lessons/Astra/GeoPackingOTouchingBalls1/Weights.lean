@@ -31,7 +31,7 @@ private lemma scaled (r : ℤ) (n : ℕ) :
   induction n with
   | zero =>
     simp [pair, scale, Shared.p0, Shared.p1]
-    <;> ring
+    ring
   | succ n ih =>
     refine ⟨ih.2, ?_⟩
     rw [pair]
@@ -40,7 +40,7 @@ private lemma scaled (r : ℤ) (n : ℕ) :
     rw [ih.1, ih.2, nextTerm (n+1), nextTerm n]
     have h := Shared.step (n+1) (by omega) ((r:ℝ)/20)
     rw [Nat.add_sub_cancel] at h
-    push_cast at h
+    push_cast at h ⊢
     linear_combination -400 * scale n * (n+1) * h
 
 private def sum (n : ℕ) : ℤ :=

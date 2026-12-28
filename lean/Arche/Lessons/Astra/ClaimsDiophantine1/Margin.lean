@@ -1,0 +1,13 @@
+import Mathlib
+#check Int.exists_gcd_one'
+#check Int.pow_dvd_pow_iff
+#check Int.sq_of_gcd_eq_one
+#check IsCoprime.add_mul_right_right
+#check IsCoprime.add_mul_left_right
+#check IsCoprime.add_mul_right_left
+#check IsCoprime.neg_right
+#check Int.isCoprime_iff_gcd_eq_one
+#check PythagoreanTriple.mul_iff
+#check Int.natAbs_le_self_sq
+#check Int.le_self_sq
+#check Int.gcd_dvd_left

@@ -53,7 +53,9 @@ Now change one letter. First calculate the new speed, and then use *it* for the 
 
 $$p_1 = p - hq, \qquad q_1 = q + h\,p_1 .$$
 
-This costs nothing. It is still only of order $1$. But if $0 < h < 2$, the points from any start other than $(0, 0)$ stay on a closed curve.
+This costs nothing. It is still only [of order $1$][^first]. But if $0 < h < 2$, the points from any start other than $(0, 0)$ stay on a closed curve.
+
+[^first]: It agrees with the true motion in the terms with $h$, but in general not in those with $h^2$. From $(1, 0)$ it gives $q_1 = 1 - h^2$, and the true value is $\cos h$, about $1 - \frac{h^2}{2}$.
 
 :::pause
 Some of the calculated points for $h = 1$ from $(1, 0)$ are $(0, -1)$, $(-1, -1)$, $(-1, 0)$, $(0, 1)$, $(1, 1)$. For which number $c$ does $q^2 + p^2 + c\,qp$ have the same value at all of them?
@@ -100,10 +102,12 @@ $$p_1 = p + h\,b(q), \qquad q_1 = q + h\,a(p_1)$$
 is a bijection of $\mathbb{R}^{2n}$. If $a$ and $b$ are continuously differentiable, it keeps volumes.
 :::
 
-For such $a$ and $b$ the true motion keeps volumes too, as long as it goes on. In Euler's step for the swing areas grow by the factor $1 + h^2$. So for $h \ne 0$ no closed curve around a region can be carried onto itself: the region inside would have to become larger and yet be the same.
+For such $a$ and $b$ [the true motion keeps volumes too][^liouville], as long as it goes on. In Euler's step for the swing areas grow by the factor $1 + h^2$. So for $h \ne 0$ no closed curve around a region can be carried onto itself: the region inside would have to become larger and yet be the same.
+
+[^liouville]: The derivative $M$ of the motion with respect to the start satisfies [$M' = AM$ with $M = 1$ at the beginning](/atom/geo.mechanics.flow-derivative). Here $A$ is the derivative of $(a(p), b(q))$. Its diagonal is $0$, since the change of $q$ does not depend on $q$, nor that of $p$ on $p$. As $(\det M)' = \operatorname{tr}(A)\det M = 0$, the determinant stays $1$.
 
 :::note
-*More than volume.* Suppose that the whole law comes from an energy, $a = \nabla K$ and $b = -\nabla U$ with twice continuously differentiable $K$ and $U$. Then the true motion keeps something finer than volume, a sum of areas. The step made of shears [keeps this too](/atom/ana.steps.shears).
+*More than volume.* Suppose that the whole law comes from an energy, $a = \nabla K$ and $b = -\nabla U$ with twice continuously differentiable $K$ and $U$. Then the true motion [keeps something finer than volume](/atom/geo.mechanics.flow), a sum of areas. The step made of shears [keeps this too](/atom/ana.steps.shears).
 :::
 
 ## Rounding, for once without loss
@@ -128,7 +132,7 @@ The second part is an old friend. In a bounded region there are only finitely ma
 
 [^cycle]: This is why [a permutation is made of cycles](/read/dev.grp.permutations.cycle-decomposition.eight-shuffles). For a step that is not a bijection a path may have a tail that leads into a cycle and is never seen again.
 
-Try it with the swing, with $h = \frac{1}{10}$ and whole numbers. Only [the amounts that are added are rounded][^ties]. From $(1000, 0)$ the calculation is back at $(1000, 0)$ after $1068$ steps, which are $17$ turns. One can let it run for ten thousand steps, undo them one by one as in the pause, and arrive exactly at $(1000, 0)$ again. With Euler's method, with steps of $\frac{1}{100}$ and no rounding at all, a thousand steps forward and a thousand back lead from $(1, 0)$ to about $(1.105, 0)$.
+Try it with the swing, with $h = \frac{1}{10}$ and whole numbers. Only [the amounts that are added are rounded][^ties]. From $(1000, 0)$ the calculation is back at $(1000, 0)$ for the first time after $1068$ steps. On the way its path has gone round $(0, 0)$ clockwise $17$ times, in slightly less time than the true swing needs for $17$ turns. One can let it run for ten thousand steps, undo them one by one as in the pause, and arrive exactly at $(1000, 0)$ again. With Euler's method, with steps of $\frac{1}{100}$ and no rounding at all, a thousand steps forward and a thousand back lead from $(1, 0)$ to about $(1.105, 0)$.
 
 [^ties]: Each to the nearest whole number, and to the even one if two are equally near. With another rule for these cases the path can be another one. For every rule one can go back.
 

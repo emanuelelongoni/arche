@@ -3,7 +3,8 @@ kind: proof
 cluster: top-drawings
 status: draft
 title: Push first, then draw
-gist: After a push the lines of both nets cross finitely often, and then one net can be drawn that contains them all.
+gist: After a push the lines of both nets cross finitely often, and then one net can be drawn that contains them
+  all.
 body: |-
   *Step 1.* There is a diffeomorphism $h$ as in the statement for which the lines of $N$ and $h(N')$ have only finitely many common points. By [[top.drawings.nudge]] (b) this holds for $h=h_s$ and almost all $s$ in a ball around $0$. So there is such an $s$ with $|s|<\varepsilon$ for the $\varepsilon$ that belongs to $O$.
 
@@ -34,3 +35,9 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Astra/TopDrawingsPSurfacesOnTrust1/Common.lean
+  declaration: Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Common.certificate
+  scope: Common refinement from strips (a) as cited, retaining any extra output property of that theorem including
+    strip faces. Uses the proved small push and its isotopy. Inputs can be arbitrary finite arc families with finite
+    pairwise meets. Counts preserved for corners, edges and arbitrary face families.

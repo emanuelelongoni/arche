@@ -22,4 +22,4 @@ What treatises, inquiries and readings took on trust about surfaces, proved on t
 
 ## Covers by discs
 
-- Star-shaped open sets are balls: `geo.manifolds.star-shaped`. Small balls are convex: `geo.riemannian.convex-balls`. So every compact manifold has a finite good cover: `geo.manifolds.good-cover`.
+- Star-shaped open sets are balls: `geo.manifolds.star-shaped`. Small balls are convex: `geo.riemannian.convex-balls`. So every compact manifold has a finite good cover: `geo.manifolds.good-cover`. A second proof works in charts and needs no metric; GPT-6.3 Astra found it while it wrote the certificate.

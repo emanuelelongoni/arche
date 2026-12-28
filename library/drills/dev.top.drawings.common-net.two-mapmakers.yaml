@@ -24,8 +24,10 @@ piles:
     explanation: There are $4 + 8 + 10 = 22$ corners. Each crossing cuts one line of each net in two, so there are $6 + 12 + 20 = 38$ lines. All nets on a sphere have $V
       - E + F = 2$. Hence there are $2 - 22 + 38 = 18$ faces.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopDrawingsCommonNetTwoMapmakers2/Net.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Net.certificate
+      scope: "All three counts for finite CW nets on one space. Combined vertices are labelled by old vertices or crossings, and cut edges by their original edge and starting end or preceding crossing. Uses cellular Euler invariance. Does not construct the CW presentation from smooth arcs."
   - id: dev.top.drawings.common-net.two-mapmakers/not-the-same-planet
     marks: {purpose: one-number-for-a-surface, capability: recognise, about: [top.drawings.smooth-surfaces], needs: [], world: surface, load: 2,
       belief: Nets with more corners belong to larger surfaces.}
@@ -34,7 +36,7 @@ piles:
       Which one was on another?
     options:
     - $7$ corners, $21$ lines, $14$ faces
-    - $1$ corner, $2$ lines, $1$ face
+    - $12$ corners, $24$ lines, $12$ faces
     - $9$ corners, $18$ lines, $9$ faces
     - $6$ corners, $15$ lines, $10$ faces
     answer: 3
@@ -64,8 +66,10 @@ piles:
     explanation: The first line holds because $[0, 1]$ is compact, and the second one by the theorem of Rolle and continuity. But $e^{-1/x^2} \sin \frac 1x$, continued by
       $0$, has all derivatives $0$ at $0$ and is not $0$ on any interval.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopDrawingsCommonNetTwoMapmakers2/Fault.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers2.Fault.certificate
+      scope: "Compactness and repeated Rolle give the sequence and all vanishing derivatives. The specified smooth exponential sine has infinitely many zeros and zero jet at zero but vanishes on no open interval, refuting line three."
   - id: dev.top.drawings.common-net.two-mapmakers/lift-the-line
     marks: {purpose: almost-every-height, capability: apply, about: [top.morse.sard], needs: [], world: line, load: 2}
     form: choice
@@ -83,7 +87,8 @@ piles:
     - The bad heights can lie as near to $0$ as one likes.
     - A constant function takes one value at all points.
     explanation: If $f(x) = c$ had infinitely many solutions, they would crowd together at a point $x$ with $f(x) = c$, and there $f'(x) = 0$. So the heights in the second
-      answer are good. The others together have length zero, but there can be infinitely many bad ones, and they can come near to every number.
+      answer are good. The others together have length zero, but there can be infinitely many bad ones, and
+      they can come as near to $0$ as one likes.
     lean:
       scope: To be written.
       status: open

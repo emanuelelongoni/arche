@@ -1,0 +1,68 @@
+id: geo.manifolds.good-cover.proof-in-charts
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Balls that are convex in every chart nearby
+gist: A very small round ball of one chart looks convex in all the other charts, and so no metric on the manifold
+  is needed.
+body: |-
+  *Step 1.* Finitely many charts. Each point has a chart and a closed neighbourhood that lies in the domain of this chart. As $M$ is compact, there are finitely many charts $\varphi_j:U_j\to\mathbb R^m$ and closed sets $A_j\subseteq U_j$ whose interiors cover $M$.
+
+  *Step 2.* Squared distances remain convex. Let $f$ be a smooth map from a neighbourhood of $a\in\mathbb R^m$ to $\mathbb R^m$ whose derivative $Df(a)$ is injective. Then $g(y)=|f(y)-f(a)|^2$ is convex on a ball around $a$. The matrix of the second derivatives of $g$ at $a$ is $2\,Df(a)^{\mathsf T}Df(a)$, because the terms with second derivatives of $f$ have the factor $f(y)-f(a)$, which is $0$ at $a$. This matrix is positive definite. The second derivatives are continuous, so the matrix is positive definite on a ball around $a$. There $g$ is convex.
+
+  *Step 3.* Small balls. Let $x\in M$, let $\varphi$ be a chart around $x$, and let $B_r$ be the set of the points $q$ in its domain with $|\varphi(q)-\varphi(x)|<r$. It is open, and every neighbourhood of $x$ contains $B_r$ for all small $r$. So we can choose $r>0$ such that the following holds.
+
+  - $B_r$ lies in one of the given sets, and in one of the $A_j$, namely one with $x$ in its interior.
+  - If $x\notin A_j$, then $B_r$ does not meet $A_j$.
+  - If $x\in A_j$, then $B_r\subseteq U_j$, and $\varphi_j(B_r)$ is convex.
+
+  For the last condition let $f=\varphi\circ\varphi_j^{-1}$ near $a=\varphi_j(x)$. Its derivative is bijective. Let $g$ be convex on a ball $K$ around $a$ as in Step 2, and let $K$ be so small that $f$ is defined on it. For small $r$ we have $B_r\subseteq\varphi_j^{-1}(K)$. Then $\varphi_j(B_r)$ is the set of all $y\in K$ with $g(y)<r^2$, and this set is convex. There are finitely many $j$, so one $r$ satisfies all conditions.
+
+  *Step 4.* The cover. Finitely many of the balls from Step 3 cover $M$. Let $W$ be a nonempty intersection of some of them, and let $q\in W$. One of these balls lies in some $A_j$, so $q\in A_j$. Hence all of them meet $A_j$. By Step 3 they lie in $U_j$, and their images under $\varphi_j$ are convex. As $\varphi_j$ is injective, $\varphi_j(W)$ is the intersection of these images. It is open, convex and not empty. By [[geo.manifolds.star-shaped]] it is diffeomorphic to $\mathbb R^m$, and so is $W$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+proves: geo.manifolds.good-cover
+requires:
+- atom: geo.manifolds.manifold
+  capability: apply
+  reason: Work in charts.
+- atom: geo.manifolds.star-shaped
+  capability: apply
+  reason: An open convex set is a ball.
+steps:
+- id: s1
+  title: Finitely many charts
+  output: Finitely many charts and closed sets in their domains, whose interiors cover $M$.
+- id: s2
+  title: Convexity survives
+  output: The squared distance in one chart is convex near its centre in every other chart.
+- id: s3
+  title: Small balls
+  output: Each point has a small ball that is convex in every chart $\varphi_j$ with the point in $A_j$ and does
+    not meet the other $A_j$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The cover
+  output: Finitely many of these balls form a good cover.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $M$ is compact
+  used_in:
+  - s1
+  - s4
+- hypothesis: $M$ is a smooth manifold without boundary
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Astra/GeoManifoldsPSurfacesOnTrust1/Cover.lean
+  declaration: Arche.Lessons.Astra.GeoManifoldsPSurfacesOnTrust1.Cover.certificate
+  scope: 'The whole statement for every compact Hausdorff smooth manifold without boundary: a finite cover by open
+    sets inside the given ones, with a diffeomorphism from every nonempty intersection onto the Euclidean space.
+    The route is that of the text. Only Step 2 differs: convexity of the squared distance comes from an estimate
+    with the Lipschitz constant of the derivative and not from the matrix of second derivatives.'

@@ -21,27 +21,29 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 private def G (w : ℂ) (x : V) : ℂ := cexp (-(π * w) * ‖x‖^2)
 
+private theorem re_pos {r : ℝ} {w : ℂ} (hr : 0 < r) (hw : 0 < w.re) :
+    0 < ((r:ℂ) * w).re := by
+  rw [mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero]
+  exact mul_pos hr hw
+
 private theorem integrable_G {w : ℂ} (hw : 0 < w.re) : Integrable (G (V := V) w) := by
-  have hp : 0 < ((π:ℂ) * w).re := by
-    rw [mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero]
-    exact mul_pos Real.pi_pos hw
-  simpa [G] using GaussianFourier.integrable_cexp_neg_mul_sq_norm_add hp 0 (0:V)
+  have hp := re_pos Real.pi_pos hw
+  unfold G
+  simpa only [zero_mul, add_zero] using GaussianFourier.integrable_cexp_neg_mul_sq_norm_add (b := (π:ℂ)*w) hp 0 (0:V)
 
 private theorem fourier_G (hdim : Module.finrank ℝ V = 8) {w : ℂ} (hw : 0 < w.re) (x : V) :
-    𝓕 (G w) x = w⁻¹ ^ 4 * G w⁻¹ x := by
-  have hp : 0 < ((π:ℂ) * w).re := by
-    rw [mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero]
-    exact mul_pos Real.pi_pos hw
+    𝓕 (G (V := V) w) x = w⁻¹ ^ 4 * G w⁻¹ x := by
+  have hp := re_pos Real.pi_pos hw
   have hn : (π:ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero
   have wd : w ≠ 0 := fun h => by simp [h] at hw
   have dim : (Module.finrank ℝ V / 2 : ℂ) = ↑(4:ℕ) := by
     norm_num [hdim]
   unfold G
-  rw [fourier_gaussian_innerProductSpace hp, dim, cpow_natCast]
-  congr 1
-  · rw [show (π:ℂ) / (π * w) = w⁻¹ by field_simp]
-  · congr 1
+  rw [fourier_gaussian_innerProductSpace (b := (π:ℂ)*w) hp, dim, cpow_natCast]
+  have coeff : (π:ℂ) / (π * w) = w⁻¹ := by field_simp
+  have exponent (t : ℝ) : -(π:ℂ)^2 * (t:ℂ)^2 / (π * w) = -(π*w⁻¹) * (t:ℂ)^2 := by
     field_simp
+  rw [coeff, exponent]
 
 end
 
@@ -91,7 +93,7 @@ theorem fourier_symmetric {t : ℝ} (ht : 0 < t) : 𝓕 (symmetric t) = symmetri
     · exact ((Real.fourierIntegral_convergent_iff x).mpr (integrable_g ht')).smul ((t:ℂ)⁻¹ ^ 4)
   rw [L, fourier_g ht, fourier_g ht', ofReal_inv, inv_inv, inv_inv, symmetric]
   field_simp
-  <;> ring
+  ring
 
 theorem m1 :
     (∀ z : ℂ, 0 < z.im → Integrable (e z) ∧ ∀ x : E, 𝓕 (e z) x = z⁻¹ ^ 4 * e (-1/z) x) ∧

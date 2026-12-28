@@ -58,5 +58,45 @@ theorem three_in_a_turn (a : ℂ) (k : ℕ) : arrow (2*π/3) a (3*k) = 0 := by
     change r * (r * (r * 0 + a) + a) + a = 0
     linear_combination a*triangle
 
+/-- Use squared phase radius so that comparison needs no choice of phase. -/
+def radiusSq (w x v : ℝ) := x^2 + (v/w)^2
+
+theorem where_to_push {w R u : ℝ} (hw : 0 < w) (hR : 0 < R) (hu : 0 < u) :
+    (∀ v : ℝ, (v+u)^2-v^2 = 2*u*v+u^2) ∧
+    radiusSq w 0 (w*R) = R^2 ∧
+    (∀ x v, radiusSq w x v = R^2 →
+      radiusSq w x (v+u) ≤ radiusSq w 0 (w*R+u) ∧
+      (radiusSq w x (v+u) = radiusSq w 0 (w*R+u) ↔ x = 0 ∧ v = w*R)) ∧
+    radiusSq w (-R) u = R^2 + (u/w)^2 ∧ radiusSq w R u = R^2 + (u/w)^2 ∧
+    (u < 2*w*R → radiusSq w 0 (-w*R+u) < R^2) := by
+  have start : radiusSq w 0 (w*R) = R^2 := by simp [radiusSq, hw.ne']
+  refine ⟨fun v => by ring, start, ?_, by simp [radiusSq], rfl, ?_⟩
+  · intro x v h
+    have bound : v/w ≤ R := by
+      unfold radiusSq at h
+      nlinarith [sq_nonneg x]
+    have ub : v ≤ w*R := by rw [mul_comm]; exact (div_le_iff₀ hw).mp bound
+    have diff : radiusSq w 0 (w*R+u) - radiusSq w x (v+u) =
+        (2*u/w^2) * (w*R-v) := by
+      unfold radiusSq at h ⊢
+      field_simp at h ⊢
+      nlinarith
+    have pos : 0 < 2*u/w^2 := by positivity
+    refine ⟨sub_nonneg.mp (diff.symm ▸ mul_nonneg pos.le (sub_nonneg.mpr ub)), ?_⟩
+    constructor
+    · intro eq
+      rw [eq, sub_self] at diff
+      have ev := (sub_eq_zero.mp ((mul_eq_zero.mp diff.symm).resolve_left pos.ne')).symm
+      refine ⟨?_, ev⟩
+      rw [ev] at h
+      simp [radiusSq, hw.ne'] at h
+      exact h
+    · rintro ⟨rfl,rfl⟩
+      rfl
+  · intro small
+    unfold radiusSq
+    field_simp
+    nlinarith [mul_pos hu (sub_pos.mpr small)]
+
 end
 end Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Puffs

@@ -105,7 +105,7 @@ export function SpinningBook({ why }: { /** The derivation, shown when the reade
             <dl className="lab__compare">
               {[
                 ["you said", said],
-                ["the line through your own points", line.at + line.per * across(UNSEEN)],
+                ["the line fitted to your points", line.at + line.per * across(UNSEEN)],
                 ["the exact calculation", exactWait(UNSEEN)],
               ].map(([what, much]) => (
                 <div key={what}>
@@ -122,9 +122,9 @@ export function SpinningBook({ why }: { /** The derivation, shown when the reade
         <section className="lab__wrap lab__why">
           <div>
             <h2>Precision buys very little time</h2>
-            <p>A nudge a thousand times smaller does not buy a thousand times the wait. On your measurements, each time the nudge shrinks tenfold you wait about {line.per.toFixed(1)} s more, always the same amount.</p>
-            <p>What must the tilt be doing while the book seems to spin quietly, if every factor of ten costs the same time? Write down what you think before you open the answer.</p>
-            <Answer id="lab.spinning-book/why" title="The book that turns over: why each factor of ten costs the same" size="short" name="answer" question="A book spins freely about its middle axis, a little tilted. Each time the initial tilt is made ten times smaller, the book waits the same number of seconds longer before it turns over. What must the tilt be doing in the meantime?" />
+            <p>A nudge a thousand times smaller does not buy a thousand times the wait. By the line fitted to your points, you wait about {line.per.toFixed(1)} s more each time the nudge shrinks tenfold. How well do your readings follow it?</p>
+            <p>What must the tilt be doing while the book seems to spin quietly, if every factor of ten costs nearly the same time? Write down what you think before you open the answer.</p>
+            <Answer id="lab.spinning-book/why" title="The book that turns over: why each factor of ten costs nearly the same" size="short" name="answer" question="A book spins freely about its middle axis, a little tilted. Each time the initial tilt is made ten times smaller, the time between two turnovers grows by nearly the same number of seconds. What must the tilt be doing in the meantime?" />
           </div>
           <details>
             <summary>What the tilt does</summary>

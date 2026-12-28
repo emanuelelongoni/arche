@@ -63,4 +63,68 @@ set_option maxHeartbeats 1000000 in
 lemma enumeration : faces 30 = V.image (fun p => {p}) ∪ E ∪ T := by
   decide +kernel
 
+/-- Representatives of the components. Each small prime is 2 or adjacent to it. -/
+def label (p : ℕ) := if p ≤ 13 then 2 else p
+
+def connected (x y : ℕ) := Relation.ReflTransGen (fun a b : ℕ => ({a,b} : Finset ℕ) ∈ E) x y
+
+lemma components (x y : ℕ) (hx : x ∈ V) (hy : y ∈ V) :
+    connected x y ↔ label x = label y := by
+  have invariant (a b : ℕ) (h : ({a,b} : Finset ℕ) ∈ E) : label a = label b := by
+    have le : ∀ e ∈ E, ∀ v ∈ e, v ≤ 13 := by decide
+    simp [label, le _ h a (by simp), le _ h b (by simp)]
+  have step : ∀ p ∈ V, p = label p ∨ ({p,label p} : Finset ℕ) ∈ E := by decide
+  constructor
+  · intro h
+    clear hx hy
+    induction h with
+    | refl => rfl
+    | tail _ e ih => exact ih.trans (invariant _ _ e)
+  · intro h
+    have left : connected x (label x) := by
+      rcases step x hx with e|e
+      · rw [← e]; exact .refl
+      · exact .single e
+    have right : connected (label y) y := by
+      rcases step y hy with e|e
+      · rw [← e]; exact .refl
+      · exact .single (by simpa only [Finset.pair_comm (label y) y] using e)
+    rw [h] at left
+    exact Relation.ReflTransGen.trans left right
+
+/-- At every corner a round has even degree. -/
+def rounds := E.powerset.filter fun r => ∀ p ∈ V, (r.filter (p ∈ ·)).card % 2 = 0
+
+/-- An edge is on the rim if it occurs an odd number of times in the patch. -/
+def rim (patch : Finset (Finset ℕ)) :=
+  E.filter fun e => (patch.filter (e ⊆ ·)).card % 2 = 1
+
+def rims := T.powerset.image rim
+def skins := T.powerset.filter fun p => rim p = ∅
+
+/-- The homologous rounds form the class of r. Count distinct classes
+by taking the image of the class map. -/
+def classes := rounds.image fun r => rounds.filter fun s => r ∆ s ∈ rims
+
+def loop (p : ℕ) : Finset (Finset ℕ) := {{2,3},{2,p},{3,p}}
+
+set_option maxHeartbeats 2000000 in
+lemma cycles : rounds = {∅, loop 5, loop 7, loop 5 ∆ loop 7} := by
+  decide +kernel
+
+theorem certificate :
+    (∀ n : ℕ, 1 ≤ n → (∑ s ∈ faces n, -((-1:ℤ)^s.card)) = 1 - ∑ m ∈ Icc 1 n, μ m) ∧
+    (∀ n s, s ∈ faces n ↔ s.Nonempty ∧ (∀ p ∈ s, Nat.Prime p) ∧ (∏ p ∈ s, p) ≤ n) ∧
+    faces 30 = V.image (fun p => {p}) ∪ E ∪ T ∧
+    V.card = 10 ∧ E.card = 7 ∧ T.card = 1 ∧
+    (∀ x ∈ V, ∀ y ∈ V, connected x y ↔ label x = label y) ∧
+    (V.image label).card = 5 ∧
+    rounds = {∅, loop 5, loop 7, loop 5 ∆ loop 7} ∧
+    rims = {∅, loop 5} ∧ classes.card = 2^1 ∧ skins.card = 2^0 := by
+  refine ⟨alternating, membership, enumeration, by decide, by decide, by decide,
+    fun x hx y hy => components x y hx hy, by decide, cycles, by decide, ?_, by decide⟩
+  unfold classes
+  rw [cycles]
+  decide
+
 end Arche.Lessons.Astra.ClaimsHomology1.PrimeShape

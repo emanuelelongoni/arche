@@ -90,6 +90,68 @@ theorem sixteen : 3.14 < avg (fun v : Toss 16 => |∑ i, sign (v i)|) ∧
   rw [central]
   norm_num [Nat.centralBinom,Nat.choose]
 
+open Arche.Lessons.Derivatives.Nowhere (T)
+
+def H (q : ℕ) :=
+  ∑ i ∈ range (4^q), |T (((i:ℝ)+1)/4^q) - T ((i:ℝ)/4^q)|
+
+lemma to_mean (q : ℕ) : H q = mean q := by
+  have e := (Slopes.slopes (r := 1/2) (by norm_num) (by norm_num) (2*q)).2
+  have A : C (1/2) (2*q) = H q := by
+    unfold C H
+    rw [pow_mul,show (2:ℕ)^2 = 4 by norm_num]
+    apply sum_congr rfl
+    intro i _
+    simp only [ridge,cell,add_zero,pow_mul,show (2:ℝ)^2 = 4 by norm_num]
+  rw [← A,e,mean]
+  simp [weights,total,S]
+
+def D (q : ℕ) := (q.centralBinom:ℝ)/4^q
+
+lemma H_eq (q : ℕ) : H q = 2*(q:ℝ)*D q := by
+  rw [to_mean,central,D,mul_div_assoc]
+
+lemma ratio (q : ℕ) : 2*((q:ℝ)+1)*D (q+1) = (2*q+1:ℝ)*D q := by
+  rw [D,D,pow_succ]
+  field_simp
+  linear_combination 2 * binom q
+
+/-- An elementary bound strong enough for both large-scale examples. -/
+lemma factor (q : ℕ) : (3*(q:ℝ)+1) * D q ^ 2 ≤ 1 := by
+  induction q with
+  | zero => norm_num [D, Nat.centralBinom]
+  | succ q ih =>
+    rw [Nat.cast_succ]
+    have p : 0 < (2*((q:ℝ)+1))^2 := by positivity
+    apply le_of_mul_le_mul_left _ p
+    rw [mul_left_comm,← mul_pow,ratio, mul_one]
+    calc
+      _ = (2*((q:ℝ)+1))^2*((3*q+1)*D q^2) - q*D q^2 := by ring
+      _ ≤ _ := (sub_le_self _ (by positivity)).trans (mul_le_of_le_one_right p.le ih)
+
+lemma square (q : ℕ) : 3 * H q ^ 2 ≤ 4 * (q:ℝ) := by
+  rw [H_eq]
+  have h := mul_le_mul_of_nonneg_left (factor q) (by positivity : 0 ≤ 4*(q:ℝ))
+  nlinarith [show 0 ≤ (q:ℝ)*D q^2 by positivity]
+
+lemma test (q : ℕ) (u : ℝ) (hu : 0 < u) (k : 4*(q:ℝ) < 3*u^2) : H q < u := by
+  nlinarith [square q]
+
+attribute [local irreducible] H in
+theorem strides :
+    H 1 = 1 ∧ H 2 = 3/2 ∧ H 3 = 15/8 ∧ H 4 = 35/16 ∧
+    H 17 < 5 ∧ (∀ q : ℕ, q ≤ 7000 → H q < 100) := by
+  refine ⟨?_,?_,?_,?_,?_,?_⟩
+  · norm_num [H_eq,D,Nat.centralBinom,Nat.choose]
+  · norm_num [H_eq,D,Nat.centralBinom,Nat.choose]
+  · norm_num [H_eq,D,Nat.centralBinom,Nat.choose]
+  · norm_num [H_eq,D,Nat.centralBinom,Nat.choose]
+  · exact test 17 5 (by norm_num) (by norm_num)
+  · intro q hq
+    have e : (q:ℝ) ≤ 7000 := by exact_mod_cast hq
+    exact test q 100 (by norm_num) (by nlinarith)
+
 end
 end Arche.Lessons.Astra.ClaimsDevAnaFractalsRoofLengthShorterSteps1.Walk
+
 

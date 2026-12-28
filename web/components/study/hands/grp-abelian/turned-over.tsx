@@ -10,7 +10,7 @@ const Type = ({ of: [a, b] }: { of: Point }) =>
   a * b === 1 ? (
     <>trivial</>
   ) : (
-    <span className="ab-list">
+    <span className="ab-unbroken">
       {a > 1 && (
         <>
           <i>C</i>
@@ -55,7 +55,7 @@ export default function TurnedOver() {
     <>
       <p>
         The subgroups of{" "}
-        <span className="ab-list">
+        <span className="ab-unbroken">
           <i>C</i>
           <sub>
             <Scrub value={m} min={1} max={9} px={26} label="Elements of the first factor" on={(x) => put(x, n)} />

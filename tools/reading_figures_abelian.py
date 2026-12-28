@@ -212,3 +212,16 @@ with Fig("fifteen", 196) as f:
     assert diagram(f, 4, 4, 5, 36, 14, 42) == [1, 3, 7, 3, 1]
 with Fig("types", 160) as f:
     assert diagram(f, 4, 2, 4, 56, 14, 44) == [1, 3, 3, 1]
+
+# ---------------------------------------------------------------- one over the number of automorphisms
+folder("dev.grp.abelian.random.coin-table")
+with Fig("bars", 214) as f:
+    sub = "₀₁₂₃₄₅₆₇₈"
+    groups = [((), 1), ((2,), 1), ((4,), 2), ((2, 2), 6), ((8,), 4), ((4, 2), 8), ((2, 2, 2), 168)]
+    f.line(8, 142, 248, 142, "h")
+    for i, (g, symmetries) in enumerate(groups):
+        x, h = 25 + 34.5 * i, 112 / symmetries
+        f.box(x - 11, 142 - h, 22, h, "a", min(3, h / 2))
+        f.text(x, 134 - h, "1" if symmetries == 1 else f"1/{symmetries}", size=13)
+        for j, n in enumerate(g or (1,)):
+            f.text(x, 162 + 20 * j, ("× " if j else "") + f"_C_{sub[n]}" if g else "1", size=15)

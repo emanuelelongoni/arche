@@ -111,6 +111,7 @@ lemma good (hn : 0 < n) (hk : 2 ≤ K) (X : Fin n → Ω → ℝ) (ω : Ω)
   rwa [cdf_eq_real (sample X ω), sample_share X ω measurableSet_Iic] at ht
 
 
+omit [IsProbabilityMeasure L] in
 /-- The supremum over all thresholds is measurable because one can approach
 every threshold from the right along rational numbers. -/
 lemma measurable_sup (hn : 0 < n) {X : Fin n → Ω → ℝ} (m : ∀ i, Measurable (X i)) :
@@ -133,19 +134,43 @@ lemma measurable_sup (hn : 0 < n) {X : Fin n → Ω → ℝ} (m : ∀ i, Measura
       have ht : ContinuousWithinAt f (Ici t) t :=
         (((cdf (sample X ω)).right_continuous t).sub ((cdf L).right_continuous t)).abs
       obtain ⟨u, hu, htu⟩ := mem_nhdsGE_iff_exists_Ico_subset.mp (ht.eventually_const_lt h)
-      obtain ⟨q, hq, hqu⟩ := exists_rat_btwn hu
+      obtain ⟨q, hq, hqu⟩ := exists_rat_btwn (show t < u from hu)
       exact (le_ciSup hb q).not_gt (htu ⟨hq.le, hqu⟩)
     · exact ciSup_le fun q => Arche.Lessons.Statistics.Uniform.le_dist L (sample X ω) q
   simp_rw [eq]
-  refine Measurable.iSup fun q => Measurable.abs (Measurable.sub ?_ measurable_const)
+  refine Measurable.iSup fun q => continuous_abs.measurable.comp (Measurable.sub ?_ measurable_const)
   have he : (fun ω => share X ω (Iic q)) = fun ω =>
       (∑ i, (Iic (q : ℝ)).indicator (fun _ => (1 : ℝ)) (X i ω)) / n := by
     funext ω
     simp [share, Set.indicator_apply]
+  change Measurable fun ω => share X ω (Iic q)
   rw [he]
   exact (Finset.measurable_fun_sum _ fun i _ =>
     (measurable_const.indicator measurableSet_Iic).comp (m i)).div_const _
 
-#check mem_nhdsGE_iff_exists_Ico_subset
-#check Finset.measurable_fun_sum
+
+/-- The extra slot i=0 is harmless. There are exactly K pairs of tests in
+this union bound, and the interpolation needs only indices 1 through K−1. -/
+theorem staircase_with_a_bound (hn : 0 < n) (hk : 2 ≤ K) {X : Fin n → Ω → ℝ}
+    (m : ∀ i, Measurable (X i)) (ind : iIndepFun X P) (law : ∀ i, P.map (X i) = L) :
+    let E := {ω | 2 / (K : ℝ) ≤ ⨆ t : ℝ, |share X ω (Iic t) - cdf L t|}
+    MeasurableSet E ∧ P.real E ≤ (K : ℝ)^3 / (2*n) := by
+  refine ⟨measurableSet_le measurable_const (measurable_sup (L := L) hn m), ?_⟩
+  let bad (A : Set ℝ) := {ω | 1 / (K : ℝ) ≤ |share X ω A - L.real A|}
+  let B (i : Fin K) := bad (Iic (grid L K i)) ∪ bad (Iio (grid L K i))
+  refine (measureReal_mono (μ := P) (s₂ := ⋃ i, B i) ?_).trans ?_
+  · intro ω hω
+    by_contra hnB
+    refine (good (L := L) hn hk X ω (fun i => ?_)).not_ge hω
+    exact ⟨lt_of_not_ge (fun h => hnB (mem_iUnion.mpr ⟨i, Or.inl h⟩)),
+      lt_of_not_ge (fun h => hnB (mem_iUnion.mpr ⟨i, Or.inr h⟩))⟩
+  · refine (measureReal_iUnion_fintype_le B).trans ?_
+    have hb (i : Fin K) : P.real (B i) ≤ (K : ℝ)^2 / (4*n) + (K : ℝ)^2 / (4*n) :=
+      (measureReal_union_le _ _).trans (add_le_add
+        (single hn hk m ind law measurableSet_Iic) (single hn hk m ind law measurableSet_Iio))
+    refine (Finset.sum_le_sum (fun i _ => hb i)).trans_eq ?_
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    ring
+
+end Arche.Lessons.Astra.ClaimsStatistics1.Staircase
 

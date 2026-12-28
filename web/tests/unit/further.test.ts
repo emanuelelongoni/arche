@@ -62,3 +62,10 @@ test("a page is arranged only for somebody of whom enough is known", () => {
   assert.equal(knows(data, asked.slice(1), said({ began: 0, ended: 9 })), null);
   assert.equal(knows(data, asked, said({ began: 0 })), null);
 });
+
+test("a beginner is offered no step, however the sets were drawn", () => {
+  // 0.67 is what somebody who has not begun is given for a first reading; a count of 1200 sets can say 0.71.
+  const data = d(step("x", [0]));
+  assert.equal(chosen(data, has(0.71, 0, 0), said()), null);
+  assert.equal(chosen(data, has(0.8, 0, 0), said()), "x");
+});

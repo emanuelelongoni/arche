@@ -1,0 +1,70 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    Let S_N w(x) be the sum over 1 <= k <= N of sin(2 pi k x)/(pi k). The greatest values of S_5 w, S_10 w and S_50 w lie in the intervals (0.5035, 0.5045), (0.5425,
+    0.5435) and (0.5795, 0.5805).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierGibbsGettingWorse1/Values.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Values.certificate
+    scope: "Actual global maxima of the three partial sums in the specified open intervals, via first-arch derivative signs and rational Taylor bounds on finite power sums."
+- id: m2
+  place: '"A picture that stands still"'
+  claim: >-
+    For every fixed real s > 0 the numbers S_N w(s/(2N)) tend to 1/pi times the integral of sin(u)/u from 0 to pi s for N -> infinity. For s = 1 the limit G satisfies
+    0.589 < G < 0.590.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierGibbsGettingWorse1/Profile.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Profile.certificate
+    scope: "All positive real scales via the rescaled Dirichlet kernel, with the endpoint correction from 2N+1 to 2N, the s=1 limit and both strict numerical bounds."
+- id: m3
+  place: '"Every jump"'
+  claim: >-
+    Let c be real, f of period 1, and let f agree on (c, c+1) with a continuously differentiable function g on [c, c+1]. Let J = g(c) - g(c+1). Then S_N f(c + 1/(2N))
+    tends to g(c) + (G - 1/2) J.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierGibbsGettingWorse1/Bounds.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Bounds.jump
+    scope: "The claimed limit at c+1/(2N) for arbitrary C1 real g on the closed interval and periodic f with unrestricted jump value."
+- id: m4
+  place: '"Can one avoid it?"'
+  claim: >-
+    For all N >= 1 and all x the average of S_0 w(x), ..., S_{N-1} w(x) lies between -1/2 and 1/2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierGibbsGettingWorse1/Bounds.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Bounds.average
+    scope: "Absolute value at most one half for every positive N and real x, by integrating the nonnegative sum of kernels."
+- id: m5
+  place: '"Only up, or only down"'
+  claim: >-
+    Let 0 < delta <= 1/2 and let g be a function on (0, delta] with values in [0, eps] that does not decrease. Then the integral of g D_N over (0, delta] is at most
+    eps in absolute value, for every N >= 0. The function sqrt|t| sin(1/t), with the value 0 at 0, does not have bounded variation on the interval [-r, r], for every r > 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierGibbsGettingWorse1/Variation.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Variation.certificate
+    scope: "Dirichlet integral bound for every N under exactly the one-sided conditions. The oscillation vanishes at zero and has unbounded variation for every positive radius r."
+- id: m6
+  place: Problem "How sharp is a sharp edge?"
+  claim: >-
+    Let q have period 1, q = 1 on (0, 1/2) and q = -1 on (1/2, 1). Let n >= 1. Then S_{2n-1} q(x) = (4/pi) times the sum over 1 <= k <= n of sin(2 pi (2k-1) x)/(2k-1). Its value
+    at 1/(4n) tends to 2G. The integral of |q - S_{2n-1} q|^2 over one period is less than 1/(4n).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierGibbsGettingWorse1/Edge.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Edge.certificate
+    scope: "All positive n, arbitrary values at jumps, explicit odd sine polynomial, limit at 1/(4n) and strict bound on the integrated squared error."
+- id: m7
+  place: Problem "A sum equal to the sum of its squares"
+  claim: >-
+    For 0 < a <= pi the sum over n >= 1 of sin(an)/(an) and the sum over n >= 1 of (sin(an)/(an))^2 are both (pi/a - 1)/2. For a > pi they are equal exactly if a
+    is a multiple of pi.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierGibbsGettingWorse1/Series.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierGibbsGettingWorse1.Series.certificate
+    scope: "Ordinary ordered partial sums converge to the stated values through pi and above pi have equal limits exactly at integer multiples of pi."

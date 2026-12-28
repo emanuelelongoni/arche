@@ -1,0 +1,180 @@
+/* Drawings of the readings on statistics. */
+.art .pb-line {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 3.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.art .pb-line--other {
+  stroke: var(--other);
+}
+.art .pb-line--pale {
+  stroke: var(--moss);
+  stroke-width: 2;
+}
+.art .pb-band {
+  fill: var(--moss);
+  opacity: 0.32;
+}
+.art .pb-bar {
+  fill: var(--moss);
+}
+.art .pb-bar--on {
+  fill: var(--canopy);
+}
+.art .pb-bar--other {
+  fill: var(--other);
+}
+.art .pb-pan {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.art .pb-stone {
+  cursor: pointer;
+}
+.art .pb-stone:focus {
+  outline: none;
+}
+.art .pb-stone:focus-visible .hit {
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+.art .pb-stone text {
+  font-size: 20px;
+  fill: var(--air);
+  pointer-events: none;
+}
+.art .pb-stone--b text {
+  fill: var(--ink);
+}
+/* A small table of numbers beside the words. */
+.pb-table {
+  display: grid;
+  grid-template-columns: repeat(var(--n), auto);
+  justify-content: start;
+  gap: 4px 1.3em;
+  margin: 0 0 0.8em;
+  font-feature-settings: "tnum", "lnum";
+}
+.pb-table > * {
+  text-align: right;
+}
+.pb-table > :nth-child(1) {
+  min-width: 5.5em;
+}
+.pb-table > [data-row] {
+  text-align: left;
+  color: var(--ink-3);
+  font-style: italic;
+}
+.pb-table > [data-head] {
+  color: var(--ink-3);
+  font-style: italic;
+}
+/* Pieces of a sum, one beside the other. */
+.pb-sum {
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr) 3.6em;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 0 0 1em;
+}
+.pb-sum__bar {
+  position: relative;
+  display: flex;
+  height: 22px;
+}
+.pb-sum__bar i {
+  height: 100%;
+  background: var(--canopy);
+}
+.pb-sum__bar i:nth-child(2) {
+  background: var(--moss);
+}
+.pb-sum__bar i:nth-child(3) {
+  background: var(--other);
+}
+.pb-sum__bar u {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  border-left: 2px dashed var(--ink-3);
+}
+.pb-sum b {
+  font-weight: 400;
+  text-align: right;
+  font-feature-settings: "tnum", "lnum";
+}
+.pb-key {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.35em;
+  border-radius: 2px;
+  background: var(--canopy);
+}
+.pb-key--2 {
+  background: var(--moss);
+}
+.pb-key--3 {
+  background: var(--other);
+}
+/* The five readings of the device. */
+.pb-shop {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.pb-shop button {
+  padding: 12px 4px 10px;
+  font: inherit;
+  line-height: 1.35;
+  color: inherit;
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.pb-shop button:hover {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+.pb-shop button[aria-pressed="true"] {
+  color: var(--air);
+  background: var(--canopy);
+}
+.pb-shop b {
+  display: block;
+  font-size: 1.3em;
+  font-weight: 400;
+  font-style: italic;
+}
+.pb-shop small {
+  display: block;
+  font-size: 0.86em;
+}
+@media (min-width: 721px) and (max-width: 1100px) {
+  .pb-say {
+    --say: var(--say-narrow) !important;
+  }
+}
+@media (max-width: 720px) {
+  .duo__say.pb-say {
+    min-height: var(--say);
+  }
+  .pb-sum {
+    grid-template-columns: 6.2em minmax(0, 1fr) 2.8em;
+    gap: 8px;
+  }
+  .pb-table {
+    gap: 4px 0.8em;
+  }
+  .pb-table > :nth-child(1) {
+    min-width: 0;
+  }
+  .pb-shop {
+    gap: 5px;
+  }
+}

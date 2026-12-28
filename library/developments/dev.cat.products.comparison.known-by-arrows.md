@@ -141,6 +141,8 @@ Fix $X$ and $Y$. Consider as a new kind of object everything that competes with 
 
 And two terminal objects $P$ and $Q$ are always isomorphic, by one isomorphism only. There is one arrow $P \to Q$ and one arrow $Q \to P$. There and back is an arrow $P \to P$, and there is only one of those, which must be $1_P$.
 
+::proofs two-proofs
+
 The second proof is the first one with everything irrelevant removed. The first shows what happens to the projections. The second can be used again, sometimes with all arrows turned round, for every construction that is described as the best competitor of some kind. There are many: quotients, free groups, limits. None of them needs a new proof that it leaves nothing to choose.
 
 ## What does it know of its factors?

@@ -33,5 +33,30 @@ theorem chains (a : ℂ) (ha : ‖a‖ = 1) :
   rw [eight, twice, seven, norm_mul, ha, norm_zero]
   norm_num [four]
 
+theorem three_in_a_turn (a : ℂ) (k : ℕ) : arrow (2*π/3) a (3*k) = 0 := by
+  let r := Complex.exp (((2*π/3 : ℝ) : ℂ) * I)
+  have cube : r^3 = 1 := by
+    unfold r
+    rw [← Complex.exp_natCast_mul]
+    convert Complex.exp_two_pi_mul_I using 2
+    push_cast
+    ring
+  have ne : r ≠ 1 := by
+    have h := Real.sin_pos_of_pos_of_lt_pi (show 0 < 2*π/3 by positivity)
+      (by linarith [Real.pi_pos])
+    intro eq
+    have him := congrArg Complex.im eq
+    simp only [r, Complex.exp_ofReal_mul_I_im, Complex.one_im] at him
+    exact h.ne' him
+  have triangle : r^2+r+1=0 := by
+    apply (mul_eq_zero.mp (show (r-1)*(r^2+r+1)=0 by linear_combination cube)).resolve_left
+    exact sub_ne_zero.mpr ne
+  induction k with
+  | zero => simp [arrow]
+  | succ k ih =>
+    rw [Nat.mul_succ, arrow, arrow, arrow, ih]
+    change r * (r * (r * 0 + a) + a) + a = 0
+    linear_combination a*triangle
+
 end
 end Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Puffs

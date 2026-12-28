@@ -11,6 +11,10 @@ namespace Arche.Lessons.Astra.ClaimsStatistics1.Learner
 
 def heads (x : ℕ → Bool) (n : ℕ) : ℕ := ∑ i ∈ range n, if x i then 1 else 0
 
+lemma count (x : ℕ → Bool) (n : ℕ) :
+    heads x n = ((range n).filter (fun i => x i = true)).card := by
+  simp [heads, ← sum_filter]
+
 lemma succ (x : ℕ → Bool) (n : ℕ) :
     heads x (n+1) = heads x n + if x n then 1 else 0 := sum_range_succ _ _
 
@@ -88,9 +92,10 @@ lemma beta (k l : ℕ) :
   rw [eq_div_iff (by exact_mod_cast (Nat.factorial_pos (k+l+1)).ne'), mul_comm]
   exact hb.symm
 
+/-- The order-independent row formula and the uniform mixture. -/
 theorem urn_and_secret (x : ℕ → Bool) (n k : ℕ) (hk : heads x n = k) :
     k ≤ n ∧ chance x n = 1 / (((n:ℝ)+1) * n.choose k) ∧
-    1 / (((n:ℝ)+1) * n.choose k) = ∫ c : ℝ in 0..1, c^k * (1-c)^(n-k) ∧
+    1 / (((n:ℝ)+1) * n.choose k) = (∫ c : ℝ in 0..1, c^k * (1-c)^(n-k)) ∧
     chance x n = ∫ c in (0:ℝ)..1, fixed x n c := by
   subst k
   have he : chance x n = ∫ c : ℝ in 0..1, c^heads x n * (1-c)^(n-heads x n) := by
@@ -217,7 +222,7 @@ lemma urn_probability (X : ℕ → Ω → Bool) (meas : ∀ i, Measurable (X i))
       have hm : MeasurableSet {ω | X n ω = true} := (meas n) (measurableSet_singleton _)
       have hs := measureReal_sdiff_add_inter (μ := P) (s := cylinder X x n) hm
       rw [hu x n] at hs
-      rw [eq, ← eq_sub_of_add_eq hs]
+      rw [eq, eq_sub_of_add_eq hs]
       simp only [Bool.false_eq_true, ite_false, Nat.cast_sub (le x n)]
       field_simp
       ring
@@ -226,7 +231,7 @@ lemma urn_probability (X : ℕ → Ω → Bool) (meas : ∀ i, Measurable (X i))
 theorem urn_mixture (X : ℕ → Ω → Bool) (meas : ∀ i, Measurable (X i))
     (hu : Urn P X) (x : ℕ → Bool) (n k : ℕ) (hk : heads x n = k) :
     P.real (cylinder X x n) = 1 / (((n:ℝ)+1) * n.choose k) ∧
-    1 / (((n:ℝ)+1) * n.choose k) = ∫ c : ℝ in 0..1, c^k * (1-c)^(n-k) ∧
+    1 / (((n:ℝ)+1) * n.choose k) = (∫ c : ℝ in 0..1, c^k * (1-c)^(n-k)) ∧
     P.real (cylinder X x n) = ∫ c in (0:ℝ)..1, fixed x n c := by
   rw [urn_probability X meas hu]
   exact (urn_and_secret x n k hk).2
@@ -264,6 +269,8 @@ lemma growth_ae (X : ℕ → Ω → Bool) (meas : ∀ i, Measurable (X i))
   apply growth _ hc
   simpa [heads,Y,u] using hw
 
+/-- The finite formula and almost sure divergence for every biased coin,
+including the two deterministic endpoint distributions. -/
 theorem learner :
     (∀ (x : ℕ → Bool) (n k : ℕ), heads x n = k →
       fortune x n = 2^n / (((n:ℝ)+1) * n.choose k)) ∧

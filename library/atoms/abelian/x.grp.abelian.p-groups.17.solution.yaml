@@ -25,11 +25,11 @@ source:
 solves: x.grp.abelian.p-groups.17
 techniques:
 - atom: tech.argue-one-prime-at-a-time
-  citation: '[[tech.compute-order-as-lcm]], in Step 4; [[tech.argue-one-prime-at-a-time]], since the parts
-    of order $p - 1$ and $p^{k-1}$ are found separately and put together.'
+  citation: '[[tech.compute-order-as-lcm]], in Step 4; [[tech.argue-one-prime-at-a-time]], since the parts of order
+    $p - 1$ and $p^{k-1}$ are found separately and put together.'
 - atom: tech.compute-order-as-lcm
-  citation: '[[tech.compute-order-as-lcm]], in Step 4; [[tech.argue-one-prime-at-a-time]], since the parts
-    of order $p - 1$ and $p^{k-1}$ are found separately and put together.'
+  citation: '[[tech.compute-order-as-lcm]], in Step 4; [[tech.argue-one-prime-at-a-time]], since the parts of order
+    $p - 1$ and $p^{k-1}$ are found separately and put together.'
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.foundations.commuting-coprime-orders
@@ -38,8 +38,14 @@ references:
 - tech.compute-order-as-lcm
 annotations:
   technique_note:
-  - '[[tech.compute-order-as-lcm]], in Step 4; [[tech.argue-one-prime-at-a-time]], since the parts of
-    order $p - 1$ and $p^{k-1}$ are found separately and put together.'
+  - '[[tech.compute-order-as-lcm]], in Step 4; [[tech.argue-one-prime-at-a-time]], since the parts of order $p -
+    1$ and $p^{k-1}$ are found separately and put together.'
   related_uses:
   - The data sheet [[grp.zoo.units-mod-n]] lists which unit groups are cyclic; the field case is [[grp.abelian.finite-subgroup-of-field-cyclic]];
     the case $p = 2$ is Exercise 15.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B2.lean
+  declaration: Arche.Lessons.Sol.L4.B2.p_groups_17
+  scope: 'For odd primes p and k at least 1: Step 1, the order p^(k-1) of 1+p, an element of order p-1 and cyclicity
+    of (Z/p^k)^x. For p = 2: the failing divisibility, the powers 3^(2^j), the order 2^(k-2) of 3 and non-cyclicity
+    for k at least 3, and the cases k = 1, 2.'

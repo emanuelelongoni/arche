@@ -70,7 +70,7 @@ theorem nine (p : ℕ) [hp : Fact p.Prime] :
   · subst p
     exact iff_of_true ⟨-1, by norm_num⟩ (Or.inl rfl)
   let F := AlgebraicClosure (ZMod p)
-  haveI : NeZero ((9 : ℕ) : ZMod p) := by
+  have : NeZero ((9 : ℕ) : ZMod p) := by
     constructor
     intro hz
     have hd : p ∣ 3 ^ 2 := (CharP.cast_eq_zero_iff (ZMod p) p 9).mp hz

@@ -1,0 +1,268 @@
+import Arche.Lessons.Cells.Cylinder
+import Arche.Lessons.SurfaceWords.Triangulated
+import Arche.Lessons.SurfaceWords.SurfaceList
+import Arche.Lessons.Singular.Cellular
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Topology Function Filter unitInterval
+open Arche.Lessons.SurfaceWords
+open Words Words.Gluing Realisation Complexes NormalForm SurfaceList
+open Arche.Lessons.Cells.Complex (CW D D_le)
+open Arche.Lessons.Singular
+open Chains
+
+namespace Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Smooth
+
+variable {M N : Type} [TopologicalSpace M] [TopologicalSpace N]
+
+/-- Exactly the triangulation supplied by strips (b) together with the dimension
+bound and vertex cycles of links (a,c). Connectivity is deduced below. -/
+def Triangles (M : Type) [TopologicalSpace M] : Prop :=
+  ∃ (V : Type) (_ : DecidableEq V) (_ : Fintype V) (K : Finset (Finset V)),
+    Nonempty (Realisation.Real K ≃ₜ M) ∧ ∅ ∉ K ∧ (∀ v, {v} ∈ K) ∧
+    (∀ s ∈ K, ∀ t ⊆ s, t ≠ ∅ → t ∈ K) ∧ (∀ s ∈ K, s.card ≤ 3) ∧
+    ∀ v, ∃ (k : ℕ) (c : Fin (k + 3) → V), Injective c ∧
+      (∀ w, (∃ i, c i = w) ↔ (graph K).Adj v w) ∧
+      ∀ i j, i ≠ j → ({v, c i, c j} ∈ K ↔ (SimpleGraph.cycleGraph (k + 3)).Adj i j)
+
+section Connected
+variable {V : Type} [DecidableEq V] [Fintype V] {K : Finset (Finset V)}
+
+lemma connected [ConnectedSpace (Realisation.Real K)] (vertex : ∀ v, {v} ∈ K)
+    (down : ∀ s ∈ K, ∀ t ⊆ s, t ≠ ∅ → t ∈ K) : (graph K).Connected := by
+  let X := Realisation.Real K
+  let point (v : V) : X := ⟨fun i => if i = v then 1 else 0, by
+    refine ⟨fun i => ?_,by simp,?_⟩
+    · split <;> simp
+    · convert vertex v using 1
+      ext i
+      by_cases h : i = v <;> simp [mem_supp,h]⟩
+  let star (v : V) : Set X := {x | 0 < x.val v}
+  have st (v : V) : IsOpen (star v) := isOpen_lt continuous_const (by fun_prop)
+  have both (v w : V) (x : X) (hv : x ∈ star v) (hw : x ∈ star w) :
+      (graph K).Reachable v w := by
+    by_cases h : v = w
+    · exact h ▸ SimpleGraph.Reachable.rfl
+    have e : (graph K).Adj v w := ⟨h,down _ x.2.2.2 _ (by
+      simp only [Finset.insert_subset_iff, Finset.singleton_subset_iff]
+      exact ⟨mem_supp.mpr hv, mem_supp.mpr hw⟩) (by simp)⟩
+    exact e.reachable
+  have some (x : X) : ∃ v, x ∈ star v := by
+    obtain ⟨v,hv⟩ := supp_nonempty x.2.2.1
+    exact ⟨v,mem_supp.mp hv⟩
+  have ne : Nonempty V := by
+    obtain ⟨x⟩ := (inferInstance : Nonempty (Realisation.Real K))
+    exact (some x).nonempty
+  refine ⟨fun v w => ?_,ne⟩
+  let U := {x : X | ∃ a, (graph K).Reachable v a ∧ x ∈ star a}
+  have cl : IsClopen U := by
+    constructor
+    · refine isOpen_iff_mem_nhds.mpr ?_
+      rintro x ⟨a,r,h⟩
+      exact mem_of_superset ((st a).mem_nhds h) fun y hy => ⟨a,r,hy⟩
+    · rw [← isOpen_compl_iff]
+      refine isOpen_iff_mem_nhds.mpr fun x hx => ?_
+      obtain ⟨b,hb⟩ := some x
+      refine mem_of_superset ((st b).mem_nhds hb) ?_
+      rintro y hy ⟨a,r,ha⟩
+      exact hx ⟨b,r.trans (both a b y ha hy),hb⟩
+  have pt (i : V) : point i ∈ star i := by change 0 < (if i = i then (1:ℝ) else 0); simp
+  have all := cl.eq_univ ⟨point v,v,.rfl,pt v⟩
+  obtain ⟨a,r,ha⟩ := all.symm.subset (mem_univ (point w))
+  exact r.trans (both a w _ ha (pt w))
+
+end Connected
+
+abbrev Label := ℕ ⊕ {k : ℕ // 1 ≤ k}
+
+def model : Label → Word ℕ
+  | .inl g => S g
+  | .inr k => crosscaps k.1
+
+def matchesModel (M : Type) [TopologicalSpace M] (i : Label) : Prop :=
+  Nonempty (M ≃ₜ Surface (model i))
+
+lemma unique {i j : Label} (hi : matchesModel M i) (hj : matchesModel M j) : i = j := by
+  obtain ⟨e⟩ := hi
+  obtain ⟨f⟩ := hj
+  have h := e.symm.trans f
+  obtain ⟨_,_,a,b,c⟩ := SurfaceList.classification.{0,0} |>.2.2.2
+  rcases i with g | ⟨k,hk⟩ <;> rcases j with g' | ⟨k',hk'⟩
+  · exact congrArg Sum.inl (a g g' ⟨h⟩)
+  · exact (c g k' hk').false h
+  · exact (c g' k hk).false h.symm
+  · exact congrArg Sum.inr (Subtype.ext (b k hk k' hk' ⟨h⟩))
+
+/-- Step 1. -/
+theorem classify [ConnectedSpace M] (h : Triangles M) : ∃! i, matchesModel M i := by
+  obtain ⟨V,dec,ft,K,⟨e⟩,hne,vert,down,dim,links⟩ := h
+  have : ConnectedSpace (Realisation.Real K) := e.symm.connectedSpace
+  have surf : IsSurface K := ⟨hne,vert,down,dim,connected vert down,links⟩
+  obtain ⟨W,hw,⟨f⟩⟩ := Triangulated.words.2 surf
+  have ex : ∃ i, matchesModel M i := by
+    let u := e.symm.trans f
+    rcases normal_form W hw with h | ⟨g,hg,h⟩ | ⟨k,hk,h⟩
+    · exact ⟨.inl 0,⟨u.trans (Classical.choice h)⟩⟩
+    · cases g with
+      | zero => omega
+      | succ g => exact ⟨.inl (g+1),⟨u.trans (Classical.choice h)⟩⟩
+    · exact ⟨.inr ⟨k,hk⟩,⟨u.trans (Classical.choice h)⟩⟩
+  obtain ⟨i,hi⟩ := ex
+  exact ⟨i,hi,fun _ hj => unique hj hi⟩
+
+
+/-- Net data used here are only the finitely many characteristic maps of
+corners, edges and faces, with disjoint interiors covering the surface and
+boundaries landing in lower dimensions. No topology of attachment assumed. -/
+structure Net (M : Type) [TopologicalSpace M] where
+  Cell : ℕ → Type
+  fin : ∀ n, Finite (Cell n)
+  dim : ∀ n, 3 ≤ n → IsEmpty (Cell n)
+  Φ : ∀ {n}, Cell n → C(D n,M)
+  cover : ∀ x, ∃ c : (Σ n, Cell n), ∃ z : D c.1, ‖z.1‖ < 1 ∧ Φ c.2 z = x
+  inj : ∀ (c c' : Σ n, Cell n) (z : D c.1) (z' : D c'.1), ‖z.1‖ < 1 → ‖z'.1‖ < 1 →
+    Φ c.2 z = Φ c'.2 z' → (⟨c,z⟩ : Σ c : (Σ n, Cell n), D c.1) = ⟨c',z'⟩
+  border : ∀ {n} (e : Cell n) (z : D n), ‖z.1‖ = 1 →
+    ∃ c : (Σ n, Cell n), c.1 < n ∧ ∃ w : D c.1, ‖w.1‖ < 1 ∧ Φ c.2 w = Φ e z
+
+def Net.count (A : Net M) : ℤ :=
+  (Nat.card (A.Cell 0) : ℤ) - Nat.card (A.Cell 1) + Nat.card (A.Cell 2)
+
+def Net.cw [T2Space M] (A : Net M) : CW.{0,0} M where
+  Cell := A.Cell
+  Φ := A.Φ
+  cover := A.cover
+  inj := A.inj
+  border := A.border
+  closed_attach n S cov h := by
+    have := A.fin
+    have eq : S = ⋃ m ∈ Finset.range n, ⋃ e : A.Cell m, A.Φ e '' (A.Φ e ⁻¹' S) := by
+      ext x
+      simp only [mem_iUnion,Finset.mem_range]
+      constructor
+      · intro hx
+        obtain ⟨⟨m,e⟩,hm,w,_,rfl⟩ := cov x hx
+        exact ⟨m,hm,e,w,hx,rfl⟩
+      · rintro ⟨m,_,e,w,hx,rfl⟩
+        exact hx
+    rw [eq]
+    exact (Finset.range n).finite_toSet.isClosed_biUnion fun m hm =>
+      isClosed_iUnion_of_finite fun e =>
+        ((h m (Finset.mem_range.mp hm) e).isCompact.image (A.Φ e).continuous).isClosed
+  closed_union S h := by
+    convert h 3 using 1
+    refine (inter_eq_self_of_subset_left fun x _ => ?_).symm
+    obtain ⟨⟨m,e⟩,w,hw,hx⟩ := A.cover x
+    exact ⟨⟨m,e⟩,lt_of_not_ge (fun he => (A.dim m he).false e),w,hw,hx⟩
+
+variable (F : Type) [Field F]
+
+def chi (M : Type) [TopologicalSpace M] : ℤ :=
+  ∑ n ∈ Finset.range 3, (-1 : ℤ)^n * Module.finrank F (HAbs F M n)
+
+/-- Step 2. -/
+theorem count [T2Space M] (A : Net M) : A.count = chi F M := by
+  have : ∀ n, Finite (A.cw.Cell n) := A.fin
+  have h := (CellChains.partD (F := F) A.cw 3 A.dim).2
+  rw [← show _ = chi F M from h]
+  simp [Finset.sum_range_succ,Net.count,Net.cw,sub_eq_add_neg]
+
+lemma undo (e : M ≃ₜ N) (n : ℕ) (x : HAbs F M n) :
+    mapAbs F e.symm.toContinuousMap n (mapAbs F e.toContinuousMap n x) = x := by
+  obtain ⟨z,hz,rfl⟩ := Pairs.rep x
+  rw [mapAbs,mapAbs,mapRel,mapRel,Pairs.map_cls,Pairs.map_cls,Pairs.cls_eq]
+  have eq : e.symm.toContinuousMap.comp e.toContinuousMap = ContinuousMap.id M := by
+    ext x; exact e.symm_apply_apply x
+  rw [push_comp,eq,push_id,sub_self]
+  exact Submodule.zero_mem _
+
+lemma invariant (e : M ≃ₜ N) : chi F M = chi F N := by
+  unfold chi
+  refine Finset.sum_congr rfl fun n _ => ?_
+  let L : HAbs F M n ≃ₗ[F] HAbs F N n :=
+    LinearEquiv.ofLinear (mapAbs F e.toContinuousMap n) (mapAbs F e.symm.toContinuousMap n)
+      (LinearMap.ext (undo F e.symm n)) (LinearMap.ext (undo F e n))
+  rw [L.finrank_eq]
+
+
+section Polygon
+
+open Arche.Lessons.Cells.Cylinder (θ θ_inner)
+open Discs Points WordGroup Classification SideGraph DiscAttached
+
+def origin : D 0 := ⟨0,by simp⟩
+lemma origin_lt : ‖origin.1‖ < 1 := by simp [origin]
+
+def param : C(D 1,I) := ⟨fun z => ((θ 0).symm z).2,by fun_prop⟩
+
+lemma param_inj : Injective param := by
+  intro z w h
+  exact (θ 0).symm.injective (Prod.ext (Subsingleton.elim _ _) h)
+
+lemma param_lt (z : D 1) : ‖z.1‖ < 1 ↔ ¬ IsEnd (param z) := by
+  obtain ⟨⟨a,t⟩,rfl⟩ := (θ 0).surjective z
+  rw [θ_inner,Subsingleton.elim a origin,and_iff_right origin_lt]
+  simp [param,IsEnd]
+
+def iso : Arche.Lessons.Cells.Complex.E 2 ≃ₗᵢ[ℝ] ℂ :=
+  ((stdOrthonormalBasis ℝ ℂ).reindex (finCongr Complex.finrank_real_complex)).repr.symm
+
+def disc : D 2 ≃ₜ Disc where
+  toFun z := ⟨iso z.val, Metric.mem_closedBall_zero_iff.mpr (by rw [iso.norm_map]; exact D_le z)⟩
+  invFun z := ⟨iso.symm z.val,Metric.mem_closedBall_zero_iff.mpr (by
+    rw [iso.symm.norm_map]; exact Metric.mem_closedBall_zero_iff.mp z.2)⟩
+  left_inv z := Subtype.ext (iso.symm_apply_apply _)
+  right_inv z := Subtype.ext (iso.apply_symm_apply _)
+  continuous_toFun := by fun_prop
+  continuous_invFun := by fun_prop
+
+lemma disc_norm (z : D 2) : ‖(disc z : ℂ)‖ = ‖z.1‖ := iso.norm_map _
+
+variable {α : Type} (W : Word α)
+
+def Cell : ℕ → Type
+  | 0 => corners W
+  | 1 => Letters W
+  | 2 => Unit
+  | _+3 => Empty
+
+def polygon : ∀ {n}, Cell W n → C(D n,Surface W)
+  | 0, v => .const _ (v : corners W).val
+  | 1, a => ⟨fun z => (sides W (a,param z)).1,
+      continuous_subtypeVal.comp ((continuous_sides W).comp
+        (continuous_const.prodMk param.continuous))⟩
+  | 2, _ => ⟨fun z => (poly W).pt (disc z), continuous_quot_mk.comp disc.continuous⟩
+  | _+3, a => Empty.elim a
+
+variable {W}
+
+lemma corner_on {x : Surface W} (hx : x ∈ corners W) : ∃ a : Border W, a.val = x := by
+  obtain ⟨i,rfl⟩ := hx
+  exact ⟨bp W i,rfl⟩
+
+lemma at_end (a : Letters W) (t : I) (h : IsEnd t) : (sides W (a,t)).val ∈ corners W := by
+  obtain ⟨b,rfl⟩ := h.eq_tip
+  exact (mem_verts _).mp ⟨(a,b),rfl⟩
+
+lemma off_corner (h : W ≠ []) (a : Letters W) (t : I) (ht : ¬ IsEnd t) :
+    (sides W (a,t)).val ∉ corners W := by
+  intro h'
+  obtain ⟨⟨b,i⟩,eq⟩ := (mem_verts _).mpr h'
+  rcases (WordGroup.edges h).meet b a (tip i) t eq with ⟨_,rfl⟩ | ⟨_,e⟩
+  · exact ht (isEnd_tip i)
+  · exact ht e
+
+lemma border_covered (h : W ≠ []) (y : Border W) :
+    ∃ c : (Σ n, Cell W n), c.1 < 2 ∧ ∃ w : D c.1, ‖w.1‖ < 1 ∧ polygon W c.2 w = y.val := by
+  obtain ⟨⟨a,t⟩,rfl⟩ := surjective_sides h y
+  by_cases ht : IsEnd t
+  · exact ⟨⟨0,(⟨_,at_end a t ht⟩ : corners W)⟩,by decide,origin,origin_lt,rfl⟩
+  let z := θ 0 (origin,t)
+  have he : param z = t := by simp [param,z]
+  refine ⟨⟨1,a⟩,by decide,z,(param_lt z).mpr (he.symm ▸ ht),?_⟩
+  change (sides W (a,param z)).val = _
+  rw [he]
+
+

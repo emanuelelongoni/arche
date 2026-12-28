@@ -96,7 +96,7 @@ lemma balance (h : Plane (sp K)) (hs : s ∈ K.faces) (hn : s.Nonempty)
       have u := small _ t.property.1
       have e := t.property.2
       omega⟩
-    exact Nat.card_eq_zero_of_isEmpty
+    simp only [Nat.card_of_isEmpty]
   have H := circle ℚ h hs hn
   have loop : finrank ℚ (Arche.Lessons.Simplicial.Chains.H ℚ L false 2) = 1 :=
     ((compare ℚ L false 0).some.trans H.1.some).finrank_eq.trans (finrank_self _)

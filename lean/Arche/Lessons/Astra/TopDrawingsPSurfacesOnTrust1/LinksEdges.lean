@@ -3,7 +3,8 @@ import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.LinksRanks
 noncomputable section
 namespace Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.LinksEdges
 open LinksLocal LinksRanks
-open Arche.Lessons.Singular.Space Arche.Lessons.Simplicial.Chains (Complex Face)
+open Arche.Lessons.Singular.Space
+open Arche.Lessons.Simplicial.Chains (Complex Face)
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -44,8 +45,9 @@ lemma vertex_count (hs : s ∈ K.faces) (hn : s.Nonempty) (two : s.card = 2) :
         rw [Finset.union_singleton] at a
         exact Or.inr ⟨q,a⟩
       exact ⟨⟨v,hv⟩,rfl⟩
+  have dis : Disjoint (s : Set V) (third K s) := Set.disjoint_left.mpr (fun x hx hy => hy.1 hx)
   rw [← Nat.card_congr (Equiv.ofBijective f bij), Nat.card_coe_set_eq, show U = (s : Set V) ∪ third K s from rfl,
-    Set.ncard_union_eq (Set.disjoint_left.mpr (fun x hx hy => hy.1 hx)),
+    Set.ncard_union_eq dis,
     Set.ncard_coe_finset,two,Nat.card_coe_set_eq]
 
 lemma edge_count (h : Plane (sp K)) (hs : s ∈ K.faces) (hn : s.Nonempty) (two : s.card = 2) :

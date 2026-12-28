@@ -84,8 +84,10 @@ lemma deriv (hh : ContMDiff (𝓘(ℝ, Params n).prod I) I ∞ (fun z : Params n
   · intro hs w
     obtain ⟨v,hv⟩ := hs (w.1 - A (0,w.2))
     refine ⟨(v,w.2),Prod.ext ?_ rfl⟩
-    change A (v,w.2) = w.1
-    rw [show ((v : Params n),w.2) = ((v : Params n),0) + (0,w.2) by simp,map_add,← he,hv,sub_add_cancel]
+    let u : Params n := v
+    have hu : A (u,0) = w.1 - A (0,w.2) := (he u).symm.trans hv
+    change A (u,w.2) = w.1
+    rw [show (u,w.2) = (u,0) + (0,w.2) by simp,map_add,hu,sub_add_cancel]
   · intro hs w
     obtain ⟨⟨v,b⟩,hb⟩ := hs (w,0)
     obtain ⟨hv,rfl⟩ := Prod.mk.inj hb
@@ -139,7 +141,8 @@ theorem generic (hh : ContMDiff (𝓘(ℝ, Params n).prod I) I ∞ (fun z : Para
   let U : TopologicalSpace.Opens (Params n) := ⟨Metric.ball 0 r,Metric.isOpen_ball⟩
   let F : P × U → M := fun z => h z.2.val (f z.1)
   have smoothF : ContMDiff (J.prod 𝓘(ℝ, Params n)) I ∞ F :=
-    hh.comp ((contMDiff_subtypeVal.comp contMDiff_snd).prodMk (hf.comp contMDiff_fst))
+    hh.comp (((contMDiff_subtypeVal (I := 𝓘(ℝ, Params n)) (U := U)).comp
+      (contMDiff_snd (I := J))).prodMk (hf.comp contMDiff_fst))
   have ht : Transversal (J.prod 𝓘(ℝ, Params n)) I F Z := by
     rintro ⟨y,s⟩ hz w
     obtain ⟨a,ha⟩ := sub s.val s.property (f y) w
@@ -149,8 +152,10 @@ theorem generic (hh : ContMDiff (𝓘(ℝ, Params n).prod I) I ∞ (fun z : Para
       (I' := J.prod 𝓘(ℝ, Params n)) ((smoothF _).mdifferentiableAt (by simp))
       (mdifferentiableAt_const.prodMk mdifferentiableAt_id) b
     rw [mfderiv_prod_right] at d
+    have hi : ContMDiff 𝓘(ℝ, Params n) I ∞ (fun t => h t (f y)) :=
+      hh.comp (contMDiff_id.prodMk contMDiff_const)
     have d' := mfderiv_comp_apply s (g := fun t => h t (f y)) (f := Subtype.val)
-      (I' := 𝓘(ℝ, Params n)) (((hh.comp (contMDiff_id.prodMk contMDiff_const)) _).mdifferentiableAt
+      (I' := 𝓘(ℝ, Params n)) ((hi _).mdifferentiableAt
         (by simp)) ((contMDiff_subtypeVal (n := ∞) s).mdifferentiableAt (by simp)) b
     rw [hb,ha] at d'
     exact (d'.symm.trans d).trans (add_zero _).symm

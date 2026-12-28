@@ -38,12 +38,15 @@ edge words descends through the entire normal closure, since the boundary
 can be erased by one B. The forward map is onto by van Kampen. -/
 theorem add_disc [PathConnectedSpace Y] (g : Drawing V Y) (h : g.Complete F)
     (a : V) (w : Walk a a) {i : Y → X} {Φ : Disc → X}
-    (attach : Attached (g.run w) i Φ) (t : ∀ b, Walk a b) :
+    {p : Path (g.pt a) (g.pt a)} (same : p.Homotopic (g.run w))
+    (attach : Attached p i Φ) (t : ∀ b, Walk a b) :
     (g.map ⟨i,attach.ci⟩).Complete (⟨a,w⟩::F) := by
   let f : C(Y,X) := ⟨i,attach.ci⟩
   let L : List (Face V) := ⟨a,w⟩::F
   let K := Subgroup.normalClosure ({g.loop w} : Set (FundamentalGroup Y (g.pt a)))
-  obtain ⟨e, he⟩ := attached_group attach
+  have assoc := attached_group attach
+  rw [cls_eq.mpr same] at assoc
+  obtain ⟨e, he⟩ := assoc
   have eq (z : FundamentalGroup Y (g.pt a)) :
       e (FundamentalGroup.map f (g.pt a) z) = QuotientGroup.mk z := by
     refine (congrArg e ?_).trans (he z)
@@ -93,7 +96,8 @@ inductive Built (T : Tree v S) :
   | graph {X : Type} [TopologicalSpace X] (g : Drawing V X) : T.GraphFree g → Built T g []
   | attach {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [PathConnectedSpace Y]
       {g : Drawing V Y} {F : List (Face V)} {a : V} (w : Walk a a)
-      {i : Y → X} {Φ : Disc → X} (h : Attached (g.run w) i Φ) :
+      {i : Y → X} {Φ : Disc → X} {p : Path (g.pt a) (g.pt a)}
+      (same : p.Homotopic (g.run w)) (h : Attached p i Φ) :
       Built T g F → Built T (g.map ⟨i,h.ci⟩) (⟨a,w⟩::F)
 
 /-- Parts (a) and (b), including constant paths and arbitrary endpoints. -/
@@ -101,7 +105,7 @@ theorem edge_paths {T : Tree v S} {g : Drawing V X} (b : Built T g F) :
     g.Complete F := by
   induction b with
   | graph g h => exact T.graph g h
-  | attach w h _ ih => exact add_disc _ ih _ w h fun b => (T.t _).reverse.comp (T.t b)
+  | attach w same h _ ih => exact add_disc _ ih _ w same h fun b => (T.t _).reverse.comp (T.t b)
 
 end
 end Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.EdgeAttach

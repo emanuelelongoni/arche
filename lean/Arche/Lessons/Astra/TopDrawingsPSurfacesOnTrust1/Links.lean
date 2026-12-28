@@ -3,7 +3,9 @@ import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.LinksEdges
 noncomputable section
 namespace Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Links
 open LinksLocal LinksRanks LinksEdges
-open Arche.Lessons.Singular.Space Arche.Lessons.Simplicial.Chains (Complex Face) Arche.Lessons.Simplicial.Components
+open Arche.Lessons.Singular.Space
+open Arche.Lessons.Simplicial.Chains (Complex Face)
+open Arche.Lessons.Simplicial.Components
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -19,14 +21,14 @@ def graph (L : Complex V) : SimpleGraph (Vertex L) where
 lemma neighbours (hv : ({v} : Finset V) ∈ K.faces) (w : V) :
     ({w} : Finset V) ∈ (link hv).faces ↔ v ≠ w ∧ ({v,w} : Finset V) ∈ K.faces := by
   change ({v} ∪ {w} ∈ K.faces ∧ ¬ ({v} : Finset V) ⊆ {w}) ↔ _
-  simp [and_comm]
+  simp [Finset.singleton_union,and_comm]
 
 lemma joins (hv : ({v} : Finset V) ∈ K.faces) (a b : Vertex (link hv)) :
     (graph (link hv)).Adj a b ↔ a ≠ b ∧ ({v,a.val,b.val} : Finset V) ∈ K.faces := by
   have ha := ((neighbours hv _).mp a.property).1
   have hb := ((neighbours hv _).mp b.property).1
   change (a ≠ b ∧ ({v} ∪ {a.val,b.val} ∈ K.faces ∧ ¬ ({v} : Finset V) ⊆ {a.val,b.val})) ↔ _
-  simp [ha,hb]
+  simp [Finset.singleton_union,ha,hb]
 
 lemma degree (h : Plane (sp K)) (hv : ({v} : Finset V) ∈ K.faces)
     (a : Vertex (link hv)) : ((graph (link hv)).neighborSet a).ncard = 2 := by
@@ -50,12 +52,12 @@ lemma degree (h : Plane (sp K)) (hv : ({v} : Finset V) ∈ K.faces)
   exact step4 h hav (by simp [ha])
 
 /-- A single cycle contains every vertex and every edge, with no chords. -/
-def Ring {A : Type} (G : SimpleGraph A) : Prop :=
+def IsRingGraph {A : Type} (G : SimpleGraph A) : Prop :=
   ∃ (a : A) (p : G.Walk a a), p.IsCycle ∧ p.toSubgraph.verts = Set.univ ∧
     ∀ x, p.toSubgraph.neighborSet x = G.neighborSet x
 
 theorem step5 (h : Plane (sp K)) (hv : ({v} : Finset V) ∈ K.faces) :
-    Ring (graph (link hv)) := by
+    IsRingGraph (graph (link hv)) := by
   let L := link hv
   let G := graph L
   obtain ⟨ss,⟨c⟩⟩ := LinksRanks.connected h hv (Finset.singleton_nonempty _)
@@ -126,8 +128,8 @@ theorem triangles (h : Plane (sp K)) {s : Finset V} (hs : s ∈ K.faces) (two : 
     ext t
     constructor
     · rintro ⟨ht,g,e⟩
-      obtain ⟨v,hv,nv⟩ := Finset.ssubset_iff_of_subset g |>.mp
-        (Finset.ssubset_of_subset_of_card_lt g (by omega))
+      obtain ⟨v,hv,nv⟩ := (Finset.ssubset_iff_of_subset g).mp
+        ⟨g,fun u => by have := Finset.card_le_card u; omega⟩
       have a : insert v s = t := Finset.eq_of_subset_of_card_le (Finset.insert_subset hv g)
         (by rw [Finset.card_insert_of_notMem nv,two,e])
       exact ⟨v,⟨nv,a.symm ▸ ht⟩,a⟩
@@ -140,22 +142,30 @@ theorem triangles (h : Plane (sp K)) {s : Finset V} (hs : s ∈ K.faces) (two : 
   rw [eq,inj.ncard_image]
   exact step4 h hs two
 
+lemma singular_border (R : Type) [Field R] (x : sp K) (k : ℕ) :
+    Nonempty (Local R x k ≃ₗ[R] Arche.Lessons.Singular.Chains.HRed R
+      (sp (border (s := supp x.val) (K := K) x.property (supp_ne x.val))) k) := by
+  let L := border (K := K) (s := supp x.val) x.property (supp_ne x.val)
+  have e := LinearEquiv.ofBijective _ (Arche.Lessons.Singular.Simplicial.step₂ (R := R) L k)
+  have d := LinearEquiv.ofBijective _ (Arche.Lessons.Singular.Chains.sub_bij_red (R := R) (sp L) k)
+  exact ⟨((step2 R x k).some.trans e).trans d.symm⟩
+
 /-- Local homology, purity, the number of incident triangles, the precise
 link graph and the face count in the order complex of a net. -/
 theorem certificate (K : Complex V) (h : Plane (sp K)) :
     (∀ (R : Type) [Field R] (x : sp K), Nonempty (Local R x 2 ≃ₗ[R] R) ∧
       ∀ k, k ≠ 2 → Subsingleton (Local R x k)) ∧
     (∀ (R : Type) [Field R] (x : sp K) (k : ℕ),
-      Nonempty (Local R x k ≃ₗ[R] Red R (border (s := supp x.val) (K := K) x.property
-        (supp_ne x.val)) k)) ∧
+      Nonempty (Local R x k ≃ₗ[R] Arche.Lessons.Singular.Chains.HRed R
+        (sp (border (s := supp x.val) (K := K) x.property (supp_ne x.val))) k)) ∧
     (∀ s ∈ K.faces, s.card ≤ 3 ∧ (s.Nonempty → ∃ t ∈ K.faces, s ⊆ t ∧ t.card = 3)) ∧
     (∀ s ∈ K.faces, s.card = 2 → {t | t ∈ K.faces ∧ s ⊆ t ∧ t.card = 3}.ncard = 2) ∧
     (∀ (v : V) (hv : ({v} : Finset V) ∈ K.faces),
       (∀ w, ({w} : Finset V) ∈ (link hv).faces ↔ v ≠ w ∧ ({v,w} : Finset V) ∈ K.faces) ∧
       (∀ a b, (graph (link hv)).Adj a b ↔ a ≠ b ∧ ({v,a.val,b.val} : Finset V) ∈ K.faces) ∧
-      Ring (graph (link hv))) ∧
+      IsRingGraph (graph (link hv))) ∧
     ∀ dim inc, Net K dim inc → ∀ e, dim e = 1 → {t | dim t = 2 ∧ inc e t}.ncard = 2 :=
-  ⟨fun R _ => step1 R h,fun R _ => step2 R,fun _ hs => ⟨bound h hs, step3 h hs⟩,
+  ⟨fun R _ => step1 R h,fun R _ => singular_border R,fun _ hs => ⟨bound h hs, step3 h hs⟩,
     fun _ hs => triangles h hs,fun _ hv => ⟨neighbours hv, joins hv, step5 h hv⟩,
     fun _ _ N => step6 h N⟩
 

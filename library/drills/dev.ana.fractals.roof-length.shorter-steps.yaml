@@ -1,0 +1,247 @@
+owner: dev.ana.fractals.roof-length.shorter-steps
+piles:
+- name: heights
+  title: Halve again
+  show: 1
+  place: after the part on the small copy
+  note: '*Only the middle is new.* A height that has been found stays as it is. Each halving asks for one mean value and
+    one addition, and the addition depends on the level alone.'
+  items:
+  - id: dev.ana.fractals.roof-length.shorter-steps/three-heights
+    marks:
+      purpose: height-by-halving
+      capability: apply
+      about:
+      - ana.fractals.roofs
+      needs: []
+      world: the ridge
+      load: 2
+      belief: The middle of the curve lies on the chord.
+    form: numbers
+    question: Let $s(u)$ be the distance from $u$ to the nearest whole number, and let $T(x) = s(x) + \frac12s(2x) + \frac14s(4x)
+      + \cdots$ So $T(0) = 0$ and $T(\frac12) = \frac12$. Calculate three more heights.
+    rows:
+    - $T(\frac14)$
+    - $T(\frac38)$
+    - $T(\frac5{16})$
+    answer:
+    - 1/2
+    - 5/8
+    - 5/8
+    explanation: '$[0, \frac12]$ is a cell of level $1$, so the curve passes $\frac14$ above the middle of the chord: $T(\frac14)
+      = \frac14 + \frac14 = \frac12$. The cell $[\frac14, \frac12]$ has the level $2$ and a flat chord at the height $\frac12$.
+      So $T(\frac38) = \frac12 + \frac18$. The cell $[\frac14, \frac38]$ has the level $3$. The middle of its chord has
+      the height $\frac9{16}$, and $\frac9{16} + \frac1{16} = \frac58$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: slopes
+  title: Left and right
+  show: 2
+  place: after the tool on roofs
+  note: '*Follow one cell down.* Every left half adds the change of its level, every right half takes it away. Which changes
+    are still to come decides what can happen in the end.'
+  items:
+  - id: dev.ana.fractals.roof-length.shorter-steps/four-quarters
+    marks:
+      purpose: slope-by-halving
+      capability: apply
+      about:
+      - ana.fractals.roofs
+      needs: []
+      world: a rough curve
+      load: 2
+      belief: The later changes of slope are smaller than the first because the roofs are lower.
+    form: numbers
+    question: Let $s(u)$ be the distance from $u$ to the nearest whole number, and let $f(x) = s(x) + \frac34s(2x) + \frac9{16}s(4x)
+      + \cdots$, so that each zigzag is $\frac34$ times as high as the one before. Find the slopes of the chords of the
+      graph over the first three quarters of $[0, 1]$.
+    rows:
+    - over $[0, \frac14]$
+    - over $[\frac14, \frac12]$
+    - over $[\frac12, \frac34]$
+    answer:
+    - 5/2
+    - -1/2
+    - 1/2
+    explanation: The first halving changes the slope $0$ by $1$, and the second one changes it by $2 \cdot \frac34 = \frac32$.
+      So the four slopes are $1 + \frac32$, $1 - \frac32$, $-1 + \frac32$ and $-1 - \frac32$. The roofs become lower, but
+      they become narrow even faster, so the changes grow.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.fractals.roof-length.shorter-steps/steepest-chord
+    marks:
+      purpose: sum-of-slope-changes
+      capability: apply
+      about:
+      - ana.fractals.roofs
+      needs: []
+      world: a smooth-looking curve
+      load: 2
+      belief: A curve with infinitely many corners has chords of any steepness.
+    form: numbers
+    question: Let $s(u)$ be the distance from $u$ to the nearest whole number, and let $f(x) = s(x) + \frac13s(2x) + \frac19s(4x)
+      + \cdots$ What is the least number $c$ such that no chord of the graph is steeper than $c$, that is, $|f(x) - f(y)|
+      \le c\,|x - y|$ for all $x$ and $y$?
+    answer: 3
+    explanation: The changes of the slope are $1, \frac23, \frac49, \dots$, and their sum is $\frac1{1 - 2/3} = 3$. No chord
+      is steeper, since the zigzag $\frac1{3^n}s(2^nx)$ has the slopes $\pm(\frac23)^n$. And the chord over $[0, \frac1{2^m}]$
+      has the slope $1 + \frac23 + \cdots + (\frac23)^{m - 1}$, which comes as near to $3$ as one likes.
+    lean:
+      status: open
+      scope: To be written.
+- name: length
+  title: Does it end?
+  show: 2
+  place: after the theorem on the length
+  note: '*Small additions, large total.* Both questions are about something that grows. Ask each time which number stays
+    bounded, and whether that is the number you want to know.'
+  items:
+  - id: dev.ana.fractals.roof-length.shorter-steps/shrinking-additions
+    marks:
+      purpose: shrinking-steps-unbounded
+      capability: recognise
+      about:
+      - ana.fractals.roof-length
+      needs: []
+      world: sequences
+      load: 1
+      belief: If the additions tend to zero, the total stays bounded.
+    form: choice
+    question: Let $a_1 < a_2 < a_3 < \cdots$ be numbers with $a_{n + 1} - a_n \to 0$. What follows?
+    options:
+    - The numbers $a_n$ stay below some bound.
+    - The numbers $a_n$ grow beyond every bound.
+    - Neither of the two follows.
+    notes:
+    - Try $a_n = \sqrt n$.
+    - Try $a_n = 1 - \frac1n$.
+    - ''
+    answer: 2
+    explanation: For $a_n = \sqrt n$ the additions are $\frac1{\sqrt{n + 1} + \sqrt n} \to 0$, and the numbers grow beyond
+      every bound. For $a_n = 1 - \frac1n$ the additions tend to $0$ too, and all numbers are below $1$. The metres up and
+      down on the ridge behave like the first example.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.fractals.roof-length.shorter-steps/squares-and-sizes
+    marks:
+      purpose: second-moment-not-enough
+      capability: recognise
+      about:
+      - ana.fractals.roof-length
+      needs: []
+      world: chance
+      load: 2
+      belief: If the average of the squares grows, the average size grows.
+    form: yesno
+    question: For every whole number $m \ge 1$ let $X_m$ be a random number with finitely many values, and let the average
+      of $X_m^2$ be $m$. Does it follow that the average of $|X_m|$ grows beyond all bounds?
+    answer: false
+    explanation: Let $X_m$ be $m$ or $-m$, each with probability $\frac1{2m}$, and $0$ otherwise. Then the average of $X_m^2$
+      is $m^2 \cdot \frac1m = m$, but the average of $|X_m|$ is $m \cdot \frac1m = 1$ for every $m$. If the average of $X_m^4$
+      is at most $3m^2$, it does follow. In this example it is $m^3$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.fractals.roof-length.shorter-steps/which-have-a-length
+    marks:
+      purpose: length-by-ratio
+      capability: recognise
+      about:
+      - ana.fractals.roof-length
+      needs: []
+      world: curves of roofs
+      load: 2
+      belief: A graph over an interval of finite length has a finite length.
+    form: choice
+    many: true
+    question: Let $s(u)$ be the distance from $u$ to the nearest whole number, and let $f_r(x) = s(x) + r\,s(2x) + r^2s(4x)
+      + \cdots$ For which of these numbers $r$ does the graph of $f_r$ over $[0, 1]$ have a finite length?
+    options:
+    - $r = \frac13$
+    - $r = \frac12$
+    - $r = \frac1{\sqrt2}$
+    - $r = \frac49$
+    notes:
+    - ''
+    - How much does each halving change the slope of a chord?
+    - How much does each halving change the slope of a chord?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: A halving of a cell of level $n$ changes the slope by $(2r)^n$. For $r = \frac13$ and $r = \frac49$ the
+      sum of all changes is finite, $3$ and $9$. So no chord is steeper than this, and the length is finite. For $r = \frac12$
+      and $r = \frac1{\sqrt2}$ no change is smaller than $1$, and the length is infinite.
+    lean:
+      status: open
+      scope: To be written.
+- name: squares
+  title: The exponent
+  show: 2
+  place: after the tool on squares
+  note: '*What does the exponent notice?* It compares the number of squares with powers of their side. Before you use the
+    formula, look where it was proved.'
+  items:
+  - id: dev.ana.fractals.roof-length.shorter-steps/three-dimensions
+    marks:
+      purpose: dimension-of-a-graph
+      capability: apply
+      about:
+      - ana.fractals.roof-dimension
+      needs: []
+      world: curves of roofs
+      load: 2
+      belief: The formula 2 + log r holds for every factor r.
+    form: numbers
+    question: Let $s(u)$ be the distance from $u$ to the nearest whole number, and let $f_r(x) = s(x) + r\,s(2x) + r^2s(4x)
+      + \cdots$ Find the box dimension of the graph of $f_r$ over $[0, 1]$ for three numbers $r$.
+    rows:
+    - $r = \frac1{\sqrt2}$
+    - $r = \frac12$
+    - $r = \frac14$
+    answer:
+    - 3/2
+    - '1'
+    - '1'
+    explanation: For $r \ge \frac12$ the dimension is $2 + \log_2r$. This gives $2 - \frac12$ and $2 - 1$. For $r = \frac14$
+      the same formula would give $0$. But a graph over $[0, 1]$ needs at least one square in each column, so its dimension
+      is at least $1$. Here no chord is steeper than $2$, and the dimension is $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.fractals.roof-length.shorter-steps/border-case
+    marks:
+      purpose: dimension-and-length
+      capability: recognise
+      about:
+      - ana.fractals.roof-dimension
+      needs: []
+      world: the ridge
+      load: 2
+      belief: A curve of dimension 1 has a finite length.
+    form: choice
+    many: true
+    question: Let $s(u)$ be the distance from $u$ to the nearest whole number, and let $T(x) = s(x) + \frac12s(2x) + \frac14s(4x)
+      + \cdots$ for $0 \le x \le 1$. Which statements about the graph of $T$ are true?
+    options:
+    - Its box dimension is $1$.
+    - Its length is finite.
+    - Its area is $0$.
+    - $T$ has a finite slope at some point.
+    notes:
+    - ''
+    - How do the metres up and down grow if the strides become shorter?
+    - ''
+    - By how much do the slopes of the chords over two nested cells differ?
+    answer:
+    - 0
+    - 2
+    explanation: One needs at least $2^n$ and at most $(n + 3)2^n$ squares of the side $\frac1{2^n}$. The factor $n + 3$
+      does not change the exponent, so the dimension is $1$, and the total area of the squares tends to $0$. But each halving
+      changes the slopes by $1$. So $T$ has a slope nowhere, and the length is infinite.
+    lean:
+      status: open
+      scope: To be written.

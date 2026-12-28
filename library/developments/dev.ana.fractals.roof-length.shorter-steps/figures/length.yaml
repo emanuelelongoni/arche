@@ -1,0 +1,40 @@
+# How the two proofs of the infinite length hang together (web/lib/proofmap.ts). A strut from below says that the statement above
+# uses the one below.
+alt: >-
+  Two proofs that no piece of the curve has a finite length, drawn as two stems. The left one counts: the slopes of the small chords are
+  all sums of signs, and their average size grows without bound. The right one uses that a continuous curve with a finite length has a
+  slope somewhere, while this curve has none. Both stand on the fact that a halving changes a slope by the n-th power of 2r, which is
+  at least 1.
+caption: 'Both proofs live on the same number: a halving changes the slope by $(2r)^n$. The first adds up all these changes. The second only needs that they do not tend to $0$.'
+height: {wide: 660, narrow: 760}
+ground: {wide: 510, narrow: 600}
+rooms:
+  goal:
+    text: 'No piece of the curve<br>has a finite length'
+    wide: [50, 54, 44, 80]
+    narrow: [50, 50, 72, 78]
+    tone: goal
+  count:
+    text: '**Tossing coins**<br>the average size of<br>the slopes grows<br>beyond all bounds'
+    wide: [22, 214, 33, 140]
+    narrow: [22, 218, 42, 160]
+  none:
+    text: '**No slope**<br>a curve with a length<br>has slopes, and<br>this one has none'
+    wide: [78, 214, 33, 140]
+    narrow: [77, 218, 43, 160]
+  halving:
+    text: 'each halving changes<br>a slope by $\pm(2r)^n$'
+    wide: [50, 392, 38, 88]
+    narrow: [50, 436, 72, 88]
+    tone: shared
+  ground:
+    text: 'over each cell the curve is its chord<br>plus a small copy of itself, and $2r \ge 1$'
+    wide: [50, 584, 60, 90]
+    narrow: [50, 680, 88, 110]
+    tone: ground
+struts:
+  - [count, goal, 14, -20]
+  - [none, goal, 14, 20]
+  - [halving, count, 12, -16]
+  - [halving, none, 12, 16]
+  - [ground, halving, 16, 0]

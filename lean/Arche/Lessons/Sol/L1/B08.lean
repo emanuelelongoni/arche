@@ -12,13 +12,16 @@ namespace Arche.Lessons.Sol.L1.B08
 theorem squareOfProduct :
     (let a : Equiv.Perm (Fin 3) := Equiv.swap 0 1
      let b : Equiv.Perm (Fin 3) := Equiv.swap 1 2
-     (a * b) ^ 2 = (a * b)⁻¹ ∧ a ^ 2 = 1 ∧ b ^ 2 = 1 ∧ a ^ 2 * b ^ 2 = 1 ∧
+     (a * b) 0 = 1 ∧ (a * b) 1 = 2 ∧ (a * b) 2 = 0 ∧
+      ((a * b) ^ 2) 0 = 2 ∧ ((a * b) ^ 2) 1 = 0 ∧ ((a * b) ^ 2) 2 = 1 ∧
+      (a * b) ^ 2 = (a * b)⁻¹ ∧ a ^ 2 = 1 ∧ b ^ 2 = 1 ∧ a ^ 2 * b ^ 2 = 1 ∧
        (a * b) ^ 2 ≠ a ^ 2 * b ^ 2) ∧
     (∀ (G : Type*) [Group G] (a b : G), (a * b) ^ 2 = a ^ 2 * b ^ 2 ↔ b * a = a * b) ∧
     ¬ (∀ (G : Type) [Group G] (a b : G), (a * b) ^ 2 = a ^ 2 * b ^ 2) := by
   have key : ((Equiv.swap (0 : Fin 3) 1) * Equiv.swap 1 2) ^ 2 ≠
       (Equiv.swap (0 : Fin 3) 1) ^ 2 * (Equiv.swap 1 2) ^ 2 := by decide
-  refine ⟨by decide, ?_, ?_⟩
+  refine ⟨⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide, by decide, key⟩, ?_, ?_⟩
   · intro G _ a b
     rw [pow_two, pow_two, pow_two]
     constructor

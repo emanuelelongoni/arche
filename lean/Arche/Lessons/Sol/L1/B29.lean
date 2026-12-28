@@ -626,8 +626,80 @@ theorem subgroups19 :
     (∀ S : Set ℂˣ, S.Nonempty → (∀ z ∈ S, ∃ n : ℕ, 0 < n ∧ z ^ n = 1) →
       (∀ x ∈ S, ∀ y ∈ S, x * y ∈ S) → ∃ H : Subgroup ℂˣ, (H : Set ℂˣ) = S) ∧
     (¬ ∀ S : Set (Equiv.Perm ℤ), S.Nonempty → (∀ x ∈ S, ∀ y ∈ S, x * y ∈ S) →
-      ∃ H : Subgroup (Equiv.Perm ℤ), (H : Set (Equiv.Perm ℤ)) = S) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+      ∃ H : Subgroup (Equiv.Perm ℤ), (H : Set (Equiv.Perm ℤ)) = S) ∧
+    (∀ x : ℚ, x ∈ Set.Ico (0 : ℚ) 1 → ∃ q : ℕ, 0 < q ∧ Int.fract ((q : ℚ) * x) = 0) ∧
+    (let D : Set ℚ := {x | x ∈ Set.Ico (0 : ℚ) 1 ∧ ∃ (m : ℤ) (j : ℕ), x = m / 2 ^ j};
+      D.Infinite ∧ D.Nonempty ∧ ∀ x ∈ D, ∀ y ∈ D, op1 x y ∈ D) ∧
+    (let P : Set ℚ := {x | 0 < x};
+      P.Nonempty ∧ (∀ x ∈ P, ∀ y ∈ P, x + y ∈ P) ∧ (0 : ℚ) ∉ P ∧
+        ¬ ∃ H : AddSubgroup ℚ, (H : Set ℚ) = P) ∧
+    (let T : Set (Equiv.Perm ℤ) := {f | ∃ k : ℤ, 0 < k ∧ f = Equiv.addRight k};
+      T.Nonempty ∧ (∀ x ∈ T, ∀ y ∈ T, x * y ∈ T) ∧ (1 : Equiv.Perm ℤ) ∉ T ∧
+        (Equiv.addRight (1 : ℤ))⁻¹ ∉ T ∧
+        ¬ ∃ H : Subgroup (Equiv.Perm ℤ), (H : Set (Equiv.Perm ℤ)) = T) := by
+  have pos : let P : Set ℚ := {x | 0 < x};
+      P.Nonempty ∧ (∀ x ∈ P, ∀ y ∈ P, x + y ∈ P) ∧ (0 : ℚ) ∉ P ∧
+        ¬ ∃ H : AddSubgroup ℚ, (H : Set ℚ) = P := by
+    intro P
+    refine ⟨⟨1, show (0 : ℚ) < 1 by norm_num⟩, fun x hx y hy => add_pos (α := ℚ) hx hy,
+      lt_irrefl (0 : ℚ), ?_⟩
+    rintro ⟨H, hH⟩
+    have h0 : (0 : ℚ) ∈ (H : Set ℚ) := H.zero_mem
+    rw [hH] at h0
+    exact lt_irrefl (0 : ℚ) h0
+  have shifts : let T : Set (Equiv.Perm ℤ) := {f | ∃ k : ℤ, 0 < k ∧ f = Equiv.addRight k};
+      T.Nonempty ∧ (∀ x ∈ T, ∀ y ∈ T, x * y ∈ T) ∧ (1 : Equiv.Perm ℤ) ∉ T ∧
+        (Equiv.addRight (1 : ℤ))⁻¹ ∉ T ∧
+        ¬ ∃ H : Subgroup (Equiv.Perm ℤ), (H : Set (Equiv.Perm ℤ)) = T := by
+    intro T
+    have one : (1 : Equiv.Perm ℤ) ∉ T := by
+      rintro ⟨k, hk, e⟩
+      have := congrArg (fun f : Equiv.Perm ℤ => f 0) e
+      simp at this
+      omega
+    refine ⟨⟨_, 1, by norm_num, rfl⟩, ?_, one, ?_, ?_⟩
+    · rintro _ ⟨k, hk, rfl⟩ _ ⟨l, hl, rfl⟩
+      refine ⟨l + k, by omega, ?_⟩
+      ext x
+      simp [add_assoc]
+    · rintro ⟨k, hk, e⟩
+      have := congrArg (fun f : Equiv.Perm ℤ => f (Equiv.addRight (1 : ℤ) 0)) e
+      simp at this
+      omega
+    · rintro ⟨H, hH⟩
+      have h1 : (1 : Equiv.Perm ℤ) ∈ (H : Set (Equiv.Perm ℤ)) := H.one_mem
+      rw [hH] at h1
+      exact one h1
+  have fin : ∀ x : ℚ, x ∈ Set.Ico (0 : ℚ) 1 → ∃ q : ℕ, 0 < q ∧ Int.fract ((q : ℚ) * x) = 0 := by
+    intro x _
+    refine ⟨x.den, x.den_pos, ?_⟩
+    rw [mul_comm, Rat.mul_den_eq_num, Int.fract_intCast]
+  have dyadic : let D : Set ℚ := {x | x ∈ Set.Ico (0 : ℚ) 1 ∧ ∃ (m : ℤ) (j : ℕ), x = m / 2 ^ j};
+      D.Infinite ∧ D.Nonempty ∧ ∀ x ∈ D, ∀ y ∈ D, op1 x y ∈ D := by
+    intro D
+    have mem : ∀ j : ℕ, (1 : ℚ) / 2 ^ (j + 1) ∈ D := by
+      intro j
+      refine ⟨⟨by positivity, ?_⟩, 1, j + 1, by norm_num⟩
+      rw [div_lt_one (by positivity)]
+      exact one_lt_pow₀ (by norm_num) (by omega)
+    refine ⟨?_, ⟨_, mem 0⟩, ?_⟩
+    · refine Set.infinite_of_injective_forall_mem (f := fun j : ℕ => (1 : ℚ) / 2 ^ (j + 1)) ?_ mem
+      intro a b h
+      simp only [one_div, inv_inj] at h
+      have := pow_right_injective₀ (M₀ := ℚ) (by norm_num) (by norm_num) h
+      omega
+    · rintro x ⟨⟨x0, x1⟩, m, j, hx⟩ y ⟨⟨y0, y1⟩, n, k, hy⟩
+      have hs : x + y = ((m * 2 ^ k + n * 2 ^ j : ℤ) : ℚ) / 2 ^ (j + k) := by
+        rw [hx, hy, pow_add, div_add_div _ _ (by positivity) (by positivity)]
+        push_cast; ring
+      unfold op1
+      split_ifs with h
+      · exact ⟨⟨by linarith, h⟩, _, _, hs⟩
+      · refine ⟨⟨by linarith, by linarith⟩, m * 2 ^ k + n * 2 ^ j - 2 ^ (j + k), j + k, ?_⟩
+        rw [hs, Int.cast_sub, sub_div]
+        push_cast
+        rw [div_self (by positivity : (2 : ℚ) ^ (j + k) ≠ 0)]
+  refine ⟨?_, ?_, ?_, ?_, fin, dyadic, pos, shifts⟩
   · intro S hS hne hcl
     have fr : ∀ x y : ℚ, x ∈ S → y ∈ S → op1 x y = Int.fract (x + y) := by
       intro x y hx hy
@@ -697,26 +769,12 @@ theorem subgroups19 :
       push_cast; ring
     simpa using this
   · intro h
-    obtain ⟨H, hH⟩ := h {x | 0 < x} ⟨1, by norm_num⟩ (fun x hx y hy => add_pos (α := ℚ) hx hy)
-    have h0 : (0 : ℚ) ∈ (H : Set ℚ) := H.zero_mem
-    rw [hH] at h0
-    exact lt_irrefl (0 : ℚ) h0
+    exact pos.2.2.2 (h _ pos.1 pos.2.1)
   · intro S hne hfo hcl
     exact subgroup_of_finOrder S hne
       (fun z hz => isOfFinOrder_iff_pow_eq_one.2 (hfo z hz)) hcl
   · intro h
-    let S : Set (Equiv.Perm ℤ) := {f | ∃ k : ℤ, 0 < k ∧ f = Equiv.addRight k}
-    obtain ⟨H, hH⟩ := h S ⟨_, 1, by norm_num, rfl⟩ (by
-      rintro _ ⟨k, hk, rfl⟩ _ ⟨l, hl, rfl⟩
-      refine ⟨l + k, by omega, ?_⟩
-      ext x
-      simp [add_assoc])
-    have h1 : (1 : Equiv.Perm ℤ) ∈ (H : Set (Equiv.Perm ℤ)) := H.one_mem
-    rw [hH] at h1
-    obtain ⟨k, hk, e⟩ := h1
-    have := congrArg (fun f : Equiv.Perm ℤ => f 0) e
-    simp at this
-    omega
+    exact shifts.2.2.2.2 (h _ shifts.1 shifts.2.1)
 
 /-! ### Subgroups 18 -/
 
@@ -1871,7 +1929,9 @@ theorem centraliserIsAbelian :
     (s ∈ C ∧ y ∈ C ∧ s * y = f ∧ y * s = f⁻¹ ∧ s * y ≠ y * s) ∧
     Nonempty (C ≃* DihedralGroup 4) ∧
     (∀ g ∈ C, g * x = x * g) ∧
-    (∀ (hx : x ∈ C), Subgroup.zpowers (⟨x, hx⟩ : C) ≤ Subgroup.center C) ∧
+    (∀ (G : Type u) [Group G] (w : G), ∀ hw : w ∈ Subgroup.centralizer ({w} : Set G),
+      Subgroup.zpowers (⟨w, hw⟩ : Subgroup.centralizer ({w} : Set G)) ≤
+        Subgroup.center (Subgroup.centralizer ({w} : Set G))) ∧
     ¬ (∀ (G : Type) [Group G] (x : G), x ∉ Subgroup.center G →
       ∀ a ∈ Subgroup.centralizer ({x} : Set G), ∀ b ∈ Subgroup.centralizer ({x} : Set G),
         a * b = b * a) := by
@@ -1925,10 +1985,10 @@ theorem centraliserIsAbelian :
   · intro g
     rw [isConj_iff]
     revert g; decide +kernel
-  · intro hx
+  · intro G _ w hw
     rw [Subgroup.zpowers_le, Subgroup.mem_center_iff]
     intro g
-    exact Subtype.ext ((memC g.1).1 g.2).symm
+    exact Subtype.ext (Subgroup.mem_centralizer_iff.1 g.2 w (Set.mem_singleton w)).symm
   · intro h
     exact noncomm (h _ x notc s sC y yC)
 

@@ -1,4 +1,5 @@
 import Mathlib
+import Arche.Lessons.Sol.L1.B38
 
 /-!
 Certificates for the worked solutions of exercises on cosets: index two (10 to 22) and index (01).
@@ -975,10 +976,46 @@ theorem ex17 :
 
 /-- x.grp.cosets.index-two.20.solution -/
 theorem ex20 (G : Type*) [Group G] [Finite G] :
+    -- for any group, finite or not, the subgroups of index two are those of the quotient by the
+    -- squares (the subspaces of codimension one); there can be infinitely many
+    ((∀ (V : Type*) [Group V], ∃ _ : (Subgroup.closure (Set.range fun x : V => x * x)).Normal,
+        let Q : Subgroup V := Subgroup.closure (Set.range fun x : V => x * x);
+        (∀ q : V ⧸ Q, q * q = 1) ∧
+        ∃ e : {H : Subgroup V // H.index = 2} ≃ {W : Subgroup (V ⧸ Q) // W.index = 2},
+          ∀ H, (e H).1 = H.1.map (QuotientGroup.mk' Q)) ∧
+      Infinite {H : Subgroup ℚˣ // H.index = 2}) ∧
     let Q : Subgroup G := Subgroup.closure (Set.range fun x : G => x * x);
     (∃ _ : Q.Normal, (∀ q : G ⧸ Q, q * q = 1) ∧ ∀ a b : G ⧸ Q, a * b = b * a) ∧
     (∃ k : ℕ, Q.index = 2 ^ k ∧ Nat.card {H : Subgroup G // H.index = 2} = 2 ^ k - 1) ∧
     ((∃ H : Subgroup G, H.index = 2) ↔ Q ≠ ⊤) := by
+  refine ⟨⟨fun V _ => ?_, ?_⟩, ?_⟩
+  · have hn : (Subgroup.closure (Set.range fun x : V => x * x)).Normal :=
+      normal_of_squares _ (fun x => Subgroup.subset_closure ⟨x, rfl⟩)
+    refine ⟨hn, ?_⟩
+    intro Q
+    haveI : Q.Normal := hn
+    have hsq : ∀ q : V ⧸ Q, q * q = 1 := by
+      intro q
+      induction q using QuotientGroup.induction_on with
+      | _ x =>
+        rw [← QuotientGroup.mk_mul, QuotientGroup.eq_one_iff]
+        exact Subgroup.subset_closure ⟨x, rfl⟩
+    have le : ∀ H : Subgroup V, H.index = 2 → Q ≤ H := fun H h => sq_le_of_index_two H h
+    have ker : ∀ H : Subgroup V, H.index = 2 →
+        (H.map (QuotientGroup.mk' Q)).comap (QuotientGroup.mk' Q) = H := by
+      intro H h
+      rw [Subgroup.comap_map_eq, QuotientGroup.ker_mk']
+      exact sup_eq_left.mpr (le H h)
+    have sur := QuotientGroup.mk'_surjective Q
+    refine ⟨hsq, ⟨fun H => ⟨H.1.map (QuotientGroup.mk' Q), ?_⟩,
+      fun W => ⟨W.1.comap (QuotientGroup.mk' Q), ?_⟩, fun H => ?_, fun W => ?_⟩, fun H => rfl⟩
+    · rw [← Subgroup.index_comap_of_surjective _ sur, ker _ H.2]
+      exact H.2
+    · rw [Subgroup.index_comap_of_surjective _ sur]
+      exact W.2
+    · exact Subtype.ext (ker _ H.2)
+    · exact Subtype.ext (Subgroup.map_comap_eq_self_of_surjective sur _)
+  · exact Arche.Lessons.Sol.L1.B38.index_two_07.2.2.2.2.2.to_subtype
   intro Q
   have hQ : Q = Sq G := rfl
   haveI hn : Q.Normal := (general_count G).1
@@ -1092,7 +1129,7 @@ theorem ex18 :
   case _ => exact count_of 3 (by decide +kernel) (by decide +kernel)
   case _ => exact count_of 3 (by decide +kernel) (by decide +kernel)
   case _ => exact count_of 7 (by decide +kernel) (by decide +kernel)
-  · obtain ⟨_, ⟨k, hk, hc⟩, _⟩ := ex20 G
+  · obtain ⟨-, -, ⟨k, hk, hc⟩, -⟩ := ex20.{0, 0} G
     exact ⟨k, hk, hc⟩
   · have mH := fun a b => Subgroup.mul_mem_iff_of_index_two hH (a := a) (b := b)
     have mK := fun a b => Subgroup.mul_mem_iff_of_index_two hK (a := a) (b := b)
@@ -1273,6 +1310,13 @@ theorem ex18 :
 
 /-- x.grp.cosets.index-two.19.solution -/
 theorem ex19 :
+    -- (c): N is normal in H and not in D4, and only the trivial normal subgroup of D4 lies in N
+    (∃ H N : Subgroup (DihedralGroup 4),
+      (H : Set (DihedralGroup 4)) = {1, .r 2, .sr 0, .sr 2} ∧
+      (N : Set (DihedralGroup 4)) = {1, .sr 0} ∧
+      (∀ a ∈ H, ∀ b ∈ H, a * b = b * a) ∧ H.index = 2 ∧ N ≤ H ∧ (N.subgroupOf H).Normal ∧
+      ((N.map (MulAut.conj (.r 1 : DihedralGroup 4)).toMonoidHom).subgroupOf H).Normal ∧
+      ¬ N.Normal ∧ N.normalCore = ⊥) ∧
     (∀ (G : Type*) [Group G] (H N : Subgroup G), H.index = 2 → N ≤ H → (N.subgroupOf H).Normal →
       ∀ g ∉ H,
         let N' := N.map (MulAut.conj g).toMonoidHom;
@@ -1282,6 +1326,62 @@ theorem ex19 :
       let N : Finset (DihedralGroup 4) := {1, .sr 0};
       let N' := N.image (fun x => .r 1 * x * (.r 1)⁻¹);
       (↑N ⊆ H) ∧ N' = {1, .sr 2} ∧ N ∩ N' = {1}) := by
+  refine ⟨?_, ?_⟩
+  · let H : Subgroup (DihedralGroup 4) :=
+      { carrier := {1, .r 2, .sr 0, .sr 2}
+        one_mem' := Or.inl rfl
+        mul_mem' := by
+          rintro a b (rfl | rfl | rfl | rfl) (rfl | rfl | rfl | rfl) <;>
+            simp only [Set.mem_insert_iff, Set.mem_singleton_iff] <;> decide
+        inv_mem' := by
+          rintro a (rfl | rfl | rfl | rfl) <;>
+            simp only [Set.mem_insert_iff, Set.mem_singleton_iff] <;> decide }
+    let N : Subgroup (DihedralGroup 4) :=
+      { carrier := {1, .sr 0}
+        one_mem' := Or.inl rfl
+        mul_mem' := by
+          rintro a b (rfl | rfl) (rfl | rfl) <;>
+            simp only [Set.mem_insert_iff, Set.mem_singleton_iff] <;> decide
+        inv_mem' := by
+          rintro a (rfl | rfl) <;>
+            simp only [Set.mem_insert_iff, Set.mem_singleton_iff] <;> decide }
+    have comm : ∀ a ∈ H, ∀ b ∈ H, a * b = b * a := by
+      rintro a (rfl | rfl | rfl | rfl) b (rfl | rfl | rfl | rfl) <;> decide
+    have nrm : ∀ M : Subgroup (DihedralGroup 4), (M.subgroupOf H).Normal := by
+      intro M
+      refine ⟨fun a ha b => ?_⟩
+      have e : b * a * b⁻¹ = a := by
+        have := comm b b.2 a a.2
+        apply Subtype.ext
+        change (b : DihedralGroup 4) * a * (b : DihedralGroup 4)⁻¹ = a
+        rw [this, mul_inv_cancel_right]
+      rwa [e]
+    have idx : H.index = 2 := by
+      have c4 : Nat.card H = 4 := by
+        change Nat.card (H : Set (DihedralGroup 4)) = 4
+        have : (H : Set (DihedralGroup 4)) =
+            (({1, .r 2, .sr 0, .sr 2} : Finset (DihedralGroup 4)) : Set (DihedralGroup 4)) := by
+          change ({1, .r 2, .sr 0, .sr 2} : Set (DihedralGroup 4)) = _
+          simp
+        rw [this, Nat.card_coe_set_eq, Set.ncard_coe_finset]
+        decide
+      have := H.card_mul_index
+      rw [c4, DihedralGroup.nat_card] at this
+      omega
+    have NH : N ≤ H := by
+      rintro x (rfl | rfl)
+      exacts [Or.inl rfl, Or.inr (Or.inr (Or.inl rfl))]
+    have conj : (.r 1 : DihedralGroup 4) * .sr 0 * (.r 1)⁻¹ ∉ N := by
+      change ¬ (_ = 1 ∨ _ = DihedralGroup.sr 0)
+      decide
+    have nn : ¬ N.Normal := fun h => conj (h.conj_mem _ (Or.inr rfl) _)
+    refine ⟨H, N, rfl, rfl, comm, idx, NH, nrm N, nrm _, nn, ?_⟩
+    rw [eq_bot_iff]
+    intro x hx
+    have h1 : x ∈ N := N.normalCore_le hx
+    rcases h1 with rfl | rfl
+    · exact one_mem _
+    · exact absurd (hx (.r 1)) conj
   refine ⟨fun G _ H N hH hNH hN g hg => ?_, ?_⟩
   swap
   · intro H N N'
@@ -1361,6 +1461,13 @@ theorem ex19 :
 
 /-- x.grp.cosets.index-two.21.solution -/
 theorem ex21 :
+    -- (b), the witness: the stabiliser of the last of n ≥ 3 points (a the first, b the second)
+    (∀ (n : ℕ) (a b c : Fin n), a ≠ b → a ≠ c → b ≠ c →
+      (MulAction.stabilizer (Perm (Fin n)) c).map (MulAut.conj (swap a c)).toMonoidHom
+          = MulAction.stabilizer (Perm (Fin n)) a ∧
+      swap b c ∈ MulAction.stabilizer (Perm (Fin n)) a ∧
+      swap b c ∉ MulAction.stabilizer (Perm (Fin n)) c ∧
+      ¬ (MulAction.stabilizer (Perm (Fin n)) c).Normal) ∧
     -- (a)
     (let K : Subgroup (Perm (Fin 3)) := Subgroup.zpowers (swap 0 1);
       let g : Perm (Fin 3) := swap 0 2;
@@ -1392,6 +1499,25 @@ theorem ex21 :
       K.normalCore.relIndex K = 1 ∧ K.Normal) ∧
     (∀ (G : Type*) [Group G] (K : Subgroup G),
       (∃ g : G, ∀ x : G, x ∉ K ↔ g⁻¹ * x ∈ K) ↔ K.index = 2) := by
+  refine ⟨fun n a b c hab hac hbc => ?_, ?_⟩
+  · have e : (MulAction.stabilizer (Perm (Fin n)) c).map (MulAut.conj (swap a c)).toMonoidHom
+        = MulAction.stabilizer (Perm (Fin n)) a := by
+      ext y
+      rw [Subgroup.mem_map_equiv, MulAut.conj_symm_apply, MulAction.mem_stabilizer_iff,
+        MulAction.mem_stabilizer_iff, swap_inv]
+      simp only [Perm.smul_def, Perm.mul_apply, swap_apply_right]
+      rw [swap_apply_eq_iff, swap_apply_right]
+    have m : swap b c ∈ MulAction.stabilizer (Perm (Fin n)) a := by
+      rw [MulAction.mem_stabilizer_iff, Perm.smul_def, swap_apply_of_ne_of_ne hab hac]
+    have nm : swap b c ∉ MulAction.stabilizer (Perm (Fin n)) c := by
+      rw [MulAction.mem_stabilizer_iff, Perm.smul_def, swap_apply_right]
+      exact hbc
+    refine ⟨e, m, nm, fun h => nm ?_⟩
+    have : (MulAction.stabilizer (Perm (Fin n)) c).map (MulAut.conj (swap a c)).toMonoidHom
+        ≤ MulAction.stabilizer (Perm (Fin n)) c := by
+      rintro y ⟨x, hx, rfl⟩
+      exact h.conj_mem x hx (swap a c)
+    exact this (e ▸ m)
   have stab : ∀ (n : ℕ) (i : Fin n),
       Nat.card (MulAction.stabilizer (Perm (Fin n)) i) = (n - 1).factorial ∧
       (MulAction.stabilizer (Perm (Fin n)) i).index = n := by

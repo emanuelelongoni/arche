@@ -679,23 +679,31 @@ theorem relation_forces_b80 :
 /-- Atom `x.grp.foundations.exponents.09.solution`. -/
 theorem order_the_lines :
     (∀ (G : Type*) [Group G] (a b : G) (n : ℤ),
-      (a * b) ^ n = a ^ n * b ^ n →
-      (a * b) ^ (n + 1) = a ^ (n + 1) * b ^ (n + 1) →
-      (a * b) ^ (n + 2) = a ^ (n + 2) * b ^ (n + 2) →
-      -- E
-      (a * b) ^ (n + 1) = a ^ n * b ^ n * (a * b) ∧
-      -- B
-      (a * b) ^ (n + 1) = a ^ n * a * b ^ n * b ∧
-      -- G
-      b ^ n * a = a * b ^ n ∧
-      -- C
-      b ^ (n + 1) * a = a * b ^ (n + 1) ∧
-      -- F
-      (b ^ n * (b * a) = b ^ (n + 1) * a ∧ b ^ (n + 1) * a = a * b ^ (n + 1) ∧
+      let law : ℤ → Prop := fun k => (a * b) ^ k = a ^ k * b ^ k;
+      let E : ℤ → Prop := fun k => (a * b) ^ (k + 1) = a ^ k * b ^ k * (a * b);
+      let B : ℤ → Prop := fun k => (a * b) ^ (k + 1) = a ^ k * a * b ^ k * b;
+      let Gl : ℤ → Prop := fun k => b ^ k * a = a * b ^ k;
+      let C : Prop := b ^ (n + 1) * a = a * b ^ (n + 1);
+      let F : Prop := b ^ n * (b * a) = b ^ (n + 1) * a ∧ b ^ (n + 1) * a = a * b ^ (n + 1) ∧
         a * b ^ (n + 1) = a * b ^ n * b ∧ a * b ^ n * b = b ^ n * a * b ∧
-        b ^ n * a * b = b ^ n * (a * b)) ∧
-      -- A
-      b * a = a * b) ∧
+        b ^ n * a * b = b ^ n * (a * b);
+      law n → law (n + 1) → law (n + 2) →
+      -- E, from the law at n
+      (law n → E n) ∧
+      -- B, from the law at n + 1
+      (law (n + 1) → B n) ∧
+      -- G, from E and B
+      (E n → B n → Gl n) ∧
+      -- C: the lines E, B, G with n + 1 in place of n
+      (law (n + 1) → E (n + 1)) ∧ (law (n + 2) → B (n + 1)) ∧ (E (n + 1) → B (n + 1) → C) ∧
+      -- F, from C and G
+      (C → Gl n → F) ∧
+      -- A, from F
+      (F → b * a = a * b)) ∧
+    -- for n = 1 the lines E, B, H make a proof
+    (∀ (G : Type*) [Group G] (a b : G),
+      (a * b) ^ (1 + 1 : ℤ) = a ^ (1 : ℤ) * b ^ (1 : ℤ) * (a * b) →
+      (a * b) ^ (1 + 1 : ℤ) = a ^ (1 : ℤ) * a * b ^ (1 : ℤ) * b → a * b = b * a) ∧
     -- the inference of D holds for n = 1 and n = -1
     (∀ (G : Type*) [Group G] (a b : G), Commute (b ^ (1 : ℤ)) a → Commute b a) ∧
     (∀ (G : Type*) [Group G] (a b : G), Commute (b ^ (-1 : ℤ)) a → Commute b a) ∧
@@ -712,32 +720,38 @@ theorem order_the_lines :
   have nc : ∃ a b : Equiv.Perm (Fin 3), a * b ≠ b * a ∧ b ^ 2 = 1 :=
     ⟨finRotate 3, Equiv.swap 0 1, by decide, by decide⟩
   obtain ⟨a0, b0, hne, hb2⟩ := nc
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro G _ a b n h0 h1 h2
-    have step : ∀ k : ℤ, (a * b) ^ k = a ^ k * b ^ k →
-        (a * b) ^ (k + 1) = a ^ (k + 1) * b ^ (k + 1) →
-        (a * b) ^ (k + 1) = a ^ k * b ^ k * (a * b) ∧
-        (a * b) ^ (k + 1) = a ^ k * a * b ^ k * b ∧ b ^ k * a = a * b ^ k := by
-      intro k hk hk1
-      have E : (a * b) ^ (k + 1) = a ^ k * b ^ k * (a * b) := by rw [zpow_add_one, hk]
-      have B : (a * b) ^ (k + 1) = a ^ k * a * b ^ k * b := by
-        rw [hk1, zpow_add_one, zpow_add_one]; group
-      refine ⟨E, B, ?_⟩
-      have h := E.symm.trans B
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro G _ a b n law E B Gl C F h0 h1 h2
+    have pE : ∀ k : ℤ, law k → E k := fun k hk => by
+      show (a * b) ^ (k + 1) = _
+      rw [zpow_add_one, hk]
+    have pB : ∀ k : ℤ, law (k + 1) → B k := fun k hk1 => by
+      show (a * b) ^ (k + 1) = _
+      rw [hk1, zpow_add_one, zpow_add_one]; group
+    have pG : ∀ k : ℤ, E k → B k → Gl k := fun k e f => by
+      have h := e.symm.trans f
       rw [← mul_assoc] at h
       have h' := mul_right_cancel h
       rw [mul_assoc, mul_assoc] at h'
       exact mul_left_cancel h'
-    obtain ⟨E, B, Gl⟩ := step n h0 h1
-    have h2' : (a * b) ^ (n + 1 + 1) = a ^ (n + 1 + 1) * b ^ (n + 1 + 1) := by
+    have h2' : law (n + 1 + 1) := by
+      show (a * b) ^ (n + 1 + 1) = a ^ (n + 1 + 1) * b ^ (n + 1 + 1)
       rw [add_assoc]; exact h2
-    obtain ⟨_, _, C⟩ := step (n + 1) h1 h2'
     have F1 : b ^ n * (b * a) = b ^ (n + 1) * a := by rw [zpow_add_one, mul_assoc]
     have F3 : a * b ^ (n + 1) = a * b ^ n * b := by rw [zpow_add_one, mul_assoc]
-    have F4 : a * b ^ n * b = b ^ n * a * b := by rw [Gl]
     have F5 : b ^ n * a * b = b ^ n * (a * b) := mul_assoc _ _ _
-    refine ⟨E, B, Gl, C, ⟨F1, C, F3, F4, F5⟩, ?_⟩
-    exact mul_left_cancel (F1.trans (C.trans (F3.trans (F4.trans F5))))
+    refine ⟨pE n, pB n, pG n, pE (n + 1), fun _ => pB (n + 1) h2', pG (n + 1),
+      fun c g => ⟨F1, c, F3, by rw [show b ^ n * a = a * b ^ n from g], F5⟩, fun f => ?_⟩
+    obtain ⟨f1, f2, f3, f4, f5⟩ := f
+    exact mul_left_cancel (f1.trans (f2.trans (f3.trans (f4.trans f5))))
+  · intro G _ a b e f
+    have h := e.symm.trans f
+    simp only [zpow_one] at h
+    rw [← mul_assoc] at h
+    have h' := mul_right_cancel h
+    rw [mul_assoc, mul_assoc] at h'
+    have h'' : b * a = a * b := mul_left_cancel h'
+    exact h''.symm
   · intro G _ a b h
     rwa [zpow_one] at h
   · intro G _ a b h

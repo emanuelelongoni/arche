@@ -349,7 +349,9 @@ theorem count_powers_that_recover {G : Type*} [Group G] (g : G) :
       {k : ℕ | k < 12 ∧ g ∈ Subgroup.zpowers (g ^ k)}.ncard = 4) ∧
     (orderOf g = 18 → {k : ℕ | k < 18 ∧ g ∈ Subgroup.zpowers (g ^ k)} = {1, 5, 7, 11, 13, 17} ∧
       {k : ℕ | k < 18 ∧ g ∈ Subgroup.zpowers (g ^ k)}.ncard = 6) ∧
-    (orderOf g = 30 → {k : ℕ | k < 30 ∧ g ∈ Subgroup.zpowers (g ^ k)}.ncard = 8) ∧
+    (orderOf g = 30 → {k : ℕ | k < 30 ∧ g ∈ Subgroup.zpowers (g ^ k)} =
+        {1, 7, 11, 13, 17, 19, 23, 29} ∧
+      {k : ℕ | k < 30 ∧ g ∈ Subgroup.zpowers (g ^ k)}.ncard = 8) ∧
     (orderOf g = 100 → {k : ℕ | k < 100 ∧ g ∈ Subgroup.zpowers (g ^ k)}.ncard = 40) := by
   have main : ∀ n : ℕ, orderOf g = n → n ≠ 0 → ∀ k : ℕ,
       (g ∈ Subgroup.zpowers (g ^ k) ↔ Nat.Coprime n k) := by
@@ -372,7 +374,11 @@ theorem count_powers_that_recover {G : Type*} [Group G] (g : G) :
     have e : (Finset.range 18).filter (Nat.Coprime 18) = {1, 5, 7, 11, 13, 17} := by decide
     rw [e]
     exact ⟨by simp, by decide⟩
-  · rw [set_eq 30 h (by norm_num), Set.ncard_coe_finset]; decide
+  · rw [set_eq 30 h (by norm_num), Set.ncard_coe_finset]
+    have e : (Finset.range 30).filter (Nat.Coprime 30) = {1, 7, 11, 13, 17, 19, 23, 29} := by
+      decide
+    rw [e]
+    exact ⟨by simp, by decide⟩
   · rw [set_eq 100 h (by norm_num), Set.ncard_coe_finset]; decide
 
 lemma zmod_orderOf_ofAdd_one (n : ℕ) : orderOf (Multiplicative.ofAdd (1 : ZMod n)) = n := by
@@ -477,9 +483,28 @@ theorem order_of_power_true_false :
 /-- x.grp.foundations.order-of-power.05.solution -/
 theorem infinite_order_recover {G : Type*} [Group G] (g : G) (hg : ¬ IsOfFinOrder g) (k : ℤ) :
     (g ∈ Subgroup.zpowers (g ^ k) ↔ k = 1 ∨ k = -1) ∧
-    (k ≠ 0 → ¬ IsOfFinOrder (g ^ k)) := by
+    (k ≠ 0 → ¬ IsOfFinOrder (g ^ k)) ∧
+    -- line E, from line C
+    (∀ m : ℤ, g = (g ^ k) ^ m → g ^ (k * m) = g ∧ g ^ (k * m - 1) = 1) ∧
+    -- line D, from line E and the infinite order of g
+    (∀ m : ℤ, g ^ (k * m - 1) = 1 → k * m - 1 = 0) ∧
+    -- line A, from line D
+    (∀ m : ℤ, k * m - 1 = 0 → k * m = 1 ∧ (k = 1 ∨ k = -1)) ∧
+    -- line G, which uses none of the lines above
+    ((k = 1 → g = (g ^ k) ^ (1 : ℤ)) ∧ (k = -1 → g = (g ^ k) ^ (-1 : ℤ))) := by
   have inj := injective_zpow_iff_not_isOfFinOrder.2 hg
-  refine ⟨⟨?_, ?_⟩, ?_⟩
+  refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  rotate_left 3
+  · intro m hm
+    have h1 : g ^ (k * m) = g := by rw [zpow_mul]; exact hm.symm
+    exact ⟨h1, by rw [zpow_sub, h1, zpow_one, mul_inv_cancel]⟩
+  · intro m hm
+    exact inj (by simpa using hm)
+  · intro m hm
+    have h1 : k * m = 1 := by omega
+    exact ⟨h1, Int.eq_one_or_neg_one_of_mul_eq_one h1⟩
+  · rintro rfl; simp
+  · rintro rfl; simp
   · rintro ⟨m, hm⟩
     have h1 : g ^ (k * m) = g ^ (1 : ℤ) := by
       rw [zpow_mul, zpow_one]; exact hm
@@ -582,8 +607,33 @@ theorem orders_of_roots_of_unity :
       k ∈ ({1, 5, 7, 11} : Finset ℕ))) ∧
     (orderOf (exp (2 * Real.pi * I * 14 / 35)) = 5 ∧
       orderOf (exp (-(2 * Real.pi * I * 6 / 8))) = 4) ∧
-    ({z : ℂ | z ^ 18 = 1 ∧ z ^ 12 = 1}.ncard = 6) := by
-  refine ⟨fun n hn k => order_root n (by omega) k, ?_, ⟨?_, ?_⟩, ?_⟩
+    ({z : ℂ | z ^ 18 = 1 ∧ z ^ 12 = 1}.ncard = 6) ∧
+    ({z : ℂ | z ^ 18 = 1} = {z : ℂ | ∃ j < 18, z = exp (2 * Real.pi * I / 18) ^ j} ∧
+      exp (2 * Real.pi * I / 18) ^ 3 = exp (2 * Real.pi * I / 6) ∧
+      {z : ℂ | z ^ 18 = 1 ∧ z ^ 12 = 1} = {z : ℂ | ∃ j : ℕ, z = exp (2 * Real.pi * I / 6) ^ j} ∧
+      {z : ℂ | z ^ 18 = 1 ∧ z ^ 12 = 1} = {z : ℂ | z ^ 6 = 1}) := by
+  have h6 : {z : ℂ | z ^ 18 = 1 ∧ z ^ 12 = 1} = {z : ℂ | z ^ 6 = 1} := by
+    ext z
+    constructor
+    · rintro ⟨h1, h2⟩
+      change z ^ 6 = 1
+      rwa [show 18 = 12 + 6 from rfl, pow_add, h2, one_mul] at h1
+    · intro h
+      change z ^ 6 = 1 at h
+      exact ⟨by rw [show 18 = 6 * 3 from rfl, pow_mul, h, one_pow],
+        by rw [show 12 = 6 * 2 from rfl, pow_mul, h, one_pow]⟩
+  have roots : ∀ n : ℕ, n ≠ 0 → ∀ z : ℂ,
+      z ^ n = 1 ↔ ∃ j < n, z = exp (2 * Real.pi * I / n) ^ j := by
+    intro n hn z
+    have hz := isPrimitiveRoot_exp n hn
+    have : NeZero n := ⟨hn⟩
+    constructor
+    · intro h
+      obtain ⟨j, hj, e⟩ := hz.eq_pow_of_pow_eq_one h
+      exact ⟨j, hj, e.symm⟩
+    · rintro ⟨j, -, e⟩
+      rw [e, pow_right_comm, hz.pow_eq_one, one_pow]
+  refine ⟨fun n hn k => order_root n (by omega) k, ?_, ⟨?_, ?_⟩, ?_, ?_, ?_, ?_, h6⟩
   · intro k hk
     rw [order_root 12 (by norm_num) k, Int.gcd_natCast_natCast]
     revert k; decide
@@ -606,6 +656,17 @@ theorem orders_of_roots_of_unity :
           by rw [show 12 = 6 * 2 from rfl, pow_mul, h, one_pow]⟩
     rw [hset, Set.ncard_coe_finset]
     exact (isPrimitiveRoot_exp 6 (by norm_num)).card_nthRootsFinset
+  · ext z
+    exact roots 18 (by norm_num) z
+  · rw [← exp_natCast_mul]; congr 1; push_cast; ring
+  · rw [h6]
+    ext z
+    refine (roots 6 (by norm_num) z).trans ⟨fun ⟨j, _, e⟩ => ⟨j, e⟩, fun ⟨j, e⟩ => ?_⟩
+    refine (roots 6 (by norm_num) z).1 ?_
+    have h1 : exp (2 * Real.pi * I / (6 : ℕ)) ^ 6 = 1 :=
+      (isPrimitiveRoot_exp 6 (by norm_num)).pow_eq_one
+    push_cast at h1
+    rw [e, pow_right_comm, h1, one_pow]
 
 /-! ### The elements of a given order among the powers -/
 
@@ -778,7 +839,9 @@ theorem prime_order_elements (p : ℕ) (hp : p.Prime) :
       orderOf (g ^ (orderOf g / p)) = p) ∧
     (∀ (G : Type*) [Group G] [Finite G] [Nontrivial G], ∃ x : G, (orderOf x).Prime) ∧
     (∀ (G : Type*) [Group G] (g : G), g ≠ 1 → IsOfFinOrder g → ∃ x : G, (orderOf x).Prime) ∧
-    (Nontrivial (Multiplicative ℤ) ∧ ∀ x : Multiplicative ℤ, ¬ (orderOf x).Prime) := by
+    (Nontrivial (Multiplicative ℤ) ∧
+      (∀ x : Multiplicative ℤ, x ≠ 1 → ¬ IsOfFinOrder x ∧ orderOf x = 0) ∧
+      ∀ x : Multiplicative ℤ, ¬ (orderOf x).Prime) := by
   refine ⟨?_, ?_, ?_, fun G _ g => exists_prime_order g, inferInstance, ?_⟩
   · intro G _ g h0
     have hfin : IsOfFinOrder g := orderOf_pos_iff.1 (by omega)
@@ -794,18 +857,21 @@ theorem prime_order_elements (p : ℕ) (hp : p.Prime) :
   · intro G _ _ _
     obtain ⟨g, hg⟩ := exists_ne (1 : G)
     exact exists_prime_order g hg (isOfFinOrder_of_finite g)
-  · intro x hx
-    have hfin : IsOfFinOrder x := orderOf_pos_iff.1 hx.pos
-    obtain ⟨n, hn, h⟩ := isOfFinOrder_iff_pow_eq_one.1 hfin
-    have h' : (n : ℤ) * Multiplicative.toAdd x = 0 := by
-      have := congrArg Multiplicative.toAdd h
-      simpa using this
-    have : x = 1 := by
+  · have inf : ∀ x : Multiplicative ℤ, x ≠ 1 → ¬ IsOfFinOrder x := by
+      intro x hx hfin
+      obtain ⟨n, hn, h⟩ := isOfFinOrder_iff_pow_eq_one.1 hfin
+      have h' : (n : ℤ) * Multiplicative.toAdd x = 0 := by
+        have := congrArg Multiplicative.toAdd h
+        simpa using this
+      apply hx
       rcases mul_eq_zero.1 h' with h | h
       · omega
       · exact Multiplicative.toAdd.injective (by simpa using h)
-    rw [this, orderOf_one] at hx
-    exact Nat.not_prime_one hx
+    refine ⟨fun x hx => ⟨inf x hx, orderOf_eq_zero (inf x hx)⟩, fun x hx => ?_⟩
+    by_cases h : x = 1
+    · rw [h, orderOf_one] at hx
+      exact Nat.not_prime_one hx
+    · exact inf x h (orderOf_pos_iff.1 hx.pos)
 
 /-! ### The missing step in the proof that the order divides the order of the group -/
 

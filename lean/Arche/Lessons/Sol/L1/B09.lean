@@ -367,8 +367,9 @@ theorem totient_not_injective :
     Nat.totient 3 = 2 ∧ Nat.totient 4 = 2 ∧ Nat.totient 6 = 2 ∧
     (∀ n : ℕ, Odd n → Nat.gcd 2 n = 1 ∧ Nat.totient (2 * n) = Nat.totient 2 * Nat.totient n ∧
       Nat.totient (2 * n) = Nat.totient n) ∧
-    (¬ ∀ m n : ℕ, 1 ≤ m → 1 ≤ n → Nat.totient m = Nat.totient n → m = n) := by
-  refine ⟨by decide, by decide, by decide, by decide, by decide, ?_, ?_⟩
+    (¬ ∀ m n : ℕ, 1 ≤ m → 1 ≤ n → Nat.totient m = Nat.totient n → m = n) ∧
+    (∀ m n : ℕ, 1 ≤ m → m < n → Nat.totient m = Nat.totient n → 2 ≤ n) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, ?_, ?_, fun m n hm hmn _ => by omega⟩
   · intro n hn
     have h : Nat.Coprime 2 n := Nat.coprime_two_left.2 hn
     have h2 : Nat.totient 2 = 1 := by decide

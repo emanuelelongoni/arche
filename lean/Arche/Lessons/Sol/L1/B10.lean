@@ -20,10 +20,13 @@ theorem ex01_which_rules_are_operations :
     -- (d) on the positive integers: binary operation
     (∃ f : ℕ+ → ℕ+ → ℕ+, ∀ a b, (f a b : ℕ) = (a : ℕ) ^ (b : ℕ)) ∧
     -- (e) on ℤ no, on ℚ yes
-    (¬ ∃ f : ℤ → ℤ → ℤ, ∀ a b, (f a b : ℚ) = ((a : ℚ) + b) / 2) ∧
+    (((0 : ℚ) + 1) / 2 = 1 / 2 ∧ (¬ ∃ z : ℤ, (z : ℚ) = ((0 : ℚ) + 1) / 2) ∧
+      ¬ ∃ f : ℤ → ℤ → ℤ, ∀ a b, (f a b : ℚ) = ((a : ℚ) + b) / 2) ∧
     (∃ f : ℚ → ℚ → ℚ, ∀ a b, f a b = (a + b) / 2) ∧
     -- (f) the dot product takes values in ℝ
-    (dotProduct (![1, 0, 0] : Fin 3 → ℝ) ![1, 0, 0] = (1 : ℝ)) ∧
+    ((¬ ∃ f : (Fin 3 → ℝ) → (Fin 3 → ℝ) → (Fin 3 → ℝ), ∀ u v,
+        (Sum.inl (f u v) : (Fin 3 → ℝ) ⊕ ℝ) = Sum.inr (dotProduct u v)) ∧
+      dotProduct (![1, 0, 0] : Fin 3 → ℝ) ![1, 0, 0] = (1 : ℝ)) ∧
     -- (g) union: binary operation
     (∀ X : Type*, ∃ f : Set X → Set X → Set X, ∀ A B, f A B = A ∪ B) ∧
     -- (h) on ℝ no, on ℝ \ {0} a unary operation
@@ -33,7 +36,8 @@ theorem ex01_which_rules_are_operations :
     (¬ ∃ c : ℕ+, (c : ℕ) = 0) ∧
     -- (j) gcd: binary operation
     (∃ f : ℕ+ → ℕ+ → ℕ+, ∀ a b, (f a b : ℕ) = Nat.gcd a b) := by
-  refine ⟨?_, ?_, ⟨by norm_num, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ⟨by norm_num, ?_⟩, ?_, ?_, ?_,
+    ⟨fun ⟨f, hf⟩ => Sum.inl_ne_inr (hf 0 0), ?_⟩, ?_, ?_, ?_, ?_, ?_⟩
   · rintro ⟨f, hf⟩
     have := hf 1 0
     simp at this
@@ -43,7 +47,13 @@ theorem ex01_which_rules_are_operations :
     have : (0 : ℤ) ≤ (f 1 2 : ℤ) := Int.natCast_nonneg _
     push_cast at h
   · exact ⟨fun a b => ⟨(a : ℕ) ^ (b : ℕ), pow_pos a.2 _⟩, fun _ _ => rfl⟩
-  · rintro ⟨f, hf⟩
+  · refine ⟨by norm_num, ?_, ?_⟩
+    · rintro ⟨z, hz⟩
+      have h2 : ((2 * z : ℤ) : ℚ) = ((1 : ℤ) : ℚ) := by
+        push_cast; rw [hz]; norm_num
+      have h3 : 2 * z = 1 := by exact_mod_cast h2
+      omega
+    rintro ⟨f, hf⟩
     have h := hf 0 1
     have h2 : ((2 * f 0 1 : ℤ) : ℚ) = ((1 : ℤ) : ℚ) := by
       push_cast; rw [h]; norm_num

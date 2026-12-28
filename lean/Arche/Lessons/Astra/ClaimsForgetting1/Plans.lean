@@ -32,7 +32,7 @@ theorem recover (J : Type*) [PartialOrder J] [Finite J] :
   let f : J ↪o {s : LowerSet J // ∃! t, t ⋖ s} :=
     { toFun := fun j => ⟨Iic j,(one _).mpr (supIrred_Iic _)⟩
       inj' := by simp [Function.Injective]
-      map_rel_iff' := by simp }
+      map_rel_iff' := by intro a b; exact Iic_le.trans mem_Iic_iff }
   have onto : Function.Surjective f := by
     rintro ⟨s,h⟩
     obtain ⟨j,rfl⟩ := supIrred_iff_of_finite.mp ((one _).mp h)
@@ -69,7 +69,7 @@ lemma smallest [Finite K] (h : BoundedLatticeHom (LowerSet K) (LowerSet J)) (j :
       (fun hb => (le_sup_right.trans_eq e).antisymm (least B hb)) mem
   obtain ⟨k,rfl⟩ := supIrred_iff_of_finite.mp ir
   exact ⟨k,fun T => ⟨fun hj => Iic_le.mp (least T hj),
-    fun hk => h.monotone (Iic_le.mpr hk) hU⟩⟩
+    fun hk => (show h (Iic k) ≤ h T from inf_eq_left.mp (by rw [← map_inf,inf_eq_left.mpr (Iic_le.mpr hk)])) hU⟩⟩
 
 /-- A translation preserving both binary operations and both bounds is
 the preimage map of a unique monotone map. Only K needs to be finite. -/

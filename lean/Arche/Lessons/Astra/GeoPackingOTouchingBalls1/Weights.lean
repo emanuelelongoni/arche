@@ -26,8 +26,8 @@ private lemma nextTerm (n : ℕ) : scale (n+1) = scale n * 20 * (n+1 : ℝ) := b
   ring
 
 private lemma scaled (r : ℤ) (n : ℕ) :
-    ((pair r n).1 : ℝ) = scale n * (P n).eval (r/20) ∧
-    ((pair r n).2 : ℝ) = scale (n+1) * (P (n+1)).eval (r/20) := by
+    ((pair r n).1 : ℝ) = scale n * (P n).eval ((r:ℝ)/20) ∧
+    ((pair r n).2 : ℝ) = scale (n+1) * (P (n+1)).eval ((r:ℝ)/20) := by
   induction n with
   | zero =>
     simp [pair, scale, Shared.p0, Shared.p1]
@@ -38,7 +38,7 @@ private lemma scaled (r : ℤ) (n : ℕ) :
     dsimp only
     push_cast
     rw [ih.1, ih.2, nextTerm (n+1), nextTerm n]
-    have h := Shared.step (n+1) (by omega) (r/20)
+    have h := Shared.step (n+1) (by omega) ((r:ℝ)/20)
     rw [Nat.add_sub_cancel] at h
     push_cast at h
     linear_combination -400 * scale n * (n+1) * h

@@ -104,7 +104,7 @@ This is as good as one could wish. As long as $nu$ is small, each entry is chang
 
 ## Where the second equation went
 
-The first part of elimination writes $A$ as a product $LU$ of [a lower and an upper triangular matrix][^lu]. The matrix $L$ holds the multipliers. The calculated factors have a product that is not quite $A$. Read each step backwards as before, and you find how far they are off.
+The first part of elimination writes $A$ as a product $LU$ of [a lower and an upper triangular matrix][^lu]. The matrix $L$ holds the multipliers. The product of the calculated factors can differ from $A$. Read each step backwards as before, and you find how far they are off.
 
 [^lu]: If row $i$ minus $l$ times row $k$ is formed, then $l$ stands in $L$ in row $i$ and column $k$. This is the factorisation from [When is elimination a factorisation?](/read/dev.lin.pivot.lu.factorisation)
 
@@ -114,7 +114,7 @@ Let $nu < 1$, and let elimination without exchange of rows run to the end, with 
 $$\begin{gathered} LU = A + E, \\ |e_{ij}| \le \gamma_n \sum_k |l_{ik}|\,|u_{kj}| . \end{gathered}$$
 :::
 
-Compare this with the statement about triangles. There the error was small compared with the entry *of the matrix*. Here it is small compared with $|L|$ times $|U|$, the factors *that came up on the way*. If these are huge, a tiny part of them may be as large as $A$ itself.
+Compare this with the statement about triangles. There the error was small compared with the entry *of the matrix*. Here, if $nu$ is small, it is small compared with $|L|$ times $|U|$, the factors *that came up on the way*. If these are huge, a tiny part of them may be as large as $A$ itself.
 
 That is what happened. After the elimination the right side was $(1, -10\,000)$, and the calculated factors in the first order are
 
@@ -153,7 +153,7 @@ With $60$ rows this is more than $5 \cdot 10^{17}$. In double precision the neig
 
 We let it run. For $60$ rows and an easy right side the answer was wrong by [more than half of its length][^run]. Yet the condition number of this matrix is only about $27$.
 
-[^run]: The relative error was about $0.555$. With $50$ rows it was about $0.0012$, and with $40$ rows about $9.4 \cdot 10^{-8}$. The program and its output are in `library/evidence/replays/lin.numeric.calculated-answers.py`.
+[^run]: The relative error was about $0.555$. With $50$ rows it was about $0.0012$, and with $40$ rows about $9.4 \cdot 10^{-8}$. The program is `library/evidence/replays/lin.numeric.calculated-answers.py`, and its output is in the file `lin.numeric.calculated-answers.json` beside it.
 
 Should one be afraid? Elimination with the largest pivot has been in daily use for many decades, and such growth is hardly ever met. That is experience. Theorems about random matrices explain a part of it. The example shows that a proof for *all* matrices is impossible.
 

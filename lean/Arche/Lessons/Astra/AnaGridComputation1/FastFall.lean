@@ -158,4 +158,3 @@ theorem certificate (ha : 0 < a) (hf : DifferentiableOn ℂ f (strip a))
   exact (Aliasing.error n _ hcont hper hs x).trans hu
 
 end Arche.Lessons.Astra.AnaGridComputation1.FastFall
-

@@ -104,10 +104,9 @@ theorem Realizes.unique [Finite G] (h : Realizes a b t) (k : Realizes x y s)
   obtain ⟨l, hl⟩ := hy
   have hc : x ^ t.val.val = x ^ s.val.val := by
     rw [← k.2.2, ← hn, show y = a ^ l * b by rw [hl, inv_mul_cancel_right]]
-    rw [mul_inv_rev, mul_assoc (a ^ l) b, ← mul_assoc _ _ (b⁻¹ * _), mul_assoc,
-        mul_assoc b, ← mul_assoc _ b⁻¹]
-    simp only [← conj_pow, h.2.2, ← pow_mul]
-    group
+    rw [mul_inv_rev, mul_assoc (a ^ l) b, mul_assoc, ← mul_assoc _ b⁻¹,
+        ← conj_pow, h.2.2, ← pow_mul, ← pow_mul, Nat.mul_comm n,
+        ← mul_assoc, (Commute.pow_pow (Commute.refl a) l (t.val.val * n)).eq, mul_inv_cancel_right]
   rw [pow_eq_pow_iff_modEq, k.1, ← ZMod.natCast_eq_natCast_iff,
       ZMod.natCast_zmod_val, ZMod.natCast_zmod_val] at hc
   exact Subtype.ext hc
@@ -165,3 +164,46 @@ theorem model_iso [Finite G] (h : Realizes a b t)
       rw [castPow h.1, hn, inv_mul_cancel_right]
   exact ⟨{ Equiv.ofBijective f ((Nat.bijective_iff_surjective_and_card f).mpr
           ⟨sur, (Pair.card _).trans size.symm⟩) with map_mul' := interpret_mul h }⟩
+
+/-- Exactly k kinds means a family of k groups of the required size,
+pairwise nonisomorphic and representing every group of this size. -/
+def Kinds (n k : ℕ) : Prop :=
+  ∃ (M : Fin k → Type) (_ : ∀ i, Group (M i)),
+    (∀ i, Nat.card (M i) = n) ∧
+    (∀ i j, (M i ≃* M j) → i = j) ∧
+    ∀ (L : Type) [Group L], Nat.card L = n → ∃ i, Nonempty (M i ≃* L)
+
+theorem kinds (odd : Odd m) (sf : Squarefree m) (cp : m.Coprime m.totient)
+    {k : ℕ} (count : Nat.card (Choice m) = k) : Kinds (2 * m) k := by
+  let e := (Finite.equivFinOfCardEq count).symm
+  refine ⟨fun i => Model (e i), fun _ => inferInstance, fun _ => Pair.card _, ?_, ?_⟩
+  · intro i j f
+    have : Finite (Model (e j)) :=
+      Nat.finite_of_card_ne_zero (by rw [Pair.card]; exact mul_ne_zero (by decide) (NeZero.ne m))
+    have hi := model_realizes (e i)
+    have h : Realizes (f (Pair.a (rule (e i)))) (f (Pair.b (rule (e i)))) (e i) := by
+      refine ⟨(f.orderOf_eq _).trans hi.1, (f.orderOf_eq _).trans hi.2.1, ?_⟩
+      rw [← map_mul, ← map_inv, ← map_mul, hi.2.2, map_pow]
+    exact e.injective (h.unique (model_realizes (e j)) (Pair.card _) odd)
+  · intro L g size
+    have : Finite L := Nat.finite_of_card_ne_zero (by rw [size]; exact mul_ne_zero (by decide) (NeZero.ne m))
+    obtain ⟨t, a, b, h⟩ := realizes size odd sf cp
+    obtain ⟨i, rfl⟩ := e.surjective t
+    exact ⟨i, model_iso h size odd⟩
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+theorem thirty : Kinds 30 4 ∧ Kinds 510 8 := by
+  have sf : Squarefree 15 := (Nat.squarefree_mul (by decide : Nat.Coprime 3 5)).mpr
+    ⟨(by decide : Nat.Prime 3).squarefree, (by decide : Nat.Prime 5).squarefree⟩
+  constructor
+  · apply kinds (m := 15) (by decide) sf (by decide)
+    rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
+    decide
+  · have sf' : Squarefree 255 := (Nat.squarefree_mul (by decide : Nat.Coprime 15 17)).mpr
+      ⟨sf, (by decide : Nat.Prime 17).squarefree⟩
+    apply kinds (m := 255) (by decide) sf' (by decide)
+    rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
+    decide
+
+end Arche.Lessons.Astra.ClaimsSmallGroups1.Thirty

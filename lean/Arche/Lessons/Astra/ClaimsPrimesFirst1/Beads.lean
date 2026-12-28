@@ -22,7 +22,7 @@ lemma rotated (x : Row) (n i : ℕ) : turn^[n] x i = x (i+n) := by
 def repeatRow (n : ℕ) (hn : 0 < n) (x : Fin n → Bool) : Row :=
   fun i => x ⟨i%n, Nat.mod_lt i hn⟩
 
-def rows (n : ℕ) (hn : 0 < n) := univ.image (repeatRow n hn)
+def rows (n : ℕ) (hn : 0 < n) := Finset.univ.image (repeatRow n hn)
 
 lemma initial (n : ℕ) (hn : 0 < n) (x : Fin n → Bool) (i : Fin n) :
     repeatRow n hn x i = x i := by
@@ -40,7 +40,7 @@ lemma count (n : ℕ) (hn : 0 < n) : (rows n hn).card = 2^n := by
 
 lemma mem (n : ℕ) (hn : 0 < n) (x : Row) :
     x ∈ rows n hn ↔ minimalPeriod turn x ∣ n := by
-  rw [← isPeriodicPt_iff_minimalPeriod_dvd, rows, mem_image]
+  rw [← isPeriodicPt_iff_minimalPeriod_dvd, rows, Finset.mem_image]
   constructor
   · rintro ⟨y,_,rfl⟩
     change turn^[n] _ = _
@@ -48,7 +48,7 @@ lemma mem (n : ℕ) (hn : 0 < n) (x : Row) :
     rw [rotated]
     simp [repeatRow]
   · intro hx
-    refine ⟨fun i => x i,mem_univ _,?_⟩
+    refine ⟨fun i => x i,Finset.mem_univ _,?_⟩
     funext i
     have e := congrFun (hx.iterate_mod_apply i) 0
     simpa only [rotated,zero_add] using e
@@ -70,7 +70,7 @@ lemma marked (d : ℕ) (hd : 0 < d) : (primRows d hd).card = d * M d := by
   let f := periodicOrbit turn
   have h : P.card = ∑ c ∈ P.image f, (P.filter fun x => f x = c).card :=
     card_eq_sum_card_fiberwise (fun _ => Finset.mem_image_of_mem f)
-  rw [show primRows d hd = P from rfl, h, M, dif_pos hd, mul_comm, ← smul_eq_mul, ← sum_const]
+  rw [show primRows d hd = P from rfl, h, M, dite_eq_left hd, mul_comm, ← smul_eq_mul, ← sum_const]
   refine sum_congr rfl ?_
   intro c hc
   obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hc
@@ -87,20 +87,20 @@ lemma marked (d : ℕ) (hd : 0 < d) : (primRows d hd).card = d * M d := by
       change y ∈ f y at hy'
       rw [e] at hy'
       obtain ⟨j,rfl⟩ := (mem_periodicOrbit_iff per).mp hy'
-      exact ⟨j%d, mem_range.mpr (Nat.mod_lt _ hd), by rw [← px,iterate_mod_minimalPeriod_eq]⟩
+      exact ⟨j%d, Finset.mem_range.mpr (Nat.mod_lt _ hd), by rw [← px,iterate_mod_minimalPeriod_eq]⟩
     · rintro ⟨j,_,rfl⟩
       exact ⟨(prim d hd _).mpr ((minimalPeriod_apply_iterate per j).trans px),
         periodicOrbit_apply_iterate_eq per j⟩
   rw [eq, card_image_iff.mpr, card_range]
   intro i hi j hj e
-  rw [Finset.mem_coe,mem_range,← px] at hi hj
+  rw [Finset.mem_coe,Finset.mem_range,← px] at hi hj
   exact (iterate_eq_iterate_iff_of_lt_minimalPeriod hi hj).mp e
 
 theorem certificate (n : ℕ) (hn : 1 ≤ n) :
     (∑ d ∈ n.divisors, d * M d) = 2^n := by
   have h : (rows n hn).card = ∑ d ∈ n.divisors,
       ((rows n hn).filter fun x => minimalPeriod turn x = d).card :=
-    card_eq_sum_card_fiberwise fun x hx => Nat.mem_divisors.mpr ⟨(mem n hn x).mp hx,hn.ne'⟩
+    card_eq_sum_card_fiberwise (s := rows n hn) (f := minimalPeriod turn) fun x hx => Nat.mem_divisors.mpr ⟨(mem n hn x).mp hx,by omega⟩
   rw [← count n hn, h]
   refine sum_congr rfl fun d hd => ?_
   have dv := (Nat.mem_divisors.mp hd).1

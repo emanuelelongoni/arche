@@ -77,7 +77,7 @@ export default function Updates() {
           </p>
           <p>
             {makers === "bound"
-              ? "With the common bound 100 / √n grams no weight whatever can do better than the greatest mistake, and this goes to 0."
+              ? "No weight is ever shown wrongly by more than 100 / √n grams, and this goes to 0."
               : end.kind === "same"
                 ? "Let it wear off faster or more slowly, and the tent loses it."
                 : c === 0
@@ -85,7 +85,7 @@ export default function Updates() {
                   : wear === "slow"
                     ? "Your weight comes down too slowly, and the tent runs away in front of it."
                     : wear === "fast"
-                      ? "Your weight is too quick. It is always nearer to 500 grams than the top of the tent, and nearer in proportion from year to year."
+                      ? "Your weight is too quick. After some years it is nearer to 500 grams than the top of the tent, and nearer in proportion from year to year."
                       : "It has the pace of the tent, and stays beside it all the time."}
           </p>
         </div>

@@ -85,7 +85,7 @@ export default function Waiting() {
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "16em" } as React.CSSProperties}>
           <p className="big">{w === 1 ? "Here one need not wait: the mistake is below 0.1 from the first step on." : `Here one waits until step ${w}.`}</p>
-          <p>{w > MOST ? "This is higher than the drawing goes." : n >= w ? "In the step shown the waiting is over." : now < 0.1 ? "In the step shown the mistake is small, but it will grow again." : "In the step shown the mistake is still 0.1 or more."}</p>
+          <p>{w > MOST ? "This is higher than the drawing goes." : n >= w ? "In the step shown the waiting is over." : now < 0.1 - 1e-9 ? "In the step shown the mistake is small, but it will still grow." : "In the step shown the mistake is still 0.1 or more."}</p>
           <p>{says}</p>
         </div>
       </div>

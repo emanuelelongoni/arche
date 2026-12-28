@@ -20,18 +20,18 @@ Do you think that it can, for every curve? What could stand in the way? Guess, i
 
 ## Through more and more points
 
-The first idea is to make the machine hit the curve. Through two points there is a line, through three points a parabola, and through any $m$ points of the curve there is exactly one polynomial of degree less than $m$. So one takes many points in equal steps. Between two of them there is hardly any room left to go wrong.
+The first idea is to make the machine hit the curve. Through two points there is a line, through three points a parabola or a line, and through any $m$ points of the curve there is exactly one polynomial of degree less than $m$. So one takes many points in equal steps. Between two of them there is hardly any room left to go wrong.
 
 Pull the seven points, so that the curve is yours, and then let the polynomial go through more and more points of it.
 
 ::live ana-functions/own-curve way=points
 
-With a gentle curve all may go well for a while. With a corner, or a lonely peak, the polynomial begins to swing near the ends, and with many points it swings far beyond the curve. This is not a fault of the drawing, and it does not need corners. Even [a smooth hill](/atom/ana.approx.runge) does it, the curve $\frac1{1 + 25x^2}$ over the interval from $-1$ to $1$. With thirty points in equal steps the polynomial hits all of them, and [near the ends][^runge] it is wrong by more than three hundred times the height of the hill.
+With a gentle curve all may go well for a while. With a corner, or a lonely peak, the polynomial begins to swing near the ends, and for many numbers of points it swings far beyond the curve. Try several, since it does not become worse with each new point. This is not a fault of the drawing, and it does not need corners. Even [a smooth hill](/atom/ana.approx.runge) does it, the curve $\frac1{1 + 25x^2}$ over the interval from $-1$ to $1$. With thirty points in equal steps the polynomial hits all of them, and [near the ends][^runge] it is wrong by more than three hundred times the height of the hill.
 
 [^runge]: ![runge]
   The hill $\frac1{1 + 25x^2}$ and the polynomial through $14$ of its points. In the middle they stay close together.
 
-A polynomial has no local freedom. Whoever forces it to a certain value at one place moves it everywhere else.
+A polynomial of so small a degree has no local freedom. If one of the points is moved, the polynomial changes everywhere, except at the other points.
 
 :::pause
 Perhaps equal steps are the mistake. Could one place the points more cleverly, closer together near the ends?
@@ -82,7 +82,7 @@ $$\frac{2M}{\delta^2}\cdot\text{the average of }\bigl(\tfrac kn - x\bigr)^2 \;\l
 
 If $n$ is large enough, this is at most $\frac\varepsilon2$, for all $x$ together. $\blacksquare$
 
-Here is your curve again. This time the machine tosses coins.
+Here is your curve again. This time the machine calculates the average payment.
 
 ::live ana-functions/own-curve way=tosses
 
@@ -115,15 +115,15 @@ There is one obvious obstacle. If two points $x \ne y$ give the same value for e
 Let $A$ be as described, and suppose that for any two different points $x$ and $y$ there is a function in $A$ that has different values at $x$ and $y$. Then for every continuous real function $f$ and every $\varepsilon > 0$ there is $g$ in $A$ with $|f - g| \le \varepsilon$ everywhere. The same holds on every compact space.
 :::
 
-*Corners again.* Let us call a function *reachable* if functions of $A$ come as close to it as one likes, everywhere at once. If $g$ is reachable, so is $|g|$. For $g$ has its values between $-c$ and $c$ for some $c > 0$, and there is a polynomial $p$ close to $|t|$ for all $t$ from $-c$ to $c$. So $p(g)$ is close to $|g|$. It is made of $g$ by plus and times, and so it is reachable. Therefore the larger and the smaller of two reachable functions are reachable as well, because
+*Corners again.* Let us call a function *reachable* if functions of $A$ come as close to it as one likes, everywhere at once. If $g$ is reachable, so is $|g|$. For $g$ has its values between $-c$ and $c$ for some $c > 0$, and there is a polynomial $p$ close to $|t|$ for all $t$ from $-c$ to $c$. So $p(g)$ is close to $|g|$. And $p(g)$ is reachable, because sums and products of reachable functions are: if $g_1$ and $h_1$ in $A$ are close to $g$ and $h$, then $g_1h_1$ is close to $gh$, since all these functions are bounded. What is close to reachable functions is reachable. Therefore the larger and the smaller of two reachable functions are reachable as well, because
 
 $$\begin{aligned}\max(g, h) &= \tfrac12\bigl(g + h + |g - h|\bigr), \\ \min(g, h) &= \tfrac12\bigl(g + h - |g - h|\bigr) .\end{aligned}$$
 
 *Two points.* Take $x \ne y$. Some $k$ in $A$ has $k(x) \ne k(y)$. A suitable multiple of $k$ plus a constant has the value $f(x)$ at $x$ and $f(y)$ at $y$. So two values can always be hit, and for $x = y$ a constant will do. Nothing is said about the other points.
 
-*Good from below.* Keep $x$ fixed. For each $y$ take such a function $h_y$ in $A$ with the right values at $x$ and at $y$. By continuity $h_y > f - \varepsilon$ not only at $y$, but in a whole neighbourhood of $y$. [Finitely many of these neighbourhoods cover the interval](/read/dev.ana.line.equivalent-forms.six-promises). The largest of the finitely many $h_y$ is a function $g_x$ that is above $f - \varepsilon$ *everywhere*, and at $x$ it still has the value $f(x)$.
+*Good from below.* Keep $x$ fixed. For each $y$ take such a function $h_y$ in $A$ with the right values at $x$ and at $y$. By continuity $h_y > f - \varepsilon$ not only at $y$, but in a whole neighbourhood of $y$. [Finitely many of these neighbourhoods cover the interval](/read/dev.ana.line.equivalent-forms.six-promises). [The largest of the finitely many $h_y$][^glue] is a function $g_x$ that is above $f - \varepsilon$ *everywhere*, and at $x$ it still has the value $f(x)$.
 
-*Good from above.* Now let $x$ vary. Near $x$ we have $g_x < f + \varepsilon$. Again finitely many of these neighbourhoods cover everything. [The smallest of the finitely many $g_x$][^glue] is below $f + \varepsilon$ everywhere, and it is still above $f - \varepsilon$. It is reachable, and so $f$ is. $\blacksquare$
+*Good from above.* Now let $x$ vary. Near $x$ we have $g_x < f + \varepsilon$. Again finitely many of these neighbourhoods cover everything. The smallest of the finitely many $g_x$ is below $f + \varepsilon$ everywhere, and it is still above $f - \varepsilon$. It is reachable, and so $f$ is. $\blacksquare$
 
 [^glue]: ![glue]
   Straight lines, each of which hits the curve at two points. The largest of three lines through the same point is above the lower edge of the band from end to end.
@@ -139,7 +139,7 @@ On $[0, 1]$ yes. There different points have different squares, constants are am
 :::
 
 :::note
-*Real values matter.* On the circle of the complex numbers with $|z| = 1$ the polynomials in $z$ tell all points apart. But the function $\overline z$ cannot be approached. The average of $z\,p(z)$ over the circle is $0$ for every polynomial $p$, since the average of each power $z, z^2, z^3, \dots$ is $0$. The average of $z\,\overline z = 1$ is $1$. So the greatest distance between $p$ and $\overline z$ is at least $1$. For complex functions one has to ask in addition that with each $g$ also $\overline g$ belongs to $A$. Then real and imaginary parts are in reach, and the theorem holds.
+*Real values matter.* On the circle of the complex numbers with $|z| = 1$ the polynomials in $z$ tell all points apart. But the function $\overline z$ cannot be approached. The average of $z\,p(z)$ over the circle is $0$ for every polynomial $p$, since the average of each power $z, z^2, z^3, \dots$ is $0$. The average of $z\,\overline z = 1$ is $1$. So the greatest distance between $p$ and $\overline z$ is at least $1$. For complex functions it is enough to ask in addition that with each $g$ also $\overline g$ belongs to $A$. Then real and imaginary parts are in reach, and the theorem holds.
 :::
 
 ::drills families
@@ -168,7 +168,7 @@ This holds for every $\varepsilon > 0$, so $\int_0^1f^2 = 0$. A continuous funct
 
 Finitely many moments would never be enough. The moments $0$ to $10$ of a polynomial $a_0 + a_1x + \cdots + a_{11}x^{11}$ are eleven linear expressions in its twelve coefficients. So there is [a choice of coefficients, not all $0$](/read/dev.lin.systems.how-many-solutions), for which all eleven are $0$.
 
-In the same way [no continuous function except $0$ hides from all waves](/read/dev.ana.fourier.unique.invisible-to-powers).
+In the same way [no continuous periodic function except $0$ hides from all waves](/read/dev.ana.fourier.unique.invisible-to-powers).
 
 :::recall guess
 This was your guess about the machine and the curve.
@@ -182,8 +182,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - On a closed bounded interval polynomials come as close as one likes to every continuous function.
 - Do not ask them to hit it. An average over tosses comes close without hitting.
 - One corner makes all polygons, and polygons come close to everything continuous.
-- What is needed is plus, times, constants, and that points are told apart. For complex functions also conjugates.
-- To show that a function is $0$, let it be perpendicular to things that come close to it.
+- It is enough to have plus, times, constants, and to tell points apart. For complex functions add the conjugates.
+- To show that $f$ is $0$, it is enough that $\int fp = 0$ for functions $p$ that come close to $f$.
 :::
 
 ## Problems

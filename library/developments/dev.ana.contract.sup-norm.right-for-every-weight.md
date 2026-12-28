@@ -20,7 +20,7 @@ Nobody has lied. In the year $n$ the scale makes [a mistake in one small place][
   How much too much the scale shows, in the years $1$, $2$ and $5$. The mistake becomes narrow, and it does not become low.
 
 :::write guess line
-What should the makers have promised, so that the cook can rely on the scale? Guess, in one sentence.
+What should the makers have promised, so that the cook can rely on the scale? Guess, in one sentence and without technical words.
 :::
 
 ## A promise for things that move
@@ -31,7 +31,7 @@ $$\text{whenever } x_n \to x, \text{ then } f_n(x_n) \to f(x) .$$
 
 One hardly ever has a number exactly. A weight wears off, a length is measured better and better, a solution is calculated with more and more digits. If one puts better and better values $x_n$ into better and better functions $f_n$, one would like to come close to $f(x)$. Whoever uses a function works like the cook.
 
-There is a promise that is enough. Let $M_n$ be the greatest mistake of the year $n$, taken over all weights, or more exactly the least number that no mistake $|f_n(x) - f(x)|$ exceeds. If $M_n \to 0$, the functions converge *uniformly*: [one bound for all the weights][^syrup]. Suppose this, and suppose that $f$ is continuous. Then
+There is a promise that is enough. Let $M_n$ be the greatest mistake of the year $n$, taken over all weights, or more exactly the least number that no mistake $|f_n(x) - f(x)|$ exceeds. (There must be one, at least from some year on.) If $M_n \to 0$, the functions converge *uniformly*: [one bound for all the weights][^syrup]. Suppose this, and suppose that $f$ is continuous. Then
 
 $$\begin{aligned}|f_n(x_n) - f(x)| &\le |f_n(x_n) - f(x_n)| + |f(x_n) - f(x)| \\ &\le M_n + |f(x_n) - f(x)| .\end{aligned}$$
 
@@ -39,7 +39,7 @@ The first part goes to $0$, wherever $x_n$ may be in the year $n$, and the secon
 
 [^syrup]: For the difference between the two promises there is also the example of [a glass of syrup](/read/dev.ana.exchange.limits.syrup-and-water) that is filled up with water.
 
-How fast may a weight wear off, and from how much, so that the scale is wrong for ever? Choose a weight of your own, and let the years pass.
+How fast must a weight wear off, and from how much, so that the mistake does not go to $0$? Choose a weight of your own, and let the years pass.
 
 ::live ana-functions/updates
 
@@ -80,7 +80,7 @@ What one gets in return is a distance. For two continuous functions $f$ and $g$ 
 
 $$\|f - g\| = \max_{a \le x \le b} |f(x) - g(x)| .$$
 
-The greatest value exists, since $|f - g|$ is [continuous on a closed bounded interval](/read/dev.ana.cont.extreme.fastest-kilometre). It is $0$ only if the functions are equal, and two detours add up as they should. So a function has become a point in a space, and to be closer to $f$ than $\frac1{10}$ means to [stay inside a band][^band] around its graph. That the $f_n$ converge uniformly to $f$ now simply means that these points come closer and closer to the point $f$.
+The greatest value exists, since $|f - g|$ is [continuous on a closed bounded interval](/read/dev.ana.cont.extreme.fastest-kilometre). It is $0$ only if the functions are equal, and $\|f - h\| \le \|f - g\| + \|g - h\|$, since this holds at each point. So a function has become a point in a space, and to be closer to $f$ than $\frac1{10}$ means to [stay inside a band][^band] around its graph. That the $f_n$ converge uniformly to $f$ now simply means that the distance $\|f_n - f\|$ goes to $0$.
 
 [^band]: ![band]
   All continuous functions whose graph stays in the band are close to the green one. The red one is not, because of one narrow peak.
@@ -97,7 +97,7 @@ This is why one can look for unknown functions as one looks for unknown numbers,
 
 ## When the weaker promise is enough
 
-The makers have heard the cook's complaint, and they do not want to promise a common bound. They offer two other things. The mistake will always be a continuous function of the weight. And *no update makes any weight worse*: the mistake at each weight stays the same or becomes smaller, from year to year. Is this enough?
+The makers have heard the cook's complaint, and they do not want to promise a common bound. They keep the old promise and add two things. The mistake will always be a continuous function of the weight. And *no update makes any weight worse*: the mistake at each weight stays the same or becomes smaller, from year to year. Is this enough?
 
 :::pause
 Which of the two did the scale of the story break?
@@ -108,7 +108,7 @@ The second. In the year $1$ a weight of $510$ grams is shown $10$ grams too heav
 This time it is enough. So write $e_n(x) = |f_n(x) - f(x)|$ for the mistakes and forget the scale.
 
 :::atom top.compact.dini | Dini's theorem
-Let $e_1 \ge e_2 \ge e_3 \ge \cdots$ be continuous functions on a closed bounded interval with $e_n(x) \to 0$ for each $x$. Then the greatest value of $e_n$ goes to $0$. The same holds on every compact space.
+Let $e_1 \ge e_2 \ge e_3 \ge \cdots$ be continuous functions on a closed bounded interval with $e_n(x) \to 0$ for each $x$. Then the greatest value of $e_n$ goes to $0$. The same holds on every compact space that is not empty.
 :::
 
 *Follow the worst weight.* Let $x_n$ be a weight with the greatest mistake $M_n$ in the year $n$. The numbers $M_n$ never grow, so they tend to a number $M \ge 0$, and $M_n \ge M$. Some of the $x_n$, in infinitely many years, converge to a weight $x$. Now stop at a fixed year $m$. For each later year $n$ among these,
@@ -145,10 +145,10 @@ If $0 \le r_n \le |x|$, then $|x| + r_n$ lies between $0$ and $2$, because $|x| 
 
 At each $x$ the numbers $r_n(x)$ climb and stay below $|x|$, so they have a limit $r \ge 0$. In the limit the rule becomes $r = r + \frac12(x^2 - r^2)$. So $r^2 = x^2$, and $r = |x|$. The mistakes $|x| - r_n(x)$ are continuous and never grow, and $[-1, 1]$ is closed and bounded. By Dini's theorem the convergence is uniform.
 
-So [polynomials, which have no corners][^climb], come as close as one likes to a function that has one. And from this one corner [every curve can be made](/read/dev.ana.integral.weierstrass.only-plus-and-times).
+So [polynomials, which have no corners][^climb], come as close as one likes to a function that has one. And from this one corner on they come close to [every continuous curve](/read/dev.ana.integral.weierstrass.only-plus-and-times).
 
 [^climb]: ![climb]
-  The polynomials $r_1$, $r_2$, $r_4$ and $r_{10}$, and above them $|x|$. At the corner the climb takes longest.
+  The polynomials $r_1$, $r_2$, $r_4$ and $r_{10}$, and above them $|x|$. Near the corner the climb is slowest. At $0$ itself there is nothing to climb.
 
 ## No distance for the first promise
 
@@ -163,7 +163,7 @@ Cut $[0, 1]$ into $2^k$ equal pieces. Let $g_{k,n}$ be [the comb][^comb] that ha
 
 So $d(h_k, 0) \to 0$, and hence $h_k(x) \to 0$ for each $x$. But this is false. Take a tooth of $h_1$. The part of it where $h_1 \ge \frac12$ is a closed interval $I_1$ with a positive length. The pieces of level $k$ become as short as one likes, so for some later $k$ a whole piece lies in $I_1$. It has a tooth of $h_k$, and there is a closed interval $I_2$ inside $I_1$ on which $h_k \ge \frac12$. Go on in this way for ever. The closed intervals $I_1 \supseteq I_2 \supseteq \cdots$ have [a point in common](/read/dev.ana.line.supremum.the-missing-border). At this point infinitely many of the $h_k$ are at least $\frac12$.
 
-What makes this work is the order of choice. For each $k$ separately the comb was harmless, and $n_k$ was chosen for this $k$ only. The point that suffers from all of them is found at the end. The cook and the brass were of the same kind.
+What makes this work is the order of choice. For each $k$ separately the comb was harmless, and $n_k$ was chosen for this $k$ only. The point that suffers from infinitely many of them is found at the end. The brass did the same: for each fixed weight the mistake goes away, but the brass changes with the year.
 
 :::recall guess
 This was your guess about the promise that the makers should have given.
@@ -184,7 +184,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write rising proof | Functions that only climb
-Let $f_1, f_2, \dots$ be functions on $[a, b]$ that never fall: $f_n(x) \le f_n(y)$ for $x \le y$. They need not be continuous. Suppose that $f_n(x) \to f(x)$ for each $x$, and that $f$ is continuous. Prove that the convergence is uniform. Find an example which shows that $f$ must be continuous.
+Let $f_1, f_2, \dots$ be functions on $[a, b]$ that never fall: $f_n(x) \le f_n(y)$ for $x \le y$. They need not be continuous. Suppose that $f_n(x) \to f(x)$ for each $x$, and that $f$ is continuous. Prove that the convergence is uniform. Find an example which shows that the continuity of $f$ cannot be left out.
 +++ hint
 Choose finitely many posts $a = t_0 < t_1 < \cdots < t_m = b$ such that $f$ climbs by at most $\varepsilon$ from one to the next.
 +++

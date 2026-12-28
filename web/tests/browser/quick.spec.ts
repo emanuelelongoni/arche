@@ -31,3 +31,26 @@ test("on a narrow screen a long reading is placed part by part, and then stands 
   await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(height);
 });
+
+test("the map that was dragged, strip by strip, is the one that is drawn at once", async ({ page }) => {
+  await page.goto("/map");
+  await page.waitForFunction(() => (window as any).crown?.kept);
+  const centre = { x: 500, y: 650 };
+  await page.evaluate(() => (window as any).crown.zoom(2.6));
+  await page.mouse.move(centre.x, centre.y);
+  await page.mouse.down();
+  for (let i = 1; i <= 20; i++) await page.mouse.move(centre.x + 9 * i, centre.y - 6 * i);
+  // Held for a moment, so that it is not thrown.
+  await page.waitForTimeout(300);
+  const off = await page.evaluate(() => {
+    const e = (window as any).crown;
+    const { width, height } = e.canvas;
+    const fresh = e.sheet();
+    e.onto(fresh, e.kept.view, () => e.drawPlant(e.lit().centre));
+    const [a, b] = [e.kept.ctx, fresh].map((c) => c.getImageData(0, 0, width, height).data);
+    let n = 0;
+    for (let i = 3; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) > 40) n++;
+    return n / (width * height);
+  });
+  expect(off).toBeLessThan(0.0005);
+});

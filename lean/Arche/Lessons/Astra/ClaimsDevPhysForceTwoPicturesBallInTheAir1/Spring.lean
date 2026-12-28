@@ -20,15 +20,17 @@ lemma initial {ω : ℝ} (hω : 0 < ω) (a v : ℝ) :
     · rfl
     simp [speed]
     field_simp
-    ring
   have eq : deriv (motion ω a v) = speed := funext fun t => (first t).deriv
   refine ⟨?_, by simp [motion], by simp [eq, speed]⟩
   intro t
   rw [eq]
   refine ⟨first t, ?_⟩
   have d := (hasDerivAt_id' t).const_mul ω
-  convert (d.sin.const_mul (-a * ω)).add (d.cos.const_mul v) using 1 <;>
-    simp [motion] <;> field_simp <;> ring
+  convert (d.sin.const_mul (-a * ω)).add (d.cos.const_mul v) using 1
+  simp [motion]
+  field_simp
+  ring
+
 /-- Energy of the difference stays zero when the two initial states agree. -/
 lemma unique {ω : ℝ} (hω : 0 < ω) {x y : ℝ → ℝ} (hx : Solution ω x)
     (hy : Solution ω y) (a : x 0 = y 0) (v : deriv x 0 = deriv y 0) : x = y := by

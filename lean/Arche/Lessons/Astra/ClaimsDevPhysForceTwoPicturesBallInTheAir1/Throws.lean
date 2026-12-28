@@ -61,7 +61,7 @@ lemma timedData (s : ℝ) :
   rw [e]
   intro t
   convert (((hasDerivAt_id' t).pow 2).sub_const (s^2)).div_const 2 using 1
-  all_goals first | rfl | simp <;> ring
+  simp
 
 def starts (s : ℝ) (x : ℝ → ℝ) := Motion id x ∧ x s = 0 ∧ deriv x s = 0
 
@@ -89,7 +89,8 @@ theorem crossing :
 theorem twoPhotos (x₁ x₂ g T : ℝ) (hT : 0 < T) :
     ∃! v, x₁ + v*T - g*T^2/2 = x₂ := by
   refine ⟨(x₂-x₁+g*T^2/2)/T, ?_, ?_⟩
-  · rw [div_mul_cancel₀ _ hT.ne']
+  · dsimp only
+    rw [div_mul_cancel₀ _ hT.ne']
     ring
   · intro w hw
     apply (eq_div_iff hT.ne').mpr

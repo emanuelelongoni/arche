@@ -38,11 +38,11 @@ lemma complete (A : E n →ₗ[ℝ] E m) (v : Frame n) (h : Good A v) :
     simpa [E] using (on.comp f inj).linearIndependent.fintype_card_le_finrank
   let f : J → Fin m := fun i => ⟨i.val.val,fits _ i.property⟩
   have inj : Function.Injective f := fun i j e =>
-    Subtype.ext (Fin.ext (congrArg Fin.val e))
+    Subtype.ext (Fin.ext (congrArg (fun j : Fin m => j.val) e))
   let g : Fin m → E m := Function.extend f (fun i => w i.val) 0
   have same (i : J) : g (f i) = w i.val := inj.extend_apply _ _ _
   have orth : Orthonormal ℝ ((Set.range f).domRestrict g) := by
-    have r := Equiv.ofInjective f inj
+    let r := Equiv.ofInjective f inj
     convert on.comp r.symm r.symm.injective using 1
     funext j
     obtain ⟨i,rfl⟩ := r.surjective j
@@ -68,13 +68,45 @@ lemma action (A : Table m n) (v : Frame n) (k : ℕ) (j : Fin n) :
       if j.val < k then A.toEuclideanLin (v j) else 0 := by
   have one (u : E m) (w : E n) :
       toEuclideanLin (vecMulVec u w) = (rankOne ℝ u w).toLinearMap := by
-    rw [← LinearEquiv.symm_apply_eq]
+    apply toEuclideanLin.symm.injective
+    rw [LinearEquiv.symm_apply_apply]
     simpa using (symm_toEuclideanLin_rankOne u w).symm
   simp only [take,map_sum,one,LinearMap.sum_apply,ContinuousLinearMap.coe_coe,
-    rankOne_apply,v.orthonormal.inner_eq]
+    rankOne_apply,v.inner_eq_ite]
   simp [ite_smul]
 
 lemma rank (A : Table m n) :
     A.rank = finrank ℝ (LinearMap.range A.toEuclideanLin) :=
   A.rank_eq_finrank_range_toLin (EuclideanSpace.basisFun _ _).toBasis
     (EuclideanSpace.basisFun _ _).toBasis
+
+def stretch (A : Table m n) := ‖A.toEuclideanLin.toContinuousLinearMap‖
+
+theorem certificate (A : Table m n) :
+    (∃ v : Frame n, Good A.toEuclideanLin v) ∧
+    ∀ v : Frame n, Good A.toEuclideanLin v → ∀ k : ℕ,
+      (take A v k).rank ≤ k ∧
+      stretch (A - take A v k) =
+        (if h : k < n then ‖A.toEuclideanLin (v ⟨k,h⟩)‖ else 0) ∧
+      ∀ B : Table m n, B.rank ≤ k → stretch (A - take A v k) ≤ stretch (A-B) := by
+  refine ⟨longest A.toEuclideanLin (by simp),?_⟩
+  intro v hv k
+  obtain ⟨d,rfl⟩ := complete _ v hv
+  obtain ⟨T,acts,bound,exactNorm,optimal⟩ := lowRank d k
+  have eq : (take A d.v k).toEuclideanLin = T := by
+    apply d.v.toBasis.ext
+    intro i
+    exact (action A d.v k i).trans (acts i).symm
+  refine ⟨?_,?_,?_⟩
+  · rw [rank,eq]; exact bound
+  · unfold stretch
+    rw [map_sub,eq,exactNorm]
+    split <;> simp [attained d]
+  · intro B hb
+    unfold stretch
+    rw [map_sub toEuclideanLin,map_sub toEuclideanLin,eq]
+    rw [rank] at hb
+    exact optimal B.toEuclideanLin hb
+
+end
+end Arche.Lessons.Astra.ClaimsRank1.Best

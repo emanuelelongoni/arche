@@ -64,10 +64,12 @@ theorem pointsLines (S : Finset Plane) (h : ¬ Collinear ℝ (S : Set Plane)) :
     obtain ⟨a,b,_,e⟩ := data l
     by_contra! all
     apply h
-    apply (collinear_pair ℝ a.val b.val).affineSpan.mono
-    intro p hp
-    rw [← e]
-    exact (mem_filter.mp (all ⟨p,hp⟩)).2
+    rw [collinear_iff_of_mem (k := ℝ) (show a.val ∈ (S : Set Plane) from a.property)]
+    refine ⟨b.val -ᵥ a.val,fun p hp => ?_⟩
+    have he : p ∈ l.val := (mem_filter.mp (all ⟨p,hp⟩)).2
+    rw [e,← vsub_vadd p a.val,vadd_left_mem_affineSpan_pair] at he
+    obtain ⟨r,hr⟩ := he
+    exact ⟨r,by rw [hr,vsub_vadd]⟩
   have join (a b : S) (ne : a ≠ b) : ∃! l, a ∈ D l ∧ b ∈ D l := by
     have d := mt Subtype.ext ne
     let l : L := ⟨line[ℝ,a.val,b.val],mem_image.mpr
@@ -90,9 +92,9 @@ theorem pointsLines (S : Finset Plane) (h : ¬ Collinear ℝ (S : Set Plane)) :
     have sub := card_le_one.mp (show S.card ≤ 1 by omega)
     by_cases hs : S.Nonempty
     · obtain ⟨p,hp⟩ := hs
-      exact h ((collinear_singleton ℝ p).mono (fun x hx => sub hx hp))
+      exact h ((collinear_singleton ℝ p).subset (fun x hx => sub _ hx _ hp))
     rw [not_nonempty_iff_eq_empty.mp hs] at h
-    simp at h
+    exact h (by simpa using (collinear_empty ℝ (P := Plane)))
   simpa [L] using Lines.byFisher D hn proper join size
 
 end

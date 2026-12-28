@@ -86,7 +86,7 @@ Here is your curve again. This time the machine calculates the average payment.
 
 ::live ana-functions/own-curve way=tosses
 
-Averages never overshoot. The polynomial stays between the least and the greatest height of the curve, for every $n$. For this it is slow. Take the corner $|x - \frac12|$. At $\frac12$ it is $0$, and the average payment there is the average distance of the share from one half: $\frac14$ for two tosses, $\frac3{16}$ for four, and still about $0.04$ for a hundred. To bring it below one hundredth takes about $1600$ tosses.
+Averages never overshoot. The polynomial stays between the least and the greatest height of the curve, for every $n$. For this it is slow. Take the corner $|x - \frac12|$. At $\frac12$ it is $0$, and the average payment there is the average distance of the share from one half: $\frac14$ for two tosses, $\frac3{16}$ for four, and still about $0.04$ for a hundred. To bring it below one hundredth takes about $1600$ tosses. [A better polynomial](/read/dev.ana.approx.equioscillation.room-for-one-line) of degree $14$ does it, too.
 
 ::drills tosses
 

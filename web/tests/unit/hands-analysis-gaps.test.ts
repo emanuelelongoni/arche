@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { best, choose, levelled, lineErrors, tops } from "../../components/study/hands/ana-functions/best.ts";
+import { SPEEDS, needed } from "../../components/study/hands/ana-functions/speeds.ts";
 import { error, height, outcome, seen, tooMuch, waits, weight, type Family, type Makers, type Wear } from "../../components/study/hands/ana-functions/errors.ts";
 import { TURN, angles, area, below, centre, stairs, state } from "../../components/study/hands/ana-inequalities/weights.ts";
 import { mean, told } from "../../components/study/hands/ana-inequalities/means.ts";
-import { best, better, bill, extremes, fits, partner, size } from "../../components/study/hands/ana-inequalities/products.ts";
+import { best as bestPairing, better, bill, extremes, fits, partner, size } from "../../components/study/hands/ana-inequalities/products.ts";
 import { averages, squares } from "../../components/study/hands/ana-inequalities/rain.ts";
 import { average, chances, greatestGap, polygon, through } from "../../components/study/hands/ana-functions/imitate.ts";
 
@@ -113,7 +115,7 @@ test("the receipt: the numbers in the text, and no better swap exactly at the hi
 test("the best partner: size 1, reaches the size of the list, and nothing on the curve is better", () => {
   for (const a of [[3, 2], [4, 1], [2, 2]])
     for (let p = 1.25; p <= 8; p += 0.25) {
-      const [q, b] = [fits(p), best(a, p)];
+      const [q, b] = [fits(p), bestPairing(a, p)];
       near(size(b, q), 1);
       near(bill(a, b), size(a, p));
       for (let i = 0; i <= 200; i++) {
@@ -185,4 +187,53 @@ test("transfers: which lists are spread less, and what convex curves say", () =>
     v = next;
   }
   assert.deepEqual(v, [4, 4, 4, 4, 4]);
+});
+
+test("best approximation: the levelled error is a bound from below, and the tables are found again", () => {
+  const root = lineErrors(1 / 8, 9 / 8);
+  near(root.most, 1 / 8);
+  assert.equal(root.worst.length, 3);
+  for (let u = 0; u <= 50; u++)
+    for (let v = 0; v <= 50; v++) {
+      const l = lineErrors(u / 40, v / 40);
+      assert.ok(l.most >= 1 / 8 - 1e-12);
+      if (u !== 5 || v !== 45) assert.ok(l.most > 1 / 8 + 1e-6 && l.worst.length < 3, `${u} ${v}`);
+      let seen = 0;
+      for (let i = 0; i <= 400; i++) seen = Math.max(seen, Math.abs(Math.sqrt(i / 400) - u / 40 - ((v - u) / 40) * (i / 400)));
+      assert.ok(seen <= l.most + 1e-12 && seen > l.most - 1e-3);
+    }
+  // What the tool on levelling can meet: each curve and degree reaches its best error by moving the points.
+  const curves = [Math.sqrt, (x: number) => Math.abs(x - 0.4), (x: number) => Math.sin(5 * x), Math.exp];
+  for (const f of curves)
+    for (let n = 0; n <= 3; n++) {
+      let at = Array.from({ length: n + 2 }, (_, k) => Math.round((100 * k) / (n + 1)) / 100);
+      let before = 0;
+      let done = false;
+      for (let i = 0; i < 12 && !done; i++) {
+        const { h, p } = levelled(f, at);
+        at.forEach((t, k) => near(f(t) - p(t), k % 2 ? -h : h, 1e-9));
+        assert.ok(Math.abs(h) >= before - 1e-9);
+        before = Math.abs(h);
+        const all = tops((x) => f(x) - p(x), [0, 1]);
+        done = Math.max(...all.map((t) => Math.abs(t.e))) - before < 5e-5;
+        const next = choose(all, n + 2);
+        assert.ok(next);
+        at = next;
+      }
+      assert.ok(done, `${curves.indexOf(f)} ${n}`);
+    }
+  const on: [number, number] = [-1, 1];
+  const parity = { corner: 1, hill: 1, bend: 0, growth: null };
+  const f = { corner: Math.abs, hill: (x: number) => 1 / (1 + 25 * x * x), bend: (x: number) => x * Math.abs(x), growth: Math.exp };
+  for (const c of ["corner", "hill", "bend", "growth"] as const)
+    SPEEDS[c].forEach((e, n) => {
+      // The best polynomial has the symmetry of the function, so the degrees go in pairs.
+      const m = parity[c] === null || n % 2 === parity[c] ? n : n + 1;
+      const b = best(f[c], m, on);
+      assert.ok(b.high - b.low < 1e-3 * b.high, `${c} ${n}`);
+      near(e / b.high, 1, 1e-3);
+    });
+  assert.equal(needed("corner", 0.01), 28);
+  assert.equal(needed("corner", 0.001), null);
+  for (let n = 0; n < SPEEDS.hill.length; n++) assert.equal(SPEEDS.hill[n] > SPEEDS.corner[n], n >= 2 && n < 18);
 });

@@ -1,0 +1,77 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Three errors of the same size" and the pause there'
+  claim: For all x in [0, 1] we have |sqrt(x) - (x + 1/8)| <= 1/8, and for all real u, v there is x in {0, 1/4, 1} with |sqrt(x) - (u + v x)| >= 1/8. For all x in [0, 1] we have |x^2 - (x - 1/8)| <= 1/8, and for all real u, v there is x in {0, 1/2, 1} with
+    |x^2 - (u + v x)| >= 1/8.
+  lean: {status: open, scope: To be written.}
+- id: m2
+  place: The last paragraph of "Three errors of the same size"
+  claim: Let f be continuous and convex or concave on [a, b], a < b, let k be the line with k(a) = f(a) and k(b) = f(b), and let h = max |f - k| over [a, b]. Then one of the lines k - h/2 (f convex) and k + h/2 (f concave) has the greatest error h/2, and no
+    line u + v x has a smaller greatest error on [a, b].
+  lean: {status: open, scope: To be written.}
+- id: m3
+  place: The end of "Enough changes make it best"
+  claim: Let n >= 0, t_0 < ... < t_(n+1) real, m > 0, f a real function on these points and p a real polynomial of degree at most n such that (-1)^i (f(t_i) - p(t_i)) >= m for all i, or <= -m for all i. Then for every real polynomial q of degree at most n there is an i
+    with |f(t_i) - q(t_i)| >= m.
+  lean: {status: open, scope: To be written.}
+- id: m4
+  place: The pause on |x| and x^2 + 1/8
+  claim: For all x in [-1, 1] we have | |x| - (x^2 + 1/8) | <= 1/8, and for every real polynomial q of degree at most 3 there is x in {-1, -1/2, 0, 1/2, 1} with | |x| - q(x) | >= 1/8.
+  lean: {status: open, scope: To be written.}
+- id: m5
+  place: '"Level the errors": the equations and the pause'
+  claim: For n >= 0, points t_0 < ... < t_(n+1) and a real function f on them there is exactly one pair of a real polynomial p of degree at most n and a real h with f(t_i) - p(t_i) = (-1)^i h for all i.
+  lean: {status: open, scope: To be written.}
+- id: m6
+  place: '"Level the errors": the weights'
+  claim: Let n >= 0, t_0 < ... < t_(n+1) and let w_k be the product over j != k of 1/|t_k - t_j|. For every real polynomial q of degree at most n the sum of (-1)^k w_k q(t_k) is 0. For every real function f and every such q the absolute value of the sum of
+    (-1)^k w_k f(t_k) is at most (w_0 + ... + w_(n+1)) max_k |f(t_k) - q(t_k)|, with equality if q is the levelled polynomial p of m5, and then it is (w_0 + ... + w_(n+1)) |h|. For the points 0, 1/4, 1 the weights are 4, 16/3, 4/3.
+  lean: {status: open, scope: To be written.}
+- id: m7
+  place: The last paragraph of "Level the errors"
+  claim: Let p be a real polynomial of degree at most n and s_0 < ... < s_(n+1) points with (-1)^k (f(s_k) - p(s_k)) >= h for all k, or <= -h for all k, where h > 0, and with |f(s_k) - p(s_k)| > h for at least one k. If p' and h' are the levelled polynomial and number of m5 for
+    the points s_k, then |h'| > h.
+  lean: {status: open, scope: To be written.}
+- id: m8
+  place: '"The smallest wave": the formula for the error'
+  claim: Let f have n + 1 derivatives on [-1, 1] with |f^(n+1)| <= M, and let p be the polynomial of degree at most n that agrees with f at the n + 1 zeros of T_(n+1). Then |f(x) - p(x)| <= M/(2^n (n+1)!) on [-1, 1]. For f = exp and n = 5 this is less than 12/100000.
+  lean: {status: open, scope: To be written.}
+- id: m9
+  place: '"How fast?": the degree 14'
+  claim: There is a real polynomial p of degree at most 14 with | |x - 1/2| - p(x) | <= 1/100 for all x in [0, 1].
+  lean: {status: open, scope: To be written.}
+- id: m10
+  place: '"A narrower hill"'
+  claim: Let n >= 1, L >= 0 and |f(x) - f(y)| <= L |x - y| for all x, y in [-1, 1]. Then there is a real polynomial p of degree at most n with |f(x) - p(x)| <= 28 pi L/n on [-1, 1], and 28 pi < 88.
+  lean: {status: open, scope: To be written.}
+- id: m11
+  place: '"Each derivative gains such a factor"'
+  claim: For continuous g on [-1, 1] let E_n(g) be the least greatest error of polynomials of degree at most n. If n >= 1 and f has a continuous derivative on [-1, 1], then E_n(f) <= (88/n) E_(n-1)(f'). If n >= 2 and f' satisfies |f'(x) - f'(y)| <= L |x - y|, then
+    E_n(f) <= 88^2 L/(n(n - 1)).
+  lean: {status: open, scope: To be written.}
+- id: m12
+  place: '"How fast?": the best errors of |x|'
+  claim: Let E_n be the least greatest error for |x| on [-1, 1] by polynomials of degree at most n. Then E_2 = 1/8, 0.067 < E_4 < 0.068, 0.034 < E_8 < 0.035 and 0.017 < E_16 < 0.018.
+  lean: {status: open, scope: To be written.}
+- id: m13
+  place: The problem "Dividing without dividing"
+  claim: For all x in [1, 2] we have |1/x - (3/4 + 1/sqrt(2) - x/2)| <= 3/4 - 1/sqrt(2), and for all real u, v there is x in [1, 2] with |1/x - (u + v x)| >= 3/4 - 1/sqrt(2).
+  lean: {status: open, scope: To be written.}
+- id: m14
+  place: The problem "An interval of length four"
+  claim: Let n >= 1 and l > 0. Every real polynomial of degree n with the leading coefficient 1 has a value of size at least 2 (l/4)^n on each closed interval of length l, and for each such interval one of them has no value of larger size there.
+  lean: {status: open, scope: To be written.}
+- id: m15
+  place: The problem "The same on both sides"
+  claim: If f is continuous on [-1, 1] and f(-x) = f(x), then the best polynomial p of degree at most n satisfies p(-x) = p(x). For all k >= 0 the least greatest errors for the degrees 2k and 2k + 1 are equal. For |x| on [-1, 1] and the degree 2k it is equal to the one for sqrt(x) on [0, 1] and the degree
+    k.
+  lean: {status: open, scope: To be written.}
+- id: m16
+  place: The problem "A bound from the other side"
+  claim: Let f have n + 1 derivatives on [-1, 1] with f^(n+1) >= m > 0. Then for every real polynomial q of degree at most n there is x in [-1, 1] with |f(x) - q(x)| >= m/(2^n (n+1)!). For exp and n = 5 the least greatest error lies between 1/(23040 e) and e/23040.
+  lean: {status: open, scope: To be written.}
+- id: m17
+  place: The tool "How large a degree does it take?"
+  claim: Let E_n(f) be the least greatest error on [-1, 1] by polynomials of degree at most n. The tables in web/components/study/hands/ana-functions/speeds.ts give E_n for |x|, x|x|, exp(x) and 1/(1 + 25 x^2), each rounded to four figures. In particular E_18 is smaller
+    for 1/(1 + 25 x^2) than for |x|, and E_16 is larger.
+  lean: {status: open, scope: To be written.}

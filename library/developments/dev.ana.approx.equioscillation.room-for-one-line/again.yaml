@@ -1,0 +1,20 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Three errors of the same size
+  ask: Why is no line better than $x + \frac18$ for $\sqrt x$ on $[0, 1]$, and how does one find the best line for any convex curve?
+  say: 'Its errors at $0$, $\frac14$ and $1$ are $-\frac18$, $\frac18$ and $-\frac18$, and nowhere larger. A better line would be lower, higher and lower than this one at the three places, and so it would cross it
+    twice. For a convex or concave curve join the ends by a line, and push the line halfway to the place where the curve is furthest away.'
+- part: When nothing can be improved
+  ask: By what does one recognise the best polynomial of degree at most $n$, and why is there only one?
+  say: 'Its greatest error is reached at $n + 2$ points or more, with alternating signs. A better polynomial would differ from it by a polynomial with $n + 1$ zeros. If the signs change at most $n$ times,
+    a small multiple of a polynomial with these changes of sign repairs the error. For two best ones the middle is best too, and at its $n + 2$ worst points all three agree.'
+- part: Level the errors
+  ask: How do $n + 2$ values of a function give a bound that holds for all polynomials of degree at most $n$ together?
+  say: 'Add the values with alternating signs and with the weights $\lambda_k$, the products of the $\frac1{|t_k - t_j|}$. A polynomial of degree at most $n$ gives $0$. So the sum, divided by the sum of the weights, is at most
+    the greatest error of any such polynomial.'
+- part: The smallest wave
+  ask: Which polynomial of degree $n$ with the first coefficient $1$ stays smallest on $[-1, 1]$, and why?
+  say: 'It is $2^{1-n}T_n$, where $T_n(\cos\varphi) = \cos n\varphi$. It is alternately $2^{1-n}$ and $-2^{1-n}$ at $n + 1$ points. So $x^n - 2^{1-n}T_n$ is the best polynomial of degree at most $n - 1$ for $x^n$.'
+- part: How fast?
+  ask: What does a bound for the slopes give for the best error, and what does one derivative more give?
+  say: 'With slopes of at most $L$ the best error is at most $\frac{88L}n$, by an average over shifts on the half circle, whose weight is about $\frac1n$ wide. If $f$ has a continuous derivative, the best error of $f$ for degree $n$ is at most
+    $\frac{88}n$ times the best error of $f''$ for degree $n - 1$.'

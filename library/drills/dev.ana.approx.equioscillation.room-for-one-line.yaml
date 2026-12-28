@@ -1,0 +1,104 @@
+owner: dev.ana.approx.equioscillation.room-for-one-line
+piles:
+- name: signs
+  title: Count the greatest errors
+  show: 2
+  place: after the proof of the theorem on the best approximation
+  note: '*First the size, then the signs.* Find the greatest error, then all places where it is reached, then the signs from left to right. Compare the number of alternating places with the degree plus two.'
+  items:
+  - id: dev.ana.approx.equioscillation.room-for-one-line/best-already
+    marks: {purpose: alternating-errors, capability: recognise, about: [ana.approx.equioscillation], needs: [], world: polynomials, load: 3,
+      belief: A polynomial that meets the curve at several points is the best one.}
+    form: choice
+    many: true
+    question: The interval is $[-1, 1]$. Which of these lines is the best polynomial of degree at most $1$ for the given function?
+    options:
+    - $\frac12$ for $x^2$
+    - $\frac34x$ for $x^3$
+    - $x$ for $x^3$
+    - $0$ for $|x|$
+    answer:
+    - 0
+    - 1
+    notes:
+    - ''
+    - ''
+    - It meets the curve at $-1$, $0$ and $1$. But the greatest error is reached at two places only, one on each side of $0$.
+    - The error is $1$ at both ends, with the same sign, and nowhere else as large.
+    explanation: Three alternating places are needed. For $x^2 - \frac12$ they are $-1, 0, 1$, with the size $\frac12$. For $x^3 - \frac34x$ there are even four, $-1, -\frac12, \frac12, 1$, with the size $\frac14$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.approx.equioscillation.room-for-one-line/best-constant-and-line
+    marks: {purpose: best-line-for-a-convex-curve, capability: apply, about: [ana.approx.equioscillation], needs: [], world: polynomials, load: 2,
+      belief: The best constant is the average of the function.}
+    form: numbers
+    question: Imitate $x^2$ on the interval $[0, 2]$. How large is the smallest possible greatest error?
+    rows:
+    - with a constant
+    - with a line
+    answer:
+    - '2'
+    - 1/2
+    explanation: The values go from $0$ to $4$, so the best constant is $2$, with errors $-2$ and $2$ at the ends. The line through the ends is $2x$, and the gap $2x - x^2$ is at most $1$, at $x = 1$. Half of it remains if the line is pushed down by $\frac12$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.approx.equioscillation.room-for-one-line/between-two-numbers
+    marks: {purpose: bound-from-below, capability: apply, about: [ana.approx.equioscillation], needs: [], world: polynomials, load: 2,
+      belief: Only the best polynomial says something about the best error.}
+    form: choice
+    question: 'For a continuous function a certain line has the errors $0.10$, $-0.07$ and $0.12$ at three points, from left to right. Its greatest error on the interval is $0.15$. Let $E$ be the greatest error of the best line. What follows?'
+    options:
+    - Nothing about $E$, since this line is not the best one.
+    - $0.07 \le E \le 0.15$
+    - $E \ge 0.10$
+    - $E \le 0.07$
+    answer: 1
+    notes:
+    - A bad line can still show that no line is very good.
+    - ''
+    - A better line may be worse in the middle and better at the two others.
+    - The best line cannot be better than $0.07$ at all three points.
+    explanation: The errors alternate at three points, and each of them is at least $0.07$ in size. If a line had only smaller errors there, its difference from the given line would change its sign twice. And the best line is not worse than the given one.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.approx.equioscillation.room-for-one-line/sum-of-best
+    marks: {purpose: best-is-not-linear, capability: recognise, about: [ana.approx.equioscillation], needs: [], world: functions-on-an-interval, load: 3,
+      belief: The best polynomial for a sum is the sum of the best polynomials.}
+    form: yesno
+    question: Let $p$ be the best polynomial of degree at most $n$ for $f$, and $q$ the best one for $g$, on the same interval. Is $p + q$ always the best one for $f + g$?
+    answer: false
+    explanation: No. Already constants show it. On $[0, 1]$ take $f(x) = x$, and let $g(x)$ be $1 - 2x$ up to $\frac12$ and $0$ from there on. Both have the best constant $\frac12$. But $f + g$ has values from $\frac12$ to $1$, and its best constant is $\frac34$.
+    lean: {status: open, scope: To be written.}
+- name: speed
+  title: How small, and how soon?
+  show: 2
+  place: after the rates for smooth functions
+  note: '*Stretch and count.* A stretched interval changes the first coefficient. And a bound of the form $\frac Cn$ or $\frac C{\sqrt n}$ tells by what factor $n$ has to grow.'
+  items:
+  - id: dev.ana.approx.equioscillation.room-for-one-line/smallest-size
+    marks: {purpose: smallest-polynomial, capability: apply, about: [ana.approx.chebyshev], needs: [], world: polynomials, load: 2,
+      belief: By a good choice of the other coefficients a polynomial can be made as small as one likes.}
+    form: numbers
+    question: How small can the greatest size of the polynomial be, if $a$, $b$ and $c$ may be chosen?
+    rows:
+    - $x^3 + ax^2 + bx + c$ on $[-1, 1]$
+    - $8x^3 + ax^2 + bx + c$ on $[-1, 1]$
+    - $x^2 + ax + b$ on $[0, 1]$
+    answer:
+    - 1/4
+    - '2'
+    - 1/8
+    explanation: The first is $2^{1-3}$, reached by $x^3 - \frac34x$. The second is $8$ times as much. For the third put $x = \frac{1 + y}2$ with $y$ from $-1$ to $1$. The first coefficient becomes $\frac14$, and $\frac14\cdot2^{1-2} = \frac18$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.approx.equioscillation.room-for-one-line/ten-times-better
+    marks: {purpose: rate-from-smoothness, capability: apply, about: [ana.approx.jackson], needs: [], world: functions-on-an-interval, load: 2,
+      belief: Ten times the degree makes every such bound ten times smaller.}
+    form: numbers
+    question: By what factor must $n$ grow, so that the bound becomes ten times smaller?
+    rows:
+    - for the bound $\frac Cn$
+    - for the bound $\frac C{\sqrt n}$
+    - 'for the bound $\frac C{n^2}$, up to a whole number'
+    answer:
+    - '10'
+    - '100'
+    - '4'
+    explanation: The first is the bound for the best polynomial if the slopes are bounded, the second the one for the average over tosses. For the third, $\sqrt{10}$ lies between $3$ and $4$, so the factor $4$ is the smallest whole number that is enough.
+    lean: {status: open, scope: To be written.}

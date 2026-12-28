@@ -3,8 +3,8 @@ kind: proof
 cluster: top-drawings
 status: draft
 title: Each line of a net is seen from two sides
-gist: In each face the difference of the sums is a turning along the border, and each edge is counted twice with opposite
-  signs.
+gist: In each face the difference of the sums is a turning along the border, and each edge is counted twice with
+  opposite signs.
 body: |-
   *The idea*
 
@@ -85,8 +85,8 @@ steps:
   - s1
 - id: s6
   title: Two sides of an edge
-  output: The borders of the two faces run through an edge in opposite directions exactly if the change of charts keeps
-    the orientation.
+  output: The borders of the two faces run through an edge in opposite directions exactly if the change of charts
+    keeps the orientation.
   after:
   - s1
 - id: s7
@@ -118,3 +118,10 @@ techniques:
   span:
   - s6
   - s7
+lean:
+  path: lean/Arche/Lessons/Astra/TopDrawingsPSurfacesOnTrust2/Complete.lean
+  declaration: Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust2.Complete.two_winds
+  scope: All seven steps, using the proved strip construction with divided sides and its realized incidence complex.
+    Proves Wind.TwoWinds for arbitrary continuous fields, including chart independence of each index. Uses the proved
+    nudge and link count, a Whitney metric, signed areas for the orthogonal chart rule, clamped frames including
+    collapsed sides, and derives the edge directions from disjoint interiors.

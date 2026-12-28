@@ -1504,6 +1504,8 @@ import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Morse
 import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Nudge
 import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Poincare
 import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Smooth
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust2.Complete
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust2.StripTheorem
 import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust3.Witness
 import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust4.Passes
 import Arche.Lessons.Astra.TopKnotsGThirdSelection1.LinkMoves
@@ -1647,4 +1649,5 @@ import Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Pairings
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
+
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

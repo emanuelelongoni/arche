@@ -24,11 +24,15 @@ references:
 - grp.linear.unitriangular-group
 annotations:
   technique_note:
-  - None from the registry. The solution writes the commuting condition in coordinates and specialises
-    it to two chosen elements.
+  - None from the registry. The solution writes the commuting condition in coordinates and specialises it to two
+    chosen elements.
   related_uses:
-  - This is the unitriangular group [[grp.linear.unitriangular-group]]; for $F$ with $p$ elements it is
-    [[grp.linear.heisenberg-group]], a non-abelian group of order $p^3$ to which Exercise 22 applies.
-    The map $M(a, b, c) \mapsto (a, c)$ is a homomorphism onto $F \times F$ with kernel $Z(\mathrm{UT}_3(F))$,
-    so here $\mathrm{UT}_3(F)/Z(\mathrm{UT}_3(F))$ is abelian although $\mathrm{UT}_3(F)$ is not, as in
-    [[grp.cosets.false-abelian-central-quotient]].
+  - This is the unitriangular group [[grp.linear.unitriangular-group]]; for $F$ with $p$ elements it is [[grp.linear.heisenberg-group]],
+    a non-abelian group of order $p^3$ to which Exercise 22 applies. The map $M(a, b, c) \mapsto (a, c)$ is a homomorphism
+    onto $F \times F$ with kernel $Z(\mathrm{UT}_3(F))$, so here $\mathrm{UT}_3(F)/Z(\mathrm{UT}_3(F))$ is abelian
+    although $\mathrm{UT}_3(F)$ is not, as in [[grp.cosets.false-abelian-central-quotient]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B34.lean
+  declaration: Arche.Lessons.Sol.L1.B34.centreUT3
+  scope: Over every field the product formula, commuting condition, centre and non-commutativity, and for the field
+    with p elements the orders p cubed and p.

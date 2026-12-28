@@ -1,0 +1,25 @@
+id: ana.flux.shell
+kind: statement
+cluster: ana-flux
+status: draft
+title: Only what lies below pulls
+gist: A field that looks the same from all directions is given by its sources inside the ball, as if they sat at the
+  centre.
+body: |-
+  Let $\varrho:[0,\infty)\to\mathbb R$ be continuous, and put $M(r)=\int_0^r4\pi s^2\varrho(s)\,ds$. There is exactly one vector field $F$ on $\mathbb R^3$ with continuous first partial derivatives such that
+  $$\operatorname{div}F(x)=4\pi\varrho(|x|)\ \text{ for all }x,\qquad F(x)=h(|x|)\,\frac x{|x|}\ \text{ for }x\ne0$$
+  with some function $h:(0,\infty)\to\mathbb R$. It is
+  $$F(x)=\frac{M(|x|)}{|x|^2}\,\frac x{|x|}\ \text{ for }x\ne0,\qquad F(0)=0.$$
+  In particular, if $\varrho(s)=0$ for $s<r_0$, then $F(x)=0$ for $|x|<r_0$: inside a hollow ball there is no field. And if $\varrho(s)=0$ for $s>r_1$, then outside of the ball of the radius $r_1$ the field is that of the total amount $M(r_1)$ at the centre.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: ana.forms.divergence
+  capability: apply
+  reason: Compare the sources in a ball with the flux through its surface.
+relations:
+- relation: illuminates
+  target: x.ana.forms.point-charge
+  reason: Outside of the sources the field is a multiple of the one there.

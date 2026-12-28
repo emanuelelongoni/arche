@@ -24,8 +24,8 @@ techniques:
     says: 'A rule for classes that uses a member needs a check: does every other member of the class give the same result?'
   - atom: tech.work-in-a-quotient
     name: Look modulo one number
-    says: 'What is impossible in $\mathbb{Z}/n$ for a single $n$ is impossible for integers, if it is said with sums and
-      products only.'
+    says: 'If a polynomial equation with integer coefficients has no solution in $\mathbb{Z}/n$ for even a single $n \ge 1$, it has none in the
+      integers.'
 neighbours:
   same:
     items:
@@ -63,7 +63,7 @@ neighbours:
       - name: The remainder that a programming language gives
         says: 'For $-7$ and $3$ the sign `%` gives $-1$ in C and Java, and $2$ in Python. These are two members of one class.'
       - name: The field with four elements
-        says: 'There is a field with four elements, and it is not $\mathbb{Z}/4$. In $\mathbb{Z}/4$ we have $[2]\,[2] = [0]$,
+        says: 'There is [a field with four elements](/atom/fld.power.one-field), and it is not $\mathbb{Z}/4$. In $\mathbb{Z}/4$ we have $[2]\,[2] = [0]$,
           and in a field a product is $0$ only if one of the factors is.'
   next:
     items:
@@ -100,17 +100,17 @@ So the way from C to G is not one integer. It is the whole set $\{\dots, -17, -5
 | What is counted | It counts as the same if the difference is a multiple of | What remains |
 | --- | --- | --- |
 | keys from one key to another | $12$ | how the name changes |
-| any integer $\ge 0$, written in the usual way | $1000$ | the last three digits |
+| any integer $\ge 0$, written in the usual way | $1000$ | the last three digits, with zeros in front if there are fewer |
 | days from today on | $7$ | the weekday |
 | any integer | $2$ | even or odd |
-| the exponent $k$ in $i^k$, where $i^2 = -1$ | $4$ | one of the values $1, i, -1, -i$ |
+| the integer $k$ in $i^k$, where $i^2 = -1$ | $4$ | one of the values $1, i, -1, -i$ |
 | an integer in a computer cell with $32$ places for $0$ or $1$ | $2^{32}$ | what is in the cell |
 | an angle in degrees, any real number | $360$ | a direction |
 
 In each line one can add. In the last line one cannot multiply. The angles $0$ and $360$ are the same direction, but $\tfrac12 \cdot 0 = 0$ and $\tfrac12 \cdot 360 = 180$ are not. For integers this never happens, and we shall see why.
 
 :::note
-*The machine need not know.* A cell full of ones can mean $2^{32} - 1$ or $-1$. As long as it keeps only the last $32$ places, a processor can add and multiply in the same way for both readings. To compare two numbers or to divide them it must be told which reading is meant.
+*The machine need not know.* A cell full of ones can mean $2^{32} - 1$ or $-1$. As long as it keeps only the last $32$ places, a processor can add and multiply in the same way for both readings. To say which of two numbers is larger, or to divide with remainder, it must be told which reading is meant.
 :::
 
 ## What one can do with it
@@ -121,7 +121,7 @@ $$\begin{aligned} a' + b' &= a + b + (k + l)\,n, \\ a'b' &= ab + (al + kb + kln)
 
 What are the last three digits of $7^{100}$? We have $7^4 = 2401$. Now $2401^5 = (1 + 2400)^5$ is $1 + 5 \cdot 2400$ plus multiples of $2400^2$. The number $5 \cdot 2400 = 12000$ is a multiple of $1000$, and so is $2400^2$. So $[7]^{20} = [1]$ modulo $1000$, and $[7]^{100} = [1]^5 = [1]$. The number $7^{100}$ has $85$ digits, and the last three are $001$.
 
-**Show that something is impossible.** Suppose that an equation is built from integers and unknowns with sums and products. If it has a solution in integers, the classes of the solution solve it in $\mathbb{Z}/n$ for every $n$. There one has only finitely many cases to try. The reading about remainders does this for sums of two squares.
+**Show that something is impossible.** Take a polynomial equation with integer coefficients, in one unknown or in several. If it has a solution in integers, the classes of the solution solve it in $\mathbb{Z}/n$ for every $n$. There one has only finitely many cases to try. The reading about remainders does this for sums of two squares.
 
 :::pause
 Go up from a C by four keys, and do this $2027$ times. How many keys above a C is the key that you reach, if you name a number from $0$ to $11$?
@@ -167,9 +167,9 @@ $$x < x + d < x + 2d < \dots < x + nd .$$
 But $nd = 0$ in $\mathbb{Z}/n$. So $x < x$, which never holds.
 :::
 
-One goes round and comes back. The same fact shows that $\mathbb{Z}/n$ is not a part of the integers, even though we call its elements by the names $0, \dots, n - 1$.
+One goes round and comes back. We call the classes by the names $0, \dots, n - 1$. But for $n \ge 2$ there is no copy of $\mathbb{Z}/n$ inside the integers that keeps the addition, whatever names one takes.
 
-:::claim no-way-back | No choice of members respects sums
+:::claim no-way-back | From two classes on, no choice of members respects sums
 Let $n \ge 1$, and let $f$ be a map from $\mathbb{Z}/n$ to $\mathbb{Z}$ with $f(x + y) = f(x) + f(y)$ for all $x$ and $y$. Then $f(x) = 0$ for all $x$. So if $n \ge 2$, one cannot choose a member in each class such that the member chosen for a sum is always the sum of the chosen members.
 +++
 From $f(0) = f(0) + f(0)$ follows $f(0) = 0$. Now $n f(x) = f(nx) = f(0) = 0$, and so $f(x) = 0$.
@@ -191,7 +191,7 @@ So whoever adds with the remainders $0, \dots, n - 1$, where $n \ge 2$, must som
 
 If one goes the way from C to G again and again, does one ever come to the key next to C, one key up? Seven times are enough, since $7 \cdot 7 = 49 = 4 \cdot 12 + 1$. So $[7]\,[7] = [1]$, and the class $[7]$ is its own inverse. With steps of two keys one never gets there, because $2k$ and $12$ are even. And with steps of four keys one is back at C after three of them: $[4]\,[3] = [0]$.
 
-In general let $g$ be the greatest common divisor of $c$ and $n$. If $g = 1$, there are integers $u$ and $v$ with $cu + nv = 1$, and $[u]$ is the inverse of $[c]$. If $g > 1$, then $[c]\,[\tfrac ng] = [\tfrac cg \cdot n] = [0]$, although $[\tfrac ng] \ne [0]$. Then $[c]$ has no inverse $[u]$, since multiplying $[c]\,[\tfrac ng] = [0]$ by it would give $[\tfrac ng] = [0]$.
+In general let $g$ be the greatest common divisor of $c$ and $n$. If $g = 1$, there are [integers $u$ and $v$ with $cu + nv = 1$](/atom/nt.division.euclid), and $[u]$ is the inverse of $[c]$. If $g > 1$, then $[c]\,[\tfrac ng] = [\tfrac cg \cdot n] = [0]$, although $[\tfrac ng] \ne [0]$. Then $[c]$ has no inverse $[u]$, since multiplying $[c]\,[\tfrac ng] = [0]$ by it would give $[\tfrac ng] = [0]$.
 
 :::note
 ![ones-and-zeros]
@@ -234,7 +234,7 @@ None of the denominators $1, \dots, p - 1$ is divisible by the prime $p$. So all
 $$[1]^{-1} + [2]^{-1} + \dots + [p - 1]^{-1} .$$
 Each class other than $[0]$ has an inverse, which is not $[0]$ either, and it is the inverse of its inverse. So the inverses are the same classes $[1], \dots, [p - 1]$ in another order. Their sum is the class of $1 + 2 + \dots + (p - 1) = p \cdot \tfrac{p - 1}{2}$. As $p$ is odd, $\tfrac{p-1}{2}$ is an integer, so this class is $[0]$.
 
-Now let $\tfrac cd$ be the sum with $d = 1 \cdot 2 \cdots (p - 1)$. Then $[c]\,[d]^{-1} = [0]$, so $[c] = [0]$, and $p$ divides $c$. If $\tfrac ab$ is any way to write the sum, then $ad = cb$. So $p$ divides $ad$. It does not divide $d$, so it divides $a$.
+Now let $\tfrac cd$ be the sum with $d = 1 \cdot 2 \cdots (p - 1)$. Then $[c]\,[d]^{-1} = [0]$, so $[c] = [0]$, and $p$ divides $c$. If $\tfrac ab$ is any way to write the sum, then $ad = cb$. So $p$ divides $ad$. A prime that divides a product [divides one of the factors](/atom/nt.division.coprime-divisor). It divides none of $1, \dots, p - 1$, so it does not divide their product $d$. So it divides $a$.
 :::
 
 ::problem x.nt.division.endings

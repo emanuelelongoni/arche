@@ -146,7 +146,7 @@ Show that beside the jump the sums $S_Nf$ exceed the limit $f(c+)$ by about $(G 
 +++ hint
 The saw jumps up by $1$. How can one make $f$ continuous? For which functions do the sums tend to the function [uniformly](/read/dev.ana.fourier.smooth.same-waves-moved)?
 +++
-The function $h(x) = f(x) - J\,w(x - c)$ has no jump, if it gets the right value at $c$. So it is continuous, and between the points $c$, $c + 1$, … it has a continuous slope, perhaps with a corner at $c$. Integration by parts from $c$ to $c + 1$ gives $\hat{h'}(n) = 2\pi in\,\hat h(n)$, as for a function without a corner. The squares of the shares of $h'$ have a finite sum, and so have the numbers $\frac1{n^2}$. As $|\hat h(n)| = \frac{|\hat{h'}(n)|}{2\pi|n|} \le |\hat{h'}(n)|^2 + \frac1{n^2}$, the sum of all $|\hat h(n)|$ is finite. So $S_Nh \to h$ uniformly.
+The function $h(x) = f(x) - J\,w(x - c)$ has no jump, if it gets the right value at $c$. So it is continuous, and between the points $c$, $c + 1$, … it has a continuous slope, perhaps with a corner at $c$. Integration by parts from $c$ to $c + 1$ gives $\hat{h'}(n) = 2\pi in\,\hat h(n)$, as for a function without a corner. The squares of the sizes of the shares of $h'$ have a finite sum, and so have the numbers $\frac1{n^2}$. As $|\hat h(n)| = \frac{|\hat{h'}(n)|}{2\pi|n|} \le |\hat{h'}(n)|^2 + \frac1{n^2}$, the sum of all $|\hat h(n)|$ is finite. So $S_Nh \to h$ uniformly.
 
 Uniformly means that the point may move. At $x_N = c + \frac1{2N}$ we have $S_Nh(x_N) - h(x_N) \to 0$, and $h(x_N) \to h(c) = f(c+) - \frac J2$. And $S_Nw(x_N - c) \to G$. Together
 

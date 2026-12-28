@@ -140,16 +140,18 @@ Let $f$ be continuous with period $1$, and let $n\hat f(n) \to 0$ for $|n| \to \
 :::
 
 :::pause no
-Look for a function with very few waves: only at the frequencies $2, 4, 8, 16, \dots$ Let the wave at $2^j$ have the weight $\frac{2^{-j}}{\sqrt j}$. Then look at the *squares* of the shares of $f'$.
+Look for a function with very few waves: only at the frequencies $2, 4, 8, 16, \dots$ Let the wave at $2^j$ have the weight $\frac{2^{-j}}{\sqrt j}$. Then look at the *squares* of the sizes of the shares of $f'$.
 +++
 Let $f(x) = \sum_{j \ge 1}\frac{2^{-j}}{\sqrt j}\cos(2\pi2^jx)$. The weights have a finite sum, so $f$ is continuous. At $n = \pm2^j$ we have $|n\hat f(n)| = \frac1{2\sqrt j}$, and this tends to $0$.
 
-Suppose that $f$ has a continuous derivative. Its shares are $2\pi in\hat f(n)$, and the sum of their squares would be finite, as for every continuous function. But at $n = \pm2^j$ the square is $\frac{\pi^2}j$, and [the sum of all $\frac1j$ is infinite](/read/dev.ana.series.blocks.over-the-edge). So there is no continuous derivative.
+Suppose that $f$ has a continuous derivative. Its shares are $2\pi in\hat f(n)$, and the sum of the squares of their sizes would be finite, as for every continuous function. But at $n = \pm2^j$ the square $|2\pi in\hat f(n)|^2$ is $\frac{\pi^2}j$, and [the sum of all $\frac1j$ is infinite](/read/dev.ana.series.blocks.over-the-edge). So there is no continuous derivative.
 :::
 
 So there is a gap between the two conditions, and functions live in it. If one only compares with powers of $n$, it has the width of one whole power: a fall like $\frac1{n^{k + 1.01}}$ is enough for $k$ derivatives, and from $k$ derivatives one gets hardly more than a fall like $\frac1{n^k}$.
 
-The gap can be made smaller, if one does not look at each share alone, but at the sum of their squares. Part (c) of the first theorem is an example. If $f$ has a continuous derivative, the sum of the $|\hat f(n)|$ is finite, although $n\hat f(n) \to 0$ alone would not give this.
+The gap can be made smaller, if one does not look at each share alone, but at the sum of the squares of their sizes. Part (c) of the first theorem is an example. If $f$ has a continuous derivative, the sum of the $|\hat f(n)|$ is finite, although $n\hat f(n) \to 0$ alone [would not give this][^log].
+
+[^log]: Let $f(x) = \sum_{n \ge 2}\frac{\sin2\pi nx}{n\ln n}$. The sums of $\frac{\sin2\pi nx}n$ are bounded, for all $x$ and all lengths together, and $\frac1{\ln n}$ falls to $0$. So the series converges uniformly, by summation by parts, and $f$ is continuous. For $|n| \ge 2$ we have $|n\hat f(n)| = \frac1{2\ln|n|}$, and this tends to $0$. But the sum of all $\frac1{n\ln n}$ is infinite.
 
 :::write squares proof | Squares help
 Let $f$ have a continuous derivative. Show that $\sum|\hat f(n)|$ is finite.
@@ -187,7 +189,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A derivative multiplies the share at $n$ by $2\pi in$.
 - If a function is smooth in pieces, a jump leaves shares like $\frac1n$. If it is continuous, a corner leaves shares like $\frac1{n^2}$.
 - A continuous function has derivatives of all orders exactly if its shares fall faster than every power.
-- For finitely many derivatives there is a gap between what is necessary and what is enough. The sum of squares makes it smaller.
+- For finitely many derivatives there is a gap between what is necessary and what is enough. The sum of the squares of the sizes makes it smaller.
 - If $f$ has a continuous derivative, its partial sums tend to it uniformly.
 - The sizes of the shares do not say how large the function is. For this one needs their directions, too.
 :::

@@ -107,7 +107,7 @@ At $x = \frac14$ the function has a corner. There is no slope. Do the sums come 
 
 ## Fast waves average out
 
-Everything so far rests on one fact, that shares tend to $0$. We know it from the sum of their squares. There is a second proof, which shows what happens.
+Everything so far rests on one fact, that shares tend to $0$. We know it from the sum of the squares of their sizes. There is a second proof, which shows what happens.
 
 The wave $e_n$ changes its sign if one moves by half a wavelength, $h = \frac1{2n}$. A continuous function hardly changes on this short way. So the integral over one half of the wave [almost cancels][^half] the one over the next.
 
@@ -156,7 +156,7 @@ $(e_1 - 1)D_N = e_{N + 1} - e_{-N}$. Multiply both sides by $e^{-i\pi t}$. This 
 $$D_N(t) = \frac{\sin((2N + 1)\pi t)}{\sin\pi t} .$$
 :::
 
-Let the values be at most $\varepsilon$ near $0$. Then this part of the integral is at most $\varepsilon$ times the integral of $|D_N|$ there. But [this integral grows beyond all bounds with $N$](/read/dev.ana.fourier.unique.invisible-to-powers), since $D_N$ swings between positive and negative values. So we get no bound that holds for all $N$. It helps to compare the values *with $t$*. Write the product in another way,
+Let $|f(t)| \le \varepsilon$ for $|t| \le \delta$. Then the absolute value of this part of the integral is at most $\varepsilon$ times the integral of $|D_N|$ there. Over the whole round [the integral of $|D_N|$ grows beyond all bounds with $N$](/read/dev.ana.fourier.unique.invisible-to-powers). For $\delta \le |t| \le \frac12$ the formula gives $|D_N(t)| \le \frac1{\sin\pi\delta}$, for every $N$. So it is the part with $|t| \le \delta$ that grows beyond all bounds, and we get no bound that holds for all $N$. It helps to compare the values *with $t$*. Write the product in another way,
 
 $$f(t)D_N(t) = \frac{f(t)}{\sin\pi t} \cdot \sin((2N + 1)\pi t) .$$
 

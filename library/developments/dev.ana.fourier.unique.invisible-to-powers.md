@@ -160,7 +160,7 @@ Both proofs show that the waves can point at a single place. The first does it w
 
 ## Everything is there
 
-We had an inequality: the squares of the shares have a sum of at most $\|f\|^2$. What was missing was what no wave sees. Now we know that there is nothing.
+We had an inequality: the squares of the sizes of the shares have a sum of at most $\|f\|^2$. What was missing was what no wave sees. Now we know that there is nothing.
 
 :::atom ana.fourier.parseval | Parseval's identity
 Let $f$ and $g$ be continuous and periodic. Then $\|f - S_Nf\| \to 0$ for $N \to \infty$, and

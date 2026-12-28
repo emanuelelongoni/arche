@@ -209,7 +209,7 @@ Not close at all. A sum $u$ of the others is perpendicular to $e_1$, so $\|e_1 -
 
 Now go back and read again what we proved about the best approximation. Leave out $e_1$ everywhere. Every step remains correct, word for word. So nothing that we have done so far can show that the waves suffice. Perhaps a wave is missing in *our* list, one that we have not thought of.
 
-The inequality in (c) says the same. The squares of the shares have a sum of *at most* $\|f\|^2$. If something is missing, it is exactly what no wave sees.
+The inequality in (c) says the same. The squares of the sizes of the shares have a sum of *at most* $\|f\|^2$. If something is missing, it is exactly what no wave sees.
 
 ::drills enough
 

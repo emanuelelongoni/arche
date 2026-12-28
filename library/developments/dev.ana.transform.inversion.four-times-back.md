@@ -197,7 +197,7 @@ Which of the two proofs is better? The first one works for more functions, also 
 
 ## Lengths stay
 
-On the circle the mean square of a function is the sum of the squares of its shares. What is it on the line?
+On the circle the mean square of a function is the sum of the squares of the sizes of its shares. What is it on the line?
 
 Begin with a formula that has nothing to do with the way back. For $f$ and $g$ in $\mathcal S$
 

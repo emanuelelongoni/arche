@@ -157,7 +157,7 @@ So a continuous function may have a series that does not converge. Now ask the o
 
 $$\sum_{n = 1}^\infty\frac{\sin2\pi nx}{\sqrt n}$$
 
-converges for every $x$, but the squares of the shares of a continuous function [have a finite sum](/read/dev.ana.fourier.bessel.the-constant-stays), and here they would not.
+converges for every $x$, but the squares of the sizes of the shares of a continuous function [have a finite sum](/read/dev.ana.fourier.bessel.the-constant-stays), and here they would not.
 
 Let two such series have the same sum at every point. Must they have the same coefficients? We cannot integrate to find the coefficients, since we only know convergence at each point. But the answer is good.
 

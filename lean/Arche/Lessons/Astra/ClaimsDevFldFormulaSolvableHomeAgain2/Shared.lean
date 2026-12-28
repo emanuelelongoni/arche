@@ -422,4 +422,143 @@ lemma RegularReturn.root (h : RegularReturn α f) {m : ℕ} (hm : m ≠ 0)
     rw [mul_pow, ek, one_mul]
     exact hz
 
+/-! ### Formulas on discs
+
+The constructors give the earlier lines used at each step. A finite list
+can be unfolded at its last line, duplicating a previous line when needed.
+Conversely, appending the lists for the arguments and then this step gives
+the corresponding list. The set Φ restricts which entire functions can be used.
+The last constructor only changes a representative outside D. -/
+
+inductive Formula (D : Set ℂ) (Φ : Set Fn) : Fn → Prop
+  | const (z : ℂ) : Formula D Φ (fun _ => z)
+  | var : Formula D Φ id
+  | add {f g : Fn} : Formula D Φ f → Formula D Φ g → Formula D Φ (fun z => f z + g z)
+  | sub {f g : Fn} : Formula D Φ f → Formula D Φ g → Formula D Φ (fun z => f z - g z)
+  | mul {f g : Fn} : Formula D Φ f → Formula D Φ g → Formula D Φ (fun z => f z * g z)
+  | div {f g : Fn} : Formula D Φ f → Formula D Φ g → (∀ z ∈ D, g z ≠ 0) →
+      Formula D Φ (fun z => f z / g z)
+  | apply {f φ : Fn} : Formula D Φ f → φ ∈ Φ → Differentiable ℂ φ → Formula D Φ (φ ∘ f)
+  | root {f g : Fn} (m : ℕ) : m ≠ 0 → Formula D Φ f → DifferentiableOn ℂ g D →
+      (∀ z ∈ D, g z ^ m = f z) → Formula D Φ g
+  | log {f g : Fn} : Formula D Φ f → DifferentiableOn ℂ g D → (∀ z ∈ D, Complex.exp (g z) = f z) →
+      Formula D Φ g
+  | integral {f g : Fn} : Formula D Φ f → (∀ z ∈ D, HasDerivAt g (f z) z) → Formula D Φ g
+  | congr {f g : Fn} : Formula D Φ f → EqOn f g D → Formula D Φ g
+
+def Solves (Φ : Set Fn) (P : ℂ → ℂ → Prop) : Prop :=
+  ∃ (a : ℂ) (r : ℝ), 0 < r ∧ ∃ f, Formula (ball a r) Φ f ∧ ∀ t ∈ ball a r, P t (f t)
+
+def calculator : Set Fn := {Complex.exp, Complex.sin}
+
+variable {D D' : Set ℂ} {Φ : Set Fn}
+
+lemma Formula.restrict (h : Formula D Φ f) (s : D' ⊆ D) : Formula D' Φ f := by
+  induction h with
+  | const z => exact .const z
+  | var => exact .var
+  | add _ _ h k => exact .add h k
+  | sub _ _ h k => exact .sub h k
+  | mul _ _ h k => exact .mul h k
+  | div _ _ e h k => exact .div h k (fun z hz => e z (s hz))
+  | apply _ a e h => exact .apply h a e
+  | root m hm _ d e h => exact .root m hm h (d.mono s) (fun z hz => e z (s hz))
+  | log _ d e h => exact .log h (d.mono s) (fun z hz => e z (s hz))
+  | integral _ e h => exact .integral h (fun z hz => e z (s hz))
+  | congr _ e h => exact .congr h (e.mono s)
+
+lemma Formula.hol (h : Formula D Φ f) : DifferentiableOn ℂ f D := by
+  induction h with
+  | const _ => exact differentiableOn_const _
+  | var => exact differentiableOn_id
+  | add _ _ h k => exact h.add k
+  | sub _ _ h k => exact h.sub k
+  | mul _ _ h k => exact h.mul k
+  | div _ _ e h k => exact h.div k e
+  | apply _ _ e h => exact e.comp_differentiableOn h
+  | root _ _ _ d _ _ | log _ d _ _ => exact d
+  | integral _ e _ => exact fun z hz => (e z hz).differentiableAt.differentiableWithinAt
+  | congr _ e h => exact h.congr e.symm
+
+/-- A formula for f on some neighbourhood of a. Shrinking to a disc
+makes the common domain of finitely many local choices explicit. -/
+def Built (Φ : Set Fn) (a : ℂ) (f : Fn) := ∃ D ∈ 𝓝 a, Formula D Φ f
+
+lemma Built.hol (h : Built Φ a f) : AnalyticAt ℂ f a := by
+  obtain ⟨_, mem, formula⟩ := h
+  obtain ⟨r, hr, sub⟩ := Metric.mem_nhds_iff.mp mem
+  exact (formula.restrict sub).hol.analyticOnNhd isOpen_ball _ (mem_ball_self hr)
+
+lemma Built.const (z : ℂ) : Built Φ a (fun _ => z) := ⟨_, univ_mem, .const z⟩
+lemma Built.var : Built Φ a id := ⟨_, univ_mem, .var⟩
+
+lemma Built.add (h : Built Φ a f) (j : Built Φ a g) : Built Φ a (fun t => f t + g t) := by
+  obtain ⟨_, mem, x⟩ := h
+  obtain ⟨_, mem', y⟩ := j
+  exact ⟨_, inter_mem mem mem', .add (x.restrict inter_subset_left) (y.restrict inter_subset_right)⟩
+
+lemma Built.sub (h : Built Φ a f) (j : Built Φ a g) : Built Φ a (fun t => f t - g t) := by
+  obtain ⟨_, mem, x⟩ := h
+  obtain ⟨_, mem', y⟩ := j
+  exact ⟨_, inter_mem mem mem', .sub (x.restrict inter_subset_left) (y.restrict inter_subset_right)⟩
+
+lemma Built.mul (h : Built Φ a f) (j : Built Φ a g) : Built Φ a (fun t => f t * g t) := by
+  obtain ⟨_, mem, x⟩ := h
+  obtain ⟨_, mem', y⟩ := j
+  exact ⟨_, inter_mem mem mem', .mul (x.restrict inter_subset_left) (y.restrict inter_subset_right)⟩
+
+lemma Built.pow (h : Built Φ a f) (m : ℕ) : Built Φ a (fun t => f t ^ m) := by
+  induction m with
+  | zero => simpa using (Built.const (Φ := Φ) (a := a) 1)
+  | succ m ih => simpa only [pow_succ] using ih.mul h
+
+lemma Built.div (h : Built Φ a f) (j : Built Φ a g) (nz : g a ≠ 0) :
+    Built Φ a (fun t => f t / g t) := by
+  have ne := j.hol.continuousAt.eventually_ne nz
+  obtain ⟨_, mem, x⟩ := h
+  obtain ⟨_, mem', y⟩ := j
+  exact ⟨_, inter_mem mem (inter_mem mem' ne), .div (x.restrict inter_subset_left)
+    (y.restrict (inter_subset_right.trans inter_subset_left)) (fun _ e => e.2.2)⟩
+
+lemma Built.comp {φ : Fn} (h : Built Φ a f) (allowed : φ ∈ Φ) (entire : Differentiable ℂ φ) :
+    Built Φ a (φ ∘ f) := by
+  obtain ⟨_, mem, x⟩ := h
+  exact ⟨_, mem, .apply x allowed entire⟩
+
+lemma Built.log (h : Built Φ a f) (an : AnalyticAt ℂ g a)
+    (e : Complex.exp ∘ g =ᶠ[𝓝 a] f) : Built Φ a g := by
+  obtain ⟨_, mem, x⟩ := h
+  obtain ⟨ρ, hr, d⟩ := disc an
+  exact ⟨_, inter_mem mem (inter_mem (ball_mem_nhds _ hr) e),
+    .log (x.restrict inter_subset_left) (d.mono (inter_subset_right.trans inter_subset_left))
+      (fun _ hz => hz.2.2)⟩
+
+lemma Built.root {m : ℕ} (hm : m ≠ 0) (h : Built Φ a f) (an : AnalyticAt ℂ g a)
+    (e : (fun t => g t ^ m) =ᶠ[𝓝 a] f) : Built Φ a g := by
+  obtain ⟨_, mem, x⟩ := h
+  obtain ⟨ρ, hr, d⟩ := disc an
+  exact ⟨_, inter_mem mem (inter_mem (ball_mem_nhds _ hr) e),
+    .root m hm (x.restrict inter_subset_left) (d.mono (inter_subset_right.trans inter_subset_left))
+      (fun _ hz => hz.2.2)⟩
+
+lemma Built.takeRoot (h : Built Φ a f) (m : ℕ) (hm : m ≠ 0) (nz : f a ≠ 0) :
+    ∃ g, Built Φ a g ∧ (∀ᶠ z in 𝓝 a, g z ^ m = f z) ∧ g a ≠ 0 := by
+  obtain ⟨w, hw⟩ := IsAlgClosed.exists_pow_nat_eq (f a) (Nat.one_le_iff_ne_zero.mpr hm)
+  have nw : w ≠ 0 := fun e => nz (by rw [← hw, e, zero_pow hm])
+  have an : AnalyticAt ℂ (fun z : ℂ => z ^ m) w := analyticAt_id.pow m
+  have d := power_regular hm nw
+  let L := HasStrictDerivAt.localInverse _ _ _ an.hasStrictDerivAt d
+  have hol : AnalyticAt ℂ L (f a) := hw ▸ an.analyticAt_localInverse d
+  have T : Tendsto f (𝓝 a) (𝓝 (w ^ m)) := by rw [hw]; exact h.hol.continuousAt
+  have eq : ∀ᶠ z in 𝓝 a, L (f z) ^ m = f z :=
+    T.eventually (an.hasStrictDerivAt.eventually_right_inverse d)
+  exact ⟨L ∘ f, h.root hm (hol.comp h.hol) eq, eq, fun e =>
+    nz (by rw [← eq.self_of_nhds, show L (f a) = 0 from e, zero_pow hm])⟩
+
+lemma Built.solves {P : ℂ → ℂ → Prop} (h : Built Φ a f)
+    (eq : ∀ᶠ z in 𝓝 a, P z (f z)) : Solves Φ P := by
+  obtain ⟨D, mem, form⟩ := h
+  obtain ⟨r, hr, hsub⟩ := Metric.mem_nhds_iff.mp (inter_mem mem eq)
+  exact ⟨a, r, hr, f, form.restrict (hsub.trans inter_subset_left), fun _ hz => (hsub hz).2⟩
+
 end Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain2.Shared

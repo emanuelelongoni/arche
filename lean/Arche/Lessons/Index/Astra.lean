@@ -1159,6 +1159,8 @@ import Arche.Lessons.Astra.GeoCauchyNMissingGeometry1.Rigidity
 import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Arm
 import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Complete
 import Arche.Lessons.Astra.GeoConvexBodiesKSeventhSelection1.JohnBound
+import Arche.Lessons.Astra.GeoCurvesCurves2.Eight
+import Arche.Lessons.Astra.GeoCurvesCurves3.Star
 import Arche.Lessons.Astra.GeoManifoldsLTopologyCategories1.DeRham
 import Arche.Lessons.Astra.GeoRiemannRochNMissingGeometry1.Euler
 import Arche.Lessons.Astra.IntervalsAreConnected.Intervals

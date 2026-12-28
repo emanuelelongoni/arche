@@ -453,13 +453,234 @@ lemma classes (minus : (-1 : Q) ∈ G) (p r : P G) (i j : ℕ)
     change q * gen G (axis G p)^i * q⁻¹ = gen G (axis G r)^i
     rw [← conj_pow,conjugate_gen G p r q hq e]
 
-#check conj_pow
-#check MulAction.orbitRel_apply
-#check MulAction.mem_orbit_iff
-#check MulAction.orbitRel.Quotient
-#check Quotient.out_eq
-#check Set.ncard_diff
-#check Equiv.sumCompl
-#check MulAction.orbit_eq_iff
-#check MulAction.orbitRel.Quotient.orbit
+
+
+abbrev depth (o : Orbs G) := n G (axis G o.out)
+abbrev Steps (o : Orbs G) := Fin (depth G o - 1)
+def minusG (minus : (-1 : Q) ∈ G) : G := ⟨-1,minus⟩
+
+lemma one_other (minus : (-1 : Q) ∈ G) : (1 : G) ≠ minusG G minus :=
+  fun e => ne_neg 1 (congrArg (fun q : G => q.val) e)
+
+lemma central_singletons (minus : (-1 : Q) ∈ G) (a : G)
+    (h : a = 1 ∨ a = minusG G minus) (b : G) : IsConj a b ↔ a = b := by
+  rw [isConj_iff]
+  refine ⟨?_,fun e => ⟨1,by simp [e]⟩⟩
+  rintro ⟨r,rfl⟩
+  rcases h with rfl|rfl
+  · simp
+  · apply Subtype.ext
+    change (-1 : Q) = r.val * -1 * r.val⁻¹
+    simp
+
+lemma count_two {A : Type} [Finite A] {a b : A} (h : a ≠ b) :
+    Nat.card A = 2 + Nat.card {x : A // x ≠ a ∧ x ≠ b} := by
+  classical
+  have hc : Nat.card {x : A // x = a ∨ x = b} = 2 := by
+    change Nat.card ↥({a,b} : Set A) = 2
+    exact Nat.card_coe_set_eq _ |>.trans (Set.ncard_pair h)
+  have he := Nat.card_congr (Equiv.sumCompl (fun x : A => x = a ∨ x = b))
+  rw [Nat.card_sum,hc] at he
+  simpa only [not_or] using he.symm
+
+lemma own (o : Orbs G) (p : P G) :
+    p ∈ orbit (R G) o.out ↔ Quotient.mk (orbitRel (R G) (P G)) p = o := by
+  rw [← orbitRel_apply, ← Quotient.eq, Quotient.out_eq]
+
+lemma index_inj {o o' : Orbs G} {i : Steps G o} {j : Steps G o'}
+    (h : o'.out ∈ orbit (R G) o.out) (e : i.val + 1 = j.val + 1) :
+    (⟨o,i⟩ : Σ r : Orbs G, Steps G r) = ⟨o',j⟩ := by
+  have eq := (own G _ _).mp h
+  rw [Quotient.out_eq] at eq
+  subst o'
+  exact congrArg (Sigma.mk o) (Fin.ext (Nat.succ.inj e))
+
+lemma class_card (minus : (-1 : Q) ∈ G) :
+    Nat.card (ConjClasses G) = 2 + ∑ o : Orbs G, (depth G o - 1) := by
+  let a := ConjClasses.mk (1 : G)
+  let b := ConjClasses.mk (minusG G minus)
+  have h : a ≠ b := by
+    intro he
+    exact one_other G minus ((central_singletons G minus 1 (.inl rfl) _).mp
+      (ConjClasses.mk_eq_mk_iff_isConj.mp he))
+  let M := {x : ConjClasses G // x ≠ a ∧ x ≠ b}
+  let f : (Σ o : Orbs G, Steps G o) → M := fun ⟨o,i⟩ =>
+    ⟨ConjClasses.mk (el G minus o.out (i.val+1)), by
+      have nc := necentral G _ (two G o.out) (i.val+1) (by omega)
+        (by have hi : i.val < n G (axis G o.out) - 1 := i.isLt; omega)
+      constructor
+      · intro hh
+        have eq := (central_singletons G minus 1 (.inl rfl) _).mp
+          (ConjClasses.mk_eq_mk_iff_isConj.mp hh.symm)
+        exact nc.1 (congrArg (fun q : G => q.val) eq.symm)
+      · intro hh
+        have eq := (central_singletons G minus _ (.inr rfl) _).mp
+          (ConjClasses.mk_eq_mk_iff_isConj.mp hh.symm)
+        exact nc.2 (congrArg (fun q : G => q.val) eq.symm)⟩
+  have bij : Function.Bijective f := by
+    constructor
+    · rintro ⟨o,i⟩ ⟨r,j⟩ e
+      have hi : i.val < n G (axis G o.out) - 1 := i.isLt
+      have hj : j.val < n G (axis G r.out) - 1 := j.isLt
+      have eq := (classes G minus o.out r.out (i.val+1) (j.val+1) (by omega)
+        (by omega) (by omega) (by omega)).mp
+        (ConjClasses.mk_eq_mk_iff_isConj.mp (congrArg Subtype.val e))
+      exact index_inj G eq.1 eq.2
+    · rintro ⟨c,h₁,h₂⟩
+      obtain ⟨q,rfl⟩ := ConjClasses.mk_surjective c
+      have ne : q.val ≠ 1 := fun e => h₁ (congrArg ConjClasses.mk (show q = 1 from Subtype.ext e))
+      have ng : q.val ≠ -1 := fun e => h₂ (congrArg ConjClasses.mk (show q = minusG G minus from Subtype.ext e))
+      obtain ⟨p,m,lo,hi,eq⟩ := represent G minus q q.property ne ng
+      let o : Orbs G := Quotient.mk _ p
+      have ho : p ∈ orbit (R G) o.out := (own G o p).mpr rfl
+      have hd : m < depth G o := by unfold depth; rw [invariant G o.out p ho]; exact hi
+      let i : Steps G o := ⟨m-1,by omega⟩
+      have e : i.val + 1 = m := Nat.sub_add_cancel lo
+      refine ⟨⟨o,i⟩,Subtype.ext ?_⟩
+      change ConjClasses.mk (el G minus o.out (i.val+1)) = ConjClasses.mk q
+      rw [e,← show el G minus p m = q from Subtype.ext eq,ConjClasses.mk_eq_mk_iff_isConj]
+      exact (classes G minus o.out p m m lo hd lo hi).mpr ⟨ho,rfl⟩
+  rw [count_two h,← Nat.card_congr (Equiv.ofBijective f bij),Nat.card_sigma]
+  simp [Steps]
+
+
+lemma elem_card (minus : (-1 : Q) ∈ G) :
+    Nat.card G = 2 + ∑ o : Orbs G, Nat.card (orbit (R G) o.out) * (depth G o - 1) := by
+  let M := {q : G // q ≠ 1 ∧ q ≠ minusG G minus}
+  let f : (Σ o : Orbs G, ↥(orbit (R G) o.out) × Steps G o) → M :=
+    fun ⟨o,p,i⟩ => ⟨el G minus p.val (i.val+1),by
+      have hi : i.val < n G (axis G o.out) - 1 := i.isLt
+      rw [invariant G o.out p p.property] at hi
+      have nc := necentral G _ (two G p) (i.val+1) (by omega) (by omega)
+      exact ⟨fun h => nc.1 (congrArg (fun q : G => q.val) h),
+        fun h => nc.2 (congrArg (fun q : G => q.val) h)⟩⟩
+  have bij : Function.Bijective f := by
+    constructor
+    · rintro ⟨o,p,i⟩ ⟨r,s,j⟩ e
+      have hi : i.val < n G (axis G o.out) - 1 := i.isLt
+      have hj : j.val < n G (axis G r.out) - 1 := j.isLt
+      rw [invariant G o.out p p.property] at hi
+      rw [invariant G r.out s s.property] at hj
+      have eq := unique_rep G (axis G p) (axis G s) (i.val+1) (j.val+1)
+        (by omega) (by omega) (by omega) (by omega) (congrArg (fun q : M => q.val.val) e)
+      have same : p.val = s.val := Subtype.ext (congrArg (fun x : Axis => x.val) eq.1)
+      have a := (own G _ _).mp p.property
+      rw [same,(own G _ _).mp s.property] at a
+      subst r
+      exact congrArg (Sigma.mk o) (Prod.ext (Subtype.ext same) (Fin.ext (Nat.succ.inj eq.2)))
+    · rintro ⟨q,h₁,h₂⟩
+      obtain ⟨p,m,lo,hi,eq⟩ := represent G minus q q.property (fun e => h₁ (Subtype.ext e))
+        (fun e => h₂ (Subtype.ext e))
+      let o : Orbs G := Quotient.mk _ p
+      have ho : p ∈ orbit (R G) o.out := (own G o p).mpr rfl
+      have hd : m < depth G o := by unfold depth; rw [invariant G o.out p ho]; exact hi
+      let i : Steps G o := ⟨m-1,by omega⟩
+      refine ⟨⟨o,⟨p,ho⟩,i⟩,Subtype.ext (Subtype.ext ?_)⟩
+      change gen G (axis G p) ^ (i.val+1) = q.val
+      rw [show i.val + 1 = m from Nat.sub_add_cancel lo,eq]
+  rw [count_two (one_other G minus),← Nat.card_congr (Equiv.ofBijective f bij),Nat.card_sigma]
+  simp [Nat.card_prod,Steps]
+
+lemma pole_eq (minus : (-1 : Q) ∈ G) :
+    (∑ o : Orbs G, PoleCountingEquation.term (depth G o)) =
+      2 - 2 / (Nat.card (R G) : ℚ) := by
+  have pos : (0 : ℚ) < Nat.card (R G) := by exact_mod_cast (Nat.card_pos (α := R G))
+  have cnt := elem_card G minus
+  rw [twice _ minus] at cnt
+  have c := congrArg (Nat.cast : ℕ → ℚ) cnt
+  push_cast at c
+  apply mul_right_cancel₀ pos.ne'
+  rw [Finset.sum_mul,sub_mul,div_mul_cancel₀ _ pos.ne']
+  have aux (o : Orbs G) : PoleCountingEquation.term (depth G o) * (Nat.card (R G) : ℚ) =
+      Nat.card (orbit (R G) o.out) * ((↑(depth G o - 1) : ℚ)) := by
+    have d : 2 ≤ depth G o := two G o.out
+    have e : (Nat.card (R G) : ℚ) = Nat.card (orbit (R G) o.out) * (depth G o : ℚ) := by
+      exact_mod_cast (orbitSize G o.out).symm
+    rw [PoleCountingEquation.term,e,Nat.cast_sub (by omega : 1 ≤ depth G o)]
+    push_cast
+    field_simp
+  simp_rw [aux]
+  linarith
+
+
+
+def ordered := (Finset.univ.val.map (depth G)).sort (· ≤ ·)
+
+lemma mem_ordered (k : ℕ) : k ∈ ordered G ↔ ∃ o, depth G o = k := by
+  simp [ordered,Multiset.mem_sort]
+
+abbrev N := Nat.card (R G)
+
+lemma order_bounds (o : Orbs G) : 2 ≤ depth G o ∧ depth G o ≤ N G := by
+  have pos : 0 < N G := Nat.card_pos
+  exact ⟨two G o.out,Nat.le_of_dvd pos ⟨_,(orbitSize G o.out).symm.trans (mul_comm _ _)⟩⟩
+
+lemma trivial_case (h : N G = 1) : ordered G = [] := by
+  by_contra hn
+  obtain ⟨i,hi⟩ := List.exists_mem_of_ne_nil _ hn
+  obtain ⟨o,rfl⟩ := (mem_ordered G i).mp hi
+  have := order_bounds G o
+  omega
+
+lemma solve (minus : (-1 : Q) ∈ G) (h : 2 ≤ N G) :
+    PoleCountingEquation.Row (N G) (ordered G) := by
+  have eq : ((ordered G).map PoleCountingEquation.term).sum = 2 - 2 / (N G : ℚ) := by
+    refine Eq.trans ?_ (pole_eq G minus)
+    rw [← Multiset.sum_coe,← Multiset.map_coe,ordered,Multiset.sort_eq,Multiset.map_map,
+      Finset.sum_map_val]
+    rfl
+  refine PoleCountingEquation.solve _ h _ ?_ (Multiset.pairwise_sort _ _) ?_ eq
+  · intro hn
+    rw [hn] at eq
+    simp only [List.map_nil,List.sum_nil] at eq
+    have lo : (2 : ℚ) ≤ N G := by exact_mod_cast h
+    have bound : 2 / (N G : ℚ) ≤ 1 := (div_le_iff₀ (by linarith)).mpr (by linarith)
+    linarith
+  · intro i hi
+    obtain ⟨o,rfl⟩ := (mem_ordered G i).mp hi
+    exact order_bounds G o
+
+lemma two_orbits (minus : (-1 : Q) ∈ G) (h : ordered G = [N G,N G]) : IsCyclic G := by
+  obtain ⟨o,ho⟩ := (mem_ordered G (N G)).mp (by simp [h])
+  have eq : station G (axis G o.out) = G := by
+    apply Subgroup.eq_of_le_of_card_ge inf_le_left
+    rw [size _ minus, twice _ minus]
+    exact le_of_eq (congrArg (2*·) ho.symm)
+  have he : G = Subgroup.zpowers (gen G (axis G o.out)) :=
+    eq.symm.trans (generate G minus _ (two G o.out))
+  exact he.symm ▸ (Subgroup.isCyclic_zpowers _)
+
+def Generator (x : Axis) (q : Q) : Prop :=
+  station G x = Subgroup.zpowers q ∧
+  (∀ v ∈ eig x, psi q.val *ᵥ v = root (n G x) • v) ∧
+  (∀ w : W, (∀ v ∈ eig x, star v ⬝ᵥ w = 0) →
+      psi q.val *ᵥ w = Complex.exp ((-(Real.pi / n G x : ℝ) : ℝ) * Complex.I) • w)
+
+lemma generator (minus : (-1 : Q) ∈ G) (p : P G) :
+    ∃! q, Generator G (axis G p) q := by
+  let x := axis G p
+  let t := Real.pi / n G x
+  refine ⟨gen G x,⟨generate G minus _ (two G p), split x t,?_⟩,?_⟩
+  · intro w hw
+    have e := split (opposite x) (-t) w (perp x w hw)
+    rw [negative_angle] at e
+    exact e
+  · intro q hq
+    obtain ⟨v,hv,hne⟩ := witness x
+    exact Subtype.ext (faithful hne ((hq.2.1 v hv).trans (split x t v hv).symm))
+
+lemma positive (p : P G) (m : ℕ) (lo : 0 < m) (hi : m < n G (axis G p)) :
+    ∃ z : ℂ, 0 < z.im ∧ ∀ v ∈ eig (axis G p),
+      psi ((gen G (axis G p))^m : Q).val *ᵥ v = z • v := by
+  let t : ℝ := m * (Real.pi / n G (axis G p))
+  rw [anglePow]
+  refine ⟨_,?_,split (axis G p) t⟩
+  have h := acute _ _ lo hi
+  simpa [Complex.exp_mul_I,← Complex.ofReal_sin,← Complex.ofReal_cos] using
+    (show 0 < Real.sin t from Real.sin_pos_of_pos_of_lt_pi h.1 h.2)
+
+#check Equiv.ofBijective
+#check MulEquiv.surjective
+#check Subgroup.map_equiv
+#check Module.finrank_span_singleton
 

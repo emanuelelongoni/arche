@@ -297,7 +297,7 @@ lemma cancel_at (p : Pt) (F T : Form) (nz : eval p.rep T ≠ 0) :
 
 lemma regular : ∃ r, D.n r = 1 := by
   let f : ℂ → Pt := fun z => Projectivization.mk ℂ ![z, 1] (fun h => one_ne_zero (congrFun h 1))
-  haveI : Infinite Pt := Infinite.of_injective f (by
+  have : Infinite Pt := Infinite.of_injective f (by
     intro x y h
     simpa [f, Arche.Lessons.Invariants.KleinGroup.mk_eq_iff] using h)
   obtain ⟨r, hr⟩ := D.poles.exists_notMem
@@ -349,7 +349,11 @@ lemma spans : space D = Submodule.span ℂ {high D A, high D B} := by
     rintro _ ⟨p, rfl⟩
     obtain ⟨a,b,e⟩ := expand D all A B ab (high_degree D p) (all p)
     exact Submodule.mem_span_pair.mpr ⟨a,b,by rw [← C_mul', ← C_mul']; exact e⟩
-  · exact Submodule.span_mono (by simp)
+  · exact Submodule.span_mono (by
+      intro x hx
+      rcases Set.mem_insert_iff.mp hx with rfl | hx
+      · exact ⟨A,rfl⟩
+      · exact ⟨B, (Set.mem_singleton_iff.mp hx).symm⟩)
 
 omit all in
 lemma independent : LinearIndependent ℂ ![high D A, high D B] := by
@@ -361,7 +365,7 @@ lemma independent : LinearIndependent ℂ ![high D A, high D B] := by
 lemma dim : Module.finrank ℂ (space D) = 2 := by
   have e : Set.range ![high D A, high D B] = {high D A, high D B} := by
     ext x
-    simp [Fin.exists_fin_two, eq_comm]
+    simp [or_comm]
   rw [spans D all A B ab, ← e, finrank_span_eq_card (independent D A B ab)]
   simp
 
@@ -407,3 +411,126 @@ lemma proportional (mem : F ∈ space D) : ∃ p c, F = C c * high D p := by
           mul_left_comm]
   obtain ⟨p,hp⟩ := exists_zero pair.1 (by have := D.positive; omega)
   exact ⟨p, multiple D all pair.1 pair.2 p hp⟩
+
+omit ab all
+
+/-- Monomials in pole forms, listing a representative repeatedly for an exponent. -/
+def Mono (P : Form) := ∃ L : List Pt, (∀ p ∈ L, 2 ≤ D.n p) ∧ (L.map (orbitForm G)).prod = P
+
+lemma mono_one : Mono D 1 := ⟨[], by simp⟩
+
+lemma mono_atom {p : Pt} (hp : 2 ≤ D.n p) : Mono D (orbitForm G p) := ⟨[p], by simp [hp]⟩
+
+variable {P : Form}
+lemma mono_mul (h : Mono D P) (k : Mono D F) : Mono D (P * F) := by
+  obtain ⟨L,hL,rfl⟩ := h
+  obtain ⟨M,hM,rfl⟩ := k
+  exact ⟨L ++ M, fun p hp => (List.mem_append.mp hp).elim (hL p) (hM p), by simp⟩
+
+lemma mono_high {p : Pt} (hp : 2 ≤ D.n p) : Mono D (high D p) := by
+  suffices ∀ m : ℕ, Mono D ((orbitForm G p)^m) from this _
+  intro m
+  induction m with
+  | zero => rw [pow_zero]; exact mono_one D
+  | succ m ih => rw [pow_succ]; exact mono_mul D ih (mono_atom D hp)
+
+def generated (η : G → ℂ) := Submodule.span ℂ {P | Mono D P ∧ Eigen G P η}
+
+lemma generated_mul {η ψ : G → ℂ} (h : Mono D P) (e : Eigen G P η)
+    (step : ∀ g, η g * ψ g = χ g) (f : F ∈ generated D ψ) : P * F ∈ generated D χ := by
+  induction f using Submodule.span_induction with
+  | mem x hx =>
+    refine Submodule.subset_span ⟨mono_mul D h hx.1, fun g => ?_⟩
+    rw [map_mul, e g, hx.2 g, ← step, map_mul]
+    ring
+  | zero => simp
+  | add x y _ _ hx hy => rw [mul_add]; exact Submodule.add_mem _ hx hy
+  | smul a x _ hx => rw [mul_smul_comm]; exact Submodule.smul_mem _ _ hx
+
+omit [Finite G] in
+lemma cofactor_eigen {η : G → ℂ} (h : Eigen G P η) (nz : P ≠ 0) (f : Eigen G (P * F) χ) :
+    Eigen G F (fun g => χ g / η g) ∧ ∀ g, η g * (χ g / η g) = χ g := by
+  have en (g : G) : η g ≠ 0 := by
+    intro e
+    apply act_ne G g nz
+    rw [h g,e,C_0,zero_mul]
+  have step (g : G) : η g * (χ g / η g) = χ g := mul_div_cancel₀ _ (en g)
+  refine ⟨fun g => ?_,step⟩
+  apply mul_left_cancel₀ (act_ne G g nz)
+  dsimp only
+  rw [← map_mul, f g, h g]
+  conv_lhs => rw [← step g, map_mul]
+  ring
+
+include ab all
+
+/-- Step 4. Remove one orbit at a time. When it is regular, distribute its two
+terms before multiplying by the cofactor. Both terms restore the same character. -/
+lemma generation (ha : 2 ≤ D.n A) (hb : 2 ≤ D.n B) {η : G → ℂ}
+    (hom : F.IsHomogeneous d) (inv : Eigen G F η) (nz : F ≠ 0) : F ∈ generated D η := by
+  induction d using Nat.strong_induction_on generalizing F η with
+  | ind d ih =>
+    by_cases hd : d = 0
+    · subst d
+      obtain ⟨a,rfl⟩ := constant hom
+      have h : Eigen G 1 η := by
+        intro g
+        have hg := inv g
+        rw [show (act G).act g (C a) = C a from ((act G).act g).commutes a] at hg
+        rw [map_one, mul_one]
+        exact mul_right_cancel₀ nz (by rw [one_mul]; exact hg)
+      have hm : (1 : Form) ∈ generated D η := Submodule.subset_span ⟨mono_one D,h⟩
+      simpa only [← C_mul', mul_one] using Submodule.smul_mem _ a hm
+    obtain ⟨p,hp⟩ := exists_zero hom (Nat.pos_of_ne_zero hd)
+    obtain ⟨E,k,rfl,hE,nE,deg⟩ := div_orbit hom inv nz hp
+    have lt : k < d := by have := degree (G := G) p; omega
+    by_cases pole : 2 ≤ D.n p
+    · obtain ⟨ξ, e⟩ := character G p
+      obtain ⟨co,step⟩ := cofactor_eigen e (product_ne _) inv
+      exact generated_mul D (mono_atom D pole) e step (ih k lt hE co nE)
+    · have eq : orbitForm G p = high D p := by
+        have := npos D p
+        rw [high, show D.n p = 1 by omega, pow_one]
+      rw [eq] at inv ⊢
+      obtain ⟨co,step⟩ := cofactor_eigen (all p) (high_ne D p) inv
+      have recE := ih k lt hE co nE
+      obtain ⟨a,b,e⟩ := expand D all A B ab (high_degree D p) (all p)
+      rw [← e, add_mul, mul_assoc, mul_assoc, C_mul', C_mul']
+      exact Submodule.add_mem _ (Submodule.smul_mem _ a
+        (generated_mul D (mono_high D ha) (all A) step recE)) (Submodule.smul_mem _ b
+        (generated_mul D (mono_high D hb) (all B) step recE))
+
+omit all
+
+/-- Orbit forms (a)–(c). The poles input supplies the orbit sizes, stabilizer
+generators and the fact that there are two distinct pole orbits, represented
+here by A and B. Indexing forms by points simply repeats the same form on each
+orbit. On a regular orbit the exponent in high is one. -/
+theorem certificate (ha : 2 ≤ D.n A) (hb : 2 ≤ D.n B) :
+    (∀ q, (orbitForm G q).IsHomogeneous (points G q).card ∧
+      (∀ p, eval p.rep (orbitForm G q) = 0 ↔ p ∈ points G q) ∧
+      ∃ ξ : G →* ℂˣ, Eigen G (orbitForm G q) (fun g => ξ g) ∧
+        ∀ p, 2 ≤ D.n p → (ξ (D.gen p) : ℂ) = Complex.exp
+          (-angle (D.n p) * ((points G q).card - (if p ∈ points G q then 2 else 0) : ℂ))) ∧
+    (∃ ε : G →* ℂˣ, ∀ q, (high D q).IsHomogeneous N ∧ Eigen G (high D q) (fun g => ε g)) ∧
+    space D = Submodule.span ℂ {high D A, high D B} ∧
+    LinearIndependent ℂ ![high D A, high D B] ∧ Module.finrank ℂ (space D) = 2 ∧
+    (∀ T, T ∉ points G A → T ∉ points G B →
+      ∃ u v w : ℂ, u ≠ 0 ∧ v ≠ 0 ∧ w ≠ 0 ∧
+        (C u * orbitForm G A)^D.n A + (C v * orbitForm G B)^D.n B +
+          (C w * orbitForm G T)^D.n T = 0) ∧
+    (∀ Q ∈ space D, ∃ p c, Q = C c * high D p) ∧
+    (∀ (Q : Form) (m : ℕ), Q.IsHomogeneous m → Q ≠ 0 → (∀ g, (act G).act g Q = Q) →
+      Q ∈ Submodule.span ℂ {P | Mono D P ∧ ∀ g, (act G).act g P = P}) := by
+  obtain ⟨ε,hε⟩ := common D
+  refine ⟨fun q => ?_, ⟨ε, fun q => ⟨high_degree D q,hε q⟩⟩, spans D hε A B ab,
+    independent D A B ab, dim D hε A B ab, relation D hε A B ab,
+    fun _ h => proportional D hε h, ?_⟩
+  · obtain ⟨ξ, e⟩ := character G q
+    exact ⟨product_homogeneous _, fun p => eval_zero G p q, ξ, e, fun p hp => char_at D q p hp ξ e⟩
+  · intro Q m hom nz inv
+    simpa [generated, Eigen] using generation D hε A B ab ha hb (η := fun _ => 1)
+      hom (by intro g; simp [inv g]) nz
+
+end
+end Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.OrbitForms

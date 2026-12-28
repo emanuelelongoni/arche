@@ -61,7 +61,7 @@ theorem certificate :
     (∀ B : Set C, price B < 1/8 → ∃ x : C, ∀ i, vertex x i ∉ B) ∧
     price arc = 1/8 ∧ ∀ x : C, ∃! i, vertex x i ∈ arc := by
   refine ⟨avoid,le_antisymm ?_ ?_,hit⟩
-  · exact (real_cover _).trans (by rw [Real.volume_Ioc];norm_num)
+  · exact (real_cover _).trans (by rw [Real.volume_Ioc,sub_zero,ENNReal.ofReal_div_of_pos (by norm_num)];norm_num)
   · by_contra! h
     obtain ⟨x,hx⟩ := avoid arc h
     obtain ⟨i,hi,_⟩ := hit x

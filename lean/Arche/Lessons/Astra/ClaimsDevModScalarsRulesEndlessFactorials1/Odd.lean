@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace Arche.Lessons.Astra.ClaimsDevModScalarsRulesEndlessFactorials1.OddPart
+namespace Arche.Lessons.Astra.ClaimsDevModScalarsRulesEndlessFactorials1.Odd
 noncomputable section
 variable {A B : Type*} [AddCommGroup A] [AddCommGroup B]
 
@@ -17,7 +17,7 @@ lemma both {x : A} {k m : ℕ} (hm : Odd m)
   have he := Nat.dvd_gcd (addOrderOf_dvd_iff_nsmul_eq_zero.mpr h)
     (addOrderOf_dvd_iff_nsmul_eq_zero.mpr h')
   rw [(hm.coprime_two_left.pow_left k).gcd_eq_one, Nat.dvd_one] at he
-  exact addOrderOf_eq_one_iff.mp he
+  simpa only [he, one_smul] using addOrderOf_nsmul_eq_zero x
 
 lemma killSub {x y : A} {n m : ℕ} (hx : n • x = 0) (hy : m • y = 0) :
     (n*m) • (x-y) = 0 := by
@@ -26,7 +26,7 @@ lemma killSub {x y : A} {n m : ℕ} (hx : n • x = 0) (hy : m • y = 0) :
 lemma unique {a b c d e : A} (h : Split a b c) (h' : Split a d e) : b = d ∧ c = e := by
   obtain ⟨hab,⟨i,hi⟩,hc⟩ := h
   obtain ⟨hde,⟨j,hj⟩,he⟩ := h'
-  have heq : b-d = e-c := by rw [sub_eq_sub_iff_add_eq_add]; grind [add_comm]
+  have heq : b-d = e-c := by rw [sub_eq_sub_iff_add_eq_add]; exact hab.symm.trans (hde.trans (add_comm _ _))
   have hd : b-d = 0 := by
     apply both (k := i+j) (he.mul hc)
     · rw [pow_add, ← hi, ← hj]
@@ -70,5 +70,42 @@ lemma clock (x : ZMod 12) : proj x = 4*x := by
 
 def naive (x : A) := if Odd (addOrderOf x) then x else 0
 
-#check Nat.isCoprime_iff_coprime
-#check Int.natAbs_dvd_natAbs
+lemma noInteger : ¬ ∃ N : ℤ, ∀ (G : Type) [AddCommGroup G] [Finite G] (a : G), proj a = N • a := by
+  rintro ⟨N,h⟩
+  have hN : N = 0 := by
+    by_contra hn
+    obtain ⟨k,hk⟩ := pow_unbounded_of_one_lt N.natAbs (by decide : 1 < (2:ℕ))
+    have hz : proj (1 : ZMod (2^k)) = 0 := by
+      apply spec (b := 1)
+      refine ⟨(add_zero _).symm, ⟨k, ZMod.addOrderOf_one _⟩, ?_⟩
+      simp
+    rw [h, zsmul_eq_mul, mul_one, ZMod.intCast_zmod_eq_zero_iff_dvd] at hz
+    have hd : 2^k ∣ N.natAbs := by simpa using Int.natAbs_dvd_natAbs.mpr hz
+    exact (not_le_of_gt hk) (Nat.le_of_dvd (Int.natAbs_pos.mpr hn) hd)
+  have ho : proj (1 : ZMod 3) = 1 := by
+    apply spec (b := 0)
+    refine ⟨(zero_add _).symm, ⟨0, by simp⟩, ?_⟩
+    rw [ZMod.addOrderOf_one]
+    decide
+  rw [h, hN, zero_smul] at ho
+  exact zero_ne_one ho
+
+theorem certificate :
+    (∀ (A : Type*) [AddCommGroup A] [Finite A] (a : A), ∃! p : A × A, Split a p.1 p.2) ∧
+    (∀ (A B : Type*) [AddCommGroup A] [AddCommGroup B] [Finite A] [Finite B]
+      (f : A →+ B) (a : A), f (proj a) = proj (f a)) ∧
+    (∀ x : ZMod 12, proj x = 4*x) ∧
+    (¬ ∃ N : ℤ, ∀ (G : Type) [AddCommGroup G] [Finite G] (a : G), proj a = N • a) ∧
+    (∃ f : ZMod 6 →+ ZMod 3, f (naive 1) ≠ naive (f 1)) := by
+  refine ⟨?_, fun _ _ _ _ _ _ => natural, clock, noInteger, ?_⟩
+  · intro A _ _ a
+    obtain ⟨p,hp⟩ := existsSplit a
+    exact ⟨p,hp,fun q hq => Prod.ext (unique hq hp).1 (unique hq hp).2⟩
+  · let f := ZMod.castHom (by decide : 3 ∣ 6) (ZMod 3)
+    refine ⟨f.toAddMonoidHom, ?_⟩
+    change f (naive 1) ≠ naive (f 1)
+    rw [map_one]
+    simp [naive, ZMod.addOrderOf_one, show ¬ Odd 6 by decide, show Odd 3 by decide]
+
+end
+end Arche.Lessons.Astra.ClaimsDevModScalarsRulesEndlessFactorials1.Odd

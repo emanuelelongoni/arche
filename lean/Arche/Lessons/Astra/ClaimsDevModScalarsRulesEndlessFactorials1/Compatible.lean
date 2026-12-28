@@ -109,7 +109,7 @@ theorem decimal :
 
 abbrev C := AddCircle (1:ℚ)
 abbrev Rem := ∀ n : ℕ+, ZMod n.val
-def Compatible (r : Rem) : Prop :=
+def Coherent (r : Rem) : Prop :=
   ∀ n m : ℕ+, n.val ∣ m.val → ((r m).val : ZMod n.val) = r n
 
 def root (n : ℕ+) : ZMod n.val →+ C :=
@@ -146,9 +146,7 @@ lemma covered (x : C) : ∃ n : ℕ+, n.val • x = 0 := by
   induction x using QuotientAddGroup.induction_on with
   | _ y =>
     refine ⟨⟨y.den,y.den_pos⟩, (torsion _ _).mpr ⟨y.num, ?_⟩⟩
-    rw [root_int]
-    change (↑((y.num:ℚ)/y.den) : C) = (y : C)
-    rw [Rat.num_div_den]
+    exact (root_int ⟨y.den,y.den_pos⟩ y.num).trans (congrArg (fun z : ℚ => (z : C)) y.num_div_den)
 
 def Formula (h : C →+ C) (r : Rem) : Prop :=
   ∀ (n : ℕ+) (k : ℤ), h ↑((k : ℚ)/n.val) = ↑(((r n).val : ℚ)*k/n.val)
@@ -167,10 +165,66 @@ lemma criterion {h : C →+ C} {r : Rem} : Formula h r ↔
     rw [← e, ← root_int]
     exact hh n _ ((torsion _ _).mpr ⟨_,rfl⟩)
 
-lemma compatible {h : C →+ C} {r : Rem} (hr : Formula h r) : Compatible r := by
+lemma compatible {h : C →+ C} {r : Rem} (hr : Formula h r) : Coherent r := by
   intro n m d
   have hx := (torsion n _).mpr ⟨1,rfl⟩
   have he := ((criterion.mp hr) m _ (kill hx d)).symm.trans ((criterion.mp hr) n _ hx)
   rw [← map_nsmul, ← map_nsmul, nsmul_eq_mul, nsmul_eq_mul, mul_one, mul_one,
     ZMod.natCast_zmod_val] at he
   exact root_inj n he
+
+lemma determined {h : C →+ C} {r : Rem} :
+    Formula h r ↔ ∀ n, root n (r n) = h (root n 1) := by
+  rw [criterion]
+  constructor
+  · intro hh n
+    rw [hh n _ ((torsion n _).mpr ⟨1,rfl⟩), ← map_nsmul, nsmul_eq_mul, mul_one,
+      ZMod.natCast_zmod_val]
+  · intro hh n x hx
+    obtain ⟨j,rfl⟩ := (torsion n _).mp hx
+    have e : j.val • (1 : ZMod n.val) = j := by simp [nsmul_eq_mul]
+    conv_lhs => rw [← e, map_nsmul, map_nsmul, ← hh n]
+    rw [← map_nsmul, ← map_nsmul, nsmul_eq_mul, nsmul_eq_mul, ZMod.natCast_zmod_val,
+      ZMod.natCast_zmod_val, mul_comm]
+
+lemma realise {r : Rem} (hr : Coherent r) : ∃ h : C →+ C, Formula h r := by
+  let F (x : C) := (r (covered x).choose).val • x
+  have hf (n : ℕ+) (x : C) (hx : n.val • x = 0) : F x = (r n).val • x := by
+    let m := (covered x).choose
+    have hm : m.val • x = 0 := (covered x).choose_spec
+    have dm : m.val ∣ (m*n).val := dvd_mul_right _ _
+    have dn : n.val ∣ (m*n).val := dvd_mul_left _ _
+    exact (agree hm (hr m (m*n) dm)).symm.trans (agree hx (hr n (m*n) dn))
+  have ha : ∀ x y, F (x+y) = F x + F y := by
+    intro x y
+    obtain ⟨m,hm⟩ := covered x
+    obtain ⟨n,hn⟩ := covered y
+    have hx := kill hm (show m.val ∣ (m*n).val from dvd_mul_right _ _)
+    have hy := kill hn (show n.val ∣ (m*n).val from dvd_mul_left _ _)
+    rw [hf (m*n) (x+y) (by rw [smul_add,hx,hy,add_zero]), hf (m*n) x hx, hf (m*n) y hy, smul_add]
+  exact ⟨AddMonoidHom.mk' F ha, criterion.mpr hf⟩
+
+theorem fractions :
+    (∀ h : C →+ C, (∃! r : Rem, Formula h r) ∧ (∀ r, Formula h r → Coherent r)) ∧
+    (∀ r : Rem, Coherent r → ∃! h : C →+ C, Formula h r) := by
+  constructor
+  · intro h
+    have he (n : ℕ+) : ∃ j, root n j = h (root n 1) := by
+      apply (torsion _ _).mp
+      rw [← map_nsmul, (torsion n _).mpr ⟨1,rfl⟩, map_zero]
+    choose r hr using he
+    refine ⟨⟨r, determined.mpr hr, ?_⟩, fun _ hf => compatible hf⟩
+    intro s hs
+    funext n
+    exact root_inj n ((determined.mp hs n).trans (hr n).symm)
+  · intro r hr
+    obtain ⟨h,hh⟩ := realise hr
+    refine ⟨h, hh, ?_⟩
+    intro g hg
+    apply AddMonoidHom.ext
+    intro x
+    obtain ⟨n,hn⟩ := covered x
+    exact (criterion.mp hg n x hn).trans (criterion.mp hh n x hn).symm
+
+end
+end Arche.Lessons.Astra.ClaimsDevModScalarsRulesEndlessFactorials1.Compatible

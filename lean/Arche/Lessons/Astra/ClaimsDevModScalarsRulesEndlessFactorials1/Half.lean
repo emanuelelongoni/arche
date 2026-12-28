@@ -44,7 +44,7 @@ theorem certificate (h : Odd (Nat.card A)) (x : A) :
   · rw [← map_nsmul,twice h]
   · rintro ⟨N,hN⟩
     obtain ⟨n,hn,ho,ne⟩ := obstruction N
-    letI : NeZero n := ⟨hn.ne'⟩
+    let : NeZero n := ⟨hn.ne'⟩
     exact ne (hN (ZMod n) (by rwa [Nat.card_zmod]) 1)
 
 end

@@ -9,7 +9,7 @@ An atlas is the seventh kind of page (level 6). It has no first page and no orde
 - **It says what has not been explained.** That two maps show the same coast can be a theorem, or something that was only observed. The page has to say which, place by place.
 - **No kinship by name alone.** If two subjects only use one word, or one picture, they do not belong here.
 
-The form of the file, the marks `{T0:…}`, `{T:…}` and `{key}`, and the way in which a scene is built are those of the treatises: see [the README there](../treatises/README.md). The field `turn` names the turn in `docs/proposals/levels/arcs.yaml`, whose inquiries are listed at the end of the page.
+The form of the file, the marks `{T0:…}`, `{T:…}`, `{O:…}` and `{key}`, and the way in which a scene is built are those of the treatises: see [the README there](../treatises/README.md). The field `turn` names the turn in `docs/proposals/levels/arcs.yaml`, whose inquiries are listed at the end of the page.
 
 ## State
 

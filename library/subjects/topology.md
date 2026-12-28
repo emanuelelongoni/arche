@@ -152,7 +152,13 @@ So Heinz Hopf has a map from the sphere of three dimensions to the ball. On both
 
 What does a thread remember in the space that one gets? In the first ring alone, how often it goes along. But the line on the skin goes along $p$ times, and it is the rim of a disc. So over this disc a thread can be pulled in that goes $p$ times along. *The threads are counted like the hours on a clock with $p$ hours.* {lens} With $p=1$ no thread is caught, and it does not matter how large $q$ is: twist the first ring $q$ times, and the line lies as for $1,0$. Then it is the sphere that Hopf had filled with circles. {one}
 
-Heinrich Tietze described these spaces in 1908. He suspected, and James Alexander showed in 1919, that $5,1$ and $5,2$ give two spaces and not one. {T0: They are different}, although their threads form the same group. So the group of the threads does not always know the space.
+Heinrich Tietze described these spaces in 1908. He suspected, and James Alexander showed in 1919, that $5,1$ and $5,2$ give two spaces and not one. **They are different, and neither can be deformed into the other,** {five} although their threads form the same group.
+
+[[#five]]*Why?* Take Hopf's sphere of three dimensions once more, the pairs with $|z|^2+|w|^2=1$. Turn $z$ by a fifth of a full turn and $w$ by $q$ fifths, and call points one that come to each other in this way. That is [the space $5,q$](/atom/top.lens.two-rings). If $5,1$ could be deformed into $5,2$, there would be [a map of the sphere to itself](/atom/top.lens.square) that takes the turn for $5,1$ into the turn for $5,2$, done $k$ times, and that covers the sphere once, as it is or mirrored. Here $k$ is $1$, $2$, $3$ or $4$.
+
+One map that goes with the turns can be written down: $z^k$ and $w^{2k}$, with the pair brought back to the sphere. It covers the sphere $k\cdot2k=2k^2$ times. Now deform the one map into the other so that it goes with the turns at every moment, and allow it to pass through zero. It can do so [only at five places at once](/atom/top.lens.equivariant). So the two numbers differ by a multiple of $5$. But $2k^2$ leaves $2$ or $3$ on division by $5$, and $1$ and $-1$ leave $1$ and $4$. *On the clock the hours $q\cdot k^2$ are filled, and $1$ and $-1$ have a ring.*
+
+So the group of the threads does not always know the space.
 
 [[#question]]But perhaps it does when no thread is caught at all? In 1904 Poincaré asks whether a closed space of three dimensions in which every thread comes in must be the sphere. It is the end of a long paper, and he adds one more sentence: "However, this question would carry us too far away."
 

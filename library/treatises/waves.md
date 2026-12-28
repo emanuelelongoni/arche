@@ -107,7 +107,7 @@ When are the two sides equal? In the second line nothing may cancel: where $f'$ 
 
 [[short|A short knock]] [[long|A long tone]]
 
-{T:Now a word of physics.} In quantum mechanics $f$ describes a particle, and $\hat f$ its momentum, which is $\xi$ times Planck's constant. The same three lines are then Heisenberg's principle. It is not about clumsy instruments. It is about waves.
+In quantum mechanics $f$ describes a particle, and $\hat f$ its momentum, which is $\xi$ times Planck's constant. The same three lines are then Heisenberg's principle. It is not about clumsy instruments. It is about waves.
 
 ## One tool, four times
 The same thought carried each step. Multiply by a wave, integrate, and whatever does not swing in time with it cancels.

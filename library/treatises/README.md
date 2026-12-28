@@ -27,7 +27,7 @@ An arc, which crosses subjects, has its own folder too, [`library/arcs`](../arcs
 1. **One scene for the whole page.** The text runs beside it and moves it. The subject chooses the medium: a thing to hang, a table, a sound, a flight, a film.
 2. **One argument with its proofs.** To stand higher is to see farther, and not to say less.
 3. **Lean certifies that every statement is true.** It does not certify the reasons, so a short proof from Mathlib or TauCeti is enough. The sign after a sentence opens a note with what exactly was checked.
-4. **Only what the reader can have.** A step uses what the foot of the page names, what the page explains, or a reading it links to. Anything else stands in a note that begins "On trust".
+4. **Only what the reader can have.** A step uses what the foot of the page names, what the page explains, or a reading it links to. Any other piece of mathematics stands in a note that begins "On trust", until it is proved here. What nature does cannot be proved. It stands in a note that begins "Observed" and links to an experiment.
 5. **The picture follows the sentence.** Where a sentence speaks of something, the scene shows it while the sentence is read, and says on the picture itself what one can do there.
 
 ## The files
@@ -37,6 +37,7 @@ An arc, which crosses subjects, has its own folder too, [`library/arcs`](../arcs
 - `## ` opens a section, and `@ ` below it is its question.
 - `{key}` stands after a claim that Lean has checked. `certificates/<name>.json` has under this mark the theorems, what they say and what they leave out. The proofs are in `lean/Arche/Developments/Treatises/`, and those of GPT-6.3 Astra in `lean/Arche/Lessons/Astra/`.
 - `{T:…}` is a note on trust with an entry `T1`, `T2`, … in the certificates, in the order of the text. `{T0:…}` is one without.
+- `{O:…}` is an observation about the world. It must link to an account of the experiment, and it says what was seen, and not more. It is not on trust, is not counted as such, and needs no entry, because no proof is missing. A physical theory that is only told needs no mark.
 - `[…](R:id)` links a reading.
 - `[[#name]]` is a place that the scene follows, and `[[name|Label]]` a button of the scene.
 - `::inquiries` lists the inquiries of the plan.

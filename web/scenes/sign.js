@@ -26,6 +26,18 @@ export const slid = (l, i) => (roads(gapOf(l)).includes(i) ? exchanged(l, i, gap
 // ── Seven places ─────────────────────────────────────────────────────────────────────────────
 /** Six places in a ring, and one in the middle that is joined to two of them. */
 export const NET = [[1, 5, 6], [0, 2], [1, 3], [2, 4, 6], [3, 5], [4, 0], [0, 3]];
+/** The hours of the ring, beginning beside the top, and the middle. */
+export const HOURS = ["", "0", "1", "2", "3", "4", "∞"];
+/** The ways of the gap that send each tile from z to z + 1 and to 3 / (z − 2). */
+export const ROUNDS = { large: [5, 4, 3, 2, 1, 0], small: [6, 3, 2, 1, 0] };
+/** The shortest way of the gap from i to the top. */
+export const home = (i) => {
+  const ways = [[i]];
+  for (const w of ways) {
+    if (w.at(-1) === 0) return w.slice(1);
+    NET[w.at(-1)].forEach((j) => w.includes(j) || ways.push([...w, j]));
+  }
+};
 let table = null;
 /** The class of each position of six tiles and the gap (0): two have the same if one can slide from one to the other. */
 export const classes = () => {
@@ -554,6 +566,17 @@ const places = {
       dot(g, x, y, r, c.tile, c.ink, 2.5);
       word(g, String(v), x, y + r * 0.38, r * 1.1, c.ink, 500);
     }
+    if (!o.numbered && past(o, "line") < -80) return;
+    const [X, Y] = places.at(b, 6);
+    NET.forEach((_, i) => {
+      if (!i) return;
+      // Inside the ring, beside the lines.
+      const [x, y] = places.at(b, i);
+      const [dx, dy] = [X - x, Y - y];
+      const l = Math.hypot(dx, dy) || 1;
+      const [px, py] = i === 6 ? [X + r * 1.75, Y] : i === 3 ? [x + r * 1.1, y - r * 1.5] : [x + (dx / l) * r * 1.8, y + (dy / l) * r * 1.8];
+      word(g, HOURS[i], px, py + r * 0.42, r * 1.25, RED, 500);
+    });
   },
   hint: "Press a tile beside the gap",
   press: (o, q, b) => {
@@ -561,6 +584,7 @@ const places = {
     const h = o.seven.indexOf(0);
     if (i < 0 || !NET[h].includes(i)) return false;
     o.queue = 0;
+    o.road = [];
     o.seven = exchanged(o.seven, i, h);
     return true;
   },
@@ -575,7 +599,7 @@ export default {
       seat: 0, tone: null, target: 1, queue: 0, tiles: START, place: [...Array(17)].map((_, v) => [(START.indexOf(v) + 4) % 4, Math.floor(Math.max(0, START.indexOf(v)) / 4)]),
       first: [0, 1, 4, 3, 2, 5, 6], second: [2, 0, 1, 3, 4, 6, 5], ends: null, ends2: null, twice: false, two: 1, bent: 0, bending: 0, crossings: [3, 0],
       a: [2.4, 0.5], b: [0.7, 2], far: 0.25, farTo: 0.25, seam: 0, twist: true, halved: false,
-      prime: 0, times: 3, state: 0, like: 0, likeTo: 0, pair: [0.68, 0.3], seven: [1, 2, 3, 4, 5, 6, 0], spot: null,
+      prime: 0, times: 3, state: 0, like: 0, likeTo: 0, pair: [0.68, 0.3], seven: [1, 2, 3, 4, 5, 6, 0], road: [], numbered: false, spot: null,
     });
     let seed = 5;
     o.chance = (n) => {
@@ -591,6 +615,11 @@ export default {
     };
     const last = () => (o.twice ? "second" : "first");
     const tween = (a, b) => (o.play = { from: [o.a, o.b], to: [a, b], t: still ? 1 : 0 });
+    // The gap first goes to the top, unless it is already on its way there.
+    const round = (which) => {
+      const from = o.road.length ? o.road.at(-1) : o.seven.indexOf(0);
+      Object.assign(o, { queue: 0, numbered: true, road: [...o.road, ...home(from), ...ROUNDS[which]].slice(0, 24) });
+    };
     const act = {
       mix: () => (o.queue = 60),
       lift: () => {
@@ -617,14 +646,16 @@ export default {
       prime: () => Object.assign(o, { prime: (o.prime + 1) % PRIMES.length, times: 2 }),
       states: () => Object.assign(o, { state: (o.state + 1) % STATES.length, like: 0, likeTo: 0 }),
       alike: () => (o.likeTo = o.likeTo ? 0 : 1),
-      slide: () => (o.queue = 40),
+      slide: () => Object.assign(o, { queue: 40, road: [] }),
+      large: () => round("large"),
+      small: () => round("small"),
       two: () => {
-        o.queue = 0;
+        Object.assign(o, { queue: 0, road: [] });
         const l = o.seven.map((v, i) => (v ? i : -1)).filter((i) => i >= 0);
         const [i, j] = two(6);
         o.seven = exchanged(o.seven, l[i], l[j]);
       },
-      start: () => Object.assign(o, { queue: 0, seven: [1, 2, 3, 4, 5, 6, 0] }),
+      start: () => Object.assign(o, { queue: 0, road: [], seven: [1, 2, 3, 4, 5, 6, 0] }),
     };
     o.el.addEventListener("click", (e) => act[e.target.closest?.("[data-do]")?.dataset.do]?.());
     const point = (e) => {
@@ -659,7 +690,7 @@ export default {
     const dt = Math.min(0.1, (ms - (o.ms ?? ms)) / 1000);
     o.ms = ms;
     const seat = Math.min(PICTURES.length - 1, Math.round(p));
-    if (seat !== o.seat) Object.assign(o, { seat, held: null, queue: 0 });
+    if (seat !== o.seat) Object.assign(o, { seat, held: null, queue: 0, road: [] });
     const pic = PICTURES[seat];
     const m = o.narrow ? 14 : 30;
     const foot = o.narrow ? 58 : 104;
@@ -719,6 +750,11 @@ const step = (o, dt, b) => {
         o.seven = exchanged(o.seven, h, l[o.chance(l.length)]);
       }
     } while (still && o.queue > 0);
+  }
+  // A round is slow enough to be followed.
+  while (o.road.length && (o.wait <= 0 || still)) {
+    o.wait = 0.32;
+    o.seven = exchanged(o.seven, o.seven.indexOf(0), o.road.shift());
   }
   for (let v = 1; v < 16; v++) {
     const i = o.tiles.indexOf(v);

@@ -121,6 +121,11 @@ function read(dir: string, name: string): Treatise {
         const part = /part/.test(certificates.find((c) => c.mark === mark)!.says.slice(0, 20));
         return `<span class="trust"><b>On trust.</b> ${t}${s && (part ? " Lean has checked a part of it." : " Lean has checked it.")}${s && keep(s)}</span>`;
       })
+      // What experiments show is no theorem that waits for its proof. It has to name the experiment.
+      .replace(/\{O:([^}]*)\}/g, (_, t: string) => {
+        if (!/\]\(https:/.test(t)) throw new Error(`${name}: an observation links to the experiment: ${t}`);
+        return `<span class="trust observed"><b>Observed.</b> ${t}</span>`;
+      })
       .replace(/ ?\{([a-z]+)\}/g, (_, mark: string) => keep(sign(mark)));
     let html = (marked.parse(s) as string).replace(/\[\[#(\w+)\]\]/g, '<i class="at" data-at="$1"></i>');
     // A formula keeps the stop after it, and a sign the word before it.

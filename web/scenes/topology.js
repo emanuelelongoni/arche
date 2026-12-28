@@ -1160,6 +1160,12 @@ const wound = (k, p, q, t) => {
   thread(k, [...Array(p * 40 + 1).keys()].map((i) => [i / 40, 0.5 + (q * i) / (40 * p)]), DARK, 11);
   if (t !== undefined) spots(k, [[t, 0.5 + (q * t) / p]], 19, YEL, DARK, 5);
 };
+/** What q·k² leaves on division by p, for all k without a common divisor with p. */
+export const squaresTimes = (q, p) => {
+  const common = (a, b) => (b ? common(b, a % b) : a);
+  return [...new Set([...Array(p).keys()].filter((k) => common(p, k) === 1).map((k) => (q * k * k) % p))].sort((a, b) => a - b);
+};
+
 const glued = (pen, b) => {
   const { g, o, ms, px, narrow } = pen;
   const t = still ? 0.4 : (ms / 3600) % o.along;
@@ -1176,6 +1182,15 @@ const glued = (pen, b) => {
     const a = hour(i);
     line(g, [[cx + R * 0.86 * Math.cos(a), cy + R * 0.86 * Math.sin(a)], [cx + R * Math.cos(a), cy + R * Math.sin(a)]], DARK, 3);
     label(g, String(i), cx + R * 0.68 * Math.cos(a), cy + R * 0.68 * Math.sin(a) + px * 0.4, px * (narrow ? 0.85 : 1.1), DARK, 600);
+  }
+  // The hours that q times a square can reach, and those that 1 and −1 stand for.
+  if (o.along > 2 && past(o, "five") > -80) {
+    const reached = squaresTimes(o.round, o.along);
+    for (let i = 1; i < o.along; i++) {
+      const at = [cx + R * 1.2 * Math.cos(hour(i)), cy + R * 1.2 * Math.sin(hour(i))];
+      if (reached.includes(i)) dot(g, ...at, R * 0.085, YEL);
+      if (i === 1 || i === o.along - 1) dot(g, ...at, R * 0.14, "rgba(0,0,0,0)", INK, narrow ? 1.5 : 2.5);
+    }
   }
   const a = hour(t);
   line(g, [[cx, cy], [cx + R * 0.48 * Math.cos(a), cy + R * 0.48 * Math.sin(a)]], BACK, narrow ? 3 : 5);

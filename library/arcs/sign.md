@@ -133,7 +133,7 @@ Two electrons on a line. Quantum mechanics gives them a function $f(x,y)$, and i
 
 But nobody can say which electron is the first. So $f(y,x)$ has to give the same chance as $f(x,y)$, and one possibility for this is
 $$f(y,x)=-f(x,y).$$
-{T0: That is the one that nature has chosen for electrons whose spins point the same way.} The sign itself cannot be seen, for only the square counts. But put $y=x$. Then $f(x,x)=-f(x,x)$, and only $0$ is left. *On the red line it is grey.* Such electrons are never found at the same place, and that has nothing to do with their electric charge. It is only a sign.
+{O: This is how it is with electrons whose spins point the same way. [One sends a strong current through copper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7711554/) and waits for a new electron to fall into a state that is taken. Its X-rays would give it away, and no sign of one has been found.} The sign itself cannot be seen, for only the square counts. But put $y=x$. Then $f(x,x)=-f(x,x)$, and only $0$ is left. *On the red line it is grey.* Such electrons are never found at the same place, and that has nothing to do with their electric charge. It is only a sign.
 
 [[#pauli]]If the one electron is in the state $u$ and the other in the state $v$, the function is, up to a factor,
 $$f(x,y)=u(x)\,v(y)-v(x)\,u(y).$$
@@ -154,10 +154,21 @@ Seven places are joined by lines, six in a ring and one in the middle, and there
 
 [[#six]]**Only $120$ are.** {theta} The arrangements fall into six classes of equal size, and no move leads from one class into another. Take out any two tiles and exchange them, *and the class is always another one*. {classes} So whoever has exchanged two tiles never gets back by sliding.
 
-That can be found by going through all $5040$ positions of tiles and gap. Richard Wilson [proved in 1974](https://portal.mardi4nfdi.de/wiki/Publication:1844853) what happens in general. {T0: Take any finite net in which one can still go from each place to each other one when one place is taken out, and which is not just a ring. If its places can be coloured with two colours like a chessboard, the sign decides, as in the box. If they cannot, every order can be reached. There is a single exception among all nets, and it is this one.}
+That can be found by going through all $5040$ positions of tiles and gap. But is it like this on other nets too? Richard Wilson [proved in 1974](https://portal.mardi4nfdi.de/wiki/Publication:1844853) what happens in general. **Take any finite net in which one can still go from each place to each other one when any one place is taken out, and which is not just a ring. If its places can be coloured with two colours like a chessboard, the sign decides, as in the box. If they cannot, every order can be reached. There is a single exception among all nets, and it is this one.** {wilson}
+
+[[#rounds]]*Why?* In every such net there are two places joined by three ways, and so two rings with a stretch in common. Send the gap round the one ring, then round the other, then backwards round the first and backwards round the second. Nearly every tile is home again. Only three or four are not. If there is enough room, one can bring about the same small disorder a little farther along the ring, right after the first, and do both once more. Then three tiles have gone round, and all others lie as before. (In a few small nets another mixture of rounds does it.) Out of such rounds of three [every even order can be made](/atom/comb.nets.theta), and the rest of the net [is stirred in](/atom/comb.nets.wilson.proof), one way after the other. For the odd orders one needs a ring with an odd number of places, and there is one exactly if the two colours fail.
+
+[[#line]]Our net has too little room for this, and something stands in the way. *Read the ring as a clock with five hours, $0$ to $4$, that begins to the right of the place at the top, and call the middle $\infty$.* The gap starts at the top. If it goes against the clock round the large ring, each tile moves from its $z$ to
+$$z+1.$$
+If it goes against the clock round the small ring on the right, each tile moves to
+$$\frac3{z-2}.$$
+
+[[large|Once round the large ring]] [[small|Once round the small ring]]
+
+Here one divides as the clock allows: $\frac32$ is $4$, because $2\cdot4=8$, and that is $3$. And $\frac30$ is $\infty$, and $\frac3\infty$ is $0$. All that sliding can do is made of these two rounds, forwards and backwards. **So with the gap back at the top, every tile has gone from its $z$ to $\frac{\alpha z+\beta}{\gamma z+\delta}$, with the same four numbers for all of them, and such a rule is known as soon as one knows it at three places.** {line} One can send three tiles wherever one likes, and then the other three have no choice: [$6\cdot5\cdot4=120$](/atom/comb.nets.seven). Whoever exchanges two tiles leaves four where they are. But a rule that leaves three where they are leaves all.
 
 [[#dial]]So one asked the wrong question here. Not "even or odd?", but "which of the six?". The six classes are themselves like six tiles: whoever exchanges two tiles exchanges the classes in three pairs. {outer} Of all whole numbers [only six](/atom/grp.permutations.aut-of-sn) allows such a second reading of its exchanges.
 
-**A sign can say never. It cannot say yes.** Where there is a minus, no road leads to the goal, and one may stop looking. Where there is a plus, one has only not been refused.
+**A sign can say never. It cannot say yes.** Where there is a minus, no road leads to the goal, and one may stop looking. Where there is a plus, one has only not been refused. That the road is then open is another theorem, and on this net it fails.
 
 ::steps

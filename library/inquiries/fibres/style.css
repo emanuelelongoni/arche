@@ -1,0 +1,14 @@
+.body>.piece--dice,.body>.piece--shuffle,.body>.piece--discs,.body>.piece--third,.body>.piece--broken,.body>.piece--chords,.body>.piece--width{max-width:42rem}
+.body>.piece--circles{max-width:26rem}.body>.piece--key{max-width:30rem}
+.tag{font:600 19px Hanken,sans-serif;text-anchor:middle;fill:var(--ink)}.tag--now{fill:var(--you)}.mid{text-anchor:middle}
+.bar{fill:#b7bfc7}.bar--on{fill:var(--you)}.bar--now{fill:var(--gold)}
+.faces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.faces button{text-align:center;font-weight:600;font-size:21px;padding:6px 0}.faces small{display:block;font-weight:400;font-size:14px}
+.lit{fill:var(--you)}.dim{fill:#a5aeb7}.spot{fill:var(--ink)}
+.field{fill:#fff;stroke:var(--ink);stroke-width:2}.field.dark{fill:var(--you)}.press.field:focus,.press.field:focus-visible{outline:0}.press.field:focus-visible{stroke:var(--gold);stroke-width:7}.match{fill:var(--gold);stroke:var(--ink);stroke-width:2;pointer-events:none}
+.ring{fill:none;stroke:var(--ink);stroke-width:2.5}.middle{fill:none;stroke:var(--gold);stroke-width:14}
+.board{display:grid;gap:8px;margin:.8em 0;align-content:center}.board--2{grid-template-columns:repeat(2,minmax(0,1fr))}.board--4{grid-template-columns:repeat(2,minmax(0,1fr))}.board--16{grid-template-columns:repeat(4,minmax(0,1fr))}
+.board{height:360px}.board button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;max-height:120px}.board b{font-weight:600}.board span{font-size:15px}.board .head{background:var(--wash);color:var(--ink)}.board .head b{color:var(--you)}.board .tail b{font-weight:400}.board .here{border:4px solid var(--gold)}
+.chord{stroke:var(--ink);stroke-width:1;opacity:.28}.small-ring{fill:color-mix(in srgb,var(--you) 14%,transparent);stroke:var(--you);stroke-width:4;pointer-events:none}
+.crack{stroke:var(--quiet);stroke-width:2.5}.wire{fill:color-mix(in srgb,var(--you) 10%,transparent);stroke:var(--you);stroke-width:5}
+.piece--circles .quiet{min-height:6em}.piece--broken .quiet{min-height:3em}.piece--broken .says{min-height:4.6em}
+@media(max-width:760px){.small{font-size:23px}.tag{font-size:25px}.piece--circles .small{font-size:16px}.piece--circles .quiet{min-height:9.2em}.piece--dice .says,.piece--shuffle .says,.piece--key .says,.piece--chords .says,.piece--width .says{min-height:6em}.piece--third .says{min-height:6em}.piece--broken .says{min-height:7.4em}.piece--broken .quiet{min-height:4.4em}.faces{gap:4px}.faces small{font-size:12px}.piece--discs .small{font-size:20px}.piece--discs .tag{font-size:22px}}

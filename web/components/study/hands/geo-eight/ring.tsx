@@ -39,7 +39,7 @@ export default function Ring() {
       <p>Move the cars along the road. How many shall there be?</p>
       <Choose names={COUNTS.map((c) => `${c} cars`)} at={COUNTS.indexOf(n)} on={(i) => set(COUNTS[i] === 5 ? FIRST : evenly(COUNTS[i]))} label="The number of cars" />
       <div className="duo duo--even">
-        <svg ref={svg} viewBox="0 0 440 400" className="art art--square" role="img" aria-label={`A ring road of the length 6 with ${n} cars`}>
+        <svg ref={svg} viewBox="0 0 440 400" className="art art--square" role="group" aria-label={`A ring road of the length 6 with ${n} cars`}>
           <circle cx={CX} cy={CY} r={R} className="axis" />
           {at.map((p, i) => (
             <path key={i} d={car(p)} className="ring__car" />

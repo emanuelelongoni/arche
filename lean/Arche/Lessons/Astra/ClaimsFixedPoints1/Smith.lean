@@ -78,12 +78,12 @@ private def turn (p : Path G u v m) (i : Pos m)
     (h : Allowed p i) (hi : i ≠ 0) : Path G u v m := by
   refine ⟨(reversal i).trans p.val, ?_, ?_, reverse_step p i h⟩
   · change p.val (flip i 0) = u
-    rw [flip, dif_pos (by simp)]
+    rw [flip, dite_eq_left (by simp)]
     exact p.property.1
   · change p.val (flip i 1) = v
     have e : (1 : Pos m).val = 1 := by simp
     have nn : i.val ≠ 0 := fun h => hi (Fin.ext h)
-    rw [flip, dif_pos (by omega)]
+    rw [flip, dite_eq_left (by omega)]
     exact p.property.2.1
 
 private lemma unused (p : Path G u v m) (i : Pos m)
@@ -109,7 +109,6 @@ private lemma twice (d : Door G u v m) : partner (partner d) = d := by
   intro j
   change d.val.val.1.val (flip d.val.val.2 (flip d.val.val.2 j)) = _
   rw [reverse_twice]
-  rfl
 
 private lemma different (d : Door G u v m) : partner d ≠ d := by
   intro e
@@ -147,6 +146,8 @@ private def closedTicket :
     exact Prod.ext rfl t.property.symm
   right_inv _ := rfl
 
+section Counting
+
 variable [Fintype V] [DecidableRel G.Adj]
 
 private lemma two (reg : G.IsRegularOfDegree 3) (p : Path G u v m) :
@@ -178,3 +179,111 @@ theorem even_cycles (reg : G.IsRegularOfDegree 3) (u v : V) (m : ℕ) :
   change Fintype.card (Cycle G u v m) + Fintype.card (Door G u v m) = _ at split
   rw [even_iff_two_dvd] at ev ⊢
   omega
+end Counting
+
+/-- Consecutive positions on the cycle, including the closing edge. -/
+def Near (i j : Pos m) : Prop :=
+  i.val + 1 = j.val ∨ j.val + 1 = i.val ∨
+    (i.val = m+2 ∧ j.val = 0) ∨ (i.val = 0 ∧ j.val = m+2)
+
+/-- A round trip is recorded as a set of unordered roads. -/
+def roads (p : Cycle G u v m) : Set (Sym2 V) :=
+  {e | ∃ i j, Near i j ∧ s(p.val.val i, p.val.val j) = e}
+
+private lemma membership (p : Cycle G u v m) (x y : V) :
+    s(x, y) ∈ roads p ↔ Near (p.val.val.symm x) (p.val.val.symm y) := by
+  constructor
+  · rintro ⟨i,j,h,e⟩
+    rcases Sym2.eq_iff.mp e with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+    · simpa using h
+    · simp only [Equiv.symm_apply_apply]
+      unfold Near at *
+      omega
+  · exact fun h => ⟨_,_,h,by simp⟩
+
+private lemma roads_valid (p : Cycle G u v m) :
+    s(u,v) ∈ roads p ∧ roads p ⊆ G.edgeSet := by
+  constructor
+  · refine ⟨0,1,Or.inl (by simp),?_⟩
+    rw [p.val.property.1,p.val.property.2.1]
+  · rintro _ ⟨i,j,h,rfl⟩
+    rw [SimpleGraph.mem_edgeSet]
+    rcases h with h | h | ⟨a,b⟩ | ⟨a,b⟩
+    · exact p.val.property.2.2 i j h
+    · exact (p.val.property.2.2 j i h).symm
+    · rw [show i = last m from Fin.ext a, show j = 0 from Fin.ext b]
+      exact p.property
+    · rw [show j = last m from Fin.ext b, show i = 0 from Fin.ext a]
+      exact SimpleGraph.Adj.symm p.property
+
+/-- Once the first road is prescribed in one direction, each next
+vertex is forced: it is the neighbour other than the previous one. -/
+theorem roads_injective : Function.Injective (roads (G := G) (u := u) (v := v) (m := m)) := by
+  intro p q e
+  have next (i j : Pos m) (h : i.val+1 = j.val) :
+      Near (q.val.val.symm (p.val.val i)) (q.val.val.symm (p.val.val j)) := by
+    rw [← membership, ← e]
+    exact ⟨i,j,Or.inl h,rfl⟩
+  have same (k : ℕ) (hk : k < m+3) : p.val.val ⟨k,hk⟩ = q.val.val ⟨k,hk⟩ := by
+    induction k using Nat.strong_induction_on with
+    | ind k ih =>
+      by_cases h0 : k = 0
+      · subst k
+        exact p.val.property.1.trans q.val.property.1.symm
+      by_cases h1 : k = 1
+      · rw [show (⟨k,hk⟩ : Pos m) = 1 by apply Fin.ext; simp [h1]]
+        exact p.val.property.2.1.trans q.val.property.2.1.symm
+      let i : Pos m := ⟨k-2,by omega⟩
+      let j : Pos m := ⟨k-1,by omega⟩
+      let l : Pos m := ⟨k,hk⟩
+      have ei : p.val.val i = q.val.val i := ih (k-2) (by omega) i.isLt
+      have ej : p.val.val j = q.val.val j := ih (k-1) (by omega) j.isLt
+      have nb := next j l (by simp only [j,l]; omega)
+      rw [ej, Equiv.symm_apply_apply] at nb
+      let a := q.val.val.symm (p.val.val l)
+      have ne : a.val ≠ i.val := by
+        intro h
+        have r : p.val.val l = q.val.val i := (q.val.val.symm_apply_eq).mp (Fin.ext h)
+        have eq := congrArg Fin.val (p.val.val.injective (r.trans ei.symm))
+        simp only [l,i] at eq
+        omega
+      change Near j a at nb
+      have ha : a = l := by
+        apply Fin.ext
+        simp only [Near,j] at nb
+        simp only [i] at ne
+        change a.val = k
+        omega
+      exact (q.val.val.symm_apply_eq).mp ha
+  exact Subtype.ext (Subtype.ext (Equiv.ext fun i => same i.val i.isLt))
+
+/-- The selected road fixes the starting point and direction. An
+enumeration beginning this way and closed at its end represents a trip. -/
+def trips (G : SimpleGraph V) [Fintype V] (u v : V) : Set (Set (Sym2 V)) :=
+  Set.range (roads (G := G) (u := u) (v := v) (m := Fintype.card V - 3))
+
+variable [Fintype V] [DecidableRel G.Adj]
+
+theorem certificate (reg : G.IsRegularOfDegree 3) (d : G.Dart) :
+    Fintype.card V - 3 + 3 = Fintype.card V ∧
+    (trips G d.fst d.snd).Finite ∧
+    (∀ S ∈ trips G d.fst d.snd, d.edge ∈ S ∧ S ⊆ G.edgeSet) ∧
+    Even (trips G d.fst d.snd).ncard ∧
+    ∀ S ∈ trips G d.fst d.snd, ∃ T ∈ trips G d.fst d.snd, T ≠ S := by
+  have size := G.degree_lt_card_verts d.fst
+  rw [reg.degree_eq] at size
+  have fin : (trips G d.fst d.snd).Finite := Set.finite_range _
+  have parity : Even (trips G d.fst d.snd).ncard := by
+    unfold trips
+    rw [Set.ncard_range_of_injective roads_injective,Nat.card_eq_fintype_card]
+    exact even_cycles reg _ _ _
+  refine ⟨by omega,fin,?_,parity,?_⟩
+  · rintro _ ⟨p,rfl⟩
+    exact roads_valid p
+  · intro S h
+    have pos := (Set.ncard_pos fin).mpr ⟨S,h⟩
+    rw [even_iff_two_dvd] at parity
+    exact Set.exists_ne_of_one_lt_ncard (by omega) S
+
+end
+end Arche.Lessons.Astra.ClaimsFixedPoints1.Smith

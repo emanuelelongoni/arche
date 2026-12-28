@@ -1,0 +1,89 @@
+# What the text states in its own words and no atom was found to hold.
+- id: pins-are-names
+  place: 'Try translate'
+  claim: 'Let $p$ be a real polynomial of degree at most $3$. There is exactly one list $(p_0, p_1, p_2, p_3)$ of real numbers with $p(t) = p_0(1-t)^3 + 3p_1(1-t)^2t + 3p_2(1-t)t^2 + p_3t^3$ for all $t$. If $p(t) = a + bt + ct^2 + dt^3$, it is $\left(a,\ a + \frac b3,\ a + \frac{2b}3 + \frac c3,\ a + b + c + d\right)$.'
+  lean: {status: open}
+- id: pins-of-a-half
+  place: 'Try blossom'
+  claim: 'For a real polynomial $p$ of degree at most $3$ there is exactly one function $F$ of three real numbers that does not depend on their order, is of degree at most one in each of them, and has $F(t,t,t) = p(t)$. The pins of $p$ are $F(0,0,0), F(0,0,1), F(0,1,1), F(1,1,1)$, and those of $p\left(\frac s2\right)$ are $F(0,0,0), F(0,0,\frac12), F(0,\frac12,\frac12), F(\frac12,\frac12,\frac12)$.'
+  lean: {status: open}
+- id: left-edge
+  place: 'Try edge'
+  claim: 'Let $a_0, a_1, \dots$ be real numbers, let $a^{(0)} = a$ and $a^{(k+1)}_n = a^{(k)}_{n+1} - a^{(k)}_n$, and $c_k = a^{(k)}_0$. Then $a_n = \sum_{k=0}^n \binom nk c_k$ for all $n \ge 0$.'
+  lean: {status: open}
+- id: regions
+  place: 'Try regions'
+  claim: 'Let $n \ge 1$ points lie on a circle so that no three of the chords between them meet in one point inside the circle. The chords cut the disc into $1 + \binom n2 + \binom n4 = \sum_{k=0}^4 \binom{n-1}k$ regions.'
+  lean: {status: open}
+- id: whole-values
+  place: 'Try whole'
+  claim: 'A real polynomial $p = \sum_{k=0}^d c_k\binom xk$ takes whole values at all whole numbers exactly if all $c_k$ are whole, and exactly if $p(0), \dots, p(d)$ are whole.'
+  lean: {status: open}
+- id: ramp
+  place: 'The law "A ramp from two waves"'
+  claim: 'There are functions $p, q$ from the real numbers to the real numbers and $s, t \ne 0$ with $p(x + s) = p(x)$, $q(x + t) = q(x)$ and $p(x) + q(x) = x$ for all real $x$. Continuous $p$ and $q$ with these properties do not exist.'
+  lean: {status: open}
+- id: powers-from-waves
+  place: 'The law "Powers from waves"'
+  claim: 'For each $n \ge 1$ the function $x^n$ on the real numbers is a sum of $n + 1$ functions each of which has a period other than $0$, and it is not a sum of $n$ such functions.'
+  lean: {status: open}
+- id: dehn
+  place: 'The law "Rectangles made of squares (Dehn)"'
+  claim: 'If a rectangle is the union of finitely many squares with sides parallel to its own and with disjoint insides, then the ratio of its sides is rational.'
+  lean: {status: open}
+- id: same-grid
+  place: 'Try samegrid'
+  claim: 'Let $v, w$ be linearly independent in the real plane and $a, b, c, d$ whole numbers. Then $av + bw$ and $cv + dw$ have the same whole combinations as $v$ and $w$ exactly if $ad - bc = \pm1$.'
+  lean: {status: open}
+- id: rounding
+  place: 'Try rounding'
+  claim: 'Let $v, w$ be perpendicular arrows of the plane, both not $0$, and $u = xv + yw$. If $m, n$ are whole numbers nearest to $x$ and $y$, then $|u - mv - nw| \le |u - m^\prime v - n^\prime w|$ for all whole $m^\prime, n^\prime$.'
+  lean: {status: open}
+- id: shortest-arrow
+  place: 'Try shorten'
+  claim: 'Let $v, w$ be linearly independent arrows of the plane with $|v| \le |w|$ and $2|v \cdot w| \le |v|^2$. Then $|av + bw| \ge |v|$ for all whole $a, b$ that are not both $0$. Each grid in the plane has a basis with these properties.'
+  lean: {status: open}
+- id: two-sorts
+  place: 'The law "Two sorts of bases"'
+  claim: 'For $n \ge 1$ the set of ordered bases of $\mathbb R^n$ has exactly two path components. They are told apart by the sign of the determinant.'
+  lean: {status: open}
+- id: one-sort
+  place: 'Try complex'
+  claim: 'For $n \ge 1$ the set of ordered bases of $\mathbb C^n$ is path connected.'
+  lean: {status: open}
+- id: no-arrow-for-all-lines
+  place: 'Try turnline'
+  claim: 'There is no continuous function $r$ from the real numbers to the real numbers without zeros so that $a(\varphi) = r(\varphi)(\cos\varphi, \sin\varphi)$ satisfies $a(\varphi + \pi) = a(\varphi)$ for all $\varphi$.'
+  lean: {status: open}
+- id: same-table
+  place: 'Try scalar'
+  claim: 'Let $n \ge 1$. A real $n \times n$ matrix $A$ with $P^{-1}AP = A$ for all invertible $P$ is a multiple of the identity.'
+  lean: {status: open}
+- id: only-the-trace
+  place: 'Try trace'
+  claim: 'Let $n \ge 1$. A linear function $t$ from the real $n \times n$ matrices to the real numbers with $t(P^{-1}AP) = t(A)$ for all $A$ and all invertible $P$ is a multiple of the trace, and the trace has this property.'
+  lean: {status: open}
+- id: no-product
+  place: 'Try noproduct'
+  claim: 'Let $V$ be a real vector space and $B$ a bilinear function from $V \times V$ to the real numbers with $B(gv, gw) = B(v, w)$ for all invertible linear maps $g$ of $V$. Then $B = 0$.'
+  lean: {status: open}
+- id: no-listed-basis
+  place: 'Try corners'
+  claim: 'The functions $|x - a|$, for all real $a$, are linearly independent, and the space of the continuous real functions on the line has no countable basis.'
+  lean: {status: open}
+- id: wiring
+  place: 'Try switches'
+  claim: 'For $n \ge 1$ each function from $\{0,1\}^n$ to the real numbers is in exactly one way a combination of the products $x_S = \prod_{i \in S} x_i$, for all $S \subseteq \{1, \dots, n\}$. For the function that is $1$ if an odd number of the $x_i$ is $1$, and otherwise $0$, the number in front of $x_S$ is $(-2)^{|S|-1}$ for $S \ne \varnothing$ and $0$ for $S = \varnothing$.'
+  lean: {status: open}
+- id: one-step-too-far
+  place: 'Try threes'
+  claim: 'If $p$ is a real polynomial of degree at most $d$ with $p(k) = 3^k$ for $k = 0, \dots, d$, then $p(d+1) = 3^{d+1} - 2^{d+1}$.'
+  lean: {status: open}
+- id: tame-or-wild
+  place: 'Try cauchy'
+  claim: 'If $f$ is a function from the real numbers to the real numbers with $f(x+y) = f(x) + f(y)$ for all $x, y$, then $f(x) = cx$ for a fixed $c$, or the graph of $f$ is dense in the plane.'
+  lean: {status: open}
+- id: coins-on-a-grid
+  place: 'Try coins'
+  claim: 'Let $v, w$ be a basis of a grid in the plane, $F$ the area of their parallelogram, and $r > 0$ so that different places of the grid have at least the distance $2r$. Then $\frac{\pi r^2}F \le \frac\pi{2\sqrt3}$. Equality holds exactly if $2r$ is the length of a shortest arrow and the grid has a basis of two arrows of this length at an angle of $60$ degrees.'
+  lean: {status: open}

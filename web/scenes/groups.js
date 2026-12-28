@@ -276,7 +276,7 @@ export default {
       const wish = b.dataset.do;
       const n = +/^n([4-7])$/.exec(wish)?.[1];
       // Whoever writes a word or chooses a group needs no move that shows what is acted on.
-      if (n || ["x", "y", "clear"].includes(wish)) o.auto = null;
+      if (n || ["x", "y", "clear"].includes(wish)) Object.assign(o, { auto: null, mine: true });
       if (wish === "x" || wish === "y") o.queue.push(wish);
       if (n || wish === "clear") Object.assign(o, { n: n || o.n, word: [], way: [UNIT], code: null, queue: [], step: null });
       if (!MOVES[wish]) return;
@@ -313,7 +313,7 @@ export default {
     const here = Math.round(p);
     if (here !== o.seen && Math.abs(p - here) < 0.06) {
       o.seen = here;
-      o.auto = !still && here < 11 && (here !== 7 || (o.n === 4 && !o.word.length && !o.queue.length)) ? KEYS[here % 4] : null;
+      o.auto = !still && here < 11 && (here !== 7 || !(o.mine || o.word.length || o.queue.length || o.step)) ? KEYS[here % 4] : null;
     }
     if (here !== o.seen) o.auto = null;
     // It comes after the moves of the reader.

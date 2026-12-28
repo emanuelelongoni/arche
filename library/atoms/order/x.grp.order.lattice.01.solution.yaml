@@ -25,8 +25,8 @@ source:
 solves: x.grp.order.lattice.01
 techniques:
 - atom: tech.double-inclusion
-  citation: '[[tech.double-inclusion]]: in (b) and (e) the join is shown to equal $K_1$ by showing that
-    it contains $K_1$ and that $K_1$ is one of the subgroups it lies in.'
+  citation: '[[tech.double-inclusion]]: in (b) and (e) the join is shown to equal $K_1$ by showing that it contains
+    $K_1$ and that $K_1$ is one of the subgroups it lies in.'
 references:
 - grp.order.join-of-subgroups
 - grp.order.pair-gcd-lcm-and-subgroups-of-s3
@@ -35,8 +35,15 @@ references:
 - x.grp.order.lattice.06
 annotations:
   technique_note:
-  - '[[tech.double-inclusion]]: in (b) and (e) the join is shown to equal $K_1$ by showing that it contains
-    $K_1$ and that $K_1$ is one of the subgroups it lies in.'
+  - '[[tech.double-inclusion]]: in (b) and (e) the join is shown to equal $K_1$ by showing that it contains $K_1$
+    and that $K_1$ is one of the subgroups it lies in.'
   related_uses:
   - '[[grp.order.pair-gcd-lcm-and-subgroups-of-s3]] makes the same computation in $S_3$; [[grp.order.join-of-subgroups]]
     describes the join of two subgroups in general; [[x.grp.order.lattice.06]] uses these joins.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B18.lean
+  declaration: Arche.Lessons.Sol.L2.B18.lattice01
+  scope: All six meets and joins in the dihedral group of order 8, the union in (b) having three elements and differing
+    from the join, the two four-element subgroups as sets, and that the listed ten subgroups are distinct and are
+    all of them (their number is 10), with the stated orders. The group is Mathlib's DihedralGroup 4 with r = r
+    1 and s = sr 0.

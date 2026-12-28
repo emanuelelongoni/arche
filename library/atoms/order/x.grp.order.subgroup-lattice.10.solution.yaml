@@ -17,9 +17,9 @@ source:
 solves: x.grp.order.subgroup-lattice.10
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]]: the groups of order less than $8$ settle (a); for
-    (b) and (c) the search runs through groups already met in the lesson, and for (b) a search of the
-    dihedral groups finds $D_9$, smaller than $S_4$.'
+  citation: '[[tech.search-the-small-groups-first]]: the groups of order less than $8$ settle (a); for (b) and (c)
+    the search runs through groups already met in the lesson, and for (b) a search of the dihedral groups finds
+    $D_9$, smaller than $S_4$.'
 references:
 - grp.classification.order-up-to-7
 - grp.cosets.dedekind-law
@@ -31,11 +31,18 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]]: the groups of order less than $8$ settle (a); for (b) and
-    (c) the search runs through groups already met in the lesson, and for (b) a search of the dihedral
-    groups finds $D_9$, smaller than $S_4$.'
+  - '[[tech.search-the-small-groups-first]]: the groups of order less than $8$ settle (a); for (b) and (c) the search
+    runs through groups already met in the lesson, and for (b) a search of the dihedral groups finds $D_9$, smaller
+    than $S_4$.'
   related_uses:
   - '[[grp.order.false-normal-chain-means-cyclic]]; [[grp.zoo.smallest-hamiltonian-group]]; [[grp.order.false-cancellation-without-comparability]],
-    which is (c) read in the lattice. For comparable subgroups $H \le K$ the pair does determine the subgroup:
-    $H \cap N = K \cap N$ and $HN = KN$ give $K = K \cap HN = H(K \cap N) = H(H \cap N) = H$, by Dedekind''s
-    law ([[grp.cosets.dedekind-law]]).'
+    which is (c) read in the lattice. For comparable subgroups $H \le K$ the pair does determine the subgroup: $H
+    \cap N = K \cap N$ and $HN = KN$ give $K = K \cap HN = H(K \cap N) = H(H \cap N) = H$, by Dedekind''s law ([[grp.cosets.dedekind-law]]).'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B32.lean
+  declaration: Arche.Lessons.Sol.L2.B32.examples
+  scope: (a) Q8 has order 8, every subgroup normal and is not abelian, and every finite group of order below 8 with
+    all subgroups normal is abelian, proved by orders without the classification. (b) S4 has normal subgroups exactly
+    trivial, V of order 4, A4 and S4 in a chain, is not cyclic and has no element of order 24; the same for D9 with
+    its rotation subgroups. (c) the example in V4 with all its equalities. The non-normal subgroup T12 of S3 and
+    the Dedekind remark in the annotations are not stated.

@@ -17,15 +17,13 @@ source:
 solves: x.grp.order.zorn-equivalents.11
 techniques:
 - atom: tech.finitely-many-elements-lie-in-one-member
-  citation: '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]]
-    (two pairs of the union lie in one member). The partial choice functions, ordered by extension, are
-    an instance of a move not yet in the registry, *partial objects ordered by extension* (see Techniques
-    in this lesson).'
+  citation: '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (two pairs
+    of the union lie in one member). The partial choice functions, ordered by extension, are an instance of a move
+    not yet in the registry, *partial objects ordered by extension* (see Techniques in this lesson).'
 - atom: tech.take-a-maximal-object-by-zorn
-  citation: '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]]
-    (two pairs of the union lie in one member). The partial choice functions, ordered by extension, are
-    an instance of a move not yet in the registry, *partial objects ordered by extension* (see Techniques
-    in this lesson).'
+  citation: '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (two pairs
+    of the union lie in one member). The partial choice functions, ordered by extension, are an instance of a move
+    not yet in the registry, *partial objects ordered by extension* (see Techniques in this lesson).'
 references:
 - grp.order.well-ordering-theorem.proof-zorn-on-well-ordered-subsets
 - grp.order.zorn
@@ -34,11 +32,16 @@ references:
 - tech.take-a-maximal-object-by-zorn
 annotations:
   technique_note:
-  - '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (two pairs
-    of the union lie in one member). The partial choice functions, ordered by extension, are an instance
-    of a move not yet in the registry, *partial objects ordered by extension* (see Techniques in this
-    lesson).'
+  - '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (two pairs of the
+    union lie in one member). The partial choice functions, ordered by extension, are an instance of a move not
+    yet in the registry, *partial objects ordered by extension* (see Techniques in this lesson).'
   related_uses:
-  - The step T ⇒ AC of [[grp.order.zorn-equivalents.proof-round-of-implications]], with the same partial
-    choice functions; [[grp.order.well-ordering-theorem.proof-zorn-on-well-ordered-subsets]] (partial
-    well-orderings); Exercise 15(a) (partial injections).
+  - The step T ⇒ AC of [[grp.order.zorn-equivalents.proof-round-of-implications]], with the same partial choice
+    functions; [[grp.order.well-ordering-theorem.proof-zorn-on-well-ordered-subsets]] (partial well-orderings);
+    Exercise 15(a) (partial injections).
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B36.lean
+  declaration: Arche.Lessons.Sol.L2.B36.sol11
+  scope: Zorn's lemma implies the axiom of choice, directly, by a maximal partial choice function, for sets of one
+    universe, with choice functions as sets of pairs. Lean's axiom of choice is not used and the excluded middle
+    is a premise; the closing remark on the single choice is left out.

@@ -17,8 +17,8 @@ source:
 solves: x.grp.order.order-isomorphism.16
 techniques:
 - atom: tech.read-the-hasse-diagram
-  citation: '[[tech.read-the-hasse-diagram]] in (a). Parts (b) and (c) use none from the registry; they
-    represent a divisor by the prime powers below it.'
+  citation: '[[tech.read-the-hasse-diagram]] in (a). Parts (b) and (c) use none from the registry; they represent
+    a divisor by the prime powers below it.'
 references:
 - grp.order.distributive-lattice
 - grp.order.down-set-embedding
@@ -27,10 +27,17 @@ references:
 - tech.read-the-hasse-diagram
 annotations:
   technique_note:
-  - '[[tech.read-the-hasse-diagram]] in (a). Parts (b) and (c) use none from the registry; they represent
-    a divisor by the prime powers below it.'
+  - '[[tech.read-the-hasse-diagram]] in (a). Parts (b) and (c) use none from the registry; they represent a divisor
+    by the prime powers below it.'
   related_uses:
-  - The prime powers in (b) are the elements of $D(12)$ other than $1$ that are not the supremum of two
-    strictly smaller elements, and every element is the supremum of those below it. For finite distributive
-    lattices ([[grp.order.distributive-lattice]]) this leads to a representation by sets (Birkhoff's theorem),
-    not proved in this library. Representing an abstract structure concretely is also the theme of [[grp.permutations.cayley]].
+  - The prime powers in (b) are the elements of $D(12)$ other than $1$ that are not the supremum of two strictly
+    smaller elements, and every element is the supremum of those below it. For finite distributive lattices ([[grp.order.distributive-lattice]])
+    this leads to a representation by sets (Birkhoff's theorem), not proved in this library. Representing an abstract
+    structure concretely is also the theme of [[grp.permutations.cayley]].
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B26.lean
+  declaration: Arche.Lessons.Sol.L2.B26.iso16
+  scope: (a) the four principal down-sets and that x to its down-set is an order embedding of the given four-element
+    poset; (b) the listed sets S(d) form an order embedding of the divisors of 12, and no family of subsets of a
+    two-element set works; (c) the exponent map is an order isomorphism of the divisors of 12 with the product of
+    chains of 3 and 2 elements.

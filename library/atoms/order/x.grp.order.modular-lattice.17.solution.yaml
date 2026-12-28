@@ -23,8 +23,8 @@ source:
 solves: x.grp.order.modular-lattice.17
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]]: the conjecture is read off the first cases. The proof
-    by a pentagon is the move described under "Techniques in this lesson".'
+  citation: '[[tech.search-the-small-groups-first]]: the conjecture is read off the first cases. The proof by a
+    pentagon is the move described under "Techniques in this lesson".'
 references:
 - grp.order.chain-length-bound
 - grp.order.eg-dihedral-subgroup-counts
@@ -38,8 +38,15 @@ references:
 - x.grp.order.modular-lattice.04
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]]: the conjecture is read off the first cases. The proof by
-    a pentagon is the move described under "Techniques in this lesson".'
+  - '[[tech.search-the-small-groups-first]]: the conjecture is read off the first cases. The proof by a pentagon
+    is the move described under "Techniques in this lesson".'
   related_uses:
   - '[[grp.order.eg-dihedral-subgroup-counts]] lists all subgroups of $D_n$; [[x.grp.order.modular-lattice.04]];
     [[grp.order.false-equal-chain-lengths-imply-modular]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B24.lean
+  declaration: Arche.Lessons.Sol.L2.B24.dihedral_modular_iff
+  scope: For all n at least 3 the lattice of D_n is modular iff n is prime and is never distributive, with the meets
+    and joins of the reflections against the rotations, modularity of normal subgroups and of groups of order pq
+    with p and q prime. The small cases follow from the equivalence; the isomorphism of D_3 with S_3 and the comparison
+    of the pentagon for n=4 with another atom are left out.

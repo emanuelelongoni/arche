@@ -15,8 +15,8 @@ source:
 solves: x.grp.order.zorn-equivalents.13
 techniques:
 - atom: tech.take-a-maximal-object-by-zorn
-  citation: '[[tech.take-a-maximal-object-by-zorn]], in the form of Tukey''s lemma. The check of finite
-    character in (a) is a move not yet in the registry (see Techniques in this lesson).'
+  citation: '[[tech.take-a-maximal-object-by-zorn]], in the form of Tukey''s lemma. The check of finite character
+    in (a) is a move not yet in the registry (see Techniques in this lesson).'
 references:
 - grp.foundations.generated-subgroup
 - grp.order.false-every-group-has-maximal-subgroup
@@ -27,8 +27,14 @@ references:
 - tech.take-a-maximal-object-by-zorn
 annotations:
   technique_note:
-  - '[[tech.take-a-maximal-object-by-zorn]], in the form of Tukey''s lemma. The check of finite character
-    in (a) is a move not yet in the registry (see Techniques in this lesson).'
+  - '[[tech.take-a-maximal-object-by-zorn]], in the form of Tukey''s lemma. The check of finite character in (a)
+    is a move not yet in the registry (see Techniques in this lesson).'
   related_uses:
-  - '[[grp.order.maximal-subgroup-exists]], proved there with Zorn''s lemma on the proper subgroups containing
-    $H$; [[grp.order.inductive-properties-of-subgroups]]; Exercise 12.'
+  - '[[grp.order.maximal-subgroup-exists]], proved there with Zorn''s lemma on the proper subgroups containing $H$;
+    [[grp.order.inductive-properties-of-subgroups]]; Exercise 12.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B36.lean
+  declaration: Arche.Lessons.Sol.L2.B36.sol13
+  scope: 'For every finitely generated group and proper subgroup H: the family has finite character and H lies in
+    a maximal subgroup, using Lean''s choice. For the rationals: finite sets generate proper subgroups of (1/d)Z
+    missing 1/(2d), the family is not of finite character and there is no maximal subgroup.'

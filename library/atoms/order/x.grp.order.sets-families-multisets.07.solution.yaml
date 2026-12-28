@@ -29,7 +29,13 @@ annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]], for the counts in (c).'
   related_uses:
-  - The class sizes in (c) are the conjugacy classes of $S_5$ ([[grp.permutations.conjugacy-is-cycle-type]]),
-    and adding them as here is the class equation of $S_5$ ([[grp.actions.class-equation]]). Each multiset
-    in (a), written with all its $a$'s before all its $b$'s, is in the sorted form of [[grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form]]
+  - The class sizes in (c) are the conjugacy classes of $S_5$ ([[grp.permutations.conjugacy-is-cycle-type]]), and
+    adding them as here is the class equation of $S_5$ ([[grp.actions.class-equation]]). Each multiset in (a), written
+    with all its $a$'s before all its $b$'s, is in the sorted form of [[grp.order.multiset-as-orbit.proof-sort-to-a-canonical-form]]
     for the order $a < b$.
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B29.lean
+  declaration: Arche.Lessons.Sol.L2.B29.multisets_and_cycle_types
+  scope: The four multisets of size 3, the counts 4 and 15, and that the cycle types of S5 (fixed points included)
+    are exactly the seven listed, with class sizes 1, 10, 15, 20, 20, 30, 24 adding to 120. The class sizes come
+    from the cycle type counting formula of Mathlib, not from the choosing arguments of the answer.

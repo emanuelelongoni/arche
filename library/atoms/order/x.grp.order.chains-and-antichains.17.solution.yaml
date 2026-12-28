@@ -21,9 +21,9 @@ source:
 solves: x.grp.order.chains-and-antichains.17
 techniques:
 - atom: tech.choose-an-extremal-object
-  citation: '[[tech.choose-an-extremal-object]] in (b) and (e): a chain, or an antichain, with the most
-    elements among those containing the given one is chosen, and it is maximal because a larger one would
-    have more elements. Parts (c) and (d) give witnesses.'
+  citation: '[[tech.choose-an-extremal-object]] in (b) and (e): a chain, or an antichain, with the most elements
+    among those containing the given one is chosen, and it is maximal because a larger one would have more elements.
+    Parts (c) and (d) give witnesses.'
 references:
 - grp.order.false-all-maximal-chains-same-length
 - grp.order.finite-poset-has-maximal
@@ -32,9 +32,15 @@ references:
 - tech.choose-an-extremal-object
 annotations:
   technique_note:
-  - '[[tech.choose-an-extremal-object]] in (b) and (e): a chain, or an antichain, with the most elements
-    among those containing the given one is chosen, and it is maximal because a larger one would have
-    more elements. Parts (c) and (d) give witnesses.'
+  - '[[tech.choose-an-extremal-object]] in (b) and (e): a chain, or an antichain, with the most elements among those
+    containing the given one is chosen, and it is maximal because a larger one would have more elements. Parts (c)
+    and (d) give witnesses.'
   related_uses:
-  - '[[grp.order.zorn]], which replaces the finite choice in (b) by Zorn''s lemma, giving the Hausdorff
-    maximality principle ([[grp.order.hausdorff-maximality]]); Exercise 2.'
+  - '[[grp.order.zorn]], which replaces the finite choice in (b) by Zorn''s lemma, giving the Hausdorff maximality
+    principle ([[grp.order.hausdorff-maximality]]); Exercise 2.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B12.lean
+  declaration: Arche.Lessons.Sol.L2.B12.ex17
+  scope: All five verdicts, with proofs for the true ones for all posets or all finite posets, the integers and
+    the three element poset, whose only maximal chains are {x,y} and {z}, as witnesses, and two maximal chains of
+    3 and 4 subgroups in A4, taken from an earlier certificate. Chains in (b) and (c) are non-empty as in the text.

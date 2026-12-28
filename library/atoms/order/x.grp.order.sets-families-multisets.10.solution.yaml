@@ -21,9 +21,9 @@ source:
 solves: x.grp.order.sets-families-multisets.10
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: '[[tech.compare-sizes-to-force-equality]], in the remark on sizes: between finite sets of
-    one size an injective map, or a surjective one, is a bijection. Otherwise (a) and (c) apply the definitions
-    to one element, and (b) and (d) are settled by a witness.'
+  citation: '[[tech.compare-sizes-to-force-equality]], in the remark on sizes: between finite sets of one size an
+    injective map, or a surjective one, is a bijection. Otherwise (a) and (c) apply the definitions to one element,
+    and (b) and (d) are settled by a witness.'
 references:
 - grp.order.false-composite-bijective
 - grp.order.finite-injective-iff-surjective
@@ -31,10 +31,15 @@ references:
 - tech.compare-sizes-to-force-equality
 annotations:
   technique_note:
-  - '[[tech.compare-sizes-to-force-equality]], in the remark on sizes: between finite sets of one size
-    an injective map, or a surjective one, is a bijection. Otherwise (a) and (c) apply the definitions
-    to one element, and (b) and (d) are settled by a witness.'
+  - '[[tech.compare-sizes-to-force-equality]], in the remark on sizes: between finite sets of one size an injective
+    map, or a surjective one, is a bijection. Otherwise (a) and (c) apply the definitions to one element, and (b)
+    and (d) are settled by a witness.'
   related_uses:
-  - 'This is [[grp.order.false-composite-bijective]] taken apart. For homomorphisms: if $\psi \circ \varphi$
-    is an isomorphism of groups, then $\varphi$ is injective and $\psi$ is surjective, and the image of
-    $\varphi$ is a complement to the normal subgroup $\ker \psi$, which is the subject of [[grp.products.split-iff-section]].'
+  - 'This is [[grp.order.false-composite-bijective]] taken apart. For homomorphisms: if $\psi \circ \varphi$ is
+    an isomorphism of groups, then $\varphi$ is injective and $\psi$ is surjective, and the image of $\varphi$ is
+    a complement to the normal subgroup $\ker \psi$, which is the subject of [[grp.products.split-iff-section]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B29.lean
+  declaration: Arche.Lessons.Sol.L2.B29.composites
+  scope: Parts (a) and (c) in general, one witness refuting (b) and (d), the strict size inequalities that finite
+    witnesses must satisfy, and the witness on the natural numbers.

@@ -21,8 +21,8 @@ source:
 solves: x.grp.order.closure-operator.03
 techniques:
 - atom: tech.iterate-until-the-chain-stabilises
-  citation: '[[tech.iterate-until-the-chain-stabilises]]: one stage at a time, stopping when a stage adds
-    nothing; (d) shows the chain need not stop.'
+  citation: '[[tech.iterate-until-the-chain-stabilises]]: one stage at a time, stopping when a stage adds nothing;
+    (d) shows the chain need not stop.'
 references:
 - grp.order.false-one-stage-is-enough
 - grp.order.generated-from-below
@@ -30,7 +30,13 @@ references:
 - tech.iterate-until-the-chain-stabilises
 annotations:
   technique_note:
-  - '[[tech.iterate-until-the-chain-stabilises]]: one stage at a time, stopping when a stage adds nothing;
-    (d) shows the chain need not stop.'
+  - '[[tech.iterate-until-the-chain-stabilises]]: one stage at a time, stopping when a stage adds nothing; (d) shows
+    the chain need not stop.'
   related_uses:
   - '[[grp.order.knaster-tarski.proof-iterate-from-the-bottom]]; [[grp.order.false-one-stage-is-enough]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B13.lean
+  declaration: Arche.Lessons.Sol.L2.B13.closure_03
+  scope: The stages in (a), (b), (c) computed on finite sets (a stage adds 0 or e, inverses and sums or products),
+    with the point at which they stop, and for (d) the bound, the powers of two, that no stage is the closure and
+    that the union of the stages is all of Z.

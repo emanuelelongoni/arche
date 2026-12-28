@@ -30,7 +30,13 @@ annotations:
   technique_note:
   - '[[tech.check-well-definedness]], [[tech.factor-through-the-quotient]].'
   related_uses:
-  - 'The criterion in (a) is the case $N = m\mathbb{Z}$ of [[grp.homs.quotient-universal-property]]: the
-    homomorphism $x \mapsto [kx]_n$ of $\mathbb{Z}$ is trivial on $m\mathbb{Z}$ exactly when $n \mid km$.
-    Determining a homomorphism by the image of a generator is [[grp.foundations.cyclic-group]]; the count
-    reappears in the dual group of a finite abelian group ([[grp.abelian.dual-group]]).'
+  - 'The criterion in (a) is the case $N = m\mathbb{Z}$ of [[grp.homs.quotient-universal-property]]: the homomorphism
+    $x \mapsto [kx]_n$ of $\mathbb{Z}$ is trivial on $m\mathbb{Z}$ exactly when $n \mid km$. Determining a homomorphism
+    by the image of a generator is [[grp.foundations.cyclic-group]]; the count reappears in the dual group of a
+    finite abelian group ([[grp.abelian.dual-group]]).'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B33.lean
+  declaration: Arche.Lessons.Sol.L2.B33.wd_six
+  scope: Parts (a), (b) and (c) for all positive m and n, including that there are exactly gcd(m, n) homomorphisms;
+    the count uses the kernel of a power map in a cyclic group and not the coprimality argument. The closing remarks
+    on quotients and dual groups are left out.

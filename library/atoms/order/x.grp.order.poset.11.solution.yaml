@@ -19,11 +19,16 @@ references:
 - grp.pgroups.burnside-basis
 annotations:
   technique_note:
-  - None from the registry. The key step reads "greatest" as "contains every proper subgroup", applies
-    it to the cyclic subgroup of an element outside $M$, and settles the cyclic case by divisibility.
+  - None from the registry. The key step reads "greatest" as "contains every proper subgroup", applies it to the
+    cyclic subgroup of an element outside $M$, and settles the cyclic case by divisibility.
   related_uses:
-  - Dually, a finite group has a least non-trivial subgroup only when it is a $p$-group with exactly one
-    subgroup of order $p$ (Exercise 13). A group with exactly one maximal subgroup is cyclic of prime
-    power order when it is finite; the infinite group $\mathbb{Q} \times C_2$ of [[grp.order.false-unique-maximal-is-greatest]]
-    has exactly one maximal subgroup and no greatest proper subgroup. The Frattini subgroup, the intersection
-    of the maximal subgroups, appears in [[grp.pgroups.burnside-basis]].
+  - Dually, a finite group has a least non-trivial subgroup only when it is a $p$-group with exactly one subgroup
+    of order $p$ (Exercise 13). A group with exactly one maximal subgroup is cyclic of prime power order when it
+    is finite; the infinite group $\mathbb{Q} \times C_2$ of [[grp.order.false-unique-maximal-is-greatest]] has
+    exactly one maximal subgroup and no greatest proper subgroup. The Frattini subgroup, the intersection of the
+    maximal subgroups, appears in [[grp.pgroups.burnside-basis]].
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B27.lean
+  declaration: Arche.Lessons.Sol.L2.B27.poset11
+  scope: 'For every group: it has a greatest proper subgroup if and only if it is cyclic of order p^k with p prime
+    and k at least 1.'

@@ -17,8 +17,7 @@ source:
 solves: x.grp.order.zorn.16
 techniques:
 - atom: tech.take-a-maximal-object-by-zorn
-  citation: '[[tech.take-a-maximal-object-by-zorn]], applied to the subgroups containing $X$ and avoiding
-    $x$.'
+  citation: '[[tech.take-a-maximal-object-by-zorn]], applied to the subgroups containing $X$ and avoiding $x$.'
 references:
 - grp.nilpotent.frattini-subgroup
 - grp.order.eg-groups-without-maximal-subgroups
@@ -31,3 +30,9 @@ annotations:
   related_uses:
   - '[[grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator]]; [[grp.nilpotent.frattini-subgroup]];
     Exercise 8.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B39.lean
+  declaration: Arche.Lessons.Sol.L2.B39.zorn16
+  scope: In any group the non-generators are the elements of every maximal subgroup. Q has no maximal subgroup and
+    every element is a non-generator, the maximal subgroups of Z are the pZ and only 0 is a non-generator, and the
+    maximal subgroups and non-generators of C12 and the non-generators of D4 are as stated.

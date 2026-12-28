@@ -27,7 +27,14 @@ annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'
   related_uses:
-  - The count of injections from a set of $k$ points to a set of $n$ points, $n(n-1)\cdots(n-k+1)$, is
-    the count of ordered $k$-tuples of distinct points, and its case $k = n$ gives $|S_n| = n!$ ([[grp.permutations.order-of-sn]]),
-    and the same successive choices give [[grp.linear.order-of-gl]]. Counting the equivalence relations,
-    which are not a product of independent choices, needs [[grp.order.equivalence-and-partition]].
+  - The count of injections from a set of $k$ points to a set of $n$ points, $n(n-1)\cdots(n-k+1)$, is the count
+    of ordered $k$-tuples of distinct points, and its case $k = n$ gives $|S_n| = n!$ ([[grp.permutations.order-of-sn]]),
+    and the same successive choices give [[grp.linear.order-of-gl]]. Counting the equivalence relations, which are
+    not a product of independent choices, needs [[grp.order.equivalence-and-partition]].
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B29.lean
+  declaration: Arche.Lessons.Sol.L2.B29.count_maps_and_relations
+  scope: All numbers of parts (a) to (c), the relation counts for every finite set of n elements (with halves stated
+    as 2k = n(n+1) and 2k = n(n-1)) and for n = 3, plus the inclusion and exclusion counts 16, 1, 45 and the fibre
+    sizes 2, 1, 1. The numbers for maps are computed for Fin 3 and Fin 4, and the successive-choice arguments are
+    not reproduced.

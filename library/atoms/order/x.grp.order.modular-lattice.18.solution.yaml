@@ -19,8 +19,8 @@ source:
 solves: x.grp.order.modular-lattice.18
 techniques:
 - atom: tech.choose-an-extremal-object
-  citation: '[[tech.choose-an-extremal-object]]: $y$ is chosen maximal among the joins of atoms that meet
-    $x$ in $0$, and if it were not a complement, one more atom would give a larger such join.'
+  citation: '[[tech.choose-an-extremal-object]]: $y$ is chosen maximal among the joins of atoms that meet $x$ in
+    $0$, and if it were not a complement, one more atom would give a larger such join.'
 references:
 - grp.pgroups.elementary-abelian
 - grp.pgroups.elementary-abelian-complements
@@ -28,9 +28,15 @@ references:
 - x.grp.order.modular-lattice.12
 annotations:
   technique_note:
-  - '[[tech.choose-an-extremal-object]]: $y$ is chosen maximal among the joins of atoms that meet $x$
-    in $0$, and if it were not a complement, one more atom would give a larger such join.'
+  - '[[tech.choose-an-extremal-object]]: $y$ is chosen maximal among the joins of atoms that meet $x$ in $0$, and
+    if it were not a complement, one more atom would give a larger such join.'
   related_uses:
-  - '[[grp.pgroups.elementary-abelian-complements]] gives the same result for elementary abelian groups
-    by linear algebra; [[x.grp.order.modular-lattice.12]], where $\operatorname{Sub}(C_n)$ for squarefree
-    $n$ is complemented and $1$ is the join of the atoms; [[tech.choose-an-extremal-object]].'
+  - '[[grp.pgroups.elementary-abelian-complements]] gives the same result for elementary abelian groups by linear
+    algebra; [[x.grp.order.modular-lattice.12]], where $\operatorname{Sub}(C_n)$ for squarefree $n$ is complemented
+    and $1$ is the join of the atoms; [[tech.choose-an-extremal-object]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B24.lean
+  declaration: Arche.Lessons.Sol.L2.B24.complements_from_atoms
+  scope: Complements in any finite modular bounded lattice whose top is the join of the atoms, the deduction for
+    finite elementary abelian p-groups (given as finite commutative groups with every p-th power trivial), and the
+    three-element chain showing that the hypothesis on atoms is needed.

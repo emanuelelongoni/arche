@@ -21,9 +21,15 @@ references:
 - grp.order.false-class-of-identity-is-subgroup
 annotations:
   technique_note:
-  - 'None from the registry. Each step is tested against what the hypotheses provide: the definition of
-    the class of $e$, and nothing about how $\sim$ meets the multiplication.'
+  - 'None from the registry. Each step is tested against what the hypotheses provide: the definition of the class
+    of $e$, and nothing about how $\sim$ meets the multiplication.'
   related_uses:
-  - The class of $e$ need not be a subgroup at all ([[grp.order.false-class-of-identity-is-subgroup]]);
-    with compatibility on one side the relation is $\sim_H$, and on both sides $H$ is normal ([[grp.order.congruence-on-group]]).
-    Exercise 17 asks for the smallest group with a partition into equal blocks that is not a coset partition.
+  - The class of $e$ need not be a subgroup at all ([[grp.order.false-class-of-identity-is-subgroup]]); with compatibility
+    on one side the relation is $\sim_H$, and on both sides $H$ is normal ([[grp.order.congruence-on-group]]). Exercise
+    17 asks for the smallest group with a partition into equal blocks that is not a coset partition.
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B15.lean
+  declaration: Arche.Lessons.Sol.L2.B15.flawed_step
+  scope: The witness on C_3 where step (2) and the conclusion fail, the correctness of steps (3) and (4) in every
+    group, and that left compatibility makes the classes exactly the left cosets. The closing remarks pointing to
+    other atoms are left out.

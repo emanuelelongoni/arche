@@ -15,11 +15,11 @@ source:
 solves: x.grp.order.zorn.03
 techniques:
 - atom: tech.dualise-the-statement
-  citation: '[[tech.test-against-infinite-groups]]: the step is broken by $\mathbb{Z}$, the first infinite
-    group to try. The flawed proof is the dual of a correct Zorn argument, and the dual fails ([[tech.dualise-the-statement]]).'
+  citation: '[[tech.test-against-infinite-groups]]: the step is broken by $\mathbb{Z}$, the first infinite group
+    to try. The flawed proof is the dual of a correct Zorn argument, and the dual fails ([[tech.dualise-the-statement]]).'
 - atom: tech.test-against-infinite-groups
-  citation: '[[tech.test-against-infinite-groups]]: the step is broken by $\mathbb{Z}$, the first infinite
-    group to try. The flawed proof is the dual of a correct Zorn argument, and the dual fails ([[tech.dualise-the-statement]]).'
+  citation: '[[tech.test-against-infinite-groups]]: the step is broken by $\mathbb{Z}$, the first infinite group
+    to try. The flawed proof is the dual of a correct Zorn argument, and the dual fails ([[tech.dualise-the-statement]]).'
 references:
 - grp.order.false-acc-implies-dcc
 - grp.order.false-minimal-generating-set
@@ -28,8 +28,14 @@ references:
 - tech.test-against-infinite-groups
 annotations:
   technique_note:
-  - '[[tech.test-against-infinite-groups]]: the step is broken by $\mathbb{Z}$, the first infinite group
-    to try. The flawed proof is the dual of a correct Zorn argument, and the dual fails ([[tech.dualise-the-statement]]).'
+  - '[[tech.test-against-infinite-groups]]: the step is broken by $\mathbb{Z}$, the first infinite group to try.
+    The flawed proof is the dual of a correct Zorn argument, and the dual fails ([[tech.dualise-the-statement]]).'
   related_uses:
   - '[[grp.order.false-minimal-generating-set]], the same failure for generating sets; [[grp.order.false-union-of-chain-of-proper]];
     [[grp.order.false-acc-implies-dcc]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B38.lean
+  declaration: Arche.Lessons.Sol.L2.B38.zorn03
+  scope: Step 5 fails on the chain 2^k Z, Z has no minimal non-trivial subgroup, steps 6 and 7 give the claim whenever
+    step 5 holds, and the claim holds for any group with a non-identity element of finite order. The routine steps
+    2 and 4 are not restated.

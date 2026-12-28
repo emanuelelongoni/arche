@@ -114,6 +114,7 @@ import Arche.Lessons.Astra.ClaimsDevAlgClosurePolInvAReasonForEveryNo1.Windows
 import Arche.Lessons.Astra.ClaimsDevAlgLawsDerivationRockScissorsPaper1.Three
 import Arche.Lessons.Astra.ClaimsDevAlgLawsFreeUniqueNothingEqualWithoutReason1.Words
 import Arche.Lessons.Astra.ClaimsDevAlgLawsPreservedNoneAndSome1.Six
+import Arche.Lessons.Astra.ClaimsDevAlgLawsPreservedNoneAndSome2.Shepherd
 import Arche.Lessons.Astra.ClaimsDevAlgLawsUniqueReadingOpenPlaces1.Tree
 import Arche.Lessons.Astra.ClaimsDevAlgStructuresDistributiveEightCases1.Windows
 import Arche.Lessons.Astra.ClaimsDevAlgStructuresFirstOnceForAll1.Classes
@@ -394,6 +395,7 @@ import Arche.Lessons.Astra.ClaimsDevLogicObjectsUniversesBoundIntoItself1.Shelf
 import Arche.Lessons.Astra.ClaimsDevLogicSentencesSymmetryWhichHand1.Houses
 import Arche.Lessons.Astra.ClaimsDevLogicSentencesTruthSquareIsTwo1.Clock
 import Arche.Lessons.Astra.ClaimsDevLogicSentencesValuesFourCards1.Tables
+import Arche.Lessons.Astra.ClaimsDevLogicSentencesValuesFourCards2.Courses
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Cubic
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Local
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Pair

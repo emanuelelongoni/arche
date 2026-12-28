@@ -96,7 +96,7 @@ A table of numbers $w_{n,k}$ turns every convergent sequence into a convergent s
 
 That these three are enough we can see as before. The early places lose their weight. The late $x_k$ are closer than $\varepsilon$ to the limit $x$, and all their weights together, *with their sizes*, make at most $M\varepsilon$ of this error. And $x$ itself is counted $\sum_k w_{n,k}$ times, which goes to once.
 
-The first two conditions are needed. Try $0, \dots, 0, 1, 0, 0, \dots$ and $1, 1, 1, \dots$ And that *every* table without such an $M$ spoils some limit we only quote. Here is one such table.
+The first two conditions are needed. Try $0, \dots, 0, 1, 0, 0, \dots$ and $1, 1, 1, \dots$ And *every* table without such an $M$ [spoils some limit](/atom/ana.tauberian.toeplitz). Here is one such table.
 
 :::pause
 Let $y_n = n\,x_n - (n - 1)\,x_{n + 1}$. Every place fades, and the weights add up to $1$. Find a sequence with the limit $0$ which this table spoils.
@@ -190,7 +190,7 @@ There is a deeper thought. One can leave the partial sums as they are, and chang
 
 ## Back again
 
-Each method forgives something. So a number that it gives does not tell us that the series has a value. When does it have one? We know [one way back][^tauber]: if $n\,a_n$ goes to $0$. We only quote another one, which looks quite different.
+Each method forgives something. So a number that it gives does not tell us that the series has a value. When does it have one? We know [one way back][^tauber]: if $n\,a_n$ goes to $0$. [Another one](/atom/ana.tauberian.gaps) looks quite different.
 
 [^tauber]: Tauber's theorem, [at the end of the page on the border](/read/dev.ana.series.abel.fading-weights).
 

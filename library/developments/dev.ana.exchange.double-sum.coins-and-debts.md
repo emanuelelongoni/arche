@@ -180,7 +180,7 @@ $$T(x) = s(x) + \frac{s(2x)}2 + \frac{s(4x)}4 + \frac{s(8x)}8 + \cdots$$
 [^takagi]: ![takagi]
   The sums of the first one, two and three terms, and dark the sum of ten, for $x$ from $0$ to $1$.
 
-The term with $2^kx$ is never larger than $\frac1{2^k} \cdot \frac12$, and these numbers have a finite sum. So $T$ is continuous. But it has a corner on a corner on a corner. In fact it has a slope at no point at all. (We only quote this.) A ceiling keeps the *heights* together. For the slopes one needs another one.
+The term with $2^kx$ is never larger than $\frac1{2^k} \cdot \frac12$, and these numbers have a finite sum. So $T$ is continuous. But it has a corner on a corner on a corner. In fact [it has a slope at no point at all](/atom/ana.deriv.nowhere). A ceiling keeps the *heights* together. For the slopes one needs another one.
 
 ::proofs nearly-everything
 

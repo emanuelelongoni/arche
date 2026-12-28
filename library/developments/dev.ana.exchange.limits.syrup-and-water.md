@@ -134,7 +134,7 @@ In one direction this is clear. In the other, suppose that the convergence is no
 
 [Dini's theorem][^dini] says when somebody who only stands still can be sure.
 
-[^dini]: We only quote it. If continuous functions on a closed bounded interval *sink* at each point, $f_1(x) \ge f_2(x) \ge \cdots$, and their limit is continuous, then the convergence is uniform. ([Statement and proof](/atom/top.compact.dini), for functions that rise. Take $-f_n$.)
+[^dini]: If continuous functions on a closed bounded interval *sink* at each point, $f_1(x) \ge f_2(x) \ge \cdots$, and their limit is continuous, then the convergence is uniform. ([Statement and proof](/atom/top.compact.dini), for functions that rise. Take $-f_n$.)
 
 ::drills strip
 

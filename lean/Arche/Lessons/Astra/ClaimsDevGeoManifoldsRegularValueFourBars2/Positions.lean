@@ -102,9 +102,88 @@ def coordinates (ha : 0 < a) (hd : a < d) : Pos a b c d ≃ₜ Model a b c d whe
     have e := point (ha.trans hd) q.property.1
     have r := reconstruct e.2 (pos ha hd q) q.property.2 rfl
     apply Subtype.ext
-    exact Prod.ext e.2 (Prod.ext (mul_div_cancel₀ _ (by positivity : 2*d ≠ 0)) r.2.2)
+    exact Prod.ext e.2 (Prod.ext (mul_div_cancel₀ _ (by have := ha.trans hd; positivity : 2*d ≠ 0)) r.2.2)
   continuous_toFun := by unfold encode; fun_prop
   continuous_invFun := by
     have h : 0 < d := ha.trans hd
+    have hn (q : Model a b c d) : 2*q.val.1 ≠ 0 := mul_ne_zero two_ne_zero (pos ha hd q).ne'
     unfold decode
-    fun_prop (disch := intros; first | positivity | exact mul_ne_zero (by norm_num) (pos ha hd _).ne')
+    dsimp only
+    apply Continuous.subtype_mk
+    refine Continuous.prodMk (by fun_prop) (Continuous.prodMk (by fun_prop) ?_)
+    exact Continuous.prodMk (Continuous.div (by fun_prop) (by fun_prop) hn) (Continuous.div (by fun_prop) (by fun_prop) hn)
+
+abbrev U := {z : ℝ × ℝ // z.1^2+z.2^2 = 1}
+
+def unitCircle : Circle ≃ₜ U where
+  toFun z := ⟨((z : ℂ).re, (z : ℂ).im), by
+    simpa [Complex.normSq_apply, sq] using
+      (Complex.normSq_eq_norm_sq (z : ℂ)).trans (by simp : ‖(z : ℂ)‖ ^ 2 = 1)⟩
+  invFun z := ⟨⟨z.val.1,z.val.2⟩, by
+    change _ ∈ Metric.sphere (0 : ℂ) 1
+    rw [Metric.mem_sphere, dist_zero_right, Complex.norm_def]
+    simp [Complex.normSq_apply, ← sq, z.property]⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := by fun_prop
+  continuous_invFun := (Complex.equivRealProdCLM.symm.continuous.comp continuous_subtype_val).subtype_mk _
+
+abbrev One := Model 4 4 5 6
+abbrev Two := Model 1 4 4 4
+
+lemma one_iff (s w k : ℝ) :
+    (w^2 = (s-((4:ℝ)-6)^2)*((4+6)^2-s) ∧ k^2 = (s-(4-5)^2)*((4+5)^2-s)) ↔
+    w^2 = (s-4)*(100-s) ∧ k^2 = (s-1)*(81-s) := by norm_num
+
+lemma oneBounds (q : One) : 4 ≤ q.val.1 ∧ q.val.1 ≤ 81 := by
+  have h := (one_iff _ _ _).mp q.property
+  exact ⟨(bounds h.1 (by norm_num)).1,(bounds h.2 (by norm_num)).2⟩
+
+def oneBack (z : U) : One :=
+  let s := 4+77*z.val.1^2
+  ⟨(s,z.val.1*Real.sqrt (77*(100-s)),z.val.2*Real.sqrt (77*(s-1))), by
+    have e := z.property
+    have f : 81-s = 77*z.val.2^2 := by unfold s; linarith
+    apply (one_iff ..).mpr
+    rw [mul_pow, Real.sq_sqrt (by nlinarith [sq_nonneg z.val.2]),
+      mul_pow, Real.sq_sqrt (by unfold s; nlinarith [sq_nonneg z.val.1]), f]
+    unfold s
+    constructor <;> ring⟩
+
+lemma oneScale (q : One) :
+    (q.val.2.1 / Real.sqrt (77*(100-q.val.1)))^2 = (q.val.1-4)/77 ∧
+    (q.val.2.2 / Real.sqrt (77*(q.val.1-1)))^2 = (81-q.val.1)/77 := by
+  have h := (one_iff _ _ _).mp q.property
+  obtain ⟨l,r⟩ := oneBounds q
+  rw [div_pow, div_pow, Real.sq_sqrt (by linarith), Real.sq_sqrt (by linarith), h.1,h.2]
+  have e : 0 < 100-q.val.1 := by linarith
+  have f : 0 < q.val.1-1 := by linarith
+  constructor <;> field_simp
+
+def oneFwd (q : One) : U :=
+  ⟨(q.val.2.1 / Real.sqrt (77*(100-q.val.1)), q.val.2.2 / Real.sqrt (77*(q.val.1-1))), by
+    dsimp
+    rw [(oneScale q).1,(oneScale q).2]
+    ring⟩
+
+def oneEquiv : U ≃ One where
+  toFun := oneBack
+  invFun := oneFwd
+  left_inv z := by
+    have h := oneBounds (oneBack z)
+    change 4 ≤ 4+77*z.val.1^2 ∧ 4+77*z.val.1^2 ≤ 81 at h
+    apply Subtype.ext
+    exact Prod.ext (mul_div_cancel_right₀ _ (Real.sqrt_pos.mpr (by linarith)).ne')
+      (mul_div_cancel_right₀ _ (Real.sqrt_pos.mpr (by linarith)).ne')
+  right_inv q := by
+    have h := oneBounds q
+    have e : 4+77*(oneFwd q).val.1^2 = q.val.1 := by
+      unfold oneFwd
+      dsimp
+      rw [(oneScale q).1]
+      ring
+    apply Subtype.ext
+    dsimp only [oneBack]
+    rw [e]
+    exact Prod.ext rfl (Prod.ext (div_mul_cancel₀ _ (Real.sqrt_pos.mpr (by linarith)).ne')
+      (div_mul_cancel₀ _ (Real.sqrt_pos.mpr (by linarith)).ne'))

@@ -1,5 +1,5 @@
 import { both, line, TRICK, without, type Cord } from "../../../lib/days/nails";
-import { Arrow, Plate, path, W } from "./Plate";
+import { Plate, path, W } from "./Plate";
 
 function Hanging({ x, cord, nails = [0, 1], down = 0 }: { x: number; cord: Cord; nails?: number[]; down?: number }) {
   const xs = [x + 62, x + 158];
@@ -98,7 +98,7 @@ export function HowLong() {
   return (
     <Plate
       height={300}
-      says={`How many turns the cord needs. Adding one nail at a time: ${one.join(", ")} turns for 1 to 8 nails. Putting halves together: 1, 4, 16, 64 turns for 1, 2, 4 and 8 nails.`}
+      says={`How many turns these cords have. Adding one nail at a time: ${one.join(", ")} turns for 1 to 8 nails. Putting halves together: 1, 4, 16, 64 turns for 1, 2, 4 and 8 nails.`}
       caption="Turns of the cord for 1 to 8 nails. Dark: one nail after another. Blue: two equal halves put together, for 1, 2, 4 and 8 nails."
     >
       <path className="l" d={path([[x(0.4), y(0)], [x(8.5), y(0)]])} />
@@ -157,30 +157,31 @@ export function Rings() {
   );
 }
 
+/** The cord of the trick with its ends tied, and a ring for each nail. Each stretch of the cord lies in front of the earlier ones, the rings go in front of it and return behind it. */
 export function RingsAreNails() {
+  const xs = [178, 302];
+  const y = 78;
+  const cord = `${line(TRICK, xs, y, [[204, 250], [276, 250]], 0.8)}C276 282 204 282 204 250`;
+  // The stretches one by one, each from the point where the last one ended.
+  const parts = cord.slice(1).split(/(?=[AC])/);
+  const stretches = parts.slice(1).map((part, i) => `M${parts[i].replace(/^[AC]/, "").split(" ").slice(-2).join(" ")}${part}`);
+  const half = (x: number, i: number, front: boolean) => `M${x} ${y}A62 44 0 0 ${(i === 0) === front ? 1 : 0} ${x + (i ? 124 : -124)} ${y}`;
+  const over = (d: string, className: string) => (
+    <g key={d}>
+      <path d={d} style={{ fill: "none", stroke: "var(--ground)", strokeWidth: 9 }} />
+      <path className={className} d={d} />
+    </g>
+  );
   return (
     <Plate
-      height={236}
-      says="Left, two nails and the cord round them. Right, each nail has become a part of a ring, which runs outwards in front of the cord and returns behind the wall, and the ends of the cord have been tied together: three rings."
-      caption="Let each nail go on in front of the wall and behind it (dashed) until it closes, and tie the ends of the cord together. Now there are three rings, and no picture is needed."
+      height={286}
+      says="Each of the two nails has become a part of a ring, which runs outwards in front of the cord and returns behind it. The ends of the cord have been tied together. Where the cord crosses itself, the later stretch lies in front of the earlier one. Together they are three rings."
+      caption="Each nail goes on in front of the cord, turns, and comes back behind it (dashed). The ends of the cord are tied, and each new stretch of it lies in front of the earlier ones. These are the three rings again, drawn in another way."
     >
-      <path className="a wide" d={line(TRICK, [72, 146], 74, [[82, 214], [136, 214]], 0.5)} />
-      {[72, 146].map((x) => <circle key={x} className="fi" cx={x} cy={74} r={6} />)}
-      <Arrow className="l" from={[192, 120]} to={[226, 120]} />
-      {[320, 394].map((x, i) => (
-        <path key={x} className="l wide dash" d={`M${x} 74A41 34 0 0 ${i} ${x + (i ? 82 : -82)} 74`} />
-      ))}
-      <path className="a wide" d={line(TRICK, [320, 394], 74, [[330, 200], [384, 200]], 0.5)} />
-      <path className="a wide" d="M330 200C334 226 380 226 384 200" />
-      {[320, 394].map((x, i) => {
-        const front = `M${x} 74A41 34 0 0 ${i ? 0 : 1} ${x + (i ? 82 : -82)} 74`;
-        return (
-          <g key={x}>
-            <path d={front} style={{ fill: "none", stroke: "var(--ground)", strokeWidth: 9 }} />
-            <path className="l wide" d={front} />
-          </g>
-        );
-      })}
+      {xs.map((x, i) => <path key={x} className="l wide dash" d={half(x, i, false)} />)}
+      {stretches.map((d) => over(d, "a wide"))}
+      {xs.map((x, i) => over(half(x, i, true), "l wide"))}
+      {xs.map((x) => <circle key={x} className="fi" cx={x} cy={y} r={6} />)}
     </Plate>
   );
 }

@@ -21,8 +21,8 @@ export function OneBite() {
   return (
     <Plate
       height={170}
-      says="A bar with four rows of five pieces. A bite at the fourth piece of the second row takes six pieces: that one, and all that lie to its right and below."
-      caption="A bite at the fourth piece of the second row takes six pieces. The red one is poisoned."
+      says="A bar with four rows of five pieces. A bite at the fourth piece of the second row takes six pieces: the fourth and fifth of the second row, of the third and of the last."
+      caption="A bite at the fourth piece of the second row takes six: the fourth and the fifth of this row and of both rows below. The red one is poisoned."
     >
       <Pieces x={20} y={20} cell={34} bar={full(4, 5)} goes={at} />
       <Arrow from={[208, 88]} to={[262, 88]} />
@@ -170,7 +170,7 @@ export function Endless() {
         <g key={note}>
           <text x={6} y={22 + i * 140}>{note}</text>
           <Pieces x={6} y={36 + i * 140} cell={cell} bar={bar} whole={[2, 13]} goes={goes} />
-          {[376, 386, 396].map((dot) => <circle key={dot} className="fi" cx={dot + 2} cy={50 + i * 140} r={1.8} />)}
+          {i === 0 && [376, 386, 396].map((dot) => <circle key={dot} className="fi" cx={dot + 2} cy={50 + i * 140} r={1.8} />)}
         </g>
       ))}
     </Plate>

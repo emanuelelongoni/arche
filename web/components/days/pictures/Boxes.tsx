@@ -119,8 +119,8 @@ export function MorePeople() {
   return (
     <Plate
       height={250}
-      says="The chance to win with the plan, for 2, 4, 6 and so on up to 40 people. It falls from one half and stays above a line at 30.7 in a hundred."
-      caption="The chance to win with the plan, for 2, 4, 6 and up to 40 people. It falls with every pair that joins, and never reaches the dashed line, at 30.7 in a hundred."
+      says="The chance to win with the plan, for 2, 4, 6 and so on up to 40 people. It falls from one half and stays above a line at 1 − ln 2, about 30.7 in a hundred."
+      caption="The chance to win with the plan, for 2, 4, 6 and up to 40 people. It falls with every pair that joins, and never reaches the dashed line, at 1 − ln 2, about 30.7 in a hundred."
     >
       <path className="l" d={path([[x(0), 14], [x(0), y(0)], [x(41.5), y(0)]])} />
       <path className="a dash" d={path([[x(0), y(limit)], [x(41.5), y(limit)]])} />

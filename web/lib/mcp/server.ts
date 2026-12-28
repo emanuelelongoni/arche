@@ -1,6 +1,6 @@
 // Archē as an MCP server: what an assistant such as Claude or ChatGPT can ask of it. This file knows
 // nothing of how it is reached or who asks; `desk` stands for the reader, if one is known.
-// app/mcp/route.ts serves it to everybody, without a desk; scripts/mcp.mjs on one computer.
+// app/mcp/route.ts serves it on the site, scripts/mcp.mjs on one computer.
 // About it: docs/proposals/connector/README.md.
 import { McpServer, type ServerExtension } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
@@ -10,8 +10,8 @@ import { connections, find, key, open } from "./tell";
 /** The reader who asks: study.ts says what they did, and makes a note into a record. */
 export interface Desk {
   study(): Promise<string>;
-  /** Keeps a note, and says where it is now. */
-  keep(title: string, text: string): Promise<string>;
+  /** Keeps a note, and says where it is now. Not everywhere: the site only lets an assistant read. */
+  keep?(title: string, text: string): Promise<string>;
 }
 
 const say = (text: string) => ({ content: [{ type: "text" as const, text }] });
@@ -89,12 +89,15 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
     "my_study",
     {
       title: "See my study",
-      description: "Gives what the person has done on Archē: what is proposed next, what is due to be asked again, what they seem to have, and what they wrote last.",
+      description:
+        "Gives what the person has done on Archē: when they last worked there, what is proposed next and how many minutes it takes, the way to their aim, what is due to be asked again now and on which days later, what they seem to have, what went wrong, what reviews said, and what they wrote last. Use it to plan study, to set reminders or to talk about their work.",
       inputSchema: z.object({}),
       annotations: READ,
     },
     async () => say(await desk.study()),
   );
+  const { keep } = desk;
+  if (!keep) return server;
   server.registerTool(
     "keep_note",
     {
@@ -103,7 +106,7 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
       inputSchema: z.object({ title: z.string().min(1).max(120), text: z.string().min(1).max(20_000).describe("Markdown, with LaTeX between dollar signs") }),
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     },
-    async ({ title, text }) => say(await desk.keep(title, text)),
+    async ({ title, text }) => say(await keep(title, text)),
   );
   return server;
 }

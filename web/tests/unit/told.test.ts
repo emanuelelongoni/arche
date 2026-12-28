@@ -1,0 +1,27 @@
+// What the connector tells about a reader's study.
+import { strict as assert } from "node:assert";
+import { test } from "node:test";
+import "../../scripts/hooks.mjs";
+import type { Paper } from "../../lib/study/store.ts";
+
+const { told } = await import("../../lib/mcp/study.ts");
+const at = Date.UTC(2026, 11, 20);
+const paper = (id: string, title: string, rest: Partial<Paper>): Paper => ({ v: 1, id, title, strokes: [], things: [], made: at, changed: at, ...rest });
+
+test("says what a plan needs: lengths, days, the aim and what reviews said", () => {
+  const DAY = 864e5;
+  const now = Date.UTC(2026, 11, 28, 12);
+  const drill = "grp.cosets.lagrange/below-six";
+  const answers = [30, 1].map((ago, i) => ({ id: `a${i}`, at: "", x: 0, y: 0, type: "object" as const, name: "answer", state: { drill, result: "right", given: null, at: now - ago * DAY } }));
+  const goal = { id: "goal", at: "", x: 0, y: 0, type: "object" as const, name: "field", state: { value: "read:nearness/how-gaps-are-filled", at: now } };
+  const text = told([paper("done:said", "", { things: [goal] }), paper("done:log-2026-12", "Exercises", { things: answers })], now, [
+    { exercise: drill, asked: now - DAY, outcome: "gap", remarks: [{ kind: "gap", quote: "so it is cyclic", text: "Why?" }] },
+    { exercise: "grp.other/one", asked: now, outcome: "none", remarks: [] },
+  ]);
+  assert.match(text, /last answered an exercise at 2026-12-27T12:00 UTC\. It is now 2026-12-28T12:00 UTC/);
+  assert.match(text, / \(about \d+ minutes\) https:/);
+  assert.match(text, /Their aim is “Can what is missing be added\?”\. They seem to have \d+ of the \d+ readings on the way, and the others take about \d+ minutes/);
+  assert.match(text, /below-six, 2026-12-27: something is missing\n {2}- gap, at “so it is cyclic”: Why\?/);
+  assert.doesNotMatch(text, /grp\.other\/one/);
+  assert.doesNotMatch(told([], now), /last answered|reviews/);
+});

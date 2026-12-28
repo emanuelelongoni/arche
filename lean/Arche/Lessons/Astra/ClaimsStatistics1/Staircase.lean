@@ -30,10 +30,11 @@ lemma sample_share (X : Fin n → Ω → ℝ) (ω : Ω) {A : Set ℝ} (hA : Meas
   rw [sample, map_measureReal_apply Measurable.of_discrete hA, measureReal_def, uniformOn_univ,
     share, ENNReal.toReal_div, Fintype.card_fin, Measure.count_apply_finite _ (toFinite _),
     ENNReal.toReal_natCast]
-  congr 2
+  congr 3
   ext i
   simp
 
+omit [IsProbabilityMeasure L] in
 /-- A Bernoulli test at any one measurable set, including open and closed half-lines. -/
 lemma single (hn : 0 < n) (hk : 2 ≤ K) {X : Fin n → Ω → ℝ}
     (m : ∀ i, Measurable (X i)) (ind : iIndepFun X P) (law : ∀ i, P.map (X i) = L)
@@ -52,7 +53,7 @@ lemma single (hn : 0 < n) (hk : 2 ≤ K) {X : Fin n → Ω → ℝ}
     rw [← integral_map (f := f) (m i).aemeasurable mf.aestronglyMeasurable, law i,
       integral_indicator_const _ hA, smul_eq_mul, mul_one]
   let S := ∑ i, Y i
-  have lpS : MemLp S 2 P := memLp_finsetSum _ (fun i _ => lp i)
+  have lpS : MemLp S 2 P := by simpa only [S, ← Finset.sum_apply] using memLp_finsetSum Finset.univ (fun i _ => lp i)
   have mean : ∫ ω, S ω ∂P = n * L.real A := by
     simp only [S, Finset.sum_apply]
     rw [integral_finsetSum _ (fun i _ => (lp i).integrable (by norm_num))]
@@ -73,7 +74,7 @@ lemma single (hn : 0 < n) (hk : 2 ≤ K) {X : Fin n → Ω → ℝ}
     ext ω
     have hs : share X ω A = S ω / n := by
       simp [share, S, Y, f, Finset.sum_apply, Set.indicator_apply]
-    simp only [mem_setOf, hs, mean]
+    simp only [mem_ofPred, hs, mean]
     rw [show S ω / n - L.real A = (S ω - n * L.real A) / n by field_simp,
       abs_div, abs_of_pos hn', le_div_iff₀ hn', one_div, mul_comm, ← div_eq_mul_inv]
   rw [eq, measureReal_def]
@@ -81,4 +82,70 @@ lemma single (hn : 0 < n) (hk : 2 ≤ K) {X : Fin n → Ω → ℝ}
   refine cheb.trans (ENNReal.ofReal_le_ofReal ?_)
   refine (div_le_div_of_nonneg_right hv (sq_nonneg _)).trans_eq ?_
   field_simp
+
+
+omit [MeasurableSpace Ω] in
+/-- The finite maximum makes the bound strict even for the supremum. -/
+lemma good (hn : 0 < n) (hk : 2 ≤ K) (X : Fin n → Ω → ℝ) (ω : Ω)
+    (h : ∀ i : Fin K, |share X ω (Iic (grid L K i)) - L.real (Iic (grid L K i))| < 1 / K ∧
+        |share X ω (Iio (grid L K i)) - L.real (Iio (grid L K i))| < 1 / K) :
+    (⨆ t : ℝ, |share X ω (Iic t) - cdf L t|) < 2 / K := by
+  have : NeZero n := ⟨hn.ne'⟩
+  have : IsProbabilityMeasure (sample X ω) := sample_prob X ω
+  let d (i : Fin K) := max
+    |share X ω (Iic (grid L K i)) - L.real (Iic (grid L K i))|
+    |share X ω (Iio (grid L K i)) - L.real (Iio (grid L K i))|
+  obtain ⟨j, _, hj⟩ := Finset.exists_max_image (Finset.univ : Finset (Fin K)) d
+    ⟨⟨1, hk⟩, Finset.mem_univ _⟩
+  have hj0 : 0 ≤ d j := le_max_of_le_left (abs_nonneg _)
+  have hjk : d j < 1 / K := max_lt (h j).1 (h j).2
+  have hc : ∀ i : ℕ, 1 ≤ i → i < K →
+      |cdf (sample X ω) (grid L K i) - cdf L (grid L K i)| ≤ d j ∧
+      |left (sample X ω) (grid L K i) - left L (grid L K i)| ≤ d j := by
+    intro i _ hi
+    simp only [cdf_eq_real, left, sample_share X ω measurableSet_Iic,
+      sample_share X ω measurableSet_Iio]
+    exact max_le_iff.mp (hj ⟨i, hi⟩ (Finset.mem_univ _))
+  refine lt_of_le_of_lt (ciSup_le fun t => ?_) (show 1 / (K:ℝ) + d j < 2 / K by linarith [show 2 / (K:ℝ) = 1 / K + 1 / K by ring])
+  have ht := between L (sample X ω) hk hj0 hc t
+  rwa [cdf_eq_real (sample X ω), sample_share X ω measurableSet_Iic] at ht
+
+
+/-- The supremum over all thresholds is measurable because one can approach
+every threshold from the right along rational numbers. -/
+lemma measurable_sup (hn : 0 < n) {X : Fin n → Ω → ℝ} (m : ∀ i, Measurable (X i)) :
+    Measurable fun ω => ⨆ t : ℝ, |share X ω (Iic t) - cdf L t| := by
+  have : NeZero n := ⟨hn.ne'⟩
+  have eq (ω : Ω) : (⨆ t : ℝ, |share X ω (Iic t) - cdf L t|) =
+      ⨆ q : ℚ, |share X ω (Iic q) - cdf L q| := by
+    have : IsProbabilityMeasure (sample X ω) := sample_prob X ω
+    have he (t : ℝ) : share X ω (Iic t) = cdf (sample X ω) t := by
+      rw [cdf_eq_real, sample_share X ω measurableSet_Iic]
+    simp_rw [he]
+    let f (t : ℝ) := |cdf (sample X ω) t - cdf L t|
+    have hb : BddAbove (range fun q : ℚ => f q) := by
+      refine ⟨Arche.Lessons.Statistics.Uniform.dist (sample X ω) L, ?_⟩
+      rintro _ ⟨q, rfl⟩
+      exact Arche.Lessons.Statistics.Uniform.le_dist L (sample X ω) q
+    apply le_antisymm
+    · refine ciSup_le fun t => ?_
+      by_contra! h
+      have ht : ContinuousWithinAt f (Ici t) t :=
+        (((cdf (sample X ω)).right_continuous t).sub ((cdf L).right_continuous t)).abs
+      obtain ⟨u, hu, htu⟩ := mem_nhdsGE_iff_exists_Ico_subset.mp (ht.eventually_const_lt h)
+      obtain ⟨q, hq, hqu⟩ := exists_rat_btwn hu
+      exact (le_ciSup hb q).not_gt (htu ⟨hq.le, hqu⟩)
+    · exact ciSup_le fun q => Arche.Lessons.Statistics.Uniform.le_dist L (sample X ω) q
+  simp_rw [eq]
+  refine Measurable.iSup fun q => Measurable.abs (Measurable.sub ?_ measurable_const)
+  have he : (fun ω => share X ω (Iic q)) = fun ω =>
+      (∑ i, (Iic (q : ℝ)).indicator (fun _ => (1 : ℝ)) (X i ω)) / n := by
+    funext ω
+    simp [share, Set.indicator_apply]
+  rw [he]
+  exact (Finset.measurable_fun_sum _ fun i _ =>
+    (measurable_const.indicator measurableSet_Iic).comp (m i)).div_const _
+
+#check mem_nhdsGE_iff_exists_Ico_subset
+#check Finset.measurable_fun_sum
 

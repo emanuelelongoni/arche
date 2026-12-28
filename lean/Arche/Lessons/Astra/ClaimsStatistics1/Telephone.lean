@@ -76,11 +76,21 @@ theorem telephone (g : ℕ → ℝ)
     dsimp [c]
     rw [Real.exp_neg, neg_eq_neg_one_mul x, mul_pow]
     field_simp
-    <;> ring
   intro k
   have h := unique hc k
   unfold c at h
   exact sub_eq_zero.mp ((div_eq_zero_iff.mp h).resolve_right (by positivity))
+
+/-- The alternating rule really does attain the required mean. -/
+theorem alternating (a : ℝ) :
+    HasSum (fun k : ℕ => (-1:ℝ)^k * Real.exp (-a) * a^k / k.factorial)
+      (Real.exp (-2*a)) := by
+  have h := (NormedSpace.expSeries_div_hasSum_exp (-a)).mul_right (Real.exp (-a))
+  rw [← Real.exp_eq_exp_ℝ, ← Real.exp_add, show -a + -a = -2*a by ring] at h
+  apply h.congr_fun
+  intro k
+  rw [neg_eq_neg_one_mul a, mul_pow]
+  ring
 
 
 end

@@ -315,6 +315,10 @@ def test_a_claim_written_on_one_line_counts():
     assert yaml.safe_load(filled)[0]["lean"]["declaration"] == "A.t"
 
 
+def test_a_reading_that_is_put_first_brings_its_drills(desk, github):
+    assert w.to_review(w.Library(), [], ([], set(), []), ["reading:dev.a"])["units"] == ["reading:dev.a", "drills:dev.a"]
+
+
 def test_what_the_owner_judges_never_reaches_astra(desk, github):
     page = desk / "library/pages/phil.x.mathematics.yaml"
     page.parent.mkdir()

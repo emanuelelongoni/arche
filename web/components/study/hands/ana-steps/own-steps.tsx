@@ -9,8 +9,8 @@ import { money } from "./steps";
 const NAMES = ["Euler", "Midpoint", "Four questions"];
 const MOST = 15;
 const X = (k: number) => 96 + k * 39.6;
-/** From an error of 1 at the top down to 10^-10. */
-const Y = (e: number) => 20 + clamp(-Math.log10(Math.max(e, 1e-10)), 0, 10) * 28;
+/** From an error of 10^0.5 at the top down to 10^-11. All errors that occur here lie between, from 1.8 down to 4 · 10^-11. */
+const Y = (e: number) => 20 + clamp(0.5 - Math.log10(Math.max(e, 1e-11)), 0, 11.5) * 24.4;
 const spaced = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, n > 9999 ? "\u202f" : "");
 
 /** An error in words: as a decimal number, or as a power of ten. */
@@ -80,12 +80,14 @@ export default function OwnSteps() {
             ? "Further to the right this picture does not go."
             : good
               ? `Twice as many steps would make it about ${ideal} times smaller. This is the order ${[1, 2, 4][method]} at work.`
-              : quotient === null || quotient < 1
-                ? "Here rounding is in charge. Twice as many steps would make the error larger."
-                : quotient < ideal
-                  ? `Twice as many steps would make it only ${dec(quotient, 1)} times smaller, and not ${ideal} times: either the steps are still too long, or rounding is felt.`
-                  : `Twice as many steps would make it ${dec(quotient, 1)} times smaller, more than the ${ideal} times of the order ${[1, 2, 4][method]}. This is luck with the rounding.`}{" "}
-          With these {digits} digits the best of these numbers of steps is {spaced(2 ** best)}, and the error is then <Size e={mine[best]} />.
+              : quotient === 1
+                ? "Here rounding is in charge. Twice as many steps would leave the error as it is."
+                : quotient === null || quotient < 1
+                  ? "Here rounding is in charge. Twice as many steps would make the error larger."
+                  : quotient < ideal
+                    ? `Twice as many steps would make it only ${dec(quotient, 2)} times smaller, and not ${ideal} times: either the steps are still too long, or rounding is felt.`
+                    : `Twice as many steps would make it ${dec(quotient, 1)} times smaller, more than the ${ideal} times of the order ${[1, 2, 4][method]}. This is luck with the rounding.`}{" "}
+          With these {digits} digits the smallest error on this line is <Size e={mine[best]} />. The fewest steps that reach it are {spaced(2 ** best)}.
         </p>
       </div>
     </>

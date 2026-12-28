@@ -8,19 +8,19 @@ gist: Walking on both solids with the same exchanges draws a third surface over 
 body: |-
   *The idea*
 
-  Stand at one flag on each solid and make the same exchanges on both. This leads from pairs of flags to pairs of flags. If one never comes back to the same flag of $P$ with a different flag of $P'$, the pairs define the map that is wanted. The pairs form a closed surface that lies over $P$ in one or more layers. Euler's formula says that there is only one, because no closed surface has a larger value of corners minus edges plus sides than $2$, and more layers would give a multiple of $2$.
+  Stand at one flag on each solid and make the same exchanges on both. This leads from pairs of flags to pairs of flags. If one never comes back to the same flag of $P$ with a different flag of $P'$, the pairs define the map that is wanted. The pairs form a closed surface that lies over $P$ in one or more layers. The surface is connected, because all pairs are reached from one of them. For a connected closed surface corners minus edges plus sides is at most $2$. By Euler's formula $m$ layers over $P$ give $2m$. So there is only one.
 
   *The argument*
 
   Let $X(P)$ be the set of flags of $P$, and let $n$ be their number. Define $X(P')$ and $n'$ in the same way. Let $X$ be the set of all pairs that one can reach from $((v,e,F),(v',e',F'))$ if one applies the same exchange $r_0$, $r_1$ or $r_2$ to both flags, finitely many times. Let $N$ be the number of pairs in $X$. Call two elements of $X$ *equal up to* some of the exchanges if these exchanges lead from one to the other. The classes of $X$ up to $r_1,r_2$ are called corners, those up to $r_0,r_2$ edges and those up to $r_0,r_1$ sides. Let their numbers be $f_0$, $f_1$, $f_2$.
 
-  *Step 1.* We have $f_0=\frac N{2q}$, $f_1=\frac N4$ and $f_2=\frac N{2p}$. In both solids $(r_0r_1)^p=1$ by [[geo.polytopes.flags]] (c), so this holds on $X$ too. Hence every product of the exchanges $r_0,r_1$ is one of $(r_0r_1)^k$, $(r_0r_1)^kr_0$ with $0\le k<p$, and a side has at most $2p$ elements. The first flags of these pairs are all the $2p$ flags of a facet of $P$. So a side has exactly $2p$ elements. The same argument with $(r_1r_2)^q=1$ and $(r_0r_2)^2=1$ gives $2q$ for corners and $4$ for edges.
+  *Step 1.* We have $f_0=\frac N{2q}$, $f_1=\frac N4$ and $f_2=\frac N{2p}$. In both solids $(r_0r_1)^p=1$ by [[geo.polytopes.flags]] (c), so this holds on $X$ too. Hence every product of the exchanges $r_0,r_1$ is one of $(r_0r_1)^k$, $(r_0r_1)^kr_0$ with $0\le k<p$, and a side has at most $2p$ elements. The first flags of these pairs are all the $2p$ flags of a facet of $P$. So a side has exactly $2p$ elements. The same argument with $(r_1r_2)^q=1$, and with $(r_0r_2)^2=1$ from (a) there, gives $2q$ for corners and $4$ for edges.
 
-  *Step 2.* We have $f_0-f_1+f_2\le2$. Let $\Gamma$ be the graph whose vertices are the corners, where each edge $\{x,r_0x,r_2x,r_0r_2x\}$ joins the corner of $x$ to the corner of $r_0x$. Loops and several edges between two corners are allowed. It is connected, since $r_1$ and $r_2$ do not leave a corner. Choose a spanning tree $T$ in $\Gamma$. It has $f_0-1$ edges.
+  *Step 2.* We have $f_0-f_1+f_2\le2$. Let $\Gamma$ be the graph whose vertices are the corners, where each edge $\{x,r_0x,r_2x,r_0r_2x\}$ joins the corner of $x$ to the corner of $r_0x$. Loops and several edges between two corners are allowed. It is connected, since $r_1$ and $r_2$ do not leave a corner. Leave out the loops and keep one edge from each family of edges with the same two ends. What remains is still connected, so by [[comb.graphs.tree]] it has a spanning tree $T$, with $f_0-1$ edges.
 
   Now consider only those walks on $X$ that never use $r_2$ on an element of an edge of $T$. We claim that they still lead from every element to every other. It is enough to replace the step from $x$ to $r_2x$ for $x$ in an edge of $T$. Do this for the edges of $T$ one after the other, where the next edge $E$ is always one that has an end $C$ in which no other edge of $T$ ends that has not yet been treated. Such an $E$ exists, since a tree with an edge has a leaf. Let first $x\in C$. The corner $C$ is a cycle of length $2q$ in which $r_1$ and $r_2$ alternate. So one can walk from $x$ to $r_2x$ the other way around. The steps $r_2$ on this way do not belong to $E$: of the four elements of $E$ only $x$ and $r_2x$ lie in $C$, because the two ends of an edge of $T$ are different. So they are allowed or have been replaced already. If $x\notin C$, then $r_0x\in C$. Go from $x$ to $r_0x$, then to $r_2r_0x$ as just described, and then to $r_0r_2r_0x=r_2x$.
 
-  So with the edges that are not in $T$ one can go from every side to every other, where an edge $\{x,r_0x,r_2x,r_0r_2x\}$ joins the side of $x$ to the side of $r_2x$, because $r_0$ and $r_1$ do not leave a side. To connect $f_2$ sides one needs at least $f_2-1$ edges. So $f_1-(f_0-1)\ge f_2-1$.
+  So with the edges that are not in $T$ one can go from every side to every other, where an edge $\{x,r_0x,r_2x,r_0r_2x\}$ joins the side of $x$ to the side of $r_2x$, because $r_0$ and $r_1$ do not leave a side. Loops and repeated edges do not help to connect, so by [[comb.graphs.tree]] (a) at least $f_2-1$ edges are needed for $f_2$ sides. So $f_1-(f_0-1)\ge f_2-1$.
 
   *Step 3.* The projections $X\to X(P)$ and $X\to X(P')$ are bijections. Let $\kappa=\frac1{2q}-\frac14+\frac1{2p}$. By Steps 1 and 2 $N\kappa\le2$. The flags of $P$ are divided in the same way by its vertices, edges and facets, so [[geo.polytopes.euler]] gives $n\kappa=2$. So $\kappa>0$ and $N\le n$. The projection $X\to X(P)$ is onto, since by [[geo.polytopes.flags]] (b) the exchanges lead from $(v,e,F)$ to every flag. So $N=n$, and the projection is a bijection. The same holds for $P'$.
 
@@ -42,11 +42,6 @@ techniques:
   distance: 2
   span:
   - s3
-- atom: tech.graph-of-a-homomorphism
-  citation: The map is found as a set of pairs that is closed under the same moves on both sides.
-  distance: 2
-  span:
-  - s4
 requires:
 - atom: geo.polytopes.flags
   capability: apply
@@ -69,8 +64,10 @@ steps:
   title: The classes are full
   output: We have $f_0=\frac N{2q}$, $f_1=\frac N4$ and $f_2=\frac N{2p}$.
 - id: s2
-  title: No surface has more than two
+  title: No connected surface has more than two
   output: We have $f_0-f_1+f_2\le2$.
+  after:
+  - s1
 - id: s3
   title: One layer
   output: The projections $X\to X(P)$ and $X\to X(P')$ are bijections.

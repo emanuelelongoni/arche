@@ -19,7 +19,7 @@ body: |-
 
   *Step 4.* Part (b) holds. Let $\omega<b$, and suppose that for some compact $K$ there is no such $s$. Then there are times $t_k<\omega$ with $t_k\to\omega$ and $x(t_k)\in K$. Take the number $h$ of Step 1 for $K$ and $c=\omega$, and choose $k$ with $\omega-t_k<h$. There is a solution on $[t_k,t_k+h]$ with the value $x(t_k)$ at $t_k$. Put it after $x$ at the time $t_k$. This gives a solution on $[a,t_k+h]$, which goes beyond $\omega$. This contradicts (a).
 
-  *Step 5.* Part (c) holds. Here $U=\mathbb R^n$, and $F(t,x)=A(t)x+g(t)$ satisfies the condition, where $L$ is the largest value of $\|A(t)\|$ on $[a,c]$. Suppose that $\omega<b$. Let $\Lambda$ and $m$ be the largest values of $\|A(t)\|$ and $|g(t)|$ on $[a,\omega]$. For $a\le t<\omega$
+  *Step 5.* Part (c) holds. Here $U=\mathbb R^n$, and $F(t,x)=A(t)x+g(t)$ satisfies the condition, where $L$ is the largest value of $\|A(t)\|$ on $[a,c]$. Suppose that $\omega<b$. Let $\Lambda$ and $m$ be the largest values of $\|A(t)\|$ and $|g(t)|$ on $[a,\omega]$. For $a\le t<\omega$ we have $x(t)=x_0+\int_a^tx'(s)\,ds$ by [[ana.integral.antiderivative]] in each coordinate, so
   $$|x(t)|\le|x_0|+m(\omega-a)+\Lambda\int_a^t|x(s)|\,ds.$$
   By [[ana.contract.gronwall]] $|x(t)|\le R$ with $R=(|x_0|+m(\omega-a))e^{\Lambda(\omega-a)}$. So $x$ stays in the closed ball with the centre $0$ and the radius $R$. This contradicts (b). $\blacksquare$
 
@@ -41,6 +41,9 @@ requires:
 - atom: ana.contract.gronwall
   capability: apply
   reason: Bound the solutions of a linear equation.
+- atom: ana.integral.antiderivative
+  capability: apply
+  reason: Write a solution as an integral of its speed.
 parts:
 - id: idea
   title: The idea
@@ -77,9 +80,11 @@ hypotheses:
 - hypothesis: $U$ is open
   used_in:
   - s1
+  - s2
 - hypothesis: $F$ is continuous
   used_in:
   - s1
+  - s2
   - s3
 - hypothesis: $F$ satisfies a Lipschitz condition on each closed ball in $U$, for the times up to $c$
   used_in:

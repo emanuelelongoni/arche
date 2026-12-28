@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* The two intervals can be divided into finitely many pieces such that each piece is mapped by $f$ or $g$ strictly monotonically onto an interval $[h_{j-1},h_j]$, where $m=h_0<h_1<\cdots<h_k=M$ are fixed heights. Let the $h_j$ be the values of $f$ and $g$ at the ends of all given pieces. Divide $[a,b]$ further at all points where $f$ has one of the values $h_j$. There are finitely many, as $f$ is not constant on any piece. On each new piece $f$ is affine and not constant, it has values $h_i\ne h_j$ at the ends, and it has no such value in between. So the values at the ends are neighbours. Do the same for $g$.
 
-  *Step 2.* Let $\Gamma$ be the following graph. Its vertices are the pairs $(s,t)$ of a division point $s$ of $[a,b]$ and a division point $t$ of $[c,d]$ with $f(s)=g(t)$. For every pair $(I,J)$ of a piece of $[a,b]$ and a piece of $[c,d]$ with the same image $[h_{j-1},h_j]$ there is one edge. It joins the pair of the two ends with the value $h_{j-1}$ to the pair of the two ends with the value $h_j$. Then $(a,c)$ and $(b,d)$ are the only vertices of odd degree. For a division point $s$ let $u_s$ be the number of pieces at $s$ on which $f$ goes up from $s$, and let $d_s$ be the number of those on which it goes down. Define $u_t$, $d_t$ in the same way for $g$. The edges at $(s,t)$ are the pairs of two pieces that both go up or both go down, so the degree is $u_su_t+d_sd_t$.
+  *Step 2.* The pairs of division points at the same height are the vertices of a graph $\Gamma$ in which only $(a,c)$ and $(b,d)$ have an odd degree. The vertices are the pairs $(s,t)$ of a division point $s$ of $[a,b]$ and a division point $t$ of $[c,d]$ with $f(s)=g(t)$. For every pair $(I,J)$ of a piece of $[a,b]$ and a piece of $[c,d]$ with the same image $[h_{j-1},h_j]$ there is one edge. It joins the pair of the two ends with the value $h_{j-1}$ to the pair of the two ends with the value $h_j$. For a division point $s$ let $u_s$ be the number of pieces at $s$ on which $f$ goes up from $s$, and let $d_s$ be the number of those on which it goes down. Define $u_t$, $d_t$ in the same way for $g$. The edges at $(s,t)$ are the pairs of two pieces that both go up or both go down, so the degree is $u_su_t+d_sd_t$.
 
   If $a<s<b$ and $c<t<d$, then $(u_s,d_s)$ and $(u_t,d_t)$ are among $(1,1),(2,0),(0,2)$. The degree is $2$, $4$ or $0$. If $s=a$, then $(u_s,d_s)=(1,0)$ and $g(t)=m$. Either $t=c$, and the degree is $1$, or $c<t<d$. In this case $g$ goes up on both sides, as $m$ is its smallest value, and the degree is $2$. The case $t=c$ is the same, and for $s=b$ or $t=d$ exchange up and down.
 
@@ -46,7 +46,8 @@ steps:
     monotonically onto an interval $[h_{j-1},h_j]$, where $m=h_0<h_1<\cdots<h_k=M$ are fixed heights.
 - id: s2
   title: Count the ways on
-  output: Let $\Gamma$ be the following graph.
+  output: The pairs of division points at the same height are the vertices of a graph $\Gamma$ in which only $(a,c)$
+    and $(b,d)$ have an odd degree.
   after:
   - s1
 - id: s3

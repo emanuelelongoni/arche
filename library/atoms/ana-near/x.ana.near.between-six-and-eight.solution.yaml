@@ -16,7 +16,7 @@ body: |-
 
   *The argument*
 
-  (a) The set $B_s$ is the convex hull of finitely many points, so it is convex and compact. With each point the six points contain the opposite one, so $B_s=-B_s$. It contains the square with the corners $\pm(1,0),\pm(0,1)$, so $0$ is an inner point. By [[ana.near.unit-ball]] it is the unit ball of a norm.
+  (a) The set $B_s$ is the convex hull of finitely many points, so it is convex and compact. With each point the six points contain the opposite one, so $B_s=-B_s$. It contains the square with the corners $\pm(1,0),\pm(0,1)$, so $0$ is an inner point. For $v\in\mathbb R^2$ let $N(v)$ be the greatest lower bound of all $r>0$ with $\frac1rv\in B_s$. It is finite, since $0$ is an inner point. It is $0$ only for $v=0$, since $B_s$ is bounded. We have $N(tv)=|t|N(v)$, since $B_s=-B_s$. As $B_s$ is closed and convex and contains $0$, it is the set of all $v$ with $N(v)\le1$. So by [[ana.near.unit-ball]] (a) $N$ is a norm, and $B_s$ is its unit ball.
 
   (b) For $\frac12<s\le1$ the six points are the corners of $B_s$: they are met in the order $(1,0),(s,s),(0,1),(-1,0),(-s,-s),(0,-1)$, and $(s,s)$ lies beyond the line $x+y=1$ but not beyond the lines $x=1$ and $y=1$. For $s=\frac12$ the points $\pm(s,s)$ are the middles of two sides of a square, and the sum over the six pieces is the sum over the four sides. So by [[ana.near.own-circle]] (b) we add the lengths of the six pieces.
 
@@ -34,7 +34,7 @@ requires:
   reason: The sum of the sides is the length, and no length lies outside the two bounds.
 - atom: ana.near.unit-ball
   capability: apply
-  reason: Recognise the hexagon as a unit ball.
+  reason: A function that scales like a norm is a norm if its unit ball is convex.
 parts:
 - id: answer
   title: The answer

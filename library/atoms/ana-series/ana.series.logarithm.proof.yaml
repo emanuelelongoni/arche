@@ -25,7 +25,7 @@ body: |-
 
   *Remarks*
 
-  At $x=1$ the error after $n$ terms is at most $\frac1{n+1}$, and it is at least half of this, since $\frac1{1+t}\ge\frac12$ for $0\le t\le1$. So the series is a slow way to compute $\ln2$. If one knows the formula only for $0\le x<1$, the theorem of Abel [[ana.series.abel]] gives it for $x=1$ as well.
+  At $x=1$ the error after $n$ terms is at most $\frac1{n+1}$, and it is at least half of this, since $\frac1{1+t}\ge\frac12$ for $0\le t\le1$. So the series is a slow way to compute $\ln2$. If one knows the formula only for $0\le x<1$, and also that the series converges for $x=1$, the theorem of Abel [[ana.series.abel]] and the continuity of the logarithm give it for $x=1$ as well.
 source:
   path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
   original: true
@@ -38,6 +38,10 @@ requires:
 - atom: ana.series.harmonic
   capability: apply
   reason: Exclude the left end of the interval.
+relations:
+- relation: contrasts-with
+  target: ana.series.abel
+  reason: That theorem reaches the end of the interval by a general reason, and here the remainder is bounded there directly.
 parts:
 - id: idea
   title: The idea

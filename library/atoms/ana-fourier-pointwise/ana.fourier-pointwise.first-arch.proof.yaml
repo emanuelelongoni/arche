@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* With $x_n=\frac1{2(n+1)}$ we have $s_n(x_n)<S$, and $s_n(x_n)\to S$ for $n\to\infty$. Let $d=\frac\pi{n+1}$. Then
   $$s_n(x_n)=\sum_{k=1}^n\frac{\sin kd}k=\sum_{k=1}^{n+1}d\,g(kd),$$
-  because the term for $k=n+1$ is $0$. By Step 1 $d\,g(kd)$ is less than the integral of $g$ from $(k-1)d$ to $kd$. Adding over $k$ gives $s_n(x_n)<S$. The sums on the right side are Riemann sums of the continuous function $g$ on $[0,\pi]$, so they tend to $S$.
+  because the term for $k=n+1$ is $0$. By Step 1 $d\,g(kd)$ is less than the integral of $g$ from $(k-1)d$ to $kd$. Adding over $k$ gives $s_n(x_n)<S$. For $1\le k\le n$ it is also at least the integral of $g$ from $kd$ to $(k+1)d$. Adding gives $s_n(x_n)\ge S-\int_0^dg\ge S-d$, because $g\le1$. Since $d\to0$ for $n\to\infty$, the claim follows.
 
   *Step 3.* For $0\le x\le x_n$ we have $0\le s_n(x)\le s_n(x_n)$. For $0<x<x_n$
   $$s_n'(x)=2\pi\sum_{k=1}^n\cos2\pi kx=2\pi\,\frac{\sin(n\pi x)\cos((n+1)\pi x)}{\sin\pi x}>0,$$
@@ -28,7 +28,7 @@ body: |-
   $$\pi J-S=\int_0^\pi\sin u\cdot\frac1N\Bigl(\frac1{\sin\frac uN}-\frac Nu\Bigr)du\le\frac\pi{12N^2}\int_0^\pi u\sin u\,du=\frac{\pi^2}{12N^2}.$$
   Since $\pi(n+1)<6(2n+1)^2$, this is less than $\frac\pi{2(n+1)}=\pi x_n$. So $s_n(x)\le\pi J-\pi x_n<S$.
 
-  *Step 5.* Part (c) holds. The series of the sine gives $S=\sum_{j\ge0}(-1)^j\frac{\pi^{2j+1}}{(2j+1)\,(2j+1)!}$, where we may integrate term by term because the series converges uniformly on $[0,\pi]$. The terms are $3.14159\ldots$, $1.72257\ldots$, $0.51003\ldots$, $0.08561\ldots$, $0.00912\ldots$, $0.00067\ldots$, and from the first one on they decrease. So $S$ lies between the sum of the first six and the sum of the first five terms with their signs, that is, between $1.8518$ and $1.8527$.
+  *Step 5.* Part (c) holds. The series of the sine gives $S=\sum_{j\ge0}(-1)^j\frac{\pi^{2j+1}}{(2j+1)\,(2j+1)!}$, where we may integrate term by term because the series converges uniformly on $[0,\pi]$. The terms are $3.14159\ldots$, $1.72257\ldots$, $0.51003\ldots$, $0.08560\ldots$, $0.00912\ldots$, $0.00067\ldots$, and from the first one on they decrease. So $S$ lies between the sum of the first six and the sum of the first five terms with their signs, that is, between $1.8518$ and $1.8527$.
 
   *Step 6.* Parts (a) and (b) hold. For $0\le x\le\frac12$ Steps 2, 3 and 4 give $s_n(x)<S$. From below, $s_n(x)=\pi\int_0^xD_n(t)\,dt-\pi x\ge-\pi x\ge-\frac\pi2$ by (c) of [[ana.fourier-pointwise.kernel]], and $\frac\pi2<1.58<S$. So $|s_n(x)|<S$ on $[0,\frac12]$. As $s_n$ is odd and has the period $1$, this holds for all $x$. Part (b) is in Step 2. $\blacksquare$
 source:
@@ -40,9 +40,6 @@ requires:
 - atom: ana.fourier-pointwise.kernel
   capability: apply
   reason: Bound the integral of the kernel by its first arch.
-- atom: ana.integral.continuous
-  capability: apply
-  reason: Riemann sums of a continuous function tend to its integral.
 - atom: ana.integral.uniform-limit
   capability: apply
   reason: Integrate the series of the sine term by term.

@@ -28,11 +28,7 @@ body: |-
   $$u,\quad v,\quad v-u,\quad-u,\quad-v,\quad u-v$$
   all lie on $S$, and they come in this order around the origin, since $v-u$ lies between $v$ and $-u$. The differences of neighbours are $v-u$, $-u$, $-v$ and their negatives. So the closed polygon has the length $6$.
 
-  *Step 7.* Part (c) holds. If $B$ is a parallelogram, it has corners $\pm a,\pm b$, since $B=-B$. The points $\frac{a+b}2$ and $\frac{a-b}2$ lie on sides of $B$, so $\|a+b\|=\|a-b\|=2$. The four sides are $\pm(a-b)$ and $\pm(a+b)$, and with (b) we get $\ell=8$. The six points $\pm u,\pm v,\pm(v-u)$ are the images of the corners of a regular hexagon under an invertible linear map. So they are the corners of a convex hexagon, and by [[ana.near.unit-ball]] it is the unit ball of a norm. Its sides are $\pm u,\pm v,\pm(v-u)$ again, as computed in Step 6, and all six have the length $1$. $\blacksquare$
-
-  *Remarks*
-
-  Only the parallelogram and the hexagon in (c) reach the two bounds. This is not needed here and not proved here.
+  *Step 7.* Part (c) holds. If $B$ is a parallelogram, it has corners $\pm a,\pm b$, since $B=-B$. The points $\frac{a+b}2$ and $\frac{a-b}2$ lie on sides of $B$, so $\|a+b\|=\|a-b\|=2$. The four sides are $\pm(a-b)$ and $\pm(a+b)$, and with (b) we get $\ell=8$. The six points $\pm u,\pm v,\pm(v-u)$ are the images of the corners of a regular hexagon under an invertible linear map. So they are the corners of a convex hexagon. Its sides are $\pm u,\pm v,\pm(v-u)$ again, as computed in Step 6, and all six have the length $1$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/o-small-gaps-analysis.md
   original: true
@@ -48,9 +44,6 @@ requires:
 - atom: ana.near.finite-dimension
   capability: apply
   reason: The unit circle of a norm on the plane is compact.
-- atom: ana.near.unit-ball
-  capability: apply
-  reason: A symmetric convex hexagon is the unit ball of a norm.
 - atom: ana.cont.intermediate
   capability: apply
   reason: Find a point of the circle at distance one.
@@ -59,8 +52,6 @@ parts:
   title: The idea
 - id: argument
   title: The argument
-- id: remarks
-  title: Remarks
 steps:
 - id: s1
   title: A polygon inside is not longer
@@ -99,12 +90,14 @@ hypotheses:
 - hypothesis: $\|v+w\|\le\|v\|+\|w\|$ for all $v,w$
   used_in:
   - s1
+  - s2
   - s3
   - s4
   - s5
   - s6
 - hypothesis: $\|tv\|=|t|\,\|v\|$ for all $t$ and $v$
   used_in:
+  - s1
   - s2
   - s3
   - s5

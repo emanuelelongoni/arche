@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Part (a) holds. The angle of a regular polygon with $p$ corners is $\pi-\frac{2\pi}p$. At each vertex $q$ of these angles meet, and by [[geo.polytopes.flags]] (d) $q\ge3$. By [[geo.polytopes.corner-angles]] $q(\pi-\frac{2\pi}p)<2\pi$. Divide by $2\pi q$: this is $\frac1p+\frac1q>\frac12$. By [[grp.reflections.platonic]] (a) there are the five solutions.
 
-  *Step 2.* Let $X\subset\mathbb R^3$ be a finite set that does not lie in a plane, $P$ its convex hull, and $c_1,\ldots,c_k$ vectors with $\langle c_i,x\rangle\le1$ for all $x\in X$. Let $X_i$ be the set of all $x\in X$ with $\langle c_i,x\rangle=1$. Suppose that each $X_i$ is the set of the corners of a convex polygon, and that each side of each of these polygons is a side of another one. Then the polygons are all the facets of $P$. The convex hull of $X_i$ is the face of $P$ on which $\langle c_i,\cdot\rangle$ is largest. It has dimension $2$, so it is a facet. By [[geo.polytopes.flags]] (a) each edge lies in exactly two facets. So if a facet is on the list, so is every facet that has an edge in common with it. By (b) there one reaches every facet in this way.
+  *Step 2.* If polygons on the surface of a convex hull are given such that each side of each of them is a side of another one, they are all the facets. More exactly, let $X\subset\mathbb R^3$ be a finite set that does not lie in a plane, $P$ its convex hull, and $c_1,\ldots,c_k$ vectors with $\langle c_i,x\rangle\le1$ for all $x\in X$. Let $X_i$ be the set of all $x\in X$ with $\langle c_i,x\rangle=1$. Suppose that each $X_i$ is the set of the corners of a convex polygon, and that each side of each of these polygons is a side of another one. Then the polygons are all the facets of $P$. The convex hull of $X_i$ is the face of $P$ on which $\langle c_i,\cdot\rangle$ is largest. It has dimension $2$, so it is a facet. By [[geo.polytopes.flags]] (a) each edge lies in exactly two facets. So if a facet is on the list, so is every facet that has an edge in common with it. By (b) there one reaches every facet in this way.
 
   *Step 3.* The convex hulls of $\mathsf T$, $\mathsf O$, $\mathsf C$ are regular solids of the kinds $(3,3)$, $(3,4)$, $(4,3)$. For $\mathsf T$ take the four vectors $-w$ with $w\in\mathsf T$. We have $\langle w,w\rangle=3$ and $\langle w,x\rangle=-1$ for the other three $x\in\mathsf T$, which are the corners of an equilateral triangle with the side $2\sqrt2$. Two points of $\mathsf T$ lie in two of the four triangles, and each point lies in three. For $\mathsf O$ take the eight vectors $(\pm1,\pm1,\pm1)$. Each has the value $1$ at three of the points $\pm e_1,\pm e_2,\pm e_3$, one from each pair, and the value $-1$ at the others. These are the corners of an equilateral triangle with the side $\sqrt2$. Two points from different pairs lie in two of the triangles, and each point in four. For $\mathsf C$ take the six vectors $\pm e_i$. Each has the value $1$ at the four corners of a square with the side $2$. Two corners that differ in one coordinate lie in two of the squares, and each corner lies in three.
 
@@ -55,6 +55,10 @@ requires:
 - atom: grp.linear.rotation-groups-of-the-solids
   capability: read
   reason: Take the coordinates of the five sets.
+relations:
+- relation: contrasts-with
+  target: geo.polytopes.false-equal-faces
+  reason: Without the condition on the corners there are more solids.
 parts:
 - id: idea
   title: The idea
@@ -68,8 +72,8 @@ steps:
   output: Part (a) holds.
 - id: s2
   title: When a list of facets is complete
-  output: Let $X\subset\mathbb R^3$ be a finite set that does not lie in a plane, $P$ its convex hull, and $c_1,\ldots,c_k$
-    vectors with $\langle c_i,x\rangle\le1$ for all $x\in X$.
+  output: If polygons on the surface of a convex hull are given such that each side of each of them is a side of another
+    one, they are all the facets.
 - id: s3
   title: Tetrahedron, octahedron, cube
   output: The convex hulls of $\mathsf T$, $\mathsf O$, $\mathsf C$ are regular solids of the kinds $(3,3)$, $(3,4)$,

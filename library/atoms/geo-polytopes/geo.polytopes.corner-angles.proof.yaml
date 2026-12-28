@@ -16,7 +16,7 @@ body: |-
   $$\langle a,b\rangle=\cos x\cos y+\sin x\sin y\,\langle a',b'\rangle>\cos(x+y).$$
   As the cosine decreases on $[0,\pi]$, the angle between $a$ and $b$ is less than $x+y$.
 
-  *Step 2.* The theorem holds. Choose a plane that separates $v$ from all other vertices. By [[geo.polytopes.flags]] (d) it cuts $P$ in a convex polygon with corners $w_1,\ldots,w_n$, in this order, which lie on the edges at $v$, and the triangles $vw_iw_{i+1}$ lie in the $n$ facets at $v$. Here the indices are taken modulo $n$. So the angles of the triangles at $v$ are the $\alpha_F$. Let $\beta_i$ and $\gamma_i$ be the angles of the two triangles $vw_{i-1}w_i$ and $vw_iw_{i+1}$ at $w_i$. The angle of the polygon at $w_i$ is less than $\beta_i+\gamma_i$ by Step 1 for the rays from $w_i$ to $w_{i-1}$, $w_{i+1}$ and $v$. The angles of the polygon have the sum $(n-2)\pi$, and those of the $n$ triangles have the sum $n\pi$. Hence
+  *Step 2.* The theorem holds. By [[geo.polytopes.flags]] (d) there is a plane that separates $v$ from all other vertices, and it cuts $P$ in a convex polygon with corners $w_1,\ldots,w_n$, in this order, which lie on the edges at $v$, and the triangles $vw_iw_{i+1}$ lie in the $n$ facets at $v$. Here the indices are taken modulo $n$. So the angles of the triangles at $v$ are the $\alpha_F$. Let $\beta_i$ and $\gamma_i$ be the angles of the two triangles $vw_{i-1}w_i$ and $vw_iw_{i+1}$ at $w_i$. The angle of the polygon at $w_i$ is less than $\beta_i+\gamma_i$ by Step 1 for the rays from $w_i$ to $w_{i-1}$, $w_{i+1}$ and $v$. The angles of the polygon have the sum $(n-2)\pi$, and those of the $n$ triangles have the sum $n\pi$. Hence
   $$\sum_F\alpha_F=n\pi-\sum_i(\beta_i+\gamma_i)<n\pi-(n-2)\pi=2\pi.$$
   $\blacksquare$
 source:

@@ -1329,6 +1329,7 @@ import Arche.Lessons.Astra.PhysForce1.Turning
 import Arche.Lessons.Astra.PhysForce1.TwoBodies
 import Arche.Lessons.Astra.PhysForce2.Pictures
 import Arche.Lessons.Astra.PhysForce3.Tunnel
+import Arche.Lessons.Astra.ProbBrownianCurves1.Bridge
 import Arche.Lessons.Astra.ProbEvidence1.Duality
 import Arche.Lessons.Astra.ProbEvidence1.Likelihood
 import Arche.Lessons.Astra.ProbEvidence1.Looking

@@ -949,6 +949,13 @@ import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral2.Mirror
 import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral2.Plane
 import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral2.Range
 import Arche.Lessons.Astra.ClaimsLinSpectralRealSpectral2.Rooms
+import Arche.Lessons.Astra.ClaimsPolytopes1.Borders
+import Arche.Lessons.Astra.ClaimsPolytopes1.Curves
+import Arche.Lessons.Astra.ClaimsPolytopes1.Glass
+import Arche.Lessons.Astra.ClaimsPolytopes1.Helpers
+import Arche.Lessons.Astra.ClaimsPolytopes1.Regions
+import Arche.Lessons.Astra.ClaimsPolytopes1.SqueezedWalk
+import Arche.Lessons.Astra.ClaimsPolytopes1.Stars
 import Arche.Lessons.Astra.ClaimsRingResiduesClasses1.Divide
 import Arche.Lessons.Astra.ClaimsRingResiduesClasses1.Easiest
 import Arche.Lessons.Astra.ClaimsRingResiduesClasses1.Rules

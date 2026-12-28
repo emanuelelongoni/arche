@@ -1,0 +1,20 @@
+import Mathlib
+import Arche.Lessons.Manifolds.Submanifolds
+open scoped Manifold ContDiff RealInnerProductSpace Topology
+#check LinearMap.exists_extend
+#check ContinuousLinearEquiv.ofBijective
+#check ContinuousLinearEquiv.ofFinrankEq
+#check ContDiffAt.to_localInverse
+#check ContDiffAt.eventually
+#check ContDiffAt.contMDiffAt
+#check HasFDerivAt.inner
+#check ContDiff.inner
+#check ContDiff.prodMk
+#check EuclideanSpace.finrank
+#check EuclideanSpace.inner_single_left
+#check EuclideanSpace.norm_single
+#check Module.finrank_prod
+#check LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+#check HasFDerivAt.prodMk
+#check ContinuousLinearEquiv.toContinuousLinearMap
+#check ContDiffAt.of_le

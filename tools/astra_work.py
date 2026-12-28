@@ -40,6 +40,8 @@ import astra  # noqa: E402
 
 BOARD = 1686
 STALE = 3  # hours
+SOON = "astra-first"  # the label of a pull request that goes before the others
+STILL = 0.75  # hours, for a later round of a review, which takes minutes
 WEEK = 7 * 24  # hours: over this time certificates and reviews get an equal number of pieces
 CERTIFY, REVIEW = 8, 6  # at most so many proofs, or atoms to review, in one piece
 CLAIM = re.compile(r"<!-- astra-claim (\{.*\}) -->")
@@ -82,7 +84,8 @@ def holds(claim, claims):
     if claim["state"] == "done":
         # a settled review counts by its record, so a text that changes later comes back
         return claim["kind"] != "review" or claim.get("turn", OPUS) != CLOSED
-    return claim["state"] == "working" and age(claim) < STALE
+    later = claim["kind"] == "review" and claim.get("round", 1) > 1
+    return claim["state"] == "working" and age(claim) < (STILL if later else STALE)
 
 
 def written(claim, text):
@@ -154,15 +157,17 @@ class Library:
         self.pulls = []  # (number, branch, tree, changed units)
         self.bases = {}  # number: the branch into which it goes
         self.changed = {}  # branch: the paths that its pull request changes
-        for pull in waiting(skip):
+        open_ones = waiting(skip)
+        for pull in open_ones:
             tree = astra.Tree(f"origin/{pull['head']['ref']}")
             self.bases[pull["number"]] = f"origin/{pull['base']['ref']}"
             self.changed[pull["head"]["ref"]] = set(astra.git(
                 "diff", "--name-only", f"origin/{pull['base']['ref']}...{tree.sha}").splitlines())
             self.pulls.append((pull["number"], pull["head"]["ref"], tree,
                                astra.changed_units(tree, f"origin/{pull['base']['ref']}")))
-        # those that the plan wants soon come before the others, in the order of the plan
-        self.pulls.sort(key=lambda p: soon.index(p[0]) if p[0] in soon else len(soon))
+        # those that the plan wants soon come before the others, in the order of the plan; then those with the label
+        marked = {p["number"] for p in open_ones if any(label["name"] == SOON for label in p.get("labels", []))}
+        self.pulls.sort(key=lambda p: soon.index(p[0]) if p[0] in soon else len(soon) + (p[0] not in marked))
 
     def offers(self, unit):
         """Whether Astra may get this unit: not if it is one of the texts that the owner judges without Astra."""

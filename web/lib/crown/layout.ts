@@ -3,9 +3,9 @@
 import { chance, clamp, TAU } from "./geometry";
 
 export interface Unit {
-  /** Index of its subject and of its treatise. */
+  /** Index of its subject and of its part. */
   subject: number;
-  treatise: number;
+  part: number;
   /** How many readings it holds. */
   size: number;
   /** How much stands beneath it: the readings that one of its own rests on, directly or not, on average. */
@@ -130,7 +130,7 @@ export function layCrown({ units, ties, subjects, clearings, around }: Ask): Cro
   }
   if (around) aim[around.root] = 0;
 
-  // Which way: a sector for each subject to begin with, and in it one for each treatise.
+  // Which way: a sector for each subject to begin with, and in it one for each part.
   const angle = new Array<number>(n);
   if (around) {
     const { was, root } = around;
@@ -142,7 +142,7 @@ export function layCrown({ units, ties, subjects, clearings, around }: Ask): Cro
     units.forEach((u, i) => (share[u.subject] += area[i]));
     let at = -TAU / 4;
     for (const s of circle(subjects, units, ties)) {
-      const own = units.flatMap((u, i) => (u.subject === s ? [i] : [])).sort((a, b) => units[a].treatise - units[b].treatise || height[a] - height[b]);
+      const own = units.flatMap((u, i) => (u.subject === s ? [i] : [])).sort((a, b) => units[a].part - units[b].part || height[a] - height[b]);
       let within = 0;
       for (const i of own) {
         angle[i] = at + ((within + area[i] / 2) / total) * TAU;
@@ -162,7 +162,7 @@ export function layCrown({ units, ties, subjects, clearings, around }: Ask): Cro
     const cy = m.reduce((s, i) => s + y[i], 0) / m.length;
     return { x: cx, y: cy };
   });
-  const groups = [...Map.groupBy(units.keys(), (i) => units[i].treatise).values()];
+  const groups = [...Map.groupBy(units.keys(), (i) => units[i].part).values()];
 
   const ROUNDS = 180;
   // At the end nothing pulls any more, and each only finds its room.
@@ -173,7 +173,7 @@ export function layCrown({ units, ties, subjects, clearings, around }: Ask): Cro
     for (const t of ties) {
       const a = units[t.from];
       const b = units[t.to];
-      const pull = (a.treatise === b.treatise ? 0.02 : a.subject === b.subject ? 0.008 : 0.0025) * (t.need ? 1 : 0.5) * heat;
+      const pull = (a.part === b.part ? 0.02 : a.subject === b.subject ? 0.008 : 0.0025) * (t.need ? 1 : 0.5) * heat;
       const dx = (x[t.to] - x[t.from]) * pull;
       const dy = (y[t.to] - y[t.from]) * pull;
       x[t.from] += dx;
@@ -290,7 +290,7 @@ function grow(units: Unit[], ties: Tie[], x: Float64Array, y: Float64Array, heig
   };
   for (const t of ties) if (t.need) offer(t.to, t.from, Math.sqrt(t.weight));
   units.forEach((u, i) => {
-    if (best[i] < 0) units.forEach((v, j) => v.subject === u.subject && j !== i && offer(i, j, v.treatise === u.treatise ? 1 : 0.5));
+    if (best[i] < 0) units.forEach((v, j) => v.subject === u.subject && j !== i && offer(i, j, v.part === u.part ? 1 : 0.5));
   });
   return best;
 }

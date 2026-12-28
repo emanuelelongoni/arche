@@ -117,7 +117,8 @@ omit [I.IsTwoSided] in
 def product : Submodule R M := Submodule.span R {x | ∃ a ∈ I, ∃ m : M, x = a • m}
 
 omit [I.IsTwoSided] in
-/-- Step 3. For `a ∈ I` and `m ∈ M`, `am` is a generator of `IM`, so `a(m + IM) = am + IM = 0`. -/
+/-- Step 3. For `a ∈ I` and `m ∈ M`, `am` belongs to the set that generates `IM`, so
+`a(m + IM) = am + IM = 0`. -/
 theorem quotient_killed : Kills I (M ⧸ product I M) := by
   intro a ha x
   obtain ⟨m, rfl⟩ := Submodule.Quotient.mk_surjective _ x

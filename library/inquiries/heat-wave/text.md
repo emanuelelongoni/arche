@@ -639,7 +639,7 @@ So a vanishing friction makes a choice, and we can calculate what it chooses. Th
 And it tells what is left of the past.
 
 :::law Only the total is left
-Let the start $f$ fall from $1$ to $0$ between the places $0$ and $1$, in any way without rising, and let $M = \int_0^1f$. For every time $t \ge 2$ the vanishing friction leaves $u = 1$ to the left of $M + \frac t2$ and $u = 0$ to the right of it.
+Let the start $f$ be $1$ to the left of $0$ and $0$ to the right of $1$, let it fall in between in any way without rising, and let $M = \int_0^1f$. For every time $t \ge 2$ the vanishing friction leaves $u = 1$ to the left of $M + \frac t2$ and $u = 0$ to the right of it.
 :::
 
 :::try total
@@ -730,7 +730,7 @@ We have $-u_x = \pi\sum n\,b_n\,e^{-n^2\pi^2t}\sin n\pi x$. For $0 < x < 1$ divi
 
 A string between two walls gives everything back, and one well chosen place on it hears the whole story, if one has the patience. A clap in space is remembered, but elsewhere. It passes each listener once and leaves silence, and in the plane this silence never quite comes.
 
-Heat keeps everything and hides it. Two different beginnings never become equal, but what can be read after a while is the amount, the centre, and an age that cannot be exceeded. One can say something about the second half of the past, and next to nothing about the fine details of the first moment. If a border is held, even the amount and the centre fade, and what one sees is the border.
+Heat keeps everything and hides it. On a rod two different beginnings never become equal, but what can be read after a while is the amount, the centre, and an age that cannot be exceeded. One can say something about the second half of the past, and next to nothing about the fine details of the first moment. If a border is held, even the amount and the centre fade, and what one sees is the border.
 
 A wave that breaks destroys. Two films become one, and of a whole crowd of ramps only a single number is left. A trace of friction keeps the difference alive, and at the same time makes it vanishingly small.
 
@@ -742,7 +742,7 @@ So before one asks the present for the past, one has to know the law, and then o
 - Why an irrational place on a string knows the whole beginning
 - That the radius times the mean of a sound moves like a string, and so a clap ends in space
 - The greatest possible age of a warm spot, and how the Earth's age was once misjudged
-- That the logarithm of a difference of temperatures is convex, so no difference is ever lost
+- That the logarithm of the size of a difference is convex, so that on a rod no difference is ever lost
 - How to read the temperature in a round plate from the shadow of the hot arc
 - How two waves become exactly the same, and the loss of $\frac1{12}$ that does not depend on the friction
 - That after two seconds only the total is left of a falling ramp

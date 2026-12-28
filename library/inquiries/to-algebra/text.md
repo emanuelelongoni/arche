@@ -533,7 +533,7 @@ A linear machine takes lists of $100$ numbers and gives back lists of $100$ numb
 With a clock one needs the answer to a click at each time $j$, and it can be different from $0$ from the time $j$ on. These are $100 + 99 + \dots + 1 = 5050$ numbers. Without a clock $100$ are enough. So one needs a hundred claps in the first case and one in the second.
 :::
 
-*A machine in which causes do not add up.* A loudspeaker that is turned up too far cuts the peaks. Here no list of claps helps, for the answer to a sum has nothing to do with the answers to its parts. One symptom is easy to hear. A tone no longer comes out as a tone.
+*A machine in which causes do not add up.* A loudspeaker that is turned up too far cuts the peaks. Here no list of claps helps, for the answer to a sum need not have anything to do with the answers to its parts. One symptom is often easy to hear. A tone no longer comes out as a tone.
 
 :::try square
 A device gives back the square of what it hears. What does it make of $\cos t$, and of $\cos 5t + \cos 6t$? Has it a clock?
@@ -633,7 +633,7 @@ This sum over the past is a product. For recordings it is the product of power s
 
 The prices know everything, and a coin shows how to get it back from them. But to know in principle is not the same as to know with a noisy microphone. What small errors do is told by the sum of the absolute values of the undoing answer, and this is finite or infinite according to where the zeros of a polynomial lie. The same kind of sum tells how far a swing can be driven by a push that never exceeds $1$.
 
-Where time runs in a circle, some sounds teach little. Where there never was a beginning, a machine can be deaf to every clap. And where causes do not add up, one answer tells nothing but itself.
+Where time runs in a circle, some sounds teach little. Where there never was a beginning, a machine can be deaf to every clap. And where causes do not add up, one answer may tell nothing but itself.
 :::
 
 :::found

@@ -16,6 +16,7 @@ assumes:
   - {atom: grp.homs.kernel-normal, capability: apply}
   - {atom: grp.pgroups.centre-nontrivial, capability: state}
   - {atom: grp.permutations.sign, capability: apply}
+mathematics: dev.grp.sylow.simple-orders.what-a-number-forbids/mathematics.yaml
 ---
 
 Take a group with twenty elements. Its Sylow $5$-subgroups are $1$ modulo $5$ in number, and their number divides $4$. So there is one, and it is normal. Every group with twenty elements has a normal subgroup with five.
@@ -62,7 +63,7 @@ The same three things dispose of $24$ and $48$, for which $n_2$ can only be $1$ 
 
 ## Too many to fit
 
-For $30$ this does not work. Besides $1$, the allowed numbers are $6$ for the prime $5$, $10$ for the prime $3$, and $3$, $5$ and $15$ for the prime $2$. As $30$ divides $5!$, no prime gives a contradiction. But now the subgroups are many, and they have elements.
+For $30$ this does not work. Besides $1$, the allowed numbers are $6$ for the prime $5$, $10$ for the prime $3$, and $3$, $5$ and $15$ for the prime $2$. For the prime $2$ the number $3$ is too few, since $30$ does not divide $3!$. But $30$ divides $5!$, and so also the factorials of $6$, $10$ and $15$. So for each prime some number remains, and there is no contradiction. But now the subgroups are many, and they have elements.
 
 Suppose that a group with $30$ elements is simple. Two different subgroups of order $5$ have only $e$ in common, so six of them hold $6 \cdot 4 = 24$ elements of order $5$. In the same way the ten subgroups of order $3$ hold $20$ elements of order $3$. That makes $44$. There are $30$.
 
@@ -86,6 +87,8 @@ It is tempting to do such counts for every prime. Suppose there are $n_p$ Sylow 
 In $S_4$ there are three Sylow $2$-subgroups with eight elements each, and the formula gives $21$. But $S_4$ has eight elements of order $3$, and $e$, so only $15$ others. The three subgroups [overlap][^overlap]: each contains the same four elements
 
 $$e, \quad (1\,2)(3\,4), \quad (1\,3)(2\,4), \quad (1\,4)(2\,3) .$$
+
+Two of them [cannot have more in common](/atom/grp.sylow.false-sylow-subgroups-meet-trivially.witness): the order of what they share divides $8$, and if it were $8$, they would be equal.
 
 [^overlap]: ![overlap]
   Three subgroups of eight, with four elements in common: $4 + 3 \cdot 4 = 16$ elements in all.
@@ -112,7 +115,9 @@ A group moves its Sylow $p$-subgroups by conjugation, and the $k$ cosets of a su
 Let $G$ be a finite simple group that is not abelian. If $G$ has $k > 1$ Sylow $p$-subgroups, or a subgroup of index $k > 1$, then $G$ is isomorphic to a subgroup of $A_k$. So $|G|$ divides $\frac{k!}{2}$.
 :::
 
-The same idea works with a set that every group has: the group itself. Let $G$ have $2u$ elements, where $u$ is odd and greater than $1$. By Cauchy's theorem there is an element $t$ of order $2$. Multiply all elements of $G$ by $t$ from the left. No element stays where it is, and they [change places in pairs][^swaps]. There are $u$ pairs, so this permutation is odd. So some elements of $G$ make odd permutations. The others form a normal subgroup of index $2$, and $G$ is not simple.
+The same idea works with a set that every group has: the group itself. Let $G$ have $2u$ elements, where $u$ is odd and greater than $1$. By Cauchy's theorem there is an element $t$ of order $2$. Multiply all elements of $G$ by $t$ from the left. No element stays where it is, and they [change places in pairs][^swaps]. There are $u$ pairs, so this permutation is odd. So some elements of $G$ make [odd permutations][^elsewhere]. The others form a normal subgroup of index $2$, and $G$ is not simple.
+
+[^elsewhere]: The sign is the determinant of the map $x \mapsto tx$, written as a matrix with one row and one column for each element of $G$. For numbers instead of group elements the determinant of $x \mapsto \alpha x$ is [the norm](/read/dev.nt.whole.norm.what-ordinary-integers-know).
 
 [^swaps]: ![swaps]
   A group with ten elements, multiplied by an element of order $2$. There are five exchanges, and five is odd.
@@ -137,7 +142,7 @@ A simple group with fewer than $60$ elements has prime order, so it is cyclic.
 
 What happens at $60$? Suppose a group with $60$ elements is simple. For the prime $5$ there must be six Sylow subgroups. For the prime $3$ the numbers $4$ and $10$ are allowed, and $4$ is too few, since $S_4$ has only $24$ elements. So there are ten. For the prime $2$ the number $3$ is too few, and there may be $5$ or $15$. Nothing is too few any more. And nothing is too many: the elements of order $5$ and $3$ are $24 + 20 = 44$, and there is room for them.
 
-So every argument we have is silent. Is there a simple group with $60$ elements, then? We do not know. A silent argument is not evidence. It says that this road does not lead to a contradiction, and nothing about whether there is a group at its end. The number $30$ shows the danger: the argument with few subgroups was silent there as well, for all three primes, and yet the count of elements excluded it.
+So every argument we have is silent. Is there a simple group with $60$ elements, then? We do not know. A silent argument is not evidence. It says that this road does not lead to a contradiction, and nothing about whether there is a group at its end. The number $30$ shows the danger: the argument with few subgroups left some number for each of the three primes there as well, and yet the count of elements excluded it.
 
 :::pause
 Then how could one ever show that there is a simple group with $60$ elements?
@@ -162,10 +167,10 @@ The tests can be put in order, the cheapest first. Let $n$ be the order of a fin
 3. For each prime $p$ that divides $n$, some number greater than $1$ is allowed for the Sylow $p$-subgroups.
 4. For each such $p$, $n$ divides $\frac{k!}{2}$ for one of these allowed numbers $k > 1$.
 
-If one runs them for all numbers from $2$ to $200$, eight are left: $56$, $60$, $105$, $120$, $132$, $144$, $168$ and $180$. We have excluded $56$ by counting elements, which is not among the four tests. For $60$ there is a simple group. The other six need work of their own. For one of them, $168$, there is a simple group too.
+If one runs them for all numbers from $2$ to $200$, eight are left: $56$, $60$, $105$, $120$, $132$, $144$, $168$ and $180$. We have excluded $56$ by counting elements, which is not among the four tests. For $60$ there is a simple group. The other six need work of their own. One of them, $168$, is the order of [a simple group too](/atom/grp.linear.orders-of-simple-psl): the group $PSL_2(\mathbb{F}_7)$, made from the matrices of size $2$ over the field with seven elements.
 
 :::recall guess
-Where did you expect the method to stop, and why? The first number at which all our arguments are silent is $60$. Was it the arguments that failed, or was there nothing to prove?
+Where did you expect the method to stop, and why? Apart from the primes, the first number at which all our arguments are silent is $60$. Was it the arguments that failed, or was there nothing to prove?
 :::
 
 ## What to take with you

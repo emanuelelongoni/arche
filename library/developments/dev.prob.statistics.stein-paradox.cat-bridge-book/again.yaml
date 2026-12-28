@@ -1,0 +1,10 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'The results are too long'
+  ask: 'The errors of the results have no preferred direction. Why is the squared length of the vector of the results nevertheless too large on average, and what does this suggest?'
+  say: 'An error to the side makes a vector longer too. For errors with the mean $0$ and the variance $1$ the mean of $\|X\|^2$ is $\|\theta\|^2 + d$. So one would like to multiply $X$ by a factor below $1$. The best fixed factor contains the unknown $\|\theta\|^2 + d$, and for this the data give $\|X\|^2$.'
+- part: 'Does it work for every true value?'
+  ask: 'The mean of the total squared error of the rule $X - a\,\frac{X}{\|X\|^2}$ contains a term with the unknown $\theta$. How does one get rid of it, and where does one need $d \ge 3$?'
+  say: 'The errors are independent and standard normal, so one can integrate by parts: the factor $X_i - \theta_i$ is exchanged for a derivative. The derivatives add up to $\frac{d-2}{\|X\|^2}$, and for $d \ge 3$ the mean of the total squared error is $d - (2a(d-2) - a^2)q$, where $q$ is the mean of $\frac{1}{\|X\|^2}$. For $0 < a < 2(d-2)$ this is less than $d$, whatever $\theta$ is. For $d \le 2$ the number $q$ is infinite, and there is no such $a$.'
+- part: 'What the cat has to do with the bridge'
+  ask: 'Does the theorem say that the length of the bridge helps to estimate the weight of the cat? When would you use the rule?'
+  say: 'No. The mean of the *total* squared error becomes smaller, and a single coordinate can become worse. The rule makes sense where the total is what one cares about, as for thirty wards or forty schools, if the errors are independent and nearly normal with the same variance. One corrects towards a point that is chosen before the data are seen, and gains most if the truth is near it.'

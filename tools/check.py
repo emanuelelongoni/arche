@@ -186,8 +186,8 @@ def lean(report, fork, full):
 
 
 def web(report, fork, full):
-    if not full and not any(path.startswith("web/") for path in changed_paths(fork)):
-        print("     nothing in web/ has changed")
+    if not full and not any(path.startswith(("web/", "library/inquiries/")) for path in changed_paths(fork)):
+        print("     nothing in web/ or library/inquiries/ has changed")
         return
     folder = ROOT / "web"
     if not (folder / "node_modules").exists() and not report.add("npm ci", run(["npm", "ci"], folder)):

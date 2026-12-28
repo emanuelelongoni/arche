@@ -12,6 +12,7 @@ purpose: >-
 assumes:
   - {atom: grp.actions.fixed-point-congruence, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: state}
+mathematics: dev.grp.actions.lucas-congruence.rings-of-beads/mathematics.yaml
 ---
 
 Thread five beads on a ring, each red, white or blue. How many different rings are there, if a ring may be turned but not turned over?
@@ -77,7 +78,9 @@ Let $p$ be a prime, and let $a \ge b \ge 0$ be whole numbers. Then
 $$\binom{pa}{pb} \equiv \binom{a}{b} \pmod p .$$
 :::
 
-So a common factor $p$ can be struck out above and below, as long as one only asks for the remainder modulo $p$. And one can do it again. If $m$ is any positive whole number, then striking out $p$ a total of $n$ times gives
+So a common factor $p$ [can be struck out][^elsewhere] above and below, as long as one only asks for the remainder modulo $p$. And one can do it again. If $m$ is any positive whole number and $n \ge 1$, then striking out $p$ a total of $n$ times gives
+
+[^elsewhere]: Polynomials know this too. With coefficients modulo $p$ one has [$(1 + X)^p = 1 + X^p$](/read/dev.ring.cancel.power-additive.a-lost-mark), so $(1 + X)^{pa} = (1 + X^p)^a$. Compare the coefficients of $X^{pb}$. Each factor $1 + X^p$ is a column, chosen as a whole or not at all.
 
 $$\binom{p^n m}{p^n} \equiv \binom{p^{n-1} m}{p^{n-1}} \equiv \cdots \equiv \binom{m}{1} = m \pmod p .$$
 
@@ -94,7 +97,7 @@ Turn the circle by one place. Every tour becomes a tour. [Which ones come out th
 [^stars]: ![stars]
   Tours of five points. The first two are unchanged by the turn, and so are the same two run backwards. The third moves, and it has five positions.
 
-If a tour does not change when the circle is turned, then all its steps are alike. For the turn carries the step that leaves one point to the step that leaves the next point, and it keeps the length. So if one step goes $k$ places round, all do. So the tour is determined by the number $k$, which is one of $1, 2, \dots, p-1$. And each of these does give a tour that stays. After $j$ steps one is $jk$ places from the start. One is back only when $p$ divides $jk$, and since $p$ is a prime that does not divide $k$, this happens first for $j = p$. [For six points this is not so.][^sixpoints] For five points these are the pentagon and the star, each in two directions.
+If a tour does not change when the circle is turned, then all its steps are alike. Number the points round the circle, modulo $p$. The turn carries the step from $i$ to $i + k$ to the step from $i + 1$ to $i + 1 + k$. An unchanged tour contains this step too, and only one step of the tour leaves the point $i + 1$. So if one step goes $k$ places round, in the direction of the turn, all do. So the tour is determined by the number $k$, which is one of $1, 2, \dots, p-1$. And each of these does give a tour that stays. After $j$ steps one is $jk$ places from the start. One is back only when $p$ divides $jk$, and since $p$ is a prime that does not divide $k$, the first $j > 0$ for which this happens is $j = p$. [For six points this is not so.][^sixpoints] For five points these are the pentagon and the star, each in two directions.
 
 [^sixpoints]: ![six]
   Six points. With steps of one place one comes everywhere, with steps of two places only to every second point. The hollow points are left out.

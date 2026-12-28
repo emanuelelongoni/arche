@@ -40,7 +40,7 @@ const keep = (t: Step[]) => {
   } catch {}
 };
 /** Whether a page is one that people read, and so one to come back to. */
-export const isRead = (path: string) => /^\/(read|atom)\//.test(path);
+export const isRead = (path: string) => /^\/(read|atom)\/|^\/inquiry\/[^/]+\/\d+$/.test(path);
 
 /** Puts the page at the front, and says how to note where on it the reader is. */
 export function walked(path: string, title: string): () => void {

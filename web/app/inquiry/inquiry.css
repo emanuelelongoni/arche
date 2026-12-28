@@ -1,0 +1,295 @@
+/* An inquiry in chapters: white paper, one colour of its own, and room for the pieces, which are wider than the text. The pieces have their style in inquiry/piece.css. */
+@font-face {
+  font-family: Hanken;
+  font-display: swap;
+  src: url(/treatise/hanken-grotesk-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Hanken;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/treatise/hanken-grotesk-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Literata;
+  font-display: swap;
+  src: url(/treatise/literata-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Literata;
+  font-style: italic;
+  font-display: swap;
+  src: url(/treatise/literata-latin-400-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: Literata;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/treatise/literata-latin-600-normal.woff2) format("woff2");
+}
+.inq {
+  --ink: #0f1720;
+  --quiet: #56606b;
+  --rule: #0f172026;
+  --gold: #ffb000;
+  --page: 672px;
+  --wash: color-mix(in srgb, var(--you) 8%, #fff);
+  color: var(--ink);
+}
+.inq:not(.inq--home) {
+  /* The site's own parts on the page, such as the field for an answer, take the colours of the inquiry. */
+  --air: #fff;
+  --canopy: var(--you);
+  --canopy-deep: var(--you);
+  --font-body: Literata, Georgia, serif;
+  background: #fff;
+  overflow-x: clip;
+}
+body:has(.inq__page) {
+  background: #fff;
+}
+.inq__page summary::marker {
+  color: var(--you);
+}
+.inq__page {
+  padding: 40px 20px 100px;
+  font: 19px/1.6 Literata, Georgia, serif;
+}
+.inq__head,
+.inq__body > *,
+.inq__on {
+  max-width: var(--page);
+  margin-inline: auto;
+}
+.inq__body > .inq__piece {
+  max-width: 960px;
+  margin-block: 2em;
+  /* The height that most pieces have at least, so that the text moves less when they come. */
+  min-height: 200px;
+}
+.inq__page :is(h1, h2, h3) {
+  font-family: Hanken, system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin-block: 0;
+}
+.inq__page h1 {
+  font-size: clamp(38px, 6vw, 60px);
+  letter-spacing: -0.03em;
+}
+.inq__page h2 {
+  font-size: 27px;
+  margin-block: 2em 0.6em;
+}
+.inq__page p {
+  margin: 0 0 0.9em;
+}
+.inq__page :is(ul, ol) {
+  margin: 0 0 0.9em;
+  padding-left: 1.3em;
+}
+.inq__page li {
+  margin-bottom: 0.4em;
+}
+.inq__page a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+.inq__page .katex {
+  font-size: 1.04em;
+}
+.inq__page .katex-display {
+  overflow: auto hidden;
+  margin: 0.8em 0;
+  padding: 2px 0;
+}
+.inq__page .katex-display > .katex {
+  white-space: normal;
+}
+.inq__page .katex-display .base {
+  margin-block: 3px;
+}
+.inq__head {
+  padding-bottom: 22px;
+}
+.inq__page .inq__ask {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 10px 0 0;
+}
+.inq__where {
+  position: relative;
+  font: 16px/1.4 Hanken, sans-serif;
+  margin-bottom: 10px;
+}
+.inq__where summary {
+  width: max-content;
+  padding: 10px 0;
+  color: var(--quiet);
+  cursor: pointer;
+}
+.inq__page .inq__where ol {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  left: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+}
+.inq__page .inq__where li {
+  margin: 0;
+}
+.inq__page .inq__where a {
+  display: block;
+  padding: 10px 20px;
+  text-decoration: none;
+}
+.inq__page .inq__where a:is(:hover, [aria-current]) {
+  background: var(--ink);
+  color: #fff;
+}
+.inq__law {
+  border-left: 4px solid var(--ink);
+  padding: 2px 0 2px 20px;
+  margin-block: 1.6em;
+}
+.inq__page .inq__law h3 {
+  font-size: 18px;
+  margin-bottom: 0.5em;
+}
+.inq__law > div > :last-child {
+  margin-bottom: 0;
+}
+.inq__task {
+  background: var(--wash);
+  padding: 20px 24px 14px;
+  margin-block: 1.7em;
+  border-radius: 4px;
+}
+.inq__page .inq__task > details {
+  border-top: 1px solid var(--rule);
+  margin: 0;
+  padding: 0;
+}
+.inq__page .inq__task > details:only-child {
+  border: 0;
+}
+.inq__page :is(.inq__task, .inq__answer) > details > summary {
+  font: 16px/1.3 Hanken, sans-serif;
+  font-style: normal;
+  color: var(--you);
+  cursor: pointer;
+  padding: 12px 0;
+}
+.inq__answer {
+  border-block: 3px solid var(--you);
+  padding: 20px 0 14px;
+  margin-block: 2.6em;
+}
+.inq__page .inq__answer .inq__ask {
+  font-size: 20px;
+  line-height: 1.6;
+  margin: 0;
+}
+.inq__read {
+  margin-block: 1.7em;
+  padding: 14px 0;
+  border-block: 1px solid var(--rule);
+  font-size: 17px;
+}
+.inq__read > span {
+  font: 15px Hanken, sans-serif;
+  color: var(--quiet);
+}
+.inq__page .inq__read h3 {
+  font-size: 19px;
+  margin: 2px 0 6px;
+}
+.inq__page .inq__read p {
+  margin: 0;
+}
+.inq__page .inq__found {
+  margin-top: 3em;
+}
+.inq__page .inq__found h2 {
+  margin-top: 0;
+}
+.inq__failed {
+  color: var(--quiet);
+}
+.inq__on {
+  margin-top: 60px;
+}
+.inq__page .inq__on a {
+  display: block;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 18px 22px;
+  text-decoration: none;
+  font-family: Hanken, sans-serif;
+}
+.inq__page .inq__on a:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.inq__on :is(span, b, i) {
+  display: block;
+  font-style: normal;
+}
+.inq__on span {
+  font-size: 15px;
+}
+.inq__on b {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* On the page of the inquiry itself. */
+.inq--home .inq__ask {
+  font: 22px/1.35 Literata, Georgia, serif;
+  color: var(--you);
+  margin: 0 0 22px;
+}
+.page .inq__chapters {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 48px;
+  border-top: 3px solid var(--you);
+}
+.page .inq__chapters li {
+  margin: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.inq__chapters a {
+  display: grid;
+  gap: 2px 20px;
+  padding: 12px 0;
+  color: inherit;
+  text-decoration: none;
+  font: 18px/1.35 Literata, Georgia, serif;
+}
+.inq__chapters b {
+  font-family: Hanken, sans-serif;
+  font-weight: 600;
+}
+.inq__chapters a:hover b {
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .inq__page {
+    padding-top: 22px;
+    font-size: 18px;
+  }
+  .inq__task {
+    margin-inline: -10px;
+    padding: 18px 16px 10px;
+  }
+}

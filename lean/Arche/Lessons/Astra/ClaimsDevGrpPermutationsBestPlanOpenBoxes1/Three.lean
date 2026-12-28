@@ -62,13 +62,13 @@ private lemma open_first (a : Team) (s : Arrangement) :
   | false => simp [v, turn, h, N]
   | true =>
     apply decide_eq_true
-    simp only [v, turn, notMem_empty, if_false, h, if_true]
+    simp only [v, turn, notMem_empty, ite_false, h, ite_true]
     exact (card_insert_le _ _).trans (by simp)
 
 private theorem twelve (p : N) : Fintype.card (Plan p) = 12 := by
   have two (x : N) : Fintype.card (Other x) = 2 := by
     fin_cases x <;> decide
-  simp [Plan, Fintype.card_sigma, Fintype.card_fun, two, N]
+  simp [Plan, Fintype.card_sigma, two, N]
 
 set_option maxHeartbeats 600000 in
 private theorem four : ∀ p : N, ∀ a : Plan p, tally (finds p a) = 4 := by decide +kernel
@@ -79,3 +79,62 @@ private def partners (p : N) (a : Plan 0) : ℕ :=
 
 set_option maxHeartbeats 1500000 in
 private theorem six : ∑ a : Plan 0, partners 1 a * partners 2 a = 6 := by decide +kernel
+
+private theorem comparison (a : Team) :
+    tally (closedWins a) ≤ 4 ∧
+    (tally (closedWins a) = 4 ↔
+      (∀ s, finds 0 a.1 s = finds 1 a.2.1 s) ∧
+      (∀ s, finds 0 a.1 s = finds 2 a.2.2 s)) := by
+  let wins (w : Arrangement → Bool) : Finset Arrangement := {s | w s}
+  have sub (p : N) (b : Plan p) (h : ∀ s, closedWins a s → finds p b s) :
+      wins (closedWins a) ⊆ wins (finds p b) := by
+    intro s hs
+    exact mem_filter.mpr ⟨mem_univ _, h s (mem_filter.mp hs).2⟩
+  have s₀ := sub 0 a.1 (by simp [closedWins, and_assoc] ; grind)
+  have s₁ := sub 1 a.2.1 (by simp [closedWins, and_assoc] ; grind)
+  have s₂ := sub 2 a.2.2 (by simp [closedWins, and_assoc] ; grind)
+  refine ⟨(card_le_card s₀).trans (four 0 a.1).le, ?_⟩
+  constructor
+  · intro h
+    have eq (p : N) (b : Plan p) (sb : wins (closedWins a) ⊆ wins (finds p b)) :
+        closedWins a = finds p b := by
+      have hw := eq_of_subset_of_card_le sb (show tally (finds p b) ≤ tally (closedWins a) by
+        rw [four, h])
+      funext s
+      have iff := Finset.ext_iff.mp hw s
+      simp only [wins, mem_filter, mem_univ, true_and] at iff
+      exact Bool.eq_iff_iff.mpr iff
+    rw [← eq _ _ s₀, ← eq _ _ s₁, ← eq _ _ s₂]
+    simp
+  · rintro ⟨h₁, h₂⟩
+    have eq : closedWins a = finds 0 a.1 := by
+      funext s
+      simp [closedWins, ← h₁ s, ← h₂ s]
+    rw [eq, four]
+
+private theorem optimal : #{a : Team | tally (closedWins a) = 4} = 6 := by
+  rw [← six, card_filter, Fintype.sum_prod_type]
+  refine sum_congr rfl fun a _ => ?_
+  rw [Fintype.sum_prod_type]
+  unfold partners
+  rw [card_filter, card_filter, sum_mul]
+  refine sum_congr rfl fun b _ => ?_
+  rw [mul_sum]
+  refine sum_congr rfl fun c _ => ?_
+  simp only [comparison (a,b,c) |>.2]
+  split_ifs <;> simp_all
+
+theorem certificate :
+    (∀ p : N, Fintype.card (Plan p) = 12) ∧ Fintype.card Team = 1728 ∧
+    Fintype.card Arrangement = 6 ∧
+    (∀ a : Team, tally (openWins a) = 4) ∧
+    (∀ a : Team, tally (closedWins a) ≤ 4) ∧
+    #{a : Team | tally (closedWins a) = 4} = 6 := by
+  refine ⟨twelve, ?_, ?_, ?_, fun a => (comparison a).1, optimal⟩
+  · simp [Team, Fintype.card_prod, twelve]
+  · rw [Fintype.card_perm, Fintype.card_fin]
+    decide
+  · intro a
+    rw [show openWins a = finds 0 a.1 from funext (open_first a), four]
+
+end Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes1.Three

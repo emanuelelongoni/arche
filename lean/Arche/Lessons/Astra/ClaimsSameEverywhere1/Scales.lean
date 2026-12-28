@@ -68,5 +68,34 @@ theorem increasing (M : ℝ → ℝ → ℝ)
     · simpa [a,max_eq_right p] using (e x y).1 p
     · simpa [b,max_eq_left p] using (e x y).2 p
 
+/-- Only cyclic symmetry and the translations are needed. -/
+theorem three (M : ℝ → ℝ → ℝ → ℝ)
+    (rotate : ∀ x y z, M x y z = M y z x)
+    (add : ∀ x y z u v w, M (x+u) (y+v) (z+w) = M x y z + M u v w)
+    (changes : ∀ a b x y z : ℝ, a ≠ 0 →
+      M (a*x+b) (a*y+b) (a*z+b) = a*M x y z + b)
+    (x y z : ℝ) : M x y z = (x+y+z)/3 := by
+  have zero : M 0 0 0 = 0 := by
+    have e := add 0 0 0 0 0 0
+    simp only [add_zero] at e
+    linarith
+  have diag (t : ℝ) : M t t t = t := by
+    simpa [zero] using changes 1 t 0 0 0 one_ne_zero
+  have e := add (x+y) (y+z) (z+x) z x y
+  rw [add x y z y z x,← rotate y z x,← rotate x y z,
+    show y+z+x = x+y+z by ring, show z+x+y = x+y+z by ring,diag] at e
+  linarith
+
+theorem basket {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (β : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (inv : ∀ (g : V ≃ₗ[ℝ] V) (x y : V), β (g x) (g y) = β x y) : β = 0 := by
+  ext x y
+  let u := Units.mk0 (2:ℝ) (by norm_num)
+  have e := inv (LinearEquiv.smulOfUnit u) x y
+  change β ((2:ℝ) • x) ((2:ℝ) • y) = β x y at e
+  rw [map_smul,LinearMap.smul_apply,map_smul,smul_eq_mul,smul_eq_mul] at e
+  change β x y = 0
+  linarith
+
 end
 end Arche.Lessons.Astra.ClaimsSameEverywhere1.Scales

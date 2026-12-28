@@ -24,7 +24,7 @@ This is strange. For $p = 2$ we have a group with $64$ elements, and for $p = 7$
 The $-1$ makes it stranger. One might hope to sort the subgroups into a few kinds, in the same way for all primes, so that there are $p^2$ of one kind, $p$ of another and $1$ of a third.
 
 :::pause
-Why is there no such sorting, with $1$ or $p$ or $p^2$ or another power of $p$ subgroups of each kind?
+Suppose that the formula is right for all primes. Why is there then no such sorting, with $1$ or $p$ or $p^2$ or another power of $p$ subgroups of each kind?
 +++
 Then the number would be a sum of powers of $p$, with the same exponents for all primes. This is a polynomial whose coefficients are not negative. It would agree with $2p^2 + p - 1$ for infinitely many numbers $p$. But two different polynomials agree only in finitely many places.
 :::
@@ -51,7 +51,7 @@ Now let $N$ be a subspace with the dimension $r$. We call a row $j$ *cut* if the
 
 $$x_j + \sum c_i x_i ,$$
 
-where $i$ runs over the rows above $j$ that are not cut, with $c_i \in \mathbb{F}_p$. These vectors are [determined by $N$][^unique], and they are a basis of $N$. So exactly $r$ rows are cut. And whoever chooses $r$ rows and arbitrary numbers $c_i$ gets a subspace in which exactly these rows are cut.
+where $i$ runs over the rows above $j$ that are not cut, with $c_i \in \mathbb{F}_p$. These vectors are [determined by $N$][^unique], and they are a basis of $N$. So exactly $r$ rows are cut. As the vector of $j$ contains besides $x_j$ only rows that are not cut, one can replace the generators $z_j$ of all cut rows at the same time. Then each cut row loses its last box. And whoever chooses $r$ rows and arbitrary numbers $c_i$ gets a subspace in which exactly these rows are cut.
 
 [^unique]: The difference of two such vectors for the same $j$ lies in $N$ and contains only rows that are not cut. If it were not $0$, its lowest row would be cut.
 
@@ -135,7 +135,7 @@ $$e_{a_1}e_{a_2} \cdots e_{a_s} .$$
 
 It contains $u_\lambda$ exactly once, for one can cut all rows each time. And it contains other types. What do we know about them?
 
-A product of symbols counts [chains of subgroups][^chains]. If $u_\mu$ occurs, the group of type $\mu$ has subgroups $N_1 \subseteq N_2 \subseteq \cdots$ such that $N_i / N_{i-1}$ is killed by $p$ and has $p^{a_i}$ elements. Then $N_i$ is killed by $p^i$. But the elements killed by $p^i$ belong to the first $i$ columns of the diagram. So the first $i$ columns of $\mu$ have together at least $a_1 + \cdots + a_i$ boxes. *Every type that occurs has at least as many boxes in the first columns as $\lambda$, for each number of columns.*
+A product of symbols counts [chains of subgroups][^chains]. If $u_\mu$ occurs, the group of type $\mu$ has subgroups $N_1 \subseteq N_2 \subseteq \cdots$ such that $N_i / N_{i-1}$ is killed by $p$ and has $p^{a_i}$ elements. Then $N_i$ is killed by $p^i$. A row with $\mu_j$ boxes has $\min(\mu_j, i)$ boxes in the first $i$ columns, and its cyclic factor has $p^{\min(\mu_j, i)}$ elements killed by $p^i$. So the number of all these elements is $p$ to the number of boxes in the first $i$ columns. So the first $i$ columns of $\mu$ have together at least $a_1 + \cdots + a_i$ boxes. *Every type that occurs has at least as many boxes in the first columns as $\lambda$, for each number of columns.*
 
 [^chains]: In $(u_\mu u_\nu)u_\varrho$ one counts pairs of subgroups, one inside the other, whose steps have the types $\mu$, $\nu$ and $\varrho$.
 
@@ -154,7 +154,7 @@ Let $e_r$ be the symbol of the group $C_p \times \cdots \times C_p$ with $r$ fac
 :::
 
 :::atom grp.hall.polynomials.proof | Cut boxes, and solve a triangular system
-*(a)* Each product of symbols $e_r$ belongs to one type, whose columns are the factors in decreasing order. In the list from above the product for $\lambda$ is $u_\lambda$ plus a combination of earlier symbols, with whole coefficients. So for each number of boxes the products are a basis as well as the $u_\lambda$ are. This says that every element of the ring can be written in exactly one way as a polynomial in the $e_r$.
+*(a)* Each product of symbols $e_r$ belongs to one type, whose columns are the factors in decreasing order. Put the types with a given number of boxes in a list, such that $\mu$ stands before $\lambda$ if $\mu \neq \lambda$ has at least as many boxes in the first columns as $\lambda$, for each number of columns. We have seen that the product for $\lambda$ is $u_\lambda$ plus a combination of earlier symbols, with whole coefficients. So for each number of boxes the products are a basis as well as the $u_\lambda$ are. This says that every element of the ring can be written in exactly one way as a polynomial in the $e_r$.
 
 *(b)* If one multiplies $u_\mu$ by $e_r$, the coefficient of $u_\lambda$ is the sum of powers of $p$ over those choices of $r$ rows of $\lambda$ that leave $\mu$. These choices and the exponents do not depend on $p$. So each coefficient is the value at $p$ of a polynomial with whole coefficients. Multiplying step by step one gets the same for all products of symbols $e_r$. Solving for the $u_\lambda$ uses only subtraction and multiplication, so the coefficients there are such values too. Now write $u_\mu$ and $u_\nu$ with the $e_r$, multiply, and go back to the $u_\lambda$. All coefficients are values at $p$ of polynomials that are the same for all $p$.
 :::

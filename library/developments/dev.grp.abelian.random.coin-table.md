@@ -125,15 +125,15 @@ $$\begin{array}{c|ccccccc} & 1 & C_2 & C_4 & C_2^2 & C_8 & C_4 \!\times\! C_2 & 
 For large tables $C_8$ is $42$ times as frequent as $C_2 \times C_2 \times C_2$, because it has $4$ automorphisms and the other one has $168$.
 :::
 
-Why should one be content with such a law, where the number of symmetries stands in the denominator? It is what happens whenever things are drawn together with names.
+Why should one be content with such a law, where the number of symmetries stands in the denominator? It is what happens when one chooses at random among all tables with names.
 
-:::pause no
+:::pause
 Give the names $1, 2, 3, 4$ to the four elements of a group, in all possible ways, and write down its table. How many different tables come from $C_4$, and how many from $C_2 \times C_2$?
 +++
 There are $24$ ways to give the names. Two of them lead to the same table exactly if an automorphism carries the one to the other. So $C_4$ has $\frac{24}{2} = 12$ tables, and $C_2 \times C_2$ has $\frac{24}{6} = 4$.
 :::
 
-In general a group $M$ with $n$ elements has $\frac{n!}{|\operatorname{Aut} M|}$ tables with the names $1, \dots, n$. The permutations of the names move the tables of $M$ around, and the automorphisms are [those that keep a given table][^orbit]. So whoever chooses one of the tables at random meets a group with the weight one over the number of its symmetries. A table of numbers with twenty binary digits is only another way to give names.
+In general a group $M$ with $n$ elements has $\frac{n!}{|\operatorname{Aut} M|}$ tables with the names $1, \dots, n$. The permutations of the names move the tables of $M$ around, and the automorphisms are [those that keep a given table][^orbit]. So whoever chooses one of the tables at random meets a group with the weight one over the number of its symmetries. In a similar way a homomorphism from $\mathbb{Z}^k$ onto $M$ gives names to the elements of $M$. For large $k$ all groups of one size have nearly the same number of such homomorphisms, and again the symmetries make the difference.
 
 [^orbit]: A group that moves things has as many elements as the number of places that one thing can reach, times the number of elements that keep it where it is. [More about this](/read/dev.grp.actions.burnside.counting-orbits).
 
@@ -153,9 +153,9 @@ $$p^{-(j_1 + j_2 + \cdots + j_n)}$$
 
 over all lists $j_1 \ge j_2 \ge \cdots \ge j_n$ of $n$ numbers between $1$ and $k$. When $k$ grows, all lists of $n$ positive whole numbers occur in the end.
 
-[^triangular]: In the plane they have the form $(e, 0)$, $(a, d)$ with $0 \le a < e$. In general the vector that belongs to the $i$th place can be changed by all earlier ones, and this gives the powers of $p$. [The count in full](/atom/grp.sums.count-lattices).
+[^triangular]: In the plane they have the form $(e, 0)$, $(a, d)$ with $0 \le a < e$. We number the places from the last vector to the first, so $d = p^{m_0}$ and $e = p^{m_1}$, and $a$ has $p^{m_1}$ values. In general the number on the diagonal at the place $i$ bounds one entry in each of $i$ other vectors. This gives $p^{i \cdot m_i}$ choices. [The count in full](/atom/grp.sums.count-lattices).
 
-Such lists are well known to us. The list $j_1 \ge j_2 \ge \cdots \ge j_n$ is [the type of the group][^type] $C_{p^{j_1}} \times \cdots \times C_{p^{j_n}}$, and $p^{-(j_1 + \cdots + j_n)}$ is one over the number of its elements. So for each $n$
+Such lists are well known to us. The list $j_1 \ge j_2 \ge \cdots \ge j_n$ is [the type of the group][^type] $C_{p^{j_1}} \times \cdots \times C_{p^{j_n}}$, and $p^{-(j_1 + \cdots + j_n)}$ is one over the number of its elements. Now let $M$ run over the abelian groups whose order is a power of $p$, one from each class, and count the cyclic factors with more than one element. For each $n$
 
 $$\sum_{|M| = p^n} \frac{1}{|\operatorname{Aut} M|} = \sum_{M \text{ with } n \text{ factors}} \frac{1}{|M|} .$$
 
@@ -190,7 +190,7 @@ For $p = 2$ both sums in (b) are $3.4627\dots$, and one over this number is the 
 
 There is a place in mathematics where [no coin is thrown, and still the same law seems to hold][^class].
 
-[^class]: To each number $\sqrt{-d}$ with a whole number $d \ge 1$ belongs a finite abelian group, the class group, that measures how far factorisation into primes fails among the numbers built from it. In 1984 H. Cohen and H. W. Lenstra conjectured that for odd primes $p$ the $p$-parts of these groups are distributed with the weights $\frac{1}{|\operatorname{Aut} M|}$. For $p = 3$ the average number of solutions of $x^3 = e$ is known to be the one that they predict (H. Davenport and H. Heilbronn, 1971). In December 2026 Google DeepMind announced a proof of the same for $5$, and no published review of it is known. Most of the conjecture is open.
+[^class]: To each number $\sqrt{-d}$ with a whole number $d \ge 1$ belongs a finite abelian group, the class group, that measures how far factorisation into primes fails among the numbers built from it. In 1984 H. Cohen and H. W. Lenstra conjectured that for odd primes $p$ the $p$-parts of these groups are distributed with the weights $\frac{1}{|\operatorname{Aut} M|}$. For $p = 3$ the average number of solutions of $x^3 = e$ is known to be the one that they predict (H. Davenport and H. Heilbronn, 1971). In December 2026 Google DeepMind and C. Pagano announced a proof of the same for $5$, and no published review of it is known. Most of the conjecture is open.
 
 ::drills lists
 

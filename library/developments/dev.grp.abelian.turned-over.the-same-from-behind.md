@@ -35,7 +35,7 @@ The same groups stand on both sides: once $C_2 \times C_2$ and twice $C_4$. So t
 
 ## A subgroup is a product of two matrices
 
-[Every finite abelian group is $\mathbb{Z}^k$ divided by a subgroup][^matrix], and one can choose the subgroup as simple as possible. For $C_4 \times C_2$ divide $\mathbb{Z}^2$ by all vectors whose first entry is divisible by $4$ and the second by $2$. If we write vectors as columns, these are the vectors $Cv$ with $v \in \mathbb{Z}^2$ and
+[Every finite abelian group is $\mathbb{Z}^k$ divided by a subgroup][^matrix], and one can choose the subgroup as simple as possible, because every finite abelian group is [a product of cyclic groups](/read/dev.grp.abelian.splitting.a-bad-partner). One takes their numbers of elements as the entries of a diagonal matrix. For $C_4 \times C_2$ divide $\mathbb{Z}^2$ by all vectors whose first entry is divisible by $4$ and the second by $2$. If we write vectors as columns, these are the vectors $Cv$ with $v \in \mathbb{Z}^2$ and
 
 $$C = \begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix} .$$
 
@@ -116,7 +116,7 @@ In $S_3$ the proof has nothing to begin with, for $S_3$ is no quotient of $\math
 
 ## How many there are
 
-The symmetry saves half of the work. For the other half one has to count. We begin with a group in which every element satisfies $x^p = e$ for a prime $p$, that is, with $C_p \times \cdots \times C_p$. If one writes it with sums, it is a vector space over the field $\mathbb{F}_p$ with $p$ elements, and the subgroups are the subspaces.
+The symmetry saves half of the work. For the other half one has to count. We begin with a finite abelian group in which every element satisfies $x^p = e$ for a prime $p$, that is, with $C_p \times \cdots \times C_p$. If one writes it with sums, it is a vector space over the field $\mathbb{F}_p$ with $p$ elements, and the subgroups are the subspaces.
 
 :::pause
 How many lists of $k$ vectors in $\mathbb{F}_p^n$ are there such that no vector is a combination of the earlier ones?
@@ -141,7 +141,7 @@ In other groups one looks at the elements of each order. Let $G = C_{p^2} \times
 
 ## A multiplication
 
-These numbers can be put to work. We call the list $(\lambda_1, \lambda_2, \dots)$ the *type* of the group $C_{p^{\lambda_1}} \times C_{p^{\lambda_2}} \times \cdots$, with the largest number first. For each type $\lambda$ take a symbol $u_\lambda$, and calculate with sums of such symbols with whole coefficients. The product of two symbols shall be
+These numbers can be put to work. Fix a prime number $p$. We call the list $(\lambda_1, \lambda_2, \dots)$ the *type* of the group $C_{p^{\lambda_1}} \times C_{p^{\lambda_2}} \times \cdots$, with the largest number first. For each type $\lambda$ take a symbol $u_\lambda$, and calculate with sums of such symbols with whole coefficients. The product of two symbols shall be
 
 $$u_\mu u_\nu = \sum_\lambda G^\lambda_{\mu\nu} \, u_\lambda ,$$
 
@@ -168,7 +168,7 @@ With this product the sums of the symbols $u_\lambda$ form a commutative ring. I
 *Identity.* Only $\{e\}$ is a trivial subgroup, and its quotient is the whole group.
 :::
 
-So everything that we know about the calculation with commuting numbers holds for the counting of subgroups. And the symmetry in the table at the beginning is the rule that the order of two factors does not matter.
+So the rules for adding and multiplying whole numbers hold for these symbols too. One may move brackets and exchange factors. And the symmetry in the table at the beginning is the rule that the order of two factors does not matter.
 
 ::drills ring
 

@@ -57,14 +57,14 @@ The first two are the same, and the third one differs in the number of solutions
 
 Now we know two ways to compare. If the lists of prime powers agree, the groups are isomorphic. If some equation $x^n = e$ has different numbers of solutions, they are not. But what if two lists of prime powers are different? Could the groups still be isomorphic, by some isomorphism that does not respect the factors?
 
-Let us look at one prime. $C_8 \times C_4 \times C_2$ has the list $8, 4, 2$. We [draw a row of boxes][^boxes] for each factor, three boxes for $8 = 2^3$, two for $4 = 2^2$, and one for $2$. Then we count solutions.
+Let us look at one prime. $C_8 \times C_4$ has the list $8, 4$. We [draw a row of boxes][^boxes] for each factor, three boxes for $8 = 2^3$ and two for $4 = 2^2$. Then we count solutions.
 
 [^boxes]: ![boxes]
-  Rows are factors: $8$, $4$, $2$. The columns can be read off from the group alone. The first $k$ columns contain $6$ boxes for $k = 3$, and $x^8 = e$ has $2^6$ solutions.
+  The rows are the factors $8$ and $4$. The columns can be read off from the group alone. The first two columns contain $4$ boxes, and $x^4 = e$ has $2^4$ solutions.
 
-$$\begin{array}{c|ccc} n & 2 & 4 & 8 \\ \hline \text{solutions of } x^n = e & 8 & 32 & 64 \end{array}$$
+$$\begin{array}{c|ccc} n & 2 & 4 & 8 \\ \hline \text{solutions of } x^n = e & 4 & 16 & 32 \end{array}$$
 
-From one equation to the next the number grows by the factors $8$, $4$ and $2$. These are $2^3$, $2^2$ and $2^1$, and $3, 2, 1$ are the heights of the columns.
+From one equation to the next the number grows by the factors $4$, $4$ and $2$. These are $2^2$, $2^2$ and $2^1$, and $2, 2, 1$ are the heights of the columns.
 
 :::pause
 Why must this be so? What does a factor $C_{p^f}$ contribute when one goes from $x^{p^{k-1}} = e$ to $x^{p^k} = e$?
@@ -72,7 +72,7 @@ Why must this be so? What does a factor $C_{p^f}$ contribute when one goes from 
 In $C_{p^f}$ the first equation has $p^{k-1}$ solutions and the second one $p^k$, as long as $k \le f$. So the factor contributes a $p$ if its row reaches the $k$th column. If $k > f$, both equations have $p^f$ solutions. So the quotient of the two numbers is $p$ to the height of the $k$th column.
 :::
 
-The solutions were counted without looking at any factors. So the heights of the columns belong to the group itself. And the columns determine the rows: the number of rows with exactly $k$ boxes is the difference between the heights of the $k$th column and the next one.
+We have used the factors to count. But the number of solutions depends only on the group, however one writes it as a product. So the heights of the columns belong to the group itself. And the columns determine the rows: the number of rows with exactly $k$ boxes is the difference between the heights of the $k$th column and the next one.
 
 :::atom grp.abelian.isomorphism-criterion | Counting decides
 Let $G$ and $H$ be finite abelian groups. The following statements are equivalent.

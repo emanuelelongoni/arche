@@ -59,7 +59,7 @@ or subtracts it. Here each row is a move. So the moves together add an arbitrary
 Let $A$ be a matrix of whole numbers with $m$ rows and $n$ columns, and let $R(A)$ be the subgroup of $\mathbb{Z}^n$ that its rows generate. The quotient $\mathbb{Z}^n / R(A)$ is *the abelian group with $n$ generators and the relations given by the rows of $A$*. Its generators are the classes $x_1, \dots, x_n$ of the unit vectors, and a row $(a_1, \dots, a_n)$ stands for the relation $a_1x_1 + \cdots + a_nx_n = 0$.
 :::
 
-Every abelian group $G$ with finitely many generators $g_1, \dots, g_n$ arises in this way. The homomorphism that sends $(c_1, \dots, c_n)$ to $c_1g_1 + \cdots + c_ng_n$ maps $\mathbb{Z}^n$ onto $G$, so [$G$ is a quotient of $\mathbb{Z}^n$][^quotient]. And [the kernel has a basis with at most $n$ elements][^lattice]. Write this basis as the rows of a matrix.
+Every abelian group $G$ with finitely many generators $g_1, \dots, g_n$ arises in this way. The homomorphism that sends $(c_1, \dots, c_n)$ to $c_1g_1 + \cdots + c_ng_n$ maps $\mathbb{Z}^n$ onto $G$, so [$G$ is a quotient of $\mathbb{Z}^n$][^quotient]. And [the kernel has a basis with at most $n$ elements][^lattice]. Write this basis as the rows of a matrix. (If the kernel is $\{0\}$, take one row of zeros.)
 
 [^quotient]: A homomorphism onto $G$ with the kernel $R$ gives an isomorphism from $\mathbb{Z}^n / R$ to $G$. [More about this](/read/dev.grp.homs.first-isomorphism.dividing-out-the-kernel).
 
@@ -81,13 +81,13 @@ The first matrix describes $C_2 \times C_3$ with six elements. At the end there 
 
 So we allow only operations that can be undone with whole numbers. All of them together multiply $A$ by matrices from the left and from the right that have an inverse with whole entries. Is this enough to get to a diagonal?
 
-:::pause no
+:::pause yes
 Take the diagonal matrix with $4$ and $6$. Is there an allowed way from it to an entry that is smaller than $4$ and not $0$?
 +++
 Yes. Add the second row to the first. Then the first row is $(4, 6)$. Subtract the first column from the second. Now it is $(4, 2)$. This is the first step of the algorithm of Euclid.
 :::
 
-The $2$ divides everything in the matrix, and so it can clear its row and its column. What remains is the diagonal $2, 12$. So $C_4 \times C_6$ is [isomorphic to $C_2 \times C_{12}$][^two-lists]. And a diagonal alone is not the end yet, because two different diagonals can belong to the same group. Each entry should divide the next one.
+So one gets the rows $(4, 2)$ and $(0, 6)$. The $2$ divides all entries, and so it can clear its row and its column. What remains is the diagonal $2, 12$. So $C_4 \times C_6$ is [isomorphic to $C_2 \times C_{12}$][^two-lists]. And a diagonal alone is not the end yet, because two different diagonals can belong to the same group. Each entry should divide the next one.
 
 [^two-lists]: Cut into powers of primes both are $C_4 \times C_2 \times C_3$. In the form in which each number divides the next [the list is determined by the group](/read/dev.grp.abelian.two-lists.counting-solutions).
 
@@ -121,7 +121,7 @@ Bring this to the diagonal form. Which group is $\mathbb{Z}^4 / R$?
 Subtract the second column from the third and the fourth. The first row is then $(0, 1, 0, 0)$, and the second is $(0, -4, 4, 4)$. Add four times the first row to the second, and then the third and the fourth. Now the second row is $0$. There remain $1$, $-4$ and $-4$, each alone in its row and its column. So the diagonal form is $1, 4, 4, 0$, and the group is isomorphic to $C_4 \times C_4 \times \mathbb{Z}$.
 :::
 
-[The factor $\mathbb{Z}$ is the total][^total], and the $16$ elements of $C_4 \times C_4$ are the classes with the total $0$. We have found them without any luck.
+[The factor $\mathbb{Z}$ is the total][^total], and the $16$ elements of $C_4 \times C_4$ are the classes with the total $0$. For a class of finite order has the total $0$, since a multiple of it has. And the total is a homomorphism onto $\mathbb{Z}$, which sends the classes of $C_4 \times C_4$ to $0$. So on the factor $\mathbb{Z}$ it takes every value, each of them once, and no other class has the total $0$. We have found the $16$ classes without any luck.
 
 [^total]: ![table]
   Anna, Berta, Carla and Dora, who all know each other. The classes for a given total are a shifted copy of $C_4 \times C_4$.

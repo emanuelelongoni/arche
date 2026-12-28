@@ -16,15 +16,14 @@ piles:
     - $C_4 \times C_6$
     - $C_2 \times C_2 \times C_2$
     - $C_8 \times C_{12} \times C_5$
-    - $S_3$
+    - $C_9 \times C_6$
     answer:
     - 12
     - 2
     - 120
-    - 6
+    - 18
     explanation: In a product $(g, h)^n$ is the identity exactly if $g^n$ and $h^n$ are. So the exponent of a product of cyclic
-      groups is the least common multiple of their numbers of elements. In $S_3$ the orders are $1$, $2$ and $3$, and their least
-      common multiple is $6$.
+      groups is the least common multiple of their numbers of elements.
     lean:
       scope: To be written.
       status: open
@@ -46,7 +45,7 @@ piles:
 - name: trade
   title: Better at one prime
   show: 2
-  place: before "What one order decides"
+  place: before "Which step used that the group is commutative?"
   note: '*One prime at a time.* Taking a power removes something from an order and never adds. So first cut each order down to
     what you want to keep, and multiply only then.'
   items:

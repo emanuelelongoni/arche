@@ -66,7 +66,7 @@ Has every finite group an element whose order is the exponent of the group?
 No. The group $S_3$ of the permutations of three things has elements of the orders $1$, $2$ and $3$, so its exponent is $6$. But [no element of $S_3$ has order $6$](/atom/grp.abelian.false-exponent-attained-without-commuting). If one had, its powers would be all of $S_3$, and any two permutations of three things would commute.
 :::
 
-So we have to use something that $S_3$ lacks. In the group of the endings $ab = ba$, and we know what [two commuting elements][^two] can do together.
+So an argument must use something special about the endings. They are multiplied in any order, $ab = ba$. And we know what [two commuting elements][^two] can do together.
 
 [^two]: If $a$ and $b$ commute, and their finite orders have no common divisor except $1$, then $|ab| = |a| \cdot |b|$. For any two finite orders some product $a^kb^l$ has the order $\operatorname{lcm}(|a|, |b|)$. The product $ab$ itself need not have it: $3$ and its inverse have the order $100$, and their product has the order $1$. [More about this](/read/dev.grp.foundations.order-of-commuting-product.two-orders).
 
@@ -81,7 +81,7 @@ Suppose that this fails for some $b$. Say $|a| = 12$ and $|b| = 8$. This is not 
 :::pause
 Make an element whose order is larger than $12$ out of $a$ and $b$. You may take powers first.
 +++
-Take from $a$ what it has at the prime $2$. The element $a^4$ has order $12 / 4 = 3$. Put in what $b$ has there. As $3$ and $8$ have no common divisor except $1$, the product $a^4b$ has order $3 \cdot 8 = 24$.
+Take from $a$ what it has at the prime $2$. The element $a^4$ has order $12 / 4 = 3$. Put in what $b$ has there. As $3$ and $8$ have no common divisor except $1$, the product $a^4b$ has order $3 \cdot 8 = 24$. In this example $ab$ has the order $24$ as well, but for that one has to look more closely.
 :::
 
 So $a$ was not an element of the largest order. Nothing in this depends on the numbers.
@@ -105,9 +105,9 @@ So every order divides $m$. Then $m$ is a common multiple of all orders, and as 
 
 ::live grp-abelian/columns
 
-Which step used that the group is commutative? Only the one with "these two elements commute". In $S_3$ take $a = (1\,2\,3)$ of the largest order $3$ and $b = (1\,2)$ of order $2$. The prime is $2$, there is nothing to take away from $a$, and the trade proposes $ab$. It should have the order $6$, and it has the order $2$.
-
 ::drills trade
+
+Which step used that the group is commutative? Only the one with "these two elements commute". In $S_3$ take $a = (1\,2\,3)$ of the largest order $3$ and $b = (1\,2)$ of order $2$. The prime is $2$, there is nothing to take away from $a$, and the trade proposes $ab$. It should have the order $6$, and it has the order $2$.
 
 :::recall guess
 Fewer than $100$ factors do not serve all. Now it is also clear that some number had to show this alone, before one knows that $3$ does.
@@ -115,7 +115,7 @@ Fewer than $100$ factors do not serve all. Now it is also clear that some number
 
 ## What one order decides
 
-An element of order $\exp(G)$ generates a subgroup with $\exp(G)$ elements. In a finite commutative group it is the largest cyclic subgroup that there is. So if one can show that $G$ has no more than $\exp(G)$ elements, then $G$ is cyclic. This is a way to prove that a group is cyclic without naming a generator.
+An element of order $\exp(G)$ generates a subgroup with $\exp(G)$ elements. In a finite commutative group no cyclic subgroup has more elements. So if one can show that $G$ has no more than $\exp(G)$ elements, then $G$ is cyclic. This is a way to prove that a group is cyclic without naming a generator.
 
 Where could one get such a bound? All elements solve one equation, $x^E = 1$ with $E = \exp(G)$. In a field an equation of degree $E$ has at most $E$ solutions.
 

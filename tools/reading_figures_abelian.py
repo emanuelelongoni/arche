@@ -99,12 +99,12 @@ def partitions(n, top=None):
 
 
 folder("dev.grp.abelian.two-lists.counting-solutions")
-with Fig("boxes", 142) as f:
-    boxes(f, 90, 8, (3, 2, 1), 30)
-    for i, m in enumerate((8, 4, 2)):
+with Fig("boxes", 112) as f:
+    boxes(f, 90, 8, (3, 2), 30)
+    for i, m in enumerate((8, 4)):
         f.text(72, 28 + 30 * i, str(m), "end")
-    for k, h in enumerate((3, 2, 1)):
-        f.text(103.5 + 30 * k, 124, str(h))
+    for k, h in enumerate((2, 2, 1)):
+        f.text(103.5 + 30 * k, 94, str(h))
 assert len(partitions(4)) == 5 and len(partitions(6)) == 11
 with Fig("five", 158) as f:
     for (x, y), rows in zip(((10, 12), (110, 12), (194, 12), (50, 84), (166, 84)), partitions(4)):

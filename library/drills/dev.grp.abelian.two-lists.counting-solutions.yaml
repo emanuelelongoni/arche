@@ -73,18 +73,18 @@ piles:
     marks: {purpose: read-factors-from-counts, capability: apply, about: [grp.abelian.isomorphism-criterion.proof-cycle-of-implications], needs: [], world: p-groups, load: 3,
       belief: The number of solutions of x^p = e is the number of factors.}
     form: numbers
-    question: In an abelian group with $3^6$ elements the equations $x^3 = e$, $x^9 = e$ and $x^{27} = e$ have $27$, $243$ and $729$ solutions. How many cyclic factors of each
+    question: In an abelian group with $3^6$ elements the equations $x^3 = e$, $x^9 = e$ and $x^{27} = e$ have $81$, $243$ and $729$ solutions. How many cyclic factors of each
       order has it?
     rows:
     - Order $3$
     - Order $9$
     - Order $27$
     answer:
+    - 3
+    - 0
     - 1
-    - 1
-    - 1
-    explanation: The numbers of solutions grow by the factors $27$, $9$ and $3$, that is, $3^3$, $3^2$ and $3^1$. So the columns have the heights $3, 2, 1$, and the rows have the lengths
-      $3, 2, 1$. The group is $C_{27} \times C_9 \times C_3$.
+    explanation: The numbers of solutions grow by the factors $81$, $3$ and $3$, that is, $3^4$, $3^1$ and $3^1$. So the columns have the heights $4, 1, 1$, and the rows have the lengths
+      $3, 1, 1, 1$. The group is $C_{27} \times C_3 \times C_3 \times C_3$.
     lean:
       scope: To be written.
       status: open

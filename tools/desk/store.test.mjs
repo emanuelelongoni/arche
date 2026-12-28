@@ -232,6 +232,16 @@ test("what lies beyond mathematics needs no review by Astra, and never enters a 
   assert.equal(checks({ ...own, lean: { claims: 1, open: 1 } }).lacks.length, 1);
 });
 
+test("an approval stays while a text waits for proofs, and does not let it go online", (t) => {
+  const s = desk(t);
+  decide(s, { ...text, ready: true }, "approve");
+  const held = { ...text, ready: false, rests: "It takes something on trust.", trust: ["On trust: …"] };
+  assert.equal(standing(held, s.read()), "approved");
+  assert.deepEqual(release(s.read(), [held]), []);
+  assert.throws(() => decide(s, held, "approve"), Refused);
+  assert.deepEqual(release(s.read(), [{ ...text, ready: true }]).map((r) => r.id), [text.id]);
+});
+
 test("two branches that add a rule to a style sheet at the same place both keep theirs, whole", () => {
   const top = ".top {\n  color: red;\n}\n", end = ".pin {\n  height: 100%;\n}\n";
   const one = ".a .top {\n  --sign: var(--c);\n}\n", other = ".b .top,\n.c .top {\n  --sign: var(--c);\n}\n";

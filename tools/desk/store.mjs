@@ -104,7 +104,7 @@ export function decide(store, text, verdict, { sure = false, how = "listed", now
   if (!["approve", "back", "reject"].includes(verdict)) throw new Refused("There is no such verdict.");
   if (verdict === "approve" && open) throw new Refused("There are open comments. Send it back with them, or delete them first.");
   if (verdict === "approve" && text.draft) throw new Refused("This is still being written, so there is nothing to approve yet.");
-  if (verdict === "approve" && text.rests) throw new Refused(`This text is being reworked. ${text.rests} It comes back to you after that.`);
+  if (verdict === "approve" && text.rests) throw new Refused(`This text ${text.trust ? "waits for proofs" : "is being reworked"}. ${text.rests} It comes back to you after that.`);
   if (verdict === "approve" && !sure && checks(text).lacks.length) throw new Refused(`This is not finished: ${checks(text).lacks.join(" ")}`);
   if (verdict === "back" && !open) throw new Refused("Say first what should change.");
   store.put("verdicts", text.id, { verdict, how: how === "read" ? "read" : "listed", mark: text.mark, title: text.title, at: now.toISOString() });

@@ -250,7 +250,7 @@
         ];
       }
       const stands = text && ({ approved: "Approved", back: `Sent back with ${many(open, "comment")}`, rejected: "Rejected" }[text.standing]
-        ?? `${text.beyond ? text.beyond : text.rests ? "Being reworked" : text.changes ? "Correction to what is online" : text.draft ? "Still being written" : text.checks.lacks.length ? "Not finished" : "Finished"} · ${left} left`);
+        ?? `${text.beyond ? text.beyond : text.trust ? "Waits for proofs" : text.rests ? "Being reworked" : text.changes ? "Correction to what is online" : text.draft ? "Still being written" : text.checks.lacks.length ? "Not finished" : "Finished"} · ${left} left`);
       foot.replaceChildren(h("div.bar", { role: "toolbar", "aria-label": "The desk" }, home, this.small ? [toggle, list] : [
         text && h("div.what", {}, h("b", { title: text.title }, text.title.replaceAll("$", "")), h("span", {}, stands)),
         text && h("button.word", { "aria-expanded": String(this.panel === "checks"), title: "What Lean has certified, and where Astra's review stands", onclick: () => this.show("checks") }, text.changes ? "Changes" : "Checks", h("i", {}, text.checks.lacks.length ? "!" : "✓")),
@@ -281,7 +281,7 @@
         text.why && h("p.small.why", {}, text.asked ? "Why it comes to you: " : "Why you are not asked to read it: ", text.again ? "You judged it or commented on it before." : text.why),
         text.look?.length > 0 && h("div.look", {}, h("h3", {}, "What to look at"), text.look.map((l) => h("div", {}, h("button.spot", { title: "Show it on the page", onclick: () => this.go({ quote: l.at }) }, rich(`“${clip(l.at, 110)}”`)), h("p", {}, rich(l.ask))))),
         [["Lean", text.checks.lean.state, text.checks.lean.says], ["Astra", text.checks.astra.state, [text.checks.astra.says]]].map(([name, state, says]) => h(`div.check.check--${state}`, {}, h("b", {}, { done: "✓", open: "!", none: "–" }[state]), h("div", {}, h("h3", {}, `${name}: ${{ done: name === "Lean" ? "formalised" : "review finished", open: name === "Lean" ? "not all formalised" : "review not finished", none: name === "Lean" ? "not formalised" : "not asked" }[state]}`), says.map((line) => h("p.small", {}, rich(line)))))),
-        text.rests && h("p.small", { style: "margin-top:12px" }, `Being reworked. ${text.rests}`),
+        text.rests && h("p.small", { style: "margin-top:12px" }, `${text.trust ? "" : "Being reworked. "}${text.rests}`),
         text.changes && h("h3.sub", {}, "What changed since it went online"), text.changes && !text.changes.length && h("p.small", {}, "Only links or marks changed, no words."),
         (text.changes ?? []).map((p) => h("p.change", {}, p.map(([how, w]) => h(how === "+" ? "ins" : how === "-" ? "del" : "span", {}, rich(w)))))));
       else if (this.panel === "comments" && this.page.comments.length) side.replaceChildren(h("section.panel", { "aria-label": "Comments" }, top("Comments"), this.page.comments.map((c) => this.one(c)),

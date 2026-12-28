@@ -55,7 +55,8 @@ const STANDS = {
   ready: ["To read", (t) => t.ready && t.asked && t.standing === "open", "Certified, settled by Astra, and read once for the house style. Each says why it comes to you, and where to look."],
   passing: ["Passing without you", (t) => t.ready && !t.asked && t.standing === "open", "Finished, and you are not asked to read them: small corrections, exercises, and texts whose batch you judge by the few that were drawn. Read any of them if you like. A comment stops a text, and its whole batch."],
   waiting: ["Not finished", (t) => !t.ready && !t.draft && !t.rests && t.standing === "open", "Written, but a certificate, Astra's review or the reading for the house style is missing. You may read ahead; none goes online before that."],
-  rework: ["Being reworked", (t) => t.rests && t.standing === "open", "Claude is changing these: readings without the new design, inquiries in the old form, and pages that your comments are changing. Nothing is asked of you here. Each comes back to you when it is ready."],
+  trust: ["Taken on trust", (t) => t.trust && t.standing === "open", "These take something on trust. Each such thing is proved first, in units of its own, and then the text comes to you. Your comments and approvals are kept. You can read any of them, but nothing is asked of you."],
+  rework: ["Being reworked", (t) => t.rests && !t.trust && t.standing === "open", "Claude is changing these: readings without the new design, inquiries in the old form, and pages that your comments are changing. Nothing is asked of you here. Each comes back to you when it is ready."],
   writing: ["In progress", (t) => t.draft && !t.rests && t.standing === "open", "Threads are still writing these. You can read and comment, and approve them when they are finished."],
   back: ["Sent back", (t) => t.standing === "back", "Your comments are with Claude. A text comes back to you when each has an answer."],
   approved: ["Approved", (t) => t.standing === "approved", "If a text changes after your approval, it comes back to be read again."],
@@ -116,12 +117,13 @@ function task(t) {
 
 function stand(t) {
   const open = t.comments.filter((c) => c.open).length, settled = t.comments.length - open;
-  if (t.standing === "approved") return t.rests ? "Approved, now being reworked" : t.beyond || t.ready || t.passes ? "Approved" : "Approved, not finished";
+  if (t.standing === "approved") return t.trust ? "Approved, waits for proofs" : t.rests ? "Approved, now being reworked" : t.beyond || t.ready || t.passes ? "Approved" : "Approved, not finished";
   if (t.standing === "back") return `Sent back with ${many(open, "comment")}`;
   if (t.standing === "rejected") return "Rejected";
   if (t.beyond) return open ? `${many(open, "comment")}, not sent back yet` : settled ? "Changed after your comments" : "";
   if (open) return `${many(open, "comment")}, not sent back yet`;
   if (settled) return "Changed after your comments";
+  if (t.trust) return `${many(t.trust.length, "place")} on trust`;
   if (t.rests) return "Being reworked";
   if (t.draft) return "Still being written";
   return t.ready ? "" : { unread: "Not read by Astra", reading: "Astra is reading it", talk: "Astra and Claude discuss it", changed: "Changed since Astra read it" }[t.review] ?? (t.lean?.open || t.lean?.bare?.length ? `${many(t.lean.open + t.lean.bare.length, "certificate")} missing` : "Not read for the house style");
@@ -156,7 +158,7 @@ function review() {
     some.length ? [...groups].map(([subject, texts]) => (texts[0].changes ? fixes(subject, texts) : h("section.group", {},
       h("header", {}, h("h2", {}, subject), h("label.all", {}, tick(texts, `Choose all in ${subject}`), many(texts.length, "text")), picked === "ready" && h("a.button", { href: texts[0].path }, "Begin here")),
       h("div", {}, [...Map.groupBy(texts, (t) => t.group)].map(([group, own]) => [group && group !== subject && h("p.under", {}, group), own.map((t) => h("div.text", {}, tick([t], `Choose ${t.title}`), h("a.text__title", { href: t.path }, rich(t.title)), h("span.small", { title: t.rests ?? (t.again ? "You judged it or commented on it before." : t.why) }, stand(t) || KIND[t.kind]), signs(t)))])))))
-      : h("p.nothing", {}, { ready: "Nothing waits for you.", passing: "Nothing passes without you now.", waiting: "Everything is finished.", rework: "Nothing is being reworked.", writing: "No thread has unfinished texts here.", back: "Nothing is sent back.", approved: "Nothing is approved yet.", rejected: "Nothing is rejected." }[picked]),
+      : h("p.nothing", {}, { ready: "Nothing waits for you.", passing: "Nothing passes without you now.", waiting: "Everything is finished.", trust: "Nothing is taken on trust.", rework: "Nothing is being reworked.", writing: "No thread has unfinished texts here.", back: "Nothing is sent back.", approved: "Nothing is approved yet.", rejected: "Nothing is rejected." }[picked]),
     chosen.size > 0 && together(some.filter((t) => chosen.has(t.id))),
   ];
 }

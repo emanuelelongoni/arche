@@ -218,6 +218,23 @@ for f in fields:
 rests = {u: why for u, why in rests.items() if u not in beyond}
 
 
+# ---- what takes something on trust ----
+
+TRUST = re.compile(r"\btrust=\"[^\"]*\"|\{T\d*:[^}]*|\bon trust\b", re.I)
+listed = Path("tools/desk/on-trust.yaml")
+rule = yaml.safe_load(listed.read_text()) if listed.exists() else {}
+shown = {u for entry in rule.get("show") or [] for u in entry["texts"]}
+trusting = {}  # text: the places
+for u in present:
+    if u.split(":")[0] in KINDS.keys() - {"design"} and u not in before and u not in beyond and u not in shown and u not in planned_only | replaced:
+        said = [here.read(f) for f in here.parts(u) if f.endswith((".md", ".tsx", ".yaml"))]
+        if found := [" ".join(t[max(0, m.start() - 80):m.end() + 160].split()) for t in said for m in TRUST.finditer(t)]:
+            trusting[u] = found
+for entry in rule.get("wait") or []:
+    trusting |= {u: [*trusting.get(u, []), entry["why"]] for u in entry["texts"] if u in present and u not in before}
+rests |= {u: f"It takes something on trust, in {len(found)} {'place' if len(found) == 1 else 'places'}. That is proved first, in units of its own." for u, found in trusting.items() if u not in rests}
+
+
 def place_of(unit):
     """(title, address) of a text without a page of its own: exercises are called after the page where they stand."""
     kind, name = unit.split(":")
@@ -300,6 +317,8 @@ for unit in present:
         "review": state, "lean": proved, "rests": rests.get(unit),
         "said": claim.get("said") if claim else None, "pull": held.get(file), "draft": held.get(file) in drafts, "needs": needs([unit, *also]), **triage(unit),
     })
+    if unit in trusting:
+        texts[-1]["trust"] = trusting[unit]
     if unit in beyond:
         texts[-1] |= {"beyond": beyond[unit], "draft": False, "needs": [], "route": "yours", "why": JUDGED, "batch": None, "asked": True, "look": []}
     covered |= {unit, *also}

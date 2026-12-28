@@ -11,7 +11,8 @@ What each part does:
 - content: the validators and linters on the whole library, some 30 seconds together.
 - tests: the Python tests that the change can affect (tools/affected_tests.py).
 - lean: builds each changed module, every module that imports one, and each module that a changed atom,
-  page or drill names; then asks Lean for every declaration that the library names in them. Other modules
+  page or drill names; then asks Lean for every declaration that the library names in them. Changed certificates
+  that lean on an outside library are checked by every kernel of Lean (tools/lean_outside.py). Other modules
   cannot have changed. A new toolchain or package version builds everything.
 - web: only for a change in web/: types, tests, the build, and every page of the built site.
 
@@ -31,6 +32,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lean_outside  # noqa: E402
 from affected_tests import changed_paths  # noqa: E402
 from lean_accept import forbidden_words, in_parts  # noqa: E402
 
@@ -182,6 +184,12 @@ def lean(report, fork, full):
         seconds = time.time() - start
         errors = [line.split("declarations.lean:")[-1] for line in output.splitlines() if "error" in line]
         report.add("Lean declarations that the library names", (good, "\n".join(errors) or output, seconds))
+    own = [(name, d) for name in ({module(p) for p in changed if p.startswith("lean/Arche")} & set(declarations))
+           for d in declarations[name]]
+    if any(lean_outside.reached(ROOT / "lean", name) for name, _ in own):
+        start = time.time()
+        bad, notes = lean_outside.problems(ROOT / "lean", own)
+        report.add("certificates on an outside library, by every kernel", (not bad, "\n".join(notes + bad), time.time() - start))
 
 
 def web(report, fork, full):

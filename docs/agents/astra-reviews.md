@@ -29,7 +29,7 @@ for i in 1 2 3; do bash tools/cloud_lean.sh && break; sleep 20; done
 
 No script gives access to GitHub. That comes from the GitHub account connected to Codex, and from the ChatGPT Codex app, which must be allowed to use this repository (GitHub settings, Applications). Never put a token into the prompt, the script or the environment. Once the repository is private, nothing can be read without that access: start one session first, and start the others when it has claimed a piece and pushed.
 
-When a session stops at the usage limit, write "go on" to it after the reset, or paste the prompt into a new one: work that was left for three hours goes to the next session that asks.
+When a session stops at the usage limit, write "go on" to it after the reset, or paste the prompt into a new one: work that was left for three hours goes to the next session that asks (a second or later round of a review after 45 minutes).
 
 ### What the reviewer does
 

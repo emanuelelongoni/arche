@@ -8,6 +8,7 @@ variable {V I : Type} [Fintype V] [Fintype I] [DecidableEq V]
 def side (A : I → Finset V) : Matrix I V ℝ :=
   of fun r i => if i ∈ A r then 1 else 0
 
+omit [Fintype V] in
 /-- Count each ordered pair by the two possible orientations of a game.
 The diagonal, contributed by no game, is put back separately. -/
 lemma games (A B : I → Finset V) (dis : ∀ r, Disjoint (A r) (B r))
@@ -34,7 +35,7 @@ lemma games (A B : I → Finset V) (dis : ∀ r, Disjoint (A r) (B r))
   have none := mt (uniq s) ne
   rw [not_or] at none
   simp only [side,Matrix.of_apply]
-  split_ifs <;> simp_all <;> tauto
+  split_ifs <;> simp_all
 
 def totals (M : Matrix I V ℝ) : (V → ℝ) →ₗ[ℝ] (ℝ × (I → ℝ)) where
   toFun x := (∑ i, x i,M *ᵥ x)
@@ -56,7 +57,7 @@ theorem certificate (A B : I → Finset V) (dis : ∀ r, Disjoint (A r) (B r))
     rw [← games A B dis once,add_mulVec,add_mulVec,← mulVec_mulVec,← mulVec_mulVec,
       left,mulVec_zero,add_zero,one_mulVec] at row
     have e := congrArg (fun y => x ⬝ᵥ y) row
-    simp only [dotProduct_add,dotProduct_mulVec,vecMul_transpose,left,zero_dotProduct,
+    simp only [dotProduct_add,dotProduct_mulVec,vecMul_transpose,left,zero_vecMul,zero_dotProduct,
       zero_add,dotProduct_zero] at e
     exact dotProduct_self_eq_zero.mp e
   have bound := LinearMap.finrank_le_finrank_of_injective inj

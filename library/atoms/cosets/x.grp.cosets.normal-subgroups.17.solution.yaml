@@ -33,9 +33,9 @@ annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]] in (a) and (c); [[tech.act-on-cosets]] in (b) and (c).'
   related_uses:
-  - The statement that kernels are normal, and that every normal subgroup is the kernel of the map onto
-    a quotient, is [[grp.homs.kernel-normal]]; (b) gives a kernel without building the quotient group.
-    The action on cosets of a subgroup of small index is the engine of [[grp.actions.n-factorial]].
+  - The statement that kernels are normal, and that every normal subgroup is the kernel of the map onto a quotient,
+    is [[grp.homs.kernel-normal]]; (b) gives a kernel without building the quotient group. The action on cosets
+    of a subgroup of small index is the engine of [[grp.actions.n-factorial]].
 requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
@@ -45,5 +45,10 @@ requires:
   reason: gxN = xN exactly when x^{-1} g x lies in N.
 - atom: grp.actions.permutation-representation
   capability: apply
-  reason: An action is a homomorphism to a group of permutations, whose kernel is the set of elements
-    fixing every point.
+  reason: An action is a homomorphism to a group of permutations, whose kernel is the set of elements fixing every
+    point.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B44.lean
+  declaration: Arche.Lessons.Sol.L1.B44.normal17
+  scope: 'All three parts for every group: kernels are normal, a normal subgroup is the set fixing all cosets and
+    is a kernel, and for any subgroup that set is the normal core, strictly smaller than H when H is not normal.'

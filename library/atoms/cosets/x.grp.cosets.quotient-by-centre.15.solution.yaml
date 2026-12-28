@@ -36,9 +36,8 @@ annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]], [[tech.lift-from-a-quotient]].'
   related_uses:
-  - The groups of order $p^3$ are listed in [[grp.pgroups.order-p-cubed]]; (a) says the quotient is $C_p
-    \times C_p$ ([[grp.pgroups.order-p-squared]]). The pairing of two cosets to a central commutator is
-    [[grp.pgroups.class-two-commutator-pairing]].
+  - The groups of order $p^3$ are listed in [[grp.pgroups.order-p-cubed]]; (a) says the quotient is $C_p \times
+    C_p$ ([[grp.pgroups.order-p-squared]]). The pairing of two cosets to a central commutator is [[grp.pgroups.class-two-commutator-pairing]].
 requires:
 - atom: grp.cosets.quotient-by-centre-cyclic
   capability: apply
@@ -55,3 +54,9 @@ requires:
 - atom: grp.cosets.centraliser-sandwich
   capability: apply
   reason: A_x lies in C_G(x), which is not G.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B46.lean
+  declaration: Arche.Lessons.Sol.L1.B46.q15
+  scope: Parts (a), (b), (c) for every non-abelian group of order p^3, including that the centre has order p. Part
+    (d) is the companion theorem Arche.Lessons.Sol.L1.B46.q15d for D4 and Q8 with the three subgroups listed; the
+    unitriangular group over F3 is covered only by the general statement.

@@ -1,0 +1,23 @@
+id: logic.descriptions.pointing
+kind: statement
+cluster: logic-descriptions
+status: draft
+title: Describing and pointing
+gist: A sentence about whoever fits the description and a sentence about a certain one are true together for every
+  property only if this one alone fits.
+body: |-
+  Let $F$ be a property of the elements of a set $M$ and let $a\in M$. For a property $G$ compare the sentence $S_G$, "the $F$ is $G$" in Russell's reading, with the sentence $G(a)$.
+
+  (a) If $a$ is the only element that is $F$, then $S_G$ and $G(a)$ have the same truth value for every $G$.
+
+  (b) If $a$ is not the only element that is $F$, or is not $F$ at all, then there is a $G$ for which $G(a)$ is true and $S_G$ is false.
+
+  (c) If exactly one element is $F$ and it is not $a$, then all four combinations of truth values of $S_G$ and $G(a)$ occur, each for some $G$.
+source:
+  path: docs/proposals/philosophy/README.md
+  original: true
+references: []
+requires:
+- atom: logic.descriptions.the
+  capability: state
+  reason: The reading of "the F is G" is defined there.

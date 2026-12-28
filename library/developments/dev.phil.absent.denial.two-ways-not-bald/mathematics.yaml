@@ -1,0 +1,81 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Where the not goes": the four worlds'
+  claim: >-
+    People are the elements of a finite set, "king" and "bald" are properties. S is "exactly one is king, and this one is bald", N the narrow and W the wide denial.
+    In a world without a king S, N, W are false, false, true; with exactly one king who is bald true, false, false; with exactly one king who is not bald false, true,
+    true; with exactly two kings who are both bald false, false, true. In the last world every king is bald. In each world exactly one of S and W is true.
+  lean:
+    path: lean/Arche/Developments/TwoWaysNotBald/Claim1.lean
+    declaration: Arche.Developments.TwoWaysNotBald.Claim1.certificate
+    scope: All four rows of the table are proved for every world of their kind, with finitely many people or not, and also that in the last one every king is bald.
+      In every world exactly one of the sentence and its wide denial is true. Worlds of all four kinds exist among two people.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"Is one of the two true?": refuted by our world and by the integers'
+  claim: >-
+    The claim that S or N is true for all properties F and G of the elements of a set is false. It fails for every F that no element has, and in the integers for
+    F(x): x*x = -1 with every G. Every element of a set is G or is not G.
+  lean:
+    path: lean/Arche/Developments/TwoWaysNotBald/Claim2.lean
+    declaration: Arche.Developments.TwoWaysNotBald.Claim2.certificate
+    scope: The claim that the sentence or its narrow denial is true for all properties is false. It fails on every set for every F that no element has, whatever G
+      is, and in the integers for the square -1 with every G. Every element of a set is G or is not G.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: The problem "The solution is not positive"
+  claim: >-
+    For a real number a, F(x) is x^2 = a and G(x) is x > 0. For a < 0 no real number is F, for a > 0 exactly the two different numbers sqrt a and -sqrt a are, and
+    for a = 0 exactly 0 is. "The F is G" is true for no a, its narrow denial exactly for a = 0, its wide denial for every a.
+  lean:
+    path: lean/Arche/Developments/TwoWaysNotBald/Claim3.lean
+    declaration: Arche.Developments.TwoWaysNotBald.Claim3.certificate
+    scope: 'For all real a: the solutions of x^2 = a for negative, zero and positive a, and that there is exactly one only for a = 0. The sentence is true for no
+      a, its narrow denial exactly for a = 0, and its wide denial for every a.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: The problem "The king of France is the king of France"
+  claim: >-
+    In Russell's reading "the F is F" is true if and only if exactly one element is F. So it is false if no element is F, and if two different elements are.
+  lean:
+    path: lean/Arche/Developments/TwoWaysNotBald/Claim4.lean
+    declaration: Arche.Developments.TwoWaysNotBald.Claim4.certificate
+    scope: On every set, "the F is F" is true if and only if exactly one element is F, and it is false if no element is F or if two different elements are. What Russell
+      and Meinong held is not part of it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: The problem "He does not exist"
+  claim: >-
+    If G holds of every element of the set, the narrow denial of "the F is G" is false for every F, and the wide denial is true if and only if it is not so that exactly
+    one element is F.
+  lean:
+    path: lean/Arche/Developments/TwoWaysNotBald/Claim5.lean
+    declaration: Arche.Developments.TwoWaysNotBald.Claim5.certificate
+    scope: On every set and for every F, if all elements are G, the narrow denial is false, and the wide denial is true if and only if it is not so that exactly one
+      element is F. Which denial people mean is not part of it.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

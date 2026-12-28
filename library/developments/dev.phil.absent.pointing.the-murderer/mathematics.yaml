@@ -1,0 +1,22 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The pause "Try it out" and the problem on carnival
+  claim: >-
+    Fix an element a, and let S be "exactly one element is F, and it is G". First let b be the only element that is F, and b different from a. If a is G and b is not, then S is false and "a is G" is true.
+    If b is G and a is not, then S is true and "a is G" is false. Now suppose instead that no element is F. Then S is false for every G, and "a is G" may be true.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhilAbsentPointingTheMurderer1/Pointing.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhilAbsentPointingTheMurderer1.Pointing.contrasts
+    scope: "Both opposed truth assignments for the unique referent and the pointed individual, plus failure and a witness when F is empty."
+- id: m2
+  place: The problem "When the words fit nobody, or several"
+  claim: >-
+    Let M have at least two elements and a in M. If no element is F, or several are, then S_G is false for every G, and G(a) can be true and can be false. If a is
+    the only element that is F, then for each G both are true or both are false, and both cases occur. So S_G true and G(a) false occurs for some G if and only if
+    exactly one element is F and it is not a.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhilAbsentPointingTheMurderer1/Pointing.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhilAbsentPointingTheMurderer1.Pointing.combinations
+    scope: "All truth combinations for zero, several or one matching individual at a, and the final equivalence. The proof needs only a distinguished element."

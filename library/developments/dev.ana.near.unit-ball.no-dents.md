@@ -115,7 +115,7 @@ So one can [see the triangle inequality][^balls]. And the shape gives the length
 [^balls]: ![balls]
   Value at most $1$, for $|x| + |y|$, for $\sqrt{x^2 + y^2}$ and for the larger of $|x|$ and $|y|$. The star belongs to $\left(\sqrt{|x|} + \sqrt{|y|}\right)^2$. It has dents: $(1, 0)$ and $(0, 1)$ get $1$, but their sum gets $4$.
 
-As long as $N(tv) = |t|\,N(v)$ holds, what $N$ does and what the shape has are two languages for the same thing:
+Let $N(v) \ge 0$ and $N(tv) = |t|\,N(v)$. Then what $N$ does and what the shape has are two languages for the same thing. (For the second row let $N$ be $0$ only for $v = 0$, as in the theorem.)
 
 | $N$ | shape |
 |---|---|
@@ -182,7 +182,7 @@ In $\mathbb R^n$ we shall never disagree about a limit, however strange our leng
 
 How different were two days? Compare the curves of their temperatures. You may take the largest gap between them, or the area between them. Both are lengths, [on the vector space][^functions] of continuous functions $f$ for $0 \le x \le 1$: the *height* $\max|f(x)|$ and the *area* $\int_0^1|f(x)|\,dx$.
 
-[^functions]: [Functions can be added and multiplied by numbers](/read/dev.lin.spaces.laws.adding-and-scaling). A continuous function on this interval has [a largest value](/atom/ana.cont.extreme) and [an integral](/atom/ana.integral.continuous). If $f$ is not the zero function, then $|f|$ lies above some positive number on a whole piece, and the area is not $0$. Since $|tf(x)| = |t|\,|f(x)|$, both numbers are multiplied by $|t|$ if $f$ is multiplied by $t$. And $|f(x) + g(x)| \le |f(x)| + |g(x)|$ at each $x$. The right side is at most $\max|f| + \max|g|$, so the largest value of the left side is too. For the area [integrate both sides](/atom/ana.integral.rules).
+[^functions]: [Functions can be added and multiplied by numbers](/read/dev.lin.spaces.laws.adding-and-scaling). A continuous function on this interval has [a largest value](/atom/ana.cont.extreme) and [an integral](/atom/ana.integral.continuous). If $f$ is not the zero function, then $|f|$ lies above some positive number on a whole piece, and the area is not $0$. Since $|tf(x)| = |t|\,|f(x)|$, both numbers are multiplied by $|t|$ if $f$ is multiplied by $t$. And $|f(x) + g(x)| \le |f(x)| + |g(x)|$ at each $x$. The right side is at most $\max|f| + \max|g|$, so the largest value of the left side is too. For the area integrate the inequality $|f(x) + g(x)| \le |f(x)| + |g(x)|$ [and add the integrals on the right](/atom/ana.integral.rules).
 
 Now look at [the functions $x, x^2, x^3$][^thin] and so on. Each has the height $1$. The areas are $\tfrac12, \tfrac13, \tfrac14, \dots$, because $\tfrac{x^{n + 1}}{n + 1}$ has the derivative $x^n$, and so the integral of $x^n$ is [the change of this function](/atom/ana.integral.fundamental-two) from $0$ to $1$. For the area this sequence converges to $0$. For the height it does not.
 

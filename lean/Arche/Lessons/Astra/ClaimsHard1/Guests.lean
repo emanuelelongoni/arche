@@ -344,3 +344,121 @@ lemma there (h : Sat W) : Row (know (lane W)) := by
       fun h k => h.nj k,fun h k => h.pj k,
       fun x h => start W x (Pick.sub hg h),fun x h => finish W x (Pick.sub hg h)⟩
 
+/-- The two immediate street neighbours of separator i. -/
+def before (u : Fin n) (i : Fin (m+1)) : V n m :=
+  Fin.cases (L u) (Q u) i
+
+def after (u : Fin n) (i : Fin (m+1)) : V n m :=
+  Fin.lastCases (R u) (P u) i
+
+lemma neighbours (u : Fin n) (i : Fin (m+1)) (v : V n m)
+    (h : lane W (sep u i) v ∨ lane W v (sep u i)) :
+    v = before u i ∨ v = after u i := by
+  cases v <;> simp [lane] at h
+  all_goals obtain ⟨rfl,rfl⟩ := h
+  all_goals simp [before,after]
+
+variable (r : Path (lane W) source sink)
+
+lemma local_order (u : Fin n) (i : Fin (m+1)) :
+    (r.step (before u i) (sep u i) ∧ r.step (sep u i) (after u i)) ∨
+    (r.step (after u i) (sep u i) ∧ r.step (sep u i) (before u i)) := by
+  obtain ⟨x,hx⟩ := r.pre (sep u i) (by simp [source])
+  obtain ⟨y,hy⟩ := r.nxt (sep u i) (by simp [sink])
+  have ne : x ≠ y := fun e => ((r.up hx).trans (r.up hy)).ne (congrArg r.rank e)
+  rcases neighbours u i x (.inr (r.sub hx)) with rfl|rfl <;>
+    rcases neighbours u i y (.inl (r.sub hy)) with rfl|rfl <;> tauto
+
+def right (u : Fin n) (i : Fin (m+1)) := r.step (before u i) (sep u i)
+
+lemma split_order (u : Fin n) (j : Fin m) :
+    (right r u j.castSucc ∧ r.step (sep u j.castSucc) (P u j) ∨
+      ¬right r u j.castSucc ∧ r.step (P u j) (sep u j.castSucc)) ∧
+    (right r u j.succ ∧ r.step (Q u j) (sep u j.succ) ∨
+      ¬right r u j.succ ∧ r.step (sep u j.succ) (Q u j)) := by
+  have l := local_order r u j.castSucc
+  have h := local_order r u j.succ
+  simp only [after,Fin.lastCases_castSucc] at l
+  simp only [before,Fin.cases_succ] at h
+  constructor
+  · rcases l with l|l
+    · exact Or.inl l
+    exact Or.inr ⟨fun e => (r.up e).not_ge (r.up l.2).le,l.1⟩
+  · unfold right
+    simp only [before,Fin.cases_succ]
+    rcases h with h|h
+    · exact Or.inl ⟨h.1,h.1⟩
+    exact Or.inr ⟨fun e => (r.up e).not_ge (r.up h.2).le,h.2⟩
+
+lemma nbP (u : Fin n) (j : Fin m) (x : V n m) (h : r.step (P u j) x ∨ r.step x (P u j)) :
+    x = sep u j.castSucc ∨ x = Q u j ∨ x = K j := by
+  have t := h.imp r.sub r.sub
+  cases x <;> simp [lane] at t ⊢ <;> grind
+
+lemma nbQ (u : Fin n) (j : Fin m) (x : V n m) (h : r.step (Q u j) x ∨ r.step x (Q u j)) :
+    x = sep u j.succ ∨ x = P u j ∨ x = K j := by
+  have t := h.imp r.sub r.sub
+  cases x <;> simp [lane] at t ⊢ <;> grind
+
+/-- Incompatible directions would require the card to have two
+predecessors or two successors. -/
+lemma same (u : Fin n) (j : Fin m) : right r u j.castSucc ↔ right r u j.succ := by
+  obtain ⟨l,h⟩ := split_order r u j
+  rcases l with ⟨l,a⟩|⟨l,a⟩ <;> rcases h with ⟨h,b⟩|⟨h,b⟩
+  · exact iff_of_true l h
+  · obtain ⟨x,hx⟩ := r.nxt (P u j) (by simp [sink])
+    obtain ⟨y,hy⟩ := r.nxt (Q u j) (by simp [sink])
+    rcases nbP r u j x (.inl hx) with rfl | rfl | rfl
+    · exact False.elim ((r.up a).not_ge (r.up hx).le)
+    · cases r.pj hx b
+    rcases nbQ r u j y (.inl hy) with rfl | rfl | rfl
+    · exact False.elim ((r.up b).not_ge (r.up hy).le)
+    · cases r.pj hy a
+    cases r.pj hx hy
+  · obtain ⟨x,hx⟩ := r.pre (P u j) (by simp [source])
+    obtain ⟨y,hy⟩ := r.pre (Q u j) (by simp [source])
+    rcases nbP r u j x (.inr hx) with rfl | rfl | rfl
+    · exact False.elim ((r.up a).not_ge (r.up hx).le)
+    · cases r.nj hx b
+    rcases nbQ r u j y (.inr hy) with rfl | rfl | rfl
+    · exact False.elim ((r.up b).not_ge (r.up hy).le)
+    · cases r.nj hy a
+    cases r.nj hx hy
+  · exact iff_of_false l h
+
+lemma direction (u : Fin n) (i : Fin (m+1)) : right r u 0 ↔ right r u i := by
+  induction i using Fin.induction with
+  | zero => rfl
+  | succ j ih => exact ih.trans (same r u j)
+
+lemma back (row : Row (know (lane W))) : Sat W := by
+  classical
+  obtain ⟨r⟩ := unpack (start W) (finish W) row
+  refine ⟨fun u => decide (right r u 0),fun j => ?_⟩
+  obtain ⟨x,hx⟩ := r.pre (K j) (by simp [source])
+  have h := r.sub hx
+  cases x <;> simp [lane] at h
+  · rename_i u i
+    obtain ⟨rfl,k⟩ := h
+    have a : right r u 0 := by
+      apply (direction r u i.castSucc).mpr
+      rcases (split_order r u i).1 with h|h
+      · exact h.1
+      cases r.nj hx h.2
+    exact ⟨u,by simpa [a] using k⟩
+  · rename_i u i
+    obtain ⟨rfl,k⟩ := h
+    have a : ¬right r u 0 := by
+      intro he
+      have b := (direction r u i.succ).mp he
+      rcases (split_order r u i).2 with h|h
+      · cases r.nj hx h.2
+      exact h.1 b
+    exact ⟨u,by simpa [a] using k⟩
+
+/-- This works even without bounding the number of wishes per card.
+Each guest/wish pair is represented by membership in W. -/
+theorem certificate (n m : ℕ) (W : Wishes n m) : Row (know (lane W)) ↔ Sat W :=
+  ⟨back,there⟩
+
+end Arche.Lessons.Astra.ClaimsHard1.Guests

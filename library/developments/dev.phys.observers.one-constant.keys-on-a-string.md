@@ -19,7 +19,7 @@ Tie your keys to a thread and let them swing, not too far to either side. Count 
 What does twice the weight do to the time of a swing? What does four times the length do? Guess before you try it, and say what makes you think so.
 :::
 
-The keys will tell you, and later on this page we shall ask them. But one can know both answers before. No law of motion is needed for it, and no calculation with forces. It is enough to know what the time can depend on, and that nature has never heard of the metre.
+The keys will tell you, and soon we shall ask them. But one can know both answers before. No law of motion is needed for it, and no calculation with forces. It is enough to know what the time can depend on, and that nature has never heard of the metre.
 
 ## A formula that only Ann can use
 

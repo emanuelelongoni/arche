@@ -45,11 +45,21 @@ These atoms are the nearest in the library. Each has still to be compared with t
 
 Without an atom, as far as a search by name shows: size by counting dots, with turning settled by a disc; that one cut is enough; that the circle cannot be doubled, by $2^n > (n+1)^k$; the two squares by a disc; the octagon; the whole side; that the numbers close to fractions up to $\frac1{q^3}$ cost nothing.
 
-On trust in the text: Solovay's theorem, no doubling in the plane with the squaring of the disc, the pattern $2^{-n}$ of Erdős's question, the bound for the painted plane.
-
 ## Left out of the design
 
 Dimension, and the uniqueness of the measure. The chapters on the circle and the sphere took their place, because they answer the question.
+
+## On trust
+
+Nothing.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `grp.amenable.solvable`.
+
+Told as history, with the source in the text, and no argument leans on it: Solovay 1970; Banach 1923, a size for all sets in the plane ([Banach measure](https://en.wikipedia.org/wiki/Banach_measure)); Laczkovich 1990; Ambrus and others.
+
+Told as news or knowledge from outside, without the mark: Erdős's question on patterns.
+
+New in the text on 28 December 2026: that a disc in the plane cannot be doubled, by counting with a finite collection of motions from `grp.amenable.solvable`.
 
 ## Checked, and not
 

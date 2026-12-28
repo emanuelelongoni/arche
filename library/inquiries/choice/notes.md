@@ -43,11 +43,13 @@ Without an atom, as far as a search shows: the game by playing on two boards, di
 
 ## On trust
 
+Still without a proof in the text or in the library:
+
 1. Choice from pairs does not give choice from triples.
 2. Without the axiom one cannot prove that there is a lamp for endless switches.
-3. Gödel and Cohen: the axiom can neither be refuted nor be proved.
-4. The partition principle was still open in the summer of 2026, and a proof that it does not give the axiom was announced in September.
-5. So was the question on the endless descent of sizes.
+3. Gödel and Cohen: the axiom can neither be refuted nor be proved. Half of it is `logic.sets.constructible-zf`, whose proof has no certificate yet.
+
+Told as news or knowledge from outside, without the mark: The partition principle and the endless descent of sizes.
 
 Reported as history and not proved: Blass on bases, Tarski on pairs of elements, that sets can be divided by three.
 

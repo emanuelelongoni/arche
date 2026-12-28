@@ -18,8 +18,13 @@ Vaughan's proof is reported there as ending with the projective plane: the band 
 
 ## On trust
 
-1. Two nets on a surface can be moved so that they cross only finitely often. The proof that surfaces with different numbers are different rests on this.
-2. In four dimensions and more no method decides whether two spaces are the same.
+Still without a proof in the text or in the library:
+
+1. In four dimensions and more no method decides whether two spaces are the same.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `top.surfaces.classification`.
+
+That different numbers mean different surfaces is `top.surfaces.classification`. The text gives the idea with two nets and says what it lacks.
 
 "The price of a turn" has the classification of surfaces glued from a polygon on trust. Here it is proved, with cuts and glue.
 

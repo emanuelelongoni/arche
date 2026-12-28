@@ -56,7 +56,17 @@ The conditions of each sentence were compared with the text of the atom on the b
 
 New for the library: Rado's theorem for one equation, the count of mixed corners, clubs. They need a certificate before anything goes online.
 
-*On trust* in the text: Hindman's theorem, the four dimensions of Hindman and Tressler, and what Paris and Harrington showed. Quoted without proof as well: the numbers for five of a kind and for pentagons and hexagons, who wins Sim, and what stands under "Still open".
+Quoted without proof as well: the numbers for five of a kind and for pentagons and hexagons, who wins Sim, and what stands under "Still open".
+
+## On trust
+
+Still without a proof in the text or in the library:
+
+1. What Paris and Harrington showed.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `comb.ramsey.hindman`.
+
+That there is no draw in four dimensions is repeated in `check.mjs`.
 
 ## Checked, and not
 

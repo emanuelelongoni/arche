@@ -44,9 +44,15 @@ Read beside the atom's statement on `claude/inquiry-uniform-fibres`, not beside 
 | Fibonacci numbers | `x.nt.frobenius.fibonacci` | none |
 | The first nonsquare | `nt.reciprocity.least-nonresidue` | none |
 
-## On trust in the text
+## On trust
 
-That for $x^3-2$ no list of remainders decides, and Gauss's rule with $u^2+27v^2$. Quoted besides: that there is a prime with every possible remainder (not used), that the symmetries of the zeros of $x^3-2$ are all shuffles of three things, and what stands under "Still open".
+Still without a proof in the text or in the library:
+
+1. For $x^3-2$ no list of remainders decides, and Gauss's rule with $u^2+27v^2$.
+
+Told as history, with the source in the text, and no argument leans on it: Ankeny, the first nonsquare under a general Riemann hypothesis ([Quadratic residue](https://en.wikipedia.org/wiki/Quadratic_residue)).
+
+Quoted besides: that there is a prime with every possible remainder (not used), that the symmetries of the zeros of $x^3-2$ are all shuffles of three things, and what stands under "Still open".
 
 ## Checked, and not
 

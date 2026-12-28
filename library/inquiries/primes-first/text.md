@@ -553,7 +553,7 @@ What would the account say for $n$ and for $404\,n$ if there were none? And $e^6
 If there were none, the sum of $\frac{\ln p}p$ would be the same for $n$ and for $404n$. But for $n$ it is less than $\ln n + 3$, and for $404n$ it is more than $\ln 404n - 3 = \ln n + \ln 404 - 3$. So $\ln 404 < 6$, and that is false.
 :::
 
-*On trust:* instead of $404$ one may write $2$. For every $n \ge 1$ there is a prime $p$ with $n < p \le 2n$. Joseph Bertrand conjectured it in 1845, and Chebyshev proved it in 1852, with the difference of bills that we have used, and with better constants. The stripes show how it might go. If the last stripe were empty, only the primes below $\frac{2n}3$ could pay for $\binom{2n}n$, and they are not enough.
+Instead of $404$ one may write $2$. [For every $n \ge 1$ there is a prime $p$ with $n < p \le 2n$](A:nt.primes.bertrand). Joseph Bertrand conjectured it in 1845, and Chebyshev proved it in 1852, with the difference of bills that we have used, and with better constants. The stripes show how it might go. If the last stripe were empty, only the primes below $\frac{2n}3$ could pay for $\binom{2n}n$, and they are not enough.
 
 ## Bills of another kind
 

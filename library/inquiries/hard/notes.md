@@ -45,9 +45,12 @@ Without an atom, as far as a search shows: the table of groups, the jigsaw that 
 
 ## On trust
 
+Still without a proof in the text or in the library:
+
 1. A step on squared paper imitates our usual computers up to a fixed power.
-2. The value 4.267, and what is and is not proved about it.
-3. Ladner: questions in between, unless everything quickly checked is easy.
+2. Ladner: questions in between, unless everything quickly checked is easy.
+
+Told as news or knowledge from outside, without the mark: The value 4.267 is told as a calculation of physicists.
 
 Reported and not proved: Babai's method. That the method D stays below a constant times 3 to the power n is explained in one sentence and not worked out.
 

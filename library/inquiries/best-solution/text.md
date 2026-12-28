@@ -548,7 +548,7 @@ From $xyxy = 1$ follows, by undoing, $xy = yx$, because each letter is undone by
 Take $m$ lamps, and let each letter be the switch of its own lamp. A word changes some of the lamps, and done twice it changes nothing. For each choice among the letters other lamps are changed, so the $2^m$ are different.
 :::
 
-It is not always so easy. *On trust:* Pyotr Novikov showed in 1955 that there are finite lists of letters and rules for which no procedure at all can decide, for every pair of words, whether they are equal in the best solution. It is there, it is unique, and for some questions about it there is no way to work out the answer that never fails.
+It is not always so easy. Pyotr Novikov showed in 1955 that [there are finite lists](A:grp.undecidable.novikov-boone) of letters and rules for which no procedure at all can decide, for every pair of words, whether they are equal in the best solution. It is there, it is unique, and for some questions about it there is no way to work out the answer that never fails.
 
 # Side by side
 @ When must there be a best solution, and when can there be none?
@@ -651,7 +651,7 @@ And it is the best. Let $W$ be any world of this kind. As $3 = 0$ in it, there i
 
 ## Still open
 
-**Five times.** Two letters, and the demand that every word, written $n$ times, is $1$. For $n = 2$ the best solution has four elements. *On trust:* for $n = 3, 4$ and $6$ it is finite as well. For $n = 5$ nobody knows. William Burnside asked in 1902. Pyotr Novikov and Sergei Adian showed in 1968 that for large odd $n$ the best solution is infinite, although each of its elements returns to $1$ after $n$ steps. For $n = 5$ we know that there is a best solution, that there is only one, and how it is related to every group of this kind. We do not know whether it can be written down in full.
+**Five times.** Two letters, and the demand that every word, written $n$ times, is $1$. For $n = 2$ the best solution has four elements. For [$n = 3$](A:grp.geometric.exponent-three) and [$n = 4$](A:grp.geometric.exponent-four) it is finite as well. For $n = 6$ [Marshall Hall proved the same](https://en.wikipedia.org/wiki/Burnside_problem) in 1957. For $n = 5$ nobody knows. William Burnside asked in 1902. Pyotr Novikov and Sergei Adian showed in 1968 that for large odd $n$ the best solution is infinite, although each of its elements returns to $1$ after $n$ steps. For $n = 5$ we know that there is a best solution, that there is only one, and how it is related to every group of this kind. We do not know whether it can be written down in full.
 
 **How many kinds of rules.** With one lamp there are two collections of allowed sets as in our law, with two lamps seven, and with three lamps $61$. For six lamps there are $75{,}973{,}751{,}474$. For seven it was counted in 2010, and the number has twenty digits. For eight lamps we have found no count.
 

@@ -40,6 +40,18 @@ The atoms are on `claude/inquiry-uniform-fibres`. No certificate was compared. "
 
 Not proved in the text: that a group with nine elements is commutative (linked), that an equation of degree $m$ has at most $m$ solutions modulo a prime (said in a hint), and, marked *On trust*, the results of Erdős and of Higman and Sims, and that the twist of a single full turn cannot be undone.
 
+## On trust
+
+Still without a proof in the text or in the library:
+
+1. Erdős: the share of the calm numbers tends to 0, and how slowly.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `grp.linear.su2-covers-so3`, `top.coverings.homotopy-lifting`.
+
+Told as history, with the source in the text, and no argument leans on it: Higman and Sims ([p-group](https://en.wikipedia.org/wiki/P-group)).
+
+New in the text on 28 December 2026: that a single full turn of the straps cannot be undone, from `grp.linear.su2-covers-so3`. That the lifted number changes without a jump is `top.coverings.homotopy-lifting`, for the covering of `ring.clifford.spin`.
+
 ## Checked, and not
 
 `check.mjs` tests by numbers: the mattress and the seat, calm numbers against Euler's function and against the table of 2008, the rings and the group with 21 elements, all 35 clubs, the law of the two numbers for all $m$ from 2 to 9, the kinds with 8 and 12 elements that have a clock as one half, the five boxes, the tetrahedron, the carries with both kinds of digits, all rules for two switches and one lamp, that switches and lamps give 8 kinds with 16 elements (told apart by a finer list of numbers; a separate count of the full rules up to a change of names, not kept in the folder, gives 4, 3 and 1 as well), every number of the count for 1024, that our bounds stay below the known numbers for $2^3$ to $2^{10}$, and the closing problems.

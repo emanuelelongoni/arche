@@ -400,7 +400,7 @@ The whole needs more than $q$ colours if the graph one level below needs more th
 
 So nobody who sees only small parts can say how many colours a graph needs. No list of forbidden small patterns can be the reason. In the nineteen coins the colour was handed on around the ring. Here everything is locally as harmless as it can be, and the trouble is only in the whole.
 
-These graphs still have rings of *four*, for example the tickets $(1,3), (3,4), (2,3), (3,5)$. Is it perhaps the short even rings that force the colours? *On trust:* no. Paul Erdős proved in 1959 that there are graphs that need more than $q$ colours and have no ring of any kind with at most $m$ points. He did not show one. He let chance draw the lines, took a point out of each short ring, and proved that what is left can need as many colours as one likes.
+These graphs still have rings of *four*, for example the tickets $(1,3), (3,4), (2,3), (3,5)$. Is it perhaps the short even rings that force the colours? No. Paul Erdős proved in 1959 that [there are graphs that need more than $q$ colours and have no ring of any kind with at most $m$ points](A:comb.graphs.girth). He did not show one. He let chance draw the lines, took a point out of each short ring, and proved that what is left can need as many colours as one likes.
 
 :::read R:dev.comb.graphs.colouring.how-few-colours | How few colours keep neighbours apart?
 Two colours and rings of odd length in full, and why a colouring is a map from one graph to another.

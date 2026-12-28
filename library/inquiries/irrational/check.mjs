@@ -93,4 +93,8 @@ near(product("hump", 1), 2 * (1.5 - 2 * Math.LN2), 1e-9);
 // the last problems
 near(1.5 ** 12, 129.7, 0.05);
 near(primes(2000).reduce((t, p) => (t * p * p) / (p * p - 1), 1), Math.PI ** 2 / 6, 1e-3);
-near((Math.SQRT2 + 1) ** 4, 33.97, 0.01), near(Math.E ** 3, 20.08, 0.01);
+near(Math.E ** 3, 20.08, 0.01);
+{
+  // no fraction comes as near to e as 1/(4q³); from q = 20000 on the rounding of the machine would count
+  for (let q = 1; q < 20000; q++) assert(Math.abs(Math.E - Math.round(Math.E * q) / q) * 4 * q ** 3 > 1, `e and ${q}`);
+}

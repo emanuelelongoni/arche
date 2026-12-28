@@ -450,7 +450,7 @@ Then do the same with $X_2$, and so on. The imaginary part of the pole for $X_j$
 So $W$ has the same means as a point that is spread evenly on the circle.
 :::
 
-*On trust:* on the circle, the means of all powers determine how a random point is spread. It rests on a relative of the theorem on polynomials, for the circle. So $W$ is spread as $Z$ is, and that means:
+On the circle, the means of all powers determine how a random point is spread. The mean of $\frac1{W^k}$ is the mirror image of the mean of $W^k$, so it is $0$ too. And every continuous function on the circle is, up to an error as small as one likes, [a sum of multiples of powers of $W$ and of $\frac1W$](A:top.compact.stone-weierstrass). So its mean is the same for $W$ as for $Z$. The chance of an arc can be caught between the means of two such functions. So $W$ is spread as $Z$ is, and that means:
 
 :::law The average of pointers is a pointer
 Spin a pointer $n$ times independently. The average of the $n$ hits is spread exactly as a single hit is.

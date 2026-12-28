@@ -37,7 +37,11 @@ Titles and statements were compared, no certificates. The atoms are those of `cl
 
 ## On trust
 
-The families of 1, 3, 5, 7, … pure patterns on the ball; that nobody can show that the powers of 3/2 are evenly spread, or even come close to every place; the results on the question of Pompeiu, with those of 2026.
+Still without a proof in the text or in the library:
+
+1. The families of 1, 3, 5, 7, … pure patterns on the ball.
+
+Told as news or knowledge from outside, without the mark: The powers of 3/2, and the question of Pompeiu.
 
 ## Sources, opened on 27 December 2026
 

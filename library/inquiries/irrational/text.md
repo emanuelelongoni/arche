@@ -509,7 +509,11 @@ Suppose now that $u$ is a fraction. Then $v = \sqrt2 - u$ is irrational, and it 
 
 *Two numbers that solve no equation have a sum that solves $x^2 = 2$.* In 1962 Paul Erdős proved that *every* real number is a sum of two numbers of this kind, which fractions approach faster than any power of the denominator allows.
 
-And $e$? One could hope that it is caught in the same way. *On trust:* it is not. No fraction $\frac pq$ comes nearer to $e$ than $\frac c{q^3}$, for some fixed $c > 0$. A number that comes too close is transcendental, but a transcendental number need not come close. For $e$ one needs something else.
+And $e$? One could hope that it is caught in the same way. It is not. No fraction $\frac pq$ comes as near to $e$ as $\frac1{4q^3}$.
+
+For a fraction that misses an irrational number by less than $\frac1{2q^2}$ is [one of its best fractions](A:nt.units.half-square). Their denominators are $q_0 = 1$, $q_1 = a_1$ and $q_{k+1} = a_{k+1}q_k + q_{k-1}$, with whole numbers $a_k \ge 1$ that depend on the number, and [the best fraction with the denominator $q_k$ misses](A:nt.approx.convergents) by more than $\frac1{q_k(q_{k+1} + q_k)}$, so by more than $\frac1{(a_{k+1} + 2)\,q_k^2}$. For $e$ [these numbers are known](A:nt.continued-fractions.e): $a_1, a_2, \dots$ are $1, 2, 1, 1, 4, 1, 1, 6, 1, 1, 8, \dots$ So $a_k \le k$, while $q_k \ge k$. Hence $a_{k+1} + 2 \le k + 3 \le 4q_k$, also for $k = 0$, and the best fractions miss by more than $\frac1{4q_k^3}$. All others miss by at least $\frac1{2q^2}$, which is more than $\frac1{4q^3}$.
+
+A number that comes too close is transcendental, but a transcendental number need not come close. For $e$ one needs something else.
 
 # One denominator for all
 @ Can the powers of e cancel each other?
@@ -609,7 +613,7 @@ Charles Hermite published his proof in 1873. In 1882 Ferdinand von Lindemann sho
 
 What was still missing in 1873? The bridge from $e$ to $\pi$ is the equation $e^{i\pi} + 1 = 0$. So one needs Hermite's proof for exponents that are not whole numbers, but algebraic. Take the exponent $\sqrt2$, and give $f$ the factor $(x^2 - 2)^p$. Then $F(\sqrt2)$ has the form $u + v\sqrt2$ with whole $u$ and $v$, and we have seen at the very beginning that such numbers can be as small as one likes without being $0$. The floor under the proof is gone. The cure is to take $\sqrt2$ and $-\sqrt2$ together, for
 $$F(\sqrt2) + F(-\sqrt2) = 2u$$
-is whole again. With this idea, applied to all solutions of an equation at once, Lindemann's theorem can be proved. *On trust:* that it goes through to the end.
+is whole again. With this idea, applied to all solutions of an equation at once, [Lindemann's theorem can be proved](A:nt.transc.lindemann-weierstrass).
 
 :::read R:dev.fld.extensions.algebraic-elements.sum-of-two-roots | Why does the sum of two roots satisfy an equation too?
 We used that sums, products and square roots of algebraic numbers are algebraic. There you find the reason.
@@ -728,13 +732,13 @@ We knew that already. But the method can now do something that $e^x$ and a hump 
 
 The sum $1 + \frac14 + \frac19 + \frac1{16} + \cdots$ is $\frac{\pi^2}6$, as Euler found, and so it is irrational. For the sum of the cubes,
 $$\zeta(3) = 1 + \frac18 + \frac1{27} + \frac1{64} + \cdots = 1.2020569\dots,$$
-nobody has such a formula. In June 1978 Roger Apéry announced a proof that it is irrational, and many of his listeners did not believe him. A little later Frits Beukers found a proof with areas, or rather with a volume over the cube. It uses the polynomials $P_n$. *On trust:* here is its balance.
+nobody has such a formula. In June 1978 Roger Apéry announced a proof that it is irrational, and many of his listeners did not believe him. A little later Frits Beukers found a proof with areas, or rather with a volume over the cube. It uses the polynomials $P_n$. Here is [its balance](A:nt.approx.zeta-three-integrals).
 
 - There are volumes that have the form $q\,\zeta(3) - p$ after multiplication by $d_n^3$, with whole $p$ and $q$.
-- They are positive, and they fall like $(\sqrt2 - 1)^{4n}$, that is, by a factor of $33.97\dots$ each time.
-- $d_n$ grows, in the long run, by a factor of $e$ each time, and $d_n^3$ by $e^3 = 20.08\dots$
+- They are positive, and at most $\frac{2\zeta(3)}{27^n}$.
+- By the [prime number theorem](A:nt.analytic.prime-number-theorem), in [another form](A:nt.elementary-primes.equivalents), $d_n$ grows like $e^n$ in the long run, up to a factor that is smaller than every power $(1 + \varepsilon)^n$. So $d_n^3$ grows by a factor of about $e^3 = 20.08\dots$ each time.
 
-As $20.08 < 33.97$, the denominators lose. *It is a narrow thing.* With our simple bound for $d_n$ one would have $4^3 = 64$, and no proof.
+As $20.08 < 27$, the denominators lose. *It is a narrow thing.* With our simple bound for $d_n$ one would have $4^3 = 64$, and no proof.
 
 For the fifth powers the same plan fails, because the denominators win. A proof for them by another way was posted only in September 2026.
 

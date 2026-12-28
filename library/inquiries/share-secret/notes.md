@@ -44,7 +44,12 @@ Atoms on the branch `claude/inquiry-uniform-fibres`. For those with a star the s
 
 No atom was looked for: how short a share can be, seven cards, the common number that the listener can find ("Nothing from nothing"), knowing an exponent, the machine that finds periods, the dinner, the locks, the five cards, the liar. Astra should look at these first.
 
-On trust: Shor's theorem, and what is known on shares for every rule.
+## On trust
+
+Still without a proof in the text or in the library:
+
+1. Shor's theorem. The entries `ana.quantum.period-finding` and `ana.quantum.factor-from-order` stand only in pull request 1179.
+2. What is known on shares for every rule.
 
 ## Checked, and not
 

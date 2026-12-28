@@ -55,9 +55,15 @@ Read beside the atom's statement on `claude/inquiry-uniform-fibres`, not beside 
 | In the margin | `nt.elliptic.congruent` (b) | here by Fermat's descent, without a curve |
 | The triangle with $120°$, the tangent, Bhāskara's $w$, $y^2=x^3+7$, powers of 2 and 3, the two machines | none looked for beyond a search by words | |
 
-## On trust in the text
+## On trust
 
-That $y^2=x^3-2$ has infinitely many solutions in fractions, and the theorem on what equations can say. Used with only a word of proof: that no program decides whether programs stop (proved in "The crossing"), that division with remainder gives unique factorisation, and Lagrange's four squares.
+Nothing.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate (`nt.elliptic.curve` is a definition): `nt.elliptic.torsion`, `logic.diagonal.mrdp`.
+
+New in the text on 28 December 2026: that the tangents never come back, from `nt.elliptic.torsion`.
+
+Used with only a word of proof: that no program decides whether programs stop (proved in "The crossing"), that division with remainder gives unique factorisation, and Lagrange's four squares.
 
 ## Checked, and not
 

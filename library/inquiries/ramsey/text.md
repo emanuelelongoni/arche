@@ -357,7 +357,7 @@ Open it if you want to see why one may cancel $g$, and what else remains true am
 
 Our ruler can be longer. Put marks at all whole numbers and take the theorem for endless crowds. There are infinitely many marks $m_0 < m_1 < m_2 < \dots$ with *all* distances in one list. Let $x_1 = m_1 - m_0$, $x_2 = m_2 - m_1$ and so on be the steps from each of these marks to the next. Then in one list there are
 $$x_1,\quad x_2,\quad x_1 + x_2,\quad x_3,\quad x_2 + x_3,\quad x_1 + x_2 + x_3,\ \dots,$$
-all sums of steps that follow one another. *On trust:* one can even have infinitely many numbers with *all* their sums in one list, whichever of them one adds, each at most once. This is a theorem of Neil Hindman, and its proof needs a new idea.
+all sums of steps that follow one another. One can even have [infinitely many numbers with *all* their sums in one list](A:comb.ramsey.hindman), whichever of them one adds, each at most once. This is a theorem of Neil Hindman, and its proof needs a new idea.
 
 :::try equalsteps
 It would be even tidier if the steps were *equal*. Can one always find an $x$ such that $x$, $2x$, $3x, \dots$ stand in one list, or at least $x$ and $2x$?
@@ -477,7 +477,7 @@ This is the crowded box, written in words. Now for the theorem.
 For each $k$ and each number $c$ of colours there is an $n$ such that, however the words of length $n$ in the letters $1, \dots, k$ are coloured with $c$ colours, there is a line whose $k$ words have the same colour.
 :::
 
-*So for every length of a line, and for any number of players, there is a dimension in which no draw is possible.* Alfred Hales and Robert Jewett published it in 1963, in a paper on games. The proof will ask for far more dimensions than are needed. For three letters and two signs, if only lines of words count, a draw is still possible in the cube. *On trust:* in four dimensions it is not. Neil Hindman and Eric Tressler found this with the help of a computer.
+*So for every length of a line, and for any number of players, there is a dimension in which no draw is possible.* Alfred Hales and Robert Jewett published it in 1963, in a paper on games. The proof will ask for far more dimensions than are needed. For three letters and two signs, if only lines of words count, a draw is still possible in the cube. In four dimensions it is not. Neil Hindman and Eric Tressler found this with the help of a computer, and anybody can repeat it: a search that fills the $81$ fields one after the other, and turns back whenever a line is full, comes to an end without a draw.
 
 ## The proof
 

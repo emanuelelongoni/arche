@@ -52,9 +52,15 @@ Read beside the atom's statement on `claude/inquiry-uniform-fibres`, not beside 
 
 No atom found by a search by name: polygons in lattices of any dimension (`grp.linear.crystallographic-restriction` is related), the simple angles with simple cosines, the tetrahedra round an edge, primes from $\pi^2$, the table that dies out.
 
-## On trust in the text
+## On trust
 
-The distance $\frac c{q^3}$ of $e$ from fractions; that Lindemann's proof goes through to the end; the balance of the proof for $\zeta(3)$. Quoted besides: Erdős's theorem and Euler's sum.
+Nothing.
+
+Proved in the library and linked, statement compared with the sentence on 28 December 2026, each proof with a certificate: `nt.units.half-square`, `nt.approx.convergents`, `nt.continued-fractions.e`, `nt.transc.lindemann-weierstrass`, `nt.approx.zeta-three-integrals`, `nt.analytic.prime-number-theorem`, `nt.elementary-primes.equivalents`.
+
+New in the text on 28 December 2026: $|e-\frac pq|>\frac1{4q^3}$, from `nt.continued-fractions.e`, `nt.approx.convergents` and `nt.units.half-square`. For $\zeta(3)$ the text gives the bound $27^{-n}$ of the entry.
+
+Quoted besides: Erdős's theorem and Euler's sum.
 
 ## Checked, and not
 

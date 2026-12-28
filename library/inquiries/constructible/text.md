@@ -682,7 +682,7 @@ It is no proof. With the same words one could show that $\frac13$ cannot be draw
 
 So "cannot be drawn" does not mean that one cannot come close. It never means that. Every real number has fractions as near to it as one likes.
 
-There are also numbers that have no equation at all. *On trust:* $\pi$ is one of them. If one could draw a square with the area of a circle of radius $1$, its side $\sqrt\pi$ would be reachable, and so would $\pi$. But every reachable number solves an equation with fractions as coefficients. So the circle cannot be squared.
+There are also numbers that have no equation at all. [The number $\pi$ is one of them](A:nt.transc.values), as Ferdinand von Lindemann proved in 1882. If one could draw a square with the area of a circle of radius $1$, its side $\sqrt\pi$ would be reachable, and so would $\pi$. But every reachable number solves an equation with fractions as coefficients. So the circle cannot be squared.
 
 ## Four problems
 

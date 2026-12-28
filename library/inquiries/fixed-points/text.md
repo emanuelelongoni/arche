@@ -371,7 +371,7 @@ The path has two unused roads at its end $w$. Each of them is a door, unless it 
 There is no outside here. So the corridors pair the rooms with one door with each other, and their number is even.
 :::
 
-*On trust:* although one gets to the second round trip by just following doors, the corridor can be extremely long. As far as we know, nobody has found a method that is fast for every net, even though everybody knows that there is something to be found. "It is there" and "here it is" are different statements, and parity can put a great distance between them.
+One gets to the second round trip by just following doors. But, *on trust*, the corridor can be extremely long. As far as we know, nobody has found a method that is fast for every net, even though everybody knows that there is something to be found. "It is there" and "here it is" are different statements, and parity can put a great distance between them.
 
 # Three at a time
 @ What replaces a pair?
@@ -524,7 +524,7 @@ Let $G$ have $p^n$ elements, with $n \ge 1$. What does the law of prime powers s
 The size of $G$ is a multiple of $p$, so the size of the centre is one too. It is not $0$, because $e$ belongs to it. So *there are at least $p$ elements that commute with everything.* It is the second way again: we know one, and conclude that there are others.
 :::
 
-Consider what this says. Take any multiplication table with $2^{10} = 1024$ elements that satisfies the rules of a group. There are more than forty-nine billion groups of this size that are really different (*on trust:* this was counted with computers). Each of them has an element other than $e$ that commutes with all others. Nobody has to look at the tables.
+Consider what this says. Take any multiplication table with $2^{10} = 1024$ elements that satisfies the rules of a group. There are more than forty-nine billion groups of this size that are really different (David Burrell counted them with a computer, and published the number in 2021). Each of them has an element other than $e$ that commutes with all others. Nobody has to look at the tables.
 
 :::try psquared
 Show that a group with $p^2$ elements is commutative.
@@ -591,7 +591,7 @@ A method is understood only when one knows where it ends.
 
 **It does not say which.** In the closed room somebody is alone, and that is all. When there is a corridor, one can follow it, but it may be long. Take a prime with a hundred digits that leaves $1$ on division by $4$. Whoever wants its two squares must take another way. (There are fast ones.)
 
-**It does not say how many.** The number of windmills with $y = z$ is odd. *On trust:* it is exactly one, for a prime that leaves $1$ on division by $4$ is the sum of the squares of two positive whole numbers in only one way, apart from their order. Parity does not see the difference between one and three.
+**It does not say how many.** The number of windmills with $y = z$ is odd. It is exactly one, for a prime that leaves $1$ on division by $4$ is the sum of the squares of two positive whole numbers [in only one way](A:nt.whole.gaussian-table), apart from their order. Parity does not see the difference between one and three.
 
 **It must be finite.** Or it must be made finite, and then one needs a second idea to come back, as we needed limits for Brouwer's theorem.
 
@@ -672,9 +672,9 @@ So the number of solutions is divisible by $p$. As $f$ has no constant term, $(0
 
 Smith's theorem says that a second round trip exists. Is there a fast way to find it? A problem of this kind has the shape *here is one end of a corridor, find another end*. If somebody gives you a list of all the rooms, that is easy: you walk. But here nobody does. The rooms have short names, written with the digits $0$ and $1$. With the question comes a list of simple steps, each of which makes a new digit from one or two digits that are already there. If one begins with the name of a room, the last digits are the names of its neighbours, at most two. With names of $100$ binary digits there can be $2^{100}$ rooms, and the corridor may go through most of them.
 
-*On trust:* Christos Papadimitriou described the class of these problems in 1994. If the corridors are one-way streets as well, so that each room has at most one entrance and at most one exit, one gets a class inside it, and nobody knows whether it is really smaller. To that one belongs the search for a point that Brouwer's map nearly leaves in its place. For this the map must be given by finitely many signs: as a list of steps, each of which adds two numbers, multiplies a number by a given fraction, or takes the larger or the smaller of two numbers. One also gives a fraction greater than $0$, and asks for a point that the map moves by less than that. (The point that stays may have coordinates that no finite list of digits writes down.)
+[Christos Papadimitriou described the class of these problems](https://en.wikipedia.org/wiki/PPAD_%28complexity%29) in 1994. If the corridors are one-way streets as well, so that each room has at most one entrance and at most one exit, one gets a class inside it, and nobody knows whether it is really smaller. To that one belongs the search for a point that Brouwer's map nearly leaves in its place. For this the map must be given by finitely many signs: as a list of steps, each of which adds two numbers, multiplies a number by a given fraction, or takes the larger or the smaller of two numbers. One also gives a fraction greater than $0$, and asks for a point that the map moves by less than that. (The point that stays may have coordinates that no finite list of digits writes down.)
 
-*On trust:* nobody knows whether all of these problems can be solved quickly. "Quickly" means here that the number of steps stays below some fixed power of the length of the question, that is, of the number of signs with which the steps and the fractions are written down. Many believe that it cannot be done. It would mean that there are things of which we can always prove that they are there, and for which no method is quick in every case.
+Nobody knows whether all of these problems can be solved quickly. "Quickly" means here that the number of steps stays below some fixed power of the length of the question, that is, of the number of signs with which the steps and the fractions are written down. Many believe that it cannot be done. It would mean that there are things of which we can always prove that they are there, and for which no method is quick in every case.
 
 :::answer 3
 **When does a number prove that a thing is there?** Give your answer for the last time. A good one says what has to be chosen, what has to be counted twice, and when the method is silent.

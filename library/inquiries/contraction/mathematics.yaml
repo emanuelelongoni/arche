@@ -63,3 +63,18 @@
     path: lean/Arche/Lessons/Astra/ClaimsContraction1/Newton.lean
     declaration: Arche.Lessons.Astra.ClaimsContraction1.Newton.double_angle
     scope: "The derivative and actual Newton step for every nonzero real input, with the cotangent identity and defined doubled cotangent."
+- id: dust-everywhere
+  place: 'Try dust'
+  claim: 'Let $f_1, \dots, f_k$ be maps of the plane that shrink all distances at least by a factor $q < 1$, and $K$ the set of Hutchinson''s theorem. Let the maps be chosen independently, in each step with the same positive chances $p_1, \dots, p_k$ of sum $1$. Then for each start $x_0$, with probability $1$, for every point $z$ of $K$ and every $\varepsilon > 0$ some place $x_n$ of the walk has a distance less than $\varepsilon$ from $z$.'
+  lean:
+    status: open
+- id: three-basins
+  place: 'The paragraph after the piece basins'
+  claim: 'For Newton''s step $N(z) = z - \frac{z^3 - 1}{3z^2}$ and a zero $\zeta$ of $z^3 - 1$ let $A_\zeta$ be the set of the complex starts whose walk never meets $0$ and converges to $\zeta$. The three sets are open and no two have a common point. Every limit of points of $A_\zeta$ that does not belong to $A_\zeta$ is also a limit of points of each of the two other sets.'
+  lean:
+    status: open
+- id: no-return
+  place: 'The passage on two steps at a time'
+  claim: 'For $T(x) = 4x(1 - x)$ and $s = 1 - |1 - 2t|$ with $0 \le t \le 1$ we have $T\left(\sin^2\frac{\pi t}2\right) = \sin^2\frac{\pi s}2$. If $t$ is irrational, no two places of the walk from $\sin^2\frac{\pi t}2$ are equal, and the walk does not converge.'
+  lean:
+    status: open

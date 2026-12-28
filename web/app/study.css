@@ -2213,6 +2213,16 @@ ul.finder {
   border-radius: 50%;
   cursor: pointer;
 }
+/* On a phone three digits stay on one line, inside their ring. */
+@media (max-width: 480px) {
+  .runs__table {
+    gap: 2px;
+  }
+  .runs__table button {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
 .runs__table button:hover {
   background: var(--rule-soft);
 }

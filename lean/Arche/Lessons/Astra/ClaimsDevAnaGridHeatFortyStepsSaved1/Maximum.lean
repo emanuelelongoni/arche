@@ -26,9 +26,11 @@ lemma bounds (r l : ι → ι) {s : ℝ} (hs : 0 < s) (w : ι → ℝ) {a b : �
   have hot : w (r k) - 2 * w k + w (l k) ≤ 0 := by
     linarith [high (r k) (mem_univ _), high (l k) (mem_univ _)]
   intro j
+  have hw : w k ≤ system r l s w k := by
+    change w k ≤ w k - s * (w (r k) - 2 * w k + w (l k))
+    linarith [mul_nonpos_of_nonneg_of_nonpos hs.le hot]
   exact ⟨((h i).1.trans (sub_le_self _ (mul_nonneg hs.le cold))).trans (low j (mem_univ _)),
-    (high j (mem_univ _)).trans ((le_sub_self_iff.mpr (mul_nonpos_of_nonneg_of_nonpos hs.le hot)).trans
-      (h k).2)⟩
+    (high j (mem_univ _)).trans (hw.trans (h k).2)⟩
 
 lemma bijective (r l : ι → ι) {s : ℝ} (hs : 0 < s) :
     Function.Bijective (system r l s) := by
@@ -63,18 +65,18 @@ lemma rod_iff (s : ℝ) (v w : Fin (M + 1) → ℝ) :
   · rintro ⟨h0,hM,h⟩
     funext j
     by_cases hj : 0 < j.val ∧ j.val < M
-    · simpa [system, data, right, left, hj] using h j hj.1 hj.2
+    · simpa only [system, LinearMap.coe_mk, AddHom.coe_mk, data, right, left, dif_pos hj, if_pos hj] using h j hj.1 hj.2
     have hw : w j = 0 := by
       rcases (show j = 0 ∨ j = Fin.last M by
         simp only [Fin.ext_iff, Fin.val_zero, Fin.val_last]; omega) with rfl|rfl
       · exact h0
       · exact hM
-    simp [system, data, right, left, hj, hw]
+    simp only [system, LinearMap.coe_mk, AddHom.coe_mk, data, right, left, dif_neg hj, if_neg hj, endpt, hw]
   · intro h
     refine ⟨?_, ?_, fun j h1 h2 => ?_⟩
     · simpa [system, data, right, left, endpt] using congrFun h 0
     · simpa [system, data, right, left, endpt] using congrFun h (Fin.last M)
-    · simpa [system, data, right, left, h1, h2] using congrFun h j
+    · simpa only [system, LinearMap.coe_mk, AddHom.coe_mk, data, right, left, dif_pos (And.intro h1 h2), if_pos (And.intro h1 h2)] using congrFun h j
 
 /-- The extrema of the data include the two fixed zeros and exactly the
 interior values of v, even when the interior is empty. -/

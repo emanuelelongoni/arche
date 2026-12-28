@@ -39,7 +39,9 @@ export default function OwnMap({ show = "turn" }: { show?: "turn" | "longest" | 
   const [lx, ly] = [Math.hypot(...x), Math.hypot(...y)];
   const none = lx < 1e-9 || ly < 1e-9;
   const angle = none ? null : (Math.acos(clamp(dot(x, y) / (lx * ly), -1, 1)) * 180) / Math.PI;
-  const square = none || Math.abs(angle! - 90) < 0.05;
+  /** A right angle after the pull too, and not only nearly: the images are perpendicular at the exact place alone, or in every position. */
+  const square = none || everyCross(m) || Math.abs(at - exact - 90 * Math.round((at - exact) / 90)) < 1e-6;
+  const after90 = !square && Math.round(angle!) === 90;
   /** Whole degrees, but the exact place where there is a right angle after the pull too. */
   const turn = (to: number) => {
     const near = Math.round((to - exact) / 90) * 90 + exact;
@@ -99,13 +101,13 @@ export default function OwnMap({ show = "turn" }: { show?: "turn" | "longest" | 
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": show === "turn" ? "5em" : "8em" } as React.CSSProperties}>
         {show === "turn" ? (
-          <p className="big">{none ? "One of the images is 0, and we call it perpendicular to every vector." : everyCross(m) ? "Your map keeps every right angle. Any cross will do." : square ? "A right angle before and after." : `90° before, and ${dec(angle!, 0)}° after.`}</p>
+          <p className="big">{none ? "One of the images is 0, and we call it perpendicular to every vector." : everyCross(m) ? "Your map keeps every right angle. Any cross will do." : square ? "A right angle before and after." : after90 ? "90° before, and nearly 90° after, but not quite." : `90° before, and ${dec(angle!, 0)}° after.`}</p>
         ) : show === "longest" ? (
           <>
             <p className="big">
               The two images have the lengths {dec(lx)} and {dec(ly)}.
             </p>
-            <p>{square ? `They are perpendicular, and one of them is as long as an image can be: σ₁ = ${dec(s1)}, and σ₂ = ${dec(s2)}.` : `The angle between them is ${dec(angle!, 0)}°. So neither is the longest image. Tilt the longer arm a little to the right side, and its image grows.`}</p>
+            <p>{square ? `They are perpendicular, and one of them is as long as an image can be: σ₁ = ${dec(s1)}, and σ₂ = ${dec(s2)}.` : `The angle between them is ${after90 ? "nearly 90°, but not quite" : `${dec(angle!, 0)}°`}. So neither is the longest image. Turn the cross, and look for a longer one.`}</p>
             <p>
               With the numbers: <i>A</i> = {matrix([m.a, m.b, m.c, m.d])} and <i>A</i>ᵀ<i>A</i> = {matrix([p, q, q, r])}. The eigenvalues of <i>A</i>ᵀ<i>A</i> are about {dec(s1 * s1)} and {dec(s2 * s2)}, the squares.
             </p>

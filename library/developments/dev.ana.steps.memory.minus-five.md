@@ -12,7 +12,7 @@ mathematics-changed: yes
 
 Money grows by the law $y' = y$ from $1$ to $e$ in a year. Two rules calculate this in $n$ steps. Each of them finds the next value from the last two.
 
-- For the *sharp* rule the error of a single step is of the size of $h^4$.
+- For the *sharp* rule the error of a single step, from exact old values, is of the size of $h^4$.
 - For the *plain* rule it is of the size of $h^3$.
 
 Both begin with the exact values at the times $0$ and $h$. Here is how far they are from $e$ after a year:
@@ -20,7 +20,7 @@ Both begin with the exact values at the times $0$ and $h$. Here is how far they 
 | steps | sharp | plain |
 |---|---|---|
 | $5$ | $0.016$ | $0.031$ |
-| $10$ | $2.9$ | $0.0095$ |
+| $10$ | $2.8$ | $0.0095$ |
 | $20$ | $1\,600\,000$ | $0.0026$ |
 | $40$ | $9 \cdot 10^{18}$ | $0.0007$ |
 
@@ -36,9 +36,9 @@ What could be happening? Try to imagine a reason before you see the rule.
 
 To go from one value to the next one has to know the law of change $f$, and to calculate $f$ may take long. A good method that forgets everything has to ask for $f$ [several times in each step][^stages]. But the last step has already asked. Why throw its answer away?
 
-[^stages]: The order of such a method is at most the number of its questions, as we saw in [Do many small errors stay small?](/read/dev.ana.steps.order.two-and-a-half)
+[^stages]: If each question uses only the answers before it, the order is at most the number of questions, as we saw in [Do many small errors stay small?](/read/dev.ana.steps.order.two-and-a-half)
 
-So keep the last values $z_k$ and $z_{k+1}$, and the answers $f_k = f(z_k)$ and $f_{k+1} = f(z_{k+1})$. A rule of this kind is
+So keep the last values $z_k$ and $z_{k+1}$, and the answers $f_k = f(kh, z_k)$ and $f_{k+1} = f((k+1)h, z_{k+1})$. The law may depend on the time. A rule of this kind is
 
 $$z_{k+2} = \alpha z_{k+1} + \beta z_k + h\,(\gamma f_{k+1} + \delta f_k)$$
 
@@ -54,9 +54,11 @@ There is [exactly one solution][^four]:
 
 $$z_{k+2} = -4z_{k+1} + 5z_k + h\,(4f_{k+1} + 2f_k) .$$
 
-This is the sharp rule. Since it is right for every polynomial of degree $3$, it goes wrong in one step only by a multiple of $h^4$. No other rule of this form can say that.
+This is the sharp rule. It is right for every polynomial of degree at most $3$. So if the solution has four continuous derivatives, one step from exact old values goes wrong by [at most a constant times $h^4$][^taylor]. No other rule of this form can say that.
 
 [^four]: Take the old times $0$ and $h$. Then $t$ gives $2 = \alpha + \gamma + \delta$, $t^2$ gives $4 = \alpha + 2\gamma$, and $t^3$ gives $8 = \alpha + 3\gamma$. The last two give $\gamma = 4$ and $\alpha = -4$.
+
+[^taylor]: Replace the solution by its Taylor polynomial of degree $3$. The polynomial makes no error, and the rest is of the size of $h^4$. A solution that is less smooth can do worse.
 
 ## Let nothing happen
 
@@ -77,7 +79,9 @@ $-4d$, then $16d + 5d = 21d$, then $-84d - 20d = -104d$, then $416d + 105d = 521
 [^zigzag]: ![zigzag]
   The echo of one error under the sharp rule, and under the plain one.
 
-So this is what happened to the money. A step errs by a very small amount, of the size of $h^4$. But the number of steps is $\frac1h$, and in them the error is multiplied by $5^{1/h}$. No power of $h$ can stand up to this.
+So this is what happened to the money. A step from exact values errs by a very small amount, of the size of $h^4$. But the number of steps is $\frac1h$. The law of the money [changes the factor $-5$ a little][^money], and still the early errors grow on the scale of $5^{1/h}$. No power of $h$ can stand up to this.
+
+[^money]: To about $-5 + 3h$. With $n = \frac1h$ steps the error after a year is of the size of $h^4 \cdot 5^n$, as one also sees in the table.
 
 ## The rule has a will of its own
 
@@ -107,7 +111,7 @@ $$w^m - c_{m-1}w^{m-1} - \cdots - c_0$$
 all lie in the disc $|w| \le 1$, and those on the circle $|w| = 1$ are simple.
 :::
 
-One half we have seen. For the other half there is a fine idea. Write the whole sequence as one power series $z_0 + z_1s + z_2s^2 + \cdots$. The recursion says that this series, multiplied by the fixed polynomial $1 - c_{m-1}s - \cdots - c_0s^m$, breaks off after a few terms. So the series is a quotient of two polynomials, and [partial fractions][^fractions] show its coefficients: sums of terms such as $w^k$, and $k^iw^k$ for multiple zeros.
+One half we have seen. For the other half there is a fine idea. Write the whole sequence as one power series $z_0 + z_1s + z_2s^2 + \cdots$. The recursion says that this series, multiplied by the fixed polynomial $1 - c_{m-1}s - \cdots - c_0s^m$, breaks off after a few terms. So the series is a quotient of two polynomials, and [partial fractions][^fractions] show its coefficients: sums of terms such as $w^k$, and $k^iw^k$ for multiple zeros. If $0$ is a zero, a polynomial can be left over, and it touches only finitely many values at the beginning.
 
 [^fractions]: For the sharp rule with the start $0, 1$ the series is $\frac{s}{1 + 4s - 5s^2} = \frac16\Bigl(\frac{1}{1 - s} - \frac{1}{1 + 5s}\Bigr)$. So $z_k = \frac{1 - (-5)^k}{6}$.
 
@@ -116,7 +120,7 @@ One half we have seen. For the other half there is a fine idea. Write the whole 
 ::live ana-steps/own-rule
 
 [^circle]: ![circle]
-  The zeros of the sharp rule are $1$ and $-5$, those of the plain rule $1$ and $0$. The disc is the unit disc. Every sensible rule has the zero $1$.
+  The zeros of the sharp rule are $1$ and $-5$, those of the plain rule $1$ and $0$. From the old values it takes only $z_{k+1}$, and its weights for $f_{k+1}$ and $f_k$ are those that are right for all polynomials of degree at most $2$. The disc is the unit disc. Every sensible rule has the zero $1$.
 
 ::drills quiet
 
@@ -132,11 +136,13 @@ Consistency asks for much less than the sharp rule offers. The error of a step t
 :::atom ana.steps.dahlquist | Consistent and stable is the same as convergent
 Take a rule that calculates $z_{k+m}$ from fixed multiples of $z_k, \dots, z_{k+m-1}$ and of $hf_k, \dots, hf_{k+m-1}$. The following are equivalent.
 
-- For every law $y' = f(t, y)$, where $f$ is continuous and satisfies $|f(t, x) - f(t, w)| \le L|x - w|$ for some $L$, and for every solution on $[0, T]$, the calculated values tend to the solution when $h \to 0$ and the $m$ starting values tend to the right ones.
+- For every law $y' = f(t, y)$, where $f$ is continuous and satisfies $|f(t, x) - f(t, w)| \le L|x - w|$ for some $L$, and for every solution on $[0, T]$, the greatest error at the times $kh$ in $[0, T]$ tends to $0$ when $h \to 0$ and the $m$ starting values tend to the right ones.
 - The rule is consistent and stable.
 :::
 
-This is the theorem of Germund Dahlquist, from 1956. That the two tests are necessary is seen from the laws in which nothing, or nearly nothing, happens: if a rule fails at $y' = 0$ or at $y' = 1$, it fails.
+This is the theorem of Germund Dahlquist, from 1956. That the two tests are necessary is seen from the laws in which nothing, or nearly nothing, happens: [if a rule fails at $y' = 0$ or at $y' = 1$, it fails][^needed].
+
+[^needed]: If the rule is not exact for $y = 1$, its first step from exact values errs by a fixed amount. If it is, let it err by $ch$ in each step for $y = t$. Add up all steps. The factors of the $z$ in one step, with everything on one side, have the sum $0$, so the errors cancel except near both ends. If these tend to $0$, so does the sum of all $ch$, which is about $cT$. Hence $c = 0$.
 
 :::pause
 Let a rule have a sequence $x_k$ that is not bounded when nothing happens. How do you make starting values that tend to $0$, while the calculated values up to the time $1$ do not tend to $0$?
@@ -144,9 +150,11 @@ Let a rule have a sequence $x_k$ that is not bounded when nothing happens. How d
 Multiply the sequence by a small number. If $c_N$ is the largest of $|x_0|, \dots, |x_N|$, take $\frac{x_k}{\sqrt{c_N}}$ for the calculation with $N$ steps. The starting values tend to $0$, since $c_N \to \infty$. The largest calculated value is $\sqrt{c_N}$.
 :::
 
-Why are the tests sufficient? Think of an error made in one step, and follow its *echo* through all later steps. In a stable rule each echo is bounded by a fixed multiple $K$ of the error, however late it is. There are $\frac Th$ steps, and in a consistent rule each of them errs by $h$ times something that goes to zero. So all echoes together go to zero. The law itself can enlarge them further, but only by a factor that does not know $h$, as in every method.
+Why are the tests sufficient? Think of an error made in one step, and follow its *echo* through all later steps. In a stable rule each echo is bounded by a fixed multiple $K$ of the error, however late it is. The same holds for the errors of the starting values, and these go to zero. There are at most $\frac Th$ steps, and in a consistent rule each of them errs by at most $h$ times something that goes to zero, the same for all steps. So all these echoes together go to zero.
 
-So the whole proof is one sentence: *many small errors, each with a bounded echo.*
+There is one more thing. A wrong $z$ also gives a wrong $f$, and so each error causes new ones. But these are at most a constant times $h$ times the old ones. As in [Do many small errors stay small?](/read/dev.ana.steps.order.two-and-a-half) this costs at most a factor that does not depend on $h$.
+
+So the idea of the proof is one sentence: *many small errors, each with a bounded echo.*
 
 :::atom ana.steps.false-more-exact | Is a smaller error in each step enough?
 If a rule with two old values errs in a single step by at most a constant times $h^4$, for each solution $y$ that is four times continuously differentiable, then it converges.
@@ -163,7 +171,7 @@ The sharp rule refutes this. And as it is the only one of its form with this pro
 Someone copies a list of numbers and at each number uses the last two copies. Someone predicts the weather for tomorrow from the forecast for today. In both cases two questions are quite different: how good is one step, and what becomes of a mistake? We often test the first one, since it needs one step only. The second one shows only after a while.
 
 :::note
-*The same theorem for grids.* If heat or waves are calculated on a grid, a similar theorem holds for linear laws: a consistent method converges if and only if it is stable. It is the theorem of Peter Lax.
+*The same theorem for grids.* If heat or waves are calculated on a grid, a similar theorem holds. Let the problem be linear and well posed: it has exactly one solution for each beginning, and the solution depends continuously on the beginning. Then a consistent linear method on grids converges if and only if it is stable. It is the theorem of Peter Lax and Robert Richtmyer.
 :::
 
 ::drills echo
@@ -197,7 +205,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To test a procedure, let it work where nothing should happen. What it produces there is its own.
 - The error of one step and the fate of an error are two questions. A good answer to the first says nothing about the second.
 - A recursion with constant coefficients is governed by the zeros of one polynomial. Outside the unit circle they explode, inside they die out, and on the circle everything depends on whether they are simple.
-- If smaller steps make things worse from the start, look for an instability and not for rounding.
+- If smaller steps make things worse, it can be an instability or the rounding. Look at the zeros, and calculate again with more digits.
 :::
 
 ## Problems

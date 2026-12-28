@@ -43,6 +43,14 @@ def test_a_certificate_on_mathlib_alone_asks_nothing_of_lean(tree, monkeypatch):
     assert lo.problems(tree / "lean", [("Arche.C", "Arche.C.t")]) == ([], [])
 
 
+def test_too_many_files_for_one_process_are_asked_in_halves(tree, monkeypatch):
+    full = "failed to allocate after mapping it failed: Cannot allocate memory"
+    monkeypatch.setattr(lo, "together", lambda lean, some: ([full], []) if len(some) > 2 else ([], [f"{len(some)}"]))
+    assert lo.examine(tree / "lean", [("m", str(i)) for i in range(5)]) == ([], ["2", "1", "2"])
+    monkeypatch.setattr(lo, "together", lambda lean, some: ([full], []))
+    assert lo.examine(tree / "lean", [("m", "a")]) == ([full], [])
+
+
 def said(judgement="accepted", **kernels):
     return json.dumps({"judgement": judgement, "report": {
         "kernel_reports": {k: {"judgement": v, "output": k} for k, v in kernels.items()},

@@ -142,6 +142,16 @@ def problems(lean: Path, certificates: list[tuple[str, str]], at_once: int = 40)
 
 
 def examine(lean: Path, certificates: list[tuple[str, str]]) -> tuple[list[str], list[str]]:
+    """Objections and notes on some certificates; in two halves if they import more files than one process may map."""
+    bad, notes = together(lean, certificates)
+    if len(certificates) > 1 and any("Cannot allocate memory" in b for b in bad):
+        half = len(certificates) // 2
+        (bad, notes), (more, said) = examine(lean, certificates[:half]), examine(lean, certificates[half:])
+        return bad + more, notes + said
+    return bad, notes
+
+
+def together(lean: Path, certificates: list[tuple[str, str]]) -> tuple[list[str], list[str]]:
     modules, names = sorted({m for m, _ in certificates}), sorted({d for _, d in certificates})
     with tempfile.TemporaryDirectory() as folder:
         ask, export = Path(folder) / "ask.lean", Path(folder) / "export.ndjson"

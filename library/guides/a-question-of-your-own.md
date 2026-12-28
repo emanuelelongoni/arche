@@ -6,7 +6,7 @@ status: draft
 ---
 The number 9 is $4+5$, and it is also $2+3+4$. The number 15 is $7+8$, and $4+5+6$, and $1+2+3+4+5$. With 8 it does not go at all.
 
-Nobody has asked you anything yet. That is how most mathematics begins: with something one can play with, and without a question. This page takes an hour or an evening, with paper. What you find is yours, and whether somebody found it before does not matter today.
+Nobody has asked you anything yet. Much mathematics begins like that: with something one can play with, and without a question. Take an hour or an evening, and paper. What you find is yours, and whether somebody found it before does not matter today.
 
 ## Play
 

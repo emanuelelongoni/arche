@@ -1,7 +1,7 @@
 ---
 id: guide.reading-a-proof
 title: How to read a proof
-purpose: Two questions to ask at every line, tried on three short proofs
+purpose: Two questions to ask at every line, tried on two short proofs
 status: draft
 ---
 Here is a statement about whole numbers, and an argument for it.
@@ -50,7 +50,7 @@ By line 3 the product is $3k$ for some whole number $k$. By line 2 it is even. I
 What made it work is that the only positive common factor of 2 and 3 is 1. Whenever two numbers are like that and both divide a number, their product divides it. The numbers 4 and 6 are not like that.
 :::
 
-You stopped at a line and found its reason, which the page had left out. That is the whole skill. At every line, before you go on, put two questions to it.
+You stopped at a line and found its reason, which the page had left out. That is the skill. At every line, before you go on, put two questions to it.
 
 **Where does it come from?** From the line before, from an earlier one, from what was assumed, from a definition, or from a fact known before. Name it. “From lines 2 and 3, because the only positive common factor of 2 and 3 is 1” is an answer.
 

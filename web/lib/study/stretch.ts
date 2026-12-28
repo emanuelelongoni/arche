@@ -3,7 +3,7 @@
 // from it, with something close to it from another subject, and something far away. No page and no browser is needed here.
 import type { Logged } from "./drilled";
 import type { Belief } from "./known";
-import { asked, drawn, eased, holds, inStretch, partsOf, readingOf, say, walked, type Kind, type NextData, type Said, type Stretch } from "./next.ts";
+import { asked, drawn, eased, holds, inStretch, onLast, partsOf, readingOf, say, walked, type Kind, type NextData, type Said, type Stretch } from "./next.ts";
 import { EVERYTHING, inquiry, legs, wayOf, wayTo } from "./way.ts";
 
 /** Readings for each part. Twelve in all are about three weeks for somebody who reads one on most days. */
@@ -153,6 +153,8 @@ function mixed(d: NextData, b: Belief, lacks: (i: number) => boolean, log: Logge
 
 /** Lays out the next weeks. */
 export function compose(d: NextData, b: Belief, log: Logged[], s: Said, now: number, mix = MIX): Stretch {
+  // The last stretch to an entry has no readings, and nothing else shall come between.
+  if (onLast(d, b, log, s, now)) return { at: now, parts: [] };
   const has = walked(d, b, log, wayOf(s.way));
   const lacks = (i: number) => !has(i) && !((s.later[d.readings[i].id] ?? 0) > now);
   const way = s.goal && s.goal !== EVERYTHING ? onward(d, lacks, s) : [];

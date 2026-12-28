@@ -1,0 +1,66 @@
+id: ana.sphere.great-circles.proof
+kind: proof
+cluster: ana-sphere
+status: draft
+title: The factor is a value on the equator
+gist: The factor of each order is the value of the pattern around the axis on the equator, which is zero for odd
+  orders only.
+body: |-
+  *The idea*
+
+  Averaging over great circles is a rule that treats all places and directions alike. At the pole it takes the average over the equator, where the pattern around the axis is constant.
+
+  *The argument*
+
+  *Step 1.* $M$ is a rule as in part (b) of [[ana.sphere.one-factor]], and its factor $\lambda_l$ is $0$ exactly for odd $l$. A turn $g$ carries the great circle that belongs to $x$ to the one that belongs to $gx$, and it keeps averages. So $M$ respects turns. We have $|Mf|\le\max|f|$. For $x'$ near $x$ there is a turn $g$ with $gx=x'$ that moves every point by at most $|x'-x|$. As $f$ is uniformly continuous, $Mf$ is continuous. The factor is $(MZ_l)(N)$, the value of $Z_l$ on the equator. By [[ana.sphere.axis]] it is $0$ for odd $l$ and not $0$ for even $l$.
+
+  *Step 2.* If $f(-x)=-f(x)$ for all $x$, then $Mf=0$. A great circle contains with $y$ also $-y$, so the values cancel.
+
+  *Step 3.* If $Mf=0$, then $f(-x)=-f(x)$ for all $x$. Let $h(x)=\frac12(f(x)+f(-x))$. We show that $h$ is perpendicular to every pattern $p$. If the order $l$ is odd, then $p(-x)=-p(x)$ and $h(-x)=h(x)$, so $\int_Sh\,\overline p\,d\sigma=0$. If $l$ is even, then $p(-x)=p(x)$, and so $\int_Sh\,\overline p\,d\sigma=\int_Sf\,\overline p\,d\sigma$. This is $0$ by [[ana.sphere.one-factor]], since $\lambda_l\ne0$. So $h=0$ by [[ana.sphere.families]].
+
+  *Step 4.* Part (b) holds. The function $f=f_1-f_2$ satisfies $f(-x)=f(x)$, and by the third step $f(-x)=-f(x)$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+proves: ana.sphere.great-circles
+requires:
+- atom: ana.sphere.one-factor
+  capability: apply
+  reason: Decide from the factors which functions are sent to $0$.
+- atom: ana.sphere.axis
+  capability: apply
+  reason: Read off the value of $Z_l$ on the equator.
+- atom: ana.sphere.families
+  capability: apply
+  reason: Conclude that a function without any share is $0$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $M$ is a rule as in part (b) of [[ana.sphere.one-factor]], and its factor $\lambda_l$ is $0$ exactly for
+    odd $l$.
+  title: The factors
+- id: s2
+  output: If $f(-x)=-f(x)$ for all $x$, then $Mf=0$.
+  title: One direction
+  after:
+  - s1
+- id: s3
+  output: If $Mf=0$, then $f(-x)=-f(x)$ for all $x$.
+  title: The other direction
+  after:
+  - s1
+- id: s4
+  output: Part (b) holds.
+  title: Two functions
+  after:
+  - s3
+hypotheses:
+- hypothesis: $f$ is continuous
+  used_in:
+  - s1
+  - s3

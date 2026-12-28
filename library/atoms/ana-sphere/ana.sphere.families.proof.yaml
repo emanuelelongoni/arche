@@ -1,0 +1,86 @@
+id: ana.sphere.families.proof
+kind: proof
+cluster: ana-sphere
+status: draft
+title: Multiplying by the square of the distance, and its counterpart
+gist: For a suitable scalar product on polynomials the Laplace operator is the counterpart of multiplication by
+  |x|².
+body: |-
+  *The idea*
+
+  Being harmonic should mean being perpendicular to all multiples of $|x|^2$. There is a scalar product for which this is true.
+
+  *The argument*
+
+  *Step 1.* On $\mathcal P_l$ there is a scalar product with $\langle|x|^2p,q\rangle=\langle p,\Delta q\rangle$ for $p\in\mathcal P_{l-2}$, $q\in\mathcal P_l$ and $l\ge2$. For $\alpha=(a,b,c)$ write $x^\alpha=x^ay^bz^c$ and $\alpha!=a!\,b!\,c!$. Let different monomials be perpendicular, and $\langle x^\alpha,x^\alpha\rangle=\alpha!$. It is enough to test the equation for monomials and for one variable at a time. Both $\langle x^2\cdot x^\beta,x^\alpha\rangle$ and $\langle x^\beta,\partial_x^2x^\alpha\rangle$ are $0$ unless $\alpha=\beta+(2,0,0)$. In this case the first is $\alpha!$, and the second is $a(a-1)\,\beta!=\alpha!$. The variables $y$ and $z$ are treated in the same way.
+
+  *Step 2.* For $l\ge2$ the space $\mathcal P_l$ is the direct sum of $H_l$ and $|x|^2\mathcal P_{l-2}$. A polynomial $q\in\mathcal P_l$ is perpendicular to $|x|^2\mathcal P_{l-2}$ exactly if $\langle p,\Delta q\rangle=0$ for all $p\in\mathcal P_{l-2}$. As $\Delta q$ is itself in $\mathcal P_{l-2}$, this says $\Delta q=0$. So $H_l$ is the set of all vectors perpendicular to the subspace $|x|^2\mathcal P_{l-2}$.
+
+  *Step 3.* Part (a) holds. For $l\le1$ we have $\mathcal P_l=H_l$. For $l\ge2$ write $p=p_l+|x|^2q$ with $p_l\in H_l$ and $q\in\mathcal P_{l-2}$. Both are determined by $p$, because the sum is direct and one can divide by $|x|^2$. Go on with $q$.
+
+  *Step 4.* Part (b) holds. A monomial of degree $l$ is given by $a,b\ge0$ with $a+b\le l$, so $\dim\mathcal P_l=\frac{(l+1)(l+2)}2$. Multiplication by $|x|^2$ is injective. So for $l\ge2$
+  $$\dim H_l=\frac{(l+1)(l+2)}2-\frac{(l-1)l}2=2l+1.$$
+  For $l=0$ and $l=1$ the dimensions are $1$ and $3$.
+
+  *Step 5.* Finite sums of patterns come uniformly close to every continuous function on $S$. The polynomials in $x,y,z$ with complex coefficients contain the constants, sums, products and complex conjugates, and the coordinates distinguish any two points. So by [[top.compact.stone-weierstrass]] there is a polynomial $F$ with $|f-F|\le\varepsilon$ on $S$. It is a sum of homogeneous polynomials. Apply (a) to each of them, and use $|x|^2=1$ on $S$. This makes $F$ a sum of patterns.
+
+  *Step 6.* If $\int_Sf\,\overline p\,d\sigma=0$ for all patterns $p$, then $f=0$. Let $F$ be a finite sum of patterns with $|f-F|\le\varepsilon$. Then $\int_S|f|^2d\sigma=\int_Sf\,(\overline f-\overline F)\,d\sigma\le\varepsilon\int_S|f|\,d\sigma$. This holds for every $\varepsilon>0$, so $\int_S|f|^2d\sigma=0$. As $f$ is continuous and every open subset of $S$ that is not empty has a positive area, $f=0$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+proves: ana.sphere.families
+requires:
+- atom: ana.sphere.pattern
+  capability: apply
+  reason: Use that a homogeneous polynomial is determined on the sphere.
+- atom: lin.nearest.projection
+  capability: apply
+  reason: Split a space of finite dimension into a subspace and what is perpendicular to it.
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Approximate a continuous function on the sphere by polynomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: On $\mathcal P_l$ there is a scalar product with $\langle|x|^2p,q\rangle=\langle p,\Delta q\rangle$ for
+    $p\in\mathcal P_{l-2}$, $q\in\mathcal P_l$ and $l\ge2$.
+  title: A scalar product
+- id: s2
+  output: For $l\ge2$ the space $\mathcal P_l$ is the direct sum of $H_l$ and $|x|^2\mathcal P_{l-2}$.
+  title: One factor is split off
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The decomposition
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Counting
+  after:
+  - s2
+- id: s5
+  output: Finite sums of patterns come uniformly close to every continuous function on $S$.
+  title: Close to every function
+  after:
+  - s3
+- id: s6
+  output: If $\int_Sf\,\overline p\,d\sigma=0$ for all patterns $p$, then $f=0$.
+  title: Nothing hides
+  after:
+  - s5
+hypotheses:
+- hypothesis: $p$ is homogeneous
+  used_in:
+  - s2
+  - s3
+- hypothesis: $f$ is continuous
+  used_in:
+  - s5
+  - s6

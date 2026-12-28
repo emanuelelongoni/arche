@@ -1,0 +1,38 @@
+id: ana.sphere.irreducible
+kind: statement
+cluster: ana-sphere
+status: draft
+title: The turns mix a whole family
+gist: No part of the family of order l is closed under all turns, so nobody can single out one pattern of it by
+  a rule that treats all directions alike.
+body: |-
+  Let $H_l$ be the space of the patterns of order $l$ on the unit sphere $S$, as in [[ana.sphere.pattern]].
+
+  (a) If a subspace $V\subseteq H_l$ satisfies $gV\subseteq V$ for all turns $g$, then $V=\{0\}$ or $V=H_l$.
+
+  (b) Let $A:H_l\to H_m$ be a linear map with $A(gp)=g(Ap)$ for all turns $g$ and all $p\in H_l$. If $l\ne m$, then $A=0$. If $l=m$, then there is $\lambda\in\mathbb C$ with $Ap=\lambda p$ for all $p$.
+
+  (c) Patterns of different orders are perpendicular: $\int_Sp\,\overline q\,d\sigma=0$ for $p\in H_l$, $q\in H_m$ and $l\ne m$.
+
+  (d) The pattern $Z_l$ of [[ana.sphere.axis]] is $P_l(z)$ on $S$, where $P_l$ is Legendre's polynomial.
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+requires:
+- atom: ana.sphere.families
+  capability: read
+  reason: Know the dimensions of the families.
+- atom: ana.approx.legendre
+  capability: read
+  reason: Know the polynomials $P_l$.
+- atom: ana.sphere.axis
+  capability: read
+  reason: Know the pattern $Z_l$.
+- atom: ana.sphere.pattern
+  capability: read
+  reason: Know how a turn moves a pattern.
+relations:
+- relation: same-idea-as
+  target: top.haar.su-two
+  reason: There the homogeneous polynomials in two complex variables are irreducible under the group SU(2).

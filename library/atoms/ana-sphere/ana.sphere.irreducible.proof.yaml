@@ -1,0 +1,100 @@
+id: ana.sphere.irreducible.proof
+kind: proof
+cluster: ana-sphere
+status: draft
+title: Average around an axis
+gist: Every family that is closed under turns contains the one pattern around the axis, and two perpendicular families
+  cannot both contain it.
+body: |-
+  *The idea*
+
+  Take any pattern of the family, turn a place where it is not $0$ to the pole, and average over all turns about the axis. What remains is the one pattern around the axis. So it lies in every part of the family that the turns do not leave.
+
+  *The argument*
+
+  For functions on $S$ let $(p,q)=\int_Sp\,\overline q\,d\sigma$. A turn changes no area, so $(gp,gq)=(p,q)$.
+
+  *Step 1.* If $V\ne\{0\}$ satisfies $gV\subseteq V$ for all turns, then $Z_l\in V$. Take $f\in V$ and a point $u\in S$ with $f(u)\ne0$. There is a turn $h$ with $hN=u$. The function $f_1=h^{-1}f$ is in $V$, and $f_1(N)=f(hN)\ne0$. Let $t_\varphi$ be the turn about the $z$-axis by the angle $\varphi$, and
+  $$f_2=\frac1{2\pi}\int_0^{2\pi}t_\varphi f_1\,d\varphi.$$
+  The integral is a limit of sums of elements of $V$, and a subspace of finite dimension is closed. So $f_2\in V$. It is unchanged by all $t_\varphi$, and $f_2(N)=f_1(N)\ne0$. By [[ana.sphere.axis]] it is a multiple of $Z_l$, and not $0$.
+
+  *Step 2.* Part (a) holds. Let $V^\perp$ be the set of the $q\in H_l$ with $(p,q)=0$ for all $p\in V$. It is also closed under turns, since $(p,gq)=(g^{-1}p,q)$. If $V$ were neither $\{0\}$ nor $H_l$, then $V$ and $V^\perp$ would both be different from $\{0\}$. By the first step both would contain $Z_l$, and $(Z_l,Z_l)=0$ is impossible.
+
+  *Step 3.* Part (b) holds. Let $A\ne0$. The kernel of $A$ is closed under turns and is not $H_l$, so it is $\{0\}$. The image is closed under turns and is not $\{0\}$, so it is $H_m$. So $2l+1=2m+1$ by [[ana.sphere.families]], and $l=m$. In this case $A$ has an eigenvalue $\lambda$, because the numbers are complex. The set of the $p$ with $Ap=\lambda p$ is closed under turns and not $\{0\}$, so it is $H_l$.
+
+  *Step 4.* Part (c) holds. For $p\in H_l$ let $Ap$ be the orthogonal projection of $p$ to $H_m$, that is, the element of $H_m$ with $(Ap,q)=(p,q)$ for all $q\in H_m$. Then $(A(gp),q)=(p,g^{-1}q)=(Ap,g^{-1}q)=(g(Ap),q)$. So $A$ respects turns, and for $l\ne m$ it is $0$.
+
+  *Step 5.* Part (d) holds. Put $x^2+y^2=1-z^2$. So $Z_l=R_l(z)$ on $S$ with a polynomial $R_l$ of degree at most $l$ with real coefficients and $R_l(1)=1$. By [[ana.sphere.slices]] and (c) $2\pi\int_{-1}^1R_l(t)R_m(t)\,dt=0$ for $l\ne m$. So $R_0,\ldots,R_{l-1}$ are independent. They span the space of the polynomials of a degree below $l$, and $R_l$ is perpendicular to this space. By [[ana.approx.legendre]] the same is true of $P_l$. In the space of the polynomials of degree at most $l$ the vectors that are perpendicular to all of lower degree form a line. So $R_l$ is a multiple of $P_l$, and $R_l(1)=1=P_l(1)$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+proves: ana.sphere.irreducible
+requires:
+- atom: ana.sphere.axis
+  capability: apply
+  reason: Use that only one pattern around the axis exists in each order.
+- atom: ana.sphere.families
+  capability: apply
+  reason: Compare the dimensions of two families.
+- atom: ana.sphere.slices
+  capability: apply
+  reason: Turn an integral over the sphere into one over the height.
+- atom: ana.approx.legendre
+  capability: apply
+  reason: Recognise the polynomials that are perpendicular to all of lower degree.
+- atom: lin.nearest.projection
+  capability: apply
+  reason: Project one family onto another.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $V\ne\{0\}$ satisfies $gV\subseteq V$ for all turns, then $Z_l\in V$.
+  title: The pattern around the axis lies in every part
+- id: s2
+  output: Part (a) holds.
+  title: There is only one part
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Maps that respect turns
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Different orders are perpendicular
+  after:
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: Legendre's polynomials
+  after:
+  - s4
+hypotheses:
+- hypothesis: $V$ is closed under all turns
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A$ respects all turns
+  used_in:
+  - s3
+- hypothesis: The numbers are complex
+  used_in:
+  - s3
+  note: An eigenvalue of $A$ is used.
+techniques:
+- atom: tech.average-over-the-group
+  citation: A function of the family is averaged over the turns about the axis. The average stays in the family
+    and is unchanged by these turns.
+  span:
+  - s1
+- atom: tech.commute-with-an-irreducible-action
+  citation: The kernel, the image and the eigenspace of the map are closed under turns, so each of them is $0$ or
+    everything.
+  span:
+  - s3

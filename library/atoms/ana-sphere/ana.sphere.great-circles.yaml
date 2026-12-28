@@ -1,0 +1,21 @@
+id: ana.sphere.great-circles
+kind: statement
+cluster: ana-sphere
+status: draft
+title: What the averages over great circles see
+gist: Averages over all great circles determine the part of a function that is the same at opposite points, and
+  nothing else.
+body: |-
+  Let $S$ be the unit sphere in $\mathbb R^3$ and $f:S\to\mathbb C$ continuous. For $x\in S$ let $(Mf)(x)$ be the average of $f$ over the great circle of all $y\in S$ with $y\cdot x=0$.
+
+  (a) $Mf=0$ if and only if $f(-x)=-f(x)$ for all $x\in S$.
+
+  (b) So if $f_1$ and $f_2$ are continuous, $f_i(-x)=f_i(x)$ for all $x$, and both have the same average over each great circle, then $f_1=f_2$.
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+requires:
+- atom: ana.sphere.one-factor
+  capability: read
+  reason: Know the factors of a rule on the sphere.

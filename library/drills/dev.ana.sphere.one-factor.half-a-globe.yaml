@@ -1,0 +1,193 @@
+owner: dev.ana.sphere.one-factor.half-a-globe
+piles:
+- name: families
+  title: Count and recognise
+  show: 2
+  place: after the theorem on the families
+  note: '*Two views of one thing.* A polynomial lives in space, a pattern on the sphere. Different polynomials can be the same function there. Before you count, ask where the equation of the sphere comes in.'
+  items:
+  - id: dev.ana.sphere.one-factor.half-a-globe/how-many-functions
+    marks:
+      purpose: count-patterns
+      capability: apply
+      about: [ana.sphere.families]
+      needs: []
+      world: the sphere
+      load: 2
+      belief: Independent polynomials are independent functions on the sphere.
+    form: numbers
+    question: How many independent complex functions on the unit sphere in space are there of the following kinds?
+    rows:
+    - given by polynomials in $x, y, z$ of degree at most $2$
+    - given by polynomials in $x, y, z$ whose terms all have degree $4$
+    - given by polynomials $p$ whose terms all have degree $4$, with $\Delta p = 0$
+    answer:
+    - 9
+    - 15
+    - 9
+    explanation: 'There are ten products of degree at most $2$, but $x^2 + y^2 + z^2 = 1$ on the sphere. So $1 + 3 + 5 = 9$ remain. The products of degree $4$ alone are $15$, and they stay independent: a polynomial whose terms all have the degree $4$ is known from its values on the sphere. They consist of the orders $4$, $2$ and $0$, since $15 = 9 + 5 + 1$. The third number is $2 \cdot 4 + 1$.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.sphere.one-factor.half-a-globe/order-two
+    marks:
+      purpose: recognise-patterns
+      capability: recognise
+      about: [ana.sphere.pattern]
+      needs: []
+      world: polynomials
+      load: 1
+      belief: Every polynomial of degree 2 is a pattern of order 2.
+    form: choice
+    many: true
+    question: For which of these polynomials $p$ is $\frac{\partial^2p}{\partial x^2} + \frac{\partial^2p}{\partial y^2} + \frac{\partial^2p}{\partial z^2} = 0$?
+    options:
+    - $xy + yz$
+    - $z^2$
+    - $2z^2 - x^2 - y^2$
+    - $(x + iy)^2$
+    notes:
+    - ''
+    - The second derivative in $z$ is $2$, and the other two are $0$.
+    - ''
+    - ''
+    answer: [0, 2, 3]
+    explanation: Mixed products such as $xy$ have no second derivative in one variable. For squares the coefficients must add up to $0$. This is so for $2 - 1 - 1$, and for $(x + iy)^2 = x^2 - y^2 + 2ixy$. The square $z^2$ alone is not such a polynomial. On the sphere it is the constant $\frac13$ plus a pattern of order $2$.
+    lean: {status: open, scope: To be written.}
+- name: factors
+  title: What a rule must do
+  show: 2
+  place: after the tool with the window
+  note: '*Split first, then multiply.* A rule without favourites is easy to follow once the function is written as a sum of patterns. Which order does each piece have, and can a piece change its order?'
+  items:
+  - id: dev.ana.sphere.one-factor.half-a-globe/two-tests
+    marks:
+      purpose: apply-factors
+      capability: apply
+      about: [ana.sphere.one-factor]
+      needs: []
+      world: the sphere
+      load: 2
+      belief: A rule must be tested on every pattern of a family.
+    form: numbers
+    question: A linear rule $T$ sends continuous functions on the unit sphere to continuous functions, and it respects all turns of the sphere. It sends $1$ to $1$, $z$ to $\frac12z$ and $xy$ to $\frac13xy$. Let $f = 3 + 4x + 6(x^2 - y^2)$. Find two values of $Tf$.
+    rows:
+    - at $(1, 0, 0)$
+    - at $(0, 1, 0)$
+    answer:
+    - 7
+    - 1
+    explanation: The pattern $x$ is in the family of $z$, and $x^2 - y^2$ is in the family of $xy$. So $Tf = 3 + 2x + 2(x^2 - y^2)$. The values are $3 + 2 + 2$ and $3 + 0 - 2$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.sphere.one-factor.half-a-globe/new-order
+    marks:
+      purpose: nothing-new-from-a-rule
+      capability: recognise
+      about: [ana.sphere.one-factor]
+      needs: []
+      world: the sphere
+      load: 2
+      belief: A rule that treats all places alike may turn one kind of pattern into another.
+    form: yesno
+    question: Is there a linear rule that sends continuous functions on the unit sphere to continuous functions, respects all turns of the sphere, and sends the function $z^2$ to the function $z$?
+    answer: false
+    explanation: On the sphere $z^2 = \frac13 + \frac13(3z^2 - 1)$, a constant plus a pattern of order $2$. The rule multiplies each of the two by a number. So the result has the same value at opposite places, and $z$ has not.
+    lean: {status: open, scope: To be written.}
+- name: circles
+  title: All the way round
+  show: 2
+  place: after the theorem on great circles
+  note: '*Opposite places decide.* Look first at what the function does at two opposite places. Then calculate only where this does not answer the question.'
+  items:
+  - id: dev.ana.sphere.one-factor.half-a-globe/hidden-from-circles
+    marks:
+      purpose: odd-functions-hide
+      capability: recognise
+      about: [ana.sphere.great-circles]
+      needs: []
+      world: the sphere
+      load: 1
+      belief: If a function has both signs in equal amounts, its averages over great circles are zero.
+    form: choice
+    many: true
+    question: Which of these functions on the unit sphere have the average $0$ over every great circle?
+    options:
+    - $x + 2y$
+    - $xy$
+    - $xyz$
+    - $z^3 - z$
+    notes:
+    - ''
+    - Try the great circle in the plane $x = y$.
+    - ''
+    - ''
+    answer: [0, 2, 3]
+    explanation: 'These are the functions with $f(-x) = -f(x)$, and all terms of odd degree have this property. The function $xy$ has equal values at opposite places. On the great circle in the plane $x = y$ it is never negative, and not always $0$.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.sphere.one-factor.half-a-globe/two-circles
+    marks:
+      purpose: factor-on-a-circle
+      capability: apply
+      about: [ana.sphere.great-circles]
+      needs: []
+      world: the sphere
+      load: 2
+      belief: The average over a circle says nothing about the value at its pole.
+    form: numbers
+    question: Let $f = 3z^2 - 1$ on the unit sphere. Find the average of $f$ over two great circles.
+    rows:
+    - over the equator $z = 0$
+    - over a great circle through the north pole
+    answer:
+    - -1
+    - 1/2
+    explanation: On the equator $f$ is $-1$ everywhere. On a circle through the pole $z = \cos t$, and the average of $\cos^2t$ is $\frac12$. So the average of $f$ is $\frac12$. Both times it is $-\frac12$ times the value of $f$ a quarter of the way round from the circle, at $(0, 0, 1)$, where $f = 2$, and at a point of the equator, where $f = -1$.
+    lean: {status: open, scope: To be written.}
+- name: windows
+  title: What does a window miss?
+  show: 2
+  place: after the proof that no order is safe
+  note: '*Average over the height.* Slices of equal height have equal area. So the average over a window with its centre at the pole needs only an integral over $z$.'
+  items:
+  - id: dev.ana.sphere.one-factor.half-a-globe/average-height
+    marks:
+      purpose: average-over-a-cap
+      capability: apply
+      about: [ana.sphere.slices, ana.sphere.one-factor]
+      needs: []
+      world: the sphere
+      load: 2
+      belief: The average height of a half-sphere is less than one half, because there is more area near the equator.
+    form: numbers
+    question: Find the average of the height $z$, by area, over two parts of the unit sphere.
+    rows:
+    - over the half with $z \ge 0$
+    - over the cap with $z \ge \frac12$
+    answer:
+    - 1/2
+    - 3/4
+    explanation: Each slice of the sphere has an area in proportion to its height. So all heights count equally, and the average is the middle of the interval, from $0$ to $1$ or from $\frac12$ to $1$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.sphere.one-factor.half-a-globe/half-globes-miss
+    marks:
+      purpose: hidden-orders
+      capability: apply
+      about: [x.ana.sphere.half-globe, ana.sphere.one-factor]
+      needs: []
+      world: the sphere
+      load: 2
+      belief: A half-sphere sees every pattern that is not constant.
+    form: choice
+    many: true
+    question: Which of these functions on the unit sphere have the average $0$ over every half-sphere?
+    options:
+    - $xy$
+    - $z$
+    - $x^2 - z^2$
+    - $z^2$
+    notes:
+    - ''
+    - Look at the half with $z \ge 0$.
+    - ''
+    - This function is never negative.
+    answer: [0, 2]
+    explanation: A function with equal values at opposite places has the same average over each half-sphere as over the whole sphere. For $xy$ and $x^2 - z^2$ this is $0$, for $z^2$ it is $\frac13$. The function $z$ is positive on the half with $z > 0$.
+    lean: {status: open, scope: To be written.}

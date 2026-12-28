@@ -1,0 +1,25 @@
+id: ana.sphere.families
+kind: statement
+cluster: ana-sphere
+status: draft
+title: The families of patterns have 1, 3, 5, 7, … members
+gist: There are exactly 2l + 1 independent patterns of order l, and sums of patterns come uniformly close to every
+  continuous function on the sphere.
+body: |-
+  Let $\mathcal P_l$ and $H_l$ be as in [[ana.sphere.pattern]], and let $\sigma$ be the area on the unit sphere $S$ of $\mathbb R^3$.
+
+  (a) Every $p\in\mathcal P_l$ can be written in exactly one way as
+  $$p=p_l+|x|^2p_{l-2}+|x|^4p_{l-4}+\cdots$$
+  with $p_k\in H_k$, where the last index is $0$ or $1$.
+
+  (b) $\dim H_l=2l+1$.
+
+  (c) For every continuous $f:S\to\mathbb C$ and every $\varepsilon>0$ there is a finite sum $F$ of patterns with $|f-F|\le\varepsilon$ on $S$. If $\int_Sf\,\overline p\,d\sigma=0$ for all patterns $p$ of all orders, then $f=0$.
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+requires:
+- atom: ana.sphere.pattern
+  capability: read
+  reason: The spaces $H_l$ are counted here.

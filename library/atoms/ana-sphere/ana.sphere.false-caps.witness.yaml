@@ -1,0 +1,34 @@
+id: ana.sphere.false-caps.witness
+kind: witness
+cluster: ana-sphere
+status: draft
+title: A pattern of order 3 and a cap of 63 degrees
+gist: The factor of a cap for the order 3 changes its sign, and at one size it is zero.
+body: |-
+  Let $c=\frac1{\sqrt5}$, and $f(x,y,z)=5z^3-3z$ on $S$. This is a continuous function and not $0$, since $f(0,0,1)=2$.
+
+  *Every cap has the average zero*
+
+  Let $k(t)=1$ for $t\ge c$ and $k(t)=0$ for $t<c$. Then $\int_{K(x)}f\,d\sigma=(Tf)(x)$ with the rule $T$ of [[ana.sphere.one-factor]], part (c). On $S$ the function $f$ is $2Z_3$, because $z^3-\frac32z(1-z^2)=\frac12(5z^3-3z)$. So $f$ is a pattern of order $3$, and $Tf=\lambda_3f$ with
+  $$\lambda_3=2\pi\int_c^1\frac{5t^3-3t}2\,dt=\frac\pi4\,(1-c^2)(5c^2-1)=0.$$
+
+  *What is true*
+
+  For a given $c$ the averages see every continuous function if and only if $\int_c^1P_l(t)\,dt\ne0$ for all $l\ge0$. This is part (b) of [[ana.sphere.one-factor]]: if one of these integrals is $0$, all patterns of the order $l$ are missed. The cap here reaches down to the angle $\arccos\frac1{\sqrt5}$ from its centre, about $63.4^\circ$.
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+refutes: ana.sphere.false-caps
+requires:
+- atom: ana.sphere.one-factor
+  capability: apply
+  reason: Compute the factor of a cap for the patterns of order 3.
+- atom: ana.sphere.axis
+  capability: apply
+  reason: Know the pattern of order 3 around the axis.
+parts:
+- id: every-cap-has-the-average-zero
+  title: Every cap has the average zero
+- id: what-is-true
+  title: What is true

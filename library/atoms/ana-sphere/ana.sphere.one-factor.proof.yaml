@@ -1,0 +1,80 @@
+id: ana.sphere.one-factor.proof
+kind: proof
+cluster: ana-sphere
+status: draft
+title: Project the result to each family
+gist: The part of Tp in another family is the value of a map that respects turns, so it is zero.
+body: |-
+  *The idea*
+
+  $Tp$ is a continuous function, and a continuous function is known from its shares in all families. Each share depends on $p$ through a map that respects turns, and there are few of these.
+
+  *The argument*
+
+  Let $(f,h)=\int_Sf\,\overline h\,d\sigma$.
+
+  *Step 1.* Part (a) holds. For $p\in H_l$ and $m\ge0$ let $A_mp$ be the element of $H_m$ with $(A_mp,q)=(Tp,q)$ for all $q\in H_m$. As $T$ respects turns, so does $A_m$: $(A_m(gp),q)=(Tp,g^{-1}q)=(A_mp,g^{-1}q)=(g(A_mp),q)$. By [[ana.sphere.irreducible]] $A_m=0$ for $m\ne l$, and $A_lp=\lambda_lp$. So $Tp-\lambda_lp$ is perpendicular to all patterns of all orders. By [[ana.sphere.families]] it is $0$. Put $p=Z_l$ and look at the point $N$, where $Z_l(N)=1$.
+
+  *Step 2.* Part (b) holds. By [[ana.sphere.families]] every $f\in C(S)$ is a uniform limit of finite sums $F_j$ of patterns. By (a) the numbers $\lambda_l$ determine $TF_j$, and $TF_j\to Tf$. On patterns two rules commute, so they commute on all functions. Let $q\in H_l$. As patterns of different orders are perpendicular, $(TF_j,q)=\lambda_l(F_j,q)$, and in the limit $(Tf,q)=\lambda_l(f,q)$. Again by [[ana.sphere.families]] $Tf=0$ if and only if $\lambda_l(f,q)=0$ for all $l$ and all $q\in H_l$.
+
+  *Step 3.* The rule in (c) is a rule as in (b). By [[ana.sphere.slices]] $\int_S|k(x\cdot y)|\,d\sigma(y)=2\pi\int_{-1}^1|k|$. So the integral exists, and $|(Tf)(x)|\le C\|f\|$ with $C=2\pi\int_{-1}^1|k|$. A turn $g$ changes no area, so
+  $$(Tf)(gx)=\int_Sk(gx\cdot gy)\,f(gy)\,d\sigma(y)=\int_Sk(x\cdot y)\,f(gy)\,d\sigma(y).$$
+  This says that $T$ respects turns. It also shows that $Tf$ is continuous: if $x'$ is near $x$, there is a turn $g$ with $gx=x'$ that moves every point of $S$ by at most $|x'-x|$. So $|(Tf)(x')-(Tf)(x)|\le C\max_y|f(gy)-f(y)|$, and this is small because $f$ is uniformly continuous.
+
+  *Step 4.* The formula in (c) holds. By (a), by $Z_l=P_l(z)$ on $S$ and by [[ana.sphere.slices]]
+  $$\lambda_l=(TZ_l)(N)=\int_Sk(y_3)\,P_l(y_3)\,d\sigma(y)=2\pi\int_{-1}^1k(t)\,P_l(t)\,dt.\ \blacksquare$$
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+proves: ana.sphere.one-factor
+requires:
+- atom: ana.sphere.irreducible
+  capability: apply
+  reason: Apply the statement on maps between two families that respect turns.
+- atom: ana.sphere.families
+  capability: apply
+  reason: Conclude that a continuous function without any share is $0$.
+- atom: ana.sphere.slices
+  capability: apply
+  reason: Compute an integral that depends only on the height.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One factor for each family
+- id: s2
+  output: Part (b) holds.
+  title: Bounded rules
+  after:
+  - s1
+- id: s3
+  output: The rule in (c) is a rule as in (b).
+  title: A weight that depends on the distance
+- id: s4
+  output: The formula in (c) holds.
+  title: The formula
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $T(gf)=g(Tf)$ for all turns $g$
+  used_in:
+  - s1
+- hypothesis: $\|Tf\|\le C\|f\|$
+  used_in:
+  - s2
+  note: Part (a) does not need it.
+- hypothesis: $\int_{-1}^1|k|<\infty$
+  used_in:
+  - s3
+techniques:
+- atom: tech.commute-with-an-irreducible-action
+  citation: The projections of $Tp$ to the families are maps that respect turns. So they are $0$, or a number times
+    $p$.
+  span:
+  - s1

@@ -1,0 +1,37 @@
+id: ana.sphere.one-factor
+kind: statement
+cluster: ana-sphere
+status: draft
+title: A rule that treats all places and directions alike
+gist: Such a rule on the sphere multiplies every pattern of one order by the same number, and the number is seen
+  at one point.
+body: |-
+  Let $S$ be the unit sphere in $\mathbb R^3$, let $C(S)$ be the space of the continuous functions $S\to\mathbb C$, and $\|f\|=\max|f|$. Let $T:C(S)\to C(S)$ be a linear map with $T(gf)=g(Tf)$ for all turns $g$. Let $H_l$, $Z_l$ and $N$ be as in [[ana.sphere.axis]].
+
+  (a) For each $l\ge0$ there is a number $\lambda_l$ with $Tp=\lambda_lp$ for all $p\in H_l$. It is $\lambda_l=(TZ_l)(N)$.
+
+  (b) Suppose also that $\|Tf\|\le C\|f\|$ for all $f$, with a number $C$. Then the numbers $\lambda_l$ determine $T$. Any two rules of this kind commute. And $Tf=0$ if and only if $\int_Sf\,\overline p\,d\sigma=0$ for all $p\in H_l$ and all $l$ with $\lambda_l\ne0$.
+
+  (c) Let $k:[-1,1]\to\mathbb C$ be a Borel function with $\int_{-1}^1|k(t)|\,dt<\infty$. Then
+  $$(Tf)(x)=\int_Sk(x\cdot y)\,f(y)\,d\sigma(y)$$
+  is a rule as in (b), and $\displaystyle\lambda_l=2\pi\int_{-1}^1k(t)\,P_l(t)\,dt$ with Legendre's polynomial $P_l$.
+
+  Part (c) is the formula of Funk and Hecke.
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+requires:
+- atom: ana.sphere.irreducible
+  capability: read
+  reason: Know that turns mix each family.
+- atom: ana.sphere.axis
+  capability: read
+  reason: The factor is read off from the pattern $Z_l$.
+relations:
+- relation: same-idea-as
+  target: ana.waves.shift
+  reason: On the circle the pure waves are what every shift multiplies by a number.
+- relation: illuminates
+  target: ana.sphere.great-circles
+  reason: The average over great circles is such a rule.

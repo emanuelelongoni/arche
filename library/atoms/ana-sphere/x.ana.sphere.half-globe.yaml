@@ -1,0 +1,28 @@
+id: x.ana.sphere.half-globe
+kind: problem
+cluster: ana-sphere
+status: draft
+title: Every half carries the same
+gist: Paint is spread on a globe so that every half of it carries the same amount, and one asks how it can be spread.
+body: |-
+  Let $S$ be the unit sphere in $\mathbb R^3$, and let $f:S\to\mathbb R$ be continuous. For $x\in S$ let $A(x)$ be the integral of $f$ over the half-sphere of all $y\in S$ with $x\cdot y\ge0$.
+
+  Show that $A$ is constant if and only if $f(-x)=f(x)$ for all $x\in S$.
+
+  (One way uses the integrals $\int_0^1P_l(t)\,dt$ of Legendre's polynomials. Which of them are $0$?)
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+requires:
+- atom: ana.sphere.one-factor
+  capability: state
+  reason: Know the factors of a rule on the sphere.
+exercises:
+- atom: ana.sphere.one-factor
+  capability: apply
+- atom: ana.approx.legendre
+  capability: apply
+cue: hinted
+difficulty:
+- idea

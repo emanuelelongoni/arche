@@ -1,0 +1,18 @@
+id: ana.sphere.false-caps
+kind: refuted-claim
+cluster: ana-sphere
+status: draft
+title: Do small round windows see everything on the sphere?
+gist: A continuous function should be zero if its average over every cap of one fixed size, smaller than a half-sphere,
+  is zero.
+body: Let $S$ be the unit sphere in $\mathbb R^3$ and $0<c<1$. For $x\in S$ let $K(x)$ be the cap of all $y\in S$
+  with $x\cdot y\ge c$. Let $f:S\to\mathbb R$ be continuous with $\int_{K(x)}f\,d\sigma=0$ for all $x\in S$. Then
+  $f=0$.
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+requires:
+- atom: ana.sphere.one-factor
+  capability: read
+  reason: The averages over caps are a rule that treats all places alike.

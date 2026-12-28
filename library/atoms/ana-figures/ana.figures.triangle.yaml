@@ -1,0 +1,24 @@
+id: ana.figures.triangle
+kind: statement
+cluster: ana-figures
+status: draft
+title: Parallelograms and triangles miss nothing
+gist: A continuous function whose average under a triangle is zero in every position of the triangle is zero.
+body: |-
+  Let $D\subset\mathbb C$ be a parallelogram or a triangle with a positive area, and let $f:\mathbb C\to\mathbb C$ be continuous. If
+  $$\int_{\varphi(D)}f\,d\lambda=0$$
+  for all maps $\varphi(z)=uz+a$ with $|u|=1$ and $a\in\mathbb C$, then $f=0$.
+
+  In particular this holds for a square.
+source:
+  path: docs/commissions/trust-2026-12/14-ball-and-square.md
+  original: true
+references: []
+requires:
+- atom: ana.figures.sees
+  capability: read
+  reason: Know what it means that a figure misses nothing.
+relations:
+- relation: contrasts-with
+  target: ana.figures.false-disc
+  reason: A disc can miss a wave.

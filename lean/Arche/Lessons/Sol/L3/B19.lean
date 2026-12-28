@@ -571,7 +571,9 @@ theorem averageCyclesWitness :
       (∀ σ ∈ evens 4, σ ≠ 1 → cycles σ = 2 ∧ (σ.cycleType = {2, 2} ∨ σ.cycleType = {3})) ∧
       (∑ σ ∈ evens 4, (cycles σ : ℚ)) / (evens 4).card = 13 / 6 ∧
       (1 + 1 / 2 + 1 / 3 + 1 / 4 : ℚ) = 25 / 12 ∧ (13 / 6 : ℚ) ≠ 25 / 12) ∧
-    (∀ σ ∈ evens 1, cycles σ = 1) ∧
+    (evens 1 = Finset.univ ∧ evens 1 = {1} ∧ (∀ σ ∈ evens 1, cycles σ = 1) ∧
+      (∑ σ ∈ evens 1, (cycles σ : ℚ)) / (evens 1).card =
+        ∑ k ∈ Finset.range 1, 1 / ((k : ℚ) + 1)) ∧
     ¬ (∀ n, 2 ≤ n →
       (∑ σ ∈ evens n, (cycles σ : ℚ)) / (evens n).card =
         ∑ k ∈ Finset.range n, 1 / ((k : ℚ) + 1)) := by
@@ -605,10 +607,13 @@ theorem averageCyclesWitness :
         (∃ x y, x ≠ y ∧ σ = swap x y) ∧ cycles σ = 2 by decide) σ hσ, co, ?_, ?_, by norm_num⟩, ⟨by decide, by decide, by decide, by decide⟩,
     ⟨by decide, by decide, by norm_num⟩,
     ⟨c4, by decide, by decide, by decide, by decide, ?_, by norm_num, by norm_num⟩,
-    by decide, ?_⟩
+    ⟨by decide, by decide, by decide, ?_⟩, ?_⟩
   · rw [← Nat.cast_sum, so, co]; norm_num
   · rw [← Nat.cast_sum, sa, show Fintype.card (Perm (Fin 3)) = 6 by decide]; norm_num
   · rw [← Nat.cast_sum, s4, c4]; norm_num
+  · have s1 : ∑ σ ∈ evens 1, cycles σ = 1 := by decide
+    have c1 : (evens 1).card = 1 := by decide
+    rw [← Nat.cast_sum, s1, c1]; norm_num [Finset.sum_range_succ]
   · intro h
     have h3 := h 3 (by decide)
     rw [avg3] at h3

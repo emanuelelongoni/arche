@@ -526,9 +526,14 @@ theorem conjugacy21 :
     (∀ s : Perm (Fin 3), orderOf s = 2 ↔ s.IsSwap) ∧
     (∀ a b c : Fin 3, a ≠ b → a ≠ c → b ≠ c →
       swap a b * swap a c = [a, c, b].formPerm ∧ orderOf (swap a b * swap a c) = 3) ∧
-    (¬ ∃ s t : Perm (Fin 3), orderOf s = 2 ∧ orderOf t = 2 ∧ swap 0 1 = s * t) ∧
+    (∀ a b : Fin 3, a ≠ b →
+      ¬ ∃ s t : Perm (Fin 3), orderOf s = 2 ∧ orderOf t = 2 ∧ swap a b = s * t) ∧
+    (∀ s : Perm (Fin 2), orderOf s = 2 ↔ s = swap 0 1) ∧
+    swap (0 : Fin 2) 1 ^ 2 = 1 ∧
     (¬ ∃ s t : Perm (Fin 2), orderOf s = 2 ∧ orderOf t = 2 ∧ swap 0 1 = s * t) ∧
     -- (c) false
+    (∀ (G : Type*) [Group G] (s t : G), orderOf s = 2 → orderOf t = 2 → Commute s t →
+      (s * t) ^ 2 = 1 ∧ (orderOf (s * t) = 1 ∨ orderOf (s * t) = 2)) ∧
     (∀ n : ℕ, 4 ≤ n → ¬ ∀ σ : Perm (Fin n),
       ∃ s t : Perm (Fin n), orderOf s = 2 ∧ orderOf t = 2 ∧ Commute s t ∧ σ = s * t) ∧
     (∀ n : ℕ, 3 ≤ n → ∃ σ : Perm (Fin n), σ.cycleType = {3} ∧ orderOf σ = 3 ∧
@@ -547,8 +552,22 @@ theorem conjugacy21 :
     have := orderOf_dvd_of_pow_eq_one h
     rw [cyc_order (by omega) hn] at this
     omega
-  refine ⟨two_involutions, fun h => h3 (h _), ?_, ?_, h3, ?_, ?_, comm⟩
+  have h3' : ∀ a b : Fin 3, a ≠ b →
+      ¬ ∃ s t : Perm (Fin 3), orderOf s = 2 ∧ orderOf t = 2 ∧ swap a b = s * t := by
+    simp only [order_two]; decide
+  have prod : ∀ (G : Type _) [Group G] (s t : G), orderOf s = 2 → orderOf t = 2 → Commute s t →
+      (s * t) ^ 2 = 1 ∧ (orderOf (s * t) = 1 ∨ orderOf (s * t) = 2) := by
+    intro G _ s t hs ht hst
+    have h : (s * t) ^ 2 = 1 := by
+      have a := pow_orderOf_eq_one s
+      have b := pow_orderOf_eq_one t
+      rw [hs] at a
+      rw [ht] at b
+      rw [hst.mul_pow, a, b, one_mul]
+    exact ⟨h, (Nat.dvd_prime Nat.prime_two).mp (orderOf_dvd_of_pow_eq_one h)⟩
+  refine ⟨two_involutions, fun h => h3 (h _), ?_, ?_, h3', ?_, by decide, ?_, prod, ?_, comm⟩
   · simp only [order_two, IsSwap]; decide
+  · simp only [orderOf_eq_prime_iff]; decide
   · simp only [orderOf_eq_prime_iff]; decide
   · simp only [order_two]; decide
   · intro n hn h
@@ -651,21 +670,26 @@ lemma rot {X : Type*} [DecidableEq X] {k l : ℕ} (hk : 2 ≤ k) {a : Fin k → 
 /-- x.grp.permutations.cycles.04.solution -/
 theorem cycles04 :
     -- (a) false
-    (¬ ∀ a b : Fin 4 → Fin 4, Function.Injective a → Function.Injective b →
-      (List.ofFn a).formPerm = (List.ofFn b).formPerm → ∀ i, a i = b i) ∧
+    ((Function.Injective ![(0 : Fin 4), 2, 1, 3] ∧ Function.Injective ![(1 : Fin 4), 3, 0, 2] ∧
+        (List.ofFn ![(0 : Fin 4), 2, 1, 3]).formPerm =
+          (List.ofFn ![(1 : Fin 4), 3, 0, 2]).formPerm ∧
+        ![(0 : Fin 4), 2, 1, 3] 0 ≠ ![(1 : Fin 4), 3, 0, 2] 0) ∧
+      ¬ ∀ a b : Fin 4 → Fin 4, Function.Injective a → Function.Injective b →
+        (List.ofFn a).formPerm = (List.ofFn b).formPerm → ∀ i, a i = b i) ∧
     -- (b) true, on any set
     (∀ (X : Type*) [DecidableEq X] (k : ℕ) (_ : 2 ≤ k) (a b : Fin k → X),
       Function.Injective a → Function.Injective b →
       (List.ofFn a).formPerm = (List.ofFn b).formPerm →
       ∃ j : ℕ, ∀ i : Fin k, b i = a ⟨(i.val + j) % k, Nat.mod_lt _ (by omega)⟩) ∧
     -- (c) false
-    (¬ ∀ a b : Fin 2, [a].formPerm = [b].formPerm → a = b) ∧
+    (([(0 : Fin 2)].formPerm = [1].formPerm ∧ [(0 : Fin 2)].formPerm = 1 ∧ (0 : Fin 2) ≠ 1) ∧
+      ¬ ∀ a b : Fin 2, [a].formPerm = [b].formPerm → a = b) ∧
     -- (d) true, on any set
     (∀ (X : Type*) [DecidableEq X] (k l : ℕ) (_ : 2 ≤ k) (_ : 2 ≤ l) (a : Fin k → X)
       (b : Fin l → X), Function.Injective a → Function.Injective b →
       (List.ofFn a).formPerm = (List.ofFn b).formPerm → k = l) := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · intro h
+  · refine ⟨⟨by decide, by decide, by decide, by decide⟩, fun h => ?_⟩
     have := h ![0, 2, 1, 3] ![1, 3, 0, 2] (by decide) (by decide) (by decide) 0
     exact absurd this (by decide)
   · intro X _ k hk a b ha hb h
@@ -676,7 +700,7 @@ theorem cycles04 :
     rw [List.getElem?_eq_getElem (by simpa using Nat.mod_lt _ (by omega)),
       List.getElem?_eq_getElem (by simp)] at h1
     simpa using h1.symm
-  · intro h
+  · refine ⟨⟨by simp, by simp, by decide⟩, fun h => ?_⟩
     exact absurd (h 0 1 (by simp)) (by decide)
   · intro X _ k l hk _ a b ha hb h
     simpa using (rot hk ha hb h).perm.length_eq

@@ -428,21 +428,37 @@ end nine
 
 /-- `x.grp.actions.actions.10.solution`. The points `1,2,3` are `0,1,2`. -/
 theorem sol10 :
+    (∀ (G : Type u) (X : Type v) (Y : Type w) [Group G] [MulAction G X] (f : X → Y),
+      (fun x => f ((1 : G) • x)) = f) ∧
     (∀ (G : Type u) (X : Type v) (Y : Type w) [Group G] [MulAction G X] (f : X → Y) (g h : G),
       (fun x => (fun y => f (h • y)) (g • x)) = fun x => f ((h * g) • x)) ∧
+    (∀ (G : Type u) (X : Type v) (Y : Type w) [Group G] [MulAction G X],
+      (∀ f : X → Y, (fun x => f ((1 : G)⁻¹ • x)) = f) ∧
+      ∀ (f : X → Y) (g h : G),
+        (fun x => (fun y => f (h⁻¹ • y)) (g⁻¹ • x)) = fun x => f ((g * h)⁻¹ • x)) ∧
     (let f : Fin 3 → Fin 2 := fun x => if x = 0 then 1 else 0
      let g : Perm (Fin 3) := swap 0 1
      let h : Perm (Fin 3) := swap 0 2
      let act : Perm (Fin 3) → (Fin 3 → Fin 2) → (Fin 3 → Fin 2) := fun k φ x => φ (k • x)
-     act g (act h f) 2 = 1 ∧ act (g * h) f 2 = 0 ∧ act g (act h f) ≠ act (g * h) f) := by
-  refine ⟨?_, ?_⟩
+     (h * g) 2 = 0 ∧ (g * h) 2 = 1 ∧
+      act g (act h f) 2 = 1 ∧ act (g * h) f 2 = 0 ∧ act g (act h f) ≠ act (g * h) f) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro G X Y _ _ f
+    funext x
+    simp
   · intro G X Y _ _ f g h
     funext x
     simp [mul_smul]
+  · intro G X Y _ _
+    refine ⟨fun f => ?_, fun f g h => ?_⟩
+    · funext x
+      simp
+    · funext x
+      simp [mul_smul]
   · intro f g h act
     have h1 : act g (act h f) 2 = 1 := by decide
     have h2 : act (g * h) f 2 = 0 := by decide
-    refine ⟨h1, h2, fun e => ?_⟩
+    refine ⟨by decide, by decide, h1, h2, fun e => ?_⟩
     have := congrFun e 2
     rw [h1, h2] at this
     exact absurd this (by decide)

@@ -138,9 +138,12 @@ theorem cayley21 :
       (∀ i, Nat.card (G i) = n) → (∀ i j, Nonempty (G i ≃* G j) → i = j) →
       Finite ι ∧ Nat.card ι ≤ n.factorial.choose n ∧ Nat.card ι ≤ n ^ (n ^ 2)) ∧
     (Nat.factorial 3).choose 3 = 20 ∧ 3 ^ (3 ^ 2) = 19683 ∧
+    (∃ G : Type, ∃ _ : Group G, Nat.card G = 3) ∧
     (∀ (G H : Type u) [Group G] [Group H], Nat.card G = 3 → Nat.card H = 3 →
       Nonempty (G ≃* H)) := by
-  refine ⟨?_, by decide, by decide, ?_⟩
+  refine ⟨?_, by decide, by decide,
+    ⟨Multiplicative (ZMod 3), inferInstance, by
+      rw [Nat.card_eq_fintype_card]; rfl⟩, ?_⟩
   swap
   · intro G H _ _ hG hH
     have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩

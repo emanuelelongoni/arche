@@ -415,10 +415,10 @@ theorem cayley05 :
       {g : G | sign (Equiv.mulLeft g) = 1} = {1, a ^ 2, a ^ 4}) ∧
     ({g : Perm (Fin 3) | sign (Equiv.mulLeft g) = 1} = {1, c[0, 1, 2], c[0, 2, 1]} ∧
       {g : Perm (Fin 3) | sign (Equiv.mulLeft g) = 1} = (alternatingGroup (Fin 3) : Set _)) ∧
-    ({g : DihedralGroup 5 | sign (Equiv.mulLeft g) = 1} = Set.range DihedralGroup.r ∧
-      Nat.card (Set.range (DihedralGroup.r : ZMod 5 → DihedralGroup 5)) = 5) ∧
-    ({g : DihedralGroup 7 | sign (Equiv.mulLeft g) = 1} = Set.range DihedralGroup.r ∧
-      Nat.card (Set.range (DihedralGroup.r : ZMod 7 → DihedralGroup 7)) = 7) ∧
+    (∀ (n : ℕ) [NeZero n], Odd n →
+      {g : DihedralGroup n | sign (Equiv.mulLeft g) = 1} =
+        Set.range (DihedralGroup.r : ZMod n → DihedralGroup n) ∧
+      Nat.card (Set.range (DihedralGroup.r : ZMod n → DihedralGroup n)) = n) ∧
     (∀ (G : Type) [Group G] [Fintype G] [DecidableEq G] (m : ℕ), Odd m → Nat.card G = 2 * m →
       ∃ K : Subgroup G, (K : Set G) = {g | sign (Equiv.mulLeft g) = 1} ∧ K.index = 2) := by
   have s3card : Nat.card (Perm (Fin 3)) = 2 * 3 := by rw [Nat.card_eq_fintype_card]; rfl
@@ -434,7 +434,7 @@ theorem cayley05 :
       exact orderOf_dvd_iff_pow_eq_one.mp this
     · intro h
       exact (show Odd 3 by decide).of_dvd_nat (orderOf_dvd_of_pow_eq_one h)
-  refine ⟨?_, ⟨?_, ?_⟩, dihedral_odd 5 (by decide), dihedral_odd 7 (by decide), ?_⟩
+  refine ⟨?_, ⟨?_, ?_⟩, fun n _ hn => dihedral_odd n hn, ?_⟩
   · intro G _ _ _ a ha hG
     obtain ⟨_, _, _, _, h, _⟩ := cayley01 a ha hG
     exact h

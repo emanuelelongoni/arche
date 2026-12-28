@@ -1155,9 +1155,58 @@ theorem solution03 :
       ∀ N : Subgroup A4, N.Normal → x ∈ N → 9 ≤ Nat.card N ∧ Nat.card N = 12) ∧
     (∀ x : A5, x * x = 1 → x ≠ 1 →
       (∃ a b c d : Fin 5, [a, b, c, d].Nodup ∧ (x : Perm (Fin 5)) = swap a b * swap c d) ∧
-      ∀ i, (x : Perm (Fin 5)) i = i → x ∈ V i ∧ Nat.card (V i) = 4) := by
+      ∀ i, (x : Perm (Fin 5)) i = i → x ∈ V i ∧ Nat.card (V i) = 4) ∧
+    ((∀ g : A5, g ∈ V 4 ↔ g * g = 1 ∧ (g : Perm (Fin 5)) 4 = 4) ∧ Nat.card (V 4) = 4 ∧
+      (∀ a b : V 4, a * b = b * a) ∧
+      ∃ d : V 4, ((d : A5) : Perm (Fin 5)) = swap 0 1 * swap 2 3 ∧
+        (∀ x : V 4, x ∈ Subgroup.zpowers d ↔ x = 1 ∨ x = d) ∧
+        (Subgroup.zpowers d).Normal ∧ Nat.card (Subgroup.zpowers d) = 2 ∧
+        Subgroup.zpowers d ≠ ⊥ ∧ Subgroup.zpowers d ≠ ⊤ ∧ ¬ IsSimpleGroup (V 4)) := by
+  have witness : (∀ g : A5, g ∈ V 4 ↔ g * g = 1 ∧ (g : Perm (Fin 5)) 4 = 4) ∧
+      Nat.card (V 4) = 4 ∧ (∀ a b : V 4, a * b = b * a) ∧
+      ∃ d : V 4, ((d : A5) : Perm (Fin 5)) = swap 0 1 * swap 2 3 ∧
+        (∀ x : V 4, x ∈ Subgroup.zpowers d ↔ x = 1 ∨ x = d) ∧
+        (Subgroup.zpowers d).Normal ∧ Nat.card (Subgroup.zpowers d) = 2 ∧
+        Subgroup.zpowers d ≠ ⊥ ∧ Subgroup.zpowers d ≠ ⊤ ∧ ¬ IsSimpleGroup (V 4) := by
+    have comm : ∀ a b : V 4, a * b = b * a := by
+      have h : ∀ a b : A5, a ∈ V 4 → b ∈ V 4 → a * b = b * a := by decide +kernel
+      exact fun a b => Subtype.ext (h a b a.2 b.2)
+    have m : (⟨swap 0 1 * swap 2 3, mem_alternatingGroup.mpr (by decide)⟩ : A5) ∈ V 4 := by
+      show _ ∧ _; decide
+    set d : V 4 := ⟨_, m⟩ with hd
+    have dne : d ≠ 1 := by
+      intro e
+      have := congrArg (fun z : V 4 => ((z : A5) : Perm (Fin 5))) e
+      exact absurd this (show (swap 0 1 * swap 2 3 : Perm (Fin 5)) ≠ 1 by decide)
+    have dd : d * d = 1 := Subtype.ext d.2.1
+    have od : orderOf d = 2 := orderOf_eq_prime (by rw [pow_two, dd]) dne
+    have cK : Nat.card (Subgroup.zpowers d) = 2 := by rw [Nat.card_zpowers, od]
+    have mem : ∀ x : V 4, x ∈ Subgroup.zpowers d ↔ x = 1 ∨ x = d := by
+      intro x
+      constructor
+      · intro hx
+        obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.mp hx
+        have two : d ^ (2 : ℤ) = 1 := by rw [zpow_two, dd]
+        rcases Int.even_or_odd' k with ⟨j, rfl | rfl⟩
+        · left; rw [zpow_mul, two, one_zpow]
+        · right; rw [zpow_add, zpow_mul, two, one_zpow, one_mul, zpow_one]
+      · rintro (rfl | rfl)
+        · exact one_mem _
+        · exact Subgroup.mem_zpowers _
+    have nK : (Subgroup.zpowers d).Normal := ⟨fun n hn g => by
+      rw [comm g n, mul_inv_cancel_right]; exact hn⟩
+    have bot : Subgroup.zpowers d ≠ ⊥ := fun e => dne (Subgroup.zpowers_eq_bot.mp e)
+    have top : Subgroup.zpowers d ≠ ⊤ := by
+      intro e
+      rw [e, Subgroup.card_top, card_V] at cK
+      omega
+    refine ⟨fun g => Iff.rfl, card_V 4, comm, d, rfl, mem, nK, cK, bot, top, fun s => ?_⟩
+    have := nK
+    rcases s.eq_bot_or_eq_top_of_normal (Subgroup.zpowers d) with h | h
+    · exact bot h
+    · exact top h
   refine ⟨exercise03, fun x hx => ?_, fun x h h1 =>
-    ⟨(a5_double x h h1).1, fun i hi => ⟨⟨h, hi⟩, card_V i⟩⟩⟩
+    ⟨(a5_double x h h1).1, fun i hi => ⟨⟨h, hi⟩, card_V i⟩⟩, witness⟩
   obtain ⟨x3, x1⟩ := a4_three hx
   obtain ⟨c4, nc, sq, -, -, inv⟩ := a4_facts x x3 x1
   refine ⟨c4, nc, sq, inv, fun N hN xN => ⟨a4_nine N xN hx, ?_⟩⟩
@@ -1165,11 +1214,11 @@ theorem solution03 :
 
 /-- `x.grp.permutations.a5-simple.05.solution` -/
 theorem solution05 :
-    type_of% exercise05 ∧
+    type_of% exercise05 ∧ type_of% list_F ∧
     ((∀ i, ∀ y : A5, y ∈ cl5 i ↔ IsConj (reps i) y) ∧ (∀ i j, i ≠ j → Disjoint (cl5 i) (cl5 j)) ∧
       (Finset.univ.biUnion cl5) = Finset.univ) ∧
     (∀ H : Subgroup A5, H.Normal ↔ ∀ x ∈ H, ∀ y : A5, IsConj x y → y ∈ H) := by
-  refine ⟨exercise05, ⟨fun i y => by simp [cl5, isConj_iff], cl5_disjoint, cl5_cover⟩,
+  refine ⟨exercise05, list_F, ⟨fun i y => by simp [cl5, isConj_iff], cl5_disjoint, cl5_cover⟩,
     fun H => ⟨fun hH x hx y h => ?_, fun h => ⟨fun x hx g => h x hx _ (isConj_iff.mpr ⟨g, rfl⟩)⟩⟩⟩
   obtain ⟨g, rfl⟩ := isConj_iff.mp h
   exact hH.conj_mem x hx g

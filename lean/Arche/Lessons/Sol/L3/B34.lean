@@ -281,8 +281,19 @@ theorem ex10 :
       TwoClasses x (snClass x.val)) ∧
     -- C is false in general
     (∀ x : alternatingGroup (Fin 4), x.val.cycleType = {3} →
+      Odd (orderOf x) ∧ ¬ IsConj x x⁻¹) ∧
+    -- such a 3-cycle exists in A4, so line C fails there
+    (∃ x : alternatingGroup (Fin 4), x.val = c[0, 1, 2] ∧ x.val.cycleType = {3} ∧
       Odd (orderOf x) ∧ ¬ IsConj x x⁻¹) := by
-  constructor
+  have lineC : ∀ x : alternatingGroup (Fin 4), x.val.cycleType = {3} →
+      Odd (orderOf x) ∧ ¬ IsConj x x⁻¹ := by
+    intro x h
+    refine ⟨?_, Arche.Lessons.Astra.PermutationsClassSplitting1.Inverse.certificate.2.1 x h⟩
+    rw [← Subgroup.orderOf_coe, ← lcm_cycleType, h, Multiset.lcm_singleton]
+    decide
+  have three : (c[0, 1, 2] : Perm (Fin 4)).cycleType = {3} := by decide +kernel
+  refine ⟨?_, lineC, ⟨⟨c[0, 1, 2], by rw [mem_alternatingGroup]; decide +kernel⟩, rfl, three,
+    lineC _ three⟩⟩
   · intro n hn x d
     have odd : ∀ c ∈ x.val.cycleFactorsFinset, Odd c.supportFinset.card := by
       intro c hc
@@ -304,10 +315,6 @@ theorem ex10 :
       rcases Int.units_eq_one_or (sign g) with h | h
       · exact h
       · exact (no ⟨g, h, Subgroup.mem_centralizer_singleton_iff.mp hg⟩).elim
-  · intro x h
-    refine ⟨?_, Arche.Lessons.Astra.PermutationsClassSplitting1.Inverse.certificate.2.1 x h⟩
-    rw [← Subgroup.orderOf_coe, ← lcm_cycleType, h, Multiset.lcm_singleton]
-    decide
 
 /-- x.grp.permutations.class-splitting.11.solution -/
 theorem ex11 (n : ℕ) (_hn : 2 ≤ n) (x : alternatingGroup (Fin n)) (t : Perm (Fin n))

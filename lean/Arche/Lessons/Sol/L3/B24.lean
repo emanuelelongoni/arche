@@ -502,9 +502,20 @@ theorem sameOrderSameType :
     (¬ ∀ (n : ℕ) (σ τ : Perm (Fin n)), orderOf σ = orderOf τ → σ.cycleType = τ.cycleType) ∧
     (∀ n ≤ 3, ∀ σ τ : Perm (Fin n), orderOf σ = orderOf τ → σ.cycleType = τ.cycleType) ∧
     (({2, 1, 1} : Multiset ℕ).lcm = 2 ∧ ({2, 2} : Multiset ℕ).lcm = 2) ∧
-    ¬ IsConj (swap (0 : Fin 4) 1) (swap 0 1 * swap 2 3) := by
+    ¬ IsConj (swap (0 : Fin 4) 1) (swap 0 1 * swap 2 3) ∧
+    (∀ (n : ℕ) (σ : Perm (Fin n)),
+      σ.partition.parts.lcm = orderOf σ ∧ σ.cycleType.lcm = orderOf σ) := by
   obtain ⟨o1, o2, _, _, p1, p2, ne, nc⟩ := twoInvolutions
-  refine ⟨⟨o1, o2, p1, p2, ?_⟩, ?_, ?_, by decide, nc⟩
+  have parts : ∀ (n : ℕ) (σ : Perm (Fin n)), σ.partition.parts.lcm = orderOf σ := by
+    intro n σ
+    have one : ∀ k : ℕ, (Multiset.replicate k 1).lcm = 1 := by
+      intro k
+      induction k with
+      | zero => simp
+      | succ k ih => simp [Multiset.replicate_succ, ih]
+    rw [parts_partition, Multiset.lcm_add, one, lcm_cycleType]
+    simp
+  refine ⟨⟨o1, o2, p1, p2, ?_⟩, ?_, ?_, by decide, nc, fun n σ => ⟨parts n σ, lcm_cycleType σ⟩⟩
   · rw [p1, p2]; decide
   · intro h
     exact ne (h 4 _ _ (o1.trans o2.symm))

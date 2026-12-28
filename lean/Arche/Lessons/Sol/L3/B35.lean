@@ -727,6 +727,10 @@ theorem splitting18 :
       (∀ h : Perm (ZMod p),
         h ∈ Subgroup.normalizer (Subgroup.zpowers (X : Perm (ZMod p)) : Set (Perm (ZMod p))) ↔
           ∃ k : (ZMod p)ˣ, ∃ c : ZMod p, ∀ i, h i = k * i + c) ∧
+      (∀ h : Perm (ZMod p),
+        h ∈ Subgroup.normalizer (Subgroup.zpowers (X : Perm (ZMod p)) : Set (Perm (ZMod p))) ⊓
+            alternatingGroup (ZMod p) ↔
+          ∃ k : (ZMod p)ˣ, IsSquare (k : ZMod p) ∧ ∃ c : ZMod p, ∀ i, h i = k * i + c) ∧
       Nat.card (Subgroup.normalizer
         (Subgroup.zpowers (X : Perm (ZMod p)) : Set (Perm (ZMod p)))) = p * (p - 1) ∧
       Nat.card (Subgroup.normalizer
@@ -761,10 +765,17 @@ theorem splitting18 :
     have nA : (Subgroup.normalizer (Subgroup.zpowers (X : Perm (ZMod p)) : Set (Perm (ZMod p))) :
         Set (Perm (ZMod p))) = A ⊤ := Set.ext normaliser
     refine ⟨c1, fun k => (c1 k _).mpr ⟨0, fun i => by rw [M_apply, add_zero]⟩, sign_X hp,
-      fun k => (conj_even hp k).trans (sign_M hp k).symm, conj_even hp, ?_, ?_, ?_, ?_⟩
+      fun k => (conj_even hp k).trans (sign_M hp k).symm, conj_even hp, ?_, ?_, ?_, ?_, ?_⟩
     · intro h
       rw [normaliser]
       exact ⟨fun ⟨k, _, c, f⟩ => ⟨k, c, f⟩, fun ⟨k, c, f⟩ => ⟨k, Subgroup.mem_top _, c, f⟩⟩
+    · intro h
+      rw [← SetLike.mem_coe, even_normaliser hp]
+      constructor
+      · rintro ⟨k, hk, c, f⟩
+        exact ⟨k, (sign_M hp k).mp hk, c, f⟩
+      · rintro ⟨k, hk, c, f⟩
+        exact ⟨k, (sign_M hp k).mpr hk, c, f⟩
     · rw [← SetLike.coe_sort_coe, Nat.card_coe_set_eq, nA, card_A, Subgroup.card_top,
         Nat.card_eq_fintype_card, ZMod.card_units]
     · rw [← SetLike.coe_sort_coe, Nat.card_coe_set_eq, even_normaliser hp, card_A, card_Sq hp]

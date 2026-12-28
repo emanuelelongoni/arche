@@ -423,11 +423,21 @@ theorem coset_stabiliser :
 
 /-- `x.grp.actions.subgroups-and-subsets.03.solution`. -/
 theorem normaliser_inclusion :
-    -- (a) false
-    (¬ ∀ H K : Subgroup (Perm (Fin 3)), H ≤ K →
+    -- (a) false: H = 1 and K = ⟨(1 2)⟩ in S₃
+    ((⊥ : Subgroup (Perm (Fin 3))) ≤ zpowers (swap (0 : Fin 3) 1) ∧
+      normalizer ((⊥ : Subgroup (Perm (Fin 3))) : Set (Perm (Fin 3))) = ⊤ ∧
+      normalizer (zpowers (swap (0 : Fin 3) 1) : Set (Perm (Fin 3))) = zpowers (swap (0 : Fin 3) 1) ∧
+      ¬ normalizer ((⊥ : Subgroup (Perm (Fin 3))) : Set (Perm (Fin 3))) ≤
+        normalizer (zpowers (swap (0 : Fin 3) 1) : Set (Perm (Fin 3))) ∧
+    ¬ ∀ H K : Subgroup (Perm (Fin 3)), H ≤ K →
       normalizer (H : Set (Perm (Fin 3))) ≤ normalizer (K : Set (Perm (Fin 3)))) ∧
-    -- (b) false
-    (¬ ∀ H K : Subgroup (Perm (Fin 3)), H ≤ K →
+    -- (b) false: H = ⟨(1 2)⟩ and K = G = S₃
+    (zpowers (swap (0 : Fin 3) 1) ≤ (⊤ : Subgroup (Perm (Fin 3))) ∧
+      normalizer ((⊤ : Subgroup (Perm (Fin 3))) : Set (Perm (Fin 3))) = ⊤ ∧
+      normalizer (zpowers (swap (0 : Fin 3) 1) : Set (Perm (Fin 3))) = zpowers (swap (0 : Fin 3) 1) ∧
+      ¬ normalizer ((⊤ : Subgroup (Perm (Fin 3))) : Set (Perm (Fin 3))) ≤
+        normalizer (zpowers (swap (0 : Fin 3) 1) : Set (Perm (Fin 3))) ∧
+    ¬ ∀ H K : Subgroup (Perm (Fin 3)), H ≤ K →
       normalizer (K : Set (Perm (Fin 3))) ≤ normalizer (H : Set (Perm (Fin 3)))) ∧
     -- (c) true
     (∀ (G : Type*) [Group G] (H K : Subgroup G), H ≤ K →
@@ -441,14 +451,38 @@ theorem normaliser_inclusion :
     intro h
     have := no _ ((mem_normalizer_iff.mp h _).mp (mem_zpowers _))
     revert this; decide
-  refine ⟨fun h => ?_, fun h => ?_, ?_⟩
-  · refine nn (h ⊥ _ bot_le ?_)
+  have selfN : normalizer (zpowers (swap (0 : Fin 3) 1) : Set (Perm (Fin 3)))
+      = zpowers (swap (0 : Fin 3) 1) := by
+    refine le_antisymm (fun g hg => ?_) le_normalizer
+    have h2 := no _ ((mem_normalizer_iff.mp hg _).mp (mem_zpowers _))
+    have key : ∀ g : Perm (Fin 3), (g * swap (0 : Fin 3) 1 * g⁻¹) 2 = 2 →
+        g = 1 ∨ g = swap 0 1 := by decide
+    rcases key g h2 with rfl | rfl
+    · exact one_mem _
+    · exact mem_zpowers _
+  have botN : normalizer ((⊥ : Subgroup (Perm (Fin 3))) : Set (Perm (Fin 3))) = ⊤ := by
+    rw [eq_top_iff]
+    intro g _
     rw [mem_normalizer_iff]
     intro x
     simp only [Subgroup.mem_bot, conj_eq_one_iff]
-  · refine nn (h (zpowers (swap 0 1)) ⊤ le_top ?_)
+  have topN : normalizer ((⊤ : Subgroup (Perm (Fin 3))) : Set (Perm (Fin 3))) = ⊤ := by
+    rw [eq_top_iff]
+    intro g _
     rw [mem_normalizer_iff]
     simp
+  have na : ¬ normalizer ((⊥ : Subgroup (Perm (Fin 3))) : Set (Perm (Fin 3))) ≤
+      normalizer (zpowers (swap (0 : Fin 3) 1) : Set (Perm (Fin 3))) := by
+    intro h
+    rw [botN] at h
+    exact nn (h (mem_top _))
+  have nb : ¬ normalizer ((⊤ : Subgroup (Perm (Fin 3))) : Set (Perm (Fin 3))) ≤
+      normalizer (zpowers (swap (0 : Fin 3) 1) : Set (Perm (Fin 3))) := by
+    intro h
+    rw [topN] at h
+    exact nn (h (mem_top _))
+  refine ⟨⟨bot_le, botN, selfN, na, fun h => na (h _ _ bot_le)⟩,
+    ⟨le_top, topN, selfN, nb, fun h => nb (h _ _ le_top)⟩, ?_⟩
   · intro G _ H K hHK
     ext g
     constructor

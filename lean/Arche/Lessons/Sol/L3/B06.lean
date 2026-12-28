@@ -368,6 +368,26 @@ lemma singleton_classes (G : Type*) [Group G] :
 def classSizes (G : Type*) [Group G] [Fintype G] [DecidableEq G] : Multiset ℕ :=
   (Finset.univ.image fun x : G => Finset.univ.image fun g => g * x * g⁻¹).val.map Finset.card
 
+/-- `F_2` unitriangular matrices form `D₄`: `(a, b, c)` goes to `s^a (sr)^b (r²)^(c + ab)`. -/
+def heisD4 (u : Heis 2) : DihedralGroup 4 :=
+  .sr 0 ^ u.a.val * .sr 1 ^ u.b.val * .r 2 ^ (u.c + u.a * u.b).val
+
+lemma heisD4_iso : Nonempty (Heis 2 ≃* DihedralGroup 4) := by
+  have mul : ∀ a b c d e f : ZMod 2, heisD4 (⟨a, b, c⟩ * ⟨d, e, f⟩) =
+      heisD4 ⟨a, b, c⟩ * heisD4 ⟨d, e, f⟩ := by
+    unfold heisD4; simp only [Heis.mul_def]; decide
+  have inj : ∀ a b c d e f : ZMod 2, heisD4 ⟨a, b, c⟩ = heisD4 ⟨d, e, f⟩ →
+      a = d ∧ b = e ∧ c = f := by
+    unfold heisD4; decide
+  have hinj : Function.Injective heisD4 := fun u v huv => by
+    obtain ⟨h1, h2, h3⟩ := inj u.a u.b u.c v.a v.b v.c huv
+    exact Heis.ext h1 h2 h3
+  have : Finite (Heis 2) := Finite.of_equiv _ (Heis.equiv (p := 2)).symm
+  have hbij : Function.Bijective heisD4 :=
+    (Nat.bijective_iff_injective_and_card heisD4).mpr
+      ⟨hinj, by rw [Heis.card, DihedralGroup.nat_card]; norm_num⟩
+  exact ⟨MulEquiv.ofBijective (MulHom.mk heisD4 fun u v => mul u.a u.b u.c v.a v.b v.c) hbij⟩
+
 /-- `x.grp.actions.class-equation.15.solution`. -/
 theorem sol_ce15 :
     ((Nat.card (center (DihedralGroup 4)) = 2 ∧ Nat.card (ConjClasses (DihedralGroup 4)) = 5 ∧
@@ -388,7 +408,10 @@ theorem sol_ce15 :
     (classSizes (DihedralGroup 4 × Multiplicative (ZMod 2)) = {1, 1, 1, 1, 2, 2, 2, 2, 2, 2} ∧
       Nat.card (center (DihedralGroup 8)) = 2 ∧
       (∀ x : DihedralGroup 8, x ∈ center (DihedralGroup 8) ↔ x = 1 ∨ x = .r 4) ∧
-      classSizes (DihedralGroup 8) = {1, 1, 2, 2, 2, 4, 4}) := by
+      classSizes (DihedralGroup 8) = {1, 1, 2, 2, 2, 4, 4}) ∧
+    (Nonempty (Heis 2 ≃* DihedralGroup 4) ∧
+      classSizes (QuaternionGroup 2 × Multiplicative (ZMod 2)) =
+        {1, 1, 1, 1, 2, 2, 2, 2, 2, 2}) := by
   have d8 : ∀ x : DihedralGroup 8, x ∈ center (DihedralGroup 8) ↔ x = 1 ∨ x = .r 4 := by
     simp only [mem_center_iff]; decide
   have d8c : Nat.card (center (DihedralGroup 8)) = 2 := by
@@ -396,7 +419,7 @@ theorem sol_ce15 :
       ext x; exact d8 x
     change Nat.card (center (DihedralGroup 8) : Set (DihedralGroup 8)) = 2
     rw [this, Nat.card_coe_set_eq, Set.ncard_pair (by decide)]
-  refine ⟨?_, fun p hp G _ h1 h2 => order_p_cubed G p hp h1 h2, ?_, by decide, d8c, d8, by decide⟩
+  refine ⟨?_, fun p hp G _ h1 h2 => order_p_cubed G p hp h1 h2, ?_, ⟨by decide, d8c, d8, by decide⟩, heisD4_iso, by decide⟩
   · have a := order_p_cubed (DihedralGroup 4) 2 Nat.prime_two
       (by rw [DihedralGroup.nat_card]; norm_num) (by decide)
     have b := order_p_cubed (QuaternionGroup 2) 2 Nat.prime_two

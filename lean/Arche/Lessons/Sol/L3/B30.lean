@@ -1499,8 +1499,10 @@ instance : DecidablePred (· ∈ Kgp) := fun g => inferInstanceAs (Decidable (g 
 /-- `x.grp.permutations.alternating-group.19.solution` -/
 theorem ex19 :
     -- (a) false
-    (∀ n : ℕ, 2 ≤ n → ∃ H : Subgroup (Perm (Fin n)), Nat.card H = 2 ∧
-      ¬ H ≤ alternatingGroup (Fin n)) ∧
+    (∀ (n : ℕ) (hn : 2 ≤ n),
+      let t : Perm (Fin n) := swap ⟨0, by omega⟩ ⟨1, by omega⟩
+      (zpowers t : Set (Perm (Fin n))) = {1, t} ∧ Nat.card (zpowers t) = 2 ∧ sign t = -1 ∧
+        ¬ zpowers t ≤ alternatingGroup (Fin n)) ∧
     -- (b) true
     (∀ (n : ℕ) (N : Subgroup (Perm (Fin n))) [N.Normal], (∃ t ∈ N, t.IsSwap) → N = ⊤) ∧
     -- (c) true
@@ -1513,16 +1515,27 @@ theorem ex19 :
     -- (e) false
     (¬ ∃ H : Subgroup (alternatingGroup (Fin 5)), Nat.card H = 30) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · intro n hn
+  · intro n hn t
     have h01 : (⟨0, by omega⟩ : Fin n) ≠ ⟨1, by omega⟩ := by simp [Fin.ext_iff]
-    refine ⟨zpowers (swap (⟨0, by omega⟩ : Fin n) ⟨1, by omega⟩), ?_, ?_⟩
-    · have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-      rw [Nat.card_zpowers]
-      refine orderOf_eq_prime (by rw [pow_two, swap_mul_self]) (fun e => h01 ?_)
-      exact swap_eq_one_iff.1 e
-    · intro h
-      have := mem_alternatingGroup.1 (h (mem_zpowers _))
-      rw [sign_swap h01] at this
+    have hsq : t * t = 1 := swap_mul_self _ _
+    have hsign : sign t = -1 := sign_swap h01
+    have ht1 : t ≠ 1 := fun e => h01 (swap_eq_one_iff.1 e)
+    have hord : orderOf t = 2 := by
+      have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+      exact orderOf_eq_prime (by rw [pow_two, hsq]) ht1
+    refine ⟨?_, by rw [Nat.card_zpowers, hord], hsign, fun h => ?_⟩
+    · ext g
+      rw [SetLike.mem_coe, Set.mem_insert_iff, Set.mem_singleton_iff]
+      constructor
+      · intro hg
+        obtain ⟨k, rfl⟩ := mem_zpowers_iff.1 hg
+        rw [← zpow_mod_orderOf, hord]
+        rcases Int.emod_two_eq_zero_or_one k with h | h <;> simp [h]
+      · rintro (rfl | rfl)
+        · exact one_mem _
+        · exact mem_zpowers _
+    · have := mem_alternatingGroup.1 (h (mem_zpowers t))
+      rw [hsign] at this
       exact absurd this (by decide)
   · rintro n N _ ⟨t, ht, x, y, hxy, rfl⟩
     rw [eq_top_iff, ← closure_isSwap, closure_le]

@@ -79,33 +79,80 @@ theorem indexIntersection {G : Type*} [Group G] {d n : ℕ} (s : Fin d → G)
     rw [sInf_eq_iInf']
     exact Subgroup.finiteIndex_iInf (fun H : T => ⟨H.2.1⟩)
 
-theorem infinitelyManyIndexTwo :
-    {H : Subgroup (Multiplicative (ℕ → ZMod 2)) | H.index = 2}.Infinite ∧
-      ¬ Group.FG (Multiplicative (ℕ → ZMod 2)) := by
-  let K : ℕ → Subgroup (Multiplicative (ℕ → ZMod 2)) := fun i =>
-    (AddMonoidHom.toMultiplicative (Pi.evalAddMonoidHom (fun _ : ℕ => ZMod 2) i)).ker
-  have hK : ∀ i, (K i).index = 2 := by
+/-- The finite sets of positive integers, to be multiplied by symmetric difference. -/
+def V : Type := Finset ℕ+
+
+namespace V
+
+/-- The underlying finite set. -/
+def set (A : V) : Finset ℕ+ := A
+
+/-- A finite set seen as an element of `V`. -/
+def mk (s : Finset ℕ+) : V := s
+
+instance : CommGroup V where
+  mul A B := mk (symmDiff A.set B.set)
+  one := mk ∅
+  inv A := A
+  mul_assoc A B C := symmDiff_assoc A.set B.set C.set
+  one_mul A := by
+    change symmDiff (⊥ : Finset ℕ+) A.set = A.set
+    exact bot_symmDiff _
+  mul_one A := by
+    change symmDiff A.set (⊥ : Finset ℕ+) = A.set
+    exact symmDiff_bot _
+  inv_mul_cancel A := symmDiff_self A.set
+  mul_comm A B := symmDiff_comm A.set B.set
+
+lemma set_mul (A B : V) : (A * B).set = symmDiff A.set B.set := rfl
+
+lemma not_mem_mul {A B : V} {i : ℕ+} : i ∉ (A * B).set ↔ (i ∈ A.set ↔ i ∈ B.set) := by
+  rw [set_mul, Finset.mem_symmDiff]
+  tauto
+
+/-- The sets not containing `i`. -/
+def without (i : ℕ+) : Subgroup V where
+  carrier := {A | i ∉ A.set}
+  one_mem' := Finset.notMem_empty i
+  mul_mem' := by
+    intro A B hA hB
+    exact not_mem_mul.2 (iff_of_false hA hB)
+  inv_mem' := fun h => h
+
+end V
+
+theorem symmDiffExample :
+    (∀ A B : V, (A * B).set = symmDiff A.set B.set) ∧ (1 : V).set = ∅ ∧ (∀ A : V, A⁻¹ = A) ∧
+    (∀ (i : ℕ+) (A : V), A ∈ V.without i ↔ i ∉ A.set) ∧
+    (∀ i : ℕ+, (V.without i).index = 2) ∧
+    (∀ i j : ℕ+, V.mk {i} ∈ V.without j ↔ j ≠ i) ∧
+    Function.Injective V.without ∧
+    {H : Subgroup V | H.index = 2}.Infinite ∧ ¬ Group.FG V := by
+  have mem : ∀ (i : ℕ+) (A : V), A ∈ V.without i ↔ i ∉ A.set := fun _ _ => Iff.rfl
+  have single : ∀ i j : ℕ+, V.mk {i} ∈ V.without j ↔ j ≠ i := by
+    intro i j
+    rw [mem]
+    change j ∉ ({i} : Finset ℕ+) ↔ j ≠ i
+    rw [Finset.mem_singleton]
+  have two : ∀ i : ℕ+, (V.without i).index = 2 := by
     intro i
-    have hsurj : Function.Surjective
-        (AddMonoidHom.toMultiplicative (Pi.evalAddMonoidHom (fun _ : ℕ => ZMod 2) i)) := by
-      intro y
-      exact ⟨Multiplicative.ofAdd (fun _ => y.toAdd), rfl⟩
-    rw [Subgroup.index_ker, MonoidHom.range_eq_top.2 hsurj, Subgroup.card_top]
-    exact Nat.card_zmod 2
-  have inj : Function.Injective K := by
+    rw [Subgroup.index_eq_two_iff]
+    refine ⟨V.mk {i}, fun B => ?_⟩
+    have hi : i ∈ (V.mk {i}).set := Finset.mem_singleton_self i
+    have h1 : B * V.mk {i} ∈ V.without i ↔ i ∈ B.set := by
+      rw [mem, V.not_mem_mul]
+      exact iff_true_right hi
+    rw [xor_iff_not_iff, h1, mem]
+    tauto
+  have inj : Function.Injective V.without := by
     intro i j h
     by_contra hij
-    have h1 : Multiplicative.ofAdd (Pi.single i (1 : ZMod 2) : ℕ → ZMod 2) ∈ K j := by
-      change Multiplicative.ofAdd ((Pi.single i (1 : ZMod 2) : ℕ → ZMod 2) j) = 1
-      rw [Pi.single_eq_of_ne (Ne.symm hij)]
-      rfl
+    have h1 : V.mk {i} ∈ V.without j := (single i j).2 (Ne.symm hij)
     rw [← h] at h1
-    change Multiplicative.ofAdd ((Pi.single i (1 : ZMod 2) : ℕ → ZMod 2) i) = 1 at h1
-    rw [Pi.single_eq_same] at h1
-    exact absurd (Multiplicative.ofAdd.injective (h1.trans ofAdd_zero.symm)) (by decide)
-  have infin : {H : Subgroup (Multiplicative (ℕ → ZMod 2)) | H.index = 2}.Infinite :=
-    Set.infinite_of_injective_forall_mem inj hK
-  refine ⟨infin, fun hfg => ?_⟩
+    exact (single i i).1 h1 rfl
+  have infin : {H : Subgroup V | H.index = 2}.Infinite :=
+    Set.infinite_of_injective_forall_mem inj two
+  refine ⟨V.set_mul, rfl, fun _ => rfl, mem, two, single, inj, infin, fun hfg => ?_⟩
   obtain ⟨T, hS, hT⟩ := Group.fg_iff.1 hfg
   obtain ⟨S, rfl⟩ := hT.exists_finset_coe
   have hr : Subgroup.closure (Set.range (fun i : Fin S.card => (S.equivFin.symm i).1)) = ⊤ := by
@@ -130,106 +177,14 @@ theorem nFactorial18 :
         Subgroup.closure (Set.range s) = ⊤ →
         (sInf {H : Subgroup G | H.index ≠ 0 ∧ H.index ≤ n}).Normal ∧
           (sInf {H : Subgroup G | H.index ≠ 0 ∧ H.index ≤ n}).FiniteIndex) ∧
-    ({H : Subgroup (Multiplicative (ℕ → ZMod 2)) | H.index = 2}.Infinite ∧
-      ¬ Group.FG (Multiplicative (ℕ → ZMod 2))) :=
+    ((∀ A B : V, (A * B).set = symmDiff A.set B.set) ∧ (1 : V).set = ∅ ∧ (∀ A : V, A⁻¹ = A) ∧
+      (∀ (i : ℕ+) (A : V), A ∈ V.without i ↔ i ∉ A.set) ∧
+      (∀ i : ℕ+, (V.without i).index = 2) ∧
+      (∀ i j : ℕ+, V.mk {i} ∈ V.without j ↔ j ≠ i) ∧
+      Function.Injective V.without ∧
+      {H : Subgroup V | H.index = 2}.Infinite ∧ ¬ Group.FG V) :=
   ⟨fun _ _ _ _ hn s hs => indexBound hn s hs, fun _ _ _ _ s hs => indexIntersection s hs,
-    infinitelyManyIndexTwo⟩
-
-/-! ## Exercise 3: the proof of the counting theorem in order -/
-
-/-- Atom: `x.grp.actions.orbit-counting.04.solution`. -/
-theorem orbitCounting04 {G X : Type*} [Group G] [Finite G] [MulAction G X] (x : X) :
-    (∑ᶠ y ∈ orbit G x, Nat.card (stabilizer G y))
-        = Nat.card (orbit G x) * Nat.card (stabilizer G x) ∧
-    Nat.card (orbit G x) * Nat.card (stabilizer G x) = Nat.card G ∧
-    (∀ y ∈ orbit G x, Nat.card (stabilizer G y) = Nat.card (stabilizer G x)) ∧
-    Nat.card (orbit G x) * (Nat.card G / Nat.card (orbit G x)) = Nat.card G := by
-  have h2 : Nat.card (orbit G x) * Nat.card (stabilizer G x) = Nat.card G := by
-    rw [← Nat.card_prod, Nat.card_congr (orbitProdStabilizerEquivGroup G x)]
-  have h1 : ∀ y ∈ orbit G x, Nat.card (stabilizer G y) = Nat.card (stabilizer G x) := by
-    rintro y ⟨g, rfl⟩
-    exact (Nat.card_congr (stabilizerEquivStabilizer (G := G) (a := x) (b := g • x) (g := g)
-      rfl).toEquiv).symm
-  refine ⟨?_, h2, h1, ?_⟩
-  · have fin : (orbit G x).Finite := Set.finite_range _
-    rw [finsum_mem_congr rfl h1, finsum_mem_eq_finite_toFinset_sum _ fin, sum_const,
-      smul_eq_mul, Nat.card_coe_set_eq, Set.ncard_eq_toFinset_card _ fin]
-  · have pos : 0 < Nat.card (orbit G x) := by
-      have : Finite (orbit G x) := Set.finite_range _
-      have : Nonempty (orbit G x) := ⟨⟨x, mem_orbit_self x⟩⟩
-      exact Nat.card_pos
-    exact Nat.mul_div_cancel' ⟨_, h2.symm⟩
-
-/-- Atom: `x.grp.actions.orbit-counting.03.solution`. -/
-theorem orbitCounting03 :
-    (∀ (G X : Type*) [Group G] [Fintype G] [MulAction G X] [Fintype X] [DecidableEq X]
-        [Fintype (orbitRel.Quotient G X)],
-      let F := {p : G × X | p.1 • p.2 = p.2}
-      Nat.card F = ∑ g : G, Nat.card (fixedBy X g) ∧
-      Nat.card F = ∑ x : X, Nat.card (stabilizer G x) ∧
-      (∀ x : X, Nat.card (stabilizer G x) = Nat.card G / Nat.card (orbit G x)) ∧
-      (∀ x : X, (∑ᶠ y ∈ orbit G x, Nat.card G / Nat.card (orbit G x)) = Nat.card G) ∧
-      Nat.card F = Fintype.card (orbitRel.Quotient G X) * Nat.card G ∧
-      (Fintype.card (orbitRel.Quotient G X) : ℚ)
-        = (∑ g : G, (Nat.card (fixedBy X g) : ℚ)) / Nat.card G) ∧
-    (∃ (G : Type) (_ : Group G) (_ : Finite G) (X : Type) (_ : MulAction G X) (_ : Finite X)
-        (x : X), Nat.card (orbit G x) ≠ Nat.card G ∧
-        (Nat.card (orbitRel.Quotient G X) : ℚ) ≠ (Nat.card X : ℚ) / Nat.card G) ∧
-    (∃ (R : Finset (Equiv.Perm (Fin 3))),
-      (∀ g, ∃! r, r ∈ R ∧ IsConj r g) ∧
-      ∑ r ∈ R, (univ.filter fun i => r i = i).card
-        ≠ ∑ g : Equiv.Perm (Fin 3), (univ.filter fun i => g i = i).card) := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro G X _ _ _ _ _ _ F
-    classical
-    have h1 : Nat.card F = ∑ g : G, Nat.card (fixedBy X g) := by
-      rw [← Nat.card_sigma]
-      exact Nat.card_congr (Equiv.subtypeProdEquivSigmaSubtype fun (g : G) (x : X) => g • x = x)
-    have h2 : Nat.card F = ∑ x : X, Nat.card (stabilizer G x) := by
-      rw [← Nat.card_sigma]
-      refine Nat.card_congr (((Equiv.prodComm G X).subtypeEquiv
-        (q := fun q : X × G => q.2 • q.1 = q.1) fun _ => Iff.rfl).trans
-        (Equiv.subtypeProdEquivSigmaSubtype fun (x : X) (g : G) => g • x = x))
-    have os (x : X) : Nat.card (orbit G x) * Nat.card (stabilizer G x) = Nat.card G :=
-      (orbitCounting04 x).2.1
-    have opos (x : X) : 0 < Nat.card (orbit G x) := by
-      have : Nonempty (orbit G x) := ⟨⟨x, mem_orbit_self x⟩⟩
-      exact Nat.card_pos
-    have h3 (x : X) : Nat.card (stabilizer G x) = Nat.card G / Nat.card (orbit G x) := by
-      rw [← os x, Nat.mul_div_cancel_left _ (opos x)]
-    have h4 (x : X) : (∑ᶠ y ∈ orbit G x, Nat.card G / Nat.card (orbit G x)) = Nat.card G := by
-      have : (∑ᶠ y ∈ orbit G x, Nat.card G / Nat.card (orbit G x))
-          = ∑ᶠ y ∈ orbit G x, Nat.card (stabilizer G y) := by
-        refine finsum_mem_congr rfl fun y hy => ?_
-        rw [(orbitCounting04 x).2.2.1 y hy, h3 x]
-      rw [this, (orbitCounting04 x).1, os x]
-    have h5 : Nat.card F = Fintype.card (orbitRel.Quotient G X) * Nat.card G := by
-      have hb := sum_card_fixedBy_eq_card_orbits_mul_card_group G X
-      rw [h1, Nat.card_eq_fintype_card (α := G), ← hb]
-      exact sum_congr rfl fun g _ => Nat.card_eq_fintype_card
-    refine ⟨h1, h2, h3, h4, h5, ?_⟩
-    have hG : (Nat.card G : ℚ) ≠ 0 := Nat.cast_ne_zero.2 Nat.card_pos.ne'
-    rw [eq_div_iff hG, ← Nat.cast_sum, ← h1, h5, Nat.cast_mul]
-  · let act : MulAction (Multiplicative (ZMod 2)) Unit :=
-      { smul := fun _ x => x, one_smul := fun _ => rfl, mul_smul := fun _ _ _ => rfl }
-    refine ⟨Multiplicative (ZMod 2), inferInstance, inferInstance, Unit, act, inferInstance,
-      (), ?_, ?_⟩
-    · have : Subsingleton (orbit (Multiplicative (ZMod 2)) ()) := inferInstance
-      have : Nonempty (orbit (Multiplicative (ZMod 2)) ()) := ⟨⟨(), mem_orbit_self _⟩⟩
-      rw [Nat.card_unique, show Nat.card (Multiplicative (ZMod 2)) = 2 from Nat.card_zmod 2]
-      decide
-    · have : Unique (orbitRel.Quotient (Multiplicative (ZMod 2)) Unit) :=
-        { default := Quotient.mk'' ()
-          uniq := fun q => by
-            induction q using Quotient.inductionOn
-            rfl }
-      rw [Nat.card_unique, Nat.card_unique,
-        show Nat.card (Multiplicative (ZMod 2)) = 2 from Nat.card_zmod 2]
-      norm_num
-  · refine ⟨{1, Equiv.swap 0 1, finRotate 3}, ?_, by decide⟩
-    unfold ExistsUnique
-    simp only [isConj_iff]
-    decide
+    symmDiffExample⟩
 
 /-! ## Exercise 7: the average of the square of the number of fixed points -/
 
@@ -288,9 +243,16 @@ theorem squarePart :
     (∀ g : Equiv.Perm (Fin 4), (g ∈ squareGroup ∧ g 0 = 0) ↔ g = 1 ∨ g = Equiv.swap 1 3) ∧
     Equiv.swap (1 : Fin 4) 3 ∈ squareGroup ∧
     (∀ a b : Fin 4, (∃ g ∈ squareGroup, g 0 = 0 ∧ g a = b) ↔
-      a = b ∨ (a = 1 ∧ b = 3) ∨ (a = 3 ∧ b = 1)) := by
+      a = b ∨ (a = 1 ∧ b = 3) ∨ (a = 3 ∧ b = 1)) ∧
+    (∀ g ∈ squareGroup, fx g = if g = 1 then 4 else
+      if g = Equiv.swap 1 3 ∨ g = Equiv.swap 0 2 then 2 else 0) ∧
+    Equiv.swap (0 : Fin 4) 2 ∈ squareGroup ∧
+    (¬ ∃ g ∈ squareGroup, g 0 = 0 ∧ g 1 = 2) ∧
+    (¬ ∀ a b c d : Fin 4, a ≠ b → c ≠ d → ∃ g ∈ squareGroup, g a = c ∧ g b = d) := by
+  have no : ¬ ∃ g ∈ squareGroup, g 0 = 0 ∧ g 1 = 2 := by decide +kernel
   refine ⟨?_, by decide +kernel, by norm_num, by decide +kernel, by decide +kernel,
-    by decide +kernel, by decide +kernel⟩
+    by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, no,
+    fun h => no (h 0 1 0 2 (by decide) (by decide))⟩
   rw [Nat.card_eq_fintype_card]
   decide +kernel
 
@@ -303,10 +265,19 @@ theorem alternatingPart :
     (∀ g : Equiv.Perm (Fin 4), (g ∈ alternatingGroup (Fin 4) ∧ g 3 = 3) ↔
       g = 1 ∨ g = Equiv.swap 0 2 * Equiv.swap 0 1 ∨ g = Equiv.swap 0 1 * Equiv.swap 0 2) ∧
     (∀ a b : Fin 4, (∃ g ∈ alternatingGroup (Fin 4), g 3 = 3 ∧ g a = b) ↔ (a = 3 ↔ b = 3)) ∧
-    (∀ a b c d : Fin 4, a ≠ b → c ≠ d → ∃ g ∈ alternatingGroup (Fin 4), g a = c ∧ g b = d) := by
+    (∀ a b c d : Fin 4, a ≠ b → c ≠ d → ∃ g ∈ alternatingGroup (Fin 4), g a = c ∧ g b = d) ∧
+    (∀ g ∈ alternatingGroup (Fin 4), fx g = if g = 1 then 4 else
+      if orderOf g = 3 then 1 else 0) := by
   simp only [Equiv.Perm.mem_alternatingGroup]
   refine ⟨?_, by decide +kernel, by norm_num, by decide +kernel, by decide +kernel,
-    by decide +kernel, by decide +kernel⟩
+    by decide +kernel, by decide +kernel, ?_⟩
+  rotate_left
+  · have h3 : ∀ g : Equiv.Perm (Fin 4), orderOf g = 3 ↔ g ^ 3 = 1 ∧ g ≠ 1 := by
+      intro g
+      have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+      exact orderOf_eq_prime_iff
+    simp only [h3]
+    decide +kernel
   rw [Nat.card_eq_fintype_card]
   decide +kernel
 
@@ -320,12 +291,14 @@ theorem affinePart :
     (∀ g : Equiv.Perm (ZMod 5), (g ∈ affineGroup ∧ g 0 = 0) ↔
       ∃ a : ZMod 5, a ≠ 0 ∧ ∀ x, g x = a * x) ∧
     (∀ a b : ZMod 5, (∃ g ∈ affineGroup, g 0 = 0 ∧ g a = b) ↔ (a = 0 ↔ b = 0)) ∧
-    (∀ a b c d : ZMod 5, a ≠ b → c ≠ d → ∃ g ∈ affineGroup, g a = c ∧ g b = d) := by
+    (∀ a b c d : ZMod 5, a ≠ b → c ≠ d → ∃ g ∈ affineGroup, g a = c ∧ g b = d) ∧
+    (∀ g ∈ affineGroup, fx g = if g = 1 then 5 else
+      if (∀ x, g (x + 1) = g x + 1) then 0 else 1) := by
   have hcard : Nat.card affineGroup = 20 := by
     rw [Nat.card_eq_fintype_card]
     decide +kernel
   refine ⟨hcard, by decide +kernel, by decide +kernel, by norm_num, by decide +kernel,
-    by decide +kernel, by decide +kernel, by decide +kernel⟩
+    by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 /-- Atom: `x.grp.actions.orbit-counting.07.solution`. -/
 theorem orbitCounting07 :
@@ -336,7 +309,12 @@ theorem orbitCounting07 :
       (∀ g : Equiv.Perm (Fin 4), (g ∈ squareGroup ∧ g 0 = 0) ↔ g = 1 ∨ g = Equiv.swap 1 3) ∧
       Equiv.swap (1 : Fin 4) 3 ∈ squareGroup ∧
       (∀ a b : Fin 4, (∃ g ∈ squareGroup, g 0 = 0 ∧ g a = b) ↔
-        a = b ∨ (a = 1 ∧ b = 3) ∨ (a = 3 ∧ b = 1))) ∧
+        a = b ∨ (a = 1 ∧ b = 3) ∨ (a = 3 ∧ b = 1)) ∧
+      (∀ g ∈ squareGroup, fx g = if g = 1 then 4 else
+        if g = Equiv.swap 1 3 ∨ g = Equiv.swap 0 2 then 2 else 0) ∧
+      Equiv.swap (0 : Fin 4) 2 ∈ squareGroup ∧
+      (¬ ∃ g ∈ squareGroup, g 0 = 0 ∧ g 1 = 2) ∧
+      (¬ ∀ a b c d : Fin 4, a ≠ b → c ≠ d → ∃ g ∈ squareGroup, g a = c ∧ g b = d)) ∧
     (Nat.card (alternatingGroup (Fin 4)) = 12 ∧
       (∑ g : alternatingGroup (Fin 4), fx g.1 ^ 2) = 24 ∧
       (24 : ℚ) / 12 = 2 ∧
@@ -345,7 +323,9 @@ theorem orbitCounting07 :
         g = 1 ∨ g = Equiv.swap 0 2 * Equiv.swap 0 1 ∨ g = Equiv.swap 0 1 * Equiv.swap 0 2) ∧
       (∀ a b : Fin 4, (∃ g ∈ alternatingGroup (Fin 4), g 3 = 3 ∧ g a = b) ↔ (a = 3 ↔ b = 3)) ∧
       (∀ a b c d : Fin 4, a ≠ b → c ≠ d →
-        ∃ g ∈ alternatingGroup (Fin 4), g a = c ∧ g b = d)) ∧
+        ∃ g ∈ alternatingGroup (Fin 4), g a = c ∧ g b = d) ∧
+      (∀ g ∈ alternatingGroup (Fin 4), fx g = if g = 1 then 4 else
+        if orderOf g = 3 then 1 else 0)) ∧
     (Nat.card affineGroup = 20 ∧
       (∑ g : affineGroup, fx g.1) = 20 ∧
       (∑ g : affineGroup, fx g.1 ^ 2) = 40 ∧
@@ -354,7 +334,9 @@ theorem orbitCounting07 :
       (∀ g : Equiv.Perm (ZMod 5), (g ∈ affineGroup ∧ g 0 = 0) ↔
       ∃ a : ZMod 5, a ≠ 0 ∧ ∀ x, g x = a * x) ∧
       (∀ a b : ZMod 5, (∃ g ∈ affineGroup, g 0 = 0 ∧ g a = b) ↔ (a = 0 ↔ b = 0)) ∧
-      (∀ a b c d : ZMod 5, a ≠ b → c ≠ d → ∃ g ∈ affineGroup, g a = c ∧ g b = d)) :=
+      (∀ a b c d : ZMod 5, a ≠ b → c ≠ d → ∃ g ∈ affineGroup, g a = c ∧ g b = d) ∧
+      (∀ g ∈ affineGroup, fx g = if g = 1 then 5 else
+        if (∀ x, g (x + 1) = g x + 1) then 0 else 1)) :=
   ⟨squarePart, alternatingPart, affinePart⟩
 
 /-! ## Exercise 8: commuting pairs -/

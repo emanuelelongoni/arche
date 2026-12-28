@@ -157,12 +157,19 @@ theorem sub05 :
 open DihedralGroup in
 /-- x.grp.actions.subgroups-and-subsets.06.solution -/
 theorem sub06 :
-    -- (a) is false
-    (∃ H K : Subgroup (DihedralGroup 4), H ≤ K ∧ (H.subgroupOf K).Normal ∧ K.Normal ∧
-      ¬ H.Normal) ∧
-    -- (b) is false
-    (∃ H L K : Subgroup (DihedralGroup 4), H ≤ K ∧ L ≤ K ∧
-      (∃ g : DihedralGroup 4, cj g H = L) ∧ ¬ ∃ k ∈ K, cj k H = L) ∧
+    -- (a) and (b) are false: K = {e, r², s, r²s}, H = ⟨s⟩, L = ⟨r²s⟩ in D₄
+    (∃ K : Subgroup (DihedralGroup 4),
+      (∀ x, x ∈ K ↔ x = 1 ∨ x = r 2 ∨ x = sr 0 ∨ x = sr 2) ∧
+      K.index = 2 ∧ K.Normal ∧ (∀ a ∈ K, ∀ b ∈ K, a * b = b * a) ∧
+      (∀ M : Subgroup (DihedralGroup 4), M ≤ K → (M.subgroupOf K).Normal) ∧
+      Subgroup.zpowers (sr 0 : DihedralGroup 4) ≤ K ∧
+      Subgroup.zpowers (sr 2 : DihedralGroup 4) ≤ K ∧
+      ((Subgroup.zpowers (sr 0 : DihedralGroup 4)).subgroupOf K).Normal ∧
+      (r 1 * sr 0 * (r 1)⁻¹ : DihedralGroup 4) = sr 2 ∧
+      cj (r 1) (Subgroup.zpowers (sr 0 : DihedralGroup 4)) = Subgroup.zpowers (sr 2) ∧
+      cj (r 1) (Subgroup.zpowers (sr 0 : DihedralGroup 4)) ≠ Subgroup.zpowers (sr 0) ∧
+      ¬ (Subgroup.zpowers (sr 0 : DihedralGroup 4)).Normal ∧
+      ¬ ∃ k ∈ K, cj k (Subgroup.zpowers (sr 0 : DihedralGroup 4)) = Subgroup.zpowers (sr 2)) ∧
     -- (c) is true
     (∀ (G : Type u) [Group G] (H K : Subgroup G), H ≤ K → K.Normal → Finite H →
       (∀ L : Subgroup G, L ≤ K → Nat.card L = Nat.card H → L = H) → H.Normal) := by
@@ -194,6 +201,16 @@ theorem sub06 :
       · exact Or.inr (inv_eq_of_mul_eq_one_left ht)
   obtain ⟨H, hH⟩ := two (sr 0) (by decide)
   obtain ⟨L, hL⟩ := two (sr 2) (by decide)
+  have zH : Subgroup.zpowers (sr 0 : DihedralGroup 4) = H :=
+    le_antisymm (Subgroup.zpowers_le.2 ((hH _).2 (Or.inr rfl))) (fun x hx => by
+      rcases (hH x).1 hx with rfl | rfl
+      · exact one_mem _
+      · exact Subgroup.mem_zpowers _)
+  have zL : Subgroup.zpowers (sr 2 : DihedralGroup 4) = L :=
+    le_antisymm (Subgroup.zpowers_le.2 ((hL _).2 (Or.inr rfl))) (fun x hx => by
+      rcases (hL x).1 hx with rfl | rfl
+      · exact one_mem _
+      · exact Subgroup.mem_zpowers _)
   have hHK : H ≤ K := by
     intro x hx
     rw [hH] at hx
@@ -204,39 +221,58 @@ theorem sub06 :
     rw [hL] at hx
     rw [hK]
     rcases hx with rfl | rfl <;> simp
-  have comm : ∀ k x : DihedralGroup 4, (k = 1 ∨ k = r 2 ∨ k = sr 0 ∨ k = sr 2) →
-      (x = 1 ∨ x = sr 0) → k * x * k⁻¹ = x := by decide
+  have ab : ∀ a ∈ K, ∀ b ∈ K, a * b = b * a := by
+    have : ∀ a b : DihedralGroup 4, (a = 1 ∨ a = r 2 ∨ a = sr 0 ∨ a = sr 2) →
+        (b = 1 ∨ b = r 2 ∨ b = sr 0 ∨ b = sr 2) → a * b = b * a := by decide
+    exact fun a ha b hb => this a b ((hK a).1 ha) ((hK b).1 hb)
+  have allN : ∀ M : Subgroup (DihedralGroup 4), M ≤ K → (M.subgroupOf K).Normal := by
+    intro M _
+    constructor
+    intro x hx g
+    rw [Subgroup.mem_subgroupOf] at hx ⊢
+    change (g : DihedralGroup 4) * x * (g : DihedralGroup 4)⁻¹ ∈ M
+    rw [ab _ g.2 _ x.2, mul_inv_cancel_right]
+    exact hx
   have hKn : K.Normal := by
     constructor
     intro x hx g
     rw [hK] at hx ⊢
     revert x g
     decide
+  have idx : K.index = 2 := by
+    rw [Subgroup.index_eq_two_iff]
+    refine ⟨r 1, fun b => ?_⟩
+    rw [hK, hK]
+    rw [xor_iff_not_iff]
+    revert b
+    decide
   have hconj : cj (r 1) H = L := by
     ext x
     rw [mem_cj, hH, hL]
     revert x
     decide
-  refine ⟨⟨H, K, hHK, ?_, hKn, ?_⟩, ⟨H, L, K, hHK, hLK, ⟨r 1, hconj⟩, ?_⟩, ?_⟩
-  · constructor
-    rintro ⟨x, hxK⟩ hx ⟨g, hg⟩
-    rw [Subgroup.mem_subgroupOf] at hx ⊢
-    change g * x * g⁻¹ ∈ H
-    change x ∈ H at hx
-    rw [comm g x ((hK g).1 hg) ((hH x).1 hx)]
-    exact hx
-  · intro hn
-    have h1 := hn.conj_mem (sr 0) ((hH _).2 (Or.inr rfl)) (r 1)
+  have ne : L ≠ H := by
+    intro h
+    have h1 : (sr 2 : DihedralGroup 4) ∈ H := h ▸ (hL _).2 (Or.inr rfl)
     rw [hH] at h1
     revert h1
     decide
-  · rintro ⟨k, hk, h⟩
-    have h1 : (sr 2 : DihedralGroup 4) ∈ cj k H := by
-      rw [h, hL]; exact Or.inr rfl
-    rw [mem_cj, hH] at h1
-    have : ∀ k : DihedralGroup 4, (k = 1 ∨ k = r 2 ∨ k = sr 0 ∨ k = sr 2) →
-        ¬ (k⁻¹ * sr 2 * k = 1 ∨ k⁻¹ * sr 2 * k = sr 0) := by decide
-    exact this k ((hK k).1 hk) h1
+  refine ⟨?_, ?_⟩
+  · refine ⟨K, hK, idx, hKn, ab, allN, ?_⟩
+    rw [zH, zL]
+    refine ⟨hHK, hLK, allN H hHK, by decide, hconj, hconj ▸ ne, ?_, ?_⟩
+    · intro hn
+      have h1 := hn.conj_mem (sr 0) ((hH _).2 (Or.inr rfl)) (r 1)
+      rw [hH] at h1
+      revert h1
+      decide
+    · rintro ⟨k, hk, h⟩
+      have h1 : (sr 2 : DihedralGroup 4) ∈ cj k H := by
+        rw [h, hL]; exact Or.inr rfl
+      rw [mem_cj, hH] at h1
+      have : ∀ k : DihedralGroup 4, (k = 1 ∨ k = r 2 ∨ k = sr 0 ∨ k = sr 2) →
+          ¬ (k⁻¹ * sr 2 * k = 1 ∨ k⁻¹ * sr 2 * k = sr 0) := by decide
+      exact this k ((hK k).1 hk) h1
   · intro G _ H K hHK hKn _ huniq
     have h : ∀ g : G, cj g H = H := by
       intro g

@@ -388,10 +388,10 @@ theorem threeOrbits :
     -- no smaller group will do
     (∀ (G X : Type*) [Group G] [Finite G] [MulAction G X] (y z : X),
       Nat.card (MulAction.orbit G y) = 2 → Nat.card (MulAction.orbit G z) = 3 →
-      6 ≤ Nat.card G) ∧
+      2 ∣ Nat.card G ∧ 3 ∣ Nat.card G ∧ 6 ∣ Nat.card G ∧ 6 ≤ Nat.card G) ∧
     -- the cyclic example
     (let g : Equiv.Perm (Fin 6) := Equiv.swap 0 1 * (Equiv.swap 2 3 * Equiv.swap 3 4);
-      Nat.card (Subgroup.zpowers g) = 6 ∧
+      orderOf g = 6 ∧ Nat.card (Subgroup.zpowers g) = 6 ∧
       MulAction.orbit (Subgroup.zpowers g) (0 : Fin 6) = {0, 1} ∧
       MulAction.orbit (Subgroup.zpowers g) (2 : Fin 6) = {2, 3, 4} ∧
       MulAction.orbit (Subgroup.zpowers g) (5 : Fin 6) = {5}) ∧
@@ -421,13 +421,13 @@ theorem threeOrbits :
     rw [hy] at h2
     rw [hz] at h3
     have h6 : 6 ∣ Nat.card G := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 2 3) h2 h3
-    exact Nat.le_of_dvd Nat.card_pos h6
+    exact ⟨h2, h3, h6, Nat.le_of_dvd Nat.card_pos h6⟩
   · intro g
     have h6 : orderOf g = 6 := by
       rw [orderOf_eq_iff (by norm_num)]
       refine ⟨by decide, fun m hm h0 => ?_⟩
       interval_cases m <;> decide
-    refine ⟨by rw [Nat.card_zpowers, h6], ?_, ?_, ?_⟩
+    refine ⟨h6, by rw [Nat.card_zpowers, h6], ?_, ?_, ?_⟩
     all_goals
       rw [orbit_zpowers_eq g h6]
       have : ∀ (s : Finset (Fin 6)) (t : Set (Fin 6)), (∀ y, y ∈ s ↔ y ∈ t) → (s : Set (Fin 6)) = t :=

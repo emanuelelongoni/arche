@@ -365,12 +365,16 @@ universe u v
 theorem actions15 :
     (∀ (G : Type u) (X : Type v) [Group G] [MulAction G X] (g : G),
       MulAction.fixedBy X g⁻¹ = MulAction.fixedBy X g) ∧
-    (∃ t : Equiv.Perm (Fin 2), t ^ 2 = 1 ∧
-      MulAction.fixedBy (Fin 2) (t ^ 2) = Set.univ ∧ MulAction.fixedBy (Fin 2) t = ∅) ∧
+    (let t : Equiv.Perm (Fin 2) := Equiv.swap 0 1;
+      t ^ 2 = 1 ∧ MulAction.fixedBy (Fin 2) (t ^ 2) = Set.univ ∧
+        MulAction.fixedBy (Fin 2) t = ∅) ∧
     (∀ (G : Type u) (X : Type v) [Group G] [MulAction G X] (g : G),
       MulAction.fixedBy X g ⊆ MulAction.fixedBy X (g ^ 2)) ∧
-    (∃ g h : Equiv.Perm (Fin 3),
-      MulAction.fixedBy (Fin 3) (h * g * h⁻¹) ≠ MulAction.fixedBy (Fin 3) g) ∧
+    (let g : Equiv.Perm (Fin 3) := Equiv.swap 0 1;
+      let h : Equiv.Perm (Fin 3) := Equiv.swap 0 2;
+      h * g * h⁻¹ = Equiv.swap 1 2 ∧ MulAction.fixedBy (Fin 3) (h * g * h⁻¹) = {0} ∧
+        MulAction.fixedBy (Fin 3) g = {2} ∧ h • (2 : Fin 3) = 0 ∧
+        MulAction.fixedBy (Fin 3) (h * g * h⁻¹) ≠ MulAction.fixedBy (Fin 3) g) ∧
     (∀ (G : Type u) (X : Type v) [Group G] [MulAction G X] (g h : G),
       MulAction.fixedBy X (h * g * h⁻¹) = (fun x => h • x) '' MulAction.fixedBy X g) ∧
     (∀ (G : Type u) (X : Type v) [Group G] [MulAction G X] [Finite X] (g h : G),
@@ -393,7 +397,7 @@ theorem actions15 :
       rw [mul_smul, mul_smul, inv_smul_smul, hx']
   refine ⟨fun G X _ _ g => MulAction.fixedBy_inv X g, ?_, ?_, ?_, conj, ?_⟩
   · have h2 : (Equiv.swap (0 : Fin 2) 1) ^ 2 = 1 := by decide
-    refine ⟨Equiv.swap 0 1, h2, ?_, ?_⟩
+    refine ⟨h2, ?_, ?_⟩
     · rw [h2]
       ext x
       simp
@@ -404,13 +408,20 @@ theorem actions15 :
     have hx' : g • x = x := hx
     show g ^ 2 • x = x
     rw [sq, mul_smul, hx', hx']
-  · refine ⟨Equiv.swap (0 : Fin 3) 1, Equiv.swap (0 : Fin 3) 2, fun h => ?_⟩
-    have h2 : (2 : Fin 3) ∈ MulAction.fixedBy (Fin 3) (Equiv.swap (0 : Fin 3) 1) := by
-      show Equiv.swap (0 : Fin 3) 1 2 = 2
-      decide
-    rw [← h] at h2
-    have h3 : (Equiv.swap (0 : Fin 3) 2 * Equiv.swap (0 : Fin 3) 1 * (Equiv.swap (0 : Fin 3) 2)⁻¹) 2 = 2 := h2
-    revert h3; decide
+  · intro g h
+    have e : h * g * h⁻¹ = Equiv.swap 1 2 := by decide
+    have f1 : MulAction.fixedBy (Fin 3) (h * g * h⁻¹) = {0} := by
+      rw [e]
+      ext x
+      simp only [MulAction.mem_fixedBy, Set.mem_singleton_iff, Equiv.Perm.smul_def]
+      revert x; decide
+    have f2 : MulAction.fixedBy (Fin 3) g = {2} := by
+      ext x
+      simp only [MulAction.mem_fixedBy, Set.mem_singleton_iff, Equiv.Perm.smul_def]
+      revert x; decide
+    refine ⟨e, f1, f2, by decide, ?_⟩
+    rw [f1, f2, Ne, Set.singleton_eq_singleton_iff]
+    decide
   · intro G X _ _ _ g h
     rw [conj G X g h]
     exact Nat.card_image_of_injective (MulAction.injective h) _

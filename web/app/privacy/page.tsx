@@ -31,6 +31,11 @@ export default function PrivacyPage() {
             Then, and only then, your answer, or a picture of your handwriting, goes to Anthropic, whose model reads it. Your name and address are not sent, so do not write them into the answer. Anthropic does not train models on it, and deletes it within 30 days, except where it must keep it longer by law or to enforce its rules against misuse. We keep the review with your account.
           </p>
 
+          <h2>If you let an assistant see your study</h2>
+          <p>
+            Only if you connect an assistant of your choice, such as Claude, and allow it, does it get what you did here when it asks: your answers and when you gave them, what is proposed to you, your aim, what you seem to know, the last things you wrote, and what reviews said. We do not give it your name or address. We keep which assistants you let in, since when, and when each last asked. What it gets goes to the company behind it, which is then responsible for it under its own terms. You can end the access at any time in <Link href="/account">your account</Link>, but what the assistant has already seen stays with that company.
+          </p>
+
           <h2>If you report a mistake</h2>
           <p>We keep what you write, the passage and the page, but not who you are. A code made from your connection's address stops floods of reports and is taken away with the first report of the next day.</p>
 

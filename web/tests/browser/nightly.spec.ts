@@ -92,12 +92,12 @@ for (const who of ["leaving", "stale"])
     await pad.getByRole("button", { name: "Delete my account" }).click();
     await pad.getByRole("button", { name: "Delete my account for good" }).click();
     await expect(pad.getByLabel("Your email address")).toBeVisible();
-    for (const table of ["study_readers", "study_papers", "study_reviews", "study_handwriting"]) expect(await sql(`select count(*) from ${table} where reader = $1`, [`user-${who}`])).toEqual([["0"]]);
+    for (const table of ["study_readers", "study_papers", "study_reviews", "study_handwriting", "study_assistants"]) expect(await sql(`select count(*) from ${table} where reader = $1`, [`user-${who}`])).toEqual([["0"]]);
     expect(await sql(`select count(*) from neon_auth."user" where id = $1`, [`user-${who}`])).toEqual([["0"]]);
     expect(await pad.evaluate(async () => (await indexedDB.databases()).map((d) => d.name).filter((n) => n !== "arche-study"))).toEqual([]);
   });
 
-const TABLES = ["study_readers", "study_papers", "study_reviews", "study_handwriting"];
+const TABLES = ["study_readers", "study_papers", "study_reviews", "study_handwriting", "study_assistants"];
 const rowsOf = async (who: string) => Promise.all(TABLES.map(async (t) => Number((await sql(`select count(*) from ${t} where reader = $1`, [who]))[0][0])));
 for (const when of ["while it is on its way", "from a device that has not heard of it"])
   test(`nothing is added to an account that is deleted: ${when}`, async ({ browser, baseURL }) => {
@@ -122,5 +122,5 @@ for (const when of ["while it is on its way", "from a device that has not heard 
     post.end(name === "midway" ? question.subarray(10) : question);
     await answered;
     expect(status).toBe(401);
-    expect(await rowsOf(`user-${name}`)).toEqual([0, 0, 0, 0]);
+    expect(await rowsOf(`user-${name}`)).toEqual(TABLES.map(() => 0));
   });

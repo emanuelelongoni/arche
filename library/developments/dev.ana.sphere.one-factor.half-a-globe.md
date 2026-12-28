@@ -74,7 +74,7 @@ It sends $x^2 + y^2 + z^2$ to $6$, and $\alpha x^2 + \beta y^2 + \gamma z^2$ to 
 Let $l \ge 0$ be a whole number. A *pattern of order $l$* is a function on the unit sphere that is given by a polynomial $p$ in $x, y, z$ with complex coefficients, where all terms of $p$ have the degree $l$ and $\Delta p = 0$. Together with $0$ they form a space $H_l$. Every turn carries it to itself.
 :::
 
-The number of products of degree $l$ is [$1, 3, 6, 10, 15, \dots$][^triangle] We found one pattern of order $0$, three of order $1$ and five of order $2$, each time the difference to the number two steps before. Is this always so?
+For $l = 0, 1, 2, 3, 4$ [the number of products][^triangle] of degree $l$ is $1, 3, 6, 10, 15$. We found one pattern of order $0$, three of order $1$ and five of order $2$, each time the difference to the number two steps before. Is this always so?
 
 [^triangle]: ![triangle]
   The ten products of degree $3$. The multiples of $x^2 + y^2 + z^2$ among their combinations take up three dimensions. Seven remain.

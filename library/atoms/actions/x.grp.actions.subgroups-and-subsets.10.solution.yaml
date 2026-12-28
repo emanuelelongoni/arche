@@ -28,7 +28,12 @@ annotations:
   technique_note:
   - '[[tech.act-on-subsets-of-fixed-size]].'
   related_uses:
-  - With $k = p^a$ and $n = p^a m$, the same action is Wielandt's proof of [[grp.sylow.existence]], where
-    the stabiliser need not be trivial and the count is made modulo $p$. A prime $p$ dividing $\binom{p}{k}$
-    is what makes $(x+y)^p = x^p + y^p$ in characteristic $p$, and the cyclic shift of $p$-tuples in [[grp.actions.cauchy]]
-    is the same kind of action of a group of order $p$ without fixed points off a known set.
+  - With $k = p^a$ and $n = p^a m$, the same action is Wielandt's proof of [[grp.sylow.existence]], where the stabiliser
+    need not be trivial and the count is made modulo $p$. A prime $p$ dividing $\binom{p}{k}$ is what makes $(x+y)^p
+    = x^p + y^p$ in characteristic $p$, and the cyclic shift of $p$-tuples in [[grp.actions.cauchy]] is the same
+    kind of action of a group of order $p$ without fixed points off a known set.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B15.lean
+  declaration: Arche.Lessons.Sol.L3.B15.sub10
+  scope: Parts (a), (b) and (c), including that every orbit on k-subsets has as many elements as the group when
+    gcd is 1, and the orbit and stabiliser of {0,2} in Z/4.

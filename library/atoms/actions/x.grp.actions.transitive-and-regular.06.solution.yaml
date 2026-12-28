@@ -22,8 +22,15 @@ references:
 - grp.actions.transporter-is-coset
 annotations:
   technique_note:
-  - None from the registry. The proof acts by an inverse to move from an equation between two images to
-    a statement about a stabiliser.
+  - None from the registry. The proof acts by an inverse to move from an equation between two images to a statement
+    about a stabiliser.
   related_uses:
   - The same equivalence, $g \cdot x = h \cdot x$ if and only if $h^{-1} g \in G_x$, is [[grp.actions.transporter-is-coset]]
     and the heart of [[grp.actions.orbit-stabiliser.proof-coset-bijection]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B17.lean
+  declaration: Arche.Lessons.Sol.L3.B17.sol06
+  scope: 'For every group and action: free is equivalent to distinct elements sending each point to distinct points,
+    and for a transitive (non-empty) action regularity is equivalent to it, with the coset equivalence and the use
+    of transitivity in the lines. The ordering of the lines and the reasons why lines B and F are not used are not
+    formalised.'

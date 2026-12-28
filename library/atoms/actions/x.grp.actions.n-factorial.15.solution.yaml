@@ -17,11 +17,11 @@ source:
 solves: x.grp.actions.n-factorial.15
 techniques:
 - atom: tech.act-on-cosets
-  citation: '[[tech.work-in-a-quotient]] in (a): that every square lies in $K$ is read off in the group
-    $G/K$ of order $2$. [[tech.act-on-cosets]], through [[grp.actions.index-three]].'
+  citation: '[[tech.work-in-a-quotient]] in (a): that every square lies in $K$ is read off in the group $G/K$ of
+    order $2$. [[tech.act-on-cosets]], through [[grp.actions.index-three]].'
 - atom: tech.work-in-a-quotient
-  citation: '[[tech.work-in-a-quotient]] in (a): that every square lies in $K$ is read off in the group
-    $G/K$ of order $2$. [[tech.act-on-cosets]], through [[grp.actions.index-three]].'
+  citation: '[[tech.work-in-a-quotient]] in (a): that every square lies in $K$ is read off in the group $G/K$ of
+    order $2$. [[tech.act-on-cosets]], through [[grp.actions.index-three]].'
 references:
 - grp.actions.false-index-three-is-normal-in-an-infinite-group
 - grp.actions.index-three
@@ -31,10 +31,16 @@ references:
 - tech.work-in-a-quotient
 annotations:
   technique_note:
-  - '[[tech.work-in-a-quotient]] in (a): that every square lies in $K$ is read off in the group $G/K$
-    of order $2$. [[tech.act-on-cosets]], through [[grp.actions.index-three]].'
+  - '[[tech.work-in-a-quotient]] in (a): that every square lies in $K$ is read off in the group $G/K$ of order $2$.
+    [[tech.act-on-cosets]], through [[grp.actions.index-three]].'
   related_uses:
-  - By its last part, (a) contains the case $p = 3$ of [[grp.actions.smallest-prime-index]], and it extends
-    that case to infinite groups in which every element is a square. The false statement [[grp.actions.false-index-three-is-normal-in-an-infinite-group]]
-    shows that the hypothesis of (a) cannot be dropped, and Exercise 16 shows that it cannot be replaced
-    by "no element of order $2$".
+  - By its last part, (a) contains the case $p = 3$ of [[grp.actions.smallest-prime-index]], and it extends that
+    case to infinite groups in which every element is a square. The false statement [[grp.actions.false-index-three-is-normal-in-an-infinite-group]]
+    shows that the hypothesis of (a) cannot be dropped, and Exercise 16 shows that it cannot be replaced by "no
+    element of order $2$".
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B11.lean
+  declaration: Arche.Lessons.Sol.L3.B11.indexThreeAndFive
+  scope: Part (a) for every group, finite or infinite, with the fact that odd order makes every element a square,
+    and part (b) false with A5 and the stabiliser of a point. Non-normality follows from simplicity instead of the
+    explicit conjugation, and the closing comparison of indices 3 and 5 is left out.

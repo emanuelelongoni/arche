@@ -17,11 +17,11 @@ source:
 solves: x.grp.actions.n-factorial.08
 techniques:
 - atom: tech.act-on-cosets
-  citation: 'None from the registry for finding the flaw: each step is tested against the hypotheses of
-    the statement it quotes. The correct steps are [[tech.act-on-cosets]] and [[tech.compare-the-order-with-n-factorial]].'
+  citation: 'None from the registry for finding the flaw: each step is tested against the hypotheses of the statement
+    it quotes. The correct steps are [[tech.act-on-cosets]] and [[tech.compare-the-order-with-n-factorial]].'
 - atom: tech.compare-the-order-with-n-factorial
-  citation: 'None from the registry for finding the flaw: each step is tested against the hypotheses of
-    the statement it quotes. The correct steps are [[tech.act-on-cosets]] and [[tech.compare-the-order-with-n-factorial]].'
+  citation: 'None from the registry for finding the flaw: each step is tested against the hypotheses of the statement
+    it quotes. The correct steps are [[tech.act-on-cosets]] and [[tech.compare-the-order-with-n-factorial]].'
 references:
 - grp.actions.false-prime-index-is-normal
 - grp.sylow.order-pq
@@ -29,10 +29,17 @@ references:
 - tech.compare-the-order-with-n-factorial
 annotations:
   technique_note:
-  - 'None from the registry for finding the flaw: each step is tested against the hypotheses of the statement
-    it quotes. The correct steps are [[tech.act-on-cosets]] and [[tech.compare-the-order-with-n-factorial]].'
+  - 'None from the registry for finding the flaw: each step is tested against the hypotheses of the statement it
+    quotes. The correct steps are [[tech.act-on-cosets]] and [[tech.compare-the-order-with-n-factorial]].'
   related_uses:
-  - 'The false statement [[grp.actions.false-prime-index-is-normal]] is the same slip with $S_3$ as witness.
-    Checking which prime is the smallest is also what separates the two cases in the classification of
-    the groups of order $pq$ ([[grp.sylow.order-pq]]): the subgroup of order $q$, of index the smaller
-    prime $p$, is always normal, and the subgroup of order $p$ need not be.'
+  - 'The false statement [[grp.actions.false-prime-index-is-normal]] is the same slip with $S_3$ as witness. Checking
+    which prime is the smallest is also what separates the two cases in the classification of the groups of order
+    $pq$ ([[grp.sylow.order-pq]]): the subgroup of order $q$, of index the smaller prime $p$, is always normal,
+    and the subgroup of order $p$ need not be.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B11.lean
+  declaration: Arche.Lessons.Sol.L3.B11.findTheFlaw
+  scope: For every group of order 12 and subgroup of index 3, the conclusions of the correct steps (the core has
+    order 4 or 2), the deduction of step 6, the counterexample to step 5 and to the claim in the dihedral group
+    of order 12, and a normal subgroup of order 4 in A4. The first isomorphism theorem in step 2 is replaced by
+    the divisibility of 6 by the index of the core.

@@ -32,13 +32,18 @@ annotations:
   - '[[tech.restrict-the-action-to-a-subgroup]].'
   related_uses:
   - 'Parts (a) and (b) say that $G$ is the internal semidirect product of $N$ by $G_x$ ([[grp.products.internal-semidirect-product]]);
-    for $S_4$ this is $S_4 = V_4 \rtimes S_3$. Part (a) without normality is the factorisation through
-    a transitive subgroup studied in the lesson on actions on cosets, after [[grp.actions.transitive-is-coset-action]].
-    If the action of $G$ is faithful, part (b) identifies $G$ with a subgroup of the holomorph of $N$
-    ([[grp.products.holomorph]]), through $nh \mapsto (n, \text{conjugation by } h)$. Faithfulness enters
-    at one step: if $h \in G_x$ commutes with every element of $N$, then by (b) $h \cdot (n \cdot x) =
-    n \cdot x$ for every $n$, so $h$ fixes every point and lies in the kernel; faithfulness gives $h =
-    e$, so $G_x$ embeds in the automorphism group of $N$. In general it does so only for the image of
-    $G$ in the group of permutations of $X$. Without faithfulness the identification of $G$ itself fails:
-    $G = C_2 \times C_2$ acting on two points through its first factor, with $N = C_2 \times \lbrace e
-    \rbrace$, satisfies the hypotheses, but $G$ has order $4$ and the holomorph of $C_2$ has order $2$.'
+    for $S_4$ this is $S_4 = V_4 \rtimes S_3$. Part (a) without normality is the factorisation through a transitive
+    subgroup studied in the lesson on actions on cosets, after [[grp.actions.transitive-is-coset-action]]. If the
+    action of $G$ is faithful, part (b) identifies $G$ with a subgroup of the holomorph of $N$ ([[grp.products.holomorph]]),
+    through $nh \mapsto (n, \text{conjugation by } h)$. Faithfulness enters at one step: if $h \in G_x$ commutes
+    with every element of $N$, then by (b) $h \cdot (n \cdot x) = n \cdot x$ for every $n$, so $h$ fixes every point
+    and lies in the kernel; faithfulness gives $h = e$, so $G_x$ embeds in the automorphism group of $N$. In general
+    it does so only for the image of $G$ in the group of permutations of $X$. Without faithfulness the identification
+    of $G$ itself fails: $G = C_2 \times C_2$ acting on two points through its first factor, with $N = C_2 \times
+    \lbrace e \rbrace$, satisfies the hypotheses, but $G$ has order $4$ and the holomorph of $C_2$ has order $2$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B18.lean
+  declaration: Arche.Lessons.Sol.L3.B18.regular_subgroup_and_stabiliser
+  scope: All three parts for any group and set, with (a) also giving trivial intersection, and in (c) the normality
+    and regularity of N, the correspondence, the stabiliser of order 6 and the action by conjugation, points numbered
+    from 0. Left out are the remarks on semidirect products and the holomorph.

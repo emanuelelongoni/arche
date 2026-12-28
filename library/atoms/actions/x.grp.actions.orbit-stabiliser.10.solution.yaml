@@ -25,7 +25,8 @@ techniques:
 - atom: tech.ask-what-the-proof-used
   span:
   - swap
-  citation: The exchange of factors is unjustified; commutation of the two acting elements would justify it, and nothing given supplies it.
+  citation: The exchange of factors is unjustified; commutation of the two acting elements would justify it, and
+    nothing given supplies it.
 references:
 - grp.actions.stabilisers-conjugate
 - grp.cosets.normal-subgroup
@@ -33,8 +34,8 @@ references:
 annotations:
   related_uses:
   - The same slip, commuting two elements without warrant, is the flaw to look for in any argument that concludes
-    two conjugate objects are equal; compare [[grp.cosets.normal-subgroup]], where $gH = Hg$ is a condition
-    and not a law.
+    two conjugate objects are equal; compare [[grp.cosets.normal-subgroup]], where $gH = Hg$ is a condition and
+    not a law.
 title: Where the stabiliser calculation fails
 gist: Interchanging the two factors assumes commutativity. In general stabilisers on one orbit are conjugate.
 steps:
@@ -67,3 +68,8 @@ relations:
 - relation: illuminates
   target: x.grp.actions.orbit-stabiliser.15
   reason: Part (a) there is the true statement that the flawed argument does prove when $G$ is abelian.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B14.lean
+  declaration: Arche.Lessons.Sol.L3.B14.stabiliser_flaw
+  scope: Steps (1), (2), (4), (5) hold for every action; step (3) and the claim fail for explicit elements of S3
+    acting on three points; equality holds for abelian groups and conjugacy of stabilisers for all groups.

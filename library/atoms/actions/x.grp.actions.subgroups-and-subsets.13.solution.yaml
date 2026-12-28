@@ -41,8 +41,14 @@ annotations:
   technique_note:
   - '[[tech.interpret-the-fixed-points]], [[tech.conjugate-by-relabelling]].'
   related_uses:
-  - 'That $D$ is its own normaliser comes from a count: $D$ is a Sylow $2$-subgroup of $S_4$ with $3$
-    conjugates (Exercise 15), so $|N_{S_4}(D)| = 24/3 = 8 = |D|$; counting the Sylow subgroups by the
-    index of a normaliser is [[grp.sylow.counting]]. It is consistent with [[grp.sylow.normaliser-self-normalising]],
-    but not an instance of it: that theorem says $N_G(N_G(P)) = N_G(P)$, not $N_G(P) = P$. The list of
-    normal subgroups of $D_4$ is on the data sheet [[grp.zoo.d4]].'
+  - 'That $D$ is its own normaliser comes from a count: $D$ is a Sylow $2$-subgroup of $S_4$ with $3$ conjugates
+    (Exercise 15), so $|N_{S_4}(D)| = 24/3 = 8 = |D|$; counting the Sylow subgroups by the index of a normaliser
+    is [[grp.sylow.counting]]. It is consistent with [[grp.sylow.normaliser-self-normalising]], but not an instance
+    of it: that theorem says $N_G(N_G(P)) = N_G(P)$, not $N_G(P) = P$. The list of normal subgroups of $D_4$ is
+    on the data sheet [[grp.zoo.d4]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B16.lean
+  declaration: Arche.Lessons.Sol.L3.B16.sol_sub13
+  scope: The subgroups of S4 with normaliser D are exactly the four named ones, these four are distinct, and D has
+    order 8. The intermediate list of the normal subgroups of D and the tests of the rejected candidates are not
+    stated separately.

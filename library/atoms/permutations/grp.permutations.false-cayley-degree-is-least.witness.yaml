@@ -17,13 +17,13 @@ source:
 refutes: grp.permutations.false-cayley-degree-is-least
 references: []
 title: $S_3$ in $S_3$, and $C_6$ in $S_5$
-gist: Two groups of order six that sit in a symmetric group on fewer than six points, and a count showing
-  that no smaller group does the like.
+gist: Two groups of order six that sit in a symmetric group on fewer than six points, and a count showing that no
+  smaller group does the like.
 parts:
 - id: object
   title: The witnesses
-  reason: One witness acts transitively on its three points and the other needs two orbits, of two and
-    of three points.
+  reason: One witness acts transitively on its three points and the other needs two orbits, of two and of three
+    points.
 - id: failure
   title: Where the argument fails
   reason: The proof of the theorem builds one faithful action and does not look for others.
@@ -37,5 +37,11 @@ requires:
 relations:
 - relation: illuminates
   target: grp.actions.faithful-transitive-iff-trivial-core
-  reason: S_3 on three points is the action on the cosets of a subgroup of order two, whose core is trivial;
-    C_6 in S_5 is the action through its subgroups of orders three and two, whose cores meet trivially.
+  reason: S_3 on three points is the action on the cosets of a subgroup of order two, whose core is trivial; C_6
+    in S_5 is the action through its subgroups of orders three and two, whose cores meet trivially.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B19.lean
+  declaration: Arche.Lessons.Sol.L3.B19.cayleyDegreeWitness
+  scope: Proves the two witnesses S_3 on three points and C_6 in S_5, that no group of order less than 6 embeds
+    in a smaller symmetric group, and that the claim is false. The closing remarks on where smaller actions come
+    from are left out.

@@ -82,67 +82,6 @@ theorem order_lines_wrong :
     rw [e, Nat.card_eq_fintype_card]
     decide
 
-/-- The class of `x` under conjugation by the elements of `N`. -/
-def classIn {G : Type*} [Group G] (N : Subgroup G) (x : G) : Set G :=
-  {z | ∃ n ∈ N, n * x * n⁻¹ = z}
-
-lemma image_classIn {G : Type*} [Group G] (N : Subgroup G) (x g : G) :
-    (fun z => g * z * g⁻¹) '' classIn N x =
-      classIn (N.map (MulAut.conj g).toMonoidHom) (g * x * g⁻¹) := by
-  ext w
-  constructor
-  · rintro ⟨z, ⟨n, hn, rfl⟩, rfl⟩
-    refine ⟨g * n * g⁻¹, ⟨n, hn, by simp⟩, ?_⟩
-    group
-  · rintro ⟨m, ⟨n, hn, rfl⟩, rfl⟩
-    refine ⟨n * x * n⁻¹, ⟨n, hn, rfl⟩, ?_⟩
-    simp only [MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_coe, MulAut.conj_apply]
-    group
-
-/-- x.grp.actions.classes-and-subgroups.08.solution: the missing step (2) and step (3). -/
-theorem missing_step {G : Type*} [Group G] (N : Subgroup G) [N.Normal] (x g : G) :
-    (fun z => g * z * g⁻¹) '' classIn N x = classIn N (g * x * g⁻¹) ∧
-    Set.BijOn (fun z => g * z * g⁻¹) (classIn N x) (classIn N (g * x * g⁻¹)) ∧
-    Cardinal.mk (classIn N x) = Cardinal.mk (classIn N (g * x * g⁻¹)) := by
-  have hN : N.map (MulAut.conj g).toMonoidHom = N := by
-    apply le_antisymm
-    · rintro _ ⟨n, hn, rfl⟩
-      exact (inferInstance : N.Normal).conj_mem n hn g
-    · intro n hn
-      refine ⟨g⁻¹ * n * g, ?_, ?_⟩
-      · simpa using (inferInstance : N.Normal).conj_mem n hn g⁻¹
-      · simp [mul_assoc]
-  have himg := image_classIn N x g
-  rw [hN] at himg
-  have hinj : Function.Injective (fun z : G => g * z * g⁻¹) := fun a b h =>
-    mul_left_cancel (mul_right_cancel h)
-  refine ⟨himg, ?_, ?_⟩
-  · rw [← himg]; exact hinj.injOn.bijOn_image
-  · rw [← himg]; exact (Cardinal.mk_image_eq hinj).symm
-
-/-- x.grp.actions.classes-and-subgroups.08.solution: without normality the image is the class of
-`g x g⁻¹` in `g N g⁻¹`, which need not be a class of `N`. -/
-theorem without_normality :
-    (∀ (G : Type) [Group G] (N : Subgroup G) (x g : G),
-      (fun z => g * z * g⁻¹) '' classIn N x =
-        classIn (N.map (MulAut.conj g).toMonoidHom) (g * x * g⁻¹)) ∧
-    ∃ (N : Subgroup (Equiv.Perm (Fin 3))) (x g : Equiv.Perm (Fin 3)), x ∈ N ∧
-      ∀ z ∈ N, classIn (N.map (MulAut.conj g).toMonoidHom) (g * x * g⁻¹) ≠ classIn N z := by
-  refine ⟨fun G _ N x g => image_classIn N x g, ?_⟩
-  set x : Equiv.Perm (Fin 3) := Equiv.swap 0 1 with hx
-  set g : Equiv.Perm (Fin 3) := Equiv.swap 0 1 * Equiv.swap 1 2 with hg
-  refine ⟨Subgroup.zpowers x, x, g, Subgroup.mem_zpowers x, ?_⟩
-  intro z hz h
-  have h1 : g * x * g⁻¹ ∈ classIn ((Subgroup.zpowers x).map (MulAut.conj g).toMonoidHom)
-      (g * x * g⁻¹) := ⟨1, one_mem _, by simp⟩
-  rw [h] at h1
-  obtain ⟨n, hn, e⟩ := h1
-  have h2 : g * x * g⁻¹ ∈ Subgroup.zpowers x := e ▸ mul_mem (mul_mem hn hz) (inv_mem hn)
-  obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.1 h2
-  have h3 : Commute (g * x * g⁻¹) x := hk ▸ (Commute.refl x).zpow_left k
-  have h4 : ¬ (g * x * g⁻¹) * x = x * (g * x * g⁻¹) := by rw [hx, hg]; decide
-  exact h4 h3.eq
-
 /-! ### Exercise 13 -/
 
 /-- The group of order two. -/

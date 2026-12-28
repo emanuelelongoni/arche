@@ -776,6 +776,7 @@ theorem order_lines :
         + {x : G | x ∈ N ∧ {y | IsConj x y}.Nontrivial}.ncard ∧
       (∀ x ∈ N, {y | IsConj x y}.Nontrivial →
         {y | IsConj x y}.ncard ∣ p ^ n ∧ p ∣ {y | IsConj x y}.ncard) ∧
+      (∀ x ∈ N, {y | IsConj x y}.Nontrivial → {y | IsConj x y}.ncard ∣ Nat.card N) ∧
       p ∣ {x : G | x ∈ N ∧ {y | IsConj x y}.Nontrivial}.ncard ∧
       p ∣ Nat.card N ∧
       p ∣ Nat.card (N ⊓ center G : Subgroup G) ∧
@@ -827,8 +828,16 @@ theorem order_lines :
       rw [Nat.card_congr e] at h
       exact Nat.modEq_zero_iff_dvd.1 (h.symm.trans (Nat.modEq_zero_iff_dvd.2 hpN))
     have hle : p ≤ Nat.card (N ⊓ center G : Subgroup G) := Nat.le_of_dvd Nat.card_pos hpZ
-    refine ⟨fun x hx => cls_subset_normal N hx, ?_, hsplit, fun x _ h => hcl x h, ?_, hpN, hpZ,
-      hle, ?_⟩
+    have hclN : ∀ x ∈ N, {y | IsConj x y}.Nontrivial → {y | IsConj x y}.ncard ∣ Nat.card N := by
+      intro x hx hnt
+      obtain ⟨k, _, hk⟩ := (Nat.dvd_prime_pow hp).1 (hcl x hnt).1
+      obtain ⟨m, hm⟩ := (hGp.to_subgroup N).exists_card_eq
+      have hle : {y | IsConj x y}.ncard ≤ Nat.card N :=
+        Set.ncard_le_ncard (cls_subset_normal N hx) (Set.toFinite _)
+      rw [hk, hm] at hle ⊢
+      exact pow_dvd_pow p ((Nat.pow_le_pow_iff_right hp.one_lt).1 hle)
+    refine ⟨fun x hx => cls_subset_normal N hx, ?_, hsplit, fun x _ h => hcl x h, hclN, ?_, hpN,
+      hpZ, hle, ?_⟩
     · intro x hx
       rw [mem_inf, mem_center_iff]
       simp only [hx, true_and, mul_inv_eq_iff_eq_mul]

@@ -4,8 +4,7 @@ cluster: permutations
 status: draft
 refutes: grp.permutations.false-automorphisms-preserve-cycle-type
 title: An outer automorphism in degree 6
-gist: It sends a transposition to a product of three disjoint transpositions and a 3-cycle to a product
-  of two.
+gist: It sends a transposition to a product of three disjoint transpositions and a 3-cycle to a product of two.
 body: |-
   *The witness*
 
@@ -30,12 +29,11 @@ requires:
   reason: Shows that degree 6 is the only failure.
 - atom: grp.permutations.conjugation-relabels
   capability: apply
-  reason: A conjugation keeps the cycle type, so the claim holds in every degree where all automorphisms
-    are inner.
+  reason: A conjugation keeps the cycle type, so the claim holds in every degree where all automorphisms are inner.
 - atom: grp.homs.automorphisms-permute-classes
   capability: apply
-  reason: Says what an automorphism must preserve, the order of an element and the size of its class,
-    which is less than the cycle type.
+  reason: Says what an automorphism must preserve, the order of an element and the size of its class, which is less
+    than the cycle type.
 references:
 - grp.permutations.outer-automorphism-of-s6
 - grp.permutations.aut-of-sn
@@ -45,3 +43,9 @@ source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 799
   last: 799
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B19.lean
+  declaration: Arche.Lessons.Sol.L3.B19.cycleTypeWitness
+  scope: Proves that an outer automorphism of S_6 exists, that every outer one changes the cycle types of the three
+    named permutations as stated, that for n other than 6 automorphisms are conjugations and keep cycle type, that
+    order and class size are preserved, the two classes of 15 involutions, and that the claim is false.

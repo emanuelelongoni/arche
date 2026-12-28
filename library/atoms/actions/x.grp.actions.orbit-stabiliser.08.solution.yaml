@@ -30,10 +30,14 @@ annotations:
   technique_note:
   - '[[tech.let-the-group-act]].'
   related_uses:
-  - 'This is a second proof of [[grp.cosets.product-formula]]. Restricting an action of the whole group
-    to a subgroup and counting the subgroup''s orbits is how [[grp.sylow.conjugacy]] is proved: in one
-    standard proof the whole group acts on the left cosets of a Sylow subgroup, as here, and in another
-    on its conjugates. Letting the group $H \times K$ act on $G$ by $(h, k) \cdot g = h g k^{-1}$ gives
-    the formula in one step: the orbit of $e$ is $HK$ and its stabiliser is $\lbrace (h, h) : h \in H
-    \cap K \rbrace$, so [[grp.actions.orbit-stabiliser-finite-count]] reads $|H| \cdot |K| = |HK| \cdot |H \cap K|$.
-    The other orbits of that action are the double cosets $HgK$.'
+  - 'This is a second proof of [[grp.cosets.product-formula]]. Restricting an action of the whole group to a subgroup
+    and counting the subgroup''s orbits is how [[grp.sylow.conjugacy]] is proved: in one standard proof the whole
+    group acts on the left cosets of a Sylow subgroup, as here, and in another on its conjugates. Letting the group
+    $H \times K$ act on $G$ by $(h, k) \cdot g = h g k^{-1}$ gives the formula in one step: the orbit of $e$ is
+    $HK$ and its stabiliser is $\lbrace (h, h) : h \in H \cap K \rbrace$, so [[grp.actions.orbit-stabiliser-finite-count]]
+    reads $|H| \cdot |K| = |HK| \cdot |H \cap K|$. The other orbits of that action are the double cosets $HgK$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B13.lean
+  declaration: Arche.Lessons.Sol.L3.B13.cosetsAndProduct
+  scope: Both parts for finite subgroups H and K of an arbitrary group, the size of HK in product form, and an example
+    in S3 where HK is not a subgroup.

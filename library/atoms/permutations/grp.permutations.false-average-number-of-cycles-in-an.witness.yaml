@@ -4,8 +4,7 @@ cluster: permutations
 status: draft
 refutes: grp.permutations.false-average-number-of-cycles-in-an
 title: Three even permutations of three points
-gist: The three even permutations of three points have 5/3 cycles on average, against 11/6 over all six
-  permutations.
+gist: The three even permutations of three points have 5/3 cycles on average, against 11/6 over all six permutations.
 body: |-
   *The witness*
 
@@ -38,8 +37,8 @@ parts:
 requires:
 - atom: grp.permutations.sign-formulas
   capability: apply
-  reason: The sign is (-1) to the power n minus the number of cycles, so the even permutations are those
-    whose number of cycles has the parity of n.
+  reason: The sign is (-1) to the power n minus the number of cycles, so the even permutations are those whose number
+    of cycles has the parity of n.
 - atom: grp.permutations.cycle
   capability: read
   reason: The elements of A_3 and A_4 are written in cycle notation.
@@ -54,3 +53,9 @@ references:
 - grp.permutations.eg-cycle-statistics-of-s4
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B19.lean
+  declaration: Arche.Lessons.Sol.L3.B19.averageCyclesWitness
+  scope: Proves the counts and averages stated for degrees 1 to 4, the sign formula in terms of the number of cycles,
+    and that the claim is false. The formula for the difference from the harmonic number checked by machine for
+    degrees 2 to 8, which the atom says is not proved there, is left out.

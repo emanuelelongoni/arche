@@ -38,9 +38,15 @@ annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]], [[tech.test-against-infinite-groups]], [[tech.realise-inside-a-concrete-group]].'
   related_uses:
-  - 'Part (d) is [[grp.actions.false-conjugate-inside-means-normalises]] in matrix form; the group of
-    affine maps used there is the group of these matrices with second row $(0, 1)$. One inclusion suffices
-    in the definition of a normal subgroup ([[grp.cosets.normal-subgroup]]) for a different reason, which
-    works for infinite $H$ too: there the inclusion is assumed for $g^{-1}$ as well, and $g^{-1}Hg \subseteq
-    H$, conjugated by $g$, gives $H \subseteq gHg^{-1}$ (see [[grp.actions.false-conjugate-inside-means-normalises]]).
-    The argument of (a) works one element $g$ at a time, and only for finite $H$.'
+  - 'Part (d) is [[grp.actions.false-conjugate-inside-means-normalises]] in matrix form; the group of affine maps
+    used there is the group of these matrices with second row $(0, 1)$. One inclusion suffices in the definition
+    of a normal subgroup ([[grp.cosets.normal-subgroup]]) for a different reason, which works for infinite $H$ too:
+    there the inclusion is assumed for $g^{-1}$ as well, and $g^{-1}Hg \subseteq H$, conjugated by $g$, gives $H
+    \subseteq gHg^{-1}$ (see [[grp.actions.false-conjugate-inside-means-normalises]]). The argument of (a) works
+    one element $g$ at a time, and only for finite $H$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B16.lean
+  declaration: Arche.Lessons.Sol.L3.B16.sol_sub14
+  scope: Parts (a) to (c) for every group, and the witness of (d) in GL2 over the rationals with H infinite, g of
+    infinite order and H of infinite index. The infinite index is proved from part (c) rather than by listing distinct
+    cosets.

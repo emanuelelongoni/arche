@@ -631,3 +631,24 @@ def test_an_answer_that_its_lane_leaves_lying_goes_to_any_session(desk, github):
     assert w.choose("review", [claim], library, todo, records) is None
     claim["at"] = (w.now() - datetime.timedelta(hours=w.STALE + 1)).isoformat()
     assert w.choose("review", [claim], library, todo, records)["name"] == "N1"
+
+
+def test_kinds_that_are_certified_here_stay_out_unless_a_pull_request_brings_them(desk, github):
+    git(desk, "checkout", "-q", "-b", "claude/one", "origin/main")
+    (desk / "library/atoms/c/grp.n.s.yaml").write_text(proof("grp.n.s", "grp.n", "04-four").replace("kind: proof", "kind: solution"))
+    git(desk, "add", "library")
+    git(desk, "commit", "-qm", "one")
+    git(desk, "push", "-q", "origin", "claude/one")
+    git(desk, "checkout", "-q", "main")
+    (desk / "library/atoms/c/grp.a.s.yaml").write_text(proof("grp.a.s", "grp.a", "01-one").replace("kind: proof", "kind: solution"))
+    git(desk, "add", "library")
+    git(desk, "commit", "-qm", "merged")
+    git(desk, "push", "-q", "origin", "main", f"main:{astra.AHEAD.removeprefix('origin/')}")
+    github["pulls"] = [{"number": 7, "id": 0, "draft": False, "base": {"ref": "main"},
+                        "head": {"ref": "claude/one", "repo": {"full_name": astra.REPO}}}]
+
+    def units(**more):
+        return {unit for _, _, _, unit, *_ in w.uncertified(w.Library(**more), set(), {})}
+
+    assert units() - units(here=["solution"]) == {"atom:grp.a.s"}
+    assert {"atom:grp.n.s", "atom:grp.a.p"} <= units(here=["solution"])

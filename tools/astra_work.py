@@ -149,7 +149,8 @@ def waiting(skip):
 class Library:
     """The newest text: open pull requests, then the integration branch, then main."""
 
-    def __init__(self, skip=(), last=(), kept=(), soon=()):
+    def __init__(self, skip=(), last=(), kept=(), soon=(), here=()):
+        self.here = tuple(here)  # kinds of merged atoms that sessions here certify, so that Astra leaves them
         self.last = last  # pull requests whose certificates let those of the others go first
         self.kept = tuple(kept)  # beginnings of the names of texts that the owner judges, before and after their merge
         self.main = astra.Tree("origin/main")
@@ -202,7 +203,8 @@ def uncertified(library, busy, dealt):
     pulls = sorted(library.pulls, key=lambda p: p[0] in library.last)
     places = [(i, tree, branch, [u[5:] for u in units if u.startswith("atom:")], PROVED + ["example"])
               for i, (_, branch, tree, units) in enumerate(pulls)]
-    places.append((len(places), library.base, base_branch, sorted(library.base.atoms), PROVED))
+    places.append((len(places), library.base, base_branch, sorted(library.base.atoms),
+                   [k for k in PROVED if k not in library.here]))
     users = defaultdict(int)
     sure = set()  # statements that have a certificate, their own or that of a proof
     for name in library.base.atoms:
@@ -549,7 +551,8 @@ def next_piece(kind, wait, lane=None):
         kind = "review"
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
-    library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []), todo.get("pulls_first", []))
+    library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []), todo.get("pulls_first", []),
+                      todo.get("certified_here", []))
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
@@ -721,7 +724,8 @@ def show_board():
     claims, records = board(), astra.ledger()
     read, wanted, _ = records
     todo = plan()
-    library = Library(todo["skip"], kept=todo.get("judged_by_owner", []), soon=todo.get("pulls_first", []))
+    library = Library(todo["skip"], kept=todo.get("judged_by_owner", []), soon=todo.get("pulls_first", []),
+                      here=todo.get("certified_here", []))
     for c in claims:
         state = c["state"]
         if state == "working":
@@ -743,6 +747,8 @@ def show_board():
         proofs[place] += waits and kind >= 0
         counts["in pull requests" if waits else "files of claims" if kind < 0 else f"of kind {PROVED[kind]}"] += 1
     print("to certify: " + ", ".join(f"{n} {k}" for k, n in counts.items()))
+    if library.here:
+        print(f"certified here and not by Astra: merged atoms of kind {', '.join(library.here)}")
     lines, total = [], 0
     for place, (number, branch, tree, units) in enumerate(library.pulls):
         new, old = unread(tree, units, records)

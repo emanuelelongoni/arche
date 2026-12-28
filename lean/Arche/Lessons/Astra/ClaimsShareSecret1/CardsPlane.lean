@@ -149,3 +149,45 @@ private lemma reorder (p : Layout) (h : onLine p 0 = line 0) :
   refine ⟨a,perms _ ha,fun x hx => ?_⟩
   have : x = 0 ∨ x = 1 ∨ x = 3 := by simpa [line] using hx
   rcases this with rfl|rfl|rfl <;> assumption
+
+lemma shift_zero (p : Layout) (i : Card) :
+    onLine ((shift i).trans p) 0 = onLine p i := by
+  rw [trans_line,shift_line,show i+0=i by revert i; decide]; rfl
+
+lemma move_mem (i x : Card) : shift i x ∈ line i ↔ x ∈ line 0 := by
+  have h := mem_onLine (shift i) 0 (shift i x)
+  rw [shift_line,show i+0=i by exact (by decide : ∀ z : Card, z+0=z) i,Equiv.symm_apply_apply] at h
+  exact h
+
+/-- Any of the announced lines is compatible with any placement of its three
+cards on any initial line. Only the other four positions need to be random. -/
+theorem compatible (p r : Layout) (i : Card) (h : onLine p i ∈ announcement r) :
+    ∃ z : Layout, (∀ x ∈ line i, z x = p x) ∧ announcement z = announcement r := by
+  obtain ⟨j,hj⟩ := (announced _ _).mp h
+  let t := (shift j).trans r
+  let u := (shift i).trans p
+  have hh : onLine (u.trans t.symm) 0 = line 0 := by
+    have ht : onLine t 0 = onLine u 0 := by rw [shift_zero,shift_zero,hj]
+    rw [trans_line, ← ht,onLine,map_map]
+    ext x
+    simp
+  obtain ⟨a,ha,he⟩ := reorder _ hh
+  refine ⟨((shift i).symm.trans a).trans t,?_,?_⟩
+  · intro x hx
+    have hm := (move_mem i ((shift i).symm x)).mp (by simpa)
+    change t (a ((shift i).symm x)) = p x
+    rw [he _ hm,Equiv.trans_apply u t.symm,Equiv.apply_symm_apply]
+    simp [u]
+  · rw [Sym.announce (Sym.trans (unshift_sym i) ha)]
+    exact (shift_sym j).announce r
+
+/-- Equality of announcements is invariant under any renaming of the cards. -/
+lemma rename (p r f : Layout) (h : announcement p = announcement r) :
+    announcement (p.trans f) = announcement (r.trans f) := by
+  have eq (z : Layout) : announcement (z.trans f) =
+      (announcement z).image (fun s => s.map f.toEmbedding) := by
+    rw [announcement,announcement,image_image]
+    exact image_congr fun i _ => trans_line z f i
+  rw [eq,eq,h]
+
+end Arche.Lessons.Astra.ClaimsShareSecret1.CardsPlane

@@ -156,12 +156,12 @@ Why ten swings and not one? Starting and stopping together are wrong by perhaps 
 The error is the same whether you wait for one swing or for ten. After ten swings it is spread over ten. So the time of one swing is wrong by about $0.02$ seconds instead of $0.2$. For a swing of two seconds this is one part in a hundred instead of one in ten. For a short thread, with a swing of one second, it is two in a hundred.
 :::
 
-Enter what you have found. The picture shows the logarithms of the lengths and times. If $T$ is a constant times a power of $l$, your points lie on a line, and the power is its slope. If the angle is the same each time and nothing else matters, units promise the slope $\frac12$.
+Enter what you have found. The picture shows the logarithms of the lengths and times. If $T$ is a constant times a power of $l$, your points lie on a line, and the power is its slope. If the angle and $g$ are the same each time and nothing else matters, units promise the slope $\frac12$.
 
 ::live swings
 
 :::note
-*What the slope can tell.* A slope near $\frac12$ does not prove the law. But let the longest thread be four times the shortest, and the times be wrong by at most one part in a hundred. Then a slope of $0.6$ would show that something was forgotten, that the angle was not the same, or that the lengths were measured to the wrong point.
+*What the slope can tell.* A slope near $\frac12$ does not prove the law. But compare only the shortest and the longest thread, at the same place. Let the longest be exactly four times as long, and the two times be wrong by at most one part in a hundred. Then a slope of $0.6$ between these two points would show that something was forgotten, that the angle was not the same, or that the lengths were measured to the wrong point.
 :::
 
 If you take on trust that $C$ is nearly $2\pi$ for small swings, then each measurement gives an estimate: $g$ is about $4\pi^2\frac l{T^2}$. You have weighed the pull of the Earth with a bunch of keys. An error of one part in a hundred in $T$ makes about two parts in a hundred in $g$, because $T$ is squared.

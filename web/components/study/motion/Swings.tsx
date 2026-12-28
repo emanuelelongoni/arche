@@ -113,7 +113,7 @@ export function Swings({ state, onChange }: { state?: Partial<SwingsState>; onCh
       <p className="motion__say" aria-live="polite">
         {fit && spread > 1.2 ? (
           <>
-            The slope is <b>{say(fit.slope, 2)}</b>. {points.length < 3 ? "Two points always lie on a line. Take a third length." : spread < 2.5 ? "The lengths are close together, so the slope is uncertain. Take a much shorter or longer thread." : "With the same angle each time, and if nothing else matters, units promise 0.5."}
+            The slope is <b>{say(fit.slope, 2)}</b>. {points.length < 3 ? "Two points always lie on a line. Take a third length." : spread < 2.5 ? "The lengths are close together, so the slope is uncertain. Take a much shorter or longer thread." : "With the same angle and the same g each time, and if nothing else matters, units promise 0.5."}
           </>
         ) : (
           "Enter at least two lengths between 5 and 400 cm, the longest more than 1.2 times the shortest, each with the time of ten swings, between 4 and 40 s."

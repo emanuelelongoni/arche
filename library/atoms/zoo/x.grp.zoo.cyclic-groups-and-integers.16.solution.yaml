@@ -13,8 +13,8 @@ source:
 solves: x.grp.zoo.cyclic-groups-and-integers.16
 techniques:
 - atom: tech.pin-down-a-map-by-generator-images
-  citation: '[[tech.pin-down-a-map-by-generator-images]]: the image of $1$ must have order $4$, which
-    leaves two candidates, and both work.'
+  citation: '[[tech.pin-down-a-map-by-generator-images]]: the image of $1$ must have order $4$, which leaves two
+    candidates, and both work.'
 references:
 - grp.zoo.cn-automorphisms
 - grp.zoo.eg-roots-of-unity
@@ -22,7 +22,13 @@ references:
 - x.grp.zoo.cyclic-groups-and-integers.11
 annotations:
   technique_note:
-  - '[[tech.pin-down-a-map-by-generator-images]]: the image of $1$ must have order $4$, which leaves two
-    candidates, and both work.'
+  - '[[tech.pin-down-a-map-by-generator-images]]: the image of $1$ must have order $4$, which leaves two candidates,
+    and both work.'
   related_uses:
   - '[[grp.zoo.eg-roots-of-unity]]; [[grp.zoo.cn-automorphisms]]; [[x.grp.zoo.cyclic-groups-and-integers.11]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B13.lean
+  declaration: Arche.Lessons.Sol.L8.B13.isos_to_mu4
+  scope: The fourth roots of unity are 1, i, -1, -i with orders 1, 4, 2, 4, and there are exactly two isomorphisms
+    from Z/4 onto them, k to i^k and k to (-i)^k; also phi(4) = 2 = |Aut(Z/4)| and every isomorphism is the first
+    one composed with an automorphism.

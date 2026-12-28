@@ -21,8 +21,12 @@ references:
 - grp.zoo.euclidean-plane-classification
 annotations:
   technique_note:
-  - None from the registry. Each part is a direct calculation with the rule for composing maps $x \mapsto
-    cx + k$.
+  - None from the registry. Each part is a direct calculation with the rule for composing maps $x \mapsto cx + k$.
   related_uses:
-  - Part 5 of [[grp.zoo.affine-group-of-fp]] is the general statement. A rotation of the plane about a
-    point $P$ is likewise the rotation about the origin conjugated by the translation to $P$ ([[grp.zoo.euclidean-plane-classification]]).
+  - Part 5 of [[grp.zoo.affine-group-of-fp]] is the general statement. A rotation of the plane about a point $P$
+    is likewise the rotation about the origin conjugated by the translation to $P$ ([[grp.zoo.euclidean-plane-classification]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B29.lean
+  declaration: Arche.Lessons.Sol.L8.B29.affine_map_of_F5
+  scope: The only fixed point is 2, the second, third and fourth powers of f are as stated, f has order 4 as does
+    the multiplier 2, and s = 2 is the only solution of f = t_s m_2 t_s inverse.

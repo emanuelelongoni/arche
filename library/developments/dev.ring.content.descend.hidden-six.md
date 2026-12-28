@@ -115,7 +115,7 @@ A primitive polynomial of positive degree with whole coefficients can be split i
 So the answer to the question at the beginning is no. Compare with your guess.
 :::
 
-So, to find out whether $X^4 + 1$ splits over the rational numbers, one needs to look only for factors with whole coefficients. [On another page](/read/dev.ring.factoring.quartic.which-pairs) this was settled by drawing the roots.
+So, to find out whether $X^4 + 1$ splits over the rational numbers, one needs to look only for factors with whole coefficients. [Drawing the roots](/read/dev.ring.factoring.quartic.which-pairs) settles this as well.
 
 :::pause
 Let $f = X^n + c_{n - 1}X^{n - 1} + \cdots + c_0$ with whole coefficients. Show that every rational root of $f$ is a whole number and divides $c_0$.

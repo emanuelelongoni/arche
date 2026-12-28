@@ -130,7 +130,7 @@ theorem certificate (f u : ℝ) (hf : 0 < f) (h : f < 1) (hu : 0 < u) :
     intro k _
     rw [show (1:ℝ)-k*f/n = den f n k/n by
       unfold den; rw [sub_div,div_self (by positivity : (n:ℝ) ≠ 0)]]
-    exact (div_div_div_cancel_right₀ (by positivity : (n:ℝ) ≠ 0)).symm
+    exact (div_div_div_cancel_right₀ (by positivity : (n:ℝ) ≠ 0) _ _).symm
   · apply strictMono_nat_of_lt_succ
     intro n
     apply mul_lt_mul_of_pos_left _ hu
@@ -138,7 +138,7 @@ theorem certificate (f u : ℝ) (hf : 0 < f) (h : f < 1) (hu : 0 < u) :
     · subst n
       simpa [total,part,den] using hf
     exact increase hf h (Nat.pos_of_ne_zero hn)
-  · simpa [gain] using (limit hf h).const_mul u
+  · simpa [gain, Function.comp_def] using! (limit hf h).const_mul u
   · norm_num [gain,total,part,den]
     <;> ring
   · norm_num [gain,total,part,den,sum_range_succ]

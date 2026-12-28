@@ -52,5 +52,18 @@ lemma scale {g : XT → ℝ} {a : ℝ} (h : ContDiffAt ℝ 2 f z)
   unfold partialD
   rw [e.fderiv_eq, fderiv_const_mul d]
   rfl
+
+theorem wave {e b : XT → ℝ} {c : ℝ} (hc : 0 < c)
+    (he : ContDiffAt ℝ 2 e z) (hb : ContDiffAt ℝ 2 b z)
+    (h : ∀ᶠ y in 𝓝 z, dx e y = -dt b y)
+    (k : ∀ᶠ y in 𝓝 z, dx b y = -(1/c^2) * dt e y) :
+    dt (dt e) z = c^2 * dx (dx e) z ∧ dt (dt b) z = c^2 * dx (dx b) z := by
+  have j : ∀ᶠ y in 𝓝 z, dx e y = (-1) * dt b y := by simpa using h
+  unfold dt dx
+  constructor
+  · rw [scale hb j,mixed hb,scale he k]
+    field_simp
+  · rw [scale he k,mixed he,scale hb j]
+    field_simp
 end
 end Arche.Lessons.Astra.ClaimsDevAnaFluxLightTwoMeasurements1.Plane

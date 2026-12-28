@@ -69,7 +69,7 @@ It refuses to write if any text changed without a yes for exactly that version. 
 - `automatic`: passed by rule, not read by the owner;
 - `unrecorded`: before 27 December 2026, when nobody kept a log. Those lines were rebuilt from the history of the site.
 
-`version` is the fingerprint of `tools/astra.py`. The commit of a release has the full text. Atoms are counted for each release, not listed. A release whose `time` is `merge` has the minute of its merge, because the host no longer knows when it was online.
+`version` is the fingerprint of `tools/astra.py`. The commit of a release has the full text. Atoms are counted for each release, not listed; its groups stand there with their marks. A release whose `time` is `merge` has the minute of its merge, because the host no longer knows when it was online.
 
 The repository is public: no line, note or batch quotes the owner's comments.
 
@@ -86,6 +86,7 @@ python3 tools/release.py prepare --target <commit> --yes <file with what the des
 - each text without a yes stays as it is online, or away if it was never there;
 - the stories that are online change together or not at all, because they share one list of days. A new one can wait by itself, and its day leads to a reading until then;
 - an atom that claims something, is new or changed, and has no certificate stays as it is online, or away;
+- each group without a yes stays as it is online, or away (next section);
 - a new reading is named in the plan, with its question and no more, although the design of its inquiry waits, and `/next` asks only about what is there.
 
 The command stops if an approved text shows or links to something that is held back. Approve that too, or wait. It names the links of the site itself, such as the footer, that lead to a text which is held back: repair them in the release. Then, before `online` moves:
@@ -94,7 +95,23 @@ The command stops if an approved text shows or links to something that is held b
 2. Try the log: `python3 tools/release.py log --release <commit> --yes <file> --dry-run`.
 3. At 22:00, move `online` to the commit, once for the whole release. When the site is up, write the log and merge it into `main`.
 
-What changed in the site itself, its look and its tools, has no route of its own. Say it in one sentence when you ask for the yes.
+## What comes besides texts
+
+The owner decided this on 28 December 2026: **everything goes through triage**, also what probably needs no attention from them. Whatever is no text stands at the bottom of the page "Going online" of the desk, in groups, and goes online only if they selected it and handed it off. A group is approved as a whole, in the same line as a text:
+
+| Group | What it holds |
+|---|---|
+| `entries:<family>` | the new and changed entries of one family of `library/atoms/` |
+| `entries:techniques` | the pages of the techniques, their overview and the practice |
+| `site:web` | the look and the tools of the site. Only what is merged into `main` or the working branch |
+| `site:plan` | the plan of what is written and what is to come |
+| `site:next` | the questions, steps and paths of `/next` |
+
+The route of every group is `automatic`: nobody asks the owner to read it. The desk says how many entries are new, how many changed, and in how many of these a statement or a definition now reads differently, which is what deserves a look. `python3 tools/release.py groups --target <commit>` prints the groups.
+
+A mark covers the whole group. If one file of it changes after the yes, the group waits for the next evening. Two things come with an approved text and need no yes of their own: the tools which that text shows, and its place in the plan. What no reader sees, such as certificates and notes for agents, comes along unasked.
+
+An approved text can need a group, for an entry that it links to or for the form of its page. `prepare` stops then and names the group. If the owner did not hand it off, the text waits too. A file of the site that had to be repaired in the release itself is named with `log --by-hand`.
 
 ## Questions called open
 

@@ -2,108 +2,216 @@
 - id: picture-returns
   place: 'Try back'
   claim: 'For every $N \ge 1$ the map $(x,y) \mapsto (2x+y, x+y)$ of $(\mathbb Z/N)^2$ to itself is a bijection, and some power of it with an exponent $k \ge 1$ is the identity.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B15.lean
+    declaration: Arche.Lessons.Claims.P3082B15.picture_returns
+    scope: "For every N at least 1 the map on the pairs of residues modulo N is bijective and some iterate with exponent at least 1 is the identity."
 - id: film-backwards
   place: 'Try reverse'
   claim: 'Let $A$ have the rows $(2,1)$ and $(1,1)$, and let $T$ have the rows $(0,1)$ and $(-1,0)$. Then $A^{-1} = T^{-1}AT$ over the integers.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B15.lean
+    declaration: Arche.Lessons.Claims.P3082B15.film_backwards
+    scope: "A and T have invertible determinants over the integers, and the identity of integer matrices holds as stated, with the inverses of A and of T."
 - id: returns-determine-cycles
   place: 'Try cycles and try counting'
   claim: 'Let $f$ and $g$ be permutations of a finite set. They are conjugate if and only if $f^k$ and $g^k$ have equally many fixed points for every $k \ge 1$.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B15.lean
+    declaration: Arche.Lessons.Claims.P3082B15.returns_determine_cycles
+    scope: "Both directions for permutations of any finite type with decidable equality, with fixed points of all powers k at least 1 counted."
 - id: no-more-than-renaming
   place: 'The law "No more than renaming"'
   claim: 'Two permutations of a finite set whose permutation matrices are similar over the real numbers are conjugate as permutations.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B15.lean
+    declaration: Arche.Lessons.Claims.P3082B15.no_more_than_renaming
+    scope: "Permutations of one finite set whose real permutation matrices are conjugate by an invertible real matrix are conjugate permutations."
 - id: cat-lines
   place: 'Try lines'
   claim: 'Let $p > 5$ be a prime and $A$ the matrix with the rows $(2,1)$ and $(1,1)$ over $\mathbb Z/p$. There are $\lambda$ and $v \ne 0$ with $Av = \lambda v$ if and only if $5$ is a square modulo $p$.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B15.lean
+    declaration: Arche.Lessons.Claims.P3082B15.cat_lines
+    scope: "For every prime p greater than 5, an eigenvalue with a nonzero eigenvector over the integers modulo p exists exactly if 5 is a square."
 - id: cat-period-square
   place: 'Try split, and the sentence after it'
   claim: 'Let $p > 5$ be a prime for which $5$ is a square modulo $p$, and $A$ the matrix with the rows $(2,1)$ and $(1,1)$. Then $A^{(p-1)/2} = 1$ modulo $p$.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B15.lean
+    declaration: Arche.Lessons.Claims.P3082B15.cat_period_square
+    scope: "For every prime p greater than 5 with 5 a square modulo p, the matrix to the power (p-1)/2 is the identity."
 - id: cat-period-not-square
   place: 'Try nonsplit'
   claim: 'Let $p > 5$ be a prime for which $5$ is not a square modulo $p$, and $A$ the matrix with the rows $(2,1)$ and $(1,1)$. Then $A^{p+1} = 1$ modulo $p$.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B15.lean
+    declaration: Arche.Lessons.Claims.P3082B15.cat_period_not_square
+    scope: "For every prime p greater than 5 with 5 not a square modulo p, the matrix to the power p+1 is the identity."
 - id: cat-modulo-five
   place: 'Try five'
   claim: 'Let $A$ be the matrix with the rows $(2,1)$ and $(1,1)$ modulo $5$. For $k \ge 1$ we have $A^k = 1$ if and only if $10$ divides $k$.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B15.lean
+    declaration: Arche.Lessons.Claims.P3082B15.cat_modulo_five
+    scope: "For every k at least 1, the k-th power modulo 5 is the identity exactly if 10 divides k."
 - id: two-by-two
   place: 'The law "Two by two"'
   claim: 'Let $A$ and $B$ be $2$ by $2$ matrices over a field, neither of them a multiple of the identity. They are similar if and only if they have the same trace and the same determinant.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B15.lean
+    declaration: Arche.Lessons.Claims.P3082B15.two_by_two
+    scope: "Over every field, for two 2 by 2 matrices that are not scalar multiples of the identity, conjugacy by an invertible matrix is equivalent to equal trace and determinant."
 - id: difference-is-derivative
   place: 'Try difference'
   claim: 'On the space of the real polynomials of degree at most $n$, $n \ge 0$, there is an invertible linear map $P$ with $P(f^\prime)(x) = (Pf)(x+1) - (Pf)(x)$ for all $f$.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B16.lean
+    declaration: Arche.Lessons.Claims.P3082B16.difference_is_derivative
+    scope: "For every n, on the real polynomials of degree at most n there is a linear equivalence P with P(f') (x) = (Pf)(x+1) - (Pf)(x) for every f and every real x."
 - id: portrait-of-nilpotent
   place: 'The law "The portrait of a nilpotent move"'
   claim: 'Let $N$ and $M$ be nilpotent $n$ by $n$ matrices over a field. They are similar if and only if $N^k$ and $M^k$ have the same rank for every $k \ge 1$.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B16.lean
+    declaration: Arche.Lessons.Claims.P3082B16.portrait_of_nilpotent
+    scope: "For nilpotent n by n matrices over any field, they are conjugate by an invertible matrix exactly if N^k and M^k have equal rank for every k at least 1."
 - id: halves-of-permutations
   place: 'Try halfcycle'
   claim: 'A permutation of a finite set is the square of a permutation if and only if for each even $m$ the number of its cycles of length $m$ is even.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B16.lean
+    declaration: Arche.Lessons.Claims.P3082B16.halves_of_permutations
+    scope: "A permutation of a finite set is a square exactly if for each even m the number of its cycles of length m is even."
 - id: halves-of-chains
   place: 'Try whichhalf'
   claim: 'Let $T$ be a nilpotent operator on a vector space of finite dimension with chains of the lengths $m_1, \dots, m_s$. There is an operator $S$ with $S^2 = T$ if and only if the chains can be divided into pairs whose lengths differ by at most $1$ and single chains of length $1$.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B16.lean
+    declaration: Arche.Lessons.Claims.P3082B16.halves_of_chains
+    scope: "Over any field, for an operator with a basis of chains of positive lengths m_i, it has a square root exactly if an involution of the chains pairs them so that lengths differ by at most 1 and each unpaired chain has length 1."
 - id: no-half-of-a-mirror
   place: 'Try mirrorhalf'
   claim: 'There is no real $2$ by $2$ matrix whose square has the rows $(-1,0)$ and $(0,1)$.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B16.lean
+    declaration: Arche.Lessons.Claims.P3082B16.no_half_of_a_mirror
+    scope: "No real 2 by 2 matrix has the square with rows (-1,0) and (0,1)."
 - id: ending-in-holes
   place: 'Try absorb'
   claim: 'Let $1 \le k \le n$ and let $H$ be a set of $k$ elements of a set $X$ with $n$ elements. Of the maps $X \setminus H \to X$ exactly $\frac kn \cdot n^{n-k}$ have the property that every element of $X \setminus H$ is taken into $H$ by applying the map finitely often.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B16.lean
+    declaration: Arche.Lessons.Claims.P3082B16.ending_in_holes
+    scope: "For a set X of n elements and k holes with 1 at most k at most n, the number of maps from the other points into X under which every point reaches a hole after finitely many steps is (k/n) n^(n-k)."
 - id: ending-at-one-place
   place: 'Try oneplace'
   claim: 'Let $n \ge 1$. Of the $n^n$ maps of a set with $n$ elements to itself exactly $n^{n-1}$ have a constant power.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B16.lean
+    declaration: Arche.Lessons.Claims.P3082B16.ending_at_one_place
+    scope: "For a set of n elements, n at least 1, there are n^n self-maps and exactly n^(n-1) of them have a power with exponent at least 1 that is constant."
 - id: invertible-and-nilpotent-part
   place: 'Try twoparts'
   claim: 'Let $A$ be an operator on a vector space $V$ of finite dimension. There is exactly one pair of subspaces $U, W$ with $V = U \oplus W$ that $A$ takes to themselves, for which $A$ is invertible on $U$ and nilpotent on $W$.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B16.lean
+    declaration: Arche.Lessons.Claims.P3082B16.invertible_and_nilpotent_part
+    scope: "For an operator on a finite-dimensional space over any field there is exactly one pair of complementary invariant subspaces on which it is bijective resp. nilpotent."
 - id: number-of-nilpotent
   place: 'Try nilcount and the law "One over the number of points"'
   claim: 'Over a field with $q$ elements there are exactly $q^{n^2-n}$ nilpotent $n$ by $n$ matrices, for each $n \ge 1$.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B16.lean
+    declaration: Arche.Lessons.Claims.P3082B16.number_of_nilpotent
+    scope: "Over a finite field with q elements and for n at least 1 there are exactly q^(n^2-n) nilpotent n by n matrices. Uses the count already certified for grp.finite-linear.unipotent."
 - id: two-mirrors
   place: 'Try wholemirror'
   claim: 'The matrices with the rows $(0,1), (1,0)$ and $(1,0), (0,-1)$ are similar over the rational numbers, but there is no integer matrix $P$ with $\det P = \pm1$ that takes the one to the other.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B17.lean
+    declaration: Arche.Lessons.Claims.P3082B17.two_mirrors
+    scope: "The two matrices are conjugate by an invertible rational matrix, and no integer matrix P of determinant 1 or -1 satisfies PA = BP."
 - id: two-moves-for-many
   place: 'Try twoforall'
   claim: 'Let $m, n \ge 1$. For complex $n$ by $n$ matrices $B_1, \dots, B_m$ let $X$ be the block diagonal matrix with the blocks $iE$, and $Y(B)$ the block matrix with $B_1, \dots, B_m$ on the diagonal, $E$ next to the diagonal on the right and $0$ elsewhere. There is an invertible $Q$ with $B_i^\prime = QB_iQ^{-1}$ for all $i$ if and only if there is an invertible $P$ with $PXP^{-1} = X$ and $PY(B)P^{-1} = Y(B^\prime)$.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B17.lean
+    declaration: Arche.Lessons.Claims.P3082B17.two_moves_for_many
+    scope: "Both directions for all m and n at least 1 and all complex lists, with X and Y(B) the block matrices of the text on the index set of pairs."
 - id: number-of-moves-of-a-plane
   place: 'Try sixteen'
   claim: 'Over a field with $q$ elements the $2$ by $2$ matrices form $q^2 + q$ classes of similar matrices.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B17.lean
+    declaration: Arche.Lessons.Claims.P3082B17.number_of_moves_of_a_plane
+    scope: "For every finite field with q elements the number of conjugacy classes of the monoid of 2 by 2 matrices is q squared plus q."
 - id: perfect-shuffle
   place: 'Try dealer'
   claim: 'Let $n \ge 2$, and let $\sigma$ be the permutation of $\{0, \dots, 2n-1\}$ with $\sigma(x) = 2x$ for $x < n$ and $\sigma(x) = 2x - (2n-1)$ for $x \ge n$. For $k \ge 1$ we have $\sigma^k = 1$ if and only if $2n - 1$ divides $2^k - 1$. For $n = 26$ the least such $k$ is $8$.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B17.lean
+    declaration: Arche.Lessons.Claims.P3082B17.perfect_shuffle
+    scope: "For every n at least 2 the shuffle exists as a permutation, its k-th power is the identity exactly if 2n-1 divides 2^k-1, and for n = 26 the least such k is 8."
 - id: all-traces-zero
   place: 'Try traces'
   claim: 'Let $A$ be a complex $n$ by $n$ matrix, $n \ge 1$, for which the traces of $A, A^2, \dots, A^n$ are $0$. Then $A^n = 0$.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B17.lean
+    declaration: Arche.Lessons.Claims.P3082B17.all_traces_zero
+    scope: "As stated, for complex matrices of every size n at least 1; uses the trace criterion for nilpotency already certified in Arche."
 - id: one-more-than-itself
   place: 'Try commutator'
   claim: 'For no $n \ge 1$ there are real $n$ by $n$ matrices with $AB - BA = 1$. For each prime $p$ there are $p$ by $p$ matrices over $\mathbb Z/p$ with $AB - BA = 1$.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B17.lean
+    declaration: Arche.Lessons.Claims.P3082B17.one_more_than_itself
+    scope: "No real matrices of any size n at least 1 have commutator 1, and for every prime p there are p by p matrices over the integers modulo p that do."
 - id: returning-points
   place: 'Try returning'
   claim: 'Let $A$ be the matrix with the rows $(2,1)$ and $(1,1)$. For every $k \ge 1$ the map that $A^k$ induces on $(\mathbb R/\mathbb Z)^2$ has exactly $\operatorname{tr}(A^k) - 2$ fixed points.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B17.lean
+    declaration: Arche.Lessons.Claims.P3082B17.returning_points
+    scope: "For every k at least 1 the map induced by A^k on the two-dimensional torus, shown to commute with the projection from the plane, has a finite set of fixed points of size tr(A^k) - 2."
 - id: nilpotent-and-transpose
   place: 'Try upsidedown'
   claim: 'Every nilpotent $n$ by $n$ matrix over a field is similar to its transpose. For $n = 4$ there are exactly $5$ classes of similar nilpotent matrices.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B17.lean
+    declaration: Arche.Lessons.Claims.P3082B17.nilpotent_and_transpose
+    scope: "Over every field each nilpotent matrix is conjugate to its transpose, and the conjugacy classes of 4 by 4 matrices that contain a nilpotent matrix are exactly 5."
 - id: parts-of-every-order
   place: 'Try everyroot'
   claim: 'Let $T$ be a nilpotent operator on a space of finite dimension which has for every $k \ge 1$ an operator $S$ with $S^k = T$. Then $T = 0$. A permutation of a finite set which has a $k$th root among its permutations for every $k \ge 1$ is the identity.'
-  lean: {status: open}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B17.lean
+    declaration: Arche.Lessons.Claims.P3082B17.parts_of_every_order
+    scope: "Both statements, for a nilpotent operator on a finite-dimensional space over any field and for a permutation of any finite set."

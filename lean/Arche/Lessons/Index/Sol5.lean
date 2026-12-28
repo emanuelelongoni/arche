@@ -17,6 +17,9 @@ import Arche.Lessons.Sol.L5.B23
 import Arche.Lessons.Sol.L5.B24
 import Arche.Lessons.Sol.L5.B25
 import Arche.Lessons.Sol.L5.B26
+import Arche.Lessons.Sol.L5.B27
+import Arche.Lessons.Sol.L5.B28
+import Arche.Lessons.Sol.L5.B29
 import Arche.Lessons.Sol.L5.B3
 import Arche.Lessons.Sol.L5.B4
 import Arche.Lessons.Sol.L5.B5
@@ -24,5 +27,15 @@ import Arche.Lessons.Sol.L5.B6
 import Arche.Lessons.Sol.L5.B7
 import Arche.Lessons.Sol.L5.B8
 import Arche.Lessons.Sol.L5.B9
+import Arche.Lessons.Sol.L5.C1
+import Arche.Lessons.Sol.L5.C10
+import Arche.Lessons.Sol.L5.C2
+import Arche.Lessons.Sol.L5.C3
+import Arche.Lessons.Sol.L5.C4
+import Arche.Lessons.Sol.L5.C5
+import Arche.Lessons.Sol.L5.C6
+import Arche.Lessons.Sol.L5.C7
+import Arche.Lessons.Sol.L5.C8
+import Arche.Lessons.Sol.L5.C9
 
 /-! Certificates of solutions and witnesses, lane 5. `tools/lean_accept.py --attach Sol5` adds the imports. -/

@@ -1,0 +1,55 @@
+# How the three proofs that the sign is well defined hang together. The format is that of web/lib/proofmap.ts.
+alt: >-
+  Three proofs that a permutation is either always a product of an even number of exchanges or always of an odd number. All three lead to one room
+  below the top: something that the permutation alone decides is switched by every exchange. For the proof by pairs it is whether the number of reversed pairs is even, for
+  the proof with the product Δ it is the sign that Δ gets, for the proof by cycles it is whether the number of cycles is even. The first two grow from
+  one root: an exchange reverses an odd number of pairs, and a pair reversed twice is back in order. The third has its own root: an
+  exchange cuts one cycle into two or joins two.
+caption: 'All three look for something that every exchange switches. Pairs and the product $\Delta$ find it at the same root, and cycles at another one.'
+height: {wide: 740, narrow: 900}
+ground: {wide: 560, narrow: 716}
+rooms:
+  goal:
+    text: 'For one $\sigma$ the number of exchanges<br>is always even or always odd'
+    wide: [50, 54, 52, 86]
+    narrow: [50, 54, 90, 88]
+    tone: goal
+  switch:
+    text: 'Something that $\sigma$ alone decides<br>is switched by every exchange'
+    wide: [50, 212, 48, 92]
+    narrow: [50, 204, 86, 92]
+    tone: shared
+  pairs:
+    text: 'whether the number of reversed pairs is even'
+    wide: [15, 396, 28, 106]
+    narrow: [20, 380, 38, 134]
+  delta:
+    text: 'whether $\Delta$ becomes $\Delta$ or $-\Delta$'
+    wide: [49, 396, 26, 96]
+    narrow: [50, 560, 42, 92]
+  cycles:
+    text: 'whether the number of cycles is even'
+    wide: [84, 396, 28, 104]
+    narrow: [80, 380, 38, 134]
+  odd:
+    text: 'An exchange reverses an odd number of pairs. A pair reversed twice is back in order'
+    wide: [27, 634, 42, 118]
+    narrow: [27, 796, 50, 146]
+    tone: ground
+  cut:
+    text: 'An exchange cuts a cycle in two or joins two cycles'
+    wide: [84, 634, 28, 112]
+    narrow: [81.5, 796, 34, 146]
+    tone: ground
+struts:
+  - [switch, goal, 15]
+  - [pairs, switch, 14, -20]
+  - [delta, switch, 14, [0, 18]]
+  - [cycles, switch, 14, 20]
+  - [odd, pairs, 14, [-16, -60]]
+  - [odd, delta, 14, [10, 0]]
+  - [cut, cycles, 14]
+routes:
+  - {text: pairs, wide: [14, 304], narrow: [11, 290]}
+  - {text: 'product $\Delta$', wide: [59, 312], narrow: [64, 476]}
+  - {text: cycles, wide: [87, 304], narrow: [89, 290]}

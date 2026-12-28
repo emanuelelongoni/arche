@@ -1,0 +1,56 @@
+name: apps
+
+# The iPad and iPhone app needs a Mac to build, and nobody here has Xcode. On request only, like web.yml:
+#   gh api -X POST repos/emanuelelongoni/arche/actions/workflows/apps.yml/dispatches -f ref=main
+# Minutes on a Mac are free while the repository is public, and count ten times once it is private.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-6dsg8x]
+    paths: ["apps/ios/**", "apps/shared/**", ".github/workflows/apps.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apple:
+    runs-on: macos-26
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [iPhone, iPad]
+    defaults:
+      run:
+        working-directory: apps/ios
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: apps
+      - name: A simulator
+        run: |
+          xcodebuild -version
+          id=$(xcrun simctl list devices available -j | jq -r --arg k "${{ matrix.kind }}" '[.devices[][] | select(.name | startswith($k))][-1].udid')
+          xcrun simctl list devices available | grep "$id"
+          echo "ID=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id" && xcrun simctl bootstatus "$id"
+      - run: xcodebuild build-for-testing -scheme Arche -destination "id=$ID" -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
+      - run: xcodebuild test-without-building -scheme Arche -destination "id=$ID" -derivedDataPath build -only-testing:ArcheTests/ArcheTests/testTabs -resultBundlePath build/one.xcresult
+      - name: The same without the site
+        run: |
+          echo "127.0.0.1 www.arche.academy" | sudo tee -a /etc/hosts
+          sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+          curl -sS -m 5 -o /dev/null https://www.arche.academy && exit 1
+          xcodebuild test-without-building -scheme Arche -destination "id=$ID" -derivedDataPath build -only-testing:ArcheTests/ArcheTests/testKept -resultBundlePath build/two.xcresult
+      - if: always()
+        run: for n in one two; do xcrun xcresulttool export attachments --path build/$n.xcresult --output-path build/shots/$n || true; done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots-${{ matrix.kind }}
+          path: apps/ios/build/shots
+          retention-days: 7

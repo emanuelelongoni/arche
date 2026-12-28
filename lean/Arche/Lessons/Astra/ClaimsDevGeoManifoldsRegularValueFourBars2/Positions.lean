@@ -111,7 +111,7 @@ def coordinates (ha : 0 < a) (hd : a < d) : Pos a b c d ≃ₜ Model a b c d whe
     dsimp only
     apply Continuous.subtype_mk
     refine Continuous.prodMk (by fun_prop) (Continuous.prodMk (by fun_prop) ?_)
-    exact Continuous.prodMk (Continuous.div (by fun_prop) (by fun_prop) hn) (Continuous.div (by fun_prop) (by fun_prop) hn)
+    apply Continuous.prodMk <;> apply Continuous.div <;> first | exact hn | fun_prop
 
 abbrev U := {z : ℝ × ℝ // z.1^2+z.2^2 = 1}
 
@@ -126,7 +126,9 @@ def unitCircle : Circle ≃ₜ U where
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := by fun_prop
-  continuous_invFun := (Complex.equivRealProdCLM.symm.continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_invFun := by
+    apply Continuous.subtype_mk
+    exact Complex.equivRealProdCLM.symm.continuous.comp continuous_subtypeVal
 
 abbrev One := Model 4 4 5 6
 abbrev Two := Model 1 4 4 4
@@ -187,3 +189,29 @@ def oneEquiv : U ≃ One where
     rw [e]
     exact Prod.ext rfl (Prod.ext (div_mul_cancel₀ _ (Real.sqrt_pos.mpr (by linarith)).ne')
       (div_mul_cancel₀ _ (Real.sqrt_pos.mpr (by linarith)).ne'))
+
+def circleOne : Circle ≃ₜ One :=
+  Continuous.homeoOfEquivCompactToT2 (f := unitCircle.toEquiv.trans oneEquiv) (by
+    change Continuous (oneBack ∘ unitCircle)
+    apply Continuous.comp _ unitCircle.continuous
+    unfold oneBack
+    fun_prop)
+
+lemma twoEq (q : Two) : q.val.2.1^2 = (q.val.1-9)*(25-q.val.1) ∧
+    q.val.2.2^2 = q.val.1*(64-q.val.1) := by
+  simpa using q.property
+
+def branch (i : Fin 2) : ℝ := if i = 0 then -1 else 1
+
+lemma branchSq (i : Fin 2) : branch i ^ 2 = 1 := by unfold branch; split <;> norm_num
+
+def twoBack (p : Fin 2 × U) : Two :=
+  let s := 17+8*p.2.val.1
+  ⟨(s,8*p.2.val.2,branch p.1 * Real.sqrt (s*(64-s))), by
+    have h : 8^2*p.2.val.2^2 = (s-9)*(25-s) := by
+      unfold s
+      linear_combination 64*p.2.property
+    rw [← mul_pow] at h
+    obtain ⟨l,r⟩ := bounds h (by norm_num)
+    norm_num
+    exact ⟨h, by rw [mul_pow,branchSq, one_mul, Real.sq_sqrt (mul_nonneg (by linarith) (by linarith))]⟩⟩

@@ -815,6 +815,7 @@ import Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.McKay
 import Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.OrbitForms
 import Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.Poles
 import Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.Solid
+import Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids2.Three
 import Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids3.Witness
 import Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids4.Tetrahedron
 import Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids5.Icosahedron

@@ -49,12 +49,12 @@ theorem certificate {V D A : ℝ → ℝ} {b u K : ℝ} (hu : 0 < u) (hk : 0 < K
   · rw [intervalIntegral.integral_const_mul, integral_one_div_of_pos hw hu]
   intro x v lr xl xr dx en
   have cx : ContinuousOn x (Icc l r) := fun t ht => (dx t ht).continuousWithinAt
-  obtain ⟨a, ⟨ha, ea⟩, last⟩ := (isCompact_Icc.inter_right
-    (cx.preimage_isClosed_of_isClosed isClosed_singleton)).exists_isMaxOn
+  obtain ⟨a, ⟨ha, ea⟩, last⟩ := (isCompact_Icc.of_isClosed_subset
+    (cx.preimage_isClosed_of_isClosed isClosed_Icc isClosed_singleton) inter_subset_left).exists_isMaxOn
       (show (Icc l r ∩ x ⁻¹' {b-u}).Nonempty from ⟨l,left_mem_Icc.mpr lr,xl⟩) continuousOn_id
   change x a = b-u at ea
-  obtain ⟨z, ⟨hz, ez⟩, first⟩ := (isCompact_Icc.inter_right
-    ((cx.mono (Icc_subset_Icc_left ha.1)).preimage_isClosed_of_isClosed isClosed_singleton)).exists_isMinOn
+  obtain ⟨z, ⟨hz, ez⟩, first⟩ := (isCompact_Icc.of_isClosed_subset
+    ((cx.mono (Icc_subset_Icc_left ha.1)).preimage_isClosed_of_isClosed isClosed_Icc isClosed_singleton) inter_subset_left).exists_isMinOn
       (show (Icc a r ∩ x ⁻¹' {b-w}).Nonempty from ⟨r,right_mem_Icc.mpr ha.2,xr⟩) continuousOn_id
   change x z = b-w at ez
   have sub : Icc a z ⊆ Icc l r := Icc_subset_Icc ha.1 hz.2
@@ -84,7 +84,7 @@ theorem certificate {V D A : ℝ → ℝ} {b u K : ℝ} (hu : 0 < u) (hk : 0 < K
         apply le_of_sq_le_sq _ p.le
         rw [mul_pow, sq_sqrt (by positivity), div_mul_eq_mul_div, div_le_iff₀ hk]
         linarith [en t (sub ht)]
-      rw [← mul_div_assoc, ← add_div' _ _ _ p.ne']
+      rw [← mul_div_assoc, add_div' _ _ _ p.ne']
       exact div_nonneg (by linarith) p.le
   have e := mono (left_mem_Icc.mpr hz.1) (right_mem_Icc.mpr hz.1) hz.1
   dsimp at e

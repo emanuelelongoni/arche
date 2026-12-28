@@ -222,6 +222,17 @@ export function loadAtom(id: string): Atom | null {
   return atom;
 }
 
+/** The statement a proof, solution or witness belongs to; anything else is itself. */
+export function home(id: string): string | null {
+  let a = loadAtom(id);
+  for (let steps = 0; a && steps < 5; steps++) {
+    const of: string | undefined = a.kind === "proof" ? a.proves : a.kind === "solution" ? a.solves : a.kind === "witness" ? a.refutes : undefined;
+    if (!of || !hasAtom(of)) break;
+    a = loadAtom(of);
+  }
+  return a?.id ?? null;
+}
+
 /** Atoms that point at an atom, by the way they point at it. */
 export interface Incoming {
   proofs: string[];

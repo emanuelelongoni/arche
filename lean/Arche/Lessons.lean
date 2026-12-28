@@ -2329,3 +2329,11 @@ import Arche.Lessons.Index.Physics
 import Arche.Lessons.Index.Cert2
 import Arche.Lessons.Index.Cert_four
 import Arche.Lessons.Index.Astra
+import Arche.Lessons.Index.Sol1
+import Arche.Lessons.Index.Sol2
+import Arche.Lessons.Index.Sol3
+import Arche.Lessons.Index.Sol4
+import Arche.Lessons.Index.Sol5
+import Arche.Lessons.Index.Sol6
+import Arche.Lessons.Index.Sol7
+import Arche.Lessons.Index.Sol8

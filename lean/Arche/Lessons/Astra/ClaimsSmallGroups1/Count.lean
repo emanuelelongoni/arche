@@ -148,7 +148,8 @@ theorem scale (m : ℕ) :
     by_cases hm : m = 0
     · simp [hm,choices]
     apply half
-    nlinarith
+    have : 0 < m^2 := pow_pos (Nat.pos_of_ne_zero hm) _
+    omega
   refine a.trans_le ((Nat.mul_le_mul_left 2 h).trans ?_)
   rw [mul_assoc, pow_add, pow_mul 2 (2*m), pow_mul 2 m]
   exact Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (Nat.mul_le_mul (upper ..) (upper ..)))

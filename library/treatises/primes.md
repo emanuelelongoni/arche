@@ -62,7 +62,7 @@ It is not mere noise. {T:This section and the next tell what Riemann saw. The pr
 
 The zeros lie in pairs with $\beta$ and $1-\beta$ at the same height, and all these waves share a factor $\frac1{\log x}$. Leave it aside. Then a wave that grows more slowly than $\sqrt x$ has a partner that grows faster. **The Riemann hypothesis says that all $\beta$ are $\tfrac12$:** all waves grow at the same rate, and the primes are as orderly as they can be. From $x=2$ on, the error would then be at most a multiple of $\sqrt x\log x$, and the converse is true as well. {riemann} In November and December 2026 [two](https://arxiv.org/abs/2612.09198) [proofs](https://github.com/openai/math/blob/main/lean/docs/384.md) of the hypothesis were announced, both found with the help of computer systems. Computers have checked them step by step, and mathematicians are now working to understand them.
 
-From $2$ up to ten million the white line stays below the gold one, and it does so as far as anyone has counted. This was found by counting, with a machine. The drift is why. Yet it crosses infinitely often. {T:Proved by Littlewood in 1914.} No table would have told him.
+From $2$ up to ten million the white line stays below the gold one. This was found by counting, with a machine. Jan Büthe reported in 2018, from [a long calculation with zeros of $\zeta$](https://arxiv.org/abs/1511.02032), that it does so up to $10^{19}$. The drift is why. Yet it crosses infinitely often. {T:Proved by Littlewood in 1914.} No table would have told him.
 
 ## Riemann's waves
 @ What does the zeta function know?

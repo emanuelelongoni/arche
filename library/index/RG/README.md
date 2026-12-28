@@ -18,7 +18,7 @@ python3 tools/source.py grp.cosets.product-fibres   # an atom: see book_index in
 | [5. Subgroups and External Direct Products](chapter-5.md) | 100 | 99 | 0 | 1 | 0 | 30 of 43 | 26 of 26 | 18 of 20 | 36 of 100 | 7 of 100 | 10 |
 | [6. Finitely-Generated Groups; Group Templates](chapter-6.md) | 66 | 63 | 3 | 0 | 0 | 21 of 25 | 19 of 19 | 11 of 16 | 27 of 66 | 2 of 66 | 11 |
 | [7. Special Families of Groups](chapter-7.md) | 79 | 77 | 2 | 0 | 0 | 19 of 23 | 31 of 34 | 11 of 13 | 43 of 79 | 2 of 79 | 14 |
-| [8. Cosets, Index and Normal Subgroups](chapter-8.md) | 145 | 134 | 11 | 0 | 0 | 33 of 54 | 50 of 52 | 23 of 29 | 70 of 145 | 11 of 145 | 20 |
+| [8. Cosets, Index and Normal Subgroups](chapter-8.md) | 145 | 134 | 11 | 0 | 0 | 33 of 54 | 50 of 52 | 23 of 29 | 71 of 145 | 11 of 145 | 20 |
 | [9. Direct Products, Cauchy's Theorem and Finite Abelian Groups](chapter-9.md) | 74 | 70 | 4 | 0 | 0 | 17 of 22 | 23 of 26 | 9 of 12 | 36 of 74 | 0 of 74 | 15 |
 | [10. The Isomorphism Theorems](chapter-10.md) | 70 | 70 | 0 | 0 | 0 | 17 of 36 | 9 of 9 | 15 of 17 | 41 of 70 | 5 of 70 | 8 |
 | [11. Symmetric Groups](chapter-11.md) | 96 | 90 | 5 | 1 | 0 | 26 of 46 | 32 of 34 | 21 of 25 | 42 of 96 | 0 of 96 | 24 |
@@ -26,7 +26,7 @@ python3 tools/source.py grp.cosets.product-fibres   # an atom: see book_index in
 | [13. Sylow Theory](chapter-13.md) | 83 | 81 | 2 | 0 | 0 | 15 of 25 | 37 of 39 | 9 of 13 | 52 of 83 | 1 of 83 | 11 |
 | [Appendix A. Background](chapter-A.md) | 14 | 14 | 0 | 0 | 0 | 0 of 0 | 3 of 3 | 0 of 0 | 5 of 14 | 0 of 14 | 1 |
 | [Appendix B. Partially Ordered Sets and Lattices](chapter-B.md) | 63 | 62 | 0 | 1 | 0 | 18 of 20 | 12 of 12 | 8 of 8 | 12 of 63 | 2 of 63 | 11 |
-| **Whole book** | 1229 | 1189 | 34 | 6 | 0 | 280 of 444 | 334 of 352 | 182 of 217 | 557 of 1229 | 69 of 1229 | 179 |
+| **Whole book** | 1229 | 1189 | 34 | 6 | 0 | 280 of 444 | 334 of 352 | 182 of 217 | 558 of 1229 | 69 of 1229 | 179 |
 <!-- /table -->
 
 Each column counts entries, and the figures after "of" say what they are out of. A theorem with several clauses, or an exercise with several parts, can have several entries. None of these figures counts an independent review or the owner's acceptance.

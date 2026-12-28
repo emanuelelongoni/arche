@@ -25,9 +25,9 @@ source:
 solves: x.grp.sylow.conjugacy-and-counting.15
 techniques:
 - atom: tech.frattini-argument
-  citation: None from the registry fits exactly. The move is to apply the conjugacy theorem inside a subgroup
-    that contains two Sylow $p$-subgroups of $G$ (here a centraliser), and to use the element found there
-    to correct the given conjugating element. Its nearest relative in the registry is [[tech.frattini-argument]].
+  citation: None from the registry fits exactly. The move is to apply the conjugacy theorem inside a subgroup that
+    contains two Sylow $p$-subgroups of $G$ (here a centraliser), and to use the element found there to correct
+    the given conjugating element. Its nearest relative in the registry is [[tech.frattini-argument]].
 references:
 - grp.cosets.centraliser
 - grp.extensions.burnside-normal-complement
@@ -39,10 +39,16 @@ references:
 - tech.frattini-argument
 annotations:
   technique_note:
-  - None from the registry fits exactly. The move is to apply the conjugacy theorem inside a subgroup
-    that contains two Sylow $p$-subgroups of $G$ (here a centraliser), and to use the element found there
-    to correct the given conjugating element. Its nearest relative in the registry is [[tech.frattini-argument]].
+  - None from the registry fits exactly. The move is to apply the conjugacy theorem inside a subgroup that contains
+    two Sylow $p$-subgroups of $G$ (here a centraliser), and to use the element found there to correct the given
+    conjugating element. Its nearest relative in the registry is [[tech.frattini-argument]].
   related_uses:
-  - In [[grp.sylow.frattini-argument]] the subgroup is a normal subgroup $N$ and the two Sylow subgroups
-    are $P$ and $gPg^{-1}$ inside $N$. The statement (b) is what lets one compute a transfer into an abelian
-    Sylow subgroup, on the way to [[grp.extensions.burnside-normal-complement]].
+  - In [[grp.sylow.frattini-argument]] the subgroup is a normal subgroup $N$ and the two Sylow subgroups are $P$
+    and $gPg^{-1}$ inside $N$. The statement (b) is what lets one compute a transfer into an abelian Sylow subgroup,
+    on the way to [[grp.extensions.burnside-normal-complement]].
+lean:
+  path: lean/Arche/Lessons/Astra/SylowConjugacyAndCounting1/Fusion.lean
+  declaration: Arche.Lessons.Astra.SylowConjugacyAndCounting1.Fusion.certificate
+  scope: For arbitrary finite groups and prime p, conjugacy of elements centralizing a Sylow subgroup is realized
+    by its normalizer. Deduces the abelian case and verifies the exact S4 counterexample with labels shifted down
+    by one.

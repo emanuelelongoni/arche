@@ -145,7 +145,7 @@ def waiting(skip):
 class Library:
     """The newest text: open pull requests, then the integration branch, then main."""
 
-    def __init__(self, skip=(), last=(), kept=()):
+    def __init__(self, skip=(), last=(), kept=(), soon=()):
         self.last = last  # pull requests whose certificates let those of the others go first
         self.kept = tuple(kept)  # beginnings of the names of texts that the owner judges, before and after their merge
         self.main = astra.Tree("origin/main")
@@ -161,7 +161,8 @@ class Library:
                 "diff", "--name-only", f"origin/{pull['base']['ref']}...{tree.sha}").splitlines())
             self.pulls.append((pull["number"], pull["head"]["ref"], tree,
                                astra.changed_units(tree, f"origin/{pull['base']['ref']}")))
-
+        # those that the plan wants soon come before the others, in the order of the plan
+        self.pulls.sort(key=lambda p: soon.index(p[0]) if p[0] in soon else len(soon))
 
     def offers(self, unit):
         """Whether Astra may get this unit: not if it is one of the texts that the owner judges without Astra."""
@@ -524,7 +525,7 @@ def next_piece(kind, wait):
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
     todo = plan()
-    library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []))
+    library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []), todo.get("pulls_first", []))
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
@@ -669,7 +670,7 @@ def show_board():
     claims, records = board(), astra.ledger()
     read, wanted, _ = records
     todo = plan()
-    library = Library(todo["skip"], kept=todo.get("judged_by_owner", []))
+    library = Library(todo["skip"], kept=todo.get("judged_by_owner", []), soon=todo.get("pulls_first", []))
     for c in claims:
         state = c["state"]
         if state == "working":

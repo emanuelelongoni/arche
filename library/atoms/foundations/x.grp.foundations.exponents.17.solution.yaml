@@ -27,13 +27,13 @@ source:
 solves: x.grp.foundations.exponents.17
 techniques:
 - atom: tech.fibres-are-cosets
-  citation: '[[tech.fibres-are-cosets]]: the elements with a given cube form a coset of the elements whose
-    cube is $e$, so all fibres have the same size. [[tech.rule-out-cyclic-central-quotient]]: the index
-    of the centre cannot be $1$ or $3$.'
+  citation: '[[tech.fibres-are-cosets]]: the elements with a given cube form a coset of the elements whose cube
+    is $e$, so all fibres have the same size. [[tech.rule-out-cyclic-central-quotient]]: the index of the centre
+    cannot be $1$ or $3$.'
 - atom: tech.rule-out-cyclic-central-quotient
-  citation: '[[tech.fibres-are-cosets]]: the elements with a given cube form a coset of the elements whose
-    cube is $e$, so all fibres have the same size. [[tech.rule-out-cyclic-central-quotient]]: the index
-    of the centre cannot be $1$ or $3$.'
+  citation: '[[tech.fibres-are-cosets]]: the elements with a given cube form a coset of the elements whose cube
+    is $e$, so all fibres have the same size. [[tech.rule-out-cyclic-central-quotient]]: the index of the centre
+    cannot be $1$ or $3$.'
 references:
 - grp.actions.cauchy
 - grp.actions.orbit-stabiliser-finite-count
@@ -48,9 +48,15 @@ references:
 - tech.rule-out-cyclic-central-quotient
 annotations:
   technique_note:
-  - '[[tech.fibres-are-cosets]]: the elements with a given cube form a coset of the elements whose cube
-    is $e$, so all fibres have the same size. [[tech.rule-out-cyclic-central-quotient]]: the index of
-    the centre cannot be $1$ or $3$.'
+  - '[[tech.fibres-are-cosets]]: the elements with a given cube form a coset of the elements whose cube is $e$,
+    so all fibres have the same size. [[tech.rule-out-cyclic-central-quotient]]: the index of the centre cannot
+    be $1$ or $3$.'
   related_uses:
   - '[[grp.foundations.false-exponent-three-abelian]]; [[grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic]];
     [[grp.actions.orbit-stabiliser-finite-count]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B17.lean
+  declaration: Arche.Lessons.Sol.L1.B17.exponents17
+  scope: Every finite non-abelian group with the cube law has at least 27 elements, and the Heisenberg group over
+    F_3 is such a group with exactly 27. The Heisenberg group over F_3 is the type of triples (u, v, w) with the
+    matrix product law, mapped injectively and multiplicatively to unitriangular matrices.

@@ -19,7 +19,7 @@ readings:
       - estimate the order of a method from its errors for several small step sizes
       - explain why a bound for the method and a bound for the rounding together have a best step size
     needs:
-      contraction/when-law-change-fix-future: If the direction changes with the place at a bounded rate, a law of change has one solution for each start, and near starts stay near for a while.
+      contraction/when-law-change-fix-future: If the law is continuous and its direction changes with the place at a bounded rate, it has one solution for each start, and near starts stay near for a while.
       riemann-integral/why-area-slope-inverse-each: The change over a step is an integral of the speed.
     atoms: [ana.approx.euler-method, ana.steps.one-step, ana.steps.midpoint, ana.steps.stages]
     shows:
@@ -37,9 +37,9 @@ readings:
     role: spine
     exists: dev.ana.steps.memory.minus-five
     answer: >-
-      Because a rule that uses old values is also a recursion of its own. It has solutions that have nothing to do with the law of change. If one of them grows from step to step and a small error wakes it, it swallows everything, and smaller steps only give it more time. The equation in which nothing changes shows this. Take an explicit rule of this kind with fixed weights, and laws whose direction changes with the place at a bounded rate. The rule leads to the true motion from all starting values that tend to the true one exactly if it is right for constant and for uniform motion and if all solutions of its own recursion are bounded.
+      Because a rule that uses old values is also a recursion of its own. It has solutions that have nothing to do with the law of change. If one of them grows from step to step and a small error wakes it, it swallows everything, and smaller steps only give it more time. The equation in which nothing changes shows this. Take an explicit linear rule of this kind: it combines only the stored values and their directions, with fixed weights. And take continuous laws whose direction changes with the place at a bounded rate. The rule leads to the true motion from all starting values that tend to the true one exactly if it is right for constant and for uniform motion and if all solutions of its own recursion are bounded.
     opening: >-
-      A rule calculates the next value from the last two, and its error in one step is of the fourth power of the step size. No other explicit rule with two steps and fixed weights is so exact. For the growth of money in a year, begun with two exact values, it is wrong by 0.016 with five steps, by 2.8 with ten, and by more than a million with twenty.
+      A rule calculates the next value from the last two values and the directions there. For motions with four continuous derivatives its error in one step is of the fourth power of the step size. No other explicit linear rule with two steps and fixed weights is so exact. For the growth of money in a year, begun with two exact values, it is wrong by 0.016 with five steps, by 2.8 with ten, and by more than a million with twenty.
     able:
       - find the recursion that remains when nothing changes, and its zeros
       - decide whether a method with memory converges
@@ -47,7 +47,8 @@ readings:
       - give a method that is very exact in one step and useless in many
     needs:
       small-steps/do-small-errors-stay-small: The error of one step, and how errors are added up.
-      invariant/when-there-basis-eigenvectors: Powers of a number, and what a double zero adds.
+      invariant/when-there-basis-eigenvectors: The powers of a matrix, seen in a basis of eigenvectors.
+      series-memory/what-recurrence-knows: What a double zero of the polynomial adds to the solutions of a recursion.
     atoms: [ana.steps.dahlquist, ana.steps.recursion-bounded]
     shows:
       terms: [ana.steps.multistep]
@@ -65,7 +66,7 @@ readings:
     role: spine
     exists: dev.ana.steps.stiff.hasty-thermometer
     answer: >-
-      Because the method feels a fast motion that is not there any more. If a deviation from the solution would vanish quickly, a step of Euler's method that is too long overshoots, and the deviation becomes larger with the other sign. For the law $y'=\lambda y$ one step of an explicit method with stages multiplies by a polynomial in $h\lambda$ that is not constant, and such a polynomial cannot stay small far away. If one asks for the direction at the end of the step, an equation has to be solved. If it can be solved in each step, and if the law always pushes two motions together or leaves their distance, two calculated motions never move apart either.
+      Because the method feels a fast motion that is not there any more. If a deviation from the solution would vanish quickly, a step of Euler's method that is too long overshoots, and the deviation becomes larger with the other sign. For the law $y'=\lambda y$ one step of an explicit Runge–Kutta method of order at least one multiplies by a polynomial in $h\lambda$. It is not constant, and such a polynomial cannot stay small far away. If one asks for the direction at the end of the step, an equation has to be solved. If it can be solved in each step, and if the law always pushes two motions together or leaves their distance, two calculated motions never move apart either.
     opening: >-
       A cup of tea takes the temperature of the room within a second, and the temperature of the room changes in the course of a day. To follow the tea through a day one should need a few steps an hour. Euler's method needs more than forty thousand steps, or each step makes every small deviation larger than it was.
     able:
@@ -93,12 +94,12 @@ readings:
     answer: >-
       Whatever the motion keeps for ever. A swing calculated by Euler's method spirals outwards, and by the implicit one inwards. If one changes the speed first and uses the new speed at once for the place, each step is made of two shears. It keeps areas, it can be undone by the two backward shears in the other order, and for steps shorter than $2$ the calculated swing stays on an ellipse for all times. If only what is added is rounded, each step even permutes the points of a grid, and one can go back exactly.
     opening: >-
-      Two programs calculate the same planet, and both need four hundred new values of the force in the time of one true turn, if the second one uses its last value again. One of them has the order four and the other the order two. At the end of one turn the first is more than ten times as wrong in the energy as the second. After a thousand turns the first has changed the energy by more than a fifth. The second is as good as after a hundred turns.
+      Two programs calculate the same planet, and both need four hundred new values of the force in the time of one true turn, if the second one uses its last value again and the one value at the very start is not counted. One of them has the order four and the other the order two. At the end of one turn the first is more than ten times as wrong in the energy as the second. After a thousand turns the first has changed the energy by more than a fifth. The second is as good as after a hundred turns.
     able:
       - calculate what one step of a method does to the energy of a swing
       - show that a step made of shears keeps areas and can be undone
       - explain why rounding need not forget anything
-      - prove from the symmetry in time that an order is even, if the error of a step has a smooth expansion
+      - prove from the symmetry in time that the order is even, if the error of a smooth step has a first term that is not zero
       - prove that a calculated planet sweeps equal areas
     needs:
       small-steps/do-small-errors-stay-small: The order of a method, and why the usual bound says nothing for long times.
@@ -137,4 +138,4 @@ readings:
       at-the-identity/same-near-one: The whole series behind the first term, in which only commutators occur.
       at-the-identity/from-small-steps: If a closed group of matrices contains two motions, it contains their common motion, because it is a limit of turns.
     note: >-
-      Do the example with the two shears $\begin{pmatrix}1&h\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&0\\-h&1\end{pmatrix}$ first. Their common motion is a rotation. With 10, 20, 40 turns the error is 0.042, 0.021, 0.011, and in the arrangement of a palindrome 0.0013, 0.0003, 0.00008. So this is the swing of the last page in another language. The proof of the bound uses one derivative and moves one matrix through the other. The robot is only the opening: the commutator of driving and turning on the spot is a motion sideways, and that is why it can get into a gap. For a car with a steering wheel the first commutator only turns the car, and one more with driving is needed for the motion sideways. Do not claim more than for matrices.
+      Do the example with the two shears $\begin{pmatrix}1&h\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&0\\-h&1\end{pmatrix}$ first. Their common motion is a rotation. With $n=10$, $20$, $40$ turns of length $1/n$ the largest absolute error of an entry at the time $1$ is 0.042, 0.021, 0.011, and in the arrangement of a palindrome 0.0013, 0.0003, 0.00008. So this is the swing of the last page in another language. The proof of the bound uses one derivative and moves one matrix through the other. The robot is only the opening: the commutator of driving and turning on the spot is a motion sideways, and that is why it can get into a gap. For a car with a steering wheel the first commutator only turns the car, and one more with driving is needed for the motion sideways. Do not claim more than for matrices.

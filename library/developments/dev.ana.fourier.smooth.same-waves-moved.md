@@ -177,7 +177,7 @@ $$|f(x) - f(y)| \le L|x - y|^\alpha \quad\text{for all } x, y .$$
 Then $\sum_n|\hat f(n)| < \infty$, and $S_Nf \to f$ uniformly.
 :::
 
-The [proof](/atom/ana.fourier-pointwise.absolutely.proof) has a fine idea. Compare $f$ with its own shift. If one shifts by $h$, the share at $n$ is multiplied by $e_n(h)$. If $h$ is about $\frac1{|n|}$, up to a suitable factor, this changes the share by about its own size. So a bound for $f(x + h) - f(x)$ is a bound for the shares with frequencies near $\frac1h$. One does this for the frequencies from $1$ to $2$, from $2$ to $4$, from $4$ to $8$, and so on. (The exponent $\frac12$ itself [is not enough](/atom/ana.fourier-pointwise.false-half).)
+The [proof](/atom/ana.fourier-pointwise.absolutely.proof) has a fine idea. Compare $f$ with its own shift. If one shifts by $h$, the share at $n$ is multiplied by $e_n(h)$. If $h$ is about $\frac1{|n|}$, up to a suitable factor, this changes the share by about its own size. So a bound for $f(x + h) - f(x)$ is a bound for the shares with frequencies near $\frac1h$. One does this for the frequencies from $1$ to $2$, from $2$ to $4$, from $4$ to $8$, and so on. (The exponent $\frac12$ itself [does not guarantee that $\sum|\hat f(n)|$ is finite](/atom/ana.fourier-pointwise.false-half).)
 
 ::drills gap
 

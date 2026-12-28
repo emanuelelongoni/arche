@@ -35,7 +35,7 @@ export default function Averages() {
           </p>
           <p className="big">
             <span className="wv-key" style={{ "--key": "var(--other)" } as React.CSSProperties} />
-            {constant(h) ? "The partial sum is the constant itself." : out > 1e-9 ? `The partial sum leaves the strip, by ${out < 0.0005 ? "less than 0.001" : dec(out, 3)}.` : "At the places calculated here the partial sum stays in the strip."}
+            {constant(h) ? "The partial sum is the constant itself." : out > 1e-9 ? `The partial sum leaves the strip, at the places calculated here by up to ${out < 0.0005 ? out.toFixed(1 - Math.floor(Math.log10(out))) : dec(out, 3)}.` : "At the places calculated here the partial sum stays in the strip."}
           </p>
           <p className="big">
             <span className="wv-key" style={{ "--key": "var(--canopy)" } as React.CSSProperties} />

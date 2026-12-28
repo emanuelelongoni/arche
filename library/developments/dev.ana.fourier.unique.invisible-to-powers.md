@@ -232,7 +232,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - For $N \ge 1$ the partial sum $S_Nf$ is an average with a weight that has negative parts. The averages of the partial sums have the weight $\frac1N|1 + e_1 + \dots + e_{N - 1}|^2$, which is never negative and crowds at $0$.
 - A positive weight with the total $1$ that crowds at a point gives back every continuous function.
 - So the shares determine a continuous function, and the squares of their sizes add up to the whole mean square.
-- To show that a function is $0$, build a detector: the product of the two is nowhere negative, and if the function were not $0$, the product would be positive somewhere.
+- To show that a function without shares is $0$, build a detector: a finite sum of waves whose product with the function would have a positive integral, if the function were not $0$. But the shares say that this integral is $0$. For the changes of sign the product is even nowhere negative.
 :::
 
 The shares know everything about a continuous function. So they must also know how smooth it is. How does one see it? [What do the shares know about smoothness?](/read/dev.ana.fourier.smooth.same-waves-moved)

@@ -3,12 +3,12 @@ kind: proof
 cluster: nt-oscillation
 status: draft
 title: Integrate around larger and larger rectangles
-gist: Multiplied by a factor that falls like one over the square, the logarithmic derivative has integrals around large
-  rectangles that tend to zero.
+gist: Multiplied by a factor that falls like one over the square, the logarithmic derivative has integrals around
+  large rectangles that tend to zero.
 body: |-
   *The idea*
 
-  The sum of all residues of a function is $0$ if its integrals around larger and larger rectangles tend to $0$. The function $\frac{\zeta'(w)}{\zeta(w)}\cdot\frac s{w(w-s)}$ has this property. Its poles are $s$, $0$, $1$ and all zeros of $\zeta$.
+  The sum of all residues of a function is $0$ if its integrals around larger and larger rectangles tend to $0$. The function $\frac{\zeta'(w)}{\zeta(w)}\cdot\frac s{w(w-s)}$ has this property. For $s\ne0$ it is holomorphic except possibly at $s$, $0$, $1$ and the zeros of $\zeta$. At $s$ the residue may be $0$. The case $s=0$ is simple and is treated by itself.
 
   *The argument*
 
@@ -96,3 +96,9 @@ techniques:
   distance: 2
   span:
   - s4
+lean:
+  path: lean/Arche/Lessons/Astra/NtOscillation1/Zeros.lean
+  declaration: Arche.Lessons.Astra.NtOscillation1.Zeros.certificate
+  scope: Parts (a) and (b) for all strip zeros with their orders, with absolute convergence of both sums, by the
+    rectangle argument with the sides ±(2n+3) and symmetric heights. Covers s = 0. The bound in (b) is for the whole
+    half-line from 2.

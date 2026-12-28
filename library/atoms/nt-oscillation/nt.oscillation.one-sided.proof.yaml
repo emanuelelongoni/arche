@@ -3,8 +3,8 @@ kind: proof
 cluster: nt-oscillation
 status: draft
 title: Nothing stops the transform on the real line
-gist: The transform of the error is holomorphic along the real line, so a bound on one side makes it converge in a whole
-  half-plane.
+gist: The transform of the error is holomorphic along the real line, so a bound on one side makes it converge in
+  a whole half-plane.
 body: |-
   *The idea*
 
@@ -83,3 +83,8 @@ hypotheses:
   - s1
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/Astra/NtOscillation1/Sided.lean
+  declaration: Arche.Lessons.Astra.NtOscillation1.Sided.certificate
+  scope: Both eventual bounds, the closed strip and both unbounded tails for every exponent below a zero. Uses the
+    Mangoldt transform, Landau continuation, order at zeros after clearing the pole, and reflection.

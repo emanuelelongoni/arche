@@ -3,7 +3,8 @@ kind: proof
 cluster: nt-progressions
 status: draft
 title: One pole for each class
-gist: The series over the primes of one class has a single pole on the line, and its residue is the share of the class.
+gist: The series over the primes of one class has a single pole on the line, and its residue is the share of the
+  class.
 body: |-
   *The idea*
 
@@ -74,7 +75,8 @@ steps:
     where $R(s,\chi)$ is holomorphic for $\operatorname{Re}s>\frac12$.
 - id: s2
   title: One pole on the line
-  output: The function $F(s)-\frac{1/m}{s-1}$ continues holomorphically to an open set that contains all $s$ with $\operatorname{Re}s\ge1$.
+  output: The function $F(s)-\frac{1/m}{s-1}$ continues holomorphically to an open set that contains all $s$ with
+    $\operatorname{Re}s\ge1$.
   after:
   - s1
 - id: s3
@@ -93,3 +95,9 @@ hypotheses:
   - s1
   - s2
   note: Otherwise $\chi(a)=0$ for all characters, and at most one prime lies in the class.
+lean:
+  path: lean/Arche/Lessons/Astra/NtProgressions1/Counting.lean
+  declaration: Arche.Lessons.Astra.NtProgressions1.Counting.certificate
+  scope: All three limits for every unit residue including modulus one, plus the finite exceptional primes. Character
+    orthogonality, holomorphic prime-power remainder, pole removal and Wiener–Ikehara, then the epsilon comparison
+    with the logarithmic count and ordinary PNT.

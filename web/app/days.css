@@ -458,10 +458,15 @@
   --accent: #b3201f;
   --on-accent: #fffdf8;
   --display: var(--day-display), "Libre Bodoni", serif;
+  --say: min(440px, 40vw);
+}
+[data-style="names"] .stage__say {
+  width: var(--say);
 }
 .almanac {
   position: absolute;
-  inset: 0 clamp(16px, 4vw, 64px) 0 min(510px, 40%);
+  /* It begins to the right of the card with the words, whatever the width. */
+  inset: 0 clamp(16px, 4vw, 64px) 0 calc(var(--say) + clamp(16px, 2.6vw, 36px) + clamp(16px, 2.6vw, 34px));
   display: grid;
   align-content: center;
   gap: clamp(18px, 3vw, 40px);

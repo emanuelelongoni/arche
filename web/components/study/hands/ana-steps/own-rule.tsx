@@ -31,8 +31,8 @@ export default function OwnRule() {
   const row = echo(a, T + 1).slice(1);
   const most = Math.max(...row.map(Math.abs));
   const ok = quiet(a);
-  const by = (v: number) => (v < 0 ? "− " : "+ ") + dec(Math.abs(v), 2).replace(/\.?0+$/, "");
-  const number = (v: number) => dec(v, 2).replace(/\.?0+$/, "");
+  const by = (v: number) => (v < 0 ? "− " : "+ ") + dec(Math.abs(v), 3).replace(/\.?0+$/, "");
+  const number = (v: number) => dec(v, 3).replace(/\.?0+$/, "");
   return (
     <>
       <p>

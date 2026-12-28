@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Choose, Scrub } from "../kit";
 import { dec } from "../numbers";
-import { MOVES, drive, type Pose } from "./steps";
+import { MOVES, drive, exactly, undone, type Pose } from "./steps";
 import "./own-robot.css";
 
 const GIVEN = [
@@ -31,16 +31,18 @@ export default function OwnRobot() {
   const [h, setH] = useState(0.6);
   const way = drive(moves, h);
   const end = way[way.length - 1];
-  const half = drive([...moves, ...moves, ...moves, ...moves], h / 2).at(-1)!;
+  const four = [...moves, ...moves, ...moves, ...moves];
+  const half = drive(four, h / 2).at(-1)!;
+  const [old, oldHalf] = [exactly(moves), exactly(four)];
   const xs = way.map((w) => w.x);
   const ys = way.map((w) => w.y);
   const o = [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2];
   const s = Math.min(420, 260 / Math.max(0.1, Math.max(...xs) - Math.min(...xs)), 330 / Math.max(0.1, Math.max(...ys) - Math.min(...ys)));
-  const zero = (v: number) => Math.abs(v) < 5e-4;
-  const turned = Math.round((((end.at * 180) / Math.PI) % 360) * 10) / 10;
-  const side = (v: number) => (zero(v) ? "not to the side" : `${dec(Math.abs(v), 3)} to the ${v < 0 ? "right" : "left"}`);
-  const ahead = (v: number) => (zero(v) ? "not ahead" : `${dec(Math.abs(v), 3)} ${v < 0 ? "back" : "ahead"}`);
-  const home = zero(end.x) && zero(end.y);
+  const size = (v: number) => (Math.abs(v) < 5e-4 ? "less than 0.0005" : dec(Math.abs(v), 3));
+  const turned = ((end.at * 180) / Math.PI) % 360;
+  const side = (v: number, none: boolean) => (none ? "not to the side" : `${size(v)} to the ${v < 0 ? "right" : "left"}`);
+  const ahead = (v: number, none: boolean) => (none ? "not ahead" : `${size(v)} ${v < 0 ? "back" : "ahead"}`);
+  const home = old.x && old.y;
   const balanced = [0, 1].every((m) => moves.filter((x) => x === m).length === moves.filter((x) => x === m + 2).length);
   return (
     <>
@@ -68,14 +70,14 @@ export default function OwnRobot() {
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "14em" } as React.CSSProperties}>
           <p className="lab">{moves.length ? moves.map((m) => MOVES[m]).join(", ") : "No moves yet"}</p>
-          <p className="big">{!moves.length ? "It has not moved." : home && zero(turned) ? "Everything is taken back." : `${side(end.y)}, ${ahead(end.x)}.`.replace(/^./, (c) => c.toUpperCase())}</p>
+          <p className="big">{!moves.length ? "It has not moved." : home && old.at ? "Everything is taken back." : `${side(end.y, old.y)}, ${ahead(end.x, old.x)}.`.replace(/^./, (c) => c.toUpperCase())}</p>
           <p>
-            {zero(turned) ? "It looks in its old direction." : `It has turned by ${dec(Math.abs(turned), 1)}° to the ${turned > 0 ? "left" : "right"}.`}{" "}
-            {home && zero(turned) && moves.length > 0 && balanced && "What was done last was taken back first."}
+            {old.at ? "It looks in its old direction." : `It has turned by ${Math.abs(turned) < 0.05 ? "less than 0.1" : dec(Math.abs(turned), 1)}° to the ${turned > 0 ? "left" : "right"}.`}{" "}
+            {undone(moves) && "What was done last was taken back first."}
           </p>
           {balanced && !home && (
             <p>
-              Now halve the moves and go through the list four times. That takes twice as long and leads to: {side(half.y)}, {ahead(half.x)}.
+              Now halve the moves and go through the list four times. That takes twice as long and leads to: {side(half.y, oldHalf.y)}, {ahead(half.x, oldHalf.x)}.
             </p>
           )}
         </div>

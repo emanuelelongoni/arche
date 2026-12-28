@@ -31,8 +31,8 @@ source:
 solves: x.grp.foundations.group-axioms.07
 techniques:
 - atom: tech.realise-inside-a-concrete-group
-  citation: '[[tech.realise-inside-a-concrete-group]]: associativity, the hardest axiom to check from
-    a table, is borrowed from matrix multiplication.'
+  citation: '[[tech.realise-inside-a-concrete-group]]: associativity, the hardest axiom to check from a table, is
+    borrowed from matrix multiplication.'
 references:
 - grp.foundations.eg-residues-under-addition
 - grp.foundations.transport-of-structure
@@ -42,10 +42,16 @@ references:
 - tech.realise-inside-a-concrete-group
 annotations:
   technique_note:
-  - '[[tech.realise-inside-a-concrete-group]]: associativity, the hardest axiom to check from a table,
-    is borrowed from matrix multiplication.'
+  - '[[tech.realise-inside-a-concrete-group]]: associativity, the hardest axiom to check from a table, is borrowed
+    from matrix multiplication.'
   related_uses:
-  - 'Checking a table for associativity by finding permutations or matrices with the same table is how
-    [[grp.zoo.dn]] and [[grp.zoo.q8]] are shown to be groups, and every finite group has such a model
-    by [[grp.permutations.cayley]]. A table in which every row and column is a permutation can still fail
-    to be associative: `grp.foundations.false-latin-square-is-a-group-table` in lesson 3.'
+  - 'Checking a table for associativity by finding permutations or matrices with the same table is how [[grp.zoo.dn]]
+    and [[grp.zoo.q8]] are shown to be groups, and every finite group has such a model by [[grp.permutations.cayley]].
+    A table in which every row and column is a permutation can still fail to be associative: `grp.foundations.false-latin-square-is-a-group-table`
+    in lesson 3.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B21.lean
+  declaration: Arche.Lessons.Sol.L1.B21.ex_axioms07
+  scope: In every group of order 4 with distinct elements 1, a, b, c and aa = b all sixteen products are forced;
+    the powers of the quarter-turn matrix (integer entries) form a model; and such a group exists. The renaming
+    1, a, b, c to 0, 1, 2, 3 turns the forced table into addition mod 4, which matches the matrix powers.

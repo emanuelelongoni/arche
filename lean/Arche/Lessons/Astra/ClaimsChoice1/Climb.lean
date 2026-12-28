@@ -146,3 +146,101 @@ def append (em : ∀ p : Prop, p ∨ ¬p) (A : Stage f) (z : X) (fresh : z ∉ A
     refine (congrArg f (Set.ext ?_)).trans eq
     intro y
     exact ⟨fun h => h.elim (fun r => (A.ends r).1) And.left,fun h => Or.inr ⟨h,rfl⟩⟩
+
+lemma terminal (f : Set X → X) : ∃ A : Stage f, f A.S ∈ A.S := by
+  let A := unionStage em f
+  refine ⟨A,?_⟩
+  rcases em (f A.S ∈ A.S) with h|h
+  · exact h
+  exact ⟨append em A (f A.S) h rfl, Or.inr rfl⟩
+
+lemma well (A : Stage f) : IsWellOrder A.S (fun x y => A.r x.val y.val) := by
+  refine @IsWellOrder.mk _ _ ?_ ?_
+  · constructor
+    intro x y h k
+    rcases A.tri x.property y.property with p|p|p
+    · exact (h p).elim
+    · exact Subtype.ext p
+    exact (k p).elim
+  constructor
+  let R : A.S → A.S → Prop := fun x y => A.r x.val y.val
+  intro x
+  rcases em (Acc R x) with acc|bad
+  · exact acc
+  obtain ⟨y,hy,⟨mem,notacc⟩,minimal⟩ :=
+    A.first (fun z => ∃ hz : z ∈ A.S, ¬Acc R ⟨z,hz⟩) ⟨x.val,x.property,x.property,bad⟩
+  apply False.elim
+  apply notacc
+  constructor
+  intro z hz
+  rcases em (Acc R z) with acc|no
+  · exact acc
+  exact (minimal z.val hz ⟨z.property,no⟩).elim
+
+theorem climb (f : Set X → X) :
+    ∃ (W : Set X) (r : W → W → Prop), IsWellOrder W r ∧
+      (∀ x : W, f {y | ∃ hy : y ∈ W, r ⟨y,hy⟩ x} = x.val) ∧ f W ∈ W := by
+  obtain ⟨A,stop⟩ := terminal em f
+  refine ⟨A.S,fun x y => A.r x.val y.val,well em A,?_,stop⟩
+  intro x
+  refine (congrArg f (Set.ext ?_)).trans (A.name x.val x.property)
+  intro y
+  exact ⟨fun ⟨_,h⟩ => h, fun h => ⟨(A.ends h).1,h⟩⟩
+
+/-- The selector is supplied on nonempty sets only. Its value on the whole
+space is the fallback when the current segment has no strict upper bound. -/
+theorem always_upwards [PartialOrder X] (ne : Nonempty X)
+    (pick : ∀ A : Set X, A.Nonempty → X) (chosen : ∀ A h, pick A h ∈ A)
+    (bounded : ∀ A : Set X, IsChain (· ≤ ·) A → ∃ u, ∀ x ∈ A, x ≤ u) :
+    ∃ u : X, IsMax u := by
+  obtain ⟨w⟩ := ne
+  let x₀ := pick Set.univ ⟨w,trivial⟩
+  let U (A : Set X) := {z | ∀ x ∈ A, x < z}
+  let D (A : Set X) := {z | z ∈ U A ∨ (¬(U A).Nonempty ∧ z = x₀)}
+  have nonempty (A : Set X) : (D A).Nonempty := by
+    rcases em (U A).Nonempty with ⟨z,hz⟩|h
+    · exact ⟨z,Or.inl hz⟩
+    exact ⟨x₀,Or.inr ⟨h,rfl⟩⟩
+  let g (A : Set X) := pick (D A) (nonempty A)
+  have sel (A : Set X) : g A ∈ U A ∨ (¬(U A).Nonempty ∧ g A = x₀) :=
+    chosen (D A) (nonempty A)
+  have base : g ∅ = x₀ := by
+    have eq : D ∅ = Set.univ :=
+      Set.ext fun _ => ⟨fun _ => trivial,fun _ => Or.inl (fun _ h => h.elim)⟩
+    exact (show ∀ (A : Set X) (h : A.Nonempty), A = Set.univ → pick A h = x₀ by
+      rintro _ h rfl
+      rfl) _ _ eq
+  obtain ⟨A,stop⟩ := terminal em g
+  obtain ⟨b,hb,_,first⟩ := A.first (fun _ => True) ⟨_,stop,trivial⟩
+  have start : b = x₀ := by
+    have eq : {y | A.r y b} = ∅ :=
+      Set.ext fun y => ⟨fun h => (first y h trivial).elim,fun h => h.elim⟩
+    exact (A.name b hb).symm.trans ((congrArg g eq).trans base)
+  have up {x y} (h : A.r x y) : x < y := by
+    have eq := A.name y (A.ends h).2
+    rcases sel {z | A.r z y} with strict|fallback
+    · exact (strict x h).trans_eq eq
+    have ey := eq.symm.trans (fallback.2.trans start.symm)
+    exact (first x (ey ▸ h) trivial).elim
+  have chain : IsChain (· ≤ ·) A.S := by
+    intro x hx y hy n
+    rcases A.tri hx hy with h|h|h
+    · exact Or.inl (up h).le
+    · exact (n h).elim
+    exact Or.inr (up h).le
+  obtain ⟨u,hu⟩ := bounded _ chain
+  refine ⟨u,?_⟩
+  intro z uz
+  rcases em (z ≤ u) with h|h
+  · exact h
+  have strict : u < z := lt_of_le_of_ne uz (fun e => h (le_of_eq e.symm))
+  rcases sel A.S with bigger|none
+  · exact (lt_irrefl _ (bigger _ stop)).elim
+  exact (none.1 ⟨z,fun y hy => lt_of_le_of_lt (hu y hy) strict⟩).elim
+
+/-- info: 'Arche.Lessons.Astra.ClaimsChoice1.Climb.climb' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms climb
+/-- info: 'Arche.Lessons.Astra.ClaimsChoice1.Climb.always_upwards' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms always_upwards
+
+end Arche.Lessons.Astra.ClaimsChoice1.Climb

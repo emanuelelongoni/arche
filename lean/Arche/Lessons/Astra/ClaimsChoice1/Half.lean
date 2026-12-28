@@ -72,17 +72,78 @@ lemma Skip.unique {x y : Shoe A B} (h : Skip e x y) (hy : (tie e y).2 = true)
       cases ih ha u hb
       exact jh hy v hz
 
-#print axioms Skip.same
-#print axioms red_tie
-#print axioms WellFounded.fix
-#print axioms Nat.le_add_left
-#print axioms Nat.add_right_comm
-#print axioms Nat.strongRecOn
-#print axioms Function.iterate_add_apply
-#print axioms Nat.mod_two_eq_zero_or_one
-#print axioms Nat.succ_le_succ
-#print axioms Nat.le_of_not_gt
-#print axioms Nat.not_le
-#print axioms Decidable.not_not
-#print axioms Nat.findX
-#print axioms Nat.le_induction
+
+/-- The bracket match of the right shoe of a person is reached by skipping a
+balanced block and crossing one final string. -/
+def Match (e : A × Bool ≃ B × Bool) (x y : Shoe A B) :=
+  Skip e x (tie e y) ∧ y.2 = true
+
+lemma Match.rev {x y : Shoe A B} (h : Match e x y) (hx : x.2 = true) : Match e y x :=
+  ⟨by simpa only [twice] using h.1.reverse,hx⟩
+
+lemma Match.unique {x y z : Shoe A B} (h : Match e x y) (g : Match e x z) : y = z := by
+  have k := h.1.unique (by rw [twice];exact h.2) g.1 (by rw [twice];exact g.2)
+  simpa only [twice] using congrArg (tie e) k
+
+def step (e : A × Bool ≃ B × Bool) (x : Shoe A B) := flip (tie e x)
+
+lemma Skip.length {x y : Shoe A B} (h : Skip e x y) :
+    ∃ n : ℕ, (step e)^[n] x = y := by
+  induction h with
+  | nil => exact ⟨0,rfl⟩
+  | cons _ _ _ _ ih jh =>
+    obtain ⟨m,hm⟩ := ih
+    obtain ⟨n,hn⟩ := jh
+    exact ⟨n + (m+1) + 1,by
+      rw [Function.iterate_succ_apply,Function.iterate_add_apply,
+        Function.iterate_succ_apply']
+      change (step e)^[n] (step e ((step e)^[m] _)) = _
+      unfold step at *
+      rw [hm,hn]⟩
+
+/-- Successive matches in the same direction. -/
+def depth (e : A × Bool ≃ B × Bool) (x : Shoe A B) : ℕ → Prop
+  | 0 => True
+  | n+1 => ∃ y, Match e x y ∧ depth e (flip y) n
+
+lemma down {x : Shoe A B} {m n : ℕ} (h : depth e x n) (k : m ≤ n) : depth e x m := by
+  induction m generalizing n x with
+  | zero => trivial
+  | succ m ih =>
+    cases n with
+    | zero => exact False.elim (Nat.not_succ_le_zero _ k)
+    | succ n =>
+      obtain ⟨y,g,w⟩ := h
+      exact ⟨y,g,ih w (Nat.le_of_succ_le_succ k)⟩
+
+lemma closing {x : Shoe A B} (hx : x.2 = true) (n : ℕ) :
+    depth e (tie e x) (n+1) ↔ depth e (flip x) n := by
+  have m : Match e (tie e x) x := ⟨.nil _,hx⟩
+  constructor
+  · rintro ⟨y,g,w⟩
+    rwa [g.unique m] at w
+  · exact fun h => ⟨x,m,h⟩
+
+lemma opening {x : Shoe A B} (hx : x.2 = false) (n : ℕ) :
+    depth e (tie e x) (n+1) ↔ depth e (flip x) (n+2) := by
+  constructor
+  · rintro ⟨z,⟨h,hz⟩,hz'⟩
+    generalize he : tie e z = w at h
+    cases h with
+    | nil =>
+      have k := congrArg (tie e) he
+      rw [twice,twice] at k
+      rw [k,hx] at hz
+      contradiction
+    | @cons _ y _ _ i hy r =>
+      rw [twice] at i
+      exact ⟨tie e y, ⟨by rwa [twice],hy⟩,z,⟨by rwa [he],hz⟩,hz'⟩
+  · rintro ⟨y,⟨i,hy⟩,z,⟨r,hz⟩,hz'⟩
+    exact ⟨z,⟨.cons (by rwa [twice]) (y := tie e y) (by rwa [twice])
+      (by rwa [twice]) (by rwa [twice]),hz⟩,hz'⟩
+
+#print axioms Skip.length
+#print axioms down
+#print axioms opening
+#print axioms closing
+#print Acc.rec

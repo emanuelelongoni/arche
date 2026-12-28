@@ -27,9 +27,11 @@ const wide = (svg, [[a, b], [c, d]], w, name) => {
 
 /** Draw again, and give the focus back to the thing with the same name. */
 const keep = (svg, redraw) => {
-  const name = svg.contains(focused(svg)) && focused(svg).getAttribute("aria-label");
+  const now = svg.contains(focused(svg)) && focused(svg), name = now && now.getAttribute("aria-label");
+  const same = () => [...svg.querySelectorAll("[aria-label]")].filter((n) => n.getAttribute("aria-label") === name);
+  const which = name ? same().indexOf(now) : -1; // a glued edge is drawn twice, with one name
   redraw();
-  if (name) [...svg.querySelectorAll("[aria-label]")].find((n) => n.getAttribute("aria-label") === name)?.focus({ preventScroll: true });
+  if (name) same()[which]?.focus({ preventScroll: true });
 };
 
 export const pieces = {
@@ -124,7 +126,7 @@ export const pieces = {
       if (gap && discs) S("circle", { cx: at(gap)[0], cy: at(gap)[1], r: 12, class: "fence__gap" }, base);
       nodes.forEach((g, i) => (g.classList.toggle("fence__sensor--off", !on[i]), g.setAttribute("aria-pressed", on[i])));
       const n = on.filter(Boolean).length;
-      says.textContent = `${many(n, "sensor", "sensors")} inside. ${patch ? `The fence is the rim of ${patch.length} triangles, so every place is watched.` : gap ? "The fence is no rim, and there is a place that nobody watches." : "The fence is no rim, so the list proves nothing. In fact every place is watched."}`;
+      says.textContent = `${many(n, "sensor", "sensors")} inside. ${patch ? `The fence is the rim of ${patch.length} triangles, so every place is watched.` : gap ? "The fence is no rim, and there is a place that nobody watches." : "The fence is no rim, so the list proves nothing. A test at many places has found none that is unwatched."}`;
     };
     box.append(says, buttons([["Show what they see", (e) => ((discs = !discs), e.currentTarget.setAttribute("aria-pressed", discs), draw())], ["All on", () => ((on = on.map(() => true)), draw())], ["All off", () => ((on = on.map(() => false)), draw())]]));
     draw();

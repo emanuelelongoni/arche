@@ -3,64 +3,103 @@
   place: 'The law "The corner"'
   claim: 'Let $t(m, n)$ be a table of real numbers in which each row and each column converges. Then these say the same: the columns converge uniformly, the rows converge uniformly, and $t(m, n)$ has a limit as $m$ and $n$ both tend to infinity, independently of each other. If they hold, both repeated limits are equal to this value.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsExchange1/Corner.lean
+    declaration: Arche.Lessons.Astra.ClaimsExchange1.Corner.certificate
+    scope: "Equivalence of both uniform convergence statements to a joint limit with independent thresholds, and equality of both iterated limits."
 - id: slices
   place: 'The law "Slices", try spread'
   claim: 'If $f$ is continuous on a rectangle with its border, then the two repeated integrals over the rectangle are equal. The text proves it by quartering and without the integral of functions of two variables.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsExchange1/Slices.lean
+    declaration: Arche.Lessons.Astra.ClaimsExchange1.Slices.certificate
+    scope: "Finite quartering to any prescribed oscillation and equality of both repeated integrals on closed rectangles, including degenerate ones."
 - id: square-saddle
   place: 'Try square'
   claim: 'For $f(x, y) = \frac{x^2 - y^2}{(x^2 + y^2)^2}$ on the square $0 < x, y \le 1$ one order of integration gives $\frac\pi4$ and the other $-\frac\pi4$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsExchange1/Saddle.lean
+    declaration: Arche.Lessons.Astra.ClaimsExchange1.Saddle.certificate
+    scope: "Both iterated interval integrals by the rational primitive away from the excluded boundary and antisymmetry."
 - id: sine-wave
   place: 'Try wave'
   claim: '$\int_0^R \frac{\sin x}x\,dx \to \frac\pi2$ as $R \to \infty$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsExchange1/Wave.lean
+    declaration: Arche.Lessons.Astra.ClaimsExchange1.Wave.certificate
+    scope: "Limit and sharp stated error bound for every positive radius by finite rectangle exchange and then sending the second length to infinity."
 - id: stick-of-powers
   place: 'Try powers'
   claim: '$\sum_{k \ge 2}\left(\frac1{2^k} + \frac1{3^k} + \frac1{4^k} + \cdots\right) = 1$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsExchange1/Powers.lean
+    declaration: Arche.Lessons.Astra.ClaimsExchange1.Powers.stick_of_powers
+    scope: "Inner convergence and outer sum one by geometric summation, telescoping and exchange, both indices starting at two."
 - id: perfect-powers
   place: 'Try goldbach'
   claim: 'The sum of $\frac1{q - 1}$ over all different numbers $q = m^k$ with $m, k \ge 2$ is $1$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsExchange1/Powers.lean
+    declaration: Arche.Lessons.Astra.ClaimsExchange1.Powers.perfect_powers
+    scope: "Sum one over distinct perfect powers via unique primitive bases and exchange of exponents."
 - id: roofs
   place: 'Try roofs'
   claim: 'Let $s(x)$ be the distance of $x$ from the nearest whole number. Then $T(x) = \sum_{k \ge 0}\frac1{2^k}s(2^kx)$ is continuous and has a slope at no point.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsExchange1/Roofs.lean
+    declaration: Arche.Lessons.Astra.ClaimsExchange1.Roofs.certificate
+    scope: "Nearest integer distance, series convergence, continuity and nowhere differentiability by the dyadic midpoint test in TreatisesNew.Limits."
 - id: magnet
   place: 'The law "A magnet"'
   claim: 'The states are the $2^N$ rows of $N$ signs, $m$ is the mean of the signs, the weight of a state is $e^{N(\frac J2m^2 + hm)}$ with $J = 2$, and $\mu_N(h)$ is the mean of $m$ with these weights. For each $N$ we have $\mu_N(h) \to 0$ as $h \to 0$. For each $h > 0$ we have $\mu_N(h) > 0.4$ for all large $N$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsExchange1/Magnet.lean
+    declaration: Arche.Lessons.Astra.ClaimsExchange1.Magnet.magnet
+    scope: "Boolean signs with the displayed weights, two-sided zero-field limit at each size and eventual strict lower bound for each fixed positive field."
 - id: hot
   place: 'Try hot'
   claim: 'For $J = 0$ we have $\mu_N(h) = \frac{e^h - e^{-h}}{e^h + e^{-h}}$ for every $N \ge 1$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsExchange1/Magnet.lean
+    declaration: Arche.Lessons.Astra.ClaimsExchange1.Magnet.hot
+    scope: "Every positive number of Boolean signs and every real field, by factoring the weights and centering one sign."
 - id: x-to-the-x
   place: 'Try dream'
   claim: '$\int_0^1 \frac{dx}{x^x} = \sum_{k \ge 1}\frac1{k^k}$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsExchange1/Dream.lean
+    declaration: Arche.Lessons.Astra.ClaimsExchange1.Dream.dream
+    scope: "Integral equals the series indexed from one, using uniform exponential caps and integration by parts. The companion series theorem gives HasSum."
 - id: missing-light
   place: 'Try lights'
   claim: 'Let $a(m, n) = \frac1{m^2 - n^2}$ for $m \ne n$ and $a(m, m) = 0$, with $m, n \ge 1$. The sum of the sums of the rows and the sum of the sums of the columns both exist, and they are $-\frac{\pi^2}8$ and $\frac{\pi^2}8$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsExchange1/Lights.lean
+    declaration: Arche.Lessons.Astra.ClaimsExchange1.Lights.certificate
+    scope: "All rows and columns converge with their signed values and both outer sums are proved by cancellation and Basel. Indices shifted by one."
 - id: nothing-in-common
   place: 'Try coprime'
   claim: 'The chance $c_N$ that two whole numbers, chosen independently and equally among $1, \dots, N$, have no common divisor above $1$ tends to $\frac6{\pi^2}$ as $N \to \infty$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsExchange1/Coprime.lean
+    declaration: Arche.Lessons.Astra.ClaimsExchange1.Coprime.nothing_in_common
+    scope: "Ordered independent draws on 1 through N. Finite prime cutoff via factorial, inclusion-exclusion, uniform tail, then exact gcd decomposition for the limit."
 - id: two-averages
   place: 'Try dice'
   claim: '$\sum_{k \ge 1}\frac k{2^k} = 2$ and $\sum_{k \ge 1}\frac{k^2}{2^k} = 6$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsExchange1/Dice.lean
+    declaration: Arche.Lessons.Astra.ClaimsExchange1.Dice.certificate
+    scope: "Both HasSum identities by differentiating the geometric series twice with summable derivative bounds. The added zeroth term vanishes."

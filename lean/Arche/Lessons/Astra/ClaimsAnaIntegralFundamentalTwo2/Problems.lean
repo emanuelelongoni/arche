@@ -72,9 +72,9 @@ theorem poincare (F g : ℝ → ℝ) (h0 : F 0 = 0)
     let c := F x / x
     have H := integral_mono_on hp.le ((ig.const_mul (2*c)).sub
       (intervalIntegrable_const (c := c^2))) iq
-      (fun t _ => by dsimp; nlinarith [sq_nonneg (g t - c)])
-    rw [integral_sub (ig.const_mul _) intervalIntegrable_const, integral_const_mul,
-      integral_const, eq, sub_zero, smul_eq_mul] at H
+      (fun t _ => by nlinarith [sq_nonneg (g t - c)])
+    rw [integral_sub (ig.const_mul _) intervalIntegrable_const, intervalIntegral.integral_const_mul,
+      intervalIntegral.integral_const, eq, sub_zero, smul_eq_mul] at H
     have hh : 2*c*F x - x*c^2 = F x^2 / x := by
       dsimp [c]; field_simp; ring
     rw [hh] at H
@@ -82,7 +82,10 @@ theorem poincare (F g : ℝ → ℝ) (h0 : F 0 = 0)
     exact (div_le_iff₀ hp).mp (H.trans en)
   have H := integral_mono_on zero_le_one ((hf.pow 2).intervalIntegrable_of_Icc
     (μ := volume) zero_le_one) ((continuous_id.mul continuous_const).intervalIntegrable 0 1) main
-  simpa [integral_mul_const, integral_id, E] using H
+  change (∫ t in (0:ℝ)..1, F t ^ 2) ≤ ∫ t in (0:ℝ)..1, t * E at H
+  rw [intervalIntegral.integral_mul_const, integral_id] at H
+  norm_num only [one_pow, zero_pow (by decide : 2 ≠ 0), sub_zero] at H
+  exact H
 
 end
 end Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo2.Problems

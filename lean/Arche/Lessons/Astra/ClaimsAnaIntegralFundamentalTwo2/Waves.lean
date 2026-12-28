@@ -131,7 +131,7 @@ theorem discontinuous :
   refine ⟨hz,hd,hb,backward zero_lt_one ⟨3,hb⟩ ?_,hi,hn⟩
   intro η hη
   refine ⟨Unit, inferInstance, fun _ => -η/2, fun _ => η/2, fun _ => by linarith,
-    ?_, (summable_fintype _), ?_⟩
+    ?_, (hasSum_fintype _).summable, ?_⟩
   · rintro x ⟨_,h⟩
     have hx : x = 0 := by
       by_contra ne

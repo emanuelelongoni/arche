@@ -18,10 +18,15 @@ references:
 - grp.order.one-sided-inverses
 annotations:
   technique_note:
-  - None from the registry. Each direction applies the definition at one element; each converse is a test
-    with the smallest possible auxiliary set.
+  - None from the registry. Each direction applies the definition at one element; each converse is a test with the
+    smallest possible auxiliary set.
   related_uses:
-  - 'If $f$ has a left inverse $g$, cancellation in (a) is immediate, $u = g \circ f \circ u = g \circ
-    f \circ v = v$, and dually in (b) with a right inverse: this is the route through [[grp.order.one-sided-inverses]].
-    For homomorphisms of groups the analogous cancellation properties also characterise injective and
-    surjective homomorphisms, but for surjectivity the test objects must be groups, and the proof is harder.'
+  - 'If $f$ has a left inverse $g$, cancellation in (a) is immediate, $u = g \circ f \circ u = g \circ f \circ v
+    = v$, and dually in (b) with a right inverse: this is the route through [[grp.order.one-sided-inverses]]. For
+    homomorphisms of groups the analogous cancellation properties also characterise injective and surjective homomorphisms,
+    but for surjectivity the test objects must be groups, and the proof is harder.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B29.lean
+  declaration: Arche.Lessons.Sol.L2.B29.cancellation
+  scope: Both equivalences for maps between types in any universe, with test sets ranging over an arbitrary universe.
+    The closing remark that the test sets used are as small as possible is not certified.

@@ -51,9 +51,9 @@ references:
 - grp.foundations.union-of-two-subgroups
 annotations:
   related_uses:
-  - Part (c) is the smallest case of a group that is the union of three proper subgroups, and no group is the
-    union of two ([[grp.foundations.union-of-two-subgroups]]). Part (d) is a factorisation $S_4 = HK$ with
-    $H \cap K$ trivial, the kind of factorisation studied in [[grp.cosets.factorisation-iff-count]].
+  - Part (c) is the smallest case of a group that is the union of three proper subgroups, and no group is the union
+    of two ([[grp.foundations.union-of-two-subgroups]]). Part (d) is a factorisation $S_4 = HK$ with $H \cap K$
+    trivial, the kind of factorisation studied in [[grp.cosets.factorisation-iff-count]].
 title: Union sizes and product sizes
 gist: Inclusion and exclusion give union sizes three, four and nine in the subgroup examples.
 steps:
@@ -91,3 +91,9 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: Count product elements by correcting for the overlap.
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B30.lean
+  declaration: Arche.Lessons.Sol.L2.B30.ex18
+  scope: Both inclusion-exclusion formulas for finite sets, the point-count identity for j = 1, 2, 3, the sizes
+    in S_3, the three subgroups of order 2 covering V_4, and in S_4 the isomorphism of H with S_3, the sizes 6,
+    4, 9, 24 and the factorisation. The formulas are proved by a different route from the point count.

@@ -19,8 +19,8 @@ source:
 solves: x.grp.order.modular-lattice.11
 techniques:
 - atom: tech.lift-from-a-quotient
-  citation: '[[tech.lift-from-a-quotient]]: in (b), a cover $K \lessdot H$ is read in the quotient $H/K$,
-    whose subgroups correspond to those between $K$ and $H$.'
+  citation: '[[tech.lift-from-a-quotient]]: in (b), a cover $K \lessdot H$ is read in the quotient $H/K$, whose
+    subgroups correspond to those between $K$ and $H$.'
 references:
 - grp.cosets.product-formula
 - grp.foundations.no-proper-subgroups
@@ -34,9 +34,15 @@ references:
 - tech.lift-from-a-quotient
 annotations:
   technique_note:
-  - '[[tech.lift-from-a-quotient]]: in (b), a cover $K \lessdot H$ is read in the quotient $H/K$, whose
-    subgroups correspond to those between $K$ and $H$.'
+  - '[[tech.lift-from-a-quotient]]: in (b), a cover $K \lessdot H$ is read in the quotient $H/K$, whose subgroups
+    correspond to those between $K$ and $H$.'
   related_uses:
   - '[[grp.series.chief-jordan-holder]] proves more about chief series, that their factors match; [[grp.series.jordan-holder]]
-    proves the corresponding statement for composition series; [[grp.pgroups.maximal-subgroups]] is the
-    step $[H : K] = p$ for arbitrary $p$-groups.'
+    proves the corresponding statement for composition series; [[grp.pgroups.maximal-subgroups]] is the step $[H
+    : K] = p$ for arbitrary $p$-groups.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B23.lean
+  declaration: Arche.Lessons.Sol.L2.B23.ex11
+  scope: '(a) any two chief series of a finite group have the same length. (b) for every finite abelian p-group:
+    maximal chains from the trivial subgroup to H exist, each gives order of H equal to p to its length, the join
+    is the product set, and the length formula in exponents with the product formula.'

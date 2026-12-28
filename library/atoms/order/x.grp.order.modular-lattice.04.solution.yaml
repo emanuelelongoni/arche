@@ -19,8 +19,8 @@ source:
 solves: x.grp.order.modular-lattice.04
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]]: each answer is found by running through the groups
-    in order of size and testing each against the property.'
+  citation: '[[tech.search-the-small-groups-first]]: each answer is found by running through the groups in order
+    of size and testing each against the property.'
 references:
 - grp.classification.order-up-to-7
 - grp.order.chain-length-bound
@@ -33,9 +33,15 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]]: each answer is found by running through the groups in order
-    of size and testing each against the property.'
+  - '[[tech.search-the-small-groups-first]]: each answer is found by running through the groups in order of size
+    and testing each against the property.'
   related_uses:
   - '[[grp.order.false-normal-chain-means-cyclic]] uses $S_3$ in the same way; [[grp.order.false-subgroup-lattice-modular]]
-    finds $D_4$ as the least non-modular case by the same search; [[grp.order.eg-small-groups-sorted]]
-    carries the search to order $12$.'
+    finds $D_4$ as the least non-modular case by the same search; [[grp.order.eg-small-groups-sorted]] carries the
+    search to order $12$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B22.lean
+  declaration: Arche.Lessons.Sol.L2.B22.modular04
+  scope: 'All four examples: V_4 with every smaller group distributive (and C_4 too), S_3 with distributive normal
+    subgroups, S_3 modular with two non-permuting subgroups, and C_6 distributive and not a chain. The classification
+    of groups of order 4 is not restated.'

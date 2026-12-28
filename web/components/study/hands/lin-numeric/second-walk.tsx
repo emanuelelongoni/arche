@@ -61,12 +61,12 @@ export default function SecondWalk() {
         </g>
         <circle cx={CX} cy={CY} r={5} style={{ fill: "var(--ink)" }} />
         <circle cx={CX + two[0] * S} cy={CY - two[1] * S} r={6} style={{ fill: "var(--other)" }} />
-        <Grip svg={svg} x={ax} y={ay} now={p} min={0} max={179} says={`${p} degrees`} kind="a" label="Direction of the first walk" move={(x, y) => setP(whole(angle(START, x, y)))} nudge={(d) => setP(whole(p + d))} />
+        <Grip svg={svg} x={ax} y={ay} now={Math.round(p)} min={0} max={180} says={`${dec(p, 0)} degrees`} kind="a" label="Direction of the first walk" move={(x, y) => setP(whole(angle(START, x, y)))} nudge={(d) => setP(whole(p + d))} />
         {!there && <Grip svg={svg} x={bx} y={by} now={Math.round(q)} min={0} max={180} says={`${dec(q, 0)} degrees`} kind="b" label="Direction of the second walk" move={(x, y) => turnQ(angle(one, x, y))} nudge={(d) => setQ(whole(q + d))} />}
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "7em" } as React.CSSProperties}>
         <p className="big">
-          {there ? "You are there after one walk." : paired ? "You are there." : done ? "You are very close to the lowest point." : same ? "The second walk goes along the first one, and gains nothing." : `After two walks ${left < 0.001 ? "less than 0.1" : dec(left * 100, 1)}% of the height is left.`}
+          {there ? "You are there after one walk." : paired ? "You are there." : done ? "You are very close to the lowest point." : same ? (p === q ? "The second walk goes along the first one, and gains nothing." : "The second walk goes almost along the first one, and gains next to nothing.") : `After two walks ${left < 0.001 ? "less than 0.1" : dec(left * 100, 1)}% of the height is left.`}
         </p>
         <p>
           {there
@@ -87,7 +87,7 @@ export default function SecondWalk() {
         <button type="button" className="drill__link" onClick={() => setQ(right)}>
           Second walk in the conjugate direction
         </button>
-        <button type="button" className="drill__link" onClick={() => setP(whole((Math.atan2(n * START[1], START[0]) * 180) / Math.PI))}>
+        <button type="button" className="drill__link" onClick={() => setP((Math.atan2(n * START[1], START[0]) * 180) / Math.PI)}>
           First walk in the steepest direction
         </button>
       </p>

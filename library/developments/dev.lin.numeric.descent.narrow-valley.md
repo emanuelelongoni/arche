@@ -119,7 +119,7 @@ $$|x_k - x_*|_A \le \max_\lambda|Q(\lambda)| \cdot |x_*|_A$$
 for *every* such $Q$, where $\lambda$ runs through the eigenvalues. So we ask for a polynomial that is $1$ at $0$ and [small at all eigenvalues][^poly].
 
 [^poly]: ![poly]
-  The value at $0$ is $1$. The eigenvalues are the marks on the line. This polynomial has the degree $3$. Two of its zeros lie between two marks that are close together, and so it is small at both. If there were only three marks, it could be zero at all of them. For steepest descent one has no such choice.
+  The value at $0$ is $1$. The eigenvalues are the marks on the line. This polynomial has the degree $3$. Each of the first two zeros lies between two marks of a close pair, and here the polynomial is small at all four of them. If there were only three marks, it could be zero at all of them. For steepest descent one has no such choice.
 
 The best case is a polynomial that is *zero* at all of them.
 

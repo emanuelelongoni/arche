@@ -68,13 +68,17 @@
     |S_k(x) - S_k(w)| <= (1 + hL) |x - w| for all x, w, and let y_0, ..., y_N be real with |y_(k+1) - S_k(y_k)| <= C h^(p+1). Let z_0 = y_0
     and z_(k+1) = S_k(z_k). Then |y_k - z_k| <= C h^p (e^(LT) - 1)/L for all k <= N.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsOrderTwoAndAHalf3/Propagation.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf3.Propagation.certificate
+    scope: "Uniform error bound at every grid index for arbitrary step maps with the stated distance and defect bounds, including zero steps and real order"
 - id: m9
   place: '"a method of higher order comes there with far fewer steps"'
   claim: >-
     For C, rho, p > 0 the function C h^p + rho/h on h > 0 is smallest exactly at h_p = (rho/(p C))^(1/(p+1)). For p > q > 0 and a fixed C the
     quotient h_p/h_q tends to infinity for rho tending to 0 from above.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsOrderTwoAndAHalf3/Optimum.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsOrderTwoAndAHalf3.Optimum.certificate
+    scope: "Strict global minimum at the positive formula for all positive real orders and divergence of the higher to lower order step ratio as rounding tends to zero from above"

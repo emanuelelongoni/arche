@@ -110,6 +110,8 @@ Let $H$ move the set $G$: the element $h$ sends $g$ to $gh^{-1}$. The orbit of $
 | What else the same proof gives | what breaks when one condition is dropped | the criterion for equal cosets | every partition into orbits: conjugacy classes, double cosets |
 | When to prefer it | to understand | to be quick | to go further |
 
+::proofs partition-three
+
 :::note
 *A comparison should end in a judgement.* Three ways of writing, one idea.
 :::

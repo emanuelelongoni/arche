@@ -88,20 +88,26 @@
     these planes converge to the plane of v1 and v2 (the orthogonal projections onto them converge). The pairs (x, y) without the condition
     have the measure zero.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints3/Iteration.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints3.Iteration.certificate
+    scope: "Eventual dimension two and operator norm convergence of orthogonal projections for independent leading eigenbasis coordinates. Proves the exceptional pairs have product Haar measure zero. Only the two leading gaps are needed."
 - id: m11
   place: Problem "Two eigenvalues from two steps", the last question
   claim: >-
     Let a real symmetric matrix with rows (a,c),(c,d), a >= d, have the eigenvalues l1 > l2, and g = l1 - l2. Then c^2/g <= l1 - a <= 2c^2/g.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints3/Gap.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints3.Gap.certificate
+    scope: "Both inclusive bounds for arbitrary real symmetric two by two matrices with distinct ordered eigenvalues and a ≥ d, including c = 0."
 - id: m12
   place: Solution of "A polynomial as a matrix"
   claim: >-
     Let A_1 be a real invertible matrix with an eigenvalue that is not real, and A_(k+1) = R_k Q_k, where A_k = Q_k R_k with orthogonal real Q_k and
     real upper triangular R_k. Then the diagonal entries of A_k do not converge to the eigenvalues of A_1, in any order.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints3/RealQR.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints3.RealQR.certificate
+    scope: "For any real matrix sequence starting at A₁, excludes diagonal convergence to every ordering covering its complex eigenvalues if one is nonreal. This includes all the stated QR iterations."

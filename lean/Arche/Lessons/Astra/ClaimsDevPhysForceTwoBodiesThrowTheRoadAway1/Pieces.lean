@@ -138,10 +138,10 @@ theorem certificate (f u : ℝ) (hf : 0 < f) (h : f < 1) (hu : 0 < u) :
     · subst n
       simpa [total,part,den] using hf
     exact increase hf h (Nat.pos_of_ne_zero hn)
-  · simpa [gain, Function.comp_def] using! (limit hf h).const_mul u
+  · simpa using! (limit hf h).const_mul u
   · norm_num [gain,total,part,den]
-    <;> ring
+    ring
   · norm_num [gain,total,part,den,sum_range_succ]
-    <;> ring
+    ring
 
 end Arche.Lessons.Astra.ClaimsDevPhysForceTwoBodiesThrowTheRoadAway1.Pieces

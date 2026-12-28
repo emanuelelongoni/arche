@@ -1273,8 +1273,12 @@ theorem equal_sizes_true_false :
       H.map (MulAut.conj g).toMonoidHom ≤ H ∧ t ∉ H.map (MulAut.conj g).toMonoidHom) ∧
     (∀ (G : Type*) [Group G] (H K : Subgroup G), H ≤ K → H.index = K.index → H.index ≠ 0 →
       H = K) ∧
-    (∃ (G : Type) (_ : Group G) (_ : Infinite G) (H K : Subgroup G), H ≤ K ∧
-      Nonempty (H ≃ K) ∧ H ≠ K) := by
+    (let H : Subgroup (Multiplicative ℤ) := Subgroup.zpowers (Multiplicative.ofAdd 2)
+     let K : Subgroup (Multiplicative ℤ) := ⊤
+     Infinite (Multiplicative ℤ) ∧
+      (∀ x, x ∈ H ↔ (2 : ℤ) ∣ Multiplicative.toAdd x) ∧ H ≤ K ∧
+      (∃ e : K ≃ H, ∀ x : K, (e x : Multiplicative ℤ) = (x : Multiplicative ℤ) ^ 2) ∧
+      Multiplicative.ofAdd (1 : ℤ) ∉ H ∧ H ≠ K) := by
   refine ⟨fun G _ H _ g hle => ?_, ?_, fun G _ H K hle hidx h0 => ?_, ?_⟩
   · refine Subgroup.eq_of_le_of_card_ge hle ?_
     rw [Subgroup.card_map_of_injective (MulAut.conj g).injective]
@@ -1317,7 +1321,7 @@ theorem equal_sizes_true_false :
       rw [← hidx] at hmul
       exact Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero h0) (by rw [one_mul]; exact hmul)
     exact le_antisymm hle (Subgroup.relIndex_eq_one.1 h1)
-  · let H : Subgroup (Multiplicative ℤ) := Subgroup.zpowers (Multiplicative.ofAdd 2)
+  · intro H K
     have mem : ∀ x : Multiplicative ℤ, x ∈ H ↔ (2 : ℤ) ∣ Multiplicative.toAdd x := by
       intro x
       rw [Subgroup.mem_zpowers_iff]
@@ -1327,7 +1331,7 @@ theorem equal_sizes_true_false :
       · rintro ⟨k, hk⟩
         refine ⟨k, Multiplicative.toAdd.injective ?_⟩
         simp [hk, mul_comm]
-    have dbl : Function.Bijective (fun x : (⊤ : Subgroup (Multiplicative ℤ)) =>
+    have dbl : Function.Bijective (fun x : K =>
         (⟨x.1 ^ 2, (mem _).2 ⟨Multiplicative.toAdd x.1, by simp⟩⟩ : H)) := by
       constructor
       · intro x y h
@@ -1339,11 +1343,12 @@ theorem equal_sizes_true_false :
         refine ⟨⟨Multiplicative.ofAdd k, Subgroup.mem_top _⟩,
           Subtype.ext (Multiplicative.toAdd.injective ?_)⟩
         simp [hk]
-    refine ⟨Multiplicative ℤ, inferInstance, inferInstance, H, ⊤, le_top,
-      ⟨(Equiv.ofBijective _ dbl).symm⟩, fun h => ?_⟩
-    have h1 : Multiplicative.ofAdd (1 : ℤ) ∈ H := h ▸ Subgroup.mem_top _
-    have := (mem _).1 h1
-    rw [toAdd_ofAdd] at this
-    omega
+    have one : Multiplicative.ofAdd (1 : ℤ) ∉ H := by
+      intro h1
+      have := (mem _).1 h1
+      rw [toAdd_ofAdd] at this
+      omega
+    refine ⟨inferInstance, mem, le_top, ⟨Equiv.ofBijective _ dbl, fun x => rfl⟩, one, fun h => ?_⟩
+    exact one (h ▸ Subgroup.mem_top _)
 
 end Arche.Lessons.Sol.L8.B57

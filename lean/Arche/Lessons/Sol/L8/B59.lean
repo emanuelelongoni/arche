@@ -801,7 +801,8 @@ theorem heisenberg_seven :
       (u a b z : Matrix (Fin 3) (Fin 3) (ZMod 7)) = !![1, a, z; 0, 1, b; 0, 0, 1] ∧
       u a b z * u a' b' z' = u (a + a') (b + b') (z + z' + a * b') ∧
       ⁅u a b z, u a' b' z'⁆ = u 0 0 (a * b' - a' * b) ∧
-      ⁅u a b z, u a' b' z'⁆ * u a b z = u a b z * ⁅u a b z, u a' b' z'⁆ ∧
+      (∀ a'' b'' z'' : ZMod 7,
+        ⁅u a b z, u a' b' z'⁆ * u a'' b'' z'' = u a'' b'' z'' * ⁅u a b z, u a' b' z'⁆) ∧
       (∀ n : ℕ, u a b z ^ n = u (n * a) (n * b) (n * z + a * b * (n * (n - 1) / 2 : ℕ))) ∧
       u a b z ^ 7 = 1) ∧
     ⁅u 2 3 5, u 1 4 0⁆ = u 0 0 5 ∧
@@ -826,7 +827,7 @@ theorem heisenberg_seven :
   refine ⟨?_, h5, hpow, ?_, ?_, ?_⟩
   · intro a b z a' b' z'
     refine ⟨rfl, u_mul _ _ _ _ _ _, u_comm _ _ _ _ _ _, ?_, fun n => ?_, pow7 a b z⟩
-    · rw [u_comm]; exact u_central _ _ _ _
+    · intro a'' b'' z''; rw [u_comm]; exact u_central _ _ _ _
     · rw [u_pow, Nat.choose_two_right]
   · rw [hpow, h5, u_pow]
     congr 1 <;> decide

@@ -51,10 +51,10 @@ As before $h'(0) = 0$, and $h$ has a derivative at every other point, too. So $h
 :::
 
 :::recall guess
-No: a bounded holomorphic function has a limit at the hole. And $\sin\frac1z$ is not bounded. It is only bounded on the line. At $z = iy$ with a small $y > 0$ its absolute value is $\frac{e^{1/y} - e^{-1/y}}2$, which is huge.
+No: a bounded holomorphic function has a limit at the hole. And $\sin\frac1z$ is not bounded. On the line it stays bounded, but at $z = iy$ with a small $y > 0$ its absolute value is $\frac{e^{1/y} - e^{-1/y}}2$, which is huge.
 :::
 
-So if you walk along the line to $0$, the function $\sin\frac1z$ looks tame. If you come from the side, it explodes. Whether a hole is harmless depends on *all* the ways in.
+So if you walk along the line to $0$, the function $\sin\frac1z$ looks tame. But on every other straight way into $0$ its absolute value tends to infinity, because the imaginary part of $\frac1z$ does so. Whether a hole is harmless depends on *all* the ways in.
 
 ::drills mend
 
@@ -79,7 +79,7 @@ The mended function $g(z) = (z - a)^kf(z)$ has the value $c_k$ at $a$. If this w
 There remain the holes that no power of $z - a$ can calm. An example is $e^{1/z}$ at $0$. For small positive $z$ it is huge. For small negative $z$ it is nearly $0$. And [on the way round][^circles] from one to the other?
 
 [^circles]: ![circles]
-  The curves on which $|e^{1/z}|$ is constant, for the values $e^{\pm1}$, $e^{\pm2}$, $e^{\pm4}$. They are circles that touch the vertical line at $0$. To the right (dark) the function is large, to the left (red) it is small. Every disc around $0$, however small, meets all of them.
+  The curves on which $|e^{1/z}|$ is constant, for the values $e^{\pm1}$, $e^{\pm2}$, $e^{\pm4}$. They are circles without the point $0$, and with it each of them would touch the vertical line there. To the right (dark) the function is large, to the left (red) it is small. Every disc around $0$, however small, meets all of them.
 
 :::pause
 Let $c \ne 0$. Find points $z$ close to $0$ with $e^{1/z} = c$. How many are there with $|z| < \frac1{1000}$?
@@ -90,7 +90,7 @@ Let $w$ be one number with $e^w = c$. Then $e^{1/z} = c$ if $\frac1z = w + 2\pi 
 This function takes every value but $0$, and near $0$ it does so again and again. For all other holes of this kind something weaker is easy to show: the function comes as near as one likes to every number.
 
 :::atom ana.complex.removable | Casorati and Weierstrass
-Let $f$ be holomorphic on an open set $U$ without the point $a$, and let there be no whole number $k \ge 0$ for which $(z - a)^kf(z)$ is bounded near $a$. Then for every complex number $c$, on every disc around $a$, however small, there are points $z \ne a$ where $f(z)$ is as near to $c$ as one likes.
+Let $U$ be an open set in the plane and $a$ a point of $U$. Let $f$ be holomorphic on $U$ without the point $a$, and let there be no whole number $k \ge 0$ for which $(z - a)^kf(z)$ is bounded near $a$. Then for every complex number $c$, on every disc around $a$, however small, there are points $z \ne a$ where $f(z)$ is as near to $c$ as one likes.
 :::
 
 :::write weierstrass proof | Nobody can keep away
@@ -131,7 +131,7 @@ For $m \ge 2$ the function $\frac1{(z - a)^m}$ has the antiderivative $-\frac1{(
 
 [^free]: If a continuous function has an antiderivative along the way, only the two ends count. And on a disc every holomorphic function has one. [When does a round trip cost nothing?](/read/dev.ana.complex.goursat.round-trip)
 
-Of the whole function only *one number* is left. It is called the *residue* of $f$ at $a$, that which remains, and one writes $\operatorname{Res}_af = c_1$. The pole may be as strong as it likes. If $c_1 = 0$, the round trip is free.
+Of the whole function only *one number* is left. It is called the *residue* of $f$ at $a$, that which remains, and one writes $\operatorname{Res}_af = c_1$. The pole may be as strong as it likes. If $c_1 = 0$, the round trip is free. At a hole that can be mended the residue is $0$.
 
 :::aloud
 $\operatorname{Res}_af$ | the residue of f at a
@@ -143,7 +143,7 @@ And if [several poles][^disc] lie inside the circle?
   A large circle with three poles inside. It costs as much as the three small circles together.
 
 :::atom ana.complex.residue | The residue theorem for a disc
-Let $f$ be holomorphic on an open set that contains a closed disc, but for finitely many points $a_1, \dots, a_n$ inside the disc, and let $f$ have at most a pole at each of them. Then the integral over the edge of the disc, once round counterclockwise, is
+Let $f$ be holomorphic on an open set that contains a closed disc, but for finitely many different points $a_1, \dots, a_n$ inside the disc, none of them on its edge, and let $f$ have at most a pole at each of them. Then the integral over the edge of the disc, once round counterclockwise, is
 
 $$\int f(z)\,dz = 2\pi i\sum_{j = 1}^n\operatorname{Res}_{a_j}f .$$
 :::
@@ -156,12 +156,12 @@ What does this function do near $a_1$? Do $s_2, \dots, s_n$ disturb it there?
 Near $a_1$ the function $f - s_1$ is bounded, and $s_2, \dots, s_n$ are bounded there, since their poles are elsewhere. So $f - s_1 - \dots - s_n$ is bounded near $a_1$, and in the same way near every $a_j$. All its holes can be mended. It becomes a holomorphic function on the open set, and its integral over the edge of the disc is $0$. So $f$ costs as much as the sum of the $s_j$. In $s_j$ the powers with exponents $-2, -3, \dots$ cost nothing, and $\frac{c}{z - a_j}$ costs $2\pi i\,c$, for $a_j$ lies inside. Here $c$ is the residue at $a_j$.
 :::
 
-The formula of Cauchy is a special case. The function $\frac{f(w)}{w - z}$ has its only pole at $z$, and the residue there is $f(z)$.
+The formula of Cauchy is a special case. The function $\frac{f(w)}{w - z}$ has its only hole at $z$. If $f(z) \ne 0$, this is a pole of order $1$ with the residue $f(z)$. If $f(z) = 0$, it can be mended, and the residue is $0$, so again $f(z)$.
 
 How does one find a residue? One looks for the coefficient of $\frac1{z - a}$, by any means.
 
 - At a pole of order $1$ it is the limit of $(z - a)f(z)$.
-- If $f = \frac pq$, where $q$ has a zero of order $1$ at $a$, it is [$\frac{p(a)}{q'(a)}$][^quotient].
+- If $f = \frac pq$ with $p$ and $q$ holomorphic near $a$, where $q$ has a zero of order $1$ at $a$, it is [$\frac{p(a)}{q'(a)}$][^quotient].
 - Else write down the beginning of the power series and read. For $\frac{e^z}{z^3} = \frac1{z^3} + \frac1{z^2} + \frac1{2z} + \cdots$ the residue at $0$ is $\frac12$.
 
 [^quotient]: Because $(z - a)\frac{p(z)}{q(z)} = p(z) : \frac{q(z) - q(a)}{z - a}$, and the second factor tends to $q'(a)$, which is not $0$.
@@ -170,7 +170,7 @@ How does one find a residue? One looks for the coefficient of $\frac1{z - a}$, b
 
 ## An integral without integrating
 
-What is the area under $\frac1{2 + \cos t}$ over one round, for $0 \le t \le 2\pi$? The function lies between $\frac13$ and $1$, so the area is between $2.1$ and $6.3$. [An antiderivative is not easy to guess.][^cosine]
+What is the area under $\frac1{2 + \cos t}$ over one round, for $0 \le t \le 2\pi$? The function lies between $\frac13$ and $1$, so the area is between $\frac{2\pi}3 \approx 2.09$ and $2\pi \approx 6.28$. [An antiderivative is not easy to guess.][^cosine]
 
 [^cosine]: ![cosine]
   The function $\frac1{2 + \cos t}$ for $0 \le t \le 2\pi$, and its average $\frac1{\sqrt3} \approx 0.58$ (dashed), which we are about to find.
@@ -191,7 +191,7 @@ The denominator is $0$ at $-2 + \sqrt3 \approx -0.27$ and at $-2 - \sqrt3 \appro
 $$\frac2i \cdot 2\pi i \cdot \frac1{2\sqrt3} = \frac{2\pi}{\sqrt3} \approx 3.63 .$$
 :::
 
-The result lies between the two rough bounds, as it must. It is good to have such bounds before one begins. A lost factor or a forgotten pole then shows at once.
+The result lies between the two rough bounds, as it must. It is good to have such bounds before one begins. A lost factor or a forgotten pole often shows at once.
 
 ## What to take with you
 
@@ -205,19 +205,19 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Before computing an integral, say roughly how large it is.
 :::
 
-If $f$ has a zero, then $\frac{f'}f$ has a pole. Its residue is a whole number. So integrals can count: [How does an integral count zeros?](/read/dev.ana.complex.argument.dog-on-a-leash)
+If $f$ has a zero of order $m \ge 1$ at $a$, then $\frac{f'}f$ has a pole there, and the residue is $m$, a whole number. So integrals can count: [How does an integral count zeros?](/read/dev.ana.complex.argument.dog-on-a-leash)
 
 ## Problems
 
 :::write polygon proof | Why few points are enough
-Compute the area under $\frac1{2 + \cos t}$ as a beginner would: take the values at the $n$ points $t = \frac{2\pi j}n$, and take their average $A_n$. It should be near $\frac1{\sqrt3}$, the average over the whole round.
+Find the average of $\frac1{2 + \cos t}$ over one round as a beginner would: take the values at the $n$ points $t = \frac{2\pi j}n$, and take their average $A_n$. It should be near the true average $\frac1{\sqrt3}$.
 
 1. Let $q = -2 + \sqrt3$. Show that
 
 $$\frac1{2 + \cos t} = \frac1{\sqrt3}\sum_{k = -\infty}^\infty q^{|k|}e^{ikt} .$$
 
 2. Find $A_n$ exactly.
-3. How many points give an error below one millionth?
+3. How many points are enough for $\bigl|A_n - \frac1{\sqrt3}\bigr| < 10^{-6}$?
 +++ hint
 The two halves of the sum are geometric series. Note that $q^2 + 4q + 1 = 0$. For the second part: what is the average of $e^{ikt}$ over the $n$ points?
 +++
@@ -231,7 +231,7 @@ The two halves of the sum are geometric series. Note that $q^2 + 4q + 1 = 0$. Fo
 
    $$\begin{aligned}A_n &= \frac1{\sqrt3}\bigl(1 + 2q^n + 2q^{2n} + \cdots\bigr)\\&= \frac1{\sqrt3} \cdot \frac{1 + q^n}{1 - q^n} .\end{aligned}$$
 
-3. The error is $\frac{2q^n}{\sqrt3(1 - q^n)}$. For $n = 10$ it is about $2.2$ millionths, and for $n = 11$ about $0.6$ millionths. So $11$ points are enough. The pole at $q$ is what decides: the farther it is from the circle, the fewer points one needs.
+3. We have $A_n - \frac1{\sqrt3} = \frac{2q^n}{\sqrt3(1 - q^n)}$. For $n = 10$ the absolute value is about $2.2$ millionths, and for $n = 11$ about $0.6$ millionths. So $11$ points are enough. The pole at $q$ is what decides: the farther it is from the circle, the fewer points one needs.
 :::
 
 :::write coins proof | Coins of value one, two and three

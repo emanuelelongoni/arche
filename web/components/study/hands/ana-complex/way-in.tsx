@@ -28,12 +28,13 @@ export default function WayIn() {
   const dots = Array.from({ length: 40 * Math.max(1, d - 1) + 1 }, (_, i) => 1 + (i / (40 * Math.max(1, d - 1))) * (d - 1));
   const v = f1(z(d));
   const r = size(v);
+  const [digits, power] = r.toExponential(1).split("e");
   const side = Math.cos((way * Math.PI) / 180);
   const says =
     f === 0
       ? ["From here the values go to 1.", "And so they do from every side. With the value 1 at 0 the hole is gone."]
       : f === 1
-        ? ["The absolute value goes to infinity.", "And so it does from every side, like 1/|z|³. Only the direction of the value depends on the way in."]
+        ? ["The absolute value goes to infinity.", "And so it does from every side, in the end like 1/|z|³. The direction of the value depends on the way in."]
         : Math.abs(side) < 1e-9
           ? ["The values go round the unit circle for ever.", "Straight from above or from below the absolute value is 1 all the time. On every other straight way it is not so."]
           : side > 0
@@ -70,7 +71,7 @@ export default function WayIn() {
       </div>
       <Said tall="9em">
         <p>
-          Direction <Scrub value={way} min={0} max={355} step={5} px={8} label="Direction in degrees" show={(w) => `${w}°`} on={(w) => own.set({ way: w })} />, distance 1/<Scrub value={steps} min={1} max={60} px={8} label="One over the distance" on={(s) => own.set({ steps: s })} /> from 0. There the value has the size {r > 1e6 ? <>10<sup>{dec(Math.floor(Math.log10(r)), 0)}</sup>, about</> : r < 1e-3 ? <>10<sup>{dec(Math.floor(Math.log10(r)), 0)}</sup>, about</> : dec(r, r < 100 ? 3 : 0)}.
+          Direction <Scrub value={way} min={0} max={355} step={5} px={8} label="Direction in degrees" show={(w) => `${w}°`} on={(w) => own.set({ way: w })} />, distance 1/<Scrub value={steps} min={1} max={60} px={8} label="One over the distance" on={(s) => own.set({ steps: s })} /> from 0. There the value has about the size {r > 1e6 || r < 1e-3 ? <>{dec(+digits, 1)} · 10<sup>{dec(+power, 0)}</sup></> : dec(r, r < 100 ? 3 : 0)}.
         </p>
         <p className="big">{says[0]}</p>
         <p>{says[1]}</p>

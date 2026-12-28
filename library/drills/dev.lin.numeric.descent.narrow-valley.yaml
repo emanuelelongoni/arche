@@ -160,9 +160,9 @@ piles:
     - Look at the square root.
     - Compare the two condition numbers with each other.
     answer: 1
-    explanation: For large $\kappa$ the factor is about $1 - \frac{2}{\sqrt\kappa}$, and about $\frac{\sqrt\kappa}{2}$ steps
-      are needed to divide the error by $e$. So the number of steps grows like $\sqrt\kappa$, which is $10$ and then $100$.
-      Whether the method really needs so many depends on where the eigenvalues lie.
+    explanation: For large $\kappa$ the factor is about $1 - \frac{2}{\sqrt\kappa}$, and about $\frac{\sqrt\kappa}{2}$ more
+      steps divide the bound by $e$. So the number of steps after which the bound guarantees a given accuracy grows like $\sqrt\kappa$,
+      which is $10$ and then $100$. The method itself may need far fewer. That depends on where the eigenvalues lie, and on the right side.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericDescentNarrowValley2/Guarantee.lean

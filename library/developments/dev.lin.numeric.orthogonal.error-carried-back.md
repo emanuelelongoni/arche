@@ -32,14 +32,14 @@ What does a rotation do to an error that was made before it? What can another ma
 
 ## Turning a column onto an axis
 
-To solve a system one wants a triangle of zeros. Elimination makes a zero by subtracting rows. One can also make it by turning. Let $(a, b)$ be the two entries of a column, and $r = \sqrt{a^2 + b^2}$ its length. The rotation
+To solve a system one wants a triangle of zeros. Elimination makes a zero by subtracting rows. One can also make it by turning. Let $(a, b) \ne 0$ be the two entries of a column, and $r = \sqrt{a^2 + b^2}$ its length. The rotation
 
 $$G = \begin{pmatrix} c & s \\ -s & c \end{pmatrix}, \qquad c = \frac ar, \quad s = \frac br$$
 
-sends $(a, b)$ to $(r, 0)$. In a larger matrix one applies it to two rows and leaves the others alone. For each place below the diagonal there is [one such rotation][^places]. After all of them the matrix is an upper triangle $R$, and the right side has been turned along. Then one solves from the last row upwards.
+sends $(a, b)$ to $(r, 0)$. In a larger matrix one applies it to two rows and leaves the others alone. So one goes through [the places below the diagonal][^places]. If the two entries in question are both $0$, there is nothing to do. Otherwise one turns the two rows, and the right side with them, and then writes $0$ in the place, because rounding may have left a tiny number there. At the end the matrix is an upper triangle $R$. If there is no $0$ on its diagonal, one solves from the last row upwards. Otherwise the method has to stop.
 
 [^places]: ![places]
-  A matrix with five rows. The numbers say in which order the zeros are made. Every zero that has been made stays, because later rotations mix only rows that both have a zero in that column.
+  A matrix with five rows. The numbers say in which order the zeros are made. Every zero that has been made stays: a later rotation leaves its row alone, or it mixes two rows that both have a zero in that column.
 
 What does a single rotation cost, with rounding? It has a few operations, each with a relative error of at most $u$. For numbers alone that would say little, since $cx + sy$ may be a small difference of large numbers. But compare the error with the *length* of the vector.
 
@@ -79,21 +79,21 @@ The errors come home with the size they were born with. So they can only add up,
 [^frob]: It is written $\|A\|_F$. Each column is a vector, and rotations keep the length of every column. The greatest stretching $\|A\|$ is at most $\|A\|_F$.
 
 :::atom lin.numeric.qr-solve | The exact answer to a nearby system
-Let $5u < 1$ and $nu < 1$. Solve $Ax = b$ for an $n$ by $n$ matrix $A$ by rotations, one for each of the $N = \frac{n(n-1)}{2}$ places below the diagonal, and then from the last row upwards, all with rounding. If no zero appears on the diagonal of the triangle, the calculated $y$ satisfies $(A + E)\,y = b + e$ with
+Let $5u < 1$ and $nu < 1$. Solve $Ax = b$ for an $n$ by $n$ matrix $A$ by rotations as described, at most one for each of the $N = \frac{n(n-1)}{2}$ places below the diagonal, and then from the last row upwards, all with rounding. If no zero appears on the diagonal of the triangle, the calculated $y$ satisfies $(A + E)\,y = b + e$ with
 
 $$\begin{aligned} \|E\|_F &\le \bigl((1 + \eta)^N(1 + \gamma_n) - 1\bigr)\,\|A\|_F, \\ \|e\| &\le \bigl((1 + \eta)^N - 1\bigr)\,\|b\| . \end{aligned}$$
 
 Here $\gamma_n = \frac{nu}{1 - nu}$, and $\eta$ is the number from one rotation.
 :::
 
-Each rotation contributes a factor $1 + \eta$, and [the triangle at the end][^tri] contributes $1 + \gamma_n$. In double precision, with a thousand unknowns and the worst luck in each step, the relative change is about $4 \cdot 10^{-10}$. Usually it is far less.
+Each rotation contributes a factor $1 + \eta$, and [the triangle at the end][^tri] contributes $1 + \gamma_n$. In double precision and with a thousand unknowns, the bound for the relative change of the matrix is about $4 \cdot 10^{-10}$. The change itself is usually far less.
 
 [^tri]: Solving a triangle changes each entry by a tiny part of itself. That was shown in [Can a good problem be spoiled by the way it is solved?](/read/dev.lin.numeric.elimination.small-pivot)
 
-Read the statement once more and look for the condition number of $A$. It is not there. However difficult the system is, the method answers a question very near to the one that was asked.
+Read the statement once more and look for the condition number of $A$. It is not there. The system may be as difficult as it likes: if no zero appears on the diagonal of the triangle, and $N\eta$ and $nu$ are small, the method answers a question very near to the one that was asked.
 
 :::note
-*What was needed of rotations?* Only that they and their inverses keep all lengths. The real matrices with this property form a group, which contains the reflections as well. Many programs use reflections, since one of them clears a whole column.
+*What was needed of rotations?* Only that they and their inverses keep all lengths. The real matrices with this property form a group, which contains the reflections as well. Many programs use reflections, since one of them clears all places of a column below the diagonal.
 :::
 
 ::drills home
@@ -112,13 +112,15 @@ The method was praised, and now the answer is wrong by almost a third. Was the p
 Put the answer into the equations. The left sides are $1.99686$ and $1.9911$ in place of $1.99$. So the answer satisfies the system up to about a third of a percent, and the rounding error of a single step may be half a percent. No method that works with three digits can be asked for much more.
 :::
 
-The rest is the fault of the problem. The condition number is $199$, and $199$ times half a percent is about one. With three digits this system cannot be solved, whoever tries it. In double precision the same steps promise some twelve digits, and when we let them run, the error was about $10^{-16}$.
+The rest is the fault of the problem. The condition number is $199$, and $199$ times half a percent is about one. So with three digits this estimate does not promise even one correct digit. For this right side a trick would help: subtract the two equations, and $x = y$ comes out without any rounding. But a method for all right sides cannot count on that. In double precision the same steps promise some twelve digits, and when we let them run, the error was about $10^{-16}$.
 
 So there are three things, and it is worth keeping them apart:
 
 - the *condition* of the problem, which nobody can change;
-- the *backward error* of the method, which rotations keep small for every matrix;
-- the *error of the answer*, which is at most about twice the product of the two, if this product is small.
+- the *backward error* of the method, which rotations keep small whatever the condition is, if the work runs to its end and $N\eta$ and $nu$ are small;
+- the *relative error of the answer*, which for an invertible $A$ and $b \ne 0$ is at most about twice [the product of the two][^product], if this product is small.
+
+[^product]: This is [The answer to a nearby problem](/atom/lin.numeric.nearby). There the changes $E$ and $e$ are measured by $\frac{\|E\|}{\|A\|}$ and $\frac{\|e\|}{\|b\|}$, with the greatest stretching $\|A\|$ and not with $\|A\|_F$. So the bound for $\frac{\|E\|_F}{\|A\|_F}$ above must first be multiplied by $\frac{\|A\|_F}{\|A\|}$. The backward error in the product is then the larger one of this number and the bound for $\frac{\|e\|}{\|b\|}$.
 
 What about the matrix with sixty rows on which elimination failed? Its condition number is about $27$. By rotations the answer came out with [an error of $10^{-15}$][^cost].
 
@@ -136,7 +138,7 @@ This is a correct theorem, and for calculation it can be a trap. The greatest an
 
 $$\kappa(A^{\mathsf T}A) = \kappa(A)^2 .$$
 
-Our matrix goes from $199$ to $39\,601$. A matrix with the condition number $10^8$, harmless in double precision, becomes hopeless.
+Our matrix goes from $199$ to $39\,601$. With the condition number $10^8$ one can still count on some digits in double precision. Its square is $10^{16}$, and then nothing is promised any more.
 
 Rotations avoid the detour. Turn $A$ and $b$ until $A$ has a triangle in its upper rows and zeros below. Lengths have not changed, so the $x$ that is best for the turned system is best for the old one. And there one can read it off: the upper rows can be satisfied, if the columns of $A$ are independent, and [the lower rows of the right side][^rest] are what remains.
 
@@ -199,5 +201,5 @@ In which case does one subtract two nearly equal numbers?
 +++
 (a) Let $w = v - \|v\|e_1$, which is not $0$, and $H x = x - 2\frac{\langle x, w \rangle}{\langle w, w \rangle}w$. This is the reflection in the hyperplane perpendicular to $w$. As $\langle w, w \rangle = 2\|v\|^2 - 2\|v\|v_1 = 2\langle v, w \rangle$, we get $Hv = v - w = \|v\|e_1$.
 
-(b) The second one. For the first, $w$ has the first entry $v_1 - \|v\|$, a difference of two nearly equal numbers. The rounding error of $\|v\|$ stays, while the difference is small, so its relative error is large. For the second, $w = v + \|v\|e_1$, and two positive numbers are added.
+(b) The second one. For the first, $w$ has the first entry $v_1 - \|v\|$, a difference of two nearly equal numbers. The rounding error of $\|v\|$ stays, while the difference is small, so it can become a large relative error. For the second, $w = v + \|v\|e_1$, and two positive numbers are added.
 :::

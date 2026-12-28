@@ -3,7 +3,7 @@ kind: proof
 cluster: ana-steps
 status: draft
 title: The equation that does nothing decides
-gist: For the equation y' = 0 the method must not produce anything by itself, and this is also enough.
+gist: For a consistent method it is enough that the recursion for the equation y' = 0 cannot grow.
 body: |-
   *The idea*
 
@@ -21,7 +21,7 @@ body: |-
   $$|e_k|\le K\Bigl(E+T\omega(h)+hLB\sum_{i<k}E_i\Bigr).$$
   Subtract the equations of the method. This gives $\sum_ja_je_{k+j}=g_k$ with $|g_k|\le hLB\,E_{k+m-1}+h\,\omega(h)$. Let $u_k$ be the solution of the recursion without a right side with $u_0=\cdots=u_{m-2}=0$ and $u_{m-1}=1$, and let $e'_k$ be the one that begins with $e_0,\ldots,e_{m-1}$. Then
   $$e_k=e'_k+\sum_{i=0}^{k-m}u_{k-1-i}\,g_i\qquad(k\ge m),$$
-  because both sides satisfy the same recursion and begin in the same way. By [[ana.steps.recursion-bounded]], applied to each coordinate, all $|u_k|$ and all $\frac{|e'_k|}E$, if $E\ne0$, are bounded by a number $K$, which may depend on $d$ too. There are at most $N=\frac Th$ numbers $g_i$, and the indices $i+m-1$ in them are different and at most $k-1$.
+  because both sides satisfy the same recursion and begin in the same way. By [[ana.steps.recursion-bounded]] there is a number $K$, depending only on the $a_j$, that bounds all $|u_k|$ and all terms of each real solution whose first $m$ values are at most $1$ in absolute value. So $|e'_k|\le KE$. For let $v$ be the unit vector in the direction of $e'_k\ne0$. Then $\langle e'_i,v\rangle$ is a real solution in $i$ whose first $m$ values are at most $E$, and its $k$th value is $|e'_k|$. There are at most $N=\frac Th$ numbers $g_i$, and the indices $i+m-1$ in them are different and at most $k-1$.
 
   *Step 5.* The method converges. The right side of the fourth step does not decrease with $k$, so it bounds $E_k$ too. With $A=K(E+T\omega(h))$ and $c=hKLB$ we have $E_k\le A+c\sum_{i<k}E_i$, and by induction $E_k\le A(1+c)^k\le Ae^{KLBT}$. If the starting values converge, then $E\to0$, so $A\to0$. $\blacksquare$
 
@@ -79,6 +79,7 @@ hypotheses:
   - s4
 - hypothesis: f is Lipschitz in y
   used_in:
+  - s4
   - s5
 lean:
   path: lean/Arche/Lessons/Astra/AnaStepsComputation1/Dahlquist.lean

@@ -51,8 +51,10 @@ piles:
       consists of chords. So its area is at most the true one, and smaller if there is any load. If the load is greater
       than $0$ on the first piece, the first chord is less steep than $u$ at the end.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesBestRopeWithOneCorner2/Chords.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner2.Chords.certificate
+      scope: "Derives corner exactness from the Galerkin equations by StringExact.certificate. Concavity gives the pointwise, area and slope inequalities. A constant load on one interval refutes exact area and endpoint slope."
 - name: near
   title: How near is nearest?
   show: 2
@@ -126,8 +128,10 @@ piles:
       So the difference stops falling when $h \le 2\varepsilon = 0.1$. With a few more pieces than two the heights themselves
       may only rise and then fall, while the signed difference still goes up and down.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesBestRopeWithOneCorner2/Layer.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner2.Layer.certificate
+      scope: "From the explicit nodal formula of ana.pieces.layer including the critical case, verifies midpoint 2.5 and 10 as the least number of pieces with nondecreasing signed differences. Also distinguishes the absolute-gap threshold 4."
   - id: dev.ana.pieces.best.rope-with-one-corner/what-to-do
     marks: {purpose: cure-the-zigzag, capability: recognise, about: [ana.pieces.layer], needs: [], world: a river with a
         little spreading, load: 1, belief: A zigzag comes from rounding.}

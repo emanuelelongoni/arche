@@ -4,29 +4,30 @@
     Why does it not matter with which guess one begins, if in each row the diagonal entry outweighs the others together?
   say: >-
     The error follows a rule of its own, in which the right side does not occur. If the other entries of each row, in absolute value and
-    divided by the diagonal one, add up to at most $q < 1$, then each round makes the largest error at most $q$ times as large.
+    divided by the absolute value of the diagonal one, add up to at most $q < 1$, then each round makes the largest error at most $q$ times as large.
 - part: "A slow pair"
   ask: >-
-    What makes the repetition slow for two lines, and what can turn it into a walk away from the solution?
+    What made the repetition slow for our two nearly parallel lines, and what would turn it into a walk away from the solution?
   say: >-
-    Lines that are nearly parallel make tiny steps. If the two people exchange the unknowns for which they solve, the same staircase is
-    walked in the other direction, and each round enlarges the error by the factor by which it shrank before.
+    The lines lie so close together that, after the first move, every step is small beside the way that is left. If the two people exchange
+    the unknowns for which they solve, the same staircase is walked in the other direction. Then each round multiplies the error in $x$ by
+    $\frac{1}{0.9801}$, and it grows, unless it was $0$ at the start.
 - part: "What decides in general"
   ask: >-
     What do the eigenvalues of $G$ tell about the rounds $x \mapsto Gx + c$, and what do they not tell?
   say: >-
     They tell the end: the rounds converge from every start to the same limit exactly if all eigenvalues, the complex ones included, have
     absolute values less than $1$. They do not tell the way there. An error can first become much longer before it dies out.
-- part: "Rounding does not matter here"
+- part: "A mistake fades"
   ask: >-
     Why does a mistake in one round do no lasting harm?
   say: >-
-    It is only another guess, and the next rounds begin from it. If each round shrinks lengths by the factor $q < 1$ at least, and each
+    It is only another guess, and the next rounds begin from it. If each round makes every length at most $q$ times as large, with $q < 1$, and each
     makes an error of at most $\eta$, then in the end one is at most about $\frac{\eta}{1 - q}$ away. For $q$ near $1$ this can still be
     much.
 - part: "A walk between two doors"
   ask: >-
-    In the row of places the diagonal does not outweigh the rest. Why do the errors die out all the same?
+    In the row of places the diagonal does not outweigh the rest in every equation. Why do the errors die out all the same?
   say: >-
     The entries of $G^k$ are the chances that a walker is still inside after $k$ steps and stands at a given place. From every place there
     is a way to a door. With three inner places the chance of being inside after two steps is $\frac12$, so two rounds halve the largest

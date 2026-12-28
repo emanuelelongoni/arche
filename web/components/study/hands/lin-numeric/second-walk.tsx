@@ -6,15 +6,20 @@ import { dec } from "../numbers";
 import { unit, type Vec } from "../lin-svd/plane";
 import { conjugate, height, inner, lowest } from "./calc";
 
-const [CX, CY, S] = [360, 180, 100];
+const [CX, CY] = [360, 180];
 const START: Vec = [-2.9, 1.1];
-const P = ([x, y]: Vec) => `${(CX + x * S).toFixed(1)} ${(CY - y * S).toFixed(1)}`;
+/** The hand of a walk stands this many pixels from the beginning of the walk. */
+const HAND = 65;
+/** The scale at which the whole level line of the start fits the picture. No walk leaves this line, and the scale stays while a hand is pulled. */
+const scale = (n: number) => Math.min(330 / Math.hypot(START[0], START[1] * Math.sqrt(n)), 165 / Math.hypot(START[0] / Math.sqrt(n), START[1]));
 
 /** A narrow valley: the reader chooses the directions of two walks, and sees whether the second one spoils the first. */
 export default function SecondWalk() {
   const [n, setN] = useState(6);
   const [p, setP] = useState(150);
   const [q, setQ] = useState(60);
+  const S = scale(n);
+  const P = ([x, y]: Vec) => `${(CX + x * S).toFixed(1)} ${(CY - y * S).toFixed(1)}`;
   const svg = useRef<SVGSVGElement>(null);
   const one = lowest(n, START, unit(p));
   const two = lowest(n, one, unit(q));
@@ -30,7 +35,7 @@ export default function SecondWalk() {
   const hand = (from: Vec, deg: number, to: Vec) => {
     const [x, y] = unit(deg);
     const side = (to[0] - from[0]) * x + (to[1] - from[1]) * y < 0 ? -1 : 1;
-    return [CX + (from[0] + side * 0.75 * x) * S, CY - (from[1] + side * 0.75 * y) * S];
+    return [CX + from[0] * S + side * HAND * x, CY - from[1] * S - side * HAND * y];
   };
   const [ax, ay] = hand(START, p, one);
   const [bx, by] = hand(one, q, two);

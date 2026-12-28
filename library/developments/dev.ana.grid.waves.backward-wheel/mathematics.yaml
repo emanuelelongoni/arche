@@ -22,8 +22,10 @@
     is, rounded, 0.28, 0.09, 0.024 for N = 9, 17, 33. For the derivative of the interpolating sum of waves with |j| <= (N-1)/2
     it is 0.005 for N = 9 and 2*10^-7 for N = 17, and it is less than 10^-14 for N = 33.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridWavesBackwardWheel1/Slopes.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridWavesBackwardWheel1.Slopes.certificate
+    scope: "Both derivative error maxima over every grid point for N = 9, 17, 33. Strict rounding intervals in units of 10⁻³², including the bound below 10⁻¹⁴ for the last wave error. Uses the real Dirichlet kernel form of the interpolant."
 - id: m4
   place: '"In the time k the law multiplies the wave j"'
   claim: u(x,t) = exp(-j^2 t) exp(i j x) solves u_t = u_xx.
@@ -46,8 +48,10 @@
   claim: For this function the largest |f(x) - F(x)| over all real x is, rounded, 0.26, 0.13, 0.063, 0.032 for N = 9, 17,
     33, 65.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridWavesBackwardWheel1/Cusp.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridWavesBackwardWheel1.Cusp.certificate
+    scope: "Attained global maxima of absolute error for the periodically extended corner and real wave interpolant at N = 9, 17, 33, 65, with strict rounding brackets in units of 10⁻³² by Taylor bounds and interval bisection."
 - id: m7
   place: '"Show also that nothing better than the factor 2"'
   claim: For f(x) = exp(i N x) with N = 2n+1 the interpolating sum F is the constant 1, and |f(pi/N) - F(pi/N)| = 2 = 2

@@ -6,10 +6,12 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import astra  # noqa: E402
 import astra_work as w  # noqa: E402
+import lean_accept  # noqa: E402
 
 
 def git(root, *args):
@@ -276,6 +278,21 @@ def test_a_piece_goes_back_and_forth_until_it_is_settled(desk, github, tmp_path,
     assert "Nothing is left" in capsys.readouterr().out
 
 
+def test_a_merged_text_that_a_pull_request_changes_is_read_only_there(desk, github):
+    git(desk, "checkout", "-q", "-b", "claude/new", "origin/main")
+    (desk / "library/developments/dev.a.md").write_text("A corrected reading.\n")
+    git(desk, "commit", "-qam", "new")
+    git(desk, "push", "-q", "origin", "claude/new")
+    git(desk, "fetch", "-q", "origin")
+    github["pulls"] = [{"number": 7, "id": 0, "draft": False, "base": {"ref": "main"},
+                        "head": {"ref": "claude/new", "repo": {"full_name": astra.REPO}}}]
+    library = w.Library()
+    tree = library.pulls[0][2]
+    read = [{"unit": "reading:dev.a", "text": tree.fingerprint("reading:dev.a")}]
+    assert w.to_review(library, [], ([], set(), []))["shas"]["reading:dev.a"] == tree.sha
+    assert w.to_review(library, [], (read, set(), []))["units"] == ["drills:dev.a"]
+
+
 def test_what_the_plan_puts_first_is_read_first(desk, github, capsys):
     (desk / "library/pages").mkdir()
     (desk / "library/pages/grp.z.md").write_text("A page.\n")
@@ -287,6 +304,52 @@ def test_what_the_plan_puts_first_is_read_first(desk, github, capsys):
     assert "page:grp.z" in capsys.readouterr().out
     w.main(["next"])
     assert "page:grp.z" not in capsys.readouterr().out
+
+
+def test_a_claim_written_on_one_line_counts():
+    short = "- id: one\n  lean: {status: open, scope: To be written.}\n- id: two\n  lean: {status: certified, path: x}\n"
+    assert w.entries(short, "open") == ["one"]
+    assert w.entries(short, "certified") == ["two"]
+    filled = lean_accept.enter(short, "one", "lean/A.lean", "A.t", "all")
+    assert w.entries(filled, "certified") == ["one", "two"]
+    assert yaml.safe_load(filled)[0]["lean"]["declaration"] == "A.t"
+
+
+def test_a_reading_that_is_put_first_brings_its_drills(desk, github):
+    assert w.to_review(w.Library(), [], ([], set(), []), ["reading:dev.a"])["units"] == ["reading:dev.a", "drills:dev.a"]
+
+
+def test_the_pull_requests_that_the_plan_wants_soon_come_first(desk, github):
+    for number, name in ((7, "one"), (8, "two")):
+        git(desk, "checkout", "-q", "-b", f"claude/{name}", "origin/main")
+        (desk / f"library/developments/dev.{name}.md").write_text("A new reading.\n")
+        git(desk, "add", "library")
+        git(desk, "commit", "-qm", name)
+        git(desk, "push", "-q", "origin", f"claude/{name}")
+        github.setdefault("pulls", []).append({"number": number, "id": 0, "draft": False, "base": {"ref": "main"},
+                                           "head": {"ref": f"claude/{name}", "repo": {"full_name": astra.REPO}}})
+    git(desk, "fetch", "-q", "origin")
+    assert w.to_review(w.Library(), [], ([], set(), []))["units"] == ["reading:dev.one"]
+    assert w.to_review(w.Library(soon=[9, 8]), [], ([], set(), []))["units"] == ["reading:dev.two"]
+    github["pulls"][1]["labels"] = [{"name": w.SOON}]
+    assert w.to_review(w.Library(), [], ([], set(), []))["units"] == ["reading:dev.two"]
+    assert w.to_review(w.Library(soon=[7]), [], ([], set(), []))["units"] == ["reading:dev.one"]
+
+
+def test_what_the_owner_judges_never_reaches_astra(desk, github):
+    page = desk / "library/pages/phil.x.mathematics.yaml"
+    page.parent.mkdir()
+    page.write_text("- id: one\n  lean:\n    status: open\n")
+    git(desk, "add", "library")
+    git(desk, "commit", "-qm", "claims")
+    git(desk, "push", "-q", "origin", "HEAD:main", f"HEAD:{astra.AHEAD.removeprefix('origin/')}")
+
+    def certify(library):
+        return {unit for _, _, _, unit, *_ in w.uncertified(library, set(), {})}
+    assert {"file:library/pages/phil.x.mathematics.yaml", "atom:grp.a.p"} <= certify(w.Library())
+    assert not {"file:library/pages/phil.x.mathematics.yaml", "atom:grp.a.p"} & certify(w.Library(kept=["phil.", "grp.a."]))
+    assert w.to_review(w.Library(), [], ([], set(), []))["units"][0] == "reading:dev.a"
+    assert w.to_review(w.Library(kept=["dev.a"]), [], ([], set(), [])) is None
 
 
 def test_a_claim_added_to_a_finished_file_is_new_work(desk, github, tmp_path, monkeypatch, capsys):

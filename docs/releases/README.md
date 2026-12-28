@@ -1,6 +1,15 @@
 # From draft to published
 
-The owner decided this process on 27 December 2026. Nothing goes online without one yes of theirs for each release, which covers its whole list. Publishing without that yes is not allowed.
+The owner decided this process on 27 December 2026. Nothing goes online without their yes: either to the whole list of a release, or to the single text. They give it by handing off at the desk. Publishing without that yes is not allowed.
+
+## When it goes online
+
+The owner decided this on 28 December 2026.
+
+- **Handing off publishes nothing at once.** Every day at 22:00 in Rome, everything that was handed off and is not online yet goes online in one release: the lists under "Release approved" and the texts under "Approved". If nothing waits, nothing is built.
+- **Earlier only if the owner says so**, in the project and in plain words. A handoff is no such instruction.
+- Before 22:00 the release is prepared and tested, but `online` stays where it is.
+- A text that changed after the yes, or shows something that is not finished, stays behind and is taken up on a later evening. Tell the owner which ones, and why.
 
 ## The path of a text
 
@@ -12,6 +21,16 @@ The owner decided this process on 27 December 2026. Nothing goes online without 
 6. **Released** with everything it uses, and written into the log.
 
 A text that changes after step 4 is read again, and its note renewed. If its mathematics changed, Astra reads it again too.
+
+## What is taken on trust waits
+
+The owner decided this on 28 December 2026: **a text that takes mathematics on trust is not shown to them until Archē proves it.** Except in rare cases, the desk does not offer such a text for reading or approval, and takes back those that it had offered. Their approvals and comments are kept.
+
+- **Whoever has to write "on trust" gets the proof under way**: units on a lower level that prove it. Say what is missing, and which texts it holds back, to whoever keeps the list of what is still to be proved. When the units are there, link to them and take the mark away. A mark is never taken away for any other reason: words that hide the gap are worse than the mark.
+- The desk finds the usual marks by itself: "on trust" in the text, `{T:…}` and `{T0:…}` above the inquiries, `trust` of a story. `tools/desk/on-trust.yaml` names the texts that say it in other words, and the rare exceptions, each with its reason.
+- Not meant are a proof that stands in the library and is linked, what was observed or measured, and what history or a source reports.
+- A text may tell of a theorem whose proof is out of reach here, as history and with its source (who proved it, and when), if none of its arguments leans on it. Such a sentence carries no mark and does not hold the text back.
+- A text that is online stays there, and corrections still reach it. A yes that the owner has given stays valid for that version.
 
 ## The three routes
 
@@ -60,7 +79,7 @@ It refuses to write if any text changed without a yes for exactly that version. 
 - `automatic`: passed by rule, not read by the owner;
 - `unrecorded`: before 27 December 2026, when nobody kept a log. Those lines were rebuilt from the history of the site.
 
-`version` is the fingerprint of `tools/astra.py`. The commit of a release has the full text. Atoms are counted for each release, not listed. A release whose `time` is `merge` has the minute of its merge, because the host no longer knows when it was online.
+`version` is the fingerprint of `tools/astra.py`. The commit of a release has the full text. Atoms are counted for each release, not listed; its groups stand there with their marks. A release whose `time` is `merge` has the minute of its merge, because the host no longer knows when it was online.
 
 The repository is public: no line, note or batch quotes the owner's comments.
 
@@ -72,20 +91,53 @@ The site is one, but the owner approves single texts. So a release is a commit o
 python3 tools/release.py prepare --target <commit> --yes <file with what the desk copied>
 ```
 
-`--target` is a commit with `main` and the working branch merged, whose checks have passed. The release takes its site and its library, but
+`--target` is a commit with `main` and the working branch merged, whose checks have passed. An approved version can stand in an open pull request only, because the desk shows those too. Then gather the open pull requests as well, as `gather` in `tools/desk/prepare.mjs` does. They need not be merged for this, since each text without a yes stays out. A mark fits only until a file of its text or group changes, so gather at the time of the handoff, or use the state that was kept with it, and give the state of the site as `--site <commit>`. The release takes its site and its library, but
 
 - each text without a yes stays as it is online, or away if it was never there;
 - the stories that are online change together or not at all, because they share one list of days. A new one can wait by itself, and its day leads to a reading until then;
 - an atom that claims something, is new or changed, and has no certificate stays as it is online, or away;
-- a new reading is named in the plan although the design of its inquiry waits, and `/next` asks only about what is there.
+- each group without a yes stays as it is online, or away (next section);
+- a new reading is named in the plan, with its question and no more, although the design of its inquiry waits, and `/next` asks only about what is there.
 
-The command stops if an approved text shows or links to something that is held back. Approve that too, or wait. Then, before `online` moves:
+The command stops if an approved text shows or links to something that is held back. Approve that too, or wait. A plain link to a reading or a treatise does not stop it (the owner, 28 December 2026): at 22:00 whatever is finished and handed off gets its link, and for the rest the site shows the words of the link with "(to come)". The link comes by itself with the release that brings the reading or the treatise, and nothing has to be taken away by hand. The command lists these readings: name them to the owner. It also names the links of the site itself, such as the footer, that lead to a text which is held back: repair them in the release. Then, before `online` moves:
 
 1. Check out the commit in a worktree, `npm ci`, `npm run build`, `npm start`, and `npm run check:pages`. It must end with 0 faults. The mixture is tested, not its two sources.
 2. Try the log: `python3 tools/release.py log --release <commit> --yes <file> --dry-run`.
-3. Move `online` to the commit, once for the whole release. When the site is up, write the log and merge it into `main`.
+3. At 22:00, move `online` to the commit, once for the whole release. When the site is up, write the log and merge it into `main`.
 
-What changed in the site itself, its look and its tools, has no route of its own. Say it in one sentence when you ask for the yes.
+## What comes besides texts
+
+The owner decided this on 28 December 2026: **everything goes through triage**, also what probably needs no attention from them. Whatever is no text stands at the bottom of the page "Going online" of the desk, in groups, and goes online only if they selected it and handed it off. A group is approved as a whole, in the same line as a text:
+
+| Group | What it holds |
+|---|---|
+| `entries:<family>` | the new and changed entries of one family of `library/atoms/` |
+| `entries:techniques` | the pages of the techniques, their overview and the practice |
+| `site:web` | the look and the tools of the site. Only what is merged into `main` or the working branch |
+| `site:plan` | the plan of what is written and what is to come |
+| `site:next` | the questions, steps and paths of `/next` |
+
+The route of every group is `automatic`: nobody asks the owner to read it. The desk says how many entries are new, how many changed, and in how many of these a statement or a definition now reads differently, which is what deserves a look. `python3 tools/release.py groups --target <commit>` prints the groups.
+
+A mark covers the whole group. If one file of it changes after the yes, the group waits for the next evening. Two things come with an approved text and need no yes of their own: the tools which that text shows, and its place in the plan. What no reader sees, such as certificates and notes for agents, comes along unasked.
+
+An approved text can need a group, for an entry that it links to or for the form of its page. `prepare` stops then and names the group. If the owner did not hand it off, the text waits too. A file of the site that had to be repaired in the release itself is named with `log --by-hand`.
+
+## Questions called open
+
+A question can be answered between the day a text is read and the day it goes online. So before you ask the owner for the yes, and on the same day, list each sentence that is new in the release and calls a question open:
+
+```sh
+python3 tools/open_questions.py <commit> --against origin/online
+```
+
+Compare each with [the catalogue of openai/math](https://github.com/openai/math/blob/main/CONTENTS.md) and with a search of the web; the results that the tool proposes are only a help. The sentences that are online already need the same from time to time: leave out `--against` and give `origin/online`. If something was claimed:
+
+- Say that it was announced, when, and whether a proof assistant has checked it. Say "proved" only if experts have read and accepted the proof. The catalogue itself says that its results stand at different stages of verification, and that some may have issues.
+- Compare what was claimed with what the text asks: a special case, a weaker form or another field may be left open.
+- Leave the correction to the session that owns the text. It changes the mathematics, so Astra reads it, and a text that is online needs the owner's yes again.
+
+A sentence stays true for longer if it carries its date: "in December 2026 no proof was known".
 
 ## When the owner raises something
 

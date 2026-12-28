@@ -9,7 +9,7 @@ import http from "node:http";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blamed, build, count, gather, made, open as pullRequests, ready, run } from "./prepare.mjs";
-import { checks, Refused, Store, comments, decide, handing, letGo, passes, release, sane, standing } from "./store.mjs";
+import { again, checks, offered, waits, Refused, Store, comments, decide, handing, letGo, passes, release, sane, standing } from "./store.mjs";
 
 const TOOLS = dirname(fileURLToPath(import.meta.url)), REPO = join(TOOLS, "..", "..");
 const own = Number(process.env.DESK_PORT ?? 4600);
@@ -43,11 +43,11 @@ const trim = (path) => decodeURIComponent(path).replace(/(.)\/$/, "$1");
 
 /** What the bar needs on one page: the text there, its comments, and its neighbours among those still to be read. */
 function page(path) {
-  const kept = store.read(), here = trim(path);
-  const text = list.texts.find((t) => t.path === here) ?? null;
+  const kept = store.read(), here = trim(path), some = all(kept);
+  const text = some.find((t) => t.path === here) ?? some.find((t) => t.kind === "inquiry" && here.startsWith(`${t.path}/`)) ?? null; // a chapter
   const loose = Object.entries(kept.notes).filter(([, n]) => !n.text && n.path === here).map(([name, n]) => ({ ...n, name, reply: kept.replies[name] ?? null, open: !kept.replies[name]?.settles }));
   if (!text) return { made: live.made, text: null, comments: loose, next: first(kept) };
-  const line = list.texts.filter((t) => t.ready === text.ready && !t.asked === !text.asked && !t.draft === !text.draft && !t.rests === !text.rests), at = line.indexOf(text);
+  const line = some.filter((t) => t.ready === text.ready && !t.asked === !text.asked && !t.draft === !text.draft && !t.rests === !text.rests), at = line.indexOf(text);
   const open = (t) => t !== text && standing(t, kept) === "open";
   const short = (t) => t && { path: t.path, title: t.title };
   return {
@@ -56,7 +56,9 @@ function page(path) {
     left: line.filter((t) => t === text || open(t)).length,
   };
 }
-const first = (kept) => { const t = list.texts.find((x) => x.ready && x.asked && standing(x, kept) === "open"); return t && { path: t.path, title: t.title }; };
+/** The texts as the editor meets them, with what they wrote. */
+const all = (kept) => list.texts.map((t) => again(t, kept));
+const first = (kept) => { const t = all(kept).find((x) => x.ready && x.asked && standing(x, kept) === "open"); return t && { path: t.path, title: t.title }; };
 
 
 // ---- the site ----
@@ -217,7 +219,7 @@ const deeds = {
     now.forEach((t) => decide(store, t, verdict, { sure, how }));
   },
   /** The editor's yes to a release. `texts` is the list that was on the screen. */
-  release({ texts }) { letGo(store, texts, list.texts, list.beside); },
+  release({ texts, groups: chosen = [] }) { letGo(store, texts, all(store.read()), list.beside, { groups: list.groups, chosen }); },
   hold() { for (const [id, r] of Object.entries(store.all("releases"))) if (!r.handed) store.drop("releases", id); },
   undo: ({ ids }) => ids.forEach((id) => store.drop("verdicts", id)),
   comment({ name, words, text: id = null, mark = null, path, title, spot }) {
@@ -254,7 +256,7 @@ function published() {
   const file = join(COPIES[live.copy], "docs", "releases", "log.jsonl");
   return existsSync(file) ? readFileSync(file, "utf8").trim().split("\n").map((line) => JSON.parse(line)) : [];
 }
-const HOMES = { reading: "library/developments/*.md", page: "library/pages/*.md", treatise: "library/treatises/*.md", subject: "library/subjects/*.md", arc: "library/arcs/*.md", atlas: "library/atlas/*.md", guide: "library/guides/*.md", story: "web/components/days/stories/*.tsx", drills: "library/drills/*.yaml", family: "library/drills/families/*.yaml", design: "docs/proposals/levels/designs/*.yaml", inquiry: "library/inquiries/*.yaml" };
+const HOMES = { reading: "library/developments/*.md", page: "library/pages/*.md", treatise: "library/treatises/*.md", subject: "library/subjects/*.md", arc: "library/arcs/*.md", atlas: "library/atlas/*.md", guide: "library/guides/*.md", story: "web/components/days/stories/*.tsx", drills: "library/drills/*.yaml", family: "library/drills/families/*.yaml", design: "docs/proposals/levels/designs/*.yaml", inquiry: "library/inquiries/*/text.md" };
 /** What a release changed in a text, as git has it. The names come from the log, never from the address alone. */
 async function changed(text, sha) {
   const log = published(), at = log.filter((e) => e.at).map((e) => e.release), before = at[at.indexOf(sha) - 1];
@@ -267,7 +269,11 @@ async function api(req, res, url) {
   const name = url.pathname.slice("/_desk/api/".length);
   if (req.method === "GET") {
     const kept = name === "events" ? null : store.read();
-    if (name === "state") return json(res, { ...list, texts: list.texts.map((t) => ({ ...t, checks: checks(t), standing: standing(t, kept), passes: passes(t, kept, list.texts), comments: comments(t.id, kept) })), release: release(kept, list.texts, list.beside), releases: kept.releases, tasks: kept.tasks, answers: kept.answers, board: kept.board.board ?? {}, notes: Object.keys(kept.notes).length, hand: handing(kept, list.texts), job: shown() });
+    if (name === "groups") return json(res, list.groups?.find((g) => g.id === url.searchParams.get("id"))?.entries ?? []);
+    if (name === "state") {
+      const next = release(kept, all(kept), list.beside), groups = offered(kept, list.groups).map(({ entries, ...g }) => g);
+      return json(res, { ...list, texts: all(kept).map((t, _, some) => ({ ...t, checks: checks(t), standing: standing(t, kept), passes: passes(t, kept, some), comments: comments(t.id, kept) })), release: next, groups, waits: waits(next, groups), releases: kept.releases, tasks: kept.tasks, answers: kept.answers, board: kept.board.board ?? {}, notes: Object.keys(kept.notes).length, hand: handing(kept, list.texts), job: shown() });
+    }
     if (name === "page") return json(res, page(url.searchParams.get("path") ?? "/"));
     if (name === "log") return json(res, published());
     if (name === "changed") return json(res, await changed(url.searchParams.get("text") ?? "", url.searchParams.get("release") ?? ""));

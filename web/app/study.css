@@ -2194,3 +2194,60 @@ ul.finder {
   font-weight: 500;
   font-style: italic;
 }
+
+/* ── Sums of a run (components/study/Runs.tsx) ───────────────────────────────────────────── */
+.runs__table {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 44px));
+  gap: 4px;
+}
+.runs__table button {
+  font: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  aspect-ratio: 1;
+  padding: 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+/* On a phone three digits stay on one line, inside their ring. */
+@media (max-width: 480px) {
+  .runs__table {
+    gap: 2px;
+  }
+  .runs__table button {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+.runs__table button:hover {
+  background: var(--rule-soft);
+}
+.runs__table button[data-none] {
+  border: 1px dashed var(--ink-4);
+}
+.runs__table button[aria-pressed="true"] {
+  background: var(--canopy-tint);
+  color: var(--canopy-deep);
+}
+.page .runs__say {
+  margin: 14px 0 4px;
+  min-height: 3.2em;
+}
+.runs__say > span {
+  display: block;
+}
+.page .runs__key {
+  font-size: 14px;
+  margin: 0;
+}
+.runs__step .btn {
+  margin-left: 6px;
+}
+.runs__step .btn[aria-pressed="true"] {
+  background: var(--canopy-tint);
+  color: var(--canopy-deep);
+}

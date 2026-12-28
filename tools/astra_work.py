@@ -40,6 +40,8 @@ import astra  # noqa: E402
 
 BOARD = 1686
 STALE = 3  # hours
+SOON = "astra-first"  # the label of a pull request that goes before the others
+STILL = 0.75  # hours, for a later round of a review, which takes minutes
 WEEK = 7 * 24  # hours: over this time certificates and reviews get an equal number of pieces
 CERTIFY, REVIEW = 8, 6  # at most so many proofs, or atoms to review, in one piece
 CLAIM = re.compile(r"<!-- astra-claim (\{.*\}) -->")
@@ -82,7 +84,8 @@ def holds(claim, claims):
     if claim["state"] == "done":
         # a settled review counts by its record, so a text that changes later comes back
         return claim["kind"] != "review" or claim.get("turn", OPUS) != CLOSED
-    return claim["state"] == "working" and age(claim) < STALE
+    later = claim["kind"] == "review" and claim.get("round", 1) > 1
+    return claim["state"] == "working" and age(claim) < (STILL if later else STALE)
 
 
 def written(claim, text):
@@ -145,21 +148,30 @@ def waiting(skip):
 class Library:
     """The newest text: open pull requests, then the integration branch, then main."""
 
-    def __init__(self, skip=(), last=()):
+    def __init__(self, skip=(), last=(), kept=(), soon=()):
         self.last = last  # pull requests whose certificates let those of the others go first
+        self.kept = tuple(kept)  # beginnings of the names of texts that the owner judges, before and after their merge
         self.main = astra.Tree("origin/main")
         ahead = astra.git("rev-parse", "--verify", "--quiet", astra.AHEAD, fails=True).strip()
         self.base = astra.Tree(ahead) if ahead else self.main
         self.pulls = []  # (number, branch, tree, changed units)
         self.bases = {}  # number: the branch into which it goes
         self.changed = {}  # branch: the paths that its pull request changes
-        for pull in waiting(skip):
+        open_ones = waiting(skip)
+        for pull in open_ones:
             tree = astra.Tree(f"origin/{pull['head']['ref']}")
             self.bases[pull["number"]] = f"origin/{pull['base']['ref']}"
             self.changed[pull["head"]["ref"]] = set(astra.git(
                 "diff", "--name-only", f"origin/{pull['base']['ref']}...{tree.sha}").splitlines())
             self.pulls.append((pull["number"], pull["head"]["ref"], tree,
                                astra.changed_units(tree, f"origin/{pull['base']['ref']}")))
+        # those that the plan wants soon come before the others, in the order of the plan; then those with the label
+        marked = {p["number"] for p in open_ones if any(label["name"] == SOON for label in p.get("labels", []))}
+        self.pulls.sort(key=lambda p: soon.index(p[0]) if p[0] in soon else len(soon) + (p[0] not in marked))
+
+    def offers(self, unit):
+        """Whether Astra may get this unit: not if it is one of the texts that the owner judges without Astra."""
+        return not about(unit).removeprefix("x.").startswith(self.kept)
 
 
 def field(name, text):
@@ -175,7 +187,7 @@ def open_files(tree, among=None):
     """Files of drills, pages and readings that hold a claim whose certificate is still open."""
     return [p for p in tree.files if (among is None or p in among) and p.endswith(".yaml") and (
         p.startswith(("library/drills/", "library/pages/", "library/guides/")) or p.endswith("/mathematics.yaml"))
-        and re.search(r"^ *status: open$", tree.read(p), re.M)]
+        and entries(tree.read(p), "open")]
 
 
 def uncertified(library, busy, dealt):
@@ -202,13 +214,13 @@ def uncertified(library, busy, dealt):
     base = library.base
     for place, tree, branch, names, kinds in places:
         for path in open_files(tree, library.changed.get(branch)):
-            if f"file:{path}" not in seen and pending(library, tree, path, dealt):
+            if f"file:{path}" not in seen and library.offers(f"file:{path}") and pending(library, tree, path, dealt):
                 seen.add(f"file:{path}")
                 out.append(((place, False, -1), tree, branch, f"file:{path}", ("Claims", path), path, 0))
         for name in names:
             text = tree.read(tree.atoms[name])
             kind = field("kind", text)
-            if kind not in kinds or f"atom:{name}" in seen or re.search(r"^lean:", text, re.M) or (
+            if kind not in kinds or f"atom:{name}" in seen or not library.offers(f"atom:{name}") or re.search(r"^lean:", text, re.M) or (
                     name in base.atoms and re.search(r"^lean:", base.read(base.atoms[name]), re.M)):
                 continue
             seen.add(f"atom:{name}")
@@ -316,13 +328,16 @@ def to_review(library, claims, records, only=None):
         changed += [(u, tree) for u in new]
         kept += [(u, tree) for u in old]
     todo = changed + kept
-    rest = astra.queue(*astra.present("origin/main", astra.AHEAD), read, wanted)
+    replaced = {u for _, _, _, units in library.pulls for u in units}  # an open pull request has a newer text of these
+    rest = [r for r in astra.queue(*astra.present("origin/main", astra.AHEAD), read, wanted) if r[0] not in replaced]
     todo += [(u, t) for u, t, _ in rest if t.sha == library.base.sha] + [(u, t) for u, t, _ in rest if t.sha != library.base.sha]
     first = {}
     for u, t in todo:
         first.setdefault(u, t)
-    todo = {u: t for u, t in first.items() if u not in busy}
+    todo = {u: t for u, t in first.items() if u not in busy and library.offers(u)}
     if only is not None:
+        # a reading or page brings its drills, also where the list names it alone
+        only = [v for u in only for v in (u, "drills:" + u.split(":", 1)[1]) if v == u or u.startswith(("reading:", "page:"))]
         todo = {u: todo[u] for u in only if u in todo}
     if not todo:
         return None
@@ -515,7 +530,7 @@ def next_piece(kind, wait):
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
     todo = plan()
-    library = Library(todo["skip"], todo.get("certificates_last", []))
+    library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []), todo.get("pulls_first", []))
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
@@ -582,7 +597,7 @@ def entries(text, status):
     for line in text.splitlines():
         found = re.match(r" *- id: *(\S+)", line)
         last = found[1].strip("'\"") if found else last
-        if re.fullmatch(rf" *status: {status}", line) and last not in out:
+        if re.fullmatch(rf" *(status: {status}|lean: *\{{(.*, *)?status: {status} *[,}}].*)", line) and last not in out:
             out.append(last)
     return out
 
@@ -659,7 +674,8 @@ def show_board():
     refresh()
     claims, records = board(), astra.ledger()
     read, wanted, _ = records
-    library = Library(plan()["skip"])
+    todo = plan()
+    library = Library(todo["skip"], kept=todo.get("judged_by_owner", []), soon=todo.get("pulls_first", []))
     for c in claims:
         state = c["state"]
         if state == "working":
@@ -686,7 +702,8 @@ def show_board():
                                               (claimed, "open claims"), (proofs[place], "proofs without certificate"),
                                               (talks, "pieces not settled")) if n]
         lines.append(f"  #{number}: {', '.join(left) or 'nothing left'}")
-    print(f"to review: {len(astra.queue(*astra.present('origin/main', astra.AHEAD), read, wanted))} units, "
+    merged = [r for r in astra.queue(*astra.present("origin/main", astra.AHEAD), read, wanted) if library.offers(r[0])]
+    print(f"to review: {len(merged)} units, "
           f"and {total} that pull requests change")
     print("what each open pull request waits for:", *lines, sep="\n")
 

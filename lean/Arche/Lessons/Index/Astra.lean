@@ -1,3 +1,5 @@
+import Arche.Lessons.Astra.ClaimsAQuestionOfYourOwn1.Runs
+import Arche.Lessons.Astra.ClaimsAQuestionOfYourOwn1.Twos
 import Arche.Lessons.Astra.ClaimsAveragesSettle1.Bernstein
 import Arche.Lessons.Astra.ClaimsAveragesSettle1.Bulbs
 import Arche.Lessons.Astra.ClaimsAveragesSettle1.Digits
@@ -220,6 +222,8 @@ import Arche.Lessons.Astra.ClaimsRamsey1.Rado
 import Arche.Lessons.Astra.ClaimsRamsey1.Sequence
 import Arche.Lessons.Astra.ClaimsRamsey1.Steps
 import Arche.Lessons.Astra.ClaimsRamsey1.Triangles
+import Arche.Lessons.Astra.ClaimsReadingAProof1.Division
+import Arche.Lessons.Astra.ClaimsReadingAProof1.ListProofs
 import Arche.Lessons.Astra.ClaimsReciprocity1.Coin
 import Arche.Lessons.Astra.ClaimsReciprocity1.Columns
 import Arche.Lessons.Astra.ClaimsReciprocity1.Cubic
@@ -303,5 +307,4 @@ import Arche.Lessons.Astra.TreatisesNew.Rays
 import Arche.Lessons.Astra.TreatisesNew.Roots
 import Arche.Lessons.Astra.TreatisesNew.Squares
 import Arche.Lessons.Astra.TreatisesNew.Weaving
-
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

@@ -1,7 +1,7 @@
 // Atom bodies and prose to HTML. The display conventions are those of tools/render_development.py.
 import katex from "katex";
 import { Marked } from "marked";
-import { hasAtom, loadAtom } from "./repo";
+import { hasAtom, hasReading, loadAtom } from "./repo";
 
 const marked = new Marked({ gfm: true });
 
@@ -85,6 +85,10 @@ export function shape(md: string): string {
     .replace(/^\*(?!\*)([^*\n]+?)\*(?=\s|$)/gm, '<span class="runin">$1</span>');
 }
 
+/** A link to a reading that is not here yet: its words stay, and say so. It is a link again as soon as the reading is there. */
+const toCome = (html: string) =>
+  html.replace(/<a href="\/read\/([\w.\-]+)(?:#[^"]*)?">([\s\S]*?)<\/a>/g, (whole, id: string, words: string) => (hasReading(id) ? whole : `${words} <span class="to-come">(to come)</span>`));
+
 /** Markdown with mathematics to HTML. */
 export function md(source: string, options: RenderOptions = {}): string {
   const math: string[] = [];
@@ -93,8 +97,7 @@ export function md(source: string, options: RenderOptions = {}): string {
     const token = `@@M${math.length - 1}@@`;
     return d !== undefined ? `\n\n${token}\n\n` : token;
   });
-  const html = marked
-    .parse(guarded, { async: false })
+  const html = toCome(marked.parse(guarded, { async: false }))
     // A code span that is exactly the name of an atom leads to it.
     .replace(/<code>([a-z][\w.\-]+)<\/code>/g, (c, id: string) => (id.includes(".") && hasAtom(id) ? `<a class="idref" href="/atom/${id}">${c}</a>` : c))
     .replace(/<table>/g, '<div class="md-body__table-wrap"><table>')

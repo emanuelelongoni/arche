@@ -278,7 +278,7 @@
         h("ul", {}, text.checks.lacks.map((l) => h("li", {}, rich(l)))), h("p.small", {}, "If it changes after your approval, you will be asked to read it again."),
         h("div.acts", { style: "margin-top:16px" }, h("button.go", { onclick: () => this.show("warn") }, "Do not approve yet"), h("button.plain", { onclick: () => this.verdict("approve", true) }, "Approve anyway"))));
       else if (this.panel === "checks" && text) side.replaceChildren(h("section.panel", { "aria-label": text.changes ? "Changes and checks" : "Checks" }, top(text.changes ? "Changes" : "Checks"),
-        text.why && h("p.small.why", {}, text.asked ? "Why it comes to you: " : "Why you are not asked to read it: ", text.why),
+        text.why && h("p.small.why", {}, text.asked ? "Why it comes to you: " : "Why you are not asked to read it: ", text.again ? "You judged it or commented on it before." : text.why),
         text.look?.length > 0 && h("div.look", {}, h("h3", {}, "What to look at"), text.look.map((l) => h("div", {}, h("button.spot", { title: "Show it on the page", onclick: () => this.go({ quote: l.at }) }, rich(`“${clip(l.at, 110)}”`)), h("p", {}, rich(l.ask))))),
         [["Lean", text.checks.lean.state, text.checks.lean.says], ["Astra", text.checks.astra.state, [text.checks.astra.says]]].map(([name, state, says]) => h(`div.check.check--${state}`, {}, h("b", {}, { done: "✓", open: "!", none: "–" }[state]), h("div", {}, h("h3", {}, `${name}: ${{ done: name === "Lean" ? "formalised" : "review finished", open: name === "Lean" ? "not all formalised" : "review not finished", none: "not formalised" }[state]}`), says.map((line) => h("p.small", {}, rich(line)))))),
         text.rests && h("p.small", { style: "margin-top:12px" }, `Being reworked. ${text.rests}`),

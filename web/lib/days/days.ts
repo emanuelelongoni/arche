@@ -37,7 +37,7 @@ export interface Post {
   /** The grounds of the three cards, the colour of their lines, and the one that shines. */
   cards: { grounds: [string, string, string]; line: string; spark: string };
 }
-export type PostId = "whole" | "isle" | "lamps" | "seventh" | "wager" | "pair" | "solid" | "midnight" | "names";
+export type PostId = "whole" | "isle" | "lamps" | "seventh" | "wager" | "pair" | "solid" | "midnight" | "names" | "chomp" | "boxes" | "fifths" | "nails";
 
 const way = (step: string, id: string, art: string, title: string, why: string): Way => ({ step, href: `/read/${id}`, art, title, why });
 const ON = "One step further";
@@ -171,11 +171,67 @@ export const POSTS: Record<PostId, Post> = {
     look: "A tear-off calendar, in black and red.",
     cards: { grounds: ["#b01c1f", "#1c1a1a", "#5f7a7c"], line: "#fffdf6", spark: "#ffd166" },
   },
+  chomp: {
+    id: "chomp",
+    family: "play",
+    title: "Whoever begins on a bar like this can win. Nobody knows a short rule that says how.",
+    say: "Choose a piece. You eat it, the rest of its row to the right, and everything below these pieces. The red piece is poisoned, and whoever has to take it loses.",
+    read: { href: "#story", text: "Read the story" },
+    ways: [
+      way(ON, "dev.logic.objects.evidence.name-the-numbers", "open", "What does a proof of \"and\", \"or\" and \"if\" consist of?", "There are two numbers, says a proof, and doesn’t say which. What do you have in your hand then?"),
+      way(UNDER, "dev.set.numbers.least.nobody-in-the-middle", "sweets", "What can a proof by induction use?", "A child eats sweets from a bag, and an aunt puts more in. She can make it last as long as she likes, and still it ends."),
+      way(ALIKE, "dev.cat.universal.best-quotient.no-best-clock", "clocks", "When is there no best solution?", "Here one more step always spoils it: whichever clock you call the best, there is a better one."),
+    ],
+    look: "Dark chocolate in gold foil, on the pale green paper of an old sweet shop.",
+    cards: { grounds: ["#4a2618", "#1f6652", "#8f1236"], line: "#fbeedb", spark: "#f2c14e" },
+  },
+  boxes: {
+    id: "boxes",
+    family: "riddle",
+    title: "A hundred people look for their own number. They win only if every one of them finds it.",
+    say: "The numbers lie in a hundred boxes. Each person may open fifty, leaves all as it was, and may not tell the others anything. How often can all of them win?",
+    read: { href: "#story", text: "Read the story" },
+    ways: [
+      way(ON, "dev.grp.permutations.average-number-of-cycles.hundred-boxes", "under", "How many cycles has a permutation on average?", "The boxes again, with all proofs. And what if somebody who knows the plan has filled them?"),
+      way(UNDER, "dev.grp.permutations.cycle-decomposition.eight-shuffles", "eight", "How is a permutation cut into cycles?", "Eight perfect shuffles bring a deck of 52 cards back. Its loops say why, without any shuffling."),
+      way(ALIKE, "dev.grp.permutations.conjugacy-is-cycle-type.other-names", "cables", "When are two permutations conjugate?", "Six cables in a cipher machine change every letter, and not the length of a single loop."),
+    ],
+    look: "A wall of steel lockers, as in a station or a swimming bath.",
+    cards: { grounds: ["#14606a", "#9c2a17", "#0c3138"], line: "#fff3d6", spark: "#ffc32e" },
+  },
+  fifths: {
+    id: "fifths",
+    family: "world",
+    title: "Twelve fifths should lead back to the first note. They miss it, and one can hear it.",
+    say: "A fifth is the step by which violins are tuned. Once round the circle is an octave. Turn up the sound, and go on until you are back.",
+    read: { href: "#story", text: "Read the story" },
+    ways: [
+      way(ON, "dev.nt.approx.convergents.name-for-every-number", "forever", "How can every number be given a name in whole numbers?", "After 12, 41 and 53 fifths one is closer to home than ever before. Here is where such numbers come from."),
+      way(UNDER, "dev.nt.division.exponents.one-factorisation", "spiral", "Why can a number not be factored in two ways?", "Threes never make a two, since a number splits into primes in only one way. Among 1, 5, 9, 13 and so on, 441 splits in two: 9 · 49 and 21 · 21."),
+      way(ALIKE, "dev.grp.foundations.order-of-power.come-back", "steps", "When do the powers of an element come back?", "In steps of five or seven one sees every hour of the clock, in steps of eight only three."),
+    ],
+    look: "Brass strings, and the night-blue inside of an old instrument’s lid.",
+    cards: { grounds: ["#4a3288", "#1d1338", "#8a3f63"], line: "#efe6ff", spark: "#f6d58c" },
+  },
+  nails: {
+    id: "nails",
+    family: "trick",
+    title: "The picture hangs on two nails. Pull out one of them, whichever you like, and it falls.",
+    say: "On the usual cord a single nail would hold it. This cord needs both. Can you wind one that does the same?",
+    read: { href: "#story", text: "Read the story" },
+    ways: [
+      way(ON, "dev.alg.laws.free-unique.nothing-equal-without-reason", "folds", "What is the freest algebra with given laws?", "In the spelling of a cord nothing is equal that need not be. Here this is made into a law of its own."),
+      way(UNDER, "dev.grp.foundations.units-of-a-monoid.undo", "back", "What do adding, shuffling and turning have in common?", "First the socks, then the shoes. To undo both, one begins with the shoes."),
+      way(ALIKE, "dev.grp.actions.orbit-counting.commuting", "grid", "How likely is it that two elements commute?", "Sometimes the order matters and sometimes not. Here somebody counts how often."),
+    ],
+    look: "The rose-coloured wall of a picture gallery, a gilt frame and a blue cord.",
+    cards: { grounds: ["#1f4ea1", "#7d3f3a", "#2a1c2b"], line: "#fbeae3", spark: "#f0b7a8" },
+  },
 };
 
 /** The days and their posts, in order and without a gap. Add new days at the end; a day that is over is never changed. */
 export const FIRST = "2026-12-25";
-export const PLAN: PostId[] = ["whole", "isle", "lamps", "seventh", "wager", "pair", "solid", "midnight", "names"];
+export const PLAN: PostId[] = ["whole", "isle", "lamps", "seventh", "wager", "pair", "solid", "midnight", "names", "chomp", "fifths", "boxes", "nails"];
 
 const DAY = 86_400_000;
 const isDate = (s: string) => /^\d{4}-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);

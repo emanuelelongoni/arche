@@ -347,7 +347,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
             <ul>
               {places.map(({ shelf, chapter, entry }) => (
                 <li key={entry.id}>
-                  <Link href={`/library/${shelf.tree}/${chapter.key}#${entry.id}`} prefetch={false}>
+                  <Link href={`/library/${shelf.name}/${chapter.key}#${entry.id}`} prefetch={false}>
                     {shelf.title}: {chapter.title}
                   </Link>
                 </li>

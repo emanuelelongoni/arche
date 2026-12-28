@@ -95,3 +95,11 @@
     path: lean/Arche/Lessons/Astra/ClaimsChoice1/Inside.lean
     declaration: Arche.Lessons.Astra.ClaimsChoice1.Inside.certificate
     scope: "From given lists of length n+1 selects the first unused item of each by a total single-valued injective graph. Explicit excluded middle, no Classical.choice."
+- id: onto-without-choice
+  place: 'Still open, From above and from below'
+  claim: 'If the usual axioms of set theory without the axiom of choice do not contradict themselves, then neither do they together with the partition principle and the opposite of the axiom of choice. The partition principle says: whenever $A$ can be mapped onto $B$, then $B$ fits into $A$.'
+  lean:
+    status: certified
+    path: library/evidence/outside-lean/PartitionConsistency.lean
+    declaration: OAI.PartitionConsistency.main_consistency
+    scope: "Proved in the project openai/math, not in this library, and checked here on 28 December 2026. If first-order ZF is consistent, so is ZF with the partition principle, choice for families indexed by ordinals, and the negation of the axiom of choice. The text reports the theorem and does not prove it."

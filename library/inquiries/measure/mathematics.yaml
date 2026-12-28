@@ -84,3 +84,11 @@
   claim: 'Let $D$ be a disc in the plane with a positive radius. $D$ cannot be cut into finitely many parts from which motions of the plane, turning over allowed, make two discs of the same size as $D$, each point of the two discs coming from exactly one point of $D$. The parts may be any sets.'
   lean:
     status: open
+- id: halves-avoided
+  place: 'Still open, Which patterns must be there?'
+  claim: 'There is a set of positive length that contains no copy of the pattern $1, \frac12, \frac14, \frac18, \dots$, shifted and made larger or smaller.'
+  lean:
+    status: certified
+    path: library/evidence/outside-lean/DyadicAvoidance.lean
+    declaration: OAI.Problem310.dyadic_affine_avoidance
+    scope: "Proved in the project openai/math, not in this library, and checked here on 28 December 2026. For each real number strictly between 0 and 1, called eta, there is a compact subset of the unit interval with measure above 1 - eta in which, for every x and every s other than 0, some x + s/2^n with n at least 1 is missing. So already the pattern without its first point 1 is avoided. This one pattern only. The text reports the theorem and does not prove it."

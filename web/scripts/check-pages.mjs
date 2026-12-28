@@ -26,6 +26,7 @@ const all = plan.trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries));
 const inquiries = all.map((q) => `/inquiry/${q.id}`);
 const parts = all.flatMap((q) => q.chapters.map((_, i) => `/inquiry/${q.id}/${i + 1}`));
 const trees = plan.trees.map((t) => `/plan/${t.id}`);
+const guides = readdirSync(path.join(root, "library/guides")).filter((f) => f.endsWith(".md") && f !== "README.md").map((f) => `/guide/${f.slice(0, -3)}`);
 const treatises = readdirSync(path.join(root, "library/treatises")).filter((f) => /^[a-z]+\.md$/.test(f)).map((f) => `/treatise/${f.slice(0, -3)}`);
 const subjects = readdirSync(path.join(root, "library/subjects")).filter((f) => /^[a-z]+\.md$/.test(f)).map((f) => `/subject/${f.slice(0, -3)}`);
 const arcs = readdirSync(path.join(root, "library/arcs")).filter((f) => /^[a-z]+\.md$/.test(f)).map((f) => `/arc/${f.slice(0, -3)}`);
@@ -65,7 +66,7 @@ const wrong = {
   undefined: />undefined<|\bNaN\b/,
 };
 const families = readdirSync(path.join(root, "library/atoms"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `/family/${d.name}`);
-const queue = ["/", "/library", "/plan", ...trees, ...treatises, ...subjects, ...arcs, ...turns, ...Object.keys(garden.moved), ...families, ...inquiries, ...parts, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...new Set([...taught, ...atoms])];
+const queue = ["/", "/library", "/plan", ...trees, ...treatises, ...guides, ...subjects, ...arcs, ...turns, ...Object.keys(garden.moved), ...families, ...inquiries, ...parts, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...new Set([...taught, ...atoms])];
 const total = queue.length;
 const bad = [];
 const t0 = Date.now();

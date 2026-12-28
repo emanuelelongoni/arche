@@ -20,7 +20,7 @@ Opened on 27 December 2026. Mostly surveys and encyclopedias. Of the older origi
 | Tarski 1924, Fréchet, Lebesgue | [Tarski's theorem about choice](https://en.wikipedia.org/wiki/Tarski%27s_theorem_about_choice) |
 | Bernstein 1901, Lindenbaum and Tarski 1926, Sierpiński, Tarski 1949 | [Doyle and Conway, Division by three](https://arxiv.org/abs/math/0605779), sections 3 and 5 |
 | Still open | [Blass and Kulshreshtha](https://arxiv.org/abs/2310.09643), version of August 2026. A claimed answer, [2601.01855](https://arxiv.org/abs/2601.01855), was withdrawn by its author |
-| The partition principle does not give the axiom, announced in September 2026 | [Preprint](https://github.com/openai/math/blob/main/preprints/The-Partition-Principle-does-not-imply-Choice-September-24-2026/partition-principle-without-choice.pdf) (abstract), [scope of the formal version](https://github.com/openai/math/blob/main/lean/docs/244.md), [an independent run](https://github.com/mathcommunity/oai-math-revised/blob/main/checks/comparator-2026-10-26/logs/PartitionConsistency.log), read on 28 December 2026. **This will date** |
+| The partition principle does not give the axiom, announced in September 2026 | [Preprint](https://github.com/openai/math/blob/main/preprints/The-Partition-Principle-does-not-imply-Choice-September-24-2026/partition-principle-without-choice.pdf) (abstract), [scope of the formal version](https://github.com/openai/math/blob/main/lean/docs/244.md), [an independent run](https://github.com/mathcommunity/oai-math-revised/blob/main/checks/comparator-2026-10-26/logs/PartitionConsistency.log), read on 28 December 2026. Checked by us too: `library/evidence/outside-lean/PartitionConsistency.lean`. **This will date** |
 
 ## Theorems
 

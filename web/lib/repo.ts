@@ -193,6 +193,13 @@ export function familyIds(): Map<string, string[]> {
 
 export const hasAtom = (id: string) => (pack()?.places ?? atomPaths()).has(id);
 
+const readings = new Map<string, boolean>();
+/** Whether a reading is in this checkout. */
+export function hasReading(id: string): boolean {
+  if (!readings.has(id)) readings.set(id, existsSync(path.join(ROOT, "library", "developments", `${id}.md`)));
+  return readings.get(id)!;
+}
+
 /** One atom, or null when the catalogue has none by that name or the file cannot be read. */
 export function loadAtom(id: string): Atom | null {
   const known = store.atoms.get(id);

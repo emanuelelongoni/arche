@@ -15,6 +15,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
@@ -25,11 +26,12 @@ os.chdir(checkout)
 import astra  # noqa: E402
 import astra_work  # noqa: E402
 import release  # noqa: E402
+import release_tree  # noqa: E402
 
 ONLINE = "origin/online"
 FIRST_DAY = datetime.date(2026, 12, 25)
 KINDS = {"reading": "Reading", "page": "Page", "treatise": "Treatise", "subject": "Subject", "arc": "Arc", "atlas": "Atlas",
-         "guide": "Guide", "story": "Story of the day", "design": "Plan of an inquiry"}
+         "guide": "Guide", "story": "Story of the day", "inquiry": "Inquiry", "design": "Plan of an inquiry"}
 
 # the families of atoms and the plan name some subjects differently; the desk uses the plan's names
 SAME = {"Group theory": "Groups", "Ring theory": "Rings", "Categories": "Category theory", "Logic": "Logic and sets", "Universal algebra": "Algebras", "Number theory": "Numbers"}
@@ -87,6 +89,8 @@ def place(kind, name):
         return subject_of.get(inquiry, "Not in the plan"), designs[inquiry]["title"] if inquiry else "Readings", f"/read/{name}"
     if kind == "design":
         return subject_of.get(name, "Not in the plan"), "Plans of inquiries", f"/inquiry/{name}"
+    if kind == "inquiry":
+        return subject_of.get(name, "Not in the plan"), "Inquiries", f"/inquiry/{name}"
     if kind == "page":
         key = name.split(".")[0]
         said = keys.get(names["under"].get(key, key), key)
@@ -114,8 +118,21 @@ done = {(r["unit"], r["text"]) for r in read}
 latest = {u: c for c in claims if c["kind"] == "review" for u in c["units"]}
 present = {u: here.fingerprint(u) for u in here.units()}
 before = {u: online.fingerprint(u) for u in online.units()}
+
+
+def in_chapters(tree):
+    """The inquiries in the new form: a text of several chapters. It is one unit, and its plan is no text for the owner any more."""
+    return {f"inquiry:{m[1]}" for m in (re.fullmatch(r"library/inquiries/([\w-]+)/text\.md", p) for p in tree.files) if m}
+
+
+written = in_chapters(here)
+planned_only = {u for u in present if u.startswith("inquiry:")} - written  # assignments of the old form: they are read with the plan
+CLAIMS = "mathematics.yaml"
+replaced = {f"design:{u.partition(':')[2]}" for u in written}
+renewed = written - in_chapters(online)
+before = {u: mark for u, mark in before.items() if u not in renewed}  # the old form was another text
 pulls = {}
-for p in json.loads(subprocess.run(["gh", "api", "repos/{owner}/{repo}/pulls?state=open&per_page=100"], capture_output=True, text=True, check=True).stdout):
+for p in astra_work.pulls_open():
     if not p["head"]["ref"].startswith("codex/"):
         pulls[p["number"]] = p
 drafts = {n for n, p in pulls.items() if p["draft"]}
@@ -160,7 +177,7 @@ def lean(files):
     claims = sum(len(re.findall(r"^\s+status: certified\b", t, re.M)) for t in own)
     claims += sum(len(json.loads(here.read(f))) for f in files if "/certificates/" in f)
     names = {w for f in files if not f.endswith(".svg") for w in re.findall(r"[a-z][\w-]*(?:\.[\w-]+)+", here.read(f))}
-    used = {n for n in names if kind_of.get(n) in ("statement", "refuted", "proof")}
+    used = {n for n in names if kind_of.get(n) in ("statement", "refuted-claim", "proof")}
     sure = {n for n in used if n in certified or any(p in certified for p in proofs_of[n])}
     return {"claims": claims, "open": sum(len(re.findall(r"^\s+status: open\b", t, re.M)) for t in own),
             "used": len(used), "bare": [{"id": n, "title": title_of(None, n)} for n in sorted(used - sure)]}
@@ -189,13 +206,30 @@ def place_of(unit):
 def files_of(units):
     """The files of a text, with the list of certificates that a page above the inquiries keeps beside it."""
     files = [f for u in units for f in here.parts(u)]
+    # The notes of an inquiry name the atoms that prove it; its list of claims has what no atom says.
+    files += [f for u in units if u in written for f in (f"library/inquiries/{u.partition(':')[2]}/{n}" for n in ("notes.md", CLAIMS)) if f in here.files]
     beside = [f"{astra.KINDS[k]}/certificates/{n}.json" for k, n in (u.split(":") for u in units)]
     return list(dict.fromkeys(files + [f for f in beside if f in here.files]))
 
 
+unproved = set(release_tree.held_atoms(online, here))  # they stay behind although their family goes
+
+
+def needs(units):
+    """What a text links to that is not online: readings, families of the library with new entries, and single entries that
+    no release can take."""
+    said = "\n".join(here.read(p) for u in units for p in here.parts(u) if not p.endswith(".svg"))
+    words = set(re.findall(r"[\w-]+(?:\.[\w-]+)+", said))
+    readings = {f"reading:{r}" for r in words & (here.beside.keys() - online.beside.keys())}
+    fresh = words & (here.atoms.keys() - online.atoms.keys())
+    families = {f"atom:{a}" if a in unproved else f"entries:{here.atoms[a].split('/')[2]}" for a in fresh}
+    drilled = {f"family:{f}" for f in re.findall(r"\bfamily: *([\w-]+)", said)} & present.keys() - before.keys()
+    return sorted((readings | families | drilled) - set(units))
+
+
 def main_file(unit):
     """The file that holds the words. A story keeps its drawings in another one."""
-    return next(f for f in here.parts(unit) if "/pictures/" not in f)
+    return next(f for f in here.parts(unit) if (f.endswith("/text.md") if unit in written else "/pictures/" not in f))
 
 
 # ---- the route of each text to the site (docs/releases/README.md) ----
@@ -215,13 +249,13 @@ def triage(unit, changed=None):
 
 def finished(text):
     """Nothing is missing any more: certificates, those of the library included, Astra's review, the reading for the house style."""
-    return text["review"] == "read" and text["house"] and not (text["lean"]["open"] or text["lean"]["bare"] or text["draft"] or text["rests"])
+    return text["review"] == "read" and text["house"] and not (text["lean"]["open"] or text["lean"]["bare"] or text["lean"].get("unlisted") or text["draft"] or text["rests"])
 
 
 texts, covered = [], set()
 for unit in present:
     kind, name = unit.split(":")
-    if kind not in KINDS or unit in before:
+    if kind not in KINDS or unit in before or unit in planned_only | replaced:
         continue
     subject, group, path = place(kind, name)
     also = [f"drills:{name}"] if f"drills:{name}" in present else []
@@ -231,13 +265,15 @@ for unit in present:
     states = [review(u) for u in [unit, *also]]
     state = next(s for s in ("unread", "reading", "talk", "changed", "read") if s in states)
     proved = lean(files_of([unit, *also]))
+    if unit in written:
+        proved["unlisted"] = f"library/inquiries/{name}/{CLAIMS}" not in here.files
     claim = latest.get(unit)
     texts.append({
         "id": unit, "kind": kind, "subject": subject, "group": group, "path": path,
         "title": designs[name]["title"] if kind == "design" else title_of(file, name),
         "mark": "-".join(present[u][:10] for u in [unit, *also]),
         "review": state, "lean": proved, "rests": rests.get(unit),
-        "said": claim.get("said") if claim else None, "pull": held.get(file), "draft": held.get(file) in drafts, **triage(unit),
+        "said": claim.get("said") if claim else None, "pull": held.get(file), "draft": held.get(file) in drafts, "needs": needs([unit, *also]), **triage(unit),
     })
     covered |= {unit, *also}
 texts.sort(key=lambda t: (list(KINDS).index(t["kind"]), t["subject"], t["group"], t["id"]))
@@ -245,13 +281,13 @@ texts.sort(key=lambda t: (list(KINDS).index(t["kind"]), t["subject"], t["group"]
 
 # ---- corrections to what is online ----
 
-def changes(path):
+def changes(path, was, now):
     """What changed since it went online: paragraphs, each a list of [how, words], how being "=", "+" or "-"."""
     with tempfile.TemporaryDirectory() as folder:
         old, new = Path(folder, "old"), Path(folder, "new")
         read = prose if path.endswith(".tsx") else plain
-        old.write_text(read(git("show", f"{ONLINE}:{path}")))
-        new.write_text(read(here.read(path)))
+        old.write_text(read(was))
+        new.write_text(read(now))
         # Leaves with 1 when the files differ, so git() would take it for a failure.
         body = subprocess.run(["git", "diff", "--no-index", "--word-diff=porcelain", r"--word-diff-regex=(\$[^$]+\$|[^[:space:]$])+", "-U0", old, new], capture_output=True, text=True).stdout
     out, line = [], []
@@ -266,30 +302,46 @@ def changes(path):
     return [p for p in out if any(words.strip() for _, words in p)]
 
 
+corrected = []
 for unit in present:
+    if unit.split(":")[0] not in KINDS or unit.startswith("design:") or unit not in before or unit in planned_only:
+        continue
+    if any(here.files[f] != online.files.get(f) for f in here.parts(unit) if f.endswith((".md", ".tsx"))):
+        corrected.append((unit, main_file(unit)))
+# The trees read through one process each, so the texts are read first, and only the comparing runs side by side.
+with ThreadPoolExecutor(os.cpu_count() or 2) as pool:
+    compared = list(pool.map(lambda x: changes(*x), [(path, online.read(path), here.read(path)) for _, path in corrected]))
+for (unit, path), what in zip(corrected, compared):
     kind, name = unit.split(":")
-    if kind not in KINDS or kind == "design" or unit not in before:
-        continue
-    path = main_file(unit)
-    if all(here.files[f] == online.files.get(f) for f in here.parts(unit) if f.endswith((".md", ".tsx"))):
-        continue
     subject, _, address = place(kind, name)
     also = [f"drills:{name}"] if f"drills:{name}" in present else []
-    state, proved, what = review(unit), lean(files_of([unit, *also])), changes(path)
+    state, proved = review(unit), lean(files_of([unit, *also]))
     size = release.share_changed(what, (prose if path.endswith(".tsx") else plain)(here.read(path)))
     texts.append({"id": unit, "kind": kind, "subject": "Corrections to what is online", "group": subject, "path": address, "title": title_of(path, name),
                   "mark": present[unit][:10], "review": state, "lean": proved, "rests": rests.get(unit),
                   "said": (latest.get(unit) or {}).get("said"),
-                  "pull": None, "draft": False, "changes": what, **triage(unit, size)})
+                  "pull": None, "draft": False, "changes": what, "needs": needs([unit, *also]), **triage(unit, size)})
     covered.add(unit)
 
 for t in texts:
     t["ready"] = finished(t)
 
 # What has no page of its own at the desk: exercises, and plans that changed. They go online with the texts they belong to.
-beside = [{"id": u, "mark": present[u][:10], **dict(zip(("title", "path"), place_of(u))), "route": "automatic", "why": rules["kinds"][u.split(":")[0]]["why"], "new": u not in before,
+beside = [{"id": u, "mark": present[u][:10], **dict(zip(("title", "path"), place_of(u))), "route": "automatic", "why": rules["kinds"][u.split(":")[0]]["why"], "new": u not in before, "needs": needs([u]),
            "ready": review(u) == "read" and not lean(files_of([u]))["open"] and u not in rests}
           for u in present if u.split(":")[0] in ("drills", "family") and u not in covered and before.get(u) != present[u]]
+
+
+# What a release brings besides texts, in groups (tools/release_tree.py).
+try:
+    groups = release_tree.groups(online, here)
+    if any(g["id"] == "site:web" for g in groups):  # texts in a form that the site online does not show yet
+        framed = set(release_tree.frame(release_tree.listing(online.sha), release_tree.listing(release_tree.merged()), {t["id"] for t in texts}))
+        for t in texts:
+            t["needs"] += ["site:web"] * (t["id"] in framed)
+except SystemExit as error:  # main and the working branch do not merge by themselves: the texts are shown all the same
+    print(error, file=sys.stderr)
+    groups = []
 
 
 # ---- every unit of the plan, on its level ----
@@ -304,9 +356,11 @@ def level(kind, planned):
         if unit.split(":")[0] != kind:
             continue
         name = unit.split(":")[1]
-        head = here.read(here.parts(unit)[0]).split("\n---", 1)[0]
+        if unit in replaced:
+            unit = f"inquiry:{name}"
+        head = here.read(main_file(unit)).split("\n---", 1)[0]
         said = dict(re.findall(r"^(subject|treatise|arc|turn): *(.+)$", head, re.M))
-        title = designs[name]["title"] if kind == "design" else title_of(main_file(unit), name)
+        title = designs[name]["title"] if unit.startswith("design:") else title_of(main_file(unit), name)
         subject = said.get("subject") or place(kind, name)[0]
         subject = title if kind == "subject" else "Logic and sets" if subject == "Logic" else subject
         taken |= {name, said.get(kind if kind != "atlas" else "turn", name)}
@@ -352,6 +406,7 @@ out.write_text(json.dumps({
     "texts": texts,
     "rests": rests,
     "beside": beside,
+    "groups": groups,
     "batches": [{**b, "day": str(b["day"])} for b in batches],
     "names": {u: place_of(u)[0] for u in present},
     "levels": by_level,

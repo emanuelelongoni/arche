@@ -83,5 +83,11 @@ def test_a_log_that_contradicts_itself_is_refused():
             release.state(log)
 
 
+def test_a_time_always_names_its_zone():
+    assert release.moment("2026-12-27T21:41") == "2026-12-27T21:41+00:00"
+    assert release.moment("2026-12-27T22:41+01:00") == "2026-12-27T21:41+00:00"
+    assert release.moment().endswith("+00:00")
+
+
 def test_the_log_is_whole():
     assert release.state(release.entries(ROOT))

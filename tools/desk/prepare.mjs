@@ -59,17 +59,22 @@ export function joined(text, other) {
   return text.replace(/^import /m, `${imports.join("")}import `).replace(/^\};$/m, `${lost.join("").replaceAll("$", "$$$$")}};`);
 }
 
+/** Why GitHub did not answer. When the hourly limit is reached, `gh auth status` wrongly calls the sign-in invalid. */
+export const barred = (said) => (/rate limit/i.test(said) ? "GitHub answers no more requests from your account for now: its hourly limit is reached. The desk tries again by itself; you need not sign in."
+  : /HTTP 401|Bad credentials|gh auth login|not logged/i.test(said) ? "GitHub does not let you in. Run: gh auth login" : `GitHub does not answer. ${said.trim().split("\n")[0].slice(0, 200)}`);
+
 /** What the desk cannot do without, said before anything begins. */
 export async function ready() {
   if (Number(process.versions.node.split(".")[0]) < 22) throw new Error(`The desk needs Node 22 or later; this is ${process.version}. On a Mac: brew install node`);
   await run("git", ["--version"]).catch(() => { throw new Error("The desk needs git. On a Mac: xcode-select --install"); });
   await run("gh", ["--version"]).catch(() => { throw new Error("The desk needs GitHub's command line. On a Mac: brew install gh, then gh auth login"); });
-  await run("gh", ["api", "repos/{owner}/{repo}", "--jq", ".id"], { cwd: import.meta.dirname }).catch(() => { throw new Error("GitHub does not let you in. Run: gh auth login"); });
+  await run("gh", ["api", "repos/{owner}/{repo}", "--jq", ".id"], { cwd: import.meta.dirname }).catch((e) => { throw new Error(barred(String(e.stderr ?? "") + e.message)); });
 }
 
 /** The open pull requests that are gathered, and a sign that changes when one of them, or a branch they build on, does. */
 export async function open(repo) {
-  const all = JSON.parse(await run("gh", ["api", "repos/{owner}/{repo}/pulls?state=open&per_page=100"], { cwd: repo }));
+  const all = [];
+  for (let page = 1; all.length === 100 * (page - 1); page++) all.push(...JSON.parse(await run("gh", ["api", `repos/{owner}/{repo}/pulls?state=open&per_page=100&page=${page}`], { cwd: repo })));
   const pulls = all.filter((p) => !p.head.ref.startsWith("codex/") && p.head.repo?.full_name === p.base.repo.full_name)
     .map((p) => ({ n: p.number, branch: p.head.ref, base: p.base.ref, sha: p.head.sha, draft: p.draft, title: p.title }))
     // Where two touch the same lines the later one counts, so drafts come first and the newest work last.
@@ -110,13 +115,15 @@ export async function gather(repo, site, pulls, tell) {
     await git("worktree", "prune");
     await git("worktree", "add", "-q", "--detach", site, `origin/${BASE}`);
   }
-  // Style sheets and lists of checks grow at their ends: keep both sides.
+  // Style sheets, lists of checks and the list of scenes grow by whole entries: keep both sides. A style sheet is joined by whole rules (rules.mjs).
   const unions = join(site, "..", "unions");
-  writeFileSync(unions, "*.css merge=union\nweb/scripts/check-pages.mjs merge=union\n");
+  writeFileSync(unions, "*.css merge=rules\nweb/scripts/check-pages.mjs merge=union\nweb/scenes/index.js merge=union\n");
+  const quoted = (path) => `'${path.replaceAll("'", "'\\''")}'`;
+  const rules = `${quoted(process.execPath)} ${quoted(join(import.meta.dirname, "rules.mjs"))} %O %A %B`;
   for (const [i, branch] of branches.entries()) {
     tell("Putting the branches together", `${i + 1} of ${branches.length}`);
     try {
-      await there("-c", `core.attributesFile=${unions}`, "merge", "-q", "--no-edit", "-X", "theirs", `origin/${branch}`);
+      await there("-c", `core.attributesFile=${unions}`, "-c", `merge.rules.driver=${rules}`, "merge", "-q", "--no-edit", "-X", "theirs", `origin/${branch}`);
     } catch (e) {
       // What is left is a file deleted on one side or added on both: the newer side counts.
       const files = (await there("diff", "--name-only", "--diff-filter=U")).split("\n").filter(Boolean);

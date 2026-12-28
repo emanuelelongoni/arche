@@ -44,7 +44,7 @@ export default function NamesStory() {
       <FalseDay />
 
       <h3>Twice is worse than not at all</h3>
-      <p>Unless one takes it off in the wrong direction. At Laufenburg on the Rhine, Germans and Swiss built a bridge, each from their own bank. Heights are like days. There is a difference between two heights, but where zero is, somebody has to say, and the Germans measure from the North Sea, the Swiss from the Mediterranean. The two zeros are 27 centimetres apart. The engineers knew that, and corrected it, with the wrong sign. The two halves would have missed each other by 54 centimetres. In December 2003, while the bridge was still being built, somebody noticed on an inspection. The heights were put right, and a year later the bridge was opened.</p>
+      <p>Unless one takes it off in the wrong direction. At Laufenburg on the Rhine, Germans and Swiss built a bridge, each from their own bank. Heights are like days. There is a difference between two heights, but where zero is, somebody has to say, and the Germans measure from the North Sea, the Swiss from the Mediterranean. For this bridge the engineers used the old German zero, and worked out a difference of 27 centimetres. They corrected it, with the wrong sign. The two halves would have missed each other by 54 centimetres. In December 2003, while the bridge was still being built, somebody noticed on an inspection. The heights were put right, and a year later the bridge was opened.</p>
 
       <Bridge />
 

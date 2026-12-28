@@ -36,7 +36,7 @@ What could be happening? Try to imagine a reason before you see the rule.
 
 To go from one value to the next one has to know the law of change $f$, and to calculate $f$ may take long. A good method that forgets everything has to ask for $f$ [several times in each step][^stages]. But the last step has already asked. Why throw its answer away?
 
-[^stages]: If each question uses only the answers before it, the order is at most the number of questions, as we saw in [Do many small errors stay small?](/read/dev.ana.steps.order.two-and-a-half)
+[^stages]: Suppose that each place where one asks, and also the new value, is the old value plus $h$ times a fixed combination of the answers before. Then the order is at most the number of questions, as we saw in [Do many small errors stay small?](/read/dev.ana.steps.order.two-and-a-half)
 
 So keep the last values $z_k$ and $z_{k+1}$, and the answers $f_k = f(kh, z_k)$ and $f_{k+1} = f((k+1)h, z_{k+1})$. The law may depend on the time. A rule of this kind is
 

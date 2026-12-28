@@ -64,7 +64,7 @@ instance : Group (Pair r) where
     simp [show (1 : Pair r) = ⟨0, false⟩ from rfl, prod]
   inv_mul_cancel := by
     rintro ⟨x, i⟩
-    cases i <;> simp [show (1 : Pair r) = ⟨0, false⟩ from rfl, prod, Inv.inv] <;> abel
+    cases i <;> simp [show (1 : Pair r) = ⟨0, false⟩ from rfl, prod, Inv.inv]; abel
 
 variable (r)
 def a : Pair r := ⟨1, false⟩
@@ -73,7 +73,7 @@ def b : Pair r := ⟨0, true⟩
 theorem apow (n : ℕ) : a r ^ n = ⟨n, false⟩ := by
   induction n with
   | zero => rw [pow_zero, Nat.cast_zero]; rfl
-  | succ n ih => simp [pow_succ, ih, a, prod]
+  | succ n ih => rw [pow_succ, ih]; simp [a, prod]
 
 variable [NeZero m]
 
@@ -83,16 +83,17 @@ theorem card : Nat.card (Pair r) = 2 * m := by
   rw [Nat.card_congr e, Nat.card_prod, Nat.card_eq_fintype_card, ZMod.card]
   simp [mul_comm]
 
+omit [NeZero m] in
 theorem a_order : orderOf (a r) = m := by
   apply Nat.dvd_antisymm
   · rw [orderOf_dvd_iff_pow_eq_one, apow, ZMod.natCast_self]
     rfl
   · rw [← ZMod.natCast_eq_zero_iff]
-    simpa [apow, show (1 : Pair r) = ⟨0, false⟩ from rfl] using
+    simpa only [apow, show (1 : Pair r) = ⟨0, false⟩ from rfl] using
       congrArg k (pow_orderOf_eq_one (a r))
 
 theorem outside : b r ∉ Subgroup.zpowers (a r) := by
-  have : Finite (Pair r) := Nat.finite_of_card_ne_zero (by rw [card]; positivity)
+  have : Finite (Pair r) := Nat.finite_of_card_ne_zero (by rw [card]; exact mul_ne_zero (by decide) (NeZero.ne m))
   rw [← mem_powers_iff_mem_zpowers, Submonoid.mem_powers_iff]
   rintro ⟨n, h⟩
   simp [apow, b] at h
@@ -114,7 +115,7 @@ theorem necessary {G : Type*} [Group G] [NeZero m] (a b : G) (t c : ZMod m)
   have h₁ : a ^ (t.val * t.val) = a ^ 1 := by
     rw [← h, ← conj, pow_one]
     calc
-      _ = b ^ 2 * a * (b ^ 2)⁻¹ := by group
+      _ = b ^ 2 * a * (b ^ 2)⁻¹ := by rw [pow_two]; group
       _ = a := by rw [sq, (Commute.pow_self a c.val).eq]; group
   have h₂ : a ^ (t.val * c.val) = a ^ c.val := by
     rw [← h, ← sq]

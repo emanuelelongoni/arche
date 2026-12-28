@@ -28,22 +28,25 @@ piles:
       direct sum is kept by every construction that respects identities, composites and sums, so $F(\mathbb{Z} \oplus \mathbb{Z}/2)$
       has $12 \cdot 2$ elements.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsWattsOneValue2/Clocks.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsWattsOneValue2.Clocks.certificate
+      scope: "For additive cokernel-preserving constructions taking the integers to a group isomorphic to Z/12, proves all four orders via the gcd and binary direct sum formulas."
   - id: dev.mod.scalars.watts.one-value/multiplication-by-n
     marks: {purpose: what-is-used, capability: explain, about: [mod.scalars.watts], needs: [], world: abelian groups, load: 2,
       belief: Every construction on maps respects multiples.}
     form: choice
     question: A construction $F$ makes an abelian group from every abelian group and a homomorphism from every homomorphism,
-      and $F(1) = 1$ and $F(gf) = F(g)F(f)$. Which further property is used to see that $F$ sends multiplication by $5$
-      on $M$ to multiplication by $5$ on $F(M)$?
+      and $F(1) = 1$ and $F(gf) = F(g)F(f)$. Multiplication by $5$ on $M$ is $1 + 1 + 1 + 1 + 1$, a sum of five identities.
+      Which law says directly that $F$ of this sum is $F(1) + F(1) + F(1) + F(1) + F(1)$?
     options:
     - It keeps cokernels.
     - '$F(f + g) = F(f) + F(g)$ for homomorphisms $f, g : M \to N$'
     - It keeps direct sums.
-    - None. It follows from the two properties that are given.
+    - None is needed. It follows from the two properties that are given.
     answer: 1
-    explanation: Multiplication by $5$ on $M$ is the sum of five identities, so $F$ of it is the sum of five identities
-      of $F(M)$. Without the sums it fails. For example let $F(M)$ be the free abelian group on the elements of $M$. This
+    explanation: Applied four times, this law takes $F$ through the sum. So $F$ of multiplication by $5$ is the sum of five
+      identities of $F(M)$, which is multiplication by $5$. From the first two properties alone it does not follow. For example let $F(M)$ be the free abelian group on the elements of $M$. This
       construction respects identities and composites, but in $F(\mathbb{Z})$ the basis element of $1$ goes to the basis
       element of $5$, and not to its five-fold.
     lean:
@@ -75,7 +78,10 @@ piles:
       be $0$, but for $M = \mathbb{Z}/3$ there are three. The group $3M$ is $3\mathbb{Z} \cong \mathbb{Z}$ for $M = \mathbb{Z}$,
       so all values would be isomorphic to $M$, but for $M = \mathbb{Z}/3$ it is $0$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsWattsOneValue2/Tensor.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsWattsOneValue2.Tensor.certificate
+      scope: "Natural tensor descriptions of quotient by triples and pairs. For the two negatives even objectwise isomorphisms at the integers and Z/3 contradict each other."
   - id: dev.mod.scalars.watts.one-value/which-wish-fails
     marks: {purpose: tensor-product-or-not, capability: apply, about: [mod.scalars.watts], needs: [], world: remainders,
       load: 2, belief: Every sequence with $5$ in it will do.}
@@ -92,4 +98,7 @@ piles:
       \to 0$, which is not exact. The other three sequences become $0 \to 0 \to 0 \to 0$ in the first and the second case,
       and $0 \to \mathbb{Z}/5 \xrightarrow{1} \mathbb{Z}/5 \to 0$ in the last. These are exact.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsWattsOneValue2/Torsion.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsWattsOneValue2.Torsion.certificate
+      scope: "Checks all four original sequences and exactness on the subgroups killed by five. Only reduction modulo five loses surjectivity."

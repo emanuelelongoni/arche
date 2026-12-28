@@ -26,7 +26,10 @@ piles:
       Every homomorphism from $\mathbb{Z}/6$ to $\mathbb{Z}$ is $0$, since $6u(x) = u(6x) = 0$. Every homomorphism from
       $\mathbb{Q}$ to $\mathbb{Z}$ is $0$, since its values are divisible by all $n \ge 1$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator2/Groups.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator2.Groups.reach
+      scope: "All four groups with arbitrary finite sums, including the actual subgroup of multiples of six."
   - id: dev.mod.scalars.one-module.forget-the-operator/where-additive
     marks: {purpose: reach-one, capability: explain, about: [mod.scalars.one-module], needs: [], world: modules, load: 2,
       belief: A map that commutes with all linear maps is visibly additive.}
@@ -46,7 +49,10 @@ piles:
       ring of all matrices with two rows and two columns over $\mathbb{Z}/2$, and $M$ the columns. The only linear maps
       $M \to M$ are $0$ and the identity, so every map $C$ with $C(0) = 0$ commutes with them.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator2/Additivity.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator2.Additivity.where_additive
+      scope: "First two lines, additive repair, and failure of line three for the prescribed matrix ring and a concrete zero-preserving map commuting with all linear maps."
 - name: twice
   title: Commute twice
   show: 2
@@ -73,7 +79,10 @@ piles:
     explanation: These matrices are the polynomials in $T$, and their space has the degree of the minimal polynomial as
       its dimension. The minimal polynomials are $t - 5$, $(t - 1)(t - 2)$, $t^3$ and $t^2$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator2/Dimensions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator2.Dimensions.certificate
+      scope: "All four dimensions of the rational double commutants by explicit coordinate isomorphisms. Does not separately compute minimal polynomials."
   - id: dev.mod.scalars.one-module.forget-the-operator/commutes-is-not-enough
     marks: {purpose: polynomials-in-T, capability: recognise, about: [mod.scalars.double-commutant], needs: [], world: rational
         matrices, load: 1, belief: Whatever commutes with $T$ is a polynomial in $T$.}
@@ -93,7 +102,10 @@ piles:
       $1, 2, 3$ commutes with $T$, but it does not commute with every matrix that commutes with $T$, for example not with
       the one that exchanges the first two coordinates. That exchange itself is not diagonal.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator2/Diagonal.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator2.Diagonal.certificate
+      scope: "Classification by polynomial interpolation, all four options and the explicit noncommuting pair."
 - name: integers
   title: Which groups know the integers?
   show: 2
@@ -122,7 +134,10 @@ piles:
       knows the integers, although $\mathbb{Q}$ alone does not: there halving commutes with all additive maps. On $\mathbb{Z}/12$
       every additive map is multiplication by an integer. For $\mathbb{Z}^3$ a projection takes the value $1$.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator2/Groups.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator2.Groups.groups
+      scope: "All four choices for additive maps commuting with all additive endomorphisms via OneModule, and the explicit cyclic case."
   - id: dev.mod.scalars.one-module.forget-the-operator/faithful-is-enough
     marks: {purpose: know-the-integers, capability: recognise, about: [mod.scalars.false-faithful], needs: [], world: fractions,
       load: 2, belief: 'If different elements act differently, all is known about the ring.'}
@@ -135,4 +150,7 @@ piles:
       \to \mathbb{Q}$ is multiplication by a fraction, so halving commutes with all of them. But halving is not multiplication
       by an integer.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsOneModuleForgetTheOperator2/Groups.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator2.Groups.counterexample
+      scope: "The faithful rational module, classification of its additive maps and halving as a noninteger central map via OneModule."

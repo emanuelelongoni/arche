@@ -27,7 +27,10 @@ piles:
       go to $2$. The recipe with $2m = 0$ fails for the map $\mathbb{Z} \to \mathbb{Z}/2$, since $1$ goes to $1$ above and
       to $0$ below.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsRulesEndlessFactorials2/Recipes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsRulesEndlessFactorials2.Recipes.certificate
+      scope: "Triple addition, negation and integer scaling commute with all additive maps. Reduction modulo 3 and 2 refutes the other two recipes at 1."
   - id: dev.mod.scalars.rules.endless-factorials/read-off
     marks: {purpose: carry-the-one, capability: apply, about: [mod.first.natural], needs: [], world: remainders, load: 1,
       belief: The value at $1$ says something about the integers only.}
@@ -46,7 +49,10 @@ piles:
       rule is multiplication by $7$ in every abelian group. $7 \cdot 2 = 14 = 12 + 2$, $7 \cdot 3 = 21$, and $21 = 5 \cdot
       4 + 1$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsRulesEndlessFactorials2/Seven.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsRulesEndlessFactorials2.Seven.certificate
+      scope: "Every natural family on abelian groups taking 1 to 7 acts by sevenfold multiplication. Includes the values 2, 21 and 1."
   - id: dev.mod.scalars.rules.endless-factorials/additive-for-free
     marks: {purpose: carry-the-one, capability: explain, about: [mod.first.natural], needs: [], world: modules, load: 2,
       belief: The maps are linear because the condition speaks of linear maps.}
@@ -63,13 +69,16 @@ piles:
     explanation: With $r = t_R(1)$ the linear map $x \mapsto xm$ from $R$ to $M$ gives $t_M(m) = rm$, for every single $m$.
       And $r(m + m^\prime) = rm + rm^\prime$. The condition speaks of linear maps $f$, and $t_M$ itself need not be one.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsRulesEndlessFactorials2/Additive.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsRulesEndlessFactorials2.Additive.certificate
+      scope: "Naturality forces multiplication by the value at one and hence additivity. Includes a non-linear example over matrices and a module without a basis."
 - name: remainders
   title: Do they fit together?
   show: 3
   place: before "The integer that is not there"
   note: '*Go from the larger clock to the smaller.* The value on many hours leaves no choice for each divisor. The other
-    way round there may be several possibilities, and sometimes there is none.'
+    way round, one smaller clock leaves several possibilities, and several smaller clocks may contradict each other, as $0$ modulo $4$ and $1$ modulo $6$ do.'
   items:
   - id: dev.mod.scalars.rules.endless-factorials/forced-values
     marks: {purpose: take-remainders, capability: apply, about: [mod.scalars.some-modules], needs: [], world: remainders,
@@ -91,7 +100,10 @@ piles:
       and it sends $1$ to $1$. So $1$ goes to the remainder of $47$: $47 = 40 + 7$, $47 = 42 + 5$, $47 = 36 + 11$ and $47
       = 45 + 2$.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsRulesEndlessFactorials2/Clocks.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsRulesEndlessFactorials2.Clocks.forced
+      scope: "Reduction along every divisor forces the image of one. At 47 modulo 60 the four images are 7, 5, 11 and 2."
   - id: dev.mod.scalars.rules.endless-factorials/two-clocks-one-value
     marks: {purpose: take-remainders, capability: apply, about: [mod.scalars.some-modules], needs: [], world: remainders,
       load: 2, belief: Values on small clocks say nothing about a larger one.}
@@ -109,7 +121,10 @@ piles:
     explanation: The value on $\mathbb{Z}/12$ has the remainder $3$ modulo $4$ and $5$ modulo $6$. Among $5$ and $11$, the
       numbers from $0$ to $11$ with remainder $5$ modulo $6$, only $11$ has the remainder $3$ modulo $4$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsRulesEndlessFactorials2/Clocks.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsRulesEndlessFactorials2.Clocks.two
+      scope: "The values at 4 and 6 force 11 modulo 12, and negation provides such a family on all finite abelian groups."
   - id: dev.mod.scalars.rules.endless-factorials/endless-seven
     marks: {purpose: take-remainders, capability: apply, about: [mod.scalars.some-modules], needs: [], world: remainders,
       load: 1, belief: An endless sum of integers has no value anywhere.}
@@ -128,4 +143,7 @@ piles:
       from $3!$ on are $0$, and $1 + 1 + 2 = 4$. In $\mathbb{Z}/15$ the terms from $5!$ on are $0$, and $1 + 1 + 2 + 6 +
       24 = 34 = 2 \cdot 15 + 4$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsRulesEndlessFactorials2/Factorials.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsRulesEndlessFactorials2.Factorials.certificate
+      scope: "All terms vanish from indices 4, 3 and 5 respectively, and all subsequent sums have least residues 2, 1 and 4."

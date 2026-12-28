@@ -26,7 +26,10 @@ piles:
       n)$ elements. For direct sums one calculates each part: $\mathbb{Z}/6 \otimes (\mathbb{Z}/2 \oplus \mathbb{Z})$ has
       $2 \cdot 6$ elements, and $\mathbb{Z}/3 \otimes (\mathbb{Z}/6 \oplus \mathbb{Z}/9)$ has $3 \cdot 3$.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsLostFourGoesMissing2/Cyclic.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsLostFourGoesMissing2.Cyclic.certificate
+      scope: "All four tensor cardinalities by a cyclic quotient and kernel count, distribution over binary direct sums and the unit equivalence."
   - id: dev.mod.scalars.lost.four-goes-missing/what-is-kept
     marks: {purpose: what-survives, capability: recognise, about: [mod.scalars.right-exact], needs: [], world: modules,
       load: 2, belief: Tensor products keep injective maps.}
@@ -46,7 +49,10 @@ piles:
       f(a) = 0$. Multiplication by $2$ on $\mathbb{Z}$ is injective and not $0$, but on $\mathbb{Z}/2 \otimes \mathbb{Z}$
       it is $0$. This refutes the other two.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsLostFourGoesMissing2/Maps.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsLostFourGoesMissing2.Maps.certificate
+      scope: "Arbitrary unital rings. Surjections and zero maps are preserved. Doubling over the integers refutes both other assertions."
 - name: signs
   title: Zero here, not zero there
   show: 2
@@ -73,7 +79,10 @@ piles:
       and in $3\mathbb{Z}$. In general $\mathbb{Z}/4 \otimes A$ is $A/4A$. For $A = 2\mathbb{Z}$ and $A = 12\mathbb{Z}$
       the multiples of $4$ are $8\mathbb{Z}$ and $48\mathbb{Z}$, and $12$ is in neither.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsLostFourGoesMissing2/Cyclic.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsLostFourGoesMissing2.Cyclic.whereZero
+      scope: "Tests one tensor twelve in the four actual groups by divisibility inside each subgroup."
   - id: dev.mod.scalars.lost.four-goes-missing/which-direction
     marks: {purpose: same-signs, capability: explain, about: [mod.scalars.false-inclusion], needs: [], world: modules, load: 2,
       belief: The larger module makes fewer things equal.}
@@ -90,7 +99,10 @@ piles:
       $0$. It need not be injective: $1 \otimes 2$ is $0$ in $\mathbb{Z}/2 \otimes \mathbb{Z}$, but not in $\mathbb{Z}/2
       \otimes 2\mathbb{Z}$.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsLostFourGoesMissing2/Maps.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsLostFourGoesMissing2.Maps.direction
+      scope: "All finite sums map to zero if already zero in the smaller tensor product. Includes failure of the converse on the stated example."
 - name: culprits
   title: Find the culprit
   show: 2
@@ -116,7 +128,10 @@ piles:
     explanation: These are $\gcd(m, n)$ elements, the multiples of $\frac n{\gcd(m, n)}$. The greatest common divisors are
       $5$, $1$, $4$ and $9$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsLostFourGoesMissing2/Cyclic.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsLostFourGoesMissing2.Cyclic.lost
+      scope: "Counts the full kernel, including zero, for each of the four multiplication maps."
   - id: dev.mod.scalars.lost.four-goes-missing/innocent
     marks: {purpose: guilty-or-innocent, capability: apply, about: [mod.scalars.lost], needs: [], world: abelian groups,
       load: 3, belief: 'Whenever $2$ kills something in the quotient, something is lost.'}
@@ -137,4 +152,7 @@ piles:
       $A = B$, the map is the identity. In the second case the quotient $\mathbb{Z}/2$ does have a class that $2$ kills,
       but this class contains $(0, 1)$, and $2(0, 1) = 0$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModScalarsLostFourGoesMissing2/Innocent.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModScalarsLostFourGoesMissing2.Innocent.certificate
+      scope: "Injectivity decisions for all four quotient maps induced by inclusion, using an internal doubling criterion."

@@ -26,7 +26,10 @@ piles:
     explanation: $8 \cdot \frac14 = 2$, $8 \cdot \frac74 = 14$, $6 \cdot 0 = 0$ and $3 \cdot (-\frac13) = -1$. In the first
       two rows the fractions lie over different points, $\frac14$ and $\frac34$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModLostSolutionsFourOnTheCircle2/Lifts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModLostSolutionsFourOnTheCircle2.Lifts.miss
+      scope: "All four rational products and their vanishing classes, distinguishing the first two points."
   - id: dev.mod.lost.solutions.four-on-the-circle/other-lifts
     marks: {purpose: measure-the-miss, capability: apply, about: [mod.lost.eg-clock], needs: [], world: fractions, load: 1,
       belief: With a good choice of $x$ one gets 0.}
@@ -41,7 +44,10 @@ piles:
     explanation: $x = \frac13 + k$ gives $6x = 2 + 6k$. So these are the whole numbers with the remainder $2$ modulo $6$,
       and $0$ is not among them.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModLostSolutionsFourOnTheCircle2/Lifts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModLostSolutionsFourOnTheCircle2.Lifts.lifts
+      scope: "The exact image of the entire fibre, including 2 and 8 but excluding 0."
 - name: survive
   title: Where are the solutions?
   show: 2
@@ -69,7 +75,10 @@ piles:
       In $\mathbb{Q}$ there is only $0$. From $\mathbb{Z}/2 \oplus \mathbb{Z}/4$ to $\mathbb{Z}/8$ one solves $2a = 0$ and
       $4b = 0$, with $2 \cdot 4$ solutions.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModLostSolutionsFourOnTheCircle2/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModLostSolutionsFourOnTheCircle2.Counts.certificate
+      scope: "All four additive homomorphism counts, using the product for the finite direct sum and the quotient of rationals by integers."
   - id: dev.mod.lost.solutions.four-on-the-circle/where-exact
     marks: {purpose: what-lifts, capability: explain, about: [mod.exact.hom], needs: [], world: modules, load: 2, belief: 'Since
         $g$ is surjective, every map to $C$ lifts.'}
@@ -90,7 +99,10 @@ piles:
       = 0$, then $u = 0$. And $g(fu) = 0$, since $gf = 0$. A map to $C$ need not lift: for $0 \to \mathbb{Z} \xrightarrow{2}
       \mathbb{Z} \to \mathbb{Z}/2 \to 0$ the identity of $\mathbb{Z}/2$ does not.'
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModLostSolutionsFourOnTheCircle2/Exact.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModLostSolutionsFourOnTheCircle2.Exact.where_exact
+      scope: "Three universal postcomposition properties and a short exact sequence where the identity on the two-clock cannot lift."
 - name: ends
   title: Extend it, or not
   show: 2
@@ -117,7 +129,10 @@ piles:
     explanation: One needs $c$ in $N$ with $3c = w(3)$. In $\mathbb{Z}$ there is none for $1$. In $\mathbb{Q}$ it is $\frac13$,
       and in $\mathbb{Z}/5$ it is $2$, since $3 \cdot 2 = 6 = 1$. For $6$ in $\mathbb{Z}$ it is $2$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModLostSolutionsFourOnTheCircle2/Extend.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModLostSolutionsFourOnTheCircle2.Extend.certificate
+      scope: "Restriction criterion on the subgroup of multiples of three, the nonextending map to the integers and all three positive cases."
   - id: dev.mod.lost.solutions.four-on-the-circle/two-halves
     marks: {purpose: extend-a-map, capability: recognise, about: [mod.lost.false-ends-enough], needs: [], world: abelian
         groups, load: 2, belief: 'If both ends are right, so is the middle.'}
@@ -130,4 +145,7 @@ piles:
       \xrightarrow{2} \mathbb{Z} \to \mathbb{Z}/2 \to 0$ it makes $0 \to 2\mathbb{Z} \xrightarrow{2} 2\mathbb{Z} \to 0 \to
       0$. The first map reaches only $4\mathbb{Z}$, and the second sends all of $2\mathbb{Z}$ to $0$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModLostSolutionsFourOnTheCircle2/Exact.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModLostSolutionsFourOnTheCircle2.Exact.two_halves
+      scope: "Doubles preserve injections and surjections but the image is four times the integers while the kernel is all even integers."

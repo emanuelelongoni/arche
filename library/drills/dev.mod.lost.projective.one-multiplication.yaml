@@ -26,7 +26,10 @@ piles:
       take $M = \mathbb{Z}/n$ and $y = 1$.) For $n = 15$, $m = 3$ the multiples of $5$ are $0, 5, 10$, and $10$ has the
       remainder $1$. For $n = 15$, $m = 5$ it is $6$, and for $n = 12$, $m = 4$ it is $9$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModLostProjectiveOneMultiplication2/Multiplier.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModLostProjectiveOneMultiplication2.Multiplier.certificate
+      scope: "Exact universal lifting condition with the reduction action on the target and unique answers 10, 6 and 9."
   - id: dev.mod.lost.projective.one-multiplication/lift-on-generators
     marks: {purpose: choose-on-a-basis, capability: explain, about: [mod.exact.projective], needs: [], world: modules, load: 2,
       belief: Generators are as good as a basis.}
@@ -44,7 +47,10 @@ piles:
       the generators. For $P = N = \mathbb{Z}/2$, $M = \mathbb{Z}/4$ and the generator $1$ one may choose $1$ over it, but
       $2 \cdot 1 \ne 0$ in $\mathbb{Z}/4$. With a basis in place of the generators the line would be right.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModLostProjectiveOneMultiplication2/Generators.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModLostProjectiveOneMultiplication2.Generators.certificate
+      scope: "Lifts of individual values exist, but line three fails for reduction from four to two. Includes the basis repair and equality on spanning sets."
   - id: dev.mod.lost.projective.one-multiplication/which-are-projective
     marks: {purpose: choose-on-a-basis, capability: recognise, about: [mod.exact.projective], needs: [], world: abelian
         groups, load: 1, belief: A module with a projective summand is projective.}
@@ -64,7 +70,10 @@ piles:
       cannot be lifted along $\mathbb{Z} \to \mathbb{Z}/6$, because every homomorphism from $\mathbb{Z}/6$ to $\mathbb{Z}$
       is $0$. In the same way $\mathbb{Z} \oplus \mathbb{Z}/2$ is not projective.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModLostProjectiveOneMultiplication2/Projective.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModLostProjectiveOneMultiplication2.Projective.certificate
+      scope: "All four integer module choices. The even subgroup is the span of two, and both negative cases use the lifting obstruction to the integers."
 - name: clocks
   title: The ring decides
   show: 2
@@ -89,11 +98,14 @@ piles:
     - 0
     - 2
     - 4
-    explanation: It is projective over $\mathbb{Z}/n$ exactly if $2$ and $\frac n2$ have no common factor larger than $1$,
-      that is, if $4$ does not divide $n$. For $n = 2, 6, 18$ the numbers $\frac n2 = 1, 3, 9$ are odd. For $n = 4$ and
+    explanation: The ring $\mathbb{Z}/n$ can act on $\mathbb{Z}/2$ only if $n$ is even. Then $\mathbb{Z}/2$ is projective over
+      it exactly if $2$ and $\frac n2$ have no common factor larger than $1$, that is, if $4$ does not divide $n$. For $n = 2, 6, 18$ the numbers $\frac n2 = 1, 3, 9$ are odd. For $n = 4$ and
       $n = 12$ they are $2$ and $6$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModLostProjectiveOneMultiplication2/Clocks.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModLostProjectiveOneMultiplication2.Clocks.two_elements
+      scope: "The five listed even moduli. Includes existence of each module structure and projectivity or its failure by the lifting criterion."
   - id: dev.mod.lost.projective.one-multiplication/all-projective
     marks: {purpose: compare-with-the-rest, capability: apply, about: [mod.lost.residues-projective], needs: [], world: remainders,
       load: 1, belief: Every module over a finite ring is projective.}
@@ -112,4 +124,7 @@ piles:
     explanation: It is so exactly if no square of a prime number divides $n$. $30 = 2 \cdot 3 \cdot 5$ and $7$ have this
       property. But $4$ divides $20$, and $9$ divides $45$.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevModLostProjectiveOneMultiplication2/Clocks.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevModLostProjectiveOneMultiplication2.Clocks.all_projective
+      scope: "The universal lifting property for all modules holds at 30 and 7, fails at 20 and 45."

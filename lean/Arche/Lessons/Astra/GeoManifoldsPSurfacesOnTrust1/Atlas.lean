@@ -39,6 +39,7 @@ private lemma changeChart (p q : M) (x : E)
   rw [hi] at eq
   exact eq
 
+section
 variable (bend : ∀ (f : E → E) (x : E), ContDiffAt ℝ ∞ f x →
   Function.Injective (fderiv ℝ f x) → ∃ r : ℝ, 0 < r ∧
     ConvexOn ℝ (Metric.ball x r) (fun y => ‖f y - f x‖^2))
@@ -80,7 +81,7 @@ private lemma eventuallyConvex (x p : M) (hx : x ∈ (chartAt E p).source) :
   have heq : e '' patch E x r =
       {y ∈ ball (e x) δ | ‖f y - f (e x)‖ ^ 2 < r ^ 2} := by
     ext y
-    simp only [mem_ofPred_eq, sq_lt_sq₀ (norm_nonneg _) hpos.le, h₀, ← dist_eq_norm]
+    simp only [mem_ofPred_eq, sq_lt_sq₀ dist_nonneg hpos.le, h₀, ← dist_eq_norm]
     constructor
     · rintro ⟨z,hz,rfl⟩
       have hze : z ∈ e.source := (hr hz).1
@@ -93,3 +94,82 @@ private lemma eventuallyConvex (x p : M) (hx : x ∈ (chartAt E p).source) :
       exact ⟨e.symm y, ⟨hys.2,hdy⟩, e.right_inv hys.1⟩
   exact heq.symm ▸ hC.convex_lt (r^2)
 
+omit [ChartedSpace E M] [IsManifold 𝓘(ℝ,E) ∞ M] in
+private lemma chartInter (e : OpenPartialHomeomorph M E) {S : Set (Set M)} (hs : S.Nonempty)
+    (h : ∀ s ∈ S, s ⊆ e.source ∧ Convex ℝ (e '' s)) :
+    ⋂₀ S ⊆ e.source ∧ Convex ℝ (e '' ⋂₀ S) := by
+  obtain ⟨s,hS⟩ := hs
+  refine ⟨(sInter_subset_of_mem hS).trans (h s hS).1, ?_⟩
+  have eq : e '' ⋂₀ S = ⋂ u ∈ S, e '' u := by
+    refine Subset.antisymm (image_sInter_subset S e) ?_
+    intro y hy
+    have hy' (u) (hu : u ∈ S) := mem_iInter₂.mp hy u hu
+    obtain ⟨x,hx,rfl⟩ := hy' s hS
+    refine ⟨x, mem_sInter.mpr ?_, rfl⟩
+    intro u hu
+    obtain ⟨z,hz,he⟩ := hy' u hu
+    exact e.injOn ((h u hu).1 hz) ((h s hS).1 hx) he ▸ hz
+  rw [eq]
+  exact convex_iInter₂ fun u hu => (h u hu).2
+
+end
+
+variable [T2Space M] [CompactSpace M]
+
+theorem cover {ι : Type} (U : ι → Set M) (ho : ∀ i, IsOpen (U i)) (hu : ∀ x, ∃ i, x ∈ U i)
+    (bend : ∀ (f : E → E) (x : E), ContDiffAt ℝ ∞ f x →
+      Function.Injective (fderiv ℝ f x) → ∃ r : ℝ, 0 < r ∧
+        ConvexOn ℝ (Metric.ball x r) (fun y => ‖f y - f x‖^2)) :
+    ∃ V : Finset (Set M), (∀ v ∈ V, IsOpen v ∧ ∃ i, v ⊆ U i) ∧
+      (∀ x, ∃ v ∈ V, x ∈ v) ∧ ∀ S : Set (Set M), S ⊆ (V : Set (Set M)) →
+      S.Nonempty → (⋂₀ S).Nonempty →
+      ∃ p : M, (⋂₀ S) ⊆ (chartAt E p).source ∧ Convex ℝ (chartAt E p '' (⋂₀ S)) := by
+  classical
+  choose A hA closedA subA using fun p : M =>
+    exists_mem_nhds_isClosed_subset ((chartAt E p).open_source.mem_nhds (mem_chart_source E p))
+  obtain ⟨J, -, hJ⟩ := isCompact_univ.elim_nhds_subcover (fun p => interior (A p))
+    (fun p _ => interior_mem_nhds.mpr (hA p))
+  have aux (x : M) : ∃ v : Set M, x ∈ v ∧ (IsOpen v ∧ ∃ i, v ⊆ U i) ∧
+      (∃ j ∈ J, v ⊆ A j) ∧
+      ∀ j ∈ J, (v ∩ A j).Nonempty → v ⊆ (chartAt E j).source ∧ Convex ℝ (chartAt E j '' v) := by
+    obtain ⟨i,hi⟩ := hu x
+    obtain ⟨j,hj,hx⟩ := mem_iUnion₂.mp (hJ (mem_univ x))
+    have hU := inter_mem ((ho i).mem_nhds hi) (mem_interior_iff_mem_nhds.mp hx)
+    have hall : ∀ᶠ r in 𝓝 (0 : ℝ), ∀ l ∈ J, 0 < r → (patch E x r ∩ A l).Nonempty →
+        patch E x r ⊆ (chartAt E l).source ∧ Convex ℝ (chartAt E l '' patch E x r) := by
+      refine (eventually_all_finset J).mpr ?_
+      intro l _
+      by_cases hxl : x ∈ A l
+      · filter_upwards [eventuallyConvex bend x l (subA l hxl)] with r hr hpos _
+        exact hr hpos
+      · filter_upwards [small (E := E) x ((closedA l).isOpen_compl.mem_nhds hxl)] with r hr _
+        rintro ⟨z,hz,ha⟩
+        exact (hr hz ha).elim
+    have hel : ∀ᶠ r in 𝓝[>] (0 : ℝ), 0 < r ∧ patch E x r ⊆ U i ∩ A j ∧
+        ∀ l ∈ J, 0 < r → (patch E x r ∩ A l).Nonempty →
+        patch E x r ⊆ (chartAt E l).source ∧ Convex ℝ (chartAt E l '' patch E x r) :=
+      (show ∀ᶠ r in 𝓝[>] (0 : ℝ), 0 < r from self_mem_nhdsWithin).and (((small (E := E) x hU).and hall).filter_mono nhdsWithin_le_nhds)
+    obtain ⟨r,hr,hsub,hall⟩ := hel.exists
+    exact ⟨patch E x r, ⟨mem_chart_source E x, mem_ball_self hr⟩,
+      ⟨(chartAt E x).isOpen_inter_preimage isOpen_ball, i, hsub.trans inter_subset_left⟩,
+      ⟨j,hj,hsub.trans inter_subset_right⟩, fun l hl => hall l hl hr⟩
+  choose v hv hvU hvJ hvC using aux
+  obtain ⟨K, -, hK⟩ := isCompact_univ.elim_nhds_subcover v (fun x _ => (hvU x).1.mem_nhds (hv x))
+  refine ⟨K.image v, ?_, ?_, ?_⟩
+  · intro s hs
+    obtain ⟨x,_,rfl⟩ := Finset.mem_image.mp hs
+    exact hvU x
+  · intro x
+    obtain ⟨y,hy,hxy⟩ := mem_iUnion₂.mp (hK (mem_univ x))
+    exact ⟨v y, Finset.mem_image_of_mem _ hy, hxy⟩
+  · intro S hS hs hne
+    obtain ⟨x,hx⟩ := hne
+    obtain ⟨s,h⟩ := hs
+    obtain ⟨y,_,rfl⟩ := Finset.mem_image.mp (hS h)
+    obtain ⟨j,hj,hvA⟩ := hvJ y
+    refine ⟨j,chartInter _ ⟨_,h⟩ ?_⟩
+    intro u hu
+    obtain ⟨z,_,rfl⟩ := Finset.mem_image.mp (hS hu)
+    exact hvC z j hj ⟨x,mem_sInter.mp hx _ hu,hvA (mem_sInter.mp hx _ h)⟩
+
+end Arche.Lessons.Astra.GeoManifoldsPSurfacesOnTrust1.Atlas

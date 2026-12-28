@@ -18,8 +18,10 @@ piles:
     - 5
     explanation: $f(0) < 1 < f(1)$, so there is one more crossing upwards than downwards. Of $9$ solutions $5$ go up and $4$ go down.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopDegreeDegreeNeedleThroughTheCloth2/Crossings.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopDegreeDegreeNeedleThroughTheCloth2.Crossings.certificate
+      scope: "Five positive derivatives among the nine solutions under interval differentiability alone, by one-sided slope signs and the intermediate value theorem"
   - id: dev.top.degree.degree.needle-through-the-cloth/fold-map
     marks: {purpose: signs-of-determinants, capability: apply, about: [top.degree.degree], needs: [], world: plane, load: 2}
     form: numbers
@@ -33,8 +35,10 @@ piles:
     - 0
     explanation: The points are $(1, 1)$ and $(-1, 1)$. The determinant of the derivative is $2x$, so their signs are $+$ and $-$, and the degree is $0$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopDegreeDegreeNeedleThroughTheCloth2/Fold.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopDegreeDegreeNeedleThroughTheCloth2.Fold.foldMap
+      scope: "Exact fibre size and Brouwer degree on the radius-three disc using complex coordinates for the real plane"
   - id: dev.top.degree.degree.needle-through-the-cloth/same-border
     marks: {purpose: border-decides, capability: recognise, about: [top.degree.degree], needs: [], world: abstract, load: 2,
       belief: Two maps with the same values at the border cover the same points.}
@@ -54,8 +58,10 @@ piles:
     explanation: The degree depends only on $p$ and the values on the border. It is a sum of as many numbers $1$ and $-1$ as there are points, so it
       decides whether this number is even or odd. A fold can add two points, and it can cover points that the other map does not cover.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopDegreeDegreeNeedleThroughTheCloth2/Border.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopDegreeDegreeNeedleThroughTheCloth2.Border.certificate
+      scope: "Degree and parity agree for smooth restrictions to closed unit balls. On the interval the square and constant one disprove equal counts and images"
 - name: sphere
   title: What the degree finds
   show: 3
@@ -72,8 +78,10 @@ piles:
     explanation: On a disc the map $(x, y) \mapsto (x^2, y)$ sends two points to $(\varepsilon, 0)$, for small $\varepsilon > 0$, with opposite signs. The degree is $0$, and the
       point is covered.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopDegreeDegreeNeedleThroughTheCloth2/Fold.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopDegreeDegreeNeedleThroughTheCloth2.Fold.zeroDegree
+      scope: "The translated fold on the disc provides a continuous counterexample with an attained value off the boundary image"
   - id: dev.top.degree.degree.needle-through-the-cloth/two-polynomials
     marks: {purpose: degree-from-the-border, capability: apply, about: [top.degree.degree], needs: [], world: plane, load: 2}
     form: numbers
@@ -88,8 +96,10 @@ piles:
     explanation: The first map has the zeros $0, 1, -1$, all with the sign $+$, since the derivative is multiplication by a complex number that is not $0$. The
       second one is $z \mapsto z^2$ after a reflection. Near $0$ move the point to $1$. The two solutions of $\bar z^2 = 1$ have the sign $-$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopDegreeDegreeNeedleThroughTheCloth2/Polynomials.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopDegreeDegreeNeedleThroughTheCloth2.Polynomials.certificate
+      scope: "The two Brouwer degrees on the open complex disc via regular counts and a target homotopy for the reflected square"
   - id: dev.top.degree.degree.needle-through-the-cloth/which-can-be-combed
     marks: {purpose: parity-of-spheres, capability: recognise, about: [top.degree.hairy-ball], needs: [], world: abstract, load: 1}
     form: choice
@@ -107,5 +117,7 @@ piles:
     - 4
     explanation: There is one exactly for odd $m$. Then $m + 1$ is even, and one can turn the coordinates in pairs by a right angle.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopDegreeDegreeNeedleThroughTheCloth2/Spheres.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopDegreeDegreeNeedleThroughTheCloth2.Spheres.certificate
+      scope: "All five continuous tangent field existence tests using the degree proof of the hairy ball theorem"

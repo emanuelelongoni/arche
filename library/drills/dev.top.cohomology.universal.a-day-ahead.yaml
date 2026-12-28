@@ -20,8 +20,10 @@ piles:
     explanation: The sum along the ring must be $0$, and $3 - 5 + 4 = 2$. With $-2$ the numbers $g = 0, 3, -2, 2$ at the
       towns $1, 2, 3, 4$ do it.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyUniversalADayAhead2/Nets.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyUniversalADayAhead2.Nets.ringRoad
+      scope: "All four difference equations are solvable exactly for the last value −2 with the given clock assignment."
   - id: dev.top.cohomology.universal.a-day-ahead/which-from-clocks
     marks: {purpose: field-or-trip, capability: recognise, about: [top.cohomology.cochains], needs: [], world: small-graph, load: 2,
       belief: No disagreement around a field means that there are clocks.}
@@ -38,8 +40,10 @@ piles:
       $1 \to 2 \to 3 \to 1$, $1 \to 2 \to 4 \to 1$ and $2 \to 3 \to 4 \to 2$, and on the first the sum is $0$ already. On
       the two others it can be anything, since they bound no field.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyUniversalADayAhead2/Nets.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyUniversalADayAhead2.Nets.trips
+      scope: "Necessary and sufficient triangle tests over any abelian group, arbitrary values of the two extra sums and a family of clock tables."
   - id: dev.top.cohomology.universal.a-day-ahead/how-many-disagree
     marks: {purpose: trouble-stays, capability: apply, about: [top.cohomology.cochains], needs: [], world: polyhedra, load: 2}
     form: choice
@@ -55,8 +59,10 @@ piles:
     explanation: Each edge is passed by its two triangles in opposite directions. So the four sums add up to $0$, whatever
       the numbers are, and $2 + 5 - 3 - 4 = 0$. One cannot have a disagreement around one triangle alone.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyUniversalADayAhead2/Nets.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyUniversalADayAhead2.Nets.tetra
+      scope: "Coherent boundary orientation on all four faces forces −4 and explicit edge values realize these sums."
 - name: values
   title: Read the values
   show: 2
@@ -79,8 +85,10 @@ piles:
     explanation: $f(\partial c) = (\delta f)(c) = 0$, so the first number is $12 - 5 = 7$. And $(\delta g)(z_1) = g(\partial
       z_1) = 0$, so the second number is still $4$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyUniversalADayAhead2/Nets.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyUniversalADayAhead2.Nets.evaluate
+      scope: "Linear evaluation gives 7 and 4. Only the first cycle condition and vanishing on boundaries are needed."
   - id: dev.top.cohomology.universal.a-day-ahead/same-on-the-tyre
     marks: {purpose: values-decide, capability: recognise, about: [top.cohomology.universal], needs: [], world: torus, load: 2,
       belief: Tables with different numbers are different classes.}
@@ -92,8 +100,10 @@ piles:
     explanation: The classes of these two round trips are a basis of $H_1$ over the rational numbers. So the difference of the two
       cocycles vanishes on all cycles, and over a field such a cocycle is a coboundary.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyUniversalADayAhead2/Torus.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyUniversalADayAhead2.Torus.certificate
+      scope: "Explicit clock on all seven vertices from equality of the two walk sums and both triangle families. No homology basis assumption."
 - name: whole
   title: What becomes of the finite part
   show: 2
@@ -116,8 +126,10 @@ piles:
     - 6
     explanation: $H^1 \cong \mathbb{Z}^2 \oplus T_0$ with $T_0 = 0$, and $H^2 \cong \mathbb{Z} \oplus T_1$ with $T_1 = \mathbb{Z}/6$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyUniversalADayAhead2/Torsion.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyUniversalADayAhead2.Torsion.certificate
+      scope: "Integral simplicial cohomology groups and exact counts of their finite-order elements from the three given homology isomorphisms alone."
   - id: dev.top.cohomology.universal.a-day-ahead/which-numbers-see
     marks: {purpose: torsion-needs-numbers, capability: recognise, about: [top.cohomology.universal], needs: [], world: abstract, load: 2,
       belief: Rational numbers see everything that whole numbers see and more.}
@@ -138,5 +150,7 @@ piles:
       In $\mathbb{Z}/3$ the value $1$ is possible and in $\mathbb{Z}/6$ the value $2$. The function on the cycles can be extended to
       all chains, since the chains modulo the cycles are a free group.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyUniversalADayAhead2/Rings.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyUniversalADayAhead2.Rings.certificate
+      scope: "General integral chains with finite free vertex group. Splitting the boundary map onto its image extends cycle values to cochains. All five tests and the explicit values modulo three and six."

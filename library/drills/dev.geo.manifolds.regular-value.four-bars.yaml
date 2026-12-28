@@ -4,8 +4,8 @@ piles:
   title: Regular or not
   show: 3
   place: before "Which curve is it?"
-  note: '*Unknowns minus equations.* The rule gives the right dimension only if the derivative is surjective at every solution. So look for the points where it is not, and see whether
-    they are solutions.'
+  note: '*Unknowns minus equations.* The rule guarantees the dimension if the derivative is surjective at every solution. So look for the points where it is not, and see whether
+    they are solutions. If one of them is, the rule says nothing, and the set must be looked at by itself.'
   items:
   - id: dev.geo.manifolds.regular-value.four-bars/bad-values
     marks: {purpose: critical-values, capability: apply, about: [geo.manifolds.regular-value], needs: [], world: plane, load: 2}
@@ -19,8 +19,10 @@ piles:
     - 2
     explanation: The derivative is $(3x^2 - 3, \, 2y)$. It is $0$ only at $(1, 0)$ and $(-1, 0)$, and there $f$ has the values $-2$ and $2$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars2/Critical.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars2.Critical.bad_values
+      scope: "Exactly the two nonregular values of the smooth polynomial by surjectivity of its Fréchet derivative."
   - id: dev.geo.manifolds.regular-value.four-bars/two-directions
     marks: {purpose: dimension-of-solutions, capability: apply, about: [geo.manifolds.regular-value], needs: [], world: space, load: 2}
     form: numbers
@@ -31,8 +33,10 @@ piles:
     - 3
     explanation: There are $6$ unknowns and $3$ equations, and at each solution the derivative is surjective. So the dimension is $6 - 3 = 3$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars2/Frames.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars2.Frames.certificate
+      scope: "The ordered orthonormal pairs in real three-space form a nonempty smooth submanifold of dimension and codimension three. Proves surjectivity and builds the charts by local inversion."
   - id: dev.geo.manifolds.regular-value.four-bars/not-regular
     marks: {purpose: only-one-direction, capability: recognise, about: [geo.manifolds.regular-value], needs: [], world: abstract, load: 1,
       belief: The solutions for a value that is not regular never form a manifold.}
@@ -41,8 +45,10 @@ piles:
     answer: false
     explanation: For $f(x, y) = y^2$ the value $0$ is not regular, and the solutions form a line.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars2/Critical.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars2.Critical.not_regular
+      scope: "Zero is nonregular for the square of the second coordinate. Its fibre is the horizontal line with an explicit smooth submanifold chart."
 - name: circles
   title: What four bars can do
   show: 3
@@ -63,8 +69,10 @@ piles:
     - 0
     explanation: The intervals are $[3, 5]$ in $[0, 8]$, so two circles, then $[2, 10]$ and $[1, 9]$, which overlap only partly, and at last $[7, 9]$ and $[1, 5]$ without a common point.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars2/Positions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars2.Positions.certificate
+      scope: "Joint coordinates with the frame fixed. Explicit homeomorphisms to two disjoint circles and to one circle for the first two sets, then emptiness for the third."
   - id: dev.geo.manifolds.regular-value.four-bars/on-one-line
     marks: {purpose: bars-on-one-line, capability: recognise, about: [geo.manifolds.regular-value], needs: [], world: mechanism, load: 2}
     form: choice
@@ -80,8 +88,10 @@ piles:
     - 2
     explanation: One needs a sum with signs that is $0$. We have $2 + 5 = 3 + 4$ and $1 + 2 + 3 = 6$. The sums $15$ and $13$ of the other lengths are odd.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars2/Line.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars2.Line.certificate
+      scope: "The frame is fixed from 0 to d on the line. The two joint coordinates realize the second and third options and the absolute distance equations rule out the others."
   - id: dev.geo.manifolds.regular-value.four-bars/which-curves
     marks: {purpose: compact-curves, capability: recognise, about: [geo.manifolds.one-manifolds], needs: [], world: plane, load: 1}
     form: choice
@@ -89,7 +99,7 @@ piles:
     question: Which of these subsets of the plane are compact manifolds of dimension $1$, without boundary? Mark all.
     options:
     - a circle
-    - three circles without common points
+    - the union of three pairwise disjoint circles
     - two circles that cross at two points
     - a segment with its two ends
     answer:

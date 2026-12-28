@@ -3,41 +3,55 @@
   place: '"From the side" and the tool'
   claim: 'Let f be continuous on [a,b], a < b, and p a real number different from f(a) and f(b). Let f be differentiable at each x in (a,b) with f(x) = p, with a derivative different from 0. Then there are finitely many such x, and the sum of the signs of f''(x) over them is 1 if f(a) < p < f(b), -1 if f(b) < p < f(a), and 0 otherwise.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopDegreeDegreeNeedleThroughTheCloth1/Crossings.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopDegreeDegreeNeedleThroughTheCloth1.Crossings.m1
+    scope: "Finite set of interior crossings and all three signed counts with differentiability assumed only at the crossings."
 - id: m2
   place: '"A thick needle"'
   claim: 'Let phi be a continuous function on the line with phi = 0 outside [p-r, p+r] and the integral 1, and f continuously differentiable on [a,b] with f(a) < p-r and f(b) > p+r. Then the integral of phi(f(x)) f''(x) over [a,b] is 1.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopDegreeDegreeNeedleThroughTheCloth1/Needle.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopDegreeDegreeNeedleThroughTheCloth1.Needle.certificate
+    scope: "D is the continuous extension of the derivative on the interior. Signed substitution on the entire interval and support give the exact unit integral."
 - id: m3
   place: '"A thick needle", back to the table'
   claim: 'Let f be a continuous map from the closed unit disc to the plane with f(x) = x for |x| = 1, and |p| < 1. Then deg(f, B, p) = 1 for the open disc B, so p = f(x) for some x in B. If f is smooth and det Df(x) != 0 for all x in B with f(x) = p, the number of these x is finite and odd.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopDegreeDegreeNeedleThroughTheCloth1/Plane.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopDegreeDegreeNeedleThroughTheCloth1.Plane.m3
+    scope: "Degree and attainment for continuous maps on the closed disc. Smooth means restriction of a smooth map, as in top.degree.degree. Regular fibres are finite of odd cardinality."
 - id: m4
   place: '"Equations that must have a solution"'
   claim: 'Let h: R^n -> R^n be continuous and bounded. Then for each p in R^n there is an x with x + h(x) = p.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopDegreeDegreeNeedleThroughTheCloth1/Solutions.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopDegreeDegreeNeedleThroughTheCloth1.Solutions.perturb
+    scope: "All finite dimensional real inner product spaces by the bounded perturbation part of the existing Archē coercivity solution."
 - id: m5
   place: '"Equations that must have a solution"'
   claim: 'Let P be a complex polynomial of degree n >= 1 with the leading coefficient 1, seen as a map of the plane. On each open disc around 0 that is large enough its degree at 0 is n. If z -> cz is seen as a real linear map of the plane, its determinant is |c|^2.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopDegreeDegreeNeedleThroughTheCloth1/Plane.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopDegreeDegreeNeedleThroughTheCloth1.Plane.m5
+    scope: "All sufficiently large radii for each monic polynomial of positive degree. Real determinant of complex multiplication for all multipliers."
 - id: m6
   place: The problem "A value between, in several unknowns"
   claim: 'Let f: [-1,1]^n -> R^n be continuous, n >= 1, with f_i(x) < 0 whenever x_i = -1 and f_i(x) > 0 whenever x_i = 1. Then f has a zero.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopDegreeDegreeNeedleThroughTheCloth1/Solutions.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopDegreeDegreeNeedleThroughTheCloth1.Solutions.faces
+    scope: "Homotopy from the identity avoids zero on every face. Degree gives a zero strictly inside the cube in every dimension."
 - id: m7
   place: The problem "Stay or go to the other side"
   claim: 'Let m >= 2 be even and f: S^m -> S^m continuous. Then there is an x with f(x) = x or f(x) = -x. For each odd m >= 1 there is a continuous f: S^m -> S^m without such an x.'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopDegreeDegreeNeedleThroughTheCloth1/Sphere.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopDegreeDegreeNeedleThroughTheCloth1.Sphere.certificate
+    scope: "Both parity cases via the proved hairy ball theorem, by tangent projection and normalization of a nonvanishing field."

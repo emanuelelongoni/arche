@@ -21,9 +21,8 @@ source:
 solves: x.grp.pgroups.unique-subgroup-of-order-p.06
 techniques:
 - atom: tech.distinguish-by-an-invariant
-  citation: '[[tech.distinguish-by-an-invariant]] in (b): commutativity, the largest order of an element
-    and the number of squares tell the five groups apart. Part (a) applies the main theorem; part (c)
-    is a direct computation.'
+  citation: '[[tech.distinguish-by-an-invariant]] in (b): commutativity, the largest order of an element and the
+    number of squares tell the five groups apart. Part (a) applies the main theorem; part (c) is a direct computation.'
 references:
 - grp.actions.cauchy
 - grp.pgroups.centre-nontrivial
@@ -36,9 +35,14 @@ references:
 - tech.distinguish-by-an-invariant
 annotations:
   technique_note:
-  - '[[tech.distinguish-by-an-invariant]] in (b): commutativity, the largest order of an element and the
-    number of squares tell the five groups apart. Part (a) applies the main theorem; part (c) is a direct
-    computation.'
+  - '[[tech.distinguish-by-an-invariant]] in (b): commutativity, the largest order of an element and the number
+    of squares tell the five groups apart. Part (a) applies the main theorem; part (c) is a direct computation.'
   related_uses:
   - '[[grp.pgroups.order-16-invariants]]; [[grp.pgroups.false-unique-involution-q8-or-cyclic]]; [[grp.pgroups.false-modular-distinguished-by-order-statistics]],
     where $M_{16}$ and $C_8 \times C_2$ cannot be told apart by element orders.'
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B91.lean
+  declaration: Arche.Lessons.Sol.L6.B91.uniqueSubgroupSix
+  scope: Parts (a), (b) and (c), with which of the five groups are abelian and with the element orders, squares
+    and intersection used to tell them apart, and (c) for every 2-group, finite or not. The marking remark that
+    these five are all the groups of order 16 with three involutions is left out.

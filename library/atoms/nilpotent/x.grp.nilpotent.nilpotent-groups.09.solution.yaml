@@ -20,8 +20,15 @@ references:
 - grp.pgroups.false-normal-of-order-p-squared-central
 annotations:
   technique_note:
-  - None from the registry. Each step is tested against the definition of a central series, which names
-    the group the commutators are taken with.
+  - None from the registry. Each step is tested against the definition of a central series, which names the group
+    the commutators are taken with.
   related_uses:
   - The same slip, reading "central in $N$" as "central in $G$", is the thing to watch for in [[grp.pgroups.false-normal-of-order-p-squared-central]]
     and whenever a property of a normal subgroup is used as a property of its position in $G$.
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B91.lean
+  declaration: Arche.Lessons.Sol.L6.B91.flawedStep
+  scope: For S_3 (the dihedral group of order 6, shown isomorphic to the permutations of three letters) with N =
+    A_3, the conclusion is false and step (4) fails for every chain from 1 to N; step (3) holds; the conclusion
+    holds with a chain satisfying (4), with N central, or with N inside some Z_i(G); and in D_4 a central series
+    of a normal subgroup has a term not normal in the group. The routine steps (1) and (2) are not restated.

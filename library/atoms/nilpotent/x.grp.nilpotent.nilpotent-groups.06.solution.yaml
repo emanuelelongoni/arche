@@ -33,12 +33,17 @@ references:
 - grp.zoo.dn
 annotations:
   technique_note:
-  - None from the registry. The list comes from the classification of small groups, and each verdict applies
-    [[grp.nilpotent.normal-meets-centre]] or [[grp.nilpotent.central-quotient-criterion]].
+  - None from the registry. The list comes from the classification of small groups, and each verdict applies [[grp.nilpotent.normal-meets-centre]]
+    or [[grp.nilpotent.central-quotient-criterion]].
   related_uses:
-  - '$\mathrm{Dic}_3$ is not a witness to [[grp.nilpotent.false-proper-subgroups-nilpotent]], since its
-    proper quotient $\mathrm{Dic}_3/Z(\mathrm{Dic}_3) \cong S_3$ is not nilpotent. It is a witness to
-    the false statement in which only the proper subgroups are assumed nilpotent, a stronger claim than
-    that unit''s, since its hypothesis is weaker: a non-nilpotent group all of whose proper subgroups
-    are nilpotent, a Schmidt group in the sense of that unit. The data on these groups are in [[grp.zoo.dic3]],
-    [[grp.zoo.a4]] and [[grp.zoo.dn]].'
+  - '$\mathrm{Dic}_3$ is not a witness to [[grp.nilpotent.false-proper-subgroups-nilpotent]], since its proper quotient
+    $\mathrm{Dic}_3/Z(\mathrm{Dic}_3) \cong S_3$ is not nilpotent. It is a witness to the false statement in which
+    only the proper subgroups are assumed nilpotent, a stronger claim than that unit''s, since its hypothesis is
+    weaker: a non-nilpotent group all of whose proper subgroups are nilpotent, a Schmidt group in the sense of that
+    unit. The data on these groups are in [[grp.zoo.dic3]], [[grp.zoo.a4]] and [[grp.zoo.dn]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B27.lean
+  declaration: Arche.Lessons.Sol.L6.B27.non_nilpotent_up_to_twelve
+  scope: Every non-nilpotent finite group of order at most 12 is isomorphic to D_3 (that is S_3), D_5, A_4, D_6
+    or Dic_3; each of these is non-nilpotent with the stated order and centre order, and they are pairwise non-isomorphic
+    (D_3 and D_5 by their orders). The remark about which view detects Dic_3 is left out.

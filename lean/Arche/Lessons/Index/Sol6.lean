@@ -18,5 +18,17 @@ import Arche.Lessons.Sol.L6.B17
 import Arche.Lessons.Sol.L6.B18
 import Arche.Lessons.Sol.L6.B19
 import Arche.Lessons.Sol.L6.B20
+import Arche.Lessons.Sol.L6.B21
+import Arche.Lessons.Sol.L6.B22
+import Arche.Lessons.Sol.L6.B23
+import Arche.Lessons.Sol.L6.B24
+import Arche.Lessons.Sol.L6.B25
+import Arche.Lessons.Sol.L6.B26
+import Arche.Lessons.Sol.L6.B27
+import Arche.Lessons.Sol.L6.B28
+import Arche.Lessons.Sol.L6.B29
+import Arche.Lessons.Sol.L6.B90
+import Arche.Lessons.Sol.L6.B91
+import Arche.Lessons.Sol.L6.B92
 
 /-! Certificates of solutions and witnesses, lane 6. `tools/lean_accept.py --attach Sol6` adds the imports. -/

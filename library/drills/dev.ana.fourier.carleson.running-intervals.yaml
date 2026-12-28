@@ -129,7 +129,9 @@ piles:
     answer: true
     explanation: For $t > 0$ the points with $|f_k(x)| > t$ have at most the length $\frac1{k^2t^2}$. The sum of these lengths
       is finite. So for large $m$ the points where this happens for some $k \ge m$ have together as little length as one
-      likes. Hence almost every point lies in only finitely many of these sets. With the bound $\frac1k$ in place of $\frac1{k^2}$
+      likes. Hence almost every point lies in only finitely many of these sets, for this $t$. Do
+      this for $t = 1, \frac12, \frac13, \dots$ and leave out all the exceptions. Together they still have the length zero, and at
+      every other point $f_k(x) \to 0$. With the bound $\frac1k$ in place of $\frac1{k^2}$
       it would not follow.
     lean:
       status: certified

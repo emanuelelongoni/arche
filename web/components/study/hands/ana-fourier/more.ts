@@ -37,14 +37,26 @@ export const ways = (weights: number[], m: number): number[][] =>
       : [];
 export const used = (w: number[]) => w.filter(Boolean).length;
 
-/** Which of the first K intervals contain x, if each begins on the circle where the one before has ended. */
-export function hits(length: (k: number) => number, x: number, K: number) {
+/**
+ * Which of the first K intervals contain x, if each begins on the circle where the one before has ended, and where the last of them begins.
+ * With `once` the lengths are 1/2, 1/4, …, together 1: then what is left of the round is counted down, because this is exact and the way itself would be rounded to 1.
+ */
+export function hits(length: (k: number) => number, x: number, K: number, once = false) {
   const found: number[] = [];
-  let start = 0;
+  if (once) {
+    let left = 1;
+    for (let k = 1; k <= K; k++) {
+      if (left - length(k) < 1 - x && 1 - x <= left) found.push(k);
+      if (k < K) left -= length(k);
+    }
+    return { found, from: 1 - left, last: length(K) };
+  }
+  let [start, from] = [0, 0];
   for (let k = 1; k <= K; k++) {
     const l = length(k);
     if (l >= 1 || (x - start + 1) % 1 < l) found.push(k);
+    from = start;
     start = (start + l) % 1;
   }
-  return { found, start, last: length(K) };
+  return { found, from, last: length(K) };
 }

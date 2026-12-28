@@ -22,8 +22,7 @@ const LAST = 600;
 /** An interval that runs round the circle, a point, and how often it is hit. */
 export default function Runner() {
   const { of, x, K } = own.use();
-  const { found, start, last } = hits(LENGTHS[of], x / 100, K);
-  const from = (start - last + 1) % 1;
+  const { found, from, last } = hits(LENGTHS[of], x / 100, K, of === 2);
   const ends = from + last;
   const n = found.length;
   return (

@@ -111,7 +111,7 @@ test("curves, blocks, weights and running intervals", () => {
   assert.deepEqual(ways([1, 3, 9], 5), [[-1, -1, 1]]);
   assert.equal(ways([1, 2, 4, 8], 1).length, 4);
   for (let x = 0; x < 100; x++) {
-    assert.equal(hits((k) => 2 ** -k, x / 100, 40).found.length, 1);
+    assert.equal(hits((k) => 2 ** -k, x / 100, 600, true).found.length, 1);
     assert.ok(hits((k) => 1 / k ** 2, x / 100, 600).found.length <= 2);
     assert.ok(hits((k) => 1 / k, x / 100, 600).found.length >= 6);
   }

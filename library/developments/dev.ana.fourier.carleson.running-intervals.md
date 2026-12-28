@@ -12,7 +12,7 @@ mathematics-changed: yes
 
 The Fourier series of a continuous function [can run away at a point](/read/dev.ana.fourier.divergence.half-of-a-small-sum). And if it can do so at one point, why not at many? Can it run away at so many points that they fill a set of positive length?
 
-[About 1915][^lusin] Nikolai Lusin conjectured that it cannot. For fifty years nobody could prove it, and nobody found a counterexample. In 1966 Lennart Carleson gave the proof. It is one of the hard theorems of analysis, and this page does not prove it. But it shows what exactly had to be proved, and why one single bound decides the question.
+[About 1915][^lusin] Nikolai Lusin conjectured that it cannot. For fifty years nobody could prove it, and nobody found a counterexample. In 1966 Lennart Carleson gave the proof. It is one of the hard theorems of analysis, and the proof is long. But one can see in a few steps what exactly had to be proved, and why one single bound decides the question.
 
 [^lusin]: In his dissertation, according to the [Encyclopedia of Mathematics](https://encyclopediaofmath.org/wiki/Luzin_problem). His conjecture was about all functions with an integrable square.
 
@@ -38,7 +38,7 @@ The words fit well to waves. The share $\hat f(n) = \int_0^1f(x)e^{-2\pi inx}\,d
 
 ## The averages come back
 
-Begin with the averages $\sigma_Nf$ of the partial sums. For continuous functions [they come back everywhere](/read/dev.ana.fourier.unique.invisible-to-powers). The reason was that $\sigma_Nf(x)$ is an average of values of $f$ near $x$, with a positive weight $F_N$ of total $1$.
+Begin with the averages $\sigma_Nf$ of the partial sums. For continuous functions [they come back everywhere](/read/dev.ana.fourier.unique.invisible-to-powers). The reason was that $\sigma_Nf(x)$ is an average of values of $f$ near $x$, with a weight $F_N$ of total $1$ that is nowhere negative.
 
 If $f$ is only integrable, the values near $x$ need not be close to $f(x)$. But at almost every point most of them are. More exactly, for almost every $x$
 
@@ -59,7 +59,7 @@ Let $f$ have the period $1$ and be integrable. Then $\sigma_Nf(x) \to f(x)$ for 
 :::write rings proof | Rings that double
 Prove that $\sigma_Nf(x) \to f(x)$ at a Lebesgue point $x$.
 +++ hint
-The weight is $F_N(t) = \frac1N\bigl|1 + e^{2\pi it} + \dots + e^{2\pi i(N - 1)t}\bigr|^2 = \frac1N\Bigl(\dfrac{\sin N\pi t}{\sin\pi t}\Bigr)^2$. As $\sin\pi t \ge 2t$ for $0 \le t \le \frac12$, it is at most $N$ and at most $\frac1{4Nt^2}$. Use the first bound for $t \le \frac1N$, and the second one between $\frac{2^k}N$ and $\frac{2^{k + 1}}N$.
+The weight is $F_N(t) = \frac1N\bigl|1 + e^{2\pi it} + \dots + e^{2\pi i(N - 1)t}\bigr|^2$. The sum has $N$ terms of the size $1$, so $F_N(t)$ is at most $N$, and $F_N(0) = N$. For $0 < t \le \frac12$ we have $F_N(t) = \frac1N\Bigl(\dfrac{\sin N\pi t}{\sin\pi t}\Bigr)^2$, and $\sin\pi t \ge 2t$, so it is also at most $\frac1{4Nt^2}$. Use the first bound for $t \le \frac1N$, and the second one between $\frac{2^k}N$ and $\frac{2^{k + 1}}N$.
 +++
 Let $\varphi(t) = |f(x + t) - f(x)| + |f(x - t) - f(x)|$. As $F_N$ is even and has the total $1$,
 
@@ -91,7 +91,7 @@ $$\|S_Nf - f\| \to 0 \quad(N \to \infty) ,$$
 
 because $S_Nf$ [is the best sum of its kind](/read/dev.ana.fourier.bessel.the-constant-stays), and [some finite sums of waves come as close as one likes][^dense].
 
-[^dense]: For a continuous $f$ the averages $\sigma_Nf$ do. For all functions with an integrable square see [here](/atom/ana.measure.continuous-dense).
+[^dense]: That $S_Nf$ is the best sum follows from Pythagoras, for every function with an integrable square, since all the products that one needs are integrable. For a continuous $f$ the averages $\sigma_Nf$ do. For all functions with an integrable square see [here](/atom/ana.measure.continuous-dense).
 
 It is tempting to stop here. If the whole error tends to $0$, it should tend to $0$ at almost every point.
 
@@ -123,7 +123,7 @@ This is [the worst that ever happens at $x$][^largest]. It may be infinite. For 
 [^largest]: ![largest]
   Thin line: a function $f$ that is $1$ on an interval of the length $\frac14$ and $0$ elsewhere. Red line: the largest of the numbers $|S_Nf(x)|$ for $N \le 200$.
 
-How does one say that $S^*f$ is not too large? For a function $g \ge 0$ with an integrable square there is a simple rule: the points where $g(x) > t$ have at most the length $\frac{\|g\|^2}{t^2}$.
+How does one say that $S^*f$ is not too large? We measure the length of a set always within one round, from $0$ to $1$. For a function $g \ge 0$ with the period $1$ and an integrable square, and for every $t > 0$, there is a simple rule: the points where $g(x) > t$ have at most the length $\frac{\|g\|^2}{t^2}$.
 
 :::pause
 Why?
@@ -134,7 +134,7 @@ On this set $g^2$ is larger than $t^2$. So the integral of $g^2$ is at least $t^
 One asks for a rule of this form for $S^*f$, with the size of $f$ itself on the right side, and with one constant for all functions.
 
 :::atom ana.fourier-mean.maximal | One bound is enough
-Suppose there is a number $C$ such that for every $f$ with the period $1$ and an integrable square, and for every $t > 0$, the points with $S^*f(x) > t$ have at most the length
+Suppose there is a number $C$ such that for every $f$ with the period $1$ and an integrable square, and for every $t > 0$, the points of one round with $S^*f(x) > t$ have at most the length
 
 $$\Bigl(\frac{C\|f\|}t\Bigr)^2 .$$
 
@@ -175,7 +175,7 @@ This is quoted here [without proof][^carleson]. All known proofs are long, and n
 
 ## Why is it so hard?
 
-For a single $N$ a bound is easy. Let $P$ be the operation that keeps the frequencies $n \ge 0$ and drops the others. As before let $e_n(x) = e^{2\pi inx}$.
+For a single $N$ a bound is easy. Let $f$ be a finite sum of waves, and let $P$ be the operation that keeps the frequencies $n \ge 0$ and drops the others. As before let $e_n(x) = e^{2\pi inx}$.
 
 :::pause
 Write $S_Nf$ with the help of $P$ and of products with waves.
@@ -185,7 +185,7 @@ Multiplying by $e_N$ moves all frequencies up by $N$. So $e_{-N}P(e_Nf)$ keeps t
 $$S_Nf = e_{-N}P(e_Nf) - e_{N + 1}P(e_{-N - 1}f) .$$
 :::
 
-Multiplying by a wave does not change the size at any point. So all the cuts, for all $N$, are one and the same operation $P$, up to turns. Whatever bound holds for $P$ in the mean holds with twice the constant for every $S_N$. For squares this is trivial. [For the other exponents][^riesz] $p$ with $1 < p < \infty$ it is a theorem of Marcel Riesz. The partial sums then converge in the mean of the power $p$.
+Multiplying by a wave does not change the size at any point. So every cut, for every $N$, is the difference of two copies of one and the same operation $P$, each of them turned by waves. Whatever bound holds for $P$ in the mean holds with twice the constant for every $S_N$. For squares there is nothing to prove, since $P$ only leaves out shares. [For the other exponents][^riesz] $p$ with $1 < p < \infty$ the bound for $P$ is a theorem of Marcel Riesz. Finite sums of waves come as close as one likes to every $f$ for which $|f|^p$ is integrable. So $P$, the formula for $S_N$ and the bound carry over to all these $f$, and the partial sums converge in the mean of the power $p$.
 
 [^riesz]: [The conjugate function](/atom/ana.hardy.conjugate). The operation $P$ is the conjugate function in another form.
 
@@ -211,14 +211,14 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Say clearly what is proved and what is quoted.
 :::
 
-This closes the inquiry. A partial sum sees only what is near, a jump leaves a trace that never goes away, a small function can have a large piece, and yet at almost every point everything ends well.
+If two integrable functions agree near a point, the difference of their partial sums tends to $0$ there. A jump leaves a trace that never goes away, and a small function can have a large partial sum. And yet for every function with an integrable square everything ends well at almost every point.
 
 ## Problems
 
 :::write subsequence proof | Hurry up
 Let $f$ have the period $1$ and an integrable square.
 
-1. Let $g_1, g_2, \dots$ be functions with integrable squares and $\sum_k\|g_k\|^2 < \infty$. Show that $g_k(x) \to 0$ for almost every $x$.
+1. Let $g_1, g_2, \dots$ be functions with the period $1$, with integrable squares and $\sum_k\|g_k\|^2 < \infty$. Show that $g_k(x) \to 0$ for almost every $x$.
 2. Conclude, without Carleson's theorem, that there are $N_1 < N_2 < \cdots$ with $S_{N_k}f(x) \to f(x)$ for almost every $x$.
 3. Find such numbers $k_1 < k_2 < \cdots$ for the running intervals $f_k$ of this page.
 4. Does the second part prove that $S_Nf(x) \to f(x)$ for almost every $x$?

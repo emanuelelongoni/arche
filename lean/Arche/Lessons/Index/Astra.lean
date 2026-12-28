@@ -574,6 +574,13 @@ import Arche.Lessons.Astra.ClaimsLinNearestProjection2.Nearest
 import Arche.Lessons.Astra.ClaimsLinNearestProjection2.Neighbours
 import Arche.Lessons.Astra.ClaimsLinNearestProjection2.Recording
 import Arche.Lessons.Astra.ClaimsLinNearestProjection2.Sum
+import Arche.Lessons.Astra.ClaimsRingResiduesClasses1.Divide
+import Arche.Lessons.Astra.ClaimsRingResiduesClasses1.Easiest
+import Arche.Lessons.Astra.ClaimsRingResiduesClasses1.Rules
+import Arche.Lessons.Astra.ClaimsRingResiduesClasses2.Classes
+import Arche.Lessons.Astra.ClaimsRingResiduesClasses2.Division
+import Arche.Lessons.Astra.ClaimsRingResiduesClasses2.Fractions
+import Arche.Lessons.Astra.ClaimsRingResiduesClasses2.Keys
 import Arche.Lessons.Astra.ClassificationFiveGroupsOfOrder1.Maps
 import Arche.Lessons.Astra.ClassificationFiveGroupsOfOrder1.Questions
 import Arche.Lessons.Astra.ClassificationFiveGroupsOfOrder1.Statistics

@@ -42,8 +42,8 @@ source:
 solves: x.grp.foundations.group-axioms.15
 techniques:
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.tabulate-and-guess]]: the conjecture in (c) is read off the case $n = 10$ and tested
-    on $n = 15$, where $e = 6$ gives $3, 6, 9, 12$ and $e = 10$ gives $5, 10$.'
+  citation: '[[tech.tabulate-and-guess]]: the conjecture in (c) is read off the case $n = 10$ and tested on $n =
+    15$, where $e = 6$ gives $3, 6, 9, 12$ and $e = 10$ gives $5, 10$.'
 references:
 - grp.foundations.subgroup
 - grp.foundations.units-mod-n-form-a-group
@@ -53,9 +53,15 @@ references:
 - tech.tabulate-and-guess
 annotations:
   technique_note:
-  - '[[tech.tabulate-and-guess]]: the conjecture in (c) is read off the case $n = 10$ and tested on $n
-    = 15$, where $e = 6$ gives $3, 6, 9, 12$ and $e = 10$ gives $5, 10$.'
+  - '[[tech.tabulate-and-guess]]: the conjecture in (c) is read off the case $n = 10$ and tested on $n = 15$, where
+    $e = 6$ gives $3, 6, 9, 12$ and $e = 10$ gives $5, 10$.'
   related_uses:
   - 'The splitting $n = km$ with $\gcd(k, m) = 1$ is the Chinese remainder theorem in disguise, [[grp.products.crt]].
     Groups with the same identity as a monoid, sitting inside it, are subgroups of its unit group: [[grp.foundations.units-of-a-monoid]]
     and [[grp.foundations.subgroup]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B22.lean
+  declaration: Arche.Lessons.Sol.L1.B22.groupsInsideResidues
+  scope: Parts (a) to (c), including the four idempotents mod 10 with their largest groups and, for every n at least
+    1 and idempotent e, n = km coprime, G_e a group of order phi(m) matched with the units mod m and containing
+    every group with identity e. Closing remarks on the number of idempotents and matrices are left out.

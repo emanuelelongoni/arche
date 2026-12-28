@@ -19,5 +19,13 @@ import Arche.Lessons.Sol.L1.B13
 import Arche.Lessons.Sol.L1.B14
 import Arche.Lessons.Sol.L1.B15
 import Arche.Lessons.Sol.L1.B16
+import Arche.Lessons.Sol.L1.B17
+import Arche.Lessons.Sol.L1.B18
+import Arche.Lessons.Sol.L1.B19
+import Arche.Lessons.Sol.L1.B20
+import Arche.Lessons.Sol.L1.B21
+import Arche.Lessons.Sol.L1.B22
+import Arche.Lessons.Sol.L1.B23
+import Arche.Lessons.Sol.L1.B24
 
 /-! Certificates of solutions and witnesses, lane 1. `tools/lean_accept.py --attach Sol1` adds the imports. -/

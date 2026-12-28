@@ -26,7 +26,8 @@ def consistent (T : ℝ) : Prop := ∃ D : Set X, Dense D ∧
 
 private lemma start (x : X) : E 0 x = x := by
   change Lp.compMeasurePreserving _ (measurePreserving_add_right μ (-(↑(0:ℝ):R))) x = x
-  simpa using Lp.compMeasurePreserving_id_apply x
+  simp
+  exact Lp.compMeasurePreserving_id_apply x
 
 private lemma group (s t : ℝ) (x : X) : E s (E t x) = E (t+s) x := by
   refine (Lp.compMeasurePreserving_comp_apply x (measurePreserving_add_right μ (-(t:R)))
@@ -60,8 +61,10 @@ private lemma stationary (T : ℝ) (hc : consistent T) (r : ℝ) (hr : 0 < r) (h
       intro i hi
       have il : (i:ℝ) + 1 ≤ n := by exact_mod_cast Finset.mem_range.mp hi
       have he := H k hk hkδ (i*k) ⟨by positivity, by nlinarith⟩
-      rw [group, S, one_apply] at he
-      simpa only [v, Nat.cast_add, Nat.cast_one, add_mul, one_mul, dist_eq_norm] using he
+      rw [group] at he
+      unfold v
+      rw [dist_eq_norm, Nat.cast_add, Nat.cast_one, add_mul, one_mul]
+      exact he
     simp only [v, Nat.cast_zero, zero_mul, start, nk, Finset.sum_const, Finset.card_range,
       nsmul_eq_mul] at hle
     rw [mul_left_comm, nk, show ε * r = dist u (E r u) / 2 by unfold ε; field_simp] at hle
@@ -85,7 +88,7 @@ private lemma moves (r : ℝ) (hr : 0 < r) (hrπ : r ≤ π) : ¬ ∀ x, E r x =
     rw [abs_of_pos hr, abs_of_pos (by positivity : 0 < 2*π)]
     linarith
   simp [f, hn] at hh
-  linarith
+  exact hr.ne (by exact_mod_cast hh)
 
 theorem certificate (T : ℝ) (hT : 0 < T) :
     stable T ∧ ¬ consistent T ∧ ∀ k : ℝ, ∀ n : ℕ, ∀ x : X, (S k ^ n) x = x := by

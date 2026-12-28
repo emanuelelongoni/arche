@@ -337,3 +337,20 @@ test("somebody signed in of whom little is known sees what a visitor sees", asyn
   expect(await proofs(page)).toEqual([enlarge, fixedCoset]);
   await expect(page.locator(".route__ready")).toHaveCount(0);
 });
+
+test("a reading goes into the reader's own calendar", async ({ page }) => {
+  await before(page, [], { ended: Date.now(), began: Date.now() });
+  const first = page.locator("[data-first]");
+  await first.getByRole("button", { name: "Add to my calendar" }).click();
+  await first.getByLabel("When?").fill("2027-01-04T18:30");
+  const href = await first.locator(".next__title").getAttribute("href");
+  const google = new URL((await first.getByRole("link", { name: "Google Calendar" }).getAttribute("href"))!);
+  expect(google.searchParams.get("details")).toContain(href!);
+  const file = page.waitForEvent("download");
+  await first.getByRole("link", { name: "Calendar file" }).click();
+  const text = readFileSync(await (await file).path(), "utf8");
+  expect(text).toContain("BEGIN:VEVENT");
+  expect(text).toContain(`DTSTART:${google.searchParams.get("dates")!.split("/")[0]}`);
+  await first.getByLabel("When?").fill("");
+  await expect(first.getByRole("link", { name: "Calendar file" })).toHaveCount(0);
+});

@@ -2,6 +2,7 @@
 // process, and as much of its accounts as signing in with a code takes. Every code is 123456.
 import { createServer } from "node:http";
 import { PGlite, types } from "@electric-sql/pglite";
+import { provider } from "./oauth.mjs";
 
 const live = await PGlite.create();
 /** Another database, empty, to bring a copy back into. */
@@ -13,6 +14,8 @@ const query = async (on, { query, params }) => {
   return { fields: r.fields.map((f) => ({ name: f.name, dataTypeID: f.dataTypeID })), rows: r.rows, command: "", rowCount: r.affectedRows ?? r.rows.length };
 };
 
+const PORT = Number(process.argv[2]);
+const oauth = provider(`http://localhost:${PORT}`, `http://localhost:${PORT - 1}`);
 const TOKEN = "__Secure-neon-auth.session_token";
 const asked = new Set();
 const sessions = new Map();
@@ -68,6 +71,7 @@ const answers = {
     const user = { id: `user-${email.split("@")[0]}`, email, name: "", emailVerified: true, createdAt: now(), updatedAt: now() };
     await live.query(`insert into neon_auth."user" values ($1, $2, '', true, now()) on conflict do nothing`, [user.id, email]);
     sessions.set(token, { user, session: { id: token, token, userId: user.id, createdAt: now(), updatedAt: now(), expiresAt: new Date(Date.now() + 864e5).toISOString() } });
+    oauth.signedIn(sessions.get(token));
     return [200, { token, user }, cookie(token, 86400)];
   },
   "/auth/get-session": async (_, q) => {
@@ -80,6 +84,7 @@ const answers = {
     const { user } = sessions.get(tokenOf(q));
     if (user.id === "user-stale") return [400, { code: "SESSION_EXPIRED", message: "Session expired" }];
     await live.query(`delete from neon_auth."user" where id = $1`, [user.id]);
+    oauth.gone(user.id);
     return [200, { success: true, message: "User deleted" }];
   },
   "/blob": (_, q, url, raw) => {
@@ -104,10 +109,14 @@ createServer(async (q, r) => {
   const url = new URL(q.url, "http://x");
   const path = url.pathname.replace(/\/$/, "") || "/";
   try {
+    if (/^\/auth\/(oauth2|jwks|\.well-known)|^\/\.well-known/.test(path)) {
+      const [status, body, headers] = await oauth.ask(q, url, raw, path === "/auth/oauth2/authorize" ? undefined : tokenOf(q));
+      return r.writeHead(status, headers).end(body);
+    }
     const [status, body, headers] = path === "/" ? [200, "ready"] : answers[path] ? await answers[path](raw.length && q.method === "POST" ? JSON.parse(raw) : {}, q, url, raw) : [404, {}];
     r.writeHead(status, { "content-type": "application/json", ...headers }).end(typeof body === "string" && path.startsWith("/v1") ? body : JSON.stringify(body));
   } catch (e) {
     console.error(path, e.message);
     r.writeHead(400, { "content-type": "application/json" }).end(JSON.stringify({ message: e.message, code: e.code }));
   }
-}).listen(Number(process.argv[2]));
+}).listen(PORT);

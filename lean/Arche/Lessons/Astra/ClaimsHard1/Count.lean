@@ -17,7 +17,11 @@ def work : List (Card α) → ℕ
 | (_::l) :: cs => 1 + l.length + 2 * writes l + work cs
 
 lemma writes_le (l : Card α) : writes l ≤ l.length + 1 := by
-  induction l using writes.induct <;> simp [writes] <;> omega
+  induction l using writes.induct <;> simp [writes] at * <;> omega
+
+lemma writes_match (l : Card α) (k : ℕ) (x : Wish (α ⊕ ℕ)) :
+    writes l = (emit k x l).length := by
+  induction k,x,l using emit.induct <;> simp_all [writes,emit, Nat.add_comm]
 
 lemma linear (cs : List (Card α)) : work cs ≤ 3 * size cs := by
   induction cs with

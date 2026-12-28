@@ -12,7 +12,7 @@ needs: 'What an *inner product* on a real vector space is, for example $x_1 y_1 
 techniques:
   - atom: tech.choose-coordinates-that-fit
     name: Calculate where the operator is a list of numbers
-    says: 'Is it an equation $p(T) = 0$ with a polynomial $p$, such as $T^3 = T$? Write it in an orthonormal basis of eigenvectors. It holds exactly if $p(\lambda) = 0$ for every eigenvalue $\lambda$. Now each eigenvalue can be treated alone.'
+    says: 'Is $T$ self-adjoint, and is the question about an equation $p(T) = 0$ with a polynomial $p$, such as $T^3 = T$? Write it in an orthonormal basis of eigenvectors. It holds exactly if $p(\lambda) = 0$ for every eigenvalue $\lambda$. Now each eigenvalue can be treated alone.'
   - atom: tech.split-off-one-piece
     name: Take away one eigenvector and go on
     says: 'If $u$ is an eigenvector, the vectors perpendicular to $u$ are mapped to such vectors. So a proof may go down one dimension.'
@@ -46,8 +46,8 @@ neighbours:
     items:
       - atom: lin.spectral.eg-second-derivative
         name: The tones of a string
-        how: a case of this, for the operator $f \mapsto -f''$ on combinations of finitely many sines
-        says: 'The functions $\sin kx$ are eigenvectors for different eigenvalues. So they are perpendicular, with the integral of a product over $[0, \pi]$ as the inner product.'
+        how: a case of this, for the operator $f \mapsto -f''$ on combinations of $\sin x, \sin 2x, \dots, \sin nx$
+        says: 'For $k = 1, 2, \dots, n$ the functions $\sin kx$ are eigenvectors for the different eigenvalues $k^2$. So they are perpendicular, with the integral of a product over $[0, \pi]$ as the inner product.'
       - atom: prob.chains.reversible
         name: Random walks that look the same backwards
         how: a case of this, for an inner product with weights

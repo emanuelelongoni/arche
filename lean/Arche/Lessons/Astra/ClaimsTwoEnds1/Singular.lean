@@ -1,5 +1,6 @@
 import Mathlib
 import Arche.Lessons.EntirePaths.Hadamard
+import Arche.Lessons.Astra.ClaimsTwoEnds1.Listing
 
 set_option autoImplicit false
 
@@ -554,4 +555,143 @@ theorem tone_iff (hb : 0 < b) (h1 : b ≤ 1) (l : ℝ) : tone (2-b) l ↔ P b l 
       exact ⟨le_rfl, zero_le_one⟩
     exact one_ne_zero (u0.symm.trans (closure_minimal (s := Ioc (0:ℝ) 1)
       (t := {x | U x = 0}) h (isClosed_eq cu continuous_const) m))
+
+
+open Arche.Lessons.EntirePaths.Hadamard Arche.Lessons.EntirePaths.Canonical
+
+theorem at_zero (b : ℝ) : P b 0 = 1 ∧ Q b 0 = 1 := by
+  constructor
+  · unfold P
+    rw [tsum_eq_single 0]
+    · simp [term, coeff]
+    · intro n hn
+      simp [term, zero_pow hn]
+  · unfold Q
+    rw [tsum_eq_single 0]
+    · simp [aux,term, coeff]
+    · intro n hn
+      simp [aux,term, zero_pow hn]
+
+def spectrum (b : ℝ) : Set ℝ := {t | P b t = 0}
+
+theorem spectralProduct (hb : 0 < b) (h1 : b ≤ 1) :
+    ∀ r : ℝ, HasProdUniformlyOn (fun (t : spectrum b) (z : ℂ) => 1 - z / (t.val:ℂ))
+      (P b) (closedBall 0 r) := by
+  have p0 := (at_zero b).1
+  have np : P b 0 ≠ 0 := by rw [p0]; exact one_ne_zero
+  have dn : Differentiable ℂ (P b) := fun z => (eqs hb h1 z).1.differentiableAt
+  have hn : P b ≠ 0 := fun h => np (congrFun h 0)
+  have gr : ∀ z, ‖P b z‖ ≤ 1 * Real.exp (2/b * ‖z‖^((1:ℝ)/2)) := by
+    intro z
+    obtain ⟨sm,le⟩ := majorant hb ‖z‖
+    rw [one_mul]
+    have hs : Summable (fun n => ‖term b n z‖) :=
+      Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (estimate hb h1 le_rfl) sm
+    exact (norm_tsum_le_tsum_norm hs).trans ((hs.tsum_le_tsum (estimate hb h1 le_rfl) sm).trans le)
+  let A := fun t : spectrum b => (t.val:ℂ)
+  have An : ∀ t, A t ≠ 0 := fun t h => np ((congrArg (P b) h.symm).trans t.property)
+  have counts (w : ℂ) (_ : w ≠ 0) : {t | A t = w}.encard = analyticOrderAt (P b) w := by
+    by_cases hw : P b w = 0
+    · obtain ⟨im,_⟩ := root hb h1 w hw
+      have e : (w.re:ℂ) = w := Complex.ext rfl im.symm
+      let i : spectrum b := ⟨w.re,show P b w.re = 0 by rw [e,hw]⟩
+      have eq : {t | A t = w} = {i} := by
+        ext t
+        change A t = w ↔ t = i
+        constructor
+        · intro h
+          exact Subtype.ext (ofReal_injective (h.trans e.symm))
+        · rintro rfl
+          exact e
+      rw [eq,encard_singleton,(dn.analyticAt w).analyticOrderAt_eq_one_of_zero_deriv_ne_zero
+        hw (simple hb h1 w hw)]
+    · rw [(dn.analyticAt w).analyticOrderAt_eq_zero.mpr hw,Set.encard_eq_zero]
+      exact eq_empty_iff_forall_notMem.mpr fun t ht =>
+        hw (by rw [← show A t = w from ht]; exact t.property)
+  obtain ⟨_,conv,H,hH,expan⟩ := hadamard dn hn (by norm_num : (0:ℝ) < 1/2)
+    (by norm_num : (0:ℝ) < 1) (by positivity : 0 < 2/b) gr A An counts
+  have fl : ⌊(1:ℝ)/2⌋₊ = 0 := by norm_num
+  have m : analyticOrderNatAt (P b) 0 = 0 := by
+    simp [analyticOrderNatAt, (dn.analyticAt 0).analyticOrderAt_eq_zero.mpr np]
+  rw [fl] at hH
+  have eH := Polynomial.eq_C_of_natDegree_eq_zero (Nat.eq_zero_of_le_zero hH)
+  simp only [fl, E, Finset.range_zero, Finset.sum_empty, Complex.exp_zero, mul_one] at conv expan
+  have eH' : ∀ z, H.eval z = H.coeff 0 := fun z => by conv_lhs => rw [eH, Polynomial.eval_C]
+  simp only [m, pow_zero, one_mul, eH'] at expan
+  have c : Complex.exp (H.coeff 0) = 1 := by simpa [p0] using (expan 0).symm
+  simp only [c,one_mul] at expan
+  rw [show P b = _ from funext expan]
+  exact conv
+
+open Polynomial in
+theorem infinite_spectrum (hb : 0 < b) (h1 : b ≤ 1) : (spectrum b).Infinite := by
+  classical
+  intro fin
+  let _ : Fintype (spectrum b) := fin.fintype
+  let f : ℂ[X] := ∏ t : spectrum b, (1 - X * C ((t.val:ℂ)⁻¹))
+  have fe : P b = fun z => f.eval z := by
+    funext z
+    have e := (spectralProduct hb h1 ‖z‖).hasProd (x := z) (by simp)
+    rw [← e.tprod_eq, tprod_fintype]
+    simp [f,Polynomial.eval_prod,div_eq_mul_inv]
+    exact Finset.prod_congr rfl fun t _ => by rw [mul_comm]
+  let g : ℂ[X] := C (-(b:ℂ)) * derivative f
+  have ge : Q b = fun z => g.eval z := by
+    funext z
+    have h := (eqs hb h1 z).1.deriv
+    rw [fe, Polynomial.deriv] at h
+    simp only [g,eval_mul,eval_C,h]
+    have nb : (b:ℂ) ≠ 0 := by exact_mod_cast hb.ne'
+    field_simp
+  have id : f = g + C (b:ℂ) * (X * derivative g) := by
+    apply Polynomial.funext
+    intro z
+    have h := (eqs hb h1 z).2.2
+    rw [ge,fe,Polynomial.deriv] at h
+    simp only [eval_add,eval_mul,eval_C,eval_X]
+    rw [← mul_assoc]
+    exact h.symm
+  have nz : f ≠ 0 := by
+    intro h
+    have e := (at_zero b).1
+    rw [fe,h] at e
+    simp at e
+  have top : g.coeff f.natDegree = 0 := by
+    unfold g
+    rw [coeff_C_mul, coeff_derivative,
+      coeff_eq_zero_of_natDegree_lt (Nat.lt_succ_self _), zero_mul, mul_zero]
+  have zero : (X * derivative g).coeff f.natDegree = 0 := by
+    generalize f.natDegree = n at top ⊢
+    cases n with
+    | zero => exact coeff_X_mul_zero _
+    | succ n => rw [coeff_X_mul, coeff_derivative, top,zero_mul]
+  have eq := congrArg (fun p : ℂ[X] => p.coeff f.natDegree) id
+  simp only [coeff_natDegree, coeff_add, coeff_C_mul, zero, top, mul_zero, add_zero] at eq
+  exact leadingCoeff_ne_zero.mpr nz eq
+
+/-- The nonzero bounded modes have precisely this increasing sequence of
+parameters. The parameter of P is b=2-a, and its linear coefficient at
+the origin gives the reciprocal sum by the genus-zero factorisation. -/
+theorem gentle_ends (a : ℝ) (ha : 1 ≤ a) (ha' : a < 2) :
+    ∃ f : ℕ → ℝ, StrictMono f ∧ (∀ n, 0 < f n) ∧ Set.range f = {l | tone a l} ∧
+    HasSum (fun n => 1/f n) (1/(2-a)) := by
+  let b := 2-a
+  have hb : 0 < b := sub_pos.mpr ha'
+  have h1 : b ≤ 1 := by unfold b; linarith
+  have eq : {l | tone a l} = spectrum b := by
+    ext l
+    have e := tone_iff hb h1 l
+    rw [show 2-b = a by unfold b;ring] at e
+    exact e
+  have hp : ∀ t ∈ spectrum b, 0 < t := fun t ht => by simpa using (root hb h1 t ht).2
+  have der : deriv (P b) 0 = -((1/b:ℝ):ℂ) := by
+    rw [(eqs hb h1 0).1.deriv,(at_zero b).2]
+    simp [div_eq_mul_inv]
+  rw [eq]
+  exact Listing.enumerate (spectrum b) hp (infinite_spectrum hb h1)
+    (Listing.productSum (spectrum b) hp (P b) (fun z => (eqs hb h1 z).1.differentiableAt)
+      (1/b) der (spectralProduct hb h1))
+
+end
+end Arche.Lessons.Astra.ClaimsTwoEnds1.Singular
 

@@ -137,7 +137,7 @@ lemma entropy_bound (n k : ℕ) (hn : 0 < n) (hk : k ≤ n) :
     _ ≤ ∑ j ∈ range (n+1), p ^ j * (1-p) ^ (n-j) * n.choose j :=
       single_le_sum (f := fun j => p ^ j * (1-p) ^ (n-j) * n.choose j)
         (fun j _ => by positivity) (mem_range.mpr (by omega))
-    _ = 1 := by rw [← add_pow, add_sub_cancel, one_pow]
+    _ = 1 := by rw [← add_pow, show p + (1-p) = 1 by ring, one_pow]
 
 lemma lower (x : ℕ → Bool) (n : ℕ) (hn : 0 < n) :
     Real.exp ((Real.log 2 - binEntropy (heads x n / n : ℝ)) * n) / (n+1) ≤ fortune x n := by
@@ -149,7 +149,7 @@ lemma lower (x : ℕ → Bool) (n : ℕ) (hn : 0 < n) :
   linarith
 
 lemma growth (x : ℕ → Bool) {c : ℝ} (hc : c ≠ 1/2)
-    (hx : Tendsto (fun n : ℕ => heads x n / n : ℕ → ℝ) atTop (𝓝 c)) :
+    (hx : Tendsto (fun n : ℕ => (heads x n : ℝ) / n) atTop (𝓝 c)) :
     Tendsto (fortune x) atTop atTop := by
   have gap : 0 < Real.log 2 - binEntropy c :=
     sub_pos.mpr (binEntropy_lt_log_two.mpr (by simpa [one_div] using hc))
@@ -174,6 +174,63 @@ lemma growth (x : ℕ → Bool) {c : ℝ} (hc : c ≠ 1/2)
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
+/-- The measured event that an actual stream begins with this row. -/
+def cylinder (X : ℕ → Ω → Bool) (x : ℕ → Bool) (n : ℕ) : Set Ω :=
+  ⋂ i ∈ range n, X i ⁻¹' {x i}
+
+lemma cylinder_succ (X : ℕ → Ω → Bool) (x : ℕ → Bool) (n : ℕ) :
+    cylinder X x (n+1) = cylinder X x n ∩ {ω | X n ω = x n} := by
+  ext ω
+  simp [cylinder, range_add_one, and_comm]
+
+theorem fixed_probability (X : ℕ → Ω → Bool) (meas : ∀ i, Measurable (X i))
+    (hi : iIndepFun X P) {c : ℝ} (prob : ∀ i, P.real {ω | X i ω = true} = c)
+    (x : ℕ → Bool) (n : ℕ) : P.real (cylinder X x n) = fixed x n c := by
+  unfold cylinder fixed
+  rw [Measure.real, hi.measure_inter_preimage_eq_mul (range n)
+    (sets := fun i => {x i}) (fun i _ => measurableSet_singleton _), ENNReal.toReal_prod]
+  refine prod_congr rfl fun i _ => ?_
+  cases hx : x i
+  · have eq : X i ⁻¹' {false} = {ω | X i ω = true}ᶜ := by ext; simp
+    rw [eq]
+    change P.real {ω | X i ω = true}ᶜ = 1-c
+    rw [measureReal_compl (show MeasurableSet {ω | X i ω = true} from
+      (meas i) (measurableSet_singleton _)), probReal_univ, prob]
+  · exact prob i
+
+/-- Specify only the white-ball transition, in cross-multiplied form.
+The black transition follows by subtracting from the prefix probability. -/
+def Urn (P : Measure Ω) (X : ℕ → Ω → Bool) : Prop :=
+  ∀ x n, P.real (cylinder X x n ∩ {ω | X n ω = true}) =
+    P.real (cylinder X x n) * (((heads x n : ℝ)+1)/(n+2))
+
+lemma urn_probability (X : ℕ → Ω → Bool) (meas : ∀ i, Measurable (X i))
+    (hu : Urn P X) (x : ℕ → Bool) (n : ℕ) :
+    P.real (cylinder X x n) = chance x n := by
+  induction n with
+  | zero => simp [cylinder, chance]
+  | succ n ih =>
+    rw [cylinder_succ, chance, prod_range_succ, ← chance, ← ih, share]
+    cases h : x n
+    · have eq : cylinder X x n ∩ {ω | X n ω = false} =
+          cylinder X x n \ {ω | X n ω = true} := by ext; simp
+      have hm : MeasurableSet {ω | X n ω = true} := (meas n) (measurableSet_singleton _)
+      have hs := measureReal_sdiff_add_inter (μ := P) (s := cylinder X x n) hm
+      rw [hu x n] at hs
+      rw [eq, ← eq_sub_of_add_eq hs]
+      simp only [Bool.false_eq_true, ite_false, Nat.cast_sub (le x n)]
+      field_simp
+      ring
+    · exact hu x n
+
+theorem urn_mixture (X : ℕ → Ω → Bool) (meas : ∀ i, Measurable (X i))
+    (hu : Urn P X) (x : ℕ → Bool) (n k : ℕ) (hk : heads x n = k) :
+    P.real (cylinder X x n) = 1 / (((n:ℝ)+1) * n.choose k) ∧
+    1 / (((n:ℝ)+1) * n.choose k) = ∫ c : ℝ in 0..1, c^k * (1-c)^(n-k) ∧
+    P.real (cylinder X x n) = ∫ c in (0:ℝ)..1, fixed x n c := by
+  rw [urn_probability X meas hu]
+  exact (urn_and_secret x n k hk).2
+
 lemma growth_ae (X : ℕ → Ω → Bool) (meas : ∀ i, Measurable (X i))
     (hi : iIndepFun X P) {c : ℝ} (hc : c ≠ 1/2)
     (prob : ∀ i, P.real {ω | X i ω = true} = c) :
@@ -185,7 +242,7 @@ lemma growth_ae (X : ℕ → Ω → Bool) (meas : ∀ i, Measurable (X i))
     refine ⟨(meas i).aemeasurable, (meas 0).aemeasurable, Measure.ext_of_singleton fun b => ?_⟩
     rw [Measure.map_apply (meas i) (measurableSet_singleton _),
       Measure.map_apply (meas 0) (measurableSet_singleton _)]
-    apply (measureReal_eq_measureReal_iff _ _).mp
+    apply (measureReal_eq_measureReal_iff (measure_ne_top P _) (measure_ne_top P _)).mp
     cases b
     · have eq (j : ℕ) : X j ⁻¹' {false} = {ω | X j ω = true}ᶜ := by ext; simp
       have m (j) : MeasurableSet {ω | X j ω = true} :=

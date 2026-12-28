@@ -24,7 +24,7 @@ lemma nearest : Nearest := by
   refine ⟨by nlinarith [sq_nonneg ‖uV-w‖, norm_nonneg (u-w)], ?_⟩
   constructor
   · intro h
-    have hz : ‖uV-w‖ = 0 := by nlinarith
+    have hz : ‖uV-w‖ = 0 := by rw [h] at p; exact sq_eq_zero_iff.mp (by linarith)
     exact (sub_eq_zero.mp (norm_eq_zero.mp hz)).symm
   · rintro rfl
     rfl
@@ -81,21 +81,87 @@ def dy (f : ℝ → ℝ → ℝ) (x y : ℝ) := deriv (f x) y
 
 lemma ux (x y : ℝ) : dx u x y = -2*x*(1-y^2) := by
   unfold dx u
-  rw [deriv_mul_const, deriv_const_sub, deriv_pow]
+  rw [deriv_mul_const (by fun_prop), deriv_const_sub, (hasDerivAt_pow 2 x).deriv]
   norm_num; ring
 lemma uy (x y : ℝ) : dy u x y = -2*y*(1-x^2) := by
   unfold dy u
-  rw [deriv_const_mul _ (by fun_prop), deriv_const_sub, deriv_pow]
+  rw [deriv_const_mul _ (by fun_prop), deriv_const_sub, (hasDerivAt_pow 2 y).deriv]
   norm_num; ring
 lemma vx (a x y : ℝ) : dx (v a) x y = -a := by
   unfold dx v
   rw [deriv_const_mul _ (by fun_prop), deriv_const_sub, deriv_id'']
   ring
-lemma vy (a x y : ℝ) : dy (v a) x y = 0 := by simp [dy,v]
+lemma vy (a x y : ℝ) : dy (v a) x y = 0 := by unfold dy v; simp
 
 lemma pde (x y : ℝ) : -dx (dx u) x y - dy (dy u) x y = load x y := by
   unfold dx dy
   change -deriv (fun s => dx u s y) x - deriv (dy u x) y = _
   simp_rw [ux, show dy u x = fun t => -2*t*(1-x^2) from funext (uy x)]
-  simp [load, deriv_mul_const, deriv_const_mul]
-  <;> ring
+  simp [load]
+  ring
+
+/-- Integrate a common chart expression over the four congruent triangles. -/
+def total (f : ℝ → ℝ → ℝ) : ℝ :=
+  4 * ∫ x in (0:ℝ)..1, ∫ y in -x..x, f x y
+
+def stiffness (f : ℝ → ℝ → ℝ) (b : ℝ) :=
+  total fun x y => dx f x y * dx (v b) x y + dy f x y * dy (v b) x y
+def rhs (b : ℝ) := total fun x y => load x y * v b x y
+def errorSq (a : ℝ) :=
+  total fun x y => (dx u x y - dx (v a) x y)^2 + (dy u x y - dy (v a) x y)^2
+
+private lemma horizontal (x a b c : ℝ) :
+    (∫ y in -x..x, a + b*y^2 + c*y^4) = 2*a*x + (2*b/3)*x^3 + (2*c/5)*x^5 := by
+  simp (disch := apply Continuous.intervalIntegrable; fun_prop) only [intervalIntegral.integral_add, intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_const, integral_pow, smul_eq_mul]
+  ring
+
+lemma force (b : ℝ) : rhs b = 64*b/15 := by
+  have slice (x : ℝ) : (∫ y in -x..x, load x y * v b x y) =
+      (8*b)*x^1 + (-8*b)*x^2 + (-16*b/3)*x^3 + (16*b/3)*x^4 := by
+    have e (y : ℝ) : load x y * v b x y =
+        ((4-2*x^2)*b*(1-x)) + (-2*b*(1-x))*y^2 + 0*y^4 := by unfold load v; ring
+    simp_rw [e, horizontal]
+    ring
+  unfold rhs total
+  simp_rw [slice]
+  simp (disch := apply Continuous.intervalIntegrable; fun_prop) only [intervalIntegral.integral_add, intervalIntegral.integral_const_mul,
+    integral_pow]
+  norm_num
+  ring
+
+lemma pairing (b : ℝ) : stiffness u b = 64*b/15 := by
+  have slice (x : ℝ) : (∫ y in -x..x, dx u x y * dx (v b) x y + dy u x y * dy (v b) x y) =
+      (4*b)*x^2 + (-4*b/3)*x^4 := by
+    have e (y : ℝ) : dx u x y * dx (v b) x y + dy u x y * dy (v b) x y =
+        (2*x*b) + (-2*x*b)*y^2 + 0*y^4 := by rw [ux,vx,vy]; ring
+    simp_rw [e, horizontal]
+    ring
+  unfold stiffness total
+  simp_rw [slice]
+  simp (disch := apply Continuous.intervalIntegrable; fun_prop) only [intervalIntegral.integral_add, intervalIntegral.integral_const_mul,
+    integral_pow]
+  norm_num
+  ring
+
+lemma stiff (a b : ℝ) : stiffness (v a) b = 4*a*b := by
+  unfold stiffness total
+  simp only [vx,vy,mul_zero,add_zero,intervalIntegral.integral_const,smul_eq_mul]
+  simp_rw [sub_neg_eq_add, ← two_mul, mul_assoc]
+  rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_mul_const, integral_id]
+  ring
+
+lemma err (a : ℝ) : errorSq a = 4*a^2 - 128*a/15 + 256/45 := by
+  have slice (x : ℝ) : (∫ y in -x..x, (dx u x y - dx (v a) x y)^2 + (dy u x y - dy (v a) x y)^2) =
+      (2*a^2)*x^1 + (-8*a)*x^2 + (32/3)*x^3 + (8*a/3)*x^4 + (-32/3)*x^5 + (64/15)*x^7 := by
+    have e (y : ℝ) : (dx u x y - dx (v a) x y)^2 + (dy u x y - dy (v a) x y)^2 =
+        (a-2*x)^2 + (4*a*x+4*x^4-16*x^2+4)*y^2 + (4*x^2)*y^4 := by
+      rw [ux,uy,vx,vy]; ring
+    simp_rw [e, horizontal]
+    ring
+  unfold errorSq total
+  simp_rw [slice]
+  simp (disch := apply Continuous.intervalIntegrable; fun_prop) only [intervalIntegral.integral_add, intervalIntegral.integral_const_mul,
+    integral_pow]
+  norm_num
+  ring

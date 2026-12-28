@@ -68,7 +68,8 @@ lemma projections (a b e : E) (ha : 0 < ‖a‖) (hb : 0 < ‖b‖)
       (⟪e,a⟫ * ‖b‖)^2 + (⟪e,b⟫ * ‖a‖)^2 - 2*⟪a,b⟫*⟪e,a⟫*⟪e,b⟫ := by
     rw [mul_pow,mul_pow,← real_inner_self_eq_norm_sq,← real_inner_self_eq_norm_sq,
       ← real_inner_self_eq_norm_sq]
-    simp [PiLp.inner_apply,Fin.sum_univ_two]
+    simp only [PiLp.inner_apply,Fin.sum_univ_two]
+    simp
     ring
   have hz : (‖e‖ * Real.sin γ * (‖a‖*‖b‖))^2 ≤
       (|⟪e,a⟫| * ‖b‖ + |⟪e,b⟫| * ‖a‖)^2 := by
@@ -78,7 +79,7 @@ lemma projections (a b e : E) (ha : 0 < ‖a‖) (hb : 0 < ‖b‖)
       gcongr
       exact abs_real_inner_le_norm _ _
     have ht : ‖a‖^2 * ‖b‖^2 - ⟪a,b⟫^2 = (Real.sin γ * (‖a‖*‖b‖))^2 := by
-      rw [hc, mul_pow, mul_pow, mul_pow, ← Real.one_sub_cos_sq]
+      rw [hc, mul_pow, mul_pow, mul_pow, Real.sin_sq]
       ring
     rw [ht,← mul_pow, ← mul_assoc] at gram
     rw [gram,add_sq]
@@ -124,3 +125,72 @@ lemma slope (fit : Fits p a b M u A c) (hM : 0 ≤ M) (ha : 0 < ‖a‖) (hb : 0
       (h.trans (mul_le_mul_of_nonneg_left (chord sf hx hz) hM)) (norm_nonneg _))
   rw [mul_assoc]
   exact projections a b _ ha hb hc hs (comp a (by simp [vertices])) (comp b (by simp [vertices]))
+
+/-- The parameter h bounds the lengths from p. It need not be the diameter. -/
+lemma size_bound {h : ℝ} (ha : ‖a‖ ≤ h) (hb : ‖b‖ ≤ h) (p : E) :
+    diam (vertices p a b) ≤ 2*h := by
+  have hh := (norm_nonneg _).trans ha
+  have aux (x) (hx : x ∈ vertices p a b) : dist x p ≤ h := by
+    rcases hx with rfl | rfl | h'
+    · simpa using hh
+    · simpa [dist_eq_norm] using ha
+    · rw [show x = p+b from h']
+      simpa [dist_eq_norm] using hb
+  apply diam_le_of_forall_dist_le (by positivity)
+  intro x hx y hy
+  linarith [aux x hx,aux y hy,dist_triangle_right x y p]
+
+abbrev Family := ℝ → E → E → Prop
+
+/-- Uniform convergence of the slope errors as the parameter goes to zero. -/
+def Safe (K : Family) : Prop :=
+  ∀ M : ℝ, 0 ≤ M → ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
+  ∀ h : ℝ, 0 < h → h < δ → ∀ p a b : E, K h a b →
+  ∀ u A c, Fits p a b M u A c → ∀ x ∈ triangle p a b, error u A c x < ε
+
+def right : Family := fun h a b => ‖a‖ = h ∧ ‖b‖ = h^3 ∧ ⟪a,b⟫ = 0
+
+def obtuse : Family := fun h a b =>
+  0 < ‖a‖ ∧ 0 < ‖b‖ ∧ ‖a‖ ≤ h ∧ ‖b‖ ≤ h ∧
+    InnerProductGeometry.angle a b = 179 * π / 180
+
+def flat : Family := fun h a b =>
+  ‖a‖ = h ∧ ‖b - (1/2:ℝ) • a‖ = h^2 ∧ ⟪a,b - (1/2:ℝ) • a⟫ = 0
+
+def equal : Family := fun h a b => ‖a‖ = h ∧ ‖b‖ = h ∧ ‖a-b‖ = h
+
+lemma fixed (K : Family) (γ : ℝ) (hs : 0 < Real.sin γ)
+    (H : ∀ h : ℝ, 0 < h → h < 1 → ∀ a b, K h a b →
+      0 < ‖a‖ ∧ 0 < ‖b‖ ∧ ‖a‖ ≤ h ∧ ‖b‖ ≤ h ∧
+        ⟪a,b⟫ = Real.cos γ * (‖a‖ * ‖b‖)) : Safe K := by
+  intro M hM ε hε
+  refine ⟨min 1 (ε * Real.sin γ / (4*M+1)),by positivity,?_⟩
+  intro h hh hd p a b hab u A c fit x hx
+  obtain ⟨ha,hb,ha',hb',hc⟩ := H h hh (lt_min_iff.mp hd).1 a b hab
+  apply (slope fit hM ha hb hc hs x hx).trans_lt
+  rw [div_lt_iff₀ hs]
+  have h1 := (lt_div_iff₀ (by positivity : 0 < 4*M+1)).mp (lt_min_iff.mp hd).2
+  linarith [mul_le_mul_of_nonneg_left (size_bound ha' hb' p) hM]
+
+lemma right_safe : Safe right := by
+  apply fixed right (π/2) (by simp)
+  rintro h hh h1 a b ⟨ha,hb,hc⟩
+  rw [ha,hb,hc,Real.cos_pi_div_two,zero_mul]
+  exact ⟨hh,by positivity,le_rfl,pow_le_of_le_one hh.le h1.le (by norm_num),rfl⟩
+
+lemma obtuse_safe : Safe obtuse := by
+  apply fixed obtuse (179*π/180) (Real.sin_pos_of_pos_of_lt_pi (by positivity)
+    (by linarith [Real.pi_pos]))
+  rintro h _ _ a b ⟨ha,hb,ha',hb',hc⟩
+  refine ⟨ha,hb,ha',hb',?_⟩
+  rw [← hc, InnerProductGeometry.cos_angle_mul_norm_mul_norm]
+
+lemma equal_safe : Safe equal := by
+  apply fixed equal (π/3) (Real.sin_pos_of_pos_of_lt_pi (by positivity)
+    (by linarith [Real.pi_pos]))
+  rintro h hh _ a b ⟨ha,hb,hc⟩
+  rw [ha,hb,Real.cos_pi_div_three]
+  refine ⟨hh,hh,le_rfl,le_rfl,?_⟩
+  have he := norm_sub_sq_real a b
+  rw [ha,hb,hc] at he
+  linarith

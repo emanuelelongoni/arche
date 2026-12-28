@@ -14,8 +14,9 @@ theorem certificate (C : ℝ) (start : C/10 = 0.04) :
     norm_num
     constructor <;> intro <;> linarith
   intro n hn
-  rw [div_le_iff₀ (by positivity : (0:ℝ) < n), ← Nat.cast_le (α := ℝ)]
-  norm_num
+  rw [div_le_iff₀ (by positivity : (0:ℝ) < n)]
+  have e : (80:ℝ) ≤ n ↔ 80 ≤ n := by exact_mod_cast Iff.rfl
+  rw [← e]
   constructor <;> intro <;> linarith
 
 end Arche.Lessons.Astra.ClaimsDevAnaPiecesMeshPaperLantern2.Price

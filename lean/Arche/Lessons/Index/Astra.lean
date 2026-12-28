@@ -1496,6 +1496,7 @@ import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Nudge
 import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Poincare
 import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Smooth
 import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust3.Witness
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust4.Passes
 import Arche.Lessons.Astra.TopKnotsGThirdSelection1.LinkMoves
 import Arche.Lessons.Astra.TopKnotsGThirdSelection1.Winding
 import Arche.Lessons.Astra.TopSymbols1.Itinerary

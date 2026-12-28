@@ -3,104 +3,167 @@
   place: 'The law "Maps are translations"'
   claim: 'For finite sets $X$ and $Y$, $f \mapsto f^{-1}$ is a bijection from the maps $X \to Y$ to the maps from the subsets of $Y$ to the subsets of $X$ that respect union, intersection and complement.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Questions.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Questions.maps
+    scope: "Preimage bijection for finite target, by the unique singleton accepted at each point."
 - id: sides
   place: 'Try sides'
   claim: 'Let $f : X \to Y$ be a map of sets. $f$ is injective if and only if every subset of $X$ is a preimage under $f$, and $f$ is surjective if and only if different subsets of $Y$ have different preimages.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Elementary.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Elementary.sides
+    scope: "Both implications for injectivity and surjectivity on arbitrary sets."
 - id: only-or
   place: 'Try onlyor'
   claim: 'For finite sets $X$ and $Y$ the maps from the subsets of $Y$ to the subsets of $X$ that respect binary unions and the empty set correspond one to one to the subsets of $X \times Y$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Questions.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Questions.onlyOr
+    scope: "Existential image along a relation gives all empty-set and binary union preserving maps uniquely."
 - id: recover
   place: 'The law "The plan is in its states"'
   claim: 'Let $J$ be a finite partially ordered set. $j \mapsto \{i : i \le j\}$ is an order isomorphism from $J$ to the set of all lower sets of $J$ that cover exactly one lower set, ordered by inclusion.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Plans.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Plans.recover
+    scope: "Principal lower sets are exactly states covering a unique state, with the induced order."
 - id: plan-maps
   place: 'Try planmaps'
   claim: 'Let $J$ and $K$ be finite partially ordered sets. $f \mapsto f^{-1}$ is a bijection from the monotone maps $J \to K$ to the maps from the lower sets of $K$ to those of $J$ that respect binary unions, binary intersections, the empty set and the whole set.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Plans.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Plans.planMaps
+    scope: "Preimages give a bijection onto bounded lattice homomorphisms for finite target plans."
 - id: film
   place: 'Try film'
   claim: 'A subset of a finite partially ordered set is a lower set if and only if its complement is a lower set of the opposite order. So both orders have equally many lower sets.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Film.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Film.film
+    scope: "Complement carries lower sets to lower sets of the opposite order bijectively."
 - id: maze
   place: 'The law "Walls and corridors"'
   claim: 'Let $m, n \ge 1$. In the grid of $m \times n$ rooms divide the pairs of neighbouring rooms into gaps and walls. Let $R$ be the graph of the rooms with the gaps. Let $P$ be the multigraph whose vertices are the $(m-1)(n-1)$ inner posts and one vertex for the outer wall, and whose edges are the walls. Then $R$ is a tree if and only if $P$ is a tree.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Maze.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Maze.certificate
+    scope: "Tree equivalence on every (m+1) by (n+1) grid, by the cycle test and complementary counts."
 - id: ring
   place: 'Try ring'
   claim: 'With the graphs $R$ of the rooms and $P$ of the posts of an $m \times n$ grid, $R$ is connected if and only if $P$ has no cycle.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Maze.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Maze.ring
+    scope: "Room connectivity iff no wall cycle, via potential differences and circulations. Includes loops and parallel edges."
 - id: slopes
   place: 'The law "All slopes for four times the price"'
   claim: 'Let a straight-line program with $s$ steps, each an addition, a subtraction or a multiplication of two earlier values, real constants or inputs, compute a polynomial $R$ in $n$ real variables. Then there is a straight-line program with at most $4s$ further steps of the same kinds, which may use the values of the first one, that computes all $n$ partial derivatives of $R$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Slopes.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Slopes.certificate
+    scope: "One reverse program of exactly 4s extra arithmetic steps for all symbolic and real partial derivatives, allowing arbitrary output wires."
 - id: start
   place: 'Try start'
   claim: 'Any two initial objects of a category are isomorphic by exactly one isomorphism, and the same holds for terminal objects.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Elementary.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Elementary.start
+    scope: "Existence and uniqueness of each isomorphism in any category."
 - id: distribute
   place: 'Try distribute'
   claim: 'There are finite sets $A, B, C$ such that there is no bijection from $A + (B \times C)$ to $(A + B) \times (A + C)$, where $+$ is the disjoint union.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Elementary.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Elementary.distribute
+    scope: "All three sets are singletons, giving cardinalities two and four."
 - id: sixty
   place: 'Try sixty'
   claim: 'Let $n \ge 1$ and let $a$ and $b$ divide $n$. Then $\frac n{\gcd(a, b)} = \operatorname{lcm}\left(\frac na, \frac nb\right)$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Divisors.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Divisors.certificate
+    scope: "Order reversal on all divisors of a positive natural number."
 - id: distributive
   place: 'Try distributive'
   claim: 'If $a \wedge (b \vee c) = (a \wedge b) \vee (a \wedge c)$ holds for all elements of a lattice, then $a \vee (b \wedge c) = (a \vee b) \wedge (a \vee c)$ holds for all elements.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Elementary.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Elementary.distributive
+    scope: "The dual law by absorption and two applications of the given law."
 - id: sets-no
   place: 'Try setsno'
   claim: 'The category of sets is not equivalent to its opposite category.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/SetsNo.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.SetsNo.certificate
+    scope: "No equivalence in any universe, using the empty and two-point sets."
 - id: relations
   place: 'Try relations'
   claim: 'The category of sets and relations is isomorphic to its opposite by a functor that fixes every set, and the disjoint union of two sets is a product and a coproduct of them in this category.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Relations.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Relations.certificate
+    scope: "Strict duality via relation reversal and both universal properties of the disjoint union."
 - id: partner
   place: 'Try mirror'
   claim: 'Let $G$ be a finite commutative group and $H$ a subgroup. The characters $G \to \mathbb C^\times$ that are $1$ on $H$ form a group with $|G|/|H|$ elements, and different subgroups give different groups of characters.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Partners.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Partners.mirrors
+    scope: "Identifies the subgroup as a restriction kernel, counts quotient characters and uses character separation for injectivity."
 - id: sizes
   place: 'The law "As many small ones as large ones"'
   claim: 'Let $G$ be a finite commutative group with $n$ elements and let $d$ divide $n$. Then $G$ has as many subgroups with $d$ elements as subgroups with $n/d$ elements.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Partners.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Partners.sizes
+    scope: "Injects in both directions by transporting annihilators along a choice of self-duality."
 - id: new-house
   place: 'Try onlyone'
   claim: 'The Boolean algebra homomorphisms from the finite and cofinite subsets of $\mathbb N$ to $\{0, 1\}$ are the evaluations at the elements of $\mathbb N$ and one more, which is $1$ exactly on the cofinite sets.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Houses.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Houses.newHouse
+    scope: "Unique classification by an optional natural number, using truth values and restricting the laws and comparison to finite or cofinite questions."
 - id: infinitely
   place: 'Try infinitely'
   claim: 'A map from the subsets of $\mathbb N$ to $\{0, 1\}$ that respects complements and countable unions is the evaluation at an element of $\mathbb N$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Houses.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Houses.infinitely
+    scope: "Preservation of complements and countable unions forces unique point evaluation on all subsets."
 - id: half
   place: 'Try half'
   claim: 'A finite partially ordered set that is not empty has an element that lies in at least half of all lower sets, and an element that lies in at most half of them.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Film.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Film.half
+    scope: "Injection by adding a minimal job, then the opposite order and complementation for the other bound."
 - id: votes
   place: 'Try votes'
   claim: 'There are exactly four monotone functions $f : \{0,1\}^3 \to \{0,1\}$ with $f(1-x, 1-y, 1-z) = 1 - f(x, y, z)$: the three coordinates and the majority.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsForgetting1/Votes.lean
+    declaration: Arche.Lessons.Astra.ClaimsForgetting1.Votes.certificate
+    scope: "Bijection from four indices to the monotone self-dual rules on Boolean triples, with explicit projections and majority."

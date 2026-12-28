@@ -3,94 +3,151 @@
   place: 'Try balance'
   claim: 'Let a finite directed graph have a real number $m_e$ at each edge $e$ from $a$ to $b$, $a \ne b$, and let $h$ be a real function on the vertices. $h$ makes $\sum_e (m_e - h(b) + h(a))^2$ least among all functions if and only if at every vertex the numbers $m_e - h(b) + h(a)$ of the edges that end there and of those that begin there have the same sum.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Graph.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Graph.balance
+    scope: "Minimization over all heights is equivalent to equal incoming and outgoing residual totals at every vertex, even allowing loops."
 - id: right-angle
   place: 'The law "The right angle"'
   claim: 'Let $U$ be a subspace of a real inner product space, $x$ a vector and $p \in U$. Then $|x - p| \le |x - q|$ for all $q \in U$ if and only if $x - p$ is perpendicular to $U$, and there is at most one such $p$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Projection.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Projection.angle
+    scope: "Attaining the distance infimum in an arbitrary subspace is equivalent to perpendicular residual, with uniqueness and no completeness hypothesis."
 - id: guess
   place: 'Try guess'
   claim: 'Let $h : P \to \mathbb R$ be a function on a finite set $P$ and $a : P \to A$ a map. Among all functions of the form $g \circ a$ the sum $\sum_{i \in P} (h(i) - g(a(i)))^2$ is least exactly if $g(y)$ is the mean of $h$ on $a^{-1}(y)$ for every $y$ in the image of $a$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Means.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Means.guess
+    scope: "The minimizers over all predictors agree exactly with the fibre means on the image."
 - id: lazy
   place: 'The law "The lazy current"'
   claim: 'Let $G$ be a finite directed graph, and let $F$ be the set of all real functions $f$ on the edges with given values of "sum over the edges that begin at $v$ minus sum over the edges that end at $v$" for every vertex $v$. If $F$ is not empty, exactly one $f \in F$ has the least $\sum_e f(e)^2$, and it is the only $f \in F$ for which there is a function $h$ on the vertices with $f(e) = h(a) - h(b)$ for each edge $e$ from $a$ to $b$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Graph.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Graph.lazy
+    scope: "Existence and uniqueness of the least energy flow for feasible prescribed divergence and its equivalence to being a feasible potential flow."
 - id: both
   place: 'Try both'
   claim: 'For a finite directed graph every real function on the edges is in exactly one way the sum of a function $e = (a, b) \mapsto h(b) - h(a)$ and a function whose sums over the edges that begin and over those that end at each vertex are equal.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Graph.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Graph.both
+    scope: "For every finite graph proves existence and uniqueness of the two edge functions, without asserting uniqueness of vertex potentials."
 - id: wire
   place: 'Try wire'
   claim: 'If one adds an edge to a finite directed graph and keeps the prescribed differences at the vertices, for which there is a flow, the least sum of squares of a flow does not become larger.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Graph.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Graph.wire
+    scope: "Both minima exist and adding any one edge cannot increase the least energy at fixed feasible divergence."
 - id: closer
   place: 'Try closer'
   claim: 'Let $a \ne 0$ in $\mathbb R^n$, $a \cdot z = b$ and $y = x + \frac{b - a \cdot x}{a \cdot a}a$. Then $|z - y|^2 = |z - x|^2 - |y - x|^2$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Kaczmarz.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Kaczmarz.closer
+    scope: "Exact drop in squared distance to each solution for one hyperplane projection in a real inner product space."
 - id: kaczmarz
   place: 'The law "Again and again"'
   claim: 'Let $k \ge 1$ and $a_i \cdot x = b_i$, $i = 1, \dots, k$, be equations in $\mathbb R^n$ with all $a_i \ne 0$ and a common solution. From any $x_0$ project orthogonally in cyclic order onto the solution sets of the equations. The sequence converges to the common solution that is nearest to $x_0$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Kaczmarz.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Kaczmarz.kaczmarz
+    scope: "For a consistent nonempty finite system with nonzero normals in finite dimension, every cyclic projection sequence tends to the unique nearest solution."
 - id: jump
   place: 'Try jump'
   claim: 'For $0 < \lambda < 1$ the iterates of $x \mapsto (1 - \lambda)^2x + 2\lambda$ converge to $\frac2{2 - \lambda}$ from every real starting point.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Projection.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Projection.jump
+    scope: "Convergence to the specified fixed point for every real starting value and relaxation strictly between zero and one."
 - id: missing-power
   place: 'The law "The distance of a missing power"'
   claim: 'Let $m, n_1, \dots, n_k$ be different natural numbers. In the space of continuous functions on $[0, 1]$ with $\langle f, g \rangle = \int_0^1 fg$ the distance of $x^m$ from the span of $x^{n_1}, \dots, x^{n_k}$ is $\frac1{\sqrt{2m+1}}\prod_{i=1}^k \frac{|m - n_i|}{m + n_i + 1}$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Powers.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Powers.certificate
+    scope: "Exact distance from a monomial to any finite span of powers, using their isometric representatives in L² on the unit interval."
 - id: sum
   place: 'Try sum'
   claim: 'Let $0 < a_i < 1$ for $i = 1, 2, \dots$. The products $\prod_{i \le k}(1 - a_i)$ tend to $0$ if and only if $\sum a_i = \infty$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Sum.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Sum.certificate
+    scope: "For terms strictly between zero and one, finite products tend to zero exactly when the positive series is not summable."
 - id: muntz
   place: 'The law "Enough powers (Müntz)"'
   claim: 'Let $n_1 < n_2 < \dots$ be natural numbers and $m$ a natural number that is not among them. $x^m$ lies in the closure of the span of all $x^{n_i}$ in $L^2(0, 1)$ if and only if $\sum_{n_i > 0} \frac1{n_i} = \infty$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/PowersMuntz.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.PowersMuntz.certificate
+    scope: "Closure in L² of the unit interval iff reciprocal partial sums tend to infinity. A zero exponent stays in the span and contributes zero to the sum."
 - id: bends
   place: 'Try bends'
   claim: 'Let $f : [0, 1] \to \mathbb R$ be continuous and piecewise continuously differentiable with $f(0) = f(1) = 0$, let $0 = t_0 < \dots < t_{k+1} = 1$, and let $p$ be the continuous function that is affine on each $[t_i, t_{i+1}]$ with $p(t_i) = f(t_i)$. For every other continuous $q$ that is affine on each of these intervals with $q(0) = q(1) = 0$, $\int_0^1 (f'' - p'')^2 < \int_0^1 (f'' - q'')^2$, where $''$ stands for the first derivative.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Bends.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Bends.certificate
+    scope: "Strict first derivative energy comparison for distinct piecewise affine competitors. Breaks of the piecewise C¹ data need not lie on the grid."
 - id: nearest-none
   place: 'Try nonearest'
   claim: 'For $f(x) = |x - \frac12|$ on $[0, 1]$ there is no polynomial $p$ for which $\int_0^1 (f - p)^2$ is least.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Nonearest.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Nonearest.certificate
+    scope: "No real polynomial minimizes the integrated squared error for the absolute value cusp on the unit interval."
 - id: no-holes
   place: 'The law "No holes"'
   claim: 'Let $U$ be a non-empty complete subset of a real inner product space that contains $\frac{p + q}2$ for all $p, q \in U$. Then for every $x$ exactly one point of $U$ has the least distance from $x$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Projection.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Projection.complete
+    scope: "Every nonempty complete midpoint-closed set has a unique nearest point for each input. Derives convexity by bisection without completeness of the ambient space."
 - id: corners
   place: 'Try corners'
   claim: 'Let $x \in \mathbb R^2$ and let $L$ be a line in $\mathbb R^2$ that does not contain $x$. For the norm $|\cdot|_1$ there is more than one point of $L$ nearest to $x$ if and only if $L$ has the slope $1$ or $-1$, and for $|\cdot|_\infty$ if and only if $L$ is parallel to an axis.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Corners.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Corners.certificate
+    scope: "A line relative to the target is parametrized by a nonzero direction. Proves both exact criteria for distinct nearest points in the two norms."
 - id: rounding
   place: 'Try rounding'
   claim: 'Let $u, v$ be linearly independent in $\mathbb R^2$ and $x = su + tv$. If $u \cdot v = 0$ and $m, n$ are integers nearest to $s, t$, then $|x - mu - nv|$ is least among all integers $m, n$. In general $|x - mu - nv| \le \frac12(|u| + |v|)$ for integers $m, n$ nearest to $s, t$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Rounding.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Rounding.certificate
+    scope: "The two-vector Pythagorean minimization and triangle bound for all nearest integer choices including ties, without needing independence."
 - id: sums
   place: 'Try sums'
   claim: 'Let $a$ be a real $m \times n$ matrix, $m, n \ge 1$, with row means $r_i$, column means $c_j$ and mean $g$. Among all matrices whose rows and columns have the sum $0$, the one with the entries $a_{ij} - r_i - c_j + g$ has the least sum of squared differences from $a$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Means.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Means.sums
+    scope: "Double centering gives zero row and column totals and minimizes squared error among all matrices with these constraints."
 - id: pairs
   place: 'Try pairs'
   claim: 'Let $n \ge 1$ and let $d$ be a real antisymmetric $n \times n$ matrix. Among all $h \in \mathbb R^n$ with $\sum_i h_i = 0$ the sum $\sum_{i < j}(d_{ij} - h_i + h_j)^2$ is least exactly for $h_i = \frac1n\sum_j d_{ij}$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsNearest1/Means.lean
+    declaration: Arche.Lessons.Astra.ClaimsNearest1.Means.pairs
+    scope: "For every positive dimension the unique zero-sum fit to antisymmetric pair data is the vector of row means."

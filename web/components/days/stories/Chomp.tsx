@@ -6,7 +6,7 @@ export default function ChompStory() {
     <Story
       of="chomp"
       title="The stolen answer"
-      lead="A bar of chocolate, two players, one poisoned piece. A few lines prove that whoever begins can win. What they should eat first, the proof doesn’t say, and for a bar of any size no short way to find it is known."
+      lead="A bar of chocolate, two players, one poisoned piece. A few lines prove that whoever begins can win, on every bar with two pieces or more. What they should eat first, the proof doesn’t say, and no short way to find it on every bar is known."
       sources={
         <p>
           The first bites in the pictures, and the two on the bars of eight by ten and six by thirteen, were found by going through all the shapes that can be left. The game, its inventors and what is known: <Source href="https://www.win.tue.nl/~aeb/games/chomp.html">Andries Brouwer’s page</Source>, <Source href="https://mathworld.wolfram.com/Chomp.html">MathWorld</Source> and <Source href="https://en.wikipedia.org/wiki/Chomp">Chomp</Source>. The bars with three rows: <Source href="https://arxiv.org/abs/2605.23837">Erez Sheiner, 2026</Source>. The board of hexagons, with Hein’s words: <Source href="https://en.wikipedia.org/wiki/Hex_(board_game)">Hex</Source>, <Source href="https://www.rand.org/content/dam/rand/pubs/documents/2015/D1164.pdf">Nash’s report</Source> and <Source href="https://webdocs.cs.ualberta.ca/~hayward/hex/">the solved boards</Source>. The argument and its history: <Source href="https://en.wikipedia.org/wiki/Strategy-stealing_argument">stealing a strategy</Source>. Ken Thompson: <Source href="https://en.wikipedia.org/wiki/Ken_Thompson">his life</Source>.
@@ -17,10 +17,10 @@ export default function ChompStory() {
 
       <OneBite />
 
-      <p>The mathematician David Gale published this in 1974, and Martin Gardner, who had told the readers of his column about it a year before, named it Chomp. You may have played a round above. If you did well, you won, and if you did not, it was your own doing: the page lets you begin, and whoever begins can win. This is so for every whole bar that has at least two pieces, with three rows or with three million.</p>
+      <p>The mathematician David Gale published this in 1974, and Martin Gardner, who had told the readers of his column about it a year before, named it Chomp. You may have played a round above. If you began on a whole bar, the game was yours to win. If you let the page begin, it was the page’s. Whoever begins can win. This is so for every whole bar that has at least two pieces, with three rows or with three million.</p>
 
       <h3>Reading from the end</h3>
-      <p>First, why must one of the two be able to win at all? Look at the end of the game. If only the poisoned piece is left, that is bad for whoever has the turn. Now go backwards. A shape is good for whoever has the turn if some bite turns it into a bad one, for then the other player gets the bad one. If every bite leads to a good shape, it is bad.</p>
+      <p>First, why must one of the two be able to win at all? Look at the end of the game. If only the poisoned piece is left, that is bad for whoever has the turn. Whoever takes the poison while there is something else to eat has lost at once, so leave such bites out. Now go backwards. A shape is good for whoever has the turn if some bite turns it into a bad one, for then the other player gets the bad one. If every bite leads to a good shape, it is bad.</p>
 
       <FromTheEnd />
 
@@ -68,7 +68,7 @@ export default function ChompStory() {
 
       <p>Here the first player loses. A bite in the lower row leaves it with some number of pieces, and the answer cuts the upper row to one piece more. A bite in the upper row leaves two rows of the same length, and the answer takes the last piece of the lower one, or if only one piece is left in each row, that single one below the poison. Each time the upper row is one longer than the lower one, and we know whom that is bad for.</p>
       <p>Give the bar endlessly many rows as well, and the first player wins again, with the mirror. Give it a third direction, a block that fills a corner of space and goes on for ever in three directions, and nobody knows who wins. Gale offered a prize for the answer.</p>
-      <p>Mathematicians have argued for more than a century about what it means that something exists. If you want to be <To id="dev.logic.objects.evidence.name-the-numbers">given the thing itself</To>, the theft leaves you with empty hands. You can always find a bite by working backwards from the end of the game, but that can take a long time. If it is enough for you to know that it is there, you know it now for all bars at once. In front of the chocolate both kinds of people have the same trouble. They are to begin, they can win, and they are looking for the bite.</p>
+      <p>Mathematicians have argued for more than a century about what it means that something exists. If you want to be <To id="dev.logic.objects.evidence.name-the-numbers">given the thing itself</To>, the theft leaves you with empty hands. On a finite bar with two pieces or more you can always find a bite by working backwards from the end of the game, but that can take a long time. If it is enough for you to know that it is there, you know it now for all these bars at once. In front of the chocolate both kinds of people have the same trouble. They are to begin, they can win, and they are looking for the bite.</p>
     </Story>
   );
 }

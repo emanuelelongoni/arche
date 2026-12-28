@@ -36,12 +36,30 @@ lemma stops {x : ℝ} (hx : 1 < x) {k : ℕ} (hk : cutoff x < k) :
   rw [Nat.primeCounting_eq_zero_iff.mpr (by omega)]
   simp
 
-#check Finset.sum_range_add
-#check tsum_eq_sum
-#check Real.tendsto_sqrt_atTop
-#check Real.sqrt_eq_rpow
-#check isLittleO_log_rpow_rpow_atTop
-#check tendsto_of_tendsto_of_tendsto_of_le_of_le'
-#check Real.rpow_le_rpow_of_exponent_le
+lemma parts {x : ℝ} (hx : 1 < x) :
+    weighted x - count x = count (√x) / 2 + tail x := by
+  unfold weighted
+  rw [tsum_eq_sum (s := range (2 + cutoff x)) (by
+    intro b hb; rw [mem_range] at hb; exact stops hx (by omega)),sum_range_add]
+  have e : ∀ i : ℕ, 2+i+1 = i+3 := by omega
+  simp only [e, ← tail]
+  norm_num [sum_range_succ,weight,sqrt_eq_rpow,tail]
+  ring
+
+lemma bounds {x : ℝ} (hx : 1 < x) :
+    0 ≤ tail x ∧ tail x ≤ log x / log 2 * x ^ (1/3 : ℝ) := by
+  have hp : 0 < x := by linarith
+  constructor
+  · exact sum_nonneg fun i _ => by unfold weight count; positivity
+  have a (i : ℕ) : weight x (i+3) ≤ x ^ (1/3 : ℝ) := by
+    have e : (3:ℝ) ≤ ↑(i+3 : ℕ) := by push_cast; linarith
+    exact (div_le_self (by unfold count; positivity) (by linarith : (1:ℝ) ≤ ↑(i+3 : ℕ))).trans
+      ((upper (by positivity)).trans (rpow_le_rpow_of_exponent_le hx.le
+        (one_div_le_one_div_of_le (by norm_num) e)))
+  calc
+    _ ≤ ∑ _i ∈ range (cutoff x), x ^ (1/3 : ℝ) := sum_le_sum (fun i _ => a i)
+    _ = (cutoff x : ℝ) * x ^ (1/3 : ℝ) := by simp
+    _ ≤ _ := mul_le_mul_of_nonneg_right
+      (Nat.floor_le (div_nonneg (log_pos hx).le (log_pos (by norm_num)).le)) (by positivity)
 end
 end Arche.Lessons.Astra.ClaimsDevNtOscillationLittlewoodNoTable2.Squares

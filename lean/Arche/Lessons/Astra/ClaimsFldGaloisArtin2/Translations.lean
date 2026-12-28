@@ -169,6 +169,10 @@ theorem benchComplex :
       · rfl
       · exact neg_zero
 
+theorem bench : (type_of% benchTranslations) ∧ (type_of% @benchEight) ∧
+    (type_of% benchComplex) :=
+  ⟨benchTranslations, @benchEight, benchComplex⟩
+
 end
 end Arche.Lessons.Astra.ClaimsFldGaloisArtin2.Translations
 

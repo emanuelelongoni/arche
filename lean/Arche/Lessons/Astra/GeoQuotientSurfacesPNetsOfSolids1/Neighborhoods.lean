@@ -1,5 +1,6 @@
 import Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.Insert
 import Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.FiniteOrbit
+import Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.Lift
 
 set_option autoImplicit false
 noncomputable section
@@ -107,6 +108,7 @@ lemma local_model (j : J) (V : Opens B) (hv : O.ρ (view j 0) ∈ V) :
     ∃ (U : Opens B) (d : U → Cyclic.Surface (n j)), (U : Set B) ⊆ V ∧
       IsOpenEmbedding d ∧ (∃ x : U, x.val = O.ρ (view j 0) ∧ (d x).val = 0) ∧
       (∀ y : U, O.q y.val = O.o ↔ (d y).val.1 = 0) ∧
+      (∀ y : U, ∃ p, y.val = O.ρ (view j p) ∧ d y = project (n j) p) ∧
       (∀ᶠ p in 𝓝 (0 : P), ∃ x : U, x.val = O.ρ (view j p) ∧ d x = project (n j) p) := by
   obtain ⟨W,hw,ha⟩ := shrink (view j 0) O.a
   let A := view j ⁻¹' (W : Set L) ∩ (O.ρ ∘ view j) ⁻¹' (V : Set B)
@@ -128,7 +130,7 @@ lemma local_model (j : J) (V : Opens B) (hv : O.ρ (view j 0) ∈ V) :
       exact ⟨k,ha k _ x.property.1 (by rw [h]; exact y.property.1),h⟩
     exact fun ⟨k,_,h⟩ => ⟨k,h⟩
   obtain ⟨d,hd,he⟩ := factor f g hf ho hg hp eq
-  refine ⟨⟨range f,ho.isOpen_range⟩,d,?_,hd,⟨⟨_,mem_range_self (⟨0,h0⟩ : A)⟩,rfl,?_⟩,?_,?_⟩
+  refine ⟨⟨range f,ho.isOpen_range⟩,d,?_,hd,⟨⟨_,mem_range_self (⟨0,h0⟩ : A)⟩,rfl,?_⟩,?_,?_,?_⟩
   · rintro _ ⟨x,rfl⟩; exact x.property.2
   · rw [he]
     change invariants (n j) 0 = 0
@@ -137,6 +139,8 @@ lemma local_model (j : J) (V : Opens B) (hv : O.ρ (view j 0) ∈ V) :
     rw [he]
     exact (O.zero (view j p.val)).trans ((H.axis j p.val).trans
       (pow_eq_zero_iff (show n j ≠ 0 by have := H.hn j; omega)).symm)
+  · rintro ⟨_,p,rfl⟩
+    exact ⟨p.val,rfl,he p⟩
   filter_upwards [hopen.mem_nhds h0] with x hx
   exact ⟨⟨_,mem_range_self (⟨x,hx⟩ : A)⟩,rfl,he _⟩
 
@@ -144,11 +148,12 @@ include H in
 theorem corners :
     ∃ D : Insert.Corners B Q J, D.n = n ∧ D.o = O.o ∧ D.q = O.q ∧
       (D.U none : Set B) = (range (fun j => O.ρ (view j 0)))ᶜ ∧
+      (∀ j (y : D.U (some j)), ∃ p, y.val = O.ρ (view j p) ∧ D.d j y = invariants (n j) p) ∧
       ∀ j, ∀ᶠ p in 𝓝 (0 : P), ∃ x : D.U (some j),
         x.val = O.ρ (view j p) ∧ D.d j x = invariants (n j) p := by
   let center : J → B := fun j => O.ρ (view j 0)
   obtain ⟨V,hV,dis⟩ := separate center H.distinct
-  choose U d sub emb origin axis near using
+  choose U d sub emb origin axis allp near using
     fun j => local_model O n view H j (V j) (hV j)
   let R : Opens B := ⟨(range center)ᶜ,(finite_range center).isClosed.isOpen_compl⟩
   let C : Option J → Opens B := fun i => Option.elim i R U
@@ -209,9 +214,14 @@ theorem corners :
     equation := fun j x => (d j x).property
     regular := he
     axis := axis }
-  refine ⟨D,rfl,rfl,rfl,rfl,?_⟩
+  refine ⟨D,rfl,rfl,rfl,rfl,?_,?_⟩
+  · intro j y
+    obtain ⟨p,hp,e⟩ := allp j y
+    exact ⟨p,hp,congrArg Subtype.val e⟩
   intro j
   filter_upwards [near j] with p hp
   obtain ⟨x,hx,e⟩ := hp
   exact ⟨x,hx,congrArg Subtype.val e⟩
+
+end Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.Neighborhoods
 

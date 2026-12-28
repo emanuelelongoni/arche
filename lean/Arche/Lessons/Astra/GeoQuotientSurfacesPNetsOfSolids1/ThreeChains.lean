@@ -424,7 +424,10 @@ lemma piece (i : I) : IsOpenEmbedding (P.inc i) := by
       · exact (h (congrArg Sigma.fst e')).elim
       · exact ⟨⟨y,hy,e'⟩,show P.base ⟨j,x⟩ ∈ P.regular from e' ▸ h'⟩
     · rintro ⟨⟨y,hy,e⟩,h'⟩
-      exact ⟨y,hy,Quotient.sound (Or.inr ⟨e, by change (P.f i y).1 ∈ P.regular; rw [show (P.f i y).1 = (P.f j x).1 from e]; exact h'⟩)⟩
+      refine ⟨y,hy,Quotient.sound (Or.inr ⟨e,?_⟩)⟩
+      change (P.f i y).1 ∈ P.regular
+      rw [show (P.f i y).1 = (P.f j x).1 from e]
+      exact h'
   rw [he]
   exact (P.opens i s hs).preimage (P.cont j)
 

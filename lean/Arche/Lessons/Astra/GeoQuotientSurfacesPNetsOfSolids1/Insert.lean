@@ -437,7 +437,9 @@ def chartMap (j : J) (i : ℕ) (p : D.plane j i) := D.inc j ⟨patch i p.val,p.p
 
 lemma open_chart (j : J) (i : ℕ) : IsOpenEmbedding (D.chartMap j i) :=
   (show IsOpenEmbedding (D.inc j) from D.glue.piece _).comp
-    ((((open_domain i).preimage (continuous_subtypeVal (p := fun z => z ∈ D.localY j))).isOpenEmbedding_subtypeVal).comp (D.patchHomeo j i).isOpenEmbedding)
+    ((IsOpen.isOpenEmbedding_subtypeVal ((open_domain i).preimage
+      (continuous_subtypeVal (p := fun z => z ∈ D.localY j)))).comp
+        (D.patchHomeo j i).isOpenEmbedding)
 
 lemma chart_cover (j : J) (z : D.localY j) :
     ∃ i < D.n j, D.inc j z ∈ range (D.chartMap j i) := by

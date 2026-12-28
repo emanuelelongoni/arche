@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { checkedText, inWords, isRead } from "../../lib/handwriting/lines";
 import { readHand } from "../../lib/study/handwriting";
 import { askReview, lastReview, type Refusal, type Review as Told } from "../../lib/study/review";
@@ -26,7 +26,7 @@ const WHY: Record<Refusal, string> = {
  * "answer:<id>", so the id must never change: that of the atom or reading, and "/" with a short
  * name where one of them asks several things or asks one with changing numbers.
  */
-export function Answer({ id, title, size = "proof", signs, question, name = "solution" }: { id: string; title: string; size?: Size; signs?: string[]; /** The question in words, only where it is made on the spot and cannot be found by its id. */ question?: string; name?: string }) {
+export function Answer({ id, title, size = "proof", signs, question, name = "solution", unfolded = false }: { id: string; title: string; size?: Size; signs?: string[]; /** The question in words, only where it is made on the spot and cannot be found by its id. */ question?: string; name?: string; /** Whether the field is in sight from the start. */ unfolded?: boolean }) {
   const [paper, change] = usePaper(`answer:${id}`, title);
   const page = usePathname();
   const [told, setTold] = useState("");
@@ -40,6 +40,8 @@ export function Answer({ id, title, size = "proof", signs, question, name = "sol
   const look = () => {
     if (reader && !open) void lastReview(id).then((r) => (setOpen(r.open), setReview((now) => now ?? r.review)), () => {});
   };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => void (unfolded && paper && look()), [unfolded, !paper]);
   const words = inWords(answer);
   const kept = `Your ${name} is kept.`;
   // What is typed can be reviewed without it, so handwriting never stands in the way.
@@ -72,7 +74,7 @@ export function Answer({ id, title, size = "proof", signs, question, name = "sol
     setAsked(false);
   };
   return (
-    <details className="answer" onToggle={(e) => e.currentTarget.open && look()}>
+    <details className="answer" open={unfolded || undefined} onToggle={(e) => e.currentTarget.open && look()}>
       <summary>{some ? `Your ${name}` : `Write your ${name}`}</summary>
       {paper && (
         <div data-study="">

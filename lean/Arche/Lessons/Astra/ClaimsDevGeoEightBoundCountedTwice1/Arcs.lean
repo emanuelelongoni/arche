@@ -139,7 +139,9 @@ private lemma variance (hl : 2 ≤ L) (a : ℝ) :
   have h := h₁.const_mul (2*a)
   simp_rw [show ∀ x : ℝ, (x-a)^2 = x^2 - 2*a*x + a^2 from fun x => by ring]
   refine ⟨(h₂.sub h).add (integrable_const _), ?_⟩
-  rw [integral_add (show Integrable (fun t => count p t ^ 2 - 2*a*count p t) from h₂.sub h) (integrable_const (a^2)), integral_sub h₂ h,
+  refine (integral_add (h₂.sub h) (integrable_const (a^2))).trans ?_
+  simp only [Pi.sub_apply]
+  rw [integral_sub h₂ h,
     e₂, integral_const_mul, e₁, integral_const, smul_eq_mul,
     Measure.real, AddCircle.measure_univ, ENNReal.toReal_ofReal hL.out.le]
 

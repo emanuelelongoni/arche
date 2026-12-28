@@ -125,7 +125,7 @@ lemma moments (hs : Bornology.IsBounded S) (hm : MeasurableSet S)
   refine ⟨hi, ?_, ?_⟩
   · have h := (unfoldCell Λ v r hs hm hf (fun _ => 1)
       (fun _ hu _ => integrableOn_const hu.measure_lt_top.ne) (by simp)).2
-    simpa [setIntegral_const, measureReal_ball] using h
+    simpa [setIntegral_const, Measure.addHaar_real_ball_center] using h
   · rw [he]
     refine Finset.sum_congr rfl fun l _ => ?_
     let s := ball (v l) (r/2)
@@ -139,6 +139,80 @@ lemma moments (hs : Bornology.IsBounded S) (hm : MeasurableSet S)
     refine tsum_congr fun x => ?_
     rw [add_comm x.val]
     exact overlap r _ _
+
+omit [DiscreteTopology Λ] [Countable Λ] in
+lemma packing
+    (sep : ∀ j l (x : Λ), j ≠ l ∨ x ≠ 0 → r ≤ dist (x.val + v j) (v l)) :
+    pairs Λ v r = N * volume.real (ball (0 : Space d) (r/2)) := by
+  classical
+  have off (j l : Fin N) (x : Λ) (h : j ≠ l ∨ x ≠ 0) :
+      lens r (x.val + v j - v l) = 0 := by
+    have hdist := sep j l x h
+    rw [dist_eq_norm] at hdist
+    have empty : ball (0 : Space d) (r/2) ∩ ball (x.val + v j - v l) (r/2) = ∅ := by
+      apply eq_empty_of_forall_notMem
+      rintro t ⟨ha,hb⟩
+      rw [mem_ball] at ha hb
+      have tr := dist_triangle (x.val + v j - v l) t 0
+      rw [dist_zero_right, dist_comm _ t] at tr
+      linarith
+    simp [lens, empty]
+  unfold pairs
+  calc
+    _ = ∑ _ : Fin N, volume.real (ball (0 : Space d) (r/2)) := by
+      refine Finset.sum_congr rfl fun l _ => ?_
+      rw [Finset.sum_eq_single l]
+      · rw [tsum_eq_single (0 : Λ) (fun x hx => off l l x (.inr hx))]
+        simp [lens]
+      · intro j _ hj
+        simp [fun x => off j l x (.inl hj)]
+      · simp
+    _ = _ := by simp
+
+lemma variance (hs : Bornology.IsBounded S) (hm : MeasurableSet S)
+    (hf : IsAddFundamentalDomain Λ S volume) (hd : 0 < volume.real S) :
+    (N * volume.real (ball (0 : Space d) (r/2))) ^ 2 / volume.real S ≤ pairs Λ v r := by
+  obtain ⟨hi, h1, h2⟩ := moments Λ v r hs hm hf
+  let a := (N * volume.real (ball (0 : Space d) (r/2))) / volume.real S
+  let g := count Λ v r
+  have hlin : Integrable (fun t => 2 * a * g t) (volume.restrict S) :=
+    (localCount Λ v r hs hm).integrable.const_mul _
+  have hc : Integrable (fun _ : Space d => a ^ 2) (volume.restrict S) :=
+    integrableOn_const hs.measure_lt_top.ne
+  have h : 0 ≤ ∫ t in S, (g t ^ 2 - 2 * a * g t) + a ^ 2 :=
+    integral_nonneg fun t => by change 0 ≤ g t ^ 2 - 2 * a * g t + a ^ 2; nlinarith [sq_nonneg (g t - a)]
+  have hh : Integrable (fun t => g t ^ 2 - 2 * a * g t) (volume.restrict S) := hi.integrable.sub hlin
+  rw [integral_add hh hc, integral_sub (f := fun t => g t ^ 2) hi.integrable hlin,
+    integral_const_mul, setIntegral_const, smul_eq_mul] at h
+  unfold g at h
+  rw [h1,h2] at h
+  unfold a at h
+  field_simp at h ⊢
+  nlinarith
+
+/-- The cell S determines the covolume. The integral can be taken on
+any fundamental domain U. Separation is indexed by the lattice translates
+so that two representatives cannot count the same centre twice. -/
+theorem m3 (hs : Bornology.IsBounded S) (hm : MeasurableSet S)
+    (hf : IsAddFundamentalDomain Λ S volume) (hd : 0 < volume.real S)
+    (U : Set (Space d)) (hu : IsAddFundamentalDomain Λ U volume) :
+    let D := volume.real S
+    let B := volume.real (ball (0 : Space d) (r/2))
+    pairs Λ v r = (∫ t in U, count Λ v r t ^ 2) ∧
+    (N * B) ^ 2 / D ≤ pairs Λ v r ∧
+    ((∀ j l (x : Λ), j ≠ l ∨ x ≠ 0 → r ≤ dist (x.val + v j) (v l)) →
+      pairs Λ v r = N * B ∧ N * B / D ≤ 1) := by
+  intro D B
+  have low := variance Λ v r hs hm hf hd
+  refine ⟨?_, low, fun h => ⟨packing Λ v r h, ?_⟩⟩
+  · rw [hu.setIntegral_eq hf (f := fun t => count Λ v r t ^ 2)
+      (fun x t => congrArg (fun z : ℝ => z ^ 2) (periodic Λ v r x t))]
+    exact (moments Λ v r hs hm hf).2.2.symm
+  · rw [packing Λ v r h, div_le_iff₀ hd] at low
+    rw [div_le_iff₀ hd, one_mul]
+    change ((N : ℝ) * B) ^ 2 ≤ N * B * D at low
+    change 0 < D at hd
+    nlinarith [sq_nonneg ((N : ℝ) * B - D)]
 
 end
 end Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice1.Balls

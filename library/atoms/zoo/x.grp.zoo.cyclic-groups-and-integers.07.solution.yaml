@@ -28,9 +28,16 @@ references:
 - tech.check-well-definedness
 annotations:
   technique_note:
-  - '[[tech.check-well-definedness]]: $x + y$ and $r_n(x + y)$ name the same element of $\mathbb{Z}/n$,
-    and the step that fails is the claim that $r_m$ gives the same output on both.'
+  - '[[tech.check-well-definedness]]: $x + y$ and $r_n(x + y)$ name the same element of $\mathbb{Z}/n$, and the
+    step that fails is the claim that $r_m$ gives the same output on both.'
   related_uses:
-  - The definition of the quotient group, [[grp.cosets.quotient-group]], where the sum of cosets must
-    not depend on the representatives; [[grp.zoo.cn-quotients.proof-reduce-modulo-the-index]]; [[grp.homs.quotient-universal-property]],
+  - The definition of the quotient group, [[grp.cosets.quotient-group]], where the sum of cosets must not depend
+    on the representatives; [[grp.zoo.cn-quotients.proof-reduce-modulo-the-index]]; [[grp.homs.quotient-universal-property]],
     where a map on $G$ passes to $G/N$ exactly when $N$ lies in its kernel.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B12.lean
+  declaration: Arche.Lessons.Sol.L8.B12.reduction_rule_flaw
+  scope: The counterexample n=3, m=2, the compatibility used in step 4, and that the rule is additive exactly when
+    m divides n for n at least 2 (every rule is additive for n=1). Step 3 is read as the inference about all integers
+    differing by a multiple of n, correct exactly when m divides n; the pointer to the kernel proof of the quotient
+    theorem is left out.

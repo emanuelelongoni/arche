@@ -6,7 +6,7 @@ export default function ChompStory() {
     <Story
       of="chomp"
       title="The stolen answer"
-      lead="A bar of chocolate, two players, one poisoned piece. A few lines prove that whoever begins can win, on every bar with two pieces or more. What they should eat first, the proof doesn’t say, and no short way to find it on every bar is known."
+      lead="A bar of chocolate, two players, one poisoned piece. A few lines prove that whoever begins can win, on every full, finite rectangle of two pieces or more. What they should eat first, the proof doesn’t say, and no short way to find it on every bar is known."
       sources={
         <p>
           The first bites in the pictures, and the two on the bars of eight by ten and six by thirteen, were found by going through all the shapes that can be left. The game, its inventors and what is known: <Source href="https://www.win.tue.nl/~aeb/games/chomp.html">Andries Brouwer’s page</Source>, <Source href="https://mathworld.wolfram.com/Chomp.html">MathWorld</Source> and <Source href="https://en.wikipedia.org/wiki/Chomp">Chomp</Source>. The bars with three rows: <Source href="https://arxiv.org/abs/2605.23837">Erez Sheiner, 2026</Source>. The board of hexagons, with Hein’s words: <Source href="https://en.wikipedia.org/wiki/Hex_(board_game)">Hex</Source>, <Source href="https://www.rand.org/content/dam/rand/pubs/documents/2015/D1164.pdf">Nash’s report</Source> and <Source href="https://webdocs.cs.ualberta.ca/~hayward/hex/">the solved boards</Source>. The argument and its history: <Source href="https://en.wikipedia.org/wiki/Strategy-stealing_argument">stealing a strategy</Source>. Ken Thompson: <Source href="https://en.wikipedia.org/wiki/Ken_Thompson">his life</Source>.
@@ -17,7 +17,7 @@ export default function ChompStory() {
 
       <OneBite />
 
-      <p>The mathematician David Gale published this in 1974, and Martin Gardner, who had told the readers of his column about it a year before, named it Chomp. You may have played a round above. If you began on a whole bar, the game was yours to win. If you let the page begin, it was the page’s. Whoever begins can win. This is so for every whole bar that has at least two pieces, with three rows or with three million.</p>
+      <p>The mathematician David Gale published this in 1974, and Martin Gardner, who had told the readers of his column about it a year before, named it Chomp. You may have played a round above. If you began on a whole bar, the game was yours to win. If you let the page begin, it was the page’s. Whoever begins can win. This is so for every full, finite rectangle of at least two pieces, with three rows or with three million.</p>
 
       <h3>Reading from the end</h3>
       <p>First, why must one of the two be able to win at all? Look at the end of the game. If only the poisoned piece is left, that is bad for whoever has the turn. Whoever takes the poison while there is something else to eat has lost at once, so leave such bites out. Now go backwards. A shape is good for whoever has the turn if some bite turns it into a bad one, for then the other player gets the bad one. If every bite leads to a good shape, it is bad.</p>
@@ -28,8 +28,8 @@ export default function ChompStory() {
       <p>That is a method too, for somebody with patience. A bar of eight rows of ten can be bitten into 43,757 shapes, counting the whole bar and the poisoned piece alone. A computer judges them all in a moment. With twenty rows of twenty there are more than a hundred thousand million.</p>
 
       <h3>A theft</h3>
-      <p>And yet one can say who wins on a bar with twenty rows of twenty, or of any size, without judging a single shape. Begin with the smallest bite there is: eat only the piece in the corner opposite to the poison. Then one of two things is true.</p>
-      <p>Perhaps what is left is bad for me. Then you have begun well, and you will win.</p>
+      <p>And yet one can say who wins on a bar with twenty rows of twenty, or of any such size, without judging a single shape. Begin with the smallest bite there is: eat only the piece in the corner opposite to the poison. Then one of two things is true.</p>
+      <p>Perhaps what is left is bad for me. Then you have begun well, and from here you can force a win.</p>
       <p>Or it is good for me. Then I have an answer, a bite that leaves you with a bad shape. But look at my answer. Wherever I bite, everything to the right and below goes with it, and this always includes the corner that you ate before. If the corner had still been there, my bite would have taken it, and the same shape would have been left. So you could have made my bite yourself, at the very beginning.</p>
 
       <Stolen />

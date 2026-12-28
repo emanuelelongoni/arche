@@ -14,14 +14,14 @@ def side (P Q : Point → ℝ) (p q : Point) : ℝ :=
 def curl (P Q : Point → ℝ) (z : Point) : ℝ :=
   fderiv ℝ Q z (1,0) - fderiv ℝ P z (0,1)
 
-def first (p : Point) := -(p.2 / 2)
-def second (p : Point) := p.1 / 2
+def first (p : Point) := -(p.2 * (2:ℝ)⁻¹)
+def second (p : Point) := p.1 * (2:ℝ)⁻¹
 
 lemma one (z : Point) : curl first second z = 1 := by
   have h₁ : HasFDerivAt first _ z :=
-    (((ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt (x := z)).div_const 2).neg
+    (((ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt (x := z)).mul_const (2:ℝ)⁻¹).neg
   have h₂ : HasFDerivAt second _ z :=
-    ((ContinuousLinearMap.fst ℝ ℝ ℝ).hasFDerivAt (x := z)).div_const 2
+    ((ContinuousLinearMap.fst ℝ ℝ ℝ).hasFDerivAt (x := z)).mul_const (2:ℝ)⁻¹
   rw [curl, h₁.fderiv, h₂.fderiv]
   norm_num
 

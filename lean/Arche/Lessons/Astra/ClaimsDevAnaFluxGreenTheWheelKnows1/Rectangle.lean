@@ -27,8 +27,9 @@ private theorem sides (hab : a ≤ b) (hcd : c ≤ d) (P D : ℝ × ℝ → ℝ)
     intervalIntegral.integral_of_le hab, ← integral_Icc_eq_integral_Ioc]
   apply setIntegral_congr_fun measurableSet_Icc
   intro x hx
+  dsimp only
   rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hcd]
-  apply intervalIntegral.integral_eq_sub_of_hasDerivAt
+  apply intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun t => P (x,t))
   · rw [uIcc_of_le hcd]
     exact hP x hx
   · apply ContinuousOn.intervalIntegrable
@@ -54,7 +55,7 @@ theorem green (hab : a ≤ b) (hcd : c ≤ d) (P Q Py Qx : ℝ × ℝ → ℝ)
     (cq.integrableOn_compact (isCompact_Icc.prod isCompact_Icc))
     (cp.integrableOn_compact (isCompact_Icc.prod isCompact_Icc)), hor, vert]
   unfold work
-  rw [intervalIntegral.integral_symm b a, intervalIntegral.integral_symm d c]
+  rw [intervalIntegral.integral_symm a b, intervalIntegral.integral_symm c d]
   simp only [Prod.swap_prod_mk]
   ring
 
@@ -69,5 +70,19 @@ theorem examples (a b c d : ℝ) :
   constructor
   · ring
   constructor <;> ring
+
+theorem certificate (hab : a ≤ b) (hcd : c ≤ d) (P Q Py Qx : ℝ × ℝ → ℝ)
+    (cp : ContinuousOn Py (Icc a b ×ˢ Icc c d))
+    (cq : ContinuousOn Qx (Icc a b ×ˢ Icc c d))
+    (hp : ∀ x ∈ Icc a b, ∀ y ∈ Icc c d, HasDerivAt (fun t => P (x,t)) (Py (x,y)) y)
+    (hq : ∀ y ∈ Icc c d, ∀ x ∈ Icc a b, HasDerivAt (fun t => Q (t,y)) (Qx (x,y)) x)
+    (px : ∀ y ∈ Icc c d, ∀ x ∈ Icc a b, DifferentiableAt ℝ (fun t => P (t,y)) x)
+    (qy : ∀ x ∈ Icc a b, ∀ y ∈ Icc c d, DifferentiableAt ℝ (fun t => Q (x,t)) y) :
+    (work a b c d P Q = ∫ z in Icc a b ×ˢ Icc c d, Qx z - Py z) ∧
+    work a b c d (fun _ => 0) (fun z => z.1) = (b-a)*(d-c) ∧
+    work a b c d (fun z => -z.2) (fun _ => 0) = (b-a)*(d-c) ∧
+    work a b c d (fun z => -z.2/2) (fun z => z.1/2) = (b-a)*(d-c) ∧
+    work a b c d (fun z => -z.2) (fun z => z.1) = 2*(b-a)*(d-c) :=
+  ⟨green hab hcd P Q Py Qx cp cq hp hq px qy, examples a b c d⟩
 
 end Arche.Lessons.Astra.ClaimsDevAnaFluxGreenTheWheelKnows1.Rectangle

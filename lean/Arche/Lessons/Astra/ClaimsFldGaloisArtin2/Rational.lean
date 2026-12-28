@@ -204,8 +204,8 @@ lemma count {a b : Aut} (ha : a X = 1-X) (hb : b X = 1/X)
   obtain ⟨σ,hs,_⟩ := even
   have h2 : orderOf a = 2 := by
     apply orderOf_eq_prime
-    · rw [sq, ← ia, inv_inv]
-      exact inv_mul_cancel _
+    · rw [sq]
+      simpa only [ia] using inv_mul_cancel a
     · intro h
       have e : X = 1-X := by rw [← ha, h]; rfl
       have e' := congrArg σ e
@@ -226,8 +226,8 @@ lemma count {a b : Aut} (ha : a X = 1-X) (hb : b X = 1/X)
           field_simp [xm]; ring]
         simp only [one_div, inv_div]
         field_simp [x0]
-      rw [pow_succ, h, ← ib, ← ia, inv_inv, inv_inv]
-      simp
+      rw [pow_succ, h]
+      simpa only [mul_inv_rev, ia, ib] using inv_mul_cancel (a*b)
     · intro h
       have e : a = b := by rw [← mul_inv_eq_one, ib]; exact h
       have t := ha.symm.trans ((congrArg (fun τ : Aut => τ X) e).trans hb)
@@ -241,6 +241,28 @@ lemma count {a b : Aut} (ha : a X = 1-X) (hb : b X = 1/X)
   rw [h3] at d₃
   change Nat.card G = 6
   omega
+
+/-- The two generators produce exactly the six displayed substitutions.
+The fixed-field theorem now applies to this actual subgroup. -/
+theorem six :
+    ∃ a b : Aut, a X = 1-X ∧ b X = 1/X ∧
+      let G := Subgroup.closure ({a,b} : Set Aut)
+      Nat.card G = 6 ∧
+      (fun σ : Aut => σ X) '' (G : Set Aut) =
+        {X, 1-X, 1/X, 1/(1-X), (X-1)/X, X/(X-1)} ∧
+      ∀ σ ∈ G, σ ((X^2-X+1)^3 / (X^2*(X-1)^2)) = (X^2-X+1)^3 / (X^2*(X-1)^2) := by
+  obtain ⟨a,b,ha,hb,ia,ib⟩ := generators
+  have he := elements ha hb ia ib
+  have hc := count ha hb ia ib
+  refine ⟨a, b, ha, hb, hc, he, ?_⟩
+  let G := Subgroup.closure ({a,b} : Set Aut)
+  have hf : fixedField G = ℝ⟮j X⟯ := by
+    apply Galois.SixFunctions.fixed G hc
+    intro σ hσ
+    change σ X ∈ images
+    rw [← he]
+    exact ⟨σ, hσ, rfl⟩
+  exact (mem_fixedField_iff G (j X)).mp (by rw [hf]; exact mem_adjoin_simple_self _ _)
 
 end
 end Arche.Lessons.Astra.ClaimsFldGaloisArtin2.Rational

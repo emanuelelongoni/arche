@@ -190,3 +190,9 @@ def test_a_plain_link_to_a_reading_that_is_held_back_is_shown_as_to_come():
     target = Commit("new", {READING.format("dev.x"): "See [this](/read/dev.y#part).", READING.format("dev.w"): "Shows `dev.y`.", READING.format("dev.y"): ""})
     made = Commit("made", {p: target.files[p] for p in (READING.format("dev.x"), READING.format("dev.w"))})
     assert release_tree.wants(made, target, {"reading:dev.w": "", "reading:dev.x": ""}) == (["reading:dev.w: dev.y"], {"dev.y": ["reading:dev.x"]})
+
+
+def test_so_is_a_link_to_a_treatise():
+    page, there = "library/subjects/groups.md", "library/treatises/table.md"
+    target = Commit("new", {page: "[This](/treatise/table) begins here.", there: ""})
+    assert release_tree.wants(Commit("made", {page: target.files[page]}), target, {"subject:groups": ""}) == ([], {"treatise table": ["subject:groups"]})

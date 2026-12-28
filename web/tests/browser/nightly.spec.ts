@@ -1,8 +1,10 @@
 import { execFile } from "node:child_process";
 import { writeFile } from "node:fs/promises";
+import { request as httpRequest } from "node:http";
 import { promisify } from "node:util";
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
+import { VERSION } from "../../lib/study/backup";
 import { board, device, drawn, settled, signIn, write } from "./account";
 
 const NEON = "http://localhost:3178";
@@ -93,4 +95,32 @@ for (const who of ["leaving", "stale"])
     for (const table of ["study_readers", "study_papers", "study_reviews", "study_handwriting"]) expect(await sql(`select count(*) from ${table} where reader = $1`, [`user-${who}`])).toEqual([["0"]]);
     expect(await sql(`select count(*) from neon_auth."user" where id = $1`, [`user-${who}`])).toEqual([["0"]]);
     expect(await pad.evaluate(async () => (await indexedDB.databases()).map((d) => d.name).filter((n) => n !== "arche-study"))).toEqual([]);
+  });
+
+const TABLES = ["study_readers", "study_papers", "study_reviews", "study_handwriting"];
+const rowsOf = async (who: string) => Promise.all(TABLES.map(async (t) => Number((await sql(`select count(*) from ${t} where reader = $1`, [who]))[0][0])));
+for (const when of ["while it is on its way", "from a device that has not heard of it"])
+  test(`nothing is added to an account that is deleted: ${when}`, async ({ browser, baseURL }) => {
+    const name = when.startsWith("while") ? "midway" : "elsewhere";
+    const pad = await device(browser);
+    await signIn(pad, name);
+    await board(pad);
+    await settled(pad);
+    const [id, body] = (await sql("select id, body::text from study_papers where reader = $1 and body is not null limit 1", [`user-${name}`]))[0];
+    const question = gzipSync(JSON.stringify({ reader: `user-${name}`, form: VERSION, since: 0, life: 0, send: [{ id, version: 0, paper: JSON.parse(body) }] }));
+    const cookie = (await pad.context().cookies()).map((c) => `${c.name}=${c.value}`).join("; ");
+    // The head of the request is enough for the sign-in check. The rest follows when the account is gone.
+    let status = 0;
+    const post = httpRequest(`${baseURL}/api/papers`, { method: "POST", headers: { cookie, "content-type": "application/octet-stream", "transfer-encoding": "chunked" } });
+    const answered = new Promise<void>((done, failed) => post.on("error", failed).on("response", (r) => ((status = r.statusCode!), r.resume().on("end", done))));
+    if (name === "midway") {
+      post.write(question.subarray(0, 10));
+      await pad.waitForTimeout(700);
+    }
+    const gone = await pad.evaluate((who) => fetch(`/api/account?reader=${who}`, { method: "DELETE" }).then((r) => r.status), `user-${name}`);
+    expect(gone).toBe(200);
+    post.end(name === "midway" ? question.subarray(10) : question);
+    await answered;
+    expect(status).toBe(401);
+    expect(await rowsOf(`user-${name}`)).toEqual([0, 0, 0, 0]);
   });

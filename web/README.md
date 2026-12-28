@@ -131,7 +131,7 @@ Reading needs no account. Someone who signs in, with a code sent to their email,
 - A browser may end a page before the database has stored the last words. `store.ts` therefore also lays them in localStorage as the page goes (`…:left:<id>`), and takes them up when it next opens the database.
 - `lib/account/server.ts` holds the sign-in (Neon Auth) and the database, and makes the tables at the first use. Without its settings the site works as before, without accounts. Limits: 100 million characters for each account, and about 4 MB, compressed, for one record.
 - `tests/browser/neon.mjs` stands in for Neon in the tests, with a real Postgres (PGlite) behind the real server code. Neon's own sign-in and emails are not tested.
-- **Deleting an account** (`DELETE /api/account`) takes away all rows of the reader and then the address. Neon's own way of doing the last step is tried first; where it refuses, the row goes from its table `neon_auth."user"`. Both were tested only with the stand-in.
+- **Deleting an account** (`DELETE /api/account`) takes away all rows of the reader and then the address. Neon's own way of doing the last step is tried first; where it refuses, the row goes from its table `neon_auth."user"`. Both were tested only with the stand-in. Then the rows are taken away once more, since a request can have passed the sign-in check before. So whoever adds a row for a reader does it with `staying` and `exists` (`lib/account/server.ts`): not without the account, and not while it is being deleted.
 
 ### Reports, the notice, the foot
 

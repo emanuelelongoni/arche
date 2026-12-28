@@ -1,0 +1,167 @@
+owner: dev.nt.class-one.nine.five-places
+piles:
+- name: symmetry
+  title: Shapes and symmetries
+  show: 2
+  place: after the section on the symmetry that tears the plane
+  note: '*Ask for the shape, not for the points.* Two lattices may have very different points and still the same number. A symmetry acts on that number, and on equations, but not on the points.'
+  items:
+  - id: dev.nt.class-one.nine.five-places/same-number
+    marks: {purpose: tell-the-shape-of-a-lattice, capability: recognise, about: [nt.class-one.lattices], needs: [complex-numbers], world: lattices in the plane,
+      load: 2, belief: Lattices with different bases have different numbers j.}
+    form: choice
+    many: true
+    question: The number $j$ of a lattice is the same for two lattices exactly if one of them becomes the other by turning and
+      stretching. Which of these lattices have the same $j$ as the lattice of all $x + yi$ with integers $x$ and $y$?
+    options:
+    - all $2x + 2yi$
+    - all $x + 2yi$
+    - all $x(1 + i) + y(1 - i)$
+    - all $x + y(5 + i)$
+    notes:
+    - ''
+    - How many shortest points other than $0$ are there?
+    - ''
+    - Is $i$ one of these points?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The first is the lattice stretched by $2$. The third is the lattice multiplied by $1 + i$, since $(1 + i)i = -(1 -
+      i)$. The fourth contains $1$ and $5 + i - 5 = i$, so it is the lattice itself. In the second one there are two shortest
+      points other than $0$, namely $1$ and $-1$. In the square lattice there are four. So their shapes are different.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.class-one.nine.five-places/no-number-outside
+    marks: {purpose: tell-the-shape-of-a-lattice, capability: recognise, about: [nt.ideals.classes], needs: [], world: the root of minus five,
+      load: 2, belief: A complex number outside the ring might still turn the ring into an ideal that has no single generator.}
+    form: yesno
+    question: Let $R$ be the ring of all $a + b\sqrt{-5}$ with integers $a$ and $b$, and let $I$ be the ideal of all $2x + (1 + \sqrt{-5})y$
+      with $x$ and $y$ in $R$. Is there a complex number $\alpha$ such that $I$ consists of all $\alpha r$ with $r$ in $R$?
+    answer: false
+    explanation: For $r = 1$ we see that $\alpha$ would lie in $I$, so $\alpha = a + b\sqrt{-5}$. As $2$ and $1 + \sqrt{-5}$ are multiples of $\alpha$, the norm
+      $a^2 + 5b^2$ divides $4$ and $6$. So it is $1$ or $2$. It is never $2$. If it were $1$, then $I$ would be all of $R$. But $a + b$ is even for every element
+      $a + b\sqrt{-5}$ of $I$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.class-one.nine.five-places/what-travels
+    marks: {purpose: apply-an-automorphism-to-an-equation, capability: apply, about: [nt.class-one.conjugate], needs: [], world: lattices with algebraic g2 and g3,
+      load: 3, belief: A symmetry of the algebraic numbers leaves every lattice as it is or tells nothing about the new one.}
+    form: choice
+    many: true
+    question: Let $\Lambda$ be a lattice with algebraic numbers $g_2$ and $g_3$ and with $i\Lambda = \Lambda$. Let $\sigma$ be an automorphism of the field of
+      algebraic numbers, and $\Lambda^\sigma$ the lattice whose two numbers are $\sigma(g_2)$ and $\sigma(g_3)$. What holds for every such $\Lambda$ and $\sigma$?
+    options:
+    - $\Lambda^\sigma = \Lambda$
+    - $i\Lambda^\sigma = \Lambda^\sigma$
+    - $\Lambda^\sigma = \mu\Lambda$ for some complex number $\mu$
+    - $g_3 = 0$, and also the second number of $\Lambda^\sigma$ is $0$
+    notes:
+    - Take $g_2 = \sqrt2$.
+    - ''
+    - ''
+    - ''
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: The multiplications travel along, so $\sigma(i)\Lambda^\sigma$ is contained in $\Lambda^\sigma$, and $\sigma(i)$ is $i$ or $-i$. Applying it
+      twice one sees that $i\Lambda^\sigma$ is all of $\Lambda^\sigma$. As $g_3(i\Lambda) = i^{-6}g_3(\Lambda) = -g_3(\Lambda)$, we have $g_3 = 0$. So both lattices have $j = 1728$, and the same
+      shape. But for $g_2 = \sqrt2$ and $\sigma(\sqrt2) = -\sqrt2$ the two numbers differ, and so do the lattices.
+    lean:
+      scope: To be written.
+      status: open
+- name: thirds
+  title: Multiply the thirds
+  show: 1
+  place: after the section on points of order three
+  note: '*Calculate modulo the lattice.* A point is not changed if a point of the lattice is added to it, and a point and its negative carry the same value.'
+  items:
+  - id: dev.nt.class-one.nine.five-places/couples-of-nineteen
+    marks: {purpose: calculate-with-points-of-finite-order, capability: apply, about: [nt.class-one.cube, nt.class-one.torsion], needs: [], world: the root of minus nineteen,
+      load: 2, belief: Multiplication by the root of minus p moves the four values in a circle.}
+    form: numbers
+    question: Let $\delta = \sqrt{-19}$ and let $\mathcal O$ be the ring of integers of $\mathbb Q(\delta)$. Let $z_1 = \frac13$, $z_2 = \frac\delta3$, $z_3 = \frac{1 + \delta}3$ and $z_4 = \frac{1 - \delta}3$.
+      Up to elements of $\mathcal O$ and up to the sign, each point $z \notin \mathcal O$ with $3z \in \mathcal O$ is exactly one of these four. For each $k$ find the number $m$ for which $\delta z_k$ is $z_m$ in this sense.
+    rows:
+    - $k = 1$
+    - $k = 2$
+    - $k = 3$
+    - $k = 4$
+    answer:
+    - 2
+    - 1
+    - 4
+    - 3
+    explanation: Clearly $\delta z_1 = z_2$. Next $\delta z_2 = -\frac{19}3 = -z_1 - 6$, and $\delta z_3 = \frac{\delta - 19}3 = -z_4 - 6$, and $\delta z_4 = \frac{\delta + 19}3
+      = z_3 + 6$. So the couples are $z_1, z_2$ and $z_3, z_4$.
+    lean:
+      scope: To be written.
+      status: open
+- name: places
+  title: Count the places
+  show: 2
+  place: after the section on the five places
+  note: '*A bound and a list.* If a proof only says that there are at most so many, it needs examples to finish. Ask which half of the work each of them does.'
+  items:
+  - id: dev.nt.class-one.nine.five-places/fifteenth-power
+    marks: {purpose: join-two-powers, capability: apply, about: [nt.class-one.nine], needs: [], world: a field, load: 2, belief: A third power that is also a
+        fifth power need not be a fifteenth power in the same field.}
+    form: numbers
+    question: In a field let $t \ne 0$ be both a third power and a fifth power, $t = w^3 = s^5$. Find the smallest positive integers $m$ and $n$ such that
+      $x = \dfrac{w^m}{s^n}$ satisfies $x^{15} = t$ for all such $s$, $w$ and $t$ in every field.
+    rows:
+    - $m$
+    - $n$
+    answer:
+    - 2
+    - 3
+    explanation: We have $w^{15} = t^5$ and $s^{15} = t^3$. So $x^{15} = t^{5m - 3n}$. This is $t$ for all $t$ exactly if $5m - 3n = 1$. The smallest solution
+      with positive integers is $m = 2$, $n = 3$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.class-one.nine.five-places/two-more-chairs
+    marks: {purpose: say-what-a-count-proves, capability: explain, about: [nt.class-one.nine], needs: [], world: the class number one, load: 2, belief: Every
+        solution of the equation in integers belongs to a ring.}
+    form: choice
+    many: true
+    question: Call a prime $p > 3$ with the remainder $3$ on division by $8$ *good* if every ideal in the ring of integers of $\mathbb Q(\sqrt{-p})$ consists of the
+      multiples of one element. Suppose that somebody had shown only this. Each good $p$ belongs to one of seven numbers, and different $p$ to different numbers. Suppose also that five good primes are known. What
+      follows from this alone?
+    options:
+    - There are at most two good primes beside the five.
+    - There are exactly seven good primes.
+    - There are only finitely many good primes.
+    - The two other numbers belong to no good prime.
+    notes:
+    - ''
+    - Must each of the seven numbers be used?
+    - ''
+    - Could one of them belong to a prime that nobody has found?
+    answer:
+    - 0
+    - 2
+    explanation: There are at most seven good primes, so at most two are unknown. Nothing says that each number belongs to a prime, and nothing says that the two other
+      numbers do not. In the real proof there are exactly five numbers for the five primes, and so the question does not come up.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.class-one.nine.five-places/read-off-j
+    marks: {purpose: say-what-a-count-proves, capability: apply, about: [nt.class-one.near-integer, nt.modforms.j-size], needs: [], world: the root of minus forty-three,
+      load: 2, belief: The integer next to the power of e is itself the number j.}
+    form: numbers
+    question: For the ring $\mathcal O$ of integers of $\mathbb Q(\sqrt{-43})$ the number $j(\mathcal O)$ is the cube of an integer $\gamma$, and it differs from $744 - e^{\pi\sqrt{43}}$ by less
+      than $0.001$. A calculator gives $e^{\pi\sqrt{43}} = 884736743.9998$, rounded to four places. Find both numbers.
+    rows:
+    - $j(\mathcal O)$
+    - $\gamma$
+    answer:
+    - -884736000
+    - -960
+    explanation: The number $744 - e^{\pi\sqrt{43}}$ is $-884735999.9998$, and the integer next to it is $-884736000$. This is $-960^3$, since $96^3 = 884736$.
+    lean:
+      scope: To be written.
+      status: open

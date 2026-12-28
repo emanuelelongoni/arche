@@ -39,6 +39,10 @@ Outside the cluster: `nt.modforms.j-size` (the coefficients of j are not negativ
 
 Problems: `x.nt.class-one.rounding` (find a value of j by rounding) and `x.nt.class-one.without-the-cube` (why the proof needs that j is a cube: without it the curve has infinitely many integer points).
 
+## The reading
+
+`dev.nt.class-one.nine.five-places`, "Why does the list end at 163?", a tangent of the inquiry `diophantine`. The reader takes a prime p, sees the shapes of the ideals and the number j of each, and later looks for the integer points on the last curve. It has six claims of its own and seven drills.
+
 ## Where to look first
 
 - `nt.class-one.fourth-power`, Steps 4 to 6: the signs. This is the place that corresponds to the part of Heegner's paper that was doubted. The usual proofs take it from Weber's functions. The argument here uses only the points of order 8, and I know of no source for it in this form.

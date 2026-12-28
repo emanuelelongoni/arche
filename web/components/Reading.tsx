@@ -106,7 +106,7 @@ export function Reading({ blocks, id, page }: { blocks: Block[]; id?: string; pa
               <section key={i} className="write" id={b.name}>
                 {b.title && <h3 dangerouslySetInnerHTML={{ __html: b.title }} />}
                 <Html html={b.html} />
-                <Answer id={b.id} title={b.plain} size={b.size} signs={signsIn(b.signs)} name={b.size === "line" ? "guess" : "answer"} />
+                <Answer id={b.id} title={b.plain} size={b.size} signs={signsIn(b.signs)} name={b.size !== "line" ? "answer" : b.plain === "Your question" ? "question" : "guess"} />
                 {b.hints.map((h, j) => (
                   <details key={j}>
                     <summary>{j ? "Another hint" : "A hint"}</summary>

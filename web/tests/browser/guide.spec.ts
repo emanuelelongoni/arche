@@ -31,3 +31,16 @@ test("the table of runs marks what was tried, and changes with the step", async 
   await own.getByRole("button", { name: "1", exact: true }).first().click();
   await expect(own.locator("[data-none]")).toHaveText(["1", "2", "4", "8", "16", "32"]);
 });
+
+test("on a phone every number of the table stays in its ring", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/guide/a-question-of-your-own");
+  const last = page.locator(".runs").nth(1).getByRole("button", { name: "100", exact: true });
+  const [ring, digits] = await last.evaluate((b) => {
+    const r = document.createRange();
+    r.selectNodeContents(b);
+    return [b.getBoundingClientRect(), r.getBoundingClientRect()].map(({ width, height }) => ({ width, height }));
+  });
+  expect(digits.width).toBeLessThan(ring.width);
+  expect(digits.height).toBeLessThan(ring.height);
+});

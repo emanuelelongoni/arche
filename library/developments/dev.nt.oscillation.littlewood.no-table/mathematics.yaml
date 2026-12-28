@@ -7,8 +7,10 @@
     Then the limit for T to infinity of the sum over the zeros with 0 < gamma <= T, with multiplicity, of (2/|rho|) cos(gamma ln x - arg rho) exists for every x >= 2,
     and (pi_0(x) - li(x)) ln x / sqrt x + 1 + this limit tends to 0 for x to infinity.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevNtOscillationLittlewoodNoTable1/Primes.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevNtOscillationLittlewoodNoTable1.Primes.certificate
+    scope: "Full RH claim for the midpoint of the one-sided prime counts. Includes the principal value limit for TauCeti.Real.li. Integrates the finite explicit formula at height x^4, using TauCeti.LFunctions.zetaZeroMult zero multiplicities (identified with analytic orders) for the inverse-square majorant."
 - id: m2
   place: 'The section "In step at the start", with the margin note on before and after'
   claim: >-
@@ -17,27 +19,35 @@
     (b/s) times the sum over all rho of s/(rho (s - rho)) for T to infinity. For every K there are T and v > 0 with S_T(v) > K, and there are T and v < 0 with S_T(v) < -K.
     Moreover S_T(v) + S_T(-v) is the sum over the same zeros of 2 cos(gamma v)/|rho|^2.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevNtOscillationLittlewoodNoTable1/Laplace.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevNtOscillationLittlewoodNoTable1.Laplace.certificate
+    scope: "Full integral limit with absolute convergence, mirror identity, and both excursions with the same T and opposite v. Identifies the divisor support of TauCeti.LFunctions.zetaEntireCompletion with the strip zeros, weighted by their zeta orders. Uses the partial fractions of its logarithmic derivative."
 - id: m3
   place: 'The section "What they did once they do again" and its pause'
   claim: >-
     Let gamma_1, ..., gamma_k be real numbers, Q >= 1 an integer and h > 0. There is an integer n with 1 <= n <= Q^k such that for w = nh every gamma_j w differs from an integer multiple of 2 pi
     by less than 2 pi/Q. For real a_j and phi_j and S(u) = sum of a_j cos(gamma_j u - phi_j) one then has |S(w + v) - S(v)| <= (2 pi/Q) times the sum of the |a_j|, for all real v.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevNtOscillationLittlewoodNoTable1/Return.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevNtOscillationLittlewoodNoTable1.Return.certificate
+    scope: "All k including zero, simultaneous return with a uniform bound for every choice of amplitudes, phases and time."
 - id: m4
   place: 'The section "A listener who hears only the low notes"'
   claim: >-
     For an integer N >= 1 and real alpha and u, (1/N) |sum over 0 <= j < N of e^(i j alpha u)|^2 equals the sum over all integers n with |n| < N of (1 - |n|/N) e^(i n alpha u).
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevNtOscillationLittlewoodNoTable1/Fejer.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevNtOscillationLittlewoodNoTable1.Fejer.certificate
+    scope: "Full identity via the count of pairs with each difference."
 - id: m5
   place: 'The problem "Waves without a constant"'
   claim: >-
     Let h(u) be a finite sum of terms a_j cos(gamma_j u - phi_j) with real a_j, phi_j and gamma_j > 0. If there is u_0 with h(u) >= 0 for all u >= u_0, then h(u) = 0 for all real u.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevNtOscillationLittlewoodNoTable1/Waves.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevNtOscillationLittlewoodNoTable1.Waves.certificate
+    scope: "All finite sums including repeated frequencies, by successive averages half a period apart."

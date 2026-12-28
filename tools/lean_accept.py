@@ -11,7 +11,9 @@ for one that stands in no file of ours `asked#<name>`.
     python3 tools/lean_accept.py build/lean-lists/V10.txt --attach V10 check, attach, and import the files
 
 The check builds the modules, refuses `sorry` and its relatives, and asks Lean which axioms each
-declaration uses. It cannot see whether a theorem says what the atom says: read that yourself.
+declaration uses. A certificate that leans on an outside library is exported and checked again from nothing by every
+kernel that comes with Lean (tools/lean_outside.py). It cannot see whether a theorem says what the atom
+says: read that yourself, and the definitions of a library that it lists.
 `--attach` writes the certificates into the atoms and the imports into lean/Arche/Lessons/Index/<ticket>.lean,
 which lean/Arche/Lessons.lean already imports. So two tickets never change the same file.
 """
@@ -25,12 +27,14 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lean_outside  # noqa: E402
 from lean_repeats import repeats  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LEAN = ROOT / "lean"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-FORBIDDEN = ("sorry", "admit", "native_decide", "axiom", "unsafe", "implemented_by", "opaque")
+FORBIDDEN = ("sorry", "admit", "native_decide", "axiom", "unsafe", "implemented_by", "opaque",
+             "skipKernelTC", "addDecl")
 
 
 def rows(paths: list[Path]) -> list[list[str]]:
@@ -104,7 +108,11 @@ def problems(certificates: list[list[str]], named: frozenset[str] = frozenset())
     answers = len(re.findall(r"depends on axioms|does not depend on any axioms", out))
     if any(r.returncode for r in parts) or answers != len(certificates):
         return [f"{answers} of {len(certificates)} declarations found", out[-2000:]]
-    return [f"axiom {a}" for a in sorted(used - ALLOWED - named)]
+    bad = [f"axiom {a}" for a in sorted(used - ALLOWED - named)]
+    if not bad and not named:  # a named axiom is the subject of its atom, and the check would refuse it
+        bad, notes = lean_outside.problems(LEAN, [(module(r[1]), r[2]) for r in certificates])
+        print(*notes, sep="\n", end="\n" if notes else "")
+    return bad
 
 
 def enter(text: str, claim: str, path: str, declaration: str, scope: str) -> str:

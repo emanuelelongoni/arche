@@ -11,7 +11,7 @@ export interface ReadingIn {
 }
 export interface InquiryIn extends Unit {
   id: string;
-  /** Only a designed inquiry has a short name. */
+  /** Only an inquiry that is designed or written has a short name. */
   title: string | null;
   question: string;
   readings: ReadingIn[];

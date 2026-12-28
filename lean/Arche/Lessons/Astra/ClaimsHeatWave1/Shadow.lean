@@ -65,7 +65,7 @@ lemma lift {z : ℂ} (hz : ‖z‖ < 1) (t : ℝ) : w (φ z t) = second z (w t) 
     rw [← one_div, eq_div_iff h₀, mul_comm, mul_conj, normSq_eq_norm_sq, norm_w]
     simp
   have e (v : ℂ) : 2 * (v.im : ℂ) * I = v - conj v := by
-    apply Complex.ext <;> simp <;> ring
+    apply Complex.ext <;> simp; ring
   unfold φ
   rw [w, ofReal_add, ofReal_add, ofReal_mul, ofReal_ofNat, add_mul, add_mul, exp_add,
     exp_add, exp_pi_mul_I, e, exp_sub, exp_conj, exp_log (slitPlane_ne_zero (slit hz t))]
@@ -73,7 +73,7 @@ lemma lift {z : ℂ} (hz : ‖z‖ < 1) (t : ℝ) : w (φ z t) = second z (w t) 
   rw [L, map_sub, map_one, map_div₀, hu, div_inv_eq_mul, second]
   have hd := den_ne hz (norm_w t)
   field_simp
-  <;> ring
+  ring
 
 lemma kernel {z u : ℂ} (hu : ‖u‖ = 1) : P z u = poissonKernel 0 z u := by
   simp [P, poissonKernel_def, hu]
@@ -82,17 +82,20 @@ lemma derivLift {z : ℂ} (hz : ‖z‖ < 1) (t : ℝ) : HasDerivAt (φ z) (P z 
   have h₀ : w t ≠ 0 := by simp [w]
   have h₁ := ne hz (norm_w t)
   have dw : HasDerivAt w (w t * I) t := by
-    simpa [w] using ((ofRealCLM.hasDerivAt (x := t)).mul_const I).cexp
+    simpa [w] using! ((ofRealCLM.hasDerivAt (x := t)).mul_const I).cexp
   have dl : HasDerivAt (fun s => log (L z s)) (I * (z/(w t-z))) t := by
     have d := (((hasDerivAt_const t z).div dw h₀).const_sub (1 : ℂ)).clog_real (slit hz t)
     convert d using 1
+    · rfl
+    simp only [Pi.div_apply]
     rw [show 1 - z / w t = (w t-z)/w t by field_simp]
     field_simp
-    <;> ring
+    ring
   have di : HasDerivAt (fun s => (log (L z s)).im) (I * (z/(w t-z))).im t :=
     imCLM.hasFDerivAt.comp_hasDerivAt t dl
   have he : (w t+z)/(w t-z) = 1+2*(z/(w t-z)) := by field_simp; ring
   convert ((hasDerivAt_id' t).add_const π).add (di.const_mul 2) using 1
+  · rfl
   rw [kernel (norm_w t), poissonKernel_eq_re_herglotzRieszKernel, Function.comp_apply,
     herglotzRieszKernel_def, sub_zero, sub_zero, he]
   simp
@@ -101,8 +104,7 @@ lemma cont {z : ℂ} (hz : ‖z‖ < 1) : Continuous (fun t => P z (w t)) := by
   unfold P
   apply Continuous.div
   · fun_prop
-  · unfold w
-    fun_prop
+  · exact ((show Continuous w by unfold w; fun_prop).sub continuous_const).norm.pow 2
   · exact fun t => pow_ne_zero 2 (norm_ne_zero_iff.mpr (ne hz (norm_w t)))
 
 theorem certificate {z : ℂ} (hz : ‖z‖ < 1) {a b : ℝ} (hab : a < b) (hba : b < a + 2*π) :

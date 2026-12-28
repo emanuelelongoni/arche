@@ -3,6 +3,7 @@
 
     python3 tools/release.py draw --name NAME --n 7 TEXTS.txt    draw by lot what the owner reads of a batch
     python3 tools/release.py prepare --target REF --yes FILE     make the commit of a release, with the approved texts only
+    python3 tools/release.py groups --target REF                 what a release could bring besides texts, in groups, as JSON
     python3 tools/release.py log --release SHA --yes FILE        write a release into the log, after `online` has moved
     python3 tools/release.py show TEXT                           every publication of one text, with the command for its changes
     python3 tools/release.py check                               whether the log is whole and agrees with `online`
@@ -144,6 +145,25 @@ def only_linked(old, new, unit):
     return without_links(was) == without_links(now, {r["id"] for r in was.get("readings") or []})
 
 
+def group_lines(old, new, yes, by_hand=()):
+    """(groups of a release for its line in the log, what stands in its way). /next and the plan leave out what is not there,
+    so their mark is not that of the approved group; without a yes they only name what came. `by_hand`: files repaired in the release."""
+    import release_tree as tree
+    before, after = tree.listing(old.sha), tree.listing(new.sha)
+    out, wrong = [], []
+    for name, found in tree.grouped(before, after, after).items():
+        told, how, way, why = yes.get(name, (None, None, None, None))
+        adapted = name in ("site:plan", "site:next")
+        rest = {p: x for p, x in found.items() if p not in by_hand}
+        if not adapted and rest and told is None:
+            wrong.append(f"{name}: goes online without a yes, {len(rest)} files, for example {min(rest)}")
+        elif not adapted and told and tree.mark(found) != told and not set(found) & set(by_hand):
+            wrong.append(f"{name}: the yes was for {told}, this is {tree.mark(found)}")
+        else:
+            out.append({"group": name, "mark": tree.mark(found), "yes": told, "files": len(found), "approved": how or "linked", "route": way or "automatic"})
+    return out, wrong
+
+
 def release_lines(old, new, at, title, yes, read, look=lambda unit: []):
     """The lines of one release, or a list of what stands in its way: a text that changes without the owner's yes."""
     before, after, lines, wrong = versions(old), versions(new), [], []
@@ -177,10 +197,14 @@ def command_log(args):
     title = astra.git("log", "-1", "--format=%s", new.sha).strip()
     lines, wrong = release_lines(old, new, at, title, approvals(Path(args.yes).read_text(encoding="utf-8")), astra.ledger()[0],
                                  lambda u: [x["ask"] for x in (note(u) or {}).get("look", [])])
+    lines[0]["groups"], more = group_lines(old, new, approvals(Path(args.yes).read_text(encoding="utf-8")), args.by_hand)
+    wrong += more
+    if args.by_hand:
+        lines[0]["by_hand"] = args.by_hand
     if wrong:
         sys.exit("release: nothing is written.\n" + "\n".join(wrong))
     if args.dry_run:
-        return print(f"{len(lines) - 1} texts, each with a yes")
+        return print(f"{len(lines) - 1} texts and {len(lines[0]['groups'])} groups, each with a yes")
     with open(HOME / "log.jsonl", "a", encoding="utf-8") as log:
         log.writelines(json.dumps(line, ensure_ascii=False) + "\n" for line in lines)
     print(f"{len(lines) - 1} texts written into the log")
@@ -190,7 +214,8 @@ def command_prepare(args):
     import release_tree
     old, new = astra.Tree(args.online), astra.Tree(args.target)
     yes = {u: mark for u, (mark, *_) in approvals(Path(args.yes).read_text(encoding="utf-8")).items()}
-    files, held, atoms, faults = release_tree.compose(old, new, yes)
+    site = args.site or release_tree.merged()
+    files, held, atoms, faults = release_tree.compose(old, new, yes, site)
     if faults:
         sys.exit("release: nothing is made.\n" + "\n".join(faults))
     made = {}
@@ -201,12 +226,14 @@ def command_prepare(args):
     untold = release_tree.untold(files, read, late)
     trimmed = release_tree.trim(files, read)
     sha = release_tree.commit(files, {**linked, **trimmed, **untold}, old.sha, args.title or f"Release of {datetime.date.today()}")
-    print(f"{sha}\n{len(yes)} texts approved, {len(held)} held back, {len(atoms)} atoms without a certificate held back"
+    print(f"{sha}\n{len(yes)} texts and groups approved, {len(held)} held back, {len(atoms)} atoms without a certificate held back"
           + "".join(f"\n{len(what)} files {how}" for what, how in ((linked, "of the plan name a reading that is new in them"),
                                                               (trimmed, "of the order and of /next left out what is not there")) if what)
           + "".join(f"\nno place in the plan: {name}" for name in lost) + "".join(f"\nwaits, its day leads to a reading: {u}" for u in late)
           + "".join(f"\na link of the site leads nowhere, repair it: {link}" for link in release_tree.nowhere(files, read)))
-    wants = release_tree.wants(astra.Tree(sha), new, yes)
+    wants = release_tree.wants(astra.Tree(sha), new, {u: m for u, m in yes.items() if ":" in u and u.split(":")[0] in astra.KINDS})
+    if needy := release_tree.frame(files, release_tree.listing(site), yes):
+        wants.append(f"{len(needy)} texts, for example {needy[0]}: the page around a text has changed (in site:web)")
     if wants:
         sys.exit("release: not ready. These approved texts use what is held back:\n" + "\n".join(wants))
 
@@ -224,9 +251,18 @@ def command_draw(args):
     print("\n".join(batches[-1]["drawn"]))
 
 
+def command_groups(args):
+    import release_tree
+    print(json.dumps(release_tree.groups(astra.Tree(args.online), astra.Tree(args.target), args.site), ensure_ascii=False, indent=1))
+
+
 def command_show(args):
     log = entries()
     when = {e["release"]: e for e in log if "at" in e}
+    if found := [(e, g) for e in when.values() for g in e.get("groups", []) if g["group"] == args.text]:
+        for e, g in found:
+            print(f"{e['at']}  {g['files']} files, {WAYS[g['approved']]}; mark {g['mark']}")
+        return
     order, seen = list(when), None
     for e in (e for e in log if e.get("text") == args.text):
         r = when[e["release"]]
@@ -266,11 +302,17 @@ def main():
     p.add_argument("--yes", required=True, help="what the desk copied when the owner approved the release")
     p.add_argument("--at", help="when it was online, in UTC unless it names a zone; now if left out")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--by-hand", nargs="*", default=[], metavar="PATH", help="files of the site that were repaired in the release itself; the log names them")
     p = sub.add_parser("prepare")
     p.add_argument("--online", default="origin/online")
     p.add_argument("--target", required=True, help="the merged and checked commit that the texts are taken from")
     p.add_argument("--yes", required=True, help="what the desk copied when the owner approved the release")
     p.add_argument("--title")
+    p.add_argument("--site", help="the commit or tree that the site itself is taken from; the working branch merged with main if left out")
+    p = sub.add_parser("groups")
+    p.add_argument("--online", default="origin/online")
+    p.add_argument("--target", required=True, help="the commit that holds everything that is written")
+    p.add_argument("--site")
     p = sub.add_parser("draw")
     p.add_argument("--name", required=True)
     p.add_argument("--n", type=int, default=7)

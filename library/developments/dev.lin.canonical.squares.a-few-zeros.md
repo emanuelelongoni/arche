@@ -65,7 +65,7 @@ In the second case one of the chains of length three has no partner, because it 
 
 But is it allowed to argue like this? If $S^2 = T$, then the chains of $S$ fall into chains of $T$. [The lengths do not depend on the choice of the chains](/read/dev.lin.canonical.chains.impossible-ranks). So the lengths for $T$ must be a list that can be paired. And if they can be paired, one makes $S$ by jumping to and fro between the two chains of a pair. One starts at the first vector of the longer chain (of either one, if they are equally long) and goes along both chains in their order. The last vector goes to $0$, and so does a chain of length one that stays alone.
 
-There are many ways to form pairs. Must one try them all? No: write the lengths in order, the largest first, with a $0$ at the end if their number is odd, and pair neighbours. The $0$ stands for no partner, so it fits only to a $1$.
+There are many ways to form pairs. Must one try them all? No: write the lengths in order, the largest first, with a $0$ at the end if their number is odd, and pair neighbours. The $0$ stands for no partner, so it fits only a $1$.
 
 :::pause
 Suppose that one of these pairs does not fit. Why does no other choice of pairs help? Try it with $5, 4, 4, 2$.

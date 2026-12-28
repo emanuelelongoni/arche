@@ -49,12 +49,10 @@ Let $A$ be a complex $n$ by $n$ matrix. All entries of $A^k$ tend to $0$ as $k \
 :::
 
 :::recall guess
-The eigenvalues decide, and not the size of the entries alone:
+The eigenvalues decide, and not the size of the entries:
 :::
 
-Small entries are enough only if "small" is measured by the size $n$ of the matrix. If $c$ is the largest absolute value of an entry of $A$ and $nc < 1$, then no entry of $Ax$ is larger in absolute value than $nc$ times the largest one of $x$, so the powers tend to $0$. But the $n$ by $n$ matrix whose entries are all $\frac1n$ leaves the vector $(1, \dots, 1)$ as it is. And small entries are not needed: the square of $\begin{pmatrix} 0 & 1000 \\ 0 & 0 \end{pmatrix}$ is $0$.
-
-The factor $k^j$ is what can make it worse before it gets better. In the end it loses, but nobody says when. For $A = \begin{pmatrix} \frac12 & 1000 \\ 0 & \frac12 \end{pmatrix}$ the upper right entry of $A^k$ is $1000\,k\,2^{1 - k}$, and only from $k = 15$ on it is smaller than $1$.
+The factor $k^j$ is what makes it worse before it gets better. In the end it loses, but nobody says when. For $A = \begin{pmatrix} \frac12 & 1000 \\ 0 & \frac12 \end{pmatrix}$ the upper right entry of $A^k$ is $1000\,k\,2^{1 - k}$, and only from $k = 15$ on it is smaller than $1$.
 
 ::drills steps
 
@@ -74,7 +72,7 @@ Let $A$ be a complex $n$ by $n$ matrix. The following are equivalent.
 If they hold and $A$ is real, then $P = \int_0^\infty e^{tA^{\mathsf T}}e^{tA}\,dt$ is a symmetric matrix with $x^{\mathsf T}Px > 0$ for all real $x \ne 0$, and $A^{\mathsf T}P + PA = -I$.
 :::
 
-The constant $C$ is the price for the beginning. In our machine it must be more than $3$, if one measures with the usual length.
+The constant $C$ is the price for the beginning. In our machine it must be more than $3$.
 
 The last sentence of the theorem looks like an appendix. It is the best part.
 
@@ -82,7 +80,7 @@ The last sentence of the theorem looks like an appendix. It is the best part.
 
 We measured the state with the length $|x|$. From $(0, 1)$ it falls for a very short moment, and then it rises to almost four. Is this the fault of the machine or the fault of the ruler?
 
-Let us look for a better one. It should fall along *every* solution other than $0$, from the first moment on. Here is an idea. What is certainly less tomorrow than today, if everything dies out? *What is still to come.* So add up the squares of all lengths in the whole future:
+Let us look for a better one. It should fall along *every* solution, from the first moment on. Here is an idea. What is certainly less tomorrow than today, if everything dies out? *What is still to come.* So add up the squares of all lengths in the whole future:
 
 $$V(x_0) = \int_0^\infty|x(t)|^2\,dt ,$$
 
@@ -98,7 +96,7 @@ $$V(x(t)) = \int_t^\infty|x(s)|^2\,ds ,$$
 and the slope of this is $-|x(t)|^2$. It is negative as long as $x(t) \ne 0$. *The future gets less by what has just passed.*
 :::
 
-And if $A$ and the states are real, $V$ is a quadratic form. For $x(t) = e^{tA}x_0$ we have $|x(t)|^2 = x_0^{\mathsf T}e^{tA^{\mathsf T}}e^{tA}x_0$, so $V(x_0) = x_0^{\mathsf T}Px_0$ with the $P$ of the theorem. It is positive for $x_0 \ne 0$. So $\sqrt{V}$ is a length too, [for another inner product][^product].
+And $V$ is a quadratic form. For $x(t) = e^{tA}x_0$ we have $|x(t)|^2 = x_0^{\mathsf T}e^{tA^{\mathsf T}}e^{tA}x_0$, so $V(x_0) = x_0^{\mathsf T}Px_0$ with the $P$ of the theorem. It is positive for $x_0 \ne 0$. So $\sqrt{V}$ is a length too, [for another inner product][^product].
 
 [^product]: A symmetric form that is positive for every vector other than $0$ measures lengths and angles as well as the usual one. [What does positivity add?](/read/dev.lin.nearest.length.at-most-three)
 
@@ -114,7 +112,7 @@ $$\begin{aligned} &2xx' + 10x'y + 10xy' + 102yy' \\ &= -2x^2 + 20xy - 10xy + 100
 So $V$ has the slope $-(x^2 + y^2)$.
 :::
 
-[The curves on which $V$ has a constant positive value are ellipses][^ellipse]. Every solution other than $0$, followed through all times before and after, crosses each of them once, from the outside to the inside. Circles around $0$ are crossed outwards too by some solutions, such as the one from $(0, 1)$. *It never got worse. We had the wrong ruler.*
+[The curves on which $V$ is constant are ellipses][^ellipse]. Every solution other than $0$ crosses each of them once, from the outside to the inside. The circles around $0$ are crossed outwards too. *It never got worse. We had the wrong ruler.*
 
 [^ellipse]: ![ellipse]
   The solution that begins in $(0, 1)$, the circle through this point, and the ellipse through it on which $V$ is constant. The solution goes inside the circle for a very short moment, too short to be seen here, and then far outside, before it comes back. For $t > 0$ it is always inside the ellipse.
@@ -175,32 +173,6 @@ $$\begin{aligned} \tfrac d{dt}V(x(t)) &= x^{\mathsf T}(A^{\mathsf T}P + PA)x \\ 
 So the slope of $e^{t/c_2}V(x(t))$ is at most $0$, and $V(x(t)) \le e^{-t/c_2}V(x(0))$ for $t \ge 0$. As $|x(t)|^2 \le \frac1{c_1}V(x(t))$, the solution tends to $0$.
 :::
 
-## A number that pushes away
-
-So far everything died out. Now let $A$ have an eigenvalue with a positive real part. The starts from which the solution of $x' = Ax$ stays bounded for $t \ge 0$ form a subspace, and it is not the whole space. So nearly every start leaves.
-
-Put a rubber band round a book and throw it up, spinning about its axis of middle length as well as you can. It spins quietly, then it suddenly turns over, and then it spins quietly again. No hand throws exactly about the axis. Let the spin be tilted a little towards the short axis, and let $x$ be its small part about that axis. [In the first approximation][^euler]
-
-$$x'' = \lambda^2x \qquad\text{with a number } \lambda > 0 .$$
-
-With $y = \frac1\lambda x'$ this is $x' = \lambda y$, $y' = \lambda x$. The matrix has the eigenvalues $\lambda$ and $-\lambda$.
-
-[^euler]: This comes from Euler's equations, taken about the centre of mass. Gravity pulls on the book but does not turn it, and the air is neglected. If the moments of inertia about the long, the middle and the short axis are $I_1 < I_2 < I_3$ and the book spins at the rate $\omega$, then $\lambda^2 = \omega^2\frac{(I_2 - I_1)(I_3 - I_2)}{I_1I_3}$. In a spin about the long or the short axis each small part obeys $x'' = -\mu^2x$ instead, with a number $\mu > 0$ that belongs to the axis: there the tilt only sways.
-
-:::pause
-Which starts of this law tend to $0$? And let all others begin ten times nearer to $0$, in the same direction. How much longer do they need until $|x + y|$ has a given size, larger than it had at the beginning?
-+++
-Add and subtract the two equations. With $u = x + y$ and $v = x - y$ they say $u' = \lambda u$ and $v' = -\lambda v$, so
-
-$$u = e^{\lambda t}u(0), \qquad v = e^{-\lambda t}v(0) .$$
-
-A solution tends to $0$ for $t \to \infty$ exactly if $u(0) = 0$. This is one line in the plane, and a throw that meets it exactly would be a miracle. If $u(0) \ne 0$ is made ten times smaller, $e^{\lambda t}$ has to be ten times larger. This takes the time $\frac{\ln 10}\lambda$ more, *whatever the size was before*.
-:::
-
-So the book does not wait ten times as long if it is thrown ten times better. As long as the tilt is small, the linear law is a good approximation, and by it the tilt needs only the time $\frac{\ln 10}\lambda$ longer to grow to the same small size. When the tilt is large, the linear law says nothing any more. For a small tilt towards the short axis, as here, the true law then brings the spin close to the middle axis again, in the opposite direction. On this way back the tilt dies down as it had grown. So from one turnover to the next one gains about twice as much, $\frac{2\ln 10}\lambda$.
-
-::live ana-ode/spinning-book
-
 ## What to take with you
 
 :::pause
@@ -210,7 +182,6 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Before the decay there may be a growth. It comes from the factors $k^j$ and $t^j$, or from eigenvectors that are not perpendicular. If they are nearly parallel, it can be large.
 - If every solution of $x' = Ax$ dies out, the squares of the lengths in the whole future, added up, are a quadratic form that falls along every solution other than $0$.
 - This form can be found from linear equations, and it also proves the decay for laws that are only nearly linear, near the point of rest.
-- If a real eigenvalue $\lambda$ is positive, a small error along its eigenvector grows like $e^{\lambda t}$ in the linear law. Ten times more care at the beginning gains only the time $\frac{\ln 10}\lambda$ until the error has the same fixed size.
 :::
 
 ## Problems

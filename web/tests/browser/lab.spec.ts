@@ -54,15 +54,6 @@ test("about the short axis there is nothing to time, and the arrow keys turn the
   await expect.poll(() => book.evaluate((c: HTMLCanvasElement) => c.toDataURL())).not.toBe(before);
 });
 
-test("the same bench stands in the reading, answers there and leads to the lab", async ({ page }) => {
-  await open(page, "/read/dev.ana.ode.stability.worse-before-better");
-  const rig = page.locator(".plate .rig");
-  await measure(rig);
-  await expect(rig).toContainText("from a nudge of 3°. The calculation says 2.06 s.");
-  await rig.getByRole("link", { name: "Find the law yourself, in the lab" }).click();
-  await expect(page).toHaveURL(/\/lab\/spinning-book$/);
-});
-
 test("on a phone nothing reaches over the edge", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const at of ["/lab", "/lab/spinning-book"]) {

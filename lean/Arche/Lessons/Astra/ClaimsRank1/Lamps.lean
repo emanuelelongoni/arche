@@ -30,9 +30,11 @@ theorem reached (b : I → ZMod 2) :
   have eq : LinearMap.range L = T := by
     apply Submodule.eq_of_le_of_finrank_le le
     have h := L.finrank_range_add_finrank_ker
-    have d := (LinearMap.ker L).finrank_add_finrank_dualAnnihilator_eq
-    unfold T
-    rw [Submodule.finrank_comap_eq_of_injective_of_le_range e.injective (by simp)]
+    have d := Subspace.finrank_add_finrank_dualAnnihilator_eq (LinearMap.ker L)
+    have u : T.map e.toLinearMap ≤ (LinearMap.ker L).dualAnnihilator :=
+      Submodule.map_le_iff_le_comap.mpr le_rfl
+    have v := Submodule.finrank_mono u
+    rw [e.finrank_map_eq] at v
     omega
   change b ∈ LinearMap.range L ↔ _
   rw [eq,mem]
@@ -42,9 +44,6 @@ theorem allLamps (hd : ∀ i, A i i = 1) : ∃ x, A *ᵥ x = fun _ => 1 := by
   intro y hy
   exact Arche.Developments.AllLampsOn.Claim3.no_obstruction A
     (fun i j => hs.apply j i) hd y ((swap A hs y).trans hy)
-#check Submodule.finrank_comap
-#check Submodule.finrank_comap_eq_of_injective_of_le_range
-#check Submodule.finrank_add_finrank_dualAnnihilator_eq
 
 end
 end Arche.Lessons.Astra.ClaimsRank1.Lamps

@@ -1,0 +1,23 @@
+id: nt.places.false-cubic
+kind: refuted-claim
+cluster: nt-places
+status: draft
+title: Do solutions at every place give a rational solution for cubic equations?
+gist: What holds for one equation of degree two in any number of variables is claimed for degree three.
+body: Let $f$ be a homogeneous polynomial of degree $3$ in three variables with integer coefficients. If the equation
+  $f=0$ is solvable everywhere locally, then it has a rational solution other than $(0,0,0)$.
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.places.everywhere
+  capability: read
+  reason: Know what it means to be solvable everywhere locally.
+relations:
+- relation: contrasts-with
+  target: nt.quadratic.hasse-minkowski
+  reason: For homogeneous polynomials of degree $2$ the claim is true.
+- relation: contrasts-with
+  target: nt.elliptic.false-point
+  reason: There the cubic curve without a rational point need not pass the local tests.

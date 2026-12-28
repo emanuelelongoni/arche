@@ -1,0 +1,31 @@
+id: nt.units.cube-root-six
+kind: statement
+cluster: nt-units
+status: draft
+title: The field of the cube root of six
+gist: In this cubic field nothing is missing from the obvious whole numbers, every ideal has one generator, and one
+  explicit unit gives all units up to cubes.
+body: |-
+  Let $\theta=\sqrt[3]6$ and $K=\mathbb Q(\theta)$. For rational $a,b,c$ we have
+  $$N(a+b\theta+c\theta^2)=a^3+6b^3+36c^3-18abc.$$
+
+  (a) The numbers $1,\theta,\theta^2$ are an integral basis of $K$. So the ring of integers is $\mathbb Z[\theta]$, and the discriminant is $-972$.
+
+  (b) Every ideal of $\mathbb Z[\theta]$ is principal. The only prime ideal of norm $2$ is $(2-\theta)$, and the only one of norm $5$ is $(\theta-1)$.
+
+  (c) The number $\varepsilon=1-6\theta+3\theta^2$ is a unit. For every unit $\eta$ of $\mathbb Z[\theta]$ there are $i\in\{0,1,2\}$ and a unit $\xi$ with $\eta=\varepsilon^i\xi^3$.
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.whole.integral-basis
+  capability: read
+  reason: Know what an integral basis is.
+- atom: nt.whole.norm-integral
+  capability: read
+  reason: Know the units and how the norm recognises them.
+relations:
+- relation: contrasts-with
+  target: x.nt.whole.cube-root-ten
+  reason: For ten in the place of six the powers of the cube root are not an integral basis.

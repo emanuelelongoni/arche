@@ -1,0 +1,40 @@
+id: nt.places.false-cubic.witness
+kind: witness
+cluster: nt-places
+status: draft
+title: Three, four and five
+gist: Selmer's equation passes the test at every place and has no rational solution.
+body: |-
+  *The counterexample*
+
+  Take $f=3x^3+4y^3+5z^3$.
+
+  *The check*
+
+  By [[nt.places.selmer]] the equation $f=0$ has a solution other than $(0,0,0)$ over the real numbers and over the $p$-adic numbers for every prime $p$. By [[nt.places.selmer-global]] it has no rational solution other than $(0,0,0)$.
+
+  *What is true*
+
+  For degree $2$ the claim holds with any number of variables, by [[nt.quadratic.hasse-minkowski]]. For degree $3$ the other direction holds, as always: a rational solution is a solution at every place.
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+refutes: nt.places.false-cubic
+requires:
+- atom: nt.places.selmer
+  capability: apply
+  reason: It gives a solution at every place.
+- atom: nt.places.selmer-global
+  capability: apply
+  reason: It excludes a rational solution.
+- atom: nt.quadratic.hasse-minkowski
+  capability: read
+  reason: Know the theorem for degree $2$.
+parts:
+- id: the-counterexample
+  title: The counterexample
+- id: the-check
+  title: The check
+- id: what-is-true
+  title: What is true

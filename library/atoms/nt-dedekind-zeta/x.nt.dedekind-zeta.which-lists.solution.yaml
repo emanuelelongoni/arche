@@ -1,0 +1,54 @@
+id: x.nt.dedekind-zeta.which-lists.solution
+kind: solution
+cluster: nt-dedekind-zeta
+status: draft
+title: Nine, eight, and no list
+gist: The roots of the first two polynomials are made of roots of unity, and the symmetries of the roots of the third
+  do not commute.
+body: |-
+  *The answer*
+
+  For $X^3-3X+1$ the list is $p\equiv1$ or $8\pmod9$. For $X^4+1$ it is $p\equiv1\pmod8$. For $X^4-2$ there is none.
+
+  *The argument*
+
+  By [[nt.dedekind-zeta.lists]] (a) the question is, up to finitely many primes, which primes split completely in the field $L$ of the roots, that is, for which the Frobenius element is the identity on $L$.
+
+  *Step 1.* The first list holds. By [[fld.galois.eg-cubics]] the roots are $2\cos40^\circ$, $2\cos80^\circ$ and $2\cos160^\circ$, and each generates $L$. Let $\zeta=e^{2\pi i/9}$. Then $2\cos40^\circ=\zeta+\zeta^{-1}$, so $L\subseteq\mathbb Q(\zeta)$. For $p\ne3$ the Frobenius element of $p$ sends $\zeta$ to $\zeta^p$ by [[nt.frobenius.cyclotomic]]. So it sends $2\cos40^\circ$ to $\zeta^p+\zeta^{-p}=2\cos(p\cdot40^\circ)$. This is $2\cos40^\circ$ if and only if $p\equiv1$ or $p\equiv-1\pmod9$.
+
+  *Step 2.* The second list holds. The roots of $X^4+1$ are the primitive eighth roots of unity. So $L=\mathbb Q(e^{2\pi i/8})$, and by [[nt.frobenius.cyclotomic]] an odd prime splits completely in $L$ if and only if $p\equiv1\pmod8$.
+
+  *Step 3.* For $X^4-2$ there is no list. Let $\beta=\sqrt[4]2$. The roots are $\pm\beta$ and $\pm i\beta$. Suppose that the group of $L$ is commutative. Then all its subgroups are normal, and by [[fld.galois.normal-subgroups]] the field $\mathbb Q(\beta)$ is a Galois extension of $\mathbb Q$. The polynomial $X^4-2$ is irreducible over $\mathbb Q$ by Eisenstein's criterion for the prime $2$, and it has the root $\beta$ in this field. So all its roots lie in it. But $\mathbb Q(\beta)$ consists of real numbers, and $i\beta$ is not real. So the group is not commutative, and by [[nt.dedekind-zeta.lists]] (b) there is no list. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+solves: x.nt.dedekind-zeta.which-lists
+requires:
+- atom: nt.dedekind-zeta.lists
+  capability: apply
+  reason: It turns the question into one about the Galois group.
+- atom: nt.frobenius.cyclotomic
+  capability: apply
+  reason: The Frobenius element in a cyclotomic field is a power map.
+- atom: fld.galois.eg-cubics
+  capability: apply
+  reason: It gives the three roots of the first polynomial.
+- atom: fld.galois.normal-subgroups
+  capability: apply
+  reason: In a commutative group every subgroup is normal, so every smaller field is Galois.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The remainders modulo nine
+  output: For $X^3-3X+1$ the list is $p\equiv1$ or $8\pmod9$.
+- id: s2
+  title: The remainder modulo eight
+  output: For $X^4+1$ the list is $p\equiv1\pmod8$.
+- id: s3
+  title: Symmetries that do not commute
+  output: For $X^4-2$ there is no list.

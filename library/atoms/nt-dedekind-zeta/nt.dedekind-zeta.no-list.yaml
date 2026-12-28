@@ -1,0 +1,33 @@
+id: nt.dedekind-zeta.no-list
+kind: statement
+cluster: nt-dedekind-zeta
+status: draft
+title: No list of remainders for the cube root of two
+gist: For every modulus there are primes with the same remainder of which some divide a number x³ − 2 and others do
+  not.
+body: |-
+  (a) For every integer $m\ge1$ there are infinitely many primes $p\equiv1\pmod m$ that divide a number $x^3-2$ with an integer $x$, and infinitely many primes $p\equiv1\pmod m$ that divide no such number.
+
+  (b) So there are no $m\ge1$ and no set $R$ of classes modulo $m$ such that for all but finitely many primes $p$: $p$ divides some $x^3-2$ if and only if the class of $p$ belongs to $R$. The same is true if only primes $p\equiv1\pmod3$ are considered.
+
+  (c) The primes $p\equiv1\pmod3$ that divide some $x^3-2$ have the density $\frac16$ among all primes. All primes $p\equiv1\pmod3$ together have the density $\frac12$.
+
+  By [[nt.finite-equations.two-is-a-cube]] the primes in (c) are those of the form $u^2+27v^2$. So this form is not determined by a remainder either. For example $109$ and $37$ have the same remainder modulo $36$, and $109=1+27\cdot2^2$, but $37$ is not of this form.
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.density
+  capability: read
+  reason: Know the density of a set of primes.
+relations:
+- relation: contrasts-with
+  target: nt.reciprocity.local-global-square
+  reason: For a square root in the place of the cube root a list of remainders exists.
+- relation: specialises
+  target: nt.dedekind-zeta.lists
+  reason: The polynomial $X^3-2$ has the group $S_3$, which is not commutative.
+- relation: illuminates
+  target: nt.finite-equations.two-is-a-cube
+  reason: It shows that the form $u^2+27v^2$ cannot be replaced by a list of remainders.

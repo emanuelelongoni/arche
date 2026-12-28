@@ -1,0 +1,84 @@
+id: nt.dedekind-zeta.lists.proof
+kind: proof
+cluster: nt-dedekind-zeta
+status: draft
+title: Compare with a cyclotomic field
+gist: A list of remainders says that the primes splitting in a cyclotomic field also split in the field of the roots,
+  and then this field lies in the cyclotomic one.
+body: |-
+  *The idea*
+
+  The primes with the remainder $1$ modulo $m$ are, up to finitely many, those that split completely in the field of the $m$-th roots of unity. A list that decides must contain the class $1$. So all these primes split completely in $L$, and by the theorem of Bauer $L$ is a part of the cyclotomic field.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $p$ divides the discriminant of $f$, then the discriminant of $f$ modulo $p$ is $0$, and $f$ has a multiple root in some field that contains $\mathbb F_p$. So $f$ does not have $n$ different roots modulo $p$. If $p$ does not divide the discriminant, then $f$ modulo $p$ is a product of different irreducible polynomials with the leading coefficient $1$. By [[nt.frobenius.cycle-type]] $p$ is unramified in $L$, and the degrees of these factors are the lengths of the cycles in which the Frobenius element $\operatorname{Fr}_Q$ of a prime ideal $Q$ above $p$ permutes the roots. So $p\in S_f$ if and only if $\operatorname{Fr}_Q$ fixes every root, that is, if $\operatorname{Fr}_Q=1$. By [[nt.frobenius.element]] (d) this says that $p$ splits completely in $L$.
+
+  *Step 2.* If the group is commutative, there is a list. By [[nt.kronecker-weber.theorem]] there is $m\ge1$ such that $L$ is contained in $E=\mathbb Q(\zeta)$ with $\zeta=e^{2\pi i/m}$. Let $p$ be a prime that divides neither $m$ nor the discriminant of $f$. By [[nt.frobenius.cyclotomic]] its Frobenius element in $E$ is the automorphism $\sigma_p$ with $\sigma_p(\zeta)=\zeta^p$. By [[nt.frobenius.element]] (c) that in $L$ is the restriction of $\sigma_p$. By Step 1 $p\in S_f$ if and only if $\sigma_p$ is the identity on $L$. This depends only on the class of $p$ modulo $m$.
+
+  *Step 3.* If there is a list, given by $m$ and $R$, then all but finitely many primes $p\equiv1\pmod m$ belong to $S_f$. Let $E$ be as in Step 2. The field $LE$ that $L$ and $E$ generate is a finite Galois extension of $\mathbb Q$ by [[fld.symmetry.product]]. By [[nt.dedekind-zeta.split]] (a) the primes that split completely in $LE$ have a positive density, so there are infinitely many. Take one, $p$, that divides neither $m$ nor the discriminant of $f$ and is not one of the exceptions of the list. A prime that splits completely is unramified. So by [[nt.frobenius.element]] its Frobenius elements in $LE$ are $1$, and so those in $L$ and in $E$ are $1$ too. So $p\equiv1\pmod m$, and $p\in S_f$ by Step 1. So the class $1$ belongs to $R$.
+
+  *Step 4.* If there is a list, the group is commutative. By Step 3 and Step 1 all but finitely many of the primes that split completely in $E$ split completely in $L$: up to divisors of $m$ they are the primes with $p\equiv1\pmod m$. By [[nt.dedekind-zeta.split]] (b) $L\subseteq E$. The group of $E$ over $\mathbb Q$ is isomorphic to $(\mathbb Z/m)^\times$ by [[fld.galois.cyclotomic]], so it is commutative. The group of $L$ is a quotient of it by [[fld.galois.normal-subgroups]], and so it is commutative as well. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+proves: nt.dedekind-zeta.lists
+requires:
+- atom: nt.frobenius.cycle-type
+  capability: apply
+  reason: The factors of $f$ modulo $p$ show how the Frobenius element moves the roots.
+- atom: nt.frobenius.element
+  capability: apply
+  reason: A prime splits completely exactly if its Frobenius element is $1$, and Frobenius elements restrict to smaller
+    fields.
+- atom: nt.frobenius.cyclotomic
+  capability: apply
+  reason: In the field of the roots of unity the remainder of the prime determines its Frobenius element.
+- atom: nt.kronecker-weber.theorem
+  capability: apply
+  reason: A field with a commutative group lies in a cyclotomic field.
+- atom: nt.dedekind-zeta.split
+  capability: apply
+  reason: It gives infinitely many primes that split completely, and it recovers an inclusion of fields from them.
+- atom: fld.symmetry.product
+  capability: apply
+  reason: Two Galois extensions together generate a Galois extension.
+- atom: fld.galois.cyclotomic
+  capability: apply
+  reason: The group of a cyclotomic field is commutative.
+- atom: fld.galois.normal-subgroups
+  capability: apply
+  reason: The group of a smaller Galois extension is a quotient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Roots modulo p and splitting
+  output: Part (a) holds.
+- id: s2
+  title: A commutative group gives a list
+  output: If the group is commutative, there is a list.
+  after:
+  - s1
+- id: s3
+  title: The class of one is on the list
+  output: If there is a list, then all but finitely many primes $p\equiv1\pmod m$ belong to $S_f$.
+  after:
+  - s1
+- id: s4
+  title: A list gives a commutative group
+  output: If there is a list, the group is commutative.
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $f$ has integer coefficients and the leading coefficient $1$
+  used_in:
+  - s1
+- hypothesis: The roots of $f$ in $\mathbb C$ are different
+  used_in:
+  - s1

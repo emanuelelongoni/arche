@@ -1,0 +1,78 @@
+id: nt.dedekind-zeta.no-list.proof
+kind: proof
+cluster: nt-dedekind-zeta
+status: draft
+title: The six symmetries do not commute
+gist: If almost all primes that are one modulo m had two as a cube, the field of the three cube roots would be part
+  of a cyclotomic field.
+body: |-
+  *The argument*
+
+  Let $f=X^3-2$, and let $L$ be the field that its three roots generate over $\mathbb Q$. By [[fld.galois.eg-cubics]] $\operatorname{Gal}(L/\mathbb Q)$ is isomorphic to $S_3$, so it has $6$ elements and is not commutative. The discriminant of $f$ is $-108$, with the prime divisors $2$ and $3$.
+
+  *Step 1.* Let $p$ be a prime with $p\equiv1\pmod3$. Then $p$ divides some $x^3-2$ if and only if $p$ splits completely in $L$. No prime $p\equiv2\pmod3$ splits completely in $L$, except possibly $2$. By [[nt.finite-equations.two-is-a-cube]] $f$ has three roots or none modulo $p$ in the first case, and exactly one in the second. The rest is [[nt.dedekind-zeta.lists]] (a).
+
+  *Step 2.* For every $m$ infinitely many primes $p\equiv1\pmod m$ divide some $x^3-2$. Let $E=\mathbb Q(e^{2\pi i/3m})$. The field $LE$ is a Galois extension of $\mathbb Q$ by [[fld.symmetry.product]], so by [[nt.dedekind-zeta.split]] (a) infinitely many primes split completely in it. Such a prime is unramified in $LE$ and has the Frobenius element $1$ there, so by [[nt.frobenius.element]] it splits completely in $L$ and in $E$ too. By [[nt.frobenius.cyclotomic]] those that do not divide $3m$ satisfy $p\equiv1\pmod{3m}$. By Step 1 they divide some $x^3-2$.
+
+  *Step 3.* For every $m$ infinitely many primes $p\equiv1\pmod m$ divide no $x^3-2$. Suppose that there are only finitely many. Then all but finitely many primes $p\equiv1\pmod{3m}$ split completely in $L$, by Step 1. Up to divisors of $3m$ these are the primes that split completely in $E$. So $L\subseteq E$ by [[nt.dedekind-zeta.split]] (b). By [[fld.galois.cyclotomic]] and [[fld.galois.normal-subgroups]] the group of $L$ is a quotient of a commutative group. But it is not commutative.
+
+  *Step 4.* Parts (b) and (c) hold. Suppose that $m$ and $R$ are as in (b), for all primes or for those with $p\equiv1\pmod3$. By Step 2, applied to $3m$, the class $1$ belongs to $R$, and by Step 3, applied to $3m$, it does not. For (c) we use Step 1: up to finitely many, the primes in question are those that split completely in $L$. By [[nt.dedekind-zeta.split]] (a) their density is $\frac1{[L:\mathbb Q]}=\frac16$. The primes $p\equiv1\pmod3$ are those that split completely in $\mathbb Q(e^{2\pi i/3})$, a field of degree $2$, and their density is $\frac12$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+proves: nt.dedekind-zeta.no-list
+requires:
+- atom: nt.finite-equations.two-is-a-cube
+  capability: apply
+  reason: It says how many roots $X^3-2$ has modulo a prime.
+- atom: nt.dedekind-zeta.lists
+  capability: apply
+  reason: It translates three roots modulo $p$ into complete splitting.
+- atom: nt.dedekind-zeta.split
+  capability: apply
+  reason: It gives the density of the primes that split completely, and an inclusion of fields from almost all of
+    them.
+- atom: nt.frobenius.element
+  capability: apply
+  reason: A prime that splits completely in a field does so in each smaller Galois extension of the rational numbers.
+- atom: nt.frobenius.cyclotomic
+  capability: apply
+  reason: The primes that split completely in a cyclotomic field are given by a remainder.
+- atom: fld.galois.eg-cubics
+  capability: apply
+  reason: The group of $X^3-2$ is $S_3$.
+- atom: fld.symmetry.product
+  capability: apply
+  reason: The two fields together generate a Galois extension.
+- atom: fld.galois.cyclotomic
+  capability: apply
+  reason: The group of a cyclotomic field is commutative.
+- atom: fld.galois.normal-subgroups
+  capability: apply
+  reason: The group of a smaller Galois extension is a quotient.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Cube roots and splitting
+  output: A prime $p\equiv1\pmod3$ divides some $x^3-2$ if and only if it splits completely in $L$. No prime $p\equiv2\pmod3$
+    does, except possibly $2$.
+- id: s2
+  title: Primes that divide
+  output: For every $m$ infinitely many primes $p\equiv1\pmod m$ divide some $x^3-2$.
+  after:
+  - s1
+- id: s3
+  title: Primes that do not
+  output: For every $m$ infinitely many primes $p\equiv1\pmod m$ divide no $x^3-2$.
+  after:
+  - s1
+- id: s4
+  title: No list, and the share
+  output: Parts (b) and (c) hold.
+  after:
+  - s1
+  - s2
+  - s3

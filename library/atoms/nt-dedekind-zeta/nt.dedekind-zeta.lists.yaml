@@ -1,0 +1,33 @@
+id: nt.dedekind-zeta.lists
+kind: statement
+cluster: nt-dedekind-zeta
+status: draft
+title: When a list of remainders decides
+gist: Whether a polynomial falls into linear factors modulo p can be read from the remainder of p exactly when the
+  symmetries of its roots commute.
+body: |-
+  Let $f\in\mathbb Z[X]$ have the degree $n\ge1$, the leading coefficient $1$ and $n$ different roots in $\mathbb C$. Let $L$ be the field that these roots generate over $\mathbb Q$, and let $S_f$ be the set of the prime numbers $p$ for which $f$ has $n$ different roots modulo $p$.
+
+  (a) No prime divisor of the discriminant of $f$ belongs to $S_f$. A prime $p$ that does not divide the discriminant belongs to $S_f$ if and only if $p$ splits completely in $L$.
+
+  (b) The following are equivalent.
+
+  - There are an integer $m\ge1$ and a set $R$ of classes modulo $m$ such that for all but finitely many primes $p$: $p\in S_f$ if and only if the class of $p$ belongs to $R$.
+  - The group $\operatorname{Gal}(L/\mathbb Q)$ is commutative.
+
+  So for $X^2-a$ with $a\ne0$ there is always such a list, and it comes from the law of quadratic reciprocity.
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.frobenius.element
+  capability: read
+  reason: Know when a prime number splits completely, and the element of the Galois group that belongs to it.
+- atom: nt.dedekind-zeta.split
+  capability: read
+  reason: Know what it means that a prime splits completely.
+relations:
+- relation: generalises
+  target: nt.reciprocity.local-global-square
+  reason: There the polynomial has the degree $2$. A quadratic field has a commutative group.

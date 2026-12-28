@@ -1,0 +1,61 @@
+id: x.nt.remainders.whole-plane.solution
+kind: solution
+cluster: nt-remainders
+status: draft
+title: No polynomial of degree two does it
+gist: On the whole grid the quadratic form must be positive in every direction, and then the remainders are not shared
+  out evenly.
+body: |-
+  *The answer*
+
+  No.
+
+  *The argument*
+
+  Suppose that $P=Q+L+f$ is such a polynomial, with $Q=\frac12(ax^2+2bxy+cy^2)$ and $L=dx+ey$.
+
+  *Step 1.* The coefficients of $2P$ are integers. The numbers $a$, $b$, $c$, $f$, $\frac a2+d$ and $\frac c2+e$ are sums and differences of the values of $P$ at $(0,0)$, $(1,0)$, $(0,1)$, $(2,0)$, $(0,2)$ and $(1,1)$.
+
+  *Step 2.* We have $a>0$, $c>0$ and $ac-b^2>0$. Let $z\in\mathbb Z^2$ and $z\ne0$. For all $t\in\mathbb Z$ we have $P(tz)=Q(z)t^2+L(z)t+f\ge0$, so $Q(z)\ge0$. If $Q(z)=0$, then $L(z)=0$, since otherwise $L(z)t+f$ would be negative for some $t\in\mathbb Z$. But then $P(tz)=f$ for all $t$, and $P$ is not injective. So $Q(z)>0$. In particular $a=2Q(1,0)>0$, $c=2Q(0,1)>0$, and $2Q(-b,a)=ab^2-2ab^2+ca^2=a(ac-b^2)>0$.
+
+  *Step 3.* Let $p$ be an odd prime that does not divide $a(ac-b^2)$. Then $P$ takes each value modulo $p$ at exactly $p$ pairs of classes. By Step 2 the form $Q$ is positive at every real point other than $0$, because $2aQ=(ax+by)^2+(ac-b^2)y^2$. So there is a number $C$ such that all points with $P(x,y)\le n$ satisfy $|x|+|y|\le C\sqrt n$, for $n\ge1$. There are $n+1$ such points. For fixed $y$ those among them form a row of consecutive integers $x$, since $P$ is convex in $x$, and for fixed $x$ the same holds for $y$. At most $2C\sqrt n+1$ rows occur. So the numbers of these points in two pairs of classes modulo $p$ differ by $O(\sqrt n)$, and each is $\frac n{p^2}+O(\sqrt n)$. If $M_r$ pairs of classes have the value $r$, then $M_r\frac n{p^2}+O(\sqrt n)=\frac np+O(1)$, because the values are $0,1,\ldots,n$, each once. For $n\to\infty$ we get $M_r=p$.
+
+  *Step 4.* This is impossible. As in Step 4 of [[nt.remainders.pairing.proof]], after a translation modulo $p$ the polynomial $2P$ is a constant plus $2Q$. For the value $r$ that belongs to this constant $M_r$ is the number of the pairs of classes with $(ax+by)^2=(b^2-ac)y^2$. This is $1$ or $2p-1$, and never $p$. $\blacksquare$
+
+  *Remarks*
+
+  Here no area is needed, because a flat form, one with $b^2=ac$, is excluded by the second step.
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+solves: x.nt.remainders.whole-plane
+requires:
+- atom: nt.remainders.pairing.proof
+  capability: reconstruct
+  reason: The count modulo a prime is repeated, and its fourth step is used.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Integer coefficients
+  output: The coefficients of $2P$ are integers.
+- id: s2
+  title: Positive in every direction
+  output: $a>0$, $c>0$ and $ac-b^2>0$.
+- id: s3
+  title: Equal shares
+  output: $P$ takes each value modulo $p$ at exactly $p$ pairs of classes.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Count the zeros
+  output: This is impossible.
+  after:
+  - s3

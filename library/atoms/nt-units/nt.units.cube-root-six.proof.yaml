@@ -1,0 +1,91 @@
+id: nt.units.cube-root-six.proof
+kind: proof
+cluster: nt-units
+status: draft
+title: Primes up to eight, and a look modulo seven
+gist: The bound of Minkowski leaves four small prime numbers to examine, and a remainder modulo seven shows that the
+  unit is not a cube.
+body: |-
+  *The argument*
+
+  The polynomial $X^3-6$ has degree $3$ and no rational root, so it is irreducible, and $1,\theta,\theta^2$ is a basis of $K$ over $\mathbb Q$. For $\alpha=a+b\theta+c\theta^2$ we have $\alpha\theta=6c+a\theta+b\theta^2$ and $\alpha\theta^2=6b+6c\,\theta+a\theta^2$. So
+  $$N(\alpha)=\det\begin{pmatrix}a&6c&6b\\b&a&6c\\c&b&a\end{pmatrix}=a^3+6b^3+36c^3-18abc.$$
+
+  *Step 1.* Part (a) holds. By [[nt.whole.trace-form]] (d) $\operatorname{disc}(1,\theta,\theta^2)$ is the discriminant of $X^3-6$, which is $-27\cdot6^2=-972=-2^2\cdot3^5$. Let $M=\mathbb Z[\theta]$, and let $f$ be its index in $\mathcal O_K$. By [[nt.whole.index]] only the primes $2$ and $3$ can divide $f$. Suppose that $p\in\{2,3\}$ does. By Cauchy's theorem [[grp.abelian.cauchy-abelian]] the group $\mathcal O_K/M$ has an element of order $p$. So there are integers $a,b,c$, not all divisible by $p$, with $\frac{a+b\theta+c\theta^2}p\in\mathcal O_K$. By [[nt.whole.norm-integral]] the norm of this number is an integer, so
+  $$p^3\mid a^3+6b^3+36c^3-18abc.$$
+  As $p$ divides $6$, $36$ and $18$, it divides $a^3$, and so $a$. Now $p^2$ divides $a^3$, $36c^3$ and $18abc$, hence also $6b^3$. As $p^2\nmid6$, $p$ divides $b$. Now $p^3$ divides $a^3$, $6b^3$ and $18abc$, hence also $36c^3$. As $p^3\nmid36$, $p$ divides $c$. This is a contradiction. So $f=1$.
+
+  *Step 2.* The prime ideals of norm at most $8$ are the principal ideals
+  $$(2-\theta),\quad(3+2\theta+\theta^2),\quad(\theta-1),\quad(\theta+1)$$
+  of the norms $2,3,5,7$, and two more of norm $7$, which are principal too. The norm of a prime ideal is a power of the prime number that it contains, so only the prime numbers $2,3,5,7$ matter. By Step 1 and [[nt.frobenius.factorisation]] the factors of $X^3-6$ modulo $p$ give the prime ideals above $p$.
+
+  - Modulo $2$ and modulo $3$ the polynomial is $X^3$. So there is only one prime ideal $P_2$ above $2$ and only one, $P_3$, above $3$, and their norms are $2$ and $3$. We have $N(2-\theta)=8-6=2$ and $N(3+2\theta+\theta^2)=27+48+36-108=3$. An ideal whose norm is a prime number $p$ is a prime ideal and contains $p$. So $P_2=(2-\theta)$ and $P_3=(3+2\theta+\theta^2)$.
+  - Modulo $5$ it is $(X-1)(X^2+X+1)$. The second factor has no root, since $0,1,2,3,4$ give $1,3,2,3,1$. So the prime ideals above $5$ have the norms $5$ and $25$. We have $N(\theta-1)=-1+6=5$, so $P_5=(\theta-1)$ is the one of norm $5$.
+  - Modulo $7$ it is $X^3+1=(X+1)(X+2)(X+4)$. So there are three prime ideals of norm $7$, and they contain $\theta+1$, $\theta+2$ and $\theta+4$, in this order. We have $N(\theta+1)=7$, $N(\theta+2)=8+6=14$ and $N(\theta+4)=64+6=70$. So the first is $(\theta+1)$. The ideal $(\theta+2)$ is the product of $P_2$ and a prime ideal of norm $7$, and $(\theta+4)$ is the product of $P_2$, $P_5$ and a prime ideal of norm $7$. The one of norm $7$ contains $7$ and $\theta+2$, or $7$ and $\theta+4$, so it is the second, or the third. If $(\alpha)=(\beta)Q$, then $\beta$ divides $\alpha$ and $Q=\bigl(\frac\alpha\beta\bigr)$. So these two are principal.
+
+  *Step 3.* Part (b) holds. The field $K$ has one homomorphism to $\mathbb R$ and one pair of other ones to $\mathbb C$, since $X^3-6$ has one real root. The bound in [[nt.units.minkowski]] is
+  $$\frac4\pi\cdot\frac{3!}{3^3}\sqrt{972}<9 .$$
+  So every ideal class contains an ideal of norm at most $8$. It is a product of prime ideals whose norms are at most $8$, and these are principal by Step 2. So every ideal is principal. The other two claims are in Step 2.
+
+  *Step 4.* The number $\varepsilon$ is a unit and is not the cube of a unit. We have $(2-\theta)^3=8-12\theta+6\theta^2-6=2\varepsilon$. The norms of $(2-\theta)^3$ and of $2$ are both $8$, so $N(\varepsilon)=1$, and $\varepsilon$ is a unit. As $3^3=27\equiv6\pmod7$, there is a ring homomorphism from $\mathbb Z[\theta]$ to $\mathbb Z/7$ with $\theta\mapsto3$. It sends $\varepsilon$ to $1-18+27=10\equiv3$. The cubes modulo $7$ are $0$, $1$ and $6$. So $\varepsilon$ is not a cube.
+
+  *Step 5.* Part (c) holds. By [[nt.units.dirichlet]] there is a unit $\eta_0$ such that every unit is $\pm\eta_0^k$ with $k\in\mathbb Z$: the rank is $1+1-1=1$, and $1$ and $-1$ are the only roots of unity in the real field $K$. Let $\varepsilon=\pm\eta_0^k$. If $3$ divided $k$, then $\varepsilon$ would be a cube, since $-1=(-1)^3$. So $3\nmid k$. Let $\eta=\pm\eta_0^l$ be any unit. There is $i\in\{0,1,2\}$ with $ik\equiv l\pmod3$. Then $\eta\varepsilon^{-i}=\pm\eta_0^{l-ik}$ is the cube of a unit. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+proves: nt.units.cube-root-six
+requires:
+- atom: nt.whole.trace-form
+  capability: apply
+  reason: The discriminant of the powers of $\theta$ is that of its polynomial.
+- atom: nt.whole.index
+  capability: apply
+  reason: Only primes whose square divides the discriminant can divide the index.
+- atom: nt.whole.norm-integral
+  capability: apply
+  reason: The norm of a whole number is an integer, and it is $1$ or $-1$ exactly for the units.
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: A prime that divides the index is the order of a class.
+- atom: nt.frobenius.factorisation
+  capability: apply
+  reason: The factors of the polynomial modulo a prime give the prime ideals above it.
+- atom: nt.units.minkowski
+  capability: apply
+  reason: Every ideal class contains an ideal of norm at most $8$.
+- atom: nt.units.dirichlet
+  capability: apply
+  reason: Up to sign all units are powers of one of them.
+- atom: nt.units.integers
+  capability: apply
+  reason: The norm of ideals is multiplicative, and that of a principal ideal is the norm of its generator.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Nothing is missing
+  output: Part (a) holds.
+- id: s2
+  title: The small prime ideals
+  output: All prime ideals of norm at most $8$ are principal, and $(2-\theta)$ and $(\theta-1)$ are the only ones
+    of the norms $2$ and $5$.
+  after:
+  - s1
+- id: s3
+  title: Every ideal is principal
+  output: Part (b) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: A unit that is not a cube
+  output: $\varepsilon$ is a unit and is not the cube of a unit.
+  after:
+  - s1
+- id: s5
+  title: Units up to cubes
+  output: Part (c) holds.
+  after:
+  - s4

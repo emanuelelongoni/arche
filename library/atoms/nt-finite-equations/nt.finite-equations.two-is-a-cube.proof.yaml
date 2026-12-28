@@ -1,0 +1,76 @@
+id: nt.finite-equations.two-is-a-cube.proof
+kind: proof
+cluster: nt-finite-equations
+status: draft
+title: Exchange the two cubes
+gist: The solutions of x³ + y³ = 1 come in pairs, except for those with x = y, and these exist exactly when two is
+  a cube.
+body: |-
+  *The idea*
+
+  Gauss counted the solutions of $x^3+y^3=1$ modulo $p$. Exchanging $x$ and $y$ pairs them off. A solution without a partner has $x=y$, so $2x^3=1$, and then $2$ is a cube. So it is enough to know whether the number of solutions is even or odd.
+
+  *The argument*
+
+  *Step 1.* If $p=3$ or $p\equiv2\pmod3$, exactly one class $x$ has $x^3=2$. For $p=3$ we have $x^3=x$ for all classes. For $p\equiv2\pmod3$ the number $3$ does not divide the order $p-1$ of the group of the nonzero classes, so no class except $1$ has the third power $1$. So $x\mapsto x^3$ is injective on this finite group, and it is a bijection. It sends $0$ to $0$, so it is a bijection of all classes.
+
+  From now on let $p\equiv1\pmod3$. The group of the nonzero classes is cyclic of the order $p-1$, which $3$ divides. So exactly three classes have the third power $1$, and if $2$ is a cube, it is the cube of exactly three classes.
+
+  *Step 2.* Let $N$ be the number of the pairs $(x,y)$ of classes with $x^3+y^3=1$. Then $2$ is a cube modulo $p$ if and only if $N$ is odd. The map $(x,y)\mapsto(y,x)$ sends solutions to solutions, and it is its own inverse. The solutions with $x\ne y$ form pairs. So $N$ is odd if and only if the number of the solutions with $x=y$ is odd. These are the classes $x$ with $2x^3=1$, that is, $(x^{-1})^3=2$. Their number is $3$ if $2$ is a cube, and $0$ otherwise.
+
+  *Step 3.* By [[nt.finite-equations.cubic]] there are integers $A,B$ with $4p=A^2+27B^2$ and $A\equiv1\pmod3$, the number $A$ is determined by $p$, and $N=p-2+A$. As $p$ is odd, $2$ is a cube if and only if $A$ is even.
+
+  *Step 4.* $A$ is even if and only if $p=u^2+27v^2$ for some integers $u,v$. If $A$ is even, then $27B^2=4p-A^2$ is divisible by $4$, so $B$ is even, and $p=\bigl(\frac A2\bigr)^2+27\bigl(\frac B2\bigr)^2$. Conversely let $p=u^2+27v^2$. Then $3$ does not divide $u$, since $p\ne3$. Choose the sign of $u$ such that $2u\equiv1\pmod3$. Then $4p=(2u)^2+27(2v)^2$, and as $A$ is determined, $A=2u$. $\blacksquare$
+
+  *Remarks*
+
+  The law of cubic reciprocity gives another proof. It also answers the question for other numbers in the place of $2$. The symmetry used here is special to $2$: it is the coefficient that appears when two equal cubes are added.
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+proves: nt.finite-equations.two-is-a-cube
+requires:
+- atom: nt.finite-equations.cubic
+  capability: apply
+  reason: It gives the number of solutions, and says that the number $A$ is determined by the prime.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: How many cube roots
+  output: For $p=3$ and $p\equiv2\pmod3$ exactly one class has the third power $2$. For $p\equiv1\pmod3$ there are
+    three or none.
+- id: s2
+  title: Odd or even
+  output: For $p\equiv1\pmod3$ the number $2$ is a cube if and only if $N$ is odd.
+  after:
+  - s1
+- id: s3
+  title: Gauss's count
+  output: $2$ is a cube if and only if $A$ is even.
+  after:
+  - s2
+- id: s4
+  title: Halve both numbers
+  output: $A$ is even if and only if $p=u^2+27v^2$ for some integers $u,v$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $p$ is a prime with $p\equiv1\pmod3$
+  used_in:
+  - s2
+  - s3
+  - s4
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: The solutions $(x,y)$ and $(y,x)$ are partners. Only the solutions with $x=y$ are left, and they are the
+    cube roots of $2$ turned upside down.
+  distance: 1
+  span:
+  - s2

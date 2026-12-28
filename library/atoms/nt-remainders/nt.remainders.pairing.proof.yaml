@@ -1,0 +1,155 @@
+id: nt.remainders.pairing.proof
+kind: proof
+cluster: nt-remainders
+status: draft
+title: Every remainder gets its share
+gist: Modulo a prime each remainder must be the value of equally many classes of pairs, which a curved quadratic form
+  does not allow, and the area under a flat one leaves only two polynomials.
+body: |-
+  *The idea*
+
+  The numbers $0,1,\ldots,n$ are spread evenly over the remainders modulo a prime. If $P$ numbers all pairs, then the pairs with $P(x,y)\le n$ must be spread in the same way. But they fill a region of the quadrant, and in a region every class of pairs is about equally frequent. So each remainder must be the value of $P$ for equally many classes of pairs. For most quadratic polynomials it is not.
+
+  *The argument*
+
+  Write
+  $$P(x,y)=Q(x,y)+L(x,y)+f,\qquad Q=\tfrac12(ax^2+2bxy+cy^2),\quad L=dx+ey.$$
+
+  *Step 1.* The numbers $a,b,c,f$ and $\frac a2+d$, $\frac c2+e$ are integers, and $f\ge0$. So $2P$ has integer coefficients. The values of $P$ on $\mathbb N^2$ are integers, and
+  $$f=P(0,0),\quad \tfrac a2+d=P(1,0)-P(0,0),\quad a=P(2,0)-2P(1,0)+P(0,0),\quad b=P(1,1)-P(1,0)-P(0,1)+P(0,0).$$
+  The same holds for $c$ and $\frac c2+e$ with the variables exchanged.
+
+  *Step 2.* We have $Q(u,v)>0$ for all real $u,v\ge0$ that are not both $0$. In particular $a>0$ and $c>0$. First let $u,v\in\mathbb N$. The values $P(tu,tv)=Q(u,v)t^2+L(u,v)t+f$ are at least $0$ for all $t\in\mathbb N$, so $Q(u,v)\ge0$. Suppose that $Q(u,v)=0$ and $(u,v)\ne(0,0)$. Then $P(tu,tv)=wt+f$ with the integer $w=L(u,v)=P(u,v)-f$, and $w\ge1$, because $P$ is injective and has no negative values.
+
+  If $Q$ is not the zero polynomial, there is $(u_1,v_1)\in\mathbb N^2$ with $Q(u_1,v_1)>0$, since a polynomial that vanishes on $\mathbb N^2$ is zero. Multiply $(u_1,v_1)$ by a large even number. Then $Q(u_1,v_1)$ and $L(u_1,v_1)$ are integers, and $m=Q(u_1,v_1)w+L(u_1,v_1)$ is positive. Now
+  $$P(u_1w,v_1w)=Q(u_1,v_1)w^2+L(u_1,v_1)w+f=wm+f=P(mu,mv).$$
+  As $P$ is injective, $(u_1w,v_1w)=(mu,mv)$. But $Q(u_1w,v_1w)=w^2Q(u_1,v_1)>0$ and $Q(mu,mv)=0$, a contradiction. If $Q$ is the zero polynomial, then $d=P(1,0)-f$ and $e=P(0,1)-f$ are integers. They are at least $1$, as $w$ was, and $P(e,0)=de+f=P(0,d)$, a contradiction again.
+
+  So $Q(u,v)>0$ for $(u,v)\in\mathbb N^2$ other than $(0,0)$, in particular $a=2Q(1,0)>0$ and $c=2Q(0,1)>0$. By scaling this holds for nonnegative rational numbers, and by continuity $Q\ge0$ on the real quadrant. Suppose that $Q(u,v)=0$ for some real $u,v\ge0$, not both $0$. As $a,c>0$, both are positive. The polynomial $2Q(1,\tau)=a+2b\tau+c\tau^2$ is nowhere negative for $\tau\ge0$ and has the zero $\frac vu>0$. So this is a double zero, $\frac vu=-\frac bc$. Then $b<0$, and $(c,-b)$ is a pair of natural numbers with $Q(c,-b)=0$, which we have excluded.
+
+  *Step 3.* For $n\ge1$ let $R_n$ be the set of the $(x,y)\in\mathbb N^2$ with $P(x,y)\le n$. It has $n+1$ elements. For each $q\ge1$ and all $i,j$ the number of the $(x,y)\in R_n$ with $x\equiv i$, $y\equiv j\pmod q$ is $\frac n{q^2}+O(\sqrt n)$. The values of $P$ on $R_n$ are $0,1,\ldots,n$, each taken once. By Step 2 the continuous function $Q$ has a smallest value $\kappa>0$ on the segment $u+v=1$, $u,v\ge0$. So $P(x,y)\ge\kappa(x+y)^2-\lambda(x+y)$ on $\mathbb N^2$ with $\lambda=|d|+|e|$. Hence there is a number $C$ with $x+y\le C\sqrt n$ for all $n\ge1$ and all $(x,y)\in R_n$.
+
+  Fix $y$. As $a>0$, the function $x\mapsto P(x,y)$ is convex, so the $x\in\mathbb N$ with $P(x,y)\le n$ are consecutive integers or there are none. Among consecutive integers the numbers of members of two classes modulo $q$ differ by at most $1$. At most $C\sqrt n+1$ values of $y$ occur. So if $i$ is replaced by another class, the number of points changes by at most $C\sqrt n+1$. As $c>0$, the same holds for $j$. So the $q^2$ numbers differ from each other by at most $2(C\sqrt n+1)$, and their sum is $n+1$. So each of them is $\frac n{q^2}+O(\sqrt n)$.
+
+  *Step 4.* We have $b^2=ac$. Suppose that $D=b^2-ac\ne0$, and let $p$ be an odd prime that does not divide $aD$. By Step 1 the remainder of $P(x,y)$ modulo $p$ depends only on the classes of $x$ and $y$. For a class $r$ let $M_r$ be the number of the pairs of classes modulo $p$ at which $P$ has the value $r$. By Step 3 the number of points of $R_n$ with a value in $r$ is $M_r\frac n{p^2}+O(\sqrt n)$. But these values are the numbers from $0$ to $n$ in the class $r$, and there are $\frac np+O(1)$ of them. Divide by $n$ and let $n\to\infty$. So $M_r=p$ for every $r$.
+
+  As $p$ does not divide $D$, there are integers $x_0,y_0$ with $ax_0+by_0+d'\equiv0$ and $bx_0+cy_0+e'\equiv0\pmod p$, where the integers $d',e'$ are chosen with $2d'\equiv2d$ and $2e'\equiv2e\pmod p$. In $2P(x_0+x,y_0+y)$ the terms of degree $1$ in $x$ and $y$ are then divisible by $p$, so
+  $$2P(x_0+x,y_0+y)\equiv2P(x_0,y_0)+2Q(x,y)\pmod p$$
+  for all integers $x,y$. So for $r=P(x_0,y_0)$ the number $M_r$ counts the zeros of $2Q$ modulo $p$. We have $2aQ=(ax+by)^2-Dy^2$, and $(x,y)\mapsto(ax+by,y)$ is a bijection of the pairs of classes, as $p\nmid a$. So $M_r$ is the number of the pairs of classes with $X^2=Dy^2$. If $D$ is not a square modulo $p$, only $(0,0)$ is one, and $M_r=1$. If $D\equiv\rho^2$, they form the two lines $X=\rho y$ and $X=-\rho y$, which are different and share the point $(0,0)$, and $M_r=2p-1$. In both cases $M_r\ne p$, a contradiction.
+
+  *Step 5.* We have $Q(x,y)=\frac12(x+y)^2$. By Step 4 $b^2=ac>0$. If $b<0$, then $(c,-b)\in\mathbb N^2$ and $2Q(c,-b)=ac^2-2b^2c+cb^2=c(ac-b^2)=0$, against Step 2. So $b>0$. Let $g$ be the greatest common divisor of $a$ and $c$. The coprime integers $\frac ag$ and $\frac cg$ have the product $\bigl(\frac bg\bigr)^2$, which is an integer and a square of a rational number, so of an integer. So both are squares, $a=g\mu^2$ and $c=g\nu^2$ with integers $\mu,\nu\ge1$, and $b=g\mu\nu$. With $\sigma=\mu x+\nu y$ we have $Q=\frac g2\sigma^2$ and $|L|\le\lambda\sigma$ on $\mathbb N^2$. So there is a number $C'$ such that for all large $n$ every point of $\mathbb N^2$ with $\sigma\le\sqrt{2n/g}-C'$ is in $R_n$, and every point of $R_n$ has $\sigma\le\sqrt{2n/g}+C'$. The number of points of $\mathbb N^2$ with $\mu x+\nu y\le T$ is $\frac{T^2}{2\mu\nu}+O(T)$ for $T\ge1$, the area of a triangle up to its border. So
+  $$n+1=|R_n|=\frac{2n/g}{2\mu\nu}+O(\sqrt n),$$
+  and $g\mu\nu=1$. So $g=\mu=\nu=1$.
+
+  *Step 6.* On the diagonals $P$ has a simple form. With $s=x+y$ we have $P(x,y)=b_s+\delta x$, where $\delta=d-e$, $k=2e$ and
+  $$b_s=\frac{s(s+k)}2+f.$$
+  By Step 1 $\frac12+d$ and $\frac12+e$ are integers, so $\delta$ is an integer and $k$ is odd. We have $\delta=P(1,0)-P(0,1)\ne0$. Exchanging $x$ and $y$ changes the sign of $\delta$, so we may assume $\delta\ge1$. The values of $P$ on the diagonal $x+y=s$ are $b_s,b_s+\delta,\ldots,b_s+s\delta$, all in one class modulo $\delta$.
+
+  *Step 7.* We have $\delta=1$ and $k=1$. For $s,h\in\mathbb N$
+  $$b_{s+h}-b_s=\frac{h(2s+h+k)}2 .$$
+  So there is $s_0$ such that $b_s$ increases for $s\ge s_0$. Let $s\ge s_0$ be so large that $b_s$ is greater than all values of $P$ on the diagonals before $s_0$. For $h=2\delta$ the difference is divisible by $\delta$. So there is a smallest $h\ge1$ with $b_{s+h}\equiv b_s\pmod\delta$, and $h\le2\delta$.
+
+  The number $v=b_s+(s+1)\delta$ is a value of $P$, say on the diagonal $x+y=s'$. Then $s'\ge s_0$ and $b_{s'}\equiv v\equiv b_s$. If $s'\le s$, the largest value on that diagonal is $b_{s'}+s'\delta\le b_s+s\delta<v$. So $s'>s$, hence $s'\ge s+h$ and $v\ge b_{s'}\ge b_{s+h}$. On the other side $b_{s+h}$ is greater than $b_s$, is in the same class modulo $\delta$ and is not a value on the diagonal $s$. So $b_{s+h}\ge v$. Together $b_{s+h}=v$, that is
+  $$h(2s+h+k)=2\delta(s+1).$$
+  This holds for all large $s$, where $h\le2\delta$ may depend on $s$. Some $h$ belongs to infinitely many $s$. Comparing the coefficients of $s$, and then the rest, gives $h=\delta$ and $\delta+k=2$. With $k=2-\delta$ the equation says $(h-\delta)(2s+2+h)=0$. So $h=\delta$ for all large $s$.
+
+  As $k$ is odd, $\delta$ is odd. Suppose that $\delta\ge3$. Then $b_{s+1}-b_s=\frac{2s+1+k}2=s+\frac{3-\delta}2$ is divisible by $\delta$ for infinitely many $s$, because $\frac{3-\delta}2$ is an integer. For these $s$ we have $h=1$, not $\delta$. So $\delta=1$ and $k=1$.
+
+  *Step 8.* $P$ is one of the two polynomials. By Step 7 $P(x,y)=\frac{s(s+1)}2+x+f$, if $x$ and $y$ were not exchanged. Its smallest value is $P(0,0)=f$, and $0$ is a value. So $f=0$. If they were exchanged, $x$ is replaced by $y$. $\blacksquare$
+
+  *Remarks*
+
+  The area enters only in Step 5. For other forms $Q$ the area of the region $Q\le1$ in the quadrant is given by an angle or a logarithm. Fueter and Pólya had to show that this area is not the one that is needed, and they used Lindemann's theorem on transcendental numbers. M. A. Vsemirnov published elementary proofs in 2001. The one that M. B. Nathanson presents in *Cantor polynomials and the Fueter–Pólya theorem* (2015, arXiv:1512.08261) also looks at remainders modulo a prime. It chooses the prime with the law of quadratic reciprocity and Dirichlet's theorem on primes in progressions. Counting the shares, as here, makes any large prime good enough. The comparison of two points in Step 2 is taken from there.
+
+  J. S. Lew and A. L. Rosenberg showed in 1978 that no polynomial of degree $3$ or $4$ numbers all pairs. Nathanson states as a conjecture that no polynomial of any higher degree does.
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+proves: nt.remainders.pairing
+relations:
+- relation: contrasts-with
+  target: nt.finite-equations.diagonal
+  reason: There the number of solutions modulo a prime is near the average. Here the proof lives from the fact that
+    it is not equal to it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The coefficients
+  output: The numbers $a,b,c,f$ and $\frac a2+d$, $\frac c2+e$ are integers, and $f\ge0$.
+- id: s2
+  title: No flat direction
+  output: $Q(u,v)>0$ for all real $u,v\ge0$ that are not both $0$.
+  after:
+  - s1
+- id: s3
+  title: Equal shares
+  output: In the region $P\le n$ each pair of classes modulo $q$ has $\frac n{q^2}+O(\sqrt n)$ points.
+  after:
+  - s2
+- id: s4
+  title: Count modulo a prime
+  output: $b^2=ac$.
+  after:
+  - s1
+  - s3
+- id: s5
+  title: Measure a triangle
+  output: $Q(x,y)=\frac12(x+y)^2$.
+  after:
+  - s2
+  - s3
+  - s4
+- id: s6
+  title: Along the diagonals
+  output: On the diagonal $x+y=s$ the values are $b_s,b_s+\delta,\ldots,b_s+s\delta$, after an exchange of $x$ and
+    $y$ with $\delta\ge1$.
+  after:
+  - s1
+  - s5
+- id: s7
+  title: The next diagonal begins where one ends
+  output: $\delta=1$ and $k=1$.
+  after:
+  - s6
+- id: s8
+  title: The end
+  output: $P$ is one of the two polynomials.
+  after:
+  - s7
+hypotheses:
+- hypothesis: $P$ has degree at most $2$
+  used_in:
+  - s1
+  - s2
+  - s4
+  - s6
+- hypothesis: $P$ is injective on $\mathbb N^2$
+  used_in:
+  - s2
+  - s3
+  - s6
+  - s7
+- hypothesis: Every natural number is a value
+  used_in:
+  - s3
+  - s4
+  - s5
+  - s7
+  - s8
+- hypothesis: The coefficients are real
+  used_in: []
+  note: Nothing more is assumed. That $2P$ has integer coefficients follows from the values.
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: 'The pairs with $P\le n$ whose value lies in one class modulo $p$ are counted twice: by their values,
+    which are the numbers up to $n$, and by the classes of $x$ and $y$.'
+  distance: 1
+  span:
+  - s4

@@ -1,0 +1,49 @@
+id: nt.elliptic.eg-cube-minus-two
+kind: example
+cluster: nt-elliptic
+status: draft
+title: Two whole solutions and infinitely many fractions
+gist: The equation y² = x³ − 2 has only two solutions in integers, but one tangent after another gives infinitely
+  many in fractions.
+body: |-
+  Let $E:y^2=x^3-2$. Here $4a^3+27b^2=108\ne0$ in the notation of [[nt.elliptic.curve]].
+
+  *In integers*
+
+  By [[nt.diophantine.square-plus]] (b) the only integers with $y^2=x^3-2$ are $x=3$, $y=\pm5$.
+
+  *A tangent*
+
+  Let $P=(3,5)$. The tangent at $P$ has the slope $\lambda=\frac{3\cdot3^2}{2\cdot5}=\frac{27}{10}$. Its third point with the curve has the first coordinate
+  $$\lambda^2-3-3=\frac{729}{100}-6=\frac{129}{100}$$
+  and the second coordinate $5+\frac{27}{10}\bigl(\frac{129}{100}-3\bigr)=\frac{383}{1000}$. So $2P=\bigl(\frac{129}{100},-\frac{383}{1000}\bigr)$. Indeed $129^3-2\cdot100^3=2146689-2000000=146689=383^2$.
+
+  *In fractions*
+
+  The point $2P$ has coordinates that are not integers. By the theorem of Nagell and Lutz [[nt.elliptic.torsion]] (a) it does not have finite order. So $P$ does not have finite order either, and the points $P,2P,3P,\ldots$ are all different. So there are infinitely many pairs of fractions with $y^2=x^3-2$.
+
+  The points $P,2P,4P,8P,\ldots$ are different too. Up to the sign of $y$ they are what one gets by drawing the tangent at $P$, then the tangent at its third point, and so on.
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.curve
+  capability: apply
+  reason: Take the tangent at a point and find its third point with the curve.
+- atom: nt.elliptic.group
+  capability: apply
+  reason: The multiples of a point are defined, and two equal ones give a point of finite order.
+- atom: nt.elliptic.torsion
+  capability: apply
+  reason: A point of finite order has integer coordinates.
+- atom: nt.diophantine.square-plus
+  capability: apply
+  reason: It lists the solutions in integers.
+parts:
+- id: in-integers
+  title: In integers
+- id: a-tangent
+  title: A tangent
+- id: in-fractions
+  title: In fractions

@@ -1,0 +1,52 @@
+id: x.nt.places.three-cubics.solution
+kind: solution
+cluster: nt-places
+status: draft
+title: A remainder, a guess and a theorem
+gist: Remainders modulo seven exclude the first equation, the second has an obvious solution, and the third is excluded
+  by Selmer's theorem.
+body: |-
+  *The answer*
+
+  Only (b) has one, for example $(1,1,1)$.
+
+  *The argument*
+
+  *Step 1.* The equation (a) has no solution. Suppose that there is one, and divide by common prime factors until no prime divides all three numbers. Modulo $7$ a cube is $0$, $1$ or $-1$. So $x^3+2y^3$ is congruent to one of $0,\pm1,\pm2,\pm3$, and it is $0$ only if both cubes are. So $7$ divides $x$ and $y$. Then $7^3$ divides $7z^3$, and $7$ divides $z$, a contradiction.
+
+  *Step 2.* The equation (b) has the solution $(1,1,1)$, since $1+2=3$.
+
+  *Step 3.* The equation (c) has no solution. If $3x^3+4y^3=5$ with fractions $x,y$, then $(x,y,-1)$ is a rational solution of $3x^3+4y^3+5z^3=0$ other than $(0,0,0)$. By [[nt.places.selmer-global]] there is none. $\blacksquare$
+
+  *Remarks*
+
+  The first equation fails at the place $7$. For $3x^3+4y^3+5z^3=0$ there is no such place, by [[nt.places.selmer]].
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+solves: x.nt.places.three-cubics
+requires:
+- atom: nt.places.selmer-global
+  capability: apply
+  reason: It excludes the third equation.
+- atom: nt.places.selmer
+  capability: read
+  reason: No place excludes Selmer's equation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Seven excludes the first
+  output: The equation (a) has no solution.
+- id: s2
+  title: A solution of the second
+  output: The equation (b) has the solution $(1,1,1)$.
+- id: s3
+  title: Selmer excludes the third
+  output: The equation (c) has no solution.

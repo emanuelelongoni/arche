@@ -1,0 +1,45 @@
+id: x.nt.remainders.wedge.solution
+kind: solution
+cluster: nt-remainders
+status: draft
+title: Column after column
+gist: The columns of the wedge have lengths that grow by the same amount, so the number at which a column begins is
+  a quadratic polynomial.
+body: |-
+  *The answer*
+
+  (b) $\frac{kx(x-1)}2+x+y$. (c) $\frac{kx(x-1)}2+(k+1)x-y$.
+
+  *The argument*
+
+  *Step 1.* The column of the points of $W_k$ with a given $x$ has $kx+1$ points, for $y=0,1,\ldots,kx$. So the columns before it have together
+  $$\sum_{i=0}^{x-1}(ki+1)=\frac{kx(x-1)}2+x$$
+  points.
+
+  *Step 2.* Parts (a) and (b) hold. Number the columns one after the other, each from below. The point $(x,y)$ gets the number of the points before it, $\frac{kx(x-1)}2+x+y$. Every natural number occurs once, because the columns are finite and none is empty. For $k=2$ this is $x^2+y$.
+
+  *Step 3.* Part (c) holds. Number each column from above. Then $y$ is replaced by $kx-y$. This gives another polynomial, because the coefficient of $y$ is now $-1$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/09-numbers.md
+  original: true
+references: []
+solves: x.nt.remainders.wedge
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The length of a column
+  output: The column at $x$ has $kx+1$ points, and the columns before it have $\frac{kx(x-1)}2+x$.
+- id: s2
+  title: From below
+  output: Parts (a) and (b) hold.
+  after:
+  - s1
+- id: s3
+  title: From above
+  output: Part (c) holds.
+  after:
+  - s1

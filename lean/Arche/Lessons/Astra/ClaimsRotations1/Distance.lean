@@ -53,7 +53,8 @@ lemma orderThree {G : Subgroup S} [Finite G] {g : S} {a : V}
 lemma cannotFlip {g : S} {p : V} (hp : p ⬝ᵥ p = 1) (ho : orderOf g = 3) :
     act g p ≠ -p := by
   intro he
-  have h : g^3 = 1 := ho ▸ pow_orderOf_eq_one g
+  have h := pow_orderOf_eq_one g
+  rw [ho] at h
   have e : act (g^3) p = -p := by
     have hn : act g (-p) = -act g p := mulVec_neg _ _
     rw [pow_succ,sq,mul_assoc,Twelve.act_mul,Twelve.act_mul,he,hn,he,neg_neg,he]
@@ -92,7 +93,7 @@ lemma small {a b : V} (ha : a ⬝ᵥ a = 1) (hb : b ⬝ᵥ b = 1)
       by_cases h : g ∈ stab G p
       · exact Or.inl h.2
       · exact Or.inr (pair G hp (by omega) g hg h)
-    all_goals simp [e] <;> omega
+    all_goals simp [e]
   intro g hg
   obtain ⟨p,hp,div⟩ := (polesOfRotationGroup G).2.2.2.2.2.2 gn g hg
   have he := lo _ (Twelve.occurs G hn hp)

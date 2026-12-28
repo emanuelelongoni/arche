@@ -45,7 +45,7 @@ lemma pairings (G : Subgroup S) [Finite G] (p : V) (hp : p ∈ poles G)
     x ⬝ᵥ y = (√5)⁻¹ ∨ x ⬝ᵥ y = -(√5)⁻¹ := by
   have cnt := countOrbit G p
   rw [card,size] at cnt
-  have gs : Nat.card G = 60 := by omega
+  have gs : Nat.card G = 60 := cnt.symm
   have mem := occurs G (by omega) hp
   rw [card] at mem
   have row : sortedOrders G = [2,3,5] := by

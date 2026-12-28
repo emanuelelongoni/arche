@@ -12,7 +12,7 @@ lemma scalar (a b : V) (ha : a ⬝ᵥ a = 1) (hb : b ⬝ᵥ b = 1) (α β : ℝ)
     (polar b hb β * polar a ha α).val.re =
       cos α * cos β - sin α * sin β * (a ⬝ᵥ b) := by
   change ((polar b hb β).val * (polar a ha α).val).re = _
-  simp [polar,vec,dotProduct,Fin.sum_univ_succ]
+  simp [polar,Arche.Lessons.Linear.SU2CoversSO3.vec,dotProduct,Fin.sum_univ_succ]
   ring
 
 /-- The order of multiplication is second turn times first. Polar
@@ -27,6 +27,6 @@ theorem certificate (a b : V) (ha : a ⬝ᵥ a = 1) (hb : b ⬝ᵥ b = 1)
   · rw [← pi_polar,← pi_polar,← map_mul,h,pi_polar]
   · have e := scalar a b ha hb α β
     rw [h,hd] at e
-    simpa [polar,vec] using e
+    simpa [polar,Arche.Lessons.Linear.SU2CoversSO3.vec] using e
 
 end Arche.Lessons.Astra.ClaimsRotations1.Third

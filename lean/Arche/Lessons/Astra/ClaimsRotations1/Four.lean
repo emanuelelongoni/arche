@@ -11,7 +11,7 @@ noncomputable section
 def pin : V := fun _ => (√3)⁻¹
 
 lemma pinUnit : pin ⬝ᵥ pin = 1 := by
-  simp [pin,dotProduct,Fin.sum_univ_three]
+  simp [pin,dotProduct]
   field_simp
   nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 3)]
 
@@ -23,7 +23,7 @@ lemma cube : pin ⬝ᵥ act d₁ pin = -1/3 := by
 lemma golden : pin ⬝ᵥ act turn pin = √5/3 := by
   norm_num [pin,act,turn,mulVec,dotProduct,Fin.sum_univ_three,goldenRatio]
   field_simp
-  linear_combination -2 * √5 * (sq_sqrt (by norm_num : (0:ℝ) ≤ 3))
+  linear_combination -4 * √5 * (sq_sqrt (by norm_num : (0:ℝ) ≤ 3))
 
 lemma candidates (x : ℝ) (hx : Allowed x) :
     ∃ (q : V) (hq : q ⬝ᵥ q = 1), third q hq ∈ Rot ico ∧ pin ⬝ᵥ q = x := by
@@ -38,7 +38,7 @@ lemma candidates (x : ℝ) (hx : Allowed x) :
   have move {v : V} {hv : v ⬝ᵥ v = 1} (h : third v hv ∈ Rot ico)
       {g : S} (hg : g ∈ Rot ico) : third (act g v) (Twelve.moved hv g) ∈ Rot ico := by
     unfold third
-    rw [Twelve.conjugate]
+    rw [Twelve.conjugate hv]
     exact (Rot ico).mul_mem ((Rot ico).mul_mem hg h) ((Rot ico).inv_mem hg)
   have hd : d₁ ∈ Rot ico := onI (by simp [gens])
   have ht : turn ∈ Rot ico := onI (by simp [gens])
@@ -71,7 +71,7 @@ theorem certificate :
     funext i
     fin_cases i <;> norm_num [act,cyc,pin,mulVec,dotProduct,Fin.sum_univ_three]
   have sub : generated pin q pinUnit hq ≤ Rot ico := by
-    apply Subgroup.closure_le.mpr
+    apply (Subgroup.closure_le _).mpr
     rintro g (rfl|rfl)
     · exact hp
     · exact hm

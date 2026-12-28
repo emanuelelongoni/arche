@@ -43,7 +43,7 @@ lemma equalColor {g h : Motion} (hg : g ∈ G) (hh : h ∈ G)
   rw [pt_eq]
   change shift _ ∈ G
   rw [show shift (g • x - h • x) = g*h⁻¹ by
-    ext1 <;> simp [act,e,h.nz,mul_neg,← mul_assoc] <;> ring]
+    ext1 <;> simp [act,e,h.nz,mul_neg]; ring]
   exact G.mul_mem hg (G.inv_mem hh)
 
 lemma size (G : Subgroup Motion) (x : ℂ) : (fixes G x).ncard = Plane.order G x := by
@@ -88,7 +88,7 @@ lemma orbit_size (G : Subgroup Motion) (x : ℂ) :
     refine ⟨(q,(t⁻¹*a).rot),⟨hq,t⁻¹*a,G.mul_mem (G.inv_mem ht) ha,
       by rw [mul_smul,← et,inv_smul_smul],rfl⟩,?_⟩
     change (g q).rot * (t⁻¹*a).rot = a.rot
-    simp [t,← mul_assoc,(g q).nz]
+    simp [t,(g q).nz]
 
 def points (G : Subgroup Motion) (r : ℂ) : Set (torus G) :=
   {q | ∃ x, pt G x = q ∧ r ∈ fixes G x}
@@ -119,11 +119,11 @@ lemma point_count (L : Submodule ℤ ℂ) [DiscreteTopology L] [IsZLattice ℝ L
   have ht : (1-g.rot)*t = g.trans := mul_div_cancel₀ _ (sub_ne_zero.mpr (Ne.symm hn))
   apply Set.ncard_congr (fun q _ => q - pt G t)
   · rintro _ ⟨x,rfl,hx⟩
-    exact ⟨x-t,rfl,by rw [mul_sub,ht]; exact (at_color hg x).mp hx⟩
-  · exact fun _ _ _ _ e => sub_right_injective _ e
+    exact ⟨x-t,rfl,by rw [mul_sub,ht]; exact show _ ∈ L.toAddSubgroup by rw [hl]; exact (at_color hg x).mp hx⟩
+  · exact fun _ _ _ _ e => sub_left_inj.mp e
   · rintro _ ⟨x,rfl,hx⟩
     refine ⟨pt G (x+t),⟨x+t,rfl,(at_color hg _).mpr ?_⟩,?_⟩
-    · rwa [mul_add,ht,add_sub_cancel_right]
+    · rw [mul_add,ht,add_sub_cancel_right,← hl]; exact hx
     · change pt G x + pt G t - pt G t = _
       exact add_sub_cancel_right _ _
 
@@ -162,6 +162,119 @@ lemma distinct {s : Finset ℂ} (hs : Reps G s) (x : ℂ) (hx : x ∈ s)
   obtain ⟨c,hc,ec⟩ := of_pt (ea.trans eb.symm)
   exact ⟨_,G.mul_mem (G.inv_mem hb) (G.mul_mem hc ha),by
     rw [mul_smul,mul_smul,ec,inv_smul_smul]⟩
+
+lemma sumColors (h : ∃ x, Centre G x) (s : Finset ℂ) (hs : (s : Set ℂ) = colors G) :
+    ∑ r ∈ s, Complex.normSq (1-r) = 2 * (colors G).ncard := by
+  classical
+  obtain ⟨x,g,hg,hne,e⟩ := h
+  have gn : g.rot ≠ 1 := fun he => hne (determined (h := 1) he (e.trans (one_smul _ _).symm))
+  have perm : s.image (fun r => g.rot*r) = s := by
+    ext r
+    rw [Finset.mem_image]
+    have mem (a : ℂ) : a ∈ s ↔ a ∈ colors G := by rw [← hs]; rfl
+    simp only [mem]
+    constructor
+    · rintro ⟨_,⟨a,ha,rfl⟩,rfl⟩
+      exact ⟨_,G.mul_mem hg ha,rfl⟩
+    · rintro ⟨a,ha,rfl⟩
+      exact ⟨_,⟨_,G.mul_mem (G.inv_mem hg) ha,rfl⟩,by simp [g.nz]⟩
+
+  have zero : ∑ r ∈ s, r = 0 := by
+    apply (mul_eq_zero.mp (show (g.rot-1)*(∑ r ∈ s, r) = 0 by
+      rw [sub_mul,one_mul,Finset.mul_sum,sub_eq_zero]
+      simpa [perm] using (Finset.sum_image (s := s) (g := fun r => g.rot*r)
+        (f := id) (fun _ _ _ _ e => mul_left_cancel₀ g.nz e)).symm)).resolve_left
+    exact sub_ne_zero.mpr gn
+  have form (r : ℂ) (hr : r ∈ s) : Complex.normSq (1-r) = 2 - 2*r.re := by
+    obtain ⟨a,_,rfl⟩ := (show r ∈ colors G by rw [← hs]; exact hr)
+    have h := Complex.normSq_eq_norm_sq a.rot
+    rw [a.unit,Complex.normSq_apply] at h
+    simp [Complex.normSq_apply]
+    nlinarith
+  rw [Finset.sum_congr rfl form,Finset.sum_sub_distrib,← Finset.mul_sum,
+    ← Complex.re_sum,zero,← hs,Set.ncard_coe_finset]
+  simp [mul_comm]
+
+
+lemma nonzero (fin : (colors G).Finite) : 0 < (colors G).ncard :=
+  (Set.ncard_pos fin).mpr ⟨1,1,G.one_mem,rfl⟩
+
+lemma total_row (fin : (colors G).Finite) (x : ℂ) :
+    (row G x).Finite ∧ ((row G x).ncard : ℝ) =
+      (colors G).ncard * (1 - 1 / (Plane.order G x : ℝ)) := by
+  have fs := fin.subset (subset_colors G x)
+  have fo : (orbit G x).Finite := finite_of_ncard_ne_zero fun h => by
+    have e := orbit_size G x
+    rw [h,zero_mul] at e
+    exact (nonzero fin).ne e
+  refine ⟨fo.prod fs.sdiff,?_⟩
+  have pos := ncard_ne_zero_of_mem (one_fix G x) fs
+  have p : ((fixes G x).ncard : ℝ) ≠ 0 := by exact_mod_cast pos
+  rw [row,ncard_prod,ncard_sdiff_singleton_of_mem (one_fix G x),← size,← orbit_size,
+    Nat.cast_mul,Nat.cast_sub (by omega),Nat.cast_one,Nat.cast_mul]
+  field_simp
+
+lemma lattice (h : Tidy G) (ht : ∃ v ∈ shifts G, v ≠ 0) :
+    DiscreteTopology (shifts G).toIntSubmodule := by
+  obtain ⟨v,hv,nv,least⟩ := shortest h ht
+  rw [discreteTopology_iff_isOpen_singleton_zero]
+  refine ⟨Metric.ball 0 ‖v‖,Metric.isOpen_ball,?_⟩
+  ext x
+  change dist (x.val : ℂ) 0 < ‖v‖ ↔ x = 0
+  rw [dist_zero_right]
+  constructor
+  · intro lt
+    exact Subtype.ext (by by_contra ne; exact lt.not_ge (least x x.property ne))
+  · rintro rfl
+    simpa using norm_pos_iff.mpr nv
+
+def Spans (G : Subgroup Motion) := Submodule.span ℝ (shifts G : Set ℂ) = ⊤
+
+lemma nontrivialShift (span : Spans G) : ∃ v ∈ shifts G, v ≠ 0 := by
+  by_contra! h
+  have t : Submodule.span ℝ (shifts G : Set ℂ) ≤ ⊥ :=
+    Submodule.span_le.mpr fun x hx => h x hx
+  rw [show Submodule.span ℝ (shifts G : Set ℂ) = ⊤ from span] at t
+  exact top_ne_bot (le_antisymm t bot_le)
+
+lemma total_col (h : Tidy G) (span : Spans G) {r : ℂ} (hr : r ∈ colors G \ {1}) :
+    (column G r).Finite ∧ ((column G r).ncard : ℝ) = Complex.normSq (1-r) := by
+  obtain ⟨⟨g,hg,rfl⟩,ne⟩ := hr
+  change g.rot ≠ 1 at ne
+  let L := (shifts G).toIntSubmodule
+  let : DiscreteTopology L := lattice h (nontrivialShift span)
+  let : IsZLattice ℝ L := ⟨span⟩
+  have card := point_count L rfl hg ne
+  have hf : (points G g.rot).Finite := by
+    apply finite_of_ncard_ne_zero
+    intro eq
+    rw [eq,Nat.cast_zero,eq_comm,Complex.normSq_eq_zero] at card
+    exact ne (sub_eq_zero.mp card).symm
+  exact ⟨hf.prod (finite_singleton _),by rw [column,ncard_prod,ncard_singleton,mul_one,card]⟩
+
+theorem budget (h : Tidy G) (span : Spans G) (center : ∃ x, Centre G x)
+    (s : Finset ℂ) (hs : Reps G s) :
+    ∑ x ∈ s, (1 - 1 / (Plane.order G x : ℝ)) = 2 := by
+  classical
+  have fin : (colors G).Finite := finite_rot h (nontrivialShift span)
+  let t := fin.toFinset
+  let c := t.erase 1
+  have ht : (t : Set ℂ) = colors G := fin.coe_toFinset
+  have hc : (c : Set ℂ) = colors G \ {1} := by rw [← ht]; exact Finset.coe_erase _ _
+  have col (r : ℂ) (hr : r ∈ c) := total_col h span (r := r) (by rw [← hc]; exact hr)
+  have dis (r : ℂ) (_ : r ∈ c) (t : ℂ) (_ : t ∈ c) (ne : r ≠ t) :
+      Disjoint (column G r) (column G t) := by
+    exact Set.disjoint_left.mpr fun _ a b => ne ((show _ = r from a.2).symm.trans b.2)
+  have e := congrArg (fun X => (Set.ncard X : ℝ)) (entries hs hc)
+  rw [Index.partition s _ (fun x _ => (total_row fin x).1) (distinct hs),
+    Index.partition c _ (fun r hr => (col r hr).1) dis, Nat.cast_sum, Nat.cast_sum,
+    Finset.sum_congr rfl (fun x _ => (total_row fin x).2),
+    Finset.sum_congr rfl (fun r hr => (col r hr).2),← Finset.mul_sum] at e
+  have eq : ∑ r ∈ c, Complex.normSq (1-r) = 2*(colors G).ncard := by
+    rw [← sumColors center t ht]
+    exact Finset.sum_erase_eq_of_eq_zero (by simp)
+  rw [eq,mul_comm (2:ℝ)] at e
+  exact mul_left_cancel₀ (by exact_mod_cast (nonzero fin).ne') e
 
 end
 end Arche.Lessons.Astra.ClaimsRotations1.Paper

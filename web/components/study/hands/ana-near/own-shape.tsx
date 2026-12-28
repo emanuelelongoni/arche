@@ -65,17 +65,17 @@ export default function OwnShape({ show = "steps" }: { show?: "steps" | "length"
       return (
         <>
           <p className="big">{star.length ? "All your steps lie on one line." : "You have no steps at all."}</p>
-          <p>{show === "steps" ? (star.length ? "So you never leave it." : "You stay where you are.") : "So most vectors get no length. Pull another tip out."}</p>
+          <p>{show === "steps" ? (star.length ? "So you never leave it." : "You stay where you are.") : "A length in the plane needs tips in two directions. Pull another tip out."}</p>
         </>
       );
     if (show === "steps")
       return (
         <>
-          <p className="big">{d ? (n < 4 ? "Your star has dents. Take more steps." : "The dents fill up.") : "Your steps make no dent."}</p>
+          <p className="big">{d ? (n < 4 ? "Your star has dents. Take more steps." : "The dents fill up.") : "Your tips make no dent."}</p>
           <p>
             {d
-              ? `To get between the tips ${name(d.v)} and ${name(d.w)}, take some steps along one arm and the others along the other. With more steps every share can be met more closely.`
-              : "However many steps you take, the shape stays the same. The broken line marks what can be met more and more closely."}
+              ? `To get between the tips ${name(d.v)} and ${name(d.w)}, take some steps along one arm and the others along the other. With many steps every share is met as closely as you like.`
+              : "However many steps you take, the drawing never leaves the broken line. And with many steps you come as close as you like to every point inside it."}
           </p>
         </>
       );

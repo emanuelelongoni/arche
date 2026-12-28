@@ -26,8 +26,8 @@ def six : Set (ℤ × ℤ) := four ∪ {(1, 1), (-1, -1)}
 /-- The steps of the king: along the streets and along both diagonals. -/
 def eight : Set (ℤ × ℤ) := six ∪ {(1, -1), (-1, 1)}
 
-/-- If one step changes `H` by at most `1`, and from each place but `(0,0)` some step back lowers `H`
-by `1`, then `H` counts the steps that are needed. -/
+/-- Let `H` be `0` at `(0,0)` and positive elsewhere. If one step raises `H` by at most `1`, and from each
+place but `(0,0)` some step back lowers `H` by `1`, then `H` counts the steps that are needed. -/
 theorem within_iff {S : Set (ℤ × ℤ)} {H : ℤ × ℤ → ℤ} (h0 : H 0 = 0) (hp : ∀ p, p ≠ 0 → 0 < H p)
     (up : ∀ s ∈ S, ∀ p, H (s + p) ≤ H p + 1)
     (down : ∀ p, p ≠ 0 → ∃ s ∈ S, H (p - s) = H p - 1) (n : ℕ) (p : ℤ × ℤ) :

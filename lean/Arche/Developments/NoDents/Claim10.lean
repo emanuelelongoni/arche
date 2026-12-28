@@ -34,7 +34,8 @@ variable {B : Set (ℝ × ℝ)}
 def factors (B : Set (ℝ × ℝ)) (v : ℝ × ℝ) : Set ℝ := {r | 0 < r ∧ r⁻¹ • v ∈ B}
 
 open Classical in
-/-- The smallest factor, and `0` for `v = 0`. -/
+/-- The greatest lower bound of the factors, and `0` for `v = 0`. By `length_isLeast` it is the smallest
+factor if `B` is closed, bounded and contains a disc around `0`. -/
 noncomputable def length (B : Set (ℝ × ℝ)) (v : ℝ × ℝ) : ℝ :=
   if v = 0 then 0 else sInf (factors B v)
 

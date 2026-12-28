@@ -1,5 +1,5 @@
 // A star with tips along the streets and the diagonals: (a, 0), (c, c), (0, b), (-d, d) and their opposites.
-// It is a set of steps on squared paper, and it may be the unit ball of a length.
+// They are steps on squared paper, and the closed line through them may be the edge of the unit ball of a length.
 
 export type Vec = [number, number];
 /** a, c, b, d: how far the tips are, 0 for none. */

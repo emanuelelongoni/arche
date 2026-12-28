@@ -102,13 +102,17 @@
   claim: 'A number p > 1 is prime if and only if no number d with d >= 2 and d * d <= p divides it. For every n the search through n + 1, n + 2, ...
     ends with the least prime larger than n, and the least divisor > 1 of n! + 1 is at least as large as this prime.'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLogicObjectsDependentEachItsOwn1/Search.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLogicObjectsDependentEachItsOwn1.Search.certificate
+    scope: "Square-root trial divisor criterion and terminating Nat.find search over offsets from n+1, with minimality of the prime and of the divisor of n!+1 and comparison for every natural n."
 - id: m8
   place: 'The tool with the machine in "An answer for each"'
   claim: 'Whether there is a 1 among the first five members of a 0-1 sequence is determined by its first five members, and not by its first four. No
     function from 0-1 sequences to two answers that depends for each sequence on finitely many members only is right for every sequence about "there
     are infinitely many ones".'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLogicObjectsDependentEachItsOwn1/Sequences.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLogicObjectsDependentEachItsOwn1.Sequences.certificate
+    scope: "Zero-based Boolean sequences, five positions sufficient and four insufficient, and no correct infinitude test even allowing an arbitrary finite set of positions per input."

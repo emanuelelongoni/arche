@@ -127,8 +127,10 @@
   claim: 'For any two different natural numbers m and n there is a family F of types over the numbers such that F(m) has an element and F(n) has none.
     Whenever a family F is such that F(m) has an element and F(n) has none, a proof of m = n (or of n = m) gives an element of the empty type.'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLogicObjectsConstructorsAWorldOfPoints1/Separation.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLogicObjectsConstructorsAWorldOfPoints1.Separation.certificate
+    scope: "All parts for Lean naturals and equality. A recursive family separates distinct numbers. Transport in either direction gives Empty for any separating family in any universe."
 - id: m9
   place: 'The tool on trees in "One rule for all"'
   claim: 'For every number a and every map g with two places there is exactly one function h from the trees of leaves and forks to the numbers with
@@ -136,5 +138,7 @@
     forks, for a = 1 and v + w + 1 the number of all nodes, and for a = 0 and max(v, w) + 1 the greatest number of forks on a way from the root to a
     leaf.'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLogicObjectsConstructorsAWorldOfPoints1/Trees.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLogicObjectsConstructorsAWorldOfPoints1.Trees.certificate
+    scope: "All parts for ordered binary trees. Induction proves uniqueness. Counts agree with postorder lists filtered by node kind or taken whole. A root-to-leaf path attains the stated height and every path is bounded by it."

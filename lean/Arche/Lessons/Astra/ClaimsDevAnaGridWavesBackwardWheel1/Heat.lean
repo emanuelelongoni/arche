@@ -17,13 +17,13 @@ theorem certificate (j x t : ℝ) :
     convert (((Complex.ofRealCLM.hasDerivAt (x := y)).const_mul (I*j)).cexp.const_mul
       (Complex.exp (-((j:ℂ)^2)*t))) using 1
     all_goals simp [show ∀ v : ℝ, ofRealCLM v = (v : ℂ) from fun _ => rfl]
-    all_goals ring
+    ring
   constructor
   · unfold u
     convert (((Complex.ofRealCLM.hasDerivAt (x := t)).const_mul (-((j:ℂ)^2))).cexp.mul_const
       (Complex.exp (I*j*x))) using 1
     all_goals simp [show ∀ v : ℝ, ofRealCLM v = (v : ℂ) from fun _ => rfl]
-    all_goals ring
+    ring
   · simp_rw [fun y => (dx y).deriv]
     convert (dx x).const_mul (I*j) using 1
     linear_combination - (j:ℂ)^2 * u j x t * Complex.I_sq

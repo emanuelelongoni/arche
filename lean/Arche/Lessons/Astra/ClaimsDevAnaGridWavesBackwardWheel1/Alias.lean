@@ -34,7 +34,6 @@ lemma sample (N : ℕ) (hN : 0 < N) (i j : ℤ) :
     push_cast
     rw [show (i : ℂ) = j + N * (k : ℂ) by linear_combination t]
     field_simp [hn]
-    ring
 
 theorem certificate (n : ℕ) (i : ℤ) :
     (∃! j : ℤ, |j| ≤ n ∧ agrees (2*n+1) i j) ∧

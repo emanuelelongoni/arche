@@ -61,7 +61,7 @@ export default function Chomp({ post }: PostProps) {
       : helped
         ? tips.length
           ? "The marked bite wins, if you go on as well as you begin."
-          : "Whatever you eat now, I can win. You had a better bite before."
+          : "Whatever you eat now, I can win."
         : ate
           ? `I ate ${pieces(ate)}. Your turn.`
           : "";

@@ -4,8 +4,9 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { blamed, joined, onceEach, oneHead } from "./prepare.mjs";
-import { Refused, Store, again, checks, decide, handing, letGo, passes, release, sane, standing } from "./store.mjs";
+import { barred, blamed, joined, onceEach, oneHead } from "./prepare.mjs";
+import { both, closed, lines } from "./rules.mjs";
+import { Refused, Store, again, checks, decide, handing, letGo, offered, passes, release, sane, standing, waits } from "./store.mjs";
 
 const text = { id: "reading:dev.a.b", mark: "m1", title: "A", review: "read", lean: { claims: 2, open: 0, used: 1, bare: [] } };
 const at = "2026-12-26T20:00:00Z";
@@ -146,9 +147,30 @@ test("one yes covers the list that was seen, and no other", (t) => {
   assert.throws(() => letGo(s, seen, [{ ...small, mark: "m2" }], [drill]), Refused);
   assert.throws(() => letGo(s, [], [], []), Refused);
   letGo(s, seen, [small], [drill]);
-  letGo(s, seen, [small], [drill], new Date(Date.now() + 5));
+  letGo(s, seen, [small], [drill], { now: new Date(Date.now() + 5) });
   assert.equal(Object.keys(s.all("releases")).length, 1);
   assert.match(handing(s.read(), [small]).words, /^- reading:b \(`reading:b` as of `m1`\): automatic; route automatic; A small correction\.$/m);
+});
+
+test("a group goes online only when it was marked, as it was then", (t) => {
+  const s = desk(t), near = { id: "entries:ring-near", mark: "0123456789", title: "Near rings", why: "Each has its certificate." }, site = { ...near, id: "site:web", title: "The site" }, groups = [near, site];
+  assert.throws(() => letGo(s, [], [], [], { groups }), Refused);
+  assert.throws(() => letGo(s, [], [], [], { groups, chosen: [{ id: near.id, mark: "old" }] }), Refused);
+  letGo(s, [], [], [], { groups, chosen: [near] });
+  assert.deepEqual(offered(s.read(), groups).map((g) => g.given), ["marked", null]);
+  // A second one marked before the hand-off joins the first.
+  letGo(s, [], [], [], { groups, chosen: [site], now: new Date(Date.now() + 5) });
+  const { words, names } = handing(s.read(), []);
+  assert.match(words, /^- Near rings \(`entries:ring-near` as of `0123456789`\): automatic; route automatic$/m);
+  assert.match(words, /`site:web`/);
+  assert.equal(names.releases.length, 1);
+  assert.equal(offered(s.read(), [{ ...near, mark: "changed" }])[0].given, null);
+});
+
+test("a text waits for what it links to, also through another one", () => {
+  const list = [{ id: "reading:a", needs: ["reading:b"] }, { id: "reading:b", needs: ["reading:a", "entries:x"] }, { id: "reading:c", needs: ["reading:d"] }, { id: "reading:e" }];
+  assert.deepEqual(waits(list, [{ id: "entries:x", given: null }]), { "reading:a": ["entries:x"], "reading:b": ["entries:x"], "reading:c": ["reading:d"] });
+  assert.deepEqual(waits(list, [{ id: "entries:x", given: "marked" }]), { "reading:c": ["reading:d"] });
 });
 
 test("a link that two branches add stands once", () => {
@@ -163,6 +185,12 @@ test("what two branches add to the list of things that compute is kept from both
   assert.equal(both.match(/^import .* from/gm).length, 2);
   assert.ok(both.startsWith('"use client";'));
   assert.equal(joined(both, with_("Boat")), both);
+});
+
+test("the hourly limit of GitHub is not taken for a lost sign-in", () => {
+  assert.match(barred("gh: API rate limit exceeded for user ID 1. (HTTP 403)"), /hourly limit/);
+  assert.match(barred("gh: Bad credentials (HTTP 401)"), /gh auth login/);
+  assert.match(barred("error connecting to api.github.com"), /does not answer/);
 });
 
 test("a pull request answers for the files that do not build, not for those that lead to them or for the one below it", async (t) => {
@@ -189,4 +217,24 @@ test("a pull request answers for the files that do not build, not for those that
   assert.deepEqual(await names("./web/Live.tsx:3:1\nUnexpected token\n"), [1]);
   // The type checker runs inside `web` and leaves that out of the names.
   assert.deepEqual(await names("parts.tsx(65,7): error TS2304: Cannot find name 'bounds'.\nFailed to type check.\n"), [2]);
+});
+
+test("two branches that add a rule to a style sheet at the same place both keep theirs, whole", () => {
+  const top = ".top {\n  color: red;\n}\n", end = ".pin {\n  height: 100%;\n}\n";
+  const one = ".a .top {\n  --sign: var(--c);\n}\n", other = ".b .top,\n.c .top {\n  --sign: var(--c);\n}\n";
+  assert.equal(both(top + end, top + one + end, top + other + end), top + one + other + end);
+  const narrow = (rule) => `@media (max-width: ${rule.length}px) {\n${rule}}\n`;
+  const joined = both(top, top + narrow(one), top + narrow(other));
+  assert.ok(closed(joined));
+  assert.equal(joined, top + narrow(one) + narrow(other));
+  // Two changes inside one block are both kept.
+  const block = (a, b) => `@media print {\n  .x { top: ${a}; }\n  .m { top: 0; }\n  .y { top: ${b}; }\n}\n`;
+  assert.equal(both(block(1, 1), block(2, 1), block(1, 2)), block(2, 2));
+});
+
+test("brackets in comments and strings of a style sheet do not count", () => {
+  assert.equal(closed('/* { */ .a::before { content: "}{"; }'), true);
+  assert.equal(closed(".a { .b { }"), false);
+  assert.equal(closed("} .a {"), false);
+  assert.equal(lines("/* one */\n.a,\n.b {\n  top: 0;\n}\n", false).split("\n").length, 3);
 });

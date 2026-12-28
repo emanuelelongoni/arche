@@ -111,15 +111,15 @@ def enter(text: str, claim: str, path: str, declaration: str, scope: str) -> str
     """The YAML of a page's claims or of drills, with the certificate of one entry filled in; other lines stay."""
     lines = text.splitlines()
     start = next((i for i, x in enumerate(lines) if re.fullmatch(rf" *- id: *['\"]?{re.escape(claim)}['\"]?", x)), None)
-    begin = next((i for i in range(start + 1, len(lines)) if lines[i].strip() == "lean:"), None) if start is not None else None
+    begin = next((i for i in range(start + 1, len(lines)) if re.fullmatch(r" *lean:( *\{.*)?", lines[i])), None) if start is not None else None
     if begin is None or any(re.match(r" *- id:", x) for x in lines[start + 1:begin]):
         raise SystemExit(f"no open certificate for {claim}")
-    pad = lines[begin][:-len("lean:")]
+    pad = lines[begin][:lines[begin].index("lean:")]
     end = begin + 1
     while end < len(lines) and (not lines[end].strip() or lines[end].startswith(pad + " ")):
         end += 1
     block = ["status: certified", f"path: {path}", f"declaration: {declaration}", f"scope: {json.dumps(scope, ensure_ascii=False)}"]
-    return "\n".join(lines[:begin + 1] + [f"{pad}  {x}" for x in block] + lines[end:]) + "\n"
+    return "\n".join(lines[:begin] + [f"{pad}lean:"] + [f"{pad}  {x}" for x in block] + lines[end:]) + "\n"
 
 
 def attach(certificates: list[list[str]], ticket: str) -> None:

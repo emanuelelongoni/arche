@@ -340,13 +340,39 @@ test("the page loses its bar of chocolate to whoever follows its advice, and win
   await expect(page.getByRole("button", { name: "Can I still win?" })).toBeVisible();
 });
 
+test("the calendar page stands beside the words, also on a tablet held upright", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-01-02T12:00:00+01:00"));
+  for (const width of [821, 834, 900, 1024, 1194, 1440]) {
+    await page.setViewportSize({ width, height: 1112 });
+    await page.goto("/");
+    await expect(page.locator(".leaf").last()).toContainText("2027");
+    const words = (await page.locator(".stage__say").boundingBox())!;
+    for (const part of await page.locator(".leaf, .almanac__names button").all()) {
+      const box = (await part.boundingBox())!;
+      expect(box.x, `${width}`).toBeGreaterThanOrEqual(words.x + words.width);
+      expect(box.x + box.width, `${width}`).toBeLessThanOrEqual(width);
+    }
+    expect(await page.locator(".leaf").evaluateAll((all) => all.every((leaf) => leaf.scrollWidth <= leaf.clientWidth)), `${width}`).toBe(true);
+  }
+});
+
 test("a hundred people are sent in, and one of them follows the numbers", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2027-01-04T12:00:00+01:00"));
   await page.goto("/");
+  // To look at a single way after a game doesn't make a new game of the same arrangement.
+  await page.getByRole("button", { name: "Send in all hundred" }).click();
+  await expect(page.locator(".stage__told")).toContainText("The longest loop has 22 boxes");
+  await page.getByRole("button", { name: /^Box 1,/ }).click();
+  // Without chance the next arrangement is a single loop.
+  await page.evaluate(() => void (Math.random = () => 0));
+  await page.getByRole("button", { name: "Another game" }).click();
+  await expect(page.locator(".stage__told")).toContainText("The longest loop has 100 boxes");
+  await expect(page.locator(".stage__told")).toContainText("Games so far: 2.");
+  await page.getByRole("button", { name: "Close the boxes" }).click();
   await page.getByRole("button", { name: "Box 1", exact: true }).click();
   await expect(page.locator(".stage__told")).toHaveText(/Number 1 has found itself|Fifty boxes are open/, { timeout: 12000 });
   await page.getByRole("button", { name: "A thousand games" }).click();
-  await expect(page.locator(".stage__told")).toContainText("Games so far: 1,000. Won: ");
+  await expect(page.locator(".stage__told")).toContainText("Games so far: 1,002. Won: ");
 });
 
 test("the star of fifths closes when the gap is shared", async ({ page }) => {

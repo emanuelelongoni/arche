@@ -6,10 +6,12 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import astra  # noqa: E402
 import astra_work as w  # noqa: E402
+import lean_accept  # noqa: E402
 
 
 def git(root, *args):
@@ -302,6 +304,31 @@ def test_what_the_plan_puts_first_is_read_first(desk, github, capsys):
     assert "page:grp.z" in capsys.readouterr().out
     w.main(["next"])
     assert "page:grp.z" not in capsys.readouterr().out
+
+
+def test_a_claim_written_on_one_line_counts():
+    short = "- id: one\n  lean: {status: open, scope: To be written.}\n- id: two\n  lean: {status: certified, path: x}\n"
+    assert w.entries(short, "open") == ["one"]
+    assert w.entries(short, "certified") == ["two"]
+    filled = lean_accept.enter(short, "one", "lean/A.lean", "A.t", "all")
+    assert w.entries(filled, "certified") == ["one", "two"]
+    assert yaml.safe_load(filled)[0]["lean"]["declaration"] == "A.t"
+
+
+def test_what_the_owner_judges_never_reaches_astra(desk, github):
+    page = desk / "library/pages/phil.x.mathematics.yaml"
+    page.parent.mkdir()
+    page.write_text("- id: one\n  lean:\n    status: open\n")
+    git(desk, "add", "library")
+    git(desk, "commit", "-qm", "claims")
+    git(desk, "push", "-q", "origin", "HEAD:main", f"HEAD:{astra.AHEAD.removeprefix('origin/')}")
+
+    def certify(library):
+        return {unit for _, _, _, unit, *_ in w.uncertified(library, set(), {})}
+    assert {"file:library/pages/phil.x.mathematics.yaml", "atom:grp.a.p"} <= certify(w.Library())
+    assert not {"file:library/pages/phil.x.mathematics.yaml", "atom:grp.a.p"} & certify(w.Library(kept=["phil.", "grp.a."]))
+    assert w.to_review(w.Library(), [], ([], set(), []))["units"][0] == "reading:dev.a"
+    assert w.to_review(w.Library(kept=["dev.a"]), [], ([], set(), [])) is None
 
 
 def test_a_claim_added_to_a_finished_file_is_new_work(desk, github, tmp_path, monkeypatch, capsys):

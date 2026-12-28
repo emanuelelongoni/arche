@@ -9,7 +9,7 @@ import http from "node:http";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blamed, build, count, gather, made, open as pullRequests, ready, run } from "./prepare.mjs";
-import { again, checks, Refused, Store, comments, decide, handing, letGo, passes, release, sane, standing } from "./store.mjs";
+import { again, checks, offered, waits, Refused, Store, comments, decide, handing, letGo, passes, release, sane, standing } from "./store.mjs";
 
 const TOOLS = dirname(fileURLToPath(import.meta.url)), REPO = join(TOOLS, "..", "..");
 const own = Number(process.env.DESK_PORT ?? 4600);
@@ -219,7 +219,7 @@ const deeds = {
     now.forEach((t) => decide(store, t, verdict, { sure, how }));
   },
   /** The editor's yes to a release. `texts` is the list that was on the screen. */
-  release({ texts }) { letGo(store, texts, all(store.read()), list.beside); },
+  release({ texts, groups: chosen = [] }) { letGo(store, texts, all(store.read()), list.beside, { groups: list.groups, chosen }); },
   hold() { for (const [id, r] of Object.entries(store.all("releases"))) if (!r.handed) store.drop("releases", id); },
   undo: ({ ids }) => ids.forEach((id) => store.drop("verdicts", id)),
   comment({ name, words, text: id = null, mark = null, path, title, spot }) {
@@ -269,7 +269,11 @@ async function api(req, res, url) {
   const name = url.pathname.slice("/_desk/api/".length);
   if (req.method === "GET") {
     const kept = name === "events" ? null : store.read();
-    if (name === "state") return json(res, { ...list, texts: all(kept).map((t, _, some) => ({ ...t, checks: checks(t), standing: standing(t, kept), passes: passes(t, kept, some), comments: comments(t.id, kept) })), release: release(kept, all(kept), list.beside), releases: kept.releases, tasks: kept.tasks, answers: kept.answers, board: kept.board.board ?? {}, notes: Object.keys(kept.notes).length, hand: handing(kept, list.texts), job: shown() });
+    if (name === "groups") return json(res, list.groups?.find((g) => g.id === url.searchParams.get("id"))?.entries ?? []);
+    if (name === "state") {
+      const next = release(kept, all(kept), list.beside), groups = offered(kept, list.groups).map(({ entries, ...g }) => g);
+      return json(res, { ...list, texts: all(kept).map((t, _, some) => ({ ...t, checks: checks(t), standing: standing(t, kept), passes: passes(t, kept, some), comments: comments(t.id, kept) })), release: next, groups, waits: waits(next, groups), releases: kept.releases, tasks: kept.tasks, answers: kept.answers, board: kept.board.board ?? {}, notes: Object.keys(kept.notes).length, hand: handing(kept, list.texts), job: shown() });
+    }
     if (name === "page") return json(res, page(url.searchParams.get("path") ?? "/"));
     if (name === "log") return json(res, published());
     if (name === "changed") return json(res, await changed(url.searchParams.get("text") ?? "", url.searchParams.get("release") ?? ""));

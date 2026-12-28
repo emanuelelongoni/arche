@@ -174,8 +174,8 @@ export const POSTS: Record<PostId, Post> = {
   chomp: {
     id: "chomp",
     family: "play",
-    title: "If you begin, you can always win. Nobody knows a rule that says how.",
-    say: "Eat a piece, and with it all that lies to its right and below. The red piece is poisoned, and whoever has to take it loses.",
+    title: "If you begin, you can always win. Nobody knows a short rule that says how.",
+    say: "Choose a piece. You eat it, the rest of its row to the right, and everything below these pieces. The red piece is poisoned, and whoever has to take it loses.",
     read: { href: "#story", text: "Read the story" },
     ways: [
       way(ON, "dev.logic.objects.evidence.name-the-numbers", "open", "What does a proof of \"and\", \"or\" and \"if\" consist of?", "There are two numbers, says a proof, and doesn’t say which. What do you have in your hand then?"),
@@ -189,7 +189,7 @@ export const POSTS: Record<PostId, Post> = {
     id: "boxes",
     family: "riddle",
     title: "A hundred people look for their own number. They win only if every one of them finds it.",
-    say: "The numbers lie in a hundred boxes. Each person may open fifty, and may not tell the others what was in them. How often can all of them win?",
+    say: "The numbers lie in a hundred boxes. Each person may open fifty, leaves all as it was, and may not tell the others anything. How often can all of them win?",
     read: { href: "#story", text: "Read the story" },
     ways: [
       way(ON, "dev.grp.permutations.average-number-of-cycles.hundred-boxes", "under", "How many cycles has a permutation on average?", "The boxes again, with all proofs. And what if somebody who knows the plan has filled them?"),
@@ -207,7 +207,7 @@ export const POSTS: Record<PostId, Post> = {
     read: { href: "#story", text: "Read the story" },
     ways: [
       way(ON, "dev.nt.approx.convergents.name-for-every-number", "forever", "How can every number be given a name in whole numbers?", "After 12, 41 and 53 fifths one is closer to home than ever before. Here is where such numbers come from."),
-      way(UNDER, "dev.nt.division.exponents.one-factorisation", "spiral", "Why can a number not be factored in two ways?", "Threes never make a two. In a smaller world of numbers it can happen after all."),
+      way(UNDER, "dev.nt.division.exponents.one-factorisation", "spiral", "Why can a number not be factored in two ways?", "Threes never make a two, since a number splits into primes in only one way. Among 1, 5, 9, 13 and so on, 441 splits in two: 9 · 49 and 21 · 21."),
       way(ALIKE, "dev.grp.foundations.order-of-power.come-back", "steps", "When do the powers of an element come back?", "In steps of five or seven one sees every hour of the clock, in steps of eight only three."),
     ],
     look: "Brass strings, and the night-blue inside of an old instrument’s lid.",

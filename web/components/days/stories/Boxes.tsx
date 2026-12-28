@@ -12,15 +12,15 @@ export default function BoxesStory() {
           The game, its history and what is known: <Source href="https://en.wikipedia.org/wiki/100_prisoners_problem">The hundred prisoners</Source>. The best plan: E. Curtin and M. Warshauer, <Source href="https://doi.org/10.1007/BF02986999">The locker puzzle</Source>, 2006, as told there. Poland and the Enigma: <Source href="https://en.wikipedia.org/wiki/Marian_Rejewski">Marian Rejewski</Source> and <Source href="https://en.wikipedia.org/wiki/Cyclometer">the cyclometer</Source>.
         </p>
       }
-      trust="Taken on trust here: that no plan is better than this one, that the chance never falls below 30.6 in a hundred however many people play, and what is known about boxes that are empty. The first two are treated in the readings and papers named here."
+      trust="Taken on trust here: that no plan is better than this one, that the chance stays above 30.6 in a hundred for every even number of people who may each open half of the boxes, and what is known about boxes that are empty. The first two are treated in the readings and papers named here."
     >
-      <p>A hundred people have the numbers from 1 to 100. In a room stand a hundred closed boxes, numbered too, and in each of them lies a slip with one of the numbers. Every order of the slips is equally likely. The people go in one by one. Each may open fifty boxes, closes them again and leaves by another door, without a word to those who wait. If every single person has seen their own number, all have won. If even one has not, all have lost.</p>
-      <p>They may talk before it begins. But what is there to talk about? Whoever opens fifty of a hundred boxes finds their number with the chance ½. If all of them choose at random, everybody must be lucky at once, a hundred tosses of a coin and heads each time. That happens in one game out of 1,<wbr />267,<wbr />650,<wbr />600,<wbr />228,<wbr />229,<wbr />401,<wbr />496,<wbr />703,<wbr />205,<wbr />376.</p>
-      <p>With a plan they win three games out of ten.</p>
+      <p>A hundred people have the numbers from 1 to 100. In a room stand a hundred closed boxes, numbered too, and in each of them lies a slip with one of the numbers, each number once. Every order of the slips is equally likely. The people go in one by one. Each may open fifty boxes, one after the other, leaves the room exactly as it was, and goes out by another door, without a word or a sign to anybody else. If every single person has seen their own number, all have won. If even one has not, all have lost.</p>
+      <p>They may talk before it begins. But what is there to talk about? Whoever opens fifty of a hundred boxes finds their number with the chance ½. If each of them chooses fifty boxes at random, without regard to the others, everybody must be lucky at once, a hundred tosses of a coin and heads each time. That happens in one game out of 1,<wbr />267,<wbr />650,<wbr />600,<wbr />228,<wbr />229,<wbr />401,<wbr />496,<wbr />703,<wbr />205,<wbr />376.</p>
+      <p>With a plan they win about three games out of ten.</p>
 
       <h3>What can’t be improved</h3>
-      <p>One part of the pessimism is right. No plan can help anybody to find their own number more often. Whatever I have seen in the boxes before, my number is equally likely to lie in any of those that are still closed. After fifty different boxes my chance is ½, however cleverly I have chosen.</p>
-      <p>What a plan can change is <i>when</i> people are lucky. Take two people and two boxes, and let each open one. If they choose at random, they win one game out of four. Now let each open the box with their own number. Either both slips lie at home, or both lie in the other box.</p>
+      <p>One part of the pessimism is right. No plan can help anybody to find their own number more often. As long as I have not found my number, it is equally likely to lie in any of the boxes that I have not opened. After fifty different boxes my chance is ½, however cleverly I have chosen.</p>
+      <p>What a plan can change is <i>when</i> people are lucky. Take two people and two boxes, and let each open one. If each chooses at random, without regard to the other, they win one game out of four. Now let each open the box with their own number. Either both slips lie at home, or both lie in the other box.</p>
 
       <TwoPeople />
 
@@ -45,11 +45,11 @@ export default function BoxesStory() {
 
       <MorePeople />
 
-      <p>If a million people play with a million boxes, and each may open half of them, they win with the chance 0.30685. If they chose at random, the number of games they would need has more than three hundred thousand digits.</p>
+      <p>If a million people play with a million boxes, and each may open half of them, they win with a chance of about 0.30685. If each chose at random, they would have to wait for their first win, on average, through a number of games that has 301,030 digits.</p>
 
       <h3>An exercise for the reader</h3>
       <p>Anna Gál and Peter Bro Miltersen did not set out to invent a riddle. They wanted to know how tightly a computer can pack its data and still find things in it quickly, and in 2003 they showed at a conference that some hopes are vain. On the way there was a game in which the members of a team look for something in boxes. At first the two took it for granted that a large team has practically no chance. Then Sven Skyum, a colleague at Aarhus, came to them with the loops. They printed the game, and left the plan to their readers as an exercise. The paper won the prize for the best of the conference.</p>
-      <p>Three years later Eugene Curtin and Max Warshauer proved that nothing better can be found. And the game as Gál and Miltersen first had it is not solved. In it there are twice as many boxes as people, and half of them are empty. An empty box leads nowhere, so there are no loops to follow. Is there still a plan with which even a large team keeps a fair chance? That is not known.</p>
+      <p>Three years later Eugene Curtin and Max Warshauer proved that nothing better can be found. And the game as Gál and Miltersen first had it is not solved. In it there are twice as many boxes as people, half of them are empty, and each person may open half of all the boxes. Now a way can end at an empty box, so the loops need no longer take in everybody. Is there still a plan whose chance doesn’t sink towards zero as the team grows? As far as we know, nobody has decided it.</p>
 
       <h3>Loops in the ether</h3>
       <p>Seventy years earlier, loops had been a secret of state. In the autumn of 1932 Marian Rejewski, a mathematician of twenty-seven, sat alone in an office of the Polish general staff in Warsaw with messages from the German army. They came from the Enigma, a machine that exchanged letters by means of wheels, and with cables that could be plugged in a hundred thousand million ways. His colleagues were not to know what he was working on.</p>
@@ -66,7 +66,7 @@ export default function BoxesStory() {
       <OneExchange />
 
       <p>If there is no loop of more than fifty boxes, the friend goes home. If there is one, it is the only one. The friend chooses two boxes on it, the second fifty steps after the first, and exchanges what lies in them. Where two ways used to go on, each now goes on where the other did, and the loop falls into two: one with fifty boxes, and one with the rest, which is fifty at most. Then the hundred go in and follow their slips, and every one of them wins, every time.</p>
-      <p>They will never know which slips it was. But they can work out how often the friend has saved them: more than twice in three games.</p>
+      <p>The friend need not tell them which slips it was, or whether any were exchanged at all. But they can work out how often the friend saves them: on average more than twice in three games.</p>
     </Story>
   );
 }

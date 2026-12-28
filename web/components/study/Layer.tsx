@@ -8,9 +8,8 @@ import type { Matrix, Space } from "../../lib/study/space";
 import { merge } from "../../lib/study/backup";
 import { blank, newId, save, usePaper, type Pt, type Stroke, type Thing } from "../../lib/study/store";
 import { pencilUsed, tools, useTools } from "../../lib/study/tool";
-import { Card } from "./Card";
 import { Finder } from "./Finder";
-import { OBJECTS } from "./objects";
+import { Card, ObjectMenu } from "./parts";
 import { Tools } from "./Tools";
 
 const SIZE = 2.6;
@@ -379,6 +378,9 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
     return [...by];
   }, [paper?.strokes]);
 
+  // Once they are here this is drawn again, and so everything is put in its place.
+  const cardsHere = Card.useHere(on || !!paper?.things.length).here;
+
   if (!paper) return <div className="layer" ref={root} />;
   const spot = menu && { left: Math.min(menu.x, innerWidth - 340), top: Math.min(menu.y, innerHeight - 330) };
   const written = (
@@ -393,8 +395,8 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
           ))}
           <path ref={wet} />
         </svg>
-        {paper.things.map((t) => (
-          <Card
+        {cardsHere && paper.things.map((t) => (
+          <Card.Show
             key={t.id}
             thing={t}
             editing={editing === t.id}
@@ -423,16 +425,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
       )}
       {menu?.type === "object" && (
         <div className="popup" style={spot!} data-study="">
-          <ul className="finder">
-            {Object.entries(OBJECTS).map(([name, o]) => (
-              <li key={name}>
-                <button type="button" onClick={() => (put(menu.x, menu.y, { type: "object", name, state: o.first }), setMenu(null))}>
-                  <span>{o.title}</span>
-                  <small>{o.about}</small>
-                </button>
-              </li>
-            ))}
-          </ul>
+          <ObjectMenu.Show onPick={(name, state) => (put(menu.x, menu.y, { type: "object", name, state }), setMenu(null))} />
         </div>
       )}
       {gone && (

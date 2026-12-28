@@ -56,14 +56,14 @@ How often does $z - a$ go round $0$, if $a$ is inside the disc? If $a$ is outsid
 Seen from a point inside, one walks once round the edge: $1$. Seen from a point outside, one goes to and fro: $0$. For a product the angles add up, so the turns add up, too. We get $2 \cdot 1 + 0 = 2$.
 :::
 
-So for a polynomial the number of turns is [the number of zeros in the disc][^values], each counted with its order. One need not go in. It is enough to walk along the edge and watch.
+So for a product of finitely many factors $z - a$ and a constant that is not $0$, if none of the zeros lies on the edge, the number of turns is [the number of zeros in the disc][^values], each counted with its order. One need not go in. It is enough to walk along the edge and watch.
 
 ::live ana-complex/zeros
 
 [^values]: ![values]
   Left, a disc and the three zeros of $f(z) = z^3 + 0.3z + 0.25$. Right, the way of $f(z)$ while $z$ goes once round the edge. It goes three times round $0$.
 
-Does this hold for all holomorphic functions? They are not products of finitely many factors $z - a$. So we need another way to turn products into sums.
+Does this hold for all holomorphic functions? In general they are not products of finitely many factors $z - a$, and that every polynomial is one we do not know yet. So we need another way to turn products into sums, and one that looks at each zero by itself.
 
 :::pause
 Let $f = gh$. What is $\dfrac{f'}f$? And what is it near a zero $a$ of order $m$, where $f(z) = (z - a)^mg(z)$ with $g(a) \ne 0$?
@@ -141,7 +141,7 @@ On $|z| = 1$ we have $|3z| = 3$, and the rest is at most $1 + 1 = 2$. So $p$ has
 
 On a very large circle the highest power wins against all others. Take a polynomial of degree $n \ge 1$, and divide it by its leading coefficient. This changes neither the zeros nor their orders. Let $C$ be the sum of the absolute values of the other coefficients. For $|z| \ge 1$ the lower terms together are at most $C|z|^{n - 1}$, and for $|z| > C$ this is less than $|z^n|$. So on every circle $|z| = R$ with $R$ larger than $1$ and $C$ the walker $z^n$ wins. There are $n$ zeros inside, counted with their orders, and none farther out.
 
-This is the fundamental theorem of algebra. We have not used it on the way: that $\frac{f'}f$ counts the zeros was shown without factoring $f$ completely.
+This is the fundamental theorem of algebra. We have not used it on the way: to show that $\frac{f'}f$ counts the zeros, it was not necessary to factor $f$ completely.
 
 ::drills rouche
 

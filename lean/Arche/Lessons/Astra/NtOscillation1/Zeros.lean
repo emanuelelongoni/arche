@@ -40,7 +40,7 @@ private lemma totals : Summable (fun n => ∑ z ∈ band n, weight z) := by
                            (by norm_num : (0:ℝ) < 1/2)]
     have pos : ∀ z : ℂ, 0 ≤ (ord z : ℝ) := fun _ => by positivity
     refine (Finset.sum_le_sum_of_subset_of_nonneg sub (fun z _ _ => pos z)).trans ?_
-    have hu := Finset.sum_union_inter (near n) (near (-n)) (fun z => (ord z : ℝ))
+    have hu := Finset.sum_union_inter (s₁ := near n) (s₂ := near (-n)) (f := fun z => (ord z : ℝ))
     have hn₁ := h n
     have hn₂ := h (-(n:ℝ))
     rw [abs_neg] at hn₂
@@ -74,7 +74,7 @@ private lemma totals : Summable (fun n => ∑ z ∈ band n, weight z) := by
 theorem reciprocal : Summable (fun z : strip => weight z) := by
   classical
   have pos : ∀ z, 0 ≤ weight z := by intro; unfold weight; positivity
-  apply summable_of_sum_le (c := ∑' n, ∑ z ∈ band n, weight z) (fun z => pos z)
+  apply summable_of_sum_le (c := ∑' n, ∑ z ∈ band n, weight z) (fun z : strip => pos z)
   intro S
   let j (z : strip) := ⌊|z.val.im|⌋₊
   rw [← Finset.sum_fiberwise_of_maps_to (fun z (_ : z ∈ S) => Finset.mem_image_of_mem j
@@ -149,9 +149,9 @@ private lemma residues' {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) (hz : ζ s ≠ 0
     have := sub_ne_zero.mpr (Ne.symm (show z ≠ s from hz'))
     rw [kernel, ← neg_sub s z]
     field_simp
-  · rw [value, if_neg h]
+  · rw [value, ite_eq_right h]
     have ht : ContinuousAt (fun z : ℂ => s / (s-z)) p :=
-      continuousAt_const.div (continuousAt_const.sub continuousAt_id) (sub_ne_zero.mpr h.symm)
+      by have hn : s-p ≠ 0 := sub_ne_zero.mpr h.symm; fun_prop
     exact ((residues one_pos p).mul (ht.tendsto.mono_left nhdsWithin_le_nhds)).congr
       fun z => by simp only [kernel,mul_assoc]
 
@@ -206,7 +206,7 @@ private lemma sumVal {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) (hz : ζ s ≠ 0) (
              exact .inr (.inr (.inr (memTriv.mpr ⟨n,by simpa using hn,eq.symm⟩))))
     simp [value,hps,res,hp1,hp0,evenTerm,o,div_eq_mul_inv,add_comm s]; ring
   rw [Finset.sum_insert ns,Finset.sum_insert n1,Finset.sum_insert n0,Finset.sum_union dj,r1,r0,B,E]
-  simp only [value,if_true]
+  simp only [value,ite_true]
   ring
 
 private def U (n : ℕ) : ℝ := 2 * (n:ℝ) + 3
@@ -241,8 +241,7 @@ private lemma bounds : ∃ B : ℝ, 0 < B ∧ ∀ n : ℕ, 10 ≤ (n:ℝ) →
         have : (1 : ℝ) ≤ ((|2 * ((k : ℤ) - n) - 1| : ℤ) : ℝ) := by exact_mod_cast this
         linarith
       · have := abs_im_le_norm (z - (-(2 * ((k : ℂ) + 1))))
-        simp only [sub_im,neg_im,mul_im,ofNat_im,add_im,natCast_im,one_im,
-          mul_zero,zero_mul,add_zero,neg_zero,sub_zero,e] at this
+        rw [show (z - (-(2 * ((k : ℂ) + 1)))).im = z.im by simp,e] at this
         linarith
     have zl := (abs_re_le_norm z)
     have hl' : 0 < ‖z‖ := by linarith [neg_le_abs z.re]
@@ -287,8 +286,8 @@ private lemma rectangle {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) (hz : ζ s ≠ 0
     rintro z ⟨⟨z1, z2⟩, z3, z4⟩ hz
     simp only [Finset.mem_insert, Finset.mem_union, not_or] at hz
     obtain ⟨hne, h1, h0, hb, ht⟩ := hz
-    refine DifferentiableAt.mul (gDiff one_pos h0 h1 ?_) (differentiableAt_const _.div
-      (differentiableAt_const _.sub differentiableAt_id) (sub_ne_zero.mpr hne.symm))
+    refine DifferentiableAt.mul (gDiff one_pos h0 h1 ?_) ((differentiableAt_const _).div
+      ((differentiableAt_const _).sub differentiableAt_id) (sub_ne_zero.mpr hne.symm))
     intro h
     rcases zeros h1 h with ⟨n, hn⟩ | hn
     · refine ht (memTriv.mpr ⟨n, ?_, hn⟩)
@@ -297,3 +296,9 @@ private lemma rectangle {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) (hz : ζ s ≠ 0
       have : n < m + 1 := by exact_mod_cast this
       omega
     · exact hb (memBox.mpr ⟨⟨h, hn⟩, abs_le.mpr ⟨z3, z4⟩⟩)
+#check @Finset.sum_union_inter
+#check Finset.sum_subtype_of_mem
+#check harmonic_succ
+#check log_le_harmonic_floor
+#check hasSum_telescoping_of_tendsto
+#check intervalIntegral.norm_integral_le_of_norm_le_const

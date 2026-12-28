@@ -1,0 +1,33 @@
+id: comb.nets.group
+kind: statement
+cluster: comb-nets
+status: draft
+title: The puzzle group decides what can be reached
+gist: Two positions with the hole at one place can be turned into each other exactly by the permutations of a group,
+  whatever the place is.
+body: |-
+  Let $G$ be a finite connected graph with $n+1\ge2$ vertices, let tiles lie on all places but the hole, and let $v$ be a vertex.
+
+  (a) If $\omega\omega'$ is the closed walk that goes first along $\omega$ and then along $\omega'$, then $\pi_{\omega\omega'}=\pi_{\omega'}\pi_\omega$. The set $W_v(G)$ is a subgroup of $\operatorname{Sym}(V\setminus\{v\})$.
+
+  (b) Let two positions have the hole at $v$, and let $\sigma$ send the place of each tile in the first one to its place in the second one. The second position can be reached from the first if and only if $\sigma\in W_v(G)$. All positions together fall into $\frac{n!}{|W_v(G)|}$ classes, such that one position can be reached from another exactly if both are in one class.
+
+  (c) For each vertex $w$ there is a bijection $\beta:V\setminus\{v\}\to V\setminus\{w\}$ with $W_w(G)=\beta W_v(G)\beta^{-1}$.
+
+  (d) If $H$ is a connected subgraph of $G$ that contains $v$ and at least one more vertex, then $W_v(H)$, continued by the identity outside $H$, is contained in $W_v(G)$.
+
+  (e) The permutation $\pi_\omega$ is even if and only if the length of $\omega$ is even. So $W_v(G)$ contains an odd permutation if and only if $G$ is not bipartite.
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+requires:
+- atom: comb.nets.puzzle
+  capability: read
+  reason: Know the moves and the puzzle group.
+- atom: grp.permutations.sign
+  capability: read
+  reason: Know even and odd permutations.
+- atom: comb.graphs.bipartite
+  capability: read
+  reason: Know graphs whose vertices can be coloured with two colours.

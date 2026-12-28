@@ -1,0 +1,23 @@
+id: comb.nets.theta
+kind: statement
+cluster: comb-nets
+status: draft
+title: Two places joined by three ways
+gist: On three ways between two places all even orders can be reached, with one exception.
+body: |-
+  For integers $0\le a\le b\le c$ with $b\ge1$ let $\Theta(a,b,c)$ be the graph that consists of two vertices $x,y$ and three paths from $x$ to $y$ with $a$, $b$ and $c$ inner vertices, where no two paths have a common inner vertex. Let the hole be at $x$.
+
+  (a) The group $W_x(\Theta(a,b,c))$ is primitive on the other $a+b+c+1$ places.
+
+  (b) If $(a,b,c)\ne(1,2,2)$, then $W_x(\Theta(a,b,c))$ contains all even permutations of these places.
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+requires:
+- atom: comb.nets.puzzle
+  capability: read
+  reason: Know the puzzle group.
+- atom: grp.permutation-groups.jordan
+  capability: read
+  reason: Know primitive groups and why a 3-cycle matters.

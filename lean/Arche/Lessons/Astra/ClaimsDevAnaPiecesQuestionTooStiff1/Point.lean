@@ -37,7 +37,7 @@ private lemma preserved (p : X) {u : X → ℝ} (hu : ContDiff ℝ ∞ u) :
   unfold energy
   simp_rw [h]
   rw [integral_const_mul,
-    Measure.integral_comp_smul_of_nonneg volume (fun x => g (x - (2:ℝ) • p)) 3 (by norm_num),
+    Measure.integral_comp_smul_of_nonneg volume (fun x => g (x - (2:ℝ) • p)) 3 (hR := by norm_num),
     integral_sub_right_eq_self g, smul_eq_mul]
   change _ = ∫ x, g x
   norm_num
@@ -48,14 +48,58 @@ private lemma finite {u : X → ℝ} (hu : ContDiff ℝ ∞ u) (hs : HasCompactS
   apply ((hu.continuous_fderiv (by simp)).norm.pow 2).integrable_of_hasCompactSupport
   exact (hs.fderiv ℝ).comp_left (g := fun D => ‖D‖^2) (by simp)
 
-#check HasCompactSupport.fderiv
-#check HasCompactSupport.comp_left
-#check tsupport_subset_iff
-#check ContDiffBump.contDiff
-#check ContDiffBump.eventuallyEq_one_of_mem_ball
-#check Filter.EventuallyEq.fderiv_eq
-#check gradient
-#check toDual_gradient
-#check Metric.nhds_basis_closedBall
-#check Real.sqrt_lt
-#check fderiv_const_mul
+private lemma compact {p : X} {r : ℝ} {u : X → ℝ} (hs : tsupport u ⊆ closedBall p r) :
+    HasCompactSupport u :=
+  (isCompact_closedBall _ _).of_isClosed_subset (isClosed_tsupport _) hs
+
+private lemma stack (p : X) {r : ℝ} (hr : 0 < r) :
+    ∃ C : ℝ, ∀ n : ℕ, ∃ u : X → ℝ, ContDiff ℝ ∞ u ∧ tsupport u ⊆ closedBall p r ∧
+      u p = n ∧ energy u = n * C := by
+  let b : ContDiffBump p := ⟨r/2,r, by positivity, by linarith⟩
+  have hb : ContDiff ℝ ∞ (b : X → ℝ) := b.contDiff
+  have sb : tsupport (b : X → ℝ) = closedBall p r := b.tsupport_eq
+  refine ⟨energy b, ?_⟩
+  intro n
+  induction n with
+  | zero =>
+    refine ⟨fun _ => 0, contDiff_const, ?_, by simp, ?_⟩
+    · simp
+    · simp [energy]
+  | succ n ih =>
+    obtain ⟨u, hu, hs, hp, he⟩ := ih
+    let v := u ∘ stretch p
+    have hv : ContDiff ℝ ∞ v := hu.comp (smooth p)
+    have sv : tsupport v ⊆ closedBall p (r/3) := by
+      apply closure_minimal _ isClosed_closedBall
+      intro x hx
+      have h := mem_closedBall.mp (hs (subset_tsupport u (show stretch p x ∈ Function.support u from hx)))
+      rw [stretch_dist] at h
+      exact mem_closedBall.mpr (by linarith)
+    refine ⟨fun x => b x + v x, hb.add hv, ?_, ?_, ?_⟩
+    · refine (tsupport_add _ _).trans (union_subset sb.subset
+        (sv.trans (closedBall_subset_closedBall (by linarith))))
+    · have h : stretch p p = p := by unfold stretch; module
+      have bp : b p = 1 := b.one_of_mem_closedBall (mem_closedBall_self b.rIn_pos.le)
+      simp [bp, v, h, hp, add_comm]
+    · have h (x : X) : ‖fderiv ℝ (fun y => b y + v y) x‖^2 =
+          ‖fderiv ℝ (b : X → ℝ) x‖^2 + ‖fderiv ℝ v x‖^2 := by
+        rw [fderiv_fun_add (hb.differentiable (by simp) x) (hv.differentiable (by simp) x)]
+        by_cases hx : dist x p < r/2
+        · have e := b.eventuallyEq_one_of_mem_ball (show x ∈ ball p b.rIn from hx)
+          rw [e.fderiv_eq (𝕜 := ℝ)]
+          simp
+        · have e : x ∉ tsupport v := fun h => hx (lt_of_le_of_lt (mem_closedBall.mp (sv h)) (by linarith))
+          rw [fderiv_of_notMem_tsupport ℝ e]
+          simp
+      unfold energy
+      simp_rw [h]
+      rw [integral_add (finite hb (compact sb.subset)) (finite hv (compact sv))]
+      change energy b + energy (u ∘ stretch p) = _
+      rw [preserved p hu, he]
+      push_cast
+      ring
+
+#check tsupport_add
+#check isOpen_setOf_forall
+#check integral_eq_setIntegral_of_support_subset
+#check ContDiff.const_mul

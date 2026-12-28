@@ -24,7 +24,7 @@ lemma slope (u : ℝ → ℝ) :
     intro x hx
     have hg : polygon u =ᶠ[𝓝 x] line u (1/4) (1/2) := by
       filter_upwards [isOpen_Ioo.mem_nhds hx] with y hy
-      simp only [polygon, if_pos, if_neg, not_lt.mpr hy.1.le, hy.2]
+      simp only [polygon, ite_true, ite_false, not_lt.mpr hy.1.le, hy.2]
     rw [hg.deriv_eq]
     unfold line
     simp
@@ -47,16 +47,16 @@ private lemma piece (a b m d : ℝ) (hab : a < b)
 
 lemma area : (∫ x in (0:ℝ)..1, polygon evenLoad x) = 5/64 := by
   obtain ⟨i₁, e₁⟩ := piece 0 (1/4) (3/8) 0 (by norm_num) (by
-    intro x hx; simp only [polygon, if_pos, if_neg, hx.2, line, evenLoad]; ring)
+    intro x hx; simp only [polygon, ite_true, hx.2, line, evenLoad]; ring)
   obtain ⟨i₂, e₂⟩ := piece (1/4) (1/2) (1/8) (1/16) (by norm_num) (by
-    intro x hx; simp only [polygon, if_pos, if_neg, not_lt.mpr hx.1.le, hx.2, line, evenLoad]; ring)
+    intro x hx; simp only [polygon, ite_true, ite_false, not_lt.mpr hx.1.le, hx.2, line, evenLoad]; ring)
   obtain ⟨i₃, e₃⟩ := piece (1/2) (3/4) (-1/8) (3/16) (by norm_num) (by
     intro x hx
-    simp only [polygon, if_pos, if_neg, show ¬ x < 1/4 by linarith [hx.1], not_lt.mpr hx.1.le, hx.2, line, evenLoad]
+    simp only [polygon, ite_true, ite_false, show ¬ x < 1/4 by linarith [hx.1], not_lt.mpr hx.1.le, hx.2, line, evenLoad]
     ring)
   obtain ⟨i₄, e₄⟩ := piece (3/4) 1 (-3/8) (3/8) (by norm_num) (by
     intro x hx
-    simp only [polygon, if_pos, if_neg, show ¬ x < 1/4 by linarith [hx.1], show ¬ x < 1/2 by linarith [hx.1],
+    simp only [polygon, ite_false, show ¬ x < 1/4 by linarith [hx.1], show ¬ x < 1/2 by linarith [hx.1],
       not_lt.mpr hx.1.le, line, evenLoad]
     ring)
   rw [← intervalIntegral.integral_add_adjacent_intervals (i₁.trans i₂) (i₃.trans i₄),

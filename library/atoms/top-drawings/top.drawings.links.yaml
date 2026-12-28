@@ -1,0 +1,28 @@
+id: top.drawings.links
+kind: statement
+cluster: top-drawings
+status: draft
+title: In a surface of triangles the neighbours of a corner form a ring
+gist: Whoever knows only that a complex is homeomorphic to a surface knows how its triangles fit together.
+body: |-
+  Let $K$ be a finite simplicial complex such that each point of $|K|$ has an open neighbourhood that is homeomorphic to $\mathbb R^2$.
+
+  (a) Every simplex of $K$ is contained in a triangle, and there are no simplices of a larger dimension.
+
+  (b) Every edge of $K$ is contained in exactly two triangles.
+
+  (c) For each vertex $v$ let two neighbours of $v$ be joined if they form a triangle with $v$. This graph is a cycle.
+
+  So in a net as in [[top.drawings.strips]] (a) each edge lies on the border of exactly two faces.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.complex
+  capability: read
+  reason: Know the space of a complex.
+relations:
+- relation: illuminates
+  target: top.surfaces.words
+  reason: It proves the condition on the neighbours from which the theorem on words starts.

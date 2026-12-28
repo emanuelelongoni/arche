@@ -1,0 +1,52 @@
+id: x.top.drawings.passes.solution
+kind: solution
+cluster: top-drawings
+status: draft
+title: One equation and the list of surfaces
+gist: The number of pits minus passes plus peaks is the number of the surface.
+body: |-
+  *The answer*
+
+  (a) Three. (b) $M$ is homeomorphic to $N_3$. (c) The torus and the Klein bottle.
+
+  *The argument*
+
+  By [[top.drawings.landscape]] (a) the number of the passes is the number of the pits and peaks minus $\chi(M)$. By [[top.drawings.smooth-surfaces]] $M$ is homeomorphic to some $S_g$ with $\chi=2-2g$ or to some $N_k$ with $\chi=2-k$.
+
+  *Step 1.* Part (a) holds. The torus has $\chi=0$. So there are $2+1-0=3$ passes.
+
+  *Step 2.* Part (b) holds. Here $\chi(M)=1-3+1=-1$. The numbers $2-2g$ are even, so $M$ is some $N_k$ with $2-k=-1$, and $k=3$.
+
+  *Step 3.* Part (c) holds. Here $\chi(M)=0$, so $M$ is $S_1$ or $N_2$. Both occur. On the torus of the pairs $(x,y)$ modulo $1$ the function $\cos2\pi x+\cos2\pi y$ has its critical points where $x$ and $y$ are $0$ or $\frac12$, one pit, one peak and two passes. On the Klein bottle, the plane modulo $(x,y)\mapsto(x+1,-y)$ and $(x,y)\mapsto(x,y+1)$, the same function can be used, since it does not change under these maps. It has the same four critical points there.
+
+  *Step 4.* Part (d) holds. For $N_1$ we have $\chi=1$, and by [[top.drawings.landscape]] (c) there is at least one pass. For the sphere $\chi=2$, and the equation in (a) there says that the number of the passes is the number of the pits and peaks minus $2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+solves: x.top.drawings.passes
+requires:
+- atom: top.drawings.landscape
+  capability: apply
+  reason: Count pits, passes and peaks.
+- atom: top.drawings.smooth-surfaces
+  capability: apply
+  reason: Find the surface from its number.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The torus
+  output: There are three passes.
+- id: s2
+  title: Three passes
+  output: $M$ is homeomorphic to $N_3$.
+- id: s3
+  title: Two passes
+  output: $M$ is a torus or a Klein bottle, and both occur.
+- id: s4
+  title: Two more surfaces
+  output: Part (d) holds.

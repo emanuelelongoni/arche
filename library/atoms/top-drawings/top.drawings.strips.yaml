@@ -1,0 +1,30 @@
+id: top.drawings.strips
+kind: statement
+cluster: top-drawings
+status: draft
+title: On every smooth surface one can draw a net
+gist: Whatever arcs are given on a closed smooth surface, a net can be drawn that contains them, and it can be made into
+  triangles.
+body: |-
+  Let $M$ be a closed smooth surface, and let finitely many points and finitely many smooth arcs in $M$ be given, such that any two of the arcs have only finitely many common points. There may be none of them at all.
+
+  (a) There is a net on $M$ in which every given point is a corner and every given arc is a union of edges. It can be chosen such that the closure $\overline T$ of each face $T$ is a *strip*: there are a chart $\varphi$ whose domain contains $\overline T$, numbers $a<b$ and continuous functions $g,g^+:[a,b]\to\mathbb R$, smooth on $(a,b)$ and with $g<g^+$ there, such that
+  $$\varphi(\overline T)=\{(x,y):a\le x\le b,\ g(x)\le y\le g^+(x)\}.$$
+  The map $\Phi$ of the face can be chosen to be a homeomorphism from the closed disc to $\overline T$.
+
+  (b) So $M$ can be cut into triangles. There are a finite simplicial complex $K$ and a homeomorphism $|K|\to M$ such that each edge of the net in (a) is the union of the images of two edges of $K$. The vertices of $K$ are the corners, the edges and the faces of the net, and its simplices are the sets of such things in which of any two one lies in the closure of the other.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: top.drawings.drawing
+  capability: read
+  reason: Know drawings and nets.
+- atom: top.simplicial.complex
+  capability: read
+  reason: Know simplicial complexes and their spaces.
+relations:
+- relation: illuminates
+  target: top.surfaces.words
+  reason: It provides the complex of triangles from which that theorem starts.

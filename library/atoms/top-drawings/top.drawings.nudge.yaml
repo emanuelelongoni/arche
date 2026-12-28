@@ -1,0 +1,26 @@
+id: top.drawings.nudge
+kind: statement
+cluster: top-drawings
+status: draft
+title: A small push puts drawings in general position
+gist: Almost every small push moves the corners of one drawing off the lines of another, and the lines then cross finitely
+  often.
+body: |-
+  Let $M$ be a compact manifold.
+
+  (a) There are a number $N$, a smooth map $h:\mathbb R^N\times M\to M$, $h(s,p)=h_s(p)$, and an open ball $B\subset\mathbb R^N$ around $0$ such that $h_0$ is the identity, each $h_s$ is a diffeomorphism, and the following holds. For every smooth map $f:P\to M$ from a manifold $P$ and every submanifold $Z\subseteq M$, the map $h_s\circ f$ is transversal to $Z$ for all $s\in B$ outside a set of measure $0$.
+
+  (b) Let $M$ be a closed smooth surface, and let $\Gamma$ and $\Gamma'$ be drawings on $M$. For all $s\in B$ outside a set of measure $0$ no corner of $h_s(\Gamma')$ lies on the lines of $\Gamma$, no corner of $\Gamma$ lies on the lines of $h_s(\Gamma')$, and the lines of both drawings have only finitely many common points. At each of them an edge of $\Gamma$ and an edge of $h_s(\Gamma')$ cross with different tangents.
+
+  The push can be chosen as small as one likes: for every open set $O\subseteq M\times M$ that contains all points $(p,p)$ there is an $\varepsilon>0$ such that $(p,h_s(p))\in O$ for all $p\in M$ and $|s|<\varepsilon$. Moreover $h_s$ is connected with the identity by the diffeomorphisms $h_{ts}$, $0\le t\le1$.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: top.drawings.drawing
+  capability: read
+  reason: Know drawings, corners and lines.
+- atom: geo.manifolds.transversal
+  capability: read
+  reason: Know what it means that a map is transversal to a submanifold.

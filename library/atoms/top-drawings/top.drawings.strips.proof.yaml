@@ -1,0 +1,142 @@
+id: top.drawings.strips.proof
+kind: proof
+cluster: top-drawings
+status: draft
+title: Circles in charts, and then strips
+gist: The rims of finitely many round discs cut the surface into pieces that each lie in one chart, and there one cuts
+  by vertical lines.
+body: |-
+  *The idea*
+
+  Cover the surface by finitely many round discs in charts. Their rims are circles, and one can choose the radii such that any two of them meet only finitely often. What is left lies piece by piece in single charts. There a piece bounded by curves is cut by vertical lines through all special points, and between two neighbouring lines there are only graphs of functions.
+
+  *The argument*
+
+  *Step 1.* There are finitely many charts $\varphi_i:U_i\to\mathbb R^2$, $1\le i\le n$, and radii $r_i>0$ such that the sets $D_i=\{q\in U_i:|\varphi_i(q)|\le r_i\}$ are compact, the open sets $D_i^\circ=\{q\in U_i:|\varphi_i(q)|<r_i\}$ cover $M$, and the circles $C_i=\{q\in U_i:|\varphi_i(q)|=r_i\}$ and the given arcs have pairwise only finitely many common points. Around each point $p$ there is a chart with $p\mapsto0$ whose image contains all $x$ with $|x|\le2$. The points with $|x|<1$ form an open set around $p$. As $M$ is compact, finitely many of these sets cover $M$. We choose $r_1,r_2,\ldots$ in $(1,2)$ one after the other. Suppose that $C_1,\ldots,C_{i-1}$ are chosen. Let $\gamma$ be one of the given arcs, defined on an open interval, or one of the submanifolds $C_k$ with $k<i$. On the part that lies in $U_i$ the function $|\varphi_i|^2$ is smooth. By [[geo.manifolds.sard]] almost every number is a regular value of all these finitely many functions. So we can choose $r_i$ such that $r_i^2$ is one. Then the derivative of $|\varphi_i|^2$ along the curve is not $0$ at a common point with $C_i$, so this point has a neighbourhood on the curve without other common points. The common points form a closed subset of a compact set. So there are finitely many.
+
+  Let $G$ be the union of all $C_i$, all given arcs and all given points. We call the $C_i$ and the given arcs the *curves* of $G$.
+
+  *Step 2.* For each $i$ the set $\varphi_i(G\cap D_i)$ is the union of finitely many points, the circle $|x|=r_i$ and finitely many smooth arcs in the disc $|x|\le r_i$, and any two of these curves have finitely many common points. A curve of $G$ different from $C_i$ meets $C_i$ in finitely many points. They cut it into finitely many parts, each of which is connected and does not meet $C_i$. So its inside lies either in $D_i^\circ$ or outside $D_i$. We keep the first ones and add their ends, and we cut them once or twice more if the ends are equal.
+
+  *Step 3.* After a rotation of the chart each arc in Step 2 has only finitely many points with a vertical tangent. Let $\gamma$ be such an arc, defined on an open interval $J\supset[0,1]$. By [[top.loops.path-lifting]] there is a function $\theta$ on $J$ with $\gamma'=|\gamma'|\,(\cos\theta,\sin\theta)$, and it is smooth because the angle is a smooth function locally. By [[top.morse.sard]] for dimension $1$ the values $\theta(t)$ at points with $\theta'(t)=0$ form a set of measure $0$. So for almost all $\alpha$ no number $\alpha+k\pi$ with $k\in\mathbb Z$ is such a value, for any of the finitely many arcs. Choose such an $\alpha$. The set of all $t\in[0,1]$ with $\theta(t)\in\alpha+\pi\mathbb Z$ is closed, and each of its points is isolated because $\theta'\ne0$ there. So it is finite. Rotate such that the direction $\alpha$ becomes vertical. Let $x_i$ and $y_i$ be the two coordinates of the rotated chart $\varphi_i$.
+
+  *Step 4.* The strips. Let $X_i\subset\mathbb R$ be the finite set of the first coordinates of the following points of $\varphi_i(G\cap D_i)$: the given points, the ends of the arcs, the common points of two of the curves, and the points with a vertical tangent, including those of the circle. Let $a<b$ be neighbours in $X_i$, and let $\gamma$ be one of the curves in Step 2. Consider a largest interval of parameters on which the first coordinate $x$ of $\gamma$ lies in $(a,b)$. There $x'\ne0$, and at the ends of the interval $x$ is $a$ or $b$. So $x$ runs once from one of these numbers to the other, and the piece of $\gamma$ is the graph of a smooth function on $(a,b)$ that extends continuously to $[a,b]$. There are only finitely many such intervals, because $x$ changes by $b-a$ on each of them and is uniformly continuous. Two such graphs do not meet over $(a,b)$, since common points lie over $X_i$. So over $(a,b)$ the set $\varphi_i(G\cap D_i)$ consists of the graphs of functions $g_1<g_2<\cdots<g_m$, where $g_1$ and $g_m$ belong to the lower and the upper half of the circle. For $1\le j<m$ let $\overline T\subseteq D_i$ be the *strip* with
+  $$\varphi_i(\overline T)=\{(x,y):a\le x\le b,\ g_j(x)\le y\le g_{j+1}(x)\},$$
+  and let $T$ be the part of it with $a<x<b$ and $g_j(x)<y<g_{j+1}(x)$. The strips of all $a<b$ and $j$ cover $D_i$.
+
+  *Step 5.* $\overline T$ is homeomorphic to a closed disc, and $T$ corresponds to the open disc. Let $h(x)=1$ if $g_j<g_{j+1}$ at both $a$ and $b$. If they agree only at $a$, let $h(x)=x-a$, if only at $b$, let $h(x)=b-x$, and if at both, let $h(x)=\min(x-a,b-x)$. The map
+  $$(x,y)\mapsto\Bigl(x,\ h(x)\,\frac{y-g_j(x)}{g_{j+1}(x)-g_j(x)}\Bigr),$$
+  with the second coordinate $0$ where $g_j(x)=g_{j+1}(x)$, is continuous, since the fraction lies in $[0,1]$. It is a bijection onto the convex polygon $\{a\le x\le b,\ 0\le y\le h(x)\}$. By [[top.infinity.bijection]] it is a homeomorphism.
+
+  *Step 6.* Which strips we keep. The set $T$ is connected and does not meet $G$. So for each $l$ it lies in $D_l^\circ$ or outside $D_l$. We keep the strips of the chart $\varphi_i$ for which $T$ lies outside all $D_l$ with $l<i$. *The kept strips cover $M$.* They are finitely many closed sets, so it is enough to show that they contain every point $q$ outside $G$, because these points are dense in $M$. Let $i$ be the smallest number with $q\in D_i$. The point $q$ lies in some strip $\overline T$ of the chart $\varphi_i$. For $l<i$ the point $q$ has a neighbourhood that does not meet $D_l$, and this neighbourhood meets $T$. So $T$ lies outside $D_l$, and the strip is kept. *The sets $T$ of different kept strips are disjoint.* In one chart this is clear. If they belong to the charts $l<i$, the first lies in $D_l^\circ$ and the second outside $D_l$.
+
+  *Step 7.* The corners and edges. Let $V$ be the set of all points $q\in G$ for which there is an $i$ with $q\in D_i$ and $x_i(q)\in X_i$. It is finite, since a vertical line meets each of the arcs in Step 2 and the circle only finitely often: between two points with a vertical tangent $x_i$ is strictly monotonic. It contains the given points, the ends of the given arcs and all common points of two curves of $G$, because each point lies in some $D_i^\circ$. It contains the left and the right end of each circle $C_i$. The corners of the strips are limits of points of $G$, so they lie in $G$ and hence in $V$. Now there are two kinds of edges.
+
+  - The *old* edges are the closures of the parts into which $V$ divides the curves of $G$. Each is a smooth arc with two different ends in $V$, because each circle contains at least two points of $V$. Different old edges have no common points in their insides.
+  - A kept strip can have vertical sides, over $a$ and over $b$. Let $S$ be such a side that is not only a point. Its ends are corners of the strip. If $S$ contains a point of $G$, this point belongs to $V$ by definition. The *new* edges are the closures of the parts into which $V$ divides these sides.
+
+  Two new edges are equal or have no common points in their insides. For the same chart and the same vertical line this holds because the ends of all sides lie in $V$. For different lines of one chart it is clear. Let the edges belong to the charts $l<i$ and to the kept strips $\overline{T'}$ and $\overline T$, and let $q$ be a common point. Then $q\in D_l$, but $T$ lies outside $D_l$, so $q\notin D_l^\circ$. Hence $q\in C_l\subseteq G$, and so $q\in V$. A new edge meets old edges only in $V$.
+
+  *Step 8.* Part (a) holds. The border of a kept strip $\overline T$ consists of the graphs of $g_j$ and $g_{j+1}$ and of the vertical sides. The graph over $(a,b)$ belongs to one curve of $G$, and its ends are in $V$. So together with its ends it is a union of old edges, and each vertical side is a point or a union of new edges. So $V$ divides the border of $\overline T$, which is a circle by Step 5, into finitely many edges, and each edge occurs once. The sets $T$ do not meet $G$. They do not meet the new edges either: a new edge of the same chart lies on a vertical line over $X_i$, and for a new edge of a kept strip $\overline{T'}$ of another chart the smaller of the two numbers, say $l$, has one of the sets $T,T'$ in $D_l^\circ$ and the other one outside $D_l$. If $T$ is in $D_l^\circ$, then $\overline{T'}$ does not meet $D_l^\circ$. If $T$ is outside $D_l$, then $\overline{T'}\subseteq D_l$. So $M$ is the disjoint union of the corners, the insides of the edges and the sets $T$. In particular each given arc is a union of old edges, and the sets $T$ are the faces of a net.
+
+  *Step 9.* Part (b) holds. Choose a point $m_e$ in the inside of each edge $e$ and a homeomorphism from the segment between the corners $v,v'$ of $e$, with a middle point, to $e$ that sends the middle point to $m_e$. By Step 5 each $\overline T$ is a cone over its border: there are a point $z_T\in T$ and a homeomorphism from the cone over the circle to $\overline T$ that sends the apex to $z_T$ and is the identity on the border. The border is divided by the corners and the points $m_e$ on it. So $\overline T$ is divided into the images of triangles with the corners $z_T$, $m_e$, $v$, where $e$ is an edge on the border and $v$ is an end of $e$. As the ends of $e$ are different and $e$ occurs only once on the border, such a triangle is determined by $v$, $e$ and $T$. So the maps on all triangles together give a continuous bijection $|K|\to M$, where $K$ is the complex in the statement. By [[top.infinity.bijection]] it is a homeomorphism. $\blacksquare$
+
+  *Remarks*
+
+  The proof uses that the surface is smooth in Steps 1 and 3, where it needs curves that meet finitely often. For surfaces that are only topological manifolds the theorem holds too and is due to Radó. That is not shown here.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+proves: top.drawings.strips
+requires:
+- atom: geo.manifolds.sard
+  capability: apply
+  reason: Choose radii for which the circles meet other curves only finitely often.
+- atom: top.morse.sard
+  capability: apply
+  reason: Choose a direction that is a tangent only finitely often.
+- atom: top.loops.path-lifting
+  capability: apply
+  reason: Follow the angle of the tangent along an arc.
+- atom: top.infinity.bijection
+  capability: apply
+  reason: Recognise homeomorphisms between compact spaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Round discs in charts
+  output: Finitely many round discs in charts cover $M$, and their rims and the given arcs have pairwise finitely many
+    common points.
+- id: s2
+  title: All lines seen in one chart
+  output: In each chart the lines inside the disc are finitely many smooth arcs, the rim and finitely many points.
+  after:
+  - s1
+- id: s3
+  title: Few vertical tangents
+  output: After a rotation of the chart each arc has only finitely many points with a vertical tangent.
+  after:
+  - s2
+- id: s4
+  title: Between two vertical lines
+  output: Between neighbouring special values the lines are graphs of functions, and the disc is covered by strips between
+    two graphs.
+  after:
+  - s3
+- id: s5
+  title: A strip is a disc
+  output: Each strip is homeomorphic to a closed disc.
+  after:
+  - s4
+- id: s6
+  title: Strips to keep
+  output: A suitable choice of the strips covers $M$, and the insides of these strips are disjoint.
+  after:
+  - s4
+- id: s7
+  title: Corners and edges
+  output: Finitely many corners divide the lines and the vertical sides into edges that meet only at corners.
+  after:
+  - s6
+- id: s8
+  title: The net
+  output: The corners, edges and strips form a net as in (a).
+  after:
+  - s5
+  - s7
+- id: s9
+  title: Triangles
+  output: Cutting the edges at inner points and the strips from an inner point gives the complex in (b).
+  after:
+  - s8
+hypotheses:
+- hypothesis: $M$ is compact
+  used_in:
+  - s1
+- hypothesis: $M$ is smooth
+  used_in:
+  - s1
+  - s3
+- hypothesis: any two of the given arcs have only finitely many common points
+  used_in:
+  - s2
+  - s4
+  - s7
+techniques:
+- atom: tech.finitely-many-choices-suffice
+  citation: Around each point there is a round disc in a chart, and finitely many of them cover $M$.
+  distance: 1
+  span:
+  - s1
+- atom: tech.choose-coordinates-that-fit
+  citation: The chart is rotated until no arc has infinitely many vertical tangents.
+  distance: 2
+  span:
+  - s3

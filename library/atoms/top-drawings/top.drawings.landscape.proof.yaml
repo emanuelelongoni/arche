@@ -1,0 +1,59 @@
+id: top.drawings.landscape.proof
+kind: proof
+cluster: top-drawings
+status: draft
+title: The derivatives are nearly a tangent field
+gist: With the help of an inner product the partial derivatives become a tangent field with the same indices.
+body: |-
+  *Step 1.* Part (b) holds. By [[geo.manifolds.whitney]] we can regard $M$ as a submanifold of some $\mathbb R^n$. So each tangent space has an inner product, given in a chart by a positive definite matrix $G$. As in the proof of [[top.drawings.poincare-hopf]], $\nabla f=G^{-1}\partial f$ is a tangent field whose zeros are the critical points. For $0\le u\le1$ the matrix $(1-u)G^{-1}+u$ is positive definite. So on a small circle around $p$ the fields $\bigl((1-u)G^{-1}+u\bigr)\partial f$ have no zeros, and by [[top.intersections.rotation]] (d) the fields $\nabla f$ and $\partial f$ have the same index at $p$. The index of $\nabla f$ does not depend on the chart, by [[top.intersections.index]] (c). So the same holds for $\partial f$, and the sum is $\chi(M)$ by [[top.drawings.poincare-hopf]] (a).
+
+  *Step 2.* Part (a) holds. The critical points are isolated, as in the proof of [[top.drawings.morse]], so there are finitely many. The derivative of $\partial f$ at a critical point is the matrix of the second derivatives. By [[top.intersections.index]] (b) the index is the sign of its determinant. This is $1$ for pits and peaks and $-1$ for passes. So (a) follows from (b).
+
+  *Step 3.* Part (c) holds. The function $f$ is not constant, since otherwise all points would be degenerate critical points. So it takes its smallest and its largest value at different points. A smallest value belongs to a critical point where the matrix of the second derivatives has no negative eigenvalue, so to a pit, and a largest value to a peak. By (a) the number of the passes is at least $2-\chi(M)$. By [[top.drawings.smooth-surfaces]] (c) this is $2g$ or $k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+proves: top.drawings.landscape
+requires:
+- atom: top.drawings.poincare-hopf
+  capability: apply
+  reason: Add the indices of the zeros of a tangent field.
+- atom: top.intersections.index
+  capability: apply
+  reason: Find an index from a derivative, and in another chart.
+- atom: top.intersections.rotation
+  capability: apply
+  reason: Deform a field on a circle.
+- atom: geo.manifolds.whitney
+  capability: apply
+  reason: Give the tangent spaces inner products.
+- atom: top.drawings.smooth-surfaces
+  capability: apply
+  reason: Know the numbers of the surfaces on the list.
+steps:
+- id: s1
+  title: Any critical points
+  output: Part (b) holds.
+- id: s2
+  title: Pits, passes and peaks
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: How many passes there must be
+  output: Part (c) holds.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $M$ is a closed smooth surface
+  used_in:
+  - s1
+- hypothesis: $f$ has finitely many critical points
+  used_in:
+  - s1
+- hypothesis: all critical points are nondegenerate
+  used_in:
+  - s2
+  - s3
+  note: It is used only for (a) and (c).

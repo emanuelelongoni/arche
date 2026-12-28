@@ -1,0 +1,120 @@
+id: top.drawings.two-winds.proof
+kind: proof
+cluster: top-drawings
+status: draft
+title: Each line of a net is seen from two sides
+gist: In each face the difference of the sums is a turning along the border, and each edge is counted twice with opposite
+  signs.
+body: |-
+  *The idea*
+
+  Draw a net whose lines avoid all zeros. In one face the sum of the indices is the rotation of the field along the border. The angle from $w$ to $v$ along an edge is something that both neighbouring faces see. One of them runs along the edge in one direction and the other in the opposite direction. So all angles cancel.
+
+  *The argument*
+
+  *Step 1.* There is a net on $M$ whose faces have strips as closures, as in [[top.drawings.strips]] (a), and on whose lines no zero of $v$ or $w$ lies. Take any net $N$ with strips. By [[top.drawings.nudge]] (a), applied to the finite set of the zeros, to the corners of $N$ and to submanifolds that contain the edges (Step 5 of its proof), there is a diffeomorphism $h$ that moves each zero to a point outside the lines of $N$. So no zero lies on the lines of the net $h^{-1}(N)$. If $\overline T$ is a strip in the chart $\varphi$, then $h^{-1}(\overline T)$ is one in the chart $\varphi\circ h$.
+
+  *Step 2.* A quantity $q$ for two fields. By [[geo.manifolds.whitney]] we can regard $M$ as a submanifold of some $\mathbb R^n$. So each tangent space has an inner product. In a chart $\varphi$ it is $\langle x,y\rangle=x^{\mathsf T}Gy$ with a symmetric positive definite matrix $G$ that depends continuously on the point. Let
+  $$P=\frac{G+\sqrt{\det G}}{\sqrt{\operatorname{tr}G+2\sqrt{\det G}}}.$$
+  This matrix is symmetric, positive definite and continuous. It satisfies $P^2=G$, because $G^2=(\operatorname{tr}G)\,G-\det G$. We identify $\mathbb R^2$ with $\mathbb C$. At a point where $v$ and $w$ are not $0$, let $\hat v,\hat w$ be their coordinates in the chart, and let
+  $$q=(P\hat v)\cdot\overline{(P\hat w)}\in\mathbb C\setminus\{0\}.$$
+
+  *Step 3.* In another chart $\varphi'$ we have $q'=q$ if $\det A>0$ and $q'=\overline q$ if $\det A<0$, where $A$ is the derivative of $\varphi'\circ\varphi^{-1}$ at the point. We have $\hat v'=A\hat v$ and $G=A^{\mathsf T}G'A$. Let $O=P'AP^{-1}$. Then $O^{\mathsf T}O=P^{-1}A^{\mathsf T}G'AP^{-1}=P^{-1}GP^{-1}=1$, so $O$ is orthogonal, and $\det O$ has the sign of $\det A$. Moreover $P'\hat v'=O\,P\hat v$, and the same holds for $w$. If $O$ is a rotation, it multiplies both numbers by the same $u$ with $|u|=1$, and $q$ remains the same. If $O$ is a reflection, it is $z\mapsto u\overline z$, and $q$ becomes $\overline q$.
+
+  *Step 4.* For a face $T$ with the strip $\varphi(\overline T)$ let $\partial T$ be its border, run through once counterclockwise in the chart: along the lower graph to the right, up the right side, back along the upper graph and down the left side. Then
+  $$\operatorname{rot}_{\partial T}q=\operatorname{rot}_{\partial T}\hat v-\operatorname{rot}_{\partial T}\hat w.$$
+  By [[top.intersections.rotation]] (b) the left side is $\operatorname{rot}P\hat v-\operatorname{rot}P\hat w$. For $0\le u\le1$ the matrix $(1-u)P+u$ is positive definite, so it does not send $\hat v$ to $0$. By (d) there the closed paths $P\hat v$ and $\hat v$ have the same rotation, and the same holds for $w$.
+
+  *Step 5.* We have
+  $$\operatorname{rot}_{\partial T}\hat v=\sum_{p\in T,\,v(p)=0}\operatorname{ind}_pv,$$
+  and the same holds for $w$. Let the strip be given by $a\le x\le b$ and $g(x)\le y\le g^+(x)$, and let $R$ be a closed rectangle that contains it in its interior. Let $r:R\to\varphi(\overline T)$ be the following continuous map. It replaces $x$ by the nearest number $\bar x$ in $[a,b]$, and then $y$ by the nearest number in $[g(\bar x),g^+(\bar x)]$. It is the identity on the strip, and it sends all other points of $R$ to the border of the strip. So $\hat v\circ r$ has in $R$ the same zeros as $\hat v$ in $\varphi(T)$, and near them the two maps agree. By [[top.intersections.rotation-sum]] the rotation of $\hat v\circ r$ along the border of $R$ is the sum of the indices. If a point runs once counterclockwise through the border of $R$, then its image under $r$ runs once through $\partial T$ in the direction of Step 4, with some stops. So this rotation is the one of $\hat v$ along $\partial T$.
+
+  *Step 6.* The two sides of an edge. By [[top.drawings.links]] each edge $e$ lies on the border of exactly two faces $T$ and $T'$, once on each. Let $\varphi,\varphi'$ be their charts. Both are defined near $e$. As $e$ is connected, the sign $\varepsilon$ of $\det A$ is constant along $e$. *If $\varepsilon=1$, the borders $\partial T$ and $\partial T'$ run through $e$ in opposite directions, and if $\varepsilon=-1$, in the same direction.* Let $p$ be a point in the inside of $e$. Let $\tau$ be a tangent vector of $e$ at $p$ in the direction of $\partial T$, in the chart $\varphi$. For a vector $n$ with $\det(\tau,n)>0$ the points $\varphi(p)+tn+o(t)$ lie in $\varphi(T)$ for small $t>0$: on the lower graph we can take $\tau=(1,g')$, and $\det(\tau,n)=n_2-g'n_1>0$ says that these points lie above the graph. The other three sides are similar. In the same way let $\tau'$ belong to $\partial T'$ in the chart $\varphi'$. As $T$ and $T'$ are disjoint, $\det(\tau',An)>0$ is impossible. We have $A\tau=c\tau'$ with a number $c\ne0$. So $\varepsilon\det(\tau,n)$ has the same sign as $\det(A\tau,An)=c\det(\tau',An)$. As $\det(\tau',An)<0$, the sign of $c$ is $-\varepsilon$.
+
+  *Step 7.* The theorem holds. Let $\rho$ be the rotation of $q$ along $e$ in the direction of $\partial T$, calculated in the chart $\varphi$. In the chart $\varphi'$ the rotation along $e$ in this direction is $\varepsilon\rho$ by Step 3 and [[top.intersections.rotation]] (b). By Step 6 $\partial T'$ runs in the direction with the sign $-\varepsilon$. So the contribution of $e$ to $\operatorname{rot}_{\partial T'}q'$ is $-\varepsilon\cdot\varepsilon\rho=-\rho$. The two contributions of $e$ cancel. Hence $\sum_T\operatorname{rot}_{\partial T}q=0$. By Steps 4 and 5 this sum is the difference of the two sums of indices, because each zero lies in exactly one face. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+proves: top.drawings.two-winds
+requires:
+- atom: top.drawings.strips
+  capability: apply
+  reason: Draw a net whose faces are strips.
+- atom: top.drawings.nudge
+  capability: apply
+  reason: Move the net away from the zeros.
+- atom: top.drawings.links
+  capability: apply
+  reason: Each edge borders exactly two faces.
+- atom: geo.manifolds.whitney
+  capability: apply
+  reason: Give each tangent space an inner product.
+- atom: top.intersections.rotation
+  capability: apply
+  reason: Calculate with rotations along paths.
+- atom: top.intersections.rotation-sum
+  capability: apply
+  reason: The rotation along the border of a rectangle is the sum of the rotations around the zeros.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A net without zeros on its lines
+  output: There is a net of strips on whose lines neither field has a zero.
+- id: s2
+  title: Comparing two fields
+  output: In each chart an inner product gives a number $q\ne0$ whose angle is the angle from $w$ to $v$.
+- id: s3
+  title: Another chart
+  output: In another chart $q$ stays the same or becomes $\overline q$.
+  after:
+  - s2
+- id: s4
+  title: The rotation of $q$ around a face
+  output: It is the difference of the rotations of the two fields.
+  after:
+  - s2
+- id: s5
+  title: Zeros inside a face
+  output: The rotation of a field along the border of a face is the sum of the indices inside.
+  after:
+  - s1
+- id: s6
+  title: Two sides of an edge
+  output: The borders of the two faces run through an edge in opposite directions exactly if the change of charts keeps
+    the orientation.
+  after:
+  - s1
+- id: s7
+  title: Everything cancels
+  output: The sum of the rotations of $q$ around all faces is $0$, and this is the theorem.
+  after:
+  - s3
+  - s4
+  - s5
+  - s6
+hypotheses:
+- hypothesis: $M$ is a closed smooth surface
+  used_in:
+  - s1
+  - s2
+  - s6
+- hypothesis: the fields are continuous
+  used_in:
+  - s4
+  - s5
+- hypothesis: each field has only finitely many zeros
+  used_in:
+  - s1
+  - s5
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The angle between the two fields along an edge is counted from both sides.
+  distance: 1
+  span:
+  - s6
+  - s7

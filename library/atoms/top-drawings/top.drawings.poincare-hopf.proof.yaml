@@ -1,0 +1,80 @@
+id: top.drawings.poincare-hopf.proof
+kind: proof
+cluster: top-drawings
+status: draft
+title: Compare with the water that runs down a height
+gist: All winds have the same sum, and for the gradient of a good height it can be counted.
+body: |-
+  *The idea*
+
+  By [[top.drawings.two-winds]] the sum is the same for all fields. So one field is enough for which we know it. The gradient of a height has its zeros at the pits, passes and peaks, and these are counted by the homology of the surface.
+
+  *The argument*
+
+  *Step 1.* Part (b) holds. By [[geo.manifolds.whitney]] we can regard $M$ as a submanifold of some $\mathbb R^n$, so each tangent space has an inner product. By [[top.drawings.morse]] (b) there is a smooth function $f$ on $M$ with only finitely many critical points, all of them nondegenerate. Let $\nabla f$ be the tangent field with $\langle\nabla f(p),x\rangle=Df(p)x$ for all $x\in T_pM$. In a chart let $G$ be the matrix of the inner product and $\partial f$ the column of the partial derivatives. Then $\nabla f=G^{-1}\partial f$. So $\nabla f$ is smooth, and its zeros are the critical points.
+
+  *Step 2.* The index of $\nabla f$ at a critical point of index $k$ is $(-1)^k$. As $\partial f=0$ there, the derivative of $G^{-1}\partial f$ in the chart is $G^{-1}H$, where $H$ is the matrix of the second derivatives. Now $\det G^{-1}>0$, and $\det H$ is the product of the two eigenvalues, so it has the sign $(-1)^k$. The claim follows from [[top.intersections.index]] (b).
+
+  *Step 3.* Part (a) holds. Let $c_k$ be the number of the critical points of index $k$. By Step 2 the sum of the indices of $\nabla f$ is $c_0-c_1+c_2$. By [[top.morse.handle]] (d) it equals $\sum_k(-1)^k\dim H_k(M;F_0)$ for a field $F_0$, and by [[top.drawings.smooth-surfaces]] (b) this is $V-E+F$ for every net. By [[top.drawings.two-winds]] the field $v$ has the same sum.
+
+  *Step 4.* Part (c) holds. By (a) we have $\chi(M)=0$, since a sum without terms is $0$. By [[top.drawings.smooth-surfaces]] (a) and (c) $M$ is homeomorphic to some $S_g$ with $2-2g=0$ or to some $N_k$ with $2-k=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+proves: top.drawings.poincare-hopf
+requires:
+- atom: top.drawings.two-winds
+  capability: apply
+  reason: All fields have the same sum.
+- atom: top.drawings.morse
+  capability: apply
+  reason: Find a height with nondegenerate critical points.
+- atom: geo.manifolds.whitney
+  capability: apply
+  reason: Give the tangent spaces inner products.
+- atom: top.morse.handle
+  capability: apply
+  reason: Count the critical points of a height by homology.
+- atom: top.drawings.smooth-surfaces
+  capability: apply
+  reason: Express the same number by a net, and read it off the list of surfaces.
+- atom: top.intersections.index
+  capability: apply
+  reason: Find the index from the derivative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A field with few zeros
+  output: The gradient of a height with nondegenerate critical points is smooth and has finitely many zeros.
+- id: s2
+  title: Its indices
+  output: The index at a critical point of index $k$ is $(-1)^k$.
+  after:
+  - s1
+- id: s3
+  title: The sum
+  output: Part (a) holds.
+  after:
+  - s2
+- id: s4
+  title: No zeros
+  output: Part (c) holds.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $M$ is compact and smooth
+  used_in:
+  - s1
+  - s3
+- hypothesis: $v$ has only finitely many zeros
+  used_in:
+  - s3
+- hypothesis: $M$ is connected
+  used_in:
+  - s4
+  note: It is used only for (c).

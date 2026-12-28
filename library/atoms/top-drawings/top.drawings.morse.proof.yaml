@@ -1,0 +1,68 @@
+id: top.drawings.morse.proof
+kind: proof
+cluster: top-drawings
+status: draft
+title: Graphs, and one direction at a time
+gist: Near each point the manifold is a graph over some of the coordinates, and tilting along these coordinates already
+  helps.
+body: |-
+  Let $m$ be the dimension of $M$. For $m=0$ there is nothing to show in (a), since a matrix without rows is invertible.
+
+  *Step 1.* Each point of $M$ has a neighbourhood that is a graph over $m$ of the $n$ coordinates. The inclusion $M\to\mathbb R^n$ has at $p$ a derivative of rank $m$. So there is a set $J$ of $m$ coordinates such that the projection $p\mapsto p_J\in\mathbb R^m$ has at this point a bijective derivative. By [[geo.manifolds.local-form]] (c) it maps an open neighbourhood $M'$ of the point diffeomorphically onto an open set $W\subseteq\mathbb R^m$. Let $K$ be the set of the other coordinates. So $M'$ consists of the points with $p_J=x\in W$ and $p_K=u(x)$ for a smooth map $u:W\to\mathbb R^{n-m}$. As $M$ is second countable, countably many such sets $M'$ cover $M$.
+
+  *Step 2.* It is enough to show for one such $M'$ that the set $E$ of all $a$ for which $f_a$ has a degenerate critical point in $M'$ has measure $0$. A countable union of sets of measure $0$ has measure $0$.
+
+  *Step 3.* $E$ is a countable union of closed sets. With $x$ as coordinate, $f_a=a_J\cdot x+a_K\cdot u(x)$. Let $W$ be the union of the compact sets $C_1,C_2,\ldots$, and let $E_k$ be the set of all $a$ such that there is an $x\in C_k$ at which all first derivatives of this function and the determinant of its second derivatives are $0$. These are finitely many equations that are continuous in $(a,x)$. If $a_i\to a$ with $a_i\in E_k$, then for a subsequence the points $x_i\in C_k$ converge to a point of $C_k$ that shows $a\in E_k$. So $E_k$ is closed, and $E$ is the union of the $E_k$.
+
+  *Step 4.* $E$ has measure $0$. Fix $a_K$. The function $x\mapsto a_K\cdot u(x)$ on $W$ is smooth. By [[top.morse.generic]] for almost all $a_J\in\mathbb R^m$ the function $a_K\cdot u(x)-(-a_J)\cdot x$ has only nondegenerate critical points. So for each $a_K$ the set of all $a_J$ with $a\in E$ has measure $0$. By Step 3 $E$ is measurable, and by [[ana.measure.fubini]] (b) for its indicator function it has measure $0$. This proves (a).
+
+  *Step 5.* Part (b) holds. By [[geo.manifolds.whitney]] we can regard the compact manifold as a submanifold of some $\mathbb R^n$. By (a) we can choose $a$ such that $f_a$ has only nondegenerate critical points. By the inverse function theorem the derivative of $f_a$ in a chart is injective near such a point. So the critical points are isolated. They form a closed subset of a compact space, so there are finitely many. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+proves: top.drawings.morse
+requires:
+- atom: geo.manifolds.local-form
+  capability: apply
+  reason: Write a submanifold near a point as a graph.
+- atom: top.morse.generic
+  capability: apply
+  reason: Tilt a function on an open set.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: A set whose slices have measure zero has measure zero.
+- atom: geo.manifolds.whitney
+  capability: apply
+  reason: Put a compact manifold into a space with coordinates.
+steps:
+- id: s1
+  title: Graphs
+  output: Countably many graphs over $m$ of the coordinates cover $M$.
+- id: s2
+  title: One graph is enough
+  output: It is enough to treat the set $E$ of the bad directions for one graph.
+  after:
+  - s1
+- id: s3
+  title: The bad set can be measured
+  output: $E$ is a countable union of closed sets.
+  after:
+  - s2
+- id: s4
+  title: Slices
+  output: Each slice of $E$ has measure $0$, so $E$ has, and (a) holds.
+  after:
+  - s3
+- id: s5
+  title: Every compact manifold
+  output: Part (b) holds.
+  after:
+  - s4
+hypotheses:
+- hypothesis: $M$ is a submanifold of $\mathbb R^n$
+  used_in:
+  - s1
+- hypothesis: in (b) the manifold is compact
+  used_in:
+  - s5

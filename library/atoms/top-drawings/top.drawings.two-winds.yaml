@@ -1,0 +1,22 @@
+id: top.drawings.two-winds
+kind: statement
+cluster: top-drawings
+status: draft
+title: Two winds on one surface have the same sum
+gist: The sum of the indices is the same for all tangent fields with finitely many zeros on a closed smooth surface.
+body: |-
+  Let $M$ be a closed smooth surface, and let $v$ and $w$ be continuous tangent fields on $M$, each with only finitely many zeros. Then
+  $$\sum_{v(p)=0}\operatorname{ind}_pv=\sum_{w(p)=0}\operatorname{ind}_pw.$$
+
+  Here $\operatorname{ind}_p$ is the index of [[top.intersections.index]], calculated in any chart around $p$. The surface need not have an orientation.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: top.intersections.index
+  capability: read
+  reason: Know the index of a zero and that it does not depend on the chart.
+- atom: geo.manifolds.tangent
+  capability: read
+  reason: Know tangent vectors.

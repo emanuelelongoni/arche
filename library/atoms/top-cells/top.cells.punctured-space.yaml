@@ -1,0 +1,35 @@
+id: top.cells.punctured-space
+kind: statement
+cluster: top-cells
+status: draft
+title: Nets around points in space
+gist: In space without some points every cord slips free, and a closed net is described by one whole number for each
+  point.
+body: |-
+  Let $n\ge3$, let $P=\{p_1,\ldots,p_k\}\subset\mathbb R^n$ have $k$ points, let $X=\mathbb R^n\setminus P$ and $x\in X$.
+
+  (a) $X$ is simply connected, and $\pi_j(X,x)=0$ for $1\le j<n-1$.
+
+  (b) For a map $f$ of the cube $I^{n-1}$ to $X$ with $f(\partial I^{n-1})=\{x\}$ and for $i=1,\ldots,k$ let $w_i(f)$ be the image of the class of $f$ under
+  $$\pi_{n-1}(X,x)\to\pi_{n-1}(\mathbb R^n\setminus\{p_i\},x)\to H_{n-1}(\mathbb R^n\setminus\{p_i\})\cong\mathbb Z.$$
+  It says how often $f$ wraps up the point $p_i$. The map
+  $$\pi_{n-1}(X,x)\to\mathbb Z^k,\qquad[f]\mapsto(w_1(f),\ldots,w_k(f))$$
+  is an isomorphism.
+
+  (c) So for $n=3$ let $f$ be a closed net, that is, a map of a square whose whole border goes to $x$. It can be contracted to $x$ in $X$, with its border at $x$ all the time, if and only if all the numbers $w_i(f)$ are $0$. If it can be contracted in each of the spaces $\mathbb R^3\setminus\{p_i\}$, then it can be contracted in $X$.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: top.fibrations.groups
+  capability: read
+  reason: Know the groups of maps of cubes.
+- atom: top.singular.homology
+  capability: read
+  reason: Know singular homology.
+relations:
+- relation: contrasts-with
+  target: top.turns.two-nails
+  reason: A loop around two nails can be free as soon as either nail is taken away, and still hang on both. For a net
+    and two points this is impossible.

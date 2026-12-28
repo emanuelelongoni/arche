@@ -1,0 +1,56 @@
+id: top.drawings.smooth-surfaces.proof
+kind: proof
+cluster: top-drawings
+status: draft
+title: Draw one net, and count cells
+gist: One net of triangles puts the surface on the list, and every net is a cell complex.
+body: |-
+  *Step 1.* Part (a) holds. By [[top.drawings.strips]] $M$ is homeomorphic to $|K|$ for a finite simplicial complex $K$, which is connected because $M$ is. By [[top.drawings.links]] $K$ has dimension $2$ and the neighbours of each vertex form a cycle. So $M$ is homeomorphic to $|W|$ for some word $W$ by [[top.surfaces.words]] (b). By [[top.surfaces.normal-form]] and [[top.surfaces.classification]] (c) exactly one surface of the list is homeomorphic to $|W|$.
+
+  *Step 2.* Part (b) holds. A net makes $M$ a finite CW complex with $V$, $E$ and $F$ cells of the dimensions $0$, $1$ and $2$. So the equation is [[top.cells.homology]] (d). The right side does not depend on the net, and it is the same for homeomorphic surfaces.
+
+  *Step 3.* Part (c) holds. The polygon of a word $W$ with $E$ letters and $V$ classes of corners makes $|W|$ a finite CW complex with $V$, $E$ and $1$ cells. So by the same theorem the right side of (b) is $V-E+1$ for a surface homeomorphic to $|W|$. By [[top.surfaces.classification]] (c) this is $2-2g$ for $S_g$ and $2-k$ for $N_k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+proves: top.drawings.smooth-surfaces
+requires:
+- atom: top.drawings.strips
+  capability: apply
+  reason: Cut the surface into triangles.
+- atom: top.drawings.links
+  capability: apply
+  reason: Know how the triangles fit together.
+- atom: top.surfaces.words
+  capability: apply
+  reason: Pass from triangles to a polygon.
+- atom: top.surfaces.normal-form
+  capability: apply
+  reason: Bring the polygon to a normal form.
+- atom: top.surfaces.classification
+  capability: apply
+  reason: Tell the surfaces of the list apart and know their numbers.
+- atom: top.cells.homology
+  capability: apply
+  reason: Express the number of cells by homology.
+steps:
+- id: s1
+  title: On the list
+  output: Part (a) holds.
+- id: s2
+  title: Every net counts the same
+  output: Part (b) holds.
+- id: s3
+  title: The values
+  output: Part (c) holds.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $M$ is compact and smooth
+  used_in:
+  - s1
+- hypothesis: $M$ is connected
+  used_in:
+  - s1
+  note: It is used only for (a).

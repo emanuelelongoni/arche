@@ -1,0 +1,41 @@
+id: top.drawings.drawing
+kind: definition
+cluster: top-drawings
+status: draft
+title: Drawings and nets on a smooth surface
+gist: Corners and smooth lines on a surface, and the case in which they cut it into discs.
+body: |-
+  A *closed smooth surface* is a compact manifold $M$ of dimension $2$ without boundary, as in [[geo.manifolds.manifold]]. It need not be connected, and it need not have an orientation.
+
+  *Drawings*
+
+  A *smooth arc* in $M$ is the image $e=\gamma([0,1])$ of an injective map $\gamma:[0,1]\to M$ that is the restriction of a smooth map on an open interval around $[0,1]$ with a derivative that is nowhere $0$. The points $\gamma(0)$ and $\gamma(1)$ are its *ends*. The other points form its *inside*.
+
+  A *drawing* on $M$ consists of a finite set of points, its *corners*, and finitely many smooth arcs, its *edges*, such that the ends of each edge are corners, and such that no point in the inside of an edge is a corner or lies on another edge. The union of all corners and edges is a closed set, the *lines* of the drawing.
+
+  *Nets*
+
+  A drawing is a *net* if what is left of $M$ without the lines falls into finitely many disjoint sets, the *faces*, of the following kind. For each face $T$ there is a continuous map $\Phi$ from the closed disc $D$ to $M$ that maps the open disc bijectively onto $T$. Moreover the border circle of $D$ is divided by at least one point into finitely many arcs, $\Phi$ sends the dividing points to corners, and it maps the inside of each arc homeomorphically onto the inside of an edge.
+
+  Let $V$, $E$ and $F$ be the numbers of the corners, edges and faces of a net.
+
+  A net on $M$ makes $M$ a finite CW complex in the sense of [[top.cells.complex]], with the corners, the insides of the edges and the faces as its cells. Indeed glue the discs and arcs along their borders as the maps prescribe. The result is compact, and it is mapped bijectively and continuously to the Hausdorff space $M$. So this map is a homeomorphism.
+
+  *Refinements*
+
+  A net $N'$ *refines* the net $N$ if every corner of $N$ is a corner of $N'$ and every edge of $N$ is a union of edges of $N'$.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.manifold
+  capability: read
+  reason: Know manifolds, charts and smooth maps.
+- atom: top.cells.complex
+  capability: read
+  reason: Know cell complexes, since a net is one.
+relations:
+- relation: contrasts-with
+  target: top.intersections.triangles
+  reason: There a surface is glued from flat triangles; here the lines are drawn on a surface that is already there.

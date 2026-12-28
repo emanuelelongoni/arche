@@ -1,0 +1,92 @@
+id: top.drawings.links.proof
+kind: proof
+cluster: top-drawings
+status: draft
+title: Homology near a point
+gist: The homology near a point of the plane is known, and in a complex it can be read off from the simplices around
+  the point.
+body: |-
+  *The idea*
+
+  Compare the space with the space without one point. In the plane this pair has homology only in dimension $2$. In a complex the same homology counts loops around the point in the simplices next to it.
+
+  *The argument*
+
+  We use homology over a field $F$. Let $X=|K|$.
+
+  *Step 1.* For $x\in X$ the space $H_k(X,X\setminus\{x\})$ has dimension $1$ for $k=2$ and is $0$ otherwise. Let $U$ be an open neighbourhood of $x$ with a homeomorphism $U\to\mathbb R^2$. We can assume $x\mapsto0$. The closed set $X\setminus U$ lies in the open set $X\setminus\{x\}$. So by [[top.singular.excision]] (c) we can cut it out, and by (e) there $H_k(\mathbb R^2,\mathbb R^2\setminus\{0\})$ is $F$ for $k=2$ and $0$ otherwise.
+
+  *Step 2.* Let $\sigma$ be a simplex of $K$ and $x$ a point of $X$ with $x(v)>0$ exactly for $v\in\sigma$. Let $S$ be the union of all simplices of $X$ that contain $x$, and let $B\subseteq S$ be the union of the faces of these simplices that do not contain $x$. Then $H_k(X,X\setminus\{x\})\cong\widetilde H_{k-1}(B)$ for all $k$. The simplices that contain $x$ are those that contain $\sigma$. The union of the simplices that do not contain $x$ is closed and does not contain $x$, and it contains $X\setminus S$. So the closure of $X\setminus S$ lies in the open set $X\setminus\{x\}$, and we can cut out $X\setminus S$. This gives $H_k(X,X\setminus\{x\})\cong H_k(S,S\setminus\{x\})$. Each point of $S$ different from $x$ lies on exactly one segment from $x$ to a point of $B$, and $S$ is the union of these segments. So $S$ can be contracted to $x$, and $S\setminus\{x\}$ can be deformed to $B$ along the segments. Now the claim follows from the exact sequence of the pair and [[top.singular.homotopy]].
+
+  *Step 3.* Part (a) holds. Let $\sigma$ be a simplex that is contained in no larger one, of dimension $d$. Then $S$ is this simplex and $B$ is its border, a sphere of dimension $d-1$. So $\widetilde H_{d-1}(B)\ne0$, and by the first two steps $d=2$.
+
+  *Step 4.* Part (b) holds. Let $\sigma$ be an edge with the ends $p,q$ that lies in $m$ triangles. By (a) $m\ge1$, and $B$ consists of $m$ paths from $p$ to $q$ that have only their ends in common. This is a connected graph with $m+2$ vertices and $2m$ edges. So $\dim H_1(B)=m-1$, by [[top.simplicial.euler]] and [[top.singular.simplicial]]. By the first two steps it is $1$, so $m=2$.
+
+  *Step 5.* Part (c) holds. Let $\sigma=\{v\}$. By (a) $B$ is the space of the graph in (c), and no neighbour of $v$ is missing. We have $\widetilde H_0(B)=0$, so the graph is connected and not empty. The edges of the graph at a neighbour $w$ belong to the triangles that contain $\{v,w\}$. By (b) there are exactly two of them. A finite connected graph in which each vertex has exactly two edges is a cycle.
+
+  *Step 6.* The last claim holds. An edge $e$ of the net with an end $v$ is a union of two edges of the complex $K$ in [[top.drawings.strips]] (b), and one of them is $\{v,e\}$. The triangles that contain it are the $\{v,e,T\}$ where $e$ lies on the border of the face $T$. By (b) there are two. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+proves: top.drawings.links
+requires:
+- atom: top.singular.excision
+  capability: apply
+  reason: Cut out everything that is far from the point.
+- atom: top.singular.homotopy
+  capability: apply
+  reason: Deform a star without its centre to its border.
+- atom: top.simplicial.euler
+  capability: apply
+  reason: Count the loops of a graph.
+- atom: top.singular.simplicial
+  capability: apply
+  reason: Pass from the graph to its space.
+- atom: top.drawings.strips
+  capability: read
+  reason: Know the complex that belongs to a net of strips.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Near a point of the plane
+  output: Near each point the homology is one-dimensional in degree $2$ and zero otherwise.
+- id: s2
+  title: Near a point of a complex
+  output: The same homology is that of the border $B$ of the star, one degree lower.
+- id: s3
+  title: Only triangles
+  output: Part (a) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Two triangles at an edge
+  output: Part (b) holds.
+  after:
+  - s3
+- id: s5
+  title: A ring around a corner
+  output: Part (c) holds.
+  after:
+  - s4
+- id: s6
+  title: Two faces at an edge
+  output: Each edge of a net of strips lies on the border of exactly two faces.
+  after:
+  - s4
+hypotheses:
+- hypothesis: each point has a neighbourhood homeomorphic to $\mathbb R^2$
+  used_in:
+  - s1
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The homology near a point is calculated in a chart and in the complex.
+  distance: 1
+  span:
+  - s1
+  - s5

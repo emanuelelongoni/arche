@@ -1,0 +1,81 @@
+id: top.cells.punctured-space.proof
+kind: proof
+cluster: top-cells
+status: draft
+title: Cut out one point after another, then count with balls
+gist: One adds the points one by one to see that loops are trivial, and calculates the homology in small balls around
+  the points.
+body: |-
+  *The idea*
+
+  Loops can be treated by the theorem of Seifert and van Kampen, with walls between the points. Then the theorem of Hurewicz turns maps of cubes into homology, and homology sees only small balls around the missing points.
+
+  *The argument*
+
+  *Step 1.* $X$ is path connected and simply connected. We use induction on $k$. For $k=0$ the space is $\mathbb R^n$. Let $k\ge1$. After a rotation the points have different first coordinates, and $p_k$ has the largest one. For $k=1$ the claim is [[top.turns.take-out]] (c) for a subspace of dimension $0\le n-3$, after a translation. For $k\ge2$ let $\alpha<\beta$ be numbers between the first coordinate of $p_k$ and those of the other points. Let $U$ be the set of all points of $X$ with first coordinate less than $\beta$, and $V$ the set of those with first coordinate greater than $\alpha$. There is a homeomorphism from $(-\infty,\beta)$ to $\mathbb R$. So $U$ is homeomorphic to $\mathbb R^n$ without $k-1$ points, and $V$ in the same way to $\mathbb R^n$ without one point. Both are simply connected. The set $U\cap V$ is a strip without missing points and is convex. We choose a base point $y$ in it. By [[top.surfaces.van-kampen]] there is only one homomorphism from $\pi_1(X,y)$ to itself that has given values on loops in $U$ and in $V$. All these loops are trivial. So the identity and the trivial homomorphism agree, and $\pi_1(X,y)$ is trivial.
+
+  *Step 2.* Let homology have coefficients in $\mathbb Z$. Then $\widetilde H_j(X)=0$ for $j\ne n-1$, and the inclusions $X\to\mathbb R^n\setminus\{p_i\}$ give an isomorphism
+  $$H_{n-1}(X)\to\bigoplus_{i=1}^kH_{n-1}(\mathbb R^n\setminus\{p_i\}),$$
+  where each summand is isomorphic to $\mathbb Z$. Let $B_i$ be disjoint closed balls with the centres $p_i$. The set $\mathbb R^n\setminus\bigcup_iB_i$ has a closure that lies in the open set $X$. By [[top.singular.excision]] (c) we can cut it out of the pair $(\mathbb R^n,X)$. So
+  $$\bigoplus_iH_j(B_i,B_i\setminus\{p_i\})\to H_j(\mathbb R^n,X)$$
+  is an isomorphism. In the same way $H_j(B_i,B_i\setminus\{p_i\})\to H_j(\mathbb R^n,\mathbb R^n\setminus\{p_i\})$ is an isomorphism, and by (e) there the group is $\mathbb Z$ for $j=n$ and $0$ otherwise. For $l\ne i$ the ball $B_l$ lies in $\mathbb R^n\setminus\{p_i\}$, so $H_j(B_l,B_l\setminus\{p_l\})$ goes to $0$ in $H_j(\mathbb R^n,\mathbb R^n\setminus\{p_i\})$. So the maps
+  $$H_j(\mathbb R^n,X)\to\bigoplus_iH_j(\mathbb R^n,\mathbb R^n\setminus\{p_i\})$$
+  are isomorphisms. As $\mathbb R^n$ can be contracted, the exact sequences of the pairs give isomorphisms $H_{j+1}(\mathbb R^n,X)\to\widetilde H_j(X)$ and $H_{j+1}(\mathbb R^n,\mathbb R^n\setminus\{p_i\})\to\widetilde H_j(\mathbb R^n\setminus\{p_i\})$. They commute with the inclusions. This is the claim.
+
+  *Step 3.* Part (a) holds. By Step 1 $\pi_1(X,x)=0$. Let $2\le j<n-1$ and suppose that $\pi_l(X,x)=0$ for $1\le l<j$. By [[top.cells.hurewicz]] (b) $\pi_j(X,x)\cong H_j(X)$, and this is $0$ by Step 2.
+
+  *Step 4.* Part (b) holds. By Step 3 and the theorem of Hurewicz $h:\pi_{n-1}(X,x)\to H_{n-1}(X)$ is an isomorphism. The map $h$ sends the class of $f$ to the class of a cycle that is made from $f$. So it commutes with the inclusions $X\to\mathbb R^n\setminus\{p_i\}$. Hence the map in (b) is $h$ followed by the isomorphism of Step 2.
+
+  *Step 5.* Part (c) holds. That $f$ can be contracted to $x$ with its border at $x$ means that its class is $0$. So the first claim is the injectivity in (b). If $f$ can be contracted in $\mathbb R^3\setminus\{p_i\}$, then $w_i(f)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+proves: top.cells.punctured-space
+requires:
+- atom: top.turns.take-out
+  capability: apply
+  reason: Space without one point is simply connected.
+- atom: top.surfaces.van-kampen
+  capability: apply
+  reason: Loops in a union of two sets.
+- atom: top.singular.excision
+  capability: apply
+  reason: Reduce homology to small balls.
+- atom: top.cells.hurewicz
+  capability: apply
+  reason: Pass from maps of cubes to homology.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Loops
+  output: $X$ is path connected and simply connected.
+- id: s2
+  title: Homology
+  output: The homology of $X$ is a copy of $\mathbb Z$ for each point, in degree $n-1$.
+- id: s3
+  title: Small cubes
+  output: Part (a) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: One number for each point
+  output: Part (b) holds.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Nets
+  output: Part (c) holds.
+  after:
+  - s4
+hypotheses:
+- hypothesis: $n\ge3$
+  used_in:
+  - s1
+  note: For $n=2$ loops around two points need not commute, and (a) and (b) are false.

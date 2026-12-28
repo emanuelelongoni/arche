@@ -1,0 +1,98 @@
+id: top.drawings.nudge.proof
+kind: proof
+cluster: top-drawings
+status: draft
+title: Flow along enough fields
+gist: Finitely many vector fields can push each point in every direction, and then almost every choice of the times is
+  good.
+body: |-
+  *The idea*
+
+  One push need not help everywhere. So take finitely many vector fields that together point in all directions at each point, and flow for a short time along each of them. The times are parameters, and a bad choice of them is an exception of measure $0$.
+
+  *The argument*
+
+  Let $m$ be the dimension of $M$.
+
+  *Step 1.* There are smooth vector fields $X_1,\ldots,X_N$ on $M$ whose values at each point $p$ span $T_pM$. Around each point there are a chart with domain $U$ and an open set $W$ whose closure lies in $U$. As $M$ is compact, finitely many of these sets $W$ cover $M$. By [[geo.manifolds.partition]] (b) there is for each of them a smooth function $\chi$ that is $1$ on the closure of $W$ and whose support lies in $U$. The $m$ coordinate fields of the chart, multiplied by $\chi$ and continued by $0$, are smooth on $M$, and they span the tangent spaces at the points of $W$. All these fields together have the property.
+
+  *Step 2.* The map $h$. Let $\varphi^j_t$ be the flow of $X_j$, and let
+  $$h_s=\varphi^1_{s_1}\circ\varphi^2_{s_2}\circ\cdots\circ\varphi^N_{s_N}.$$
+  By [[geo.manifolds.flow]] (c) and (e) this is defined for all $s\in\mathbb R^N$ and smooth in $(s,p)$, each $h_s$ is a diffeomorphism, and $h_0$ is the identity.
+
+  *Step 3.* There is an open ball $B$ around $0$ such that for all $(s,p)\in B\times M$ the derivative of $s\mapsto h(s,p)$ is a surjective map $\mathbb R^N\to T_{h(s,p)}M$. At $s=0$ the partial derivative by $s_j$ is $X_j(p)$. So there the derivative is surjective by Step 1. The set of all $(s,p)$ for which it is surjective is open, since it is described by minors that are not $0$. It contains the compact set $\{0\}\times M$, so it contains $B\times M$ for a small ball $B$.
+
+  *Step 4.* Part (a) holds. Let $F:P\times B\to M$, $F(y,s)=h(s,f(y))$. By Step 3 its derivative by $s$ alone is surjective everywhere. So $F$ is a submersion, and it is transversal to each $Z$. Now [[geo.manifolds.transversal]] (b) gives the claim.
+
+  *Step 5.* The lines of a drawing lie on submanifolds. Let an edge be given by $\gamma:J\to M$ with an open interval $J\supset[0,1]$, where $\gamma'\ne0$ on $J$ and $\gamma$ is injective on $[0,1]$. *After making $J$ smaller, $\gamma(J)$ is a submanifold of dimension $1$.* Suppose first that $\gamma$ is not injective on $(-\frac1k,1+\frac1k)$ for any large $k$. Then there are $t_k\ne u_k$ in these intervals with $\gamma(t_k)=\gamma(u_k)$. After passing to subsequences they converge to $t,u\in[0,1]$ with $\gamma(t)=\gamma(u)$. So $t=u$. But $\gamma$ is injective near $t$ by [[geo.manifolds.local-form]] (b). This is a contradiction. So $\gamma$ is injective on a compact interval that contains $[0,1]$ in its inside. There it is a homeomorphism onto its image, and we take the inside of this interval as $J$. Now [[geo.manifolds.local-form]] (d) gives the claim.
+
+  *Step 6.* Part (b) holds. We apply (a) to finitely many maps and submanifolds and leave out finitely many sets of measure $0$. A point $p'$ is a map from a manifold of dimension $0$. That $h_s(p')$ is transversal to a submanifold of dimension $0$ or $1$ in the surface $M$ means that it does not lie on it. So for almost all $s$ no corner of $h_s(\Gamma')$ lies on a line of $\Gamma$. In the same way let $\gamma':J'\to M$ belong to an edge of $\Gamma'$ and let $Z=\{p\}$ for a corner $p$ of $\Gamma$. The dimensions $1$ and $0$ are together less than $2$, so for almost all $s$ the curve $h_s\circ\gamma'$ does not meet $p$. Finally let $Z=\gamma(J)$ for an edge of $\Gamma$. For almost all $s$ the curve $h_s\circ\gamma'$ is transversal to $Z$. So at a common point the two tangents are different, and by [[geo.manifolds.transversal]] (a) the set of all $t\in J'$ with $h_s(\gamma'(t))\in Z$ is a submanifold of dimension $0$. All its points are isolated. The set of all $t\in[0,1]$ with $h_s(\gamma'(t))\in\gamma([0,1])$ is a closed subset of $[0,1]$ and lies in it. So it is compact with only isolated points, and it is finite.
+
+  *Step 7.* The last claims hold. The set of all $(s,p)$ with $(p,h_s(p))\in O$ is open and contains $\{0\}\times M$. As in Step 3 it contains all $(s,p)$ with $|s|<\varepsilon$ for some $\varepsilon>0$. The maps $h_{ts}$ are diffeomorphisms by Step 2 and depend smoothly on $t$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+proves: top.drawings.nudge
+requires:
+- atom: geo.manifolds.partition
+  capability: apply
+  reason: Continue coordinate fields to the whole manifold.
+- atom: geo.manifolds.flow
+  capability: apply
+  reason: Push along a vector field.
+- atom: geo.manifolds.transversal
+  capability: apply
+  reason: Almost all values of a parameter give a transversal map, and preimages are submanifolds.
+- atom: geo.manifolds.local-form
+  capability: apply
+  reason: See an arc as a submanifold.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Enough directions
+  output: Finitely many vector fields span the tangent space at each point.
+- id: s2
+  title: The pushes
+  output: The composed flows give diffeomorphisms $h_s$ that depend smoothly on $s$.
+  after:
+  - s1
+- id: s3
+  title: All directions for small times
+  output: For $s$ in a ball $B$ the derivative by $s$ is surjective at each point.
+  after:
+  - s2
+- id: s4
+  title: Almost all pushes are good
+  output: Part (a) holds.
+  after:
+  - s3
+- id: s5
+  title: Lines as submanifolds
+  output: Each edge lies on a submanifold of dimension $1$.
+- id: s6
+  title: Two drawings
+  output: Part (b) holds.
+  after:
+  - s4
+  - s5
+- id: s7
+  title: Small pushes
+  output: The push can be made as small as one likes and is connected with the identity.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $M$ is compact
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s7
+- hypothesis: $M$ has dimension $2$
+  used_in:
+  - s6
+  note: It is used only for (b).

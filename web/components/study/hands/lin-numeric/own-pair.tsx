@@ -18,7 +18,7 @@ const near = (x: number, to: number) => Math.abs(x - to) < 1.5;
 function Entry({ s }: { s: number }) {
   return (
     <p>
-      Your equations are <i>x</i> + <Scrub value={s} min={0} max={0.99} step={0.01} px={4} show={(v) => dec(v)} label="The entry beside the diagonal" on={(v) => own.set({ s: Math.round(v * 100) / 100 })} /> <i>y</i> = <i>p</i> and {dec(s)} <i>x</i> + <i>y</i> = <i>q</i>. The condition number is κ = {dec(condition(s), condition(s) > 20 ? 0 : 1)}.
+      Your equations are <i>x</i> + <Scrub value={s} min={0} max={0.99} step={0.01} px={4} show={(v) => dec(v)} label="The entry beside the diagonal" on={(v) => own.set({ s: Math.round(v * 100) / 100 })} /> <i>y</i> = <i>p</i> and {dec(s)} <i>x</i> + <i>y</i> = <i>q</i>. The condition number κ is {s ? `about ${dec(condition(s), condition(s) > 20 ? 0 : condition(s) < 2 ? 2 : 1)}` : "1"}.
     </p>
   );
 }
@@ -129,7 +129,7 @@ function Answer() {
             {j.error === 0
               ? "Now pull it away along the lines, and then across them."
               : j.bound === null
-                ? `Here ε times κ is about ${dec(j.back * condition(s))}, which is not less than 1. The theorem promises nothing.`
+                ? `Here ε times κ is about ${dec(j.back * condition(s))}. This is too large for the theorem to promise anything of use.`
                 : `From this and κ the theorem promises an error of at most ${atMost(j.bound * 100, j.bound >= 0.0995 ? 0 : j.bound >= 0.00095 ? 1 : 3)}%.`}
           </p>
           {len(minus(y, [1, 1])) > 0 && s < 0.9 && <p className="lab">Make the entry larger, and see how far away an answer can lie that nearly fits.</p>}

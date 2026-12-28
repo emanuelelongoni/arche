@@ -19,14 +19,14 @@ export const pair = (s: number): Map2 => ({ a: 1, b: s, c: s, d: 1 });
 export const condition = (s: number) => (1 + s) / (1 - s);
 /** By how much a relative error of the right side is enlarged, if the right side has the direction b and its error the direction e. */
 export const gain = (m: Map2, b: Vec, e: Vec) => (len(send(inverse(m), e)) * len(b)) / (len(send(inverse(m), b)) * len(e));
-/** The answer y to the system with the true answer (1, 1): its error, its residual, its backward error, and what the theorem promises. */
+/** The answer y to the system with the true answer (1, 1): its error, its residual, its backward error, and what the theorem promises. Too near to k = 1 the machine cannot tell on which side k lies. */
 export function judge(s: number, y: Vec) {
   const [m, x]: [Map2, Vec] = [pair(s), [1, 1]];
   const b = send(m, x);
   const residual = len(minus(b, send(m, y)));
   const back = residual / ((1 + s) * len(y) + len(b));
   const k = back * condition(s);
-  return { error: len(minus(y, x)) / len(x), residual, back, bound: k < 1 ? (2 * k) / (1 - k) : null };
+  return { error: len(minus(y, x)) / len(x), residual, back, bound: k < 1 - 1e-6 ? (2 * k) / (1 - k) : null };
 }
 
 /** The nearest number with t decimal digits. */

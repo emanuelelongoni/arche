@@ -22,6 +22,8 @@ test("a pair of equations: the condition number bounds the gain, and the theorem
       if (j.bound !== null) assert.ok(j.error <= j.bound + 1e-12);
     }
   }
+  // There ε times κ is exactly 1, and the theorem says nothing.
+  for (const s of [0.1, 0.4, 0.7]) assert.equal(C.judge(s, [s, s]).bound, null);
   near(C.gain(C.pair(0.99), [1.99, 1.99], [-0.01, 0.01]), 199);
 });
 

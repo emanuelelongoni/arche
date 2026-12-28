@@ -69,7 +69,7 @@ Euler's method asks once in each step. There are methods that ask four times and
 :::pause
 We want $|R(z)| \le 1$ for every $z \le 0$, so that no step is too long. Which real polynomials can do this?
 +++
-Only constant ones. Every other polynomial tends to $\infty$ or $-\infty$ for $z \to -\infty$.
+Only the constants from $-1$ to $1$. A polynomial that is not constant tends to $\infty$ or $-\infty$ for $z \to -\infty$.
 :::
 
 And a constant is of no use, as $R(z)$ should begin with $1 + z$ in order to be near $e^z$.
@@ -199,5 +199,5 @@ For a convex $U$ one has $U(w) \ge U(x) + \langle\nabla U(x), w - x\rangle$. Wri
 +++
 (a) Add $U(w) \ge U(x) + \langle\nabla U(x), w - x\rangle$ and $U(x) \ge U(w) + \langle\nabla U(w), x - w\rangle$. This gives $0 \ge \langle\nabla U(w) - \nabla U(x), x - w\rangle$, which is the claim, since $f = -\nabla U$.
 
-(b) At a smallest value the gradient is $0$: $\nabla U(x) + \frac1h(x - z) = 0$. So $x = z - h\nabla U(x) = z + hf(x)$, an implicit step. And as $x$ gives at most the value of $z$ itself, $U(x) + \frac{1}{2h}\|x - z\|^2 \le U(z)$. So an implicit step never leads uphill, while a step of Euler's method can do so if it is too long.
+(b) At a smallest value the gradient is $0$: $\nabla U(x) + \frac1h(x - z) = 0$. So $x = z - h\nabla U(x) = z + hf(x)$, an implicit step. And as $x$ gives at most the value of $z$ itself, $U(x) + \frac{1}{2h}\|x - z\|^2 \le U(z)$. The same holds for every implicit step $x = z + hf(x)$, however it was found: then $z - x = h\nabla U(x)$, and the hint with $w = z$ gives $U(z) \ge U(x) + h\,\|\nabla U(x)\|^2$. So an implicit step never leads uphill, while a step of Euler's method can do so if it is too long.
 :::

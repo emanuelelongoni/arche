@@ -11,7 +11,8 @@
     the earlier answers. Why can no such method of order at least $1$ be safe for every step size?
   say: >-
     For $y' = \lambda y$ its step multiplies by a polynomial in $h\lambda$, and a method of order at least $1$ has one that is not constant.
-    So it is unbounded for $h\lambda \to -\infty$. If $|\lambda|h$ is too large, the calculated values grow while the solution dies out.
+    So it is unbounded for $h\lambda \to -\infty$. Take a real $\lambda < 0$ and $y(0) = 1$. If $h|\lambda|$ is large enough, the calculated values grow beyond
+    all bounds, while the solution tends to $0$.
 - part: "Ask at the other end"
   ask: >-
     Let $\langle f(t, x) - f(t, w), x - w\rangle \le 0$ for all $t$, $x$ and $w$. What does the implicit method keep from such a law, and what

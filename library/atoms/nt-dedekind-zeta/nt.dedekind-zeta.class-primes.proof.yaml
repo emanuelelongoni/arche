@@ -25,7 +25,7 @@ body: |-
   $$Z(s)=\exp\Bigl(\sum_P\sum_{k\ge1}\frac1{k\,N(P)^{ks}}\sum_{\psi\in\hat C}\psi(P)^k\Bigr),$$
   and the inner sum is $h$ if $P^k$ is principal, and otherwise $0$. So $Z(s)\ge1$. Suppose $L(1,\chi)=0$. Then $\bar\chi\ne\chi$ and $L(1,\bar\chi)=\overline{L(1,\chi)}=0$. By the second step both $L(s,\chi)$ and $L(s,\bar\chi)$ are $O(s-1)$ for $s\to1$, $\zeta_K(s)$ is $O(\frac1{s-1})$, and the other factors are bounded. So $Z(s)\to0$, a contradiction.
 
-  *Step 4.* If $\chi\ne1$ has only real values, there is a Dirichlet character $\psi$ modulo $|D|$ with $\chi(I)=\psi(N(I))$ for all ideals $I$ whose norm is coprime to $D$, and neither $\psi$ nor $\psi\chi_D$ is principal. Here $\chi_D$ is the character from [[nt.dedekind-zeta.quadratic]]. The values of $\chi$ are $\pm1$, so $\chi$ is $1$ on the squares in $C$. By [[nt.genus.classes]] (c) $\chi$ is therefore a character of the image of $C$ in $\{\pm1\}^t$, composed with $c\mapsto(\varepsilon_p(c))_p$. By [[grp.abelian.character-extension]] it extends to a character of $\{\pm1\}^t$, and each of these is a product of some of the coordinates. So there is a set $T$ of primes dividing $D$ with $\chi(c)=\prod_{p\in T}\varepsilon_p(c)$. Let $\psi(n)=\prod_{p\in T}\varepsilon_p(n)$ for $n$ coprime to $D$. By (a) of that theorem $\psi$ depends only on $n$ modulo $D$. It is multiplicative, since the symbols $(n,D)_p$ are.
+  *Step 4.* If $\chi\ne1$ has only real values, there is a Dirichlet character $\psi$ modulo $|D|$ with $\chi(I)=\psi(N(I))$ for all ideals $I$ whose norm is coprime to $D$, and neither $\psi$ nor $\psi\chi_D$ is principal. Here $\chi_D$ is the character from [[nt.dedekind-zeta.quadratic]]. The values of $\chi$ are $\pm1$, so $\chi$ is $1$ on the squares in $C$. By [[nt.genus.classes]] (c) $\chi$ is therefore a character of the image of $C$ in $\{\pm1\}^t$, composed with $c\mapsto(\varepsilon_p(c))_p$. By [[grp.abelian.character-extension]] it extends to a character of $\{\pm1\}^t$, and each of these is a product of some of the coordinates. So there is a set $T$ of primes dividing $D$ with $\chi(c)=\prod_{p\in T}\varepsilon_p(c)$. Let $\psi(n)=\prod_{p\in T}\varepsilon_p(n)$ for $n$ coprime to $D$. By (a) of that theorem $\psi$ depends only on $n$ modulo $D$. It is multiplicative, since the symbols $(n,D)_p$ are, see [[nt.quadratic.formulas]].
 
   Let $I$ be an ideal with $n=N(I)$ coprime to $D$. Since $I\bar I=(n)$, we have $n\in\bar I$, and $\frac{N(n)}{N(\bar I)}=\frac{n^2}n=n$ is a value of $q_{\bar I}$. So $\varepsilon_p(n)=\varepsilon_p([\bar I])=\varepsilon_p([I]^{-1})=\varepsilon_p([I])$, because these are signs. Hence $\chi(I)=\psi(N(I))$.
 
@@ -76,6 +76,12 @@ requires:
 - atom: nt.genus.classes
   capability: apply
   reason: Write a real character of the class group with congruences for the norm.
+- atom: nt.quadratic.formulas
+  capability: apply
+  reason: The symbols are multiplicative.
+- atom: nt.analytic.dirichlet.proof
+  capability: read
+  reason: The logarithm of a series without zeros stays bounded near $1$.
 - atom: nt.analytic.characters
   capability: apply
   reason: The series of Dirichlet characters are continuous at $1$.

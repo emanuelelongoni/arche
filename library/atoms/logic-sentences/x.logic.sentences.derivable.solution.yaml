@@ -20,7 +20,7 @@ body: |-
   1. $\Gamma\vdash P(x)\to Q(x)$ and $\Gamma\vdash P(x)$, by the second rule for *every* from the assumptions.
   2. $\Gamma\vdash Q(x)$, by the second rule for *if*.
   3. $\Gamma\vdash\forall x\,Q(x)$, by the first rule for *every*. The variable $x$ is free in no formula of $\Gamma$.
-  4. $\forall x\,(P(x)\to Q(x))\vdash\forall x\,P(x)\to\forall x\,Q(x)$, by the first rule for *if*.
+  4. $\forall x\,(P(x)\to Q(x))\vdash(\forall x\,P(x))\to(\forall x\,Q(x))$, by the first rule for *if*.
   5. $\vdash(\text{d})$, by the same rule.
 
   *Step 4.* The sentence (c) is derivable without assumptions. Call it $\chi$, and let $\Delta$ consist of $\neg\chi$ and $P(x)$.

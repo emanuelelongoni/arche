@@ -10,6 +10,7 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/about` | What Archē is, the same for everybody: what a visitor finds under the page of the day. |
 | `/day/<date>` | The page of a day that has been. |
 | `/map` | The crown: all of mathematics in the plan as one plant seen from above, from the atlas down to a single reading. |
+| `/views/<view>` | The whole catalogue in one order, five times: what rests on what, what throws light on what, what is a case of what, what is made of what, and what is proved by what. |
 | `/read/<development>` | One development, to be read like a chapter; or, while it is only gathered, its question and the atoms it will be built from. |
 | `/atom/<atom>` | One atom of the catalogue, with what belongs to it. |
 | `/inquiry/<name>` | One inquiry: its question, the answer it teaches, its spine and its side branches, what it takes from other inquiries. |
@@ -92,6 +93,30 @@ The plan divides each subject into groups of inquiries and calls these treatises
 **Growing further.** A new subject is a new file in the plan and needs nothing here. Other disciplines can grow in the same crown or in one beside it; that is not decided.
 
 **The list.** The designed inquiries and their readings as nested lists of links, one press away ("As a list"), and always present for a screen reader.
+
+## The views
+
+The crown answers one question, where something stands. Whoever comes with another one had only the list by name. So since December 2026 there are five more pictures of the same catalogue. Each shows one relation that the library records, and nothing else. One bar joins them with the map and the list by name, on all seven pages (`components/views/ViewBar.tsx`).
+
+| View | The relation | The picture |
+|---|---|---|
+| `rests-on` | `needs` of the plan, between written readings, also through readings that are not written yet. A need that others already give is left out. | A mountain of paper. A sheet is a step: a reading stands one higher than the highest that it needs. The subjects lie round it. |
+| `throws-light-on` | `illuminates` between atoms, with the reason. | A town at night. A family stands together, and what helps to see others hangs above it as a lamp, brighter the more it helps. |
+| `is-a-case-of` | `generalises` and `specialises` between atoms. | Mobiles. A statement hangs from the least general one that covers it; a dashed wire leads to the others. Thirty-four hang at a time: the largest, those of one subject, or any that is looked for. |
+| `is-made-of` | What an atlas page, an arc, a subject, a treatise and an inquiry go through or link to. | Six storeys of glass. |
+| `is-proved-by` | `techniques` on proofs, for ideas that prove at least four statements. | A cloth: a thread for an idea, a column for a subject, a knot for the theorems. It is a table, and stays one for a screen reader. |
+
+`helps` and `leads` of the plan have no view, because together they run in large circles and give no order. History has none either, until dates with their sources are in the library.
+
+**A colour world for each.** As for a treatise, the matter chooses paper and ink: green paper, night, the colours of Calder on white, ochre, madder red. They are set in `app/views/views.css` under the names of the tokens, so that the line at the top follows.
+
+**The panel says the same in words.** Everything one can find in a picture is in the panel too, as lists of buttons: a search among the titles, what is chosen, and what is directly below and above it. Beside it stands the reason where somebody wrote one. The canvas needs no pointer: arrow keys turn it, plus and minus zoom, Escape lets go.
+
+**A way on the mountain.** One marks where one wants to get and what one knows; the panel lists what lies between, from the bottom up, and the mountain shows it. This says only what rests on what. How sure the site is that somebody knows something, and what to do today, is for `/next/path`.
+
+**The address** holds what is chosen (`?at=`), the goals (`?to=`), what is known (`?know=`) and the subject (`?in=`), so Back returns to the same place and a way can be sent to somebody.
+
+**How it is made.** The server writes one file for each view when the site is built (`lib/views/data.ts`), and only its own page fetches it. `lib/views/space.ts` is the camera, the hand and the words; `lib/views/scenes/` has one file for each picture. There is no library for three dimensions: the pictures are points, lines and sheets, drawn from the back to the front on a flat canvas, and only when something changes. A picture comes in with one short turn, and not under `prefers-reduced-motion`.
 
 ## The mark
 

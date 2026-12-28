@@ -65,7 +65,8 @@ const wrong = {
   undefined: />undefined<|\bNaN\b/,
 };
 const families = readdirSync(path.join(root, "library/atoms"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `/family/${d.name}`);
-const queue = ["/", "/library", "/plan", ...trees, ...treatises, ...guides, ...subjects, ...arcs, ...turns, ...Object.keys(garden.moved), ...families, ...inquiries, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...new Set([...taught, ...atoms])];
+const views = ["rests-on", "throws-light-on", "is-a-case-of", "is-made-of", "is-proved-by"].flatMap((v) => [`/views/${v}`, `/views/data/${v}`]);
+const queue = ["/", "/library", "/plan", ...views, ...trees, ...treatises, ...guides, ...subjects, ...arcs, ...turns, ...Object.keys(garden.moved), ...families, ...inquiries, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...new Set([...taught, ...atoms])];
 const total = queue.length;
 const bad = [];
 const t0 = Date.now();

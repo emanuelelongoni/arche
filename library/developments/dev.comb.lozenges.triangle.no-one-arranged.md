@@ -31,14 +31,14 @@ A lozenge has a short diagonal, the common side of its two triangles. It is a un
 
 This turns a question about lozenges into one about segments. Take one unit segment somewhere in the hexagon and ask: is it the short diagonal of a lozenge of the tiling? In a random tiling the answer is yes with a certain chance. If we know this chance for segments of all three directions near a place, we know how the kinds are mixed there.
 
-A turn of the hexagon by $120^\circ$ sends tilings to tilings and exchanges the three directions. So it is enough to understand *upright* segments. They stand in vertical lines, one above the other, and such a line is what we shall look at from now on.
+A turn of the hexagon by $120^\circ$ sends tilings to tilings and carries each of the three directions to another one. So it is enough to understand *upright* segments. They stand in vertical lines, one above the other, and such a line is what we shall look at from now on.
 
 ## Walkers who avoid each other
 
 The left side of the hexagon consists of $n$ upright segments, where $n$ is the length of the side. Each of them belongs to a triangle in the hexagon, and the lozenge on this triangle is falling or rising. It has two upright sides. So it leads from our segment to one on the next vertical line, half a unit higher or half a unit lower. There the next lozenge begins. In this way [$n$ walkers][^walkers] cross the hexagon from left to right, in $2n$ steps. No two of them are ever on the same segment, because lozenges do not overlap.
 
 [^walkers]: ![walkers]
-  Five walkers in a hexagon with the side $5$. On the pale lozenges nobody walks.
+  Five walkers in a hexagon with the side $5$. On the upright lozenges, the palest ones, nobody walks.
 
 The walkers know the whole tiling. Where they walk, the lozenges are falling or rising. Every other upright segment inside the hexagon is the diagonal of an upright lozenge. Conversely, any $n$ walkers who [start on the left side, end on the right side][^conversely] and never meet give a tiling.
 
@@ -54,7 +54,7 @@ So we ask for the places of the walkers. Number the segments of the line from be
 
 [^number]: From one line to the next, up to the middle, the lower end of the hexagon drops by half a unit. So half a unit down means the same number, and half a unit up means the next one.
 
-How many tilings have their walkers on the line $t$ exactly at the places $x_1 < \cdots < x_n$? The walkers begin side by side at $0, 1, \ldots, n - 1$. For a single walker who begins at $i$, the number of ways to $x$ in $t$ steps is $\binom t{x - i}$. For several walkers we must leave out the ways on which two of them meet. [A classical trick][^swap] does this. Allow the walkers to arrive in any order, and count each family with the sign of this order. If two of them meet, let them exchange the rest of their ways. This changes the sign. So the families with a meeting cancel, and a determinant of binomial coefficients remains. This determinant can be calculated.
+How many tilings have their walkers on the line $t$ exactly at the places $x_1 < \cdots < x_n$? The walkers begin side by side at $0, 1, \ldots, n - 1$. For a single walker who begins at $i$, the number of ways to $x$ in $t$ steps is $\binom t{x - i}$. For several walkers we must leave out the ways on which two of them meet. [A classical trick][^swap] does this. Call one choice of ways for all walkers a *family*. Allow the walkers to arrive in any order, and count each family with the sign of this permutation, as in a determinant. If two of them meet, let them exchange the rest of their ways. This changes the sign. So the families with a meeting cancel, and a determinant of binomial coefficients remains. This determinant can be calculated.
 
 [^swap]: It is due to Lindström, Gessel and Viennot. [Ways that do not meet](/atom/comb.tableaux.paths).
 
@@ -101,7 +101,11 @@ Let $\varphi_0, \ldots, \varphi_{n - 1}$ be an orthonormal basis of a space $V$ 
 $$P(\text{somebody is at } x) = \sum_{k = 0}^{n - 1}\varphi_k(x)^2 .$$
 :::
 
-Our walkers are of this kind. A product of far too many factors has become a question about one space: how much of the place $x$ lies in $V$?
+Our walkers are of this kind. For multiply the column of the place $x_i$ by $\sqrt{w(x_i)}$. Then the square of the determinant is, up to a constant, exactly the product in the law on one line.
+
+The sum of the squares has a meaning. Take the function that is $1$ at the place $x$ and $0$ elsewhere, an arrow of length $1$. The sum is the square of the length of its [shadow in $V$][^shadow]. So a product of far too many factors has become a question about one space: how much of the place $x$ lies in $V$?
+
+[^shadow]: The arrow has the coordinate $\varphi_k(x)$ in the direction $\varphi_k$. The shadow keeps the coordinates with $k < n$.
 
 But which functions $\varphi_k$ should we take? We look for a matrix that has them as eigenvectors. It should be simple, and it should respect the degree of a polynomial. For a function $p$ on the places $x$ let
 
@@ -119,7 +123,7 @@ $$D(x^k) = k\,(4n - 1 - k)\,x^k + \cdots ,$$
 where the dots stand for lower powers.
 :::
 
-So $J$ has the eigenvalues $\lambda_k = k\,(4n - 1 - k)$, one for each degree $k$. They increase with $k$. And polynomials of low degree belong to low eigenvalues.
+So $J$ has the eigenvalues $\lambda_k = k\,(4n - 1 - k)$ for $k = 0, 1, \ldots, n + t - 1$, one for each place of the line. In this range they increase with $k$. And since $D$ never raises the degree, the eigenvectors for the lowest $n$ eigenvalues span exactly the space $V$.
 
 :::atom comb.lozenges.low-modes | The walkers fill the lowest eigenvectors
 Let $\varphi_0, \varphi_1, \ldots$ be eigenvectors of $J$ of length $1$ for the eigenvalues $\lambda_0 < \lambda_1 < \cdots$ Then the chance that a walker is at the place $x$ on the line $t$ is
@@ -130,15 +134,15 @@ For $n = 2$ and the middle line the eigenvalues are $0, 6, 10, 12$. The lowest t
 
 ## Close to one place
 
-Now let $n$ be very large. Fix a point of the hexagon and look at the matrix near this place. Its entries are of the size $n^2$, so we divide by $n^2$. If one goes a few hundred places up or down, the entries hardly change. So near our place $J/n^2$ looks like a matrix with one number $d$ all along the diagonal and one number $-h$ beside it.
+Now let $n$ be very large. Fix a point inside the hexagon and look at the matrix near this place. Its entries and its eigenvalues are of the size $n^2$. So from now on let $J$ and $\lambda_k$ stand for the matrix and its eigenvalues *divided by* $n^2$. If one goes a few hundred places up or down, the entries hardly change. So near our place $J$ looks like a matrix with one number $d$ all along the diagonal and one number $-h$ beside it.
 
 For the numbers $d$ and $h$ put $t = \tau n$ and $x = \xi n$. Then $B/n^2$ and $E/n^2$ tend to
 
 $$\begin{aligned}\beta &= (1 + \tau - \xi)(2 - \xi) ,\\\eta &= \xi\,(1 - \tau + \xi) ,\end{aligned}$$
 
-and $d = \beta + \eta$, $h = \sqrt{\beta\eta}$. The highest eigenvalue that is filled is $\lambda_{n - 1} = 3n\,(n - 1)$, and divided by $n^2$ it tends to $3$.
+and $d = \beta + \eta$, $h = \sqrt{\beta\eta}$. The highest eigenvalue that is filled was $3n\,(n - 1)$ before the division, so $\lambda_{n - 1}$ now tends to $3$.
 
-Each place $x$ has one unit to give away: the squares $\varphi_k(x)^2$ over *all* $k$ have the sum $1$. Which part of it belongs to eigenvalues up to $3$? We find out how the unit is spread by its moments. The sum of all $\lambda_k^m\,\varphi_k(x)^2$ is the entry of $J^m$ at $(x, x)$. And this entry is a sum over closed walks: over all ways to go from $x$ back to $x$ in $m$ steps, each to a neighbour or staying, where one multiplies the entries of $J$ along the way.
+Each place $x$ has one unit to give away: the squares $\varphi_k(x)^2$ over *all* $k$ have the sum $1$, since they belong to an arrow of length $1$. Which part of it belongs to eigenvalues up to $3$? We find out how the unit is spread by its moments. The sum of all $\lambda_k^m\,\varphi_k(x)^2$ is the entry of $J^m$ at $(x, x)$. And this entry is a sum over closed walks: over all ways to go from $x$ back to $x$ in $m$ steps, each to a neighbour or staying, where one multiplies the entries of $J$ along the way.
 
 A walk of $m$ steps does not come farther than $m$ places. *It cannot see that the matrix changes, and it cannot see where the line ends.* So in the limit one may calculate with the constant numbers $d$ and $-h$. The sum over the closed walks is then the average of
 
@@ -149,7 +153,7 @@ $$(d - 2h\cos\theta)^m$$
 [^closed]: Write $2\cos\theta = e^{i\theta} + e^{-i\theta}$ and multiply out. Take $-h\,e^{i\theta}$ for a step up, $-h\,e^{-i\theta}$ for a step down and $d$ for a rest. In the average only the walks remain that come back.
 
 [^share]: ![waves]
-  The curve $d - 2h\cos\theta$. It lies below $\ell$ for the angles up to $\theta$. They are the share $\frac\theta\pi$ of all.
+  The numbers $d - 2h\cos\omega$ for the angles $\omega$ from $0$ to $\pi$. They reach $\ell$ at the angle $\theta$. So the share $\frac\theta\pi$ of all angles lies below.
 
 :::atom lin.spectral.slow-band | A matrix that changes slowly
 Let $J_n$ be symmetric matrices, bounded in all their entries, with $0$ outside of the diagonal and the two lines beside it. Let $x_n$ be places whose distance from both ends tends to infinity. Near $x_n$ let the entries tend to $d$ on the diagonal and to $-h$ beside it, with $h > 0$. Then the part of the unit at $x_n$ that belongs to eigenvalues up to $\ell$ tends to
@@ -159,9 +163,9 @@ If this fraction is greater than $1$, the part tends to $0$. If it is less than 
 
 ::drills share
 
-## A triangle
+## Six distances
 
-This gives the chance $\frac\theta\pi$ for a walker, with $\ell = 3$. The chance that nobody is there, and the segment is the diagonal of an upright lozenge, is $p = 1 - \frac\theta\pi$. So
+This gives the chance $\frac\theta\pi$ for a walker, with $\ell = 3$. The chance that nobody is there, and the segment is the diagonal of an upright lozenge, is $p = 1 - \frac\theta\pi$. So, wherever this fraction lies between $-1$ and $1$,
 
 $$\cos(\pi p) = \frac{3 - \beta - \eta}{2\sqrt{\beta\eta}} .$$
 
@@ -175,6 +179,8 @@ $$\begin{aligned}u_1 &= \tau\,(2 - \tau) ,\\u_2 &= \xi\,(2 - \xi) ,\\u_3 &= (1 -
 Then $\beta\eta = u_2u_3$. If one multiplies out, one also finds $3 - \beta - \eta = u_2 + u_3 - u_1$. So
 
 $$\cos(\pi p) = \frac{u_2 + u_3 - u_1}{2\sqrt{u_2u_3}} .$$
+
+If the fraction is greater than $1$, then $p = 0$, and if it is less than $-1$, then $p = 1$.
 
 :::pause
 Have you seen a formula like this before?
@@ -195,22 +201,22 @@ The same holds for a hexagon with the sides $a, b, c, a, b, c$, if these grow in
 
 ::live comb-lozenges/triangle
 
-In the centre the three products are equal. The triangle has equal sides, and each kind has a third. On the way to a corner one side of the triangle grows in comparison with the others, until the triangle is flat. [From there on there is no choice any more.][^profile]
+In the centre the three products are equal. The triangle has equal sides, and each kind has a third. On the way to a corner one side of the triangle grows in comparison with the others, until the triangle is flat. [From there on, in the limit, only one kind is left.][^profile]
 
 [^profile]: ![profile]
-  From the centre up to the highest corner: the chance of an upright lozenge. The dots are the exact chances for the side $20$, the line is the limit. From the broken line on the triangle is flat.
+  From the centre up to the highest corner: the chance of an upright lozenge. The dots are the exact chances for the side $20$, the line is the limit. At the broken line the triangle is flat, and beyond it there is none.
 
 ::drills triangle
 
 ## Where the triangle breaks
 
-So the border is the set of the points where the triangle is flat. Measure lengths such that the centre has the distance $1$ from each side. Draw the line through the centre that is parallel to a pair of sides. If a point has the distance $h$ from it, its distances from the two sides are $1 - h$ and $1 + h$. So the product is $1 - h^2$. Let $h_1, h_2, h_3$ belong to the three directions, with signs such that
+So the border is the set of the points where the triangle is flat. Measure lengths such that the centre has the distance $1$ from each side. Draw the line through the centre that is parallel to a pair of sides. If a point has the distance $z$ from it, its distances from the two sides are $1 - z$ and $1 + z$. So the product is $1 - z^2$. Let $z_1, z_2, z_3$ belong to the three directions, with signs such that
 
-$$h_1 + h_2 + h_3 = 0 .$$
+$$z_1 + z_2 + z_3 = 0 .$$
 
-[This is possible][^sum], and if $r$ is the distance of the point from the centre, then $h_1^2 + h_2^2 + h_3^2 = \frac32r^2$.
+[This is possible][^sum], and if $r$ is the distance of the point from the centre, then $z_1^2 + z_2^2 + z_3^2 = \frac32r^2$.
 
-[^sum]: The $h_i$ are the components of one arrow along three directions that form angles of $120^\circ$, so $r\cos\varphi$, $r\cos(\varphi + 120^\circ)$ and $r\cos(\varphi + 240^\circ)$.
+[^sum]: The $z_i$ are the components of one arrow along three directions that form angles of $120^\circ$, so $r\cos\varphi$, $r\cos(\varphi + 120^\circ)$ and $r\cos(\varphi + 240^\circ)$.
 
 There is a triangle with the sides $\sqrt{u_1}, \sqrt{u_2}, \sqrt{u_3}$ exactly if
 
@@ -221,20 +227,20 @@ is positive. This is [Heron's formula][^heron]: for a triangle $F$ is $16$ times
 [^heron]: With $a = \sqrt{u_1}$ and so on, $F$ is the product $(a + b + c)(-a + b + c)(a - b + c)(a + b - c)$. The sum of any two of the last three factors is positive, so at most one of them is not. All three are positive exactly if there is a triangle.
 
 :::pause
-Put $u_i = 1 - h_i^2$ into $F$. You may use that $(h_1^2 + h_2^2 + h_3^2)^2 = 2\,(h_1^4 + h_2^4 + h_3^4)$ if $h_1 + h_2 + h_3 = 0$. What becomes of the fourth powers?
+Put $u_i = 1 - z_i^2$ into $F$. You may use that $(z_1^2 + z_2^2 + z_3^2)^2 = 2\,(z_1^4 + z_2^4 + z_3^4)$ if $z_1 + z_2 + z_3 = 0$. What becomes of the fourth powers?
 +++
-Let $S = h_1^2 + h_2^2 + h_3^2$. We have $F = (u_1 + u_2 + u_3)^2 - 2\,(u_1^2 + u_2^2 + u_3^2)$. The first sum is $3 - S$. The second is $3 - 2S$ plus the fourth powers, which are $\frac12S^2$. So
+Let $S = z_1^2 + z_2^2 + z_3^2$. We have $F = (u_1 + u_2 + u_3)^2 - 2\,(u_1^2 + u_2^2 + u_3^2)$. The first sum is $3 - S$. The second is $3 - 2S$ plus the fourth powers, which are $\frac12S^2$. So
 $$\begin{aligned}F &= 9 - 6S + S^2 - 6 + 4S - S^2\\&= 3 - 2S = 3\,(1 - r^2) .\end{aligned}$$
 The fourth powers cancel.
 :::
 
-$F$ is positive exactly for $r < 1$.
+$F$ is positive exactly for $r < 1$. So the border is a circle. It is the circle inscribed in the hexagon, which touches each side in its middle.
 
 :::recall guess
-The border is a circle. It is the circle inscribed in the hexagon, which touches each side in its middle.
+And now the border is a circle, and nothing in it depends on the size of the hexagon.
 :::
 
-It is not in the grid, which knows only three directions. Nor is it in the rules of tiling. The circle appears only when one asks what *most* tilings do.
+This circle is not in the grid, which knows only three directions. Nor is it in the rules of tiling. The circle appears only when one asks what *most* tilings do.
 
 :::atom comb.lozenges.ellipse | The curve that touches six sides
 For a hexagon with the sides $a, b, c, a, b, c$ and all angles $120^\circ$, the points where the triangle is flat form an ellipse. It lies in the hexagon and touches each of the six sides in one point. In the interior of the ellipse there is a triangle. Outside, in each of the six corners, one kind wins: the one whose diagonal has the direction of neither of the two sides at this corner. For $a = b = c$ the ellipse is the inscribed circle.
@@ -248,11 +254,11 @@ For a hexagon with the sides $a, b, c, a, b, c$ and all angles $120^\circ$, the 
 
 So far we know the chance for a single segment. What does one tiling look like, the one that we have drawn?
 
-An average can deceive. If each segment in some region is a diagonal with the chance $\frac12$, it could be that in half of the tilings all of them are, and in the other half none. We need to know that such things do not happen here, and the space $V$ tells us more than the average. Count the walkers in any set of places on one vertical line. [This number][^coins] is distributed like the number of heads if one tosses several coins, independently of each other, though each coin may have its own chance for heads. So its variance is at most its average, and this is at most $n$. The number itself is of the size $n$, and it typically deviates from its average by at most about $\sqrt n$.
+An average can deceive. If each segment in some region is a diagonal with the chance $\frac12$, it could be that in half of the tilings all of them are, and in the other half none. We need to know that such things do not happen here, and the space $V$ tells us more than the average. Count the walkers in any set of places on one vertical line. [This number][^coins] is distributed like the number of heads if one tosses several coins, independently of each other, though each coin may have its own chance for heads. So its variance is at most its average, and this is at most $n$. Its deviation from the average is therefore typically at most about $\sqrt n$. In a fixed part of the line there are in general of the order of $n$ walkers, so this is little.
 
-[^coins]: The chances of the coins are the eigenvalues of a small matrix. [Points chosen by a space](/atom/prob.finite.subspace-set).
+[^coins]: The chances of the coins are the eigenvalues of a symmetric matrix with $n$ rows, so there is one coin for each walker. [Points chosen by a space](/atom/prob.finite.subspace-set).
 
-There are fewer than $2n$ lines. If the deviations on all of them add up, the total is of the size $n\sqrt n$. A region of the hexagon has of the order of $n^2$ lozenges. In comparison with this, $n\sqrt n$ is nothing if $n$ is large. So nearly every tiling has nearly the average number of each kind in every fixed region.
+There are fewer than $2n$ lines. If the deviations on all of them add up, the total is typically at most of the size $n\sqrt n$. A region of the hexagon has of the order of $n^2$ lozenges. In comparison with this, $n\sqrt n$ is nothing if $n$ is large. So nearly every tiling has nearly the average number of each kind in any region that is fixed before the draw.
 
 :::atom comb.lozenges.typical | Nearly all tilings look alike
 Take a regular hexagon with its inscribed circle, and let the grid become finer and finer, with $n$ units on each side. Let $\varepsilon > 0$, and let $U$ be a disc with a positive radius inside the circle. The share of the tilings with the following two properties tends to $1$.
@@ -272,7 +278,7 @@ No. Let all walkers first go up $n$ times, and then down $n$ times. This is a ti
 [^room]: ![room]
   The empty room: a floor and two walls. The circle leaves no trace in it.
 
-[One such tiling is enough to refute the claim](/atom/comb.lozenges.false-every-tiling). But whoever draws from the urn will not meet it. Already for the side $20$ its chance is $1$ divided by a number with $137$ digits.
+[One such tiling is enough to refute the claim](/atom/comb.lozenges.false-every-tiling). But whoever draws from the urn will practically never meet it. Already for the side $20$ its chance is $1$ divided by a number with $137$ digits.
 
 ::drills nearly
 
@@ -286,16 +292,16 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If a matrix changes slowly, one place of it sees only constant numbers. Closed walks show this, since a short walk does not get far.
 - If a cosine comes out of a calculation, look for the triangle.
 - An average says something about a single draw only if one knows that the deviations are small.
-- What nearly all do can have a shape that no rule prescribes, and a few can ignore it.
+- What nearly all do can have a shape that no rule prescribes, and a very small share can ignore it.
 :::
 
 ## Problems
 
 :::write touch proof | Why the curve touches each side only once
-Take a hexagon with the sides $a, b, c, a, b, c$ and all angles $120^\circ$. Let $u_1, u_2, u_3$ be the products of the distances of a point from the three pairs of opposite sides, counted in rows of the grid, and $F = 2\,(u_1u_2 + u_2u_3 + u_3u_1) - u_1^2 - u_2^2 - u_3^2$.
+Take a hexagon with the sides $a, b, c, a, b, c$, in the order of the clock, and all angles $120^\circ$. Let $u_1, u_2, u_3$ be the products of the distances of a point from the three pairs of opposite sides, counted in rows of the grid, and $F = 2\,(u_1u_2 + u_2u_3 + u_3u_1) - u_1^2 - u_2^2 - u_3^2$.
 
 1. Show that $F \le 0$ on each of the six sides.
-2. Show that each side has exactly one point with $F = 0$. Where is it on the left side, whose length is $c$?
+2. Show that each side has exactly one point with $F = 0$. How far is it from the lower end of the left side, whose length is $c$?
 +++ hint
 On a side one of the three products is $0$. For the second part let $x$ be the distance from the lower end of the left side. The distances from the falling sides are $x$ and $a + c - x$, and those from the rising sides are $b + x$ and $c - x$.
 +++

@@ -1,7 +1,7 @@
 title: Tilings
 question: How many ways are there to tile a region?
 answer: >-
-  None, if a colouring or a wave finds an imbalance. If there are some, two signs that cancel turn their number into a determinant, for dominoes in a region without holes as for lozenges in a hexagon. The tilings are joined by small moves, and they are landscapes over the region with a fixed border. And nearly all tilings of a large hexagon look alike: they are frozen near the corners and mixed in the inscribed circle.
+  None, if a colouring or a wave finds an imbalance. If there are some, a determinant can count them: for dominoes in a region without holes because all its terms agree, for lozenges in a hexagon because everything unwanted cancels. In a region without holes the domino tilings are joined by small moves, for they are landscapes over the region with a fixed border. And nearly all lozenge tilings of a large regular hexagon look alike: they are frozen near the corners and mixed in the inscribed circle.
 belongs: >-
   A reading belongs if it is about covering a region with pieces without overlap: whether one can, in how many ways, how the ways are related, and what most of them look like. Pairs in general graphs belong to *When can everyone be matched?* Tableaux and the hook formula belong to the inquiry on tableaux. Tiles that are moved about by a group belong to geometry.
 readings:
@@ -38,7 +38,7 @@ readings:
     answer: >-
       A determinant is a sum over all pairings with signs. If the signs can be arranged so that all tilings count alike, its absolute value is their number. For dominoes in a region without holes the entry i for upright neighbours does it. For walks that must not meet the signs do the opposite work, and all families with a meeting cancel. So the dominoes on a chessboard, the Aztec diamond and the boxes full of cubes are counted by products.
     opening: >-
-      A chessboard can be covered with 32 dominoes in 12 988 816 ways. This number is a square, $3604^2$. Nobody has listed the ways. How can one know it?
+      A chessboard can be covered with 32 dominoes in 12 988 816 ways. This number is a square, $3604^2$. One can hardly write them all down. How could one know the number without a list?
     able:
       - write down a matrix whose determinant is the number of domino tilings of a small region, and explain why no two terms cancel
       - turn a tiling into walks that do not meet, and count these with a determinant
@@ -65,7 +65,7 @@ readings:
     question: How are two tilings joined?
     role: spine
     answer: >-
-      By flips of two dominoes that lie side by side, if the region has no holes. For a tiling is a landscape: each corner of the grid gets a height, on the border all tilings have the same, and a flip raises or lowers one corner. So one can walk from any landscape to any other. A hole stops this, because a path from the border to the hole can count what no flip changes. That something counted along a path decides also shows which rectangles consist of squares.
+      By flips of two dominoes that lie side by side, if the region has no holes. For a tiling is a landscape: each corner of the grid gets a height, on the border all tilings have the same, and a flip raises or lowers one corner. So one can walk from any landscape to any other. A hole can stop this: a path from the border to the hole can count what no flip changes. Another quantity, which adds up over the pieces, shows which rectangles can be divided into finitely many squares.
     opening: >-
       Two friends have covered the same floor with dominoes. One of them may take up two dominoes that form a square and lay them down the other way round, again and again. Can they reach the floor of the other one?
     able:
@@ -77,13 +77,13 @@ readings:
       tilings/when-there-none: Dominoes on black and white squares.
       graph-means/when-differences-come-from-heights: Differences along lines come from heights exactly if they cancel around every loop.
     helps:
-      dimension/how-two-subspaces-meet: A subspace has a complement. For the rectangles one needs a function that adds and forgets.
+      dimension/how-two-subspaces-meet: A subspace has a complement. For the rectangles one needs an additive function with prescribed values at two numbers.
     atoms: [comb.tilings.heights, comb.tilings.flips, comb.tilings.squares]
     shows:
       proofs: [comb.tilings.heights.proof, comb.tilings.flips.proof, comb.tilings.squares.proof]
       refutes: [comb.tilings.false-flips]
     leads:
-      tilings/how-determinant-count-tilings: All terms of the determinant have the same sign, because a flip does not change the sign of its term.
+      tilings/how-determinant-count-tilings: All terms of the determinant that are not nought are equal, because a flip does not change its term.
       tilings/no-one-arranged: The landscapes over a large hexagon. Nearly all of them have the same shape.
     note: >-
       The wrong turn is to look for a flip that brings the two floors nearer at every place. Take the highest corner among those where one landscape lies above the other. There a flip is possible, and it lowers. Let the reader try the ring of eight squares first and see that nothing can be moved. The heights should come from the attempt to say what a flip changes. The rectangles made of squares stand at the end as a different kind of invariant, with an additive function in place of a height.
@@ -95,7 +95,7 @@ readings:
     answer: >-
       In a large regular hexagon nearly every tiling by lozenges is frozen near the corners and mixed in the inscribed circle. Near each point the proportions of the three kinds are the angles of a triangle. The squares of its sides are the products of the distances from the three pairs of opposite sides, and on the circle the triangle becomes flat. This holds for nearly all tilings and not for all.
     opening: >-
-      The tilings of a hexagon with the side 20 by lozenges are put into an urn, a number with 137 digits, and one is drawn. Nobody has arranged it. And yet the corners are in order, as if somebody had laid them.
+      The tilings of a regular hexagon with the side 20 by lozenges, a number with 137 digits, are put into an urn, and one is drawn. Nobody has arranged it. And yet the corners are in order, as if somebody had laid them.
     able:
       - turn a lozenge tiling into walkers who do not meet, and say what all tilings have in common on a vertical line
       - explain how a product of squared differences becomes the sum of the squares of the lowest eigenvectors at one place

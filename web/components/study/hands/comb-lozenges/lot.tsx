@@ -23,6 +23,8 @@ export default function Lot() {
   const Y = (t: number, x: number) => +(210 - one * (x - t / 2 - (a + c) / 2 + (a + b) / 4)).toFixed(1);
   const path = (points: [number, number][]) => `M${points.map(([t, x]) => `${X(t)} ${Y(t, x)}`).join("L")}Z`;
   const inside = count.inside[0] + count.inside[1] + count.inside[2];
+  const how = count.fit === count.outside ? (count.outside === 1 ? "It lies" : "All of them lie") : count.fit === 0 ? (count.outside === 1 ? "It does not lie" : "None of them lies") : `${count.fit} of them ${count.fit === 1 ? "lies" : "lie"}`;
+  const fit = `${how} as the corner of the piece asks.`;
   const side = (name: "a" | "b" | "c", v: number) => (
     <>
       <i>{name}</i> = <Scrub value={v} min={1} max={MOST} label={name} on={(n) => own.set({ [name]: n })} />
@@ -45,10 +47,8 @@ export default function Lot() {
           <p>This one was drawn by lot, and all had the same chance.</p>
           <p>
             {count.outside === 0
-              ? "No lozenge has its middle outside of the ellipse. The hexagon is too small to show anything."
-              : count.fit === count.outside
-                ? `${count.outside} ${count.outside === 1 ? "lozenge has its middle" : "lozenges have their middles"} outside of the ellipse, and ${count.outside === 1 ? "it lies" : "all of them lie"} as the nearest corner asks.`
-                : `${count.outside} lozenges have their middles outside of the ellipse, and ${count.fit} of them lie as the nearest corner asks.`}
+              ? "Every lozenge has its middle inside the ellipse. The hexagon is too small to show anything."
+              : `${count.outside} ${count.outside === 1 ? "lozenge has its middle" : "lozenges have their middles"} outside of the ellipse or on it. ${fit}`}
             {inside > 0 && ` Inside there are ${count.inside[0]} upright, ${count.inside[1]} falling and ${count.inside[2]} rising ones.`}
           </p>
           <div className="hands__acts">

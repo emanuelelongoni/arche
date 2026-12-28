@@ -92,7 +92,7 @@ export function howMany([a, b, c]: Sides): bigint {
   return n / d;
 }
 
-/** Outside of the curve: how many lozenges there are, and how many of them are of the kind that wins there. Inside: how many of each kind. */
+/** Outside of the curve or on it: how many lozenges there are, and how many of them are of the kind that wins there. Inside: how many of each kind. */
 export function census(s: Sides, all: Lozenge[]) {
   const inside: Sides = [0, 0, 0];
   let [outside, fit] = [0, 0];

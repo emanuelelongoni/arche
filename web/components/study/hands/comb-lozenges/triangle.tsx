@@ -16,6 +16,8 @@ const ONE = 165;
 const X = (x: number) => +(210 + ONE * x).toFixed(1);
 const Y = (y: number) => +(210 - ONE * y).toFixed(1);
 const EDGE = `M${[0, 1, 2, 3, 4, 5].map((k) => `${X((2 / Math.sqrt(3)) * Math.cos((Math.PI * (2 * k + 1)) / 6))} ${Y((2 / Math.sqrt(3)) * Math.sin((Math.PI * (2 * k + 1)) / 6))}`).join("L")}Z`;
+/** Whether there is a triangle for the point, up to rounding. */
+const fits = (u: Sides) => slack(u) > 1e-9;
 const off = ({ x, y }: Spot) => TO.map(([p, q]) => p * x + q * y);
 const word = (v: number, plus: string, minus: string) => `${dec(Math.abs(v), 2)} ${v < 0 ? minus : plus}`;
 
@@ -34,7 +36,7 @@ export default function Triangle() {
   const h = off({ x, y });
   const u = h.map((v) => 1 - v * v) as Sides;
   const p = shares(u);
-  const whole = slack(u) > 1e-9;
+  const whole = fits(u);
   const [first, second] = p.map((v) => Math.round(1000 * v));
   const of1000 = [first, second, 1000 - first - second];
   const winner = p.indexOf(Math.max(...p));
@@ -45,7 +47,7 @@ export default function Triangle() {
         <svg ref={svg} viewBox="0 0 420 420" className="art art--square" role="group" aria-label="A regular hexagon with a point, and its distances from the three pairs of opposite sides">
           <path className="loz-edge" d={EDGE} />
           {seen.map((s) => (
-            <circle key={`${s.x} ${s.y}`} className={slack(off(s).map((v) => 1 - v * v) as Sides) > 0 ? "loz-seen" : "loz-seen loz-seen--out"} cx={X(s.x)} cy={Y(s.y)} r={3.2} />
+            <circle key={`${s.x} ${s.y}`} className={fits(off(s).map((v) => 1 - v * v) as Sides) ? "loz-seen" : "loz-seen loz-seen--out"} cx={X(s.x)} cy={Y(s.y)} r={3.2} />
           ))}
           {TO.map(([a, b], i) => (
             <path key={i} className={`loz-way loz-side-${i}`} d={`M${X(x + a * (1 - h[i]))} ${Y(y + b * (1 - h[i]))}L${X(x - a * (1 + h[i]))} ${Y(y - b * (1 + h[i]))}`} />
@@ -61,7 +63,7 @@ export default function Triangle() {
           </div>
           {whole ? (
             <p>
-              Of 1000 lozenges near this point in a very large hexagon, about{" "}
+              In nearly every tiling of a very large hexagon, of 1000 lozenges near this point about{" "}
               {of1000.map((v, i) => (
                 <span key={i}>
                   {i > 0 && (i === 2 ? " and " : ", ")}
@@ -69,11 +71,11 @@ export default function Triangle() {
                   {v} are {KINDS[i]}
                 </span>
               ))}
-              . Each number is the opposite angle, as a share of 180°.
+              . Each number is the angle opposite to the side of this colour, in thousandths of 180°.
             </p>
           ) : (
             <p>
-              One length is {slack(u) < -1e-9 ? "greater than" : "equal to"} the sum of the other two. In a very large hexagon nearly all lozenges near this point are <span className={`loz-key loz-${winner}`} />
+              One length is {slack(u) < -1e-9 ? "greater than" : "equal to"} the sum of the other two. In nearly every tiling of a very large hexagon nearly all lozenges near this point are <span className={`loz-key loz-${winner}`} />
               {KINDS[winner]}.
             </p>
           )}
@@ -91,7 +93,7 @@ function Sides3({ u }: { u: Sides }) {
   // The first side lies on the ground. The second begins at its left end, the third at its right end.
   const x0 = 210 - (k * l[0]) / 2;
   const x1 = 210 + (k * l[0]) / 2;
-  const lift = slack(u) > 0 ? 0 : 7;
+  const lift = fits(u) ? 0 : 7;
   const top = [x0 + k * l[1] * Math.cos(p[2]), 160 - lift - k * l[1] * Math.sin(p[2])];
   const other = [x1 - k * l[2] * Math.cos(p[1]), 160 - lift - k * l[2] * Math.sin(p[1])];
   const n = (v: number) => +v.toFixed(1);

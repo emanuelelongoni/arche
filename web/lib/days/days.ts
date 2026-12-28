@@ -207,7 +207,7 @@ export const POSTS: Record<PostId, Post> = {
     read: { href: "#story", text: "Read the story" },
     ways: [
       way(ON, "dev.nt.approx.convergents.name-for-every-number", "forever", "How can every number be given a name in whole numbers?", "After 12, 41 and 53 fifths one is closer to home than ever before. Here is where such numbers come from."),
-      way(UNDER, "dev.nt.division.exponents.one-factorisation", "spiral", "Why can a number not be factored in two ways?", "Threes never make a two. In a smaller world of numbers it can happen after all."),
+      way(UNDER, "dev.nt.division.exponents.one-factorisation", "spiral", "Why can a number not be factored in two ways?", "Threes never make a two, since a number splits into primes in only one way. Among 1, 5, 9, 13 and so on, 441 splits in two: 9 · 49 and 21 · 21."),
       way(ALIKE, "dev.grp.foundations.order-of-power.come-back", "steps", "When do the powers of an element come back?", "In steps of five or seven one sees every hour of the clock, in steps of eight only three."),
     ],
     look: "Brass strings, and the night-blue inside of an old instrument’s lid.",

@@ -40,6 +40,8 @@ import astra  # noqa: E402
 
 BOARD = 1686
 STALE = 3  # hours
+SOON = "astra-first"  # the label of a pull request that goes before the others
+STILL = 0.75  # hours, for a later round of a review, which takes minutes
 WEEK = 7 * 24  # hours: over this time certificates and reviews get an equal number of pieces
 CERTIFY, REVIEW = 8, 6  # at most so many proofs, or atoms to review, in one piece
 CLAIM = re.compile(r"<!-- astra-claim (\{.*\}) -->")
@@ -82,7 +84,8 @@ def holds(claim, claims):
     if claim["state"] == "done":
         # a settled review counts by its record, so a text that changes later comes back
         return claim["kind"] != "review" or claim.get("turn", OPUS) != CLOSED
-    return claim["state"] == "working" and age(claim) < STALE
+    later = claim["kind"] == "review" and claim.get("round", 1) > 1
+    return claim["state"] == "working" and age(claim) < (STILL if later else STALE)
 
 
 def written(claim, text):
@@ -145,7 +148,7 @@ def waiting(skip):
 class Library:
     """The newest text: open pull requests, then the integration branch, then main."""
 
-    def __init__(self, skip=(), last=(), kept=()):
+    def __init__(self, skip=(), last=(), kept=(), soon=()):
         self.last = last  # pull requests whose certificates let those of the others go first
         self.kept = tuple(kept)  # beginnings of the names of texts that the owner judges, before and after their merge
         self.main = astra.Tree("origin/main")
@@ -154,14 +157,17 @@ class Library:
         self.pulls = []  # (number, branch, tree, changed units)
         self.bases = {}  # number: the branch into which it goes
         self.changed = {}  # branch: the paths that its pull request changes
-        for pull in waiting(skip):
+        open_ones = waiting(skip)
+        for pull in open_ones:
             tree = astra.Tree(f"origin/{pull['head']['ref']}")
             self.bases[pull["number"]] = f"origin/{pull['base']['ref']}"
             self.changed[pull["head"]["ref"]] = set(astra.git(
                 "diff", "--name-only", f"origin/{pull['base']['ref']}...{tree.sha}").splitlines())
             self.pulls.append((pull["number"], pull["head"]["ref"], tree,
                                astra.changed_units(tree, f"origin/{pull['base']['ref']}")))
-
+        # those that the plan wants soon come before the others, in the order of the plan; then those with the label
+        marked = {p["number"] for p in open_ones if any(label["name"] == SOON for label in p.get("labels", []))}
+        self.pulls.sort(key=lambda p: soon.index(p[0]) if p[0] in soon else len(soon) + (p[0] not in marked))
 
     def offers(self, unit):
         """Whether Astra may get this unit: not if it is one of the texts that the owner judges without Astra."""
@@ -524,7 +530,7 @@ def next_piece(kind, wait):
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
     todo = plan()
-    library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []))
+    library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []), todo.get("pulls_first", []))
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
@@ -669,7 +675,7 @@ def show_board():
     claims, records = board(), astra.ledger()
     read, wanted, _ = records
     todo = plan()
-    library = Library(todo["skip"], kept=todo.get("judged_by_owner", []))
+    library = Library(todo["skip"], kept=todo.get("judged_by_owner", []), soon=todo.get("pulls_first", []))
     for c in claims:
         state = c["state"]
         if state == "working":

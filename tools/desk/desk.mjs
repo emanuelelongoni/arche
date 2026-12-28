@@ -7,8 +7,8 @@ import { execFile, execFileSync, spawn } from "node:child_process";
 import { appendFileSync, createReadStream, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, watch, writeFileSync } from "node:fs";
 import http from "node:http";
 import { dirname, extname, join, normalize, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
-import { blamed, build, count, gather, made, open as pullRequests, ready, run } from "./prepare.mjs";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { blamed, build, count, gather, made, open as pullRequests, python, ready, run } from "./prepare.mjs";
 import { again, checks, offered, waits, Refused, Store, comments, decide, handing, letGo, passes, release, sane, standing } from "./store.mjs";
 
 const TOOLS = dirname(fileURLToPath(import.meta.url)), REPO = join(TOOLS, "..", "..");
@@ -16,7 +16,7 @@ const own = Number(process.env.DESK_PORT ?? 4600);
 // Beside the main checkout, whichever worktree the desk is started from, so that what was written outlives a worktree.
 const GIT = resolve(REPO, execFileSync("git", ["-C", REPO, "rev-parse", "--git-common-dir"], { encoding: "utf8" }).trim());
 const FOLDER = process.env.DESK_FOLDER ?? join(dirname(GIT), ".desk");
-const LIST = join(FOLDER, "texts.json"), LIVE = join(FOLDER, "live.json"), BY_HAND = join(FOLDER, "by-hand");
+const LIST = join(FOLDER, "texts.json"), LIVE = join(FOLDER, "live.json"), BY_HAND = join(FOLDER, "by-hand"), PULLS = join(FOLDER, "pulls.json");
 // Two copies of the site: one is read while the other is built. Each has two ports, for today and for nine days ahead.
 const COPIES = [join(FOLDER, "site"), join(FOLDER, "site-2")];
 const NOW = 0, LATER = 1;
@@ -47,7 +47,8 @@ function page(path) {
   const text = some.find((t) => t.path === here) ?? some.find((t) => t.kind === "inquiry" && here.startsWith(`${t.path}/`)) ?? null; // a chapter
   const loose = Object.entries(kept.notes).filter(([, n]) => !n.text && n.path === here).map(([name, n]) => ({ ...n, name, reply: kept.replies[name] ?? null, open: !kept.replies[name]?.settles }));
   if (!text) return { made: live.made, text: null, comments: loose, next: first(kept) };
-  const line = some.filter((t) => t.ready === text.ready && !t.asked === !text.asked && !t.draft === !text.draft && !t.rests === !text.rests), at = line.indexOf(text);
+  const order = text.beyond ? list.beyond.find((f) => f.field === text.beyond).parts.flatMap((p) => p.texts) : []; // as the section shows them
+  const line = text.beyond ? order.map((id) => some.find((t) => t.id === id)).filter(Boolean) : some.filter((t) => !t.beyond && t.ready === text.ready && !t.asked === !text.asked && !t.draft === !text.draft && !t.rests === !text.rests), at = line.indexOf(text);
   const open = (t) => t !== text && standing(t, kept) === "open";
   const short = (t) => t && { path: t.path, title: t.title };
   return {
@@ -63,7 +64,7 @@ const first = (kept) => { const t = all(kept).find((x) => x.ready && x.asked && 
 
 // ---- the site ----
 
-const job = { step: null, detail: null, failed: null };
+const job = { step: null, detail: null, failed: null, limited: false }; // limited: GitHub answers no questions for now, only git does
 const servers = new Map(); // port: {child, up, ready}
 const listeners = new Set();
 const tell = (what) => { for (const res of listeners) res.write(`event: ${what}\ndata: ${JSON.stringify(what === "job" ? shown() : {})}\n\n`); };
@@ -114,8 +115,9 @@ async function refresh() {
   const copy = built() ? 1 - live.copy : live.copy, site = COPIES[copy];
   try {
     say("Looking for what is new");
-    await ready();
-    let { pulls, sign } = await pullRequests(REPO);
+    await ready(PULLS);
+    let { pulls, sign, limited } = await pullRequests(REPO, PULLS);
+    job.limited = limited;
     // What did not build last time will not build now, unless one of those left out was touched since, which may mend the others too.
     // A desk that has just been started tries them all: it may be a newer one that knows better whom to blame.
     let out = tried !== null && live.out.every((o) => pulls.some((p) => p.n === o.n && p.sha === o.sha)) ? live.out : [];
@@ -167,7 +169,8 @@ const PAUSE = 10 * 60e3; // a build keeps the computer busy for minutes, and the
 async function look() {
   if (!listeners.size || job.step || existsSync(BY_HAND) || Date.now() - counted < PAUSE) return;
   try {
-    const { sign } = await pullRequests(REPO);
+    const { sign, limited } = await pullRequests(REPO, PULLS);
+    job.limited = limited;
     if (job.step) return;
     if (sign !== live.sign && sign !== tried) return await refresh();
     counted = Date.now();
@@ -198,6 +201,50 @@ function open(res, path) {
   createReadStream(file).pipe(res);
 }
 
+const PROPOSALS = "docs/proposals/";
+const PLAIN = new Set([".txt", ".yaml", ".py", ".ts", ".tsx", ".lean"]); // shown as they are, wherever a proposal links to them
+
+/**
+ * A page that is not on the site: a proposal, a trial, a map (beyond.yaml). It comes from the gathered copy, so its
+ * scripts and links work as they stand. A build.py is run, and what it writes is shown, if the desk lists it.
+ */
+async function sheet(res, path) {
+  const root = COPIES[live.copy];
+  let file = normalize(join(root, path));
+  const reading = /^library\/developments\/([\w.-]+)\.md$/.exec(path);
+  if (reading) return res.writeHead(302, { location: `/read/${reading[1]}` }).end();
+  const beside = PLAIN.has(extname(file)) && ["docs", "lean", "library", "web"].some((f) => file.startsWith(join(root, f) + sep));
+  if (!(file.startsWith(join(root, PROPOSALS)) || beside) || !existsSync(file)) return give(res, 404, "text/plain", "Not here.");
+  const known = (f) => list.texts.some((t) => t.file && join(root, t.file) === f);
+  if (statSync(file).isDirectory()) {
+    const to = ["index.html", "build.py", "README.md"].find((n) => existsSync(join(file, n)) && (n !== "build.py" || known(join(file, n))));
+    return to ? res.writeHead(302, { location: `/_desk/page/${path.replace(/\/$/, "")}/${to}` }).end() : give(res, 404, "text/plain", "Not here.");
+  }
+  const page = (html) => give(res, 200, TYPES[".html"], html.replace(/<head[^>]*>/, (head) => head + bar()));
+  const kind = extname(file);
+  if (kind === ".md") return page(await written(file));
+  if (kind === ".py" && known(file)) {
+    const made = join(FOLDER, `sheet-${path.split("/").at(-2)}.html`);
+    await run(await python(FOLDER), [file, made], { cwd: dirname(file) });
+    return page(readFileSync(made, "utf8"));
+  }
+  if (kind === ".html") return page(readFileSync(file, "utf8"));
+  give(res, 200, PLAIN.has(kind) ? "text/plain; charset=utf-8" : TYPES[kind] ?? "application/octet-stream", readFileSync(file));
+}
+
+/** A Markdown file as a page. Headings get the names that GitHub gives them, since links use those. */
+async function written(file) {
+  const { Marked } = await import(pathToFileURL(join(web(), "node_modules/marked/lib/marked.esm.js")).href);
+  const words = (html) => html.replace(/<[^>]*>/g, "").replace(/&\w+;|&#\d+;/g, "");
+  const marked = new Marked({ renderer: {
+    heading({ tokens, depth }) { const inner = this.parser.parseInline(tokens); return `<h${depth} id="${words(inner).toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").trim().replace(/\s/g, "-")}">${inner}</h${depth}>\n`; },
+  } });
+  const text = readFileSync(file, "utf8").replace(/^<!--.*?-->\s*/s, ""), title = /^# (.+)$/m.exec(text)?.[1] ?? "A page";
+  // A wide table scrolls by itself, not the page.
+  const html = marked.parse(text).replaceAll("<table>", '<div class="wide"><table>').replaceAll("</table>", "</table></div>");
+  return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${words(title).replace(/[<>&]/g, "")}</title><link rel="stylesheet" href="/_desk/design/tokens.css"><link rel="stylesheet" href="/_desk/desk.css"></head><body><main class="sheet">${html}</main></body></html>`;
+}
+
 async function body(req) {
   let all = "";
   req.setEncoding("utf8");
@@ -219,7 +266,7 @@ const deeds = {
     now.forEach((t) => decide(store, t, verdict, { sure, how }));
   },
   /** The editor's yes to a release. `texts` is the list that was on the screen. */
-  release({ texts, groups: chosen = [] }) { letGo(store, texts, all(store.read()), list.beside, { groups: list.groups, chosen }); },
+  release({ texts, groups: chosen = [] }) { letGo(store, texts, all(store.read()), list.beside, { groups: list.groups, chosen, made: list.made }); },
   hold() { for (const [id, r] of Object.entries(store.all("releases"))) if (!r.handed) store.drop("releases", id); },
   undo: ({ ids }) => ids.forEach((id) => store.drop("verdicts", id)),
   comment({ name, words, text: id = null, mark = null, path, title, spot }) {
@@ -352,6 +399,7 @@ const desk = http.createServer((req, res) => {
   }
   if (url.pathname === "/_desk") return res.writeHead(302, { location: "/_desk/" }).end();
   const work = url.pathname.startsWith("/_desk/api/") ? api(req, res, url)
+    : url.pathname.startsWith("/_desk/page/") ? sheet(res, decodeURIComponent(url.pathname.slice(12)))
     : url.pathname.startsWith("/_desk/") ? open(res, decodeURIComponent(url.pathname.slice(7)))
     : url.pathname === "/sw.js" ? give(res, 404, "text/plain", "Nothing is kept for later here.") // it would show old pages
     : pass(req, res, url);

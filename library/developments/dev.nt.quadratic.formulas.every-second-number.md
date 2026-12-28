@@ -6,7 +6,7 @@ commission: the reading "when-such-equation-fail-at-prime" of the inquiry "hasse
 checks: dev.nt.quadratic.formulas.every-second-number/checks/
 mathematics: dev.nt.quadratic.formulas.every-second-number/mathematics.yaml
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 assumes:
   - {atom: nt.padic.squares, capability: apply}
   - {atom: nt.padic.hensel, capability: apply}
@@ -156,7 +156,7 @@ The equation $z^2 = 2x^2 + 3y^2$ fails at two places. Is this a coincidence? Tak
 
 ## The same question about a group
 
-Once we asked whether one can [choose square roots so that products stay products](/read/dev.grp.sections.cocycle.square-roots). It was impossible. Since $(-1)(-1) = 1$, the chosen root of $-1$ would need the square $1$, and no root of $-1$ has it. The present question is of the same kind, and this is more than a likeness.
+Once we asked whether one can [choose square roots so that products stay products](/read/dev.grp.sections.cocycle.square-roots). It was impossible. Since $(-1)(-1) = 1$, the chosen root of $-1$ would need the square $1$, and no root of $-1$ has it. The present question is of the same kind, and this is more than a likeness: in both cases one group is sent onto another, and for each element of the second one wants to choose an element that is sent to it, so that products stay products.
 
 Let $a$ not be a square in $\mathbb{Q}_v$, and $b \ne 0$. Let $L$ be the field of all $c = z + x\sqrt a$, and put $\bar c = z - x\sqrt a$ and $N(c) = c\bar c = z^2 - ax^2$. Now let us invent a new element $j$, with the rules
 $$j\,c = \bar c\,j , \qquad j^2 = b .$$
@@ -168,7 +168,9 @@ Compute $(cj)^2$. When can it be $1$?
 We have $(cj)(cj) = c\,(jc)\,j = c\,\bar c\,j^2 = N(c)\,b$. This is $1$ exactly if $b = \frac1{N(c)} = N\!\left(\frac1c\right)$. So such a $c$ exists if and only if $b$ lies in $N_a$.
 :::
 
-So the equation $z^2 = ax^2 + by^2$ has a solution other than zero if and only if one can choose an element of the other coset that has the square $1$. If it fails, *no* choice helps. With $a = b = -1$ and the real numbers $L$ is the field of the complex numbers, and $(cj)^2 = -|c|^2$ is always negative.
+Now send each $c$ to $1$ and each $cj$ to $-1$. Products go to products. To choose an element for $1$ and one for $-1$ so that products stay products, one must take $1$ for $1$, and for $-1$ an element $cj$ with the square $1$. Any such $cj$ will do.
+
+So the equation $z^2 = ax^2 + by^2$ has a solution other than zero if and only if there is such a choice. If it fails, *no* choice helps. With $a = b = -1$ and the real numbers $L$ is the field of the complex numbers, and $(cj)^2 = -|c|^2$ is always negative.
 
 :::recall guess
 Which prime did you suspect? The equation fails at two places. Did you find both?
@@ -181,7 +183,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If all slopes at a solution modulo $p$ are divisible by $p$, it need not come from a true solution. Then look modulo a higher power.
 - At an odd prime where $a$ and $b$ are units, counting squares gives a solution. So only the place $\infty$, the prime $2$ and the primes that occur in $a$ or $b$ can fail.
-- If one half appears everywhere, look for a subgroup of index two. Here it is the set of all $z^2 - ax^2$ other than $0$.
+- If one half appears everywhere, look for a subgroup of index two. Here, for an $a$ that is not a square, it is the set of all $z^2 - ax^2$ other than $0$.
 - The symbol respects products and does not see squares. So at each place a few values determine all others.
 :::
 

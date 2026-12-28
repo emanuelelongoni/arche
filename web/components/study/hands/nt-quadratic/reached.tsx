@@ -52,7 +52,7 @@ export default function Reached() {
                 {r.m === b ? "" : `, and this is ${signed(b)} times a square in ${field}`}.
               </>
             ) : v ? (
-              `No number z² − ax² in ${field} is ${signed(b)} times a square.`
+              `No number z² − ax² in ${field} is ${signed(b)} times a square other than 0.`
             ) : (
               "A sum of two squares is not negative."
             )}

@@ -102,7 +102,7 @@ lemma energy_int (r : Rope p w) (hf : Shape f) (hg : Shape g) :
       (measurable_deriv g).aestronglyMeasurable)
   · rw [uIoc_of_le zero_le_one, ← restrict_Ioo_eq_restrict_Ioc]
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx
-    dsimp
+    change ‖p x * deriv f x * deriv g x‖ ≤ ‖p x * deriv f x * (K:ℝ)‖
     rw [norm_mul, norm_mul (p x * deriv f x) (K:ℝ), Real.norm_of_nonneg K.coe_nonneg]
     exact mul_le_mul_of_nonneg_left (norm_deriv_le_of_lipschitzOn
       (Icc_mem_nhds hx.1 hx.2) hK) (norm_nonneg _)
@@ -170,4 +170,18 @@ lemma sign_ac (cu : ContinuousOn u I) (hg : Shape g)
   · by_cases b : 0 ≤ u y
     · exact corner (intermediate_value_Icc h (cu.mono sub) ⟨(not_le.mp a).le,b⟩)
     · simpa [signed,a,b] using hK.dist_le_mul x hx y hy
+
+
+#check intervalIntegral.tendsto_integral_filter_of_dominated_convergence
+#check intervalIntegral.integral_mono_ae_restrict
+#check LipschitzWith.comp_absolutelyContinuousOnInterval
+#check intervalIntegral.integral_congr_ae
+#check inv_sub_inv₀
+#check abs_abs_sub_abs_le_abs_sub
+#check EventuallyEq.deriv_eq
+#check AbsolutelyContinuousOnInterval.mul
+#check HasDerivAt.congr_of_eventuallyEq
+#check intervalIntegral.integral_nonneg
+#check LipschitzOnWith.const_smul
+#check LinearMap.injective_iff_surjective
 

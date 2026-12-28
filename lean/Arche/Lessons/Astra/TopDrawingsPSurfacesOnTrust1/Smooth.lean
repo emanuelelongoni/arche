@@ -1,3 +1,4 @@
+import Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Links
 import Arche.Lessons.Cells.Cylinder
 import Arche.Lessons.SurfaceWords.Triangulated
 import Arche.Lessons.SurfaceWords.SurfaceList
@@ -291,7 +292,7 @@ def polygonNet (h : W ≠ []) : Net (Surface W) where
       exact ⟨⟨2,()⟩,w,hz,rfl⟩
   inj := by
     rintro ⟨(_|_|_|n),a⟩ ⟨(_|_|_|m),b⟩ z w hz hw eq
-    all_goals first | exact Empty.elim (a : Empty) | exact Empty.elim (b : Empty) | skip
+    all_goals try first | exact Empty.elim (a : Empty) | exact Empty.elim (b : Empty)
     · have e : a = b := Subtype.ext (p := fun v => v ∈ corners W) eq
       rw [e,Subsingleton.elim z w]
     · exact (off_corner h b _ ((param_lt w).mp hw) (by change polygon W b w ∈ corners W; exact (congrArg (fun x => x ∈ corners W) eq).mp (a : corners W).2)).elim
@@ -346,4 +347,147 @@ theorem zero (M : Type) [TopologicalSpace M] [ConnectedSpace M] (h : Triangles M
   · have := nonorientable ℚ hk e
     obtain rfl : k = 2 := by omega
     exact .inr ⟨e⟩
+
+
+section Bridge
+open SimpleGraph
+open Arche.Lessons.Simplicial.Chains (Complex)
+open Arche.Lessons.Simplicial.Components (Vertex)
+
+lemma number_cycle {A : Type} [Finite A] {G : SimpleGraph A} (h : Links.IsRingGraph G) :
+    ∃ (k : ℕ) (c : Fin (k+3) → A), Bijective c ∧
+      ∀ i j, G.Adj (c i) (c j) ↔ (cycleGraph (k+3)).Adj i j := by
+  classical
+  obtain ⟨a,p,hp,hall,he⟩ := h
+  let k := p.length - 3
+  have len : p.length = k + 3 := (Nat.sub_add_cancel hp.three_le_length).symm
+  obtain ⟨c⟩ := (cycleGraph_isContained_iff (n := k+3) (by omega)).mpr ⟨a,p,hp,len⟩
+  have mem (x : A) : x ∈ p.support := p.mem_verts_toSubgraph.mp (hall.symm.subset (mem_univ x))
+  have onto : Surjective (fun i : Fin p.length => p.getVert i.val) := by
+    intro x
+    obtain ⟨i,rfl,hi⟩ := Walk.mem_support_iff_exists_getVert.mp (mem x)
+    rcases hi.lt_or_eq with h|rfl
+    · exact ⟨⟨i,h⟩,rfl⟩
+    · exact ⟨⟨0,by omega⟩,by simp⟩
+  have ci : Injective c := c.injective
+  have sr : range c = univ := by
+    refine Set.eq_of_subset_of_ncard_le (subset_univ _) ?_
+    rw [Set.ncard_univ,Set.ncard_range_of_injective ci, Nat.card_fin,← len]
+    simpa using Nat.card_le_card_of_surjective _ onto
+  refine ⟨k,c,⟨ci,range_eq_univ.mp sr⟩,fun i j => ?_⟩
+  have eq : c '' (cycleGraph (k+3)).neighborSet i = G.neighborSet (c i) := by
+    refine Set.eq_of_subset_of_ncard_le ?_ ?_
+    · rintro _ ⟨u,hu,rfl⟩
+      exact c.toHom.map_adj hu
+    · rw [← he,hp.ncard_neighborSet_toSubgraph_eq_two (mem _),
+        Set.ncard_image_of_injective _ ci,ncard_neighborSet,cycleGraph_degree_three_le]
+  change c j ∈ G.neighborSet (c i) ↔ j ∈ (cycleGraph (k+3)).neighborSet i
+  rw [← eq]
+  constructor
+  · rintro ⟨x,hx,e⟩
+    exact ci e ▸ hx
+  · exact fun h => ⟨_,h,rfl⟩
+
+variable {V : Type} [Fintype V] [LinearOrder V]
+
+/-- Passing between augmented simplicial chains and unaugmented triangulations
+removes just the empty face. -/
+def removeEmpty (K : Complex V) : Finset (Finset V) := (Set.toFinite K.faces).toFinset.erase ∅
+
+lemma mem_remove {K : Complex V} {s : Finset V} :
+    s ∈ removeEmpty K ↔ s ≠ ∅ ∧ s ∈ K.faces := by simp [removeEmpty]
+
+def realization (K : Complex V) : Realisation.Real (removeEmpty K) ≃ₜ Space.sp K where
+  toFun x := ⟨⟨x.1,fun v => (x.2.1 v).1,x.2.2.1⟩,(mem_remove.mp x.2.2.2).2⟩
+  invFun x := ⟨x.1.1,fun v => ⟨x.1.2.1 v,by
+    rw [← x.1.2.2]
+    exact Finset.single_le_sum (fun i _ => x.1.2.1 i) (Finset.mem_univ v)⟩,x.1.2.2,
+    mem_remove.mpr ⟨(Space.supp_ne x.1).ne_empty,x.2⟩⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := by fun_prop
+  continuous_invFun := by fun_prop
+
+theorem from_links (K : Complex V) (vert : ∀ v, ({v} : Finset V) ∈ K.faces)
+    (e : Space.sp K ≃ₜ M) (pl : LinksLocal.Plane (Space.sp K)) : Triangles M := by
+  refine ⟨V,inferInstance,inferInstance,removeEmpty K,⟨(realization K).trans e⟩,by simp [mem_remove],
+    fun v => mem_remove.mpr ⟨by simp,vert v⟩,
+    fun _ hs _ ht hn => mem_remove.mpr ⟨hn,K.down (mem_remove.mp hs).2 ht⟩,
+    fun s hs => (Links.certificate K pl).2.2.1 s (mem_remove.mp hs).2 |>.1,?_⟩
+  intro v
+  obtain ⟨neigh,joins,ring⟩ := (Links.certificate K pl).2.2.2.2.1 v (vert v)
+  obtain ⟨k,c,hc,adj⟩ := number_cycle ring
+  refine ⟨k,fun i => (c i).val,Subtype.val_injective.comp hc.1,?_,?_⟩
+  · intro w
+    change _ ↔ v ≠ w ∧ ({v,w} : Finset V) ∈ removeEmpty K
+    rw [mem_remove, and_iff_right (by simp : ({v,w} : Finset V) ≠ ∅),← neigh]
+    constructor
+    · rintro ⟨i,rfl⟩
+      exact (c i).property
+    · intro hw
+      obtain ⟨i,hi⟩ := hc.2 ⟨w,hw⟩
+      exact ⟨i,congrArg Subtype.val hi⟩
+  · intro i j h
+    rw [mem_remove,← adj,joins,and_iff_right (hc.1.ne h)]
+    simp
+
+end Bridge
+
+
+/-- The topological output of strips (b). Vertices are indexed by the corners,
+edges and faces of its net, hence each singleton belongs to the complex. -/
+def Strips (M : Type) [TopologicalSpace M] : Prop :=
+  ∃ (V : Type) (_ : Fintype V) (_ : LinearOrder V) (K : Arche.Lessons.Simplicial.Chains.Complex V),
+    (∀ v, ({v} : Finset V) ∈ K.faces) ∧ Nonempty (Space.sp K ≃ₜ M)
+
+lemma of_strips (h : Strips M) (pl : LinksLocal.Plane M) : Triangles M := by
+  obtain ⟨V,ft,ord,K,vert,⟨e⟩⟩ := h
+  apply from_links K vert e
+  intro x
+  obtain ⟨U,op,hx,⟨u⟩⟩ := pl (e x)
+  exact ⟨e.symm '' U,e.symm.isOpenMap U op,⟨_,hx,e.symm_apply_apply x⟩,
+    ⟨(e.symm.image U).symm.trans u⟩⟩
+
+lemma plane (M : Type) [TopologicalSpace M] [ChartedSpace (Excision.Eu 2) M] :
+    LinksLocal.Plane M := by
+  intro x
+  let c := chartAt (Excision.Eu 2) x
+  have hx : x ∈ c.source := mem_chart_source _ _
+  obtain ⟨r,hr,sub⟩ := Metric.isOpen_iff.mp c.open_target (c x) (c.map_source hx)
+  let b : OpenPartialHomeomorph (Excision.Eu 2) (Excision.Eu 2) :=
+    OpenPartialHomeomorph.univBall (c x) r
+  let d := c.trans b.symm
+  have hd : d.target = univ := by
+    refine eq_univ_of_forall fun y => ?_
+    have h : y ∈ b.source := by simp [b]
+    exact ⟨h,sub (by
+      rw [← OpenPartialHomeomorph.univBall_target (c x) hr]
+      exact b.map_source h)⟩
+  exact ⟨d.source,d.open_source,⟨hx,OpenPartialHomeomorph.ball_subset_univBall_target _ _
+    (Metric.mem_ball_self hr)⟩,
+    ⟨d.toHomeomorphSourceTarget.trans ((Homeomorph.setCongr hd).trans (Homeomorph.Set.univ _))⟩⟩
+
+theorem zero_of_strips [ChartedSpace (Excision.Eu 2) M] [ConnectedSpace M]
+    (h : Strips M) (hz : chi ℚ M = 0) :
+    Nonempty (M ≃ₜ Surface (S 1)) ∨ Nonempty (M ≃ₜ Surface (crosscaps 2)) :=
+  zero M (of_strips h (plane M)) hz
+
+/-- top.drawings.smooth-surfaces.proof. Only the cited triangulation is needed
+for classification. The net formula works on any Hausdorff space. -/
+theorem certificate :
+    (∀ (M : Type) [TopologicalSpace M] [ChartedSpace (Excision.Eu 2) M] [ConnectedSpace M],
+      Strips M → ∃! i, matchesModel M i) ∧
+    (∀ (M : Type) [TopologicalSpace M] [T2Space M] (A : Net M),
+      (∀ (F : Type) [Field F], A.count = chi F M) ∧ ∀ B : Net M, A.count = B.count) ∧
+    (∀ (F : Type) [Field F] (M N : Type) [TopologicalSpace M] [TopologicalSpace N],
+      (M ≃ₜ N) → chi F M = chi F N) ∧
+    ∀ (F : Type) [Field F] (M : Type) [TopologicalSpace M],
+      (∀ g, (M ≃ₜ Surface (S g)) → chi F M = 2 - 2 * g) ∧
+      (∀ k ≥ 1, (M ≃ₜ Surface (crosscaps k)) → chi F M = 2 - k) :=
+  ⟨fun M _ _ _ h => classify (of_strips h (plane M)),
+    fun _ _ _ A => ⟨fun F _ => count F A,fun B => (count ℚ A).trans (count ℚ B).symm⟩,
+    fun F _ _ _ _ _ => invariant F,
+    fun F _ _ _ => ⟨orientable F,fun _ => nonorientable F⟩⟩
+
+end Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.Smooth
 

@@ -1,4 +1,4 @@
-import Arche.Lessons.Astra.GrpLettersBoxesAndNails1.Shared
+import Arche.Lessons.Astra.GrpLettersBoxesAndNails1.Rules
 
 namespace Arche.Lessons.Astra.GrpLettersBoxesAndNails1.Long
 
@@ -109,4 +109,15 @@ theorem forty :
   push_cast
   linarith
 
+
+theorem certificate :
+    (∀ n : ℕ, 2 ≤ n → ∃ F : Set (Finset (Fin n)), Good F ∧
+      (∀ w : List (Fin n × Bool), fall (FreeGroup.mk w) = F →
+        (n.choose (n / 2) : ℝ) / Real.logb 2 (2*n+1) ≤ w.length) ∧
+      ∀ g : FreeGroup (Fin n), fall g = F →
+        (n.choose (n / 2) : ℝ) / Real.logb 2 (2*n+1) ≤ g.toWord.length) ∧
+    (2 : ℝ) * 10^10 < (Nat.choose 40 20 : ℝ) / Real.logb 2 (2*40+1) :=
+  ⟨fun _ hn => longCords hn Rules.realize, forty⟩
+
 end Arche.Lessons.Astra.GrpLettersBoxesAndNails1.Long
+

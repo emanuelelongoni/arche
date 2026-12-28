@@ -15,6 +15,6 @@ export function errors(theta: number[], a: number) {
     const r = over((v) => ((1 - v * v) / 2) * (1 + t * t * v * v) * fall(v));
     return 1 - 2 * a * (q - 2 * r) + a * a * r;
   });
-  // The three parts r add up to q/2, so the total needs no sum of rounded integrals.
+  // The three numbers r add up to q, so the total needs no sum of rounded integrals.
   return { q, each, total: 3 + a * (a - 2) * q };
 }

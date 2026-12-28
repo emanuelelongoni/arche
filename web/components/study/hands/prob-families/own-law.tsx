@@ -54,7 +54,7 @@ export default function OwnLaw() {
         {BEFORE[which]} <Scrub value={sum} min={data.from} max={data.to} px={18} label={data.says(sum)} on={put} /> {AFTER[which](sum)}. Walk on the hill.
       </p>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 370" className="art" role="img" aria-label="The logarithm of the product of the chances or densities, divided by the number of observations, up to a constant, above η">
+        <svg ref={svg} viewBox="0 0 600 370" className="art" role="group" aria-label="The logarithm of the product of the chances or densities, divided by the number of observations, up to a constant, above η">
           <path className="axis" d="M30 322H570" />
           <text x={570} y={358} className="sym">
             η
@@ -62,7 +62,7 @@ export default function OwnLaw() {
           <path className="pb-line pb-line--pale" style={{ strokeWidth: 4 }} d={graph(f, law.from, law.to, X, Y, peak - 253 / unit, peak + 1, 200)} />
           {best === null && <path className="guide" d={`M30 ${Y(peak)}H570`} />}
           <path className="pb-line pb-line--other" d={`M${round(x - half)} ${round(y - half * tilt)}L${round(x + half)} ${round(y + half * tilt)}`} />
-          <Grip svg={svg} x={round(x)} y={round(y)} now={round(eta * 100) / 100} says={`eta ${dec(eta)}, mean ${dec(mean)}`} kind="a" label="Where you stand on the hill" move={(px) => go(law.from + ((px - 30) / 540) * (law.to - law.from))} nudge={(d) => go(eta + (d * (law.to - law.from)) / 60)} />
+          <Grip svg={svg} x={round(x)} y={round(y)} now={round(eta * 100) / 100} min={law.from} max={law.to} says={`eta ${dec(eta)}, mean ${dec(mean)}`} kind="a" label="Where you stand on the hill" move={(px) => go(law.from + ((px - 30) / 540) * (law.to - law.from))} nudge={(d) => go(eta + (d * (law.to - law.from)) / 60)} />
         </svg>
         <div>
           <Say tall={9.2} narrow={10.7}>

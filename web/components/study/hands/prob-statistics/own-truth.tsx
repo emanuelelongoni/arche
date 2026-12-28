@@ -19,7 +19,7 @@ export default function OwnTruth() {
   const [t, put] = useState(GIVEN[0].t);
   const [a, by] = useState(1);
   const { each, total } = errors(t, a);
-  /** The integrals are exact to far more than eight places; what is closer to 1 is not judged. */
+  /** A margin around 1, so that the error of the numerical integrals (below 1e-8) decides nothing. */
   const [worse, better] = [NAMES.filter((_, i) => each[i] > 1 + 1e-7), NAMES.filter((_, i) => each[i] < 1 - 1e-7)];
   const digits = (x: number) => (a > 0 && Math.abs(x - 1) < 0.005 ? 5 : 2);
   const saves = 3 - total;

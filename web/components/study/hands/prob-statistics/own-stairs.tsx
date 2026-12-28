@@ -54,7 +54,7 @@ export default function OwnStairs() {
             <p>
               {far.below ? (
                 <>
-                  The distance comes near it from the left, as <i>t</i> tends to {about(far.at, 2)}. There the share of the observations is {about(share, 3)}, and the chance tends to {about(F(law, far.at), 3)}.
+                  The distance comes near it from the left, as <i>t</i> tends to {about(far.at, 2)}. Just to the left the share of the observations is {about(share, 3)}, and the chance tends to {about(F(law, far.at), 3)}.
                 </>
               ) : (
                 <>
@@ -70,7 +70,7 @@ export default function OwnStairs() {
               Ten more
             </button>
             <button type="button" className="btn" disabled={n >= MOST} onClick={() => more(200)}>
-              Two hundred more
+              {n > MOST - 200 && n < MOST ? `${MOST - n} more` : "Two hundred more"}
             </button>
             <button type="button" className="btn" onClick={() => put({ all: Array.from({ length: 10 }, () => observe(law)), was: null })}>
               Begin again

@@ -37,7 +37,7 @@ export default function OwnTable() {
         You know what nobody else knows: the box holds <Scrub value={N} min={4} max={TO} px={7} label="Tickets in the box" on={box} /> tickets. Pull the largest ticket along the row of your box, or draw four.
       </p>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 450" className="art" role="img" aria-label={`Box ${N}, largest ticket ${m}, list from ${m} to ${last(m)}`}>
+        <svg ref={svg} viewBox="0 0 600 450" className="art" role="group" aria-label={`Box ${N}, largest ticket ${m}, list from ${m} to ${last(m)}`}>
           <path className="pb-band" d={FIELD} />
           <path className="axis" d={`M${X(4)} ${Y(1)}H${X(TO)}M${X(3)} ${Y(4)}V${Y(125)}`} />
           {[20, 40, 60].map((x) => (
@@ -53,7 +53,7 @@ export default function OwnTable() {
           <path className="pb-line pb-line--pale" d={`M${X(first(N))} ${Y(N)}H${X(N)}`} />
           <path className={inside ? "pb-line" : "pb-line pb-line--other"} d={`M${X(m)} ${Y(m)}V${Y(last(m))}`} />
           <path className="guide" d={`M${X(4)} ${Y(N)}H${X(TO)}`} />
-          <Grip svg={svg} x={X(m)} y={Y(N)} now={m} kind={inside ? "a" : "b"} label="Largest ticket" move={(x) => ticket(Math.round((x - 60) / 9 + 4))} nudge={(d) => ticket(m + d)} />
+          <Grip svg={svg} x={X(m)} y={Y(N)} now={m} min={4} max={N} kind={inside ? "a" : "b"} label="Largest ticket" move={(x) => ticket(Math.round((x - 60) / 9 + 4))} nudge={(d) => ticket(m + d)} />
         </svg>
         <div>
           <Say tall={14.3} narrow={19}>

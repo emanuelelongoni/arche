@@ -132,7 +132,7 @@ export default function OwnPoints({ show = "fit" }: { show?: "fit" | "quotient" 
       {show === "quotient" && <Choose names={DEGREES.slice(1)} at={shown - 1} on={(i) => own.set({ degree: i + 1 })} label="Which curves are compared with the horizontal line" />}
       <div className="duo">
         <div>
-          <svg ref={svg} viewBox="0 0 600 370" className="art" role="img" aria-label={`Heights ${y.join(", ")}`}>
+          <svg ref={svg} viewBox="0 0 600 370" className="art" role="group" aria-label={`Heights ${y.join(", ")}`}>
             <path className="axis" d={`M${X(-2.4)} 322H${X(3.3)}`} />
             {[-2, -1, 0, 1, 2, 3].map((x) => (
               <text key={x} x={X(x)} y={362}>
@@ -149,7 +149,7 @@ export default function OwnPoints({ show = "fit" }: { show?: "fit" | "quotient" 
             <path className="pb-line" d={show === "fit" ? curve : graph((x) => height(y, shown, x), -2.35, 2.35, X, Y, -0.6, 6.8, 240)} />
             {show !== "orders" && y.map((v, i) => <path key={i} className="hop hop-b" d={`M${X(PLACES[i])} ${round(Y(v))}V${round(Y(height(y, shown, PLACES[i])))}`} />)}
             {y.map((v, i) => (
-              <Grip key={i} svg={svg} x={X(PLACES[i])} y={round(Y(v))} now={v} kind="a" label={`Height above ${dec(PLACES[i], 0)}`} move={(_, py) => put(i, (300 - py) / 42)} nudge={(d) => put(i, v + d / 2)} />
+              <Grip key={i} svg={svg} x={X(PLACES[i])} y={round(Y(v))} now={v} min={0} max={6} kind="a" label={`Height above ${dec(PLACES[i], 0)}`} move={(_, py) => put(i, (300 - py) / 42)} nudge={(d) => put(i, v + d / 2)} />
             ))}
           </svg>
           {show === "orders" && (

@@ -28,7 +28,7 @@ export default function OwnPlaces() {
       <p>Four heights are to be measured, at places between −1 and 1. Pull the places.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.at.join() === at.join())} on={(i) => put(GIVEN[i].at)} label="Places to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 330" className="art" role="img" aria-label={S ? "The line with its standard deviation on both sides" : "All places are equal"}>
+        <svg ref={svg} viewBox="0 0 600 330" className="art" role="group" aria-label={S ? "The line with its standard deviation on both sides" : "All places are equal"}>
           {S > 0 && (
             <>
               {/* The band is cut at the edge of its window, and goes on beyond it. */}
@@ -48,7 +48,7 @@ export default function OwnPlaces() {
             1
           </text>
           {at.map((x, i) => (
-            <Grip key={i} svg={svg} x={round(X(x))} y={270 - 15 * at.slice(0, i).filter((v) => v === x).length} now={x} says={dec(x, 1)} kind="a" label={`Place ${i + 1}`} move={(px) => move(i, (px - 300) / 180)} nudge={(d) => move(i, x + d / 10)} />
+            <Grip key={i} svg={svg} x={round(X(x))} y={270 - 15 * at.slice(0, i).filter((v) => v === x).length} now={x} min={-1} max={1} says={dec(x, 1)} kind="a" label={`Place ${i + 1}`} move={(px) => move(i, (px - 300) / 180)} nudge={(d) => move(i, x + d / 10)} />
           ))}
         </svg>
         <Say tall={12.2} narrow={16.9}>

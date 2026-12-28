@@ -79,7 +79,7 @@ export default function OwnResults() {
       <p>Pull a pupil sideways to change the hours, and up to “passed” or down to “failed”.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => key(g.of) === key(all))} on={(i) => put(GIVEN[i].of)} label="Results to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 350" className="art" role="img" aria-label={all.map((p) => `${p.hours} hours, ${p.passed ? "passed" : "failed"}`).join("; ")}>
+        <svg ref={svg} viewBox="0 0 600 350" className="art" role="group" aria-label={all.map((p) => `${p.hours} hours, ${p.passed ? "passed" : "failed"}`).join("; ")}>
           <path className="axis" d={`M20 ${Y(0)}H580`} />
           <path className="guide" d={`M20 ${Y(1)}H580`} />
           {[0, 2, 4, 6, 8].map((h) => (
@@ -102,6 +102,8 @@ export default function OwnResults() {
                 x={X(p.hours)}
                 y={Y(+p.passed) + (p.passed ? 20 : -20) * under}
                 now={p.hours}
+                min={0}
+                max={8}
                 says={`${p.hours} ${p.hours === 1 ? "hour" : "hours"}, ${p.passed ? "passed" : "failed"}`}
                 kind={p.passed ? "a" : "b"}
                 label={`Pupil ${i + 1}`}

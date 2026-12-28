@@ -78,21 +78,29 @@ function Everywhere({ rule, N }: { rule: Rule; N: number }) {
   const [X, Y] = [(n: number) => 40 + (n - 4) * 9.4, (e: number) => 250 - e * 95];
   const wins = SIZES.filter((n) => judge(mine, n).error < judge(UNBIASED, n).error - 1e-9);
   const same = near(mine, UNBIASED);
+  /** The drawing ends at this quotient. */
+  const top = 2.4;
+  const outside = SIZES.slice(1).every((n) => against(n) > top);
   return (
     <div className="duo">
-      <svg viewBox="0 0 600 300" className="art" role="img" aria-label="The mean squared error of your rule divided by that of the unbiased one, for boxes with 5 to 60 tickets">
+      <svg viewBox="0 0 600 300" className="art" role="img" aria-label="The mean squared error of your averaged rule divided by that of 1.25 times the largest ticket minus 1, for boxes with 5 to 60 tickets">
         <path className="axis" d="M34 250H580M34 250V20" />
         <path className="guide" d={`M${X(N)} 250V20`} />
         <path className="pb-line pb-line--other" d={`M${X(4)} ${Y(1)}H${X(60)}`} />
-        <path className="pb-line" d={graph(against, 5, 60, X, Y, 0, 2.4, 55)} />
+        <path className="pb-line" d={graph(against, 5, 60, X, Y, 0, top, 55)} />
         {[4, 20, 40, 60].map((n) => (
           <text key={n} x={X(n)} y={288}>
             {n}
           </text>
         ))}
         <text x={52} y={34} data-start="">
-          quotient of the errors
+          quotient of the errors, up to {top}
         </text>
+        {outside && (
+          <text x={304} y={90}>
+            all quotients lie above {top}
+          </text>
+        )}
       </svg>
       <Say tall={18.4} narrow={26.2}>
         <p className="big">{same ? "Averaged, yours is the unbiased rule itself." : !wins.length ? "Averaged, your rule is better for none of the boxes shown." : wins.length === SIZES.length - 1 ? "Averaged, your rule is better for all boxes shown with more than 4 tickets." : `Of the boxes shown, your averaged rule is better for N from ${spans(wins)}.`}</p>

@@ -3,8 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 title: The same count as in a cyclic group
-gist: A count of subsets determines the number of subgroups modulo p from the order of the group alone, so the answer
-  can be read in a cyclic group.
+gist: The number of subsets with p^k elements determines the number of subgroups of order p^k modulo p from the order of the group alone, so the answer can be read in a cyclic group.
 body: |-
   *The idea*
 
@@ -30,7 +29,7 @@ body: |-
 
   *Remarks*
 
-  The number $\binom Nq$ is never computed. It is a messenger between two groups. In [[grp.sylow.existence.proof-wielandt-subsets]] the same action is used, but there the binomial coefficient is worked out first, in [[grp.sylow.binomial-congruence]]. One of the proofs of that lemma also counts in a cyclic group.
+  The number $\binom Nq$ is never computed. It is a messenger between two groups. In [[grp.sylow.existence.proof-wielandt-subsets]] the same action is used, but there the remainder of the binomial coefficient is found first, in [[grp.sylow.binomial-congruence]]. One of the proofs of that lemma also counts in a cyclic group.
 
   The proof by rotation of tuples ([[grp.actions.cauchy.proof-rotate-tuples-with-product-e]]) has the same plan. The number of tuples $(x_1, \dots, x_p)$ with product $e$ is $N^{p-1}$ and so depends only on $N$, and modulo $p$ it is the number of solutions of $x^p = e$.
 
@@ -106,7 +105,7 @@ requires:
 relations:
 - relation: illuminates
   target: grp.sylow.existence.proof-wielandt-subsets
-  reason: It uses the same action, keeps the cyclic group beside G, and so gets the number of subgroups modulo p and not only that there is one.
+  reason: It uses the same action, keeps the cyclic group beside G, and so gets the number of subgroups of order p^k modulo p and not only that there is one.
 - relation: illuminates
   target: x.grp.sylow.existence.19
   reason: It is the theorem of that problem, whose solution already compares with a cyclic group; here the value

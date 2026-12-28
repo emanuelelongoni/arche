@@ -82,9 +82,9 @@ Each row is one small obligation. It closes every unit it names.
 | [Result 13.3, 2](chapter-13.md#RG.t13.3.2) (ch. 13) | proof | [`grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy`](../../atoms/sylow/grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy.yaml) (proof, Lean) |
 | [Argument, order 9](chapter-13.md#RG.n13.order-9) (ch. 13) | proof | [`grp.classification.eg-order-9`](../../atoms/classification/grp.classification.eg-order-9.yaml) (example) |
 | [Exercise 13.3](chapter-13.md#RG.x13.3) (ch. 13) | answer | [`grp.classification.order-12-five-distinct.proof-three-questions`](../../atoms/classification/grp.classification.order-12-five-distinct.proof-three-questions.yaml) (proof, Lean) |
-| [Exercise 13.5](chapter-13.md#RG.x13.5) (ch. 13) | answer | [`x.grp.sylow.counting-elements.06.solution`](../../atoms/sylow/x.grp.sylow.counting-elements.06.solution.yaml) (solution) |
-| [Exercise 13.11](chapter-13.md#RG.x13.11) (ch. 13) | answer | [`x.grp.sylow.forcing-a-normal-sylow.14.solution`](../../atoms/sylow/x.grp.sylow.forcing-a-normal-sylow.14.solution.yaml) (solution) |
-| [Exercise 13.21](chapter-13.md#RG.x13.21) (ch. 13) | answer | [`x.grp.sylow.conjugacy-and-counting.02.solution`](../../atoms/sylow/x.grp.sylow.conjugacy-and-counting.02.solution.yaml) (solution), [`grp.sylow.eg-a5`](../../atoms/sylow/grp.sylow.eg-a5.yaml) (example) |
+| [Exercise 13.5](chapter-13.md#RG.x13.5) (ch. 13) | answer | [`x.grp.sylow.counting-elements.06.solution`](../../atoms/sylow/x.grp.sylow.counting-elements.06.solution.yaml) (solution, Lean) |
+| [Exercise 13.11](chapter-13.md#RG.x13.11) (ch. 13) | answer | [`x.grp.sylow.forcing-a-normal-sylow.14.solution`](../../atoms/sylow/x.grp.sylow.forcing-a-normal-sylow.14.solution.yaml) (solution, Lean) |
+| [Exercise 13.21](chapter-13.md#RG.x13.21) (ch. 13) | answer | [`x.grp.sylow.conjugacy-and-counting.02.solution`](../../atoms/sylow/x.grp.sylow.conjugacy-and-counting.02.solution.yaml) (solution, Lean), [`grp.sylow.eg-a5`](../../atoms/sylow/grp.sylow.eg-a5.yaml) (example) |
 
 ## Faults in the printed mathematics
 

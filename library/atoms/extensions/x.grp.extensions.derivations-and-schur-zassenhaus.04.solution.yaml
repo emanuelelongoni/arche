@@ -17,8 +17,8 @@ source:
 solves: x.grp.extensions.derivations-and-schur-zassenhaus.04
 techniques:
 - atom: tech.squeeze-by-coprime-divisibility
-  citation: '[[tech.squeeze-by-coprime-divisibility]], in the case of $A_4$: the order of $V \cap K$ divides
-    $3$ and $4$.'
+  citation: '[[tech.squeeze-by-coprime-divisibility]], in the case of $A_4$: the order of $V \cap K$ divides $3$
+    and $4$.'
 references:
 - grp.actions.stabilisers-conjugate
 - grp.extensions.false-conjugate-complements-need-coprime
@@ -29,10 +29,15 @@ references:
 - tech.squeeze-by-coprime-divisibility
 annotations:
   technique_note:
-  - '[[tech.squeeze-by-coprime-divisibility]], in the case of $A_4$: the order of $V \cap K$ divides $3$
-    and $4$.'
+  - '[[tech.squeeze-by-coprime-divisibility]], in the case of $A_4$: the order of $V \cap K$ divides $3$ and $4$.'
   related_uses:
-  - '[[grp.sylow.conjugacy]] gives the class in $A_4$ again, the subgroups of order $3$ being its Sylow
-    $3$-subgroups. [[grp.extensions.false-conjugate-complements-need-coprime]] is another case where complements
-    are conjugate without coprimality. [[grp.solvable.eg-normal-hall-subgroups-of-small-groups]] lists
-    normal Hall subgroups of small groups with their complements.'
+  - '[[grp.sylow.conjugacy]] gives the class in $A_4$ again, the subgroups of order $3$ being its Sylow $3$-subgroups.
+    [[grp.extensions.false-conjugate-complements-need-coprime]] is another case where complements are conjugate
+    without coprimality. [[grp.solvable.eg-normal-hall-subgroups-of-small-groups]] lists normal Hall subgroups of
+    small groups with their complements.'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B8.lean
+  declaration: Arche.Lessons.Sol.L5.B8.ex04
+  scope: The complements of V in S_4 are exactly the four point stabilisers, distinct, isomorphic to S_3 and conjugate;
+    in A_4 exactly the four point stabilisers of order 3, distinct and conjugate in A_4. Also that there are four
+    derivations from the stabiliser of a point into V, all principal.

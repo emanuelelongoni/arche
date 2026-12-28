@@ -34,7 +34,13 @@ annotations:
   technique_note:
   - '[[tech.use-the-transfer]], [[tech.recognise-a-product-from-inside]].'
   related_uses:
-  - This is the case of Burnside's theorem [[grp.extensions.burnside-normal-complement]] in which $P$
-    is central in all of $G$, not only in its normaliser; there the transfer is still a power map on $P$,
-    but the proof that it is needs the cycle formula and a fusion argument. Compare [[grp.extensions.central-coprime-is-direct]],
-    which reaches a direct product for a central subgroup of coprime index by cohomology.
+  - This is the case of Burnside's theorem [[grp.extensions.burnside-normal-complement]] in which $P$ is central
+    in all of $G$, not only in its normaliser; there the transfer is still a power map on $P$, but the proof that
+    it is needs the cycle formula and a fusion argument. Compare [[grp.extensions.central-coprime-is-direct]], which
+    reaches a direct product for a central subgroup of coprime index by cohomology.
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B24.lean
+  declaration: Arche.Lessons.Sol.L5.B24.centralSylowWithExample
+  scope: For every finite group with a central Sylow p-subgroup P there is a normal subgroup K with P and K normal,
+    trivial intersection, product the whole group and G isomorphic to P x K, using the Sylow transfer. In the example
+    S3 x C5 the transfer is g to g^6 with kernel S3 x 1.

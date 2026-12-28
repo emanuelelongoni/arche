@@ -21,15 +21,15 @@ source:
 solves: x.grp.extensions.factor-sets.12
 techniques:
 - atom: tech.diagonalise-the-relation-matrix
-  citation: '[[tech.take-an-outside-element-and-find-its-relations]]: $G_k$ is described by a lift $u$
-    outside the normal subgroup $\iota(\mathbb{Z})$ of index $6$, with $u^6 = \iota(k)$ and $u$ commuting
-    with $\iota(\mathbb{Z})$; [[tech.diagonalise-the-relation-matrix]]: the group is $\mathbb{Z}^2$ modulo
-    one relation, put into diagonal form by a change of basis.'
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]]: $G_k$ is described by a lift $u$ outside the
+    normal subgroup $\iota(\mathbb{Z})$ of index $6$, with $u^6 = \iota(k)$ and $u$ commuting with $\iota(\mathbb{Z})$;
+    [[tech.diagonalise-the-relation-matrix]]: the group is $\mathbb{Z}^2$ modulo one relation, put into diagonal
+    form by a change of basis.'
 - atom: tech.take-an-outside-element-and-find-its-relations
-  citation: '[[tech.take-an-outside-element-and-find-its-relations]]: $G_k$ is described by a lift $u$
-    outside the normal subgroup $\iota(\mathbb{Z})$ of index $6$, with $u^6 = \iota(k)$ and $u$ commuting
-    with $\iota(\mathbb{Z})$; [[tech.diagonalise-the-relation-matrix]]: the group is $\mathbb{Z}^2$ modulo
-    one relation, put into diagonal form by a change of basis.'
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]]: $G_k$ is described by a lift $u$ outside the
+    normal subgroup $\iota(\mathbb{Z})$ of index $6$, with $u^6 = \iota(k)$ and $u$ commuting with $\iota(\mathbb{Z})$;
+    [[tech.diagonalise-the-relation-matrix]]: the group is $\mathbb{Z}^2$ modulo one relation, put into diagonal
+    form by a change of basis.'
 references:
 - grp.abelian.finitely-generated-structure
 - grp.abelian.smith-normal-form
@@ -39,10 +39,16 @@ references:
 - tech.take-an-outside-element-and-find-its-relations
 annotations:
   technique_note:
-  - '[[tech.take-an-outside-element-and-find-its-relations]]: $G_k$ is described by a lift $u$ outside
-    the normal subgroup $\iota(\mathbb{Z})$ of index $6$, with $u^6 = \iota(k)$ and $u$ commuting with
-    $\iota(\mathbb{Z})$; [[tech.diagonalise-the-relation-matrix]]: the group is $\mathbb{Z}^2$ modulo
-    one relation, put into diagonal form by a change of basis.'
+  - '[[tech.take-an-outside-element-and-find-its-relations]]: $G_k$ is described by a lift $u$ outside the normal
+    subgroup $\iota(\mathbb{Z})$ of index $6$, with $u^6 = \iota(k)$ and $u$ commuting with $\iota(\mathbb{Z})$;
+    [[tech.diagonalise-the-relation-matrix]]: the group is $\mathbb{Z}^2$ modulo one relation, put into diagonal
+    form by a change of basis.'
   related_uses:
-  - '[[grp.abelian.smith-normal-form]] and [[grp.abelian.finitely-generated-structure]] do the same for
-    any number of relations; the twisting of classes by $a \mapsto -a$ is [[grp.extensions.twisted-classes]].'
+  - '[[grp.abelian.smith-normal-form]] and [[grp.abelian.finitely-generated-structure]] do the same for any number
+    of relations; the twisting of classes by $a \mapsto -a$ is [[grp.extensions.twisted-classes]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B13.lean
+  declaration: Arche.Lessons.Sol.L5.B13.h2_c6_int
+  scope: H^2(C6,Z), defined by normalised cocycles modulo normalised coboundaries, is isomorphic to Z/6; for every
+    cocycle the middle group built from it is an extension with that factor set and is isomorphic to Z x C_gcd(k,6),
+    where k is its class, and every class occurs. The remark that a to -a exchanges classes k and 6-k is left out.

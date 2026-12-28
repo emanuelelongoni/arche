@@ -40,9 +40,19 @@ references:
 - tech.do-linear-algebra-over-fp
 annotations:
   technique_note:
-  - '[[tech.do-linear-algebra-over-fp]] (rank of $M_w$, counting planes); [[tech.ask-what-the-proof-used]]
-    (part (c) asks what the bounds of the proofs can and cannot give).'
+  - '[[tech.do-linear-algebra-over-fp]] (rank of $M_w$, counting planes); [[tech.ask-what-the-proof-used]] (part
+    (c) asks what the bounds of the proofs can and cannot give).'
   related_uses:
-  - The rank argument is the one in [[grp.extensions.false-commutators-fill-the-derived-subgroup]]; the
-    count of planes is the count of subspaces in [[grp.linear.order-of-gl]]. Groups where $G'$ is not
-    the set of commutators are also discussed in [[grp.solvable.false-derived-subgroup-is-set-of-commutators]].
+  - The rank argument is the one in [[grp.extensions.false-commutators-fill-the-derived-subgroup]]; the count of
+    planes is the count of subspaces in [[grp.linear.order-of-gl]]. Groups where $G'$ is not the set of commutators
+    are also discussed in [[grp.solvable.false-derived-subgroup-is-set-of-commutators]].
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B21.lean
+  declaration: Arche.Lessons.Sol.L5.B21.schur16
+  scope: 'For all d at least 2: the commutator formula, the centre and derived subgroup equal to 0 x W_d, index
+    2^d and order 2^(d(d-1)/2), and growth past every power of n; the number of commutators as 1 plus the number
+    of planes with its formula and the tables for d = 2 to 5; every element of the derived subgroup is a commutator
+    exactly when d is at most 3; any bound f(n) is at least 2^(d(d-1)/2) at n = 2^d, so no fixed power works. Left
+    out: the remark on the size of the bounds from the two proofs of Schur''s theorem, the open questions, and the
+    closing remark on central extensions and the exterior square; the case d at least 4 is shown without the matrix
+    rank language.'

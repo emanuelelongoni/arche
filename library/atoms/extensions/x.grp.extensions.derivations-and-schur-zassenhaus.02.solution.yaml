@@ -18,9 +18,14 @@ references:
 - grp.extensions.group-from-cocycle
 annotations:
   technique_note:
-  - None from the registry. The solution reads the derivation identity at one pair and checks a witness
-    against the definition.
+  - None from the registry. The solution reads the derivation identity at one pair and checks a witness against
+    the definition.
   related_uses:
-  - The inverse in the group of a cocycle also carries an action term, $(a, x)^{-1} = (-x^{-1} \cdot a
-    - f(x^{-1}, x), x^{-1})$ ([[grp.extensions.group-from-cocycle]]); with $f = 0$ it is this rule for
-    the graph of a derivation.
+  - The inverse in the group of a cocycle also carries an action term, $(a, x)^{-1} = (-x^{-1} \cdot a - f(x^{-1},
+    x), x^{-1})$ ([[grp.extensions.group-from-cocycle]]); with $f = 0$ it is this rule for the graph of a derivation.
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B8.lean
+  declaration: Arche.Lessons.Sol.L5.B8.ex02
+  scope: The rule is false, with the witness on Z/3, and the correct rule d(x^-1) = -(x^-1 . d x) holds for every
+    group and module, so the old rule holds when x^-1 fixes d x. The remark on the element (1,t) of S_3 is left
+    out.

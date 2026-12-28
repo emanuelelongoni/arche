@@ -26,8 +26,8 @@ solves: x.grp.extensions.representations-and-maschke.07
 techniques:
 - atom: tech.pass-to-the-character-group
   citation: 'None from the registry for (a), which tests eigenvectors. For (b), [[tech.pass-to-the-character-group]]:
-    there is one line for each of the four characters $c \mapsto i^k$ of $C_4$, and $v_k$ is built from
-    the values of the $k$-th character.'
+    there is one line for each of the four characters $c \mapsto i^k$ of $C_4$, and $v_k$ is built from the values
+    of the $k$-th character.'
 references:
 - grp.abelian.orthogonality-relations
 - grp.extensions.eg-regular-representation-of-c3-over-three-fields
@@ -37,10 +37,17 @@ references:
 - tech.pass-to-the-character-group
 annotations:
   technique_note:
-  - 'None from the registry for (a), which tests eigenvectors. For (b), [[tech.pass-to-the-character-group]]:
-    there is one line for each of the four characters $c \mapsto i^k$ of $C_4$, and $v_k$ is built from
-    the values of the $k$-th character.'
+  - 'None from the registry for (a), which tests eigenvectors. For (b), [[tech.pass-to-the-character-group]]: there
+    is one line for each of the four characters $c \mapsto i^k$ of $C_4$, and $v_k$ is built from the values of
+    the $k$-th character.'
   related_uses:
-  - '[[grp.extensions.eg-regular-representation-of-c3-over-three-fields]] for $C_3$. For any finite abelian
-    group $A$ the vectors $\sum_{a} \chi(a)^{-1} e_a$, one for each character $\chi$, split $\mathbb{C}[A]$
-    into $|A|$ lines; that they are linearly independent is the orthogonality of characters ([[grp.abelian.orthogonality-relations]]).'
+  - '[[grp.extensions.eg-regular-representation-of-c3-over-three-fields]] for $C_3$. For any finite abelian group
+    $A$ the vectors $\sum_{a} \chi(a)^{-1} e_a$, one for each character $\chi$, split $\mathbb{C}[A]$ into $|A|$
+    lines; that they are linearly independent is the orthogonality of characters ([[grp.abelian.orthogonality-relations]]).'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B17.lean
+  declaration: Arche.Lessons.Sol.L5.B17.sol07
+  scope: (a) C^3 is L plus S with the stated dimensions and basis of S, L and S are the only irreducible invariant
+    subspaces and S the only invariant complement of L. (b) The four vectors are eigenvectors with eigenvalues i^k
+    and a basis, every non-zero invariant subspace contains one of their lines and every invariant line is one of
+    them; invariance is stated for the generator c.

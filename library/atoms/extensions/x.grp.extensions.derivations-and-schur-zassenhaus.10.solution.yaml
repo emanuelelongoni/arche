@@ -33,9 +33,16 @@ references:
 - x.grp.actions.orbit-stabiliser.09
 annotations:
   technique_note:
-  - '[[tech.let-the-group-act]]: $G$ acts on its subgroups by conjugation, and the number of conjugates
-    is the index of a stabiliser.'
+  - '[[tech.let-the-group-act]]: $G$ acts on its subgroups by conjugation, and the number of conjugates is the index
+    of a stabiliser.'
   related_uses:
   - 'The number of conjugates of a subgroup is the index of its normaliser in [[x.grp.actions.orbit-stabiliser.09]],
-    and the number of Sylow $p$-subgroups is $[G : N_G(P)]$ in [[grp.sylow.counting]]. Exercise 5 applies
-    (c) to the groups of order $12$.'
+    and the number of Sylow $p$-subgroups is $[G : N_G(P)]$ in [[grp.sylow.counting]]. Exercise 5 applies (c) to
+    the groups of order $12$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B9.lean
+  declaration: Arche.Lessons.Sol.L5.B9.ex10
+  scope: 'For every group with an abelian normal subgroup A and a complement K: the normaliser is C_A(K) K; for
+    finite G the number of conjugates of K is [A : C_A(K)], and if the orders are coprime the complements are exactly
+    the conjugates, so there are [A : C_A(K)] of them. The closing comparison with item 5 of the H^1 theorem is
+    left out.'

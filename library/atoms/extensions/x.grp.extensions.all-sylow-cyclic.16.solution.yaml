@@ -29,7 +29,12 @@ annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'
   related_uses:
-  - 'The same pattern (fix the part in a normal Hall subgroup, then conjugate the complements) is used
-    to prove that the Hall subgroups of a solvable group are conjugate ([[grp.solvable.hall-existence]]).
-    In a supersolvable group that is not a Z-group, subgroups of the same order need not be conjugate:
-    in $C_2 \times C_2$ the three subgroups of order $2$ are not.'
+  - 'The same pattern (fix the part in a normal Hall subgroup, then conjugate the complements) is used to prove
+    that the Hall subgroups of a solvable group are conjugate ([[grp.solvable.hall-existence]]). In a supersolvable
+    group that is not a Z-group, subgroups of the same order need not be conjugate: in $C_2 \times C_2$ the three
+    subgroups of order $2$ are not.'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B1.lean
+  declaration: Arche.Lessons.Sol.L5.B1.zgroup_same_order_conjugate
+  scope: In every finite group with cyclic Sylow subgroups, two subgroups of the same order are conjugate. The proof
+    conjugates the two complements directly and does not pass through a standard subgroup of each order.

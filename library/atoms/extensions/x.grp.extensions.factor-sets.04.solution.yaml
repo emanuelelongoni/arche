@@ -26,9 +26,15 @@ references:
 - grp.extensions.split-iff-class-zero
 annotations:
   technique_note:
-  - None from the registry. The solution tries modules of order $2$, $4$ and $8$ in turn and applies the
-    formula for $H^2$ of a cyclic group to each; the registry's move of testing a statement on the standard
-    small groups is close but not the same, since here modules, not groups, are searched.
+  - None from the registry. The solution tries modules of order $2$, $4$ and $8$ in turn and applies the formula
+    for $H^2$ of a cyclic group to each; the registry's move of testing a statement on the standard small groups
+    is close but not the same, since here modules, not groups, are searched.
   related_uses:
-  - Exercise 14 uses the two modules $\mathbb{Z}/8$ found here. The coprime case, where $H^2 = 0$ for
-    every action, is Exercise 5 and, for every finite $Q$, [[grp.extensions.order-kills-cohomology]].
+  - Exercise 14 uses the two modules $\mathbb{Z}/8$ found here. The coprime case, where $H^2 = 0$ for every action,
+    is Exercise 5 and, for every finite $Q$, [[grp.extensions.order-kills-cohomology]].
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B12.lean
+  declaration: Arche.Lessons.Sol.L5.B12.ex04
+  scope: 'for V4 with the swap and Z/8 with a to 3a or 5a every extension splits, and for every action of C2 on
+    Z/2 or Z/4 some extension with that action does not split. Which middle groups do not split (C4, C8, Q8 in the
+    text) is not restated: only that some extension does not.'

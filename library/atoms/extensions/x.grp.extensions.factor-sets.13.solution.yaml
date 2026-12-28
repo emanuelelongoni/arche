@@ -25,9 +25,14 @@ references:
 - grp.extensions.transfer
 annotations:
   technique_note:
-  - None from the registry. The solution applies the first isomorphism theorem to two endomorphisms of
-    $A$ and divides.
+  - None from the registry. The solution applies the first isomorphism theorem to two endomorphisms of $A$ and divides.
   related_uses:
   - The quotient $K / (t - 1)A$ is the first cohomology group of a cyclic group ([[grp.extensions.h1-of-cyclic]]),
-    so the exercise shows that $H^1$ and $H^2$ of a cyclic group acting on a finite module have the same
-    order. The same pair of maps, $t - 1$ and $N$, appears in the transfer ([[grp.extensions.transfer]]).
+    so the exercise shows that $H^1$ and $H^2$ of a cyclic group acting on a finite module have the same order.
+    The same pair of maps, $t - 1$ and $N$, appears in the transfer ([[grp.extensions.transfer]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B13.lean
+  declaration: Arche.Lessons.Sol.L5.B13.count_H2
+  scope: For every finite cyclic group acting on a finite abelian group, (t-1)A lies in the kernel K of the norm
+    and |H^2| times |(t-1)A| equals |K|, with H^2 the group cohomology of Mathlib; for C2 acting by negation on
+    Z/m with m nonzero the order is 2 if m is even and 1 if m is odd.

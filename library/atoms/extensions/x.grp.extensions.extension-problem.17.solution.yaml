@@ -23,11 +23,11 @@ source:
 solves: x.grp.extensions.extension-problem.17
 techniques:
 - atom: tech.act-on-normal-subgroup-by-automorphisms
-  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.realise-inside-a-concrete-group]]
-    (every extension is modelled inside $\operatorname{Aut}(N) \times Q$).'
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.realise-inside-a-concrete-group]] (every extension
+    is modelled inside $\operatorname{Aut}(N) \times Q$).'
 - atom: tech.realise-inside-a-concrete-group
-  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.realise-inside-a-concrete-group]]
-    (every extension is modelled inside $\operatorname{Aut}(N) \times Q$).'
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.realise-inside-a-concrete-group]] (every extension
+    is modelled inside $\operatorname{Aut}(N) \times Q$).'
 references:
 - grp.extensions.factor-set
 - grp.extensions.outer-action
@@ -36,9 +36,15 @@ references:
 - tech.realise-inside-a-concrete-group
 annotations:
   technique_note:
-  - '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.realise-inside-a-concrete-group]] (every
-    extension is modelled inside $\operatorname{Aut}(N) \times Q$).'
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.realise-inside-a-concrete-group]] (every extension
+    is modelled inside $\operatorname{Aut}(N) \times Q$).'
   related_uses:
   - '[[grp.products.holomorph]], another group built inside a product with $\operatorname{Aut}(N)$; [[grp.extensions.factor-set]],
-    the opposite case of an abelian kernel, where $\operatorname{Inn}(N)$ is trivial and the classes for
-    one action form $H^2$.'
+    the opposite case of an abelian kernel, where $\operatorname{Inn}(N)$ is trivial and the classes for one action
+    form $H^2$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B11.lean
+  declaration: Arche.Lessons.Sol.L5.B11.ep17
+  scope: 'For all N with trivial centre and any Q: each extension has exactly one outer action, every homomorphism
+    Q to Out(N) is the outer action of an extension on a subgroup of Aut(N) x Q, and two extensions (any universes)
+    are equivalent exactly when their outer actions are equal. The closing remarks are left out.'

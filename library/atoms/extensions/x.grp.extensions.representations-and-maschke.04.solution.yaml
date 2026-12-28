@@ -17,8 +17,8 @@ source:
 solves: x.grp.extensions.representations-and-maschke.04
 techniques:
 - atom: tech.eigenspaces-of-commuting-maps-are-invariant
-  citation: '[[tech.eigenspaces-of-commuting-maps-are-invariant]], for the second half. The first half
-    applies Maschke''s theorem directly.'
+  citation: '[[tech.eigenspaces-of-commuting-maps-are-invariant]], for the second half. The first half applies Maschke''s
+    theorem directly.'
 references:
 - grp.extensions.commuting-maps-common-eigenvector
 - grp.extensions.false-maschke-for-infinite-groups
@@ -27,9 +27,15 @@ references:
 - tech.eigenspaces-of-commuting-maps-are-invariant
 annotations:
   technique_note:
-  - '[[tech.eigenspaces-of-commuting-maps-are-invariant]], for the second half. The first half applies
-    Maschke''s theorem directly.'
+  - '[[tech.eigenspaces-of-commuting-maps-are-invariant]], for the second half. The first half applies Maschke''s
+    theorem directly.'
   related_uses:
-  - The eigenvector proof of [[grp.extensions.irreducibles-of-abelian-groups]]; Exercise 13, where the same common eigenvector
-    is taken for an abelian subgroup. For the first half compare [[grp.extensions.false-maschke-for-infinite-groups]],
+  - The eigenvector proof of [[grp.extensions.irreducibles-of-abelian-groups]]; Exercise 13, where the same common
+    eigenvector is taken for an abelian subgroup. For the first half compare [[grp.extensions.false-maschke-for-infinite-groups]],
     an infinite abelian group whose invariant line has no invariant complement.
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B17.lean
+  declaration: Arche.Lessons.Sol.L5.B17.sol04
+  scope: 'True: for every finite G, a representation G to GL_2(C) is reducible iff its image is abelian; abelian
+    image gives reducibility for any group; the matrices (a b; 0 1) act reducibly and do not commute. The diagonal
+    basis is replaced by the fact that the two maps commute on each of the two invariant lines.'

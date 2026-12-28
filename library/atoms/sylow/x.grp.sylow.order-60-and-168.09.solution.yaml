@@ -27,7 +27,12 @@ annotations:
   technique_note:
   - '[[tech.count-elements-until-no-room]], [[tech.normalise-a-sylow-intersection]].'
   related_uses:
-  - The full argument is [[grp.sylow.order-60-sylow-numbers.proof-narrow-and-normalise]]; the planned
-    statement [[grp.sylow.sylow-intersection-normaliser]] makes the normaliser step general; counting
-    that fails when Sylow subgroups overlap is the first false statement of [[lesson.grp.sylow.counting-elements]],
-    with $S_4$ as witness.
+  - The full argument is [[grp.sylow.order-60-sylow-numbers.proof-narrow-and-normalise]]; the planned statement
+    [[grp.sylow.sylow-intersection-normaliser]] makes the normaliser step general; counting that fails when Sylow
+    subgroups overlap is the first false statement of [[lesson.grp.sylow.counting-elements]], with $S_4$ as witness.
+lean:
+  path: lean/Arche/Lessons/Sol/L5/C10.lean
+  declaration: Arche.Lessons.Sol.L5.C10.solution09
+  scope: 'For a simple group of order 60: n5 = 6, there are 24 elements of order 5, pairwise trivial Sylow 2-subgroups
+    would give 3 n2 + 25 <= 60, and if n2 = 15 then two Sylow 2-subgroups meet in order 2. The assumption n2 = 15
+    is the one the exercise refutes, so the last statement is a step of a proof by contradiction.'

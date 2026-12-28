@@ -27,10 +27,16 @@ annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.squeeze-by-coprime-divisibility]].'
   related_uses:
-  - The same squeeze appears in the automorphism-count proof of [[grp.extensions.cyclic-sylow-smallest-prime]], with $p - 1$
-    in place of $2$, and in [[grp.sylow.order-pq]], where a group of order $pq$ with $p \nmid q - 1$ is
-    cyclic.
+  - The same squeeze appears in the automorphism-count proof of [[grp.extensions.cyclic-sylow-smallest-prime]],
+    with $p - 1$ in place of $2$, and in [[grp.sylow.order-pq]], where a group of order $pq$ with $p \nmid q - 1$
+    is cyclic.
 requires:
 - atom: grp.cosets.self-normalising
   capability: read
   reason: The closing example has Sylow 3-subgroups with this property.
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B2.lean
+  declaration: Arche.Lessons.Sol.L5.B2.ex08
+  scope: Proved for every group of odd order divisible by 3 and not 9, including the index 1 step, N = C and a normal
+    subgroup of order a third. Every non-abelian group of order 21 has self-normalising Sylow 3-subgroups with normal
+    complement of order 7, and such a group exists.

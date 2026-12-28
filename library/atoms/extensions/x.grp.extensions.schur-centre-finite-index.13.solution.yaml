@@ -21,11 +21,11 @@ source:
 solves: x.grp.extensions.schur-centre-finite-index.13
 techniques:
 - atom: tech.expand-a-commutator-of-products
-  citation: '[[tech.expand-a-commutator-of-products]] ($[ab, t]$); [[tech.translate-into-commutator-language]]
-    ($\ker \varphi$ is the set of elements of $A$ commuting with $t$).'
+  citation: '[[tech.expand-a-commutator-of-products]] ($[ab, t]$); [[tech.translate-into-commutator-language]] ($\ker
+    \varphi$ is the set of elements of $A$ commuting with $t$).'
 - atom: tech.translate-into-commutator-language
-  citation: '[[tech.expand-a-commutator-of-products]] ($[ab, t]$); [[tech.translate-into-commutator-language]]
-    ($\ker \varphi$ is the set of elements of $A$ commuting with $t$).'
+  citation: '[[tech.expand-a-commutator-of-products]] ($[ab, t]$); [[tech.translate-into-commutator-language]] ($\ker
+    \varphi$ is the set of elements of $A$ commuting with $t$).'
 references:
 - grp.extensions.derivation
 - grp.solvable.commutator-identities
@@ -35,10 +35,15 @@ references:
 - tech.translate-into-commutator-language
 annotations:
   technique_note:
-  - '[[tech.expand-a-commutator-of-products]] ($[ab, t]$); [[tech.translate-into-commutator-language]]
-    ($\ker \varphi$ is the set of elements of $A$ commuting with $t$).'
+  - '[[tech.expand-a-commutator-of-products]] ($[ab, t]$); [[tech.translate-into-commutator-language]] ($\ker \varphi$
+    is the set of elements of $A$ commuting with $t$).'
   related_uses:
-  - Written additively in the abelian group $A$, the element $[a, t] = a \cdot t a^{-1} t^{-1}$ is $a
-    - t \cdot a$, the value at $t$ of the principal derivation of $a$ ([[grp.extensions.derivation]]).
-    The same argument with $D_p$ in place of $S_3$ gives $G' \cong C_p$ for odd $p$; [[grp.solvable.eg-derived-subgroup-of-dihedral-groups]]
+  - Written additively in the abelian group $A$, the element $[a, t] = a \cdot t a^{-1} t^{-1}$ is $a - t \cdot
+    a$, the value at $t$ of the principal derivation of $a$ ([[grp.extensions.derivation]]). The same argument with
+    $D_p$ in place of $S_3$ gives $G' \cong C_p$ for odd $p$; [[grp.solvable.eg-derived-subgroup-of-dihedral-groups]]
     is the case $Z(G) = 1$.
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B20.lean
+  declaration: Arche.Lessons.Sol.L5.B20.sol13
+  scope: For every group with G/Z(G) isomorphic to S_3, G' is cyclic of order 3; Z x S_3, C_2 x S_3 and the dicyclic
+    group of order 12 (with centre of order 2) have that central quotient.

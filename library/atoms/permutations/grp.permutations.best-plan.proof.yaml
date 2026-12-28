@@ -3,8 +3,8 @@ kind: proof
 cluster: permutations
 status: draft
 title: Leave the boxes open
-gist: In an easier game, where opened boxes stay open, every plan produces each order of the slips exactly once, so all
-  plans are equally good there, and the loops lose nothing by the change.
+gist: In an easier game, where opened boxes stay open, every plan produces each order of the slips exactly once,
+  so all plans are equally good there, and the loops lose nothing by the change.
 body: |-
   *The idea*
 
@@ -55,15 +55,15 @@ parts:
 steps:
 - id: s1
   title: A winning plan wins the open game
-  output: If the team wins with the plan for $s$, then for the same $s$ nobody opens more than $m$ boxes in the open
-    game.
+  output: If the team wins with the plan for $s$, then for the same $s$ nobody opens more than $m$ boxes in the
+    open game.
 - id: s2
   title: Every order appears once
   output: For a fixed plan the order in which the slips become visible is a bijective function of $s$.
 - id: s3
   title: The plan makes no difference
-  output: For every plan the team wins for at most $N$ permutations, where $N$ is the number of orders in which every
-    turn has at most $m$ slips.
+  output: For every plan the team wins for at most $N$ permutations, where $N$ is the number of orders in which
+    every turn has at most $m$ slips.
   after:
   - s1
   - s2
@@ -97,9 +97,15 @@ hypotheses:
   - s5
 techniques:
 - atom: tech.compare-with-a-known-one
-  citation: The unknown chances of all plans are compared with one chance that can be computed, that of the game with
-    open boxes.
+  citation: The unknown chances of all plans are compared with one chance that can be computed, that of the game
+    with open boxes.
   distance: 2
   span:
   - s1
   - s5
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsBoxesAndNails1/Best.lean
+  declaration: Arche.Lessons.Astra.PermutationsBoxesAndNails1.Best.certificate
+  scope: All parts for finite ordered labels. Adaptive private searches allow repeats and stopping. Open game replay
+    bijection, short turns and the loop cycle comparison give optimality. Independent randomness uses any common
+    probability law with measurable win events. Includes the harmonic share for n ≤ 2m.

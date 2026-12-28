@@ -25,7 +25,7 @@ body: |-
 
   *Remarks*
 
-  If $m<n/2$, several long cycles can stand side by side, and the simple sum counts some permutations more than once.
+  For $n\ge2m+2$ two cycles of length $m+1$ fit side by side, and the simple sum counts some permutations more than once. For $n=2m+1$ there is still room for only one long cycle, and the count remains true.
 source:
   path: docs/commissions/trust/boxes-and-nails.md
   original: true
@@ -45,8 +45,8 @@ parts:
 steps:
 - id: s1
   title: At most one long cycle
-  output: For $m<k\le n$ exactly $n!/k$ permutations have a cycle of length $k$, and no permutation has two cycles longer
-    than $m$.
+  output: For $m<k\le n$ exactly $n!/k$ permutations have a cycle of length $k$, and no permutation has two cycles
+    longer than $m$.
 - id: s2
   title: The count
   output: The number of permutations without a cycle longer than $m$ is $n!(1-\sum_{k=m+1}^n1/k)$.
@@ -70,3 +70,9 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Astra/PermutationsBoxesAndNails1/Count.lean
+  declaration: Arche.Lessons.Astra.PermutationsBoxesAndNails1.Count.certificate
+  scope: All counts for arbitrary finite sets with 1 ≤ m ≤ n ≤ 2m via the average cycle count and uniqueness of
+    a long cycle. Exact successive difference, strict decrease, integral comparison, limit and decimal bounds for
+    the half-size share.

@@ -38,7 +38,8 @@ steps:
   output: Two paths in $W$ with the same beginning and the same end are homotopic in $W$.
 - id: s2
   title: One crossing
-  output: A path with one crossing of $R_j$ from left to right, completed in $W$ to a loop at $*$, is homotopic to $\gamma_j$.
+  output: A path with one crossing of $R_j$ from left to right, completed in $W$ to a loop at $*$, is homotopic
+    to $\gamma_j$.
   after:
   - s1
 - id: s3
@@ -52,3 +53,10 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/TopTurnsBoxesAndNails1/Spell.lean
+  declaration: Arche.Lessons.Astra.TopTurnsBoxesAndNails1.Spell.certificate
+  scope: All finite crossing lists including the empty list, for any open convex vertical strip. Downward contraction
+    off the rays and subdivision as in the proof. A convex neighbourhood extending up the ray lets the short crossing
+    deform directly to the top of the clockwise lap, combining the rectangle and height changes. Opposite group
+    for traversal order.

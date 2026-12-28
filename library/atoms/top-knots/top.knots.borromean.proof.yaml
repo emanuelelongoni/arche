@@ -3,8 +3,8 @@ kind: proof
 cluster: top-knots
 status: draft
 title: Every ring needs one colour
-gist: Each ring has two arcs, and both have the same colour because they meet the same two arcs of the next ring from
-  above.
+gist: Each ring has two arcs, and both have the same colour because they meet the same two arcs of the next ring
+  from above.
 body: |-
   *The argument*
 
@@ -61,9 +61,15 @@ hypotheses:
   - s2
 techniques:
 - atom: tech.find-an-invariant-of-the-moves
-  citation: The number of colourings with three colours does not change in a move. It is $3$ for the rings and at least
-    $9$ for a diagram that is separated.
+  citation: The number of colourings with three colours does not change in a move. It is $3$ for the rings and at
+    least $9$ for a diagram that is separated.
   distance: 1
   span:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/TopKnotsBoxesAndNails1/Borromean.lean
+  declaration: Arche.Lessons.Astra.TopKnotsBoxesAndNails1.Borromean.certificate
+  scope: Arbitrary equilateral centres and exact alternating circle intersections. In the library diagram model,
+    reverse RII for all three deletions, all odd colouring counts, and exclusion of every separated equivalent code.
+    Separation means a nontrivial partition with no mixed patch. No spatial isotopy theorem.

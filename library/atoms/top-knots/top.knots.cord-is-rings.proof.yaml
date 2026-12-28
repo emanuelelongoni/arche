@@ -3,8 +3,8 @@ kind: proof
 cluster: top-knots
 status: draft
 title: A calculation with braids
-gist: Seen from below, the cord is the middle strand of a braid, and a short calculation with the braid relation turns
-  this braid into the plait of the three rings.
+gist: Seen from below, the cord is the middle strand of a braid, and a short calculation with the braid relation
+  turns this braid into the plait of the three rings.
 body: |-
   *The argument*
 
@@ -48,8 +48,8 @@ steps:
   output: The closed braids of words for the same braid, or for conjugate ones, are equivalent diagrams.
 - id: s3
   title: The rings are a plait
-  output: The diagram of the rings is the closed braid of $(\sigma_1^{\varepsilon}\sigma_2^{-\varepsilon})^3$ for one
-    of the two signs.
+  output: The diagram of the rings is the closed braid of $(\sigma_1^{\varepsilon}\sigma_2^{-\varepsilon})^3$ for
+    one of the two signs.
 - id: s4
   title: The mirror image
   output: Part (b) holds.
@@ -83,3 +83,9 @@ hypotheses:
 - hypothesis: The rings are closed far away from the strands
   used_in:
   - s6
+lean:
+  path: lean/Arche/Lessons/Astra/TopKnotsBoxesAndNails1/Cord.lean
+  declaration: Arche.Lessons.Astra.TopKnotsBoxesAndNails1.Cord.certificate
+  scope: All three parts in annular crossing notation. Uses actual braids, local RII and RIII, changes of cut, normalized
+    equilateral rays, avoiding homotopies and explicit distant closure rays. No general theorem relating spatial
+    isotopy to polygonal moves.

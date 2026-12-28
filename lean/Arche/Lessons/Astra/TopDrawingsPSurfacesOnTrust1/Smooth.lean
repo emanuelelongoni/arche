@@ -448,6 +448,18 @@ lemma of_strips (h : Strips M) (pl : LinksLocal.Plane M) : Triangles M := by
   exact ⟨e.symm '' U,e.symm.isOpenMap U op,⟨_,hx,e.symm_apply_apply x⟩,
     ⟨(e.symm.image U).symm.trans u⟩⟩
 
+lemma around {X : Type} [TopologicalSpace X] (c : OpenPartialHomeomorph M X)
+    (b : OpenPartialHomeomorph X X) (x : M) (hx : x ∈ c.source)
+    (hs : b.source = univ) (ht : b.target ⊆ c.target) (hm : c x ∈ b.target) :
+    ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ Nonempty (U ≃ₜ X) := by
+  let d := c.trans b.symm
+  have hd : d.target = univ := by
+    refine eq_univ_of_forall fun y => ?_
+    have h : y ∈ b.source := hs.symm.subset (mem_univ _)
+    exact ⟨h,ht (b.map_source h)⟩
+  exact ⟨d.source,d.open_source,⟨hx,hm⟩,
+    ⟨d.toHomeomorphSourceTarget.trans ((Homeomorph.setCongr hd).trans (Homeomorph.Set.univ _))⟩⟩
+
 lemma plane (M : Type) [TopologicalSpace M] [ChartedSpace (Excision.Eu 2) M] :
     LinksLocal.Plane M := by
   intro x
@@ -456,16 +468,9 @@ lemma plane (M : Type) [TopologicalSpace M] [ChartedSpace (Excision.Eu 2) M] :
   obtain ⟨r,hr,sub⟩ := Metric.isOpen_iff.mp c.open_target (c x) (c.map_source hx)
   let b : OpenPartialHomeomorph (Excision.Eu 2) (Excision.Eu 2) :=
     OpenPartialHomeomorph.univBall (c x) r
-  let d := c.trans b.symm
-  have hd : d.target = univ := by
-    refine eq_univ_of_forall fun y => ?_
-    have h : y ∈ b.source := by simp [b]
-    exact ⟨h,sub (by
-      rw [← OpenPartialHomeomorph.univBall_target (c x) hr]
-      exact b.map_source h)⟩
-  exact ⟨d.source,d.open_source,⟨hx,OpenPartialHomeomorph.ball_subset_univBall_target _ _
-    (Metric.mem_ball_self hr)⟩,
-    ⟨d.toHomeomorphSourceTarget.trans ((Homeomorph.setCongr hd).trans (Homeomorph.Set.univ _))⟩⟩
+  have hb : b.target = Metric.ball (c x) r := OpenPartialHomeomorph.univBall_target _ hr
+  exact around c b x hx (OpenPartialHomeomorph.univBall_source _ _) (hb.subset.trans sub)
+    (hb.symm.subset (Metric.mem_ball_self hr))
 
 theorem zero_of_strips [ChartedSpace (Excision.Eu 2) M] [ConnectedSpace M]
     (h : Strips M) (hz : chi ℚ M = 0) :

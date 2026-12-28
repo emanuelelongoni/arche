@@ -81,7 +81,7 @@ The site is one, but the owner approves single texts. So a release is a commit o
 python3 tools/release.py prepare --target <commit> --yes <file with what the desk copied>
 ```
 
-`--target` is a commit with `main` and the working branch merged, whose checks have passed. An approved version can stand in an open pull request only, because the desk shows those too. Then gather the open pull requests as well, as `gather` in `tools/desk/prepare.mjs` does. They need not be merged for this, since each text without a yes stays out. The release takes its site and its library, but
+`--target` is a commit with `main` and the working branch merged, whose checks have passed. An approved version can stand in an open pull request only, because the desk shows those too. Then gather the open pull requests as well, as `gather` in `tools/desk/prepare.mjs` does. They need not be merged for this, since each text without a yes stays out. A mark fits only until a file of its text or group changes, so gather at the time of the handoff, or use the state that was kept with it, and give the state of the site as `--site <commit>`. The release takes its site and its library, but
 
 - each text without a yes stays as it is online, or away if it was never there;
 - the stories that are online change together or not at all, because they share one list of days. A new one can wait by itself, and its day leads to a reading until then;
@@ -89,7 +89,7 @@ python3 tools/release.py prepare --target <commit> --yes <file with what the des
 - each group without a yes stays as it is online, or away (next section);
 - a new reading is named in the plan, with its question and no more, although the design of its inquiry waits, and `/next` asks only about what is there.
 
-The command stops if an approved text shows or links to something that is held back. Approve that too, or wait. It names the links of the site itself, such as the footer, that lead to a text which is held back: repair them in the release. Then, before `online` moves:
+The command stops if an approved text shows or links to something that is held back. Approve that too, or wait. If the owner agrees that plain links to readings may lead nowhere yet, add `--to-come`: the site shows the words of such a link with "(to come)", and the link itself as soon as the reading is there. It names the links of the site itself, such as the footer, that lead to a text which is held back: repair them in the release. Then, before `online` moves:
 
 1. Check out the commit in a worktree, `npm ci`, `npm run build`, `npm start`, and `npm run check:pages`. It must end with 0 faults. The mixture is tested, not its two sources.
 2. Try the log: `python3 tools/release.py log --release <commit> --yes <file> --dry-run`.

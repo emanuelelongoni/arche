@@ -23,10 +23,10 @@ lemma pair (n : ℕ) : ∃ f, Pairing n f := by
     by_cases h : j ≤ 2*m
     · obtain ⟨a,b,c,d⟩ := hg j (mem_Icc.mpr ⟨hj.1,h⟩)
       rw [mem_Icc] at a
-      simp only [if_pos h,if_pos a.2,mem_Icc]
+      simp only [ite_eq_left h,ite_eq_left a.2,mem_Icc]
       exact ⟨⟨a.1,by omega⟩,b,c,d⟩
     · have ht : ¬ p-j ≤ 2*m := by omega
-      simp only [if_neg h,if_neg ht,mem_Icc]
+      simp only [ite_eq_right h,ite_eq_right ht,mem_Icc]
       exact ⟨⟨by omega,by omega⟩,by omega,by omega,by rwa [show j+(p-j) = p by omega]⟩
 
 /-- The pairing is a fixed-point-free involution. Each pair is counted

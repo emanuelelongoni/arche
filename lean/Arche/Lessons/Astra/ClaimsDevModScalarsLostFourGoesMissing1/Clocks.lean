@@ -18,7 +18,7 @@ private def reduce : (ZMod m ⊗[ℤ] M) ≃ₗ[ℤ] M ⧸ (times m M).range := 
   rw [Submodule.ideal_span_singleton_smul]
   ext x
   rw [Submodule.mem_smul_pointwise_iff_exists]
-  simp [times,LinearMap.mem_range]
+  simp [times]
 
 private theorem count [Finite M] :
     Nat.card (ZMod m ⊗[ℤ] M) = Nat.card {x : M // m • x = 0} := by

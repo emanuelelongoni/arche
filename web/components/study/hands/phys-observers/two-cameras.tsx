@@ -39,7 +39,7 @@ export default function TwoCameras() {
         </Board>
         <div className="duo__say" aria-live="polite" style={{ "--say": "16em" } as React.CSSProperties}>
           <p>
-            {i === 0 ? "The way is t to the power " : i === 1 ? "The way is t² + kt with k = " : "The paper gets near its final speed in a time of about "}
+            {i === 0 ? "The way is t to the power " : i === 1 ? "The way is t² + kt with k = " : "The paper has a time of its own, its final speed divided by g. Here it is "}
             <Scrub value={k} min={range[0]} max={range[1]} step={0.25} label={i === 0 ? "The exponent" : "The hidden time"} show={(v) => num(v)} on={(v) => set((o) => ({ ...o, k: v }))} />
             {i === 2 && (k === 1 ? " round" : " rounds")}. The other film runs <Scrub value={n} min={2} max={6} px={20} label="How many times as fast" on={(v) => set((o) => ({ ...o, n: v }))} /> times as fast.
           </p>
@@ -52,7 +52,7 @@ export default function TwoCameras() {
               ? "Take any power and any speed. The curves never part."
               : i === 1
                 ? `At the time ${num(k)} the push and the fall have brought it equally far. This moment is a mark in the film. Long after it the motion looks like t² alone, and long before it like a steady one.`
-                : "Long before this time it is a free fall, and long after it a steady motion. In between one can see how old the fall is."}
+                : "Long before this time the fall is nearly free, and long after it nearly steady. In between one can see how old the fall is."}
           </p>
         </div>
       </div>

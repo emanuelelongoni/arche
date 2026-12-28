@@ -20,6 +20,8 @@ lemma swap (s : Strip) : rep (rev s) = rep s := by
 
 def same : Setoid Strip := Setoid.ker rep
 
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
 theorem certificate :
     (∀ s t, same.r s t ↔ s = t ∨ s = rev t) ∧
     Fintype.card Strip = 81 ∧ #{s : Strip | rev s = s} = 9 ∧

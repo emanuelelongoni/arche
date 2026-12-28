@@ -165,8 +165,9 @@ lemma divergence : ¬ Summable (fun n => 1 / (target n : ℝ)) := by
   have h2 : log ((2:ℝ)^n+1) ≤ n+1 := by
     calc
       _ ≤ log (2^(n+1)) := log_le_log (by positivity) (by rw [pow_succ];linarith)
-      _ ≤ _ := by rw [log_pow];push_cast; exact mul_le_of_le_one_right (by positivity)
-        (by linarith [Real.log_two_lt_d9])
+      _ ≤ _ := by
+        rw [log_pow]; push_cast
+        exact mul_le_of_le_one_right (by positivity) (by linarith [Real.log_two_lt_d9])
   have b : (target (2^n) : ℝ) ≤ 201*2^n*(n+1) := by
     unfold target
     rw [Nat.cast_add,Nat.cast_one]
@@ -194,7 +195,7 @@ lemma spikes (h : ∀ i, Measurable (X i)) (t : ∀ i, Tail P (X i))
   refine ⟨n+1,by omega,?_⟩
   have k : 100*((n:ℝ)+1)*log (n+1) < X n ω := by
     apply lt_of_lt_of_le (Nat.lt_floor_add_one _)
-    exact_mod_cast (show target n ≤ X n ω from e)
+    simpa only [target,Nat.cast_add,Nat.cast_one] using (Nat.cast_le (α := ℝ)).mpr (show target n ≤ X n ω from e)
   unfold A avg
   rw [lt_div_iff₀ (by positivity),Finset.sum_range_succ]
   push_cast
@@ -222,3 +223,48 @@ lemma second {Y : Ω → ℕ} (h : Measurable Y) (t : Tail P Y) (b : ℕ) :
     push_cast
     have k : c*(1/((b:ℝ)+1)) ≤ 2 := by unfold c;field_simp;linarith
     linarith
+
+lemma cut_bound (h : ∀ i, Measurable (X i)) (t : ∀ i, Tail P (X i))
+    (hi : iIndepFun X P) (n b : ℕ) {c : ℝ} (hc : 0 < c) :
+    P.real {ω | c ≤ |(∑ i ∈ Finset.range n, (X i ω : ℝ)) - n*(harmonic b:ℝ)|} ≤
+      n*(1/((b:ℝ)+1)) + n*(2*b)/c^2 := by
+  let T := fun i => cap b ∘ X i
+  let Z := ∑ i ∈ Finset.range n, T i
+  have l (i) : MemLp (T i) 2 P := lp (h i) b
+  have lz : MemLp Z 2 P := by
+    simp only [Z,← Finset.sum_apply]
+    exact memLp_finsetSum' _ (fun i _ => l i)
+  have m : (∫ ω, Z ω ∂P) = n*(harmonic b:ℝ) := by
+    simp only [Z, Finset.sum_apply]
+    rw [integral_finsetSum _ (fun i _ => (l i).integrable (by norm_num))]
+    simp [T,mean (h _) (t _)]
+  have v : variance Z P ≤ n*(2*b:ℝ) := by
+    rw [show Z = _ from rfl, IndepFun.variance_sum (fun i _ => l i)
+      (fun _ _ _ _ e => (hi.indepFun e).comp (mc b) (mc b))]
+    refine (Finset.sum_le_sum (g := fun _ => (2:ℝ)*b) fun i _ =>
+      (variance_le_expectation_sq (l i).aestronglyMeasurable).trans (second (h i) (t i) b)).trans ?_
+    simp
+  have ch := meas_ge_le_variance_div_sq lz hc
+  rw [m] at ch
+  have err : P.real {ω | c ≤ |Z ω - n*(harmonic b:ℝ)|} ≤ n*(2*b)/c^2 := by
+    refine (ENNReal.toReal_mono ENNReal.ofReal_ne_top
+      (ch.trans (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right v (sq_nonneg c))))).trans ?_
+    rw [ENNReal.toReal_ofReal (by positivity)]
+  let bad := fun i => {ω | b+1 ≤ X i ω}
+  have bd : P.real (⋃ i ∈ Finset.range n, bad i) ≤ n*(1/((b:ℝ)+1)) := by
+    apply (measureReal_biUnion_finset_le _ _).trans
+    have e (i) := t i (b+1) (by omega)
+    simp [bad,e]
+  refine le_trans (measureReal_mono ?_) ((measureReal_union_le _ _).trans (add_le_add bd err))
+  intro ω hw
+  by_cases he : ω ∈ ⋃ i ∈ Finset.range n, bad i
+  · exact Or.inl he
+  right
+  have e : Z ω = ∑ i ∈ Finset.range n, (X i ω : ℝ) := by
+    unfold Z
+    rw [Finset.sum_apply]
+    apply Finset.sum_congr rfl
+    intro i hi'
+    have k : ¬ b+1 ≤ X i ω := fun w => he (mem_iUnion₂.mpr ⟨i,hi',w⟩)
+    simp only [T,Function.comp_apply,cap,min_eq_left (show X i ω ≤ b by omega)]
+  simpa only [mem_setOf_eq,e] using hw

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { error, height, outcome, seen, tooMuch, waits, weight, type Family, type Makers, type Wear } from "../../components/study/hands/ana-functions/errors.ts";
+import { TURN, angles, area, below, centre, stairs, state } from "../../components/study/hands/ana-inequalities/weights.ts";
 import { mean, told } from "../../components/study/hands/ana-inequalities/means.ts";
 import { best, better, bill, extremes, fits, partner, size } from "../../components/study/hands/ana-inequalities/products.ts";
 import { averages, squares } from "../../components/study/hands/ana-inequalities/rain.ts";
@@ -136,4 +137,52 @@ test("rain on eight days: the numbers in the text, and always below four times",
     const r = Array.from({ length: 8 }, () => (seed = (seed * 16807) % 2147483647) / 2147483647);
     assert.ok(times(r) < 2.46);
   }
+});
+
+test("the three masks: the centre of mass is on the right side of the curve", () => {
+  const p = [0.5, 0.3, 0.2];
+  let q = [0.7, 0.15, 0.15];
+  for (const [i, v] of [[0, 0.9], [1, 0.01], [2, 0.99], [0, 0], [1, 0.3], [2, 0.2]]) {
+    q = state(q, i, v);
+    near(q.reduce((s, x) => s + x, 0), 1);
+    assert.ok(q.every((x) => x > 0.015));
+    const c = centre(q.map((x, k) => x / p[k]), p, Math.log);
+    near(c.at, 1);
+    assert.ok(c.height <= 1e-12);
+  }
+  const c = centre([-1, 1.5, 2.5], [1 / 9, 4 / 9, 4 / 9], (x) => x * x);
+  // a = (-1, 3, 5) and b = (1, 2, 2)
+  near(c.at * 9, 15);
+  near(c.height * 9, 35);
+});
+
+test("the polygon: the regular one is largest, and for seven corners all beads are below the line", () => {
+  near(area(angles([0, 360, 720, 1080, 1440, 1800, 2160])), 3.5 * Math.sin((2 * Math.PI) / 7));
+  let seed = 11;
+  const any = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (const n of [3, 4, 7]) {
+    const m = (2 * Math.PI) / n;
+    for (let k = 0; k < 500; k++) {
+      const t = angles(Array.from({ length: n }, () => any() * TURN * (k % 2 ? 1 : 0.4)).sort((a, b) => a - b));
+      near(t.reduce((s, x) => s + x, 0), 2 * Math.PI);
+      assert.ok(area(t) <= (n / 2) * Math.sin(m) + 1e-9);
+      if (n > 3) assert.ok(t.every((x) => Math.sin(x) <= Math.sin(m) + Math.cos(m) * (x - m) + 1e-9));
+      else if (t.some((x) => x > Math.PI)) assert.ok(area(t) <= 1);
+    }
+  }
+});
+
+test("transfers: which lists are spread less, and what convex curves say", () => {
+  assert.deepEqual(stairs([1, 7, 4]), [7, 11, 12]);
+  assert.ok(below([5, 5, 2], [7, 4, 1]) && !below([7, 4, 1], [5, 5, 2]));
+  assert.ok(!below([5, 5, 2], [6, 3, 3]) && !below([6, 3, 3], [5, 5, 2]));
+  for (const x of [[4, 4, 4], [5, 5, 2], [6, 3, 3]]) assert.ok(below(x, [6, 4, 2]));
+  assert.ok(!below([5, 6, 1], [6, 4, 2]));
+  let v = [9, 4, 3, 3, 1];
+  for (const [i, j] of [[0, 4], [0, 4], [0, 4], [0, 2], [0, 3]]) {
+    const next = v.map((c, k) => (k === i ? c - 1 : k === j ? c + 1 : c));
+    assert.ok(below(next, v));
+    v = next;
+  }
+  assert.deepEqual(v, [4, 4, 4, 4, 4]);
 });

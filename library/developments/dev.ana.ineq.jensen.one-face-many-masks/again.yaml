@@ -1,0 +1,20 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Where, how heavy, on which curve?
+  ask: Why has the regular polygon the largest area among all polygons with seven corners on a given circle, also among those that do not contain the centre?
+  say: 'For radius $1$ the area is $\frac12\sum\sin\theta_i$ with angles of the sum $2\pi$. The tangent of the sine at the average $\frac{2\pi}7$ rises. It is above the curve up to $\pi$, and after that the sine is at most $0$. So all beads are on the
+    line or below it, and the average height is at most $\sin\frac{2\pi}7$.'
+- part: The honest forecast
+  ask: A weather service is paid a fixed sum plus the logarithm of the chance that it had stated for the weather that comes. Why should it state what it believes?
+  say: 'The gain of stating $q_i$ in place of the believed $p_i > 0$ is $\sum p_i\ln\frac{q_i}{p_i}$ on average. This is Jensen''s inequality for the logarithm, with the weights $p_i$ and beads at $\frac{q_i}{p_i}$. Their average is $1$, so
+    the gain is at most $\ln1 = 0$, and it is $0$ only for $q = p$.'
+- part: Unmasking an old acquaintance
+  ask: How does one find beads and weights for the inequality of Cauchy and Schwarz, if the curve is $x^2$?
+  say: 'There is equality if the lists are proportional, so put the beads at $\frac{a_i}{b_i}$, for the $i$ with $b_i \ne 0$. To get $a_ib_i$ from this one multiplies by $b_i^2$. So the weights are $b_i^2$, divided by their sum.'
+- part: Not everything is a mask
+  ask: For $x, y, z \ge 0$ Schur's inequality is an equation for $1, 1, 1$ and also for $1, 1, 0$. What does this exclude?
+  say: 'It excludes that the inequality is Jensen''s for one strictly convex curve, with beads at $x$, $y$ and $z$ and positive weights. For then there would be equality only for $x = y = z$. It does not exclude proofs that
+    use convexity in another way.'
+- part: Taking from one and giving to another
+  ask: Two lists $x$ and $y$ consist of $n$ real numbers each. How can one decide whether $\sum f(x_i) \le \sum f(y_i)$ for every convex function $f$ on $\mathbb R$?
+  say: 'Sort both lists, the largest first. For each $k < n$ the $k$ largest numbers of $x$ must have at most the sum of the $k$ largest numbers of $y$, and the whole sums must be equal. This is so exactly if one gets from $y$ to $x$ by transfers, up
+    to the order, and each transfer is Jensen''s inequality used twice.'

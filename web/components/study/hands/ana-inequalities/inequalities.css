@@ -43,3 +43,23 @@
 .art .ai-right {
   text-anchor: end;
 }
+.art .ai-block {
+  fill: var(--canopy);
+  opacity: 0.75;
+}
+.art .ai-frame {
+  fill: var(--field);
+  fill-opacity: 0;
+  stroke: transparent;
+  stroke-width: 2;
+}
+.art .ai-frame--on {
+  stroke: var(--canopy);
+}
+.art .ai-column {
+  cursor: pointer;
+}
+.art .ai-column:hover .ai-frame:not(.ai-frame--on),
+.art .ai-column:focus-visible .ai-frame:not(.ai-frame--on) {
+  stroke: var(--moss);
+}

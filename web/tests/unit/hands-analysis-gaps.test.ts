@@ -2,9 +2,12 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { error, height, outcome, seen, tooMuch, waits, weight, type Family, type Makers, type Wear } from "../../components/study/hands/ana-functions/errors.ts";
 import { mean, told } from "../../components/study/hands/ana-inequalities/means.ts";
+import { best, better, bill, extremes, fits, partner, size } from "../../components/study/hands/ana-inequalities/products.ts";
 import { average, chances, greatestGap, polygon, through } from "../../components/study/hands/ana-functions/imitate.ts";
 
 const near = (a: number, b: number, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, `${a} is not ${b}`);
+
+const orders = (v: number[]): number[][] => (v.length < 2 ? [v] : v.flatMap((x, i) => orders([...v.slice(0, i), ...v.slice(i + 1)]).map((r) => [x, ...r])));
 
 test("the scale: what is said about a weight in the long run holds in each year", () => {
   for (const m of ["story", "bound"] as Makers[])
@@ -93,4 +96,27 @@ test("the ladder of means: known steps, always upwards, and never at the ends", 
   }
   assert.equal(told(40 / 3), "about 13.33");
   assert.equal(told(15), "15");
+});
+
+test("the receipt: the numbers in the text, and no better swap exactly at the highest bill", () => {
+  assert.deepEqual(extremes([2, 3, 5, 9], [1, 2, 4, 6]), [43, 82]);
+  for (const a of [[2, 3, 5, 9], [2, 5, 5, 9], [-3, 2, 5, 9]])
+    for (const b of orders([1, 2, 4, 6])) {
+      const [least, most] = extremes(a, b);
+      assert.ok(least <= bill(a, b) && bill(a, b) <= most);
+      assert.equal(better(a, b) === null, bill(a, b) === most);
+    }
+});
+
+test("the best partner: size 1, reaches the size of the list, and nothing on the curve is better", () => {
+  for (const a of [[3, 2], [4, 1], [2, 2]])
+    for (let p = 1.25; p <= 8; p += 0.25) {
+      const [q, b] = [fits(p), best(a, p)];
+      near(size(b, q), 1);
+      near(bill(a, b), size(a, p));
+      for (let i = 0; i <= 200; i++) {
+        near(size(partner(i / 200, q), q), 1);
+        assert.ok(bill(a, partner(i / 200, q)) <= size(a, p) + 1e-9);
+      }
+    }
 });

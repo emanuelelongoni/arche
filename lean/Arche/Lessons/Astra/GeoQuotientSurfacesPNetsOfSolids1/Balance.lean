@@ -81,3 +81,30 @@ lemma middle {k : ℕ} (N v c : ℕ) (n e adj contact : Fin k → ℕ)
   refine ⟨h,by omega,?_⟩
   rw [h, Nat.add_eq_left, Nat.add_eq_zero_iff, Finset.sum_eq_zero_iff_of_nonneg (by intros; omega)]
   simp
+
+/-- The two kinds of line, in the coordinates of chain and three-chains.
+For an absent neighbour its order is zero. At a pole B records the exponents
+of y in the lowest homogeneous part, so the multiplicity is min B. -/
+theorem certificate :
+    (∀ (v l r : ℕ) (g : ℂ[X]), g ≠ 0 → g.natDegree ≤ 2*v →
+      l ≤ rootMultiplicity 0 g → r ≤ rootMultiplicity 0 (other v g) →
+      (∀ x ≠ (0 : ℂ), (other v g).eval x = x^(2*v) * g.eval x⁻¹) ∧
+      2*v = l + r + contacts v l r g ∧ l+r ≤ 2*v ∧
+      (2*v = l+r ↔ contacts v l r g = 0)) ∧
+    (∀ {k : ℕ} (N v c : ℕ) (n adj contact : Fin k → ℕ)
+      (B : Fin k → Finset ℕ) (hb : ∀ i, (B i).Nonempty),
+      0 < N → (∀ i, 2 ≤ n i) →
+      (∑ i, (1 - 1 / (n i : ℝ))) = 2 - 2 / N →
+      2*(v : ℝ) = (∑ i, ((B i).min' (hb i) : ℝ)*N/n i) + c*N →
+      (∀ i, (adj i : ℝ) + contact i = (B i).inf' (hb i)
+        (fun b => (((n i : ℝ)-1)*v+b)/n i)) →
+      2*v = (∑ i, adj i) + (c + ∑ i, contact i) ∧ (∑ i, adj i) ≤ 2*v ∧
+      (2*v = (∑ i, adj i) ↔ c = 0 ∧ ∀ i, contact i = 0)) := by
+  refine ⟨fun v l r g hg hd hl hr =>
+    ⟨transition v g hd, chain v l r g hg hd hl hr⟩, ?_⟩
+  intro k N v c n adj contact B hb hN hn pole degree localEq
+  exact middle N v c n (fun i => (B i).min' (hb i)) adj contact hN hn pole degree
+    (fun i => (localEq i).trans (minAtPole _ _ (hn i) _ (hb i)))
+
+end
+end Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.Balance

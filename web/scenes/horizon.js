@@ -531,10 +531,10 @@ const curve = (pen) => {
   ball(g, x, y + r * d, small ? 3 : 4.5, INK);
   if (!used.horizon4) hint(g, "horizon4", "Drag up and down to walk", b.x + b.w / 2, b.y + b.h * 0.35, 1, INK, `600 ${px}px ${FACE}`);
   o.sweep = (_, [, dy]) => {
+    // The hand keeps its own count: the edge of the circle holds the walker a little, and the hand goes on.
     o.dGoal = null;
-    let next = clamp(d + (dy * 3) / b.h, 0, 3);
-    if (Math.abs(next - 1) < 0.004) next = 1;
-    o.dist = next;
+    o.held.walked = clamp((o.held.walked ?? o.dist) + (dy * 3) / b.h, 0, 3);
+    o.dist = Math.abs(o.held.walked - 1) < 0.02 ? 1 : o.held.walked;
   };
 };
 

@@ -59,7 +59,7 @@ Take a round wire. It is to become twice as long, and no point may move far. Do 
 
 If the new velocity is $r$ times as long and swings by the angle $\theta = \alpha \cos 2\pi s$, where $s$ grows by $1$ in each swing, then its mean points in the old direction, because left and right cancel. It has the right length if
 $$r \int_0^1 \cos(\alpha \cos 2\pi s)\, ds = 1.$$
-For $\alpha = 0$ the integral is $1$. While $\alpha$ grows to $180^\circ$, it falls steadily and becomes negative. So for each $r > 1$ there is [exactly one width][^width] $\alpha$ that fits.
+For $\alpha = 0$ the integral is $1$. While $\alpha$ grows to $180^\circ$, it falls steadily and becomes negative. So for each $r > 1$ there is [exactly one width][^width] $\alpha$ below $180^\circ$ that fits.
 
 [^width]: For $r = 2$ it is about $87^\circ$. The integral is a famous function of $\alpha$, the first of Bessel's. [How far a direction must swing](/atom/geo.ripples.swing)
 
@@ -73,13 +73,13 @@ $$|\tilde\gamma' - \gamma'| \le \sqrt 6\,\sqrt{\sigma^2 - |\gamma'|^2} + \vareps
 for any $\varepsilon > 0$ that was chosen before.
 :::
 
-The last line says how much the direction must swing. It has a *root* in it. A gain of $1$ in the square of the speed may cost up to about $2.4$ in the velocity, a gain of $\frac1{100}$ only up to a tenth of that. Keep this in mind. It looks like a detail, and the whole construction hangs on it.
+The last line bounds the change of the velocity. It has a *root* in it. Apart from $\varepsilon$, a gain of $1$ in the square of the speed costs at most $2.5$ in the velocity, and a gain of $\frac1{100}$ at most a tenth of that. Keep this in mind. It looks like a detail, and the whole construction hangs on it.
 
 ::drills swing
 
 ## Ripples on a tyre
 
-Now take a small round tyre, so small that it is too short in all directions. In the plane the velocity swung to the left and to the right. On a surface it can swing up and down, between a tangent direction and the normal.
+Now take a small round tyre, so small that it is too short in all directions. In the plane the velocity swung to the left and to the right. On a surface it can swing up and down, in the plane of a tangent direction and the normal.
 
 Choose a pair of whole numbers $p = (p_1, p_2)$ and let the ripples follow one another in the direction $p$: the phase of the swing at the point $x$ of the square is $N\,p \cdot x$, with a large whole number $N$. Lines on which $p \cdot x$ does not change run along the crests, and their lengths hardly change. All others go up and down.
 
@@ -186,13 +186,13 @@ In every ball! The sheet with side $1$ becomes a ring that fits into a thimble. 
 
 [^history]: John Nash proved in 1954 that lengths can be kept in this way if there are two dimensions to spare, and Nicolaas Kuiper in 1955 that one is enough. In 2012 Vincent Borrelli, Saïd Jabrane, Francis Lazarus and Boris Thibert [computed a picture of such a ring](https://pmc.ncbi.nlm.nih.gov/articles/PMC3358891). For the first four sets they used 12, 80, 500 and 9,000 ripples.
 
-The construction never used that the wanted lengths are those of a flat sheet. It only used that the first ring is too short. So one may prescribe the lengths as one likes.
+That the wanted lengths are those of a flat sheet was used in one place only, for the choice of the three directions. All else rests on the first ring being too short. So one may prescribe other lengths as well.
 
 :::atom geo.ripples.prescribed | Rings with prescribed lengths
-Prescribe at each point of the square, smoothly and so that it fits together at the sides, how long each arrow is to be. If a smooth ring without crossings, with independent partial derivatives, is too short for this everywhere, then as near to it as one likes there is a ring without crossings with a continuous derivative that has exactly the prescribed lengths.
+Prescribe at each point of the square the squares of the lengths of the arrows $w$, in the form $a\,w_1^2 + 2b\,w_1w_2 + d\,w_2^2$, positive for $w \ne 0$. Let $a, b, d$ change smoothly and fit together at the sides. If a smooth ring without crossings, with independent partial derivatives, is too short for this everywhere, then as near to it as one likes there is a ring without crossings with a continuous derivative that has exactly the prescribed lengths.
 :::
 
-If the lengths are prescribed arbitrarily, three directions no longer suffice, but [finitely many always do](/atom/geo.ripples.many-directions).
+For other lengths these three directions need not suffice, but [finitely many always do](/atom/geo.ripples.many-directions).
 
 ## What to take with you
 
@@ -200,9 +200,9 @@ If the lengths are prescribed arbitrarily, three directions no longer suffice, b
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Lengths need one derivative, and bending needs two. What is impossible for smooth surfaces can be possible for surfaces that only have a tangent plane.
-- To add length without moving, let the direction swing so that its mean stays the same. Finer ripples make the way shorter, but not the swing.
+- To add length without moving, let the direction swing so that its mean stays the same. Finer ripples bring the points nearer to the old ones, but they do not make the swing smaller.
 - What can only be added must never be added too much. Give a share, and keep the error small compared with what is left.
-- To add an amount to the squares of lengths, the derivative must change by about its root. Shares that fall like a geometric series have roots that do the same.
+- To add an amount to the squares of lengths by ripples, change the derivative by at most a constant times its root. Shares that fall like a geometric series have roots that do the same.
 :::
 
 :::write lengths-converge proof | When lengths follow the points

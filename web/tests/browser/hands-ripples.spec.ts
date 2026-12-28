@@ -6,10 +6,10 @@ const PAGE = "/read/dev.geo.ripples.flat-ring.paper-ring";
 test("a wire with ripples: more of them come nearer, and the swing stays", async ({ page }) => {
   await open(page, PAGE);
   const plate = page.locator(".plate", { hasText: "A round wire gets" });
-  await expect(plate).toContainText("23% of the radius");
+  await expect(plate).toContainText("24% of the radius");
   await expect(plate).toContainText("up to 87°");
   await plate.getByRole("button", { name: "many ripples" }).click();
-  await expect(plate).toContainText("2.9% of the radius");
+  await expect(plate).toContainText("3.0% of the radius");
   await expect(plate).toContainText("up to 87°");
   await plate.getByRole("button", { name: "nothing to add" }).click();
   await expect(plate).toContainText("Nothing moves.");

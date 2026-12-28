@@ -52,7 +52,7 @@ export default function Wire() {
             </>
           ) : (
             <>
-              <p className="big">No point moves by more than {cent < 9.95 ? dec(cent, 1) : Math.round(cent)}% of the radius.</p>
+              <p className="big">No point moves by more than {cent < 9.9 ? dec(Math.ceil(cent * 10) / 10, 1) : Math.ceil(cent)}% of the radius.</p>
               <p>
                 The direction swings by up to {Math.round(swing)}° to each side. {swing > 90 ? "So at times the wire even runs backwards. " : ""}This does not depend on the number of ripples.
               </p>

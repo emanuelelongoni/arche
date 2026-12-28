@@ -63,6 +63,16 @@ npm run check:pages -- http://localhost:3100
 
 `check:pages` asks the server for every development, written or gathered, every inquiry, tree and chapter, every old address, and for about 600 atoms from all clusters, and looks for errors of status, of KaTeX, and for directives or links left unresolved. Every page must say that it is a draft, every entry of a chapter must link to an atom, and on a gathered page no atom may stand before one it needs. It looks at structure only, not at the mathematics. The marking of answers follows `tools/render_development.py`.
 
+## How fast it is
+
+Readers come with weak phones and slow or costly lines. `node scripts/speed.mjs <site> phone` (or `weak`) says how a page does there; run it before and after a change that adds something to every page. What keeps the site light, and is easily lost:
+
+- **Letters.** `scripts/fonts.py` cuts Newsreader into one small file for each weight and part of the alphabet (`public/fonts/`). A page asks ahead for the upright letters only (`lib/letters.ts`). On the slow line, asking for four more files made the first text of a reading come at 8.1 seconds instead of 5.2. After a change of the weights in use, run the script again.
+- **Tools that come later.** Whatever a reader needs only after a press (the editor for formulas, the writing layer, the menu of a drawn object) is a part made with `later` (`components/later.tsx`, `components/study/parts.tsx`): it is fetched when wanted, or once the page is quiet, and offers to try again if the line fails. Do not import these from a page directly.
+- **Long readings.** On a narrow screen the parts further down are placed only once the page is there, a few at a time (`components/Veil.tsx`). The writing layer waits for that, since the pencil relies on true heights.
+- **The front page.** `proxy.ts` finds the date where the reader is and shows `app/front/[date]`, which is made once for each date and kept near the readers. So nothing on it may depend on the request.
+- **Style sheets.** The rules of the page of the day are in `app/days.css`, which only its pages import; those of the header are in `app/goto.css`.
+
 ## Not here
 
 Progress, comments, analytics, dark mode. What the owner sets up for accounts and for reviews is in [SETUP.md](SETUP.md).
@@ -141,7 +151,7 @@ Reading needs no account. Someone who signs in, with a code sent to their email,
 
 ### Without a connection
 
-`public/sw.js`, a service worker, keeps the last 120 pages opened, with their files, and shows them when the network gives no answer. A page counts as opened after six seconds (`components/offline/Keeper.tsx`), since a link brings only part of it and the whole has to be asked for once more. An inquiry has a button that keeps all its readings. `/offline` lists what is kept and is shown for a page that is not. Whiteboards are only in the reader's browser, so one page stands in for all of them. Nothing under `/api` is ever kept. If it must be taken back, do not delete the file, since browsers would go on with the one they have: deploy one that does `self.registration.unregister()` and deletes the caches whose names begin with `arche-`. The tests run without it, except `offline.spec.ts`.
+`public/sw.js`, a service worker, keeps the last 120 pages opened, with their files, and shows them when the network gives no answer. It is set up after six seconds, so as not to take the line from the page, and not at all where the browser is told to save data. A page counts as opened after the same time (`components/offline/Keeper.tsx`), since a link brings only part of it and the whole has to be asked for once more. An inquiry has a button that keeps all its readings. `/offline` lists what is kept and is shown for a page that is not. Whiteboards are only in the reader's browser, so one page stands in for all of them. Nothing under `/api` is ever kept. If it must be taken back, do not delete the file, since browsers would go on with the one they have: deploy one that does `self.registration.unregister()` and deletes the caches whose names begin with `arche-`. The tests run without it, except `offline.spec.ts`.
 
 ### The nightly copy
 

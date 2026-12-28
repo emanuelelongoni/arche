@@ -202,7 +202,7 @@ The ring theory atoms that no development uses are most of them, and a plant wit
 
 ## Tokens
 
-Surfaces `--air`, `--air-2`, `--air-3`, `--vellum`; text `--ink`, `--ink-3`, `--ink-4`; the greens for the plant only; `--rule` and `--rule-strong` for hairlines; `--glass-*` for the header; `--ok` and `--miss` for verdicts; `--ease-rail` and the durations for interface motion. `design/tokens.css` and `design/base.css` are imported, not copied. `--font-display`, `--font-body` and `--font-mono` are pointed at the families `next/font` loads. The ē of Archē has a small file of its own, so that no page fetches the whole extended alphabet for it.
+Surfaces `--air`, `--air-2`, `--air-3`, `--vellum`; text `--ink`, `--ink-3`, `--ink-4`; the greens for the plant only; `--rule` and `--rule-strong` for hairlines; `--glass-*` for the header; `--ok` and `--miss` for verdicts; `--ease-rail` and the durations for interface motion. `design/tokens.css` and `design/base.css` are imported, not copied. `--font-display`, `--font-body` and `--font-mono` are pointed at the cuts of Newsreader in `public/fonts/` (README.md, "How fast it is") and at the code letters that `next/font` loads. The ē of Archē has a small file of its own, so that no page fetches the whole extended alphabet for it.
 
 New tokens, in `app/globals.css`, because the system has none for them: `--measure` (34 rem), `--fs-read` (19 px) and `--lh-read` (1.62) for long reading; `--sun` and `--sun-soft` for ideas and questions; `--leaf-warm` and `--leaf-cool`, the ends of the green of the crown.
 

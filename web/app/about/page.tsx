@@ -3,6 +3,7 @@ import { Header } from "../../components/Mark";
 import { Welcome } from "../../components/Welcome";
 import { FIRST } from "../../lib/days/days";
 import { facts } from "../../lib/welcome";
+import "../days.css";
 
 export const metadata: Metadata = { title: "What Archē is" };
 

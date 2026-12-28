@@ -1,14 +1,13 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useMemo, useRef, useState } from "react";
 import type { Written } from "../../lib/study/store";
 import { hasPencil } from "../../lib/study/tool";
 import { COMMON, FORMS, KEYBOARD, pieceToHtml, typedAs } from "../../lib/study/words";
 import { Pad } from "./Pad";
+import { Typed } from "./parts";
 import type { TypedHandle } from "./Typed";
 
-const Typed = dynamic(() => import("./Typed"), { ssr: false, loading: () => <div className="typed typed--wait" /> });
 /** How much room an answer is given: a line, a few sentences, or a whole proof. */
 export type Size = "line" | "short" | "proof";
 const LINES = { line: 1, short: 3, proof: 6 };
@@ -63,7 +62,7 @@ export function MathField({
         <Pad hand={value.hand} size={small ? "line" : size} onChange={(hand) => onChange({ ...value, hand })} />
       ) : (
         <>
-          <Typed value={value.source} onChange={(source) => onChange({ ...value, source })} onDone={onDone} placeholder={placeholder ?? "Words, and mathematics as $x \\in G$ or x ∈ G"} label={label} focus={focus} lines={LINES[small ? "line" : size]} hold={typed} />
+          <Typed.Show value={value.source} onChange={(source) => onChange({ ...value, source })} onDone={onDone} placeholder={placeholder ?? "Words, and mathematics as $x \\in G$ or x ∈ G"} label={label} focus={focus} lines={LINES[small ? "line" : size]} hold={typed} />
           <div className="mathfield__signs" role="group" aria-label="Symbols">
             {first.map(key)}
             <button type="button" className="mathfield__more" aria-expanded={more} onPointerDown={(e) => e.preventDefault()} onClick={() => setMore(!more)}>

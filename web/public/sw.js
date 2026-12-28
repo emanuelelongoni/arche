@@ -30,20 +30,17 @@ async function putPage(path, response) {
   return html;
 }
 
+async function putFile(cache, address) {
+  const url = new URL(address, location.origin);
+  if (url.origin !== location.origin || (await cache.match(url.href))) return;
+  const r = await fetch(url.href).catch(() => null);
+  if (r?.ok) await cache.put(url.href, r);
+}
 /** The files a page needs. The browser mostly has them already and does not ask the server again. */
 async function putFiles(html) {
   const cache = await caches.open(FILES);
-  const add = async (address) => {
-    const url = new URL(address, location.origin);
-    if (url.origin !== location.origin || (await cache.match(url.href))) return;
-    const r = await fetch(url.href).catch(() => null);
-    if (!r?.ok) return;
-    await cache.put(url.href, r.clone());
-    // The fonts are named only in the style sheets.
-    if (url.pathname.endsWith(".css")) await Promise.all([...(await r.text()).matchAll(/url\(["']?([^"')]+\.woff2)/g)].map((m) => add(new URL(m[1], url).href)));
-  };
   const named = [...html.matchAll(/(?:src|href)="(\/[^"]+\.(?:js|css|woff2|svg|png|jpe?g|webp|avif)(?:\?[^"]*)?)"/g)].map((m) => m[1].replaceAll("&amp;", "&"));
-  await Promise.all([...new Set(named)].map(add));
+  await Promise.all([...new Set(named)].map((f) => putFile(cache, f)));
   await drop(FILES, MOST_FILES);
 }
 
@@ -72,6 +69,8 @@ self.addEventListener("activate", (e) =>
 
 self.addEventListener("message", (e) => {
   const paths = [e.data?.keep].flat().filter((p) => typeof p === "string" && /^\/(?!\/|api\/|mcp)/.test(p));
+  const files = [e.data?.files].flat().filter((f) => typeof f === "string" && f.startsWith(`${location.origin}/`));
+  if (files.length) e.waitUntil(caches.open(FILES).then((cache) => Promise.all(files.map((f) => putFile(cache, f)))));
   if (!paths.length) return;
   e.waitUntil(
     (async () => {

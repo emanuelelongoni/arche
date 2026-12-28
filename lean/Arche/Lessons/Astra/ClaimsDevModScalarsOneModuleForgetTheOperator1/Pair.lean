@@ -82,3 +82,79 @@ private lemma affine_inj {X : M K} (hx : ¬ scalarOnly X) :
   subst d
   have ha := congrFun (congrFun (add_right_cancel he) 0) 0
   simpa using ha
+
+variable [Fintype K] (hK : Fintype.card K = 3) (R : Subalgebra K (M K))
+include hK
+
+private lemma size : Fintype.card (M K) = 81 := by
+  rw [Module.card_eq_pow_finrank (K := K)]
+  simp [M, Module.finrank_matrix, hK]
+
+private lemma sizes : Fintype.card R = 3 ∨ Fintype.card R = 9 ∨
+    Fintype.card R = 27 ∨ Fintype.card R = 81 := by
+  have hc : Fintype.card R = 3 ^ Module.finrank K R := by
+    rw [Module.card_eq_pow_finrank (K := K), hK]
+  have hu : Fintype.card R ≤ 81 := (Fintype.card_le_of_injective
+    (fun x : R => (x : M K)) Subtype.val_injective).trans_eq (size hK)
+  have hl := Fintype.one_lt_card (α := R)
+  rw [hc] at hu hl ⊢
+  have h : Module.finrank K R ≤ 4 := by
+    by_contra! h
+    have := Nat.pow_le_pow_right (by decide : 0 < 3) (show 5 ≤ Module.finrank K R by omega)
+    omega
+  interval_cases Module.finrank K R <;> norm_num at hl ⊢
+
+private lemma small (h : Fintype.card R = 3) :
+    ∀ X ∈ R, scalarOnly X := by
+  let f : K → R := fun a => ⟨_, scalar_mem R a⟩
+  have hf : Function.Injective f := by
+    intro a b hab
+    have e := congrArg (fun x : R => (x : M K) 0 0) hab
+    simpa [f] using e
+  have hs := ((Fintype.bijective_iff_injective_and_card f).mpr ⟨hf, hK.trans h.symm⟩).2
+  intro X hx
+  obtain ⟨a,ha⟩ := hs ⟨X,hx⟩
+  exact ⟨a, congrArg Subtype.val ha.symm⟩
+
+private lemma nine (h : Fintype.card R = 9) :
+    ∃ X ∈ R, ¬ scalarOnly X ∧ ∀ Y, Y ∈ R ↔ ∃ a b : K, Y = a • (1 : M K) + b • X := by
+  have ex : ∃ X ∈ R, ¬ scalarOnly X := by
+    by_contra! hn
+    let f : K → R := fun a => ⟨_, scalar_mem R a⟩
+    have hs : Function.Surjective f := by
+      intro y
+      obtain ⟨a,ha⟩ := hn y y.property
+      exact ⟨a, Subtype.ext ha.symm⟩
+    have := Fintype.card_le_of_surjective f hs
+    omega
+  obtain ⟨X,hX,hx⟩ := ex
+  let f : K × K → R := fun p => ⟨_, add_mem (scalar_mem R p.1) (R.smul_mem hX p.2)⟩
+  have hf : Function.Injective f := fun _ _ e => affine_inj hx (congrArg Subtype.val e)
+  have hs := ((Fintype.bijective_iff_injective_and_card f).mpr
+    ⟨hf, by simp [hK,h]⟩).2
+  refine ⟨X,hX,hx,fun Y => ⟨fun hy => ?_, ?_⟩⟩
+  · obtain ⟨⟨a,b⟩,he⟩ := hs ⟨Y,hy⟩
+    exact ⟨a,b,congrArg Subtype.val he.symm⟩
+  · rintro ⟨a,b,rfl⟩
+    exact add_mem (scalar_mem R a) (R.smul_mem hX b)
+
+private lemma large (h : 9 < Fintype.card R) (C : M K) : twice R C := by
+  intro Y hy
+  suffices scalarOnly Y from scalar_comm this C
+  by_contra hn
+  have hex (X : R) : ∃ p : K × K, (X : M K) = p.1 • (1 : M K) + p.2 • Y := by
+    obtain ⟨a,b,he⟩ := affine hn (hy X X.property).symm
+    exact ⟨(a,b),he⟩
+  choose f hf using hex
+  have hinj : Function.Injective f := by
+    intro x y he
+    apply Subtype.ext
+    rw [hf x, he, ← hf y]
+  have := Fintype.card_le_of_injective f hinj
+  simp [hK] at this
+  omega
+
+private lemma full (h : Fintype.card R = 81) (X : M K) : X ∈ R := by
+  obtain ⟨x,hx⟩ := ((Fintype.bijective_iff_injective_and_card
+    (fun x : R => (x : M K))).mpr ⟨Subtype.val_injective,h.trans (size hK).symm⟩).2 X
+  exact hx ▸ x.property

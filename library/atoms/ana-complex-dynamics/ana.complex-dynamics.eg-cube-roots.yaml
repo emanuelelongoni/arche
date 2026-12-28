@@ -38,6 +38,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ana.line.monotone
+  capability: apply
+  reason: A decreasing sequence with a lower bound converges.
 - atom: ana.complex-dynamics.newton-borders
   capability: apply
   reason: Compare the common border with the picture for three zeros.
@@ -45,6 +48,9 @@ requires:
   capability: apply
   reason: Carry the meeting place back along the walk.
 relations:
+- relation: contrasts-with
+  target: ana.complex-dynamics.newton
+  reason: With two zeros only two basins meet, along a line.
 - relation: illuminates
   target: ana.complex-dynamics.newton-borders
   reason: Some points of the common border can be found by hand.

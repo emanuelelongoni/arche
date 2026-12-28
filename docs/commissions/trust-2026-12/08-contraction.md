@@ -7,7 +7,7 @@ December 2026. The inquiries on contractions and on averages took some theorems 
 | Fact | Where |
 |---|---|
 | Jordan and von Neumann: a norm with the parallelogram law comes from an inner product | `lin.nearest.parallelogram`, pull request 2708 |
-| A free ultrafilter exists | pull request 2708 |
+| A free ultrafilter exists | `top.compact.ultrafilter` (a), for the sets that miss only finitely many points |
 
 ## Written here
 

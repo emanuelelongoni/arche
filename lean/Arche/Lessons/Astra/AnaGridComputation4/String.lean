@@ -164,7 +164,7 @@ lemma characteristic (r θ : ℝ) (z : ℂ) :
           z^n * phase θ j * quad (beta r θ) z := by
     unfold mode quad beta
     push_cast
-    rw [pow_add,pow_add]
+    rw [pow_add,pow_add, ← Complex.ofReal_cos]
     linear_combination -(r:ℂ)^2 * z^n * z * adjacent θ j
   constructor
   · intro h
@@ -219,3 +219,33 @@ lemma roots (b : ℝ) (lo : -1 ≤ b) (hi : b ≤ 1) : TwoRoots b := by
     rw [e,Complex.norm_real,Real.norm_eq_abs] at norm
     exact hb.ne norm
 
+lemma stability (r θ : ℝ) (hr : 0 < r) (hu : r ≤ 1) :
+    (-1 ≤ beta r θ ∧ beta r θ ≤ 1) ∧ TwoRoots (beta r θ) ∧
+    ∀ z, Rule (r:ℂ) (mode θ z) → ‖z‖ = 1 := by
+  have h : 0 ≤ 1 - Real.cos θ := sub_nonneg.mpr (Real.cos_le_one θ)
+  have lo : -1 ≤ beta r θ := by
+    have le : r^2*(1-Real.cos θ) ≤ 1*2 :=
+      mul_le_mul (by nlinarith) (by linarith [Real.neg_one_le_cos θ]) h zero_le_one
+    unfold beta
+    linarith
+  have hi : beta r θ ≤ 1 := sub_le_self _ (mul_nonneg (sq_nonneg _) h)
+  have pair := roots _ lo hi
+  refine ⟨⟨lo,hi⟩,pair,fun z hz => ?_⟩
+  obtain ⟨w,_,h₁,h₂,H,_⟩ := pair
+  rcases (H z).mp ((characteristic r θ z).mp hz) with rfl | rfl
+  · exact h₁
+  · exact h₂
+
+theorem certificate :
+    (∀ c h k : ℝ, 0 < c → 0 < h → c*k/h = 1 → ∀ F G, Rule (c*k/h) (samples c h k F G)) ∧
+    (∀ init r h f x, Rule r (fun n j => run init r h f n (x+j*h))) ∧
+    (∀ init r (h : ℝ), 0 ≤ h → ∀ f g n x, (∀ y, |y-x| ≤ (n:ℕ)*h → f y = g y) →
+      run init r h f n x = run init r h g n x) ∧
+    (∀ init c r x t, 0 < c → 1 < r → 0 < t → TooFar init c r x t) ∧
+    (∀ (r θ : ℝ) z, Rule (r:ℂ) (mode θ z) ↔ quad (beta r θ) z = 0) ∧
+    (∀ r θ : ℝ, 0 < r → r ≤ 1 →
+      (-1 ≤ beta r θ ∧ beta r θ ≤ 1) ∧ TwoRoots (beta r θ) ∧
+      ∀ z, Rule (r:ℂ) (mode θ z) → ‖z‖ = 1) :=
+  ⟨fun c h k _ => exact_step c h k, grid, reach, failure, characteristic, stability⟩
+
+end Arche.Lessons.Astra.AnaGridComputation4.String

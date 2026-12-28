@@ -16,16 +16,24 @@ export interface InquiryIn extends Unit {
   question: string;
   readings: ReadingIn[];
 }
-/** One idea through several subjects, or a question to ask of everything. */
+/** A page of its own that is written: a treatise, a subject, an arc or a page of the atlas. */
+export interface PageIn {
+  title: string;
+  question: string;
+  href: string;
+}
+/** One idea through several subjects (an arc), or a question to ask of everything (a page of the atlas). */
 export interface ThreadIn {
+  page: PageIn | null;
   id: string;
   title: string;
   about: string;
   steps: { at: number; says: string }[];
 }
 export interface CrownIn {
-  subjects: { id: string; title: string; about: string; href: string }[];
-  treatises: { id: string; title: string; about: string; href: string }[];
+  subjects: { id: string; title: string; about: string; href: string; page: PageIn | null }[];
+  /** The parts of the subjects. The plan calls them treatises; here only a text that is written is one. */
+  parts: { id: string; title: string; about: string; page: PageIn | null }[];
   inquiries: InquiryIn[];
   /** From, to, weight, and 1 for a need: there are many, and the page carries them. */
   links: [number, number, number, 0 | 1][];
@@ -41,12 +49,14 @@ export interface CrownIn {
 export const tiesOf = (d: CrownIn): Tie[] => d.links.map(([from, to, weight, need]) => ({ from, to, weight, need: !!need }));
 
 /** What can be chosen. */
-export type Pick = { type: "subject" | "treatise" | "inquiry" | "idea" | "question"; index: number };
+export type Pick = { type: "subject" | "part" | "inquiry" | "idea" | "question"; index: number };
 export const samePick = (a: Pick | null, b: Pick | null) => a?.type === b?.type && a?.index === b?.index;
 
-/** The levels, from the widest to the nearest. Ideas and questions go through all subjects. */
-export const LEVELS = ["questions", "ideas", "subjects", "treatises", "inquiries", "readings"] as const;
-export type Level = (typeof LEVELS)[number];
+/** The levels, from the widest to the nearest. The first three open a list, the others are distances. */
+export const LISTS = ["atlas", "arcs", "treatises"] as const;
+export const DISTANCES = ["subjects", "inquiries", "readings"] as const;
+export type List = (typeof LISTS)[number];
+export type Distance = (typeof DISTANCES)[number];
 
 export const nameOf = (q: InquiryIn) => q.title ?? q.question;
 

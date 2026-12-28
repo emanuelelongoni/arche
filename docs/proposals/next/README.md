@@ -21,17 +21,40 @@ Everything you answer in the drills and exercises of a reading changes the pictu
 
 Since 25 December there is also **a path to something one wants**: [paths.md](paths.md).
 
+## The goal of the next weeks
+
+The owner, 28 December 2026: a recommendation "should not be just a n+1, what is next, but should pick a larger goal for the short-to-medium term, which will then be unpacked further. The goal can be composite." So `/next` and the front page now show one goal of about twelve readings, some three weeks for somebody who reads one on most days. It has two to five parts. Each part is an inquiry, with the readings of it that are still lacking.
+
+| Who | The parts |
+|---|---|
+| has named an aim | the next pieces of the way to it, in the order of the chosen way |
+| studies everything, or has named no aim | mainly one inquiry (5 readings), what goes on from it (3), something close to it from another subject (2), something far away (2) |
+| studies some subjects | the same from these subjects; with several of them more of the second subject and less of the first, and nothing far away with one or two |
+
+How close two inquiries are is counted from what the plan says: six tenths for readings of one that need, help or lead to readings of the other, and four tenths for how closely their subjects are joined in the same way. Every reading of the goal comes after what it needs.
+
+The goal stays until it is reached, or until the reader changes the aim, the subjects or what they said about themselves. What they put off or know already is taken out, and a part of the mix can be exchanged. When it is reached, some questions ask what of it has stayed, and the answers shape the next one. The reading proposed now is always one of the goal: on the way to an aim the next in order, otherwise from the part of which the least is done, so that the parts take turns.
+
+**Progress** is told in readings and not in points: for each part a mark for every reading (done, next, worth another look, put off, still to come), and below it how many readings of the whole aim one seems to have, by subject.
+
+**From scratch.** One subject or all of Archē can be begun as if one knew nothing of it. Then no questions come first, and what was answered or said before that moment does not count there. The answers are kept, and one press lets them count again.
+
+**One's own work first.** Whoever has an account, or has said on `/next` what they study, finds their next step and their goal at the top of the front page, and the page of the day below. The choice at the foot of the page changes this.
+
+The code is `web/lib/study/stretch.ts`. The sizes of the parts are guesses; what invented learners say about them is in [evidence.md](evidence.md).
+
 ## When one is assessed
 
 | When | What is asked | Questions |
 |---|---|---|
 | At first | the subjects you have met or want to study, with what they need of others | 6 to 24 |
 | Before you begin a subject, if it builds on others | only what its first readings need, and whether they are new to you | 2 to 6 |
-| After 12 readings, or four weeks in which you read any | what you have read in the subject with the most doubt, and what stands next to it | 2 to 6 |
+| When the goal of the weeks is reached | what of it has stayed | 4 to 8 |
+| After 12 readings or after four weeks, whichever comes first, also after a pause | what you have read in the subject with the most doubt, and what stands next to it | 2 to 6 |
 | When you name something you want to reach, if you ask | the way there | 3 to 10 |
 | Whenever you want | one subject | 5 to 12 |
 
-So the interval is counted in work, and not in days. Whoever does not study is asked nothing. All of these are offered, and none has to be taken. Simulated, the regular check adds little since the engine keeps apart what you knew and what you learned; it stays for readers who leave out the questions on the pages ([evidence.md](evidence.md)).
+So the interval is counted in work and in time, and `/next` says when the next check comes. All of these are offered, and none has to be taken. Simulated, the regular check adds little since the engine keeps apart what you knew and what you learned; it stays for readers who leave out the questions on the pages ([evidence.md](evidence.md)).
 
 ## How things come back
 

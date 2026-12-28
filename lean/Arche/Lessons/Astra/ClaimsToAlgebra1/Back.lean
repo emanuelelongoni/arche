@@ -5,7 +5,7 @@ noncomputable section
 
 def term (c : ℝ) (v : ℕ → ℝ) (n i : ℕ) := (-1/c)^i / c * v (n+i+1)
 
-theorem certificate (c ε : ℝ) (hc : 1 < c) (he : 0 ≤ ε)
+theorem certificate (c ε : ℝ) (hc : 1 < c) (_he : 0 ≤ ε)
     (u v w : ℕ → ℝ) (N n : ℕ) (hu : ∀ m ≥ N, u m = 0)
     (hv : ∀ m, v (m+1) = u (m+1) + c * u m) (hw : ∀ m, |w m - v m| ≤ ε) :
     HasSum (term c v n) (u n) ∧ Summable (term c w n) ∧

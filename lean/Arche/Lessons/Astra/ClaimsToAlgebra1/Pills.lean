@@ -6,6 +6,7 @@ open Set MeasureTheory Filter Topology
 theorem certificate (k : ℝ → ℝ) (hc : ContinuousOn k (Ici 0))
     (hk : IntegrableOn k (Ici 0)) (hp : ∀ t ∈ Ici (0 : ℝ), 0 ≤ k t)
     (τ : ℝ) (ht : 0 < τ) :
+    (∀ᵐ t ∂volume.restrict (Ioc (0:ℝ) τ), Summable (fun n : ℕ => k (t+n*τ))) ∧
     (1 / τ) * (∫ t in (0:ℝ)..τ, ∑' n : ℕ, k (t+n*τ)) =
     (1 / τ) * ∫ t in Ici (0:ℝ), k t := by
   let F (n : ℕ) (t : ℝ) := k (t+n*τ)
@@ -41,6 +42,16 @@ theorem certificate (k : ℝ → ℝ) (hc : ContinuousOn k (Ici 0))
     intro n
     apply integral_congr_ae
     filter_upwards [hn n] with t ht using (Real.norm_of_nonneg ht).symm
+  constructor
+  · have heq (n : ℕ) : eLpNorm (F n) 1 (volume.restrict (Ioc (0:ℝ) τ)) =
+        ENNReal.ofReal (∫ t in Ioc (0:ℝ) τ, ‖F n t‖) := by
+      rw [eLpNorm_one_eq_lintegral_eNorm (hi n).1, ofReal_integral_norm_eq_lintegral_eNorm (hi n)]
+    have hae : ∀ᵐ t ∂volume.restrict (Ioc (0:ℝ) τ), Summable (fun n : ℕ => ‖F n t‖) := by
+      apply summable_norm_of_tsum_eLpNorm_ne_top (p := 1) le_rfl
+      simp_rw [heq]
+      rw [← ENNReal.ofReal_tsum_of_nonneg (fun i => integral_nonneg fun t => norm_nonneg (F i t)) sn]
+      exact ENNReal.ofReal_ne_top
+    filter_upwards [hae] with t h using h.of_norm
   rw [intervalIntegral.integral_of_le ht.le]
   exact congrArg ((1/τ) * ·) ((integral_tsum_of_summable_integral_norm (F := F) hi sn).symm.trans hs.tsum_eq)
 

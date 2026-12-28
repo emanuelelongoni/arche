@@ -35,7 +35,7 @@ Look at the difference of the old function and the new one. Call it $f$ again. I
 
 There is one fact about shares that we know for every continuous function: [they tend to $0$](/read/dev.ana.fourier.bessel.the-constant-stays). But a sum of more and more small numbers need not be small. If only the sum had two terms!
 
-Sums collapse when every term is a difference. Multiplying by the wave $e_1$ moves the shares by one place. So let us try to write $f$ as a difference,
+A sum collapses if its terms are differences of neighbours, $b_{n - 1} - b_n$: only the two ends are left. Multiplying by the wave $e_1$ moves the shares by one place. So let us try to write $f$ as a difference,
 
 $$f = e_1g - g, \qquad\text{that is,}\quad g = \frac f{e_1 - 1} .$$
 
@@ -156,7 +156,7 @@ $(e_1 - 1)D_N = e_{N + 1} - e_{-N}$. Multiply both sides by $e^{-i\pi t}$. This 
 $$D_N(t) = \frac{\sin((2N + 1)\pi t)}{\sin\pi t} .$$
 :::
 
-At $t = 0$ the weight has the height $2N + 1$, and this peak grows with $N$. So from "the values are small near $0$" one gets no bound for the integral that holds for all $N$. It helps to compare the values *with $t$*. Write the product in another way,
+Let the values be at most $\varepsilon$ near $0$. Then this part of the integral is at most $\varepsilon$ times the integral of $|D_N|$ there. But [this integral grows beyond all bounds with $N$](/read/dev.ana.fourier.unique.invisible-to-powers), since $D_N$ swings between positive and negative values. So we get no bound that holds for all $N$. It helps to compare the values *with $t$*. Write the product in another way,
 
 $$f(t)D_N(t) = \frac{f(t)}{\sin\pi t} \cdot \sin((2N + 1)\pi t) .$$
 
@@ -212,7 +212,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - In the limit a partial sum at $x$ depends only on the function near $x$.
 - The series of a continuous function comes back at a point with a slope. A corner is no obstacle either.
 - A fast wave times a fixed integrable function averages out. Look for the factor that does not depend on $N$.
-- That $f(t)$ is small near $0$ says too little, since the peak of the weight grows. It is enough that $\frac{|f(t) + f(-t)|}t$ has a finite integral.
+- That $f(t)$ is small near $0$ says too little, since the integral of $|D_N|$ grows beyond all bounds. It is enough that $\frac{|f(t) + f(-t)|}t$ has a finite integral.
 :::
 
 At a corner the function still has one value to come back to. What do the sums do where it has two? [What happens at a jump?](/read/dev.ana.fourier.gibbs.getting-worse)

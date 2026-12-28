@@ -8,6 +8,8 @@ purpose: >-
   In a group of even order one finds an element of order 2 by pairing each element with its inverse. The
   same idea, said with products equal to the identity, works for every prime p: rotate the p-tuples whose
   product is e, and count those that do not change. This proves Cauchy's theorem, and it also gives the number of elements of order p modulo p.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.fixed-point-exists, capability: apply}
   - {atom: grp.foundations.order-of-element, capability: apply}
@@ -59,6 +61,8 @@ From $abc = e$ we see that $bc = a^{-1}$, and so $bca = a^{-1}a = e$. Or conjuga
 In a turn the order of the letters round the ring stays the same. To exchange two neighbours is something else, and in general it changes the product.
 
 In $S_3$ there are $36$ triples with $abc = e$, because $a$ and $b$ can be anything and then $c$ has to be $(ab)^{-1}$. Three turns change nothing, and $3$ is a prime. So a family has one member or three. Turning puts the triples into families of three, except for the triples that do not change. So the number of the latter is a multiple of $3$. It is not zero, because of $(e, e, e)$. So there are at least two more, and each gives an element of order $3$.
+
+::live grp-actions/triples
 
 ## Cauchy's theorem
 

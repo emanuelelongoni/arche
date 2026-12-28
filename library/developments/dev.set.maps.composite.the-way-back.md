@@ -5,6 +5,8 @@ status: draft
 commission: the reading "undo" of the inquiry "maps" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.maps.composite.the-way-back/checks/
 mathematics: dev.set.maps.composite.the-way-back/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -74,6 +76,8 @@ A map $f : X \to Y$ is
 - *bijective*, or a *bijection*, if for every $y \in Y$ it has **exactly one** solution.
 :::
 
+::live set-maps/own-map
+
 A bijection matches the elements of $X$ with those of $Y$, and nothing is left over on either side. This is what one does [when one counts](/read/dev.comb.tally.rules.same-number).
 
 Doubling is injective. As a map from $\mathbb{N}$ to $\mathbb{N}$ it is not surjective. But take the set of the *even* numbers as the target, and the same rule is a bijection. So one cannot ask whether a rule is surjective. One has to say what there is to be reached.
@@ -90,6 +94,8 @@ Is this enough? Let $f$ be injective. We need $g(f(x)) = x$, and this tells us w
   Two arrows are forced. The two points that are not values may go to either element, so this map has four left inverses.
 
 This is the freedom that we had with the odd numbers.
+
+::live set-maps/own-map show=after
 
 :::pause
 "Send them anywhere": there is one case in which this cannot be done. Which one?
@@ -113,6 +119,8 @@ Now we look for $h$ with $f(h(y)) = y$. So $h$ has to answer a question for each
 :::
 
 Doubling is one way to undo halving beforehand. Always taking the odd number, $n \mapsto 2n + 1$, is another. One may also take the even one for some $n$ and the odd one for the others.
+
+::live set-maps/own-map show=before
 
 The two directions have changed roles. Afterwards, a value leaves no choice, and where nothing arrives any element of $X$ will do. Beforehand, one may choose where much arrives, and is lost where nothing does.
 

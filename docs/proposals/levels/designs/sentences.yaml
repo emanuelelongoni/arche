@@ -2,9 +2,8 @@ title: Sentences and truth
 question: What is a sentence, and when is it true?
 answer: >-
   A sentence is built from fixed symbols by fixed rules, and it says nothing until a structure gives the symbols a
-  meaning. Then its truth can be computed from the truth of its parts. The same sentence may be true in one structure
-  and false in another. What two structures with the same shape have in common, every sentence shares. And a proof is
-  a chain of rules that lead from true sentences to true ones, whatever the structure is.
+  meaning. Then its truth is defined through the truth of its parts, where "every" and "some" range over all elements of the structure. The same sentence may be true in one structure
+  and false in another. What two structures with the same shape have in common, every sentence shares. And a proof is a chain of lines, made by rules, in which the last line is true in every structure in which the assumptions are true.
 belongs: >-
   A reading belongs if it says what formulas, truth or proofs are, or what follows directly from these definitions.
   That every sentence without a counterexample has a proof belongs to the inquiry on truth and provability, and what
@@ -16,15 +15,14 @@ readings:
     role: spine
     answer: >-
       Each is a table. The value of a combined statement depends only on the values of its parts. An implication is
-      false only if its first part is true and its second false, and so it is not the same as its converse. Whatever
-      table one writes down, "and", "or" and "not" are enough to express it, and even a single sign is.
+      false only if its first part is true and its second false, and so it is not the same as its converse. For every table with at least one input "and", "or" and "not" are enough to express it, and even a single sign is.
     opening: >-
       Four cards lie on the table: E, K, 4, 7. Each has a letter on one side and a number on the other. Someone says
       "if there is a vowel on one side, there is an even number on the other". Which cards must be turned to check this?
     able:
       - compute the value of a formula, and show by a table that two formulas are equivalent
       - deny an implication, and tell it from its converse
-      - find a formula for a given table
+      - find a formula for a given table with at least one input
     atoms: [logic.sentences.normal-form]
     shows:
       terms: [logic.sentences.values]
@@ -34,14 +32,13 @@ readings:
       maps/there-and-back: A statement about the elements of a set is a map to the set with the two truth values.
     leads:
       truth/what-rules-proof: >-
-        For formulas without quantifiers a table decides what is true. The surprising theorem is that a few axioms and
-        one rule produce exactly these formulas.
+        Take formulas that are built from letters with "if" and "not". A table tells whether such a formula is true in every row. The surprising theorem is that three axiom schemes and one rule produce exactly the formulas that are.
+      polynomial-choices/when-do-values-decide: Read $1$ and $0$ as numbers modulo $2$. Then the proof by halves writes every table as a polynomial, $pA_1 + (1-p)A_0$. There the same step shows that over any finite field every function is a polynomial, and why this fails over an infinite one.
     note: >-
       Return to the cards after the table for "if": only E and 7 can refute the claim, since only a true first part
       with a false second part does. The definition of "if" is for saying "for every n: if … then" with one meaning in
       all cases. Name the laws of De Morgan for the denial of "and" and "or", and let the reader check them by tables.
-      Problem to use: `x.logic.sentences.one-sign`. The tempting step from an implication to its converse breaks in the
-      row where the first part is false. That this is the most frequent error in proofs may be said.
+      Problem to use: `x.logic.sentences.one-sign`. The tempting step from an implication to its converse breaks in the row where the first part is false and the second true. There the implication holds and its converse does not.
 
   - id: language
     question: When is a sentence true?
@@ -58,7 +55,7 @@ readings:
     able:
       - read a formula, and tell its free variables from its bound ones
       - decide whether a sentence is true in a given structure by following the definition
-      - insert a term into a formula without changing what is said
+      - put a term in place of a variable without a capture, and say why the result states about the value of the term what the formula stated about the variable
     needs:
       sentences/true-or-false: Formulas are combined with the same signs, by the same tables.
       numbers/least: A formula is built from simpler ones in finitely many steps. A claim about all formulas is proved by strong induction on the number of steps. For each formula one may use that the claim holds for its parts.
@@ -70,7 +67,7 @@ readings:
     leads:
       group-laws/doing-and-undoing: The laws of a group are three sentences, and a group is a structure in which they are true.
     note: >-
-      Draw one formula as a tree, with the terms at the leaves, and compute its truth from the leaves to the root. The
+      Draw one formula as a tree, with the terms at the leaves, and find its truth in a small finite structure, with the values of the variables noted at each node. In an infinite structure the definition is the same, but "every" asks about infinitely many elements, and one needs an argument. The
       signs $+$ in a formula and $+$ on the real numbers are different things: one is a mark on paper, the other a map.
       Say this once, clearly. The definition of truth looks as if it said nothing, since "and" is explained by "and". What
       it gives is that sentences become objects about which one can prove theorems. The two theorems have proofs of the
@@ -151,10 +148,7 @@ readings:
     exists: dev.logic.sentences.rules.every-number-is-zero
     role: spine
     answer: >-
-      A finite chain of lines, each obtained from earlier ones by a rule. For each sign there are rules to
-      prove a statement with it and rules to use one, and there is the proof by contradiction. They are the steps that everybody makes in proofs. Each leads from
-      true lines to true lines in every structure. So one structure in which a sentence fails shows that it has no
-      proof.
+      A finite chain of lines, each justified by a rule. An assumption and a line $t = t$ need no earlier lines, and every other line comes from earlier ones. For "and", "or", "if", "every" and "some" there are rules to prove a statement with the sign and rules to use one. There are also rules for equations, and the proof by contradiction. They are the steps that everybody makes in proofs. Each line says what follows from the assumptions that are open there. The rules keep a guarantee: in every structure, and for all values of the free variables for which the open assumptions are true, the line is true. So one structure in which a sentence fails shows that it has no proof without assumptions.
     opening: >-
       Assume that $x$ is zero. Then $x$ is zero. As $x$ was arbitrary, every number is zero. Which word is wrong?
     able:
@@ -172,9 +166,9 @@ readings:
       refutes: [logic.sentences.false-generalise]
     leads:
       truth/what-rules-proof: >-
-        Are there enough rules? For formulas without quantifiers the inquiry on truth proves that whatever is true in all
-        cases can be derived.
-      truth/why-consistent-theory-have-model: The same for sentences with quantifiers is Gödel's completeness theorem.
+        Are there enough rules? For formulas built from letters with "if" and "not" the inquiry on truth proves that whatever is true in every row of its table can be derived.
+      truth/why-consistent-theory-have-model: Gödel's completeness theorem is about sentences with quantifiers. In a countable language a sentence that is true in every model of a set of sentences can be derived from this set.
+      laws/what-follows: What is derived from some sentences is true in all their models, and the page reports the converse without proof. If all the sentences are equations, the converse is proved there in a few lines. Two terms count as the same if their equality can be derived from the laws. The terms, taken in this way, form a world in which exactly the derivable equations are true.
     note: >-
       Put each rule beside the sentence that one writes in a proof: "assume", "let x be arbitrary", "there is such an x,
       call it c", "we distinguish two cases". The rules are for checking a proof without understanding it, and for

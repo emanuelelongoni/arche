@@ -3,32 +3,63 @@ import { inWords, isRead } from "../handwriting/lines";
 import { nextData } from "../next";
 import { isWorth, VERSION } from "../study/backup";
 import { joinDone } from "../study/done";
-import { beliefOf, choose, due, type Said } from "../study/next";
+import { DAY } from "../study/known";
+import { beliefOf, choose, due, rests, type Said } from "../study/next";
+import { pathOf } from "../study/path";
+import type { Review } from "../study/review";
 import type { Paper } from "../study/store";
 import { SITE } from "./tell";
 
 const NOTHING: Said = { v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, way: null, grounds: [], set: {} };
 const day = (at: number) => new Date(at).toISOString().slice(0, 10);
+const plain = (html: string) => html.replace(/<[^>]*>/g, "").replaceAll("&amp;", "&");
 const cut = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}…` : s);
 
 /** A reading counts as had, or as not, only when there is little doubt; the rest is left out. */
 const SURE = 0.8;
 
-export function told(papers: Paper[], now: number): string {
+/** A review that a reader asked for. */
+export type Reviewed = Pick<Review, "remarks" | "outcome"> & { exercise: string; asked: number };
+const OUTCOME: Record<Review["outcome"], string> = { none: "no fault found, which does not mean that it is right", gap: "something is missing", error: "something is wrong", unsure: "could not be judged" };
+/** Days for which it is said when something comes back, for whoever plans ahead. */
+const AHEAD = 21;
+/** So many readings of the way to an aim are named. */
+const WAY = 12;
+
+export function told(papers: Paper[], now: number, reviews: Reviewed[] = []): string {
   const { kept, said: words } = joinDone({ kept: { v: 1, piles: {}, met: {}, log: [] }, said: null }, papers, VERSION);
   const said = words ?? NOTHING;
   const d = nextData();
   const parts: string[] = [];
   if (kept.log.length || said.began) {
-    const b = beliefOf(d, kept.log, said);
-    const name = (i: number) => `- ${d.readings[i].plain} ${SITE}${d.readings[i].href}`;
+    const b = beliefOf(d, kept.log, said, now);
+    const name = (i: number) => `- ${d.readings[i].plain} (about ${d.readings[i].minutes} minutes) ${SITE}${d.readings[i].href}`;
+    const last = kept.log.at(-1);
+    if (last) parts.push(`They last answered an exercise at ${new Date(last.at).toISOString().slice(0, 16)} UTC. It is now ${new Date(now).toISOString().slice(0, 16)} UTC.`);
     const list = (title: string, l: number[]) => (l.length ? parts.push(`${title}\n${l.map(name).join("\n")}`) : 0);
     list("What the page /next proposes now, the first before the others:", choose(d, b, kept.log, said, now));
-    list("To be asked about again, because some time has passed:", due(d, b, kept.log, now).slice(0, 8));
-    list("What they seem to have. An estimate from few answers, not a mark:", b.held.flatMap((p, i) => (p >= SURE ? [i] : [])));
+    const path = pathOf(d, b, kept.log, said, now);
+    if (path && !path.reached) {
+      const left = path.stations.flatMap((s) => s.read.flatMap((r) => (r.has ? [] : [r.of])));
+      list(`Their aim is “${d.readings.find((r) => `read:${r.id}` === path.goal.id)?.plain ?? plain(path.goal.title)}”. They seem to have ${path.had} of the ${path.all} readings on the way, and the others take about ${path.minutes} minutes. The next of them, in order:`, left.slice(0, WAY));
+    }
+    list(`To be asked about again now, at ${SITE}/next:`, due(d, b, kept.log, now).slice(0, 8));
+    const soon = rests(d, kept.log).flatMap((r, i) => (r && r.due > now && r.due < now + AHEAD * DAY && b.held[i] >= 0.4 ? [{ i, at: r.due }] : []));
+    if (soon.length) parts.push(`To be asked about again later, at ${SITE}/next:\n${soon.sort((x, y) => x.at - y.at).map(({ i, at }) => `- ${day(at)}: ${d.readings[i].plain}`).join("\n")}`);
+    const had = d.readings.filter((_, i) => b.held[i] >= SURE);
+    if (had.length) parts.push(`What they seem to have. An estimate from few answers, not a mark:\n${had.map((r) => `- ${r.plain} ${SITE}${r.href}`).join("\n")}`);
     const missed = kept.log.filter((l) => l.result === "wrong").slice(-10);
     if (missed.length) parts.push(`Exercises with a wrong answer, the latest last:\n${missed.map((l) => `- ${l.drill}, ${day(l.at)}`).join("\n")}`);
   } else parts.push("They have not answered any questions on Archē yet, so nothing is known about what they have.");
+
+  const objected = reviews.filter((r) => r.outcome !== "none" || r.remarks.length);
+  if (objected.length)
+    parts.push(
+      `What reviews by a language model said about their answers, the latest first. A review can be wrong:\n${objected
+        .slice(0, 10)
+        .map((r) => `- ${r.exercise}, ${day(r.asked)}: ${OUTCOME[r.outcome]}${r.remarks.map((m) => `\n  - ${m.kind}, at “${cut(m.quote, 200)}”: ${cut(m.text || `should be “${m.fix ?? ""}”`, 400)}`).join("")}`)
+        .join("\n")}`,
+    );
 
   const written = papers
     .filter((p) => !p.id.startsWith("done:") && isWorth(p))

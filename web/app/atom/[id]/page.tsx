@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { AtomBlock, AtomRows, Lean } from "../../../components/Atom";
 import { AtWork } from "../../../components/AtWork";
+import { ComeBack, Part } from "../../../components/ComeBack";
 import { Compass } from "../../../components/Compass";
 import { Html } from "../../../components/Html";
 import { Reading } from "../../../components/Reading";
+import { Veil } from "../../../components/Veil";
 import { Header } from "../../../components/Mark";
 import { Sheet } from "../../../components/Sheet";
 import { Answer } from "../../../components/study/Answer";
@@ -14,6 +16,7 @@ import { Ready, Routes } from "../../../components/study/Routes";
 import { Way } from "../../../components/Way";
 import { entriesOf } from "../../../lib/chapters";
 import { developments, shownIn } from "../../../lib/developments";
+import { againOf, STATEMENT } from "../../../lib/hands";
 import { gathered } from "../../../lib/inquiries";
 import { restsOn } from "../../../lib/next";
 import { pageOf } from "../../../lib/pages";
@@ -166,6 +169,9 @@ export default async function AtomPage({ params, searchParams }: Props) {
   // Without a title of its own it is not given its first words twice.
   const bare = isUntitled(id);
 
+  const again = page ? againOf(id, true) : new Map();
+  const recall = again.get(STATEMENT);
+
   const technique = a.kind === "technique";
   const situation = technique ? situations().find((s) => s.techniques.includes(id)) : undefined;
   const smaller = (a.components ?? []).filter(hasAtom);
@@ -190,6 +196,45 @@ export default async function AtomPage({ params, searchParams }: Props) {
     problems.length && { id: "exercises", html: page ? "More exercises" : "Exercises" },
     requires.length + uses.length && { id: "place", html: "Before and after it" },
   ].filter((p) => !!p);
+
+  // What stands under the statement would tell somebody who comes back a part of it, so it folds with it.
+  const statement = (
+    <>
+      <Html className="atom__body folio__says" html={page?.says || bodyUnderTitle(id)} />
+      {page?.says && (
+        <details className="more">
+          <summary>The statement in full</summary>
+          <Html className="atom__body" html={bodyUnderTitle(id)} />
+        </details>
+      )}
+      <Lean lean={a.lean} />
+      {page?.needs && <p className="assumes" dangerouslySetInnerHTML={{ __html: page.needs }} />}
+      {page && page.readings.length > 0 && (
+        <div className="around">
+          <p>{page.readings.length > 1 ? "Whole readings are built around it:" : "A whole reading is built around it:"}</p>
+          <ul>
+            {page.readings.map((r) => (
+              <li key={r.id}>
+                <Link href={`/read/${r.id}`} prefetch={false} dangerouslySetInnerHTML={{ __html: r.title }} /> <span dangerouslySetInnerHTML={{ __html: r.says }} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
+  );
+  const taught = (
+    <>
+      {recall ? (
+        <Part heading="" ask={recall.ask} say={recall.say}>
+          {statement}
+        </Part>
+      ) : (
+        statement
+      )}
+      {page && <Reading blocks={page.blocks} id={id} page={page} again={again} sections={page.sections} />}
+    </>
+  );
 
   return (
     <>
@@ -221,28 +266,8 @@ export default async function AtomPage({ params, searchParams }: Props) {
             </p>
           )}
         </header>
-        <Html className="atom__body folio__says" html={page?.says || bodyUnderTitle(id)} />
-        {page?.says && (
-          <details className="more">
-            <summary>The statement in full</summary>
-            <Html className="atom__body" html={bodyUnderTitle(id)} />
-          </details>
-        )}
-        <Lean lean={a.lean} />
-        {page?.needs && <p className="assumes" dangerouslySetInnerHTML={{ __html: page.needs }} />}
-        {page && page.readings.length > 0 && (
-          <div className="around">
-            <p>{page.readings.length > 1 ? "Whole readings are built around it:" : "A whole reading is built around it:"}</p>
-            <ul>
-              {page.readings.map((r) => (
-                <li key={r.id}>
-                  <Link href={`/read/${r.id}`} prefetch={false} dangerouslySetInnerHTML={{ __html: r.title }} /> <span dangerouslySetInnerHTML={{ __html: r.says }} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        {page && <Reading blocks={page.blocks} id={id} page={page} />}
+        <Veil />
+        {again.size ? <ComeBack>{taught}</ComeBack> : taught}
         {page?.reading && (
           <p className="taught__from">
             How one comes to this, step by step: <Link href={`/read/${page.reading.id}`} dangerouslySetInnerHTML={{ __html: page.reading.title }} />
@@ -387,7 +412,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
             <ul>
               {places.map(({ shelf, chapter, entry }) => (
                 <li key={entry.id}>
-                  <Link href={`/library/${shelf.tree}/${chapter.key}#${entry.id}`} prefetch={false}>
+                  <Link href={`/library/${shelf.name}/${chapter.key}#${entry.id}`} prefetch={false}>
                     {shelf.title}: {chapter.title}
                   </Link>
                 </li>

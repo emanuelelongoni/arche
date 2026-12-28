@@ -1,0 +1,44 @@
+# How the proofs hang together. Every strut is a true dependence: what stands higher uses what stands lower.
+alt: >-
+  Two stems rise to one goal, the formula for the way back. Left stem: with damping, the way back is an average of values near x, because a positive weight
+  crowds at one place. Right stem: there and back multiplies by one constant, and the constant is 1, because a derivative becomes a factor. In the middle
+  of the ground stands what both use: the bell is its own transform.
+caption: 'The bell carries both proofs. On the left its transform, made narrow, is the weight. On the right it is the one test function that shows that the constant is $1$.'
+height: {wide: 520, narrow: 730}
+ground: {wide: 352, narrow: 530}
+rooms:
+  goal:
+    text: '$f(x)$ is the integral of<br>$\hat f(\xi)e^{2\pi i\xi x}$ over all $\xi$'
+    wide: [50, 62, 42, 96]
+    narrow: [50, 62, 72, 96]
+    tone: goal
+  left:
+    text: 'With damping, the<br>way back is an<br>average near $x$'
+    wide: [21, 238, 36, 108]
+    narrow: [24, 232, 45, 120]
+  right:
+    text: 'There and back<br>multiplies by one<br>constant, and it is $1$'
+    wide: [79, 238, 36, 108]
+    narrow: [76, 232, 45, 120]
+  a:
+    text: 'A positive weight<br>that crowds at<br>one place'
+    wide: [15, 446, 28, 108]
+    narrow: [21, 620, 40, 112]
+    tone: ground
+  b:
+    text: 'The bell is its own<br>transform'
+    wide: [50, 446, 30, 108]
+    narrow: [50, 398, 39, 116]
+    tone: ground
+  c:
+    text: 'A derivative<br>becomes a<br>factor'
+    wide: [85, 446, 28, 108]
+    narrow: [79, 620, 40, 112]
+    tone: ground
+struts:
+  - [left, goal, 14, -16]
+  - [right, goal, 14, 16]
+  - [a, left, 12, [0, -88]]
+  - [b, left, 12, 0]
+  - [b, right, 12, 0]
+  - [c, right, 12, [0, 88]]

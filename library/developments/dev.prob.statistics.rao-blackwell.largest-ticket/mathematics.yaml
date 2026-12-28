@@ -1,0 +1,37 @@
+# The mathematics that the reading states in its own prose and that no atom holds.
+- id: m1
+  place: The opening, "Right on average, and still foolish"
+  claim: For four different numbers drawn at random from 1..N with the average A, 2A-1 has the mean N and the variance (N+1)(N-4)/12.
+    For N = 40 it is less than the largest number in 0.17486... of the draws.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsRaoBlackwellLargestTicket1/Count.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket1.Count.certificate
+    scope: "Uniform four-subset mean and variance for all N ≥ 4. At forty, counts sorted tickets by their first three nonnegative gaps and filters the last by the strict inequality, proving 15981/91390 and both decimal bounds. Uses this direct enumeration without formalizing a bijection to the subset encoding."
+- id: m2
+  place: '"Which tickets still matter?"'
+  claim: For the largest number M of four different numbers from 1..N, 5M/4 - 1 has the mean N and the variance (N+1)(N-4)/24.
+    For n numbers, (n+1)M/n - 1 has the variance (N+1)(N-n)/(n(n+2)).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsRaoBlackwellLargestTicket1/Maximum.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket1.Maximum.certificate
+    scope: "Proves mass one, mean N and variance for 1 ≤ n ≤ N and explicitly for four tickets. Maximum.uniform identifies the binomial weights with the uniform subset average by grouping draws by largest ticket."
+- id: m3
+  place: '"Must one be right on average?"'
+  claim: For four numbers the mean of (6M/5 - 1 - N)^2 is smaller than the mean of (5M/4 - 1 - N)^2 exactly for N >= 9 among
+    all N >= 4; for N = 40 the values are 59.368 and 61.5.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsRaoBlackwellLargestTicket1/Bias.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket1.Bias.certificate
+    scope: "For uniform four-subsets and every N ≥ 4 proves both strict squared-error comparisons, the cutoff at nine and the two exact values for forty."
+- id: m4
+  place: '"Is there a limit?"'
+  claim: For positive differentiable chances p_t(x) on a finite set with sum 1 and a function S with sum S(x)p_t(x) = t,
+    the variance of S times the sum of p_t'(x)^2/p_t(x) is at least 1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsRaoBlackwellLargestTicket1/Score.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsRaoBlackwellLargestTicket1.Score.information
+    scope: "For every finite observation type differentiates the two identities near the given parameter, centers the estimator and applies finite Cauchy–Schwarz. Only pointwise positivity and differentiability there are needed."

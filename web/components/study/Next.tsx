@@ -28,6 +28,7 @@ import {
 import { aim as aimOf } from "../../lib/study/path";
 import { wayTo } from "../../lib/study/way";
 import { answered, Asking, Back, FromMemory } from "./Asked";
+import { Calendar } from "./Calendar";
 import { Grown } from "./Grown";
 import { Short } from "./Path";
 import { data } from "./readings";
@@ -235,7 +236,7 @@ function Known({ data: d }: { data: NextData }) {
   const planned = v.items.find((i) => i.kind === "step");
   const steps = (["deepen", "expand"] as const).map((kind) => further(d, belief, log, s, now, kind)).filter((x) => x !== null && x.id !== (planned?.kind === "step" ? planned.step.id : null)) as Further[];
   const known = (r: { id: string }, has: boolean) => change((x) => void (x.says[r.id] = { has, at: Date.now() }));
-  const Acts = ({ of }: { of: { id: string } }) => (
+  const Acts = ({ of, plan }: { of: { id: string }; plan?: NextReading }) => (
     <p className="next__acts">
       <button type="button" className="rows__let" onClick={() => known(of, true)}>
         I know this
@@ -243,6 +244,7 @@ function Known({ data: d }: { data: NextData }) {
       <button type="button" className="rows__let" onClick={() => change((x) => void (x.later[of.id] = Date.now() + 7 * DAY))}>
         Not this week
       </button>
+      {plan && <Calendar of={plan} />}
     </p>
   );
   const Offer = ({ of }: { of: number }) => (
@@ -251,7 +253,7 @@ function Known({ data: d }: { data: NextData }) {
         {name(d.readings[of])}
       </Link>
       <Why data={d} belief={belief} of={of} goal={s.goal} minutes={f.minutes} />
-      <Acts of={d.readings[of]} />
+      <Acts of={d.readings[of]} plan={d.readings[of]} />
     </>
   );
   const Step = ({ of: x }: { of: Further }) => (
@@ -452,7 +454,9 @@ function Session({ items, one, heading, show, anew }: { items: Item[]; one: bool
 /** What an assessment found, in words: how far the reader seems to have come, and where it ends. */
 function Found({ data: d, belief: b, among, log }: { data: NextData; belief: Belief; among: boolean[]; log: Logged[] }) {
   const own = d.readings.flatMap((_, i) => (among[i] ? [i] : []));
-  const has = (i: number) => b.held[i] >= 0.75;
+  // Without one good answer the questions showed nothing of the kind, however probable a reading was before them.
+  const some = log.some((l) => l.result === "right");
+  const has = (i: number) => some && b.held[i] >= 0.75;
   // The last ones that they seem to have, nearest to what was asked.
   const last = own.filter((i) => has(i) && !own.some((k) => has(k) && d.readings[k].needs.includes(i))).sort((x, y) => b.held[y] - b.held[x]);
   const edge = own.filter((i) => b.edge[i] > 0.25).sort((x, y) => b.edge[y] - b.edge[x]);

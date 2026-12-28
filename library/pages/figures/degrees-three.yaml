@@ -1,0 +1,57 @@
+# How the three proofs of [L:K] = [L:M][M:K] on the page of the degrees of fields hang together (web/lib/proofmap.ts).
+# A strut from below says that the statement above uses the one below.
+alt: >-
+  Three proofs of [L:K] = [L:M][M:K], drawn as three stems that meet at the top. Left: the products of the two bases are
+  a basis. Middle: L is a copy of K^(mn). Right, only for a finite field K with q elements: L has q^(mn) elements. All
+  three rest on one statement: an element of L is n coordinates in M, and each of these is m coordinates in K. The third
+  also needs that a space with q^d elements has dimension d. In the ground lies what both statements use: with a
+  basis, each vector has exactly one row of coordinates.
+caption: 'All three proofs grow from one room: coordinates, taken twice. Only the third needs another support, and that one holds only over a finite field.'
+height: {wide: 700, narrow: 846}
+ground: {wide: 530, narrow: 676}
+rooms:
+  goal:
+    text: '$[L:K] = [L:M]\,[M:K]$'
+    wide: [50, 50, 42, 78]
+    narrow: [50, 46, 78, 70]
+    tone: goal
+  bases:
+    text: 'The $x_i y_j$<br>are a basis<br>of $L$ over $K$'
+    wide: [17, 206, 29, 110]
+    narrow: [18, 190, 33, 108]
+  copies:
+    text: '$L \cong M^n$<br>$\cong (K^m)^n$<br>$\cong K^{mn}$'
+    wide: [50, 206, 27, 110]
+    narrow: [44.5, 292, 27, 92]
+  count:
+    text: '$L$ has<br>$(q^m)^n = q^{mn}$<br>elements'
+    wide: [84, 206, 27, 110]
+    narrow: [82, 190, 33, 108]
+  coordinates:
+    text: 'An element of $L$ is $n$ coordinates in $M$, and each of these is $m$ coordinates in $K$'
+    wide: [35, 398, 40, 112]
+    narrow: [31, 476, 54, 142]
+    tone: shared
+  size:
+    text: 'If $K$ has $q$ elements,<br>a space with $q^d$ elements<br>has dimension $d$'
+    wide: [82, 398, 32, 112]
+    narrow: [81, 562, 36, 146]
+  basis:
+    text: 'With a basis, each vector has<br>exactly one row of coordinates'
+    wide: [50, 618, 50, 88]
+    narrow: [50, 764, 84, 92]
+    tone: ground
+struts:
+  - [bases, goal, 14, -20]
+  - [copies, goal, 14]
+  - [count, goal, 14, 20]
+  - [coordinates, bases, 14]
+  - [coordinates, copies, 14]
+  - [coordinates, count, 11, [0, 84]]
+  - [size, count, 13]
+  - [basis, coordinates, 15]
+  - [basis, size, 14]
+routes:
+  - {text: a list, wide: [18, 116], narrow: [12, 108]}
+  - {text: a map, wide: [55, 126], narrow: [56, 190]}
+  - {text: a number, wide: [83, 116], narrow: [90, 108]}

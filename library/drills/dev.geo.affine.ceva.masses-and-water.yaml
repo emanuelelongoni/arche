@@ -57,14 +57,14 @@ piles:
     - 2
     - 3
     explanation: All these are points $xA + yB + zC$ with $x + y + z = 1$. Such a point lies on $AD$ exactly when $y = z$,
-      whatever $x$ is. The point $D$ itself is the case in which $A$ has the weight $0$. A weight of $A$ larger than $1$
+      whatever $x$ is. On this line the point $D$ is the one for which $A$ has the weight $0$. There a weight of $A$ larger than $1$
       gives a point beyond $A$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/MassesAndWater.lean
       declaration: Arche.Drills.Items.MassesAndWater.on_one_cevian
       scope: For every triangle, a point with weights of the sum 1 lies on the line AD exactly when the weights of B and
-        C are equal; so the first, the third and the last point lie on it and the second does not. The point is D exactly
+        C are equal; so the first, the third and the last point lie on it and the second does not. Among the points of AD, the point is D exactly
         when the weight of A is 0, and for a weight of A larger than 1 the corner A lies between it and D.
 - name: round
   title: Once round
@@ -209,7 +209,7 @@ piles:
       path: lean/Arche/Drills/Items/MassesAndWater.lean
       declaration: Arche.Drills.Items.MassesAndWater.three_areas
       scope: For every triangle of the area 60 in the real plane, where the area is the Lebesgue measure, the three areas
-        are 30, 20 and 10, and there is such a triangle. For all weights that are not negative, the areas are the weights
+        are 30, 20 and 10, and there is such a triangle. For all weights that are not negative and add up to 1, the areas are the weights
         times the whole and add up to it, and the height of P above BC is the weight of A times the height of A.
   - id: dev.geo.affine.ceva.masses-and-water/one-quarter
     marks: {purpose: weights-as-areas, capability: apply, about: [geo.triangles.routh], needs: [], world: triangle, load: 2,
@@ -224,7 +224,7 @@ piles:
     answer:
     - 3
     - 4
-    explanation: Let $a, b, c$ be masses in $A, B, C$. Then $D$ is the balance point of $B$ and $C$ if $b = 3c$, and $E$
+    explanation: Let $a, b, c$ be positive masses in $A, B, C$. Then $D$ is the balance point of $B$ and $C$ if $b = 3c$, and $E$
       that of $C$ and $A$ if $c = 3a$. So $P$ has the masses $1, 9, 3$ in $A, B, C$, with the sum $13$. The triangle $ABP$
       has $\tfrac3{13}$ of the area. There are three such triangles, one for each corner of the small triangle, and they
       leave $1 - \tfrac9{13} = \tfrac4{13}$.
@@ -234,8 +234,8 @@ piles:
       declaration: Arche.Drills.Items.MassesAndWater.one_quarter
       scope: 'For every triangle in the real plane, with the Lebesgue measure as area: any two of the three lines have exactly
         one common point, P has the masses 1, 9, 3, and the areas are 3/13 and 4/13 of the whole. The triangles ABP, BCQ,
-        CAT and the one in the middle together are the whole triangle, and what two of them have in common lies on the three
-        lines.'
+        CAT and the one in the middle together are the whole triangle, and what two of them have in common lies in the union of the
+        three lines.'
 - name: water
   title: Above and below
   show: 3

@@ -106,14 +106,9 @@ readings:
     helps:
       elimination/same-form: A sequence of operations is one invertible matrix.
     atoms: [lin.pivot.unit-triangular, lin.pivot.blocked, lin.pivot.ldu-unique, lin.pivot.ldu-unique-iff, lin.pivot.compare, lin.pivot.triangle,
-      grp.linear.row-reduction-in-gl, lin.pivot.adjust, lin.pivot.exchange]
+      grp.linear.row-reduction-in-gl, lin.pivot.lu-minors, lin.pivot.permuted-lu]
     shows:
-      proofs: [lin.pivot.ldu-unique.proof, grp.linear.row-reduction-in-gl.proof-divide-by-the-determinant-matrix]
+      proofs: [lin.pivot.lu-minors.proof, lin.pivot.permuted-lu.proof, lin.pivot.ldu-unique.proof, grp.linear.row-reduction-in-gl.proof-divide-by-the-determinant-matrix]
       terms: [lin.pivot.lu]
-    missing:
-      - kind: statement
-        what: An invertible square matrix over a field has a factorisation $A = LU$, with ones on the diagonal of $L$, exactly when all its leading principal minors are nonzero
-        why: The library defines the factorisation, shows one matrix without it, and proves uniqueness. It has no test for existence.
-      - kind: statement
-        what: For every invertible square matrix $A$ over a field there is a permutation matrix $P$ with $PA = LU$. The permutation need not be unique
-        why: It says what elimination with exchanges gives. The rows $(1,0)$ and $(1,1)$ in either order show that $P$ is not unique.
+    leads:
+      fibres/ambiguity: That $L$ and $U$ are unique comes from two groups of matrices whose only common element is $I$. For any subgroups $H$ and $K$, an element $hk$ can be written in as many ways as $H \cap K$ has elements, by the same proof.

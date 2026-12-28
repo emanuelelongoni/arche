@@ -140,6 +140,8 @@ If $K$ has only finitely many elements, say $q$, then $M$ has $q^m$, since each 
 | What one gets besides the number | a list: the $x_i y_j$ | a map $L \to K^{mn}$ | nothing |
 | Why the numbers are multiplied | pairs $(i, j)$ | $n$ blocks of $m$ coordinates | $(q^m)^n = q^{mn}$ |
 
+::proofs degrees-three
+
 These are one proof, told with less and less. If in the second proof one says which isomorphisms are meant, one has chosen the bases $x_i$ and $y_j$, and the vector of $K^{mn}$ with a single $1$ belongs to $x_i y_j$. If in turn one forgets the map and keeps only how large the sets are, the third is left. It works only where the size of a space knows its dimension. Over $\mathbb{Q}$ it does not: $\mathbb{Q}$, $\mathbb{Q}^2$ and $\mathbb{Q}^3$ have equally many elements.
 
 ::drills proofs

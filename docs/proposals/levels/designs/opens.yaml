@@ -18,8 +18,7 @@ readings:
       which maps are continuous. Boundedness, completeness and the word Cauchy are lost. What remains of a space is the
       collection of its continuous maps to the space with two points of which one is open.
     opening: >-
-      Crow, taxi and king give the distance from $(0,0)$ to $(3,4)$ as 5, 7 and 4. They never agree on lengths, and always agree on whether
-      a moving point comes to rest at a given place.
+      Crow, taxi and king give the distance from $(0,0)$ to $(3,4)$ as 5, 7 and 4. They need not agree on lengths, but they always agree on which sequences of points converge to a given place.
     able:
       - decide whether a set is open in a given space
       - prove that continuity by $\varepsilon$ and $\delta$ is the same as open sets having open inverse images
@@ -41,12 +40,12 @@ readings:
     answer: >-
       Everything the topology says. The continuous maps to the space with the open sets $\varnothing$, $\{1\}$ and the whole are
       the open sets, each once. If $\{0\}$ is declared open instead of $\{1\}$, the points sent to 1 form a closed set, and still nothing is lost.
-      A continuously varying family of open sets can be read one point at a time.
+      If the maps to two points carry the topology of pointwise convergence, a family of open sets varies continuously exactly if, for each point, the parameters whose set contains it form an open set.
     opening: >-
-      Someone has lost the list of open sets of a space, but still has the list of its continuous maps to two points.
+      Someone has lost the list of open sets of a space, but still has the list of its continuous maps to the space with two points of which one, and we know which, is open.
       Can the first list be restored?
     able:
-      - restore a topology from its continuous maps to two points
+      - restore a topology from its continuous maps to the space with two points of which one is open
       - tell what changes when the other point is the open one
       - find a map to two points that detects a given failure of continuity
     needs:
@@ -60,7 +59,7 @@ readings:
       without-distance/what-a-set-touches: Closed sets, here the zeros of a map, described by the points that touch them.
     leaves:
       top.sierpinski.record: Half of the bijection, shown already.
-      top.sierpinski.empty: The case of the empty space, a line in the text.
+      top.sierpinski.empty: Clear from the bijection. The empty space has one map to the two points, and one open set.
 
   - id: what-countable-lists-buy
     question: What do countable lists buy?
@@ -91,33 +90,39 @@ readings:
     leaves:
       top.base.scale: That $\frac1n$ becomes arbitrarily small, known from numbers.
       top.base.selection: The countable choice that the proofs use. The text names it where it happens.
+    note: >-
+      The problem on endless words uses the distance $\frac1k$, where $k$ is the place of the first difference and the places are
+      counted from $1$. The atom `top.base.prefix` uses $2^{-k}$ and counts from $0$. Both distances give the same open sets. That these are
+      the open sets of the product topology is left to the inquiry on products.
 
   - id: what-replaces-sequences-when-sequences
     question: What replaces sequences when sequences are not enough?
     role: spine
     exists: dev.top.net.recover.stages
     answer: >-
-      Families indexed by a set in which any two stages have a common later one. Such a net remembers which sets it finally
+      Families indexed by a nonempty preordered set of stages in which any two have a common upper bound. In a preorder every stage is $\le$ itself, and $i \le j$ and $j \le k$ give $i \le k$. Such a net remembers which sets it finally
       stays in, and these form a proper filter. Every proper filter arises in this way, and the net and the filter converge to the same points.
     opening: >-
-      Partial sums of a sum over an uncountable set have no first, second, third. But any two finite parts lie in a
+      Partial sums of a sum over an uncountable set begin with the empty sum, but no stage is the next one, and no sequence of stages gets beyond every other. Still any two finite parts lie in a
       common larger one, and that is enough to say "from some stage on".
     able:
-      - check that a set of stages is directed, and say what fails without a common later stage
+      - check that a set of stages is directed, and say what fails without a common upper bound, or without any stage
       - pass from a net to its filter and back
-      - show that a sequence has subnets that are not subsequences
+      - give a sequence with a subnet that is not a subsequence
     needs:
       opens/what-open-sets-keep: Convergence said with open sets only.
       opens/what-countable-lists-buy: When sequences do suffice, so that one knows what is being repaired.
-    atoms: [top.net.directed, top.net.proper, top.net.inward, top.net.recover, top.net.agree, top.compact.ultrafilter]
+    atoms: [top.net.directed, top.net.proper, top.net.inward, top.net.recover, top.net.agree]
     shows:
-      terms: [top.net.stages, top.net.filter, top.net.record, top.net.limits]
+      terms: [top.net.stages, top.net.filter, top.net.record, top.net.limits, top.net.subnet]
       proofs: [top.net.recover.proof, top.net.agree.proof]
-      refutes: [top.net.list, top.net.improper]
+      refutes: [top.net.list, top.net.improper, top.net.replay]
     leads:
       nearness/what-distances-say: With a distance sequences are enough, and there the convergent sequences determine the open sets.
+      subgroups/test: That any two stages have a common upper bound is just what two subgroups may lack. If neither contains the other, their union is no subgroup. In a nonempty family of subgroups where any two lie in a third, the union is one again.
     leaves:
       top.net.outward: The other half of the recovery, which holds without properness.
+      top.compact.ultrafilter: That every proper filter extends to an ultrafilter, and that ultrafilters decide compactness, belongs with compactness.
 
   - id: when-there-enough-opens-tell
     question: When are there enough opens to tell points apart?
@@ -125,32 +130,32 @@ readings:
     exists: dev.top.separation.compact.enough-opens
     answer: >-
       There is a ladder of answers. An open set may contain one of two points and not the other, or one may choose which, or
-      the two may lie in disjoint open sets. The last rules out a sequence with two limits, and makes compact sets closed. Points
-      and closed sets, and two closed sets, can be asked about in the same way, and compactness lifts a space up the ladder.
+      the two may lie in disjoint open sets. The last rules out a sequence with two limits, and makes compact sets closed. A closed set and a point outside it, and two disjoint closed sets, can be asked about in the same way. These are higher steps only if single points are closed. A compact space in which any two points lie in disjoint open sets has them all.
     opening: >-
-      In one space with two points the sequence $1, 1, 1, \dots$ converges to both. In the natural numbers, with the sets that leave out finitely
-      many as open sets, a sequence of different numbers converges to every number.
+      In one space with two points the sequence $1, 1, 1, \dots$ converges to both. In the natural numbers, with the empty set and the sets that leave out finitely many as open sets, a sequence of different numbers converges to every number.
     able:
       - place a space on the ladder, and refute the next rung for it
-      - separate a point from a compact set by choosing finitely many of many open sets
-      - prove that compact Hausdorff spaces separate closed sets
+      - separate, in a Hausdorff space, a compact set from a point outside it by choosing finitely many of many open sets
+      - prove that compact Hausdorff spaces separate disjoint closed sets
     needs:
       opens/what-open-sets-keep: Spaces that no distance describes.
     helps:
-      opens/what-replaces-sequences-when-sequences: Uniqueness of limits, said in full generality.
-    atoms: [top.sep.forget, top.sep.silence, top.sep.singletons, top.sep.finite, top.sep.compact, top.sep.closed, top.sep.zones-result, top.sep.point, top.sep.points]
+      opens/what-replaces-sequences-when-sequences: In a Hausdorff space a net, or a proper filter, has at most one limit.
+    atoms: [top.sep.forget, top.sep.silence, top.sep.singletons, top.sep.finite, top.sep.compact, top.sep.closed, top.sep.zones-result]
     shows:
       terms: [top.sep.pairs, top.sep.regions, top.sep.closed-set]
       proofs: [top.sep.compact.proof, top.sep.zones-result.proof]
       refutes: [top.sep.orient, top.sep.cofinite]
     leads:
-      nearness/what-distances-say: With a distance two points always have disjoint balls, so limits are unique without a further condition.
+      nearness/what-distances-say: With a distance two different points always have disjoint balls around them, so limits are unique without a further condition.
     leaves:
       top.sep.alarms-facts: Facts on finite sets, used without a word.
       top.sep.cut: Belongs with compactness.
       top.sep.teams: A step towards the separation of closed sets.
-      top.sep.normal: The same shrinking, for closed sets in place of points.
-      top.sep.reduce: One more step of the ladder, a line in the text.
+      top.sep.normal: The same shrinking, for closed sets in place of points. The text shows only the first half of `top.sep.zones-result`, that disjoint closed sets have disjoint open sets around them. The half on shrinking is not in the text yet.
+      top.sep.reduce: Not in the text yet. In a normal space in which single points are closed, separate $\{x\}$ from a closed set that does not contain $x$.
+      top.sep.point: Regularity as shrinking around a point is not in the text yet.
+      top.sep.points: Not in the text yet. In a regular space in which single points are closed, separate one of two different points from the closed set that consists of the other.
       top.sep.sensor-regular: Local compactness is met later.
       top.baire.puncture: Belongs with dense open sets.
       top.family.shrink: Local compactness is met later.

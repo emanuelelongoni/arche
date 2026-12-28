@@ -1,0 +1,80 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Two factors too many"'
+  claim: >-
+    The function sin(1/x) has no limit for x -> 0 on the real line. The function x^2 sin(1/x), with the value 0 at 0, is differentiable at every point of the line,
+    with the derivative 0 at 0. For z = iy with y > 0 one has |sin(1/z)| = (e^{1/y} - e^{-1/y})/2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare1/Sine.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare1.Sine.certificate
+    scope: "Two incompatible limiting sequences, differentiability everywhere with zero derivative at the origin, and exact growth on the positive imaginary axis."
+- id: m2
+  place: '"Large, but in order"'
+  claim: >-
+    Let f be holomorphic near a but for a, and let k >= 1 be the least whole number for which (z - a)^k f(z) is bounded near a. Then near a the function f is c_k/(z-a)^k
+    + ... + c_1/(z-a) + h(z) with h holomorphic near a, also at a, and c_k is not 0. Near a one has |f(z)| >= |c_k|/(2|z-a|^k).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare1/Poles.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare1.Poles.certificate
+    scope: "Minimal exponent among all naturals gives the full principal part, analytic remainder, nonzero top coefficient and punctured lower bound."
+- id: m3
+  place: '"Everywhere at once"'
+  claim: >-
+    For every complex c other than 0 and every r > 0 there are infinitely many z with 0 < |z| < r and e^{1/z} = c. The points with |e^{1/z}| = e^c, c a real number
+    other than 0, are the circle with the centre 1/(2c) and the radius 1/(2|c|) without the point 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare1/Circle.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare1.Circle.certificate
+    scope: "Every nonzero value occurs infinitely often in every punctured disk by unbounded logarithm branches. Exact circle equivalence for either sign of the real level."
+- id: m4
+  place: '"What a round trip costs"'
+  claim: >-
+    If p and q are holomorphic near a, q(a) = 0 and q'(a) is not 0, then the residue of p/q at a is p(a)/q'(a). The residue of e^z/z^3 at 0 is 1/2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare1/Poles.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare1.Poles.residues
+    scope: "Both residue formulas from Laurent coefficients, including possible cancellation in the quotient."
+- id: m5
+  place: '"An integral without integrating"'
+  claim: >-
+    The integral of 1/(2 + cos t) over 0 <= t <= 2 pi is 2 pi/sqrt 3.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare1/Series.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare1.Series.integral
+    scope: "Exact real interval integral by unit-circle partial fractions, with one pole inside and one outside."
+- id: m6
+  place: Problem "Why few points are enough"
+  claim: >-
+    Let q = -2 + sqrt 3. For real t, 1/(2 + cos t) is 1/sqrt 3 times the sum over all whole numbers k of q^{|k|} e^{ikt}. The average of 1/(2 + cos(2 pi j/n)) over
+    j = 0, ..., n-1 is (1 + q^n)/(sqrt 3 (1 - q^n)) for n >= 1. Its distance from 1/sqrt 3 is less than 10^-6 for n = 11 and larger for n = 10.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare1/Series.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare1.Series.certificate
+    scope: "Two-sided Fourier sum in HasSum form with the square root cleared, finite average for every positive n and strict accuracy bounds at ten and eleven."
+- id: m7
+  place: Problem "Coins of value one, two and three"
+  claim: >-
+    Let a_n be the number of triples (x, y, z) of whole numbers >= 0 with x + 2y + 3z = n. Then a_n = (n+3)^2/12 - 7/72 + (-1)^n/8 + (2/9) cos(2 pi n/3), and a_n
+    is the whole number nearest to (n+3)^2/12.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare1/Coins.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare1.Coins.certificate
+    scope: "Exact count of nonnegative triples by recurrence, with error at most four ninths and the nearest integer identity."
+- id: m8
+  place: 'The tool under "Everywhere at once", straight ways into 0'
+  claim: >-
+    Let u be a complex number with |u| = 1, and let t > 0 tend to 0. If Re u > 0, then |e^(1/(tu))| tends to infinity. If Re u < 0, then e^(1/(tu)) tends to 0.
+    If Re u = 0, then |e^(1/(tu))| = 1 for all t, and e^(1/(tu)) has no limit. If Re u > 0 and u is not 1, every direction of the plane occurs as the direction
+    of e^(1/(tu)) for arbitrarily small t. For z -> 0 the function sin(z)/z tends to 1, and |cos(z)/z^3| tends to infinity.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare3/Rays.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare3.Rays.certificate
+    scope: "All unit rays, with positive times tending to zero. Every unit direction is attained arbitrarily late on the indicated rotating rays, and the imaginary rays have no limit. Both trigonometric limits hold for arbitrary punctured complex approaches."

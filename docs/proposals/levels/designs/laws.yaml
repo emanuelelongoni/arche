@@ -11,7 +11,7 @@ readings:
     role: spine
     exists: dev.alg.laws.unique-reading.open-places
     answer: >-
-      Only the number of places of each symbol, if symbols are written before their arguments. Counting the places that are still open shows where each argument ends, so a term can be read in only one way and has one value. The values of all terms at some elements are exactly
+      Only the number of places of each symbol, if symbols are written before their arguments. Counting the places that are still open shows where each argument ends, so a term can be read in only one way. In a given algebra it then has one value for each insertion of elements for the variables. The values of all terms at some elements are exactly
       what these elements generate.
     opening: >-
       Someone types "plus, 2, times, 3, 4" into a calculator, without brackets, and gets $14$. Someone else types "times, plus, 2, 3, 4" and gets $20$. How does the machine know?
@@ -31,7 +31,7 @@ readings:
       examples: [alg.laws.eg-terms]
     note: >-
       Show the part "Terms and identities" of the definition, up to the evaluation, and the two readings of $2+3\cdot4$ before the proof. That there is at most one homomorphism with given values at the variables follows from alg.structures.homomorphisms (d). Picture: the two trees for $2+3\cdot4$, with values rising from the leaves, and below them the two words with a small staircase of the weights.
-      The first cut in the word is where the staircase first comes one step down. The page may use from elsewhere: words over an alphabet, induction on the length, and that a countable union of countable sets is countable.
+      If the first symbol has $n>0$ places, the staircase stands at $n-1$ after it. The first argument ends where it first reaches $n-2$, the second where it first reaches $n-3$, and so on down to $-1$. The page may use from elsewhere: words over an alphabet, induction on the length, and that a countable union of countable sets is countable.
 
   - id: what-a-law-survives
     question: Which statements pass from an algebra to its parts, images and products?
@@ -57,8 +57,9 @@ readings:
       examples: [alg.laws.false-implications.witness]
       refutes: [alg.laws.false-implications]
     leads:
-      varieties/which-names-help: Birkhoff's theorem says that nothing else survives all three. A class closed under them is described by identities.
+      varieties/which-names-help: Birkhoff's theorem says that a class of algebras of one kind is described by identities if it contains with its members all subalgebras, all images under homomorphisms and all products, the product of no factors included.
       truth/why-consistent-theory-have-model: 'Laws always have a model, for in the algebra with one element every law holds. With "not" one can write sentences that contradict each other. Then one must ask when there is a model, and the answer is: whenever no contradiction can be derived.'
+      ideal-points/what-is-seen-near-a-point: A statement with an "or" may hold in each factor and fail in the product, because each component may choose differently. In the same way it may hold in a ring near each point and fail in the ring. Near each of its two points $\mathbb{Z}/6$ is a field, and there $2$ or $3$ is zero. In $\mathbb Z/6$ itself $2 \cdot 3 = 0$ and neither is zero.
     note: >-
       Show from the definition the words identity, holds and variety. Problem: x.alg.laws.which-classes, which goes through seven familiar classes. The page may use the axioms of a field, a lattice (grp.order.lattice) and a monoid.
       Picture: the natural numbers folded onto two points, "none" and "some". The tempting argument lifts values, as for identities, and overlooks that two equal values may lift to different ones.
@@ -75,7 +76,7 @@ readings:
       - check whether a given algebra is free on given elements in a given class
       - write down the free monoid, commutative monoid, abelian group and semilattice on a set
       - prove that two free algebras on one set are isomorphic, by going there and back
-      - test an identity by looking at one algebra, the free one
+      - test an identity by looking at one algebra, the free one on the variables of the identity, with these variables inserted
     needs:
       laws/what-a-law-survives: Laws hold in subalgebras and products, which puts the free algebra into its class.
       structures/once-for-all: Terms are divided by a congruence.
@@ -87,7 +88,7 @@ readings:
     leads:
       uniqueness/why-products-unique-what-sense: A product is described by the maps into it, as a free algebra is by the maps out of it. So any two products of the same factors agree by exactly one isomorphism that respects the projections, and brackets do not matter.
     note: >-
-      Begin with words, multiplicities and sets, before the general construction. The page may use from elsewhere that a product of several factors in a monoid needs no brackets. Picture: the words in $a,b$ of length at most $3$, first as a tree, then folded onto the points of a grid, then folded onto the three points
+      Begin with words, multiplicities and sets, before the general construction. The nonempty words are the free semigroup, and the next two stages the free commutative semigroup and the free semilattice. For monoids add the empty word, which has multiplicity $0$ for every letter. If one keeps it at the last stage, the empty set is a fourth point. The page may use from elsewhere that a product of several factors in a monoid needs no brackets. Picture: the words in $a,b$ of length at most $3$, first as a tree, then folded onto the points of a grid, then folded onto the three points
       $\{a\}$, $\{b\}$, $\{a,b\}$. Say that a class without the needed closure may have no free algebra, as for fields.
 
   - id: count-the-generators
@@ -95,12 +96,12 @@ readings:
     role: tangent
     exists: dev.alg.laws.rank.one-equals-two
     answer: >-
-      Yes, if one member of the class is finite and has at least two elements: count the homomorphisms into it. Without such a member it can happen that the free algebras on one and on two elements are the same.
+      Yes, if one member of the class is finite and has at least two elements. For finitely many generators count the homomorphisms into it. For infinitely many compare two sets of free generators: each generator of one is made from finitely many of the other. Without such a member it can happen that the free algebras on one and on two elements are the same.
     opening: >-
       Take the free group on two letters and the free group on three. Both are infinite, and each can be found inside the other. How do you prove that they are different?
     able:
-      - recover the number of free generators by counting maps into a finite algebra
-      - explain why the count fails when all members of the class with at least two elements are infinite
+      - recover a finite number of free generators by counting maps into a finite algebra with at least two elements
+      - explain why the count of maps is not available when all members of the class with at least two elements are infinite
       - code pairs by single elements and write down the laws that this obeys
     needs:
       laws/nothing-equal-without-reason: Free algebras and their homomorphisms.
@@ -110,7 +111,7 @@ readings:
       examples: [alg.laws.false-rank.witness]
       refutes: [alg.laws.false-rank]
     note: >-
-      Answer the opening first: there are $4$ and $8$ homomorphisms to $\mathbb Z/2$. Only finite sets are needed for it. The case of infinite sets may be left to the end of the page; it uses that an infinite set $Y$ has as many elements as $Y\times Y$. That a free group on three letters sits inside one on two is only told here.
+      Answer the opening first: there are $4$ and $8$ homomorphisms to $\mathbb Z/2$. Only finite sets are needed for it. The case of infinite sets may be left to the end of the page. There counting maps is not enough. No free generator can be left out, since two maps into an algebra with at least two elements may differ at this one only. So the finite sets of generators of $Y$ that occur in the generators of $X$ cover $Y$, and the other way round. The count uses that an infinite set $Y$ has as many elements as $Y\times Y$. That a free group on three letters sits inside one on two is only told here.
       Picture for the refuted claim: a bijection from pairs of natural numbers to natural numbers, drawn as a path through the grid.
 
   - id: what-follows
@@ -136,6 +137,7 @@ readings:
       examples: [alg.laws.eg-derivation]
     leads:
       truth/why-consistent-theory-have-model: The same theorem for sentences with "and", "not" and "for all". There, too, a model is made from the written expressions.
+      dual/what-subspace-become-among-measurements: Linear equations $f(v) = 0$ have the same theorem. One follows from finitely many others exactly if it is a combination of them, and otherwise some vector satisfies the others and not this one. If the equations are given by finite rows of numbers, from a field in which one can calculate and compare, elimination decides between derivation and counterexample.
     note: >-
       Problem: x.alg.laws.follows. Its first part is the opening, and the page gives the answer with the two products of rock, scissors and paper. Show the example before the theorem. Picture: a chain of trees in which at each step one marked branch is exchanged for another. The page may use the laws of a lattice for the example.
 
@@ -144,7 +146,7 @@ readings:
     role: tangent
     exists: dev.alg.laws.boolean-operations.box-of-gates
     answer: >-
-      Those that are values of terms. With $n$ places they form the free algebra on $n$ elements of the laws of this one algebra. For zero and one a single operation gives everything, and minimum with maximum gives exactly the maps that respect the order and are not constant.
+      Those that are values of terms. With $n$ places they form the free algebra on $n$ elements in the class of all algebras that satisfy the laws of the given one. For zero and one a single operation gives every map with $n\ge1$ places, and minimum with maximum gives exactly those that respect the order and are not constant.
     opening: >-
       A box of parts holds only "and" gates and "or" gates, as many as you like. Can you build a "not"?
     able:
@@ -152,13 +154,14 @@ readings:
       - show that an operation cannot be composed from given ones by finding something that all composites respect
       - bound the size of a finitely generated algebra that has the laws of a finite one
     needs:
-      laws/nothing-equal-without-reason: The free algebra of a class, here of one algebra.
+      laws/nothing-equal-without-reason: The free algebra of a class, here of all algebras that satisfy the identities of one.
     atoms: [alg.laws.term-operations, alg.laws.boolean-operations]
     shows:
       terms: [alg.laws.clone]
       proofs: [alg.laws.term-operations.proof, alg.laws.boolean-operations.proof]
       examples: [alg.laws.eg-circuits]
     leads:
-      two-orders/operations-and-relations: Operations and what they respect answer each other. On a finite set each side can be found from the other.
+      two-orders/operations-and-relations: Operations and what they respect answer each other. On a finite set the operations that respect everything the gates respect are exactly those that can be composed from the gates, the projections included.
+      opens/what-maps-two-points-say: Give the two states of a lamp a topology in which only $\lbrace 1 \rbrace$, besides the empty set and the whole, is open. Give the positions of $n\ge1$ switches the topology of the product of $n$ such spaces. Then the machines built from "and" and "or" are the continuous maps from switch positions to lamp states, except the two constant ones.
     note: >-
       Begin with gates and leave the general theorem to the second half. The homomorphism theorem (alg.structures.first) is used in the proof. Picture: a circuit for "exclusive or" from the one operation $x\mid y$, and the cube $\{0,1\}^3$ with a map that respects the order, its ones coloured.

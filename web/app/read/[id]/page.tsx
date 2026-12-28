@@ -5,11 +5,13 @@ import { Moves } from "../../../components/AtWork";
 import { GatheredAtoms } from "../../../components/Gathered";
 import { Html } from "../../../components/Html";
 import { Reading } from "../../../components/Reading";
+import { Veil } from "../../../components/Veil";
 import { Header } from "../../../components/Mark";
 import { MemberLink, TieRow } from "../../../components/Members";
 import { Sheet } from "../../../components/Sheet";
 import { Way } from "../../../components/Way";
 import { developments, readingOf } from "../../../lib/developments";
+import { againOf } from "../../../lib/hands";
 import { gathered, nextOf, placeOf, type Member, plan as plans } from "../../../lib/inquiries";
 import { inline, md, plainText } from "../../../lib/render";
 import { movesIn } from "../../../lib/techniques";
@@ -73,7 +75,8 @@ export default async function Read({ params }: Props) {
           </div>
         )}
         {plan && <GatheredAtoms dev={plan} />}
-        {reading && <Reading blocks={reading.blocks} id={id} />}
+        <Veil />
+        {reading && <Reading blocks={reading.blocks} id={id} again={againOf(id)} sections={reading.sections} />}
         {dev && <Moves moves={movesIn(id)} />}
         {next && (
           <nav className="onward" aria-label="Where to go from here">

@@ -8,15 +8,17 @@
 
 A map whose fibres all have one size turns a hard count into an easy one, and later the evenness itself becomes the object of study.
 
-1. [Why is something counted the same number of times over every point?](groups.md#fibres) (Groups). A subgroup spreads over the group in equal pieces, and a map that respects an action has equal fibres.
-2. [How does one count things that a group confuses?](groups.md#orbit-counting) (Groups). The fibres are no longer equal, and the stabilisers say by how much.
-3. [What does elimination decide?](linear.md#elimination) (Linear algebra). The solutions of a linear system are a shifted copy of the kernel.
-4. [When does a ring come apart as a product, and how can one tell from inside?](rings.md#split-ring) (Rings). Every pair of remainders occurs equally often, or not at all.
-5. [How do the fields in between match the subgroups?](fields.md#galois) (Fields). The degree of an extension is the number of elements of its group.
-6. [Which spaces lie evenly over a given one?](topology.md#coverings) (Topology). The number of sheets is constant, and the group that permutes them is a fundamental group.
-7. [How does a map come apart into a base and a fibre?](topology.md#fibrations) (Topology). The fibres are equal only up to deformation, and a long sequence keeps the account.
-8. [How do primes behave in larger rings of numbers?](numbers.md#ideals) (Numbers). The sum of ramification times residue degree is the same over every prime.
-9. [In how many points do two curves meet?](geometry.md#bezout) (Geometry). Two curves meet in a constant number of points once multiplicity and infinity are counted.
+1. [What does it mean to count?](combinatorics.md#counting-means) (Combinatorics). Two sets are equally large when a map pairs them off, and a map with equal fibres turns a product into a count.
+2. [Why is something counted the same number of times over every point?](groups.md#fibres) (Groups). A subgroup spreads over the group in equal pieces, and a map that respects an action has equal fibres.
+3. [How does one count things that a group confuses?](groups.md#orbit-counting) (Groups). The fibres are no longer equal, and the stabilisers say by how much.
+4. [What can be added and scaled?](linear.md#adding-scaling) (Linear algebra). The solutions of a linear equation are one solution, shifted by all that the map sends to zero.
+5. [What does elimination decide?](linear.md#elimination) (Linear algebra). The solutions of a linear system are a shifted copy of the kernel.
+6. [When does a ring come apart as a product, and how can one tell from inside?](rings.md#split-ring) (Rings). Every pair of remainders occurs equally often, or not at all.
+7. [How do the fields in between match the subgroups?](fields.md#galois) (Fields). The degree of an extension is the number of elements of its group.
+8. [Which spaces lie evenly over a given one?](topology.md#coverings) (Topology). The number of sheets is constant, and the group that permutes them is a fundamental group.
+9. [How does a map come apart into a base and a fibre?](topology.md#fibrations) (Topology). The fibres are equal only up to deformation, and a long sequence keeps the account.
+10. [How do primes behave in larger rings of numbers?](numbers.md#ideals) (Numbers). The sum of ramification times residue degree is the same over every prime.
+11. [In how many points do two curves meet?](geometry.md#bezout) (Geometry). Two curves meet in a constant number of points once multiplicity and infinity are counted.
 
 ### What may be set equal to zero
 
@@ -24,13 +26,15 @@ A thing is made by imposing equations, and one map is forced through which every
 
 1. [When can the fibres themselves be multiplied, so that they form a group?](groups.md#quotient-group) (Groups). Only a normal subgroup may be set equal to one.
 2. [What does a homomorphism forget, and what does it keep?](groups.md#homs) (Groups). Every homomorphism is a quotient followed by an inclusion.
-3. [When an equation is imposed on a ring, which universal solution does it have, and what survives of the old ring?](rings.md#kill) (Rings). An ideal is what may be set equal to zero in a ring, and more dies than was asked.
-4. [What does a list of relations know about its group?](groups.md#presentations) (Groups). A group is made by relations alone, and it is hard to know what is left.
-5. [What does it cost to give a polynomial a root?](fields.md#adjoin) (Fields). A root is made by setting its polynomial equal to zero.
-6. [How is a new space made from old ones?](topology.md#gluing-spaces) (Topology). Points are set equal, and the open sets are forced.
-7. [How is something made by setting things equal?](categories.md#gluing-cats) (Category theory). The pattern itself, with the coequaliser as its one form.
-8. [What is gained by treating every ring as a space of functions?](geometry.md#schemes) (Geometry). The equation and its solutions become one object.
-9. [Which objects become the same over a larger field?](fields.md#descent) (Fields). The pieces and the gluing rule are given, and the whole is recovered.
+3. [What have groups, rings and lattices in common?](algebra.md#structures) (Algebras). For every kind of algebra, the relations by which one may divide are those that the operations respect.
+4. [When an equation is imposed on a ring, which universal solution does it have, and what survives of the old ring?](rings.md#kill) (Rings). An ideal is what may be set equal to zero in a ring, and more dies than was asked.
+5. [What does a list of relations know about its group?](groups.md#presentations) (Groups). A group is made by relations alone, and it is hard to know what is left.
+6. [What does it mean to satisfy a law?](algebra.md#laws) (Algebras). A free algebra satisfies only what the laws force, and every other algebra of its kind is a quotient of such a one.
+7. [What does it cost to give a polynomial a root?](fields.md#adjoin) (Fields). A root is made by setting its polynomial equal to zero.
+8. [How is a new space made from old ones?](topology.md#gluing-spaces) (Topology). Points are set equal, and the open sets are forced.
+9. [How is something made by setting things equal?](categories.md#gluing-cats) (Category theory). The pattern itself, with the coequaliser as its one form.
+10. [What is gained by treating every ring as a space of functions?](geometry.md#schemes) (Geometry). The equation and its solutions become one object.
+11. [Which objects become the same over a larger field?](fields.md#descent) (Fields). The pieces and the gluing rule are given, and the whole is recovered.
 
 ### Linear algebra without division
 
@@ -91,17 +95,21 @@ Replace an object by the maps out of it. Order is reversed, sometimes nothing is
 
 Come nearer and nearer, and be sure that something is there at the end.
 
-1. [What does it mean that the line has no gaps?](analysis.md#line-gaps) (Analysis). The line has no gaps.
-2. [When does repeating a step lead to a solution?](analysis.md#contraction) (Analysis). A step that shrinks distances leads to one point.
-3. [What can be solved in power series that could not be solved before?](rings.md#completion) (Rings). The same step solves equations in power series and modulo powers of a prime.
-4. [What is analysis when large powers of $p$ are small?](numbers.md#padic-analysis) (Numbers). Analysis where large powers of a prime are small.
-5. [What does compactness let one do?](topology.md#compact) (Topology). Something is there because finitely many conditions can always be met.
-6. [What does completeness force to exist?](topology.md#baire) (Topology). Something is there because almost everything is.
-7. [What does the finiteness of proofs force on infinite structures?](logic.md#compactness) (Logic and sets). The same argument for sentences instead of points.
-8. [What does an infinite extension know that its finite parts do not?](fields.md#infinite-galois) (Fields). A group known through its finite quotients.
-9. [When does a random walk forget where it began?](probability.md#chains) (Probability). A walk forgets where it began.
-10. [When is there a best function?](analysis.md#best-function) (Analysis). A minimum exists once the space of candidates is large enough.
-11. [What can it mean to solve an equation without differentiating?](analysis.md#distributions) (Analysis). Solve in a larger space first, and show afterwards that the solution was smooth.
+1. [How are the numbers made?](logic.md#numbers) (Logic and sets). The gaps between the fractions are filled once and for all.
+2. [What does it mean that the line has no gaps?](analysis.md#line-gaps) (Analysis). The line has no gaps.
+3. [What does it mean to be near?](analysis.md#nearness) (Analysis). Any space with a distance can be completed, by the same idea.
+4. [How is a number known from its approximations?](numbers.md#approximations) (Numbers). Digits to the left converge as well, when large powers of a prime count as small.
+5. [When does repeating a step lead to a solution?](analysis.md#contraction) (Analysis). A step that shrinks distances leads to one point.
+6. [What can be solved in power series that could not be solved before?](rings.md#completion) (Rings). The same step solves equations in power series and modulo powers of a prime.
+7. [What replaces a sequence?](topology.md#convergence) (Topology). Where sequences do not see enough, filters say what comes nearer.
+8. [What is analysis when large powers of $p$ are small?](numbers.md#padic-analysis) (Numbers). Analysis where large powers of a prime are small.
+9. [What does compactness let one do?](topology.md#compact) (Topology). Something is there because finitely many conditions can always be met.
+10. [What does completeness force to exist?](topology.md#baire) (Topology). Something is there because almost everything is.
+11. [What does the finiteness of proofs force on infinite structures?](logic.md#compactness) (Logic and sets). The same argument for sentences instead of points.
+12. [What does an infinite extension know that its finite parts do not?](fields.md#infinite-galois) (Fields). A group known through its finite quotients.
+13. [When does a random walk forget where it began?](probability.md#chains) (Probability). A walk forgets where it began.
+14. [When is there a best function?](analysis.md#best-function) (Analysis). A minimum exists once the space of candidates is large enough.
+15. [What can it mean to solve an equation without differentiating?](analysis.md#distributions) (Analysis). Solve in a larger space first, and show afterwards that the solution was smooth.
 
 ### Counting with signs
 
@@ -137,48 +145,54 @@ Few reflections generate everything, and the angles between the mirrors are the 
 
 The average of a set of things has every symmetry the set has, and some member is at least as good as the average.
 
-1. [How does one count things that a group confuses?](groups.md#orbit-counting) (Groups). The number of orbits is the average number of fixed points.
-2. [When does a linear action fall into pieces?](groups.md#complete-reducibility) (Groups). Averaging a projection makes it commute with the group.
-3. [Why does the trace remember the whole representation?](groups.md#characters) (Groups). The average of a character counts.
-4. [How can chance prove that a thing exists?](combinatorics.md#chance-exists) (Combinatorics). What is true on average is true of something.
-5. [When do averages settle down?](probability.md#averages-settle) (Probability). The average over trials approaches the average over chances.
-6. [When is a function recovered from its averages?](analysis.md#averages) (Analysis). A function is recovered from its averages over small balls.
-7. [When does the average over time equal the average over space?](dynamics.md#ergodic) (Dynamics). The average over time against the average over space.
-8. [Which infinite groups can be averaged over?](groups.md#amenable) (Groups). The groups over which one may average at all.
-9. [Why is a function of many chances almost constant?](probability.md#concentration) (Probability). Almost every member is close to the average.
-10. [Does tossing coins help a machine?](computation.md#coins-help) (Computation). A procedure that is right on average, and how to remove the average.
+1. [What is geometry before anyone has chosen an origin?](geometry.md#affine) (Geometry). A mean needs no origin, so every affine map keeps it. That alone makes the medians meet.
+2. [How does one count things that a group confuses?](groups.md#orbit-counting) (Groups). The number of orbits is the average number of fixed points.
+3. [When does a linear action fall into pieces?](groups.md#complete-reducibility) (Groups). Averaging a projection makes it commute with the group.
+4. [Why does the trace remember the whole representation?](groups.md#characters) (Groups). The average of a character counts.
+5. [How can chance prove that a thing exists?](combinatorics.md#chance-exists) (Combinatorics). What is true on average is true of something.
+6. [What does it mean that two events know nothing of each other?](probability.md#independence) (Probability). The means of a sum add up, whether or not the summands know of each other.
+7. [When do averages settle down?](probability.md#averages-settle) (Probability). The average over trials approaches the average over chances.
+8. [When is a function recovered from its averages?](analysis.md#averages) (Analysis). A function is recovered from its averages over small balls.
+9. [When does the average over time equal the average over space?](dynamics.md#ergodic) (Dynamics). The average over time against the average over space.
+10. [Which infinite groups can be averaged over?](groups.md#amenable) (Groups). The groups over which one may average at all.
+11. [Why is a function of many chances almost constant?](probability.md#concentration) (Probability). Almost every member is close to the average.
+12. [Does tossing coins help a machine?](computation.md#coins-help) (Computation). A procedure that is right on average, and how to remove the average.
 
 ### One step, repeated
 
 Understand a single step, repeat it, and ask what lasts.
 
 1. [What are the subgroups of a group with one generator?](groups.md#cyclic) (Groups). One element and its powers.
-2. [Which polynomial equations does an operator satisfy?](linear.md#annihilate) (Linear algebra). One operator and its powers.
-3. [What does a matrix with positive entries do in the long run?](linear.md#positive-matrices) (Linear algebra). One direction wins.
-4. [How well can a fraction imitate an irrational number?](numbers.md#continued) (Numbers). The Euclidean algorithm as a map of an interval.
-5. [What happens near a point that stays put?](dynamics.md#fixed) (Dynamics). What happens near a point that stays put.
-6. [When is a map of the circle a rotation in disguise?](dynamics.md#circle) (Dynamics). One number describes the whole motion.
-7. [How can a motion be written as a sequence of symbols?](dynamics.md#symbols) (Dynamics). The motion is written as a word.
-8. [Does a random walk return?](probability.md#walks) (Probability). The step is chosen by chance.
-9. [Must a system come back to where it started?](dynamics.md#return) (Dynamics). Almost every point comes back.
-10. [How does a simple family of maps pass from order to chaos?](dynamics.md#interval) (Dynamics). Order changes into chaos as one parameter grows.
-11. [What does iterating a quadratic polynomial draw?](dynamics.md#complex-dyn) (Dynamics). The same in the complex plane.
-12. [What survives when a regular motion is disturbed?](dynamics.md#small-divisors) (Dynamics). What survives when the step is disturbed.
+2. [What can happen when one step is repeated for ever?](dynamics.md#first-orbits) (Dynamics). On a finite set every point runs into a cycle, after a tail.
+3. [Which polynomial equations does an operator satisfy?](linear.md#annihilate) (Linear algebra). One operator and its powers.
+4. [What does a power series remember of a sequence?](combinatorics.md#series-memory) (Combinatorics). A fixed rule for the next term makes the power series a fraction.
+5. [What does a matrix with positive entries do in the long run?](linear.md#positive-matrices) (Linear algebra). One direction wins.
+6. [How well can a fraction imitate an irrational number?](numbers.md#continued) (Numbers). The Euclidean algorithm as a map of an interval.
+7. [What happens near a point that stays put?](dynamics.md#fixed) (Dynamics). What happens near a point that stays put.
+8. [When is a map of the circle a rotation in disguise?](dynamics.md#circle) (Dynamics). One number describes the whole motion.
+9. [How can a motion be written as a sequence of symbols?](dynamics.md#symbols) (Dynamics). The motion is written as a word.
+10. [Does a random walk return?](probability.md#walks) (Probability). The step is chosen by chance.
+11. [Must a system come back to where it started?](dynamics.md#return) (Dynamics). Almost every point comes back.
+12. [How does a simple family of maps pass from order to chaos?](dynamics.md#interval) (Dynamics). Order changes into chaos as one parameter grows.
+13. [What does iterating a quadratic polynomial draw?](dynamics.md#complex-dyn) (Dynamics). The same in the complex plane.
+14. [What survives when a regular motion is disturbed?](dynamics.md#small-divisors) (Dynamics). What survives when the step is disturbed.
 
 ### From places to the whole
 
 Look at one point, or one prime, at a time, and find out what the points together do not say.
 
-1. [How much of a finite group can be read off at one prime?](groups.md#sylow) (Groups). A finite group at one prime.
-2. [What does a single point know about its surroundings?](rings.md#local) (Rings). A ring at one point.
-3. [When does an equation of degree two have a rational solution?](numbers.md#hasse) (Numbers). A quadratic equation at every prime and over the reals.
-4. [How far can a function be continued beyond its power series?](analysis.md#continuation) (Analysis). A function known near one point.
-5. [What is a smooth space?](topology.md#manifolds) (Topology). A space known by its maps.
-6. [What stops local choices from agreeing everywhere?](topology.md#sheaves) (Topology). The rules by which local things may be glued.
-7. [What does a bound on curvature forbid?](geometry.md#riemannian) (Geometry). Curvature at each point restricts the whole space.
-8. [What is gained by treating every ring as a space of functions?](geometry.md#schemes) (Geometry). Rings glued as spaces are.
-9. [Can the abelian extensions of a local field be listed from within?](numbers.md#local-global) (Numbers). The abelian extensions of the field at one place.
-10. [What is gained by looking at all places at once?](numbers.md#adeles) (Numbers). All the places at once.
+1. [What does division with remainder decide?](numbers.md#division) (Numbers). What a remainder keeps, and how remainders for coprime moduli fit together.
+2. [How much of a finite group can be read off at one prime?](groups.md#sylow) (Groups). A finite group at one prime.
+3. [What does a single point know about its surroundings?](rings.md#local) (Rings). A ring at one point.
+4. [Which ideals behave like points?](rings.md#ideal-points) (Rings). A prime ideal behaves like a point, and one may look near it.
+5. [When does an equation of degree two have a rational solution?](numbers.md#hasse) (Numbers). A quadratic equation at every prime and over the reals.
+6. [How far can a function be continued beyond its power series?](analysis.md#continuation) (Analysis). A function known near one point.
+7. [What is a smooth space?](topology.md#manifolds) (Topology). A space known by its maps.
+8. [What stops local choices from agreeing everywhere?](topology.md#sheaves) (Topology). The rules by which local things may be glued.
+9. [What does a bound on curvature forbid?](geometry.md#riemannian) (Geometry). Curvature at each point restricts the whole space.
+10. [What is gained by treating every ring as a space of functions?](geometry.md#schemes) (Geometry). Rings glued as spaces are.
+11. [Can the abelian extensions of a local field be listed from within?](numbers.md#local-global) (Numbers). The abelian extensions of the field at one place.
+12. [What is gained by looking at all places at once?](numbers.md#adeles) (Numbers). All the places at once.
 
 ### The same transform
 
@@ -232,13 +246,29 @@ A best thing is known to be best when something else, on the other side, proves 
 12. [Who wins?](combinatorics.md#games) (Combinatorics). Two players with opposite aims.
 13. [How few measurements determine a sparse signal?](probability.md#sparse) (Probability). The simplest signal that fits.
 
+### Known by its maps
+
+Say what a thing is by the maps into it and out of it. Then it is known up to one renaming, and the same sentence can be said elsewhere.
+
+1. [What can be said with sets and maps alone?](logic.md#maps) (Logic and sets). A map can be undone exactly when it is one-to-one and reaches everything.
+2. [When is a group a product of two of its subgroups?](groups.md#direct) (Groups). A map into a product of groups is one map into each factor.
+3. [What can be added and scaled?](linear.md#adding-scaling) (Linear algebra). Linear maps keep addition and scaling, and what they send to zero says how much they forget.
+4. [What is a space when there is no distance?](topology.md#without-distance) (Topology). A topology is chosen so that the right maps are continuous.
+5. [What have groups, rings and lattices in common?](algebra.md#structures) (Algebras). A quotient is what every map that forgets enough must pass through.
+6. [How does a field fit into a larger one?](fields.md#places-for-a-field) (Fields). A field is studied through the ways in which it fits into a larger one.
+7. [What can be seen of a thing through its maps?](categories.md#through-maps) (Category theory). A thing is known, up to isomorphism, by all the maps into it.
+8. [When is a construction the same everywhere?](categories.md#same-everywhere) (Category theory). A construction that commutes with all maps made no choice.
+9. [What does it mean to be the best solution?](categories.md#best-solution) (Category theory). Such a thing is the best answer to a question, if there is a best one.
+10. [What do free groups, discrete spaces and function sets have in common?](categories.md#free-forget) (Category theory). The best answers for all objects together form a functor.
+11. [How is every set-valued functor glued from representable ones?](categories.md#yoneda-density) (Category theory). Nothing is lost when all maps are kept.
+
 ## The seven turns of the atlas
 
 A turn asks one question of everything. The atlas is then read from another root.
 
 ### By what acts
 
-*What acts on this, and what does it keep?* From [What does a group look like through its action on the cosets of a subgroup?](groups.md#coset-actions) through [How does one count things that a group confuses?](groups.md#orbit-counting), [What do the modules of a ring say about it, and how do they pass to another ring?](rings.md#modules-first), [Which lines and subspaces does an operator keep?](linear.md#invariant), [How do the fields in between match the subgroups?](fields.md#galois), [Which spaces lie evenly over a given one?](topology.md#coverings), [What can be done to the plane without changing any distance?](geometry.md#plane-motions), [What stays constant while everything moves?](physics.md#conserved), [When does the average over time equal the average over space?](dynamics.md#ergodic), [What does a group look like from the tree it acts on?](groups.md#trees).
+*What acts on this, and what does it keep?* From [What does a group look like through its action on the cosets of a subgroup?](groups.md#coset-actions) through [How does one count things that a group confuses?](groups.md#orbit-counting), [What is a ring, seen through what it acts on?](rings.md#ring-actions), [What do the modules of a ring say about it, and how do they pass to another ring?](rings.md#modules-first), [Which lines and subspaces does an operator keep?](linear.md#invariant), [How do the fields in between match the subgroups?](fields.md#galois), [Which spaces lie evenly over a given one?](topology.md#coverings), [What can be done to the plane without changing any distance?](geometry.md#plane-motions), [What stays constant while everything moves?](physics.md#conserved), [When does the average over time equal the average over space?](dynamics.md#ergodic), [What does a group look like from the tree it acts on?](groups.md#trees).
 
 ### By what is reversed
 

@@ -1,0 +1,56 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: zero-finder
+  title: A machine that finds zeros
+  question: |-
+    Write a program that finds all zeros of a polynomial in a square, by counting only. The polynomial is not $0$ everywhere.
+
+    1. Go round the square in small steps and add up the changes of the angle of $p(z)$. When is a step too large? Let $z$ and $w$ be two neighbouring points of the path. Find a condition that can be checked with a bound for $|p'|$, and that makes sure that the program follows the angle correctly between them.
+    2. The result of the count is a whole number. How exactly must the computer calculate, so that nothing can go wrong? What happens if there is a zero on the edge, and what if there is one very close to it? When must the program say that it does not know?
+    3. Suppose now that there is no zero on the edge of the first square, and that the count has found some inside. Cut the square into four parts and count again. But a zero may lie on a cut. So let the program try several places for each of the two cuts, all in the middle third, and let the parts be rectangles. How many places are enough for a polynomial of degree $d$, wherever its zeros are? Prove that with so many places the program finds good cuts, if it tries all pairs of places by turns and calculates more and more exactly, and that in the end it finds every zero as exactly as one likes. What does it say about a zero of order $2$, and can it tell such a zero from two zeros that are very close?
+    4. Let the program work on $z^5 - z - 1$ and on a polynomial of degree $20$ of your choice. Predict one of its answers without the machine, by finding the term that wins on a circle.
+    5. What changes if $p$ is replaced by $e^z - 3z$, or by a quotient with poles?
+  good:
+    - "The condition on the steps is proved and not only tried, and the program checks it."
+    - "It is said what the program does if a zero lies on an edge."
+    - "The counts of the four parts have the sum of the whole, and the program uses this as a test."
+    - "The predicted answer is proved with a comparison on a circle."
+  note: |-
+    If $|p(w) - p(z)| < |p(z)|$ for all $w$ on a piece of the path, then $\frac{p(w)}{p(z)}$ stays on one side of the plane.
+  why: |-
+    *A whole number forgives mistakes.* An integral that can only be whole has to be known only up to an error less than one half. This makes a calculation with rounding into a proof.
+- id: scribble
+  title: The numbers of a scribble
+  question: |-
+    Draw a closed curve that crosses itself several times, without lifting the pen, and give it a direction. It may not run along the same piece twice, and at each crossing exactly two pieces cut through each other. It cuts the plane into regions. Two regions are neighbours if a piece of the curve lies between them. To meet in a point is not enough. Write into each region how often the curve goes round its points.
+
+    1. How do the numbers of two neighbouring regions differ? State a rule and prove it for curves made of finitely many straight pieces. Then number a difficult scribble without following the curve.
+    2. Show that the regions can be coloured with two colours, so that neighbours are different.
+    3. Calculate $\frac1{2i}\int\bar z\,dz$ round a triangle, and then round any closed curve made of straight pieces. What do the numbers of the regions have to do with it?
+    4. Now take a drawing made of finitely many straight pieces that meet only at their ends, however many at one point. Suppose that every region has got a whole number and the outside has got $0$. One wants closed curves that run along each piece exactly once, and nowhere else, and that together have these numbers. For which numberings are there such curves? How many does one need at least?
+    5. Let $f$ be a polynomial, and let the curve be the image under $f$ of a circle that is run through once, counterclockwise. Which numbers cannot occur?
+  good:
+    - "The rule says which side has the larger number, for a given direction."
+    - "In the third part the areas count with a sign and with a multiplicity, and there is an example in which the result is $0$."
+    - "In the fourth part there is an example that needs two curves."
+    - "The last answer is proved by counting solutions of $f(z) = w$."
+  why: |-
+    *One number for each region.* The integral that counts turns is constant in each region, and changes by one where one crosses a piece that is run through once. So a drawing carries all the information.
+- id: which-path
+  title: Which path?
+  question: |-
+    Make a guide for people who want to calculate integrals by residues.
+
+    1. Collect at least eight integrals and sums, among them $\int_{-\infty}^\infty\frac{dx}{(1 + x^2)^2}$, $\int_0^{2\pi}\frac{dt}{5 + 3\sin t}$, $\int_{-\infty}^\infty\frac{x\sin x}{1 + x^2}\,dx$ and $\int_0^\infty\frac{\ln x}{1 + x^2}\,dx$. Find some of them yourself.
+    2. For each one choose a function and a path. Prove what happens to the part of the path that is not wanted.
+    3. Check each result by a second way: by a rough size, by a machine, or by another calculation.
+    4. Order your collection. Which question should one ask first, so that the path almost chooses itself?
+    5. Find an integral for which none of your paths works. Say where each of them fails.
+  good:
+    - "For each integral it is said why it converges, and in which sense."
+    - "No limit of a path is taken without a bound."
+    - "Every result has passed a second test, and the test is described."
+    - "The guide begins with a property of the integrand, not with a name of a method."
+  note: |-
+    For the logarithm compare the values on the two halves of the line. If you integrate over the whole line, you have to go round $0$.
+  why: |-
+    *The way back decides.* One knows the sum of the residues at once. What has to be found is a path whose unwanted part is free, or costs a known multiple of what one wants.

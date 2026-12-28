@@ -3,7 +3,7 @@ kind: solution
 cluster: top-compact
 status: draft
 title: Follow a point that is missed
-gist: The orbit of a point outside the image consists of points that keep a fixed distance.
+gist: If the image is closed, any two iterates of a missed point are at least some fixed $\delta>0$ apart.
 body: |-
   *The answer*
 
@@ -33,5 +33,5 @@ steps:
 lean:
   path: lean/Arche/Lessons/CompactSpaces/Isometry.lean
   declaration: Arche.Lessons.CompactSpaces.Isometry.solution
-  scope: A missed point generates a uniformly separated orbit by cancellation of iterates. Translation by one on
+  scope: In a compact space the image is closed, so a missed point would generate a uniformly separated orbit, by cancellation of iterates. Translation by one on
     the nonnegative ray witnesses failure and hence noncompactness.

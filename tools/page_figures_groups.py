@@ -291,3 +291,163 @@ with Fig("onestays", 170) as f:
             f.arrow(*pts[j], *pts[(j + 1) % 3], bend=-12, cut=(9, 9))
         for x, y in pts:
             f.dot(x, y, "c", 6)
+
+# ---- generated subgroup ----
+KNIGHT = [(s * a, t * b) for a, b in ((1, 2), (2, 1)) for s in (1, -1) for t in (1, -1)]
+CAMEL = [(s * a, t * b) for a, b in ((1, 3), (3, 1)) for s in (1, -1) for t in (1, -1)]
+
+
+def fewest(moves, most):
+    """The squares reached from (0, 0) in at most `most` moves, each with the smallest number of moves."""
+    found, last = {(0, 0): 0}, [(0, 0)]
+    for k in range(1, most + 1):
+        last = [z for z in {(x + a, y + b) for x, y in last for a, b in moves} if z not in found]
+        found.update((z, k) for z in last)
+    return found
+
+
+def board(f, n, size, top):
+    """A board with 2n + 1 squares a side; gives the centre of the square (x, y)."""
+    left = (256 - (2 * n + 1) * size) / 2
+    for i in range(2 * n + 1):
+        for j in range(2 * n + 1):
+            f.box(left + i * size, top + j * size, size, size, "wash" if (i + j) % 2 == 0 else "h", 0)
+    return lambda x, y: (left + (x + n + .5) * size, top + (n - y + .5) * size)
+
+
+with Fig("knightsteps", 254) as f:
+    at, steps = board(f, 3, 35, 4), fewest(KNIGHT, 5)
+    for x in range(-3, 4):
+        for y in range(-3, 4):
+            u, v = at(x, y)
+            f.text(u, v + 5, str(steps[x, y]))
+    u, v = at(0, 0)
+    square(f, u, v, 16)
+
+with Fig("camelboard", 256) as f:
+    at, steps = board(f, 4, 27, 6), fewest(CAMEL, 6)
+    for x in range(-4, 5):
+        for y in range(-4, 5):
+            if (x, y) in steps:
+                assert (x + y) % 2 == 0
+                f.dot(*at(x, y), "a" if (x, y) == (0, 0) else "c", 6 if (x, y) == (0, 0) else 4)
+            else:
+                assert (x + y) % 2
+    for m in CAMEL:
+        f.arrow(*at(0, 0), *at(*m), cut=(8, 7))
+
+with Fig("fences", 190) as f:
+    f.raw('<ellipse class="wash" cx="128" cy="96" rx="52" ry="38"/>')
+    for x, y, rx, ry in ((98, 96, 88, 62), (158, 96, 88, 62), (128, 96, 118, 88)):
+        f.raw(f'<ellipse class="l" cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="none"/>')
+    f.raw('<ellipse class="l" cx="128" cy="96" rx="52" ry="38" fill="none"/>')
+    for x, y in ((106, 88), (146, 80), (134, 112)):
+        f.dot(x, y, "a", 5)
+
+# ---- sign of a permutation ----
+def strings(f, x, y, word, n=5, dx=22, dy=22, k="a"):
+    """n strings that run down; the i-th letter w of the word crosses the strings at the places w and w + 1.
+
+    Gives the row of the ends: string i, from the left above, ends at the place ends[i]."""
+    place = list(range(n))
+    d = [f"M{x + dx * i} {y}" for i in range(n)]
+    for s, w in enumerate(word):
+        for i in range(n):
+            q = {w: w + 1, w + 1: w}.get(place[i], place[i])
+            u, v, a, b = x + dx * place[i], x + dx * q, y + dy * s, y + dy * (s + 1)
+            d[i] += f"C{u} {a + dy / 2:g} {v} {b - dy / 2:g} {v} {b}"
+            place[i] = q
+    for p in d:
+        f.path(p)
+    for i in range(n):
+        f.dot(x + dx * i, y, k, 4)
+        f.dot(x + dx * i, y + dy * len(word), k, 4)
+    return place
+
+
+def reversed_pairs(row):
+    return sum(row[i] > row[j] for j in range(len(row)) for i in range(j))
+
+
+with Fig("strings", 182) as f:
+    three, seven = (1, 0, 3), (3, 1, 2, 2, 0, 1, 1)
+    left = strings(f, 14, 14, three, dy=154 / 3)
+    right = strings(f, 154, 14, seven)
+    assert left == right and reversed_pairs(left) == 3
+
+with Fig("stacked", 206) as f:
+    first, second = (0, 2, 1), (3, 2, 0)
+    t = strings(f, 84, 12, first, dy=30)
+    s = strings(f, 84, 102, second, dy=30)
+    f.line(66, 102, 190, 102, "h")
+    f.text(40, 62, "_τ_")
+    f.text(40, 152, "_σ_")
+    f.path("M202 14C210 14 210 14 210 24V92C210 102 210 102 218 102C210 102 210 102 210 112V182C210 192 210 192 202 192")
+    f.text(234, 107, "_στ_")
+    assert (reversed_pairs([s[i] for i in t]) - reversed_pairs(s) - reversed_pairs(t)) % 2 == 0
+
+
+def ring(f, x, y, r, n, k="a", start=0.0, names=()):
+    """A cycle of n things, drawn as a circle of arrows."""
+    pts = [(x + r * math.sin(2 * math.pi * (i / n + start)), y - r * math.cos(2 * math.pi * (i / n + start))) for i in range(n)]
+    if n == 1:
+        pts = [(x, y)]
+        f.loop(x, y - 7)
+    for i in range(n if n > 1 else 0):
+        f.arrow(*pts[i], *pts[(i + 1) % n], bend=-r * .32 if n > 2 else -14, cut=(9, 9))
+    for i, (u, v) in enumerate(pts):
+        f.dot(u, v, k if i >= len(names) or not names[i] else "b", 5.5)
+        if i < len(names) and names[i]:
+            f.text(u + (u - x) / r * 15, v + (v - y) / r * 15 + 4, f"_{names[i]}_")
+
+
+with Fig("sevenseats", 116) as f:
+    ring(f, 58, 58, 40, 4)
+    ring(f, 160, 58, 26, 2)
+    ring(f, 226, 62, 0, 1)
+
+with Fig("cutjoin", 156) as f:
+    ring(f, 62, 78, 42, 6, names=("a", "", "", "b"))
+    f.arrow(116, 66, 150, 66, bend=-8, cut=(0, 0))
+    f.arrow(150, 90, 116, 90, bend=-8, cut=(0, 0))
+    ring(f, 208, 46, 21, 3, names=("a",))
+    ring(f, 208, 110, 21, 3, start=.5, names=("b",))
+
+# ---- Sylow's conjugacy theorem ----
+def mirrors(f, x, y, r, n, which, turn=0.0, long=1.28):
+    """A regular polygon with n corners, one of them above, and the mirrors i in `which`; mirror i makes the angle
+    i * 180 / n degrees with the vertical. For even n the even ones go through corners, the odd ones through sides."""
+    c = [(x + r * math.sin(2 * math.pi * (i / n + turn)), y - r * math.cos(2 * math.pi * (i / n + turn))) for i in range(n)]
+    for i in which:
+        u, v = long * r * math.sin(math.pi * i / n), long * r * math.cos(math.pi * i / n)
+        f.path(f"M{x - u:.1f} {y + v:.1f}L{x + u:.1f} {y - v:.1f}", "l", DASH if n % 2 == 0 and i % 2 else "")
+    f.path("M" + "L".join(f"{a:.1f} {b:.1f}" for a, b in c) + "Z", "l", ' stroke-width="2.4"')
+
+
+with Fig("mirrorkinds", 126) as f:
+    mirrors(f, 62, 64, 44, 5, range(5))
+    mirrors(f, 192, 62, 44, 6, range(6))
+
+with Fig("crosses", 98) as f:
+    for i in range(3):
+        mirrors(f, 42 + 86 * i, 49, 30, 6, (i, i + 3), long=1.4)
+        assert (i + 2) % 3 != i                      # a turn by 60 degrees sends mirror i to mirror i + 2
+
+with Fig("fixedcoset", 122) as f:
+    import itertools as it
+
+    def d6(a, b):                                    # (turn, mirror?) as x -> turn + x or turn - x, modulo 6
+        return ((a[0] + (-b[0] if a[1] else b[0])) % 6, a[1] ^ b[1])
+    D6 = list(it.product(range(6), (0, 1)))
+    S, T = [[(0, 0), (3, 0), (j, 1), (j + 3, 1)] for j in (0, 1)]
+    cosets = sorted({frozenset(d6(g, s) for s in S) for g in D6}, key=lambda c: (frozenset(S) != c, sorted(c)))
+    stays = [all(frozenset(d6(t, g) for g in c) == c for t in T) for c in cosets]
+    assert len(cosets) == 3 and stays.count(True) == 1 and not stays[0]
+    for x, name in zip((44, 128, 212), ("_S_", "_hS_", "_gS_")):
+        f.box(x - 32, 48, 64, 44, r=14)
+        for k in range(4):
+            f.dot(x - 18 + 12 * k, 70, "a" if name == "_gS_" else "c", 4)
+        f.text(x, 114, name)
+    f.arrow(44, 48, 128, 48, bend=-22, cut=(3, 3))
+    f.arrow(128, 48, 44, 48, bend=22, cut=(3, 3))
+    f.loop(212, 48)

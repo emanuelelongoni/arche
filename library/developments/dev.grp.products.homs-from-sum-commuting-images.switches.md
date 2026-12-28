@@ -11,6 +11,7 @@ assumes:
   - {atom: grp.products.homs-out-of-product, capability: apply}
   - {atom: grp.homs.kernel-normal, capability: apply}
   - {atom: grp.cosets.quotient-group, capability: apply}
+mathematics: dev.grp.products.homs-from-sum-commuting-images.switches/mathematics.yaml
 ---
 
 There is a row of switches, numbered $1, 2, 3, \ldots$ without end. At the beginning all of them are off. You may flip as many as you like, one after the other, but at some time you must stop. [Which states][^row] of the row can you reach?
@@ -100,7 +101,7 @@ If $K$ is abelian, the images always commute.
 
 ## What the factors cannot see
 
-If infinitely many of the $G_i$ have more than one element, the product has more elements than those that the factors generate. So what does a homomorphism do on the rest?
+If infinitely many of the $G_i$ have more than one element, the product contains elements outside the subgroup that the factors generate. Choose an entry other than $e$ in each of these $G_i$, and $e$ at all other places. This sequence differs from the identity in infinitely many places. So what does a homomorphism do on the rest?
 
 :::pause
 Find a homomorphism out of the group $P$ of all states that sends every state with exactly one switch on to the identity, but not all of $P$.
@@ -118,7 +119,9 @@ The same works for all groups $G_i$ of which infinitely many have more than one 
 
 ::drills unseen
 
-So the two halves of what we knew for two factors part ways. The product keeps what we knew of maps into it, and the direct sum what we knew of maps out of it. For finitely many factors both groups are the same, and this is why one does not see there that two different things are at work.
+So the two halves of what we knew for two factors part ways. The product keeps what we knew of maps into it, and the direct sum what we knew of [maps out of it][^elsewhere]. For finitely many factors both groups are the same, and this is why one does not see there that two different things are at work.
+
+[^elsewhere]: Nearness heals the break. For every $n$, let the sequences that agree with a given one in all of the first $n$ places form a neighbourhood of it. Keep the first $n$ entries of a sequence and replace all others by $e$. As $n$ grows, these elements of the direct sum have the sequence as [their limit](/read/dev.top.built.product-map.all-coordinates). So a *continuous* homomorphism into a group with unique limits is known from the factors.
 
 :::recall guess
 Did you give each group the right task? What decided it?

@@ -160,3 +160,12 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: The note that leads elsewhere
+  claim: Let f be a real polynomial, a a real number and n >= 0. The remainder of f on division by (x - a)^(n+1) is the sum over k from 0 to n of f^(k)(a)/k!
+    times (x - a)^k. For n = 0 it is the constant f(a).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaDerivTaylorWanderingCentre1/Remainder.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre1.Remainder.certificate
+    scope: "For every real polynomial, real centre and natural n, division by the stated monic power leaves exactly the Taylor sum through degree n. Includes the constant remainder at n = 0."

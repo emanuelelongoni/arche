@@ -26,7 +26,9 @@ theorem certificate {x y z s : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
     exact q
   rcases alternative hx (by linarith) hs a with u|u
   · rcases alternative hy (by linarith) hs b with v|v
-    · exact Or.inr (Or.inr ⟨by linarith,u,v⟩)
+    · rcases alternative hz (by linarith) hs c with w|w
+      · linarith [pi_pos]
+      exact Or.inr (Or.inr ⟨w,u,v⟩)
     · exact Or.inr (Or.inl ⟨v,u,by linarith⟩)
   · exact Or.inl ⟨u,by linarith,by linarith⟩
 

@@ -103,11 +103,12 @@ lemma limits :
     have hr := Real.tendsto_sqrt_atTop.comp (tendsto_atTop_mono
       (show (fun n : ℝ => n^3 * (1-cos (π/n)) * (n^3 * (1-cos (π/n)))) ≤
         (fun n : ℝ => 1 + (n^3)^2*(1-cos (π/n))^2) from
-        fun n => by rw [← sq, mul_pow]; exact le_add_of_nonneg_left zero_le_one) hl)
+        fun n => by dsimp only; rw [← sq, mul_pow]; exact le_add_of_nonneg_left zero_le_one) hl)
     refine (((chord π pi_pos).const_mul 2).pos_mul_atTop (by positivity) hr).congr fun n => ?_
     rw [area, ← mul_assoc]
     rfl
 
+set_option maxHeartbeats 600000 in
 theorem certificate :
     Rounded (area 10 10) 6.88 0.01 ∧
     Rounded (area 20 20) 6.44 0.01 ∧
@@ -123,7 +124,14 @@ theorem certificate :
     Tendsto (fun n : ℕ => area n ((n:ℝ)^3)) atTop atTop := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, limits.1.comp tendsto_natCast_atTop_atTop,
     limits.2.1.comp tendsto_natCast_atTop_atTop, limits.2.2.comp tendsto_natCast_atTop_atTop⟩
-  all_goals first | apply rounded ten | apply rounded twenty | apply rounded forty
-  all_goals norm_num
+  · apply rounded ten <;> norm_num
+  · apply rounded twenty <;> norm_num
+  · apply rounded forty <;> norm_num
+  · apply rounded ten <;> norm_num
+  · apply rounded twenty <;> norm_num
+  · apply rounded forty <;> norm_num
+  · apply rounded ten <;> norm_num
+  · apply rounded twenty <;> norm_num
+  · apply rounded forty <;> norm_num
 
 end Arche.Lessons.Astra.ClaimsDevAnaPiecesMeshPaperLantern1.Table

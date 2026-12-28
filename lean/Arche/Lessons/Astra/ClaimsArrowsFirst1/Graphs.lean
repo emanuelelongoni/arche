@@ -279,7 +279,7 @@ abbrev ImageFiber (G : SimpleGraph X) (T : SimpleGraph Y) (s : Set Y) :=
 
 def restrictImage (G : SimpleGraph X) (T : SimpleGraph Y) (s : Set Y)
     (f : ImageFiber G T s) : Onto G (T.induce s) :=
-  ⟨⟨fun x => ⟨f.val x, by rw [← f.property]; exact Set.mem_range_self x⟩,
+  ⟨⟨fun x => ⟨f.val x, f.property.le (Set.mem_range_self x)⟩,
     fun h => f.val.map_rel' h⟩,by
       intro y
       obtain ⟨x,h⟩ := (show y.val ∈ Set.range f.val by rw [f.property]; exact y.property)
@@ -314,7 +314,11 @@ lemma smallerSet [Finite X] (s : Set X) (hs : s ≠ Set.univ) : Nat.card s < Nat
   rw [Nat.card_eq_fintype_card,Nat.card_eq_fintype_card] at h
   have b := (Fintype.bijective_iff_injective_and_card (Subtype.val : s → X)).mpr
     ⟨Subtype.val_injective,h⟩
-  exact hs (Set.range_subtype.symm.trans (Set.range_eq_univ.mpr b.2))
+  apply hs
+  apply Set.eq_univ_of_forall
+  intro x
+  obtain ⟨y,rfl⟩ := b.2 x
+  exact y.property
 
 lemma byImage [Finite X] [Finite Y] (G : SimpleGraph X) (T : SimpleGraph Y)
     [Fintype (Set Y)] :

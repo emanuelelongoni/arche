@@ -104,11 +104,12 @@ piles:
     options:
     - $G$ is not defined
     - $G$ is not continuous
-    - one does not know that $G'(x) = F'(x)$ at every point
+    - the theorem about the slope of $G$ no longer gives $G'(x) = F'(x)$ at every point
     - a function with the slope $0$ everywhere need not be constant
     answer: 2
-    explanation: Where $F'$ jumps back and forth, $G(x) = \int_a^x F'$ still exists and is continuous. But one no longer
-      knows that its slope at this point is $F'(x)$. If one knew it, the rest would go through.
+    explanation: Where $F'$ jumps back and forth, $G(x) = \int_a^x F'$ still exists and is continuous. But
+      the theorem about its slope asks for continuity at this point, so this proof stops here. The other proof does not need
+      it, and shows afterwards that $G$ has the slope $F'(x)$ all the same.
     lean:
       status: open
       scope: To be written.

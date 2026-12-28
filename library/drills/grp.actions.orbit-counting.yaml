@@ -99,8 +99,9 @@ piles:
       belief: A proof with matrices works over every field.}
     form: choice
     many: true
-    question: A group with two elements acts on a finite set. Somebody wants to carry out the proofs with numbers from the
-      field with two elements in place of the rational numbers. Which proofs break down?
+    question: A group with two elements acts on a finite set. All counts and
+      their quotients stay ordinary numbers. But wherever a proof uses matrices, somebody takes their entries from the field
+      with two elements in place of the rational numbers. Which proofs break down?
     options:
     - a share for each point
     - on the diagonal
@@ -109,8 +110,8 @@ piles:
     answer:
     - 1
     - 2
-    explanation: The average $P$ divides by $|G| = 2$, and in this field $2 = 0$. The proofs that count pairs never leave
-      the whole numbers and their quotients. They do not care which field somebody has in mind.
+    explanation: The average $P$ divides by $|G| = 2$, and in this field $2 = 0$. The other two proofs
+      use no matrices, so nothing changes for them.
     lean:
       status: open
       scope: To be written.

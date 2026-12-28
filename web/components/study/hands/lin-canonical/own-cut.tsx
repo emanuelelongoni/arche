@@ -11,7 +11,7 @@ import "./own-cut.css";
 
 const GIVEN: { name: string; d: P2; e: P2; v: P2 }[] = [
   { name: "two lines", d: [2, 1], e: [-1, 1], v: [2, 4] },
-  { name: "nearly one line", d: [3, 1], e: [4, 1], v: [1, 1] },
+  { name: "nearly one line", d: [2, 1], e: [3, 1], v: [1, 1] },
   { name: "one line", d: [2, 1], e: [4, 2], v: [1, 3] },
   { name: "v on a line", d: [2, 1], e: [-1, 1], v: [4, 2] },
 ];

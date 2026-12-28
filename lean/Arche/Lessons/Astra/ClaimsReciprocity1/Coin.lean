@@ -18,6 +18,7 @@ private theorem sign_eq [NeZero n] (a : (ZMod n)ˣ) (z : ℤ)
   apply jacobiSym.mod_left'
   rw [← ZMod.intCast_eq_intCast_iff', Int.cast_natCast, ZMod.natCast_zmod_val, e]
 
+/-- Multiplication by one witness injects the passing units into the failing units. -/
 theorem half [NeZero n] (b : (ZMod n)ˣ) (hb : ¬ passes b) :
     Fintype.card (ZMod n)ˣ ≤ 2 * (univ.filter fun a : (ZMod n)ˣ => ¬ passes a).card := by
   classical
@@ -40,6 +41,8 @@ theorem half [NeZero n] (b : (ZMod n)ˣ) (hb : ¬ passes b) :
   rw [card_univ] at eq
   omega
 
+-- If p also divides m, then m² vanishes modulo n. Squaring a passing
+-- equality for 1+m would force p to divide n−1.
 private theorem repeated {p m : ℕ} (e : n = p*m) (hp : p.Prime) (hm : 0 < m)
     (d : p ∣ m) (odd : Odd n) : ∃ a : (ZMod n)ˣ, ¬ passes a := by
   have hn : 0 < n := by rw [e]; exact Nat.mul_pos hp.pos hm
@@ -74,11 +77,13 @@ private theorem repeated {p m : ℕ} (e : n = p*m) (hp : p.Prime) (hm : 0 < m)
   rw [← e,show n-(n-1)=1 by omega] at both
   exact hp.not_dvd_one both
 
+-- A nonsquare modulo p and 1 modulo m have Jacobi product −1,
+-- whereas the tested power reduces to 1 modulo m.
 private theorem simple [NeZero n] {p m : ℕ} (e : n = p*m) (hp : p.Prime)
     (hp2 : p ≠ 2) (hm : 2 < m) (cop : p.Coprime m) :
     ∃ a : (ZMod n)ˣ, ¬ passes a := by
   have : Fact p.Prime := ⟨hp⟩
-  obtain ⟨b,hb⟩ := FiniteField.exists_nonsquare (F := ZMod p) (by simpa using hp2)
+  obtain ⟨b,hb⟩ := FiniteField.exists_nonsquare (F := ZMod p) (by rwa [ringChar.eq (ZMod p) p])
   obtain ⟨k,hk,hk'⟩ := Nat.chineseRemainder cop b.val 1
   have kp : (k : ZMod p) = b := by
     simpa using (ZMod.natCast_eq_natCast_iff _ _ _).mpr hk
@@ -108,7 +113,7 @@ private theorem simple [NeZero n] {p m : ℕ} (e : n = p*m) (hp : p.Prime)
   have z : ((2:ℕ) : ZMod m) = 0 := by
     rw [Nat.cast_ofNat,show (2 : ZMod m) = 1+1 by norm_num]
     exact eq_neg_iff_add_eq_zero.mp h
-  exact hm.not_ge (Nat.le_of_dvd (by decide) (ZMod.natCast_eq_zero_iff.mp z))
+  exact hm.not_ge (Nat.le_of_dvd (by decide) ((ZMod.natCast_eq_zero_iff 2 m).mp z))
 
 theorem witness (hn : 1 < n) (odd : Odd n) (comp : ¬ n.Prime) :
     ∃ a : (ZMod n)ˣ, ¬ passes a := by

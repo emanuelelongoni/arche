@@ -62,6 +62,49 @@ private lemma fixed (p : ℕ) [Fact p.Prime] [CharP K p] {z : K} (h : IsPrimitiv
         exact h.pow_eq_one
       rw [a, e, inv_inv, add_comm]
 
-#check Subfield.mem_bot_iff_pow_eq_self
-#check ZMod.fieldRange_castHom_eq_bot
-#check ZMod.natCast_zmod_val
+/-- For primes other than three, the roots are traces of primitive ninth
+roots, and a trace belongs to the prime field iff Frobenius fixes it. -/
+theorem nine (p : ℕ) [hp : Fact p.Prime] :
+    (∃ x : ℤ, (p : ℤ) ∣ x ^ 3 - 3 * x + 1) ↔ p = 3 ∨ p % 9 = 1 ∨ p % 9 = 8 := by
+  by_cases he : p = 3
+  · subst p
+    exact iff_of_true ⟨-1, by norm_num⟩ (Or.inl rfl)
+  let F := AlgebraicClosure (ZMod p)
+  haveI : NeZero ((9 : ℕ) : ZMod p) := by
+    constructor
+    intro hz
+    have hd : p ∣ 3 ^ 2 := (CharP.cast_eq_zero_iff (ZMod p) p 9).mp hz
+    exact he ((Nat.prime_dvd_prime_iff_eq hp.out (by decide : Nat.Prime 3)).mp
+      (hp.out.dvd_of_dvd_pow hd))
+  obtain ⟨z, hz⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot F 9
+  rw [or_iff_right he]
+  constructor
+  · rintro ⟨x, hx⟩
+    have hx' := (CharP.intCast_eq_zero_iff F p _).mpr hx
+    push_cast at hx'
+    obtain ⟨w, hw, hwx⟩ := classify hz hx'
+    rw [← fixed p hw, ← hwx, ← Subfield.mem_bot_iff_pow_eq_self F p]
+    exact (⊥ : Subfield F).intCast_mem x
+  · intro hm
+    have hm' := (Subfield.mem_bot_iff_pow_eq_self F p).mpr ((fixed p hz).mpr hm)
+    obtain ⟨x, hx⟩ := (mem_bot_iff_intCast p F).mp hm'
+    refine ⟨x, (CharP.intCast_eq_zero_iff F p _).mp ?_⟩
+    push_cast
+    rw [hx]
+    exact root hz
+
+/-- The exponent 2k + 1 inverts cubing modulo a prime 3k + 2, even at zero. -/
+theorem unCube (p : ℕ) [Fact p.Prime] (hp : p % 3 = 2) (y : ZMod p) :
+    (y ^ (2 * (p / 3) + 1)) ^ 3 = y := by
+  rw [← pow_mul, show (2 * (p / 3) + 1) * 3 = p + (p - 1) by omega,
+    pow_add, ZMod.pow_card, ← pow_succ', show p - 1 + 1 = p by omega, ZMod.pow_card]
+
+theorem cube_two (p : ℕ) [Fact p.Prime] (hp : p % 3 = 2) :
+    ∃ x : ℤ, (p : ℤ) ∣ x ^ 3 - 2 := by
+  let z := (2 : ZMod p) ^ (2 * (p / 3) + 1)
+  refine ⟨z.val, (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp ?_⟩
+  push_cast
+  rw [ZMod.natCast_zmod_val, sub_eq_zero]
+  exact unCube p hp 2
+
+end Arche.Lessons.Astra.ClaimsReciprocity1.Cubic

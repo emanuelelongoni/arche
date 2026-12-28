@@ -83,7 +83,7 @@ Let $\Omega$ in $\mathbb{R}^n$ be open and bounded, let $f$ be a continuous map 
 - *It finds.* If it is not $0$, there is an $x$ in $\Omega$ with $f(x) = p$.
 :::
 
-Back to the table. At the rim $f(x) = x$. Deform the cloth into the flat one by $(1 - t) f(x) + t x$. The rim does not move, so a needle inside the table never touches it. The flat cloth has one layer. *So the degree is* $1$. The needle always goes through the cloth. If it does not hit a place where the determinant is $0$, the number of layers is odd. Two layers are possible only for a needle that just touches a fold.
+Back to the table. At the rim $f(x) = x$. Deform the cloth into the flat one by $(1 - t) f(x) + t x$. The rim does not move, so a needle inside the table never touches it. The flat cloth has one layer. *So the degree is* $1$. The needle always goes through the cloth. If it does not hit a place where the determinant is $0$, the number of layers is odd. If there are exactly two layers, the determinant is $0$ in at least one of them, as when the needle just touches a fold.
 
 ::drills layers
 
@@ -133,7 +133,7 @@ On the earth, $m = 2$, there is always a place without wind. The proof does not 
 ::drills sphere
 
 :::recall guess
-The needle goes through at least one layer. If it touches no fold, the number of layers is odd, because the sum of the signs is one. Two layers are possible only for a needle that touches a fold.
+The needle goes through at least one layer. If the determinant is $0$ in none of them, their number is odd, because the sum of the signs is one. So if there are exactly two layers, the determinant is $0$ in at least one of them.
 :::
 
 ## What to take with you

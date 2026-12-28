@@ -421,3 +421,55 @@ lemma Tones.energy_mix (t : Tones p w L u du) (r : Rope p w) (a : Fin n → ℝ)
   rw [(t.mode i).green r (t.mix_shape r a),mass_comm,t.project r a i]
   ring
 
+
+lemma residual_shape (r : Rope p w) (t : Tones p w L u du) (hf : Shape f) (n : ℕ) :
+    Shape (residual w u f n) := hf.sub (t.mix_shape r _)
+
+lemma residual_mode (r : Rope p w) (t : Tones p w L u du) (hf : Shape f) (i : Fin n) :
+    mass w (residual w u f n) (u i) = 0 ∧ energy p (residual w u f n) (u i) = 0 := by
+  have H : mass w (residual w u f n) (u i) = 0 := by
+    rw [residual,r.mass_form.sub hf (t.mix_shape r _) (t.shape r i),t.project r _ i,sub_self]
+  exact ⟨H, by rw [energy_comm,(t.mode i).green r (residual_shape r t hf n),mass_comm,H,mul_zero]⟩
+
+lemma residual_mix (r : Rope p w) (t : Tones p w L u du) (hf : Shape f) (a : Fin n → ℝ) :
+    mass w (residual w u f n) (mix u a) = 0 ∧ energy p (residual w u f n) (mix u a) = 0 := by
+  constructor
+  · rw [mass_comm,r.mass_form.mix_left r t a (residual_shape r t hf n)]
+    exact Finset.sum_eq_zero fun i _ => by rw [mass_comm,(residual_mode r t hf i).1,mul_zero]
+  · rw [energy_comm,r.energy_form.mix_left r t a (residual_shape r t hf n)]
+    exact Finset.sum_eq_zero fun i _ => by rw [energy_comm,(residual_mode r t hf i).2,mul_zero]
+
+lemma residual_orth (r : Rope p w) (t : Tones p w L u du) (hf : Shape f) (n : ℕ) :
+    energy p f (residual w u f n) = energy p (residual w u f n) (residual w u f n) := by
+  let a := fun i : Fin n => mass w f (u i)
+  have H := r.energy_form.sub hf (t.mix_shape r a) (residual_shape r t hf n)
+  rw [energy_comm p (mix u a), (residual_mix r t hf a).2,sub_zero] at H
+  exact H.symm
+
+lemma energy_residual (r : Rope p w) (t : Tones p w L u du) (hf : Shape f) (n : ℕ) :
+    energy p (residual w u f n) (residual w u f n) =
+      energy p f f - ∑ i : Fin n, L i * mass w f (u i) ^ 2 := by
+  let a := fun i : Fin n => mass w f (u i)
+  have H := r.energy_form.pythagoras (residual_shape r t hf n) (t.mix_shape r a)
+    (residual_mix r t hf a).2
+  rw [show residual w u f n + mix u a = f from sub_add_cancel _ _,t.energy_mix r a] at H
+  exact eq_sub_of_add_eq H.symm
+
+lemma residual_le (r : Rope p w) (t : Tones p w L u du) (hf : Shape f) (n : ℕ) :
+    energy p (residual w u f n) (residual w u f n) ≤ energy p f f := by
+  rw [energy_residual r t hf]
+  exact sub_le_self _ (Finset.sum_nonneg fun i _ => mul_nonneg (t.pos i).le (sq_nonneg _))
+
+lemma Tones.low (t : Tones p w L u du) (r : Rope p w) (a : Fin n → ℝ) :
+    energy p (mix u a) (mix u a) ≤ L n * mass w (mix u a) (mix u a) := by
+  rw [t.energy_mix r a,t.mass_mix r a,Finset.mul_sum]
+  exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (t.strict i.isLt).le (sq_nonneg _)
+
+lemma Tones.low_strict (t : Tones p w L u du) (r : Rope p w) (a : Fin n → ℝ) (ha : a ≠ 0) :
+    energy p (mix u a) (mix u a) < L n * mass w (mix u a) (mix u a) := by
+  rw [t.energy_mix r a,t.mass_mix r a,Finset.mul_sum]
+  obtain ⟨j,hj⟩ := Function.ne_iff.mp ha
+  exact Finset.sum_lt_sum (fun i _ =>
+    mul_le_mul_of_nonneg_right (t.strict i.isLt).le (sq_nonneg _))
+    ⟨j,Finset.mem_univ _,mul_lt_mul_of_pos_right (t.strict j.isLt) (sq_pos_of_ne_zero hj)⟩
+

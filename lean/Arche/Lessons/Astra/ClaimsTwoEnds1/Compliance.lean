@@ -61,7 +61,7 @@ lemma Rope.le (h : Rope p) (j : Rope q) (e : EqOn (g p) (g q) I) :
     rw [m]
     have := h.total
     field_simp
-    <;> ring
+    ring
   have b : g q t ≤ u q 1 / 4 := by
     rw [g, div_le_iff₀ j.total]
     nlinarith [sq_nonneg (u q t - u q 1 / 2)]
@@ -75,7 +75,7 @@ theorem recover (h : Rope p) (j : Rope q) (e : EqOn (g p) (g q) I) : EqOn p q I 
       u p y = u q y ∨ u p y + u q y = u p 1 := by
     have a := e hy
     unfold g at a
-    rw [← r, div_left_inj' h.total.ne'] at a
+    rw [← r, div_left_inj₀ h.total.ne'] at a
     have b : (u p y - u q y)*(u p y + u q y - u p 1) = 0 := by linarith
     simpa [sub_eq_zero] using mul_eq_zero.mp b
   have mt : u q t = u p 1/2 := by rcases choice t ht with k|k <;> linarith

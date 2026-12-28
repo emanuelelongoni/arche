@@ -66,7 +66,7 @@ private lemma Tone.simple (h : Tone p w u v l n) (r : Rope p w)
   have DE (t) (ht : t ∈ J) : HasDerivWithinAt E (c t * (2 * u t * v t)) J t := by
     convert ((h.du t ht).pow 2).add ((h.dv t ht).pow 2) using 1
     simp [c, div_eq_mul_inv]
-    <;> ring
+    ring
   have bound (t) (ht : t ∈ J) : |c t * (2 * u t * v t)| ≤ C * E t := by
     rw [abs_mul]
     refine mul_le_mul ?_ ?_ (abs_nonneg _) ((abs_nonneg (c t)).trans ?_)
@@ -79,12 +79,12 @@ private lemma Tone.simple (h : Tone p w u v l n) (r : Rope p w)
       intro t ht
       have g := (abs_le.mp (bound t ht)).1
       convert mul_nonneg (Real.exp_pos (C*t)).le (show 0 ≤ c t * (2*u t*v t) + C * E t by
-        linarith) using 1 <;> ring)
+        linarith) using 1; ring)
   have right := mono (fun t ht =>
     ((((hasDerivAt_id' t).const_mul (-C)).exp.hasDerivWithinAt.mul (DE t ht))).neg) (by
       intro t ht
       convert mul_nonneg (Real.exp_pos (-C*t)).le (sub_nonneg.mpr (abs_le.mp (bound t ht)).2)
-        using 1 <;> ring)
+        using 1; ring)
   obtain ⟨t,ht,ne⟩ := h.nonzero
   have ep : 0 < E t := add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero ne) (sq_nonneg _)
   have ea : E a = 0 := by simp [E,e,f]
@@ -127,5 +127,86 @@ private lemma split (a0 : 0 ≤ a) (a1 : a < 1) (ua : u a = 0) (u1 : u 1 = 0)
     rcases (low t ht).eq_or_lt with rfl|g
     · exact mem_insert _ _
     exact mem_insert_of_mem _ ⟨⟨g,ht.1.2⟩,ht.2⟩
-  rw [eq,ncard_insert_of_notMem (fun g => lt_irrefl _ g.1.1) (fin.subset sub)]
+  rw [eq,ncard_insert_of_notMem (s := zeros u b) (a := b) (fun g => lt_irrefl _ g.1.1) (fin.subset sub)]
+
+private lemma signs {y d : F} (ab : a < b) (dy : ∀ t ∈ Icc a b, HasDerivWithinAt y (d t) (Icc a b) t)
+    (ya : y a = 0) (yb : y b = 0) (pos : ∀ t ∈ Ioo a b, 0 < y t) :
+    0 ≤ d a ∧ d b ≤ 0 := by
+  constructor
+  · have : (𝓝[Ioo a b] a).NeBot := by rw [nhdsWithin_Ioo_eq_nhdsGT ab]; infer_instance
+    apply ge_of_tendsto ((hasDerivWithinAt_iff_tendsto_slope' left_notMem_Ioo).mp
+      ((dy a (left_mem_Icc.mpr ab.le)).mono Ioo_subset_Icc_self))
+    filter_upwards [self_mem_nhdsWithin] with t ht
+    rw [slope_def_field,ya,sub_zero]
+    exact div_nonneg (pos t ht).le (sub_nonneg.mpr ht.1.le)
+  · have : (𝓝[Ioo a b] b).NeBot := by rw [nhdsWithin_Ioo_eq_nhdsLT ab]; infer_instance
+    apply le_of_tendsto ((hasDerivWithinAt_iff_tendsto_slope' right_notMem_Ioo).mp
+      ((dy b (right_mem_Icc.mpr ab.le)).mono Ioo_subset_Icc_self))
+    filter_upwards [self_mem_nhdsWithin] with t ht
+    rw [slope_def_field,yb,sub_zero]
+    exact div_nonpos_of_nonneg_of_nonpos (pos t ht).le (sub_nonpos.mpr ht.2.le)
+
+private lemma orient {y : F} (ab : a < b) (cy : ContinuousOn y (Ioo a b))
+    (nz : ∀ t ∈ Ioo a b, y t ≠ 0) :
+    ∃ c : ℝ, c ≠ 0 ∧ ∀ t ∈ Ioo a b, 0 < c * y t := by
+  obtain ⟨m,hm⟩ := nonempty_Ioo.mpr ab
+  refine ⟨y m,nz m hm,fun t ht => ?_⟩
+  by_contra! e
+  obtain ⟨s,hs,g⟩ := isPreconnected_Ioo.intermediate_value ht hm (cy.const_mul (y m))
+    (show (0:ℝ) ∈ Icc (y m * y t) (y m * y m) from ⟨e,mul_self_nonneg _⟩)
+  exact mul_ne_zero (nz m hm) (nz s hs) g
+
+private lemma comparePiece (r : Rope p w) (h : Tone p w u v l n)
+    (k : Tone p W z q L m) (hw : ∀ t ∈ J, w t ≤ W t) (hl : l ≤ L)
+    (d : Piece u a b) (nz : ∀ t ∈ Ioo a b, z t ≠ 0) :
+    z a = 0 ∧ z b = 0 ∧ EqOn w W (Ioo a b) := by
+  have ha := left_mem_Icc.mpr d.lt.le
+  have hb := right_mem_Icc.mpr d.lt.le
+  obtain ⟨c,cn,pos⟩ := orient d.lt ((h.cu.mul k.cu).mono (Ioo_subset_Icc_self.trans d.sub))
+    (fun t ht => mul_ne_zero (d.nz t ht) (nz t ht))
+  obtain ⟨left,right⟩ := signs d.lt (fun t ht =>
+    ((((h.du t (d.sub ht)).mul (k.du t (d.sub ht))).const_mul c).mono d.sub))
+    (by simp [d.first]) (by simp [d.last]) pos
+  let R := fun t => c * (v t * z t - u t * q t)
+  have D (t) (ht : t ∈ Ioo a b) : HasDerivAt R
+      ((L * W t - l * w t) * (c * (u t * z t))) t := by
+    have H := d.sub (Ioo_subset_Icc_self ht)
+    have G := ((((h.dv t H).mul (k.du t H)).sub
+      ((h.du t H).mul (k.dv t H))).const_mul c).hasDerivAt
+      (mem_of_superset (Icc_mem_nhds ht.1 ht.2) d.sub)
+    convert G using 1
+    simp only [Pi.mul_apply,div_eq_mul_inv]
+    ring
+  have le (t) (ht : t ∈ J) : l * w t ≤ L * W t :=
+    mul_le_mul hl (hw t ht) (r.pw t ht).le ((h.pos r).le.trans hl)
+  have monoR : MonotoneOn R (Icc a b) := by
+    apply monotoneOn_of_deriv_nonneg (convex_Icc ..)
+      ((((h.cv.mul k.cu).sub (h.cu.mul k.cv)).const_mul c).mono d.sub)
+    · rw [interior_Icc]
+      exact fun t ht => (D t ht).differentiableAt.differentiableWithinAt
+    rw [interior_Icc]
+    intro t ht
+    rw [(D t ht).deriv]
+    exact mul_nonneg (sub_nonneg.mpr (le t (d.sub (Ioo_subset_Icc_self ht)))) (pos t ht).le
+  have ra : 0 ≤ R a := by
+    simp [R,d.first] at left ⊢
+    convert mul_nonneg left (r.pp a (d.sub ha)).le using 1
+    field_simp [(r.pp a (d.sub ha)).ne']
+  have rb : R b ≤ 0 := by
+    simp [R,d.last] at right ⊢
+    convert mul_nonpos_of_nonpos_of_nonneg right (r.pp b (d.sub hb)).le using 1
+    field_simp [(r.pp b (d.sub hb)).ne']
+  have zero (t) (ht : t ∈ Icc a b) : R t = 0 :=
+    le_antisymm ((monoR ht hb ht.2).trans rb) (ra.trans (monoR ha ht ht.1))
+  refine ⟨?_,?_,?_⟩
+  · simpa [R,d.first,cn,h.simple r (d.sub ha) d.first] using zero a ha
+  · simpa [R,d.last,cn,h.simple r (d.sub hb) d.last] using zero b hb
+  intro t ht
+  have g : HasDerivAt R 0 t := (hasDerivAt_const t (0:ℝ)).congr_of_eventuallyEq
+    (Filter.eventually_of_mem (Icc_mem_nhds ht.1 ht.2) zero)
+  have eq := sub_eq_zero.mp ((mul_eq_zero.mp ((D t ht).unique g)).resolve_right (pos t ht).ne')
+  have H := d.sub (Ioo_subset_Icc_self ht)
+  exact (hw t H).eq_or_lt.resolve_right fun lt =>
+    eq.not_gt ((mul_lt_mul_of_pos_left lt (h.pos r)).trans_le
+      (mul_le_mul_of_nonneg_right hl ((r.pw t H).trans lt).le))
 

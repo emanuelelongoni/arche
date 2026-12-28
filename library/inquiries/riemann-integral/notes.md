@@ -43,4 +43,4 @@ Nothing. The two open problems and the history have a source, and no argument us
 
 ## Checked, and not
 
-`check.mjs` recalculates the numbers of the pieces and of the text: the steps, the bodies with three cuts, the ring and the pipes, the tangents and the areas that they sweep, the mean crossings of the four wires over a fine grid of positions, the shadow of the cube, the lantern triangle by triangle, the pizza, the plough and the integral with a tangent. The proofs were read again by their writer. No one else has read them, and no claim has a certificate yet.
+`check.mjs` recalculates the numbers of the pieces and of the text: the steps, the bodies with three cuts, the ring and the pipes, the tangents and the areas that they sweep, the mean crossings of the four wires over a fine grid of positions, the shadow of the cube, the lantern triangle by triangle, the pizza, the plough and the integral with a tangent. The proofs were read again by their writer. Each claim in `mathematics.yaml` has a Lean certificate, written by Sonnet 5.6 (PR 3110, 28 December 2026), and Opus 5.6 compared each statement with its claim. Nobody has reviewed the text independently.

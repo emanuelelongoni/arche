@@ -44,6 +44,6 @@ Nothing. Sharkovskii's order, the real table that tilts and the two commuting fu
 
 ## Checked, and not
 
-`check.mjs` recalculates the numbers of the pieces. It also tries all zigzags with up to six corners on five heights against the first theorem, finds the closed walk of the climbers, and counts the numbers that come back after three steps in the example with the period five. The proofs were read again by their writer. No one else has read them, and no claim has a certificate yet.
+`check.mjs` recalculates the numbers of the pieces. It also tries all zigzags with up to six corners on five heights against the first theorem, finds the closed walk of the climbers, and counts the numbers that come back after three steps in the example with the period five. The proofs were read again by their writer. Each claim in `mathematics.yaml` has a Lean certificate, written by Sonnet 5.6 (PR 3110, 28 December 2026), and Opus 5.6 compared each statement with its claim. Nobody has reviewed the text independently.
 
 The table is a model: four points above the corners of a level square. The text says so after the first task.

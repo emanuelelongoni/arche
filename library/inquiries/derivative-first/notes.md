@@ -42,4 +42,4 @@ Nothing. The ellipse in the triangle, the proof of Sendov's conjecture, the theo
 
 ## Checked, and not
 
-`check.mjs` recalculates the numbers of the pieces: the constant length, the number of zeros by Sturm's theorem, the differences, the curves from lines, the ladder, the staircase, all patterns of the ride with eight pieces of time against the two bounds, and the zeros of the slope. The proofs were read again by their writer. No one else has read them, and no claim has a certificate yet.
+`check.mjs` recalculates the numbers of the pieces: the constant length, the number of zeros by Sturm's theorem, the differences, the curves from lines, the ladder, the staircase, all patterns of the ride with eight pieces of time against the two bounds, and the zeros of the slope. The proofs were read again by their writer. Each claim in `mathematics.yaml` has a Lean certificate, written by Sonnet 5.6 (PR 3110, 28 December 2026), and Opus 5.6 compared each statement with its claim. Nobody has reviewed the text independently.

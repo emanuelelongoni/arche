@@ -49,4 +49,4 @@ Nothing.
 
 ## Checked, and not
 
-`check.mjs` tests by numbers what the pieces and many sentences say. The pieces were used by a script and looked at in Chromium at 1280 and 390 pixels. No claim has a certificate yet, and nobody has reviewed the mathematics independently. Safari, Firefox and a real phone were not tried.
+`check.mjs` tests by numbers what the pieces and many sentences say. The pieces were used by a script and looked at in Chromium at 1280 and 390 pixels. Each claim in `mathematics.yaml` has a Lean certificate, written by Sonnet 5.6 (PR 3110, 28 December 2026), and Opus 5.6 compared each statement with its claim. Nobody has reviewed the text independently. Safari, Firefox and a real phone were not tried.

@@ -20,6 +20,7 @@ Opened on 27 December 2026. Mostly surveys and encyclopedias. Of the older origi
 | Tarski 1924, Fréchet, Lebesgue | [Tarski's theorem about choice](https://en.wikipedia.org/wiki/Tarski%27s_theorem_about_choice) |
 | Bernstein 1901, Lindenbaum and Tarski 1926, Sierpiński, Tarski 1949 | [Doyle and Conway, Division by three](https://arxiv.org/abs/math/0605779), sections 3 and 5 |
 | Still open | [Blass and Kulshreshtha](https://arxiv.org/abs/2310.09643), version of August 2026. A claimed answer, [2601.01855](https://arxiv.org/abs/2601.01855), was withdrawn by its author |
+| The partition principle does not give the axiom, announced in September 2026 | [Preprint](https://github.com/openai/math/blob/main/preprints/The-Partition-Principle-does-not-imply-Choice-September-24-2026/partition-principle-without-choice.pdf) (abstract), [scope of the formal version](https://github.com/openai/math/blob/main/lean/docs/244.md), [an independent run](https://github.com/mathcommunity/oai-math-revised/blob/main/checks/comparator-2026-10-26/logs/PartitionConsistency.log), read on 28 December 2026. **This will date** |
 
 ## Theorems
 
@@ -45,7 +46,7 @@ Without an atom, as far as a search shows: the game by playing on two boards, di
 1. Choice from pairs does not give choice from triples.
 2. Without the axiom one cannot prove that there is a lamp for endless switches.
 3. Gödel and Cohen: the axiom can neither be refuted nor be proved.
-4. The partition principle was still open in the summer of 2026.
+4. The partition principle was still open in the summer of 2026, and a proof that it does not give the axiom was announced in September.
 5. So was the question on the endless descent of sizes.
 
 Reported as history and not proved: Blass on bases, Tarski on pairs of elements, that sets can be divided by three.

@@ -19,8 +19,9 @@ All opened on 27 December 2026. Except for the last three rows, the originals we
 | Banach and Tarski 1924; Robinson 1947, five parts and not four | [Banach–Tarski paradox](https://en.wikipedia.org/wiki/Banach%E2%80%93Tarski_paradox) |
 | Tarski 1925, Laczkovich 1990 | [Tarski's circle-squaring problem](https://en.wikipedia.org/wiki/Tarski%27s_circle-squaring_problem) |
 | Not with scissors; by shifts alone; measurable parts, 2017 | [Grabowski, Máthé and Pikhurko](https://arxiv.org/abs/1501.06122) |
-| Erdős 1974, "I hope there are no such sets"; $2^{-n}$ is open | [Survey after 50 years](https://arxiv.org/abs/2412.11062) |
+| Erdős 1974, "I hope there are no such sets"; $2^{-n}$ was open in 2024 | [Survey after 50 years](https://arxiv.org/abs/2412.11062) |
 | $0.2267$, Croft 1967 with $0.22936$, the bound $0.2470$, Erdős on a quarter | [Ambrus and others](https://arxiv.org/abs/2207.14179) |
+| The pattern $2^{-n}$, a preprint of September 2026 | [Preprint](https://github.com/openai/math/blob/main/preprints/The-dyadic-case-of-the-Erdos-similarity-conjecture-September-25-2026/paper.pdf) (abstract), [scope of the formal version](https://github.com/openai/math/blob/main/lean/docs/084.md), [an independent run](https://github.com/mathcommunity/oai-math-revised/blob/main/checks/comparator-2026-10-26/logs/DyadicAvoidance.log), read on 28 December 2026 |
 
 ## Theorems
 
@@ -44,7 +45,7 @@ These atoms are the nearest in the library. Each has still to be compared with t
 
 Without an atom, as far as a search by name shows: size by counting dots, with turning settled by a disc; that one cut is enough; that the circle cannot be doubled, by $2^n > (n+1)^k$; the two squares by a disc; the octagon; the whole side; that the numbers close to fractions up to $\frac1{q^3}$ cost nothing.
 
-On trust in the text: Solovay's theorem, no doubling in the plane with the squaring of the disc, the open case of Erdős's pattern, the bound for the painted plane.
+On trust in the text: Solovay's theorem, no doubling in the plane with the squaring of the disc, the pattern $2^{-n}$ of Erdős's question, the bound for the painted plane.
 
 ## Left out of the design
 

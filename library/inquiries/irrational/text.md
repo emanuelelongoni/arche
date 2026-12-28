@@ -823,9 +823,9 @@ So a number like $\sqrt2 - 1$, which is small and not $0$, cannot be alone. Its 
 
 **Euler's constant.** Is $\gamma$ a fraction? Everybody expects that it is not. If it were one, its denominator would have to be enormous.
 
-**The other odd powers.** Is $1 + \frac1{2^7} + \frac1{3^7} + \cdots$ irrational? We know of no proof. One does know that infinitely many of the sums with odd powers are irrational.
-
 **e and the circle together.** For a very long time nobody could exclude that $e + \pi$ is a fraction. In December 2026 a proof of a much more general statement, Schanuel's conjecture, was announced. It was found by a computer system, and it would show that $e + \pi$ and $e\pi$ are both transcendental. Its formal version has been checked by computer, by others too. As far as we know, no expert has yet published a review of the written proof.
+
+**The other odd powers.** Is $1 + \frac1{2^7} + \frac1{3^7} + \cdots$ irrational? What had been proved for some time is that infinitely many of the sums with odd powers are irrational. The work that announced Schanuel's conjecture says that all of them are, and that no equation with whole coefficients joins any of them with $\pi$. It awaits the same review.
 
 :::answer 3
 **How does one prove that a number is not a fraction?** Answer for the last time. Say what one builds, what has to be shown about it, and where the difficulty lies.

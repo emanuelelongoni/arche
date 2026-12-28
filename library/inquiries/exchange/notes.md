@@ -27,7 +27,7 @@ Titles and statements were compared, no certificates.
 
 ## On trust
 
-The function F(L, T) of the rubber band; that the magnet begins at J = 1 exactly; that the ferromagnet with neighbours is open; that the loss without friction is open, with the calculation of 2025.
+The function F(L, T) of the rubber band; that the magnet begins at J = 1 exactly, and that for h > 0 the magnetisation has a limit as N grows; that the ferromagnet with neighbours has an announced proof since September 2026; that the loss without friction is open, with the calculation of 2025.
 
 ## Sources, opened on 27 December 2026
 
@@ -43,11 +43,12 @@ The function F(L, T) of the rubber band; that the magnet begins at J = 1 exactly
 | Gough 1805, and the warm rubber band | [Rubber elasticity](https://en.wikipedia.org/wiki/Rubber_elasticity) |
 | 770 degrees for iron | [Curie temperature](https://en.wikipedia.org/wiki/Curie_temperature) |
 | Johann Bernoulli 1697 | [Sophomore's dream](https://en.wikipedia.org/wiki/Sophomore%27s_dream) |
-| The quantum Heisenberg ferromagnet is open | [Correggi and Giuliani 2012](https://arxiv.org/abs/1207.4050), introduction read |
+| The quantum Heisenberg ferromagnet, open in 2012 | [Correggi and Giuliani 2012](https://arxiv.org/abs/1207.4050), introduction read |
+| The proof announced in September 2026 | [Preprint](https://github.com/openai/math/blob/main/preprints/Spontaneous-magnetization-in-the-quantum-Heisenberg-ferromagnet-September-24-2026/paper.pdf) (abstract, introduction, Theorem 1.1), [scope of the formal version](https://github.com/openai/math/blob/main/lean/docs/271.md), its statement, and [an independent run](https://github.com/mathcommunity/oai-math-revised/blob/main/checks/comparator-2026-10-26/logs/Heisenberg.log), read on 28 December 2026. **This will date** |
 | The loss without friction: no proof | [Survey on dyadic models](https://arxiv.org/abs/2209.10203) |
 | The calculation of 2025 | [Iyer, Drivas, Eyink, Sreenivasan](https://arxiv.org/abs/2504.13298), abstract read |
 
-For the ferromagnet a search in December 2026 found no proof later than the paper of 2012. A search summary spoke of a proof announced in 1976; that announcement was wrong, and the text does not mention it. The sentence on experiments with turbulence follows the abstract of the paper of 2025.
+A comment on the pull request pointed out the preprint of September 2026, which the first search had missed. A search summary spoke of a proof announced in 1976; that announcement was wrong, and the text does not mention it. The sentence on experiments with turbulence follows the abstract of the paper of 2025.
 
 ## Checked, and not
 

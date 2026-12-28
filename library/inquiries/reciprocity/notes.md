@@ -15,6 +15,7 @@ Opened on 27 December 2026. The original papers were not opened.
 | $x^3-2$ and $u^2+27v^2$, Gauss; a remainder decides exactly if the symmetries commute; Langlands in the 1960s | [Dalawat, Splitting primes](https://arxiv.org/abs/1007.4426) |
 | The bound for the first nonsquare, a little more than $p^{0.152}$ | [Quadratic residue](https://en.wikipedia.org/wiki/Quadratic_residue) |
 | No polynomial of degree two or more is known to have infinitely many prime values | [Bunyakovsky conjecture](https://en.wikipedia.org/wiki/Bunyakovsky_conjecture) |
+| The bound with $(\ln p)^2$, and the two proofs announced | [Quadratic residue](https://en.wikipedia.org/wiki/Quadratic_residue) for the bound of Ankeny. [Banks](https://arxiv.org/abs/2612.09198), an account of the proof by Alpöge and Claude; [Hassanat](https://arxiv.org/abs/2612.08225), on the review that has begun; [the second proof](https://github.com/openai/math/blob/main/lean/docs/384.md), scope of the formal version, with a [report on two independent runs](https://onthewire.ai/article/openai-says-it-has-proved-the-extended-riemann-hypothesis-and-two-independent-ru). Abstracts, scope and report read, on 28 December 2026. **This will date** |
 
 **This will date:** the bound for the first nonsquare. An unreviewed manuscript of autumn 2026 claims a much better one ([entry](https://vibemathed.com/problem/vinogradov-least-quadratic-nonresidue)), so the text says "in the textbooks". Look again before the text goes online.
 

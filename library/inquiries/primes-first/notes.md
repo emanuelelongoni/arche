@@ -18,6 +18,7 @@ Opened on 27 December 2026. The papers of Chebyshev, Mertens, Turán and Erdős 
 | Numbers and shuffles are studied side by side | [Ford, lecture notes](https://ford126.web.illinois.edu/Anatomy_lectnotes.pdf) (the first pages) |
 | Zhang 2013, the bound 246 | [Prime gap](https://en.wikipedia.org/wiki/Prime_gap) |
 | Smaller numbers in 2026 | the same page, and [Stadlmann's preprint](https://arxiv.org/abs/2608.31126) with 240 (abstract) |
+| Two proofs of the Riemann hypothesis announced | [Banks](https://arxiv.org/abs/2612.09198), an account of the proof by Alpöge and Claude; [Hassanat](https://arxiv.org/abs/2612.08225), on the review that has begun; [the second proof](https://github.com/openai/math/blob/main/lean/docs/384.md), scope of the formal version, with a [report on two independent runs](https://onthewire.ai/article/openai-says-it-has-proved-the-extended-riemann-hypothesis-and-two-independent-ru). Abstracts, scope and report read, on 28 December 2026. **This will date** |
 
 **This will date:** the sentence on neighbours. Bounds of 240 and less were announced from August 2026 on and were not peer-reviewed. The text says "announced". Look again before it goes online.
 

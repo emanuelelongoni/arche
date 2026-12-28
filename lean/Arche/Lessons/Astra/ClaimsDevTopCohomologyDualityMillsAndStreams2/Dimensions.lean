@@ -38,5 +38,15 @@ theorem dimensionFromCount {F E : Type*} (faces : Finset F) (edges : Finset E)
   have count := card_mul_eq_card_mul inc triangles closed
   omega
 
+/-- Apply the complementary-degree dimension theorem in dimension three. -/
+theorem dimensionThree (b c : ℕ → ℕ)
+    (connected : b 0 = 1) (first : b 1 = 3)
+    (partners : ∀ i ≤ 3, b i = b (3 - i))
+    (euler : (c 0 : ℤ) - c 1 + c 2 - c 3 = (b 0 : ℤ) - b 1 + b 2 - b 3) :
+    b 2 = 3 ∧ b 3 = 1 ∧ (c 0 : ℤ) - c 1 + c 2 - c 3 = 0 := by
+  have h₂ : b 1 = b 2 := partners 1 (by decide)
+  have h₃ : b 0 = b 3 := partners 0 (by decide)
+  omega
+
 end
 end Arche.Lessons.Astra.ClaimsDevTopCohomologyDualityMillsAndStreams2.Dimensions

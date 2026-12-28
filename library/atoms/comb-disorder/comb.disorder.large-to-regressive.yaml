@@ -1,0 +1,22 @@
+id: comb.disorder.large-to-regressive
+kind: statement
+cluster: comb-disorder
+status: draft
+title: From large sets to values that depend on the first element
+gist: A set of one colour with as many elements as its smallest element says leaves too little room for values below that
+  element to vary.
+body: |-
+  Let $r\ge2$, $q\ge1$ and $s\ge1$, and let $m=s+2r+2$. Let $N$ be so large that for every colouring of the subsets with $r+1$ elements of $\{1,\ldots,N\}$ with $3^q+1$ colours there is a set $Y\subseteq\{1,\ldots,N\}$ with $|Y|\ge m$ and $|Y|\ge\min Y$ whose subsets with $r+1$ elements all have the same colour.
+
+  Let $f_1,\ldots,f_q$ assign to each subset $S$ of $\{1,\ldots,N\}$ with $r$ elements numbers
+  $$f_1(S),\ldots,f_q(S)\in\{0,1,\ldots,\min S\}.$$
+
+  Then there is a set $H$ with at least $s-r+1$ elements and $m<x<N$ for all $x\in H$, such that $f_j(S)=f_j(S')$ for every $j$ and all subsets $S,S'\subseteq H$ with $r$ elements and $\min S=\min S'$.
+source:
+  path: docs/commissions/trust-2026-12/16-paris-harrington.md
+  original: true
+references: []
+requires:
+- atom: comb.disorder.large-sets
+  capability: read
+  reason: It says that there is such an N.

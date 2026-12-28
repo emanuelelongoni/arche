@@ -1,0 +1,75 @@
+id: logic.proof-theory.paris-harrington.proof
+kind: proof
+cluster: logic-proof-theory
+status: draft
+title: A model in which no number is large enough
+gist: In a model of arithmetic that ends before the first solution there is no solution, although all axioms are true in
+  it.
+body: |-
+  *The idea*
+
+  What $\mathrm{PA}$ proves is true in every model of $\mathrm{PA}$. So we need a model in which the statement is false. We take a structure in which the least $N$ for some $r,c,m$ is so far away that a model of $\mathrm{PA}$ ends between $m$ and $N$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. This is part (a) of [[comb.disorder.large-sets]].
+
+  *Step 2.* Part (b) holds. By (a) there is a number $N$ for which the equation $P(\overline r,\overline c,\overline m,\overline N)=0$ is true. By part (a) of [[logic.diagonal.fixed-point]] a true equation without variables can be proved in $\mathrm{PA}$.
+
+  *Step 3.* There is a model of $\mathrm{PA}$ in which $\mathrm{PH}$ is false. We use [[logic.proof-theory.below-the-large-set]], where $q$ is the symbol of the constant function with the value $0$. It gives $M$, $I$ and $\rho,\gamma,\mu,b$. Suppose that $\mathrm{PH}$ is true in $I$. As $\rho,\gamma,\mu\in I$, there is $N\in I$ with $P(\rho,\gamma,\mu,N)=0$. The functions of $I$ are those of $M$, so this is also true in $M$. But $b$ is the least element of $M$ with this property, so $b\le N$. With $N$ also $b$ belongs to $I$, a contradiction.
+
+  *Step 4.* Part (c) holds. What can be proved in $\mathrm{PA}$ is true in every model of $\mathrm{PA}$, because the rules of logic lead from true statements to true ones [[logic.sentences.soundness]]. By the third step $\mathrm{PH}$ is not of this kind. $\blacksquare$
+
+  *Remarks*
+
+  The proof does not use Gödel's theorems. It uses compactness and the numbers $\mathbb N$ themselves, in which all axioms are true.
+
+  At least one of $\rho,\gamma,\mu$ is larger than every numeral, by (b).
+source:
+  path: docs/commissions/trust-2026-12/16-paris-harrington.md
+  original: true
+references: []
+proves: logic.proof-theory.paris-harrington
+requires:
+- atom: comb.disorder.large-sets
+  capability: apply
+  reason: It is part (a).
+- atom: logic.diagonal.fixed-point
+  capability: apply
+  reason: Prove a true equation between numbers.
+- atom: logic.proof-theory.below-the-large-set
+  capability: apply
+  reason: Find the model that ends before the large set.
+- atom: logic.sentences.soundness
+  capability: apply
+  reason: Conclude from a model that there is no proof.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The statement is true
+  output: Part (a) holds.
+- id: s2
+  title: Each case has a proof
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s3
+  title: A model without the large set
+  output: There is a model of $\mathrm{PA}$ in which $\mathrm{PH}$ is false.
+- id: s4
+  title: No proof
+  output: Part (c) holds.
+  after:
+  - s3
+hypotheses:
+- hypothesis: P is the symbol of a primitive recursive function that describes the property
+  used_in:
+  - s1
+  - s2
+  - s3

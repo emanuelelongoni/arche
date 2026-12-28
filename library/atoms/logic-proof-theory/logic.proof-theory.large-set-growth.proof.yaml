@@ -1,0 +1,51 @@
+id: logic.proof-theory.large-set-growth.proof
+kind: proof
+cluster: logic-proof-theory
+status: draft
+title: The search ends inside the model
+gist: If the search took too long again and again, there would be a model of arithmetic in which it has no end.
+body: |-
+  *The idea*
+
+  A model of $\mathrm{PA}$ that ends before $R(\rho,\gamma,\mu)$ contains the results of all searches that $\mathrm{PA}$ knows to end. So these results are smaller than $R(\rho,\gamma,\mu)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Suppose that it does not. Then for all $r,c\ge1$ and every $m_0\ge r$ there is $m\ge m_0$ such that no $y<R(r,c,m)$ satisfies $g(m,y)=0$. Let $q$ be a function symbol such that $q(r,c,m,N)=0$ holds exactly if no $y<N$ satisfies $g(m,y)=0$. So for all $r,c\ge1$ there are infinitely many $m\ge r$ with $q(r,c,m,R(r,c,m))=0$. Take $M$, $I$, $\rho,\gamma,\mu$ and $b$ from [[logic.proof-theory.below-the-large-set]]. Since $I$ is a model of $\mathrm{PA}$ and $\mu\in I$, there is $y\in I$ with $g(\mu,y)=0$. This is also true in $M$. As $b\notin I$, we have $y<b$. But $q(\rho,\gamma,\mu,b)=0$ is true in $M$. The equivalence that describes $q$ is a sentence that is true in $\mathbb N$, so it is true in $M$, and no $y<b$ satisfies $g(\mu,y)=0$. This is a contradiction.
+
+  *Step 2.* Part (b) holds. Let $e$ be the symbol of the function that is defined by $e(x,y)=0$ for $x=y$ and $e(x,y)=1$ otherwise. It can be defined such that $\mathrm{PA}$ proves $e(x,x)=0$, for example with the distance of $x$ and $y$. Let $g(x,y)=e(f(x),y)$. Then $\mathrm{PA}$ proves $g(x,f(x))=0$ and so $\forall x\,\exists y\ g(x,y)=0$. In $\mathbb N$ only $y=f(m)$ satisfies $g(m,y)=0$. So the claim follows from (a).
+
+  *Step 3.* Part (c) holds. Let $r,c,m_0$ be as in (a), and let $m_1$ be the greatest of $m_0$ and $c$. For $m\ge m_1$ we have $r\le m_0\le m$ and $c\le m$, so $R(r,c,m)\le D(m)$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/16-paris-harrington.md
+  original: true
+references: []
+proves: logic.proof-theory.large-set-growth
+requires:
+- atom: logic.proof-theory.below-the-large-set
+  capability: apply
+  reason: Find a model of arithmetic that ends before R.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Searches that arithmetic knows to end
+  output: Part (a) holds.
+- id: s2
+  title: Primitive recursive functions
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s3
+  title: One function for all
+  output: Part (c) holds.
+  after:
+  - s1
+hypotheses:
+- hypothesis: PA proves that for every x there is y with g(x,y) = 0
+  used_in:
+  - s1
+  - s3

@@ -1,0 +1,27 @@
+id: comb.disorder.large-single
+kind: statement
+cluster: comb-disorder
+status: draft
+title: Large groups when single numbers are coloured
+gist: If the numbers themselves are coloured, the bound for a large set doubles with each new colour, while the pigeonhole
+  principle only adds.
+body: |-
+  Let $c,m\ge1$. Consider colourings of the numbers $1,\ldots,N$ with $c$ colours, and look for a set $Y$ of numbers of one colour with $|Y|\ge m$ and $|Y|\ge\min Y$. The least $N$ for which every colouring has such a set is
+  $$2^{c-1}(m-1)+1.$$
+
+  If only $|Y|\ge m$ is asked, the least $N$ is $c(m-1)+1$.
+source:
+  path: docs/commissions/trust-2026-12/16-paris-harrington.md
+  original: true
+references: []
+requires:
+- atom: comb.disorder.large-sets
+  capability: compare
+  reason: There subsets with any fixed number of elements are coloured, and no value of the least N is given in general.
+- atom: comb.ramsey.pigeonhole
+  capability: read
+  reason: Know the principle for one colour that occurs often.
+relations:
+- relation: illuminates
+  target: comb.disorder.large-sets
+  reason: It computes the least N in the case r = 1.

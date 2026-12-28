@@ -1,0 +1,80 @@
+id: logic.proof-theory.below-the-large-set.proof
+kind: proof
+cluster: logic-proof-theory
+status: draft
+title: Ask for a sequence below the first large set
+gist: Every finite number of demands on the sequence can be met in the whole numbers, because a large set of one colour
+  contains numbers that finitely many relations cannot tell apart.
+body: |-
+  *The idea*
+
+  We want a sequence $h_0<h_1<\cdots$ that lies between $\mu$ and $b$ and whose members cannot be told apart from below. Then the numbers below the sequence form a model of $\mathrm{PA}$, and $b$ lies beyond it. In $\mathbb N$ there is no infinite sequence below $b$. But by compactness it is enough to meet finitely many demands, and this is a question on finite sets.
+
+  *The argument*
+
+  *Step 1.* It is enough to find a model of the following set $T$ of sentences. The language is that of $\mathrm{PA}$ with new constants $\rho,\gamma,\mu,b,h_0,h_1,h_2,\ldots$, and $T$ consists of
+
+  1. all sentences of the language of $\mathrm{PA}$ that are true in $\mathbb N$,
+  2. $1\le\rho\le\mu$, $1\le\gamma$, $P(\rho,\gamma,\mu,b)=0$, $\forall y<b\ P(\rho,\gamma,\mu,y)\ne0$ and $q(\rho,\gamma,\mu,b)=0$,
+  3. $2\le h_0$, $\rho<h_0$, $\gamma<h_0$, $\mu<h_0$, and $h_i<h_{i+1}$ and $h_i<b$ for all $i$,
+  4. for every function symbol $g(u,z_1,\ldots,z_n)$ and all $i<i_1<\cdots<i_n$ and $i<j_1<\cdots<j_n$ the sentence
+  $$\forall u<h_i\ \bigl(g(u,h_{i_1},\ldots,h_{i_n})=0\leftrightarrow g(u,h_{j_1},\ldots,h_{j_n})=0\bigr).$$
+
+  Let $M$ be a model of $T$. With a sentence that is false in $\mathbb N$ its negation is true in $\mathbb N$, so exactly the same sentences are true in $M$ and in $\mathbb N$. Part (a) is 2. By 4 the theorem [[logic.proof-theory.initial-segment]] applies to the sequence $h_0<h_1<\cdots$. It says that the set $I$ of all $x$ with $x<h_i$ for some $i$ is closed under the function symbols and is a model of $\mathrm{PA}$. The first claim in (b) is clear from the definition of $I$. By 3 the elements $\rho,\gamma,\mu$ lie in $I$, and $b$ does not, because $b>h_i$ for all $i$.
+
+  *Step 2.* Every finite subset $T'$ of $T$ has a model, namely $\mathbb N$ with suitable values of the constants. Let $g_1,\ldots,g_p$ be symbols with $p\ge1$ that include all those for which a sentence of the fourth kind is in $T'$. Let $n\ge1$ be at least as large as the number of places $z$ in each of them, and let $\ell$ be at least as large as every index of a constant $h_i$ in $T'$. Let
+  $$\rho=2n+2,\qquad\gamma=3^p+1,\qquad\mu=s+4n+4,$$
+  where $s$ is chosen such that $s\ge\ell+5n+1$, $s\ge3^p$ and $q(\rho,\gamma,\mu,R(\rho,\gamma,\mu))=0$. By assumption there is such an $s$. Let $b=R(\rho,\gamma,\mu)$. Then the sentences in 2 are true. We still need the numbers $h_i$.
+
+  Let $S=\{z_0<z_1<\cdots<z_{2n}\}$ be a subset of $\{1,\ldots,b\}$ with $2n+1$ elements. For $1\le j\le p$ let $n_j\le n$ be the number of places $z$ in $g_j$. If there is $u<z_0$ for which exactly one of the equations
+  $$g_j(u,z_1,\ldots,z_{n_j})=0\quad\text{and}\quad g_j(u,z_{n+1},\ldots,z_{n+n_j})=0$$
+  is true, let $f_j(S)=u+1$ for the least such $u$. Otherwise let $f_j(S)=0$. So $f_j(S)\le z_0=\min S$. We apply [[comb.disorder.large-to-regressive]] to $f_1,\ldots,f_p$, with $2n+1$ in the place of $r$. Then $r+1=\rho$, $3^p+1=\gamma$ and $s+2r+2=\mu$, and $b$ has the property that is needed there. We get a set $H$ with $\mu<x<b$ for all $x\in H$, such that $f_j(S)$ depends only on $\min S$ for all $S\subseteq H$ with $2n+1$ elements. It has at least $s-2n\ge\ell+1+3n$ elements. Let $h_0<h_1<\cdots<h_\ell$ be the first elements of $H$. The other constants $h_i$ do not occur in $T'$ and get any values. Since $\gamma\le s+1<\mu$ and $2\le\rho\le\mu<h_0$, the sentences in 3 that belong to $T'$ are true.
+
+  *Step 3.* The sentences of the fourth kind in $T'$ are true for these values. Let $i\le\ell$. In $H$ there are at least $3n$ elements larger than $h_i$. The value $f_j(S)$ is the same for all $S\subseteq H$ with $2n+1$ elements and $\min S=h_i$. We show that it is $0$. Suppose that it is $u+1$. Choose three groups $A$, $B$, $C$ of $n$ elements of $H$ each, all larger than $h_i$, such that all elements of $A$ are smaller than those of $B$ and these are smaller than those of $C$. For each group ask whether $g_j(u,\ldots)=0$ is true for its first $n_j$ elements. By the choice of $u$ the answers for $A$ and $B$ are different, and so are those for $B$ and $C$ and those for $A$ and $C$. But there are only two answers.
+
+  Now let $i<i_1<\cdots<i_{n_j}\le\ell$ and $u<h_i$. Let $C$ consist of the last $n$ elements of $H$. At least $3n$ elements of $H$ are larger than $h_\ell$. So we can choose $n-n_j$ of them that do not belong to $C$. Together with $h_{i_1},\ldots,h_{i_{n_j}}$ they form a group $A$ of $n$ elements, all smaller than those of $C$, whose first $n_j$ elements are $h_{i_1},\ldots,h_{i_{n_j}}$. As the value of $f_j$ on $\{h_i\}\cup A\cup C$ is $0$, the equation $g_j(u,h_{i_1},\ldots,h_{i_{n_j}})=0$ is true exactly if $g_j(u,\ldots)=0$ is true for the first $n_j$ elements of $C$. The same holds for other indices $j_1<\cdots<j_{n_j}$ larger than $i$. So the sentences of the fourth kind in $T'$ are true.
+
+  *Step 4.* The theorem holds. By the second and third step every finite subset of $T$ has a model. By [[logic.models.compactness]] $T$ has a model, and the first step gives the claim. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/16-paris-harrington.md
+  original: true
+references: []
+proves: logic.proof-theory.below-the-large-set
+requires:
+- atom: comb.disorder.large-to-regressive
+  capability: apply
+  reason: Find finitely many numbers that finitely many relations cannot tell apart.
+- atom: logic.proof-theory.initial-segment
+  capability: apply
+  reason: Get a model of arithmetic from the infinite sequence.
+- atom: logic.models.compactness
+  capability: apply
+  reason: Pass from finitely many demands to all of them.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The demands
+  output: It is enough to find a model of the set $T$ of sentences.
+- id: s2
+  title: Values for finitely many demands
+  output: Every finite subset $T'$ of $T$ has a model, namely $\mathbb N$ with suitable values of the constants.
+- id: s3
+  title: Two answers, three groups
+  output: The sentences of the fourth kind in $T'$ are true for these values.
+  after:
+  - s2
+- id: s4
+  title: Compactness
+  output: The theorem holds.
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: For all $r,c\ge1$ there are infinitely many $m\ge r$ with $q(r,c,m,R(r,c,m))=0$
+  used_in:
+  - s2

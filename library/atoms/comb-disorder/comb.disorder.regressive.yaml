@@ -1,0 +1,27 @@
+id: comb.disorder.regressive
+kind: statement
+cluster: comb-disorder
+status: draft
+title: Values below the least element
+gist: If each set gets a number that is at most its smallest element, there is a long part in which the number depends on
+  the smallest element alone.
+body: |-
+  Let $r\ge1$.
+
+  (a) Let $X$ be an infinite set of positive whole numbers, and let $f$ assign to each subset $S$ of $X$ with $r$ elements a number $f(S)\in\{0,1,\ldots,\min S\}$. There is an infinite $H\subseteq X$ such that $f(S)=f(S')$ for all subsets $S,S'\subseteq H$ with $r$ elements and the same smallest element.
+
+  (b) (Kanamori and McAloon) Let $q,k\ge1$. There is $N$ such that for all functions $f_1,\ldots,f_q$ that assign to each subset $S$ of $\{1,\ldots,N\}$ with $r$ elements a number in $\{0,1,\ldots,\min S\}$ there is a set $H\subseteq\{1,\ldots,N\}$ with $k$ elements such that $f_j(S)=f_j(S')$ for every $j$ and all subsets $S,S'\subseteq H$ with $r$ elements and the same smallest element.
+
+  One cannot ask for a single value on all of $H$: see [[comb.disorder.false-one-value]].
+source:
+  path: docs/commissions/trust-2026-12/16-paris-harrington.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.hypergraph
+  capability: compare
+  reason: There the number of colours is fixed, and one colour is left.
+relations:
+- relation: contrasts-with
+  target: comb.ramsey.hypergraph
+  reason: The number of values is not bounded here, but finite for each smallest element.

@@ -1,0 +1,75 @@
+id: comb.disorder.large-to-regressive.proof
+kind: proof
+cluster: comb-disorder
+status: draft
+title: Compare neighbours
+gist: Colour a set by how the values change if its second element is replaced by a new last one. A steady rise or fall would
+  need more values than there are.
+body: |-
+  *The idea*
+
+  Leave out either the last or the second of $r+1$ numbers. Two sets with the same first element arise, and we ask which of them has the larger value. In a large set of one colour the answer is always the same. If it were always "the value rises", the values would rise step by step along the set, more often than there are numbers up to the first element. So the value never changes.
+
+  To make the set a little longer than its first element says, we shift all numbers by $r+1$.
+
+  *The argument*
+
+  Let $d=r+1$ and $t=s+r+1$. Then $m=t+r+1$ and $t-d=s$.
+
+  *Step 1.* There is a set $X$ of numbers $x$ with $s<x<N-r$ such that $|X|\ge m$ and $|X|\ge\min X+r+1$, and for every $j$ one of the three signs $<,=,>$ stands between
+  $$f_j(\{x_0,x_1,\ldots,x_{r-1}\})\quad\text{and}\quad f_j(\{x_0,x_2,\ldots,x_r\})$$
+  for all $x_0<x_1<\cdots<x_r$ in $X$. We colour the subsets $T$ of $\{1,\ldots,N\}$ with $r+1$ elements. If $\min T\le t$, then $T$ gets the colour "early". Otherwise $T=\{x_0+d,\ldots,x_r+d\}$ with $s<x_0<\cdots<x_r\le N-d$, and the colour of $T$ is the list of the $q$ signs that stand between the values above for $j=1,\ldots,q$. There are at most $3^q+1$ colours. Let $Y$ be as in the assumption. At most $t$ elements of $Y$ are at most $t$, so at least $m-t=r+1$ elements are larger, and $r+1$ of these form a set that is not early. So no subset of $Y$ with $r+1$ elements is early. Since every element of $Y$ belongs to such a subset, $\min Y>t$. Let $X=\{y-d:y\in Y\}$. Its elements are larger than $t-d=s$ and at most $N-d=N-r-1$. Moreover $|X|=|Y|\ge m$ and $|X|\ge\min Y=\min X+d$. The signs are the same for all $x_0<\cdots<x_r$ in $X$, because $Y$ has one colour.
+
+  *Step 2.* The sign is $=$ for every $j$. Let $x_0<x_1<\cdots<x_p$ be all elements of $X$, so $p=|X|-1$. For $1\le i\le p-r+2$ let $W_i=\{x_0,x_i,x_{i+1},\ldots,x_{i+r-2}\}$. This set has $r$ elements. If we leave out the last element of $\{x_0,x_i,\ldots,x_{i+r-1}\}$, we get $W_i$, and if we leave out the second one, we get $W_{i+1}$. So the sign for $j$ stands between $f_j(W_i)$ and $f_j(W_{i+1})$ for every $i\le p-r+1$. If it were $<$ or $>$, the numbers $f_j(W_1),\ldots,f_j(W_{p-r+2})$ would all be different. Their number is
+  $$p-r+2=|X|-r+1\ge x_0+2.$$
+  But they lie in $\{0,1,\ldots,x_0\}$, which has only $x_0+1$ elements.
+
+  *Step 3.* The set $H$ exists. Let $l_1<\cdots<l_{r-1}$ be the last $r-1$ elements of $X$, and let $H$ consist of the other elements of $X$ that are larger than $m$. The elements of $X$ are larger than $s$, so at most $m-s$ of them are at most $m$, and
+  $$|H|\ge m-(m-s)-(r-1)=s-r+1.$$
+  Let $S=\{a_0<a_1<\cdots<a_{r-1}\}$ be a subset of $H$. For $0\le k\le r-1$ let
+  $$S_k=\{a_0,a_{k+1},\ldots,a_{r-1},l_1,\ldots,l_k\}.$$
+  The set $\{a_0,a_{k+1},\ldots,a_{r-1},l_1,\ldots,l_{k+1}\}$ has $r+1$ elements. If we leave out its last element we get $S_k$, and if we leave out the second one we get $S_{k+1}$. By the second step $f_j(S_k)=f_j(S_{k+1})$. So $f_j(S)=f_j(S_0)=f_j(S_{r-1})=f_j(\{a_0,l_1,\ldots,l_{r-1}\})$, and this depends only on $a_0=\min S$. $\blacksquare$
+
+  *Remarks*
+
+  The values of $f_j$ may be as large as the first element, so they cannot be used as colours: their number is not bounded. The proof uses only comparisons of values, and there are three possible results. That $Y$ has as many elements as its smallest element says is used once, in the second step.
+source:
+  path: docs/commissions/trust-2026-12/16-paris-harrington.md
+  original: true
+references: []
+proves: comb.disorder.large-to-regressive
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: A long set with constant signs
+  output: There is a set $X$ of numbers $x$ with $s<x<N-r$ such that $|X|\ge m$ and $|X|\ge\min X+r+1$, and for every $j$
+    one of the three signs $<,=,>$ stands between $f_j(\{x_0,x_1,\ldots,x_{r-1}\})$ and $f_j(\{x_0,x_2,\ldots,x_r\})$ for
+    all $x_0<x_1<\cdots<x_r$ in $X$.
+- id: s2
+  title: The values do not change
+  output: The sign is $=$ for every $j$.
+  after:
+  - s1
+- id: s3
+  title: Move everything to the end
+  output: The set $H$ exists.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: N has the property for sets with r+1 elements, 3^q+1 colours and m
+  used_in:
+  - s1
+- hypothesis: $f_j(S)\le\min S$
+  used_in:
+  - s2
+- hypothesis: $r\ge2$
+  used_in:
+  - s2
+  - s3

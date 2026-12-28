@@ -1,0 +1,24 @@
+id: comb.disorder.false-one-value.witness
+kind: witness
+cluster: comb-disorder
+status: draft
+title: The smallest element itself
+gist: The function that names the smallest element is allowed, and it is not constant on any set with one element more.
+body: |-
+  *The example*
+
+  Let $f(S)=\min S$. Let $H$ have $r+1\ge2$ elements, and let $x<y$ be its two smallest ones. If we leave out $x$, the value is $y$. If we leave out the largest element of $H$, which is not $x$, the value is $x$. So $f$ is not constant on the subsets of $H$ with $r$ elements, whatever $N$ is.
+
+  *Where the argument breaks*
+
+  In Ramsey's theorem the number of colours is fixed before $N$ is chosen. Here the number of possible values grows with the numbers. Only for sets with the same smallest element is it bounded, and so the most that can be reached is that the value depends on this element alone.
+source:
+  path: docs/commissions/trust-2026-12/16-paris-harrington.md
+  original: true
+references: []
+refutes: comb.disorder.false-one-value
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks

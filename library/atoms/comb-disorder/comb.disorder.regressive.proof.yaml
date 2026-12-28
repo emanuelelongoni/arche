@@ -1,0 +1,51 @@
+id: comb.disorder.regressive.proof
+kind: proof
+cluster: comb-disorder
+status: draft
+title: One first element after another
+gist: For a fixed first element only finitely many values are possible, so Ramsey's theorem applies to the other elements.
+body: |-
+  *The idea*
+
+  As soon as the smallest element $x$ is fixed, there are only $x+1$ possible values, and they can be treated as colours of the remaining elements. For finite sets the theorem on large sets does the work.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $r=1$ take $H=X$. Let $r\ge2$ and $X_1=X$. If an infinite set $X_i$ is given, let $x_i=\min X_i$. Colour the subsets $A$ of $X_i\setminus\{x_i\}$ with $r-1$ elements by the number $f(\{x_i\}\cup A)$, which is one of $0,1,\ldots,x_i$. By [[comb.ramsey.hypergraph]] there is an infinite set $X_{i+1}\subseteq X_i\setminus\{x_i\}$ on which this number is the same for all $A$. Let $H=\{x_1,x_2,\ldots\}$. We have $x_1<x_2<\cdots$. If $S\subseteq H$ has $r$ elements and the smallest element $x_i$, the other elements of $S$ lie in $X_{i+1}$. So $f(S)$ depends only on $i$.
+
+  *Step 2.* Part (b) holds. For $r=1$ take $N=k$ and $H=\{1,\ldots,k\}$. Let $r\ge2$, and let $s=k+r$ and $m=s+2r+2$. By part (a) of [[comb.disorder.large-sets]] there is $N$ with the property that [[comb.disorder.large-to-regressive]] needs. That theorem gives a set $H$ with at least $s-r+1>k$ elements, and any $k$ of them are as required. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/16-paris-harrington.md
+  original: true
+references: []
+proves: comb.disorder.regressive
+requires:
+- atom: comb.ramsey.hypergraph
+  capability: apply
+  reason: Choose the infinite set for each first element.
+- atom: comb.disorder.large-sets
+  capability: apply
+  reason: Find N for the finite form.
+- atom: comb.disorder.large-to-regressive
+  capability: apply
+  reason: Pass from a large set of one colour to a set on which the values depend on the first element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Infinite sets
+  output: Part (a) holds.
+- id: s2
+  title: Finite sets
+  output: Part (b) holds.
+hypotheses:
+- hypothesis: $f(S)\le\min S$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $X$ is infinite.
+  used_in:
+  - s1

@@ -141,9 +141,8 @@ theorem certificate {N : ℕ} (t : ℕ → ℝ) (ht : StrictMonoOn t (Icc 0 N))
       · exact prev ⟨hx.1,h⟩
       · rw [hm x ⟨h,hx.2⟩, hs x ⟨h,hx.2⟩, prev ⟨ha,le_rfl⟩, es]
   have e := (aux N le_rfl).2.2
-  have le := (aux N le_rfl).2.1
-  rw [h1] at e le
-  exact lt_of_le_of_ne le (fun h => hne (e h))
+  rw [h1] at e
+  exact lt_of_le_of_ne e.1 (fun h => hne (e.2 h))
 
 end
 end Arche.Lessons.Astra.ClaimsNearest1.Bends

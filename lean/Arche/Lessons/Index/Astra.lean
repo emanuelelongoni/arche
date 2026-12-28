@@ -444,6 +444,7 @@ import Arche.Lessons.Astra.ClaimsDevModScalarsWattsOneValue1.Natural
 import Arche.Lessons.Astra.ClaimsDevModScalarsWattsOneValue1.Recognition
 import Arche.Lessons.Astra.ClaimsDevModScalarsWattsOneValue1.Values
 import Arche.Lessons.Astra.ClaimsDevModScalarsWattsOneValue2.Clocks
+import Arche.Lessons.Astra.ClaimsDevModScalarsWattsOneValue2.Five
 import Arche.Lessons.Astra.ClaimsDevModScalarsWattsOneValue2.Tensor
 import Arche.Lessons.Astra.ClaimsDevModScalarsWattsOneValue2.Torsion
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Cubic

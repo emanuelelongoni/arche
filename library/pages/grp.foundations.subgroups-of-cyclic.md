@@ -163,6 +163,8 @@ Suppose one knows already that every subgroup is cyclic. Let $H$ have $d$ elemen
 | What does it show best? | how to find the generator $g^m$ | why subgroups belong to divisors | why there cannot be two of the same size |
 | Where does it go on? | wherever one can divide with remainder | to every group that is a copy of a quotient | to finite groups in which $x^d = e$ has at most $d$ solutions for each $d$, [and these turn out to be cyclic](/atom/grp.foundations.cyclic-by-counting) |
 
+::proofs cyclic-three
+
 ::drills one-for-each
 
 :::write from-memory proof | From memory

@@ -1,6 +1,6 @@
-import Arche.Lessons.Astra.ClaimsStraightLine1.Between
+import Arche.Lessons.Astra.ClaimsStraightLine1.Shared
 namespace Arche.Lessons.Astra.ClaimsStraightLine1.Signs
-open MeasureTheory ProbabilityTheory Set Between
+open MeasureTheory ProbabilityTheory Set Shared
 theorem certificate {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {X Y : Ω → ℝ} (h : IndepFun X Y P)
     (sx : ∀ᵐ ω ∂P, X ω = 1 ∨ X ω = -1) (sy : ∀ᵐ ω ∂P, Y ω = 1 ∨ Y ω = -1)

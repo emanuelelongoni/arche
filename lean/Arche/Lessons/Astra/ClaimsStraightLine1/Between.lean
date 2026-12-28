@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.Astra.ClaimsStraightLine1.Shared
 
 namespace Arche.Lessons.Astra.ClaimsStraightLine1.Between
 noncomputable section
@@ -6,11 +6,7 @@ open MeasureTheory ProbabilityTheory Set
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {X Y : Ω → ℝ}
 
-omit [IsProbabilityMeasure P] in
-lemma product (h : IndepFun X Y P) {s t : Set ℝ} (hs : MeasurableSet s) (ht : MeasurableSet t) :
-    P.real (X ⁻¹' s ∩ Y ⁻¹' t) = P.real (X ⁻¹' s) * P.real (Y ⁻¹' t) := by
-  simp only [Measure.real, h.measure_inter_preimage_eq_mul s t hs ht, ENNReal.toReal_mul]
-
+open Shared
 theorem certificate (h : IndepFun X Y P) (hx : Measurable X) (hy : Measurable Y)
     (xp : P.real (X ⁻¹' Ioi 0) = 1/2) (xn : P.real (X ⁻¹' Iio 0) = 1/2)
     (yp : P.real (Y ⁻¹' Ioi 0) = 1/2) (yn : P.real (Y ⁻¹' Iio 0) = 1/2) (μ : ℝ) :

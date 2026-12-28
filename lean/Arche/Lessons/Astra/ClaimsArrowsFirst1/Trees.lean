@@ -144,3 +144,76 @@ theorem blind [Finite V] (T : SimpleGraph V) (ht : T.IsTree) :
   simp
 
 end Arche.Lessons.Astra.ClaimsArrowsFirst1.Trees
+
+namespace Arche.Lessons.Astra.ClaimsArrowsFirst1.Trees
+set_option autoImplicit false
+
+/-- The palette in round n+1 records the previous colour and a histogram
+of previous colours encountered among neighbours. -/
+def Palette : ℕ → Type
+  | 0 => Unit
+  | n+1 => Palette n × (Palette n → ℕ)
+
+def count {A C : Type*} (p : A → C) (c : C) := Nat.card {a // p a = c}
+
+variable {V X Y : Type*}
+
+def colour (G : SimpleGraph X) : (n : ℕ) → X → Palette n
+  | 0 => fun _ => ()
+  | n+1 => fun x => (colour G n x, count (fun y : G.neighborSet x => colour G n y.val))
+
+def matched (G : SimpleGraph X) (H : SimpleGraph Y) :=
+  ∀ n, count (colour G n) = count (colour H n)
+
+/-- Pair equal colours by matching each fibre separately. -/
+lemma matching {A B C : Type*} [Finite A] [Finite B] (p : A → C) (q : B → C)
+    (h : count p = count q) : ∃ e : A ≃ B, ∀ a, p a = q (e a) := by
+  classical
+  have E (c : C) : {a // p a = c} ≃ {b // q b = c} := by
+    let _ := Fintype.ofFinite {a // p a = c}
+    let _ := Fintype.ofFinite {b // q b = c}
+    apply Fintype.equivOfCardEq
+    rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card]
+    exact congrFun h c
+  refine ⟨(Equiv.sigmaFiberEquiv p).symm.trans
+    ((Equiv.sigmaCongrRight E).trans (Equiv.sigmaFiberEquiv q)), fun a => ?_⟩
+  exact (E (p a) ⟨a,rfl⟩).property.symm
+
+lemma match_tree [Finite X] [Finite Y] {G : SimpleGraph X} {H : SimpleGraph Y}
+    (h : matched G H) [Finite V] (T : SimpleGraph V) (ht : T.IsTree) (n : ℕ) :
+    ∃ e : (T →g G) ≃ (T →g H), ∀ f a, colour G n (f a) = colour H n (e f a) := by
+  revert n
+  refine induction_tree (fun {V} T => ∀ n : ℕ, ∃ e : (T →g G) ≃ (T →g H),
+    ∀ f a, colour G n (f a) = colour H n (e f a)) ?_ ?_ T ht
+  · intro V _ T v n
+    obtain ⟨e,he⟩ := matching _ _ (h n)
+    refine ⟨(single T v G).trans (e.trans (single T v H).symm),fun f a => ?_⟩
+    rw [Subsingleton.elim a v]
+    exact he (f v)
+  · intro V _ T v w hw _ ih n
+    obtain ⟨e,he⟩ := ih (n+1)
+    have step (f : trim T v →g G) (a : Rest v) :
+        colour G n (f a) = colour H n (e f a) ∧
+        count (fun x : G.neighborSet (f a) => colour G n x.val) =
+        count (fun y : H.neighborSet (e f a) => colour H n y.val) := by
+      have m := he f a
+      rw [colour,colour] at m
+      exact Prod.mk.inj m
+    choose b hb using fun f => matching _ _ (step f w).2
+    refine ⟨(splitLeaf G hw).trans ((Equiv.sigmaCongr e b).trans (splitLeaf H hw).symm),
+      fun f a => ?_⟩
+    let z := splitLeaf G hw f
+    change colour G n (f a) = colour H n (extend hw (e z.1) (b z.1 z.2) a)
+    by_cases ha : a = v
+    · subst a
+      simpa only [extend,dite_eq_left rfl] using
+        (show colour G n (f v) = colour H n (b z.1 z.2).val from hb z.1 z.2)
+    · simp only [extend,dite_eq_right ha]
+      exact (step z.1 ⟨a,ha⟩).1
+
+theorem colours_trees [Finite X] [Finite Y] {G : SimpleGraph X} {H : SimpleGraph Y}
+    (h : matched G H) [Finite V] (T : SimpleGraph V) (ht : T.IsTree) :
+    Nat.card (T →g G) = Nat.card (T →g H) :=
+  Nat.card_congr (match_tree h T ht 0).choose
+
+end Arche.Lessons.Astra.ClaimsArrowsFirst1.Trees

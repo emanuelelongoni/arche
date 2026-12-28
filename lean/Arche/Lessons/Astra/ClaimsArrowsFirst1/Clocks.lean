@@ -137,3 +137,34 @@ private def decompose (hn : ∀ i, 0 < n i) :
       map_add' := fun a b => funext fun x => congrFun
         (map_add (ZMod.equivPi (n x.1) (hn x.1).ne') (a x.1) (b x.1)) x.2 }
   exact split.trans (RingEquiv.piCongrRight fun x => ZMod.ringEquivCongr (eq x)).toAddEquiv
+
+private lemma sufficient (hn : ∀ i, 0 < n i) (hm : ∀ j, 0 < m j)
+    (same : ∀ p k : ℕ, p.Prime → count n (p^(k+1)) = count m (p^(k+1))) :
+    Nonempty (Hands n ≃+ Hands m) := by
+  classical
+  have eq (t : Label) : Nat.card {x : Slot n // label n x = t} =
+      Nat.card {x : Slot m // label m x = t} := by
+    have e := exact_count n t hn
+    rw [same _ (t.2+1) t.1.property,same _ t.2 t.1.property,← exact_count m t hm] at e
+    exact Nat.add_right_cancel e
+  let matchAt (t : Label) : {x : Slot n // label n x = t} ≃ {x : Slot m // label m x = t} :=
+    Fintype.equivOfCardEq (by simpa only [Nat.card_eq_fintype_card] using eq t)
+  let e : Slot n ≃ Slot m := (Equiv.sigmaFiberEquiv (label n)).symm.trans
+    ((Equiv.sigmaCongrRight matchAt).trans (Equiv.sigmaFiberEquiv (label m)))
+  have lab (x : Slot n) : label n x = label m (e x) :=
+    ((matchAt (label n x) ⟨x,rfl⟩).property).symm
+  let changeSize : (∀ x : Slot n, ZMod (size (label n x))) ≃+
+      (∀ x : Slot n, ZMod (size (label m (e x)))) :=
+    (RingEquiv.piCongrRight (fun x => ZMod.ringEquivCongr (congrArg size (lab x)))).toAddEquiv
+  let reindex := (RingEquiv.piCongrLeft (fun y => ZMod (size (label m y))) e).toAddEquiv
+  exact ⟨(decompose n hn).trans (changeSize.trans (reindex.trans (decompose m hm).symm))⟩
+
+/-- All positive prime exponents are written k+1. The index types may be
+empty and the hours may include ones. -/
+theorem clocks (hn : ∀ i, 0 < n i) (hm : ∀ j, 0 < m j) :
+    Nonempty (Hands n ≃+ Hands m) ↔
+      ∀ p k : ℕ, p.Prime → count n (p^(k+1)) = count m (p^(k+1)) :=
+  ⟨fun ⟨e⟩ => necessary n m hn hm e,sufficient n m hn hm⟩
+
+end
+end Arche.Lessons.Astra.ClaimsArrowsFirst1.Clocks

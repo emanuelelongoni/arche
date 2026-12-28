@@ -145,8 +145,9 @@ def waiting(skip):
 class Library:
     """The newest text: open pull requests, then the integration branch, then main."""
 
-    def __init__(self, skip=(), last=()):
+    def __init__(self, skip=(), last=(), kept=()):
         self.last = last  # pull requests whose certificates let those of the others go first
+        self.kept = tuple(kept)  # beginnings of the names of texts that the owner judges, before and after their merge
         self.main = astra.Tree("origin/main")
         ahead = astra.git("rev-parse", "--verify", "--quiet", astra.AHEAD, fails=True).strip()
         self.base = astra.Tree(ahead) if ahead else self.main
@@ -162,6 +163,11 @@ class Library:
                                astra.changed_units(tree, f"origin/{pull['base']['ref']}")))
 
 
+    def offers(self, unit):
+        """Whether Astra may get this unit: not if it is one of the texts that the owner judges without Astra."""
+        return not about(unit).removeprefix("x.").startswith(self.kept)
+
+
 def field(name, text):
     found = re.search(rf"^{name}: *(\S+)", text, re.M)
     return found and found[1].strip("'\"")
@@ -175,7 +181,7 @@ def open_files(tree, among=None):
     """Files of drills, pages and readings that hold a claim whose certificate is still open."""
     return [p for p in tree.files if (among is None or p in among) and p.endswith(".yaml") and (
         p.startswith(("library/drills/", "library/pages/", "library/guides/")) or p.endswith("/mathematics.yaml"))
-        and re.search(r"^ *status: open$", tree.read(p), re.M)]
+        and entries(tree.read(p), "open")]
 
 
 def uncertified(library, busy, dealt):
@@ -202,13 +208,13 @@ def uncertified(library, busy, dealt):
     base = library.base
     for place, tree, branch, names, kinds in places:
         for path in open_files(tree, library.changed.get(branch)):
-            if f"file:{path}" not in seen and pending(library, tree, path, dealt):
+            if f"file:{path}" not in seen and library.offers(f"file:{path}") and pending(library, tree, path, dealt):
                 seen.add(f"file:{path}")
                 out.append(((place, False, -1), tree, branch, f"file:{path}", ("Claims", path), path, 0))
         for name in names:
             text = tree.read(tree.atoms[name])
             kind = field("kind", text)
-            if kind not in kinds or f"atom:{name}" in seen or re.search(r"^lean:", text, re.M) or (
+            if kind not in kinds or f"atom:{name}" in seen or not library.offers(f"atom:{name}") or re.search(r"^lean:", text, re.M) or (
                     name in base.atoms and re.search(r"^lean:", base.read(base.atoms[name]), re.M)):
                 continue
             seen.add(f"atom:{name}")
@@ -322,7 +328,7 @@ def to_review(library, claims, records, only=None):
     first = {}
     for u, t in todo:
         first.setdefault(u, t)
-    todo = {u: t for u, t in first.items() if u not in busy}
+    todo = {u: t for u, t in first.items() if u not in busy and library.offers(u)}
     if only is not None:
         todo = {u: todo[u] for u in only if u in todo}
     if not todo:
@@ -516,7 +522,7 @@ def next_piece(kind, wait):
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
     todo = plan()
-    library = Library(todo["skip"], todo.get("certificates_last", []))
+    library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []))
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
@@ -583,7 +589,7 @@ def entries(text, status):
     for line in text.splitlines():
         found = re.match(r" *- id: *(\S+)", line)
         last = found[1].strip("'\"") if found else last
-        if re.fullmatch(rf" *status: {status}", line) and last not in out:
+        if re.fullmatch(rf" *(status: {status}|lean: *\{{(.*, *)?status: {status} *[,}}].*)", line) and last not in out:
             out.append(last)
     return out
 
@@ -660,7 +666,8 @@ def show_board():
     refresh()
     claims, records = board(), astra.ledger()
     read, wanted, _ = records
-    library = Library(plan()["skip"])
+    todo = plan()
+    library = Library(todo["skip"], kept=todo.get("judged_by_owner", []))
     for c in claims:
         state = c["state"]
         if state == "working":
@@ -687,7 +694,8 @@ def show_board():
                                               (claimed, "open claims"), (proofs[place], "proofs without certificate"),
                                               (talks, "pieces not settled")) if n]
         lines.append(f"  #{number}: {', '.join(left) or 'nothing left'}")
-    print(f"to review: {len(astra.queue(*astra.present('origin/main', astra.AHEAD), read, wanted))} units, "
+    merged = [r for r in astra.queue(*astra.present("origin/main", astra.AHEAD), read, wanted) if library.offers(r[0])]
+    print(f"to review: {len(merged)} units, "
           f"and {total} that pull requests change")
     print("what each open pull request waits for:", *lines, sep="\n")
 

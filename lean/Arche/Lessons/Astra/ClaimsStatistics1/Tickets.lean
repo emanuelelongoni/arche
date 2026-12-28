@@ -159,3 +159,36 @@ lemma rising (k N : ℕ) :
     push_cast at he ⊢
     linear_combination ((N:ℝ)+2) * choose_inc N k + ((k:ℝ)+1) * he
 
+lemma mse_formula (N : ℕ) (hN : 4 ≤ N) (a : ℝ) :
+    mse N (fun s => a*M s - 1) =
+      a^2 * (2/3 * (N+1:ℝ)*(N+2:ℝ)) -
+      (a^2+2*a*(N+1:ℝ)) * (4/5 * (N+1:ℝ)) + (N+1:ℝ)^2 := by
+  rw [mse,mean, div_eq_iff (count_pos N hN).ne']
+  have poly (m : ℝ) : (a*m-1-N)^2 =
+      a^2 * (m*(m+1)) - (a^2+2*a*(N+1:ℝ))*m + (N+1:ℝ)^2 := by ring
+  simp only [poly, sum_add_distrib, sum_sub_distrib, ← mul_sum, sum_const, nsmul_eq_mul]
+  rw [rising 3 N, first 3 N, count]
+  have h₁ := choose_inc N 4
+  have h₂ := choose_inc (N+1) 5
+  norm_num at h₁ h₂ ⊢
+  linear_combination
+    ((a^2+2*a*(N+1:ℝ))*4/5 - a^2*2/3*(N+2:ℝ))*h₁ - (a^2*10/3)*h₂
+
+theorem smaller_is_better (N : ℕ) (hN : 4 ≤ N) :
+    mse N (fun s => 5/4*(M s:ℝ)-1) = ((N:ℝ)-4)*(N+1)/24 ∧
+    mse N (fun s => 6/5*(M s:ℝ)-1) =
+      (N+1:ℝ)^2/625 + 576/625 * (((N:ℝ)-4)*(N+1)/24) ∧
+    (mse N (fun s => 6/5*(M s:ℝ)-1) < mse N (fun s => 5/4*(M s:ℝ)-1) ↔ 9 ≤ N) := by
+  rw [mse_formula N hN, mse_formula N hN]
+  refine ⟨by ring, by ring, ?_⟩
+  have hp : (0:ℝ) < N+1 := by positivity
+  constructor
+  · intro h
+    by_contra hn
+    have hu : (N:ℝ) ≤ 8 := by exact_mod_cast (show N ≤ 8 by omega)
+    nlinarith [mul_le_mul_of_nonneg_right hu hp.le]
+  · intro h
+    have hl : (9:ℝ) ≤ N := by exact_mod_cast h
+    nlinarith [mul_le_mul_of_nonneg_right hl hp.le]
+
+end Arche.Lessons.Astra.ClaimsStatistics1.Tickets

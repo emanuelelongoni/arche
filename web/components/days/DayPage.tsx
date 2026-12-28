@@ -105,8 +105,8 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
     <main className="front">
       {home && (
         <div className="front__mine">
-          {(door === null || mine) && <Mine />}
           {mine && <Yours were={false} />}
+          {(door === null || mine) && <Mine />}
           {mine && door === "work" && (
             <Link href={`/day/${at}`} className="today">
               <img src={`/days/${shown.post.id}.jpg`} alt="" width={480} height={320} />

@@ -63,15 +63,17 @@ test("the choice goes with the account", async ({ browser }) => {
   };
   const mac = await device();
   await mac.goto("/");
-  await mac.getByLabel("My own work first").check();
+  // With an account one's own work comes first by itself.
+  await expect(mac.getByLabel("My own work first")).toBeChecked();
+  await mac.getByLabel("Only my own work").check();
   // Nobody leaves within a few milliseconds of choosing. The choice is stored in that time.
   await mac.waitForTimeout(500);
   await mac.goto("/desk");
   await expect(mac.locator(".standing")).toHaveAttribute("data-state", "same");
   const pad = await device();
   await pad.goto("/");
-  await expect(pad.getByLabel("My own work first")).toBeChecked();
-  await expect(pad.getByText("Nothing is begun yet")).toBeVisible();
+  await expect(pad.getByLabel("Only my own work")).toBeChecked();
+  await expect(pad.getByRole("region", { name: "Your day" })).toBeVisible();
 });
 
 test("an old address of the crown leads to the map", async ({ page }) => {

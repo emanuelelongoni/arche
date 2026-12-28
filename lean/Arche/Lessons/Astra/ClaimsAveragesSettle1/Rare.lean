@@ -133,7 +133,7 @@ lemma probable (h : ∀ i, Measurable (Y i))
   have e : |Y i ω| = (time i:ℝ) * (s i).indicator (1 : Ω → ℝ) ω := by
     rcases hw i with a|a
     · have k : 0 < time i := Nat.zero_lt_of_lt (above i)
-      simp [s,a,k.ne]
+      simp [s,a,k.ne']; exact_mod_cast k.ne
     · rw [indicator_of_mem (show ω ∈ s i from a),a];simp
   dsimp only [Z,weight]
   split <;> simp [e]

@@ -13,8 +13,8 @@ abbrev res (P : Set M) (p : P) (k : ℕ) :=
 prescribed value there and maps to zero at all other punctures. -/
 lemma liftOne (p : P) {B : Set M} (inside : p.val ∈ interior B)
     (only : ∀ q : P, q ≠ p → q.val ∉ B) (k : ℕ)
-    (a : localHomology Z {p.val} k) :
-    ∃ b : localHomology Z P k, (res P p k).hom b = a ∧
+    (a : localHomology (A := ModuleCat.{0} ℤ) Z {p.val} k) :
+    ∃ b : localHomology (A := ModuleCat.{0} ℤ) Z P k, (res P p k).hom b = a ∧
       ∀ q : P, q ≠ p → (res P q k).hom b = 0 := by
   let U : Set (TopCat.of M) := {p.val}ᶜ
   have cover : interior B ∪ interior U = univ := by
@@ -33,9 +33,9 @@ lemma liftOne (p : P) {B : Set M} (inside : p.val ∈ interior B)
   · have comp : TopPair.singularHomologyMap i Z k ≫ res P p k =
         TopPair.singularHomologyMap (TopPair.excisionMap B U) Z k := by
       unfold res localHomologyRestriction i
-      rw [← TopPair.singularHomologyMap_comp,TopPair.interPairMapOfSubset_comp_ofSubsetMap_id]
+      rw [← TopPair.singularHomologyMap_comp]
       exact congrArg (fun f => TopPair.singularHomologyMap f Z k)
-        (TopPair.interPairMapOfSubset_eq_excisionMap (A := B) (B := U))
+        (TopPair.hom_ext_of_fst _ (TopCat.ext fun _ => rfl))
     exact (congrArg (fun f => ModuleCat.Hom.hom f c) comp).trans hc
   · intro q ne
     have subq : B ⊆ ({q.val}ᶜ : Set M) := fun z hz e =>
@@ -49,10 +49,10 @@ lemma liftOne (p : P) {B : Set M} (inside : p.val ∈ interior B)
     exact congrArg (fun f => ModuleCat.Hom.hom f c) comp
 
 lemma onto (P : Set M) (hP : P.Finite) (k : ℕ) :
-    Function.Surjective (fun a : localHomology Z P k =>
+    Function.Surjective (fun a : localHomology (A := ModuleCat.{0} ℤ) Z P k =>
       fun p : P => (res P p k).hom a) := by
   classical
-  letI := hP.fintype
+  let inst := hP.fintype
   intro a
   obtain ⟨r,hr,hd⟩ := balls P hP
   have pick (p : P) := liftOne p (B := closedBall p.val (r p))

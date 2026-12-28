@@ -12,7 +12,7 @@ variable {n : ℕ}
 
 lemma low (P : Set (E (n+3))) (hp : P.Finite) (x : ↥(Pᶜ)) :
     ∀ j < n+2, Subsingleton (HomotopyGroup (Fin j) ↥(Pᶜ) x) := by
-  haveI : SimplyConnectedSpace ↥(Pᶜ) := Loops.simple (by omega) P hp
+  have : SimplyConnectedSpace ↥(Pᶜ) := Loops.simple (by omega) P hp
   intro j
   induction j using Nat.strong_induction_on with
   | ind j ih =>
@@ -20,7 +20,7 @@ lemma low (P : Set (E (n+3))) (hp : P.Finite) (x : ↥(Pᶜ)) :
     by_cases h : j < 2
     · exact subsingleton_homotopyGroup_of_lt_two x h
     obtain ⟨l,rfl⟩ : ∃ l, j = l+2 := ⟨j-2,by omega⟩
-    haveI := positive P hp (j := l+1) (by omega)
+    have := positive P hp (j := l+1) (by omega)
     have e := HomotopyGroup.hurewiczAddEquiv (x := x) (n := l)
       (fun k hk => ih k hk (hk.trans hj))
     exact (Additive.ofMul.trans e.toEquiv).injective.subsingleton
@@ -35,7 +35,7 @@ def wind (P : Set (E (n+3))) (x : ↥(Pᶜ))
 def wrap (P : Set (E (n+3))) (hp : P.Finite) (x : ↥(Pᶜ)) :
     Additive (HomotopyGroup (Fin (n+2)) ↥(Pᶜ) x) ≃+ (P → ℤ) :=
   (HomotopyGroup.hurewiczAddEquiv (low P hp x)).trans
-    (coordinates P hp).toAddEquiv
+    (coordinates P hp)
 
 lemma wrap_apply (P : Set (E (n+3))) (hp : P.Finite) (x : ↥(Pᶜ))
     (a : HomotopyGroup (Fin (n+2)) ↥(Pᶜ) x) (p : P) :
@@ -62,7 +62,9 @@ lemma square (P : Set (E 3)) (hp : P.Finite) (x : ↥(Pᶜ))
     rw [← nullity]
     change Additive.ofMul (⟦f⟧ : HomotopyGroup (Fin 2) ↥(Pᶜ) x) =
       (0 : Additive (HomotopyGroup (Fin 2) ↥(Pᶜ) x)) ↔ _
-    rw [← (wrap (n := 0) P hp x).map_eq_zero_iff,funext_iff]
+    let a : HomotopyGroup (Fin 2) ↥(Pᶜ) x := ⟦f⟧
+    refine ((wrap (n := 0) P hp x).map_eq_zero_iff (x := Additive.ofMul a)).symm.trans ?_
+    rw [funext_iff]
     exact forall_congr' fun p => by rw [wrap_apply]; rfl
   refine ⟨e,fun h => e.mpr fun p => ?_⟩
   have hp' := (nullity (GenLoop.map (keep P p) (rfl : keep P p x = keep P p x) f)).mpr (h p)
@@ -76,7 +78,7 @@ theorem certificate :
     (∀ (n : ℕ) (P : Set (E (n+3))) (_ : P.Finite) (x : ↥(Pᶜ)),
       SimplyConnectedSpace ↥(Pᶜ) ∧
       (∀ j < n+2, Subsingleton (HomotopyGroup (Fin j) ↥(Pᶜ) x)) ∧
-      (∀ j ≠ n+2, Subsingleton ((reducedSingularHomologyFunctor Z j).obj (TopCat.of ↥(Pᶜ)))) ∧
+      (∀ j ≠ n+2, Subsingleton ((reducedSingularHomologyFunctor (C := ModuleCat.{0} ℤ) Z j).obj (TopCat.of ↥(Pᶜ)))) ∧
       ∃ e : Additive (HomotopyGroup (Fin (n+2)) ↥(Pᶜ) x) ≃+ (P → ℤ),
         ∀ a p, e (Additive.ofMul a) p = wind P x a p) ∧
     ∀ (P : Set (E 3)) (_ : P.Finite) (x : ↥(Pᶜ)) (f : Ω^ (Fin 2) ↥(Pᶜ) x),

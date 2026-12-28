@@ -6,13 +6,20 @@ namespace Arche.Lessons.Astra.TopCellsPSurfacesOnTrust1.Split
 
 open Shared TauCeti CategoryTheory Set
 
+noncomputable def generator {N : ModuleCat ℤ} (x : N) : Z ⟶ N :=
+  ModuleCat.ofHom (LinearMap.toSpanSingleton ℤ N x)
+
+lemma value {N : ModuleCat ℤ} (x : N) (r : ℤ) :
+    (generator x).hom r = r • x := by
+  exact (LinearMap.toSpanSingleton_apply ℤ N x r).trans (by simpa only [Int.cast_id] using (Int.cast_smul_eq_zsmul ℤ r x))
+
 /-- Step 2 of top.cells.punctured-space.proof, injectivity. The complements
 of any two distinct punctures form an open cover. Apply excision for the
 finite intersection to the morphisms sending the generator of ℤ to the
 classes under comparison. This also covers the empty family. -/
 theorem inj {M : Type} [TopologicalSpace M] [T2Space M] (P : Set M)
     (h : P.Finite) (k : ℕ) :
-    Function.Injective (fun a : localHomology Z P k => fun p : P =>
+    Function.Injective (fun a : (localHomology Z P k : ModuleCat ℤ) => fun p : P =>
       (localHomologyRestriction Z (singleton_subset_iff.mpr p.property) k).hom a) := by
   intro a b eq
   have : Finite P := h
@@ -33,8 +40,6 @@ theorem inj {M : Type} [TopologicalSpace M] [T2Space M] (P : Set M)
       exact fun e => hx ((show x = p.val from e).symm ▸ p.property)
     · intro hx hxp
       exact hx ⟨x,hxp⟩ rfl
-  let generator (c : localHomology Z P k) : Z ⟶ localHomology Z P k :=
-    ModuleCat.ofHom (LinearMap.toSpanSingleton ℤ _ c)
   have e : generator a = generator b := by
     apply TopPair.singularHomology_iInter_hom_ext Z cover inter k
     intro p _
@@ -42,10 +47,10 @@ theorem inj {M : Type} [TopologicalSpace M] [T2Space M] (P : Set M)
     intro r
     let j := localHomologyRestriction Z (singleton_subset_iff.mpr p.property) k
     have ep : j.hom a = j.hom b := congrFun eq p
-    change j.hom ((r:ℤ) • a) = j.hom ((r:ℤ) • b)
-    rw [map_smul,map_smul,ep]
-  have atOne : (1:ℤ) • a = (1:ℤ) • b :=
-    congrArg (fun f : Z ⟶ localHomology Z P k => f (1:ℤ)) e
-  simpa using atOne
+    change j.hom ((generator a).hom r) = j.hom ((generator b).hom r)
+    rw [value,value,map_zsmul,map_zsmul,ep]
+  have atOne := congrArg (fun f : Z ⟶ localHomology Z P k => f.hom (1:ℤ)) e
+  rw [value,value,one_smul,one_smul] at atOne
+  exact atOne
 
 end Arche.Lessons.Astra.TopCellsPSurfacesOnTrust1.Split

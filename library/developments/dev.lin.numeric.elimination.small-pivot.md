@@ -151,7 +151,7 @@ No exchange is needed: in each step before the last column, all entries of the p
 
 With $60$ rows this is more than $5 \cdot 10^{17}$. In double precision the neighbours of this number are more than $60$ away from it, so adding $1$ would not change it. The matrix itself comes through unharmed, since doubling is exact. But the right side is added up in the same way, and its numbers grow and are rounded. At the end one gets the unknowns back by subtracting large numbers that are nearly equal, and then small errors of these large numbers can spoil everything.
 
-We let it run. For $60$ rows and an easy right side the answer was wrong by [more than half of its length][^run]. Yet the condition number of this matrix is only about $27$.
+We let it run. We chose a solution for $60$ rows and calculated the right side from it. The error of the answer was longer than [half of the solution that we had chosen][^run]. Yet the condition number of this matrix is only about $27$.
 
 [^run]: The relative error was about $0.555$. With $50$ rows it was about $0.0012$, and with $40$ rows about $9.4 \cdot 10^{-8}$. The program is `library/evidence/replays/lin.numeric.calculated-answers.py`, and its output is in the file `lin.numeric.calculated-answers.json` beside it.
 

@@ -26,5 +26,17 @@ theorem whichNumbers (χ : ℤ)
     · rintro ⟨g, hg, h⟩
       omega
 
+open Finset
+
+theorem dimensionFromCount {F E : Type*} (faces : Finset F) (edges : Finset E)
+    (inc : F → E → Prop) [∀ f e, Decidable (inc f e)]
+    (triangles : ∀ f ∈ faces, (edges.bipartiteAbove inc f).card = 3)
+    (closed : ∀ e ∈ edges, (faces.bipartiteBelow inc e).card = 2)
+    (V b : ℕ) (vertices : V = 12) (fields : faces.card = 40)
+    (euler : (V : ℤ) - edges.card + faces.card = 1 - (b : ℤ) + 1) :
+    edges.card = 60 ∧ b = 10 := by
+  have count := card_mul_eq_card_mul inc triangles closed
+  omega
+
 end
 end Arche.Lessons.Astra.ClaimsDevTopCohomologyDualityMillsAndStreams2.Dimensions

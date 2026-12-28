@@ -70,7 +70,7 @@ The points are the poles of the function above the line. The large way back cost
 :::pause
 For which quotients $\frac{p(x)}{q(x)}$ of polynomials does the same calculation work?
 +++
-The line must not meet a pole, so $q$ has no real zeros. And the half circle must be free: the length $\pi R$ times the size must tend to $0$. So the degree of $q$ must be larger than that of $p$ by at least $2$. This is also what one needs for the area to be finite.
+First cancel all common factors. The line must not meet a pole, so then $q$ has no real zeros. And our estimate must show that the half circle is free: the length $\pi R$ times the greatest size must tend to $0$. For $p \ne 0$ this is so exactly if the degree of $q$ is larger than that of $p$ by at least $2$. This is also what one needs for the area between the graph and the line to be finite.
 :::
 
 ::drills line
@@ -88,7 +88,7 @@ Take $\frac{\cos z}{1 + z^2}$ and the half circle. The only pole above the line 
 :::pause
 This is more than $\pi$, so it is wrong. Where is the mistake?
 +++
-In the way back. On the line the cosine is at most $1$, but at $z = iy$ it is $\frac{e^{-y} + e^y}2$. On the half circle the function becomes as large as $\frac{e^R}{2R^2}$. The way back is not free at all.
+In the way back. On the line the cosine is at most $1$, but at $z = iy$ it is $\frac{e^{-y} + e^y}2$. At the top of the half circle the function has the size $\frac{e^R + e^{-R}}{2(R^2 - 1)}$, and this grows without bound. So our estimate says nothing. And the way back is indeed not free. For every $R > 1$ the round trip costs about $4.85$, and the line gives at most $\pi$. So more than $1.7$ always remains for the way back.
 :::
 
 The cosine is the sum of $\frac12e^{iz}$ and $\frac12e^{-iz}$. One of them grows above the line and the other falls. We take the one that falls. For $z = x + iy$ we have $|e^{iz}| = e^{-y}$, and this is at most $1$ above the line.
@@ -146,7 +146,7 @@ What is the residue of $\pi\cot\pi z$ at the whole number $n$? What is the resid
 The slope of $\sin\pi z$ at $n$ is $\pi\cos\pi n$, so the residue is $\frac{\pi\cos\pi n}{\pi\cos\pi n} = 1$. With the factor $f$ it is $f(n)$.
 :::
 
-So a sum $\sum f(n)$ over all whole numbers is a sum of residues. Take [a very large circle][^circle]. If it is free, then the sum of *all* residues is $0$. The $f(n)$ and the few residues at the poles of $f$ cancel.
+So a sum $\sum f(n)$ over all whole numbers is a sum of residues. Take [a very large circle][^circle]. Let $f$ have only finitely many poles, none of them at a whole number, and let the integrals of $f(z)\pi\cot\pi z$ over the circles $|z| = N + \frac12$ tend to $0$. Then the sum of the $f(n)$ from $-N$ to $N$ tends to minus the sum of the few other residues of $f(z)\pi\cot\pi z$, those at the poles of $f$. If the series converges absolutely, this is its sum.
 
 [^circle]: ![circle]
   The poles of $\frac{\pi\cot\pi z}{1 + z^2}$: the whole numbers, and $\pm i$ (open points). The circle passes between two whole numbers.
@@ -216,9 +216,9 @@ $$\begin{aligned}A &= \frac1k\sum_{j = 1}^{k - 1}\cot\frac{\pi j}k\cot\frac{\pi 
 +++ hint
 Take $f(z) = \cot\pi z\cot\pi hz\cot\pi kz$. It has the period $1$. Go round a rectangle of width $1$ that is very high and very deep, so that the two vertical sides cancel. For $z = x + iy$ the cotangent of $\pi z$ tends to $-i$ if $y \to \infty$, and to $i$ if $y \to -\infty$. Near $0$ one has $\cot u = \frac1u - \frac u3 - \cdots$
 +++
-1. Let the vertical sides pass through $-\delta$ and $1 - \delta$ with a small $\delta > 0$, so that no pole lies on them. They cancel. Below we go to the right, and $f$ tends to $i^3 = -i$. Above we go to the left, and $f$ tends to $(-i)^3 = i$. So for a rectangle of growing height the round trip tends to $-i - i = -2i$. As the residues inside do not change, their sum is $\frac{-2i}{2\pi i} = -\frac1\pi$.
+1. Let the vertical sides pass through $-\delta$ and $1 - \delta$ with $\delta > 0$ smaller than $\frac1h$ and $\frac1k$, so that no pole lies on them. They cancel. Below we go to the right, and $f$ tends to $i^3 = -i$. Above we go to the left, and $f$ tends to $(-i)^3 = i$. So for a rectangle of growing height the round trip tends to $-i - i = -2i$. As the residues inside do not change, their sum is $\frac{-2i}{2\pi i} = -\frac1\pi$.
 
-   The poles inside are $0$, the $\frac jk$ and the $\frac jh$ with $0 < j < k$ or $0 < j < h$. As $h$ and $k$ have no common divisor, all but $0$ are of order at most $1$. At $\frac jk$ the residue of $\cot\pi kz$ is $\frac1{\pi k}$. So these points contribute $\frac A\pi$ together, and the $\frac jh$ contribute $\frac B\pi$. At $0$
+   Inside there can be poles only at $0$, at the $\frac jk$ with $0 < j < k$ and at the $\frac jh$ with $0 < j < h$. As $h$ and $k$ have no common divisor except $1$, no two of these points are equal, and at each of them but $0$ only one of the three factors has a pole. At $\frac jk$ it is $\cot\pi kz$, with the residue $\frac1{\pi k}$, and the residue of $f$ is this number times the values of the other two factors. (If one of them is $0$, there is no pole, and the residue is $0$.) So these points contribute $\frac A\pi$ together, and the $\frac jh$ contribute $\frac B\pi$. At $0$
 
    $$\begin{aligned}f(z) = \frac1{\pi^3hkz^3}&\Bigl(1 - \frac{\pi^2z^2}3 - \cdots\Bigr)\\\cdot&\Bigl(1 - \frac{\pi^2h^2z^2}3 - \cdots\Bigr)\\\cdot&\Bigl(1 - \frac{\pi^2k^2z^2}3 - \cdots\Bigr) ,\end{aligned}$$
 

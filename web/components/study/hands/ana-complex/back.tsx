@@ -61,7 +61,7 @@ export default function Back() {
                 <dt>together</dt>
                 <dd>{number(R > 1 ? ROUND[f] : 0)}</dd>
               </dl>
-              <p className="big">{R < 1 ? "No pole inside yet: line and way back cancel." : f === 1 ? "The way back is not free. It grows without bound." : "The sum stays, and the way back becomes free."}</p>
+              <p className="big">{R < 1 ? "No pole inside yet: line and way back cancel." : f === 1 ? `The way back is not free: it tends to ${dec(Math.PI * Math.sinh(1), 3)}, not to 0.` : "The sum stays, and the way back becomes free."}</p>
               <p>{R < 1 ? "Let the half circle pass over the poles." : f === 1 ? "The sum is fixed here, too. But it says nothing about the line alone." : `So the line alone gives ${dec(ROUND[f], 3)} in the end.`}</p>
             </>
           )}

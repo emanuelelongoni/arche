@@ -56,6 +56,8 @@ Twelve invented learners of each kind study for twelve weeks in all thirteen sub
 
 So the repairs help those who begin, and for the others this shows no difference beyond chance. It is no evidence that real readers learn more.
 
+The same evening the page was opened as a beginner who names no subject, and it offered the first reading on rings, "What does it mean that a ring acts?". By the plan it needs nothing, but its examples are groups. The plan says so under `helps`, and the engine had not read that. Now a reading is worth up to 30% less to somebody who has nothing of what helps with it. The 30% is a guess. The first proposal is now one that nothing else would have helped. In the simulation nothing changes beyond chance: proposals fit 93% before and now for those who had begun nothing, and 69% before and now for those who knew things here and there.
+
 ## Known before, or learned here?
 
 Invented learners study for sixteen weeks, one reading on each of five days a week, 80 readings in four subjects. They forget; what they work on lasts longer, and what stands on it helps by the 0.28 above. The engine sees only their answers (`node web/scripts/simulate-study.mjs 40 112`; 40 learners, the same for every way; standard errors of the last column 0.6 to 2.4).

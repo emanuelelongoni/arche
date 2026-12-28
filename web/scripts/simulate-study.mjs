@@ -145,7 +145,7 @@ if (isMainThread) {
   const TREES = [...new Set(all.map((p) => p.tree))];
   const nodes = all.map((p) => ({ id: p.id, needs: p.needs, tree: TREES.indexOf(p.tree) }));
   const open = opens(nodes);
-  const readings = nodes.map((n, i) => ({ ...n, inquiry: all[i].inquiry.id, role: all[i].reading.role, opens: open[i], written: true, minutes: 20, questions: [0, 1].map((k) => ({ id: `${n.id}#${k}`, guess: 0.2, needs: [] })) }));
+  const readings = nodes.map((n, i) => ({ ...n, helps: all.flatMap((x, j) => (x.id in all[i].reading.helps ? [j] : [])), inquiry: all[i].inquiry.id, role: all[i].reading.role, opens: open[i], written: true, minutes: 20, questions: [0, 1].map((k) => ({ id: `${n.id}#${k}`, guess: 0.2, needs: [] })) }));
   const d = { subjects: TREES.map((id) => ({ id, title: id })), readings, further: [], inquiries: [], background: [], devs: {}, owner: Object.fromEntries(readings.flatMap((r, i) => r.questions.map((q) => [q.id, i]))) };
   const workers = Math.min(4, availableParallelism());
   const parts = await Promise.all(Array.from({ length: workers }, (_, w) => new Promise((ok, no) => new Worker(import.meta.filename, { workerData: { d, days, part: process.argv[4] ?? "", seeds: Array.from({ length: learners }, (_, i) => i + 1).filter((x) => x % workers === w) } }).on("message", ok).on("error", no))));

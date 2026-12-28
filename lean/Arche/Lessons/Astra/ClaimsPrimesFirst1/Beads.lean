@@ -51,7 +51,7 @@ lemma mem (n : ℕ) (hn : 0 < n) (x : Row) :
     refine ⟨fun i => x i,Finset.mem_univ _,?_⟩
     funext i
     have e := congrFun (hx.iterate_mod_apply i) 0
-    simpa only [rotated,zero_add] using e
+    simpa only [repeatRow,rotated,zero_add] using e
 
 def primRows (d : ℕ) (hd : 0 < d) : Finset Row :=
   (rows d hd).filter fun x => minimalPeriod turn x = d

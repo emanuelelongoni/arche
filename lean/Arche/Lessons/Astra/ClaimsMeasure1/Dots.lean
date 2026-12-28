@@ -37,7 +37,7 @@ private lemma region_bounds (A : Set Plane) {t : ℝ} (ht : 0 < t) :
   apply Metric.mem_cthickening_of_dist_le y x _ _ hx
   have a := dist_corner ht x
   rw [e] at a
-  exact (dist_triangle_left y x _).trans (by linarith [dist_corner ht y])
+  exact (dist_triangle_left y x (t⁻¹ • real (corner t y))).trans (by linarith [dist_corner ht y])
 
 private lemma region_volume (h : Bornology.IsBounded A) {t : ℝ} (ht : 0 < t) :
     volume.real (region A t) = ((corner t '' A).ncard : ℝ) / t^2 := by
@@ -48,7 +48,7 @@ private lemma region_volume (h : Bornology.IsBounded A) {t : ℝ} (ht : 0 < t) :
     exact Metric.mem_cthickening_of_dist_le _ x _ _ hx (dist_corner ht x)
   have e : region A t = ⋃ z ∈ fin.toFinset, {y | corner t y = z} := by
     ext y
-    simp [region]
+    simp [region,eq_comm]
   have hfin : ∀ z ∈ fin.toFinset, volume {y | corner t y = z} ≠ ⊤ := by
     intro z _
     rw [corner_eq_iff ht, volume_pi_pi]
@@ -87,11 +87,12 @@ theorem thin_iff (h : Bornology.IsBounded A) : Thin A ↔ volume (frontier A) = 
     isClosed_frontier frontier_subset_closure
   have hl := cell_limit hc
   rw [← measureReal_eq_zero_iff hc.measure_lt_top.ne]
-  exact ⟨fun t => tendsto_nhds_unique hl t,fun e => e ▸ hl⟩
+  exact ⟨fun t => tendsto_nhds_unique hl t,fun e => by rw [e] at hl; exact hl⟩
 
 private lemma borel_limit (hb : Bornology.IsBounded A) (hm : MeasurableSet A)
     (hf : volume (frontier A) = 0) : HasSize A (volume.real A) := by
-  simpa [HasSize,dots,Function.comp_def,Nat.card_coe_set_eq] using
+  unfold HasSize dots
+  simpa [Function.comp_def,Nat.card_coe_set_eq] using
     (integer_points hb hm hf).comp tendsto_natCast_atTop_atTop
 
 private lemma dots_mono (hs : A ⊆ B) (hb : Bornology.IsBounded B) (n : ℕ) (hn : 0 < n) :
@@ -115,11 +116,94 @@ theorem size (h : Figure A) : HasSize A (volume.real A) := by
     ((eventually_gt_atTop 0).mono (dots_mono interior_subset h.1))
     ((eventually_gt_atTop 0).mono (dots_mono subset_closure h.1.closure))
 
-#check isBounded_pi
-#check Bornology.isBounded_pi
-#check IsCompact.of_isClosed_subset
-#check measure_image_add_right
-#check Homeomorph.image_eq_preimage_symm
-#check Matrix.toLin'_apply
-#check Matrix.det_fin_two
-#check Matrix.cons_val_zero
+theorem additive (ha : Figure A) (hb : Figure B) (hd : volume (A ∩ B) = 0) :
+    Figure (A ∪ B) ∧ HasSize (A ∪ B) (volume.real A + volume.real B) := by
+  have a := (thin_iff ha.1).mp ha.2
+  have b := (thin_iff hb.1).mp hb.2
+  have hu : Figure (A ∪ B) := by
+    refine ⟨ha.1.union hb.1,(thin_iff (ha.1.union hb.1)).mpr ?_⟩
+    exact measure_mono_null (frontier_union_subset A B)
+      (measure_union_null (measure_mono_null inter_subset_left a)
+        (measure_mono_null inter_subset_right b))
+  have eq := measureReal_union₀ (s := A) (nullMeasurableSet_of_null_frontier b) hd
+    ha.1.measure_lt_top.ne hb.1.measure_lt_top.ne
+  exact ⟨hu, by rw [← eq]; exact size hu⟩
+
+private lemma image_figure (h : Figure A) (f : Plane ≃ₜ Plane)
+    (null : volume (f '' frontier A) = 0) : Figure (f '' A) := by
+  have b := (h.1.isCompact_closure.image f.continuous).isBounded.subset
+    (image_mono (subset_closure (s := A)))
+  rw [f.image_frontier] at null
+  exact ⟨b,(thin_iff b).mpr null⟩
+
+theorem linear (h : Figure A) (f : Plane →ₗ[ℝ] Plane) (hf : LinearMap.det f ≠ 0) :
+    Figure (f '' A) ∧ volume.real (f '' A) = |LinearMap.det f| * volume.real A ∧
+    HasSize (f '' A) (|LinearMap.det f| * volume.real A) := by
+  have null : volume (f '' frontier A) = 0 := by
+    rw [Measure.addHaar_image_linearMap, (thin_iff h.1).mp h.2, mul_zero]
+  have hi : Figure (f '' A) := image_figure h
+    (f.equivOfDetNeZero hf).toContinuousLinearEquiv.toHomeomorph null
+  have eq : volume.real (f '' A) = |LinearMap.det f| * volume.real A := by
+    rw [measureReal_def,Measure.addHaar_image_linearMap,ENNReal.toReal_mul,
+      ENNReal.toReal_ofReal (abs_nonneg _),measureReal_def]
+  exact ⟨hi,eq,by rw [← eq]; exact size hi⟩
+
+theorem translate (h : Figure A) (a : Plane) :
+    Figure ((fun x => x+a) '' A) ∧ HasSize ((fun x => x+a) '' A) (volume.real A) := by
+  have eq (s : Set Plane) : volume ((fun x => x+a) '' s) = volume s := by
+    rw [show (fun x => x+a) '' s = (fun x => x+(-a)) ⁻¹' s by
+      ext x
+      simp only [mem_image,mem_preimage]
+      constructor
+      · rintro ⟨y,hy,rfl⟩
+        simpa using hy
+      · intro hx
+        exact ⟨_,hx,by simp⟩]
+    exact measure_preimage_add_right volume _ _
+  have f : Figure ((fun x => x+a) '' A) := image_figure h (Homeomorph.addRight a)
+    ((eq _).trans ((thin_iff h.1).mp h.2))
+  refine ⟨f,?_⟩
+  have hs := size f
+  rwa [measureReal_def,eq] at hs
+
+def turn (α : ℝ) : Plane →ₗ[ℝ] Plane :=
+  Matrix.toLin' !![Real.cos α, -Real.sin α; Real.sin α, Real.cos α]
+
+theorem move (h : Figure A) (α : ℝ) (a : Plane) :
+    Figure ((fun x => turn α x + a) '' A) ∧
+    HasSize ((fun x => turn α x + a) '' A) (volume.real A) := by
+  have hd : LinearMap.det (turn α) = 1 := by
+    simp [turn,LinearMap.det_toLin',Matrix.det_fin_two]
+    nlinarith [Real.sin_sq_add_cos_sq α]
+  obtain ⟨b,eq,_⟩ := linear h (turn α) (by rw [hd]; norm_num)
+  have f := translate b a
+  rw [image_image,eq,hd,abs_one,one_mul] at f
+  exact f
+
+def rect (s t a b : ℝ) : Set Plane :=
+  univ.pi ![Ico s (s+a),Ico t (t+b)]
+
+theorem rectangle (s t a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    Figure (rect s t a b) ∧ HasSize (rect s t a b) (a*b) := by
+  have bound : Bornology.IsBounded (rect s t a b) := by
+    apply Bornology.isBounded_pi.mpr
+    right
+    intro i
+    fin_cases i <;> exact Metric.isBounded_Ico _ _
+  have cv : Convex ℝ (rect s t a b) := by
+    apply convex_pi
+    intro i _
+    fin_cases i <;> exact convex_Ico _ _
+  have fig : Figure (rect s t a b) := ⟨bound,(thin_iff bound).mpr (cv.addHaar_frontier volume)⟩
+  have eq : volume.real (rect s t a b) = a*b := by
+    rw [rect,measureReal_def,volume_pi_pi,Fin.prod_univ_two]
+    simp [Real.volume_Ico, ENNReal.toReal_mul,ENNReal.toReal_ofReal ha,ENNReal.toReal_ofReal hb]
+  exact ⟨fig,by rw [← eq]; exact size fig⟩
+
+theorem certificate :
+    (type_of% rectangle) ∧ (type_of% (@thin_iff)) ∧ (type_of% (@size)) ∧
+    (type_of% (@additive)) ∧ (type_of% (@move)) :=
+  ⟨rectangle,@thin_iff,@size,@additive,@move⟩
+
+end
+end Arche.Lessons.Astra.ClaimsMeasure1.Dots

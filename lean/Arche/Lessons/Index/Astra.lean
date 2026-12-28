@@ -1147,6 +1147,7 @@ import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Arm
 import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Complete
 import Arche.Lessons.Astra.GeoConvexBodiesKSeventhSelection1.JohnBound
 import Arche.Lessons.Astra.GeoManifoldsLTopologyCategories1.DeRham
+import Arche.Lessons.Astra.GeoManifoldsPSurfacesOnTrust1.ConvexBalls
 import Arche.Lessons.Astra.GeoManifoldsPSurfacesOnTrust1.Cover
 import Arche.Lessons.Astra.GeoManifoldsPSurfacesOnTrust1.Star
 import Arche.Lessons.Astra.GeoRiemannRochNMissingGeometry1.Euler

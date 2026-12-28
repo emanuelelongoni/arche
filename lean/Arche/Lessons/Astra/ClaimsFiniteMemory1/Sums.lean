@@ -159,7 +159,9 @@ def path (q : M.Q) : List (Col A) → Prop
 theorem paths (s : Finset M.Q) (w : List (Col A)) :
     (project M).accept (w.foldl (successors M) s) = true ↔ ∃ q ∈ s, path M q w := by
   induction w generalizing s with
-  | nil => simp only [List.foldl_nil, project, decide_eq_true_eq, path]; simp only [Reach.correct]
+  | nil =>
+    change decide (∃ q ∈ s, Reach.reach (pad M) M.accept q = true) = true ↔ _
+    exact decide_eq_true_iff.trans (by simp only [Reach.correct, path])
   | cons d w ih =>
     rw [List.foldl_cons, ih]
     simp only [successors, Finset.mem_biUnion, Finset.mem_insert, Finset.mem_singleton, path]
@@ -244,5 +246,63 @@ theorem thereIs (P : (Option A → ℕ) → Prop)
     (h : ∀ u, M.run u = true ↔ P (values u)) (w : List (Col A)) :
     (project M).run w = true ↔ ∃ y, P (extend y (values w)) := by
   exact (paths M {M.start} w).trans (by simpa using path_iff M w M.start P h)
+
+inductive Formula : Type → Type 1
+  | eq {A : Type} (l r : Term A) : Formula A
+  | conj {A : Type} (l r : Formula A) : Formula A
+  | disj {A : Type} (l r : Formula A) : Formula A
+  | neg {A : Type} (p : Formula A) : Formula A
+  | ex {A : Type} (p : Formula (Option A)) : Formula A
+  | all {A : Type} (p : Formula (Option A)) : Formula A
+
+def truth : {A : Type} → Formula A → (A → ℕ) → Prop
+  | _, .eq l r, v => l.eval v = r.eval v
+  | _, .conj l r, v => truth l v ∧ truth r v
+  | _, .disj l r, v => truth l v ∨ truth r v
+  | _, .neg p, v => ¬ truth p v
+  | _, .ex p, v => ∃ y, truth p (extend y v)
+  | _, .all p, v => ∀ y, truth p (extend y v)
+
+def compile : {A : Type} → Formula A → Machine A
+  | _, .eq l r => equal l r
+  | _, .conj l r => combine (· && ·) (compile l) (compile r)
+  | _, .disj l r => combine (· || ·) (compile l) (compile r)
+  | _, .neg p => flipAnswer (compile p)
+  | _, .ex p => project (compile p)
+  | _, .all p => flipAnswer (project (flipAnswer (compile p)))
+
+theorem flip_run (N : Machine A) (w : List (Col A)) :
+    (flipAnswer N).run w = true ↔ ¬ N.run w = true := by
+  change (!N.run w) = true ↔ _
+  simp
+
+theorem correct (p : Formula A) (w : List (Col A)) :
+    (compile p).run w = true ↔ truth p (values w) := by
+  induction p with
+  | eq l r => exact equal_run l r w
+  | conj l r hl hr => simp only [compile, combine_run, Bool.and_eq_true, hl, hr, truth]
+  | disj l r hl hr => simp only [compile, combine_run, Bool.or_eq_true, hl, hr, truth]
+  | neg p h => rw [compile, flip_run, h, truth]
+  | ex p h => exact thereIs (compile p) (truth p) h w
+  | all p h =>
+    rw [compile, flip_run, thereIs _ (fun v => ¬ truth p v) (fun u => (flip_run _ u).trans
+      (not_congr (h u))), truth]
+    simp
+
+def answer (p : Formula Empty) := (compile p).run []
+
+theorem certificate :
+    (∀ {B : Type} (p : Formula B) (w : List (Col B)), (compile p).run w = true ↔
+      truth p (values w)) ∧
+    (∀ p : Formula Empty, answer p = true ↔ truth p Empty.elim) := by
+  refine ⟨fun p w => correct p w, fun p => ?_⟩
+  have e : values (A := Empty) [] = (Empty.elim : Empty → ℕ) := by
+    funext i
+    exact i.elim
+  exact (correct p []).trans (by rw [e])
+
+-- In particular the witness can have more digits than the empty input.
+#guard answer (.ex (.eq (.var none) (.num 5)))
+#guard !(answer (.ex (.eq (.add (.var none) (.var none)) (.num 1))))
 
 end Arche.Lessons.Astra.ClaimsFiniteMemory1.Sums

@@ -14,9 +14,9 @@ body: |-
 
   We use the facts on $\mathbb Z[\theta]$ from [[nt.units.cube-root-six]]. In particular $1,\theta,\theta^2$ is a basis over $\mathbb Z$, every ideal is principal, and $\varepsilon=1-6\theta+3\theta^2$.
 
-  *Step 1.* It is enough to show that there are no integers $X,Y,Z$, not all $0$, with $X^3+6Y^3=10Z^3$. If there are any, there are some with these properties: $X$ and $Y$ have no common prime divisor, $Z$ is odd, and $3$ does not divide $Z$. If $3x^3+4y^3+5z^3=0$, then multiplication by $2$ gives $(2y)^3+6x^3=10(-z)^3$. So a rational solution other than $0$ of one of the two equations gives one of the second equation, and after multiplication by a common denominator one in integers. We may divide $X,Y,Z$ by common prime factors until no prime divides all three.
+  *Step 1.* It is enough to show that there are no integers $X,Y,Z$, not all $0$, with $X^3+6Y^3=10Z^3$. If there are any, there are some with these properties: $X$ and $Y$ have no common prime divisor, and $Z$ is odd. If $3x^3+4y^3+5z^3=0$, then multiplication by $2$ gives $(2y)^3+6x^3=10(-z)^3$. So a rational solution other than $0$ of one of the two equations gives one of the second equation, and after multiplication by a common denominator one in integers. We may divide $X,Y,Z$ by common prime factors until no prime divides all three.
 
-  If a prime $p$ divided $X$ and $Y$, then $p^3\mid10Z^3$. As $p^3\nmid10$, $p$ would divide $Z$, a contradiction. If $3$ divided $Z$, then $3\mid X$, so $27\mid6Y^3$ and $3\mid Y$, a contradiction. The number $X^3=10Z^3-6Y^3$ is even, so $X$ is even. If $Z$ were even, then $8\mid6Y^3$ and $2\mid Y$, a contradiction.
+  If a prime $p$ divided $X$ and $Y$, then $p^3\mid10Z^3$. As $p^3\nmid10$, $p$ would divide $Z$, a contradiction. The number $X^3=10Z^3-6Y^3$ is even, so $X$ is even. If $Z$ were even, then $8\mid6Y^3$ and $2\mid Y$, a contradiction.
 
   *Step 2.* There is an ideal $J$ of $\mathbb Z[\theta]$ with $(X+Y\theta)=(2-\theta)(\theta-1)J^3$. We have $N(X+Y\theta)=X^3+6Y^3=10Z^3$, and this is not $0$, because $Z$ is odd. Let $Q$ be a prime ideal that divides $(X+Y\theta)$, and let $p$ be the prime number in $Q$. The norm of $Q$ is a power of $p$ and divides $10Z^3$, so $p\mid10Z^3$. If $p$ divided $Y$, then $X=(X+Y\theta)-Y\theta$ would be an integer in $Q$, so $p\mid X$, a contradiction to Step 1. So $Y$ has an inverse $Y'$ modulo $p$, and $\theta\equiv-XY'$ modulo $Q$. So modulo $Q$ every element of $\mathbb Z[\theta]$ is congruent to an integer. Hence $Q$ has the norm $p$, and it is the kernel of the homomorphism $\mathbb Z[\theta]\to\mathbb Z/p$ that sends $\theta$ to the class of $-XY'$. This describes $Q$ by $p$, $X$ and $Y$. So for each prime divisor $p$ of $10Z^3$ exactly one prime ideal $Q_p$ above $p$ divides $(X+Y\theta)$. As its norm is $p$, its exponent is that of $p$ in $10Z^3$.
 
@@ -32,7 +32,7 @@ body: |-
 
   *Remarks*
 
-  The proof follows Keith Conrad's text *Selmer's example*, which goes back to J. W. S. Cassels, *Local fields* (1986). There the last step is repeated without end. Because $X$ and $Y$ have no common divisor here, one step is enough.
+  The proof follows Keith Conrad's text *Selmer's example*, which goes back to J. W. S. Cassels, *Local fields* (1986). There only the coefficient of $\theta^2$ is compared, and the last step is repeated without end. Here the other two coefficients are used as well. They show that $3$ divides $X$ and $Y$, and so one step is enough.
 
   The last step looks like a test with remainders modulo $3$. But it is made in the larger ring, after the factorisation. No remainder of the equation itself could show anything, since it has solutions at every place.
 source:
@@ -61,7 +61,7 @@ steps:
 - id: s1
   title: A reduced solution
   output: If there is a rational solution other than $0$, there are integers with $X^3+6Y^3=10Z^3$ such that $X$ and
-    $Y$ have no common prime divisor, $Z$ is odd and $3\nmid Z$.
+    $Y$ have no common prime divisor and $Z$ is odd.
 - id: s2
   title: The ideal of the linear factor
   output: $(X+Y\theta)=(2-\theta)(\theta-1)J^3$ for some ideal $J$.

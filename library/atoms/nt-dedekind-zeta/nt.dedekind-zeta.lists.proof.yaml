@@ -3,12 +3,12 @@ kind: proof
 cluster: nt-dedekind-zeta
 status: draft
 title: Compare with a cyclotomic field
-gist: A list of remainders says that the primes splitting in a cyclotomic field also split in the field of the roots,
-  and then this field lies in the cyclotomic one.
+gist: A list of remainders says that almost all primes splitting in a cyclotomic field also split in the field of
+  the roots, and then this field lies in the cyclotomic one.
 body: |-
   *The idea*
 
-  The primes with the remainder $1$ modulo $m$ are, up to finitely many, those that split completely in the field of the $m$-th roots of unity. A list that decides must contain the class $1$. So all these primes split completely in $L$, and by the theorem of Bauer $L$ is a part of the cyclotomic field.
+  The primes with the remainder $1$ modulo $m$ are, up to finitely many, those that split completely in the field of the $m$-th roots of unity. A list that decides must contain the class $1$. So all but finitely many of these primes split completely in $L$, and by the theorem of Bauer $L$ is a part of the cyclotomic field.
 
   *The argument*
 
@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* If the group is commutative, there is a list. By [[nt.kronecker-weber.theorem]] there is $m\ge1$ such that $L$ is contained in $E=\mathbb Q(\zeta)$ with $\zeta=e^{2\pi i/m}$. Let $p$ be a prime that divides neither $m$ nor the discriminant of $f$. By [[nt.frobenius.cyclotomic]] its Frobenius element in $E$ is the automorphism $\sigma_p$ with $\sigma_p(\zeta)=\zeta^p$. By [[nt.frobenius.element]] (c) that in $L$ is the restriction of $\sigma_p$. By Step 1 $p\in S_f$ if and only if $\sigma_p$ is the identity on $L$. This depends only on the class of $p$ modulo $m$.
 
-  *Step 3.* If there is a list, given by $m$ and $R$, then all but finitely many primes $p\equiv1\pmod m$ belong to $S_f$. Let $E$ be as in Step 2. The field $LE$ that $L$ and $E$ generate is a finite Galois extension of $\mathbb Q$ by [[fld.symmetry.product]]. By [[nt.dedekind-zeta.split]] (a) the primes that split completely in $LE$ have a positive density, so there are infinitely many. Take one, $p$, that divides neither $m$ nor the discriminant of $f$ and is not one of the exceptions of the list. A prime that splits completely is unramified. So by [[nt.frobenius.element]] its Frobenius elements in $LE$ are $1$, and so those in $L$ and in $E$ are $1$ too. So $p\equiv1\pmod m$, and $p\in S_f$ by Step 1. So the class $1$ belongs to $R$.
+  *Step 3.* If there is a list, given by $m$ and $R$, then all but finitely many primes $p\equiv1\pmod m$ belong to $S_f$. Now $m$ belongs to the list, and $E=\mathbb Q(e^{2\pi i/m})$ with this $m$. We do not know yet whether $L\subseteq E$. The field $LE$ that $L$ and $E$ generate is a finite Galois extension of $\mathbb Q$ by [[fld.symmetry.product]]. By [[nt.dedekind-zeta.split]] (a) the primes that split completely in $LE$ have a positive density, so there are infinitely many. Take one, $p$, that divides neither $m$ nor the discriminant of $f$ and is not one of the exceptions of the list. A prime that splits completely is unramified. So by [[nt.frobenius.element]] its Frobenius elements in $LE$ are $1$, and so those in $L$ and in $E$ are $1$ too. So $p\equiv1\pmod m$, and $p\in S_f$ by Step 1. So the class $1$ belongs to $R$, and all primes $p\equiv1\pmod m$ apart from the exceptions belong to $S_f$.
 
   *Step 4.* If there is a list, the group is commutative. By Step 3 and Step 1 all but finitely many of the primes that split completely in $E$ split completely in $L$: up to divisors of $m$ they are the primes with $p\equiv1\pmod m$. By [[nt.dedekind-zeta.split]] (b) $L\subseteq E$. The group of $E$ over $\mathbb Q$ is isomorphic to $(\mathbb Z/m)^\times$ by [[fld.galois.cyclotomic]], so it is commutative. The group of $L$ is a quotient of it by [[fld.galois.normal-subgroups]], and so it is commutative as well. $\blacksquare$
 source:

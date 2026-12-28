@@ -41,19 +41,19 @@ body: |-
   $$n+1=|R_n|=\frac{2n/g}{2\mu\nu}+O(\sqrt n),$$
   and $g\mu\nu=1$. So $g=\mu=\nu=1$.
 
-  *Step 6.* On the diagonals $P$ has a simple form. With $s=x+y$ we have $P(x,y)=b_s+\delta x$, where $\delta=d-e$, $k=2e$ and
-  $$b_s=\frac{s(s+k)}2+f.$$
-  By Step 1 $\frac12+d$ and $\frac12+e$ are integers, so $\delta$ is an integer and $k$ is odd. We have $\delta=P(1,0)-P(0,1)\ne0$. Exchanging $x$ and $y$ changes the sign of $\delta$, so we may assume $\delta\ge1$. The values of $P$ on the diagonal $x+y=s$ are $b_s,b_s+\delta,\ldots,b_s+s\delta$, all in one class modulo $\delta$.
+  *Step 6.* On the diagonals $P$ has a simple form. With $s=x+y$ we have $P(x,y)=\beta_s+\delta x$, where $\delta=d-e$, $k=2e$ and
+  $$\beta_s=\frac{s(s+k)}2+f.$$
+  By Step 1 $\frac12+d$ and $\frac12+e$ are integers, so $\delta$ is an integer and $k$ is odd. We have $\delta=P(1,0)-P(0,1)\ne0$. Exchanging $x$ and $y$ changes the sign of $\delta$, so we may assume $\delta\ge1$. The values of $P$ on the diagonal $x+y=s$ are $\beta_s,\beta_s+\delta,\ldots,\beta_s+s\delta$, all in one class modulo $\delta$.
 
   *Step 7.* We have $\delta=1$ and $k=1$. For $s,h\in\mathbb N$
-  $$b_{s+h}-b_s=\frac{h(2s+h+k)}2 .$$
-  So there is $s_0$ such that $b_s$ increases for $s\ge s_0$. Let $s\ge s_0$ be so large that $b_s$ is greater than all values of $P$ on the diagonals before $s_0$. For $h=2\delta$ the difference is divisible by $\delta$. So there is a smallest $h\ge1$ with $b_{s+h}\equiv b_s\pmod\delta$, and $h\le2\delta$.
+  $$\beta_{s+h}-\beta_s=\frac{h(2s+h+k)}2 .$$
+  So there is $s_0$ such that $\beta_s$ increases for $s\ge s_0$. Let $s\ge s_0$ be so large that $\beta_s$ is greater than all values of $P$ on the diagonals before $s_0$. For $h=2\delta$ the difference is divisible by $\delta$. So there is a smallest $h\ge1$ with $\beta_{s+h}\equiv \beta_s\pmod\delta$, and $h\le2\delta$.
 
-  The number $v=b_s+(s+1)\delta$ is a value of $P$, say on the diagonal $x+y=s'$. Then $s'\ge s_0$ and $b_{s'}\equiv v\equiv b_s$. If $s'\le s$, the largest value on that diagonal is $b_{s'}+s'\delta\le b_s+s\delta<v$. So $s'>s$, hence $s'\ge s+h$ and $v\ge b_{s'}\ge b_{s+h}$. On the other side $b_{s+h}$ is greater than $b_s$, is in the same class modulo $\delta$ and is not a value on the diagonal $s$. So $b_{s+h}\ge v$. Together $b_{s+h}=v$, that is
+  The number $v=\beta_s+(s+1)\delta$ is a value of $P$, say on the diagonal $x+y=s'$. Then $s'\ge s_0$ and $\beta_{s'}\equiv v\equiv \beta_s$. If $s'\le s$, the largest value on that diagonal is $\beta_{s'}+s'\delta\le \beta_s+s\delta<v$. So $s'>s$, hence $s'\ge s+h$ and $v\ge \beta_{s'}\ge \beta_{s+h}$. On the other side $\beta_{s+h}$ is greater than $\beta_s$, is in the same class modulo $\delta$ and is not a value on the diagonal $s$. So $\beta_{s+h}\ge v$. Together $\beta_{s+h}=v$, that is
   $$h(2s+h+k)=2\delta(s+1).$$
   This holds for all large $s$, where $h\le2\delta$ may depend on $s$. Some $h$ belongs to infinitely many $s$. Comparing the coefficients of $s$, and then the rest, gives $h=\delta$ and $\delta+k=2$. With $k=2-\delta$ the equation says $(h-\delta)(2s+2+h)=0$. So $h=\delta$ for all large $s$.
 
-  As $k$ is odd, $\delta$ is odd. Suppose that $\delta\ge3$. Then $b_{s+1}-b_s=\frac{2s+1+k}2=s+\frac{3-\delta}2$ is divisible by $\delta$ for infinitely many $s$, because $\frac{3-\delta}2$ is an integer. For these $s$ we have $h=1$, not $\delta$. So $\delta=1$ and $k=1$.
+  As $k$ is odd, $\delta$ is odd. Suppose that $\delta\ge3$. Then $\beta_{s+1}-\beta_s=\frac{2s+1+k}2=s+\frac{3-\delta}2$ is divisible by $\delta$ for infinitely many $s$, because $\frac{3-\delta}2$ is an integer. For these $s$ we have $h=1$, not $\delta$. So $\delta=1$ and $k=1$.
 
   *Step 8.* $P$ is one of the two polynomials. By Step 7 $P(x,y)=\frac{s(s+1)}2+x+f$, if $x$ and $y$ were not exchanged. Its smallest value is $P(0,0)=f$, and $0$ is a value. So $f=0$. If they were exchanged, $x$ is replaced by $y$. $\blacksquare$
 
@@ -108,8 +108,8 @@ steps:
   - s4
 - id: s6
   title: Along the diagonals
-  output: On the diagonal $x+y=s$ the values are $b_s,b_s+\delta,\ldots,b_s+s\delta$, after an exchange of $x$ and
-    $y$ with $\delta\ge1$.
+  output: "On the diagonal $x+y=s$ the values are $\\beta_s,\\beta_s+\\delta,\\ldots,\beta_s+s\\delta$, after an exchange\
+    \ of $x$ and $y$ with $\\delta\\ge1$."
   after:
   - s1
   - s5
@@ -134,6 +134,7 @@ hypotheses:
   used_in:
   - s2
   - s3
+  - s4
   - s6
   - s7
 - hypothesis: Every natural number is a value

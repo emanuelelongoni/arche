@@ -14,14 +14,14 @@ body: |-
 
   *Step 2.* We have $a_{k+1}+2\le4q_k$ for all $k\ge0$. For $k=0$ and $k=1$ the denominators are $q_0=q_1=1$, and $a_1+2=3$, $a_2+2=4$. We have $q_2=a_2q_1+q_0=3$, and from there the denominators increase. So $q_k\ge k+1$ for $k\ge2$, and $\frac{2k+10}3\le4(k+1)$.
 
-  *Step 3.* Part (a) holds. Reducing $\frac pq$ to lowest terms makes $q$ smaller or leaves it, and so makes the right side larger or leaves it. So let $p$ and $q$ have no common divisor greater than $1$. If $\frac pq$ is not a convergent, then $\bigl|e-\frac pq\bigr|\ge\frac1{2q^2}>\frac1{4q^3}$ by [[nt.units.half-square]]. If $\frac pq$ is a convergent, then $q=q_k$ for some $k$ with $\frac pq=\frac{p_k}{q_k}$, since convergents are in lowest terms. By [[nt.continued-fractions.error]] (c) and Step 2
+  *Step 3.* Part (a) holds. Reducing $\frac pq$ to lowest terms makes $q$ smaller or leaves it, and so makes the right side larger or leaves it. So let $p$ and $q$ have no common divisor greater than $1$. If $\frac pq$ is not a convergent, then $\bigl|e-\frac pq\bigr|\ge\frac1{2q^2}>\frac1{4q^3}$ by [[nt.units.half-square]]. If $\frac pq$ is a convergent, then $q=q_k$ for some $k$ with $\frac pq=\frac{p_k}{q_k}$, since convergents are in lowest terms by [[nt.approx.convergents]] (a). By [[nt.continued-fractions.error]] (c) and Step 2
   $$\Bigl|e-\frac{p_k}{q_k}\Bigr|>\frac1{(a_{k+1}+2)q_k^2}\ge\frac1{4q_k^3}.$$
 
   *Step 4.* Part (b) holds. For each $q$ only finitely many $p$ satisfy the inequality. So it is enough to bound $q$. Let $\frac pq=\frac{p'}{q'}$ with the second fraction in lowest terms. If $\frac{p'}{q'}$ is not a convergent, then $\frac1{q^{2+\delta}}>\frac1{2q'^2}\ge\frac1{2q^2}$, so $q^\delta<2$. If $\frac{p'}{q'}=\frac{p_k}{q_k}$, then $q'=q_k$, and with $q\ge q_k$ we get
   $$\frac1{q^{2+\delta}}>\frac1{(a_{k+1}+2)q_k^2}\ge\frac1{(a_{k+1}+2)q^2}\qquad\text{and}\qquad q_k^\delta\le q^\delta<a_{k+1}+2\le\frac{2k+10}3 .$$
   But $q_{k+2}\ge q_{k+1}+q_k\ge2q_k$, so $q_k\ge2^{(k-1)/2}$ for all $k$, and $q_k^\delta$ grows faster than $\frac{2k+10}3$. So only finitely many $k$ are possible, and for each of them $q$ is bounded.
 
-  *Step 5.* Part (c) holds. By [[nt.continued-fractions.error]] (c) $\bigl|e-\frac{p_k}{q_k}\bigr|<\frac1{a_{k+1}q_k^2}$, and $a_{k+1}$ takes the values $2,4,6,\ldots$, so it is greater than $\frac1c$ for infinitely many $k$. $\blacksquare$
+  *Step 5.* Part (c) holds. By [[nt.continued-fractions.error]] (c) $\bigl|e-\frac{p_k}{q_k}\bigr|<\frac1{a_{k+1}q_k^2}$, and $a_{k+1}$ takes the values $2,4,6,\ldots$, so it is greater than $\frac1c$ for infinitely many $k$. These convergents are different fractions, because they are in lowest terms and $q_1<q_2<\cdots$. $\blacksquare$
 source:
   path: docs/commissions/trust-2026-12/09-numbers.md
   original: true
@@ -37,6 +37,9 @@ requires:
 - atom: nt.units.half-square
   capability: apply
   reason: A fraction that is nearer than half the inverse square of its denominator is a convergent.
+- atom: nt.approx.convergents
+  capability: apply
+  reason: Convergents are in lowest terms.
 - atom: nt.approx.continued-fraction
   capability: apply
   reason: The denominators of the convergents satisfy a recursion and increase.

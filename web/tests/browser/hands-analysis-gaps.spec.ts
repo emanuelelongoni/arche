@@ -24,7 +24,7 @@ test("the prices of five months belong to the beads and to the ladder of means",
   await expect(beads.locator(".big")).toHaveText("Both pay 12 for a kilogram.");
   await expect(ladder).toContainText("All five prices are equal");
   await press(page, beads.getByRole("slider", { name: "The price in month 1" }), "ArrowRight", 5);
-  await expect(beads.locator(".big")).toContainText("Anna pays 13 for a kilogram, and Ben about 12.");
+  await expect(beads.locator(".big")).toContainText("Anna pays 13 for a kilogram, and Ben 12.75.");
   await press(page, ladder.getByRole("slider", { name: "The exponent of the mean" }), "ArrowRight", 4);
   await expect(ladder.locator(".big")).toHaveText("The mean is 13.");
   await expect(ladder).toContainText("the price that Anna pays");
@@ -77,10 +77,10 @@ test("a polygon, three masks and a transfer", async ({ page }) => {
   await press(page, masks.getByRole("slider", { name: /^Bead 1/ }), "ArrowRight", 7);
   await press(page, masks.getByRole("slider", { name: /^Bead 2/ }), "ArrowRight", 2);
   await expect(masks).toContainText("All beads are at one place, and both sides are equal.");
-  const coins = page.locator(".plate", { hasText: "Choose who gives, and then who gets." });
+  const coins = page.locator(".plate", { hasText: "The largest ones together have" });
   await coins.getByRole("button", { name: "Person 1," }).click();
   await coins.getByRole("button", { name: "Person 5," }).click();
-  await expect(page.locator(".plate", { hasText: "The largest ones together have" })).toContainText("have 8, 12, 15, 18, 20.");
+  await expect(coins).toContainText("have 8, 12, 15, 18, 20.");
 });
 
 test("limits of functions: the tools come alive and answer", async ({ page }) => {

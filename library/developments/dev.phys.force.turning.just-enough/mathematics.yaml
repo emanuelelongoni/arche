@@ -1,0 +1,80 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The pause on the hill x²
+  claim: For x'' = -2x with x(0) = 1 and x'(0) = -4 one has |x(t)| ≤ 3 for all t, and both values 3 and -3 are taken.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTurningJustEnough1/Motion.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTurningJustEnough1.Motion.m1
+    scope: "Solves the oscillator by shifted cosine and uniqueness, proves the global bound and exhibits both extrema."
+- id: m2
+  place: The note on the film
+  claim: Let m > 0, let F be locally Lipschitz and x a solution of m x'' = F(x) on the line with x'(s) = 0. Then x(s + t) = x(s - t) for all t.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTurningJustEnough1/Motion.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTurningJustEnough1.Motion.m2
+    scope: "For every nonzero mass, a solution on the whole line with a locally Lipschitz force is symmetric about each moment of rest, by uniqueness for the state."
+- id: m3
+  place: The pause on the straight slope
+  claim: For m, k, h > 0 the improper integral of √(m/(2k(b - s))) over [b - h, b] is √(m/(2k)) · 2√h.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTurningJustEnough1/Slope.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTurningJustEnough1.Slope.slope
+    scope: "Proves interval integrability and evaluates the inverse square root integral including the singular endpoint in the Lebesgue sense."
+- id: m4
+  place: '"Exactly right", the bound'
+  claim: Let V have a continuous second derivative with |V''| ≤ K on [b - u₀, b], K > 0, u₀ > 0, and V'(b) = 0. Then V(b) - V(s) ≤ (K/2)(b - s)² for s in
+    this interval. If moreover m > 0, 0 < u₁ < u₀ and V < V(b) on [b - u₀, b), a body of mass m with the energy V(b) needs at least the time √(m/K) log(u₀/u₁)
+    to come from the place b - u₀ to the place b - u₁.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTurningJustEnough1/Bound.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTurningJustEnough1.Bound.certificate
+    scope: "On the stated left interval proves the quadratic bound and the logarithmic minimum travel time from b minus u₀ to b minus u₁ by energy alone, allowing detours."
+- id: m5
+  place: The roof with a sharp edge
+  claim: For V = -|x| and E = 0, m > 0, h > 0, the improper integral of √(m/(2(E - V))) over [-h, 0] is √(2mh), so it is finite.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTurningJustEnough1/Slope.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTurningJustEnough1.Slope.roof
+    scope: "Proves integrability and the exact value on the negative half of the roof by reduction to the straight slope."
+- id: m6
+  place: '"A little more than enough"'
+  claim: For k, L, ε > 0 the integral of 1/√(2ε + k²s²) over [-L, L] is (2/k) log((kL + √(k²L² + 2ε))/√(2ε)). If ε is replaced by ε/100, it grows by an
+    amount that tends to (2/k) log 10 as ε tends to 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTurningJustEnough1/Integrals.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTurningJustEnough1.Integrals.m6
+    scope: "Evaluates the symmetric travel time and takes the right limit of its increase after dividing excess energy by one hundred."
+- id: m7
+  place: Proof "Not at the summit"
+  claim: Let V have a continuous second derivative on the line, V'(b) = 0, and let x'' = -V'(x) on an interval with the energy V(b) and x(t₀) ≠ b for some
+    t₀. Then x(t) ≠ b for all t.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTurningJustEnough1/Motion.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTurningJustEnough1.Motion.m7
+    scope: "On any interval, conservation from one time and uniqueness exclude touching the stationary summit."
+- id: m8
+  place: Problem "A hill that never ends"
+  claim: Let g, R > 0, and let r > 0 be the solution of r'' = -gR²/r² with r(0) = R, r'(0) = v > 0 on its maximal interval [0, T). If v² < 2gR, r is bounded
+    and r' becomes 0 at a finite time. If v² ≥ 2gR, T is infinite, r' stays positive and r is unbounded, and for v² = 2gR r' tends to 0 as t tends to infinity.
+    For g = 9.8 and R = 6371000 the number √(2gR) lies between 11100 and 11200.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTurningJustEnough1/Escape.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTurningJustEnough1.Escape.m8
+    scope: "For a maximal forward positive-radius solution proves finite turning and boundedness below threshold, global escape at and above it, critical speed limit and numerical bounds."
+- id: m9
+  place: Problem "Two hills with the same times"
+  claim: For E > 0 the improper integral of 2/√(2E - s²) over [-√(2E), √(2E)] is 2π. For V(x) = x²/8 for x ≥ 0 and 2x²/9 for x < 0, m = 1, the time 2∫1/√(2(E
+    - V)) between the two zeros of E - V is 7π/2 for every E > 0, as for (4/7)²x²/2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTurningJustEnough1/Integrals.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTurningJustEnough1.Integrals.m9
+    scope: "Proves integrability, the first integral and both period equalities with exactly two turning points for each potential."

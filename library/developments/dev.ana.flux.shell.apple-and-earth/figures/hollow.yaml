@@ -1,0 +1,31 @@
+# Two proofs that there is no pull in an even hollow ball. A strut says that the upper room uses the lower one.
+alt: >-
+  Two proofs that there is no pull inside an even hollow ball. From the ground, the pull falls with the square of the distance, rise two stems. On the left: a sphere counts the mass
+  inside, and with the symmetry nothing is left. On the right: opposite pieces of the wall pull equally. Both lead to the top: no pull anywhere in the hollow.
+caption: 'Two ways to the hollow without a pull. The left one never looks at the wall, and it also gives the pull outside. The right one pairs each piece of the wall with the one behind you. Both stand on the square.'
+height: {wide: 420, narrow: 540}
+ground: {wide: 320, narrow: 420}
+rooms:
+  top:
+    text: 'No pull anywhere<br>in the hollow'
+    wide: [50, 54, 60, 170]
+    narrow: [50, 58, 74, 150]
+    tone: goal
+  count:
+    text: 'A sphere counts only<br>the mass inside, and<br>all sides are alike'
+    wide: [24, 212, 50, 170]
+    narrow: [26, 248, 62, 118]
+  cones:
+    text: 'The piece in front<br>and the piece behind<br>pull equally'
+    wide: [76, 212, 50, 170]
+    narrow: [74, 248, 62, 118]
+  ground:
+    text: 'The pull falls with the<br>square of the distance'
+    wide: [50, 360, 62, 220]
+    narrow: [50, 480, 84, 190]
+    tone: ground
+struts:
+  - [ground, count, 15, -20]
+  - [ground, cones, 15, 20]
+  - [count, top, 14, -10]
+  - [cones, top, 14, 10]

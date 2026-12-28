@@ -1,0 +1,141 @@
+owner: dev.ana.rates.memory.cellar-in-october
+piles:
+- name: weights
+  title: What the past weighs
+  show: 3
+  place: after the week outside
+  note: '*Weights that halve.* The state is an average of the beginning and of all that has been outside since. Something
+    that lies one halving time further back weighs half as much.'
+  items:
+  - id: dev.ana.rates.memory.cellar-in-october/gap-and-average
+    marks: {purpose: halving-of-a-gap, capability: apply, about: [ana.rates.memory], needs: [], world: room, load: 1, belief: 'The
+        temperature itself is halved, and not the gap.'}
+    form: numbers
+    question: A room follows $x' = a(b - x)$ with a constant $a > 0$, and a gap to a constant temperature outside halves
+      in $2$ hours. It is $18$ degrees inside when the temperature outside falls to $2$ degrees and stays there.
+    rows:
+    - the temperature inside after $2$ hours
+    - after $4$ hours
+    - after $6$ hours
+    answer:
+    - 10
+    - 6
+    - 4
+    explanation: The gap is $16$ at the beginning, $8$ after two hours, $4$ after four and $2$ after six. The temperature
+      is $2$ plus the gap. It never gets quite as cold as outside.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober2/Weights.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober2.Weights.gap
+      scope: "From the ODE and two-hour halving time derives 10, 6 and 4 degrees at two, four and six hours and a strict lower bound of 2 at every finite nonnegative time."
+  - id: dev.ana.rates.memory.cellar-in-october/weight-of-the-start
+    marks: {purpose: weights-of-the-past, capability: apply, about: [ana.rates.memory], needs: [], world: three days, load: 2,
+      belief: All days weigh the same.}
+    form: numbers
+    question: For $x' = a(b(t) - x)$ with $a > 0$ let the halving time be one day. How many percent does each of these weigh
+      in the state after three days?
+    rows:
+    - the beginning
+    - the last of the three days
+    - the second day
+    answer:
+    - 25/2
+    - 50
+    - 25
+    explanation: The beginning weighs $\left(\frac12\right)^3 = 12.5$ percent. The last day weighs $1 - \frac12 = 50$ percent,
+      for all that was there before it has been halved. The day before weighs half of that, $25$ percent. With the first
+      day, $12.5$ percent, this makes $100$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober2/Weights.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober2.Weights.threeDays
+      scope: "Evaluates the weight of the beginning and the integral of the weights of the last three days, for the halving time that is given. That the state is this weighted sum is taken from the certificate of ana.rates.memory and is not restated here."
+  - id: dev.ana.rates.memory.cellar-in-october/bounds-without-integral
+    marks: {purpose: bounds-from-weights, capability: apply, about: [ana.rates.memory], needs: [], world: room, load: 2,
+      belief: In the long run the room has the mean of the two extreme temperatures.}
+    form: choice
+    many: true
+    question: A room follows $x' = a(b(t) - x)$ with $a > 0$ and continuous $b$. It starts with $12$ degrees, and outside
+      it is never colder than $5$ and never warmer than $25$ degrees. What is certain, whatever $a$ and $b$ are?
+    options:
+    - The room is never warmer than $25$ degrees.
+    - After a long time it has about $15$ degrees.
+    - At a time at which it is warmer outside than inside, the room gets warmer.
+    - The room gets as warm as $25$ degrees at some time.
+    answer:
+    - 0
+    - 2
+    explanation: 'The state is an average of $12$ and of values between $5$ and $25$, with positive weights. So it lies
+      between $5$ and $25$. It need not come near the middle: if it is always $5$ degrees outside, it approaches $5$. And
+      while it is warmer outside than inside, $x'' > 0$, so it does not get colder.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober2/Bounds.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober2.Bounds.certificate
+      scope: "Strict room temperature bounds and positive derivative when warmer outside, with the constant 5 degree exterior solution as a counterexample to both remaining options."
+- name: lag
+  title: Late and smaller
+  show: 3
+  place: after the cellar
+  note: '*One angle for both.* For a wave outside, the delay and the loss of height come from the same right-angled triangle.
+    Its legs are the two terms of the law, and they turn together.'
+  items:
+  - id: dev.ana.rates.memory.cellar-in-october/height-from-delay
+    marks: {purpose: one-angle-delay-height, capability: apply, about: [ana.rates.lag], needs: [], world: day, load: 1,
+      belief: Delay and height can be chosen independently.}
+    form: numbers
+    question: Long after the beginning, a thing with $x' = a(\cos\omega t - x)$, $a, \omega > 0$, follows the wave outside
+      with a delay of $60°$. The period is $24$ hours.
+    rows:
+    - the delay in hours
+    - its height in percent of the height outside
+    answer:
+    - 4
+    - 50
+    explanation: $60°$ is a sixth of a full turn, so $4$ hours. The height is $\cos60° = \frac12$ of the height outside.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober2/Lag.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober2.Lag.height_from_delay
+      scope: "For the limiting sinusoid the 60 degree phase and 24 hour period give four hours and 50 percent. Includes the ODE and convergence."
+  - id: dev.ana.rates.memory.cellar-in-october/possible-delays
+    marks: {purpose: less-than-a-quarter, capability: recognise, about: [ana.rates.lag], needs: [], world: year, load: 2,
+      belief: A slow enough thing can be late by half a year.}
+    form: choice
+    many: true
+    question: The surroundings are one wave with a period of $12$ months, and a thing follows $x' = a(b(t) - x)$ with a
+      constant $a > 0$. Which delays of its warmest day are possible, long after the beginning?
+    options:
+    - one week
+    - two months and three weeks
+    - exactly three months
+    - five months
+    answer:
+    - 0
+    - 1
+    explanation: The delay is less than a quarter of the period, so less than three months, and every positive delay below
+      that occurs for some $a$. Exactly three months would need $a = 0$, and then the thing does not follow at all.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober2/Lag.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober2.Lag.possible_delays
+      scope: "The exact range is (0,3) months, including the two listed possibilities and excluding both other choices, for any week length strictly between zero and one third of a month."
+  - id: dev.ana.rates.memory.cellar-in-october/slower-thing
+    marks: {purpose: one-angle-delay-height, capability: explain, about: [ana.rates.lag], needs: [], world: two things,
+      load: 1, belief: What follows more closely in time must lose more height.}
+    form: choice
+    question: Two things follow the same wave outside, each by its own law $x' = a(b(t) - x)$ with $a > 0$. The first has
+      the larger $a$. How do they compare, long after the beginning?
+    options:
+    - The first is later and has the larger height.
+    - The first is less late and has the larger height.
+    - The first is less late and has the smaller height.
+    - Nothing can be said without the period.
+    answer: 1
+    explanation: $\tan\delta = \frac\omega a$, so a larger $a$ gives a smaller angle. A smaller angle means a shorter delay
+      and a larger height $\cos\delta$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesMemoryCellarInOctober2/Lag.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesMemoryCellarInOctober2.Lag.slower_thing
+      scope: "For every positive frequency the larger positive rate gives less delay and greater height, with convergence to each steady wave."

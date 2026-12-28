@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-338 atoms that the proposed readings need and the library does not hold: 323 statement, 5 definition, 2 example, 5 proof, 1 construction, 2 refuted-claim.
+334 atoms that the proposed readings need and the library does not hold: 320 statement, 5 definition, 1 example, 5 proof, 1 construction, 2 refuted-claim.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -25,7 +25,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-335 atoms.
+331 atoms.
 
 ### Groups
 
@@ -108,10 +108,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | Kind | What | For | Why |
 |---|---|---|---|
 | statement | Let $f$ and $g_1,\ldots,g_m$ be continuously differentiable on an open set of $n$-space, and let $f(a)$ be the largest or the least value of $f$ on the set where all $g_i$ vanish. If the derivatives $Dg_1(a),\ldots,Dg_m(a)$ are linearly independent, then $Df(a)$ is a linear combination of them | What is a best point on a surface? | The library has one condition only. With several, one sees what the linear dependence means, and the proof is the same with a map to a space of dimension $m+1$. |
-| statement | Green's theorem for a region bounded by one simple closed curve of finitely many smooth pieces, run through with the inside on the left, and a field that is smooth near the region | What does a walk round a field know about its inside? | The library proves it for a disc. The page needs rectangles, and the planimeter needs the border of a lake. |
-| example | The polar planimeter measures the area of a region if its pole lies outside, the whole border is within reach and its two arms are never in one line | What does a walk round a field know about its inside? | The opening promises it, and the page has to prove it. The travel of the wheel counts with its sign and a fixed factor. |
-| statement | Where the density of charge and the density of current are both 0, each component of a twice continuously differentiable solution of Maxwell's equations satisfies the wave equation with the speed c, where c² = 1/(ε₀μ₀) | How do four laws about edges give a wave? | The library holds Maxwell's equations as forms with all constants 1, without the wave. |
-| statement | For smooth fields the four differential laws are equivalent to four integral laws, for closed surfaces that bound a space and for fixed surfaces with a direction and the loops around them, with the direction that belongs to it | How do four laws about edges give a wave? | The page reads the laws as statements about edges, and the library has only the differential form. |
 | statement | Let $U$ be an open set of a normed space, $f:U\to\mathbb R$ differentiable, and let $Df$ be differentiable at $a$. Then $f(a+h)=f(a)+Df(a)h+\frac12D^2f(a)(h,h)+r(h)$ with $\frac{r(h)}{\|h\|^2}\to0$ as $h\to0$ | What does the second derivative decide? | The library has the formula in one variable and the symmetry of the second derivative, but not this step between them. |
 | statement | Let $f$ be a differentiable function on an open set of $n$-space with $Df(a)=0$, and let $Df$ be differentiable at $a$. If $D^2f(a)(h,h)>0$ for all $h\ne0$, then $f$ has a strict local minimum at $a$. If it is negative for all $h\ne0$, a strict local maximum, and if it takes both signs, neither | What does the second derivative decide? | The test by the matrix of second derivatives is in every first course on several variables. |
 | refuted-claim | If a function of two variables restricted to every line through a point has a strict local minimum there, then it has a local minimum at the point | What does the second derivative decide? | The function $(y-x^2)(y-2x^2)$ refutes it. It shows why the test needs the least value on the whole sphere of directions. |

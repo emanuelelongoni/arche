@@ -74,7 +74,7 @@ A law of force says how velocities change, and nothing about places or velocitie
 
 *What belongs here.* A reading belongs if a law of force is given and one asks what the bodies then do, with one or two bodies. What needs no force at all stands in *What is settled about a motion before any force is named?* Planets, symmetries and many swings stand in *What stays constant while everything moves?*
 
-1. **What does one picture of a motion not tell?** 1 atoms.
+1. **What does one picture of a motion not tell?** **Exists:** `dev.phys.force.two-pictures.ball-in-the-air`. 1 atoms.
    - *Answer:* Where the body goes next. A law of force gives the rate of the velocity, so a state is a place together with a velocity. Two pictures at two times need not be enough either: if one body hangs on a spring that pulls in proportion to the distance, and nothing brakes it, then all its swings that begin at the same place, with whatever velocity, are at the opposite place after half a period.
    - *Opening:* A photograph shows a ball in the air, two metres above the ground. Is it going up or coming down? No care with the photograph will tell you. How many pictures does one need to know the future, and is the law of force the reason?
    - *Afterwards the reader can* turn a law of force into a rule for the state, a point in a plane of places and velocities
@@ -85,7 +85,7 @@ A law of force says how velocities change, and nothing about places or velocitie
    - *Leads to* [What is phase space?](#action): The plane of states has a geometry of its own.
    - *Leads to* [What does a push at one place do everywhere?](analysis.md#two-ends): Conditions at two ends instead of one beginning.
    - *For the writer:* That rates of velocities, and not of accelerations, answer to forces is found by measurement. The paths in the plane may cross if the law changes with the time, as for x″ = t, and then the time belongs to the state. Without the condition on the steepness there may be several futures, as for x″ = 12√|x| from rest at 0. Give the photograph a real scale.
-2. **How does a body know that it must turn back?** 3 atoms.
+2. **How does a body know that it must turn back?** **Exists:** `dev.phys.force.turning.just-enough`. 3 atoms.
    - *Answer:* It does not know. But one number stays the same, half the mass times the square of the speed plus the height of the hill, and so it can climb no higher than that number. If it comes to a place of that height where the hill is not level, it gets there in a finite time and turns. To a smooth summit of that height it would come only after an infinite time.
    - *Opening:* A smooth hill rises all the way and is level only at its summit. Roll a marble towards the top, with just the speed that is needed to reach the summit and no more. When does it arrive? A little faster, and it gets over the top, though it may linger there for long. A little slower, and it comes back. And exactly right?
    - *Afterwards the reader can* find the hill that belongs to a force on a line
@@ -109,7 +109,7 @@ A law of force says how velocities change, and nothing about places or velocitie
    - *Needs* [What happens if the rate depends on the state alone?](analysis.md#first-equations): The rate of the speed depends on the speed alone.
    - *Leads to* [What do two bodies do that only have each other?](#law-of-force): What the air gains when the body loses.
    - *For the writer:* That the resistance goes nearly with the square is measured and holds for a certain range only. The races can decide between the two laws that are compared, and only for the speeds that occur in them. The air makes a body forget its first speed, not its head start. Tiny drops feel a resistance in proportion to the speed. The time of the start is not negligible for low heights, so give the calculated difference at arrival.
-4. **What do two bodies do that only have each other?** 2 atoms.
+4. **What do two bodies do that only have each other?** **Exists:** `dev.phys.force.two-bodies.throw-the-road-away`. 2 atoms.
    - *Answer:* If nothing acts from outside and their forces are opposite, their centre of mass goes on uniformly, whatever the forces are. If the force depends only on the shift from one to the other, this shift moves as a single body would. So the Sun moves too, and Kepler's third law needs a correction, which is small for a light planet. A rocket carries with it what it pushes away. If it moves on a line, nothing acts from outside, and the gas leaves backwards with a constant speed as seen from the rocket, then its velocity forwards grows by that speed times the logarithm of the mass at the beginning divided by the mass at the end.
    - *Opening:* In space there is nothing to push against. How does a rocket change its velocity? It takes its road along and throws it away behind it. And why must a rocket be made of fuel for the greatest part, if its velocity is to change by much more than the speed at which its gas leaves it?
    - *Afterwards the reader can* split a problem of two bodies into two problems of one

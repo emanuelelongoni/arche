@@ -1,0 +1,55 @@
+id: ana.flux.edges.proof
+kind: proof
+cluster: ana-flux
+status: draft
+title: Shrink the ball and the disc
+gist: A continuous function whose integral over every small ball or disc is zero is zero.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $D$ be a flat disc with the unit vector $n$, and let $F$ be a field with continuous first partial derivatives. Then $\Omega_D(F)=\Phi_D(\operatorname{curl}F)$. Choose an orthonormal basis $u,v,n$ with $u\times v=n$ and the coordinates $x,y,z$ that belong to it, with the disc in the plane $z=0$. The curl does not depend on the choice of such a basis. Along the border only the components $P=\langle F,u\rangle$ and $Q=\langle F,v\rangle$ do work, and the border runs counterclockwise in the plane of $u$ and $v$. By [[ana.flux.green]] the work is the integral over $D$ of $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=\langle\operatorname{curl}F,n\rangle$.
+
+  *Step 2.* Since the disc does not move and the derivatives for the time are continuous, $\frac d{dt}\Phi_D(F)=\Phi_D\bigl(\frac{\partial F}{\partial t}\bigr)$.
+
+  *Step 3.* From the laws at a point follow the laws about edges. Integrate (1) and (2) over $K$ and use [[ana.forms.divergence]]. Take the components of (3) and (4) in the direction $n$, integrate them over $D$, and use Steps 1 and 2.
+
+  *Step 4.* Conversely, by the same steps the law about spheres says for (1) that $\int_K\bigl(\operatorname{div}E-\frac\rho{\varepsilon_0}\bigr)=0$ for every ball. If the continuous function in the bracket were not $0$ at some point, it would have one sign on a small ball around the point, and the integral over this ball would not be $0$. So it is $0$ everywhere. For (2) the argument is the same. In (3) the law about circles says that $\int_D\bigl\langle\operatorname{curl}E+\frac{\partial B}{\partial t},n\bigr\rangle=0$ for all $D$ and $n$. If the vector were not $0$ at some point $p$, let $n$ have its direction there. Then the integrand is positive on a small disc around $p$ that is perpendicular to $n$. This is a contradiction. For (4) one argues in the same way. $\blacksquare$
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+proves: ana.flux.edges
+requires:
+- atom: ana.forms.divergence
+  capability: apply
+  reason: Turn a flux through a sphere into an integral over the ball.
+- atom: ana.flux.green
+  capability: apply
+  reason: Turn the work round a circle into an integral over the disc.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\Omega_D(F)=\Phi_D(\operatorname{curl}F)$.
+  title: A circle in space
+- id: s2
+  output: $\frac d{dt}\Phi_D(F)=\Phi_D\bigl(\frac{\partial F}{\partial t}\bigr)$.
+  title: The disc is at rest
+- id: s3
+  output: Integrate over the ball or the disc.
+  title: From points to edges
+  after:
+  - s1
+  - s2
+- id: s4
+  output: A continuous function with the integral $0$ over all balls is $0$, and in the same way for discs.
+  title: From edges to points
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaFlux2/Edges.lean
+  declaration: Arche.Lessons.Astra.AnaFlux2.Edges.certificate
+  scope: All four equivalences for fixed balls and oriented discs via divergence, polar Green, differentiating flux
+    and shrinking. Oriented discs use ordered orthonormal frames

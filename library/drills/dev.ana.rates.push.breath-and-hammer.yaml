@@ -1,0 +1,141 @@
+owner: dev.ana.rates.push.breath-and-hammer
+piles:
+- name: taps
+  title: Puffs as arrows
+  show: 3
+  place: after the puffs
+  note: '*Turn your head with the arrow.* Then the old puffs stand still, and only the direction of the next one is to be
+    found. Equal puffs have arrows of equal length.'
+  items:
+  - id: dev.ana.rates.push.breath-and-hammer/chains
+    marks: {purpose: chain-of-puffs, capability: apply, about: [ana.rates.swing], needs: [], world: hammer, load: 2, belief: More
+        puffs always give more width.}
+    form: numbers
+    question: A hammer on a string swings without friction in small swings, so that one full turn always takes the same
+      time. It gets equal short puffs in the same direction, the first at rest. One puff alone gives the width $1$. How
+      wide is the swing after the last of these puffs?
+    rows:
+    - $8$ puffs, one in each full turn
+    - $8$ puffs, a quarter of a turn apart
+    - $7$ puffs, half a turn apart
+    answer:
+    - 8
+    - 0
+    - 1
+    explanation: Puffs one full turn apart lie in one line, so eight of them give $8$. Puffs a quarter of a turn apart make
+      a square, and after four it is closed. The next four close it again. Half a turn apart each puff undoes the one before,
+      so after an odd number one is left.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer2/Puffs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Puffs.chains
+      scope: "In the undamped phase-arrow model from rest with any fixed unit puff, proves widths 8, 0, 1 at the stated angles and closure after four quarter-turn puffs."
+  - id: dev.ana.rates.push.breath-and-hammer/where-to-push
+    marks: {purpose: push-with-the-motion, capability: select, about: [ana.rates.swing], needs: [], world: spring, load: 1,
+      belief: 'One should push at the turning point, where the body is easiest to turn round.'}
+    form: choice
+    question: A body on a spring without friction swings to and fro. It may get one short push to the right that adds a
+      small fixed amount to its velocity. When does the push make the swing widest?
+    options:
+    - at the left turning point
+    - at the right turning point
+    - in the middle, on its way to the right
+    - in the middle, on its way to the left
+    answer: 2
+    explanation: The width grows most if the velocity is already large and to the right, for $(v + u)^2 - v^2 = 2uv + u^2$.
+      That is in the middle on the way to the right. At the turning points only $u^2$ is gained, and on the way to the left
+      a small push takes something away.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer2/Puffs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Puffs.where_to_push
+      scope: "Using squared phase radius proves the unique maximum at zero position moving right, gains at both turning points, and loss moving left at the centre for a positive kick below twice the peak speed."
+  - id: dev.ana.rates.push.breath-and-hammer/three-in-a-turn
+    marks: {purpose: chain-of-puffs, capability: explain, about: [ana.rates.swing], needs: [], world: three seconds, load: 2,
+      belief: Puffs that come a whole number of times in each turn add up.}
+    form: choice
+    question: Small swings without friction take $3$ seconds for a full turn. Equal short puffs, always in the same direction,
+      come every second. The first one meets the body at rest. What happens in the long run?
+    options:
+    - After every third puff the body is at rest again.
+    - The swing grows by one puff in each turn.
+    - The swing grows by three puffs in each turn.
+    - The swing grows, but more and more slowly.
+    answer: 0
+    explanation: The three arrows of three puffs are turned by a third of a turn against each other and make a triangle.
+      After each group of three the body is at rest again.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer2/Puffs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Puffs.three_in_a_turn
+      scope: "In the undamped phase-arrow model from rest, with any fixed puff and a third of a turn between puffs, the arrow is zero after every 3k puffs. The rotation between puffs is the model and is not derived from the equation."
+- name: friction
+  title: Pushed in one wave
+  show: 3
+  place: after the push that never stops
+  note: '*To differentiate is to multiply.* If the push is the shadow of a turning arrow, the swing that remains is one
+    too. Its length is the width, and its angle the delay.'
+  items:
+  - id: dev.ana.rates.push.breath-and-hammer/swelling
+    marks: {purpose: swelling-time, capability: apply, about: [ana.rates.push], needs: [], world: swing, load: 2, belief: The
+        swelling lasts longer if the rhythms differ more.}
+    form: numbers
+    question: A swing without friction makes $10$ full turns in a minute by itself. From rest it is pushed by a wave with
+      $11$ full turns in a minute.
+    rows:
+    - after how many minutes the first swelling is over
+    - after how many minutes the slow factor, without its sign, is largest for the first time
+    answer:
+    - 1
+    - 1/2
+    explanation: The two rhythms differ by one full turn in a minute. So after one minute they are in step again, and the
+      slow factor $\sin\frac{(\omega_0 - \omega)t}2$ is $0$. In the middle between, after half a minute, this factor has
+      its greatest size.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer2/Beats.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Beats.certificate
+      scope: "Factors the forced rest solution for 10 and 11 cycles per minute. Proves the first positive slow-factor zero is at one minute and its magnitude first reaches its global maximum at half a minute."
+  - id: dev.ana.rates.push.breath-and-hammer/own-rhythm-delay
+    marks: {purpose: friction-limits, capability: apply, about: [ana.rates.push-damped], needs: [], world: own rhythm, load: 2,
+      belief: In the own rhythm the place is in step with the push.}
+    form: choice
+    many: true
+    question: Let $x'' + 2c\,x' + \omega_0^2x = \cos\omega_0t$ with $c, \omega_0 > 0$, long after the beginning. What is
+      true of the swing that remains?
+    options:
+    - Its width is $\frac1{2c\omega_0}$.
+    - The place is greatest when the push is greatest.
+    - With half the friction the width is the same, but it is reached later.
+    - The velocity is greatest when the push is greatest.
+    answer:
+    - 0
+    - 3
+    explanation: In the thing's own rhythm $R\,e^{-i\delta} = \frac1{2ic\omega_0}$, so $R = \frac1{2c\omega_0}$ and $\delta$
+      is a right angle. The velocity is then in step with the push. With half the friction $R$ is twice as large. The place
+      is $0$ when the push is greatest, and not greatest itself.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer2/Delay.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Delay.own_rhythm_delay
+      scope: "Convergence to the resonant swing, amplitude and quarter-period delay, doubled amplitude at half friction, matching velocity and forcing maxima, and zero nonmaximal displacement at forcing maxima."
+  - id: dev.ana.rates.push.breath-and-hammer/no-friction-fault
+    marks: {purpose: division-by-zero, capability: explain, about: [ana.rates.push], needs: [], world: proof, load: 2, belief: A
+        bounded push always gives a bounded motion.}
+    form: fault
+    question: Somebody argues about $x'' + \omega_0^2x = \cos\omega t$ with $\omega_0, \omega > 0$ and $x(0) = x'(0) = 0$.
+      Which is the first line that does not follow?
+    lines:
+    - Try $x = C\cos\omega t$ with a number $C$.
+    - Inserted, this gives $C(\omega_0^2 - \omega^2) = 1$.
+    - So $C = \frac1{\omega_0^2 - \omega^2}$ gives a solution, for all $\omega > 0$.
+    - Taking away $C\cos\omega_0t$ gives a solution that begins at rest.
+    - It is a difference of two bounded functions, so the motion from rest is bounded.
+    answer: 2
+    explanation: The division needs $\omega \ne \omega_0$. For $\omega = \omega_0$ no multiple of $\cos\omega t$ is a solution,
+      and the motion from rest is $\frac{t\sin\omega_0t}{2\omega_0}$, which grows beyond every bound.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer2/Fault.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Fault.certificate
+      scope: "Checks the trial equation, identifies the invalid division at resonance, proves the unique bounded rest solution off resonance and unbounded resonant rest solution with the stated formula."

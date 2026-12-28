@@ -1,0 +1,141 @@
+owner: dev.phys.force.turning.just-enough
+piles:
+- name: line
+  title: A hill and a line
+  show: 3
+  place: after the drawing of a hill
+  note: '*Look first, calculate later.* The body can only be where the hill does not rise above the line of its energy.
+    The gap between them tells its speed.'
+  items:
+  - id: dev.phys.force.turning.just-enough/speeds
+    marks: {purpose: speed-from-gap, capability: apply, about: [phys.force.energy], needs: [], world: x squared, load: 2,
+      belief: The body is fastest where the hill is highest.}
+    form: numbers
+    question: A body with the mass $2$ moves on a line with the energy $E = 10$ on the hill $V(x) = x^2$.
+    rows:
+    - how often it is at $x = 4$
+    - its speed at $x = 1$
+    - its speed at $x = 3$
+    answer:
+    - 0
+    - 3
+    - '1'
+    explanation: $\frac m2x'^2 = x'^2$ is here the gap $10 - x^2$. At $x = 1$ the gap is $9$, so the speed is $3$. At $x
+      = 3$ it is $1$. At $x = 4$ the hill has the height $16$, so the body is never there.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTurningJustEnough2/Kinetic.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTurningJustEnough2.Kinetic.speeds
+      scope: "For every state with the given mass, potential and energy, excludes position 4 and gives the absolute velocities at 1 and 3."
+  - id: dev.phys.force.turning.just-enough/which-valley
+    marks: {purpose: what-energy-tells, capability: explain, about: [phys.force.energy], needs: [], world: two valleys,
+      load: 2, belief: The energy decides in which valley the body is.}
+    form: choice
+    many: true
+    question: A smooth hill has two valleys, both with a bottom lower than $3$, and a summit of the height $5$ between them.
+      It rises beyond every bound to both sides. A body with the energy $3$ moves on it without friction. What do the hill
+      and the energy alone tell?
+    options:
+    - that it never crosses the summit
+    - in which valley it is
+    - its speed at a place at which it is, if the mass is known
+    - the direction in which it moves at a given place
+    answer:
+    - 0
+    - 2
+    explanation: Below the line at $3$ the hill leaves two separate pieces, one in each valley. The body stays in one of
+      them, but the energy does not say in which. At a given place the speed is $\sqrt{\frac2m(E - V)}$, but where this is not $0$, the direction can be either.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTurningJustEnough2/Valleys.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTurningJustEnough2.Valleys.certificate
+      scope: "Proves the barrier and speed law and constructs global motions in either direction at every point strictly below energy three, on both sides."
+  - id: dev.phys.force.turning.just-enough/energy-from-start
+    marks: {purpose: speed-from-gap, capability: apply, about: [phys.force.energy], needs: [], world: spring, load: 1, belief: The
+        direction of the first push changes the energy.}
+    form: numbers
+    question: A body with the mass $1$ starts at $x = 2$ with the velocity $-3$ on the hill $V(x) = \frac12x^2$.
+    rows:
+    - its energy
+    - its speed when it is at $x = -2$
+    answer:
+    - 13/2
+    - '3'
+    explanation: $E = \frac92 + 2 = \frac{13}2$. At $x = -2$ the hill has the same height as at the start, so the speed
+      is $3$ again.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTurningJustEnough2/Kinetic.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTurningJustEnough2.Kinetic.spring
+      scope: "Derives the energy for every spring solution with the stated initial data and the speed whenever the position is minus two."
+- name: summit
+  title: Just enough
+  show: 3
+  place: after the marble that never arrives
+  note: '*Finite or not.* Near a place where the hill meets the line, ask how the gap goes to zero there: in proportion
+    to the distance, or to its square.'
+  items:
+  - id: dev.phys.force.turning.just-enough/gap-decides
+    marks: {purpose: finite-or-infinite-time, capability: apply, about: [phys.force.summit], needs: [], world: gaps, load: 3,
+      belief: A body never reaches a level place at which its energy is just used up.}
+    form: choice
+    many: true
+    question: Near $b$, on the side from which a body of the mass $1$ comes, the gap between its energy and the hill is
+      one of these functions of the distance $u > 0$ that is left. For which does it reach $b$ in a finite time?
+    options:
+    - $u$
+    - $u^{3/2}$
+    - $u^2$
+    - $u^4$
+    answer:
+    - 0
+    - 1
+    explanation: The speed is $\sqrt{2(E - V)}$, so the time is an area under a multiple of $\frac1{\sqrt{\text{gap}}}$.
+      For $u$ this is $u^{-1/2}$, for $u^{3/2}$ it is $u^{-3/4}$, and both areas are finite. For $u^2$ it is $\frac1u$ and
+      for $u^4$ it is $\frac1{u^2}$, and these are infinite. The gap $u^{3/2}$ belongs to a hill that is level at $b$ but
+      has no second derivative there.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTurningJustEnough2/Gaps.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTurningJustEnough2.Gaps.certificate
+      scope: "With time given by the travel integral, proves its finiteness exactly for powers below two and checks all four choices and the missing second derivative at exponent three halves."
+  - id: dev.phys.force.turning.just-enough/summit-cases
+    marks: {purpose: three-energies, capability: explain, about: [phys.force.summit], needs: [], world: one summit, load: 2,
+      belief: With exactly the energy of the summit the body stops on it.}
+    form: choice
+    question: A smooth hill rises strictly from a valley to a level summit of the height $V(b)$ and falls behind it. A body
+      without friction starts in the valley towards the summit with the energy $E$. Which statement is right?
+    options:
+    - For $E = V(b)$ it reaches $b$ and rests there.
+    - For $E = V(b)$ it reaches $b$ and turns back.
+    - For $E > V(b)$ it is at $b$ after a finite time.
+    - For $E > V(b)$ it may still take for ever to reach $b$.
+    answer: 2
+    explanation: For $E < V(b)$ the summit is too high for it. For $E = V(b)$ it approaches $b$ for ever. For $E > V(b)$
+      the speed stays above a positive number on the way, and the body passes the summit in a finite time.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTurningJustEnough2/Cases.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTurningJustEnough2.Cases.certificate
+      scope: "For a maximal forward Newton solution proves no crossing below threshold, infinite approach at equality, and finite passage above with speed bounded away from zero."
+  - id: dev.phys.force.turning.just-enough/film-fault
+    marks: {purpose: use-the-energy, capability: explain, about: [phys.force.summit], needs: [], world: proof, load: 2,
+      belief: The argument with the resting marble holds for every energy.}
+    form: fault
+    question: A body obeys $x'' = -V'(x)$ on the whole line of time, $V$ has a continuous second derivative, and $V'(b)
+      = 0$. The energy of the body is $V(b) + 1$. Somebody wants to show that it is never at $b$. Which is the first line
+      that does not follow?
+    lines:
+    - Suppose that $x(t_1) = b$ at some time $t_1$.
+    - Then $x'(t_1) = 0$, because of the energy.
+    - The constant function $b$ obeys the law, because $V'(b) = 0$.
+    - It has the same place and velocity at the time $t_1$, so the two motions are the same.
+    - So the body has always been at $b$.
+    answer: 1
+    explanation: At $b$ the energy leaves $\frac12x'^2 = 1$, so the velocity is $\sqrt2$ or $-\sqrt2$, and not $0$. The
+      argument needs the energy to be exactly $V(b)$. With a little more the body can cross the summit.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevPhysForceTurningJustEnough2/Kinetic.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevPhysForceTurningJustEnough2.Kinetic.fault
+      scope: "Derives the two nonzero velocities from the energy at the summit and gives an all-time solution crossing a strict stationary summit."

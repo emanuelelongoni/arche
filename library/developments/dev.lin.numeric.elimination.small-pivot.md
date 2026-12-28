@@ -86,7 +86,7 @@ Divide by the factors that belong to the whole bracket:
 $$\frac{a}{(1 + \delta_3)(1 + \delta_4)}\,x + c\,(1 + \delta_2)\,y = p .$$
 :::
 
-So the calculated pair solves *exactly* a system whose coefficients differ from the given ones by one or two roundings each. The same works for any number of rows. Several factors $1 + \delta$ are collected into one, and [$k$ of them differ from $1$ by hardly more than $ku$][^gamma].
+So the calculated pair solves *exactly* a system whose coefficients differ from the given ones by one or two roundings each. The same works for any number of rows. Several factors $1 + \delta$ are collected into one. If $ku$ is small, [$k$ of them together differ from $1$ by hardly more than $ku$][^gamma].
 
 [^gamma]: If $ku < 1$, a product of $k$ factors $(1 + \delta_i)$ or $\frac{1}{1 + \delta_i}$ with $|\delta_i| \le u$ is $1 + \theta$ with $|\theta| \le \gamma_k = \frac{ku}{1 - ku}$. This is [Many roundings in one factor](/atom/lin.numeric.many-roundings).
 
@@ -98,7 +98,7 @@ $$(T + E)\,y = b \quad \text{with } |e_{ij}| \le \gamma_n\,|t_{ij}| .$$
 Here $\gamma_n = \frac{nu}{1 - nu}$.
 :::
 
-This is as good as one could wish. Each entry was changed by a tiny part *of itself*. So the last part of the work, solving the triangle, was not what spoiled our example.
+This is as good as one could wish. As long as $nu$ is small, each entry is changed only by a tiny part *of itself*. So the last part of the work, solving the triangle, was not what spoiled our example.
 
 ::drills backward
 
@@ -116,17 +116,17 @@ $$\begin{gathered} LU = A + E, \\ |e_{ij}| \le \gamma_n \sum_k |l_{ik}|\,|u_{kj}
 
 Compare this with the statement about triangles. There the error was small compared with the entry *of the matrix*. Here it is small compared with $|L|$ times $|U|$, the factors *that came up on the way*. If these are huge, a tiny part of them may be as large as $A$ itself.
 
-That is what happened. The calculated factors in the first order are
+That is what happened. After the elimination the right side was $(1, -10\,000)$, and the calculated factors in the first order are
 
 $$\begin{gathered} \begin{pmatrix} 1 & 0 \\ 10\,000 & 1 \end{pmatrix} \begin{pmatrix} 0.0001 & 1 \\ 0 & -10\,000 \end{pmatrix} \\ = \begin{pmatrix} 0.0001 & 1 \\ 1 & 0 \end{pmatrix}. \end{gathered}$$
 
 :::pause
-Compare the product with the matrix of our system. What was lost?
+Compare the product with the matrix of our system. Then multiply $(1, -10\,000)$ by the same lower matrix, and compare with the right side $(1, 2)$. What was lost?
 +++
-The coefficient $1$ of $y$ in the second equation. It has become $0$. It was rounded away beside $10\,000$. The machine has solved another system very exactly.
+Two numbers of the second equation: the coefficient $1$ of $y$ and the $2$ on the right. Both have become $0$, for both were rounded away beside $10\,000$. The second equation now says $x = 0$. The machine has solved this other system exactly.
 :::
 
-So the culprit is the *small pivot*. To remove $1$ with the help of $0.0001$, one needs the multiplier $10\,000$, and it carries the first equation over the second one like a flood. The cure is to exchange rows so that the pivot is the largest number in its column. Then no multiplier is larger than $1$.
+So the culprit is a *pivot that is small beside an entry below it*. To remove $1$ with the help of $0.0001$, one needs the multiplier $10\,000$, and it carries the first equation over the second one like a flood. The cure is to exchange rows so that the pivot has the largest absolute value in its column, among the rows that are still left. Then no multiplier has an absolute value larger than $1$.
 
 ::live lin-numeric/few-digits
 
@@ -137,7 +137,7 @@ So the culprit is the *small pivot*. To remove $1$ with the help of $0.0001$, on
 One would like to believe that small multipliers settle the matter.
 
 :::atom lin.numeric.false-pivoting | Does choosing the largest pivot keep everything small?
-Let $A$ be an invertible real $n$ by $n$ matrix. In each step of the elimination let the pivot be an entry of its column whose absolute value is as large as possible. Then no entry that occurs is larger in absolute value than $n$ times the largest entry of $A$.
+Let $A$ be an invertible real $n$ by $n$ matrix. In each step of the elimination let the pivot be an entry of its column whose absolute value is as large as possible, among the rows not yet used. Then no entry that occurs is larger in absolute value than $n$ times the largest entry of $A$.
 :::
 
 Try the matrix with $1$ on the diagonal and in the last column, and $-1$ below the diagonal:
@@ -149,11 +149,11 @@ No exchange is needed: in each step before the last column, all entries of the p
 [^double]: ![double]
   The last column for eight rows, after the last step. The other entries of the matrix never exceed $1$.
 
-With $60$ rows this is more than $5 \cdot 10^{17}$. In double precision the neighbours of this number are more than $60$ away from it, and the ones in the matrix are lost beside it, just as with three digits before.
+With $60$ rows this is more than $5 \cdot 10^{17}$. In double precision the neighbours of this number are more than $60$ away from it, so adding $1$ would not change it. The matrix itself comes through unharmed, since doubling is exact. But the right side is added up in the same way, and its numbers grow and are rounded. At the end one gets the unknowns back by subtracting large numbers that are nearly equal, and then small errors of these large numbers can spoil everything.
 
 We let it run. For $60$ rows and an easy right side the answer was wrong by [more than half of its length][^run]. Yet the condition number of this matrix is only about $27$.
 
-[^run]: The relative error was $0.55$. With $50$ rows it was $0.001$, and with $40$ rows $10^{-7}$. The program and its output are in `library/evidence/replays/lin.numeric.calculated-answers.py`.
+[^run]: The relative error was about $0.555$. With $50$ rows it was about $0.0012$, and with $40$ rows about $9.4 \cdot 10^{-8}$. The program and its output are in `library/evidence/replays/lin.numeric.calculated-answers.py`.
 
 Should one be afraid? Elimination with the largest pivot has been in daily use for many decades, and such growth is hardly ever met. That is experience. Theorems about random matrices explain a part of it. The example shows that a proof for *all* matrices is impossible.
 
@@ -162,7 +162,7 @@ Should one be afraid? Elimination with the largest pivot has been in daily use f
 :::
 
 :::recall guess
-Compare your place with the one we found. Which number was rounded away, and which number stood beside it?
+Compare your place with the one we found. Which two numbers were rounded away, and which number stood beside them?
 :::
 
 :::write whole-proof proof | Read it backwards
@@ -176,7 +176,7 @@ For some $\delta_1, \dots, \delta_4$ with $|\delta_i| \le u$ we have
 $$\begin{gathered} y = \frac qd(1 + \delta_1), \\ x = \frac{\bigl(p - cy(1 + \delta_2)\bigr)(1 + \delta_3)}{a}(1 + \delta_4) . \end{gathered}$$
 As $u < 1$, no factor is $0$. So
 $$\begin{gathered} \frac{d}{1 + \delta_1}\,y = q, \\ \frac{a}{(1 + \delta_3)(1 + \delta_4)}\,x + c(1 + \delta_2)\,y = p . \end{gathered}$$
-The coefficient $c$ changed by at most $u|c|$. For $d$ the change is at most $\frac{u}{1 - u}|d|$, because $\bigl|\frac{1}{1 + \delta} - 1\bigr| = \frac{|\delta|}{1 + \delta} \le \frac{u}{1 - u}$. For $a$ the new factor lies between $\frac{1}{(1 + u)^2}$ and $\frac{1}{(1 - u)^2}$, so the change is at most $\left(\frac{1}{(1 - u)^2} - 1\right)|a|$, which is about $2u|a|$.
+The coefficient $c$ changed by at most $u|c|$. For $d$ the change is at most $\frac{u}{1 - u}|d|$, because $\bigl|\frac{1}{1 + \delta} - 1\bigr| = \frac{|\delta|}{1 + \delta} \le \frac{u}{1 - u}$. For $a$ the new factor lies between $\frac{1}{(1 + u)^2}$ and $\frac{1}{(1 - u)^2}$, so the change is at most $\left(\frac{1}{(1 - u)^2} - 1\right)|a|$, which is about $2u|a|$ if $u$ is small.
 :::
 
 ## What to take with you

@@ -59,14 +59,14 @@ export default function FewDigits() {
           <p>
             {c.x === null
               ? "The two equations have the same left side and different right sides. They have no solution, and no rounding is to blame."
-              : `The exact answer begins with x = ${n(Number(e![0].toFixed(Math.max(t, 4))))}, y = ${n(Number(e![1].toFixed(Math.max(t, 4))))}.`}
+              : `The exact answer, rounded to ${Math.max(t, 4)} decimal places, is x = ${n(Number(e![0].toFixed(Math.max(t, 4))))}, y = ${n(Number(e![1].toFixed(Math.max(t, 4))))}.`}
           </p>
           {c.x !== null && (
             <p>
               {off > 0.05
                 ? `The second equation was x + y = 2. Beside ${n(c.l)} its numbers have no room in ${t} digits. The machine has solved another system.`
                 : same
-                  ? "The second equation is still what it was. Nothing was lost on the way."
+                  ? "The second equation is still what it was. The elimination has changed nothing in it."
                   : `The second equation has changed only a little, and so has the answer.${order ? "" : " Take a digit away, or make the pivot smaller."}`}
             </p>
           )}

@@ -10,19 +10,20 @@
     An answer was calculated with many roundings. How can one still say something about it that is exactly true?
   say: >-
     Read each line backwards. A factor $1 + \delta$ on the result can be moved to a coefficient. Then the calculated numbers solve *exactly*
-    a system whose coefficients differ a little from the given ones. For a triangular system each coefficient changes only by a tiny part of
-    itself.
+    a system whose coefficients differ a little from the given ones. For a triangular system with $n$ rows each coefficient changes only by a tiny part of
+    itself, as long as $nu$ is small. For the whole elimination nothing of this kind holds in general.
 - part: "Where the second equation went"
   ask: >-
-    What does a small pivot destroy, and how?
+    What does a pivot destroy that is small beside an entry below it, and how?
   say: >-
     It makes a huge multiplier. The first equation is then added to the second one with such a weight that the numbers of the second one are
     rounded away beside it. The calculated factors belong to another matrix. Their error is small compared with $|L|\,|U|$, and this can be
     much larger than $A$.
 - part: "Is that enough?"
   ask: >-
-    If the largest entry of the column is always taken as the pivot, no multiplier exceeds $1$. Why is this no proof that all goes well?
+    If the pivot always has the largest absolute value in its column, among the rows that are left, no multiplier exceeds $1$. Why is this no proof that all goes well?
   say: >-
-    Small multipliers can still let the entries grow. There is a matrix with $n$ rows and entries $0$, $1$ and $-1$ whose last column
-    doubles in every step, up to $2^{n-1}$. With $60$ rows its ones are lost beside this number, in double precision too. In practice such
+    Small multipliers can still let the entries grow. There is a matrix with $n$ rows and entries $0$, $1$ and $-1$ in which the remaining
+    entries of the last column double in every step, up to $2^{n-1}$. The right side can grow in the same way, and its rounding errors with it.
+    In double precision and with $60$ rows an answer was wrong by more than half of its length. In practice such
     growth is hardly ever met.

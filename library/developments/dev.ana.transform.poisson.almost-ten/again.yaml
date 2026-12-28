@@ -1,0 +1,17 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'From the line to the circle'
+  ask: 'One winds the line round a circle and adds up the values of $f$ that lie on one another. Why are the shares of the
+    sum known at once?'
+  say: 'The wave $e^{2\pi ikx}$ does not notice a shift by a whole number. So the integrals over all the intervals from $n$
+    to $n + 1$ fit together to the integral over the whole line, and that is $\hat f(k)$. At the point $0$ this gives
+    $\sum_nf(n) = \sum_k\hat f(k)$, for every Schwartz function.'
+- part: 'Where the ten comes from'
+  ask: 'Why is the sum of $f(n)$ so close to the area below $f$, if $f$ is a wide bell?'
+  say: 'The area is $\hat f(0)$, one term on the other side. The error consists of the values of $\hat f$ at $\pm1, \pm2,
+    \dots$ The transform of a wide bell is narrow, so they are tiny. The wide bell contains almost
+    nothing of these fast waves.'
+- part: 'What the whole numbers do not see'
+  ask: 'When do the values at the whole numbers determine a function, and why not always?'
+  say: 'The waves with the frequencies $\xi$ and $\xi + 1$ have the same values there. So one must know more about the
+    frequencies. If $f(x) = \int_{-1/2}^{1/2}g(\xi)e^{2\pi i\xi x}\,d\xi$ with a continuous $g$ that is $0$
+    outside the interval, then the values $f(n)$ are the Fourier coefficients of $g$, and they determine $g$ and $f$.'

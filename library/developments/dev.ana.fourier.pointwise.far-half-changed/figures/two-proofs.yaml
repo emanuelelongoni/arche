@@ -1,0 +1,42 @@
+# How the proofs hang together. Every strut is a true dependence: what stands higher uses what stands lower.
+alt: >-
+  Two stems that share nothing but their goal: the shares tend to 0. Left stem: the waves are perpendicular, so the squares of the sizes of the shares
+  have a finite sum. Right stem: half a wave further the sign has changed, and on short ways f hardly changes, so each half of a wave almost cancels the next.
+caption: 'The two proofs meet only at the top. The left one needs the whole circle and its waves. The right one looks at one short way after another, so it also works on an interval and for frequencies that are not whole.'
+height: {wide: 520, narrow: 770}
+ground: {wide: 352, narrow: 560}
+rooms:
+  goal:
+    text: 'The shares $\hat f(n)$ tend<br>to $0$ for $|n| \to \infty$'
+    wide: [50, 62, 38, 96]
+    narrow: [50, 62, 72, 96]
+    tone: goal
+  squares:
+    text: 'The sum of all<br>$|\hat f(n)|^2$<br>is finite'
+    wide: [18, 238, 32, 108]
+    narrow: [23, 232, 43, 120]
+  cancel:
+    text: 'Each half of a wave<br>almost cancels<br>the next'
+    wide: [74, 238, 34, 108]
+    narrow: [75, 232, 45, 120]
+  perp:
+    text: 'The waves are<br>perpendicular'
+    wide: [18, 446, 30, 96]
+    narrow: [22, 660, 38, 104]
+    tone: ground
+  half:
+    text: 'Half a wave further<br>the sign has<br>changed'
+    wide: [54, 446, 28, 108]
+    narrow: [52, 440, 41, 116]
+    tone: ground
+  slow:
+    text: 'On short ways<br>$f$ hardly<br>changes'
+    wide: [86, 446, 26, 108]
+    narrow: [78, 660, 40, 112]
+    tone: ground
+struts:
+  - [squares, goal, 14, -16]
+  - [cancel, goal, 14, 16]
+  - [perp, squares, 13, [0, -60]]
+  - [half, cancel, 12, 0]
+  - [slow, cancel, 12, [0, 95]]

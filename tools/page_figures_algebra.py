@@ -150,3 +150,32 @@ with Fig("three-places", 150) as f:
     for z, kind in zip(cube, "abb"):
         f.dot(x0 + u * z.real, y0 - u * z.imag, kind)
     f.text(x0 + r + 8, y0 - 10, "∛2", "start"); f.text(x0 - 36, y0 - r - 2, "_ω_ ∛2", "end"); f.text(x0 - 36, y0 + r + 10, "_ω_² ∛2", "end")
+
+# The keys of a piano from a G to the next G. The C between them is 5 keys above the one and 7 below the other.
+with Fig("keys-c-g", 172) as f:
+    white, black = [-5, -3, -1, 0, 2, 4, 5, 7], [-4, -2, 1, 3, 6]
+    assert sorted(white + black) == list(range(-5, 8)) and (7 - -5) % 12 == 0
+    names, x0, u = "GABCDEFG", 16, 28
+    mid = {k: x0 + u * i + u / 2 for i, k in enumerate(white)}
+    for i, k in enumerate(white):
+        f.box(x0 + u * i, 62, u, 90, "wash" if names[i] in "CG" else "l", 3)
+        f.text(mid[k], 144, names[i], size=12)
+    for k in black:
+        x = (mid[k - 1] + mid[k + 1]) / 2
+        f.raw(f'<rect x="{x - 8:.1f}" y="62" width="16" height="52" rx="2" fill="currentColor"/>')
+    f.arrow(mid[0], 60, mid[7], 60, -34, cut=(2, 3)); f.arrow(mid[0], 60, mid[-5], 60, 30, cut=(2, 3))
+    f.text((mid[0] + mid[7]) / 2, 32, "7 up", size=12); f.text((mid[0] + mid[-5]) / 2, 34, "5 down", size=12)
+
+# Products of the classes other than 0 modulo 5 and modulo 6: full where 1, ring where 0.
+with Fig("ones-and-zeros", 172) as f:
+    for n, x0, u in ((5, 22, 21), (6, 136, 21)):
+        for i in range(1, n):
+            f.text(x0 + u * i, 26, str(i), size=11); f.text(x0 - 1, 26 + u * i + 4, str(i), size=11)
+            for j in range(1, n):
+                x, y, p = x0 + u * j, 26 + u * i, i * j % n
+                f.box(x - 9, y - 9, 18, 18, "wash" if p in (0, 1) else "l", 4)
+                if p < 2:
+                    f.text(x, y + 4, str(p), size=11)
+        ones = [i for i in range(1, n) if any(i * j % n == 1 for j in range(1, n))]
+        assert ones == ([1, 2, 3, 4] if n == 5 else [1, 5])
+        f.text(x0 + u * n / 2, 163, f"modulo {n}", size=11)

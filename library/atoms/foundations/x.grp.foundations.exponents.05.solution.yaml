@@ -21,8 +21,8 @@ source:
 solves: x.grp.foundations.exponents.05
 techniques:
 - atom: tech.check-on-generators
-  citation: '[[tech.check-on-generators]]: the elements commuting with $a$ are shown to be closed under
-    products and inverses, and so they contain everything built from $b$.'
+  citation: '[[tech.check-on-generators]]: the elements commuting with $a$ are shown to be closed under products
+    and inverses, and so they contain everything built from $b$.'
 references:
 - grp.cosets.centraliser
 - grp.foundations.commuting-powers
@@ -30,7 +30,13 @@ references:
 - tech.check-on-generators
 annotations:
   technique_note:
-  - '[[tech.check-on-generators]]: the elements commuting with $a$ are shown to be closed under products
-    and inverses, and so they contain everything built from $b$.'
+  - '[[tech.check-on-generators]]: the elements commuting with $a$ are shown to be closed under products and inverses,
+    and so they contain everything built from $b$.'
   related_uses:
   - '[[grp.foundations.commuting-powers.proof-conjugation-fixes-powers]]; [[grp.cosets.centraliser]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B16.lean
+  declaration: Arche.Lessons.Sol.L1.B16.commuting_elements
+  scope: In every group, the set of elements commuting with a contains 1, is closed under products, inverses and
+    integer powers, contains every finite product of its elements and their inverses, and is the centraliser of
+    a.

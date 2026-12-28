@@ -159,6 +159,8 @@ Both split a polynomial into factors $t - \lambda$, or at least find a root. Ove
 | What one must know | determinants | that $n + 1$ vectors in dimension $n$ are dependent |
 | When $V$ has infinite dimension | there is no determinant | it still works if some $v \ne 0$ satisfies $p(T)v = 0$ with $p \ne 0$ |
 
+::proofs whole-or-one
+
 ::drills relations
 
 ## Techniques

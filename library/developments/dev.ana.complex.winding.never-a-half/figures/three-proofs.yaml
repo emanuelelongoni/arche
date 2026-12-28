@@ -1,0 +1,49 @@
+# How the proofs hang together. Every strut is a true dependence: what stands higher uses what stands lower.
+alt: >-
+  Three stems rise to one goal: the number of turns is whole. The first stands alone: the exponential function is 1 only at the multiples of 2 pi i, so the
+  integral is such a multiple. The other two grow from one trunk: on a short piece the path stays in a half circle, so the angle can be followed. From
+  there one stem compares the directions at the beginning and at the end, and the other counts the crossings of a ray.
+caption: 'In all three the path is closed. The first proof stands on its own ground, and it needs a path with slopes. The other two share the followed angle, and a continuous path is enough for it. To count crossings, the path must also meet the ray only finitely often.'
+height: {wide: 690, narrow: 890}
+ground: {wide: 530, narrow: 680}
+rooms:
+  goal:
+    text: 'The number of turns<br>is whole'
+    wide: [50, 62, 36, 92]
+    narrow: [50, 62, 64, 92]
+    tone: goal
+  rounds:
+    text: '$e^{\phi(1)} = 1$, so $\phi(1)$<br>is $2\pi i$ times a<br>whole number'
+    wide: [17, 240, 31, 108]
+    narrow: [19, 244, 35, 132]
+  ends:
+    text: 'At the end the<br>direction is<br>the old one'
+    wide: [50, 240, 26, 108]
+    narrow: [46, 424, 33, 112]
+  cross:
+    text: 'Each crossing<br>of the ray passes<br>one whole number'
+    wide: [83, 240, 31, 108]
+    narrow: [80, 244, 39, 132]
+  follow:
+    text: 'The angle can<br>be followed'
+    wide: [66, 410, 28, 92]
+    narrow: [64, 590, 44, 92]
+    tone: shared
+  period:
+    text: '$e^w = 1$ only for<br>multiples of $2\pi i$'
+    wide: [17, 616, 31, 96]
+    narrow: [22, 790, 40, 108]
+    tone: ground
+  short:
+    text: 'On a short piece the<br>path stays in<br>a half circle'
+    wide: [66, 616, 32, 108]
+    narrow: [76, 790, 42, 120]
+    tone: ground
+struts:
+  - [rounds, goal, 14, -16]
+  - [ends, goal, 13, 0]
+  - [cross, goal, 14, 16]
+  - [period, rounds, 12, [0, -45]]
+  - [follow, ends, 12, 0]
+  - [follow, cross, 12, [0, 75]]
+  - [short, follow, 13, 0]

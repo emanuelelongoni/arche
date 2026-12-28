@@ -1,0 +1,176 @@
+owner: grp.sylow.conjugacy
+piles:
+- name: alike
+  title: Must they be conjugate?
+  show: 3
+  note: '*First the size.* Take the whole power of $p$ out of the number of elements of the group. The theorem speaks only
+    of subgroups that have just this many elements.'
+  items:
+  - id: grp.sylow.conjugacy/which-polygons
+    marks: {purpose: does-the-theorem-apply, capability: apply, about: [grp.sylow.conjugacy], needs: [], world: polygons,
+      load: 1, belief: All mirrors of a regular figure are alike.}
+    form: choice
+    many: true
+    question: For which of these numbers of corners can each mirror of the regular polygon be carried to each other mirror
+      by a symmetry of the polygon?
+    options:
+    - $7$
+    - $8$
+    - $9$
+    - $12$
+    answer:
+    - 0
+    - 2
+    explanation: If the number $n$ of corners is odd, the subgroups that consist of $e$ and a reflection are Sylow $2$-subgroups
+      of a group with $2n$ elements, so all are conjugate. If $n$ is even, there are mirrors through two corners and mirrors
+      through no corner, and a symmetry sends corners to corners.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy1/Mirrors.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy1.Mirrors.which_polygons
+      scope: "In the dihedral group model all mirrors are conjugate for 7 and 9 sides, while two types are distinguished for 8 and 12. Includes fixed-corner counts."
+  - id: grp.sylow.conjugacy/subgroups-with-five
+    marks: {purpose: does-the-theorem-apply, capability: apply, about: [grp.sylow.conjugacy], needs: [], world: any, load: 2,
+      belief: Subgroups with a prime number of elements are always Sylow subgroups.}
+    form: choice
+    many: true
+    question: Two subgroups with $5$ elements are given in a finite group $G$. For which numbers $|G|$ must they be conjugate
+      in $G$, whatever $G$ is?
+    options:
+    - $35$
+    - $60$
+    - $75$
+    - $100$
+    answer:
+    - 0
+    - 1
+    explanation: If $25$ does not divide $|G|$, a subgroup with $5$ elements is a Sylow $5$-subgroup, and the theorem applies.
+      This is so for $35$ and $60$. For $75$ take the pairs $(x, y)$ of remainders modulo $5$ and modulo $15$, and for $100$
+      those modulo $5$ and modulo $20$, with addition. These groups are commutative, so each subgroup is conjugate only
+      to itself. But each has more than one subgroup with $5$ elements.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy1/Carry.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy1.Carry.five
+      scope: "Conjugacy is forced at orders 35 and 60. At 75 and 100 the stated abelian products have distinct nonconjugate subgroups of order five."
+  - id: grp.sylow.conjugacy/twelve-corners
+    marks: {purpose: does-the-theorem-apply, capability: apply, about: [grp.sylow.conjugacy], needs: [], world: polygons,
+      load: 3, belief: A Sylow $2$-subgroup contains only one reflection.}
+    form: choice
+    question: A regular polygon with $12$ corners has $24$ symmetries. How many mirrors belong to each Sylow $2$-subgroup,
+      that is, how many reflections does it contain?
+    options:
+    - $1$
+    - $2$
+    - $4$
+    - $8$
+    answer: 2
+    explanation: 'It has $8$ elements. The turns in it form a cyclic subgroup whose size divides $8$ and $12$, so there
+      are at most $4$ of them. A subgroup with a reflection has as many reflections as turns. So there are $4$ of each:
+      the turns by multiples of $90^\circ$, and the reflections in four mirrors with angles of $45^\circ$ between neighbours.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy1/Mirrors.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy1.Mirrors.twelve_corners
+      scope: "Every Sylow 2-subgroup has order eight with four rotations and four reflections, whose indices are specified modulo three. Angles use vertex and half-vertex units."
+- name: carry
+  title: What follows for the others?
+  show: 3
+  note: '*In which group?* The theorem may be used in $G$, but also in a subgroup or in a normal subgroup. Ask each time
+    whether the subgroups in question are Sylow subgroups there.'
+  items:
+  - id: grp.sylow.conjugacy/one-is-cyclic
+    marks: {purpose: carry-it-over, capability: apply, about: [grp.sylow.conjugacy], needs: [], world: any, load: 1, belief: Subgroups
+        of the same size can always differ in structure.}
+    form: yesno
+    question: A finite group $G$ has a cyclic Sylow $p$-subgroup. Must all its Sylow $p$-subgroups be cyclic?
+    answer: true
+    explanation: Each of them is $gSg^{-1}$ for the cyclic one $S$. If $a$ generates $S$, then $gag^{-1}$ generates $gSg^{-1}$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy1/Carry.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy1.Carry.oneCyclic
+      scope: "In any finite group, cyclicity of one Sylow subgroup passes to every Sylow subgroup at that prime."
+  - id: grp.sylow.conjugacy/inside-a-subgroup
+    marks: {purpose: carry-it-over, capability: apply, about: [grp.sylow.conjugacy], needs: [], world: any, load: 2, belief: The
+        element that carries one to the other may lie only in $G$.}
+    form: yesno
+    question: Let $S$ and $T$ be Sylow $p$-subgroups of a finite group $G$, and let $H$ be a subgroup of $G$ that contains
+      both. Must there be an element $h$ of $H$ with $T = hSh^{-1}$?
+    answer: true
+    explanation: $|S|$ is the full power of $p$ in $|G|$, and $|H|$ divides $|G|$. So $S$ and $T$ are Sylow $p$-subgroups
+      of $H$ too. Use the theorem in $H$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy1/Carry.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy1.Carry.inside
+      scope: "Two Sylow subgroups of a finite group contained in a subgroup are conjugate by an element of that subgroup."
+  - id: grp.sylow.conjugacy/conjugate-of-an-element
+    marks: {purpose: carry-it-over, capability: apply, about: [grp.sylow.conjugacy], needs: [], world: any, load: 2, belief: A
+        Sylow $p$-subgroup contains all elements whose order is a power of $p$.}
+    form: yesno
+    question: Let $S$ be a Sylow $p$-subgroup of a finite group $G$, and let $x \in G$ be an element whose order is a power
+      of $p$. Must $x$ itself lie in $S$?
+    answer: false
+    explanation: Only a conjugate of $x$ must lie in $S$, for the subgroup generated by $x$ lies in $gSg^{-1}$ for some
+      $g$. In the pentagon let $S$ consist of $e$ and one reflection, and let $x$ be another reflection.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy1/Carry.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy1.Carry.element
+      scope: "A conjugate of each p-power-order element lies in the chosen Sylow subgroup. A second pentagon reflection lies outside the subgroup generated by the first."
+- name: careful
+  title: Where does it fail?
+  show: 3
+  note: '*Three conditions.* The group is finite, $S$ has the full power of $p$ as its size, and $T$ has as many elements as $S$.
+    In the proof with cosets, where is each of them used?'
+  items:
+  - id: grp.sylow.conjugacy/too-small
+    marks: {purpose: where-it-stops, capability: explain, about: [grp.sylow.conjugacy], needs: [], world: any, load: 2,
+      belief: The proof works for all $p$-subgroups of the same size.}
+    form: fault
+    question: 'Someone wants to show: if $S$ and $T$ are two subgroups with $p$ elements of a finite group $G$, for a prime
+      $p$, then they are conjugate. Find the first line that does not follow.'
+    lines:
+    - Let $t \in T$ send each left coset $gS$ to $tgS$.
+    - The size of each orbit divides $|T| = p$, so it is $1$ or $p$.
+    - The number of all cosets of $S$ is not divisible by $p$, so there is a coset $gS$ that $T$ does not move.
+    - Then $g^{-1}tg \in S$ for all $t \in T$, so $T \subseteq gSg^{-1}$.
+    - Both have $p$ elements, so $T = gSg^{-1}$.
+    answer: 2
+    explanation: The number of cosets is $|G|/p$. It can be divisible by $p$, and then there may be no fixed coset. The
+      claim is false in general. In the hexagon a reflection in a mirror through corners and one in a mirror through sides
+      give two such subgroups for $p = 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy1/Hexagon.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy1.Hexagon.too_small
+      scope: "Verifies the coset action, orbit sizes and valid implications. The third step fails for the two hexagon reflection subgroups, with six cosets and no fixed one."
+  - id: grp.sylow.conjugacy/infinite-row
+    marks: {purpose: where-it-stops, capability: apply, about: [grp.sylow.conjugacy], needs: [], world: integers, load: 2,
+      belief: Any two reflections of a regular row of points are alike.}
+    form: yesno
+    question: Let $G$ consist of the maps $x \mapsto x + c$ and $x \mapsto c - x$ on the integers, with integers $c$. Let
+      $s(x) = -x$ and $t(x) = 1 - x$. Is $t = gsg^{-1}$ for some $g \in G$?
+    answer: false
+    explanation: If $g(x) = x + c$, then $gsg^{-1}(x) = -(x - c) + c = 2c - x$. If $g(x) = c - x$, one gets $2c - x$ too.
+      So one finds only the reflections $x \mapsto k - x$ with even $k$, and $1$ is odd.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy1/Mirrors.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy1.Mirrors.infinite_row
+      scope: "Both permitted types of integer permutations give the offset twice c. The conjugates have exactly the even offsets, excluding one."
+  - id: grp.sylow.conjugacy/two-in-the-same-sylow
+    marks: {purpose: where-it-stops, capability: recognise, about: [grp.sylow.conjugacy], needs: [], world: polygons, load: 2,
+      belief: What lies in the same Sylow subgroup is alike.}
+    form: yesno
+    question: Let $S$ be a Sylow $p$-subgroup of a finite group $G$, and let $A$ and $B$ be two subgroups of $S$ with the
+      same number of elements. Must $A$ and $B$ be conjugate in $G$?
+    answer: false
+    explanation: In the hexagon take the subgroup $S$ that belongs to a cross. It contains the reflections in two mirrors
+      of different kinds, and each of them forms a subgroup with $e$. No symmetry carries one mirror to the other.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpSylowConjugacy1/Hexagon.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpSylowConjugacy1.Hexagon.two_in_the_same_sylow
+      scope: "Two order-two reflection subgroups of one Sylow subgroup of the hexagon symmetry group are not conjugate in the full group."

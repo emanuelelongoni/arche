@@ -30,11 +30,11 @@ source:
 solves: x.grp.foundations.cyclic-groups.19
 techniques:
 - atom: tech.count-elements-by-order
-  citation: '[[tech.tabulate-and-guess]] for the data and the conjecture. [[tech.count-elements-by-order]]:
-    a cyclic group has at most two solutions of $x^2 = e$, so three solutions rule it out.'
+  citation: '[[tech.tabulate-and-guess]] for the data and the conjecture. [[tech.count-elements-by-order]]: a cyclic
+    group has at most two solutions of $x^2 = e$, so three solutions rule it out.'
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.tabulate-and-guess]] for the data and the conjecture. [[tech.count-elements-by-order]]:
-    a cyclic group has at most two solutions of $x^2 = e$, so three solutions rule it out.'
+  citation: '[[tech.tabulate-and-guess]] for the data and the conjecture. [[tech.count-elements-by-order]]: a cyclic
+    group has at most two solutions of $x^2 = e$, so three solutions rule it out.'
 references:
 - grp.foundations.cyclic-iff-unique-subgroups
 - grp.foundations.false-units-mod-n-cyclic
@@ -48,7 +48,14 @@ references:
 - tech.tabulate-and-guess
 annotations:
   technique_note:
-  - '[[tech.tabulate-and-guess]] for the data and the conjecture. [[tech.count-elements-by-order]]: a
-    cyclic group has at most two solutions of $x^2 = e$, so three solutions rule it out.'
+  - '[[tech.tabulate-and-guess]] for the data and the conjecture. [[tech.count-elements-by-order]]: a cyclic group
+    has at most two solutions of $x^2 = e$, so three solutions rule it out.'
   related_uses:
   - '[[grp.foundations.false-units-mod-n-cyclic]]; [[grp.foundations.unique-involution-central]]; [[grp.foundations.cyclic-iff-unique-subgroups]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B16.lean
+  declaration: Arche.Lessons.Sol.L1.B16.units_mod_cyclic
+  scope: Which unit groups modulo n are cyclic for n from 1 to 30, the conjecture proved in both directions for
+    all n at least 1 (via Mathlib), three square roots of 1 in every non-cyclic case, at most two in a finite cyclic
+    group, the six new generators, and the listed square roots of 1. The closing remark that the number of square
+    roots of 1 is always a power of 2, which the answer does not prove, is left out.

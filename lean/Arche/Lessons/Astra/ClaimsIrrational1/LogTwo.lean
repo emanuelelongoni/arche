@@ -63,13 +63,14 @@ lemma negative (k : ℕ) (hk : k+1 ≤ n) :
     apply intervalIntegral.integral_congr
     intro t ht
     have et := (pos ht).ne'
-    rw [term,sub_eq_add_neg,zpow_add₀ et,zpow_neg,zpow_neg_one,
-        ← Int.natCast_succ,zpow_natCast,div_pow]
+    dsimp only
+    rw [term,zpow_sub₀ et,zpow_neg,zpow_one,← Int.natCast_succ,zpow_natCast,div_pow]
     simp only [pow_zero, one_mul, mul_one, div_eq_mul_inv, mul_assoc]
   rw [eq,integral_zpow (Or.inr ⟨by omega,notMem_uIcc_of_lt (by norm_num) (by norm_num)⟩),
     sub_add_cancel,one_zpow,zpow_neg,← Int.natCast_succ,zpow_natCast]
   convert cleared hk using 1
   push_cast
+  rw [sub_add_cancel, div_neg, Nat.succ_eq_add_one]
   field_simp
   ring
 
@@ -132,3 +133,35 @@ lemma arith (n : ℕ) : Form n (B n) := by
     simp only [term,pow_zero,one_mul,e]
   rw [eq,intervalIntegral.integral_comp_add_left,add_zero,one_add_one_eq_two]
   exact expand n 0 0 (by omega)
+
+theorem certificate (n : ℕ) :
+    (∃ q p : ℤ, (Nat.lcmUpto n : ℝ) * B n = (q : ℝ) * Real.log 2 - p) ∧
+    0 < B n ∧ B n ≤ (3 - 2*Real.sqrt 2)^n := by
+  let f (x : ℝ) := (x*(1-x)/(1+x))^n / (1+x)
+  have cont : ContinuousOn f (Icc 0 1) := by
+    intro x hx
+    have e : 1+x ≠ 0 := by linarith [hx.1]
+    apply ContinuousAt.continuousWithinAt
+    unfold f
+    fun_prop (disch := assumption)
+  have low (x : ℝ) (hx : x ∈ Icc (0:ℝ) 1) : 0 ≤ x*(1-x)/(1+x) :=
+    div_nonneg (mul_nonneg hx.1 (sub_nonneg.mpr hx.2)) (by linarith [hx.1])
+  have high (x : ℝ) (hx : x ∈ Icc (0:ℝ) 1) : x*(1-x)/(1+x) ≤ 3-2*Real.sqrt 2 := by
+    apply (div_le_iff₀ (by linarith [hx.1] : 0 < 1+x)).mpr
+    nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2),sq_nonneg (x-(Real.sqrt 2-1))]
+  refine ⟨arith n,intervalIntegral.integral_pos zero_lt_one cont ?_ ?_,?_⟩
+  · intro x hx
+    exact div_nonneg (pow_nonneg (low x (Ioc_subset_Icc_self hx)) _) (by linarith [hx.1])
+  · refine ⟨1/2,by norm_num,?_⟩
+    exact div_pos (pow_pos (by norm_num) _) (by norm_num)
+  · have i : IntervalIntegrable f volume 0 1 :=
+      ContinuousOn.intervalIntegrable (by rw [uIcc_of_le zero_le_one]; exact cont)
+    have j := intervalIntegrable_const (μ := volume) (a := (0:ℝ)) (b := 1)
+      (c := (3-2*Real.sqrt 2)^n)
+    refine (intervalIntegral.integral_mono_on zero_le_one i j ?_).trans_eq (by simp)
+    intro x hx
+    exact (div_le_self (pow_nonneg (low x hx) n) (by linarith [hx.1] : 1 ≤ 1+x)).trans
+      (pow_le_pow_left₀ (low x hx) (high x hx) n)
+
+end
+end Arche.Lessons.Astra.ClaimsIrrational1.LogTwo

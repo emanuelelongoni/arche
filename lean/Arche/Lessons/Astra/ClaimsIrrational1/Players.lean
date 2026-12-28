@@ -94,7 +94,7 @@ lemma total : player true + player false = √2 := by
 
 lemma integral (b : Bool) (k : ℕ) : ∃ a : ℤ, part b k * 10^last k = a := by
   induction k with
-  | zero => cases b <;> norm_num [last, part]
+  | zero => cases b <;> [exact ⟨0, by simp [part]⟩; exact ⟨1, by simp [part,last]⟩]
   | succ k ih =>
     obtain ⟨a, ha⟩ := promote k ih
     obtain ⟨u, hu⟩ := whole (k+1)
@@ -114,11 +114,11 @@ lemma quick (b : Bool) (hi : Irrational (player b)) : Liouville (player b) := by
   intro n
   obtain ⟨k, hk, ho⟩ : ∃ k : ℕ, n+1 ≤ k ∧ decide (Odd (k+1)) ≠ b := by
     cases b
-    · exact ⟨2*(n+1), by omega, by simp [Nat.odd_iff]; omega⟩
+    · exact ⟨2*(n+1), by omega, by simp⟩
     · exact ⟨2*(n+1)+1, by omega, by simp [Nat.odd_iff]; omega⟩
   obtain ⟨a, ha⟩ := integral b k
   have he : part b (k+1) = (a : ℝ)/((10^last k : ℤ) : ℝ) := by
-    rw [part, if_neg ho, add_zero]
+    simp only [part, ho, ↓reduceIte, add_zero]
     push_cast
     exact (eq_div_iff (by positivity)).mpr ha
   have hl : 0 < last k := by have := enough k; omega
@@ -134,7 +134,7 @@ lemma quick (b : Bool) (hi : Irrational (player b)) : Liouville (player b) := by
 
 lemma rational (b : Bool) (ha : IsAlgebraic ℚ (player b)) : ∃ q : ℚ, (q:ℝ) = player b := by
   by_contra h
-  exact ((quick b h).transcendental.extendScalars ℚ) ha
+  exact (quick b h).transcendental ((IsFractionRing.isAlgebraic_iff ℤ ℚ ℝ).mpr ha)
 
 theorem certificate : player true + player false = √2 ∧
     Transcendental ℚ (player true) ∧ Transcendental ℚ (player false) := by

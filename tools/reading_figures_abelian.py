@@ -1,0 +1,84 @@
+"""Draw the figures of the readings on finite abelian groups. Positions are computed from the numbers they show.
+
+    python3 tools/reading_figures_abelian.py
+"""
+import math
+
+import drill_figures as df
+
+READINGS = df.HERE.parents[2] / "library/developments"
+Fig = df.Fig
+
+
+def folder(name):
+    df.HERE = READINGS / name / "figures"
+    df.HERE.mkdir(parents=True, exist_ok=True)
+
+
+def oval(f, x, y, r, s, k="h"):
+    f.path(f"M{x - r} {y}a{r} {s} 0 1 0 {2 * r} 0a{r} {s} 0 1 0 {-2 * r} 0", k)
+
+
+def around(x, y, r, part):
+    """The place at this part of a whole turn, from the top and clockwise."""
+    a = 2 * math.pi * part
+    return x + r * math.sin(a), y - r * math.cos(a)
+
+
+def powers(a, n):
+    out = [1]
+    while (x := out[-1] * a % n) != 1:
+        out.append(x)
+    return out
+
+
+# ---------------------------------------------------------------- a hundred factors
+folder("dev.grp.abelian.exponent.hundred-factors")
+three = powers(3, 1000)
+assert len(three) == 100 and three[20] == 401 and three[50] == 249
+with Fig("hundred", 226) as f:
+    for k in range(100):
+        f.dot(*around(128, 112, 80, k / 100), "b" if k in (20, 50) else "a" if k == 0 else "h", 5 if k in (0, 20, 50) else 1.7)
+    f.text(128, 20, "001")
+    f.text(214, 80, "401", "start")
+    f.text(128, 218, "249")
+    f.text(128, 54, "3⁰", size=14)
+    f.text(186, 96, "3²⁰", "end", 14)
+    f.text(128, 180, "3⁵⁰", size=14)
+
+with Fig("columns", 272) as f:
+    def columns(x, base, heights, kept):
+        f.line(x - 38, base, x + 38, base, "h")
+        for i, (p, h) in enumerate(heights):
+            at = x - 16 + 32 * i
+            for k in range(h):
+                f.box(at - 10, base - 3 - 17 * (k + 1), 20, 15, "a" if (p in kept) else "wash", 3)
+            f.text(at, base + 17, str(p), size=14)
+    assert 2 ** 2 * 3 == 12 and 2 ** 3 == 8 and 2 ** 3 * 3 == 24
+    columns(66, 82, ((2, 2), (3, 1)), (3,))
+    columns(190, 82, ((2, 3), (3, 0)), (2,))
+    columns(128, 226, ((2, 3), (3, 1)), (2, 3))
+    f.text(66, 122, "12")
+    f.text(190, 122, "8")
+    f.text(128, 266, "24")
+
+# ---------------------------------------------------------------- a bad partner
+folder("dev.grp.abelian.splitting.a-bad-partner")
+u, v = powers(3, 16), powers(5, 16)
+assert u == [1, 3, 9, 11] and v == [1, 5, 9, 13] and set(u) & set(v) == {1, 9}
+assert sorted(u + [-x % 16 for x in u]) == list(range(1, 16, 2))
+with Fig("rings", 200) as f:
+    def ring(x, y, names, k, r, s, gap=15):
+        for i, m in enumerate(names):
+            a, b = [(x - r, y), (x, y - s), (x + r, y), (x, y + s)][i]
+            f.dot(a, b, k)
+            f.text(*[(a - gap, b + 5), (a, b - 10), (a + gap, b + 5), (a, b + 20)][i], str(m), size=14)
+    for y, names, k in ((44, u, "a"), (146, [-x % 16 for x in u], "b")):
+        oval(f, 58, y, 26, 22)
+        ring(58, y, names, k, 26, 22)
+    oval(f, 194, 96, 34, 64)
+    oval(f, 194, 96, 34, 24)
+    ring(194, 96, u, "a", 34, 64)
+    for y, m in ((72, v[1]), (120, v[3])):
+        f.dot(194, y, "b")
+        f.text(194, y + (20 if y < 96 else -9), str(m), size=14)

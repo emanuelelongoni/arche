@@ -481,6 +481,7 @@ import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes1.Team
 import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes1.Three
 import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes1.Turns
 import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Examples
+import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Help
 import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Largest
 import Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Optimal
 import Arche.Lessons.Astra.ClaimsDevGrpProductsHomsFromSumCommutingImagesSwitches1.Switches

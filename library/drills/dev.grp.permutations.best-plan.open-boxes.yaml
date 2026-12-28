@@ -131,8 +131,10 @@ piles:
       the turn $1\,2$, and only the plan tells which. The conclusion is false, too. If everybody always opens two boxes, the
       team wins for $12$ of the $24$ arrangements. If everybody stops exactly when they see their own number, it wins for $10$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGrpPermutationsBestPlanOpenBoxes2/Help.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes2.Help.with_help
+      scope: "Every fixed causal order including the continuation after a loss gives all 24 rows once. On 1 2 3 4 the first player can stop at 1 or end on 2, refuting line three. With immediate permanent loss on a failed turn, opening pairs wins 12 arrangements and stopping at the target wins 10. Includes a row with opposite verdicts."
   - id: dev.grp.permutations.best-plan.open-boxes/largest-first
     marks: {purpose: which-rule-is-used, capability: explain, about: [grp.permutations.best-plan], needs: [], world: boxes, load: 2}
     form: yesno

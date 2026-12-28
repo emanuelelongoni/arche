@@ -86,3 +86,83 @@ lemma upper (m : ℕ) (hm : Fintype.card α ≤ 2 * m + 1) (k : ℕ) (hk : m ≤
   | succ k hk ih =>
     obtain ⟨f, hf⟩ := ih
     exact extend hf hk (by omega)
+
+omit [DecidableEq α] in
+lemma Labels.inside {m : ℕ} {f : Finset α → Finset α}
+    (hf : Labels m (Fintype.card α) f) (s : Finset α) (hs : m ≤ s.card) :
+    f s ⊆ s := by
+  have sz := hf.rank s hs (card_le_univ _)
+  exact hf.chain _ _ sz.ge (sz.le.trans hs) (card_le_univ _) (hf.fixed _ sz)
+
+/-- Take m = ceil(n/2). Applying downward matching to complements gives
+upward matching on levels below m. The two labellings agree at m. -/
+lemma join_halves (m : ℕ) (hm : m = Fintype.card α - Fintype.card α / 2) :
+    ∃ f : Finset α → Finset α,
+      (∀ s, s.card = m → f s = s) ∧ (∀ s, (f s).card = m) ∧
+      ∀ s t, s.card ≤ t.card → f s = f t → s ⊆ t := by
+  obtain ⟨u, hu⟩ := upper (α := α) m (by omega) (Fintype.card α) (by omega)
+  obtain ⟨d, hd⟩ := upper (α := α) (Fintype.card α / 2) (by omega) (Fintype.card α) (by omega)
+  let f (s : Finset α) := if m ≤ s.card then u s else (d sᶜ)ᶜ
+  have above (s : Finset α) (hs : m ≤ s.card) : f s = u s := ite_eq_left hs
+  have below (s : Finset α) (hs : s.card ≤ m) : f s = (d sᶜ)ᶜ := by
+    rcases hs.eq_or_lt with h|h
+    · rw [above s h.ge, hu.fixed s h, hd.fixed sᶜ (by rw [card_compl]; omega), compl_compl]
+    · exact ite_eq_right (not_le.mpr h)
+  have large (s : Finset α) (hs : s.card ≤ m) : Fintype.card α / 2 ≤ sᶜ.card := by
+    rw [card_compl]; omega
+  refine ⟨f, fun s h => (above s h.ge).trans (hu.fixed s h), ?_, ?_⟩
+  · intro s
+    rcases le_total m s.card with h|h
+    · rw [above s h, hu.rank s h (card_le_univ _)]
+    · rw [below s h, card_compl, hd.rank _ (large s h) (card_le_univ _), hm]
+  · intro s t h eq
+    by_cases hs : m ≤ s.card
+    · rw [above s hs, above t (hs.trans h)] at eq
+      exact hu.chain _ _ hs h (card_le_univ _) eq
+    rw [below s (by omega)] at eq
+    rcases le_total m t.card with ht|ht
+    · rw [above t ht] at eq
+      have inc := compl_subset_compl.mpr (hd.inside sᶜ (large s (by omega)))
+      rw [compl_compl, eq] at inc
+      exact inc.trans (hu.inside t ht)
+    rw [below t ht] at eq
+    apply compl_subset_compl.mp
+    exact hd.chain _ _ (large t ht) (by rw [card_compl, card_compl]; omega)
+      (card_le_univ _) (compl_injective eq.symm)
+
+/-- Each subset has a unique chain label. All labels occur, their number
+is the middle binomial coefficient and their fibres are chains. -/
+theorem partition (α : Type*) [Fintype α] [DecidableEq α] :
+    ∃ f : Finset α → Finset α,
+      univ.image f = (univ : Finset α).powersetCard (Fintype.card α - Fintype.card α / 2) ∧
+      (univ.image f).card = (Fintype.card α).choose (Fintype.card α / 2) ∧
+      ∀ s t, f s = f t → s ⊆ t ∨ t ⊆ s := by
+  obtain ⟨f, fixed, rank, chain⟩ := join_halves (α := α) _ rfl
+  have labels : univ.image f =
+      (univ : Finset α).powersetCard (Fintype.card α - Fintype.card α / 2) := by
+    ext s
+    constructor
+    · intro h
+      obtain ⟨x, _, rfl⟩ := mem_image.mp h
+      exact mem_powersetCard.mpr ⟨subset_univ _, rank x⟩
+    · intro h
+      exact mem_image.mpr ⟨s, mem_univ _, fixed s (mem_powersetCard.mp h).2⟩
+  refine ⟨f, labels, ?_, fun s t h => ?_⟩
+  · rw [labels, card_powersetCard, card_univ, Nat.choose_symm (Nat.div_le_self _ _)]
+  · exact (le_total s.card t.card).imp (fun l => chain s t l h) (fun l => chain t s l h.symm)
+
+/-- "Try middle". An antichain uses at most one subset of each chain. -/
+theorem middle (F : Finset (Finset α)) (anti : ∀ s ∈ F, ∀ t ∈ F, s ⊆ t → s = t) :
+    F.card ≤ (Fintype.card α).choose (Fintype.card α / 2) ∧
+    ∃ f : Finset α → Finset α,
+      (univ.image f).card = (Fintype.card α).choose (Fintype.card α / 2) ∧
+      ∀ s t, f s = f t → s ⊆ t ∨ t ⊆ s := by
+  obtain ⟨f, _, size, chain⟩ := partition α
+  have inj : Set.InjOn f (F : Set (Finset α)) := by
+    intro s hs t ht eq
+    exact (chain s t eq).elim (anti s hs t ht) (fun h => (anti t ht s hs h).symm)
+  refine ⟨?_, f, size, chain⟩
+  rw [← size, ← card_image_of_injOn inj]
+  exact card_le_card (image_mono f (subset_univ F))
+
+end Arche.Lessons.Astra.ClaimsMatchingC1.Middle

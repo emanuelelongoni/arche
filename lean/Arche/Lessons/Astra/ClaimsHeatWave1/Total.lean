@@ -21,7 +21,7 @@ lemma initialSegment (f : ℝ → ℝ) (hf : AntitoneOn f (Icc 0 1))
     (fun x hx => hf ⟨hx.1,hx.2.trans hy.2⟩ hy hx.2)
   have b := integral_mono_on hy.2 j (intervalIntegrable_const (c := f y))
     (fun x hx => hf hy ⟨hy.1.trans hx.1,hx.2⟩ hx.1)
-  rw [integral_const, smul_eq_mul] at a b
+  rw [intervalIntegral.integral_const, smul_eq_mul] at a b
   rw [← integral_add_adjacent_intervals i j]
   linarith [mul_le_mul_of_nonneg_left a (sub_nonneg.mpr hy.2),
     mul_le_mul_of_nonneg_left b hy.1]
@@ -61,12 +61,12 @@ theorem certificate (f : ℝ → ℝ) (hf : AntitoneOn f (Icc 0 1))
   constructor
   · intro hx y ne
     have e : H f x t (x-t) = x-t/2 := by
-      rw [H,S,if_pos (show x-t ≤ 0 by linarith)]
+      rw [H,S,ite_eq_left (show x-t ≤ 0 by linarith)]
       field_simp
       ring
     rw [e,H,← sub_lt_iff_lt_add,lt_div_iff₀ ti]
     by_cases a : y ≤ 0
-    · rw [S,if_pos a]
+    · rw [S,ite_eq_left a]
       linarith [sq_pos_of_ne_zero (sub_ne_zero.mpr ne)]
     have b := mid y
     rw [H,← sub_le_iff_le_add,le_div_iff₀ ti] at b
@@ -76,11 +76,11 @@ theorem certificate (f : ℝ → ℝ) (hf : AntitoneOn f (Icc 0 1))
     linarith
   · intro hx y ne
     have e : H f x t x = M := by
-      rw [H,S,if_neg (show ¬x ≤ 0 by linarith),if_pos (show 1 ≤ x by linarith)]
+      rw [H,S,ite_eq_right (show ¬x ≤ 0 by linarith),ite_eq_left (show 1 ≤ x by linarith)]
       simp [M]
     rw [e,H,← sub_lt_iff_lt_add, lt_div_iff₀ ti]
     by_cases a : 1 ≤ y
-    · have sy : S f y = M := by rw [S,if_neg (by linarith),if_pos a]
+    · have sy : S f y = M := by rw [S,ite_eq_right (by linarith),ite_eq_left a]
       rw [sy,sub_self,zero_mul]
       exact sq_pos_of_ne_zero (sub_ne_zero.mpr ne.symm)
     have b := mid y

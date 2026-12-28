@@ -39,6 +39,12 @@ annotations:
   technique_note:
   - '[[tech.pass-to-quotient-by-centre]], [[tech.induct-on-the-order]], [[tech.rule-out-cyclic-central-quotient]].'
   related_uses:
-  - 'Passing to $G/Z(G)$ and inducting is the first proof of [[grp.nilpotent.p-groups-nilpotent]]. With
-    [[grp.nilpotent.direct-product-of-sylows]] the exercise becomes immediate: a finite nilpotent group
-    of square-free order is a product of groups of prime order, which is cyclic by [[grp.products.crt]].'
+  - 'Passing to $G/Z(G)$ and inducting is the first proof of [[grp.nilpotent.p-groups-nilpotent]]. With [[grp.nilpotent.direct-product-of-sylows]]
+    the exercise becomes immediate: a finite nilpotent group of square-free order is a product of groups of prime
+    order, which is cyclic by [[grp.products.crt]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B28.lean
+  declaration: Arche.Lessons.Sol.L6.B28.ex15
+  scope: Every finite nilpotent group of square-free order (any universe) is cyclic, by Mathlib's Z-group results
+    rather than the induction; S3 (order 6, not nilpotent, not cyclic) and C2 x C2 (order 4, nilpotent, not cyclic)
+    show both hypotheses are needed.

@@ -29,24 +29,24 @@ source:
 solves: x.grp.pgroups.unique-subgroup-of-order-p.15
 techniques:
 - atom: tech.act-on-normal-subgroup-by-automorphisms
-  citation: '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one involution" only
-    to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the
-    weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
+  citation: '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one
+    involution" only to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive
+    under the weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
     and [[tech.pass-through-a-characteristic-subgroup]] (Steps 0 and 2).'
 - atom: tech.ask-what-the-proof-used
-  citation: '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one involution" only
-    to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the
-    weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
+  citation: '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one
+    involution" only to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive
+    under the weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
     and [[tech.pass-through-a-characteristic-subgroup]] (Steps 0 and 2).'
 - atom: tech.pass-through-a-characteristic-subgroup
-  citation: '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one involution" only
-    to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the
-    weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
+  citation: '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one
+    involution" only to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive
+    under the weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
     and [[tech.pass-through-a-characteristic-subgroup]] (Steps 0 and 2).'
 - atom: tech.take-a-self-centralising-normal-subgroup
-  citation: '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one involution" only
-    to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the
-    weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
+  citation: '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one
+    involution" only to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive
+    under the weaker hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
     and [[tech.pass-through-a-characteristic-subgroup]] (Steps 0 and 2).'
 references:
 - grp.homs.characteristic-in-normal
@@ -65,11 +65,17 @@ references:
 - tech.take-a-self-centralising-normal-subgroup
 annotations:
   technique_note:
-  - '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one involution" only to make
-    $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the weaker
+  - '[[tech.ask-what-the-proof-used]]: the maximal-abelian-subgroup proof of the main theorem used "one involution"
+    only to make $A$ cyclic and to exclude the action $x \mapsto x^{1 + 2^{m-1}}$, and both survive under the weaker
     hypothesis. With it, [[tech.take-a-self-centralising-normal-subgroup]], [[tech.act-on-normal-subgroup-by-automorphisms]]
     and [[tech.pass-through-a-characteristic-subgroup]] (Steps 0 and 2).'
   related_uses:
   - '[[grp.pgroups.unique-subgroup-of-order-p.proof-maximal-normal-abelian-subgroup]]; [[grp.pgroups.false-non-cyclic-has-normal-klein]];
-    [[grp.pgroups.two-groups-of-maximal-class-data]], whose first three families are the non-cyclic groups
-    of the answer, except $D_4$.'
+    [[grp.pgroups.two-groups-of-maximal-class-data]], whose first three families are the non-cyclic groups of the
+    answer, except $D_4$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B07.lean
+  declaration: Arche.Lessons.Sol.L6.B07.sol15
+  scope: A finite 2-group has no normal subgroup isomorphic to V4 exactly when it is cyclic, generalised quaternion,
+    dihedral of order at least 16 or semidihedral (the model group of the library with a cyclic subgroup of index
+    2); for odd p, no normal C_p x C_p exactly when cyclic.

@@ -19,11 +19,9 @@ source:
 solves: x.grp.pgroups.order-p-cubed.17
 techniques:
 - atom: tech.do-linear-algebra-over-fp
-  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.do-linear-algebra-over-fp]] in the second
-    count.'
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.do-linear-algebra-over-fp]] in the second count.'
 - atom: tech.pin-down-a-map-by-generator-images
-  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.do-linear-algebra-over-fp]] in the second
-    count.'
+  citation: '[[tech.pin-down-a-map-by-generator-images]]; [[tech.do-linear-algebra-over-fp]] in the second count.'
 references:
 - grp.actions.orbit-counting
 - grp.pgroups.aut-acts-on-frattini-quotient
@@ -40,5 +38,12 @@ annotations:
   - '[[tech.pin-down-a-map-by-generator-images]]; [[tech.do-linear-algebra-over-fp]] in the second count.'
   related_uses:
   - Exercise 13; [[grp.pgroups.aut-acts-on-frattini-quotient]], which for $H_p$ gives a map $\operatorname{Aut}(H_p)
-    \to GL_2(\mathbb{F}_p)$; by the second count it is onto, so its kernel has order $p^2$, the bound
-    $p^{d(n-d)}$ of that theorem; [[grp.pgroups.maximal-subgroup-count]].
+    \to GL_2(\mathbb{F}_p)$; by the second count it is onto, so its kernel has order $p^2$, the bound $p^{d(n-d)}$
+    of that theorem; [[grp.pgroups.maximal-subgroup-count]].
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B01.lean
+  declaration: Arche.Lessons.Sol.L6.B01.aut_heisenberg
+  scope: 'For every odd prime the order of Aut(H_p), with the pairs description, the commuting-pair and class counts,
+    the Frattini subgroup equal to the centre of order p, and the count of generating pairs (obtained through the
+    invertible 2 by 2 matrix of the first two coordinates, not through the quotient group). For p = 2: 8 automorphisms,
+    24 non-commuting pairs, and 8 pairs of involutions with product of order 4.'

@@ -21,8 +21,8 @@ source:
 solves: x.grp.pgroups.unique-subgroup-of-order-p.03
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]] for the witnesses in (a), (c) and (e): $Q_8$ and $D_4$
-    are tried before anything larger. Parts (b) and (d) apply statements directly.'
+  citation: '[[tech.search-the-small-groups-first]] for the witnesses in (a), (c) and (e): $Q_8$ and $D_4$ are tried
+    before anything larger. Parts (b) and (d) apply statements directly.'
 references:
 - grp.extensions.false-every-abelian-subgroup-cyclic-suffices
 - grp.pgroups.centre-nontrivial
@@ -35,9 +35,14 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]] for the witnesses in (a), (c) and (e): $Q_8$ and $D_4$ are
-    tried before anything larger. Parts (b) and (d) apply statements directly.'
+  - '[[tech.search-the-small-groups-first]] for the witnesses in (a), (c) and (e): $Q_8$ and $D_4$ are tried before
+    anything larger. Parts (b) and (d) apply statements directly.'
   related_uses:
   - '[[grp.pgroups.false-unique-involution-cyclic]]; [[grp.extensions.false-every-abelian-subgroup-cyclic-suffices]],
-    where (a) is the reason a group with all abelian subgroups cyclic need not have cyclic Sylow subgroups;
-    [[grp.pgroups.minimal-normal-order-p]], whose part 3 is about $p$-groups with cyclic centre.'
+    where (a) is the reason a group with all abelian subgroups cyclic need not have cyclic Sylow subgroups; [[grp.pgroups.minimal-normal-order-p]],
+    whose part 3 is about $p$-groups with cyclic centre.'
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B90.lean
+  declaration: Arche.Lessons.Sol.L6.B90.unique_subgroup_03
+  scope: All five verdicts with their proofs and witnesses, including both witnesses in (c) and the statement about
+    quotients of generalised quaternion groups; the true half of (e) is proved for every p-group, finite or not.

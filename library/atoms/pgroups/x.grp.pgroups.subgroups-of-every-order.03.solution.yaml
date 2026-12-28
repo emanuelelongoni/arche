@@ -18,10 +18,14 @@ references:
 - grp.homs.correspondence
 annotations:
   technique_note:
-  - None from the registry. The step counts a union of disjoint cosets, the same count as in Lagrange's
-    theorem.
+  - None from the registry. The step counts a union of disjoint cosets, the same count as in Lagrange's theorem.
   related_uses:
-  - The count is the clause of [[grp.homs.correspondence]] saying that a preimage has the order of the
-    subgroup of the quotient multiplied by the order of the subgroup divided by (here $|Z|$), and it is
-    used in every proof of this lesson; [[grp.cosets.lagrange]] makes the same count for all the cosets
-    of a subgroup.
+  - The count is the clause of [[grp.homs.correspondence]] saying that a preimage has the order of the subgroup
+    of the quotient multiplied by the order of the subgroup divided by (here $|Z|$), and it is used in every proof
+    of this lesson; [[grp.cosets.lagrange]] makes the same count for all the cosets of a subgroup.
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B04.lean
+  declaration: Arche.Lessons.Sol.L6.B04.sol03
+  scope: For any group G, normal Z of order p and subgroup of G/Z of order p^m (m standing for k-1), the preimage
+    is the union of those cosets, the cosets are disjoint, each is gZ with p elements, and the preimage has order
+    p^m times p.

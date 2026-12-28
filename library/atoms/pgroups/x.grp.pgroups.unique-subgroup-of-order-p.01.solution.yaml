@@ -19,8 +19,8 @@ source:
 solves: x.grp.pgroups.unique-subgroup-of-order-p.01
 techniques:
 - atom: tech.count-elements-by-order
-  citation: '[[tech.count-elements-by-order]]: the subgroups of order $p$ are counted through the elements
-    of order $p$, each subgroup holding $p - 1$ of them.'
+  citation: '[[tech.count-elements-by-order]]: the subgroups of order $p$ are counted through the elements of order
+    $p$, each subgroup holding $p - 1$ of them.'
 references:
 - grp.pgroups.counting-elements-of-order-p
 - grp.pgroups.eg-order-27-subgroups-of-order-3
@@ -30,9 +30,14 @@ references:
 - tech.count-elements-by-order
 annotations:
   technique_note:
-  - '[[tech.count-elements-by-order]]: the subgroups of order $p$ are counted through the elements of
-    order $p$, each subgroup holding $p - 1$ of them.'
+  - '[[tech.count-elements-by-order]]: the subgroups of order $p$ are counted through the elements of order $p$,
+    each subgroup holding $p - 1$ of them.'
   related_uses:
   - '[[grp.pgroups.eg-order-27-subgroups-of-order-3]]; [[grp.pgroups.order-p-squared-classification.proof-distinct-by-elements-of-order-p]];
-    [[grp.pgroups.counting-elements-of-order-p]], which explains why every answer is congruent to $1$
-    modulo $p$.'
+    [[grp.pgroups.counting-elements-of-order-p]], which explains why every answer is congruent to $1$ modulo $p$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B06.lean
+  declaration: Arche.Lessons.Sol.L6.B06.unique_subgroup_01
+  scope: All ten counts. The Heisenberg case is proved for every group of order 27 in which all cubes are trivial.
+    The remark that M27 and C9 x C3 have equally many elements of every order is left out. The general claim is
+    proved for groups in the lowest universe (Type) only.

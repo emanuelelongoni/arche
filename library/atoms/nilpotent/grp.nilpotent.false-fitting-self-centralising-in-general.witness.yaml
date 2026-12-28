@@ -4,8 +4,7 @@ cluster: nilpotent
 status: draft
 refutes: grp.nilpotent.false-fitting-self-centralising-in-general
 title: The alternating group on five letters
-gist: Its Fitting subgroup is trivial, so the centraliser of that subgroup is the whole group of order
-  60.
+gist: Its Fitting subgroup is trivial, so the centraliser of that subgroup is the whole group of order 60.
 body: |-
   *The group*
 
@@ -45,8 +44,7 @@ requires:
   reason: A non-trivial nilpotent group has non-trivial centre, which rules out F(A_5) = A_5.
 - atom: grp.solvable.order-below-60-solvable
   capability: apply
-  reason: Groups of order below 60 are solvable, which with the theorem shows that 60 is the least order
-    of a witness.
+  reason: Groups of order below 60 are solvable, which with the theorem shows that 60 is the least order of a witness.
 - atom: grp.nilpotent.fitting-self-centralising
   capability: apply
   reason: Solvable groups satisfy the claim, so no group of order below 60 is a witness.
@@ -68,3 +66,10 @@ source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
   first: 591
   last: 591
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B10.lean
+  declaration: Arche.Lessons.Sol.L6.B10.fitting_self_centralising_general
+  scope: A5 is simple of order 60 with the two stated products, trivial Fitting subgroup and centraliser of it equal
+    to A5, it is perfect with constant derived series, and every group of order below 60 satisfies the inclusion,
+    so 60 is least and the claim is false. That the only minimal normal subgroup of G/F is A5 is not stated separately
+    beyond simplicity.

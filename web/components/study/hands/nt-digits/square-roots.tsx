@@ -89,8 +89,8 @@ function Verdict({ p, c }: { p: number; c: number }) {
   if (!c)
     return (
       <>
-        <p className="big">Only 0 has the square 0.</p>
-        <p>The many other roots are divisible by a high power of {p}. Their squares are small, but not 0.</p>
+        <p className="big">Among the {p}-adic integers only 0 has the square 0.</p>
+        <p>The other roots are roots only modulo a power of {p}. The square of such an integer is divisible by this power, but it is not 0.</p>
       </>
     );
   if (!yes)
@@ -163,7 +163,7 @@ export default function SquareRoots({ show = "tree" }: { show?: "tree" | "shoots
             ) : (
               <>
                 <p className="big">{a ? `${s.m} is not more than 2 · ${s.s}. The theorem says nothing.` : "The slope is 0. The theorem says nothing."}</p>
-                <p>{square(c, p) ? `There are roots, but this start does not prove it.` : `And in fact ${signed(c)} is no square of a ${p}-adic integer.`}</p>
+                <p>{square(c, p) ? `There ${c ? "are roots" : "is a root"}, but this start does not prove it.` : `And in fact ${signed(c)} is no square of a ${p}-adic integer.`}</p>
               </>
             )}
           </div>

@@ -92,7 +92,7 @@ Look at the sizes of $\frac{1024}{1025}$. The denominator is $5^2 \cdot 41$.
 | size | $\frac{1024}{1025}$ | $\frac1{1024}$ | $25$ | $41$ | $1$ |
 
 :::pause
-Multiply all these sizes. Then do the same with a fraction of your own. Why does this happen?
+Multiply all these sizes. Then do the same with a fraction of your own that is not $0$. Take all primes in its numerator and denominator. Why does this happen?
 +++
 The product is $1$. A fraction $x \ne 0$ is, up to its sign, a product of powers $p^v$ of primes. The size of $x$ at $p$ is $p^{-v}$. So the product of the sizes at all primes is one divided by the usual size.
 :::
@@ -172,7 +172,7 @@ Is this really a field, and is nothing missing in it any more? Let $(x_n)$ and $
 $$\begin{aligned} & x_n y_n - x_m y_m \\ &\ = x_n (y_n - y_m) + (x_n - x_m)\, y_m \end{aligned}$$
 we see that the products form a Cauchy sequence again. The sums do so too. In the same way, if one replaces a sequence by another one in its class, the products and sums change only by something that tends to $0$. So the class of the result depends only on the two classes, and the laws of calculation hold because they hold for each term.
 
-The sizes $|x_n|_p$ converge, since $\bigl||x_n|_p - |x_m|_p\bigr| \le |x_n - x_m|_p$. Their limit is the size of the class. It is $0$ only for the class of $0$. The rule for products and the strong inequality hold for each term, and so for the limits.
+The sizes $|x_n|_p$ converge, since $\bigl||x_n|_p - |x_m|_p\bigr| \le |x_n - x_m|_p$. If $(y_n)$ is in the same class, then $\bigl||x_n|_p - |y_n|_p\bigr| \le |x_n - y_n|_p$ tends to $0$, so it has the same limit. This limit is the size of the class. It is $0$ only for the class of $0$. The rule for products and the strong inequality hold for each term, and so for the limits.
 
 :::pause
 Let $(x_n)$ be a Cauchy sequence that does not tend to $0$. Why does its class have an inverse? *Hint:* the sizes $|x_n|_p$ do not change any more from some term on.
@@ -270,7 +270,7 @@ Let $S$ be any finite set of primes. What can you say about the sizes of $x_n$ o
 +++
 By the theorem there is a fraction $x_n$ with $|x_n - 1|_\infty < \frac1n$ and $|x_n|_p < \frac1n$ for the first $n$ primes $p$. The sequence converges to $1$ in the usual sense. Each prime $p$ is among the first $n$ primes for all large $n$. So $|x_n|_p < \frac1n$ for all large $n$, and the sequence converges to $0$ at $p$.
 
-Now let $S$ be a finite set of primes. For large $n$ all sizes of $x_n$ at the primes in $S$ are less than $\frac12$, and the usual size is less than $\frac32$. If $S$ is not empty, their product is less than $1$. Since the product of all sizes is $1$, there must be a prime outside $S$ at which $x_n$ has a size larger than $1$. This holds for every $S$, as large as one likes. So there is always somebody who pays, but no prime has to pay for ever. The debt moves on to larger and larger primes.
+Now let $S$ be a finite set of primes. For large $n$ all sizes of $x_n$ at the primes in $S$ are less than $\frac12$, and the usual size is less than $\frac32$. If $S$ is not empty, their product is less than $1$. Since the product of all sizes is $1$, there must be a prime outside $S$ at which $x_n$ has a size larger than $1$. If $S$ is empty, take $\{2\}$ instead: a prime outside $\{2\}$ will do. This holds for every $S$, as large as one likes. So there is always somebody who pays, but no prime has to pay for ever. The debt moves on to larger and larger primes.
 
 One can even write down such fractions without the theorem. Let $x_n = \frac{n!}{n! + 1}$. Here the primes that pay divide $n! + 1$, and so they are larger than $n$.
 :::

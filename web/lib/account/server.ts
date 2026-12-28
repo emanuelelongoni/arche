@@ -39,6 +39,16 @@ if (process.env.ARCHE_TEST_SQL) neonConfig.fetchEndpoint = process.env.ARCHE_TES
 let asked: NeonQueryFunction<false, false> | null = null;
 export const sql = () => (asked ??= neon(process.env.DATABASE_URL!));
 
+/**
+ * Two statements about deleting an account. A request can have passed the sign-in check before the account went, and another
+ * device is taken for signed in for some minutes after. So whoever adds a row for a reader begins the transaction with
+ * `staying` and adds it only where `exists` holds, and the deletion begins with `leaving`, which waits for them.
+ */
+const about = (reader: string) => `account ${reader}`;
+export const staying = (reader: string) => sql()`select pg_advisory_xact_lock_shared(hashtextextended(${about(reader)}, 0))`;
+export const leaving = (reader: string) => sql()`select pg_advisory_xact_lock(hashtextextended(${about(reader)}, 0))`;
+export const exists = (reader: string) => sql()`exists (select 1 from neon_auth."user" where id::text = ${reader})`;
+
 let tables: Promise<unknown> | null = null;
 /** The tables, made at the first use. `body` is null for a record that was thrown away. */
 export const ready = () =>

@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { foreign, reader, ready, sql } from "../../../lib/account/server";
+import { exists, foreign, reader, ready, sql, staying } from "../../../lib/account/server";
 import { fits } from "../../../lib/handwriting/page";
 import { sizeOf, transcribe } from "../../../lib/handwriting/transcribe";
 import { connected, invited } from "../../../lib/review/open";
@@ -32,11 +32,12 @@ export async function POST(request: Request) {
 
   await ready();
   const db = sql();
-  const [, made] = await db.transaction([
+  const [, , made] = await db.transaction([
+    staying(who.id),
     db`select pg_advisory_xact_lock(hashtext(${`handwriting ${who.id}`}))`,
     db`
       insert into study_handwriting (reader) select ${who.id}
-      where (select count(*) from study_handwriting where reader = ${who.id} and asked > now() - interval '1 day') < ${DAILY}::int
+      where ${exists(who.id)} and (select count(*) from study_handwriting where reader = ${who.id} and asked > now() - interval '1 day') < ${DAILY}::int
       returning id`,
   ]);
   const row = (made as { id: string }[])[0];

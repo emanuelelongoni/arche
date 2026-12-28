@@ -11,7 +11,8 @@ piles:
     marks: {purpose: shape-of-a-question, capability: apply, about: [ana.pieces.question], needs: [], world: a string, load: 1,
       belief: The push gives a smooth curve.}
     form: numbers
-    question: Let $z$ be the function with $\int_0^1u'z'\,dx = u(\frac14)$ for all $u$ that are $0$ at both ends.
+    question: Let $z$ be the function with $\int_0^1u'z'\,dx = u(\frac14)$ for all absolutely continuous $u$ that are $0$
+      at both ends and have a square integrable slope. It is $0$ at both ends too.
     rows:
     - Slope of $z$ to the left of $\frac14$
     - Slope of $z$ to the right of $\frac14$
@@ -23,8 +24,10 @@ piles:
     explanation: The slope is $1 - y$ on the left and $-y$ on the right, with $y = \frac14$. The height at $y$ is $y(1 -
       y) = \frac3{16}$. This is also $\int z'^2$, since $z$ may be asked about itself.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesQuestionTooStiff2/Finger.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesQuestionTooStiff2.Finger.certificate
+      scope: "In the fixed-end string energy space of the reading, proves representation, uniqueness on the interval, both slopes, height and energy. Both z and tests have zero endpoints."
   - id: dev.ana.pieces.question.too-stiff/which-exact
     marks: {purpose: which-questions-are-exact, capability: recognise, about: [ana.pieces.question, ana.pieces.string-exact],
       needs: [], world: a string, load: 2, belief: Only the heights at the corners are exact.}
@@ -78,8 +81,10 @@ piles:
     explanation: The difference $f(u) - f(u_V)$ is $a(e, e) = 0.01$, so $f(u) = 0.35$. Half the error means a quarter of
       $a(e, e)$, which is $0.0025$. The new value is $0.35 - 0.0025$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesQuestionTooStiff2/Load.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesQuestionTooStiff2.Load.fromBelow
+      scope: "Both Galerkin equations for a symmetric nonnegative bilinear form imply the three values, including the square-root error halving."
   - id: dev.ana.pieces.question.too-stiff/product
     marks: {purpose: bound-a-question, capability: apply, about: [ana.pieces.question], needs: [], world: a Hilbert space,
       load: 1, belief: The two errors are added.}
@@ -95,8 +100,10 @@ piles:
     explanation: The error of the answer is at most $2 \cdot 0.01 \cdot 0.03 = 0.0006$. If both distances are halved, the
       bound is divided by $4$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesQuestionTooStiff2/Load.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesQuestionTooStiff2.Load.product
+      scope: "Derives the dual error identity and bound 0.0006 for any bilinear form with C = 2 and proves the factor of four for halving both distances."
   - id: dev.ana.pieces.question.too-stiff/finer-space
     marks: {purpose: too-stiff, capability: recognise, about: [ana.pieces.question, ana.pieces.cea], needs: [], world: a
         loaded thing, load: 2, belief: Every answer comes nearer from below.}
@@ -120,5 +127,7 @@ piles:
       stay the same. So $f(u_V) \le f(u_W) \le f(u)$. Other questions have no fixed sign. The larger space need not help
       at all, if it only contains more of what is not needed.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesQuestionTooStiff2/Load.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesQuestionTooStiff2.Load.finerSpace
+      scope: "Both inequalities for nested Galerkin spaces with symmetric nonnegative forms, plus strict-inclusion examples on the real line refuting the other two options."

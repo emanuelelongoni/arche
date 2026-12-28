@@ -3,8 +3,8 @@ kind: witness
 cluster: ana-grid
 status: draft
 title: A smooth start with a trace of a bad wave on infinitely many grids
-gist: Waves with four grid points to a period are enlarged in each step by a fixed factor. Take a smooth function that contains
-  a little of all of them.
+gist: Waves with four grid points to a period are enlarged in each step by a fixed factor. Take a smooth function
+  that contains a little of all of them.
 body: |-
   Let $f(x)=\sum_{i\ge0}\varepsilon_i\cos(2^ix)$ with $\varepsilon_i=e^{-2^{i/2}}$. For each $m$ the sum $\sum_i\varepsilon_i2^{im}$ is finite. So $f$ is infinitely differentiable.
 
@@ -22,3 +22,8 @@ requires:
 - atom: ana.fourier.parseval
   capability: apply
   reason: Compare the size of a function with its coefficients.
+lean:
+  path: lean/Arche/Lessons/Astra/AnaGridComputation3/Escape.lean
+  declaration: Arche.Lessons.Astra.AnaGridComputation3.Escape.certificate
+  scope: One smooth 2π-periodic start has arbitrarily large error along N = 2^(i+2) for every fixed 0 < r ≤ 1 within
+    time 2π. Uses weights exp(−i²), half-period averages and N steps instead of Parseval and the last allowed step.

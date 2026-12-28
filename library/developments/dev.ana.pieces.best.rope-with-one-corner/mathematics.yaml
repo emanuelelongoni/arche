@@ -4,52 +4,68 @@
   claim: For f = 1 the shape is u(x) = x(1-x)/2, and the Galerkin solution with one tent in the middle has the height 1/8
     there. With corners at 0.1, 0.3, 0.7 the calculated heights are u(0.1), u(0.3), u(0.7).
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesBestRopeWithOneCorner1/StringFit.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner1.StringFit.opening
+    scope: "Verifies the differential equation, zero ends, midpoint height and all three nonuniform nodal heights via the Galerkin hat equations with integrated loads."
 - id: m2
   place: Pause "Somebody calculates with a space V, and then with a larger one"
   claim: For a symmetric form as in Cea's lemma and V contained in W (finite dimension), a(u-u_W, u-u_W) <= a(u-u_V, u-u_V).
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesBestRopeWithOneCorner1/Nested.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner1.Nested.certificate
+    scope: "Energy error decreases for nested Galerkin spaces. Uses only symmetry, nonnegativity and the larger system, so every competitor in the smaller space is covered."
 - id: m3
   place: Note "The string itself does the same"
   claim: Among all v in H^1_0(0,1) the function u with -u'' = f minimises (1/2) int v'^2 - int f v.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesBestRopeWithOneCorner1/Energy.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner1.Energy.certificate
+    scope: "Weak and classical solutions minimize the stated energy over all absolutely continuous zero-boundary representatives with square-integrable derivative."
 - id: m4
   place: Table for ten pieces
   claim: For -eps u'' + u' = 1, u(0) = u(1) = 0, eps = 1/100 and ten equal straight pieces the calculated heights at 0.6,
     0.7, 0.8, 0.9 are, rounded, 0.42, 1.02, 0.37, 1.60. The true ones are 0.60, 0.70, 0.80, 0.90, rounded.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesBestRopeWithOneCorner1/Flow.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner1.Flow.certificate
+    scope: "Checks strict rounding intervals of radius 0.005 for the exact and ten-piece Galerkin formulas of ana.pieces.layer (a) and (b), including the exponential tail bound."
 - id: m5
   place: Note "With two pieces"
   claim: With two equal pieces the calculated height in the middle is 1/(8 eps). For eps -> 0 the quotient of the norm of
     (u - u_V)' in L^2 and of its least possible value over V tends to infinity.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesBestRopeWithOneCorner1/Ratio.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner1.Ratio.certificate
+    scope: "Checks the two-element Galerkin integrals for every positive diffusion, the true solution, the positive attained minimum slope error over all heights, and divergence of the norm ratio. That the formula solves the equation is proved in lemmas of the file and is not part of the final statement."
 - id: m6
   place: Drill "always-true"
   claim: If f >= 0 is continuous, the calculated polygon lies nowhere above u, and its area is smaller than that of u unless
     f = 0.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesBestRopeWithOneCorner1/Area.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner1.Area.comparison
+    scope: "For a continuous nonnegative load proves pointwise and strict integral comparisons for any continuous polygon of chords. Uses the exact endpoint interpolation of ana.pieces.string-exact part (a)."
 - id: m7
   place: Problem "Where should the corner be?"
   claim: For f = 1 and one corner at p the integral of (u' - u_V')^2 over [0,1] is (1 - 3p + 3p^2)/12. It is smallest exactly
     at p = 1/2, with the value 1/48.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesBestRopeWithOneCorner1/StringFit.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner1.StringFit.corner
+    scope: "Integrates the squared slope error on the two straight pieces at every interior corner and proves the unique optimum and its value."
 - id: m8
   place: Problem "The gift is gone"
   claim: For -u'' + u = 1, u(0) = u(1) = 0, the calculated height with one tent in the middle is 3/26, and the true one
     is 1 - 1/cosh(1/2), which is smaller.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesBestRopeWithOneCorner1/Spring.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner1.Spring.certificate
+    scope: "Integrates the unit-tent weak equation and verifies the classical solution with both boundary conditions. Proves its midpoint is strictly below 3/26."

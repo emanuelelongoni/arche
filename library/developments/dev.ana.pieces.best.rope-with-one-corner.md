@@ -143,7 +143,7 @@ The true solution rises evenly, nearly like $u = x$, and close to the right end 
 [^layer]: ![layer]
   The true solution for $\varepsilon = \frac1{100}$, and the calculated one with ten pieces.
 
-The layer is much thinner than a piece. No polygon in $V$ can imitate it, and it would be no shame to miss it. But the calculation spoils the river far away from it too. The polygon with the true heights at all corners lies in $V$ as well, and its heights are much nearer to the truth. With two pieces it is much worse: the calculated height in the middle is $12.5$, in place of $\frac12$.
+The layer is much thinner than a piece. No polygon in $V$ can imitate it, and it would be no shame to miss it. But the calculation spoils the river far away from it too. The polygon with the true heights at all corners lies in $V$ as well, and its heights are much nearer to the truth. With two pieces it is much worse: the calculated height in the middle is $12.5$, in place of almost $\frac12$.
 
 In the table the *slopes* are only about $1.3$ times as wrong as they have to be, since no polygon with these corners can follow the layer. But with two pieces this quotient grows beyond every bound as $\varepsilon \to 0$. So a large factor is [not only a weakness of the proof][^grows].
 

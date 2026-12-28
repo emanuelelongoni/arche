@@ -3,7 +3,8 @@ kind: proof
 cluster: ana-grid
 status: draft
 title: Move the path of integration
-gist: The integral for a coefficient does not change if the path is moved up or down, and there the wave itself is small.
+gist: The integral for a coefficient does not change if the path is moved up or down, and there the wave itself
+  is small.
 body: |-
   *The idea*
 
@@ -48,3 +49,8 @@ hypotheses:
 - hypothesis: It has the period 2π in the strip
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaGridComputation1/FastFall.lean
+  declaration: Arche.Lessons.Astra.AnaGridComputation1.FastFall.certificate
+  scope: Both bounds by contour shift, a limit to the strip edge, and summing both geometric tails using the proved
+    grid error estimate.

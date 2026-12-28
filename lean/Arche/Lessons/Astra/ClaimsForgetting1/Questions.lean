@@ -49,7 +49,10 @@ theorem maps (X Y : Type*) [Finite Y] : Function.Bijective (@pull X Y) := by
     have he := Set.ext_iff.mp (congrFun (congrArg Subtype.val e) {g x}) x
     exact he.mpr rfl
   rintro ⟨T,hu,hi,hc⟩
-  have top : T univ = univ := by simpa [hc] using hu ∅ (∅ᶜ)
+  have top : T univ = univ := by
+    have e := hu ∅ (∅ᶜ)
+    rw [hc] at e
+    simpa using e
   have bot : T ∅ = ∅ := by simpa [top] using hc univ
   have h : JoinMap T := ⟨bot,hu⟩
   have some (x : X) : ∃ y, x ∈ T {y} := by
@@ -66,7 +69,7 @@ theorem maps (X Y : Type*) [Finite Y] : Function.Bijective (@pull X Y) := by
   · rwa [e]
   have hh : x ∈ T ({f x} ∩ {y}) := by rw [hi]; exact ⟨hf x,hxy⟩
   have dis : ({f x} ∩ {y} : Set Y) = ∅ := Set.disjoint_iff_inter_eq_empty.mp
-    (Set.disjoint_singleton.mpr (Ne.symm e))
+    (Set.disjoint_singleton.mpr e)
   simp [dis,bot] at hh
 end
 end Arche.Lessons.Astra.ClaimsForgetting1.Questions

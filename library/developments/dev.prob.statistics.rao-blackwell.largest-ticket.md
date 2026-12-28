@@ -205,7 +205,10 @@ How many ordered pairs have the largest number $m$? For (c), find the chance of 
 (a) Yes. Each ordered pair of numbers from $1$ to $N$ has the chance $\frac{1}{N^2}$. Given $M = m$, all pairs with the largest number $m$ are equally likely, whatever $N \ge m$ is.
 
 (b) There are $m^2 - (m-1)^2 = 2m - 1$ such pairs. In $m$ of them $X_1 = m$, and in the others $X_1$ takes each value from $1$ to $m - 1$ once. So the mean of $X_1$ is $\frac{m^2 + \frac{m(m-1)}{2}}{2m-1}$, and the rule becomes
-$$\frac{2m^2 + m(m-1)}{2m-1} - 1 = \frac{3m^2 - 3m + 1}{2m-1} = \frac{m^3 - (m-1)^3}{m^2 - (m-1)^2} .$$
+$$\begin{aligned}
+\frac{2m^2 + m(m-1)}{2m-1} - 1 &= \frac{3m^2 - 3m + 1}{2m-1} \\
+&= \frac{m^3 - (m-1)^3}{m^2 - (m-1)^2} .
+\end{aligned}$$
 
 (c) The guess is $\frac{m^{n+1} - (m-1)^{n+1}}{m^n - (m-1)^n}$. The chance of $M = m$ is $\frac{m^n - (m-1)^n}{N^n}$. So the mean is $\frac{1}{N^n}\sum_{m=1}^{N}\left(m^{n+1} - (m-1)^{n+1}\right) = \frac{N^{n+1}}{N^n} = N$.
 :::

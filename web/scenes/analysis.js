@@ -143,6 +143,15 @@ const summit = (k, n = DEEP) => {
   return m;
 };
 
+/** As many steps as the lens adds up. For r near 1 they are not the end. */
+const FAR = 50;
+/** The greatest height after so many steps. For r above a half it is over a third, which is none of the places k/1024. */
+const peak = (k) => {
+  let m = Math.max(1, height(k, 1 / 3, FAR));
+  for (let j = 0; j <= N; j++) m = Math.max(m, height(k, j / N, FAR));
+  return m;
+};
+
 const HILL = Float64Array.from({ length: N + 1 }, (_, j) => {
   const x = j / N;
   return 1.1 * Math.sin(Math.PI * x) * Math.sin(2.6 * Math.PI * x + 0.5) + 0.35 * Math.sin(3 * Math.PI * x);
@@ -210,7 +219,8 @@ export default {
       o.set([0.25, 0.5, HALF_ROOT, 1].find((n) => Math.abs(n - k) < 0.013) ?? k);
       used.analysis = true;
     };
-    const across = (q) => clamp((q[0] - o.plot.b.x) / o.plot.b.w);
+    // Under the lens the window follows the point, so a pull is measured in the window as it was when it began.
+    const across = (q) => (o.held === "point" && o.window ? o.window(q[0]) : clamp((q[0] - o.plot.b.x) / o.plot.b.w));
     const drawTo = (q) => {
       const f = o.plot;
       const j = Math.round(across(q) * N);
@@ -239,7 +249,10 @@ export default {
       if (!what) return undefined;
       o.held = what;
       if (what === "bar") pull(q);
-      if (what === "point") o.x = across(q);
+      if (what === "point") {
+        o.window = o.plot.across;
+        o.x = across(q);
+      }
       if (what === "draw") {
         o.take(new Float64Array(N + 1), false);
         drawTo(q);
@@ -290,6 +303,8 @@ export default {
     o.shown = follow(o.shown, o.many, 5);
     o.zoom = follow(o.zoom, o.near, 3);
     o.high = follow(o.high ?? 1, summit(o.goal), 6);
+    if (o.goal !== o.peakOf) Object.assign(o, { peakOf: o.goal, peak: peak(o.goal) });
+    o.tall = follow(o.tall ?? 1, o.peak, 6);
 
     g.setTransform(o.d, 0, 0, o.d, 0, 0);
     g.fillStyle = BACK;
@@ -388,7 +403,7 @@ const area = ({ g, o, p, ms, narrow, px }, b) => {
     g.fillRect(x, y, b.x + b.w - x, t);
     line(g, [[b.x, y - 5], [b.x, y + t + 5]], INK, 1.2);
     line(g, [[b.x + b.w, y - 5], [b.x + b.w, y + t + 5]], INK, 1.2);
-    label(g, `White: a third of the last term, 1/${3 * 4 ** (s - 1)}`, b.x + b.w, y + t + (narrow ? 14 : 26), narrow ? 13 : 17, INK, 400, "right", b.w);
+    label(g, `With r = ¼, white: a third of the last term, 1/${3 * 4 ** (s - 1)}`, b.x + b.w, y + t + (narrow ? 14 : 26), narrow ? 13 : 17, INK, 400, "right", b.w);
   });
 };
 
@@ -423,7 +438,7 @@ const stairs = ({ g, o, p, ms, narrow, px }, b) => {
   dot(g, X(o.x), Y(steep[j]), narrow ? 5 : 6, KEY);
   label(g, back > 0.5 ? `Height over x: ${num(y)}, area: ${num(y)}` : `${n} steps`, b.x, b.y + px * 0.9, px, INK, 400, "left", b.w);
   // Only numbers that belong to what is drawn: while r moves, the slope belongs to the r of the picture.
-  label(g, `Slope over x: ${num(steep[j])}`, low.x + low.w, low.y - 2, px, KEY, 600, "right", b.w);
+  label(g, `Slope of the marked piece: ${num(steep[j])}`, low.x + low.w, low.y - 2, px, KEY, 600, "right", b.w);
   if (back > 0.5) hint(g, "point", "Pull the point", X(clamp(o.x, 0.16, 0.84)), Y(0) + (steep[j] > 0 ? 24 : -12), back, INK, `600 ${narrow ? 14 : 16}px ${FACE}`);
 };
 
@@ -529,12 +544,12 @@ const lens = ({ g, o, p, ms, narrow, px }, b) => {
   const c = mid ? 0.5 : o.x;
   const up = { x: b.x, y: b.y + px * 1.7, w: b.w, h: b.h * (mid ? 0.74 : 0.56) - px * 1.7 };
   const scale = 2 ** o.zoom;
-  const h0 = height(o.k, c);
-  const far = frame(up, 0, o.high);
+  const h0 = height(o.k, c, FAR);
+  const far = frame(up, 0, o.tall);
   // From the whole to a window about the point, equally enlarged in both directions.
   const t = clamp(o.zoom / 1.5);
   const cx = mix(0.5, c, t);
-  const cy = mix(o.high / 2, h0, t);
+  const cy = mix(o.tall / 2, h0, t);
   const X = (x) => up.x + up.w * (0.5 + (x - cx) * scale);
   const across = up.w;
   const unit = mix(far.unit, across, t) * scale;
@@ -545,23 +560,26 @@ const lens = ({ g, o, p, ms, narrow, px }, b) => {
   g.clip();
   g.fillStyle = "#2D3E48";
   g.fillRect(up.x, up.y, up.w, up.h);
-  if (o.k < 0.999) {
+  const ends = o.goal < 1 && o.k < 0.9999;
+  if (ends) {
     const cols = Math.min(900, Math.ceil(up.w));
     const q = [];
     for (let i = 0; i <= cols; i++) {
       const x = cx + (i / cols - 0.5) / scale;
-      if (x >= 0 && x <= 1) q.push([X(x), Y(height(o.k, x))]);
+      if (x >= 0 && x <= 1) q.push([X(x), Y(height(o.k, x, FAR))]);
     }
     // The point itself belongs to the curve, although no column may meet it.
     q.push([X(c), Y(h0)]);
     q.sort((s, u) => s[0] - u[0]);
     line(g, q, INK, 2.2);
+    dot(g, X(c), Y(h0), 7, KEY);
   }
-  dot(g, X(c), Y(h0), 7, KEY);
   g.restore();
-  o.plot = mid ? null : { b: { ...b } };
+  o.plot = mid ? null : { b: { ...b }, across: (sx) => clamp(cx + ((sx - up.x) / up.w - 0.5) / scale) };
+  // What the first steps leave out is less than a third of a pixel, or it is said.
+  const whole = (o.k ** FAR / (1 - o.k)) * unit < 0.3;
   const z = Math.round(scale * 10) / 10;
-  label(g, o.zoom < 0.05 ? "The finished curve" : `Enlarged ${scale < 10 ? z : Math.round(scale)} times`, b.x, b.y + px * 0.9, px, INK, 400, "left", b.w);
+  label(g, !ends ? "There is no curve at the end" : `${whole ? "The finished curve" : `The first ${FAR} steps`}${o.zoom < 0.05 ? "" : `, enlarged ${scale < 10 ? z : Math.round(scale)} times`}`, b.x, b.y + px * 0.9, px, INK, 400, "left", b.w);
   const low = { x: b.x, y: up.y + up.h + px * 0.6, w: b.w, h: b.y + b.h - up.y - up.h - px * 0.6 };
   if (mid) {
     const k = o.goal;
@@ -586,7 +604,7 @@ const lens = ({ g, o, p, ms, narrow, px }, b) => {
   line(g, [[low.x, low.y + px * 1.5 + (low.h - px * 1.8) / 2], [low.x + low.w, low.y + px * 1.5 + (low.h - px * 1.8) / 2]], DIM, 1);
   line(g, list.map((_, i) => at(i)), LAYER[7], 1.6);
   list.forEach((_, i) => dot(g, ...at(i), narrow ? 4 : 5, KEY));
-  hint(g, "point", "Pull the point", up.x + up.w / 2, up.y + up.h - 12, 1, INK, `600 ${narrow ? 14 : 16}px ${FACE}`);
+  if (ends) hint(g, "point", "Pull the point", up.x + up.w / 2, up.y + up.h - 12, 1, INK, `600 ${narrow ? 14 : 16}px ${FACE}`);
 };
 
 // ── A curve as one point ─────────────────────────────────────────────────────────────────────
@@ -608,11 +626,12 @@ const point = ({ g, o, p, ms, narrow, px }, b) => {
   const bare = o.mine.every((y) => y === 0) && !o.held;
   faded(g, 1 - hats, () => {
     const goal = built(regular(o.k), DEEP);
-    if (o.goal < 1) line(g, every(goal, f, 2), LAYER[7], 1.6, [2, 5]);
+    if (o.goal < 1) line(g, every(goal, f), LAYER[7], 1.6, [2, 5]);
     line(g, every(shown, f), KEY, 3);
+    // Only at the places k/1024. The roofs of later steps are 0 there, so this can be 0 while the curves still differ in between.
     let far = 0;
     if (t >= 1 && o.k === o.goal) for (let i = 0; i <= N; i++) far = Math.max(far, Math.abs(o.mine[i] - goal[i]));
-    label(g, o.goal === 1 ? "With r = 1 nothing comes nearer" : t < 1 || o.k !== o.goal ? "Distance …" : `Distance from the curve that stays: ${num(far, 3)}`, b.x, b.y + px, px, INK, 400, "left", b.w);
+    label(g, o.goal === 1 ? "With r = 1 nothing comes nearer" : t < 1 || o.k !== o.goal ? "Distance …" : `Greatest gap to the curve that stays, at ${N + 1} places: ${num(far, 3)}`, b.x, b.y + px, px, INK, 400, "left", b.w);
   });
   faded(g, hats, () => {
     const roofs = roofsOf(o.mine);

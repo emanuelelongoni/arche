@@ -11,7 +11,7 @@ body: |-
 
   *Step 1.* The rule is a left action of $H \times K$ on $G$ ([[grp.actions.action]]). The identity $(e, e)$ sends $g$ to $e g e^{-1} = g$. For $(h, k), (h', k') \in H \times K$, whose product in the direct product is $(hh', kk')$,
   $$(h, k) \cdot \bigl((h', k') \cdot g\bigr) = h h' g k'^{-1} k^{-1} = (hh')\, g\, (kk')^{-1} = (hh', kk') \cdot g .$$
-  The inverse on $k$ is what makes this second law hold: the rule $(h, k) \cdot g = hgk$ would reverse the order of the factors from $K$.
+  The inverse on $k$ makes this second law hold for every $K$: the rule $(h, k) \cdot g = hgk$ would reverse the order of the factors from $K$, and it is an action only when $K$ is abelian.
 
   *Step 2.* The orbit of $e$ is $HK$. The orbit is the set of all $(h, k) \cdot e$, which is $\lbrace h k^{-1} : h \in H,\ k \in K \rbrace$. As $k$ runs through $K$ so does $k^{-1}$, so this set is $\lbrace hk : h \in H,\ k \in K \rbrace = HK$.
 
@@ -104,13 +104,13 @@ hypotheses:
 parts:
 - id: idea
   title: The idea
-  reason: The inverse on the right makes multiplication into a left action.
+  reason: The inverse on the right makes multiplication into a left action, also when K is not abelian.
 - id: argument
   title: The argument
   reason: Computing the orbit and stabiliser at the identity gives both factors in the count.
 - id: remarks
   title: Remarks
-  reason: The same action counts every double coset, with a stabiliser that varies with the point.
+  reason: The same action counts every double coset, with a stabiliser that can vary with the point.
 techniques:
 - atom: tech.compute-order-by-orbit-and-stabiliser
   citation: The orbit is the product set and the stabiliser is a copy of the overlap.

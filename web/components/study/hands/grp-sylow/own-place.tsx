@@ -27,7 +27,7 @@ export default function OwnPlace() {
   const around = conjugate(g, a, P);
   return (
     <>
-      <p>P is a Sylow subgroup, and the boxes are its cosets. Choose H, and it moves them.</p>
+      <p>P is a Sylow subgroup for the prime you choose, and the boxes are its left cosets. Choose H, and it moves them.</p>
       <Pick what="The group" names={GROUPS.map((x) => x.name)} at={at} on={(i) => put({ at: i, p: 2, h: 1 })} label="Which group" />
       <Pick what="The prime" names={ps} at={ps.indexOf(p)} on={(i) => put({ at, p: ps[i], h: which })} label="Which prime" />
       <Pick what="H is" names={hs.map((x) => subName(g, x))} at={which} on={(i) => put({ at, p, h: i })} label="Which subgroup" />

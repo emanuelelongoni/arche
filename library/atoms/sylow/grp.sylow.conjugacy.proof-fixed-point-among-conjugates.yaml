@@ -11,7 +11,7 @@ body: |-
 
   $$\Omega = \lbrace gSg^{-1} : g \in G \rbrace ,$$
 
-  a finite set. By (F2) every member of $\Omega$ is a Sylow $p$-subgroup of $G$.
+  a finite set. Every member of $\Omega$ is a Sylow $p$-subgroup of $G$, because conjugation preserves maximality among $p$-subgroups ([[grp.sylow.first-facts]] (b)).
 
   *Step 1: any $p$-subgroup acts on $\Omega$.* Let $T$ be a $p$-subgroup of $G$. For $t \in T$ and $R = gSg^{-1} \in \Omega$ put $t \cdot R = tRt^{-1} = (tg)S(tg)^{-1}$, again a member of $\Omega$. This is an action: $eRe^{-1} = R$ and $(tt')R(tt')^{-1} = t\,(t'Rt'^{-1})\,t^{-1}$.
 
@@ -36,20 +36,21 @@ source:
   last: 260
 cited_uses:
 - atom: grp.actions.fixed-point-congruence
-  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], (F2). Not [[grp.sylow.existence]].'
+  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.first-facts]] (b). Not [[grp.sylow.existence]].'
 - atom: grp.sylow.existence
-  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], (F2). Not [[grp.sylow.existence]].'
+  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.first-facts]] (b). Not [[grp.sylow.existence]].'
 - atom: grp.sylow.normaliser-p-elements
-  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], (F2). Not [[grp.sylow.existence]].'
+  citation: '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.first-facts]] (b). Not [[grp.sylow.existence]].'
 proves: grp.sylow.conjugacy
 scope_review: reconciled
 references:
+- grp.sylow.first-facts
 - grp.actions.fixed-point-congruence
 - grp.sylow.existence
 - grp.sylow.normaliser-p-elements
 annotations:
   uses_note:
-  - '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], (F2). Not [[grp.sylow.existence]].'
+  - '[[grp.sylow.normaliser-p-elements]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.first-facts]] (b). Not [[grp.sylow.existence]].'
   packaging:
   - 'Direct. The same argument is often set out as a contradiction: if a Sylow $p$-subgroup $T$ were not
     in $\Omega$ it would lie in no member of $\Omega$ (lying in one, it would equal it), so by step 2

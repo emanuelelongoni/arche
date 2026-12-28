@@ -44,7 +44,7 @@ $$12, \quad 24, \quad 30, \quad 36, \quad 48, \quad 56 .$$
 
 [^largest]: The largest prime is the one to try first. If $p$ is larger than what is left of the number when its powers of $p$ are taken out, then no divisor except $1$ can be $1$ modulo $p$.
 
-One can go through the numbers with the tool above. For each of these six, every prime that divides the order has a second possibility. We shall have to use the Sylow subgroups, and not only their number.
+One can go through the numbers with the tool above. For each of these six, the two conditions leave a second number at every prime that divides the order. We shall have to use the Sylow subgroups, and not only their number.
 
 ## Too few to move
 

@@ -72,7 +72,9 @@ lemma negligible : Tendsto (fun x => tail x * log x / √x) atTop (𝓝 0) := by
   refine (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (bounds hx).2
     (log_pos hx).le) (sqrt_nonneg x)).trans (le_of_eq ?_)
   rw [sqrt_eq_rpow, show (1/2:ℝ) = 1/3 + 1/6 by norm_num,rpow_add hp,
-    show (2:ℝ) = ↑(2:ℕ) by norm_num, rpow_natCast_mul] <;> field_simp
+    show (2:ℝ) = ↑(2:ℕ) by norm_num, rpow_natCast]
+  have h2 : 0 < log 2 := log_pos (by norm_num)
+  field_simp
 
 theorem certificate : Tendsto (fun x => (weighted x - count x) * log x / √x) atTop (𝓝 1) := by
   have h := Arche.Developments.Treatises.Primes.pnt.comp tendsto_sqrt_atTop

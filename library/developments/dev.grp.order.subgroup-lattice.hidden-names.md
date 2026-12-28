@@ -158,7 +158,7 @@ $S_3$ and $C_3 \times C_3$ have the same pattern of subgroups. One has order $6$
 Which groups did you have in mind for the drawing? What did you say about the group that is true for both of these?
 :::
 
-One might hope that the drawing decides, if one is also told the *order* of the group. This hope fails too, but it takes some time. It is known that the smallest order for which it fails is $16$.
+One might hope that the drawing decides, if one is also told the *order* of the group. This hope fails too, but it takes some time. The [smallest order for which it fails](/atom/x.grp.order.order-isomorphism.11) is $16$.
 
 Take two groups whose elements are all $a^i b^j$ with $0 \le i \le 7$ and $0 \le j \le 1$. In both, $a^8 = b^2 = e$. In the first, $ba = ab$. In the second,
 
@@ -230,6 +230,6 @@ In the first problem the subgroups *form a chain* if of any two of them one cont
 
 ::problem x.grp.foundations.subgroup-lattice.13
 
-The second compares the number of subgroups with the number of elements, and asks you for a conjecture. $D_n$ is the group of the $2n$ symmetries of a regular polygon with $n$ corners, and $C_2^n$ consists of the rows of $n$ residues modulo $2$. It is known that a group of order at most $8$ that is not cyclic is isomorphic to one of these: $C_2^2$, $S_3$, $C_4 \times C_2$, $C_2^3$, $D_4$, and the group $Q_8$ of the eight elements $\pm 1, \pm i, \pm j, \pm k$ with $i^2 = j^2 = k^2 = ijk = -1$.
+The second compares the number of subgroups with the number of elements, and asks you for a conjecture. $D_n$ is the group of the $2n$ symmetries of a regular polygon with $n$ corners, and $C_2^n$ consists of the rows of $n$ residues modulo $2$. [A group of order at most $8$ that is not cyclic](/atom/grp.classification.order-up-to-15) is isomorphic to one of these: $C_2^2$, $S_3$, $C_4 \times C_2$, $C_2^3$, $D_4$, and the group $Q_8$ of the eight elements $\pm 1, \pm i, \pm j, \pm k$ with $i^2 = j^2 = k^2 = ijk = -1$.
 
 ::problem x.grp.order.mixed-sheet.17

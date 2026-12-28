@@ -101,7 +101,7 @@ An element lies in $(A \triangle B) \triangle C$ if it lies in exactly one of $A
 
 ::drills in-exactly-one
 
-For a finite set $X$ with $n$ elements, $\operatorname{Fin}(X)$ has $2^n$ elements. This is too many. But infinite sets behave differently. With the *axiom of choice* it is known that an infinite set $X$ has as many finite subsets as elements: there is a bijection from $\operatorname{Fin}(X)$ to $X$. We use this fact here without proof.
+For a finite set $X$ with $n$ elements, $\operatorname{Fin}(X)$ has $2^n$ elements. This is too many. But infinite sets behave differently. With the *axiom of choice*, an infinite set $X$ has [as many finite subsets as elements](/atom/set.size.square): there is a bijection from $\operatorname{Fin}(X)$ to $X$.
 
 The axiom of choice says: if a family of sets is given, none of them empty, one can choose an element from each of them at once, even if there is no rule for the choice.
 
@@ -132,7 +132,7 @@ Suppose that every set has a well-ordering. How does one choose an element from 
 Take a well-ordering of the union of all the sets. From each set choose the least element. This is a rule, and no further choice is needed.
 :::
 
-So it is enough to find a well-ordering for a given set $X$. We use that for every set $X$ there is a well-ordered set $W$ that is too large for $X$: there is no injective map from $W$ to $X$. This is a theorem of Hartogs, and it does not need the axiom of choice. The set $W$ is not empty, since the empty set has an injective map to every set.
+So it is enough to find a well-ordering for a given set $X$. We use that for every set $X$ there is a well-ordered set $W$ that is too large for $X$: there is no injective map from $W$ to $X$. This is [a theorem of Hartogs](/atom/set.size.hartogs), and it does not need the axiom of choice. The set $W$ is not empty, since the empty set has an injective map to every set.
 
 We may take $X$ and $W$ without common elements, for otherwise we can rename those of $W$. Put them together into one set $Y = X \cup W$. It is not empty, so by assumption it can be made into a group. Forget what the elements of $X$ and $W$ were, and use only the product.
 

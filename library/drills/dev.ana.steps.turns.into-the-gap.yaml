@@ -86,6 +86,8 @@ piles:
     explanation: To undo a product one undoes the factors in the opposite order. So $S(-h)$ is the inverse of $S(h)$ if
       the list of factors is the same from both ends. For the first one the inverse is $e^{-hB}e^{-hA}$, and this is $S(-h)
       = e^{-hA}e^{-hB}$ only if the exponentials commute. In the third the list from behind is $\frac23A, B, \frac13A$.
+      To see that both fail, take $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, $B = \begin{pmatrix} 0 & 0 \\ -1 & 0 \end{pmatrix}$ and $h = 1$. The upper right entry
+      of $S(-1)S(1)$ is $-1$ for the first product, and the upper left entry is $\frac{11}{9}$ for the third.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsTurnsIntoTheGap2/Palindrome.lean
@@ -152,9 +154,9 @@ piles:
     - Try two matrices that do not commute.
     - The squares occur in both products.
     answer: 1
-    explanation: In the first product the term with $h^2$ is $\frac12A^2 + AB + \frac12B^2$, and in the second it is $\frac12B^2
-      + BA + \frac12A^2$. The difference is $AB - BA$. Each of the two products misses $e^{h(A + B)}$ by half of this, in
-      opposite directions.
+    explanation: In the first product $h^2$ has the coefficient $\frac12A^2 + AB + \frac12B^2$, and in the second $\frac12B^2
+      + BA + \frac12A^2$. The difference is $h^2(AB - BA)$. The term of $e^{h(A + B)}$ lies halfway between the two, so they
+      miss it by $\frac{h^2}{2}[A, B]$ and $-\frac{h^2}{2}[A, B]$.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsTurnsIntoTheGap2/Coefficients.lean

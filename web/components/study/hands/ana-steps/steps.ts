@@ -1,12 +1,17 @@
 // Motions calculated in steps.
 
-/** Growth y' = y from 1 up to the time 1 in n steps, each value rounded to so many digits. */
-export const METHODS = [(h: number) => 1 + h, (h: number) => 1 + h + (h * h) / 2, (h: number) => 1 + h + (h * h) / 2 + h ** 3 / 6 + h ** 4 / 24];
+/** The factor of one step for y' = y with h = 1/n, as a fraction of whole numbers. */
+const METHODS = [(n: bigint) => [n + 1n, n], (n: bigint) => [2n * n * n + 2n * n + 1n, 2n * n * n], (n: bigint) => [24n * n ** 4n + 24n * n ** 3n + 12n * n * n + 4n * n + 1n, 24n * n ** 4n]];
+/**
+ * Growth y' = y from 1 up to the time 1 in n steps, each value rounded to so many digits, and to the larger number if two are equally near.
+ * In whole numbers, since in the machine a product may fall just below the half.
+ */
 export function money(method: number, n: number, digits: number) {
-  const [q, unit] = [METHODS[method](1 / n), 10 ** (digits - 1)];
-  let z = 1;
-  for (let k = 0; k < n; k++) z = Math.round(z * q * unit) / unit;
-  return z;
+  const [over, under] = METHODS[method](BigInt(n));
+  const unit = 10n ** BigInt(digits - 1);
+  let z = unit;
+  for (let k = 0; k < n; k++) z = (2n * z * over + under) / (2n * under);
+  return Number(z) / Number(unit);
 }
 
 /** The rules with two old values that are exact for 1, t and t²: one for each number a, z'' = a z' + (1 - a) z + h((2 - a/2) f' - (a/2) f). */
@@ -60,13 +65,15 @@ export function orbit(method: number, h: number, n: number, far = 40): State[] {
 /** The nearest whole number, and the even one if two are equally near. */
 const whole = (x: number) => (Math.abs(x % 1) === 0.5 ? 2 * Math.round(x / 2) : Math.round(x));
 /** The swing in whole numbers: only the amounts that are added are rounded. */
+/** h is a multiple of 1/20. The product is formed in whole numbers, since 1.1 * 55 is not exactly 60.5 in the machine. */
+const amount = (h: number, x: number) => whole((Math.round(20 * h) * x) / 20);
 export const push = ([q, p]: State, h: number): State => {
-  const r = p + whole(-h * q);
-  return [q + whole(h * r), r];
+  const r = p - amount(h, q);
+  return [q + amount(h, r), r];
 };
 export const pull = ([q, p]: State, h: number): State => {
-  const o = q - whole(h * p);
-  return [o, p - whole(-h * o)];
+  const o = q - amount(h, p);
+  return [o, p + amount(h, o)];
 };
 /** The points until the start comes back, or as many as `most`. */
 export function cycle(from: State, h: number, most = 20000): { points: State[]; back: boolean } {
@@ -80,4 +87,25 @@ export function cycle(from: State, h: number, most = 20000): { points: State[]; 
 export type Pose = { x: number; y: number; at: number };
 export const MOVES = ["drive", "turn left", "drive back", "turn right"] as const;
 export const move = ({ x, y, at }: Pose, m: number, h: number): Pose => (m % 2 ? { x, y, at: at + (m === 1 ? h : -h) } : { x: x + (m ? -h : h) * Math.cos(at), y: y + (m ? -h : h) * Math.sin(at), at });
+/**
+ * What comes back exactly, for every size h of the moves that the slider offers: the place ahead, the place to the side, the direction.
+ * The way is h times a sum of terms ± e^(ikh), one for each drive in the direction kh. Since e^(ih) is transcendental for an algebraic h
+ * other than 0, the sum of the cosines or of the sines is 0 only if the terms cancel one by one, where k and −k count as one.
+ */
+export function exactly(moves: number[]) {
+  const sum = new Map<string, number>();
+  const add = (key: string, v: number) => sum.set(key, (sum.get(key) ?? 0) + v);
+  let k = 0;
+  for (const m of moves) {
+    if (m % 2) k += m === 1 ? 1 : -1;
+    else {
+      add(`x${Math.abs(k)}`, m ? -1 : 1);
+      add(`y${Math.abs(k)}`, (m ? -1 : 1) * Math.sign(k));
+    }
+  }
+  const none = (c: string) => [...sum].every(([key, v]) => !key.startsWith(c) || v === 0);
+  return { x: none("x"), y: none("y"), at: k === 0 };
+}
+/** Whether the second half of the list takes the first half back, the last move first. */
+export const undone = (moves: number[]) => moves.length > 0 && moves.length % 2 === 0 && moves.every((m, i) => moves[moves.length - 1 - i] === (m + 2) % 4);
 export const drive = (moves: number[], h: number): Pose[] => moves.reduce((all, m) => [...all, move(all[all.length - 1], m, h)], [{ x: 0, y: 0, at: 0 }]);

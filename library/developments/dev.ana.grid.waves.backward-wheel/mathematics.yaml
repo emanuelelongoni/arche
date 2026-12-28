@@ -3,15 +3,19 @@
   place: '"On the screen this cannot be told from"'
   claim: A rotation by 23/24 of a full turn equals a rotation by -1/24 of a full turn.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridWavesBackwardWheel1/Rotation.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridWavesBackwardWheel1.Rotation.certificate
+    scope: "Equality of both plane rotations as complex multiplication maps."
 - id: m2
   place: '"each wave has the same values as exactly one of the slow waves"'
   claim: Let N = 2n+1. For each integer i there is exactly one j with |j| <= n such that exp(i i x_l) = exp(i j x_l) for
     all x_l = 2 pi l/N, and it is the one with N dividing i - j.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridWavesBackwardWheel1/Alias.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridWavesBackwardWheel1.Alias.certificate
+    scope: "Unique representative and divisibility test at all grid nodes, for every natural n including zero and every integer frequency."
 - id: m3
   place: Table of the slopes of e^(sin x)
   claim: Let f(x) = exp(sin x) and h = 2 pi/N. The largest error at the grid points of (f(x+h) - f(x-h))/(2h) against f'
@@ -24,15 +28,19 @@
   place: '"In the time k the law multiplies the wave j"'
   claim: u(x,t) = exp(-j^2 t) exp(i j x) solves u_t = u_xx.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridWavesBackwardWheel1/Heat.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridWavesBackwardWheel1.Heat.certificate
+    scope: "Both partial derivatives identified at every point for every real frequency, including integer frequencies."
 - id: m5
   place: '"has c_j = 2/(pi j^2) for odd j"'
   claim: The function |x - pi| on [0, 2 pi] has the coefficients c_0 = pi/2, c_j = 2/(pi j^2) for odd j and c_j = 0 for
     even j != 0.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridWavesBackwardWheel1/Corner.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridWavesBackwardWheel1.Corner.certificate
+    scope: "Fourier coefficients on the full period for every integer, including zero and negative frequencies."
 - id: m6
   place: Table for the corner
   claim: For this function the largest |f(x) - F(x)| over all real x is, rounded, 0.26, 0.13, 0.063, 0.032 for N = 9, 17,
@@ -45,12 +53,16 @@
   claim: For f(x) = exp(i N x) with N = 2n+1 the interpolating sum F is the constant 1, and |f(pi/N) - F(pi/N)| = 2 = 2
     sum over |j| > n of |c_j|.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridWavesBackwardWheel1/Extreme.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridWavesBackwardWheel1.Extreme.certificate
+    scope: "Discrete Fourier interpolant, midpoint error and exact continuous Fourier tail equality for every odd grid size."
 - id: m8
   place: Problem "Six digits"
   claim: The Fourier coefficients of 1/(5 - 4 cos x) are 2^(-|j|)/3, and (4/3) 2^(-n) <= 10^-6 holds for n = 21 and not
     for n = 20.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridWavesBackwardWheel1/Rational.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridWavesBackwardWheel1.Rational.certificate
+    scope: "Every integer Fourier coefficient via geometric series, and both exact comparisons at n equal to 21 and 20."

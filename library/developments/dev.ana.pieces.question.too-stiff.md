@@ -10,7 +10,7 @@ raised: 2026-12-28
 mathematics-changed: yes
 ---
 
-A membrane is fixed along the border of a square with the side $1$, and an even load pulls it upwards. We cut the square into $m \times m$ small squares, each of them into two triangles, and calculate a shape that is flat on every triangle. Then we ask for one number, the volume below the membrane. The true volume is $0.03514$.
+A membrane is fixed along the border of a square with the side $1$, and an even load pulls it upwards. We cut the square into $m \times m$ small squares, each of them along the same diagonal into two triangles, and calculate a shape that is flat on every triangle. Then we ask for one number, the volume below the membrane. The true volume is $0.03514$.
 
 | $m$ | error of the slopes | volume | error of the volume |
 |---|---|---|---|
@@ -99,7 +99,7 @@ Then we may take $w = u_V$, and both factors are the same:
 
 $$f(u) - f(u_V) = a(u - u_V,\ u - u_V) .$$
 
-The error of the volume is not only about the square of the error of the slopes. It *is* the square. Look at the table again: $0.1397^2 = 0.0195$. And a square is never negative. So the calculated volume is never too large.
+The error of the volume is not only about the square of the error of the slopes. It *is* the square. Look at the table again: $0.1397^2 \approx 0.0195$. And a square is never negative. So the calculated volume is never too large.
 
 :::pause
 Is there a reason that one can feel, why the calculated membrane gives way too little?

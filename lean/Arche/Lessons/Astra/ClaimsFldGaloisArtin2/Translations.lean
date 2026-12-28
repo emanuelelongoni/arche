@@ -69,7 +69,7 @@ theorem common :
     apply periodic (σ * τ) _ f (by rw [AlgEquiv.mul_apply, ht, hs])
     rw [AlgEquiv.mul_apply, hτ, map_sub, map_one, hσ, sub_neg_eq_add, add_comm]
 
-attribute [local -instance] DivisionRing.toRatAlgebra
+attribute [-instance] DivisionRing.toRatAlgebra
 
 theorem benchTranslations :
     (∃ G : Subgroup (Aut ℚ),
@@ -116,7 +116,7 @@ theorem benchEight (K : Type*) [Field K] [Fintype K] (hK : Fintype.card K = 8) :
     ∃ σ : K ≃+* K, (∀ x, σ x = x ^ 2) ∧
       ∃ F : Subfield K, (∀ x, x ∈ F ↔ id x = x ∧ σ x = x) ∧
         (∀ x, x ∈ F ↔ x = 0 ∨ x = 1) ∧ Module.finrank F K = 3 := by
-  haveI : CharP K 2 := charP_of_card_eq_prime_pow (f := 3) hK
+  have : CharP K 2 := charP_of_card_eq_prime_pow (f := 3) hK
   let σ := frobeniusEquiv K 2
   let F := σ.toRingHom.eqLocusField (RingHom.id K)
   have fixed (x : K) : x ∈ F ↔ x = 0 ∨ x = 1 := by

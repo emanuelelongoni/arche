@@ -173,7 +173,7 @@ theorem move (h : Figure A) (α : ℝ) (a : Plane) :
     Figure ((fun x => turn α x + a) '' A) ∧
     HasSize ((fun x => turn α x + a) '' A) (volume.real A) := by
   have hd : LinearMap.det (turn α) = 1 := by
-    simp [turn,LinearMap.det_toLin',Matrix.det_fin_two]
+    simp [turn,Matrix.det_fin_two]
     nlinarith [Real.sin_sq_add_cos_sq α]
   obtain ⟨b,eq,_⟩ := linear h (turn α) (by rw [hd]; norm_num)
   have f := translate b a
@@ -200,10 +200,43 @@ theorem rectangle (s t a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     simp [Real.volume_Ico, ENNReal.toReal_mul,ENNReal.toReal_ofReal ha,ENNReal.toReal_ofReal hb]
   exact ⟨fig,by rw [← eq]; exact size fig⟩
 
+/-- The same count for arbitrary choices on the four sides, by comparison
+with the open and closed rectangles. -/
+theorem boxed (s t a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (A : Set Plane)
+    (lo : univ.pi ![Ioo s (s+a),Ioo t (t+b)] ⊆ A)
+    (hi : A ⊆ univ.pi ![Icc s (s+a),Icc t (t+b)]) : HasSize A (a*b) := by
+  let U : Set Plane := univ.pi ![Ioo s (s+a),Ioo t (t+b)]
+  let K : Set Plane := univ.pi ![Icc s (s+a),Icc t (t+b)]
+  have bk : Bornology.IsBounded K := by
+    refine Bornology.isBounded_pi.mpr (Or.inr fun i => ?_)
+    fin_cases i <;> exact Metric.isBounded_Icc _ _
+  have ba := bk.subset hi
+  have cu : Convex ℝ U := by
+    apply convex_pi
+    intro i _
+    fin_cases i <;> exact convex_Ioo _ _
+  have ck : Convex ℝ K := by
+    apply convex_pi
+    intro i _
+    fin_cases i <;> exact convex_Icc _ _
+  have lu := size (A := U) ⟨ba.subset lo,(thin_iff (ba.subset lo)).mpr (cu.addHaar_frontier volume)⟩
+  have lk := size (A := K) ⟨bk,(thin_iff bk).mpr (ck.addHaar_frontier volume)⟩
+  have eu : volume.real U = a*b := by
+    rw [measureReal_def,volume_pi_pi,Fin.prod_univ_two]
+    simp [Real.volume_Ioo, ENNReal.toReal_mul,ENNReal.toReal_ofReal ha,ENNReal.toReal_ofReal hb]
+  have ek : volume.real K = a*b := by
+    rw [measureReal_def,volume_pi_pi,Fin.prod_univ_two]
+    simp [Real.volume_Icc, ENNReal.toReal_mul,ENNReal.toReal_ofReal ha,ENNReal.toReal_ofReal hb]
+  rw [eu] at lu
+  rw [ek] at lk
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le' lu lk
+    ((eventually_gt_atTop 0).mono (dots_mono lo ba))
+    ((eventually_gt_atTop 0).mono (dots_mono hi bk))
+
 theorem certificate :
-    (type_of% rectangle) ∧ (type_of% (@thin_iff)) ∧ (type_of% (@size)) ∧
+    (type_of% rectangle) ∧ (type_of% boxed) ∧ (type_of% (@thin_iff)) ∧ (type_of% (@size)) ∧
     (type_of% (@additive)) ∧ (type_of% (@move)) :=
-  ⟨rectangle,@thin_iff,@size,@additive,@move⟩
+  ⟨rectangle,boxed,@thin_iff,@size,@additive,@move⟩
 
 end
 end Arche.Lessons.Astra.ClaimsMeasure1.Dots

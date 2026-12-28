@@ -29,7 +29,7 @@ theorem timetable {n h : ℕ} (a : Fin n → Fin n → ℕ)
       simpa [Finset.sum_add_distrib, row] using q
     have bc (j) : ∑ i, b i j = h := by
       have q := Finset.sum_congr (s₁ := Finset.univ) rfl (fun i _ => split i j)
-      simpa [Finset.sum_add_distrib, col, e.apply_eq_iff_eq_symm_apply] using q
+      simpa [Finset.sum_add_distrib, col, ← e.eq_symm_apply] using q
     obtain ⟨p,hp⟩ := ih b br bc
     refine ⟨Fin.cons e p, fun i j => ?_⟩
     rw [Fin.sum_univ_succ]

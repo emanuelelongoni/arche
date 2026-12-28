@@ -4,59 +4,77 @@
   claim: Let $A$ have the rows $(a, b), (c, d)$ over a field. If $b \ne 0$ and $c \ne 0$, the diagonal matrix $S$ with the entries $c, b$ satisfies $SA
     = A^{\mathsf T}S$. If $c = 0$ and $b \ne 0$, the matrix $S$ with the rows $(a - d, b), (b, 0)$ does, and it is invertible.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB6.lean
+    declaration: Arche.Lessons.Claims.PidB6.symmetric_two
+    scope: "Both cases over any field for the 2 by 2 matrix, with invertibility of the second S."
 - id: m2
   place: Why the variable forces the two bases together
   claim: Let $R$ be a commutative ring, $A$ an $n \times n$ matrix over $R$ and $w = \sum t^iv_i$ with $v_i$ in $R^n$. If $\sum A^iv_i = 0$, then $w = (tI
     - A)w'$ with some $w'$ in $R[t]^n$.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB6.lean
+    declaration: Arche.Lessons.Claims.PidB6.in_relations
+    scope: "Over any commutative ring and any size; w is a finite sum of t^i v_i and lies in the image of tI - A."
 - id: m3
   place: Compare minors
   claim: Let $R$ be a commutative ring, and let $U(tI - A)V = tI - B$ with $U, V$ invertible over $R[t]$ and $n \times n$ matrices $A, B$ over $R$. If $U
     = \sum t^iU_i$ with matrices $U_i$ over $R$, then $P = \sum B^iU_i$ is invertible and $PA = BP$.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB6.lean
+    declaration: Arche.Lessons.Claims.PidB6.find_P
+    scope: "Over any commutative ring; for every expansion U = sum t^i U_i the matrix P = sum B^i U_i is invertible and PA = BP."
 - id: m4
   place: Are two polynomials enough?
   claim: Let $K$ be a field and $A$ an $n \times n$ matrix over $K$, $n \ge 1$. Let $a_1, \dots, a_n$ be the diagonal of $tI - A$, with leading coefficients
     $1$, each a divisor of the next. Then $a_n$ is the minimal polynomial and $a_1\cdots a_n$ the characteristic polynomial of $A$.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB6.lean
+    declaration: Arche.Lessons.Claims.PidB6.last_is_minpoly
+    scope: "For size n+1 and any diagonal form U(tI - A)V with monic entries dividing each other, the last entry is the minimal polynomial and the product the characteristic polynomial. Existence of the diagonal form is not restated."
 - id: m5
   place: Are two polynomials enough?
   claim: Let $K$ be a field and $n \le 3$. Two $n \times n$ matrices over $K$ with the same characteristic and the same minimal polynomial are similar.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB6.lean
+    declaration: Arche.Lessons.Claims.PidB6.small_similar
+    scope: "Over any field, size at most 3 (including 0): equal characteristic and minimal polynomials give an invertible P with PMP^-1 = N."
 - id: m6
   place: Are two polynomials enough?
   claim: For the $4 \times 4$ matrices over a field with the diagonal blocks $N, N$ and $N, 0, 0$, where $N$ has the rows $(0, 1), (0, 0)$, the greatest
     common divisors of the minors of $tI - A$ of the sizes $1, 2, 3, 4$ are $1, 1, t^2, t^4$ and $1, t, t^2, t^4$.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB6.lean
+    declaration: Arche.Lessons.Claims.PidB6.blocks_divisors
+    scope: "Over any field, all eight greatest common divisors, stated as generators of the ideals of the minors."
 - id: m7
   place: One theorem in two languages
   claim: The number of elements of a finite commutative group $G$ divides a power of the smallest $e \ge 1$ with $eG = 0$. The characteristic polynomial
     of an operator on a space of finite dimension divides a power of its minimal polynomial.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB6.lean
+    declaration: Arche.Lessons.Claims.PidB6.two_languages
+    scope: "Both sentences: the order of a finite commutative group divides a power of the smallest e, and the characteristic polynomial divides a power of the minimal polynomial."
 - id: m8
   place: The tool
   claim: Every square matrix $A$ over a field has an invertible symmetric matrix $S$ with $SA = A^{\mathsf T}S$.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB6.lean
+    declaration: Arche.Lessons.Claims.PidB6.symmetric_S
+    scope: "Every size and field: an invertible symmetric S with SA = A^T S."
 - id: m9
   place: Problems, When the characteristic polynomial is enough
   claim: Let $K$ be a field, $n \ge 2$, and let $A, B$ be $n \times n$ matrices over $K$ with the same characteristic polynomial such that for each of them
     the minors of $tI - A$, $tI - B$ of size $n - 1$ have no common divisor of positive degree. Then $A$ and $B$ are similar.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Claims/PidB6.lean
+    declaration: Arche.Lessons.Claims.PidB6.char_enough
+    scope: "Any field, n at least 2: with equal characteristic polynomials and no common divisor of positive degree of the (n-1)-minors, A and B are similar."

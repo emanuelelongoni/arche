@@ -24,8 +24,10 @@ piles:
     explanation: $d = -14 + 21 = 7$ is the greatest common divisor. For the second row take $x = -\frac{21}7$ and $y = \frac{14}7$.
       Then $-3 \cdot 14 + 2 \cdot 21 = 0$, and the determinant is $-1 \cdot 2 - 1 \cdot (-3) = 1$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB1.lean
+      declaration: Arche.Lessons.Claims.PidB1.bringTheDivisor
+      scope: "The only d, x, y with determinant 1 and image (d,0) are 7, -3, 2, and 7 is the gcd of 14 and 21."
   - id: dev.mod.grid.diagonal.six-ten-fifteen/allowed-steps
     marks: {purpose: invertible-over-the-integers, capability: recognise, about: [mod.grid.equivalent], needs: [], world: integers,
       load: 2, belief: An invertible matrix is one whose determinant is not $0$.}
@@ -53,8 +55,10 @@ piles:
       $1$ or $-1$ have an inverse with integer entries. From $2r_1$ and $r_2$ one would have to halve a row. From $r_1 +
       r_2$ and $r_1 - r_2$ one gets back only $2r_1$ and $2r_2$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB1.lean
+      declaration: Arche.Lessons.Claims.PidB1.allowedSteps
+      scope: "Among the five replacements exactly the first, third and fourth can be undone with fixed integers for all rows of any length; the determinants are 1, 2, -1, 1, -2, an integer inverse exists exactly for determinant 1 or -1, and sum and difference of r1+r2, r1-r2 give 2r1 and 2r2. The remark about halving a row is covered by the non-existence."
   - id: dev.mod.grid.diagonal.six-ten-fifteen/undo-a-step
     marks: {purpose: invertible-over-the-integers, capability: apply, about: [mod.grid.equivalent], needs: [], world: integers,
       load: 1, belief: 'One cannot get back, because a row was doubled.'}
@@ -73,8 +77,10 @@ piles:
     - 2
     explanation: $s_1 - s_2 = r_1$, and $r_2 = s_2 - r_1 = -s_1 + 2s_2$. The step can be undone with integers.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB1.lean
+      declaration: Arche.Lessons.Claims.PidB1.undoAStep
+      scope: "For rows of any positive length, the identities hold for all rows exactly if x, y, z, w are 1, -1, -1, 2."
 - name: minors
   title: Read the diagonal off
   show: 2
@@ -99,8 +105,10 @@ piles:
     explanation: The entries have the greatest common divisors $2$, $2$ and $1$, and the determinants are $24$, $-8$ and
       $30$ up to the sign. So $a_2 = \frac{24}2 = 12$, $\frac82 = 4$ and $30$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB1.lean
+      declaration: Arche.Lessons.Claims.PidB1.twoByTwo
+      scope: "For each of the three matrices an equivalent positive diagonal with a1 dividing a2 exists and is unique, with a2 equal to 12, 4, 30; the stated gcds of entries and determinants are proved."
   - id: dev.mod.grid.diagonal.six-ten-fifteen/three-on-the-diagonal
     marks: {purpose: diagonal-from-minors, capability: apply, about: [mod.pid.smith-unique], needs: [], world: integers,
       load: 2, belief: 'The entry $a_2$ is the greatest common divisor of the $2 \times 2$ minors, whatever $a_1$ is.'}
@@ -118,8 +126,10 @@ piles:
     explanation: The entries have the greatest common divisor $1$. The $2 \times 2$ minors are $0$ and $60$, $90$, $150$,
       with the greatest common divisor $30$. The determinant is $900$. So $a_1 = 1$, $a_1a_2 = 30$ and $a_1a_2a_3 = 900$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB1.lean
+      declaration: Arche.Lessons.Claims.PidB1.threeOnTheDiagonal
+      scope: "The positive divisor-chain diagonal of diag(6,10,15) exists and is unique, namely 1, 30, 30; the gcd of the entries, the set of 2x2 minors, their gcd 30 and the determinant 900 are proved."
   - id: dev.mod.grid.diagonal.six-ten-fifteen/same-class
     marks: {purpose: which-are-equivalent, capability: recognise, about: [mod.grid.equivalent], needs: [], world: integers,
       load: 2, belief: Two diagonal matrices with the same determinant are equivalent.}
@@ -146,5 +156,7 @@ piles:
       for $2, 12$. For $-6, 4$ the determinant is $-24$, which differs from $24$ only by the unit $-1$. For $1, 24$ and $3, 8$ the entries have no common divisor larger than $1$. And $2, 6$
       has the determinant $12$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB1.lean
+      declaration: Arche.Lessons.Claims.PidB1.sameClass
+      scope: "Of the five diagonal matrices exactly diag(2,12) and diag(-6,4) are equivalent to diag(4,6); the gcds of the entries and the determinants used in the explanation are proved."

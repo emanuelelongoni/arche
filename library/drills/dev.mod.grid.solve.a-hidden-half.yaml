@@ -30,8 +30,10 @@ piles:
     explanation: The four rows give $x + 2y = \frac43$, then $2x + 5y = 3$, then $\frac14x + y = \frac12$, and $x + 3y =
       \frac53$. In the second the right side is whole. In the third a coefficient on the left is not whole.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB2.lean
+      declaration: Arche.Lessons.Claims.PidB2.which_rows
+      scope: "All four options and the four equations of the explanation."
   - id: dev.mod.grid.solve.a-hidden-half/from-the-elimination
     marks: {purpose: build-a-certificate, capability: apply, about: [mod.grid.certificate], needs: [], world: integers,
       load: 2, belief: A certificate is a row of the elimination without any division.}
@@ -52,8 +54,10 @@ piles:
     explanation: The row $pA$ is $(3 - 3, 6 - 2, 9 - 1) = (0, 4, 8)$, and $pb = 2$. Divided by $4$ this is $y + 2z = \frac12$,
       a certificate.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB2.lean
+      declaration: Arche.Lessons.Claims.PidB2.from_elimination
+      scope: "Existence of such an elimination, the values of k, l, m, c, the row pA, pb, and that this is a certificate."
   - id: dev.mod.grid.solve.a-hidden-half/how-many-right-sides
     marks: {purpose: decide-one-equation, capability: apply, about: [mod.grid.certificate], needs: [], world: integers,
       load: 1, belief: An equation with more unknowns than equations always has a whole solution.}
@@ -70,8 +74,10 @@ piles:
     explanation: The equation can be solved exactly if the greatest common divisor of the coefficients divides $c$. These
       divisors are $3$, $2$ and $6$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB2.lean
+      declaration: Arche.Lessons.Claims.PidB2.how_many_right_sides
+      scope: "The three counts, the gcd criterion for any number of coefficients, and the three gcds."
 - name: moduli
   title: Ask the right modulus
   show: 2
@@ -104,8 +110,10 @@ piles:
     explanation: Modulo $N$ it has a solution exactly if the greatest common divisor of $12$ and $N$ divides $18$. For $4,
       5, 6, 8, 9$ these divisors are $4, 1, 6, 4, 3$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB2.lean
+      declaration: Arche.Lessons.Claims.PidB2.one_equation_modulo
+      scope: "All five options, the gcd criterion for every N, and the five gcds."
   - id: dev.mod.grid.solve.a-hidden-half/the-deciding-modulus
     marks: {purpose: find-the-modulus, capability: apply, about: [mod.grid.certificate], needs: [], world: integers, load: 2,
       belief: 'One must take the product of all entries, or test all prime numbers.'}
@@ -123,8 +131,10 @@ piles:
     explanation: It is the last entry other than $0$ of the diagonal form in which each entry divides the next. For the
       first matrix the form is $1, 6$, for the second $1, 4$, and for the row it is $2$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB2.lean
+      declaration: Arche.Lessons.Claims.PidB2.deciding_modulus
+      scope: "The smallest modulus for the three matrices, their diagonal forms, and that it is in general the absolute value of the last entry."
   - id: dev.mod.grid.solve.a-hidden-half/from-two-and-three
     marks: {purpose: solve-modulo, capability: reconstruct, about: [mod.grid.certificate], needs: [], world: integers, load: 2,
       belief: A solution modulo $N$ gives one modulo each multiple of $N$.}
@@ -142,5 +152,7 @@ piles:
     explanation: A solution modulo $6$ need not lead to one modulo $12$. The other direction is right. For $12x = 6$ everything
       in the assumption holds, and there is no whole solution.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Claims/PidB2.lean
+      declaration: Arche.Lessons.Claims.PidB2.from_two_and_three
+      scope: "Lines 1 to 3 and 5 hold in general, the example 12x = 6 refutes line 4, and a solution modulo 12 gives one modulo 6."

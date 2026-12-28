@@ -85,7 +85,7 @@ private lemma middle [Nonempty V] (M : Manifold (sp K) 6) {c : E ℚ V} (hK : c 
     (LinearMap.range_eq_top.mpr (Submodule.mkQ_surjective _))
   have hs' (x : Coh ℚ K 3) : ccl (s x).property = x := LinearMap.congr_fun hs x
   let z : (chains ℚ K).Z 6 := ⟨⟨c,hK⟩, LinearMap.mem_ker.mpr (Subtype.ext (by
-    rw [bd_val]; exact hc))⟩
+    exact (bd_val (R := ℚ) (K := K) 5 ⟨c,hK⟩).trans hc))⟩
   let f := (toClass K).comp s
   let B := ((CupFormula.prod (ofOrder K) e).compr₂
     ((Universal.pairing (chains ℚ K) 6).flip (Cx.hcl z))).compl₁₂ f f
@@ -93,10 +93,9 @@ private lemma middle [Nonempty V] (M : Manifold (sp K) 6) {c : E ℚ V} (hK : c 
     have h := Cup.exchange (ofOrder K) e e (f x) (f x)
     rw [show (-1 : ℚ)^(3*3) = -1 by norm_num, neg_one_smul] at h
     have he : B x x = -B x x := by
-      change Universal.pairing _ 6 (CupFormula.prod _ e (f x) (f x)) _ =
-        -Universal.pairing _ 6 (CupFormula.prod _ e (f x) (f x)) _
-      nth_rewrite 1 [h]
-      rw [map_neg, LinearMap.neg_apply]
+      have ex := congrArg (fun t => Universal.pairing (chains ℚ K) 6 t (Cx.hcl z)) h
+      rw [map_neg, LinearMap.neg_apply] at ex
+      exact ex
     linarith
   refine m5.1 ℚ (Coh ℚ K 3) B altB fun x hx => ?_
   obtain ⟨y,hy⟩ := pairing M hK hc u e x hx

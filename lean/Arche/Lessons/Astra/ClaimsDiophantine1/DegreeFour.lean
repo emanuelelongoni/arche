@@ -64,7 +64,7 @@ lemma Circuit.times {P : MvPolynomial σ ℤ} (p : Circuit P) (s : σ) :
   let U := rename I L * X (.inl s)
   have dt : T.totalDegree ≤ 1 := (totalDegree_sub _ _).trans (by simp)
   have du : U.totalDegree ≤ 2 := (totalDegree_mul _ _).trans
-    (Nat.add_le_add ((totalDegree_rename_le _ _).trans dl) (by simp))
+    (Nat.add_le_add (d := 1) ((totalDegree_rename_le _ _).trans dl) (by simp))
   have de : (T-U).totalDegree ≤ 2 := (totalDegree_sub _ _).trans (max_le (by omega) du)
   refine ⟨α ⊕ Bool,inferInstance,T,rename I Q + (T-U)^2,dt,
     (totalDegree_add _ _).trans (max_le ((totalDegree_rename_le _ _).trans dq)
@@ -83,7 +83,6 @@ lemma Circuit.times {P : MvPolynomial σ ℤ} (p : Circuit P) (s : σ) :
     change atAux x u Q + (atAux x (Sum.elim u v) T - z)^2 = 0
     have hz : atAux x (Sum.elim u v) T = z := by
       simp [T,atAux,val,v]
-      omega
     simp [hu,hz]
   · intro w
     obtain ⟨a,b⟩ := (h x).2 (w ∘ i)
@@ -95,7 +94,7 @@ lemma Circuit.times {P : MvPolynomial σ ℤ} (p : Circuit P) (s : σ) :
 
 theorem circuit (P : MvPolynomial σ ℤ) : Circuit P := by
   induction P using MvPolynomial.induction_on with
-  | C a => exact ⟨Empty,inferInstance,C a,0,by simp,by simp,
+  | C a => exact ⟨Empty,inferInstance,C a,0,by rw [totalDegree_C]; decide,by simp,
       fun x => ⟨⟨fun _ => 0,by simp⟩,fun u => by simp [val,atAux]⟩⟩
   | add P R p r => exact p.plus r
   | mul_X P s p => exact p.times s

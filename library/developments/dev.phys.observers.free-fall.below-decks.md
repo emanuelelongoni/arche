@@ -38,12 +38,12 @@ with a number $a$ and two shifts $w$ and $b$. We call this a *steady change of o
 [^klein]: This is how one finds out [what may be said about points when none of them is zero](/read/dev.grp.actions.torsor.points-without-origin). There the observers disagreed about the origin. Now they disagree about the motion too.
 
 :::pause
-Two lightnings strike at the same moment, one at the front and one at the back of the train. You ate a sandwich at noon and another at one o'clock, both in your seat. About which distance will the person beside the track agree with you, the one between the lightnings or the one between the sandwiches?
+Two bolts of lightning strike at the same moment, one at the front and one at the back of the train. You ate a sandwich at noon and another at one o'clock, both in your seat. About which distance will the person beside the track agree with you, the one between the bolts or the one between the sandwiches?
 +++
-The lightnings strike *at the same time*. So both of you find the same distance between them, because $tw$ is the same for both and cancels. The sandwiches were eaten at the same place for you. For the other person there were $180$ kilometres between them. So whether two events *at different times* happened at the same place is not a question about the events. It has no answer until you say who is asking.
+The bolts strike *at the same time*. So both of you find the same distance between them, because $tw$ is the same for both and cancels. The sandwiches were eaten at the same place for you. For the other person there were $180$ kilometres between them. So whether two events *at different times* happened at the same place is not a question about the events. It has no answer until you say who is asking.
 :::
 
-Draw the events of a line, [the time upwards and the place to the side][^slant]. A body is a curve in this picture. If it moves uniformly, the curve is a straight line. For the drawing let $a = 0$ and $b = 0$. Then a change of observer slides the horizontal line of the time $t$ sideways by $tw$, the higher the farther, like a pack of cards that is pushed. Straight lines stay straight, but if $w$ is not $0$, upright ones become slanted. Which line stands upright, is a matter of who draws.
+Draw the events of a line, [the time upwards and the place to the side][^slant]. A body is a curve in this picture. If it moves uniformly, the curve is a straight line. For the drawing let $a = 0$ and $b = 0$. Then a change of observer slides the horizontal line of the time $t$ sideways by $tw$, the higher the farther, like a pack of cards that is pushed. Straight lines stay straight, but if $w$ is not $0$, upright ones become slanted. Which line stands upright is a matter of who draws.
 
 [^slant]: ![slant]
   The same three bodies for two observers. Time runs upwards. One body rests for the first observer, another one for the second. The velocity of the third changes: its curve is bent for both.

@@ -99,7 +99,7 @@ export function Decks({ state, onChange }: { state?: Partial<DecksState>; onChan
           </tr>
           <tr>
             <th scope="row">
-              <i className="motion__dot" data-pale="" /> shift between two lightnings, both at 3 s
+              <i className="motion__dot" data-pale="" /> shift between two bolts of lightning, both at 3 s
             </th>
             <td>
               <b>8</b>

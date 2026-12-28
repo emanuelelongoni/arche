@@ -33,9 +33,9 @@ annotations:
   - '[[tech.conjugate-by-relabelling]], [[tech.compare-sizes-to-force-equality]].'
   related_uses:
   - Exercise 1(a) and [[grp.cosets.false-centraliser-is-abelian]] use the same squeeze. In $A_5$ the centraliser
-    of $(1\,2\,3)$ is $C_{S_5}((1\,2\,3)) \cap A_5 = \langle (1\,2\,3) \rangle$, since $(4\,5)$ is odd;
-    so the class of $(1\,2\,3)$ in $A_5$ has $60/3 = 20$ elements and does not split, which is the case
-    of [[grp.permutations.class-splitting-in-an]] that [[x.grp.cosets.index-two.17]] treats.
+    of $(1\,2\,3)$ is $C_{S_5}((1\,2\,3)) \cap A_5 = \langle (1\,2\,3) \rangle$, since $(4\,5)$ is odd; so the class
+    of $(1\,2\,3)$ in $A_5$ has $60/3 = 20$ elements and does not split, which is the case of [[grp.permutations.class-splitting-in-an]]
+    that [[x.grp.cosets.index-two.17]] treats.
 requires:
 - atom: grp.permutations.conjugacy-is-cycle-type
   capability: apply
@@ -49,3 +49,8 @@ requires:
 - atom: grp.permutations.order-from-cycle-type
   capability: apply
   reason: The product has order 6.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B51.lean
+  declaration: Arche.Lessons.Sol.L1.B51.centraliserThreeCycle
+  scope: Proves both centralisers, their orders, cyclicity, the list of products in S5 and the class sizes 8 and
+    20.

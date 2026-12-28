@@ -15,8 +15,8 @@ source:
 solves: x.grp.cosets.poincare.10
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: '[[tech.compare-sizes-to-force-equality]], in (a): two different cosets of $K$ inside $HK$,
-    and only two cosets of $K$ in all, force $HK = G$.'
+  citation: '[[tech.compare-sizes-to-force-equality]], in (a): two different cosets of $K$ inside $HK$, and only
+    two cosets of $K$ in all, force $HK = G$.'
 references:
 - grp.cosets.coprime-indices
 - grp.cosets.index-of-intersection-equality
@@ -28,12 +28,11 @@ references:
 - tech.compare-sizes-to-force-equality
 annotations:
   technique_note:
-  - '[[tech.compare-sizes-to-force-equality]], in (a): two different cosets of $K$ inside $HK$, and only
-    two cosets of $K$ in all, force $HK = G$.'
+  - '[[tech.compare-sizes-to-force-equality]], in (a): two different cosets of $K$ inside $HK$, and only two cosets
+    of $K$ in all, force $HK = G$.'
   related_uses:
-  - '[[grp.cosets.two-subgroups-of-index-two]] continues this: the elements in both subgroups or in neither
-    form a third subgroup of index $2$. [[grp.cosets.coprime-indices]] forces $HK = G$ by a count of the
-    same kind.'
+  - '[[grp.cosets.two-subgroups-of-index-two]] continues this: the elements in both subgroups or in neither form
+    a third subgroup of index $2$. [[grp.cosets.coprime-indices]] forces $HK = G$ by a count of the same kind.'
 requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
@@ -47,3 +46,8 @@ requires:
 - atom: grp.cosets.index-two-contains-squares
   capability: apply
   reason: The two subgroups of index 2 both contain every square.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B44.lean
+  declaration: Arche.Lessons.Sol.L1.B44.poincare10
+  scope: 'For any group, possibly infinite, with two distinct subgroups of index 2: the product is everything, the
+    intersection is normal of index 4 and every square lies in it.'

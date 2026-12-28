@@ -206,9 +206,9 @@ lemma match_tree [Finite X] [Finite Y] {G : SimpleGraph X} {H : SimpleGraph Y}
     change colour G n (f a) = colour H n (extend hw (e z.1) (b z.1 z.2) a)
     by_cases ha : a = v
     · subst a
-      simpa only [extend,dite_eq_left rfl] using
+      simpa [extend] using
         (show colour G n (f v) = colour H n (b z.1 z.2).val from hb z.1 z.2)
-    · simp only [extend,dite_eq_right ha]
+    · simp [extend,ha]
       exact (step z.1 ⟨a,ha⟩).1
 
 theorem colours_trees [Finite X] [Finite Y] {G : SimpleGraph X} {H : SimpleGraph Y}

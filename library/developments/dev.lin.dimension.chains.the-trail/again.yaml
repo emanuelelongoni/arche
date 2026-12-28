@@ -1,0 +1,21 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Follow the missed point
+  ask: A one-to-one map from a set to itself misses a point. What does one do with this point, and why does it never come back?
+  say: 'Apply the map $f$ to it, again and again. The point $f^n(y)$ is reached in $n$ steps. If it were reached in $n + 1$ steps, one could strike
+    out $n$ of them on both sides, since $f$ is one-to-one, and $y$ would be reached. So all points of the trail are different, and in a finite set there is no
+    room for them.'
+- part: Different in what sense?
+  ask: There are infinitely many pairs of fractions. Why can a one-to-one linear map of these pairs to themselves still have no trail, and why does the reason fail for pairs of whole numbers?
+  say: 'If $f$ is linear and one-to-one and $y$ is missed, the vectors of the trail are not only different, they are linearly independent. In a space of finite dimension there is
+    no room for that. To prove it one divides by the first coefficient that is not $0$, and with whole numbers one cannot always do this.'
+- part: A ladder instead of a trail
+  ask: What must a family of subsets do, to show that a one-to-one map from a set to itself is onto? Must the map respect the structure from which the family comes?
+  say: 'It must contain all the images $X, f(X), f^2(X), \dots$, and one must not be able to go down in it for ever. If a point were missed, the images would shrink at each step. The map need not
+    respect the structure. In a commutative ring without zero divisors multiplication by $a \ne 0$ is in general no homomorphism of rings, but its images are ideals.'
+- part: Turn everything round
+  ask: If a homomorphism from a group to itself is onto and not one-to-one, what grows for ever? What does doubling show about the two conditions?
+  say: 'The kernels of $f, f^2, f^3, \dots$ So if one cannot go up for ever in the normal subgroups, onto implies one-to-one. On the whole numbers doubling is one-to-one and not onto, and there one can go down for ever in the subgroups
+    but not up. On the group of the fractions with a power of $2$ below, up to whole numbers, it is onto and not one-to-one, and there one can go up for ever but not down.'
+- part: Prove it once
+  ask: The story was told for points, vectors, subgroups and ideals. Which single theorem about sets contains the version with images that shrink?
+  say: 'Let a family of subsets of $X$ have no endless descent, and let $f$ be a one-to-one map from $X$ to itself all of whose images $X, f(X), f^2(X), \dots$ belong to the family. Then $f$ is onto. Nothing need be said about how many steps a descent can have.'

@@ -1,0 +1,103 @@
+id: top.drawings.two-sides.proof
+kind: proof
+cluster: top-drawings
+status: draft
+title: Count along rays, then add up triangles
+gist: Whether a ray meets the surface an odd number of times tells inside from outside, and a surface with two sides
+  has a cycle of triangles.
+body: |-
+  *The idea*
+
+  Look from a point into a direction and count how often the ray meets the surface. Whether this number is odd does not depend on the direction, and it changes when one steps through the surface. This gives an outside. Then all triangles can be turned the same way round, and their sum has no border. On a sphere with crosscaps there is no such sum.
+
+  *The argument*
+
+  *Step 1.* The function $D$. For $y\in\mathbb R^3\setminus M$ let $r_y:M\to S^2$, $r_y(p)=\frac{p-y}{|p-y|}$, and let $D(y)=\deg_2(r_y)$ as in [[geo.manifolds.degree-two]]. The map $r_y$ is proper because $M$ is compact. *$D$ is constant on each ball $B$ in $\mathbb R^3\setminus M$.* For $y,z\in B$ choose a smooth function $\lambda:\mathbb R\to[0,1]$ with $\lambda(0)=0$ and $\lambda(1)=1$. The maps $r_{y(t)}$ with $y(t)=y+\lambda(t)(z-y)$ satisfy the condition in (c) there, since $M$ is compact. So $D(y)=D(z)$. If $M$ lies in a ball and $y$ outside it, then $r_y$ is not surjective, and $D(y)=0$ by (b) there.
+
+  *Step 2.* A count along rays. Let $u\in S^2$. The points $p\in M$ with $r_y(p)=u$ are those on the ray of all $y+tu$ with $t>0$. If the line with the direction $u$ is not tangent to $M$ at $p$, then the derivative of $r_y$ at $p$ is bijective, because the kernel of the derivative of $x\mapsto\frac{x-y}{|x-y|}$ at $p$ is spanned by $u$. So if the ray is tangent to $M$ nowhere, $u$ is a regular value, and $D(y)$ says whether the number of the points of $M$ on the ray is odd.
+
+  *Step 3.* $D$ takes different values on the two sides of $M$ near each $p\in M$. After a motion let $p=0$, and let the tangent plane at $p$ be horizontal. By [[geo.manifolds.local-form]] there is a box $Q=\{(x,z):|x|<\delta,\ |z|<\eta\}$ around $p$ in which $M$ is the graph of a smooth function $k$ with $|k|<\eta$. The parts $Q^+$ above and $Q^-$ below the graph are connected. So $D$ is constant on each of them by Step 1. Let $u$ be the vertical unit vector, and let $\pi:M\to\mathbb R^2$ be the projection along $u$. By [[geo.manifolds.sard]] there is a regular value $x$ of $\pi$ with $|x|<\delta$. The vertical line over $x$ is tangent to $M$ nowhere, and it meets $M$ in finitely many points, one of which is $q=(x,k(x))$. For small $s>0$ the points $q+su\in Q^+$ and $q-su\in Q^-$ do not lie on $M$, and between them $q$ is the only point of $M$. So the rays from them in the direction $u$ meet $M$ in numbers of points that differ by $1$. By Step 2 $D$ has different values at them.
+
+  *Step 4.* Part (a) holds. In the box $Q$ of Step 3 one of the parts $Q^+,Q^-$ has $D=0$. So of the two unit vectors orthogonal to $M$ at a point of $M\cap Q$ exactly one points to this part. On all of $M\cap Q$ it is the one with a positive vertical component, or on all of it the one with a negative one. So $\nu$ is continuous.
+
+  *Step 5.* A cycle of triangles. Call a chart of $M$ *positive* if at each point $\det(b_1,b_2,\nu)>0$ for the coordinate vectors $b_1,b_2$ of the chart, regarded as vectors in $\mathbb R^3$. The change between two positive charts has a positive determinant. Take a net with strips and the complex $K$ from [[top.drawings.strips]]. For each face $T$ we make the domain of the chart $\varphi$ smaller such that it is connected and contains $\overline T$. Then $\varphi$ is positive, or it becomes positive if the second coordinate is replaced by its negative, and $\varphi(\overline T)$ remains a strip. By Step 6 of the proof of [[top.drawings.two-winds]] the borders of the two faces at an edge, each run through counterclockwise in its positive chart, pass the edge in opposite directions. Each triangle $\{v,e,T\}$ of $K$ has the side $\{v,e\}$ on the border of $T$. Order its vertices as $[T,x,y]$ with $\{x,y\}=\{v,e\}$ such that the border runs from $x$ to $y$. Let $c\in C_2(K;\mathbb Z)$ be the sum of all these triangles. In $\partial c$ the sides $\{T,x\}$ cancel, because the border of $T$ is a closed path. The sides $\{v,e\}$ cancel, because each belongs to the two faces at $e$ with opposite directions. So $\partial c=0$. As $K$ has no simplices of dimension $3$ and $c\ne0$, we get $H_2(K;\mathbb Z)\ne0$, and $H_2(M;\mathbb Z)\ne0$ by [[top.singular.simplicial]].
+
+  *Step 6.* Part (b) holds. By [[top.drawings.smooth-surfaces]] $M$ is homeomorphic to some $S_g$ or $N_k$ with $k\ge1$. The surface $N_k=|c_1c_1\cdots c_kc_k|$ is a CW complex with one cell of dimension $2$, whose border runs through the edge $c_1$ twice in the same direction. By [[top.cells.homology]] (c) the coefficient of $d(e)$ at $c_1$ is $2$ or $-2$. So $d$ is injective in degree $2$, and $H_2(N_k;\mathbb Z)=0$ by (b) there. By Step 5 $M$ is not homeomorphic to $N_k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+proves: top.drawings.two-sides
+requires:
+- atom: geo.manifolds.degree-two
+  capability: apply
+  reason: Count points modulo two.
+- atom: geo.manifolds.sard
+  capability: apply
+  reason: Find a line that is tangent nowhere.
+- atom: geo.manifolds.local-form
+  capability: apply
+  reason: Write the surface near a point as a graph.
+- atom: top.drawings.strips
+  capability: apply
+  reason: Cut the surface into triangles.
+- atom: top.drawings.two-winds.proof
+  capability: apply
+  reason: Know in which directions two faces run through their common edge.
+- atom: top.singular.simplicial
+  capability: apply
+  reason: Pass from triangles to the space.
+- atom: top.drawings.smooth-surfaces
+  capability: apply
+  reason: Find the surface on the list.
+- atom: top.cells.homology
+  capability: apply
+  reason: Calculate the homology of a sphere with crosscaps.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Odd or even
+  output: A number $D(y)\in\{0,1\}$ is defined off $M$, is constant near each point and is $0$ far away.
+- id: s2
+  title: Rays
+  output: $D(y)$ says whether a ray from $y$ that is tangent to $M$ nowhere meets $M$ an odd number of times.
+  after:
+  - s1
+- id: s3
+  title: Through the surface
+  output: $D$ takes different values on the two sides of $M$ near each point.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The outside
+  output: Part (a) holds.
+  after:
+  - s3
+- id: s5
+  title: A cycle
+  output: The triangles can be ordered such that their sum is a cycle, so $H_2(M;\mathbb Z)\ne0$.
+  after:
+  - s4
+- id: s6
+  title: No crosscaps
+  output: Part (b) holds.
+  after:
+  - s5
+hypotheses:
+- hypothesis: $M$ is compact
+  used_in:
+  - s1
+  - s5
+- hypothesis: $M$ is a smooth submanifold of $\mathbb R^3$
+  used_in:
+  - s2
+  - s3
+- hypothesis: $M$ is connected
+  used_in:
+  - s6
+  note: It is used only for (b).

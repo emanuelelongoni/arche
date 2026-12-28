@@ -7,6 +7,7 @@ What treatises, inquiries and readings took on trust about surfaces, proved on t
 - What a drawing and a net are: `top.drawings.drawing`.
 - Every closed smooth surface can be cut into triangles, and given lines can be used: `top.drawings.strips`. T. Radó proved the theorem for surfaces without a smooth structure in 1925. That case is not treated.
 - How the triangles fit together: `top.drawings.links`. The list of smooth surfaces, and one number for all nets: `top.drawings.smooth-surfaces`.
+- A closed smooth surface in space has two sides, so it is a sphere with handles: `top.drawings.two-sides`. For surfaces in space that are not smooth nothing is claimed.
 - A small push after which two drawings cross finitely often: `top.drawings.nudge`. A net that refines both: `top.drawings.common-net`. Without a push it can go wrong: `top.drawings.false-finite`.
 
 ## Winds and heights

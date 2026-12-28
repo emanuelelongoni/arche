@@ -38,8 +38,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: We have $H_q=E|S_{2q}|$, where $S_n=\varepsilon_1+\cdots+\varepsilon_n$ and $E$ is the average over all choices
-    of signs $\varepsilon_i=\pm1$.
+  output: We have $H_q=E|S_{2q}|$, where $S_n=\varepsilon_1+\cdots+\varepsilon_n$ and $E$ is the average over all
+    choices of signs $\varepsilon_i=\pm1$.
   title: Slopes are sums of signs
 - id: s2
   output: We have $E|S_{n+1}|=E|S_n|+p_n$, where $p_n$ is the share of the choices with $S_n=0$.
@@ -60,3 +60,9 @@ steps:
   title: A bound
   after:
   - s4
+lean:
+  path: lean/Arche/Lessons/Astra/AnaFractalsCurves3/Climb.lean
+  declaration: Arche.Lessons.Astra.AnaFractalsCurves3.Climb.certificate
+  scope: Both identities, the square root lower bound and all three values for the vertical travel of the stated
+    series on exactly 2^(2q) edges. Uses the existing slope and random walk lemmas, normalizes the even and odd
+    recurrences and sums the increments. Includes q = 0.

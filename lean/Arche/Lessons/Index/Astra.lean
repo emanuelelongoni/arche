@@ -77,6 +77,7 @@ import Arche.Lessons.Astra.AnaFractalsCurves1.Dimension
 import Arche.Lessons.Astra.AnaFractalsCurves1.Length
 import Arche.Lessons.Astra.AnaFractalsCurves1.Roofs
 import Arche.Lessons.Astra.AnaFractalsCurves2.Roof
+import Arche.Lessons.Astra.AnaFractalsCurves3.Climb
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.InMeasure
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.Layers
 import Arche.Lessons.Astra.AnaIntegrateAnalysis1.Linear

@@ -54,7 +54,6 @@ lemma drop {z : E} (hz : solves a b z) (t : ℕ) :
 lemma decreases {z : E} (hz : solves a b z) : Antitone (fun t => ‖x t - z‖) := by
   apply antitone_nat_of_succ_le
   intro t
-  simp only
   rw [norm_sub_rev, norm_sub_rev (x t)]
   nlinarith [drop hk a b ha x hx hz t, sq_nonneg ‖x (t+1)-x t‖, norm_nonneg (z-x t)]
 
@@ -73,3 +72,62 @@ lemma vanishes {z : E} (hz : solves a b z) :
   change Real.sqrt (‖x t-z‖^2 - ‖x (t+1)-z‖^2) = ‖x (t+1)-x t - 0‖
   rw [norm_sub_rev, norm_sub_rev (x (t+1)), drop hk a b ha x hx hz t, sub_sub_cancel,
     Real.sqrt_sq (norm_nonneg _), sub_zero]
+
+lemma nearest_limit {p : E} (hp : solves a b p) (hl : Tendsto x atTop (𝓝 p))
+    (z : E) (hz : solves a b z) :
+    ‖p-x 0‖ ≤ ‖z-x 0‖ ∧ (‖z-x 0‖ ≤ ‖p-x 0‖ → z = p) := by
+  have inv (t : ℕ) : ‖z-x t‖^2 - ‖p-x t‖^2 = ‖z-x 0‖^2 - ‖p-x 0‖^2 := by
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      rw [drop hk a b ha x hx hz, drop hk a b ha x hx hp]
+      linarith
+  have h := ((tendsto_const_nhds (x := z)).sub hl).norm.pow 2
+  have h' := ((tendsto_const_nhds (x := p)).sub hl).norm.pow 2
+  have e := tendsto_nhds_unique (h.sub h')
+    ((tendsto_const_nhds (x := ‖z-x 0‖^2 - ‖p-x 0‖^2)).congr'
+      (Eventually.of_forall fun t => (inv t).symm))
+  simp only [sub_self,norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    sub_zero] at e
+  constructor
+  · nlinarith [sq_nonneg ‖z-p‖, norm_nonneg (z-x 0)]
+  · intro he
+    have : ‖z-p‖ = 0 := by nlinarith [norm_nonneg (z-x 0)]
+    exact sub_eq_zero.mp (norm_eq_zero.mp this)
+
+/-- Extract a limit of round starts. All fixed offsets then have the same limit. -/
+theorem kaczmarz [FiniteDimensional ℝ E] (consistent : ∃ z, solves a b z) :
+    ∃ p, Tendsto x atTop (𝓝 p) ∧ solves a b p ∧
+      ∀ z, solves a b z → ‖p-x 0‖ ≤ ‖z-x 0‖ ∧ (‖z-x 0‖ ≤ ‖p-x 0‖ → z = p) := by
+  obtain ⟨z,hz⟩ := consistent
+  have hb (n : ℕ) : x (n*k) ∈ Metric.closedBall z ‖x 0-z‖ := by
+    rw [Metric.mem_closedBall, dist_eq_norm]
+    exact decreases hk a b ha x hx hz (Nat.zero_le _)
+  obtain ⟨p,_,φ,hφ,hp⟩ := (isCompact_closedBall z _).tendsto_subseq hb
+  have ht (i : ℕ) : Tendsto (fun t => φ t*k + i) atTop atTop :=
+    tendsto_atTop_mono (fun t => (Nat.le_mul_of_pos_right _ hk).trans (Nat.le_add_right _ i))
+      hφ.tendsto_atTop
+  have shift (i : ℕ) : Tendsto (fun t => x (φ t*k+i)) atTop (𝓝 p) := by
+    induction i with
+    | zero => exact hp
+    | succ i ih =>
+      have h := ((vanishes hk a b ha x hx hz).comp (ht i)).add ih
+      simpa [Function.comp_def, Nat.add_assoc] using h
+  have sol : solves a b p := by
+    intro i
+    have hrow (t : ℕ) : row hk (φ t*k+i.val) = i := by
+      ext
+      simp [row, Nat.add_mod, Nat.mod_eq_of_lt i.isLt]
+    have hi := (tendsto_const_nhds (x := a i)).inner (𝕜 := ℝ) (shift (i.val + 1))
+    apply tendsto_nhds_unique hi
+    apply (tendsto_const_nhds (x := b i)).congr'
+    filter_upwards with t
+    rw [← Nat.add_assoc, hx, hrow, hits (ha i)]
+  have lim : Tendsto x atTop (𝓝 p) := by
+    rw [tendsto_iff_norm_sub_tendsto_zero]
+    exact (tendsto_iff_tendsto_subseq_of_antitone (decreases hk a b ha x hx sol)
+      (ht 0)).mpr (tendsto_iff_norm_sub_tendsto_zero.mp (shift 0))
+  exact ⟨p,lim,sol,nearest_limit hk a b ha x hx sol lim⟩
+
+end
+end Arche.Lessons.Astra.ClaimsNearest1.Kaczmarz

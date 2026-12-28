@@ -28,7 +28,7 @@ function Run() {
     <>
       <p>Pluck the string where you like. Then let the time run, slowly.</p>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 280" className="art" role="img" aria-label={`The string at the time ${dec(t)}`}>
+        <svg ref={svg} viewBox="0 0 600 280" className="art" role="group" aria-label={`The string at the time ${dec(t)}`}>
           <path className="axis" d="M30 140H570" />
           <path className="pl-dots" d={through([[30, 140], [X(s), 40], [570, 140]])} />
           <path className="pl-a" d={now} />
@@ -71,7 +71,7 @@ function Finger() {
       <p>Pluck at the ring, touch at the full point. Below stand the first twelve tones that your pluck starts.</p>
       <Choose names={PLACES.map((p) => p.name)} at={PLACES.findIndex((p) => p.a === a && p.b === b)} on={(i) => (own.set({ a: PLACES[i].a }), touch(PLACES[i].b))} label="Two places to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 330" className="art" role="img" aria-label={none ? "Silence" : `The tones ${stay.join(", ")} are left`}>
+        <svg ref={svg} viewBox="0 0 600 330" className="art" role="group" aria-label={none ? "Silence" : `The tones ${stay.join(", ")} are left`}>
           <path className="axis" d="M30 120H570" />
           <path className="pl-a" d={through([[30, 120], [X(a / PARTS), 34], [570, 120]])} />
           <One svg={svg} along="x" x={X(a / PARTS)} y={34} v={a} lo={3} hi={57} step={1} to={(p) => PX(p) * PARTS} kind="b" label="Where the string is plucked, in sixtieths" on={(v) => own.set({ a: v })} />

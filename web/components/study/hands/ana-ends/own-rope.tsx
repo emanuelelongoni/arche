@@ -237,7 +237,7 @@ export default function OwnRope({ show = "push" }: { show?: keyof typeof PART })
       <p>{LEAD[show]}</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.knots.join() === knots.join())} on={(i) => own.set({ knots: GIVEN[i].knots })} label="A rope to begin with" />
       <div className={at.beside ? "duo duo--even" : "duo"}>
-        <svg ref={svg} viewBox={`0 0 ${W} ${show === "tones" ? 344 : at.tall}`} className="art" role="img" aria-label={at.says}>
+        <svg ref={svg} viewBox={`0 0 ${W} ${show === "tones" ? 344 : at.tall}`} className="art" role="group" aria-label={at.says}>
           {at.drawing}
         </svg>
         {at.beside ?? <Say tall="13em">{at.words}</Say>}

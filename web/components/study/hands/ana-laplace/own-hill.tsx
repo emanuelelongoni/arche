@@ -31,7 +31,7 @@ export default function OwnHill() {
       <p>Bend the track. A bead starts at its top, one metre high, and another one lower down, where you put it. There is no friction.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.across.join() === across.join())} on={(i) => put(GIVEN[i].across)} label="A track to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 450" className="art" role="img" aria-label={`From the top ${dec(all)} seconds, from ${dec(h)} metres ${dec(part)} seconds`}>
+        <svg ref={svg} viewBox="0 0 600 450" className="art" role="group" aria-label={`From the top ${dec(all)} seconds, from ${dec(h)} metres ${dec(part)} seconds`}>
           <path className="axis" d="M30 290H570M30 440H570" />
           <path className="pl-a" d={through(across.map((x, i) => [X(x), Y(HEIGHTS[i])]))} />
           {across.map((x, i) => i > 0 && <One key={i} svg={svg} along="x" x={X(x)} y={Y(HEIGHTS[i])} v={x} lo={0} hi={2.2} step={0.01} to={back(0, 2.2, 30, 570)} kind="a" label={`How far the track is from its foot at the height ${dec(HEIGHTS[i])}`} on={(to) => put(across.map((o, j) => (j === i ? to : o)))} />)}

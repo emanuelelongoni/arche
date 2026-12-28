@@ -31,7 +31,7 @@ export default function FlashPath() {
       <p>Bend the flash, and walk about below it. The picture is 6 kilometres wide. The flash itself is over in a moment.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => same(g.path, path) && g.who === who)} on={(i) => put({ path: GIVEN[i].path, who: GIVEN[i].who })} label="A flash to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 460" className="art" role="img" aria-label={`Thunder from ${dec(from, 1)} to ${dec(to, 1)} seconds after the flash`}>
+        <svg ref={svg} viewBox="0 0 600 460" className="art" role="group" aria-label={`Thunder from ${dec(from, 1)} to ${dec(to, 1)} seconds after the flash`}>
           <path className="axis" d="M30 300H570" />
           <path className="pl-b" d={through(path.map(([x, y]) => [X(x), Y(y)]))} />
           {path.map(([x, y], i) => (
@@ -41,6 +41,8 @@ export default function FlashPath() {
               x={Number(X(x).toFixed(1))}
               y={Number(Y(y).toFixed(1))}
               now={x}
+              min={0}
+              max={6}
               says={`${dec(x)} kilometres along, ${dec(y)} high`}
               kind="b"
               label={`Point ${i + 1} of the flash`}

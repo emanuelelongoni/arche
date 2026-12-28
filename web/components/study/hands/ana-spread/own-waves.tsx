@@ -31,7 +31,7 @@ export default function OwnWaves() {
       <p>Draw a start with the five points. Then let the time run: every value moves to the right with the speed that it says.</p>
       <Choose names={GIVEN.map((s) => s.name)} at={GIVEN.findIndex((s) => s.f.join() === f.join())} on={(i) => put(GIVEN[i].f)} label="A start to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 310" className="art" role="img" aria-label={`The start, and the film at the time ${dec(t)}`}>
+        <svg ref={svg} viewBox="0 0 600 310" className="art" role="group" aria-label={`The start, and the film at the time ${dec(t)}`}>
           <path className="axis" d="M30 120H570M30 290H570" />
           <path className="pl-pale" d={through([[30, U(f[0])], ...f.map((v, i): [number, number] => [X(i), U(v)]), [570, U(f[4])]])} />
           {f.map((v, i) => (

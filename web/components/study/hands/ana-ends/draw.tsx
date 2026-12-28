@@ -38,5 +38,5 @@ export function Pull({ name, says, value, min, max, step, on }: { name: string; 
 /** A point that moves in one direction only: `along` "x" or "y". */
 export function One({ svg, along, x, y, v, lo, hi, step, to, kind, label, on }: { svg: RefObject<SVGSVGElement | null>; along: "x" | "y"; x: number; y: number; v: number; lo: number; hi: number; step: number; to: Scale; kind: "a" | "b"; label: string; on: (v: number) => void }) {
   const put = (n: number) => on(clamp(round(n, step), lo, hi));
-  return <Grip svg={svg} x={Number(x.toFixed(1))} y={Number(y.toFixed(1))} now={Number(v.toFixed(3))} kind={kind} label={label} move={(px, py) => put(to(along === "x" ? px : py))} nudge={(d) => put(v + d * step)} />;
+  return <Grip svg={svg} x={Number(x.toFixed(1))} y={Number(y.toFixed(1))} now={Number(v.toFixed(3))} min={lo} max={hi} kind={kind} label={label} move={(px, py) => put(to(along === "x" ? px : py))} nudge={(d) => put(v + d * step)} />;
 }

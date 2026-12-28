@@ -28,7 +28,7 @@ export default function OwnCharges() {
       <p>Equal charges on a segment push each other away. The two outer ones sit at the ends. Move the others.</p>
       <Choose names={["at equal distances", "the shadows of a circle", "let them go"]} at={way} on={(i) => put(WAYS[i](n))} label="Where the charges are" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 350" className="art" role="img" aria-label={`${n} charges on a segment`}>
+        <svg ref={svg} viewBox="0 0 600 350" className="art" role="group" aria-label={`${n} charges on a segment`}>
           <path className="axis" d={`M60 ${LINE}H540`} />
           <path className="guide" d={`M60 ${LINE}A240 240 0 0 1 540 ${LINE}`} />
           {x.map((v, i) => {

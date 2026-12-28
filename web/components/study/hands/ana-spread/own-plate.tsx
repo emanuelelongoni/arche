@@ -46,7 +46,7 @@ export default function OwnPlate() {
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.sides.join() === sides.join())} on={(i) => put(GIVEN[i].sides)} label="Four sides to begin with" />
       <div className="duo duo--even">
-        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`The plate. At the point it is ${dec(heat(s, sides), 1)} degrees`}>
+        <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label={`The plate. At the point it is ${dec(heat(s, sides), 1)} degrees`}>
           {CELLS.map(({ i, j, s: c }) => (
             <rect key={`${i}-${j}`} x={Number(X(i / N).toFixed(1))} y={Number(Y((j + 1) / N).toFixed(1))} width={L / N} height={L / N} shapeRendering="crispEdges" fill="var(--other)" fillOpacity={(0.06 + (0.8 * heat(c, sides)) / 100).toFixed(3)} />
           ))}
@@ -54,7 +54,7 @@ export default function OwnPlate() {
           <text x={432} y={236}>{sides[1]}</text>
           <text x={230} y={438}>{sides[2]}</text>
           <text x={26} y={236}>{sides[3]}</text>
-          <Grip svg={svg} x={Number(X(x).toFixed(1))} y={Number(Y(y).toFixed(1))} now={x} says={`${dec(x)} from the left, ${dec(y)} from below`} kind="a" label="The point that you watch" move={(px, py) => to(back(0, 1, 50, 50 + L)(px), back(0, 1, 50 + L, 50)(py))} nudge={(d, up) => to(x + (up ? 0 : d * 0.05), y + (up ? d * 0.05 : 0))} />
+          <Grip svg={svg} x={Number(X(x).toFixed(1))} y={Number(Y(y).toFixed(1))} now={x} min={0.05} max={0.95} says={`${dec(x)} from the left, ${dec(y)} from below`} kind="a" label="The point that you watch" move={(px, py) => to(back(0, 1, 50, 50 + L)(px), back(0, 1, 50 + L, 50)(py))} nudge={(d, up) => to(x + (up ? 0 : d * 0.05), y + (up ? d * 0.05 : 0))} />
         </svg>
         <Say tall="17em">
           <p className="big">{dec(heat(s, sides), 1)} degrees at your point.</p>

@@ -33,7 +33,7 @@ export default function OwnRoom() {
       <p>Pull at the bars: above, what is sung, and in the middle, how the room answers one click. Below stands what one hears.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.k.join() === k.join() && g.u.join() === u.join())} on={(i) => put({ k: GIVEN[i].k, u: GIVEN[i].u })} label="A room to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 344" className="art" role="img" aria-label={`Heard: ${heard.map(number).join(", ")}`}>
+        <svg ref={svg} viewBox="0 0 600 344" className="art" role="group" aria-label={`Heard: ${heard.map(number).join(", ")}`}>
           {rows.map((r) => (
             <g key={r.name}>
               <path className="axis" d={`M30 ${r.base}H570`} />

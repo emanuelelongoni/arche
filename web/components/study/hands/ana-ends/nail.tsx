@@ -30,7 +30,7 @@ export default function Nail() {
     <>
       <p>The nail on the left is moved by 1. Make the pull <i>ε</i> at the nail smaller, and move the place that you watch.</p>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 270" className="art" role="img" aria-label={`The place ${dec(x)} follows by ${dec(f)}`}>
+        <svg ref={svg} viewBox="0 0 600 270" className="art" role="group" aria-label={`The place ${dec(x)} follows by ${dec(f)}`}>
           <path className="axis" d="M30 230H570" />
           {/* close to the nail the curve falls fast, so there are more points */}
           <path className="pl-a" d={graph((s) => follows(eps, s ** 4), 0, 1, (s) => X(s ** 4), Y, 240)} />

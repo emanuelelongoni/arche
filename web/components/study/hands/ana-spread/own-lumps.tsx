@@ -39,7 +39,7 @@ export default function OwnLumps() {
       <p>Put heat into five points of a rod, or cold, which is less than nothing. Then wait.</p>
       <Choose names={GIVEN.map((s) => s.name)} at={GIVEN.findIndex((s) => s.lumps.join() === lumps.join())} on={(i) => put(GIVEN[i].lumps)} label="A start to begin with" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 330" className="art" role="img" aria-label={`The rod after the time ${dec(t)}`}>
+        <svg ref={svg} viewBox="0 0 600 330" className="art" role="group" aria-label={`The rod after the time ${dec(t)}`}>
           <path className="axis" d={`M30 ${H(0).toFixed(1)}H570`} />
           {lumps.map((v, i) => (
             <g key={i}>

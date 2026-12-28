@@ -31,7 +31,7 @@ export default function OwnRates() {
       <p>A stream is hidden, and you may ask for its price at a few rates. Choose the rates.</p>
       <Choose names={NAMES} at={rates.length - 1} on={(i) => put(GIVEN[i])} label="How many rates you may ask for" />
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 350" className="art" role="img" aria-label="Above, the price for every rate. Below, the payments">
+        <svg ref={svg} viewBox="0 0 600 350" className="art" role="group" aria-label="Above, the price for every rate. Below, the payments">
           <text x={570} y={16} data-end="">
             the price at each rate
           </text>

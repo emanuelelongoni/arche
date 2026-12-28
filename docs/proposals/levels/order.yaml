@@ -1071,6 +1071,7 @@ inside-surface/what-straight-path-when-shortest:
   riemannian/what-carrying-direction-round-loop: geo.riemannian.exponential uses geo.riemannian.parallel, and 1 more
 inside-surface/what-total-curvature-know:
   degree/how-often-map-cover-sphere: top.intersections.gauss-map uses top.intersections.sphere-count
+  flux/what-loop-surrounds: geo.surfaces.gauss-bonnet uses ana.forms.green
   inside-surface/how-bending-measured: geo.surfaces.gauss-bonnet uses geo.surfaces.curvature, and 1 more
 riemannian/what-carrying-direction-round-loop:
   contraction/when-law-change-fix-future: geo.riemannian.parallel uses ana.contract.gronwall
@@ -1149,6 +1150,7 @@ high-dim/what-slices-sections-look-like:
 packing/how-packing-bounded-from-above:
   averages/how-does-a-bent-map-move-volume: geo.packing.positive-polynomials uses ana.lebesgue.polar
   compact-groups/average-over-all: geo.packing.positive-polynomials uses top.haar.mean
+  flux/what-closed-surface-counts: geo.packing.positive-polynomials uses ana.forms.divergence
   orthogonal-polys/how-orthogonality-make-recursion: geo.packing.positive-polynomials uses ana.approx.orthogonal
   packing/which-lattices-best: geo.packing.delsarte uses nt.modforms.e8
 varieties-dict/what-variety:
@@ -1233,8 +1235,9 @@ phase-space/divide-by-symmetry:
   contraction/when-law-change-fix-future: geo.mechanics.poisson uses ana.contract.picard
 harmonic-forms/one-harmonic-form:
   averages/how-does-a-bent-map-move-volume: geo.manifolds.de-rham uses ana.lebesgue.change-of-variables
-  cohomology/what-can-integrals-differential-forms: geo.manifolds.de-rham uses ana.forms.poincare
+  currents/what-goes-round-wire: geo.manifolds.de-rham uses ana.forms.stokes
   exact/what-chasing-diagram-really-prove: geo.manifolds.de-rham uses mod.exact.five
+  flux/when-does-way-matter: geo.manifolds.de-rham uses ana.forms.poincare
   functions-enough/how-local-functions-added-up: geo.manifolds.de-rham uses geo.manifolds.partition
   homology/why-count-ignores-triangles: geo.manifolds.de-rham uses top.singular.excision
 harmonic-forms/complex-splits:
@@ -1286,6 +1289,7 @@ residues/why-integral-only-whole-numbers:
   compact-operators/what-can-known-about-operator: ana.fredholm.toeplitz uses ana.fredholm.atkinson
   compact-operators/what-index-count: ana.fredholm.toeplitz uses ana.fredholm.toeplitz-products
   continuity/why-no-value-skipped: ana.complex.rouche uses ana.cont.intermediate
+  flux/when-does-way-matter: ana.forms.winding uses ana.forms.poincare
   holomorphic/how-rigid-such-function: ana.complex.argument uses ana.complex.identity
   loops-first/how-one-measure-angle-along: ana.forms.winding uses top.loops.path-lifting, and 1 more
   residues/what-happens-near-hole: ana.complex.argument uses ana.complex.residue
@@ -1502,6 +1506,7 @@ heat-wave/what-charge-want:
 distributions/what-one-point-source-solve:
   averages/how-does-a-bent-map-move-volume: ana.distributions.fundamental uses ana.lebesgue.polar, and 1 more
   distributions/what-distribution: ana.distributions.weyl uses ana.distributions.smoothing
+  flux/what-closed-surface-counts: ana.distributions.fundamental uses ana.forms.divergence
   heat-wave/what-boundary-know-about-inside: ana.distributions.weyl uses ana.pde.mean-value
   limit-integral/what-three-theorems: ana.distributions.principal-value uses ana.measure.dominated
 distributions/what-weak-derivative-worth:
@@ -1839,6 +1844,7 @@ rare/what-rare-event-look-like:
   entropy/what-does-wrong-belief-cost: prob.entropy.sanov uses prob.entropy.types
 rare/how-rate-move-through-map:
   derivative-first/what-sign-say: prob.deviations.gaertner uses ana.deriv.convex
+  jitter/how-leave-valley: prob.deviations.contraction uses prob.deviations.principle, and 1 more
   rare/how-fast-chances-coin-decay: prob.deviations.gaertner uses prob.deviations.legendre
 brownian/such-motion-exist:
   limit-integral/how-close-almost-everywhere-everywhere: prob.brownian.construction uses ana.measure.borel-cantelli, and 1 more
@@ -1860,6 +1866,7 @@ jumps/what-independent-increments:
   averages-settle/when-averages-never-settle: prob.processes.renewal uses prob.martingales.strong-law
   exponential/how-linear-law-change-solved: prob.processes.markov uses ana.ode.exponential
   limit-integral/what-three-theorems: prob.processes.renewal uses ana.measure.fatou
+  nucleus/how-chance-keep-time: prob.processes.increments uses prob.processes.poisson
 jumps/how-long-queue:
   jumps/what-independent-increments: prob.processes.queue uses prob.processes.increments
 gaussian-vectors/what-characterises:
@@ -1949,7 +1956,7 @@ driven-by-noise/heat-as-average:
 interval/what-period-three-imply:
   continuity/why-no-value-skipped: top.dynamics.period-three uses ana.cont.intermediate
 plane-flow/where-bounded-solution-end-up:
-  cohomology/what-can-integrals-differential-forms: ana.plane-flows.inside uses ana.forms.winding, and 1 more
+  currents/what-goes-round-wire: ana.plane-flows.inside uses ana.forms.winding, and 1 more
 entropy-dyn/how-fast-orbits-separate:
   banach/there-enough-continuous-linear-measurements: ana.ergodic.entropy uses ana.measure.projection
   compact/how-local-facts-become-finite: top.dynamics.entropy uses top.compact.heine-cantor
@@ -1987,6 +1994,10 @@ finite-pieces/best-up-to-factor:
   contraction/why-has-contraction-fixed-point: ana.hilbert.lax-milgram uses ana.contract.banach
 finite-pieces/how-error-falls-with-mesh:
   distributions/what-distribution: ana.sobolev.interior-regularity uses ana.distributions.smoothing
+turning/why-wheel-not-fall:
+  contraction/when-law-change-fix-future: geo.mechanics.rigid uses ana.contract.picard
+turning/why-book-tumble:
+  contraction/when-law-change-fix-future: geo.mechanics.rigid uses ana.contract.picard
 action/what-equation-euler-lagrange-say:
   best-function/there-best-one-at-all: ana.variations.brachistochrone uses ana.variations.convex
   best-function/what-equation-must-best-function: ana.variations.euler-lagrange uses ana.variations.lemma
@@ -2004,6 +2015,106 @@ conserved/why-symmetry-conserve-something:
 conserved/how-coupled-things-oscillate:
   contraction/when-law-change-fix-future: geo.mechanics.rigid uses ana.contract.picard
   function-limits/can-polynomials-imitate-every-function: geo.mechanics.oscillators uses top.compact.stone-weierstrass
+slow-change/which-coordinates:
+  contraction/when-law-change-fix-future: geo.mechanics.poisson uses ana.contract.picard
+  implicit/when-equation-solvable: geo.mechanics.hamilton uses ana.contract.implicit-function
+  symplectic/what-symplectic-matrices-preserve: geo.mechanics.symplectic-determinant uses geo.mechanics.eigenvalues
+slow-change/what-shortened-thread-keep:
+  derivative-first/what-sign-say: ana.rates.swing uses ana.deriv.sign
+many-parts/row-of-beads:
+  best-function/what-equation-must-best-function: ana.variations.euler-lagrange uses ana.variations.lemma
+  function-limits/can-polynomials-imitate-every-function: geo.mechanics.oscillators uses top.compact.stone-weierstrass
+  riemann-integral/why-area-slope-inverse-each: ana.pde.wave uses ana.integral.fundamental-one
+travelling/what-pulse-do-at-end:
+  riemann-integral/why-area-slope-inverse-each: ana.pde.wave uses ana.integral.fundamental-one
+travelling/how-fast-is-heap:
+  holomorphic/how-rigid-such-function: ana.asymptotics.stationary-phase uses ana.complex.identity
+  riemann-integral/what-can-calculated: ana.asymptotics.stationary-phase uses ana.integral.gaussian
+travelling/which-notes:
+  fourier-series/why-coefficients-determine-function: ana.pde.eigenvalues uses ana.fourier.unique
+rays/why-shortest-time:
+  best-function/what-equation-must-best-function: ana.variations.euler-lagrange uses ana.variations.lemma
+interference/what-sunglasses-know:
+  rotations/why-must-full-turn-sometimes: geo.quaternions.hopf uses geo.quaternions.rotation
+still-charges/what-pull-look-like:
+  averages/how-does-a-bent-map-move-volume: ana.distributions.fundamental uses ana.lebesgue.polar
+  flux/what-closed-surface-counts: ana.distributions.fundamental uses ana.forms.divergence, and 1 more
+  riemann-integral/why-area-slope-inverse-each: ana.flux.shell uses ana.integral.fundamental-one
+still-charges/why-safe-in-car:
+  heat-wave/what-boundary-know-about-inside: ana.pde.maximum uses ana.pde.mean-value
+currents/what-goes-round-wire:
+  cohomology/what-can-integrals-differential-forms: ana.forms.winding uses ana.forms.homotopy
+  flux/when-does-way-matter: ana.forms.winding uses ana.forms.poincare
+  loops-first/how-one-measure-angle-along: ana.forms.winding uses top.loops.path-lifting
+  riemann-integral/why-area-slope-inverse-each: ana.forms.stokes uses ana.integral.fundamental-two
+currents/why-circles:
+  derivative-first/what-sign-say: ana.rates.swing uses ana.deriv.sign
+currents/how-magnet-make-current:
+  riemann-integral/why-area-slope-inverse-each: ana.forms.stokes uses ana.integral.fundamental-two
+what-maxwell-added/what-one-term-saves:
+  flux/when-does-way-matter: ana.forms.maxwell uses ana.forms.poincare
+  moving-fields/why-potentials: ana.forms.maxwell uses ana.forms.connection
+what-maxwell-added/why-light:
+  flux/when-does-way-matter: ana.forms.maxwell uses ana.forms.poincare
+  moving-fields/why-potentials: ana.forms.maxwell uses ana.forms.connection
+  riemann-integral/why-area-slope-inverse-each: ana.pde.wave uses ana.integral.fundamental-one
+what-maxwell-added/where-energy-goes:
+  riemann-integral/why-area-slope-inverse-each: ana.flux.work uses ana.integral.fundamental-one
+matter-answers/what-atom-do-with-wave:
+  exponential/what-equation-many-derivatives-ask: ana.rates.push-damped uses ana.ode.constant-coefficients
+matter-answers/how-far-into-metal:
+  limit-integral/what-three-theorems: ana.pde.heat-kernel uses ana.measure.dominated
+  riemann-integral/what-can-calculated: ana.pde.heat-kernel uses ana.integral.gaussian
+matter-answers/why-delay-means-colour:
+  continuation/what-functions-with-given-zeros: ana.hardy.boundary uses ana.conformal.star
+  limit-integral/what-three-theorems: ana.hardy.boundary uses ana.measure.fatou
+  zeros/how-function-disc-factor: ana.hardy.boundary uses ana.hardy.poisson
+  zeros/how-many-zeros-can-bounded: ana.hardy.boundary uses ana.hardy.blaschke
+shaken-charge/what-late-news-do:
+  riemann-integral/why-area-slope-inverse-each: ana.pde.wave uses ana.integral.fundamental-one
+shaken-charge/how-much-light:
+  rank/why-row-rank-column-rank: phys.observers.pi uses lin.rank.row-is-column
+  who-decides-second/what-fixed-by-agreement: phys.observers.pi uses phys.observers.units
+shaken-charge/why-sky-blue:
+  rank/why-row-rank-column-rank: phys.observers.pi uses lin.rank.row-is-column
+  who-decides-second/what-fixed-by-agreement: phys.observers.pi uses phys.observers.units
+circuits/why-lamp-fade:
+  derivative-first/what-rules: ana.rates.memory uses ana.deriv.leibniz
+  derivative-first/what-sign-say: ana.rates.memory uses ana.deriv.sign
+  riemann-integral/why-area-slope-inverse-each: ana.rates.memory uses ana.integral.fundamental-one
+circuits/how-radio-choose:
+  exponential/what-equation-many-derivatives-ask: ana.rates.push-damped uses ana.ode.constant-coefficients
+circuits/how-current-divide:
+  graphs-first/how-many-skeletons: comb.spectra.resistance uses comb.graphs.matrix-tree
+  spectra/how-well-graph-connected: comb.spectra.rayleigh uses comb.spectra.laplace, and 1 more
+relativity/why-velocities-not-add:
+  gl/what-transvections-generate: geo.spacetime.lorentz uses grp.linear.transvections-generate
+  rotations/why-must-full-turn-sometimes: geo.spacetime.lorentz uses geo.quaternions.rotation
+relativity/what-four-vectors-circles-spinors:
+  annihilate/why-operator-satisfy-own-polynomial: geo.inversion.moebius uses lin.charpoly.cayley-hamilton
+  clifford/how-sign-rule-make-rotations: ring.clifford.spin uses ring.clifford.universal
+  coverings/where-coverings-come-from: ring.clifford.spin uses top.coverings.free-quotient
+  dimension/how-two-subspaces-meet: lin.forms.inertia uses lin.dimension.grassmann
+  form-symmetries/how-many-mirrors-symmetry-need: ring.clifford.spin uses lin.second.reflections
+  homs/dividing-out-the-kernel: grp.linear.su2-covers-so3 uses grp.homs.first-isomorphism
+  rotations/which-finite-groups-turn-sphere: grp.linear.su2-covers-so3 uses grp.linear.euler-rotation-theorem
+gauge/what-parallel-transport-measure:
+  contraction/when-law-change-fix-future: ana.forms.curvature uses ana.contract.dependence, and 1 more
+  moving-fields/why-potentials: ana.forms.curvature uses ana.forms.connection, and 1 more
+  riemannian/what-carrying-direction-round-loop: geo.riemannian.curvature uses geo.riemannian.connection, and 1 more
+rest-energy/what-collisions-keep-fast:
+  gl/what-transvections-generate: geo.spacetime.lorentz uses grp.linear.transvections-generate
+  rotations/why-must-full-turn-sometimes: geo.spacetime.lorentz uses geo.quaternions.rotation
+moving-fields/one-field:
+  moving-fields/why-potentials: ana.forms.maxwell uses ana.forms.connection
+falling-geometry/how-straight-be-orbit:
+  inside-surface/what-straight-path-when-shortest: geo.riemannian.geodesics uses geo.riemannian.exponential
+  riemannian/what-carrying-direction-round-loop: geo.riemannian.geodesics uses geo.riemannian.parallel
+falling-geometry/what-tides-know:
+  riemannian/what-carrying-direction-round-loop: geo.riemannian.curvature uses geo.riemannian.connection, and 1 more
+ripples/why-pitch-rise:
+  rank/why-row-rank-column-rank: phys.observers.pi uses lin.rank.row-is-column
+  who-decides-second/what-fixed-by-agreement: phys.observers.pi uses phys.observers.units
 measurement/what-states-observables:
   evolution/why-unitary-motions-come-from: ana.unbounded.spectral uses ana.semigroups.stone
   inequalities-ana/how-product-sums-bounded: ana.quantum.uncertainty uses ana.ineq.cauchy-schwarz
@@ -2020,8 +2131,56 @@ entangled/what-entanglement:
   spectral/what-square-root-positive-operator: ana.quantum.kraus uses lin.spectral.positive, and 1 more
   spectral/which-complex-operators-have-orthonormal: ana.quantum.schmidt uses lin.channels.spectral
   svd/which-axes-map-prefer: ana.quantum.schmidt uses lin.svd.existence
+entangled/what-can-done-with-shared:
+  interference/what-sunglasses-know: ana.quantum.no-cloning uses ana.quantum.eg-qubit
 spin/what-quaternions-know-about-rotation:
   clifford/how-sign-rule-make-rotations: ring.clifford.exceptional uses ring.clifford.graded, and 1 more
+wave-in-box/how-wave-spread:
+  holomorphic/how-rigid-such-function: ana.asymptotics.stationary-phase uses ana.complex.identity
+  riemann-integral/what-can-calculated: ana.asymptotics.stationary-phase uses ana.integral.gaussian
+states-move/why-one-generator:
+  evolution/what-exponential-unbounded-operator: ana.semigroups.stone uses ana.semigroups.dissipative
+states-move/how-means-move:
+  contraction/when-law-change-fix-future: geo.mechanics.poisson uses ana.contract.picard
+states-move/what-spin-do-in-field:
+  homs/dividing-out-the-kernel: grp.linear.su2-covers-so3 uses grp.homs.first-isomorphism
+  rotations/which-finite-groups-turn-sphere: grp.linear.su2-covers-so3 uses grp.linear.euler-rotation-theorem
+  rotations/why-must-full-turn-sometimes: geo.quaternions.rotation uses geo.quaternions.algebra
+shapes-of-atoms/why-hydrogen:
+  fourier-transform/how-function-recovered-from-transform: ana.unbounded.hydrogen uses ana.transform.inversion
+  measurement/why-matter-not-collapse: ana.unbounded.hydrogen uses ana.unbounded.hardy
+  spectral-ana/what-self-adjoint-operator-when: ana.unbounded.hydrogen uses ana.unbounded.self-adjoint
+shapes-of-atoms/how-turnings-add:
+  canonical/how-factors-polynomial-split-space: ring.lie.sl2-reducible uses lin.operator.primary
+  shapes-of-atoms/why-whole-numbers-of-turning: ring.lie.clebsch-gordan uses ring.lie.sl2, and 1 more
+same-things/what-swap-do:
+  determinant/why-there-only-one-alternating: lin.exterior.power uses lin.exterior.characterised
+nearly/what-magnet-do-to-lines:
+  lie-solvable/how-semisimplicity-tested: ring.lie-representations.highest uses ring.lie-representations.weyl
+  lie-solvable/what-nilpotent-operators-share: ring.lie-representations.highest uses ring.lie.engel
+  polynomial-groups/fixed-flag: ring.lie-representations.highest uses ring.lie.lie
+  sl2/what-representations: ring.lie-representations.highest uses ring.lie.sl2
+nearly/when-wave-like-ray:
+  holomorphic/when-does-a-round-trip-cost-nothing: ana.asymptotics.airy uses ana.complex.goursat
+  limit-integral/what-three-theorems: ana.asymptotics.airy uses ana.measure.dominated
+  riemann-integral/what-can-calculated: ana.asymptotics.airy uses ana.integral.gaussian
+atom-and-light/how-atom-swing:
+  homs/dividing-out-the-kernel: grp.linear.su2-covers-so3 uses grp.homs.first-isomorphism
+  rotations/which-finite-groups-turn-sphere: grp.linear.su2-covers-so3 uses grp.linear.euler-rotation-theorem
+atom-and-light/how-light-cool:
+  derivative-first/what-rules: ana.rates.memory uses ana.deriv.leibniz
+  derivative-first/what-sign-say: ana.rates.memory uses ana.deriv.sign
+  riemann-integral/why-area-slope-inverse-each: ana.rates.memory uses ana.integral.fundamental-one
+everyday-world/what-part-know:
+  spectral/which-complex-operators-have-orthonormal: ana.quantum.schmidt uses lin.channels.spectral
+  svd/which-axes-map-prefer: ana.quantum.schmidt uses lin.svd.existence
+everyday-world/how-environment-look:
+  spectral/what-square-root-positive-operator: ana.quantum.kraus uses lin.spectral.positive
+all-paths/how-steps-become-paths:
+  evolution/what-these-motions-long-run: ana.semigroups.products uses ana.semigroups.chernoff
+all-paths/where-one-path-return:
+  holomorphic/how-rigid-such-function: ana.asymptotics.stationary-phase uses ana.complex.identity
+  riemann-integral/what-can-calculated: ana.asymptotics.stationary-phase uses ana.integral.gaussian
 heat/why-everything-come-back-yet:
   chains/which-goal-comes-first: prob.chains.kac uses prob.chains.harmonic
   entropy/how-uncertainty-measured: prob.entropy.second-law uses prob.codes.divergence
@@ -2030,17 +2189,164 @@ heat/why-everything-come-back-yet:
 heat/what-temperature:
   continuity/what-closed-interval-give: prob.ising.curie-weiss uses ana.cont.extreme
   entropy/how-uncertainty-measured: prob.entropy.gibbs uses prob.codes.divergence
-relativity/why-velocities-not-add:
-  gl/what-transvections-generate: geo.spacetime.lorentz uses grp.linear.transvections-generate
-  rotations/why-must-full-turn-sometimes: geo.spacetime.lorentz uses geo.quaternions.rotation
-relativity/what-four-vectors-circles-spinors:
-  annihilate/why-operator-satisfy-own-polynomial: geo.inversion.moebius uses lin.charpoly.cayley-hamilton
+  jitter/how-leave-valley: prob.deviations.varadhan uses prob.deviations.principle
+engines/what-entropy-of-state:
+  riemann-integral/why-area-slope-inverse-each: ana.flux.work uses ana.integral.fundamental-one
+counting-states/why-exponential:
+  entropy/how-uncertainty-measured: prob.entropy.gibbs uses prob.codes.divergence
+  rare/what-rare-event-look-like: prob.deviations.gibbs uses prob.deviations.projection
+counting-states/what-one-sum-know:
+  jitter/how-leave-valley: prob.deviations.varadhan uses prob.deviations.principle
+jitter/why-same-kicks-slow:
+  fair-games/what-if-read-backwards: prob.processes.ito uses prob.martingales.doob
+  limit-integral/what-fills-gaps-between-functions: prob.processes.ito uses ana.measure.lp
+  limit-integral/what-three-theorems: prob.processes.ito uses ana.measure.dominated
+gas-forget/where-arrow-enter:
+  chains/which-goal-comes-first: prob.chains.kac uses prob.chains.harmonic
+  entropy/how-uncertainty-measured: prob.entropy.second-law uses prob.codes.divergence
+  positive-matrices/when-chain-settle: prob.chains.kac uses lin.positive.stationary
+gas-forget/why-air-sticky:
+  rank/why-row-rank-column-rank: phys.observers.pi uses lin.rank.row-is-column
+  who-decides-second/what-fixed-by-agreement: phys.observers.pi uses phys.observers.units
+about-to-change/what-all-magnets-share:
+  about-to-change/why-dimension-count: prob.ising.phase-transition uses prob.ising.peierls
+  continuity/what-closed-interval-give: prob.ising.curie-weiss uses ana.cont.extreme
+  spins/which-inequalities-order-spins: prob.ising.phase-transition uses prob.ising.griffiths
+  spins/why-there-transition-plane: prob.ising.phase-transition uses prob.ising.high-temperature
+about-to-change/what-stepping-back-do:
+  invariant/which-triangles-can-reached: prob.ising.one-dimension uses lin.charpoly.trace-sum
+  spins/why-there-transition-plane: prob.ising.duality uses prob.ising.expansion, and 1 more
+  thresholds/when-water-get-through: prob.ising.duality uses prob.percolation.contours
+about-to-change/why-dimension-count:
+  thresholds/when-water-get-through: prob.ising.peierls uses prob.percolation.contours
+flowing/where-push-come-from:
+  averages/how-does-a-bent-map-move-volume: ana.forms.divergence uses ana.lebesgue.polar
+flowing/what-smoke-ring-keep:
+  riemann-integral/why-area-slope-inverse-each: ana.forms.stokes uses ana.integral.fundamental-two
+flowing/what-hold-wing:
+  conformal/when-families-functions-have-limits: ana.conformal.riemann uses ana.conformal.injective
+  holomorphic/where-can-it-be-largest: ana.conformal.riemann uses ana.complex.disc-automorphisms
+  residues/how-integral-count-zeros: ana.conformal.riemann uses ana.conformal.hurwitz
+flowing/what-sticky-water-do:
+  rank/why-row-rank-column-rank: phys.observers.pi uses lin.rank.row-is-column
+  who-decides-second/what-fixed-by-agreement: phys.observers.pi uses phys.observers.units
+unsteady/which-number-decide:
+  rank/why-row-rank-column-rank: phys.observers.pi uses lin.rank.row-is-column
+  who-decides-second/what-fixed-by-agreement: phys.observers.pi uses phys.observers.units
+unsteady/what-hydraulic-jump:
+  implicit/what-invertible-derivative-give: ana.pde.burgers uses ana.contract.inverse-function
+  limit-integral/may-one-integrate-either-order: ana.conservation.jump uses ana.measure.fubini
+unsteady/how-whirls-hand-down:
+  line-gaps/what-missing-between-fractions: phys.observers.scale-free uses ana.line.dense
+yielding/why-long-ruler-sag:
+  rank/why-row-rank-column-rank: phys.observers.pi uses lin.rank.row-is-column
+  who-decides-second/what-fixed-by-agreement: phys.observers.pi uses phys.observers.units
+yielding/what-earthquake-tell:
+  riemann-integral/why-area-slope-inverse-each: ana.pde.wave uses ana.integral.fundamental-one
+seeing-crystals/which-grids:
+  determinant/what-without-division: grp.linear.crystallographic-restriction uses grp.linear.determinant-laws
+  rotations/must-pattern-repeat: grp.linear.crystallographic-restriction uses grp.linear.o2-rotations-and-reflections
+  rotations/which-finite-groups-turn-sphere: grp.linear.crystallographic-restriction uses grp.linear.euler-rotation-theorem
+seeing-crystals/how-crystal-tremble:
+  duality-ab/what-orthogonality-relations-for: ana.finfourier.circulant uses ana.finfourier.characters-basis
+  function-limits/can-polynomials-imitate-every-function: geo.mechanics.oscillators uses top.compact.stone-weierstrass
+copper-and-glass/what-periodic-field-do:
+  duality-ab/what-orthogonality-relations-for: ana.finfourier.circulant uses ana.finfourier.characters-basis
+little-magnets/why-spins-agree:
+  continuity/what-closed-interval-give: prob.ising.curie-weiss uses ana.cont.extreme
+little-magnets/how-order-travel:
+  function-limits/can-polynomials-imitate-every-function: geo.mechanics.oscillators uses top.compact.stone-weierstrass
+for-ever/why-flux-in-steps:
+  loops-first/how-one-measure-angle-along: top.turns.circle-integers uses top.loops.lifting
+hall-numbers/what-field-do-to-plane:
+  derivative-first/what-sign-say: ana.rates.swing uses ana.deriv.sign
+hall-numbers/where-whole-number:
+  bundles/what-clutching-map-glue: top.bundles.line-classes uses top.bundles.homotopy
+  exact/what-chasing-diagram-really-prove: top.bundles.line-classes uses mod.exact.five
+  homology/why-count-ignores-triangles: top.bundles.line-classes uses top.singular.excision
+hall-numbers/what-edge-must-do:
+  bundles/what-clutching-map-glue: top.bundles.clutching uses top.bundles.cocycles
+among-many/how-count-without-names:
+  determinant/why-there-only-one-alternating: lin.exterior.power uses lin.exterior.characterised
+soft/why-disorder-pull:
+  limit-integral/what-if-one-cuts-the-values: prob.deviations.cramer uses ana.measure.monotone
+  limit-integral/what-three-theorems: prob.deviations.cramer uses ana.measure.dominated
+  rare/how-fast-chances-coin-decay: prob.deviations.cramer uses prob.deviations.rate
+living/how-far-diffuse:
+  brownian/such-motion-exist: prob.brownian.scaling uses prob.brownian.gaussian
+nucleus/why-iron:
+  rank/why-row-rank-column-rank: phys.observers.pi uses lin.rank.row-is-column
+  who-decides-second/what-fixed-by-agreement: phys.observers.pi uses phys.observers.units
+nucleus/how-chance-keep-time:
+  derivative-first/what-rules: ana.rates.one-way uses ana.deriv.mean-value
+  derivative-first/what-sign-say: ana.rates.one-way uses ana.deriv.sign
+  numbers/filling-the-gaps: ana.rates.one-way uses ana.line.monotone
+families/why-eightfold:
+  sl2/what-representations: ring.lie-representations.sl-three uses ring.lie.clebsch-gordan
+  weights/what-happens-for-three-by: ring.lie-representations.sl-three uses ring.lie-representations.highest
+what-is-particle/why-first-order:
   clifford/how-sign-rule-make-rotations: ring.clifford.spin uses ring.clifford.universal
   coverings/where-coverings-come-from: ring.clifford.spin uses top.coverings.free-quotient
-  dimension/how-two-subspaces-meet: lin.forms.inertia uses lin.dimension.grassmann
   form-symmetries/how-many-mirrors-symmetry-need: ring.clifford.spin uses lin.second.reflections
-  homs/dividing-out-the-kernel: grp.linear.su2-covers-so3 uses grp.homs.first-isomorphism
-  rotations/which-finite-groups-turn-sphere: grp.linear.su2-covers-so3 uses grp.linear.euler-rotation-theorem
-gauge/what-parallel-transport-measure:
-  contraction/when-law-change-fix-future: geo.riemannian.parallel uses ana.contract.gronwall
-  riemannian/what-carrying-direction-round-loop: geo.riemannian.curvature uses geo.riemannian.connection, and 1 more
+pictures/why-pairs:
+  concentration/what-large-random-matrix-look: prob.gaussian.isserlis-graph uses prob.concentration.wigner-moments
+  euler/why-count-not-depend-on: prob.gaussian.isserlis-graph uses comb.graphs.genus
+  gaussian-vectors/what-characterises: prob.gaussian.wick uses prob.gaussian.vector
+  series-memory/what-last-step-tells: prob.gaussian.isserlis-graph uses comb.count.catalan
+infinite-answers/what-cut-off-hide:
+  riemann-integral/how-sum-compared-with-integral: ana.gamma.euler-maclaurin uses ana.gamma.bernoulli
+  riemann-integral/what-can-calculated: ana.gamma.euler-maclaurin uses ana.integral.parts
+infinite-answers/why-strength-run:
+  derivative-first/what-rules: ana.rates.travel-time uses ana.deriv.chain
+  derivative-first/what-sign-say: ana.rates.travel-time uses ana.deriv.sign
+  riemann-integral/why-area-slope-inverse-each: ana.rates.travel-time uses ana.integral.fundamental-one
+heavy-carriers/what-if-frames-everywhere:
+  contraction/when-law-change-fix-future: ana.forms.curvature uses ana.contract.dependence
+stars/why-star-not-fall:
+  flux/what-closed-surface-counts: ana.flux.shell uses ana.forms.divergence
+  riemann-integral/why-area-slope-inverse-each: ana.flux.shell uses ana.integral.fundamental-one
+stars/why-big-stars-die-young:
+  rank/why-row-rank-column-rank: phys.observers.pi uses lin.rank.row-is-column
+  who-decides-second/what-fixed-by-agreement: phys.observers.pi uses phys.observers.units
+galaxies/what-weigh-by-turning:
+  flux/what-closed-surface-counts: ana.flux.shell uses ana.forms.divergence
+  riemann-integral/why-area-slope-inverse-each: ana.flux.shell uses ana.integral.fundamental-one
+expanding/what-filling-decide:
+  derivative-first/what-rules: ana.rates.travel-time uses ana.deriv.chain
+  derivative-first/what-sign-say: ana.rates.travel-time uses ana.deriv.sign
+  riemann-integral/why-area-slope-inverse-each: ana.rates.travel-time uses ana.integral.fundamental-one
+gas-of-charges/how-gas-ring:
+  derivative-first/what-sign-say: ana.rates.swing uses ana.deriv.sign
+gas-of-charges/why-lines-frozen:
+  flux/when-does-way-matter: ana.forms.vector-fields uses ana.forms.poincare
+warm-earth/what-blanket-do:
+  derivative-first/what-rules: ana.rates.memory uses ana.deriv.leibniz
+  derivative-first/what-sign-say: ana.rates.memory uses ana.deriv.sign
+  riemann-integral/why-area-slope-inverse-each: ana.rates.memory uses ana.integral.fundamental-one
+warm-earth/how-slow-ocean:
+  derivative-first/what-rules: ana.rates.memory uses ana.deriv.leibniz
+  derivative-first/what-sign-say: ana.rates.memory uses ana.deriv.sign
+  riemann-integral/why-area-slope-inverse-each: ana.rates.memory uses ana.integral.fundamental-one
+wind/how-far-forecast:
+  derivative-first/what-rules: ana.rates.memory uses ana.deriv.leibniz
+  derivative-first/what-sign-say: ana.rates.memory uses ana.deriv.sign
+  riemann-integral/why-area-slope-inverse-each: ana.rates.memory uses ana.integral.fundamental-one
+how-sure/what-spread-tell:
+  bell/what-convergence-laws-mean: prob.limits.clt uses prob.limits.levy
+  limit-integral/what-three-theorems: prob.limits.clt uses ana.measure.dominated
+how-sure/how-errors-travel:
+  operators/maps-as-points: ana.linearise.chain uses ana.operators.space
+how-sure/when-surprise:
+  measure/what-length-for-complicated-set: prob.statistics.neyman-pearson uses ana.measure.continuity
+weak-signal/what-knowing-pitch-give:
+  banach/there-enough-continuous-linear-measurements: ana.hilbert.orthonormal uses ana.measure.projection
+  nearest/what-gram-schmidt-s-procedure: ana.hilbert.orthonormal uses lin.spectral.orthonormal-basis
+weak-signal/how-often-look:
+  fourier-series/why-coefficients-determine-function: ana.transform.sampling uses ana.fourier.parseval
+  fourier-transform/how-function-recovered-from-transform: ana.transform.sampling uses ana.transform.plancherel
+  limit-integral/may-one-integrate-either-order: ana.wavelets.aliasing uses ana.measure.fubini
+believing-computers/how-chance-calculate:
+  chains/how-often-is-it-there: prob.chains.metropolis uses prob.chains.kac
+  positive-matrices/when-chain-settle: prob.chains.metropolis uses lin.positive.detailed-balance, and 1 more
+who-decides-second/what-fixed-by-agreement:
+  rank/why-row-rank-column-rank: phys.observers.one-constant uses lin.rank.row-is-column

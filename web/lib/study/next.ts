@@ -166,6 +166,9 @@ export function rests(d: Placing, log: Logged[]): (Rest | null)[] {
   return own.map((ls, i) => restOf(ls.map((l) => ({ answer: ANSWER[l.result], at: l.at })), above[i]));
 }
 
+/** Their own word about one reading counts as so many answers. With one, "I know this" changed nothing for somebody who had begun nothing. */
+const WORD = 3;
+
 export function evidence(d: Placing, log: Logged[], s: Said, now = Date.now()): Evidence[] {
   const out: Evidence[] = [];
   const answers = byReading(d, log);
@@ -185,13 +188,16 @@ export function evidence(d: Placing, log: Logged[], s: Said, now = Date.now()): 
       const q = r.questions.find((x) => x.id === l.drill);
       out.push({ of, answer: ANSWER[l.result], guess: q?.guess ?? 0.25, hard: q?.hard, weight: (l.by === "next" ? 1 : ON_ITS_PAGE) * there, ...after(l.at) });
     }
-    if (says) out.push({ of, answer: says.has ? "right" : "unsure", guess: 0.12, ...after(says.at) });
+    if (says) out.push({ of, answer: says.has ? "right" : "unsure", guess: 0.12, weight: WORD, ...after(says.at) });
   });
   return out;
 }
 
-/** How far they said they have come in each subject. */
-export const farOf = (d: Placing, s: Said) => d.subjects.map(({ id }) => s.far?.[id] ?? (id === "groups" ? s.from : null));
+/**
+ * How far they said they have come in each subject. The form shows "Nothing yet" until one changes it, so a subject left as
+ * it was is one in which nothing was begun.
+ */
+export const farOf = (d: Placing, s: Said) => d.subjects.map(({ id }) => s.far?.[id] ?? (id === "groups" ? s.from : null) ?? (s.far ? 0 : null));
 /** Whether they were asked anything yet. */
 export const asked = (s: Said) => s.far !== null || s.from !== null;
 export const beliefOf = (d: Placing, log: Logged[], s: Said, now = Date.now(), many?: number): Belief => believe(d.readings, farOf(d, s), evidence(d, log, s, now), many);
@@ -299,10 +305,7 @@ export function choose(d: NextData, b: Belief, log: Logged[], s: Said, now: numb
 
 /** So much must speak for a reading before something is built on it that is not on the way through the plan. */
 const FIRM = 0.7;
-/**
- * For a step off the way it must be more. `held` is counted in 1200 drawn sets and can miss by 0.04, and for the first
- * reading of a subject somebody who has not begun there stands at 0.67. With 0.7 chance decided what a beginner saw.
- */
+/** For a step off the way it must be more, and the reader must have shown it: see `shown`. */
 const SURE = 0.75;
 /** What a proof stands on: places of readings, and the number of statements that no placed reading shows. */
 export interface Rests {
@@ -346,19 +349,30 @@ function lot(id: string, day: number) {
   return ((h ^ (h >>> 13)) >>> 0) / 4294967296;
 }
 /**
- * One step deeper, or into another subject: from readings the reader firmly has, rather from those they were at
- * lately or that lie on the way to their aim. Among equals the day decides, so that all of them have their turn.
+ * What the reader has given a sign of having: a good answer about it or about something that stands on it, or their word,
+ * about the reading or about having come some way in its subject.
+ */
+function shown(d: NextData, log: Logged[], s: Said): Set<number> {
+  const good = log.flatMap((l) => (l.result === "right" ? [readingOf(d, l.drill)] : [])).filter((i) => i >= 0);
+  const far = farOf(d, s);
+  return below(d, [...good, ...d.readings.flatMap((r, i) => (s.says[r.id]?.has || far[r.tree] ? [i] : []))]);
+}
+/**
+ * One step deeper, or into another subject: from readings the reader firmly has and has given a sign of having, rather
+ * from those they were at lately or that lie on the way to their aim. Among equals the day decides, so that all of them
+ * have their turn.
  */
 export function further(d: NextData, b: Belief, log: Logged[], s: Said, now: number, kind: Further["kind"]): Further | null {
   const way = s.goal ? wayTo(d, s.goal) : null;
   const lately = new Set(log.slice(-12).filter((l) => l.result !== "wrong").map((l) => readingOf(d, l.drill)));
   const day = Math.floor((now - new Date(now).getTimezoneOffset() * 60_000) / DAY);
+  const signs = shown(d, log, s);
   let best: Further | null = null;
   let most = 0;
   for (const f of d.further) {
     if (f.kind !== kind || s.says[f.id]?.has || (s.later[f.id] ?? 0) > now || f.needs.some((n) => s.lacks.includes(n))) continue;
     const firm = Math.min(...f.from.map((i) => b.held[i]));
-    if (firm < SURE) continue;
+    if (firm < SURE || !f.from.every((i) => signs.has(i))) continue;
     const worth = firm * (f.from.some((i) => lately.has(i)) ? 1.3 : 1) * (way && f.from.some((i) => way.has(i)) ? 1.3 : 1) * (0.6 + 0.8 * lot(f.id, day));
     if (worth > most) [best, most] = [f, worth];
   }

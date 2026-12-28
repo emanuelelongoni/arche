@@ -42,7 +42,7 @@ Every drill carries `marks`. The reader never sees them. They are there so that 
 | `needs` | What it asks for, in the question, the notes or the explanation, beyond what its owner assumes: names from [background.yaml](background.yaml). |
 | `world` | Where it is set: `S3`, `Z/n`, `GL2`, … |
 | `capability`, `about` | Which of the seven capabilities, and which atoms. |
-| `belief` | The wrong belief that a wrong answer points to. |
+| `belief` | The wrong belief that a wrong answer points to. Mistakes that come back in several drills are gathered in [library/mistakes](../mistakes/README.md), with the answers that show them; only those are followed up on the page. |
 | `load` | 1 for one step, 2 for two or three, 3 for more. A judgement of the writer. |
 
 A reader who does not know determinants meets the drill on matrices of determinant 1. Its `needs` is `determinants` and its purpose is `what-a-coset-shares`, which five other drills have too. So a page that knows this reader can deal another one, and nothing has to be written again. Two rules follow for a writer: **a drill that needs more than its owner assumes must have a sibling with the same purpose that does not** (`tools/drills.py` checks that every purpose has a drill whose `needs` is empty; the explanation and the notes count too), and an answer is recorded with the drill's id, and for a family with its `case`, never only as right or wrong.

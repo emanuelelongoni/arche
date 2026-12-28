@@ -200,7 +200,7 @@ function open(res, path) {
 }
 
 const PROPOSALS = "docs/proposals/";
-const PLAIN = new Set([".txt", ".yaml", ".py"]);
+const PLAIN = new Set([".txt", ".yaml", ".py", ".ts", ".tsx", ".lean"]); // shown as they are, wherever a proposal links to them
 
 /**
  * A page that is not on the site: a proposal, a trial, a map (beyond.yaml). It comes from the gathered copy, so its
@@ -209,7 +209,10 @@ const PLAIN = new Set([".txt", ".yaml", ".py"]);
 async function sheet(res, path) {
   const root = COPIES[live.copy];
   let file = normalize(join(root, path));
-  if (!file.startsWith(join(root, PROPOSALS)) || !existsSync(file)) return give(res, 404, "text/plain", "Not here.");
+  const reading = /^library\/developments\/([\w.-]+)\.md$/.exec(path);
+  if (reading) return res.writeHead(302, { location: `/read/${reading[1]}` }).end();
+  const beside = PLAIN.has(extname(file)) && ["docs", "lean", "library", "web"].some((f) => file.startsWith(join(root, f) + sep));
+  if (!(file.startsWith(join(root, PROPOSALS)) || beside) || !existsSync(file)) return give(res, 404, "text/plain", "Not here.");
   const known = (f) => list.texts.some((t) => t.file && join(root, t.file) === f);
   if (statSync(file).isDirectory()) {
     const to = ["index.html", "build.py", "README.md"].find((n) => existsSync(join(file, n)) && (n !== "build.py" || known(join(file, n))));

@@ -926,8 +926,7 @@ div.bar {
   font-size: 19px;
   cursor: pointer;
 }
-.days svg,
-.goto svg {
+.days svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
@@ -1120,7 +1119,7 @@ div.bar {
   --on-accent: var(--air);
 }
 .story {
-  --font-body: var(--loaded-macron), var(--loaded-serif), Georgia, serif;
+  --font-body: "Newsreader Cut", "Newsreader Fallback", Georgia, serif;
   scroll-margin-top: 56px;
   padding: clamp(56px, 8vw, 120px) clamp(20px, 5vw, 72px) clamp(56px, 7vw, 100px);
   background: var(--ground);
@@ -1787,82 +1786,6 @@ html:is([data-door="work"], [data-door="only"]) .front:has(.front__mine) .front_
   text-decoration-thickness: 1px;
 }
 
-/* ── Going anywhere by name ── */
-.goto {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  flex: none;
-  min-height: 38px;
-  margin-left: auto;
-  padding: 0 12px;
-  border: 1px solid var(--rule-strong);
-  border-radius: 999px;
-  background: var(--air-2);
-  color: var(--ink-3);
-  font-size: 15.5px;
-  cursor: pointer;
-}
-.goto:hover {
-  border-color: var(--canopy);
-  color: var(--ink);
-}
-.goto kbd {
-  padding-left: 4px;
-  font: 13px var(--font-body);
-  color: var(--ink-4);
-}
-.goto ~ .own {
-  margin-left: 0;
-}
-.top__side ~ .goto {
-  margin-left: 0;
-}
-.top__map {
-  flex: none;
-  padding: 8px 0;
-  color: var(--ink-3);
-  font-size: 15.5px;
-  text-decoration: none;
-}
-.top__map:hover {
-  color: var(--canopy);
-}
-.going {
-  width: min(680px, calc(100vw - 24px));
-  max-width: none;
-  max-height: min(720px, calc(100svh - 24px));
-  margin: min(11vh, 96px) auto auto;
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: var(--air-2);
-  color: var(--ink);
-  box-shadow: 0 40px 90px -30px rgba(21, 36, 27, 0.5);
-}
-.going::backdrop {
-  background: rgba(21, 36, 27, 0.3);
-}
-.going__sheet {
-  padding: 20px 24px 18px;
-}
-.going .search {
-  margin-top: 0;
-}
-.going nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 22px;
-  margin-top: 16px;
-  padding-top: 10px;
-  border-top: var(--hairline) solid var(--rule-strong);
-}
-.going nav a {
-  padding: 9px 0;
-  font-size: 16px;
-  color: var(--ink-3);
-}
-
 @media (max-width: 820px) {
   .stage {
     height: auto;
@@ -1939,26 +1862,6 @@ html:is([data-door="work"], [data-door="only"]) .front:has(.front__mine) .front_
     height: 84px;
   }
 }
-@media (max-width: 720px) {
-  .goto {
-    width: 38px;
-    padding: 0;
-    justify-content: center;
-    border-color: transparent;
-    background: none;
-  }
-  .goto :is(span, kbd) {
-    display: none;
-  }
-  .crumbs__wide {
-    display: none;
-  }
-  .top {
-    gap: 8px;
-    padding: 0 14px;
-  }
-}
-
 /* ── For visitors: what this place is, shown by what is in it today ── */
 html[data-begun] .front:has(.front__day) :is(.welcome, .hello) {
   display: none;

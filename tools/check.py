@@ -126,6 +126,7 @@ def content(report, fork, full):
     jobs = {
         "atoms": py("tools/validate_atoms.py"),
         "drills": py("tools/drills.py"),
+        "mistakes": py("tools/mistakes.py"),
         "pages": py("tools/pages.py"),
         "levels": py("tools/levels.py"),
         "frozen graph": py("tools/validate.py"),

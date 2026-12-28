@@ -41,6 +41,45 @@ theorem variance [Fintype X] [Nontrivial X] :
   rw [pairs, (h.2 tr inferInstance).2, r]
   norm_num
 
+private lemma total [Finite X] :
+    ∑ g : G, Nat.card (fixedBy X g) = Nat.card (orbitRel.Quotient G X) * Nat.card G := by
+  letI := Fintype.ofFinite X
+  letI := Fintype.ofFinite (Quotient (orbitRel G X))
+  simpa only [← Nat.card_eq_fintype_card] using
+    sum_card_fixedBy_eq_card_orbits_mul_card_group G X
+
+omit [Fintype G] in
+private lemma identityCount :
+    Nat.card (fixedBy X (1 : G)) = Nat.card X := by
+  simp [fixedBy]
+
+theorem somebody [Nontrivial X] [IsPretransitive G X] :
+    ∃ g : G, ∀ x : X, g • x ≠ x := by
+  let a := Classical.arbitrary X
+  haveI : Finite X := Finite.of_surjective (fun g : G => g • a) (exists_smul_eq G a)
+  haveI : Subsingleton (orbitRel.Quotient G X) :=
+    (pretransitive_iff_subsingleton_quotient G X).mp inferInstance
+  haveI : Nonempty (orbitRel.Quotient G X) := ⟨Quotient.mk'' a⟩
+  have one : Nat.card (orbitRel.Quotient G X) = 1 :=
+    Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
+  by_contra! h
+  have lt : (∑ _ : G, 1) < ∑ g : G, Nat.card (fixedBy X g) := by
+    refine Finset.sum_lt_sum (fun g _ => ?_) ⟨1, Finset.mem_univ _, ?_⟩
+    · obtain ⟨x, hx⟩ := h g
+      haveI : Nonempty (fixedBy X g) := ⟨⟨x, hx⟩⟩
+      exact Nat.card_pos
+    · rw [identityCount]
+      exact Finite.one_lt_card_iff_nontrivial.mpr inferInstance
+  simp [total G X, one, Nat.card_eq_fintype_card] at lt
+
+theorem only_e [Finite X] :
+    (Nat.card (orbitRel.Quotient G X) : ℚ) = Nat.card X / (Nat.card G : ℚ) ↔
+      ∀ g : G, g ≠ 1 → ∀ x : X, g • x ≠ x := by
+  rw [eq_div_iff (Nat.cast_ne_zero.mpr Nat.card_pos.ne'), ← Nat.cast_mul,
+    Nat.cast_inj, ← total, ← Finset.add_sum_erase _ _ (Finset.mem_univ 1),
+    identityCount, Nat.add_eq_left, Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => Nat.zero_le _)]
+  simp [Nat.card_eq_zero_iff, fixedBy, Set.isEmpty_coe_sort]
+
 
 end
 end Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting2.Averages

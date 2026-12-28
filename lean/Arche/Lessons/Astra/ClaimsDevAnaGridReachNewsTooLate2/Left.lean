@@ -61,7 +61,7 @@ lemma fail :
   have cont : Continuous (deriv (deriv (⇑f))) := (ContDiff.deriv' (n := 0) sm').continuous
   obtain ⟨M,hM⟩ := (f.hasCompactSupport.deriv.deriv.isCompact_range cont).exists_bound_of_continuousOn
     (continuous_id.continuousOn)
-  refine ⟨f, f.contDiff, ⟨M, sm.differentiable (by decide), sm'.differentiable le_rfl,
+  refine ⟨f, f.contDiff, ⟨M, sm.differentiable (by decide), sm'.differentiable one_ne_zero,
     fun x => ?_⟩, ?_⟩
   · simpa [Real.norm_eq_abs] using hM _ (mem_range_self x)
   intro n _ h hh _
@@ -80,3 +80,18 @@ lemma fail :
   have peak := f.one_of_mem_closedBall (Metric.mem_closedBall_self f.rIn_pos.le)
   rw [(van n 0 le_rfl).1,(van n 0 le_rfl).2,peak]
   norm_num
+
+lemma good {f : ℝ → ℝ} {M : ℝ} (hf : Regular f M) (d : ℝ) :
+    Tendsto (fun h => M*d*h/2) (𝓝[>] (0:ℝ)) (𝓝 0) ∧
+    ∀ h : ℝ, 0 < h → ∀ n : ℕ, n*h/2 = d → ∀ x : ℝ,
+      |(up h)^[n] f x - f (x+d)| ≤ M*d*h/2 := by
+  constructor
+  · have c : Continuous (fun h : ℝ => M*d*h/2) := by fun_prop
+    simpa using c.continuousWithinAt (x := 0) (s := Ioi 0) |>.tendsto
+  intro h hh n e x
+  rw [← e]
+  convert globalError hf h hh n x using 1
+  ring
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaGridReachNewsTooLate2.Left

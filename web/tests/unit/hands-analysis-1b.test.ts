@@ -102,6 +102,12 @@ test("the ruler: the marks in a window, the highest first", () => {
     assert.ok(got.every((m) => Math.abs(m.p / m.q - c) < d));
   }
   assert.ok(marks(Math.SQRT2, 2 ** -18, 1)[0].q > 300);
+  // The ends of a window around a fraction do not belong to it, also where the computer rounds: 4/3 - 1 = 1/3.
+  assert.ok(!marks(4 / 3, 1, 160, { p: 4, q: 3 }).some((m) => m.q === 3 && (m.p === 1 || m.p === 7)));
+  for (const b of upTo(1, 30)) for (const a of upTo(0, 30)) for (const k of [0, 1, 2]) {
+    const own = lowest(a, b);
+    for (const m of marks(a / b, 2 ** -k, 40, own)) assert.ok(BigInt(Math.abs(m.p * own.q - own.p * m.q)) * BigInt(2 ** k) < BigInt(own.q * m.q));
+  }
   assert.deepEqual(marks(1 / 2, 1 / 4, 1, { p: 1, q: 2 }), [{ p: 1, q: 3 }, { p: 2, q: 3 }]);
 });
 

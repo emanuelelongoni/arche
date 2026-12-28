@@ -68,7 +68,7 @@ export default function Closer() {
             )
           ) : (
             <>
-              The highest mark stands over <Fraction m={next} />, which is not {PLACES[at].name}. So a window that is small enough does not contain it. In this way the spread sinks below every positive height.
+              No mark in the window is higher than the one over <Fraction m={next} />, which is not {PLACES[at].name}. A window that is small enough does not contain it. In this way the spread sinks below every positive height.
             </>
           )}
         </p>

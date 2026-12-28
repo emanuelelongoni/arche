@@ -5,12 +5,13 @@ export interface Mark {
   p: number;
   q: number;
 }
-/** Marks strictly inside the window (c - d, c + d), the highest first, until there are at least `count` of them, all marks of one height together. `not` is left out. */
-export function marks(c: number, d: number, count: number, not?: Mark): Mark[] {
+/** Marks strictly inside the window (c - d, c + d), the highest first, until there are at least `count` of them, all marks of one height together. If the middle is a fraction itself, it is given as `own`: it is left out, and the ends are compared in whole numbers, since `d` is a power of 2. */
+export function marks(c: number, d: number, count: number, own?: Mark): Mark[] {
   const out: Mark[] = [];
+  const inside = (p: number, q: number) => (own ? Math.abs(p * own.q - own.p * q) < d * own.q * q : p / q > c - d && p / q < c + d);
   for (let q = 1; out.length < count && q < 1e6; q++)
-    for (let p = Math.floor((c - d) * q) + 1; p < (c + d) * q; p++) {
-      if (p / q <= c - d || gcd(p, q) !== 1 || (not && not.p === p && not.q === q)) continue;
+    for (let p = Math.floor((c - d) * q); p <= Math.ceil((c + d) * q); p++) {
+      if (!inside(p, q) || gcd(p, q) !== 1 || (own && own.p === p && own.q === q)) continue;
       out.push({ p, q });
     }
   return out;

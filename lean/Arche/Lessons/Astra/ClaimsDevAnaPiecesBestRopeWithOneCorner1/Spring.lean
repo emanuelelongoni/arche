@@ -51,8 +51,8 @@ theorem certificate :
   intro x
   have d := (hasDerivAt_id' x).sub_const (1/2)
   constructor
-  · simpa only [u,slope,mul_one,one_mul] using (d.cosh.div_const (cosh (1/2))).const_sub 1
-  · simpa only [slope,u,mul_one,one_mul,sub_right_comm (1:ℝ) _ 1,sub_self,zero_sub] using (d.sinh.div_const (cosh (1/2))).neg
+  · simpa only [u,slope,mul_one,one_mul] using! (d.cosh.div_const (cosh (1/2))).const_sub 1
+  · simpa only [slope,u,mul_one,one_mul,sub_right_comm (1:ℝ) _ 1,sub_self,zero_sub] using! (d.sinh.div_const (cosh (1/2))).neg
 
 end
 end Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner1.Spring

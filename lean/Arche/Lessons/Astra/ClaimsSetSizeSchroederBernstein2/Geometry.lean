@@ -12,7 +12,7 @@ def Shrinks (e : ℂ ≃ ℂ) : Prop :=
 private theorem fit {X Y : Set ℂ} (hX : IsBounded X)
     {c : ℂ} {s : ℝ} (hs : 0 < s) (hY : ball c s ⊆ Y) :
     ∃ e : ℂ ≃ ℂ, Shrinks e ∧ e '' X ⊆ Y ∧ (Y \ e '' X).Nonempty := by
-  obtain ⟨R,hR⟩ := hX.exists_norm_le'
+  obtain ⟨R,hR⟩ := hX.exists_norm_le
   let r := min (1/2) (s/2 / (|R| + 1))
   have hr : 0 < r := by unfold r; positivity
   have hr' : r < 1 := (min_le_left _ _).trans_lt (by norm_num)
@@ -56,23 +56,23 @@ theorem general (X Y : Set ℂ) (bx : IsBounded X) (by' : IsBounded Y)
   obtain ⟨g,⟨r,hr,hr',hg⟩,gY,nX⟩ := fit by' hs hx
   let T : Set ℂ →o Set ℂ :=
     { toFun := fun A => X \ g '' (Y \ f '' A)
-      monotone' := fun _ _ h => diff_subset_diff Subset.rfl
-        (image_mono (diff_subset_diff Subset.rfl (image_mono h))) }
+      monotone' := fun _ _ h => sdiff_subset_sdiff Subset.rfl
+        (image_mono (sdiff_subset_sdiff Subset.rfl (image_mono h))) }
   let A := T.gfp
   let B := f '' A
   have fix : A = X \ g '' (Y \ B) := T.map_gfp.symm
-  have ax : A ⊆ X := fix ▸ diff_subset
+  have ax : A ⊆ X := fix ▸ sdiff_subset
   have bys : B ⊆ Y := (image_mono ax).trans fX
-  have ga : g '' (Y \ B) ⊆ X := (image_mono diff_subset).trans gY
+  have ga : g '' (Y \ B) ⊆ X := (image_mono sdiff_subset).trans gY
   have ca : X \ A = g '' (Y \ B) := by
     conv => lhs; rw [fix]
-    exact diff_diff_cancel_left ga
+    exact sdiff_sdiff_cancel_left ga
   have a : A.Nonempty := by
     rw [fix]
-    exact nX.mono (diff_subset_diff Subset.rfl (image_mono diff_subset))
-  have b : (Y \ B).Nonempty := nY.mono (diff_subset_diff Subset.rfl (image_mono ax))
+    exact nX.mono (sdiff_subset_sdiff Subset.rfl (image_mono sdiff_subset))
+  have b : (Y \ B).Nonempty := nY.mono (sdiff_subset_sdiff Subset.rfl (image_mono ax))
   refine ⟨A, X \ A, B, Y \ B, f, g.symm, a, ca.symm ▸ b.image g, a.image f, b,
-    (union_diff_cancel ax).symm, (union_diff_cancel bys).symm,
+    (union_sdiff_cancel ax).symm, (union_sdiff_cancel bys).symm,
     disjoint_sdiff_right, disjoint_sdiff_right, hf, ⟨r⁻¹, one_lt_inv₀ hr |>.mpr hr', ?_⟩,
     rfl, ?_⟩
   · intro x y
@@ -80,3 +80,26 @@ theorem general (X Y : Set ℂ) (bx : IsBounded X) (by' : IsBounded Y)
     simp [hr.ne']
   · rw [ca]
     simp
+
+/-- The full square centred at d, with the vector u pointing to a side midpoint. -/
+def square (d u : ℂ) : Set ℂ :=
+  {z | |((z - d) / u).re| ≤ 1 ∧ |((z - d) / u).im| ≤ 1}
+
+theorem certificate (c d u : ℂ) (s : ℝ) (hs : 0 < s) (hu : u ≠ 0) :
+    Pieces (closedBall c s) (square d u) := by
+  have hp := norm_pos_iff.mpr hu
+  refine general _ _ isBounded_closedBall ?_ hs hp (ball_subset_closedBall (x := c)) ?_
+  · refine (isBounded_closedBall (x := d) (r := 2 * ‖u‖)).subset ?_
+    intro z hz
+    have h := (Complex.norm_le_abs_re_add_abs_im ((z-d)/u)).trans (add_le_add hz.1 hz.2)
+    rw [norm_div, div_le_iff₀ hp, one_add_one_eq_two] at h
+    rwa [mem_closedBall, dist_eq_norm]
+  · intro z hz
+    have h : ‖(z-d)/u‖ ≤ 1 := by
+      rw [norm_div, div_le_iff₀ hp, one_mul]
+      simpa [dist_eq_norm] using (mem_ball.mp hz).le
+    exact ⟨(Complex.abs_re_le_norm _).trans h, (Complex.abs_im_le_norm _).trans h⟩
+
+end
+
+end Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein2.Geometry

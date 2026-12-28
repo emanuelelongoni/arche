@@ -29,6 +29,15 @@ const large = (v: number) => {
   );
 };
 
+/** The zeros of cos(2πnx) on the round. */
+const zeros = (n: number) => Array.from({ length: 2 * n }, (_, k) => (2 * k + 1) / (4 * n));
+/** cos(2πnx), measured from the next zero, so that it is exactly 0 there. It may be multiplied by a very large factor. */
+const wave = (n: number, x: number) => {
+  const k = Math.floor(2 * n * x);
+  const d = x - (2 * k + 1) / (4 * n);
+  return Math.abs(d) < 1e-9 ? 0 : (k % 2 ? 1 : -1) * Math.sin(2 * Math.PI * n * d);
+};
+
 /** A temperature on the ring that evens out, and the attempt to go back. */
 export default function Fading({ show = "on" }: { show?: "on" | "back" }) {
   const { h, part, n } = own.use();
@@ -36,6 +45,8 @@ export default function Fading({ show = "on" }: { show?: "on" | "back" }) {
   const halvings = -Math.log2(part / 100);
   const now = (x: number) => sum(shares(h, 40), x, (m) => 2 ** (-halvings * m * m));
   const error = 0.001 * 2 ** (halvings * n * n);
+  // Around each zero of the error the line crosses the drawing within this distance.
+  const near = Math.min(1 / 480, Math.max(1e-6, 9 / (2 * Math.PI * n * error)));
   return (
     <>
       <p>{back ? "This is the ring from above, some time later. Only its present temperature is measured, and the beginning is computed from it. You may change everything here, too." : "Draw the temperature along the ring. Then let time pass. Or begin with"}</p>
@@ -45,10 +56,12 @@ export default function Fading({ show = "on" }: { show?: "on" | "back" }) {
           <path className="wv-edge" d={`M14 ${py(mean(h))}H${W - 14}`} />
           <path className="wv-f" d={drawn(h)} />
           {part < 100 && <path className="wv-t" d={path(now)} />}
-          <clipPath id="wv-ring">
-            <rect x={0} y={4} width={W} height={252} />
-          </clipPath>
-          {back && <path className="wv-s" clipPath="url(#wv-ring)" d={path((x) => value(h, x) + error * Math.cos(2 * Math.PI * n * x))} />}
+          {back && (
+            <clipPath id="wv-ring">
+              <rect x={0} y={4} width={W} height={252} />
+            </clipPath>
+          )}
+          {back && <path className="wv-s" clipPath="url(#wv-ring)" d={path((x) => value(h, x) + error * wave(n, x), undefined, undefined, zeros(n).flatMap((z) => [z - near, z, z + near]))} />}
         </Pull>
         <Say tall={back ? "13em" : "11em"}>
           <p>

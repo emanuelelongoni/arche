@@ -174,7 +174,7 @@ export const POSTS: Record<PostId, Post> = {
   chomp: {
     id: "chomp",
     family: "play",
-    title: "If you begin, you can always win. Nobody knows a short rule that says how.",
+    title: "Begin with a whole bar, and you can always win. Nobody knows a short rule that says how.",
     say: "Choose a piece. You eat it, the rest of its row to the right, and everything below these pieces. The red piece is poisoned, and whoever has to take it loses.",
     read: { href: "#story", text: "Read the story" },
     ways: [

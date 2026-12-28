@@ -6,7 +6,7 @@ The owner asked for the part of Math Academy they like, a proactive recommendati
 
 ## What it does
 
-1. **What you say about yourself.** For each of twelve subjects: how far have you come, and do you want to study it now? Also which of permutations, remainders, matrices and the like you know. No later question uses what you lack.
+1. **What you say about yourself.** For each of thirteen subjects: how far have you come, and do you want to study it now? Also which of permutations, remainders, matrices and the like you know. No later question uses what you lack.
 2. **An assessment**, of the things you said you have met or want to study. Each question is chosen because its answer would say most about where your edge is: the readings you do not have although you have everything they need. It ends when the best question left would tell little. *Not sure* is an answer. Nothing is said about right and wrong until the end; then all answers are there with explanations, and in words how far you seem to have come and what lies within your reach.
 3. **A session for 15, 30 or 60 minutes**, in this order:
    - *Coming back*: one question each about what you are about to lose, first what the next reading needs, from changing subjects;
@@ -41,7 +41,7 @@ After about 3, 10, 30, 90 and 240 days, for what you had; after a miss, the next
 
 ## What it covers now
 
-310 readings in twelve subjects, with two questions each for an assessment, and 80 steps deeper or across. Most of the questions are drills of the readings. Every key of a drill has a Lean certificate.
+442 readings in thirteen subjects, with two questions each for an assessment, and 109 steps deeper or across. Most of the questions are drills of the readings. Every key of a drill has a Lean certificate.
 
 ## Why it is made so
 
@@ -60,15 +60,17 @@ No study found here tested any of this with adults who learn mathematics by proo
 
 ## How the calculation goes
 
-`web/lib/study/known.ts` keeps 1200 possible states of knowledge, each a set of readings one may have. A state is likely when each reading in it stands on what it needs, and when it reaches in each subject about as far as the reader said. Each answer makes some states likelier: somebody who has a reading is taken to answer an easy question about it rightly in 93 of 100 cases and a hard one in 78, and somebody who has not, as often as guessing allows. An old answer says less than a new one, so doubt comes back by itself. The next question is the one after which, on average, least doubt is left about the edge.
+`web/lib/study/known.ts` keeps 1200 possible states of knowledge, each a set of readings one may have. A state is likely when each reading in it stands on what it needs, and when it reaches in each subject about as far as the reader said. Each answer makes some states likelier: somebody who has a reading is taken to answer an easy question about it rightly in 93 of 100 cases and a hard one in 78, and somebody who has not, as often as guessing allows. An old answer says less than a new one, so doubt comes back by itself. What you say yourself about one reading counts as three answers. The next question is the one after which, on average, least doubt is left about the edge.
 
 What you knew before and what you learned here are kept apart. An answer given after the first one on a reading's own page tells how that reading went, and nothing about the pages around it. Until the evening of 25 December the engine took it as a sign that you had come far in the whole subject, and passed over pages you had never seen.
 
 The proposal is the reading that is most probably on the edge, weighed by how much stands on it, by the inquiry begun last, and by the subjects worked on lately. If you named an aim or subjects to study now, it comes from there as long as anything is open there. It runs in the browser and nothing is sent.
 
+A subject left at "Nothing yet" is taken at its word: most probably nothing of it is there. All answers count, however old. The browser keeps the last thousand in full and the older ones in brief: which question, how it went and when.
+
 **Many of these numbers are guesses.** With each answer the page stores how probable a right answer seemed before. After a few hundred answers one can see whether 70% means 70%, and set them right. Which are measured and which are not is in [evidence.md](evidence.md).
 
-**Deeper and across.** Most of the 80 steps are written by hand in [library/placement/steps](../../../library/placement/README.md), and the plan's arcs give the others. One is offered only when every reading it starts from is held with a probability of at least 0.7, and never when it uses what you lack. Readings answered lately or on the way to your aim count more, and the day decides among equals, so that all have their turn. *I know this* and *Not this week* work here too. There is no search by similar text: measured on the plan, the ten nearest texts contain only 16% of its steps between subjects, and similar is not what a reader who wants to understand more needs. The numbers are guesses, as above.
+**Deeper and across.** Most of the 109 steps are written by hand in [library/placement/steps](../../../library/placement/README.md), and the plan's arcs give the others. One is offered only when every reading it starts from is held with a probability of at least 0.75 and you have given a sign of having it: a right answer about it or about something that stands on it, or your word. It is never offered when it uses what you lack. Readings answered lately or on the way to your aim count more, and the day decides among equals, so that all have their turn. *I know this* and *Not this week* work here too. There is no search by similar text: measured on the plan, the ten nearest texts contain only 16% of its steps between subjects, and similar is not what a reader who wants to understand more needs. The numbers are guesses, as above.
 
 ## What comes next
 

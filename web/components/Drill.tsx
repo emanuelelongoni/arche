@@ -44,7 +44,7 @@ interface Props {
   /** In a placement: the answer is taken and nothing is said about it. */
   silent?: boolean;
   /** Shown again as it was answered. */
-  was?: { result: Result; given: unknown };
+  was?: { result: Result; given?: unknown };
 }
 /** One drill. `onDone` is told once how it went, and what was answered. */
 export function Drill({ drill: d, onDone, silent, was }: Props) {

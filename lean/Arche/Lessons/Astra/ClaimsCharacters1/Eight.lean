@@ -91,7 +91,7 @@ lemma linear (i : Fin 4) : C.row i.castSucc ∈ Lin G := by
   let L : Representation ℂ G ℂ :=
     { toFun := fun x => C.line i x • LinearMap.id
       map_one' := by rw [map_one,one_smul]; rfl
-      map_mul' := by intro x y; rw [map_mul,mul_smul]; ext; simp }
+      map_mul' := by intro x y; rw [map_mul,mul_smul]; ext; simp [mul_comm] }
   refine ⟨L, funext fun x => ?_⟩
   change LinearMap.trace ℂ ℂ (C.line i x • LinearMap.id) = C.line i x
   simp [LinearMap.trace_id]
@@ -100,6 +100,8 @@ variable [Finite G]
 open scoped Classical
 attribute [local instance 2000] Fintype.ofFinite
 
+omit [Finite G] in
+include C in
 lemma order : Nat.card G = 8 := by
   rw [← Nat.card_congr C.e, Nat.card_fin]
 
@@ -119,6 +121,7 @@ lemma orth {f g : G → ℂ} (hf : f ∈ Irr ℂ G) (hg : g ∈ Irr ℂ G) (h : 
   obtain ⟨_,σ,_,rfl⟩ := hg
   exact pr_ne σ ρ h
 
+omit [Finite G] in
 lemma by_classes {f : G → ℂ} (hf : f ∈ Irr ℂ G) (x y : G) (h : C.col x = C.col y) :
     f x = f y := by
   obtain ⟨g,rfl⟩ := (C.conj _ _).mp h
@@ -126,10 +129,43 @@ lemma by_classes {f : G → ℂ} (hf : f ∈ Irr ℂ G) (x y : G) (h : C.col x =
 
 lemma pairing {f : G → ℂ} (hf : f ∈ Irr ℂ G) (g : G → ℂ) :
     pr f g = (8:ℂ)⁻¹ * ∑ i : Fin 8, f (C.e i) * g (C.e i) := by
-  rw [pr, C.order, ← Equiv.sum_comp C.e, Nat.cast_ofNat]
+  rw [pr_symm, pr, C.order, ← Equiv.sum_comp C.e, Nat.cast_ofNat]
   congr 1
-  rw [← Equiv.sum_comp (C.e.trans ((Equiv.inv G).trans C.e.symm))]
   apply Finset.sum_congr rfl
   intro i _
-  simp [C.by_classes hf _ _ (C.inv _)]
+  rw [C.by_classes hf _ _ (C.inv _),mul_comm]
+
+lemma last {f : G → ℂ} (hf : f ∈ Irr ℂ G)
+    (h : ∀ i : Fin 4, f ≠ C.row i.castSucc) : f = C.row 4 := by
+  have c (i j : Fin 8) (h : cols i = cols j) : f (C.e i) = f (C.e j) :=
+    C.by_classes hf _ _ (by rw [C.labels, C.labels,h])
+  have h3 := c 3 2 rfl
+  have h5 := c 5 4 rfl
+  have h7 := c 7 6 rfl
+  have H (i : Fin 4) := orth hf (C.linearIrr i) (h i)
+  simp_rw [C.pairing hf,Fin.sum_univ_succ,C.value] at H
+  have t := H 0
+  have u := H 1
+  have v := H 2
+  have w := H 3
+  norm_num [table,cols,Fin.castSucc,h3,h5,h7] at t u v w
+  have a : f (C.e 1) = -f (C.e 0) := by linear_combination 2*t + 2*u + 2*v + 2*w
+  have b : f (C.e 2) = 0 := by linear_combination t + u - v - w
+  have d : f (C.e 4) = 0 := by linear_combination t - u + v - w
+  have e : f (C.e 6) = 0 := by linear_combination t - u - v + w
+  have s := pr_self hf
+  rw [C.pairing hf] at s
+  norm_num [Fin.sum_univ_succ,h3,h5,h7,a,b,d,e] at s
+  have sq : (f (C.e 0) - 2) * (f (C.e 0) + 2) = 0 := by linear_combination 4*s
+  have f0 : f (C.e 0) = 2 := by
+    rcases mul_eq_zero.mp sq with h0 | h0
+    · exact sub_eq_zero.mp h0
+    obtain ⟨m,hm,he⟩ := irr_one hf
+    rw [C.first,he] at h0
+    have : m + 2 = 0 := by exact_mod_cast h0
+    omega
+  funext x
+  obtain ⟨i,rfl⟩ := C.e.surjective x
+  rw [C.value]
+  fin_cases i <;> norm_num [table,cols,h3,h5,h7,a,b,d,e,f0]
 

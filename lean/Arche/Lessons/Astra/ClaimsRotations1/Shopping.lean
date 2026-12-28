@@ -99,7 +99,7 @@ lemma mixed {a : ℕ} {l : List ℕ} (ha : 2 ≤ a) (h : Ordered l)
   | b::c::t =>
     obtain ⟨rfl,rfl,rfl⟩ := pair h (by linarith [half ha])
     norm_num [cost,price] at e
-    exact .inl ⟨minimal ha (by unfold price; linarith),rfl⟩
+    exact .inl ⟨minimal ha (by norm_num [price]; linarith),rfl⟩
   | [b] =>
     have hb := (peel h).1
     simp at e
@@ -116,3 +116,74 @@ lemma mixed {a : ℕ} {l : List ℕ} (ha : 2 ≤ a) (h : Ordered l)
       linarith [mono (a:=4) (by decide) h4, mono (a:=3) (by decide) a3,
         show price 3 = 2/3 by decide +kernel, show price 4 = 3/4 by decide +kernel]
     interval_cases a <;> interval_cases b <;> first | decide +kernel | exact absurd e (by decide +kernel)
+
+structure Bill where
+  borders : ℕ
+  twists : ℕ
+  handles : ℕ
+  centres : List ℕ
+  corners : List ℕ
+  deriving DecidableEq
+
+abbrev Valid (b : Bill) : Prop :=
+  Ordered b.centres ∧ Ordered b.corners ∧
+  (b.borders = 0 → b.corners = []) ∧ (b.handles = 0 ∨ b.twists = 0) ∧
+  (b.borders:ℚ) + b.twists + 2*b.handles + cost b.centres + cost b.corners/2 = 2
+
+def bills : List Bill := [
+  ⟨0,0,0,[2,2,2,2],[]⟩, ⟨0,0,0,[3,3,3],[]⟩,
+  ⟨0,0,0,[2,4,4],[]⟩, ⟨0,0,0,[2,3,6],[]⟩,
+  ⟨0,0,1,[],[]⟩, ⟨0,1,0,[2,2],[]⟩, ⟨0,2,0,[],[]⟩,
+  ⟨1,0,0,[],[2,2,2,2]⟩, ⟨1,0,0,[],[3,3,3]⟩,
+  ⟨1,0,0,[],[2,4,4]⟩, ⟨1,0,0,[],[2,3,6]⟩,
+  ⟨1,0,0,[2],[2,2]⟩, ⟨1,0,0,[3],[3]⟩,
+  ⟨1,0,0,[4],[2]⟩, ⟨1,0,0,[2,2],[]⟩,
+  ⟨2,0,0,[],[]⟩, ⟨1,1,0,[],[]⟩]
+
+lemma complete (b : Bill) (h : Valid b) : b ∈ bills := by
+  rcases b with ⟨b,t,g,u,v⟩
+  rcases h with ⟨hu,hv,corner,_,e⟩
+  dsimp only at hu hv corner e
+  have n := nonneg hu
+  have m := nonneg hv
+  have lim : b + t + 2*g ≤ 2 := by
+    exact_mod_cast (show (b:ℚ) + t + 2*g ≤ 2 by linarith)
+  rcases (by omega : (b=0 ∧ t=0 ∧ g=0) ∨ (b=0 ∧ t=1 ∧ g=0) ∨
+      (b=1 ∧ t=0 ∧ g=0) ∨ b+t+2*g=2) with ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ |
+        ⟨rfl,rfl,rfl⟩ | full
+  · obtain rfl := corner rfl
+    simp at e
+    rcases two hu e with rfl|rfl|rfl|rfl <;> decide +kernel
+  · obtain rfl := corner rfl
+    simp at e
+    rw [one hu (by linarith)]
+    decide +kernel
+  · simp at e
+    match u with
+    | [] =>
+      rw [nil] at e
+      rcases two hv (by linarith) with rfl|rfl|rfl|rfl <;> decide +kernel
+    | [a] =>
+      simp at e
+      rcases mixed (peel hu).1 hv (by linarith) with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
+        decide +kernel
+    | a::a'::us =>
+      obtain ⟨rfl,rfl,rfl⟩ := pair hu (by linarith)
+      rw [free hv (by linarith [show cost [2,2] = 1 by decide +kernel])]
+      decide +kernel
+  · have eq : (b:ℚ) + t + 2*g = 2 := by exact_mod_cast full
+    rw [free hu (by linarith), free hv (by linarith)]
+    rcases (by omega : (b=0 ∧ t=0 ∧ g=1) ∨ (b=0 ∧ t=2 ∧ g=0) ∨
+      (b=1 ∧ t=1 ∧ g=0) ∨ (b=2 ∧ t=0 ∧ g=0)) with
+        ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩ <;> decide +kernel
+
+theorem certificate : {b : Bill | Valid b}.ncard = 17 ∧ ∀ b : Bill, Valid b ↔ b ∈ bills := by
+  have iff' : ∀ b : Bill, Valid b ↔ b ∈ bills := by
+    have sound : ∀ b ∈ bills, Valid b := by decide +kernel
+    exact fun b => ⟨complete b, sound b⟩
+  refine ⟨?_,iff'⟩
+  rw [show {b : Bill | Valid b} = (bills.toFinset : Set Bill) by ext; simp [iff'],
+    Set.ncard_coe_finset]
+  decide +kernel
+
+end Arche.Lessons.Astra.ClaimsRotations1.Shopping

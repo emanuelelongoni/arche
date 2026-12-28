@@ -325,4 +325,3 @@ theorem certificate (A B : M K) :
 
 end
 end Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator1.Pair
-#print axioms Arche.Lessons.Astra.ClaimsDevModScalarsOneModuleForgetTheOperator1.Pair.certificate

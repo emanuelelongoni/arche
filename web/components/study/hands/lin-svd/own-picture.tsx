@@ -17,6 +17,11 @@ const GIVEN = [
 /** The reader's own picture, as a line of zeros and ones, and the number of terms that are kept. */
 const own = kept({ of: GIVEN[0].of, k: 2 });
 
+/** A number to `d` places. A positive one that would be rounded to zero is called "less than 0.01" instead. */
+const about = (x: number, d = 2, less = "less than ") => (x > 0 && x < 0.5 / 10 ** d ? `${less}${1 / 10 ** d}` : dec(x, d));
+/** A singular value: one that is zero is calculated as something like 1e-16. */
+const value = (s: number, d = 2, less?: string) => about(s > 1e-7 ? s : 0, d, less);
+
 /** A picture that the reader paints, and the sum of its first terms. */
 export default function OwnPicture() {
   const { of, k } = own.use();
@@ -81,27 +86,28 @@ export default function OwnPicture() {
           ))}
         </div>
       </div>
-      <div className="svals" role="img" aria-label={`Singular values ${t.map((x) => dec(x.s)).join(", ")}`}>
+      <div className="svals" role="img" aria-label={`Singular values ${t.map((x) => value(x.s)).join(", ")}`}>
         {t.map((x, i) => (
           <span key={i} data-kept={i < most || undefined} data-next={i === most || undefined}>
             <i style={{ height: `${((x.s / (t[0].s || 1)) * 70).toFixed(1)}px` }} />
-            <b>{dec(x.s, 1)}</b>
+            <b>{value(x.s, 1, "<")}</b>
           </span>
         ))}
       </div>
       <div aria-live="polite" className="pics__say">
-        <p className="big">{!rank ? "An empty picture is the sum of no terms." : next > 1e-7 ? `The error is ${dec(next)}, the first value that is left out.` : `Nothing is missing. This picture has rank ${rank}.`}</p>
+        <p className="big">{!rank ? "An empty picture is the sum of no terms." : next > 1e-7 ? `The error is ${value(next)}, the first value that is left out.` : `Nothing is missing. This picture has rank ${rank}.`}</p>
         <p>
           {!rank
             ? "Paint something."
             : next > 1e-7
-              ? `The squares of the differences of all points add up to ${dec(errors)}. ${tie ? "But the last value kept and the first one left out are equal. So another choice of terms is just as good." : `With ${rank} terms the picture would be complete.`}`
+              ? `The squares of the differences of all points add up to ${about(errors)}. ${tie ? "But the last value kept and the first one left out are equal. So another choice of terms is just as good." : `With ${rank} terms the picture would be complete.`}`
               : most > rank
                 ? `${rank} term${rank > 1 ? "s" : ""} would do.`
                 : rank === N
                   ? "But ten terms need more numbers than the picture has points."
                   : `${rank} column${rank > 1 ? "s" : ""} and ${rank} row${rank > 1 ? "s" : ""} are enough: ${rank * 2 * N} numbers in place of ${N * N}.`}
         </p>
+        {next > 1e-7 && <p>The shades of the sum are rounded, with everything below 0 as white and everything above 1 as black. Both errors are calculated before that.</p>}
       </div>
     </>
   );

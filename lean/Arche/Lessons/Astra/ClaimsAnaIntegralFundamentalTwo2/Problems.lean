@@ -15,6 +15,7 @@ private lemma bracket (x : ℝ) (hx : 0 < x) :
   rw [lt_div_iff₀ hp, div_lt_iff₀ hq]
   constructor <;> nlinarith [Real.sq_sqrt hx.le, Real.sq_sqrt (show 0 ≤ x+1 by linarith)]
 
+set_option maxRecDepth 6000 in
 theorem roots :
     let S := ∑ i ∈ Finset.range 100, 1 / √((i:ℝ)+1)
     18 < S ∧ S < 19 := by
@@ -46,13 +47,42 @@ theorem roots :
     norm_num
     linarith
 
-#check intervalIntegral.integral_const_mul
-#check intervalIntegral.integral_id
-#check intervalIntegral.integral_sub
-#check intervalIntegral.integral_mono_on
-#check intervalIntegral.integral_mono_interval
-#check intervalIntegral.integral_const
-#check ContinuousOn.intervalIntegrable_of_Icc
+
+theorem poincare (F g : ℝ → ℝ) (h0 : F 0 = 0)
+    (hd : ∀ x ∈ Icc (0:ℝ) 1, HasDerivWithinAt F (g x) (Icc 0 1) x)
+    (hg : ContinuousOn g (Icc 0 1)) :
+    (∫ x in (0:ℝ)..1, F x ^ 2) ≤ 1/2 * ∫ x in (0:ℝ)..1, g x ^ 2 := by
+  have hf : ContinuousOn F (Icc 0 1) := fun x hx => (hd x hx).continuousWithinAt
+  let E := ∫ x in (0:ℝ)..1, g x ^ 2
+  have main (x : ℝ) (hx : x ∈ Icc (0:ℝ) 1) : F x ^ 2 ≤ x * E := by
+    rcases hx.1.eq_or_lt with h|hp
+    · rw [← h,h0]; simp
+    have sub : Icc 0 x ⊆ Icc (0:ℝ) 1 := Icc_subset_Icc le_rfl hx.2
+    have ig : IntervalIntegrable g volume 0 x := (hg.mono sub).intervalIntegrable_of_Icc hp.le
+    have iq : IntervalIntegrable (fun t => g t ^ 2) volume 0 x :=
+      ((hg.mono sub).pow 2).intervalIntegrable_of_Icc hp.le
+    have eq : (∫ t in (0:ℝ)..x, g t) = F x := by
+      rw [integral_eq_sub_of_hasDerivAt_of_le hp.le (hf.mono sub) _ ig,h0,sub_zero]
+      intro t ht
+      exact (hd t (sub (Ioo_subset_Icc_self ht))).hasDerivAt
+        (Icc_mem_nhds ht.1 (ht.2.trans_le hx.2))
+    have en : (∫ t in (0:ℝ)..x, g t ^ 2) ≤ E :=
+      integral_mono_interval le_rfl hp.le hx.2 (Eventually.of_forall fun t => sq_nonneg (g t))
+        ((hg.pow 2).intervalIntegrable_of_Icc zero_le_one)
+    let c := F x / x
+    have H := integral_mono_on hp.le ((ig.const_mul (2*c)).sub
+      (intervalIntegrable_const (c := c^2))) iq
+      (fun t _ => by dsimp; nlinarith [sq_nonneg (g t - c)])
+    rw [integral_sub (ig.const_mul _) intervalIntegrable_const, integral_const_mul,
+      integral_const, eq, sub_zero, smul_eq_mul] at H
+    have hh : 2*c*F x - x*c^2 = F x^2 / x := by
+      dsimp [c]; field_simp; ring
+    rw [hh] at H
+    rw [mul_comm]
+    exact (div_le_iff₀ hp).mp (H.trans en)
+  have H := integral_mono_on zero_le_one ((hf.pow 2).intervalIntegrable_of_Icc
+    (μ := volume) zero_le_one) ((continuous_id.mul continuous_const).intervalIntegrable 0 1) main
+  simpa [integral_mul_const, integral_id, E] using H
 
 end
 end Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo2.Problems

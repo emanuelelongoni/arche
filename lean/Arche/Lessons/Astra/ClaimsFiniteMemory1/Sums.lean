@@ -128,17 +128,17 @@ theorem equal_run (l r : Term A) (w : List (Col A)) :
       rw [List.foldl_cons, Term.next, Term.next]
       by_cases h : (x.val + l.bit d) % 2 = (y.val + r.bit d) % 2
       · rw [show (equal l r).step (some (x,y)) d = some (l.carry x d,r.carry y d)
-            from if_pos h, ih]
+            from ite_eq_left h, ih]
         simp only [Term.carry]
         omega
-      · rw [show (equal l r).step (some (x,y)) d = none from if_neg h, lost]
+      · rw [show (equal l r).step (some (x,y)) d = none from ite_eq_right h, lost]
         change false = true ↔ _
         simp only [Bool.false_eq_true, false_iff]
         omega
   rw [Term.decompose, Term.decompose (values w) r]
   exact aux l.initial r.initial
 
-/-- Guess the new bit, retaining all possible successor states. -/
+/- Guess the new bit, retaining all possible successor states. -/
 variable (M : Machine (Option A))
 
 def successors (s : Finset M.Q) (d : Col A) : Finset M.Q :=
@@ -146,11 +146,11 @@ def successors (s : Finset M.Q) (d : Col A) : Finset M.Q :=
 
 def pad (q : M.Q) (b : Bool) := M.step q (extend b (fun _ => false))
 
-def project : Machine A where
+abbrev project : Machine A where
   Q := Finset M.Q
   start := {M.start}
   step := successors M
-  accept s := s.toList.any (Reach.reach (pad M) M.accept)
+  accept s := decide (∃ q ∈ s, Reach.reach (pad M) M.accept q = true)
 
 def path (q : M.Q) : List (Col A) → Prop
   | [] => ∃ u : List Bool, M.accept (u.foldl (pad M) q) = true
@@ -159,7 +159,7 @@ def path (q : M.Q) : List (Col A) → Prop
 theorem paths (s : Finset M.Q) (w : List (Col A)) :
     (project M).accept (w.foldl (successors M) s) = true ↔ ∃ q ∈ s, path M q w := by
   induction w generalizing s with
-  | nil => simp [project, List.any_eq_true, Reach.correct, path]
+  | nil => simp only [List.foldl_nil, project, decide_eq_true_eq, path]; simp only [Reach.correct]
   | cons d w ih =>
     rw [List.foldl_cons, ih]
     simp only [successors, Finset.mem_biUnion, Finset.mem_insert, Finset.mem_singleton, path]
@@ -177,7 +177,7 @@ def binary : List Bool → ℕ
 
 theorem bits (y : ℕ) : ∃ w, binary w = y := by
   induction y using Nat.strong_induction_on with
-  | h y ih =>
+  | ind y ih =>
     by_cases hy : y = 0
     · exact ⟨[],hy.symm⟩
     obtain ⟨w,hw⟩ := ih (y/2) (by omega)
@@ -197,5 +197,52 @@ theorem padded_values (u : List Bool) :
     funext i
     rw [values, ih]
     cases i <;> simp [extend,binary]
+
+theorem path_iff (w : List (Col A)) (q : M.Q) (P : (Option A → ℕ) → Prop)
+    (h : ∀ u, M.accept (u.foldl M.step q) = true ↔ P (values u)) :
+    path M q w ↔ ∃ y, P (extend y (values w)) := by
+  induction w generalizing q P with
+  | nil =>
+    have aux (u : List Bool) :
+        M.accept (u.foldl (pad M) q) = true ↔ P (extend (binary u) (values [])) := by
+      have hu := h (padded u)
+      rw [padded_values] at hu
+      unfold padded at hu
+      rw [List.foldl_map] at hu
+      exact hu
+    rw [path]
+    constructor
+    · rintro ⟨u,hu⟩
+      exact ⟨_, (aux u).mp hu⟩
+    · rintro ⟨y,hy⟩
+      obtain ⟨u,rfl⟩ := bits y
+      exact ⟨_, (aux u).mpr hy⟩
+  | cons d w ih =>
+    have aux (b : Bool) : path M (M.step q (extend b d)) w ↔
+        ∃ y, P (extend (b.toNat + 2*y) (values (d :: w))) := by
+      let F (v : Option A → ℕ) := P fun i => (extend b d i).toNat + 2 * v i
+      rw [ih _ F (fun u => h (extend b d :: u))]
+      apply exists_congr
+      intro y
+      unfold F
+      apply iff_of_eq
+      apply congrArg P
+      funext i
+      cases i <;> rfl
+    rw [path]
+    simp only [aux]
+    constructor
+    · rintro ⟨b,y,hp⟩
+      exact ⟨_,hp⟩
+    · rintro ⟨y,hy⟩
+      have he : (decide (y % 2 = 1)).toNat + 2*(y/2) = y := by
+        by_cases e : y % 2 = 1 <;> simp [e] <;> omega
+      refine ⟨decide (y % 2 = 1),y/2,?_⟩
+      rwa [he]
+
+theorem thereIs (P : (Option A → ℕ) → Prop)
+    (h : ∀ u, M.run u = true ↔ P (values u)) (w : List (Col A)) :
+    (project M).run w = true ↔ ∃ y, P (extend y (values w)) := by
+  exact (paths M {M.start} w).trans (by simpa using path_iff M w M.start P h)
 
 end Arche.Lessons.Astra.ClaimsFiniteMemory1.Sums

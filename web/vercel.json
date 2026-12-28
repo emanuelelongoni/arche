@@ -1,6 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["fra1"],
+  "schedules": {
+    "nightly-copy": {
+      "schedule": "17 2 * * *",
+      "path": "/api/nightly",
+      "requestMethod": "GET"
+    }
+  },
   "git": {
     "deploymentEnabled": {
       "**": false,

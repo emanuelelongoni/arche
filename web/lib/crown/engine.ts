@@ -32,6 +32,14 @@ interface Leaf {
   angle: number;
   long: number;
 }
+/** Left, top, right and bottom, on the screen. */
+type Box = [number, number, number, number];
+/** The plant as it was drawn last, and what it was drawn for. */
+interface Kept {
+  ctx: CanvasRenderingContext2D;
+  looks: string;
+  view: View;
+}
 interface Told {
   text: string;
   x: number;
@@ -91,6 +99,12 @@ export class CrownEngine {
   private roomy: Float64Array;
   private load: Float64Array;
   private order: number[] = [];
+  /** From the middle outwards: in this order it grows and is drawn, so that what is outside lies on top. */
+  private outward: number[] = [];
+  /** Counts how often the places of things have changed. */
+  private turns = 0;
+  private kept: Kept | null = null;
+  private growing: { wood: CanvasRenderingContext2D; leaves: CanvasRenderingContext2D; looks: string; view: View; done: number } | null = null;
   private wood: { c: Cubic; w0: number; w1: number; stem: boolean }[] = [];
   private twig: Cubic[] = [];
   private leaves: Leaf[][] = [];
@@ -280,6 +294,9 @@ export class CrownEngine {
 
   private dirs = new Float64Array(0);
   private shape() {
+    this.turns++;
+    const far = Float64Array.from(this.X, (x, i) => Math.hypot(x, this.Y[i]));
+    this.outward = [...far.keys()].sort((i, j) => far[i] - far[j]);
     const { parent } = this.crown;
     const { X, Y, n } = this;
     if (this.dirs.length !== n) this.dirs = new Float64Array(n);
@@ -639,15 +656,16 @@ export class CrownEngine {
     return { on: own, rest: p?.type === "subject" || p?.type === "treatise" ? 0.34 : 0.22, centre: -1 };
   }
 
-  /** Draws a frame; true if something still fades. */
+  /**
+   * Draws a frame; true if something still fades. A plant is thousands of strokes, which a weak phone cannot draw anew
+   * sixty times a second. So what has not changed since the last frame is kept as a picture (`Kept`), and only the rest
+   * is drawn: while the crown grows, its edge; while it is dragged, the strip that comes into view.
+   */
   private draw(dt: number): boolean {
-    const { ctx, w, h, c, view: v, n, X, Y } = this;
-    const k = v.k;
-    const q = k * this.dpr;
+    const { ctx, w, h } = this;
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
+    ctx.lineCap = ctx.lineJoin = "round";
     const { on, rest, centre } = this.lit();
     const speed = this.still ? 1 : 1 - Math.exp(-dt / 90);
     let fading = false;
@@ -656,18 +674,150 @@ export class CrownEngine {
       fading = true;
       return lerp(from, to, speed);
     };
-    for (let i = 0; i < n; i++) this.light[i] = go(this.light[i], !on || on.has(i) ? 1 : rest);
-    const reach = Math.max(...this.stretch) * 1.15 * smooth(this.grown);
-    const up = (i: number) => (this.grown >= 1 ? 1 : smooth((reach - Math.hypot(X[i], Y[i])) / 0.22));
-    const seen = (i: number, pad = 0) => {
-      const r = (this.roomy[i] * 1.5 + pad) * k;
-      const x = this.sx(X[i]);
-      const y = this.sy(Y[i]);
-      return x > -r && x < w + r && y > -r && y < h + r;
-    };
-    const zoom = k / this.home().k;
+    for (let i = 0; i < this.n; i++) this.light[i] = go(this.light[i], !on || on.has(i) ? 1 : rest);
+    const plain = !fading && !on;
+    if (!plain) this.growing = null;
+    if ((this.grown < 1 || this.growing) && plain) this.drawGrowing();
+    else if (this.grown < 1 || fading || this.flight || this.morph) this.drawPlant(centre);
+    else this.drawKept(centre);
+    if (this.drawWords(centre, this.view.k / this.home().k, go, on)) fading = true;
+    return fading;
+  }
 
-    // Rings of growth: the nearer the middle, the less it rests on.
+  /** What the picture of the plant depends on, but for where the view stands. */
+  private looks() {
+    const { hover, picked: p, view, w, h, dpr, turns, middle } = this;
+    return [view.k, w, h, dpr, turns, middle, hover?.inquiry, hover?.reading, p?.type, p?.index].join();
+  }
+  /** Lets `f` draw on another canvas, as from a view. */
+  private onto(ctx: CanvasRenderingContext2D, view: View, f: () => void) {
+    const was = { ctx: this.ctx, view: this.view };
+    this.ctx = ctx;
+    this.view = view;
+    f();
+    this.ctx = was.ctx;
+    this.view = was.view;
+  }
+  private sheet() {
+    const canvas = document.createElement("canvas");
+    canvas.width = this.canvas.width;
+    canvas.height = this.canvas.height;
+    const ctx = canvas.getContext("2d")!;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.lineCap = ctx.lineJoin = "round";
+    return ctx;
+  }
+  /** Lays a sheet on what is there, pixel on pixel. */
+  private lay(sheet: CanvasRenderingContext2D) {
+    this.ctx.save();
+    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+    this.ctx.drawImage(sheet.canvas, 0, 0);
+    this.ctx.restore();
+  }
+
+  private drawKept(centre: number) {
+    const looks = this.looks();
+    const { width, height } = this.canvas;
+    const q = this.view.k * this.dpr;
+    let kept = this.kept;
+    // By how many whole pixels the picture has moved.
+    const x = kept ? Math.round((kept.view.x - this.view.x) * q) : 0;
+    const y = kept ? Math.round((kept.view.y - this.view.y) * q) : 0;
+    if (kept?.looks !== looks || Math.abs(x) > width / 2 || Math.abs(y) > height / 2) {
+      const { ctx } = kept && kept.ctx.canvas.width === width && kept.ctx.canvas.height === height ? kept : { ctx: this.sheet() };
+      this.kept = kept = { ctx, looks, view: this.view };
+      this.onto(ctx, this.view, () => {
+        ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+        ctx.clearRect(0, 0, this.w, this.h);
+        this.drawPlant(centre);
+      });
+    } else if (x || y) {
+      const { ctx } = kept;
+      kept.view = { ...kept.view, x: kept.view.x - x / q, y: kept.view.y - y / q };
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalCompositeOperation = "copy";
+      ctx.drawImage(ctx.canvas, x, y);
+      ctx.restore();
+      const strips = [
+        { x: x > 0 ? 0 : width + x, y: 0, w: Math.abs(x), h: height },
+        { x: 0, y: y > 0 ? 0 : height + y, w: width, h: Math.abs(y) },
+      ];
+      for (const s of strips) {
+        if (!s.w || !s.h) continue;
+        const strip: Box = [s.x / this.dpr, s.y / this.dpr, (s.x + s.w) / this.dpr, (s.y + s.h) / this.dpr];
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(strip[0], strip[1], strip[2] - strip[0], strip[3] - strip[1]);
+        ctx.clip();
+        ctx.clearRect(0, 0, this.w, this.h);
+        this.onto(ctx, kept.view, () => this.drawPlant(centre, strip));
+        ctx.restore();
+      }
+    }
+    this.lay(kept.ctx);
+  }
+
+  /** How far out the crown has grown, and how far one inquiry in it. */
+  private grownTo() {
+    return this.grown >= 1 ? Infinity : Math.max(...this.stretch) * 1.15 * smooth(this.grown);
+  }
+  private grownAt(i: number, reach: number) {
+    return smooth((reach - Math.hypot(this.X[i], this.Y[i])) / 0.22);
+  }
+
+  /** The crown grows from the middle outwards. What stands is kept on two sheets, since all leaves lie over all wood. */
+  private drawGrowing() {
+    const reach = this.grownTo();
+    const { zoom, thick, small, fine } = this.sizes();
+    const looks = this.looks();
+    let g = this.growing;
+    // Nobody moves it, as a rule. If somebody does, it begins two new sheets.
+    if (g?.looks !== looks || g.view !== this.view) this.growing = g = { wood: this.sheet(), leaves: this.sheet(), looks, view: this.view, done: 0 };
+    const from = g.done;
+    while (g.done < this.n && this.grownAt(this.outward[g.done], reach) >= 1) g.done++;
+    const fresh = this.outward.slice(from, g.done);
+    this.onto(g.wood, this.view, () => fresh.forEach((i) => this.drawWood(i, 1, thick)));
+    this.onto(g.leaves, this.view, () => fresh.forEach((i) => this.drawLeaves(i, 1, zoom, small, fine)));
+    const edge = this.outward.slice(g.done).filter((i) => this.grownAt(i, reach) > 0);
+    this.drawRings(zoom, reach);
+    this.lay(g.wood);
+    for (const i of edge) this.drawWood(i, this.grownAt(i, reach), thick);
+    this.lay(g.leaves);
+    for (const i of edge) this.drawLeaves(i, this.grownAt(i, reach), zoom, small, fine);
+    this.drawMiddle(zoom);
+    if (this.grown < 1) return;
+    // It is all there: this frame is the picture from now on.
+    this.growing = null;
+    const ctx = this.sheet();
+    const shown = this.ctx;
+    this.onto(ctx, this.view, () => this.lay(shown));
+    this.kept = { ctx, looks, view: this.view };
+  }
+
+  /** How large things stand at this height. Wood and leaves grow more slowly than the picture, which leaves room for words. */
+  private sizes() {
+    const zoom = this.view.k / this.home().k;
+    return { zoom, thick: 0.92 * (this.home().k / 480) ** 0.5 * zoom ** 0.42, small: this.small(zoom), fine: this.room() > 95 };
+  }
+
+  /** Everything but the words, or what of it lies in a box. */
+  private drawPlant(centre: number, box?: Box) {
+    const { zoom, thick, small, fine } = this.sizes();
+    const reach = this.grownTo();
+    const there = this.outward.filter((i) => this.grownAt(i, reach) > 0);
+    this.drawRings(zoom, reach);
+    for (const i of there) this.drawWood(i, this.grownAt(i, reach), thick, box);
+    if (centre >= 0) this.drawTies(centre, zoom);
+    for (const i of there) this.drawLeaves(i, this.grownAt(i, reach), zoom, small, fine, box);
+    this.drawMiddle(zoom);
+    if (this.picked?.type === "idea") this.drawIdea(this.picked.index, zoom);
+    if (this.picked?.type === "question") this.drawRays(this.picked.index, zoom);
+  }
+
+  /** Rings of growth: the nearer the middle, the less it rests on. */
+  private drawRings(zoom: number, reach: number) {
+    const { ctx } = this;
     const [a, b] = this.stretch;
     for (let r = 1; r <= 8; r++) {
       const at = Math.sqrt(r / 8) * 1.03;
@@ -679,81 +829,70 @@ export class CrownEngine {
         ctx.lineTo(this.sx(Math.cos(o) * e * a), this.sy(Math.sin(o) * e * b));
       }
       ctx.lineWidth = r === 8 ? 1 : 0.7;
-      ctx.strokeStyle = css(c.canopy, (r === 8 ? 0.16 : 0.1) * clamp(1.5 - zoom * 0.12, 0.4, 1));
+      ctx.strokeStyle = css(this.c.canopy, (r === 8 ? 0.16 : 0.1) * clamp(1.5 - zoom * 0.12, 0.4, 1));
       ctx.stroke();
     }
+  }
 
-    // Wood. It grows thicker more slowly than the picture grows.
-    const thick = 0.92 * (this.home().k / 480) ** 0.5 * zoom ** 0.42;
-    for (const i of this.order) {
-      const { c: line, w0, w1, stem } = this.wood[i];
-      const g = up(i);
-      if (g <= 0) continue;
-      const p = line.map((o) => ({ x: this.sx(o.x), y: this.sy(o.y) })) as Cubic;
-      if (Math.max(p[0].x, p[1].x, p[2].x, p[3].x) < 0 || Math.min(p[0].x, p[1].x, p[2].x, p[3].x) > w || Math.max(p[0].y, p[1].y, p[2].y, p[3].y) < 0 || Math.min(p[0].y, p[1].y, p[2].y, p[3].y) > h) continue;
-      const colour = mix(this.hue[i], c.moss, 0.55);
-      ctx.fillStyle = css(colour, (stem ? 0.62 : 0.34) * this.light[i]);
-      this.taper(p, w0 * thick * (stem ? 1 : 0.6), w1 * thick * (stem ? 1 : 0.6), g);
-    }
+  private drawWood(i: number, grown: number, thick: number, [x0, y0, x1, y1]: Box = [0, 0, this.w, this.h]) {
+    const { c: line, w0, w1, stem } = this.wood[i];
+    const p = line.map((o) => ({ x: this.sx(o.x), y: this.sy(o.y) })) as Cubic;
+    // Half its width, and more.
+    const pad = w0 * thick;
+    if (Math.max(p[0].x, p[1].x, p[2].x, p[3].x) < x0 - pad || Math.min(p[0].x, p[1].x, p[2].x, p[3].x) > x1 + pad || Math.max(p[0].y, p[1].y, p[2].y, p[3].y) < y0 - pad || Math.min(p[0].y, p[1].y, p[2].y, p[3].y) > y1 + pad) return;
+    this.ctx.fillStyle = css(mix(this.hue[i], this.c.moss, 0.55), (stem ? 0.62 : 0.34) * this.light[i]);
+    this.taper(p, w0 * thick * (stem ? 1 : 0.6), w1 * thick * (stem ? 1 : 0.6), grown);
+  }
 
-    if (centre >= 0) this.drawTies(centre, zoom);
-
-    // Leaves. They grow more slowly than the picture, which leaves room for words.
-    const small = this.small(zoom);
-    const fine = this.room() > 95;
-    for (const i of this.order) {
-      const g = up(i);
-      if (g <= 0 || !seen(i)) continue;
-      const light = this.light[i];
-      const line = this.twig[i].map((o) => ({ x: this.sx(o.x), y: this.sy(o.y) })) as Cubic;
-      ctx.strokeStyle = css(mix(this.hue[i], c.moss, 0.4), 0.75 * light);
-      ctx.lineWidth = clamp(0.9 * zoom ** 0.5, 0.8, 3.4);
-      ctx.beginPath();
-      ctx.moveTo(line[0].x, line[0].y);
-      ctx.bezierCurveTo(line[1].x, line[1].y, line[2].x, line[2].y, line[3].x, line[3].y);
-      ctx.stroke();
-      const readings = this.data.inquiries[i].readings;
-      const pointed = this.hover?.inquiry === i ? this.hover.reading : -1;
-      this.leaves[i].forEach((l, j) => {
-        const { state } = readings[j];
-        const s = q * l.long * small * g * (pointed === j ? 1.08 : 1);
-        const cos = Math.cos(l.angle + TAU / 4);
-        const sin = Math.sin(l.angle + TAU / 4);
-        ctx.setTransform(s * cos * 0.96, s * sin * 0.96, -s * sin, s * cos, this.sx(l.x) * this.dpr, this.sy(l.y) * this.dpr);
-        const px = this.dpr / s;
-        if (state === "planned") {
-          ctx.fillStyle = css(mix(c.white, this.pale[i], pointed === j ? 0.75 : 0.36), 0.92 * light);
-          ctx.fill(this.leaf);
-          ctx.strokeStyle = css(this.hue[i], 0.5 * light);
-          ctx.lineWidth = 0.85 * px;
-          ctx.stroke(this.leaf);
+  private drawLeaves(i: number, grown: number, zoom: number, small: number, fine: boolean, [x0, y0, x1, y1]: Box = [0, 0, this.w, this.h]) {
+    const { ctx, c } = this;
+    const r = this.roomy[i] * 1.8 * this.view.k;
+    const x = this.sx(this.X[i]);
+    const y = this.sy(this.Y[i]);
+    if (x < x0 - r || x > x1 + r || y < y0 - r || y > y1 + r) return;
+    const light = this.light[i];
+    const line = this.twig[i].map((o) => ({ x: this.sx(o.x), y: this.sy(o.y) })) as Cubic;
+    ctx.strokeStyle = css(mix(this.hue[i], c.moss, 0.4), 0.75 * light);
+    ctx.lineWidth = clamp(0.9 * zoom ** 0.5, 0.8, 3.4);
+    ctx.beginPath();
+    ctx.moveTo(line[0].x, line[0].y);
+    ctx.bezierCurveTo(line[1].x, line[1].y, line[2].x, line[2].y, line[3].x, line[3].y);
+    ctx.stroke();
+    const readings = this.data.inquiries[i].readings;
+    const pointed = this.hover?.inquiry === i ? this.hover.reading : -1;
+    this.leaves[i].forEach((l, j) => {
+      const { state } = readings[j];
+      const s = this.view.k * this.dpr * l.long * small * grown * (pointed === j ? 1.08 : 1);
+      const cos = Math.cos(l.angle + TAU / 4);
+      const sin = Math.sin(l.angle + TAU / 4);
+      ctx.setTransform(s * cos * 0.96, s * sin * 0.96, -s * sin, s * cos, this.sx(l.x) * this.dpr, this.sy(l.y) * this.dpr);
+      const px = this.dpr / s;
+      if (state === "planned") {
+        ctx.fillStyle = css(mix(c.white, this.pale[i], pointed === j ? 0.75 : 0.36), 0.92 * light);
+        ctx.fill(this.leaf);
+        ctx.strokeStyle = css(this.hue[i], 0.5 * light);
+        ctx.lineWidth = 0.85 * px;
+        ctx.stroke(this.leaf);
+      } else {
+        const full = state === "written";
+        ctx.fillStyle = css(full ? this.hue[i] : this.pale[i], (pointed === j ? 1 : 0.9) * light);
+        ctx.fill(this.leaf);
+        if (full) {
+          ctx.fillStyle = css(c.deep, 0.3 * light);
+          ctx.fill(this.shade);
         } else {
-          const full = state === "written";
-          ctx.fillStyle = css(full ? this.hue[i] : this.pale[i], (pointed === j ? 1 : 0.9) * light);
-          ctx.fill(this.leaf);
-          if (full) {
-            ctx.fillStyle = css(c.deep, 0.3 * light);
-            ctx.fill(this.shade);
-          } else {
-            ctx.strokeStyle = css(this.hue[i], 0.75 * light);
-            ctx.lineWidth = 0.9 * px;
-            ctx.stroke(this.leaf);
-          }
+          ctx.strokeStyle = css(this.hue[i], 0.75 * light);
+          ctx.lineWidth = 0.9 * px;
+          ctx.stroke(this.leaf);
         }
-        if (fine) {
-          ctx.strokeStyle = css(state === "written" ? c.tint : this.hue[i], (state === "written" ? 0.6 : 0.35) * light);
-          ctx.lineWidth = clamp(s / this.dpr / 60, 0.6, 1.6) * px;
-          ctx.stroke(this.veins);
-        }
-      });
-      ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    }
-
-    this.drawMiddle(zoom);
-    if (this.picked?.type === "idea") this.drawIdea(this.picked.index, zoom);
-    if (this.picked?.type === "question") this.drawRays(this.picked.index, zoom);
-    if (this.drawWords(centre, zoom, go, on)) fading = true;
-    return fading;
+      }
+      if (fine) {
+        ctx.strokeStyle = css(state === "written" ? c.tint : this.hue[i], (state === "written" ? 0.6 : 0.35) * light);
+        ctx.lineWidth = clamp(s / this.dpr / 60, 0.6, 1.6) * px;
+        ctx.stroke(this.veins);
+      }
+    });
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
   }
 
   private small(zoom = this.view.k / this.home().k) {

@@ -44,7 +44,7 @@ theorem convergent_cauchy {x : ℕ → X} {p : X} (hp : Tendsto x atTop (𝓝 p)
   linarith
 
 /-- Step 3. The distances of a Cauchy sequence from a point are bounded: late members are within
-`1 + d(x_N,a)`, and the finitely many others have a largest distance. -/
+`1 + d(x_N,a)`, and the finitely many others, if there are any, have a common upper bound. -/
 theorem cauchy_bounded {x : ℕ → X} (hx : CauchySeq x) (a : X) : ∃ C, ∀ n, dist (x n) a ≤ C := by
   obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.1 hx 1 one_pos
   have late : ∀ n ≥ N, dist (x n) a ≤ 1 + dist (x N) a := by

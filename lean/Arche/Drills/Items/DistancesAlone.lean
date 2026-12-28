@@ -487,7 +487,7 @@ def Cont (δ : X → X → ℝ) (δ' : Y → Y → ℝ) (f : X → Y) : Prop := 
 def Unif (δ : X → X → ℝ) (δ' : Y → Y → ℝ) (f : X → Y) : Prop :=
   ∀ ε > 0, ∃ r > 0, ∀ x x', δ x x' < r → δ' (f x) (f x') < ε
 
-/-- `f` is a Lipschitz map with the constant `L`. -/
+/-- The Lipschitz inequality. For `L ≥ 0` it says that `f` is a Lipschitz map with the constant `L`. -/
 def Lip (δ : X → X → ℝ) (δ' : Y → Y → ℝ) (L : ℝ) (f : X → Y) : Prop :=
   ∀ x x', δ' (f x) (f x') ≤ L * δ x x'
 

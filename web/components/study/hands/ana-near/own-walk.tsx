@@ -8,8 +8,8 @@ import "./near.css";
 const GIVEN: { name: ReactNode; s: Step }[] = [
   { name: "the sums 1, 3, 7, 15", s: { a: 1, b: 2, from: 0 } },
   { name: "the sums 1, 5, 21, 85", s: { a: 1, b: 4, from: 0 } },
-  { name: "multiply by −2", s: { a: 9, b: -2, from: 1 } },
-  { name: "multiply by 3", s: { a: 2, b: 3, from: 0 } },
+  { name: "multiply by −2 and add 9", s: { a: 9, b: -2, from: 1 } },
+  { name: "multiply by 3 and add 2", s: { a: 2, b: 3, from: 0 } },
 ];
 /** The reader's own step x -> a + bx, and the number it starts from. */
 const own = kept<Step>(GIVEN[1].s);
@@ -51,7 +51,7 @@ function WalkSays({ s }: { s: Step }) {
     return (
       <>
         <p className="big">Your walk does not settle.</p>
-        <p>Each difference is {signed(s.b)} times the one before, and this is an odd number. So the next one cannot be halved more often. {far}</p>
+        <p>Each difference is {signed(s.b)} times the one before, and {signed(s.b)} is an odd number. So all of them can be halved equally often. {far}</p>
       </>
     );
   return (
@@ -110,7 +110,7 @@ function Pair({ s }: { s: Step }) {
             <p className="big">
               {b === 1 ? "It keeps every usual distance" : `It multiplies every usual distance by ${b}`}, {k ? <>and every halving distance by <Part k={k} />.</> : `${b === 1 ? "and" : "but keeps"} every halving distance${b === 1 ? " too" : ""}.`}
             </p>
-            <p>{k ? `The difference is multiplied by ${signed(s.b)}. So it can be halved ${times(k)} more than before.` : `The difference is multiplied by ${signed(s.b)}, an odd number. So it can be halved as often as before.`}</p>
+            <p>{x === y ? "Here the two numbers are the same, and so are their images. Both distances are 0." : k ? `The difference is multiplied by ${signed(s.b)}. So it can be halved ${times(k)} more than before.` : `The difference is multiplied by ${signed(s.b)}, an odd number. So it can be halved as often as before.`}</p>
           </>
         )}
       </div>

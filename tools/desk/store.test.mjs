@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { blamed, joined, onceEach, oneHead } from "./prepare.mjs";
+import { both, closed, lines } from "./rules.mjs";
 import { Refused, Store, again, checks, decide, handing, letGo, passes, release, sane, standing } from "./store.mjs";
 
 const text = { id: "reading:dev.a.b", mark: "m1", title: "A", review: "read", lean: { claims: 2, open: 0, used: 1, bare: [] } };
@@ -189,4 +190,24 @@ test("a pull request answers for the files that do not build, not for those that
   assert.deepEqual(await names("./web/Live.tsx:3:1\nUnexpected token\n"), [1]);
   // The type checker runs inside `web` and leaves that out of the names.
   assert.deepEqual(await names("parts.tsx(65,7): error TS2304: Cannot find name 'bounds'.\nFailed to type check.\n"), [2]);
+});
+
+test("two branches that add a rule to a style sheet at the same place both keep theirs, whole", () => {
+  const top = ".top {\n  color: red;\n}\n", end = ".pin {\n  height: 100%;\n}\n";
+  const one = ".a .top {\n  --sign: var(--c);\n}\n", other = ".b .top,\n.c .top {\n  --sign: var(--c);\n}\n";
+  assert.equal(both(top + end, top + one + end, top + other + end), top + one + other + end);
+  const narrow = (rule) => `@media (max-width: ${rule.length}px) {\n${rule}}\n`;
+  const joined = both(top, top + narrow(one), top + narrow(other));
+  assert.ok(closed(joined));
+  assert.equal(joined, top + narrow(one) + narrow(other));
+  // Two changes inside one block are both kept.
+  const block = (a, b) => `@media print {\n  .x { top: ${a}; }\n  .m { top: 0; }\n  .y { top: ${b}; }\n}\n`;
+  assert.equal(both(block(1, 1), block(2, 1), block(1, 2)), block(2, 2));
+});
+
+test("brackets in comments and strings of a style sheet do not count", () => {
+  assert.equal(closed('/* { */ .a::before { content: "}{"; }'), true);
+  assert.equal(closed(".a { .b { }"), false);
+  assert.equal(closed("} .a {"), false);
+  assert.equal(lines("/* one */\n.a,\n.b {\n  top: 0;\n}\n", false).split("\n").length, 3);
 });

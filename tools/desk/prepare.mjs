@@ -111,13 +111,15 @@ export async function gather(repo, site, pulls, tell) {
     await git("worktree", "prune");
     await git("worktree", "add", "-q", "--detach", site, `origin/${BASE}`);
   }
-  // Style sheets and lists of checks grow at their ends: keep both sides.
+  // Style sheets and lists of checks grow at their ends: keep both sides. A style sheet is joined by whole rules (rules.mjs).
   const unions = join(site, "..", "unions");
-  writeFileSync(unions, "*.css merge=union\nweb/scripts/check-pages.mjs merge=union\n");
+  writeFileSync(unions, "*.css merge=rules\nweb/scripts/check-pages.mjs merge=union\n");
+  const quoted = (path) => `'${path.replaceAll("'", "'\\''")}'`;
+  const rules = `${quoted(process.execPath)} ${quoted(join(import.meta.dirname, "rules.mjs"))} %O %A %B`;
   for (const [i, branch] of branches.entries()) {
     tell("Putting the branches together", `${i + 1} of ${branches.length}`);
     try {
-      await there("-c", `core.attributesFile=${unions}`, "merge", "-q", "--no-edit", "-X", "theirs", `origin/${branch}`);
+      await there("-c", `core.attributesFile=${unions}`, "-c", `merge.rules.driver=${rules}`, "merge", "-q", "--no-edit", "-X", "theirs", `origin/${branch}`);
     } catch (e) {
       // What is left is a file deleted on one side or added on both: the newer side counts.
       const files = (await there("diff", "--name-only", "--diff-filter=U")).split("\n").filter(Boolean);

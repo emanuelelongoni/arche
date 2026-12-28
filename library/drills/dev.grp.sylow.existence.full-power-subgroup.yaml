@@ -138,8 +138,7 @@ piles:
   title: How many small orbits?
   show: 2
   place: after the count of subgroups
-  note: '*One orbit for each subgroup.* An orbit whose size is not divisible by the prime consists of the left cosets of
-    one subgroup. Count these orbits first, and then see what is left.'
+  note: '*One orbit for each subgroup.* Let $p^n$ be the full power of a prime $p$ in the order of the group, which translates its subsets with $p^n$ elements. An orbit whose size is not divisible by $p$ consists of the left cosets of one subgroup of order $p^n$. Count these orbits first, and then see what is left.'
   items:
   - id: dev.grp.sylow.existence.full-power-subgroup/pairs-in-the-pentagon
     marks: {purpose: small-orbits-and-subgroups, capability: apply, about: [grp.sylow.stabiliser-of-a-subset], needs: [],
@@ -207,7 +206,7 @@ piles:
   title: Which orders are sure?
   show: 1
   place: after the theorem on all powers of a prime
-  note: '*Factor the number.* The theorem speaks about powers of one prime that divide the order. About other divisors it says nothing. To exclude one of them, one group of this order without such a subgroup is enough.'
+  note: '*Factor the number.* The theorem speaks about powers of one prime that divide the order. About other divisors it says nothing. To exclude a divisor $d$ of $60$, it is enough to find one group of order $60$ that has no subgroup of order $d$.'
   items:
   - id: dev.grp.sylow.existence.full-power-subgroup/order-sixty
     marks: {purpose: divisor-to-subgroup, capability: apply, about: [grp.sylow.prime-power-subgroups], needs: [], world: any,

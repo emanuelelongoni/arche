@@ -34,7 +34,7 @@ body: |-
 
   The proof by rotation of tuples ([[grp.actions.cauchy.proof-rotate-tuples-with-product-e]]) has the same plan. The number of tuples $(x_1, \dots, x_p)$ with product $e$ is $N^{p-1}$ and so depends only on $N$, and modulo $p$ it is the number of solutions of $x^p = e$.
 
-  Modulo $p^2$ the number is not determined by $N$. For $p = 2$ the cyclic group with four elements has one subgroup of order $2$, and the other group with four elements has three.
+  Modulo $p^2$ the number $s_k(G)$ of subgroups need not be determined by $N$. For $p = 2$ the cyclic group with four elements has one subgroup of order $2$, and the other group with four elements has three.
 source:
   path: docs/proposals/illuminating-proofs/README.md
   original: true
@@ -102,12 +102,11 @@ requires:
   reason: It gives the sizes of the orbits.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
-  reason: A cyclic group has one subgroup of each order, which is the value that all groups share.
+  reason: The cyclic group of order N has one subgroup of order p^k when p^k divides N. So every group of order N has a number of them that leaves the remainder one modulo p.
 relations:
 - relation: illuminates
   target: grp.sylow.existence.proof-wielandt-subsets
-  reason: It uses the same action, keeps the cyclic group beside G, and so gets the number of subgroups and not
-    only that there is one.
+  reason: It uses the same action, keeps the cyclic group beside G, and so gets the number of subgroups modulo p and not only that there is one.
 - relation: illuminates
   target: x.grp.sylow.existence.19
   reason: It is the theorem of that problem, whose solution already compares with a cyclic group; here the value

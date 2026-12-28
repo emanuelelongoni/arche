@@ -15,6 +15,7 @@ Opened on 27 December 2026. The papers of Lindström, Gessel and Viennot, Kirchh
 | 668 open for about twenty years, announced in August 2026, now 2396 | [Survey of October 2026](https://arxiv.org/html/2610.27175v2); [Epoch AI](https://epoch.ai/frontiermath/open-problems/hadamard) marks the problem as provisionally solved |
 | The permanent as a determinant: size $2^n - 1$ (Grenet), exactly 7 for three rows (Alper, Bogart, Velasco), Valiant's conjecture | [The determinantal complexity of the 4×4 permanent](https://arxiv.org/abs/2611.06658), introduction |
 | No fast method for the permanent is known (On trust) | [Computing the permanent](https://en.wikipedia.org/wiki/Computing_the_permanent) |
+| Valiant's conjecture, a preprint of November 2026 | [Preprint](https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/paper.pdf) and [scope of the formal version](https://github.com/openai/math/blob/main/lean/docs/379.md), abstract and scope read on 28 December 2026. Its bound for circuits gives the one for tables, because a determinant has small circuits. **This will date** |
 
 Without a source: that the law of areas is one of Kepler's laws, and the names of Cramer, Cauchy and Binet, and Hadamard for their theorems. The bound for the largest box is not given a name.
 

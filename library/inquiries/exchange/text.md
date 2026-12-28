@@ -621,7 +621,7 @@ If a state has the average $-m$ with $m > \frac12$, then the weight of the rever
 Let $J = 2$. For each $N$, $\mu_N(h)$ tends to $0$ as the field $h > 0$ tends to $0$. But for each $h > 0$, however small, $\mu_N(h) > 0.4$ for all large $N$.
 :::
 
-*First the field away, then the large nail: $0$. First the large nail, then the field away: more than $0.4$.* The two limits cannot be exchanged. And this is not a defect of the calculation. *It is the magnet.* The trace of a field that is no longer there is exactly the difference between the two orders.
+*First the field away, then the large nail: $0$. First the large nail, then the field away: never below $0.4$.* (*On trust:* for each $h > 0$ the numbers $\mu_N(h)$ do settle on a limit as $N$ grows. Our estimate shows only that this limit cannot be less than $0.4$.) The two limits cannot be exchanged. And this is not a defect of the calculation. *It is the magnet.* The trace of a field that is no longer there is exactly the difference between the two orders.
 
 Look at the proof for the place where the pace was lost. The factor $e^{-Nh}$ is small only if $N$ is large compared with $\frac1h$. The weaker the field, the larger the nail must be. For a real nail $N$ is about $10^{23}$, so a field that deserves the name "zero" would have to be absurdly weak. The nail is finite, and still the order in which $N$ comes first describes it, and the other one does not.
 
@@ -704,7 +704,7 @@ The chance tends to $\frac6{\pi^2} = 0.6079\dots$ Two exchanges, and the lake ha
 
 ## Still open
 
-**A magnet with neighbours.** In our nail each arrow sees all others. In a crystal it sees mainly its neighbours, and by quantum theory it is no simple arrow with two directions. The usual model for this is that of Werner Heisenberg. Nobody doubts that in space, at low temperature, it is a magnet. *On trust:* a paper of 2012 by Michele Correggi and Alessandro Giuliani calls the proof an important open problem, and we know of no proof since.
+**A magnet with neighbours.** In our nail each arrow sees all others. In a crystal it sees mainly its neighbours, and by quantum theory it is no simple arrow with two directions. The usual model for this is that of Werner Heisenberg. Hardly anybody doubted that in space, at low temperature, it is a magnet, but for a very long time there was no proof. *On trust:* a paper of 2012 by Michele Correggi and Alessandro Giuliani still calls it an important open problem. In September 2026 a proof was announced, found by a computer system. It says that at every sufficiently low temperature an endless crystal has a state of equilibrium in which the arrows prefer one direction, although there is no field. Its formal version has been checked by computer. As far as we know, no expert has yet published a review of the written proof.
 
 **Water without friction.** Stir water, and it comes to rest, because its friction turns motion into heat. Let the friction become smaller and smaller. In experiments with strong turbulence the loss does not seem to become smaller with it. But a smooth flow with friction $0$ loses nothing. So here, too, "first the limit of the flow" and "first the limit of the loss" seem to disagree, and what runs away goes into ever smaller eddies. *On trust:* a proof from the equations of fluids is missing, and in 2025 a large calculation even suggested that without walls the loss does die out.
 

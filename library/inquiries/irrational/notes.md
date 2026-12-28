@@ -17,8 +17,9 @@ Opened on 27 December 2026. The original papers were not opened.
 | Erdős 1962 | [Cambridge](https://www.cambridge.org/core/product/C58E2A11581CC8339EB40B2176DADBC5/core-reader) |
 | Apéry, June 1978, the disbelief, Beukers, the factor $(\sqrt2-1)^{4n}$ | [Apéry's theorem](https://en.wikipedia.org/wiki/Ap%C3%A9ry%27s_theorem) |
 | Euler's constant: nothing known, the denominator would be enormous | [arXiv 2511.01849](https://arxiv.org/abs/2511.01849), [MathWorld](https://mathworld.wolfram.com/Euler-MascheroniConstant.html) |
-| $\zeta(5)$, September 2026; $\zeta(7)$ open; infinitely many odd ones irrational | [arXiv 2611.16156](https://arxiv.org/abs/2611.16156), [formal check](https://github.com/danromik/zeta5-irrationality) |
+| $\zeta(5)$, September 2026; infinitely many odd ones irrational | [arXiv 2611.16156](https://arxiv.org/abs/2611.16156), [formal check](https://github.com/danromik/zeta5-irrationality) |
 | Schanuel's conjecture, announced December 2026 | [MathWorld](https://mathworld.wolfram.com/SchanuelsConjecture.html), [DataCamp](https://www.datacamp.com/blog/OpenAI-claimed-proof-schanuels-conjecture) |
+| All odd powers, December 2026 | [Preprint](https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf) (abstract), [scope of the formal version](https://github.com/openai/math/blob/main/lean/docs/382.md), read on 28 December 2026. **This will date** |
 
 **These will date:** the paragraphs on $\zeta(5)$, $\zeta(7)$ and Schanuel's conjecture. Read them again before the text goes online.
 

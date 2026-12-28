@@ -12,7 +12,7 @@ Looked up on 28 December 2026.
 | The numbers of Dedekind, 1897, the ninth found in 2023 by two groups, the tenth not known | the article on the Dedekind numbers in Wikipedia (December 2026); Jäkel, [arXiv 2304.00895](https://arxiv.org/abs/2304.00895); Van Hirtum and others, [arXiv 2304.03039](https://arxiv.org/abs/2304.03039), pages with the abstracts |
 | Birkhoff's theorem | the article in Wikipedia, with its references to a paper of 1937 |
 | Linnainmaa 1976, several people at about that time | the article on automatic differentiation in Wikipedia, which cites Griewank: suggested since the late 1960s, the inventor is unknown |
-| Pictures between two subgroups, Pálfy and Pudlák 1980 | the article on the finite lattice representation problem in Wikipedia. That it is still open rests on this article |
+| Pictures between two subgroups, Pálfy and Pudlák 1980 | the article on the finite lattice representation problem in Wikipedia. That it was open until 2026 rests on this article |
 
 Union-closed sets: open according to `entropy` and to a search on the same day. Look at all of "Still open" again before the text goes online.
 

@@ -697,7 +697,7 @@ In $V$ there are no two points at a fractional distance. So $V$ is not a nearly 
 
 ## Still open
 
-**Which patterns must be there?** A set of positive length contains every finite pattern, made small enough. Paul Erdős asked in 1974 whether there is an *infinite* pattern with this property, a set of infinitely many points of which each set of positive length contains a copy, shifted and made larger or smaller. He wrote that he hoped there is none. *On trust:* it is not even known for the pattern $1, \frac12, \frac14, \frac18, \dots$
+**Which patterns must be there?** A set of positive length contains every finite pattern, made small enough. Paul Erdős asked in 1974 whether there is an *infinite* pattern with this property, a set of infinitely many points of which each set of positive length contains a copy, shifted and made larger or smaller. He wrote that he hoped there is none. *On trust:* for fifty years this was not even known for the pattern $1, \frac12, \frac14, \frac18, \dots$ A preprint of September 2026 gives a set of positive length that contains no copy of it, and the formal version of the proof has been checked by computer. Whether every infinite pattern can be avoided in this way is not known.
 
 **Paint the plane.** How much of the plane can one paint if no two painted points are at exactly the distance $1$? Discs with the diameter $1$, arranged like coins that keep the distance $1$ from each other, fill about $0.2267$ of it. The best that is known is a pattern of Hallard Croft from 1967, with $0.2293$. Erdős thought it very likely that a quarter cannot be reached. *On trust:* Gergely Ambrus and four others have proved it in the 2020s, with the bound $0.2470$. Between the two numbers nobody knows the truth.
 

@@ -14,6 +14,7 @@ Opened on 27 December 2026. Of the two papers only the page with the abstract wa
 | Vaughan about 1977 | [Inscribed square problem](https://en.wikipedia.org/wiki/Inscribed_square_problem) |
 | The shape made of numbers | Björner, [A cell complex in number theory](https://arxiv.org/abs/1101.5704), abstract |
 | The growth of the sum and the Riemann hypothesis | [Mertens function](https://en.wikipedia.org/wiki/Mertens_function) |
+| Two proofs of the Riemann hypothesis announced | [Banks](https://arxiv.org/abs/2612.09198), an account of the proof by Alpöge and Claude; [Hassanat](https://arxiv.org/abs/2612.08225), on the review that has begun; [the second proof](https://github.com/openai/math/blob/main/lean/docs/384.md), scope of the formal version, with a [report on two independent runs](https://onthewire.ai/article/openai-says-it-has-proved-the-extended-riemann-hypothesis-and-two-independent-ru). Abstracts, scope and report read, on 28 December 2026. **This will date** |
 
 The proof about the fence, by the parity of a ray, was worked out for this text. It is not taken from the paper, which uses other conditions.
 

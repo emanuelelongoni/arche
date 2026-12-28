@@ -1,0 +1,90 @@
+id: comb.nets.wilson.proof
+kind: proof
+cluster: comb-nets
+status: draft
+title: Begin with three ways and add ears
+gist: A graph with two hubs and three ways gives all even orders, and each new ear is stirred into the rest by one round.
+body: |-
+  *The idea*
+
+  Every graph of this kind contains two vertices joined by three ways, and it grows from there by adding paths. The only danger is to begin with the exceptional graph, and one can always begin elsewhere.
+
+  *The argument*
+
+  *Step 1.* The graph $G$ contains a subgraph $\Theta(a,b,c)$ with $(a,b,c)\ne(1,2,2)$. By [[comb.minors.ears]] there is an ear decomposition $G_0,\ldots,G_r=G$. As $G$ is not a cycle, $r\ge1$. A cycle with an ear is a graph $\Theta(a,b,c)$. Suppose that $G_1$ is $\Theta(1,2,2)$, with the ways $x,a,y$ and $x,b_1,b_2,y$ and $x,c_1,c_2,y$. Since $G\ne G_1$, there is another ear $Q$. Let $e$ be the number of its inner vertices.
+
+  Any two vertices of $G_1$ lie on a common cycle $Z$ of $G_1$, for one can take two ways that contain them. If the ends of $Q$ divide $Z$ into paths with $s$ and $t$ inner vertices, then $Z$ and $Q$ form a graph with two hubs and three ways, with $s$, $t$ and $e$ inner vertices. The cycles of $G_1$ have $5$, $5$ and $6$ vertices, so $s+t$ is $3$ or $4$. Hence this graph is $\Theta(1,2,2)$ only if $s+t=3$, $\{s,t\}=\{1,2\}$ and $e=2$, or if $s=t=2$ and $e=1$. We may suppose that one of these holds for every choice of $Z$.
+
+  - Let $e=1$, and let $f$ be the inner vertex of $Q$. The ends of $Q$ are opposite each other on the cycle with $6$ vertices, and no cycle with $5$ vertices contains both. So they are not $x,y$, and by exchanging $x$ and $y$ we may suppose that they are $b_1$ and $c_2$. The vertices $b_1$ and $x$ are joined by an edge, by the way $b_1,b_2,y,a,x$ and by the way $b_1,f,c_2,c_1,x$. This is $\Theta(0,3,3)$.
+  - Let $e=2$, and let $f_1,f_2$ be the inner vertices of $Q$. The ends of $Q$ are two vertices that are not neighbours on a cycle with $5$ vertices, and the cycle with $6$ vertices does not contain both. So one of them is $a$. By exchanging $x$ and $y$, and the two ways with two inner vertices, we may suppose that the other one is $b_1$, and that $Q$ is $a,f_1,f_2,b_1$. The vertices $a$ and $x$ are joined by an edge, by the way $a,f_1,f_2,b_1,x$ and by the way $a,y,c_2,c_1,x$. This is $\Theta(0,3,3)$ again.
+
+  *Step 2.* Let $H$ be a $2$-connected subgraph of $G$ with at least $4$ vertices, let $H'$ consist of $H$ and an ear $Q$ of $H$, and suppose that $W_u(H)$ contains all even permutations for a vertex $u$ of $H$. Then $W_u(H')$ contains all even permutations for each vertex $u$ of $H'$. By part (c) of [[comb.nets.group]] the choice of the vertex does not matter, neither in $H$ nor in $H'$. So let $u$ be one end of $Q$, let $u'$ be the other one, and let $N$ be the set of the vertices of $H$ other than $u$. Then $|N|\ge3$. By part (d) there, $W=W_u(H')$ contains $\operatorname{Alt}(N)$. If $Q$ has no inner vertex, this is the claim. Otherwise let $E$ be the set of the inner vertices of $Q$.
+
+  The vertex $u'$ has a neighbour $w\ne u$ in $H$. Otherwise $u$ would be its only neighbour, and $H$ without $u$ would not be connected. The graph $H$ without $u'$ is connected, so it contains a path from $w$ to $u$. Let the hole go from $u$ along $Q$ to $u'$, then to $w$, and along this path back to $u$. This is a cycle. Its permutation $\tau\in W$ is a cycle that moves the places of $E$, the place $u'$, the place $w$ and other places of $N$, and $\tau(w)=u'$.
+
+  The group $W$ is transitive on $N\cup E$, because $\operatorname{Alt}(N)$ is transitive on $N$ and $\tau$ carries each place of $E$ to $u'$ after some rounds. Consider a partition of $N\cup E$ that $W$ preserves, and suppose that the part $K$ of $u'$ has another element. If $K$ contains an element of $E$, then each element of $\operatorname{Alt}(N)$ fixes it and so maps $K$ to itself. Since some of them move $u'$, the part $K$ contains a second element of $N$ in any case. Now $\operatorname{Alt}(N)$ is primitive on $N$: for $|N|=3$ because the size of a part divides $3$, and for $|N|\ge4$ because it is $2$-transitive. So $N\subseteq K$. In particular $w$ and $\tau(w)=u'$ are in $K$, hence $\tau K=K$. So $K$ contains all places that $\tau$ moves, among them $E$, and $K$ is everything. Hence $W$ is primitive. It contains a $3$-cycle, and by [[grp.permutation-groups.jordan]] it contains all even permutations.
+
+  *Step 3.* The group $W_v(G)$ contains all even permutations. Take $H_0=\Theta(a,b,c)$ from the first step. By [[comb.nets.theta]] its puzzle group contains all even permutations. As long as a $2$-connected subgraph $H$ is not all of $G$, it has an ear: this is the argument in the third step of [[comb.minors.ears.proof]], which uses only that $H$ has at least two vertices and that $G$ is $2$-connected. By the first step there, a $2$-connected graph with an ear is $2$-connected. So one gets from $H_0$ to $G$ by adding finitely many ears, and the second step applies to each. A graph $\Theta(a,b,c)$ has at least $4$ vertices.
+
+  *Step 4.* The theorem holds. The alternating group has the index $2$ in the symmetric group, so $W_v(G)$ is one of the two. By part (e) of [[comb.nets.group]] it contains an odd permutation exactly if $G$ is not bipartite. The second paragraph of the statement follows by part (b) there. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+proves: comb.nets.wilson
+requires:
+- atom: comb.minors.ears
+  capability: apply
+  reason: Take a graph apart into ears.
+- atom: comb.minors.ears.proof
+  capability: apply
+  reason: Find an ear for any 2-connected subgraph.
+- atom: comb.nets.theta
+  capability: apply
+  reason: Begin with a graph that gives all even permutations.
+- atom: comb.nets.group
+  capability: apply
+  reason: Change the hole, pass to a subgraph, and read the sign.
+- atom: grp.permutation-groups.jordan
+  capability: apply
+  reason: Pass from one 3-cycle in a primitive group to all even permutations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A good beginning
+  output: The graph $G$ contains a subgraph $\Theta(a,b,c)$ with $(a,b,c)\ne(1,2,2)$.
+- id: s2
+  title: Stir in an ear
+  output: If the puzzle group of a $2$-connected subgraph with at least $4$ vertices contains all even permutations,
+    the same holds after adding an ear.
+- id: s3
+  title: All even permutations
+  output: The group $W_v(G)$ contains all even permutations.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The sign decides
+  output: The theorem holds.
+  after:
+  - s3
+hypotheses:
+- hypothesis: G is 2-connected
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: G is not a cycle
+  used_in:
+  - s1
+- hypothesis: G is not Θ(1,2,2)
+  used_in:
+  - s1
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s3

@@ -1,0 +1,97 @@
+.net {
+  max-width: 460px;
+  margin: 0 auto;
+}
+.net__line {
+  stroke: var(--ink-4);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.net__line--new {
+  stroke: var(--other);
+  stroke-width: 4;
+}
+.net__under {
+  fill: var(--field);
+}
+.art .net__place {
+  font-size: 16px;
+  fill: var(--ink-3);
+}
+.tile circle {
+  fill: var(--air-2);
+  stroke: var(--ink-3);
+  stroke-width: 1.6;
+}
+.art .tile text {
+  font-size: 22px;
+  font-style: italic;
+  fill: var(--ink);
+}
+.tile--can {
+  cursor: pointer;
+  outline: none;
+}
+.tile--can circle {
+  stroke: var(--canopy);
+  stroke-width: 3.5;
+}
+.tile--can:focus-visible circle {
+  stroke-width: 6;
+}
+.tile--lit circle {
+  fill: var(--moss-soft);
+}
+.net__press {
+  cursor: pointer;
+  outline: none;
+}
+.net__press circle {
+  fill: var(--air-2);
+  stroke: var(--canopy);
+  stroke-width: 2.4;
+}
+.net__press:focus-visible circle {
+  stroke-width: 6;
+}
+.net__press[aria-pressed="true"] circle {
+  fill: var(--canopy);
+}
+.art .net__press text {
+  font-size: 19px;
+  fill: var(--ink);
+}
+.art .net__press[aria-pressed="true"] text {
+  fill: var(--air);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tile {
+    transition: transform 0.18s ease-out;
+  }
+}
+.send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+}
+.plate .send .choose {
+  margin-bottom: 8px;
+}
+.plate .send .choose button {
+  min-width: 38px;
+  padding: 4px 9px;
+}
+.map {
+  white-space: nowrap;
+}
+.quot {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1.25;
+}
+.quot > :last-child {
+  border-top: 1px solid var(--ink-3);
+}

@@ -1,0 +1,147 @@
+owner: dev.comb.nets.seven.the-net-that-refuses
+piles:
+- name: fractions
+  title: Fractions modulo five
+  show: 1
+  place: after the note on the projective line
+  note: '*Turn each division into a multiplication.* Modulo $5$ we have $\frac12 = 3$, $\frac13 = 2$ and $\frac14 = 4$.
+    At $\infty$ only the two numbers in front of $z$ count. If the denominator is $0$, the value is $\infty$.'
+  items:
+  - id: dev.comb.nets.seven.the-net-that-refuses/values
+    marks: {purpose: moebius-values, capability: apply, about: [comb.nets.seven], needs: [], world: remainders modulo 5,
+      load: 2, belief: 'If the denominator is $0$, the value is $0$.'}
+    form: numbers
+    question: Let $f(z) = \dfrac{z + 1}{z + 3}$, with remainders modulo $5$ and the point $\infty$. Give remainders from
+      $0$ to $4$.
+    rows:
+    - $f(0)$
+    - $f(1)$
+    - $f(\infty)$
+    - the $z$ with $f(z) = \infty$
+    answer:
+    - 2
+    - 3
+    - 1
+    - 2
+    explanation: $f(0) = \frac13 = 2$ and $f(1) = \frac24 = \frac12 = 3$. At $\infty$ the value is $\frac11 = 1$. The denominator
+      is $0$ for $z = -3 = 2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.comb.nets.seven.the-net-that-refuses/find-the-rest
+    marks: {purpose: map-from-three-points, capability: apply, about: [grp.linear.pgl2-sharply-three-transitive], needs: [],
+      world: remainders modulo 5, load: 2, belief: The other three points can still be chosen.}
+    form: numbers
+    question: A map $z \mapsto \frac{\alpha z + \beta}{\gamma z + \delta}$ modulo $5$ sends $\infty$ to $0$, $0$ to $\infty$
+      and $1$ to $3$. Where does it send the others?
+    rows:
+    - the point $2$
+    - the point $3$
+    - the point $4$
+    answer:
+    - 4
+    - 1
+    - 2
+    explanation: The first two conditions leave $z \mapsto \frac kz$, and the third one gives $k = 3$. Now $\frac32 = 9
+      = 4$, $\frac33 = 1$ and $\frac34 = 12 = 2$.
+    lean:
+      status: open
+      scope: To be written.
+- name: three
+  title: Three are free
+  show: 1
+  place: after the board with three choices
+  note: '*Count the choices.* Three tiles can be sent to any three places, and then everything is fixed. If one of them
+    is held where it is, two are still free, and so on.'
+  items:
+  - id: dev.comb.nets.seven.the-net-that-refuses/how-many-fix
+    marks: {purpose: counting-with-three-points, capability: apply, about: [grp.linear.pgl2-sharply-three-transitive], needs: [],
+      world: remainders modulo 5, load: 2, belief: 'If two tiles are home, all are home.'}
+    form: numbers
+    question: The hole is at home. How many of the $120$ orders that can be reached have these tiles at home (and perhaps
+      others as well)?
+    rows:
+    - the tile on $\infty$
+    - the tiles on $\infty$ and $0$
+    - the tiles on $\infty$, $0$ and $1$
+    answer:
+    - 20
+    - 4
+    - 1
+    explanation: Choose targets for the other tiles of the three. If one is fixed, there are $5 \cdot 4$ choices for two
+      others. If two are fixed, there are $4$ for a third. If three are fixed, there is nothing left to choose.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.comb.nets.seven.the-net-that-refuses/three-round
+    marks: {purpose: map-from-three-points, capability: apply, about: [comb.nets.seven], needs: [], world: remainders modulo
+        5, load: 3, belief: 'If three tiles go round, the others can stay.'}
+    form: numbers
+    question: The tile from $\infty$ comes to $0$, the one from $0$ to $1$, and the one from $1$ to $\infty$. Where must
+      the others be?
+    rows:
+    - the tile from $2$
+    - the tile from $3$
+    - the tile from $4$
+    answer:
+    - 4
+    - 2
+    - 3
+    explanation: The map is $z \mapsto \frac{1}{1 - z}$. It sends $2$ to $\frac{1}{-1} = 4$, $3$ to $\frac1{-2} = \frac13
+      = 2$ and $4$ to $\frac1{-3} = \frac12 = 3$. So the other three go round too.
+    lean:
+      status: open
+      scope: To be written.
+- name: keeps
+  title: What stays the same
+  show: 1
+  place: after the pause on a single cross-ratio
+  note: '*Four at a time.* If $\infty$ is among the four numbers, leave out the two factors that contain it. The order of
+    the four matters. And one number that has changed is enough to exclude a position.'
+  items:
+  - id: dev.comb.nets.seven.the-net-that-refuses/cross-ratios
+    marks: {purpose: cross-ratio-modulo-five, capability: apply, about: [comb.nets.seven], needs: [], world: remainders
+        modulo 5, load: 2, belief: The cross-ratio does not depend on the order of the points.}
+    form: numbers
+    question: Compute $\frac{(z_4 - z_2)(z_3 - z_1)}{(z_4 - z_1)(z_3 - z_2)}$ modulo $5$, as a remainder from $0$ to $4$.
+    rows:
+    - $0, 1, 2, 3$
+    - $\infty, 0, 1, 4$
+    - $\infty, 1, 2, 4$
+    answer:
+    - 3
+    - 4
+    - 3
+    explanation: For $0, 1, 2, 3$ one gets $\frac{2 \cdot 2}{3 \cdot 1} = 4 \cdot 2 = 3$. If the first point is $\infty$,
+      what is left is $\frac{z_4 - z_2}{z_3 - z_2}$. This is $\frac41 = 4$ and $\frac31 = 3$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.comb.nets.seven.the-net-that-refuses/which-shapes
+    marks: {purpose: shapes-of-reachable-changes, capability: recognise, about: [comb.nets.seven], needs: [], world: permutations,
+      load: 3, belief: Whatever is an even permutation can be reached.}
+    form: choice
+    many: true
+    question: The hole is at home again. Which changes of the six tiles are possible on this net?
+    options:
+    - two tiles change places, four stay
+    - four tiles go round, two stay
+    - five tiles go round, one stays
+    - three tiles go round, three stay
+    - two pairs change places, two tiles stay
+    notes:
+    - How many places would be fixed?
+    - ''
+    - ''
+    - How many places would be fixed?
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: A map that fixes three points is the identity. So whatever leaves three or four tiles at home and moves
+      the others is impossible. The short round moves four tiles in a circle and leaves two. The long round moves five and
+      leaves one. And $z \mapsto -z$ exchanges $1$ with $4$ and $2$ with $3$, and leaves $0$ and $\infty$.
+    lean:
+      status: open
+      scope: To be written.

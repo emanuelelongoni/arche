@@ -1,0 +1,106 @@
+id: top.lens.equivariant.proof
+kind: proof
+cluster: top-lens
+status: draft
+title: The zeros come in groups of p
+gist: Deform one map into the other through maps that respect the turn. Where the deformation passes through zero, it
+  does so at p places at once.
+body: |-
+  *The idea*
+
+  The difference of the two degrees counts the zeros of a map between them. If this map respects the turn too, each zero is one of $p$, and all of them count alike. One only has to keep the zeros away from the walls of a room that $g$ turns into the next one.
+
+  *The argument*
+
+  For $p=1$ there is nothing to show, so let $p\ge2$. Let $\Omega=\{x\in\mathbb C^2:1<|x|<2\}$. We look for a continuous $H:\overline\Omega\to\mathbb C^2$ with
+  $$H(x)=F_0(x)\text{ for }|x|=1,\qquad H(x)=F_1(\tfrac x2)\text{ for }|x|=2,\qquad Hg=hH.$$
+  On the two spheres the first two conditions agree with the third.
+
+  *Step 1.* For every continuous $H$ with the first two conditions $\deg(H,\Omega,0)=\deg F_1-\deg F_0$. Continue $H$ to $|x|\le2$ by $H(x)=\widehat{F_0}(x)$ for $|x|\le1$, as in [[top.degree.sphere]]. On $\{|x|<2\}$ the continued map has the degree $\deg F_1$ for the value $0$: replace $x$ by $2x$ and use (a) of [[top.degree.sphere]]. There are no zeros with $|x|=1$, so by (c) of [[top.degree.degree]] this is $\deg F_0+\deg(H,\Omega,0)$.
+
+  *Step 2.* The rooms and their walls. For $0\le j<p$ let
+  $$T_j=\Bigl\{(z,w)\in\Omega:z\ne0,\ \tfrac{2\pi j}p<\arg z<\tfrac{2\pi(j+1)}p\Bigr\}.$$
+  Then $gT_j=T_{j+1}$, where $T_p=T_0$. Let $C=\{(z,w)\in\overline\Omega:z=0\}$ and $M=\{(t,w)\in\overline\Omega:t\in\mathbb R,\ t\ge0\}$. What is left of $\overline\Omega$ without the rooms and the two spheres lies in the union of the walls $M,gM,\ldots,g^{p-1}M$. Any two of these walls meet exactly in $C$.
+
+  *Step 3.* There is a continuous $H$ on the union of the walls and the two spheres, without a zero, that satisfies the three conditions. We use that every continuous map from the border of a ball of dimension $1$, $2$ or $3$ to $\mathbb C^2\setminus\{0\}$ can be continued to the ball without a zero. After dividing by the length its values are in $S^3$, and up to homotopy it is constant: for the dimension $1$ because $S^3$ is path connected, and for the others by [[top.fibrations.low-spheres]].
+
+  First let $L=\{(0,t):1\le t\le2\}$. The values at its two ends are given. Continue $H$ to $L$ without a zero, and to $g^jL$ by $H(g^jx)=h^jH(x)$. The segments $g^jL$ with $0\le j<p$ are disjoint, because $\zeta^q$ has the order $p$. They cut $C$ into $p$ pieces. One piece is $\{(0,te^{i\varphi}):1\le t\le2,\ 0\le\varphi\le\frac{2\pi}p\}$, a disc on whose border $H$ is given. Continue $H$ to it without a zero. The powers of $g$ carry this piece to each piece exactly once. So $H(g^jx)=h^jH(x)$ defines $H$ on $C$, and on the segments the definitions agree.
+
+  Now the wall $M$ is homeomorphic to the product of the half sphere $\{(t,w)\in S^3:t\ge0\}$, which is a disc, and the interval $[1,2]$. So it is a ball of dimension $3$. Its border consists of $C$ and its two parts with $|x|=1$ and $|x|=2$, and there $H$ is given. Continue $H$ to $M$ without a zero, and to $g^jM$ by $H(g^jx)=h^jH(x)$. Two walls meet only in $C$, and there the definitions agree.
+
+  *Step 4.* There is $H$ as wanted on all of $\overline\Omega$ that has no zeros on the walls. On the border of $T_0$ the third step gives $H$, since this border is contained in $M$, $gM$ and the two spheres. By [[top.compact.tietze]], applied to the four real coordinates, one can continue it to $\overline{T_0}$, now perhaps with zeros. For $x\in\overline{T_0}$ let $H(g^jx)=h^jH(x)$. On the walls this agrees with the third step.
+
+  *Step 5.* The degrees agree modulo $p$. All zeros of $H$ lie in the rooms, so by (c) of [[top.degree.degree]]
+  $$\deg F_1-\deg F_0=\deg(H,\Omega,0)=\sum_{j=0}^{p-1}\deg(H,T_j,0).$$
+  On $\overline{T_j}$ we have $H=h^jHg^{-j}$. We show that $\deg(H,T_j,0)=\deg(H,T_0,0)$. By (b) of [[top.degree.degree]] and [[top.morse.sard]] one can replace $H$ on $\overline{T_0}$ by a smooth map $H_1$ near it, and $0$ by a value $y$ near $0$ that is not critical, without a change of the degree on $T_0$, and also with $h^jH_1g^{-j}$ and $h^jy$ without a change of the degree on $T_j$. The solutions of $h^jH_1(g^{-j}x)=h^jy$ in $T_j$ are the points $g^jx_0$ where $x_0\in T_0$ solves $H_1(x_0)=y$. The determinants at $g^jx_0$ and $x_0$ are equal, because $\det h=1$ and $\det g=1$ as real maps. So the two counts agree. Hence $\deg F_1-\deg F_0=p\cdot\deg(H,T_0,0)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+proves: top.lens.equivariant
+requires:
+- atom: top.degree.sphere
+  capability: apply
+  reason: Compare the degree on a sphere with a degree in the ball.
+- atom: top.degree.degree
+  capability: apply
+  reason: Count zeros room by room.
+- atom: top.fibrations.low-spheres
+  capability: apply
+  reason: Contract spheres of dimension 1 and 2 in the sphere of dimension 3.
+- atom: top.compact.tietze
+  capability: apply
+  reason: Continue a map from the walls into the room.
+- atom: top.morse.sard
+  capability: apply
+  reason: Find a value that is not critical.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The difference counts zeros
+  output: For every continuous $H$ with the first two conditions $\deg(H,\Omega,0)=\deg F_1-\deg F_0$.
+- id: s2
+  title: Rooms and walls
+  output: The turn $g$ carries each room $T_j$ to the next one, and the walls meet exactly in $C$.
+- id: s3
+  title: No zeros on the walls
+  output: On the union of the walls and the two spheres there is a continuous $H$ without a zero that satisfies the three
+    conditions.
+  after:
+  - s2
+- id: s4
+  title: Into the rooms
+  output: There is $H$ as wanted on all of $\overline\Omega$ that has no zeros on the walls.
+  after:
+  - s3
+- id: s5
+  title: The same number in each room
+  output: The degrees agree modulo $p$.
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: p and q have no common divisor greater than 1
+  used_in:
+  - s3
+- hypothesis: F₀g = hF₀ and F₁g = hF₁
+  used_in:
+  - s3
+  - s4
+- hypothesis: h^p = 1
+  used_in:
+  - s3
+  - s4
+- hypothesis: h has real determinant 1
+  used_in:
+  - s5
+techniques:
+- atom: tech.act-freely-and-divide
+  citation: Steps 2 to 5
+  span:
+  - s2
+  - s5

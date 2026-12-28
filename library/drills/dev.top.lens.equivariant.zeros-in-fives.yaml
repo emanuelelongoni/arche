@@ -1,0 +1,129 @@
+owner: dev.top.lens.equivariant.zeros-in-fives
+piles:
+- name: degrees
+  title: Rounds of a symmetric map
+  show: 1
+  place: after the first part on the angle
+  note: '*One part decides about all.* Find out how far the image has come after one $p$-th of the round. Every further
+    part adds the same angle. So multiply by $p$.'
+  items:
+  - id: dev.top.lens.equivariant.zeros-in-fives/which-degrees
+    marks: {purpose: degrees-with-a-symmetry, capability: recognise, about: [top.lens.equivariant], needs: [], world: circle,
+      load: 2, belief: All degrees that are divisible by $5$ are possible.}
+    form: choice
+    many: true
+    question: Let $\zeta = e^{2\pi i/5}$, and let $F$ be a continuous map of the circle to itself with $F(\zeta z) = \zeta
+      F(z)$. Which degrees are possible?
+    options:
+    - $-4$
+    - $0$
+    - $3$
+    - $1$
+    - $11$
+    notes:
+    - ''
+    - Which remainder does it leave on division by $5$?
+    - Which remainder does it leave on division by $5$?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: The degree is $1 + 5m$ with a whole number $m$. For $m = -1, 0, 2$ one gets $-4$, $1$ and $11$, and $z^{-4}$,
+      $z$ and $z^{11}$ are examples.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.lens.equivariant.zeros-in-fives/from-one-part
+    marks: {purpose: degree-from-one-part, capability: apply, about: [top.lens.equivariant], needs: [], world: circle, load: 2,
+      belief: The angle after one part is the degree.}
+    form: numbers
+    question: A continuous map $F$ of the circle has a symmetry. During the first part of the round the angle of the image
+      grows by the amount named, in full turns. What is the degree of $F$?
+    rows:
+    - $F(\zeta z) = \zeta^2 F(z)$ for a seventh of a turn $\zeta$; the angle grows by $3 + \frac27$ in the first seventh
+    - $F(iz) = -F(z)$; the angle falls by $\frac12$ in the first quarter
+    - $F(\zeta z) = F(z)$ for a fifth of a turn $\zeta$; the angle grows by $2$ in the first fifth
+    answer:
+    - 23
+    - -2
+    - 10
+    explanation: Each part adds the same angle. So the degree is $7 \cdot \frac{23}{7} = 23$, then $4 \cdot \bigl(-\frac12\bigr)
+      = -2$, and $5 \cdot 2 = 10$.
+    lean:
+      status: open
+      scope: To be written.
+- name: rooms
+  title: Rooms and zeros
+  show: 1
+  place: after the theorem
+  note: '*All rooms are alike.* The difference of the degrees is the number of the zeros between the two maps, with signs.
+    No zero lies on a wall. So this number is $p$ times the number for one room.'
+  items:
+  - id: dev.top.lens.equivariant.zeros-in-fives/per-room
+    marks: {purpose: zeros-in-rooms, capability: apply, about: [top.lens.equivariant], needs: [], world: numbers, load: 2,
+      belief: The number of zeros in one room is the difference of the degrees.}
+    form: numbers
+    question: Between the maps $F_0$ (inside) and $F_1$ (outside) lies a map $H$ with the same symmetry, without zeros on
+      the walls of the $p$ rooms. Zeros are counted with their signs.
+    rows:
+    - $p = 5$, $\deg F_0 = 1$ and $\deg F_1 = -9$. What is the number for one room?
+    - $p = 7$, $\deg F_0 = 3$, and the number for one room is $2$. What is $\deg F_1$?
+    - $\deg F_0 = -14$ and $\deg F_1 = 4$, and the number for one room is $3$. What is $p$?
+    answer:
+    - -2
+    - 17
+    - 6
+    explanation: The difference $\deg F_1 - \deg F_0$ is $p$ times the number for one room. So $-10 = 5 \cdot (-2)$, then
+      $3 + 7 \cdot 2 = 17$, and $4 - (-14) = 18 = 6 \cdot 3$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.lens.equivariant.zeros-in-fives/all-equal
+    marks: {purpose: a-wrong-proof, capability: explain, about: [top.lens.equivariant], needs: [], world: circle, load: 3,
+      belief: Zeros that come in groups cancel each other.}
+    form: fault
+    question: Somebody proves that all continuous maps $F$ of the circle with $F(\zeta z) = \zeta F(z)$, for a fifth of
+      a turn $\zeta$, have the same degree. Which is the first line that does not follow?
+    lines:
+    - Let $F_0$ and $F_1$ be two such maps, and let $H_s(z) = (1 - s) F_0(z) + s F_1(z)$ for $0 \le s \le 1$.
+    - Then $H_s(\zeta z) = \zeta H_s(z)$.
+    - So if $H_s$ has a zero on the circle, it has at least five.
+    - So $H_s$ has no zero on the circle, whatever $s$ is.
+    - So the number of rounds about $0$ is the same for all $s$, and $\deg F_0 = \deg F_1$.
+    answer: 3
+    explanation: That zeros come in fives does not mean that there are none. For $F_0(z) = z$ and $F_1(z) = z^6$ there are
+      five zeros on the circle at $s = \frac12$, and there the degree jumps from $1$ to $6$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.lens.equivariant.zeros-in-fives/on-the-sphere
+    marks: {purpose: degrees-with-a-symmetry, capability: apply, about: [top.lens.equivariant], needs: [], world: sphere,
+      load: 3, belief: On the sphere every degree is possible.}
+    form: choice
+    many: true
+    question: Let $\zeta = e^{2\pi i/5}$ and $g(z, w) = (\zeta z, \zeta^2 w)$ on $S^3$. Let $F$ be a continuous map of $S^3$
+      to itself with $F(gx) = gF(x)$. Which of these numbers can be its degree?
+    options:
+    - $1$
+    - $-1$
+    - $6$
+    - $-4$
+    - $0$
+    notes:
+    - ''
+    - Compare with the identity.
+    - ''
+    - ''
+    - Compare with the identity.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The identity has this symmetry and the degree $1$. So every such degree leaves the remainder $1$. The map
+      with $(z^6, w)$, divided by its length, has degree $6$, and the one with $(\overline z^4, w)$ has degree $-4$. Both
+      have the symmetry.
+    lean:
+      status: open
+      scope: To be written.

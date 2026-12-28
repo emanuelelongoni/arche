@@ -1,0 +1,79 @@
+id: comb.nets.group.proof
+kind: proof
+cluster: comb-nets
+status: draft
+title: Follow the hole
+gist: Walks of the hole can be put one after the other and gone backwards, and each step is one exchange.
+body: |-
+  *The idea*
+
+  A move is undone by the opposite move, and the permutation of the places does not depend on which tiles lie on them.
+
+  *The argument*
+
+  *Step 1.* Statement (a) holds. After $\omega$ the tile from $s$ lies on $\pi_\omega(s)$. The walk $\omega'$ brings the tile from there to $\pi_{\omega'}(\pi_\omega(s))$. The walk of length $0$ gives the identity, and the walk $\omega$ gone backwards gives $\pi_\omega^{-1}$.
+
+  *Step 2.* Statement (c) holds. Let $\alpha$ be a walk from $v$ to $w$. If the hole goes along $\alpha$, the tile from $s\ne v$ comes to a place $\beta(s)\ne w$, and $\beta$ is a bijection. If $\omega$ is a closed walk at $v$, then $\alpha^{-1}\omega\alpha$ is a closed walk at $w$, where $\alpha^{-1}$ is $\alpha$ gone backwards. It has the permutation $\beta\pi_\omega\beta^{-1}$. So $\beta W_v(G)\beta^{-1}\subseteq W_w(G)$. In the same way $\beta^{-1}W_w(G)\beta\subseteq W_v(G)$.
+
+  *Step 3.* Statement (b) holds. The second position is reached from the first by a walk of the hole from $v$ to $v$, and it is reached by $\omega$ exactly if $\sigma=\pi_\omega$. This is the first sentence. As $G$ is connected, from every position one can bring the hole to $v$. So each class contains positions with the hole at $v$. There are $n!$ of these. For a fixed one the others correspond to the permutations $\sigma$, and those in its class to the elements of $W_v(G)$. So each class has $|W_v(G)|$ positions with the hole at $v$.
+
+  *Step 4.* Statement (d) holds. A closed walk in $H$ is one in $G$, and no tile outside $H$ moves.
+
+  *Step 5.* Statement (e) holds. Think of the hole as one more tile. Then each move is a transposition of the $n+1$ objects, and $\omega$ gives the product of as many transpositions as it has steps. This product fixes $v$, and on the other places it is $\pi_\omega$. A fixed point does not change the sign, so the sign of $\pi_\omega$ is $(-1)^k$, where $k$ is the length of $\omega$. If $G$ is bipartite, each step changes the colour of the place of the hole, so each closed walk has an even length. If $G$ is not bipartite, it has a cycle of odd length by [[comb.graphs.bipartite]]. Go from $v$ to a vertex of this cycle, once round it, and back the same way. This closed walk has an odd length. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+proves: comb.nets.group
+requires:
+- atom: comb.nets.puzzle
+  capability: apply
+  reason: Compute with the permutations of walks.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Read the sign from a number of transpositions.
+- atom: comb.graphs.bipartite
+  capability: apply
+  reason: Find a cycle of odd length.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A group
+  output: Statement (a) holds.
+- id: s2
+  title: Another hole
+  output: Statement (c) holds.
+  after:
+  - s1
+- id: s3
+  title: Classes of positions
+  output: Statement (b) holds.
+  after:
+  - s1
+- id: s4
+  title: A part of the graph
+  output: Statement (d) holds.
+- id: s5
+  title: The sign
+  output: Statement (e) holds.
+  after:
+  - s1
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s3
+  - s5
+- hypothesis: G is connected
+  used_in:
+  - s2
+  - s3
+  - s5
+techniques:
+- atom: tech.track-a-parity-invariant
+  citation: Step 5
+  span:
+  - s5

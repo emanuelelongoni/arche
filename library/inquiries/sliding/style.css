@@ -1,0 +1,17 @@
+.tile circle,.tile rect,.place circle{fill:#fff;stroke:var(--ink);stroke-width:2.5}.tile text,.place text{font:600 23px Hanken,sans-serif;text-anchor:middle;fill:var(--ink);pointer-events:none}
+.tile--hole circle,.tile--hole rect{fill:#eceff2;stroke:#98a2ad;stroke-dasharray:5 5}.tile--right circle,.tile--right rect,.tile--now circle,.place--now circle{fill:var(--you);stroke:var(--you)}.tile--right text,.tile--now text,.place--now text{fill:#fff}
+.tile--few circle{fill:var(--gold);stroke:var(--gold)}.tile--away circle{fill:color-mix(in srgb,var(--you) 25%,#fff)}.tile--free circle{stroke:var(--you);stroke-width:4}
+.way{fill:none;stroke:#aeb6bf;stroke-width:6;stroke-linecap:round}.way--new{stroke:var(--you)}.way--dash{stroke-dasharray:3 13}
+.wish{font:600 24px Hanken,sans-serif;text-anchor:middle;fill:var(--you)}
+.piece--frame svg{max-width:25rem}.piece--small svg{max-width:20rem}.piece--rounds svg,.piece--seven svg,.piece--ringnet svg,.piece--hours svg{max-width:34rem}.piece--pegs svg,.piece--marks svg,.piece--knot svg{max-width:27rem}
+.ring{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke:var(--you)}.ring--1{stroke:#0b6b3a}.ring--2{stroke:#1c4fd6}.ring--3{stroke:#a84300}.ring--4{stroke:#00617f}.ring--5{stroke:#5a6a00}.ring--6{stroke:#b0103a}.ring--7{stroke:#4d5964}
+.peg rect{fill:#fff;stroke:#c9ced4;stroke-width:.03}.peg circle{fill:#d5dbe2}.peg--on circle{fill:var(--ink)}.peg--mark rect{fill:color-mix(in srgb,var(--you) 30%,#fff)}.peg--from circle{fill:var(--you)}.peg--to circle{fill:var(--gold)}
+.piece--marks .small-square{max-width:9rem;display:block}.mark rect{fill:#fff;stroke:#c9ced4;stroke-width:.03}.mark--free rect{stroke:var(--ink);stroke-width:.06}.mark--on rect{fill:color-mix(in srgb,var(--you) 60%,#fff)}
+.rim{fill:none;stroke:#98a2ad;stroke-width:3}.centre{fill:#98a2ad}.trace{fill:none;stroke:color-mix(in srgb,var(--you) 35%,#fff);stroke-width:3;stroke-linejoin:round}.trace--first{stroke:var(--you);stroke-width:6}.dot{fill:var(--you);stroke:#fff;stroke-width:2}.zero{fill:var(--gold);stroke:var(--ink);stroke-width:1.5}
+.place--square circle{fill:color-mix(in srgb,var(--you) 25%,#fff);stroke:var(--you)}.place--now circle{fill:var(--you)}
+.arc{fill:none;stroke-width:.17;stroke-linecap:round;stroke:var(--you)}.arc--1{stroke:#0b6b3a}.arc--2{stroke:#1c4fd6}.arc--3{stroke:#a84300}.spot{fill:none}.spot--good{fill:color-mix(in srgb,var(--gold) 55%,#fff)}
+.value circle{fill:#fff;stroke-width:.08;stroke:var(--you)}.value--1 circle{stroke:#0b6b3a}.value--2 circle{stroke:#1c4fd6}.value--3 circle{stroke:#a84300}.value text{font:600 .4px Hanken,sans-serif;text-anchor:middle;fill:var(--ink);pointer-events:none}
+.piece .says{min-height:3.3em}
+@media(max-width:760px){.piece .says{min-height:4.9em}.piece--fifths svg,.piece--zeros svg{min-height:180px}.wish{font-size:34px}.piece--hours .place text,.piece--rounds .tile text,.piece--seven .tile text,.piece--ringnet .tile text,.piece--rings .place text{font-size:29px}}
+.piece--pegs svg .press:focus,.piece--marks svg .press:focus,.piece--knot svg .press:focus{outline:none}
+.peg:focus-visible rect,.mark:focus-visible rect{stroke:var(--ink);stroke-width:.12}.value:focus-visible circle{stroke-width:.16;stroke:var(--ink)}

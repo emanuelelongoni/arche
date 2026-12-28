@@ -1,0 +1,43 @@
+{
+  "path": "library/evidence/replays/comb.nets.py",
+  "sha256": "3da4eb57a3802963660c6985175b6902d0ac5a5bf1f8a53b75aa6ea9ee83f5a3",
+  "exit": 0,
+  "output_lines": 18,
+  "executed": true,
+  "command": "timeout 60 python3 library/evidence/replays/comb.nets.py",
+  "version": "Python 3.13.18",
+  "failures": 0,
+  "atoms": [
+    "comb.nets.group.proof",
+    "comb.nets.theta.proof",
+    "comb.nets.wilson.proof",
+    "comb.nets.seven.proof",
+    "comb.nets.false-connected.witness",
+    "x.comb.nets.ring.solution"
+  ],
+  "scope": "Finite cases only: every 2-connected graph with 4 or 5 vertices and 55 sampled ones with 6, the theta graphs with 7, the small theta graphs that the general argument leaves, the group of the exceptional net as PGL(2,5) and its extensions by one ear with at most one new vertex, two triangles at a vertex, and rings of 3 to 6 places with one more line. The general theorem is not computed.",
+  "output": [
+    "2-connected graphs, not cycles, with 4 vertices tried: 7",
+    "2-connected graphs, not cycles, with 5 vertices tried: 226",
+    "2-connected graphs, not cycles, with 6 vertices tried: 55",
+    "theta (0, 1, 4) order 720 positions in one class 5040",
+    "theta (0, 2, 3) order 720 positions in one class 5040",
+    "theta (1, 1, 3) order 360 positions in one class 2520",
+    "theta (1, 2, 2) order 120 positions in one class 840",
+    "turned commutators tried: 1170",
+    "(1, 2, 3) RP ['(y b2 b1)', '(a1 c3 c2 c1)']",
+    "(2, 2, 2) qqp ['(y a2 a1)', '(b1 c2)', '(b2 c1)']",
+    "(2, 2, 3) qqp ['(y a2 a1)', '(b1 c3 c1 b2 c2)']",
+    "(2, 2, 4) rQRqp ['(y b2)', '(a1 b1 a2)', '(c1 c2)']",
+    "cases without a turned commutator: [(1, 2, 2), (1, 2, 3), (2, 2, 2), (2, 2, 3), (2, 2, 4)]",
+    "the group of theta(1,2,2) is the group of fractional linear maps: True 120",
+    "theta(1,2,2) with one ear with at most one new vertex: done",
+    "two triangles: 4 orders, 6 classes",
+    "rings with one more line: done",
+    "failures: 0"
+  ],
+  "stdout_sha256": "8a252e4a04fb95001f7b921abaf99324d9674f4fc7514ecf344cc4f1422ca58f",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr": "",
+  "timeout_seconds": 60
+}

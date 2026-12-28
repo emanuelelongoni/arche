@@ -1,0 +1,23 @@
+id: top.lens.five
+kind: statement
+cluster: top-lens
+status: draft
+title: Two spaces with the same threads
+gist: The lens spaces 5,1 and 5,2 have the same fundamental group, and still neither can be deformed into the other.
+body: |-
+  The lens spaces $L(5,1)$ and $L(5,2)$ both have a cyclic fundamental group of order $5$. They are not homotopy equivalent, and in particular they are not homeomorphic.
+source:
+  path: docs/commissions/atoms-2026-12/o-nets-and-lens-spaces.md
+  original: true
+references: []
+requires:
+- atom: top.lens.group
+  capability: read
+  reason: Know the fundamental group.
+- atom: top.lens.square
+  capability: read
+  reason: Know what a homotopy equivalence does to q.
+relations:
+- relation: specialises
+  target: top.lens.square
+  reason: Modulo 5 the numbers 2 and −2 are not squares.

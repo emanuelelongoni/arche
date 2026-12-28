@@ -1,21 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Archē</string>
-    <string name="today">Today</string>
-    <string name="library">Library</string>
-    <string name="next">Next</string>
-    <string name="find">Find</string>
-    <string name="desk">Desk</string>
-    <!-- From design/tokens.css: air, air-3, ink-4, sign, canopy-tint. -->
+    <!-- From design/tokens.css: air, sign. -->
     <color name="air">#FAFCF7</color>
-    <color name="air_3">#F0F4EA</color>
-    <color name="ink_4">#5F7365</color>
     <color name="sign">#1B3A2B</color>
-    <color name="canopy_tint">#DDE7CD</color>
-    <style name="Arche" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/sign</item>
+    <style name="Arche" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/air</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowSplashScreenBackground" tools:targetApi="31" xmlns:tools="http://schemas.android.com/tools">@color/sign</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/sign</item>
     </style>
 </resources>

@@ -1,29 +1,37 @@
-plugins { id("com.android.application") }
-
-// Another site to show, for tests: ./gradlew assembleDebug -Parche.site=http://localhost:3177
-val site = (findProperty("arche.site") as String?) ?: "https://www.arche.academy"
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
 
 android {
     namespace = "academy.arche.app"
-    compileSdk = 36
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
     defaultConfig {
         applicationId = "academy.arche.app"
         minSdk = 28
         targetSdk = 36
         versionCode = 1
         versionName = "0.1"
-        buildConfigField("String", "SITE", "\"$site\"")
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-    buildFeatures { buildConfig = true }
+    buildFeatures { compose = true }
     buildTypes {
         release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt")) }
     }
-    // What both apps put into the pages.
+    // The readings, the typefaces and the cases for the drawings are the same files in both apps.
     sourceSets["main"].assets.directories.add("../../shared")
+    testOptions { unitTests { isIncludeAndroidResources = true; all { it.maxHeapSize = "4g"; it.systemProperty("shots", project.file("../shots").path) } } }
 }
 
 dependencies {
-    implementation("androidx.activity:activity:1.13.1")
-    implementation("androidx.webkit:webkit:1.18.0")
-    implementation("com.google.android.material:material:1.14.0")
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.activity:activity-compose:1.13.1")
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.4.1")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test:runner:1.7.0")
 }

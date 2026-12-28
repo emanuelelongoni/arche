@@ -5,7 +5,7 @@ status: draft
 commission: the reading "square-one" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.square-roots.more-than-two/mathematics.yaml
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -14,7 +14,7 @@ Take a clock with eight hours, $0$ to $7$, where one adds and multiplies and [ke
 [^clock]: This is the ring $\mathbb{Z}/8$. What a ring is, and what the clock $\mathbb{Z}/n$ is, stands in [What does it mean that a ring acts?](/read/dev.mod.first.action.what-a-ring-does) A ring has a $1$, and its multiplication need not be commutative.
 
 [^eight]: ![eight]
-  An arrow goes from each hour to its square. Filled are the hours with the square one. The hours $0$ and $1$ are their own squares.
+  Six arrows lead from an hour to its square. The hours $0$ and $1$ are their own squares and have no arrow. Filled are the hours with the square one.
 
 Now take real $2 \times 2$ matrices. For every real number $t$, multiply this one by itself:
 
@@ -211,7 +211,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Stop at the word *cancel*. It is allowed for $a$ if $a$ kills nothing but $0$.
 - To cancel is less than to divide. The integers and the continuous functions show the difference.
 - An element of a ring is also a map, $x \mapsto ax$. Questions about $a$ become questions about this map.
-- Where $2$ has an inverse, the solutions of $x^2 = 1$ are the idempotents in disguise. Among functions, and on the clock with fifteen hours, they are choices of signs, and with several places to choose there are more than two.
+- Where $2$ has an inverse, the solutions of $x^2 = 1$ are the idempotents in disguise. Among all real functions on a set they are choices of a sign at each point, on the clock with fifteen hours choices of a sign modulo $3$ and another one modulo $5$. Two independent choices already give four solutions. Among the continuous functions on an interval one sign has to serve for all points, and there are only two.
 :::
 
 ## Problems

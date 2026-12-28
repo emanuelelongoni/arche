@@ -43,11 +43,11 @@ function Signs({ n, x }: { n: number; x: number }) {
           );
         })}
       </div>
-      <p className="big">{(x * x) % n === 1 % n ? `Together this is the hour ${x}, and ${x}² = ${x * x} leaves 1.` : `The hour ${x} has another square. Choose above.`}</p>
+      <p className="big">{n === 1 ? "0² = 0 leaves 0, the only hour. Here 0 and 1 are the same." : (x * x) % n === 1 % n ? `Together this is the hour ${x}, and ${x}² = ${x * x} leaves 1.` : `The hour ${x} has another square. Choose above.`}</p>
       <p>
         {n === 1 ? "With one hour there is nothing to choose." : parts.length === 1 ? `${n} has only one prime factor. So there is only one choice to make: ${count(ways[0], "possibility", "possibilities")}.` : `${n} = ${parts.map((o) => o.q).join(" · ")}. The choices are free, so there are ${ways.join(" · ")} = ${ways.reduce((a, b) => a * b, 1)} hours with the square one.`}{" "}
         {e !== null && (x * x) % n === 1 % n && n > 1 && `The idempotent that belongs to ${x} is ${e}: it is 1 where you chose 1, and 0 where you chose −1.`}
-        {e === null && "Here 2 has no inverse, so there is no half of 1 + x that would give an idempotent in the same way."}
+        {e === null && "Here 2 has no inverse, so the formula ½(1 + x) for an idempotent cannot be written down."}
       </p>
     </>
   );
@@ -65,7 +65,7 @@ export default function OwnRoots({ show = "split" }: { show?: "split" | "signs" 
     <>
       <p>
         {show === "split" ? "A clock" : "Your clock"} with <Scrub value={n} min={1} max={60} px={9} label="Hours of the clock" on={clock} /> {n === 1 ? "hour" : "hours"}.{" "}
-        {show === "split" ? `${count(roots.length, "of its hours has", "of its hours have")} the square one.` : "Choose a square root of one for each prime factor."}
+        {show === "split" ? `${count(roots.length, "of its hours has", "of its hours have")} the square one.` : n > 1 && `Choose a square root of one for ${primePowers(n).map((o) => o.q).join(" and for ")}.`}
       </p>
       <Choose names={GIVEN.map((g) => `${g} hours`)} at={GIVEN.indexOf(n)} on={(i) => clock(GIVEN[i])} label="A clock to begin with" />
       {show === "split" && <Chips of={hours(n)} label="The hours. Choose one" at={x} on={(y) => own.set({ x: y })} shade={(y) => (roots.includes(y) ? "yes" : undefined)} />}

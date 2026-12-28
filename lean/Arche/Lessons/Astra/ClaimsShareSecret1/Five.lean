@@ -35,7 +35,7 @@ theorem five_cards :
     funext i
     simpa only [turn,add_assoc] using hk (i+j)
   unfold probability
-  rw [← (Equiv.addRight k).sum_comp (fun j => if turn (row a b) j ∈ S then (1:ℝ) else 0)]
+  rw [← Equiv.sum_comp (Equiv.addRight k) (fun j => if turn (row a b) j ∈ S then (1:ℝ) else 0)]
   simp only [Equiv.coe_addRight,eq]
 
 end Arche.Lessons.Astra.ClaimsShareSecret1.Five

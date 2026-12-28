@@ -1,5 +1,5 @@
 import Arche.Lessons.Astra.ClaimsShareSecret1.CardsPlane
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
@@ -32,10 +32,10 @@ private lemma normal_mem (i : Card) (p z : Layout) :
   constructor
   · intro h x hx
     change ((shift i).trans p).symm (z (shift i x)) = x
-    rw [h _ ((move_mem _ _).mp hx)]
+    rw [h _ ((move_mem i x).mpr hx)]
     exact ((shift i).trans p).symm_apply_apply x
   · intro h x hx
-    have he := h ((shift i).symm x) ((move_mem _ _).mp (by simpa))
+    have he := h ((shift i).symm x) ((move_mem i _).mp (by simpa))
     change ((shift i).trans p).symm (z (shift i ((shift i).symm x))) = (shift i).symm x at he
     simpa using congrArg ((shift i).trans p) he
 
@@ -54,9 +54,12 @@ private lemma normal_report (i : Card) (p z : Layout) :
   · intro h
     simpa [idP] using CardsPlane.rename v u u.symm h
   · intro h
-    simpa [idP] using CardsPlane.rename _ _ u h
+    exact (CardsPlane.rename v u u.symm h).trans (congrArg announcement (Equiv.ext fun x => u.symm_apply_apply x))
 
-private lemma uniform_hits (i : Card) (p r : Layout) (h : onLine p i ∈ announcement r) :
+    have e := CardsPlane.rename (v.trans u.symm) idP u h
+    have key : (v.trans u.symm).trans u = v := Equiv.ext fun x => u.apply_symm_apply (v x)
+    rw [key] at e
+    exact e
     (reports i p (announcement r)).card = hits := by
   obtain ⟨w,hw,he⟩ := compatible p r i h
   have eq : completions i p = completions i w := by
@@ -67,5 +70,54 @@ private lemma uniform_hits (i : Card) (p r : Layout) (h : onLine p i ∈ announc
   rw [eq,← he]
   apply card_equiv (normal i w)
   intro z
-  exact mem_filter.trans ((and_congr (normal_mem i w z) (normal_report i w z)).trans
-    mem_filter.symm)
+  simp only [reports,mem_filter]
+  exact and_congr (normal_mem i w z) (normal_report i w z)
+
+lemma own_line {p z : Layout} {i : Card} (hz : z ∈ completions i p) :
+    onLine z i = onLine p i := by
+  apply map_congr
+  exact (mem_filter.mp hz).2
+
+/-- A rule for placing the hand on a line. Only the three specified positions of
+the layout are used. The rule can be chosen separately for each hand. -/
+structure Rule where
+  index : Hand → Card
+  layout : Hand → Layout
+  valid : ∀ s, s.card = 3 → onLine (layout s) (index s) = s
+
+theorem rule_exists : Nonempty Rule := by
+  classical
+  have h (s : Hand) : ∃ p : Layout, s.card = 3 → onLine p 0 = s := by
+    by_cases hs : s.card = 3
+    · obtain ⟨p,hp⟩ := Equiv.Perm.exists_map_finset_eq (line 0) s ((line_size _).trans hs.symm)
+      exact ⟨p,fun _ => hp⟩
+    · exact ⟨idP,fun h' => (hs h').elim⟩
+  choose p hp using h
+  exact ⟨fun _ => 0,p,hp⟩
+
+/-- Count outcomes for a given hand under Clara's observation. A common
+deal probability and the common reciprocal completion count cancel. -/
+def ways (R : Rule) (c : Card) (L : Plane) (s : Hand) : ℕ :=
+  if s.card = 3 ∧ c ∉ s then (reports (R.index s) (R.layout s) L).card else 0
+
+private theorem ways_eq (R : Rule) (c : Card) (p : Layout) (s : Hand) :
+    ways R c (announcement p) s = if s ∈ options (announcement p) c then hits else 0 := by
+  by_cases hs : s ∈ options (announcement p) c
+  · obtain ⟨h,hc⟩ := mem_filter.mp hs
+    obtain ⟨i,hi⟩ := (announced _ _).mp h
+    have h3 : s.card = 3 := hi ▸ size p i
+    rw [ways,ite_eq_left ⟨h3,hc⟩,ite_eq_left hs]
+    apply uniform_hits
+    rwa [R.valid s h3]
+  · rw [ite_eq_right hs,ways]
+    split
+    · rename_i h
+      apply card_eq_zero.mpr
+      apply eq_empty_of_forall_notMem
+      intro z hz
+      obtain ⟨hc,he⟩ := mem_filter.mp hz
+      apply hs
+      refine mem_filter.mpr ⟨?_,h.2⟩
+      rw [← he]
+      exact (announced _ _).mpr ⟨_, (own_line hc).trans (R.valid _ h.1)⟩
+    · rfl

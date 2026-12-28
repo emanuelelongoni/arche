@@ -1,0 +1,61 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, and "Move the cut"
+  claim: >-
+    For n >= 1 let Q_n be the sum over 1 <= k <= n of (e_{2n-k} - e_{2n+k})/k. Then |Q_n(x)| <= 2 pi for all x, Q_n(0) = 0, and S_{2n} Q_n(0) = 1 + 1/2 + ... + 1/n
+    > ln n.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierDivergenceHalfOfASmallSum1/Block.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum1.Block.certificate
+    scope: "Explicit equality with the shifted block, uniform norm bound, zero value, exact middle partial sum and strict logarithmic inequality for every n at least one."
+- id: m2
+  place: '"Was it an accident?"'
+  claim: >-
+    The least upper bound of |S_N f(0)| over all continuous f of period 1 with |f| <= 1 is the integral L_N of |D_N| over [-1/2, 1/2], and L_N >= (4/pi^2)(1 + 1/2
+    + ... + 1/N).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierDivergenceHalfOfASmallSum1/KernelNorm.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum1.KernelNorm.sharp
+    scope: "Exact least upper bound over continuous complex functions with period one and pointwise norm at most one, and the stated harmonic lower bound."
+- id: m3
+  place: '"What does not go wrong", the example'
+  claim: >-
+    The sum over n >= 1 of sin(2 pi n x)/sqrt(n) converges for every real x. There is no continuous function of period 1 whose Fourier coefficients are 1/(2 i sqrt
+    n) for n >= 1, -1/(2 i sqrt|n|) for n <= -1 and 0 for n = 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierDivergenceHalfOfASmallSum1/Pointwise.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum1.Pointwise.certificate
+    scope: "Ordinary partial sums converge at each real point. No continuous complex function of period one has the specified Fourier coefficients."
+- id: m4
+  place: Problem "Not too fast either"
+  claim: >-
+    For N >= 1 we have L_N <= 3 + ln N. For every continuous f of period 1, S_N f(0)/ln N tends to 0 for N -> infinity.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierDivergenceHalfOfASmallSum1/KernelNorm.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum1.KernelNorm.slow
+    scope: "All positive indices for the upper estimate and all continuous complex functions of period one for the limit. Uses continuity at zero and the kernel bound away from zero."
+- id: m5
+  place: Problem "Rules for computing areas"
+  claim: >-
+    Let Q_n(f) be the sum over finitely many i of w_{n,i} f(x_{n,i}), with different points x_{n,i} in [0,1] for fixed n, and let Q_n(p) be the integral of p over
+    [0,1] for every polynomial p of degree at most n. If the sums over i of |w_{n,i}| are bounded, then Q_n(f) tends to the integral of f for every continuous f on
+    [0,1]. If they are not bounded, there is a continuous f for which Q_n(f) is not bounded.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierDivergenceHalfOfASmallSum1/Quadrature.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum1.Quadrature.certificate
+    scope: "Real weights and continuous real functions on the closed unit interval, as in the sign argument. Both alternatives, exact norm and the nonnegative weight case."
+- id: m6
+  place: 'The tool under "Move the cut", all other cuts'
+  claim: >-
+    Let Q_n be as in m1. For every N >= 0 the number S_N Q_n(0) lies between 0 and 1 + 1/2 + ... + 1/n, and for N = 2n - 1 and N = 2n it is the upper bound.
+    For n = 400 this bound is larger than 2 pi.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierDivergenceHalfOfASmallSum3/Cuts.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum3.Cuts.certificate
+    scope: "Real values between zero and the harmonic sum for every Fourier cutoff on the original Q, equality at both middle cuts, and the strict comparison of H 400 with twice pi. Also valid at n zero for the cutoff statements."

@@ -19,8 +19,7 @@ source:
 solves: x.grp.actions.colourings.16
 techniques:
 - atom: tech.count-orbits-by-averaging
-  citation: '[[tech.count-orbits-by-averaging]], on a set of colourings where the fixed colourings must
-    be recounted.'
+  citation: '[[tech.count-orbits-by-averaging]], on a set of colourings where the fixed colourings must be recounted.'
 references:
 - grp.actions.eg-neighbouring-beads-differ
 - grp.actions.necklace-count
@@ -33,6 +32,12 @@ annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]], on a set of colourings where the fixed colourings must be recounted.'
   related_uses:
-  - The recurrence in (a) is a deletion argument of the kind that gives the chromatic polynomial of a
-    graph, outside group theory; the regrouping by $\gcd$ is the rotation-cycle proof of [[grp.actions.necklace-count]];
-    Exercise 2(b) and [[x.grp.actions.colourings.12]] also count fixed points on a stable subset.
+  - The recurrence in (a) is a deletion argument of the kind that gives the chromatic polynomial of a graph, outside
+    group theory; the regrouping by $\gcd$ is the rotation-cycle proof of [[grp.actions.necklace-count]]; Exercise
+    2(b) and [[x.grp.actions.colourings.12]] also count fixed points on a stable subset.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B09.lean
+  declaration: Arche.Lessons.Sol.L3.B09.colourings16
+  scope: For all d, k ≥ 1, P(d) = (k-1)^d + (-1)^d (k-1); for n ≥ 2 and k ≥ 1 the number of proper colourings up
+    to rotation is (1/n) times the sum over d dividing n of φ(n/d) P(d); it is 6 for n = 4, k = 3 and 14 for n =
+    6, k = 3.

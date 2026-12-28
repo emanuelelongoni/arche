@@ -23,9 +23,15 @@ references:
 - grp.sylow.existence
 annotations:
   technique_note:
-  - None from the registry. The solution recovers each point as the intersection of the subsets of a given
-    size that contain it, so that fixing those subsets forces fixing the point.
+  - None from the registry. The solution recovers each point as the intersection of the subsets of a given size
+    that contain it, so that fixing those subsets forces fixing the point.
   related_uses:
-  - The action on subsets of a fixed size is used to prove the first Sylow theorem ([[grp.sylow.existence]]).
-    By (b), a faithful action on points gives a faithful action on $k$-element subsets for $1 \le k \le
-    n - 1$; for $S_4$ acting on the six $2$-element subsets this embeds $S_4$ in $S_6$.
+  - The action on subsets of a fixed size is used to prove the first Sylow theorem ([[grp.sylow.existence]]). By
+    (b), a faithful action on points gives a faithful action on $k$-element subsets for $1 \le k \le n - 1$; for
+    $S_4$ acting on the six $2$-element subsets this embeds $S_4$ in $S_6$.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B02.lean
+  declaration: Arche.Lessons.Sol.L3.B02.actions13
+  scope: 'For any group acting on a finite set with at least 2 elements: the image formula defines an action on
+    the k-element subsets for k up to n, its kernel equals that of the action on points for 1 <= k <= n-1, and it
+    is the whole group for k = 0 and k = n. The remarks on uses of the result are left out.'

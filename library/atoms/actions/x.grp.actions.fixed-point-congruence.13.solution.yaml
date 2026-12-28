@@ -33,10 +33,14 @@ annotations:
   technique_note:
   - '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'
   related_uses:
-  - '[[grp.actions.lucas-congruence]] reaches the same congruence in $k$ steps, each with a group of order
-    $p$. The last remark, that $\binom{p^k m}{p^k}$ is prime to $p$ when $p \nmid m$, is the arithmetic
-    at the heart of Wielandt''s proof of [[grp.sylow.existence]], where a group of order $p^k m$ acts
-    on its subsets of size $p^k$ ([[tech.act-on-subsets-of-fixed-size]]); with $k = 1$ the set and the
-    action here are those of [[grp.actions.lucas-congruence.proof-rotate-the-columns]] with $a = m$ and
-    $b = 1$, the rows here being the columns there; a similar rotation, of strings rather than subsets,
-    is [[x.grp.actions.fixed-point-congruence.06]].'
+  - '[[grp.actions.lucas-congruence]] reaches the same congruence in $k$ steps, each with a group of order $p$.
+    The last remark, that $\binom{p^k m}{p^k}$ is prime to $p$ when $p \nmid m$, is the arithmetic at the heart
+    of Wielandt''s proof of [[grp.sylow.existence]], where a group of order $p^k m$ acts on its subsets of size
+    $p^k$ ([[tech.act-on-subsets-of-fixed-size]]); with $k = 1$ the set and the action here are those of [[grp.actions.lucas-congruence.proof-rotate-the-columns]]
+    with $a = m$ and $b = 1$, the rows here being the columns there; a similar rotation, of strings rather than
+    subsets, is [[x.grp.actions.fixed-point-congruence.06]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B10.lean
+  declaration: Arche.Lessons.Sol.L3.B10.chooseCongruence
+  scope: The congruence for every prime p, all k and m, and the consequence when p does not divide m. Proved from
+    Lucas's theorem, not by the action on subsets.

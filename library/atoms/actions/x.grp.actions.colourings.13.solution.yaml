@@ -15,13 +15,11 @@ source:
 solves: x.grp.actions.colourings.13
 techniques:
 - atom: tech.count-two-ways
-  citation: '[[tech.count-two-ways]] and [[tech.sum-over-orbits]] in (b): the $k^n$ colourings are counted
-    at once and again orbit by orbit, sorted by period. Part (a) only reads the formula as $n$ times a
-    count.'
+  citation: '[[tech.count-two-ways]] and [[tech.sum-over-orbits]] in (b): the $k^n$ colourings are counted at once
+    and again orbit by orbit, sorted by period. Part (a) only reads the formula as $n$ times a count.'
 - atom: tech.sum-over-orbits
-  citation: '[[tech.count-two-ways]] and [[tech.sum-over-orbits]] in (b): the $k^n$ colourings are counted
-    at once and again orbit by orbit, sorted by period. Part (a) only reads the formula as $n$ times a
-    count.'
+  citation: '[[tech.count-two-ways]] and [[tech.sum-over-orbits]] in (b): the $k^n$ colourings are counted at once
+    and again orbit by orbit, sorted by period. Part (a) only reads the formula as $n$ times a count.'
 references:
 - grp.actions.necklace-count
 - grp.actions.necklace-count.proof-count-colourings-by-period
@@ -34,10 +32,16 @@ references:
 - x.grp.actions.fixed-point-congruence.06
 annotations:
   technique_note:
-  - '[[tech.count-two-ways]] and [[tech.sum-over-orbits]] in (b): the $k^n$ colourings are counted at
-    once and again orbit by orbit, sorted by period. Part (a) only reads the formula as $n$ times a count.'
+  - '[[tech.count-two-ways]] and [[tech.sum-over-orbits]] in (b): the $k^n$ colourings are counted at once and again
+    orbit by orbit, sorted by period. Part (a) only reads the formula as $n$ times a count.'
   related_uses:
-  - '[[x.grp.actions.fixed-point-congruence.06]], where Fermat''s congruence comes from fixed points;
-    [[grp.actions.necklace-count.proof-count-colourings-by-period]]; [[grp.foundations.totient-sum]],
-    an identity of the same shape, $n = \sum_{d \mid n} \varphi(d)$, from sorting the $n$ elements of
-    a cyclic group by order.'
+  - '[[x.grp.actions.fixed-point-congruence.06]], where Fermat''s congruence comes from fixed points; [[grp.actions.necklace-count.proof-count-colourings-by-period]];
+    [[grp.foundations.totient-sum]], an identity of the same shape, $n = \sum_{d \mid n} \varphi(d)$, from sorting
+    the $n$ elements of a cyclic group by order.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B09.lean
+  declaration: Arche.Lessons.Sol.L3.B09.colourings13
+  scope: n divides the sum over d dividing n of φ(d) k^(n/d) for all positive n and k, with the Fermat congruence
+    for a prime; k^n is the sum of d L(d) and the number of necklaces is the sum of L(d) over d dividing n; L(1),
+    L(2), L(3), L(6) are 2, 1, 2, 9 for k = 2 and both identities are checked for n = 6. The direct count of the
+    54 primitive colourings of 6 beads is left out, as the values follow from the identity.

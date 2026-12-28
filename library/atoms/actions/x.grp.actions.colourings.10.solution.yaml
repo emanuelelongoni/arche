@@ -23,8 +23,15 @@ references:
 - x.grp.actions.colourings.15
 annotations:
   technique_note:
-  - None from the registry. The solution reads the first difference off the tables of the two formulas,
-    after a short argument that the counts differ exactly when a necklace differs from its mirror image.
+  - None from the registry. The solution reads the first difference off the tables of the two formulas, after a
+    short argument that the counts differ exactly when a necklace differs from its mirror image.
   related_uses:
   - '[[grp.actions.eg-tetrahedron]], where mirror images first appear at $k = 4$; [[x.grp.actions.colourings.15]]
     continues the question for longer necklaces.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B08.lean
+  declaration: Arche.Lessons.Sol.L3.B08.colourings10
+  scope: Every 2-colouring with 1 to 5 beads and every 3-colouring with 1 or 2 beads is a rotation of its mirror
+    image; the colourings 110100 on six beads and 012 on three beads are not. Also the counts 14 and 13, 11 and
+    10, and for all n and k the identity necklaces = bracelets + pairs of distinct mirror-image necklaces. The cyclic-order-of-gaps
+    argument is replaced by computation.

@@ -19,8 +19,8 @@ source:
 solves: x.grp.actions.colourings.01
 techniques:
 - atom: tech.count-orbits-by-averaging
-  citation: '[[tech.count-orbits-by-averaging]]: the count is the average, over the rotations, of the
-    number of colourings each fixes, found from the cycles of a rotation of prime order.'
+  citation: '[[tech.count-orbits-by-averaging]]: the count is the average, over the rotations, of the number of
+    colourings each fixes, found from the cycles of a rotation of prime order.'
 references:
 - grp.actions.cauchy.proof-rotate-tuples-with-product-e
 - grp.actions.colouring-count
@@ -30,9 +30,13 @@ references:
 - x.grp.actions.fixed-point-congruence.06
 annotations:
   technique_note:
-  - '[[tech.count-orbits-by-averaging]]: the count is the average, over the rotations, of the number of
-    colourings each fixes, found from the cycles of a rotation of prime order.'
+  - '[[tech.count-orbits-by-averaging]]: the count is the average, over the rotations, of the number of colourings
+    each fixes, found from the cycles of a rotation of prime order.'
   related_uses:
-  - The same division of non-constant colourings into orbits of size $p$ proves $k^p \equiv k \pmod p$
-    in [[x.grp.actions.fixed-point-congruence.06]]; the same cycle structure, all cycles of length $p$,
-    appears in [[grp.actions.cauchy.proof-rotate-tuples-with-product-e]].
+  - The same division of non-constant colourings into orbits of size $p$ proves $k^p \equiv k \pmod p$ in [[x.grp.actions.fixed-point-congruence.06]];
+    the same cycle structure, all cycles of length $p$, appears in [[grp.actions.cauchy.proof-rotate-tuples-with-product-e]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B07.lean
+  declaration: Arche.Lessons.Sol.L3.B07.necklace_counts
+  scope: The counts 20, 315 and 51 for orbits under rotation, the formula for every prime number of beads and every
+    number of colours, and that a colouring not of one colour has trivial stabiliser and an orbit of p elements.

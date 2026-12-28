@@ -29,13 +29,13 @@ source:
 solves: x.grp.actions.classes-and-subgroups.17
 techniques:
 - atom: tech.choose-an-extremal-object
-  citation: '[[tech.strengthen-the-statement-to-induct]]: the claim is made for every positive rational
-    with a named denominator, because removing a term changes both; [[tech.choose-an-extremal-object]]:
-    the least denominator is bounded first.'
+  citation: '[[tech.strengthen-the-statement-to-induct]]: the claim is made for every positive rational with a named
+    denominator, because removing a term changes both; [[tech.choose-an-extremal-object]]: the least denominator
+    is bounded first.'
 - atom: tech.strengthen-the-statement-to-induct
-  citation: '[[tech.strengthen-the-statement-to-induct]]: the claim is made for every positive rational
-    with a named denominator, because removing a term changes both; [[tech.choose-an-extremal-object]]:
-    the least denominator is bounded first.'
+  citation: '[[tech.strengthen-the-statement-to-induct]]: the claim is made for every positive rational with a named
+    denominator, because removing a term changes both; [[tech.choose-an-extremal-object]]: the least denominator
+    is bounded first.'
 references:
 - grp.actions.few-classes
 - grp.actions.finitely-many-groups-with-k-classes
@@ -45,10 +45,15 @@ references:
 - tech.strengthen-the-statement-to-induct
 annotations:
   technique_note:
-  - '[[tech.strengthen-the-statement-to-induct]]: the claim is made for every positive rational with a
-    named denominator, because removing a term changes both; [[tech.choose-an-extremal-object]]: the least
-    denominator is bounded first.'
+  - '[[tech.strengthen-the-statement-to-induct]]: the claim is made for every positive rational with a named denominator,
+    because removing a term changes both; [[tech.choose-an-extremal-object]]: the least denominator is bounded first.'
   related_uses:
-  - The smallest-denominator proof of [[grp.actions.unit-fraction-equation-finite]] is the same induction without the bookkeeping.
-    The equation $1 = \sum 1/m_i$ with a bound on its terms also classifies the finite rotation groups
-    ([[grp.linear.finite-subgroups-of-so3]]).
+  - The smallest-denominator proof of [[grp.actions.unit-fraction-equation-finite]] is the same induction without
+    the bookkeeping. The equation $1 = \sum 1/m_i$ with a bound on its terms also classifies the finite rotation
+    groups ([[grp.linear.finite-subgroups-of-so3]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B07.lean
+  declaration: Arche.Lessons.Sol.L3.B07.unit_fraction_bound_all
+  scope: The claim on unit fractions for every k and every positive a and b. Every finite group with exactly k conjugacy
+    classes has order at most k to the power 2 to the k-1. The values of the bound for k from 1 to 4. The closing
+    comparison with the true largest orders 1, 2, 6 and 12, cited from other atoms, is left out.

@@ -272,5 +272,94 @@ theorem half [Finite X] [Finite Y] (G : SimpleGraph X) (H : SimpleGraph Y) :
     · have z : Nat.card (T →g line) = 0 := Nat.card_eq_zero.mpr (.inl (not_nonempty_iff.mp h))
       rw [z,mul_zero,mul_zero]
 
+abbrev Onto (G : SimpleGraph X) (T : SimpleGraph Y) := {f : G →g T // Surjective f}
+
+abbrev ImageFiber (G : SimpleGraph X) (T : SimpleGraph Y) (s : Set Y) :=
+  {f : G →g T // Set.range f = s}
+
+def restrictImage (G : SimpleGraph X) (T : SimpleGraph Y) (s : Set Y)
+    (f : ImageFiber G T s) : Onto G (T.induce s) :=
+  ⟨⟨fun x => ⟨f.val x, by rw [← f.property]; exact Set.mem_range_self x⟩,
+    fun h => f.val.map_rel' h⟩,by
+      intro y
+      obtain ⟨x,h⟩ := (show y.val ∈ Set.range f.val by rw [f.property]; exact y.property)
+      exact ⟨x,Subtype.ext h⟩⟩
+
+lemma rangeCount (G : SimpleGraph X) (T : SimpleGraph Y) (s : Set Y) :
+    Nat.card (ImageFiber G T s) = Nat.card (Onto G (T.induce s)) := by
+  apply Nat.card_congr
+  refine Equiv.ofBijective (restrictImage G T s) ⟨?_,?_⟩
+  · intro f g e
+    exact Subtype.ext (RelHom.ext fun x => congrArg (fun z : Onto G (T.induce s) => (z.val x).val) e)
+  · rintro ⟨f,h⟩
+    refine ⟨⟨⟨fun x => (f x).val,fun e => f.map_rel' e⟩,?_⟩,rfl⟩
+    ext y
+    constructor
+    · rintro ⟨x,rfl⟩
+      exact (f x).property
+    · intro hy
+      obtain ⟨x,hx⟩ := h ⟨y,hy⟩
+      exact ⟨x,congrArg Subtype.val hx⟩
+
+def full (G : SimpleGraph X) (T : SimpleGraph Y) : ImageFiber G T Set.univ ≃ Onto G T where
+  toFun f := ⟨f.val,Set.range_eq_univ.mp f.property⟩
+  invFun f := ⟨f.val,Set.range_eq_univ.mpr f.property⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+lemma smallerSet [Finite X] (s : Set X) (hs : s ≠ Set.univ) : Nat.card s < Nat.card X := by
+  let := Fintype.ofFinite X
+  let := Fintype.ofFinite s
+  refine lt_of_le_of_ne (Nat.card_le_card_of_injective (Subtype.val : s → X) Subtype.val_injective) fun h => ?_
+  rw [Nat.card_eq_fintype_card,Nat.card_eq_fintype_card] at h
+  have b := (Fintype.bijective_iff_injective_and_card (Subtype.val : s → X)).mpr
+    ⟨Subtype.val_injective,h⟩
+  exact hs (Set.range_subtype.symm.trans (Set.range_eq_univ.mpr b.2))
+
+lemma byImage [Finite X] [Finite Y] (G : SimpleGraph X) (T : SimpleGraph Y)
+    [Fintype (Set Y)] :
+    Nat.card (G →g T) = ∑ s : Set Y, Nat.card (ImageFiber G T s) := by
+  rw [← Nat.card_sigma]
+  exact Nat.card_congr (Equiv.sigmaFiberEquiv (fun f : G →g T => Set.range f)).symm
+
+lemma ontoCount [Finite X] [Finite Y] (G : SimpleGraph X) (H : SimpleGraph Y)
+    (test : ∀ (V : Type u) [Finite V] (T : SimpleGraph V), Nat.card (G →g T) = Nat.card (H →g T))
+    {V : Type u} [Finite V] (T : SimpleGraph V) :
+    Nat.card (Onto G T) = Nat.card (Onto H T) := by
+  classical
+  let := Fintype.ofFinite (Set V)
+  have e := test V T
+  rw [byImage,byImage,← Finset.sum_erase_add _ _ (Finset.mem_univ (Set.univ : Set V)),
+    ← Finset.sum_erase_add _ (fun s => Nat.card (ImageFiber H T s)) (Finset.mem_univ (Set.univ : Set V)),
+    Nat.card_congr (full G T),Nat.card_congr (full H T)] at e
+  have sm : ∑ s ∈ Finset.univ.erase (Set.univ : Set V), Nat.card (ImageFiber G T s) =
+      ∑ s ∈ Finset.univ.erase (Set.univ : Set V), Nat.card (ImageFiber H T s) := by
+    refine Finset.sum_congr rfl fun s mem => ?_
+    have lt := smallerSet s (Finset.mem_erase.mp mem).1
+    rw [rangeCount,rangeCount]
+    exact ontoCount G H test (T.induce s)
+  omega
+termination_by Nat.card V
+decreasing_by exact lt
+
+theorem outwards [Finite X] [Finite Y] (G : SimpleGraph X) (H : SimpleGraph Y)
+    (test : ∀ (V : Type u) [Finite V] (T : SimpleGraph V), Nat.card (G →g T) = Nat.card (H →g T)) :
+    Nonempty (G ≃g H) := by
+  have pos {V : Type u} [Finite V] (T : SimpleGraph V) : 0 < Nat.card (Onto T T) :=
+    Nat.card_pos_iff.mpr ⟨⟨RelHom.id T.Adj,surjective_id⟩,inferInstance⟩
+  have a := pos G
+  have b := pos H
+  rw [ontoCount G H test] at a
+  rw [← ontoCount G H test] at b
+  obtain ⟨g⟩ := (Nat.card_pos_iff.mp a).1
+  obtain ⟨f⟩ := (Nat.card_pos_iff.mp b).1
+  have i : Injective f.val := by
+    by_contra h
+    exact (smaller f.val f.property h).not_ge (Nat.card_le_card_of_surjective g.val g.property)
+  have j : Injective g.val := by
+    by_contra h
+    exact (smaller g.val g.property h).not_ge (Nat.card_le_card_of_surjective f.val f.property)
+  exact mutualIso (G := G.Adj) (H := H.Adj) ⟨f.val,i⟩ ⟨g.val,j⟩
+
 end
 end Arche.Lessons.Astra.ClaimsArrowsFirst1.Graphs

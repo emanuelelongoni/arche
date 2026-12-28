@@ -86,11 +86,6 @@ export function Foot() {
     <footer className="foot">
       <Mistake key={path} page={path} />
       <nav aria-label="About the site">
-        {HOLDS.test(path) && path !== "/guide/reading-a-proof" && (
-          <Link href="/guide/reading-a-proof" prefetch={false}>
-            How to read a proof
-          </Link>
-        )}
         <Link href="/about" prefetch={false}>
           What Archē is
         </Link>

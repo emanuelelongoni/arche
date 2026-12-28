@@ -21,7 +21,7 @@ December 2026. Several inquiries took theorems about patterns and turns on trust
 | Two patterns have the same bill (centres, corners, borders, and the shape of the folded paper) exactly if they are of the same kind | `grp.crystal.folding` |
 | Isomorphic groups differ by a change of coordinates (Bieberbach's second theorem) | `grp.crystal.affine` |
 | In each dimension there are only finitely many kinds (Bieberbach's third theorem) | `grp.crystal.finitely-many`, with `grp.crystal.round-lattice` and `grp.crystal.finite-matrix-groups` |
-| Lattice and point group do not determine the group | `grp.crystal.false-lattice-and-point-group` |
+| Lattice and point group, up to isomorphism, do not determine the group, even if one point is fixed by a motion for every linear part | `grp.crystal.false-lattice-and-point-group` |
 | Problems: thirteen classes of finite matrix groups; which kinds are rigid | `x.grp.crystal.thirteen`, `x.grp.crystal.rigid` |
 
 The reading `dev.grp.crystal.seventeen.footprints`, "How many patterns can fill the plane?", tells the proof for the plane.

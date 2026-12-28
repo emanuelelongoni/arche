@@ -1,0 +1,57 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Differences without a source"'
+  claim: 'Let K be a finite graph (or a finite simplicial complex) and f a function on its oriented edges with values in an abelian group and f[v,u] = -f[u,v]. There is a function g on the vertices with f[u,v] = g(v) - g(u) for all edges if and only if the sum of f along every closed walk is 0.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyUniversalADayAhead1/Graph.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyUniversalADayAhead1.Graph.clocks
+    scope: "All simple graphs including disconnected ones and all abelian groups. A common return walk proves path independence, so antisymmetry need not even be assumed. Apply to the one-skeleton for complexes."
+- id: m2
+  place: '"Around a single field"'
+  claim: 'Let four vertices p_0, p_1, p_2, p_3 form a cycle and let N be joined to each of them, with the triangles {p_i, p_(i+1), N}. If a real function f on oriented edges with f[v,u] = -f[u,v] has the values 5, 4, 7, 8 on [p_0,p_1], [p_1,p_2], [p_2,p_3], [p_3,p_0], then f[p_i,p_(i+1)] + f[p_(i+1),N] = f[p_i,N] fails for at least one i. More generally, if these four equations hold, the sum of f along the cycle is 0.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyUniversalADayAhead1/Graph.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyUniversalADayAhead1.Graph.ports
+    scope: "The eight directed edge values are arbitrary real scalars. The four triangle equations force zero total and cannot hold together for the specified numbers."
+- id: m3
+  place: '"A planet without trouble" and "Every choice of values"'
+  claim: 'On the complex on Z/7 with the triangles {i,i+1,i+3}, {i,i+2,i+3}, let f have the values 1, 0, 1 and g the values 0, 1, 1 on the edges from i to i+1, i+2, i+3. Both are cocycles. On the closed walk 1, 2, 3, 1 they have the sums 2 and -1. On a closed walk with the sum of steps (a,b), the cocycle xf + yg plus any coboundary has the value xa + yb. Every cocycle with rational values is xf + yg plus a coboundary for exactly one pair (x,y) of rational numbers.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyUniversalADayAhead1/Torus.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyUniversalADayAhead1.Torus.m3
+    scope: "Rational tables on all forward edges with negation on reversal, both triangle families, specified walks, all periods and unique coefficients modulo clocks."
+- id: m4
+  place: '"Only whole numbers"'
+  claim: 'Let P be the projective plane with the vertices c and i in Z/5 and the triangles {c,i,i+1}, {i,i+1,i+3}. For every integral 1-cochain f the sum of the values of δf over the ten triangles, each with any orientation, is even. So the 2-cochain that is 1 on one oriented triangle and 0 on the other nine is not a coboundary. Twice this cochain is a coboundary. Every integral 1-cocycle on P is a coboundary.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyUniversalADayAhead1/Projective.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyUniversalADayAhead1.Projective.certificate
+    scope: "Integral coordinates on all fifteen edges, every orientation of each face and every single-face unit, with exactness of all integral one-cocycles."
+- id: m5
+  place: '"A hand on a dial"'
+  claim: 'There is no continuous map from the 2-sphere to the circle whose restriction to the equator is a homeomorphism onto the circle, or more generally has a degree different from 0.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyUniversalADayAhead1/Sphere.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyUniversalADayAhead1.Sphere.certificate
+    scope: "Equatorial degree vanishes by extension over a hemisphere. Composing with the inverse of a hypothetical homeomorphism would give degree one."
+- id: m6
+  place: 'The problem "Two tables of whole numbers"'
+  claim: 'With f and g as in m3, the cochain (3/7) f - (1/7) g has the values 1 and 0 on closed walks with the sums of steps (2,-1) and (1,3). Adding the coboundary of i -> 4i/7 (i = 0, ..., 6) makes all its values integers. For integers x, y the values p, q of xf + yg on these two classes satisfy 3p + q = 7x, so this integral cocycle differs from every xf + yg with integers x, y by something that is no coboundary.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyUniversalADayAhead1/Torus.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyUniversalADayAhead1.Torus.m6
+    scope: "The specified adjustment gives integral entries even across wraparound. Both periods, divisibility identity and obstruction even modulo rational clocks."
+- id: m7
+  place: 'The problem "A net without fields"'
+  claim: 'For a finite connected graph with v vertices and e edges and a field R, the functions on oriented edges with f[v,u] = -f[u,v] form a space of dimension e, those of the form g(v) - g(u) a subspace of dimension v - 1, so the quotient has dimension e - v + 1. Each class of the quotient has exactly one representative that is zero on a chosen spanning tree. Restricting this representative to one orientation of each remaining edge gives an isomorphism from the quotient to the functions on those e - v + 1 edges.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyUniversalADayAhead1/Tree.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyUniversalADayAhead1.Tree.certificate
+    scope: "For any finite simple graph with a chosen spanning tree, any field and any orientation, proves all three dimensions, the number of remaining edges, unique tree-zero representatives and the linear isomorphism by restricting them. Uses e + 1 - v for natural-number subtraction."

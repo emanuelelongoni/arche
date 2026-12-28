@@ -1,0 +1,65 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Where an angle works" and the first proof'
+  claim: 'Let a, b, c, d > 0, P = (a cos t, a sin t), Q = (d + c cos u, c sin u) and G(t, u) = |P - Q|^2. At a point with G = b^2 the derivative of G with respect to u is 0 if and only if P - Q is parallel to (cos u, sin u), and the derivative with respect to t is 0 if and only if P - Q is parallel to (cos t, sin t). There is a point with G = b^2 at which both are 0 if and only if a sum of a, b, c, d with signs is 0.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars1/Derivatives.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars1.Derivatives.m1
+    scope: "Both partial derivatives characterize parallelism. Simultaneous vanishing is equivalent to a signed sum, normalized with the frame on the right."
+- id: m2
+  place: The first proof
+  claim: 'Let a, b, c, d > 0 and let no sum of them with signs be 0. Then the set of all points (t, u) of the torus with G(t, u) = b^2 is empty or a compact submanifold of dimension 1.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars1/Smooth.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars1.Smooth.m2
+    scope: "The position set on the torus is compact and a regular submanifold of dimension one, allowing the empty fiber."
+- id: m3
+  place: '"Which curve is it?"'
+  claim: 'Let a, b, c, d > 0 and let no sum of them with signs be 0. Let I = [|a - d|, a + d] and J = [|b - c|, b + c]. The set of the positions is empty if I and J are disjoint. It has two components, each homeomorphic to a circle, if I lies in J or J lies in I. Otherwise it is homeomorphic to one circle.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars1/Classification.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars1.Classification.certificate
+    scope: "The squared diagonal and signed heights give a homeomorphism proving emptiness, a circle times discrete Bool (two circles), or a single circle according to the interval cases."
+- id: m4
+  place: '"Which curve is it?", the question at the end'
+  claim: 'Let a, b, c, d > 0. For each angle t there is an angle u with G(t, u) = b^2 if and only if [|a - d|, a + d] is contained in [|b - c|, b + c].'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars1/Intervals.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars1.Intervals.rotation
+    scope: "Existence of a closing angle for every input angle exactly when the diagonal interval is contained in the other."
+- id: m5
+  place: '"Without counting", the parallelogram'
+  claim: 'Let a = c > 0, b = d > 0 and a != b. With x = (t + u)/2 and w = (u - t)/2 we have G(t, u) - b^2 = 4a sin w (a sin w - d sin x). The solutions of G = b^2 on the torus are the union of two sets, given by the two factors, each homeomorphic to a circle, and these sets have exactly the points (0, 0) and (pi, pi) in common.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars1/Parallelogram.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars1.Parallelogram.m5
+    scope: "Factorization, the two factor sets as graphs over the unit circle, their union and exact intersection."
+- id: m6
+  place: The tool
+  claim: 'Let a, b, c, d > 0 and let (t, u) be a point with G = b^2 at which both derivatives of G are 0. Then the determinant of the matrix of the second derivatives of G is not 0. All bars lie on one line there, and this gives a sum of a, b, c, d with signs that is 0. The determinant is negative if two signs are plus and two are minus, and positive if one sign differs from the three others.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars1/Derivatives.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars1.Derivatives.m6
+    scope: "Straightness, signed relation and determinant of all four second partials. With the frame negative the number of positive terms determines the sign."
+- id: m7
+  place: The problem "The rule of the engineers"
+  claim: 'Let a, b, c, d > 0, let no sum of them with signs be 0, and let there be a position. Let l be the greatest and s the smallest of the four numbers. One of the intervals [|a - d|, a + d] and [|b - c|, b + c] is contained in the other if and only if 2(l + s) < a + b + c + d.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars1/Intervals.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars1.Intervals.grashof
+    scope: "Equivalence of containment and the strict inequality with largest and smallest sides, even without assuming a position."
+- id: m8
+  place: The problem "Matrices with the determinant one"
+  claim: 'Let n >= 2. The real n x n matrices with the determinant 1 form a submanifold of dimension n^2 - 1 of the space of all n x n matrices. It is not compact, and its tangent space at the unit matrix consists of the matrices with trace 0.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars1/Determinant.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars1.Determinant.certificate
+    scope: "The determinant-one real matrices for every n at least two form a noncompact submanifold of dimension n squared minus one with trace-zero tangent space at the identity."

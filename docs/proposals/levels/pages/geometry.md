@@ -830,7 +830,7 @@ Almost everything. The record of the steering wheel gives back the whole road, u
 3. **What is a straight path, and when is it shortest?** 4 atoms.
    - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [What does an invertible derivative give?](analysis.md#implicit) · [What does carrying a direction round a loop do to it?](#riemannian)
 4. **What does the total curvature know?** 4 atoms.
-   - *Needs, traced:* [How often does a map cover a sphere?](topology.md#degree) · [How is bending measured?](#inside-surface)
+   - *Needs, traced:* [How often is a point covered?](topology.md#degree) · [How is bending measured?](#inside-surface)
 
 <a id="riemannian"></a>
 

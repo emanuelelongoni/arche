@@ -1,0 +1,133 @@
+title: Measuring round trips
+question: What is gained by measuring cycles instead of counting them?
+answer: >-
+  Numbers on the roads of a net can be added up along a trip. If they agree around every field, the sum depends only on the class of the trip, and so the measurements modulo the ones that come from clocks at the towns form a group of their own, the cohomology. Over a field it is the dual space of homology, so it holds no new numbers. But measurements can be multiplied, and the product tells a tyre from a sphere with two circles attached to it. On a closed surface with a sense of rotation each measurement is a river that the trips cross, and so the two ends of the dimensions show the same picture. On a smooth space the measurements are integrals.
+belongs: >-
+  A reading belongs if it measures cycles by functions on chains, multiplies such functions, or compares them with integrals. What a hole is and how holes are computed belongs to *How can algebra count holes?* Coefficients that change from place to place belong to *What do local choices leave behind?* The number of meetings of two curves in space, and the zeros of a field, belong to *How often must two things meet?*
+readings:
+  - id: what-one-measures-on-round-trip
+    exists: dev.top.cohomology.universal.a-day-ahead
+    question: What can one measure on a round trip?
+    role: spine
+    answer: >-
+      Whatever adds up along the roads and gives nothing around a single field. Such a table of numbers may come from clocks at the towns, and then every round trip gives nothing. If it does not, some round trip shows it. Over a field every choice of values on the classes of round trips is given by a table, and only the tables from clocks give nothing at all. Tables of whole numbers up to clocks are the maps of the space to a circle, up to deformation.
+    opening: >-
+      Phileas Fogg travels eastwards around the earth and sets his watch by the sun wherever he arrives. Each time this is right. When he is back, he has put it forward by 24 hours, and he is a day ahead of his friends. Each single step was right and the sum is wrong. Where is the mistake? And could it happen on every planet?
+    able:
+      - decide whether a table of differences comes from numbers at the towns, and find a round trip that shows the contrary
+      - say why the sum along a round trip depends only on its class
+      - give a table with prescribed values on the classes of round trips, over a field
+      - explain why a class of finite order cannot be measured by whole numbers, and where it shows itself instead
+    needs:
+      homology/which-loops-go-round-a-hole: The tyre with seven towns, and the classes of round trips.
+      homology/why-has-boundary-no-boundary: Chains, borders with signs, and that a border has no border.
+    helps:
+      dual/which-basis-measures-basis: Measurements of vectors are linear functions, and they form the dual space.
+      sheaves/what-pattern-of-overlaps-know: The same equation for three choices on three overlapping pieces.
+      homology/how-holes-computed-from-two: The projective plane and its round trip that must be made twice.
+      loops-first/how-one-measure-angle-along: The number of turns of a hand on a dial.
+    atoms: [top.cohomology.universal, top.cohomology.circle]
+    shows:
+      terms: [top.cohomology.cochains]
+      proofs: [top.cohomology.universal.proof, top.cohomology.circle.proof]
+    leads:
+      cohomology/what-can-multiplied: Two numbers can be multiplied, two round trips cannot. What comes out if one multiplies two tables?
+      cohomology/what-can-integrals-differential-forms: On a smooth space the tables are integrals, and "no disagreement around a field" becomes an equation between derivatives.
+    note: >-
+      The wrong turn is to look for the wrong step. There is none. Say that a table without disagreement around each field is locally the difference of clocks, and ask whether it is so everywhere. On the border of a tetrahedron, or on any planet without a round trip that is no border, it is. So on a round earth with a town at each pole the time zones must disagree somewhere, and they do, around the pole. On the tyre there are tables that agree around every field and come from no clocks. The two numbers of the diary of steps were two such tables. Then the definitions, in the order function on chains, δ as "first take the border". Prove (a) of the theorem with a vector space of cycles and a complement. For whole numbers take the projective plane. A round trip that is a border when made twice has the sum 0. The torsion comes back one dimension higher, and one sees it on the smallest complex, multiplication by 2. Of part (b) print the statement and this idea. Then the circle. A hand at every place of the space that moves continuously gives a table of whole numbers after the choice of numbers at the towns. The other direction fills each triangle. This gives the answer to Fogg. No hand that is continuous on the whole earth, also at the poles, goes around once along the equator.
+
+  - id: what-can-multiplied
+    exists: dev.top.cohomology.cup.width-and-height
+    question: What can be multiplied?
+    role: spine
+    answer: >-
+      Two measurements. On a triangle with ordered corners take the first one along the front edge and the second one along the back edge. This product respects the classes, and it does not depend on the order, up to one sign. It is an area made of a width and a height. The tyre has a width and a height that make an area. A sphere with two circles attached to it has a width, a height and an area, and they have nothing to do with each other. So the product tells the two apart, although all their homology groups agree.
+    opening: >-
+      A tyre, and a sphere with two circles attached at one point. One sees that they are different. But both have one piece, two independent round trips and one closed surface, so homology says the same about both. On the tyre the two ways around cross and span the whole surface. How does one say this in algebra?
+    able:
+      - multiply two tables on a surface made of triangles and add up the product
+      - prove that the product of classes is well defined, in the lowest case
+      - tell two spaces with the same homology apart by their products
+      - explain why the square of a class of degree one need not be zero
+    needs:
+      cohomology/what-one-measures-on-round-trip: Tables, cocycles and coboundaries, and that a class is known by its values on cycles.
+      homology/which-loops-go-round-a-hole: The unrolled tyre and the sum of steps.
+      homology/how-holes-computed-from-two: The homology of a space made of parts with one common point, and the projective plane.
+    helps:
+      determinant/why-has-area-sign: The area of a parallelogram as a product with a sign.
+      homology/does-finer-net-find-more: Two maps that stay in small acyclic pieces agree on classes. This is why the order of the corners does not matter.
+      homology/why-count-ignores-triangles: The bouquet of a sphere and two circles.
+    atoms: [top.cohomology.cup, top.cohomology.torus]
+    shows:
+      proofs: [top.cohomology.cup.proof, top.cohomology.torus.proof]
+      refutes: [top.cohomology.false-square]
+    leads:
+      cohomology/why-closed-manifold-look-same: On a closed surface every class that is not zero has a partner with which its product is not zero.
+      tensors/what-tensor: A product of two functions, one for each factor, is a function on the tensor product of the chains.
+    note: >-
+      The wrong turn is to multiply round trips. There is no natural result. The second one is to multiply the two numbers on the same edge. The result is no measurement, because it does not add up around a field. The third attempt comes from the area. Going first a to the right and then b up, one has spanned a rectangle with the area ab. Take the width along the front edge and the height along the back edge. Single triangles of the unrolled map get 1 and 0 instead of a half each, and nobody should be disturbed by that, for the sum over the tyre is 7, and 7 small parallelograms make up the tyre. Show the rule for the derivative of a product on one tetrahedron. Prove the sign rule for classes of degree one by hand, with the product on the same edge that was thrown away before. The general case is told in one sentence. Print the theorem on the tyre with its proof. The last act is the square. The rule says only that twice the square is zero, and on the projective plane modulo two the square of the class is not zero. Leave the ring structure on other spaces to problems.
+
+  - id: why-closed-manifold-look-same
+    exists: dev.top.cohomology.duality.mills-and-streams
+    question: Why does a closed manifold look the same from both ends of its dimensions?
+    role: spine
+    answer: >-
+      Because each piece of dimension p has a dual piece of dimension n − p that crosses it. On a surface the dual of an edge crosses the edge, so a table on the roads is a river that crosses the roads, and "no disagreement around a field" says that no water is lost in it. So the classes of tables are the classes of closed rivers. The product of two classes is the number of times that two rivers cross. A river that is no border is crossed by some round trip, not zero times in all.
+    opening: >-
+      The tyre has 7 towns, 21 roads and 14 fields. Put a mill into each field and let a stream run from mill to mill across each road. Now there are 14 mills, 21 streams and 7 lakes, one around each town. It is the same tyre, drawn from the other end. Where the one map has a point, the other has a surface. What has the tyre lost and what has it gained?
+    able:
+      - turn a table without disagreement into a closed river, and back
+      - count the crossings of a river and a round trip by the product of their classes
+      - prove that a closed surface with a sense of rotation has an even Euler characteristic of at most two
+      - find the ranks of the homology of a closed orientable manifold of dimension three from its first one
+    needs:
+      cohomology/what-can-multiplied: The product of two classes of degree one.
+      cohomology/what-one-measures-on-round-trip: Over a field a class is known by its values on cycles.
+      homology/does-finer-net-find-more: The net whose triangles are cut into six has the same homology.
+    helps:
+      symplectic/why-there-only-even-dimensions: A form that changes its sign when the arguments are exchanged and that forgets no vector lives in an even dimension.
+      homology/why-count-ignores-triangles: Homology near a point of a manifold, for the general theorem.
+    atoms: [top.cohomology.duality, top.cohomology.duality-all-dimensions]
+    shows:
+      proofs: [top.cohomology.duality.proof]
+    leaves:
+      top.cohomology.alexander: Duality for a complex and its complement among all subsets. It is a statement about finite sets, and it comes with the holes that a knot leaves in space.
+    leads:
+      degree/when-two-curves-linked: Two closed curves in space do not meet, but each can go through the other.
+      degree/what-zeros-vector-field-add: The Euler characteristic is a sum over the zeros of a field.
+    note: >-
+      Begin with one river. It gives a toll for every road, plus one if one crosses it from its left bank to its right. Because a river that enters a field also leaves it, the tolls around a field add up to nothing. Is each table like this? For whole numbers yes, put as many streams across a road as the number says, and join them inside the fields. So the theorem in the lowest dimension is only a change of view. What must be proved is that nothing is lost on classes. A river that is the border of some lakes gives tolls that come from heights, one inside and zero outside. Conversely each closed river can be pushed off the towns. This needs that the fields around a town form a cycle. The pairing is then the product of the page before, by Step 3 of the proof. Work over a field, since the atom does. Then the harvest. The form is alternating, so its dimension is even, and the Euler characteristic of an orientable closed surface is 2 minus an even number. With six corners the projective plane has the characteristic 1. There a river loses the names of its banks. Modulo two everything works again. The general theorem is stated with the dual pieces for a net in space, and part (c) is proved from (b).
+
+  - id: what-can-integrals-differential-forms
+    exists: dev.ana.forms.winding.tongs-around-a-cable
+    question: What can integrals of differential forms detect?
+    role: bridge
+    joins: [best-linear, loops-first, holomorphic]
+    answer: >-
+      Exactly the holes that real numbers can count. The integral of a closed form over a closed curve does not change if the curve is moved. So it depends only on the class of the curve, and an exact form gives nothing. On a ball every closed form is exact, so nothing is found where there is nothing to find. On a compact manifold a closed form is exact if and only if all its integrals over cycles vanish, and the integrals over a basis of the classes can be prescribed.
+    opening: >-
+      An electrician wants to know the current in a cable without cutting it. She closes a pair of tongs around it and reads the number. The tongs add up the magnetic field along their jaws. They need not be round, and the cable need not lie in the middle. The field near the cable is strong, far away it is weak. Why is the sum always the same?
+    able:
+      - show that an integral over a closed curve does not change when the curve is moved, and say what is used
+      - find a function with a given closed form of degree one as its derivative on a star-shaped region, or a loop that forbids it
+      - write each closed form of degree one on the plane without a point as a multiple of the angular form and a derivative
+      - translate between tables on a net and forms on a smooth space
+    needs:
+      cohomology/what-one-measures-on-round-trip: Tables, clocks, and what is left of the one modulo the other.
+      best-linear/first-this-then-that: The mixed derivatives agree, so the derivative of a derivative is zero.
+      best-linear/slope-becomes-map: The derivative as a linear map.
+    helps:
+      loops-first/how-one-measure-angle-along: The number of turns of a loop around a point.
+      homology/why-count-ignores-triangles: Homology of a space and what a deformation does to it.
+      holomorphic/when-does-a-round-trip-cost-nothing: Integrals of holomorphic functions along loops.
+      exact/what-chasing-diagram-really-prove: Two exact sequences, side by side. This is the proof of de Rham's theorem.
+    atoms: [ana.forms.homotopy, ana.forms.poincare, ana.forms.stokes, ana.forms.winding, geo.manifolds.de-rham]
+    shows:
+      terms: [ana.forms.form]
+      proofs: [ana.forms.homotopy.proof, ana.forms.winding.proof]
+      refutes: [ana.forms.false-exact]
+    leads:
+      harmonic-forms/one-harmonic-form: Among all closed forms of one class there is one that is best.
+      manifolds/what-can-be-integrated: What a form on a manifold is, and Stokes' theorem there.
+    note: >-
+      Physics gives the picture, and mathematics proves the statement about one form. The field of a long straight wire with the current I, in suitable units, is I times the angular form. Compute it on circles, where the radius cancels. Then ask why the shape does not matter. The square that the moving loop sweeps over, Stokes' theorem on it, and two sides that cancel. This is the film of an edge from the page on singular homology, with an integral in place of a chain. Then locally. On a region that contains with each point the way to a fixed point, integrate along this way. Prove the case of degree one and state the general formula. So closed is the same as "locally a derivative". Around the wire it is not a derivative. How many such forms are there, apart from derivatives? One, by part (b) of the theorem on the angular form. Print this proof. The dictionary comes after that, table and form, border and derivative, clock and function. Then de Rham's theorem, with its condition on the cover, and in words why it is true. Both sides are computed from two pieces by the same kind of sequence, and both agree on a ball. Say that the quoted fact on good covers is quoted. The product of forms corresponds to the product of tables, but the library has no proof, so the text does not claim it. Point charges show degree two.

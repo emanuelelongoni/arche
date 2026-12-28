@@ -1,0 +1,108 @@
+title: Smooth spaces
+question: What is a smooth space?
+answer: >-
+  A space in which one can calculate near each point with a few numbers, such that a change from one choice of numbers to another is smooth. Most smooth spaces come as the solutions of equations. If the derivative of the equations is surjective at each solution, the solutions form a manifold, and almost every right-hand side is of this kind. On such a space one can follow vector fields and integrate forms, and what comes out does not depend on the numbers chosen.
+belongs: >-
+  A reading belongs if it is about smooth manifolds, maps between them, fields and forms on them. Lengths and curvature belong to *What can be measured without leaving a surface?* Critical points of a function belong to *What do the critical points of a function say about its domain?* What is left of a manifold after all deformations belongs to homology and cohomology.
+readings:
+  - id: what-charts-for
+    exists: dev.geo.manifolds.regular-value.four-bars
+    question: What are charts for?
+    role: spine
+    answer: >-
+      To calculate where no single choice of numbers works everywhere. The positions of a mechanism are the solutions of an equation. Near each of them one or another angle can serve as the coordinate, and where both can, one is a smooth function of the other. This is all that is needed to speak of derivatives. If the derivative of the equation is surjective at every solution, such coordinates exist. If the positions form a compact space of dimension one, it consists of circles, whatever the equation was.
+    opening: >-
+      Four bars are joined by hinges to a quadrilateral, and one bar is screwed to the table. The driver turns one arm, and another arm goes to and fro, as in a windscreen wiper. How many positions does the mechanism have? They form a curve, one feels. But which curve? One would like to describe a position by the angle of the first arm. Yet at some positions this arm has to turn back, and there two positions have almost the same angle.
+    able:
+      - decide with the derivative whether the solutions of an equation form a manifold, and find its dimension
+      - choose a coordinate near a given solution
+      - say what a four-bar mechanism can do from the lengths of its bars
+      - name the compact manifolds of dimension one, and use that a curve has two ends or none
+    needs:
+      implicit/when-equation-solvable: When one unknown is a function of the others near a solution.
+      implicit/what-invertible-derivative-give: A smooth map with an invertible derivative can be undone nearby.
+      gluing-spaces/how-many-coordinates-at-once: The product of two circles.
+    helps:
+      compact/how-local-facts-become-finite: The solutions in a compact space of a closed condition form a compact space.
+      connected/what-pieces-space: The pieces of a space.
+    atoms: [geo.manifolds.local-form, geo.manifolds.regular-value, geo.manifolds.one-manifolds, geo.manifolds.one-manifolds-boundary]
+    shows:
+      terms: [geo.manifolds.manifold, geo.manifolds.tangent]
+      proofs: [geo.manifolds.regular-value.proof, geo.manifolds.local-form.proof]
+      examples: [geo.manifolds.eg-orthogonal]
+    leads:
+      manifolds/what-true-almost-every-value: For which lengths of the bars does the mechanism have bad positions? For almost none.
+      manifolds/how-vector-field-move-points: To give a speed at every position is a vector field, and it moves all positions at once.
+      degree/how-often-map-cover-sphere: A curve has two ends or none. So solutions vanish in pairs.
+    note: >-
+      The mechanism carries the page. Its positions are pairs of angles, so points of a torus, with one equation between them. The wrong turn is to take the angle of the crank as the coordinate for all positions. It breaks where the coupler and the other arm lie on one line, for there the crank turns back. There the other angle works. Both fail only if all bars lie on one line, and then the sum of the lengths with some signs is zero. So for general lengths each position has a chart, and between two charts the change is smooth. Now the definition of a manifold, and the theorem on regular values with its proof, which is the same argument. Count the circles by hand. The length of the diagonal runs through an interval, and over each inner point there are four positions. At an end of the interval two and two of them meet. So there is one circle or there are two, and the lengths say which. The parallelogram is the case that the theorem leaves out, and there the curve crosses itself. The theorem on manifolds of dimension one says that the result, circles, was clear without the count. Its proof is told in two sentences, with length as the coordinate. The orthogonal matrices are the example in a high dimension.
+
+  - id: what-true-almost-every-value
+    question: What is true of almost every value?
+    role: spine
+    answer: >-
+      Almost every value of a smooth map is regular. So a general equation has a manifold of solutions, a general shift makes two submanifolds meet as they should, and a compact manifold fits into a space of a dimension that one can name.
+    opening: >-
+      A mountain region on a map has contour lines. At some heights the line crosses itself at a pass or shrinks to a point at a summit. Could it be that this happens at every height? There are more points in the region than heights, so why not?
+    able:
+      - use Sard's theorem to choose a good value
+      - bring a map into general position by a small change
+      - explain why the number of solutions is constant near a regular value of a proper map
+    needs:
+      manifolds/what-charts-for: Regular values and their preimages.
+    atoms: [geo.manifolds.sard, geo.manifolds.flat-points, geo.manifolds.transversal, geo.manifolds.records, geo.manifolds.degree-two, geo.manifolds.ehresmann]
+    shows:
+      proofs: [geo.manifolds.records.proof, geo.manifolds.degree-two.proof]
+    leads:
+      morse/what-pass-look-like: Almost every function has only simple critical points.
+      dimension-top/where-space-dimension-n-fit: A compact manifold of dimension m fits into a space of dimension 2m + 1.
+    note: >-
+      Smoothness is needed. Whitney's function that is not constant on a connected set of critical points is quoted, or left out, since the library has no atom for it. Prove the simplest case of Sard's theorem, equal dimensions, on the page, and print the general one. The count modulo two for proper maps is the harvest.
+
+  - id: how-vector-field-move-points
+    question: How does a vector field move points?
+    role: spine
+    answer: >-
+      Along solutions of a differential equation, all points at once. On a compact manifold the motion exists for all times and consists of smooth maps that can be undone. Two such motions can be exchanged exactly if the bracket of the fields is zero, and a family of planes is tangent to surfaces exactly if it contains the brackets of its own fields.
+    opening: >-
+      To park a car sideways one steers and drives, steers back and drives back. In the end the car has moved in a direction in which it cannot drive. Where does this motion come from?
+    able:
+      - find the flow of a simple field and say whether it exists for all times
+      - compute a bracket and say what it means for the two flows
+      - decide whether a field of planes in space consists of tangent planes
+    needs:
+      manifolds/what-charts-for: Tangent vectors and charts.
+      contraction/when-law-change-fix-future: A differential equation has one solution with a given start.
+    helps:
+      best-linear/first-this-then-that: Partial derivatives can be exchanged, so the bracket of coordinate fields is zero.
+    atoms: [geo.manifolds.flow, geo.manifolds.flow-smooth, geo.manifolds.commuting, geo.manifolds.frobenius]
+    shows:
+      terms: [geo.manifolds.bracket]
+      examples: [geo.manifolds.eg-contact]
+    leads:
+      morse/what-happens-when-height-passed: The flow of the gradient carries one level of a function to another.
+    note: >-
+      The car gives two fields on the space of its positions, driving and steering. Compute the bracket and read off the direction sideways. The converse, that all positions can be reached, is a problem of the library.
+
+  - id: what-can-be-integrated
+    question: What can be integrated over a smooth space?
+    role: spine
+    answer: >-
+      Not functions but forms. A form of the highest degree changes under a change of charts by just the determinant that an integral needs, up to a sign. So an integral needs an orientation and nothing else, and the integral of a derivative over the whole is an integral over the border.
+    opening: >-
+      Two people measure the average height of an island from the same satellite photograph. One takes the mean over the pixels of a map in one projection, the other in another projection. Both have made no mistake and they get different numbers. What did they integrate?
+    able:
+      - say how a form changes under a change of charts, and why a function has no integral without a further choice
+      - apply Stokes' theorem on a surface with border
+      - prove with an integral that a compact oriented manifold cannot be pulled back smoothly onto its border, if the border is not empty
+    needs:
+      manifolds/what-charts-for: Charts, tangent vectors and the border of a manifold.
+      cohomology/what-can-integrals-differential-forms: Forms in open sets of the space of n numbers, and Stokes' theorem for cubes.
+      functions-enough/how-local-functions-added-up: Weights that add up to one.
+    atoms: [geo.manifolds.tangent-bundle, geo.manifolds.forms, geo.manifolds.stokes, geo.manifolds.partition]
+    shows:
+      proofs: [geo.manifolds.stokes.proof]
+    leads:
+      harmonic-forms/one-harmonic-form: With a way to measure lengths one can choose the best form in a class.
+    note: >-
+      The two people have integrated two different forms. The partition of unity is what makes the definition possible, and the proof of Stokes' theorem is one line in a chart plus the partition.

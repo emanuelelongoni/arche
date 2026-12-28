@@ -1,0 +1,113 @@
+owner: dev.geo.manifolds.regular-value.four-bars
+piles:
+- name: charts
+  title: Regular or not
+  show: 3
+  place: before "Which curve is it?"
+  note: '*Unknowns minus equations.* The rule guarantees the dimension if the derivative is surjective at every solution. So look for the points where it is not, and see whether
+    they are solutions. If one of them is, the rule says nothing, and the set must be looked at by itself.'
+  items:
+  - id: dev.geo.manifolds.regular-value.four-bars/bad-values
+    marks: {purpose: critical-values, capability: apply, about: [geo.manifolds.regular-value], needs: [], world: plane, load: 2}
+    form: numbers
+    question: Let $f(x, y) = x^3 - 3x + y^2$. Two real numbers are not regular values of $f$. Which?
+    rows:
+    - the smaller one
+    - the greater one
+    answer:
+    - -2
+    - 2
+    explanation: The derivative is $(3x^2 - 3, \, 2y)$. It is $0$ only at $(1, 0)$ and $(-1, 0)$, and there $f$ has the values $-2$ and $2$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars2/Critical.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars2.Critical.bad_values
+      scope: "Exactly the two nonregular values of the smooth polynomial by surjectivity of its Fréchet derivative."
+  - id: dev.geo.manifolds.regular-value.four-bars/two-directions
+    marks: {purpose: dimension-of-solutions, capability: apply, about: [geo.manifolds.regular-value], needs: [], world: space, load: 2}
+    form: numbers
+    question: The pairs $(u, v)$ of vectors in $\mathbb{R}^3$ with $|u| = 1$, $|v| = 1$ and $u \cdot v = 0$ form a manifold. What is its dimension?
+    rows:
+    - dimension
+    answer:
+    - 3
+    explanation: There are $6$ unknowns and $3$ equations, and at each solution the derivative is surjective. So the dimension is $6 - 3 = 3$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars2/Frames.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars2.Frames.certificate
+      scope: "The ordered orthonormal pairs in real three-space form a nonempty smooth submanifold of dimension and codimension three. Proves surjectivity and builds the charts by local inversion."
+  - id: dev.geo.manifolds.regular-value.four-bars/not-regular
+    marks: {purpose: only-one-direction, capability: recognise, about: [geo.manifolds.regular-value], needs: [], world: abstract, load: 1,
+      belief: The solutions for a value that is not regular never form a manifold.}
+    form: yesno
+    question: A number $y$ is not a regular value of a smooth function $f$ on the plane. Does it follow that the solutions of $f = y$ do not form a manifold?
+    answer: false
+    explanation: For $f(x, y) = y^2$ the value $0$ is not regular, and the solutions form a line.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars2/Critical.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars2.Critical.not_regular
+      scope: "Zero is nonregular for the square of the second coordinate. Its fibre is the horizontal line with an explicit smooth submanifold chart."
+- name: circles
+  title: What four bars can do
+  show: 3
+  place: before "What to take with you"
+  note: '*Two intervals.* Everything about the mechanism can be read off from the interval between $|a - d|$ and $a + d$ and the interval between $|b - c|$ and $b + c$.'
+  items:
+  - id: dev.geo.manifolds.regular-value.four-bars/how-many-circles
+    marks: {purpose: count-the-circles, capability: apply, about: [geo.manifolds.one-manifolds], needs: [], world: mechanism, load: 3}
+    form: numbers
+    question: How many circles do the positions form for a crank $a$, a coupler $b$, a second arm $c$ and a frame $d$ with these lengths?
+    rows:
+    - $a, b, c, d = 1, 4, 4, 4$
+    - $a, b, c, d = 4, 4, 5, 6$
+    - $a, b, c, d = 1, 2, 3, 8$
+    answer:
+    - 2
+    - 1
+    - 0
+    explanation: The intervals are $[3, 5]$ in $[0, 8]$, so two circles, then $[2, 10]$ and $[1, 9]$, which overlap only partly, and at last $[7, 9]$ and $[1, 5]$ without a common point.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars2/Positions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars2.Positions.certificate
+      scope: "Joint coordinates with the frame fixed. Explicit homeomorphisms to two disjoint circles and to one circle for the first two sets, then emptiness for the third."
+  - id: dev.geo.manifolds.regular-value.four-bars/on-one-line
+    marks: {purpose: bars-on-one-line, capability: recognise, about: [geo.manifolds.regular-value], needs: [], world: mechanism, load: 2}
+    form: choice
+    many: true
+    question: For which lengths of the four bars is there a position with all bars on one line? Mark all.
+    options:
+    - $3, 3, 4, 5$
+    - $2, 3, 4, 5$
+    - $1, 2, 3, 6$
+    - $2, 2, 3, 6$
+    answer:
+    - 1
+    - 2
+    explanation: One needs a sum with signs that is $0$. We have $2 + 5 = 3 + 4$ and $1 + 2 + 3 = 6$. The sums $15$ and $13$ of the other lengths are odd.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars2/Line.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars2.Line.certificate
+      scope: "The frame is fixed from 0 to d on the line. The two joint coordinates realize the second and third options and the absolute distance equations rule out the others."
+  - id: dev.geo.manifolds.regular-value.four-bars/which-curves
+    marks: {purpose: compact-curves, capability: recognise, about: [geo.manifolds.one-manifolds], needs: [], world: plane, load: 1}
+    form: choice
+    many: true
+    question: Which of these subsets of the plane are compact manifolds of dimension $1$, without boundary? Mark all.
+    options:
+    - a circle
+    - the union of three pairwise disjoint circles
+    - two circles that cross at two points
+    - a segment with its two ends
+    answer:
+    - 0
+    - 1
+    explanation: A compact manifold of dimension $1$ consists of finitely many disjoint circles. At a crossing and at an end no neighbourhood looks like an open interval.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoManifoldsRegularValueFourBars2/Curves.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoManifoldsRegularValueFourBars2.Curves.certificate
+      scope: "Compact topological one-manifolds without boundary via real charts on plane subsets. Any positive-radius circle and any three pairwise disjoint ones pass. Two circles meeting in exactly two points and closed segments fail."

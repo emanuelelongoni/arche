@@ -582,7 +582,8 @@ export function NextLine() {
       const d = await data().catch(() => null);
       if (!d || gone) return;
       const log = answers();
-      const b = beliefOf(d, log, s, Date.now(), QUICK);
+      // As many drawn sets as on /next: with fewer, two readings that are nearly as good may change places.
+      const b = beliefOf(d, log, s, Date.now());
       const [i] = choose(d, b, log, s, Date.now());
       set({ r: i === undefined ? null : d.readings[i], back: due(d, b, log, Date.now(), i).length });
     };

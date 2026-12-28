@@ -118,7 +118,7 @@ lemma failure (init : Init) (c r x t : ℝ) (hc : 0 < c) (hr : 1 < r) (ht : 0 < 
     linarith [(abs_le.mp hy).1, le_abs_self (y-(x-c*t))]
   have large : 1/2 ≤ formula c b 0 x t := by
     simp [formula, center]
-    <;> linarith [b.nonneg' (x+c*t)]
+    linarith [b.nonneg' (x+c*t)]
   have same (n : ℕ) (hn : 0 < n) :
       calcAt init c r x t b n = calcAt init c r x t 0 n := by
     obtain ⟨hh,he,_⟩ := mesh_spec hc hr ht hn
@@ -134,7 +134,88 @@ lemma failure (init : Init) (c r x t : ℝ) (hc : 0 < c) (hr : 1 < r) (ht : 0 < 
     have he := tendsto_nhds_unique (hb.congr' (eventually_atTop.2 ⟨1,same⟩)) h
     simp [formula] at he
     simp [formula] at large
-    <;> linarith
+    linarith
   · exact ⟨0, contDiff_const, HasCompactSupport.zero,
       existsSolution hc contDiff_const contDiff_const, h⟩
+
+def phase (θ : ℝ) (j : ℤ) := Complex.exp ((j:ℂ)*θ*Complex.I)
+
+def mode (θ : ℝ) (z : ℂ) (n : ℕ) (j : ℤ) := z^n * phase θ j
+
+def beta (r θ : ℝ) := 1 - r^2*(1-Real.cos θ)
+
+def quad (b : ℝ) (z : ℂ) := z^2-2*b*z+1
+
+lemma adjacent (θ : ℝ) (j : ℤ) :
+    phase θ (j+1) + phase θ (j-1) = phase θ j * (2 * Real.cos θ) := by
+  unfold phase
+  rw [Complex.ofReal_cos, Complex.cos]
+  push_cast
+  rw [show ((j:ℂ)+1)*θ*Complex.I = j*θ*Complex.I + θ*Complex.I by ring,
+      show ((j:ℂ)-1)*θ*Complex.I = j*θ*Complex.I + -(θ:ℂ)*Complex.I by ring,
+      Complex.exp_add, Complex.exp_add]
+  ring
+
+lemma characteristic (r θ : ℝ) (z : ℂ) :
+    Rule (r:ℂ) (mode θ z) ↔ quad (beta r θ) z = 0 := by
+  have residual (n : ℕ) (j : ℤ) :
+      mode θ z (n+2) j - (2*mode θ z (n+1) j - mode θ z n j +
+        (r:ℂ)^2*(mode θ z (n+1) (j+1) - 2*mode θ z (n+1) j + mode θ z (n+1) (j-1))) =
+          z^n * phase θ j * quad (beta r θ) z := by
+    unfold mode quad beta
+    push_cast
+    rw [pow_add,pow_add]
+    linear_combination -(r:ℂ)^2 * z^n * z * adjacent θ j
+  constructor
+  · intro h
+    have e := residual 0 0
+    rw [h] at e
+    simpa [phase] using e.symm
+  · intro h n j
+    apply sub_eq_zero.mp
+    rw [residual, h, mul_zero]
+
+def TwoRoots (b : ℝ) : Prop :=
+  ∃ w : ℂ, w * conj w = 1 ∧ ‖w‖ = 1 ∧ ‖conj w‖ = 1 ∧
+    (∀ z : ℂ, quad b z = 0 ↔ z = w ∨ z = conj w) ∧
+    (|b| = 1 → w = b ∧ conj w = b) ∧
+    (|b| < 1 → w ≠ conj w)
+
+lemma roots (b : ℝ) (lo : -1 ≤ b) (hi : b ≤ 1) : TwoRoots b := by
+  let a := Real.arccos b
+  let w := Complex.exp (a*Complex.I)
+  have hc : conj w = Complex.exp (-(a:ℂ)*Complex.I) := by
+    simp [w, ← Complex.exp_conj]
+  have prod : w * conj w = 1 := by
+    rw [hc]
+    unfold w
+    rw [← Complex.exp_add]
+    simp
+  have sum : w + conj w = 2 * b := by
+    rw [hc]
+    have h : Complex.cos a = b := by
+      rw [← Complex.ofReal_cos, Real.cos_arccos lo hi]
+    rw [Complex.cos] at h
+    unfold w
+    linear_combination 2 * h
+  have norm : ‖w‖ = 1 := Complex.norm_exp_ofReal_mul_I _
+  refine ⟨w,prod,norm,by simpa using norm,?_,?_,?_⟩
+  · intro z
+    have e : quad b z = (z-w)*(z-conj w) := by
+      unfold quad
+      linear_combination z*sum - prod
+    rw [e,mul_eq_zero,sub_eq_zero,sub_eq_zero]
+  · intro hb
+    have sq : (b:ℂ)^2 = 1 := by
+      exact_mod_cast (show b^2 = 1 by rw [← sq_abs,hb,one_pow])
+    have e : w = (b:ℂ) := by
+      apply sub_eq_zero.mp
+      apply sq_eq_zero_iff.mp
+      linear_combination w*sum - prod + sq
+    rw [e,Complex.conj_ofReal]
+    exact ⟨rfl,rfl⟩
+  · intro hb eq
+    have e : w = (b:ℂ) := by linear_combination sum/2 + eq/2
+    rw [e,Complex.norm_real,Real.norm_eq_abs] at norm
+    exact hb.ne norm
 

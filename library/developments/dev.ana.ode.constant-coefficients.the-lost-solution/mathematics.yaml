@@ -48,5 +48,7 @@
   claim: For real w > 0, w != 1, the solution of y'' + y = cos(wt) with y(0) = y'(0) = 0 is y(t) = (cos(wt) - cos(t))/(1 - w^2) = 2 sin((1+w)t/2) sin((1-w)t/2)/(1
     - w^2). So |y(t)| <= 2/|1 - w^2| for all t.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeConstantCoefficientsTheLostSolution3/Swing.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution3.Swing.certificate
+    scope: "For positive real frequency other than one, the cosine quotient solves the forced equation with zero initial position and velocity, uniquely. Its sine product formula and the absolute bound hold at every real time."

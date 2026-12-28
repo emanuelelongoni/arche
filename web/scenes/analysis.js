@@ -266,6 +266,8 @@ export default {
         o.cv.style.cursor = onBar(q) ? "ew-resize" : onPlot(q) && place() === 6 ? "crosshair" : onPlot(q) && (place() === 2 || (place() === 5 && !o.middle)) ? "ew-resize" : "";
         return;
       }
+      // What was held can have left the picture while the page was scrolled.
+      if (!(o.held === "bar" ? o.bar : o.plot)) return;
       if (o.held === "bar") pull(q);
       if (o.held === "draw") drawTo(q);
       if (o.held === "point") {
@@ -277,6 +279,7 @@ export default {
       if (o.held === "draw") finish();
       o.held = null;
     };
+    o.end = end;
     o.cv.addEventListener("pointerup", end);
     o.cv.addEventListener("pointercancel", end);
     o.cv.addEventListener("touchstart", (e) => o.held && e.preventDefault(), { passive: false });
@@ -292,6 +295,7 @@ export default {
     const seat = Math.round(p);
     if (seat !== o.seat) {
       o.seat = seat;
+      o.end();
       o.since = ms;
       const k = { 1: 0.25, 2: 0.25, 3: 0.25, 4: 0.5, 5: 0.5, 6: 0.5 }[seat];
       if (k !== undefined) o.set(k);

@@ -31,5 +31,21 @@ theorem fromBelow (sym : ∀ x y, a x y = a y x) (pos : ∀ x, 0 ≤ a x x)
   · linarith
   constructor <;> linarith
 
+theorem product (bound : ∀ x y, |a x y| ≤ 2 * ‖x‖ * ‖y‖)
+    (hu : ∀ x, a u x = f x) (hv : Solves a f V v)
+    (ℓ : H →L[ℝ] ℝ) (z w : H) (hz : ∀ x, a x z = ℓ x) (hw : w ∈ V)
+    (he : ‖u-v‖ ≤ 0.01) (hd : ‖z-w‖ ≤ 0.03) :
+    |ℓ u - ℓ v| ≤ 0.0006 ∧
+    2 * (0.01/2 : ℝ) * (0.03/2) = 0.0006/4 ∧
+    (∀ x y : ℝ, 2 * (x/2) * (y/2) = (2*x*y)/4) := by
+  have zero : a (u-v) w = 0 := by
+    rw [map_sub a, LinearMap.sub_apply, hu, hv.2 w hw, sub_self]
+  refine ⟨?_, by norm_num, fun x y => by ring⟩
+  calc
+    _ = |a (u-v) (z-w)| := by rw [map_sub (a (u-v)), zero, sub_zero, hz, map_sub]
+    _ ≤ 2 * ‖u-v‖ * ‖z-w‖ := bound _ _
+    _ ≤ 2 * (0.01 : ℝ) * 0.03 := by gcongr
+    _ = _ := by norm_num
+
 end
 end Arche.Lessons.Astra.ClaimsDevAnaPiecesQuestionTooStiff2.Load

@@ -70,7 +70,10 @@ theorem totient_descriptions :
       ((Ico 1 n).filter (fun a => Nat.gcd a n = 1)).card = Nat.totient n ∧
       Nat.card (ZMod n)ˣ = Nat.totient n) ∧
     ((Ico 1 1).filter (fun a => Nat.gcd a 1 = 1) = ∅ ∧
-      IsEmpty (Group ↥((Ico 1 1).filter (fun a => Nat.gcd a 1 = 1)))) := by
+      IsEmpty (Group ↥((Ico 1 1).filter (fun a => Nat.gcd a 1 = 1)))) ∧
+    (Nat.card (ZMod 1)ˣ = Nat.totient 1 ∧ Nat.totient 1 = 1 ∧
+      (∀ u : (ZMod 1)ˣ, (u : ZMod 1) = ((0 : ℕ) : ZMod 1)) ∧
+      0 ∉ (Ico 1 1).filter (fun a => Nat.gcd a 1 = 1)) := by
   have key : ∀ n : ℕ, 2 ≤ n →
       ((Ico 1 n).filter (fun a => Nat.gcd a n = 1)).card = Nat.totient n := by
     intro n hn
@@ -85,7 +88,12 @@ theorem totient_descriptions :
       rcases Nat.eq_zero_or_pos a with rfl | ha
       · simp at h'; omega
       · exact ha
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  have one : Nat.card (ZMod 1)ˣ = Nat.totient 1 ∧ Nat.totient 1 = 1 ∧
+      (∀ u : (ZMod 1)ˣ, (u : ZMod 1) = ((0 : ℕ) : ZMod 1)) ∧
+      0 ∉ (Ico 1 1).filter (fun a => Nat.gcd a 1 = 1) :=
+    ⟨by rw [Nat.card_eq_fintype_card, ZMod.card_units_eq_totient], Nat.totient_one,
+      fun _ => Subsingleton.elim (α := ZMod 1) _ _, by simp⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, one⟩
   · intro n hn
     rcases eq_or_lt_of_le hn with rfl | h
     · simp
@@ -456,7 +464,8 @@ theorem flawed_multiplicativity :
             ((range n).filter (fun x => Nat.gcd x n = 1))) ∧
         Nat.totient (m * n) = Nat.totient m * Nat.totient n) ∧
     (∀ m n : ℕ, Nat.Coprime m n →
-      Set.InjOn (fun x : ℕ => (x % m, x % n)) (range (m * n))) := by
+      Set.InjOn (fun x : ℕ => (x % m, x % n)) (range (m * n))) ∧
+    (∀ m n : ℕ, 1 ≤ m → 1 ≤ n → (Nat.lcm m n = m * n ↔ Nat.Coprime m n)) := by
   have count : ∀ N : ℕ, ((range N).filter (fun x => Nat.gcd x N = 1)).card = Nat.totient N := by
     intro N
     rw [Nat.totient_eq_card_coprime]
@@ -472,8 +481,14 @@ theorem flawed_multiplicativity :
     have h : ∀ k : ℕ, Nat.gcd (x % k) k = Nat.gcd x k := fun k => by
       rw [← Nat.gcd_rec, Nat.gcd_comm]
     rw [h, h]
+  have lc : ∀ m n : ℕ, 1 ≤ m → 1 ≤ n → (Nat.lcm m n = m * n ↔ Nat.Coprime m n) := by
+    intro m n hm hn
+    refine ⟨fun h => ?_, fun h => h.lcm_eq_mul⟩
+    have e := Nat.gcd_mul_lcm m n
+    rw [h] at e
+    exact Nat.eq_of_mul_eq_mul_right (Nat.mul_pos hm hn) (by rw [one_mul]; exact e)
   refine ⟨⟨by decide, by decide, by decide, ?_⟩, ⟨by decide, by decide, ?_⟩, count, ?_, six,
-    ?_, ?_⟩
+    ?_, ?_, lc⟩
   · intro h
     have := h (x₁ := 0) (by simp) (x₂ := 2) (by simp) rfl
     exact absurd this (by decide)

@@ -169,12 +169,16 @@ theorem converse_of_lagrange_lines :
     (∀ (G : Type u) [CommGroup G] [Finite G] (N : Subgroup G) (Q : Subgroup (G ⧸ N)),
         ∃ L : Subgroup G, (∀ g, g ∈ L ↔ QuotientGroup.mk' N g ∈ Q) ∧ N ≤ L ∧
           L.map (QuotientGroup.mk' N) = Q ∧ Nat.card L = Nat.card N * Nat.card Q) ∧
+    -- line D, from line A
+    (∀ (G : Type u) [CommGroup G] [Finite G] (d p : ℕ), p ∣ d → ∀ (N : Subgroup G)
+        (Q : Subgroup (G ⧸ N)) (L : Subgroup G), Nat.card N = p → Nat.card Q = d / p →
+        L.map (QuotientGroup.mk' N) = Q → Nat.card L = Nat.card N * Nat.card Q →
+        Nat.card L = d) ∧
     -- the theorem the lines prove
     (∀ (G : Type u) [CommGroup G] [Finite G] (d : ℕ), 0 < d → d ∣ Nat.card G →
         ∃ L : Subgroup G, Nat.card L = d) ∧
     -- line B is false
-    (∃ N M : Subgroup (Multiplicative (ZMod 2 × ZMod 2)),
-        Nat.card N = 2 ∧ Nat.card M = 2 ∧ N ≠ M) ∧
+    (Nat.card {N : Subgroup (Multiplicative (ZMod 2 × ZMod 2)) // Nat.card N = 2} = 3) ∧
     -- line G is false
     (∃ N : Subgroup (Multiplicative (ZMod 4)), Nat.card N = 2 ∧
         Nat.card (Multiplicative (ZMod 4) ⧸ N) = 2 ∧
@@ -242,21 +246,46 @@ theorem converse_of_lagrange_lines :
       obtain ⟨Q, hQ⟩ := ih _ hlt (G ⧸ N) rfl (d / p) hdp (h3 ▸ Nat.div_dvd_div hpd hdG)
       obtain ⟨L, -, -, -, hL⟩ := lineAD G N Q
       exact ⟨L, by rw [hL, hN, hQ, Nat.mul_div_cancel' hpd]⟩
-  refine ⟨?_, lineF, lineH, lineE, lineAD, fun G _ _ d hd h => main _ G rfl d hd h, ?_, ?_⟩
+  refine ⟨?_, lineF, lineH, lineE, lineAD, ?_, fun G _ _ d hd h => main _ G rfl d hd h, ?_, ?_⟩
   · intro G _ _ d _ _
     exact ⟨fun h => by rw [h]; simp, fun h => Nat.exists_prime_and_dvd h⟩
-  · refine ⟨zpowers (Multiplicative.ofAdd (1, 0)), zpowers (Multiplicative.ofAdd (0, 1)),
-      ?_, ?_, ?_⟩
-    · rw [Nat.card_zpowers]
-      exact orderOf_eq_prime (by decide) (by decide)
-    · rw [Nat.card_zpowers]
-      exact orderOf_eq_prime (by decide) (by decide)
-    · intro h
-      have : Multiplicative.ofAdd ((1, 0) : ZMod 2 × ZMod 2) ∈
-          zpowers (Multiplicative.ofAdd ((0, 1) : ZMod 2 × ZMod 2)) := h ▸ mem_zpowers _
-      obtain ⟨k, hk⟩ := mem_zpowers_iff.1 this
-      have := congrArg (fun z => (Multiplicative.toAdd z).1) hk
-      simp at this
+  · intro G _ _ d p hpd N Q L hN hQ _ hL
+    rw [hL, hN, hQ, Nat.mul_div_cancel' hpd]
+  · have o : ∀ x : Multiplicative (ZMod 2 × ZMod 2), x ≠ 1 → orderOf x = 2 := fun x hx =>
+      orderOf_eq_prime
+        ((by decide : ∀ g : Multiplicative (ZMod 2 × ZMod 2), g ^ 2 = 1) x) hx
+    have c : ∀ x : Multiplicative (ZMod 2 × ZMod 2), x ≠ 1 → Nat.card (zpowers x) = 2 :=
+      fun x hx => by rw [Nat.card_zpowers, o x hx]
+    let f : {x : Multiplicative (ZMod 2 × ZMod 2) // x ≠ 1} →
+        {N : Subgroup (Multiplicative (ZMod 2 × ZMod 2)) // Nat.card N = 2} :=
+      fun x => ⟨zpowers x.1, c x.1 x.2⟩
+    have hf : Function.Bijective f := by
+      constructor
+      · rintro ⟨x, hx⟩ ⟨y, hy⟩ e
+        have e' : zpowers x = zpowers y := congrArg Subtype.val e
+        have : y ∈ zpowers x := e' ▸ mem_zpowers y
+        obtain ⟨k, hk⟩ := mem_zpowers_iff.1 this
+        apply Subtype.ext
+        change x = y
+        rcases Int.even_or_odd k with ⟨m, rfl⟩ | ⟨m, rfl⟩
+        · have h2 : x ^ (2 : ℤ) = 1 := by
+            rw [zpow_ofNat]
+            exact (by decide : ∀ g : Multiplicative (ZMod 2 × ZMod 2), g ^ 2 = 1) x
+          rw [← two_mul, zpow_mul, h2, one_zpow] at hk
+          exact absurd hk.symm hy
+        · have h2 : x ^ (2 : ℤ) = 1 := by
+            rw [zpow_ofNat]
+            exact (by decide : ∀ g : Multiplicative (ZMod 2 × ZMod 2), g ^ 2 = 1) x
+          rw [zpow_add, zpow_mul, h2, one_zpow, one_mul, zpow_one] at hk
+          exact hk
+      · rintro ⟨N, hN⟩
+        have : Nontrivial N := Finite.one_lt_card_iff_nontrivial.1 (by omega)
+        obtain ⟨⟨x, hxN⟩, hx⟩ := exists_ne (1 : N)
+        have hx1 : x ≠ 1 := fun h => hx (Subtype.ext h)
+        refine ⟨⟨x, hx1⟩, Subtype.ext ?_⟩
+        exact Subgroup.eq_of_le_of_card_ge (zpowers_le.2 hxN) (by rw [c x hx1, hN])
+    rw [← Nat.card_congr (Equiv.ofBijective f hf), Nat.card_eq_fintype_card]
+    decide
   · let g : Multiplicative (ZMod 4) := Multiplicative.ofAdd 2
     have hN : Nat.card (zpowers g) = 2 := by
       rw [Nat.card_zpowers]

@@ -437,38 +437,57 @@ theorem solution09 :
 
 /-! ### Exercise 10 -/
 
-/-- `x.grp.foundations.cyclic-groups.10.solution`. -/
+/-- `x.grp.foundations.cyclic-groups.10.solution`. The lines B, C, A, D, E are numbered
+1, 2, 0, 3, 4 in the last part, which lists the orders allowed by the marking rule. -/
 theorem solution10 :
     (∀ (G : Type*) [Group G] (g : G), orderOf g = 0 →
-      (∀ j k : ℤ, g ^ (j + k) = g ^ j * g ^ k) ∧
-      (∀ x ∈ zpowers g, ∃ k : ℤ, g ^ k = x) ∧
-      (Function.Injective fun k : ℤ => g ^ k) ∧
-      (∃ e : Multiplicative ℤ ≃* zpowers g, ∀ k : ℤ, (e (Multiplicative.ofAdd k) : G) = g ^ k) ∧
+      let ε : ℤ → zpowers g := fun k => ⟨g ^ k, mem_zpowers_iff.2 ⟨k, rfl⟩⟩;
+      let B : Prop := ∀ j k : ℤ, ε (j + k) = ε j * ε k;
+      let C : Prop := ∀ x : zpowers g, ∃ k : ℤ, (x : G) = g ^ k ∧ x = ε k;
+      let A : Prop := Function.Surjective ε;
+      let D : Prop := Function.Injective ε;
+      let E : Prop := ∃ e : Multiplicative ℤ ≃* zpowers g, ∀ k : ℤ, e (Multiplicative.ofAdd k) = ε k;
+      -- B
+      B ∧
+      -- C
+      C ∧
+      -- A, from C
+      (C → A) ∧
+      -- D, from the infinite order
+      D ∧
+      -- E, from B, A and D
+      (B → A → D → E) ∧
       (∀ n : ℕ, 1 ≤ n → g ^ n ≠ 1)) ∧
-    (Function.Injective (fun k : ℤ => 2 * k) ∧ ¬ Function.Surjective (fun k : ℤ => 2 * k)) := by
-  refine ⟨fun G _ g hg => ?_, fun a b h => by simp only at h; omega, fun h => ?_⟩
+    (Function.Injective (fun k : ℤ => 2 * k) ∧ ¬ Function.Surjective (fun k : ℤ => 2 * k)) ∧
+    (([0, 1, 2, 3, 4] : List (Fin 5)).permutations'.filter
+        (fun l => l.getLast? = some 4 ∧ [2, 0] <:+: l)).toFinset =
+      ({[1, 2, 0, 3, 4], [1, 3, 2, 0, 4], [2, 0, 1, 3, 4], [2, 0, 3, 1, 4], [3, 1, 2, 0, 4],
+        [3, 2, 0, 1, 4]} : Finset (List (Fin 5))) := by
+  refine ⟨fun G _ g hg => ?_, ⟨fun a b h => by simp only at h; omega, fun h => ?_⟩, by decide +kernel⟩
   swap
   · obtain ⟨a, ha⟩ := h 1
     simp only at ha
     omega
-  have hinj : Function.Injective fun k : ℤ => g ^ k := by
+  intro ε B C A D E
+  have hinj : D := by
     intro j k h
-    have h' : g ^ j = g ^ k := h
+    have h' : g ^ j = g ^ k := congrArg Subtype.val h
     rw [← orderOf_dvd_sub_iff_zpow_eq_zpow, hg] at h'
     have := Int.zero_dvd.1 h'
     omega
-  refine ⟨fun j k => zpow_add g j k, fun x hx => mem_zpowers_iff.1 hx, hinj, ?_, ?_⟩
-  · let f : Multiplicative ℤ →* zpowers g := (zpowersHom G g).codRestrict (zpowers g)
-      (fun k => mem_zpowers_iff.2 ⟨k.toAdd, rfl⟩)
+  refine ⟨fun j k => Subtype.ext (zpow_add g j k), fun x => ?_, fun hC y => ?_, hinj,
+    fun hB hA hD => ?_, fun n hn h => (orderOf_eq_zero_iff'.1 hg n hn) h⟩
+  · obtain ⟨k, hk⟩ := mem_zpowers_iff.1 x.2
+    exact ⟨k, hk.symm, Subtype.ext hk.symm⟩
+  · obtain ⟨k, _, hk⟩ := hC y
+    exact ⟨k, hk.symm⟩
+  · let f : Multiplicative ℤ →* zpowers g :=
+      MonoidHom.mk' (fun k => ε k.toAdd) (fun a b => hB a.toAdd b.toAdd)
     have hb : Function.Bijective f := by
-      refine ⟨fun a b h => ?_, fun y => ?_⟩
-      · have : g ^ a.toAdd = g ^ b.toAdd := congrArg Subtype.val h
-        exact Multiplicative.toAdd.injective (hinj this)
-      · obtain ⟨k, hk⟩ := mem_zpowers_iff.1 y.2
-        exact ⟨Multiplicative.ofAdd k, Subtype.ext hk⟩
+      refine ⟨fun a b h => Multiplicative.toAdd.injective (hD h), fun y => ?_⟩
+      obtain ⟨k, hk⟩ := hA y
+      exact ⟨Multiplicative.ofAdd k, hk⟩
     exact ⟨MulEquiv.ofBijective f hb, fun k => rfl⟩
-  · intro n hn h
-    exact (orderOf_eq_zero_iff'.1 hg n hn) h
 
 /-! ### Exercise 12 -/
 

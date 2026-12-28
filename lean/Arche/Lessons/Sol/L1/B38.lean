@@ -884,6 +884,32 @@ lemma A4_chains :
 
 /-- x.grp.cosets.dedekind-law.14.solution -/
 theorem dedekind_law_14 :
+    -- the named chains of (a) and the named witness of (b)
+    ((⊥ : Subgroup (Multiplicative (ZMod 12))) ⋖ zpowers (Multiplicative.ofAdd (6 : ZMod 12)) ∧
+      zpowers (Multiplicative.ofAdd (6 : ZMod 12)) ⋖ zpowers (Multiplicative.ofAdd (3 : ZMod 12)) ∧
+      zpowers (Multiplicative.ofAdd (3 : ZMod 12)) ⋖ ⊤ ∧
+      (⊥ : Subgroup (Multiplicative (ZMod 12))) ⋖ zpowers (Multiplicative.ofAdd (4 : ZMod 12)) ∧
+      zpowers (Multiplicative.ofAdd (4 : ZMod 12)) ⋖ zpowers (Multiplicative.ofAdd (2 : ZMod 12)) ∧
+      zpowers (Multiplicative.ofAdd (2 : ZMod 12)) ⋖ ⊤) ∧
+    ((⊥ : Subgroup (QuaternionGroup 2)) ⋖ zpowers (QuaternionGroup.a 2 : QuaternionGroup 2) ∧
+      zpowers (QuaternionGroup.a 2 : QuaternionGroup 2) ⋖ zpowers (QuaternionGroup.a 1) ∧
+      zpowers (QuaternionGroup.a 1 : QuaternionGroup 2) ⋖ ⊤ ∧
+      ∀ M : Subgroup (QuaternionGroup 2), Nat.card M = 4 → QuaternionGroup.a 2 ∈ M) ∧
+    (∀ M : Subgroup (DihedralGroup 4), Nat.card M = 2 →
+      ∃ N : Subgroup (DihedralGroup 4), M ≤ N ∧ Nat.card N = 4) ∧
+    (let v : alternatingGroup (Fin 4) := ⟨swap 0 1 * swap 2 3, by rw [mem_alternatingGroup]; decide⟩;
+      let c : alternatingGroup (Fin 4) := ⟨c[0, 1, 2], by rw [mem_alternatingGroup]; decide⟩;
+      let H := zpowers v;
+      let K := zpowers c;
+      ∃ L : Subgroup (alternatingGroup (Fin 4)),
+        (L : Set (alternatingGroup (Fin 4))) =
+          {x : alternatingGroup (Fin 4) | (x : Perm (Fin 4)) = 1 ∨ (x : Perm (Fin 4)) = swap 0 1 * swap 2 3 ∨
+            (x : Perm (Fin 4)) = swap 0 2 * swap 1 3 ∨
+            (x : Perm (Fin 4)) = swap 0 3 * swap 1 2} ∧
+        (⊥ : Subgroup (alternatingGroup (Fin 4))) ⋖ K ∧ K ⋖ ⊤ ∧
+        (⊥ : Subgroup (alternatingGroup (Fin 4))) ⋖ H ∧ H ⋖ L ∧ L ⋖ ⊤ ∧
+        H ≤ L ∧ K ⊓ L = ⊥ ∧ H ⊔ (K ⊓ L) = H ∧ H ⊔ K = ⊤ ∧ (H ⊔ K) ⊓ L = L ∧
+        H ⊔ (K ⊓ L) ≠ (H ⊔ K) ⊓ L) ∧
     -- (a) Z/12
     ((∃ n, MaxChain (⊥ : Subgroup (Multiplicative (ZMod 12))) ⊤ n) ∧
       ∀ n, MaxChain (⊥ : Subgroup (Multiplicative (ZMod 12))) ⊤ n → n = 3) ∧
@@ -909,6 +935,176 @@ theorem dedekind_law_14 :
       MaxChain x y m → MaxChain x y n → m = n) ∧
     -- S3: every maximal chain has length 2
     (∀ n, MaxChain (⊥ : Subgroup (Perm (Fin 3))) ⊤ n → n = 2) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · have c12 : Nat.card (Multiplicative (ZMod 12)) = 12 := by
+      rw [Nat.card_eq_fintype_card]; rfl
+    have ord : ∀ k : ℕ, orderOf (Multiplicative.ofAdd (k : ZMod 12)) = 12 / Nat.gcd 12 k := by
+      intro k
+      rw [orderOf_ofAdd_eq_addOrderOf, ZMod.addOrderOf_coe k (by norm_num)]
+    have o6 : Nat.card (zpowers (Multiplicative.ofAdd (6 : ZMod 12))) = 2 := by
+      rw [Nat.card_zpowers]; exact ord 6
+    have o3 : Nat.card (zpowers (Multiplicative.ofAdd (3 : ZMod 12))) = 4 := by
+      rw [Nat.card_zpowers]; exact ord 3
+    have o4 : Nat.card (zpowers (Multiplicative.ofAdd (4 : ZMod 12))) = 3 := by
+      rw [Nat.card_zpowers]; exact ord 4
+    have o2 : Nat.card (zpowers (Multiplicative.ofAdd (2 : ZMod 12))) = 6 := by
+      rw [Nat.card_zpowers]; exact ord 2
+    have le1 : zpowers (Multiplicative.ofAdd (6 : ZMod 12)) ≤
+        zpowers (Multiplicative.ofAdd (3 : ZMod 12)) := by
+      rw [zpowers_le]
+      have : Multiplicative.ofAdd (6 : ZMod 12) = Multiplicative.ofAdd (3 : ZMod 12) ^ 2 := by
+        decide
+      rw [this]; exact pow_mem (mem_zpowers _) 2
+    have le2 : zpowers (Multiplicative.ofAdd (4 : ZMod 12)) ≤
+        zpowers (Multiplicative.ofAdd (2 : ZMod 12)) := by
+      rw [zpowers_le]
+      have : Multiplicative.ofAdd (4 : ZMod 12) = Multiplicative.ofAdd (2 : ZMod 12) ^ 2 := by
+        decide
+      rw [this]; exact pow_mem (mem_zpowers _) 2
+    exact ⟨covBy_of_prime_index bot_le Nat.prime_two (by rw [o6, Subgroup.card_bot]),
+      covBy_of_prime_index le1 Nat.prime_two (by rw [o6, o3]),
+      covBy_of_prime_index le_top Nat.prime_three (by rw [o3, Subgroup.card_top, c12]),
+      covBy_of_prime_index bot_le Nat.prime_three (by rw [o4, Subgroup.card_bot]),
+      covBy_of_prime_index le2 Nat.prime_two (by rw [o4, o2]),
+      covBy_of_prime_index le_top Nat.prime_two (by rw [o2, Subgroup.card_top, c12])⟩
+  · have c8 : Nat.card (QuaternionGroup 2) = 8 := by
+      rw [Nat.card_eq_fintype_card, QuaternionGroup.card]
+    have o2 : Nat.card (zpowers (QuaternionGroup.a 2 : QuaternionGroup 2)) = 2 := by
+      rw [Nat.card_zpowers]
+      exact orderOf_eq_prime (by decide) (by decide)
+    have o4 : Nat.card (zpowers (QuaternionGroup.a 1 : QuaternionGroup 2)) = 4 := by
+      rw [Nat.card_zpowers, QuaternionGroup.orderOf_a_one]
+    have le : zpowers (QuaternionGroup.a 2 : QuaternionGroup 2) ≤
+        zpowers (QuaternionGroup.a 1) := by
+      rw [zpowers_le]
+      have : (QuaternionGroup.a 2 : QuaternionGroup 2) = QuaternionGroup.a 1 ^ 2 := by decide
+      rw [this]; exact pow_mem (mem_zpowers _) 2
+    refine ⟨covBy_of_prime_index bot_le Nat.prime_two (by rw [o2, Subgroup.card_bot]),
+      covBy_of_prime_index le Nat.prime_two (by rw [o2, o4]),
+      covBy_of_prime_index le_top Nat.prime_two (by rw [o4, Subgroup.card_top, c8]), ?_⟩
+    intro M hM
+    obtain ⟨x, hx⟩ := exists_prime_orderOf_dvd_card' (G := M) 2 (by rw [hM]; norm_num)
+    have inv : ∀ y : QuaternionGroup 2, y ^ 2 = 1 → y ≠ 1 → y = QuaternionGroup.a 2 := by decide
+    have h1 : (x : QuaternionGroup 2) ^ 2 = 1 := by
+      have := pow_orderOf_eq_one x
+      rw [hx] at this
+      exact_mod_cast this
+    have h2 : (x : QuaternionGroup 2) ≠ 1 := by
+      intro e
+      have : x = 1 := by exact_mod_cast e
+      rw [this, orderOf_one] at hx
+      omega
+    exact inv _ h1 h2 ▸ x.2
+  · intro M hM
+    have key : ∀ x : DihedralGroup 4, x ^ 2 = 1 → x ≠ 1 →
+        ∃ y : DihedralGroup 4, y ^ 2 = 1 ∧ x * y = y * x ∧ y ≠ 1 ∧ y ≠ x := by
+      decide
+    obtain ⟨x, hx⟩ := exists_prime_orderOf_dvd_card' (G := M) 2 (by rw [hM])
+    have h1 : (x : DihedralGroup 4) ^ 2 = 1 := by
+      have := pow_orderOf_eq_one x
+      rw [hx] at this
+      exact_mod_cast this
+    have h2 : (x : DihedralGroup 4) ≠ 1 := by
+      intro e
+      have : x = 1 := by exact_mod_cast e
+      rw [this, orderOf_one] at hx
+      omega
+    obtain ⟨y, y2, com, y1, yx⟩ := key _ h1 h2
+    have Mx : M = zpowers (x : DihedralGroup 4) := by
+      symm
+      refine Subgroup.eq_of_le_of_card_ge (zpowers_le.mpr x.2) ?_
+      rw [Nat.card_zpowers, Subgroup.orderOf_coe, hx, hM]
+    set N : Subgroup (DihedralGroup 4) := closure {(x : DihedralGroup 4), y} with hN
+    have xN : (x : DihedralGroup 4) ∈ N := subset_closure (Or.inl rfl)
+    have yN : y ∈ N := subset_closure (Or.inr rfl)
+    have MN : M ≤ N := by rw [Mx]; exact zpowers_le.mpr xN
+    refine ⟨N, MN, ?_⟩
+    have comm : ∀ a ∈ N, ∀ b ∈ N, a * b = b * a := by
+      have : IsMulCommutative (closure {(x : DihedralGroup 4), y}) := by
+        apply Subgroup.isMulCommutative_closure
+        intro a ha b hb _
+        change a * b = b * a
+        have ha' : a = (x : DihedralGroup 4) ∨ a = y := by simpa using ha
+        have hb' : b = (x : DihedralGroup 4) ∨ b = y := by simpa using hb
+        rcases ha' with h | h <;> rcases hb' with h' | h' <;> rw [h, h']
+        exacts [com, com.symm]
+      intro a ha b hb
+      exact congrArg Subtype.val (this.is_comm.comm (⟨a, ha⟩ : N) ⟨b, hb⟩)
+    have d8 : Nat.card N ∣ 8 := by
+      have := N.card_subgroup_dvd_card
+      rwa [DihedralGroup.nat_card] at this
+    have d2 : 2 ∣ Nat.card N := hM ▸ card_dvd_of_le MN
+    have n2 : Nat.card N ≠ 2 := by
+      intro e
+      have : M = N := Subgroup.eq_of_le_of_card_ge MN (by rw [e, hM])
+      rw [← this, Mx] at yN
+      have o : orderOf (x : DihedralGroup 4) = 2 := by rw [Subgroup.orderOf_coe, hx]
+      rw [mem_zpowers_iff_mem_range_orderOf, o] at yN
+      simp [Finset.range_add_one] at yN
+      rcases yN with e1 | e1
+      exacts [yx e1, y1 e1]
+    have n8 : Nat.card N ≠ 8 := by
+      intro e
+      have t : N = ⊤ := Subgroup.eq_top_of_card_eq _ (by rw [e, DihedralGroup.nat_card])
+      have := comm (.r 1) (t ▸ mem_top _) (.sr 0) (t ▸ mem_top _)
+      exact absurd this (by decide)
+    have le8 := Nat.le_of_dvd (by norm_num) d8
+    have : 0 < Nat.card N := Nat.card_pos
+    obtain ⟨k, hk⟩ := d2
+    have : Nat.card N ≠ 6 := by
+      intro e; rw [e] at d8; omega
+    omega
+  · intro v c H K
+    have ev : v = v1 := by apply Subtype.ext; rfl
+    have ec : c = c3 := by apply Subtype.ext; decide
+    obtain ⟨a2, a3, a4, a5, a6⟩ := A4_chains
+    have hc : Nat.card (zpowers c3) = 3 := by rw [Nat.card_zpowers, A4_orders.1]
+    have hv : Nat.card (zpowers v1) = 2 := by rw [Nat.card_zpowers, A4_orders.2]
+    have big : ∀ M : Subgroup A4, 3 ∣ Nat.card M → 2 ∣ Nat.card M → M = ⊤ := by
+      intro M h3 h2
+      have h6 : 6 ∣ Nat.card M := Nat.Coprime.mul_dvd_of_dvd_of_dvd (by norm_num) h3 h2
+      have h12 : Nat.card M ∣ 12 := cardA4 ▸ M.card_subgroup_dvd_card
+      apply Subgroup.eq_top_of_card_eq
+      rw [cardA4]
+      have hle := Nat.le_of_dvd (by norm_num) h12
+      have n6 := A4_no_six M
+      obtain ⟨k, hk⟩ := h6
+      have : 0 < Nat.card M := Nat.card_pos
+      omega
+    have c2 : zpowers c3 ⋖ ⊤ := by
+      refine ⟨lt_top_iff_ne_top.mpr (fun e => ?_), fun M h1 h2 => ?_⟩
+      · rw [e, Subgroup.card_top, cardA4] at hc; omega
+      · have h12 : Nat.card M ∣ 12 := cardA4 ▸ M.card_subgroup_dvd_card
+        obtain ⟨⟨q, hq⟩, l⟩ := card_step h1
+        rw [hc] at hq l
+        have : 2 ∣ Nat.card M := by
+          have hle := Nat.le_of_dvd (by norm_num) h12
+          have : q ≤ 4 := by omega
+          have : 2 ≤ q := by omega
+          interval_cases q <;> rw [hq] at h12 ⊢ <;> omega
+        exact h2.ne (big M ⟨q, hq⟩ this)
+    have hsup : (zpowers v1 ⊔ zpowers c3) ⊓ V4 = V4 := by rw [a6, top_inf_eq]
+    have hne : zpowers v1 ⊔ (zpowers c3 ⊓ V4) ≠ (zpowers v1 ⊔ zpowers c3) ⊓ V4 := by
+      rw [a5, sup_bot_eq, hsup]
+      intro e
+      rw [e, cardV4] at hv
+      omega
+    have eH : H = zpowers v1 := congrArg zpowers ev
+    have eK : K = zpowers c3 := congrArg zpowers ec
+    rw [eH, eK]
+    have eV : (V4 : Set A4) =
+        {x : A4 | (x : Perm (Fin 4)) = 1 ∨ (x : Perm (Fin 4)) = swap 0 1 * swap 2 3 ∨
+          (x : Perm (Fin 4)) = swap 0 2 * swap 1 3 ∨ (x : Perm (Fin 4)) = swap 0 3 * swap 1 2} := by
+      ext x
+      change (x = 1 ∨ x = v1 ∨ x = v2 ∨ x = v1 * v2) ↔ ((x : Perm (Fin 4)) = 1 ∨
+        (x : Perm (Fin 4)) = swap 0 1 * swap 2 3 ∨
+        (x : Perm (Fin 4)) = swap 0 2 * swap 1 3 ∨ (x : Perm (Fin 4)) = swap 0 3 * swap 1 2)
+      revert x; decide
+    refine ⟨V4, eV, covBy_of_prime_index bot_le Nat.prime_three (by rw [hc, Subgroup.card_bot]),
+      c2, covBy_of_prime_index bot_le Nat.prime_two (by rw [hv, Subgroup.card_bot]),
+      covBy_of_prime_index a4 Nat.prime_two (by rw [cardV4, hv]),
+      covBy_of_prime_index le_top Nat.prime_three (by rw [cardV4, Subgroup.card_top, cardA4]),
+      a4, a5, by rw [a5, sup_bot_eq], a6, hsup, hne⟩
   have mod : ∀ (G : Type) [Group G] [Finite G], Permuting G →
       ∀ m n, MaxChain (⊥ : Subgroup G) ⊤ m → MaxChain (⊥ : Subgroup G) ⊤ n → m = n := by
     intro G _ _ hp m n h1 h2

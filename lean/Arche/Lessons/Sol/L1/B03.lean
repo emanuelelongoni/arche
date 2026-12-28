@@ -405,6 +405,7 @@ theorem every_generating_set_irredundant_witness :
       Y.Infinite ∧ ∀ y ∈ Y, AddSubgroup.closure (Y \ {y}) = D) ∧
     (∀ n : ℕ, AddSubgroup.closure (half '' {k | n ≤ k}) = D) ∧
     AddSubgroup.closure (∅ : Set ℚ) ≠ D ∧
+    (∀ F : Set ℚ, F.Finite → AddSubgroup.closure F ≠ D) ∧
     (¬ ∀ (G : Type) [AddGroup G] (X : Set G), AddSubgroup.closure X = ⊤ →
       ∃ Y ⊆ X, AddSubgroup.closure Y = ⊤ ∧ ∀ y ∈ Y, AddSubgroup.closure (Y \ {y}) ≠ ⊤) ∧
     (¬ ∀ (G : Type) [AddGroup G] (X : Set G), AddSubgroup.closure X = ⊤ →
@@ -453,7 +454,32 @@ theorem every_generating_set_irredundant_witness :
       by_contra hl
       exact hcon l (not_lt.mp hl) ⟨hz, hzk⟩
 
-  refine ⟨mem_D_iff, rfl, no_finite_generates, hinfinite, ?_, ?_, ?_, ?_⟩
+  have nofg : ∀ F : Set ℚ, F.Finite → AddSubgroup.closure F ≠ D := by
+    intro F hF h
+    have each : ∀ q ∈ D, ∃ k, q ∈ AddSubgroup.closure {half k} := by
+      intro q hq
+      obtain ⟨m, k, rfl⟩ := (mem_D_iff q).1 hq
+      refine ⟨k, AddSubgroup.mem_closure_singleton.2 ⟨m, ?_⟩⟩
+      unfold half
+      rw [zsmul_eq_mul, div_pow, one_pow, mul_one_div]
+    have mono : ∀ k l, k ≤ l →
+        AddSubgroup.closure {half k} ≤ AddSubgroup.closure {half l} := by
+      intro k l hkl
+      rw [AddSubgroup.closure_le, Set.singleton_subset_iff, half_eq k l hkl]
+      exact AddSubgroup.nsmul_mem _ (AddSubgroup.subset_closure rfl) _
+    have inD : ∀ x ∈ F, x ∈ D := fun x hx => h ▸ AddSubgroup.subset_closure hx
+    choose g hg using fun x (hx : x ∈ F) => each x (inD x hx)
+    have : Finite F := hF.to_subtype
+    obtain ⟨K, hK⟩ := (Set.finite_range fun x : F => g x.1 x.2).bddAbove
+    have hle : AddSubgroup.closure F ≤ AddSubgroup.closure {half K} := by
+      rw [AddSubgroup.closure_le]
+      intro x hx
+      exact mono _ _ (hK ⟨⟨x, hx⟩, rfl⟩) (hg x hx)
+    have hsub : ({half K} : Set ℚ) ⊆ Set.range half :=
+      Set.singleton_subset_iff.2 (Set.mem_range_self K)
+    exact no_finite_generates {half K} (Set.finite_singleton _) hsub
+      (le_antisymm (AddSubgroup.closure_mono hsub) (h ▸ hle))
+  refine ⟨mem_D_iff, rfl, no_finite_generates, hinfinite, ?_, ?_, nofg, ?_, ?_⟩
   · intro n
     apply generates_of_unbounded _ (Set.image_subset_range _ _)
     intro k

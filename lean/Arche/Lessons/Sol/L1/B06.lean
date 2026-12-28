@@ -290,11 +290,13 @@ theorem one_sided_cancellation_false :
           ∃ f, (∀ x, m f x = x ∧ m x f = x) ∧ ∀ x, ∃ y, m x y = f ∧ m y x = f) ∧
     (∀ (M : Type*) [Monoid M] [Finite M], (∀ a x y : M, a * x = a * y → x = y) →
       ∀ a : M, ∃ b : M, a * b = 1 ∧ b * a = 1) ∧
+    (∀ (M : Type*) [Monoid M] [Finite M], (∀ a x y : M, x * a = y * a → x = y) →
+      ∀ a : M, ∃ b : M, a * b = 1 ∧ b * a = 1) ∧
     (∀ (S : Type*) [Semigroup S] [Finite S] [Nonempty S], (∀ a x y : S, a * x = a * y → x = y) →
       (∀ a x y : S, x * a = y * a → x = y) →
         ∃ e : S, (∀ x, e * x = x ∧ x * e = x) ∧ ∀ x, ∃ y, x * y = e ∧ y * x = e) := by
   refine ⟨fun _ _ _ => rfl, fun _ _ _ h => h, ⟨rfl, Bool.false_ne_true⟩, rz_not_grp,
-    fun _ y => ⟨y, rfl⟩, ?_, fun h => ?_, ?_, ?_⟩
+    fun _ y => ⟨y, rfl⟩, ?_, fun h => ?_, ?_, ?_, ?_⟩
   · rintro ⟨e, he⟩
     have h1 : e = false := (he false).2
     have h2 : e = true := (he true).2
@@ -306,6 +308,11 @@ theorem one_sided_cancellation_false :
     obtain ⟨b, hb⟩ := Finite.injective_iff_surjective.1 hinj 1
     refine ⟨b, hb, hc a _ _ ?_⟩
     rw [← mul_assoc, show a * b = 1 from hb, one_mul, mul_one]
+  · intro M _ _ hc a
+    have hinj : Function.Injective (· * a) := fun x y h => hc a x y h
+    obtain ⟨b, hb⟩ := Finite.injective_iff_surjective.1 hinj 1
+    refine ⟨b, hc a _ _ ?_, hb⟩
+    rw [mul_assoc, show b * a = 1 from hb, mul_one, one_mul]
   · intro S _ _ _ hl hr
     have surj : ∀ a b : S, ∃ x, a * x = b := fun a =>
       Finite.injective_iff_surjective.1 (fun x y h => hl a x y h)

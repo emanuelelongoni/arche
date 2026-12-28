@@ -1158,9 +1158,11 @@ theorem ex08 :
     -- the conclusion is false
     ((¬ ∃ K : AddSubgroup (ZMod 4), IsCompl A K) ∧
       (∀ g : ZMod 4, addOrderOf g = 2 ↔ g = 2) ∧ (2 : ZMod 4) ∈ A) ∧
-    -- step 6 would follow from step 5
-    (∀ c' : ZMod 2 → ZMod 4, (∀ x, c' x ∈ A) → (∀ x y, f x y = c' y - c' (x + y) + c' x) →
-      ∃ h : ZMod 2 →+ ZMod 4, (∀ x, h x = s x - c' x) ∧ IsCompl A h.range) := by
+    -- step 6 is correct in general (here no `c'` exists, so it is stated for every extension)
+    (∀ (G Q : Type*) [AddCommGroup G] [AddCommGroup Q] (π : G →+ Q) (s c' : Q → G),
+      (∀ x, π (s x) = x) → (∀ x, c' x ∈ π.ker) →
+      (∀ x y, s x + s y - s (x + y) = c' y - c' (x + y) + c' x) →
+      ∃ h : Q →+ G, (∀ x, h x = s x - c' x) ∧ IsCompl π.ker h.range) := by
   intro A π s f c
   have memA : ∀ b : ZMod 4, b ∈ A ↔ b = 0 ∨ b = 2 := by
     intro b
@@ -1213,8 +1215,7 @@ theorem ex08 :
       rw [← this]; exact add_mem hk hk
     have := AddSubgroup.disjoint_def.1 hK.disjoint (AddSubgroup.mem_zmultiples _) two
     exact absurd this (by decide)
-  · intro c' hc hf
-    rw [← ker]
-    exact step6 π s c' sec (fun x => ker ▸ hc x) hf
+  · intro G Q _ _ π' s' c' hs hc hf
+    exact step6 π' s' c' hs hc hf
 
 end Arche.Lessons.Sol.L5.B8

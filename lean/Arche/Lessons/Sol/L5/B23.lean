@@ -404,7 +404,14 @@ theorem transfer10 :
     (factor tA a 0).1.1 = pa ∧ (factor tA a 1).1.1 = pb ∧ (factor tA a 2).1.1 = pc ∧
     pa * pb * pc = 1 ∧ V tA a = 1 ∧
     commutator A4 = W ∧ Nat.card (Group.Abelianization A4) = 3 ∧ Nat.card W = 4 ∧
-    (∀ f : A4 →* W, f = 1) := by
+    (∀ f : A4 →* W, f = 1) ∧
+    (∀ x y : W, x * y = y * x) ∧ commutator W = ⊥ ∧ pa * pc ^ 2 = pa ∧ a ≠ 1 := by
+  have hWc : commutator W = ⊥ := by
+    rw [commutator_def, Subgroup.commutator_eq_bot_iff_le_centralizer]
+    intro x _
+    rw [Subgroup.mem_centralizer_iff]
+    intro y _
+    exact W_comm y x
   have f0 : factor tA a 0 = ⟨a, show pa ∈ V4 by decide⟩ :=
     (eq_of_mul_eq tA (j := 0) (by simp)).2
   have f1 : factor tA a 1 = ⟨t⁻¹ * a * t, show (t⁻¹ * a * t : A4).1 ∈ V4 by decide⟩ :=
@@ -440,7 +447,8 @@ theorem transfer10 :
   refine ⟨by decide, inferInstance, fun i => ?_, by simp, by decide, by decide, by decide,
     by simp [mul_assoc], by decide, by simp, by decide, by decide, by decide,
     by simp [mul_assoc], by decide, ?_, by rw [f0]; rfl, by rw [f1]; decide,
-    by rw [f2]; decide, by decide, hV, hW, card_abel_A4, hW4, fun f => ?_⟩
+    by rw [f2]; decide, by decide, hV, hW, card_abel_A4, hW4, fun f => ?_,
+    W_comm, hWc, by decide, by decide⟩
   · fin_cases i
     · exact (eq_of_mul_eq tA (j := 0) (h := factor tA a 0) (by simp [f0])).1
     · exact (eq_of_mul_eq tA (j := 1) (h := factor tA a 1) (by rw [f1]; simp [mul_assoc])).1

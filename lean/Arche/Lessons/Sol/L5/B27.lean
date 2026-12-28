@@ -559,6 +559,8 @@ theorem ncycle_count :
     (∀ n, 2 ≤ n → ∀ σ : Perm (Fin n), NCyc n σ →
       Nat.card {τ : Perm (Fin n) // NCyc n τ ∧ τ ∈ Subgroup.zpowers σ} = Nat.totient n) ∧
     (∀ n, 2 ≤ n → Nat.card (CycSubs n) = (n - 1)! / Nat.totient n) ∧
+    (∀ n, 2 ≤ n → Nat.card {σ : Perm (Fin n) // NCyc n σ} = (n - 1)! ∧
+      Nat.card (CycSubs n) * Nat.totient n = (n - 1)!) ∧
     Nat.card (CycSubs 6) = 60 ∧ 60 % 6 = 0 ∧
     Nat.card (CycSubs 2) % 2 = 1 ∧ Nat.card (CycSubs 3) % 3 = 1 ∧
     (2 : ℕ).Prime ∧ (3 : ℕ).Prime ∧ ¬ (4 : ℕ).Prime ∧
@@ -597,7 +599,8 @@ theorem ncycle_count :
       rfl
     rw [P.card_eq_multiplicity, h24, h2]
     rfl
-  refine ⟨?_, h4, ?_, by norm_num, hfib, hcount, h6, rfl, by rw [h2], by rw [h3], Nat.prime_two,
+  refine ⟨?_, h4, ?_, by norm_num, hfib, hcount,
+    fun n hn => ⟨card_ncyc n hn, count_cycsubs n hn⟩, h6, rfl, by rw [h2], by rw [h3], Nat.prime_two,
     Nat.prime_three, by norm_num, h8, ?_⟩
   · rw [card_ncyc 4 (by norm_num)]; rfl
   · rintro H ⟨σ, hσ, rfl⟩

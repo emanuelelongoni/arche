@@ -1045,6 +1045,28 @@ lemma exists_big_irreducible (G : Type*) [Group G] [Finite G] (hna : ¬ ∀ a b 
   rw [mul_one, hc, sub_eq_zero, ← map_mul, ← map_mul] at this
   exact MonoidAlgebra.of_injective this
 
+lemma mem_commutator_iff_of (G : Type*) [Group G] [Fintype G] [DecidableEq G] (T : Finset G)
+    (hT : T = Finset.image (fun p : G × G => p.1 * p.2 * p.1⁻¹ * p.2⁻¹) Finset.univ)
+    (h1 : (1 : G) ∈ T) (hmul : ∀ x ∈ T, ∀ y ∈ T, x * y ∈ T) (hinv : ∀ x ∈ T, x⁻¹ ∈ T)
+    (x : G) : x ∈ commutator G ↔ x ∈ T := by
+  have mem : ∀ x, x ∈ T ↔ ∃ a b : G, ⁅a, b⁆ = x := by
+    intro x
+    simp [hT, commutatorElement_def]
+  let H : Subgroup G :=
+    { carrier := T
+      one_mem' := h1
+      mul_mem' := fun a b => hmul _ a _ b
+      inv_mem' := fun a => hinv _ a }
+  have : commutator G = H := by
+    apply le_antisymm
+    · rw [commutator_def, Subgroup.commutator_le]
+      intro a _ b _
+      exact (mem _).mpr ⟨a, b, rfl⟩
+    · intro x hx
+      obtain ⟨a, b, rfl⟩ := (mem x).mp hx
+      exact Subgroup.commutator_mem_commutator (Subgroup.mem_top a) (Subgroup.mem_top b)
+  rw [this]; rfl
+
 set_option maxRecDepth 20000 in
 /-- x.grp.extensions.representations-and-maschke.09.solution -/
 theorem sol09 :
@@ -1064,9 +1086,52 @@ theorem sol09 :
     (¬ ∀ a b : Perm (Fin 3), a * b = b * a) ∧
     (¬ ∀ a b : alternatingGroup (Fin 4), a * b = b * a) ∧
     (¬ ∀ a b : QuaternionGroup 2, a * b = b * a) ∧
-    (¬ ∀ a b : DihedralGroup 4, a * b = b * a) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, fun G _ _ h => exists_big_irreducible G h,
-    by decide, by decide, by decide, by decide⟩
+    (¬ ∀ a b : DihedralGroup 4, a * b = b * a) ∧
+    -- the derived subgroups and their indices
+    (commutator (Perm (Fin 3)) = alternatingGroup (Fin 3) ∧
+      (commutator (Perm (Fin 3))).index = 2) ∧
+    ((∀ x : alternatingGroup (Fin 4), x ∈ commutator (alternatingGroup (Fin 4)) ↔ x * x = 1) ∧
+      Nat.card (commutator (alternatingGroup (Fin 4))) = 4 ∧
+      (commutator (alternatingGroup (Fin 4))).index = 3) ∧
+    ((commutator (QuaternionGroup 2) : Set (QuaternionGroup 2)) = {1, QuaternionGroup.a 2} ∧
+      (QuaternionGroup.a 2 : QuaternionGroup 2) = (QuaternionGroup.a 1) ^ 2 ∧
+      (QuaternionGroup.a 2 : QuaternionGroup 2) ≠ 1 ∧ (QuaternionGroup.a 2 : QuaternionGroup 2) ^ 2 = 1 ∧
+      (commutator (QuaternionGroup 2)).index = 4) ∧
+    ((commutator (DihedralGroup 4) : Set (DihedralGroup 4)) =
+        Subgroup.zpowers (DihedralGroup.r 2 : DihedralGroup 4) ∧
+      (commutator (DihedralGroup 4)).index = 4) ∧
+    -- the two one-dimensional representations of `S₃`: trivial and sign
+    ((Units.map (Int.castRingHom ℂ).toMonoidHom).comp (Perm.sign (α := Fin 3)) ≠ 1 ∧
+      ∀ χ : Perm (Fin 3) →* ℂˣ,
+        χ = 1 ∨ χ = (Units.map (Int.castRingHom ℂ).toMonoidHom).comp Perm.sign) := by
+  have s3 : commutator (Perm (Fin 3)) = alternatingGroup (Fin 3) := by
+    ext x
+    rw [mem_commutator_iff_of _ _ rfl (by decide) (by decide) (by decide), Perm.mem_alternatingGroup]
+    revert x; decide
+  have idx : ∀ (G : Type) [Group G] (H : Subgroup G) (k m : ℕ), Nat.card H = k → Nat.card G = m * k →
+      0 < k → H.index = m := by
+    intro G _ H k m hk hm hk0
+    have := H.index_mul_card
+    rw [hk, hm] at this
+    exact Nat.eq_of_mul_eq_mul_right hk0 this
+  have i3 : (commutator (Perm (Fin 3))).index = 2 := by
+    refine idx _ _ 3 2 ?_ ?_ (by norm_num)
+    · rw [card_commutator _ _ rfl (by decide) (by decide) (by decide)]; decide
+    · rw [Nat.card_eq_fintype_card]; decide
+  have a4c : Nat.card (commutator (alternatingGroup (Fin 4))) = 4 := by
+    rw [card_commutator _ _ rfl (by decide) (by decide) (by decide)]; decide
+  have sgn : (Units.map (Int.castRingHom ℂ).toMonoidHom).comp (Perm.sign (α := Fin 3)) ≠ 1 := by
+    intro h
+    have := congrArg Units.val (DFunLike.congr_fun h (Equiv.swap 0 1))
+    rw [MonoidHom.comp_apply, Perm.sign_swap (by decide : (0 : Fin 3) ≠ 1)] at this
+    norm_num at this
+  have c2 : Nat.card (Perm (Fin 3) →* ℂˣ) = 2 := by
+    refine count_chars _ 3 2 ?_ ?_ (by norm_num)
+    · rw [card_commutator _ _ rfl (by decide) (by decide) (by decide)]; decide
+    · rw [Nat.card_eq_fintype_card]; decide
+  refine ⟨?_, ?_, c2, ?_, ?_, ?_, fun G _ _ h => exists_big_irreducible G h,
+    by decide, by decide, by decide, by decide, ⟨s3, i3⟩, ⟨?_, a4c, ?_⟩,
+    ⟨?_, by decide, by decide, by decide, ?_⟩, ⟨?_, ?_⟩, sgn, fun χ => ?_⟩
   · intro G V _ _ _ ρ h1
     obtain ⟨v, hv0, hv⟩ := finrank_eq_one_iff'.mp h1
     choose c hc using fun g => hv (ρ g v)
@@ -1088,9 +1153,6 @@ theorem sol09 :
       rw [← smul_eq_mul, map_smul, smul_eq_mul]
     have e1 : e 1 ≠ 0 := e.map_ne_zero_iff.mpr one_ne_zero
     exact mul_right_cancel₀ e1 (b.symm.trans a)
-  · refine count_chars _ 3 2 ?_ ?_ (by norm_num)
-    · rw [card_commutator _ _ rfl (by decide) (by decide) (by decide)]; decide
-    · rw [Nat.card_eq_fintype_card]; decide
   · refine count_chars _ 4 3 ?_ ?_ (by norm_num)
     · rw [card_commutator _ _ rfl (by decide) (by decide) (by decide)]; decide
     · rw [Nat.card_eq_fintype_card]; decide
@@ -1100,6 +1162,38 @@ theorem sol09 :
   · refine count_chars _ 2 4 ?_ ?_ (by norm_num)
     · rw [card_commutator _ _ rfl (by decide) (by decide) (by decide)]; decide
     · rw [Nat.card_eq_fintype_card]; decide
+  · intro x
+    rw [mem_commutator_iff_of _ _ rfl (by decide) (by decide) (by decide)]
+    revert x; decide
+  · refine idx _ _ 4 3 a4c ?_ (by norm_num)
+    rw [Nat.card_eq_fintype_card]; decide
+  · ext x
+    rw [SetLike.mem_coe, mem_commutator_iff_of _ _ rfl (by decide) (by decide) (by decide),
+      Set.mem_insert_iff, Set.mem_singleton_iff]
+    revert x; decide
+  · refine idx _ _ 2 4 ?_ ?_ (by norm_num)
+    · rw [card_commutator _ _ rfl (by decide) (by decide) (by decide)]; decide
+    · rw [Nat.card_eq_fintype_card]; decide
+  · ext x
+    rw [SetLike.mem_coe, SetLike.mem_coe, mem_commutator_iff_of _ _ rfl (by decide) (by decide) (by decide),
+      mem_zpowers_iff_mem_range_orderOf]
+    have : orderOf (DihedralGroup.r 2 : DihedralGroup 4) = 2 :=
+      orderOf_eq_prime (by decide) (by decide)
+    rw [this]
+    revert x; decide
+  · refine idx _ _ 2 4 ?_ ?_ (by norm_num)
+    · rw [card_commutator _ _ rfl (by decide) (by decide) (by decide)]; decide
+    · rw [Nat.card_eq_fintype_card]; decide
+  · have : Finite (Perm (Fin 3) →* ℂˣ) := Nat.finite_of_card_ne_zero (by rw [c2]; norm_num)
+    have := Fintype.ofFinite (Perm (Fin 3) →* ℂˣ)
+    rw [Nat.card_eq_fintype_card] at c2
+    by_contra h
+    push Not at h
+    have := Finset.card_le_univ ({χ, 1, (Units.map (Int.castRingHom ℂ).toMonoidHom).comp Perm.sign} :
+      Finset (Perm (Fin 3) →* ℂˣ))
+    rw [c2, Finset.card_insert_of_notMem (by rw [Finset.mem_insert, Finset.mem_singleton, not_or]; exact h),
+      Finset.card_pair sgn.symm] at this
+    omega
 
 /-! ### Exercise 10 -/
 

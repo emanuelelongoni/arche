@@ -230,13 +230,44 @@ abbrev G11 := C3 ⋊[φ11] Multiplicative ℤ
 lemma φ11_one (b : C3) : φ11 (Multiplicative.ofAdd 1) b = b⁻¹ := by
   simp [φ11, zpowersHom_apply]
 
+lemma φ11_apply (k : ℤ) (b : C3) :
+    (φ11 (Multiplicative.ofAdd k) b).toAdd = ((((-1 : ℤˣ) ^ k : ℤˣ) : ℤ) : ZMod 3) * b.toAdd := by
+  have h1 : ∀ b : C3, φ11 (Multiplicative.ofAdd 1) b = b⁻¹ := φ11_one
+  have hs : ∀ (k : ℤ) (b : C3), φ11 (Multiplicative.ofAdd (k + 1)) b
+      = φ11 (Multiplicative.ofAdd k) b⁻¹ := fun k b => by
+    rw [ofAdd_add, map_mul, MulAut.mul_apply, h1]
+  induction k using Int.induction_on generalizing b with
+  | zero => simp
+  | succ i ih =>
+    rw [hs, ih, zpow_add_one]
+    simp
+  | pred i ih =>
+    have := hs (-(i : ℤ) - 1) b⁻¹
+    rw [sub_add_cancel, inv_inv] at this
+    rw [← this, ih, zpow_sub_one]
+    simp
+
 lemma part_b :
-    ∃ (G : Type) (_ : Group G) (N : Subgroup G) (_ : N.Normal), Nat.card N = 3 ∧
-      Nonempty (G ⧸ N ≃* Multiplicative ℤ) ∧ (¬ ∀ x y : G, x * y = y * x) ∧
-      (∀ K : Subgroup G, IsComplement' N K → ¬ K.Normal) ∧
-      ∃ t : ZMod 3 → G, Function.Injective (fun a => zpowers (t a)) ∧
-        ∀ K : Subgroup G, IsComplement' N K ↔ ∃ a, K = zpowers (t a) := by
-  let N : Subgroup G11 := (SemidirectProduct.rightHom).ker
+    let N : Subgroup G11 := (SemidirectProduct.rightHom).ker
+    let t : ZMod 3 → G11 := fun a => ⟨Multiplicative.ofAdd a, Multiplicative.ofAdd 1⟩
+    (∀ x y : G11,
+      (x * y).left.toAdd = x.left.toAdd
+          + ((((-1 : ℤˣ) ^ x.right.toAdd : ℤˣ) : ℤ) : ZMod 3) * y.left.toAdd ∧
+        (x * y).right.toAdd = x.right.toAdd + y.right.toAdd) ∧
+    (∀ x : G11, x ∈ N ↔ x.right = 1) ∧ Nat.card N = 3 ∧
+      Nonempty (G11 ⧸ N ≃* Multiplicative ℤ) ∧ (¬ ∀ x y : G11, x * y = y * x) ∧
+      (∀ K : Subgroup G11, IsComplement' N K → ¬ K.Normal) ∧
+      Function.Injective (fun a => zpowers (t a)) ∧
+        ∀ K : Subgroup G11, IsComplement' N K ↔ ∃ a, K = zpowers (t a) := by
+  intro N t
+  have hmul : ∀ x y : G11,
+      (x * y).left.toAdd = x.left.toAdd
+          + ((((-1 : ℤˣ) ^ x.right.toAdd : ℤˣ) : ℤ) : ZMod 3) * y.left.toAdd ∧
+        (x * y).right.toAdd = x.right.toAdd + y.right.toAdd := by
+    intro x y
+    refine ⟨?_, rfl⟩
+    rw [SemidirectProduct.mul_left, toAdd_mul, ← φ11_apply]
+    rfl
   have hNr : N = (SemidirectProduct.inl : C3 →* G11).range :=
     (SemidirectProduct.range_inl_eq_ker_rightHom).symm
   have hcard : Nat.card N = 3 := by
@@ -276,7 +307,6 @@ lemma part_b :
       commute_of_normal_of_disjoint N K inferInstance hKn hK.disjoint _ _ hm hk
     have c4 : Commute k l := congrArg Subtype.val (hKQ ⟨k, hk⟩ ⟨l, hl⟩)
     exact (c1.mul_right c2).mul_left (c3.symm.mul_right c4)
-  let t : ZMod 3 → G11 := fun a => ⟨Multiplicative.ofAdd a, Multiplicative.ofAdd 1⟩
   let c : G11 ⧸ N := e.symm (Multiplicative.ofAdd 1)
   have hcoset : ∀ x : G11, (x : G11 ⧸ N) = c ↔ x.right = Multiplicative.ofAdd 1 := by
     intro x
@@ -299,7 +329,7 @@ lemma part_b :
     omega
   have hbij := part_a N c hgen hinf
   have ht : ∀ a, (t a : G11 ⧸ N) = c := fun a => (hcoset _).2 rfl
-  refine ⟨G11, inferInstance, N, inferInstance, hcard, ⟨e⟩, hnc, hnn, t, ?_, ?_⟩
+  refine ⟨hmul, fun x => Iff.rfl, hcard, ⟨e⟩, hnc, hnn, ?_, ?_⟩
   · intro a b h
     have := hbij.injOn (ht a) (ht b) h
     exact Multiplicative.ofAdd.injective (congrArg SemidirectProduct.left this)
@@ -322,11 +352,17 @@ theorem split11 :
     (∀ (G : Type*) [Group G] (N : Subgroup G) [N.Normal] (c : G ⧸ N),
       (∀ x : G ⧸ N, x ∈ zpowers c) → ¬ IsOfFinOrder c →
       Set.BijOn (fun t : G => zpowers t) {t | (t : G ⧸ N) = c} {K | IsComplement' N K}) ∧
-    (∃ (G : Type) (_ : Group G) (N : Subgroup G) (_ : N.Normal), Nat.card N = 3 ∧
-      Nonempty (G ⧸ N ≃* Multiplicative ℤ) ∧ (¬ ∀ x y : G, x * y = y * x) ∧
-      (∀ K : Subgroup G, IsComplement' N K → ¬ K.Normal) ∧
-      ∃ t : ZMod 3 → G, Function.Injective (fun a => zpowers (t a)) ∧
-        ∀ K : Subgroup G, IsComplement' N K ↔ ∃ a, K = zpowers (t a)) :=
+    (let N : Subgroup G11 := (SemidirectProduct.rightHom).ker
+      let t : ZMod 3 → G11 := fun a => ⟨Multiplicative.ofAdd a, Multiplicative.ofAdd 1⟩
+      (∀ x y : G11,
+        (x * y).left.toAdd = x.left.toAdd
+            + ((((-1 : ℤˣ) ^ x.right.toAdd : ℤˣ) : ℤ) : ZMod 3) * y.left.toAdd ∧
+          (x * y).right.toAdd = x.right.toAdd + y.right.toAdd) ∧
+      (∀ x : G11, x ∈ N ↔ x.right = 1) ∧ Nat.card N = 3 ∧
+        Nonempty (G11 ⧸ N ≃* Multiplicative ℤ) ∧ (¬ ∀ x y : G11, x * y = y * x) ∧
+        (∀ K : Subgroup G11, IsComplement' N K → ¬ K.Normal) ∧
+        Function.Injective (fun a => zpowers (t a)) ∧
+          ∀ K : Subgroup G11, IsComplement' N K ↔ ∃ a, K = zpowers (t a)) :=
   ⟨fun _ _ N _ c h1 h2 => part_a N c h1 h2, part_b⟩
 
 /-! ### The centre of a dihedral group -/

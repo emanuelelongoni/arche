@@ -650,11 +650,16 @@ theorem ex06 [DistribMulAction C2 (ZMod 4)] (hact : ∀ a : ZMod 4, τ • a = -
     -- the claim is false, in every group
     (∀ (G : Type w) [Group G] (N : Subgroup G) (g u : G), N = Subgroup.zpowers g → orderOf g = 4 →
       (∀ x ∉ N, x * g * x⁻¹ = g⁻¹) → u ∉ N → u ^ 2 ≠ g) ∧
+    -- the classification by u^2, for an extension of this kind and a lift u of the generator
+    (∀ (G : Type w) [Group G] (S : GroupExtension (Multiplicative (ZMod 4)) G C2) [Acts S] (u : G),
+      S.rightHom u = τ →
+      (u ^ 2 = inc S 2 → Nonempty (G ≃* QuaternionGroup 2)) ∧
+      (u ^ 2 = inc S 0 → Nonempty (G ≃* DihedralGroup 4))) ∧
     -- what does happen: Q8 has square 2, D4 has square 0
     (Acts Equat ∧ (.xa 0 : QuaternionGroup 2) ^ 2 = inc Equat 2 ∧
       Acts Edih ∧ (.sr 0 : DihedralGroup 4) ^ 2 = inc Edih 0) := by
   have h1 : (τ : C2) * τ = 1 := by decide
-  refine ⟨by unfold f6; decide, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨by unfold f6; decide, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro f hf x y z h
     rcases h with rfl | rfl | rfl
     · rw [one_smul, (hf _).1, (hf _).1, one_mul, zero_add, add_zero]
@@ -687,6 +692,22 @@ theorem ex06 [DistribMulAction C2 (ZMod 4)] (hact : ∀ a : ZMod 4, τ • a = -
     have := orderOf_dvd_of_pow_eq_one this
     rw [hg] at this
     omega
+  · intro G _ S _ u hu
+    have h0 : Acts Edih := acts_of Edih (fun a => -a) hact (by unfold inc; decide)
+    have h1' : Acts Equat := acts_of Equat (fun a => -a) hact (by unfold inc; decide)
+    have zero : ∀ a : ZMod 4, a - a = 0 → ∃ c : ZMod 4, c + τ • c = a - a :=
+      fun a h => ⟨0, by rw [smul_zero, add_zero, h]⟩
+    constructor
+    · intro hsq
+      let z : fixed (ZMod 4) (τ : C2) := ⟨2, fix_of (by rw [hact]; decide)⟩
+      have s1 : (.xa 0 : QuaternionGroup 2) ^ 2 = inc Equat 2 := by unfold inc; decide
+      obtain ⟨e⟩ := equiv_of S Equat u (.xa 0) z z hu hsq rfl s1 (zero 2 (sub_self _))
+      exact ⟨e.toMulEquiv⟩
+    · intro hsq
+      let z : fixed (ZMod 4) (τ : C2) := ⟨0, fix_of (by rw [hact]; decide)⟩
+      have s0 : (.sr 0 : DihedralGroup 4) ^ 2 = inc Edih 0 := by unfold inc; decide
+      obtain ⟨e⟩ := equiv_of S Edih u (.sr 0) z z hu hsq rfl s0 (zero 0 (sub_self _))
+      exact ⟨e.toMulEquiv⟩
   · exact ⟨acts_of Equat (fun a => -a) hact (by unfold inc; decide), by unfold inc; decide,
       acts_of Edih (fun a => -a) hact (by unfold inc; decide), by unfold inc; decide⟩
 

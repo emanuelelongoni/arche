@@ -942,10 +942,15 @@ theorem order351 :
     (∀ (G : Type*) [Group G], Nat.card G = 351 →
       (∀ S : Sylow 13 G, (S : Subgroup G).Normal) ∨ (∀ S : Sylow 3 G, (S : Subgroup G).Normal)) ∧
     -- (a)
-    (∃ (G : Type) (_ : Group G), Nat.card G = 351 ∧ Nat.card (Sylow 13 G) = 27 ∧
-      ∀ S : Sylow 13 G, ¬ (S : Subgroup G).Normal) ∧
+    ((∃ A : Subgroup (GaloisField 3 3)ˣ, Nat.card A = 13) ∧
+      ∀ A : Subgroup (GaloisField 3 3)ˣ, Nat.card A = 13 →
+        Nat.card (Aff A) = 351 ∧ Nat.card (Sylow 13 (Aff A)) = 27 ∧
+        ∀ S : Sylow 13 (Aff A), ¬ (S : Subgroup (Aff A)).Normal) ∧
     -- (b)
-    (Nat.card W351 = 351 ∧ Nat.card (Sylow 3 W351) = 13 ∧
+    (Nat.card F39 = 39 ∧ Nat.card (Sylow 3 F39) = 13 ∧
+      Nat.card W351 = 351 ∧ Nat.card (Sylow 3 W351) = 13 ∧
+      (∀ S : Sylow 3 F39, ∃ R : Sylow 3 W351,
+        (R : Subgroup W351) = (S : Subgroup F39).prod ⊤) ∧
       (∀ R : Sylow 3 W351, ∃ S : Sylow 3 F39, (R : Subgroup W351) = (S : Subgroup F39).prod ⊤) ∧
       ∀ S : Sylow 3 W351, ¬ (S : Subgroup W351).Normal) := by
   have p3 : Nat.Prime 3 := by norm_num
@@ -983,8 +988,7 @@ theorem order351 :
     have : Fact (Nat.Prime 13) := ⟨p13⟩
     obtain ⟨u, hu⟩ := exists_prime_orderOf_dvd_card' (G := (GaloisField 3 3)ˣ) 13 (by
       rw [cU]; norm_num)
-    let A : Subgroup (GaloisField 3 3)ˣ := zpowers u
-    have cA : Nat.card A = 13 := by rw [Nat.card_zpowers, hu]
+    refine ⟨⟨zpowers u, by rw [Nat.card_zpowers, hu]⟩, fun A cA => ?_⟩
     have c : Nat.card (Aff A) = 351 := by rw [Aff.card, cA, cK]
     have h : Nat.card (Aff A) = 13 * 27 := by rw [c]
     have le := Aff.many (A := A) p13 ⊤ (by rw [card_top, cA]) h (by norm_num)
@@ -992,7 +996,7 @@ theorem order351 :
     obtain ⟨d, m1⟩ := sylow_num p13 h (by norm_num)
     have n : Nat.card (Sylow 13 (Aff A)) = 27 :=
       of_divisors (P := fun d => 27 ≤ d → d = 27) (by norm_num) d m1 (by decide) le
-    exact ⟨Aff A, inferInstance, c, n, notn _ 13 p13 (by omega)⟩
+    exact ⟨c, n, notn _ 13 p13 (by omega)⟩
   · have c : Nat.card W351 = 351 := by rw [Nat.card_prod, card_F39, card_C]
     have h39 : Nat.card F39 = 3 * 13 := by rw [card_F39]
     have le := Aff.many (K := ZMod 13) (A := cube 13) p3 ⊤ (by rw [card_top, card_cube13]) h39
@@ -1040,7 +1044,7 @@ theorem order351 :
         exact ⟨S, Sylow.ext ((hf S).trans hS.symm)⟩
     have n : Nat.card (Sylow 3 W351) = 13 := by
       rw [← Nat.card_congr (Equiv.ofBijective f bij), n39]
-    exact ⟨c, n, prodS, notn _ 3 p3 (by omega)⟩
+    exact ⟨card_F39, n39, c, n, fun S => ⟨f S, hf S⟩, prodS, notn _ 3 p3 (by omega)⟩
 
 /-! ### Exercise 13 -/
 

@@ -899,7 +899,27 @@ theorem ex07 (P : Sylow 2 (alternatingGroup (Fin 4))) :
       MonoidHom.transfer (MonoidHom.id P) x = 1) ∧
     closure {z : P | ∃ x y : P, ∃ g : alternatingGroup (Fin 4),
       (y : alternatingGroup (Fin 4)) = g * x * g⁻¹ ∧ z = x⁻¹ * y} = ⊤ ∧
-    (∀ K : Subgroup (alternatingGroup (Fin 4)), K.Normal → Nat.card K ≠ 3) := by
+    (∀ K : Subgroup (alternatingGroup (Fin 4)), K.Normal → Nat.card K ≠ 3) ∧
+    -- step 3, the cycle formula, and the passage from step 5 to `V x = x ^ 3`
+    (∀ x : alternatingGroup (Fin 4),
+      (∑ᶠ q : Quotient (MulAction.orbitRel (zpowers x)
+          (alternatingGroup (Fin 4) ⧸ P.toSubgroup)),
+        Function.minimalPeriod (x • ·) q.out) = 3 ∧
+      (∃ h : ∀ q : Quotient (MulAction.orbitRel (zpowers x)
+            (alternatingGroup (Fin 4) ⧸ P.toSubgroup)),
+          q.out.out⁻¹ * x ^ Function.minimalPeriod (x • ·) q.out * q.out.out ∈ P.toSubgroup,
+        MonoidHom.transfer (MonoidHom.id P) x = ∏ᶠ q, (⟨_, h q⟩ : P)) ∧
+      (∀ hx : x ∈ P.toSubgroup,
+        (∀ q : Quotient (MulAction.orbitRel (zpowers x)
+            (alternatingGroup (Fin 4) ⧸ P.toSubgroup)),
+          q.out.out⁻¹ * x ^ Function.minimalPeriod (x • ·) q.out * q.out.out =
+            x ^ Function.minimalPeriod (x • ·) q.out) →
+        MonoidHom.transfer (MonoidHom.id P) x = (⟨x, hx⟩ : P) ^ 3)) ∧
+    -- steps 6 and 7 follow from step 5
+    (∀ (G : Type) [Group G] [Finite G] (Q : Subgroup G), Nat.card Q = 4 → Q.index = 3 →
+      (∀ x : Q, x * x = 1) → ∀ V : G →* Q, (∀ x : Q, V x = x ^ 3) →
+      (∀ x : Q, V x = x ^ 3 ∧ V x = x) ∧ Function.Surjective V ∧ V.ker.Normal ∧
+        Nat.card V.ker = 3) := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   have hP : P.toSubgroup = V4 := A4_two P
   have mem : ∀ x, x ∈ P ↔ x * x = 1 := fun x => by
@@ -946,7 +966,53 @@ theorem ex07 (P : Sylow 2 (alternatingGroup (Fin 4))) :
     rcases gen x with h | ⟨a, b, ha, hb, rfl⟩
     · exact cube x h
     · rw [map_mul, cube a ha, cube b hb, one_mul]
-  refine ⟨c4, i3, nor, Ntop, ?_, ?_, ?_, ?_, ?_, trans1, ?_, ?_⟩
+  have step3 : ∀ x : alternatingGroup (Fin 4),
+      (∑ᶠ q : Quotient (MulAction.orbitRel (zpowers x)
+          (alternatingGroup (Fin 4) ⧸ P.toSubgroup)),
+        Function.minimalPeriod (x • ·) q.out) = 3 ∧
+      (∃ h : ∀ q : Quotient (MulAction.orbitRel (zpowers x)
+            (alternatingGroup (Fin 4) ⧸ P.toSubgroup)),
+          q.out.out⁻¹ * x ^ Function.minimalPeriod (x • ·) q.out * q.out.out ∈ P.toSubgroup,
+        MonoidHom.transfer (MonoidHom.id P) x = ∏ᶠ q, (⟨_, h q⟩ : P)) ∧
+      (∀ hx : x ∈ P.toSubgroup,
+        (∀ q : Quotient (MulAction.orbitRel (zpowers x)
+            (alternatingGroup (Fin 4) ⧸ P.toSubgroup)),
+          q.out.out⁻¹ * x ^ Function.minimalPeriod (x • ·) q.out * q.out.out =
+            x ^ Function.minimalPeriod (x • ·) q.out) →
+        MonoidHom.transfer (MonoidHom.id P) x = (⟨x, hx⟩ : P) ^ 3) := by
+    intro x
+    have := Fintype.ofFinite (Quotient (MulAction.orbitRel (zpowers x)
+      (alternatingGroup (Fin 4) ⧸ P.toSubgroup)))
+    have sum : (∑ q : Quotient (MulAction.orbitRel (zpowers x)
+          (alternatingGroup (Fin 4) ⧸ P.toSubgroup)),
+        Function.minimalPeriod (x • ·) q.out) = 3 := by
+      rw [← i3, index, Nat.card_congr (MulAction.selfEquivSigmaOrbits (zpowers x)
+        (alternatingGroup (Fin 4) ⧸ P.toSubgroup)), Nat.card_sigma]
+      refine Finset.sum_congr rfl (fun q _ => ?_)
+      rw [Nat.card_congr (MulAction.orbitZPowersEquiv x q.out), Nat.card_zmod]
+    have mem' : ∀ q : Quotient (MulAction.orbitRel (zpowers x)
+          (alternatingGroup (Fin 4) ⧸ P.toSubgroup)),
+        q.out.out⁻¹ * x ^ Function.minimalPeriod (x • ·) q.out * q.out.out ∈ P.toSubgroup :=
+      fun q => QuotientGroup.out_conj_pow_minimalPeriod_mem P.toSubgroup x q.out
+    have formula : MonoidHom.transfer (MonoidHom.id P) x = ∏ q, (⟨_, mem' q⟩ : P) := by
+      exact MonoidHom.transfer_eq_prod_quotient_orbitRel_zpowers_quot (MonoidHom.id P) x
+    refine ⟨by rw [finsum_eq_sum_of_fintype]; exact sum,
+      ⟨mem', by rw [finprod_eq_prod_of_fintype]; exact formula⟩, fun hx h => ?_⟩
+    rw [formula, ← sum, ← Finset.prod_pow_eq_pow_sum]
+    exact Finset.prod_congr rfl (fun q _ => Subtype.ext (h q))
+  have steps67 : ∀ (G : Type) [Group G] [Finite G] (Q : Subgroup G), Nat.card Q = 4 →
+      Q.index = 3 → (∀ x : Q, x * x = 1) → ∀ V : G →* Q, (∀ x : Q, V x = x ^ 3) →
+      (∀ x : Q, V x = x ^ 3 ∧ V x = x) ∧ Function.Surjective V ∧ V.ker.Normal ∧
+        Nat.card V.ker = 3 := by
+    intro G _ _ Q c4 i3 sq V hV
+    have fix : ∀ x : Q, V x = x := fun x => by
+      rw [hV, pow_succ, pow_two, sq, one_mul]
+    have sur : Function.Surjective V := fun x => ⟨x, fix x⟩
+    refine ⟨fun x => ⟨hV x, fix x⟩, sur, inferInstance, ?_⟩
+    have h1 := V.ker.card_mul_index
+    rw [index_ker, V.range_eq_top.mpr sur, card_top, c4, ← Q.card_mul_index, c4, i3] at h1
+    omega
+  refine ⟨c4, i3, nor, Ntop, ?_, ?_, ?_, ?_, ?_, trans1, ?_, ?_, step3, steps67⟩
   · intro x y _ _ ⟨g, hg⟩
     exact ⟨g, by rw [Ntop]; trivial, hg⟩
   · intro x hx

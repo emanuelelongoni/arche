@@ -838,16 +838,24 @@ lemma conj_inr {N H : Type*} [Group N] [Group H] (φ : H →* MulAut N) (n : N) 
       (SemidirectProduct.inl n)⁻¹ : N ⋊[φ] H) = n * φ g n⁻¹ := by
   constructor <;> simp
 
-lemma agl : ∃ (A : Type) (_ : Group A) (_ : Finite A), Nat.card A = 56 ∧
-    Nat.card (Sylow 7 A) = 8 ∧ Nat.card (Sylow 2 A) = 1 := by
+/-- multiplication by a unit of the field of 8 elements on its additive group -/
+noncomputable def aglAct : (GaloisField 2 3)ˣ →* MulAut (Multiplicative (GaloisField 2 3)) :=
+  (MulAutMultiplicative (GaloisField 2 3)).symm.toMonoidHom.comp
+    (DistribMulAction.toAddAut (GaloisField 2 3)ˣ (GaloisField 2 3))
+
+/-- `AGL1(8)`: the maps `x ↦ u x + b` of the field of 8 elements -/
+abbrev AGL8 := Multiplicative (GaloisField 2 3) ⋊[aglAct] (GaloisField 2 3)ˣ
+
+instance : Finite AGL8 := Finite.of_equiv _ SemidirectProduct.equivProd.symm
+
+lemma agl : Nat.card AGL8 = 56 ∧ Nat.card (Sylow 7 AGL8) = 8 ∧ Nat.card (Sylow 2 AGL8) = 1 := by
   have : Fact (Nat.Prime 2) := ⟨by norm_num⟩
   have : Fact (Nat.Prime 7) := ⟨by norm_num⟩
   let F := GaloisField 2 3
   have hF : Nat.card F = 8 := by rw [GaloisField.card 2 3 (by norm_num)]; norm_num
-  let α : Fˣ →* MulAut (Multiplicative F) :=
-    (MulAutMultiplicative F).symm.toMonoidHom.comp (DistribMulAction.toAddAut Fˣ F)
+  let α : Fˣ →* MulAut (Multiplicative F) := aglAct
   let A := Multiplicative F ⋊[α] Fˣ
-  have : Finite A := Finite.of_equiv _ SemidirectProduct.equivProd.symm
+  have : Finite A := inferInstanceAs (Finite AGL8)
   have hU : Nat.card Fˣ = 7 := by rw [Nat.card_units, hF]
   have hM : Nat.card (Multiplicative F) = 8 := hF
   have hA : Nat.card A = 56 := by rw [SemidirectProduct.card, hM, hU]
@@ -895,7 +903,8 @@ lemma agl : ∃ (A : Type) (_ : Group A) (_ : Finite A), Nat.card A = 56 ∧
     apply Units.ext
     rw [Units.val_one]
     linear_combination -h1'
-  refine ⟨A, inferInstance, inferInstance, hA, ?_, n2⟩
+  show Nat.card A = 56 ∧ Nat.card (Sylow 7 A) = 8 ∧ Nat.card (Sylow 2 A) = 1
+  refine ⟨hA, ?_, n2⟩
   have h := syl_dvd h7 (by norm_num)
   have hle := Nat.le_of_dvd (by norm_num) h.1
   have h' := h.2
@@ -922,9 +931,9 @@ theorem ce15 :
       orderOf (2 : ZMod 5) = 4 ∧ orderOf (3 : ZMod 13) = 3 ∧ orderOf (3 : ZMod 2) = 1) ∧
     (Nat.card (Sylow 2 (DihedralGroup 14 × Multiplicative (ZMod 2))) = 7 ∧
       Nat.card (Sylow 7 (DihedralGroup 14 × Multiplicative (ZMod 2))) = 1) ∧
-    (∃ (A : Type) (_ : Group A) (_ : Finite A), Nat.card A = 56 ∧
-      Nat.card (Sylow 7 (A × Multiplicative (ZMod 2))) = 8 ∧
-      Nat.card (Sylow 2 (A × Multiplicative (ZMod 2))) = 1) ∧
+    (Nat.card AGL8 = 56 ∧
+      Nat.card (Sylow 7 (AGL8 × Multiplicative (ZMod 2))) = 8 ∧
+      Nat.card (Sylow 2 (AGL8 × Multiplicative (ZMod 2))) = 1) ∧
     (∀ (p q a : ℕ), p.Prime → q.Prime → p ≠ q → ∀ (G : Type*) [Group G] [Finite G],
       Nat.card G = p ^ a * q →
       (¬ ∀ S : Sylow p G, (S : Subgroup G).Normal) →
@@ -978,8 +987,8 @@ theorem ce15 :
     · exact (orderOf_eq_iff (by norm_num)).2 ⟨by decide, fun m hm h0 => by interval_cases m <;> decide⟩
     · exact orderOf_eq_prime (by decide) (by decide)
     · rw [orderOf_eq_one_iff]; decide
-  · obtain ⟨A, _, _, hA, h7, h2⟩ := agl
-    refine ⟨A, inferInstance, inferInstance, hA, ?_, ?_⟩
+  · obtain ⟨hA, h7, h2⟩ := agl
+    refine ⟨hA, ?_, ?_⟩
     · rw [prod_count, comm_count, mul_one, h7]
     · rw [prod_count, comm_count, mul_one, h2]
   · intro p q a hp hq hpq G _ _ hG hP hQ

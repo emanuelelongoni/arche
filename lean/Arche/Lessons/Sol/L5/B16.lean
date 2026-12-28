@@ -314,6 +314,11 @@ theorem maschke01 :
     (∀ (F : Type*) [Field F],
       rot F (Multiplicative.ofAdd 1) = Matrix.toLin' !![0, -1; 1, 0] ∧
       (∀ k : ℕ, rot F (Multiplicative.ofAdd 1 ^ k) = Matrix.toLin' (!![0, -1; 1, 0] ^ k))) ∧
+    (∀ (F : Type*) [Field F],
+      (∀ L : Submodule F (Fin 2 → F),
+        (Module.finrank F L = 1 ∧ ∀ c, ∀ v ∈ L, rot F c v ∈ L) ↔
+          ∃ l : F, l ^ 2 = -1 ∧ L = Submodule.span F {![l, 1]}) ∧
+      Function.Injective (fun l : F => Submodule.span F {![l, 1]})) ∧
     Nat.card {L : Submodule ℚ (Fin 2 → ℚ) //
       Module.finrank ℚ L = 1 ∧ ∀ c, ∀ v ∈ L, rot ℚ c v ∈ L} = 0 ∧
     Nat.card {L : Submodule ℂ (Fin 2 → ℂ) //
@@ -332,7 +337,16 @@ theorem maschke01 :
   have hC : ∀ l : ℂ, l ^ 2 = -1 ↔ l = Complex.I ∨ l = -Complex.I := by
     intro l
     rw [← Complex.I_sq, sq_eq_sq_iff_eq_or_eq_neg]
-  refine ⟨fun F _ => ⟨?_, fun k => ?_⟩, ?_, ?_, ?_, ?_, ?_, (irr_iff _).mpr hQ, ?_, ?_,
+  have lines : ∀ (F : Type _) [Field F],
+      (∀ L : Submodule F (Fin 2 → F),
+        (Module.finrank F L = 1 ∧ ∀ c, ∀ v ∈ L, rot F c v ∈ L) ↔
+          ∃ l : F, l ^ 2 = -1 ∧ L = Submodule.span F {![l, 1]}) ∧
+      Function.Injective (fun l : F => Submodule.span F {![l, 1]}) := by
+    intro F _
+    refine ⟨fun L => ⟨fun h => line_all F L h.1 h.2, ?_⟩, line_inj F⟩
+    rintro ⟨l, hl, rfl⟩
+    exact ⟨line_rank F l, line_inv F l hl⟩
+  refine ⟨fun F _ => ⟨?_, fun k => ?_⟩, lines, ?_, ?_, ?_, ?_, ?_, (irr_iff _).mpr hQ, ?_, ?_,
     (irr_iff _).mpr h3, ?_⟩
   · refine LinearMap.ext fun v => ?_
     rw [rot_gen, Matrix.toLin'_apply]; exact (Japply F v).symm
@@ -376,7 +390,12 @@ theorem mixed21 (G : Type*) [Group G] [Fintype G] (F : Type*) [Field F]
         -- (b)
         (∃ d : G → ((V ⧸ W) →ₗ[F] W),
           (∀ g, W.subtype ∘ₗ d g = ρ g ∘ₗ s ∘ₗ ρbar g⁻¹ - s) ∧
-          (∀ g h, d (g * h) = d g + ρA g (d h))) ∧
+          (∀ g h, d (g * h) = d g + ρA g (d h)) ∧
+          ((∀ g, d g = 0) ↔ ∀ g, ρ g ∘ₗ s = s ∘ₗ ρbar g)) ∧
+        -- (d): `id - s q` is the projection onto `W` with kernel `s(U)`
+        ((∀ v, ((LinearMap.id : V →ₗ[F] V) - s ∘ₗ W.mkQ) v ∈ W) ∧
+          (∀ w ∈ W, ((LinearMap.id : V →ₗ[F] V) - s ∘ₗ W.mkQ) w = w) ∧
+          LinearMap.ker (LinearMap.id - s ∘ₗ W.mkQ) = LinearMap.range s) ∧
         -- (c) and (d)
         (∃ s' : (V ⧸ W) →ₗ[F] V,
           s' = (Fintype.card G : F)⁻¹ • ∑ y : G, ρ y ∘ₗ s ∘ₗ ρbar y⁻¹ ∧
@@ -418,9 +437,41 @@ theorem mixed21 (G : Type*) [Group G] [Fintype G] (F : Type*) [Field F]
   have hmem : ∀ g u, ρ g (s (ρbar g⁻¹ u)) - s u ∈ W := by
     intro g u
     rw [← hker, map_sub, hq, hs', hs', hbb, sub_self]
-  constructor
+  have proj : (∀ v, ((LinearMap.id : V →ₗ[F] V) - s ∘ₗ W.mkQ) v ∈ W) ∧
+      (∀ w ∈ W, ((LinearMap.id : V →ₗ[F] V) - s ∘ₗ W.mkQ) w = w) ∧
+      LinearMap.ker (LinearMap.id - s ∘ₗ W.mkQ) = LinearMap.range s := by
+    refine ⟨fun v => ?_, fun w hw => ?_, ?_⟩
+    · rw [← hker, LinearMap.sub_apply, map_sub, LinearMap.comp_apply, hs', LinearMap.id_apply,
+        sub_self]
+    · rw [LinearMap.sub_apply, LinearMap.comp_apply, (hker w).mpr hw, map_zero, sub_zero,
+        LinearMap.id_apply]
+    · ext v
+      rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.id_apply, LinearMap.comp_apply,
+        sub_eq_zero]
+      constructor
+      · intro h; exact ⟨_, h.symm⟩
+      · rintro ⟨u, rfl⟩; rw [hs']
+  refine ⟨?_, proj, ?_⟩
   · refine ⟨fun g => LinearMap.codRestrict W (ρ g ∘ₗ s ∘ₗ ρbar g⁻¹ - s) (fun u => hmem g u),
-      fun g => rfl, fun g h => ?_⟩
+      fun g => rfl, fun g h => ?_, ?_⟩
+    swap
+    · have z : ∀ g, LinearMap.codRestrict W (ρ g ∘ₗ s ∘ₗ ρbar g⁻¹ - s) (fun u => hmem g u) = 0 ↔
+          ρ g ∘ₗ s = s ∘ₗ ρbar g := by
+        intro g
+        constructor
+        · intro h
+          refine LinearMap.ext fun u => ?_
+          have := congrArg Subtype.val (LinearMap.congr_fun h (ρbar g u))
+          change ρ g (s (ρbar g⁻¹ (ρbar g u))) - s (ρbar g u) = 0 at this
+          rw [hbb', sub_eq_zero] at this
+          exact this
+        · intro h
+          refine LinearMap.ext fun u => Subtype.ext ?_
+          change ρ g (s (ρbar g⁻¹ u)) - s u = 0
+          have := LinearMap.congr_fun h (ρbar g⁻¹ u)
+          rw [LinearMap.comp_apply, LinearMap.comp_apply, hbb] at this
+          rw [this, sub_self]
+      exact forall_congr' z
     refine LinearMap.ext fun u => Subtype.ext ?_
     show ρ (g * h) (s (ρbar (g * h)⁻¹ u)) - s u =
       (ρ g (s (ρbar g⁻¹ u)) - s u) + ρ g (ρ h (s (ρbar h⁻¹ (ρbar g⁻¹ u))) - s (ρbar g⁻¹ u))
@@ -1736,7 +1787,8 @@ lemma part_d {G : Type*} [Group G] {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (pq
     (∀ R : Sylow (min p q) G, ¬ Nonempty (G ≃* A4) → NC (R : Subgroup G)) ∧
     (¬ Nonempty (G ≃* A4) → ∀ K : Sylow (max p q) G, (K : Subgroup G).Normal ∧
       ∀ R : Sylow (min p q) G, IsComplement' (K : Subgroup G) (R : Subgroup G)) ∧
-    (∃ r, r.Prime ∧ ∃ P : Sylow r G, (P : Subgroup G).Normal) ∧ IsSolvable G ∧
+    (∃ r, r.Prime ∧ r ∣ Nat.card G ∧ ∃ P : Sylow r G, (P : Subgroup G).Normal) ∧
+      IsSolvable G ∧
     (∃ r, r.Prime ∧ r ∣ Nat.card G ∧ ∀ P : Sylow r G, NC (P : Subgroup G)) := by
   have : Finite G := Nat.finite_of_card_ne_zero
     (by rw [hG]; exact (Nat.mul_pos (pow_pos hp.pos _) hq.pos).ne')
@@ -1804,7 +1856,7 @@ lemma part_d {G : Type*} [Group G] {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (pq
     have Ki : K.index = 3 ^ 1 := by
       have := K.card_mul_index
       rw [Kc, G12] at this; omega
-    refine ⟨⟨2, Nat.prime_two, Sylow.ofCard K (by
+    refine ⟨⟨2, Nat.prime_two, by rw [G12]; norm_num, Sylow.ofCard K (by
       rw [Kc, fact_of Nat.prime_two (a := 2) (m := 3) (by rw [G12]; norm_num) (by norm_num)]), Kn⟩,
       solv K Kc Ki, 3, Nat.prime_three, by rw [G12]; norm_num, fun P => ?_⟩
     obtain ⟨S⟩ : Nonempty (Sylow 3 A4) := inferInstance
@@ -1830,7 +1882,9 @@ lemma part_d {G : Type*} [Group G] {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (pq
       have := (K : Subgroup G).card_mul_index
       rw [cK, hG', mul_comm (l ^ a)] at this
       exact Nat.eq_of_mul_eq_mul_left (pow_pos hm.pos _) this
-    refine ⟨⟨m, hm, K, Kn⟩, solv _ (cK K) Ki, l, hl, ?_, fun P => c P h⟩
+    refine ⟨⟨m, hm, ?_, K, Kn⟩, solv _ (cK K) Ki, l, hl, ?_, fun P => c P h⟩
+    · rw [hG']
+      exact Dvd.dvd.mul_left (dvd_pow_self m (by omega)) _
     rw [hG']
     exact Dvd.dvd.mul_right (dvd_pow_self l (by omega)) _
 
@@ -1871,7 +1925,8 @@ theorem mixed23 :
       (∀ R : Sylow (min p q) G, ¬ Nonempty (G ≃* A4) → NC (R : Subgroup G)) ∧
       (¬ Nonempty (G ≃* A4) → ∀ K : Sylow (max p q) G, (K : Subgroup G).Normal ∧
         ∀ R : Sylow (min p q) G, IsComplement' (K : Subgroup G) (R : Subgroup G)) ∧
-      (∃ r, r.Prime ∧ ∃ P : Sylow r G, (P : Subgroup G).Normal) ∧ IsSolvable G ∧
+      (∃ r, r.Prime ∧ r ∣ Nat.card G ∧ ∃ P : Sylow r G, (P : Subgroup G).Normal) ∧
+      IsSolvable G ∧
       (∃ r, r.Prime ∧ r ∣ Nat.card G ∧ ∀ P : Sylow r G, NC (P : Subgroup G))) :=
   ⟨⟨A4_two, A4_three⟩, ⟨D6_two, D6_three⟩, ⟨Q3_two, Q3_three⟩, ⟨F20_two, F20_five⟩,
     ⟨D9_two, D9_three⟩, fun G _ p q hp hq pq hG => part_d hp hq pq hG⟩

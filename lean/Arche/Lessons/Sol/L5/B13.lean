@@ -18,7 +18,9 @@ theorem split_of_coboundary {G Q A : Type*} [Group G] [Group Q] [CommGroup A]
     (hc : ∀ x y, f x y = c x * x • c y * (c (x * y))⁻¹) :
     ∃ s' : Q → G, (∀ x, s' x = ι (c x)⁻¹ * s x) ∧ c 1 = 1 ∧ s' 1 = 1 ∧ (∀ x, π (s' x) = x) ∧
       (∀ x y, f x y * ((c x)⁻¹ * x • (c y)⁻¹ * ((c (x * y))⁻¹)⁻¹) = 1) ∧
-      (∀ x y, s' x * s' y = s' (x * y)) ∧ ∃ σ : Q →* G, ∀ x, π (σ x) = x := by
+      (∀ x y, s' x * s' y = s' (x * y)) ∧ (∃ σ : Q →* G, ∀ x, π (σ x) = x) ∧
+      (∀ x a, s' x * ι a * (s' x)⁻¹ = ι (x • a)) ∧
+      ((∀ x a, s' x * ι a * (s' x)⁻¹ = ι a) ↔ ∀ (x : Q) (a : A), x • a = a) := by
   have hc1 : c 1 = 1 := by
     have h1 := hf 1 1
     rw [hc 1 1] at h1
@@ -52,9 +54,21 @@ theorem split_of_coboundary {G Q A : Type*} [Group G] [Group Q] [CommGroup A]
       _ = _ := by rw [h2]
   have hπ : ∀ x, π (ι (c x)⁻¹ * s x) = x := fun x => by rw [map_mul, hπι, hs, one_mul]
   have h1' : ι (c 1)⁻¹ * s 1 = 1 := by simp [hc1, hs1]
-  refine ⟨fun x => ι (c x)⁻¹ * s x, fun _ => rfl, hc1, h1', hπ, hd, hmul, ?_⟩
-  exact ⟨{ toFun := fun x => ι (c x)⁻¹ * s x, map_one' := h1',
-           map_mul' := fun x y => (hmul x y).symm }, hπ⟩
+  have hconj : ∀ x a, (ι (c x)⁻¹ * s x) * ι a * (ι (c x)⁻¹ * s x)⁻¹ = ι (x • a) := by
+    intro x a
+    calc (ι (c x)⁻¹ * s x) * ι a * (ι (c x)⁻¹ * s x)⁻¹
+        = ι (c x)⁻¹ * (s x * ι a * (s x)⁻¹) * (ι (c x)⁻¹)⁻¹ := by group
+      _ = ι ((c x)⁻¹ * x • a * ((c x)⁻¹)⁻¹) := by
+          rw [hact, map_mul, map_mul, map_inv ι (c x)⁻¹]
+      _ = ι (x • a) := by rw [mul_comm (c x)⁻¹, mul_inv_cancel_right]
+  refine ⟨fun x => ι (c x)⁻¹ * s x, fun _ => rfl, hc1, h1', hπ, hd, hmul, ?_, hconj, ?_⟩
+  · exact ⟨{ toFun := fun x => ι (c x)⁻¹ * s x, map_one' := h1',
+             map_mul' := fun x y => (hmul x y).symm }, hπ⟩
+  · constructor
+    · intro h x a
+      exact hinj ((hconj x a).symm.trans (h x a))
+    · intro h x a
+      rw [hconj, h]
 
 /-- x.grp.extensions.factor-sets.09.solution (line B is false: in the dihedral group of order 6 no
 element outside the rotations commutes with the rotation) -/
@@ -72,9 +86,33 @@ theorem line_G_false :
       dc 1 2 ≠ dc 2 1 := by
   decide
 
-/-- x.grp.extensions.factor-sets.09.solution: the whole answer, the three statements above. -/
+/-- x.grp.extensions.factor-sets.09.solution (line G also fails for the trivial action when `Q` is
+not abelian: for every such `Q` and every non-trivial abelian `A` there is a normalised cochain `c`
+whose coboundary `c x * c y * (c (x * y))⁻¹` is not symmetric) -/
+theorem line_G_false_nonabelian {Q A : Type*} [Group Q] [CommGroup A] [Nontrivial A]
+    (hQ : ¬ ∀ x y : Q, x * y = y * x) :
+    ∃ c : Q → A, c 1 = 1 ∧ ∃ x y : Q,
+      c x * c y * (c (x * y))⁻¹ ≠ c y * c x * (c (y * x))⁻¹ := by
+  classical
+  push Not at hQ
+  obtain ⟨x, y, h⟩ := hQ
+  obtain ⟨a, ha⟩ := exists_ne (1 : A)
+  have h1 : (1 : Q) ≠ x * y := fun e =>
+    h (e.symm.trans (mul_eq_one_comm.mp e.symm).symm)
+  have hx : x ≠ x * y := fun e => h (by
+    have : y = 1 := mul_eq_left.mp e.symm
+    simp [this])
+  have hy : y ≠ x * y := fun e => h (by
+    have : x = 1 := mul_eq_right.mp e.symm
+    simp [this])
+  refine ⟨fun g => if g = x * y then a else 1, ite_eq_right h1, x, y, ?_⟩
+  simp only [ite_eq_right hx, ite_eq_right hy, ite_true, ite_eq_right (Ne.symm h)]
+  simpa using ha
+
+/-- x.grp.extensions.factor-sets.09.solution: the whole answer, the four statements above. -/
 theorem factor_sets_09 : type_of% @split_of_coboundary ∧ type_of% line_B_false ∧
-    type_of% line_G_false := ⟨@split_of_coboundary, line_B_false, line_G_false⟩
+    type_of% line_G_false ∧ type_of% @line_G_false_nonabelian :=
+  ⟨@split_of_coboundary, line_B_false, line_G_false, @line_G_false_nonabelian⟩
 
 /-! ### Exercise 10 -/
 

@@ -297,7 +297,8 @@ theorem which_step_is_wrong :
       (commutator G = zpowers (a ^ (r - 1)) ∧ Int.gcd (orderOf a) (r - 1) = 1) ∧
       r ^ (commutator G).index ≡ 1 [ZMOD (orderOf a : ℤ)]) ∧
     (∀ (p : ℕ) [Fact p.Prime] (x : (ZMod p)ˣ), orderOf x ∣ p - 1 ∧ ¬ p ∣ orderOf x) ∧
-    (∃ (G : Type) (_ : Group G) (_ : Finite G) (a b : G),
+    (∃ (a b : Multiplicative (ZMod 3) × Equiv.Perm (Fin 3)),
+      let G := Multiplicative (ZMod 3) × Equiv.Perm (Fin 3)
       commutator G = zpowers a ∧
       (∀ q : G ⧸ commutator G, q ∈ zpowers (QuotientGroup.mk' (commutator G) b)) ∧
       Arche.Lessons.Astra.FreeWordsAndRelations1.Shared.Fits 3 6 2 a b ∧
@@ -351,7 +352,7 @@ theorem which_step_is_wrong :
     exact pow_mem (mem_zpowers _) _
   have o2 : orderOf (2 : ZMod 3) = 2 := orderOf_eq_prime (by decide) (by decide)
   have cyc : IsCyclic (G ⧸ commutator G) := ⟨_, hb⟩
-  exact ⟨G, inferInstance, inferInstance, a, b, ha, hb, fits, c3, cyc, idx, o2,
+  exact ⟨a, b, ha, hb, fits, c3, cyc, idx, o2,
     by rw [o2]; decide, by decide⟩
 
 /-! ### x.grp.extensions.all-sylow-cyclic.12.solution -/
@@ -1008,6 +1009,316 @@ lemma subgroups_of_power (t c : ℕ) [Fact t.Prime] :
   simp only [fiber, Finset.sum_const, Finset.card_univ, smul_eq_mul]
   rw [Nat.card_eq_fintype_card]
 
+/-- The `t`-torsion of the units mod a square-free `m` is a product of one copy of `C_t` for each
+prime `u` of `m` with `t ∣ u - 1`. -/
+lemma torsion_units (m t : ℕ) (hm : Squarefree m) [Fact t.Prime] :
+    ∃ φ : ({u : m.primeFactors // t ∣ (u : ℕ) - 1} → Multiplicative (ZMod t)) →* (ZMod m)ˣ,
+      Function.Injective φ ∧ ∀ x, x ∈ φ.range ↔ x ^ t = 1 := by
+  have ht : t.Prime := Fact.out
+  have pr : ∀ u : m.primeFactors, Fact (u : ℕ).Prime :=
+    fun u => ⟨Nat.prime_of_mem_primeFactors u.2⟩
+  have co : Pairwise (Function.onFun Nat.Coprime fun u : m.primeFactors => (u : ℕ)) :=
+    fun u v h => (Nat.coprime_primes (pr u).out (pr v).out).mpr (fun e => h (Subtype.ext e))
+  have pm : ∏ u : m.primeFactors, (u : ℕ) = m := by
+    rw [Finset.prod_coe_sort m.primeFactors (fun x => x)]
+    exact Nat.prod_primeFactors_of_squarefree hm
+  have e : (ZMod m)ˣ ≃* ((u : m.primeFactors) → (ZMod (u : ℕ))ˣ) :=
+    (Units.mapEquiv ((ZMod.ringEquivCongr pm.symm).trans
+      (ZMod.prodEquivPi _ co)).toMulEquiv).trans MulEquiv.piUnits
+  have c : Nat.card (Multiplicative (ZMod t)) = t := Nat.card_zmod t
+  have ψ : ∀ u : {u : m.primeFactors // t ∣ (u : ℕ) - 1},
+      ∃ f : Multiplicative (ZMod t) →* (ZMod (u.1 : ℕ))ˣ,
+        Function.Injective f ∧ ∀ x, x ∈ f.range ↔ x ^ t = 1 := by
+    intro u
+    have := pr u.1
+    have cu : Nat.card (ZMod (u.1 : ℕ))ˣ = (u.1 : ℕ) - 1 := by
+      rw [Nat.card_eq_fintype_card, ZMod.card_units]
+    obtain ⟨H, hH⟩ := cyc_exists (ZMod (u.1 : ℕ))ˣ t (cu ▸ u.2)
+    have : IsCyclic H := isCyclic_of_prime_card hH
+    have : IsCyclic (Multiplicative (ZMod t)) := inferInstance
+    let g : Multiplicative (ZMod t) ≃* H := mulEquivOfCyclicCardEq (by rw [c, hH])
+    refine ⟨H.subtype.comp g.toMonoidHom, H.subtype_injective.comp g.injective, fun x => ?_⟩
+    constructor
+    · rintro ⟨y, rfl⟩
+      rw [← map_pow]
+      have : y ^ t = 1 := by
+        have := pow_card_eq_one' (G := Multiplicative (ZMod t)) (x := y)
+        rwa [c] at this
+      rw [this, map_one]
+    · intro hx
+      have : x ∈ H := by
+        by_cases h1 : x = 1
+        · exact h1 ▸ one_mem _
+        have ox : orderOf x = t := orderOf_eq_prime hx h1
+        have : zpowers x = H := cyc_unique _ _ (by rw [Nat.card_zpowers, ox, hH])
+        exact this ▸ mem_zpowers x
+      exact ⟨g.symm ⟨x, this⟩, by simp⟩
+  choose f finj fr using ψ
+  let F : ({u : m.primeFactors // t ∣ (u : ℕ) - 1} → Multiplicative (ZMod t)) →*
+      ((u : m.primeFactors) → (ZMod (u : ℕ))ˣ) :=
+    { toFun := fun v u => if h : t ∣ (u : ℕ) - 1 then f ⟨u, h⟩ (v ⟨u, h⟩) else 1
+      map_one' := by
+        funext u
+        by_cases h : t ∣ (u : ℕ) - 1 <;> simp [h]
+      map_mul' := fun v w => by
+        funext u
+        by_cases h : t ∣ (u : ℕ) - 1 <;> simp [h] }
+  have Fv : ∀ v (u : {u : m.primeFactors // t ∣ (u : ℕ) - 1}), F v u.1 = f u (v u) :=
+    fun v u => dif_pos u.2
+  refine ⟨e.symm.toMonoidHom.comp F, ?_, fun x => ?_⟩
+  · refine e.symm.injective.comp (fun v w h => ?_)
+    funext u
+    apply finj u
+    rw [← Fv, ← Fv, h]
+  constructor
+  · rintro ⟨v, rfl⟩
+    rw [← map_pow]
+    have : v ^ t = 1 := by
+      funext u
+      have := pow_card_eq_one' (G := Multiplicative (ZMod t)) (x := v u)
+      rwa [c] at this
+    rw [this, map_one]
+  · intro hx
+    have hu : ∀ u, (e x u) ^ t = 1 := fun u => by
+      rw [← Pi.pow_apply, ← map_pow, hx, map_one, Pi.one_apply]
+    have : ∀ u : {u : m.primeFactors // t ∣ (u : ℕ) - 1}, ∃ y, f u y = e x u.1 :=
+      fun u => (fr u _).mpr (hu u.1)
+    choose v hv using this
+    refine ⟨v, ?_⟩
+    change e.symm (F v) = x
+    rw [MulEquiv.symm_apply_eq]
+    funext u
+    by_cases h : t ∣ (u : ℕ) - 1
+    · rw [Fv v ⟨u, h⟩, hv]
+    · have := pr u
+      have d1 : orderOf (e x u) ∣ t := orderOf_dvd_of_pow_eq_one (hu u)
+      have d2 : orderOf (e x u) ∣ (u : ℕ) - 1 := by
+        have := orderOf_dvd_natCard (e x u)
+        rwa [Nat.card_eq_fintype_card, ZMod.card_units] at this
+      have : orderOf (e x u) = 1 :=
+        (ht.eq_one_or_self_of_dvd _ d1).resolve_right (fun o => h (o ▸ d2))
+      rw [orderOf_eq_one_iff.mp this]
+      exact dif_neg h
+
+/-- The paragraph on extending: an admissible `H` is the product of one subgroup `K t` of order
+`1` or `t` of `C_t ^ c` for each prime `t` of `n = N / m`, chosen non-trivially at every prime of
+`m`, and each such choice occurs exactly once. -/
+lemma split_H (N m : ℕ) (hN : Squarefree N) (hm : m ∣ N) :
+    ∃ φ : (t : (N / m).primeFactors) →
+        ({u : m.primeFactors // (t : ℕ) ∣ (u : ℕ) - 1} → Multiplicative (ZMod t)) →* (ZMod m)ˣ,
+      (∀ t, Function.Injective (φ t) ∧ ∀ x, x ∈ (φ t).range ↔ x ^ (t : ℕ) = 1) ∧
+      ∃ B : {K : (t : (N / m).primeFactors) →
+              Subgroup ({u : m.primeFactors // (t : ℕ) ∣ (u : ℕ) - 1} → Multiplicative (ZMod t)) //
+            (∀ t, Nat.card (K t) = 1 ∨ Nat.card (K t) = (t : ℕ)) ∧
+            ∀ (u : ℕ), u.Prime → ∀ d : u ∣ m,
+              ∃ t, ((K t).map (φ t)).map (ZMod.unitsMap d) ≠ ⊥} →
+          {H : Subgroup (ZMod m)ˣ // Good N m H},
+        Function.Bijective B ∧ ∀ K, (B K).1 = ⨆ t, (K.1 t).map (φ t) := by
+  have msq : Squarefree m := hN.squarefree_of_dvd hm
+  have : NeZero m := ⟨msq.ne_zero⟩
+  have nd : N / m ∣ N := Nat.div_dvd_of_dvd hm
+  have nsq : Squarefree (N / m) := hN.squarefree_of_dvd nd
+  have pr : ∀ t : (N / m).primeFactors, Fact (t : ℕ).Prime :=
+    fun t => ⟨Nat.prime_of_mem_primeFactors t.2⟩
+  have co : Pairwise (Function.onFun Nat.Coprime fun t : (N / m).primeFactors => (t : ℕ)) :=
+    fun u v h => (Nat.coprime_primes (pr u).out (pr v).out).mpr (fun e => h (Subtype.ext e))
+  have pn : ∏ t : (N / m).primeFactors, (t : ℕ) = N / m := by
+    rw [Finset.prod_coe_sort (N / m).primeFactors (fun x => x)]
+    exact Nat.prod_primeFactors_of_squarefree nsq
+  have ex : ∀ t : (N / m).primeFactors,
+      ∃ φ : ({u : m.primeFactors // (t : ℕ) ∣ (u : ℕ) - 1} → Multiplicative (ZMod t)) →*
+        (ZMod m)ˣ, Function.Injective φ ∧ ∀ x, x ∈ φ.range ↔ x ^ (t : ℕ) = 1 := fun t => by
+    have := pr t
+    exact torsion_units m t msq
+  choose φ hφ using ex
+  refine ⟨φ, hφ, ?_⟩
+  -- the image of an admissible choice
+  have img : ∀ (K : (t : (N / m).primeFactors) →
+      Subgroup ({u : m.primeFactors // (t : ℕ) ∣ (u : ℕ) - 1} → Multiplicative (ZMod t))),
+      (∀ t, Nat.card (K t) = 1 ∨ Nat.card (K t) = (t : ℕ)) →
+      IsCyclic (⨆ t, (K t).map (φ t) : Subgroup (ZMod m)ˣ) ∧
+      Nat.card (⨆ t, (K t).map (φ t) : Subgroup (ZMod m)ˣ) ∣ N / m ∧
+      ∀ (t : (N / m).primeFactors) (x : (ZMod m)ˣ), x ∈ (⨆ t, (K t).map (φ t)) →
+        x ^ (t : ℕ) = 1 → x ∈ (K t).map (φ t) := by
+    intro K hK
+    have cK : ∀ t, Nat.card ((K t).map (φ t)) = Nat.card (K t) :=
+      fun t => card_map_of_injective (hφ t).1
+    have dK : ∀ t, Nat.card ((K t).map (φ t)) ∣ (t : ℕ) := fun t => by
+      rw [cK]
+      rcases hK t with h | h <;> rw [h]
+      exact one_dvd _
+    have cyc : ∀ t : (N / m).primeFactors, ∃ g : (ZMod m)ˣ, zpowers g = (K t).map (φ t) := by
+      intro t
+      have := pr t
+      have : IsCyclic ((K t).map (φ t)) := by
+        rcases (Fact.out : (t : ℕ).Prime).eq_one_or_self_of_dvd _ (dK t) with h | h
+        · have : Subsingleton ((K t).map (φ t)) := (Nat.card_eq_one_iff_unique.mp h).1
+          infer_instance
+        · exact isCyclic_of_prime_card h
+      exact (Subgroup.isCyclic_iff_exists_zpowers_eq_top _).mp this
+    choose g hg using cyc
+    have og : ∀ t, orderOf (g t) ∣ (t : ℕ) := fun t => by
+      rw [← Nat.card_zpowers, hg]; exact dK t
+    have cop : (↑(Finset.univ : Finset (N / m).primeFactors) : Set _).Pairwise
+        fun a b => (orderOf (g a)).Coprime (orderOf (g b)) := fun a _ b _ h =>
+      ((co h).coprime_dvd_left (og a)).coprime_dvd_right (og b)
+    let z := ∏ t, g t
+    have oz : orderOf z = ∏ t, orderOf (g t) := by
+      have : ∀ s : Finset (N / m).primeFactors,
+          orderOf (∏ t ∈ s, g t) = ∏ t ∈ s, orderOf (g t) := by
+        intro s
+        induction s using Finset.cons_induction with
+        | empty => simp
+        | cons a s ha ih =>
+          rw [Finset.prod_cons, Finset.prod_cons, ← ih]
+          apply (Commute.all _ _).orderOf_mul_eq_mul_orderOf_of_coprime
+          rw [ih]
+          exact Nat.Coprime.prod_right fun t ht =>
+            cop (Finset.mem_univ a) (Finset.mem_univ t) (fun e => ha (e ▸ ht))
+      exact this Finset.univ
+    have zS : z ∈ ⨆ t, (K t).map (φ t) := prod_mem fun t _ =>
+      mem_iSup_of_mem t (hg t ▸ mem_zpowers _)
+    have cS : Nat.card (⨆ t, (K t).map (φ t) : Subgroup (ZMod m)ˣ) ∣ ∏ t, orderOf (g t) := by
+      have : ∀ s : Finset (N / m).primeFactors,
+          Nat.card (s.sup fun t => (K t).map (φ t) : Subgroup (ZMod m)ˣ) ∣
+            ∏ t ∈ s, orderOf (g t) := by
+        intro s
+        induction s using Finset.cons_induction with
+        | empty => simp
+        | cons a s ha ih =>
+          rw [Finset.sup_cons, Finset.prod_cons]
+          have key : ∀ A B : Subgroup (ZMod m)ˣ, Nat.card (A ⊔ B : Subgroup (ZMod m)ˣ) ∣
+              Nat.card A * Nat.card B := by
+            intro A B
+            have sur : Function.Surjective ((Subgroup.inclusion (le_sup_left : A ≤ A ⊔ B)).coprod
+                (Subgroup.inclusion (le_sup_right : B ≤ A ⊔ B))) := by
+              rintro ⟨x, hx⟩
+              obtain ⟨a, ha, b, hb, e⟩ := Subgroup.mem_sup.mp hx
+              exact ⟨(⟨a, ha⟩, ⟨b, hb⟩), Subtype.ext e⟩
+            rw [← Nat.card_prod]
+            exact Subgroup.card_dvd_of_surjective sur
+          refine (key _ _).trans (mul_dvd_mul ?_ ih)
+          rw [← hg, Nat.card_zpowers]
+      have h := this Finset.univ
+      rwa [Finset.sup_univ_eq_iSup] at h
+    have eS : zpowers z = ⨆ t, (K t).map (φ t) :=
+      eq_of_le_of_card_ge (zpowers_le.mpr zS) (by
+        rw [Nat.card_zpowers, oz]
+        exact Nat.le_of_dvd (Finset.prod_pos fun t _ => (orderOf_pos _)) cS)
+    refine ⟨eS ▸ inferInstance, ?_, fun t x hx xt => ?_⟩
+    · exact cS.trans ((Finset.prod_dvd_prod_of_dvd _ _ fun t _ => og t).trans (dvd_of_eq pn))
+    · have := pr t
+      by_cases h1 : x = 1
+      · exact h1 ▸ one_mem _
+      have ox : orderOf x = (t : ℕ) := orderOf_eq_prime xt h1
+      have : IsCyclic (⨆ t, (K t).map (φ t) : Subgroup (ZMod m)ˣ) := eS ▸ inferInstance
+      have td : (t : ℕ) ∣ orderOf (g t) := by
+        have h : orderOf x ∣ ∏ s, orderOf (g s) := by
+          refine dvd_trans ?_ cS
+          rw [← Subgroup.orderOf_mk x hx]
+          exact orderOf_dvd_natCard _
+        rw [ox] at h
+        obtain ⟨s, _, hs⟩ := (Fact.out : (t : ℕ).Prime).prime.exists_mem_finset_dvd h
+        have : t = s := Subtype.ext ((Nat.prime_dvd_prime_iff_eq Fact.out (pr s).out).mp
+          (hs.trans (og s)))
+        exact this ▸ hs
+      have cA : Nat.card ((K t).map (φ t)) = (t : ℕ) :=
+        Nat.dvd_antisymm (dK t) (by rw [← hg, Nat.card_zpowers]; exact td)
+      have le : (K t).map (φ t) ≤ ⨆ t, (K t).map (φ t) := le_iSup (fun t => (K t).map (φ t)) t
+      have : zpowers x = (K t).map (φ t) :=
+        sub_unique (⨆ t, (K t).map (φ t)) _ _ (zpowers_le.mpr hx) le
+          (by rw [Nat.card_zpowers, ox, cA])
+      exact this ▸ mem_zpowers x
+  have locS : ∀ (S : (N / m).primeFactors → Subgroup (ZMod m)ˣ) (u : ℕ) (d : u ∣ m),
+      (⨆ t, S t).map (ZMod.unitsMap d) ≠ ⊥ ↔ ∃ t, (S t).map (ZMod.unitsMap d) ≠ ⊥ := by
+    intro S u d
+    rw [Subgroup.map_iSup, Ne, iSup_eq_bot, not_forall]
+  let B : {K : (t : (N / m).primeFactors) →
+        Subgroup ({u : m.primeFactors // (t : ℕ) ∣ (u : ℕ) - 1} → Multiplicative (ZMod t)) //
+      (∀ t, Nat.card (K t) = 1 ∨ Nat.card (K t) = (t : ℕ)) ∧
+      ∀ (u : ℕ), u.Prime → ∀ d : u ∣ m, ∃ t, ((K t).map (φ t)).map (ZMod.unitsMap d) ≠ ⊥} →
+      {H : Subgroup (ZMod m)ˣ // Good N m H} :=
+    fun K => ⟨⨆ t, (K.1 t).map (φ t), (img K.1 K.2.1).1, (img K.1 K.2.1).2.1,
+      fun u hu d => (locS _ u d).mpr (K.2.2 u hu d)⟩
+  refine ⟨B, ⟨?_, ?_⟩, fun K => rfl⟩
+  · intro K L h
+    apply Subtype.ext
+    funext t
+    have e : (⨆ t, (K.1 t).map (φ t)) = ⨆ t, (L.1 t).map (φ t) := congrArg Subtype.val h
+    have tor : ∀ (M : Subgroup ({u : m.primeFactors // (t : ℕ) ∣ (u : ℕ) - 1} →
+        Multiplicative (ZMod t))) x, x ∈ M.map (φ t) → x ^ (t : ℕ) = 1 := by
+      rintro M _ ⟨y, _, rfl⟩
+      exact ((hφ t).2 _).mp ⟨y, rfl⟩
+    apply map_injective (hφ t).1
+    apply le_antisymm
+    · intro x hx
+      exact (img L.1 L.2.1).2.2 t x (e ▸ le_iSup (fun t => (K.1 t).map (φ t)) t hx) (tor _ _ hx)
+    · intro x hx
+      exact (img K.1 K.2.1).2.2 t x (e ▸ le_iSup (fun t => (L.1 t).map (φ t)) t hx) (tor _ _ hx)
+  · rintro ⟨H, cy, dv, loc⟩
+    let K := fun t => H.comap (φ t)
+    have mK : ∀ t, (K t).map (φ t) = (φ t).range ⊓ H := fun t => map_comap_eq _ _
+    have cK : ∀ t, Nat.card (K t) = 1 ∨ Nat.card (K t) = (t : ℕ) := by
+      intro t
+      have := pr t
+      have c1 : Nat.card (K t) = Nat.card ((K t).map (φ t)) :=
+        (card_map_of_injective (hφ t).1).symm
+      apply (Fact.out : (t : ℕ).Prime).eq_one_or_self_of_dvd
+      have : IsCyclic ((K t).map (φ t)) := isCyclic_of_le (mK t ▸ inf_le_right : _ ≤ H)
+      obtain ⟨g, hg⟩ := isCyclic_iff_exists_zpowers_eq_top.mp this
+      rw [c1, ← card_top (G := (K t).map (φ t)), ← hg, Nat.card_zpowers, orderOf_dvd_iff_pow_eq_one]
+      have : (g : (ZMod m)ˣ) ^ (t : ℕ) = 1 := ((hφ t).2 _).mp (mK t ▸ g.2 : _ ∈ _ ⊓ H).1
+      exact Subtype.ext (by simpa using this)
+    have eH : (⨆ t, (K t).map (φ t)) = H := by
+      apply le_antisymm
+      · exact iSup_le fun t => mK t ▸ inf_le_right
+      intro x hx
+      obtain ⟨g, hg⟩ := isCyclic_iff_exists_zpowers_eq_top.mp cy
+      have gS : (g : (ZMod m)ˣ) ∈ ⨆ t, (K t).map (φ t) := by
+        have og : orderOf (g : (ZMod m)ˣ) ∣ N / m := by
+          refine dvd_trans ?_ dv
+          rw [Subgroup.orderOf_coe]
+          exact orderOf_dvd_natCard _
+        -- split `g` into its parts of prime order
+        have key : ∀ s : Finset (N / m).primeFactors, ∀ y ∈ H,
+            y ^ (∏ t ∈ s, (t : ℕ)) = 1 → y ∈ ⨆ t, (K t).map (φ t) := by
+          intro s
+          induction s using Finset.cons_induction with
+          | empty =>
+            intro y _ h
+            rw [Finset.prod_empty, pow_one] at h
+            exact h ▸ one_mem _
+          | cons a s ha ih =>
+            intro y hy h
+            rw [Finset.prod_cons] at h
+            have c : (a : ℕ).Coprime (∏ t ∈ s, (t : ℕ)) :=
+              Nat.Coprime.prod_right fun t ht => co (fun e => ha (e ▸ ht))
+            have h1 : y ^ (∏ t ∈ s, (t : ℕ)) ∈ (K a).map (φ a) := by
+              rw [mK]
+              refine ⟨((hφ a).2 _).mpr ?_, pow_mem hy _⟩
+              rw [← pow_mul, mul_comm]; exact h
+            have h2 : y ^ (a : ℕ) ∈ ⨆ t, (K t).map (φ t) :=
+              ih _ (pow_mem hy _) (by rw [← pow_mul]; exact h)
+            have b := Nat.gcd_eq_gcd_ab (a : ℕ) (∏ t ∈ s, (t : ℕ))
+            rw [c.gcd_eq_one, Nat.cast_one] at b
+            have : y = (y ^ (a : ℕ)) ^ Nat.gcdA (a : ℕ) (∏ t ∈ s, (t : ℕ)) *
+                (y ^ (∏ t ∈ s, (t : ℕ))) ^ Nat.gcdB (a : ℕ) (∏ t ∈ s, (t : ℕ)) := by
+              rw [← zpow_natCast y, ← zpow_natCast y (∏ t ∈ s, (t : ℕ)), ← zpow_mul, ← zpow_mul,
+                ← zpow_add, ← b, zpow_one]
+            rw [this]
+            exact mul_mem (zpow_mem h2 _)
+              (zpow_mem (le_iSup (fun t => (K t).map (φ t)) a h1) _)
+        refine key Finset.univ _ g.2 ?_
+        rw [pn]
+        exact orderOf_dvd_iff_pow_eq_one.mp og
+      have : (⟨x, hx⟩ : H) ∈ zpowers g := hg ▸ mem_top _
+      obtain ⟨k, hk⟩ := this
+      have : (g : (ZMod m)ˣ) ^ k = x := by simpa using congrArg Subtype.val hk
+      exact this ▸ zpow_mem gS k
+    refine ⟨⟨K, cK, fun u hu d => (locS _ u d).mp ?_⟩, Subtype.ext eH⟩
+    rw [eH]
+    exact loc u hu d
+
 /-- x.grp.extensions.all-sylow-cyclic.15.solution -/
 theorem counting_squarefree :
     (∀ (N : ℕ), Squarefree N → ∀ (G : Type u) [Group G], Nat.card G = N → IsZGroup G) ∧
@@ -1018,9 +1329,21 @@ theorem counting_squarefree :
     (∀ N : ℕ, Squarefree N → Count.{u} N (∑ m ∈ N.divisors, cnt N m)) ∧
     (∀ (t c : ℕ) [Fact t.Prime],
       Nat.card {H : Subgroup (Fin c → Multiplicative (ZMod t)) // Nat.card H = t} * (t - 1) =
-        t ^ c - 1) := by
+        t ^ c - 1) ∧
+    (∀ N m : ℕ, Squarefree N → m ∣ N →
+      ∃ φ : (t : (N / m).primeFactors) →
+          ({u : m.primeFactors // (t : ℕ) ∣ (u : ℕ) - 1} → Multiplicative (ZMod t)) →* (ZMod m)ˣ,
+        (∀ t, Function.Injective (φ t) ∧ ∀ x, x ∈ (φ t).range ↔ x ^ (t : ℕ) = 1) ∧
+        ∃ B : {K : (t : (N / m).primeFactors) →
+                Subgroup ({u : m.primeFactors // (t : ℕ) ∣ (u : ℕ) - 1} →
+                  Multiplicative (ZMod t)) //
+              (∀ t, Nat.card (K t) = 1 ∨ Nat.card (K t) = (t : ℕ)) ∧
+              ∀ (u : ℕ), u.Prime → ∀ d : u ∣ m,
+                ∃ t, ((K t).map (φ t)).map (ZMod.unitsMap d) ≠ ⊥} →
+            {H : Subgroup (ZMod m)ˣ // Good N m H},
+          Function.Bijective B ∧ ∀ K, (B K).1 = ⨆ t, (K.1 t).map (φ t)) := by
   refine ⟨fun N h G _ c => IsZGroup.of_squarefree (c.symm ▸ h), count_pq, count_pqs,
-    ?_, ?_, ?_, ?_, count_sum, fun t c _ => subgroups_of_power t c⟩
+    ?_, ?_, ?_, ?_, count_sum, fun t c _ => subgroups_of_power t c, split_H⟩
   · exact count_pqs 2 3 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   · exact count_pqs 2 3 7 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   · exact count_pqs 3 7 13 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)

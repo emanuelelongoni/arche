@@ -404,9 +404,10 @@ theorem maschke12 :
 /-- x.grp.extensions.representations-and-maschke.13.solution -/
 theorem maschke13 (G : Type*) [Group G] [Finite G] (A : Subgroup G) (hA : ∀ a b : A, a * b = b * a)
     (V : Type*) [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ G V) [ρ.IsIrreducible] :
-    Module.finrank ℂ V ≤ A.index := by
+    FiniteDimensional ℂ V ∧ Module.finrank ℂ V ≤ A.index := by
   have := nontriv ρ
   have := fin_of_irred ρ
+  refine ⟨this, ?_⟩
   have comm : ∀ a b : A, (ρ.comp A.subtype) a ∘ₗ (ρ.comp A.subtype) b
       = (ρ.comp A.subtype) b ∘ₗ (ρ.comp A.subtype) a := by
     intro a b
@@ -799,7 +800,7 @@ lemma not_faithful (V : Type*) [AddCommGroup V] [Module ℂ V] (ρ : Representat
 theorem maschke16 :
     (Nat.card E18 = 18 ∧ Function.Injective maps ∧
       (∀ g : E18, ∀ x, maps g x = (if g.2 = 0 then x else -x) + g.1) ∧
-      IsCyclic (center E18) ∧
+      center E18 = ⊥ ∧ IsCyclic (center E18) ∧
       ∀ (V : Type) [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ E18 V),
         ρ.IsIrreducible → ¬ Function.Injective ρ) ∧
     ¬ ∀ (G : Type) [Group G] [Finite G], IsCyclic (center G) →
@@ -809,7 +810,7 @@ theorem maschke16 :
     rw [E18_center]; infer_instance
   have nf : ∀ (V : Type) [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ E18 V),
       ρ.IsIrreducible → ¬ Function.Injective ρ := fun V _ _ ρ h => not_faithful V ρ
-  refine ⟨⟨card18, ?_, fun g x => rfl, hc, nf⟩, fun h => ?_⟩
+  refine ⟨⟨card18, ?_, fun g x => rfl, E18_center, hc, nf⟩, fun h => ?_⟩
   · have : ∀ a b : E18, (∀ x : ZMod 3 × ZMod 3, sg a.2 x + a.1 = sg b.2 x + b.1) → a = b := by
       decide +kernel
     exact fun a b e => this a b fun x => congrFun (congrArg DFunLike.coe e) x

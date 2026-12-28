@@ -228,7 +228,40 @@ theorem maximal_finitely_many_conjugates :
       (∀ Q : Subgroup G, (IsPGroup p Q ∧ ∀ Q' : Subgroup G, IsPGroup p Q' → Q ≤ Q' → Q' = Q) ↔
         ∃ g : G, Q = (S : Subgroup G).map (MulAut.conj g).toMonoidHom)) ∧
     (∃ S T : Sylow 2 (DihedralGroup 0), (orbit (DihedralGroup 0) S).Infinite ∧
-      T ∉ orbit (DihedralGroup 0) S) := by
+      T ∉ orbit (DihedralGroup 0) S) ∧
+    (∀ k : ZMod 0,
+      (∀ x : DihedralGroup 0, x ∈ (refl k : Subgroup (DihedralGroup 0)) ↔
+        x = 1 ∨ x = DihedralGroup.sr k) ∧
+      (orbit (DihedralGroup 0) (refl k)).Infinite) := by
+  refine and_assoc.mp ⟨?_, ?_⟩
+  swap
+  · intro k
+    refine ⟨refl_mem k, ?_⟩
+    have conj : ∀ m : ZMod 0, (DihedralGroup.r m) • refl k = refl (k - 2 * m) := by
+      intro m
+      symm
+      apply Sylow.ext
+      refine ((refl (k - 2 * m)).maximal_isPGroup.eq_of_ge
+        ((DihedralGroup.r m) • refl k).isPGroup ?_).symm
+      intro x hx
+      rcases hx with rfl | rfl
+      · exact one_mem _
+      · refine ⟨DihedralGroup.sr k, Or.inr rfl, ?_⟩
+        show DihedralGroup.r m * DihedralGroup.sr k * (DihedralGroup.r m)⁻¹ = _
+        rw [DihedralGroup.inv_r, DihedralGroup.r_mul_sr, DihedralGroup.sr_mul_r]
+        congr 1
+        ring
+    have inj : Function.Injective fun m : ℤ => refl (k - 2 * (show ZMod 0 from m)) := by
+      intro m n h
+      have h' : DihedralGroup.sr (k - 2 * (show ZMod 0 from m)) ∈
+          (refl (k - 2 * (show ZMod 0 from n)) : Subgroup (DihedralGroup 0)) := by
+        rw [← show refl (k - 2 * (show ZMod 0 from m)) = refl (k - 2 * (show ZMod 0 from n)) from h]
+        exact Or.inr rfl
+      have e : (show ℤ from k) - 2 * m = (show ℤ from k) - 2 * n := refl_sr h'
+      omega
+    refine (Set.infinite_range_of_injective inj).mono ?_
+    rintro _ ⟨m, rfl⟩
+    exact ⟨_, conj _⟩
   constructor
   · intro G _ p _ S fin
     have fix : ∀ (T : Subgroup G), IsPGroup p T → ∀ R : orbit G S,
@@ -929,7 +962,9 @@ theorem s5_counts :
     ({x : S5 | orderOf x = 3}.ncard = 20 ∧ Nat.card (Sylow 3 S5) = 10) ∧
     ({x : S5 | x ≠ 1 ∧ ∃ k, orderOf x = 2 ^ k}.ncard = 55 ∧ Nat.card (Sylow 2 S5) = 15 ∧
       (∀ S : Sylow 2 S5, Nat.card (S : Subgroup S5) = 8) ∧ ¬ (2 ^ 3 - 1) ∣ 55 ∧
-      ∃ S T : Sylow 2 S5, S ≠ T ∧ (S : Subgroup S5) ⊓ (T : Subgroup S5) ≠ ⊥) := by
+      (∃ S T : Sylow 2 S5, S ≠ T ∧ (S : Subgroup S5) ⊓ (T : Subgroup S5) ≠ ⊥) ∧
+      (∃ S T : Sylow 2 S5, S ≠ T ∧ Nat.card ((S : Subgroup S5) ⊓ (T : Subgroup S5) : Subgroup S5) = 2) ∧
+      ∃ S T : Sylow 2 S5, S ≠ T ∧ Nat.card ((S : Subgroup S5) ⊓ (T : Subgroup S5) : Subgroup S5) = 4) := by
   have h2 : Fact (Nat.Prime 2) := ⟨by norm_num⟩
   have h3 : Fact (Nat.Prime 3) := ⟨by norm_num⟩
   have h5 : Fact (Nat.Prime 5) := ⟨by norm_num⟩
@@ -955,7 +990,34 @@ theorem s5_counts :
     omega
   refine ⟨⟨e5, nsyl (by norm_num) (by rw [cardS5]; decide) (by rw [cardS5]; decide) e5 rfl⟩,
     ⟨e3, nsyl (by norm_num) (by rw [cardS5]; decide) (by rw [cardS5]; decide) e3 rfl⟩,
-    ?_, n2, c8, by decide, ?_⟩
+    ?_, n2, c8, by decide, ?_, ?_⟩
+  rotate_left 2
+  · have key : ∀ (g : S5) (m : ℕ), g ∉ Df → (Df.filter fun x => g⁻¹ * x * g ∈ Df).card = m →
+        ∃ S T : Sylow 2 S5, S ≠ T ∧
+          Nat.card ((S : Subgroup S5) ⊓ (T : Subgroup S5) : Subgroup S5) = m := by
+      intro g m hg hm
+      refine ⟨S, g • S, fun h => ?_, ?_⟩
+      · have n : g ∈ normalizer (S : Set S5) := Sylow.smul_eq_iff_mem_normalizer.mp h.symm
+        rw [norm] at n
+        exact hg n
+      · have mem : ∀ x : S5, x ∈ (S : Subgroup S5) ⊓ ((g • S : Sylow 2 S5) : Subgroup S5) ↔
+            x ∈ Df.filter fun x => g⁻¹ * x * g ∈ Df := by
+          intro x
+          have e : x ∈ ((g • S : Sylow 2 S5) : Subgroup S5) ↔ g⁻¹ * x * g ∈ (S : Subgroup S5) := by
+            constructor
+            · rintro ⟨y, hy, rfl⟩
+              have : g⁻¹ * (g * y * g⁻¹) * g = y := by group
+              exact this.symm ▸ hy
+            · intro hy
+              refine ⟨g⁻¹ * x * g, hy, ?_⟩
+              show g * (g⁻¹ * x * g) * g⁻¹ = x
+              group
+          rw [mem_inf, e, hS, Finset.mem_filter]
+          rfl
+        rw [← hm, ← Nat.card_eq_finsetCard]
+        exact Nat.card_congr (Equiv.subtypeEquivRight mem)
+    exact ⟨key (Equiv.swap 3 4) 2 (by decide +kernel) (by decide +kernel),
+      key (Equiv.swap 1 2) 4 (by decide +kernel) (by decide +kernel)⟩
   · have e : {x : S5 | x ≠ 1 ∧ ∃ k, orderOf x = 2 ^ k}
         = ((Finset.univ.filter fun x : S5 => x ≠ 1 ∧ x ^ 8 = 1 : Finset S5) : Set S5) := by
       ext x
@@ -996,13 +1058,17 @@ theorem s5_counts :
 /-- `x.grp.sylow.counting-elements.02.solution`. -/
 theorem counting_true_or_false :
     ((∀ (G : Type) [Group G] [Finite G], Nat.card G = 63 → Nat.card (Sylow 7 G) = 1) ∧
-      ∃ (G : Type) (_ : Group G), Nat.card G = 63 ∧ (∃ x y : G, x * y ≠ y * x) ∧
-        Nat.card (Sylow 3 G) = 7) ∧
+      (Nat.card (F × Multiplicative (ZMod 3)) = 63 ∧
+        (∃ x y : F × Multiplicative (ZMod 3), x * y ≠ y * x) ∧
+        Nat.card (Sylow 3 (F × Multiplicative (ZMod 3))) = 7)) ∧
     (Nat.card (DihedralGroup 10) = 20 ∧ Nat.card (Sylow 2 (DihedralGroup 10)) = 5 ∧
       ∀ S : Sylow 2 (DihedralGroup 10), ¬ (S : Subgroup (DihedralGroup 10)).Normal) ∧
     (∀ (G : Type u) [Group G], Nat.card G = 28 → ∃ N : Subgroup G, N.Normal ∧ Nat.card N = 7) ∧
-    (∃ (G : Type) (_ : Group G), Nat.card G = 12 ∧
-      (∃ S : Sylow 2 G, (S : Subgroup G).Normal) ∧ ∃ x y : G, x * y ≠ y * x) := by
+    (Nat.card (alternatingGroup (Fin 4)) = 12 ∧
+      (∃ S : Sylow 2 (alternatingGroup (Fin 4)),
+        (S : Subgroup (alternatingGroup (Fin 4))).Normal ∧
+        ∀ g, g ∈ (S : Subgroup (alternatingGroup (Fin 4))) ↔ g * g = 1) ∧
+      ∃ x y : alternatingGroup (Fin 4), x * y ≠ y * x) := by
   have h2 : Fact (Nat.Prime 2) := ⟨by norm_num⟩
   have h3 : Fact (Nat.Prime 3) := ⟨by norm_num⟩
   have h7 : Fact (Nat.Prime 7) := ⟨by norm_num⟩
@@ -1020,7 +1086,7 @@ theorem counting_true_or_false :
     have pos : 0 < Nat.card (Sylow 7 G) := Nat.card_pos
     unfold Nat.ModEq at m
     interval_cases h : Nat.card (Sylow 7 G) <;> omega
-  · refine ⟨F × Multiplicative (ZMod 3), inferInstance, ?_, ?_, ?_⟩
+  · refine ⟨?_, ?_, ?_⟩
     · rw [Nat.card_prod, card_F]
       simp
     · refine ⟨(s0, 1), (tr, 1), fun h => ?_⟩
@@ -1091,7 +1157,7 @@ theorem counting_true_or_false :
       rw [cK, ← T.card_eq_multiplicity,
         syl_card (n := 2) (m := 3) (by rw [A4]; rfl) (by decide) T]
       rfl
-    exact ⟨_, inferInstance, A4, ⟨Sylow.ofCard K c, normal⟩, by decide +kernel⟩
+    exact ⟨A4, ⟨Sylow.ofCard K c, normal, fun _ => Iff.rfl⟩, by decide +kernel⟩
 
 /-! ### Counting elements, exercise 3 -/
 

@@ -490,7 +490,15 @@ theorem faithful_is_not_enough :
       (∀ z ∈ Subgroup.center G, ∀ g, ρ z ∘ₗ ρ g = ρ g ∘ₗ ρ z) ∧
       (Function.Injective ρ → (∀ z ∈ Subgroup.center G, ∃ c : ℂ, ρ z = c • LinearMap.id) →
         IsCyclic (Subgroup.center G)) ∧
-      (Function.Injective ρ → IsIrreducible ρ → IsCyclic (Subgroup.center G))) ∧
+      (Function.Injective ρ → IsIrreducible ρ → IsCyclic (Subgroup.center G)) ∧
+      ((∀ z ∈ Subgroup.center G, ∃ c : ℂ, ρ z = c • LinearMap.id) →
+        ∃ lam : Subgroup.center G → ℂˣ, ∀ z : Subgroup.center G,
+          ρ z = (lam z : ℂ) • LinearMap.id) ∧
+      (∀ lam : Subgroup.center G → ℂˣ,
+        (∀ z : Subgroup.center G, ρ z = (lam z : ℂ) • LinearMap.id) →
+        (∀ z z', lam (z * z') = lam z * lam z') ∧
+          (Function.Injective ρ → Function.Injective lam)) ∧
+      (∀ lam : Subgroup.center G →* ℂˣ, Function.Injective lam → IsCyclic (Subgroup.center G))) ∧
     (∀ (G : Type) [Group G] [Finite G], ¬ IsCyclic (Subgroup.center G) →
       ∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V) (_ : FiniteDimensional ℂ V)
         (_ : Nontrivial V) (ρ : Representation ℂ G V), Function.Injective ρ) := by
@@ -523,8 +531,33 @@ theorem faithful_is_not_enough :
     rw [o] at this
     omega
   · intro G V _ _ _ _ _ _ ρ
-    refine ⟨fun z hz g => step_one ρ z hz g, cyclic_of_scalars ρ, fun faithful irr => ?_⟩
-    exact cyclic_of_scalars ρ faithful fun z hz => scalar_of_irreducible ρ z hz
+    have inj : Function.Injective fun c : ℂ => c • (LinearMap.id : V →ₗ[ℂ] V) := by
+      intro a b e
+      obtain ⟨v, hv⟩ := exists_ne (0 : V)
+      exact smul_left_injective ℂ hv (LinearMap.congr_fun e v)
+    refine ⟨fun z hz g => step_one ρ z hz g, cyclic_of_scalars ρ, fun faithful irr => ?_,
+      ?_, ?_, ?_⟩
+    · exact cyclic_of_scalars ρ faithful fun z hz => scalar_of_irreducible ρ z hz
+    · intro h
+      choose c hc using fun z : Subgroup.center G => h z z.2
+      have ne : ∀ z, c z ≠ 0 := by
+        intro z h0
+        obtain ⟨v, hv⟩ := exists_ne (0 : V)
+        have e : ρ (z : G) v = 0 := by rw [hc z, h0, zero_smul]; rfl
+        have := congrArg (ρ (z : G)⁻¹) e
+        rw [map_zero, ← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one] at this
+        exact hv this
+      exact ⟨fun z => Units.mk0 (c z) (ne z), hc⟩
+    · intro lam h
+      refine ⟨fun z z' => Units.ext (inj ?_), fun faithful z z' e => ?_⟩
+      · show (lam (z * z') : ℂ) • LinearMap.id = ((lam z : ℂ) * (lam z' : ℂ)) • LinearMap.id
+        rw [← h, Subgroup.coe_mul, map_mul, h, h]
+        refine LinearMap.ext fun v => ?_
+        simp [smul_smul, mul_comm]
+      · exact Subtype.ext (faithful (by rw [h z, h z', e]))
+    · intro lam h
+      exact isCyclic_of_injective_ringHom ((Units.coeHom ℂ).comp lam)
+        (Units.val_injective.comp h)
   · intro G _ _ _
     classical
     have := Fintype.ofFinite G

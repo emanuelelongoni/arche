@@ -1071,6 +1071,36 @@ lemma sign_principal (v : Z1 ℤˣ ℤ) : v ∈ B1 ℤˣ ℤ ↔ (2 : ℤ) ∣ v
     rw [sign_smul, ha]
     omega
 
+lemma sign_splits {G : Type*} [Group G] (S : GroupExtension (Multiplicative ℤ) G ℤˣ) [Acts S] :
+    Nonempty S.Splitting := by
+  obtain ⟨u, hu⟩ := S.rightHom_surjective (-1)
+  have h2 : u ^ 2 ∈ S.inl.range := by
+    rw [S.range_inl_eq_ker_rightHom, MonoidHom.mem_ker, map_pow, hu]
+    decide
+  obtain ⟨a, ha⟩ := h2
+  have inv : u * inc S (toAdd a) * u⁻¹ = inc S ((-1 : ℤˣ) • toAdd a) := by
+    rw [← hu]
+    exact Acts.conj u (toAdd a)
+  have ha' : inc S (toAdd a) = u ^ 2 := ha
+  have comm : u * u ^ 2 * u⁻¹ = u ^ 2 := by group
+  rw [sign_smul, ha', comm, ← ha'] at inv
+  have z : toAdd a = -toAdd a := congrArg toAdd (S.inl_injective inv)
+  have a1 : a = 1 := toAdd.injective (show toAdd a = 0 by omega)
+  have sq : u ^ 2 = 1 := by rw [← ha, a1, map_one]
+  have ord : orderOf u ∣ orderOf (-1 : ℤˣ) := by
+    have : orderOf (-1 : ℤˣ) = 2 := by
+      have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+      exact orderOf_eq_prime (by decide) (by decide)
+    rw [this]
+    exact orderOf_dvd_of_pow_eq_one sq
+  let f : ℤˣ →* G := monoidHomOfForallMemZpowers sign_gen ord
+  have fg : f (-1) = u := monoidHomOfForallMemZpowers_apply_gen sign_gen ord
+  refine ⟨{ f with rightInverse_rightHom := fun x => ?_ }⟩
+  change S.rightHom (f x) = x
+  rcases Int.units_eq_one_or x with rfl | rfl
+  · rw [map_one, map_one]
+  · rw [fg, hu]
+
 theorem ex11_integers :
     Nonempty (H1 ℤˣ ℤ ≃+ ZMod 2) ∧ (∀ h : H2 ℤˣ ℤ, h = 0) ∧
     Nonempty (SD ℤˣ ℤ ≃* DihedralGroup 0) ∧
@@ -1079,7 +1109,11 @@ theorem ex11_integers :
     (∀ (k k' : ℤ) (K K' : Subgroup (SD ℤˣ ℤ)),
       (∀ g, g ∈ K ↔ g = 1 ∨ g = ⟨ofAdd k, -1⟩) →
       (∀ g, g ∈ K' ↔ g = 1 ∨ g = ⟨ofAdd k', -1⟩) →
-      (K = K' ↔ k = k') ∧ ((∃ g, cj g K = K') ↔ (2 : ℤ) ∣ k' - k)) := by
+      (K = K' ↔ k = k') ∧ ((∃ g, cj g K = K') ↔ (2 : ℤ) ∣ k' - k)) ∧
+    (∀ k : ℤ, ∃ K : Subgroup (SD ℤˣ ℤ), (ext ℤˣ ℤ).inl.range.IsComplement' K ∧
+      ∀ g, g ∈ K ↔ g = 1 ∨ g = ⟨ofAdd k, -1⟩) ∧
+    (∀ (G : Type) [Group G] (S : GroupExtension (Multiplicative ℤ) G ℤˣ) [Acts S],
+      Nonempty S.Splitting) := by
   have mem : ∀ (k : ℤ) (g : SD ℤˣ ℤ), g ∈ (graphs ℤˣ ℤ (signDer k)).val ↔
       g = 1 ∨ g = ⟨ofAdd k, -1⟩ := by
     intro k g
@@ -1101,7 +1135,8 @@ theorem ex11_integers :
     intro k K h
     ext g
     rw [h, mem]
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, fun k => ⟨(graphs ℤˣ ℤ (signDer k)).val,
+    (graphs ℤˣ ℤ (signDer k)).2, mem k⟩, fun G _ S _ => sign_splits S⟩
   · let f : Z1 ℤˣ ℤ →+ ZMod 2 :=
       { toFun := fun d => ((d.val (-1) : ℤ) : ZMod 2)
         map_zero' := Int.cast_zero
@@ -1568,7 +1603,11 @@ theorem ex11 :
       (∀ (k k' : ℤ) (K K' : Subgroup (SD ℤˣ ℤ)),
         (∀ g, g ∈ K ↔ g = 1 ∨ g = ⟨ofAdd k, -1⟩) →
         (∀ g, g ∈ K' ↔ g = 1 ∨ g = ⟨ofAdd k', -1⟩) →
-        (K = K' ↔ k = k') ∧ ((∃ g, cj g K = K') ↔ (2 : ℤ) ∣ k' - k))) ∧
+        (K = K' ↔ k = k') ∧ ((∃ g, cj g K = K') ↔ (2 : ℤ) ∣ k' - k)) ∧
+      (∀ k : ℤ, ∃ K : Subgroup (SD ℤˣ ℤ), (ext ℤˣ ℤ).inl.range.IsComplement' K ∧
+        ∀ g, g ∈ K ↔ g = 1 ∨ g = ⟨ofAdd k, -1⟩) ∧
+      (∀ (G : Type) [Group G] (S : GroupExtension (Multiplicative ℤ) G ℤˣ) [Acts S],
+        Nonempty S.Splitting)) ∧
     (Nat.card W = 9 ∧
       Nat.card (Z1 S3 W) = 9 ∧ Nat.card (B1 S3 W) = 3 ∧ Nat.card (H1 S3 W) = 3 ∧
       Nat.card {w : W // ∀ x : S3, x • w = w} = 3 ∧

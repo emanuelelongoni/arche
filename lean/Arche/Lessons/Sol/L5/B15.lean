@@ -587,6 +587,15 @@ def d12ToD6 : DihedralGroup 12 →* DihedralGroup 6 where
   map_one' := by decide
   map_mul' := by decide
 
+lemma d12iso : Nonempty (DihedralGroup 12 ⧸ center (DihedralGroup 12) ≃* DihedralGroup 6) := by
+  have hk : d12ToD6.ker = center (DihedralGroup 12) := by
+    ext x
+    rw [MonoidHom.mem_ker, mem_center_iff]
+    revert x; decide
+  have hs : Function.Surjective d12ToD6 := by unfold Function.Surjective; decide
+  exact ⟨(QuotientGroup.quotientMulEquivOfEq hk.symm).trans
+    (QuotientGroup.quotientKerEquivOfSurjective _ hs)⟩
+
 /-- x.grp.extensions.mixed-sheet.14.solution -/
 theorem ms14 :
     Nonempty (MonoidAlgebra ℂ (DihedralGroup 6) ≃ₐ[ℂ]
@@ -598,6 +607,8 @@ theorem ms14 :
         (M g).trace.im = 0 ∧ (M g).trace ≠ Complex.I) ∧
     (∃ (G : Type) (_ : Group G) (_ : Finite G),
       Nonempty (G ⧸ center G ≃* DihedralGroup 6)) ∧
+    ((center (DihedralGroup 12) : Set (DihedralGroup 12)) = {1, DihedralGroup.r 6} ∧
+      Nonempty (DihedralGroup 12 ⧸ center (DihedralGroup 12) ≃* DihedralGroup 6)) ∧
     ¬ ∃ (G : Type u) (_ : Group G), Nonempty (G ⧸ center G ≃* QuaternionGroup 3) := by
   obtain ⟨w, hw⟩ := IsAlgClosed.exists_pow_nat_eq (-3 : ℂ) (n := 2) (by norm_num)
   set z : ℂ := (1 + w) / 2 with hzdef
@@ -626,7 +637,7 @@ theorem ms14 :
   have n : ((-0 : ZMod 6) = 0) ∧ ((-1 : ZMod 6) = 5) ∧ ((-2 : ZMod 6) = 4) ∧
       ((-3 : ZMod 6) = 3) ∧ ((-4 : ZMod 6) = 2) ∧ ((-5 : ZMod 6) = 1) := by decide
   obtain ⟨n0, n1, n2, n3, n4, n5⟩ := n
-  refine ⟨?_, ?_, ⟨?_, ?_⟩, ?_, ?_⟩
+  refine ⟨?_, ?_, ⟨?_, ?_⟩, ?_, ?_, ?_⟩
   · refine wedderburn (by rw [DihedralGroup.card])
       ![chiD 1 1 one6 o1 o1, chiD 1 (-1) one6 o1 m1, chiD (-1) 1 neg6 m1 o1,
         chiD (-1) (-1) neg6 m1 m1] ![rhoD z z6, rhoD (z ^ 2) zz] ?_
@@ -704,14 +715,11 @@ theorem ms14 :
     refine ⟨h, fun e => ?_⟩
     rw [e, Complex.I_im] at h
     exact one_ne_zero h
-  · refine ⟨DihedralGroup 12, inferInstance, inferInstance, ?_⟩
-    have hk : d12ToD6.ker = center (DihedralGroup 12) := by
-      ext x
-      rw [MonoidHom.mem_ker, mem_center_iff]
-      revert x; decide
-    have hs : Function.Surjective d12ToD6 := by unfold Function.Surjective; decide
-    exact ⟨(QuotientGroup.quotientMulEquivOfEq hk.symm).trans
-      (QuotientGroup.quotientKerEquivOfSurjective _ hs)⟩
+  · exact ⟨DihedralGroup 12, inferInstance, inferInstance, d12iso⟩
+  · refine ⟨?_, d12iso⟩
+    ext x
+    rw [SetLike.mem_coe, mem_center_iff, Set.mem_insert_iff, Set.mem_singleton_iff]
+    revert x; decide
   · rintro ⟨G, _, ⟨e⟩⟩
     let π : G →* QuaternionGroup 3 := e.toMonoidHom.comp (QuotientGroup.mk' (center G))
     have πs : Function.Surjective π := e.surjective.comp (QuotientGroup.mk'_surjective _)

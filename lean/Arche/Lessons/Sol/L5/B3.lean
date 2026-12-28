@@ -15,8 +15,10 @@ theorem central_square {G : Type*} [Group G] :
     (∀ g h : G, Commute ⁅h, g⁆ g →
       (g * h) ^ 2 = g * (h * g) * h ∧ g * (h * g) * h = g * (⁅h, g⁆ * g * h) * h ∧
       g * (⁅h, g⁆ * g * h) * h = ⁅h, g⁆ * g ^ 2 * h ^ 2) ∧
-    (commutator G ≤ center G → ∀ g h : G, Commute ⁅h, g⁆ g) := by
-  constructor
+    (commutator G ≤ center G → ∀ g h : G, Commute ⁅h, g⁆ g) ∧
+    (∀ (Q : Type*) [CommGroup Q] (π : G →* Q), π.ker ≤ center G →
+      ∀ g h : G, ⁅h, g⁆ ∈ center G ∧ Commute ⁅h, g⁆ g) := by
+  refine ⟨?_, ?_, ?_⟩
   · intro g h hc
     refine ⟨by rw [pow_two]; group, by rw [commutatorElement_def]; group, ?_⟩
     have e : g * ⁅h, g⁆ = ⁅h, g⁆ * g := hc.eq.symm
@@ -26,6 +28,11 @@ theorem central_square {G : Type*} [Group G] :
     have : ⁅h, g⁆ ∈ center G :=
       hZ (commutator_mem_commutator (mem_top h) (mem_top g))
     exact (mem_center_iff.mp this g).symm
+  · intro Q _ π hπ g h
+    have : ⁅h, g⁆ ∈ center G := hπ (by
+      rw [MonoidHom.mem_ker, map_commutatorElement, commutatorElement_eq_one_iff_mul_comm,
+        mul_comm])
+    exact ⟨this, (mem_center_iff.mp this g).symm⟩
 
 /-- A finite group with a Sylow subgroup of prime order squared or less is commutative on it. -/
 lemma sylow_comm_of_le_two {G : Type*} [Group G] {p n : ℕ} [Fact p.Prime] {P : Subgroup G}
@@ -1341,7 +1348,11 @@ theorem ex16 :
         (commutator (normalizer (P : Set G))).index.factorization p ∧
       (normalizer (P : Set G) ≤ centralizer (P : Set G) →
         (P : Subgroup G) ⊓ commutator G = ⊥)) ∧
-    (⁅normalizer (V2 : Set A5), normalizer (V2 : Set A5)⁆ = V2 ∧ commutator A5 = ⊤) := by
+    (⁅normalizer (V2 : Set A5), normalizer (V2 : Set A5)⁆ = V2 ∧ commutator A5 = ⊤) ∧
+    ((∃ P : Sylow 2 A5, (P : Subgroup A5) = V2) ∧
+      Nonempty (A4 ≃* normalizer (V2 : Set A5)) ∧
+      V2 ⊓ commutator A5 = V2 ∧
+      V2 ⊓ ⁅normalizer (V2 : Set A5), normalizer (V2 : Set A5)⁆ = V2) := by
   have main : ∀ (G : Type _) [Group G] [Finite G] (p : ℕ) [Fact p.Prime] (P : Sylow p G),
       IsMulCommutative (P : Subgroup G) →
       (P : Subgroup G) ⊓ commutator G =
@@ -1374,6 +1385,19 @@ theorem ex16 :
     change Nat.card ((P : Subgroup G).map f) = _ at h
     rw [← index_eq_card (commutator G)] at h
     rw [← h, ← relIndex_ker, QuotientGroup.ker_mk']
+  suffices h : (∀ (G : Type _) [Group G] [Finite G] (p : ℕ) [Fact p.Prime] (P : Sylow p G),
+      IsMulCommutative (P : Subgroup G) →
+      (P : Subgroup G) ⊓ commutator G =
+        (P : Subgroup G) ⊓ ⁅normalizer (P : Set G), normalizer (P : Set G)⁆ ∧
+      (commutator G).index.factorization p =
+        (commutator (normalizer (P : Set G))).index.factorization p ∧
+      (normalizer (P : Set G) ≤ centralizer (P : Set G) →
+        (P : Subgroup G) ⊓ commutator G = ⊥)) ∧
+      (⁅normalizer (V2 : Set A5), normalizer (V2 : Set A5)⁆ = V2 ∧ commutator A5 = ⊤) by
+    refine ⟨h.1, h.2, sylow_of_card (p := 2) (n := 2) (m := 15) V2 V2_card (by norm_num)
+      (by norm_num), A4_copy, ?_, ?_⟩
+    · rw [h.2.2, inf_top_eq]
+    · rw [h.2.1, inf_idem]
   refine ⟨fun G _ _ p _ P hab => ?_, ?_, ?_⟩
   · have h1 := main G p P hab
     refine ⟨h1, ?_, ?_⟩

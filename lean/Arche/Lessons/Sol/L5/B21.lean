@@ -401,8 +401,9 @@ lemma rat_meet (H K : AddSubgroup ℚ) (hH : H ≠ ⊥) (hK : K ≠ ⊥) : H ⊓
     rwa [e] at this
 
 lemma split04a (n : ℕ) (hn : 2 ≤ n) :
-    (∃ s : ℤˣ →* Equiv.Perm (Fin n), ∀ u, Equiv.Perm.sign (s u) = u) ∧
-    ∃ t : Equiv.Perm (Fin n), Equiv.Perm.sign t = -1 ∧ orderOf t = 2 ∧
+    let t : Equiv.Perm (Fin n) := Equiv.swap ⟨0, by omega⟩ ⟨1, by omega⟩
+    (∃ s : ℤˣ →* Equiv.Perm (Fin n), s 1 = 1 ∧ s (-1) = t ∧ ∀ u, Equiv.Perm.sign (s u) = u) ∧
+    Equiv.Perm.sign t = -1 ∧ orderOf t = 2 ∧
       Subgroup.IsComplement' (alternatingGroup (Fin n)) (Subgroup.zpowers t) := by
   have h01 : (⟨0, by omega⟩ : Fin n) ≠ ⟨1, by omega⟩ := by simp
   set t : Equiv.Perm (Fin n) := Equiv.swap ⟨0, by omega⟩ ⟨1, by omega⟩ with ht
@@ -418,7 +419,8 @@ lemma split04a (n : ℕ) (hn : 2 ≤ n) :
       map_one' := by simp
       map_mul' := fun a b => by
         rcases hu a with rfl | rfl <;> rcases hu b with rfl | rfl <;> simp [hne, htt] }
-  refine ⟨⟨s, fun u => ?_⟩, t, hsign, orderOf_eq_prime (by rw [sq, htt]) ht1, ?_⟩
+  refine ⟨⟨s, map_one s, by simp [s, hne], fun u => ?_⟩, hsign,
+    orderOf_eq_prime (by rw [sq, htt]) ht1, ?_⟩
   · rcases hu u with rfl | rfl
     · simp [s]
     · simp [s, hne, hsign]
@@ -446,6 +448,8 @@ lemma split04a (n : ℕ) (hn : 2 ≤ n) :
 
 lemma split04b (F : Type*) [Field F] (n : ℕ) (hn : 1 ≤ n) :
     ∃ d : Fˣ →* Matrix.GeneralLinearGroup (Fin n) F,
+      (∀ a, (d a : Matrix (Fin n) (Fin n) F) =
+        Matrix.diagonal (Pi.mulSingle (⟨0, by omega⟩ : Fin n) (a : F))) ∧
       (∀ a, Matrix.GeneralLinearGroup.det (d a) = a) ∧
       ∃ φ : Fˣ →* MulAut (Matrix.SpecialLinearGroup (Fin n) F),
         Nonempty (Matrix.SpecialLinearGroup (Fin n) F ⋊[φ] Fˣ ≃*
@@ -460,7 +464,7 @@ lemma split04b (F : Type*) [Field F] (n : ℕ) (hn : 1 ≤ n) :
     show (Matrix.diagonal (Pi.mulSingle i₀ (a : F))).det = (a : F)
     rw [Matrix.det_diagonal, Finset.prod_pi_mulSingle']
     simp
-  refine ⟨d, hd, ?_⟩
+  refine ⟨d, fun a => rfl, hd, ?_⟩
   let ι : Matrix.SpecialLinearGroup (Fin n) F →* Matrix.GeneralLinearGroup (Fin n) F :=
     Matrix.SpecialLinearGroup.toGL
   have hι : Function.Injective ι := Matrix.SpecialLinearGroup.toGL_injective
@@ -514,12 +518,15 @@ lemma split04b (F : Type*) [Field F] (n : ℕ) (hn : 1 ≤ n) :
 
 /-- `x.grp.extensions.split-extensions.04.solution` -/
 theorem split04 :
-    (∀ n : ℕ, 2 ≤ n →
-      (∃ s : ℤˣ →* Equiv.Perm (Fin n), ∀ u, Equiv.Perm.sign (s u) = u) ∧
-      ∃ t : Equiv.Perm (Fin n), Equiv.Perm.sign t = -1 ∧ orderOf t = 2 ∧
+    (∀ (n : ℕ) (hn : 2 ≤ n),
+      let t : Equiv.Perm (Fin n) := Equiv.swap ⟨0, by omega⟩ ⟨1, by omega⟩
+      (∃ s : ℤˣ →* Equiv.Perm (Fin n), s 1 = 1 ∧ s (-1) = t ∧ ∀ u, Equiv.Perm.sign (s u) = u) ∧
+      Equiv.Perm.sign t = -1 ∧ orderOf t = 2 ∧
         Subgroup.IsComplement' (alternatingGroup (Fin n)) (Subgroup.zpowers t)) ∧
-    (∀ (F : Type*) [Field F] (n : ℕ), 1 ≤ n →
+    (∀ (F : Type*) [Field F] (n : ℕ) (hn : 1 ≤ n),
       ∃ d : Fˣ →* Matrix.GeneralLinearGroup (Fin n) F,
+        (∀ a, (d a : Matrix (Fin n) (Fin n) F) =
+          Matrix.diagonal (Pi.mulSingle (⟨0, by omega⟩ : Fin n) (a : F))) ∧
         (∀ a, Matrix.GeneralLinearGroup.det (d a) = a) ∧
         ∃ φ : Fˣ →* MulAut (Matrix.SpecialLinearGroup (Fin n) F),
           Nonempty (Matrix.SpecialLinearGroup (Fin n) F ⋊[φ] Fˣ ≃*
@@ -534,8 +541,12 @@ theorem split04 :
       ¬ ∃ s : ℤ ⧸ AddSubgroup.zmultiples (n : ℤ) →+ ℤ,
         ∀ q, (s q : ℤ ⧸ AddSubgroup.zmultiples (n : ℤ)) = q) ∧
     (∀ H K : AddSubgroup ℚ, H ≠ ⊥ → K ≠ ⊥ → H ⊓ K ≠ ⊥) ∧
-    (∀ H K : AddSubgroup ℤ, H ≠ ⊥ → K ≠ ⊥ → H ⊓ K ≠ ⊥) := by
-  refine ⟨split04a, fun F _ n hn => split04b F n hn, ?_, ?_, rat_meet, int_meet⟩
+    (∀ H K : AddSubgroup ℤ, H ≠ ⊥ → K ≠ ⊥ → H ⊓ K ≠ ⊥) ∧
+    (∀ H : AddSubgroup ℚ, H ≠ ⊥ → H ≠ ⊤ → ¬ ∃ K : AddSubgroup ℚ, H ⊓ K = ⊥ ∧ H ⊔ K = ⊤) ∧
+    (∀ H : AddSubgroup ℤ, H ≠ ⊥ → H ≠ ⊤ → ¬ ∃ K : AddSubgroup ℤ, H ⊓ K = ⊥ ∧ H ⊔ K = ⊤) := by
+  refine ⟨split04a, fun F _ n hn => split04b F n hn, ?_, ?_, rat_meet, int_meet,
+    fun H h1 h2 => (not_splits_of_meet H h1 h2 rat_meet).1,
+    fun H h1 h2 => (not_splits_of_meet H h1 h2 int_meet).1⟩
   · refine not_splits_of_meet _ (ne_bot_of_mem (AddSubgroup.mem_zmultiples (1 : ℚ)) one_ne_zero)
       (fun h => ?_) rat_meet
     have : (1 / 2 : ℚ) ∈ AddSubgroup.zmultiples (1 : ℚ) := h ▸ AddSubgroup.mem_top _
@@ -657,11 +668,7 @@ def K02 : Subgroup C42 where
     show -a.toAdd.1 = 0
     rw [ha, neg_zero]
 
-lemma split05d :
-    Subgroup.IsComplement' N40 K02 ∧
-    ∃ H : Subgroup C42, IsCyclic H ∧ Nat.card H = 4 ∧
-      ¬ ∃ L : Subgroup H, Subgroup.IsComplement' ((N40 ⊓ H).subgroupOf H) L := by
-  constructor
+lemma split05d : Subgroup.IsComplement' N40 K02 := by
   · apply Subgroup.isComplement'_of_disjoint_and_mul_eq_univ
     · rw [Subgroup.disjoint_def]
       intro x (hx : x.toAdd.2 = 0) (hy : x.toAdd.1 = 0)
@@ -673,11 +680,15 @@ lemma split05d :
       apply Multiplicative.toAdd.injective
       show (g.toAdd.1, (0 : ZMod 2)) + (0, g.toAdd.2) = g.toAdd
       ext <;> simp
+
+lemma split05e :
+    ¬ ∃ L : Subgroup (Subgroup.zpowers (Multiplicative.ofAdd (1, 1) : C42)),
+      Subgroup.IsComplement' ((N40 ⊓ Subgroup.zpowers (Multiplicative.ofAdd (1, 1))).subgroupOf
+        (Subgroup.zpowers (Multiplicative.ofAdd (1, 1)))) L := by
   · set h : C42 := Multiplicative.ofAdd (1, 1) with hh
     have ho : orderOf h = 4 := by
       rw [orderOf_eq_iff (by norm_num)]
       exact ⟨by decide, by decide⟩
-    refine ⟨Subgroup.zpowers h, inferInstance, by rw [Nat.card_zpowers, ho], ?_⟩
     rintro ⟨L, hL⟩
     let H : Subgroup C42 := Subgroup.zpowers h
     let g : H := ⟨h, Subgroup.mem_zpowers h⟩
@@ -741,17 +752,80 @@ theorem split05 :
       Subgroup.IsComplement' (N.map (QuotientGroup.mk' M)) (K.map (QuotientGroup.mk' M))) ∧
     (∀ (G : Type*) [Group G] (N K K' : Subgroup G) [N.Normal],
       Subgroup.IsComplement' N K → Subgroup.IsComplement' N K' → Nonempty (K ≃* K')) ∧
-    (∃ N K K' : Subgroup (Multiplicative (ZMod 2 × ZMod 2)),
+    (let N := Subgroup.zpowers (Multiplicative.ofAdd ((1, 0) : ZMod 2 × ZMod 2))
+      let K := Subgroup.zpowers (Multiplicative.ofAdd ((0, 1) : ZMod 2 × ZMod 2))
+      let K' := Subgroup.zpowers (Multiplicative.ofAdd ((1, 1) : ZMod 2 × ZMod 2))
       N.Normal ∧ Subgroup.IsComplement' N K ∧ Subgroup.IsComplement' N K' ∧
       ¬ ∃ g, K.map (MulAut.conj g).toMonoidHom = K') ∧
-    (∃ N K H : Subgroup C42, N.Normal ∧ Subgroup.IsComplement' N K ∧ IsCyclic H ∧
-      Nat.card H = 4 ∧
+    (let N : Subgroup C42 := Subgroup.zpowers (Multiplicative.ofAdd (1, 0))
+      let K : Subgroup C42 := Subgroup.zpowers (Multiplicative.ofAdd (0, 1))
+      let H : Subgroup C42 := Subgroup.zpowers (Multiplicative.ofAdd (1, 1))
+      N.Normal ∧ Subgroup.IsComplement' N K ∧ IsCyclic H ∧ Nat.card H = 4 ∧
+      (∀ g : C42, g ∈ N ⊓ H ↔ g = 1 ∨ g = Multiplicative.ofAdd (2, 0)) ∧
+      Nat.card (N ⊓ H : Subgroup C42) = 2 ∧
       ¬ ∃ L : Subgroup H, Subgroup.IsComplement' ((N ⊓ H).subgroupOf H) L) := by
   refine ⟨fun G _ N K M _ _ => split05a N K M, fun G _ N K K' _ => split05b N K K', ?_, ?_⟩
-  · obtain ⟨h1, h2, h3⟩ := split05c
-    exact ⟨_, _, _, inferInstance, h1, h2, h3⟩
-  · obtain ⟨h1, H, h2, h3, h4⟩ := split05d
-    exact ⟨N40, K02, H, inferInstance, h1, h2, h3, h4⟩
+  · intro N K K'
+    exact ⟨inferInstance, split05c⟩
+  · intro N K H
+    have hN : N = N40 := by
+      ext g
+      constructor
+      · rintro ⟨k, rfl⟩
+        show (k • ((1, 0) : ZMod 4 × ZMod 2)).2 = 0
+        simp
+      · intro (hg : g.toAdd.2 = 0)
+        refine ⟨(g.toAdd.1.val : ℤ), Multiplicative.toAdd.injective ?_⟩
+        show ((g.toAdd.1.val : ℤ)) • ((1, 0) : ZMod 4 × ZMod 2) = g.toAdd
+        ext <;> simp [hg]
+    have hK : K = K02 := by
+      ext g
+      constructor
+      · rintro ⟨k, rfl⟩
+        show (k • ((0, 1) : ZMod 4 × ZMod 2)).1 = 0
+        simp
+      · intro (hg : g.toAdd.1 = 0)
+        refine ⟨(g.toAdd.2.val : ℤ), Multiplicative.toAdd.injective ?_⟩
+        show ((g.toAdd.2.val : ℤ)) • ((0, 1) : ZMod 4 × ZMod 2) = g.toAdd
+        ext <;> simp [hg]
+    have key : ∀ g : C42, g ∈ N ⊓ H ↔ g = 1 ∨ g = Multiplicative.ofAdd (2, 0) := by
+      intro g
+      rw [Subgroup.mem_inf, hN]
+      constructor
+      · rintro ⟨h2, ⟨k, rfl⟩⟩
+        change (k • ((1, 1) : ZMod 4 × ZMod 2)).2 = 0 at h2
+        have hk : (k : ZMod 2) = 0 := by simpa using h2
+        obtain ⟨m, rfl⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd k 2).1 hk
+        have hz : Multiplicative.ofAdd ((1, 1) : ZMod 4 × ZMod 2) ^ (((2 : ℕ) : ℤ) * m)
+            = Multiplicative.ofAdd ((2, 0) : ZMod 4 × ZMod 2) ^ m := by
+          rw [zpow_mul, zpow_natCast]; rfl
+        change Multiplicative.ofAdd ((1, 1) : ZMod 4 × ZMod 2) ^ (((2 : ℕ) : ℤ) * m) = 1 ∨
+          Multiplicative.ofAdd ((1, 1) : ZMod 4 × ZMod 2) ^ (((2 : ℕ) : ℤ) * m)
+            = Multiplicative.ofAdd (2, 0)
+        rw [hz]
+        have h4 : Multiplicative.ofAdd ((2, 0) : ZMod 4 × ZMod 2) ^ (2 : ℤ) = 1 := by
+          rw [zpow_two]; decide
+        rcases Int.even_or_odd' m with ⟨j, rfl | rfl⟩
+        · left; rw [zpow_mul, h4, one_zpow]
+        · right; rw [zpow_add, zpow_mul, h4, one_zpow, one_mul, zpow_one]
+      · rintro (rfl | rfl)
+        · exact ⟨one_mem _, one_mem _⟩
+        · refine ⟨(rfl : (0 : ZMod 2) = 0), ⟨2, ?_⟩⟩
+          show Multiplicative.ofAdd ((1, 1) : ZMod 4 × ZMod 2) ^ (2 : ℤ) = _
+          rw [zpow_two]; decide
+    have hcard : Nat.card (N ⊓ H : Subgroup C42) = 2 := by
+      have hs : ((N ⊓ H : Subgroup C42) : Set C42) = {1, Multiplicative.ofAdd (2, 0)} := by
+        ext g; exact key g
+      rw [← SetLike.coe_sort_coe, Nat.card_coe_set_eq, hs]
+      exact Set.ncard_pair (by decide)
+    have h1 := split05d
+    have ho : orderOf (Multiplicative.ofAdd ((1, 1) : ZMod 4 × ZMod 2)) = 4 := by
+      rw [orderOf_eq_iff (by norm_num)]
+      exact ⟨by decide, by decide⟩
+    refine ⟨inferInstance, by rw [hN, hK]; exact h1, inferInstance,
+      by rw [Nat.card_zpowers, ho], key, hcard, ?_⟩
+    rw [hN]
+    exact split05e
 
 /-! ### Exercise 6: `SL₂(F₃)` -/
 
@@ -1627,9 +1701,17 @@ lemma comms_eq_of (h : Nat.card (comms d) = 2 ^ (d * (d - 1) / 2)) :
   rw [← Nat.card_coe_set_eq, ← Nat.card_coe_set_eq, h]
   exact card_commutator.le
 
+/-- The element `(0, e₁₂ + e₃₄)` of `G_d`, for `d ≥ 4` (indices start at `0`). -/
+def e12e34 (d : ℕ) (hd : 4 ≤ d) : Gd d :=
+  ⟨0, Pi.single (⟨(⟨0, by omega⟩, ⟨1, by omega⟩), Fin.mk_lt_mk.2 (by norm_num)⟩ : Pairs d) 1 +
+    Pi.single (⟨(⟨2, by omega⟩, ⟨3, by omega⟩), Fin.mk_lt_mk.2 (by norm_num)⟩ : Pairs d) 1⟩
+
 /-- For `d ≥ 4`, `e₁₂ + e₃₄` is in the derived subgroup and is not a commutator. -/
-lemma comms_ne (hd : 4 ≤ d) : comms d ≠ (commutator (Gd d) : Set (Gd d)) := by
-  intro h
+lemma e12e34_spec (hd : 4 ≤ d) :
+    e12e34 d hd ∈ commutator (Gd d) ∧ e12e34 d hd ∉ comms d := by
+  have hm : e12e34 d hd ∈ commutator (Gd d) := by
+    rw [commutator_eq_Wsub]; rfl
+  refine ⟨hm, fun hmc => ?_⟩
   have l01 : (⟨0, by omega⟩ : Fin d) < ⟨1, by omega⟩ := Fin.mk_lt_mk.2 (by norm_num)
   have l23 : (⟨2, by omega⟩ : Fin d) < ⟨3, by omega⟩ := Fin.mk_lt_mk.2 (by norm_num)
   have l02 : (⟨0, by omega⟩ : Fin d) < ⟨2, by omega⟩ := Fin.mk_lt_mk.2 (by norm_num)
@@ -1639,10 +1721,7 @@ lemma comms_ne (hd : 4 ≤ d) : comms d ≠ (commutator (Gd d) : Set (Gd d)) := 
   let p01 : Pairs d := ⟨(_, _), l01⟩
   let p23 : Pairs d := ⟨(_, _), l23⟩
   let w : W d := Pi.single p01 1 + Pi.single p23 1
-  have hm : (⟨0, w⟩ : Gd d) ∈ (commutator (Gd d) : Set (Gd d)) := by
-    rw [commutator_eq_Wsub]; rfl
-  rw [← h] at hm
-  obtain ⟨x, y, hxy⟩ := hm
+  obtain ⟨x, y, hxy⟩ := hmc
   rw [commutator_eq] at hxy
   have hw : wedge x.v y.v = w := congrArg Gd.w hxy
   have e : ∀ p : Pairs d, wedge x.v y.v p = w p := fun p => congrFun hw p
@@ -1677,6 +1756,11 @@ lemma comms_ne (hd : 4 ≤ d) : comms d ≠ (commutator (Gd d) : Set (Gd d)) := 
   rw [e01, e23, e02, e13, e03, e12] at hP
   exact absurd hP (by decide)
 
+lemma comms_ne (hd : 4 ≤ d) : comms d ≠ (commutator (Gd d) : Set (Gd d)) := by
+  intro h
+  obtain ⟨h1, h2⟩ := e12e34_spec hd
+  exact h2 (h ▸ h1)
+
 end Schur
 
 /-- `x.grp.extensions.schur-centre-finite-index.16.solution` -/
@@ -1705,6 +1789,7 @@ theorem schur16 :
     ((Subgroup.center (Gd 2)).index = 4 ∧ (Subgroup.center (Gd 3)).index = 8 ∧
       (Subgroup.center (Gd 4)).index = 16 ∧ (Subgroup.center (Gd 5)).index = 32) ∧
     (∀ d : ℕ, 2 ≤ d → (comms d = (commutator (Gd d) : Set (Gd d)) ↔ d ≤ 3)) ∧
+    (∀ (d : ℕ) (hd : 4 ≤ d), e12e34 d hd ∈ commutator (Gd d) ∧ e12e34 d hd ∉ comms d) ∧
     -- (c)
     (∀ f : ℕ → ℕ,
       (∀ (G : Type) [Group G] [(Subgroup.center G).FiniteIndex],
@@ -1730,7 +1815,7 @@ theorem schur16 :
     have := hf (Gd d)
     rwa [card_commutator, index_center hd] at this
   refine ⟨?_, grow, fun d v v' h => ?_, fun d v v' u u' h h' => wedge_eq_iff_span h h',
-    ?_, ?_, ?_, ?_, ?_, bound, ?_⟩
+    ?_, ?_, ?_, ?_, ?_, fun d hd => e12e34_spec hd, bound, ?_⟩
   · intro d hd
     refine ⟨commutator_eq, center_eq hd, commutator_eq_Wsub, index_center hd, card_commutator, ?_⟩
     rw [card_commutator, index_center hd, ← pow_mul, ← pow_mul]

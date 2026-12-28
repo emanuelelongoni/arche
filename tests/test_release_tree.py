@@ -25,12 +25,14 @@ class Commit:
         return self.files[path]
 
     def units(self):
-        kinds = {"library/developments": "reading", "library/drills": "drills", "docs/proposals/levels/designs": "design", "web/components/days/stories": "story"}
+        kinds = {"library/developments": "reading", "library/drills": "drills", "docs/proposals/levels/designs": "design", "web/components/days/stories": "story",
+                 "library/subjects": "subject", "library/treatises": "treatise"}
         return [f"{kinds[str(Path(p).parent)]}:{Path(p).stem}" for p in self.files if str(Path(p).parent) in kinds]
 
     def parts(self, unit):
         kind, name = unit.split(":")
-        return [{"reading": READING, "drills": DRILLS, "design": "docs/proposals/levels/designs/{}.yaml", "story": "web/components/days/stories/{}.tsx"}[kind].format(name)]
+        return [{"reading": READING, "drills": DRILLS, "design": "docs/proposals/levels/designs/{}.yaml", "story": "web/components/days/stories/{}.tsx",
+                 "subject": "library/subjects/{}.md", "treatise": "library/treatises/{}.md"}[kind].format(name)]
 
     def fingerprint(self, unit):
         return self.files[self.parts(unit)[0]]

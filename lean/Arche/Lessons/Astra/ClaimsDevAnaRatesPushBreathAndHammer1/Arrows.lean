@@ -2,7 +2,8 @@ import Mathlib
 
 namespace Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer1.Arrows
 
-open Complex Real (pi)
+open Complex
+open Real (pi)
 
 noncomputable def puffs (r α : ℝ) (n : ℕ) : ℂ :=
   ∑ k ∈ Finset.range n, (r : ℂ) * Complex.exp (k * (α * I))
@@ -31,7 +32,7 @@ theorem m1 (r : ℝ) (hr : 0 < r) :
           -(r / (1 - z) * z ^ n) := by
       rw [← neg_sub z 1]
       field_simp [sub_ne_zero.mpr hz]
-      <;> ring
+      ring
     rw [e _ h, norm_neg, norm_mul, norm_div, norm_pow, norm_exp_ofReal_mul_I,
       one_pow, mul_one, norm_real, Real.norm_eq_abs, abs_of_pos hr]
   · have h : Complex.exp (↑(2 * pi / 10 : ℝ) * I) ≠ 1 := by

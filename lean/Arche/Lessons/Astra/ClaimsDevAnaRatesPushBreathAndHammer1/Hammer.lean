@@ -56,3 +56,68 @@ lemma oneTurn (hc : 0 < c) (hω : c < ω) (seg : Free c ω a (period c ω) x v) 
   unfold ratio
   have eq := mul_left_cancel₀ hw.ne' (p.trans (mul_left_comm _ _ _))
   exact ⟨eq,by rw [eq] at s; linarith⟩
+
+lemma ratio_lt (hc : 0 < c) (hω : c < ω) : ratio c ω < 1 :=
+  exp_lt_one_iff.mpr (mul_neg_of_neg_of_pos (neg_lt_zero.mpr hc) (positive hc hω))
+
+/-- The kth segment starts just after the kick at time kT and ends just before
+the next kick. No continuation of the motion past the last kick is required. -/
+def Kicks (c ω u : ℝ) (n : ℕ) (x v : ℕ → ℝ → ℝ) : Prop :=
+  x 0 0 = 0 ∧ v 0 0 = 0 + u ∧
+  ∀ k : ℕ, k+1 < n →
+    Free c ω (k * period c ω) (period c ω) (x k) (v k) ∧
+    x (k+1) ((k+1 : ℕ) * period c ω) = x k (k * period c ω + period c ω) ∧
+    v (k+1) ((k+1 : ℕ) * period c ω) = v k (k * period c ω + period c ω) + u
+
+private def speed (q u : ℝ) (k : ℕ) := u*(1-q^(k+1))/(1-q)
+
+private lemma start {q : ℝ} (h : q < 1) (u : ℝ) : speed q u 0 = u := by
+  simp only [speed, pow_one]
+  exact mul_div_cancel_right₀ _ (sub_ne_zero.mpr h.ne')
+
+private lemma nextSpeed {q : ℝ} (h : q < 1) (u : ℝ) (k : ℕ) :
+    speed q u (k+1) = q * speed q u k + u := by
+  unfold speed
+  have hn := sub_ne_zero.mpr h.ne'
+  rw [pow_succ q (k+1)]
+  field_simp
+  ring
+
+lemma after (hc : 0 < c) (hω : c < ω) {n : ℕ} {u : ℝ} {x v : ℕ → ℝ → ℝ}
+    (motion : Kicks c ω u n x v) (k : ℕ) (hk : k < n) :
+    x k (k * period c ω) = 0 ∧ v k (k * period c ω) = speed (ratio c ω) u k := by
+  obtain ⟨px,pv,steps⟩ := motion
+  induction k with
+  | zero => simpa [start (ratio_lt hc hω),px,pv]
+  | succ k ih =>
+    obtain ⟨x₀,v₀⟩ := ih (by omega)
+    obtain ⟨free,x₁,v₁⟩ := steps k hk
+    obtain ⟨ex,ev⟩ := oneTurn hc hω free
+    rw [x₁,v₁,ex,ev,x₀,v₀,mul_zero,nextSpeed (ratio_lt hc hω)]
+    exact ⟨rfl,rfl⟩
+
+private lemma swing (hc : 0 < c) (hω : c < ω) (a V : ℝ) :
+    ∃ x v, Free c ω a (period c ω) x v ∧ x a = 0 ∧ v a = V := by
+  let w := √(ω^2-c^2)
+  have hw : w ≠ 0 := (freq hc hω).ne'
+  have sqw : w^2 = ω^2-c^2 := sq_sqrt (by nlinarith)
+  let y (t : ℝ) := V * exp (-c*(t-a))
+  let x (t : ℝ) := y t * sin (w*(t-a)) / w
+  let v (t : ℝ) := y t * cos (w*(t-a)) - c*x t
+  refine ⟨x,v,⟨by unfold x y; fun_prop,by unfold v x y; fun_prop,?_⟩,
+    by simp [x],by simp [v,x,y]⟩
+  intro t _
+  have d := (hasDerivAt_id' t).sub_const a
+  have dy : HasDerivAt y (-c*y t) t := by
+    convert ((d.const_mul (-c)).exp.const_mul V) using 1
+    unfold y; ring
+  have dx : HasDerivAt x (v t) t := by
+    convert (dy.mul (d.const_mul w).sin).div_const w using 1
+    simp only [Pi.mul_apply,v,x]
+    field_simp
+    ring
+  refine ⟨dx,?_⟩
+  convert (dy.mul (d.const_mul w).cos).sub (dx.const_mul c) using 1
+  simp only [Pi.mul_apply,v,x]
+  field_simp
+  linear_combination y t * sin (w*(t-a)) * sqw

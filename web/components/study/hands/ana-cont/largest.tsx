@@ -41,7 +41,7 @@ export default function Largest() {
         ))}
       </div>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 600 370" className="art art--square" role="group" aria-label={`A function on five points a quarter apart: ${told.join(", ")}`}>
+        <svg ref={svg} viewBox="0 0 600 370" className="art art--square" role="group" aria-label={`The graph from 0 to 1 joins the original heights ${k.map((v) => dec(v, 2)).join(", ")} at 0, ¼, ½, ¾ and 1 by straight lines. What is taken away or moved is only the value at a single point. The values at the five points are now: ${told.join(", ")}`}>
           <path className="axis" d={`M${X(0)} ${B + 14}H${X(1)}`} />
           <path className="guide" d={`M${X(0)} ${Y(sup)}H${X(1)}`} />
           <path className="hop hop-a tale" d={`M${k.map((v, i) => `${X(i / 4)} ${Y(v)}`).join("L")}`} />

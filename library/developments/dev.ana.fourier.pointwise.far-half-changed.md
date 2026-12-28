@@ -49,7 +49,7 @@ $$\begin{aligned}S_Nf(0) &= \sum_{n = -N}^N\bigl(\hat g(n - 1) - \hat g(n)\bigr)
 Two shares are left, and they tend to $0$.
 :::
 
-And is $g$ continuous? The denominator $e_1 - 1$ is $0$ only at the whole numbers. There the quotient has no meaning, and we put $g = 0$. As $f$ is $0$ in a whole neighbourhood of these points, so is $g$. So $g$ is continuous everywhere.
+And is $g$ continuous? The denominator $e_1 - 1$ is $0$ only at the integers $0, \pm1, \pm2, \dots$ There the quotient has no meaning, and we put $g = 0$. As $f$ is $0$ in a whole neighbourhood of these points, so is $g$. So $g$ is continuous everywhere.
 
 What we did at $0$ can be done at each point $x$. One only has to [shift the function][^shift].
 
@@ -78,7 +78,7 @@ The division works for more functions. Let $f$ be continuous on the whole circle
 :::pause
 What does $\dfrac{f(t)}{e_1(t) - 1}$ do for $t \to 0$?
 +++
-Divide both by $t$. Then the numerator tends to $f'(0)$, and the denominator to the slope of $e_1$ at $0$, which is $2\pi i$. So the quotient tends to $\frac{f'(0)}{2\pi i}$. With this value at the whole numbers $g$ is continuous everywhere, since $f$ is. The rest of the argument stays as it was, and $S_Nf(0) \to 0 = f(0)$.
+Divide both by $t$. Then the numerator tends to $f'(0)$, and the denominator to the slope of $e_1$ at $0$, which is $2\pi i$. So the quotient tends to $\frac{f'(0)}{2\pi i}$. With this value at the integers $g$ is continuous everywhere, since $f$ is. The rest of the argument stays as it was, and $S_Nf(0) \to 0 = f(0)$.
 :::
 
 If $f(0)$ is not $0$, subtract the constant $f(0)$. It is its own partial sum. So the sums come back at every point with a slope.
@@ -151,7 +151,7 @@ Look at the weight. [We know][^weight] that $S_Nf(0)$ is an average of the value
 :::pause
 Collapse the sum: what is $(e_1 - 1)D_N$? Find a formula for $D_N(t)$ with two sines.
 +++
-$(e_1 - 1)D_N = e_{N + 1} - e_{-N}$. Multiply both sides by $e^{-i\pi t}$. This makes them symmetric: $2i\sin(\pi t)\,D_N(t) = 2i\sin((2N + 1)\pi t)$. So for $t$ that is not a whole number
+$(e_1 - 1)D_N = e_{N + 1} - e_{-N}$. Multiply both sides by $e^{-i\pi t}$. This makes them symmetric: $2i\sin(\pi t)\,D_N(t) = 2i\sin((2N + 1)\pi t)$. So for $t$ that is not an integer
 
 $$D_N(t) = \frac{\sin((2N + 1)\pi t)}{\sin\pi t} .$$
 :::
@@ -220,7 +220,7 @@ At a corner the function still has one value to come back to. What do the sums d
 ## Problems
 
 :::write cotangent proof | All poles of the cotangent
-Let $a$ be a real number that is not a whole number. Let $f(x) = \cos2\pi ax$ for $|x| \le \frac12$, continued with period $1$.
+Let $a$ be a real number that is not an integer. Let $f(x) = \cos2\pi ax$ for $|x| \le \frac12$, continued with period $1$.
 
 1. Find the shares of $f$.
 2. Show that

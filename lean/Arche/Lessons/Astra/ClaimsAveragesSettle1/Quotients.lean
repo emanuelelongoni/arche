@@ -172,8 +172,9 @@ private lemma meas (n : ℕ) : Measurable (fun x : ℝ => digit x n) := by
 private lemma meas_cyl (a : ℕ → ℕ) (n : ℕ) : MeasurableSet (cylinder a n) :=
   by
     unfold cylinder
+    change MeasurableSet (Ioo (0:ℝ) 1 ∩ {x | ∀ i < n, digit x i = a i})
     apply measurableSet_Ioo.inter
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact MeasurableSet.iInter fun i => MeasurableSet.iInter fun _ =>
       (meas i) (measurableSet_singleton (a i))
 
@@ -248,14 +249,14 @@ private lemma null (c : ℕ) (hc : 0 < c) : volume (⋂ n, small c n) = 0 := by
   apply (measureReal_eq_zero_iff (measure_ne_top_of_subset (iInter_subset (small c) 0) (f 0))).mp
   change volume.real A = 0
   by_contra nz
-  have pos := lt_of_le_of_ne (measureReal_nonneg (μ := volume) (s := A)) nz.symm
+  have pos := lt_of_le_of_ne (measureReal_nonneg (μ := volume) (s := A)) (Ne.symm nz)
   have cp : (0:ℝ) < c := by exact_mod_cast hc
   let d := volume.real A / c
   have dp : 0 < d := div_pos pos cp
   have step (n : ℕ) : d*(1/(n+1:ℝ)) ≤ u n - u (n+1) := by
     have h : u (n+1) ≤ (1-1/((c:ℝ)*(n+1))) * u n := drop c n hc
     calc
-      _ = 1/((c:ℝ)*(n+1)) * volume.real A := by unfold d; ring
+      _ = 1/((c:ℝ)*(n+1)) * volume.real A := by unfold d; field_simp
       _ ≤ 1/((c:ℝ)*(n+1)) * u n := by gcongr; exact lower n
       _ ≤ _ := by linarith
   obtain ⟨N,hN⟩ := (tendsto_sum_range_one_div_nat_succ_atTop.eventually

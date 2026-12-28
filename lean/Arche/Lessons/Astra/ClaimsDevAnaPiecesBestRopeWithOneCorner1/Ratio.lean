@@ -23,8 +23,14 @@ theorem height {ε : ℝ} (he : 0 < ε) (h : ℝ) : Galerkin ε h ↔ h = 1/(8*�
       4*ε*h*k = k/2 := by
     intro k
     rw [integral_add, integral_add]
-    · simp only [integral_const_mul, integral_const, smul_eq_mul, integral_id,
-        integral_sub intervalIntegrable_const (continuous_id.intervalIntegrable _ _)]
+    · have hL : (∫ x in (0:ℝ)..1/2, 2*k*x) = k/4 := by
+        rw [integral_const_mul, integral_id]; ring
+      have hR : (∫ x in (1/2:ℝ)..1, 2*k*(1-x)) = k/4 := by
+        rw [integral_const_mul, integral_sub, integral_const, smul_eq_mul, integral_id]
+        · ring
+        all_goals exact Continuous.intervalIntegrable (by fun_prop) _ _
+      rw [integral_const_mul, integral_const_mul (r := -2*h), hL, hR,
+        integral_const, integral_const, smul_eq_mul, smul_eq_mul]
       ring_nf
     all_goals exact Continuous.intervalIntegrable (by fun_prop) _ _
   simp_rw [eq]
@@ -100,7 +106,7 @@ lemma expand {ε : ℝ} (he : 0 < ε) (h : ℝ) : sq ε h =
   have hc := cont ε
   unfold sq
   rw [piece, piece, (endpoints he).1, (endpoints he).2,
-    ← integral_add_adjacent_intervals (b := 1/2)]
+    ← integral_add_adjacent_intervals (b := 1/2) (c := 1)]
   · ring
   all_goals exact Continuous.intervalIntegrable (by fun_prop) _ _
 
@@ -138,6 +144,51 @@ lemma upper {ε : ℝ} (he : 0 < ε) (h1 : ε ≤ 1) : sq ε (u ε (1/2)) ≤ 3/
     integral_eq_sub_of_hasDerivAt (fun x _ => slope ε x) (hc.intervalIntegrable _ _),
     (endpoints he).1, (endpoints he).2] at h
   · have h2 : 1 ≤ 1/ε := (le_div_iff₀ he).mpr (by linarith)
+    simp only [div_eq_mul_inv] at h h2 ⊢
     linarith [sq_nonneg (u ε (1/2))]
   all_goals exact Continuous.intervalIntegrable (by fun_prop) _ _
+
+
+lemma lower {ε : ℝ} (he : 0 < ε) (h1 : ε < 1/16) :
+    1/64 ≤ ε^2 * sq ε (1/(8*ε)) := by
+  have hm : u ε (1/2) ≤ 1/2 :=
+    sub_le_self _ (div_nonneg (sub_nonneg.mpr (one_le_exp_iff.mpr (by positivity))) (den he).le)
+  have hl : 1/16 ≤ ε * (1/(8*ε) - u ε (1/2)) := by
+    rw [mul_sub, show ε * (1/(8*ε)) = 1/8 by field_simp]
+    nlinarith
+  rw [distance he]
+  have hs : (1/16:ℝ)^2 ≤ (ε * (1/(8*ε) - u ε (1/2)))^2 :=
+    pow_le_pow_left₀ (by norm_num) hl _
+  linarith only [hs, mul_nonneg (sq_nonneg ε) (positive he (u ε (1/2))).le]
+
+theorem diverges :
+    Tendsto (fun ε : ℝ => err ε (1/(8*ε)) / err ε (u ε (1/2))) (𝓝[>] 0) atTop := by
+  refine tendsto_atTop.2 fun T => ?_
+  have hδ : 0 < 1/(192*(T^2+1)) := by positivity
+  filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (gt_mem_nhds hδ)]
+    with ε he hsmall
+  change 0 < ε at he
+  change ε < 1/(192*(T^2+1)) at hsmall
+  rw [lt_div_iff₀ (by positivity : 0 < 192*(T^2+1))] at hsmall
+  have h1 : ε < 1/16 := by nlinarith [mul_nonneg he.le (sq_nonneg T)]
+  have hu := upper he (by linarith)
+  have hpos : 0 < err ε (u ε (1/2)) := sqrt_pos.2 (positive he _)
+  rw [le_div_iff₀ hpos]
+  apply le_of_sq_le_sq _ (sqrt_nonneg _)
+  unfold err
+  rw [mul_pow, sq_sqrt (positive he _).le, sq_sqrt (positive he _).le]
+  apply le_of_mul_le_mul_left _ (sq_pos_of_pos he)
+  rw [le_div_iff₀ he] at hu
+  linarith only [lower he h1, hsmall, he, mul_le_mul_of_nonneg_left hu
+    (mul_nonneg he.le (sq_nonneg T))]
+
+theorem certificate :
+    (∀ ε : ℝ, 0 < ε →
+      (∀ h, Galerkin ε h ↔ h = 1/(8*ε)) ∧
+      IsLeast (range (err ε)) (err ε (u ε (1/2))) ∧
+      0 < err ε (u ε (1/2))) ∧
+    Tendsto (fun ε : ℝ => err ε (1/(8*ε)) / err ε (u ε (1/2))) (𝓝[>] 0) atTop :=
+  ⟨fun _ he => ⟨height he, least he, sqrt_pos.2 (positive he _)⟩, diverges⟩
+
+end Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner1.Ratio
 

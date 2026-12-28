@@ -223,6 +223,18 @@ def wants(made, target, yes):
     return out
 
 
+def nowhere(files, read):
+    """Links written into the site itself, as in its footer, that lead to a text which is not in the release."""
+    link = re.compile(r"""["'`]/(guide|read|treatise|subject|arc|atlas)/([a-z][\w.-]*)(?=["'`#?])""")
+    out = set()
+    for path in (p for p in files if p.startswith(("web/app/", "web/components/", "web/lib/")) and p.endswith((".ts", ".tsx"))):
+        for kind, name in link.findall(read(path)):
+            kept = astra.KINDS["reading" if kind == "read" else kind]
+            if f"{kept}/{name}.{astra.ENDS['reading' if kind == 'read' else kind]}" not in files:
+                out.add(f"{path}: /{kind}/{name}")
+    return sorted(out)
+
+
 def commit(files, trimmed, parent, title):
     """A commit on top of `parent` with exactly these files. No checkout is touched."""
     run = lambda *args, text=None, **env: subprocess.run(["git", "-C", str(astra.ROOT), *args], input=text, capture_output=True, text=True,  # noqa: E731

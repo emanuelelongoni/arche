@@ -204,7 +204,8 @@ def command_prepare(args):
     print(f"{sha}\n{len(yes)} texts approved, {len(held)} held back, {len(atoms)} atoms without a certificate held back"
           + "".join(f"\n{len(what)} files {how}" for what, how in ((linked, "of the plan name a reading that is new in them"),
                                                               (trimmed, "of the order and of /next left out what is not there")) if what)
-          + "".join(f"\nno place in the plan: {name}" for name in lost) + "".join(f"\nwaits, its day leads to a reading: {u}" for u in late))
+          + "".join(f"\nno place in the plan: {name}" for name in lost) + "".join(f"\nwaits, its day leads to a reading: {u}" for u in late)
+          + "".join(f"\na link of the site leads nowhere, repair it: {link}" for link in release_tree.nowhere(files, read)))
     wants = release_tree.wants(astra.Tree(sha), new, yes)
     if wants:
         sys.exit("release: not ready. These approved texts use what is held back:\n" + "\n".join(wants))

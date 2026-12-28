@@ -88,7 +88,7 @@ python3 tools/release.py prepare --target <commit> --yes <file with what the des
 - an atom that claims something, is new or changed, and has no certificate stays as it is online, or away;
 - a new reading is named in the plan, with its question and no more, although the design of its inquiry waits, and `/next` asks only about what is there.
 
-The command stops if an approved text shows or links to something that is held back. Approve that too, or wait. Then, before `online` moves:
+The command stops if an approved text shows or links to something that is held back. Approve that too, or wait. It names the links of the site itself, such as the footer, that lead to a text which is held back: repair them in the release. Then, before `online` moves:
 
 1. Check out the commit in a worktree, `npm ci`, `npm run build`, `npm start`, and `npm run check:pages`. It must end with 0 faults. The mixture is tested, not its two sources.
 2. Try the log: `python3 tools/release.py log --release <commit> --yes <file> --dry-run`.

@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.Astra.ClaimsToAlgebra1.Tap
 namespace Arche.Lessons.Astra.ClaimsToAlgebra1.Swing
 open MeasureTheory Set Real Filter Topology
 noncomputable section
@@ -40,7 +40,7 @@ theorem certificate (c : ℝ) (hc : 0 < c) (cl : c < 1) :
       (hi.mono_set (Ioi_subset_Ioi hL.le)) hl)
     refine ((intervalIntegral_tendsto_integral_Ioi 0 hi tendsto_id).const_mul q).congr ?_
     intro x
-    simpa only [zero_add,step,intervalIntegral.integral_const_mul] using
+    simpa only [id_eq,zero_add,step,intervalIntegral.integral_const_mul] using
       (intervalIntegral.integral_comp_add_right f (a := 0) (b := x) L)
   let F := fun t => -exp (-c*t) * (cos (ω*t) + c/ω * sin (ω*t))
   have hd (t : ℝ) (ht : t ∈ uIcc 0 L) : HasDerivAt F (f t) t := by
@@ -53,6 +53,7 @@ theorem certificate (c : ℝ) (hc : 0 < c) (cl : c < 1) :
     rw [abs_of_nonneg (sin_nonneg_of_nonneg_of_le_pi (mul_nonneg hp.le ht.1)
       ((mul_le_mul_of_nonneg_left ht.2 hp.le).trans_eq e))]
     have hω : ω^2 = 1-c^2 := sq_sqrt (by nlinarith)
+    simp only [Pi.add_apply, Pi.neg_apply, mul_one]
     field_simp
     linear_combination -exp (-c*t)*sin (ω*t)*hω
   have h := intervalIntegral.integral_Ioi_sub_Ioi hi hL.le

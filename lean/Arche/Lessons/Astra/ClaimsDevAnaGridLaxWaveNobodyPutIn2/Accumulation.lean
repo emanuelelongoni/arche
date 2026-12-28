@@ -23,7 +23,8 @@ lemma accumulated (S : X →ₗ[ℝ] X) (hs : ∀ n : ℕ, ∀ v, ‖(S^n) v‖ 
     have e : (S^(l+1)) (u m) = (S^l) (S (u m)) := by rw [pow_succ]; rfl
     have a := ih (l+1) (by omega)
     rw [e] at a
-    have b := norm_sub_le ((S^n) (u 0)) ((S^l) (S (u m))) ((S^l) (u (m+1)))
+    have b := dist_triangle ((S^n) (u 0)) ((S^l) (S (u m))) ((S^l) (u (m+1)))
+    simp only [dist_eq_norm] at b
     have c := hs l (S (u m) - u (m+1))
     rw [map_sub] at c
     push_cast
@@ -33,8 +34,8 @@ theorem certificate (S : X →ₗ[ℝ] X) (hs : ∀ n : ℕ, ∀ v, ‖(S^n) v�
     (2:ℝ)/0.01 = 200 ∧ estimate S 200 0.00001 0.006 ∧
     (2:ℝ)/(0.01/2) = 400 ∧ estimate S 400 (0.00001/4) 0.003 := by
   refine ⟨by norm_num, ?_, by norm_num, ?_⟩
-  · convert accumulated S hs 200 0.00001 using 1 <;> norm_num
-  · convert accumulated S hs 400 (0.00001/4) using 1 <;> norm_num
+  · convert accumulated S hs 200 0.00001 using 1; norm_num
+  · convert accumulated S hs 400 (0.00001/4) using 1; norm_num
 
 end
 end Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn2.Accumulation

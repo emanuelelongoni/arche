@@ -1,4 +1,4 @@
-import Arche.Lessons.Astra.NtProgressions1.Balance
+import Arche.Lessons.Astra.NtProgressions1.Example
 
 namespace Arche.Lessons.Astra.NtProgressions1.Product
 
@@ -51,7 +51,8 @@ lemma small (p : ℕ) {s : ℝ} (hs : 0 ≤ s) :
       rw [z, norm_smul,Real.norm_of_nonneg (by positivity)]
       apply le_trans (mul_le_of_le_one_left (norm_nonneg _)
         (Real.rpow_le_one_of_one_le_of_nonpos (by linarith) (neg_nonpos.mpr hs)))
-      rw [first,if_pos hp,norm_div,norm_natCast,div_eq_mul_inv]
+      simp only [first,hp,ite_true]
+      rw [norm_div,norm_natCast,div_eq_mul_inv]
       exact mul_le_of_le_one_left (by positivity) (χ.norm_le_one _)
     exact ⟨a,a.trans (by rw [one_div]; exact inv_anti₀ (by norm_num) h2)⟩
   rw [zero χ hp, norm_zero]
@@ -108,10 +109,73 @@ lemma right [NeZero q] (s : ℝ) (hs : 0 < s) :
   rw [e]
   exact (hasProd_subtype_iff_mulIndicator.mp (show HasProd (a ∘ (Subtype.val : Nat.Primes → ℕ)) _ from prod)).tendsto_prod_nat
 
-#check Complex.slitPlane_ne_zero
-#check Complex.real_smul
-#check add_sub_cancel
-#check Complex.cpow_neg_one
+
+lemma extend [NeZero q] (hχ : χ ≠ 1) :
+    ∃ L : ℝ → ℂ, ContinuousOn L (Set.Ici 0) ∧
+      ∀ s ≥ 0, Tendsto (fun n => ∏ p ∈ range n, factor χ s p) atTop (𝓝 (L s)) := by
+  obtain ⟨l,hl⟩ := Balance.primes hχ
+  have uc := uniform χ (l := l) (by simpa [first,sum_filter] using hl)
+  choose! F hF using fun s (hs : s ∈ Set.Ici (0:ℝ)) =>
+    cauchySeq_tendsto_of_complete (uc.cauchySeq hs)
+  have cont : ContinuousOn F (Set.Ici 0) := by
+    apply (uc.tendstoUniformlyOn_of_tendsto hF).continuousOn
+    exact Eventually.frequently (Eventually.of_forall fun n =>
+      (continuous_finsetSum _ fun p _ => cz χ p).continuousOn)
+  have summ : Summable (fun p : ℕ => 1/(p:ℝ)^2) := Real.summable_one_div_nat_pow.mpr (by decide)
+  have cr (p : ℕ) : ContinuousOn (rest χ p) (Set.Ici 0) :=
+    (((continuousOn_const.sub (cz χ p).continuousOn).clog fun _ hs => good χ p hs).neg).sub
+      (cz χ p).continuousOn
+  have ct := continuousOn_tsum cr summ (fun p s hs => major χ p s hs)
+  refine ⟨fun s => exp (F s + ∑' p, rest χ p s),continuous_exp.comp_continuousOn (cont.add ct),?_⟩
+  intro s hs
+  have su : Summable (fun p => rest χ p s) := Summable.of_norm_bounded summ fun p => major χ p s hs
+  exact ((continuous_exp.tendsto _).comp ((hF s hs).add su.hasSum.tendsto_sum_nat)).congr
+    (finiteExp χ s hs)
+lemma ordered [NeZero q] (hχ : χ ≠ 1) :
+    Tendsto (fun n : ℕ => ∏ p ∈ (range n).filter Nat.Prime, (1-χ p/(p:ℂ))⁻¹)
+      atTop (𝓝 (χ.LFunction 1)) := by
+  obtain ⟨L,hc,hl⟩ := extend χ hχ
+  have eq (s : ℝ) (hs : 0 < s) : L s = χ.LFunction (1+(s:ℂ)) :=
+    tendsto_nhds_unique (hl s hs.le) (right χ s hs)
+  have at0 : L 0 = χ.LFunction 1 := by
+    have a : Tendsto (fun s : ℝ => (1:ℂ)+s) (𝓝[>] 0) (𝓝 1) := by
+      simpa using (continuous_ofReal.continuousAt (x := 0)).continuousWithinAt.tendsto
+        (s := Set.Ioi 0) |>.const_add (1:ℂ)
+    have b := ((χ.differentiableAt_LFunction 1 (.inr hχ)).continuousAt.tendsto.comp a)
+    exact tendsto_nhds_unique ((hc 0 Set.self_mem_Ici).mono
+      Set.Ioi_subset_Ici_self) (b.congr' (by
+        filter_upwards [self_mem_nhdsWithin] with s hs
+        exact (eq s hs).symm))
+  rw [← at0]
+  refine (hl 0 le_rfl).congr fun n => ?_
+  rw [prod_filter]
+  apply prod_congr rfl
+  intro p _
+  by_cases hp : p.Prime <;> simp [factor,z,first,hp]
+
+def Ordered {m : ℕ} [NeZero m] (ψ : DirichletCharacter ℂ m) :=
+  Tendsto (fun x : ℝ => ∏ p ∈ (range (⌊x⌋₊+1)).filter Nat.Prime, (1-ψ p/(p:ℂ))⁻¹)
+    atTop (𝓝 (ψ.LFunction 1))
+
+lemma atOne {m : ℕ} [NeZero m] (ψ : DirichletCharacter ℂ m) (h : ψ ≠ 1) : Ordered ψ :=
+  (ordered ψ h).comp ((tendsto_add_atTop_nat 1).comp (tendsto_nat_floor_atTop (α := ℝ)))
+
+theorem certificate [NeZero q] (hχ : χ ≠ 1) :
+    (∃ z : ℂ, Tendsto (fun x : ℝ => ∑ p ∈ (range (⌊x⌋₊+1)).filter Nat.Prime, χ p/(p:ℂ))
+      atTop (𝓝 z)) ∧
+    Ordered χ ∧
+    Tendsto (fun N : ℕ => ∑ k ∈ range N, χ k/(k:ℂ)) atTop (𝓝 (χ.LFunction 1)) ∧
+    ∃ ψ : DirichletCharacter ℂ 4, ψ ≠ 1 ∧ Ordered ψ ∧
+    (1 - ψ 2 / (2 : ℂ))⁻¹ = 1 ∧
+    (∀ p : ℕ, p.Prime →
+      (p % 4 = 1 → (1 - ψ p / (p : ℂ))⁻¹ = p / (p - 1 : ℂ)) ∧
+      (p % 4 = 3 → (1 - ψ p / (p : ℂ))⁻¹ = p / (p + 1 : ℂ))) ∧
+    Tendsto (fun N : ℕ => ∑ k ∈ range N, (-1 : ℂ)^k / (2*k+1 : ℂ))
+      atTop (𝓝 (ψ.LFunction 1)) := by
+  obtain ⟨l,h⟩ := Balance.primes hχ
+  obtain ⟨ψ,ne,e⟩ := Example.four
+  exact ⟨⟨l,h.comp ((tendsto_add_atTop_nat 1).comp (tendsto_nat_floor_atTop (α := ℝ)))⟩,
+    atOne χ hχ,Balance.one hχ,ψ,ne,atOne ψ ne,e⟩
 
 end
 end Arche.Lessons.Astra.NtProgressions1.Product

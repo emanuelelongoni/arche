@@ -240,6 +240,8 @@ import Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Sparse
 import Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Split
 import Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Tent
 import Arche.Lessons.Astra.ClaimsDevGeoEightSignItOnlyFalls1.Exponential
+import Arche.Lessons.Astra.ClaimsDevGeoEightSignItOnlyFalls1.Ratio
+import Arche.Lessons.Astra.ClaimsDevGeoEightSignItOnlyFalls1.Shell
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Affine
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Plane
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Relations
@@ -816,6 +818,8 @@ import Arche.Lessons.Astra.GeoEight1.Linear
 import Arche.Lessons.Astra.GeoEight1.Magic
 import Arche.Lessons.Astra.GeoEight1.OneSign
 import Arche.Lessons.Astra.GeoEight1.Periodic
+import Arche.Lessons.Astra.GeoEight2.Concrete
+import Arche.Lessons.Astra.GeoEight2.Optimal
 import Arche.Lessons.Astra.GeoEight2.Packing
 import Arche.Lessons.Astra.GeoEight2.Solutions
 import Arche.Lessons.Astra.GeoEight3.Witness

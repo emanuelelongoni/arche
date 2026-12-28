@@ -127,7 +127,7 @@ Look at what (b) says. The best number in front of $e_n$ is $\hat f(n)$, and in 
 ::live ana-fourier/best
 
 [^shadows]: ![shadows]
-  A function (dark) and its best approximations with $N = 1$, $N = 2$ and $N = 5$ (red, from top to bottom). Below, the sizes $|\hat f(n)|$ of the shares for $n = 0, 1, \dots, 8$.
+  A function (dark) and its best approximations with $N = 1$, $N = 2$ and $N = 5$ (red, from top to bottom). Below, the sizes $|\hat f(n)|$ of the shares for $n = 0, 1, \dots, 8$. The last ones are small, but none of the nine is $0$.
 
 :::note
 *Best in the mean, and not at each point.* Take $f(x) = \cos4\pi x + \cos6\pi x$. At $x = \frac12$ its value is $1 - 1 = 0$. The partial sum $S_1f = 0$ is exactly right there, and $S_2f = \cos4\pi x$ is wrong by $1$. The mean square of the error has fallen from $1$ to $\frac12$ all the same.

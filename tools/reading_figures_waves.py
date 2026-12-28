@@ -253,7 +253,7 @@ class Graph:
         a, b = self.at(x, y)
         self.f.text(a + dx, b + dy, s, at, size)
 
-    def bar(self, x, y, k="l", more=' stroke-width="5"'):
+    def bar(self, x, y, k="l", more=' style="stroke-width:5;stroke-linecap:butt"'):
         self.line(x, 0, x, y, k, more)
 
 
@@ -388,7 +388,7 @@ if reading("dev.ana.fourier.heat.fine-pattern-gone"):
             q.line(.2, 0, 10.8, 0)
             for n in range(1, 11):
                 if abs(d[n]) > .002:
-                    q.bar(n, abs(d[n]), "l", ' stroke-width="3.4"')
+                    q.bar(n, abs(d[n]), "l", ' style="stroke-width:3.4;stroke-linecap:butt"')
 
     with Fig("poisson", 180) as f:
         p = Graph(f, 128, 150, 230, 13)

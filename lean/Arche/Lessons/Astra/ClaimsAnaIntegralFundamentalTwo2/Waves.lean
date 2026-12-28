@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.SecondProofs.LebesgueCriterion
 
 namespace Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo2.Waves
 
@@ -51,7 +51,7 @@ private theorem second (x : ℝ) (hx : x ≠ 0) :
   · funext t; simp [one_div]
   · simp [one_div]; field_simp; ring
 
-theorem discontinuous :
+theorem waveFacts :
     wave 1 0 = 0 ∧
     (∀ x ∈ Icc (0 : ℝ) 1, DifferentiableAt ℝ (wave 1) x) ∧
     (∀ x ∈ Icc (0 : ℝ) 1, |deriv (wave 1) x| ≤ 3) ∧
@@ -117,6 +117,28 @@ theorem bench :
       zero_sub, abs_neg, abs_of_pos (by positivity : 0 < 2 / √y)]
     apply (lt_div_iff₀ hp).mpr
     nlinarith [(lt_div_iff₀ (by positivity : 0 < |M| + 1)).mp h2, le_abs_self M]
+
+open Arche.Lessons.SecondProofs.LebesgueCriterion
+
+theorem discontinuous :
+    wave 1 0 = 0 ∧
+    (∀ x ∈ Icc (0 : ℝ) 1, DifferentiableAt ℝ (wave 1) x) ∧
+    (∀ x ∈ Icc (0 : ℝ) 1, |deriv (wave 1) x| ≤ 3) ∧
+    Arche.Lessons.RiemannIntegral.Defs.Integrable (deriv (wave 1)) 0 1 ∧
+    IntervalIntegrable (deriv (wave 1)) volume 0 1 ∧
+    ¬ ContinuousWithinAt (deriv (wave 1)) (Icc 0 1) 0 := by
+  obtain ⟨hz,hd,hb,hc,_,hi,hn⟩ := waveFacts
+  refine ⟨hz,hd,hb,backward zero_lt_one ⟨3,hb⟩ ?_,hi,hn⟩
+  intro η hη
+  refine ⟨Unit, inferInstance, fun _ => -η/2, fun _ => η/2, fun _ => by linarith,
+    ?_, (summable_fintype _), ?_⟩
+  · rintro x ⟨_,h⟩
+    have hx : x = 0 := by
+      by_contra ne
+      exact h (hc x ne).continuousWithinAt
+    exact mem_iUnion.mpr ⟨(), by constructor <;> linarith⟩
+  · simp [tsum_fintype]
+    linarith
 
 end
 

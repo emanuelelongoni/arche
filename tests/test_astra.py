@@ -183,8 +183,56 @@ def test_a_story_of_the_day_comes_with_what_it_computes(repo):
     assert tree.context("story:Wager") == ["web/components/days/Target.tsx", "web/lib/days/target.ts"]
 
 
+def test_the_drawing_of_a_story_is_read_with_it(repo):
+    days = "web/components/days"
+    before = astra.Tree(commit(repo, {f"{days}/stories/Pair.tsx": "text\n", f"{days}/pictures/Pair.tsx": "a drawing\n"}))
+    assert before.parts("story:Pair") == [f"{days}/pictures/Pair.tsx", f"{days}/stories/Pair.tsx"]
+    after = astra.Tree(commit(repo, {f"{days}/pictures/Pair.tsx": "another drawing\n"}))
+    assert before.fingerprint("story:Pair") != after.fingerprint("story:Pair")
+
+
+def test_an_inquiry_in_chapters_is_read_with_its_pieces(repo):
+    at = "library/inquiries/homology"
+    head = commit(repo, {f"{at}/text.md": "# One\n", f"{at}/pieces.js": "export const pieces = {};\n", f"{at}/style.css": "", f"{at}/notes.md": "Sources.\n",
+                         f"{at}/check.mjs": "", "library/inquiries/draw.js": "", "library/inquiries/loops.yaml": "- id: a\n"})
+    tree = astra.Tree(head)
+    assert [u for u in tree.units() if u.startswith("inquiry:")] == ["inquiry:homology", "inquiry:loops"]
+    assert tree.parts("inquiry:homology") == [f"{at}/text.md", f"{at}/pieces.js", f"{at}/style.css"]
+    assert tree.context("inquiry:homology") == [f"{at}/notes.md"]
+    both = astra.Tree(commit(repo, {f"{at}.yaml": "- id: b\n"}))
+    assert f"{at}.yaml" in both.parts("inquiry:homology") and both.units().count("inquiry:homology") == 1
+
+
 def test_a_guide_is_read_with_its_claims(repo):
     guide = "library/guides/reading-a-proof"
     tree = astra.Tree(commit(repo, {f"{guide}.md": "Read.\n", f"{guide}.mathematics.yaml": "- id: one\n"}))
     assert [u for u in tree.units() if u.startswith("guide:")] == ["guide:reading-a-proof"]
     assert tree.parts("guide:reading-a-proof") == [f"{guide}.md", f"{guide}.mathematics.yaml"]
+
+
+def test_a_passing_refusal_is_tried_again_and_nothing_is_posted_twice(monkeypatch):
+    calls, answers = [], []
+
+    def run(args, **_):
+        calls.append(args)
+        code, text = answers.pop(0)
+        return subprocess.CompletedProcess(args, code, "{}", text)
+    monkeypatch.setattr(astra.subprocess, "run", run)
+    monkeypatch.setattr(astra, "PAUSES", (0, 0))
+
+    def tries(first, *more):
+        calls.clear()
+        answers[:] = [(1, first), (0, ""), (0, "")]
+        try:
+            astra.gh("issues/1/comments", *more)
+        except RuntimeError:
+            assert len(calls) == 1
+        return len(calls)
+    assert tries("gh: Bad credentials (HTTP 401)") == 2
+    assert tries("gh: Bad gateway (HTTP 502)") == 2
+    assert tries("gh: Not Found (HTTP 404)") == 1
+    new = {"body": "x"}
+    assert tries("gh: Forbidden (HTTP 403)", new) == 2
+    assert tries("error connecting to api.github.com", new) == 2
+    assert tries("gh: Bad gateway (HTTP 502)", new) == 1  # it may have been posted
+    assert tries("gh: Bad gateway (HTTP 502)", new, "PATCH") == 2

@@ -2,6 +2,7 @@
 // and the next one. It lives outside <body>, in a shadow root, so that neither the page nor the bar disturbs the other.
 (() => {
   if (window.top !== window || customElements.get("arche-desk")) return;
+  const MADE = document.currentScript.dataset.made; // which site this page came from
   const CSS = `
     :host { all: initial; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; font: 400 16px/1.45 DeskSerif, Georgia, serif; color: #15241B; -webkit-font-smoothing: antialiased; }
     * { box-sizing: border-box; margin: 0; }
@@ -46,6 +47,20 @@
     .go { padding: 7px 18px 8px; border-radius: 999px; background: #1B3A2B; color: #FAFCF7; }
     .go:hover:not(:disabled) { background: #4A6B3F; }
     .change { padding: 11px 15px; background: #fff; border: 1px solid rgba(33,51,40,.08); border-radius: 12px; margin-top: 9px; overflow-wrap: anywhere; }
+    .why { margin-bottom: 12px; }
+    .look { margin-bottom: 14px; padding-bottom: 6px; border-bottom: 1px solid rgba(33,51,40,.1); }
+    .look h3 { font: 400 17px/1.4 DeskSerif, Georgia, serif; }
+    .look > div { margin: 10px 0 14px; }
+    .check { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 11px 0; }
+    .check + .check { border-top: 1px solid rgba(33,51,40,.1); }
+    .check b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 400; background: #DDE7CD; }
+    .check--open b { background: #DB8A2A; }
+    .check--none b { background: none; border: 1px solid rgba(33,51,40,.3); }
+    .check h3, .sub { font: 400 17px/1.4 DeskSerif, Georgia, serif; }
+    .sub { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(33,51,40,.1); }
+    .panel--warn { border-top: 5px solid #DB8A2A; }
+    .panel--warn ul { padding-left: 20px; margin-bottom: 12px; }
+    .panel--warn li { margin-bottom: 6px; }
     ins { text-decoration: none; background: #DDE7CD; border-radius: 3px; padding: 1px 2px; }
     del { color: #8B3A2A; background: #F2DED5; border-radius: 3px; padding: 1px 2px; }
     .chip { position: absolute; padding: 6px 15px 8px; border-radius: 999px; background: #1B3A2B; color: #FAFCF7; box-shadow: 0 10px 26px -10px rgba(21,36,27,.6); transform: translateX(-50%); white-space: nowrap; }
@@ -73,7 +88,7 @@
   /** Words with formulas between dollar signs. Until KaTeX has arrived they stand as they were typed. */
   let katex = null;
   const rich = (s) => (katex ? s.split(/(\$[^$]+\$)/) : [s]).map((part) => {
-    if (!/^\$[^$]+\$$/.test(part)) return part;
+    if (!katex || !/^\$[^$]+\$$/.test(part)) return part;
     const f = h("span");
     katex.render(part.slice(1, -1), f, { throwOnError: false });
     return f;
@@ -141,12 +156,13 @@
       this.panel = null; // "comments", "changes" or null
       this.draft = null; // the comment that is being written: {spot, words, name?}
       this.path = here();
+      this.mark = null;
       this.small = localStorage.getItem("desk:small") === "1";
       const last = sessionStorage.getItem("desk:last");
       sessionStorage.removeItem("desk:last");
       this.load().then(() => {
         if (last) this.undoable(JSON.parse(last));
-        if (this.page.text?.changes && !this.small) { this.panel = "changes"; this.draw(); }
+        if ((this.page.text?.changes || this.page.text?.look?.length) && !this.small) { this.panel = "checks"; this.draw(); }
       });
       setInterval(() => this.moved(), 400);
       addEventListener("scroll", () => this.place(), { passive: true, capture: true });
@@ -163,6 +179,10 @@
       const page = await fetch(`/_desk/api/page?path=${encodeURIComponent(path)}`).then((r) => r.json()).catch(() => null);
       if (!page || path !== this.path) return;
       this.page = page;
+      // The site was exchanged between this page and its bar: what is on the screen may be older than what the desk says.
+      if (this.mark === null && page.made !== MADE && !this.asked) { this.asked = true; if (sessionStorage.getItem("desk:again") !== page.made) { sessionStorage.setItem("desk:again", page.made); return location.reload(); } }
+      this.asked = true;
+      this.mark ??= page.text?.mark ?? null; // the version that is on the screen
       // Words that were not kept, because the page was left or loaded again, come back.
       const kept = !this.draft && localStorage.getItem(`desk:draft:${path}`);
       if (kept) this.draft = JSON.parse(kept);
@@ -172,6 +192,7 @@
     moved() {
       if (here() !== this.path) {
         this.path = here();
+        this.mark = null;
         // Only a page that is loaded afresh gets the clock of the stories to come.
         if (this.path.startsWith("/day/") && !window.__later) return location.reload();
         this.panel = null;
@@ -198,9 +219,10 @@
 
     get open() { return this.page.comments.filter((c) => c.open); }
 
-    async verdict(what) {
+    async verdict(what, sure = false) {
       const { text, next } = this.page;
-      if (!(await this.send("verdict", { ids: [text.id], verdict: what }))) return;
+      if (what === "approve" && !sure && text.checks.lacks.length) { this.panel = "warn"; this.draft = null; return this.draw(); }
+      if (!(await this.send("verdict", { texts: [{ id: text.id, mark: this.mark }], verdict: what, sure, how: "read" }))) return;
       const words = { approve: "Approved", back: "Sent back", reject: "Rejected" }[what] + `: ${clip(text.title, 60)}`;
       if (!next) return this.undoable({ id: text.id, words: `${words}. That was the last one.` });
       sessionStorage.setItem("desk:last", JSON.stringify({ id: text.id, words }));
@@ -218,19 +240,20 @@
       const go = (to, sign, name, key) => h("button.icon", { disabled: !to, title: to ? `${name}: ${to.title} (${key})` : `No ${name.toLowerCase()} text`, "aria-label": `${name} text`, onclick: () => { location.href = to.path; } }, sign);
       let judge = [];
       if (text) {
-        const decided = text.standing !== "open";
+        const decided = text.standing !== "open", old = text.mark !== this.mark;
         judge = [
           h("span.line"),
           decided && h("button.word", { onclick: () => this.send("undo", { ids: [text.id] }) }, "Undo"),
           !decided && open > 0 && h("button.word.back", { title: "⌥B", onclick: () => this.verdict("back") }, "Send back", h("span.long", {}, ` with ${many(open, "comment")}`)),
-          !decided && h("button.word.main", { disabled: open > 0, title: open ? "A comment asks for a change, so this text cannot be approved now. Send it back, or delete the comment." : "⌥A", onclick: () => this.verdict("approve") }, "Approve"),
+          !decided && old && h("button.word.main", { title: "This text changed after you opened it", onclick: () => location.reload() }, "Load the new version"),
+          !decided && !old && !text.draft && !text.rests && h("button.word.main", { disabled: open > 0, title: open ? "A comment asks for a change, so this text cannot be approved now. Send it back, or delete the comment." : "⌥A", onclick: () => this.verdict("approve") }, "Approve"),
         ];
       }
       const stands = text && ({ approved: "Approved", back: `Sent back with ${many(open, "comment")}`, rejected: "Rejected" }[text.standing]
-        ?? `${text.changes ? "Correction to what is online" : text.ready ? "Read by Astra" : "Not settled by Astra yet"} · ${left} left`);
+        ?? `${text.rests ? "Being reworked" : text.changes ? "Correction to what is online" : text.draft ? "Still being written" : text.checks.lacks.length ? "Not finished" : "Finished"} · ${left} left`);
       foot.replaceChildren(h("div.bar", { role: "toolbar", "aria-label": "The desk" }, home, this.small ? [toggle, list] : [
         text && h("div.what", {}, h("b", { title: text.title }, text.title.replaceAll("$", "")), h("span", {}, stands)),
-        text?.changes && h("button.word", { "aria-expanded": String(this.panel === "changes"), onclick: () => this.show("changes") }, "Changes"),
+        text && h("button.word", { "aria-expanded": String(this.panel === "checks"), title: "What Lean has certified, and where Astra's review stands", onclick: () => this.show("checks") }, text.changes ? "Changes" : "Checks", h("i", {}, text.checks.lacks.length ? "!" : "✓")),
         comment, list, judge, h("span.line"),
         text ? [go(before, "←", "Previous", "⌥←"), go(next, "→", "Next", "⌥→")] : next && h("a.word", { href: next.path, style: "display:grid;place-items:center;text-decoration:none" }, "Next text to read"),
         toggle,
@@ -250,8 +273,17 @@
       }
       this.box = null;
       const top = (title) => h("header", {}, h("h2", {}, title), h("button.plain", { onclick: () => this.show(this.panel) }, "Close"));
-      if (this.panel === "changes" && this.page.text?.changes) side.replaceChildren(h("section.panel", { "aria-label": "What changed" }, top("What changed"), !this.page.text.changes.length && h("p.small", {}, "Only links or marks changed, no words."),
-        this.page.text.changes.map((p) => h("p.change", {}, p.map(([how, w]) => h(how === "+" ? "ins" : how === "-" ? "del" : "span", {}, rich(w)))))));
+      const text = this.page.text;
+      if (this.panel === "warn" && text) side.replaceChildren(h("section.panel.panel--warn", { role: "alertdialog", "aria-label": "Not finished" }, h("header", {}, h("h2", {}, "This text is not finished")),
+        h("ul", {}, text.checks.lacks.map((l) => h("li", {}, rich(l)))), h("p.small", {}, "If it changes after your approval, you will be asked to read it again."),
+        h("div.acts", { style: "margin-top:16px" }, h("button.go", { onclick: () => this.show("warn") }, "Do not approve yet"), h("button.plain", { onclick: () => this.verdict("approve", true) }, "Approve anyway"))));
+      else if (this.panel === "checks" && text) side.replaceChildren(h("section.panel", { "aria-label": text.changes ? "Changes and checks" : "Checks" }, top(text.changes ? "Changes" : "Checks"),
+        text.why && h("p.small.why", {}, text.asked ? "Why it comes to you: " : "Why you are not asked to read it: ", text.again ? "You judged it or commented on it before." : text.why),
+        text.look?.length > 0 && h("div.look", {}, h("h3", {}, "What to look at"), text.look.map((l) => h("div", {}, h("button.spot", { title: "Show it on the page", onclick: () => this.go({ quote: l.at }) }, rich(`“${clip(l.at, 110)}”`)), h("p", {}, rich(l.ask))))),
+        [["Lean", text.checks.lean.state, text.checks.lean.says], ["Astra", text.checks.astra.state, [text.checks.astra.says]]].map(([name, state, says]) => h(`div.check.check--${state}`, {}, h("b", {}, { done: "✓", open: "!", none: "–" }[state]), h("div", {}, h("h3", {}, `${name}: ${{ done: name === "Lean" ? "formalised" : "review finished", open: name === "Lean" ? "not all formalised" : "review not finished", none: "not formalised" }[state]}`), says.map((line) => h("p.small", {}, rich(line)))))),
+        text.rests && h("p.small", { style: "margin-top:12px" }, `Being reworked. ${text.rests}`),
+        text.changes && h("h3.sub", {}, "What changed since it went online"), text.changes && !text.changes.length && h("p.small", {}, "Only links or marks changed, no words."),
+        (text.changes ?? []).map((p) => h("p.change", {}, p.map(([how, w]) => h(how === "+" ? "ins" : how === "-" ? "del" : "span", {}, rich(w)))))));
       else if (this.panel === "comments" && this.page.comments.length) side.replaceChildren(h("section.panel", { "aria-label": "Comments" }, top("Comments"), this.page.comments.map((c) => this.one(c)),
         this.page.text?.standing === "open" && h("div.last", {}, this.reject())));
       else side.replaceChildren();
@@ -275,7 +307,7 @@
       const ok = h("button.go", { disabled: !box.value.trim(), title: "⌘ Enter", onclick: async () => {
         ok.disabled = true;
         const name = d.name ?? `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-        if (!(await this.send("comment", { name, words: box.value, text: this.page.text?.id ?? null, path: this.path, title: this.page.text?.title ?? document.title, spot: d.spot }))) { ok.disabled = false; return; }
+        if (!(await this.send("comment", { name, words: box.value, text: this.page.text?.id ?? null, mark: this.mark, path: this.path, title: this.page.text?.title ?? document.title, spot: d.spot }))) { ok.disabled = false; return; }
         localStorage.removeItem(`desk:draft:${this.path}`);
         this.draft = null;
         this.panel = "comments";
@@ -365,7 +397,7 @@
       const at = document.activeElement;
       if (this.draft || at?.matches?.("textarea, input, select, math-field, [contenteditable=true]")) return;
       const { text, next, before } = this.page, open = this.open.length, free = text?.standing === "open";
-      const act = { KeyC: () => this.point(), KeyA: free && !open && (() => this.verdict("approve")), KeyB: free && open && (() => this.verdict("back")), ArrowRight: next && (() => { location.href = next.path; }), ArrowLeft: before && (() => { location.href = before.path; }) }[e.code];
+      const act = { KeyC: () => this.point(), KeyA: free && !open && !text.draft && !text.rests && (() => this.verdict("approve")), KeyB: free && open && (() => this.verdict("back")), ArrowRight: next && (() => { location.href = next.path; }), ArrowLeft: before && (() => { location.href = before.path; }) }[e.code];
       if (!act) return;
       e.preventDefault();
       e.stopPropagation();

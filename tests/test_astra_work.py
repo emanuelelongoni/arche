@@ -206,7 +206,7 @@ def test_a_review_is_recorded_and_kinds_take_turns(desk, github, tmp_path, capsy
     report.write_text(f"## {astra.NAME} review of dev.a\nSound.\n")
     w.main(["post", "ReadDevA1", "--report", str(report)])
     assert not astra.queue(*astra.present("origin/main", astra.AHEAD), *astra.records())
-    assert w.to_review(w.Library(), w.board(), astra.records()) is None
+    assert w.to_review(w.Library(), w.board(), astra.ledger()) is None
 
 
 def test_open_claims_of_a_pull_request_come_first(desk, github, tmp_path, monkeypatch, capsys):
@@ -276,6 +276,21 @@ def test_a_piece_goes_back_and_forth_until_it_is_settled(desk, github, tmp_path,
     assert "Nothing is left" in capsys.readouterr().out
 
 
+def test_a_merged_text_that_a_pull_request_changes_is_read_only_there(desk, github):
+    git(desk, "checkout", "-q", "-b", "claude/new", "origin/main")
+    (desk / "library/developments/dev.a.md").write_text("A corrected reading.\n")
+    git(desk, "commit", "-qam", "new")
+    git(desk, "push", "-q", "origin", "claude/new")
+    git(desk, "fetch", "-q", "origin")
+    github["pulls"] = [{"number": 7, "id": 0, "draft": False, "base": {"ref": "main"},
+                        "head": {"ref": "claude/new", "repo": {"full_name": astra.REPO}}}]
+    library = w.Library()
+    tree = library.pulls[0][2]
+    read = [{"unit": "reading:dev.a", "text": tree.fingerprint("reading:dev.a")}]
+    assert w.to_review(library, [], ([], set(), []))["shas"]["reading:dev.a"] == tree.sha
+    assert w.to_review(library, [], (read, set(), []))["units"] == ["drills:dev.a"]
+
+
 def test_what_the_plan_puts_first_is_read_first(desk, github, capsys):
     (desk / "library/pages").mkdir()
     (desk / "library/pages/grp.z.md").write_text("A page.\n")
@@ -320,3 +335,156 @@ def test_a_claim_added_to_a_finished_file_is_new_work(desk, github, tmp_path, mo
     with pytest.raises(SystemExit, match="grp.x.mathematics.yaml#three$"):
         report.write_text(f"## {astra.NAME} certificates: ClaimsGrpX2\n")
         w.main(["finish", "ClaimsGrpX2", "--report", str(report)])
+
+
+def test_a_claim_that_a_pull_request_adds_to_a_certified_file_is_new_work(desk, github, capsys):
+    name = "library/pages/grp.x.mathematics.yaml"
+    page = desk / name
+    page.parent.mkdir()
+
+    def write(branch, **statuses):
+        page.write_text("".join(f"- id: {i}\n  lean:\n    status: {s}\n" for i, s in statuses.items()))
+        git(desk, "add", "library")
+        git(desk, "commit", "-qm", "claims")
+        git(desk, "push", "-q", "origin", *(f"HEAD:{b}" for b in branch))
+    write(["main", astra.AHEAD.removeprefix("origin/")], one="certified", two="certified")
+    write(["claude/page"], one="certified", two="open", three="open")  # two was certified in the base branch since
+    github["pulls"] = [{"number": 7, "draft": False, "head": {"ref": "claude/page", "repo": {"full_name": astra.REPO}},
+                        "base": {"ref": "main"}}]
+    w.main(["next", "certify"])
+    said = capsys.readouterr().out
+    assert "ClaimsGrpX1: certify" in said and f"these entries of {name}: three.\n" in said
+
+
+def test_a_session_that_may_not_push_gets_reviews_only(desk, github, monkeypatch, capsys):
+    monkeypatch.setattr(w, "may_push", lambda: "remote: Permission denied")
+    assert w.main(["next", "certify"]) == 1
+    assert not github.get(w.BOARD)
+    w.main(["next"])
+    said = capsys.readouterr().out
+    assert "Permission denied" in said and "ReadDevA1: review" in said
+
+
+def test_the_push_is_tried_without_pushing(desk, monkeypatch):
+    monkeypatch.setattr(astra, "PAUSES", ())
+    assert w.may_push() == ""
+    assert "cert-try" not in git(desk, "ls-remote", "origin")
+    git(desk, "remote", "set-url", "origin", "/nowhere")
+    assert "nowhere" in w.may_push()
+
+
+def test_a_change_that_leaves_the_mathematics_alone_is_not_read_again(desk, github, capsys):
+    """The owner: Astra reviews a change if and only if the mathematics changed."""
+    ahead = astra.AHEAD.removeprefix("origin/")
+
+    def reading(name, front, body, *branches):
+        path = desk / f"library/developments/{name}.md"
+        path.write_text(f"---\nid: {name}\n{front}---\n{body}\n")
+        git(desk, "add", "library")
+        git(desk, "commit", "-qm", name)
+        git(desk, "push", "-q", "origin", *(f"HEAD:{b}" for b in branches))
+    same = "mathematics-changed: no\n"
+    for name in ("dev.read", "dev.new"):
+        reading(name, "", "Text.", "main", ahead)
+    astra.comment(astra.LEDGER, "read", *(astra.record(u, astra.Tree("HEAD")) for u in ("reading:dev.read", "reading:dev.a", "drills:dev.a")))
+    git(desk, "checkout", "-q", "-b", "claude/raise")
+    for name in ("dev.read", "dev.new"):
+        reading(name, same, "Text with a tool.", "claude/raise")
+    reading("dev.false", "mathematics-changed: yes\n", "New.", "claude/raise")
+    github["pulls"] = [{"id": 0, "number": 7, "draft": False, "head": {"ref": "claude/raise", "repo": {"full_name": astra.REPO}}, "base": {"ref": ahead}}]
+
+    def gets():
+        w.main(["next", "review"])
+        return capsys.readouterr().out
+    assert "reading:dev.false" in gets()  # the only one in the pull request whose mathematics is new
+    w.main(["board"])
+    assert "#7: 1 texts to read, 1 with the mathematics of a text not read yet, 1 pieces not settled" in capsys.readouterr().out
+    said = gets()
+    assert "reading:dev.new" in said and git(desk, "rev-parse", "claude/raise") in said  # never read: after the others, as it stands now
+    assert "Nothing is left" in gets()
+    report = desk / "build/report.md"
+    report.write_text(f"## {astra.NAME} review\nNothing to correct.\n")
+    for name in ("ReadDevNew1", "ReadDevFalse1"):
+        w.main(["post", name, "--report", str(report), "--settled"])
+    w.main(["board"])
+    assert "#7: nothing left" in capsys.readouterr().out
+    # once merged, the text that was read before counts as read, for the desk too
+    git(desk, "push", "-q", "origin", f"HEAD:{ahead}")
+    github["pulls"] = []
+    assert ("reading:dev.read", astra.Tree("HEAD").fingerprint("reading:dev.read")) in {(r["unit"], r["text"]) for r in astra.records()[0]}
+    # the line speaks of that change, not of the next one
+    git(desk, "checkout", "-q", "-b", "claude/later")
+    reading("dev.read", same, "Another theorem.", "claude/later")
+    github["pulls"] = [{"number": 8, "draft": False, "head": {"ref": "claude/later", "repo": {"full_name": astra.REPO}}, "base": {"ref": ahead}}]
+    assert "reading:dev.read" in gets()
+
+
+def test_a_certificate_adds_no_mathematics(desk):
+    name = "library/drills/dev.a.yaml"
+    trees = []
+    for text in ("- id: one\n  answer: 2\n  lean:\n    status: open\n", "- id: one\n  answer: 2\n  lean:\n    status: certified\n    path: x\n",
+                 "- id: one\n  answer: 3\n  lean:\n    status: certified\n    path: x\n", "- id: one\n  answer: 3\n- id: two\n"):
+        (desk / name).write_text(text)
+        git(desk, "commit", "-qam", "x")
+        trees.append(astra.Tree("HEAD"))
+    opened, certified, changed, more = trees
+    assert astra.only_certificates(opened, certified, "drills:dev.a")
+    assert not astra.only_certificates(certified, changed, "drills:dev.a")
+    assert astra.new_claims(changed, more, "drills:dev.a") == ["two"]
+    assert astra.new_claims(certified, opened, "drills:dev.a") == ["one"]
+    # an entry that was read is found again behind its certificate, whatever pull request brought it
+    read = [json.loads(astra.RECORD.search(astra.record("drills:dev.a", opened))[1])]
+    assert [u for u, _, _ in astra.unchanged(certified, "HEAD~3", ["drills:dev.a"], read, [])] == ["drills:dev.a"]
+    assert not astra.unchanged(changed, "HEAD~3", ["drills:dev.a"], read, [])
+
+
+def test_other_texts_are_declared_by_hand(desk, github, monkeypatch, capsys):
+    base = git(desk, "rev-parse", "HEAD")
+    (desk / "library/pages").mkdir()
+    (desk / "library/pages/grp.new.md").write_text("New.\n")
+    (desk / "library/developments/dev.a.md").write_text("A reading, better set.\n")
+    git(desk, "add", "library")
+    git(desk, "commit", "-qm", "x")
+    pull = {"head": {"sha": git(desk, "rev-parse", "HEAD"), "repo": {"full_name": astra.REPO}}, "base": {"sha": base}}
+    git(desk, "push", "-q", "origin", "HEAD:claude/words")
+    real = astra.gh
+    monkeypatch.setattr(astra, "gh", lambda path, *more: pull if path == "pulls/7" else real(path, *more))
+    with pytest.raises(SystemExit):  # it asks for a reason
+        astra.main(["same", "--pr", "7", "reading:dev.a"])
+    with pytest.raises(SystemExit, match="is new"):
+        astra.main(["same", "--pr", "7", "page:grp.new", "--why", "words"])
+    astra.main(["same", "--pr", "7", "reading:dev.a", "--why", "words only --> compared by Opus 5.6"])
+    (one,) = astra.ledger()[2]
+    assert one["unit"] == "reading:dev.a" and one["was"] == astra.Tree(base).fingerprint("reading:dev.a") and "-->" in one["why"]
+
+
+def test_the_queue_reads_every_page_of_open_pull_requests(monkeypatch):
+    """GitHub gives a hundred at a time, and the newest come last."""
+    pulls = [{"number": n} for n in range(1, 107)]
+
+    def gh(path, *args, **kwargs):
+        page = int(path.rsplit("&page=", 1)[1])
+        return pulls[100 * (page - 1):100 * page]
+
+    monkeypatch.setattr(w.astra, "gh", gh)
+    assert [p["number"] for p in w.pulls_open()] == list(range(1, 107))
+
+
+def test_the_claims_of_a_pull_request_can_let_the_others_go_first(desk, github):
+    pulls = []
+    for number, name in ((7, "one"), (8, "two")):
+        git(desk, "checkout", "-q", "-b", f"claude/{name}", "origin/main")
+        path = desk / f"library/inquiries/{name}/mathematics.yaml"
+        path.parent.mkdir(parents=True)
+        path.write_text("- id: a\n  lean:\n    status: open\n")
+        git(desk, "add", "library")
+        git(desk, "commit", "-qm", name)
+        git(desk, "push", "-q", "origin", f"claude/{name}")
+        pulls.append({"number": number, "id": 0, "draft": False, "base": {"ref": "main"},
+                      "head": {"ref": f"claude/{name}", "repo": {"full_name": astra.REPO}}})
+    github["pulls"] = pulls
+    git(desk, "fetch", "-q", "origin")
+    assert w.to_certify(w.Library(), [])["start"] == "claude/one"
+    assert w.to_certify(w.Library(last=[7]), [])["start"] == "claude/two"
+    first = {**w.to_certify(w.Library(last=[7]), []), "comment": 1, "state": "working", "at": w.now().isoformat()}
+    assert w.to_certify(w.Library(last=[7]), [first])["start"] == "claude/one"  # still before what is merged

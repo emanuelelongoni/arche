@@ -1,3 +1,4 @@
+import subprocess
 import sys
 from pathlib import Path
 
@@ -26,6 +27,24 @@ def test_a_list_needs_four_fields(tmp_path):
 def test_unknown_atom_and_missing_file_are_rejected():
     bad = lean_accept.problems([["no.such.atom", "lean/Arche/Lessons/None.lean", "Arche.t", "x"]])
     assert bad == ["no atom no.such.atom", "no file lean/Arche/Lessons/None.lean"]
+
+
+def test_a_question_too_large_for_one_process_is_halved_and_every_item_is_asked():
+    asked = []
+
+    def ask(some):
+        asked.append(some)
+        full = len(some) > 2
+        return subprocess.CompletedProcess([], int(full), "reached its memory mapping limit" if full else "good", None)
+
+    answers = lean_accept.in_parts(ask, [1, 2, 3, 4, 5])
+    assert [part for part in asked if len(part) < 3] == [[1, 2], [3], [4, 5]]
+    assert [answer.returncode for answer in answers] == [0, 0, 0]
+
+
+def test_any_other_fault_is_not_asked_again():
+    fault = subprocess.CompletedProcess([], 1, "unknown identifier", "")
+    assert lean_accept.in_parts(lambda some: fault, [1, 2]) == [fault]
 
 
 def test_bundle_check_finds_unknown_ids_and_titles(tmp_path, capsys):

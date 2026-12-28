@@ -10,6 +10,7 @@ def strip (a : ℝ) := {z : ℂ | |z.im| < a}
 
 variable {a M : ℝ} {f : ℂ → ℂ}
 
+set_option maxHeartbeats 800000 in
 lemma shift (hf : DifferentiableOn ℂ f (strip a))
     (hm : ∀ z ∈ strip a, ‖f z‖ ≤ M) (hp : ∀ z ∈ strip a, f (z + 2 * π) = f z)
     (j : ℤ) (y : ℝ) (hy : |y| < a) :
@@ -62,7 +63,20 @@ lemma shift (hf : DifferentiableOn ℂ f (strip a))
     inv_mul_le_iff₀ (by positivity), mul_comm]
   simpa [abs_of_pos Real.pi_pos] using hnorm
 
-#check Summable.tsum_of_nat_of_neg
-#check Summable.sum_add_tsum_nat_add
-#check Real.exp_nat_mul
-#check le_of_tendsto
+lemma decay (ha : 0 < a) (hf : DifferentiableOn ℂ f (strip a))
+    (hm : ∀ z ∈ strip a, ‖f z‖ ≤ M) (hp : ∀ z ∈ strip a, f (z + 2 * π) = f z)
+    (j : ℤ) :
+    ‖coeff (fun x : ℝ => f x) j‖ ≤ M * Real.exp (-a * |(j : ℝ)|) := by
+  have ht : Tendsto (fun b : ℝ => M * Real.exp (-b * |(j : ℝ)|)) (𝓝[<] a)
+      (𝓝 (M * Real.exp (-a * |(j : ℝ)|))) :=
+    (show Continuous (fun b : ℝ => M * Real.exp (-b * |(j : ℝ)|)) by fun_prop).continuousWithinAt
+  apply ge_of_tendsto ht
+  filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (lt_mem_nhds ha)] with b hb hb0
+  change b < a at hb
+  change 0 < b at hb0
+  rcases le_total 0 (j : ℝ) with hj | hj
+  · rw [abs_of_nonneg hj, mul_comm (-b)]
+    exact shift hf hm hp j (-b) (by rwa [abs_neg, abs_of_pos hb0])
+  · rw [abs_of_nonpos hj, neg_mul_neg, mul_comm b]
+    exact shift hf hm hp j b (by rwa [abs_of_pos hb0])
+

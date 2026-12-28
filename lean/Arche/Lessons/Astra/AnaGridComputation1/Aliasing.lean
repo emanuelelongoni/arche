@@ -56,12 +56,10 @@ private lemma root (n : ℕ) (j : ℤ) :
     refine ⟨k, ?_⟩
     field_simp at h
     norm_cast at h
-    exact_mod_cast h
   · rintro ⟨k, rfl⟩
     refine ⟨k, ?_⟩
     push_cast
     field_simp
-    <;> ring
 
 private lemma power (n l : ℕ) (j : ℤ) :
     wave j (grid n l) = wave j (grid n 1)^l := by
@@ -74,13 +72,13 @@ lemma orth (n : ℕ) (j : ℤ) :
     (∑ l ∈ Finset.range (N n), wave j (grid n l)) / N n =
       if (N n : ℤ) ∣ j then 1 else 0 := by
   have hn : (N n : ℂ) ≠ 0 := by exact_mod_cast (npos n).ne'
-  simp_rw [power]
+  rw [Finset.sum_congr rfl (fun l _ => power n l j)]
   split_ifs with h
   · simp [(root n j).mpr h, hn]
   · have hz : wave j (grid n 1)^N n = 1 := by
       rw [← power, wave, grid]
       push_cast
-      rw [mul_div_cancel_right₀ _ hn, ← mul_assoc, mul_assoc _ (π:ℂ) I, ← mul_assoc]
+      rw [mul_div_cancel_right₀ _ hn]
       exact exp_int_mul_two_pi_mul_I j
     have he := geom_sum_mul (wave j (grid n 1)) (N n)
     rw [hz, sub_self] at he
@@ -98,11 +96,77 @@ private lemma inside (n : ℕ) (i : ℤ) : rep n i ∈ band n := by
 
 private lemma same (n : ℕ) (i : ℤ) : (N n:ℤ) ∣ i - rep n i := by
   rw [rep, show i - ((i+n) % (N n:ℤ) - n) = (i+n) - (i+n) % (N n:ℤ) by ring]
-  exact Int.dvd_self_sub_emod _ _
+  exact Int.dvd_self_sub_emod
 
 private lemma unique {n : ℕ} {i j : ℤ} (hi : i ∈ band n) (hj : j ∈ band n)
     (h : (N n:ℤ) ∣ i-j) : i = j := by
   by_contra he
-  have e := Int.le_of_dvd (abs_pos.mpr (sub_ne_zero.mpr he)) (dvd_abs.mpr h)
+  have e := Int.le_of_dvd (abs_pos.mpr (sub_ne_zero.mpr he)) (show (N n:ℤ) ∣ |i-j| by rcases abs_choice (i-j) with e|e <;> rw [e] <;> simp [h])
   simp only [band, Finset.mem_Icc, N] at *
   omega
+
+private lemma equivRep {n : ℕ} {j : ℤ} (hj : j ∈ band n) (i : ℤ) :
+    (N n:ℤ) ∣ i-j ↔ rep n i = j := by
+  constructor
+  · intro h
+    apply unique (inside n i) hj
+    rw [show rep n i - j = (i-j) - (i-rep n i) by ring]
+    exact dvd_sub h (same n i)
+  · rintro rfl; exact same n i
+
+variable {f : ℝ → ℂ}
+
+def expansion (f : ℝ → ℂ) := ∀ x, HasSum (fun j => coeff f j * wave j x) (f x)
+
+private lemma proj (n : ℕ) (hf : expansion f) (j : ℤ) :
+    HasSum (fun i => if (N n:ℤ) ∣ i-j then coeff f i else 0) (gamma n f j) := by
+  have h := hasSum_sum (s := Finset.range (N n))
+    (fun l _ => (hf (grid n l)).mul_right (wave (-j) (grid n l)))
+  refine (h.div_const (N n : ℂ)).congr_fun fun i => ?_
+  simp only [mul_assoc, mulWave, ← Finset.mul_sum, mul_div_assoc, orth]
+  split <;> simp
+
+lemma aliases (n : ℕ) (hf : expansion f) (j : ℤ) :
+    HasSum (fun m : ℤ => coeff f (j + m * N n)) (gamma n f j) := by
+  let g (m : ℤ) := j + m * N n
+  have hn : (N n:ℤ) ≠ 0 := by exact_mod_cast (npos n).ne'
+  have hi : Function.Injective g := by
+    intro a b h
+    exact mul_right_cancel₀ hn (add_left_cancel h)
+  have he : ∀ i ∉ Set.range g, (if (N n:ℤ) ∣ i-j then coeff f i else 0) = 0 := by
+    intro i h
+    apply if_neg
+    rintro ⟨m, hm⟩
+    exact h ⟨m, by unfold g; linarith⟩
+  refine ((hi.hasSum_iff he).mpr (proj n hf j)).congr_fun fun m => ?_
+  simp [g]
+
+private lemma folded (n : ℕ) (hf : expansion f) (x : ℝ) :
+    HasSum (fun i => coeff f i * wave (rep n i) x) (F n f x) := by
+  have h := hasSum_sum (s := band n) (fun j _ => (proj n hf j).mul_right (wave j x))
+  refine h.congr_fun fun i => ?_
+  rw [Finset.sum_eq_single_of_mem _ (inside n i)]
+  · simp [same]
+  · intro j hj hj'
+    rw [if_neg (mt (equivRep hj i).mp (Ne.symm hj')), zero_mul]
+
+lemma interpolate (n : ℕ) (hf : expansion f) (l : ℕ) : F n f (grid n l) = f (grid n l) := by
+  apply (folded n hf _).unique
+  refine (hf _).congr_fun fun i => ?_
+  have e : wave (i-rep n i) (grid n l) = 1 := by
+    rw [power, (root n _).mpr (same n i), one_pow]
+  have q : wave i (grid n l) = wave (rep n i) (grid n l) := by
+    rw [wave, wave, Complex.exp_eq_exp_iff_exp_sub_eq_one, ← sub_mul, ← Int.cast_sub]
+    exact e
+  rw [q]
+
+lemma recover (n : ℕ) (a : ℤ → ℂ) {j : ℤ} (hj : j ∈ band n) :
+    gamma n (poly n a) j = a j := by
+  unfold gamma poly
+  simp_rw [Finset.sum_mul, mul_assoc, mulWave]
+  rw [Finset.sum_comm, Finset.sum_div]
+  simp_rw [← Finset.mul_sum, mul_div_assoc, orth]
+  rw [Finset.sum_eq_single_of_mem _ hj]
+  · simp
+  · intro i hi he
+    rw [if_neg (mt (unique hi hj) he), mul_zero]

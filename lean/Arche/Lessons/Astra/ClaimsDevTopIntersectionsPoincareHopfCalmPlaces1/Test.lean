@@ -119,9 +119,64 @@ private lemma sign {A : ℂ →L[ℝ] ℂ} (s : (A 1).im = (A I).re)
   have hv : v = v.re • (1 : ℂ) + v.im • I := by simp [Complex.real_smul]
   change 0 ≤ (A 1).re * (fun w => ⟪A w, w⟫) v
   conv_rhs => rhs; rw [hv]
+  dsimp only
   rw [quad s]
   have h := add_nonneg (sq_nonneg ((A 1).re*v.re + (A I).re*v.im))
     (mul_nonneg hd.le (sq_nonneg v.im))
   rw [det, s] at h
   convert h using 1
   ring
+
+private lemma sufficient (hc : ContDiffAt ℝ 2 h z) (hz : gradient h z = 0)
+    (hd : 0 < (H h z).det) : IsLocalExtr h z := by
+  let k := (H h z 1).re
+  have hk : k ≠ 0 := by
+    intro he
+    have Hpos := hd
+    rw [det, symm hc, show (H h z 1).re = 0 from he] at Hpos
+    nlinarith
+  have ha : ContinuousAt (H h) z := (smooth hc).continuousAt_fderiv one_ne_zero
+  have hs : ContinuousAt (fun y => (H h y).det) z := by
+    simp_rw [det]
+    have h1 : ContinuousAt (fun y => H h y 1) z := ha.clm_apply continuousAt_const
+    have hi : ContinuousAt (fun y => H h y I) z := ha.clm_apply continuousAt_const
+    exact (h1.re.mul hi.im).sub (h1.im.mul hi.re)
+  have he : ContinuousAt (fun y => k * (H h y 1).re) z :=
+    continuousAt_const.mul (ha.clm_apply continuousAt_const).re
+  have hp : ∀ᶠ y in 𝓝 z, 0 ≤ k * (h y - h z) := by
+    obtain ⟨ε,hε,hh⟩ := Metric.eventually_nhds_iff.mp
+      (((hc.eventually (by simp)).and (hs.eventually (lt_mem_nhds hd))).and
+        (he.eventually (lt_mem_nhds (mul_self_pos.mpr hk))))
+    filter_upwards [Metric.ball_mem_nhds z hε] with y hy
+    have hj (s : ℝ) (hs : s ∈ Icc 0 1) := hh (y := z + s • (y-z)) (by
+      rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_nonneg hs.1]
+      exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) hs.2)
+        (by rwa [← dist_eq_norm]))
+    obtain ⟨r, hr, l, hl, eq⟩ := ray hz (v := y-z) zero_lt_one (fun s hs => (hj s hs).1.1)
+    rw [one_smul, add_sub_cancel] at eq
+    obtain ⟨⟨hc',hd'⟩,hp'⟩ := hj r (Ioo_subset_Icc_self hr)
+    rw [eq, mul_left_comm]
+    apply mul_nonneg hl.le
+    apply nonneg_of_mul_nonneg_right _ hp'
+    rw [mul_mul_mul_comm]
+    exact mul_nonneg (mul_self_nonneg k) (sign (symm hc') hd' _)
+  rcases lt_or_gt_of_ne hk with hn|hn
+  · right
+    filter_upwards [hp] with y hy
+    exact sub_nonpos.mp (nonpos_of_mul_nonneg_right hy hn)
+  · left
+    filter_upwards [hp] with y hy
+    exact sub_nonneg.mp (nonneg_of_mul_nonneg_right hy hn)
+
+theorem test (hc : ContDiffAt ℝ 2 h z) (hz : gradient h z = 0)
+    (hd : (fderiv ℝ (gradient h) z).det ≠ 0) :
+    IsLocalExtr h z ↔ 0 < (fderiv ℝ (gradient h) z).det := by
+  refine ⟨?_, sufficient hc hz⟩
+  rintro (hmin|hmax)
+  · exact force (symm hc) one_ne_zero (necessary hc hz
+      (hmin.mono fun y hy => by simpa using sub_nonneg.mpr hy)) hd
+  · exact force (symm hc) (neg_ne_zero.mpr one_ne_zero) (necessary hc hz
+      (hmax.mono fun y hy => by simpa using sub_nonpos.mpr hy)) hd
+
+end
+end Arche.Lessons.Astra.ClaimsDevTopIntersectionsPoincareHopfCalmPlaces1.Test

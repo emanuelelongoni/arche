@@ -2,8 +2,9 @@ id: geo.packing.false-twelve-one-way.witness
 kind: witness
 cluster: geo-packing
 status: draft
-title: "Twelve balls that do not touch each other"
-gist: "At the corners of an icosahedron the twelve balls have gaps between them, while in the pile of oranges each touches four others."
+title: Twelve balls that do not touch each other
+gist: At the corners of an icosahedron the twelve balls have gaps between them, while in the pile of oranges each
+  touches four others.
 body: |-
   Let $\varphi=\frac{1+\sqrt5}2$, so $\varphi^2=\varphi+1$. The twelve vectors
   $$(0,\pm1,\pm\varphi),\qquad(\pm1,\pm\varphi,0),\qquad(\pm\varphi,0,\pm1)$$
@@ -23,7 +24,12 @@ refutes: geo.packing.false-twelve-one-way
 requires:
 - atom: geo.packing.false-twelve-one-way
   capability: read
-  reason: "Test the claim on two well-known solids."
+  reason: Test the claim on two well-known solids.
 parts:
 - id: what-is-true
-  title: "What is true"
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/GeoPackingOTouchingBalls2/Arrangements.lean
+  declaration: Arche.Lessons.Astra.GeoPackingOTouchingBalls2.Arrangements.certificate
+  scope: Two noncongruent sets of twelve unit vectors in space with pairwise scalar products at most one half, and
+    no finite list covers all such arrangements up to orthogonal maps.

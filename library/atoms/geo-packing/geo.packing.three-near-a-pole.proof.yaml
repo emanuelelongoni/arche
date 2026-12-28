@@ -2,8 +2,8 @@ id: geo.packing.three-near-a-pole.proof
 kind: proof
 cluster: geo-packing
 status: draft
-title: "One well-chosen sum of the vectors"
-gist: "The scalar product of the pole with one combination of the vectors is at most the length of this combination."
+title: One well-chosen sum of the vectors
+gist: The scalar product of the pole with one combination of the vectors is at most the length of this combination.
 body: |-
   *The idea*
 
@@ -40,40 +40,58 @@ proves: geo.packing.three-near-a-pole
 requires:
 - atom: geo.packing.three-near-a-pole
   capability: read
-  reason: "Know the three claims."
+  reason: Know the three claims.
 parts:
 - id: idea
-  title: "The idea"
+  title: The idea
 - id: argument
-  title: "The argument"
+  title: The argument
 - id: remarks
-  title: "Remarks"
+  title: Remarks
 steps:
 - id: s1
-  title: "At most three"
-  output: "Part (a) holds."
+  title: At most three
+  output: Part (a) holds.
 - id: s2
-  title: "The quadratic inequality"
-  output: "Part (b) holds."
+  title: The quadratic inequality
+  output: Part (b) holds.
 - id: s3
-  title: "A bound from the threshold"
-  output: "For $2\\le m\\le3$ we have $\\sum a_i^2\\le(S-(m-1)\\tau)^2+(m-1)\\tau^2$."
+  title: A bound from the threshold
+  output: For $2\le m\le3$ we have $\sum a_i^2\le(S-(m-1)\tau)^2+(m-1)\tau^2$.
 - id: s4
-  title: "Three positions"
-  output: "Part (c) holds."
-  after: [s2, s3]
+  title: Three positions
+  output: Part (c) holds.
+  after:
+  - s2
+  - s3
 hypotheses:
-- hypothesis: "$\\langle y_i,y_j\\rangle\\le\\frac12$ for $i\\ne j$"
-  used_in: [s1, s2]
-- hypothesis: "All $a_i\\ge\\frac1{\\sqrt2}$, and in (a) even greater"
-  used_in: [s1, s2, s3]
-- hypothesis: "$n\\le3$ in (a)"
-  used_in: [s1]
-- hypothesis: "$m\\le3$ in (b) and (c)"
-  used_in: [s2, s4]
-- hypothesis: "$\\alpha\\ge0$ in (c)"
-  used_in: [s4]
+- hypothesis: $\langle y_i,y_j\rangle\le\frac12$ for $i\ne j$
+  used_in:
+  - s1
+  - s2
+- hypothesis: All $a_i\ge\frac1{\sqrt2}$, and in (a) even greater
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $n\le3$ in (a)
+  used_in:
+  - s1
+- hypothesis: $m\le3$ in (b) and (c)
+  used_in:
+  - s2
+  - s4
+- hypothesis: $\alpha\ge0$ in (c)
+  used_in:
+  - s4
 techniques:
 - atom: tech.compute-one-thing-in-two-ways
-  citation: "Step 2, the number $\\langle p,v\\rangle$"
-  span: [s2]
+  citation: Step 2, the number $\langle p,v\rangle$
+  span:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Astra/GeoPackingOTouchingBalls1/Pole.lean
+  declaration: Arche.Lessons.Astra.GeoPackingOTouchingBalls1.Pole.certificate
+  scope: All three parts and angle identities for finite families in finite dimensional real inner product spaces.
+    Step 1 uses the negative mutual inner products of projections, splitting a dependence by sign in place of planar
+    angular ordering. Steps 2 to 4 use the weighted vector sum, excess over the threshold and both convex quadratics.

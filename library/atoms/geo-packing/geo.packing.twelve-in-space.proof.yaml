@@ -2,8 +2,9 @@ id: geo.packing.twelve-in-space.proof
 kind: proof
 cluster: geo-packing
 status: draft
-title: "A polynomial that may be positive near the antipode"
-gist: "One gives up the sign of the polynomial opposite to the point and pays for it with a bound for the few points that can lie there."
+title: A polynomial that may be positive near the antipode
+gist: One gives up the sign of the polynomial opposite to the point and pays for it with a bound for the few points
+  that can lie there.
 body: |-
   *The idea*
 
@@ -39,52 +40,68 @@ proves: geo.packing.twelve-in-space
 relations:
 - relation: contrasts-with
   target: geo.packing.delsarte
-  reason: "There the polynomial is at most 0 at every scalar product that can occur. Here it may be positive near the antipode."
+  reason: There the polynomial is at most 0 at every scalar product that can occur. Here it may be positive near
+    the antipode.
 requires:
 - atom: geo.packing.twelve-in-space
   capability: read
-  reason: "Know the claim."
+  reason: Know the claim.
 - atom: geo.packing.positive-polynomials
   capability: apply
-  reason: "Bound the double sum from below."
+  reason: Bound the double sum from below.
 - atom: geo.packing.space-polynomial
   capability: apply
-  reason: "Use the signs of the polynomial, the two parabolas and their values at the corners."
+  reason: Use the signs of the polynomial, the two parabolas and their values at the corners.
 - atom: geo.packing.three-near-a-pole
   capability: apply
-  reason: "Bound the number of points near the antipode and the sum of a parabola over them."
+  reason: Bound the number of points near the antipode and the sum of a parabola over them.
 - atom: ana.approx.legendre
   capability: apply
-  reason: "Recognise the polynomials for dimension three."
+  reason: Recognise the polynomials for dimension three.
 parts:
 - id: idea
-  title: "The idea"
+  title: The idea
 - id: argument
-  title: "The argument"
+  title: The argument
 - id: remarks
-  title: "Remarks"
+  title: Remarks
 steps:
 - id: s1
-  title: "From balls to directions"
-  output: "If $x_1,\\ldots,x_N$ are the directions to the centres of the touching balls, then $\\langle x_i,x_j\\rangle\\le\\frac12$ for $i\\ne j$."
+  title: From balls to directions
+  output: If $x_1,\ldots,x_N$ are the directions to the centres of the touching balls, then $\langle x_i,x_j\rangle\le\frac12$
+    for $i\ne j$.
 - id: s2
-  title: "What one point sees"
-  output: "For each $i$ we have $\\sum_{j=1}^NF(\\langle x_i,x_j\\rangle)<1365$."
-  after: [s1]
+  title: What one point sees
+  output: For each $i$ we have $\sum_{j=1}^NF(\langle x_i,x_j\rangle)<1365$.
+  after:
+  - s1
 - id: s3
-  title: "Add over all points"
-  output: "$N\\le12$."
-  after: [s2]
+  title: Add over all points
+  output: $N\le12$.
+  after:
+  - s2
 - id: s4
-  title: "Twelve are possible"
-  output: "Twelve balls can touch."
-  after: [s1]
+  title: Twelve are possible
+  output: Twelve balls can touch.
+  after:
+  - s1
 hypotheses:
-- hypothesis: "The balls are equal and their interiors are disjoint"
-  used_in: [s1]
-- hypothesis: "The dimension is three"
-  used_in: [s2, s3]
+- hypothesis: The balls are equal and their interiors are disjoint
+  used_in:
+  - s1
+- hypothesis: The dimension is three
+  used_in:
+  - s2
+  - s3
 techniques:
 - atom: tech.compute-one-thing-in-two-ways
-  citation: "Steps 2 and 3, the double sum of $F$"
-  span: [s2, s3]
+  citation: Steps 2 and 3, the double sum of $F$
+  span:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Astra/GeoPackingOTouchingBalls1/Twelve.lean
+  declaration: Arche.Lessons.Astra.GeoPackingOTouchingBalls1.Twelve.certificate
+  scope: Sharp upper bound and attainment both for sets of touching unit balls and for unit vectors with pairwise
+    scalar products at most one half. Uses the cap bound, both quadratic comparisons, Legendre positivity and the
+    explicit twelve signed vectors.

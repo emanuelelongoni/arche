@@ -2,8 +2,9 @@ id: geo.packing.delsarte-space.proof
 kind: proof
 cluster: geo-packing
 status: draft
-title: "Weights that bind every polynomial"
-gist: "Ten scalar products with suitable weights give a lower bound for the quotient that holds for all admissible polynomials at once."
+title: Weights that bind every polynomial
+gist: Ten scalar products with suitable weights give a lower bound for the quotient that holds for all admissible
+  polynomials at once.
 body: |-
   *The idea*
 
@@ -42,38 +43,50 @@ proves: geo.packing.delsarte-space
 requires:
 - atom: geo.packing.delsarte-space
   capability: read
-  reason: "Know the claims."
+  reason: Know the claims.
 - atom: ana.approx.legendre
   capability: apply
-  reason: "Use the recursion, and calculate values and coefficients."
+  reason: Use the recursion, and calculate values and coefficients.
 parts:
 - id: idea
-  title: "The idea"
+  title: The idea
 - id: argument
-  title: "The argument"
+  title: The argument
 - id: remarks
-  title: "Remarks"
+  title: Remarks
 steps:
 - id: s1
-  title: "A polynomial that gives thirteen"
-  output: "Part (a) holds."
+  title: A polynomial that gives thirteen
+  output: Part (a) holds.
 - id: s2
-  title: "The values become small"
-  output: "For $k\\ge1$ and $-1<t<1$ we have $|P_k(t)|\\le\\frac1{\\sqrt{1-t^2}}\\sqrt{\\frac\\pi{2k}}$."
+  title: The values become small
+  output: For $k\ge1$ and $-1<t<1$ we have $|P_k(t)|\le\frac1{\sqrt{1-t^2}}\sqrt{\frac\pi{2k}}$.
 - id: s3
-  title: "Ten places and their weights"
-  output: "Let the places $t_i$ and the weights $w_i$ be given by the table; then $A_k=1+\\sum_iw_iP_k(t_i)$ is positive for all $k\\ge0$, and $A_0=\\frac{521}{40}$."
-  after: [s2]
+  title: Ten places and their weights
+  output: Let the places $t_i$ and the weights $w_i$ be given by the table; then $A_k=1+\sum_iw_iP_k(t_i)$ is positive
+    for all $k\ge0$, and $A_0=\frac{521}{40}$.
+  after:
+  - s2
 - id: s4
-  title: "The bound for all polynomials"
-  output: "Part (b) holds."
-  after: [s3]
+  title: The bound for all polynomials
+  output: Part (b) holds.
+  after:
+  - s3
 hypotheses:
-- hypothesis: "$c_0>0$ and all $c_k\\ge0$"
-  used_in: [s4]
-- hypothesis: "$f(t)\\le0$ for $-1\\le t\\le\\frac12$"
-  used_in: [s4]
+- hypothesis: $c_0>0$ and all $c_k\ge0$
+  used_in:
+  - s4
+- hypothesis: $f(t)\le0$ for $-1\le t\le\frac12$
+  used_in:
+  - s4
 techniques:
 - atom: tech.compute-one-thing-in-two-ways
-  citation: "Step 4, the sum $f(1)+\\sum w_if(t_i)$"
-  span: [s4]
+  citation: Step 4, the sum $f(1)+\sum w_if(t_i)$
+  span:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Astra/GeoPackingOTouchingBalls1/D3.lean
+  declaration: Arche.Lessons.Astra.GeoPackingOTouchingBalls1.D3.certificate
+  scope: Both parts for Legendre polynomials of arbitrary degree. Includes the 13-ball bound, the integral and Gaussian
+    estimates, kernel-checked integer recurrence below 700, rational upper bounds at the nine interior nodes thereafter,
+    and the weighted sum lower bound for every admissible polynomial.

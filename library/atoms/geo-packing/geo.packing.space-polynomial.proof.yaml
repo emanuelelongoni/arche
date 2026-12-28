@@ -2,8 +2,9 @@ id: geo.packing.space-polynomial.proof
 kind: proof
 cluster: geo-packing
 status: draft
-title: "Cut the interval until all coefficients are positive"
-gist: "Written in powers of the distances from the two ends of a short interval, each polynomial has only positive coefficients."
+title: Cut the interval until all coefficients are positive
+gist: Written in powers of the distances from the two ends of a short interval, each polynomial has only positive
+  coefficients.
 body: |-
   *The idea*
 
@@ -63,34 +64,44 @@ proves: geo.packing.space-polynomial
 requires:
 - atom: geo.packing.space-polynomial
   capability: read
-  reason: "Know the claims."
+  reason: Know the claims.
 - atom: ana.approx.legendre
   capability: apply
-  reason: "Compute the polynomials by the recursion."
+  reason: Compute the polynomials by the recursion.
 parts:
 - id: idea
-  title: "The idea"
+  title: The idea
 - id: argument
-  title: "The argument"
+  title: The argument
 - id: remarks
-  title: "Remarks"
+  title: Remarks
 steps:
 - id: s1
-  title: "The coefficients"
-  output: "The formula for $F$ holds, and $F(1)=1095$."
+  title: The coefficients
+  output: The formula for $F$ holds, and $F(1)=1095$.
 - id: s2
-  title: "Negative in the middle"
-  output: "Part (a) holds."
-  after: [s1]
+  title: Negative in the middle
+  output: Part (a) holds.
+  after:
+  - s1
 - id: s3
-  title: "Below a number and two parabolas"
-  output: "Part (b) holds."
-  after: [s1]
+  title: Below a number and two parabolas
+  output: Part (b) holds.
+  after:
+  - s1
 - id: s4
-  title: "The corners"
-  output: "Part (c) holds."
+  title: The corners
+  output: Part (c) holds.
 hypotheses:
-- hypothesis: "$-\\frac1{\\sqrt2}\\le t\\le\\frac12$ in (a)"
-  used_in: [s2]
-- hypothesis: "$\\frac1{\\sqrt2}\\le a\\le1$ in (b)"
-  used_in: [s3]
+- hypothesis: $-\frac1{\sqrt2}\le t\le\frac12$ in (a)
+  used_in:
+  - s2
+- hypothesis: $\frac1{\sqrt2}\le a\le1$ in (b)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Astra/GeoPackingOTouchingBalls1/Space.lean
+  declaration: Arche.Lessons.Astra.GeoPackingOTouchingBalls1.Space.certificate
+  scope: Full Legendre expansion and value at one, strict interval inequalities from positive Bernstein coefficients
+    on the same subdivisions, and all six quadratic sum bounds. Binomial factors and positive scalings are absorbed
+    into the exact coefficients.

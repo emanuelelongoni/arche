@@ -1,4 +1,5 @@
 import Mathlib
+import Arche.Drills.Items.Colourings
 
 set_option autoImplicit false
 
@@ -53,6 +54,43 @@ theorem benchRemainders :
 
 theorem bench : (type_of% benchMaps) ∧ (type_of% benchSigns) ∧ (type_of% benchRemainders) :=
   ⟨benchMaps, benchSigns, benchRemainders⟩
+
+open Finset
+
+theorem gcd (n a : ℕ) (hn : 1 ≤ n) (_ha : 1 ≤ a) :
+    n ∣ (∑ j ∈ range n, a ^ Nat.gcd (j + 1) n) ∧
+    (n.Prime → n ∣ a ^ n - a) := by
+  have : NeZero n := ⟨by omega⟩
+  let f (j : ℕ) := a ^ Nat.gcd n j
+  have he : (∑ j ∈ range n, a ^ Nat.gcd (j + 1) n) = ∑ j ∈ range n, f j := by
+    have h := (sum_range_succ' f n).symm.trans (sum_range_succ f n)
+    have h0 : f 0 = f n := by simp [f]
+    rw [h0] at h
+    exact (sum_congr rfl fun j _ => congrArg (a ^ ·) (Nat.gcd_comm (j + 1) n)).trans
+      (Nat.add_right_cancel h)
+  have hd : n ∣ ∑ j ∈ range n, f j := by
+    have h := Arche.Drills.Items.Colourings.necklace_count n (Fin a)
+    simp only [Nat.card_fin] at h
+    exact ⟨_, h.symm⟩
+  refine ⟨he.symm ▸ hd, ?_⟩
+  intro hp
+  have hsum : (∑ j ∈ range n, f j) = (n - 1) * a + a ^ n := by
+    conv_lhs => arg 1; arg 1; rw [← Nat.sub_add_cancel hn]
+    rw [sum_range_succ']
+    have hone : ∀ j ∈ range (n - 1), f (j + 1) = a := by
+      intro j hj
+      have hj' := mem_range.mp hj
+      have hc := hp.coprime_iff_not_dvd.mpr (Nat.not_dvd_of_pos_of_lt
+        (show 0 < j + 1 by omega) (by omega))
+      simp [f, hc.gcd_eq_one]
+    rw [sum_congr rfl hone]
+    simp [f]
+  rw [hsum] at hd
+  have h := Nat.dvd_sub hd (dvd_mul_right n a)
+  have hna : n * a = (n - 1) * a + a := by
+    rw [← Nat.succ_mul, Nat.succ_eq_add_one, Nat.sub_add_cancel hn]
+  rw [hna, Nat.add_sub_add_left] at h
+  exact h
 
 end
 end Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting2.Examples

@@ -258,3 +258,46 @@ theorem triple (p : E) (y : ι → E) (hp : ‖p‖ = 1)
     (by rw [tauHalf]; nlinarith [sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)])
     (by rw [sq_sqrt (by norm_num)]; norm_num) (by positivity)
   refine h.trans (max_le_max (max_le_max ?_ ?_) ?_) <;> (try unfold τ) <;> exact le_of_eq (by ring)
+
+open InnerProductGeometry
+
+/-- All claims, including the angular interpretation. The estimates also
+hold in dimensions less than two whenever the hypotheses are met. -/
+theorem certificate [FiniteDimensional ℝ E] (p : E) (y : ι → E) (hp : ‖p‖ = 1)
+    (hy : ∀ i, ‖y i‖ = 1) (sep : ∀ i j, i ≠ j → ⟪y i,y j⟫ ≤ 1/2)
+    (near : ∀ i, 1 / √2 ≤ ⟪p,y i⟫) :
+    let m := Fintype.card ι
+    let a (i : ι) := ⟪p,y i⟫
+    let S := ∑ i, a i
+    (Module.finrank ℝ E ≤ 3 → (∀ i, 1 / √2 < a i) → m ≤ 3) ∧
+    (1 ≤ m → m ≤ 3 → (∑ i, a i ^ 2) ≤ 1/2 + S^2/((m:ℝ)+1) ∧
+      S^2 ≤ (m:ℝ)*(m+1)/2) ∧
+    (∀ (q : ℝ → ℝ) (α β γ : ℝ), (∀ x, q x = α*x^2 + β*x + γ) → 0 ≤ α →
+      (m = 2 → ∑ i, q (a i) ≤ max (max (q (1/√2) + q (1/√2))
+        (q ((√6 + √2)/4) + q (1/√2))) (q (√3/2) + q (√3/2))) ∧
+      (m = 3 → ∑ i, q (a i) ≤ max (max (q (1/√2) + q (1/√2) + q (1/√2))
+        (q (2*√2/3) + q (1/√2) + q (1/√2))) (q (√(2/3)) + q (√(2/3)) + q (√(2/3))))) ∧
+    (∀ i, angle p (y i) ≤ π/4) ∧ (∀ i j, i ≠ j → π/3 ≤ angle (y i) (y j)) ∧
+    cos (π/12) = (√6 + √2)/4 ∧ cos (π/4) = 1/√2 ∧ cos (π/6) = √3/2 := by
+  intro m a S
+  have quarter : cos (π/4) = 1/√2 := cos_pi_div_four.trans tauHalf.symm
+  refine ⟨few p y hp hy sep, fun _ => bounds p y hp hy sep near,
+    fun q α β γ hq ha => ⟨fun h => pair p y hp hy sep near h q α β γ hq ha,
+      fun h => triple p y hp hy sep near h q α β γ hq ha⟩,
+    ?_, ?_, ?_, quarter, cos_pi_div_six⟩
+  · intro i
+    by_contra! h
+    have hh := cos_lt_cos_of_nonneg_of_le_pi (by positivity) (angle_le_pi _ _) h
+    rw [cos_angle, hp, hy, one_mul, div_one, quarter] at hh
+    exact (near i).not_gt hh
+  · intro i j h
+    by_contra! k
+    have hh := cos_lt_cos_of_nonneg_of_le_pi (angle_nonneg _ _) (by linarith [pi_pos]) k
+    rw [cos_angle, hy, hy, one_mul, div_one, cos_pi_div_three] at hh
+    exact (sep i j h).not_gt hh
+  · rw [show π/12 = π/4 - π/6 by ring, cos_sub, cos_pi_div_four, cos_pi_div_six,
+      sin_pi_div_four, sin_pi_div_six, show (6:ℝ) = 2*3 by norm_num,
+      sqrt_mul (by norm_num : (0:ℝ) ≤ 2)]
+    ring
+
+end Arche.Lessons.Astra.GeoPackingOTouchingBalls1.Pole

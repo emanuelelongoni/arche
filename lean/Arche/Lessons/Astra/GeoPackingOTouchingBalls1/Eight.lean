@@ -55,7 +55,8 @@ private theorem model {ι : Type} {D : Diagram ι} {a : ι ≃ simple Φ v}
   have preserve (x y : E) : ⟪F x, F y⟫ = ⟪x,y⟫ :=
     LinearMap.congr_fun (LinearMap.congr_fun gram x) y
   have posMem : ∀ x ∈ pos Φ v, ∃ b ∈ L, F x = emb c b := by
-    apply pos_induction h hv
+    intro z hz
+    refine pos_induction h hv (p := fun x => ∃ b ∈ L, F x = emb c b) ?_ ?_ hz
     · intro x hx
       obtain ⟨i, hi⟩ := a.surjective ⟨x, hx⟩
       exact ⟨u i, hu i, by simpa [hi] using map i⟩
@@ -101,7 +102,7 @@ private theorem classical_bound {ι : Type} {D : Diagram ι} {a : ι ≃ simple 
     let y := sg j.1.val.2
     if j.2 = 0 then x - y else if j.2 = 1 then x + y else -(x + y)
   have hc : Nat.card J = (N * N - N) * 3 := by
-    simp [J, Nat.card_eq_fintype_card, Finset.offDiag_card]
+    simp only [J, Nat.card_eq_fintype_card, Fintype.card_prod, Fintype.card_coe, Finset.offDiag_card, Finset.card_univ, Fintype.card_fin]
   rw [← hc]
   refine model h hv hn hd single u 1 (by simp [diag]) (fun i j hij => by simp [off i j hij])
     Set.univ (by simp) (by simp) (by simp) f ?_
@@ -239,7 +240,7 @@ private theorem ebound (l : Fin 3 → ℕ) {a : S l ≃ simple Φ v}
   let f : J → Fin 8 → ℤ := Sum.elim (fun p => Roots.layer 0 (Roots.signed p))
     (fun s => Roots.layer 1 (Roots.signs s.val))
   have hc : Nat.card J = 176 := by
-    simp [J, Nat.card_eq_fintype_card, Roots.integerCount, size]
+    simp only [J, Nat.card_eq_fintype_card, Fintype.card_sum, Fintype.card_coe, Roots.integerCount, size]; decide
   rw [← hc]
   let L : Set (Fin 8 → ℤ) := {x | x ∈ L8 ∧ x 6 = -x 7}
   have single : ∀ i j, arms l i j ≤ 1 := by
@@ -248,11 +249,10 @@ private theorem ebound (l : Fin 3 → ℕ) {a : S l ≃ simple Φ v}
     (fun i j hij => ?_) L (fun i => ⟨hu i, he i⟩) ?_ ?_ f ?_
   · rw [h4 i j hij]
     push_cast
-    simp only
     ring
   · rintro x ⟨⟨hx,hx'⟩,hx6⟩ y ⟨⟨hy,hy'⟩,hy6⟩
     refine ⟨⟨?_, ?_⟩, ?_⟩
-    · simpa using Par.sub hx hy (-1)
+    · simpa using Par.sub hy hx (-1)
     · simp only [Pi.add_apply, Finset.sum_add_distrib]
       exact dvd_add hx' hy'
     · simp only [Pi.add_apply]; omega
@@ -286,6 +286,7 @@ private theorem ebound (l : Fin 3 → ℕ) {a : S l ≃ simple Φ v}
       exact ⟨Sum.inr ⟨s, Finset.mem_filter.mpr
         ⟨Finset.mem_powerset.mpr (Finset.subset_univ _), hs', hb⟩⟩, layer.symm⟩
 
+omit h hv in
 private theorem noArrow {ι : Type} {D : Diagram ι} {a : ι ≃ simple Φ v}
     (hd : IsDiagram D a) (i j : ι) : ¬ D.arrow i j := by
   intro hij
@@ -303,7 +304,7 @@ theorem rankBound [Nontrivial E] [FiniteDimensional ℝ E] (hi : Shared.Irreduci
     (Module.finrank ℝ E = 8 ∧ ∃ a : Name.E8.V ≃ simple Φ v, IsDiagram Name.E8.diagram a) := by
   obtain ⟨t,a,hd⟩ := part_a h hv hi
   have rank : Module.finrank ℝ E = Nat.card t.V := by
-    letI := (finite_simple (v := v) h).fintype
+    let := (finite_simple (v := v) h).fintype
     rw [Nat.card_congr a, Nat.card_eq_fintype_card, Module.finrank_eq_card_basis (basis h hv)]
   cases t with
   | A k =>
@@ -336,11 +337,176 @@ theorem rankBound [Nontrivial E] [FiniteDimensional ℝ E] (hi : Shared.Irreduci
     rw [rank, Nat.card_eq_fintype_card]
     decide +kernel
   | B k =>
-    exact (noArrow h hv hn hd ⟨k,by omega⟩ ⟨k+1,by omega⟩ (by simp [Name.diagram,wdiag])).elim
+    exact (noArrow hn hd ⟨k,by omega⟩ ⟨k+1,by omega⟩ (by simp [Name.diagram,wdiag])).elim
   | C k =>
-    exact (noArrow h hv hn hd ⟨k+2,by omega⟩ ⟨k+1,by omega⟩ (by simp [Name.diagram,wdiag])).elim
-  | F4 => exact (noArrow h hv hn hd 1 2 (by simp [Name.diagram,wdiag])).elim
-  | G2 => exact (noArrow h hv hn hd 0 1 (by simp [Name.diagram,wdiag])).elim
+    exact (noArrow hn hd ⟨k+2,by omega⟩ ⟨k+1,by omega⟩ (by simp [Name.diagram,wdiag])).elim
+  | F4 => exact (noArrow hn hd 1 2 (by simp [Name.diagram,wdiag])).elim
+  | G2 => exact (noArrow hn hd 0 1 (by simp [Name.diagram,wdiag])).elim
 
 end Models
+
+
+section Components
+open Module
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+structure Full (Φ : Set E) : Prop where
+  card : Φ.ncard = 240
+  norm : ∀ x ∈ Φ, ⟪x,x⟫ = 2
+  integral : ∀ x ∈ Φ, ∀ y ∈ Φ, ∃ k : ℤ, ⟪x,y⟫ = (k:ℝ)
+  refl : ∀ x ∈ Φ, ∀ y ∈ Φ, y - ⟪y,x⟫ • x ∈ Φ
+
+private structure Family (Φ : Set E) : Prop where
+  finite : Φ.Finite
+  norm : ∀ x ∈ Φ, ⟪x,x⟫ = 2
+  integral : ∀ x ∈ Φ, ∀ y ∈ Φ, ∃ k : ℤ, ⟪x,y⟫ = (k:ℝ)
+  refl : ∀ x ∈ Φ, ∀ y ∈ Φ, y - ⟪y,x⟫ • x ∈ Φ
+
+variable {Φ A B : Set E}
+
+private theorem Family.nz (h : Family Φ) {x : E} (hx : x ∈ Φ) : x ≠ 0 := by
+  rintro rfl
+  simpa using h.norm _ hx
+
+private theorem Family.system (h : Family Φ) (hs : Submodule.span ℝ Φ = ⊤) :
+    IsRootSystem Φ := by
+  have hn (x : E) (hx : x ∈ Φ) (y : E) : n y x = ⟪y,x⟫ := by
+    rw [n, h.norm _ hx]; ring
+  refine ⟨h.finite, fun h0 => h.nz h0 rfl, hs, ?_, ?_, ?_⟩
+  · intro x hx y hy
+    rw [s_apply, hn x hx]; exact h.refl x hx y hy
+  · intro x hx y hy
+    rw [hn x hx]; exact h.integral y hy x hx
+  · intro x hx c hc
+    have hh := h.norm _ hc
+    rw [real_inner_smul_left, real_inner_smul_right, h.norm _ hx] at hh
+    exact sq_eq_sq_iff_eq_or_eq_neg.mp (by nlinarith : c^2 = (1:ℝ)^2)
+
+private theorem Family.part (h : Family (A ∪ B))
+    (orth : ∀ x ∈ A, ∀ y ∈ B, ⟪x,y⟫ = 0) : Family A := by
+  refine ⟨h.finite.subset Set.subset_union_left, fun x hx => h.norm x (.inl hx),
+    fun x hx y hy => h.integral x (.inl hx) y (.inl hy), ?_⟩
+  intro x hx y hy
+  by_cases hz : ⟪y,x⟫ = 0
+  · simpa [hz]
+  rcases h.refl x (.inl hx) y (.inl hy) with ht | ht
+  · exact ht
+  have hh := orth x hx _ ht
+  rw [inner_sub_right, real_inner_smul_right, real_inner_comm x y, h.norm _ (.inl hx)] at hh
+  exact (hz (by linarith)).elim
+
+private theorem orthogonal_spans (orth : ∀ x ∈ A, ∀ y ∈ B, ⟪x,y⟫ = 0) :
+    Disjoint (Submodule.span ℝ A) (Submodule.span ℝ B) := by
+  apply (Submodule.orthogonal_disjoint (Submodule.span ℝ A)).mono_right
+  rw [Submodule.span_le]
+  intro y hy x hx
+  induction hx using Submodule.span_induction with
+  | mem x hx => exact orth x hx y hy
+  | zero => simp
+  | add _ _ _ _ ih ih' => simp [inner_add_left, ih, ih']
+  | smul _ _ _ ih => simp [real_inner_smul_left, ih]
+
+variable [FiniteDimensional ℝ E]
+
+private theorem Family.positive (h : Family Φ) (ne : Φ.Nonempty) :
+    0 < finrank ℝ (Submodule.span ℝ Φ) := by
+  obtain ⟨x,hx⟩ := ne
+  exact finrank_pos_iff.mpr ⟨⟨x,Submodule.subset_span hx⟩, 0,
+    fun eq => h.nz hx (congrArg Subtype.val eq)⟩
+
+private theorem Family.small (h : Family Φ) (ne : Φ.Nonempty)
+    (hi : Shared.Irreducible Φ) (hr : finrank ℝ (Submodule.span ℝ Φ) < 8) :
+    Φ.ncard < 30 * finrank ℝ (Submodule.span ℝ Φ) := by
+  let U := Submodule.span ℝ Φ
+  let Ψ : Set U := {x | (x : E) ∈ Φ}
+  have : Nontrivial U := finrank_pos_iff.mp (h.positive ne)
+  have he : U.subtype '' Ψ = Φ := by
+    ext x
+    exact ⟨by rintro ⟨p,hp,rfl⟩; exact hp,
+      fun hx => ⟨⟨x, Submodule.subset_span hx⟩, hx, rfl⟩⟩
+  have hf : Family Ψ := ⟨h.finite.preimage Subtype.val_injective.injOn,
+    fun x hx => h.norm x hx, fun x hx y hy => h.integral x hx y hy,
+    fun x hx y hy => h.refl x hx y hy⟩
+  have sys := hf.system (by
+    apply Submodule.map_injective_of_injective U.injective_subtype
+    rw [Submodule.map_span, he, Submodule.map_top, Submodule.range_subtype])
+  have ir : Shared.Irreducible Ψ := by
+    rintro ⟨A,B,hA,hB,eq,ho⟩
+    refine hi ⟨U.subtype '' A, U.subtype '' B, hA.image _, hB.image _, ?_, ?_⟩
+    · rw [← Set.image_union, ← eq, he]
+    · rintro _ ⟨x,hx,rfl⟩ _ ⟨y,hy,rfl⟩
+      exact ho x hx y hy
+  obtain ⟨v,hv⟩ := sys.exists_regular
+  have hc : Ψ.ncard = Φ.ncard := by
+    rw [← Set.ncard_image_of_injective Ψ U.injective_subtype, he]
+  rw [← hc]
+  exact (rankBound sys hv hf.norm ir hr.le).resolve_right (fun h => hr.ne h.1)
+
+/-- Split orthogonal components recursively, adding their ranks.
+A reducible family has a strict deficit when the total rank is at most eight. -/
+private theorem dichotomy (h : Family Φ) (ne : Φ.Nonempty)
+    (hr : finrank ℝ (Submodule.span ℝ Φ) ≤ 8) :
+    Φ.ncard < 30 * finrank ℝ (Submodule.span ℝ Φ) ∨
+    (finrank ℝ (Submodule.span ℝ Φ) = 8 ∧ Shared.Irreducible Φ) := by
+  generalize he : finrank ℝ (Submodule.span ℝ Φ) = d at *
+  induction d using Nat.strong_induction_on generalizing Φ with
+  | ind d ih =>
+    by_cases hi : Shared.Irreducible Φ
+    · rcases hr.eq_or_lt with hd | hd
+      · exact .inr ⟨hd,hi⟩
+      · subst d; exact .inl (h.small ne hi hd)
+    unfold Shared.Irreducible at hi
+    obtain ⟨A,B,hA,hB,rfl,orth⟩ := not_not.mp hi
+    have ha := h.part orth
+    have h' : Family (B ∪ A) := by rwa [Set.union_comm]
+    have hb := h'.part (fun x hx y hy => by rw [real_inner_comm]; exact orth y hy x hx)
+    have add := Submodule.finrank_sup_add_finrank_inf_eq (Submodule.span ℝ A) (Submodule.span ℝ B)
+    rw [← Submodule.span_union, he, (orthogonal_spans orth).eq_bot, finrank_bot, add_zero] at add
+    have pa := ha.positive hA
+    have pb := hb.positive hB
+    have ltA : finrank ℝ (Submodule.span ℝ A) < d := by omega
+    have ltB : finrank ℝ (Submodule.span ℝ B) < d := by omega
+    have ca := (ih _ ltA ha hA (by omega) rfl).resolve_right (fun h => by omega)
+    have cb := (ih _ ltB hb hB (by omega) rfl).resolve_right (fun h => by omega)
+    have := Set.ncard_union_le A B
+    left; omega
+
+private theorem identify (hr : finrank ℝ E = 8) (h : Full Φ) :
+    IsRootSystem Φ ∧ ∃ v, Regular Φ v ∧
+      ∃ a : Name.E8.V ≃ simple Φ v, IsDiagram Name.E8.diagram a := by
+  have hf : Family Φ :=
+    ⟨Set.finite_of_ncard_pos (by rw [h.card]; decide), h.norm, h.integral, h.refl⟩
+  have ne := (Set.ncard_pos hf.finite).mp (by rw [h.card]; decide)
+  have bound := Submodule.finrank_le (Submodule.span ℝ Φ)
+  have card := h.card
+  obtain ⟨he,hi⟩ := (dichotomy hf ne (by omega)).resolve_left (by omega)
+  have sys := hf.system (Submodule.eq_top_of_finrank_eq (he.trans hr.symm))
+  obtain ⟨v,hv⟩ := sys.exists_regular
+  have : Nontrivial E := finrank_pos_iff.mp (by rw [hr]; decide : 0 < finrank ℝ E)
+  have hd := (rankBound sys hv h.norm hi hr.le).resolve_left (by omega)
+  exact ⟨sys, v, hv, hd.2⟩
+
+/-- Two full families have diagram E8. The isomorphism preserves all
+pairings on roots, and extension from a basis makes it orthogonal. -/
+theorem unique (hr : Module.finrank ℝ E = 8) {Φ Ψ : Set E} (h : Full Φ) (h' : Full Ψ) :
+    ∃ f : E ≃ₗᵢ[ℝ] E, f '' Φ = Ψ := by
+  obtain ⟨sys,v,hv,a,hd⟩ := identify hr h
+  obtain ⟨sys',v',hv',a',hd'⟩ := identify hr h'
+  obtain ⟨f,eq,hn⟩ := determines sys hv sys' hv' hd hd'
+  have gram : (innerₛₗ ℝ).compl₁₂ (f : E →ₗ[ℝ] E) (f : E →ₗ[ℝ] E) = innerₛₗ ℝ (E := E) := by
+    apply (basis sys hv).ext
+    intro x
+    apply (basis sys hv).ext
+    intro y
+    simp only [LinearMap.compl₁₂_apply, basis_apply, LinearEquiv.coe_toLinearMap]
+    have hy := simple_subset y.2
+    have hp : f y ∈ Ψ := eq ▸ Set.mem_image_of_mem f hy
+    have key := hn _ hy _ (simple_subset x.2)
+    rw [n, n, h'.norm _ hp, h.norm _ hy] at key
+    change ⟪f x,f y⟫ = ⟪(x:E),(y:E)⟫
+    linarith
+  exact ⟨f.isometryOfInner (fun x y => LinearMap.congr_fun (LinearMap.congr_fun gram x) y), eq⟩
+
+end Components
+end Arche.Lessons.Astra.GeoPackingOTouchingBalls1.Eight
 

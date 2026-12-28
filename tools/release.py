@@ -138,8 +138,10 @@ def only_linked(old, new, unit):
     """Whether a design says what it said, and only names more of its readings as written."""
     import yaml
     from release_tree import without_links
-    return unit.startswith("design:") and without_links(*(yaml.safe_load(old.read(p)) for p in old.parts(unit))) == without_links(
-        *(yaml.safe_load(new.read(p)) for p in new.parts(unit)))
+    if not unit.startswith("design:"):
+        return False
+    was, now = (yaml.safe_load(t.read(p)) for t in (old, new) for p in t.parts(unit))
+    return without_links(was) == without_links(now, {r["id"] for r in was.get("readings") or []})
 
 
 def release_lines(old, new, at, title, yes, read, look=lambda unit: []):
@@ -201,7 +203,7 @@ def command_prepare(args):
     sha = release_tree.commit(files, {**linked, **trimmed, **untold}, old.sha, args.title or f"Release of {datetime.date.today()}")
     print(f"{sha}\n{len(yes)} texts approved, {len(held)} held back, {len(atoms)} atoms without a certificate held back"
           + "".join(f"\n{len(what)} files {how}" for what, how in ((linked, "of the plan name a reading that is new in them"),
-                                                              (trimmed, "of /next left out what is not there")) if what)
+                                                              (trimmed, "of the order and of /next left out what is not there")) if what)
           + "".join(f"\nno place in the plan: {name}" for name in lost) + "".join(f"\nwaits, its day leads to a reading: {u}" for u in late))
     wants = release_tree.wants(astra.Tree(sha), new, yes)
     if wants:

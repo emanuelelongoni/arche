@@ -101,31 +101,43 @@ def untold(files, read, stories):
 
 
 DESIGNS, UNITS, DEVELOPMENTS = "docs/proposals/levels/designs/", "docs/proposals/levels/units/", "library/developments/"
+ORDER = "docs/proposals/levels/order.yaml"
 
 
-def without_links(design):
-    """A design, but for which of its readings are written. Two designs that agree in this say the same."""
-    return {**design, "readings": [{k: v for k, v in r.items() if k != "exists"} for r in design.get("readings") or []]}
+OUTLINE = ("id", "question", "role", "exists", "atoms")  # what the plan tells of a reading whose design is held back
+
+
+def without_links(design, known=None):
+    """A design, but for which of its readings are written. Two designs that agree in this say the same.
+
+    With the ids of the readings that were `known`, a written one that is new and has no more than an outline is left out."""
+    added = lambda r: known is not None and r["id"] not in known and r.get("exists") and set(r) <= set(OUTLINE)  # noqa: E731
+    return {**design, "readings": [{k: v for k, v in r.items() if k != "exists"} for r in design.get("readings") or [] if not added(r)]}
 
 
 def link(files, read, target, targets, before):
     """({path: new text}, readings without a place) so that each reading stands in the plan although its design is held back.
 
-    Where the design online has a place for the reading, it is only named there. Where no design is online, the outline of
-    the inquiry gets its question and the reading with its own. `target` reads a file of the target, `targets` are its paths."""
+    Where the design online has a place for the reading, it is only named there. If it has none, the reading stands there with
+    its question, after the one that it follows in the target. Where no design is online, the outline of the inquiry gets its
+    question and the reading with its own. `target` reads a file of the target, `targets` are its paths."""
     data = lambda read, path: yaml.safe_load(read(path))  # noqa: E731
     here = lambda r: r.get("exists") and f"{DEVELOPMENTS}{r['exists']}.md" in files  # noqa: E731
-    out, lost, outline = {}, [], {}
+    brief = lambda r: {k: r[k] for k in OUTLINE if k in r}  # noqa: E731
+    out, outline = {}, {}
     for path in (p for p in targets if p.startswith(DESIGNS) and p.endswith(".yaml")):
         new = data(target, path)
         written = {r["id"]: r for r in new.get("readings") or [] if here(r)}
         if path not in files:
-            outline[Path(path).stem] = {"question": new["question"], "readings": [
-                {k: r[k] for k in ("id", "question", "role", "exists", "atoms") if k in r} for r in written.values()]}
+            outline[Path(path).stem] = {"question": new["question"], "readings": [brief(r) for r in written.values()]}
             continue
         own = data(read, path)
         readings = [{**r, "exists": written[r["id"]]["exists"]} if r["id"] in written else r for r in own.get("readings") or []]
-        lost += [r["exists"] for i, r in written.items() if i not in {r["id"] for r in readings}]
+        order = [r["id"] for r in new.get("readings") or []]
+        for i, r in written.items():
+            at = {r["id"]: k for k, r in enumerate(readings)}
+            if i not in at:
+                readings.insert(1 + max((at[j] for j in order[:order.index(i)] if j in at), default=-1), brief(r))
         if readings != (own.get("readings") or []):
             out[path] = dump({**own, "readings": readings})
     known = {q["id"]: q for p in before.files if p.startswith(UNITS) for t in data(before.read, p)["treatises"] for q in t["inquiries"]}
@@ -140,7 +152,7 @@ def link(files, read, target, targets, before):
                                             "readings": [*more["readings"], *(r for r in old.get("readings") or [] if r["id"] not in ids)]}
         if touched:
             out[path] = dump(unit)
-    return out, sorted(lost + [r["exists"] for q in outline.values() for r in q["readings"]])
+    return out, sorted(r["exists"] for q in outline.values() for r in q["readings"])
 
 
 def dump(value):
@@ -148,7 +160,8 @@ def dump(value):
 
 
 def trim(files, read):
-    """{path: new text} for the questions, steps and paths of /next, without those whose reading, question or atom is not there."""
+    """{path: new text} for the traced order of the plan and for the questions, steps and paths of /next, without those whose
+    reading, question or atom is not there."""
     data = lambda path: yaml.safe_load(read(path))  # noqa: E731
     under = lambda folder: sorted(p for p in files if p.startswith(folder) and p.endswith(".yaml"))  # noqa: E731
     designs = {Path(p).stem: data(p) for p in under(DESIGNS)}
@@ -158,6 +171,16 @@ def trim(files, read):
     drills = {i["id"] for p in under("library/drills/") if p.count("/") == 2 for pile in (data(p) or {}).get("piles", []) for i in pile["items"] if "id" in i}
     written = {Path(p).stem for p in files if re.fullmatch(r"library/developments/[^/]+\.md", p)}
     out, placed = {}, set()
+    if ORDER in files:  # one line for each link, so the file is not written anew
+        kept, there = [], True
+        for line in (was := read(ORDER)).splitlines(keepends=True):
+            name = re.match(r"( *)([\w-]+/[\w-]+):", line)
+            if name and not name[1]:
+                there = name[2] in planned
+            if there and (not name or name[2] in planned):
+                kept.append(line)
+        if "".join(kept) != was:
+            out[ORDER] = "".join(kept)
 
     def asked(q):
         return q["drill"] in drills if "drill" in q else q["check"].rpartition(".check-")[0] in written

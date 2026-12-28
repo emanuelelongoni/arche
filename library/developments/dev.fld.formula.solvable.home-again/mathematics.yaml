@@ -6,8 +6,10 @@
     number x = 2 cos(theta) is a root of x^5 - 5 x^3 + 5 x + t. For every complex y other than 0 with y^10 + t y^5 + 1 = 0 the number x = y + 1/y is a
     root of the same polynomial, and every root has this form.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevFldFormulaSolvableHomeAgain1/Cosine.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Cosine.parametrisations
+    scope: "Proves the five-angle identity over ℂ, the cosine solution for every indicated angle and both directions of the substitution x = y + 1/y for all complex parameters, including the multiple roots."
 - id: m2
   place: '"Pull the coefficient"'
   claim: >-
@@ -16,8 +18,10 @@
     each whole number k there is a loop of t at 0 that goes round 4 i^k once counterclockwise, avoids the four numbers, and exchanges the roots that begin
     at 0 and at i^k times the fourth root of 5, and carries the other three back to themselves.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevFldFormulaSolvableHomeAgain1/Quintic.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Quintic.pull
+    scope: "For x⁵ − 5x + t, characterizes common roots with the derivative, gives the two continuous real branches on [0,4], their strict order before 4 and equality at 4. For every integer k the explicit Star.loop (out, positive circle about 4iᵏ, back) avoids all four critical values and acts by exactly the stated transposition for all sufficiently small radii. Uses the existing real inverses and local branching proof of fld.parameter.star."
 - id: m3
   place: '"Four pieces", the last pause'
   claim: >-
@@ -25,16 +29,20 @@
     begins at 0 is carried to the one that begins at i times the fourth root of 5, this one to the fourth root of 5, and that one to 0. The other two
     return.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevFldFormulaSolvableHomeAgain1/Quintic.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Quintic.fourPieces
+    scope: "For any two loops acting by the m2 exchanges at 4 and 4i, proves the chronological commutator acts on all five roots by the cycle 0 → i·⁴√5 → ⁴√5 → 0, fixing the other two. Acts includes avoidance and actual continuous root paths."
 - id: m4
   place: '"Four pieces", the claim about one layer'
   claim: >-
     Let u_1, ..., u_N be a formula on a disc in the sense of the atom fld.formula.formula, and suppose that no root, logarithm or integral in it is taken
     of a line that itself depends on a root, a logarithm or an integral. Then u_N does not give a root of x^5 - 5x + t on the disc.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevFldFormulaSolvableHomeAgain1/Formula.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Formula.oneLayer
+    scope: "For the output of any formula with at most one layer of choices, rules out solving the quintic on any nonempty open convex domain. Proves the stronger result at every finite depth by continuing the equation itself and contradicting uniqueness of the root lift."
 - id: m5
   place: '"Layer upon layer", the tool'
   claim: >-
@@ -43,8 +51,10 @@
     straight back. Continuation along alpha beta alpha^-1 beta^-1 takes A to A and D to -D. With kappa this trip and lambda the trip gamma delta gamma^-1
     delta^-1, continuation along kappa lambda kappa^-1 lambda^-1 takes D to D, and it moves exactly three of the roots of x^5 - 5x + t.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevFldFormulaSolvableHomeAgain1/Nested.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Nested.layers
+    scope: "For either initial outer square root and the specified positive-real-part inner choices, proves A returns and D changes sign on κ. Both germs return on the sixteen-piece loop, which moves exactly three quintic roots. The stems are radial, the circles positive, and the four sufficiently small radii vary independently."
 - id: m6
   place: '"It never ends"'
   claim: >-
@@ -52,16 +62,20 @@
     lambda gives (1 2 3). Consequently, for every n and any formula with n layers there is, for any three of the five roots of x^5 - 5x + t, a loop that
     brings every line of the formula home and moves these three roots in a circle and returns the other two.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevFldFormulaSolvableHomeAgain1/Home.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Home.home
+    scope: "Proves the chronological commutator identity for every labelling of five letters and the loop assertion at every point of the disc with five distinct roots. Every member of a finite list of lines returns as an analytic germ. Lines unfold earlier references into finite trees with a common bound on choice depth, including arbitrary entire functions and primitives. Countably many obstacles are avoided by rerouting paths without changing any lifted endpoint."
 - id: m7
   place: '"A way through the dust"'
   claim: >-
     Let E be a countable subset of the plane, let P and Q be different points outside E, and let e > 0. Then there is a point R at a distance less than e
     from the middle of the segment PQ such that the broken line from P to R to Q contains no point of E.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevFldFormulaSolvableHomeAgain1/Dust.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Dust.avoid
+    scope: "For every countable E in ℂ, distinct endpoints outside it and positive ε, finds a corner within ε of the midpoint with both closed segments disjoint from E. Each forbidden point on a side recovers its unique signed height, so only countably many heights fail."
 - id: m8
   place: '"Why the cosine was allowed", the first pause and the paragraph after it'
   claim: >-
@@ -69,8 +83,10 @@
     and one simple root. The group of the permutations of its roots that loops of t cause has ten elements, it acts on the roots 2 cos(theta + 2 pi k/5)
     as the symmetries of a regular pentagon, each commutator of two of its elements is a rotation, and all rotations commute.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevFldFormulaSolvableHomeAgain1/Pentagon.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Pentagon.pentagon
+    scope: "Characterizes common zeros with the derivative and factors each exceptional fibre as two distinct double roots and one simple root. On every other fibre and for every stated angle labelling, proves the permutations from continuous parameter loops are exactly i ↦ i+a and i ↦ a−i modulo 5. There are ten, all commutators are rotations and all rotations commute."
 - id: m9
   place: '"Almost every number"'
   claim: >-
@@ -78,16 +94,20 @@
     all complex numbers t except countably many, no root of x^5 - 5x + t is a value at t of any such formula, for any choice of the values of its roots
     and logarithms.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevFldFormulaSolvableHomeAgain1/Values.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Values.almostEvery
+    scope: "Proves the set of parameters admitting any such root value is countable. Value allows independent choices for each root and logarithm, all positive root orders, rational constants, t, arithmetic with defined quotients and exp. A countable cover by local inverses represents nonzero choices. A zero radicand contributes just the value zero, even when it has no analytic root nearby."
 - id: m10
   place: '"All equations, and a single one", the last paragraphs'
   claim: >-
     The polynomial x^5 - 5x + 12 is solvable by radicals over the rational numbers. The polynomial x^5 - 5x + 1 is irreducible over the rational numbers,
     its Galois group has 120 elements, and it is not solvable by radicals.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevFldFormulaSolvableHomeAgain1/Rational.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Rational.specialisations
+    scope: "Over ℚ gives a radical tower containing all roots at 12. At 1 proves irreducibility, Galois group order 120 and exclusion of every root from every radical tower. Extracts these conclusions from the two existing neighbour proofs."
 - id: m11
   place: 'Problem "The second loop meets another function"'
   claim: >-
@@ -96,13 +116,17 @@
     4 to it, gives u and v + 2 pi i. Along alpha beta alpha^-1 beta^-1 one gets u and v - 2 pi i. Along alpha alpha beta alpha^-1 alpha^-1 beta^-1 one
     gets u and v.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevFldFormulaSolvableHomeAgain1/Logarithm.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Logarithm.branches
+    scope: "For any initial germs with u² = t, exp(v) = u − 1 and values 2, 0, proves the four continuations as equalities of holomorphic germs, with values −2, log 3 + πi after the first circle. Uses the positive circle through 4 and a straight real stem to the positive circle of arbitrary radius in (0,1) around 1. The proof lifts the paths and passes from the lifts to analytic continuation on discs."
 - id: m12
   place: 'Problem "A formula in disguise"'
   claim: >-
     With formulas in the sense of the atom fld.formula.formula: on no disc does a formula give a root of x^10 - 5x^2 + t, and on no disc does one give a
     root of x^5 + t x + t. On some disc a formula gives a root of x^10 - 5x^6 + 5x^2 + t.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevFldFormulaSolvableHomeAgain1/Disguise.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Disguise.three
+    scope: "Both impossibilities and the existence assertion for full formulas. Squares the candidate in the first case. On a disc about 1 the second uses a quadratic in y⁵, y + 1/y and a final square root. For the third, t = −3125/s⁴ and rescaling by −s/5 reduce the equation to the original quintic. The proof includes substitution for arbitrary formula lines, including primitives."

@@ -124,7 +124,7 @@ lemma probable (h : ∀ i, Measurable (Y i))
   rw [le_div_iff₀ he,le_div_iff₀ (by positivity)]
   apply le_trans _ u
   rw [mul_assoc,mul_comm _ (ε * (n:ℝ))]
-  refine mul_le_mul_of_nonneg_left (measureReal_mono_ae ?_) (by positivity)
+  refine mul_le_mul_of_nonneg_left (ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae ?_)) (by positivity)
   filter_upwards [ae_all_iff.mpr support] with ω hw hω
   change ε ≤ ‖average Y n ω - 0‖ at hω
   rw [sub_zero,Real.norm_eq_abs,average,abs_div,abs_of_pos (by positivity : 0 < (n:ℝ)),
@@ -133,7 +133,7 @@ lemma probable (h : ∀ i, Measurable (Y i))
   have e : |Y i ω| = (time i:ℝ) * (s i).indicator (1 : Ω → ℝ) ω := by
     rcases hw i with a|a
     · have k : 0 < time i := Nat.zero_lt_of_lt (above i)
-      simp [s,a,k.ne']
+      simp [s,a,k.ne]
     · rw [indicator_of_mem (show ω ∈ s i from a),a];simp
   dsimp only [Z,weight]
   split <;> simp [e]
@@ -187,7 +187,7 @@ theorem rare (h : ∀ i, Measurable (Y i)) (hi : iIndepFun Y P)
       Set.ext (e i)
     have pos : 0 < (time i:ℝ) := by exact_mod_cast Nat.zero_lt_of_lt (above i)
     rw [eq,measureReal_union _ (measurableSet_eq_fun (h i) measurable_const),win,loss]
-    · ring
+    · field_simp;ring
     · exact Set.disjoint_left.mpr fun ω hw hl =>
         (show (time i:ℝ) ≠ -(time i:ℝ) by linarith) (Eq.trans (Eq.symm hw) hl)
   refine ⟨probable h chance ?_,unsettled h hi chance⟩

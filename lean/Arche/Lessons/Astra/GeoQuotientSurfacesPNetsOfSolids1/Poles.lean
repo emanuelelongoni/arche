@@ -206,7 +206,8 @@ attribute [local instance] PoleCountingEquation.poleAction PoleCountingEquation.
   PoleCountingEquation.finitePoles
 instance finiteStation (x : Axis) : Finite (station G x) :=
   Finite.of_injective (fun a : station G x => (⟨a.val,a.property.1⟩ : G))
-    (fun _ _ h => Subtype.ext (congrArg Subtype.val h))
+    (fun _ _ h => Subtype.ext (congrArg (fun q : G => q.val) h))
+instance finiteImage : Finite (R G) := Finite.of_surjective (fun q : G => (⟨pi q.val,q,q.property,rfl⟩ : R G)) (by rintro ⟨_,q,hq,rfl⟩; exact ⟨⟨q,hq⟩,rfl⟩)
 
 lemma size (minus : (-1 : Q) ∈ G) (x : Axis) :
     Nat.card (station G x) = 2 * n G x := by
@@ -237,6 +238,7 @@ lemma eigenpower (q : Q) (v : W) (z : ℂ) (h : psi q.val *ᵥ v = z • v) (m :
 
 def root (k : ℕ) := Complex.exp (((Real.pi / k : ℝ) : ℂ) * Complex.I)
 lemma primitive (k : ℕ) (hk : 2 ≤ k) : IsPrimitiveRoot (root k) (2*k) := by
+  unfold root
   convert Complex.isPrimitiveRoot_exp (2*k) (by omega) using 2
   push_cast
   field_simp
@@ -246,6 +248,7 @@ lemma genHalf (x : Axis) (h : 2 ≤ n G x) : gen G x ^ n G x = -1 := by
   rw [zpow_natCast, Int.cast_natCast, mul_div_cancel₀ _ (by positivity : (n G x : ℝ) ≠ 0)] at e
   refine e.trans (Subtype.ext ?_)
   simp [polar]
+  rfl
 
 lemma genOrd (x : Axis) (h : 2 ≤ n G x) : orderOf (gen G x) = 2 * n G x := by
   have pow : gen G x ^ (2*n G x) = 1 := by
@@ -260,13 +263,203 @@ lemma genOrd (x : Axis) (h : 2 ≤ n G x) : orderOf (gen G x) = 2 * n G x := by
   apply (primitive (n G x) h).dvd_of_pow_eq_one
   exact (smul_left_injective ℂ ne) (e.symm.trans (one_smul ℂ v).symm)
 
-#check IsPrimitiveRoot.eq_pow_of_pow_eq_one
-#check IsOfFinOrder.finite_zpowers
-#check Subgroup.finite_zpowers
-#check smul_left_injective
-#check Submodule.mem_span_singleton
-#check Subgroup.mem_zpowers
-#check Matrix.mulVec_neg
-#check IsCyclic.of_zpowers_eq_top
-#check Subgroup.isCyclic_zpowers
+
+
+lemma enumerate (minus : (-1 : Q) ∈ G) (x : Axis) (h : 2 ≤ n G x)
+    {q : Q} (hq : q ∈ station G x) : ∃ i < 2*n G x, gen G x ^ i = q := by
+  obtain ⟨v,hv,ne⟩ := witness x
+  have sp : ℂ ∙ v = eig x := Submodule.eq_of_le_of_finrank_eq
+    ((Submodule.span_singleton_le_iff_mem ..).mpr hv) ((finrank_span_singleton ne).trans (dim x).symm)
+  have he := (moves q x v).mpr hv
+  rw [((station_mem G q x).mp hq).2,← sp,Submodule.mem_span_singleton] at he
+  obtain ⟨z,hz⟩ := he
+  have a : q ^ (2*n G x) = 1 := by
+    rw [← size G minus x]
+    exact congrArg (fun r : station G x => r.val) (show (⟨q,hq⟩ : station G x) ^ Nat.card (station G x) = 1 from pow_card_eq_one')
+  have b := eigenpower q v z hz.symm (2*n G x)
+  rw [a] at b
+  change psi 1 *ᵥ v = _ at b
+  rw [psi_one,one_mulVec] at b
+  have c : z ^ (2*n G x) = 1 := (smul_left_injective ℂ ne) (b.symm.trans (one_smul ℂ v).symm)
+  have : NeZero (2*n G x) := ⟨by omega⟩
+  obtain ⟨i,hi,e⟩ := (primitive _ h).eq_pow_of_pow_eq_one c
+  refine ⟨i,hi,Subtype.ext (faithful ne ?_)⟩
+  rw [eigenpower (gen G x) v (root (n G x)) (split x _ _ hv),e,hz]
+
+lemma generate (minus : (-1 : Q) ∈ G) (x : Axis) (h : 2 ≤ n G x) :
+    station G x = Subgroup.zpowers (gen G x) := by
+  have : Finite (Subgroup.zpowers (gen G x)) := IsOfFinOrder.finite_zpowers
+    (orderOf_ne_zero_iff.mp (by rw [genOrd G x h];omega))
+  apply Subgroup.eq_of_le_of_card_ge _ (by rw [size G minus, Nat.card_zpowers, genOrd G x h])
+  intro q hq
+  obtain ⟨m,_,rfl⟩ := enumerate G minus x h hq
+  exact Subgroup.pow_mem _ (Subgroup.mem_zpowers _) _
+
+lemma belongs (minus : (-1 : Q) ∈ G) (x : Axis) (h : 2 ≤ n G x) : gen G x ∈ G := by
+  have hm : gen G x ∈ station G x := by rw [generate G minus x h]; exact Subgroup.mem_zpowers _
+  exact hm.1
+
+lemma neg_order (x : Axis) : n G (opposite x) = n G x := by
+  unfold n
+  exact congrArg (fun S : Subgroup SO => Nat.card S)
+    ((polesOfRotationGroup (R G)).2.2.2.1 _ x.property).2.2.2
+
+
+
+lemma anglePow (x : Axis) (m : ℕ) :
+    gen G x ^ m = polar x.val x.property (m * (Real.pi / n G x)) := by
+  simpa only [gen,zpow_natCast,Int.cast_natCast] using polar_pow x.val x.property
+    (Real.pi / n G x) (↑m)
+
+lemma neg_gen (x : Axis) : gen G (opposite x) = (gen G x)⁻¹ := by
+  rw [eq_inv_iff_mul_eq_one]
+  unfold gen
+  rw [neg_order,← negative_angle x (Real.pi / n G x),polar_mul,add_neg_cancel]
+  apply Subtype.ext
+  simp [polar]
+
+lemma necentral (x : Axis) (h : 2 ≤ n G x) (m : ℕ) (lo : 0 < m) (hi : m < n G x) :
+    gen G x ^ m ≠ 1 ∧ gen G x ^ m ≠ -1 := by
+  have unique : ∀ i < 2 * n G x, gen G x ^ m = gen G x ^ i → m = i := by
+    intro i hi' he
+    apply (pow_injOn_Iio_orderOf (x := gen G x)) _ _ he <;>
+      rw [Set.mem_Iio,genOrd G x h] <;> omega
+  constructor
+  · intro hm
+    have := unique 0 (by omega) (by rw [pow_zero,hm])
+    omega
+  · intro hm
+    have := unique (n G x) (by omega) (by rw [genHalf G x h,hm])
+    omega
+
+lemma represent (minus : (-1 : Q) ∈ G) (q : Q) (hq : q ∈ G) (ne : q ≠ 1) (ng : q ≠ -1) :
+    ∃ (p : P G) (m : ℕ), 0 < m ∧ m < n G (axis G p) ∧ gen G (axis G p) ^ m = q := by
+  have hm : pi q ∈ R G := ⟨q,hq,rfl⟩
+  have he : pi q ≠ 1 := by rw [ne_eq,kernel];tauto
+  obtain ⟨u,_,hu⟩ := (polesOfRotationGroup (R G)).2.1.1 _ hm he
+  have h : u ∈ fixed (pi q) := by rw [hu];simp
+  let p : P G := ⟨u,_,hm,he,h⟩
+  let x := axis G p
+  have hx : 2 ≤ n G x := two G p
+  have hs : q ∈ station G x := (station_mem G q x).mpr ⟨hq,Subtype.ext h.2⟩
+  obtain ⟨i,hi,e⟩ := enumerate G minus x hx hs
+  have hn : i ≠ 0 := by rintro rfl; rw [pow_zero] at e; exact ne e.symm
+  have hd : i ≠ n G x := by intro d; rw [d,genHalf G x hx] at e; exact ng e.symm
+  by_cases lt : i < n G x
+  · exact ⟨p,i,by omega,lt,e⟩
+  have hop : -u ∈ poles (R G) := (polesOfRotationGroup (R G)).2.1.2.2.2 u p.property
+  refine ⟨⟨-u,hop⟩,2*n G x-i,by omega,?_,?_⟩
+  · change _ < n G (opposite x)
+    rw [neg_order];omega
+  · change gen G (opposite x) ^ _ = _
+    rw [neg_gen,inv_pow, inv_eq_iff_mul_eq_one, ← e, ← pow_add,Nat.sub_add_cancel hi.le,
+      ← genOrd G x hx, pow_orderOf_eq_one]
+
+lemma acute (t : ℕ) (m : ℕ) (lo : 0 < m) (hi : m < t) :
+    0 < (m : ℝ) * (Real.pi/t) ∧ (m : ℝ) * (Real.pi/t) < Real.pi := by
+  have ht : 0 < (t : ℝ) := by exact_mod_cast lo.trans hi
+  refine ⟨by positivity,?_⟩
+  rw [← mul_div_assoc, div_lt_iff₀ ht, mul_comm]
+  exact mul_lt_mul_of_pos_left (by exact_mod_cast hi) Real.pi_pos
+
+lemma unique_rep (x y : Axis) (i j : ℕ) (li : 0 < i) (ui : i < n G x)
+    (lj : 0 < j) (uj : j < n G y) (e : gen G x ^ i = gen G y ^ j) : x = y ∧ i = j := by
+  have a := acute _ _ li ui
+  have b := acute _ _ lj uj
+  have angle := e
+  rw [anglePow,anglePow] at angle
+  have c := congrArg (fun q : Q => q.val.re) angle
+  simp [polar,vec] at c
+  have hs := Real.strictAntiOn_cos.injOn ⟨a.1.le,a.2.le⟩ ⟨b.1.le,b.2.le⟩ c
+  rw [hs] at angle
+  have v := congrArg Subtype.val angle
+  change Real.cos _ • (1 : Quaternion ℝ) + Real.sin _ • vec x.val =
+    Real.cos _ • (1 : Quaternion ℝ) + Real.sin _ • vec y.val at v
+  have eq := smul_right_injective (Quaternion ℝ) (Real.sin_pos_of_pos_of_lt_pi b.1 b.2).ne'
+    (add_left_cancel v)
+  have ex : x = y := Subtype.ext (by simpa only [part_vec] using congrArg part eq)
+  subst y
+  refine ⟨rfl, ?_⟩
+  apply (pow_injOn_Iio_orderOf (x := gen G x)) _ _ e <;>
+    rw [Set.mem_Iio,genOrd G x (by omega)] <;> omega
+
+
+
+abbrev Orbs := orbitRel.Quotient (R G) (P G)
+
+lemma ord (p : P G) : n G (axis G p) = Nat.card (stabilizer (R G) p) := by
+  let e : stabilizer (R G) p ≃ stab (R G) p.val :=
+    { toFun := fun a => ⟨a.val.val, a.val.property,
+        congrArg Subtype.val (show a.val • p = p from a.property)⟩
+      invFun := fun a => ⟨⟨a.val, a.property.1⟩, Subtype.ext a.property.2⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+  exact (Nat.card_congr e).symm
+
+lemma invariant (p r : P G) (he : r ∈ orbit (R G) p) :
+    n G (axis G p) = n G (axis G r) := by
+  obtain ⟨q,hq⟩ := he
+  rw [ord,ord]
+  exact Nat.card_congr (stabilizerEquivStabilizer hq.symm).toEquiv
+
+lemma orbitSize (p : P G) : Nat.card (orbit (R G) p) * n G (axis G p) = Nat.card (R G) := by
+  rw [ord,← Nat.card_prod]
+  exact Nat.card_congr (orbitProdStabilizerEquivGroup (R G) p)
+
+lemma transported (p r : P G) : r ∈ orbit (R G) p ↔
+    ∃ q ∈ G, image q (axis G p) = axis G r := by
+  constructor
+  · rintro ⟨⟨_,q,hq,rfl⟩,rfl⟩
+    exact ⟨q,hq,rfl⟩
+  · rintro ⟨q,hq,e⟩
+    exact ⟨⟨_,q,hq,rfl⟩,Subtype.ext (congrArg (fun x : Axis => x.val) e)⟩
+
+lemma conjugate_gen (p r : P G) (q : Q) (hq : q ∈ G)
+    (e : image q (axis G p) = axis G r) :
+    q * gen G (axis G p) * q⁻¹ = gen G (axis G r) := by
+  have hn := invariant G p r ((transported G p r).mpr ⟨q,hq,e⟩)
+  obtain ⟨v,hv,ne⟩ := witness (axis G p)
+  apply (mul_inv_eq_iff_eq_mul).mpr
+  apply Subtype.ext
+  apply faithful ne
+  change psi (q.val * (gen G (axis G p)).val) *ᵥ v =
+    psi ((gen G (axis G r)).val * q.val) *ᵥ v
+  have he := (moves q _ _).mpr hv
+  rw [e] at he
+  rw [psi_mul,psi_mul,← mulVec_mulVec,← mulVec_mulVec]
+  unfold gen
+  rw [split _ _ _ hv, split _ _ _ he,mulVec_smul,hn]
+
+def el (minus : (-1 : Q) ∈ G) (p : P G) (i : ℕ) : G :=
+  ⟨gen G (axis G p) ^ i, G.pow_mem (belongs G minus _ (two G p)) i⟩
+
+lemma classes (minus : (-1 : Q) ∈ G) (p r : P G) (i j : ℕ)
+    (hi : 0 < i) (hi' : i < n G (axis G p)) (hj : 0 < j) (hj' : j < n G (axis G r)) :
+    IsConj (el G minus p i) (el G minus r j) ↔ r ∈ orbit (R G) p ∧ i = j := by
+  rw [isConj_iff]
+  constructor
+  · rintro ⟨q,hq⟩
+    let s : P G := (⟨_,q.val,q.property,rfl⟩ : R G) • p
+    have hs : s ∈ orbit (R G) p := ⟨_,rfl⟩
+    have e : gen G (axis G s) ^ i = gen G (axis G r) ^ j := by
+      rw [← conjugate_gen G p s q.val q.property rfl,conj_pow]
+      exact congrArg (fun g : G => g.val) hq
+    have h := unique_rep G _ _ i j hi (by rw [← invariant G p s hs];exact hi') hj hj' e
+    have eq : s = r := Subtype.ext (congrArg (fun a : Axis => a.val) h.1)
+    exact ⟨eq ▸ hs,h.2⟩
+  · rintro ⟨h,rfl⟩
+    obtain ⟨q,hq,e⟩ := (transported G _ _).mp h
+    refine ⟨⟨q,hq⟩,Subtype.ext ?_⟩
+    change q * gen G (axis G p)^i * q⁻¹ = gen G (axis G r)^i
+    rw [← conj_pow,conjugate_gen G p r q hq e]
+
+#check conj_pow
+#check MulAction.orbitRel_apply
+#check MulAction.mem_orbit_iff
+#check MulAction.orbitRel.Quotient
+#check Quotient.out_eq
+#check Set.ncard_diff
+#check Equiv.sumCompl
+#check MulAction.orbit_eq_iff
+#check MulAction.orbitRel.Quotient.orbit
 

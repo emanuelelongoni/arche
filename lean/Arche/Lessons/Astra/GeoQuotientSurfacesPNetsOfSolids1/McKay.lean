@@ -237,3 +237,120 @@ def chart : (g : Ext) → g.V → ℕ → Prop
   | .E6, i, v => v = starOrder ![2,3,3] 6 0 i
   | .E7, i, v => v = starOrder ![2,3,4] 8 1 i
   | .E8, i, v => v = starOrder ![2,3,5] 12 2 i
+
+/-- Steps 1 to 3. Evaluate the chart formulas from the free end to the centre. -/
+lemma chartWeights : ∀ (g : Ext) (i : g.V) (v : ℕ), i ≠ root g → chart g i v → v = g.δ i
+  | .A k, i, v, _, h => by
+    change v = ((k+2 - i.val)*1 + i.val*1)/(k+2) at h
+    change v = 1
+    rw [h, mul_one, mul_one, Nat.sub_add_cancel (by omega), Nat.div_self (by omega)]
+  | .D k, .inl i, _, _, h => by
+    simp only [chart] at h
+    change _ = 2
+    split at h <;> omega
+  | .D k, .inr (.inl _), _, _, h => by
+    simp only [chart] at h
+    change _ = 1
+    omega
+  | .D _, .inr (.inr _), _, _, h => short h
+  | .E6, i, v, hi, h => by
+    have vals : ∀ i : Ext.E6.V, i ≠ root .E6 →
+        starOrder ![2,3,3] 6 0 i = Ext.E6.δ i := by decide +kernel
+    exact Eq.trans h (vals i hi)
+  | .E7, i, v, hi, h => by
+    have vals : ∀ i : Ext.E7.V, i ≠ root .E7 →
+        starOrder ![2,3,4] 8 1 i = Ext.E7.δ i := by decide +kernel
+    exact Eq.trans h (vals i hi)
+  | .E8, i, v, hi, h => by
+    have vals : ∀ i : Ext.E8.V, i ≠ root .E8 →
+        starOrder ![2,3,5] 12 2 i = Ext.E8.δ i := by decide +kernel
+    exact Eq.trans h (vals i hi)
+
+/-- The indices other than the marked vertex label the old lines. The curves'
+contacts, and only those, determine the edges incident to the new vertex. -/
+def net (g : Ext) (s : g.V → ℕ) (i j : g.V) : ℕ :=
+  if i = root g then (if j = root g then 0 else s j)
+  else if j = root g then s i else g.m i j
+
+def weights (g : Ext) (v : g.V → ℕ) (i : g.V) := if i = root g then 1 else v i
+
+/-- Input of the contact formula of geo.quotient-surfaces.balance on the
+unextended graph. Values assigned to v and s at the new knot are ignored. -/
+def contactLaw (g : Ext) (v s : g.V → ℕ) : Prop :=
+  ∀ i, i ≠ root g → 2 * v i =
+    (∑ j ∈ Finset.univ.erase (root g), g.m i j * v j) + s i
+
+lemma extension (g : Ext) (v s : g.V → ℕ)
+    (hv : ∀ i, i ≠ root g → chart g i (v i)) (hs : contactLaw g v s) :
+    weights g v = g.δ ∧ net g s = g.m := by
+  have eq (i) (hi : i ≠ root g) : v i = g.δ i := chartWeights g i _ hi (hv i hi)
+  have contacts (i) (hi : i ≠ root g) : s i = g.m i (root g) := by
+    have sum : (∑ j ∈ Finset.univ.erase (root g), g.m i j * v j) =
+        ∑ j ∈ Finset.univ.erase (root g), g.m i j * g.δ j :=
+      Finset.sum_congr rfl fun j hj => by rw [eq j (Finset.mem_erase.mp hj).1]
+    have h := hs i hi
+    rw [eq i hi, g.balance, ← Finset.sum_erase_add _ _ (Finset.mem_univ (root g)),
+      one, mul_one, sum] at h
+    exact Nat.add_left_cancel h.symm
+  constructor
+  · funext i
+    by_cases hi : i = root g
+    · simp [weights, hi, one]
+    · simp [weights, hi, eq i hi]
+  · funext i j
+    by_cases hi : i = root g
+    · subst i
+      by_cases hj : j = root g
+      · simp [net, hj, g.diag]
+      · simp [net, hj, contacts j hj, g.symm j]
+    · by_cases hj : j = root g
+      · simp [net, hi, hj, contacts i hi]
+      · simp [net, hi, hj]
+
+/-- The order table of the three-invariants atom, indexed by the polygon parameter
+n=k+2 or the order k+2 of the cyclic group. -/
+def groupOrder : Ext → ℕ
+  | .A k => k+2
+  | .D k => 4*(k+2)
+  | .E6 => 24
+  | .E7 => 48
+  | .E8 => 120
+
+/-- geo.quotient-surfaces.mckay-net.proof, from the cited geometric and character
+inputs. The old lines have the indices of the indicated chain or three arms,
+omitting the marked vertex. Only the old adjacencies are used in contactLaw.
+The new adjacencies in net are supplied by the actual contact numbers s.
+The input for the orders is required only once invariance has been established. -/
+theorem certificate (G : Subgroup SU2) [Finite G] [Nontrivial G] (g : Ext)
+    (B : Frame) (F : ℂ × ℂ → ℂ) (v s : g.V → ℕ)
+    (groupSize : Nat.card G = groupOrder g)
+    (forms : row G B F g)
+    (charts : Invariant G B F → ∀ i, i ≠ root g → chart g i (v i))
+    (crossings : Invariant G B F → contactLaw g v s)
+    (lines : Nat.card (ConjClasses G) = Nat.card {i : g.V // i ≠ root g} + 1)
+    (characters : Nat.card (Irr ℂ G) = Nat.card (ConjClasses G)) :
+    Invariant G B F ∧
+    IsIso (small g).m (remove g.m (root g)) ∧
+    weights g v = g.δ ∧ net g s = g.m ∧
+    (∀ i, 2 * weights g v i = ∑ j, net g s i j * weights g v j) ∧
+    (∃ e : g.V ≃ Irr ℂ G, e (root g) = triv ∧
+      (∀ i j, mult G (e i) (e j) = net g s i j) ∧ (∀ i, deg (e i) = weights g v i)) ∧
+    IsIso (remove g.m (root g)) (remove (mult G) triv) := by
+  have inv := invariant_of_row G B F g forms
+  obtain ⟨wv, ns⟩ := extension g v s (charts inv) (crossings inv)
+  have size : Nat.card (Irr ℂ G) = Fintype.card g.V := by
+    rw [characters, lines, Nat.card_eq_fintype_card,
+      Fintype.card_subtype_compl (fun i => i = root g), Fintype.card_subtype_eq]
+    exact Nat.sub_add_cancel (Fintype.card_pos_iff.mpr ⟨root g⟩)
+  have mass : Nat.card G = order g := by rw [groupSize]; cases g <;> rfl
+  obtain ⟨e, he, edges, degrees⟩ := matchGraph G g size mass
+  refine ⟨inv, remove_one g _ (one g), wv, ns, ?_, ?_, ?_⟩
+  · rw [wv, ns]
+    exact g.balance
+  · rw [wv, ns]
+    exact ⟨e, he, edges, degrees⟩
+  · have h (i) : i ≠ root g ↔ e i ≠ triv := by rw [← he, e.injective.ne_iff]
+    exact ⟨e.subtypeEquiv h, fun i j => edges i.val j.val⟩
+
+end
+end Arche.Lessons.Astra.GeoQuotientSurfacesPNetsOfSolids1.McKay

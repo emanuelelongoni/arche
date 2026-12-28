@@ -112,6 +112,7 @@ Each element is a power of a pole generator, including ±1. -/
 structure Poles (N : ℕ) where
   positive : 2 ≤ N
   n : Pt → ℕ
+  poles : {p | 2 ≤ n p}.Finite
   size : ∀ p, (points G p).card * n p = N
   gen : Pt → G
   turn : ∀ p, 2 ≤ n p →
@@ -179,6 +180,7 @@ lemma char_at (q p : Pt) (hp : 2 ≤ D.n p) (χ : G →* ℂˣ)
     have coeff := congrArg (eval p.rep) (mul_left_cancel₀ (line_ne p.rep_ne_zero) edge)
     rw [map_mul, map_mul, eval_C, eval_C, eval_turn D p hp (product_homogeneous S),
       ← mul_assoc] at coeff
+    dsimp only at coeff
     rw [← mul_right_cancel₀ nz coeff, ← Complex.exp_add]
     have sz : ((points G q).card : ℂ) = S.card + 1 := by
       exact_mod_cast (Finset.card_erase_add_one same).symm
@@ -276,6 +278,7 @@ lemma regular_multiple (hom : F.IsHomogeneous N) (inv : Eigen G F χ)
   obtain ⟨c,rfl⟩ := constant hE
   exact ⟨c, by rw [high, hr, pow_one, e, mul_comm]⟩
 
+omit [Finite G] in
 lemma Eigen.sub {T : Form} (h : Eigen G F χ) (k : Eigen G T χ) (c : ℂ) :
     Eigen G (F - C c * T) χ := by
   intro g
@@ -285,10 +288,122 @@ lemma Eigen.sub {T : Form} (h : Eigen G F χ) (k : Eigen G T χ) (c : ℂ) :
 
 lemma hom_sub {T : Form} (h : F.IsHomogeneous d) (k : T.IsHomogeneous d) (c : ℂ) :
     (F - C c * T).IsHomogeneous d := by
-  rw [C_mul']
-  exact h.sub (k.smul _)
+  exact h.sub (show (C c * T).IsHomogeneous d by simpa using (isHomogeneous_C (σ := Fin 2) c).mul k)
 
 lemma cancel_at (p : Pt) (F T : Form) (nz : eval p.rep T ≠ 0) :
     ∃ c : ℂ, eval p.rep (F - C c * T) = 0 := by
   refine ⟨eval p.rep F / eval p.rep T, ?_⟩
   rw [map_sub, map_mul, eval_C, div_mul_cancel₀ _ nz, sub_self]
+
+lemma regular : ∃ r, D.n r = 1 := by
+  let f : ℂ → Pt := fun z => Projectivization.mk ℂ ![z, 1] (fun h => one_ne_zero (congrFun h 1))
+  haveI : Infinite Pt := Infinite.of_injective f (by
+    intro x y h
+    simpa [f, Arche.Lessons.Invariants.KleinGroup.mk_eq_iff] using h)
+  obtain ⟨r, hr⟩ := D.poles.exists_notMem
+  change ¬2 ≤ D.n r at hr
+  have := npos D r
+  exact ⟨r, by omega⟩
+
+variable (all : ∀ q : Pt, Eigen G (high D q) χ)
+include all
+
+/-- Step 3. At a pole, subtract a multiple to also vanish on a regular orbit.
+That orbit already uses the whole degree, leaving no room for the original zero. -/
+lemma multiple (hom : F.IsHomogeneous N) (inv : Eigen G F χ) (p : Pt)
+    (zero : eval p.rep F = 0) : ∃ c : ℂ, F = C c * high D p := by
+  by_cases hp : D.n p = 1
+  · exact regular_multiple D hom inv p hp zero
+  obtain ⟨r, hr⟩ := regular D
+  have dis : r ∉ points G p := by
+    intro e
+    have eq : points G r = points G p := by
+      ext t; rw [mem_points, mem_points, MulAction.orbit_eq_iff.mpr ((mem_points G).mp e)]
+    apply hp
+    rw [← hr]
+    exact Nat.eq_of_mul_eq_mul_left (degree (G := G) p) (by rw [D.size, ← eq, D.size])
+  obtain ⟨c, hc⟩ := cancel_at r F (high D p) (disjoint_eval D r p dis).1
+  obtain ⟨z, hz⟩ := regular_multiple D (hom_sub hom (high_degree D p) c)
+    (inv.sub (all p) c) r hr hc
+  have e := congrArg (eval p.rep) hz
+  rw [map_sub, map_mul, map_mul, eval_C, eval_C, zero, (high_zero D p p).mpr (self_mem p),
+    mul_zero, sub_zero] at e
+  have : z = 0 := (mul_eq_zero.mp e.symm).resolve_right (disjoint_eval D r p dis).2
+  rw [this, C_0, zero_mul] at hz
+  exact ⟨c, sub_eq_zero.mp hz⟩
+
+variable (A B : Pt) (ab : A ∉ points G B)
+include ab
+
+lemma expand (hom : F.IsHomogeneous N) (inv : Eigen G F χ) :
+    ∃ a b : ℂ, C a * high D A + C b * high D B = F := by
+  obtain ⟨a, ha⟩ := cancel_at B F (high D A) (disjoint_eval D A B ab).2
+  obtain ⟨b, hb⟩ := multiple D all (hom_sub hom (high_degree D A) a) (inv.sub (all A) a) B ha
+  exact ⟨a, b, by rw [← hb, add_sub_cancel]⟩
+
+def space := Submodule.span ℂ (Set.range (high D))
+
+lemma spans : space D = Submodule.span ℂ {high D A, high D B} := by
+  apply le_antisymm
+  · refine Submodule.span_le.mpr ?_
+    rintro _ ⟨p, rfl⟩
+    obtain ⟨a,b,e⟩ := expand D all A B ab (high_degree D p) (all p)
+    exact Submodule.mem_span_pair.mpr ⟨a,b,by rw [← C_mul', ← C_mul']; exact e⟩
+  · exact Submodule.span_mono (by simp)
+
+omit all in
+lemma independent : LinearIndependent ℂ ![high D A, high D B] := by
+  refine linearIndependent_fin2.mpr ⟨high_ne D B, fun c e => ?_⟩
+  change c • high D B = high D A at e
+  apply (disjoint_eval D A B ab).2
+  rw [← e, ← C_mul', map_mul, (high_zero D B B).mpr (self_mem B), mul_zero]
+
+lemma dim : Module.finrank ℂ (space D) = 2 := by
+  have e : Set.range ![high D A, high D B] = {high D A, high D B} := by
+    ext x
+    simp [Fin.exists_fin_two, eq_comm]
+  rw [spans D all A B ab, ← e, finrank_span_eq_card (independent D A B ab)]
+  simp
+
+lemma relation (T : Pt) (ta : T ∉ points G A) (tb : T ∉ points G B) :
+    ∃ u v w : ℂ, u ≠ 0 ∧ v ≠ 0 ∧ w ≠ 0 ∧
+      (C u * orbitForm G A)^D.n A + (C v * orbitForm G B)^D.n B +
+        (C w * orbitForm G T)^D.n T = 0 := by
+  obtain ⟨a,b,e⟩ := expand D all A B ab (high_degree D T) (all T)
+  have an : a ≠ 0 := by
+    intro ha
+    apply (disjoint_eval D T B tb).2
+    rw [← e, ha, C_0, zero_mul, zero_add, map_mul, (high_zero D B B).mpr (self_mem B), mul_zero]
+  have bn : b ≠ 0 := by
+    intro hb
+    apply (disjoint_eval D T A ta).2
+    rw [← e, hb, C_0, zero_mul, add_zero, map_mul, (high_zero D A A).mpr (self_mem A), mul_zero]
+  obtain ⟨u,hu⟩ := IsAlgClosed.exists_pow_nat_eq a (npos D A)
+  obtain ⟨v,hv⟩ := IsAlgClosed.exists_pow_nat_eq b (npos D B)
+  obtain ⟨w,hw⟩ := IsAlgClosed.exists_pow_nat_eq (-1 : ℂ) (npos D T)
+  refine ⟨u,v,w, fun h => an (by rw [← hu, h, zero_pow (npos D A).ne']),
+    fun h => bn (by rw [← hv, h, zero_pow (npos D B).ne']), ?_, ?_⟩
+  · intro h
+    rw [h, zero_pow (npos D T).ne'] at hw
+    norm_num at hw
+  · unfold high at e
+    rw [mul_pow, mul_pow, mul_pow, ← map_pow, ← map_pow, ← map_pow, hu, hv, hw, e,
+      map_neg, map_one, neg_one_mul, add_neg_cancel]
+
+omit ab in
+lemma proportional (mem : F ∈ space D) : ∃ p c, F = C c * high D p := by
+  have pair : F.IsHomogeneous N ∧ Eigen G F χ := by
+    induction mem using Submodule.span_induction with
+    | mem _ h =>
+      obtain ⟨p, rfl⟩ := h
+      exact ⟨high_degree D p, all p⟩
+    | zero => exact ⟨isHomogeneous_zero .., fun g => by simp⟩
+    | add x y _ _ hx hy =>
+      exact ⟨hx.1.add hy.1, fun g => by rw [map_add, hx.2 g, hy.2 g, mul_add]⟩
+    | smul a x _ hx =>
+      rw [← C_mul']
+      refine ⟨by simpa using (isHomogeneous_C (σ := Fin 2) a).mul hx.1, fun g => ?_⟩
+      rw [map_mul, hx.2 g, show (act G).act g (C a) = C a from ((act G).act g).commutes a,
+          mul_left_comm]
+  obtain ⟨p,hp⟩ := exists_zero pair.1 (by have := D.positive; omega)
+  exact ⟨p, multiple D all pair.1 pair.2 p hp⟩

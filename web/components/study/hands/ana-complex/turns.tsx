@@ -9,17 +9,20 @@ import { Begin, Corners, Line, ways } from "./way";
 const own = ways(3);
 const signed = (n: number) => (n > 0 ? "+" : "−") + Math.abs(n);
 
+/** The ray stands a little beside the angle that is chosen, in degrees: so it hardly ever runs through a corner. */
+const BESIDE = 0.137;
+
 /** The reader's own wire: first a ray with its crossings, then the number of each region and a point that moves. */
 export default function Turns({ show = "ray" }: { show?: "ray" | "regions" }) {
   const { w, ray, a } = own.use();
   const set = (v: typeof w) => own.set({ w: v });
   const o: Point = [0, 0];
   const n = turns(w, show === "ray" ? o : a);
-  const all = crossings(w, o, ray + 0.137);
-  const end = polar(6, (ray + 0.137) / 360);
+  const all = crossings(w, o, ray + BESIDE);
+  const end = polar(6, (ray + BESIDE) / 360);
   return (
     <>
-      <p>{show === "ray" ? "Bend your own wire: pull its corners. The dark point is 0, and the ray can be turned. Or begin with a wire" : "This is your wire again, with a number in each region. Pull the ring over the wire."}</p>
+      <p>{show === "ray" ? "Bend your own wire: pull its corners. The dark point is 0, and the ray can be turned. Or begin with a wire" : "This is your wire again, with numbers in the regions where there is room. Pull the ring into any region to find its number."}</p>
       {show === "ray" && <Begin w={w} set={set} />}
       <div className="duo">
         <Plane label="A closed wire with six corners">
@@ -79,6 +82,7 @@ export default function Turns({ show = "ray" }: { show?: "ray" | "regions" }) {
           )}
         </Said>
       </div>
+      {show === "ray" && <p className="lab">The ray is drawn {dec(BESIDE, 3)}° beyond the chosen angle, and the crossings are counted there. That keeps it away from most corners.</p>}
     </>
   );
 }

@@ -149,9 +149,10 @@ def waiting(skip):
 class Library:
     """The newest text: open pull requests, then the integration branch, then main."""
 
-    def __init__(self, skip=(), last=(), kept=(), soon=(), here=(), enough=()):
+    def __init__(self, skip=(), last=(), kept=(), soon=(), here=(), enough=(), ours=()):
         self.here = tuple(here)  # kinds of atoms, and "claims", that sessions here certify, so that Astra leaves them
         self.enough = tuple(enough)  # folders of Lean files: what is certified there needs no review by Astra
+        self.ours = {f"atom:{name}" for name in ours}  # single proofs that sessions here certify
         self.last = last  # pull requests whose certificates let those of the others go first
         self.kept = tuple(kept)  # beginnings of the names of texts that the owner judges, before and after their merge
         self.main = astra.Tree("origin/main")
@@ -232,7 +233,7 @@ def uncertified(library, busy, dealt, everything=False):
         for name in names:
             text = tree.read(tree.atoms[name])
             kind = field("kind", text)
-            if kind not in kinds or kind in here or f"atom:{name}" in seen or not library.offers(f"atom:{name}") or re.search(r"^lean:", text, re.M) or (
+            if kind not in kinds or kind in here or (not everything and f"atom:{name}" in library.ours) or f"atom:{name}" in seen or not library.offers(f"atom:{name}") or re.search(r"^lean:", text, re.M) or (
                     name in base.atoms and re.search(r"^lean:", base.read(base.atoms[name]), re.M)):
                 continue
             seen.add(f"atom:{name}")
@@ -571,7 +572,7 @@ def next_piece(kind, wait, lane=None):
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
     library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []), todo.get("pulls_first", []),
-                      todo.get("certified_here", []), todo.get("certificate_is_enough", []))
+                      todo.get("certified_here", []), todo.get("certificate_is_enough", []), todo.get("proofs_here", []))
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
@@ -744,7 +745,7 @@ def show_board():
     read, wanted, _ = records
     todo = plan()
     library = Library(todo["skip"], kept=todo.get("judged_by_owner", []), soon=todo.get("pulls_first", []),
-                      here=todo.get("certified_here", []), enough=todo.get("certificate_is_enough", []))
+                      here=todo.get("certified_here", []), enough=todo.get("certificate_is_enough", []), ours=todo.get("proofs_here", []))
     for c in claims:
         state = c["state"]
         if state == "working":
@@ -768,6 +769,8 @@ def show_board():
     print("to certify: " + ", ".join(f"{n} {k}" for k, n in counts.items()))
     if library.here:
         print(f"of these, certified here and not by Astra: {', '.join(library.here)}")
+    if library.ours:
+        print(f"and {len(library.ours)} proofs that the plan names under proofs_here")
     lines, total = [], 0
     for place, (number, branch, tree, units) in enumerate(library.pulls):
         new, old = ([u for u in some if not library.settled(u, tree)] for some in unread(tree, units, records))

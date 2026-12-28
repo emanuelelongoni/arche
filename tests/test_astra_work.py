@@ -701,6 +701,15 @@ def test_kinds_that_are_certified_here_stay_out_merged_or_not(desk, github):
     assert units(everything=True, here=["solution"]) == units()
 
 
+def test_proofs_that_the_plan_leaves_to_sessions_here_stay_out(desk, github):
+    def units(everything=False, **more):
+        return {unit for _, _, _, unit, *_ in w.uncertified(w.Library(**more), set(), {}, everything)}
+
+    assert "atom:grp.a.p" in units()
+    assert units() - units(ours=["grp.a.p"]) == {"atom:grp.a.p"}
+    assert units(everything=True, ours=["grp.a.p"]) == units()
+
+
 def test_claims_that_are_certified_here_stay_out(desk, github):
     (desk / "library/pages").mkdir()
     (desk / "library/pages/grp.z.mathematics.yaml").write_text("- id: one\n  lean:\n    status: open\n")

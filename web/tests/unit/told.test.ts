@@ -25,3 +25,14 @@ test("says what a plan needs: lengths, days, the aim and what reviews said", () 
   assert.doesNotMatch(text, /grp\.other\/one/);
   assert.doesNotMatch(told([], now), /last answered|reviews/);
 });
+
+test("names what is left of the way to an entry of the library", async () => {
+  const { endingOf } = await import("../../lib/ending.ts");
+  const { atomTexts, home } = await import("../../lib/repo.ts");
+  const now = Date.UTC(2026, 11, 28, 12);
+  const id = [...atomTexts()].map(([x]) => x).find((x) => home(x) === x && endingOf(x)!.on.length && endingOf(x)!.last.length)!;
+  const thing = (name: string, value: unknown) => ({ id: name, at: "", x: 0, y: 0, type: "object" as const, name: "field", state: { value, at: now } });
+  const text = told([paper("done:said", "", { things: [thing("goal", `atom:${id}`), thing("began", now)] })], now);
+  assert.ok(text.includes(`Their aim is “${endingOf(id)!.plain}”`));
+  assert.match(text, /After these readings entries of the library are left, about \d+ minutes, in order:\n- /);
+});

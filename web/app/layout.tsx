@@ -1,26 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Caveat, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import "../../design/tokens.css";
 import "../../design/base.css";
 import "katex/dist/katex.min.css";
+import "./fonts/newsreader.css";
 import "./globals.css";
 import "./reading.css";
 import "./study.css";
-import "./days.css";
+import "./goto.css";
+import { first } from "../lib/letters";
 import Counted from "../components/Counted";
 import { Foot } from "../components/foot/Foot";
 import { Keeper } from "../components/offline/Keeper";
 import { Study } from "../components/study/Study";
 import { SEARCH_ENGINES_MAY_LIST } from "../lib/site";
 
-// Only the files of `subsets` are fetched ahead; the browser gets those of other alphabets when a page needs them.
-const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--loaded-serif" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--loaded-mono" });
+// Code. Fetched only where there is some.
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--loaded-mono", preload: false });
 // The red pen of a review. Fetched only where there is one.
 const hand = Caveat({ subsets: ["latin", "latin-ext"], variable: "--loaded-hand", preload: false });
-// Every page says Archē, and Newsreader keeps its ē in two files of 90 KB. These hold that one letter of it.
+// The ē of Newsreader alone, for days that are set in a letter without one.
 const macron = localFont({
   src: [
     { path: "./fonts/e-macron-upright.woff2", weight: "200 800", style: "normal" },
@@ -28,6 +29,7 @@ const macron = localFont({
   ],
   variable: "--loaded-macron",
   adjustFontFallback: false,
+  preload: false,
   declarations: [{ prop: "unicode-range", value: "U+0113" }],
 });
 
@@ -39,8 +41,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#FAFCF7" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  first();
   return (
-    <html lang="en-GB" className={`${macron.variable} ${newsreader.variable} ${mono.variable} ${hand.variable}`}>
+    <html lang="en-GB" suppressHydrationWarning className={`${macron.variable} ${mono.variable} ${hand.variable}`}>
       <body>
         {children}
         <Foot />

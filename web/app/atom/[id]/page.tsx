@@ -6,6 +6,7 @@ import { AtomBlock, AtomRows, Lean } from "../../../components/Atom";
 import { Compass } from "../../../components/Compass";
 import { Html } from "../../../components/Html";
 import { Reading } from "../../../components/Reading";
+import { Veil } from "../../../components/Veil";
 import { Header } from "../../../components/Mark";
 import { Sheet } from "../../../components/Sheet";
 import { Answer } from "../../../components/study/Answer";
@@ -220,6 +221,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
             </ul>
           </div>
         )}
+        <Veil />
         {page && <Reading blocks={page.blocks} id={id} page={page} />}
         {page?.reading && (
           <p className="taught__from">

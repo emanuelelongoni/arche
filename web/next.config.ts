@@ -39,6 +39,8 @@ const config: NextConfig = {
       ...(SEARCH_ENGINES_MAY_LIST ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }]),
       // An atom, or a name, changes only with a deployment, and each deployment starts with an empty cache.
       ...["/atom/:id", "/api/find"].map((source) => ({ source, headers: [{ key: "Vercel-CDN-Cache-Control", value: "max-age=604800" }] })),
+      // Letters keep their names for as long as they stay the same.
+      ...["/fonts/:file", "/treatise/:file(.*\\.woff2)"].map((source) => ({ source, headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] })),
     ];
   },
   devIndicators: false,

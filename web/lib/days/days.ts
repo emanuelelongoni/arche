@@ -1,5 +1,7 @@
 // The page of the day: what is shown on which day. Chosen in advance, one line for each day.
 // A post is a small thing to do, with a look of its own, that opens a reading. The rules are in web/DESIGN.md, "The page of the day".
+import { dateAt } from "./date.ts";
+export { dateAt };
 
 /** Posts are sorted by what the reader does, not by subject: a subject shows in the look and in where the post leads. */
 export const FAMILIES = {
@@ -252,16 +254,6 @@ export function shownOn(date: string): Shown | null {
   return { date, post: POSTS[PLAN[i]], first: i === n ? null : plus(FIRST, i) };
 }
 
-/** The date at a moment, in a time zone; without one, where this runs. */
-export function dateAt(at: number, timeZone?: string): string {
-  try {
-    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(at).map((x) => [x.type, x.value]));
-    return `${p.year}-${p.month}-${p.day}`;
-  } catch {
-    // An unknown time zone.
-    return new Date(at).toISOString().slice(0, 10);
-  }
-}
 /** The latest date that anybody on earth has by now. A day after it is not shown to anyone. */
 export const latest = (now: number) => dateAt(now, "Pacific/Kiritimati");
 

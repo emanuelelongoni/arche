@@ -108,7 +108,7 @@ export function Clicks({ state, onChange }: { state?: Partial<ClicksState>; onCh
         {times.map((s, i) => (
           <g key={i} opacity={clock.t !== null && t >= s ? 1 : 0.22}>
             <path className="l" style={{ strokeWidth: 3 }} d={`M${x(s)} 96V120`} />
-            <text x={(x(s) + x(s - gaps[i])) / 2} y={90} textAnchor="middle">
+            <text x={128 + i * 42} y={184} textAnchor="middle">
               {say(gaps[i], 2)}
             </text>
           </g>
@@ -118,7 +118,7 @@ export function Clicks({ state, onChange }: { state?: Partial<ClicksState>; onCh
           seconds to the first click,
         </text>
         <text x={112} y={162}>
-          and from click to click
+          and from click to click:
         </text>
       </svg>
       <p className="motion__do">

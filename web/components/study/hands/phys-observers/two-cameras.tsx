@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Choose, Scrub } from "../kit";
-import { dec } from "../numbers";
+import { about } from "../ana-complex/steps";
 import { Board, n1 } from "../ana-plane/parts";
 import { num } from "../ana-plane/two";
 import { MOTIONS } from "./falls";
@@ -44,7 +44,7 @@ export default function TwoCameras() {
             {i === 2 && (k === 1 ? " round" : " rounds")}. The other film runs <Scrub value={n} min={2} max={6} px={20} label="How many times as fast" on={(v) => set((o) => ({ ...o, n: v }))} /> times as fast.
           </p>
           <p>
-            After two rounds the way is {dec(mine(2))} times that of the first round. In the other film it is {dec(other(2))} times.
+            After two rounds the way is {about(mine(2))} times that of the first round. In the other film it is {about(other(2))} times.
           </p>
           <p className="big">{i === 0 ? "One curve. A stranger cannot tell the films apart." : "Two curves. A time hides in this motion."}</p>
           <p>

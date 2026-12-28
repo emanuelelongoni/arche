@@ -16,7 +16,7 @@ body: |-
 
   *Almost all unions are on the list*
 
-  Draw $A$ and $B$ independently and fairly from $\mathcal F_1$. Given $A$, the number $|A\cap B|$ is a sum of $a$ variables, one for each $i\in A$, with the value $1$ if $i\in B$ and $0$ if not. Each has the mean $\frac an$. Two of them have the product $1$ with the chance $\frac{a(a-1)}{n(n-1)}\le\bigl(\frac an\bigr)^2$, so their covariance is not positive. Hence the variance of $|A\cap B|$ is at most $a\le n$. The mean of $|A\cup B|=2a-|A\cap B|$ is
+  Draw $A$ and $B$ independently and fairly from $\mathcal F_1$. Given $A$, the number $|A\cap B|$ is a sum of $a$ variables, one for each $i\in A$, with the value $1$ if $i\in B$ and $0$ if not. Each has the mean $\frac an$. Two of them have the product $1$ with the chance $\frac{a(a-1)}{n(n-1)}\le\bigl(\frac an\bigr)^2$, so their covariance is not positive. The variance of $|A\cap B|$ is the sum of all variances and covariances. Hence it is at most $a\le n$. The mean of $|A\cup B|=2a-|A\cap B|$ is
   $$2a-\frac{a^2}n=n\Bigl(1-\bigl(1-\tfrac an\bigr)^2\Bigr)\ge n\bigl(1-(\varphi-\delta)^2\bigr)=(1-\psi)n+\delta n(2\varphi-\delta)\qquad\text{with }\delta=n^{-1/3}.$$
   For large $n$ we have $2\varphi-\delta\ge1$. So the mean is at least $(1-\psi)n+n^{2/3}$, and $b<(1-\psi)n+1$. By Chebyshev's inequality [[prob.finite.markov-chebyshev]] the chance of $|A\cup B|<b$ is at most $\frac n{(n^{2/3}-1)^2}$, which tends to $0$. In all other cases $A\cup B\in\mathcal F_2$. Pairs in which a member of $\mathcal F_2$ occurs have a share that tends to $0$ by the first part.
 
@@ -41,7 +41,7 @@ requires:
   reason: The size of a union is seldom far from its mean.
 - atom: prob.finite.expectation
   capability: apply
-  reason: Add up means and variances of the single elements.
+  reason: Add up the means of the single elements and of their products.
 - atom: prob.entropy.union-closed
   capability: recognise
   reason: The theorem for lists that contain all unions.

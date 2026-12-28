@@ -16,9 +16,9 @@ body: |-
 
   The commutator subgroup of $G_j$ is $Q_j$. For the quotient of $G_j$ by $Q_j$ is commutative. And the commutator of $t$ and an element $u$ of the $i$-th component of $Q_j$ is $(r_i-1)u$. Since $r_i-1$ is a unit modulo $q_i$, all elements of this component are commutators. So the commutator subgroups of $G_0,\ldots,G_k$ have the different orders $1,q_1,q_1q_2,\ldots$, and no two of these $k+1$ groups are isomorphic.
 
-  *Step 2.* For every $\varepsilon>0$ and every prime $p$ there are $k$ finite sets $T_1,\ldots,T_k$ of primes that leave the remainder $1$ on division by $p$, no two with a common element, with $\prod_{q\in T_i}\bigl(1-\frac1q\bigr)<\varepsilon$ for each $i$. By [[nt.analytic.dirichlet]] the reciprocals of these primes have unbounded finite sums, as in [[nt.spread.totients]]. This remains true if finitely many of them are taken away. So by [[nt.spread.avoiding]] one finds first $T_1$, then $T_2$ among the remaining ones, and so on.
+  *Step 2.* For every $\varepsilon>0$ and every prime $p$ there are $k$ finite sets $T_1,\ldots,T_k$ of primes that leave the remainder $1$ on division by $p$, no two with a common element, with $\prod_{q\in T_i}\bigl(1-\frac1q\bigr)<\varepsilon$ for each $i$. If the finite sums of the reciprocals of these primes had a bound $C$, then the sum of $q^{-s}$ over these primes would be at most $C$ for all $s>1$, against [[nt.analytic.dirichlet]]. So these sums are unbounded. This remains true if finitely many of them are taken away. So by [[nt.spread.avoiding]] one finds first $T_1$, then $T_2$ among the remaining ones, and so on.
 
-  *Step 3.* The theorem holds. Let $0<\varepsilon<1$. As in [[grp.classification.cyclic-orders-rare]] choose a finite set $T$ of primes such that the share of the numbers that no prime of $T$ divides is less than $\varepsilon$. For each $p\in T$ choose sets as in the second step, with $\frac\varepsilon{k|T|}$ in place of $\varepsilon$. By [[nt.spread.avoiding]] all numbers except for a share of less than $\varepsilon+k|T|\cdot\frac\varepsilon{k|T|}=2\varepsilon$ are divisible by some $p\in T$ and, for each $p\in T$ and each $i$, by a prime of the $i$-th set for $p$. By the first step $\operatorname{gnu}(n)\ge k+1$ for all these $n$. $\blacksquare$
+  *Step 3.* The theorem holds. Let $0<\varepsilon<1$. Choose a finite set $T$ of primes such that the share of the numbers that no prime of $T$ divides is less than $\varepsilon$. It exists by [[nt.primes.reciprocals]] and [[nt.spread.avoiding]], for the set of all primes. For each $p\in T$ choose sets as in the second step, with $\frac\varepsilon{k|T|}$ in place of $\varepsilon$. By [[nt.spread.avoiding]] all numbers except for a share of less than $\varepsilon+k|T|\cdot\frac\varepsilon{k|T|}=2\varepsilon$ are divisible by some $p\in T$ and, for each $p\in T$ and each $i$, by a prime of the $i$-th set for $p$. By the first step $\operatorname{gnu}(n)\ge k+1$ for all these $n$. $\blacksquare$
 source:
   path: docs/commissions/trust-2026-12/10-chance-and-nets.md
   original: true
@@ -28,18 +28,15 @@ requires:
 - atom: grp.classification.many-groups
   capability: read
   reason: The claim that is proved here.
-- atom: grp.classification.cyclic-orders-rare
-  capability: read
-  reason: The case of one group, and the choice of the small primes.
+- atom: nt.primes.reciprocals
+  capability: apply
+  reason: Make the share of the numbers without small prime factors as small as wanted.
 - atom: nt.analytic.dirichlet
   capability: apply
   reason: There are enough primes in the progression for k separate sets.
 - atom: nt.spread.avoiding
   capability: apply
   reason: Compute the share of the numbers that avoid finitely many primes.
-- atom: nt.spread.totients
-  capability: recognise
-  reason: There the same primes are used once.
 parts:
 - id: idea
   title: The idea

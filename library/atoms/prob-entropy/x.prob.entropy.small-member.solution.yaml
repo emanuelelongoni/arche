@@ -3,23 +3,31 @@ kind: solution
 cluster: prob-entropy
 status: draft
 title: Add the small set
-gist: Adding T to a set that misses T gives a set that contains T, and different sets stay different.
+gist: Adding T to sets that share the same part with T gives sets that contain T, and different sets stay different.
 body: |-
   *The answer*
 
-  (c) At least $\frac1t$.
+  All three claims are to be shown. In each case one adds $T$ to the members that do not contain it.
 
   *The argument*
 
   For $U\subseteq T$ let $m_U$ be the number of members $S$ with $S\cap T=U$.
 
-  *Step 1.* We have $m_\emptyset\le m_T$. If $S\cap T=\emptyset$, then $S\cup T$ is a member that contains $T$. One gets $S$ back by taking the elements of $T$ away, so different $S$ give different $S\cup T$.
+  *Step 1.* We have $m_U\le m_T$ for every $U\subseteq T$. If $S$ is a member with $S\cap T=U$, then $S\cup T$ is a member that contains $T$. Its elements outside $T$ are those of $S$, and inside $T$ the set $S$ is $U$. So different $S$ give different $S\cup T$.
 
   *Step 2.* Part (a) holds. For $t=1$ the members with the element of $T$ are counted by $m_T$ and the others by $m_\emptyset$.
 
-  *Step 3.* For $t\ge2$ some element of $T$ lies in at least $\frac1t|\mathcal F|$ members. Add for all elements of $T$ the numbers of members in which they lie. A member $S$ is counted $|S\cap T|$ times. So the sum is
-  $$\sum_{U\subseteq T}|U|\,m_U\ge\sum_{U\ne\emptyset}m_U+(t-1)m_T\ge\sum_{U\ne\emptyset}m_U+m_\emptyset=|\mathcal F|.$$
-  One of the $t$ numbers is at least the $t$-th part. For $t=2$ this is part (b), and for $t\ge3$ it answers (c). $\blacksquare$
+  Now add for all elements of $T$ the numbers of members in which they lie. A member $S$ is counted $|S\cap T|$ times, so the sum is $\sum_{U\subseteq T}|U|\,m_U$. For $0\le j\le t$ let $M_j$ be the sum of the $m_U$ over all $U$ with $j$ elements. Then the sum is $M_1+2M_2+\cdots+tM_t$, and $|\mathcal F|=M_0+M_1+\cdots+M_t$.
+
+  *Step 3.* Part (b) holds. For $t=2$ we have $M_0\le M_2$ by the first step. So $M_1+2M_2\ge M_0+M_1+M_2=|\mathcal F|$, and one of the two elements lies in at least half of the members.
+
+  *Step 4.* Part (c) holds. For $t=3$ there are three sets $U$ with one element. So $M_0\le M_3$ and $M_1\le3M_3$ by the first step, and
+  $$5(M_1+2M_2+3M_3)-6(M_0+M_1+M_2+M_3)=9M_3-6M_0-M_1+4M_2\ge9M_3-6M_3-3M_3=0.$$
+  So the three numbers have a sum of at least $\frac65|\mathcal F|$, and one of them is at least $\frac25|\mathcal F|$. $\blacksquare$
+
+  *Remarks*
+
+  For $t=3$ the share $\frac25$ is a little more than the $\frac{3-\sqrt5}2=0.3819\ldots$ of [[prob.entropy.union-closed]], and it holds for an element of the small set.
 source:
   path: docs/commissions/trust-2026-12/10-chance-and-nets.md
   original: true
@@ -29,14 +37,19 @@ requires:
 - atom: x.prob.entropy.small-member
   capability: read
   reason: The problem that is solved here.
+- atom: prob.entropy.union-closed
+  capability: recognise
+  reason: The general theorem, for comparison.
 parts:
 - id: answer
   title: The answer
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
-  output: We have $m_\emptyset\le m_T$.
+  output: We have $m_U\le m_T$ for every $U\subseteq T$.
   title: Add the small set
 - id: s2
   output: Part (a) holds.
@@ -44,14 +57,19 @@ steps:
   after:
   - s1
 - id: s3
-  output: For $t\ge2$ some element of $T$ lies in at least $\frac1t|\mathcal F|$ members.
-  title: More elements
+  output: Part (b) holds.
+  title: Two elements
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Three elements
   after:
   - s1
 techniques:
 - atom: tech.average-forces-a-good-one
-  citation: The numbers for the $t$ elements have a sum of at least $|\mathcal F|$, so one of them is at least the $t$-th
-    part.
+  citation: The numbers for the elements of $T$ have a known least sum, so one of them is at least its mean.
   distance: 1
   span:
   - s3
+  - s4

@@ -59,13 +59,61 @@ theorem exact_count (p : Plan n) (x : Fin n) {m : ℕ} (hm : m ≤ n) :
     ext a
     simp
   rw [count_eq, E, card_map]
-  have H := total (fun y a => y ∈ seen m a)
+  have H := total (n := n) (fun y a => y ∈ seen m a)
   simp_rw [fun y => uniform y x m] at H
-  have g (a : Row n) : (univ.filter fun y => y ∈ seen m a).card = m := by
-    simpa using seen_card a hm
+  have g (a : Row n) : (@filter _ (fun y => y ∈ seen m a) (fun _ => Classical.propDecidable _) univ).card = m := by
+    refine Eq.trans ?_ (seen_card a hm)
+    congr 1
+    ext y
+    simp
   simp only [g, sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at H
   rw [count_eq] at H
   exact H
+
+def found (p : Plan n) (d : Row n → ℕ) (x : Fin n) (a : Row n) : Prop :=
+  x ∈ seen (d a) (rows p a)
+
+def chance (w : Row n → Prop) : ℚ := (count w : ℚ) / Fintype.card (Row n)
+
+theorem mono {v w : Row n → Prop} (h : ∀ a, v a → w a) : count v ≤ count w :=
+  card_le_card fun a ha => mem_filter.mpr ⟨mem_univ _, h a (mem_filter.mp ha).2⟩
+
+theorem bound (p : Plan n) (x : Fin n) {m : ℕ} (hm : m ≤ n)
+    (d : Row n → ℕ) (hd : ∀ a, d a ≤ m) :
+    n * count (found p d x) ≤ Fintype.card (Row n) * m := by
+  rw [← exact_count p x hm]
+  apply Nat.mul_le_mul_left
+  apply mono
+  intro a ha
+  obtain ⟨i,hi,h⟩ := mem_map.mp ha
+  exact mem_map.mpr ⟨i,mem_filter.mpr ⟨mem_univ _,lt_of_lt_of_le (mem_filter.mp hi).2 (hd a)⟩,h⟩
+
+/-- d records distinct boxes actually opened. Even arbitrary truncation
+of an adaptive order cannot improve the chance. For equality it is enough
+that any truncation before m distinct boxes already found the name. -/
+theorem certificate (p : Plan n) (x : Fin n) {m : ℕ} (h1 : 1 ≤ m) (hm : m ≤ n)
+    (d : Row n → ℕ) (hd : ∀ a, d a ≤ m) :
+    chance (found p d x) ≤ (m : ℚ) / n ∧
+    ((∀ a, d a < m → found p d x a) → chance (found p d x) = (m : ℚ) / n) := by
+  have hn : (0 : ℚ) < n := by exact_mod_cast (h1.trans hm : 1 ≤ n)
+  have hc : (0 : ℚ) < Fintype.card (Row n) := by positivity
+  unfold chance
+  rw [div_le_div_iff₀ hc hn, div_eq_div_iff hc.ne' hn.ne', mul_comm _ (n : ℚ),
+    mul_comm (m : ℚ)]
+  constructor
+  · exact_mod_cast bound p x hm d hd
+  intro h
+  have eq : found p d x = fun a => x ∈ seen m (rows p a) := by
+    funext a
+    apply propext
+    rcases (hd a).eq_or_lt with e|lt
+    · simp [found,e]
+    · have ha := h a lt
+      refine iff_of_true ha ?_
+      obtain ⟨i,hi,he⟩ := mem_map.mp ha
+      exact mem_map.mpr ⟨i,mem_filter.mpr ⟨mem_univ _,lt_trans (mem_filter.mp hi).2 lt⟩,he⟩
+  rw [eq]
+  exact_mod_cast exact_count p x hm
 
 end
 end Arche.Lessons.Astra.ClaimsDevGrpPermutationsBestPlanOpenBoxes1.Search

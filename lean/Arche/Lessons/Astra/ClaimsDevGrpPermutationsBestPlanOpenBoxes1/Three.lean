@@ -92,7 +92,7 @@ private theorem comparison (a : Team) :
     exact mem_filter.mpr ⟨mem_univ _, h s (mem_filter.mp hs).2⟩
   have s₀ := sub 0 a.1 (by simp [closedWins, and_assoc] ; grind)
   have s₁ := sub 1 a.2.1 (by simp [closedWins, and_assoc] ; grind)
-  have s₂ := sub 2 a.2.2 (by simp [closedWins, and_assoc] ; grind)
+  have s₂ := sub 2 a.2.2 (by simp [closedWins, and_assoc])
   refine ⟨(card_le_card s₀).trans (four 0 a.1).le, ?_⟩
   constructor
   · intro h
@@ -131,7 +131,7 @@ theorem certificate :
     (∀ a : Team, tally (closedWins a) ≤ 4) ∧
     #{a : Team | tally (closedWins a) = 4} = 6 := by
   refine ⟨twelve, ?_, ?_, ?_, fun a => (comparison a).1, optimal⟩
-  · simp [Team, Fintype.card_prod, twelve]
+  · rw [Fintype.card_prod, Fintype.card_prod, twelve, twelve, twelve]
   · rw [Fintype.card_perm, Fintype.card_fin]
     decide
   · intro a

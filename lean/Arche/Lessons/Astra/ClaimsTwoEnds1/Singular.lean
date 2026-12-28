@@ -433,3 +433,125 @@ theorem simple (hb : 0 < b) (h1 : b ≤ 1) (z : ℂ) (hz : P b z = 0) :
   exact one_ne_zero (u0.symm.trans (closure_minimal (s := Ioc (0:ℝ) 1)
     (t := {x | U x = 0}) (fun x hx => (h x hx).2) (isClosed_eq cu continuous_const) m))
 
+
+/-- Small flux somewhere arbitrarily near the singular endpoint. -/
+theorem small_flux {a : ℝ} (ha : 1 ≤ a)
+    (du : ∀ x ∈ Ioo (0:ℝ) 1, HasDerivAt u (v x / x^a) x)
+    (cu : ContinuousOn u (Ioc 0 1)) (B : ℝ) (hb : ∀ x ∈ Ioc (0:ℝ) 1, |u x| ≤ B)
+    {r e : ℝ} (hr : 0 < r) (hr' : r ≤ 1) (he : 0 < e) :
+    ∃ x ∈ Ioo (0:ℝ) r, |v x| < e := by
+  obtain ⟨t, tl, tp, tr⟩ := ((Real.tendsto_log_nhdsGT_zero.eventually
+    (eventually_lt_atBot (Real.log r - 2*B/e))) |>.and
+    (eventually_mem_nhdsWithin.and (eventually_nhdsWithin_of_eventually_nhds
+      (gt_mem_nhds hr)))).exists
+  change 0 < t at tp
+  change t < r at tr
+  obtain ⟨x,hx,eq⟩ := exists_ratio_hasDerivAt_eq_ratio_slope u (fun x => v x / x^a) tr
+    (cu.mono fun _ hy => ⟨tp.trans_le hy.1,hy.2.trans hr'⟩)
+    (fun _ hy => du _ ⟨tp.trans hy.1, hy.2.trans_le hr'⟩)
+    Real.log (fun x => x⁻¹)
+    (fun _ hy => (Real.continuousAt_log (tp.trans_le hy.1).ne').continuousWithinAt)
+    (fun _ hy => Real.hasDerivAt_log (tp.trans hy.1).ne')
+  have xp := tp.trans hx.1
+  have x1 := hx.2.trans_le hr'
+  have gap := sub_pos.mpr (Real.log_lt_log tp tr)
+  refine ⟨x,⟨xp,hx.2⟩,?_⟩
+  have h : v x = (u r-u t)/(Real.log r-Real.log t) * (x^a/x) := by
+    field_simp at eq ⊢
+    linarith
+  rw [h, abs_mul, abs_div, abs_of_pos gap, abs_of_pos (by positivity : 0 < x^a/x)]
+  refine lt_of_le_of_lt (mul_le_of_le_one_right (by positivity)
+    ((div_le_one xp).mpr ?_)) ?_
+  · simpa using Real.rpow_le_rpow_of_exponent_ge xp x1.le ha
+  · apply (div_lt_iff₀ gap).mpr
+    linarith [(div_lt_iff₀ he).mp (show 2*B/e < Real.log r-Real.log t by linarith),
+      abs_sub (u r) (u t), hb r ⟨hr,hr'⟩, hb t ⟨tp,tr.le.trans hr'⟩]
+
+theorem wronskian {a : ℝ} (ha : 1 ≤ a)
+    (du : ∀ x ∈ Ioo (0:ℝ) 1, HasDerivAt u (v x / x^a) x)
+    (dv : ∀ x ∈ Ioo (0:ℝ) 1, HasDerivAt v (-l * u x) x)
+    (cu : ContinuousOn u (Ioc 0 1)) (cv : ContinuousOn v (Ioc 0 1))
+    (B : ℝ) (hb : ∀ x ∈ Ioc (0:ℝ) 1, |u x| ≤ B)
+    {U W : ℝ → ℝ} (cU : Continuous U) (cW : Continuous W) (w0 : W 0 = 0)
+    (d : ∀ x : ℝ, 0 < x → HasDerivAt U (W x / x^a) x ∧ HasDerivAt W (-l * U x) x) :
+    u 1 * W 1 - v 1 * U 1 = 0 := by
+  let f := fun x => u x * W x - v x * U x
+  have cf : ContinuousOn f (Ioc 0 1) :=
+    (cu.mul cW.continuousOn).sub (cv.mul cU.continuousOn)
+  by_contra hn
+  have hp : 0 < |f 1| := abs_pos.mpr hn
+  obtain ⟨L,hL⟩ := isCompact_Icc.exists_bound_of_continuousOn
+    (cU.continuousOn (s := Icc 0 1))
+  have lp : 0 ≤ L := (norm_nonneg _).trans (hL 0 ⟨le_rfl,zero_le_one⟩)
+  have bp := (abs_nonneg _).trans (hb 1 ⟨zero_lt_one, le_rfl⟩)
+  let e := |f 1| / (B+L+1)
+  have ep : 0 < e := by unfold e; positivity
+  obtain ⟨r,rp,hr⟩ := Metric.continuousAt_iff.mp (cW.continuousAt (x := 0)) e ep
+  obtain ⟨x,⟨xp,xr⟩,vx⟩ := small_flux ha du cu B hb (lt_min rp zero_lt_one) (min_le_right _ _) ep
+  obtain ⟨xr',xl⟩ := lt_min_iff.mp xr
+  have wx : |W x| < e := by simpa [Real.dist_eq,w0] using hr (show dist x 0 < r by
+    simpa [Real.dist_eq, abs_of_pos xp] using xr')
+  obtain ⟨y,hy,eq⟩ := exists_hasDerivAt_eq_slope f (fun _ => 0) xl
+    (cf.mono fun _ hz => ⟨xp.trans_le hz.1,hz.2⟩) (fun y hy => by
+      have yi : y ∈ Ioo (0:ℝ) 1 := ⟨xp.trans hy.1,hy.2⟩
+      apply (((du y yi).mul (d y yi.1).2).sub ((dv y yi).mul (d y yi.1).1)).congr_deriv
+      simp only [div_eq_mul_inv]
+      ring)
+  have ev : f 1 = f x := sub_eq_zero.mp (by simpa using
+    ((eq_div_iff (sub_ne_zero.mpr xl.ne')).mp eq).symm)
+  have lhs : |f 1| ≤ B*e + e*L := by
+    rw [ev]
+    refine (abs_sub _ _).trans ?_
+    rw [abs_mul, abs_mul]
+    exact add_le_add (mul_le_mul (hb x ⟨xp,xl.le⟩) wx.le (abs_nonneg _) bp)
+      (mul_le_mul vx.le (hL x ⟨xp.le,xl.le⟩) (abs_nonneg _) ep.le)
+  have ee : e * (B+L+1) = |f 1| := div_mul_cancel₀ _ (by positivity)
+  linarith
+
+/-- The equation on (0,1] uses the flux v=x^a u', with one-sided
+derivatives at the held endpoint. -/
+def tone (a l : ℝ) : Prop :=
+  ∃ u v : ℝ → ℝ,
+    (∀ x ∈ Ioc (0:ℝ) 1, HasDerivWithinAt u (v x / x^a) (Ioc 0 1) x) ∧
+    (∀ x ∈ Ioc (0:ℝ) 1, HasDerivWithinAt v (-l * u x) (Ioc 0 1) x) ∧
+    (∃ B, ∀ x ∈ Ioc (0:ℝ) 1, |u x| ≤ B) ∧ u 1 = 0 ∧
+    ∃ x ∈ Ioc (0:ℝ) 1, u x ≠ 0
+
+theorem tone_iff (hb : 0 < b) (h1 : b ≤ 1) (l : ℝ) : tone (2-b) l ↔ P b l = 0 := by
+  obtain ⟨U,W,cu,cw,u0,w0,u1,_,d⟩ := realSol hb h1 l
+  constructor
+  · rintro ⟨u,v,du,dv,⟨B,hB⟩,hu,x,hx,nx⟩
+    have uc : ContinuousOn u (Ioc 0 1) := fun y hy => (du y hy).continuousWithinAt
+    have vc : ContinuousOn v (Ioc 0 1) := fun y hy => (dv y hy).continuousWithinAt
+    have der {f g : ℝ → ℝ}
+        (h : ∀ y ∈ Ioc (0:ℝ) 1, HasDerivWithinAt f (g y) (Ioc 0 1) y) :
+        ∀ y ∈ Ioo (0:ℝ) 1, HasDerivAt f (g y) y :=
+      fun y hy => (h y (Ioo_subset_Ioc_self hy)).hasDerivAt
+        (mem_of_superset (isOpen_Ioo.mem_nhds hy) Ioo_subset_Ioc_self)
+    have ud := der (g := fun y => v y/y^(2-b)) du
+    have vd := der (g := fun y => -l*u y) dv
+    have rel := wronskian (a := 2-b) (l := l) (by linarith) ud vd uc vc B hB cu cw w0 d
+    have ne : v 1 ≠ 0 := fun h => nx ((energy (a := 2-b) (l := l)
+      (by linarith) ud vd uc vc hu h x hx).2)
+    rw [hu,zero_mul,zero_sub,neg_eq_zero,mul_eq_zero] at rel
+    have hr := u1.symm.trans (rel.resolve_left ne)
+    have co (n : ℕ) : (starRingEnd ℂ) (coeff b n) = coeff b n := by
+      induction n with
+      | zero => simp [coeff]
+      | succ n ih => simp [coeff, ih]
+    have conj : (starRingEnd ℂ) (P b l) = P b l := by
+      simp [P,term,Complex.conj_tsum,co]
+    exact Complex.ext hr (by have e := congrArg Complex.im conj; simp at e; simp; linarith)
+  · intro h
+    obtain ⟨L,hL⟩ := isCompact_Icc.exists_bound_of_continuousOn
+      (cu.continuousOn (s := Icc 0 1))
+    refine ⟨U,W,fun x hx => (d x hx.1).1.hasDerivWithinAt,
+      fun x hx => (d x hx.1).2.hasDerivWithinAt,⟨L,fun x hx => hL x ⟨hx.1.le,hx.2⟩⟩,
+      by rw [u1,h,zero_re],?_⟩
+    by_contra! h
+    have m : (0:ℝ) ∈ closure (Ioc (0:ℝ) 1) := by
+      rw [closure_Ioc zero_ne_one]
+      exact ⟨le_rfl, zero_le_one⟩
+    exact one_ne_zero (u0.symm.trans (closure_minimal (s := Ioc (0:ℝ) 1)
+      (t := {x | U x = 0}) h (isClosed_eq cu continuous_const) m))
+

@@ -1,8 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { near } from "../../lib/study/near.ts";
-import type { Station } from "../../lib/study/path.ts";
-import { begun, FIRST_LOOK } from "../../lib/study/trail.ts";
+import { begun, DOOR, FIRST_LOOK, usual } from "../../lib/study/trail.ts";
 
 const kept = (x: Record<string, unknown>) => ({ getItem: (k: string) => (k in x ? JSON.stringify(x[k]) : null) });
 const step = { href: "/read/a", title: "a", at: 1 };
@@ -25,16 +23,17 @@ test("the line that runs before the page is drawn agrees", () => {
   assert.equal(run({ "arche-trail": [step, step, step] }), true);
   assert.equal(run({ "arche-reader": { id: "x", email: "y" } }), true);
 });
-
-const line = (behind: number, ahead: number) => Array.from({ length: behind + ahead }, (_, i) => ({ id: `s${i}`, state: i < behind ? "behind" : i === behind ? "now" : "ahead" })) as unknown as Station[];
-const drawn = (l: Station[]) => {
-  const { shown, between } = near(l);
-  return [shown.map((s) => s.id.slice(1)).join(" "), between];
-};
-test("the front page shows where one is on the path, what comes next, and the goal", () => {
-  assert.deepEqual(drawn(line(2, 7)), ["1 2 3 4 8", 3]);
-  assert.deepEqual(drawn(line(0, 9)), ["0 1 2 8", 5]);
-  assert.deepEqual(drawn(line(2, 5)), ["1 2 3 4 5 6", 0]);
-  assert.deepEqual(drawn(line(1, 1)), ["0 1", 0]);
-  assert.deepEqual(drawn(line(2, 0)), ["0 1", 0]);
+test("their own work comes first for whoever has an account or has said what they study, until they choose otherwise", () => {
+  const door = (x: Record<string, unknown>, chosen?: string) => {
+    const dataset: Record<string, string> = {};
+    const { getItem } = kept(x);
+    new Function("localStorage", "document", FIRST_LOOK)({ getItem: (k: string) => (k === DOOR && chosen ? chosen : getItem(k)) }, { documentElement: { dataset } });
+    return dataset.door;
+  };
+  assert.equal(door({}), "day");
+  assert.equal(door({ "arche-trail": [step, step, step] }), "day");
+  assert.equal(door({ "arche-next": { v: 1 } }), "work");
+  assert.equal(door({ "arche-reader": { id: "x", email: "y" } }), "work");
+  assert.equal(door({ "arche-next": { v: 1 } }, "day"), "day");
+  assert.equal(usual(kept({ "arche-next": { v: 1 } }), ""), "work");
 });

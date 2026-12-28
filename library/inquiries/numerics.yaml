@@ -6,25 +6,25 @@
 
     1. Let $y$ be the answer of the poor machine to $Ax = b$. Let the good machine calculate $r = b - Ay$. Which system would you give to the poor machine next, and what would you do with its answer?
     2. Try it by hand with $4x + y = 9$, $x + 3y = 5$. Round the first answer roughly on purpose.
-    3. Suppose that the poor machine returns for each right side $r$ the vector $Cr$, with one fixed matrix $C$. When does your procedure converge from every start? Which reading of this inquiry decides it?
-    4. Suppose that $C$ is the exact inverse of $A + E$ with $\|E\| \le \varepsilon\|A\|$. By which factor does each round reduce the error, at least? For which condition numbers does this help?
-    5. Where exactly are the twelve digits needed, and what happens if $r$ too is calculated with three?
+    3. For parts 3 and 4 let $A$ be invertible, and let the good machine calculate exactly. Suppose that the poor machine returns for each right side $r$ the vector $Cr$, with one fixed matrix $C$. When do all starts lead to the solution of $Ax = b$? Which reading of this inquiry decides it?
+    4. Now suppose that $C$ is the exact inverse of $A + E$ with $\|E\| \le \varepsilon\|A\|$. Which bound do you find for the factor by which each round multiplies the error? For which condition numbers does this help?
+    5. Back to the real machines. Where exactly are the twelve digits needed, and what happens if $r$ too is calculated with three?
   good:
-    - "The rule of part 1 is written as one step from $y$ to a new $y$, and its fixed point is found."
+    - "The rule of part 1 is written as one step from $y$ to a new $y$, its fixed points are found, and it is said when the solution is the only one."
     - "Part 4 gives a condition on $\\varepsilon$ and the condition number, and says what remains unknown when it fails."
     - "Part 5 is tried in an example, with the numbers written down."
   note: |-
-    Two checks. The error is multiplied by $I - CA$ in each round. If $\varepsilon\kappa < \frac12$, the bound that you find in part 4 should be less than $1$.
+    Two checks. In the model of part 3 the error is multiplied by $I - CA$ in each round. If $\varepsilon\kappa < \frac12$, the bound that you find in part 4 should be less than $1$.
   why: |-
-    *A cheap method and an exact question.* The poor machine only has to point in about the right direction. What decides how exact the answer becomes is how exactly the question is asked again. Computers use this procedure, called iterative refinement, to gain speed.
+    *A cheap method and an exact question.* The correction may be rough, as long as adding it makes the error smaller by a fixed factor. What decides how exact the answer becomes is how exactly the question is asked again. Computers use this procedure, called iterative refinement, to gain speed.
 - id: the-lost-part-of-a-sum
   title: The lost part of a sum
   question: |-
-    When a small number is added to a large one, its last digits are lost. Can one find out afterwards what was lost, on the same machine?
+    When a small number is added to a large one, its last digits can be lost. Can one find out afterwards what was lost, on the same machine?
 
     1. Calculate with three decimal digits. Let $a = 1000$ and $b = 7.89$. What is the rounded sum $s$? Now calculate $s - a$ and then $b - (s - a)$, each with rounding. What do you get?
-    2. Try other pairs with $a > b > 0$. Is the result always the exact error of the sum? Collect cases before you try to prove anything.
-    3. Use this to add a long list. Carry a second number along that collects what was lost, and give it back at the right moment. Write the procedure down in a few lines.
+    2. Try other pairs with $a > b > 0$, both with three digits. Is the result always the exact error of the sum? Collect cases before you try to prove anything.
+    3. Use the last number as an estimate of what was lost, and keep in mind when it is exact. With it, add a long list. Carry a second number along that collects what was lost, and give it back at the right moment. Write the procedure down in a few lines.
     4. Add $1000$ and then $0.4$ ten times, in the ordinary way and with your procedure.
     5. Compare how the possible error grows with the length of the list in both ways. Is there a list for which your procedure fails?
   good:
@@ -34,7 +34,7 @@
   note: |-
     Two checks. In part 1 the rounded sum is $1010$, and the last calculation gives $-2.11$. That is the exact sum minus the rounded one. In part 4 the exact sum is $1004$. With three digits the nearest number is $1000$, so look also at the second number that you carry along.
   why: |-
-    *An error that can be calculated is no longer an error.* The digits have fallen off the end of one number, and they fit into another. The idea is due to several people in the 1950s and 1960s, among them William Kahan, whose two equations opened this inquiry.
+    *An error that can be calculated is no longer an error.* The digits have fallen off the end of one number, and they fit into another. The idea is due to several people in the 1950s and 1960s, among them William Kahan, whose two equations stand under "Put it in and look" in the first reading.
 - id: which-page-comes-first
   title: Which page comes first?
   question: |-

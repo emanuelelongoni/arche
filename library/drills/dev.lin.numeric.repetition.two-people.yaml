@@ -5,7 +5,7 @@ piles:
   show: 2
   place: after "that it leaves alone"
   note: '*Which value is the newest one?* The two methods differ only in this. For the test on the size of the diagonal,
-    look at one row at a time, and divide by the entry on the diagonal.'
+    look at one row at a time, and divide by the absolute value of the entry on the diagonal.'
   items:
   - id: dev.lin.numeric.repetition.two-people/one-round
     marks: {purpose: do-one-round, capability: apply, about: [lin.numeric.dominant], needs: [], world: two equations, load: 1,
@@ -120,16 +120,16 @@ piles:
   title: What remains of a mistake
   show: 2
   place: after "asking it often"
-  note: '*Follow one mistake alone.* It is multiplied by the same factor in every later round. If a new one is made each
-    time, they form a geometric series, and one adds them up.'
+  note: '*Follow one mistake alone.* In every later round its length is multiplied by at most the same factor. If a new one is made each
+    time, the bounds for all of them form a geometric series, and one adds them up.'
   items:
   - id: dev.lin.numeric.repetition.two-people/limit-of-errors
     marks: {purpose: sum-of-mistakes, capability: apply, about: [lin.numeric.self-correction], needs: [], world: a repetition,
       load: 2, belief: The errors of a thousand rounds add up to a thousand times one error.}
     form: numbers
     question: In a repetition the distance from the solution is multiplied by at most $q$ in each round, and then an error
-      of length at most $\frac{1}{1000}$ is added. The first guess and the errors are not known. Which bound for the distance
-      can one give in the limit of many rounds? Write it in thousandths, as small as possible.
+      of length at most $\frac{1}{1000}$ is added. The first guess and the errors are not known. What is the smallest number $B$ of which
+      one can be sure that, for every $\varepsilon > 0$, the distance is less than $B + \varepsilon$ from some round on? Write it in thousandths.
     rows:
     - $q = \frac12$
     - $q = \frac{9}{10}$
@@ -152,7 +152,7 @@ piles:
       load: 1, belief: A mistake stays in the calculation for ever.}
     form: choice
     question: A repetition $x_{k+1} = Gx_k + c$ satisfies $\|Gx\| \le \frac12\|x\|$ for all $x$. In one single round a vector
-      of length $1$ is added by mistake. How far is the sequence ten rounds later, at most, from where it would have been
+      of length $1$ is added by mistake. What is the smallest bound that holds for every such $G$ for the distance, ten rounds later, from where the sequence would have been
       without the mistake?
     options:
     - $1$
@@ -166,7 +166,7 @@ piles:
     - Subtract the two sequences.
     answer: 1
     explanation: The difference of the two sequences is multiplied by $G$ in each round, and $c$ drops out. After ten rounds
-      its length is at most $\frac{1}{2^{10}} = \frac{1}{1024}$. The start and the number of the round do not matter.
+      its length is at most $\frac{1}{2^{10}} = \frac{1}{1024}$. The start and the number of the round do not matter. For $G = \frac12 I$ it is exactly $\frac{1}{1024}$.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericRepetitionTwoPeople2/Mistake.lean

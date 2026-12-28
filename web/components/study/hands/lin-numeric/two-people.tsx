@@ -6,13 +6,17 @@ import { clamp, dec } from "../numbers";
 import { unit, type Vec } from "../lin-svd/plane";
 import { factor, len, stairs } from "./calc";
 
+/** The directions of the lines 4x + y = 9 and x + 3y = 5, in degrees. */
+const FIRST = { clara: (Math.atan2(4, -1) * 180) / Math.PI, hugo: (Math.atan2(1, -3) * 180) / Math.PI };
 const GIVEN = [
-  { name: "The first pair", clara: 104, hugo: 162, other: false },
-  { name: "Nearly parallel", clara: 137, hugo: 133, other: false },
+  { name: "The first pair", ...FIRST, other: false },
+  { name: "Nearly parallel", clara: 133, hugo: 137, other: false },
   { name: "At right angles", clara: 120, hugo: 30, other: false },
 ];
 /** The two lines of the reader, through the solution, and who solves for which unknown. */
-const own = kept({ clara: 104, hugo: 162, other: false });
+const own = kept({ ...FIRST, other: false });
+/** The error neither grows nor shrinks. For lines in whole degrees this is so only if they mirror each other. */
+const even = (f: number) => Math.abs(Math.abs(f) - 1) < 5e-4;
 const [W, CX, CY, S] = [460, 230, 200, 80];
 const X = (x: number) => CX + x * S;
 const Y = (y: number) => CY - y * S;
@@ -30,7 +34,7 @@ function Field({ points, start, move }: { points: Vec[]; start: Vec; move: (v: V
     const [x, y] = unit(v);
     const r = 2.1;
     const set = (d: number) => own.set({ [key]: ((Math.round(d) % 180) + 180) % 180 });
-    return <Grip svg={svg} x={X(r * x)} y={Y(r * y)} now={v} min={0} max={179} says={`${v} degrees`} kind={kind} label={`Turn ${name} line`} move={(px, py) => set((Math.atan2(CY - py, px - CX) * 180) / Math.PI)} nudge={(d) => set(v + d)} />;
+    return <Grip svg={svg} x={X(r * x)} y={Y(r * y)} now={Math.round(v)} min={0} max={179} says={`${dec(v, 0)} degrees`} kind={kind} label={`Turn ${name} line`} move={(px, py) => set((Math.atan2(CY - py, px - CX) * 180) / Math.PI)} nudge={(d) => set(v + d)} />;
   };
   return (
     <svg ref={svg} viewBox={`0 0 ${W} 400`} className="art art--square" role="group" aria-label="Two lines that cross in the solution, and the way of the point">
@@ -58,7 +62,7 @@ const Rule = ({ f, one, other }: { f: number | null; one: boolean; other: boolea
   return (
     <>
       <p className="big">
-        {one ? "The two lines are one." : f === null ? "One of them cannot answer." : g < 1e-9 ? "At most two rounds, and they are there." : Math.abs(g - 1) < 5e-4 ? "Round and round, for ever." : g < 1 ? `From the second round on, each round leaves ${percent}% of the error.` : `From the second round on, each round makes the error ${dec(g, g < 20 ? 2 : 0)} times as large.`}
+        {one ? "The two lines are one." : f === null ? "One of them cannot answer." : g < 1e-9 ? "At most two rounds, and they are there." : even(g) ? "Round and round, and no nearer." : g < 1 ? `From the second round on, each round leaves ${percent}% of the error.` : `From the second round on, each round makes the error ${dec(g, g < 20 ? 2 : 0)} times as large.`}
       </p>
       <p>
         {one
@@ -67,12 +71,12 @@ const Rule = ({ f, one, other }: { f: number | null; one: boolean; other: boolea
             ? "The unknown that is asked for does not occur in that equation. Its line runs in the very direction in which the point should be moved."
             : g === 0
               ? "One of the equations contains only one of the unknowns, and that settles it."
-              : Math.abs(g - 1) < 5e-4
-                ? "From the second round on, each round leads to the opposite side of the solution, just as far away."
+              : even(g)
+                ? "From the second round on, each round leads to the opposite side of the solution, just as far away. Only a guess with the right value at the beginning ends there at once."
                 : g < 1
                   ? `So ${more} ${more === 1 ? "round" : "rounds"} after the first one ${more === 1 ? "makes" : "make"} the error at least a thousand times smaller, wherever the point begins.`
                   : "They walk away from the solution, unless the value they begin with happens to be exact. Let them exchange the unknowns."}
-        {!one && f !== null && f < 0 && Math.abs(g - 1) >= 5e-4 && " The error changes its sign in each round, so the way winds around the solution."}
+        {!one && f !== null && f < 0 && !even(g) && " The error changes its sign in each round, so the way winds around the solution."}
       </p>
       <p className="lab">{other ? "Clara moves the point up or down to the green line, Hugo sideways to the other." : "Clara moves the point sideways to the green line, Hugo up or down to the other."}</p>
     </>
@@ -136,7 +140,7 @@ function Mistake() {
                   ? "One of them cannot answer with these lines."
                   : way.moved
                     ? "A mistake, or a new guess: they cannot tell the difference. Go on."
-                    : `The point is ${dec(len(now), 3)} away from the solution. ${Math.abs(f) < 1 ? "Whatever you did to it before is on its way out." : `A mistake in the value with which a round begins ${Math.abs(f) < 1.0005 ? "stays as large as it is" : "grows"}.`}`}
+                    : `The point is ${dec(len(now), 3)} away from the solution. ${even(f) ? "A mistake in the value with which a round begins changes sides in each round, and stays as large as it is." : Math.abs(f) < 1 ? "Whatever you did to it before is on its way out." : "A mistake in the value with which a round begins grows."}`}
             </p>
           </div>
         </div>

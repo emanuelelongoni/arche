@@ -29,20 +29,17 @@ source:
 solves: x.grp.pgroups.unique-subgroup-of-order-p.13
 techniques:
 - atom: tech.classify-matrices-by-canonical-form
-  citation: '[[tech.classify-matrices-by-canonical-form]] in (a): an involution is diagonalised and its
-    determinant read off. [[tech.tabulate-and-guess]] in (c) and (d): three cases, a pattern, then a proof.
-    [[tech.realise-inside-a-concrete-group]] in reverse: an explicit $Q_8$ is found inside the matrix
-    group.'
+  citation: '[[tech.classify-matrices-by-canonical-form]] in (a): an involution is diagonalised and its determinant
+    read off. [[tech.tabulate-and-guess]] in (c) and (d): three cases, a pattern, then a proof. [[tech.realise-inside-a-concrete-group]]
+    in reverse: an explicit $Q_8$ is found inside the matrix group.'
 - atom: tech.realise-inside-a-concrete-group
-  citation: '[[tech.classify-matrices-by-canonical-form]] in (a): an involution is diagonalised and its
-    determinant read off. [[tech.tabulate-and-guess]] in (c) and (d): three cases, a pattern, then a proof.
-    [[tech.realise-inside-a-concrete-group]] in reverse: an explicit $Q_8$ is found inside the matrix
-    group.'
+  citation: '[[tech.classify-matrices-by-canonical-form]] in (a): an involution is diagonalised and its determinant
+    read off. [[tech.tabulate-and-guess]] in (c) and (d): three cases, a pattern, then a proof. [[tech.realise-inside-a-concrete-group]]
+    in reverse: an explicit $Q_8$ is found inside the matrix group.'
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.classify-matrices-by-canonical-form]] in (a): an involution is diagonalised and its
-    determinant read off. [[tech.tabulate-and-guess]] in (c) and (d): three cases, a pattern, then a proof.
-    [[tech.realise-inside-a-concrete-group]] in reverse: an explicit $Q_8$ is found inside the matrix
-    group.'
+  citation: '[[tech.classify-matrices-by-canonical-form]] in (a): an involution is diagonalised and its determinant
+    read off. [[tech.tabulate-and-guess]] in (c) and (d): three cases, a pattern, then a proof. [[tech.realise-inside-a-concrete-group]]
+    in reverse: an explicit $Q_8$ is found inside the matrix group.'
 references:
 - grp.sylow.containment
 - grp.zoo.sl2-f3
@@ -52,10 +49,16 @@ references:
 - x.grp.pgroups.cyclic-maximal-subgroup.13
 annotations:
   technique_note:
-  - '[[tech.classify-matrices-by-canonical-form]] in (a): an involution is diagonalised and its determinant
-    read off. [[tech.tabulate-and-guess]] in (c) and (d): three cases, a pattern, then a proof. [[tech.realise-inside-a-concrete-group]]
+  - '[[tech.classify-matrices-by-canonical-form]] in (a): an involution is diagonalised and its determinant read
+    off. [[tech.tabulate-and-guess]] in (c) and (d): three cases, a pattern, then a proof. [[tech.realise-inside-a-concrete-group]]
     in reverse: an explicit $Q_8$ is found inside the matrix group.'
   related_uses:
   - '[[x.grp.pgroups.cyclic-maximal-subgroup.13]], which identifies the Sylow $2$-subgroups of $GL_2(\mathbb{F}_3)$
-    and $SL_2(\mathbb{F}_3)$; [[grp.zoo.sl2-f3]]; Exercise 12, since $S$ acts on $\mathbb{F}_p^2$ but
-    an element of order $p$ fixes a non-zero vector, so that exercise does not apply to $S$ itself.'
+    and $SL_2(\mathbb{F}_3)$; [[grp.zoo.sl2-f3]]; Exercise 12, since $S$ acts on $\mathbb{F}_p^2$ but an element
+    of order $p$ fixes a non-zero vector, so that exercise does not apply to $S$ itself.'
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B07.lean
+  declaration: Arche.Lessons.Sol.L6.B07.sol13
+  scope: Parts (a) to (d) over every finite field of odd order, the Sylow 2-subgroups for p=3, 5, 7, normality of
+    the one for p=3, and the matrices a, b generating a copy of Q8. The alternative route to (d) through eigenvalues
+    and the question for which p there is a normal Sylow 2-subgroup are left out.

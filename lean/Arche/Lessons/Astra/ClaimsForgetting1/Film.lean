@@ -15,8 +15,8 @@ lemma flip (S : Set J) : IsLowerSet S ↔ IsLowerSet (Sᶜ : Set Jᵒᵈ) := by
 def backwards (J : Type*) [PartialOrder J] : State J ≃ State Jᵒᵈ where
   toFun S := ⟨S.valᶜ,(flip S.val).mp S.property⟩
   invFun S := ⟨S.valᶜ,(flip S.val).mp S.property⟩
-  left_inv S := Subtype.ext (compl_compl _)
-  right_inv S := Subtype.ext (compl_compl _)
+  left_inv _ := Subtype.ext (compl_compl _)
+  right_inv _ := Subtype.ext (compl_compl _)
 
 theorem film (J : Type*) [PartialOrder J] [Finite J] :
     (∀ S : Set J, IsLowerSet S ↔ IsLowerSet (Sᶜ : Set Jᵒᵈ)) ∧
@@ -47,7 +47,7 @@ lemma large (J : Type*) [PartialOrder J] [Finite J] [Nonempty J] :
 
 lemma split [Finite J] (j : J) : Nat.card (Has j) + Nat.card (Lacks j) = Nat.card (State J) := by
   classical
-  letI := Fintype.ofFinite (State J)
+  let := Fintype.ofFinite (State J)
   simp only [Nat.card_eq_fintype_card,Has,Lacks,Fintype.card_subtype_compl]
   exact Nat.add_sub_of_le (Fintype.card_subtype_le _)
 
@@ -58,7 +58,7 @@ theorem half (J : Type*) [PartialOrder J] [Finite J] [Nonempty J] :
   obtain ⟨k,hk⟩ := large Jᵒᵈ
   have e : Nat.card (Has (OrderDual.ofDual k)) = Nat.card (Lacks k) := by
     apply Nat.card_congr
-    exact (backwards J).subtypeEquiv (fun S => by simp [backwards])
+    exact (backwards J).subtypeEquiv (fun S => not_not.symm)
   have eq := (film J).2
   have sj := split j
   have sk := split k

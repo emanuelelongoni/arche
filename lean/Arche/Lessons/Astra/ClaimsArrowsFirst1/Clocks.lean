@@ -1,10 +1,9 @@
-import Arche.Lessons.Products.DirectProduct
+import Mathlib
 
 namespace Arche.Lessons.Astra.ClaimsArrowsFirst1.Clocks
 
 noncomputable section
 open Finset
-open Arche.Lessons.Products.DirectProduct
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] (n : ι → ℕ) (m : κ → ℕ)
 
@@ -24,8 +23,9 @@ private lemma by_gcd (hn : ∀ i, 0 < n i) (d : ℕ) :
   rw [killed,Nat.card_congr e,Nat.card_pi]
   apply Finset.prod_congr rfl
   intro i _
-  letI : NeZero (n i) := ⟨(hn i).ne'⟩
-  exact directProductEx03NumberOfResidues (n i) d
+  let : NeZero (n i) := ⟨(hn i).ne'⟩
+  change Nat.card (nsmulAddMonoidHom (α := ZMod (n i)) d).ker = _
+  rw [IsAddCyclic.card_nsmulAddMonoidHom_ker,Nat.card_zmod]
 
 private lemma next_gcd (a p k : ℕ) (hp : p.Prime) :
     a.gcd (p^(k+1)) = a.gcd (p^k) * if p^(k+1) ∣ a then p else 1 := by
@@ -71,6 +71,7 @@ private def label (x : Slot n) : Label :=
   (⟨x.2.val,Nat.prime_of_mem_primeFactors x.2.property⟩,
     (n x.1).factorization x.2.val - 1)
 
+omit [Fintype ι] in
 private lemma exponent (x : Slot n) :
     (n x.1).factorization x.2.val = (label n x).2 + 1 := by
   obtain ⟨hp,dvd,ne⟩ := Nat.mem_primeFactors.mp x.2.property
@@ -81,7 +82,7 @@ private lemma exponent (x : Slot n) :
 
 private def slots_at (t : Label) (hn : ∀ i, 0 < n i) :
     {x : Slot n // label n x = t} ≃ {i : ι // (n i).factorization t.1.val = t.2 + 1} where
-  toFun x := ⟨x.val.1,by rw [← x.property]; exact exponent n x.val⟩
+  toFun x := ⟨x.val.1,by rcases x with ⟨x,rfl⟩; exact exponent n x⟩
   invFun i := by
     have d := Nat.dvd_of_factorization_pos (show (n i.val).factorization t.1.val ≠ 0 by
       rw [i.property]; omega)
@@ -90,11 +91,8 @@ private def slots_at (t : Label) (hn : ∀ i, 0 < n i) :
     change (n i.val).factorization t.1.val - 1 = t.2
     rw [i.property,Nat.add_sub_cancel]
   left_inv x := by
-    apply Subtype.ext
-    apply Sigma.ext rfl
-    apply heq_of_eq
-    apply Subtype.ext
-    exact (congrArg (fun t : Label => t.1.val) x.property).symm
+    rcases x with ⟨⟨i,p⟩,rfl⟩
+    rfl
   right_inv _ := rfl
 
 private lemma exact_count (t : Label) (hn : ∀ i, 0 < n i) :
@@ -109,12 +107,12 @@ private lemma exact_count (t : Label) (hn : ∀ i, 0 < n i) :
   have a : s.filter (fun i => (n i).factorization p = k+1) =
       univ.filter (fun i => (n i).factorization p = k+1) := by
     ext i
-    simp only [s,mem_filter,mem_univ,true_and,t.1.property.pow_dvd_iff_le_factorization (hn i).ne']
+    simp only [s,mem_filter,mem_univ,true_and,p,t.1.property.pow_dvd_iff_le_factorization (hn i).ne']
     omega
   have b : s.filter (fun i => ¬ (n i).factorization p = k+1) =
       univ.filter (fun i => p^(k+2) ∣ n i) := by
     ext i
-    simp only [s,mem_filter,mem_univ,true_and,t.1.property.pow_dvd_iff_le_factorization (hn i).ne']
+    simp only [s,mem_filter,mem_univ,true_and,p,t.1.property.pow_dvd_iff_le_factorization (hn i).ne']
     omega
   rw [a,b] at e
   exact e

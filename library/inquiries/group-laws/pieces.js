@@ -140,7 +140,7 @@ export const pieces = {
     const tex = (l) => (l.length ? l.map((s) => "xab"[Math.abs(s)] + (s < 0 ? "^{-1}" : "")).join("") : "1");
     const draw = (cut) => {
       svg.replaceChildren();
-      const n = w.length, x = (i) => 320 + (i - n / 2) * 86, path = X.apply(w, 0), sh = X.shuffles(w);
+      const n = w.length, x = (i) => 320 + (i - n / 2) * 82, path = X.apply(w, 0), sh = X.shuffles(w);
       [1, 2].forEach((l) => {
         const y = l === 1 ? 118 : 182, up = l === 1 ? -1 : 1;
         sh[l].f.forEach((to, from) => {

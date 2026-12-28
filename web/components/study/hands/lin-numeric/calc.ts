@@ -47,16 +47,16 @@ export const exact = (p: number): Vec | null => (p === 1 ? null : [1 / (1 - p), 
 /** Two lines through the solution, which is put at 0, given by the angles of their directions in degrees. Clara goes sideways to hers and Hugo up or down to his. */
 export const across = (deg: number) => {
   const t = (deg * Math.PI) / 180;
-  return Math.abs(Math.sin(t)) < 1e-9 ? null : Math.cos(t) / Math.sin(t);
+  return Math.abs(Math.sin(t)) < 1e-9 ? null : Math.abs(Math.cos(t)) < 1e-9 ? 0 : Math.cos(t) / Math.sin(t);
 };
 export const up = (deg: number) => {
   const t = (deg * Math.PI) / 180;
-  return Math.abs(Math.cos(t)) < 1e-9 ? null : Math.sin(t) / Math.cos(t);
+  return Math.abs(Math.cos(t)) < 1e-9 ? null : Math.abs(Math.sin(t)) < 1e-9 ? 0 : Math.sin(t) / Math.cos(t);
 };
 /** By what one round multiplies the error. Clara and Hugo solve for x and y, or they exchange the unknowns. Null if one of them cannot answer. */
 export function factor(clara: number, hugo: number, exchanged = false) {
   const [f, g] = exchanged ? [up(clara), across(hugo)] : [across(clara), up(hugo)];
-  return f === null || g === null ? null : f * g;
+  return f === null || g === null ? null : f * g + 0;
 }
 /** The corners of the staircase from a start, two for each round. */
 export function stairs(clara: number, hugo: number, from: Vec, rounds: number, exchanged = false): Vec[] {

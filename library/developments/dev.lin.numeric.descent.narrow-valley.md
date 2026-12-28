@@ -127,7 +127,7 @@ The best case is a polynomial that is *zero* at all of them.
 Let $A$ be a symmetric real matrix whose eigenvalues are all positive, and let $d$ be the number of its different eigenvalues. In exact calculation the method of conjugate gradients from $x_0 = 0$ reaches the solution after at most $d$ steps.
 :::
 
-The size of the matrix does not occur. A million equations with three different eigenvalues need at most three steps, and exactly three if $b$ has a part in each of the three eigenspaces.
+The size of the matrix does not occur. A million equations with three different eigenvalues need at most three steps, and exactly three if $b$ has a part in each of the three eigenspaces. For then $x_*$ has one too, and an exact answer means that $Q$ is zero at all three eigenvalues. A polynomial of degree two with $Q(0) = 1$ cannot do that.
 
 ::live lin-numeric/three-zeros
 
@@ -152,7 +152,7 @@ We took twelve unknowns and [eigenvalues from $1$ to $10^8$][^twelve]. After twe
 It has a second life as a method that *comes near*. One stops when the residual is small enough, often long before $n$ steps. In each step the matrix is only asked for one product $Ap$. A matrix with millions of rows may have a few entries in each, and then this product is cheap.
 
 :::note
-*Help the eigenvalues.* If they are spread badly, one solves another system with the same solution, whose eigenvalues lie closer together. To find such a system for a given problem is an art of its own.
+*Help the eigenvalues.* If they are spread badly, one looks for another system that gives the same solution, again with a symmetric matrix and positive eigenvalues. Its largest eigenvalue should be a smaller multiple of the smallest one, or its eigenvalues should crowd together around a few numbers, closely in comparison with their distance from zero. To find such a system for a given problem is an art of its own.
 :::
 
 :::recall guess

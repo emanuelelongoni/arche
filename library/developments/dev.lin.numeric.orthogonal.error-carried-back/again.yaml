@@ -10,18 +10,19 @@
     Any error can be sent back through invertible steps to the beginning. What is special about rotations?
   say: >-
     The error comes home as long as it was born, because the inverse of a rotation keeps all lengths. So the errors of all steps only add
-    up. Through other steps an error can come back much longer. This is why solving by rotations answers a nearby question for every matrix,
-    also for a difficult one, as long as no zero appears on the diagonal of the triangle.
+    up. Through other steps an error can come back much longer. This is why solving by rotations answers a nearby question,
+    also for a difficult matrix, if no zero appears on the diagonal of the triangle and the number of steps times the error of one step is small.
 - part: "A good method and a bad answer"
   ask: >-
     The method is good and the answer is wrong. Whose fault is it, and how do you find out?
   say: >-
     Put the answer into the equations. If the residual is as small as the rounding allows, the method has done its work, and the error comes
-    from the condition of the problem. The error of the answer is at most about twice the product of the backward error and the condition
-    number, if this product is small.
+    from the condition of the problem. For an invertible matrix and a right side that is not $0$, the relative error of the answer is at most about twice
+    the product of the relative backward error and the condition number, if this product is small. Matrices are measured by their greatest stretching here.
 - part: "A detour that costs half of the digits"
   ask: >-
     The equation $A^{\mathsf T}Ax = A^{\mathsf T}b$ is correct. Why should one avoid calculating with it?
   say: >-
-    Its matrix has the square of the condition number, if $A$ is invertible. What was hard becomes hopeless. Rotations reach the same best
+    Its matrix has the square of the condition number, if $A$ is invertible. If that was $10^8$, it becomes $10^{16}$, and in double precision nothing is
+    promised any more. Rotations reach the same best
     $x$ without forming $A^{\mathsf T}A$, because they do not change the length of $b - Ax$.

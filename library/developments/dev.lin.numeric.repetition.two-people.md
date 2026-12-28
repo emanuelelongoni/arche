@@ -27,7 +27,7 @@ They have no idea where to begin, so they begin with $y = 0$. Clara answers $x =
 They [come to the solution][^stairs] $x = 2$, $y = 1$. Nobody has ever put the two equations together.
 
 [^stairs]: ![stairs]
-  Clara moves the point sideways to her line, and Hugo moves it up or down to his. The point climbs a staircase between the two lines.
+  The point begins at $(0, 0)$. Clara moves it sideways to her line, and Hugo moves it up or down to his. It climbs a staircase between the two lines.
 
 :::write guess line
 Would this work with every pair of equations? Try to say what could go wrong.
@@ -46,7 +46,7 @@ With more unknowns every person knows one equation and is responsible for one un
 - *Jacobi's method*: all answer at the same time, using the values of the last round.
 - The *method of Gauss and Seidel*: they answer one after the other, and each uses the newest values.
 
-When does the error shrink? Person $i$ solves for $x_i$ and divides by $a_{ii}$. The errors of the others come in with the factors $\frac{a_{ij}}{a_{ii}}$. If the sum of these factors is less than $1$, person $i$ is less wrong than the worst of the others.
+When does the error shrink? Person $i$ solves for $x_i$ and divides by $a_{ii}$. The new error is a sum: the error of each other person $j$ comes in with the factor $-\frac{a_{ij}}{a_{ii}}$. So it is at most as large as the greatest of the errors that come in, times the sum of the *absolute values* of these factors. If this sum is less than $1$, person $i$ is less wrong than the worst of the others, unless all of them are right.
 
 :::atom lin.numeric.dominant | When the diagonal outweighs the rest
 Let $A$ be an $n$ by $n$ matrix with nonzero diagonal entries, and
@@ -62,7 +62,7 @@ For the method of Gauss and Seidel person $i$ uses some errors from this round a
 Go through the people in order. Let $d$ be the largest old error. The errors of this round that person $i$ uses are at most $qd$, as we already know for the people before, and $qd \le d$. So all errors that come in are at most $d$, and what goes out is at most $qd$.
 :::
 
-There is even no need to assume that a solution exists. One round brings any two points closer together, by the factor $q$ at least, and a step of this kind [has a point that it leaves alone][^banach].
+There is even no need to assume that a solution exists. One round makes the largest difference between two points at most $q$ times as large, and a step of this kind [has a point that it leaves alone][^banach].
 
 [^banach]: This is the theorem of Banach, from [When does repeating a step lead to a solution?](/read/dev.ana.contract.banach.repeating-a-step) A point stays where it is exactly if it satisfies all equations.
 
@@ -74,17 +74,17 @@ Now give Clara and Hugo two equations whose lines are nearly parallel:
 
 $$x + 0.99\,y = 1.98, \qquad 0.99\,x + y = 2 .$$
 
-The solution is $(0, 2)$. Here $q = 0.99$, so all is well in theory. Each answer passes on $99$ percent of the error. We let a machine count. From $(0, 0)$ it takes $757$ rounds of Jacobi's method until both numbers are right to $0.001$, and $379$ rounds of the other one.
+The solution is $(0, 2)$. Here $q = 0.99$, so all is well in theory. An error of one of them becomes an error of the other that is $0.99$ times as large. We let a machine count. From $(0, 0)$ it takes $757$ rounds of Jacobi's method until both numbers are right to $0.001$, and $379$ rounds of the other one.
 
-[The staircase is the same as before][^narrow]. But the lines are so close to each other that every step is tiny.
+[The staircase is the same as before][^narrow]. But the lines are so close to each other that after the first move every step is small beside the way that is left.
 
 [^narrow]: ![narrow]
   When the lines are close together, the staircase has many small steps. In the picture they are less close than in the text.
 
 :::pause no
-In the method of Gauss and Seidel one can also exchange the roles: Clara solves her equation for $y$, and Hugo his for $x$. Does this still lead to the solution of the slow pair?
+In the method of Gauss and Seidel one can also exchange the roles: Clara solves her equation for $y$, and Hugo his for $x$. Does this still lead to the solution of the slow pair from every start?
 +++
-An error $d$ in $x$ becomes the error $-\frac{d}{0.99}$ in Clara's $y$, and Hugo's $x$ is then wrong by $\frac{d}{0.9801}$. Every round makes the error larger. The staircase is the same, and they walk down it.
+No. An error $d$ in $x$ becomes the error $-\frac{d}{0.99}$ in Clara's $y$, and Hugo's $x$ is then wrong by $\frac{d}{0.9801}$. So every round makes this error larger, if it is not $0$. The staircase is the same, and they walk down it. Only somebody who begins with the right value $x = 0$ gets the solution, and after one round.
 :::
 
 ::live lin-numeric/two-people
@@ -103,7 +103,7 @@ So the question is whether the powers of $G$ go to zero. If $v$ is an eigenvecto
 Let $G$ be a complex $n$ by $n$ matrix, $c \in \mathbb{C}^n$ and $x_{k+1} = Gx_k + c$. The sequences from all starts $x_0$ converge to one and the same limit if and only if $|\lambda| < 1$ for every eigenvalue $\lambda$ of $G$. The limit is then the only solution of $x = Gx + c$.
 :::
 
-For the slow pair $G$ has the eigenvalues $0.99$ and $-0.99$ in Jacobi's method, and $0.9801$ and $0$ in the other. Now $0.9801$ is $0.99^2$. This explains why one method needed twice as many rounds.
+For the slow pair $G$ has the eigenvalues $0.99$ and $-0.99$ in Jacobi's method, and $0.9801$ and $0$ in the other. Now $0.9801$ is $0.99^2$. In the long run one round of the other method does the work of two rounds of Jacobi's. This is why Jacobi's method needed about twice as many.
 
 It is tempting to conclude more.
 
@@ -118,7 +118,7 @@ Take $G = \begin{pmatrix} \frac12 & 100 \\ 0 & \frac12 \end{pmatrix}$. Both eige
 
 ::drills longrun
 
-## Rounding does not matter here
+## A mistake fades
 
 So far everybody calculated exactly. Now Clara rounds, and Hugo even makes a mistake: in some round he writes $7$ where he should have written $1$.
 
@@ -130,21 +130,21 @@ Let $\|Gx\| \le q\|x\|$ for all $x$, with $q < 1$, and $x = Gx + c$. In each rou
 $$\|y_k - x\| \le q^k\,\|y_0 - x\| + \frac{\eta}{1 - q} .$$
 :::
 
-The error of the last round counts fully, the one before is multiplied by $q$, the one before that by $q^2$, and so on. Altogether they are at most $\eta(1 + q + q^2 + \cdots)$, however long one goes on.
+After $k$ rounds the error $e_{k-1}$ of the last one counts fully. The one before has become $Ge_{k-2}$ and is at most $q\eta$ long, the one before that has become $G^2e_{k-3}$ and is at most $q^2\eta$ long, and so on. So together they are at most $\eta(1 + q + q^2 + \cdots)$ long, however long one goes on. What is left of the first guess comes on top.
 
 ::live lin-numeric/two-people show=mistake
 
 Compare this with elimination. There an error made at the beginning is worked into all that follows, and nobody comes back to it. Here the matrix is never changed. In each round it is asked again, with all its digits.
 
 :::note
-*Slow also means inexact.* For $q = 0.99$ the bound is a hundred times the error of one round. A difficult problem cannot be made easy by asking it often.
+*Slow can also mean inexact.* For $q = 0.99$ the errors of all rounds together may come close to a hundred times the error of one, if they all point the same way and nothing shrinks faster than it must. A difficult problem cannot be made easy by asking it often.
 :::
 
 ::drills forget
 
 ## A walk between two doors
 
-Here is a system in which no person outweighs the others. Five places stand in a row. The two ends have fixed numbers, say $0$ and $8$. Each of the three places between them wants to be the average of its two neighbours:
+Here is a system that fails the test on the diagonal. Five places stand in a row. The two ends have fixed numbers, say $0$ and $8$. Each of the three places between them wants to be the average of its two neighbours:
 
 $$\begin{gathered} x_1 = \frac{0 + x_2}{2}, \qquad x_2 = \frac{x_1 + x_3}{2}, \\ x_3 = \frac{x_2 + 8}{2} . \end{gathered}$$
 
@@ -189,7 +189,7 @@ $$|d_i'| \le \frac{1}{|a_{ii}|}\sum_{j \ne i}|a_{ij}|\,d \le qd .$$
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To understand a repetition $x \mapsto Gx + c$, follow the difference from the solution. It is multiplied by $G$ in each round, and $c$ is gone.
-- If every round makes the largest error smaller by a fixed factor, a mistake does no lasting harm.
+- If every round makes the largest error smaller by a fixed factor, a single mistake does no lasting harm.
 - Eigenvalues less than $1$ in absolute value decide what happens in the end. They do not say what happens on the way.
 - One can often read a sum of products of numbers between $0$ and $1$ as a chance, and a power of a matrix as a long walk.
 :::

@@ -62,12 +62,12 @@ The permanent is simpler to define than the determinant. Why did we not begin wi
 :::pause
 The determinant is linear in each column, it changes its sign when two columns are exchanged, and it is $0$ if two columns are equal. What is true for the permanent?
 +++
-It is linear in each column, since each product contains exactly one entry of the column. If two columns are exchanged, it does not change at all: the same products are added in another order. And if two columns are equal, it need not be $0$: the matrix with four entries $1$ has the permanent $1 + 1 = 2$.
+It is linear in each column, since each product contains exactly one entry of the column. If two columns are exchanged, it does not change at all: the same products are added in another order. And if two columns are equal, it need not be $0$: the matrix of integers with four entries $1$ has the permanent $1 + 1 = 2$.
 :::
 
 The permanent treats all permutations alike. But it has lost the zeros. So [a slide, which adds a multiple of one column to another, can change it][^slide], and more is lost.
 
-[^slide]: Add the first column of $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ to the second. The permanent stays $1$. Add it to the second column of $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$, and the permanent grows from $1$ to $3$.
+[^slide]: Take matrices of integers. Add the first column of $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ to the second. The permanent stays $1$. Add it to the second column of $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$, and the permanent grows from $1$ to $3$.
 
 :::atom lin.exterior.false-permanent-product | Is the permanent of a product the product of the permanents?
 For all $n$ by $n$ matrices $A$ and $B$ over a commutative ring, $\operatorname{per}(AB) = \operatorname{per} A \cdot \operatorname{per} B$.
@@ -76,18 +76,20 @@ For all $n$ by $n$ matrices $A$ and $B$ over a commutative ring, $\operatorname{
 :::pause
 This is false. Find an example of size $2$. And where does the proof for determinants break?
 +++
-Let $A = B$ have four entries $1$. Then $\operatorname{per} A \cdot \operatorname{per} B = 2 \cdot 2 = 4$. But all entries of $AB$ are $2$, and $\operatorname{per}(AB) = 4 + 4 = 8$.
+Let $A = B$ be the matrix of integers with four entries $1$. Then $\operatorname{per} A \cdot \operatorname{per} B = 2 \cdot 2 = 4$. But all entries of $AB$ are $2$, and $\operatorname{per}(AB) = 4 + 4 = 8$.
 
 The columns of $AB$ are combinations of the columns of $A$. If one multiplies out, there are terms that use the same column of $A$ twice. In the determinant they are $0$. Here they stay.
 :::
 
-The permanent does not belong to a linear map either, since in another basis the matrix can have another permanent. For example, $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ becomes $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ in the basis $(1, 1), (1, -1)$. The permanents are $-1$ and $1$. So the permanent belongs to the table, with its rows and columns.
+The permanent does not belong to a linear map either, since in another basis the matrix can have another permanent. Over the real numbers, for example, $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ becomes $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ in the basis $(1, 1), (1, -1)$. The permanents are $-1$ and $1$. So the permanent belongs to the table, with its rows and columns.
 
 There is one bridge between the two sums. Each product stands in both, with the sign $+$ or $-$ in the determinant. For integers this changes nothing in the question whether a number is even or odd. So
 
 *for a square matrix of integers the permanent and the determinant are both even or both odd.*
 
-For the table they are $3$ and $-1$.
+For the table [they are $3$ and $-1$][^elsewhere].
+
+[^elsewhere]: Now put $0$ on the diagonal and $1$ everywhere else. The permanent counts the ways in which [nobody gets their own hat](/read/dev.comb.tally.exactly.what-overlaps). The determinant is $n - 1$ or $1 - n$. So for an even number of people the number of these ways is odd.
 
 ::live lin-det/own-table show=signs
 
@@ -95,7 +97,7 @@ For the table they are $3$ and $-1$.
 
 A determinant of size $20$ needs [less than three thousand multiplications and divisions](/read/dev.lin.det.clever.seventy-seven-years), because slides change nothing. For the permanent this way is closed.
 
-And nobody has found another one that is comparable. All known methods that give the exact permanent of every table of zeros and ones need a number of steps that [grows faster than every power of $n$][^valiant]. So we have two sums with the same products. One of them can be calculated in a moment even for size $1000$. For the other we do not know how to do it exactly, and many believe that it is impossible.
+And nobody has found another one that is comparable. All known methods that give the exact permanent of every table of zeros and ones need a number of steps that [grows faster than every power of $n$][^valiant]. So we have two sums with the same products. One of them can be calculated in a moment even for size $1000$. For the other no method is known that finds it exactly for every table of zeros and ones, and whose number of steps stays below some fixed power of $n$. Many believe that there is none.
 
 [^valiant]: [Valiant showed in 1979](https://doi.org/10.1016/0304-3975%2879%2990044-6) that a fast method for these permanents would give a fast method for every problem in a large family of counting problems, and many of these are thought to be hard. That it is impossible has not been proved.
 

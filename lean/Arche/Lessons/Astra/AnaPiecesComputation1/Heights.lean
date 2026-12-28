@@ -1,47 +1,56 @@
-import Mathlib
+import Arche.Lessons.Astra.AnaPiecesComputation1.Mesh
+
 namespace Arche.Lessons.Astra.AnaPiecesComputation1.Heights
-open MeasureTheory Set Real Filter Topology
+open MeasureTheory Set Filter Arche.Lessons.Astra.AnaPiecesComputation1.Shared
+open scoped RealInnerProductSpace Topology ContDiff NNReal
 noncomputable section
 
-open scoped RealInnerProductSpace
+open Arche.Lessons.Astra.AnaPiecesComputation1.Geometry Arche.Lessons.Astra.AnaPiecesComputation1.Energy
+  Arche.Lessons.Astra.AnaPiecesComputation1.Local
 
-/- H is the trial space, L the space of loads and G the space of gradients.
-   J and D are inclusion in L² and weak gradient. The mesh estimate and
-   solvability are the cited inputs. R measures the Hessian of a solution. -/
-theorem certificate {H L G : Type*} [AddCommGroup H] [Module ℝ H]
-    [NormedAddCommGroup L] [InnerProductSpace ℝ L]
-    [NormedAddCommGroup G] [InnerProductSpace ℝ G]
-    (J : H →ₗ[ℝ] L) (D : H →ₗ[ℝ] G) (V : Submodule ℝ H)
-    (U P : L → H) (R : H → ℝ) (B h σ : ℝ) (hh : 0 < h) (hs : 0 < σ)
-    (weak : ∀ g v, ⟪D (U g), D v⟫ = ⟪g, J v⟫)
-    (mem : ∀ g, P g ∈ V)
-    (gal : ∀ g, ∀ v ∈ V, ⟪D (P g), D v⟫ = ⟪g, J v⟫)
-    (mesh : ∀ g, ‖D (U g - P g)‖ ≤ 13*h/σ * R (U g))
-    (regular : ∀ g, R (U g) ≤ B * ‖g‖) (f : L) :
-    ‖J (U f - P f)‖ ≤ (13*B*h/σ)^2 * ‖f‖ := by
-  let d := U f - P f
-  let e := J d
-  have dual (w : H) (hw : w ∈ V) : ‖e‖^2 = ⟪D (U e - w), D d⟫ := by
-    have orth : ⟪D w, D d⟫ = 0 := by
-      rw [real_inner_comm]
-      unfold d
-      rw [map_sub, inner_sub_left, weak, gal f w hw, sub_self]
-    rw [map_sub, inner_sub_left, orth, sub_zero, weak]
-    exact (real_inner_self_eq_norm_sq e).symm
-  have bound (g : L) : ‖D (U g - P g)‖ ≤ 13*B*h/σ * ‖g‖ := by
-    refine (mesh g).trans ?_
-    exact (mul_le_mul_of_nonneg_left (regular g)
-      (show 0 ≤ 13*h/σ by positivity)).trans (le_of_eq (by ring))
-  change ‖e‖ ≤ _
-  by_cases he : e = 0
-  · rw [he, norm_zero]; positivity
-  apply le_of_mul_le_mul_right _ (norm_pos_iff.mpr he)
-  calc
-    _ = ⟪D (U e - P e), D d⟫ := by rw [← pow_two, dual _ (mem e)]
-    _ ≤ ‖D (U e - P e)‖ * ‖D d‖ := real_inner_le_norm _ _
-    _ ≤ (13*B*h/σ * ‖e‖) * (13*B*h/σ * ‖f‖) :=
-      mul_le_mul (bound e) (bound f) (norm_nonneg _) ((norm_nonneg _).trans (bound e))
-    _ = _ := by ring
+variable {h σ : ℝ} {Ω : Set P} {ι : Type} [Fintype ι]
+
+def size (Ω : Set P) (f : P → ℝ) := Real.sqrt (∫ x in Ω, (f x)^2)
+
+/-- Choose the continuous representative of the weak solution for each L² load.
+The norm of its weak Hessian is bounded by B times the norm of the load. -/
+structure Solver (Ω : Set P) (B : ℝ) where
+  u : (P → ℝ) → P → ℝ
+  g : (P → ℝ) → P → P
+  H : (P → ℝ) → Fin 2 → P → P
+  solves : ∀ f, MemLp f 2 (volume.restrict Ω) → Mesh.Solution Ω f (u f) (g f) (H f)
+  regular : ∀ f, MemLp f 2 (volume.restrict Ω) → Real.sqrt (mass Ω (H f)) ≤ B * size Ω f
+
+/-- Use the nodal interpolant as the free test w in the dual identity. This is
+the same approximation that supplies the mesh bound for a Galerkin solution. -/
+theorem certificate (M : Mesh ι Ω h σ) (hh : 0 < h) {B : ℝ} (S : Solver Ω B)
+    {f v : P → ℝ} (hf : MemLp f 2 (volume.restrict Ω)) (hv : Gal M f v) :
+    size Ω (S.u f - v) ≤ (13*B*h/σ)^2 * size Ω f := by
+  let e := S.u f - v
+  have hu := S.solves f hf
+  obtain ⟨X,_,hx,_⟩ := conform M hv.1
+  have he : MemLp e 2 (volume.restrict Ω) :=
+    hu.grad.fun_mem.sub ((Lp.memLp X.1).ae_eq hx)
+  have z := S.solves e he
+  obtain ⟨w,hw,hb⟩ := approximation M z.toRegular
+  have hs := M.pos
+  have kn : 0 ≤ 13*h/σ := by positivity
+  have primal := (Mesh.certificate M hh hf hu hv).trans
+    (mul_le_mul_of_nonneg_left (S.regular f hf) kn)
+  have adjoint := (Mesh.root kn hb).trans (mul_le_mul_of_nonneg_left (S.regular e he) kn)
+  have d := dual M hu.rep hu.eqn hv hw z.eqn z.grad.grad_mem
+  have l : size Ω e ^ 2 ≤ (13*B*h/σ)^2 * size Ω f * size Ω e := by
+    rw [show size Ω e ^ 2 = ∫ x in Ω, (S.u f x - v x)^2 from
+      Real.sq_sqrt (integral_nonneg fun _ => sq_nonneg _)]
+    exact (d.trans (mul_le_mul primal adjoint (Real.sqrt_nonneg _)
+      ((Real.sqrt_nonneg _).trans primal))).trans_eq (by ring)
+  change size Ω e ≤ _
+  rcases (Real.sqrt_nonneg (∫ x in Ω, (e x)^2)).eq_or_lt with h0 | hp
+  · change 0 = size Ω e at h0
+    rw [← h0]
+    exact mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _)
+  · rw [sq] at l
+    exact le_of_mul_le_mul_right l hp
 
 end
 end Arche.Lessons.Astra.AnaPiecesComputation1.Heights

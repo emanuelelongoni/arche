@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-pieces
 status: draft
 title: One reference triangle for all
-gist: A function with mean zero along one side is controlled by its slopes. On other triangles the same inequality holds,
-  because both sides of it are stretched in the same way.
+gist: A function with mean zero along one side is controlled by its slopes. On other triangles the same inequality
+  holds, because both sides of it are stretched in the same way.
 body: |-
   *The idea*
 
@@ -21,9 +21,9 @@ body: |-
 
   *Step 3.* Let $\gamma$ be the angle between $a$ and $b$. For $u$ twice continuously differentiable on a neighbourhood of $T$, and $\ell$ as in [[ana.pieces.triangle]], $\|\nabla(u-\ell)\|_{L^2(T)}\le\frac{13h}{\sin\gamma}\|D^2u\|_{L^2(T)}$. Let $e=u-\ell$. The function $w=\partial_ae$ has mean zero along the side in the direction of $a$, since $e$ is $0$ at both ends. Its derivatives are $\partial_a\partial_au$ and $\partial_b\partial_au$, and each is at most $|D^2u|$. So $\|\partial_ae\|\le\sqrt{40}\,h\,\|D^2u\|$ by the second step, and the same holds for $\partial_be$. As in [[ana.pieces.triangle]], $|\nabla e|\le\frac1{\sin\gamma}(|\partial_ae|+|\partial_be|)$, and $2\sqrt{40}<13$.
 
-  *Step 4.* The inequality of the third step holds on each triangle $T$ for the function $u$ of the theorem. Choose the origin inside $T$. For $0<\varrho<1$ the function $u(\varrho x)$ is defined on a neighbourhood of $T$. It becomes infinitely differentiable near $T$ if one takes averages over a small disc around each point, with a smooth weight that is not negative, has the integral $1$ and is $0$ near the edge of the disc. For each $\varrho$ choose the disc so small that this changes the function on $T$, and its first and second derivatives in $L^2(T)$, by at most $1-\varrho$. As $\varrho\to1$, these functions converge to $u$ uniformly on $T$ and whose first and second derivatives converge in $L^2(T)$ to those of $u$. Their values at the corners converge, so the functions $\ell$ converge too.
+  *Step 4.* The inequality of the third step holds on each triangle $T$ for the function $u$ of the theorem. Choose the origin inside $T$. For $0<\varrho<1$ the function $u(\varrho x)$ is defined on a neighbourhood of $T$. It becomes infinitely differentiable near $T$ if one takes averages over a small disc around each point, with a smooth weight that is not negative, has the integral $1$ and is $0$ near the edge of the disc. For each $\varrho$ choose the disc so small that this changes the function on $T$, and its first and second derivatives in $L^2(T)$, by at most $1-\varrho$. As $\varrho\to1$, these functions converge to $u$ uniformly on $T$, and their first and second derivatives converge in $L^2(T)$ to those of $u$. Their values at the corners converge, so the functions $\ell$ converge too.
 
-  *Step 5.* The theorem holds. Let $w$ be the function that has on each triangle the values of $u$ at its corners. It is continuous, because it is straight along each common side. The border consists of sides of triangles, and at their ends $u$ is $0$. So $w$ is $0$ on the border. Hence $w\in V$, and $V\subset H^1_0(\Omega)$. By [[ana.pieces.cea]], for the symmetric form $\int\nabla v\cdot\nabla w$, we have $\|\nabla(u-u_V)\|\le\|\nabla(u-w)\|$. Choose in each triangle the angle with the sine at least $\sigma$ and add the squares of the third step over all triangles. $\blacksquare$
+  *Step 5.* The theorem holds. Let $w$ be the function that has on each triangle the values of $u$ at its corners. It is continuous, because it is straight along each common side. The border consists of sides of triangles, and at their ends $u$ is $0$. So $w$ is $0$ on the border. Hence $w\in V$. Each function in $V$, continued by $0$ outside $\Omega$, is continuous and straight on finitely many pieces of every segment, with slopes that are at most the greatest slope on a triangle. So it satisfies a Lipschitz condition and is $0$ on the border, and therefore it lies in $H^1_0(\Omega)$. By [[ana.pieces.cea]], for the symmetric form $\int\nabla v\cdot\nabla w$, we have $\|\nabla(u-u_V)\|\le\|\nabla(u-w)\|$. Choose in each triangle the angle with the sine at least $\sigma$ and add the squares of the third step over all triangles. $\blacksquare$
 
   *Remarks*
 
@@ -52,12 +52,12 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Let $\hat T$ be the triangle of all $(s,t)$ with $s,t\ge0$ and $s+t\le1$, and let $w$ be continuously differentiable
-    on $\hat T$ with $\int_0^1w(s,0)\,ds=0$.
+  output: Let $\hat T$ be the triangle of all $(s,t)$ with $s,t\ge0$ and $s+t\le1$, and let $w$ be continuously
+    differentiable on $\hat T$ with $\int_0^1w(s,0)\,ds=0$.
   title: The reference triangle
 - id: s2
-  output: Let $T$ be a triangle with the sides $\alpha a$ and $\beta b$ at one corner, where $a,b$ are unit vectors and
-    $0<\alpha,\beta\le h$.
+  output: Let $T$ be a triangle with the sides $\alpha a$ and $\beta b$ at one corner, where $a,b$ are unit vectors
+    and $0<\alpha,\beta\le h$.
   title: Every triangle
   after:
   - s1
@@ -88,3 +88,9 @@ hypotheses:
 - hypothesis: Two triangles meet only in whole sides or corners
   used_in:
   - s5
+lean:
+  path: lean/Arche/Lessons/Astra/AnaPiecesComputation1/Mesh.lean
+  declaration: Arche.Lessons.Astra.AnaPiecesComputation1.Mesh.certificate
+  scope: Full gradient estimate for conforming finite triangulations with chosen angle, h any positive upper bound
+    on its incident lengths. Uses zero extensions for V, test closure for H¹₀, weak Hessian rows and smooth averages
+    on shrinking interior triangles. Reparametrizes the reference paths to prove 16 ≤ 20.

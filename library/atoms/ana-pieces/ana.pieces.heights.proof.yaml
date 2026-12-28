@@ -3,7 +3,8 @@ kind: proof
 cluster: ana-pieces
 status: draft
 title: The error asks about itself
-gist: Take the error as a load. The answer to it is known nearly as well as the first solution, and the two errors are multiplied.
+gist: Take the error as a load. The answer to it is known nearly as well as the first solution, and the two errors
+  are multiplied.
 body: |-
   *The idea*
 
@@ -52,3 +53,9 @@ hypotheses:
 - hypothesis: Every load gives square integrable second derivatives
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaPiecesComputation1/Heights.lean
+  declaration: Arche.Lessons.Astra.AnaPiecesComputation1.Heights.certificate
+  scope: Full L² estimate for the same region, mesh and weak derivatives with a regular solution operator for all
+    L² loads. Uses Mesh.certificate on the primal and its proved interpolant estimate for the free dual test w instead
+    of the dual Galerkin projection.

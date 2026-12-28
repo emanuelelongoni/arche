@@ -15,7 +15,7 @@ Square every point of the plane. Of course this needs complex numbers: the point
 What becomes of [two straight lines][^lines]? The points $1 + iy$ go to $1 - y^2 + 2iy$. The points $x + i$ go to $x^2 - 1 + 2ix$. Two parabolas, one open to the left and one to the right.
 
 [^lines]: ![lines]
-  Above the two lines, below their squares. The points marked alike have the same square.
+  Above the two lines, below their squares. Each mark below shows the square of the point or points with the same mark above.
 
 The two lines cross at a right angle, in $1 + i$. So do the parabolas, in $(1 + i)^2 = 2i$. But the parabolas cross a second time, in $-2i$. There the angle is a right one again. And yet there the two lines have nothing to do with each other.
 

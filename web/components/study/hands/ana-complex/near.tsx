@@ -4,8 +4,8 @@ import { useRef, useState } from "react";
 import { Choose, Grip } from "../kit";
 import { clamp, dec } from "../numbers";
 import { Arrow, Axes, Board, plane } from "../ana-plane/parts";
-import { num, type Pair } from "../ana-plane/two";
-import { FNS, about, at, degrees, long, seen } from "./steps";
+import { type Pair } from "../ana-plane/two";
+import { FNS, about, at, fine, rough, degrees, long, seen } from "./steps";
 
 const STEPS: Pair[] = [[1, 0], [0, 1], at(45)];
 const KINDS = ["a", "b", "c"] as const;
@@ -15,18 +15,16 @@ const NAMES = [
   <>z² z̄</>,
   <>z<sup>5</sup>⁄|z|<sup>4</sup></>,
 ].map((n, i) => <span key={i}>{n}</span>);
-/** With as many decimals as it takes to tell a small number from 0. Below 1e-9 it is an error of rounding. */
-const fine = (v: number) => (Math.abs(v) < 1e-9 ? "0" : num(v, Math.max(2, Math.ceil(-Math.log10(Math.abs(v))) + 1)));
 /** The number p + iq in the usual spelling. */
-const z2 = ([p, q]: Pair, spell: (v: number) => string = (v) => num(v)) => {
-  const [x, y] = [spell(p), spell(q)];
+const z2 = ([p, q]: Pair) => {
+  const [x, y] = [fine(p), fine(q)];
   const i = y === "1" ? "i" : y === "−1" ? "−i" : `${y}i`;
   if (y === "0") return x;
   return x === "0" ? i : `${x} ${y.startsWith("−") ? "−" : "+"} ${i.replace("−", "")}`;
 };
 
 /** The same with "about" where decimals are left out. */
-const told = (z: Pair) => (z.some((v) => about(v) !== num(v)) ? "about " : "") + z2(z);
+const told = (z: Pair) => (z.some((v) => rough(v)) ? "about " : "") + z2(z);
 
 /** A small circle of steps round a point, and what a function makes of it, enlarged as much as the circle was small. */
 export default function Near() {
@@ -51,8 +49,8 @@ export default function Near() {
       : long(a) > 0
         ? [`the complex derivative is ${told(a)}.`, `Every small step is multiplied by nearly this number: turned by ${about(degrees(a), 0)}° and stretched by ${about(long(a))}. As the length of the steps goes to 0, the angle between green and brown tends to a right one, and grey tends to the direction half way between them.`]
         : f === 0
-          ? ["the complex derivative is 0.", `The closer you come, the shorter all images are in comparison with the steps: now they have ${fine(longest)} times their length. And the right angle between green and brown has become a straight one.`]
-          : ["the complex derivative is 0, at this one point.", `The closer you come, the shorter all images are in comparison with the steps: now they have ${fine(longest)} times their length. At every point beside it there is no complex derivative.`];
+          ? ["the complex derivative is 0.", `The closer you come, the shorter all images are in comparison with the steps: now they have ${about(longest)} times their length. And the right angle between green and brown has become a straight one.`]
+          : ["the complex derivative is 0, at this one point.", `The closer you come, the shorter all images are in comparison with the steps: now they have ${about(longest)} times their length. At every point beside it there is no complex derivative.`];
   return (
     <>
       <p>Choose a function, and pull the point. On the left you see small steps from it, enlarged so that one can see their directions. On the right you see what becomes of them, in a scale of its own that always fills the picture.</p>
@@ -65,7 +63,7 @@ export default function Near() {
             <Arrow key={i} p={p} from={z} to={[z[0] + h[0] / 2, z[1] + h[1] / 2]} kind={KINDS[i]} />
           ))}
         </Board>
-        <Board box={right} label={`Their images, divided by the length of the steps. The step to the right gives ${z2(images[0], fine)}, the step upwards ${z2(images[1], fine)}`}>
+        <Board box={right} label={`Their images, divided by the length of the steps. The step to the right gives ${told(images[0])}, the step upwards ${told(images[1])}`}>
           <path className="pl-fill" d={q.path(ring)} />
           {images.map((h, i) => (
             <Arrow key={i} p={q} to={h} kind={KINDS[i]} />

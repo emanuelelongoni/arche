@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import { Choose, Grip, Scrub } from "../kit";
-import { dec } from "../numbers";
 import { Arrow, Axes, Board, plane } from "../ana-plane/parts";
 import { same, type Pair } from "../ana-plane/two";
 import { about, at, bar, degrees, long, plus, times } from "./steps";
@@ -40,7 +39,7 @@ export default function TwoArrows() {
       <p>Your own map, from its two numbers. Lead the step h round the thin circle.</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => same([...g.a, ...g.b], [...a, ...b]))} on={(i) => set((s) => ({ ...s, a: GIVEN[i].a, b: GIVEN[i].b }))} label="A map to begin with" />
       <div className="duo">
-        <Board box={box} label={`The circle of all steps of length 1 and its image. The step at ${angle} degrees gets the length ${dec(now)}`} over={<Grip svg={box} x={x} y={y} now={angle} min={0} max={359} says={`${angle} degrees`} kind="a" label="The step h" move={(u, v) => turn((Math.atan2(200 - v, u - 230) * 180) / Math.PI)} nudge={(d) => turn(angle + 5 * d)} />}>
+        <Board box={box} label={`The circle of all steps of length 1 and its image. The step at ${angle} degrees becomes an arrow of length ${about(now)}`} over={<Grip svg={box} x={x} y={y} now={angle} min={0} max={359} says={`${angle} degrees`} kind="a" label="The step h" move={(u, v) => turn((Math.atan2(200 - v, u - 230) * 180) / Math.PI)} nudge={(d) => turn(angle + 5 * d)} />}>
           <Axes p={p} />
           <path className="pl-line" d={round([1, 0], [0, 0])} />
           <path className="pl-fill" d={round(a, b)} />

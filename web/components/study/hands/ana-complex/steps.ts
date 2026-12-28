@@ -12,8 +12,13 @@ export const long = ([a, b]: Pair) => Math.hypot(a, b);
 export const at = (degrees: number, r = 1): Pair => [r * Math.cos((degrees * Math.PI) / 180), r * Math.sin((degrees * Math.PI) / 180)];
 export const degrees = ([a, b]: Pair) => (Math.atan2(b, a) * 180) / Math.PI;
 
+/** Two decimals, and more for a small number, so that it is not taken for 0. Below 1e-9 it is an error of rounding. */
+const decimals = (v: number) => (Math.abs(v) < 1e-9 || Math.abs(v) >= 0.1 ? 2 : Math.ceil(-Math.log10(Math.abs(v))) + 2);
+/** Is something left out with so many decimals? */
+export const rough = (v: number, digits = decimals(v)) => Math.abs(v - Number(v.toFixed(digits))) > 1e-9;
+export const fine = (v: number) => num(v, decimals(v));
 /** A number in words: with "about" where the decimals shown are not all of it. */
-export const about = (v: number, digits = 2) => (Math.abs(v - Number(v.toFixed(digits))) < 1e-9 ? "" : "about ") + num(v, digits);
+export const about = (v: number, digits = decimals(v)) => (rough(v, digits) ? "about " : "") + num(v, digits);
 
 export const twoParts = (a: Pair, b: Pair, h: Pair) => plus(times(a, h), times(b, bar(h)));
 

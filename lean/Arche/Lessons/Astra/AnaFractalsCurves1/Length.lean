@@ -403,6 +403,33 @@ lemma first_quarter :
     simp only [total_last, plus, minus]
     norm_num [span, shift, total, avg]
 
+/-- The growth estimate needs the hypothesis of part (a). On the unit
+cell at r = 1/4 even the full Euclidean length is at most √5.
+The same example bounds the unshifted mean for every m. -/
+lemma flat_cell (m : ℕ) :
+    avg (fun v : Toss m => |total (shift (1/4) 0) v|) ≤ Real.sqrt 5 ∧
+    (16 ≤ m → polygon (f (1/4)) (2^m) (division 0 0 m) <
+      span 0 * Real.sqrt ((m:ℝ)/3)) := by
+  have hr : (0:ℝ) < 1/4 := by norm_num
+  have h1 : (1:ℝ)/4 < 1 := by norm_num
+  have h := upper hr (by norm_num) 1 0 1
+  norm_num [unscaled, show (1:ℝ)+1^2/(1-2*(1/4))^2 = 5 by norm_num] at h
+  have h0 : division 0 0 m 0 = 0 := by rw [(endpts 0 0 m).1]; simp [node]
+  have he : division 0 0 m (2^m) = 1 := by rw [(endpts 0 0 m).2]; simp [node]
+  have hp : polygon (f (1/4)) (2^m) (division 0 0 m) ≤ Real.sqrt 5 := by
+    refine (ENNReal.ofReal_le_ofReal_iff (Real.sqrt_nonneg _)).mp (le_trans ?_ h)
+    exact le_iSup_of_le (2^m) (le_iSup_of_le (division 0 0 m)
+      (le_iSup_of_le ((division_inc 0 0 m).strictMonoOn (Iic (2^m)))
+        (le_iSup_of_le h0 (le_iSup_of_le he le_rfl))))
+  constructor
+  · have t := travel_le (1/4) 1 0 0 m
+    rw [travel_eq hr h1, unscaled] at t
+    simpa [D, node, span] using t.trans hp
+  · intro hm
+    have low : (16:ℝ) ≤ m := by exact_mod_cast hm
+    rw [show span 0 = 1 by simp [span], one_mul]
+    exact hp.trans_lt (Real.sqrt_lt_sqrt (by norm_num) (by linarith))
+
 end Signs
 
 end

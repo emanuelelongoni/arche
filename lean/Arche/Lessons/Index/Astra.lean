@@ -1,3 +1,7 @@
+import Arche.Lessons.Astra.ClaimsAQuestionOfYourOwn1.Runs
+import Arche.Lessons.Astra.ClaimsAQuestionOfYourOwn1.Twos
+import Arche.Lessons.Astra.ClaimsReadingAProof1.Division
+import Arche.Lessons.Astra.ClaimsReadingAProof1.ListProofs
 import Arche.Lessons.Astra.LevelsAboveTreatises.BestRows
 import Arche.Lessons.Astra.LevelsAboveTreatises.GroupsRows
 import Arche.Lessons.Astra.LevelsAboveTreatises.LinearRows

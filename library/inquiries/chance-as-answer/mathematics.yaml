@@ -3,64 +3,103 @@
   place: 'The law "Honest payments are tangents", try tangents'
   claim: 'Let $G$ be differentiable and strictly convex on $[0,1]$ and $S(q,x) = G(q) + G''(q)(x-q)$. Then $pS(q,1) + (1-p)S(q,0) < pS(p,1) + (1-p)S(p,0)$ for all $p \ne q$ in $[0,1]$. Conversely, let $S : [0,1]\times\{0,1\} \to \mathbb R$ have this property and $G(p) = pS(p,1) + (1-p)S(p,0)$. Then for each $q$ the affine function $p \mapsto pS(q,1) + (1-p)S(q,0)$ equals $G$ at $q$ and is smaller than $G$ elsewhere.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChanceAsAnswer1/Payments.lean
+    declaration: Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Payments.tangents
+    scope: "Both directions on the closed interval, using within derivatives at the endpoints and only the two outcome values."
 - id: umbrella
   place: 'Try umbrella'
   claim: 'For $q \in [0,1]$ and $x \in \{0,1\}$ one has $\int_0^q c\,dc + (1-q)x = \frac12(x-q)^2 + \frac12x$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChanceAsAnswer1/Payments.lean
+    declaration: Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Payments.umbrella
+    scope: "Exact integral identity for both binary outcomes throughout the closed unit interval."
 - id: murphy
   place: 'Try murphy'
   claim: 'Let $q_1, \dots, q_n \in [0,1]$ and $x_1, \dots, x_n \in \{0,1\}$. For each value $q$ among the $q_i$ let $n_q$ be the number of $i$ with $q_i = q$ and $r_q$ the mean of the $x_i$ over them. Then $\sum_i(x_i - q_i)^2 = \sum_q n_q(q - r_q)^2 + \sum_q n_qr_q(1 - r_q)$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChanceAsAnswer1/Payments.lean
+    declaration: Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Payments.murphy
+    scope: "Squared errors grouped by actual forecast values with exact group counts and observed means for any finite sample."
 - id: two-bells
   place: 'Try bells'
   claim: 'For real $x, m_0, m_1$ the logarithm of the quotient of the normal densities with variance $1$ and means $m_1$ and $m_0$ at $x$ is $(m_1 - m_0)x + \frac{m_0^2 - m_1^2}2$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChanceAsAnswer1/Likelihood.lean
+    declaration: Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Likelihood.bells
+    scope: "Log ratio for arbitrary observations and means using the explicit unit variance Gaussian densities."
 - id: only-odds
   place: 'Try only'
   claim: 'Let $F$ be a function on the $2\times2$ matrices with positive entries that does not change if a row or a column is multiplied by a positive number. If $\frac{ad}{bc} = \frac{a''d''}{b''c''}$, then $F$ has the same value at $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ and $\begin{pmatrix}a''&b''\\c''&d''\end{pmatrix}$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChanceAsAnswer1/Odds.lean
+    declaration: Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Odds.onlyOdds
+    scope: "Any codomain, using row and column scaling on positive matrices to reach the same canonical matrix."
 - id: one-hill
   place: 'The law "One hill", try hill, try top'
   claim: 'Let $X$ be a finite set, $w : X \to (0,\infty)$, $T : X \to \mathbb R^d$, $x_0 \in X$, and $P_\beta(x) = \frac{w(x)e^{\beta\cdot T(x)}}{\sum_y w(y)e^{\beta\cdot T(y)}}$. (a) $\beta$ maximises $P_\beta(x_0)$ over $\mathbb R^d$ if and only if $\sum_x P_\beta(x)T(x) = T(x_0)$. (b) A maximum exists if and only if there is no $h \in \mathbb R^d$ with $h\cdot T(x) \le h\cdot T(x_0)$ for all $x$ and $<$ for at least one $x$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChanceAsAnswer1/Hill.lean
+    declaration: Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Hill.certificate
+    scope: "Both the moment criterion and the separating direction criterion for positive weights and finite observations in any real inner product space."
 - id: zermelo
   place: 'The law "When strengths exist", try zermelo'
   claim: 'Let $n \ge 1$ and let $w_{ij} \ge 0$ be whole numbers for $i \ne j$ in $\{1, \dots, n\}$. The function $r \mapsto \prod_{i \ne j}\left(\frac{r_i}{r_i + r_j}\right)^{w_{ij}}$ on $(0, \infty)^n$ has a maximum if and only if there is no set $G \subseteq \{1, \dots, n\}$ with $w_{ji} = 0$ for all $i \in G$, $j \notin G$ and $w_{ij} > 0$ for some $i \in G$, $j \notin G$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChanceAsAnswer1/Strengths.lean
+    declaration: Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Strengths.zermelo
+    scope: "Full product maximum criterion for arbitrary finite schedules with natural outcomes and diagonal ignored. Compactness on log differences and group rescaling."
 - id: order-by-wins
   place: 'Try order'
-  claim: 'In the situation of zermelo let $w_{ij} + w_{ji} = g \ge 1$ for all $i \ne j$, and let $r$ be a maximum. Then $r_i > r_k$ if and only if $\sum_j w_{ij} > \sum_j w_{kj}$.'
+  claim: 'In the situation of zermelo let $w_{ij} + w_{ji} = g \ge 1$ for all $i \ne j$, and let $r$ be a maximum. Then $r_i > r_k$ if and only if $\sum_{j \ne i} w_{ij} > \sum_{j \ne k} w_{kj}$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChanceAsAnswer1/Strengths.lean
+    declaration: Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Strengths.order_by_wins
+    scope: "Strict order equivalence for every maximizer and a common positive number of games per distinct pair, summing wins over opponents."
 - id: circles
   place: 'The law "Strengths and circles", try circles'
   claim: 'Let $n \ge 1$ and let $o_{ij} > 0$ for $i \ne j$ in $\{1, \dots, n\}$ with $o_{ij}o_{ji} = 1$. There are $r_i > 0$ with $o_{ij} = \frac{r_i}{r_j}$ for all $i \ne j$ if and only if $o_{ij}o_{jk}o_{ki} = 1$ for all distinct $i, j, k$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChanceAsAnswer1/Odds.lean
+    declaration: Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Odds.circles
+    scope: "Both directions for all positive reciprocal off-diagonal odds and any positive number of players, by choosing a reference player."
 - id: neighbours
   place: 'Try neighbours'
   claim: 'Let $N \ge 1$, let $q_1, \dots, q_t \in \{\frac0N, \dots, \frac NN\}$, $x_1, \dots, x_t \in \{0,1\}$ and $d_q = \sum_{q_s = q}(x_s - q)$. Then $d_q = 0$ for some $q$, or there is $k < N$ with $d_{k/N} > 0 > d_{(k+1)/N}$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChanceAsAnswer1/Calibration.lean
+    declaration: Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Calibration.neighbours
+    scope: "All finite histories, days stored newest first as grid index and Boolean outcome, including an empty history."
 - id: calibrated-against-everything
   place: 'The law "Calibrated against everything", try coin, try finish'
   claim: 'Let $N \ge 1$ and consider the randomised forecaster of the text with forecasts in $\{\frac0N, \dots, \frac NN\}$. For every rule by which $x_t \in \{0,1\}$ depends on $q_1, x_1, \dots, q_{t-1}, x_{t-1}$, and every $T \ge 1$, the mean of $\frac1T\sum_q n_q|q - r_q|$ after $T$ days is at most $\sqrt{N+1}\left(\frac1{\sqrt T} + \frac1N\right)$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChanceAsAnswer1/Calibration.lean
+    declaration: Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Calibration.calibrated
+    scope: "Exact mean bound for all allowed choices and history-dependent outcomes using a looser daily estimate with coefficient 2 in place of square root of 2."
 - id: burning
   place: 'Try burning'
   claim: 'For $k \ge 1$ and $s > 0$ the function $m \mapsto m^{-k}e^{-s/m}$ on $(0, \infty)$ has its only maximum at $m = \frac sk$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChanceAsAnswer1/Likelihood.lean
+    declaration: Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Likelihood.burning
+    scope: "Strict global maximum at s/k on the positive half line for all real k at least one, via the strict logarithm inequality."
 - id: only-the-logarithm
   place: 'Try local'
   claim: 'Let $n \ge 3$ and let $f : (0,1) \to \mathbb R$ be differentiable, such that $\sum p_if(q_i) \le \sum p_if(p_i)$ for all positive $p_1, \dots, p_n$ and $q_1, \dots, q_n$ with sums $1$. Then there are $k \ge 0$ and $c$ with $f(q) = k\ln q + c$ for all $q$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsChanceAsAnswer1/LogScore.lean
+    declaration: Arche.Lessons.Astra.ClaimsChanceAsAnswer1.LogScore.certificate
+    scope: "All numbers of outcomes at least three, positive probability vectors, weak honesty and differentiability on the open interval. Includes nonnegativity of the coefficient."

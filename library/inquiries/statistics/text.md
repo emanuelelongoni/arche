@@ -288,7 +288,7 @@ Jean Ville proved this in 1939. So one may cry "bent!" as soon as the fortune is
 How should one divide the money? If you think that heads come with the chance $q$, put the share $q$ on heads. Then your fortune after $n$ tosses is the chance of the row under your belief, divided by its chance $2^{-n}$ with a fair coin. *It is the quotient of the two chances again*, the voice of the sample. If you have no belief, learn while you play: after $m$ tosses with $k$ heads put the share $\frac{k+1}{m+2}$ on heads.
 
 :::try learner
-Show that the learner's fortune after $n$ tosses with $k$ heads is $\dfrac{2^n}{(n+1)\binom nk}$, whatever the order. What is it for nine heads and three tails? What becomes of it in the long run if the coin is bent?
+Show that the learner's fortune after $n$ tosses with $k$ heads is $\dfrac{2^n}{(n+1)\binom nk}$, whatever the order. What is it for nine heads and three tails? What becomes of it in the long run, with the chance $1$, if the coin is bent?
 +++ A hint
 Multiply the shares that were put on the winning sides. Which numbers stand in the numerators, and which in the denominators?
 +++ Another hint
@@ -296,9 +296,9 @@ For the long run: let $s = \frac kn$. Then $\binom nk s^k(1-s)^{n-k} \le 1$, sin
 +++ Ours
 The denominators are $2, 3, \dots, n+1$. The numerators of the heads are $1, 2, \dots, k$, and of the tails $1, 2, \dots, n-k$. So the shares have the product $\frac{k!\,(n-k)!}{(n+1)!}$, and each round doubles what was put on the winner. This gives the formula.
 
-For nine heads and three tails it is $\frac{4096}{13 \cdot 220} = 1.43$, for both persons with their two plans. That is nearly nothing.
+For nine heads and three tails it is $\frac{4096}{13 \cdot 220} \approx 1.43$, for both persons with their two plans. That is nearly nothing.
 
-By the second hint the fortune is at least $\frac{\left(2\,s^s(1-s)^{1-s}\right)^n}{n+1}$. The number $2\,s^s(1-s)^{1-s}$ is more than $1$ unless $s = \frac12$. If the coin is bent, the share $s$ of heads settles at a number other than $\frac12$. So the fortune grows beyond every bound, like a power.
+By the second hint the fortune is at least $\frac{\left(2\,s^s(1-s)^{1-s}\right)^n}{n+1}$. The number $2\,s^s(1-s)^{1-s}$ is more than $1$ unless $s = \frac12$. If the coin is bent, the share $s$ of heads settles, with the chance $1$, at a number other than $\frac12$. So the fortune grows beyond every bound, like a power.
 :::
 
 Go back to the watchers. The upper dashed line is the place at which the learner has $20$ euros. Compared with $\sqrt n$ it rises, very slowly, and this little is enough.
@@ -496,7 +496,7 @@ Both climb and never fall. Between two neighbouring places, how much can $F$ gro
 +++ Ours
 Let $t$ lie between $t_j$ and the next place, $t_{j+1}$. There $F(t) \ge \frac jK$, and the chance of "less than $t_{j+1}$" is at most $\frac{j+1}K$. The staircase at $t$ is not higher than the share "less than $t_{j+1}$", so it is less than
 $$\frac{j+1}K + \frac1K \ \le\ F(t) + \frac2K .$$
-From below it is the same with the share "at most $t_j$". To the left of the first place and to the right of the last one the argument works too, with $0$ and $1$ in the place of the missing share. So the staircase is nowhere off by $\frac2K$ or more.
+From below it is the same with the share "at most $t_j$". To the left of the first place and to the right of the last one the argument works too, with $0$ and $1$ in the place of the missing share. So the staircase is nowhere off by $\frac2K$ or more. It does not even come arbitrarily near to this: if $\delta < \frac1K$ is the largest of the finitely many errors, it is nowhere off by more than $\frac1K + \delta$.
 :::
 
 There are at most $2K$ shares to watch, and each is off by $\frac1K$ or more with a chance of at most $\frac{K^2}{4n}$. So all of them behave, except with a chance of at most $\frac{K^3}{2n}$.
@@ -564,7 +564,7 @@ The chance comes from *the shuffling*. Nothing needs to be known about tongues, 
 +++ A hint
 Let $L(N)$ be the chance of the result. Look at the quotient $L(N)/L(N-1)$, in which nearly everything cancels.
 +++ Ours
-$L(N) = \binom{100}{15}\binom{N-100}{45}\big/\binom N{60}$, for $N \ge 145$. So
+$L(N) = \binom{100}{15}\binom{N-100}{45}\big/\binom N{60}$, for $N \ge 145$. So for $N \ge 146$
 $$\frac{L(N)}{L(N-1)} = \frac{(N-100)(N-60)}{(N - 145)\,N} .$$
 This is at least $1$ exactly if $N^2 - 160N + 6000 \ge N^2 - 145N$, that is, $N \le 400$. So $L$ rises up to $399$, has the same value at $400$, and then falls. The quarter with the mark agrees with $100$ out of $400$.
 
@@ -590,7 +590,7 @@ If you put everything into it, the first $0$ ruins you. Do not put in everything
 +++ Ours
 Begin with $1$. Each time put half of your fortune into shares. If the number $x$ comes, the fortune is multiplied by $\frac{1 + x}2$. If the claim is true, the mean of this factor is at most $1$, so the game is fair or worse than fair. The proof about fortunes in fair games works for this as well. So the chance that the fortune ever reaches $20$ is at most $\frac1{20}$.
 
-For the six numbers the factors are $2.5,\ 0.5,\ 2,\ 3,\ 1.5,\ 3.5$, with the product $39.4$. After the fifth it was $11.25$, and the sixth decides. You may reject the claim. And no assumption was made about the shape of the laws.
+For the six numbers the factors are $2.5,\ 0.5,\ 2,\ 3,\ 1.5,\ 3.5$, with a product of about $39.4$. After the fifth it was $11.25$, and the sixth decides. You may reject the claim. And no assumption was made about the shape of the laws.
 :::
 
 ## Still open

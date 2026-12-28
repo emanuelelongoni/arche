@@ -129,13 +129,13 @@ Prove it. For which errors is the bound reached? What does this give for one ech
 +++ Ours
 The error of $u_n$ is $h_ne_0 + h_{n-1}e_1 + \dots + h_0e_n$, if $e$ is the error of $v$. As $|e_j| \le \varepsilon$, this is at most the given sum. It is reached if $e_j$ is $\varepsilon$ with the sign of $h_{n-j}$.
 
-For one echo $|h_j| = c^j$. If $c < 1$, the error is always less than $\frac\varepsilon{1 - c}$. For $c = 1$ it may grow like $n\varepsilon$, and for $c > 1$ it may grow like $c^n$.
+For one echo $|h_j| = c^j$. If $c < 1$, the error is never more than $\frac\varepsilon{1 - c}$. For $c = 1$ it may grow like $n\varepsilon$, and for $c > 1$ it may grow like $c^n$.
 :::
 
 So an echo that is weaker than the voice can be taken away, and one that is louder cannot? Not so fast.
 
 :::try backwards
-Let $c > 1$, and let the voice be over at some time, so that $u_n = 0$ from some $N$ on. Find a way to calculate $u$ in which errors stay below $\frac\varepsilon{c - 1}$.
+Let $c > 1$, and let the voice be over at some time, so that $u_n = 0$ from some $N$ on. Find a way to calculate $u$ in which errors never exceed $\frac\varepsilon{c - 1}$.
 +++ A hint
 If the echo is louder than the voice, treat the echo as the voice.
 +++ Ours
@@ -576,9 +576,9 @@ So a room on a circle need not be undone even in principle, and one learns less 
 :::try pill
 **A pill every eight hours.** After one pill the blood contains $k(t)$ of a drug at the time $t$, and $\int_0^\infty k(t)\,dt = A$ is finite. Suppose that the body has no clock and that doses add up. Now a pill is taken every $\tau$ hours for a long time. What is the mean amount in the blood in the long run? You know nothing else about $k$, only that $k \ge 0$.
 +++ A hint
-After a long time the blood contains $k(t) + k(t + \tau) + k(t + 2\tau) + \dots$, if the last pill was taken the time $t$ ago.
+Think of the pills as having been taken for ever. Then the blood contains $k(t) + k(t + \tau) + k(t + 2\tau) + \dots$, if the last pill was taken the time $t$ ago. (For exceptional $t$ this sum may be infinite, but these $t$ have no weight in a mean.)
 +++ Ours
-Take the mean over $0 \le t \le \tau$. The integral of $k(t + n\tau)$ over this interval is the integral of $k$ from $n\tau$ to $(n + 1)\tau$. So all these intervals fit together, and the mean is $\frac A\tau$. One needs only the area under the curve of a single pill. If one takes half a pill twice as often, the mean is the same, and only the ups and downs are smaller.
+Take the mean over $0 \le t \le \tau$. The integral of $k(t + n\tau)$ over this interval is the integral of $k$ from $n\tau$ to $(n + 1)\tau$. So all these intervals fit together, and the mean is $\frac A\tau$. One needs only the area under the curve of a single pill. If one takes half a pill twice as often, the mean is the same. The ups and downs never become larger by this, and as a rule they become smaller.
 :::
 
 :::try dice

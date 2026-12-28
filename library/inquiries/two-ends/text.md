@@ -268,7 +268,7 @@ The two angles are multiples of $\pi$ at the same places. And the sine is at mos
 +++ Ours
 With $z = \frac u{pu'}$ we have $(cz)' = \frac cp + c\lambda wz^2 + \frac{c'}c\,cz$. As $cz = \tan\varphi$, multiply by $\cos^2\varphi$. Because $\frac cp = \frac{\lambda w}c = \omega\sqrt{\frac wp}$, the first two terms give $\omega\sqrt{\frac wp}\,(\cos^2\varphi + \sin^2\varphi)$, and the last gives $\frac{c'}c\sin\varphi\cos\varphi$ with $\frac{c'}c = \frac{(pw)'}{2pw}$. (Where $u' = 0$, the formula holds by continuity.)
 
-At the $n$-th tone $\varphi$ grows from $0$ to $n\pi$. Let $T = \int_0^1\sqrt{\frac wp}\,dx$. Then $\omega_nT$ differs from $n\pi$ by at most $D = \int_0^1\frac{|(pw)'|}{4pw}\,dx$, *for all $n$ with the same $D$*. So $\frac{\omega_n}n$ tends to $\frac\pi T$.
+At the $n$-th tone $\varphi$ goes from $0$ to $n\pi$, for it gains $\pi$ from each still point to the next. (In between it may turn back for a while.) Let $T = \int_0^1\sqrt{\frac wp}\,dx$. Then $\omega_nT$ differs from $n\pi$ by at most $D = \int_0^1\frac{|(pw)'|}{4pw}\,dx$, *for all $n$ with the same $D$*. So $\frac{\omega_n}n$ tends to $\frac\pi T$.
 :::
 
 A wave runs along the rope with the speed $\sqrt{\frac pw}$, so $T$ is the time that it needs from one end to the other. *High tones feel hardly anything of the rope but this time.* For the rope in the stairwell $T = \int_0^1\frac{dx}{\sqrt{1/7 + x}} = 1.382$, and $\frac\pi T = 2.273$. The fourth rhythm divided by $4$ is already $2.271$.
@@ -555,7 +555,7 @@ From $(x^2\,ax^{a-1})' = a(a+1)x^a$ we get $a(a+1) = -\lambda$, so $a = -\frac12
 For $\lambda > \frac14$ let $\kappa = \sqrt{\lambda - \frac14}$. The shape with $u(1) = 0$ is $x^{-1/2}\sin(\kappa\ln x)$ up to a factor. Towards $0$ it swings to and fro infinitely often, wider and wider. For $\lambda = \frac14$ it is $x^{-1/2}\ln x$. For $\lambda < \frac14$ it is $x^{a_1} - x^{a_2}$ with $a_2 < -\frac12$, and it is not bounded either. So there is no bounded shape for any $\lambda$.
 :::
 
-*This rope has no tone at all.* At its lower end both solutions are bad, and so the end leaves no shape that could meet the hand at the top. One can see the reason in the time that a wave needs. Along this rope it runs with the speed $\sqrt{\frac pw} = x$, and to the end it would need the time $\int_0^1\frac{dx}x$, which is infinite. For the chain it is $\int_0^1\frac{dx}{\sqrt x} = 2$. A tone is a wave that runs to both ends and meets itself again. Here it never comes back from the lower end.
+*This rope has no tone at all.* No shape that is held at the top stays bounded at the lower end. One can see the reason in the time that a wave needs. Along this rope it runs with the speed $\sqrt{\frac pw} = x$, and to the end it would need the time $\int_0^1\frac{dx}x$, which is infinite. For the chain it is $\int_0^1\frac{dx}{\sqrt x} = 2$. A tone is a wave that runs to both ends and meets itself again. Here it never comes back from the lower end.
 
 The pushes know this too. For a push at $s$ the shape that is bounded at the bottom is $\frac1s - 1$ up to $s$, so $G(s, s) = \frac1s - 1$, and the mean over all places is infinite.
 
@@ -586,13 +586,13 @@ For a push at $s$ the shape is $1 - s$ up to $s$ and $1 - x$ after it. So $G(s, 
 :::
 
 :::try silent
-**The place that stays at rest.** A rope with $p$ and $w$ as in the law on the tones is pushed at $s$ in a rhythm that is not one of its tones. Somewhere below, at $x < s$, a lamp hangs on the rope and shall not move. For which rhythms does this happen? Why does it not matter where exactly above the lamp one pushes?
+**The place that stays at rest.** A rope with $p$ and $w$ as in the law on the tones is pushed at $s$ in a rhythm that is not one of its tones. Somewhere below, at $x < s$, a lamp hangs on the rope and shall not move. For which rhythms does this happen? Which of them do not depend on the place above the lamp where one pushes?
 +++ A hint
 Below the push the shape is a multiple of the one that fits the lower end.
 +++ Ours
 Below $s$ the shape is $k\,u_2(s)\,u_1$, where $u_1$ fits the lower end for this rhythm. If $u_2(s) \neq 0$, the lamp rests exactly if $u_1(x) = 0$. This means that $\lambda$ is a tone of the *piece of the rope below the lamp*, held at both ends. The place $s$ does not occur in this condition.
 
-If $u_2(s) = 0$, then everything below $s$ is at rest. In this case $\lambda$ is a tone of the piece above $s$.
+If $u_2(s) = 0$, then everything below $s$ is at rest. In this case $\lambda$ is a tone of the piece above $s$, and this does depend on the place of the push.
 :::
 
 :::try thicker
@@ -636,7 +636,7 @@ In some rhythms the two shapes are one and the same. Then the rope needs no push
 
 From this alone it follows that every shape is a mixture of tones. So already a push at rest contains all of them. If one pushes at every place and takes the mean of how far it gives way, one gets the sum of the reciprocals of all tones, for a string Euler's sum, and for a hanging chain just its length.
 
-All this needs ends that leave exactly one shape. If the pull dies away too fast, like $x^2$, both solutions are bad, a wave never comes back, and there is no tone.
+All this needs ends that leave exactly one shape. If the pull dies away too fast, like $x^2$, a wave never comes back, no shape that is held at one end stays bounded at the other, and there is no tone.
 :::
 
 :::found

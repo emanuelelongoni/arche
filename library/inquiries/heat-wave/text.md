@@ -485,7 +485,7 @@ How do $\theta$, $\alpha$ and $\alpha'$ belong together? An angle on the rim is 
 +++ Another hint
 The angle at which one sees a fixed direction from the point $a$ is $\arctan\frac{y - a_2}{x - a_1}$, up to a constant. Is this function at rest?
 +++ Ours
-Let $a$ and $b$ be the ends of the hot arc and $a'$ and $b'$ those of the shadow. In the triangle $a$, $z$, $b'$ the angles at $b'$ and at $a$ sit on the rim, and they are $\frac\alpha2$ and $\frac{\alpha'}2$. The angle $\theta$ is the outer angle at $z$, so it is their sum. (If $\theta$ is larger than $\pi$, do this for the cold arc and its shadow, which are the rest of the rim.) So $\theta = \frac{\alpha + \alpha'}2$, and therefore $\frac{\alpha'}{2\pi} = \frac{2\theta - \alpha}{2\pi}$.
+Let $a$ and $b$ be the ends of the hot arc and $a'$ and $b'$ those of the shadow. In the triangle $a$, $z$, $b'$ the angles at $b'$ and at $a$ sit on the rim, and they are $\frac\alpha2$ and $\frac{\alpha'}2$. The angle $\theta$ is the outer angle at $z$, so it is their sum. (If $\theta$ is larger than $\pi$, do this for the cold arc and its shadow, which are the rest of the rim. If $\theta = \pi$, then $z$ lies on the line from $a$ to $b$. So $a' = b$ and $b' = a$, and the two arcs together are the whole rim: $\alpha + \alpha' = 2\pi$.) So $\theta = \frac{\alpha + \alpha'}2$, and therefore $\frac{\alpha'}{2\pi} = \frac{2\theta - \alpha}{2\pi}$.
 
 The function $\arctan\frac yx$ has the derivatives $-\frac y{x^2 + y^2}$ and $\frac x{x^2 + y^2}$. The second derivatives are $\frac{2xy}{(x^2 + y^2)^2}$ and $-\frac{2xy}{(x^2 + y^2)^2}$, so $\Delta$ gives $0$. The angle $\theta$ is a difference of two such functions, and so it is at rest, and so is the length of the shadow.
 

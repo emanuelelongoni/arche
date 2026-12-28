@@ -26,7 +26,7 @@ theorem inverse {n : ℕ} (A : Matrix (Fin (n+1)) (Fin (n+1)) R)
         A.charpoly_monic.leadingCoeff
     rw [aeval_eq_sum_range' (n := n+1) (by
       rw [natDegree_divX_eq_natDegree_tsub_one, charpoly_natDegree_eq_dim, Fintype.card_fin]
-      omega), Finset.sum_range_succ, add_comm]
+      omega), Finset.sum_range_succ, add_comm (∑ i ∈ Finset.range n, A.charpoly.divX.coeff i • A^i)]
     simp only [coeff_divX, hc, one_smul]
   have cancel (D : Matrix (Fin (n+1)) (Fin (n+1)) R)
       (hd : D + algebraMap R _ (A.charpoly.coeff 0) = 0) :
@@ -51,7 +51,7 @@ theorem inverse {n : ℕ} (A : Matrix (Fin (n+1)) (Fin (n+1)) R)
   change D * B = B * D
   calc
     D * B = B * (A * D) * B := by rw [← mul_assoc, left, one_mul]
-    _ = B * D := by rw [← hd.eq, mul_assoc B D A, mul_assoc, right, mul_one]
+    _ = B * D := by rw [← hd.eq, ← mul_assoc B D A, mul_assoc, right, mul_one]
 
 theorem ringElements {S : Type*} [CommRing S] [Algebra R S] (b : S)
     (M : Submodule R S) (fg : M.FG) (one : (1 : S) ∈ M)

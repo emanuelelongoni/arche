@@ -38,7 +38,7 @@ variable [NeZero m]
 theorem model_realizes (t : Choice m) : Realizes (Pair.a (rule t)) (Pair.b (rule t)) t := by
   refine ⟨Pair.a_order _, orderOf_eq_prime ?_ ?_, Pair.conjugate _⟩
   · rw [Pair.square]
-    simp [rule]
+    rw [show (rule t).c = 0 by rfl, ZMod.val_zero, pow_zero]
   · intro h
     apply Pair.outside (rule t)
     rw [h]
@@ -68,5 +68,78 @@ theorem realizes [Finite G] (size : Nat.card G = 2 * m)
     rw [ZMod.val_zero, pow_zero, ← hb, pow_orderOf_eq_one]
   exact ⟨⟨n, (necessary a b n 0 ha hc hs).1⟩, a, b, ha, hb, hc⟩
 
-#check Fintype.card_subtype
-#check Finite.equivFinOfCardEq
+variable {a b x y : G} {t s : Choice m}
+
+theorem Realizes.index (h : Realizes a b t) (size : Nat.card G = 2 * m) :
+    (Subgroup.zpowers a).index = 2 := by
+  have he := (Subgroup.zpowers a).index_mul_card
+  rw [Nat.card_zpowers, h.1, size] at he
+  exact Nat.eq_of_mul_eq_mul_right (NeZero.pos m) he
+
+omit [NeZero m] in
+theorem outside (odd : Odd m) (ha : orderOf a = m) (hb : orderOf b = 2) :
+    b ∉ Subgroup.zpowers a := by
+  intro h
+  have hd := orderOf_dvd_of_mem_zpowers h
+  rw [ha, hb] at hd
+  obtain ⟨k, hk⟩ := odd
+  omega
+
+/-- On the cyclic half, all elements of the other half act by the same power. -/
+theorem Realizes.unique [Finite G] (h : Realizes a b t) (k : Realizes x y s)
+    (size : Nat.card G = 2 * m) (odd : Odd m) : t = s := by
+  have hi := h.index size
+  have hx : x ∈ Subgroup.zpowers a := by
+    obtain ⟨n, hn⟩ := odd
+    have e : x = (x ^ (n + 1)) ^ 2 := by
+      rw [← pow_mul, show (n + 1) * 2 = m + 1 by omega, pow_succ,
+        ← k.1, pow_orderOf_eq_one, one_mul]
+    rw [e]
+    exact Subgroup.sq_mem_of_index_two hi _
+  have hy : y * b⁻¹ ∈ Subgroup.zpowers a := by
+    rw [Subgroup.mul_mem_iff_of_index_two hi, Subgroup.inv_mem_iff]
+    exact iff_of_false (outside odd h.1 k.2.1) (outside odd h.1 h.2.1)
+  rw [← mem_powers_iff_mem_zpowers, Submonoid.mem_powers_iff] at hx hy
+  obtain ⟨n, hn⟩ := hx
+  obtain ⟨l, hl⟩ := hy
+  have hc : x ^ t.val.val = x ^ s.val.val := by
+    rw [← k.2.2, ← hn, show y = a ^ l * b by rw [hl, inv_mul_cancel_right]]
+    rw [mul_inv_rev, mul_assoc (a ^ l) b, ← mul_assoc _ _ (b⁻¹ * _), mul_assoc,
+        mul_assoc b, ← mul_assoc _ b⁻¹]
+    simp only [← conj_pow, h.2.2, ← pow_mul]
+    group
+  rw [pow_eq_pow_iff_modEq, k.1, ← ZMod.natCast_eq_natCast_iff,
+      ZMod.natCast_zmod_val, ZMod.natCast_zmod_val] at hc
+  exact Subtype.ext hc
+
+private def clockPow (a : G) (z : ZMod m) := a ^ z.val
+
+private theorem castPow (ha : orderOf a = m) (n : ℕ) :
+    clockPow a (n : ZMod m) = a ^ n := by
+  rw [clockPow, pow_eq_pow_iff_modEq, ha, ← ZMod.natCast_eq_natCast_iff, ZMod.natCast_zmod_val]
+
+private theorem addPow (ha : orderOf a = m) (z w : ZMod m) :
+    clockPow a (z + w) = clockPow a z * clockPow a w := by
+  rw [clockPow, clockPow, clockPow, ← pow_add, pow_eq_pow_iff_modEq, ha,
+    ← ZMod.natCast_eq_natCast_iff]
+  simp
+
+private theorem move (h : Realizes a b t) (w : ZMod m) :
+    b * clockPow a w = clockPow a (t.val * w) * b := by
+  rw [← mul_inv_eq_iff_eq_mul, clockPow, ← conj_pow, h.2.2, ← pow_mul, clockPow,
+    pow_eq_pow_iff_modEq, h.1, ← ZMod.natCast_eq_natCast_iff]
+  simp
+
+def interpret (a b : G) (p : Model t) : G :=
+  if p.i then clockPow a p.k * b else clockPow a p.k
+
+theorem interpret_mul (h : Realizes a b t) (p q : Model t) :
+    interpret a b (p * q) = interpret a b p * interpret a b q := by
+  have hs : b * b = 1 := by rw [← pow_two, ← h.2.1, pow_orderOf_eq_one]
+  rcases p with ⟨z, i⟩
+  rcases q with ⟨w, j⟩
+  have h₀ : (rule t).c = 0 := rfl
+  have h₁ : (rule t).t = t.val := rfl
+  cases i <;> cases j <;> simp [interpret, Pair.prod, h₀, h₁, addPow h.1, mul_assoc]
+  · rw [move h]
+  · rw [← mul_assoc b, move h, mul_assoc, hs, mul_one]

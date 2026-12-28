@@ -58,6 +58,27 @@ theorem whatCounts {u T : ℝ} {m v : ℝ → ℝ} (f : Flight u T m v)
     rw [div_lt_div_iff₀ pos (by linarith : 0 < m T - tank/2)]
     nlinarith [mul_lt_mul_of_pos_right burn ht]
 
+theorem stages {u T S : ℝ} {m v M V : ℝ → ℝ} (hu : 0 < u)
+    (first : Flight u T m v) (second : Flight u S M V)
+    (start : m 0 = 90) (empty : m T = 30)
+    (drop : M 0 = m T - 12) (noPush : V 0 = v T) (finish : M S = 6) :
+    m 0 / m T = 3 ∧ M 0 = 18 ∧ M 0 / M S = 3 ∧
+    V S - v 0 = u * log 9 ∧
+    ∀ q : ℝ, 0 < q → (V S - v 0 = u * log q ↔ q = 9) := by
+  have a : m 0 / m T = 3 := by rw [start,empty]; norm_num
+  have b : M 0 = 18 := by linarith
+  have c : M 0 / M S = 3 := by rw [b,finish]; norm_num
+  have eq : V S - v 0 = u * log 9 := by
+    rw [show (9:ℝ) = 3*3 by norm_num, log_mul (by norm_num) (by norm_num)]
+    have h := (gain first).2.2
+    have j := (gain second).2.2
+    rw [a] at h
+    rw [c, noPush] at j
+    linarith
+  refine ⟨a,b,c,eq,fun q hq => ?_⟩
+  rw [eq, mul_right_inj' hu.ne']
+  exact ⟨fun h => log_injOn_pos hq (by norm_num : (9:ℝ) ∈ Set.Ioi 0) h.symm,
+    fun h => by rw [h]⟩
 
 end
 end Arche.Lessons.Astra.ClaimsDevPhysForceTwoBodiesThrowTheRoadAway2.Burns

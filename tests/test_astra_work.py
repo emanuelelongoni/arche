@@ -585,3 +585,70 @@ def test_a_review_goes_to_a_pull_request_that_is_open_and_changes_the_text(desk,
     assert w.writers(claim) == 8
     github["pulls"] = []
     assert w.writers(claim) is None
+
+
+def test_a_lane_belongs_to_the_session_that_names_it(desk, github, tmp_path, capsys):
+    for name in ("b", "c"):
+        (desk / f"library/developments/dev.{name}.md").write_text("A reading.\n")
+    (desk / w.NOTES / "plan.json").write_text(json.dumps(
+        {"skip": [], "asked": [], "first": ["reading:dev.a"], "lanes": {"study": ["reading:dev.b", "reading:dev.a"]}}))
+    git(desk, "add", "-A")
+    git(desk, "commit", "-qm", "lanes")
+    git(desk, "push", "-q", "origin", "HEAD:main")
+    report, reply = tmp_path / "r.md", tmp_path / "a.md"
+    report.write_text(f"## {astra.NAME} review\n")
+    reply.write_text("## Opus 5.6 answer\n")
+
+    def next_units(*args):
+        capsys.readouterr()
+        w.main(["next", *args])
+        said = capsys.readouterr().out
+        return [u for u in ("reading:dev.a", "drills:dev.a", "reading:dev.b", "reading:dev.c") if f"{u}\n" in said]
+
+    assert next_units("review") == ["reading:dev.c"]
+    assert next_units("review") == []  # what is left is kept for the lane, also the drills and what the plan puts first
+    assert next_units("--lane", "study") == ["reading:dev.b"]
+    name = next(c["name"] for c in w.board() if c["units"] == ["reading:dev.b"])
+    w.main(["post", name, "--report", str(report)])
+    w.main(["answer", name, "--report", str(reply)])
+    assert next_units("review") == []
+    assert next_units("--lane", "study") == ["reading:dev.b"]  # the answer to its report, before new work
+    w.main(["post", name, "--report", str(report)])
+    w.main(["answer", name, "--report", str(reply)])
+    assert next_units("--lane", "study") == ["reading:dev.b"]
+    w.main(["post", name, "--report", str(report), "--settled"])
+    assert next_units("--lane", "study") == ["reading:dev.a", "drills:dev.a"]
+    assert next_units("--lane", "study") == []
+    with pytest.raises(SystemExit, match="no lane other"):
+        w.main(["next", "--lane", "other"])
+
+
+def test_an_answer_that_its_lane_leaves_lying_goes_to_any_session(desk, github):
+    claim = {"name": "N1", "kind": "review", "units": ["reading:dev.a"], "state": "done", "turn": w.ASTRA, "lane": "study",
+             "at": w.now().isoformat(), "comment": 1}
+    todo = {"asked": [], "lanes": {"study": ["reading:dev.a"]}}
+    library, records = w.Library(), ([], set(), [])
+    assert w.choose("review", [claim], library, todo, records) is None
+    claim["at"] = (w.now() - datetime.timedelta(hours=w.STALE + 1)).isoformat()
+    assert w.choose("review", [claim], library, todo, records)["name"] == "N1"
+
+
+def test_kinds_that_are_certified_here_stay_out_unless_a_pull_request_brings_them(desk, github):
+    git(desk, "checkout", "-q", "-b", "claude/one", "origin/main")
+    (desk / "library/atoms/c/grp.n.s.yaml").write_text(proof("grp.n.s", "grp.n", "04-four").replace("kind: proof", "kind: solution"))
+    git(desk, "add", "library")
+    git(desk, "commit", "-qm", "one")
+    git(desk, "push", "-q", "origin", "claude/one")
+    git(desk, "checkout", "-q", "main")
+    (desk / "library/atoms/c/grp.a.s.yaml").write_text(proof("grp.a.s", "grp.a", "01-one").replace("kind: proof", "kind: solution"))
+    git(desk, "add", "library")
+    git(desk, "commit", "-qm", "merged")
+    git(desk, "push", "-q", "origin", "main", f"main:{astra.AHEAD.removeprefix('origin/')}")
+    github["pulls"] = [{"number": 7, "id": 0, "draft": False, "base": {"ref": "main"},
+                        "head": {"ref": "claude/one", "repo": {"full_name": astra.REPO}}}]
+
+    def units(**more):
+        return {unit for _, _, _, unit, *_ in w.uncertified(w.Library(**more), set(), {})}
+
+    assert units() - units(here=["solution"]) == {"atom:grp.a.s"}
+    assert {"atom:grp.n.s", "atom:grp.a.p"} <= units(here=["solution"])

@@ -2,6 +2,7 @@
 """Batches for GPT-6.3 Astra in Codex: Lean certificates and reviews, in sessions that work side by side.
 
     python3 tools/astra_work.py next [certify|review] [--wait]  take the next piece of work, and say what it is
+    python3 tools/astra_work.py next --lane LANE [--wait]      the same for a session that reads only one list of the plan
     python3 tools/astra_work.py save NAME [-m MESSAGE]         push the certificates so far, and keep the claim
     python3 tools/astra_work.py finish NAME --report FILE      check the certificates, push them, open the pull request
     python3 tools/astra_work.py post NAME --report FILE        hand in a review
@@ -12,7 +13,7 @@
 Nothing keeps a list of the work by hand. To certify are the atoms without a `lean:` block, and the drills and claims of
 pages with `status: open`; to review is the queue of tools/astra.py. The newest text counts: open pull requests that are
 not drafts, then branch AHEAD, then main. docs/agents/astra-batch/plan.json holds the few pieces that no program can
-find, and the pull requests to pass over.
+find, the pull requests to pass over, and under `lanes` the lists of texts that are kept for one session each.
 
 A claim is a comment on issue BOARD. The earliest comment that names a piece holds it. A claim that was not renewed
 for STALE hours (a session ended, or hit its usage limit) no longer counts, and the next session goes on from its branch.
@@ -148,7 +149,8 @@ def waiting(skip):
 class Library:
     """The newest text: open pull requests, then the integration branch, then main."""
 
-    def __init__(self, skip=(), last=(), kept=(), soon=()):
+    def __init__(self, skip=(), last=(), kept=(), soon=(), here=()):
+        self.here = tuple(here)  # kinds of merged atoms that sessions here certify, so that Astra leaves them
         self.last = last  # pull requests whose certificates let those of the others go first
         self.kept = tuple(kept)  # beginnings of the names of texts that the owner judges, before and after their merge
         self.main = astra.Tree("origin/main")
@@ -201,7 +203,8 @@ def uncertified(library, busy, dealt):
     pulls = sorted(library.pulls, key=lambda p: p[0] in library.last)
     places = [(i, tree, branch, [u[5:] for u in units if u.startswith("atom:")], PROVED + ["example"])
               for i, (_, branch, tree, units) in enumerate(pulls)]
-    places.append((len(places), library.base, base_branch, sorted(library.base.atoms), PROVED))
+    places.append((len(places), library.base, base_branch, sorted(library.base.atoms),
+                   [k for k in PROVED if k not in library.here]))
     users = defaultdict(int)
     sure = set()  # statements that have a certificate, their own or that of a proof
     for name in library.base.atoms:
@@ -317,9 +320,14 @@ def unread(tree, units, records):
     return [u for u in left if u not in set(kept)], [u for u in kept if not u.startswith("atom:")]
 
 
-def to_review(library, claims, records, only=None):
+def with_drills(units):
+    """A reading or page brings its drills, also where a list names it alone."""
+    return [v for u in units for v in (u, "drills:" + u.split(":", 1)[1]) if v == u or u.startswith(("reading:", "page:"))]
+
+
+def to_review(library, claims, records, only=None, without=()):
     """The next text to read; with `only`, the first of these units that Astra has not read, in their order."""
-    busy = {u for c in claims if holds(c, claims) for u in c["units"]}
+    busy = {u for c in claims if holds(c, claims) for u in c["units"]} | set(without)
     read, wanted, _ = records
     changed, kept = [], []  # (unit, tree), the most important first
     for _, _, tree, units in library.pulls:
@@ -336,9 +344,7 @@ def to_review(library, claims, records, only=None):
         first.setdefault(u, t)
     todo = {u: t for u, t in first.items() if u not in busy and library.offers(u)}
     if only is not None:
-        # a reading or page brings its drills, also where the list names it alone
-        only = [v for u in only for v in (u, "drills:" + u.split(":", 1)[1]) if v == u or u.startswith(("reading:", "page:"))]
-        todo = {u: todo[u] for u in only if u in todo}
+        todo = {u: todo[u] for u in with_drills(only) if u in todo}
     if not todo:
         return None
     unit, tree = next(iter(todo.items()))
@@ -371,28 +377,40 @@ def by_hand(asked, claims):
     return None
 
 
-def choose(kind, claims, library, todo, records):
+def choose(kind, claims, library, todo, records, lane=None):
     """The next piece: answers first, then what a session left behind, what was asked for by hand, and new work.
 
-    New work is of the kind that was given out less often lately.
+    New work is of the kind that was given out less often lately. A session with a lane gets the texts of that list and the
+    answers to its reports, and nothing else. The other sessions get neither, but for an answer that the lane has left
+    lying for STALE hours.
     """
-    mine = [c for c in claims if kind in (None, c["kind"]) and not followed(c, claims)]
+    lanes = todo.get("lanes", {})
+
+    def ours(claim):
+        theirs = claim.get("lane") if claim.get("lane") in lanes else None
+        return theirs == lane or (lane is None and age(claim) >= STALE)
+
+    mine = [c for c in claims if kind in (None, c["kind"]) and not followed(c, claims) and ours(c)]
     for c in mine:
         if c["state"] == "done" and c.get("turn") == ASTRA:
             return again(c, round=c.get("round", 1) + 1)
     for c in mine:
         if c["state"] == "working" and not holds(c, claims) and (c["kind"] == "certify" or c.get("round", 1) > 1):
             return again(c)
+    if lane:
+        found = to_review(library, claims, records, lanes[lane])
+        return found and {**found, "lane": lane}
+    kept = {u for units in lanes.values() for u in with_drills(units)}
     asked = by_hand(todo["asked"], claims) if kind != "review" else None
     if asked:
         return asked
-    urgent = to_review(library, claims, records, todo.get("first", [])) if kind != "certify" else None
+    urgent = to_review(library, claims, records, todo.get("first", []), kept) if kind != "certify" else None
     if urgent:
         return urgent
     lately = [c["kind"] for c in claims if c["state"] != "back" and age(c) < WEEK]
     order = [kind] if kind else sorted(["certify", "review"], key=lately.count)
     for k in order:
-        found = to_certify(library, claims) if k == "certify" else to_review(library, claims, records)
+        found = to_certify(library, claims) if k == "certify" else to_review(library, claims, records, without=kept)
         if found:
             return found
     return None
@@ -519,8 +537,12 @@ def note_same(library, read, _, same):
     return count
 
 
-def next_piece(kind, wait):
+def next_piece(kind, wait, lane=None):
     refresh()
+    todo = plan()
+    if lane and lane not in todo.get("lanes", {}):
+        sys.exit(f"astra: the plan has no lane {lane}; it has {', '.join(todo.get('lanes', {})) or 'none'}")
+    kind = "review" if lane else kind  # a lane is a list of texts to read
     refused = may_push() if kind != "review" else ""
     if refused:  # certificates could not be handed in, reviews can
         print(f"GitHub does not let this session push, so it gets reviews only. Tell the owner, with these words:\n{refused}\n")
@@ -529,15 +551,15 @@ def next_piece(kind, wait):
         kind = "review"
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
-    todo = plan()
-    library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []), todo.get("pulls_first", []))
+    library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []), todo.get("pulls_first", []),
+                      todo.get("certified_here", []))
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
         records = astra.ledger()
         if note_same(library, *records):
             records = astra.ledger()
-        return choose(kind, claims, library, todo, records)
+        return choose(kind, claims, library, todo, records, lane)
 
     for _ in range(6):
         claim = pick()
@@ -630,7 +652,7 @@ def writers(claim):
 
 def say(claim, turn, text):
     """Put a comment where this piece is discussed, begun by the line that says whose turn it is."""
-    claim.update(state="done", turn=turn)
+    claim.update(state="done", turn=turn, at=now().isoformat(timespec="seconds"))  # it waits from now on
     if claim["kind"] == "review" and claim.get("place", astra.LEDGER) != astra.LEDGER:
         claim["place"] = writers(claim) or astra.LEDGER  # nobody reads a pull request that is closed
     place = claim.setdefault("place", astra.LEDGER if claim["kind"] == "review" else BOARD)
@@ -702,7 +724,8 @@ def show_board():
     claims, records = board(), astra.ledger()
     read, wanted, _ = records
     todo = plan()
-    library = Library(todo["skip"], kept=todo.get("judged_by_owner", []), soon=todo.get("pulls_first", []))
+    library = Library(todo["skip"], kept=todo.get("judged_by_owner", []), soon=todo.get("pulls_first", []),
+                      here=todo.get("certified_here", []))
     for c in claims:
         state = c["state"]
         if state == "working":
@@ -724,6 +747,8 @@ def show_board():
         proofs[place] += waits and kind >= 0
         counts["in pull requests" if waits else "files of claims" if kind < 0 else f"of kind {PROVED[kind]}"] += 1
     print("to certify: " + ", ".join(f"{n} {k}" for k, n in counts.items()))
+    if library.here:
+        print(f"certified here and not by Astra: merged atoms of kind {', '.join(library.here)}")
     lines, total = [], 0
     for place, (number, branch, tree, units) in enumerate(library.pulls):
         new, old = unread(tree, units, records)
@@ -739,6 +764,12 @@ def show_board():
     merged = [r for r in astra.queue(*astra.present("origin/main", astra.AHEAD), read, wanted) if library.offers(r[0])]
     print(f"to review: {len(merged)} units, "
           f"and {total} that pull requests change")
+    for lane, units in todo.get("lanes", {}).items():
+        mine = {r[0] for r in merged}
+        for _, _, tree, changed in library.pulls:
+            mine -= set(changed)
+            mine |= set().union(*unread(tree, changed, records))
+        print(f"lane {lane}: {sum(u in mine for u in units)} of its {len(units)} texts to read")
     print("what each open pull request waits for:", *lines, sep="\n")
 
 
@@ -748,6 +779,7 @@ def main(argv=None):
     p = sub.add_parser("next")
     p.add_argument("kind", nargs="?", choices=("certify", "review"))
     p.add_argument("--wait", action="store_true", help="if nothing is left, look again for 45 minutes")
+    p.add_argument("--lane", help="only the texts that the plan keeps under this name, for one session")
     sub.add_parser("board")
     for name in ("save", "finish", "post", "answer", "back"):
         p = sub.add_parser(name)
@@ -764,7 +796,7 @@ def main(argv=None):
     args = top.parse_args(argv)
     os.environ["PATH"] = f"{Path.home() / '.elan/bin'}{os.pathsep}{os.environ['PATH']}"
     if args.command == "next":
-        return next_piece(args.kind, args.wait)
+        return next_piece(args.kind, args.wait, args.lane)
     if args.command == "board":
         show_board()
         return 0

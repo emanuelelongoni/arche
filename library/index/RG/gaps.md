@@ -74,7 +74,7 @@ Each row is one small obligation. It closes every unit it names.
 | [Argument, only transpositions](chapter-11.md#RG.n11.only-transpositions) (ch. 11) | proof | [`grp.permutations.an-simple.proof-cases-on-cycle-type-down-to-a-3-cycle`](../../atoms/permutations/grp.permutations.an-simple.proof-cases-on-cycle-type-down-to-a-3-cycle.yaml) (proof) |
 | [Result 11.20, simple](chapter-11.md#RG.t11.20.simple) (ch. 11) | proof | [`grp.permutations.an-simple.proof-cases-on-cycle-type-down-to-a-3-cycle`](../../atoms/permutations/grp.permutations.an-simple.proof-cases-on-cycle-type-down-to-a-3-cycle.yaml) (proof) |
 | [Exercise 11.1](chapter-11.md#RG.x11.1) (ch. 11) | answer | none |
-| [Exercise 11.8(b)](chapter-11.md#RG.x11.8.b) (ch. 11) | answer | [`x.grp.zoo.alternating-group-a4.04.solution`](../../atoms/zoo/x.grp.zoo.alternating-group-a4.04.solution.yaml) (solution) |
+| [Exercise 11.8(b)](chapter-11.md#RG.x11.8.b) (ch. 11) | answer | [`x.grp.zoo.alternating-group-a4.04.solution`](../../atoms/zoo/x.grp.zoo.alternating-group-a4.04.solution.yaml) (solution, Lean) |
 | [Exercise 11.13](chapter-11.md#RG.x11.13) (ch. 11) | answer | [`x.grp.permutations.generators-of-sn.18.solution`](../../atoms/permutations/x.grp.permutations.generators-of-sn.18.solution.yaml) (solution) |
 | [Exercise 11.19](chapter-11.md#RG.x11.19) (ch. 11) | answer | [`x.grp.permutations.generators-of-sn.17.solution`](../../atoms/permutations/x.grp.permutations.generators-of-sn.17.solution.yaml) (solution) |
 | [Exercise 12.1](chapter-12.md#RG.x12.1) (ch. 12) | answer | [`grp.actions.orbits-partition.proof-check-equivalence`](../../atoms/actions/grp.actions.orbits-partition.proof-check-equivalence.yaml) (proof, Lean) |

@@ -57,3 +57,14 @@
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: 'The end of the problem "Colour the plane"'
+  claim: >-
+    For every map from the Euclidean plane to a set with five elements there are two points with the distance 1 and the same value.
+  lean:
+    path: library/evidence/outside-lean/EuclideanFiveColor.lean
+    declaration: OAI.EuclideanFiveColor.no_proper_five_coloring
+    scope: "The whole claim, for every map, with no condition on the sets of one colour. The plane is that of the complex numbers with the usual distance. The proof is not ours: it belongs to openai/math, and was checked as it stands there, from nothing, by five kernels on 28 December 2026. That seven colours are enough is not part of it; the reading quotes this."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: OpenAI (openai/math, module OAI.Geometry.PlaneColoring.Five); the statement read against the claim by Opus 5.6

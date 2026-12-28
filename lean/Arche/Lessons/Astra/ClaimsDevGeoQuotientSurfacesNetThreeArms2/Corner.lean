@@ -43,7 +43,7 @@ theorem notInverse :
   · intro j s t _
     exact mul_div_mul_left _ _ (pow_ne_zero _ hn)
   · intro s t
-    rw [mul_pow, div_eq_mul_inv, mul_inv, div_eq_mul_inv, inv_pow]
+    rw [mul_pow, div_eq_mul_inv, mul_inv, div_eq_mul_inv, ← inv_pow]
     have h : η * η⁻¹ = 1 := mul_inv_cancel₀ hn
     linear_combination s * η⁻¹ * (t^2)⁻¹ * h
   · intro h

@@ -18,10 +18,9 @@ const rung = (k: number) => ["1", "x", "x²/2", "x³/6", "x⁴/24", "x⁵/120"][
 
 function Ladder({ w }: { w: Letter[] }) {
   const { i, j } = reduce(w);
-  const lost = RUNGS.filter((k) => climb(w, k) === null);
   return (
     <Up>
-      <svg viewBox="0 0 640 210" className="art" role="img" aria-label={RUNGS.map((k) => `rung ${k} goes to ${climb(w, k) ?? "0"}`).join(", ")}>
+      <svg viewBox="0 0 640 210" className="art" role="img" aria-label={RUNGS.map((k) => `rung ${k} goes to ${climb(w, k) === null ? "the zero polynomial" : `rung ${climb(w, k)}`}`).join(", ")}>
         {RUNGS.map((k) => {
           const to = climb(w, k);
           const end = to === null ? X(k) : X(to);
@@ -47,7 +46,7 @@ function Ladder({ w }: { w: Letter[] }) {
         })}
       </svg>
       <Say high="6em">
-        <p className="big">{!lost.length ? "Your word loses nothing." : `Your word loses the ${lost.length === 1 ? "constant" : `rungs ${and(lost.map(rung))}`}.`}</p>
+        <p className="big">{!j ? "Your word loses nothing." : `Your word loses the ${j === 1 ? "constant" : j > RUNGS.length ? `${j} lowest rungs` : `rungs ${and(RUNGS.slice(0, j).map(rung))}`}.`}</p>
         <p>
           {i === j ? "Every other rung comes back to its place." : `Every other rung goes ${Math.abs(i - j) === 1 ? "one place" : `${Math.abs(i - j)} places`} ${i > j ? "up" : "down"}.`}{" "}
           {j ? `On its way the word goes down ${j === 1 ? "one step" : `${j} steps`} below the place where it begins, and what falls off the ladder does not come back.` : "On its way it never goes below the place where it begins."}

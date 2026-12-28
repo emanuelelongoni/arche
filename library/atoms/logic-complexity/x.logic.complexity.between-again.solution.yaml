@@ -1,0 +1,53 @@
+id: x.logic.complexity.between-again.solution
+kind: solution
+cluster: logic-complexity
+status: draft
+title: Always one step further down
+gist: Apply the theorem to the problem that it has just produced.
+body: |-
+  *The answer*
+
+  There is no such $E$. There are infinitely many problems of the second kind.
+
+  *The argument*
+
+  *Step 1.* There is no $E$ as described. By [[logic.complexity.np-facts]] (a) every problem in $\mathbf{NP}$ is in $\mathbf{EXP}$, so some machine decides $E$. By [[logic.complexity.between]] with $S=E$ there is $L\in\mathbf{NP}$ with $L\notin\mathbf P$ and $E\not\le L$.
+
+  *Step 2.* There are $L_1,L_2,\ldots$ in $\mathbf{NP}$, none in $\mathbf P$, with $L_{j+1}\le L_j$ and $L_j\not\le L_{j+1}$ for all $j$. Let $L_1$ be NP-complete. It is not in $\mathbf P$, because $\mathbf P\ne\mathbf{NP}$. Get $L_{j+1}$ from $L_j$ by the theorem.
+
+  *Step 3.* If $j<m$, then $L_j\not\le L_m$. Reductions can be composed, so $L_m\le L_{j+1}$. If also $L_j\le L_m$, then $L_j\le L_{j+1}$, a contradiction. So no two of the problems can be reduced to each other in both directions. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+solves: x.logic.complexity.between-again
+requires:
+- atom: logic.complexity.between
+  capability: apply
+  reason: It is applied again to each problem that it gives.
+- atom: logic.complexity.np-facts
+  capability: apply
+  reason: Reductions can be composed, and problems in NP can be decided.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Nothing is lowest
+  output: There is no $E$ as described.
+- id: s2
+  title: An endless descent
+  output: There are $L_1,L_2,\ldots$ in $\mathbf{NP}$, none in $\mathbf P$, with $L_{j+1}\le L_j$ and $L_j\not\le L_{j+1}$
+    for all $j$.
+- id: s3
+  title: All are different
+  output: If $j<m$, then $L_j\not\le L_m$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: P is not NP
+  used_in:
+  - s2
+  note: Without this there is no problem in NP outside P, and the first question has no content.

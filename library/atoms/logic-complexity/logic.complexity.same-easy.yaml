@@ -1,0 +1,29 @@
+id: logic.complexity.same-easy
+kind: statement
+cluster: logic-complexity
+status: draft
+title: A strip of paper imitates a computer
+gist: What a machine with numbered cells does, a machine with tapes does too, and the time grows at most to a fixed power.
+body: |-
+  (a) For each machine with numbered cells there are a constant $C$ and a machine with tapes that gives the same answers, such that the following holds for each word $x$ with $n$ symbols: if the first one stops on $x$ and its run has the time $T$, then the second one stops on $x$ after at most $C(T+n+1)^3$ steps.
+
+  (b) For each machine with tapes there are a constant $C$ and a machine with numbered cells that gives the same answers, such that the following holds: if the first one stops on $x$ after $t$ steps, then the run of the second one on $x$ has at most the time $C(t+1)\log_2(t+n+2)$.
+
+  (c) If a program for a machine with numbered cells contains no multiplication, then there is a constant $C$ such that each run with $T'$ steps on a word with $n$ symbols has at most the time $C(T'+1)(T'+\log_2(n+2))$.
+
+  So $\mathbf P$ is also the set of the problems that machines with numbered cells decide in a time bounded by a polynomial in $n$. And it is the set of the problems that such machines decide without multiplication in a *number of steps* bounded by a polynomial in $n$.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.machine
+  capability: read
+  reason: Know the machines with tapes and the class P.
+- atom: logic.complexity.memory
+  capability: read
+  reason: Know the machines with numbered cells and the time of a run.
+relations:
+- relation: illuminates
+  target: logic.complexity.np
+  reason: Whether a problem is easy does not depend on which of these machines one has in mind.

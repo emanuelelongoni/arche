@@ -1,0 +1,28 @@
+id: comb.corridors.second-cycle
+kind: statement
+cluster: comb-corridors
+status: draft
+title: A Hamilton cycle never comes alone
+gist: If three edges meet at every vertex, each edge lies in an even number of Hamilton cycles, and a walk leads from
+  one to another.
+body: |-
+  Let $G$ be a graph in which every vertex has degree $3$, and let $uv$ be an edge.
+
+  (a) A room has one door if its end is a neighbour of $u$, and two doors otherwise. The rooms with one door correspond to the Hamilton cycles that contain $uv$.
+
+  (b) The walk that begins in a room with one door ends in another room with one door.
+
+  (c) The number of Hamilton cycles that contain $uv$ is even. So if there is one, there is a second one.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: comb.corridors.rooms
+  capability: read
+  reason: Know rooms, doors and walks.
+relations:
+- relation: contrasts-with
+  target: logic.complexity.hamilton-cycle
+  reason: Whether a graph has a Hamilton cycle at all is hard to decide. That a second one exists is certain here as
+    soon as there is a first one.

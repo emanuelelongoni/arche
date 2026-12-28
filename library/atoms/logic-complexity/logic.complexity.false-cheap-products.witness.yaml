@@ -1,0 +1,38 @@
+id: logic.complexity.false-cheap-products.witness
+kind: witness
+cluster: logic-complexity
+status: draft
+title: Square again and again
+gist: Squaring n times takes few steps and gives a number with more than 2^n digits.
+body: |-
+  *The example*
+
+  Let $N$ be the first register. The program has the lines
+
+  1. $A\leftarrow2$,
+  2. $B\leftarrow1$,
+  3. if $N=0$ go to line 7, otherwise go to line 4,
+  4. $A\leftarrow A\cdot A$,
+  5. $N\leftarrow\max(N-B,0)$,
+  6. if $C=0$ go to line 3, otherwise go to line 3,
+  7. accept.
+
+  For a word with $n$ symbols it squares $n$ times and makes $4n+4$ steps. After $j$ squarings $A$ contains $2^{2^j}$. So in the end it contains $2^{2^n}$, a number with $2^n+1$ binary digits. No polynomial in $T+n=5n+4$ is at least $2^n+1$ for all $n$.
+
+  *Where the argument breaks*
+
+  For additions the claim is true: a sum is at most one digit longer than the longer of its two parts. A product can be twice as long, and doubling $n$ times gives $2^n$.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+refutes: logic.complexity.false-cheap-products
+requires:
+- atom: logic.complexity.memory
+  capability: apply
+  reason: Write a program and count its steps.
+parts:
+- id: example
+  title: The example
+- id: breaks
+  title: Where the argument breaks

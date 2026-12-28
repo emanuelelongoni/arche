@@ -1,0 +1,92 @@
+id: comb.corridors.insert.proof
+kind: proof
+cluster: comb-corridors
+status: draft
+title: Look at the three edges that lead into the piece
+gist: Count how many of the three edges between the piece and the rest a path uses, and follow the walk while its end
+  is inside.
+body: |-
+  *The idea*
+
+  Only three edges join the piece with the rest. If the end of a path is outside, the path uses two of them and goes through the piece once. So from far away the piece looks like a vertex. If the end comes into the piece, it moves about there for a while and must come out again. As the piece is exact, there is only one place where it can come out.
+
+  *The argument*
+
+  Call the three edges between the ports and the $l_p$ the *port edges*. If $K$ is a single vertex, then $G'=G$, and the claims hold with $t_p=1$ and $s_p=0$. So let $K$ have more vertices.
+
+  *Step 1.* Part (a) holds. Each time a path or a cycle goes into $K$ or comes out of it, it uses a port edge. A path through all vertices of $G'$ with both ends outside $K$ goes in as often as it comes out, and so does a cycle. They must visit $K$, and there are only three port edges, so they use exactly two of them. So they go into $K$ once, pass all its vertices, and leave. This is a crossing, and there is only one for these two ports. So one gets the path from what it does outside. A path whose end is in $K$ and whose beginning $u$ is outside uses one or three port edges.
+
+  *Step 2.* A door of $G$ from $P$ to $Q$ over $wx$ with $x\ne k$, where neither end is $k$, becomes a door from $P'$ to $Q'$. The vertex after $x$ on $P$ is the end of $Q$, so it is not $k$. So $x$ and this vertex are also neighbours on $P'$, and the same edge comes in and the same edge goes out.
+
+  *Step 3.* Let a door of $G$ lead from $P$ to $Q$ over $wk$. Let $P$ come to $k$ from $l_p$ and go on to $l_q$, and let $r$ be the third port. So $w=l_r$, and the end of $Q$ is $l_q$. Then a walk from $P'$, which begins over the port edge at $r$, leads to $Q'$. Its number of steps $t_p\ge1$ depends only on $K$ and $p$. Let $\mathcal R$ be the set of the rooms of $G'$ whose end lies in $K$, which use all three port edges and which contain the same edges outside $K$ as $P'$. The first door from $P'$ lets the port edge at $r$ come in. The edge that goes out lies in $K$ or is the port edge at $q$. So we come into $\mathcal R$ or to $Q'$. Let $R$ be a room in $\mathcal R$ and $y$ its end. The two edges at $y$ that are not used lie in $K$, because all port edges are used. So $R$ has two doors. Let one of them be over $yx$, and let $x'$ be the vertex after $x$ on $R$. If $x'\in K$, the new room is in $\mathcal R$ again. If $x'\notin K$, then the path leaves $K$ from $x$ to $x'$. So $xx'$ is the port edge at $q$ or at $r$, since on the port edge at $p$ the path comes in. The new room uses the two other port edges and is equal to $P'$ outside $K$. By Step 1 it is $Q'$ if the port edge at $q$ goes out, and $P'$ if the one at $r$ goes out.
+
+  So all doors of the rooms in $\mathcal R$ lead to rooms in $\mathcal R$, to $P'$ or to $Q'$. From $P'$ only one door leads into $\mathcal R\cup\{Q'\}$, the one over the port edge at $r$: after any other door the port edge at $r$ is still not used, but all rooms in $\mathcal R\cup\{Q'\}$ use it. In the same way only the door over the port edge at $q$ leads from $Q'$ into $\mathcal R\cup\{P'\}$. So in $\mathcal R\cup\{P',Q'\}$, with only these doors, each room of $\mathcal R$ has two doors and $P'$ and $Q'$ have one. As in the proof of [[comb.corridors.second-cycle]] the walk from $P'$ ends in another room with one door, and this is $Q'$. What happens in $K$ at each step depends only on the part of the room in $K$ and on the order in which the port edges are passed, so $t_p$ depends only on $K$ and $p$, and perhaps on which of the other two ports is called $q$. If $q$ and $r$ are exchanged, one gets the same walk in the other direction, with the same number of steps.
+
+  *Step 4.* Let the walk in $G$ come to a room $R$ with the end $k$, and go on from there. Let $R$ come to $k$ from $l_q$. Then the walk in $G'$ comes into $K$, makes $s_q\ge0$ steps with its end in $K$, and leaves over the corresponding edge. The number $s_q$ depends only on $K$ and $q$. Let the walk come from the room $P$ over $wx$. So $k$ follows after $x$ on $P$. Hence $x=l_p$ for some port $p$, and $P$ comes to $k$ from $l_p$ and leaves it to $l_q$. In $G'$ the port edge at $p$ goes out. The new room $R_1$ comes from $l_q$ into $K$ and runs through the crossing to its end in the port $p$. The other door of $R$ is over $kl_r$ with the third port $r$, and it must exist, since the walk goes on. Now consider all rooms of $G'$ that agree with $R_1$ outside $K$ and use only the port edge at $q$. Their ends are in $K$. Let $y$ be the end of such a room. If both edges at $y$ that are not used lie in $K$, they give two doors, and these lead to rooms of the same kind, because $K$ is the last part of the path. If one of these edges is a port edge, then $y$ is the port $p$ or $r$, and the part of the room in $K$ is a crossing. There is exactly one such room for $p$, namely $R_1$, and exactly one for $r$, called $R_2$. Each of them has exactly one door to a room of the same kind. So a walk leads from $R_1$ to $R_2$, as in Step 3. In $R_2$ the unused port edge is the one at $r$, and the door over it does outside $K$ what the door over $kl_r$ does in $G$: the vertex after $l_r$ is outside $K$, and it becomes the end.
+
+  *Step 5.* Part (b) holds. The end of a room is never the end of the next one. So no two rooms with the end $k$ follow each other in the walk from $P$ to $Q$. Cut the walk into single steps between rooms whose ends are not $k$ and pairs of steps with a room in between whose end is $k$. Steps 2, 3 and 4 give the walk in $G'$ for each of these pieces. In a pair of steps each of the two edges $wx$ and $kl_r$ counts $1$, and the stay in $K$ counts $s_q$. The pieces fit together, since a walk in $G'$ that comes to a room with its end outside $K$ goes on through the other door, as in $G$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+proves: comb.corridors.insert
+requires:
+- atom: comb.corridors.rooms
+  capability: apply
+  reason: The edge that comes in and the edge that goes out are followed.
+- atom: comb.corridors.second-cycle
+  capability: apply
+  reason: A walk that begins at a room with one door ends at another one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Seen from outside
+  output: Part (a) holds.
+- id: s2
+  title: Doors far from the piece
+  output: A door of $G$ from $P$ to $Q$ over $wx$ with $x\ne k$, where neither end is $k$, becomes a door from $P'$ to
+    $Q'$.
+  after:
+  - s1
+- id: s3
+  title: Passing the piece
+  output: Let a door of $G$ lead from $P$ to $Q$ over $wk$.
+  after:
+  - s1
+- id: s4
+  title: The end comes into the piece
+  output: Let the walk in $G$ come to a room $R$ with the end $k$, and go on from there.
+  after:
+  - s1
+- id: s5
+  title: The whole walk
+  output: Part (b) holds.
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: The piece is exact
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: Only three edges join the piece to the rest
+  used_in:
+  - s1
+  - s3
+- hypothesis: u is not in the piece
+  used_in:
+  - s1
+  - s3
+  - s4
+techniques:
+- atom: tech.replace-a-thing-by-what-it-does
+  citation: Of the piece the rest of the walk feels only through which port it comes out. In this respect it behaves
+    like a vertex.
+  distance: 2
+  span: whole

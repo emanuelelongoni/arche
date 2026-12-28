@@ -1,0 +1,21 @@
+id: prob.sharing.every-rule
+kind: statement
+cluster: prob-sharing
+status: draft
+title: Every rule can be kept
+gist: For any choice of the allowed groups there is a method, with one mask for each member of each smallest allowed
+  group.
+body: |-
+  Let $\Gamma$ be a rule for the finite set $P$ of people. Call an allowed group *smallest* if none of its proper subsets is allowed. Let $S$ be a random variable that takes at least two values, with values in a finite abelian group $G$.
+
+  (a) For each smallest allowed group $A$ choose elements $k^A_p\in G$ for $p\in A$ at random such that $\sum_{p\in A}k^A_p=S$: all these lists are equally likely, and the choices for different $A$ are independent of each other when $S$ is given. Let the share of $p$ consist of all $k^A_p$ with $p\in A$. This is a method for $\Gamma$.
+
+  (b) If $n=|P|$, then each share consists of at most $\binom{n-1}{\lfloor(n-1)/2\rfloor}$ elements of $G$.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: prob.sharing.scheme
+  capability: read
+  reason: Know what a method for a rule has to do.

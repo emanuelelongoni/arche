@@ -1,0 +1,45 @@
+id: logic.complexity.memory
+kind: definition
+cluster: logic-complexity
+status: draft
+title: Machines with numbered cells
+gist: A computer finds a cell of its memory by a number, and a step costs as much as the numbers in it are long.
+body: |-
+  A *machine with numbered cells* has finitely many *registers* $A,B,C,\ldots$ and for each $a\in\mathbb N$ a *cell* $M[a]$. Each register and each cell contains a natural number. The program is a finite list of lines. For any registers $A,B,C$, which may be equal, a line has one of the forms
+
+  - $A\leftarrow c$ for a fixed number $c$,
+  - $A\leftarrow B+C$, or $A\leftarrow B\cdot C$, or $A\leftarrow\max(B-C,0)$, or $A\leftarrow\lfloor B/2\rfloor$,
+  - $A\leftarrow M[B]$, which copies the content of the cell whose number stands in $B$,
+  - $M[A]\leftarrow B$, which writes into the cell whose number stands in $A$,
+  - *if $A=0$ go to line $a$, otherwise go to line $b$*,
+  - *accept* or *reject*, and the machine stops.
+
+  After a line of the first four forms the machine goes on to the next line, and the last line of the program is of one of the last two forms.
+
+  The input is a word $x$ of $n$ symbols $0$ and $1$. At the beginning the first register contains $n$, and the cells $M[0],\ldots,M[n-1]$ contain the symbols of $x$. All other registers and cells contain $0$.
+
+  *What a step costs*
+
+  Let $\ell(a)$ be the number of binary digits of $a$, with $\ell(0)=1$. The *cost* of a step is $1$ plus the sum of $\ell(a)$ over all numbers $a$ that the step reads or writes. The number of a cell that it uses is one of them. The *time* of a run is the sum of the costs of its steps.
+
+  *Why long numbers cost more*
+
+  A usual computer adds two numbers of $64$ digits in one step. Longer numbers it adds piece by piece, as one does on paper. If every step had the cost $1$ here, one multiplication could stand for as much work as one likes, as [[logic.complexity.false-cheap-products]] shows.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.machine
+  capability: recognise
+  reason: Compare the machine with one that has tapes and finds a cell only by going there.
+relations:
+- relation: contrasts-with
+  target: logic.diagonal.register-machine
+  reason: A register machine has finitely many registers and changes them by one. Here there are cells without end, and
+    a number says which one is meant.
+parts:
+- id: cost
+  title: What a step costs
+- id: long-numbers
+  title: Why long numbers cost more

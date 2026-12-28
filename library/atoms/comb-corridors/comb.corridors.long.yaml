@@ -1,0 +1,23 @@
+id: comb.corridors.long
+kind: statement
+cluster: comb-corridors
+status: draft
+title: The walk to the second cycle can be very long
+gist: There are graphs with 6n + 4 vertices in which the walk from one Hamilton cycle to the other one needs at least
+  2^n steps.
+body: |-
+  For each $n\ge0$ there are a graph $G_n$ with $6n+4$ vertices, all of degree $3$, and an edge $e_n$ such that the following holds.
+
+  (a) $G_n$ has exactly three Hamilton cycles, and exactly two of them contain $e_n$.
+
+  (b) The walk through doors that leads from one of these two to the other one has at least $2^n$ steps.
+
+  So the number of steps is not bounded by any polynomial in the number of vertices.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: comb.corridors.second-cycle
+  capability: read
+  reason: Know the walk from one Hamilton cycle to a second one.

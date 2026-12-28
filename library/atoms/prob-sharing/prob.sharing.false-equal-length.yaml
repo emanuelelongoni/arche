@@ -1,0 +1,20 @@
+id: prob.sharing.false-equal-length
+kind: refuted-claim
+cluster: prob-sharing
+status: draft
+title: Every rule has shares as short as the secret
+gist: It is false that a clever method can always make every share exactly as long as the secret.
+body: |-
+  For each rule in which everybody is needed at least once there is a method with $H(X_p)=H(S)$ for every person $p$.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: prob.sharing.scheme
+  capability: read
+  reason: Know rules, methods and the entropy of a share.
+relations:
+- relation: contrasts-with
+  target: nt.computation.secret
+  reason: If any k of the people may open the secret, such a method exists.

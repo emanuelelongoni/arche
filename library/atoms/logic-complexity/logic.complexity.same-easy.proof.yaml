@@ -1,0 +1,96 @@
+id: logic.complexity.same-easy.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: Keep a list of the cells
+gist: Write the memory as one long list of numbers and contents, and look through the whole list for each step.
+body: |-
+  *The idea*
+
+  A tape has no numbered cells, but one can write a list on it: number of a cell, content, number of a cell, content. To find a cell one reads the whole list. That is slow, but the list is never longer than what the run has cost so far, together with the input.
+
+  *The argument*
+
+  The letter $c$ stands for constants that depend only on the machine that is imitated. It may be a different one each time.
+
+  *Step 1.* The memory of a machine with numbered cells can be kept on a tape such that the list has at most $c(T+(n+1)^2)$ symbols during a run of the time $T$. The list contains the number and the content of each cell of the input and of each cell that has been written into, with marks between them. Cells that are not in the list contain $0$. Each register has a tape of its own for its content, and there are some further tapes for calculations. At the beginning the numbers $0,\ldots,n-1$ are written down with the symbols of $x$, and $n$ into the first register. For this one counts in binary form, and one number takes at most $c\,\ell(n)$ steps. So this needs at most $c(n+1)\ell(n)\le c(n+1)^2$ steps. A step of the cost $q$ makes the list longer by at most $cq$ symbols.
+
+  *Step 2.* A step of the cost $q$ can be imitated in at most $c(T+(n+1)^2+q^2)$ steps. To write a constant, to add, to subtract, to halve and to compare with $0$ takes at most $cq$ steps. To multiply as one does on paper takes at most $cq^2$ steps, since both factors have at most $q$ digits. For $A\leftarrow M[B]$ one goes through the list and compares each number in it with the content of $B$. After each comparison the head on the tape of $B$ goes back, by at most as many cells as the comparison was long. So one pass takes at most a constant times the length of the list. For $M[A]\leftarrow B$ one copies the list to another tape, replaces the content at the right place, or adds a new entry at the end, and copies it back.
+
+  *Step 3.* Part (a) holds. Each step costs at least $1$, so there are at most $T$ steps, and the sum of the $q^2$ is at most $T^2$. So the time is at most $c(n+1)^2+cT\bigl(T+(n+1)^2\bigr)+cT^2\le C(T+n+1)^3$.
+
+  *Step 4.* Part (b) holds. Let the machine have $K$ work tapes. Write its symbols as numbers, with $0$ for the blank. Number the cells of each tape by the integers, with $0$ for the place where the head begins. If $K\ge1$, the cell $z$ of the work tape $i$, where $0\le i<K$, becomes the cell $M[n+2K|z|+2i+\sigma]$, with $\sigma=0$ for $z\ge0$ and $\sigma=1$ for $z<0$. Different cells get different numbers, and none of these is less than $n$. For each head two registers contain $|z|$ and $\sigma$, and one register keeps $n$. The state is known from the line of the program. One step of the machine becomes a constant number of steps: calculate the numbers of the cells under the heads, read them, find out by subtracting $1$ and comparing with $0$ which symbols they are, write the new symbols, and change the registers of the heads. On the input tape one first compares $z$ with $0$ and with $n$, since outside the word there are blanks. After at most $t$ steps all numbers are at most $c(t+n+1)$. So each of these steps costs at most $c\log_2(t+n+2)$.
+
+  *Step 5.* Part (c) holds. A sum has at most one digit more than the longer of its two parts. Differences and halves are not longer than what they are made of, and the constants of the program have at most $c$ digits. So after $j$ steps all numbers in registers and cells have at most $\ell(n)+c+j$ digits. A step reads and writes at most three numbers. So its cost is at most $1+3(\ell(n)+c+T')$. There are $T'$ steps.
+
+  *Step 6.* The two descriptions of $\mathbf P$ hold. If $T$ is bounded by a polynomial in $n$, so is the bound in (a), and if $t$ is, so is the bound in (b). The program in (b) can do without multiplication: $2K|z|$ is a sum with a fixed number of parts. Each of its steps costs at least $1$, so the number of steps is bounded by the time. Conversely, (c) turns a polynomial bound for the number of steps into one for the time. $\blacksquare$
+
+  *Remarks*
+
+  The exponents are not the best possible ones. It only counts that they are fixed.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+proves: logic.complexity.same-easy
+requires:
+- atom: logic.complexity.memory
+  capability: apply
+  reason: Each form of a line is imitated.
+- atom: logic.complexity.machine
+  capability: apply
+  reason: The steps of a machine with several tapes are counted.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The list of the cells
+  output: The memory of a machine with numbered cells can be kept on a tape such that the list has at most $c(T+(n+1)^2)$
+    symbols during a run of the time $T$.
+- id: s2
+  title: One step
+  output: A step of the cost $q$ can be imitated in at most $c(T+(n+1)^2+q^2)$ steps.
+  after:
+  - s1
+- id: s3
+  title: From cells to tapes
+  output: Part (a) holds.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: From tapes to cells
+  output: Part (b) holds.
+- id: s5
+  title: Few steps without multiplication
+  output: Part (c) holds.
+- id: s6
+  title: The same easy problems
+  output: The two descriptions of $\mathbf P$ hold.
+  after:
+  - s3
+  - s4
+  - s5
+hypotheses:
+- hypothesis: A step costs as much as its numbers are long
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The program contains no multiplication
+  used_in:
+  - s5
+  note: Assumed only in part (c). With multiplication the claim is false.
+techniques:
+- atom: tech.replace-a-thing-by-what-it-does
+  citation: Of a cell the program only needs that one can ask for its content by its number and change it. A list of
+    pairs can do this as well.
+  distance: 3
+  span:
+  - s1
+  - s2

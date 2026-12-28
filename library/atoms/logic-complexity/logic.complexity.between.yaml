@@ -1,0 +1,31 @@
+id: logic.complexity.between
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Problems in between
+gist: Below every problem that is not easy there is another one that is not easy and into which the first cannot be translated.
+body: |-
+  Let $S$ be a problem that some machine decides, with $S\notin\mathbf P$. Then there is a problem $L$ such that
+
+  (a) $L\le S$,
+
+  (b) $L\notin\mathbf P$,
+
+  (c) $S\not\le L$.
+
+  If $S\in\mathbf{NP}$, then $L\in\mathbf{NP}$.
+
+  So if $\mathbf P\ne\mathbf{NP}$, then some problem in $\mathbf{NP}$ is neither in $\mathbf P$ nor NP-complete. For this take an NP-complete problem as $S$.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.np
+  capability: read
+  reason: Know reductions, NP and NP-complete problems.
+relations:
+- relation: illuminates
+  target: logic.complexity.np-facts
+  reason: A fast method for one complete problem gives all of NP. Here a problem is found that is not complete, if there
+    is no such method.

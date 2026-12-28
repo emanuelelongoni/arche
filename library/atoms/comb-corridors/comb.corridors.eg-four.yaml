@@ -1,0 +1,45 @@
+id: comb.corridors.eg-four
+kind: example
+cluster: comb-corridors
+status: draft
+title: From one step to ten, and to 275
+gist: In the smallest graph one step leads to the second cycle; with six more vertices ten are needed.
+body: |-
+  *Four vertices*
+
+  Let any two of the vertices $u,k,w,z$ be joined. There are three Hamilton cycles, $ukwz$, $ukzw$ and $uwkz$. Two of them contain the edge $uk$, two contain $uw$, and two contain $uz$. For the edge $uk$ there are only the two rooms $u,k,w,z$ and $u,k,z,w$, and one door between them.
+
+  *Ten vertices*
+
+  Replace $k$ by six vertices $A,\ldots,F$ around a new vertex $k$, with the edges $AB,AD,BE,CD,CF,EF,Dk,Ek,Fk$ and $uA,wB,zC$. This is the graph $G_1$ of [[comb.corridors.long]]. For the edge $uA$ the walk begins with the path
+  $$u,A,D,C,F,k,E,B,w,z$$
+  and ends after ten steps with
+  $$u,A,B,E,F,k,D,C,z,w.$$
+
+  *Further on*
+
+  Put $A,\ldots,F$ around $k$ again and again. Counting by machine gives
+
+  | vertices | 4 | 10 | 16 | 22 | 28 |
+  |---|---|---|---|---|---|
+  | steps of the walk | 1 | 10 | 34 | 99 | 275 |
+  | Hamilton cycles | 3 | 3 | 3 | 3 | 3 |
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: comb.corridors.rooms
+  capability: apply
+  reason: Doors are used one after the other.
+relations:
+- relation: illuminates
+  target: comb.corridors.long
+  reason: These are the first five graphs of the proof.
+parts:
+- id: four
+  title: Four vertices
+- id: ten
+  title: Ten vertices
+- id: 'on'
+  title: Further on

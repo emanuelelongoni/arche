@@ -1,0 +1,41 @@
+id: prob.sharing.false-equal-length.witness
+kind: witness
+cluster: prob-sharing
+status: draft
+title: Four in a row
+gist: Four people stand in a row, and any two neighbours may open the secret.
+body: |-
+  *The example*
+
+  The people are $a,b,c,d$, and the allowed groups are those that contain $\{a,b\}$, $\{b,c\}$ or $\{c,d\}$. Everybody is needed at least once.
+
+  In each method $f(b)+f(c)\ge3$. We use [[prob.sharing.staircase]] for $A=\{b,c\}$ with the newcomers $b_1=d$, $b_2=a$ and the parts $A_1=\{c\}$, $A_2=\{b\}$. The groups $\{c,d\}$ and $\{a,b,d\}$ are allowed. The groups $\{c\}$ and $\{b,d\}$ are not allowed, and neither is $\{a,d\}$. So $f(\{b,c\})\ge3$, and $f(b)+f(c)\ge f(\{b,c\})$. So one of $b$ and $c$ has a share that is at least $\frac32$ times as long as the secret.
+
+  There is a method with $f(b)+f(c)=3$. Let the secret $s$ be $0$ or $1$, both with the same probability, and let $r,t$ be the results of two more fair tosses. Calculate modulo $2$. Give $r$ to $a$, the pair $(r+s,t)$ to $b$, the number $t+s$ to $c$, and $t$ to $d$. Neighbours find $s$ as a sum: $a$ and $b$ from $r$ and $r+s$, and $c$ together with $b$ or $d$ from $t+s$ and $t$. The largest groups that are not allowed are $\{a,c\}$, $\{a,d\}$ and $\{b,d\}$. They hold $(r,t+s)$, $(r,t)$ and $(r+s,t)$. For each value of $s$ each of these pairs takes its four values with the same probability. So they learn nothing.
+
+  *Where the argument breaks*
+
+  By [[prob.sharing.gain]] (d) every share is at least as long as the secret. That bound looks at one person at a time. For $b$ and $c$ together two times the secret is not enough, because they are needed in three different ways: with each other, $c$ with $d$, and $b$ with $a$.
+
+  *How long exactly*
+
+  If the secret has two digits, share the first one by this method and the second one with the roles of $a,b$ and $d,c$ exchanged. Then $f(b)=f(c)=\frac32$ and $f(a)=f(d)=1$. So $\frac32$ is the exact value for the longest share.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+refutes: prob.sharing.false-equal-length
+requires:
+- atom: prob.sharing.staircase
+  capability: apply
+  reason: It gives the bound for the two in the middle.
+- atom: prob.sharing.gain
+  capability: apply
+  reason: The weight of two shares together is at most the sum of their weights.
+parts:
+- id: example
+  title: The example
+- id: breaks
+  title: Where the argument breaks
+- id: exact
+  title: How long exactly

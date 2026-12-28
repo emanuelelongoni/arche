@@ -1,0 +1,62 @@
+id: prob.sharing.every-rule.proof
+kind: proof
+cluster: prob-sharing
+status: draft
+title: A sum with one part missing
+gist: Whoever lacks one part of a random sum sees only random numbers.
+body: |-
+  *The idea*
+
+  Give each smallest allowed group a sum of its own. If all members are there, they add. If one is missing, the others hold masks.
+
+  *The argument*
+
+  *Step 1.* An allowed group finds the secret. An allowed group $B$ contains a smallest allowed group $A$, because $P$ is finite. As $\varnothing\notin\Gamma$, the group $A$ has a member. The members of $A$ add their $k^A_p$ and get $S$.
+
+  *Step 2.* A group $B$ that is not allowed learns nothing. Let $s$ be a value of $S$ with positive probability, and let $S=s$. For each smallest allowed group $A$ there is somebody $q\in A$ with $q\notin B$, since otherwise $B$ would be allowed. A list $(k_p)_{p\in A}$ with the sum $s$ is given by choosing all $k_p$ with $p\ne q$ freely, and then $k_q$ is determined. So the $k^A_p$ with $p\in A\cap B$ take each list of values with the same probability $|G|^{-|A\cap B|}$. The choices for different $A$ are independent. So the shares of $B$ take each possible value with a probability that does not depend on $s$. This means that $S$ and $X_B$ are independent. With Step 1 this proves (a).
+
+  *Step 3.* Part (b) holds. The share of $p$ has one element for each smallest allowed group that contains $p$. Take $p$ away from these groups. We get subsets of $P\setminus\{p\}$, a set with $n-1$ elements, and none of them contains another one, since none of the smallest groups contains another one. By [[comb.order.sperner]] there are at most $\binom{n-1}{\lfloor(n-1)/2\rfloor}$ of them. $\blacksquare$
+
+  *Remarks*
+
+  The bound in (b) grows like $\frac{2^n}{\sqrt n}$ up to a constant factor. There are cleverer methods, but this one shows that there is no rule that cannot be kept.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+proves: prob.sharing.every-rule
+requires:
+- atom: prob.sharing.scheme
+  capability: apply
+  reason: The two conditions are checked.
+- atom: comb.order.sperner
+  capability: apply
+  reason: It bounds the number of sets of which none contains another.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Allowed groups
+  output: An allowed group finds the secret.
+- id: s2
+  title: All other groups
+  output: A group $B$ that is not allowed learns nothing.
+- id: s3
+  title: How many masks
+  output: Part (b) holds.
+hypotheses:
+- hypothesis: The empty group is not allowed
+  used_in:
+  - s1
+- hypothesis: Every group that contains an allowed one is allowed
+  used_in:
+  - s2
+- hypothesis: P is finite
+  used_in:
+  - s1
+  - s3

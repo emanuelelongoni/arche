@@ -1,0 +1,61 @@
+id: prob.sharing.staircase.proof
+kind: proof
+cluster: prob-sharing
+status: draft
+title: Each newcomer takes one secret away
+gist: What the shares of A add to those of the newcomers drops by at least one with each newcomer.
+body: |-
+  *The idea*
+
+  Let the people $b_1,b_2,\ldots$ come one after the other, and ask each time what the shares of $A$ still add to theirs. With each newcomer this becomes less, by at least one whole secret. In the end it is not negative. So it must have been large at the beginning.
+
+  *The argument*
+
+  For $0\le i\le m$ let $d_i=f(A\cup B_i)-f(B_i)$. All groups $A\cup B_i$ are allowed, since $A$ is.
+
+  *Step 1.* For $1\le i\le m$ we have $d_{i-1}\ge d_i+1$. The groups $A\cup B_{i-1}$ and $A_i\cup B_i$ are allowed. As $b_i\notin A$ and $A_i\subseteq A$, their intersection is $A_i\cup B_{i-1}$, which is not allowed, and their union is $A\cup B_i$. By [[prob.sharing.gain]] (c)
+  $$f(A\cup B_{i-1})+f(A_i\cup B_i)\ge f(A\cup B_i)+f(A_i\cup B_{i-1})+1.$$
+  The groups $B_i$ and $A_i\cup B_{i-1}$ have the union $A_i\cup B_i$ and the intersection $B_{i-1}$. By (a) there
+  $$f(B_i)+f(A_i\cup B_{i-1})\ge f(A_i\cup B_i)+f(B_{i-1}).$$
+  Add the two inequalities. What occurs on both sides cancels, and $f(A\cup B_{i-1})+f(B_i)\ge f(A\cup B_i)+f(B_{i-1})+1$ remains.
+
+  *Step 2.* The theorem holds. By Step 1 $f(A)=d_0\ge m+d_m$. By [[prob.sharing.gain]] (a) $d_m\ge0$, and by (b) there $d_m\ge1$ if $B_m$ is not allowed. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+proves: prob.sharing.staircase
+requires:
+- atom: prob.sharing.gain
+  capability: apply
+  reason: The gain of one secret is used once for each newcomer.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One newcomer
+  output: For $1\le i\le m$ we have $d_{i-1}\ge d_i+1$.
+- id: s2
+  title: All newcomers
+  output: The theorem holds.
+  after:
+  - s1
+hypotheses:
+- hypothesis: A is allowed
+  used_in:
+  - s1
+  - s2
+- hypothesis: The people b_1, ..., b_m are not in A
+  used_in:
+  - s1
+- hypothesis: A_i with B_i is allowed, and with B_{i-1} it is not
+  used_in:
+  - s1
+techniques:
+- atom: tech.telescope
+  citation: The number $f(A)$ is the sum of the drops $d_{i-1}-d_i$ and of the last $d_m$. Each drop is at least $1$.
+  distance: 2
+  span: whole

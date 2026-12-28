@@ -1,0 +1,57 @@
+id: x.comb.corridors.odd-degrees.solution
+kind: solution
+cluster: comb-corridors
+status: draft
+title: Rooms with more doors
+gist: A room may have many doors; only whether their number is odd counts.
+body: |-
+  *The answer*
+
+  (a) The argument with rooms and doors still works, with the parity of the number of doors in the place of the numbers one and two. (b) A triangle.
+
+  *The argument*
+
+  *Step 1.* A room has an odd number of doors exactly if its end is a neighbour of $u$. Rooms and doors are defined as for the degree $3$: a room is a path through all vertices that begins with $u,v$, and each neighbour $x$ of the end $w$ gives a door, except $u$ and the vertex before $w$. The end $w$ is neither $u$ nor $v$, because there are at least three vertices. So its degree $d$ is odd. There are $d-1$ neighbours that do not come directly before $w$, an even number. If $u$ is one of them, $d-2$ doors are left, otherwise $d-1$. The vertex before $w$ is not $u$, since $u$ comes directly before $v$.
+
+  *Step 2.* Part (a) holds. Each door joins two different rooms and leads back. So the sum of the numbers of doors over all rooms is twice the number of doors. Hence the number of rooms with an odd number of doors is even. By Step 1 these are the rooms whose end is a neighbour of $u$, and they correspond to the Hamilton cycles that contain $uv$.
+
+  *Step 3.* Part (b) holds. In a triangle all degrees are $2$, and each edge lies in exactly one Hamilton cycle, the triangle itself. $\blacksquare$
+
+  *Remarks*
+
+  Now one can no longer simply walk straight on, for a room may have three or more doors.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+solves: x.comb.corridors.odd-degrees
+requires:
+- atom: comb.corridors.rooms
+  capability: apply
+  reason: The definition is carried over to other degrees.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Odd and even rooms
+  output: A room has an odd number of doors exactly if its end is a neighbour of $u$.
+- id: s2
+  title: Counting doors twice
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: A triangle
+  output: Part (b) holds.
+hypotheses:
+- hypothesis: All vertices except u and v have odd degree
+  used_in:
+  - s1
+- hypothesis: There are at least three vertices
+  used_in:
+  - s1

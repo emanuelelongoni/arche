@@ -1,0 +1,83 @@
+id: prob.sharing.gain.proof
+kind: proof
+cluster: prob-sharing
+status: draft
+title: Put the secret beside the shares
+gist: Compare the entropy of the shares with that of the shares together with the secret.
+body: |-
+  *The idea*
+
+  Entropy satisfies the inequalities in (a) for any random variables. So they also hold when the secret is added to each group. But the secret costs nothing for an allowed group and a whole unit for any other one. The difference between the two inequalities is the gain.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. $X_\varnothing$ is constant, so $f(\varnothing)=0$. For $A\subseteq B$ we have $H(X_B)-H(X_A)=H(X_B\mid X_A)\ge0$. For the last inequality let $Y$ be the shares of the people in $A$ who are not in $B$. By [[prob.finite.entropy]] (c)
+  $$H(X_{A\cup B})-H(X_B)=H(Y\mid X_B)\le H(Y\mid X_{A\cap B})=H(X_A)-H(X_{A\cap B}).$$
+
+  *Step 2.* Let $g(A)=\frac{H(X_A,S)}{H(S)}$. Then $g(A)=f(A)$ if $A$ is allowed, and $g(A)=f(A)+1$ otherwise. And $A\subseteq B$ implies $g(A)\le g(B)$, and $g(A)+g(B)\ge g(A\cup B)+g(A\cap B)$ for all $A,B$. The first claim follows from $H(X_A,S)=H(X_A)+H(S\mid X_A)$ and the two conditions on a method. For the second one add $S$ to all four groups in Step 1.
+
+  *Step 3.* Part (b) holds. By Step 2 $f(B)=g(B)\ge g(A)=f(A)+1$.
+
+  *Step 4.* Part (c) holds. The union $A\cup B$ is allowed too. So by Step 2
+  $$f(A)+f(B)=g(A)+g(B)\ge g(A\cup B)+g(A\cap B)=f(A\cup B)+f(A\cap B)+1.$$
+
+  *Step 5.* Part (d) holds. By (a) for $A$ and $\{p\}$, which have nobody in common, and by (b), $f(p)\ge f(A\cup\{p\})-f(A)\ge1$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+proves: prob.sharing.gain
+requires:
+- atom: prob.finite.entropy
+  capability: apply
+  reason: Conditional entropy is not negative and does not grow when one knows more.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Inequalities for all random variables
+  output: Part (a) holds. $X_\varnothing$ is constant, so $f(\varnothing)=0$.
+- id: s2
+  title: With the secret
+  output: $g(A)=\frac{H(X_A,S)}{H(S)}$ is $f(A)$ for an allowed group and $f(A)+1$ for any other one, and it satisfies
+    the inequalities of (a) except $g(\varnothing)=0$.
+  after:
+  - s1
+- id: s3
+  title: One step up
+  output: Part (b) holds.
+  after:
+  - s2
+- id: s4
+  title: Two groups
+  output: Part (c) holds.
+  after:
+  - s2
+- id: s5
+  title: One person
+  output: Part (d) holds.
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: An allowed group determines the secret
+  used_in:
+  - s2
+- hypothesis: A group that is not allowed learns nothing
+  used_in:
+  - s2
+- hypothesis: The secret takes at least two values
+  used_in:
+  - s2
+  note: So H(S) is positive, and one can divide by it.
+techniques:
+- atom: tech.look-at-the-difference
+  citation: The same inequality is written once for the shares and once for the shares with the secret. What is of interest
+    is the difference of the two.
+  distance: 2
+  span:
+  - s2
+  - s4

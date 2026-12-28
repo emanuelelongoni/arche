@@ -1,0 +1,16 @@
+id: logic.complexity.false-cheap-products
+kind: refuted-claim
+cluster: logic-complexity
+status: draft
+title: A machine cannot write much in few steps
+gist: It is false that few steps of a machine that multiplies can only produce numbers of moderate length.
+body: |-
+  For each [[logic.complexity.memory|machine with numbered cells]] there is a polynomial $p$ such that the following holds. If the machine makes $T$ steps on a word with $n$ symbols, then each number that it writes has at most $p(T+n)$ binary digits.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.memory
+  capability: read
+  reason: Know the lines of such a program.

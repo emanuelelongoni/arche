@@ -1,0 +1,91 @@
+id: logic.complexity.three-sides.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: Wheels that can be covered in two ways
+gist: Each variable becomes a wheel of triples that has only two coverings, and what a covering leaves free can serve
+  the clauses.
+body: |-
+  *The idea*
+
+  We translate a set of clauses. A truth value is a choice between two, so we need a figure of triples that can be covered in exactly two ways. A wheel does this: its triples stand around a circle, neighbours overlap, and one has to take every second one. The tips of the triples that are not taken stay free, and with them the clauses are served. At last some helpers take what nobody needs.
+
+  *The argument*
+
+  Both problems are in $\mathbf{NP}$, since the chosen triples or subsets are a certificate. By [[logic.complexity.cook-levin]] and [[logic.complexity.np-facts]] (c) it is enough to reduce SAT to both.
+
+  *Step 1.* From a finite set of clauses one can compute in polynomial time either the answer to the question whether they can be made true, or $X,Y,Z$ and $T$ of the following kind. If there is no clause, the answer is yes. If there is a clause without literals, the answer is no. In these cases a fixed list with the right answer is taken. Otherwise let $c_1,\ldots,c_m$ be the clauses and $v_1,\ldots,v_n$ the variables that occur in them, so $m,n\ge1$. Let $i$ run from $1$ to $n$, let $j$ run from $1$ to $m$, and let $l$ run from $1$ to $(n-1)m$.
+
+  - $X$ consists of the *tips* $x_{ij}$ and $\overline x_{ij}$.
+  - $Y$ consists of the elements $a_{ij}$, $s_j$ and $g_l$.
+  - $Z$ consists of the elements $b_{ij}$, $s'_j$ and $g'_l$.
+
+  Each of the three sets has $2nm$ elements, since $nm+m+(n-1)m=2nm$. The list $T$ contains
+
+  (i) for all $i,j$ the triples $(\overline x_{ij},a_{ij},b_{ij})$ and $(x_{ij},a_{i,j+1},b_{ij})$, where $a_{i,m+1}=a_{i1}$; these are the *wheel* of $v_i$,
+
+  (ii) the triple $(x_{ij},s_j,s'_j)$ if $v_i$ is a literal of $c_j$, and the triple $(\overline x_{ij},s_j,s'_j)$ if $\overline{v_i}$ is a literal of $c_j$,
+
+  (iii) for each tip $t$ and each $l$ the triple $(t,g_l,g'_l)$.
+
+  *Step 2.* Let $M$ be as required in (a). For each $i$ it contains either all the triples $(\overline x_{ij},a_{ij},b_{ij})$ with $1\le j\le m$ and no other triple of the wheel, or all the triples $(x_{ij},a_{i,j+1},b_{ij})$ and no other one. The element $b_{ij}$ occurs only in these two triples with the numbers $i,j$, so $M$ contains exactly one of them. If $M$ contains $(\overline x_{ij},a_{ij},b_{ij})$, then $a_{ij}$ is used, so the triple $(x_{i,j-1},a_{ij},b_{i,j-1})$ is not in $M$, where $j-1$ means $m$ for $j=1$. So the other one for $b_{i,j-1}$ is in $M$. In this way one goes once around the wheel.
+
+  *Step 3.* If there is $M$ as required, then all clauses can be made true. Let $v_i$ be true if the first case of Step 2 holds for $i$, and false otherwise. So if $v_i$ is true, the tips $\overline x_{ij}$ are used in the wheel, and if $v_i$ is false, the tips $x_{ij}$ are. Let $c_j$ be a clause. The element $s_j$ occurs only in the triples (ii), so $M$ contains one of them. If it is $(x_{ij},s_j,s'_j)$, then $x_{ij}$ is not used in the wheel. So $v_i$ is true, and it is a literal of $c_j$. If it is $(\overline x_{ij},s_j,s'_j)$, then $v_i$ is false, and $\overline{v_i}$ is a literal of $c_j$. In both cases $c_j$ is true.
+
+  *Step 4.* If all clauses can be made true, then there is $M$ as required. Take such truth values. For each $i$ take the triples of the first kind in the wheel if $v_i$ is true, and those of the second kind otherwise. This uses all $a_{ij}$ and $b_{ij}$ once, and the tips $x_{ij}$ of the true variables and $\overline x_{ij}$ of the false ones stay free. For each clause $c_j$ choose a true literal. If it is $v_i$, take $(x_{ij},s_j,s'_j)$, and if it is $\overline{v_i}$, take $(\overline x_{ij},s_j,s'_j)$. These tips are free, and they are different for different $j$. Of the $2nm$ tips $nm+m$ are now used, and $(n-1)m$ are left. Distribute them among the pairs $g_l,g'_l$ by triples (iii). With Steps 1 and 3 this proves (a).
+
+  *Step 5.* Part (b) holds. We reduce the problem in (a) to it. Let $E$ be the union of $X$, $Y$ and $Z$, where we first rename the elements such that the three sets are disjoint. Replace each triple $(x,y,z)$ by the set $\{x,y,z\}$. A set $M\subseteq T$ is as required in (a) exactly if $E$ is the disjoint union of the sets that belong to $M$. $\blacksquare$
+
+  *Remarks*
+
+  Nothing in the argument needs that a clause has at most three literals. If one starts from [[logic.complexity.three-sat]], then each pair $s_j,s'_j$ stands in at most three triples.
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+proves: logic.complexity.three-sides
+requires:
+- atom: logic.complexity.cook-levin
+  capability: apply
+  reason: SAT is reduced to the problem.
+- atom: logic.complexity.np-facts
+  capability: apply
+  reason: A problem in NP to which a complete problem can be reduced is complete.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The list of triples
+  output: From a finite set of clauses one can compute in polynomial time either the answer to the question whether they
+    can be made true, or $X,Y,Z$ and $T$ of the following kind.
+- id: s2
+  title: A wheel has two coverings
+  output: Let $M$ be as required in (a).
+  after:
+  - s1
+- id: s3
+  title: From triples to truth values
+  output: If there is $M$ as required, then all clauses can be made true.
+  after:
+  - s2
+- id: s4
+  title: From truth values to triples
+  output: If all clauses can be made true, then there is $M$ as required.
+  after:
+  - s1
+- id: s5
+  title: Subsets with three elements
+  output: Part (b) holds.
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: X, Y and Z have the same number of elements
+  used_in:
+  - s4
+  note: Without this the answer is no at once. In the reduction the helpers make the numbers equal.

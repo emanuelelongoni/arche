@@ -1,0 +1,67 @@
+id: comb.corridors.second-cycle.proof
+kind: proof
+cluster: comb-corridors
+status: draft
+title: Corridors have two ends
+gist: Each room has at most two doors, so the rooms lie along corridors, and each corridor that ends somewhere has two
+  ends.
+body: |-
+  *The idea*
+
+  If every room has one or two doors, one can only walk straight on. Such a walk cannot return to a room that it has passed. So a walk that begins at a dead end comes to another dead end.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $w$ be the end of a room. It has three neighbours, and one of them is the vertex before it on the path. Each of the two others gives a door unless it is $u$. The two doors, if there are two, lead to different rooms, since the edge $wx$ belongs to the new room for one of them only. A room whose end is a neighbour of $u$ becomes a Hamilton cycle through $uv$ by the edge $wu$. Conversely, let a Hamilton cycle contain $uv$. Go around it from $u$ in the direction of $v$ and stop before returning to $u$. This is the only room that gives the cycle. Here $w\ne v$, since there are at least four vertices.
+
+  *Step 2.* Part (b) holds. Let the walk begin in a room $R_0$ with one door, and let its rooms be $R_0,R_1,R_2,\ldots$ There are finitely many rooms. Suppose that the walk comes to a room for the second time, and let $R_j=R_i$ with $i<j$ be the first time that this happens. If $i=0$, then $R_{j-1}$ is joined to $R_0$, and as $R_0$ has only one door, $R_{j-1}=R_1$. If $i>0$, then $R_{j-1}$ is joined to $R_i$, whose two doors lead to $R_{i-1}$ and $R_{i+1}$. So $R_{j-1}$ is one of these. As $R_0,\ldots,R_{j-1}$ are different, $j-1=1$ in the first case and $j-1=i+1$ in the second. So $R_j=R_{j-2}$, and the walk has gone back through the door through which it had come. This is not allowed. So no room occurs twice, and the walk stops. It can stop only in a room whose only door is the one through which it came, and this is not $R_0$.
+
+  *Step 3.* Part (c) holds. Join each room with one door to the room at the other end of its walk. The way back is the same walk in the other direction, so this puts the rooms with one door into pairs. By (a) their number is that of the Hamilton cycles that contain $uv$. $\blacksquare$
+
+  *Remarks*
+
+  That the number is even was proved by C. A. B. Smith. This way to the second cycle was found by Andrew Thomason in 1978. The proof gives a method: walk on. It does not say how long the walk is, see [[comb.corridors.long]].
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+proves: comb.corridors.second-cycle
+requires:
+- atom: comb.corridors.rooms
+  capability: apply
+  reason: The doors at the end of a path are counted.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: One door or two
+  output: Part (a) holds.
+- id: s2
+  title: A walk that must end
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s3
+  title: Pairs
+  output: Part (c) holds.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: Every vertex has degree 3
+  used_in:
+  - s1
+- hypothesis: G is finite
+  used_in:
+  - s2
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: Each room with one door gets as its partner the room at the other end of its corridor.
+  distance: 1
+  span:
+  - s3

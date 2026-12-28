@@ -1,0 +1,78 @@
+id: prob.sharing.long-shares.proof
+kind: proof
+cluster: prob-sharing
+status: draft
+title: All parts of a small group
+gist: Let a few people meet as many newcomers as they have proper subgroups; the few must then carry very much.
+body: |-
+  *The idea*
+
+  A staircase needs many different parts of one group $A$. A group of $k$ people has $2^k$ parts, so a small group can stand at the foot of a very long staircase. Its few members have to share the weight.
+
+  *The argument*
+
+  *Step 1.* A rule. Let $m=2^k-1$, let $A$ have $k$ people, and let $b_1,\ldots,b_m$ be $m$ further people. This is possible, as $n\ge k+m$. People who are left over play no part. List all subsets of $A$ as $A_0,A_1,\ldots,A_m$ such that the number of elements never increases. So $A_0=A$ and $A_m=\varnothing$. If $j<i$, then $A_j$ has at least as many elements as $A_i$ and is a different set, so $A_j\not\subseteq A_i$. Let $B_i=\{b_1,\ldots,b_i\}$ and $B_0=\varnothing$. Let the allowed groups be those that contain at least one of the groups $U_j=A_j\cup B_j$ with $0\le j\le m$. The $U_j$ are not empty, because $U_0=A$ and the others contain $b_1$. So this is a rule.
+
+  *Step 2.* In each method for this rule $f(A)\ge m$. The group $A=U_0$ is allowed. For $1\le i\le m$ the group $A_i\cup B_i=U_i$ is allowed. The group $A_i\cup B_{i-1}$ is not: it does not contain $U_j$ with $j\ge i$, because $b_i$ is missing, and it does not contain $U_j$ with $j<i$, because $A_j\not\subseteq A_i$. So [[prob.sharing.staircase]] applies.
+
+  *Step 3.* Part (a) holds. By [[prob.sharing.gain]] (a) $f(A)$ is at most the sum of the $k$ numbers $f(p)$ with $p\in A$. So one of them is at least $\frac mk$.
+
+  *Step 4.* Part (b) holds. Let $k\ge1$ be the largest number with $k+2^k-1\le n$. Then $n\le N$ with $N=2^{k+1}+k-1$. For $k=1$ we have $2\le n\le4$ and $\frac n{4\log_2n}\le1=\frac{2^k-1}k$. Now let $k\ge2$, so $n\ge5$. For $x\ge3$ the function $\frac x{\log_2x}$ increases, and $N\ge2^{k+1}$. So
+  $$\frac n{4\log_2n}\le\frac N{4\log_2N}\le\frac{2^{k+1}+k-1}{4(k+1)}\le\frac{2^k-1}k.$$
+  The last inequality holds, since $4(k+1)(2^k-1)-k(2^{k+1}+k-1)=(2k+4)2^k-(k^2+3k+4)$ is positive: $2^k>k$ gives $(2k+4)2^k\ge(2k+4)(k+1)=2k^2+6k+4$. $\blacksquare$
+
+  *Remarks*
+
+  László Csirmaz found this rule and this bound in 1994. The argument uses only the inequalities (a), (b) and (c) of [[prob.sharing.gain]].
+source:
+  path: docs/commissions/trust-2026-12/11-hard-questions.md
+  original: true
+references: []
+proves: prob.sharing.long-shares
+requires:
+- atom: prob.sharing.staircase
+  capability: apply
+  reason: The subsets of A are the stairs.
+- atom: prob.sharing.gain
+  capability: apply
+  reason: The weight of a group is at most the sum of the weights of its members.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The rule
+  output: There is a rule with a group $A$ of $k$ people and $m=2^k-1$ newcomers in which each subset of $A$ becomes
+    allowed at a turn of its own.
+- id: s2
+  title: The weight of the small group
+  output: In each method for this rule $f(A)\ge m$.
+  after:
+  - s1
+- id: s3
+  title: One of them has a long share
+  output: Part (a) holds.
+  after:
+  - s2
+- id: s4
+  title: The best k for n people
+  output: Part (b) holds.
+  after:
+  - s3
+hypotheses:
+- hypothesis: n is at least k + 2^k - 1
+  used_in:
+  - s1
+- hypothesis: n is at least 2
+  used_in:
+  - s4
+techniques:
+- atom: tech.average-forces-a-good-one
+  citation: The $k$ people of $A$ carry at least $2^k-1$ together, so one of them carries at least the mean.
+  distance: 2
+  span:
+  - s3

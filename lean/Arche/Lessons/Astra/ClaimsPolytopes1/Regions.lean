@@ -231,3 +231,145 @@ lemma one (A : Finset ι) (hs : flat S) (many : S.Nontrivial)
     rw [insert_count hs hi off,eq,point_count p,Finset.card_insert_of_notMem hi,
       ih (fun j hj => unique j (sub hj)) (fun j hj k hk => no2 j (sub hj) k (sub hk))]
 
+lemma two (A : Finset ι) (hs : flat S) (ne : S.Nonempty)
+    (proper : ∀ i ∈ A, ∃ x ∈ S, h i x ≠ 0)
+    (lines : ∀ i ∈ A, (S ∩ wall h i).Nontrivial)
+    (pairs : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → ∃! x, x ∈ S ∧ h i x = 0 ∧ h j x = 0)
+    (no3 : ∀ i ∈ A, ∀ j ∈ A, ∀ k ∈ A, i ≠ j → i ≠ k → j ≠ k →
+      ∀ x ∈ S, h i x = 0 → h j x = 0 → h k x ≠ 0) :
+    (cells h A S).card = A.card.choose 2 + A.card + 1 := by
+  induction A using Finset.induction_on with
+  | empty => simpa using empty_count h ne
+  | @insert i A hi ih =>
+    have sub := Finset.subset_insert i A
+    have ii := Finset.mem_insert_self i A
+    have diff : ∀ j ∈ A, i ≠ j := by rintro j hj rfl; contradiction
+    have e := ih (fun j hj => proper j (sub hj)) (fun j hj => lines j (sub hj))
+      (fun j hj k hk => pairs j (sub hj) k (sub hk))
+      (fun j hj k hk l hl => no3 j (sub hj) k (sub hk) l (sub hl))
+    have p : ∀ j ∈ A, ∃! x, x ∈ S ∩ wall h i ∧ h j x = 0 := by
+      intro j hj
+      simpa only [wall,mem_inter_iff,mem_ofPred_eq,and_assoc] using
+        pairs i ii j (sub hj) (diff j hj)
+    have r := one A (flat_inter hs (flat_wall h i)) (lines i ii) p
+      (fun j hj k hk jk x hx => no3 i ii j (sub hj) k (sub hk)
+        (diff j hj) (diff k hk) jk x hx.1 hx.2)
+    rw [insert_count hs hi (proper i ii),e,r,Finset.card_insert_of_notMem hi,
+      Nat.choose_succ_succ A.card 1,Nat.choose_one_right]
+    simp only [show Nat.succ 1 = 2 from rfl]
+    omega
+
+lemma three (A : Finset ι)
+    (proper : ∀ i ∈ A, ∃ x, h i x ≠ 0)
+    (planes : ∀ i ∈ A, (wall h i).Nonempty)
+    (cut : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → ∃ x ∈ wall h i, h j x ≠ 0)
+    (lines : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → (wall h i ∩ wall h j).Nontrivial)
+    (triple : ∀ i ∈ A, ∀ j ∈ A, ∀ k ∈ A, i ≠ j → i ≠ k → j ≠ k →
+      ∃! x, h i x = 0 ∧ h j x = 0 ∧ h k x = 0)
+    (no4 : ∀ i ∈ A, ∀ j ∈ A, ∀ k ∈ A, ∀ l ∈ A, i ≠ j → i ≠ k → i ≠ l →
+      j ≠ k → j ≠ l → k ≠ l → ∀ x, h i x = 0 → h j x = 0 → h k x = 0 → h l x ≠ 0) :
+    (cells h A univ).card = A.card.choose 3 + A.card.choose 2 + A.card + 1 := by
+  induction A using Finset.induction_on with
+  | empty => simpa using empty_count h univ_nonempty
+  | @insert i A hi ih =>
+    have sub := Finset.subset_insert i A
+    have ii := Finset.mem_insert_self i A
+    have diff : ∀ j ∈ A, i ≠ j := by rintro j hj rfl; contradiction
+    have e := ih (fun j hj => proper j (sub hj)) (fun j hj => planes j (sub hj))
+      (fun j hj k hk => cut j (sub hj) k (sub hk))
+      (fun j hj k hk => lines j (sub hj) k (sub hk))
+      (fun j hj k hk l hl => triple j (sub hj) k (sub hk) l (sub hl))
+      (fun j hj k hk l hl m hm => no4 j (sub hj) k (sub hk) l (sub hl) m (sub hm))
+    have r := two A (flat_wall h i) (planes i ii)
+      (fun j hj => cut i ii j (sub hj) (diff j hj))
+      (fun j hj => lines i ii j (sub hj) (diff j hj))
+      (fun j hj k hk => triple i ii j (sub hj) k (sub hk) (diff j hj) (diff k hk))
+      (fun j hj k hk l hl => no4 i ii j (sub hj) k (sub hk) l (sub hl)
+        (diff j hj) (diff k hk) (diff l hl))
+    obtain ⟨x,hx⟩ := proper i ii
+    have hs : flat (univ : Set E) := by intro _ _ _ _ _; trivial
+    rw [insert_count hs hi (h := h) ⟨x,mem_univ x,hx⟩,univ_inter,e,r,
+      Finset.card_insert_of_notMem hi,Nat.choose_succ_succ A.card 2,
+      Nat.choose_succ_succ A.card 1,Nat.choose_one_right]
+    simp only [show Nat.succ 1 = 2 from rfl,show Nat.succ 2 = 3 from rfl]
+    omega
+
+def outside (h : ι → E →ᴬ[ℝ] ℝ) (A : Finset ι) := {x | ∀ i ∈ A, h i x ≠ 0}
+
+def regions (h : ι → E →ᴬ[ℝ] ℝ) (A : Finset ι) :=
+  connectedComponentIn (outside h A) '' outside h A
+
+lemma cell_outside : cell h A b ⊆ outside h A := by
+  intro y hy i hi
+  specialize hy i hi
+  split at hy
+  · exact hy.ne'
+  exact hy.ne
+
+lemma component {x : E} (hx : x ∈ cell h A b) :
+    connectedComponentIn (outside h A) x = cell h A b := by
+  refine Subset.antisymm ?_ ((cell_convex h A b).isPreconnected.subset_connectedComponentIn
+    hx cell_outside)
+  intro y hy i hi
+  have mx := mem_connectedComponentIn (cell_outside hx)
+  have no : ∀ {u v}, u ∈ connectedComponentIn (outside h A) x →
+      v ∈ connectedComponentIn (outside h A) x → h i u ≤ 0 → 0 ≤ h i v → False := by
+    intro u v hu hv lu lv
+    obtain ⟨z,hz,z0⟩ := isPreconnected_connectedComponentIn.intermediate_value
+      hu hv (h i).continuous.continuousOn (show 0 ∈ Icc (h i u) (h i v) from ⟨lu,lv⟩)
+    exact connectedComponentIn_subset (outside h A) x hz i hi z0
+  specialize hx i hi
+  split_ifs at hx ⊢
+  · exact lt_of_not_ge (fun e => no hy mx e hx.le)
+  exact lt_of_not_ge (fun e => no mx hy hx.le e)
+
+lemma region_count (h : ι → E →ᴬ[ℝ] ℝ) (A : Finset ι) :
+    (regions h A).ncard = (cells h A univ).card := by
+  classical
+  have e : regions h A = cell h A '' ↑(cells h A univ) := by
+    ext r
+    constructor
+    · rintro ⟨x,hx,rfl⟩
+      have cx := positive (show ∀ i ∈ A, h i x ≠ 0 from hx)
+      exact ⟨_,mem_cells.mpr ⟨Finset.filter_subset _ _,x,mem_univ x,cx⟩,(component cx).symm⟩
+    rintro ⟨b,hb,rfl⟩
+    obtain ⟨_,x,_,cx⟩ := mem_cells.mp hb
+    exact ⟨x,cell_outside cx,component cx⟩
+  have inj : InjOn (cell h A) ↑(cells h A univ) := by
+    intro b hb d hd eq
+    obtain ⟨sb,x,_,cx⟩ := mem_cells.mp hb
+    exact (signs sb cx).trans (signs (mem_cells.mp hd).1 (eq ▸ cx : x ∈ cell h A d)).symm
+  rw [e,← Finset.coe_image,Set.ncard_coe_finset,Finset.card_image_of_injOn inj]
+
+/-- Lines in a plane, each a proper affine zero set with two distinct points. -/
+theorem line_regions (h : ι → (Fin 2 → ℝ) →ᴬ[ℝ] ℝ) (A : Finset ι)
+    (proper : ∀ i ∈ A, ∃ x, h i x ≠ 0)
+    (lines : ∀ i ∈ A, (wall h i).Nontrivial)
+    (pairs : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → ∃! x, h i x = 0 ∧ h j x = 0)
+    (no3 : ∀ i ∈ A, ∀ j ∈ A, ∀ k ∈ A, i ≠ j → i ≠ k → j ≠ k →
+      ∀ x, h i x = 0 → h j x = 0 → h k x ≠ 0) :
+    (regions h A).ncard = A.card.choose 2 + A.card + 1 := by
+  rw [region_count]
+  apply two A (by intro _ _ _ _ _; trivial) univ_nonempty
+  · simpa using proper
+  · simpa using lines
+  · simpa using pairs
+  simpa using no3
+
+/-- Planes in space. Each pair cuts a proper subset of either plane
+containing at least two distinct points. -/
+theorem plane_regions (h : ι → (Fin 3 → ℝ) →ᴬ[ℝ] ℝ) (A : Finset ι)
+    (proper : ∀ i ∈ A, ∃ x, h i x ≠ 0)
+    (planes : ∀ i ∈ A, (wall h i).Nonempty)
+    (cut : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → ∃ x ∈ wall h i, h j x ≠ 0)
+    (lines : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → (wall h i ∩ wall h j).Nontrivial)
+    (triple : ∀ i ∈ A, ∀ j ∈ A, ∀ k ∈ A, i ≠ j → i ≠ k → j ≠ k →
+      ∃! x, h i x = 0 ∧ h j x = 0 ∧ h k x = 0)
+    (no4 : ∀ i ∈ A, ∀ j ∈ A, ∀ k ∈ A, ∀ l ∈ A, i ≠ j → i ≠ k → i ≠ l →
+      j ≠ k → j ≠ l → k ≠ l → ∀ x, h i x = 0 → h j x = 0 → h k x = 0 → h l x ≠ 0) :
+    (regions h A).ncard = A.card.choose 3 + A.card.choose 2 + A.card + 1 := by
+  rw [region_count]
+  exact three A proper planes cut lines triple no4
+
+end
+end Arche.Lessons.Astra.ClaimsPolytopes1.Regions

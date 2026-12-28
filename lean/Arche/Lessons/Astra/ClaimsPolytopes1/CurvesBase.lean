@@ -123,3 +123,48 @@ lemma normalize {p : ℝ[X]} (hp : p.natDegree ≤ d) {S : Finset (Fin n)}
     exact ⟨fun h => by
       by_contra he
       exact (pos i he).ne' (h.resolve_left (inv_ne_zero ht.ne')), fun hi => Or.inr (z i hi)⟩
+
+lemma flat (hn : d < n) : ∃ x ∈ solid d t, zeros t x = ∅ := by
+  apply normalize (p := 1)
+  · simp
+  · simp; omega
+  · simp
+  · simp
+
+lemma square (mono : StrictMono t) (hd : 2 ≤ d) (hn : d < n) (i : Fin n) :
+    ∃ x ∈ solid d t, zeros t x = {i} := by
+  apply normalize (p := (X - C (t i)) ^ 2)
+  · simpa [natDegree_pow] using hd
+  · simp; omega
+  · simp
+  · intro j hj
+    simp only [eval_pow, eval_sub, eval_X, eval_C]
+    exact sq_pos_of_ne_zero (sub_ne_zero.mpr (mono.injective.ne (by simpa using hj)))
+
+/-- Step from the flat polynomial past the normalized square while keeping
+all the other inequalities. Hence deleting any one demand enlarges the solid. -/
+lemma essential (mono : StrictMono t) (hd : 2 ≤ d) (hn : d < n) (i : Fin n) :
+    ∃ x : Coeff d, total d t x = 1 ∧ value d t i x < 0 ∧ ∀ j ≠ i, 0 ≤ value d t j x := by
+  obtain ⟨x, hx, hz⟩ := square mono hd hn i
+  obtain ⟨y, hy, hu⟩ := flat (t := t) hn
+  obtain ⟨nn, nx⟩ := mem.mp hx
+  obtain ⟨np, ny⟩ := mem.mp hy
+  let a (j : {j : Fin n // j ≠ i}) := demand d t j.val
+  have hh : x ∈ poly a (fun _ => 0) := fun j => neg_nonpos.mpr (nn j)
+  have strict (j) (h : j ∈ tight a (fun _ => 0) x) : False := by
+    have ze : -value d t j.val x = 0 := h
+    have m := mem_zeros.mpr (neg_eq_zero.mp ze)
+    rw [hz, Finset.mem_singleton] at m
+    exact j.property m
+  obtain ⟨ε, he, h⟩ := step (v := x - y) hh (fun j hj => (strict j hj).elim)
+  refine ⟨x + ε • (x - y), ?_, ?_, fun j hj => neg_nonpos.mp (h ε he.le le_rfl ⟨j, hj⟩)⟩
+  · simp [nx, ny]
+  · have zi : value d t i x = 0 := mem_zeros.mp (by simp [hz])
+    have pi : 0 < value d t i y := (np i).lt_of_ne (by
+      intro e
+      have := mem_zeros.mpr e.symm
+      simp [hu] at this)
+    rw [map_add, map_smul, map_sub, smul_eq_mul, zi]
+    nlinarith
+
+end Arche.Lessons.Astra.ClaimsPolytopes1.CurvesBase

@@ -10,7 +10,7 @@ def S (f : ℝ → ℝ) (y : ℝ) :=
 
 def H (f : ℝ → ℝ) (x t y : ℝ) := (x-y)^2/(2*t) + S f y
 
-lemma prefix (f : ℝ → ℝ) (hf : AntitoneOn f (Icc 0 1))
+lemma initialSegment (f : ℝ → ℝ) (hf : AntitoneOn f (Icc 0 1))
     (y : ℝ) (hy : y ∈ Icc (0:ℝ) 1) :
     y*(∫ x in (0:ℝ)..1, f x) ≤ ∫ x in (0:ℝ)..y, f x := by
   have i : IntervalIntegrable f volume 0 y :=
@@ -57,7 +57,7 @@ theorem certificate (f : ℝ → ℝ) (hf : AntitoneOn f (Icc 0 1))
     · split
       · exact le_add_of_nonneg_left (div_nonneg (sq_nonneg _) ti.le)
       · exact (middle ht lo (show 0 ≤ y by linarith)).trans
-          (add_le_add le_rfl (prefix f hf y ⟨by linarith,by linarith⟩))
+          (add_le_add le_rfl (initialSegment f hf y ⟨by linarith,by linarith⟩))
   constructor
   · intro hx y ne
     have e : H f x t (x-t) = x-t/2 := by

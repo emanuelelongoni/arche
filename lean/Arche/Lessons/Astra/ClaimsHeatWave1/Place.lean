@@ -30,7 +30,8 @@ theorem certificate (x : ℝ) (F : ℝ → ℝ) (hc : Continuous F)
     have dense : Dense (periods F : Set ℝ) := by
       have h' : Irrational (2*x/2) := by rwa [show 2*x/2 = x by ring]
       apply (dense_addSubgroupClosure_pair_iff.mpr h').mono
-      exact AddSubgroup.closure_le.mpr (pair_subset_iff.mpr ⟨h,hp⟩)
+      rw [SetLike.coe_subset_coe, AddSubgroup.closure_le, pair_subset_iff]
+      exact ⟨h,hp⟩
     have f0 := ho 0
     rw [neg_zero] at f0
     have sub : (periods F : Set ℝ) ⊆ {y | F y = 0} := by
@@ -50,7 +51,7 @@ theorem certificate (x : ℝ) (F : ℝ → ℝ) (hc : Continuous F)
     have w := (h.zsmul a).add_period (hp.zsmul b)
     rw [zsmul_eq_mul, zsmul_eq_mul, show (a:ℝ)*(2*(p/(q:ℝ)))+b*2 = 2/q by
       field_simp
-      linear_combination 2*ec] at w
+      linarith [ec]] at w
     exact w
   · intro h
     convert h.nsmul p using 1

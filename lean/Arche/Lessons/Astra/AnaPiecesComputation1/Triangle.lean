@@ -143,7 +143,7 @@ private lemma chord {p q x : ℂ} (hc : Convex ℝ T) (hp : p ∈ T) (hq : q ∈
 
 /-- The plane is ℂ as a real inner product space. The diameter of the three
 vertices is the longest side. The vertex p can be any of the three. -/
-theorem certificate (p q r : ℂ) (hq : q ≠ p) (hr : r ≠ p)
+theorem correctedEstimate (p q r : ℂ) (hq : q ≠ p) (hr : r ≠ p)
     (hs : 0 < Real.sin (angle (q-p) (r-p)))
     (u : ℂ → ℝ) (α : ℝ) (β : ℂ →L[ℝ] ℝ) (M : ℝ)
     (hu : ∀ y ∈ convexHull ℝ {p,q,r}, ContDiffAt ℝ 2 u y)

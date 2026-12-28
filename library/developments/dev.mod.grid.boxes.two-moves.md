@@ -42,7 +42,7 @@ For vector spaces one takes a basis of the subspace and completes it.
 :::pause
 Try it with $(3, 1)$ and $(1, 2)$, which are a basis of the pattern.
 +++
-There is nothing to complete. Two independent vectors in $\mathbb{Z}^2$ leave no room for a third one, and yet they do not generate everything. If one takes only $(3, 1)$, it can be completed, for example by $(2, 1)$. But then the pattern is not a box: $(1, 2) = -3 \cdot (3, 1) + 5 \cdot (2, 1)$ mixes the two axes.
+There is nothing to complete. Two independent vectors in $\mathbb{Z}^2$ leave no room for a third one, and yet they do not generate everything. One may also take only a part of a basis. But $(5, 0)$ and $(3, 1)$ are a basis of the pattern too, and $(5, 0) = 5 \cdot (1, 0)$ belongs to no basis of $\mathbb{Z}^2$: a member of a basis has the coordinate $1$ with respect to it, and all coordinates of $(5, 0)$ are multiples of $5$.
 :::
 
 A basis of $F$ and a basis of $N$ that know nothing of each other are of no use. We have to find both together.

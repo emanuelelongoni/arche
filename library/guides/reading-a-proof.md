@@ -133,7 +133,7 @@ One can follow every line and still not know what happened. So ask three things 
 :::pause
 Did you try the third?
 +++
-Lines 2 and 3. With $N=p_1\cdots p_r-1$ the remainder in line 3 is no longer 1. Divided by a prime $p_i$ on the list, $N$ leaves $p_i-1$, since it is one less than a multiple of $p_i$. That is not 0 either, so still no prime on the list divides $N$, and this is all that line 4 needs.
+Lines 2 and 3. With $N=p_1\cdots p_r-1$ the remainder in line 3 need no longer be 1. Divided by a prime $p_i$ on the list, $N$ leaves $p_i-1$, since it is one less than a multiple of $p_i$. That is 1 for $p_i=2$, and it is never 0, so still no prime on the list divides $N$, and this is all that line 4 needs.
 
 Line 2 rests on $N$ being greater than 1, and that can fail. If the list is 2 alone, then $N=1$, no prime divides it, and the proof breaks. If the list is empty, then $N=0$. Every prime divides 0, so line 2 is true there, but for another reason. In every other case the product is at least 3, so $N$ is greater than 1 and the proof works.
 :::

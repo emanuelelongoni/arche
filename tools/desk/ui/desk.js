@@ -293,26 +293,68 @@ function tip(e) {
 const HOW = { read: "You read it", listed: "You approved it from the list", batch: "Passed with its batch, not read by you", automatic: "Automatic, not read by you", linked: "Only a link to a reading was added", unrecorded: "Before the log was kept" };
 const day = (at, more = {}) => new Date(at).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", ...more });
 
+const taken = new Set(); // the groups that are ticked, by name
+const unfolded = {}; // the entries of the groups that are open, once they were asked for
+
+/** When what is handed over now goes online: every evening at 22:00 in Rome. */
+function evening() {
+  const hour = Number(new Date().toLocaleString("en-GB", { timeZone: "Europe/Rome", hour: "2-digit", hour12: false }));
+  return `${hour >= 22 ? "tomorrow" : "today"} at 22:00`;
+}
+const called = (id) => S.groups?.find((g) => g.id === id)?.title ?? named(id);
+
+/** What a release brings besides texts, at the bottom of the page. Nothing of it goes online unless it is marked. */
+function besides() {
+  const all = S.groups ?? [], left = all.filter((g) => !g.given), given = all.filter((g) => g.given);
+  for (const id of taken) if (!left.some((g) => g.id === id)) taken.delete(id);
+  if (!all.length) return null;
+  const box = (some, words) => { const on = some.every((g) => taken.has(g.id)); return h("input.tick", { type: "checkbox", checked: on, indeterminate: !on && some.some((g) => taken.has(g.id)), "aria-label": words, onchange() { for (const g of some) on ? taken.delete(g.id) : taken.add(g.id); draw(); } }); };
+  const much = (g) => [g.new > 0 && `${n(g.new)} new`, g.changed > 0 && `${n(g.changed)} changed${g.small ? `, ${n(g.small)} of them only by the name of a technique` : ""}`, g.held > 0 && `${n(g.held)} left out, without a certificate`].filter(Boolean).join(" · ");
+  const row = (g) => h("details.entry.block", { open: g.id in unfolded, async ontoggle(e) {
+    if (!e.target.open) return void delete unfolded[g.id];
+    if (g.id in unfolded) return;
+    unfolded[g.id] = await fetch(`/_desk/api/groups?id=${encodeURIComponent(g.id)}`).then((r) => r.json()).catch(() => []);
+    draw();
+  } },
+    h("summary", {}, g.given ? h("span") : box([g], `Choose ${g.title}`), h("span.text__title", {}, rich(g.title)), h("span.small", {}, g.given ? { marked: "Marked, not handed over yet", handed: "Claude has it" }[g.given] : much(g))),
+    h("p.small", {}, g.why),
+    unfolded[g.id]?.length > 0 && h("ul.names", {}, unfolded[g.id].map((e) => h("li", {}, h("a", { href: web(e.path ?? `/atom/${e.name}`), target: "_blank", rel: "noopener" }, rich(e.title ?? e.name)), h("span.small", {}, e.held ? "left out" : e.new ? "new" : e.small ? "name of a technique" : "changed")))));
+  return [
+    h("h2.besides", {}, "The library and the site"),
+    h("p.lead", {}, "What a release would bring besides texts. It probably needs none of your attention, but nothing of it goes online until you mark it and hand it to Claude."),
+    left.length > 0 && h("label.all", {}, box(left, "Choose all groups"), `Choose all ${n(left.length)}`),
+    [...Map.groupBy(left, (g) => g.subject ?? "The site")].map(([subject, some]) => h("section.group", {}, h("header", {}, h("h3", {}, subject), h("label.all", {}, box(some, `Choose all in ${subject}`), many(some.length, "group"))), h("div", {}, some.map(row)))),
+    given.length > 0 && h("section.group", {}, h("header", {}, h("h3", {}, "Marked by you"), h("p.small", {}, `${upper(many(given.length, "group"))}, as they are now`)), h("div", {}, given.map(row))),
+  ];
+}
+
 /** The next release, whole: one yes lets it go. */
 function online() {
   const go = S.release ?? [], held = those("approved").filter((t) => !t.passes), given = Object.values(S.releases ?? {}).sort((a, b) => b.at.localeCompare(a.at))[0];
-  const same = given && given.texts.map((t) => t.id + t.mark).sort().join() === go.map((t) => t.id + t.mark).sort().join();
-  const row = (t) => h(t.path ? "a.text" : "div.text.text--two", { href: t.path }, h("span.text__title", {}, rich(t.title)), h("span.small", {}, t.why ?? stand(t)));
+  const loose = besides(), some = (S.groups ?? []).filter((g) => taken.has(g.id)), block = new Set((S.groups ?? []).map((g) => g.id));
+  const key = (texts) => texts.filter((t) => !/^(entries|site):/.test(t.id)).map((t) => t.id + t.mark).sort().join();
+  const same = given && !some.length && key(given.texts) === key(go);
+  const missing = (t) => (S.waits?.[t.id] ?? []).filter((id) => !taken.has(id)), stuck = go.filter((t) => missing(t).length);
+  const row = (t) => h(t.path ? "a.text" : "div.text.text--two", { href: t.path }, h("span.text__title", {}, rich(t.title), missing(t).length > 0 && h("small.after", {}, `Waits for ${missing(t).map((id) => `“${called(id)}”${block.has(id) ? ", a group below" : ""}`).join("; ")}`)), h("span.small", {}, t.why ?? stand(t)));
+  const all = go.length + some.length;
   const open = (S.batches ?? []).map((b) => ({ ...b, left: S.texts.filter((t) => t.batch === b.name && t.asked && t.standing !== "approved").length, mates: S.texts.filter((t) => t.batch === b.name && !t.asked).length })).filter((b) => b.left);
   const count = (how) => go.filter((t) => how.includes(t.how)).length;
   return [
     h("h1", {}, "Going online"),
     h("p.lead", {}, "This is the next release. Nothing in it goes online until you say yes, and one yes covers the whole list. A text you do not want yet: comment on it, and it leaves the list."),
+    h("p.when", {}, `What you hand over goes online ${evening()} in Rome, or earlier if you tell Claude so.`),
     h("div.gate", {}, h("div", {}, h("b", {}, n(count(["read", "listed"]))), h("p", {}, "approved by you")), h("div", {}, h("b", {}, n(count(["batch"]))), h("p", {}, "passed with a batch, not read by you")), h("div", {}, h("b", {}, n(count(["automatic"]))), h("p", {}, "automatic, not read by you"))),
     h("div.row", { style: "margin-top:26px" },
-      go.length > 0 && !same && twice(`Let ${go.length === 1 ? "this one" : `all ${n(go.length)}`} go online`, "Sure? Press again", async () => { if (await send("release", { texts: go })) { say("Your yes is kept. Hand it to Claude now."); hand(); } }, "button.button--main"),
-      same && h("p", {}, given.handed ? "Claude has your yes for this list." : "You said yes to this list. Hand it to Claude."),
+      all > 0 && !same && twice(`Mark ${[go.length && many(go.length, "text"), some.length && many(some.length, "group")].filter(Boolean).join(" and ")} as ready`, "Sure? Press again", async () => { if (await send("release", { texts: go, groups: some.map(({ id, mark }) => ({ id, mark })) })) { taken.clear(); say("Your yes is kept. Hand it to Claude now."); hand(); } }, "button.button--main"),
+      same && h("p", {}, given.handed ? `Claude has your yes for this list. What is not online yet goes online ${evening()}.` : "You said yes to this list. Hand it to Claude."),
       same && !given.handed && h("button.plain", { onclick: () => send("hold") }, "Take it back"),
       S.online && h("p.small", {}, `The site online is as of ${day(S.online.at)}.`)),
+    stuck.length > 0 && h("p.small", { style: "margin-top:14px" }, `${upper(many(stuck.length, "text"))} on this list ${stuck.length === 1 ? "links" : "link"} to something that is not online yet and stays behind until that goes online too. Each says what it waits for.`),
     open.map((b) => h("p.small", { style: "margin-top:14px" }, `“${b.name}”: ${many(b.left, "drawn text")} left to read, then ${n(b.mates)} more can pass.`)),
     Object.entries(HOW).map(([how, name]) => { const some = go.filter((t) => t.how === how); return some.length > 0 && h("section.group", { style: "margin-top:32px" }, h("header", {}, h("h2", {}, name), h("p.small", {}, many(some.length, "text"))), h("div", {}, some.map(row))); }),
     held.length > 0 && h("section.group", {}, h("header", {}, h("h2", {}, "Approved, held back"), h("p.small", {}, "Not finished, or being reworked")), h("div", {}, held.map((t) => row({ ...t, why: null })))),
-    !go.length && h("p.nothing", { style: "margin-top:48px" }, "Nothing is ready to go online."),
+    !go.length && h("p.nothing", { style: "margin-top:48px" }, "No text is ready to go online."),
+    loose,
   ];
 }
 
@@ -362,14 +404,14 @@ async function copy(words) {
 
 function hand() {
   const { words, names } = S.hand, box = $("hand");
-  box.replaceChildren(
+  box.replaceChildren(...[
     h("h2", {}, words ? "For Claude" : "Nothing new for Claude"),
-    words ? h("p.quiet", {}, "Copy this and paste it into the thread. The desk then remembers that Claude has it.") : h("p.quiet", {}, "What you decide or write appears here."),
+    words ? [h("p.quiet", {}, "Copy this and paste it into the thread. The desk then remembers that Claude has it."), names.releases.length + names.verdicts.length > 0 && h("p.when", {}, `What you approved goes online ${evening()} in Rome if it is finished, or earlier if you tell Claude so.`)] : h("p.quiet", {}, "What you decide or write appears here."),
     words && h("pre", { tabIndex: 0 }, words),
     h("div.row", { style: "margin-top:18px" }, words && h("button.button.button--main", { async onclick() { if (await copy(words)) { await send("handed", { names }); box.close(); } } }, "Copy"),
       web(S.board.thread ?? "") && h("a", { href: S.board.thread, target: "_blank", rel: "noopener" }, "Open the thread"),
       h("label.plain", { style: "cursor:pointer" }, "Bring in a file from Claude", h("input", { type: "file", accept: ".json,application/json", hidden: true, onchange(e) { bring(e.target.files[0]); box.close(); } })),
-      h("button.plain", { onclick: () => box.close(), style: "margin-left:auto" }, "Close")));
+      h("button.plain", { onclick: () => box.close(), style: "margin-left:auto" }, "Close"))].flat().filter(Boolean));
   box.showModal();
 }
 async function bring(file) {

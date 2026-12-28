@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { blamed, joined, onceEach, oneHead } from "./prepare.mjs";
 import { both, closed, lines } from "./rules.mjs";
-import { Refused, Store, again, checks, decide, handing, letGo, passes, release, sane, standing } from "./store.mjs";
+import { Refused, Store, again, checks, decide, handing, letGo, offered, passes, release, sane, standing, waits } from "./store.mjs";
 
 const text = { id: "reading:dev.a.b", mark: "m1", title: "A", review: "read", lean: { claims: 2, open: 0, used: 1, bare: [] } };
 const at = "2026-12-26T20:00:00Z";
@@ -147,9 +147,30 @@ test("one yes covers the list that was seen, and no other", (t) => {
   assert.throws(() => letGo(s, seen, [{ ...small, mark: "m2" }], [drill]), Refused);
   assert.throws(() => letGo(s, [], [], []), Refused);
   letGo(s, seen, [small], [drill]);
-  letGo(s, seen, [small], [drill], new Date(Date.now() + 5));
+  letGo(s, seen, [small], [drill], { now: new Date(Date.now() + 5) });
   assert.equal(Object.keys(s.all("releases")).length, 1);
   assert.match(handing(s.read(), [small]).words, /^- reading:b \(`reading:b` as of `m1`\): automatic; route automatic; A small correction\.$/m);
+});
+
+test("a group goes online only when it was marked, as it was then", (t) => {
+  const s = desk(t), near = { id: "entries:ring-near", mark: "0123456789", title: "Near rings", why: "Each has its certificate." }, site = { ...near, id: "site:web", title: "The site" }, groups = [near, site];
+  assert.throws(() => letGo(s, [], [], [], { groups }), Refused);
+  assert.throws(() => letGo(s, [], [], [], { groups, chosen: [{ id: near.id, mark: "old" }] }), Refused);
+  letGo(s, [], [], [], { groups, chosen: [near] });
+  assert.deepEqual(offered(s.read(), groups).map((g) => g.given), ["marked", null]);
+  // A second one marked before the hand-off joins the first.
+  letGo(s, [], [], [], { groups, chosen: [site], now: new Date(Date.now() + 5) });
+  const { words, names } = handing(s.read(), []);
+  assert.match(words, /^- Near rings \(`entries:ring-near` as of `0123456789`\): automatic; route automatic; Each has its certificate\.$/m);
+  assert.match(words, /`site:web`/);
+  assert.equal(names.releases.length, 1);
+  assert.equal(offered(s.read(), [{ ...near, mark: "changed" }])[0].given, null);
+});
+
+test("a text waits for what it links to, also through another one", () => {
+  const list = [{ id: "reading:a", needs: ["reading:b"] }, { id: "reading:b", needs: ["reading:a", "entries:x"] }, { id: "reading:c", needs: ["reading:d"] }, { id: "reading:e" }];
+  assert.deepEqual(waits(list, [{ id: "entries:x", given: null }]), { "reading:a": ["entries:x"], "reading:b": ["entries:x"], "reading:c": ["reading:d"] });
+  assert.deepEqual(waits(list, [{ id: "entries:x", given: "marked" }]), { "reading:c": ["reading:d"] });
 });
 
 test("a link that two branches add stands once", () => {

@@ -25,6 +25,7 @@ os.chdir(checkout)
 import astra  # noqa: E402
 import astra_work  # noqa: E402
 import release  # noqa: E402
+import release_tree  # noqa: E402
 
 ONLINE = "origin/online"
 FIRST_DAY = datetime.date(2026, 12, 25)
@@ -209,6 +210,16 @@ def files_of(units):
     return list(dict.fromkeys(files + [f for f in beside if f in here.files]))
 
 
+def needs(units):
+    """What a text links to that is not online: readings, and families of the library with new entries."""
+    said = "\n".join(here.read(p) for u in units for p in here.parts(u) if not p.endswith(".svg"))
+    words = set(re.findall(r"[\w-]+(?:\.[\w-]+)+", said))
+    readings = {f"reading:{r}" for r in words & (here.beside.keys() - online.beside.keys())}
+    families = {f"entries:{here.atoms[a].split('/')[2]}" for a in words & (here.atoms.keys() - online.atoms.keys())}
+    drilled = {f"family:{f}" for f in re.findall(r"\bfamily: *([\w-]+)", said)} & present.keys() - before.keys()
+    return sorted((readings | families | drilled) - set(units))
+
+
 def main_file(unit):
     """The file that holds the words. A story keeps its drawings in another one."""
     return next(f for f in here.parts(unit) if (f.endswith("/text.md") if unit in written else "/pictures/" not in f))
@@ -255,7 +266,7 @@ for unit in present:
         "title": designs[name]["title"] if kind == "design" else title_of(file, name),
         "mark": "-".join(present[u][:10] for u in [unit, *also]),
         "review": state, "lean": proved, "rests": rests.get(unit),
-        "said": claim.get("said") if claim else None, "pull": held.get(file), "draft": held.get(file) in drafts, **triage(unit),
+        "said": claim.get("said") if claim else None, "pull": held.get(file), "draft": held.get(file) in drafts, "needs": needs([unit, *also]), **triage(unit),
     })
     covered |= {unit, *also}
 texts.sort(key=lambda t: (list(KINDS).index(t["kind"]), t["subject"], t["group"], t["id"]))
@@ -298,16 +309,20 @@ for unit in present:
     texts.append({"id": unit, "kind": kind, "subject": "Corrections to what is online", "group": subject, "path": address, "title": title_of(path, name),
                   "mark": present[unit][:10], "review": state, "lean": proved, "rests": rests.get(unit),
                   "said": (latest.get(unit) or {}).get("said"),
-                  "pull": None, "draft": False, "changes": what, **triage(unit, size)})
+                  "pull": None, "draft": False, "changes": what, "needs": needs([unit, *also]), **triage(unit, size)})
     covered.add(unit)
 
 for t in texts:
     t["ready"] = finished(t)
 
 # What has no page of its own at the desk: exercises, and plans that changed. They go online with the texts they belong to.
-beside = [{"id": u, "mark": present[u][:10], **dict(zip(("title", "path"), place_of(u))), "route": "automatic", "why": rules["kinds"][u.split(":")[0]]["why"], "new": u not in before,
+beside = [{"id": u, "mark": present[u][:10], **dict(zip(("title", "path"), place_of(u))), "route": "automatic", "why": rules["kinds"][u.split(":")[0]]["why"], "new": u not in before, "needs": needs([u]),
            "ready": review(u) == "read" and not lean(files_of([u]))["open"] and u not in rests}
           for u in present if u.split(":")[0] in ("drills", "family") and u not in covered and before.get(u) != present[u]]
+
+
+# What a release brings besides texts, in groups (tools/release_tree.py).
+groups = release_tree.groups(online, here) if hasattr(release_tree, "groups") else []
 
 
 # ---- every unit of the plan, on its level ----
@@ -372,6 +387,7 @@ out.write_text(json.dumps({
     "texts": texts,
     "rests": rests,
     "beside": beside,
+    "groups": groups,
     "batches": [{**b, "day": str(b["day"])} for b in batches],
     "names": {u: place_of(u)[0] for u in present},
     "levels": by_level,

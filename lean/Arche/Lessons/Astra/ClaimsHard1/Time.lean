@@ -82,7 +82,7 @@ theorem certificate :
     have bound := hi' x
     simp only [pow_succ] at bound
     have := Nat.mul_le_mul_left C le
-    rw [add_mul, mul_assoc]
+    dsimp only
     nlinarith
   · rintro ⟨B, p, M, hM⟩
     obtain ⟨d, c, sim⟩ := simulation M

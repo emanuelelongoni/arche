@@ -102,3 +102,92 @@ theorem no_regret {s : State n} {x : Invite n} {C : Cards n} (hs : scan C s = s)
     apply patch_agrees hc x
     rw [← hs]
     exact mem_union_right _ (mem_filter.mpr ⟨mem_univ _, c, h, Or.inr ⟨changed hx hn.2,rfl⟩⟩)
+
+def trial (C : Cards n) (s : State n) (g : Guest n) (b : Bool) :=
+  walk C (Fintype.card (Wish n)) (insert (g,b) s)
+
+def Decided (s : State n) (g : Guest n) := ∃ b, (g,b) ∈ s
+instance (s : State n) (g : Guest n) : Decidable (Decided s g) := by
+  unfold Decided
+  infer_instance
+
+def choose (C : Cards n) (s : State n) (g : Guest n) : Option (State n) :=
+  if Decided s g then some s
+  else if Consistent (trial C s g true) then some (trial C s g true)
+  else if Consistent (trial C s g false) then some (trial C s g false)
+  else none
+
+private def Valid (C : Cards n) (s : State n) := scan C s = s ∧ Consistent s
+
+private theorem trial_spec (C : Cards n) (s : State n) (g : Guest n) (b : Bool) :
+    insert (g,b) s ⊆ trial C s g b ∧ scan C (trial C s g b) = trial C s g b ∧
+    ∀ x, Models C x → Agrees (insert (g,b) s) x → Agrees (trial C s g b) x :=
+  saturate _ _ _ (Nat.le_add_left _ _)
+
+private theorem agrees_consistent {s : State n} {x : Invite n} (h : Agrees s x) :
+    Consistent s := by
+  intro g ht hf
+  have h1 : x g = true := h _ ht
+  have h2 : x g = false := h _ hf
+  exact Bool.true_ne_false (h1.symm.trans h2)
+
+private theorem choose_spec {C : Cards n} {s : State n} (hs : Valid C s) (g : Guest n) :
+    match choose C s g with
+    | none => ¬ ∃ x, Models C x
+    | some t => Valid C t ∧ s ⊆ t ∧ Decided t g := by
+  have ok (b : Bool) (h : Consistent (trial C s g b)) :
+      Valid C (trial C s g b) ∧ s ⊆ trial C s g b ∧ Decided (trial C s g b) g := by
+    obtain ⟨hi,hf,_⟩ := trial_spec C s g b
+    exact ⟨⟨hf,h⟩,(subset_insert _ _).trans hi, b, hi (mem_insert_self _ _)⟩
+  unfold choose
+  split_ifs with hd ht hf
+  · exact ⟨hs,Subset.rfl,hd⟩
+  · exact ok _ ht
+  · exact ok _ hf
+  · rintro ⟨x,hx⟩
+    obtain ⟨hm,ha⟩ := no_regret hs.1 hs.2 hx
+    have h : Agrees (insert (g,patch s x g) s) (patch s x) := by
+      intro a h
+      rcases mem_insert.mp h with rfl|h
+      · rfl
+      · exact ha _ h
+    have hc := agrees_consistent ((trial_spec C s g _).2.2 _ hm h)
+    cases e : patch s x g <;> rw [e] at hc
+    · exact hf hc
+    · exact ht hc
+
+def process (C : Cards n) : List (Guest n) → State n → Option (State n)
+  | [], s => some s
+  | g::l, s => (choose C s g).bind (process C l)
+
+private theorem process_spec (C : Cards n) (l : List (Guest n)) (s : State n)
+    (hs : Valid C s) :
+    match process C l s with
+    | none => ¬ ∃ x, Models C x
+    | some t => Valid C t ∧ s ⊆ t ∧ ∀ g ∈ l, Decided t g := by
+  induction l generalizing s with
+  | nil => exact ⟨hs, Subset.rfl, by simp⟩
+  | cons g l ih =>
+    have h := choose_spec hs g
+    rw [process]
+    cases e : choose C s g with
+    | none => rw [e] at h; exact h
+    | some t =>
+      rw [e] at h
+      obtain ⟨hv,ht,b,hb⟩ := h
+      have endstate := ih t hv
+      simp only [Option.bind]
+      cases u : process C l t with
+      | none => rw [u] at endstate; exact endstate
+      | some z =>
+        rw [u] at endstate
+        obtain ⟨vz,hz,hd⟩ := endstate
+        refine ⟨vz,ht.trans hz,?_⟩
+        intro i hi
+        rcases List.mem_cons.mp hi with rfl|hi
+        · exact ⟨b,hz hb⟩
+        · exact hd i hi
+
+/-- In a complete state membership of the positive wish reads off the invitation. -/
+def solve (C : Cards n) : Option (Invite n) :=
+  (process C (List.finRange n) ∅).map fun s g => decide ((g,true) ∈ s)

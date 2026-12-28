@@ -41,7 +41,7 @@ private lemma preserved (p : X) {u : X → ℝ} (hu : ContDiff ℝ ∞ u) :
     integral_sub_right_eq_self g, smul_eq_mul]
   change _ = ∫ x, g x
   norm_num
-  <;> ring
+  ring
 
 private lemma finite {u : X → ℝ} (hu : ContDiff ℝ ∞ u) (hs : HasCompactSupport u) :
     Integrable (fun x => ‖fderiv ℝ u x‖^2) := by
@@ -96,10 +96,63 @@ private lemma stack (p : X) {r : ℝ} (hr : 0 < r) :
       rw [integral_add (finite hb (compact sb.subset)) (finite hv (compact sv))]
       change energy b + energy (u ∘ stretch p) = _
       rw [preserved p hu, he]
+      unfold energy
       push_cast
       ring
 
-#check tsupport_add
-#check isOpen_setOf_forall
-#check integral_eq_setIntegral_of_support_subset
-#check ContDiff.const_mul
+private lemma localEnergy {u : X → ℝ} (hs : tsupport u ⊆ square) :
+    (∫ x in square, ‖gradient u x‖^2) = energy u := by
+  have e (x : X) : ‖gradient u x‖ = ‖fderiv ℝ u x‖ := by
+    rw [← toDual_gradient, LinearIsometryEquiv.norm_map]
+  simp_rw [e]
+  apply setIntegral_eq_integral_of_forall_compl_eq_zero
+  intro x hx
+  rw [fderiv_of_notMem_tsupport ℝ (show x ∉ tsupport u from fun h => hx (hs h))]
+  simp
+
+private lemma small (p : X) (hp : p ∈ square) (δ : ℝ) (hd : 0 < δ) :
+    ∃ v : X → ℝ, ContDiff ℝ ∞ v ∧ HasCompactSupport v ∧ tsupport v ⊆ square ∧
+      √(∫ x in square, ‖gradient v x‖^2) < δ ∧ v p = 1 := by
+  have op : IsOpen square := by
+    unfold square
+    rw [setOf_forall]
+    exact isOpen_iInter_of_finite fun j => isOpen_Ioo.preimage (by fun_prop)
+  obtain ⟨r, hr, hsub⟩ := nhds_basis_closedBall.mem_iff.mp (op.mem_nhds hp)
+  obtain ⟨C, hC⟩ := stack p hr
+  obtain ⟨n, hn⟩ := exists_nat_gt (max 0 (C / δ^2))
+  obtain ⟨hn0, hlt⟩ := max_lt_iff.mp hn
+  obtain ⟨u, hu, hs, he, en⟩ := hC n
+  let v (x : X) := (n:ℝ)⁻¹ * u x
+  have sv : tsupport v ⊆ closedBall p r := by
+    apply closure_minimal _ isClosed_closedBall
+    intro x hx
+    apply hs
+    apply subset_tsupport
+    show u x ≠ 0
+    intro h
+    exact hx (by simp [v, h])
+  refine ⟨v, contDiff_const.mul hu, compact sv, sv.trans hsub, ?_, by simp [v, he, hn0.ne']⟩
+  rw [localEnergy (sv.trans hsub)]
+  apply (Real.sqrt_lt (integral_nonneg (fun _ => sq_nonneg _)) hd.le).mpr
+  have e (x : X) : ‖fderiv ℝ v x‖^2 = ((n:ℝ)⁻¹)^2 * ‖fderiv ℝ u x‖^2 := by
+    rw [v, fderiv_const_mul (hu.differentiable (by simp) x), norm_smul, Real.norm_eq_abs,
+      abs_of_pos (by positivity), mul_pow]
+  unfold energy at en ⊢
+  simp_rw [e]
+  rw [integral_const_mul, en]
+  have hc := (div_lt_iff₀ (by positivity : 0 < δ^2)).mp hlt
+  field_simp
+  nlinarith
+
+/-- Failure of the epsilon-delta condition at the zero function. -/
+theorem certificate (p : X) (hp : p ∈ square) :
+    ¬ ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ v : X → ℝ,
+      ContDiff ℝ ∞ v → HasCompactSupport v → tsupport v ⊆ square →
+      √(∫ x in square, ‖gradient v x‖^2) < δ → |v p| < ε := by
+  intro h
+  obtain ⟨δ, hd, bound⟩ := h 1 one_pos
+  obtain ⟨v, hv, hc, hs, ht, he⟩ := small p hp δ hd
+  simpa [he] using bound v hv hc hs ht
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaPiecesQuestionTooStiff1.Point

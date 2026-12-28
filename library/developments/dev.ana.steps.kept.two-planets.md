@@ -160,10 +160,10 @@ So a symmetric step that has the order $1$ at all has at least the order $2$. Le
 
 ## What the planet keeps
 
-For the planet the push always points to the sun. Look at the triangle with the corners sun, place, next place. [The push changes none of these areas][^newton], nor does the drift. So the calculated planet sweeps out equal areas in equal times. This is Kepler's second law, exactly, for every step size.
+For the planet the push always points to the sun. Look at the triangle with the corners sun, place, next place. Let $q$ be the place, seen from the sun, and $p$ the speed with which the planet drifts. The next place is $q + hp$, so the area of the triangle is $\tfrac{h}{2}\,|\det(q, p)|$ for $h > 0$. The push adds a multiple of $q$ to $p$, the drift adds a multiple of $p$ to $q$, and neither changes the determinant. So [all the triangles have the same area][^newton], and the calculated planet sweeps out equal areas in equal times. This is Kepler's second law, exactly, for every step size.
 
 [^newton]: ![areas]
-  A planet in pushes and drifts. All the triangles have the same area.
+  A planet in pushes and drifts, with the sun as the common corner of all the triangles.
 
 It is an old proof. Newton let the planet run straight on for a short time, gave it a push towards the sun, and let it run on again. He then made the pieces shorter and shorter. We may stop before that, and we have a good algorithm.
 
@@ -190,7 +190,7 @@ If both old values are used, the step is in general not made of two such shears.
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- For a long time the size of an error matters less than whether it always has the same direction. Ask what the true motion keeps, and look for a step that keeps the same or something near it.
+- Over many steps, ask whether small errors accumulate or stay within fixed bounds. Ask also what the true motion keeps, and look for a step that keeps the same or something near it.
 - Add to one coordinate something that depends only on the others. This can always be undone, even if the amount is rounded before it is added.
 - A symmetry can kill an error: what must be both even and odd is $0$.
 - A result that looks right for a thousand turns is an experiment and not a proof.

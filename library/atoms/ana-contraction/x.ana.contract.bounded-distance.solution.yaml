@@ -1,0 +1,52 @@
+id: x.ana.contract.bounded-distance.solution
+kind: solution
+cluster: ana-contraction
+status: draft
+title: Count the steps that lie behind
+gist: A point is low if it can be the end of a long walk, and this height needs no choice.
+body: |-
+  *The answer*
+
+  (b) For $x\ne p$ let $n(x)$ be the largest $n\ge0$ for which $x$ is $T^ny$ for some $y$. Take $d(x,x)=0$ and $d(x,y)=\varphi(x)+\varphi(y)$ for $x\ne y$, with $\varphi(p)=0$ and $\varphi(x)=2^{-n(x)}$ for $x\ne p$.
+
+  (c) There is none on $\mathbb R$. On $[0,1]$ the usual distance is one.
+
+  *The argument*
+
+  *Step 1.* If there is such a distance, then $p$ is the only point in all $T^n(X)$. The point $p=T^np$ belongs to all of them. Let $x$ belong to all of them, and let $q<1$ be the factor of $T$. For each $n$ there is $y$ with $x=T^ny$, and so $d(x,p)=d(T^ny,T^np)\le q^nM$. This holds for every $n$, so $d(x,p)=0$.
+
+  *Step 2.* If $p$ is the only point in all $T^n(X)$, the distance in the answer has the desired properties. Let $T^0(X)=X$. We have $T^{n+1}(X)\subseteq T^n(X)$. So each $x\ne p$ belongs to $T^n(X)$ for $n\le n(x)$ and for no other $n$, with a number $n(x)\ge0$. If $x\ne p$ and $Tx\ne p$, then $n(Tx)\ge n(x)+1$, because $x=T^ny$ gives $Tx=T^{n+1}y$. So $\varphi(Tx)\le\frac12\varphi(x)$, and this also holds if $Tx=p$. The point $Tp$ belongs to all $T^{n+1}(X)$ with $n\ge0$, and so $Tp=p$. In [[ana.contract.bessaga.proof]] it is shown that for such a function $\varphi$ the space is complete and $T$ is a contraction with the factor $\frac12$. As $\varphi\le1$, all distances are at most $2$.
+
+  *Step 3.* The answer to (c) is right. On $\mathbb R$ every $x$ is $T^n(2^nx)$. So all points belong to all $T^n(\mathbb R)$, and by the first step there is no such distance. On $[0,1]$ the usual distance is complete, bounded by $1$, and halved by $T$. $\blacksquare$
+
+  *Remarks*
+
+  Nothing had to be chosen here. Without the bound one needs in general a choice of one point in each piece of the set, and [[set.choice.bessaga]] says how much choice this is.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+solves: x.ana.contract.bounded-distance
+requires:
+- atom: ana.contract.bessaga.proof
+  capability: apply
+  reason: A function that a step makes smaller gives a complete distance.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If there is such a distance, then $p$ is the only point in all $T^n(X)$.
+  title: A bounded distance leaves one point
+- id: s2
+  output: If $p$ is the only point in all $T^n(X)$, the distance in the answer has the desired properties.
+  title: Heights from the past
+- id: s3
+  output: The answer to (c) is right.
+  title: The two examples
+  after:
+  - s1

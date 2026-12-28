@@ -1,0 +1,70 @@
+id: top.dynamics.attractor-draws.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: Follow each point with the same map
+gist: If a point has a partner nearby, both are sent on by the same map, and their images are nearer still.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $a\in A$ let $\delta_B(a)$ be the least distance of $a$ from a point of $B$. It exists because $B$ is compact and not empty. Since $|\delta_B(a)-\delta_B(a')|\le d(a,a')$, the function $\delta_B$ is continuous and has a largest value on $A$. The number $D(A,B)$ is the larger one of this value and the largest value of $\delta_A$ on $B$.
+
+  It is clear that $D(A,B)=D(B,A)$ and $D(A,A)=0$. If $D(A,B)=0$, every point of $A$ is a point of $B$ and conversely, so $A=B$. For the triangle inequality let $C$ be a third set. Each $a\in A$ has a point $b\in B$ with $d(a,b)\le D(A,B)$, and this has a point $c\in C$ with $d(b,c)\le D(B,C)$. So $d(a,c)\le D(A,B)+D(B,C)$. The same holds in the other direction.
+
+  *Step 2.* Part (b) holds. The sets $F(A)$ and $F(B)$ are finite unions of images of compact sets under continuous maps, so they are compact. A point of $F(A)$ has the form $f_i(a)$. There is $b\in B$ with $d(a,b)\le D(A,B)$, and $f_i(b)\in F(B)$ has a distance of at most $q\,D(A,B)$ from $f_i(a)$. The same holds with $A$ and $B$ exchanged.
+
+  *Step 3.* Part (c) holds. By [[top.dynamics.hutchinson]] $F(K)=K$, so $F^n(K)=K$. Use the second step $n$ times for $A$ and $K$.
+
+  *Step 4.* Part (d) holds. By the first two steps
+  $$D(A,K)\le D(A,F(A))+D(F(A),F(K))\le D(A,F(A))+q\,D(A,K).$$
+  Bring the last term to the left side. $\blacksquare$
+
+  *Remarks*
+
+  Part (d) is used to store pictures. For a picture $A$ one looks for a few contractions with $F(A)$ close to $A$, that is, one covers $A$ as well as one can with smaller copies of itself. The maps are then kept in place of the picture, and (d) bounds the error.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+proves: top.dynamics.attractor-draws
+requires:
+- atom: top.dynamics.hutchinson
+  capability: apply
+  reason: The attractor is not changed by a step.
+- atom: ana.contract.compact
+  capability: apply
+  reason: The distance from a compact set is attained, and so is its largest value.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The distance of two sets
+- id: s2
+  output: Part (b) holds.
+  title: A step shrinks it
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The walk of sets
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: One step tells the distance
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $X$ is complete.
+  used_in: []
+  note: It is needed for the existence of $K$, which is part of the setting.
+- hypothesis: $d(f_ix,f_iy)\le q\,d(x,y)$ with $q<1$.
+  used_in:
+  - s2
+  - s3
+  - s4

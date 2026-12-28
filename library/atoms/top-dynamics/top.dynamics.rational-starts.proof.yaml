@@ -1,0 +1,66 @@
+id: top.dynamics.rational-starts.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: The denominators grow
+gist: A step squares the odd part of the denominator, and if there is none it makes the power of two larger.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. The walks are $0,0,\ldots$, then $\frac14,\frac34,\frac34,\ldots$, then $\frac12,1,0,0,\ldots$, then $\frac34,\frac34,\ldots$ and $1,0,0,\ldots$
+
+  *Step 2.* If the denominator of $x_0$ in lowest terms has an odd factor larger than $1$, all $x_n$ are different. Let $x_n=\frac ab$ in lowest terms, and let $c$ be the largest odd divisor of $b$, with $c>1$. Then $x_{n+1}=\frac{4a(b-a)}{b^2}$. An odd prime number that divides $b$ does not divide $a$, and so it does not divide $4a(b-a)$. So the largest odd divisor of the denominator of $x_{n+1}$ in lowest terms is $c^2$. By induction these divisors are $c,c^2,c^4,c^8,\ldots$, and they are different.
+
+  *Step 3.* If the denominator of $x_0$ in lowest terms is $2^m$ with $m\ge3$, all $x_n$ are different. Let $x_n=\frac a{2^m}$ with $a$ odd and $m\ge3$. Then $x_{n+1}=\frac{a(2^m-a)}{2^{2m-2}}$, and the numerator is odd. Since $2m-2>m$, the exponents grow in each step.
+
+  *Step 4.* Part (b) holds. The fractions between $0$ and $1$ with the denominators $1$, $2$ and $4$ are the five numbers in (a). So by the last two steps all $x_n$ are different. If $x_{n+k}-x_n\to0$, then $x_{n+k}=x_n$ for some $n$ by [[top.dynamics.no-near-return]], a contradiction. If the walk converged, $x_{n+1}-x_n$ would tend to $0$.
+
+  *Step 5.* Part (c) holds. As the cosine is even and has the period $2$ in $t$, we may assume that $0\le t\le1$. Let $x_0=\sin^2\frac{\pi t}2=\frac{1-\cos\pi t}2$, which is rational. By [[top.dynamics.tent]] $x_n=\sin^2\frac{\pi t_n}2$ with $t_0=t$ and $t_{n+1}=1-|1-2t_n|$. If $b$ is a denominator of $t$, all $t_n$ are multiples of $\frac1b$ between $0$ and $1$. So there are only finitely many of them, and the $x_n$ are not all different. By the second and third step $x_0$ is one of the five numbers in (a), and $\cos\pi t=1-2x_0$. $\blacksquare$
+
+  *Remarks*
+
+  A calculator cannot show this walk. It keeps only finitely many different numbers, so its walk must repeat sooner or later.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+proves: top.dynamics.rational-starts
+requires:
+- atom: top.dynamics.no-near-return
+  capability: apply
+  reason: A walk that nearly repeats does repeat.
+- atom: top.dynamics.tent
+  capability: apply
+  reason: Rational points of the tent map are carried to the parabola.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Five starts
+- id: s2
+  output: If the denominator of $x_0$ in lowest terms has an odd factor larger than $1$, all $x_n$ are different.
+  title: An odd factor in the denominator
+- id: s3
+  output: If the denominator of $x_0$ in lowest terms is $2^m$ with $m\ge3$, all $x_n$ are different.
+  title: Powers of two
+- id: s4
+  output: Part (b) holds.
+  title: No settling
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: Rational cosines
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $x_0$ is rational.
+  used_in:
+  - s2
+  - s3

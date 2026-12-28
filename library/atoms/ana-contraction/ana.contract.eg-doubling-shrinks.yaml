@@ -1,0 +1,49 @@
+id: ana.contract.eg-doubling-shrinks
+kind: example
+cluster: ana-contraction
+status: draft
+title: Doubling is a contraction
+gist: For the usual distance doubling pushes all numbers away from zero, and for two other distances it halves everything.
+body: |-
+  *The map*
+
+  Let $T(x)=2x$ on $\mathbb R$. For the usual distance $T$ doubles all distances. But $T^n(x)=2^nx$ equals $x$ only for $x=0$. So by [[ana.contract.bessaga]] there is a complete distance for which $T$ is a contraction. Here are two.
+
+  *By way of zero*
+
+  Let $\varphi(0)=0$ and $\varphi(x)=\frac1{|x|}$ for $x\ne0$. Then $\varphi(2x)=\frac12\varphi(x)$. Let $d(x,x)=0$ and $d(x,y)=\varphi(x)+\varphi(y)$ for $x\ne y$. This is a complete distance, and $d(2x,2y)=\frac12d(x,y)$. In [[ana.contract.bessaga.proof]] this is shown for every function $\varphi$ of this kind.
+
+  *Turned inside out*
+
+  Let $\sigma(0)=0$ and $\sigma(x)=\frac1x$ for $x\ne0$. This map exchanges the points of $\mathbb R$, and $\sigma(2x)=\frac12\sigma(x)$. Let $d'(x,y)=|\sigma(x)-\sigma(y)|$. Then $\sigma$ carries $d'$ to the usual distance, for which $\mathbb R$ is complete. So $\mathbb R$ is complete for $d'$ as well, and
+  $$d'(2x,2y)=\tfrac12d'(x,y).$$
+
+  *What has changed*
+
+  For both distances the walk $1,2,4,8,\ldots$ converges to $0$. Large numbers are now near to $0$, and small ones are far away. The points and the map are the same as before. "Near" is a word about the distance, and so is "contraction". That $0$ is the only point which $T$ ever brings back to its place does not depend on a distance at all.
+
+  For the first distance all numbers other than $0$ are isolated. For the second one $3$ and $3.001$ are still near to each other. So the distance is far from being determined by the map.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.contraction
+  capability: apply
+  reason: Check completeness and the factor of a contraction.
+- atom: ana.contract.bessaga
+  capability: recognise
+  reason: See by an example what the theorem allows.
+relations:
+- relation: illuminates
+  target: ana.contract.bessaga
+  reason: The distances can be written down here.
+parts:
+- id: the-map
+  title: The map
+- id: by-way-of-zero
+  title: By way of zero
+- id: turned-inside-out
+  title: Turned inside out
+- id: what-has-changed
+  title: What has changed

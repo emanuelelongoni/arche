@@ -1,0 +1,50 @@
+id: ana.contract.compact-orbits.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Watch the walker who is farthest behind
+gist: The largest distance that is left after n steps goes down, and in the limit a point that has not arrived would
+  have to stand still.
+body: |-
+  *The argument*
+
+  *Step 1.* The numbers $M_n=\max_{x\in K}d(T^nx,p)$ exist and satisfy $M_{n+1}\le M_n$. The map $T$ is continuous, since $d(Tx,Ty)\le d(x,y)$. So $x\mapsto d(T^nx,p)$ is continuous and has a largest value, by [[ana.contract.compact]]. For every $x$ we have $d(T^{n+1}x,p)=d(T(T^nx),Tp)\le d(T^nx,p)\le M_n$.
+
+  *Step 2.* We have $M_n\to0$. By the first step $M_n$ converges to some $c\ge0$, and $M_n\ge c$. For $n\ge1$ choose $x_n$ with $d(T^nx_n,p)=M_n$, and let $y_n=T^{n-1}x_n$. Then $d(y_n,p)\le M_{n-1}$ and $d(Ty_n,p)=M_n$. A subsequence of the $y_n$ converges to a point $y\in K$. As $T$ is continuous, $d(y,p)\le c$ and $d(Ty,p)=c$. If $c>0$, then $Ty\ne p$, so $y\ne p$, and $c=d(Ty,Tp)<d(y,p)\le c$, a contradiction. So $c=0$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+proves: ana.contract.compact-orbits
+requires:
+- atom: ana.contract.compact
+  capability: apply
+  reason: Continuous functions have largest values, and sequences have convergent subsequences.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers $M_n=\max_{x\in K}d(T^nx,p)$ exist and satisfy $M_{n+1}\le M_n$.
+  title: The largest distance goes down
+- id: s2
+  output: We have $M_n\to0$.
+  title: Its limit is zero
+  after:
+  - s1
+hypotheses:
+- hypothesis: $K$ is compact and not empty.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $d(Tx,Ty)<d(x,y)$ for all $x\ne y$.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: For each $n$ the start $x_n$ is taken whose walk is farthest from $p$ after $n$ steps. In the limit
+    these walkers give a point that a step would bring no closer to $p$.
+  span:
+  - s1
+  - s2

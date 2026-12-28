@@ -1,0 +1,81 @@
+id: ana.fourier.powers-determine.proof
+kind: proof
+cluster: ana-fourier
+status: draft
+title: From powers to continuous functions, and from these to sets
+gist: Sums of powers approximate every continuous function on the circle, and continuous functions approximate every
+  closed set from above.
+body: |-
+  *The argument*
+
+  A *trigonometric sum* is a function $g(z)=\sum_{k=-m}^mc_kz^k$ on $S$ with complex numbers $c_k$.
+
+  *Step 1.* In (a) we have $\int g\,d\mu=\int g\,d\nu$ for every trigonometric sum $g$, and in (b) $\int g\,d\mu_n\to\int g\,d\mu$. For the power $z^0=1$ all integrals are $1$. For $k\ge1$ this is assumed. On $S$ we have $z^{-k}=\overline{z^k}$, so the integral of $z^{-k}$ is the complex conjugate of the integral of $z^k$. Finite sums follow.
+
+  *Step 2.* Part (b) holds, and in (a) $\int f\,d\mu=\int f\,d\nu$ for every continuous $f:S\to\mathbb C$. The trigonometric sums contain the constants, and with $g$ and $h$ also $g+h$, $gh$ and $\overline g$. The function $z$ is one of them and has different values at different points. As $S$ is compact, [[top.compact.stone-weierstrass]] gives for every $\varepsilon>0$ a trigonometric sum $g$ with $|f-g|\le\varepsilon$ on $S$. For measures of total mass $1$ the integrals of $f$ and $g$ differ by at most $\varepsilon$. So
+  $$\Bigl|\int f\,d\mu_n-\int f\,d\mu\Bigr|\le2\varepsilon+\Bigl|\int g\,d\mu_n-\int g\,d\mu\Bigr|,$$
+  and by the first step the last term is smaller than $\varepsilon$ for large $n$. In (a) the same estimate with $\nu$ in place of $\mu_n$ has the last term $0$, and $\varepsilon$ is arbitrary.
+
+  *Step 3.* Part (a) holds. Let $F\subseteq S$ be closed and not empty, and let $\delta(z)$ be the distance of $z$ from $F$. The functions $f_m(z)=\max(0,1-m\,\delta(z))$ are continuous, have values between $0$ and $1$, and are $1$ on $F$. For $z\notin F$ we have $\delta(z)>0$, so $f_m(z)=0$ for large $m$. By [[ana.measure.dominated]] $\int f_m\,d\mu\to\mu(F)$ and $\int f_m\,d\nu\to\nu(F)$. By the second step $\mu(F)=\nu(F)$. This also holds for the empty set. The closed sets contain $S$, the intersection of two of them is closed, and they generate the Borel sets. So $\mu=\nu$ by [[ana.measure.generator]].
+
+  *Step 4.* Part (c) holds. Let $\lambda$ be the uniform distribution. Then $\int_Sz^k\,d\lambda=\frac1{2\pi}\int_0^{2\pi}e^{ik\theta}\,d\theta=0$ for $k\ge1$. By part (a) $\mu=\lambda$. $\blacksquare$
+
+  *Remarks*
+
+  On the line the proof stops in the second step. A polynomial is not bounded there, and it cannot be close to a bounded function everywhere unless it is constant.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+proves: ana.fourier.powers-determine
+requires:
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Approximate continuous functions on the circle by sums of powers.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Pass from continuous functions to closed sets.
+- atom: ana.measure.generator
+  capability: apply
+  reason: Two measures that agree on closed sets are equal.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: In (a) we have $\int g\,d\mu=\int g\,d\nu$ for every trigonometric sum $g$, and in (b) $\int g\,d\mu_n\to\int
+    g\,d\mu$.
+  title: Negative powers for free
+- id: s2
+  output: Part (b) holds, and in (a) $\int f\,d\mu=\int f\,d\nu$ for every continuous $f:S\to\mathbb C$.
+  title: Continuous functions
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Sets
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The uniform distribution
+  after:
+  - s3
+hypotheses:
+- hypothesis: The measures have the total mass $1$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The means of the powers $z^k$ agree for $k\ge1$.
+  used_in:
+  - s1
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: The integral of a continuous function is found within any error from finitely many powers. The measure
+    of a closed set is the limit of integrals of continuous functions.
+  span:
+  - s2
+  - s3

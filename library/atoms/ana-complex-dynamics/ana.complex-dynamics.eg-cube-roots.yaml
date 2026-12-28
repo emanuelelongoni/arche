@@ -1,0 +1,63 @@
+id: ana.complex-dynamics.eg-cube-roots
+kind: example
+cluster: ana-complex-dynamics
+status: draft
+title: Three colours at every border point
+gist: For the three cube roots of one the origin is a place where all three basins meet, and every start that is
+  led to the origin is another.
+body: |-
+  *The step*
+
+  Let $P(z)=z^3-1$. Its zeros are $1$, $\omega=e^{2\pi i/3}$ and $\omega^2$, and
+  $$N(z)=z-\frac{z^3-1}{3z^2}=\frac{2z^3+1}{3z^2}.$$
+  As $\omega^3=1$, we have $N(\omega z)=\omega N(z)$. So a turn by $120^\circ$ about the origin carries the walks into walks, and it takes the basin of $1$ to that of $\omega$, and this one to that of $\omega^2$.
+
+  *From the positive numbers one comes to 1*
+
+  For real $t>0$
+  $$N(t)-1=\frac{(t-1)^2(2t+1)}{3t^2}\ge0,\qquad t-N(t)=\frac{t^3-1}{3t^2}.$$
+  So after one step the walk is at a number that is at least $1$, and from there it goes down and stays at least $1$. By [[ana.line.monotone]] it converges, and its limit $t\ge1$ satisfies $N(t)=t$, so $t=1$. So the positive half of the real axis lies in the basin of $1$. By the symmetry the half lines from $0$ through $\omega$ and through $\omega^2$ lie in the other two basins.
+
+  *The origin*
+
+  At $0$ the step is not defined, so $0$ belongs to no basin. But all three half lines begin there. So every disc around $0$ meets all three basins, and $0$ is a point of their common border.
+
+  *Starts that lead to the origin*
+
+  Let $w$ be a start whose walk arrives at $0$, say $z_n=0$. For example $w=-2^{-1/3}$ with $n=1$, since $2w^3+1=0$. The point $w$ belongs to no basin, because the walk ends at $0$. As a function of the start, $z_n$ is holomorphic near $w$ and not constant. So by [[ana.complex.open-mapping]] it maps every small disc around $w$ onto a set that contains a disc around $0$. This disc meets the three half lines, and therefore the small disc around $w$ contains starts from all three basins. So $w$ is a point of the common border too.
+
+  *The rest of the border*
+
+  For the other points of the border no such calculation is at hand. That all three colours meet there as well is a case of [[ana.complex-dynamics.newton-borders]].
+
+  *A comparison*
+
+  For two zeros the basins are the two sides of a line [[ana.complex-dynamics.newton]]. One may expect three sectors for three zeros, with a border that consists of three half lines. But at an inner point of such a half line only two sectors meet, and this is excluded.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: ana.complex-dynamics.newton-borders
+  capability: apply
+  reason: Compare the common border with the picture for three zeros.
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: Carry the meeting place back along the walk.
+relations:
+- relation: illuminates
+  target: ana.complex-dynamics.newton-borders
+  reason: Some points of the common border can be found by hand.
+parts:
+- id: the-step
+  title: The step
+- id: from-the-positive-numbers-one-comes-to-1
+  title: From the positive numbers one comes to 1
+- id: the-origin
+  title: The origin
+- id: starts-that-lead-to-the-origin
+  title: Starts that lead to the origin
+- id: the-rest-of-the-border
+  title: The rest of the border
+- id: a-comparison
+  title: A comparison

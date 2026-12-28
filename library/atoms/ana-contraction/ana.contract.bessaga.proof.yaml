@@ -1,0 +1,106 @@
+id: ana.contract.bessaga.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Give each point a height, and let every way lead through the fixed point
+gist: Number the points along the walks so that each step goes one level further, make the heights shrink with the
+  level, and measure all distances by way of the fixed point.
+body: |-
+  *The idea*
+
+  Banach's theorem gives each point $x$ a number, its distance from $p$, and a step multiplies this number by at most $q$. Such numbers are all that one needs. If every point has a height that shrinks by the factor $q$ in each step, one can declare that the way from one point to another leads down to $p$ and up again. To find heights, one only has to count steps.
+
+  *The argument*
+
+  *Step 1.* Statement (b) implies (a). If $T$ shrinks distances by the factor $q$, then $T^n$ shrinks them by the factor $q^n<1$. By [[ana.contract.banach]] $T^n$ has exactly one fixed point. As $Tp=p$, this point is $p$.
+
+  *Step 2.* Statement (b) holds if there is a function $\varphi:X\to[0,\infty)$ such that $\varphi(x)=0$ only for $x=p$, and $\varphi(p)=0$, and $\varphi(Tx)\le q\,\varphi(x)$ for all $x\in X$. Let $d(x,x)=0$ and $d(x,y)=\varphi(x)+\varphi(y)$ for $x\ne y$. For $x\neq y$ this is positive, since $\varphi$ is zero at one point only, and it does not depend on the order of $x$ and $y$. For the triangle inequality let $x\ne y$. If $z$ is one of the two points, then $d(x,z)+d(z,y)=d(x,y)$. Otherwise $d(x,z)+d(z,y)=\varphi(x)+2\varphi(z)+\varphi(y)\ge d(x,y)$.
+
+  If $Tx\ne Ty$, then $x\ne y$ and $d(Tx,Ty)=\varphi(Tx)+\varphi(Ty)\le q\,d(x,y)$. If $Tx=Ty$, there is nothing to show. Moreover $\varphi(Tp)\le q\,\varphi(p)=0$, so $Tp=p$.
+
+  It remains to see that $X$ is complete. Let $x_1,x_2,\ldots$ be a Cauchy sequence. If one point occurs in it infinitely often, the sequence converges to this point. Otherwise let $\varepsilon>0$, and let $N$ be such that $d(x_m,x_n)<\varepsilon$ for all $m,n\ge N$. For each $n\ge N$ there is $m\ge N$ with $x_m\ne x_n$, and so $\varphi(x_n)\le d(x_m,x_n)<\varepsilon$. So $\varphi(x_n)\to0$. As $d(x_n,p)\le\varphi(x_n)$, the sequence converges to $p$.
+
+  *Step 3.* Say that $x$ and $y$ are in the same piece if $T^mx=T^ny$ for some $m,n\ge0$; this cuts $X$ into disjoint pieces, and $T$ maps each piece into itself. Only one property of an equivalence relation needs an argument. If $T^mx=T^ny$ and $T^ry=T^sz$, then $T^{m+r}x=T^{n+r}y=T^{n+s}z$. And $x$ and $Tx$ are in the same piece, because $T^1x=T^0(Tx)$.
+
+  *Step 4.* If (a) holds, there is a function $\varphi$ as in the second step on the piece of $p$. As $T^np=p$ for all $n$, the piece of $p$ consists of the $x$ with $T^mx=p$ for some $m\ge0$. Let $m(x)$ be the least such $m$. Let $\varphi(p)=0$ and $\varphi(x)=q^{-m(x)}$ for $x\ne p$. Let $x\ne p$, so that $m(x)\ge1$. If $m(x)=1$, then $Tx=p$ and $\varphi(Tx)=0$. If $m(x)>1$, then $m(Tx)=m(x)-1$ and $\varphi(Tx)=q\,\varphi(x)$.
+
+  *Step 5.* If (a) holds, there is on each piece $C$ that does not contain $p$ a function $\varphi:C\to(0,\infty)$ with $\varphi(Tx)=q\,\varphi(x)$. Choose a point $a\in C$. For $x\in C$ there are $m,n\ge0$ with $T^mx=T^na$. Let $h(x)=n-m$.
+
+  This number does not depend on the choice of $m$ and $n$. For let also $T^{m'}x=T^{n'}a$. Then
+  $$T^{n+m'}a=T^{m+m'}x=T^{n'+m}a.$$
+  If $n+m'$ and $n'+m$ were different, the smaller one of them would give a point $u$ of the walk from $a$ with $T^ru=u$ for some $r\ge1$. By (a) this point would be $p$, and $a$ would be in the piece of $p$. So $n+m'=n'+m$, which means $n-m=n'-m'$.
+
+  From $T^mx=T^na$ it follows that $T^m(Tx)=T^{n+1}a$. So $h(Tx)=h(x)+1$, and $\varphi(x)=q^{h(x)}$ has the desired property.
+
+  *Step 6.* Statement (a) implies (b). Put the functions of the last two steps together to one function on $X$. By the third step $T$ does not lead from one piece to another, so $\varphi(Tx)\le q\,\varphi(x)$ holds everywhere, and $\varphi$ is $0$ only at $p$. Now use the second step. $\blacksquare$
+
+  *Remarks*
+
+  With this distance $X$ looks like a hedgehog. Each point sits at the tip of a spike of its own, whose length is $\varphi(x)$, and all spikes start at $p$. All points except $p$ are isolated: no other point is nearer to $x$ than $\varphi(x)$. So the distance says nothing about which points were neighbours before.
+
+  In the fifth step one point is chosen in each piece. If there are infinitely many pieces, this uses the axiom of choice. If $X$ is a set of positive integers, one can take the least number of each piece, and nothing has to be chosen.
+
+  The idea to reduce the theorem to a function that a step makes smaller is in J. Jachymski, *A short proof of the converse to the contraction principle and some related results* (2000).
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+proves: ana.contract.bessaga
+requires:
+- atom: ana.contract.banach
+  capability: apply
+  reason: A contraction of a complete space has exactly one fixed point.
+- atom: grp.order.axiom-of-choice
+  capability: recognise
+  reason: One point has to be chosen in each piece of the set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Statement (b) implies (a).
+  title: From the distance to the fixed points
+- id: s2
+  output: Statement (b) holds if there is a function $\varphi:X\to[0,\infty)$ such that $\varphi(x)=0$ only for
+    $x=p$, and $\varphi(p)=0$, and $\varphi(Tx)\le q\,\varphi(x)$ for all $x\in X$.
+  title: Heights are enough
+- id: s3
+  output: Say that $x$ and $y$ are in the same piece if $T^mx=T^ny$ for some $m,n\ge0$; this cuts $X$ into disjoint
+    pieces, and $T$ maps each piece into itself.
+  title: The pieces of the set
+- id: s4
+  output: If (a) holds, there is a function $\varphi$ as in the second step on the piece of $p$.
+  title: The piece of the fixed point
+  after:
+  - s3
+- id: s5
+  output: If (a) holds, there is on each piece $C$ that does not contain $p$ a function $\varphi:C\to(0,\infty)$
+    with $\varphi(Tx)=q\,\varphi(x)$.
+  title: The other pieces
+  after:
+  - s3
+- id: s6
+  output: Statement (a) implies (b).
+  title: The distance
+  after:
+  - s2
+  - s4
+  - s5
+hypotheses:
+- hypothesis: $T^n$ has no fixed point other than $p$, for every $n\ge1$.
+  used_in:
+  - s4
+  - s5
+- hypothesis: $0<q<1$
+  used_in:
+  - s1
+  - s2
+  - s4
+  - s5
+- hypothesis: $X$ carries a distance or some other structure.
+  used_in: []
+  note: Nothing of the kind is assumed. The distance that is found need not have to do with one that was there before.

@@ -1,0 +1,25 @@
+id: ana.contract.arrival
+kind: statement
+cluster: ana-contraction
+status: draft
+title: When every walk arrives
+gist: Every walk reaches the fixed point after finitely many steps exactly if the map is a contraction for a distance
+  in which the fixed point stands alone.
+body: |-
+  Let $X$ be a set, let $T:X\to X$ be any map, let $p\in X$ with $Tp=p$, and let $0<q<1$. The following are equivalent.
+
+  (a) For every $x\in X$ there is $n\ge0$ with $T^nx=p$.
+
+  (b) There is a distance $d$ on $X$ for which $X$ is a complete metric space, $d(Tx,Ty)\le q\,d(x,y)$ for all $x,y\in X$, and $p$ is isolated, which means that for some $r>0$ no point $x\ne p$ has $d(x,p)<r$.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.bessaga
+  capability: recognise
+  reason: Compare with maps whose walks may come near without arriving.
+relations:
+- relation: same-idea-as
+  target: ana.contract.bessaga
+  reason: The distance is built in the same way from the number of steps.

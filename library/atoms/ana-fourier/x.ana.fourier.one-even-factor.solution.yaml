@@ -1,0 +1,52 @@
+id: x.ana.fourier.one-even-factor.solution
+kind: solution
+cluster: ana-fourier
+status: draft
+title: A zero in every product
+gist: The means of all powers of the even factor are zero, and a product with a factor zero is zero.
+body: |-
+  *The answer*
+
+  (a) $UV$ is uniformly distributed. (c) No. For example $W$ can be always $1$, or $e^{2\pi i/3}$ and $e^{-2\pi i/3}$ with the probability $\frac12$ each.
+
+  *The argument*
+
+  *Step 1.* The product $UV$ is uniformly distributed. For $k\ge1$ the variables $U^k$ and $V^k$ are independent, and $E(U^k)=0$. So $E((UV)^k)=E(U^k)E(V^k)=0$. Use part (c) of [[ana.fourier.powers-determine]].
+
+  *Step 2.* The variables $UV$ and $V$ are independent. For integers $k$ and $l$
+  $$E\bigl((UV)^kV^l\bigr)=E(U^k)\,E(V^{k+l}).$$
+  For $k\ne0$ this is $0$, since $E(U^k)=0$ for negative $k$ too, and $E((UV)^k)E(V^l)$ is $0$ as well by the first step. For $k=0$ both $E((UV)^kV^l)$ and $E((UV)^k)E(V^l)$ are $E(V^l)$. So the distribution of the pair $(UV,V)$ and that of a pair with the same two distributions and independent members give the same integrals of all $z^kw^l$. By the fact in the problem they are equal.
+
+  *Step 3.* The examples in (c) are right. The square of $1$ is $1$. The squares of $e^{2\pi i/3}$ and $e^{-2\pi i/3}$ are $e^{-2\pi i/3}$ and $e^{2\pi i/3}$. So squaring exchanges the two values, which are equally likely. $\blacksquare$
+
+  *Remarks*
+
+  Part (b) is the reason why a secret can be hidden by an even random factor. Whoever sees only $UV$ learns nothing about $V$.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+solves: x.ana.fourier.one-even-factor
+requires:
+- atom: ana.fourier.powers-determine
+  capability: apply
+  reason: If the means of all powers are zero, the distribution is uniform.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The product $UV$ is uniformly distributed.
+  title: The product is uniform
+- id: s2
+  output: The variables $UV$ and $V$ are independent.
+  title: The product tells nothing about the factor
+  after:
+  - s1
+- id: s3
+  output: The examples in (c) are right.
+  title: Doubling need not mean uniform

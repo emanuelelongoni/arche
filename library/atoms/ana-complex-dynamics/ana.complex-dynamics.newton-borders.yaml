@@ -1,0 +1,29 @@
+id: ana.complex-dynamics.newton-borders
+kind: statement
+cluster: ana-complex-dynamics
+status: draft
+title: In Newton's method all basins have the same border
+gist: Colour each start by the zero that Newton's method finds from it, and wherever two colours meet, all colours
+  meet.
+body: |-
+  Let $P$ be a polynomial with complex coefficients that has at least two different zeros. Cancel common factors in the fraction
+  $$N(z)=z-\frac{P(z)}{P'(z)},$$
+  so that $N$ is also defined at zeros of $P$ with a higher multiplicity. For $z_0\in\mathbb C$ let $z_{n+1}=N(z_n)$, as long as $z_n$ is not a zero of the denominator of $N$. For a zero $a$ of $P$ let the *basin* $B(a)$ be the set of all $z_0$ for which all $z_n$ are defined and $z_n\to a$.
+
+  (a) Every basin $B(a)$ is open and contains a disc around $a$.
+
+  (b) The border of $B(a)$ is not empty, and it is the same set for all zeros $a$ of $P$.
+
+  So if $P$ has three or more zeros, every disc around a point of the border of one basin meets all the basins. Nowhere do two of them meet alone.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: ana.complex-dynamics.newton
+  capability: recognise
+  reason: Know the case of two zeros, where the border is a line.
+relations:
+- relation: generalises
+  target: ana.complex-dynamics.newton
+  reason: The line between two zeros is the common border of two basins.

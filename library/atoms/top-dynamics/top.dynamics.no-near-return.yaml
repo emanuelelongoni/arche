@@ -1,0 +1,22 @@
+id: top.dynamics.no-near-return
+kind: statement
+cluster: top-dynamics
+status: draft
+title: The parabola lets no walk settle by degrees
+gist: Under the step from x to four x times one minus x a walk settles into a loop only by landing on it exactly.
+body: |-
+  Let $L(x)=4x(1-x)$, let $x_0\in[0,1]$ and $x_{n+1}=L(x_n)$. Let $k\ge1$ and suppose that $x_{n+k}-x_n\to0$ for $n\to\infty$. Then there is $n$ with $x_{n+k}=x_n$.
+
+  For $k=1$ this says: if the walk converges, then $x_n$ is equal to $0$ or to $\frac34$ from some $n$ on.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.tent
+  capability: read
+  reason: Know the change of coordinate that turns the parabola into two straight lines.
+relations:
+- relation: contrasts-with
+  target: top.fixed.cycle-multiplier
+  reason: There loops with a small multiplier draw in the walks that come near.

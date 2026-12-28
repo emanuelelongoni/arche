@@ -1,0 +1,85 @@
+id: top.dynamics.chaos-game.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: The last choices decide where the point is
+gist: A row of choices that spells the address of a small piece backwards carries the point next to this piece,
+  and by chance every row turns up.
+body: |-
+  *The idea*
+
+  The place $x_n=f_{i_n}f_{i_{n-1}}\cdots f_{i_1}(x_0)$ depends mostly on the *last* choices, since the earlier ones have been shrunk many times. The point $f_{a_1}f_{a_2}\cdots f_{a_m}(z)$ is reached from $z$ by choosing $a_m$ first and $a_1$ last. So to come near a point with a known address, one waits until the beginning of the address has been chosen in the reverse order.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $z\in K$ be a point with $d(x_{n-1},z)=\operatorname{dist}(x_{n-1},K)$. It exists because $K$ is compact. Then $f_{i_n}(z)\in K$, and $d(x_n,f_{i_n}(z))\le q\operatorname{dist}(x_{n-1},K)$. Repeat this $n$ times.
+
+  *Step 2.* If every word occurs, then for every $y\in K$, $\varepsilon>0$ and $N\ge0$ there is $n\ge N$ with $d(x_n,y)<\varepsilon$. Let $R=\operatorname{dist}(x_0,K)+\max_{z,z'\in K}d(z,z')$. By the first step $d(x_n,z)\le R$ for all $n$ and all $z\in K$. Choose $m\ge1$ with $q^mR<\varepsilon$. As $K=f_1(K)\cup\cdots\cup f_k(K)$, there are $a_1$ and $y_1\in K$ with $y=f_{a_1}(y_1)$, then $a_2$ and $y_2\in K$ with $y_1=f_{a_2}(y_2)$, and so on. So
+  $$y=f_{a_1}f_{a_2}\cdots f_{a_m}(y_m),\qquad y_m\in K.$$
+  Take any word of length $N$ and write $a_m,a_{m-1},\ldots,a_1$ behind it. This longer word occurs in the sequence. So there is $n\ge N$ with $i_{n+1}=a_m,\ i_{n+2}=a_{m-1},\ \ldots,\ i_{n+m}=a_1$. Then $x_{n+m}=f_{a_1}\cdots f_{a_m}(x_n)$, and
+  $$d(x_{n+m},y)\le q^md(x_n,y_m)\le q^mR<\varepsilon.$$
+
+  *Step 3.* Part (b) holds. By the second step there are $n_1<n_2<\cdots$ with $d(x_{n_j},y)<\frac1j$, for each $y\in K$. Conversely let $x$ be the limit of a subsequence. By (a) $\operatorname{dist}(x,K)=0$. As $K$ is compact, $x\in K$.
+
+  *Step 4.* Part (c) holds. Let $w=(w_1,\ldots,w_m)$ be a word with $m\ge1$. Cut the sequence of choices into blocks of length $m$. Each block is $w$ with the probability $\theta=p_{w_1}\cdots p_{w_m}>0$, and the blocks are independent of each other. So the probability that none of the first $M$ blocks is $w$ is $(1-\theta)^M$. This tends to $0$, and so the probability that $w$ does not occur is $0$. There are only countably many finite words, and countably many events of probability $0$ have together the probability $0$. $\blacksquare$
+
+  *Remarks*
+
+  Chance is not needed. The digits of all numbers $1,2,3,\ldots$ in base $k$, written one after the other and read as letters, contain every finite word. For a word becomes the end of the digits of a number if one writes a digit other than $0$ in front of it. For $k=1$ there is only one word of each length.
+
+  The probabilities $p_i$ do not matter for the set that is drawn. They only decide how often the point visits each part of it.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+proves: top.dynamics.chaos-game
+requires:
+- atom: top.dynamics.hutchinson
+  capability: apply
+  reason: The attractor is the union of its images.
+- atom: ana.measure.probability
+  capability: apply
+  reason: The chances of independent choices are multiplied.
+relations:
+- relation: same-idea-as
+  target: x.prob.chance.every-word.solution
+  reason: Blocks of choices that all fail are used there for a fair coin.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Towards the attractor
+- id: s2
+  output: If every word occurs, then for every $y\in K$, $\varepsilon>0$ and $N\ge0$ there is $n\ge N$ with $d(x_n,y)<\varepsilon$.
+  title: Near every point of it
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Exactly the attractor
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Every word turns up
+hypotheses:
+- hypothesis: $d(f_ix,f_iy)\le q\,d(x,y)$ with $q<1$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Every finite word occurs.
+  used_in:
+  - s2
+- hypothesis: The choices are independent, and each $p_i$ is positive and does not depend on $n$.
+  used_in:
+  - s4
+- hypothesis: $X$ is complete.
+  used_in: []
+  note: It is needed for the existence of $K$, which is part of the setting.

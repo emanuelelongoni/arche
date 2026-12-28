@@ -1,0 +1,26 @@
+id: ana.contract.false-one-fixed-point.witness
+kind: witness
+cluster: ana-contraction
+status: draft
+title: Change the sign
+gist: A map that undoes itself brings every pair of points back to its old distance.
+body: |-
+  Let $T(x)=-x$ on $\mathbb R$. The only fixed point is $0$. But $T(T(x))=x$ for all $x$. Suppose that $d(Tx,Ty)\le q\,d(x,y)$ for some distance and some $q$ with $0\le q<1$. Then
+  $$d(1,-1)=d(T(T(1)),T(T(-1)))\le q^2d(1,-1),$$
+  so $d(1,-1)=0$. This is impossible, because $1\ne-1$.
+
+  *What is true*
+
+  A loop of any length does the same harm. If no iterate $T^n$ with $n\ge1$ has a fixed point other than that of $T$, there is a distance as claimed [[ana.contract.bessaga]].
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+refutes: ana.contract.false-one-fixed-point
+requires:
+- atom: ana.contract.false-one-fixed-point
+  capability: read
+  reason: Test the claim on a reflection.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,101 @@
+id: ana.complex-dynamics.newton-borders.proof
+kind: proof
+cluster: ana-complex-dynamics
+status: draft
+title: A colour that is missing in a disc makes the walks converge
+gist: If the walks from a disc keep away from one zero, they form a sequence from which one can select a convergent
+  one, and its limit is the same in the whole disc.
+body: |-
+  *The idea*
+
+  Suppose that a disc lies across the border of the basin of $a$, and that no start in it leads to the zero $b$. Then all walks from the disc keep a fixed distance from $b$. By Montel's theorem this forces them to behave alike. But some of them go to $a$, and so all of them would have to.
+
+  *The argument*
+
+  Let $z_n(z)$ be the place $z_n$ of the walk that starts at $z$, where it is defined.
+
+  *Step 1.* For each zero $a$ of $P$ there are $r_a>0$ and $s<1$ such that $N$ is defined and $|N(z)-a|\le s|z-a|$ for $|z-a|<r_a$; so the disc $|z-a|<r_a$ is contained in $B(a)$. Let $P(z)=(z-a)^mS(z)$ with $m\ge1$ and $S(a)\ne0$. Then
+  $$N(z)-a=(z-a)\left(1-\frac{S(z)}{mS(z)+(z-a)S'(z)}\right).$$
+  The denominator is not $0$ at $a$. The factor in brackets is continuous near $a$ and has the value $1-\frac1m$ at $a$, with $0\le1-\frac1m<1$. So near $a$ its absolute value is at most some $s<1$.
+
+  *Step 2.* The basins are open. The set of the $z$ for which $z_n(z)$ is defined is open, and $z_n$ is continuous on it, by induction. By the first step $z\in B(a)$ exactly if for some $n$ the place $z_n(z)$ is defined and $|z_n(z)-a|<r_a$. So $B(a)$ is a union of open sets.
+
+  *Step 3.* Each $z_n(z)$ is a rational function that is not constant, it is defined for all but finitely many $z$, and if $z_n(w)$ is not defined, then $|z_n(z)|\to\infty$ for $z\to w$. Let $d$ be the degree of $P$. Then $\frac{P(z)}{zP'(z)}\to\frac1d$ for $|z|\to\infty$, and so $\frac{N(z)}z\to1-\frac1d$. As $d\ge2$, this means $|N(z)|\to\infty$ for $|z|\to\infty$. In particular $N$ is not constant, and then neither are its iterates. The place $z_{n+1}(z)$ is not defined where $z_n(z)$ is not, and where $z_n(z)$ is one of the finitely many zeros of the denominator of $N$. These are finitely many $z$. If $w$ is one of them, let $z_j(w)$ be the last place that is defined. It is a zero of the denominator of $N$, which was reduced, so $|z_{j+1}(z)|\to\infty$ for $z\to w$, and then the same holds for all later places.
+
+  *Step 4.* Let $w$ be a border point of $B(a)$, let $D$ be an open disc around $w$, and let $b\ne a$ be another zero; then $D$ contains a point of $B(b)$. Suppose not. By the first step $|z_n(z)-b|\ge r_b$ for all $n$ and all $z\in D$ for which $z_n(z)$ is defined. So the rational function
+  $$g_n(z)=\frac1{z_n(z)-b}$$
+  is bounded by $\frac1{r_b}$ on $D$ without finitely many points. So it has no pole in $D$ [[ana.complex.removable]], and with the right values at these points it is holomorphic on $D$ and bounded by $\frac1{r_b}$. By the third step its value is $0$ where $z_n$ is not defined. By [[ana.conformal.montel]] a subsequence $g_{n_1},g_{n_2},\ldots$ converges uniformly on every closed disc in $D$ to a holomorphic function $g$.
+
+  The disc $D$ contains a point of $B(a)$, and by the second step a small disc in $B(a)$. For $z$ in this small disc $z_n(z)\to a$, and so $g(z)=\frac1{a-b}$. By [[ana.complex.identity]] $g=\frac1{a-b}$ on $D$. In particular $g_{n_j}(w)\to\frac1{a-b}\ne0$. So $z_{n_j}(w)$ is defined for all large $j$, and $z_{n_j}(w)\to a$. By the second step $w\in B(a)$. But $B(a)$ is open, and a border point of an open set does not belong to it. This is a contradiction.
+
+  *Step 5.* Part (b) holds. Let $w$ be a border point of $B(a)$ and $b\ne a$ another zero. By the fourth step every disc around $w$ meets $B(b)$. The point $w$ does not belong to $B(b)$. Otherwise a disc around $w$ would be contained in $B(b)$, and it would contain no point of $B(a)$, since a walk has only one limit. So $w$ is a border point of $B(b)$. By symmetry the borders are equal.
+
+  The border is not empty. For $B(a)$ is open and not empty, and it does not contain $b$. If it had no border point, its complement would be open too, and $\mathbb C$ would be the union of two disjoint nonempty open sets. This is impossible [[top.connected.in-one-piece]]. $\blacksquare$
+
+  *Remarks*
+
+  The first step is the only place where the form of Newton's method is used near a zero. The theorem does not say that every start outside of the border leads to a zero. For $P(z)=z^3-2z+2$ we have $N(z)=\frac{2z^3-2}{3z^2-2}$, so $N(0)=1$ and $N(1)=0$, and the derivative of $N$ is $0$ at $0$. So the derivative of $N\circ N$ is $0$ at $0$, and all starts in a small disc around $0$ are drawn into the loop $0,1,0,1,\ldots$ They find no zero.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+proves: ana.complex-dynamics.newton-borders
+requires:
+- atom: ana.conformal.montel
+  capability: apply
+  reason: Select a convergent subsequence from bounded holomorphic functions.
+- atom: ana.complex.identity
+  capability: apply
+  reason: A limit that is constant on a small disc is constant on the large one.
+- atom: ana.complex.removable
+  capability: recognise
+  reason: A bounded function has no true gap at a single point.
+- atom: top.connected.in-one-piece
+  capability: recognise
+  reason: The plane is not the union of two disjoint nonempty open sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For each zero $a$ of $P$ there are $r_a>0$ and $s<1$ such that $N$ is defined and $|N(z)-a|\le s|z-a|$
+    for $|z-a|<r_a$; so the disc $|z-a|<r_a$ is contained in $B(a)$.
+  title: Near a zero
+- id: s2
+  output: The basins are open.
+  title: The basins are open
+  after:
+  - s1
+- id: s3
+  output: Each $z_n(z)$ is a rational function that is not constant, it is defined for all but finitely many $z$,
+    and if $z_n(w)$ is not defined, then $|z_n(z)|\to\infty$ for $z\to w$.
+  title: The places as functions of the start
+- id: s4
+  output: Let $w$ be a border point of $B(a)$, let $D$ be an open disc around $w$, and let $b\ne a$ be another zero;
+    then $D$ contains a point of $B(b)$.
+  title: A missing colour is impossible
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: The common border
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $P$ has at least two different zeros.
+  used_in:
+  - s3
+  - s5
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: The functions $\frac1{z_n-b}$ are bounded, so some of them converge. The limit is known on a part of
+    the disc, and so it is known everywhere.
+  span:
+  - s4

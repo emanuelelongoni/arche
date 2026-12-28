@@ -1,0 +1,29 @@
+id: top.dynamics.rational-starts
+kind: statement
+cluster: top-dynamics
+status: draft
+title: From one third the parabola never rests and never repeats
+gist: Of all fractions between zero and one only five have a walk that comes to rest, and from every other one the
+  walk never meets the same number twice.
+body: |-
+  Let $L(x)=4x(1-x)$, let $x_0$ be a rational number with $0\le x_0\le1$, and let $x_{n+1}=L(x_n)$.
+
+  (a) If $x_0$ is one of $0,\frac14,\frac12,\frac34,1$, then the walk rests at $0$ or at $\frac34$ after at most two steps.
+
+  (b) Otherwise the numbers $x_0,x_1,x_2,\ldots$ are all different, and for no $k\ge1$ does $x_{n+k}-x_n$ tend to $0$. In particular the walk does not converge.
+
+  For example, $\frac13$ leads to $\frac89,\frac{32}{81},\frac{6272}{6561},\ldots$, a walk that never comes to rest and never repeats.
+
+  (c) If $t$ and $\cos\pi t$ are rational numbers, then $\cos\pi t$ is one of $0,\frac12,-\frac12,1,-1$.
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.no-near-return
+  capability: read
+  reason: Know that walks do not settle by degrees.
+relations:
+- relation: illuminates
+  target: x.nt.whole.angles
+  reason: It gives the fractions of a turn that have a rational cosine in another way.

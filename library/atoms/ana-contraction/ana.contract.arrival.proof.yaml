@@ -1,0 +1,43 @@
+id: ana.contract.arrival.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Count the steps that are still to go
+gist: A height that grows with the number of steps still to go is never small outside of the fixed point.
+body: |-
+  *The argument*
+
+  *Step 1.* Statement (b) implies (a). By [[ana.contract.banach]] $d(T^nx,p)\to0$ for every $x$. So $d(T^nx,p)<r$ for some $n$, and then $T^nx=p$.
+
+  *Step 2.* Statement (a) implies (b). Let $m(x)$ be the least $m\ge0$ with $T^mx=p$. Let $\varphi(p)=0$ and $\varphi(x)=q^{-m(x)}$ for $x\ne p$. If $m(x)=1$, then $\varphi(Tx)=0$. If $m(x)>1$, then $m(Tx)=m(x)-1$, so $\varphi(Tx)=q\,\varphi(x)$. In [[ana.contract.bessaga.proof]] it is shown that then $d(x,y)=\varphi(x)+\varphi(y)$ for $x\ne y$, and $d(x,x)=0$, is a distance for which $X$ is complete and $d(Tx,Ty)\le q\,d(x,y)$ for all $x,y$. For $x\ne p$ we have $d(x,p)=q^{-m(x)}\ge q^{-1}>1$. So $p$ is isolated. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+proves: ana.contract.arrival
+requires:
+- atom: ana.contract.banach
+  capability: apply
+  reason: Every walk by a contraction converges to its fixed point.
+- atom: ana.contract.bessaga.proof
+  capability: apply
+  reason: Make a distance from the heights of the points.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Statement (b) implies (a).
+  title: Isolated means arrived
+- id: s2
+  output: Statement (a) implies (b).
+  title: Arrived means isolated
+hypotheses:
+- hypothesis: $Tp=p$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $0<q<1$
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,59 @@
+id: top.dynamics.no-near-return.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: Every loop pushes away
+gist: Near a loop each round makes the distance larger, so a walk that stays near has no distance from it.
+body: |-
+  *The argument*
+
+  Let $F$ be the set of the $y\in[0,1]$ with $L^k(y)=y$. The function $L^k(y)-y$ is a polynomial of degree $2^k$, so $F$ is finite.
+
+  *Step 1.* For $y\in F$ the derivative of $L^k$ at $y$ has at least the absolute value $2^k$. For $y=0$ it is $L'(0)^k=4^k$. Let $y\ne0$. By [[top.dynamics.tent]] $L\circ h=h\circ\Lambda$ with $h(t)=\sin^2\frac{\pi t}2$ and $\Lambda(t)=1-|1-2t|$. Let $y=h(t)$ with $0\le t\le1$. As $h$ is injective, $\Lambda^k(t)=t$. We have $t\ne0$, and $t\ne1$ because $\Lambda(1)=\Lambda(0)=0$. In [[top.dynamics.tent.proof]] it is shown that $\Lambda^k$ is linear with the slope $2^k$ or $-2^k$ between two neighbouring multiples of $2^{-k}$, and that $t$ is none of these multiples. So $\Lambda^k$ has the derivative $\pm2^k$ at $t$. Now $L^k\circ h=h\circ\Lambda^k$ and the chain rule give $(L^k)'(y)\,h'(t)=\pm2^k\,h'(t)$. As $h'(t)=\frac\pi2\sin\pi t\ne0$, the claim follows.
+
+  *Step 2.* For every small enough $r>0$ there are $N$ and $y\in F$ with $|x_{N+jk}-y|<r$ for all $j\ge0$. Let three times $r$ be smaller than the distance of any two different points of $F$. If $x_n$ had a distance of at least $r$ from $F$ for infinitely many $n$, a subsequence of these $x_n$ would converge to some $x\in[0,1]$ outside of $F$. But $L^k(x)-x$ is the limit of numbers $x_{n+k}-x_n$, which is $0$, so $x\in F$. So there is $N$ such that for all $n\ge N$ there is $y_n\in F$ with $|x_n-y_n|<r$, and $|x_{n+k}-x_n|<r$. Then $|y_{n+k}-y_n|<3r$, and so $y_{n+k}=y_n$. Let $y=y_N$.
+
+  *Step 3.* We have $x_{N+k}=x_N$. By the first step and [[top.fixed.multiplier]] we can choose $r$ in the second step such that $|L^k(x)-y|\ge\frac32|x-y|$ for all $y\in F$ and all $x$ with $|x-y|<r$. Then $|x_{N+jk}-y|\ge\bigl(\frac32\bigr)^j|x_N-y|$ for all $j\ge0$. The left side is always smaller than $r$. So $x_N=y$, and $x_{N+k}=L^k(y)=y$.
+
+  For $k=1$ the solutions of $4y(1-y)=y$ are $0$ and $\frac34$. If the walk converges, then $x_{n+1}-x_n\to0$, so $x_{n+1}=x_n$ for some $n$, and $x_n$ is one of the two. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/08-contraction.md
+  original: true
+references: []
+proves: top.dynamics.no-near-return
+requires:
+- atom: top.dynamics.tent
+  capability: apply
+  reason: In the new coordinate every step has the slope two or minus two.
+- atom: top.dynamics.tent.proof
+  capability: apply
+  reason: Use where the pieces of the iterated tent map lie.
+- atom: top.fixed.multiplier
+  capability: apply
+  reason: A derivative larger than one in absolute value pushes away.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $y\in F$ the derivative of $L^k$ at $y$ has at least the absolute value $2^k$.
+  title: The slope of a round
+- id: s2
+  output: For every small enough $r>0$ there are $N$ and $y\in F$ with $|x_{N+jk}-y|<r$ for all $j\ge0$.
+  title: The walk stays near one loop
+- id: s3
+  output: We have $x_{N+k}=x_N$.
+  title: It is on the loop
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $x_{n+k}-x_n\to0$
+  used_in:
+  - s2
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: In the coordinate $t$ with $x=\sin^2\frac{\pi t}2$ the step has the slope $2$ or $-2$ everywhere except
+    at one point. So the derivative of a whole round can be read off.
+  span:
+  - s1

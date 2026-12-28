@@ -3,54 +3,87 @@
   place: 'Try split'
   claim: 'In a finite net give each edge a direction and a number. Each such row of numbers is in exactly one way the sum of a difference of heights and a round, and the two parts are perpendicular to each other.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHomology1/TwoParts.lean
+    declaration: Arche.Lessons.Astra.ClaimsHomology1.TwoParts.certificate
+    scope: "Unique decomposition into a height difference and a balanced flow for arbitrary finite directed nets, including their orthogonality."
 - id: watched-triangle
   place: 'Try triangle'
   claim: 'If each two of three points of the plane are at most $\sqrt3$ apart, each point of the triangle between them has a distance of at most $1$ from one of the three.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHomology1/Watched.lean
+    declaration: Arche.Lessons.Astra.ClaimsHomology1.Watched.triangle
+    scope: "Closed unit discs cover the entire convex hull in the complex plane, including degenerate triangles."
 - id: watched-forest
   place: 'Try fence'
   claim: 'Sensors stand at points of the plane, and a closed line that does not cross itself leads from sensor to sensor in steps of at most $\sqrt3$. If it is, counted with even and odd, the rim of a sum of triangles whose corners are sensors at most $\sqrt3$ apart, then each place inside the line, that is, each from which a ray that meets no sensor crosses the line an odd number of times, has a distance of at most $1$ from some sensor.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHomology1/Watched.lean
+    declaration: Arche.Lessons.Astra.ClaimsHomology1.Watched.polygon
+    scope: "Interior by odd ray crossing parity with half-open vertex convention. No additional Jordan theorem. Works even without simplicity of the polygon."
 - id: two-walls
   place: 'Try walls'
   claim: 'Let $A$ and $B$ be closed and bounded sets in space, and let the closed thread $z$ be the rim of a chain $a$ that avoids $A$ and of a chain $b$ that avoids $B$. If $a - b$ is the rim of a chain that avoids $A \cap B$, then $z$ is the rim of a chain that avoids $A \cup B$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHomology1/Walls.lean
+    declaration: Arche.Lessons.Astra.ClaimsHomology1.Walls.certificate
+    scope: "Straight threads with singular fillings, yielding a straight filling. Subdivision, chain homotopy and straightening inside convex balls. Boundedness is unnecessary."
 - id: arc-outside
   place: 'Try arc'
   claim: 'Let $A$ be a set in space that is the same, as a space, as a closed interval. Then every closed thread outside $A$ is the rim of a chain outside $A$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHomology1/Arc.lean
+    declaration: Arche.Lessons.Astra.ClaimsHomology1.Arc.certificate
+    scope: "Any continuous injective unit interval in three-space. Fill locally off points, move the difference radially, glue along a finite interval partition and straighten the filling."
 - id: curve-outside
   place: 'Try circle, try split2'
   claim: 'Let $C$ be a closed curve in space that does not cross itself. A closed thread $z$ outside $C$ with linking number $L(z, C) = 0$ is the rim of a chain outside $C$. There is a closed thread outside $C$ with linking number $1$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHomology1/Curve.lean
+    declaration: Arche.Lessons.Astra.ClaimsHomology1.Curve.certificate
+    scope: "Two injective arcs with exactly their endpoints in common. Linking via the difference of point degrees of the two fillings, fixed sphere orientation. Straight filling iff zero, and a straight cycle linking once. No separate comparison to polygon crossing conventions."
 - id: no-band
   place: 'The law "No twisted band has its edge on a table"'
   claim: 'Let a closed curve in the plane that does not cross itself be the edge of a Möbius band in space that lies otherwise on one side of the plane. Then the band crosses itself.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHomology1/Band.lean
+    declaration: Arche.Lessons.Astra.ClaimsHomology1.Band.certificate
+    scope: "No embedded pair of rectangles sewn with a twist can have its boundary in the horizontal plane and its interior strictly above. Uses integral point degrees, reflection and cancellation of two in H₀."
 - id: bars
   place: 'Try bars'
   claim: 'Put the corners, edges and triangles of a finite net together one at a time, each after its parts, and count with even and odd. Give each triangle that fills a hole the edge that the task describes: the last edge of a round that counts as the same as its rim and whose last edge is as early as possible. This edge made a hole, and different triangles get different edges.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHomology1/Bars.lean
+    declaration: Arche.Lessons.Astra.ClaimsHomology1.Bars.certificate
+    scope: "Filtered cycle spaces over ZMod 2. Existence of earliest last edge, independent class at birth and injectivity on filling faces."
 - id: hexagon
   place: 'Try six'
   claim: 'For the corners of a regular hexagon with the side $1$, with all edges and triangles whose points are at most $t$ apart, there is one hole for $1 \le t < \sqrt3$. For $\sqrt3 \le t < 2$ the edges and triangles form an octahedron.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHomology1/Hexagon.lean
+    declaration: Arche.Lessons.Astra.ClaimsHomology1.Hexagon.certificate
+    scope: "Explicit unit hexagon, only the zero and perimeter rounds with no triangles on the first interval, octahedral edges and faces on the second."
 - id: drilled-cube
   place: 'Try cube'
   claim: 'A cube from which three square tunnels between the middles of opposite faces, equally wide and narrower than the faces, with walls parallel to the faces of the cube and meeting in the centre, have been drilled has a surface that is a ball with five handles, so with ten holes. The solid that is left has five holes.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHomology1/Drilled.lean
+    declaration: Arche.Lessons.Astra.ClaimsHomology1.Drilled.certificate
+    scope: "Unit half-side, every tunnel half-width strictly between zero and one. Five-handle presentation via eight balls and twelve square discs. Computes the two mod-two ranks on the actual cubical meshes."
 - id: prime-shape
   place: 'Try numbers'
   claim: 'The sets of primes with a product of at most $n$, without the empty set, counted with $+$ for an odd and $-$ for an even number of elements, give $1 - (\mu(1) + \dots + \mu(n))$. For $n = 30$ there are $10$ corners, $7$ edges and $1$ triangle, five pieces and one hole.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsHomology1/PrimeShape.lean
+    declaration: Arche.Lessons.Astra.ClaimsHomology1.PrimeShape.certificate
+    scope: "All positive bounds n. At 30, complete enumeration, five connected components and exactly two mod-two homology classes of rounds."

@@ -2,7 +2,7 @@
 // log of the drills (drilled.ts), so that everything a reader answers anywhere counts; here is only what they said.
 import { drilled, saidAt, toldKept, type Logged } from "./drilled.ts";
 import { believe, DAY, FEWEST, proposals, restOf, still, type Answer, type Asking, type Belief, type Evidence, type Rest } from "./known.ts";
-import { below, EVERYTHING, HAVE, legs, READ, wayOf, wayTo, type Stop, type Way } from "./way.ts";
+import { below, endingTo, EVERYTHING, HAVE, legs, READ, wayOf, wayTo, type Ending, type Entry, type Stop, type Way } from "./way.ts";
 import type { DrillView } from "../drill";
 import type { Reader } from "./reader";
 
@@ -59,6 +59,8 @@ export interface Further {
   needs: string[];
   in?: string;
   idea?: string;
+  /** An entry on the last stretch of the way to the aim. */
+  last?: true;
 }
 export interface NextData {
   subjects: { id: string; title: string }[];
@@ -74,6 +76,8 @@ export interface NextData {
   /** The same for everything asked by a page: a written reading, or a statement. */
   devs: Record<string, number>;
   background: { id: string; title: string }[];
+  /** The ends of the ways to entries of the library, by their names: only of those that were asked for. */
+  endings?: Record<string, Ending>;
 }
 
 /** What the belief about a reader needs, without what `/next` shows: for other pages, at `/next/known`. */
@@ -254,7 +258,11 @@ export function scopeOf(d: NextData, name: string, s: Said, log: Logged[]): Scop
   }
   if (kind === "inquiry") return of(below(d, all.filter((i) => d.readings[i].inquiry === id)), 3, 10);
   if (kind === "stretch" && s.stretch) return of(partsOf(d, s.stretch).flatMap((p) => p.read), 4, 8);
-  if (kind === "goal" && id !== EVERYTHING) return of(wayTo(d, name.slice(5)), 3, 12);
+  if (kind === "goal" && id !== EVERYTHING) {
+    const way = wayTo(d, name.slice(5));
+    // No reading leads to some entries. Then the questions are about what the reader says they have.
+    if (way.size) return of(way, 3, 12);
+  }
   if (kind === "check") {
     const own = byReading(d, log);
     const had = inTree.filter((i) => own[i].length || s.says[d.readings[i].id]);
@@ -278,6 +286,23 @@ export function onWay(d: NextData, b: Belief, log: Logged[], s: Said, now: numbe
   const way = wayOf(s.way);
   const has = walked(d, b, log, way);
   return legs(d, s.goal, way).flatMap((l) => l.read).find((i) => !has(i) && !((s.later[d.readings[i].id] ?? 0) > now)) ?? null;
+}
+
+/** Whether an entry on the last stretch was read: only the reader can say so. */
+export const metEntry = (s: Said, e: Pick<Entry, "id">) => !!s.says[e.id]?.has;
+/** The next entry on the way to an aim, once the readings before it are read, had or put off. */
+export function onLast(d: NextData, b: Belief, log: Logged[], s: Said, now: number): Entry | null {
+  const end = endingTo(d, s.goal);
+  if (!end || onWay(d, b, log, s, now) !== null) return null;
+  return end.last.find((e) => !metEntry(s, e) && !((s.later[e.id] ?? 0) > now)) ?? null;
+}
+/** What an entry gives to the way, as HTML. */
+export function whyEntry(end: Ending, e: Entry): string {
+  const k = end.last.indexOf(e);
+  if (k === end.last.length - 1) return "This is where you wanted to come.";
+  const by = end.last.find((x) => x.needs.some((n) => n.to === k));
+  const why = by?.needs.find((n) => n.to === k)!.why;
+  return by ? `For “${by.title}” you need this${why ? `: ${why}` : "."}` : "";
 }
 
 /** The parts of a stretch with the places of their readings. What the library has no more is left out. */
@@ -337,9 +362,10 @@ export function drawn(d: NextData, log: Logged[], s: Said, now: number): number[
 
 /**
  * What is left of the worth of a reading for somebody who has nothing of what helps with it. The plan asks only for what
- * nobody can do without, so the first reading on rings stands open to a beginner; but its examples are groups.
+ * nobody can do without, so the first reading on rings stands open to a beginner; but its examples are groups. At 0.7 the
+ * draws of `believe` still decided for some beginners, and one more reading in the plan was enough to change the outcome.
  */
-const UNHELPED = 0.7;
+const UNHELPED = 0.6;
 export const eased = (r: NextReading, b: Pick<Belief, "held">) => (r.helps?.length ? UNHELPED + ((1 - UNHELPED) * r.helps.reduce((n, i) => n + b.held[i], 0)) / r.helps.length : 1);
 
 /** What to read next: the first, and at most two others, from other inquiries where there are any. */
@@ -565,7 +591,9 @@ export function today(d: NextData, b: Belief, log: Logged[], s: Said, now: numbe
   const own = byReading(d, log);
   const reached = holds(s) && s.stretch.parts.length > 0 && inStretch(d, b, log, s, now) === null && log.some((l) => l.by !== "next" && l.at > Math.max(s.ended ?? 0, s.stretch.at));
   if (reached) out.push({ kind: "assess", scope: "stretch", why: "reached" });
-  if (next !== undefined) {
+  const entry = onLast(d, b, log, s, now);
+  if (entry) out.push({ kind: "step", step: { kind: "deepen", id: entry.id, href: entry.href, title: entry.title, why: whyEntry(endingTo(d, s.goal)!, entry), from: entry.on, needs: [], last: true } });
+  else if (next !== undefined) {
     const k = d.readings[next].tree;
     const known = d.readings.some((r, i) => r.tree === k && (own[i].length || s.says[r.id]));
     const doubt = doubtful(d, b, log, s, now);

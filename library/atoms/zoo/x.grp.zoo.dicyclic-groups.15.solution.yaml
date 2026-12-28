@@ -50,9 +50,15 @@ references:
 - tech.work-in-a-quotient
 annotations:
   technique_note:
-  - '[[tech.work-in-a-quotient]], [[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]];
-    [[tech.recognise-a-product-from-inside]] for the quotient by $\langle a^n \rangle$.'
+  - '[[tech.work-in-a-quotient]], [[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]]; [[tech.recognise-a-product-from-inside]]
+    for the quotient by $\langle a^n \rangle$.'
   related_uses:
-  - The example [[grp.zoo.eg-three-quotients-of-a-group-of-order-16]] is the case $n = 2$. Dividing the
-    Heisenberg group or $C_4 \times C_4$ by different central subgroups of the same order also gives different
-    quotients ([[grp.pgroups.order-p-cubed]]).
+  - The example [[grp.zoo.eg-three-quotients-of-a-group-of-order-16]] is the case $n = 2$. Dividing the Heisenberg
+    group or $C_4 \times C_4$ by different central subgroups of the same order also gives different quotients ([[grp.pgroups.order-p-cubed]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B15.lean
+  declaration: Arche.Lessons.Sol.L8.B15.three_quotients
+  scope: K is the Mathlib semidirect product; for every n at least 1 the three quotients are Dic_n, the dihedral
+    group of order 4n (Klein four for n = 1) and C_n x| C_4, with the counts of elements of order 2, the dihedral
+    one never isomorphic to the others and the other two isomorphic exactly when n is odd. The closing remarks on
+    automorphisms of K and the quotient by the whole centre are left out.

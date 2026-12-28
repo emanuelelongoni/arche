@@ -34,7 +34,13 @@ annotations:
   technique_note:
   - '[[tech.reduce-to-the-identity-by-generators]].'
   related_uses:
-  - The same reduction, multiplying by generators until the element fixes more, proves that transvections
-    generate the special linear group (row reduction, [[grp.linear.transvections-generate]]) and that
-    transpositions generate $S_n$ ([[grp.permutations.generators-of-sn]]); in three dimensions every rotation
-    is a composite of two reflections ([[grp.linear.reflections-generate-orthogonal-groups]]).
+  - The same reduction, multiplying by generators until the element fixes more, proves that transvections generate
+    the special linear group (row reduction, [[grp.linear.transvections-generate]]) and that transpositions generate
+    $S_n$ ([[grp.permutations.generators-of-sn]]); in three dimensions every rotation is a composite of two reflections
+    ([[grp.linear.reflections-generate-orthogonal-groups]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B31.lean
+  declaration: Arche.Lessons.Sol.L4.B31.plane15
+  scope: Every isometry of the plane is a composite of at most three reflections in lines, reflections are isometries
+    and generate E2, a glide reflection is not a composite of fewer than three reflections, and glide reflections
+    exist. The general parity remark (k reflections have linear part of determinant (-1)^k) is not stated.

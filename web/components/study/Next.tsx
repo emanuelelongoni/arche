@@ -96,7 +96,7 @@ export function Next() {
   const [failed, fail] = useState(false);
   const fetchIt = useCallback(() => {
     fail(false);
-    data().then(setData, () => fail(true));
+    data(said().goal).then(setData, () => fail(true));
   }, []);
   useEffect(fetchIt, [fetchIt]);
   if (d) return <Known data={d} />;
@@ -267,13 +267,13 @@ function Known({ data: d }: { data: NextData }) {
       </Link>
       <p className="why">
         {x.idea && `The idea is “${x.idea}”. `}
-        <span dangerouslySetInnerHTML={{ __html: x.why }} /> It starts from{" "}
+        <span dangerouslySetInnerHTML={{ __html: x.why }} /> {x.from.length > 0 && "It starts from "}
         {listed(x.from.map((i) => <Link href={d.readings[i].href}>{name(d.readings[i])}</Link>))}
       </p>
       <Acts of={x} />
     </>
   );
-  const ways = (x: Further) => (x.kind === "deepen" ? "Go deeper" : `Look across, to ${x.in!.toLowerCase()}`);
+  const ways = (x: Further) => (x.last ? "Go on" : x.kind === "deepen" ? "Go deeper" : `Look across, to ${x.in!.toLowerCase()}`);
   const heading = (x: Item) => (x.kind === "back" ? "Coming back" : x.kind === "assess" ? "Some questions" : x.kind === "read" ? "Go on" : x.kind === "write" ? "From memory" : ways(x.step));
   const show = (x: Item, done: () => void, open: boolean) => {
     if (x.kind === "read") return <Offer of={x.of} />;
@@ -597,7 +597,7 @@ export function NextLine() {
     const look = async () => {
       const s = said();
       if (!asked(s)) return set({ r: null, back: 0 });
-      const d = await data().catch(() => null);
+      const d = await data(s.goal).catch(() => null);
       if (!d || gone) return;
       const log = answers();
       const b = beliefOf(d, log, s, Date.now(), QUICK);

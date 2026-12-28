@@ -19,8 +19,8 @@ source:
 solves: x.grp.zoo.symmetric-group-s3.07
 techniques:
 - atom: tech.realise-inside-a-concrete-group
-  citation: '[[tech.realise-inside-a-concrete-group]]: the subgroups are found as symmetries of figures
-    inside the hexagon, where membership is a geometric check.'
+  citation: '[[tech.realise-inside-a-concrete-group]]: the subgroups are found as symmetries of figures inside the
+    hexagon, where membership is a geometric check.'
 references:
 - grp.cosets.product-formula
 - grp.zoo.dn
@@ -30,9 +30,16 @@ references:
 - tech.realise-inside-a-concrete-group
 annotations:
   technique_note:
-  - '[[tech.realise-inside-a-concrete-group]]: the subgroups are found as symmetries of figures inside
-    the hexagon, where membership is a geometric check.'
+  - '[[tech.realise-inside-a-concrete-group]]: the subgroups are found as symmetries of figures inside the hexagon,
+    where membership is a geometric check.'
   related_uses:
   - '[[grp.zoo.false-centreless-factor-gives-centreless-product]], which gives the same pair in the coordinates
     of $S_3 \times C_2$; the identification of the hexagon group with $S_3 \times C_2$ in [[grp.zoo.s3-times-c2]];
     and [[grp.zoo.dn]], where the subgroups of $D_n$ of index $2$ are listed.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B31.lean
+  declaration: Arche.Lessons.Sol.L8.B31.hexagon_product
+  scope: 'In DihedralGroup 6 acting on six corners: the two subgroups H and K, their description through fixed corners,
+    both isomorphic to S_3 with trivial centre, HK the whole group, the centre of order 2 and the isomorphism with
+    S_3 times C_2. The isomorphisms are built on the three diagonals, and the determinant and linear-map arguments
+    of the prose are left out.'

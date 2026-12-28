@@ -22,9 +22,9 @@ source:
 solves: x.grp.foundations.cyclic-by-counting.18
 techniques:
 - atom: tech.argue-one-prime-at-a-time
-  citation: '[[tech.argue-one-prime-at-a-time]]. The registry records the move for a group split into
-    its parts for each prime; here it is the modulus that is split, and the count is made for each prime
-    power and the results multiplied.'
+  citation: '[[tech.argue-one-prime-at-a-time]]. The registry records the move for a group split into its parts
+    for each prime; here it is the modulus that is split, and the count is made for each prime power and the results
+    multiplied.'
 references:
 - grp.foundations.cyclic-by-counting
 - grp.foundations.false-prime-exponents-suffice
@@ -35,9 +35,14 @@ references:
 - tech.argue-one-prime-at-a-time
 annotations:
   technique_note:
-  - '[[tech.argue-one-prime-at-a-time]]. The registry records the move for a group split into its parts
-    for each prime; here it is the modulus that is split, and the count is made for each prime power and
-    the results multiplied.'
+  - '[[tech.argue-one-prime-at-a-time]]. The registry records the move for a group split into its parts for each
+    prime; here it is the modulus that is split, and the count is made for each prime power and the results multiplied.'
   related_uses:
-  - '[[grp.products.crt-units]]; [[grp.foundations.totient-multiplicative.proof-residue-pairs]], where
-    the same correspondence counts the units; Exercise 6.'
+  - '[[grp.products.crt-units]]; [[grp.foundations.totient-multiplicative.proof-residue-pairs]], where the same
+    correspondence counts the units; Exercise 6.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B14.lean
+  declaration: Arche.Lessons.Sol.L1.B14.squareRootsOfOne
+  scope: The solutions and counts mod 8, 12, 15, 24; s(p^k) for odd primes and powers of 2; multiplicativity and
+    the formula for s(n); the list of n with s(n) at most 2, the equality of s(n) with the number of unit square
+    roots of 1, and that the unit group is cyclic exactly for those n.

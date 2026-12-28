@@ -90,8 +90,11 @@ test("somebody who has begun nothing and names no subject begins where nothing e
   // Also after questions in one subject after the other, all answered with "Not sure".
   for (const k of [-1, ...d.subjects.keys()]) {
     const asked = d.readings.flatMap((r, i) => (r.tree === k && !r.needs.length ? [{ of: i, answer: "unsure" as const, guess: 0.2 }] : []));
-    const first = d.readings[choose(d, believe(d.readings, d.subjects.map(() => 0), asked), [], said({}), now)[0]];
-    assert.deepEqual([first.needs, first.helps], [[], []], `${d.subjects[k]?.id}: ${first.id}`);
+    // Whatever the draws: a new reading in the plan shifts them all.
+    for (const seed of [undefined, 1, 2, 3]) {
+      const first = d.readings[choose(d, believe(d.readings, d.subjects.map(() => 0), asked, undefined, seed), [], said({}), now)[0]];
+      assert.deepEqual([first.needs, first.helps], [[], []], `${d.subjects[k]?.id}, draws ${seed}: ${first.id}`);
+    }
   }
   // A subject they name is theirs to begin, whatever would help.
   const [rings] = choose(d, nothing, [], said({ focus: ["rings"] }), now);

@@ -76,7 +76,8 @@ section
 variable {M : Type v} [AddCommGroup M] [Module R M] [sM : Module (R ⧸ I) M]
   {N : Type w} [AddCommGroup N] [Module R N] [sN : Module (R ⧸ I) N]
 
-/-- Step 2, linear maps. `r` and `r + I` act by the same map. -/
+/-- Step 2, linear maps. The actions on `M` and on `N` are compatible, so on each of them `r` and `r + I`
+act by the same map. -/
 theorem linear_iff (hM : Compatible I M ‹_› sM) (hN : Compatible I N ‹_› sN) (f : M → N) :
     IsLinearMap R f ↔ IsLinearMap (R ⧸ I) f := by
   have eM : ∀ (r : R) (m : M), Ideal.Quotient.mk I r • m = r • m := hM
@@ -116,7 +117,7 @@ omit [I.IsTwoSided] in
 def product : Submodule R M := Submodule.span R {x | ∃ a ∈ I, ∃ m : M, x = a • m}
 
 omit [I.IsTwoSided] in
-/-- Step 3. `a(m + IM) = am + IM = 0`. -/
+/-- Step 3. For `a ∈ I` and `m ∈ M`, `am` is a generator of `IM`, so `a(m + IM) = am + IM = 0`. -/
 theorem quotient_killed : Kills I (M ⧸ product I M) := by
   intro a ha x
   obtain ⟨m, rfl⟩ := Submodule.Quotient.mk_surjective _ x

@@ -17,7 +17,7 @@ Rings have a `1` and need not be commutative, and modules are left modules.
 
 /-! ### What is reached? -/
 
-/-- An integer multiple of an hour depends only on the class of the integer modulo `n`. -/
+/-- For a predicate on `ℤ/n`, some integer has a class that satisfies it exactly when some class satisfies it. -/
 theorem exists_int_iff {n : ℕ} (P : ZMod n → Prop) : (∃ a : ℤ, P a) ↔ ∃ a : ZMod n, P a :=
   ⟨fun ⟨a, h⟩ => ⟨a, h⟩, fun ⟨a, h⟩ => by
     obtain ⟨k, rfl⟩ := ZMod.intCast_surjective a
@@ -82,7 +82,8 @@ theorem zsmul_one_one (m n : ℕ) (k : ℤ) :
   simp only [Prod.ext_iff, Prod.smul_mk, Prod.fst_zero, Prod.snd_zero, zsmul_eq_mul, mul_one,
     ZMod.intCast_zmod_eq_zero_iff_dvd]
 
-/-- If `N ≥ 1` steps lead every element back to `0`, one element has at most `N` integer multiples. -/
+/-- If a finite abelian group has more than `N ≥ 1` elements and `N` kills them all, no single element
+generates it. -/
 theorem no_generator {A : Type*} [AddCommGroup A] [Finite A] (N : ℕ) (hN : 0 < N)
     (kill : ∀ q : A, N • q = 0) (lt : N < Nat.card A) : ¬ ∃ p : A, ∀ q, ∃ k : ℤ, k • p = q := by
   rintro ⟨p, hp⟩

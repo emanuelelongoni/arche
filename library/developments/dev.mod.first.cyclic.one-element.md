@@ -165,7 +165,7 @@ If $i$ acts as multiplication by $3$ instead, which also has the square $-1$ on 
 [^field]: A commutative ring with $1 \ne 0$ in which every $r \ne 0$ has an inverse $r^{-1}$. A module over a field is called a *vector space*.
 
 [^gauss]: ![gauss]
-  At each point $a + bi$ stands the hour to which it sends $1$. The dark points are those of $I$, which send $1$ to $0$. They are the multiples of $2 - i$, for if $a + 2b = 5n$, then $a + bi = (2n - b + ni)(2 - i)$. So the square on $0$ and $2 - i$ repeats over the whole plane.
+  At each point $a + bi$ stands the hour to which it sends $1$. The dark points are those of $I$, which send $1$ to $0$. They are the multiples of $2 - i$, for if $a + 2b = 5n$, then $a + bi = (2n - b + ni)(2 - i)$. And all these multiples lie in $I$, since $2 - i$ does. So $I$ consists of the sums of integer multiples of $2 - i$ and $i(2 - i) = 1 + 2i$. The second is a quarter turn of the first, so they span a square, which repeats over the whole plane.
 
 ::drills annihilators
 
@@ -192,7 +192,7 @@ So [every linear map does two things][^factor]. First it forgets the differences
 [^groups]: There the kernel is a normal subgroup, and [the values of a homomorphism correspond to its cosets](/read/dev.grp.homs.first-isomorphism.dividing-out-the-kernel). For modules every submodule is a kernel. For groups not every subgroup is. Let $a$ exchange the first two of three things. With the identity it forms a subgroup of all permutations of the three. But a kernel that contains $a$ contains every $gag^{-1}$, and so the other two exchanges.
 
 [^factor]: ![factor]
-  Here $M$ is the clock with nine hours, $P$ the clock with six, and $f(m) = 2m$. The three cosets of $K = \lbrace 0, 3, 6 \rbrace$ go to $0$, $2$ and $4$. All of $K$ goes to $0$, the dark point. The other three hours of $P$ are not values of $f$.
+  Here $M$ is the clock with nine hours, $P$ the clock with six, and $f$ takes the hour $t$ of $M$ to the hour $2t$ of $P$, for every integer $t$. This makes sense, because $9$ more in $t$ are $18$ more in $2t$, which is $0$ on $P$. The three cosets of $K = \lbrace 0, 3, 6 \rbrace$ go to $0$, $2$ and $4$. All of $K$ goes to $0$, the dark point. The other three hours of $P$ are not values of $f$.
 
 In the same way we find the maps that go *out* of a quotient. Let $I$ be a left ideal of $R$. A linear map from $R/I$ to $M$ sends the coset of $1$ to some $x$, and then $r + I$ to $rx$. For this $rx = 0$ is needed for all $r$ in $I$, since their coset is $0$. And it is enough. If $r + I = s + I$, then $(r - s)x = 0$, so $rx = sx$, and the map is linear by the laws of a module. So the linear maps from $R/I$ to $M$ correspond to the elements $x$ of $M$ that $I$ kills, which means that every $r$ in $I$ does.
 
@@ -207,7 +207,7 @@ We know the module when we know the annihilator of a generator. Is the converse 
 :::pause yes
 Let $R$ be commutative, and let $R/I$ and $R/J$ be isomorphic $R$-modules. Must $I = J$?
 +++
-Yes. Ask which scalars kill *all* elements of $R/I$. Let $r$ lie in $I$. Then $r(s + I) = rs + I$ is $0$, because $rs = sr$ lies in $I$. Conversely, if $r$ kills all of $R/I$, then it kills the coset of $1$, so $r$ lies in $I$. So $I$ consists of the scalars that kill the whole module. An isomorphism $h$ does not change this set, because $rh(x) = h(rx)$ and every element of the other module is some $h(x)$.
+Yes. Ask which scalars kill *all* elements of $R/I$. Let $r$ lie in $I$. Then $r(s + I) = rs + I$ is $0$, because $rs = sr$ lies in $I$. Conversely, if $r$ kills all of $R/I$, then it kills the coset of $1$, so $r$ lies in $I$. So $I$ consists of the scalars that kill the whole module. An isomorphism $h$ does not change this set. For $rh(x) = h(rx)$ is $0$ exactly when $rx = 0$, since $h$ is one to one, and every element of the other module is some $h(x)$.
 :::
 
 So a cyclic module over a commutative ring knows its ideal. The proof uses $rs = sr$ only to see that $rs$ lies in $I$, so it works for two-sided ideals of any ring. For left ideals, let us see what happens in the ring $R$ of all $2 \times 2$ matrices with rational entries. It acts on the columns with two rational entries. The column with the entries $1, 0$ generates all of them, since the matrix with the columns $v$ and $0$ sends it to $v$. The matrices that kill it are those whose first column is $0$. The column with the entries $0, 1$ generates everything as well, and it is killed by the matrices whose second column is $0$. [One module, two generators, and two different left ideals][^two].
@@ -215,7 +215,7 @@ So a cyclic module over a commutative ring knows its ideal. The proof uses $rs =
 [^two]: ![two]
   A matrix kills the column with the entries $1, 0$ if its first column is $0$, and the other one if its second column is $0$.
 
-So in general [the module does not determine the left ideal](/atom/mod.first.false-cyclic). It determines a family of left ideals, one for each generator, and some of them may be equal. The columns $v$ and $2v$ are killed by the same matrices.
+So in general [the module does not determine the left ideal](/atom/mod.first.false-cyclic). It determines a family of left ideals, one for each generator, and some of them may be equal. Let $v$ be the column with the entries $1, 0$. Then $2v$ is another generator, since $v$ is half of it, and it is killed by the same matrices, since $A(2v) = 2(Av)$.
 
 ::drills two-sides
 
@@ -270,7 +270,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To find what a thing generates, collect what must be there, and then see whether it is closed.
 - To know what $x$ generates, ask what kills $x$. Two scalars do the same to $x$ exactly when their difference kills it.
 - An $R$-linear map from $R$ to a module $M$ is the choice of one element of $M$. One from $R/I$ to $M$ is the choice of one element that $I$ kills.
-- Dividing by $N$ means not to see differences that lie in $N$. For the action of $R$ this makes sense exactly if every $r$ sends $N$ into $N$, and for a linear map to another module exactly if it sends $N$ to $0$.
+- Dividing by a subgroup $N$ of $M$ means not to see differences that lie in $N$. The action of $R$ passes to the cosets exactly if every $r$ sends $N$ into $N$, and a linear map $f$ gives a map $m + N \mapsto f(m)$ exactly if it sends $N$ to $0$.
 - If all scalars of an ideal kill the whole module, let the ring forget them. What remains may be a field.
 :::
 

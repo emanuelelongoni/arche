@@ -41,10 +41,13 @@ export default function SendOne() {
             : `On the first clock ${n} times 1 is 0, and on the second ${n} times ${x} is 0 too, for ${n} · ${x} = ${n * x}${n * x ? ` is a multiple of ${m}` : ""}.`}
         </p>
         <p>
-          {g === 1 ? "Here 1 can go only to 0. There is only the map that sends everything to 0."
-            : g === m
-              ? `Here 1 can go to every hour, for ${n} is a multiple of ${m}. So there are ${g} linear maps.`
-              : `Here 1 can go to ${g > 8 ? `the ${g} multiples of ${m / g}` : and(good)}, for ${n} times x is a multiple of ${m} exactly if x is a multiple of ${m / g}. So there are ${g} linear maps.`}
+          {m === 1
+            ? "The second clock has only the hour 0, so there is only one linear map."
+            : g === 1
+              ? `Here ${n}x is a multiple of ${m} only if x is one, because ${n} and ${m} have no common divisor except 1. So 1 can go only to 0, and the only linear map sends everything to 0.`
+              : g === m
+                ? `Here 1 can go to every hour, for ${n} is a multiple of ${m}. So there are ${g} linear maps.`
+                : `Here 1 can go to ${g > 8 ? `the ${g} multiples of ${m / g}` : and(good)}, for ${n}x is a multiple of ${m} exactly if ${n === g ? "x" : `${n / g}x`} is one of ${m / g}${n === g ? "" : `. As ${n / g} and ${m / g} have no common divisor except 1, this means that x is a multiple of ${m / g}`}. So there are ${g} linear maps.`}
         </p>
       </div>
     </>

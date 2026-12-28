@@ -83,7 +83,10 @@ $$\rho = \sum_x \sqrt{p_0(x)\,p_1(x)} ,$$
 
 and $\rho < 1$ if the two laws are different. For
 
-$$0 < \sum_x \left(\sqrt{p_0(x)} - \sqrt{p_1(x)}\right)^2 = 1 + 1 - 2\rho .$$
+$$\begin{aligned}
+0 &< \sum_x \left(\sqrt{p_0(x)} - \sqrt{p_1(x)}\right)^2 \\
+&= 1 + 1 - 2\rho .
+\end{aligned}$$
 
 [^root]: The lists $\sqrt{p_0}$ and $\sqrt{p_1}$ are vectors of length $1$, since the squares have the sum $1$. So $\rho$ is the cosine of the angle between them.
 
@@ -188,7 +191,6 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - The staircase of independent data with one law comes near the true curve everywhere at once, because both only climb. For all sets at once this can be false.
 - One given wrong law explains $n$ independent observations at least as well as the true one with a chance of at most $\rho^n$. For finitely many wrong laws add the bounds.
 - In a smooth family a zero of $U_n$ that comes near the truth misses it by about $\frac{1}{\sqrt{nI}}$, if the conditions of the limit theorem hold, among them $0 < I < \infty$.
-
 - One can draw again from the data and see how much an average varies, if the observations are independent with one law, bounded and not constant. For the largest of numbers that are spread evenly over an interval with an unknown end this fails.
 :::
 

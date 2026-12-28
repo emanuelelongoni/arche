@@ -59,7 +59,7 @@ export default function OwnPairOfNumbers({ show = "unit" }: { show?: "unit" | "i
                     ? "A unit has N = 1 and would not change this number."
                     : "This number is the same. But the quotient y : x is not one of our numbers."}
             </p>
-            {both && !!nx && <p>Press one of the two buttons. The number 1 + √2 is a unit, because (1 + √2)(√2 − 1) = 1. So y changes, and nothing else does.</p>}
+            {both && !!nx && <p>Press one of the two buttons. The number 1 + √2 is a unit, because (1 + √2)(√2 − 1) = 1. So y becomes another number, and it still differs from x only by a unit.</p>}
           </>
         ) : (
           <>

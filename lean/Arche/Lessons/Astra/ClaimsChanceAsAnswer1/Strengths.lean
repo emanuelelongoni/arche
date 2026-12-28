@@ -180,7 +180,16 @@ lemma attains {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
     · rw [h]
     exact False.elim (hn ⟨‖y‖⁻¹ • y, by simp [norm_smul, h]⟩)
 
-set_option maxHeartbeats 800000 in
+lemma attains_on {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (S : Submodule ℝ E) (f p : E → ℝ) (cf : Continuous f) (cp : Continuous p)
+    (hs : ∀ x : E, ∀ t : ℝ, 0 ≤ t → p (t • x) = t * p x)
+    (hp : ∀ x : S, x ≠ 0 → 0 < p x) (hb : ∀ x, p x ≤ f x) :
+    ∃ x : S, ∀ y : S, f x ≤ f y := by
+  apply attains (fun v : S => f v) (fun v => p v) (cf.comp continuous_subtype_val)
+    (cp.comp continuous_subtype_val) _ hp (fun v => hb v)
+  intro x t ht
+  exact hs x t ht
+
 theorem zermelo : (∃ r, Best w r) ↔ ¬ Bad w := by
   constructor
   · rintro ⟨r,h⟩ bad
@@ -190,13 +199,9 @@ theorem zermelo : (∃ r, Best w r) ↔ ¬ Bad w := by
     exact hc.not_ge ((best_iff w b).mp (by rwa [he]) c)
   · intro good
     have cs : Continuous soft := by unfold soft; fun_prop (disch := intros; positivity)
-    obtain ⟨v,hv⟩ := attains
-      (fun v : LinearMap.range (gaps w) => cost w v) (fun v => gauge w v)
-      (by unfold cost; exact continuous_finsetSum _ fun i _ => continuous_finsetSum _ fun j _ =>
-        continuous_const.mul (cs.comp ((continuous_apply _).comp continuous_subtype_val)))
-      (by unfold gauge; exact continuous_finsetSum _ fun i _ => continuous_finsetSum _ fun j _ =>
-        continuous_const.mul (continuous_const.max ((continuous_apply _).comp continuous_subtype_val)))
-      (fun v _ ht => gauge_scale w v.val ht) (gauge_pos w good) (fun v => gauge_bound w v)
+    obtain ⟨v,hv⟩ := attains_on (LinearMap.range (gaps w)) (cost w) (gauge w)
+      (by unfold cost; fun_prop) (by unfold gauge; fun_prop)
+      (fun v _ ht => gauge_scale w v ht) (gauge_pos w good) (gauge_bound w)
     obtain ⟨b,hb⟩ := v.property
     refine ⟨fun i => exp (b i), (best_iff w b).mpr fun c => ?_⟩
     rw [← cost_gaps, ← cost_gaps, hb]

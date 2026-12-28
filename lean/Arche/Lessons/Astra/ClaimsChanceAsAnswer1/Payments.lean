@@ -37,5 +37,37 @@ theorem umbrella (q x : ℝ) (_hq : q ∈ Icc (0:ℝ) 1) (hx : x = 0 ∨ x = 1) 
   rw [integral_id]
   rcases hx with rfl | rfl <;> ring
 
+open Finset
+
+theorem murphy {n : ℕ} (q x : Fin n → ℝ) (_hq : ∀ i, q i ∈ Icc (0:ℝ) 1)
+    (hx : ∀ i, x i = 0 ∨ x i = 1) :
+    let B := fun a => univ.filter (fun i => q i = a)
+    let N := fun a => ((B a).card : ℝ)
+    let r := fun a => (∑ i ∈ B a, x i) / N a
+    ∑ i, (x i - q i)^2 = (∑ a ∈ univ.image q, N a * (a - r a)^2) +
+      ∑ a ∈ univ.image q, N a * r a * (1-r a) := by
+  intro B N r
+  rw [← sum_fiberwise_of_maps_to (fun i => mem_image_of_mem q) (fun i => (x i - q i)^2),
+    ← sum_add_distrib]
+  apply sum_congr rfl
+  intro a ha
+  obtain ⟨j,hj,hja⟩ := mem_image.mp ha
+  have hn : N a ≠ 0 := by
+    have h : 0 < (B a).card := card_pos.mpr ⟨j, mem_filter.mpr ⟨hj,hja⟩⟩
+    unfold N
+    positivity
+  calc
+    _ = ∑ i ∈ B a, (x i * (1 - 2*a) + a^2) := by
+      apply sum_congr rfl
+      intro i hi
+      rw [(mem_filter.mp hi).2]
+      rcases hx i with h|h <;> rw [h] <;> ring
+    _ = _ := by
+      rw [sum_add_distrib, ← sum_mul, sum_const, nsmul_eq_mul]
+      change (∑ i ∈ B a, x i) * _ + N a * _ = _
+      unfold r
+      field_simp
+      ring
+
 end
 end Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Payments

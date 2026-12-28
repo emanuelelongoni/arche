@@ -35,13 +35,15 @@ export interface Inquiry {
   name: string;
   /** Designed in full. The others are outlines: questions and statements, not yet thought through. */
   designed: boolean;
-  /** Its short name if it is designed, or else its question. */
+  /** Its short name if it is designed or written, or else its question. */
   title: string;
   question: string;
   answer: string;
   members: Member[];
   edges: Edge[];
   missing: Lack[];
+  /** The chapters of its text, when it is written (lib/written.ts). */
+  chapters: { title: string; ask: string }[];
 }
 
 const g = globalThis as typeof globalThis & { __archePlan?: Plan; __archeInquiries?: Inquiry[]; __archeLinks?: Link[] };
@@ -68,6 +70,7 @@ export function inquiries(): Inquiry[] {
           question: q.question,
           answer: q.answer ?? "",
           missing: q.missing,
+          chapters: q.chapters,
           edges: q.readings.flatMap((r) => [...own(r.needs, r.id, false), ...own(r.helps, r.id, true)]),
           members: q.readings.map((r) => {
             const dev = r.exists && devs.has(r.exists) ? r.exists : null;

@@ -3,8 +3,8 @@ kind: witness
 cluster: nt-progressions
 status: draft
 title: First many primes of one class
-gist: With the primes that are one modulo four taken early enough, the product for the character modulo four grows without
-  bound.
+gist: With the primes that are one modulo four taken early enough, the product for the character modulo four grows
+  without bound.
 body: |-
   Let $\chi$ be the character modulo $4$ with $\chi(1)=1$ and $\chi(3)=-1$. A prime $p\equiv1$ gives the factor $\frac p{p-1}>1$, and a prime $p\equiv3$ gives $\frac p{p+1}$, which is less than $1$ and at least $\frac34$. The prime $2$ gives $1$.
 
@@ -37,3 +37,9 @@ relations:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/NtProgressions2/Witness.lean
+  declaration: Arche.Lessons.Astra.NtProgressions2.Witness.certificate
+  scope: Unconditional counterexample with nonprincipal character modulo four and a bijective ordering of all primes.
+    Products are positive real and diverge to positive infinity. Every positive target, alternating L-series and
+    absolute convergence to the right also proved. Natural order in the aside uses product-in-order (b) as cited.

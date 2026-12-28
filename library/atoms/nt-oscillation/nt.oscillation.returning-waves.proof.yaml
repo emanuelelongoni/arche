@@ -3,8 +3,8 @@ kind: proof
 cluster: nt-oscillation
 status: draft
 title: Listen with a weight that is nowhere negative
-gist: Multiply by a nonnegative sum of waves that contains the wanted frequencies almost fully and nothing above a given
-  height.
+gist: Multiply by a nonnegative sum of waves that contains the wanted frequencies almost fully and nothing above
+  a given height.
 body: |-
   *The idea*
 
@@ -50,12 +50,12 @@ parts:
 steps:
 - id: s1
   title: A mean with a weight
-  output: If $P(u)=\sum_\lambda c_\lambda e^{i\lambda u}$ is a finite sum with $P(u)\ge0$ for all real $u$, then $\sum_\lambda
-    c_\lambda r_{-\lambda}\ge0$.
+  output: If $P(u)=\sum_\lambda c_\lambda e^{i\lambda u}$ is a finite sum with $P(u)\ge0$ for all real $u$, then
+    $\sum_\lambda c_\lambda r_{-\lambda}\ge0$.
 - id: s2
   title: Independent frequencies
-  output: There are real $\alpha_1,\ldots,\alpha_d$ such that $n_1\alpha_1+\cdots+n_d\alpha_d$ is different for different
-    $(n_1,\ldots,n_d)\in\mathbb Z^d$, and every $\lambda\in\Lambda$ is one of these numbers.
+  output: There are real $\alpha_1,\ldots,\alpha_d$ such that $n_1\alpha_1+\cdots+n_d\alpha_d$ is different for
+    different $(n_1,\ldots,n_d)\in\mathbb Z^d$, and every $\lambda\in\Lambda$ is one of these numbers.
 - id: s3
   title: The weight
   output: There is a finite sum $P\ge0$ of waves with the coefficients $e^{-i\lambda v}\max(0,1-\frac{|\lambda|}T)\prod_i\max(0,1-\frac{|n_i|}M)$
@@ -89,3 +89,9 @@ techniques:
   distance: 1
   span:
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/NtOscillation1/Returning.lean
+  declaration: Arche.Lessons.Astra.NtOscillation1.Returning.certificate
+  scope: Every T and v with the finite set of nonzero frequencies inside the window. Complex order includes reality.
+    Uses the integral of squares, a free integer basis and the exact box counts. See symmetry and exampleSum for
+    conjugacy and finite wave coefficients.

@@ -18,9 +18,9 @@ piles:
     - A body was at the same place at two different times.
     - Two bodies touched each other at a certain moment.
     - At a certain moment two bodies were seven metres apart.
-    - Of two bodies one is faster than the other.
+    - At a certain moment body A is faster than body B.
     - The velocity of a body changed within a certain second by three metres per second to the east.
-    - The path of a body is a straight line.
+    - All the places that a body visits lie on one straight line in space.
     answer:
     - 1
     - 2
@@ -36,16 +36,14 @@ piles:
       path: lean/Arche/Drills/Items/BelowDecks.lean
       declaration: Arche.Drills.Items.BelowDecks.on_what_they_agree
       scope: 'In every real normed space with two independent directions, so in the plane and in space, two observers with
-        the same clock whose places differ by t w + b always agree on the options 1, 2 and 4, and not always on 0, 3 and
-        5. Proved too: the shifts between two events differ by the time between them times w, the example with the velocities
+        the same clock whose places differ by t w + b always agree on the options 1, 2 and 4, and not always on 0, 3 and 5, for paths differentiable at every time. Proved too: the shifts between two events differ by the time between them times w, the example with the velocities
         1 and 2, and that a straight fall becomes a curve. That steady observers are connected in this way is the model,
         and is not proved.'
 - name: again
   title: Let it fall once more
   show: 1
   place: after the fall that begins again
-  note: '*Three parts.* What has fallen until now, what the steady lift adds, and the first fall once more. The sum must
-    agree with the square of the whole time.'
+  note: '*Three parts.* What has fallen until now, what the steady lift adds, and the first fall once more. The sum must be what the stone falls in the whole time, here $5$ metres times the square of the number of seconds.'
   items:
   - id: dev.phys.observers.free-fall.below-decks/three-parts
     marks: {purpose: fall-from-a-lift, capability: apply, about: [phys.observers.free-fall], needs: [], world: fall, load: 2,
@@ -73,4 +71,4 @@ piles:
       declaration: Arche.Drills.Items.BelowDecks.three_parts
       scope: 'From a way proportional to the square of the time with 5 metres in the first second, and a lift that keeps
         the velocity of the stone at the end of the second second, the four ways are 20, 20, 5 and 45. Proved too: the way
-        5t², the velocity 10t as its derivative, and that seen from the lift the stone falls as it did at first.'
+        5t², the velocity 10t as its derivative for positive times, and that seen from the lift the stone falls as it did at first.'

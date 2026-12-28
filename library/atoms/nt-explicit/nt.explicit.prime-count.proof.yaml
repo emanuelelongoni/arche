@@ -115,9 +115,16 @@ steps:
   output: Part (d) holds.
 techniques:
 - atom: tech.exchange-the-order
-  citation: The number $\frac1{\ln n}$ is an integral over $y$. Integrating last turns a sum with logarithms into sums
-    whose formulas are known.
+  citation: The number $\frac1{\ln n}$ is an integral over $y$. Integrating last turns a sum with logarithms into
+    sums whose formulas are known.
   distance: 1
   span:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/NtExplicit1/Prime.lean
+  declaration: Arche.Lessons.Astra.NtExplicit1.Prime.certificate
+  scope: All four parts with actual zeta zeros, orders, symmetric height limit, both principal values and explicit
+    wave error. Half weights built into counts. For steps 1 and 2 uses the weighted tail above x for y > 1 then
+    analytic continuation. Integrates the trivial term directly by parts and Fubini, using the known zeta value
+    at zero.

@@ -3,7 +3,8 @@ kind: proof
 cluster: nt-progressions
 status: draft
 title: A sum that is not zero steadies the primes
-gist: Because the sum at one is not zero, the primes weighted by the character stay in balance, and so the product converges.
+gist: Because the sum at one is not zero, the primes weighted by the character stay in balance, and so the product
+  converges.
 body: |-
   *The idea*
 
@@ -94,8 +95,14 @@ hypotheses:
   note: For the principal character the sums over a period are not zero, and both sides are infinite.
 techniques:
 - atom: tech.exchange-the-order
-  citation: The sum of $\frac{\chi(n)\ln n}n$ over $n$ and the divisors $d$ of $n$ is carried out over the cofactor first.
-    That sum is almost $L(1,\chi)$ for every $d$.
+  citation: The sum of $\frac{\chi(n)\ln n}n$ over $n$ and the divisors $d$ of $n$ is carried out over the cofactor
+    first. That sum is almost $L(1,\chi)$ for every $d$.
   distance: 1
   span:
   - s2
+lean:
+  path: lean/Arche/Lessons/Astra/NtProgressions1/Product.lean
+  declaration: Arche.Lessons.Astra.NtProgressions1.Product.certificate
+  scope: Ordered prime sum and product with real cutoffs, ordinary series and mod-four example. Uses Mangoldt convolution
+    and the Dirichlet test, then uniform summation by parts via a direct finite estimate and the absolutely summable
+    logarithmic remainder, continuing to one.

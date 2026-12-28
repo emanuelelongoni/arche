@@ -3,8 +3,8 @@ kind: proof
 cluster: nt-explicit
 status: draft
 title: Bound one over zeta to the right of the zeros
-gist: If there are no zeros to the right of the middle line, one over zeta grows there slower than every power, and an
-  integral can be moved close to the line.
+gist: If there are no zeros to the right of the middle line, one over zeta grows there slower than every power,
+  and an integral can be moved close to the line.
 body: |-
   *The idea*
 
@@ -110,3 +110,9 @@ hypotheses:
 - hypothesis: $M(x)$ is bounded by nearly the square root, for (a)
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Astra/NtExplicit1/Mobius.lean
+  declaration: Arche.Lessons.Astra.NtExplicit1.Mobius.certificate
+  scope: Both directions for all positive epsilon, including the integer variant. Mellin continuation, symmetry,
+    maximum principle on rectangles, reciprocal bound and Perron shift. Uses c = 1 + 1/log x for x at least 3, treating
+    smaller integers separately.

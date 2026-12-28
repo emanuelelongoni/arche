@@ -66,6 +66,15 @@ lemma plays (p : Plan) : Play (L p) ∧ Play (R p) := by
 
 def word (s : List Bool) (p : Plan) (h : ℕ → List Move) (n : ℕ) := s ++ bits p (h n)
 
+lemma bound (s : List Bool) (p : Plan) {h} (hh : Play h) (n) : n ≤ (word s p h n).length := by
+    induction n with
+    | zero => exact Nat.zero_le _
+    | succ n ih =>
+      obtain ⟨a,ha⟩ := hh.2 n
+      have len := List.length_pos_iff.mpr a.property
+      simp only [word,ha,bits,List.length_append] at *
+      omega
+
 lemma realizes (s : List Bool) (p : Plan) {h} (hh : Play h) :
     ∃ row : Row, ∀ n i, ∀ hi : i < (word s p h n).length, row i = (word s p h n)[i] := by
   have step (n : ℕ) : List.IsPrefix (word s p h n) (word s p h (n+1)) := by
@@ -75,18 +84,50 @@ lemma realizes (s : List Bool) (p : Plan) {h} (hh : Play h) :
     induction m,le using Nat.le_induction with
     | base => exact List.prefix_refl _
     | succ m _ ih => exact ih.trans (step m)
-  have big (n) : n ≤ (word s p h n).length := by
-    induction n with
-    | zero => exact Nat.zero_le _
-    | succ n ih =>
-      obtain ⟨a,ha⟩ := hh.2 n
-      have len := List.length_pos_iff.mpr a.property
-      simp only [word,ha,bits,List.length_append] at *
-      omega
-  refine ⟨fun i => (word s p h (i+1))[i]'(big (i+1)),fun n i hi => ?_⟩
+  refine ⟨fun i => (word s p h (i+1))[i]'(bound s p hh (i+1)),fun n i hi => ?_⟩
   rcases le_total (i+1) n with e|e
-  · exact (extn e).getElem (big (i+1))
+  · exact (extn e).getElem (bound s p hh (i+1))
   · exact ((extn e).getElem hi).symm
+
+theorem certificate (lamp : Row → Bool)
+    (flip : ∀ a b : Row, ∀ i, a i ≠ b i → (∀ j, j ≠ i → a j = b j) → lamp a ≠ lamp b) :
+    (∀ s : Move, ∀ p, ¬ Wins lamp true s.val p) ∧ ∀ p, ¬ Wins lamp false [] p := by
+  suffices loses : ∀ s p goal, ¬ Wins lamp goal s p from
+    ⟨fun s p => loses s.val p true, fun p => loses [] p false⟩
+  intro s p goal win
+  obtain ⟨hl,hr⟩ := plays p
+  obtain ⟨a,ha⟩ := realizes s p hl
+  obtain ⟨b,hb⟩ := realizes s p hr
+  have cmp (i : ℕ) : if i = s.length then a i ≠ b i else a i = b i := by
+    obtain ⟨l,u,v⟩ := sync p i
+    have wl : word s p (L p) (i+1) = s ++ true :: l := by rw [word,L,u]
+    have wr : word s p (R p) (i+1) = s ++ false :: (l ++ (boards p i).next.val) := by rw [word,R,v]
+    have hi : i < (word s p (L p) (i+1)).length := bound s p hl _
+    have hj : i < (word s p (R p) (i+1)).length := bound s p hr _
+    have e : (s ++ true :: l)[i]? = some (a i) := by
+      rw [← wl,List.getElem?_eq_getElem hi,ha (i+1) i hi]
+    have f : (s ++ false :: (l ++ (boards p i).next.val))[i]? = some (b i) := by
+      rw [← wr,List.getElem?_eq_getElem hj,hb (i+1) i hj]
+    rw [wl,List.length_append,List.length_cons] at hi
+    by_cases h : i < s.length
+    · rw [List.getElem?_append_left h] at e f
+      rw [ite_eq_right h.ne]
+      exact Option.some.inj (e.symm.trans f)
+    rw [List.getElem?_append_right (le_of_not_gt h)] at e f
+    split
+    · next he =>
+        rw [he,Nat.sub_self] at e f
+        simp at e f
+        simp [he,e,f]
+    · next ne =>
+        obtain ⟨k,hk⟩ : ∃ k, i - s.length = k+1 := ⟨i-s.length-1,by omega⟩
+        rw [hk,List.getElem?_cons_succ] at e f
+        rw [List.getElem?_append_left (show k < l.length by omega)] at f
+        exact Option.some.inj (e.symm.trans f)
+  apply flip a b s.length _ _ ((win _ hl a ha).trans (win _ hr b hb).symm)
+  · simpa using cmp s.length
+  · intro i hi
+    simpa [hi] using cmp i
 
 end
 end Arche.Lessons.Astra.ClaimsChoice1.Game

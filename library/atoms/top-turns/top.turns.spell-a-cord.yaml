@@ -1,0 +1,22 @@
+id: top.turns.spell-a-cord
+kind: statement
+cluster: top-turns
+status: draft
+title: How to read the word of a cord
+gist: Draw a ray straight up from every nail and write down a letter each time the cord crosses one of them.
+body: |-
+  Let $X$, $*$ and $\gamma_1,\ldots,\gamma_n$ be as in [[top.turns.n-nails]]. For each $j$ let $R_j=\{p_j+iy:y>0\}\cap X$ be the ray that goes straight up from the nail $p_j$.
+
+  Let $\gamma$ be a loop at $*$ in $X$ that is on one of the rays at finitely many times $s_1<s_2<\cdots<s_k$ only. At the time $s_l$ let it be on the ray $R_{j_l}$ and *cross* it: either it is on the left of the ray shortly before and on the right shortly after, and we put $\varepsilon_l=1$, or it is the other way round, and we put $\varepsilon_l=-1$. Then
+  $$[\gamma]=[\gamma_{j_1}]^{\varepsilon_1}[\gamma_{j_2}]^{\varepsilon_2}\cdots[\gamma_{j_k}]^{\varepsilon_k}.$$
+  For $k=0$ the loop $\gamma$ can be contracted.
+
+  So a cord that passes over a nail from left to right writes the letter of the nail, and one that passes over it from right to left writes the inverse letter. How it passes below the nails does not matter.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+requires:
+- atom: top.turns.n-nails
+  capability: read
+  reason: The plane without the nails, and the loops that generate its group.

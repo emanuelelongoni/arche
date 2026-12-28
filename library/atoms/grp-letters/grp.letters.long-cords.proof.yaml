@@ -1,0 +1,54 @@
+id: grp.letters.long-cords.proof
+kind: proof
+cluster: grp-letters
+status: draft
+title: More rules than words
+gist: Each choice among the sets of middle size gives another rule, and different rules need different words.
+body: |-
+  *The argument*
+
+  *Step 1.* There are at least $2^{\binom nk}$ families with the three properties. Let $T$ be any set of subsets of $\{1,\ldots,n\}$ with $k$ elements. Let $\mathcal F_T$ consist of the members of $T$ and of all subsets with more than $k$ elements. A set that contains a member of $\mathcal F_T$ and is different from it has more than $k$ elements, so it belongs to $\mathcal F_T$. As $k\ge1$, the empty set is not in $\mathcal F_T$, and as $n>k$, the whole set is. Different $T$ give different families, and there are $\binom nk$ sets with $k$ elements.
+
+  *Step 2.* There are at most $(2n+1)^L$ words with at most $L$ letters. Fill up each word at the end with a further sign for "no letter" until it has $L$ signs. Then there are $2n+1$ possibilities for each place.
+
+  *Step 3.* The claim holds. By [[grp.letters.falling-rules]] each family in Step 1 has a word. Choose a shortest one for each, and let $L$ be the length of the longest among these. Different families have different words. So $(2n+1)^L\ge2^{\binom nk}$, and $L\log_2(2n+1)\ge\binom nk$. For the family with the word of length $L$ all words are at least as long. For $n=40$ we have $\binom{40}{20}=137\,846\,528\,820$ and $\log_2 81<6.4$, and the quotient is more than $2\cdot10^{10}$. $\blacksquare$
+
+  *Remarks*
+
+  The proof does not name a single rule that needs a long cord.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+proves: grp.letters.long-cords
+requires:
+- atom: grp.letters.falling-rules
+  capability: apply
+  reason: Every family with the three properties has a word.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Many rules
+  output: There are at least $2^{\binom nk}$ families with the three properties.
+- id: s2
+  title: Few short words
+  output: There are at most $(2n+1)^L$ words with at most $L$ letters.
+- id: s3
+  title: Compare
+  output: Some family needs a word with at least $\binom nk/\log_2(2n+1)$ letters.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $n\ge2$
+  used_in:
+  - s1
+techniques:
+- atom: tech.compare-cardinalities
+  citation: There are more rules than words with few letters, and two rules cannot share a word.
+  distance: 1
+  span: whole

@@ -1,0 +1,85 @@
+id: grp.letters.falling-rules.proof
+kind: proof
+cluster: grp-letters
+status: draft
+title: Let one factor survive
+gist: After some nails are out, each factor is either gone or untouched. If factors are left, take out all nails that
+  one of them does not use, and it alone remains.
+body: |-
+  *The idea*
+
+  A product of words can be $e$ although no factor is, so it is not clear that a product falls only if all its factors have fallen. But here the factors are chosen such that none uses only letters of another. This allows us to remove all factors but one.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $\kappa_\emptyset(w)=w\ne e$ and $\kappa_N(w)=e$. If $A\subseteq B$, then $\kappa_B\circ\kappa_A=\kappa_B$, since both sides agree on the letters. So $\kappa_A(w)=e$ gives $\kappa_B(w)=e$.
+
+  Now let $\mathcal F$ have the three properties, let $M_1,\ldots,M_k$ be as in (c), and let $C_i=N\setminus M_i$.
+
+  *Step 2.* A set $A\subseteq N$ belongs to $\mathcal F$ if and only if it meets each of the sets $C_1,\ldots,C_k$. Moreover $k\ge1$, no $C_i$ is empty, and no $C_i$ contains another $C_j$. If $A\in\mathcal F$ and $A\cap C_i=\emptyset$, then $A\subseteq M_i$, and by the third property $M_i\in\mathcal F$, which is false. If $A\notin\mathcal F$, then $A$ is contained in a largest set $M_i$ outside $\mathcal F$, because $N$ is finite, and $A$ does not meet $C_i$. As $\emptyset\notin\mathcal F$, there is at least one $M_i$. As $N\in\mathcal F$, no $M_i$ is $N$. If $C_j\subseteq C_i$ with $j\ne i$, then $M_i\subseteq M_j$, and $M_i$ would not be a largest one.
+
+  *Step 3.* For each $A\subseteq N$ and each $i$ we have $\kappa_A(u_i)=e$ if $A$ meets $C_i$, and $\kappa_A(u_i)=u_i\ne e$ if it does not. By [[grp.letters.nails]] $u_i\ne e$, and $u_i$ becomes $e$ if any one of its letters is replaced by $e$. If $A$ meets $C_i$, replace first one letter from $A\cap C_i$ and then the others. If $A$ does not meet $C_i$, no letter of $u_i$ is replaced.
+
+  *Step 4.* $\operatorname{Fall}(w)=\mathcal F$ for $w=u_1\cdots u_k$. If $A\in\mathcal F$, all factors of $\kappa_A(w)$ are $e$ by Steps 2 and 3. Let $A\notin\mathcal F$. Then $\kappa_A(w)$ is the product, in the old order, of the $u_i$ for which $A$ does not meet $C_i$, and by Step 2 there is at least one. Choose one of them, $u_j$, and apply $\kappa_{M_j}$, which takes out all letters that do not occur in $u_j$. If $i\ne j$, the set $C_i$ is not contained in $C_j$, so $M_j$ meets $C_i$, and $u_i$ goes to $e$. The factor $u_j$ remains as it is. So $\kappa_{M_j}(\kappa_A(w))=u_j\ne e$, and hence $\kappa_A(w)\ne e$. This proves (b) and (c). $\blacksquare$
+
+  *Remarks*
+
+  The theorem is due to E. Demaine, M. Demaine, Y. Minsky, J. Mitchell, R. Rivest and M. Pătraşcu, "Picture-Hanging Puzzles". They translate "and" and "or" one by one with equations in free groups. Here the "or" is a word of [[grp.letters.nails]] in different letters, and the "and" is a simple product.
+
+  The word $w$ need not be the shortest one. For three nails of which any two bring the picture down, (c) gives three commutators with $12$ letters. In the order $x_1x_2x_1^{-1}x_2^{-1}\cdot x_2x_3x_2^{-1}x_3^{-1}\cdot x_3x_1x_3^{-1}x_1^{-1}$ four of them cancel, and $8$ are left.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+proves: grp.letters.falling-rules
+requires:
+- atom: grp.letters.nails
+  capability: apply
+  reason: The factors are such words.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: The maps that strike out letters are homomorphisms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: What the wall demands
+  output: Part (a) holds.
+- id: s2
+  title: The rule in terms of the sets $C_i$
+  output: A set belongs to $\mathcal F$ exactly if it meets all the sets $C_i$. There is at least one of them, none is
+    empty, and none contains another.
+- id: s3
+  title: Each factor alone
+  output: $\kappa_A(u_i)$ is $e$ if $A$ meets $C_i$, and $u_i\ne e$ if not.
+- id: s4
+  title: The product
+  output: $\operatorname{Fall}(u_1\cdots u_k)=\mathcal F$.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $w\ne e$
+  used_in:
+  - s1
+- hypothesis: $\emptyset\notin\mathcal F$
+  used_in:
+  - s2
+- hypothesis: $N\in\mathcal F$
+  used_in:
+  - s2
+- hypothesis: Larger sets of nails bring the picture down too
+  used_in:
+  - s2
+techniques:
+- atom: tech.kill-all-but-one
+  citation: The homomorphism that strikes out all letters not in $u_j$ sends the other factors to $e$ and leaves $u_j$
+    as it is.
+  distance: 2
+  span:
+  - s4

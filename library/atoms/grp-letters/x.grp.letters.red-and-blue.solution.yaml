@@ -1,0 +1,51 @@
+id: x.grp.letters.red-and-blue.solution
+kind: solution
+cluster: grp-letters
+status: draft
+title: Hang the picture on two bundles
+gist: Each colour is one bundle, and a commutator of the two bundles disappears exactly when one of them does.
+body: |-
+  *Answer*
+
+  (a) $r_1r_2\,b_1b_2\,r_2^{-1}r_1^{-1}\,b_2^{-1}b_1^{-1}$.
+
+  (b) A product of the four commutators of a red and a blue letter, with $16$ letters.
+
+  (c) $x_1x_2x_1^{-1}x_3x_2^{-1}x_1x_3^{-1}x_1^{-1}$.
+
+  *The argument*
+
+  *Step 1.* We show (a). The word is $uvu^{-1}v^{-1}$ with $u=r_1r_2$ and $v=b_1b_2$. If both red letters are struck out, $u=e$ and $vv^{-1}=e$ remains. The same holds for blue. If at least one red and at least one blue letter are left, what remains of $u$ is $r_1$, $r_2$ or $r_1r_2$, and what remains of $v$ is $b_1$, $b_2$ or $b_1b_2$. At the three places where the parts meet, a red letter stands beside a blue one. So the word is reduced and not empty, and it is not $e$.
+
+  *Step 2.* We show (b). The largest sets that do not bring the picture down consist of one red and one blue nail. There are four of them, and their complements are again one red and one blue nail each. For two letters the word of [[grp.letters.nails]] is their commutator. So the word is a product of the commutators of $r_i$ and $b_j$ for all four pairs. Each has $4$ letters.
+
+  *Step 3.* We show (c). Here the largest sets that do not bring the picture down are the single nails, and the complements are the three pairs. The product
+  $$x_1x_2x_1^{-1}x_2^{-1}\cdot x_2x_3x_2^{-1}x_3^{-1}\cdot x_3x_1x_3^{-1}x_1^{-1}$$
+  obeys the rule by [[grp.letters.falling-rules]]. In the middle $x_2^{-1}x_2$ and $x_3^{-1}x_3$ cancel, and the word in the answer is left. $\blacksquare$
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+solves: x.grp.letters.red-and-blue
+requires:
+- atom: grp.letters.falling-rules
+  capability: apply
+  reason: The word for a rule is a product over the largest sets that do not bring the picture down.
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: A reduced word that is not empty is not $e$.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two bundles
+  output: The commutator of $r_1r_2$ and $b_1b_2$ obeys the rule.
+- id: s2
+  title: The general word
+  output: It is the product of the four commutators of a red and a blue letter.
+- id: s3
+  title: Two out of three
+  output: A product of three commutators obeys the rule, and four of its twelve letters cancel.

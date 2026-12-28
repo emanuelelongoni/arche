@@ -1,0 +1,113 @@
+id: top.knots.rings-in-space.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: The third ring is a cord on two nails
+gist: Pull the first two rings apart, and the third one passes through them there, there, back and back, which is the
+  word of the cord that hangs on two nails.
+body: |-
+  *The idea*
+
+  The first two rings can be laid flat, one high and one low. The third ring has to pass above the high one and below the low one. So it goes down and up between them, twice. Whoever writes down when it goes through the first ring and when through the second gets the word $aba^{-1}b^{-1}$, up to the names. A map to the plane without two nails turns this into a proof.
+
+  *The argument*
+
+  Points of $\mathbb R^3$ are written $(p,z)$ with $p\in\mathbb R^2$ and $z\in\mathbb R$. Let $m_i$ be the centre of $C_i$.
+
+  *Step 1.* There is a motion of space that moves every point on its vertical line and at the end sends $K_1$ to $C_1\times\{1\}$ and $K_2$ to $C_2\times\{-1\}$. Let $\delta:\mathbb R^2\to\mathbb R$ be continuous and positive, with $\delta=h_1-h_2$ at the two common points of $C_1$ and $C_2$. Put $t_1=h_1$ on $C_1$ and $t_1=h_2+\delta$ on $C_2$. At the common points both agree. So $t_1$ is continuous on the closed set $C_1\cup C_2$, and by [[top.compact.tietze]] it can be extended to a continuous function on the plane. Let $t_2=t_1-\delta$. Then $t_2<t_1$ everywhere, and $t_2=h_2$ on $C_2$. Let
+  $$g_1(p,z)=\left(p,\ \frac{2\,(z-t_2(p))}{\delta(p)}-1\right),\qquad g_t(x)=(1-t)\,x+t\,g_1(x).$$
+  On each vertical line $g_t$ is an increasing linear function plus a constant, and these depend continuously on $p$ and $t$. So every $g_t$ is a homeomorphism. The point $(p,t_1(p))$ goes to height $1$ and $(p,t_2(p))$ to height $-1$.
+
+  *Step 2.* Part (a) holds. After the motion of Step 1 the plane $z=0$ lies between $K_1$ and $K_2$. The assumptions remain true if the names $1,2,3$ are replaced by $2,3,1$ or by $3,1,2$. So the claim holds for the other pairs too.
+
+  *Step 3.* Let $L$ be the image of $K_3$ after the motion of Step 1. In the complement of $C_1\times\{1\}$ and $C_2\times\{-1\}$ it can be deformed into the following loop $L'$. By [[top.knots.borromean.proof]], Step 1, the crossings on $C_3$ come in an order $q_1,q_2,q_1',q_2'$ with $q_1,q_1'\in C_1$ and $q_2,q_2'\in C_2$. Choose the direction such that the arc from $q_1$ by $q_2$ to $q_1'$ lies inside $C_1$. Then the arc from $q_2$ by $q_1'$ to $q_2'$ lies inside $C_2$, and the arc from $q_2'$ to $q_1$ lies outside both. $L'$ lies above $C_3$. It has the height $2$ at $q_1$ and $q_1'$ and the height $-2$ at $q_2$ and $q_2'$, and on each of the four arcs the height changes steadily from one value to the other. The motion keeps the order of heights on every vertical line. So $L$ is above the height $1$ at $q_1,q_1'$ and below $-1$ at $q_2,q_2'$, as $L'$ is. Move each point of $L$ vertically and in a straight line to the point of $L'$ above the same point of $C_3$. At $q_1,q_1'$ the height remains above $1$, at $q_2,q_2'$ below $-1$, and the other points of $C_3$ do not lie on $C_1$ or $C_2$. So the two rings are never met.
+
+  *Step 4.* There is a continuous map $\Phi$ from the complement of $C_1\times\{1\}$ and $C_2\times\{-1\}$ to the plane $X$ without two nails, which writes down how a loop passes through the two rings. Let $X$, $*$ and $\gamma_1,\gamma_2$ be as in [[top.turns.n-nails]] for $n=2$ and $E=\mathbb C$. Let $\varepsilon_1=1$, $\varepsilon_2=-1$ and
+  $$v_i(p,z)=\frac{|p-m_i|^2}{R^2}-1+(z-\varepsilon_i)^2+i\,(z-\varepsilon_i)\in\mathbb C.$$
+  This is $0$ only if $z=\varepsilon_i$ and $p\in C_i$. If $\operatorname{Re}v_i(p,z)\ge0$, let $\theta_i(p,z)=0$. If $\operatorname{Re}v_i(p,z)<0$, write $v_i=|v_i|e^{i\varphi}$ with $\frac\pi2<\varphi<\frac{3\pi}2$ and let $\theta_i(p,z)=\frac\varphi\pi-\frac12$, which lies between $0$ and $1$. Taken modulo $1$, $\theta_i$ is continuous where $v_i\ne0$. If $\theta_i\ne0$, then $|z-\varepsilon_i|<1$. So $\theta_1\ne0$ only for $z>0$ and $\theta_2\ne0$ only for $z<0$. Let $\Phi(p,z)=\gamma_1(\theta_1(p,z))$ for $z\ge0$ and $\Phi(p,z)=\gamma_2(\theta_2(p,z))$ for $z\le0$. For $z=0$ both values are $*$. As $\gamma_1$ and $\gamma_2$ begin and end at $*$, the map $\Phi$ is continuous.
+
+  *Step 5.* $\Phi$ sends the loop $L'$, begun at $q_2'$, to a loop of the class $[\gamma_1][\gamma_2]^{-1}[\gamma_1]^{-1}[\gamma_2]$. At the four points $q_1,q_2,q_1',q_2'$ we have $|z|=2$, so $|z-\varepsilon_i|\ge1$ and $\Phi=*$. From $q_2'$ to $q_1$ the loop is outside both circles. There $\operatorname{Re}v_i\ge0$, and $\Phi=*$. From $q_1$ to $q_2$ it is not inside $C_2$, so $\theta_2=0$. It is inside $C_1$ after the beginning, and $z$ falls from $2$ to $-2$. So the imaginary part of $v_1$ falls from $1$ to $-3$, and where it is $0$, the real part is negative. The angle $\varphi$ of $v_1$ therefore goes from a value below $\frac\pi2$ to one above $\frac{3\pi}2$ without passing the angle $0$, and $\theta_1$ goes from $0$ to $1$ once. This part gives $[\gamma_1]$. From $q_2$ to $q_1'$ the loop is inside both circles, and $z$ grows from $-2$ to $2$. By the same argument, with the direction reversed, $\theta_2$ first goes from $1$ to $0$ while $z<0$, and then $\theta_1$ does while $z>0$. This gives $[\gamma_2]^{-1}[\gamma_1]^{-1}$. From $q_1'$ to $q_2'$ it is not inside $C_1$ but inside $C_2$ until the end, and $z$ falls. This gives $[\gamma_2]$.
+
+  *Step 6.* Part (b) holds. Suppose that $K_3$ can be contracted in the complement of $K_1$ and $K_2$. Then by Steps 1 and 3 $L'$ can be contracted in the complement of $C_1\times\{1\}$ and $C_2\times\{-1\}$, and by applying $\Phi$ so can the loop of Step 5 in $X$. But its word $\gamma_1\gamma_2^{-1}\gamma_1^{-1}\gamma_2$ is reduced and not empty, which contradicts [[top.turns.n-nails]] (c). For the other rings replace the names as in Step 2.
+
+  *Step 7.* Part (c) holds. Suppose that $g(K_i)$ lies on one side of a plane and the other two images on the other side. The open half-space that contains $g(K_i)$ is convex, so $g(K_i)$ can be contracted in it, and there it does not meet the others. Applying $g^{-1}$ gives a contraction of $K_i$ that does not meet the other two rings, against (b). $\blacksquare$
+
+  *Remarks*
+
+  The heights were not used beyond the crossings. So all rings that look like this from above are equally inseparable, however they are bent.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+proves: top.knots.rings-in-space
+requires:
+- atom: top.compact.tietze
+  capability: apply
+  reason: A continuous function on the two circles can be extended to the plane.
+- atom: top.turns.n-nails
+  capability: apply
+  reason: A loop whose reduced word is not empty cannot be contracted.
+- atom: top.knots.borromean.proof
+  capability: apply
+  reason: On each circle the crossings with the two others alternate.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Lay two rings flat
+  output: A motion along vertical lines sends $K_1$ to $C_1\times\{1\}$ and $K_2$ to $C_2\times\{-1\}$.
+- id: s2
+  title: Two rings alone
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: The heights of the third ring
+  output: After the motion the third ring can be deformed, without meeting the two others, into a loop $L'$ whose height
+    goes steadily between $2$ and $-2$.
+  after:
+  - s1
+- id: s4
+  title: A map that notices the passages
+  output: There is a continuous map $\Phi$ from the complement of the two flat rings to the plane without two nails,
+    whose value is $*$ far from the discs of the rings.
+- id: s5
+  title: The word of the third ring
+  output: $\Phi$ sends $L'$ to a loop of the class $[\gamma_1][\gamma_2]^{-1}[\gamma_1]^{-1}[\gamma_2]$.
+  after:
+  - s3
+  - s4
+- id: s6
+  title: It cannot be contracted
+  output: Part (b) holds.
+  after:
+  - s1
+  - s3
+  - s5
+- id: s7
+  title: Nothing parts the rings
+  output: Part (c) holds.
+  after:
+  - s6
+hypotheses:
+- hypothesis: $h_1>h_2$ where $C_1$ and $C_2$ meet
+  used_in:
+  - s1
+- hypothesis: $h_3>h_1$ and $h_2>h_3$ at the other crossings
+  used_in:
+  - s3
+- hypothesis: $0<d<\sqrt3R$
+  used_in:
+  - s3
+techniques:
+- atom: tech.replace-a-thing-by-what-it-does
+  citation: A ring is replaced by a function that tells how far a loop has gone through it.
+  distance: 3
+  span:
+  - s4
+  - s5

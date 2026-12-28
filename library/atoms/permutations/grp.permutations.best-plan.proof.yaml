@@ -1,0 +1,105 @@
+id: grp.permutations.best-plan.proof
+kind: proof
+cluster: permutations
+status: draft
+title: Leave the boxes open
+gist: In an easier game, where opened boxes stay open, every plan produces each order of the slips exactly once, so all
+  plans are equally good there, and the loops lose nothing by the change.
+body: |-
+  *The idea*
+
+  It is hard to compare all plans with each other. So change the game until the plan makes no difference. In the changed game the boxes stay open, and each person stops as soon as the own slip is seen. A plan that wins the real game wins the changed one too. All plans are equally good in the changed game. And the loops win the real game whenever they win the changed one.
+
+  *The argument*
+
+  Fix a plan. In the *open game* the boxes stay open once they have been opened. In each turn the person with the smallest number whose slip is not yet visible opens closed boxes, one after another, until the own slip appears. Then the turn is over, and the next one begins, until all boxes are open. Which box is opened is told by the plan: the person goes through the boxes of the plan, and if one of them is open already, only looks into it. If the plan comes to its end before the own slip has appeared, the person opens the closed box with the smallest number, again and again, until it appears.
+
+  *Step 1.* If the team wins with the plan for $s$, then for the same $s$ nobody opens more than $m$ boxes in the open game. What the plan tells a person depends only on the slips in the boxes that the plan has named to this person, and these slips are the same in both games. So in the open game each person goes through the same boxes as in the real one. As the team wins, the slip that the person looks for lies in one of these at most $m$ boxes. So the person opens no box outside the plan, and at most $m$ in all.
+
+  *Step 2.* Let $t_1,t_2,\ldots,t_n$ be the slips in the order in which they become visible in the open game. For a fixed plan, $s\mapsto(t_1,\ldots,t_n)$ is a bijection from the permutations onto all orders of $1,\ldots,n$. The plan alone tells which box $b_1$ is opened first, and $t_1$ tells what it contains. If the boxes $b_1,\ldots,b_j$ and the slips $t_1,\ldots,t_j$ in them are known, the rules tell whose turn it is and which box $b_{j+1}$ is opened next, and $t_{j+1}$ is its content. So the order $t$ determines $b_1,\ldots,b_n$, and with them $s$. The map is injective, and there are $n!$ permutations and $n!$ orders.
+
+  *Step 3.* Part (b) holds with the number $N$ in place of the number of permutations without a cycle longer than $m$, where $N$ is the number of orders $t$ in which every turn has at most $m$ slips. The turns can be read from $t$ alone. The first one ends with the slip $1$. Each later one ends with the smallest number that was not visible when it began. So $N$ does not depend on the plan. By Step 1 every winning $s$ gives such an order, and by Step 2 different $s$ give different orders.
+
+  *Step 4.* Part (a) holds. With the plan of the loops person $p$ sees the slips $s(p),s^2(p),\ldots$, and $p$ appears first as $s^l(p)$, where $l$ is the length of the cycle through $p$. So $p$ needs exactly $l$ boxes.
+
+  *Step 5.* $N$ is the number of permutations without a cycle longer than $m$. Take the plan of the loops. If $s$ has no cycle longer than $m$, the team wins by Step 4, and by Step 1 every turn has at most $m$ slips. Now let every turn have at most $m$ slips. We show that each turn opens exactly the boxes of one cycle. Suppose that this holds for the turns before, and let $p$ be the next person. The open boxes form whole cycles, and box $s^{-1}(p)$ is closed, because the slip $p$ is not visible. So all boxes of the cycle through $p$ are closed. The plan leads $p$ to $p,s(p),s^2(p),\ldots$ for at most $m$ boxes. If the slip $p$ were not among them, the turn would have more than $m$ slips. So the turn ends where the cycle closes. At the end all boxes are open, so each cycle was one turn and has at most $m$ boxes. By Step 2 the number of these $s$ is $N$. With Step 3 this proves (b).
+
+  *Step 6.* Part (c) holds. When chance has decided, one plan is left, and because $s$ does not depend on this decision, all permutations are still equally likely. So for each outcome the team wins with a probability that is at most the share in (b). The probability of winning is an average of such numbers. The last claim is [[grp.permutations.no-long-cycle]]. $\blacksquare$
+
+  *Remarks*
+
+  The order $t$, cut into its turns, lists the cycles of a permutation, each with its smallest number at the end, and the cycles ordered by these smallest numbers. That every permutation can be written in this way exactly once is a well-known bijection, and here a game produces it.
+
+  In the open game a person must stop when the own slip appears. If one may go on and open boxes for those who come later, plans are no longer equally good ([[grp.permutations.false-open-boxes]]).
+
+  The idea of the open game is due to E. Curtin and M. Warshauer, "The locker puzzle", *The Mathematical Intelligencer* 28 (2006).
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+proves: grp.permutations.best-plan
+requires:
+- atom: grp.permutations.no-long-cycle
+  capability: apply
+  reason: The share of the permutations without a cycle longer than $m$, when $n\le2m$.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Each box lies in exactly one cycle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: A winning plan wins the open game
+  output: If the team wins with the plan for $s$, then for the same $s$ nobody opens more than $m$ boxes in the open
+    game.
+- id: s2
+  title: Every order appears once
+  output: For a fixed plan the order in which the slips become visible is a bijective function of $s$.
+- id: s3
+  title: The plan makes no difference
+  output: For every plan the team wins for at most $N$ permutations, where $N$ is the number of orders in which every
+    turn has at most $m$ slips.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: What the loops need
+  output: With the plan of the loops the team wins exactly if $s$ has no cycle longer than $m$.
+- id: s5
+  title: The loops lose nothing
+  output: $N$ is the number of permutations without a cycle longer than $m$.
+  after:
+  - s1
+  - s2
+  - s4
+- id: s6
+  title: Plans with chance
+  output: A plan in which chance takes part is an average of plans without chance.
+  after:
+  - s3
+  - s5
+hypotheses:
+- hypothesis: All $n!$ permutations are equally likely
+  used_in:
+  - s3
+  - s6
+- hypothesis: A person learns nothing except the slips in the boxes that they open
+  used_in:
+  - s1
+- hypothesis: Each person opens at most $m$ boxes
+  used_in:
+  - s1
+  - s5
+techniques:
+- atom: tech.compare-with-a-known-one
+  citation: The unknown chances of all plans are compared with one chance that can be computed, that of the game with
+    open boxes.
+  distance: 2
+  span:
+  - s1
+  - s5

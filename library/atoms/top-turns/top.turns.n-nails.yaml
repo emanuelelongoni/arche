@@ -1,0 +1,33 @@
+id: top.turns.n-nails
+kind: statement
+cluster: top-turns
+status: draft
+title: Cords around n nails are words
+gist: The loops in a plane without n points form a free group, with one free generator for each point, so a cord comes
+  off exactly if its word cancels.
+body: |-
+  Let $-\infty\le a<b\le\infty$ and $E=\{z\in\mathbb C:a<\operatorname{Re}z<b\}$. Let $n\ge0$, let $p_1<p_2<\cdots<p_n$ be real numbers between $a$ and $b$, the *nails*, and let $X=E\setminus\{p_1,\ldots,p_n\}$. Let $r>0$ be so small that the discs $|z-p_j|\le r$ lie in $E$ and are disjoint. Let $*$ be a point of $X$ with $\operatorname{Im}*<0$. Let $\gamma_j$ be the loop at $*$ that goes straight to $p_j-ir$, then once clockwise along the circle $|z-p_j|=r$, and then straight back.
+
+  (a) The group $\pi_1(X,*)$ is free, and $[\gamma_1],\ldots,[\gamma_n]$ is a free basis. So the class of each loop at $*$ can be written as a word in $\gamma_1^{\pm1},\ldots,\gamma_n^{\pm1}$, and two words belong to the same class exactly if they have the same reduced form.
+
+  (b) Take out the nail $p_j$, that is, let $X_j=X\cup\{p_j\}$. The homomorphism $\pi_1(X,*)\to\pi_1(X_j,*)$ given by the inclusion sends $[\gamma_j]$ to $1$ and every other $[\gamma_i]$ to the class of the same loop in $X_j$.
+
+  (c) Let $w$ be a word for the class of a loop $\gamma$ at $*$, and let $S$ be a set of nails. After all nails in $S$ have been taken out, $\gamma$ can be contracted to a point if and only if the word that is left when all letters $\gamma_j^{\pm1}$ with $p_j\in S$ are struck out cancels to the empty word. This holds whether the point $*$ is held fixed during the contraction or not.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+requires:
+- atom: top.loops.group
+  capability: read
+  reason: Loops, their products and the fundamental group.
+- atom: grp.free.free-group
+  capability: read
+  reason: Free groups and reduced words.
+relations:
+- relation: generalises
+  target: top.turns.two-nails
+  reason: There one word for two nails is treated by the roots of a cubic equation.
+- relation: illuminates
+  target: grp.letters.nails
+  reason: A word that cancels as soon as one letter is struck out is a cord that falls with every nail.

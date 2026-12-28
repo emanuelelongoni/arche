@@ -1,0 +1,33 @@
+id: grp.permutations.best-plan
+kind: statement
+cluster: permutations
+status: draft
+title: No plan for the boxes is better than the loops
+gist: If everybody has to find their own name in closed boxes, no agreement gives the team a greater chance than following
+  the names from box to box.
+body: |-
+  Let $1\le m\le n$. There are $n$ people and $n$ closed boxes, both numbered from $1$ to $n$. The box $b$ contains a slip with the number $s(b)$, where $s$ is a permutation of $1,\ldots,n$, and all $n!$ permutations are equally likely. Each person opens at most $m$ boxes, one after another, looks at the slips in them and closes them again. Nobody learns anything else about $s$ or about what others have seen. The team wins if every person has seen the slip with their own number.
+
+  A *plan* tells each person which box to open first, and after each box which one to open next, or to stop. What it says may depend on the person and on the slips that this person has seen so far.
+
+  The *plan of the loops* is this: person $p$ opens box $p$, then box $s(p)$, then box $s(s(p))$, and so on, each time the box whose number was on the last slip, until the slip $p$ appears or $m$ boxes have been opened.
+
+  (a) With the plan of the loops the team wins exactly if $s$ has no cycle longer than $m$.
+
+  (b) With any plan the number of permutations $s$ for which the team wins is at most the number of permutations without a cycle longer than $m$.
+
+  (c) The same holds if chance takes part in the plan, for instance if the team tosses coins beforehand, as long as this chance does not depend on $s$: the probability of winning is at most the share of the permutations without a cycle longer than $m$.
+
+  For $n\le2m$ this share is $1-\left(\frac1{m+1}+\cdots+\frac1n\right)$.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: The boxes fall into the cycles of $s$.
+relations:
+- relation: uses
+  target: grp.permutations.no-long-cycle
+  reason: It gives the number of permutations without a cycle longer than $m$ when $n\le2m$.

@@ -1,0 +1,69 @@
+id: top.knots.borromean.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: Every ring needs one colour
+gist: Each ring has two arcs, and both have the same colour because they meet the same two arcs of the next ring from
+  above.
+body: |-
+  *The argument*
+
+  *Step 1.* On each circle the crossings with the two others alternate. Let $m_i$ be the centre of $C_i$. Seen from $m_1$, the directions to $m_2$ and $m_3$ form an angle of $60^\circ$. The points of $C_1$ inside $C_2$ form an arc whose middle lies in the direction of $m_2$ and which reaches $\alpha$ to both sides, where $\cos\alpha=\frac d{2R}$. The same holds for $C_3$. As $0<\frac d{2R}<\frac{\sqrt3}2$, we have $30^\circ<\alpha<90^\circ$. If the direction halfway between $m_2$ and $m_3$ is $0^\circ$, the arcs go from $-30^\circ-\alpha$ to $-30^\circ+\alpha$ and from $30^\circ-\alpha$ to $30^\circ+\alpha$. Since $\alpha>30^\circ$, the four ends lie in the order
+  $$-30^\circ-\alpha,\qquad30^\circ-\alpha,\qquad-30^\circ+\alpha,\qquad30^\circ+\alpha.$$
+  They are different and belong to $C_2,C_3,C_2,C_3$ in turn. For the other circles rotate the figure.
+
+  *Step 2.* Part (b) holds. The circle $C_1$ passes below at its two crossings with $C_3$ and nowhere else. So it has two arcs, $a$ and $a'$, and by Step 1 each of them contains one of the two crossings with $C_2$. Let $b,b'$ be the arcs of $C_2$ and $c,c'$ those of $C_3$, in the same way. At the crossings of $C_1$ and $C_2$ the two lower arcs are $b$ and $b'$, and the upper one is $a$ at one crossing and $a'$ at the other. So $2a=b+b'=2a'$. As $n$ is odd, $a=a'$. In the same way $b=b'$ and $c=c'$. Now the conditions are $2a=2b$, $2b=2c$ and $2c=2a$, so $a=b=c$.
+
+  *Step 3.* Part (c) holds. If a diagram is separated into two parts by a closed curve that does not meet it, each part can be given a constant colour of its own. So it has at least $3^2=9$ colourings with $3$ colours. By (b) the diagram of the rings has $3$, and by [[top.knots.colouring]] every equivalent diagram has $3$ as well.
+
+  *Step 4.* Part (a) holds. Leave out $C_3$. The part of $C_1$ inside $C_2$ and the part of $C_2$ inside $C_1$ enclose a region that contains nothing else, and $C_1$ is the upper one at both ends of it. After a deformation of the plane this region lies in a small disc. Then the second move of Reidemeister, used backwards, pulls the two strands apart. What is left are two circles side by side. The other pairs are treated in the same way. $\blacksquare$
+
+  *Remarks*
+
+  This speaks of drawings and moves. That the rings themselves, as curves in space, cannot be parted is shown in [[top.knots.rings-in-space]].
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+proves: top.knots.borromean
+requires:
+- atom: top.knots.colouring
+  capability: apply
+  reason: Equivalent diagrams have the same number of colourings.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The order of the crossings
+  output: On each circle the crossings with the two others alternate.
+- id: s2
+  title: One colour only
+  output: Part (b) holds.
+  after:
+  - s1
+- id: s3
+  title: A split diagram has more colourings
+  output: Part (c) holds.
+  after:
+  - s2
+- id: s4
+  title: Two rings alone
+  output: Part (a) holds.
+hypotheses:
+- hypothesis: $0<d<\sqrt3R$
+  used_in:
+  - s1
+- hypothesis: $n$ is odd
+  used_in:
+  - s2
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  citation: The number of colourings with three colours does not change in a move. It is $3$ for the rings and at least
+    $9$ for a diagram that is separated.
+  distance: 1
+  span:
+  - s2
+  - s3

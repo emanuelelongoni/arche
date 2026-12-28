@@ -1,0 +1,72 @@
+id: grp.permutations.no-long-cycle.proof
+kind: proof
+cluster: permutations
+status: draft
+title: There is room for one long cycle only
+gist: Two cycles longer than m do not fit into 2m points, so counting long cycles is the same as counting the permutations
+  that have one.
+body: |-
+  *The idea*
+
+  In general the number of cycles of length $k$ in all permutations together says little about how many permutations have such a cycle, because one permutation can have several. For long cycles this cannot happen.
+
+  *The argument*
+
+  *Step 1.* For $m<k\le n$ exactly $n!/k$ permutations have a cycle of length $k$, and no permutation has two cycles longer than $m$. Two such cycles would have more than $2m\ge n$ points together, and no point lies in both. By [[grp.permutations.average-number-of-cycles]] all permutations together have $n!/k$ cycles of length $k$. Each permutation has at most one of them, so this is also the number of permutations that have one.
+
+  *Step 2.* The count holds. By Step 1 a permutation with a cycle longer than $m$ belongs to exactly one length $k$ with $m<k\le n$. So $\sum_{k=m+1}^n n!/k$ permutations have such a cycle, and the others have none.
+
+  *Step 3.* The shares fall. From $m$ to $m+1$ the sum in brackets loses $\frac1{m+1}$ and gains $\frac1{2m+1}+\frac1{2m+2}$. So
+  $$p_m-p_{m+1}=\frac1{2m+1}+\frac1{2m+2}-\frac1{m+1}=\frac1{2m+1}-\frac1{2m+2}>0.$$
+
+  *Step 4.* The shares stay above $1-\log2$ and tend to it. The function $1/x$ falls, so $\frac1k<\int_{k-1}^k\frac{dx}x$ for $k\ge2$, and $\frac1k>\int_k^{k+1}\frac{dx}x$. Adding this for $k=m+1,\ldots,2m$ gives
+  $$\log\frac{2m+1}{m+1}<\frac1{m+1}+\cdots+\frac1{2m}<\log\frac{2m}m=\log2.$$
+  The right side gives $p_m>1-\log2$. The left side tends to $\log2$, so the sum does too. $\blacksquare$
+
+  *Remarks*
+
+  If $m<n/2$, several long cycles can stand side by side, and the simple sum counts some permutations more than once.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+proves: grp.permutations.no-long-cycle
+requires:
+- atom: grp.permutations.average-number-of-cycles
+  capability: apply
+  reason: All permutations together have $n!/k$ cycles of length $k$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: At most one long cycle
+  output: For $m<k\le n$ exactly $n!/k$ permutations have a cycle of length $k$, and no permutation has two cycles longer
+    than $m$.
+- id: s2
+  title: The count
+  output: The number of permutations without a cycle longer than $m$ is $n!(1-\sum_{k=m+1}^n1/k)$.
+  after:
+  - s1
+- id: s3
+  title: The shares fall
+  output: $p_m-p_{m+1}=\frac1{2m+1}-\frac1{2m+2}>0$.
+  after:
+  - s2
+- id: s4
+  title: The limit
+  output: $p_m>1-\log2$, and $p_m$ tends to $1-\log2$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $n\le2m$
+  used_in:
+  - s1
+- hypothesis: $1\le m\le n$
+  used_in:
+  - s1
+  - s2

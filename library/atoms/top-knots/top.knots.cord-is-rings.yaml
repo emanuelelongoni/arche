@@ -1,0 +1,32 @@
+id: top.knots.cord-is-rings
+kind: statement
+cluster: top-knots
+status: draft
+title: The cord on two nails is the three rings
+gist: Close the two nails and the cord of the picture puzzle to rings, and the result can be moved into the coat of arms
+  of the Borromei.
+body: |-
+  (a) In the braid group $B_3$ we have
+  $$\sigma_1^2\,\sigma_2^2\,\sigma_1^{-2}\,\sigma_2^{-2}=(\sigma_1\sigma_2^{-1})^3 .$$
+
+  (b) The closed braid of $(\sigma_1\sigma_2^{-1})^3$ is equivalent to the diagram of the rings in [[top.knots.borromean]]. If above and below are exchanged at every crossing of these rings, an equivalent diagram arises.
+
+  (c) Let $p_1<p_2$ be two nails and $*$ a point below them with $p_1<\operatorname{Re}*<p_2$, and let $\gamma:[0,1]\to\mathbb C\setminus\{p_1,p_2\}$ be a loop at $*$ with the class $[\gamma_1][\gamma_2][\gamma_1]^{-1}[\gamma_2]^{-1}$ in the notation of [[top.turns.n-nails]]. Hang a cord with each later part in front of the earlier ones: at the time $s$ it is at the place $\gamma(s)$ of the wall and at the depth $s$. Let the nails run straight from the depth $0$ to the depth $1$. Close the three strands to rings: the first nail by an arc that runs far to the left in front of everything and returns behind everything, the second one in the same way to the right, and the cord in the same way downwards. These three rings have a diagram that is equivalent to that of the rings in [[top.knots.borromean]].
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+requires:
+- atom: grp.braids.braid-group
+  capability: read
+  reason: Braids, their pictures and the relations between them.
+- atom: top.knots.borromean
+  capability: read
+  reason: The diagram of the three rings.
+- atom: top.turns.n-nails
+  capability: read
+  reason: The word of a cord.
+relations:
+- relation: illuminates
+  target: top.turns.two-nails
+  reason: The cord that is studied there is one of the three rings.

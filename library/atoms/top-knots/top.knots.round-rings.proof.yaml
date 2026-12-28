@@ -1,0 +1,141 @@
+id: top.knots.round-rings.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: Let all rings shrink together
+gist: Take the same amount away from the squares of all radii. Two rings that meet while they shrink were linked from
+  the beginning.
+body: |-
+  *The idea*
+
+  If a ring shrinks by itself, it may run into another one. So let all of them shrink, and in the right measure: at each moment the same number $s$ has been taken away from the *squares* of all radii. A point on two shrunken rings has the same power $-s$ with respect to both circles, and this forces the two rings to be linked.
+
+  There is a picture behind this. Put a hemisphere over each ring, in a space with a fourth direction. At the height $\sqrt s$ the hemisphere over a circle of radius $r$ is a circle of radius $\sqrt{r^2-s}$. So the shrinking rings are the hemispheres, cut at one height after another, and rings that are not linked have hemispheres that do not meet.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $x$ be a point of $C(s)$ and $C'(s)$. Then $s>0$, since the rings are disjoint, and
+  $$|x-c|^2-r^2=-s=|x-c'|^2-r'^2 .$$
+  The point $x$ lies in both planes $P$ and $P'$. Choose a line $\ell$ through $x$ that lies in both. If $P\ne P'$, this is their intersection. Let $u$ be a vector of length $1$ along $\ell$. The points $x+\tau u$ of $C$ satisfy
+  $$\tau^2+2\tau\,u\cdot(x-c)-s=0.$$
+  The product of the two solutions is $-s$. So they are $-\alpha$ and $\beta$ with $\alpha,\beta>0$ and $\alpha\beta=s$. In the same way $C'$ has the points $-\alpha'$ and $\beta'$ on $\ell$, with $\alpha'\beta'=s$. As $C$ and $C'$ have no common point, $\alpha\ne\alpha'$. The two rings play the same part, so let $\alpha<\alpha'$. Then $\beta>\beta'$, and on $\ell$ we have the order
+  $$-\alpha'<-\alpha<\beta'<\beta .$$
+  So the four points alternate. If $P=P'$, the circle $C$ would have the point $-\alpha$ inside $C'$ and the point $\beta$ outside, so it would meet $C'$, which is excluded. So $P\ne P'$, the line $\ell$ is their intersection, and the rings are linked.
+
+  *Step 2.* Let $u:\mathbb R^3\to\mathbb R^3$ be bounded with $|u(x)-u(y)|\le\frac12|x-y|$ for all $x,y$. Then $g_t(x)=x+t\,u(x)$, for $0\le t\le1$, is a motion of space. For given $y$ the map $x\mapsto y-t\,u(x)$ is a contraction. By [[ana.contract.banach]] it has exactly one fixed point, so $g_t(x)=y$ has exactly one solution. From $|g_t(x)-g_t(y)|\ge\frac12|x-y|$ it follows that the inverse is continuous.
+
+  *Step 3.* Two such motions are used.
+
+  (i) Let $C$ be a round ring with the radius $\varrho$, let $0<\delta\le\frac\varrho2$ and $|\lambda|\le\frac\delta4$. There is a motion that carries $C$ to the ring with the same centre and plane and the radius $\varrho+\lambda$, and moves no point at a distance of at least $\delta$ from $C$.
+
+  (ii) Let $B$ be a ball with the centre $q$ and the radius $\delta$, and let $v$ be a vector with $|v|\le\frac\delta4$. There is a motion that adds $v$ to each point at a distance of at most $\frac\delta2$ from $q$, and moves no point outside $B$.
+
+  For (i) let $e(x)$ be the vector of length $1$ that points from the axis of $C$ straight to $x$, and let $u(x)=\lambda\left(1-\frac{\operatorname{dist}(x,C)}\delta\right)e(x)$ at a distance of at most $\delta$ from $C$ and $u(x)=0$ elsewhere. Where $u\ne0$, the distance from the axis is at least $\frac\varrho2$, and there $|e(x)-e(y)|\le\frac2\varrho|x-y|\le\frac1\delta|x-y|$. The bracket changes by at most $\frac1\delta|x-y|$. So $|u(x)-u(y)|\le\frac{2|\lambda|}\delta|x-y|\le\frac12|x-y|$ if both points are near $C$. If $u(y)=0$, then $|u(x)|\le\frac{|\lambda|}\delta|x-y|$, because $\operatorname{dist}(y,C)\ge\delta$. For (ii) let $u(x)=v\cdot\min\left(1,\max\left(0,2-\frac{2|x-q|}\delta\right)\right)$. Here $|u(x)-u(y)|\le\frac{2|v|}\delta|x-y|\le\frac12|x-y|$. Now use Step 2.
+
+  *Step 4.* Say that round rings $C_1,\ldots,C_n$ with the radii $r_1,\ldots,r_n$ *shrink freely* if for all $i\ne j$ and all $s$ with $0\le s\le\min(r_i^2,r_j^2)$ the sets $C_i(s)$ and $C_j(s)$ are disjoint. Let $C_1,\ldots,C_n$ shrink freely, let $r_1$ be the smallest radius, and let $0\le T<r_1^2$. Then there is a motion of space, which moves only points of some ball, that carries $C_i$ to $C_i(T)$ for all $i$. The distance of $C_i(s)$ and $C_j(s)$ is a continuous and positive function of $s$ for $0\le s\le T$. So there is $\delta>0$ such that all these distances are at least $3\delta$. We may take $\delta\le\frac12\sqrt{r_1^2-T}$. Divide the interval from $0$ to $T$ into parts in which no radius changes by more than $\frac\delta4$. In each part use (i) for every ring. The regions in which points are moved do not meet, because the rings are at least $3\delta$ apart. These motions, one after the other, are the motion that we want.
+
+  *Step 5.* In Step 4 let $n\ge2$. If $T$ is close enough to $r_1^2$, there is $\eta>0$ such that $C_1(T)$ lies in the ball with the centre $c_1$ and the radius $\frac\eta2$, and all other $C_i(T)$ lie outside the ball with the centre $c_1$ and the radius $\eta$. For $s=r_1^2$ the set $C_1(s)$ is the point $c_1$. As the rings shrink freely, it does not lie on $C_i(r_1^2)$ for $i>1$. Let $\eta$ be half of its smallest distance from these sets. For $T$ close to $r_1^2$ the radius of $C_1(T)$ is smaller than $\frac\eta2$, and the other $C_i(T)$ are still farther than $\eta$ from $c_1$.
+
+  *Step 6.* Rings that shrink freely can be carried to round rings in disjoint balls, by a motion that moves only points of some ball. For $n=1$ there is nothing to do. Let $n\ge2$, and let the claim hold for $n-1$ rings. Apply Steps 4 and 5. The rings $C_2(T),\ldots,C_n(T)$ shrink freely, because shrinking them by $s$ gives $C_i(T+s)$. So there is a motion $M$, which moves only points of a ball $B$, that carries them to round rings in disjoint balls $B_2,\ldots,B_n$. Before we use $M$, we take the first ring away. Let $q$ be a point that is farther than $1$ from $B$ and from $B_2,\ldots,B_n$. There is a path from $c_1$ to $q$ that does not meet $C_2(T),\ldots,C_n(T)$: the points $y$ for which the segment from $c_1$ to $y$ or the one from $y$ to $q$ meets one of these circles lie on finitely many cones, which do not fill any ball, so another $y$ can be chosen. Let $\eta'\le\min(\eta,1)$ be positive and smaller than the distance of this path from these circles. With (i), used several times inside the ball of radius $\eta$ around $c_1$, shrink the first ring until its radius is smaller than $\frac{\eta'}2$. Then carry it along the path with (ii), with $\delta=\eta'$ and in steps of at most $\frac{\eta'}4$. The others do not move. At the end the first ring lies in the ball with the centre $q$ and the radius $\frac{\eta'}2$, where $M$ moves nothing and which does not meet $B_2,\ldots,B_n$. Now apply $M$.
+
+  *Step 7.* Part (b) holds. If no two of the rings are linked, they shrink freely by (a). Now use Step 6.
+
+  *Step 8.* If two round rings $C$ and $C'$ are linked, $C$ cannot be contracted in the complement of $C'$. Let $z(x)$ be the distance of $x$ from the plane $P'$ of $C'$, with a sign that tells the side, and let
+  $$v(x)=\frac{|x-c'|^2}{r'^2}-1+i\,\frac{z(x)}{r'}\in\mathbb C .$$
+  This is $0$ exactly on $C'$. It is real and negative exactly inside the disc of $C'$. The ring $C$ meets $P'$ in its two points on the common line, one inside the disc and one outside, and there it goes from one side of $P'$ to the other. Follow $C$ from the point inside the disc, first on the side with $z>0$. The angle of $v$ begins at $\pi$ and stays between $0$ and $\pi$ on this side. It is $0$ at the point outside the disc, and then it is between $-\pi$ and $0$ until it ends at $-\pi$. So $\frac v{|v|}$ turns once around the circle along $C$. By [[top.turns.circle-integers]] and [[top.turns.free-homotopy]] this loop cannot be contracted in the circle, so $C$ cannot be contracted in the complement of $C'$.
+
+  *Step 9.* Part (c) holds. Suppose that a homeomorphism $g$ carries $K_1,K_2,K_3$ to round rings. By [[top.knots.rings-in-space]] (a), for $i\ne j$ a motion brings $K_i$ and $K_j$ to different sides of a plane. There $K_i$ can be contracted on its own side, so $K_i$ can be contracted in the complement of $K_j$. The homeomorphism $g$ carries this over to the round rings. By Step 8 no two of them are linked, and by (b) a motion carries them into disjoint balls. In its ball the first of them can be contracted without meeting the others. So $K_1$ can be contracted in the complement of $K_2$ and $K_3$, against [[top.knots.rings-in-space]] (b). $\blacksquare$
+
+  *Remarks*
+
+  Part (c) is due to M. Freedman and R. Skora, "Strange actions of groups on spheres", *Journal of Differential Geometry* 25 (1987), 75–98.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+proves: top.knots.round-rings
+requires:
+- atom: ana.contract.banach
+  capability: apply
+  reason: A small displacement of space can be undone in exactly one way.
+- atom: top.knots.rings-in-space
+  capability: apply
+  reason: Two of the bent rings can be parted, all three cannot.
+- atom: top.turns.circle-integers
+  capability: apply
+  reason: A loop that turns once around the circle is not trivial.
+- atom: top.turns.free-homotopy
+  capability: apply
+  reason: This remains true if its beginning may move.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Rings that meet were linked
+  output: Part (a) holds.
+- id: s2
+  title: Small displacements
+  output: If $u$ is bounded and changes at most half as fast as its argument, $x\mapsto x+t\,u(x)$ is a motion of space.
+- id: s3
+  title: Two small motions
+  output: A ring can be shrunk or widened a little, and a small ball can be moved a little, by motions that move only
+    points nearby.
+  after:
+  - s2
+- id: s4
+  title: All rings shrink
+  output: A motion of space carries rings that shrink freely to $C_1(T),\ldots,C_n(T)$, for each $T<r_1^2$.
+  after:
+  - s3
+- id: s5
+  title: The smallest ring becomes free
+  output: For $T$ close to $r_1^2$ a ball around $c_1$ contains $C_1(T)$ and meets no other ring.
+  after:
+  - s4
+- id: s6
+  title: One ring after another
+  output: Rings that shrink freely can be carried to round rings in disjoint balls.
+  after:
+  - s3
+  - s4
+  - s5
+- id: s7
+  title: Rings of which no two are linked
+  output: Part (b) holds.
+  after:
+  - s1
+  - s6
+- id: s8
+  title: Linked rings
+  output: A round ring that is linked with another one cannot be contracted in its complement.
+- id: s9
+  title: The three rings are not round
+  output: Part (c) holds.
+  after:
+  - s7
+  - s8
+hypotheses:
+- hypothesis: The rings are disjoint
+  used_in:
+  - s1
+- hypothesis: No two rings are linked
+  used_in:
+  - s7
+- hypothesis: There are finitely many rings
+  used_in:
+  - s4
+  - s5
+  - s6
+techniques:
+- atom: tech.deform-and-watch
+  citation: All rings shrink at the same time, and one watches for the first moment at which two of them meet. There
+    is none.
+  distance: 2
+  span:
+  - s1
+  - s7

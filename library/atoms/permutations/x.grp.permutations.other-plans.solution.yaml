@@ -1,0 +1,50 @@
+id: x.grp.permutations.other-plans.solution
+kind: solution
+cluster: permutations
+status: draft
+title: Cycles of another permutation
+gist: With other first boxes the people walk along the cycles of a composite permutation, which is as random as the first
+  one.
+body: |-
+  *Answer*
+
+  (a) The greatest chance is $\frac1{n!}$. It is reached exactly by the plans in which no two people open the same box.
+
+  (b) It is $1-\frac1n$.
+
+  (c) Person $p$ needs as many boxes as the cycle of $s\circ\pi$ through $p$ has points.
+
+  *The argument*
+
+  *Step 1.* We show (a). A permutation without a cycle longer than $1$ is the identity, so the greatest chance is $\frac1{n!}$. Let person $p$ open box $f(p)$. The team wins if $s(f(p))=p$ for all $p$. If $f$ is a bijection, exactly one $s$ does this, the inverse of $f$. If $f(p)=f(q)$ for two different people, $s(f(p))$ would have to be $p$ and $q$, and the team never wins. A person who opens no box never sees a slip.
+
+  *Step 2.* We show (b). A cycle longer than $n-1$ contains all points. By [[grp.permutations.cycle-of-a-point-has-uniform-length]], with $k=n$, there are $(n-1)!$ such permutations. So the share of the others is $1-\frac{(n-1)!}{n!}=1-\frac1n$.
+
+  *Step 3.* We show (c). The first slip that $p$ finds is $s(\pi(p))$, the second one $s(\pi(s(\pi(p))))$, and so on. These are the images of $p$ under the powers of $u=s\circ\pi$. So $p$ finds the own slip in the box whose place in the row is the length of the cycle of $u$ through $p$, and the team wins exactly if $u$ has no cycle longer than $m$. As $s$ runs through all permutations, so does $s\circ\pi$, each once. So the chance is the share of the permutations without a cycle longer than $m$, and by [[grp.permutations.best-plan]] no plan has a greater one. $\blacksquare$
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+solves: x.grp.permutations.other-plans
+requires:
+- atom: grp.permutations.best-plan
+  capability: apply
+  reason: The greatest chance is the share of the permutations without a cycle longer than $m$.
+- atom: grp.permutations.cycle-of-a-point-has-uniform-length
+  capability: apply
+  reason: It counts the permutations that are one single cycle.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One box each
+  output: The greatest chance for $m=1$ is $1/n!$, reached exactly if no two people open the same box.
+- id: s2
+  title: All boxes but one
+  output: The greatest chance for $m=n-1$ is $1-1/n$.
+- id: s3
+  title: Other first boxes
+  output: The plan with $\pi$ wins exactly if $s\circ\pi$ has no cycle longer than $m$.

@@ -1,0 +1,54 @@
+id: top.turns.spell-a-cord.proof
+kind: proof
+cluster: top-turns
+status: draft
+title: Between two crossings nothing can be caught
+gist: Without the rays the plane can be pushed down into a half-plane, so only the crossings count, and each crossing
+  can be pushed down to its nail.
+body: |-
+  *The argument*
+
+  Let $W=X\setminus(R_1\cup\cdots\cup R_n)$.
+
+  *Step 1.* Two paths in $W$ with the same beginning and the same end are homotopic in $W$. Consider $h_t(x+iy)=x+i\bigl((1-t)y+t\min(y,-1)\bigr)$ for $0\le t\le1$. Each point moves straight down or stays. If $x=p_j$ for some $j$, a point $x+iy$ of $W$ has $y<0$, and this remains so. So $h_t$ maps $W$ to $W$. It deforms $W$ into the convex set $\{z\in E:\operatorname{Im}z\le-1\}$, whose points stay where they are. By [[top.turns.homotopy-invariance]] all loops in $W$ can be contracted, and $W$ is path connected. So the claim holds.
+
+  *Step 2.* Let $\beta$ be a path in $X$ from a point $u\in W$ to a point $v\in W$ that is on the rays at one time only, and there crosses $R_j$ from left to right. Let $\rho_u$ and $\rho_v$ be paths in $W$ from $*$ to $u$ and to $v$. Then $\rho_u\cdot\beta\cdot\overline{\rho_v}$ is homotopic to $\gamma_j$. Let $q=p_j+iy$ be the point of the crossing. Choose a disc $D$ in $X$ with the centre $q$ that meets no other ray, and $d$ with $0<d<r$ such that $q-d$ and $q+d$ lie in $D$. Shortly before the crossing $\beta$ is at a point $u'$ of the left half of $D$, and shortly after at a point $v'$ of the right half, and in between it stays in $D$. As $D$ is convex, this piece of $\beta$ is homotopic to the path of three segments from $u'$ to $q-d$, to $q+d$ and to $v'$. Outside the middle segment everything lies in $W$. By Step 1 we may replace the parts in $W$ by other paths with the same ends. So $\rho_u\cdot\beta\cdot\overline{\rho_v}$ is homotopic to the loop $\lambda_y$ with the corners
+  $$*,\quad p_j-d-ir,\quad p_j-d+iy,\quad p_j+d+iy,\quad p_j+d-ir,\quad*.$$
+  If $y$ is changed, $\lambda_y$ changes continuously and stays in $X$, because $d<r$ and the segments between the heights $-r$ and $y$ meet no nail. So we may take $y=r$. In the half-plane $H$ below the real line we may let the first and the last segment pass through $p_j-ir$. Then $\lambda_r$ goes from $*$ to $p_j-ir$, then clockwise around the border of the rectangle with the corners $p_j\pm d\pm ir$, and back to $*$. Moving each point of this border along its ray from $p_j$ onto the circle $|z-p_j|=r$ gives a homotopy from the way around the rectangle to one turn along the circle, with $p_j-ir$ held fixed. So $\lambda_r$ is homotopic to $\gamma_j$.
+
+  *Step 3.* The formula holds. If $k=0$, the loop $\gamma$ lies in $W$, and Step 1 gives the claim. Let $k\ge1$. Between $s_l$ and $s_{l+1}$ choose a time at which $\gamma$ is at a point $u_l$, for $1\le l<k$. This cuts $\gamma$ into $k$ paths $\beta_1,\ldots,\beta_k$ with one crossing each. Insert at each $u_l$ a path in $W$ to $*$ and the same path back. This does not change the class, and $\gamma$ becomes a product of $k$ loops as in Step 2. If a crossing goes from right to left, use Step 2 for the reversed path. This gives $[\gamma_j]^{-1}$. $\blacksquare$
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+proves: top.turns.spell-a-cord
+requires:
+- atom: top.turns.homotopy-invariance
+  capability: apply
+  reason: A space that can be deformed into a convex part has no loops that are caught.
+- atom: top.loops.group-laws
+  capability: apply
+  reason: A way there and back may be inserted.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Away from the rays
+  output: Two paths in $W$ with the same beginning and the same end are homotopic in $W$.
+- id: s2
+  title: One crossing
+  output: A path with one crossing of $R_j$ from left to right, completed in $W$ to a loop at $*$, is homotopic to $\gamma_j$.
+  after:
+  - s1
+- id: s3
+  title: All crossings
+  output: The class of $\gamma$ is the product of the letters of its crossings.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The loop meets the rays at finitely many times, and crosses each time
+  used_in:
+  - s2
+  - s3

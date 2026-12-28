@@ -1,0 +1,27 @@
+id: grp.permutations.false-open-boxes.witness
+kind: witness
+cluster: permutations
+status: draft
+title: Four people who help each other
+gist: With four people and two boxes each, whoever is lucky at once can use the second box for the others, and the chance
+  rises from 5/12 to 1/2.
+body: |-
+  Let $n=4$ and $m=2$. The share of the permutations without a cycle longer than $2$ is $1-\frac13-\frac14=\frac5{12}$ by [[grp.permutations.no-long-cycle]].
+
+  Now the boxes stay open. The first person opens box $1$ and box $2$, the second one even if the own slip lay in the first. With the chance $\frac12$ the slip $1$ is in one of them. Then two boxes are open and two are closed. The next person whose slip is not visible opens the two closed ones, and everything is open. So the team wins at least with the chance $\frac12>\frac5{12}$.
+
+  *What is true*
+
+  If each person has to stop as soon as the own slip is visible, open boxes are of no use, for then the team wins only if every turn is short, and this has the same chance for every plan. The extra chance comes from opening a box for somebody else.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+refutes: grp.permutations.false-open-boxes
+requires:
+- atom: grp.permutations.no-long-cycle
+  capability: apply
+  reason: The best chance with closed boxes.
+parts:
+- id: what-is-true
+  title: What is true

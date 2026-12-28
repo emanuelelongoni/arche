@@ -1,0 +1,85 @@
+id: top.knots.cord-is-rings.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: A calculation with braids
+gist: Seen from below, the cord is the middle strand of a braid, and a short calculation with the braid relation turns
+  this braid into the plait of the three rings.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Write $a=\sigma_1$ and $b=\sigma_2$. From $aba=bab$ it follows that $aba^{-1}=b^{-1}ab$, by multiplying with $b^{-1}$ on the left and $a^{-1}$ on the right. So
+  $$ab^2a^{-1}=(aba^{-1})^2=(b^{-1}ab)^2=b^{-1}a^2b,$$
+  and
+  $$a^2b^2a^{-2}b^{-2}=a\,(ab^2a^{-1})\,a^{-1}b^{-2}=ab^{-1}a\,(aba^{-1})\,b^{-2}=ab^{-1}a\,(b^{-1}ab)\,b^{-2}=(ab^{-1})^3.$$
+
+  *Step 2.* If two words describe the same braid, or conjugate braids, their closed braids are equivalent diagrams. Inserting or removing $\sigma_i\sigma_i^{-1}$ or $\sigma_i^{-1}\sigma_i$ is the second move of Reidemeister. Using the relation $\sigma_1\sigma_2\sigma_1=\sigma_2\sigma_1\sigma_2$ is the third one. Moving the first letter of the word to the end turns the closed braid around its axis.
+
+  *Step 3.* The three rings are a closed braid with the word $(\sigma_1^{\varepsilon}\sigma_2^{-\varepsilon})^3$ for $\varepsilon=1$ or $\varepsilon=-1$. Let $m_i$ be the centre of $C_i$ and $o$ the centre of the triangle $m_1m_2m_3$. Its distance from the $m_i$ is $\frac d{\sqrt3}<R$. So $o$ lies inside all three circles, and each of them runs once around $o$ with a growing angle. The two crossings of $C_1$ and $C_2$ lie on the line of the points with equal distances from $m_1$ and $m_2$, on both sides of $o$. So the crossings of all three pairs lie on six rays from $o$, with angles of $60^\circ$ between neighbours. On the ray that points away from $m_3$ the circle $C_3$ is nearest to $o$, so $C_1$ and $C_2$ cross outside it. On the opposite ray $C_3$ is farthest away, and they cross inside. So outer and inner crossings alternate. Let all circles be run through counterclockwise. At the two crossings of $C_1$ and $C_2$ the circle $C_1$ is the upper one. At one of them it comes from the outer to the inner place, and at the other one from the inner to the outer place. So the two crossings have opposite signs. A rotation by $120^\circ$ carries the rings into each other and keeps what is above. So all outer crossings have one sign, and all inner ones the other. Number the places from the inside to the outside. Then the word is $(\sigma_1^{\varepsilon}\sigma_2^{-\varepsilon})^3$, if one begins with an inner crossing.
+
+  *Step 4.* Part (b) holds. Let $\Delta=aba$. Then $\Delta a=b\Delta$ and $\Delta b=a\Delta$, by the relation. So $\Delta(ab^{-1})^3\Delta^{-1}=(ba^{-1})^3$, and moving the first letter to the end gives $(a^{-1}b)^3$. So the words for $\varepsilon=1$ and $\varepsilon=-1$ are conjugate. By Step 2 their closed braids are equivalent, and by Step 3 one of them is the diagram of the rings. Exchanging above and below at every crossing exchanges the two.
+
+  *Step 5.* The strands in (c), seen along the wall from below, form the braid $\sigma_1^{2\varepsilon}\sigma_2^{2\varepsilon}\sigma_1^{-2\varepsilon}\sigma_2^{-2\varepsilon}$ with $\varepsilon=1$ or $\varepsilon=-1$. If $\gamma$ is replaced by a homotopic loop, each point of the cord can be moved in its own depth, and the cord never meets itself or a nail. So let $\gamma$ run first along $\gamma_1$, then along $\gamma_2$, and then backwards along $\gamma_1$ and along $\gamma_2$. The nails and the cord are strands that run steadily through the depth, and the cord begins and ends between the nails. In $\gamma_1$ it goes to the other side of the first nail below it and returns above it, which is clockwise. In $\gamma_2$ it goes to the other side of the second nail above it and returns below it, clockwise too. Each time two neighbouring strands make one full turn around each other, both in the same sense. So these are $\sigma_1^{2\varepsilon}$ and $\sigma_2^{2\varepsilon}$ with the same $\varepsilon$, and going backwards gives the inverses.
+
+  *Step 6.* The rings in (c) are the closed braid of the word in Step 5. In front of the strands and behind them, turn the closing arc of the first nail from the left to the downward direction. It passes only over the part of the wall that lies to the left of $p_1$ and not above it, where there is no other arc. Turn the arc of the second nail from the right downwards in the same way. Now all three arcs run straight down in front, side by side, and come back up behind. So all three rings run around a horizontal line that lies below the nails and is parallel to the wall. This is a closed braid, whose strands are those of Step 5.
+
+  *Step 7.* Part (c) holds. For $\varepsilon=1$ the braid in Step 5 is $(\sigma_1\sigma_2^{-1})^3$ by (a). For $\varepsilon=-1$ replace every generator by its inverse. This respects the relations, so (a) gives $(\sigma_1^{-1}\sigma_2)^3$. By Steps 2, 3 and 4 both closed braids are equivalent to the diagram of the rings. $\blacksquare$
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+proves: top.knots.cord-is-rings
+requires:
+- atom: grp.braids.braid-group
+  capability: apply
+  reason: Calculate with Artin's relation in $B_3$.
+- atom: top.knots.diagram
+  capability: apply
+  reason: Compare the relations with Reidemeister's moves.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A calculation in the braid group
+  output: Part (a) holds.
+- id: s2
+  title: Closed braids
+  output: The closed braids of words for the same braid, or for conjugate ones, are equivalent diagrams.
+- id: s3
+  title: The rings are a plait
+  output: The diagram of the rings is the closed braid of $(\sigma_1^{\varepsilon}\sigma_2^{-\varepsilon})^3$ for one
+    of the two signs.
+- id: s4
+  title: The mirror image
+  output: Part (b) holds.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: The cord seen from below
+  output: The nails and the cord form the braid $\sigma_1^{2\varepsilon}\sigma_2^{2\varepsilon}\sigma_1^{-2\varepsilon}\sigma_2^{-2\varepsilon}$.
+- id: s6
+  title: Closing the strands
+  output: The three rings are the closed braid of this word.
+  after:
+  - s5
+- id: s7
+  title: The same rings
+  output: Part (c) holds.
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s6
+hypotheses:
+- hypothesis: The class of the cord is the commutator
+  used_in:
+  - s5
+- hypothesis: Each later part of the cord lies in front of the earlier ones
+  used_in:
+  - s5
+- hypothesis: The rings are closed far away from the strands
+  used_in:
+  - s6

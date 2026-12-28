@@ -34,7 +34,7 @@ theorem tangents :
 
 theorem umbrella (q x : ℝ) (_hq : q ∈ Icc (0:ℝ) 1) (hx : x = 0 ∨ x = 1) :
     (∫ c in (0:ℝ)..q, c) + (1-q)*x = 1/2*(x-q)^2 + 1/2*x := by
-  rw [intervalIntegral.integral_id]
+  rw [integral_id]
   rcases hx with rfl | rfl <;> ring
 
 end

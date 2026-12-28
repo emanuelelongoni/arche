@@ -40,8 +40,8 @@ theorem projection {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensiona
     refine ⟨fun x => ⟨x,rfl⟩,?_⟩
     rintro _ ⟨x,rfl⟩
     exact DFunLike.congr_fun hp x
-  have im : LinearMap.range P ∈ Module.End.invtSubmodule P := fun x _ => proj.map_mem x
-  have ker : LinearMap.ker P ∈ Module.End.invtSubmodule P := by
+  have im : ∀ x ∈ LinearMap.range P, P x ∈ LinearMap.range P := fun x _ => proj.map_mem x
+  have ker : ∀ x ∈ LinearMap.ker P, P x ∈ LinearMap.ker P := by
     intro x h
     rw [LinearMap.mem_ker.mp h]
     exact Submodule.zero_mem _
@@ -88,6 +88,7 @@ theorem quadratic :
     norm_num
     <;> ring
   · rw [charpoly_fin_two]
+    rw [show (mult a b).trace = 2*a by simp [mult,trace,Fin.sum_univ_two,two_mul]]
     congr 2
     all_goals simp [mult,trace,Fin.sum_univ_two,det_fin_two] <;> ring
 

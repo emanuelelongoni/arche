@@ -1,0 +1,120 @@
+owner: dev.ana.ineq.jensen.same-money-every-month
+piles:
+- name: beads
+  title: Above or below?
+  show: 2
+  place: after the reader's own prices
+  note: '*Draw two points and the chord.* If the curve hangs below its chords, the average of the values is at least the value at the average.
+    If it arches above them, it is the other way round. Some curves do neither.'
+  items:
+  - id: dev.ana.ineq.jensen.same-money-every-month/which-hang
+    marks: {purpose: recognise-convexity, capability: recognise, about: [ana.ineq.jensen], needs: [], world: functions-on-an-interval, load: 2,
+      belief: A function that rises is convex.}
+    form: choice
+    many: true
+    question: For which functions is $f\bigl(\frac{x + y}2\bigr) \le \frac{f(x) + f(y)}2$ for all $x$ and $y$ in the given interval?
+    options:
+    - $f(x) = |x|$ on $\mathbb R$
+    - $f(x) = \sqrt x$ on $[0, \infty)$
+    - $f(x) = x^3$ on $[-1, 1]$
+    - $f(x) = \frac1x$ on $(0, \infty)$
+    - $f(x) = 5 - 2x$ on $\mathbb R$
+    answer:
+    - 0
+    - 3
+    - 4
+    notes:
+    - ''
+    - Take $0$ and $4$. The value at $2$ is about $1.41$, and the average of the values is $1$.
+    - Take $-1$ and $0$. The value at $-\frac12$ is $-\frac18$, and the average of the values is $-\frac12$.
+    - ''
+    - ''
+    explanation: The first, the fourth and the last are convex. For a straight line both sides are always equal, and this is allowed. The cube is convex to the right of $0$ only.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.ineq.jensen.same-money-every-month/anna-and-ben-again
+    marks: {purpose: mean-of-reciprocals, capability: apply, about: [ana.ineq.jensen], needs: [], world: prices, load: 2,
+      belief: Whoever pays different prices pays their arithmetic mean for a kilogram.}
+    form: numbers
+    question: In three months a kilogram costs $3$, $6$ and $6$. Anna buys one kilogram each month, and Ben spends the same amount of money each month. How much does each pay for a kilogram on average?
+    rows:
+    - Anna
+    - Ben
+    answer:
+    - '5'
+    - 9/2
+    explanation: Anna pays $15$ for three kilograms. If Ben spends $6$ each time, he gets $2$, $1$ and $1$ kilograms, so four kilograms for $18$. That is $\frac{18}4 = \frac92$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.ineq.jensen.same-money-every-month/when-equal
+    marks: {purpose: case-of-equality, capability: recognise, about: [ana.ineq.jensen], needs: [], world: functions-on-an-interval, load: 2,
+      belief: Equality in Jensen's inequality always means that all points are equal.}
+    form: choice
+    question: Let $f$ be convex on $\mathbb R$, and let $f\bigl(\frac{x + y}2\bigr) = \frac{f(x) + f(y)}2$ for two points $x \ne y$. What follows?
+    options:
+    - This is impossible.
+    - The function is a straight line between $x$ and $y$.
+    - The function is a straight line everywhere.
+    - The function is constant between $x$ and $y$.
+    answer: 1
+    notes:
+    - It is impossible for a strictly convex function only.
+    - ''
+    - The function $|x|$ with the points $1$ and $3$ satisfies it, and it has a corner at $0$.
+    - The function $|x|$ with the points $1$ and $3$ satisfies it, and it rises there.
+    explanation: The graph touches the chord at its middle. If it were below the chord somewhere else between $x$ and $y$, a chord from there to the farther end would pass below the middle point, and the graph would be below it as well.
+    lean: {status: open, scope: To be written.}
+- name: means
+  title: Which average is it?
+  show: 2
+  place: after the ladder of means
+  note: '*What stays the same?* The amount, the money, the way, the time, or the factor? Take simple numbers and calculate the whole before
+    you divide. The mean then shows by itself.'
+  items:
+  - id: dev.ana.ineq.jensen.same-money-every-month/three-means
+    marks: {purpose: calculate-means, capability: apply, about: [ana.inequalities-two.power-means], needs: [], world: numbers, load: 1,
+      belief: The geometric mean is half of the product.}
+    form: numbers
+    question: What are these means of the two numbers $2$ and $8$, with equal weights?
+    rows:
+    - the harmonic mean
+    - the geometric mean
+    - the arithmetic mean
+    answer:
+    - 16/5
+    - '4'
+    - '5'
+    explanation: The average of $\frac12$ and $\frac18$ is $\frac5{16}$, so the harmonic mean is $\frac{16}5$. The root of $16$ is $4$. The means go up, $3.2 < 4 < 5$, as they must for different numbers.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.ineq.jensen.same-money-every-month/yearly-factor
+    marks: {purpose: choose-the-mean, capability: recognise, about: [ana.ineq.amgm], needs: [], world: growth, load: 2,
+      belief: Gains and losses of the same percentage cancel.}
+    form: choice
+    question: A value grows by $20$ per cent in one year and shrinks by $20$ per cent in the next. Which constant yearly factor would lead to the same value after the two years?
+    options:
+    - $1$
+    - $\sqrt{0.96}$
+    - $0.96$
+    - $1.2\cdot0.8\cdot\frac12$
+    answer: 1
+    notes:
+    - This is the arithmetic mean of $1.2$ and $0.8$. But $1.2\cdot0.8 = 0.96$, so something has been lost.
+    - ''
+    - This is the factor for both years together.
+    - A product is not divided by $2$ to find a factor. One takes the root.
+    explanation: The factors are multiplied, and $1.2\cdot0.8 = 0.96$. A factor $q$ that is used twice gives $q^2$. So $q = \sqrt{0.96}$, about $0.98$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.ineq.jensen.same-money-every-month/same-way-twice
+    marks: {purpose: choose-the-mean, capability: apply, about: [ana.inequalities-two.power-means], needs: [], world: motion, load: 2,
+      belief: The average speed is the arithmetic mean of the speeds.}
+    form: numbers
+    question: You go to a village at $12$ kilometres an hour, and come back the same way at $v$ kilometres an hour. How large must $v$ be, if the average speed for the whole way is to be
+    rows:
+    - $15$
+    - $16$
+    - $20$
+    answer:
+    - '20'
+    - '24'
+    - '60'
+    explanation: The time for a kilometre there and one back is $\frac1{12} + \frac1v$ hours, and this must be $\frac2w$ for the average speed $w$. So $\frac1v = \frac2w - \frac1{12}$, which gives $\frac1{20}$, $\frac1{24}$ and $\frac1{60}$. An average of $24$ could not be reached at any speed.
+      The time for coming back would have to be $0$.
+    lean: {status: open, scope: To be written.}

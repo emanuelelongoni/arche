@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { error, height, outcome, seen, tooMuch, waits, weight, type Family, type Makers, type Wear } from "../../components/study/hands/ana-functions/errors.ts";
+import { mean, told } from "../../components/study/hands/ana-inequalities/means.ts";
 import { average, chances, greatestGap, polygon, through } from "../../components/study/hands/ana-functions/imitate.ts";
 
 const near = (a: number, b: number, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, `${a} is not ${b}`);
@@ -73,4 +74,23 @@ test("imitating a curve: through the points, and as an average that never oversh
   const p = chances(100, 0.3);
   near(p.reduce((s, v) => s + v, 0), 1, 1e-12);
   near(p.reduce((s, v, k) => s + v * (k / 100 - 0.3) ** 2, 0), 0.21 / 100, 1e-12);
+});
+
+test("the ladder of means: known steps, always upwards, and never at the ends", () => {
+  near(mean([1, 4], -1), 1.6);
+  near(mean([1, 4], 0), 2);
+  near(mean([1, 4], 2), Math.sqrt(8.5));
+  near(mean([10, 20], -1), 40 / 3);
+  for (const p of [[10, 20, 14, 8, 18], [8, 8, 8, 8, 30], [5, 30, 5, 30, 5], [14, 15, 16, 15, 14]]) {
+    let last = Math.min(...p);
+    for (let r = -20; r <= 20; r += 0.5) {
+      const m = mean(p, r);
+      assert.ok(m > last, `${p} ${r}`);
+      last = m;
+    }
+    assert.ok(last < Math.max(...p));
+    near(mean(p, 1e-7), mean(p, 0), 1e-4);
+  }
+  assert.equal(told(40 / 3), "about 13.33");
+  assert.equal(told(15), "15");
 });

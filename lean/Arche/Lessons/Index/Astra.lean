@@ -1073,6 +1073,9 @@ import Arche.Lessons.Astra.ExtensionsSchurCentreFiniteIndex1.Schur
 import Arche.Lessons.Astra.ExtensionsSchurCentreFiniteIndex1.Shorten
 import Arche.Lessons.Astra.ExtensionsSplitExtensions1.Retractions
 import Arche.Lessons.Astra.ExtensionsSplitExtensions1.Section
+import Arche.Lessons.Astra.FldFormulas3.Inverse
+import Arche.Lessons.Astra.FldFormulas4.Symmetries
+import Arche.Lessons.Astra.FldFormulas4.TwoLayers
 import Arche.Lessons.Astra.FldParametersLMissingAlgebra1.ComplexGroups
 import Arche.Lessons.Astra.FldParametersLMissingAlgebra1.Existence
 import Arche.Lessons.Astra.FreeCyclicReduction1.Roots

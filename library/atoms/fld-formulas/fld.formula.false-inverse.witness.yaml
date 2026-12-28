@@ -10,7 +10,7 @@ body: |-
 
   *What is true*
 
-  For $x^m$, $e^x$ and $\sin x$ the inverse functions have formulas, and so has the inverse function of $u(v(x))$ if those of $u$ and $v$ have. For $x^5-t$ and for the polynomial in [[x.fld.formula.chebyshev]] the degree is five too, and there is a formula.
+  For $x^m$, $e^x$ and $\sin x$ the inverse functions have formulas. If the inverse functions of $u$ and $v$ have formulas, so has that of $u(v(x))$, at least on small discs as near to any given point as one likes. For $x^5-t$ and for the polynomial in [[x.fld.formula.chebyshev]] the degree is five too, and there is a formula.
 
   The function $r$ is not mysterious. It has a power series, its values can be calculated as exactly as one likes, and it satisfies the differential equation $5(1-r^4)\,r'=1$. It only is not in the list of functions that one gets from the steps of a formula.
 source:
@@ -25,3 +25,10 @@ requires:
 parts:
 - id: 'true'
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/FldFormulas3/Inverse.lean
+  declaration: Arche.Lessons.Astra.FldFormulas3.Inverse.false_inverse
+  scope: The quintic has four different critical values and a holomorphic inverse at zero. No branch on a nonempty
+    open set is a formula, even allowing entire functions, roots, logarithms and primitives. Includes the series,
+    an explicit approximation bound, the differential equation, and the positive examples. Composed inverse formulas
+    are local on arbitrarily small subdiscs.

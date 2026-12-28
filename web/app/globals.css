@@ -530,6 +530,13 @@ summary {
   color: var(--ink-3);
   font-style: italic;
 }
+/* The browser's own triangle is an emoji to an iPad, blue and square. These two are not. */
+summary {
+  list-style-type: "▸ ";
+}
+:where(details[open]) > summary {
+  list-style-type: "▾ ";
+}
 summary::marker {
   color: var(--moss);
 }

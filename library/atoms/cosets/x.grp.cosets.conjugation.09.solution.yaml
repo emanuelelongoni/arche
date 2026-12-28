@@ -17,11 +17,11 @@ source:
 solves: x.grp.cosets.conjugation.09
 techniques:
 - atom: tech.conjugate-by-relabelling
-  citation: '[[tech.conjugate-by-relabelling]], in (b); [[tech.transport-structure-along-an-isomorphism]],
-    in (c), where the number of fixed points is carried across conjugation.'
+  citation: '[[tech.conjugate-by-relabelling]], in (b); [[tech.transport-structure-along-an-isomorphism]], in (c),
+    where the number of fixed points is carried across conjugation.'
 - atom: tech.transport-structure-along-an-isomorphism
-  citation: '[[tech.conjugate-by-relabelling]], in (b); [[tech.transport-structure-along-an-isomorphism]],
-    in (c), where the number of fixed points is carried across conjugation.'
+  citation: '[[tech.conjugate-by-relabelling]], in (b); [[tech.transport-structure-along-an-isomorphism]], in (c),
+    where the number of fixed points is carried across conjugation.'
 references:
 - grp.cosets.eg-classes-of-dn
 - grp.cosets.false-conjugate-in-subgroup
@@ -32,18 +32,22 @@ references:
 - tech.transport-structure-along-an-isomorphism
 annotations:
   technique_note:
-  - '[[tech.conjugate-by-relabelling]], in (b); [[tech.transport-structure-along-an-isomorphism]], in
-    (c), where the number of fixed points is carried across conjugation.'
+  - '[[tech.conjugate-by-relabelling]], in (b); [[tech.transport-structure-along-an-isomorphism]], in (c), where
+    the number of fixed points is carried across conjugation.'
   related_uses:
   - '(b) is a case of [[grp.permutations.class-splitting-in-an]] and of [[grp.cosets.false-element-conjugate-to-inverse]].
-    A smaller case of both is $A_3$ in $S_3$: $(1\,2\,3)$ and its inverse $(1\,3\,2)$ are conjugate in
-    $S_3$ but not in the abelian group $A_3$ ([[grp.cosets.false-conjugate-in-subgroup]]). In (c) the
-    full answer is that permutations are conjugate exactly when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]).'
+    A smaller case of both is $A_3$ in $S_3$: $(1\,2\,3)$ and its inverse $(1\,3\,2)$ are conjugate in $S_3$ but
+    not in the abelian group $A_3$ ([[grp.cosets.false-conjugate-in-subgroup]]). In (c) the full answer is that
+    permutations are conjugate exactly when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]).'
 requires:
 - atom: grp.cosets.eg-classes-of-dn
   capability: apply
   reason: Conjugating a rotation by s inverts it.
 - atom: grp.permutations.conjugation-relabels
   capability: apply
-  reason: Determines which permutations conjugate (1 2 3) to (1 3 2), and that conjugates fix equally
-    many points.
+  reason: Determines which permutations conjugate (1 2 3) to (1 3 2), and that conjugates fix equally many points.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B35.lean
+  declaration: Arche.Lessons.Sol.L1.B35.conjugation09
+  scope: 'All three verdicts: (a) for every D_n with n at least 3, (b) with exactly three odd conjugators, (c) by
+    counting fixed points.'

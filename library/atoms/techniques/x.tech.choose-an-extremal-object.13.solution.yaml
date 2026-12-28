@@ -3,7 +3,7 @@ kind: solution
 cluster: techniques
 status: draft
 body: |-
-  *How the choice could be made.* The equality $m(G) = \exp(G)$ says that every order divides the largest one, which is what Problem 1 proved by an extremal choice. The question is where that proof's improvement step survives. It needed two elements of coprime orders to commute, so look for groups where such elements always commute.
+  *How the choice could be made.* The equality $m(G) = \exp(G)$ says that every order divides the largest one, which is what an extremal choice proves when $G$ is abelian. The question is where that proof's improvement step survives. It needed two elements of coprime orders to commute, so look for groups where such elements always commute.
 
   **(a)**
 
@@ -18,7 +18,7 @@ body: |-
 
   In $D_6$ the rotations $r$ and $r^{-1} = r^5$ have order $6$, $r^2$ and $r^4$ order $3$, $r^3$ order $2$, and the six reflections order $2$.
 
-  **(b)** *Conjecture: $m(G) = \exp(G)$ for every finite nilpotent group.* $D_4$ and $Q_8$, which are $2$-groups and so nilpotent, fit it. *Proof.* In a finite nilpotent group two elements of coprime orders commute ([[grp.nilpotent.coprime-orders-commute]]). Run the proof of Problem 1: take $a$ of order $m = m(G)$, and suppose some $b$ has an order $n$ not dividing $m$, with a prime $p$ and $m = p^j u$, $n = p^i v$, $i > j$, as there. The elements $a^{p^j}$ and $b^v$ have the coprime orders $u$ and $p^i$, so they commute, and their product has order $p^i u > m$. That contradicts the choice of $a$. So every order divides $m$, and $\exp(G) = m$.
+  **(b)** *Conjecture: $m(G) = \exp(G)$ for every finite nilpotent group.* $D_4$ and $Q_8$, which are $2$-groups and so nilpotent, fit it. *Proof.* In a finite nilpotent group two elements of coprime orders commute ([[grp.nilpotent.coprime-orders-commute]]). Run the proof for abelian groups: take $a$ of order $m = m(G)$, and suppose some $b$ has an order $n$ not dividing $m$, with a prime $p$ and $m = p^j u$, $n = p^i v$, $i > j$, as there. The elements $a^{p^j}$ and $b^v$ have the coprime orders $u$ and $p^i$, so they commute, and their product has order $p^i u > m$. That contradicts the choice of $a$. So every order divides $m$, and $\exp(G) = m$.
 
   **(c)** No. $D_6$ has $m(D_6) = \exp(D_6) = 6$, but it is not nilpotent: $r^2$, of order $3$, and $s$, of order $2$, do not commute, since $s r^2 s = r^{-2} = r^4 \ne r^2$, and in a nilpotent group they would.
 
@@ -31,15 +31,15 @@ solves: x.tech.choose-an-extremal-object.13
 techniques:
 - atom: tech.ask-what-the-proof-used
   citation: '[[tech.choose-an-extremal-object]]; [[tech.tabulate-and-guess]] for the conjecture; [[tech.ask-what-the-proof-used]]
-    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and
+    for (b), which finds the one thing the proof for abelian groups used (elements of coprime orders commute) and
     states the result for the groups that have it.'
 - atom: tech.choose-an-extremal-object
   citation: '[[tech.choose-an-extremal-object]]; [[tech.tabulate-and-guess]] for the conjecture; [[tech.ask-what-the-proof-used]]
-    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and
+    for (b), which finds the one thing the proof for abelian groups used (elements of coprime orders commute) and
     states the result for the groups that have it.'
 - atom: tech.tabulate-and-guess
   citation: '[[tech.choose-an-extremal-object]]; [[tech.tabulate-and-guess]] for the conjecture; [[tech.ask-what-the-proof-used]]
-    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and
+    for (b), which finds the one thing the proof for abelian groups used (elements of coprime orders commute) and
     states the result for the groups that have it.'
 references:
 - grp.abelian.exponent
@@ -54,7 +54,7 @@ references:
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]]; [[tech.tabulate-and-guess]] for the conjecture; [[tech.ask-what-the-proof-used]]
-    for (b), which finds the one thing Problem 1''s proof used (elements of coprime orders commute) and
+    for (b), which finds the one thing the proof for abelian groups used (elements of coprime orders commute) and
     states the result for the groups that have it.'
   related_uses:
   - '[[grp.abelian.exponent.proof-larger-element]]; [[grp.nilpotent.direct-product-of-sylows]], from which

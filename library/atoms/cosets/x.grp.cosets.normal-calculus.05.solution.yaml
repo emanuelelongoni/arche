@@ -21,8 +21,8 @@ references:
 - grp.cosets.normal-subgroup
 annotations:
   technique_note:
-  - None from the registry. The solution separates "conjugate in $G$" from "conjugate in $N$", the distinction
-    that [[grp.cosets.false-conjugate-in-subgroup]] makes for elements.
+  - None from the registry. The solution separates "conjugate in $G$" from "conjugate in $N$", the distinction that
+    [[grp.cosets.false-conjugate-in-subgroup]] makes for elements.
   related_uses:
   - '[[grp.cosets.false-normality-transitive]], whose "Where the argument fails" is the same gap; [[grp.cosets.false-conjugate-in-subgroup]].'
 requires:
@@ -35,3 +35,7 @@ requires:
 - atom: grp.cosets.conjugation-preserves-structure
   capability: apply
   reason: Conjugate elements have the same order, so step (3) is true.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B42.lean
+  declaration: Arche.Lessons.Sol.L1.B42.normal_calculus_05
+  scope: Steps 2, 3 and 4 for every group and the failure of step 5 in the dihedral group of order 8.

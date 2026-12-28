@@ -28,10 +28,15 @@ annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'
   related_uses:
-  - Part (a) says a subgroup of finite index in an infinite group is infinite; the finite-index subgroups
-    of an infinite group are the subject of [[grp.cosets.poincare]]. The group $\mathbb{Q}/\mathbb{Z}$
-    built from (b) is infinite and every element has finite order ([[grp.zoo.q-and-q-mod-z]]).
+  - Part (a) says a subgroup of finite index in an infinite group is infinite; the finite-index subgroups of an
+    infinite group are the subject of [[grp.cosets.poincare]]. The group $\mathbb{Q}/\mathbb{Z}$ built from (b)
+    is infinite and every element has finite order ([[grp.zoo.q-and-q-mod-z]]).
 requires:
 - atom: grp.cosets.cosets-same-size
   capability: apply
   reason: Finitely many cosets of a finite subgroup would make G finite.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B42.lean
+  declaration: Arche.Lessons.Sol.L1.B42.lagrange_17
+  scope: All three verdicts, with the proof of (a) and the witnesses of (b) and (c), including that the listed cosets
+    of the integers in the rationals are distinct.

@@ -15,8 +15,8 @@ source:
 solves: x.grp.cosets.cosets.20
 techniques:
 - atom: tech.turn-coset-equality-into-membership
-  citation: '[[tech.turn-coset-equality-into-membership]] in (a), where each question about cosets becomes
-    a test of membership in $H$.'
+  citation: '[[tech.turn-coset-equality-into-membership]] in (a), where each question about cosets becomes a test
+    of membership in $H$.'
 references:
 - grp.cosets.coset-equality
 - grp.cosets.eg-cosets-in-d4
@@ -26,8 +26,8 @@ references:
 - tech.turn-coset-equality-into-membership
 annotations:
   technique_note:
-  - '[[tech.turn-coset-equality-into-membership]] in (a), where each question about cosets becomes a test
-    of membership in $H$.'
+  - '[[tech.turn-coset-equality-into-membership]] in (a), where each question about cosets becomes a test of membership
+    in $H$.'
   related_uses:
   - Part (b) in general is the first step of the tower law ([[grp.cosets.index-multiplicative.proof-refine-the-partition]]).
     Part (a) shows that "same left coset" and "same right coset" are different relations, as in [[grp.cosets.false-gh-to-hg-well-defined]].
@@ -35,3 +35,9 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: Decides for each pair whether the left or right cosets agree.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B37.lean
+  declaration: Arche.Lessons.Sol.L1.B37.cosets20
+  scope: Both pairs in (a) and the listed cosets, computed in the permutations of four points, the two cosets of
+    K and their splitting into cosets of H, and the general injection of K/H onto the cosets of H inside aK for
+    every group.

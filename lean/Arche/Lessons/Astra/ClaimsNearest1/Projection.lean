@@ -29,13 +29,14 @@ theorem jump (r x : ℝ) (hr : 0 < r) (hu : r < 1) :
   let b := 2/(2-r)
   have fix : a*b+2*r=b := by
     unfold a b
+    have hp : 0 < 2-r := by linarith
     field_simp
     <;> ring
   have lim := (tendsto_pow_atTop_nhds_zero_of_lt_one (show 0 ≤ a by unfold a; positivity)
     (show a < 1 by unfold a; nlinarith)).mul_const (x-b)
   have t := lim.add_const b
   rw [zero_mul, zero_add] at t
-  refine t.congr (Eventually.of_forall fun n => ?_)
+  refine t.congr' (Eventually.of_forall fun n => ?_)
   change a^n*(x-b)+b = (fun y => a*y+2*r)^[n] x
   induction n with
   | zero => simp

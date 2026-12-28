@@ -84,11 +84,3 @@ theorem certificate (x y a b : ℝ) (hab : a ≠ 0 ∨ b ≠ 0)
 
 end
 end Arche.Lessons.Astra.ClaimsNearest1.Corners
-#check intervalIntegral.integral_pos_of_continuousOn_nonneg_on
-#check intervalIntegral.integral_pos_of_continuousOn_nonneg_on'
-#check intervalIntegral.integral_mono_on
-#check Set.Ioo_infinite
-#check exists_polynomial_near_of_continuousOn
-#check intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
-#check intervalIntegral.sum_integral_adjacent_intervals
-#check intervalIntegral.integral_congr_ae

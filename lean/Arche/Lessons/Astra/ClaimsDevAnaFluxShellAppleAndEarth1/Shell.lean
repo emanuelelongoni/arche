@@ -75,7 +75,6 @@ lemma towards (hd : 0 < d) (hr : d < R) :
     have hs : 0 < distQ R d t := sqrt_pos_of_pos (sqpos hd.le hr ht)
     unfold axis
     field_simp
-    ring
   have lt := integral_lt_integral_of_continuousOn_of_le_of_exists_lt
     (by norm_num : (-1:ℝ) < 1) hc (cont hd.le hr 2)
   have a : 0 < R^2-d^2 := by nlinarith
@@ -96,6 +95,94 @@ lemma towards (hd : 0 < d) (hr : d < R) :
     exact div_pos (mul_pos (by linarith) (sub_pos.mpr
       (Real.sqrt_lt_sqrt a.le (by nlinarith)))) (pow_pos (sqrt_pos_of_pos
         (sqpos hd.le hr (by norm_num))) 3)
+
+open scoped RealInnerProductSpace
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+
+structure Frame (e u v : E) : Prop where
+  he : ‖e‖ = 1
+  hu : ‖u‖ = 1
+  hv : ‖v‖ = 1
+  eu : ⟪e,u⟫ = 0
+  ev : ⟪e,v⟫ = 0
+  uv : ⟪u,v⟫ = 0
+
+def point (C e u v : E) (R t φ : ℝ) :=
+  C + (R*t) • e + (R*√(1-t^2)*cos φ) • u + (R*√(1-t^2)*sin φ) • v
+
+/-- Height divided by R and longitude are equal-area coordinates, dA = R² dt dφ. -/
+def pull (C P e u v : E) (R : ℝ) (k : ℕ) :=
+  R^2 • ∫ t in (-1:ℝ)..1, ∫ φ in (0:ℝ)..2*π,
+    let w := point C e u v R t φ - P
+    (‖w‖ ^ k)⁻¹ • w
+
+variable {C P e u v : E}
+
+omit [CompleteSpace E] in
+lemma distance (f : Frame e u v) (hp : P-C = d • e)
+    {t : ℝ} (ht : t ∈ Icc (-1:ℝ) 1) (φ : ℝ) :
+    ‖point C e u v R t φ - P‖ = distQ R d t := by
+  have H : 0 ≤ 1 - t^2 := by nlinarith [ht.1,ht.2]
+  have eq : point C e u v R t φ - P =
+      (R*t-d) • e + (R*√(1-t^2)*cos φ) • u + (R*√(1-t^2)*sin φ) • v := by
+    unfold point
+    rw [sub_smul, ← hp]
+    abel
+  rw [eq, ← sqrt_sq (norm_nonneg _), ← real_inner_self_eq_norm_sq, distQ]
+  congr 1
+  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
+    f.eu, f.ev, f.uv, (real_inner_comm e u).trans f.eu, (real_inner_comm e v).trans f.ev,
+    (real_inner_comm u v).trans f.uv]
+  simp only [real_inner_self_eq_norm_sq, f.he, f.hu, f.hv]
+  linear_combination R^2 * (√(1-t^2))^2 * sin_sq_add_cos_sq φ + R^2 * sq_sqrt H
+
+lemma ringIntegral (t : ℝ) :
+    (∫ φ in (0:ℝ)..2*π, point C e u v R t φ - P) =
+    (2*π) • (C + (R*t) • e - P) := by
+  unfold point
+  rw [integral_sub (by apply Continuous.intervalIntegrable; fun_prop)
+      (by apply Continuous.intervalIntegrable; fun_prop),
+    integral_add (by apply Continuous.intervalIntegrable; fun_prop)
+      (by apply Continuous.intervalIntegrable; fun_prop),
+    integral_add (by apply Continuous.intervalIntegrable; fun_prop)
+      (by apply Continuous.intervalIntegrable; fun_prop)]
+  simp [intervalIntegral.integral_const_mul, integral_sin, integral_cos, smul_sub]
+  exact smul_comm _ _ _
+
+lemma reduce (f : Frame e u v) (hp : P-C = d • e) (k : ℕ) :
+    pull C P e u v R k = (R^2 * (2*π) * ∫ t in (-1:ℝ)..1, axis R d k t) • (-e) := by
+  unfold pull
+  rw [mul_smul, mul_smul, ← intervalIntegral.integral_smul_const,
+    ← intervalIntegral.integral_smul (2*π)]
+  apply congrArg (fun z : E => R^2 • z)
+  apply intervalIntegral.integral_congr
+  intro t ht
+  rw [uIcc_of_le (by norm_num : (-1:ℝ) ≤ 1)] at ht
+  dsimp only
+  simp_rw [distance f hp ht, intervalIntegral.integral_smul, ringIntegral]
+  have h : C + (R*t) • e - P = (d-R*t) • (-e) := by
+    rw [smul_neg, sub_smul, ← hp]
+    abel
+  rw [h, axis, div_eq_mul_inv, mul_smul]
+  module
+
+open InnerProductGeometry in
+theorem hollow (f : Frame e u v) (hp : P-C = d • e) (hd : 0 ≤ d) (hr : d < R) :
+    (∀ A B : E, ‖A-C‖ = R → ‖B-C‖ = R →
+      angle (B-A) (C-A) = angle (A-B) (C-B)) ∧
+    pull C P e u v R 3 = 0 := by
+  refine ⟨fun A B ha hb => Chord.angles C A B (ha.trans hb.symm), ?_⟩
+  rw [reduce f hp, cancel hd hr, mul_zero, zero_smul]
+
+theorem inward (f : Frame e u v) (hp : P-C = d • e) (hd : 0 < d) (hr : d < R) :
+    pull C P e u v R 2 ≠ 0 ∧
+      ∃ a : ℝ, 0 < a ∧ pull C P e u v R 2 = a • (C-P) := by
+  let m := R^2 * (2*π) * ∫ t in (-1:ℝ)..1, axis R d 2 t
+  have hm : 0 < m := mul_pos (by have := hd.trans hr; positivity) (towards hd hr)
+  have he : e ≠ 0 := norm_pos_iff.mp (by rw [f.he]; norm_num)
+  rw [reduce f hp]
+  refine ⟨smul_ne_zero hm.ne' (neg_ne_zero.mpr he), m/d, div_pos hm hd, ?_⟩
+  rw [← neg_sub P C, hp, ← smul_neg, smul_smul, div_mul_cancel₀ _ hd.ne']
 
 
 end

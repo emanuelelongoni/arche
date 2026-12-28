@@ -22,6 +22,10 @@ const SHOWS: Record<PostId, ComponentType<PostProps>> = {
   solid: dynamic(() => import("./Solid")),
   midnight: dynamic(() => import("./Midnight")),
   names: dynamic(() => import("./Names")),
+  chomp: dynamic(() => import("./Chomp")),
+  boxes: dynamic(() => import("./Boxes")),
+  fifths: dynamic(() => import("./Fifths")),
+  nails: dynamic(() => import("./Nails")),
 };
 const STORY = "#story";
 /** Goes to the place of the story as soon as it is there. The text is fetched only then. */
@@ -40,6 +44,10 @@ const STORIES: Partial<Record<PostId, ComponentType>> = {
   solid: dynamic(() => import("./stories/Solid")),
   midnight: dynamic(() => import("./stories/Midnight")),
   names: dynamic(() => import("./stories/Names")),
+  chomp: dynamic(() => import("./stories/Chomp")),
+  boxes: dynamic(() => import("./stories/Boxes")),
+  fifths: dynamic(() => import("./stories/Fifths")),
+  nails: dynamic(() => import("./stories/Nails")),
 };
 const hrefOf = (date: string, today: string) => (date === today ? "/" : `/day/${date}`);
 

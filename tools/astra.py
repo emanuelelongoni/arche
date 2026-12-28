@@ -154,7 +154,10 @@ class Tree:
 
     def imported(self, unit):
         """What a story shows and computes with: the files that it imports, and those that they import."""
-        found, todo = set(), self.parts(unit) if unit.startswith("story:") else []
+        found, todo = set(), []
+        if unit.startswith("story:"):  # with what the reader can play with at its head
+            found = {f"{posixpath.dirname(KINDS['story'])}/{unit.partition(':')[2]}.tsx"} & self.files.keys()
+            todo = [*self.parts(unit), *found]
         while todo:
             path = todo.pop()
             for name in re.findall(r"""from ["'](\.[^"']+)["']""", self.read(path)):

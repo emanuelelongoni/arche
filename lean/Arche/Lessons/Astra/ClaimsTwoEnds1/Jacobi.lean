@@ -172,16 +172,98 @@ lemma sign_ac (cu : ContinuousOn u I) (hg : Shape g)
     · simpa [signed,a,b] using hK.dist_le_mul x hx y hy
 
 
-#check intervalIntegral.tendsto_integral_filter_of_dominated_convergence
-#check intervalIntegral.integral_mono_ae_restrict
-#check LipschitzWith.comp_absolutelyContinuousOnInterval
-#check intervalIntegral.integral_congr_ae
-#check inv_sub_inv₀
-#check abs_abs_sub_abs_le_abs_sub
-#check EventuallyEq.deriv_eq
-#check AbsolutelyContinuousOnInterval.mul
-#check HasDerivAt.congr_of_eventuallyEq
-#check intervalIntegral.integral_nonneg
-#check LipschitzOnWith.const_smul
-#check LinearMap.injective_iff_surjective
 
+def invE (e x : ℝ) := (|x|+e)⁻¹
+
+lemma inv_lip {e : ℝ} (he : 0 < e) :
+    LipschitzWith ⟨1/e^2,by positivity⟩ (invE e) := by
+  apply LipschitzWith.of_dist_le_mul
+  intro x y
+  rw [Real.dist_eq,Real.dist_eq]
+  have hx : 0 < |x|+e := by positivity
+  have hy : 0 < |y|+e := by positivity
+  have id : invE e x - invE e y = (|y|-|x|)/((|x|+e)*(|y|+e)) := by
+    unfold invE; field_simp; ring
+  rw [id, abs_div, abs_of_pos (mul_pos hx hy), abs_sub_comm |y|]
+  change _ ≤ 1 / e ^ 2 * |x-y|
+  rw [div_mul_eq_mul_div,one_mul]
+  exact div_le_div₀ (abs_nonneg _) (abs_abs_sub_abs_le_abs_sub _ _) (by positivity)
+    (by rw [sq]; gcongr <;> simp)
+
+def q (e : ℝ) (u g : ℝ → ℝ) (x : ℝ) := signed u g x * invE e (u x)
+
+lemma q_deriv {e x : ℝ} (he : 0 < e) (hu : HasDerivAt u (du x) x)
+    (hg : DifferentiableAt ℝ g x) (hq : DifferentiableAt ℝ (q e u g) x)
+    (zero : u x = 0 → g x = 0) :
+    deriv (g * q e u g) x = 2*deriv g x*q e u g x - du x * (q e u g x)^2 := by
+  have calcD (a : ℝ) (ha : u x + a ≠ 0)
+      (hs : q e u g =ᶠ[𝓝 x] fun y => g y / (u y + a)) :
+      deriv (g * q e u g) x = 2*deriv g x*q e u g x - du x * (q e u g x)^2 := by
+    erw [deriv_mul hg hq, hs.deriv_eq, hs.eq_of_nhds,
+      (hg.hasDerivAt.div (hu.add_const a) ha).deriv]
+    field_simp
+    ring
+  rcases lt_trichotomy 0 (u x) with h|h|h
+  · apply calcD e (by positivity)
+    filter_upwards [hu.continuousAt.eventually (lt_mem_nhds h)] with y hy
+    simp [q,signed,invE,abs_of_pos hy,hy.le,div_eq_mul_inv]
+  · simp [deriv_mul hg hq,q,signed,zero h.symm]
+  · apply calcD (-e) (by linarith)
+    filter_upwards [hu.continuousAt.eventually (gt_mem_nhds h)] with y hy
+    rw [q,signed,ite_eq_right (not_le.mpr hy),invE,abs_of_neg hy,show -u y + e = -(u y + -e) by ring,inv_neg,neg_mul_neg,div_eq_mul_inv]
+
+
+lemma reg_bound (r : Rope p w) (h : Mode p w L u du) (hg : Shape g)
+    (zero : ∀ x ∈ I, u x = 0 → g x = 0) {e : ℝ} (he : 0 < e) :
+    L * mass w u (g * q e u g) ≤ energy p g g := by
+  have hq : AbsolutelyContinuousOnInterval (q e u g) 0 1 :=
+    (sign_ac h.cont hg zero).mul ((inv_lip he).comp_absolutelyContinuousOnInterval (h.shape r).ac)
+  have hc := hg.ac.mul hq
+  rw [← h.green_ac r hc (by simp [hg.left]) (by simp [hg.right])]
+  apply intervalIntegral.integral_mono_ae_restrict zero_le_one
+    (hc.intervalIntegrable_deriv.continuousOn_mul (by rw [unit]; exact h.flux)) (energy_int r hg hg)
+  rw [← restrict_Ioo_eq_restrict_Icc]; apply (ae_restrict_iff' measurableSet_Ioo).mpr
+  filter_upwards [hg.ae_diff,hq.ae_differentiableAt] with x dg dq hx
+  have hx' := Ioo_subset_Icc_self hx
+  rw [unit] at dq
+  change p x * du x * deriv (g * q e u g) x ≤ p x * deriv g x * deriv g x
+  rw [q_deriv he ((h.diff x hx').hasDerivAt (Icc_mem_nhds hx.1 hx.2)) (dg hx') (dq hx') (zero x hx')]
+  nlinarith only [mul_nonneg (r.pp x hx').le (sq_nonneg (deriv g x - du x*q e u g x))]
+
+lemma reg_eq (e x : ℝ) :
+    w x * u x * (g * q e u g) x = w x * g x * g x * (|u x| / (|u x|+e)) := by
+  rw [Pi.mul_apply,q,signed,invE]
+  split
+  · next hx => rw [abs_of_nonneg hx]; ring
+  · next hx => rw [abs_of_neg (not_le.mp hx)]; ring
+
+
+/-- Jacobi's inequality. Use a signed regularization of g²/u to avoid boundary
+quotients and allow even a non-discrete zero set. -/
+theorem between (r : Rope p w) (h : Mode p w L u du) (hg : Shape g)
+    (zero : ∀ x ∈ I, u x = 0 → g x = 0) : L * mass w g g ≤ energy p g g := by
+  have lim : Tendsto (fun e => mass w u (g * q e u g)) (𝓝[>] 0) (𝓝 (mass w g g)) := by
+    unfold mass
+    simp_rw [reg_eq]
+    refine intervalIntegral.tendsto_integral_filter_of_dominated_convergence
+      (fun x => ‖w x * g x * g x‖) ?_ ?_ (mass_int r hg hg).norm ?_
+    · filter_upwards [self_mem_nhdsWithin] with e (he : 0 < e)
+      exact (((r.cw.mul hg.cont).mul hg.cont).mul (h.cont.abs.div
+        (h.cont.abs.add (continuousOn_const (c := e))) (fun x _ => by exact (add_pos_of_nonneg_of_pos (abs_nonneg _) he).ne'))).intervalIntegrable_of_Icc
+          zero_le_one |>.aestronglyMeasurable
+    · filter_upwards [self_mem_nhdsWithin] with e (he : 0 < e)
+      filter_upwards with x _
+      rw [norm_mul, Real.norm_of_nonneg (show 0 ≤ |u x| / (|u x| + e) by positivity)]
+      exact mul_le_of_le_one_right (norm_nonneg _) ((div_le_one (by positivity)).mpr (by linarith))
+    · filter_upwards with x hx
+      rw [uIoc_of_le zero_le_one] at hx
+      by_cases hz : u x = 0
+      · simp [zero x (Ioc_subset_Icc_self hx) hz]
+      · have d : ContinuousAt (fun e => w x*g x*g x*(|u x|/(|u x| + e))) 0 :=
+          continuousAt_const.mul (continuousAt_const.div
+            (continuousAt_const.add continuousAt_id) (by change |u x| + 0 ≠ 0; simp [hz]))
+        simpa [div_self (abs_ne_zero.mpr hz)] using d.continuousWithinAt (s := Ioi 0) |>.tendsto
+  exact le_of_tendsto (lim.const_mul L) (eventually_mem_nhdsWithin.mono
+    fun _ he => reg_bound r h hg zero he)
+
+end Arche.Lessons.Astra.ClaimsTwoEnds1.Jacobi

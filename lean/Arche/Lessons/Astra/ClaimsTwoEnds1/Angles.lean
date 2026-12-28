@@ -259,3 +259,185 @@ theorem thicker (r : Rope p w) (s : Rope p W) (hw : ∀ t ∈ J, w t ≤ W t)
   exact ne (rigid r h k s.cw hw e le_rfl zero_lt_one h.start
     (by have := h.count; have := k.count; omega)).2.1
 
+private def angle (X Y : F) (t : ℝ) :=
+  arccos (X t / √(X t ^ 2 + Y t ^ 2))
+
+private lemma angle_deriv {X Y : F} {x y t : ℝ} (dx : HasDerivAt X x t)
+    (dy : HasDerivAt Y y t) (pos : 0 < Y t) :
+    HasDerivAt (angle X Y) ((X t * y - Y t * x) / (X t ^ 2 + Y t ^ 2)) t := by
+  let R := √(X t ^ 2 + Y t ^ 2)
+  have ss : 0 < X t ^ 2 + Y t ^ 2 := by positivity
+  have rp : 0 < R := sqrt_pos.2 ss
+  have rs : R ^ 2 = X t ^ 2 + Y t ^ 2 := sq_sqrt ss.le
+  have eq : 1 - (X t / R) ^ 2 = (Y t / R) ^ 2 := by
+    rw [div_pow,div_pow,rs]
+    field_simp
+    <;> ring
+  have g : 0 < 1 - (X t / R) ^ 2 := by rw [eq]; positivity
+  have da := Real.hasDerivAt_arccos (x := X t / R)
+    (fun e => by rw [e] at g; norm_num at g) (fun e => by rw [e] at g; norm_num at g)
+  rw [eq, sqrt_sq (div_pos pos rp).le] at da
+  have dr := (((dx.pow 2).add (dy.pow 2)).sqrt ss.ne')
+  have dc := da.comp t (dx.div dr rp.ne')
+  convert dc using 1
+  · rfl
+  change _ = -(1 / (Y t / R)) *
+    ((x * R - X t * ((2 * X t ^ (2 - 1 : ℕ) * x + 2 * Y t ^ (2 - 1 : ℕ) * y) /
+      (2 * R))) / R ^ 2)
+  rw [← rs]
+  field_simp
+  rw [rs]
+  ring
+
+private def speed (X Y A B : F) (t : ℝ) :=
+  A t + B t * (X t * Y t / (X t ^ 2 + Y t ^ 2))
+
+private structure Motion (X Y A B : F) : Prop where
+  cx : ContinuousOn X J
+  cy : ContinuousOn Y J
+  ca : ContinuousOn A J
+  cb : ContinuousOn B J
+  nz : ∀ t ∈ J, 0 < X t ^ 2 + Y t ^ 2
+  dx : ∀ t ∈ Ioo (0:ℝ) 1, HasDerivAt X (-(A t) * Y t) t
+  dy : ∀ t ∈ Ioo (0:ℝ) 1, HasDerivAt Y (A t * X t + B t * Y t) t
+
+variable {X Y A B : F}
+
+private lemma Motion.cs (H : Motion X Y A B) : ContinuousOn (speed X Y A B) J :=
+  H.ca.add (H.cb.mul ((H.cx.mul H.cy).div ((H.cx.pow 2).add (H.cy.pow 2))
+    (fun t ht => (H.nz t ht).ne')))
+
+private lemma Motion.one (H : Motion X Y A B) (d : Piece u a b)
+    (ya : Y a = 0) (yb : Y b = 0) (xa : 0 < X a) (xb : X b < 0)
+    (yp : ∀ t ∈ Ioo a b, 0 < Y t) :
+    (∫ t in a..b, speed X Y A B t) = π := by
+  have ca : ContinuousOn (angle X Y) (Icc a b) := by
+    apply ContinuousOn.mono _ d.sub
+    exact continuous_arccos.comp_continuousOn (H.cx.div ((H.cx.pow 2).add (H.cy.pow 2)).sqrt
+      (fun t ht => (sqrt_pos.2 (H.nz t ht)).ne'))
+  have da (t) (ht : t ∈ Ioo a b) : HasDerivAt (angle X Y) (speed X Y A B t) t := by
+    have j : t ∈ Ioo (0:ℝ) 1 := ⟨d.left.trans_lt ht.1,ht.2.trans_le d.right⟩
+    convert angle_deriv (H.dx t j) (H.dy t j) (yp t ht) using 1
+    unfold speed
+    have s := H.nz t (Ioo_subset_Icc_self j)
+    field_simp
+    ring
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le d.lt.le ca da
+    (H.cs.mono (by rw [uIcc_of_le d.lt.le]; exact d.sub)).intervalIntegrable]
+  simp [angle, ya, yb, sqrt_sq_eq_abs, abs_of_pos xa, abs_of_neg xb,
+    xa.ne', xb.ne]
+
+private lemma Motion.piece (H : Motion v Y A B) (d : Piece u a b)
+    (r : Rope p w) (h : Tone p w u v l n)
+    (scale : F) (sc : ∀ t ∈ J, 0 < scale t) (ye : ∀ t ∈ J, Y t = scale t * u t) :
+    (∫ t in a..b, speed v Y A B t) = π := by
+  obtain ⟨c,cn,pos⟩ := orient d.lt (h.cu.mono (Ioo_subset_Icc_self.trans d.sub)) d.nz
+  have ha := d.sub (left_mem_Icc.mpr d.lt.le)
+  have hb := d.sub (right_mem_Icc.mpr d.lt.le)
+  obtain ⟨la,lb⟩ := signs d.lt (fun t ht => ((h.du t (d.sub ht)).const_mul c).mono d.sub)
+    (by simp [d.first]) (by simp [d.last]) pos
+  rw [← mul_div_assoc] at la lb
+  have xa := ((zero_mul _).ge.trans ((le_div_iff₀ (r.pp a ha)).mp la)).lt_of_ne
+    (mul_ne_zero cn (h.simple r ha d.first)).symm
+  have xb := (((div_le_iff₀ (r.pp b hb)).mp lb).trans (zero_mul _).le).lt_of_ne
+    (mul_ne_zero cn (h.simple r hb d.last))
+  let Z := fun t => c * v t
+  let U := fun t => c * Y t
+  have nz (t) (ht : t ∈ J) : 0 < Z t ^ 2 + U t ^ 2 := by
+    unfold Z U
+    rw [mul_pow,mul_pow,← mul_add]
+    exact mul_pos (sq_pos_of_ne_zero cn) (H.nz t ht)
+  have K : Motion Z U A B := by
+    refine ⟨H.cx.const_mul c,H.cy.const_mul c,H.ca,H.cb,nz,?_,?_⟩
+    · intro t ht
+      convert (H.dx t ht).const_mul c using 1
+      unfold U
+      ring
+    · intro t ht
+      convert (H.dy t ht).const_mul c using 1
+      unfold U Z
+      ring
+  have eq : speed v Y A B = speed Z U A B := by
+    funext t
+    unfold speed Z U
+    rw [mul_pow,mul_pow,← mul_add,show c * v t * (c * Y t) = c ^ 2 * (v t * Y t) by ring,
+      mul_div_mul_left _ _ (pow_ne_zero 2 cn)]
+  rw [eq]
+  apply K.one d (by simp [U,ye a ha,d.first]) (by simp [U,ye b hb,d.last]) xa xb
+  intro t ht
+  have j := d.sub (Ioo_subset_Icc_self ht)
+  unfold U
+  rw [ye t j,mul_left_comm]
+  exact mul_pos (sc t j) (pos t ht)
+
+private lemma turns {a : ℝ} (h : Tone p w u v l n) (cg : ContinuousOn A J)
+    (piece : ∀ a b, Piece u a b → (∫ t in a..b, A t) = π)
+    (a0 : 0 ≤ a) (a1 : a < 1) (ua : u a = 0) :
+    (∫ t in a..1, A t) = (((zeros u a).ncard : ℝ) + 1) * π := by
+  rcases split a0 a1 ua h.stop (h.finite.subset (zsub a0)) with ⟨d,e⟩|⟨b,d,b1,e⟩
+  · simp [e,piece a 1 d]
+  rw [← intervalIntegral.integral_add_adjacent_intervals
+    (cg.mono (show uIcc a b ⊆ J by rw [uIcc_of_le d.lt.le]; exact d.sub)).intervalIntegrable
+    (cg.mono (show uIcc b 1 ⊆ J by rw [uIcc_of_le b1.le]
+                                   exact Icc_subset_Icc (a0.trans d.lt.le) le_rfl)).intervalIntegrable,
+    piece a b d, turns (a := b) h cg piece (a0.trans d.lt.le) b1 d.last,e]
+  push_cast
+  ring
+termination_by (zeros u a).ncard
+decreasing_by omega
+
+private lemma motion (h : Tone p w u v l n) (r : Rope p w)
+    (D : F) (cd : ContinuousOn D J)
+    (hd : ∀ t ∈ Ioo (0:ℝ) 1, HasDerivAt (fun x => p x * w x) (D t) t) :
+    Motion v (fun t => √l * √(p t * w t) * u t)
+      (fun t => √l * √(w t / p t)) (fun t => D t / (2 * (p t * w t))) := by
+  let c := fun t => √l * √(p t * w t)
+  let A := fun t => √l * √(w t / p t)
+  have pl := h.pos r
+  have cp (t) (ht : t ∈ J) : 0 < c t := mul_pos (sqrt_pos.2 pl)
+    (sqrt_pos.2 (mul_pos (r.pp t ht) (r.pw t ht)))
+  have eq (t) (ht : t ∈ J) : A t = c t / p t := by
+    have pp := r.pp t ht
+    have pw := r.pw t ht
+    unfold c A
+    rw [sqrt_div pw.le,sqrt_mul pp.le]
+    have sp := sqrt_pos.2 pp
+    field_simp
+    <;> rw [sq_sqrt pp.le]
+  refine ⟨h.cv,(continuousOn_const.mul (r.cp.mul r.cw).sqrt).mul h.cu,
+    continuousOn_const.mul (r.cw.div r.cp (fun t ht => (r.pp t ht).ne')).sqrt,
+    cd.div (continuousOn_const.mul (r.cp.mul r.cw)) (fun t ht =>
+      (mul_pos (by norm_num) (mul_pos (r.pp t ht) (r.pw t ht))).ne'),?_,?_,?_⟩
+  · intro t ht
+    by_cases e : u t = 0
+    · exact add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero (h.simple r ht e)) (sq_nonneg _)
+    exact add_pos_of_nonneg_of_pos (sq_nonneg _)
+      (sq_pos_of_ne_zero (mul_ne_zero (cp t ht).ne' e))
+  · intro t ht
+    have j : t ∈ J := Ioo_subset_Icc_self ht
+    convert (h.dv t j).hasDerivAt (Icc_mem_nhds ht.1 ht.2) using 1
+    rw [eq t j]
+    have pp := r.pp t j
+    have cs : c t ^ 2 = l * (p t * w t) := by
+      unfold c
+      rw [mul_pow,sq_sqrt pl.le,sq_sqrt (mul_pos pp (r.pw t j)).le]
+    change -(c t / p t) * (c t * u t) = _
+    field_simp
+    <;> rw [cs]
+    <;> ring
+  · intro t ht
+    have j : t ∈ J := Ioo_subset_Icc_self ht
+    have pp := r.pp t j
+    have pw := r.pw t j
+    have ps := mul_pos pp pw
+    have sp := sqrt_pos.2 ps
+    have dc : HasDerivAt c (D t / (2 * (p t * w t)) * c t) t := by
+      convert ((hd t ht).sqrt ps.ne').const_mul (√l) using 1
+      unfold c
+      field_simp
+      <;> rw [sq_sqrt ps.le]
+      <;> ring
+    convert dc.mul ((h.du t j).hasDerivAt (Icc_mem_nhds ht.1 ht.2)) using 1
+    rw [eq t j]
+    change c t / p t * v t + _ * (c t * u t) = _
+    ring

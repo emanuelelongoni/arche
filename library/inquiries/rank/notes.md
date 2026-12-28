@@ -36,4 +36,4 @@ The atoms are on `claude/inquiry-uniform-fibres`. Titles were compared, not ever
 
 `check.mjs` tests by numbers the pieces, the counts for small towns (all families of clubs for three, four and five people), points and lines on a small lattice, all lamps for random symmetric wirings, the sizes of the picture, the fewest bits for the four questions, Strassen's formula and the four problems for small cases. This proves none of the general statements.
 
-All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and a script used every piece and brought it to its goal. Safari, Firefox and a real phone were not tried. No proof has a certificate, and nobody has reviewed the mathematics independently.
+All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and a script used every piece and brought it to its goal. Safari, Firefox and a real phone were not tried. The claims in `mathematics.yaml` have Lean certificates by GPT-6.3 Astra (28 December 2026), compared with the claims by Opus 5.6. Nobody has reviewed the text independently.

@@ -35,4 +35,4 @@ From physics, not proved in the text: while a body flies freely, the length of i
 
 `check.mjs` tests by numbers the three clouds, the turning away on random tables, the thrown book by following the equations of motion, walks and powers, all friendships of three to six people, interlacing and calm on random tables, the signed cubes up to five dimensions, all choices of 5 of 8 and 9 of 16 corners, the drawings, the touch and the problems. This proves none of the general statements.
 
-All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and a script used every piece and brought it to its goal. Safari, Firefox and a real phone were not tried. No proof has a certificate, and nobody has reviewed the mathematics independently.
+All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and a script used every piece and brought it to its goal. Safari, Firefox and a real phone were not tried. The claims in `mathematics.yaml` have Lean certificates by GPT-6.3 Astra (28 December 2026), compared with the claims by Opus 5.6. Nobody has reviewed the text independently.

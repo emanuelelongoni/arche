@@ -27,4 +27,4 @@ On trust in the text: that there are translations of all questions about the num
 
 `check.mjs` tests by numbers all tables of questions from three houses to two guests, 200 random plans with their states, maps of small plans against translations of states, 3,000 random mazes, the bill, the slopes of 200 random calculations, the divisors of 60, the subgroups of five groups with their partners, the rules for three and four votes, and the slack. This proves none of the general statements.
 
-All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and a script used every piece and brought it to its goal. Safari, Firefox and a real phone were not tried. No proof has a certificate, and nobody has reviewed the mathematics independently.
+All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and a script used every piece and brought it to its goal. Safari, Firefox and a real phone were not tried. The claims in `mathematics.yaml` have Lean certificates by GPT-6.3 Astra (28 December 2026), compared with the claims by Opus 5.6. Nobody has reviewed the text independently.

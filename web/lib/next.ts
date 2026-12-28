@@ -28,6 +28,14 @@ function guessOf(d: DrillView): number {
   return 1 / (d.options?.length ?? 4);
 }
 
+/** The written readings that stand on this one, directly or through others. */
+export function standOn(dev: string): Set<string> {
+  const out = new Set<number>();
+  // Whatever a reading needs stands before it.
+  all().forEach((r, i) => r.needs.some((j) => out.has(j) || all()[j].reading.exists === dev) && out.add(i));
+  return new Set([...out].flatMap((i) => all()[i].reading.exists ?? []));
+}
+
 export const readingsAsked = () => all().map((r) => slug(r.id));
 /** So many statements of a reading are asked for from memory, in turn. */
 const FROM_MEMORY = 3;
@@ -117,6 +125,7 @@ export function nextData(): NextData {
       role: r.reading.role,
       needs: r.needs,
       because: r.needs.map((j) => inline(r.reading.needs[readings[j].id] ?? "")),
+      helps: readings.flatMap((x, j) => (x.id in r.reading.helps ? [j] : [])),
       able: r.reading.able[0] && inline(r.reading.able[0]),
       tree: subjects.findIndex((t) => t.id === r.tree),
       opens: opened[i],

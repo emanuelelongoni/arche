@@ -97,7 +97,7 @@ test("before a subject that builds on another there are a few questions, and non
   assert.deepEqual(first(s), { kind: "assess", scope: "before:b", why: "begin" });
 });
 
-test("a check follows the work: after twelve readings, or after four weeks with any, and never without", () => {
+test("a check follows the work: after twelve readings, or after four weeks, and never before anything was answered", () => {
   const s = said({ ended: now - 40 * DAY });
   const readings = chain("a", 0, 12, 0, []);
   const long: NextData = { ...d, readings, owner: Object.fromEntries(readings.flatMap((r, i) => r.questions.map((q) => [q.id, i]))) };
@@ -108,7 +108,9 @@ test("a check follows the work: after twelve readings, or after four weeks with 
   assert.equal(at(read(1, 1)), 0);
   assert.equal(at([]), null);
   // What was read before the last assessment does not count again.
-  assert.equal(at(read(12, 60)), null);
+  assert.equal(at(read(12, 60), said({ ended: now - 3 * DAY })), null);
+  // But after a pause of weeks one is asked what has stayed.
+  assert.equal(at(read(12, 60)), 0);
 });
 
 test("coming back asks something new: the same purpose after a mistake, another after a success", () => {

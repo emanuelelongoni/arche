@@ -1,0 +1,49 @@
+# What the guide states and no atom was found to hold (R16).
+- id: twelve
+  place: Do you accept it?
+  claim: 12 is divisible by 4 and by 6 and not by 24.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsReadingAProof1/Division.lean
+    declaration: Arche.Lessons.Astra.ClaimsReadingAProof1.Division.twelve
+    scope: "The integer twelve is divisible by four and six but not twenty-four."
+- id: three-in-a-row
+  place: One line at a time
+  claim: For every integer n the product n(n+1)(n+2) is divisible by 6. Of n and n+1 one is even, and of n, n+1, n+2 one is divisible by 3.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsReadingAProof1/Division.lean
+    declaration: Arche.Lessons.Astra.ClaimsReadingAProof1.Division.consecutive
+    scope: "For every integer including negatives, finds the even term among the first two and a multiple of three among the three, and proves all product divisibilities."
+- id: coprime-product
+  place: Why line 4 may do this
+  claim: If two integers a and b have no common divisor except 1 and -1, and both divide an integer c, then ab divides c.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsReadingAProof1/Division.lean
+    declaration: Arche.Lessons.Astra.ClaimsReadingAProof1.Division.together
+    scope: "For arbitrary signed integers, the stated restriction on every common divisor implies divisibility by the product."
+- id: missing-prime
+  place: Now you, and Without looking
+  claim: For every finite list of primes, the product plus 1 is greater than 1 and leaves the remainder 1 when divided by any prime of the list, and so every prime that divides it is missing from the list. In particular some prime is missing.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsReadingAProof1/ListProofs.lean
+    declaration: Arche.Lessons.Astra.ClaimsReadingAProof1.ListProofs.missing_prime
+    scope: "Includes empty and repeated lists. The product plus one exceeds one, leaves remainder one for every entry, and has a prime divisor, all such divisors absent."
+- id: need-not-be-prime
+  place: Line 2
+  claim: 2·3·5·7·11·13 + 1 = 30031 = 59·509.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsReadingAProof1/Division.lean
+    declaration: Arche.Lessons.Astra.ClaimsReadingAProof1.Division.composite
+    scope: "The exact product plus one is 30031, with factorization 59 times 509 and a proof of compositeness."
+- id: minus-one
+  place: Did you try the third?
+  claim: For every finite list of different primes that contains a prime greater than 2, the product minus 1 is greater than 1 and no prime of the list divides it. For the list with 2 alone the product minus 1 is 1, which no prime divides.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsReadingAProof1/ListProofs.lean
+    declaration: Arche.Lessons.Astra.ClaimsReadingAProof1.ListProofs.minus_one
+    scope: "Even allowing repetitions, a listed prime above two ensures a new divisor of the product minus one and excludes all listed primes. Includes the exception with two alone."

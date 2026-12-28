@@ -35,6 +35,12 @@ annotations:
   - None from the registry. The solution counts directly, case by case, where the polynomial proof moves the value
     from $(1\,2)$ to $(a\,b)$ by conjugation.
   related_uses:
-  - The count $2(b - a) - 1$ is also the number of adjacent transpositions in the factorisation of $(a\,b)$
-    in [[grp.permutations.sign.proof-count-inversions]], as [[grp.permutations.adjacent-length-is-inversions]]
-    says it must be; [[grp.permutations.eg-sign-difference-product-n3]] is part (a) for $n = 3$.
+  - The count $2(b - a) - 1$ is also the number of adjacent transpositions in the factorisation of $(a\,b)$ in [[grp.permutations.sign.proof-count-inversions]],
+    as [[grp.permutations.adjacent-length-is-inversions]] says it must be; [[grp.permutations.eg-sign-difference-product-n3]]
+    is part (a) for $n = 3$.
+lean:
+  path: lean/Arche/Lessons/Sol/First/B05.lean
+  declaration: Arche.Lessons.Sol.First.B05.transpositionOnDelta
+  scope: The six images and (1 2)Delta = -Delta for n = 4; for all n and a < b the factors sent to negatives are
+    those of the inverted pairs, there are 2(b-a)-1 of them, and (a b)Delta = -Delta. Variables are indexed from
+    0, and part (c) is derived from the Vandermonde determinant.

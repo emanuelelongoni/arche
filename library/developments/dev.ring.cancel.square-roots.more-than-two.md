@@ -93,7 +93,7 @@ The same holds for $x \mapsto xa$, with the products in the other order. And to 
 [^three]: ![three]
   Above: times $3$ on the clock with eight hours. Every hour is reached exactly once. In the middle: times $2$ among the integers, drawn from $0$ on. No two lines end at the same number, but the odd numbers are missed. Below: times $2$ on the clock with eight hours.
 
-The fourth line, inverted but not cancelled, does not occur, as we have just seen. But look once more at the reason. It used $ba = 1$, and not $ab = 1$. If a ring is not commutative, and $a$ has an inverse on one side only, there is more to say, and it will need a page of its own.
+The fourth line, inverted but not cancelled, does not occur, as we have just seen. But look once more at the reason. It used $ba = 1$, and not $ab = 1$. If a ring is not commutative, and $a$ has an inverse on one side only, [the two orders can differ](/read/dev.ring.cancel.one-shift.the-lost-constant).
 
 ::drills cancel
 

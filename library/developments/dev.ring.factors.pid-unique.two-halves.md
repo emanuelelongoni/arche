@@ -139,13 +139,13 @@ This is the theorem behind [the one factorisation of whole numbers](/read/dev.nt
 
 We quote that [every complex polynomial of positive degree has a zero][^fund]. A zero $a$ can be split off as a factor $u - a$. So every complex function on the circle other than $0$ is a constant times a power of $u$ times factors $u - a$ with $a \ne 0$. Constants other than $0$ and powers of $u$ are units. And $u - a$ is prime. Read the sums $\sum c_ku^k$ as expressions into which every complex number $u \ne 0$ may be put. If a product is $0$ at $u = a$, then one of its factors is, and $u - a$ divides this factor.
 
-[^fund]: This is the fundamental theorem of algebra. We do not prove it here.
+[^fund]: This is the [fundamental theorem of algebra](/atom/ana.complex.fundamental-algebra).
 
 :::atom ring.localisation.pid | Sums of positive and negative powers
 Let $K$ be a field. The ring of all sums $\sum_{k = -n}^n c_kX^k$ with $c_k \in K$ is a principal ideal domain. If $K = \mathbb{C}$, then up to units its prime elements are the $X - a$ with $a \ne 0$.
 :::
 
-So a complex function on the circle other than $0$ is known, up to units, by a list of points $a \ne 0$ of the plane. That every ideal has one generator holds over every field, with the same proof. The list of points needs that every complex polynomial of positive degree has a zero. In the next pages we use this to see what the real functions lack.
+So a complex function on the circle other than $0$ is known, up to units, by a list of points $a \ne 0$ of the plane. That every ideal has one generator holds over every field, with the same proof. The list of points needs that every complex polynomial of positive degree has a zero.
 
 ::live ring-circle/own-four show=pieces
 

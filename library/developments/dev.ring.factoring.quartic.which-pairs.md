@@ -53,7 +53,7 @@ Now $X^4 + 1$ has no real root either, since $x^4 + 1 \ge 1$. So we have to look
 
 Look at all complex roots at once. We use that [over the complex numbers every polynomial of positive degree is a constant times a product of factors $X - r$][^fund], where $r$ runs through the roots. A root may be repeated. Then all factorisations can be seen at once. If $f = gh$ over the complex numbers, then the factors $X - r$ of $f$ are divided between $g$ and $h$. [There is no other way to factor $f$][^unique], up to constants.
 
-[^fund]: This is the fundamental theorem of algebra. We use it and do not prove it here.
+[^fund]: This is the [fundamental theorem of algebra](/atom/ana.complex.fundamental-algebra).
 
 [^unique]: The factorisation of a polynomial over a field into irreducible ones is unique, up to order and constants. And the factors $X - r$ are irreducible. [Here is the reason](/read/dev.ring.factors.pid-unique.two-halves).
 

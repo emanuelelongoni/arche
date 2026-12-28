@@ -1134,9 +1134,6 @@ Coins lie best as in a honeycomb, and six of them hold a seventh. From three dim
    - *Afterwards the reader can* explain how an average over lattices shows that a good one exists
    - *Afterwards the reader can* build the lattice in dimension eight and count its shortest vectors
    - *Helped by* [How is a packing bounded from above?](#packing): The density of a packing, and what cannot be reached.
-1. **How is a packing bounded from above?** 4 atoms.
-   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [How does one take the mean over infinitely many elements?](groups.md#compact-groups) · [Why does the Earth pull as if it were a point?](analysis.md#flux) · [How does orthogonality make a recursion?](analysis.md#orthogonal-polys) · [Which lattices are best?](#packing)
-2. **Which lattices are best?** 5 atoms.
 
 ## Equations
 

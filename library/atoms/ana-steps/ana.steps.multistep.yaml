@@ -7,7 +7,7 @@ gist: A multistep method calculates the next value from several old values and t
 body: |-
   Let $m\ge1$. An *explicit linear method with $m$ steps* is given by real numbers $a_0,\ldots,a_{m-1}$, $a_m=1$ and $b_0,\ldots,b_{m-1}$. For $y'=f(t,y)$, a step size $h$ and $t_k=kh$ it calculates from $m$ starting values $z_0,\ldots,z_{m-1}$
   $$\sum_{j=0}^ma_jz_{k+j}=h\sum_{j=0}^{m-1}b_jf(t_{k+j},z_{k+j})\qquad(k\ge0).$$
-  This is solved for $z_{k+m}$. In each step only one new value of $f$ is needed.
+  This is solved for $z_{k+m}$. If the directions that were calculated once are kept, each step after the first needs at most one new value of $f$.
 
   *Two conditions*
 
@@ -19,7 +19,7 @@ body: |-
 
   *Convergence*
 
-  The method is *convergent* if the following holds for all $T>0$, all $d\ge1$, all continuous $f:[0,T]\times\mathbb R^d\to\mathbb R^d$ for which there is an $L$ with $|f(t,x)-f(t,w)|\le L|x-w|$, and all solutions $y$ of $y'=f(t,y)$ on $[0,T]$. Let $h=\frac TN$, and let $z^{(N)}_0,\ldots,z^{(N)}_N$ be calculated from starting values with $\max_{j<m}|z^{(N)}_j-y(jh)|\to0$ for $N\to\infty$. Then $\max_{k\le N}|z^{(N)}_k-y(kh)|\to0$.
+  The method is *convergent* if the following holds for all $T>0$, all $d\ge1$, all continuous $f:[0,T]\times\mathbb R^d\to\mathbb R^d$ for which there is an $L$ with $|f(t,x)-f(t,w)|\le L|x-w|$, and all solutions $y$ of $y'=f(t,y)$ on $[0,T]$. Let $h=\frac TN$ with $N\ge m$, and let $z^{(N)}_0,\ldots,z^{(N)}_N$ be calculated from starting values with $\max_{j<m}|z^{(N)}_j-y(jh)|\to0$ for $N\to\infty$. Then $\max_{k\le N}|z^{(N)}_k-y(kh)|\to0$.
 
   *Example*
 

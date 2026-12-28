@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  Let $x=y(t)$, and write $f$, $Df$, $D^2f$ for the values at $x$.
+  Let $x=y(t)$, and write $f$, $Df$, $D^2f$ for the values at $x$. [[ana.deriv.taylor]] is about functions with real values. It gives the bounds for vectors too. For let $R\ne0$ be a remainder and $v=\frac{R}{|R|}$. Then $|R|=\langle R,v\rangle$ is the remainder of the real function $s\mapsto\langle g(s),v\rangle$, whose derivatives are at most as large as those of $g$. If a point is an end of the interval, one passes to the limit from inside.
 
   *Step 1.* We have $y(t+h)=x+hf+\frac{h^2}2Df\,f+R_1$ with $|R_1|\le\frac{h^3}6(M_2M_0^2+L^2M_0)$. Indeed $y''=Df(y)f(y)$ and $y'''=D^2f(y)(f(y),f(y))+Df(y)Df(y)f(y)$. So $|y'''|\le M_2M_0^2+L^2M_0$, and this is Taylor's formula.
 
@@ -29,6 +29,9 @@ requires:
 - atom: ana.steps.one-step
   capability: read
   reason: From the error of one step to the error of the whole way.
+- atom: ana.deriv.taylor
+  capability: read
+  reason: The remainders are bounded by it, one direction at a time.
 parts:
 - id: idea
   title: The idea
@@ -59,5 +62,5 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Astra/AnaStepsComputation1/Midpoint.lean
   declaration: Arche.Lessons.Astra.AnaStepsComputation1.Midpoint.both
-  scope: Both Taylor bounds with the stated sharp local coefficients and global second-order estimate on all grids
+  scope: Both Taylor bounds with the stated local coefficients and global second-order estimate on all grids
     of positive step at most one.

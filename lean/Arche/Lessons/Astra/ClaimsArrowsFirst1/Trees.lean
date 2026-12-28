@@ -16,13 +16,13 @@ abbrev trim (T : SimpleGraph V) (v : V) : SimpleGraph (Rest v) := T.induce {v}�
 lemma rest_size [Finite V] (v : V) : Nat.card (Rest v) + 1 = Nat.card V := by
   classical
   let _ := Fintype.ofFinite V
-  haveI : Nonempty V := ⟨v⟩
+  have : Nonempty V := ⟨v⟩
   have h := Fintype.card_pos (α := V)
   simp only [Rest,Nat.card_eq_fintype_card,Fintype.card_compl_set,Fintype.card_unique]
   omega
 
 lemma induction_tree (P : ∀ {V : Type u}, SimpleGraph V → Prop)
-    (base : ∀ {V : Type u} [Subsingleton V] (T : SimpleGraph V) (v : V), P T)
+    (base : ∀ {V : Type u} [Subsingleton V] (T : SimpleGraph V) (_v : V), P T)
     (step : ∀ {V : Type u} [Finite V] (T : SimpleGraph V) (v : V) (w : Rest v),
       (∀ a, T.Adj v a ↔ a = w.val) →
       (trim T v).edgeSet.ncard + 1 = T.edgeSet.ncard → P (trim T v) → P T)
@@ -30,7 +30,7 @@ lemma induction_tree (P : ∀ {V : Type u}, SimpleGraph V → Prop)
   classical
   generalize he : Nat.card V = n
   induction n using Nat.strong_induction_on generalizing V with
-  | h n ih =>
+  | ind n ih =>
     cases subsingleton_or_nontrivial V with
     | inl hs => exact base T ht.connected.nonempty.some
     | inr hn =>
@@ -67,14 +67,19 @@ def extend (hw : ∀ a, T.Adj v a ↔ a = w.val) (f : trim T v →g G)
     by_cases ha : a = v
     · subst a
       have hb := hab.ne.symm
-      rw [dif_pos rfl,dif_neg hb,show (⟨b,hb⟩ : Rest v) = w from Subtype.ext ((hw b).mp hab)]
-      exact G.symm x.property
+      rw [dite_eq_left rfl,dite_eq_right hb,show (⟨b,hb⟩ : Rest v) = w from Subtype.ext ((hw b).mp hab)]
+      exact Adj.symm x.property
     by_cases hb : b = v
     · subst b
-      rw [dif_neg ha,dif_pos rfl,show (⟨a,ha⟩ : Rest v) = w from Subtype.ext ((hw a).mp hab.symm)]
+      rw [dite_eq_right ha,dite_eq_left rfl,show (⟨a,ha⟩ : Rest v) = w from Subtype.ext ((hw a).mp hab.symm)]
       exact x.property
-    rw [dif_neg ha,dif_neg hb]
+    rw [dite_eq_right ha,dite_eq_right hb]
     exact f.map_adj hab
+
+lemma sub_heq {A : Type*} {B : Type*} {q : A → Set B} {a b : A} (h : a = b)
+    {x : q a} {y : q b} (e : x.val = y.val) : HEq x y := by
+  subst a
+  exact heq_of_eq (Subtype.ext e)
 
 def splitLeaf (G : SimpleGraph X) (hw : ∀ a, T.Adj v a ↔ a = w.val) :
     (T →g G) ≃ Σ f : trim T v →g G, G.neighborSet (f w) where
@@ -89,13 +94,50 @@ def splitLeaf (G : SimpleGraph X) (hw : ∀ a, T.Adj v a ↔ a = w.val) :
       ext a
       simp [restrict,extend,show a.val ≠ v from a.property]
     apply Sigma.ext h
-    generalize hy : (⟨extend hw f x v, _⟩ : G.neighborSet (restrict v (extend hw f x) w)) = y
-    have e : y.val = x.val := by rw [← hy]; simp [extend]
-    exact Subtype.heq_of_eq e
-#check Subtype.heq_of_eq
-#check Fintype.card_congr
-#check Fintype.card_eq.mp
-#check Fintype.card_compl_set
-#check Finite.of_injective
-#check RelHom.ext
+    apply sub_heq (q := fun f : trim T v →g G => G.neighborSet (f w)) h
+    change extend hw f x v = x.val
+    simp [extend]
 
+
+lemma hom_finite [Finite V] [Finite X] (T : SimpleGraph V) (G : SimpleGraph X) :
+    Finite (T →g G) :=
+  Finite.of_injective (fun f : T →g G => (f : V → X)) (fun _ _ h => RelHom.ext (congrFun h))
+
+lemma regular [Finite X] (G : SimpleGraph X) (d : ℕ)
+    (hd : ∀ x, Nat.card (G.neighborSet x) = d)
+    [Finite V] (T : SimpleGraph V) (ht : T.IsTree) :
+    Nat.card (T →g G) = Nat.card X * d ^ T.edgeSet.ncard := by
+  classical
+  refine induction_tree (fun {V} T => Nat.card (T →g G) = Nat.card X * d ^ T.edgeSet.ncard) ?_ ?_ T ht
+  · intro V _ T v
+    have e : T.edgeSet = ∅ := by
+      ext z
+      induction z using Sym2.inductionOn with
+      | _ a b => simp [Subsingleton.elim a b]
+    rw [Nat.card_congr (single T v G),e,Set.ncard_empty,pow_zero,mul_one]
+  · intro V _ T v w hw h ih
+    let _ := @Fintype.ofFinite _ (hom_finite (trim T v) G)
+    rw [Nat.card_congr (splitLeaf G hw),Nat.card_sigma]
+    simp only [hd,Finset.sum_const,Finset.card_univ,smul_eq_mul,← Nat.card_eq_fintype_card,
+      ih,← h,pow_succ,mul_assoc]
+
+abbrev triangles := (⊤ : SimpleGraph (Fin 3)) ⊕g (⊤ : SimpleGraph (Fin 3))
+
+theorem blind [Finite V] (T : SimpleGraph V) (ht : T.IsTree) :
+    Nat.card (T →g cycleGraph 6) = 6 * 2 ^ T.edgeSet.ncard ∧
+    Nat.card (T →g triangles) = 6 * 2 ^ T.edgeSet.ncard := by
+  have hc : ∀ x, Nat.card ((cycleGraph 6).neighborSet x) = 2 := by
+    intro x
+    rw [Nat.card_eq_fintype_card,card_neighborSet_eq_degree]
+    revert x
+    decide
+  have ht' : ∀ x, Nat.card (triangles.neighborSet x) = 2 := by
+    intro x
+    rw [Nat.card_eq_fintype_card,card_neighborSet_eq_degree]
+    cases x with
+    | inl a => fin_cases a <;> decide +kernel
+    | inr b => fin_cases b <;> decide +kernel
+  rw [regular _ 2 hc T ht,regular _ 2 ht' T ht]
+  simp
+
+end Arche.Lessons.Astra.ClaimsArrowsFirst1.Trees

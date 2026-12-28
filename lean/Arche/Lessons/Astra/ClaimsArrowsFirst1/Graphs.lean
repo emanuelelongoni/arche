@@ -4,43 +4,118 @@ set_option autoImplicit false
 namespace Arche.Lessons.Astra.ClaimsArrowsFirst1.Graphs
 noncomputable section
 
-#check RelHom
-#print RelHom
-#print RelIso
-#check RelHom.ext
-#check RelHom.id
-#check RelHom.comp
-#check RelIso.mk
-#check Setoid.ker
-#check Setoid.ker_eq_bot_iff
-#check Setoid.kerLift
-#check Setoid.kerLift_injective
-#check Equiv.ofFiberEquiv
-#check Equiv.sigmaFiberEquiv
-#check Nat.card_sigma
-#check Nat.card_congr
-#check Nat.card_lt_card_of_surjective_not_injective
-#check Finite.bijective_of_injective
-#check Finite.injective_iff_surjective
-#check Finite.surjective_of_injective_of_card_le
-#check Finite.injective_of_surjective_of_card_le
-#check Nat.card_le_card_of_injective
-#check Nat.card_le_card_of_surjective
-#check Quotient.mk_surjective
-#check Quotient.eq
-#check Quotient.exact
-#check Finite.of_injective
-#check Fintype.ofFinite
-#check Setoid.ext
-#check Relation.Symmetric
-#check Symmetric
-#check Std.Symm
-#check Nat.card_eq_zero_of_isEmpty
-#check Nat.card_pos_iff
-#check Finset.sum_subtype
-#check MvPolynomial.isUnit_iff
-#check MvPolynomial.funext
-#check MvPolynomial.ringHom_ext
+universe u
+open Function
+variable {X Y Z : Type u}
+
+instance finiteHom [Finite X] [Finite Y] (T : X → X → Prop) (G : Y → Y → Prop) :
+    Finite (T →r G) :=
+  Finite.of_injective (fun f : T →r G => f.toFun) (fun _ _ h => RelHom.ext (congrFun h))
+
+instance finitePart [Finite X] : Finite (Setoid X) :=
+  Finite.of_injective (fun s : Setoid X => s.r)
+    (fun _ _ h => Setoid.ext fun x y => iff_of_eq (congrFun (congrFun h x) y))
+
+abbrev Inj (T : X → X → Prop) (G : Y → Y → Prop) := {f : T →r G // Injective f}
+
+def collapsed (T : X → X → Prop) (s : Setoid X) (a b : Quotient s) :=
+  ∃ x y, Quotient.mk s x = a ∧ Quotient.mk s y = b ∧ T x y
+
+def independent (T : X → X → Prop) (s : Setoid X) := ∀ x y, T x y → ¬ s.r x y
+
+abbrev Fiber (T : X → X → Prop) (G : Y → Y → Prop) (s : Setoid X) :=
+  {f : T →r G // Setoid.ker f = s}
+
+def back (T : X → X → Prop) (G : Y → Y → Prop) (s : Setoid X)
+    (f : Inj (collapsed T s) G) : Fiber T G s :=
+  ⟨⟨fun x => f.val (Quotient.mk s x),fun {x y} h => f.val.map_rel' ⟨x,y,rfl,rfl,h⟩⟩,
+    Setoid.ext fun _ _ => f.property.eq_iff.trans Quotient.eq⟩
+
+lemma factor (T : X → X → Prop) (G : Y → Y → Prop) (s : Setoid X) :
+    Bijective (back T G s) := by
+  constructor
+  · intro f g h
+    apply Subtype.ext
+    apply RelHom.ext
+    intro x
+    obtain ⟨a,rfl⟩ := Quotient.mk_surjective x
+    exact congrArg (fun z : Fiber T G s => z.val a) h
+  · rintro ⟨f,rfl⟩
+    refine ⟨⟨⟨Setoid.kerLift f,?_⟩,Setoid.kerLift_injective f⟩,Subtype.ext (RelHom.ext fun _ => rfl)⟩
+    rintro _ _ ⟨a,b,rfl,rfl,h⟩
+    exact f.map_rel' h
+
+lemma partition [Finite X] [Finite Y] (T : X → X → Prop) (G : Y → Y → Prop)
+    [Fintype (Setoid X)] :
+    Nat.card (T →r G) = ∑ s : Setoid X, Nat.card (Fiber T G s) := by
+  rw [← Nat.card_sigma]
+  exact Nat.card_congr (Equiv.sigmaFiberEquiv (fun f : T →r G => Setoid.ker f)).symm
+
+open scoped Classical in
+theorem split [Finite X] [Finite Y] (T : SimpleGraph X) (G : SimpleGraph Y) :
+    let _ := Fintype.ofFinite (Setoid X)
+    Nat.card (T →g G) = ∑ s : Setoid X with independent T.Adj s,
+      Nat.card (Inj (collapsed T.Adj s) G.Adj) := by
+  let := Fintype.ofFinite (Setoid X)
+  rw [partition]
+  refine (Finset.sum_subset (Finset.filter_subset (independent T.Adj) Finset.univ) ?_).symm.trans ?_
+  · intro s _ h
+    apply Nat.card_eq_zero.mpr
+    left
+    refine ⟨?_⟩
+    rintro ⟨f,rfl⟩
+    exact h (Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun x y e (eq : f x = f y) =>
+      G.ne_of_adj (f.map_rel' e) eq⟩)
+  · exact Finset.sum_congr rfl fun s _ =>
+      Nat.card_congr (Equiv.ofBijective _ (factor T.Adj G.Adj s)).symm
+
+
+lemma smaller [Finite X] [Finite Y] (f : X → Y) (hf : Surjective f) (hn : ¬ Injective f) :
+    Nat.card Y < Nat.card X := by
+  let := Fintype.ofFinite X
+  let := Fintype.ofFinite Y
+  refine lt_of_le_of_ne (Nat.card_le_card_of_surjective f hf) fun h => ?_
+  rw [Nat.card_eq_fintype_card,Nat.card_eq_fintype_card] at h
+  exact hn ((Fintype.bijective_iff_surjective_and_card f).mpr ⟨hf,h.symm⟩).1
+
+lemma smallerQ [Finite X] (s : Setoid X) (h : s ≠ ⊥) : Nat.card (Quotient s) < Nat.card X := by
+  apply smaller (Quotient.mk s) Quotient.mk_surjective
+  intro hi
+  exact h (Setoid.ext fun x y => ⟨fun a => hi (Quotient.sound a),fun e => by
+    change x = y at e
+    subst y
+    exact s.refl _⟩)
+
+def bottomEquiv (T : X → X → Prop) (G : Y → Y → Prop) : Fiber T G ⊥ ≃ Inj T G where
+  toFun f := ⟨f.val,Setoid.ker_eq_bot_iff.mp f.property⟩
+  invFun f := ⟨f.val,Setoid.ker_eq_bot_iff.mpr f.property⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+lemma unmix [Finite Y] [Finite Z] (G : Y → Y → Prop) (H : Z → Z → Prop) (n : ℕ)
+    (test : ∀ (V : Type u) [Finite V] (T : V → V → Prop), Symmetric T → Nat.card V ≤ n →
+      Nat.card (T →r G) = Nat.card (T →r H))
+    [Finite X] (T : X → X → Prop) (hs : Symmetric T) (bound : Nat.card X ≤ n) :
+    Nat.card (Inj T G) = Nat.card (Inj T H) := by
+  classical
+  let := Fintype.ofFinite (Setoid X)
+  have e := test X T hs bound
+  rw [partition,partition,← Finset.sum_erase_add _ _ (Finset.mem_univ (⊥ : Setoid X)),
+    ← Finset.sum_erase_add _ (fun s => Nat.card (Fiber T H s)) (Finset.mem_univ (⊥ : Setoid X)),
+    Nat.card_congr (bottomEquiv T G),Nat.card_congr (bottomEquiv T H)] at e
+  have sm : ∑ s ∈ Finset.univ.erase (⊥ : Setoid X), Nat.card (Fiber T G s) =
+      ∑ s ∈ Finset.univ.erase (⊥ : Setoid X), Nat.card (Fiber T H s) := by
+    refine Finset.sum_congr rfl fun s mem => ?_
+    have lt := smallerQ s (Finset.mem_erase.mp mem).1
+    have sym : Symmetric (collapsed T s) := by
+      rintro _ _ ⟨a,b,rfl,rfl,h⟩
+      exact ⟨b,a,rfl,rfl,hs h⟩
+    rw [← Nat.card_congr (Equiv.ofBijective _ (factor T G s)),
+      ← Nat.card_congr (Equiv.ofBijective _ (factor T H s))]
+    exact unmix G H n test _ sym (lt.le.trans bound)
+  omega
+termination_by Nat.card X
+decreasing_by exact lt
 
 end
 end Arche.Lessons.Astra.ClaimsArrowsFirst1.Graphs

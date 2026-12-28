@@ -309,5 +309,29 @@ def Sheet (P F : ℂ → ℂ) (x v : ℂ) (f : ℂ → ℂ) : Prop :=
 def Pair (F G H : ℂ → ℂ) (x a v : ℂ) (f g : ℂ → ℂ) : Prop :=
   Sheet (· ^ 2) F x a f ∧ Sheet H (G ∘ f) x v g
 
+section Cycles
+
+variable {X : Type*} [DecidableEq X] {p q r s t : X}
+
+lemma rev_cycle (hpq : p ≠ q) (hpr : p ≠ r) : (cyc p q r)⁻¹ = cyc p r q := by
+  rw [cyc, cyc, mul_inv_rev, Equiv.swap_inv, Equiv.swap_inv]
+  apply mul_right_cancel (b := Equiv.swap q r)
+  rw [Equiv.swap_mul_swap_mul_swap hpq hpr, Equiv.swap_comm r p,
+    Equiv.swap_comm r q, mul_assoc, Equiv.swap_mul_self, mul_one]
+
+/-- First (p s r), then (p t q), then the two inverse trips in that same order. -/
+lemma chronological (h : [p,q,r,s,t].Nodup) :
+    (cyc p t q)⁻¹ * ((cyc p s r)⁻¹ * (cyc p t q * cyc p s r)) = cyc p q r := by
+  have hh : [p,q,r,t,s].Nodup := by
+    simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or] at h ⊢
+    grind
+  have h' := Arche.Lessons.MissingAlgebra.Parameters.NoFormula.three_cycle hh
+  have hp := (List.nodup_cons.mp h).1
+  simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at hp
+  rw [← rev_cycle hp.2.2.2 hp.1, ← rev_cycle hp.2.2.1 hp.2.1, inv_inv, inv_inv] at h'
+  rw [h', mul_assoc, mul_assoc]
+
+end Cycles
+
 end
 end Arche.Lessons.Astra.ClaimsDevFldFormulaSolvableHomeAgain1.Shared

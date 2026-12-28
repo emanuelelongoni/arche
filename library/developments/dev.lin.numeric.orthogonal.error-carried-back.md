@@ -36,7 +36,7 @@ To solve a system one wants a triangle of zeros. Elimination makes a zero by sub
 
 $$G = \begin{pmatrix} c & s \\ -s & c \end{pmatrix}, \qquad c = \frac ar, \quad s = \frac br$$
 
-sends $(a, b)$ to $(r, 0)$. In a larger matrix one applies it to two rows and leaves the others alone. So one goes through [the places below the diagonal][^places]. If the two entries in question are both $0$, there is nothing to do. Otherwise one turns the two rows, and the right side with them, and then writes $0$ in the place, because rounding may have left a tiny number there. At the end the matrix is an upper triangle $R$, and one solves from the last row upwards.
+sends $(a, b)$ to $(r, 0)$. In a larger matrix one applies it to two rows and leaves the others alone. So one goes through [the places below the diagonal][^places]. If the two entries in question are both $0$, there is nothing to do. Otherwise one turns the two rows, and the right side with them, and then writes $0$ in the place, because rounding may have left a tiny number there. At the end the matrix is an upper triangle $R$. If there is no $0$ on its diagonal, one solves from the last row upwards. Otherwise the method has to stop.
 
 [^places]: ![places]
   A matrix with five rows. The numbers say in which order the zeros are made. Every zero that has been made stays: a later rotation leaves its row alone, or it mixes two rows that both have a zero in that column.
@@ -117,10 +117,10 @@ The rest is the fault of the problem. The condition number is $199$, and $199$ t
 So there are three things, and it is worth keeping them apart:
 
 - the *condition* of the problem, which nobody can change;
-- the *backward error* of the method, which rotations keep small whatever the condition is, as long as $N\eta$ and $nu$ are small;
-- the *relative error of the answer*, which for $b \ne 0$ is at most about twice [the product of the two][^product], if this product is small.
+- the *backward error* of the method, which rotations keep small whatever the condition is, if the work runs to its end and $N\eta$ and $nu$ are small;
+- the *relative error of the answer*, which for an invertible $A$ and $b \ne 0$ is at most about twice [the product of the two][^product], if this product is small.
 
-[^product]: This is [The answer to a nearby problem](/atom/lin.numeric.nearby). There the changes $E$ and $e$ are measured by $\frac{\|E\|}{\|A\|}$ and $\frac{\|e\|}{\|b\|}$, with the greatest stretching $\|A\|$ and not with $\|A\|_F$. So the bound for $\frac{\|E\|_F}{\|A\|_F}$ above must first be multiplied by $\frac{\|A\|_F}{\|A\|}$.
+[^product]: This is [The answer to a nearby problem](/atom/lin.numeric.nearby). There the changes $E$ and $e$ are measured by $\frac{\|E\|}{\|A\|}$ and $\frac{\|e\|}{\|b\|}$, with the greatest stretching $\|A\|$ and not with $\|A\|_F$. So the bound for $\frac{\|E\|_F}{\|A\|_F}$ above must first be multiplied by $\frac{\|A\|_F}{\|A\|}$. The backward error in the product is then the larger one of this number and the bound for $\frac{\|e\|}{\|b\|}$.
 
 What about the matrix with sixty rows on which elimination failed? Its condition number is about $27$. By rotations the answer came out with [an error of $10^{-15}$][^cost].
 

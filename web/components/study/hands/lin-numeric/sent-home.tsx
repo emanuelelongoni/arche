@@ -30,7 +30,9 @@ export default function SentHome() {
   /** The error stays in the disc, so that its image stays in the image of the disc, which fits the second picture. */
   const put = (x: number, y: number) => {
     const far = Math.max(1, Math.hypot(x, y));
-    setF([Math.round((x / far) * 50) / 50, Math.round((y / far) * 50) / 50]);
+    const [a, b] = [(x / far) * 50, (y / far) * 50];
+    const near: Vec = [Math.round(a) / 50, Math.round(b) / 50];
+    setF(len(near) > 1 ? [Math.trunc(a) / 50, Math.trunc(b) / 50] : near);
   };
   return (
     <>

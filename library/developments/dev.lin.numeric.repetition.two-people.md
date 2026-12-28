@@ -130,7 +130,7 @@ Let $\|Gx\| \le q\|x\|$ for all $x$, with $q < 1$, and $x = Gx + c$. In each rou
 $$\|y_k - x\| \le q^k\,\|y_0 - x\| + \frac{\eta}{1 - q} .$$
 :::
 
-The error $e$ of the last round counts fully. The one before has become $Ge$ and is at most $q\eta$ long, the one before that is $G^2e$ and at most $q^2\eta$ long, and so on. So together they are at most $\eta(1 + q + q^2 + \cdots)$ long, however long one goes on. What is left of the first guess comes on top.
+After $k$ rounds the error $e_{k-1}$ of the last one counts fully. The one before has become $Ge_{k-2}$ and is at most $q\eta$ long, the one before that has become $G^2e_{k-3}$ and is at most $q^2\eta$ long, and so on. So together they are at most $\eta(1 + q + q^2 + \cdots)$ long, however long one goes on. What is left of the first guess comes on top.
 
 ::live lin-numeric/two-people show=mistake
 

@@ -62,7 +62,7 @@ const Rule = ({ f, one, other }: { f: number | null; one: boolean; other: boolea
   return (
     <>
       <p className="big">
-        {one ? "The two lines are one." : f === null ? "One of them cannot answer." : g < 1e-9 ? "At most two rounds, and they are there." : even(g) ? "Round and round, and no nearer." : g < 1 ? `From the second round on, each round leaves ${percent}% of the error.` : `From the second round on, each round makes the error ${dec(g, g < 20 ? 2 : 0)} times as large.`}
+        {one ? "The two lines are one." : f === null ? "One of them cannot answer." : g < 1e-9 ? "At most two rounds, and they are there." : even(g) ? "Round and round, and no nearer." : g < 1 ? `From the second round on, each round leaves ${percent}% of the error.` : `From the second round on, each round makes the error ${g < 1.01 ? "a little larger" : `${dec(g, g < 20 ? 2 : 0)} times as large`}.`}
       </p>
       <p>
         {one
@@ -105,15 +105,19 @@ function Lines() {
   );
 }
 
+const BEGIN: { points: Vec[]; sizes: number[]; moved: boolean } = { points: [[1.6, -1.8]], sizes: [len([1.6, -1.8])], moved: false };
 function Mistake() {
   const { clara, hugo, other } = own.use();
-  const [way, setWay] = useState<{ points: Vec[]; sizes: number[]; moved: boolean }>({ points: [[1.6, -1.8]], sizes: [len([1.6, -1.8])], moved: false });
+  const [way, setWay] = useState(BEGIN);
   const f = factor(clara, hugo, other);
   const now = way.points[way.points.length - 1];
+  const more = stairs(clara, hugo, now, 1, other).slice(1);
+  const to = more.at(-1);
+  /** Farther than this nobody can follow the point any more. */
+  const lost = to !== undefined && len(to) >= 1e6;
+  const outside = Math.abs(now[0]) > 2.6 || Math.abs(now[1]) > 2.2;
   const next = () => {
-    const more = stairs(clara, hugo, now, 1, other).slice(1);
-    const to = more.at(-1);
-    if (to && len(to) < 1e6) setWay({ points: [...way.points, ...more].slice(-13), sizes: [...way.sizes, len(to)].slice(-9), moved: false });
+    if (to && !lost) setWay({ points: [...way.points, ...more].slice(-13), sizes: [...way.sizes, len(to)].slice(-9), moved: false });
   };
   const most = Math.max(...way.sizes, 1e-9);
   return (
@@ -123,9 +127,14 @@ function Mistake() {
         <Field points={way.points} start={[clamp(now[0], -2.6, 2.6), clamp(now[1], -2.2, 2.2)]} move={(v) => setWay({ points: [v], sizes: way.moved ? [...way.sizes.slice(0, -1), len(v)] : [...way.sizes, len(v)].slice(-9), moved: true })} />
         <div>
           <p className="hands__acts">
-            <button type="button" className="drill__link" onClick={next} disabled={f === null}>
+            <button type="button" className="drill__link" onClick={next} disabled={f === null || lost}>
               Next round
             </button>
+            {outside && (
+              <button type="button" className="drill__link" onClick={() => setWay(BEGIN)}>
+                Begin again
+              </button>
+            )}
           </p>
           <svg viewBox="0 0 360 130" className="art art--square" role="img" aria-label="The size of the error in the last rounds">
             {way.sizes.map((s, i) => (
@@ -140,7 +149,7 @@ function Mistake() {
                   ? "One of them cannot answer with these lines."
                   : way.moved
                     ? "A mistake, or a new guess: they cannot tell the difference. Go on."
-                    : `The point is ${dec(len(now), 3)} away from the solution. ${even(f) ? "A mistake in the value with which a round begins changes sides in each round, and stays as large as it is." : Math.abs(f) < 1 ? "Whatever you did to it before is on its way out." : "A mistake in the value with which a round begins grows."}`}
+                    : `The point is ${dec(len(now), 3)} away from the solution. ${outside ? `It has left the picture, and its handle waits at the edge. If the solution is (0, 0), the point is at (${dec(now[0], 1)}, ${dec(now[1], 1)}). ` : ""}${lost ? "The next round would lead more than a million away, so they stop here. " : ""}${even(f) ? "A mistake in the value with which a round begins changes sides in each round, and stays as large as it is." : Math.abs(f) < 1 ? "Whatever you did to it before is on its way out." : "A mistake in the value with which a round begins grows."}`}
             </p>
           </div>
         </div>

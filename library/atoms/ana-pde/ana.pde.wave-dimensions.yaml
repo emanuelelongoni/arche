@@ -1,0 +1,43 @@
+id: ana.pde.wave-dimensions
+kind: statement
+cluster: ana-pde
+status: draft
+title: Waves in spaces of every dimension
+gist: In spaces with an odd number of dimensions, from three on, it becomes silent after a sound. With an even number
+  it never does, for anyone who hears anything at all.
+body: |-
+  Let $n\ge2$ and $c>0$. For a smooth function $h:\mathbb R^n\to\mathbb R$, a point $x$ and a real number $r$ let $m_h(x,r)$ be the mean of $h(x+r\theta)$ over all unit vectors $\theta$. Let $N=\frac{n-3}2$ if $n$ is odd and $N=\frac{n-2}2$ if $n$ is even. For $r>0$ let
+  $$G_h(x,r)=\begin{cases}r^{n-2}\,m_h(x,r)&n\text{ odd},\\[2pt]\displaystyle\int_0^r\frac{\varrho^{n-1}\,m_h(x,\varrho)}{\sqrt{r^2-\varrho^2}}\,d\varrho&n\text{ even},\end{cases}\qquad W_h(x,t)=\frac1{c\,(n-2)!!}\Bigl(\frac1r\frac\partial{\partial r}\Bigr)^NG_h(x,r)\Big|_{r=ct}$$
+  for $t>0$, and $W_h(x,0)=0$. Here $a!!=a(a-2)(a-4)\cdots$ is the product down to $1$ or $2$, and $0!!=(-1)!!=1$.
+
+  (a) Let $f$ and $g$ be smooth functions on $\mathbb R^n$. There is exactly one function $u$ on $\mathbb R^n\times[0,\infty)$ with continuous partial derivatives up to the second order, $u_{tt}=c^2\Delta u$, $u(x,0)=f(x)$ and $u_t(x,0)=g(x)$. It is $u=\frac\partial{\partial t}W_f+W_g$.
+
+  From now on let $f$ and $g$ be $0$ outside of the ball with the centre $0$ and the radius $R$.
+
+  (b) If $n$ is odd, then $u(x,t)=0$ as soon as $ct>|x|+R$.
+
+  (c) Let $n$ be even, and fix $x$. If there are $t_1<t_2$ with $ct_1\ge|x|+R$ and $u(x,t)=0$ for $t_1<t<t_2$, then $u(x,t)=0$ for all $t\ge0$. So whoever hears anything at all never hears silence again for any length of time.
+
+  (d) Let $n$ be even, $f=0$, $g\ge0$ and $g\ne0$. Then $(-1)^N\,u(x,t)>0$ for all $t$ with $ct>|x|+R$, and $t^{n-1}u(x,t)$ tends to a number different from $0$ for $t\to\infty$.
+
+  *The first dimensions*
+
+  For $n=3$ the formula is $W_g=t\,m_g(x,ct)$. For $n=5$ it is $W_g=t\,m_g+\frac{ct^2}3\,\frac{\partial m_g}{\partial r}$ at $r=ct$. For $n=2$ it is $W_g=\frac1c\int_0^{ct}\frac{\varrho\,m_g(x,\varrho)}{\sqrt{c^2t^2-\varrho^2}}\,d\varrho$. In four dimensions $N=1$, so a push that is nowhere negative is followed by an endless suction.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+relations:
+- relation: contrasts-with
+  target: ana.pde.wave
+  reason: On the line a push stays for all time, and in three dimensions it passes.
+requires:
+- atom: ana.pde.wave
+  capability: read
+  reason: Compare with the line, where a push stays.
+- atom: ana.pde.mean-value
+  capability: read
+  reason: Know means over spheres.
+parts:
+- id: first-dimensions
+  title: The first dimensions

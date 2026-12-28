@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  A sequence of probability measures $\mu_k$ on $K$ converges weakly to $\mu$ if $\int f\,d\mu_k\to\int f\,d\mu$ for all continuous $f:K\to\mathbb R$. We use without proof that every sequence of probability measures on a compact metric space has a subsequence that converges weakly to a probability measure.
+  A sequence of probability measures $\mu_k$ on $K$ converges weakly to $\mu$ if $\int f\,d\mu_k\to\int f\,d\mu$ for all continuous $f:K\to\mathbb R$. By [[ana.measure.weak-limit]] every sequence of probability measures on a compact metric space has a subsequence that converges weakly to a probability measure.
 
   *Step 1.* If $\mu_k\to\mu$ weakly, then $I(\mu)\le\liminf I(\mu_k)$. The product measures $\mu_k\times\mu_k$ converge weakly to $\mu\times\mu$ on $K\times K$: for functions $f(x)g(y)$ this is clear, and by [[top.compact.stone-weierstrass]] every continuous function on $K\times K$ is a uniform limit of sums of such functions. For $M>0$ let $k_M(x,y)=\min\bigl(M,\ln\frac1{|x-y|}\bigr)$. This function is continuous on $K\times K$. So
   $$\iint k_M\,d\mu\,d\mu=\lim_{k\to\infty}\iint k_M\,d\mu_k\,d\mu_k\le\liminf_{k\to\infty}I(\mu_k).$$
@@ -34,6 +34,9 @@ requires:
 - atom: ana.potential.energy
   capability: apply
   reason: Compare the energy of a mean of two measures with the energies of both.
+- atom: ana.measure.weak-limit
+  capability: apply
+  reason: Choose a subsequence of measures that converges weakly.
 - atom: top.compact.stone-weierstrass
   capability: apply
   reason: Approximate a continuous function of two variables by sums of products.

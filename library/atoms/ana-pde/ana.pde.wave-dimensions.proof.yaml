@@ -1,0 +1,137 @@
+id: ana.pde.wave-dimensions.proof
+kind: proof
+cluster: ana-pde
+status: draft
+title: It is enough to try even powers
+gist: One operator turns means over spheres into a string. To see this it is enough to apply it to even powers of the
+  radius.
+body: |-
+  *The idea*
+
+  The means over the spheres around a point $x$ satisfy an equation in $r$ and $t$ that contains the dimension. We need an operator that turns this equation into the equation of a string. It is linear, so its effect can be checked on the functions $r^{2i}$, and there only a quotient of two numbers has to be right.
+
+  *The argument*
+
+  For a smooth even function $m:\mathbb R\to\mathbb R$ let $Lm(r)=\frac1{(n-2)!!}\bigl(\frac1r\frac d{dr}\bigr)^NG(r)$ for $r>0$, where $G$ is made from $m$ as $G_h(x,\cdot)$ is made from $m_h(x,\cdot)$. Let $Am(r)=m''(r)+\frac{n-1}r\,m'(r)$. This is again a smooth even function, since $\frac{m'(r)}r=\int_0^1m''(rs)\,ds$.
+
+  *Step 1.* For $i\ge0$ we have $L(r^{2i})=C_i\,r^{2i+1}$ with $C_i=\dfrac{(2i+n-2)!!}{(n-2)!!\,(2i+1)!!}$. If $n$ is odd, $G=r^{2i+n-2}$. Each application of $\frac1r\frac d{dr}$ takes the exponent as a factor and lowers it by $2$. After $N$ applications we have the factors $(2i+n-2)(2i+n-4)\cdots(2i+3)$ and the power $r^{2i+1}$. If $n$ is even, substitute $\varrho=r\sin\alpha$. This gives
+  $$G=r^{2i+n-1}\int_0^{\pi/2}(\sin\alpha)^{2i+n-1}d\alpha=r^{2i+n-1}\,\frac{(2i+n-2)!!}{(2i+n-1)!!},$$
+  by the formula for the integrals of the odd powers of the sine, which follows by integration by parts. The $N$ derivatives give the factors $(2i+n-1)(2i+n-3)\cdots(2i+3)$ and $r^{2i+1}$, and what is left of the denominator is $(2i+1)!!$.
+
+  *Step 2.* For each smooth even $m$ the function $Lm$ extends to a smooth function on $[0,\infty)$ with $Lm(0)=0$, $(Lm)'(0)=m(0)$, and $(Lm)''=L(Am)$. By the product rule there are numbers $c_j$, which depend only on $n$, with
+  $$Lm(r)=\sum_{j=0}^Nc_j\,r^{j+1}m^{(j)}(r)\quad(n\text{ odd}),\qquad Lm(r)=\sum_{j=0}^Nc_j\,r^{j+1}\int_0^1\frac{s^{n-1+j}\,m^{(j)}(rs)}{\sqrt{1-s^2}}\,ds\quad(n\text{ even}).$$
+  Here one substitutes $\varrho=rs$ in $G$ for even $n$, and uses that $\frac1r\frac d{dr}$ takes $r^am^{(j)}$ to $a\,r^{a-2}m^{(j)}+r^{a-1}m^{(j+1)}$. So $Lm$ is smooth on $[0,\infty)$, $Lm(0)=0$ and $(Lm)'(0)$ is a fixed multiple of $m(0)$. By Step 1 for $i=0$ the multiple is $C_0=1$. Let $a>0$. On $[0,a]$ both $(Lm)''$ and $L(Am)$ depend continuously on $m$: if $m$ and its first $N+2$ derivatives are uniformly small on $[0,a]$, so are they. For $m=r^{2i}$ with $i\ge1$ we have $Am=2i(2i+n-2)r^{2i-2}$, and the equation says
+  $$(2i+1)\,2i\;C_i=2i\,(2i+n-2)\,C_{i-1}.$$
+  This is true, since $\frac{C_i}{C_{i-1}}=\frac{2i+n-2}{2i+1}$. For $i=0$ both sides are $0$. So the equation holds for all even polynomials. Let $J$ be an even number with $J\ge N+2$. The function $m^{(J)}$ is even. By [[ana.integral.weierstrass]] it is a uniform limit of polynomials $p$ on $[-a,a]$, and one may replace $p(r)$ by $\frac12(p(r)+p(-r))$. Integrate $J$ times from $0$, each time with the right value at $0$. The derivatives of odd order of $m$ are $0$ at $0$, so the results are even polynomials, and their derivatives up to the order $J$ tend uniformly to those of $m$. Hence the equation holds for $m$.
+
+  *Step 3.* For smooth $h$ the function $r\mapsto m_h(x,r)$ is smooth and even, and $\Delta_xm_h(x,r)=m_{\Delta h}(x,r)=A\,m_h(x,r)$, where $A$ acts on $r$. The mean does not change if $\theta$ is replaced by $-\theta$, so it is even. The first equation holds because one may differentiate under the integral. For the second one let $r>0$. By the divergence theorem [[ana.forms.divergence]] and [[ana.lebesgue.polar]]
+  $$\frac{\partial m_h}{\partial r}(x,r)=\text{mean of }\nabla h(x+r\theta)\cdot\theta=\frac1{r^{n-1}}\int_0^rs^{n-1}m_{\Delta h}(x,s)\,ds.$$
+  Multiply by $r^{n-1}$, differentiate and divide by $r^{n-1}$.
+
+  *Step 4.* The function in (a) is a solution. Let $h$ be smooth. Then $W_h(x,t)=\frac1cL[m_h(x,\cdot)](ct)$. By the formulas in Step 2 it is smooth for $t\ge0$, and derivatives in $x$ may be taken inside. So by Steps 2 and 3
+  $$\partial_t^2W_h=c\,(L[m_h])''(ct)=c\,L[Am_h](ct)=c\,L[\Delta_xm_h](ct)=c^2\Delta W_h,$$
+  and $W_h(x,0)=0$, $\partial_tW_h(x,0)=m_h(x,0)=h(x)$. The derivative $\partial_tW_f$ also solves the equation. At $t=0$ it is $f$, and its derivative there is $c^2\Delta W_f(x,0)=0$.
+
+  *Step 5.* There is only one solution. The difference $v$ of two solutions is a solution with $v=v_t=0$ for $t=0$. Fix $x$ and $a>0$, and for $0\le t<\frac ac$ let
+  $$e(t)=\frac12\int_{|y-x|<a-ct}\bigl(v_t^2+c^2|\nabla v|^2\bigr)dy.$$
+  We have $\partial_t\frac12(v_t^2+c^2|\nabla v|^2)=v_tc^2\Delta v+c^2\nabla v\cdot\nabla v_t=c^2\operatorname{div}(v_t\nabla v)$. So with the divergence theorem $e'(t)$ is an integral over the sphere $|y-x|=a-ct$, with the integrand
+  $$c^2v_t\,\nabla v\cdot\theta-\frac c2\bigl(v_t^2+c^2|\nabla v|^2\bigr)\le0,$$
+  because $2c\,|v_t|\,|\nabla v|\le v_t^2+c^2|\nabla v|^2$. As $e(0)=0$ and $e\ge0$, $e=0$. So $v_t=0$ in the cone $|y-x|<a-ct$, and $v=0$ there. Here $a$ is as large as we like.
+
+  *Step 6.* Part (b) holds. For $r>|x|+R$ the points $x+r\theta$ have a distance greater than $R$ from $0$. So $m_f(x,r)=m_g(x,r)=0$ for these $r$. For odd $n$ the number $W_h(x,t)$ contains only $m_h(x,\cdot)$ and its derivatives at the one place $r=ct$.
+
+  *Step 7.* Let $n$ be even, $b=|x|+R$, and let $h=f$ or $h=g$. For $ct>b$
+  $$W_h(x,t)=\frac{(-1)^N(n-3)!!}{c\,(n-2)!!}\int_0^b\frac{\varrho^{n-1}m_h(x,\varrho)}{(c^2t^2-\varrho^2)^{(n-1)/2}}\,d\varrho=\sum_{j=0}^\infty\gamma_j\,M_j(h)\,(ct)^{-(n-1+2j)},$$
+  with $M_j(h)=\int_0^b\varrho^{n-1+2j}\,m_h(x,\varrho)\,d\varrho$ and numbers $\gamma_j\ne0$ that depend only on $n$, $c$ and $j$. As $m_h(x,\varrho)=0$ for $\varrho>b$, the integral in $G_h$ ends at $b$. For $r>b$ one may differentiate under the integral, and $\frac1r\frac d{dr}(r^2-\varrho^2)^{-q}=-2q\,(r^2-\varrho^2)^{-q-1}$. For $q=\frac12,\frac32,\ldots$ the factors are $-1,-3,\ldots,-(n-3)$. This is the first formula. For $0\le\varrho\le b<r$ the binomial series $(r^2-\varrho^2)^{-(n-1)/2}=\sum_j\beta_j\varrho^{2j}r^{-(n-1)-2j}$ has positive coefficients $\beta_j$, and for fixed $r$ it converges uniformly in $\varrho$. This gives the second formula.
+
+  *Step 8.* Parts (c) and (d) hold. By Step 7 for $ct>b$
+  $$u(x,t)=\sum_j\gamma_jM_j(g)(ct)^{-(n-1+2j)}-\sum_jc\,(n-1+2j)\gamma_jM_j(f)(ct)^{-(n+2j)}.$$
+  This is a power series in $z=\frac1{ct}$ that converges for $|z|<\frac1b$. The first sum contains the odd powers and the second one the even powers. If $u(x,t)=0$ for $t_1<t<t_2$, this power series is $0$ on an interval, so all its coefficients are $0$. Hence $M_j(f)=M_j(g)=0$ for all $j$. Let $h=f$ or $h=g$. Then $\int_0^b\varrho^{n-1}m_h(x,\varrho)\,p(\varrho^2)\,d\varrho=0$ for every polynomial $p$. By [[ana.integral.weierstrass]] there are polynomials $p$ for which $p(s)$ comes uniformly close to $m_h(x,\sqrt s)$ for $0\le s\le b^2$. So $\int_0^b\varrho^{n-1}m_h(x,\varrho)^2d\varrho=0$, and $m_h(x,\cdot)=0$. By the formula for $W_h$ this gives $u(x,t)=0$ for all $t$. This is (c). In (d) we have $m_g(x,\cdot)\ge0$, and it is not $0$ everywhere, since $\int_0^b\varrho^{n-1}m_g(x,\varrho)\,d\varrho$ is a positive multiple of the integral of $g$. So the first formula in Step 7 gives the sign, and $t^{n-1}u(x,t)\to\gamma_0M_0(g)c^{-(n-1)}\ne0$. $\blacksquare$
+
+  *Remarks*
+
+  For $n=1$ the push $g$ stays: by [[ana.pde.wave]] the solution is $\frac1{2c}\int g$ for large $t$. So $n=1$ is odd, but it does not belong to (b). The condition in (c) that somebody hears something is needed. If $g(-y)=-g(y)$ and $f=0$, then all means around the point $0$ are $0$, and there it is silent for all time.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+proves: ana.pde.wave-dimensions
+techniques:
+- atom: tech.look-at-the-difference
+  citation: Two solutions with the same start are subtracted, and the energy of the difference in a shrinking ball is
+    zero from the start.
+  distance: 1
+  span:
+  - s5
+requires:
+- atom: ana.integral.weierstrass
+  capability: apply
+  reason: Approximate even functions by even polynomials, and a function by powers of the square of the radius.
+- atom: ana.forms.divergence
+  capability: apply
+  reason: Express the change of a mean over a sphere by the Laplacian inside.
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Integrate over spheres.
+- atom: ana.pde.wave
+  capability: read
+  reason: Compare with the line.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Even powers
+  output: For $i\ge0$ we have $L(r^{2i})=C_i\,r^{2i+1}$ with $C_i=\frac{(2i+n-2)!!}{(n-2)!!\,(2i+1)!!}$.
+- id: s2
+  title: Every even function
+  output: For each smooth even $m$ the function $Lm$ extends to a smooth function on $[0,\infty)$ with $Lm(0)=0$, $(Lm)'(0)=m(0)$,
+    and $(Lm)''=L(Am)$.
+  after:
+  - s1
+- id: s3
+  title: Means over spheres
+  output: For smooth $h$ we have $\Delta_xm_h(x,r)=m_{\Delta h}(x,r)=A\,m_h(x,r)$, where $A$ acts on $r$.
+- id: s4
+  title: A solution
+  output: The function in (a) is a solution.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: The only one
+  output: There is only one solution.
+- id: s6
+  title: Odd dimensions
+  output: Part (b) holds.
+  after:
+  - s4
+  - s5
+- id: s7
+  title: Long after the push
+  output: For even $n$ and $ct>|x|+R$ the function $W_h(x,t)$ is a series in odd powers of $\frac1{ct}$ whose coefficients
+    are multiples of moments of $m_h(x,\cdot)$, with factors different from $0$.
+- id: s8
+  title: Even dimensions
+  output: Parts (c) and (d) hold.
+  after:
+  - s4
+  - s5
+  - s7
+hypotheses:
+- hypothesis: $f$ and $g$ are smooth.
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: $f$ and $g$ are $0$ outside of a ball, from (b) on.
+  used_in:
+  - s6
+  - s7
+- hypothesis: $g\ge0$ and $g\ne0$, in (d).
+  used_in:
+  - s8

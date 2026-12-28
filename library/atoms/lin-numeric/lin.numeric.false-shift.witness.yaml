@@ -1,0 +1,26 @@
+id: lin.numeric.false-shift.witness
+kind: witness
+cluster: lin-numeric
+status: draft
+title: A shift that shifts nothing
+gist: For the matrix that exchanges two axes the shift is zero, and the step gives the same matrix again.
+body: |-
+  Let $A_0=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Then $\mu_0=0$. The matrix $A_0$ is orthogonal, so $A_0=Q_0R_0$ with $Q_0=A_0$ and $R_0=I$. As $A_0$ is invertible, this is the only factorisation of the required kind. So $A_1=R_0Q_0=A_0$, and nothing ever changes.
+
+  The eigenvalues are $1$ and $-1$. The shift $0$ lies in the middle between them and favours neither.
+
+  *What is true*
+
+  By [[lin.numeric.shifted-qr]] the steps converge very fast once the last row is close enough to a diagonal one. In the example $B-\mu I=0$, so that theorem says nothing. With the shift $1$, which is an eigenvalue, one step is enough here: $A_0-I=\begin{pmatrix}-1&1\\1&-1\end{pmatrix}=QR$ with $Q=\frac1{\sqrt2}\begin{pmatrix}-1&1\\1&1\end{pmatrix}$ and $R=\sqrt2\begin{pmatrix}1&-1\\0&0\end{pmatrix}$, and $RQ+I=\begin{pmatrix}-1&0\\0&1\end{pmatrix}$.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+refutes: lin.numeric.false-shift
+requires:
+- atom: lin.numeric.shifted-qr
+  capability: explain
+  reason: See which condition is violated.
+parts:
+- id: what-is-true
+  title: What is true

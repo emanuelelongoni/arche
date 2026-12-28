@@ -1,0 +1,89 @@
+id: lin.numeric.shifted-qr.proof
+kind: proof
+cluster: lin-numeric
+status: draft
+title: Look at the last column of the unitary factor
+gist: The last column of the unitary factor is almost the last unit vector, and the new entries are products of small
+  numbers that can be read off from it.
+body: |-
+  *The idea*
+
+  The last row of $A_+-\mu I=RQ$ is the last entry of $R$ times the last row of $Q$. Both can be computed from the last column of $Q$, and that one is nearly a unit vector if $w$ is small.
+
+  *The argument*
+
+  Let $M=A-\mu I=\begin{pmatrix}C&v\\w^*&0\end{pmatrix}=QR$. Let $\varrho$ be the last diagonal entry of $R$. Let $\binom x\gamma$ be the last column of $Q$ and $(y^*,\gamma)$ the last row, with $x,y\in\mathbb C^{n-1}$ and $\gamma\in\mathbb C$.
+
+  *Step 1.* Part (a) holds. Rows and columns of a unitary matrix have length $1$, so $\|x\|^2=1-|\gamma|^2=\|y\|^2$. From $Q^*M=R$ the last row is
+  $$x^*C+\overline\gamma\,w^*=0,\qquad x^*v=\varrho.$$
+  As $C$ is invertible, $x^*=-\overline\gamma\,w^*C^{-1}$, and so $\|x\|\le\|C^{-1}\|\,\|w\|$. The second equation gives $|\varrho|\le\|x\|\,\|v\|$. As $R$ is upper triangular, the last row of $RQ=A_+-\mu I$ is $\varrho\,(y^*,\gamma)$. So
+  $$\|w_+\|=|\varrho|\,\|y\|\le\|x\|^2\|v\|\le\|C^{-1}\|^2\|v\|\,\|w\|^2,\qquad|\mu_+-\mu|=|\varrho\gamma|\le\|C^{-1}\|\,\|v\|\,\|w\|.$$
+
+  For the rest let $A$ be Hermitian. Then $v=w$, all matrices in the process are Hermitian, and $\|C^{-1}\|=\frac1\delta$.
+
+  *Step 2.* Let $\varepsilon=\|w\|$ and $q=\frac\varepsilon\delta\le\frac13$. Then the smallest distance $\delta_+$ of $\mu_+$ from an eigenvalue of $B_+$ satisfies $\delta_+\ge\delta\,(1-q-q^2-q^3)$. By Step 1 $\varepsilon_+=\|w_+\|\le\delta q^3$ and $\eta=\mu_+-\mu$ satisfies $|\eta|\le\delta q^2$. A Hermitian matrix $\begin{pmatrix}0&w\\w^*&0\end{pmatrix}$ has the norm $\|w\|$. So by [[lin.inequalities.weyl]] (c) the eigenvalues of $M$, in order, differ by at most $\varepsilon$ from those of the matrix with the blocks $C$ and $0$. The latter has the eigenvalue $0$, and the absolute values of its other eigenvalues are at least $\delta$. So one eigenvalue $\theta$ of $M$ satisfies $|\theta|\le\varepsilon$, and the absolute values of the other ones are at least $\delta-\varepsilon\ge\frac23\delta$. The matrix $A_+-\mu I=Q^*MQ$ has the same eigenvalues. Again by [[lin.inequalities.weyl]] they differ in order by at most $\varepsilon_+$ from those of the matrix with the blocks $B_+-\mu I$ and $\eta$. The eigenvalue of $M$ that corresponds to $\eta$ in this order has an absolute value of at most $|\eta|+\varepsilon_+\le\delta(q^2+q^3)\le\frac4{27}\delta<\frac23\delta$. So it is $\theta$. Hence all eigenvalues of $B_+-\mu I$ correspond to the others, and their absolute values are at least $\delta-\varepsilon-\varepsilon_+$. The eigenvalues of $B_+-\mu_+I$ are smaller by $\eta$, and their absolute values are at least $\delta-\varepsilon-\varepsilon_+-|\eta|$.
+
+  *Step 3.* Let $\varepsilon_k=\|w_k\|$, let $\delta_k$ be the distance for the matrix after $k$ steps, with $\delta_0=\delta$, and $q_k=\frac{\varepsilon_k}{\delta_k}$. Then for all $k$ we have $q_k\le\frac13$, $\varepsilon_{k+1}\le q_k^2\varepsilon_k\le\frac19\varepsilon_k$ and $\delta_k\ge\frac\delta3$. Suppose $q_k\le\frac13$ and $\delta_k>0$. By Step 1 $\varepsilon_{k+1}\le q_k^2\varepsilon_k$. We have $1-q_k-q_k^2-q_k^3\ge1-\frac{13}9q_k\ge\frac{14}{27}$. So by Step 2 $\delta_{k+1}>0$ and
+  $$q_{k+1}\le\frac{27}{14}\,q_k^3\le\frac{27}{14}\cdot\frac19\,q_k=\frac3{14}\,q_k.$$
+  So $q_k\le\frac13\bigl(\frac3{14}\bigr)^k$ for all $k$, by induction. The sum of all $q_k$ is at most $\frac13\cdot\frac{14}{11}=\frac{14}{33}$. For numbers $s_i\in[0,1]$ we have $\prod(1-s_i)\ge1-\sum s_i$. Hence
+  $$\frac{\delta_k}\delta\ge\prod_{i<k}\bigl(1-\tfrac{13}9q_i\bigr)\ge1-\frac{13}9\cdot\frac{14}{33}=\frac{115}{297}>\frac13.$$
+
+  *Step 4.* Part (b) holds. By Step 3 $\varepsilon_{k+1}\le\frac{\varepsilon_k^3}{\delta_k^2}\le\frac{9\varepsilon_k^3}{\delta^2}$ and $\varepsilon_{k+1}\le\frac19\varepsilon_k$. By Step 1 $|\mu_{i+1}-\mu_i|\le\frac{\varepsilon_i^2}{\delta_i}\le\frac{3\varepsilon_i^2}\delta$. The sum over $i\ge k$ is at most $\frac{3\varepsilon_k^2}\delta\cdot\frac1{1-1/81}<\frac{4\varepsilon_k^2}\delta$ if $\varepsilon_k>0$, and $0$ otherwise. So the $\mu_k$ converge to a number $\lambda$ with the bound in the claim. By [[lin.inequalities.weyl]] $\mu_k$ has a distance of at most $\varepsilon_k$ from some eigenvalue of the matrix after $k$ steps, and so of $A$. As $\varepsilon_k\to0$ and $A$ has only finitely many eigenvalues, $\lambda$ is one of them. $\blacksquare$
+
+  *Remarks*
+
+  When $w_k$ is $0$ up to rounding, the last row and column are left out, and one goes on with the matrix $B_k$, which is smaller by one. In (a) nothing is assumed about symmetry. There the bound contains $\|w\|^2$ and not $\|w\|^3$, since $v$ need not be small. That something like the condition in (b) is needed is shown by [[lin.numeric.false-shift]].
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+proves: lin.numeric.shifted-qr
+requires:
+- atom: lin.inequalities.weyl
+  capability: apply
+  reason: Bound the change of the eigenvalues when the small entries are left out.
+- atom: lin.svd.norm
+  capability: read
+  reason: Use the operator norm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: One step
+  output: Part (a) holds.
+- id: s2
+  title: The gap stays
+  output: The smallest distance $\delta_+$ of $\mu_+$ from an eigenvalue of $B_+$ satisfies $\delta_+\ge\delta\,(1-q-q^2-q^3)$
+    with $q=\frac{\|w\|}\delta$.
+  after:
+  - s1
+- id: s3
+  title: All steps
+  output: For all $k$ we have $q_k\le\frac13$, $\varepsilon_{k+1}\le q_k^2\varepsilon_k\le\frac19\varepsilon_k$ and $\delta_k\ge\frac\delta3$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Three times as many digits
+  output: Part (b) holds.
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $C$ is invertible, in (a).
+  used_in:
+  - s1
+- hypothesis: $A$ is Hermitian, in (b).
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: $\|w\|\le\frac\delta3$, in (b).
+  used_in:
+  - s2
+  - s3

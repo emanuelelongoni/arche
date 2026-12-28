@@ -1,0 +1,144 @@
+id: ana.potential.small-set.proof
+kind: proof
+cluster: ana-potential
+status: draft
+title: A potential that is large on the set and small elsewhere
+gist: 'Thicken the set a little: the potential of its equilibrium measure is enormous on the set and stays bounded elsewhere,
+  so it crushes every difference.'
+body: |-
+  *The idea*
+
+  Near one point the function $\ln\frac1{|x|}$ is greater than every bounded function, and a small multiple of it is enough to dominate a difference. For a set of capacity $0$ we look for functions that do the same. The equilibrium measures of slightly thicker sets have such potentials, since their energy tends to infinity.
+
+  *The argument*
+
+  For a finite measure $\nu$ on a compact set let $p_\nu(x)=\int\ln\frac1{|x-y|}\,d\nu(y)$ for $x\in\mathbb R^2$.
+
+  *Step 1.* The function $-p_\nu$ is subharmonic in $\mathbb R^2$, and $p_\nu$ is harmonic outside of the compact set. The functions $\int\min\bigl(M,\ln\frac1{|x-y|}\bigr)d\nu(y)$ are continuous in $x$ and increase to $p_\nu$ for $M\to\infty$. So $p_\nu>c$ holds in a neighbourhood of each point where it is true, and $-p_\nu$ is upper semicontinuous. By [[x.ana.potential.disc.solution]], for $0<s$ the mean of $x\mapsto\ln\frac1{|x-y|}$ over the circle $|x-z|=s$ is $\ln\frac1s$ if $|z-y|\le s$. If $|z-y|>s$ it is $\ln\frac1{|z-y|}$ by [[ana.pde.mean-value]], because the function is harmonic for $x\ne y$. In both cases it is at most $\ln\frac1{|z-y|}$. The same holds for the mean over a disc with the centre $z$. Integrate over $y$. The kernel is bounded from below for $x$ in a bounded set, so the integrals may be exchanged. The mean of $p_\nu$ over each disc with the centre $z$ is at most $p_\nu(z)$. Outside of the compact set one may differentiate under the integral.
+
+  *Step 2.* Let $K\subset\mathbb R^2$ be compact and not empty, let $\operatorname{cap}K=0$, and let $K_n$ be the set of all points at a distance at most $\frac1n$ from $K$. Then $K_n$ has an equilibrium measure $\mu_n$, and its energy $V_n$ tends to $\infty$. The set $K_n$ contains a disc, so $\operatorname{cap}K_n>0$ by [[x.ana.potential.disc]], and [[ana.potential.capacity]] gives $\mu_n$. As $K_{n+1}\subseteq K_n$, the numbers $V_n$ increase. Suppose that they are bounded. By [[ana.measure.weak-limit]] on $K_1$ a subsequence of the $\mu_n$ converges weakly to a probability measure $\mu$, and $\mu(K_n)=1$ for all $n$. So $\mu(K)=1$, because $K$ is the intersection of the $K_n$. By the first step of the proof [[ana.potential.capacity.proof]] $I(\mu)\le\lim V_n<\infty$. This contradicts $\operatorname{cap}K=0$.
+
+  *Step 3.* With the notation of Step 2 we have $p_{\mu_n}(z)\ge V_n$ for every $z$ at a distance less than $\frac1n$ from $K$. Let $\nu$ be a probability measure on $K_n$ with finite energy. For $0<s<1$ the measure $(1-s)\mu_n+s\nu$ has at least the energy $V_n$:
+  $$(1-s)^2V_n+2s(1-s)I(\mu_n,\nu)+s^2I(\nu)\ge V_n,$$
+  where $I(\mu_n,\nu)$ is finite by [[ana.potential.energy]]. Subtract $V_n$, divide by $2s$ and let $s\to0$. This gives $\int p_{\mu_n}d\nu=I(\mu_n,\nu)\ge V_n$. Now let $\nu$ be the even distribution on a small closed disc in $K_n$ with the centre $z$. It has a bounded density, and so it has finite energy. The mean of $p_{\mu_n}$ over this disc is at least $V_n$, and by Step 1 it is at most $p_{\mu_n}(z)$.
+
+  *Step 4.* Under the conditions of (a) let $|u|\le A$, and let $B$ be an open disc with the radius $r$, the centre in $E$ and $\overline B\subseteq U$, whose circle $C$ does not meet $E$. Then there is a harmonic function $w$ in $B$ with $w=u$ in $B\setminus E$. By [[ana.pde.poisson-ball]] there is a continuous function $w$ on $\overline B$ that is harmonic in $B$ and equal to $u$ on $C$. By [[ana.pde.maximum]] $|w|\le A$. The set $K=E\cap\overline B=E\cap B$ is compact and not empty, and $\operatorname{cap}K=0$. Take $K_n,\mu_n,V_n$ from Step 2, for $n$ so large that $K_n\subset B$. For $x\in\overline B$ and $y\in K_n$ we have $|x-y|<2r$, so $p_{\mu_n}(x)\ge c$ on $\overline B$ with $c=\ln\frac1{2r}$. For large $n$ we have $V_n>c$, and
+  $$q_n=\frac{p_{\mu_n}-c}{V_n-c}\ge0\text{ on }\overline B,\qquad q_n\ge1\text{ near }K$$
+  by Step 3. The function $u-w$ is harmonic in $B\setminus K$, and $|u-w|\le2A$. So $d=u-w-2Aq_n$ is subharmonic in $B\setminus K$ by Step 1. Near $K$ it is at most $0$. Near each point of $C$ it is at most $\varepsilon$, for every $\varepsilon>0$, since $u-w$ tends to $0$ there. By [[ana.potential.maximum]] (b) $d\le0$. So $u-w\le2Aq_n$ in $B\setminus K$. Fix $x\in B\setminus K$, and let $n>\frac2{\operatorname{dist}(x,K)}$. Then $K_n$ has a distance of at least $\frac12\operatorname{dist}(x,K)$ from $x$, and $p_{\mu_n}(x)\le\ln\frac2{\operatorname{dist}(x,K)}$. This bound does not depend on $n$. As $V_n\to\infty$, we have $q_n(x)\to0$, and $u(x)\le w(x)$. The same argument for $-u$ and $-w$ gives $u(x)\ge w(x)$.
+
+  *Step 5.* Part (a) holds. Let $a\in E$, and let $r_0>0$ be such that the closed disc with the centre $a$ and the radius $r_0$ lies in $U$. Its intersection with $E$ is compact and has the capacity $0$. So by [[ana.potential.shrink]] (b) there is $r\in(0,r_0)$ for which the circle $|x-a|=r$ does not meet $E$, and Step 4 applies to the disc $B(a,r)$. The compact subsets of $E$ have area $0$, also by [[ana.potential.shrink]] (b), so $U\setminus E$ meets every disc in $U$. Two continuous functions on an open subset $W$ of $U$ that agree on $W\setminus E$ are therefore equal. So the functions of Step 4 for different discs agree wherever both are defined. Together with $u$ they form one harmonic function in $U$, and there is no other one.
+
+  *Step 6.* Under the conditions of (b) there is a finite measure $\nu\ne0$ on $K$ for which $p_\nu$ is bounded in $U$. Let $\mu$ be the equilibrium measure of $K$. As $\int p_\mu\,d\mu=I(\mu)<\infty$, there is $A>0$ such that the set $K'$ of the $x\in K$ with $p_\mu(x)\le A$ has $\mu(K')>0$. It is compact, because $-p_\mu$ is upper semicontinuous. Let $\nu(F)=\mu(F\cap K')$. Let $D\ge1$ be greater than all distances of two points of $U$. For $x\in K'$
+  $$p_\nu(x)=p_\mu(x)-\int_{K\setminus K'}\ln\frac1{|x-y|}\,d\mu(y)\le A+\ln D.$$
+  Now let $z\in U$, and let $z'$ be a point of $K'$ nearest to $z$. For $y\in K'$ we have $|z'-y|\le|z'-z|+|z-y|\le2|z-y|$. So $p_\nu(z)\le\ln2+p_\nu(z')\le\ln2+A+\ln D$. And $p_\nu(z)\ge-\ln D$.
+
+  *Step 7.* Part (b) holds. With $\nu$ from Step 6 the function $p_\nu$ is bounded and harmonic in $U\setminus K$. Suppose that $h$ is harmonic in $U$ and equal to $p_\nu$ in $U\setminus K$. Choose $\chi\in\mathcal D(U)$ that is $1$ near $K$. Then $\Delta\chi=0$ near $K$, and so $\int(p_\nu-h)\,\Delta\chi\,d\lambda=0$. By integration by parts $\int h\,\Delta\chi\,d\lambda=0$. On the other hand [[ana.distributions.fundamental]] (c) says $\int\ln|x-y|\,\Delta\chi(x)\,d\lambda(x)=2\pi\chi(y)$ for every $y$. So
+  $$\int p_\nu\,\Delta\chi\,d\lambda=-2\pi\int\chi\,d\nu=-2\pi\,\nu(K)\ne0.$$
+  This is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+proves: ana.potential.small-set
+techniques:
+- atom: tech.compare-with-a-known-one
+  citation: The unknown difference of two solutions is put below a small multiple of a potential that is enormous near
+    the set and bounded elsewhere.
+  distance: 1
+  span:
+  - s4
+- atom: tech.agree-on-overlaps-and-glue
+  citation: The solutions in single discs agree where the discs overlap, because the set has area zero, and so they form
+    one function.
+  distance: 1
+  span:
+  - s5
+requires:
+- atom: ana.potential.capacity
+  capability: apply
+  reason: Take equilibrium measures.
+- atom: ana.potential.capacity.proof
+  capability: apply
+  reason: The energy can only drop in a weak limit.
+- atom: ana.potential.energy
+  capability: apply
+  reason: Two finite energies give a finite mutual energy.
+- atom: ana.potential.maximum
+  capability: apply
+  reason: Compare a subharmonic function with its border values.
+- atom: ana.potential.shrink
+  capability: apply
+  reason: Find circles that miss the set.
+- atom: x.ana.potential.disc.solution
+  capability: apply
+  reason: Compute means of the logarithm over circles.
+- atom: ana.measure.weak-limit
+  capability: apply
+  reason: Find a limit of the equilibrium measures.
+- atom: ana.pde.poisson-ball
+  capability: apply
+  reason: Solve the problem in a disc without the set.
+- atom: ana.distributions.fundamental
+  capability: apply
+  reason: The Laplacian of the logarithm is a point charge.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Potentials
+  output: The function $-p_\nu$ is subharmonic in $\mathbb R^2$, and $p_\nu$ is harmonic outside of the compact set.
+- id: s2
+  title: Thicker sets
+  output: If $\operatorname{cap}K=0$, the least energies $V_n$ of the sets $K_n$ of all points at a distance at most
+    $\frac1n$ from $K$ tend to $\infty$.
+- id: s3
+  title: Large on the set
+  output: We have $p_{\mu_n}(z)\ge V_n$ for every $z$ at a distance less than $\frac1n$ from $K$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: One disc
+  output: If a disc $B$ with $\overline B\subseteq U$ has its centre in $E$ and its circle misses $E$, there is a harmonic
+    function in $B$ that agrees with $u$ in $B\setminus E$.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  title: All discs together
+  output: Part (a) holds.
+  after:
+  - s4
+- id: s6
+  title: A bounded potential
+  output: Under the conditions of (b) there is a finite measure $\nu\ne0$ on $K$ for which $p_\nu$ is bounded in $U$.
+  after:
+  - s1
+- id: s7
+  title: It cannot be continued
+  output: Part (b) holds.
+  after:
+  - s1
+  - s6
+hypotheses:
+- hypothesis: Every nonempty compact subset of $E$ has the capacity $0$, in (a).
+  used_in:
+  - s4
+  - s5
+- hypothesis: $u$ is bounded, in (a).
+  used_in:
+  - s4
+- hypothesis: $E$ is closed in $U$.
+  used_in:
+  - s4
+  - s5
+- hypothesis: $\operatorname{cap}K>0$, in (b).
+  used_in:
+  - s6
+- hypothesis: $U$ is bounded, in (b).
+  used_in:
+  - s6

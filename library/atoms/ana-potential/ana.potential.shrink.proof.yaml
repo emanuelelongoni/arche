@@ -1,0 +1,85 @@
+id: ana.potential.shrink.proof
+kind: proof
+cluster: ana-potential
+status: draft
+title: Carry the charge back
+gist: A charge on the image is carried back to the set, and there its parts are farther apart.
+body: |-
+  *The idea*
+
+  If the points of $K$ are moved closer together, charges on them have more energy. So a charge on $\varphi(K)$ should be compared with a charge on $K$ that $\varphi$ carries to it. Many points of $K$ may have the same image, and we have to choose. We choose for small pieces and take a limit.
+
+  *The argument*
+
+  Let $K'=\varphi(K)$, which is compact. We may assume $\operatorname{cap}K'>0$. Let $m$ be a probability measure on $K'$ with the energy $I(m)=V(K')<\infty$, by [[ana.potential.capacity]] (a).
+
+  *Step 1.* There is a probability measure $\mu$ on $K$ with $\int f(\varphi(x))\,d\mu(x)=\int f\,dm$ for all continuous $f:K'\to\mathbb R$. For $N\ge1$ divide $K'$ into finitely many disjoint nonempty Borel sets $E_1,\ldots,E_s$ of diameter at most $\frac1N$. Choose $x_i\in K$ with $\varphi(x_i)\in E_i$, and let $\mu_N$ have the mass $m(E_i)$ at $x_i$. By [[ana.measure.weak-limit]] a subsequence of the $\mu_N$ converges weakly to a probability measure $\mu$ on $K$. Let $f:K'\to\mathbb R$ be continuous. Then $\int f(\varphi)\,d\mu_N=\sum_if(\varphi(x_i))m(E_i)$ differs from $\int f\,dm$ by at most the largest value of $|f(y)-f(z)|$ for $|y-z|\le\frac1N$. This tends to $0$. As $f\circ\varphi$ is continuous on $K$, the claim follows.
+
+  *Step 2.* Part (a) holds. For $M>0$ let $k_M(y,z)=\min\bigl(M,\ln\frac1{|y-z|}\bigr)$. By [[top.compact.stone-weierstrass]] this continuous function on $K'\times K'$ is a uniform limit of sums of products $f(y)g(z)$ with continuous $f$ and $g$. For such products Step 1 gives the equation in
+  $$\iint k_M(x,y)\,d\mu(x)\,d\mu(y)\le\iint k_M(\varphi(x),\varphi(y))\,d\mu(x)\,d\mu(y)=\iint k_M\,dm\,dm\le I(m),$$
+  and it passes to uniform limits. The first inequality holds because $|\varphi(x)-\varphi(y)|\le|x-y|$. For $M\to\infty$ the left side increases to $I(\mu)$ by [[ana.measure.monotone]]. So $V(K)\le I(\mu)\le I(m)=V(K')$.
+
+  *Step 3.* Part (b) holds. Let $S$ be the set of the numbers $|x-a|$ with $x\in K$, and $\varphi(x)=(|x-a|,0)$. This map satisfies the condition in (a), so the compact set $S\times\{0\}$ has the capacity $0$. Suppose that $S$ has a positive length $\ell$. Spread the mass $1$ evenly over it, with the density $\frac1\ell$. The energy is
+  $$\frac1{\ell^2}\int_S\int_S\ln\frac1{|s-t|}\,ds\,dt\le\frac1{\ell^2}\int_S\int_{-1}^1\ln\frac1{|r|}\,dr\,dt=\frac2\ell<\infty,$$
+  because the logarithm is at most $0$ for $|s-t|\ge1$. This contradicts $\operatorname{cap}(S\times\{0\})=0$. So $S$ has length $0$. The set $K$ lies in the set of the $x$ with $|x-a|\in S$, whose area is $\int_S2\pi r\,dr=0$ by [[ana.lebesgue.polar]]. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+proves: ana.potential.shrink
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: The charge is carried back piece by piece, with smaller and smaller pieces, and a limit of these charges
+    lies exactly over the given one.
+  distance: 2
+  span:
+  - s1
+requires:
+- atom: ana.potential.capacity
+  capability: apply
+  reason: Take the measure of least energy on the image.
+- atom: ana.measure.weak-limit
+  capability: apply
+  reason: Find a limit of the charges that are carried back.
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Approximate a function of two points by sums of products.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Let the bound of the cut kernel go to infinity.
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Compute an area by circles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A charge that lies over the given one
+  output: There is a probability measure $\mu$ on $K$ with $\int f(\varphi(x))\,d\mu(x)=\int f\,dm$ for all continuous
+    $f:K'\to\mathbb R$.
+- id: s2
+  title: Compare the energies
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: Shadows
+  output: Part (b) holds.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ is compact.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $|\varphi(x)-\varphi(y)|\le|x-y|$ for all $x,y\in K$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $\operatorname{cap}K=0$ in (b).
+  used_in:
+  - s3

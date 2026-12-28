@@ -1,0 +1,42 @@
+id: lin.numeric.shifted-qr
+kind: statement
+cluster: lin-numeric
+status: draft
+title: The QR method with a shift
+gist: 'If the last diagonal entry is subtracted before each step, the last row becomes diagonal with enormous speed:
+  near the end the number of right digits triples in each step.'
+body: |-
+  Let $n\ge2$, and let $A$ be a complex $n$ by $n$ matrix with the last diagonal entry $\mu$. A *step with the shift $\mu$* is
+  $$A-\mu I=QR,\qquad A_+=RQ+\mu I$$
+  with a unitary $Q$ and an upper triangular $R$. We write
+  $$A=\begin{pmatrix}B&v\\w^*&\mu\end{pmatrix},\qquad A_+=\begin{pmatrix}B_+&v_+\\w_+^*&\mu_+\end{pmatrix}$$
+  with columns $v,w,v_+,w_+\in\mathbb C^{n-1}$, and use the Euclidean norm and the operator norm. We have $A_+=Q^*AQ$, so $A_+$ has the same eigenvalues as $A$.
+
+  (a) If $C=B-\mu I$ is invertible, then
+  $$\|w_+\|\le\|C^{-1}\|^2\,\|v\|\,\|w\|^2,\qquad|\mu_+-\mu|\le\|C^{-1}\|\,\|v\|\,\|w\|.$$
+
+  (b) Let $A$ be Hermitian, let $\delta>0$ be the smallest distance of $\mu$ from an eigenvalue of $B$, and let $\|w\|\le\frac\delta3$. Repeat the step with the new last diagonal entry as the shift each time, and let $w_k$ and $\mu_k$ belong to the matrix after $k$ steps, with $w_0=w$ and $\mu_0=\mu$. Then for all $k\ge0$
+  $$\|w_{k+1}\|\le\frac{9\,\|w_k\|^3}{\delta^2}\quad\text{and}\quad\|w_{k+1}\|\le\tfrac19\|w_k\|.$$
+  The $\mu_k$ converge to an eigenvalue $\lambda$ of $A$, and $|\mu_k-\lambda|\le\frac{4\,\|w_k\|^2}\delta$.
+
+  *Example*
+
+  For $n=2$, $B=(1)$, $\mu=0$ and $v=w=\frac1{10}$ we have $|w_1|=\frac{w^3}{1+w^2}<0.001$. Without a shift each step multiplies the entry below the diagonal in the long run only by a fixed factor, the quotient of the two eigenvalues.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: lin.numeric.inverse-iteration
+  reason: There too a number close to an eigenvalue is subtracted, and this makes the convergence fast.
+requires:
+- atom: lin.further.qr
+  capability: read
+  reason: Know the repeated factorisation without shifts.
+- atom: lin.svd.norm
+  capability: read
+  reason: Know the operator norm.
+parts:
+- id: example
+  title: Example

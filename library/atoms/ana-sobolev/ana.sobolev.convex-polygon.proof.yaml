@@ -1,0 +1,119 @@
+id: ana.sobolev.convex-polygon.proof
+kind: proof
+cluster: ana-sobolev
+status: draft
+title: Open each corner to a half-plane
+gist: A power map opens a corner to a straight angle, where a reflection helps. Then an integration by parts leaves nothing
+  at the border.
+body: |-
+  *The idea*
+
+  For a load that is $0$ near the border, $u$ is harmonic there. At a straight side it can be continued by reflection. A corner with the angle $\omega$ is opened by the map $z\mapsto z^{\pi/\omega}$ to a straight side. This shows that $u$ behaves near the corner at worst like $|z|^{\pi/\omega}$, and for $\omega<\pi$ the exponent is greater than $1$. That is just enough for an integration by parts without anything left over.
+
+  *The argument*
+
+  Let first $F\in\mathcal D(U)$, except in the last step. By [[ana.sobolev.many-derivatives]] (b) $u$ is smooth in $U$. We write $u_x,u_{xy}$ and so on for the derivatives.
+
+  *Step 1.* Each point $a$ of a side that is not a vertex has an open disc $B$ around it such that $u$ on $B\cap U$ is the restriction of a smooth function on $B$, and $u=0$ on this side. Choose $B$ so small that it meets no other side and that $F=0$ in $B\cap U$. Let $s$ be the reflection in the line through the side. Let $\tilde u=u$ in $B\cap U$ and $\tilde u(z)=-u(sz)$ in the other half of $B$. By the definition of $H^1_0(U)$ there are $\varphi_j\in\mathcal D(U)$ with $\varphi_j\to u$ in $H^1(U)$. The functions $\tilde\varphi_j$, made in the same way, are smooth in $B$, because $\varphi_j$ is $0$ near the side. They form a Cauchy sequence in $H^1(B)$. So $\tilde u\in H^1(B)$. Let $\psi\in\mathcal D(B)$. By the substitution $z\mapsto sz$ in one half
+  $$\int_B\nabla\tilde u\cdot\nabla\psi\,d\lambda=\int_{B\cap U}\nabla u\cdot\nabla\eta\,d\lambda,\qquad\eta(z)=\psi(z)-\psi(sz).$$
+  The function $\eta$ is $0$ on the side and near the circle. Extended by $0$ to $U$ it lies in $H^1_0(U)$: the functions $\operatorname{sgn}(\eta)\max(|\eta|-\varepsilon,0)$ satisfy a Lipschitz condition, are $0$ outside of a compact subset of $B\cap U$, and tend to $\eta$ in $H^1$ for $\varepsilon\to0$, and local means make them smooth as in [[ana.sobolev.weak.proof]]. So the integral is $\int_{B\cap U}F\eta\,d\lambda=0$ by [[ana.sobolev.dirichlet]]. Hence $\Delta\tilde u=0$ as a distribution, and by [[ana.pde.weyl-lemma]] $\tilde u$ agrees almost everywhere with a harmonic function on $B$. This function changes its sign under $s$, so it is $0$ on the side.
+
+  *Step 2.* Let a vertex be at $0$, with the angle $\omega$ of the polygon there, and let $\alpha=\frac\pi\omega>1$. Then there are numbers $C,\varrho>0$ with $|\nabla u(z)|\le C|z|^{\alpha-1}$, and all second derivatives of $u$ are at most $C|z|^{\alpha-2}$, for $z\in U$ with $|z|<\varrho$. We identify $\mathbb R^2$ with $\mathbb C$ and turn the polygon such that near $0$ it is the sector $0<\arg z<\omega$. Choose $\varrho_0$ such that the points of $U$ with $|z|<\varrho_0$ form exactly this sector up to the radius $\varrho_0$, and $F=0$ there. The map $z\mapsto\zeta=z^\alpha$ carries it to the half-disc $|\zeta|<\varrho_1=\varrho_0^\alpha$, $\operatorname{Im}\zeta>0$. Let $w(\zeta)=u(\zeta^{1/\alpha})$. This function is harmonic in the half-disc, because it is a harmonic function after a holomorphic one. By Step 1 it extends continuously by $0$ to the points $\zeta\ne0$ of the diameter. A holomorphic change of the variable does not change the integral of the square of the gradient, so
+  $$\int|\nabla w|^2d\lambda=\int|\nabla u|^2d\lambda<\infty$$
+  over the half-disc and the sector. By [[ana.potential.reflection]] $w$ becomes a harmonic function in the whole disc without the point $0$ if we put $w(\overline\zeta)=-w(\zeta)$. The function $\gamma=w_\xi-iw_\eta$ of $\zeta=\xi+i\eta$ is holomorphic there and square integrable. In its Laurent series $\sum a_k\zeta^k$ we have $\int|\gamma|^2d\lambda=2\pi\sum_k|a_k|^2\int_0^{\varrho_1}r^{2k+1}dr$, and for $k\le-1$ the integral is infinite. So $a_k=0$ for $k<0$, and $\gamma$ is holomorphic in the whole disc. Let $\Phi$ be a primitive of it. The gradient of $w-\operatorname{Re}\Phi$ is $0$, so after a constant is added to $\Phi$ we have $w=\operatorname{Re}\Phi$. Hence $u(z)=\operatorname{Re}\Phi(z^\alpha)$ in the sector. The derivatives of $\Phi$ are bounded for $|\zeta|\le\frac{\varrho_1}2$. So the first derivative $\alpha z^{\alpha-1}\Phi'(z^\alpha)$ of $\Phi(z^\alpha)$ is at most a constant times $|z|^{\alpha-1}$, and the second one,
+  $$\alpha(\alpha-1)z^{\alpha-2}\Phi'(z^\alpha)+\alpha^2z^{2\alpha-2}\Phi''(z^\alpha),$$
+  at most a constant times $|z|^{\alpha-2}$. This gives the bounds.
+
+  *Step 3.* The second derivatives of $u$ are square integrable over $U$, and $\int_U(u_{xx}u_{yy}-u_{xy}^2)\,d\lambda=0$. By Steps 1 and 2 they are bounded away from the vertices, and near a vertex the integral of $|z|^{2\alpha-4}$ is finite, since $2\alpha-4>-2$. For small $\varepsilon>0$ let $U_\varepsilon$ be $U$ without the closed discs with the radius $\varepsilon$ around the vertices. On its closure $u$ is smooth. We have
+  $$u_{xx}u_{yy}-u_{xy}^2=\frac\partial{\partial x}(u_xu_{yy})-\frac\partial{\partial y}(u_xu_{xy}).$$
+  So the integral over $U_\varepsilon$ is the integral of $u_xu_{yy}\nu_1-u_xu_{xy}\nu_2$ over the border, where $\nu=(\nu_1,\nu_2)$ is the unit normal that points outwards. This is Green's theorem for a region that is bounded by segments and arcs. On an arc around a vertex the integrand is at most a constant times $\varepsilon^{2\alpha-3}$, and the length of the arc is at most $\pi\varepsilon$. As $\alpha>1$, these parts tend to $0$. On a side let $\kappa=(\kappa_1,\kappa_2)=(-\nu_2,\nu_1)$ be the direction of the side. Then the integrand is $u_x\cdot(\kappa_2u_{yy}+\kappa_1u_{xy})$, and the bracket is the derivative of $u_y$ along the side. As $u=0$ on the side, $\nabla u=g\,\nu$ with a function $g$ on the side. So $u_x=g\kappa_2$ and $u_y=-g\kappa_1$, and the integrand is $-\kappa_1\kappa_2\,g\,g'=-\frac12\kappa_1\kappa_2(g^2)'$, with the derivative along the side. Its integral is $-\frac12\kappa_1\kappa_2$ times the difference of the values of $g^2$ at the two ends, and these are at most a constant times $\varepsilon^{2\alpha-2}$. So they tend to $0$ too.
+
+  *Step 4.* The theorem holds for $F\in\mathcal D(U)$. In $U$ the derivatives of the smooth function $u$ are its weak derivatives. So $u\in H^2(U)$ by Step 3, and
+  $$\int_U(u_{xx}^2+2u_{xy}^2+u_{yy}^2)=\int_U(u_{xx}+u_{yy})^2-2\int_U(u_{xx}u_{yy}-u_{xy}^2)=\int_UF^2.$$
+
+  *Step 5.* The theorem holds for all $F\in L^2(U)$. Choose $F_j\in\mathcal D(U)$ with $F_j\to F$ in $L^2(U)$, and let $u_j$ be the weak solutions. The function $u_j-u$ is the weak solution for $F_j-F$. With $v=u_j-u$ in the equation of [[ana.sobolev.dirichlet]] and the inequality $\|v\|_2\le d\|\nabla v\|_2$ of [[ana.sobolev.poincare]] we get $\|\nabla(u_j-u)\|_2\le d\,\|F_j-F\|_2$. So $u_j\to u$ in $H^1(U)$. By Step 4 for $F_j-F_i$ the second derivatives of the $u_j$ form Cauchy sequences in $L^2(U)$. Their limits are the weak second derivatives of $u$, since the definition of these derivatives passes to the limit. The equation passes to the limit as well. $\blacksquare$
+
+  *Remarks*
+
+  That the polygon is convex was used in $\alpha>1$ only. At a corner with an angle greater than $\pi$ the exponent $\alpha$ is less than $1$, and then $|z|^{2\alpha-4}$ is not integrable. This is not a weakness of the proof: see [[ana.sobolev.false-every-polygon]].
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+proves: ana.sobolev.convex-polygon
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: In the coordinate $z^{\pi/\omega}$ the corner is a straight side, and there a reflection answers the question.
+  distance: 1
+  span:
+  - s2
+- atom: tech.approach-and-take-the-limit
+  citation: The equation of the two integrals holds for smooth loads that vanish near the border, and it passes to the
+    limit.
+  distance: 2
+  span:
+  - s5
+requires:
+- atom: ana.sobolev.dirichlet
+  capability: apply
+  reason: Use the weak form of the equation with a reflected test function.
+- atom: ana.sobolev.many-derivatives
+  capability: apply
+  reason: The solution for a smooth load is smooth inside.
+- atom: ana.sobolev.poincare
+  capability: apply
+  reason: The solution depends continuously on the load.
+- atom: ana.sobolev.weak.proof
+  capability: read
+  reason: Make functions smooth by local means.
+- atom: ana.pde.weyl-lemma
+  capability: apply
+  reason: A weakly harmonic function is harmonic.
+- atom: ana.potential.reflection
+  capability: apply
+  reason: Continue a harmonic function across a segment on which it is zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: A straight side
+  output: Near a point of a side that is not a vertex $u$ is the restriction of a smooth function, and $u=0$ on the side.
+- id: s2
+  title: A corner
+  output: Near a vertex with the angle $\omega$ the gradient of $u$ is at most a constant times $|z|^{\alpha-1}$ and
+    the second derivatives at most a constant times $|z|^{\alpha-2}$, with $\alpha=\frac\pi\omega>1$.
+  after:
+  - s1
+- id: s3
+  title: Nothing remains at the border
+  output: The second derivatives of $u$ are square integrable over $U$, and $\int_U(u_{xx}u_{yy}-u_{xy}^2)\,d\lambda=0$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Smooth loads
+  output: The theorem holds for $F\in\mathcal D(U)$.
+  after:
+  - s3
+- id: s5
+  title: All loads
+  output: The theorem holds for all $F\in L^2(U)$.
+  after:
+  - s4
+hypotheses:
+- hypothesis: All angles of the polygon are less than $\pi$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The border of $U$ consists of finitely many segments.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $F\in L^2(U)$.
+  used_in:
+  - s5

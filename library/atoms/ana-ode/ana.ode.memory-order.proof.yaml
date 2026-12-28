@@ -1,0 +1,100 @@
+id: ana.ode.memory-order.proof
+kind: proof
+cluster: ana-ode
+status: draft
+title: Turn the disc into a half-plane
+gist: In a new variable stability says that certain coefficients are not negative, and the order asks that a sum of terms
+  with one sign be zero.
+body: |-
+  *The idea*
+
+  The order compares $\varrho(w)$ with the logarithm near $w=1$, and stability speaks of the unit circle. Both become simple in the variable $z$ with $w=\frac{1+z}{1-z}$, which carries the disc $|w|<1$ to the half-plane $\operatorname{Re}z<0$. A real polynomial whose zeros all lie in $\operatorname{Re}z\le0$ has coefficients of one sign. The logarithm brings in numbers that are all negative but the first. So nothing can cancel.
+
+  *The argument*
+
+  Let $\sigma(w)=\sum_j\beta_jw^j$, and
+  $$R(z)=\Bigl(\frac{1-z}2\Bigr)^m\varrho\Bigl(\frac{1+z}{1-z}\Bigr)=\sum_{l=0}^ma_lz^l,\qquad S(z)=\Bigl(\frac{1-z}2\Bigr)^m\sigma\Bigl(\frac{1+z}{1-z}\Bigr)=\sum_{i=0}^mb_iz^i.$$
+  These are polynomials of degree at most $m$, since $R(z)=2^{-m}\sum_j\alpha_j(1+z)^j(1-z)^{m-j}$. For $z=1$ we read off $R(1)=\alpha_m=1$ and $S(1)=\beta_m$. Let $\ell(z)=\ln\frac{1+z}{1-z}=2\bigl(z+\frac{z^3}3+\frac{z^5}5+\cdots\bigr)$ for $|z|<1$.
+
+  *Step 1.* The rule has at least the order $p$ if and only if $\varrho(e^s)-s\,\sigma(e^s)=O(s^{p+1})$ for $s\to0$. If moreover $\varrho(1)=0$, this says that $\frac{R(z)}{\ell(z)}-S(z)=O(z^p)$ for $z\to0$. Exactness for all polynomials of degree at most $p$, all $t$ and all $h$ follows from exactness for $1,t,\ldots,t^p$ at $t=0$ with $h=1$, by a shift and a change of scale. It says $\sum_j\alpha_jj^q=q\sum_j\beta_jj^{q-1}$ for $0\le q\le p$, with $0^0=1$ and the right side $0$ for $q=0$. The difference of the two sides, divided by $q!$, is the coefficient of $s^q$ in $\varrho(e^s)-s\sigma(e^s)$. For the second claim put $e^s=\frac{1+z}{1-z}$, so $s=\ell(z)$, and $\frac sz\to2$. Multiply by $\bigl(\frac{1-z}2\bigr)^m$ and divide by $\ell(z)$.
+
+  *Step 2.* Let the rule be stable with $\varrho(1)=0$. Then $a_0=0$, $a_1>0$ and $a_l\ge0$ for all $l$. We have $a_0=R(0)=2^{-m}\varrho(1)=0$. By the chain rule $a_1=R'(0)=2^{-m}\cdot2\varrho'(1)$, and this is not $0$, because $1$ is a simple zero. If $R(z_0)=0$, then $z_0\ne1$, and $w_0=\frac{1+z_0}{1-z_0}$ is a zero of $\varrho$. So $|1+z_0|\le|1-z_0|$, which means $\operatorname{Re}z_0\le0$. Hence $R$ is a constant times a product of factors $z+a$ with $a\ge0$ and $z^2+2az+b$ with $a\ge0$, $b>0$, where the last ones belong to pairs of conjugate zeros. The coefficients of the product are not negative. As $R(1)=1$, the constant is positive.
+
+  *Step 3.* We have $\dfrac z{\ell(z)}=c_0+c_2z^2+c_4z^4+\cdots$ for small $z$ with $c_0=\frac12$ and $c_{2j}<0$ for $j\ge1$, and $c_0+c_2+\cdots+c_{2J}>0$ for each $J$. Let $d_j=\frac1{2j+1}$ and $D(x)=\sum_{j\ge0}d_jx^j$. Then $\ell(z)=2z\,D(z^2)$. Let $\frac1{D(x)}=\sum_{j\ge0}e_jx^j$, so $c_{2j}=\frac12e_j$ and $e_0=1$. The quotients $\frac{d_{j+1}}{d_j}=\frac{2j+1}{2j+3}$ increase strictly with $j$. We have $e_1=-d_1<0$. Let $k\ge1$ and $e_1,\ldots,e_k<0$. From $D\cdot\frac1D=1$ we have $\sum_{i=0}^{k+1}e_id_{k+1-i}=0$ and $\sum_{i=0}^ke_id_{k-i}=0$. Multiply the first equation by $d_k$ and the second one by $d_{k+1}$ and subtract. The terms with $i=0$ cancel, and there remains
+  $$d_kd_0\,e_{k+1}+\sum_{i=1}^ke_i\,(d_kd_{k+1-i}-d_{k+1}d_{k-i})=0.$$
+  As $\frac{d_{k+1}}{d_k}>\frac{d_{k+1-i}}{d_{k-i}}$, the brackets are negative. So the sum is positive, and $e_{k+1}<0$. By induction all $e_j$ with $j\ge1$ are negative. Now let $0<x<1$ be so small that both series converge. For all these $x$ we have $\sum_{j\ge1}|e_j|x^j=1-\frac1{D(x)}<1$. Suppose that the radius of convergence $x_0$ of $\sum e_jx^j$ is less than $1$. The partial sums of $\sum_{j\ge1}|e_j|x^j$ are bounded by $1$ for $x<x_0$ and so also for $x=x_0$. Hence the series converges for $|x|\le x_0$, and there its product with $D$ is $1$. So $D$ has no zero for complex $x$ with $|x|\le x_0$, and $\frac1D$ is holomorphic in a larger disc. This is a contradiction to the choice of $x_0$. So the inequality holds for all $x\in(0,1)$, and for $x\to1$ each partial sum of $\sum_{j\ge1}|e_j|$ is at most $1$. As all these terms are positive, each partial sum is even less than $1$.
+
+  *Step 4.* Part (a) holds. We may assume $p\ge1$. Then $\varrho(1)=0$, by exactness for $y=1$. The coefficient of $z^i$ in $\frac{R(z)}{\ell(z)}=\frac{R(z)}z\cdot\frac z{\ell(z)}$ is
+  $$r_i=\sum_{0\le2j\le i}c_{2j}\,a_{i+1-2j},$$
+  where $a_l=0$ for $l>m$. By Step 1 $r_i=b_i$ for $i<p$, with $b_i=0$ for $i>m$. Let $m$ be odd. In $r_{m+1}$ the term with $j=0$ is $c_0a_{m+2}=0$, and the others are $c_2a_m,c_4a_{m-2},\ldots,c_{m+1}a_1$. None is positive and the last one is negative. So $r_{m+1}\ne0$, and $p\le m+1$. Let $m$ be even. In $r_{m+2}$ the terms with $j=0$ and $j=1$ are $0$, and the others are $c_4a_{m-1},\ldots,c_{m+2}a_1$. Again the last one is negative and none is positive. So $r_{m+2}\ne0$, and $p\le m+2$.
+
+  *Step 5.* Part (b) holds. Suppose $p\ge m+1$. Then $b_i=r_i$ for $0\le i\le m$. So
+  $$\beta_m=S(1)=\sum_{i=0}^mr_i=\sum_{l=1}^ma_l\sum_{0\le2j\le m+1-l}c_{2j}.$$
+  By Step 3 the inner sums are positive, and by Step 2 $a_l\ge0$ and $a_1>0$. So $\beta_m>0$.
+
+  *Step 6.* Part (c) holds. Let $\varrho(w)=w^{m-1}(w-1)$. This satisfies the condition for stability. The function $\frac{\varrho(w)}{\ln w}$ is holomorphic near $w=1$. Let $\sigma$ be its Taylor polynomial at $1$ of the degree $m-1$. Then $\varrho(e^s)-s\sigma(e^s)=s\cdot O(s^m)$, and the rule is explicit and has at least the order $m$. With the Taylor polynomial of the degree $m$ one gets at least the order $m+1$. By (b) the order in the first case is exactly $m$. Now let $m$ be even. Choose different numbers $y_1,\ldots,y_{m/2-1}>0$, and let
+  $$\varrho(w)=\kappa\,(w-1)(w+1)\prod_{i=1}^{m/2-1}\bigl((w-1)^2+y_i^2(w+1)^2\bigr)$$
+  with the number $\kappa>0$ for which the coefficient of $w^m$ is $1$. The zeros are $1$, $-1$ and the $w$ with $\frac{w-1}{w+1}=\pm iy_i$. They are simple and lie on the unit circle. As $\frac{w-1}{w+1}=z$ and $\frac{1-z}2=\frac1{w+1}$, we get $R(z)=\kappa z\prod_i(z^2+y_i^2)$. This is an odd function, so $\frac{R(z)}{\ell(z)}$ is even. Let $S$ be its Taylor polynomial at $0$ of the degree $m$, and $\sigma(w)=(w+1)^mS\bigl(\frac{w-1}{w+1}\bigr)$, a polynomial of degree at most $m$. As $m$ is even and there is no term with $z^{m+1}$, we have $\frac{R(z)}{\ell(z)}-S(z)=O(z^{m+2})$. By Step 1 the rule has at least the order $m+2$. The orders $m+1$ for odd $m$ and $m+2$ for even $m$ cannot be exceeded by (a). For even $m$ the rule made from $\varrho(w)=w^{m-1}(w-1)$ has exactly the order $m+1$: here $R(z)=z\bigl(\frac{1+z}2\bigr)^{m-1}$, so $a_m>0$, and $r_{m+1}=c_2a_m+c_4a_{m-2}+\cdots+c_ma_2<0$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+proves: ana.ode.memory-order
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: In the variable $z$ with $w=\frac{1+z}{1-z}$ the unit disc is a half-plane, and stability becomes a statement
+    about the signs of coefficients.
+  distance: 1
+  span:
+  - s2
+  - s5
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The order in the new variable
+  output: If $\varrho(1)=0$, the rule has at least the order $p$ if and only if $\frac{R(z)}{\ell(z)}-S(z)=O(z^p)$.
+- id: s2
+  title: Stability in the new variable
+  output: For a stable rule with $\varrho(1)=0$ we have $a_0=0$, $a_1>0$ and $a_l\ge0$ for all $l$.
+- id: s3
+  title: The numbers from the logarithm
+  output: We have $\frac z{\ell(z)}=c_0+c_2z^2+c_4z^4+\cdots$ with $c_0=\frac12$, $c_{2j}<0$ for $j\ge1$ and positive
+    partial sums $c_0+\cdots+c_{2J}$.
+- id: s4
+  title: Nothing cancels
+  output: Part (a) holds.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  title: Explicit rules
+  output: Part (b) holds.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s6
+  title: Rules that reach the bounds
+  output: Part (c) holds.
+  after:
+  - s1
+  - s3
+  - s4
+  - s5
+hypotheses:
+- hypothesis: The rule is stable.
+  used_in:
+  - s2
+  - s4
+  - s5
+- hypothesis: $\alpha_m=1$.
+  used_in:
+  - s2
+- hypothesis: $\beta_m\le0$, in (b).
+  used_in:
+  - s5

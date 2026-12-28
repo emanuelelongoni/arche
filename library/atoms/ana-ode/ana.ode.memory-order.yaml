@@ -1,0 +1,34 @@
+id: ana.ode.memory-order
+kind: statement
+cluster: ana-ode
+status: draft
+title: How exact can a stable rule with memory be?
+gist: A rule that uses more old values can be made more exact, but if it does not enlarge errors, its order is hardly
+  greater than the number of old values.
+body: |-
+  Let $m\ge1$, and let $\alpha_0,\ldots,\alpha_m$, $\beta_0,\ldots,\beta_m$ be real numbers with $\alpha_m=1$. A *linear rule with $m$ steps* calculates $z_{k+m}$ from $z_k,\ldots,z_{k+m-1}$ for the equation $y'=f(t,y)$ and the step size $h$ by
+  $$\sum_{j=0}^m\alpha_jz_{k+j}=h\sum_{j=0}^m\beta_jf(t_{k+j},z_{k+j}),\qquad t_k=kh.$$
+  It is *explicit* if $\beta_m=0$. Otherwise $z_{k+m}$ appears on both sides.
+
+  The rule has *at least the order $p$* if it is exact for all polynomials $y$ of degree at most $p$: for all $t$ and $h$ we have $\sum_j\alpha_jy(t+jh)=h\sum_j\beta_jy'(t+jh)$.
+
+  It is *stable* if every complex zero $w$ of $\varrho(w)=\sum_j\alpha_jw^j$ satisfies $|w|\le1$, and the zeros with $|w|=1$ are simple. This means that for the equation $y'=0$ no error grows without bound.
+
+  (Dahlquist) Let a stable linear rule with $m$ steps have at least the order $p$.
+
+  (a) If $m$ is odd, then $p\le m+1$. If $m$ is even, then $p\le m+2$.
+
+  (b) If $\beta_m\le0$, then $p\le m$. In particular this holds for every explicit rule.
+
+  (c) These bounds are best possible. For every $m\ge1$ there are a stable explicit rule with the order $m$ and a stable rule with the order $m+1$, and for every even $m$ a stable rule with the order $m+2$.
+
+  *Examples*
+
+  For $m=2$ the rule $z_{k+2}=z_k+\frac h3(f_k+4f_{k+1}+f_{k+2})$, which belongs to Simpson's formula, has the order $4$. Here $f_j=f(t_j,z_j)$. The rule $z_{k+2}=-4z_{k+1}+5z_k+h(4f_{k+1}+2f_k)$ is explicit and has the order $3$. By (b) it cannot be stable, and in fact $\varrho(w)=(w-1)(w+5)$.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+parts:
+- id: examples
+  title: Examples

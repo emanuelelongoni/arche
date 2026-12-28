@@ -1,0 +1,33 @@
+id: ana.sobolev.false-every-polygon.witness
+kind: witness
+cluster: ana-sobolev
+status: draft
+title: A corner that points inwards
+gist: At a corner with an angle greater than a straight one there is a solution whose slope is infinite at the corner.
+body: |-
+  Let $U$ have a vertex at $0$ with an angle $\omega$, $\pi<\omega<2\pi$, for example $\omega=\frac{3\pi}2$ in an L-shaped region. Turn $U$ such that for some $\varrho>0$ the points of $U$ with $|z|<\varrho$ are those with $0<\arg z<\omega$. Let $\beta=\frac\pi\omega$, so $\frac12<\beta<1$. In polar coordinates let
+  $$s=r^\beta\sin(\beta\theta),\qquad u=\eta(r)\,s,$$
+  where $\eta$ is smooth, $1$ for $r\le\frac\varrho3$ and $0$ for $r\ge\frac{2\varrho}3$, and let $u=0$ in the rest of $U$. The function $s$ is harmonic as the imaginary part of $z^\beta$, and it is $0$ on both sides at the vertex.
+
+  The function $u$ is continuous on $\overline U$ and $0$ on the border. Its gradient is at most a constant times $r^{\beta-1}$ near $0$, so it is square integrable. The functions $\operatorname{sgn}(u)\max(|u|-\varepsilon,0)$ are $0$ near the border and tend to $u$ in $H^1(U)$ for $\varepsilon\to0$. So $u\in H^1_0(U)$. Let $F=-\Delta u=-\bigl(\eta''+\frac{\eta'}r\bigr)s-2\eta'\frac{\partial s}{\partial r}$ for $z\ne0$. This function is bounded and $0$ for $r<\frac\varrho3$. In the sense of distributions $-\Delta u=F$ in $U$ too, because $0\notin U$. So $u$ is the weak solution for this $F$.
+
+  For $r<\frac\varrho3$ the second derivative of $u$ in the direction of the radius is $\beta(\beta-1)r^{\beta-2}\sin(\beta\theta)$. The integral of its square contains the factor $\int_0^{\varrho/3}r^{2\beta-4}\,r\,dr$, which is infinite since $2\beta-3<-1$. This derivative is a combination of the second derivatives in $x$ and $y$ with bounded coefficients. So they are not all square integrable, and $u\notin H^2(U)$.
+
+  *What is true*
+
+  By [[ana.sobolev.convex-polygon]] the claim holds if all angles are less than $\pi$.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+refutes: ana.sobolev.false-every-polygon
+requires:
+- atom: ana.sobolev.dirichlet
+  capability: apply
+  reason: There is only one weak solution.
+- atom: ana.sobolev.convex-polygon
+  capability: explain
+  reason: Compare with polygons whose corners point outwards.
+parts:
+- id: what-is-true
+  title: What is true

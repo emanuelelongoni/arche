@@ -1,0 +1,26 @@
+id: ana.potential.false-area.witness
+kind: witness
+cluster: ana-potential
+status: draft
+title: A cut along a segment
+gist: Outside of a segment there is a bounded harmonic function with different limits on the two sides of the segment.
+body: |-
+  We identify $\mathbb R^2$ with $\mathbb C$. Let $U=\mathbb C$ and $K=[-1,1]$. The map $w\mapsto\frac12\bigl(w+\frac1w\bigr)$ takes the same value exactly at $w$ and $\frac1w$. For $|w|=1$ its values are the real parts of $w$, and they fill $K$. So for each $z\in\mathbb C\setminus K$ there is exactly one $w(z)$ with $0<|w(z)|<1$ and $z=\frac12\bigl(w(z)+\frac1{w(z)}\bigr)$. As the derivative $\frac12\bigl(1-\frac1{w^2}\bigr)$ is not $0$ for $|w|<1$, the function $w(z)$ is holomorphic. So $u=\operatorname{Im}w(z)$ is harmonic in $\mathbb C\setminus K$, and $|u|<1$.
+
+  Let $0<s<1$. For $w=-is$ we have $\frac12\bigl(-is+\frac is\bigr)=\frac i2\bigl(\frac1s-s\bigr)$. This is a point above $0$, and it tends to $0$ for $s\to1$, while $u=-s$ tends to $-1$. For $w=is$ we get the points below $0$, and $u=s$ tends to $1$. So $u$ has no continuous extension to the point $0$, and even less a harmonic one.
+
+  *What is true*
+
+  By [[ana.potential.small-set]] the capacity decides and not the area. A segment has positive capacity.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+refutes: ana.potential.false-area
+requires:
+- atom: ana.potential.small-set
+  capability: explain
+  reason: Say which sets are not noticed.
+parts:
+- id: what-is-true
+  title: What is true

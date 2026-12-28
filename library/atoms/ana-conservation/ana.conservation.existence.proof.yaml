@@ -1,0 +1,130 @@
+id: ana.conservation.existence.proof
+kind: proof
+cluster: ana-conservation
+status: draft
+title: Two crowds that walk in opposite directions
+gist: In each step the density is divided into a part that walks to the right and a part that walks to the left, and
+  no step moves two densities apart.
+body: |-
+  *The idea*
+
+  Imagine that all people walk with the same speed $L$, some to the right and some to the left. If the density at a place is $a$, let $P(a)$ of them turn to the right and $N(a)$ to the left, such that $P(a)+N(a)=a$ and the flow $L\,(P(a)-N(a))$ is the prescribed $f(a)$. All walk for a short time $\tau$, and then each place divides its people anew. This game is $S_\tau$. If $P$ and $N$ increase with the density, two densities do not move apart. This one fact gives the entropy inequality and also the convergence.
+
+  *The argument*
+
+  Let $P(a)=\frac12\bigl(a+\frac{f(a)}L\bigr)$, $N(a)=\frac12\bigl(a-\frac{f(a)}L\bigr)$ and $h=L\tau$. Then $S_\tau w(x)=P(w(x-h))+N(w(x+h))$. On $[-M,M]$ the functions $P$ and $N$ do not decrease, because $|f'|\le L$. Let $q(a,k)=\operatorname{sgn}(a-k)(f(a)-f(k))$ as in [[ana.conservation.entropy]].
+
+  *Step 1.* Let $w,z:\mathbb R\to[-M,M]$ be measurable. If $w\le z$, then $S_\tau w\le S_\tau z$. If $w$ is a constant, $S_\tau w=w$. So $a\le w\le b$ implies $a\le S_\tau w\le b$. For all $R>0$
+  $$\int_{-R}^R|S_\tau w-S_\tau z|\,dx\le\int_{-R-h}^{R+h}|w-z|\,dx.$$
+  The first claims follow from the monotonicity of $P$ and $N$ and from $P+N=\mathrm{id}$. For $a,b\in[-M,M]$ the numbers $P(a)-P(b)$ and $N(a)-N(b)$ are not of opposite signs, so $|P(a)-P(b)|+|N(a)-N(b)|=|a-b|$. We have
+  $$|S_\tau w-S_\tau z|(x)\le|P(w)-P(z)|(x-h)+|N(w)-N(z)|(x+h).$$
+  Integrate over $[-R,R]$. Both integrals become larger if they are taken over $[-R-h,R+h]$ after the shift.
+
+  *Step 2.* For all $k\in\mathbb R$ and measurable $w:\mathbb R\to[-M,M]$ we have
+  $$|S_\tau w(x)-k|\le\tfrac12\Bigl(|w-k|+\frac{q(w,k)}L\Bigr)(x-h)+\tfrac12\Bigl(|w-k|-\frac{q(w,k)}L\Bigr)(x+h).$$
+  As $P(k)+N(k)=k$, the left side is the absolute value of $\bigl(P(w)-P(k)\bigr)(x-h)+\bigl(N(w)-N(k)\bigr)(x+h)$. Let $\varepsilon=\operatorname{sgn}(w(x-h)-k)$. Then $\varepsilon\bigl(P(w)-P(k)\bigr)=\frac12\bigl(|w-k|+\frac{q(w,k)}L\bigr)$ at $x-h$, and there is a similar equation for $N$ at $x+h$. For $|k|\le M$ these numbers are the absolute values of the two summands, by the monotonicity of $P$ and $N$. For $|k|>M$ all differences $w-k$ have the same sign, and there is even equality.
+
+  *Step 3.* For $\varphi\in\mathcal D(\mathbb R\times(0,\infty))$ with $\varphi\ge0$, $k\in\mathbb R$ and $\tau\to0$
+  $$\int_0^\infty\int_{\mathbb R}\bigl(|u_\tau-k|\,\varphi_t+q(u_\tau,k)\,\varphi_x\bigr)dx\,dt\ge-C\tau$$
+  with a number $C$ that does not depend on $\tau$. Let $u^j=S_\tau^ju_0$ and $\varphi^j(x)=\varphi(x,j\tau)$. Multiply the inequality of Step 2 for $w=u^j$ by $\varphi^{j+1}(x)$ and integrate. After shifts of the variable
+  $$\int|u^{j+1}-k|\varphi^{j+1}dx\le\int\Bigl(|u^j-k|\,\frac{\varphi^{j+1}(x+h)+\varphi^{j+1}(x-h)}2+q(u^j,k)\,\frac{\varphi^{j+1}(x+h)-\varphi^{j+1}(x-h)}{2L}\Bigr)dx.$$
+  Add this for $j=0,1,2,\ldots$. As $\varphi^0=0$, the left sides have the sum $\sum_{j\ge0}\int|u^j-k|\varphi^jdx$. So
+  $$0\le\sum_{j\ge0}\int\Bigl(|u^j-k|\Bigl(\frac{\varphi^{j+1}(x+h)+\varphi^{j+1}(x-h)}2-\varphi^j(x)\Bigr)+q(u^j,k)\,\frac{\varphi^{j+1}(x+h)-\varphi^{j+1}(x-h)}{2L}\Bigr)dx.$$
+  As $h=L\tau$, Taylor's formula shows that the first bracket is $\tau\varphi_t(x,t)$ and the last quotient $\tau\varphi_x(x,t)$ for every $t\in[j\tau,(j+1)\tau]$, up to errors of at most a constant times $\tau^2$. The integrands are $0$ outside of a bounded set, which needs at most a constant times $\frac1\tau$ of the $j$. This gives the claim.
+
+  *Step 4.* Let $u_0$ satisfy a Lipschitz condition with the constant $\Lambda$. Then there is an entropy solution $u$ with the initial values $u_0$, the claim in (c) holds, and $\int_{-R}^R|u(x,t)-u_0(x)|dx\le C_Rt$ for almost all $t\le1$ with numbers $C_R$. Fix $R$ and $T>0$, and let $\tau\le1$. The operator $S_\tau$ commutes with shifts. So Step 1 gives for $j\tau\le T$ and all real $y$
+  $$\int_{-R}^R|u^j(x+y)-u^j(x)|\,dx\le\int_{-R-LT}^{R+LT}|u_0(x+y)-u_0(x)|\,dx\le2(R+LT)\Lambda|y|.$$
+  On $[-M,M]$ the functions $P$ and $N$ satisfy $|P(a)-P(b)|\le|a-b|$ and the same for $N$. So $|S_\tau u_0-u_0|\le2\Lambda h$. By Step 1 for the functions $S_\tau u_0$ and $u_0$ we get $\int_{-R}^R|u^{j+1}-u^j|dx\le4(R+LT)\Lambda L\tau$ for $j\tau\le T$. Hence for $s,t\in[0,T]$
+  $$\int_{-R}^R|u_\tau(x,t)-u_\tau(x,s)|\,dx\le C(|t-s|+\tau),\qquad C=4(R+LT)\Lambda L.$$
+  Now take a sequence of numbers $\tau$ that tends to $0$. By the choice of a diagonal sequence it has a subsequence for which the integrals $\int_a^bu_\tau(x,t)\,dx$ converge for all rational $a<b$ and all rational $t\ge0$. Let $R$ be an integer, $t\le T$ rational, $\delta=\frac1l$ with an integer $l\ge1$, and let $u_\tau^\delta(\cdot,t)$ have on each interval $[i\delta,(i+1)\delta)$ the mean of $u_\tau(\cdot,t)$ over it as its constant value. Then
+  $$\int_{-R}^R|u_\tau-u_\tau^\delta|\,dx\le\frac1\delta\int_{-\delta}^\delta\int_{-R-\delta}^{R+\delta}|u_\tau(x+y,t)-u_\tau(x,t)|\,dx\,dy\le4(R+1+LT)\Lambda\delta.$$
+  For each $\delta$ the functions $u^\delta_\tau(\cdot,t)$ converge uniformly on $[-R,R]$ along the subsequence. So the $u_\tau(\cdot,t)$ form a Cauchy sequence in $L^1([-R,R])$. By the bound for two times this holds for all $t\in[0,T]$, uniformly in $t$. So the $u_\tau$ converge to a function $u$ in $L^1$ on each bounded subset of $\mathbb R\times(0,\infty)$, with $|u|\le M$ and $\int_{-R}^R|u(x,t)-u_0(x)|dx\le Ct$ for almost all $t\le T$. The functions $|a-k|$ and $q(a,k)$ satisfy Lipschitz conditions in $a\in[-M,M]$, so by Step 3 the limit $u$ satisfies the entropy inequality. It is an entropy solution. By [[ana.conservation.kruzhkov]] there is only one. So each sequence of numbers $\tau$ with the limit $0$ has a subsequence along which $u_\tau\to u$ with the same $u$, and this proves $u_\tau\to u$.
+
+  *Step 5.* Part (a) holds in general. For $l=1,2,\ldots$ let $w_l(x)=l\int_x^{x+1/l}u_0(s)\,ds$. Then $|w_l|\le M$, $w_l$ satisfies a Lipschitz condition with the constant $2Ml$, and $\int_{-R}^R|w_l-u_0|dx\to0$ for each $R$, because shifts are continuous in the mean by the second step of [[ana.sobolev.weak.proof]]. Let $u_l$ be the entropy solution for $w_l$ from Step 4. By [[ana.conservation.kruzhkov]] we have for almost every $t<T$
+  $$\int_{-R}^R|u_l(x,t)-u_i(x,t)|\,dx\le\int_{-R-LT}^{R+LT}|w_l-w_i|\,dx.$$
+  So the $u_l$ converge to a function $u$ in $L^1$ on bounded sets, with $|u|\le M$. The entropy inequality passes to the limit. For almost every $t<T$ we get
+  $$\int_{-R}^R|u(x,t)-u_0(x)|\,dx\le2\int_{-R-LT}^{R+LT}|w_l-u_0|\,dx+\int_{-R}^R|u_l(x,t)-w_l(x)|\,dx.$$
+  For given $\varepsilon>0$ choose $l$ such that the first summand is less than $\varepsilon$. By Step 4 the second one is less than $\varepsilon$ for small $t$. So $u$ has the initial values $u_0$. If $a\le u_0\le b$ almost everywhere, then $a\le w_l\le b$. By Step 1 the same holds for the functions $u_\tau$ that belong to $w_l$, and so for $u_l$ and for $u$.
+
+  *Step 6.* Parts (b) and (c) hold. For (c) let $u_{l,\tau}$ belong to $w_l$ as $u_\tau$ belongs to $u_0$. By Step 1 $\int_{-R}^R|u_\tau-u_{l,\tau}|dx\le\int_{-R-LT}^{R+LT}|u_0-w_l|dx$ for all $t<T$, and the same bound holds for $u$ and $u_l$. So
+  $$\limsup_{\tau\to0}\int_0^T\int_{-R}^R|u_\tau-u|\,dx\,dt\le2T\int_{-R-LT}^{R+LT}|u_0-w_l|\,dx$$
+  for every $l$, by Step 4. For $l\to\infty$ the right side tends to $0$. For (b) take $M$ so large that also $|v_0|\le M$, and $L$ for this $M$. By Step 1 $u_\tau\le v_\tau$ almost everywhere, and by (c) this passes to the limits. $\blacksquare$
+
+  *Remarks*
+
+  The speed $L$ need not be the least possible one. With a larger $L$ the steps blur the jumps more, but the limit is the same. In the picture of the crowds nobody walks faster than $L$. This is the bound for the speed of information in [[ana.conservation.kruzhkov]].
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+proves: ana.conservation.existence
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: The game with short steps satisfies the entropy inequality up to a small error, and its results approach
+    a function that satisfies it exactly.
+  distance: 1
+  span:
+  - s3
+  - s5
+requires:
+- atom: ana.conservation.entropy
+  capability: apply
+  reason: Check the two conditions of the definition.
+- atom: ana.conservation.kruzhkov
+  capability: apply
+  reason: Two entropy solutions stay as close as their starts, so the limit does not depend on the subsequence.
+- atom: ana.sobolev.weak.proof
+  capability: apply
+  reason: Shifts are continuous in the mean.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: No step moves two densities apart
+  output: $S_\tau$ keeps the order and the bounds, and $\int_{-R}^R|S_\tau w-S_\tau z|dx\le\int_{-R-h}^{R+h}|w-z|dx$.
+- id: s2
+  title: The distance to a constant
+  output: $|S_\tau w(x)-k|\le\frac12\bigl(|w-k|+\frac{q(w,k)}L\bigr)(x-h)+\frac12\bigl(|w-k|-\frac{q(w,k)}L\bigr)(x+h)$.
+- id: s3
+  title: The entropy inequality with a small error
+  output: The functions $u_\tau$ satisfy the entropy inequality up to an error of at most a constant times $\tau$.
+  after:
+  - s2
+- id: s4
+  title: A start without jumps
+  output: If $u_0$ satisfies a Lipschitz condition, the $u_\tau$ converge to an entropy solution.
+  after:
+  - s1
+  - s3
+- id: s5
+  title: Every bounded start
+  output: Part (a) holds in general.
+  after:
+  - s1
+  - s4
+- id: s6
+  title: Order, and the game for every start
+  output: Parts (b) and (c) hold.
+  after:
+  - s1
+  - s4
+  - s5
+hypotheses:
+- hypothesis: $|f'|\le L$ on $[-M,M]$.
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: $u_0$ is bounded and measurable.
+  used_in:
+  - s1
+  - s5
+- hypothesis: $f$ is continuously differentiable.
+  used_in:
+  - s4
+  - s5

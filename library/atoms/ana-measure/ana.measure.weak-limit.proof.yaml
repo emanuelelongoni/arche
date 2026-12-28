@@ -1,0 +1,86 @@
+id: ana.measure.weak-limit.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: Cut the space into small pieces
+gist: Finitely many small pieces have only finitely many masses, and numbers in a bounded interval have convergent subsequences.
+body: |-
+  *The idea*
+
+  A continuous function is almost constant on small pieces. So it is enough to know the masses of the pieces. In the limit we get a mass for each piece, and a measure with these masses is made from the length on $[0,1)$.
+
+  *The argument*
+
+  *Step 1.* For $j=1,2,\ldots$ there is a partition $\mathcal P_j$ of $X$ into finitely many nonempty Borel sets of diameter at most $\frac1j$, such that each set of $\mathcal P_{j+1}$ lies in a set of $\mathcal P_j$. Cover $X$ by finitely many balls $B_1,\ldots,B_N$ with the radius $\frac1{2j}$. The sets $B_i\setminus(B_1\cup\cdots\cup B_{i-1})$ are disjoint, cover $X$ and have diameter at most $\frac1j$. Intersect them with the sets of the partition before, and leave out the empty ones.
+
+  *Step 2.* For a subsequence the limits $p(A)=\lim_i\mu_{k_i}(A)$ exist for all $A$ in all the partitions. These are countably many sets $A_1,A_2,\ldots$. The numbers $\mu_k(A_1)$ lie in $[0,1]$, so by [[ana.line.bolzano-weierstrass]] they converge along a subsequence. Along a subsequence of it also the numbers $\mu_k(A_2)$ converge, and so on. Take the first member of the first subsequence, the second one of the second, and so on. As the partitions are finite, $\sum_{A\in\mathcal P_j}p(A)=1$, and $p(A)$ is the sum of the $p(B)$ with $B\in\mathcal P_{j+1}$, $B\subseteq A$.
+
+  *Step 3.* There is a Borel measurable $h:[0,1)\to X$ such that for each $j$ there are points $x_A\in A$ for $A\in\mathcal P_j$ and a partition of $[0,1)$ into intervals $J_A$ of length $p(A)$ with $d(h(t),x_A)\le\frac1j$ for all $t\in J_A$. Order the sets of $\mathcal P_1$ in some way, and then those of each $\mathcal P_{j+1}$ such that the sets inside of one $A\in\mathcal P_j$ follow one another, in the order of the $A$. Let the intervals $J_A=[a,a+p(A))$ with $A\in\mathcal P_j$ follow one another in this order. By Step 2 they fill $[0,1)$, and $J_B\subseteq J_A$ for $B\subseteq A$. Choose $x_A\in A$ and let $h_j(t)=x_A$ for $t\in J_A$. For $i\ge j$ and $t\in J_A$ with $A\in\mathcal P_j$ the point $h_i(t)$ lies in a subset of $A$, so $d(h_i(t),h_j(t))\le\frac1j$. As a compact space is complete, $h(t)=\lim h_i(t)$ exists, and $d(h(t),h_j(t))\le\frac1j$. As a limit of functions with finitely many values on intervals $h$ is Borel measurable.
+
+  *Step 4.* Part (a) holds for the measure $\mu(E)=\lambda(h^{-1}(E))$, where $\lambda$ is the length. Let $f:X\to\mathbb R$ be continuous and $\omega(r)$ the largest value of $|f(x)-f(y)|$ for $d(x,y)\le r$. By uniform continuity $\omega(r)\to0$ for $r\to0$. For each $j$
+  $$\Bigl|\int f\,d\mu_{k_i}-\sum_{A\in\mathcal P_j}f(x_A)\mu_{k_i}(A)\Bigr|\le\omega\bigl(\tfrac1j\bigr),\qquad\Bigl|\int f\,d\mu-\sum_{A\in\mathcal P_j}f(x_A)p(A)\Bigr|\le\omega\bigl(\tfrac1j\bigr).$$
+  For the second inequality use $\int f\,d\mu=\int_0^1f(h(t))\,dt$ and Step 3. The first sum tends to the second one for $i\to\infty$. So $\limsup_i|\int f\,d\mu_{k_i}-\int f\,d\mu|\le2\omega(\frac1j)$ for every $j$.
+
+  *Step 5.* Part (b) holds. If $F$ is empty, there is nothing to show. Otherwise let $f_l(x)=\max(0,1-l\operatorname{dist}(x,F))$ for $l=1,2,\ldots$. These functions are continuous, and $f_l=1$ on $F$. So $\limsup_i\mu_{k_i}(F)\le\lim_i\int f_l\,d\mu_{k_i}=\int f_l\,d\mu$. For $l\to\infty$ the $f_l$ decrease to the function that is $1$ on $F$ and $0$ elsewhere, and $\int f_l\,d\mu\to\mu(F)$ by [[ana.measure.dominated]]. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+proves: ana.measure.weak-limit
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: The masses of finitely many pieces converge along a subsequence, and finer and finer pieces determine the
+    limit measure.
+  distance: 1
+  span: whole
+requires:
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: Choose convergent subsequences of the masses of the pieces.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Pass to the limit in the integrals of functions that decrease to an indicator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Small pieces
+  output: For $j=1,2,\ldots$ there is a partition $\mathcal P_j$ of $X$ into finitely many nonempty Borel sets of diameter
+    at most $\frac1j$, such that each set of $\mathcal P_{j+1}$ lies in a set of $\mathcal P_j$.
+- id: s2
+  title: Masses in the limit
+  output: For a subsequence the limits $p(A)=\lim_i\mu_{k_i}(A)$ exist for all $A$ in all the partitions.
+  after:
+  - s1
+- id: s3
+  title: A map from the interval
+  output: There is a Borel measurable $h:[0,1)\to X$ that maps an interval of length $p(A)$ close to $A$, for each piece
+    $A$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The limit
+  output: Part (a) holds for the measure $\mu(E)=\lambda(h^{-1}(E))$.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Closed sets
+  output: Part (b) holds.
+hypotheses:
+- hypothesis: $X$ is a compact metric space.
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: The $\mu_k$ are probability measures.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $F$ is closed.
+  used_in:
+  - s5

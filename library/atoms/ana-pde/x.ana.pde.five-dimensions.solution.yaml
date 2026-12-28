@@ -1,0 +1,47 @@
+id: x.ana.pde.five-dimensions.solution
+kind: solution
+cluster: ana-pde
+status: draft
+title: What rises has to fall
+gist: The pressure is a derivative of a function that begins and ends at zero.
+body: |-
+  *The answer*
+
+  In three dimensions the pressure is a mean of $g$ times $t$. In five dimensions it is a positive multiple of the derivative of $t^3m(t)$, and this function rises from $0$ and comes back to $0$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[ana.pde.wave-dimensions]] for $n=3$ we have $u(x,t)=t\,m_g(x,t)$, and a mean of numbers that are not negative is not negative.
+
+  *Step 2.* Part (b) holds. For $n=5$ we have $N=1$ and $(n-2)!!=3$. So the formula is $u(0,t)=\frac13\cdot\frac1t\frac d{dt}\bigl(t^3m(t)\bigr)$.
+
+  *Step 3.* Part (c) holds. Let $F(t)=t^3m(t)$. We have $F(0)=0$ and $F(1)=0$. As $m(0)=g(0)>0$, there is $t_0\in(0,1)$ with $m(t_0)>0$, so $F(t_0)>0$. By the mean value theorem [[ana.deriv.mean-value]] there are $t_1\in(0,t_0)$ with $F'(t_1)=\frac{F(t_0)}{t_0}>0$ and $t_2\in(t_0,1)$ with $F'(t_2)=-\frac{F(t_0)}{1-t_0}<0$. By (b) $u(0,t_1)>0>u(0,t_2)$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+solves: x.ana.pde.five-dimensions
+requires:
+- atom: ana.pde.wave-dimensions
+  capability: apply
+  reason: Take the formula for three and for five dimensions.
+- atom: ana.deriv.mean-value
+  capability: apply
+  reason: A function that rises and comes back has a positive and a negative slope.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Three dimensions
+  output: Part (a) holds.
+- id: s2
+  title: The formula
+  output: Part (b) holds.
+- id: s3
+  title: Pressure and suction
+  output: Part (c) holds.
+  after:
+  - s2

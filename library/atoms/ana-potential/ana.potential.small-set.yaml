@@ -1,0 +1,29 @@
+id: ana.potential.small-set
+kind: statement
+cluster: ana-potential
+status: draft
+title: A set of capacity zero is not noticed
+gist: Bounded harmonic functions do not see a closed set exactly if its capacity is zero.
+body: |-
+  Let $U\subseteq\mathbb R^2$ be open, and let $E\subseteq U$ be closed in $U$.
+
+  (a) Suppose that every nonempty compact subset of $E$ has the logarithmic capacity $0$. Then for every bounded harmonic function $u$ in $U\setminus E$ there is exactly one harmonic function in $U$ that agrees with $u$ in $U\setminus E$.
+
+  (b) Suppose that $U$ is bounded and that $E$ has a compact subset $K$ with $\operatorname{cap}K>0$. Then there is a bounded harmonic function in $U\setminus K$ to which no harmonic function in $U$ is equal in $U\setminus K$.
+
+  So if $u$ is the temperature of a plate at rest and only a set of capacity $0$ is held at another temperature, the plate does not notice it. A single point is an example, and so is every countable compact set.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: ana.potential.removable
+  reason: A single point is a set of capacity zero, and there bounded functions extend.
+requires:
+- atom: ana.potential.capacity
+  capability: read
+  reason: Know the logarithmic capacity.
+- atom: ana.pde.harmonic
+  capability: read
+  reason: Know harmonic functions.

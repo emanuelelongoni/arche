@@ -1,0 +1,33 @@
+id: ana.conservation.existence
+kind: statement
+cluster: ana-conservation
+status: draft
+title: There is an entropy solution
+gist: 'Every bounded start has a future: it is the limit of a simple game in which two crowds walk in opposite directions.'
+body: |-
+  (Kruzhkov) Let $f:\mathbb R\to\mathbb R$ be continuously differentiable, let $u_0:\mathbb R\to\mathbb R$ be measurable with $|u_0|\le M$, and let $L>0$ with $|f'|\le L$ on $[-M,M]$.
+
+  (a) There is an entropy solution $u$ of $u_t+f(u)_x=0$ with the initial values $u_0$. If $a\le u_0\le b$ almost everywhere with real numbers $a,b$, then $a\le u\le b$ almost everywhere.
+
+  (b) If $u_0\le v_0$ almost everywhere, with a bounded measurable $v_0$, then $u\le v$ almost everywhere for the entropy solutions $u$ and $v$ with these initial values.
+
+  (c) For $\tau>0$ and a measurable $w:\mathbb R\to[-M,M]$ let
+  $$S_\tau w(x)=\frac{w(x-L\tau)+w(x+L\tau)}2+\frac{f(w(x-L\tau))-f(w(x+L\tau))}{2L}.$$
+  Let $u_\tau(x,t)=(S_\tau^ju_0)(x)$ for $j\tau\le t<(j+1)\tau$, $j=0,1,2,\ldots$. Then $\int_0^T\int_{-R}^R|u_\tau-u|\,dx\,dt\to0$ for $\tau\to0$ and all $R,T>0$.
+
+  By [[ana.conservation.kruzhkov]] there is only one entropy solution, up to a set of measure $0$. So each bounded start has exactly one future.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: ana.conservation.viscous-profile
+  reason: There a small friction blurs a jump, and here the finite length of the steps does.
+requires:
+- atom: ana.conservation.entropy
+  capability: read
+  reason: Know entropy solutions.
+- atom: ana.conservation.kruzhkov
+  capability: read
+  reason: There is at most one entropy solution.

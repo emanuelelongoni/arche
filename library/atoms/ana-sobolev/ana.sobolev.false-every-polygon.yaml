@@ -1,0 +1,19 @@
+id: ana.sobolev.false-every-polygon
+kind: refuted-claim
+cluster: ana-sobolev
+status: draft
+title: Do all polygons behave like this?
+gist: Perhaps the weak solution has square integrable second derivatives on every polygon.
+body: Let $U\subset\mathbb R^2$ be a bounded connected open set whose border is a closed polygon without self-intersection,
+  and let $F\in L^2(U)$. Then the weak solution $u\in H^1_0(U)$ of $-\Delta u=F$ belongs to $H^2(U)$.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+requires:
+- atom: ana.sobolev.dirichlet
+  capability: read
+  reason: Know the weak solution.
+- atom: ana.sobolev.higher
+  capability: read
+  reason: Know the space of functions with two square integrable derivatives.

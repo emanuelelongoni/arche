@@ -1,0 +1,17 @@
+id: lin.numeric.false-shift
+kind: refuted-claim
+cluster: lin-numeric
+status: draft
+title: Does the shift always help?
+gist: Perhaps the steps with the last diagonal entry as the shift bring every symmetric matrix to diagonal form.
+body: Let $A_0$ be a real symmetric $n$ by $n$ matrix, $n\ge2$. For $k\ge0$ let $\mu_k$ be the last diagonal entry of
+  $A_k$, let $A_k-\mu_kI=Q_kR_k$ with an orthogonal $Q_k$ and an upper triangular $R_k$ whose diagonal entries are not
+  negative, and let $A_{k+1}=R_kQ_k+\mu_kI$. Then all entries of $A_k$ below the diagonal tend to $0$.
+source:
+  path: docs/commissions/trust-2026-12/13-heat-and-grids.md
+  original: true
+references: []
+requires:
+- atom: lin.numeric.shifted-qr
+  capability: read
+  reason: Know the step with a shift.

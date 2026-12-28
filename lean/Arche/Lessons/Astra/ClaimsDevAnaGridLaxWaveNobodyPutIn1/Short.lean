@@ -13,7 +13,7 @@ theorem certificate (h θ : ℝ) (hh : 0 < h) :
   constructor
   · rw [Complex.norm_def, Complex.normSq_apply]
     apply sqrt_le_sqrt
-    simp
+    simp [-Complex.ofReal_sin]
     nlinarith [mul_le_mul_of_nonneg_left (sin_sq_le_one θ) (sq_nonneg h)]
   · rw [sqrt_le_iff]
     exact ⟨by positivity, by nlinarith [sq_nonneg (h^2)]⟩

@@ -12,7 +12,7 @@ readings:
     role: spine
     exists: dev.ana.linearise.derivative.step-that-vanished
     answer: >-
-      A bounded linear map. It is determined by the map and the point, and it does not depend on the choice among equivalent norms. A linear map is its own derivative at every point. The derivative of a composition is the composition of the derivatives, and every bounded bilinear product is differentiated by the same rule, with the factors kept in their order.
+      A bounded linear map. It is determined by the map and the point, and it does not depend on the choice among equivalent norms. A bounded linear map is its own derivative at every point. The derivative of a composition is the composition of the derivatives, and every bounded bilinear product is differentiated by the same rule, with the factors kept in their order.
     opening: >-
       Square a matrix $A$, then change $A$ by a little matrix $H$ and square again. The difference is $AH+HA+H^2$. The last term is tiny. For numbers the first two are $2AH$, and for matrices they need not be. So what is the derivative of $A^2$?
     able:
@@ -36,10 +36,11 @@ readings:
       best-linear/what-same-derivative-means: What a derivative on a whole set says about the map.
       best-linear/enough-to-check-axes: How one recognises a differentiable map from formulas.
       implicit/what-invertible-derivative-give: If a map of $\mathbb R^n$ to itself is continuously differentiable and its derivative at a point can be inverted, the map can be inverted near this point.
-      implicit/what-best-point-on-surface: At a best point under a condition the derivative is a multiple of the derivative of the condition.
+      implicit/what-best-point-on-surface: Let $f$ and $g$ be continuously differentiable functions, and look for a greatest or least value of $f$ among the points with $g = 0$. If there is one at a point where $Dg$ is not $0$, then $Df$ is a multiple of $Dg$ there.
       holomorphic/what-complex-differentiability-say-about: The same condition with complex linear maps.
+      same-everywhere/what-functor: 'By the chain rule the derivative turns a composite into a composite. It also turns the identity into the identity. This alone shows: if a differentiable map has a differentiable inverse, its derivatives are invertible, so both spaces have the same dimension.'
     note: >-
-      Begin with the matrix and let the reader sort the terms before the definition comes. Say at once that $Df(a)$ acts on shifts, and that $f'(a)=Df(a)1$ in one variable. The proofs are those of one variable, and the page should ask at each step what has replaced the product of numbers. For the inverse it is quoted that the invertible maps form an open set on which the inverse is continuous, [[ana.contract.perturbation]], and for the square root near $1$ the inverse function theorem, [[ana.contract.inverse-function]]. At the reflection
+      Begin with the matrix and let the reader sort the terms before the definition comes. Say at once that $Df(a)$ acts on shifts, and that $f'(a)=Df(a)1$ in one variable. The proofs are those of one variable, and the page should ask at each step what has replaced the product of numbers. For the inverse it is quoted that among the bounded linear maps of a complete normed space to itself, our matrices included, those with a bounded inverse form an open set on which the inverse is continuous, [[ana.contract.perturbation]], and for the square root near $1$ the inverse function theorem, [[ana.contract.inverse-function]]. At the reflection
       $S$ the derivative of the square kills some directions, and a whole curve of square roots of $1$ runs there. The inner product in the examples is the one of [[lin.rail.inner]]. Problems: x.ana.linearise.lengths, and part (a) of x.ana.linearise.power. Part (b) of the latter belongs to the next reading, and part (c) to the last. Pictures: a small grid and its image under $z\mapsto z^2$, with the image of the linear approximation laid over it, and the ridge over the parabola with the lines through the origin.
 
   - id: what-same-derivative-means
@@ -47,7 +48,7 @@ readings:
     role: spine
     exists: dev.ana.linearise.antiderivatives.two-altimeters
     answer: >-
-      On a connected open set they differ by a constant. So the maps with a given derivative, if there are any, form an affine space over the constants, and one value picks out one of them. The reason is a bound along segments. A map moves no farther than its derivative allows.
+      On a non-empty connected open set they differ by a constant. So the maps with a given derivative, if there are any, form an affine space over the constants, and one value picks out one of them. The reason is a bound along segments. A map moves no farther than its derivative allows.
     opening: >-
       You know the velocity of a train at every moment, but not where it started. Then you do not know where it is, but you know how far it has come. Two people who assume different starting points disagree about every place and agree about every distance. If the record of the velocity has a gap in time, one starting point is not enough.
     able:
@@ -58,7 +59,7 @@ readings:
     needs:
       best-linear/slope-becomes-map: The derivative between normed spaces and the chain rule.
       derivative-first/what-sign-say: A bound for the speed bounds the distance, also for vector values.
-      riemann-integral/why-area-slope-inverse-each: The integral gives an antiderivative.
+      riemann-integral/why-area-slope-inverse-each: The integral of a continuous real function on an interval gives an antiderivative.
       affine/averages-need-no-origin: Affine spaces, where points have differences and no zero.
     helps:
       adding-scaling/one-solution-gives-all: If a linear equation has a solution, all its solutions are this one plus the solutions for the right side zero. For the equation $Df = g$ on a connected open set the solutions for zero are the constants.
@@ -68,11 +69,11 @@ readings:
       proofs: [ana.linearise.growth.proof, ana.linearise.antiderivatives.proof]
       refutes: [ana.linearise.false-zero, ana.deriv.false-vector]
     leads:
-      cohomology/what-can-integrals-differential-forms: In the plane a prescribed derivative must first pass the test of equal mixed derivatives. If it does and still has no antiderivative, the holes of the set are the reason.
+      cohomology/what-can-integrals-differential-forms: Prescribe two continuously differentiable functions $p$ and $q$ on an open set of the plane as the partial derivatives of an unknown function. Then $\partial_y p = \partial_x q$ is necessary. If this holds, there is an antiderivative near each point. If there is none on the whole set, the holes of the set are the reason.
       contraction/when-law-change-fix-future: If the derivative depends on the value too, one value still decides, under a condition.
       implicit/what-invertible-derivative-give: The bound with a linear map subtracted is what makes the inverse function theorem work.
     note: >-
-      The reader has used "$+c$" since school. Say that the antiderivatives form a torsor under the constants, in the words of affine spaces, and that a definite integral is a difference of two values of one antiderivative, so that the choice cancels. The mean value theorem as an equation fails for a motion in the plane, as [[ana.deriv.false-vector]] shows, and only the inequality survives. Say in words what a connected open set is. Picture: the graphs of all antiderivatives of one function, as one curve
+      The reader has used "$+c$" since school. Say that the antiderivatives form a torsor under the constants, in the words of affine spaces, and that for a continuous function on an interval a definite integral is a difference of two values of any antiderivative, so that the choice cancels. The mean value theorem as an equation fails for a motion in the plane, as [[ana.deriv.false-vector]] shows, and only the inequality survives. Say in words what a connected open set is. Picture: the graphs of all antiderivatives of one function, as one curve
       shifted up and down, and beside it the graphs for a set in two pieces with two independent shifts.
 
   - id: enough-to-check-axes
@@ -80,7 +81,7 @@ readings:
     role: spine
     exists: dev.ana.linearise.partials.fog-on-the-mountain
     answer: >-
-      Not at one point. Both partial derivatives of a function may exist everywhere although it is not continuous. It is enough if the partial derivatives are continuous at the point. Then the way to a nearby point can be made along the axes, one coordinate at a time, and the errors are small on each piece.
+      Not at one point. Both partial derivatives of a function may exist everywhere although it is not continuous. It is enough if all partial derivatives exist near the point and are continuous at the point. Then the way to a nearby point can be made along the axes, one coordinate at a time, and the errors are small on each piece.
     opening: >-
       A landscape is known only from two walks through one point, one going north and one going east. Both paths are level at this point. Is the ground level there? Along the diagonal there might be a gorge that neither walk has met.
     able:
@@ -99,14 +100,14 @@ readings:
       best-linear/first-this-then-that: Differentiate twice, along two axes.
       holomorphic/what-complex-differentiability-say-about: Four partial derivatives and two equations between them.
     note: >-
-      Compare with the ridge over the parabola from the first reading. There all lines were not enough, here two are not. Let the reader find where the continuity of the partial derivatives enters, namely on the second edge, which does not begin at $a$. Picture: the box from $a$ to $a+h$ with the path along its edges, and the level lines of $\frac{xy}{x^2+y^2}$, which are rays.
+      Compare with the ridge over the parabola from the first reading. There all lines were not enough, here two are not. Let the reader find where the continuity of the partial derivatives enters, namely on the second edge, which does not begin at $a$. Picture: the box from $a$ to $a+h$ with the path along its edges, and the level lines of $\frac{xy}{x^2+y^2}$. Without the origin each of them is made of rays.
 
   - id: first-this-then-that
     question: Does it matter in which direction one differentiates first?
     role: spine
     exists: dev.ana.linearise.symmetric.four-corners
     answer: >-
-      Not at a point where the derivative is itself differentiable. Then the second derivative is a symmetric bilinear map. It can be read off from the values at the four corners of a small parallelogram, and the corners do not know which side came first. If only the two mixed partial derivatives exist, they may differ.
+      Not at a point where the derivative is itself differentiable. Then the second derivative is a symmetric bilinear map. It is a limit. Shrink the two sides of a parallelogram by the factor $t$, take the values at its four corners with alternating signs, and divide by $t^2$. The corners do not know which side came first. If only the two mixed partial derivatives exist, they may differ.
     opening: >-
       The change of a change. Walk east and see how the height of the ground changes, then ask how this change itself changes if you begin a little farther north. Now do it the other way round. Both questions compare the same four points. So must the answers agree?
     able:
@@ -126,7 +127,7 @@ readings:
     leads:
       cohomology/what-can-integrals-differential-forms: For a rule $p\,h + q\,k$ in the plane one calls $\partial_xq - \partial_yp$ its derivative, as a differential form. If the rule is itself the derivative of a function with continuous second derivatives, this is $0$, by the symmetry.
     note: >-
-      Say how a linear map with linear maps as values becomes a bilinear map. The proof is an exchange of limits, and the common pace comes from the derivative of $Df$ at the one point $a$, which bounds the errors at all points of the small parallelogram. No continuity of the second derivative is needed, which is more than the usual theorem in textbooks says. Picture: the parallelogram with the signs plus and minus at its corners, seen once from each side.
+      Say how a linear map with linear maps as values becomes a bilinear map. The proof shrinks both sides at the same pace, so that there is only one limit, and exchanging the sides changes nothing. The derivative of $Df$ at the one point $a$ bounds the errors at all points of the small parallelogram. The two iterated limits are compared with this one limit separately. No continuity of the second derivative is needed, which is more than the usual theorem in textbooks says. Picture: the parallelogram with the signs plus and minus at its corners, seen once from each side.
 
   - id: how-volume-begins-to-change
     question: How does a volume begin to change?
@@ -143,7 +144,7 @@ readings:
     needs:
       best-linear/slope-becomes-map: The derivative of a map on a space of matrices.
       operators/maps-as-points: The exponential of a map.
-      best-linear/what-same-derivative-means: A map with derivative zero is constant.
+      best-linear/what-same-derivative-means: A map on an interval with derivative zero is constant.
       determinant/what-map-do-to-volume: The determinant and the trace of a linear map.
     atoms: [ana.linearise.determinant]
     shows:

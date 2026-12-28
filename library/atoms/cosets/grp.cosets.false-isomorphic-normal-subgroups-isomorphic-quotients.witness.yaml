@@ -17,8 +17,8 @@ source:
 refutes: grp.cosets.false-isomorphic-normal-subgroups-isomorphic-quotients
 references: []
 title: Two subgroups of order two in $\mathbb{Z}/4 \times \mathbb{Z}/2$
-gist: One subgroup of order $2$ has a four-group as quotient and the other a cyclic group of order $4$,
-  as the orders of cosets show.
+gist: One subgroup of order $2$ has a four-group as quotient and the other a cyclic group of order $4$, as the orders
+  of cosets show.
 parts:
 - id: witness
   title: The witness
@@ -32,7 +32,8 @@ requires:
   reason: The claim refuted compares the quotients by two normal subgroups that are isomorphic as groups.
 - atom: grp.cosets.order-in-quotient
   capability: apply
-  reason: The order of a coset is found as the least multiple of a representative that lies in the subgroup, once for $N$ and once for $M$.
+  reason: The order of a coset is found as the least multiple of a representative that lies in the subgroup, once
+    for $N$ and once for $M$.
 - atom: grp.products.direct-product
   capability: read
   reason: The group is a direct product, multiplied entry by entry.
@@ -52,3 +53,9 @@ relations:
 - relation: uses
   target: tech.distinguish-by-an-invariant
   reason: The two quotients of order 4 are told apart by whether one has an element of order 4.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B32.lean
+  declaration: Arche.Lessons.Sol.L1.B32.isomorphic_normal_quotients_witness
+  scope: The witness in Z/4 x Z/2 with both quotients, that no automorphism carries N to M, that no finite group
+    of order below 8 is a witness (by a counting proof, not a search), the witness 2Z and 3Z, and the negation of
+    the claim.

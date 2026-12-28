@@ -2,8 +2,7 @@ id: top.trace.intervals
 kind: statement
 cluster: top-trace
 status: draft
-body: Real intervals are connected, including half-open intervals, the whole line, singletons and
-  the unit interval.
+body: Real intervals are connected, including half-open intervals, the whole line, singletons and the unit interval.
 source:
   path: library/sources/B.p039-042.trace.json
   part: intervals
@@ -18,5 +17,10 @@ requires:
   reason: Use the ordinary topology.
 annotations:
   quoted:
-  - Use isPreconnected_Ioc, isPreconnected_Ioi, isConnected_univ, isConnected_singleton and the unitInterval
-    instance. The full classification and the source supremum argument remain open.
+  - Use isPreconnected_Ioc, isPreconnected_Ioi, isConnected_univ, isConnected_singleton and the unitInterval instance.
+    The full classification and the source supremum argument remain open.
+lean:
+  path: lean/Arche/Lessons/Astra/IntervalsAreConnected/Intervals.lean
+  declaration: Arche.Lessons.Astra.IntervalsAreConnected.Intervals.certificate
+  scope: All order-convex real subsets in the relative topology including the empty set, with the converse, all
+    named cases, and Mathlib connectedness whenever nonempty.

@@ -215,6 +215,8 @@ So [points that hardly move are close together][^still]. If neither moves at all
 
 There are points that move as little as we like, since $T^n x$ moves by at most $q^n c$. Choose $y_1, y_2, \dots$ so that $y_n$ moves by at most $\frac1n$. By the inequality they crowd together, and in a complete space they converge to a point $p$. The images $Ty_n$ are within $\frac1n$ of the $y_n$, so they converge to $p$ too. But they also converge to $Tp$, as before. So $Tp = p$.
 
+::proofs two-proofs
+
 Which proof is better? They need the same things, one factor and no holes. But the second leaves behind an inequality that knows nothing of any walk. Put the fixed point $p$ in place of $x$:
 
 $$d(y, p) \le \frac{d(y, Ty)}{1 - q} .$$

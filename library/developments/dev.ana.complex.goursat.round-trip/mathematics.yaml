@@ -1,0 +1,72 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Adding up steps" and the first pause'
+  claim: >-
+    For a continuous function f on a path the integral along the reversed path is the negative of the integral. On the straight way from u to v the integral of z-bar
+    is (v - u)(u-bar + v-bar)/2. For the closed path 0, 4, 3i, 0 the three sides give 8, -7/2 + 12i and -9/2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexGoursatRoundTrip1/Steps.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip1.Steps.steps
+    scope: "Reversal for arbitrary Mathlib paths with the complex multiplication form, the conjugation integral on every segment by reflection of the parameter, and all three specified complex values."
+- id: m2
+  place: '"Very many small triangles"'
+  claim: >-
+    Let f(z) = c + a(z - z0) + rho(z) be continuous on a triangle that contains z0, with |rho(z)| <= eps |z - z0| there. Then the integral round it is at most eps
+    d l in absolute value, where d is its diameter and l its circumference.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexGoursatRoundTrip1/Estimate.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip1.Estimate.certificate
+    scope: "Bounds the oriented integral on the closed triangle by epsilon times its metric diameter and perimeter under the exact expansion and pointwise bound. Includes degenerate triangles."
+- id: m3
+  place: '"Follow the worst part", last pause: "At most six of them contain p"'
+  claim: >-
+    Cut a triangle that is not degenerate n times into four through the midpoints of the sides. Every point of the plane lies in at most six of the 4^n closed triangles.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexGoursatRoundTrip1/Six.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip1.Six.certificate
+    scope: "Counts the four midpoint children recursively with multiplicities, obtaining exactly 4^n tiles and at most six closed tiles incident to each point for every nondegenerate initial triangle."
+- id: m4
+  place: '"A hole"'
+  claim: >-
+    The integral of 1/z once counterclockwise round |z| = r is 2 pi i for every r > 0, and that of z-bar is 2 pi i r^2. There is no function F on the plane without
+    0 with F' = 1/z, and on every open disc that does not contain 0 there is one, which can be chosen with e^F(z) = z.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexGoursatRoundTrip1/Hole.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip1.Hole.hole
+    scope: "Both circle integrals for every positive radius, nonexistence of a primitive off zero on the whole punctured plane, and a primitive exponentiating to z on any open disc avoiding zero."
+- id: m5
+  place: Problem "A function that measures area"
+  claim: >-
+    Let D be an open disc. A continuous function f on D gives round every triangle in D, counterclockwise, the area of the triangle if and only if f(z) = z-bar/(2i)
+    + F'(z) with a holomorphic function F on D whose derivative is continuous.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexGoursatRoundTrip1/Area.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip1.Area.characterize
+    scope: "Equivalence on an arbitrary open disc. Counterclockwise means noncollinear with nonnegative signed determinant area. Proves cancellation for collinear triples separately, constructs a holomorphic primitive of the difference with continuous derivative, and proves the converse."
+- id: m6
+  place: Problem "Work and outflow"
+  claim: >-
+    For real p, q, x, y the number (p - iq)(x + iy) has the real part px + qy and the imaginary part py - qx, and (y, -x) is (x, y) after a quarter turn to the right.
+    Round a counterclockwise triangle of area S the integral of the conjugate of v is 2iS for v(z) = z and 2S for v(z) = iz. If the conjugate of v is holomorphic
+    on a disc, its integral along every closed path in the disc is 0. For z != 0 and v(z) = z/|z|^2 the conjugate of v is 1/z.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexGoursatRoundTrip1/Flow.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip1.Flow.flow
+    scope: "Both components and the clockwise quarter turn, both triangle formulas for signed area, zero integral on closed finite concatenations of C¹ arcs in a disc for holomorphic conjugate velocity, and the radial source identity with its circle integral for every positive radius."
+- id: m7
+  place: 'The tool under "A hole", the conjugate on a closed way with corners'
+  claim: >-
+    Let p_1, ..., p_n be complex numbers with n >= 2, and let the closed path run straight from p_1 to p_2, and so on, and from p_n back to p_1. Then the
+    integral of z-bar along it is i times the sum of Im(conj(p_j) p_(j+1)), with p_(n+1) = p_1, so 2i times the area with signs, which is half of this sum. The
+    closed path with the corners -5/2 + 3i/2, -5/2 - 3i/2, -1 - 3i/2, 2 + 3i/2, 7/2 + 3i/2, 7/2 - 3i/2 has the area with signs 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexGoursatRoundTrip3/Closed.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexGoursatRoundTrip3.Closed.certificate
+    scope: "Integral as a sum of parametrized straight segments for arbitrary closed lists of at least two vertices. Both the imaginary-part formula and twice i times the signed shoelace area, with exact cancellation on the six given corners."

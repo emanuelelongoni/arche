@@ -182,6 +182,8 @@ $G$ moves its Sylow $p$-subgroups by conjugation. Any two are conjugate, so they
 
 The last entry is worth a thought. The second proof used only at the end that $S$ is a Sylow subgroup. Let $H$ be a subgroup with $p^j$ elements that is not yet a Sylow $p$-subgroup. Then $p$ divides $|G|/|H|$, and so also $|N(H)|/|H|$. By [Cauchy’s theorem](/atom/grp.actions.cauchy) the quotient $N(H)/H$ has a subgroup with $p$ elements. The elements of $N(H)$ whose cosets lie in it form a subgroup with $p \cdot |H|$ elements. Go on in this way until the full power of $p$ is reached. So one can build a Sylow subgroup from below, and each $H$ with $p^j$ elements lies in one.
 
+::proofs remainder-one
+
 :::write from-memory proof | From memory
 Prove without looking back that $n_p$ is $1$ modulo $p$. Mark the place where you use that $S$ and $R$ have the largest possible power of $p$ as their size.
 +++ hint

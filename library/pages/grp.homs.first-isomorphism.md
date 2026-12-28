@@ -165,6 +165,8 @@ Let $N$ be any normal subgroup of $G$ with $N \subseteq K$. If $aN = bN$, then $
 | What else does one get? | nothing, but it is the shortest | the product of cosets of a kernel makes sense, and why | a map on every $G/N$ with $N \subseteq K$, and what it still forgets |
 | Where does it go on? | to be used at once | to all sorts of algebraic structures | to the third isomorphism theorem |
 
+::proofs quotient-values
+
 ::drills limits
 
 :::write from-memory proof | From memory

@@ -381,7 +381,7 @@ An orientation-preserving homeomorphism of the circle has one average speed, up 
 ### What can happen on a plane?
 
 1. **Where does a bounded solution end up?** 6 atoms.
-   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology)
+   - *Needs, traced:* [What goes round a wire?](physics.md#currents)
 2. **When does a system oscillate for ever?** 6 atoms.
 
 ## Coming back

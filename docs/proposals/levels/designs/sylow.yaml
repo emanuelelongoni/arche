@@ -46,14 +46,13 @@ readings:
     exists: dev.grp.sylow.conjugacy.conjugate-and-counted
     answer: >-
       Let a $p$-subgroup $T$ act on the cosets of $S$. Their number is prime to $p$, so $T$ fixes a coset $gS$, which
-      says that $T \le gSg^{-1}$. If $S$ acts on the Sylow subgroups themselves, it fixes only itself, and their number
-      is $1$ modulo $p$.
+      says that $T \le gSg^{-1}$. If $S$ acts by conjugation on the Sylow $p$-subgroups themselves, for the same prime $p$, it fixes only itself, and their number is $1$ modulo $p$.
     opening: >-
       A group of order $24$ has one or three subgroups of order $8$, and one or four of order $3$. No other number can
       occur.
     able:
       - place any $p$-subgroup inside a conjugate of $S$
-      - list the possible numbers of Sylow subgroups from the order
+      - list the numbers of Sylow subgroups that the two tests on the order allow, by divisibility and by the remainder modulo $p$
       - use that a Sylow subgroup is normal exactly when it is the only one
     needs:
       sylow/existence: There is an $S$ to act on.
@@ -103,6 +102,7 @@ readings:
     leads:
       nilpotent/how-many-ways-can-finite: All Sylow subgroups normal is the same as every proper subgroup having a larger normaliser.
       plane-motions/which-figures-have-which-groups: The same step proves that every motion of the plane is a shift after a motion that fixes a chosen point. The shifts alone already carry any point to any other, as $N$ does with its Sylow subgroups.
+      nearest/what-gram-schmidt-s-procedure: The step back inside the subgroup also works for matrices. Gram and Schmidt show that rotations and reflections alone can carry the standard chain of subspaces to every other. So every invertible real matrix is an orthogonal matrix times an upper triangular one.
 
   - id: subgroups-and-quotients
     question: What happens to Sylow subgroups in subgroups and quotients?
@@ -183,7 +183,7 @@ readings:
       - count those of $GL_n(\mathbb{F}_q)$ by flags, and those of $S_p$ by dividing the number of $p$-cycles by $p - 1$
     needs:
       sylow/conjugacy: One found is all found.
-      fixed-points/congruence: A fixed vector exists.
+      fixed-points/congruence: On a vector space other than $\{0\}$ over the finite field the number of fixed vectors is a multiple of $p$. Since $0$ is fixed, some other vector is too.
     helps:
       complements/twist: Circles of circles are repeated semidirect products.
     atoms: [grp.sylow.sylow-of-gl, grp.linear.finite-field-p-subgroups-triangularise, grp.sylow.sylow-of-sp, grp.sylow.sylow-of-sn, grp.products.iterated-wreath-of-cp, grp.sylow.sylow-of-dihedral]

@@ -37,8 +37,8 @@ annotations:
   uses_note:
   - '[[grp.series.length-additive]]; [[grp.series.subnormal-closure-properties]].'
   packaging:
-  - 'Step 2 is the reusable part: among subnormal subgroups, $H < K$ implies $l(H) < l(K)$. It fails for
-    subgroups that are not subnormal: $A_4 < A_5$, and $l(A_4) = 3 > 1 = l(A_5)$.'
+  - 'Step 2 is the reusable part: among subnormal subgroups, $H < K$ implies $l(H) < l(K)$. It fails for subgroups
+    that are not subnormal: $A_4 < A_5$, and $l(A_4) = 3 > 1 = l(A_5)$.'
 requires:
 - atom: grp.series.length-additive
   capability: apply
@@ -49,3 +49,9 @@ requires:
 - atom: grp.series.composition-series
   capability: interpret
   reason: Identify the chains that have simple quotients at every step.
+lean:
+  path: lean/Arche/Lessons/Astra/SeriesMixedSheet1/Length.lean
+  declaration: Arche.Lessons.Astra.SeriesMixedSheet1.Length.byDrops
+  scope: Full finite-group chain bound and equality criterion. Splice at normal steps for length additivity, skip
+    repetitions, and count the strict drops without refining the given chain. The closing comparison about operators
+    is separate.

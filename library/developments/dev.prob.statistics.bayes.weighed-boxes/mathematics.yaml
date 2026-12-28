@@ -1,0 +1,36 @@
+# The mathematics that the reading states in its own prose and that no atom holds.
+- id: m1
+  place: '"Weigh every box again"'
+  claim: With w(N) = 1/binom(N,4), the sum over 30..61 divided by the sum over 30..100 is 0.9192..., and the mean of N is
+    41.03...; with w(N)/N the values are 0.9578... and 38.31....
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsBayesWeighedBoxes1/Boxes.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsBayesWeighedBoxes1.Boxes.original
+    scope: "Exact rational sums from 30 through 100 with both priors. Proves the four strict decimal brackets for probability through 61 and posterior mean."
+- id: m2
+  place: '"Is there a prior that says nothing?"'
+  claim: With w(N) = 1/binom(N,4) for N = 30..1000 the mean of N is 43.46....
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsBayesWeighedBoxes1/Boxes.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsBayesWeighedBoxes1.Boxes.enlarged
+    scope: "Telescopes the weights and the first moment through 1000, giving exactly 137750/3169 and hence the strict bracket 43.46 to 43.47."
+- id: m3
+  place: '"Somebody who does not believe in parameters"'
+  claim: For an exchangeable 0-1 sequence with a = E(X1), b = E(X1 X2) and M_n the mean of the first n terms, E((M_m - M_n)^2)
+    = (a-b)(1/m - 1/n) for 1 <= m <= n.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsBayesWeighedBoxes1/Moments.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsBayesWeighedBoxes1.Moments.m3
+    scope: "Uses the existing de Finetti frequency expansion for exchangeable binary observations. Proves the identity for 1 ≤ m ≤ n, the opening pair and mean-square convergence. Observations are indexed from zero."
+- id: m4
+  place: '"An urn that learns"'
+  claim: In the urn that starts with one red and one white ball a list of n colours with k red ones has the chance k!(n-k)!/(n+1)!,
+    and this is the integral of p^k (1-p)^(n-k) over [0,1].
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsBayesWeighedBoxes1/Urn.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsBayesWeighedBoxes1.Urn.m4
+    scope: "For every ordered color list, computes its probability using the sequential reinforced counts and proves both the factorial and integral formulas, including the empty list."

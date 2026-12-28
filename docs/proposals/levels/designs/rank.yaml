@@ -1,7 +1,7 @@
 title: Rank
 question: What is left of a map when both bases may be chosen?
 answer: >-
-  One number, the dimension of the image. With suitable bases the map sends the first $r$ basis vectors of the source to the first $r$ of the target, and the others to zero. The same number $r$ counts independent columns, independent rows, and the products of a column and a row that one must add to get the matrix. It is the least dimension of a space through which the map can be
+  If source and target are fixed and have finite dimension, one number, the dimension of the image. With suitable bases the map sends the first $r$ basis vectors of the source to the first $r$ of the target, and the others to zero. The same number $r$ counts independent columns, independent rows, and the products of a column and a row that one must add to get the matrix. It is the least dimension of a space through which the map can be
   led. Counting what a map kills in a subspace explains how it behaves for products.
 belongs: >-
   A reading belongs if it concerns linear maps up to a change of both bases, or the rank of a matrix. Procedures for finding the rank belong with elimination.
@@ -27,11 +27,11 @@ readings:
       proofs: [lin.factor.same-loss.proof, lin.factor.same-reach.proof, lin.factor.one-sided.proof]
       examples: [lin.exchange.false-shift.witness]
     leads:
-      dual/what-subspace-become-among-measurements: For functionals this says that an equation that follows from others is a combination of them.
+      dual/what-subspace-become-among-measurements: For functionals this says that an equation $f(v)=0$ follows from finitely many others of this form exactly if $f$ is a linear combination of their functionals.
       kill/maps-out: 'A ring map factors through $R/I$ exactly if it sends $I$ to zero. For linear maps with $\ker T\subseteq\ker S$ one gets more: $S=QT$ with a linear $Q$ defined on the whole target of $T$, not only on its image, because the image has a complement.'
       first-rings/what-one-sided-inverse-allow: The linear maps of a space to itself form a ring, and the shift is an element with an inverse on one side only.
     note: >-
-      The two statements are partners under duality: turn all arrows round, exchange kernel and image, and turn the inclusion round. Say so. For the second statement add that $R$ may be changed by any linear map into $\ker T$. In both proofs a choice is made, of a complement in one and of originals in the other, and this is where the scalars must form a field. For the group of integers the surjective map to the two classes modulo $2$ has no homomorphism back that composes with it to the identity, because $1+1$ is $0$ there and only $0$ has this property in the integers. The example
+      The two statements are partners under duality: turn all arrows round, exchange kernel and image, and turn the inclusion round. Say so. For the second statement add that $R$ may be changed by any linear map into $\ker T$. In both proofs a choice is made, of a complement in one and of originals in the other, and over a field both choices can always be made. Over other rings they can fail. For the group of integers the surjective map to the two classes modulo $2$ has no homomorphism back that composes with it to the identity, because $1+1$ is $0$ there and only $0$ has this property in the integers. The example
       is the shift of sequences, where $S\circ T$ is the identity and $T\circ S$ is not. The reader may be asked for all $R$ with $R\circ T=\mathrm{id}$ for $T(x)=(x,2x)$. Picture: $V$, $Y$ and $Z$ as three discs, with the kernel of $T$ inside that of $S$.
 
   - id: what-two-free-bases-leave
@@ -39,14 +39,14 @@ readings:
     question: What is left when both bases are free?
     role: spine
     answer: >-
-      Only the rank. Begin with a basis of the image, take originals, and add a basis of the kernel. In these bases the matrix has $r$ ones on the diagonal and zeros elsewhere. So two maps between the same spaces are the same up to isomorphisms of source and target exactly if their ranks agree, and the $m$ by $n$ matrices fall into $\min(m,n)+1$ classes.
+      Between two fixed spaces of finite dimension only the rank. Begin with a basis of the image, take originals, and add a basis of the kernel. Complete the basis of the image to a basis of the target. In these bases the matrix has $r$ ones on the diagonal and zeros elsewhere. So two maps between these spaces are the same up to isomorphisms of source and target exactly if their ranks agree, and the $m$ by $n$ matrices fall into $\min(m,n)+1$ classes.
     opening: >-
       Over the field with two elements there are $16$ matrices with two rows and two columns. Allow row and column operations. Count two as the same if such operations lead from one to the other. How many are left? Guess before you read on. There are three: no one at all, one $1$ in the corner, and two on the diagonal. The three classes have $1$, $9$ and $6$ members.
     able:
       - find bases that make a given map as simple as possible
       - decide whether two matrices describe the same map in different bases
       - give two square matrices of the same rank whose squares have different ranks
-      - count the matrices of each rank over a finite field
+      - over the field with two elements, count the two by two matrices of each rank and the invertible square matrices of any size
     needs:
       dimension/what-equal-dimension-buy: The count of kernel and image.
       basis/matrix-two-bases: The matrix of a map, and how it changes.
@@ -61,6 +61,7 @@ readings:
     leads:
       pid-modules/which-matrices-equivalent-over-integers: With invertible changes of rows and columns a matrix over a field becomes a diagonal of ones and zeros. Over the integers it becomes a diagonal $a_1,a_2,\ldots$ in which each number divides the next, and these are determined up to sign.
       invariant/what-eigenvalue-depend-on: With one basis for source and target the rank is only the beginning.
+      cycles/when-two-permutations-conjugate: Two free bases leave only the rank, one basis for both sides leaves much more. For permutations the contrast is sharper. With separate names before and after, every permutation looks like the one that moves nothing. With the same names, the cycle lengths remain.
     note: >-
       This is a classification, and the page should say what that means: a list of all classes, and a way to find the class of a given map. Elimination allows a free basis only in the target, and then the whole reduced form remains. With both free the rank remains. The proof by operations continues where elimination stops and clears the rows with column operations. The statement for matrices is the statement for maps read in the standard bases, and the page says so. The proof by adapted bases that the comparison names is the proof shown for maps. Its remark on the integers can be left out. The numbers $1$, $9$, $6$ are found by hand: a matrix of rank $1$ is a nonzero column times a nonzero row, and there are $3\cdot3$ of them. Picture: the same map drawn twice, once with each basis vector sent to a combination and once with $r$ parallel arrows and the rest going to zero.
 
@@ -86,8 +87,9 @@ readings:
       compares: [lin.rank.row-is-column.comparison]
     leads:
       svd/how-well-can-matrix-compressed: A table of measured numbers rarely has small rank, but it may be close to one that has.
+      series-memory/what-recurrence-knows: The table with the entries $(i+j)^2$ is made from one sequence, the squares. For a sequence $a_0,a_1,\ldots$ take the endless table with the entries $a_{i+j}$, where $i$ and $j$ start at $0$. It has finite rank exactly if the sequence satisfies, from its start, a linear recurrence with constant coefficients and without a constant term. If the sequence is not zero, the rank is then the least order of such a recurrence. For the squares, over the rational numbers, both are $3$.
     note: >-
-      The comparison names four proofs. Two are shown. The proof by elimination is linked, and that by right angles needs real numbers and a length. The page can shorten the comparison to the first three. The example computes the rank from below with three columns, by hand. Say what a factorisation is for: a table of rank $r$ with $m$ rows and $n$ columns can be stored in $r(m+n)$ numbers, which saves space if $r$ is small. The reader may be asked for the rank of the table with the entries $2^{i+j}$. Picture: a large square written as a tall
+      The comparison names four proofs. Two are shown. The proof by elimination is linked, and that by right angles needs an inner product with positive lengths, over the real numbers or, with conjugation, over the complex ones. The page can shorten the comparison to the first three. The example computes the rank from below with three columns, by hand. Say what a factorisation is for: a table of rank $r$ with $m$ rows and $n$ columns can be stored in $r(m+n)$ numbers, which saves space if $r$ is small. The reader may be asked for the rank of the table with the entries $2^{i+j}$. Picture: a large square written as a tall
       thin rectangle times a low wide one.
 
   - id: how-rank-behave-under-sums
@@ -112,7 +114,8 @@ readings:
       examples: [lin.rank.false-ab-ba.witness]
       refutes: [lin.rank.false-ab-ba]
     leads:
-      annihilate/what-powers-nilpotent-matrix-show: The drops in the ranks of the powers of a matrix with a power zero say how long its chains are.
+      canonical/what-chains-nilpotent-operator: The drops in the ranks of the powers of a matrix with a power zero say how long its chains are.
+      nearness/what-lengths-say: Take real matrices with at least one row and one column. The distance $\operatorname{rank}(A - B)$ does not change if both matrices are shifted. Still it comes from no length of vectors, because for $A\ne0$ the length of $2A$ would be twice that of $A$, and the two have the same rank. There you see which two demands a distance must meet.
     note: >-
       The claim of the opening is settled by the problem x.lin.factor.falling-ranks. The other problem is x.lin.rank.idempotent. The refuted claim is tempting because $AB$ and $BA$ have the same sum of diagonal entries. It breaks because the image of one factor can lie in the kernel of the other in one order only. Picture: three spaces in a row with images that get narrower, and the part lost at each step shaded.
 

@@ -3,8 +3,7 @@ question: What are the subgroups of a group with one generator?
 answer: >-
   They have one generator too. In the integers they are the multiples of a fixed number, and one contains another when
   the numbers divide the other way. In a cyclic group of order $n$ there is one subgroup for each divisor of $n$, and
-  no other. This can be turned round: a finite group is cyclic if the equation $x^d = e$ never has more than $d$
-  solutions. That is why the units modulo a prime are cyclic.
+  no other. This can be turned round: a finite group is cyclic if for every $d \ge 1$ the equation $x^d = e$ has at most $d$ solutions. That is why the units modulo a prime are cyclic.
 belongs: >-
   A reading belongs if one element generates the group it speaks about, or if it proves that one does. Homomorphisms
   out of cyclic groups belong with homomorphisms, products of cyclic groups with direct products.
@@ -75,7 +74,7 @@ readings:
       grp.zoo.cyclic-subgroup-divisor-correspondence: The same, as a correspondence with divisors.
     leads:
       homs/out-of-cyclic: A homomorphism out of a cyclic group is one choice, and here one sees which choices are allowed.
-      finite-fields/which-contains-which: A cyclic group with $n$ elements has exactly one subgroup with $d$ elements for each divisor $d$ of $n$, and no others. A field with $p^n$ elements has exactly one subfield with $p^d$ elements for each divisor $d$ of $n$, and no others.
+      finite-fields/which-contains-which: A cyclic group with $n$ elements has exactly one subgroup with $d$ elements for each divisor $d$ of $n$, and no others. For a prime $p$, a field with $p^n$ elements has exactly one subfield with $p^d$ elements for each divisor $d$ of $n$, and no others.
     note: >-
       First pull back to the integers, which shows that every subgroup is cyclic. The proof by solutions uses this and
       shows only that there is no second one.
@@ -87,7 +86,7 @@ readings:
     answer: >-
       The numbers of solutions of $x^d = e$. A finite group is cyclic exactly when for each $d \ge 1$ there are at
       most $d$ solutions. Elements of order $d$ come in blocks of $\varphi(d)$, one block for each cyclic subgroup of
-      order $d$. If there are at most $d$ solutions, one such subgroup already contains them all, so there is at most
+      order $d$. If there are at most $d$ solutions and there is such a subgroup, its $d$ elements are all of them, so there is at most
       one block. But the numbers $\varphi(d)$ for the divisors of $n$ add up to $n$, so no block may be missing, not
       even the one for $n$.
     opening: >-
@@ -113,9 +112,10 @@ readings:
       refutes: [grp.foundations.false-prime-exponents-suffice, grp.foundations.false-counting-criterion-infinite]
     leaves:
       grp.foundations.elements-of-order-d-in-cyclic-count: The count alone.
-      grp.foundations.cyclic-by-prime-power-root-counts: A sharper test, which looks at few exponents.
+      grp.foundations.cyclic-by-prime-power-root-counts: It is enough to test $n/p$ and the largest power of $p$ that divides $n$, for each prime $p$ that divides $n$.
     leads:
       polynomial-choices/when-do-values-decide: A finite group is cyclic if $x^d=1$ has at most $d$ solutions in it for every $d\ge1$. In a field $X^d-1$ has at most $d$ roots. So every finite group of nonzero elements of a field, under multiplication, is cyclic.
+      annihilate/when-one-vector-carry-whole: A finite group is cyclic exactly when for every $d \ge 1$ the equation $x^d = e$ has at most $d$ solutions. Linear maps $T$ of a space of finite dimension over a field to itself have a twin. Some $v, Tv, T^2v, \dots$ span the space exactly when no kernel of $f(T)$, $f \neq 0$, has a dimension above the degree of $f$.
 
   - id: units-prime
     question: Why are the units modulo a prime cyclic?
@@ -123,7 +123,7 @@ readings:
     exists: dev.grp.foundations.primitive-root-mod-p.units-of-a-prime
     answer: >-
       Because modulo a prime a polynomial of degree $d$ whose leading coefficient is not zero has at most $d$ roots.
-      So $x^d = 1$ never has more than $d$ solutions, and the count does the rest. The same holds for every finite
+      So for every $d \ge 1$ the equation $x^d = 1$ has at most $d$ solutions, and the count does the rest. The same holds for every finite
       group of nonzero elements of a field. The proof does not say which unit generates, but a given one is quickly
       tested.
     opening: >-
@@ -182,5 +182,7 @@ readings:
       grp.homs.primitive-root-lifts-to-odd-prime-powers: Another way to find a primitive root modulo $p^e$. A good exercise.
       grp.homs.primitive-root-odd-prime-power-coprime-orders: Part of the statement on odd prime powers.
       grp.homs.units-mod-power-of-two-exponent-bound: Part of the statement on powers of two.
+    leads:
+      first-rings/square-one: The units modulo $n$ are cyclic exactly when $x^2 = 1$ has no solutions modulo $n$ except $1$ and $-1$. The other page starts from this equation, asks where the school proof breaks, and shows that every extra solution splits $n$ into two factors.
     note: >-
       A primitive root modulo $p$ need not be one modulo $p^2$: modulo nine $8$ has order two.

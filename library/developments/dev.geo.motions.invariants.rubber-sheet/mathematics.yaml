@@ -1,0 +1,135 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"The clever person"'
+  claim: Let K be a field. Every function on the pairs of different points of K^2 that is invariant under all invertible affine maps is constant.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoMotionsInvariantsRubberSheet1/Affine.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Affine.constant
+    scope: "All distinct pairs over a field, arbitrary target."
+- id: m2
+  place: Three points on a line
+  claim: Let K be a field, and let P, Q, R in K^2 with P different from Q and R = P + t(Q - P). An invariant function under the invertible affine maps has
+    the same value on (P,Q,R) and (P',Q',R') if R' = P' + t(Q' - P') with the same t and P' different from Q'. The number t itself is invariant.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoMotionsInvariantsRubberSheet1/Affine.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Affine.parameter
+    scope: "Equal values for matching affine parameters and uniqueness of the transported parameter."
+- id: m3
+  place: '"What can be measured"'
+  claim: Let a group G act on a set L. A function on L is G-invariant if and only if it is constant on the orbits.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoMotionsInvariantsRubberSheet1/Relations.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Relations.invariant
+    scope: "Invariance is equivalent to constancy on each orbit."
+- id: m4
+  place: Pairs and distances
+  claim: For points of the Euclidean plane with |PQ| = |P'Q'| there is an isometry that sends P to P' and Q to Q'. For P different from Q and P' different
+    from Q' there is a similarity that does so.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoMotionsInvariantsRubberSheet1/Plane.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Plane.distances
+    scope: "Euclidean plane as complex numbers, including coincident points for isometries."
+- id: m5
+  place: '"Work with the best one"'
+  claim: 'In every triangle of the real plane the three medians have a common point, the average of the corners. (Proof of the page: the statement is invariant
+    under invertible affine maps, these are transitive on triangles, and it holds for an equilateral triangle.)'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoMotionsInvariantsRubberSheet1/Plane.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Plane.mediansAtMean
+    scope: "The average lies on all three medians by equilateral symmetry and affine transport."
+- id: m6
+  place: '"One relation knows the group"'
+  claim: Let X = {x_1,...,x_n} be finite, G a group of permutations of X, and R the set of the lists (g(x_1),...,g(x_n)), g in G. A permutation f of X maps
+    R into R if and only if f lies in G.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoMotionsInvariantsRubberSheet1/Relations.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Relations.recover
+    scope: "The list orbit recognizes subgroup membership for any surjective enumeration."
+- id: m7
+  place: '"Too few places"'
+  claim: Let n >= 3 and k <= n-2. Every set of k-tuples of points of {1..n} that is invariant under the alternating group is invariant under the symmetric
+    group. For n >= 2 there is an invariant set of n-tuples of the alternating group that is not invariant under the symmetric group.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoMotionsInvariantsRubberSheet1/Transitive.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Transitive.m7
+    scope: "All arities through n minus two, and an n-ary separating relation."
+- id: m8
+  place: '"What finitely many places can tell"'
+  claim: Let G be a group of permutations of a set X and f a permutation of X. f preserves every relation of finite arity that all of G preserves if and
+    only if for each finite list of points a_1..a_k there is g in G with g(a_i) = f(a_i) for all i. For the group of the permutations of the natural numbers
+    that move only finitely many numbers, every permutation f has this property.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoMotionsInvariantsRubberSheet1/Relations.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Relations.finite_lists
+    scope: "Finite-list agreement characterizes preservation, including every permutation for the finitary subgroup on naturals."
+- id: m9
+  place: '"Three steps are one step"'
+  claim: 'For a relation between two sets and the maps M -> M*, S -> S* that it induces between subsets: M is contained in M**, and M*** = M*. For the relation
+    ''keeps'' between permutations of a finite set X and relations of finite arity on X, M** = M for a set M of permutations if and only if M is a subgroup.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoMotionsInvariantsRubberSheet1/Relations.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Relations.closure
+    scope: "Double and triple dual laws, and precisely subgroups are closed on finite sets."
+- id: m10
+  place: Problem "One seventh"
+  claim: Let A, B, C be the corners of a triangle in the real plane, D = B + (C-B)/3, E = C + (A-C)/3, F = A + (B-A)/3. The triangle formed by the lines
+    AD, BE, CF has one seventh of the area of ABC.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoMotionsInvariantsRubberSheet1/Seventh.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Seventh.m10
+    scope: "Unique intersections and area ratio using Routh with three ratios of one half."
+- id: m11
+  place: Problem "Only turns"
+  claim: Let R be the set of the pairs (i, i+1) in Z/4. The permutations of Z/4 that map R into R are exactly the four translations. Every subset of Z/4
+    that is invariant under the translations is empty or Z/4.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoMotionsInvariantsRubberSheet1/Turns.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Turns.m11
+    scope: "Exactly four translations preserve successor pairs and the only invariant subsets are empty or full."
+- id: m12
+  place: Problem "Nothing but equality"
+  claim: Let X have at least k points and let G be a group of permutations of X that is transitive on the k-tuples of different points. Every relation with
+    at most k places that G preserves is preserved by all permutations of X. If X has at least two points, the binary relations preserved by all permutations
+    are the empty one, equality, inequality and all pairs.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoMotionsInvariantsRubberSheet1/Transitive.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Transitive.m12
+    scope: "Includes repeated entries and the four binary relations on any nontrivial set."
+- id: m13
+  place: The question on the three heights
+  claim: Let f(x) = Ax + b be an affine map of the Euclidean plane with A invertible. Suppose that for every triangle PQR that is not flat f sends the line of
+    each height of PQR onto the line of the height of f(P)f(Q)f(R) from the corresponding corner. Then there is c > 0 with |f(x) - f(y)| = c|x - y| for all x and y.
+    Conversely every such f sends heights to heights in this sense.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoMotionsInvariantsRubberSheet3/Heights.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet3.Heights.certificate
+    scope: "For every invertible affine plane map, equivalence between exact image equality of corresponding altitude lines for all ordered nondegenerate triangles and a single positive scale for all distances. The two edge vectors at the second vertex encode nondegeneracy."
+- id: m14
+  place: What the tool carry says
+  claim: "Let PQR and P'Q'R' be triangles of the Euclidean plane that are not flat. There is an isometry of the plane with P to P', Q to Q', R to R' if and only if corresponding sides have equal lengths, and a similarity that does so if and only if there is c > 0 such that each side of P'Q'R' is c times as long as the corresponding side of PQR. Let P be different from Q, P' different from Q', R = P + t(Q - P) and R' = P' + t'(Q' - P'). There is an isometry that carries P, Q, R to P', Q', R' in this order if and only if |PQ| = |P'Q'| and t = t'. There is such a similarity if and only if t = t', and such an invertible affine map if and only if t = t'. No invertible affine map carries a triangle that is not flat to three points of one line."
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoMotionsInvariantsRubberSheet4/Carry.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet4.Carry.certificate
+    scope: "All ordered triple tests in the Euclidean plane modeled by complex numbers. Scale one gives isometries, any positive scale gives similarities. Includes collinear parameters at both endpoints and impossibility of flattening by an affine bijection."
+- id: m15
+  place: What the tool one-triangle says
+  claim: "Let E be a triangle of the Euclidean plane with three equal sides, T = ABC a triangle that is not flat, and f the affine map that carries the corners of E to A, B, C. The image under f of the line of the height of E from the first corner is the line of the median of T from A. It is the line of the height of T from A if and only if |AB| = |AC|."
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoMotionsInvariantsRubberSheet4/Median.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet4.Median.certificate
+    scope: "Exact image of the whole altitude line and the target altitude criterion for nonflat triangles. Equal lengths of the two source sides at the first corner suffice."

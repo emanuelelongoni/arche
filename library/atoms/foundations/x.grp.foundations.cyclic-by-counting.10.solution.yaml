@@ -19,8 +19,7 @@ source:
 solves: x.grp.foundations.cyclic-by-counting.10
 techniques:
 - atom: tech.exponent-map
-  citation: '[[tech.exponent-map]]: the product of all elements of a cyclic group is computed as a sum
-    of exponents.'
+  citation: '[[tech.exponent-map]]: the product of all elements of a cyclic group is computed as a sum of exponents.'
 references:
 - grp.abelian.product-of-all-elements
 - grp.foundations.wilson-theorem.proof-conjugate-p-cycles
@@ -33,5 +32,10 @@ annotations:
   technique_note:
   - '[[tech.exponent-map]]: the product of all elements of a cyclic group is computed as a sum of exponents.'
   related_uses:
-  - '[[grp.abelian.product-of-all-elements]]; [[grp.foundations.wilson-theorem.proof-conjugate-p-cycles]], where the same congruence
-    is obtained by counting fixed points; Exercise 11.'
+  - '[[grp.abelian.product-of-all-elements]]; [[grp.foundations.wilson-theorem.proof-conjugate-p-cycles]], where
+    the same congruence is obtained by counting fixed points; Exercise 11.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B48.lean
+  declaration: Arche.Lessons.Sol.L1.B48.wilson_with_primitive_root
+  scope: Wilson's theorem for every prime, and that g to the (p-1)/2 is -1 for every primitive root g of an odd
+    prime. The proof uses Mathlib.

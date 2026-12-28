@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
+import { parse as written } from "../inquiry/parse.js";
 
 export type Role = "spine" | "tangent" | "bridge";
 /** What is linked to, with the reason. */
@@ -17,7 +18,7 @@ export interface PlanReading {
   id: string;
   question: string;
   role: Role;
-  /** The written reading, by its name in library/developments. */
+  /** The written reading, by its name in library/developments. Left out while it is not in this copy of the library. */
   exists?: string;
   /** Its statements. */
   atoms: string[];
@@ -37,12 +38,14 @@ export interface PlanInquiry {
   id: string;
   /** Designed in full, or only an outline. */
   designed: boolean;
-  /** A short name. Only a designed inquiry has one. */
+  /** A short name. Only an inquiry that is designed or written has one. */
   title?: string;
   question: string;
   answer?: string;
   readings: PlanReading[];
   missing: Lack[];
+  /** The chapters of its text, when it is written: library/inquiries/<id>/text.md. */
+  chapters: { title: string; ask: string }[];
 }
 export interface PlanTreatise {
   id: string;
@@ -76,7 +79,7 @@ export function readPlan(root: string): Plan {
     id: r.id,
     question: r.question,
     role: r.role,
-    exists: r.exists,
+    exists: r.exists && existsSync(path.join(root, "library", "developments", `${r.exists}.md`)) ? r.exists : undefined,
     atoms: r.atoms ?? [],
     needs: (designed ? r.needs : traced[`${inquiry}/${r.id}`]) ?? {},
     helps: r.helps ?? {},
@@ -90,7 +93,9 @@ export function readPlan(root: string): Plan {
   const inquiry = (place: Raw): PlanInquiry => {
     const design = designs.get(place.id);
     const q = design ?? place;
-    return { id: place.id, designed: !!design, title: design?.title, question: q.question, answer: design?.answer, readings: (q.readings ?? []).map((r: Raw) => reading(place.id, !!design, r)), missing: q.missing ?? [] };
+    const at = path.join(root, "library/inquiries", place.id, "text.md");
+    const text = existsSync(at) ? written(readFileSync(at, "utf8")) : null;
+    return { id: place.id, designed: !!design, title: text?.title ?? design?.title, question: text?.question ?? q.question, answer: design?.answer, readings: (q.readings ?? []).map((r: Raw) => reading(place.id, !!design, r)), missing: q.missing ?? [], chapters: text?.chapters.map(({ title, ask }) => ({ title, ask })) ?? [] };
   };
   const { arcs, turns } = file("arcs.yaml");
   return {

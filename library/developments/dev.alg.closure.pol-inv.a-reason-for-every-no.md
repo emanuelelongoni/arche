@@ -66,7 +66,7 @@ These four rows are our relation $\varrho$. It has four rows and four places.
 :::pause
 Which operations with two places preserve this $\varrho$? First, why do $\wedge$ and $\vee$ preserve it? And then let $f$ with two places preserve it. Apply $f$ to the rows of $x$ and of $y$. What do you get?
 +++
-If one applies $\wedge$ to the rows of two operations $g$ and $h$, place by place, one gets the row of $g \wedge h$. This can be built if $g$ and $h$ can. So it is one of the rows.
+If one applies $\wedge$ to the rows of two operations $g$ and $h$, place by place, one gets the row of $g \wedge h$. This can be built if $g$ and $h$ can. So it is one of the rows. In the same way $\vee$ gives the row of $g \vee h$. The operations $x$ and $y$ preserve $\varrho$ too: each returns one of the rows it was given.
 
 In the four columns the rows of $x$ and $y$ have the entries $00$, $01$, $10$, $11$. So if one applies $f$ to them, one gets $f(0,0), f(0,1), f(1,0), f(1,1)$. *This is the row of $f$ itself.* If $f$ preserves $\varrho$, this row belongs to $\varrho$. So $f$ is one of the four operations.
 :::
@@ -107,7 +107,9 @@ If two maps move only finitely many numbers, then so does one after the other. B
 Let $g$ send each of the numbers $a_1, \dots, a_k$ to the next one, and leave all others where they are. It moves only finitely many numbers. So it preserves the relation, and $(g(a_1), \dots, g(a_k)) = (a_1 + 1, \dots, a_k + 1)$ belongs to it.
 :::
 
-A relation looks through a window with $k$ places. Through each such window the map $a \mapsto a + 1$ looks like one that can be built. Finitely many windows never show that it cannot. It takes infinitely many.
+A relation looks through a [window with $k$ places][^elsewhere]. Through each such window the map $a \mapsto a + 1$ looks like one that can be built. For any finite list of numbers there is one map that can be built and agrees with it there. But no single one agrees with it on all numbers, and no relation can say so.
+
+[^elsewhere]: Open sets of an infinite product look through such windows too: around each of its points, such a set contains a smaller open set that restricts only finitely many coordinates. In that topology $a \mapsto a + 1$ is a limit of maps that move finitely many numbers. [How many coordinates may an open set restrict?](/read/dev.top.built.product-map.all-coordinates)
 
 ::drills infinite
 

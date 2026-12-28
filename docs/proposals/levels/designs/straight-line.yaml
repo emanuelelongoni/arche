@@ -1,0 +1,103 @@
+title: Weights at right angles
+question: How sure is a line through a cloud of points?
+answer: >-
+  The data are one point in a space with many dimensions, and the model is a subspace. Look at the estimates of a given quantity that are weighted sums of the data and right on average. If the errors have the mean $0$ and the same variance $\sigma^2$ and are uncorrelated, the standard deviation of such an estimate is $\sigma$ times the length of its list of weights. So the one with the shortest weights is as sure as possible, and these weights lie in the subspace of the model.
+  What sticks out of the subspace is pure noise, if the model is right. So the same data also show how large the noise is, if there are more of them than dimensions in the subspace. And to ask whether a term of the model is needed is to compare two sides of a right-angled triangle.
+belongs: >-
+  A reading belongs if the unknown means lie in a subspace and the question is answered by a right angle. How the nearest point of a subspace is found belongs to the inquiry on nearest points. Rules for tests and confidence sets of every kind belong to the law behind the sample. Models whose answer is a chance have an inquiry of their own.
+readings:
+  - id: why-least-squares
+    question: Why squares?
+    role: spine
+    exists: dev.prob.line.gauss-markov.two-stones
+    answer: >-
+      Because the uncertainty of a weighted sum is the length of its weights, times $\sigma$. This holds for errors with the mean $0$ and the same variance $\sigma^2$ that are uncorrelated. The lists of weights that estimate a given quantity without bias, if there are any, form a point, a line, a plane or a flat space of more dimensions. The shortest list is the foot of the perpendicular from $0$. This is the way of least squares, and no linear unbiased way has a smaller variance. For $\sigma > 0$ every other one has a larger variance. If the errors are independent and normal, it is the best of all unbiased ways, and for other errors it need not be.
+    opening: >-
+      You have a balance with two pans and two stones. The balance shows by how much the left pan is heavier, with an error that has the mean $0$ and the same positive variance for every load. The errors of different weighings are uncorrelated. There is time for two weighings. You could weigh one stone and then the other. Is there a better way to use the two weighings?
+    able:
+      - write an experiment as a matrix, and read the variance of a linear estimate as a squared length times $\sigma^2$
+      - prove the theorem of Gauss and Markov by dropping one perpendicular
+      - choose the places of the measurements so that a slope or a height becomes as sure as possible
+      - name an unbiased rule that beats least squares, and say which hypothesis is missing
+    needs:
+      nearest/which-solution-best-when-none: The best solution of a system without a solution, and why a right angle finds it.
+      nearest/how-shadow-vector-computed: The orthogonal projection onto a subspace.
+      independence/why-may-expectations-always-added: Means may always be added. There variances are added for variables that are pairwise independent, on a finite space. The page expands the square once more and sees that uncorrelated is enough.
+    helps:
+      statistics/how-well-can-parameter-estimated: What it means that a rule is unbiased, and the bound of Cramér and Rao for the last part.
+    atoms: [prob.line.gauss-markov, prob.line.normal-best]
+    shows:
+      terms: [prob.line.model]
+      proofs: [prob.line.gauss-markov.proof]
+      examples: [prob.line.eg-line, prob.line.false-best.witness]
+      refutes: [prob.line.false-best]
+    leads:
+      designs/what-matrices-signs-give: Good plans of weighing are matrices of signs whose columns are perpendicular. When they exist is a question of counting, and it is not settled for all sizes.
+      spectral/why-has-symmetric-matrix-orthonormal: The covariances of the estimates form a symmetric matrix, and among all combinations of the unknowns whose coefficients form a vector of length $1$, its eigenvectors show those that are known best and worst.
+    note: >-
+      The two stones carry the page. The wrong turn is to weigh them one after the other. It breaks when the reader weighs both stones together and then one against the other, and calculates the variance of half the sum and of half the difference of the two results. For each stone the variance is halved, although no weighing has become more precise. Ask why before the theorem is stated. The weights $(1,0)$ have become $(\frac12,\frac12)$, and these are shorter. Then a third weighing is allowed, and there are many linear unbiased ways to estimate the weight of one stone. Their lists of weights lie on one line, and this is the picture: a line in space, the plane of the model, and the shortest of all vectors that end on the line. The proof is this picture.
+      The straight line through points comes after the theorem, as its use. The places decide how sure the line is before any height has been measured. Keep the refuted claim for the end. Three measurements with sharp ends are enough, and the calculation may be folded. Do not prove the theorem for normal errors; say what it adds. Close with x.prob.line.four-weighings, and use x.prob.line.unequal-instruments as a drill or a second problem.
+
+  - id: how-noise-is-measured
+    question: How does one measure the noise with the same data?
+    role: spine
+    exists: dev.prob.line.residual.three-angles
+    answer: >-
+      Look at the part of the data that is perpendicular to the model. If the model is right, the unknown means do not reach it, so it contains only noise. Let the errors have the mean $0$ and the same variance and be uncorrelated, and let the perpendicular part have at least one dimension. Then its squared length divided by its number of dimensions is right on average for this variance. If the errors are also independent and normal, a rotation shows that this part is independent of the fitted values. Take a quantity that has linear unbiased estimates, and let its shortest list of weights $a_0$ not be $0$. The error of its least squares estimate, divided by $s\|a_0\|$, has a law without any unknown. Here $s^2$ is the measured variance. One can put it in a table.
+    opening: >-
+      Somebody measures the three angles of a triangle and finds $61$, $52$ and $70$ degrees. Together they are $183$. Nobody knows the true angles, and nothing was measured twice. And yet these three numbers say something about how good the instrument is.
+    able:
+      - find the residual and its number of degrees of freedom, and estimate the variance of the errors
+      - explain why one divides by $n-1$ for a plain average, and by which number in other models
+      - calculate an interval for a slope, a height or a difference, and say what is assumed
+      - say why the independence can fail for errors that are not normal
+    needs:
+      straight-line/why-least-squares: Weights as vectors, and their lengths as uncertainties.
+      spectral/what-orthogonal-map-look-like: An orthogonal matrix keeps lengths and volumes. The density of independent normal variables with the mean $0$ and the same variance depends only on the length, and so the rotated vector has the same law.
+      statistics/what-does-level-promise: What an interval with a level promises.
+      independence/when-does-one-say-nothing: Independence. The page needs it for variables with densities, and recalls that the joint density is then a product.
+    helps:
+      gaussian-vectors/what-characterises: In at least two dimensions a vector with independent coordinates whose law stays the same under all orthogonal maps is normal with the mean $0$ and the same variance for all coordinates, or constantly $0$. The page quotes this theorem of Maxwell.
+    atoms: [prob.line.split, prob.line.residual, prob.line.student]
+    shows:
+      terms: [prob.line.laws]
+      proofs: [prob.line.split.proof, prob.line.residual.proof, prob.line.student.proof]
+      examples: [prob.line.false-independent.witness]
+      refutes: [prob.line.false-independent]
+    leads:
+      gaussian-vectors/what-characterises: The step of this page works because the standard normal law looks the same in all directions and has independent coordinates. In at least two dimensions only its multiples do both, with the constant $0$ as the extreme case.
+      annihilate/what-one-equation-tell: A projection satisfies $M^2=M$, so every eigenvalue is $0$ or $1$, and its trace is its rank. This is where the number of degrees of freedom comes from.
+    note: >-
+      The triangle is the opening, since there the model is a plane and the residual one number. It is $3$ degrees, shared equally as $1,1,1$, and the squared length $3$ is spread over one dimension. So the estimate of $\sigma^2$ is $3$. The model here is a plane that does not go through the origin; subtract $60$ from each angle and it does. Say in the margin that plane triangles are meant. The errors are supposed to have the mean $0$ and the same variance and to be uncorrelated. The wrong turn is to divide the residual sum of squares by the number of observations. It breaks for two measurements of one length, where the reader calculates the mean over four equally likely cases.
+      The proof that teaches most is prob.line.split.proof: the density knows only the length, so choose axes that suit the question. The $t$ law is defined as the law of a quotient, before its density is mentioned. Fold the density, and show why the tails are heavier by the concave function. Data for the inquiry: at the places $-2,-1,0,1,2$ the heights $1,3,2,5,4$, invented. The line has the slope $0.8$ and the height $3$ in the middle, the residual sum of squares is $3.6$, $s^2=1.2$, and for independent normal errors with the same variance the interval for the slope with the level $0.95$ is $0.8\pm1.1$, rounded. So this test does not exclude the slope zero, although the points seem to rise. The next page uses the same numbers.
+
+  - id: which-terms-needed
+    question: Which terms of the model are needed?
+    role: spine
+    exists: dev.prob.line.nested.five-points
+    answer: >-
+      A further term never takes the model farther away from the data, and it can bring it closer although it is not needed. The gain in the sum of squares is the square of a side of a right-angled triangle. For errors with the mean $0$ and the same variance $\sigma^2$ that are uncorrelated, a useless term that adds one dimension gains $\sigma^2$ on average. So one compares the gain for each dimension with the noise for each dimension. To ask whether a term is really there is one question. To ask whether predictions become better with it is another one, and the answers can differ.
+    opening: >-
+      Through five points with different first coordinates there is always a curve $y=c_0+c_1x+c_2x^2+c_3x^3+c_4x^4$ that meets all of them. Nothing is left over between the curve and the points. Why would anybody prefer a straight line that misses all five?
+    able:
+      - split a sum of squares into perpendicular parts, and count the dimensions of each part
+      - compare two nested models, and see for one further dimension that $F = T^2$, if some dimensions are left for the noise and the residual is not $0$, so that for normal errors this is the test with the interval once more
+      - compare several groups by the scatter between them and within them
+      - calculate how much larger the error on new data is than on the old ones, and decide when a true term should be left out
+    needs:
+      straight-line/how-noise-is-measured: Independent perpendicular parts, and degrees of freedom.
+      statistics/when-evidence-count-against-hypothesis: What it means to reject a hypothesis.
+    helps:
+      statistics/can-three-unrelated-guesses-help: Another case in which a rule that is a little wrong is better on average.
+    atoms: [prob.line.nested, prob.line.new-data]
+    shows:
+      terms: [prob.line.laws]
+      proofs: [prob.line.nested.proof, prob.line.new-data.proof]
+      examples: [prob.line.false-more-terms.witness]
+      refutes: [prob.line.false-more-terms]
+    leads:
+      learning/what-class-finite-dimension-allow: There too a larger class fits the old examples at least as well and may do worse on new ones. The number of dimensions is replaced by the size of the finite sets that the class can cut in all ways, and the errors no longer split at right angles.
+      cycles/how-many-cycles-has-permutation: Suppose that the common law of the five heights does not change when they are exchanged, as for independent heights with the same law. If they are all different, then each of the $120$ orders is equally likely, given the five numbers. So one can test this supposition with the slope and a count of permutations, without any normal law.
+    note: >-
+      Begin with the five points of the page before. The curve through all of them has no residual, so it leaves nothing by which the noise could be measured. The picture is the triangle with the corners $Y$, $PY$ and $P_0Y$. For the horizontal line against the sloping one the squared sides are $10=6.4+3.6$, with one and three dimensions, and the quotient is $F = \frac{6.4}{1.2} = \frac{16}{3} \approx 5.33$. This is the square of $T = \frac{4}{\sqrt3} \approx 2.31$. The wrong turn is that a term should be kept if it is really there. It breaks with prob.line.false-more-terms, and the reader should first decide by feeling. The proof that teaches most is prob.line.new-data.proof, where the old and the new errors are compared with the same fitted values. On average the noise $P\varepsilon$ makes the squared error on the old data smaller by $r\sigma^2$ and the one on new data larger by $r\sigma^2$, because only the old errors have something in common with it.
+      Close with x.prob.line.two-groups, and with a problem on the permutations: of the $120$ orders of the heights $1,\ldots,5$ a certain number has a slope of at least $0.8$. Say that the analysis of variance is about means.

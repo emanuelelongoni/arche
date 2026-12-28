@@ -15,8 +15,8 @@ source:
 solves: x.grp.zoo.symmetric-group-s3.08
 techniques:
 - atom: tech.pin-down-a-map-by-generator-images
-  citation: '[[tech.pin-down-a-map-by-generator-images]]: B and C bound the number of automorphisms by
-    the possible images of two generators.'
+  citation: '[[tech.pin-down-a-map-by-generator-images]]: B and C bound the number of automorphisms by the possible
+    images of two generators.'
 references:
 - grp.homs.inner-automorphisms
 - grp.zoo.d4
@@ -26,8 +26,15 @@ references:
 - tech.pin-down-a-map-by-generator-images
 annotations:
   technique_note:
-  - '[[tech.pin-down-a-map-by-generator-images]]: B and C bound the number of automorphisms by the possible
-    images of two generators.'
+  - '[[tech.pin-down-a-map-by-generator-images]]: B and C bound the number of automorphisms by the possible images
+    of two generators.'
   related_uses:
   - '[[grp.zoo.s3-automorphisms.proof-count-generator-images]], which is this proof; the count of automorphisms
     of $D_4$ and $Q_8$ ([[grp.zoo.d4]], [[grp.zoo.q8]]), where the bound is $8$ and $24$ and is attained.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B32.lean
+  declaration: Arche.Lessons.Sol.L8.B32.s3_08
+  scope: Every claim behind lines A to F (normal form, the automorphism fixed by the images of a and b, their orders
+    with 2 and 3 choices, at most 6, the conjugation map with kernel the trivial centre and 6 inner automorphisms,
+    all automorphisms inner) and that line G is false. The ordering of the lines and the remark that H (Cayley's
+    theorem) is not an argument about automorphisms are not formalised.

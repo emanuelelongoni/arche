@@ -1,0 +1,35 @@
+id: prob.evidence.confidence
+kind: definition
+cluster: prob-evidence
+status: draft
+title: Confidence sets and p-values
+gist: Both are functions of the data, and in both the promised chance is a chance for the data and not for the parameter.
+body: |-
+  Let $(P_\theta)_{\theta\in\Theta}$ be a statistical model on $\mathcal X$, as in [[prob.statistics.model]], and let $0<\alpha<1$.
+
+  *Confidence sets*
+
+  Let $C$ be a function that assigns to each observation $x\in\mathcal X$ a subset $C(x)$ of $\Theta$, such that for each $\theta$ the set $\{x:\theta\in C(x)\}$ is measurable. It is a *confidence set of the level $1-\alpha$* if
+  $$P_\theta\bigl(\theta\in C(X)\bigr)\ge1-\alpha\qquad\text{for all }\theta\in\Theta.$$
+  If the sets $C(x)$ are intervals, one speaks of a *confidence interval*.
+
+  In this condition $\theta$ is fixed and $X$ is random. Before the observation the set $C(X)$ is random, and it will contain the true parameter with a chance of at least $1-\alpha$, whichever parameter is the true one.
+
+  *P-values*
+
+  Let $\Theta_0$ be a nonempty subset of $\Theta$. We call it a *hypothesis*, and we say that it is true if the parameter lies in it. A *p-value* for the hypothesis is a measurable function $p:\mathcal X\to[0,1]$ with
+  $$P_\theta\bigl(p(X)\le u\bigr)\le u\qquad\text{for all }\theta\in\Theta_0\text{ and }0\le u\le1.$$
+  So a small p-value is rare if the hypothesis is true. If one rejects the hypothesis whenever $p(X)\le\alpha$, the chance to reject a true hypothesis is at most $\alpha$.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.model
+  capability: read
+  reason: Know models and tests.
+parts:
+- id: confidence-sets
+  title: Confidence sets
+- id: p-values
+  title: P-values

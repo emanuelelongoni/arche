@@ -4,8 +4,10 @@ arcs:
   title: The same number over every point
   idea: A map whose fibres all have one size turns a hard count into an easy one, and later the evenness itself becomes the object of study.
   steps:
+  - counting-means: Two sets are equally large when a map pairs them off, and a map with equal fibres turns a product into a count.
   - fibres: A subgroup spreads over the group in equal pieces, and a map that respects an action has equal fibres.
   - orbit-counting: The fibres are no longer equal, and the stabilisers say by how much.
+  - adding-scaling: The solutions of a linear equation are one solution, shifted by all that the map sends to zero.
   - elimination: The solutions of a linear system are a shifted copy of the kernel.
   - split-ring: Every pair of remainders occurs equally often, or not at all.
   - galois: The degree of an extension is the number of elements of its group.
@@ -19,8 +21,10 @@ arcs:
   steps:
   - quotient-group: Only a normal subgroup may be set equal to one.
   - homs: Every homomorphism is a quotient followed by an inclusion.
+  - structures: For every kind of algebra, the relations by which one may divide are those that the operations respect.
   - kill: An ideal is what may be set equal to zero in a ring, and more dies than was asked.
   - presentations: A group is made by relations alone, and it is hard to know what is left.
+  - laws: A free algebra satisfies only what the laws force, and every other algebra of its kind is a quotient of such a one.
   - adjoin: A root is made by setting its polynomial equal to zero.
   - gluing-spaces: Points are set equal, and the open sets are forced.
   - gluing-cats: The pattern itself, with the coequaliser as its one form.
@@ -81,9 +85,13 @@ arcs:
   title: From close to exact
   idea: Come nearer and nearer, and be sure that something is there at the end.
   steps:
+  - numbers: The gaps between the fractions are filled once and for all.
   - line-gaps: The line has no gaps.
+  - nearness: Any space with a distance can be completed, by the same idea.
+  - approximations: Digits to the left converge as well, when large powers of a prime count as small.
   - contraction: A step that shrinks distances leads to one point.
   - completion: The same step solves equations in power series and modulo powers of a prime.
+  - convergence: Where sequences do not see enough, filters say what comes nearer.
   - padic-analysis: Analysis where large powers of a prime are small.
   - compact: Something is there because finitely many conditions can always be met.
   - baire: Something is there because almost everything is.
@@ -124,10 +132,12 @@ arcs:
   title: What averaging proves
   idea: The average of a set of things has every symmetry the set has, and some member is at least as good as the average.
   steps:
+  - affine: A mean needs no origin, so every affine map keeps it. That alone makes the medians meet.
   - orbit-counting: The number of orbits is the average number of fixed points.
   - complete-reducibility: Averaging a projection makes it commute with the group.
   - characters: The average of a character counts.
   - chance-exists: What is true on average is true of something.
+  - independence: The means of a sum add up, whether or not the summands know of each other.
   - averages-settle: The average over trials approaches the average over chances.
   - averages: A function is recovered from its averages over small balls.
   - ergodic: The average over time against the average over space.
@@ -139,7 +149,9 @@ arcs:
   idea: Understand a single step, repeat it, and ask what lasts.
   steps:
   - cyclic: One element and its powers.
+  - first-orbits: On a finite set every point runs into a cycle, after a tail.
   - annihilate: One operator and its powers.
+  - series-memory: A fixed rule for the next term makes the power series a fraction.
   - positive-matrices: One direction wins.
   - continued: The Euclidean algorithm as a map of an interval.
   - fixed: What happens near a point that stays put.
@@ -154,8 +166,10 @@ arcs:
   title: From places to the whole
   idea: Look at one point, or one prime, at a time, and find out what the points together do not say.
   steps:
+  - division: What a remainder keeps, and how remainders for coprime moduli fit together.
   - sylow: A finite group at one prime.
   - local: A ring at one point.
+  - ideal-points: A prime ideal behaves like a point, and one may look near it.
   - hasse: A quadratic equation at every prime and over the reals.
   - continuation: A function known near one point.
   - manifolds: A space known by its maps.
@@ -213,13 +227,28 @@ arcs:
   - action: Nature's motions as stationary choices.
   - games: Two players with opposite aims.
   - sparse: The simplest signal that fits.
+- id: by-maps
+  title: Known by its maps
+  idea: Say what a thing is by the maps into it and out of it. Then it is known up to one renaming, and the same sentence can be said elsewhere.
+  steps:
+  - maps: A map can be undone exactly when it is one-to-one and reaches everything.
+  - direct: A map into a product of groups is one map into each factor.
+  - adding-scaling: Linear maps keep addition and scaling, and what they send to zero says how much they forget.
+  - without-distance: A topology is chosen so that the right maps are continuous.
+  - structures: A quotient is what every map that forgets enough must pass through.
+  - places-for-a-field: A field is studied through the ways in which it fits into a larger one.
+  - through-maps: A thing is known, up to isomorphism, by all the maps into it.
+  - same-everywhere: A construction that commutes with all maps made no choice.
+  - best-solution: Such a thing is the best answer to a question, if there is a best one.
+  - free-forget: The best answers for all objects together form a functor.
+  - yoneda-density: Nothing is lost when all maps are kept.
 # Level 6: the whole atlas. A turn picks one question and re-reads the atlas from it.
 turns:
 - id: acts
   title: By what acts
   question: What acts on this, and what does it keep?
   root: coset-actions
-  through: [orbit-counting, modules-first, invariant, galois, coverings, plane-motions, conserved, ergodic, trees]
+  through: [orbit-counting, ring-actions, modules-first, invariant, galois, coverings, plane-motions, conserved, ergodic, trees]
 - id: reversed
   title: By what is reversed
   question: What becomes small when this becomes large?

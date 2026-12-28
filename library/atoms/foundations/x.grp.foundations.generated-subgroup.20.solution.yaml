@@ -33,16 +33,16 @@ source:
 solves: x.grp.foundations.generated-subgroup.20
 techniques:
 - atom: tech.reach-a-known-generating-set
-  citation: '[[tech.reduce-to-the-identity-by-generators]] in (c): an arbitrary element is multiplied
-    by generators, step by step, as in the Euclidean algorithm, until it is a known word. [[tech.reach-a-known-generating-set]]
+  citation: '[[tech.reduce-to-the-identity-by-generators]] in (c): an arbitrary element is multiplied by generators,
+    step by step, as in the Euclidean algorithm, until it is a known word. [[tech.reach-a-known-generating-set]]
     in (d). [[tech.tabulate-and-guess]] in (b).'
 - atom: tech.reduce-to-the-identity-by-generators
-  citation: '[[tech.reduce-to-the-identity-by-generators]] in (c): an arbitrary element is multiplied
-    by generators, step by step, as in the Euclidean algorithm, until it is a known word. [[tech.reach-a-known-generating-set]]
+  citation: '[[tech.reduce-to-the-identity-by-generators]] in (c): an arbitrary element is multiplied by generators,
+    step by step, as in the Euclidean algorithm, until it is a known word. [[tech.reach-a-known-generating-set]]
     in (d). [[tech.tabulate-and-guess]] in (b).'
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.reduce-to-the-identity-by-generators]] in (c): an arbitrary element is multiplied
-    by generators, step by step, as in the Euclidean algorithm, until it is a known word. [[tech.reach-a-known-generating-set]]
+  citation: '[[tech.reduce-to-the-identity-by-generators]] in (c): an arbitrary element is multiplied by generators,
+    step by step, as in the Euclidean algorithm, until it is a known word. [[tech.reach-a-known-generating-set]]
     in (d). [[tech.tabulate-and-guess]] in (b).'
 references:
 - grp.foundations.check-on-generators
@@ -54,9 +54,15 @@ references:
 - tech.tabulate-and-guess
 annotations:
   technique_note:
-  - '[[tech.reduce-to-the-identity-by-generators]] in (c): an arbitrary element is multiplied by generators,
-    step by step, as in the Euclidean algorithm, until it is a known word. [[tech.reach-a-known-generating-set]]
-    in (d). [[tech.tabulate-and-guess]] in (b).'
+  - '[[tech.reduce-to-the-identity-by-generators]] in (c): an arbitrary element is multiplied by generators, step
+    by step, as in the Euclidean algorithm, until it is a known word. [[tech.reach-a-known-generating-set]] in (d).
+    [[tech.tabulate-and-guess]] in (b).'
   related_uses:
   - '[[grp.linear.transvections-generate]], the same reduction for $SL_n$ over a field; [[grp.permutations.generators-of-sn]],
     where sorting plays the part of the Euclidean algorithm; [[grp.free.psl2z-is-free-product]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B19.lean
+  declaration: Arche.Lessons.Sol.L1.B19.specialLinearGenerators
+  scope: 'All four parts in SL2(Z): the powers of U and L, S and S squared, that U and L generate, and that A and
+    C (orders 4 and 3) generate, with the closing identities. The description of the proof as a Euclidean algorithm
+    and the pointer on relations are left out; generation is taken from Mathlib S and T.'

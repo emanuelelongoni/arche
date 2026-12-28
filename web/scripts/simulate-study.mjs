@@ -3,15 +3,16 @@
 // forgets, and work on what stands on a reading keeps it alive as much as in the answers of Junyi Academy.
 // Results: docs/proposals/next/evidence.md.
 //
-// The ways to compare may be named by a part of their names; all of them take about twenty minutes.
+// The ways to compare may be named by a part of their names; all of them take hours, one with 12 learners and 84 days some minutes.
 //
 //   node scripts/simulate-study.mjs [learners] [days] [part of a name]
 import { availableParallelism } from "node:os";
 import path from "node:path";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
-import { placed } from "../lib/placed.ts";
+import { placed, steps } from "../lib/placed.ts";
 import { readPlan } from "../lib/plan.ts";
 import { ask, DAY, opens } from "../lib/study/known.ts";
+import { compose, MIX, over } from "../lib/study/stretch.ts";
 import { beliefOf, choose, doubtful, due, mostDoubt, scopeOf } from "../lib/study/next.ts";
 
 const WAYS = {
@@ -33,10 +34,13 @@ Object.assign(WAYS, {
   "learners: knew here and there": { ...PAGE, scattered: true },
   "learners: learn elsewhere too": { ...PAGE, elsewhere: 2 },
   "learners: half does not stay": { ...PAGE, takes: 0.5 },
+  "learners: had begun nothing": { ...PAGE, knew: [0, 0] },
 });
 for (const [name, way] of Object.entries(WAYS).filter(([n]) => n.startsWith("learners"))) WAYS[`${name}, no check-ups`] = { ...way, check: null };
+// The larger goal of some weeks, for whoever studies everything, with different shares of going on and going wide.
+const MIXES = { "one reading at a time": null, "only going on": { main: 8, deeper: 4, near: 0, far: 0 }, "with something near": { main: 5, deeper: 4, near: 3, far: 0 }, "the mix of the page": MIX, "wide": { main: 3, deeper: 2, near: 4, far: 3 }, "very wide": { main: 3, deeper: 0, near: 4, far: 5 } };
+for (const [name, mix] of Object.entries(MIXES)) WAYS[`mix: ${name}`] = { ...PAGE, ...(mix && { mix }) };
 const CHOSEN = Object.entries(WAYS).filter(([name]) => name.includes(isMainThread ? (process.argv[4] ?? "") : workerData.part));
-const TREES = ["linear", "rings", "fields", "numbers"];
 const SETS = 300;
 const REVIEWS = 4;
 
@@ -105,6 +109,7 @@ function run(way, d, seed, days) {
     if (day % 7 > 5 || day % 7 === 0) continue;
     const now = day * DAY;
     let b = beliefOf(d, log, s, now, SETS);
+    if (way.mix && over(d, b, log, s, now)) s.stretch = compose(d, b, log, s, now, way.mix);
     let [next] = choose(d, b, log, s, now);
     if (way.reviews) for (const i of due(d, b, log, now, next).slice(0, way.daily ?? REVIEWS)) answer(i, now, "next");
     if (way.check?.({ day, read, d, b, log, s, now })) {
@@ -133,7 +138,12 @@ function run(way, d, seed, days) {
   }
   const end = (days + 30) * DAY;
   const mean = (l) => l.reduce((a, x) => a + x, 0) / Math.max(1, l.length);
-  return { readings, asked: count, checks, fits: mean(fits), ready: mean(ready), brier: mean(brier), kept: d.readings.reduce((a, _, i) => a + has(i, end), 0) };
+  // Where both ends of a link between two subjects are there, one can see the link.
+  const there = d.readings.map((_, i) => has(i, end) > 0.5);
+  const links = d.links.filter(([i, j]) => there[i] && there[j]).length;
+  const whole = Object.values(Object.groupBy(d.readings.map((r, i) => ({ q: r.inquiry, is: there[i] })), (x) => x.q)).filter((l) => l.every((x) => x.is)).length;
+  const subjects = new Set(d.readings.flatMap((r, i) => (there[i] ? [r.tree] : []))).size;
+  return { links, whole, subjects, readings, asked: count, checks, fits: mean(fits), ready: mean(ready), brier: mean(brier), kept: d.readings.reduce((a, _, i) => a + has(i, end), 0) };
 }
 
 if (isMainThread) {
@@ -142,13 +152,14 @@ if (isMainThread) {
   const root = path.join(import.meta.dirname, "..", "..");
   const plan = readPlan(root);
   const all = placed(root, plan);
-  const inside = all.map((p) => TREES.includes(p.tree));
-  const at = new Map();
-  const list = all.flatMap((p, i) => (inside[i] ? (at.set(i, at.size), [p]) : []));
-  const nodes = list.map((p) => ({ id: p.id, needs: p.needs.filter((j) => at.has(j)).map((j) => at.get(j)), tree: TREES.indexOf(p.tree) }));
+  const TREES = [...new Set(all.map((p) => p.tree))];
+  const nodes = all.map((p) => ({ id: p.id, needs: p.needs, tree: TREES.indexOf(p.tree) }));
   const open = opens(nodes);
-  const readings = nodes.map((n, i) => ({ ...n, inquiry: list[i].inquiry.id, role: list[i].reading.role, opens: open[i], written: true, minutes: 20, questions: [0, 1].map((k) => ({ id: `${n.id}#${k}`, guess: 0.2, needs: [] })) }));
-  const d = { subjects: TREES.map((id) => ({ id, title: id })), readings, further: [], inquiries: [], background: [], devs: {}, owner: Object.fromEntries(readings.flatMap((r, i) => r.questions.map((q) => [q.id, i]))) };
+  const readings = nodes.map((n, i) => ({ ...n, helps: all.flatMap((x, j) => (x.id in all[i].reading.helps ? [j] : [])), inquiry: all[i].inquiry.id, role: all[i].reading.role, opens: open[i], written: true, minutes: 20, questions: [0, 1].map((k) => ({ id: `${n.id}#${k}`, guess: 0.2, needs: [] })) }));
+  const links = readings.flatMap((r, i) => [...r.needs, ...r.helps].flatMap((j) => (readings[j].tree !== r.tree ? [[i, j]] : [])));
+  const title = new Map(plan.trees.map((t) => [t.title, t.id]));
+  const further = steps(root, plan, all).map((x) => ({ kind: x.kind, id: x.to, from: x.from, needs: x.needs, in: title.get(x.in) ?? x.in }));
+  const d = { subjects: TREES.map((id) => ({ id, title: id })), readings, links, further, inquiries: [], background: [], devs: {}, owner: Object.fromEntries(readings.flatMap((r, i) => r.questions.map((q) => [q.id, i]))) };
   const workers = Math.min(4, availableParallelism());
   const parts = await Promise.all(Array.from({ length: workers }, (_, w) => new Promise((ok, no) => new Worker(import.meta.filename, { workerData: { d, days, part: process.argv[4] ?? "", seeds: Array.from({ length: learners }, (_, i) => i + 1).filter((x) => x % workers === w) } }).on("message", ok).on("error", no))));
   console.log(`${nodes.length} readings in ${TREES.length} subjects, ${learners} invented learners, ${days} days, one reading on each of five days a week`);
@@ -160,7 +171,7 @@ if (isMainThread) {
       const err = Math.sqrt(l.reduce((a, b) => a + (b - mean) ** 2, 0) / l.length / l.length);
       return `${mean.toFixed(key === "asked" || key === "checks" || key === "kept" ? 1 : 3)}±${err.toFixed(key === "asked" || key === "checks" || key === "kept" ? 1 : 3)}`;
     };
-    console.log(`${name.padEnd(28)} asked ${m("asked")}  check-ups ${m("checks")}  proposal fits ${m("fits")}  ready ${m("ready")}  brier ${m("brier")}  still there a month later ${m("kept")}`);
+    console.log(`${name.padEnd(28)} asked ${m("asked")}  check-ups ${m("checks")}  proposal fits ${m("fits")}  ready ${m("ready")}  brier ${m("brier")}  still there a month later ${m("kept")}  links ${m("links")}  whole inquiries ${m("whole")}  subjects ${m("subjects")}`);
   });
 } else {
   const { d, days, seeds } = workerData;

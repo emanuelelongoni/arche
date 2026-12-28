@@ -35,7 +35,7 @@ piles:
       declaration: Arche.Drills.Items.EveryNumberIsZero.what_is_still_assumed
       scope: The six lines are written as derivable lines Γ ⊢ φ in the language of + and ·, with one rule of calculation
         as a known sentence and 2k written as k + k. That n is even stands among the open assumptions in lines 3 and 4 and
-        not in lines 5 and 6, and without it lines 3 and 4 cannot be derived. That these lines render the words of the proof
+        not in lines 5 and 6, and from the rule of calculation alone neither line 3 nor line 4 can be derived. That these lines render the words of the proof
         is left to judgement.
   - id: dev.logic.sentences.rules.every-number-is-zero/which-rule-is-it
     marks: {purpose: name-rule, capability: explain, about: [logic.sentences.rules], needs: [], world: existence without
@@ -144,10 +144,10 @@ piles:
     many: true
     question: Which of these sentences are derivable without assumptions? ($P$ and $Q$ are relation symbols with one place.)
     options:
-    - $\exists x \, (P(x) \to Q(x)) \to \bigl( \exists x \, P(x) \to \exists x \, Q(x) \bigr)$
-    - $\exists x \, (P(x) \land Q(x)) \to \bigl( \exists x \, P(x) \land \exists x \, Q(x) \bigr)$
-    - $\bigl( \forall x \, P(x) \to \forall x \, Q(x) \bigr) \to \forall x \, (P(x) \to Q(x))$
-    - $\forall x \, (P(x) \land Q(x)) \to \bigl( \forall x \, P(x) \land \forall x \, Q(x) \bigr)$
+    - $\bigl( \exists x \, (P(x) \to Q(x)) \bigr) \to \bigl( (\exists x \, P(x)) \to (\exists x \, Q(x)) \bigr)$
+    - $\bigl( \exists x \, (P(x) \land Q(x)) \bigr) \to \bigl( (\exists x \, P(x)) \land (\exists x \, Q(x)) \bigr)$
+    - $\bigl( (\forall x \, P(x)) \to (\forall x \, Q(x)) \bigr) \to \forall x \, (P(x) \to Q(x))$
+    - $\bigl( \forall x \, (P(x) \land Q(x)) \bigr) \to \bigl( (\forall x \, P(x)) \land (\forall x \, Q(x)) \bigr)$
     notes:
     - What if $P(x)$ is false for the $x$ that is found?
     - ''

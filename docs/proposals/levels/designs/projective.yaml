@@ -1,7 +1,7 @@
 title: Points at infinity
 question: What survives when only straight lines are kept?
 answer: >-
-  Neither lengths nor midpoints nor parallels. Under projective maps the cross ratio of four points on a line is kept, and over the real numbers every bijection that keeps lines is a projective map. To say this without exceptions one adds to every affine space its directions as points
+  Neither lengths nor midpoints nor parallels. Under projective maps the cross ratio of four points on a line is kept, and over the real numbers, from projective dimension 2 on, every bijection that keeps lines is a projective map. To say this without exceptions one adds to every affine space its directions as points
   at infinity. Then two lines of a plane always meet, a photograph of a plane is given by a linear map with one dimension more, four points take the place of three, and in every theorem on all such spaces of one finite dimension over a field points and
   hyperplanes may change places. Conversely, the figures of Pappus and Desargues decide whether a plane that is made only of points and lines comes from numbers.
 belongs: >-
@@ -51,7 +51,7 @@ readings:
       sends infinity to infinity, it is an affine map, and then it also keeps ratios. The ratio of an affine line is itself a cross ratio, with the point at infinity as
       one of the four points.
     opening: >-
-      On a photograph of a straight railway line the first three sleepers are at 0, 10 and 15 millimetres. Where is the fourth? And where does the line end?
+      On a photograph of a straight railway line the first three sleepers are at 0, 10 and 15 millimetres. On the ground the sleepers lie at equal distances. Where is the fourth? And where does the line vanish?
     able:
       - compute the picture of a point under a central projection
       - decide whether a projective map is affine
@@ -70,25 +70,24 @@ readings:
       refutes: [geo.infinity.false-midpoint]
     leads:
       projective/how-much-must-one-know: Three points of a line are enough to know such a map. How many of a plane?
-      circles/which-maps-sphere-these: On the line of complex numbers these maps send circles to circles.
+      circles/which-maps-sphere-these: On the line of complex numbers with its point at infinity, circles and straight lines with this point are sent to such circles or lines.
       positive-weights/what-lies-between: What a photograph does to the points between two others.
     note: >-
       Picture: an eye, two planes and the ray through both; and a quadrilateral with its two diagonal points and the four harmonic points on the line through them. Say why the ratio is not kept: the
-      point at infinity moves, and it is one of the four points of the cross ratio. The refuted claim breaks at exactly this step. The quadrilateral also constructs midpoints with a ruler if a parallel
-      to the segment is given; the remark after the proof says how, and the reader should do it. In the cross ratio the letters A to D are points of one line, in the quadrilateral they are its corners: use other letters in one of the two. Problems: x.geo.infinity.sleepers, x.geo.infinity.conics, and for readers of `positive-weights` x.geo.infinity.convex.
+      point at infinity moves, and it is one of the four points of the cross ratio. The refuted claim breaks at exactly this step. In the real affine plane the quadrilateral also constructs midpoints with a ruler if a parallel to the segment is given; the remark after the proof says how, and the reader should do it. In the cross ratio the letters A to D are points of one line, in the quadrilateral they are its corners: use other letters in one of the two. Problems: x.geo.infinity.sleepers, x.geo.infinity.conics, and for readers of `positive-weights` x.geo.infinity.convex.
 
   - id: how-much-must-one-know
     question: How much of a projective map must one know to know all of it?
     role: spine
     exists: dev.geo.infinity.frames.boat-in-the-painting
     answer: >-
-      In a plane, the images of four points of which no three lie on one line, and they may be chosen freely. So the lists of such points are a torsor under the group of projective maps. And
+      In a plane, the images of four points of which no three lie on one line. Any four points in order of which no three lie on one line may be these images. So the lists of such points are a torsor under the group of projective maps. And
       from dimension 2 on one need not even know that the map is projective: over the real numbers every bijection that sends lines to lines is.
     opening: >-
       A painting hangs in a hall, and a photograph shows it from the side. One wants to compute how it looks from the front, and nobody knows where the camera stood. Is
       it enough to know the width of the frame? Is the height needed, too?
     able:
-      - find the projective map with given images of four points
+      - find the projective map that sends one list of four points to another, if in neither list three lie on one line
       - explain why the fourth point is needed, and why it is enough
       - deduce the theorem on maps that keep lines from the one for affine spaces
     needs:
@@ -105,6 +104,7 @@ readings:
     leads:
       projective/what-pappus-desargues-know-about: If a plane is given by its lines alone, the numbers must be found first.
       multiply/which-groups-sharply-transitive-on: For three different points of a projective line and three different places on it, exactly one projective map sends the points to the places in the given order. Which other groups of permutations have this property for lists of three points?
+      no-simple-order/order-168: The projective line over the numbers modulo $7$ has eight points, and three different ones are a frame. So there are $8 \cdot 7 \cdot 6 = 336$ projective maps. Half of them form the only simple group with $168$ elements.
     note: >-
       Picture: the painting as a quadrilateral and as a rectangle, with the crossing of the diagonals in both. The torsor is met again: shifts and points, affine maps and frames, projective
       maps and projective frames. Put the three in one table with the number of points, n+1 and n+2. The atom on frames writes n for the dimension of the vector space, one more than that of our projective space, and its frames have n+1 points where we count one more than the dimension plus 1, and PGL is the
@@ -135,7 +135,7 @@ readings:
       terms: [geo.infinity.space, lin.maps.annihilator]
       proofs: [geo.infinity.duality.proof, geo.infinity.desargues.proof]
     leads:
-      inequalities/what-certifies-there-none: A linear equation $f=0$ stays the same if $f$ is multiplied by any number other than $0$, an inequality $f\ge0$ only for positive numbers. It follows from finitely many $f_i\ge0$ over $\mathbb{R}$ exactly if $f=\sum c_if_i$ with all $c_i\ge0$.
+      inequalities/what-certifies-there-none: Let $f$ be a linear form over $\mathbb R$ that is not $0$. The equation $f=0$ keeps its solutions if $f$ is multiplied by any number other than $0$, the inequality $f\ge0$ only for positive numbers. It follows from finitely many inequalities $f_i\ge0$ of the same kind exactly if $f=\sum c_if_i$ with all $c_i\ge0$.
       projective/what-pappus-desargues-know-about: The theorem of Desargues as a law of calculation.
     note: >-
       This is the bridge between linear algebra and geometry. The theorem on it is geo.infinity.duality, which in linear algebra is the theorem on annihilators.
@@ -150,7 +150,7 @@ readings:
     atoms: [geo.plane.pappus, geo.plane.desargues, geo.projective.moulton, geo.projective.quadrilateral]
     answer: >-
       The theorem of Pappus says that the multiplication of the numbers is commutative. The theorem of Desargues says that there are numbers at all, as the next reading shows: there are planes made only of points and lines
-      in which it is false. That three diagonal points lie on one line says that 1 + 1 = 0.
+      in which it is false. In a plane over a field, that the three diagonal points of a quadrangle lie on one line says that 1 + 1 = 0.
     opening: >-
       Bend some of the lines of the plane at the vertical axis, all by the same rule. Two points still determine one line. Which theorem of geometry is now false?
     able:
@@ -158,6 +158,7 @@ readings:
       - find in the plane of Moulton a figure of Desargues that does not close
     needs:
       projective/what-if-points-and-equations: The theorem of Desargues over a field.
+      projective/how-much-must-one-know: A projective map carries any four points of which no three lie on one line to the four standard ones. So the diagonal points need to be computed only once.
     helps:
       affine/numbers-from-parallels: The same in the affine plane, with the construction of the numbers.
     shows:
@@ -178,7 +179,7 @@ readings:
       - translate between finite planes and families of Latin squares
       - use the theorem of Bruck and Ryser to exclude an order
     needs:
-      projective/what-point-at-infinity: The axioms of a projective plane and its order.
+      projective/what-point-at-infinity: The axioms of a projective plane. Its order is defined in this reading, with `geo.projective.order`.
       projective/what-pappus-desargues-know-about: What the theorem of Desargues means for the numbers.
       affine/numbers-from-parallels: The shifts of a plane without coordinates.
     shows:

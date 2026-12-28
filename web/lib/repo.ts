@@ -195,6 +195,33 @@ export function familyIds(): Map<string, string[]> {
 
 export const hasAtom = (id: string) => (pack()?.places ?? atomPaths()).has(id);
 
+const readings = new Map<string, boolean>();
+/** Whether a reading is in this checkout. */
+export function hasReading(id: string): boolean {
+  if (!readings.has(id)) readings.set(id, existsSync(path.join(ROOT, "library", "developments", `${id}.md`)));
+  return readings.get(id)!;
+}
+
+const LESSON = /^lessons\/(?:techniques|groups\/([\w-]+))\/(?:\d+-)?([\w-]+)\.md$/;
+/** What the text already says about where the exercise is stays as it is: a link beside it, or another lesson. */
+const ELSEWHERE = /^(?:\s?\([a-z]\))?,?\s+(?:\(\[\[x\.|of (?:the|lesson|that)\b|in (?:the )?lesson\b)/;
+/**
+ * Atoms cut out of a lesson still say "Exercise 17", which is an atom too, named after the lesson and the number.
+ * The words become a link to it. "Exercise 17 of [[lesson.…]]" is an exercise of that other lesson.
+ */
+export function linkExercises(body: string, source?: string): string {
+  const [, family, name] = LESSON.exec(source ?? "") ?? [];
+  const here = name && (family ? `grp.${family === "homomorphisms" ? "homs" : family}.${name}` : `tech.${name}`);
+  const link = (n: string, words: string, lesson = here) => (lesson && hasAtom(`x.${lesson}.${n.padStart(2, "0")}`) ? `[[x.${lesson}.${n.padStart(2, "0")}|${words}]]` : words);
+  return body
+    .replace(/\[\[[^\]]*\]\]|\bExercise\s+(\d+)(?![\d.]*\d)(?:((?:\s?\([a-z]\))?) of \[\[lesson\.([\w.-]+)\]\])?/g, (whole, n?: string, part?: string, other?: string, at?: number) => {
+      if (!n || (!other && ELSEWHERE.test(body.slice(at! + whole.length)))) return whole;
+      const made = link(n, `Exercise ${n}`, other);
+      return made.startsWith("[[") ? made + (part ?? "") : whole;
+    })
+    .replace(/\bExercises\s+(\d+(?:, \d+)*,? and \d+)\b(?!\s+of\b)/g, (_, all: string) => `Exercises ${all.replace(/\d+/g, (n) => link(n, n))}`);
+}
+
 /** One atom, or null when the catalogue has none by that name or the file cannot be read. */
 export function loadAtom(id: string): Atom | null {
   const known = store.atoms.get(id);
@@ -205,7 +232,7 @@ export function loadAtom(id: string): Atom | null {
     try {
       const raw = parse(text) as Partial<Atom> | null;
       if (raw && typeof raw === "object") {
-        atom = { ...raw, id, kind: raw.kind ?? "atom", cluster: raw.cluster ?? "", status: raw.status ?? "draft", body: raw.body ?? "" };
+        atom = { ...raw, id, kind: raw.kind ?? "atom", cluster: raw.cluster ?? "", status: raw.status ?? "draft", body: linkExercises(raw.body ?? "", raw.source?.path) };
       }
     } catch (e) {
       console.warn(`atom ${id} could not be read:`, (e as Error).message);
@@ -213,6 +240,17 @@ export function loadAtom(id: string): Atom | null {
   }
   store.atoms.set(id, atom);
   return atom;
+}
+
+/** The statement a proof, solution or witness belongs to; anything else is itself. */
+export function home(id: string): string | null {
+  let a = loadAtom(id);
+  for (let steps = 0; a && steps < 5; steps++) {
+    const of: string | undefined = a.kind === "proof" ? a.proves : a.kind === "solution" ? a.solves : a.kind === "witness" ? a.refutes : undefined;
+    if (!of || !hasAtom(of)) break;
+    a = loadAtom(of);
+  }
+  return a?.id ?? null;
 }
 
 /** Atoms that point at an atom, by the way they point at it. */

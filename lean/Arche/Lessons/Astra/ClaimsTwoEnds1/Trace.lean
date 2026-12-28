@@ -66,7 +66,6 @@ lemma green (r : Rope p w) (hs : s ∈ I) (hf : Shape f) : energy p (G p s) f = 
     rw [eq.deriv_eq]
     erw [((d x xi).sub ((d x xi).mul_const c)).deriv]
     field_simp
-    all_goals ring
   have right : (∫ x in s..1, H x) = (-c) * (f 1 - f s) := by
     rw [← hr.integral_deriv_eq_sub, ← intervalIntegral.integral_const_mul]
     rcases hs.2.eq_or_lt with e|e
@@ -83,7 +82,6 @@ lemma green (r : Rope p w) (hs : s ∈ I) (hf : Shape f) : energy p (G p s) f = 
     dsimp only [H]
     rw [eq.deriv_eq, (((d x xi).mul_const c).const_sub (u p s)).deriv]
     field_simp
-    all_goals ring
   have int : IntervalIntegrable H volume 0 1 := energy_int r (shape r hs) hf
   change (∫ x in (0:ℝ)..1, H x) = _
   rw [← intervalIntegral.integral_add_adjacent_intervals
@@ -94,17 +92,17 @@ lemma green (r : Rope p w) (hs : s ∈ I) (hf : Shape f) : energy p (G p s) f = 
     left,right,hf.left,hf.right]
   ring
 
-def partial (L : ℕ → ℝ) (v : ℕ → ℝ → ℝ) (n : ℕ) (s : ℝ) :=
+def truncation (L : ℕ → ℝ) (v : ℕ → ℝ → ℝ) (n : ℕ) (s : ℝ) :=
   ∑ i ∈ Finset.range n, v i s ^ 2 / L i
 
 lemma identities (r : Rope p w) (t : Tones p w L v dv) (hs : s ∈ I) (n : ℕ) :
     let z := Jacobi.residual w v (G p s) n
-    z s = energy p z z ∧ energy p z z = g p s - partial L v n s := by
+    z s = energy p z z ∧ energy p z z = g p s - truncation L v n s := by
   intro z
   have hf := shape r hs
   constructor
   · rw [← residual_orth r t hf n, green r hs (residual_shape r t hf n)]
-  rw [energy_residual r t hf n,green r hs hf,diag r,partial,
+  rw [energy_residual r t hf n,green r hs hf,diag r,truncation,
     ← Fin.sum_univ_eq_sum_range (fun i => v i s ^ 2 / L i)]
   congr 1
   apply Finset.sum_congr rfl
@@ -114,6 +112,112 @@ lemma identities (r : Rope p w) (t : Tones p w L v dv) (hs : s ∈ I) (n : ℕ) 
   rw [mass_comm w (G p s),e]
   have := t.pos i
   field_simp
+
+lemma nonneg (r : Rope p w) (f : ℝ → ℝ) : 0 ≤ energy p f f := by
+  apply intervalIntegral.integral_nonneg zero_le_one
+  intro x hx
+  rw [mul_assoc]
+  exact mul_nonneg (r.pp x hx).le (mul_self_nonneg _)
+
+lemma cap (r : Rope p w) (t : Tones p w L v dv) (hs : s ∈ I) (n : ℕ) :
+    0 ≤ truncation L v n s ∧ truncation L v n s ≤ g p s := by
+  refine ⟨Finset.sum_nonneg fun i _ => div_nonneg (sq_nonneg _) (t.pos i).le,sub_nonneg.mp ?_⟩
+  rw [← (identities r t hs n).2]
+  exact nonneg r _
+
+lemma intG (r : Rope p w) :
+    IntervalIntegrable (fun x => w x * g p x) volume 0 1 := by
+  have c := (smooth r).continuousOn
+  exact (r.cw.mul ((c.mul (continuousOn_const.sub c)).div_const _)).intervalIntegrable_of_Icc
+    zero_le_one
+
+lemma intTerm (r : Rope p w) (t : Tones p w L v dv) (i : ℕ) :
+    IntervalIntegrable (fun x => w x * (v i x ^ 2 / L i)) volume 0 1 :=
+  (r.cw.mul (((t.mode i).cont.pow 2).div_const _)).intervalIntegrable_of_Icc zero_le_one
+
+lemma intTrunc (r : Rope p w) (t : Tones p w L v dv) (n : ℕ) :
+    IntervalIntegrable (fun x => w x * truncation L v n x) volume 0 1 := by
+  simp only [truncation,Finset.mul_sum]
+  have h := IntervalIntegrable.sum (Finset.range n) (fun i _ => intTerm r t i)
+  convert! h using 1
+  ext x
+  simp [Finset.sum_apply]
+
+lemma intSum (r : Rope p w) (t : Tones p w L v dv) (n : ℕ) :
+    (∫ x in (0:ℝ)..1, w x * truncation L v n x) = ∑ i ∈ Finset.range n, 1 / L i := by
+  simp only [truncation,Finset.mul_sum]
+  rw [intervalIntegral.integral_finsetSum (fun i _ => intTerm r t i)]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp only [← mul_div_assoc, sq, ← mul_assoc,intervalIntegral.integral_div]
+  exact congrArg (· / L i) (t.norm i)
+
+lemma summable (r : Rope p w) (t : Tones p w L v dv) :
+    Summable fun i => 1 / L i := by
+  refine summable_of_sum_range_le (fun i => (one_div_pos.mpr (t.pos i)).le)
+    (c := ∫ x in (0:ℝ)..1, w x * g p x) ?_
+  intro n
+  rw [← intSum r t n]
+  exact intervalIntegral.integral_mono_on zero_le_one (intTrunc r t n) (intG r)
+    (fun x hx => mul_le_mul_of_nonneg_left (cap r t hx n).2 (r.pw x hx).le)
+
+lemma uniform (r : Rope p w) (t : Tones p w L v dv) :
+    TendstoUniformlyOn (truncation L v) (g p) atTop I := by
+  obtain ⟨K,hK,b⟩ := point_bound r
+  apply Metric.tendstoUniformlyOn_iff.mpr
+  intro ε he
+  let δ := ε / (3*K)
+  have hd : 0 < δ := by unfold δ; positivity
+  have lim := (summable r t).tendsto_atTop_zero
+  filter_upwards [lim.eventually (gt_mem_nhds (sq_pos_of_pos hd))] with n hn
+  intro s hs
+  have hf := shape r hs
+  let z := Jacobi.residual w v (G p s) n
+  let E := energy p z z
+  have pos : 0 ≤ E := nonneg r z
+  obtain ⟨a,c⟩ := identities r t hs n
+  rw [Real.dist_eq, ← c, abs_of_nonneg pos]
+  have est : E^2 ≤ K * (δ * E + mass w z z / δ) := by
+    have h := b z (residual_shape r t hf n) s hs δ hd
+    rwa [show z s = E from a] at h
+  have massle : mass w z z ≤ δ^2 * E := calc
+    _ ≤ 1 / L n * E := by
+      rw [one_div, inv_mul_eq_div]
+      exact (le_div_iff₀ (t.pos n)).mpr (by rw [mul_comm]; exact (every_shape r t hf n).1)
+    _ ≤ _ := mul_le_mul_of_nonneg_right (le_of_lt hn) pos
+  have aux : mass w z z / δ ≤ δ * E :=
+    (div_le_iff₀ hd).mpr (by linarith only [massle])
+  have e : 3*K*δ = ε := by unfold δ; field_simp
+  have le : E^2 ≤ 2*K*δ*E := by
+    linarith only [est,mul_le_mul_of_nonneg_left aux hK.le]
+  change E < ε
+  rcases pos.eq_or_lt with q|q
+  · exact q ▸ he
+  exact lt_of_le_of_lt (le_of_mul_le_mul_right (by rw [sq] at le) q)
+    (by nlinarith [mul_pos hK hd])
+
+theorem certificate (r : Rope p w) (t : Tones p w L v dv) :
+    TendstoUniformlyOn (fun n s => ∑ i ∈ Finset.range n, v i s ^ 2 / L i)
+      (g p) atTop I ∧
+    HasSum (fun i => 1 / L i) (∫ x in (0:ℝ)..1, w x * g p x) := by
+  refine ⟨uniform r t, ?_⟩
+  have lim : Tendsto (fun n => ∫ x in (0:ℝ)..1, w x * truncation L v n x)
+      atTop (𝓝 (∫ x in (0:ℝ)..1, w x * g p x)) := by
+    refine intervalIntegral.tendsto_integral_filter_of_dominated_convergence
+      (fun x => w x * g p x)
+      (Eventually.of_forall fun n => (intTrunc r t n).aestronglyMeasurable) ?_ (intG r) ?_
+    · refine Eventually.of_forall fun n => Eventually.of_forall ?_
+      rw [uIoc_of_le zero_le_one]
+      intro x hx
+      have xi := Ioc_subset_Icc_self hx
+      have wp := (r.pw x xi).le
+      have m := cap r t xi n
+      rw [Real.norm_of_nonneg (mul_nonneg wp m.1)]
+      exact mul_le_mul_of_nonneg_left m.2 wp
+    · refine Eventually.of_forall ?_
+      rw [uIoc_of_le zero_le_one]
+      exact fun x hx => ((uniform r t).tendsto_at (Ioc_subset_Icc_self hx)).const_mul _
+  simp_rw [intSum r t] at lim
+  exact tendsto_nhds_unique (summable r t).hasSum.tendsto_sum_nat lim ▸ (summable r t).hasSum
 
 end
 end Arche.Lessons.Astra.ClaimsTwoEnds1.Trace

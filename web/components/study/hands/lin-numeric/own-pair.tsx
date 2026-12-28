@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { Grip, Scrub, kept } from "../kit";
 import { clamp, dec } from "../numbers";
 import { send, unit, type Vec } from "../lin-svd/plane";
-import { condition, gain, inverse, judge, len, minus, pair } from "./calc";
+import { atMost, condition, gain, inverse, judge, len, minus, pair } from "./calc";
 
 /** The reader's own pair of equations x + s y = sx + y = 1 + s, the directions of the right side and of its error, and an answer handed in. */
 const own = kept({ s: 0.67, b: 20, e: 80, y: [1.6, 0.4] as Vec });
@@ -18,7 +18,7 @@ const near = (x: number, to: number) => Math.abs(x - to) < 1.5;
 function Entry({ s }: { s: number }) {
   return (
     <p>
-      Your equations are <i>x</i> + <Scrub value={s} min={0} max={0.99} step={0.01} px={4} show={(v) => dec(v)} label="The entry beside the diagonal" on={(v) => own.set({ s: Math.round(v * 100) / 100 })} /> <i>y</i> = <i>p</i> and {dec(s)} <i>x</i> + <i>y</i> = <i>q</i>. The condition number is κ = {dec(condition(s), condition(s) > 20 ? 0 : 1)}.
+      Your equations are <i>x</i> + <Scrub value={s} min={0} max={0.99} step={0.01} px={4} show={(v) => dec(v)} label="The entry beside the diagonal" on={(v) => own.set({ s: Math.round(v * 100) / 100 })} /> <i>y</i> = <i>p</i> and {dec(s)} <i>x</i> + <i>y</i> = <i>q</i>. The condition number κ is {s ? `about ${dec(condition(s), condition(s) > 20 ? 0 : condition(s) < 2 ? 2 : 1)}` : "1"}.
     </p>
   );
 }
@@ -66,17 +66,17 @@ function ErrorOf() {
       <p className="lab">In the circle only directions are shown. The green arm is the thing itself, the other one its error, drawn on a scale of its own.</p>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.5em" } as React.CSSProperties}>
         <p className="big">
-          An error of 1% in the right side becomes one of {percent(g)}% in the answer.
+          An error of 1% in the right side becomes one of about {percent(g)}% in the answer.
         </p>
         <p>
           {s === 0
             ? "Your matrix keeps all lengths. No direction is better or worse than another."
-            : g > k * 0.9995
+            : b % 180 === 45 && e % 180 === 135
               ? "This is the worst that can happen: κ times as much. The right side lies on the direction that is stretched most, and the error on the one that is squeezed."
-              : g < 1.0005 / k
-                ? "This is the best that can happen. The answer is exact far beyond the data, and nobody has earned it."
+              : b % 180 === 135 && e % 180 === 45
+                ? "This is the best that can happen. The answer is better than the data, and nobody has earned it."
                 : g > 1
-                  ? `With other directions it could be as much as ${percent(k)}%.`
+                  ? `With other directions it could be as much as κ times 1%, about ${percent(k)}%.`
                   : "Here the answer is no worse than the data. With other directions it could be."}
         </p>
       </div>
@@ -123,14 +123,14 @@ function Answer() {
             {j.error === 0 ? "This is the true answer." : j.back < 0.01 && j.error > 0.3 ? "Nearly fits, and is far away." : j.back < 0.01 ? "Nearly fits." : "Does not fit."}
           </p>
           <p>
-            The answer ({dec(y[0])}, {dec(y[1])}) is wrong by {percent(j.error * 100)}%. It solves exactly a system that differs from yours by {percent(j.back * 100)}%.
+            The answer ({dec(y[0])}, {dec(y[1])}) is wrong by about {percent(j.error * 100)}%. It solves exactly a system that differs from yours by about {percent(j.back * 100)}%.
           </p>
           <p>
             {j.error === 0
               ? "Now pull it away along the lines, and then across them."
               : j.bound === null
-                ? `Here ε times κ is ${dec(j.back * condition(s))}, which is not less than 1. The theorem promises nothing.`
-                : `From this and κ the theorem promises an error of at most ${percent(j.bound * 100)}%.`}
+                ? `Here ε times κ is about ${dec(j.back * condition(s))}. This is too large for the theorem to promise anything of use.`
+                : `From this and κ the theorem promises an error of at most ${atMost(j.bound * 100, j.bound >= 0.0995 ? 0 : j.bound >= 0.00095 ? 1 : 3)}%.`}
           </p>
           {len(minus(y, [1, 1])) > 0 && s < 0.9 && <p className="lab">Make the entry larger, and see how far away an answer can lie that nearly fits.</p>}
         </div>

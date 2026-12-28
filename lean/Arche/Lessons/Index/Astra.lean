@@ -108,6 +108,15 @@ import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Problems
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Rivals
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Table
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform2.Wave
+import Arche.Lessons.Astra.ClaimsCatBidualDual1.Binary
+import Arche.Lessons.Astra.ClaimsCatBidualDual1.Dimension
+import Arche.Lessons.Astra.ClaimsCatBidualDual1.Plane
+import Arche.Lessons.Astra.ClaimsCatBidualDual2.Arrow
+import Arche.Lessons.Astra.ClaimsCatBidualDual2.Duality
+import Arche.Lessons.Astra.ClaimsCatBidualDual2.Fixed
+import Arche.Lessons.Astra.ClaimsCatBidualDual2.Lists
+import Arche.Lessons.Astra.ClaimsDevAlgClosurePolInvAReasonForEveryNo1.Windows
+import Arche.Lessons.Astra.ClaimsDevAlgLawsPreservedNoneAndSome1.Six
 import Arche.Lessons.Astra.ClaimsDevAnaComplexArgumentDogOnALeash1.Exact
 import Arche.Lessons.Astra.ClaimsDevAnaComplexArgumentDogOnALeash1.Examples
 import Arche.Lessons.Astra.ClaimsDevAnaComplexArgumentDogOnALeash1.Gersh
@@ -188,15 +197,6 @@ import Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf2.Holes
 import Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf2.Missing
 import Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf2.Regions
 import Arche.Lessons.Astra.ClaimsDevAnaComplexWindingNeverAHalf2.Turns
-import Arche.Lessons.Astra.ClaimsCatBidualDual1.Binary
-import Arche.Lessons.Astra.ClaimsCatBidualDual1.Dimension
-import Arche.Lessons.Astra.ClaimsCatBidualDual1.Plane
-import Arche.Lessons.Astra.ClaimsCatBidualDual2.Arrow
-import Arche.Lessons.Astra.ClaimsCatBidualDual2.Duality
-import Arche.Lessons.Astra.ClaimsCatBidualDual2.Fixed
-import Arche.Lessons.Astra.ClaimsCatBidualDual2.Lists
-import Arche.Lessons.Astra.ClaimsDevAlgClosurePolInvAReasonForEveryNo1.Windows
-import Arche.Lessons.Astra.ClaimsDevAlgLawsPreservedNoneAndSome1.Six
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Additive
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Baire
 import Arche.Lessons.Astra.ClaimsDevAnaContContinuousAtIrrationalsMarksEverywhere1.Ruler
@@ -218,6 +218,7 @@ import Arche.Lessons.Astra.ClaimsDevAnaContInjectiveMonotoneFirstArrivals2.Rest
 import Arche.Lessons.Astra.ClaimsDevAnaContractBanachRepeatingAStep1.Bench
 import Arche.Lessons.Astra.ClaimsDevAnaContractBanachRepeatingAStep1.Segments
 import Arche.Lessons.Astra.ClaimsDevAnaContractBanachRepeatingAStep1.Steps
+import Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre1.Remainder
 import Arche.Lessons.Astra.ClaimsDevAnaFourierBesselTheConstantStays1.Best
 import Arche.Lessons.Astra.ClaimsDevAnaFourierBesselTheConstantStays1.Polygon
 import Arche.Lessons.Astra.ClaimsDevAnaFourierBesselTheConstantStays1.Shifts
@@ -311,7 +312,6 @@ import Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers2.Lengths
 import Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers2.Signs
 import Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers2.Unique
 import Arche.Lessons.Astra.ClaimsDevAnaFourierUniqueInvisibleToPowers2.Weights
-import Arche.Lessons.Astra.ClaimsDevAnaDerivTaylorWanderingCentre1.Remainder
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Decimals
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Dust
 import Arche.Lessons.Astra.ClaimsDevAnaLengthDustHalfAStick1.Outer

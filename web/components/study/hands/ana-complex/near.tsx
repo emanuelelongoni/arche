@@ -5,7 +5,7 @@ import { Choose, Grip } from "../kit";
 import { clamp, dec } from "../numbers";
 import { Arrow, Axes, Board, plane } from "../ana-plane/parts";
 import { num, type Pair } from "../ana-plane/two";
-import { FNS, at, degrees, long, seen } from "./steps";
+import { FNS, about, at, degrees, long, seen } from "./steps";
 
 const STEPS: Pair[] = [[1, 0], [0, 1], at(45)];
 const KINDS = ["a", "b", "c"] as const;
@@ -22,6 +22,9 @@ const z2 = ([p, q]: Pair) => {
   if (y === "0") return x;
   return x === "0" ? i : `${x} ${y.startsWith("−") ? "−" : "+"} ${i.replace("−", "")}`;
 };
+
+/** The same with "about" where decimals are left out. */
+const told = (z: Pair) => (z.some((v) => about(v) !== num(v)) ? "about " : "") + z2(z);
 
 /** A small circle of steps round a point, and what a function makes of it, enlarged as much as the circle was small. */
 export default function Near() {
@@ -41,9 +44,9 @@ export default function Near() {
   const verdict = !parts
     ? ["no derivative at all.", "The step to the right stays as it is, and so does the step upwards: the two equations hold. But the step between them, in grey, goes backwards, however close you come. While h goes round once, its image goes round five times."]
     : long(b) > 0
-      ? ["no complex derivative here.", `The second number is ${z2(b)}, and not 0. The step upwards does not do what the step to the right does, turned by a quarter.`]
+      ? ["no complex derivative here.", `The second number is ${told(b)}, and not 0. The step upwards does not do what the step to the right does, turned by a quarter.`]
       : long(a) > 0
-        ? [`the complex derivative is ${z2(a)}.`, `Every small step is multiplied by nearly this number: turned by ${num(degrees(a), 0)}° and stretched by ${num(long(a))}. Green and brown stay at a right angle, and the grey step stays half way between them.`]
+        ? [`the complex derivative is ${told(a)}.`, `Every small step is multiplied by nearly this number: turned by ${about(degrees(a), 0)}° and stretched by ${about(long(a))}. Green and brown stay at a right angle, and the grey step stays half way between them.`]
         : f === 0
           ? ["the complex derivative is 0.", "The closer you come, the shorter all images are in comparison with the steps. And the right angle between green and brown has become a straight one."]
           : ["the complex derivative is 0, at this one point.", "The closer you come, the shorter all images are in comparison with the steps. At every point beside it there is no complex derivative."];
@@ -81,7 +84,7 @@ export default function Near() {
           At {z2(z)}: {verdict[0]}
         </p>
         <p>
-          {zoom === 0 && !zero ? "Come closer first, for these steps are not small. " : ""}
+          {zoom === 0 && !(zero && f !== 1) ? "Come closer first, for these steps are not small. " : ""}
           {verdict[1]}
         </p>
       </div>

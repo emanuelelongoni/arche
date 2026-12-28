@@ -4,8 +4,8 @@ import { useRef, useState } from "react";
 import { Choose, Grip, Scrub } from "../kit";
 import { dec } from "../numbers";
 import { Arrow, Axes, Board, plane } from "../ana-plane/parts";
-import { num, same, type Pair } from "../ana-plane/two";
-import { at, bar, degrees, long, plus, times } from "./steps";
+import { same, type Pair } from "../ana-plane/two";
+import { about, at, bar, degrees, long, plus, times } from "./steps";
 
 const GIVEN: { name: string; a: Pair; b: Pair }[] = [
   { name: "twice as wide", a: [1.5, 0], b: [0.5, 0] },
@@ -28,6 +28,8 @@ export default function TwoArrows() {
   const [x, y] = p.at(h);
   const round = (r: Pair, s: Pair) => `${p.path(Array.from({ length: 72 }, (_, i) => plus(times(r, at(i * 5)), times(s, bar(at(i * 5))))))}Z`;
   const now = long(end);
+  // The step moves by whole degrees, and by five with the keys. So the greatest and the least length may lie up to two and a half degrees beside it.
+  const apart = Math.abs(((((degrees(first) - degrees(second)) % 360) + 540) % 360) - 180);
   const part = (name: string, z: Pair, on: (z: Pair) => void) => (
     <>
       <i>{name}</i> = <Scrub value={z[0]} min={-2} max={2} step={0.5} px={16} label={`The real part of ${name}`} on={(v) => on([v, z[1]])} /> + <Scrub value={z[1]} min={-2} max={2} step={0.5} px={16} label={`The imaginary part of ${name}`} on={(v) => on([z[0], v])} /> <i>i</i>
@@ -53,22 +55,22 @@ export default function TwoArrows() {
             {part("b", b, (z) => set((s) => ({ ...s, b: z })))}
           </p>
           <p className="big">
-            The step at {angle}° gets the length {num(now)}.
+            The step at {angle}° becomes an arrow of length {about(now)}.
           </p>
           <p>
             {most === 0
               ? "Both numbers are 0, and everything goes to 0."
               : lb === 0
-                ? `The second arrow is missing. Every step is stretched by ${num(la)} and turned by ${num(degrees(a), 0)}°. This is the map that multiplies by a.`
+                ? `The second arrow is missing. Every step is stretched by ${about(la)} and turned by ${about(degrees(a), 0)}°. This is the map that multiplies by a.`
                 : la === 0
                   ? "The first arrow is missing. Every step gets the same length, but each is turned by an angle of its own. Lead h to the left, and the image runs to the right."
-                  : Math.abs(now - most) < 0.004
-                    ? "Now both arrows point the same way. No step gets longer. Go on by 90°."
-                    : Math.abs(now - least) < 0.004
+                  : apart < 5.001
+                    ? `Now both arrows point ${apart < 1e-6 ? "" : "nearly "}the same way. No step gets longer than ${about(most)}. Go on by 90°.`
+                    : 180 - apart < 5.001
                       ? least === 0
-                        ? "Now the arrows cancel. They are equally long, so the ellipse is pressed flat to a segment."
-                        : "Now the arrows point against each other. No step gets shorter."
-                      : `The green arrow runs with h, the brown one against it. So the lengths lie between ${num(least)} and ${num(most)}. Find both.`}
+                        ? `Now the arrows ${180 - apart < 1e-6 ? "" : "nearly "}cancel. They are equally long, so the ellipse is pressed flat to a segment.`
+                        : `Now the arrows ${180 - apart < 1e-6 ? "" : "nearly "}point against each other. No step gets shorter than ${about(least)}.`
+                      : `The green arrow runs with h, the brown one against it. So the lengths lie between ${about(least)} and ${about(most)}. Find both ends.`}
           </p>
         </div>
       </div>

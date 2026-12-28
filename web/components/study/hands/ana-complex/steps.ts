@@ -1,5 +1,5 @@
 // Complex numbers as pairs, linear maps of the plane as ah + b·(h reflected), and functions with their two parts at each point.
-import type { Pair } from "../ana-plane/two.ts";
+import { num, type Pair } from "../ana-plane/two.ts";
 
 export const times = ([a, b]: Pair, [c, d]: Pair): Pair => [a * c - b * d, a * d + b * c];
 export const over = (z: Pair, w: Pair): Pair => {
@@ -11,6 +11,9 @@ export const bar = ([a, b]: Pair): Pair => [a, -b];
 export const long = ([a, b]: Pair) => Math.hypot(a, b);
 export const at = (degrees: number, r = 1): Pair => [r * Math.cos((degrees * Math.PI) / 180), r * Math.sin((degrees * Math.PI) / 180)];
 export const degrees = ([a, b]: Pair) => (Math.atan2(b, a) * 180) / Math.PI;
+
+/** A number in words: with "about" where the decimals shown are not all of it. */
+export const about = (v: number, digits = 2) => (Math.abs(v - Number(v.toFixed(digits))) < 1e-9 ? "" : "about ") + num(v, digits);
 
 export const twoParts = (a: Pair, b: Pair, h: Pair) => plus(times(a, h), times(b, bar(h)));
 

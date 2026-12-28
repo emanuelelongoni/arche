@@ -1,3 +1,5 @@
+import Arche.Lessons.Astra.ClaimsExchange1.Corner
+import Mathlib.Data.Nat.Prime.Factorial
 import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.NumberTheory.ZetaValues
 import Mathlib.Analysis.Normed.Group.Tannery
@@ -50,14 +52,26 @@ private theorem common (N d : ℕ) :
 
 private def ratio (N d : ℕ) : ℝ := ((N / d : ℕ) : ℝ) / N
 
-private theorem sieve (N : ℕ) :
-    chance N = ∑' d : ℕ, (moebius d : ℝ) * ratio N d ^ 2 := by
+/-- Test the gcd against a fixed modulus. Taking the modulus zero tests all primes. -/
+private def tested (M N : ℕ) : ℝ :=
+  (((box N).filter fun p => Nat.Coprime (p.1.gcd p.2) M).card : ℝ) / (N : ℝ)^2
+
+private def weight (M d : ℕ) : ℝ := if d ∣ M then (moebius d : ℝ) else 0
+
+private theorem sieve (M N : ℕ) :
+    tested M N = ∑' d : ℕ, weight M d * ratio N d ^ 2 := by
   rw [tsum_eq_sum (s := Ioc 0 N)]
-  · unfold chance good
+  · unfold tested
     rw [natCast_card_filter]
-    have h : (∑ p ∈ box N, if Nat.Coprime p.1 p.2 then (1 : ℝ) else 0) =
-        ∑ p ∈ box N, ∑ d ∈ Ioc 0 N, if d ∣ p.1.gcd p.2 then (moebius d : ℝ) else 0 :=
-      sum_congr rfl (fun _ hp => indicator (gcd_mem hp))
+    have h : (∑ p ∈ box N, if Nat.Coprime (p.1.gcd p.2) M then (1 : ℝ) else 0) =
+        ∑ p ∈ box N, ∑ d ∈ Ioc 0 N, if d ∣ p.1.gcd p.2 then weight M d else 0 := by
+      refine sum_congr rfl fun p hp => ?_
+      obtain ⟨h1,h2⟩ := mem_Ioc.mp (gcd_mem hp)
+      have hm : Nat.gcd (p.1.gcd p.2) M ∈ Ioc 0 N := mem_Ioc.mpr
+        ⟨Nat.gcd_pos_of_pos_left _ h1, (Nat.gcd_le_left _ h1).trans h2⟩
+      simp only [Nat.coprime_iff_gcd_eq_one, indicator hm]
+      refine sum_congr rfl fun d _ => ?_
+      by_cases hd : d ∣ p.1.gcd p.2 <;> simp [weight, Nat.dvd_gcd_iff, hd]
     rw [h, sum_comm, sum_div]
     refine sum_congr rfl fun d hd => ?_
     rw [← sum_filter, sum_const, nsmul_eq_mul, common, Nat.cast_pow]
@@ -65,7 +79,7 @@ private theorem sieve (N : ℕ) :
     ring
   · intro d hd
     by_cases hz : d = 0
-    · simp [hz]
+    · simp [hz, ratio]
     have : N < d := by simp only [mem_Ioc] at hd; omega
     simp [ratio, Nat.div_eq_of_lt this]
 
@@ -99,13 +113,78 @@ private theorem cap {x : ℝ} (hx : |x| ≤ 1) (N d : ℕ) :
     _ ≤ 1 * (1 / (d : ℝ)) ^ 2 := by gcongr; exact ratio_le N d
     _ = _ := by rw [one_mul, one_div_pow]
 
+/-- P! has exactly the prime factors up to P. -/
+private def cutoff (P N : ℕ) := tested P.factorial N
+
+private theorem cutoff_criterion (P x y : ℕ) :
+    ¬ Nat.Coprime (x.gcd y) P.factorial ↔
+      ∃ p, Nat.Prime p ∧ (p ∣ x ∧ p ∣ y) ∧ p ≤ P := by
+  rw [Nat.Prime.not_coprime_iff_dvd]
+  exact exists_congr fun p => and_congr_right fun hp => by
+    rw [Nat.dvd_gcd_iff, hp.dvd_factorial]
+
+private theorem rows (P : ℕ) : ∃ L, Tendsto (cutoff P) atTop (𝓝 L) := by
+  let S := P.factorial.divisors
+  have h (N : ℕ) :
+      cutoff P N = ∑ d ∈ S, weight P.factorial d * ratio N d ^ 2 := by
+    rw [cutoff, sieve, tsum_eq_sum (s := S)]
+    intro d hd
+    have : ¬ d ∣ P.factorial := fun hdv =>
+      hd (Nat.mem_divisors.mpr ⟨hdv, (Nat.factorial_pos P).ne'⟩)
+    simp [weight, this]
+  rw [funext h]
+  exact ⟨∑ d ∈ S, weight P.factorial d * (1 / d : ℝ)^2,
+    tendsto_finsetSum _ fun d _ => ((ratio_limit d).pow 2).const_mul _⟩
+
+private theorem tested_zero (N : ℕ) : tested 0 N = chance N := by
+  simp [tested, chance, good, Nat.coprime_iff_gcd_eq_one]
+
+private theorem difference_bound (P N d : ℕ) :
+    ‖weight 0 d * ratio N d ^ 2 - weight P.factorial d * ratio N d ^ 2‖ ≤
+      (1 : ℝ) / d ^ 2 := by
+  rw [← sub_mul]
+  apply cap
+  unfold weight
+  by_cases h : d ∣ P.factorial
+  · simp [h]
+  · simp only [dvd_zero, ite_true, ite_eq_right h, sub_zero]
+    exact_mod_cast abs_moebius_le_one (n := d)
+
+/-- A single tail of the reciprocal squares bounds all columns. -/
+private theorem uniform_tail (P N : ℕ) :
+    dist (chance N) (cutoff P N) ≤ ∑' i : ℕ, (1 : ℝ) / ((↑(i + (P+1)) : ℝ)^2) := by
+  let f (M d : ℕ) := weight M d * ratio N d ^ 2
+  have hs (M : ℕ) : Summable (f M) := by
+    refine Summable.of_norm_bounded hasSum_zeta_two.summable fun d => cap ?_ N d
+    unfold weight
+    split
+    · exact_mod_cast abs_moebius_le_one (n := d)
+    · simp
+  let g (d : ℕ) := f 0 d - f P.factorial d
+  have hg : Summable g := (hs 0).sub (hs P.factorial)
+  have eq : ∑ d ∈ range (P+1), g d = 0 := by
+    refine sum_eq_zero fun d hd => ?_
+    rcases eq_or_ne d 0 with rfl|hd'
+    · simp [g, f, ratio]
+    have dvd := Nat.dvd_factorial (Nat.pos_of_ne_zero hd') (Nat.le_of_lt_succ (mem_range.mp hd))
+    simp [g, f, weight, dvd]
+  rw [dist_eq_norm, ← tested_zero, cutoff, sieve, sieve, ← (hs 0).tsum_sub (hs P.factorial)]
+  change ‖∑' d, g d‖ ≤ _
+  rw [← hg.sum_add_tsum_nat_add (P+1), eq, zero_add]
+  have ht := ((summable_nat_add_iff (P+1)).mpr hg).norm
+  exact (norm_tsum_le_tsum_norm ht).trans (ht.tsum_le_tsum (fun d => difference_bound P N _)
+    ((summable_nat_add_iff (P+1)).mpr hasSum_zeta_two.summable))
+
 private theorem exists_limit : ∃ c, Tendsto chance atTop (𝓝 c) := by
-  refine ⟨∑' d : ℕ, (moebius d : ℝ) * (1 / d : ℝ)^2, ?_⟩
-  rw [funext sieve]
-  apply tendsto_tsum_of_dominated_convergence hasSum_zeta_two.summable
-  · intro d
-    exact ((ratio_limit d).pow 2).const_mul _
-  · exact Eventually.of_forall fun N d => cap (by exact_mod_cast abs_moebius_le_one (n := d)) N d
+  choose r hr using rows
+  have uniform : TendstoUniformly cutoff chance atTop := by
+    apply Metric.tendstoUniformly_iff.mpr
+    intro ε hε
+    have h := (tendsto_sum_nat_add (fun d : ℕ => (1 : ℝ) / d ^ 2)).comp (tendsto_add_atTop_nat 1)
+    filter_upwards [h.eventually (gt_mem_nhds hε)] with P hP
+    exact fun N => (uniform_tail P N).trans_lt hP
+  obtain ⟨L,hL⟩ := Corner.forward hr uniform
+  exact ⟨L,(Corner.backward (fun n => uniform.tendsto_at n) hL).2⟩
 
 private theorem gcd_count (N d : ℕ) (hd : 0 < d) :
     ((box N).filter fun p => Nat.gcd p.1 p.2 = d).card = (good (N / d)).card := by

@@ -142,5 +142,210 @@ lemma tangent (k : ℕ) {x : ℝ} (hx : x ∈ Ioo 0 π) :
   rw [div_eq_div_iff hc (by positivity)]
   linarith
 
+lemma countPairs (i : Finset ℕ) (Y : ℕ → Set ℝ)
+    (h : ∀ k ∈ i, (Y k).Finite ∧ (Y k).ncard = 2)
+    (hd : ∀ k ∈ i, ∀ j ∈ i, k ≠ j → Disjoint (Y k) (Y j)) :
+    (⋃ k ∈ i, Y k).Finite ∧ (⋃ k ∈ i, Y k).ncard = 2 * i.card := by
+  have hf : ∀ k ∈ (i : Set ℕ), (Y k).Finite := fun k hk => (h k hk).1
+  have hp : (i : Set ℕ).PairwiseDisjoint Y :=
+    fun k hk j hj hkj => hd k hk j hj hkj
+  refine ⟨i.finite_toSet.biUnion hf, ?_⟩
+  change (⋃ k ∈ (i : Set ℕ), Y k).ncard = _
+  rw [i.finite_toSet.ncard_biUnion hf hp, finsum_mem_coe_finset]
+  calc
+    _ = ∑ _k ∈ i, (2 : ℕ) := Finset.sum_congr rfl fun k hk => (h k hk).2
+    _ = 2 * i.card := by simp [Nat.mul_comm]
+
+def sector (k : ℕ) (d : ℝ) := {t : ℝ | t ∈ Ioo 0 π ∧ bump k t = d}
+lemma two (k : ℕ) {d : ℝ} (hd : 0 < d) (h : d < M k) :
+    (sector k d).ncard = 2 := by
+  obtain ⟨x,hx,ex⟩ := intermediate_value_Ioo (vp k).1.le (bc k).continuousOn
+    (show d ∈ Ioo (bump k 0) (bump k (v k)) from ⟨by simpa [bump] using hd,h⟩)
+  obtain ⟨y,hy,ey⟩ := intermediate_value_Ioo' (vp k).2.le (bc k).continuousOn
+    (show d ∈ Ioo (bump k π) (bump k (v k)) from ⟨by simpa [bump] using hd,h⟩)
+  refine ncard_eq_two.mpr ⟨x,y,(hx.2.trans hy.1).ne,?_⟩
+  ext t
+  simp only [sector,mem_ofPred_eq,mem_insert_iff,mem_singleton_iff]
+  constructor
+  · rintro ⟨ht,e⟩
+    rcases le_total t (v k) with a|a
+    · exact Or.inl ((rise k).injOn ⟨ht.1.le,a⟩ (Ioo_subset_Icc_self hx) (e.trans ex.symm))
+    exact Or.inr ((fall k).injOn ⟨a,ht.2.le⟩ (Ioo_subset_Icc_self hy) (e.trans ey.symm))
+  rintro (rfl|rfl)
+  · exact ⟨⟨hx.1,hx.2.trans (vp k).2⟩,ex⟩
+  exact ⟨⟨(vp k).1.trans hy.1,hy.2⟩,ey⟩
+
+lemma early : v 0 < 1 := by
+  have hp := Real.pi_gt_three
+  have e : 1/2 < sin 1 := by
+    rw [← sin_pi_div_six]
+    apply strictMonoOn_sin
+    · constructor <;> linarith [pi_lt_four]
+    · constructor <;> linarith
+    linarith [pi_lt_four]
+  have hn : slope 0 1 < 0 := by
+    simp [slope,base]
+    linarith [cos_le_one 1]
+  by_contra! h
+  rcases h.eq_or_lt with a|a
+  · rw [a,vz] at hn; exact lt_irrefl _ hn
+  exact hn.not_ge (left 0 one_pos a).le
+
+def first (d : ℝ) := {t : ℝ | t ∈ Ico 1 π ∧ bump 0 t = d}
+lemma one {d : ℝ} (hd : 0 < d) (h : d < f 1) : (first d).ncard = 1 := by
+  have hp : 1 < π := by linarith [pi_gt_three]
+  obtain ⟨x,hx,ex⟩ := intermediate_value_Ioo' hp.le (bc 0).continuousOn
+    (show d ∈ Ioo (bump 0 π) (bump 0 1) from
+      ⟨by simpa [bump] using hd,by simpa [f,g,bump,base] using h⟩)
+  refine ncard_eq_one.mpr ⟨x,?_⟩
+  ext t
+  constructor
+  · rintro ⟨ht,e⟩
+    exact (fall 0).injOn ⟨early.le.trans ht.1,ht.2.le⟩
+      ⟨(early.trans hx.1).le,hx.2.le⟩ (e.trans ex.symm)
+  rintro (rfl : t = x)
+  exact ⟨⟨hx.1.le,hx.2⟩,ex⟩
+
+
+def band (d : ℝ) (k : ℕ) := (fun t => t + base k) '' sector k d
+def levels (d : ℝ) := {k : ℕ | 1 ≤ k ∧ d < M k}
+def hits (d : ℝ) := {t : ℝ | 1 ≤ t ∧ |g t| = d}
+
+lemma finiteLevels {d : ℝ} (hd : 0 < d) : (levels d).Finite := by
+  obtain ⟨n,hn⟩ := eventually_atTop.1 (lim.eventually (gt_mem_nhds hd))
+  exact (finite_Iio n).subset (fun k hk => lt_of_not_ge fun h => (hn k h).not_ge hk.2.le)
+
+lemma index {d t : ℝ} {k : ℕ} (h : t ∈ band d k) : ⌊t / π⌋₊ = k := by
+  obtain ⟨x,hx,rfl⟩ := h
+  have a := hx.1.1
+  have b := hx.1.2
+  unfold base
+  rw [Nat.floor_eq_iff (by positivity), le_div_iff₀ pi_pos, div_lt_iff₀ pi_pos]
+  constructor <;> linarith
+
+lemma high {k : ℕ} (h : 1 ≤ k) : π ≤ base k := by
+  exact le_mul_of_one_le_left pi_pos.le (by exact_mod_cast h)
+
+lemma decomp {d : ℝ} (hd : 0 < d) (hne : ∀ k ≥ 1, d ≠ M k) :
+    hits d = first d ∪ ⋃ k ∈ levels d, band d k := by
+  ext t
+  constructor
+  · rintro ⟨ht,e⟩
+    let k := ⌊t/π⌋₊
+    let x := t - base k
+    have a : base k ≤ t := (le_div_iff₀ pi_pos).mp (Nat.floor_le (by positivity))
+    have b : x < π := by
+      have z := (div_lt_iff₀ pi_pos).mp (Nat.lt_floor_add_one (t/π))
+      change t < (↑k+1)*π at z
+      unfold x base; linarith
+    have p : t = x + base k := by unfold x; ring
+    have hx : x ∈ Ioo 0 π := by
+      refine ⟨lt_of_le_of_ne (sub_nonneg.mpr a) ?_,b⟩
+      intro z
+      change 0 = x at z
+      rw [p,← z,shift] at e
+      simp [bump] at e
+      exact hd.ne e
+    rw [p,ab k hx] at e
+    by_cases hk : k = 0
+    · left
+      have z : t = x := by simpa [hk,base] using p
+      rw [hk] at e
+      rw [z] at ht ⊢
+      exact ⟨⟨ht,b⟩,e⟩
+    right
+    have j : 1 ≤ k := Nat.one_le_iff_ne_zero.mpr hk
+    have m : d ≤ M k := e ▸ mx k (Ioo_subset_Icc_self hx)
+    exact mem_iUnion₂.mpr ⟨k,⟨j,lt_of_le_of_ne m (hne k j)⟩,x,⟨hx,e⟩,p.symm⟩
+  rintro (⟨ht,e⟩|h)
+  · refine ⟨ht.1,?_⟩
+    have z := ab 0 (show t ∈ Ioo 0 π from ⟨one_pos.trans_le ht.1,ht.2⟩)
+    simpa [base] using z.trans e
+  obtain ⟨k,hk,x,hx,rfl⟩ := mem_iUnion₂.mp h
+  exact ⟨by linarith [high hk.1,hx.1.1,pi_gt_three], (ab k hx.1).trans hx.2⟩
+
+lemma hitcount {d : ℝ} (hd : 0 < d) (h : d < f 1) (hne : ∀ k ≥ 1, d ≠ M k) :
+    (hits d).ncard = 1 + 2 * (levels d).ncard := by
+  let i := (finiteLevels hd).toFinset
+  have eq : (i : Set ℕ) = levels d := (finiteLevels hd).coe_toFinset
+  have per (k : ℕ) (hk : k ∈ i) : (band d k).Finite ∧ (band d k).ncard = 2 := by
+    have l : k ∈ levels d := eq ▸ (show k ∈ (i : Set ℕ) from hk)
+    have e : (band d k).ncard = 2 := by
+      rw [band,ncard_image_of_injective _ (fun _ _ => add_right_cancel),two k hd l.2]
+    exact ⟨finite_of_ncard_pos (by rw [e]; decide),e⟩
+  obtain ⟨fin,num⟩ := countPairs i (band d) per fun _ _ _ _ ne =>
+    disjoint_left.mpr fun _ a b => ne ((index a).symm.trans (index b))
+  have dis : Disjoint (first d) (⋃ k ∈ i, band d k) := by
+    apply disjoint_left.mpr
+    intro t a b
+    obtain ⟨k,hk,x,hx,rfl⟩ := mem_iUnion₂.mp b
+    have l : k ∈ levels d := eq ▸ (show k ∈ (i : Set ℕ) from hk)
+    linarith [high l.1,hx.1.1,a.1.2]
+  rw [decomp hd hne,← eq,ncard_coe_finset]
+  change (first d ∪ ⋃ k ∈ i, band d k).ncard = _
+  rw [ncard_union_eq dis (finite_of_ncard_pos (by rw [one hd h]; decide)) fin,
+    one hd h,num]
+
+lemma oddg (t : ℝ) : g (-t) = -g t := by simp [g]
+lemma oddf (x : ℝ) : f (-x) = -f x := by rw [f,div_neg_eq_neg_div,oddg,f]
+lemma absG (t : ℝ) : |g (|t|)| = |g t| := by
+  rcases le_total 0 t with h|h
+  · rw [abs_of_nonneg h]
+  rw [abs_of_nonpos h,oddg,abs_neg]
+def roots (c : ℝ) := {x ∈ Icc (-1 : ℝ) 1 | f x = c}
+lemma matchHits {c : ℝ} (hc : 0 < |c|) :
+    BijOn (fun x : ℝ => |1/x|) (roots c) (hits |c|) := by
+  have nz := abs_pos.mp hc
+  refine ⟨?_,?_,?_⟩
+  · rintro x ⟨hx,e⟩
+    have ne : x ≠ 0 := by rintro rfl; exact nz (by simp [← e,f,g])
+    refine ⟨?_,(absG _).trans (congrArg abs e)⟩
+    change 1 ≤ |1/x|
+    rw [abs_div,abs_one,le_div_iff₀ (abs_pos.mpr ne),one_mul]
+    exact abs_le.mpr hx
+  · rintro x ⟨_,ex⟩ y ⟨_,ey⟩ eq
+    rcases abs_eq_abs.mp eq with a|a
+    · simpa using a
+    rw [← div_neg_eq_neg_div] at a
+    have e : x = -y := by simpa only [one_div, inv_inj] using a
+    rw [e,oddf,ey] at ex
+    exact (nz (by linarith)).elim
+  rintro t ⟨ht,et⟩
+  have hp := one_pos.trans_le ht
+  have hy : 1/t ≤ 1 := by rw [div_le_iff₀ hp,one_mul]; exact ht
+  have h0 : 0 < 1/t := by positivity
+  rcases abs_eq_abs.mp et with e|e
+  · exact ⟨1/t,⟨⟨by linarith,hy⟩,by rw [f,one_div_one_div,e]⟩,
+      by dsimp only; rw [one_div_one_div,abs_of_pos hp]⟩
+  exact ⟨-(1/t),⟨⟨by linarith,by linarith⟩,by rw [oddf,f,one_div_one_div,e,neg_neg]⟩,
+    by dsimp only; rw [div_neg_eq_neg_div,one_div_one_div,abs_neg,abs_of_pos hp]⟩
+
+theorem certificate :
+    f 0 = 0 ∧ (∀ x : ℝ, x ≠ 0 → f x = exp (-1/x^2) * sin (1/x)) ∧
+    (∀ k : ℕ, 1 ≤ k →
+      u k ∈ Ioo (k*π) ((k+1:ℝ)*π) ∧
+      (∀ t ∈ Ioo (k*π) ((k+1:ℝ)*π), tan t = 1/(2*t) ↔ t = u k) ∧
+      M k = exp (-(u k ^ 2)) * |sin (u k)|) ∧
+    StrictAnti M ∧ Tendsto M atTop (𝓝 0) ∧
+    ∀ c : ℝ, 0 < |c| → |c| < f 1 → (∀ k : ℕ, 1 ≤ k → c ≠ M k ∧ c ≠ -M k) →
+      (levels |c|).Finite ∧ (roots c).Finite ∧
+      (roots c).ncard = 1 + 2 * (levels |c|).ncard := by
+  refine ⟨by simp [f,g],fun x _ => by simp [f,g,neg_div],?_,down,lim,?_⟩
+  · intro k _
+    refine ⟨?_,?_,?_⟩
+    · unfold u base
+      constructor <;> linarith [(vp k).1,(vp k).2]
+    · intro t ht
+      have e : t-base k ∈ Ioo 0 π := by
+        unfold base; constructor <;> linarith [ht.1,ht.2]
+      simpa [u,sub_eq_iff_eq_add] using tangent k e
+    have a : |g (u k)| = M k := ab k (vp k)
+    rw [← a,g,abs_mul,abs_of_pos (exp_pos _)]
+  intro c hc h ne
+  have a := hitcount hc h (fun k hk => fun e =>
+    (abs_eq_abs.mp (e.trans (abs_of_pos (mp k)).symm)).elim (ne k hk).1 (ne k hk).2)
+  have b := (matchHits hc).ncard_eq.trans a
+  exact ⟨finiteLevels hc,finite_of_ncard_pos (by rw [b]; omega),b⟩
+
 end
 end Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers1.Wave

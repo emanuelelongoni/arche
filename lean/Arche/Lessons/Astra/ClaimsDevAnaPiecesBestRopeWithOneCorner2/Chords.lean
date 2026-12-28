@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.Astra.AnaPiecesComputation1.StringExact
 
 namespace Arche.Lessons.Astra.ClaimsDevAnaPiecesBestRopeWithOneCorner2.Chords
 open Set Filter Topology
@@ -88,40 +88,96 @@ private lemma steeper (h : Loaded f u) (p : Polygon u v s) {b : ℝ} (hb : b ∈
   exact hc.slope_lt_derivWithin (left_mem_Icc.mpr hb0.le) (right_mem_Icc.mpr hb0.le)
     hb0 (h.diff.mono sub _ (left_mem_Icc.mpr hb0.le))
 
+
+open Arche.Lessons.Astra.AnaPiecesComputation1
+
+/-- The continuous polygon with the Galerkin nodal coordinates. -/
+def Calculated (f v : ℝ → ℝ) (s : Finset ℝ) : Prop :=
+  ∃ (m : ℕ) (X : StringExact.Mesh m) (w : StringExact.Nodes m),
+    StringExact.passes X f w ∧ (∀ t, t ∈ s ↔ ∃ k, X.x k = t) ∧
+    ContinuousOn v J ∧ (∀ k, v (X.x k) = w k) ∧
+    ∀ i t, t ∈ Icc (X.x i.castSucc) (X.x i.succ) → v t = StringExact.piece X w i t
+
+lemma loaded {p : ℝ → ℝ} (h : StringExact.Solution u p f) (pos : ∀ x ∈ J, 0 ≤ f x) :
+    Loaded f u := by
+  have d (t : ℝ) (ht : t ∈ Ioo (0:ℝ) 1) : deriv u t = p t :=
+    ((h.du t (Ioo_subset_Icc_self ht)).hasDerivAt (Icc_mem_nhds ht.1 ht.2)).deriv
+  have dd (t : ℝ) (ht : t ∈ Ioo (0:ℝ) 1) : HasDerivAt (deriv u) (-f t) t := by
+    apply ((h.dp t (Ioo_subset_Icc_self ht)).hasDerivAt (Icc_mem_nhds ht.1 ht.2)).congr_of_eventuallyEq
+    filter_upwards [Ioo_mem_nhds ht.1 ht.2] with y hy using d y hy
+  exact ⟨h.cf,pos,fun x hx => (h.du x hx).continuousWithinAt,h.left,h.right,
+    fun x hx => (h.du x hx).differentiableWithinAt,
+    fun x hx => (dd x hx).differentiableAt.differentiableWithinAt,fun x hx => (dd x hx).deriv⟩
+
+lemma interpolate {p : ℝ → ℝ} (h : StringExact.Solution u p f) (hv : Calculated f v s) :
+    Polygon u v s := by
+  obtain ⟨m,X,w,hw,hs,cv,node,aff⟩ := hv
+  obtain ⟨_,cover,result⟩ := StringExact.certificate X h
+  have mem (k) := (hs (X.x k)).mpr ⟨k,rfl⟩
+  refine ⟨?_, ⟨(hs 0).mpr ⟨0,X.left⟩,(hs 1).mpr ⟨Fin.last m,X.right⟩⟩,cv,?_,?_⟩
+  · intro t ht
+    obtain ⟨k,rfl⟩ := (hs t).mp ht
+    exact StringExact.unit X k
+  · intro t ht
+    obtain ⟨k,rfl⟩ := (hs t).mp ht
+    exact (node k).trans ((result w hw).1 k)
+  · intro x hx
+    obtain ⟨i,hi⟩ := cover x hx
+    refine ⟨_,mem i.castSucc,_,mem i.succ,StringExact.lt X i,hi,StringExact.slope X w i,
+      w i.castSucc - StringExact.slope X w i * X.x i.castSucc,fun t ht => ?_⟩
+    rw [aff i t ht,StringExact.piece]
+    ring
+
 theorem certificate :
-    (∀ (f u v : ℝ → ℝ) (s : Finset ℝ), Loaded f u → Polygon u v s →
+    (∀ (f u p v : ℝ → ℝ) (s : Finset ℝ), StringExact.Solution u p f →
+      (∀ x ∈ J, 0 ≤ f x) → Calculated f v s →
       (∀ x ∈ s, v x = u x) ∧ (∀ x ∈ J, v x ≤ u x) ∧
       ((∫ x in (0:ℝ)..1, v x) ≤ ∫ x in (0:ℝ)..1, u x) ∧
       ((∃ x ∈ J, 0 < f x) → (∫ x in (0:ℝ)..1, v x) < ∫ x in (0:ℝ)..1, u x) ∧
       ∀ b ∈ s, 0 < b → (∀ x ∈ Ioo 0 b, 0 < f x) →
         slope v 0 b < derivWithin u (Icc 0 b) 0) ∧
-    ∃ f u v : ℝ → ℝ, Loaded f u ∧ Polygon u v {0,1} ∧
+    ∃ f u p v : ℝ → ℝ, StringExact.Solution u p f ∧ (∀ x ∈ J, 0 ≤ f x) ∧
+      Calculated f v {0,1} ∧
       ((∫ x in (0:ℝ)..1, v x) < ∫ x in (0:ℝ)..1, u x) ∧
       slope v 0 1 < derivWithin u J 0 := by
   constructor
-  · intro f u v s h p
+  · intro f u d v s sol pos hv
+    have h := loaded sol pos
+    have p := interpolate sol hv
     exact ⟨p.exactAt, below h p, intervalIntegral.integral_mono_on zero_le_one
       (p.cont.intervalIntegrable_of_Icc zero_le_one) (h.cu.intervalIntegrable_of_Icc zero_le_one)
       (below h p), less h p, fun _ hb => steeper h p hb⟩
   · let U (x : ℝ) := x-x^2
-    have d : deriv U = fun x => 1-2*x := by
-      funext x
-      simp [U]
-    have h : Loaded (fun _ => 2) U := by
-      refine ⟨continuousOn_const, fun _ _ => by norm_num, by unfold U; fun_prop,
-        by norm_num [U], by norm_num [U], by unfold U; fun_prop, ?_, ?_⟩
-      · rw [d]; fun_prop
+    have sol : StringExact.Solution U (fun x => 1-2*x) (fun _ => 2) := by
+      refine ⟨continuousOn_const,?_,?_,by norm_num [U],by norm_num [U]⟩
       · intro x _
-        rw [d]
-        simp
-    have p : Polygon U (fun _ => 0) {0,1} := by
-      refine ⟨?_, by simp, continuousOn_const, ?_, fun x hx =>
-        ⟨0, by simp, 1, by simp, zero_lt_one, hx, 0, 0, by simp⟩⟩
-      · simp [J, Set.insert_subset_iff]
-      · intro x hx
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-        rcases hx with rfl|rfl <;> norm_num [U]
-    exact ⟨_, _, _, h, p, less h p ⟨0, by simp [J], by norm_num⟩,
+        apply HasDerivAt.hasDerivWithinAt
+        convert (hasDerivAt_id' x).sub ((hasDerivAt_id' x).pow 2) using 1
+        norm_num
+      · intro x _
+        apply HasDerivAt.hasDerivWithinAt
+        simpa using ((hasDerivAt_id' x).const_mul (2:ℝ)).const_sub 1
+    let X : StringExact.Mesh 1 :=
+      ⟨fun i => i.val, fun i j h => Nat.cast_lt.mpr h,by simp,by simp⟩
+    have z : U ∘ X.x = 0 := by
+      funext i
+      fin_cases i <;> norm_num [U,X]
+    have hv : Calculated (fun _ => 2) (fun _ => 0) {0,1} := by
+      refine ⟨1,X,0,z ▸ StringExact.solve X sol,?_,continuousOn_const,fun _ => rfl,?_⟩
+      · intro t
+        simp only [Finset.mem_insert, Finset.mem_singleton]
+        constructor
+        · rintro (rfl|rfl)
+          · exact ⟨0,X.left⟩
+          · exact ⟨Fin.last 1,X.right⟩
+        · rintro ⟨k,rfl⟩
+          fin_cases k <;> simp [X]
+      · intro i t _
+        simp [StringExact.piece,StringExact.slope]
+    have pos : ∀ _ : ℝ, (0:ℝ) ≤ 2 := by intros; norm_num
+    have h := loaded sol (fun x _ => pos x)
+    have p := interpolate sol hv
+    exact ⟨_, _, _, _, sol, fun x _ => pos x, hv, less h p ⟨0, by simp [J], by norm_num⟩,
       steeper h p (by simp) zero_lt_one (fun _ _ => by norm_num)⟩
 
 end

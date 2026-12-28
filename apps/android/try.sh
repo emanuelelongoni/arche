@@ -13,6 +13,8 @@ read -r width height <<< "$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail 
 dp=$(adb shell wm density | grep -oE '[0-9]+' | tail -1)
 tab() { adb shell input tap $((width * (2 * $1 - 1) / 10)) $((height - 64 * dp / 160)); }
 
+# A phone just started has no network for a while.
+for _ in $(seq 30); do adb shell dumpsys connectivity 2> /dev/null | grep -q "VALIDATED" && break; sleep 2; done
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -W -n $app/.MainActivity
 rest 15; shot 1-today

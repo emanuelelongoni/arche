@@ -12,5 +12,18 @@
 <p>There is no connection, and nothing is kept on this device yet.</p>
 <p>Once you have opened a page with a connection, you can read it here without one.</p>
 <p><a id="again" href="#">Try again</a></p>
+<script>
+  // Goes on by itself once the site can be reached again.
+  const to = document.getElementById("again").href;
+  const look = async () => {
+    try {
+      await fetch(new URL("/icon.svg", to), { mode: "no-cors", cache: "no-store" });
+      location.replace(to);
+    } catch {
+      setTimeout(look, 4000);
+    }
+  };
+  setTimeout(look, 4000);
+</script>
 </body>
 </html>

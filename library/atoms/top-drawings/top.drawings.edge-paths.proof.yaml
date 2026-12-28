@@ -3,7 +3,8 @@ kind: proof
 cluster: top-drawings
 status: draft
 title: Push off the discs, and use a tree
-gist: A path is pushed out of the discs, and a tree in the graph turns homotopies of loops into equations between words.
+gist: A path is pushed out of the discs, and a tree in the graph turns homotopies of loops into equations between
+  words.
 body: |-
   Let two edge paths be *equivalent* if finitely many steps lead from one to the other. We write $p\sim p'$. Homotopies of paths keep the ends fixed.
 
@@ -73,3 +74,10 @@ hypotheses:
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/TopDrawingsPSurfacesOnTrust1/EdgeGraph.lean
+  declaration: Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust1.EdgeGraph.certificate
+  scope: Arbitrary endpoints and both directions, for a graph presented with its spanning tree and successive disc
+    attachments up to homotopy. Uses the free basis and van Kampen. For simplicial complexes takes the CW presentation
+    with this two-skeleton as input, proves the relative path and square reductions and two-for-one triangle moves.
+    Does not construct that presentation from abstract simplex data.

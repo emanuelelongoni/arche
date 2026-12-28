@@ -27,10 +27,16 @@ annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]], [[tech.turn-coset-equality-into-membership]].'
   related_uses:
-  - The bijection is the coset-counting proof of [[grp.cosets.product-formula]]. Read as an injection into all left cosets
-    of $K$, the same map proves [[grp.cosets.index-of-intersection]]. In the language of actions, $H$
-    acts on the left cosets of $K$, the orbit of $K$ is $X$ and its stabiliser is $H \cap K$ ([[grp.actions.orbit-stabiliser-bijection]]).
+  - The bijection is the coset-counting proof of [[grp.cosets.product-formula]]. Read as an injection into all left
+    cosets of $K$, the same map proves [[grp.cosets.index-of-intersection]]. In the language of actions, $H$ acts
+    on the left cosets of $K$, the orbit of $K$ is $X$ and its stabiliser is $H \cap K$ ([[grp.actions.orbit-stabiliser-bijection]]).
 requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: Line G states the right-coset criterion, not the left one.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B45.lean
+  declaration: Arche.Lessons.Sol.L1.B45.prod09
+  scope: 'The mathematics of the proof for all groups: the three equivalences, a well-defined bijection onto the
+    cosets of K inside HK, HK need not be a subgroup, and the right-coset criterion of line G. The order of the
+    lines itself is not a formal statement.'

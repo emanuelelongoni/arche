@@ -38,9 +38,9 @@ annotations:
   technique_note:
   - '[[tech.build-normal-subgroups-from-classes]], [[tech.check-on-generators]].'
   related_uses:
-  - The class argument is the first step of [[grp.cosets.eg-normal-subgroups-of-s4]]; the generator check
-    is made again in Exercise 13 and in [[grp.cosets.eg-normal-subgroups]] for the rotations of $D_n$.
-    The quotient $S_4 / V$ is [[grp.zoo.s4-quotient-by-v4]].
+  - The class argument is the first step of [[grp.cosets.eg-normal-subgroups-of-s4]]; the generator check is made
+    again in Exercise 13 and in [[grp.cosets.eg-normal-subgroups]] for the rotations of $D_n$. The quotient $S_4
+    / V$ is [[grp.zoo.s4-quotient-by-v4]].
 requires:
 - atom: grp.permutations.conjugacy-is-cycle-type
   capability: apply
@@ -48,3 +48,8 @@ requires:
 - atom: grp.cosets.normality-on-generators
   capability: apply
   reason: Part 2, for the second proof by checking generators.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B43.lean
+  declaration: Arche.Lessons.Sol.L1.B43.ns06
+  scope: V is the stated four-element set, normal in S4, consisting of 1 and the elements of cycle type (2,2), with
+    the generators of V and S4 and the four conjugations of the second proof.

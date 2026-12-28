@@ -5,7 +5,7 @@ status: draft
 commission: the reading "what-mean-one-element-divides" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.factors.associates.forgetting-units/mathematics.yaml
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -45,7 +45,7 @@ So $3 + \sqrt2$ can be split only in the way in which every number can: a unit c
 
 ## Divide one by the other
 
-But are they different? Divide one by another. With $3 + \sqrt2$ below the line one does not stay among our numbers. So try the other one.
+But are they different? Divide. For $5 + 3\sqrt2$ divided by $3 + \sqrt2$ one gets $\tfrac17(9 + 4\sqrt2)$, and this is not one of our numbers. So try the other factor.
 
 :::pause
 Compute $\dfrac{5 + 3\sqrt2}{3 - \sqrt2}$.
@@ -74,7 +74,7 @@ So how many different factorisations of $7$ have you seen in the opening? Whethe
 
 ## Each divides the other
 
-There may be another way to say that two elements $a$ and $b$ of a ring are the same up to units. An element $a$ *divides* $b$, written $a \mid b$, if $b = ac$ for some $c$ in the ring. If $b = ua$ with a unit $u$, then $a$ divides $b$, and $b$ divides $a = u^{-1}b$.
+There may be another way to say that two elements $a$ and $b$ of a ring are the same up to units. From now on let the ring be commutative. An element $a$ *divides* $b$, written $a \mid b$, if $b = ac$ for some $c$ in the ring. If $b = ua$ with a unit $u$, then $a$ divides $b$, and $b$ divides $a = u^{-1}b$.
 
 :::atom ring.factors.associates | Associates
 Two elements $a$ and $b$ of a commutative ring are **associates** if each divides the other, $a \mid b$ and $b \mid a$.
@@ -85,7 +85,7 @@ Is this the same as to differ by a unit? Let $b = sa$ and $a = tb$. Then $b = st
 :::pause
 Which properties of the ring and of $b$ were used when we cancelled? What if $b = 0$?
 +++
-From $b = stb$ we get $(1 - st)b = 0$. We may conclude $1 - st = 0$ if $b$ is not $0$ and the ring has [no zero divisors][^domain]. The product must be commutative too, so that $ts = 1$ as well. If $b = 0$, then also $a = tb = 0$, and $b = 1 \cdot a$.
+From $b = stb$ we get $(1 - st)b = 0$. We may conclude $1 - st = 0$ if $b$ is not $0$ and the ring has [no zero divisors][^domain]. As the product is commutative, $ts = 1$ as well. If $b = 0$, then also $a = tb = 0$, and $b = 1 \cdot a$.
 :::
 
 [^domain]: Commutative rings of this kind are called *integral domains*: they are commutative, with $1 \ne 0$, and $xy = 0$ only if $x = 0$ or $y = 0$. Our numbers $a + b\sqrt2$ are one, since they are real numbers. [More on cancelling](/read/dev.ring.cancel.square-roots.more-than-two).
@@ -120,7 +120,7 @@ Let $a$ and $b$ be elements of a commutative ring. Then $a \mid b$ if and only i
 If $a$ divides $b$, then every multiple of $b$ is one of $a$. And if $(b)$ lies in $(a)$, then $b$ itself is a multiple of $a$.
 
 :::pause
-$3$ divides $12$. Which of the ideals $(3)$ and $(12)$ is larger? Which elements have the largest ideal of all?
+Among the integers $3$ divides $12$. Which of the ideals $(3)$ and $(12)$ is larger? Which elements have the largest ideal of all?
 +++
 $(3)$ is larger: every multiple of $12$ is one of $3$, but $3$ is not a multiple of $12$. The divisor has the larger ideal. The ideal $(a)$ is the whole ring exactly if $1$ is a multiple of $a$, so if $a$ is a unit.
 :::
@@ -157,7 +157,7 @@ For continuous functions the step from $b(1 - st) = 0$ to $1 - st = 0$ fails. Th
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Two factorisations count as the same if they differ only by the order of the factors and by units.
-- Before you call two factorisations different, divide each factor of one by each factor of the other. The quotients may be units.
+- Before you call two factorisations different, ask whether their factors can be paired so that each is a unit times its partner. Among numbers one can divide one factor by the other, if it is not $0$, and see whether the quotient is a unit of the ring.
 - In an integral domain elements that divide each other differ by a unit. This is a statement about cancelling, and with zero divisors it can fail.
 - $a$ divides $b$ exactly if $(a)$ contains $(b)$. So two elements of an integral domain have the same ideal exactly if they differ by a unit.
 :::

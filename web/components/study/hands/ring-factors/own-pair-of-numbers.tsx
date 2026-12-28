@@ -24,10 +24,11 @@ export default function OwnPairOfNumbers({ show = "unit" }: { show?: "unit" | "i
   const pull = (key: "x" | "y", i: 0 | 1) => (
     <Scrub value={own.now()[key][i]} min={-MOST} max={MOST} px={10} label={`${i ? "Part with √2" : "Whole part"} of ${key}`} on={(v) => own.set({ [key]: own.now()[key].map((o, k) => (k === i ? v : o)) as Two })} />
   );
-  const turn = (u: Two) => {
+  const moved = (u: Two) => {
     const to = times(y, u);
-    if (to.every((v) => Math.abs(v) <= MOST)) own.set({ y: to });
+    return to.every((v) => Math.abs(v) <= MOST) ? to : null;
   };
+  const [more, less] = [moved([1, 1]), moved([-1, 1])];
   const wrap = (t: string) => (/ /.test(t) ? `(${t})` : t);
   return (
     <Up>
@@ -36,10 +37,10 @@ export default function OwnPairOfNumbers({ show = "unit" }: { show?: "unit" | "i
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.x.join() === x.join() && g.y.join() === y.join())} on={(i) => own.set({ x: GIVEN[i].x, y: GIVEN[i].y })} label="Two numbers to begin with" />
       <p className="ringacts">
-        <button type="button" onClick={() => turn([1, 1])}>
+        <button type="button" disabled={!more} onClick={() => more && own.set({ y: more })}>
           <i>y</i> times 1 + √2
         </button>
-        <button type="button" onClick={() => turn([-1, 1])}>
+        <button type="button" disabled={!less} onClick={() => less && own.set({ y: less })}>
           <i>y</i> divided by 1 + √2
         </button>
       </p>
@@ -59,7 +60,8 @@ export default function OwnPairOfNumbers({ show = "unit" }: { show?: "unit" | "i
                     ? "A unit has N = 1 and would not change this number."
                     : "This number is the same. But the quotient y : x is not one of our numbers."}
             </p>
-            {both && !!nx && <p>Press one of the two buttons. The number 1 + √2 is a unit, because (1 + √2)(√2 − 1) = 1. So y becomes another number, and it still differs from x only by a unit.</p>}
+            {(!more || !less) && <p>{!more && !less ? `Both buttons would lead to a number with a part beyond ${MOST}. Choose smaller parts to try moving a unit.` : `One of the buttons would lead to a number with a part beyond ${MOST}, so it is switched off.`}</p>}
+            {both && !!nx && (more || less) && <p>Press {more && less ? "one of the two buttons" : "the other button"}. The number 1 + √2 is a unit, because (1 + √2)(√2 − 1) = 1. So y becomes another number, and it still differs from x only by a unit.</p>}
           </>
         ) : (
           <>

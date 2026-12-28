@@ -6,7 +6,7 @@ import { orderOf, reach, wayTo, type Order } from "../../lib/views/order";
 import { sceneOf, type SceneName } from "../../lib/views/scenes";
 import { Space } from "../../lib/views/space";
 import { FLOOR, FLOORS, VIEWS, type OrderIn } from "../../lib/views/types";
-import { Close, Finder, Rows, useData, Waiting } from "./parts";
+import { Close, Finder, Head, Rows, useData, Waiting } from "./parts";
 import { BAR, BAR_BENEATH } from "./ViewBar";
 
 /** Goals to begin with. */
@@ -29,8 +29,7 @@ export function View({ view }: { view: SceneName }) {
   if (!data || data === "lost")
     return (
       <aside className="view__side">
-        <h1>{VIEWS[view].title}</h1>
-        <p>{VIEWS[view].about}</p>
+        <Head view={view} />
         <Waiting lost={data === "lost"} />
       </aside>
     );
@@ -149,8 +148,7 @@ function Shown({ view, data }: { view: SceneName; data: OrderIn }) {
     <>
       <canvas ref={canvas} tabIndex={0} role="application" aria-label={`${VIEWS[view].title}, as a picture that can be turned. Arrow keys turn it, plus and minus zoom, Escape lets go of what is chosen. The panel says the same in words.`} />
       <aside ref={side} className="view__side" aria-label="What is chosen">
-        <h1>{VIEWS[view].title}</h1>
-        <p>{VIEWS[view].about}</p>
+        <Head view={view} />
         <Finder label={VIEWS[view].find} titles={items.map((x) => x.title)} typed={typed} setTyped={setTyped} onPick={pick}>
           {at !== null ? (
             <Said key={at} view={view} data={data} order={order} at={at} pick={pick} goal={goals.includes(at)} known={known.includes(at)} onGoal={() => goal(at)} onKnow={() => know(at)} />

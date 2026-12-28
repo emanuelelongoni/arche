@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { VIEWS, type ClothIn } from "../../lib/views/types";
-import { Close, Finder, useData, Waiting } from "./parts";
+import { Close, Finder, Head, useData, Waiting } from "./parts";
 
-const { title, about, find } = VIEWS["is-proved-by"];
 const DYES = 5;
 /** The width of a knot, by how many theorems it ties. */
 const knot = (n: number) => Math.min(26, Math.round(5 + 4.2 * Math.log2(n + 1)));
@@ -16,8 +15,7 @@ export function Cloth() {
   if (!data || data === "lost")
     return (
       <aside className="view__side">
-        <h1>{title}</h1>
-        <p>{about}</p>
+        <Head view="is-proved-by" />
         <Waiting lost={data === "lost"} />
       </aside>
     );
@@ -118,9 +116,8 @@ function Woven({ data }: { data: ClothIn }) {
         </table>
       </div>
       <aside ref={side} className="view__side" aria-label="What is chosen">
-        <h1>{title}</h1>
-        <p>{about}</p>
-        <Finder label={find} titles={ideas.map((i) => i.title)} typed={typed} setTyped={setTyped} onPick={pick}>
+        <Head view="is-proved-by" />
+        <Finder label={VIEWS["is-proved-by"].find} titles={ideas.map((i) => i.title)} typed={typed} setTyped={setTyped} onPick={pick}>
           {x && (
             <div className="view__said" key={at}>
               <Close onClick={() => pick(null)} />

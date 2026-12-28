@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import type { ViewName } from "../../lib/views/types";
+import { VIEWS, type ViewName } from "../../lib/views/types";
 
 /** What the server has for a view: null while it is on its way, "lost" if it did not come. */
 export function useData<T>(view: ViewName): T | null | "lost" {
@@ -15,6 +15,16 @@ export function useData<T>(view: ViewName): T | null | "lost" {
   }, [view]);
   return data;
 }
+
+/** What the view is, above everything else in its panel. */
+export const Head = ({ view }: { view: ViewName }) => (
+  <>
+    <h1>{VIEWS[view].title}</h1>
+    <p>
+      {VIEWS[view].about} <span className="quiet">The texts are drafts.</span>
+    </p>
+  </>
+);
 
 export const Waiting = ({ lost }: { lost: boolean }) => <p className="view__wait">{lost ? "The library could not be fetched. Load the page again." : "Fetching the library…"}</p>;
 

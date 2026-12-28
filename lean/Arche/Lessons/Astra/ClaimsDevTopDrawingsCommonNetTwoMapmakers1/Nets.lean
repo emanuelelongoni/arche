@@ -101,3 +101,51 @@ lemma pieces [Finite E] (fin : X.Finite) (onLines : X ⊆ A.lines)
     obtain ⟨v,hv,ev⟩ := ini
     exact (A.simple e ev) ▸ (show j ≤ v from hv.1)
   exact Prod.ext rfl (le_antisymm (first r s eq.symm) (first s r eq))
+
+lemma disjoint_pieces (fin : X.Finite) (away : Disjoint A.corners X)
+    (cross : X = A.lines ∩ B.lines) : Disjoint (A.splitEdges X) (B.splitEdges X) := by
+  rw [disjoint_left]
+  rintro _ ⟨p,hp,rfl⟩ ⟨q,_,e⟩
+  obtain ⟨t,_,_,mem,notMem⟩ := A.witness X fin away hp
+  rw [← e] at mem
+  obtain ⟨u,_,eq⟩ := mem
+  apply notMem
+  rw [cross]
+  exact ⟨Or.inr ⟨p.1,t,rfl⟩,Or.inr ⟨q.1,u,eq⟩⟩
+
+end Drawing
+
+/-- Apply the common Euler characteristic of top.drawings.smooth-surfaces (b)
+to the two original nets and the net obtained by cutting both at X.
+All three face counts are natural numbers; the Euler identity is over ℤ. -/
+theorem certificate {M E E' : Type*} [Finite E] [Finite E']
+    (A : Drawing M E) (B : Drawing M E') (X : Set M)
+    (cross : X = A.lines ∩ B.lines) (fin : X.Finite)
+    (a : Disjoint A.corners B.lines) (b : Disjoint B.corners A.lines)
+    (F F' total : ℕ) (χ : ℤ)
+    (eA : (A.corners.ncard:ℤ) - Nat.card E + F = χ)
+    (eB : (B.corners.ncard:ℤ) - Nat.card E' + F' = χ)
+    (eAB : ((A.corners ∪ B.corners ∪ X).ncard:ℤ) -
+      (A.splitEdges X ∪ B.splitEdges X).ncard + total = χ) :
+    (A.corners ∪ B.corners ∪ X).ncard = A.corners.ncard + B.corners.ncard + X.ncard ∧
+    (A.splitEdges X ∪ B.splitEdges X).ncard = Nat.card E + Nat.card E' + 2*X.ncard ∧
+    (total:ℤ) = F + (F':ℤ) + X.ncard - χ := by
+  have xa : X ⊆ A.lines := by rw [cross]; exact inter_subset_left
+  have xb : X ⊆ B.lines := by rw [cross]; exact inter_subset_right
+  have da := a.mono_right xb
+  have db := b.mono_right xa
+  have d : Disjoint A.corners B.corners := a.mono_right (fun _ h => Or.inl h)
+  have corners : (A.corners ∪ B.corners ∪ X).ncard =
+      A.corners.ncard + B.corners.ncard + X.ncard := by
+    rw [ncard_union_eq (disjoint_union_left.mpr ⟨da,db⟩) (A.finite.union B.finite) fin,
+      ncard_union_eq d A.finite B.finite]
+  obtain ⟨fa,ca⟩ := A.pieces X fin xa da
+  obtain ⟨fb,cb⟩ := B.pieces X fin xb db
+  have edges : (A.splitEdges X ∪ B.splitEdges X).ncard =
+      Nat.card E + Nat.card E' + 2*X.ncard := by
+    rw [ncard_union_eq (A.disjoint_pieces B X fin da cross) fa fb,ca,cb]
+    omega
+  rw [corners,edges] at eAB
+  exact ⟨corners,edges,by omega⟩
+
+end Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers1.Nets

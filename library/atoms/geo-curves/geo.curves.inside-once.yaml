@@ -1,0 +1,43 @@
+id: geo.curves.inside-once
+kind: statement
+cluster: geo-curves
+status: draft
+title: A closed curve goes once round its inside
+gist: A closed curve without crossings winds exactly once round each point inside, and so an integral along the curve gives
+  the area.
+body: |-
+  We write points of the plane as complex numbers $z=x+iy$. Let $\gamma:[\alpha,\beta]\to\mathbb C$ be a closed path: it is continuous, $\gamma(\alpha)=\gamma(\beta)$, and it is continuously differentiable on each of finitely many closed intervals that make up $[\alpha,\beta]$. Corners are allowed. For $w\in\mathbb C$ not on $\gamma$ let $n(w)=\frac1{2\pi i}\int_\gamma\frac{dz}{z-w}$ be the winding number.
+
+  (a) The path $\gamma$ has the area $0$, $n$ is $0$ far away from $\gamma$, and
+  $$\int_\gamma x\,dy=-\int_\gamma y\,dx=\frac12\int_\gamma x\,dy-y\,dx=\int_{\mathbb R^2}n(w)\,dA(w),$$
+  where $dA$ is the area. This holds also if $\gamma$ crosses itself.
+
+  From now on let $\gamma$ be injective on $[\alpha,\beta)$. Let $U$ be the inside and $V$ the outside of the curve, the bounded and the unbounded component of its complement in [[top.second-proofs.jordan]].
+
+  (b) $n=0$ on $V$, and there is $\varepsilon\in\{1,-1\}$ with $n=\varepsilon$ on $U$.
+
+  (c) Let $\tau$ lie in the interior of one of the finitely many intervals, and let $\gamma'(\tau)\ne0$. If $\varepsilon=1$, then for all sufficiently small $h>0$ the point $\gamma(\tau)+ih\gamma'(\tau)$ to the left of the curve lies in $U$ and the point $\gamma(\tau)-ih\gamma'(\tau)$ to the right lies in $V$. If $\varepsilon=-1$, it is the other way round. Such $\tau$ exist.
+
+  (d) The area of $U$ is $\varepsilon\int_\gamma x\,dy$. So it is $\int_\gamma x\,dy$ if the curve keeps its inside on the left, and in every case it is $\bigl|\int_\gamma x\,dy\bigr|$.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.residue-paths
+  capability: read
+  reason: Know closed paths and the winding number.
+- atom: top.second-proofs.jordan
+  capability: read
+  reason: Know that a closed curve without crossings has an inside and an outside.
+relations:
+- relation: generalises
+  target: ana.plane-flows.inside
+  reason: There the curve is a closed orbit of a flow, so it has no corners and its speed is never zero.
+- relation: illuminates
+  target: ana.fourier.isoperimetric
+  reason: The integral that is bounded there is the area inside, if the curve has no crossings and keeps its inside on the
+    left.
+- relation: generalises
+  target: x.ana.forms.polygon
+  reason: There the curve is the border of a convex polygon.

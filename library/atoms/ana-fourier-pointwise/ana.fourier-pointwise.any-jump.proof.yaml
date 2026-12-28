@@ -1,0 +1,119 @@
+id: ana.fourier-pointwise.any-jump.proof
+kind: proof
+cluster: ana-fourier-pointwise
+status: draft
+title: Take the jump away, then the rest of the world
+gist: A multiple of the sawtooth removes the jump, and what is left splits into a gentle function and one that vanishes
+  near the point.
+body: |-
+  *The idea*
+
+  Subtract a sawtooth function with the same jump. What remains does not jump at $c$. Near $c$ it changes gently, and there its partial sums converge uniformly, whatever it does elsewhere. So the partial sums of $f$ near $c$ are those of the sawtooth, up to an error that tends to $0$ uniformly.
+
+  *The argument*
+
+  Making $\delta$ smaller changes nothing in the hypotheses, but it weakens (c). So we prove (c) for each $\delta<\frac12$. For $\delta=\frac12$ and $\eta<\frac14$ apply the result with $\delta'=\frac12-\frac\eta2$ and $\frac\eta2$ in the place of $\delta$ and $\eta$: the set of (c) lies in the new one, because $\delta'-\frac\eta2=\frac12-\eta$. Let $\delta<\frac12$. Let $w$ be the sawtooth function of [[ana.fourier-pointwise.gibbs]], and let $K=[c-\delta,c+\delta]$.
+
+  *Step 1.* The limits $f(c-)$ and $f(c+)$ exist, and there are a periodic function $h_1$ and a constant $M>0$ with $|h_1(x)-h_1(y)|\le M|x-y|$ for all $x,y$, with $h_1(c)=\frac{f(c-)+f(c+)}2$ and with $h_1(x)=f(x)-Jw(x-c)$ for $0<|x-c|<\delta$. If $x_n\to c$ from one side, then $|f(x_n)-f(x_m)|\le L|x_n-x_m|$ for large $m$ and $n$. So the values form a Cauchy sequence, and the limit does not depend on the sequence. In the same way $f$ has a limit at $c-\delta$ from the right and at $c+\delta$ from the left. On each side of $c$ the function $w(x-c)$ is linear with the slope $-1$ up to the distance $\delta$. It tends to $\frac12$ from the right and to $-\frac12$ from the left. So $f(x)-Jw(x-c)$ tends to $f(c+)-\frac J2$ and to $f(c-)+\frac J2$, and both numbers are $\frac{f(c-)+f(c+)}2$. With this value at $c$, and with its limits at the ends, we get a function on $K$ that satisfies the inequality with the constant $L+|J|$: for $x<c<y$ add the inequalities for $x,c$ and $c,y$. Between $c+\delta$ and $c-\delta+1$ let $h_1$ be linear, with the values at the ends that are prescribed by the periodicity. This is a gap of positive length because $\delta<\frac12$. Let $M$ be the larger one of $L+|J|+1$ and the absolute value of this slope.
+
+  *Step 2.* We have $S_Nh_1\to h_1$ uniformly on $\mathbb R$. This is [[ana.fourier-pointwise.absolutely]] with the exponent $1$.
+
+  *Step 3.* Let $h_2$ be the periodic function $f-Jw(\cdot-c)-h_1$, and let $0<\eta<\delta$. Then $S_Nh_2\to0$ uniformly on $[c-\delta+\eta,c+\delta-\eta]$. The function $h_2$ is integrable, and it is $0$ at all points of the open interval $(c-\delta,c+\delta)$ except perhaps $c$. Let $x$ be in the smaller interval. By (a) of [[ana.fourier-pointwise.kernel]]
+  $$S_Nh_2(x)=\int_{-1/2}^{1/2}h_2(x+t)\,k(t)\sin\bigl((2N+1)\pi t\bigr)\,dt,\qquad k(t)=\begin{cases}\frac1{\sin\pi t}&\text{for }\eta\le|t|\le\frac12,\\0&\text{for }|t|<\eta,\end{cases}$$
+  because $h_2(x+t)=0$ for $|t|<\eta$, up to one value of $t$. Let $\varepsilon>0$. By [[ana.measure.continuous-dense]] there is a finite sum $p=\sum_nc_ne_n$ of waves with $\int_0^1|h_2-p|\le\varepsilon\sin\pi\eta$. If $h_2$ is replaced by $p$ in the integral, it changes by at most $\varepsilon$, for every $x$ and $N$. And
+  $$\Bigl|\int_{-1/2}^{1/2}p(x+t)\,k(t)\sin\bigl((2N+1)\pi t\bigr)\,dt\Bigr|\le\sum_n|c_n|\,\Bigl|\int_{-1/2}^{1/2}e_n(t)\,k(t)\sin\bigl((2N+1)\pi t\bigr)\,dt\Bigr|.$$
+  The right side does not contain $x$. It is a finite sum, and by (b) of [[ana.fourier-pointwise.kernel]] each term tends to $0$. So $|S_Nh_2(x)|\le2\varepsilon$ for all large $N$ and all $x$ in question.
+
+  *Step 4.* Part (a) holds. We have $S_Nf(x)=S_Nh_1(x)+S_Nh_2(x)+J\,S_Nw(x-c)$. Put $x=c+y$ with $y=\frac u{2N+1}$. By the second step the first term tends to $h_1(c)$, since $h_1$ is continuous, and by the third step the second term tends to $0$. For $|y|\le\frac12$ we have $S_Nw(y)=\int_0^yD_N(t)\,dt-y$, because both sides are $0$ at $0$ and have the derivative $2\sum_{k=1}^N\cos2\pi ky$. Substitute $v=(2N+1)\pi t$:
+  $$S_Nw\Bigl(\frac u{2N+1}\Bigr)=\frac1\pi\int_0^{\pi u}\frac{\sin v}{(2N+1)\sin\frac v{2N+1}}\,dv-\frac u{2N+1}\to\frac1\pi\int_0^{\pi u}\frac{\sin v}v\,dv,$$
+  because $\frac{\sin z}z\to1$ for $z\to0$, so that the functions under the integral converge uniformly. For $u=1$ the limit of $S_Nf$ is $\frac{f(c-)+f(c+)}2+GJ=f(c+)-\frac J2+GJ$.
+
+  *Step 5.* Part (b) holds. Let $\eta_0$ be the smaller one of $\frac\delta2$ and $\frac\varepsilon{4M}$, and let $0<\eta\le\eta_0$. For $|x-c|\le\eta$ we have $|h_1(x)-h_1(c)|\le\frac\varepsilon4$. So by the second and the third step
+  $$\bigl|S_Nf(x)-h_1(c)-J\,S_Nw(x-c)\bigr|\le\frac\varepsilon2$$
+  for all these $x$, if $N$ is large. By [[ana.fourier-pointwise.gibbs]] the largest value of $S_Nw$ on $\mathbb R$ tends to $G$, and for large $N$ it is taken in $\bigl(0,\frac1{2N+1}\bigr]$, so in $[-\eta,\eta]$. As $S_Nw$ is odd, its least value on $[-\eta,\eta]$ is the negative of this number. So for large $N$ the largest value of $S_Nf$ on $[c-\eta,c+\eta]$ differs from $h_1(c)+JG=f(c+)+(G-\frac12)J$ by at most $\varepsilon$, and the least value from $h_1(c)-JG=f(c-)-(G-\frac12)J$.
+
+  *Step 6.* Part (c) holds. On the set in question $S_Nh_1\to h_1$ and $S_Nh_2\to0=h_2$ uniformly. It remains to show that $S_Nw\to w$ uniformly for $\eta\le|y|\le\frac12$. Both functions are odd, so let $\eta\le y\le\frac12$. As $\int_0^{1/2}D_N=\frac12$, we have $S_Nw(y)=\frac12-y-\int_y^{1/2}D_N(t)\,dt$, and
+  $$\int_y^{1/2}\frac{\sin(2N+1)\pi t}{\sin\pi t}\,dt=\frac1{\sin\pi y}\int_y^\xi\sin\bigl((2N+1)\pi t\bigr)\,dt$$
+  for some $\xi\in[y,\frac12]$, by the second mean value theorem, since $\frac1{\sin\pi t}$ is positive and decreasing. So the absolute value is at most $\frac2{(2N+1)\pi\sin\pi\eta}$. This tends to $0$, and at $y=\frac12$ the function $w$ has the value $0=\frac12-y$. $\blacksquare$
+
+  *Remarks*
+
+  The bound $G-\frac12>0.08$ is (c) of [[ana.fourier-pointwise.gibbs]]. For the other bound use $\sin v\le v-\frac{v^3}6+\frac{v^5}{120}-\frac{v^7}{5040}+\frac{v^9}{362880}$ for $v\ge0$. So $G\le1-\frac{\pi^2}{18}+\frac{\pi^4}{600}-\frac{\pi^6}{35280}+\frac{\pi^8}{3265920}<0.59$.
+
+  If $f$ were only continuous on both sides of $c$, the argument would break in the second step. The partial sums of a continuous function need not converge [[ana.fourier.divergence]].
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+proves: ana.fourier-pointwise.any-jump
+requires:
+- atom: ana.fourier-pointwise.gibbs
+  capability: apply
+  reason: Take the largest value for the sawtooth and its place from there.
+- atom: ana.fourier-pointwise.absolutely
+  capability: apply
+  reason: Get uniform convergence for the gentle part.
+- atom: ana.fourier-pointwise.kernel
+  capability: apply
+  reason: Write the partial sums as an integral, and let fast waves average out.
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Replace an integrable function by a finite sum of waves.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The limits $f(c-)$ and $f(c+)$ exist, and there are a periodic function $h_1$ and a constant $M>0$ with $|h_1(x)-h_1(y)|\le
+    M|x-y|$ for all $x,y$, with $h_1(c)=\frac{f(c-)+f(c+)}2$ and with $h_1(x)=f(x)-Jw(x-c)$ for $0<|x-c|<\delta$.
+  title: Take the jump away
+- id: s2
+  output: We have $S_Nh_1\to h_1$ uniformly on $\mathbb R$.
+  title: The gentle part
+  after:
+  - s1
+- id: s3
+  output: Let $h_2$ be the periodic function $f-Jw(\cdot-c)-h_1$, and let $0<\eta<\delta$.
+  title: The part that is zero near the jump
+  after:
+  - s1
+- id: s4
+  output: Part (a) holds.
+  title: The limit under the microscope
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: The largest value
+  after:
+  - s2
+  - s3
+- id: s6
+  output: Part (c) holds.
+  title: Away from the jump
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: On each side of $c$ the values of $f$ differ by at most $L$ times the distance.
+  used_in:
+  - s1
+- hypothesis: $f$ is integrable.
+  used_in:
+  - s3
+- hypothesis: $J>0$ and $f$ is real, in part (b)
+  used_in:
+  - s5
+techniques:
+- atom: tech.look-at-the-difference
+  citation: The function and a multiple of the sawtooth have the same jump. Their difference has none, and its partial sums
+    converge uniformly near the point.
+  distance: 1
+  span:
+  - s1
+  - s4

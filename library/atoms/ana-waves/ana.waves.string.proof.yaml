@@ -1,0 +1,83 @@
+id: ana.waves.string.proof
+kind: proof
+cluster: ana-waves
+status: draft
+title: Continue the shape beyond its ends
+gist: Reflected at each end the shape becomes an odd periodic function, whose waves are sines only.
+body: |-
+  *The idea*
+
+  Continue the shape as an odd function with the period $2$. Then all cosine parts vanish, and the theorems on periodic functions apply.
+
+  *The argument*
+
+  Let $F$ be the function with the period $2$ that satisfies $F(x)=f(x)$ for $0<x<1$, $F(x)=-f(-x)$ for $-1<x<0$, and $F(x)=0$ for all integers $x$. Let $g(y)=F(2y)$. It has the period $1$. Coefficients and partial sums of $g$ are those of [[ana.fourier.coefficients]].
+
+  *Step 1.* We have $\hat g(0)=0$, $\hat g(n)=-\frac i2c_n$ and $\hat g(-n)=\frac i2c_n$ for $n\ge1$, and $S_kg(y)=\sum_{n=1}^kc_n\sin(2\pi ny)$. Put $x=2y$. As $F$ is odd, only the sine part of the wave contributes:
+  $$\hat g(n)=\frac12\int_{-1}^1F(x)e^{-\pi inx}\,dx=-i\int_0^1f(x)\sin(n\pi x)\,dx.$$
+  The terms for $n$ and $-n$ in $S_kg$ add up to $-\frac i2c_n\cdot2i\sin(2\pi ny)=c_n\sin(2\pi ny)$.
+
+  *Step 2.* Part (a) holds. By [[ana.fourier.several]] (b) for $d=1$ we have $\int_0^1|g|^2=\sum_{n\in\mathbb Z}|\hat g(n)|^2$. The right side is $\frac12\sum_{n\ge1}|c_n|^2$ by the first step. The left side is $\frac12\int_{-1}^1|F|^2=\int_0^1|f|^2$.
+
+  *Step 3.* Part (b) holds. By [[ana.exchange.majorant]] the series converges uniformly to a continuous function $h$ on $[0,1]$. Multiply by $2\sin(m\pi x)$ and integrate term by term. As $2\int_0^1\sin(n\pi x)\sin(m\pi x)\,dx$ is $1$ for $n=m$ and $0$ otherwise, $h$ has the same numbers $c_m$ as $f$. So all these numbers are $0$ for $f-h$. By (a) $\int_0^1|f-h|^2=0$. As $f-h$ is continuous, $f=h$. All terms of the series are $0$ at the ends.
+
+  *Step 4.* Part (c) holds. As $f(0)=f(1)=0$, the function $F$ is continuous and agrees with $f$ on $[0,1]$, and $g$ is continuous. By the first step $S_0g=0$ and $S_kg(\frac x2)=s_k(x)$. So the average in the claim is $\sigma_Ng(\frac x2)$, and [[ana.fourier.fejer]] gives the uniform convergence. By its proof $\sigma_Ng(y)=\int_{-1/2}^{1/2}g(y-u)F_N(u)\,du$ with
+  $$F_N(u)=\frac1N\Bigl|\sum_{k=0}^{N-1}e^{2\pi iku}\Bigr|^2=\frac1N\Bigl(\frac{\sin\pi Nu}{\sin\pi u}\Bigr)^2.$$
+  The second form comes from the geometric sum, since $|e^{2\pi iv}-1|=2|\sin\pi v|$. For $u=0$ the value is $N$. Substitute $u=\frac t2$. $\blacksquare$
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+proves: ana.waves.string
+requires:
+- atom: ana.fourier.several
+  capability: apply
+  reason: Use Parseval for square-integrable functions.
+- atom: ana.fourier.fejer
+  capability: apply
+  reason: Use the averages and their weight.
+- atom: ana.exchange.majorant
+  capability: apply
+  reason: Sum the waves uniformly.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\hat g(0)=0$, $\hat g(n)=-\frac i2c_n$ and $\hat g(-n)=\frac i2c_n$ for $n\ge1$, and $S_kg(y)=\sum_{n=1}^kc_n\sin(2\pi
+    ny)$.
+  title: Only sines remain
+- id: s2
+  output: Part (a) holds.
+  title: The squares
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Shares with a finite sum
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Averages
+  after:
+  - s1
+hypotheses:
+- hypothesis: $|f|^2$ is integrable.
+  used_in:
+  - s2
+- hypothesis: $f$ is continuous, in parts (b) and (c)
+  used_in:
+  - s3
+  - s4
+- hypothesis: $f(0)=f(1)=0$, in part (c)
+  used_in:
+  - s4
+techniques:
+- atom: tech.enlarge-the-problem
+  citation: The shape on $[0,1]$ is continued as an odd function with the period $2$. There every wave fits, and the theorems
+    on periodic functions can be used.
+  distance: 2
+  span: whole

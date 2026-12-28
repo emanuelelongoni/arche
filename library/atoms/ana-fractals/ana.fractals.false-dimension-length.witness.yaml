@@ -1,0 +1,36 @@
+id: ana.fractals.false-dimension-length.witness
+kind: witness
+cluster: ana-fractals
+status: draft
+title: Roofs that are half as high each time
+gist: At the ratio one half the dimension is still one, but between any two points there are polygons of any length.
+body: |-
+  Let $f(x)=\sum_{n\ge0}\frac{s(2^nx)}{2^n}$, where $s(u)$ is the distance from $u$ to the nearest integer. This is the function of [[ana.fractals.roofs]] with $r=\frac12$. It is continuous.
+
+  *Step 1.* Both box dimensions of the graph are $2+\log_2\frac12=1$. This is (b) of [[ana.fractals.roof-dimension]].
+
+  *Step 2.* The graph has an infinite length over $[0,1]$, and even over every shorter interval. This is (a) of [[ana.fractals.roof-length]].
+
+  The reason is that the dimension notices only powers. By [[x.ana.fractals.climb]] the polygon with $4^q$ equal parts climbs and falls by $\frac{2q}{4^q}\binom{2q}q$ in all. This grows beyond every bound, but it is at most $2q$, and so it stays far below every positive power of $4^q$.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+refutes: ana.fractals.false-dimension-length
+requires:
+- atom: ana.fractals.roof-dimension
+  capability: apply
+  reason: Take the dimension for the ratio one half.
+- atom: ana.fractals.roof-length
+  capability: apply
+  reason: Take the infinite length for the ratio one half.
+- atom: x.ana.fractals.climb
+  capability: read
+  reason: See how slowly the polygons grow.
+steps:
+- id: s1
+  output: Both box dimensions of the graph are $2+\log_2\frac12=1$.
+  title: The dimension
+- id: s2
+  output: The graph has an infinite length over $[0,1]$, and even over every shorter interval.
+  title: The length

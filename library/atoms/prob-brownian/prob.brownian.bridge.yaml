@@ -1,0 +1,39 @@
+id: prob.brownian.bridge
+kind: statement
+cluster: prob-brownian
+status: draft
+title: The Brownian path that must come back
+gist: Roofs upon roofs of random heights add up to the path of a Brownian motion that returns to zero at time one, and it
+  has no slope anywhere.
+body: |-
+  For $n\ge0$ and $0\le j<2^n$ let $\Lambda_{n,j}:[0,1]\to\mathbb R$ be the *roof* over $\bigl[\frac j{2^n},\frac{j+1}{2^n}\bigr]$: it is $0$ outside of this interval, $1$ at its middle, and linear on each half. Let $Z_{n,j}$ be independent random variables with the standard normal distribution, and let
+  $$b_m(t)=\sum_{n=0}^{m-1}\sum_{j=0}^{2^n-1}\frac{Z_{n,j}}{2\cdot2^{n/2}}\,\Lambda_{n,j}(t).$$
+
+  (a) Almost surely the functions $b_m$ converge uniformly on $[0,1]$. The limit $b$ is continuous, and $b(0)=b(1)=0$. The vectors $(b(t_1),\ldots,b(t_k))$ are Gaussian, and $E\bigl(b(s)b(t)\bigr)=\min(s,t)-st$. Such a random function $b$ is called a *Brownian bridge*.
+
+  (b) Let $B$ be a Brownian motion. Then $X_t=B_t-tB_1$ for $0\le t\le1$ is a Brownian bridge, and the random function $X$ is independent of $B_1$. So for each $\eta>0$, under the condition $|B_1|\le\eta$, the function $X$ is still a Brownian bridge, and it differs from the path $B$ by at most $\eta$ on the whole interval $[0,1]$.
+
+  (c) Conversely, let $b$ be a Brownian bridge and $Z$ a standard normal variable that is independent of it. Then $b(t)+tZ$ for $0\le t\le1$ is a Brownian motion on $[0,1]$.
+
+  (d) Almost surely a Brownian bridge has a finite derivative at no point of $[0,1]$, not even a derivative from one side at $0$ or $1$.
+
+  Here a *Brownian motion on $[0,1]$* satisfies the conditions for a Brownian motion with times in $[0,1]$, and in (a) and (d) *almost surely* means that the exceptions lie in a set of probability $0$.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.motion
+  capability: read
+  reason: Know Brownian motion.
+- atom: prob.brownian.gaussian
+  capability: read
+  reason: Know Gaussian vectors and their covariances.
+relations:
+- relation: illuminates
+  target: ana.fractals.roofs
+  reason: There the height of all roofs of one step is the same and fixed. Here chance chooses it, and on average it is
+    multiplied by the root of one half at each step.
+- relation: illuminates
+  target: prob.brownian.construction
+  reason: The midpoints inserted there are the tops of the roofs.

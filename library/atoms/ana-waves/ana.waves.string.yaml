@@ -1,0 +1,33 @@
+id: ana.waves.string
+kind: statement
+cluster: ana-waves
+status: draft
+title: The shares of a string
+gist: 'A shape between two fixed ends is known by its sine waves: their squares add up to its square, and they give it back,
+  at once or on average.'
+body: |-
+  Let $f:[0,1]\to\mathbb C$ be measurable with $\int_0^1|f|^2<\infty$, and for $n\ge1$ let
+  $$c_n=2\int_0^1f(x)\sin(n\pi x)\,dx.$$
+
+  (a) $\displaystyle\sum_{n=1}^\infty|c_n|^2=2\int_0^1|f(x)|^2\,dx$.
+
+  (b) Let $f$ be continuous and $\sum_n|c_n|<\infty$. Then $\sum_{n\ge1}c_n\sin(n\pi x)$ converges to $f(x)$ uniformly on $[0,1]$. In particular $f(0)=f(1)=0$.
+
+  (c) Let $f$ be continuous with $f(0)=f(1)=0$. Let $s_0=0$ and $s_k(x)=\sum_{n=1}^kc_n\sin(n\pi x)$. Then the averages $\frac1N(s_0+s_1+\cdots+s_{N-1})$ converge to $f$ uniformly on $[0,1]$. If $F$ is the odd function on $\mathbb R$ with the period $2$ that agrees with $f$ on $[0,1]$, then for all $x$
+  $$\frac{s_0(x)+\cdots+s_{N-1}(x)}N=\int_{-1}^1F(x-t)\,\frac1{2N}\Bigl(\frac{\sin\frac{N\pi t}2}{\sin\frac{\pi t}2}\Bigr)^2dt,$$
+  where the weight has the value $\frac N2$ at $t=0$.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know Fourier coefficients and the averages of partial sums.
+- atom: ana.measure.lp
+  capability: read
+  reason: Know what a square-integrable function is.
+relations:
+- relation: specialises
+  target: ana.fourier.several
+  reason: A shape on the string is one half of an odd periodic function of one variable.

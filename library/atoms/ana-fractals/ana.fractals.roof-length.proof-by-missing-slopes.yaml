@@ -1,0 +1,61 @@
+id: ana.fractals.roof-length.proof-by-missing-slopes
+kind: proof
+cluster: ana-fractals
+status: draft
+title: A curve with a length has slopes
+gist: If a piece of the graph had a finite length, the function would be a difference of two increasing ones, and these
+  have a derivative almost everywhere.
+body: |-
+  *The idea*
+
+  An increasing function has a derivative at almost every point. A function whose graph has a finite length is a difference of two increasing functions. So it has a derivative somewhere, and our $f$ has none.
+
+  *The argument*
+
+  *Step 1.* Let $h:[a,b]\to\mathbb R$ be a function whose graph has the finite length $\Lambda$. Then there are increasing functions $v$ and $w$ on $[a,b]$ with $h=v-w$. For $a\le x\le b$ let $v(x)$ be the least upper bound of all sums $\sum_{i=1}^q|h(x_i)-h(x_{i-1})|$ with $a=x_0\le x_1\le\cdots\le x_q=x$. Such a sum is at most the length of a polygon, so $v(x)\le\Lambda$. For $x<y$ one can add the point $y$ to each sum for $x$. So $v(y)\ge v(x)+|h(y)-h(x)|$. Hence $v$ is increasing, and so is $w=v-h$, because $w(y)-w(x)\ge|h(y)-h(x)|-(h(y)-h(x))\ge0$.
+
+  *Step 2.* The graph of $f$ over $[a,b]$ has an infinite length if $\frac12\le r<1$. Otherwise $f=v-w$ on $[a,b]$ with increasing $v$ and $w$. By [[ana.lebesgue.monotone]] each of them has a finite derivative at almost every point of $(a,b)$. So there is a point at which both have one, and there $f$ has one too. This contradicts (d) of [[ana.fractals.roofs]].
+
+  *Step 3.* Part (b) holds. By (c) of [[ana.fractals.roofs]] with $\beta=1$ no chord is steeper than $C=\frac1{1-2r}$. So a side of a polygon over $[x_{i-1},x_i]$ has at most the length $(x_i-x_{i-1})\sqrt{1+C^2}$. Add these bounds. $\blacksquare$
+
+  *Remarks*
+
+  The second step gives the infinite length without any estimate, but it does not say how fast the polygons grow.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+proves: ana.fractals.roof-length
+requires:
+- atom: ana.lebesgue.monotone
+  capability: apply
+  reason: Increasing functions have a derivative almost everywhere.
+- atom: ana.fractals.roofs
+  capability: apply
+  reason: The function has no derivative for steep roofs, and bounded chords for flat ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $h:[a,b]\to\mathbb R$ be a function whose graph has the finite length $\Lambda$.
+  title: A finite length gives two increasing functions
+- id: s2
+  output: The graph of $f$ over $[a,b]$ has an infinite length if $\frac12\le r<1$.
+  title: No derivative, no length
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Flat roofs
+hypotheses:
+- hypothesis: $r\ge\frac12$, in part (a)
+  used_in:
+  - s2
+- hypothesis: $r<\frac12$, in part (b)
+  used_in:
+  - s3

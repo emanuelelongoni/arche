@@ -1,0 +1,90 @@
+id: prob.brownian.bridge.proof
+kind: proof
+cluster: prob-brownian
+status: draft
+title: Read the roofs off a path that exists
+gist: Every path is a sum of roofs, and for a Brownian path their heights turn out to be independent normal variables.
+body: |-
+  *The idea*
+
+  We know that a Brownian motion $B$ exists. Take the path $B_t-tB_1$ and ask which roofs it is made of. The height of a roof is the difference between the value in the middle of an interval and the mean of the values at its ends. These differences are independent and normal. So sums of roofs with independent normal heights behave as this path does.
+
+  *The argument*
+
+  Let $B$ be a Brownian motion, which exists by [[prob.brownian.construction]], and let $X_t=B_t-tB_1$. For the interval $\bigl[\frac j{2^n},\frac{j+1}{2^n}\bigr]$ with the ends $p,q$ and the middle $m$ let
+  $$Y_{n,j}=2\cdot2^{n/2}\Bigl(X_m-\frac{X_p+X_q}2\Bigr).$$
+
+  *Step 1.* The variables $Y_{n,j}$ together with $B_1$ are independent, and all of them are standard normal. A function that is linear on $[p,q]$ contributes nothing to the bracket. So we may replace $X$ by $B$ there, and the bracket is $\frac12(D-D')$ with the increments $D=B_m-B_p$ and $D'=B_q-B_m$. Finitely many of our variables are linear combinations of finitely many independent increments. So they form a Gaussian vector with mean $0$. The variance of $\frac12(D-D')$ is $\frac14\cdot2\cdot2^{-n-1}=\frac1{4\cdot2^n}$, so $Y_{n,j}$ has the variance $1$. It remains to see that the covariances are $0$ and to use (b) of [[prob.brownian.gaussian]]. For $B_1$ this is so because $B_1$ is the sum of $D$, $D'$ and increments over other intervals, and $D$ and $D'$ have the same variance. For two brackets whose intervals have at most an end in common, all increments are independent. In the remaining case one interval lies in one half of the other one. Let $D$ be the increment over this half, and let $d,d'$ be the two increments of the smaller interval. Then $D=d+d'+$ increments over other intervals. So $E\bigl(D(d-d')\bigr)=E(d^2)-E(d'^2)=0$, and $D'$ is independent of $d$ and $d'$.
+
+  *Step 2.* Let $\beta_m$ be the sum in the definition of $b_m$ with $Y_{n,j}$ in the place of $Z_{n,j}$. Then almost surely $\beta_m\to X$ uniformly on $[0,1]$. Let $x_m$ be the function that agrees with $X$ at the multiples of $2^{-m}$ and is linear between them. Then $x_0=0$, because $X_0=X_1=0$. The function $x_{m+1}-x_m$ is $0$ at the multiples of $2^{-m}$ and linear on each half of an interval of the length $2^{-m}$. Its value at the middle is the bracket, $\frac{Y_{m,j}}{2\cdot2^{m/2}}$. So $x_{m+1}-x_m=\sum_j\frac{Y_{m,j}}{2\cdot2^{m/2}}\Lambda_{m,j}$, and $x_m=\beta_m$. Almost surely $X$ is continuous, and so uniformly continuous on $[0,1]$. Then $x_m\to X$ uniformly.
+
+  *Step 3.* Part (a) holds. That the functions $b_m$ converge uniformly is a condition on the numbers $Z_{n,j}$ alone. By the first step the family $(Y_{n,j})$ has the same distribution as $(Z_{n,j})$, and by the second step the condition holds for it with probability $1$. So it holds with probability $1$ for $(Z_{n,j})$. Uniform limits of continuous functions are continuous, and all $b_m$ are $0$ at $0$ and $1$. The vector $(b(t_1),\ldots,b(t_k))$ is the same function of $(Z_{n,j})$ as $(X_{t_1},\ldots,X_{t_k})$ is of $(Y_{n,j})$, up to sets of probability $0$. So the two vectors have the same distribution. The second one is Gaussian, as a linear image of a Gaussian vector, and for $s\le t$
+  $$E(X_sX_t)=E(B_sB_t)-t\,E(B_sB_1)-s\,E(B_1B_t)+st\,E(B_1^2)=s-ts-st+st=s-st.$$
+
+  *Step 4.* Part (b) holds. By the second step $X$ is almost surely the sum of the roofs with the heights $\frac{Y_{n,j}}{2\cdot2^{n/2}}$, and by the first step the family $(Y_{n,j})$ consists of independent standard normal variables and is independent of $B_1$. So $X$ is a Brownian bridge, it is independent of $B_1$, and a condition on $B_1$ does not change its distribution. Finally $|B_t-X_t|=t\,|B_1|\le|B_1|$.
+
+  *Step 5.* Part (c) holds. The function $b(t)+tZ$ is continuous almost surely and is $0$ at $0$. Its vectors of values are Gaussian, because $b$ and $Z$ are independent. For $s\le t$ the covariance is $s-st+st=s$. So the increments over intervals that follow one another have the covariance $0$ and the right variances, and by (b) of [[prob.brownian.gaussian]] they are independent.
+
+  *Step 6.* Part (d) holds. On a larger probability space there are $Z$ as in (c) and a Brownian motion $B'$ that is independent of $b$ and $Z$. Put $W_t=b(t)+tZ$ for $t\le1$ and $W_t=W_1+B'_{t-1}$ for $t\ge1$. This is a Brownian motion. By [[prob.brownian.rough]] almost surely $W$ has a finite derivative from the right at no $t\ge0$. As $tZ$ has a derivative everywhere, $b$ has a finite derivative from the right at no $t\in[0,1)$. This rules out a derivative at each point of $[0,1)$. For the point $1$ consider $b^*(t)=b(1-t)$. It is continuous, its vectors of values are Gaussian, and for $s\le t$ the covariance is $(1-t)-(1-s)(1-t)=s-st$. In the fifth step only these properties of $b$ were used. So almost surely $b^*$ has no finite derivative from the right at $0$, that is, $b$ has none from the left at $1$. These statements about $b$ do not depend on $Z$ and $B'$, so they hold almost surely on the first probability space too. $\blacksquare$
+
+  *Remarks*
+
+  At each step the typical height of a roof is multiplied by $\sqrt{\frac12}\approx0.707$, and this lies above $\frac12$, the number from which a curve with fixed heights has no slopes [[ana.fractals.roofs]]. This comparison is not a proof. Chance also makes low roofs, and for each path the theorem speaks of all points at once.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+proves: prob.brownian.bridge
+requires:
+- atom: prob.brownian.construction
+  capability: apply
+  reason: Begin with a path that exists.
+- atom: prob.brownian.gaussian
+  capability: apply
+  reason: Covariance zero means independence.
+- atom: prob.brownian.rough
+  capability: apply
+  reason: A Brownian path has no derivative from the right.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The variables $Y_{n,j}$ together with $B_1$ are independent, and all of them are standard normal.
+  title: The heights are independent
+- id: s2
+  output: Let $\beta_m$ be the sum in the definition of $b_m$ with $Y_{n,j}$ in the place of $Z_{n,j}$.
+  title: A path is the sum of its roofs
+- id: s3
+  output: Part (a) holds.
+  title: The sum with given heights
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Independent of the end
+  after:
+  - s1
+  - s2
+- id: s5
+  output: Part (c) holds.
+  title: Back to a Brownian motion
+  after:
+  - s3
+- id: s6
+  output: Part (d) holds.
+  title: No slope
+  after:
+  - s5
+hypotheses:
+- hypothesis: The variables $Z_{n,j}$ are independent and standard normal.
+  used_in:
+  - s3
+- hypothesis: $b$ and $Z$ are independent, in part (c)
+  used_in:
+  - s5

@@ -1,0 +1,91 @@
+id: ana.fourier.several.proof
+kind: proof
+cluster: ana-fourier
+status: draft
+title: One positive weight for each variable
+gist: A product of the weights for one variable is a weight for several, and the mean square case follows by approximation.
+body: |-
+  *The idea*
+
+  The weight that belongs to the averages in one variable is positive, has the total $1$, and gathers near $0$. A product of $d$ such weights has the same three properties. For the mean square one uses that taking averages of partial sums never makes a function larger.
+
+  *The argument*
+
+  Write $\langle f,g\rangle=\int_Qf\bar g$ and $\|f\|^2=\langle f,f\rangle$. Then $\langle e_n,e_m\rangle$ is a product of $d$ integrals over $[0,1]$. It is $1$ for $n=m$ and $0$ otherwise. Let $F_N(t)=\sum_{|k|<N}\bigl(1-\frac{|k|}N\bigr)e^{2\pi ikt}$ for real $t$.
+
+  *Step 1.* Part (a) holds. If one inserts the integrals for $\hat f(n)$ and substitutes, one gets
+  $$\sigma_Nf(x)=\int_{[-1/2,1/2]^d}f(x-t)\,F_N(t_1)\cdots F_N(t_d)\,dt.$$
+  From the proof of [[ana.fourier.fejer]] we take that $F_N\ge0$, that $\int_{-1/2}^{1/2}F_N=1$, and that $F_N(t)\le\frac1{N\sin^2\pi\delta}$ for $0<\delta\le|t|\le\frac12$. So the product is nowhere negative and has the integral $1$. Let $\varepsilon>0$ and $|f|\le M$. As $f$ is continuous and periodic, it is uniformly continuous. So there is $\delta\in(0,\frac12)$ with $|f(x-t)-f(x)|\le\varepsilon$ whenever all $|t_j|\le\delta$. The set where $|t_j|>\delta$ for a fixed $j$ contributes at most $\frac1{N\sin^2\pi\delta}$ to the integral of the product, since the other variables contribute the factor $1$. Hence
+  $$|\sigma_Nf(x)-f(x)|\le\varepsilon+\frac{2Md}{N\sin^2\pi\delta},$$
+  and this is at most $2\varepsilon$ for all large $N$ and all $x$.
+
+  *Step 2.* For square-integrable $f$ and each finite set $E\subset\mathbb Z^d$ we have $\|f-\sum_{n\in E}\hat f(n)e_n\|^2=\|f\|^2-\sum_{n\in E}|\hat f(n)|^2$, and for all complex numbers $c_n$ the number $\|f-\sum_{n\in E}c_ne_n\|$ is at least as large as $\|f-\sum_{n\in E}\hat f(n)e_n\|$. First, $f$ is integrable, because $|f|\le1+|f|^2$. The difference $f-\sum_E\hat f(n)e_n$ is perpendicular to all $e_m$ with $m\in E$. So both claims follow from the theorem of Pythagoras. In particular $\sum_{n\in\mathbb Z^d}|\hat f(n)|^2\le\|f\|^2$, and $\|\sigma_Nf\|\le\|f\|$, because the weights in $\sigma_N$ lie between $0$ and $1$.
+
+  *Step 3.* Part (b) holds. Let $\varepsilon>0$. The periodic functions are the functions on the metric space $\mathbb R^d/\mathbb Z^d$, and the integral over $Q$ belongs to a finite measure there. By [[ana.measure.continuous-dense]] there is a continuous periodic $g$ with $\|f-g\|\le\varepsilon$. Then
+  $$\|f-\sigma_Nf\|\le\|f-g\|+\|g-\sigma_Ng\|+\|\sigma_N(g-f)\|\le2\varepsilon+\|g-\sigma_Ng\|,$$
+  and the last term tends to $0$ by the first step. So $\|f-\sigma_Nf\|\to0$. As $\sigma_Nf$ is a sum over $\max|n_j|<N$, the second step gives $\|f-S_Nf\|\le\|f-\sigma_Nf\|$. So $\|f-S_Nf\|\to0$ too, and the formula of the second step gives the first identity. For the second one, $\langle S_Nf,g\rangle=\sum_{\max|n_j|\le N}\hat f(n)\overline{\hat g(n)}$, and $|\langle f-S_Nf,g\rangle|\le\|f-S_Nf\|\,\|g\|\to0$. The infinite sum converges absolutely, because $2|\hat f(n)\hat g(n)|\le|\hat f(n)|^2+|\hat g(n)|^2$.
+
+  *Step 4.* Part (c) holds. Continue $1_A$ periodically, after taking away from $A$ the points that have a coordinate $1$. These form a set of measure $0$. Let $p=\sigma_N1_A$ with a large $N$ and use the third step. For a real $f$ we have $\hat f(-n)=\overline{\hat f(n)}$, and $n$ and $-n$ have the same weight in $\sigma_N$. So $p$ is real.
+
+  *Step 5.* Part (d) holds. By [[ana.exchange.majorant]] the series converges absolutely and uniformly to a continuous periodic function $h$. One may integrate a uniformly convergent series term by term, so $\hat h(n)=\hat f(n)$ for all $n$. By the third step $\|f-h\|^2=\sum|\hat f(n)-\hat h(n)|^2=0$. As $f-h$ is continuous, it is $0$. $\blacksquare$
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+proves: ana.fourier.several
+requires:
+- atom: ana.fourier.fejer
+  capability: apply
+  reason: Use the weight for one variable and its three properties.
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Come from continuous functions to square-integrable ones.
+- atom: ana.exchange.majorant
+  capability: apply
+  reason: A series with an absolutely convergent bound converges uniformly.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Continuous functions
+- id: s2
+  output: For square-integrable $f$ and each finite set $E\subset\mathbb Z^d$ we have $\|f-\sum_{n\in E}\hat f(n)e_n\|^2=\|f\|^2-\sum_{n\in
+    E}|\hat f(n)|^2$, and for all complex numbers $c_n$ the number $\|f-\sum_{n\in E}c_ne_n\|$ is at least as large as $\|f-\sum_{n\in
+    E}\hat f(n)e_n\|$.
+  title: Pythagoras for finitely many waves
+- id: s3
+  output: Part (b) holds.
+  title: Square-integrable functions
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Sets
+  after:
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: Coefficients with a finite sum
+  after:
+  - s3
+hypotheses:
+- hypothesis: $f$ is continuous, in parts (a) and (d)
+  used_in:
+  - s1
+  - s5
+- hypothesis: $|f|^2$ and $|g|^2$ are integrable, in part (b)
+  used_in:
+  - s2
+  - s3
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: The claim is known for continuous functions. A square-integrable function is approached by them, and no error
+    grows when averages of partial sums are taken.
+  distance: 1
+  span:
+  - s3

@@ -1,0 +1,39 @@
+id: ana.fourier.several
+kind: statement
+cluster: ana-fourier
+status: draft
+title: Waves in several variables
+gist: The averages of the partial sums give back every continuous periodic function of several variables, and Pythagoras
+  holds for every square-integrable one.
+body: |-
+  Let $d\ge1$ and $Q=[0,1]^d$. A function $f:\mathbb R^d\to\mathbb C$ is here called *periodic* if $f(x+n)=f(x)$ for all $x\in\mathbb R^d$ and $n\in\mathbb Z^d$. For $n\in\mathbb Z^d$ let $e_n(x)=e^{2\pi i(n_1x_1+\cdots+n_dx_d)}$. For a periodic $f$ that is integrable over $Q$ let
+  $$\hat f(n)=\int_Qf(x)\,e_{-n}(x)\,dx,\qquad S_Nf=\sum_{\max|n_j|\le N}\hat f(n)\,e_n,\qquad\sigma_Nf=\sum_{\max|n_j|<N}\ \prod_{j=1}^d\Bigl(1-\frac{|n_j|}N\Bigr)\hat f(n)\,e_n.$$
+
+  (a) If $f$ is continuous, then $\sigma_Nf\to f$ uniformly.
+
+  (b) Let $f$ and $g$ be periodic and measurable, and let $|f|^2$ and $|g|^2$ be integrable over $Q$. Then $\int_Q|f-S_Nf|^2\to0$ and $\int_Q|f-\sigma_Nf|^2\to0$, and
+  $$\int_Q|f|^2=\sum_{n\in\mathbb Z^d}|\hat f(n)|^2,\qquad\int_Qf\bar g=\sum_{n\in\mathbb Z^d}\hat f(n)\,\overline{\hat g(n)}.$$
+
+  (c) Let $A\subseteq Q$ be a measurable set and $\varepsilon>0$. There is a finite sum $p$ of multiples of waves $e_n$ with real values and $\int_Q|1_A-p|^2<\varepsilon$. Here $1_A$ is $1$ on $A$ and $0$ elsewhere.
+
+  (d) If $f$ is continuous and $\sum_n|\hat f(n)|<\infty$, then $\sum_n\hat f(n)e_n$ converges to $f$, absolutely and uniformly.
+
+  The case $d=1$ is contained. It gives the identity of Parseval for every square-integrable function of one variable.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the coefficients and the averages in one variable.
+- atom: ana.measure.lp
+  capability: read
+  reason: Know what a square-integrable function is.
+relations:
+- relation: generalises
+  target: ana.fourier.fejer
+  reason: There one variable is treated.
+- relation: generalises
+  target: ana.fourier.parseval
+  reason: There the functions are continuous and depend on one variable.

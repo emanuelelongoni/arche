@@ -1,0 +1,96 @@
+id: geo.curves.inside-once.proof
+kind: proof
+cluster: geo-curves
+status: draft
+title: Cross the curve, and let every point of a disc pull
+gist: Crossing the curve changes the winding number by one, and the conjugate of a point is the total pull of a disc on
+  it.
+body: |-
+  *The idea*
+
+  Go across the curve at a point where it is smooth. Seen from a point just to the left, the small piece of the curve nearby turns by half a turn in one direction, and seen from a point just to the right by half a turn in the other direction. So the winding number changes by $1$. One side is outside, where the number is $0$.
+
+  For the area write $\bar z$ as an integral of the functions $\frac1{z-w}$ over all points $w$ of a disc. Then integrating $\bar z$ along the curve means to add up the winding numbers of all $w$.
+
+  *The argument*
+
+  By (a) of [[ana.complex.residue-paths]], used in the whole plane, $n(w)$ is an integer, and $n$ is constant on every connected set that does not meet $\gamma$. For $|w|\to\infty$ the integral for $n(w)$ tends to $0$. So $n=0$ on every connected unbounded set that does not meet $\gamma$.
+
+  *Step 1.* Let $|z|<R$ and let $B$ be the disc $|w|<R$. Then $\int_B\frac{dA(w)}{z-w}=\pi\bar z$, and $\int_B\frac{dA(w)}{|z-w|}\le4\pi R$. The disc $B$ lies in the disc with the radius $2R$ around $z$, and in polar coordinates around $z$ the integral of $\frac1{|z-w|}$ over the latter is $2\pi\cdot2R$. For the first claim use polar coordinates around $0$. For $\rho<|z|$ the geometric series $\frac1{z-\rho e^{i\theta}}=\sum_{k\ge0}\frac{\rho^ke^{ik\theta}}{z^{k+1}}$ converges uniformly in $\theta$, and its integral over $\theta$ is $\frac{2\pi}z$. For $\rho>|z|$ we have $\frac1{z-\rho e^{i\theta}}=-\sum_{k\ge0}\frac{z^ke^{-i(k+1)\theta}}{\rho^{k+1}}$, and the integral is $0$. So the integral over $B$ is $\int_0^{|z|}\frac{2\pi}z\rho\,d\rho=\frac{\pi|z|^2}z=\pi\bar z$ for $z\ne0$, and $0$ for $z=0$.
+
+  *Step 2.* Part (a) holds. The speed of $\gamma$ is bounded by some $C$. Divide $[\alpha,\beta]$ into $m$ equal parts. The curve lies in $m$ discs with the radius $\frac{C(\beta-\alpha)}m$, whose areas add up to at most $\frac{\pi C^2(\beta-\alpha)^2}m$. So its area is $0$. Choose $R$ with $|\gamma(t)|<R$ for all $t$, and let $B$ be the disc $|w|<R$. The set $|w|\ge R$ is connected, unbounded and does not meet $\gamma$, so $n=0$ there. By the first step and [[ana.measure.fubini]]
+  $$\int_\gamma\bar z\,dz=\frac1\pi\int_\gamma\int_B\frac{dA(w)}{z-w}\,dz=\frac1\pi\int_B\Bigl(\int_\gamma\frac{dz}{z-w}\Bigr)dA(w)=2i\int_Bn(w)\,dA(w).$$
+  The exchange is allowed, because the integral of the absolute value is at most $4\pi R$ times the length of $\gamma$. On the other side $\bar z\,dz=(x\,dx+y\,dy)+i(x\,dy-y\,dx)$. The integral of $x\,dx+y\,dy$ is the change of $\frac{x^2+y^2}2$ along the closed path, which is $0$. In the same way $\int_\gamma x\,dy+\int_\gamma y\,dx$ is the change of $xy$, which is $0$. So $\int_\gamma x\,dy=-\int_\gamma y\,dx=\frac12\int_\gamma(x\,dy-y\,dx)=\int n\,dA$.
+
+  *Step 3.* Let $\gamma$ be injective on $[\alpha,\beta)$, let $\tau$ be as in (c), and let $q_\pm=\gamma(\tau)\pm ih\gamma'(\tau)$; then for all sufficiently small $h>0$ the points $q_+$ and $q_-$ are not on $\gamma$, and $n(q_+)-n(q_-)=1$. Moving, turning and stretching the plane changes no winding number. So let $\gamma(\tau)=0$ and $\gamma'(\tau)=1$, and $q_\pm=\pm ih$. As $\gamma'$ is continuous near $\tau$, there are $\tau_1<\tau<\tau_2$ in the same interval such that $|\gamma'(t)-1|\le\frac12$ for $\tau_1\le t\le\tau_2$. There the real part of $\gamma'$ is at least $\frac12$, and its imaginary part is at most $\frac12$ in absolute value. Call this piece of the curve $\sigma$. Its points $z$ satisfy $|\operatorname{Im}z|\le|\operatorname{Re}z|$. So $\sigma$ meets the imaginary axis only at $0$, and it runs from a point $A$ with $\operatorname{Re}A<0$ to a point $B$ with $\operatorname{Re}B>0$. The rest of the curve consists of one or two closed pieces that do not contain $0$, because $\gamma$ is injective on $[\alpha,\beta)$ and $\tau$ is not an end of $[\alpha,\beta]$. So the rest has a positive distance $\varrho$ from $0$. For $0<h<\varrho$ the points $\pm ih$ are not on $\gamma$, and
+  $$n(ih)-n(-ih)=\frac1{2\pi i}\int_{\text{rest}}\Bigl(\frac1{z-ih}-\frac1{z+ih}\Bigr)dz+\frac1{2\pi i}\int_\sigma\Bigl(\frac1{z-ih}-\frac1{z+ih}\Bigr)dz.$$
+  For $h\to0$ the first integral tends to $0$, because the function under it tends to $0$ uniformly. For $z$ on $\sigma$ the number $z-ih$ is never of the form $iy$ with $y\ge0$. Let $\log_+$ be the logarithm on the plane without this ray, with imaginary parts between $-\frac{3\pi}2$ and $\frac\pi2$. In the same way $z+ih$ is never of the form $-iy$ with $y\ge0$. Let $\log_-$ be the logarithm on the plane without this other ray, with imaginary parts between $-\frac\pi2$ and $\frac{3\pi}2$. Then the second integral is
+  $$\bigl(\log_+(B-ih)-\log_+(A-ih)\bigr)-\bigl(\log_-(B+ih)-\log_-(A+ih)\bigr),$$
+  and for $h\to0$ it tends to $\bigl(\log_+B-\log_-B\bigr)-\bigl(\log_+A-\log_-A\bigr)$. To the right of the imaginary axis the two logarithms are equal, and to the left of it $\log_-=\log_++2\pi i$. So the limit is $2\pi i$. Hence $n(ih)-n(-ih)\to1$. This difference is an integer, so it is $1$ for all small $h$.
+
+  *Step 4.* Parts (b) and (c) hold. The curve is the image of an injective continuous map from the circle, so $U$ and $V$ are defined. As $V$ is connected and unbounded, $n=0$ on $V$. As $U$ is connected, $n$ has one value $\varepsilon$ on $U$. There is $\tau$ as in (c), since otherwise $\gamma'=0$ on each of the intervals, and $\gamma$ would be constant. For each such $\tau$ and small $h$ the numbers $n(q_+)$ and $n(q_-)$ differ by $1$. So the two points are not both in $U$ and not both in $V$. If $q_+\in U$ and $q_-\in V$, then $\varepsilon-0=1$. If $q_-\in U$ and $q_+\in V$, then $0-\varepsilon=1$. So $\varepsilon$ is $1$ or $-1$, and it tells which of the two cases holds, at every $\tau$ and for all small $h$.
+
+  *Step 5.* Part (d) holds. By (b) the integral of $n$ over the plane is $\varepsilon$ times the area of $U$, because the curve has the area $0$. Use (a), and multiply by $\varepsilon$. An area is not negative. $\blacksquare$
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+proves: geo.curves.inside-once
+requires:
+- atom: ana.complex.residue-paths
+  capability: apply
+  reason: The winding number is an integer and constant on connected sets.
+- atom: top.second-proofs.jordan
+  capability: apply
+  reason: The complement of the curve has exactly two components.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange the integral along the curve with the one over the disc.
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Integrate over a disc in polar coordinates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $|z|<R$ and let $B$ be the disc $|w|<R$.
+  title: The pull of a disc
+- id: s2
+  output: Part (a) holds.
+  title: The sum of the winding numbers
+  after:
+  - s1
+- id: s3
+  output: Let $\gamma$ be injective on $[\alpha,\beta)$, let $\tau$ be as in (c), and let $q_\pm=\gamma(\tau)\pm ih\gamma'(\tau)$;
+    then for all sufficiently small $h>0$ the points $q_+$ and $q_-$ are not on $\gamma$, and $n(q_+)-n(q_-)=1$.
+  title: Across the curve
+- id: s4
+  output: Parts (b) and (c) hold.
+  title: One value inside
+  after:
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: The area
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: The path is closed and continuously differentiable in finitely many pieces.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The path is injective on $[\alpha,\beta)$, in parts (b), (c) and (d).
+  used_in:
+  - s3
+  - s4
+techniques:
+- atom: tech.exchange-the-order
+  citation: The conjugate of a point is an integral over all points of a disc. Integrate along the curve first and over
+    the disc afterwards. Then each point of the disc contributes its winding number.
+  distance: 1
+  span:
+  - s2

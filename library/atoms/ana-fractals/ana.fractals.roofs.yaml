@@ -1,0 +1,34 @@
+id: ana.fractals.roofs
+kind: statement
+cluster: ana-fractals
+status: draft
+title: Roofs upon roofs
+gist: 'One number decides whether the sum of ever narrower zigzags has slopes: how high the next zigzag is, compared with
+  the last.'
+body: |-
+  For real $u$ let $s(u)$ be the distance from $u$ to the nearest integer, let $0<r<1$, and let
+  $$f(x)=\sum_{n=0}^\infty r^n\,s(2^nx).$$
+  A part of the real line from $\frac j{2^n}$ to $\frac{j+1}{2^n}$, with an integer $j$, is called a *cell* of level $n\ge0$.
+
+  (a) $f$ is continuous, has the period $1$, and satisfies $0\le f\le\frac1{2(1-r)}$ and $f(x)=s(x)+r\,f(2x)$.
+
+  (b) On a cell $[a,b]$ of level $n$ we have $f(x)=\ell(x)+r^nf(2^nx)$, where $\ell$ is the linear function with $\ell(a)=f(a)$ and $\ell(b)=f(b)$. For the middle $m$ of the cell
+  $$f(m)-\frac{f(a)+f(b)}2=\frac{r^n}2.$$
+
+  (c) Let $0<\beta\le1$ and $2^\beta r<1$. Then $|f(x)-f(y)|\le\dfrac{|x-y|^\beta}{1-2^\beta r}$ for all real $x,y$. For $r<\frac12$ one may take $\beta=1$.
+
+  (d) If $r\ge\frac12$, then $f$ has a finite derivative at no point.
+
+  If $f$ is multiplied by a constant $c\ne0$, then (d) stays true, and in (a), (b) and (c) the bounds and the last formula are multiplied by $|c|$ or $c$. With $c=2$ the first zigzag is a roof of the height $1$ over $[0,1]$.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+requires:
+- atom: ana.exchange.majorant
+  capability: read
+  reason: Know when a series of functions converges uniformly.
+relations:
+- relation: generalises
+  target: ana.deriv.nowhere
+  reason: There the ratio of the heights is one half.

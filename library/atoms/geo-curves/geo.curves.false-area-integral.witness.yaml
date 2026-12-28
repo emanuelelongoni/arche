@@ -1,0 +1,30 @@
+id: geo.curves.false-area-integral.witness
+kind: witness
+cluster: geo-curves
+status: draft
+title: A figure eight
+gist: The two halves of a figure eight are run through in opposite directions, and their areas cancel.
+body: |-
+  Let $\gamma(t)=(\sin t,\ \sin t\cos t)$ for $0\le t\le2\pi$. This path is smooth and closed.
+
+  *Step 1.* The integral is $0$. We have $y'(t)=\cos^2t-\sin^2t=\cos2t$. So $\int_\gamma x\,dy=\int_0^{2\pi}\sin t\cos2t\,dt=0$, because the function under the integral changes its sign if $t$ is replaced by $2\pi-t$.
+
+  *Step 2.* The enclosed area is $\frac43$. The points of the path are exactly the points with $y^2=x^2(1-x^2)$: if $x=\sin t$, the two values of $y$ belong to $t$ and $\pi-t$. The points with $y^2<x^2(1-x^2)$ form two regions, one with $0<x<1$ and one with $-1<x<0$. A path from one of them to a point far away meets the curve, by the intermediate value theorem for $y^2-x^2(1-x^2)$. All other points outside of the curve satisfy $y^2>x^2(1-x^2)$, and from them one can go away vertically. So the enclosed area is $2\int_0^12x\sqrt{1-x^2}\,dx=\frac43$.
+
+  The winding number is $1$ in one of the regions and $-1$ in the other. By (a) of [[geo.curves.inside-once]] the integral adds up the areas with these signs.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+refutes: geo.curves.false-area-integral
+requires:
+- atom: geo.curves.inside-once
+  capability: read
+  reason: See why the two areas cancel.
+steps:
+- id: s1
+  output: The integral is $0$.
+  title: The integral
+- id: s2
+  output: The enclosed area is $\frac43$.
+  title: The enclosed area

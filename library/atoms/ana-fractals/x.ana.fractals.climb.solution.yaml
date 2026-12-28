@@ -1,0 +1,62 @@
+id: x.ana.fractals.climb.solution
+kind: solution
+cluster: ana-fractals
+status: draft
+title: Wait for the slope zero
+gist: The average size of the slope grows only when the slope is zero, and one can count how often that happens.
+body: |-
+  *The answer*
+
+  $H_1=1$, $H_2=\frac32$ and $H_3=\frac{15}8$.
+
+  *The argument*
+
+  *Step 1.* We have $H_q=E|S_{2q}|$, where $S_n=\varepsilon_1+\cdots+\varepsilon_n$ and $E$ is the average over all choices of signs $\varepsilon_i=\pm1$. By (b) of [[ana.fractals.roofs]] with $r=\frac12$ a halving of a cell increases the slope of the chord by $1$ on the left and decreases it by $1$ on the right. The slope of the chord over $[0,1]$ is $0$. So the slopes over the $2^{2q}$ parts are the values of $S_{2q}$, once for each choice of signs. Each part has the width $2^{-2q}$, so $H_q$ is their average size.
+
+  *Step 2.* We have $E|S_{n+1}|=E|S_n|+p_n$, where $p_n$ is the share of the choices with $S_n=0$. If $S_n\ne0$, then $S_n$ is a whole number with $|S_n|\ge1$, and the average of $|S_n+1|$ and $|S_n-1|$ is $|S_n|$. If $S_n=0$, this average is $1$.
+
+  *Step 3.* The first formula holds. For odd $n$ the sum $S_n$ is odd, so $p_n=0$. For $n=2j$ exactly $\binom{2j}j$ of the $4^j$ choices have as many plus signs as minus signs. Add the second step for $n=0,\ldots,2q-1$, beginning with $S_0=0$.
+
+  *Step 4.* The second formula holds. For $q=1$ both sides are $1$. By $\binom{2q+2}{q+1}=\binom{2q}q\frac{2(2q+1)}{q+1}$ we have
+  $$\frac{2(q+1)}{4^{q+1}}\binom{2q+2}{q+1}=\frac{2q+1}{4^q}\binom{2q}q=\frac{2q}{4^q}\binom{2q}q+\frac1{4^q}\binom{2q}q,$$
+  and the last term is the one that the sum gains.
+
+  *Step 5.* We have $H_q\ge\sqrt q$. For $q=1$ there is equality. By the fourth step $H_{q+1}=H_q\bigl(1+\frac1{2q}\bigr)$, and $\bigl(1+\frac1{2q}\bigr)^2>1+\frac1q=\frac{q+1}q$. So $\frac{H_q}{\sqrt q}$ does not decrease. $\blacksquare$
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+solves: x.ana.fractals.climb
+requires:
+- atom: ana.fractals.roofs
+  capability: apply
+  reason: Read off the slopes of all chords.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $H_q=E|S_{2q}|$, where $S_n=\varepsilon_1+\cdots+\varepsilon_n$ and $E$ is the average over all choices
+    of signs $\varepsilon_i=\pm1$.
+  title: Slopes are sums of signs
+- id: s2
+  output: We have $E|S_{n+1}|=E|S_n|+p_n$, where $p_n$ is the share of the choices with $S_n=0$.
+  title: One more sign
+- id: s3
+  output: The first formula holds.
+  title: Count the zeros
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The second formula holds.
+  title: Sum up
+  after:
+  - s3
+- id: s5
+  output: We have $H_q\ge\sqrt q$.
+  title: A bound
+  after:
+  - s4

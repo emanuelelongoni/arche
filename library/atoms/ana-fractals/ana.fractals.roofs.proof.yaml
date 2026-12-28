@@ -1,0 +1,86 @@
+id: ana.fractals.roofs.proof
+kind: proof
+cluster: ana-fractals
+status: draft
+title: What later roofs cannot change
+gist: All later zigzags vanish at the ends of a cell, so the ends fix a chord, and its slope changes by a known amount at
+  each halving.
+body: |-
+  *The idea*
+
+  The zigzag $s(2^nx)$ is $0$ at all multiples of $2^{-n}$, and it is straight on each half of a cell of level $n$. So at the ends of a cell of level $n$ only the first $n$ terms count, and between them these terms are straight. What comes later is a small copy of the whole curve.
+
+  *The argument*
+
+  We have $0\le s\le\frac12$, $s(u+1)=s(u)$, $s(u)=0$ for integers $u$, $s(\frac12)=\frac12$, and $|s(u)-s(v)|\le|u-v|$.
+
+  *Step 1.* Part (a) holds. The terms are continuous and lie between $0$ and $\frac{r^n}2$. The sum of these bounds is $\frac1{2(1-r)}$. By [[ana.exchange.majorant]] the series converges and $f$ is continuous. Each term has the period $1$. If one takes the first term away, the factor $r$ can be taken out of the rest, and $\sum_{n\ge1}r^{n-1}s(2^{n-1}\cdot2x)=f(2x)$ remains.
+
+  *Step 2.* Part (b) holds. For $k<n$ no multiple of $\frac12$ lies strictly between $2^ka$ and $2^kb$, because $2^k\frac j{2^n}$ and $2^k\frac{j+1}{2^n}$ are neighbouring multiples of $2^{k-n}$, and $\frac12$ is a multiple of $2^{k-n}$. So $s(2^kx)$ is linear on $[a,b]$. Let $\ell$ be the sum of the terms with $k<n$. It is linear there, and the sum of the other terms is $r^n\sum_{i\ge0}r^is(2^i\cdot2^nx)=r^nf(2^nx)$. At $a$ and $b$ the number $2^nx$ is an integer. There $f(2^nx)=0$, and so $\ell=f$. At the middle $2^nm=j+\frac12$. Only the first term of $f(j+\frac12)$ is not $0$, and it is $\frac12$. As $\ell(m)=\frac{f(a)+f(b)}2$, the formula follows.
+
+  *Step 3.* Part (c) holds. For all real $u,v$ we have $|s(u)-s(v)|\le|u-v|^\beta$. For $|u-v|\le1$ this is so because $|u-v|\le|u-v|^\beta$, and for $|u-v|>1$ because the left side is at most $\frac12$. So
+  $$|f(x)-f(y)|\le\sum_{n\ge0}r^n\,2^{n\beta}|x-y|^\beta=\frac{|x-y|^\beta}{1-2^\beta r}.$$
+
+  *Step 4.* If a cell of level $n$ is halved, the slope of the chord of $f$ over the left half is greater by $(2r)^n$ than the slope over the whole cell, and over the right half it is smaller by $(2r)^n$. By the second step the middle of the curve lies $\frac{r^n}2$ above the middle of the chord. Each half has the width $2^{-n-1}$, and $\frac{r^n}2\cdot2^{n+1}=(2r)^n$.
+
+  *Step 5.* Part (d) holds. Suppose that $f$ has the derivative $f'(x)$ at $x$. For each $n$ let $[a_n,b_n]$ be the cell of level $n$ with $a_n\le x<b_n$, and let $D_n$ be the slope of the chord of $f$ over it. For every $\varepsilon>0$ we have $|f(y)-f(x)-f'(x)(y-x)|\le\varepsilon|y-x|$ for $y=a_n$ and $y=b_n$, if $n$ is large. Subtract the two expressions between the bars. As $x$ lies between $a_n$ and $b_n$, this gives $|f(b_n)-f(a_n)-f'(x)(b_n-a_n)|\le\varepsilon(b_n-a_n)$. So $D_n\to f'(x)$. But $[a_{n+1},b_{n+1}]$ is one half of $[a_n,b_n]$, and by the fourth step $|D_{n+1}-D_n|=(2r)^n\ge1$ for all $n$. So the numbers $D_n$ do not converge. $\blacksquare$
+
+  *Remarks*
+
+  The bound in (c) for $r<\frac12$ and $\beta=1$ says that no chord is steeper than $\frac1{1-2r}$. It does not say that there is a slope everywhere. At the middle of a cell there may be a corner.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+proves: ana.fractals.roofs
+requires:
+- atom: ana.exchange.majorant
+  capability: apply
+  reason: The series is bounded by a geometric series, so the sum is continuous.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The sum exists
+- id: s2
+  output: Part (b) holds.
+  title: A cell holds a small copy
+- id: s3
+  output: Part (c) holds.
+  title: How fast the curve can change
+- id: s4
+  output: If a cell of level $n$ is halved, the slope of the chord of $f$ over the left half is greater by $(2r)^n$ than
+    the slope over the whole cell, and over the right half it is smaller by $(2r)^n$.
+  title: What a halving does to a chord
+  after:
+  - s2
+- id: s5
+  output: Part (d) holds.
+  title: No slope
+  after:
+  - s4
+hypotheses:
+- hypothesis: $r<1$
+  used_in:
+  - s1
+  - s3
+- hypothesis: $r\ge\frac12$, in part (d)
+  used_in:
+  - s5
+- hypothesis: $2^\beta r<1$, in part (c)
+  used_in:
+  - s3
+techniques:
+- atom: tech.follow-the-way-it-is-built
+  citation: The curve is built by halving. On each cell the earlier terms are straight and the later ones form a small copy
+    of the whole curve, so every claim is read off from one halving.
+  distance: 2
+  span:
+  - s2
+  - s5

@@ -1,0 +1,94 @@
+id: ana.fractals.roof-dimension.proof
+kind: proof
+cluster: ana-fractals
+status: draft
+title: Over each cell the curve climbs
+gist: Over each short cell the curve must pass through all heights between its middle and an end, and that needs many boxes
+  one above the other.
+body: |-
+  *The idea*
+
+  From above the dimension is bounded by the fact that $f$ changes slowly. From below each cell helps: the middle of the curve over a cell of level $n$ lies $\frac{r^n}2$ above the middle of its chord. As $f$ is continuous, it takes all heights in between, and a small box covers only few of them.
+
+  *The argument*
+
+  *Step 1.* Over each cell $I$ of level $n$ the values of $f$ fill an interval of a length of at least $\frac{r^n}2$. Let $m$ be the middle and $a,b$ the ends. By (b) of [[ana.fractals.roofs]] the mean of $f(m)-f(a)$ and $f(m)-f(b)$ is $\frac{r^n}2$. So one of these two numbers is at least $\frac{r^n}2$. As $f$ is continuous, $f(I)$ is an interval.
+
+  *Step 2.* Let $J$ be a cell of level $k$, let $n\ge k$, and let $M$ sets with a diameter of at most $2^{-n}$ cover the graph over $J$; then $M\ge2^{-k}\frac{(4r)^n}6$. Let $I\subseteq J$ be a cell of level $n$. The sets that meet the graph over $I$ have shadows on the vertical axis that cover $f(I)$, and each shadow has a length of at most $2^{-n}$. So by the first step there are at least $\frac{r^n}2\cdot2^n=\frac{(2r)^n}2$ of them. The shadow of one set on the horizontal axis lies in a closed interval of the length $2^{-n}$. Such an interval meets at most three cells of level $n$. So each set is counted for at most three cells. There are $2^{n-k}$ cells of level $n$ in $J$. Hence $3M\ge2^{n-k}\frac{(2r)^n}2$.
+
+  *Step 3.* Part (a) holds, and for $\frac12\le r<1$ the lower box dimension of $\Gamma_{a,b}$ is at least $2+\log_2r$. Part (a) is the second step for $k=0$. For the rest choose a cell $J\subseteq[a,b]$, of level $k$. Let $0<\delta<2^{-k}$, and let $n\ge k$ be the integer with $2^{-n-1}<\delta\le2^{-n}$. Then $N_\delta(\Gamma_{a,b})\ge2^{-k}\frac{(4r)^n}6$ and $-\ln\delta<(n+1)\ln2$. So
+  $$\frac{\ln N_\delta(\Gamma_{a,b})}{-\ln\delta}\ge\frac{n\ln(4r)-\ln(6\cdot2^k)}{(n+1)\ln2}$$
+  as soon as the numerator on the right is positive. For $\delta\to0$ the right side tends to $\log_2(4r)=2+\log_2r$.
+
+  *Step 4.* For $\frac12\le r<1$ the upper box dimension of $\Gamma_{a,b}$ is at most $2+\log_2r$. Let $\alpha=-\log_2r$, so $0<\alpha\le1$. For $0<\beta<\alpha$ we have $2^\beta r<1$. So by (c) of [[ana.fractals.roofs]] and (c) of [[ana.fractals.box]] the upper box dimension of $\Gamma_{0,1}$ is at most $2-\beta$. The same holds for $\Gamma_{j,j+1}$ with an integer $j$, because $f$ has the period $1$. The set $\Gamma_{a,b}$ lies in a union of finitely many of these, say of $q$. This multiplies the number of sets by at most $q$, which does not change the upper limit. Let $\beta\to\alpha$.
+
+  *Step 5.* Parts (b) and (c) hold. Part (b) is the third and the fourth step. For $r<\frac12$ use $\beta=1$ in the fourth step. This gives the upper bound $1$. The lower bound holds for every function: the shadows of the covering sets on the horizontal axis cover $[a,b]$, so there are at least $\frac{b-a}\delta$ of them.
+
+  *Step 6.* Part (d) holds. By the fifth step there is $t<2$ with $N_\delta(\Gamma_{a,b})\le\delta^{-t}$ for all small $\delta$. A set with a diameter of at most $\delta$ lies in a square with the side $2\delta$. So $\Gamma_{a,b}$ is covered by squares with the total area $4\delta^{2-t}$, which tends to $0$. $\blacksquare$
+
+  *Remarks*
+
+  By (a) of [[ana.fractals.box]] the Hausdorff dimension of the graph is at most $2+\log_2r$. The argument does not show that it is equal to this number: it uses only coverings by sets of one size.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+proves: ana.fractals.roof-dimension
+requires:
+- atom: ana.fractals.roofs
+  capability: apply
+  reason: Know how high the middle of a cell lies and how fast the function can change.
+- atom: ana.fractals.box
+  capability: apply
+  reason: Bound the dimension of the graph from above.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Over each cell $I$ of level $n$ the values of $f$ fill an interval of a length of at least $\frac{r^n}2$.
+  title: Heights over one cell
+- id: s2
+  output: Let $J$ be a cell of level $k$, let $n\ge k$, and let $M$ sets with a diameter of at most $2^{-n}$ cover the graph
+    over $J$; then $M\ge2^{-k}\frac{(4r)^n}6$.
+  title: Count the sets of a covering
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds, and for $\frac12\le r<1$ the lower box dimension of $\Gamma_{a,b}$ is at least $2+\log_2r$.
+  title: The bound from below
+  after:
+  - s2
+- id: s4
+  output: For $\frac12\le r<1$ the upper box dimension of $\Gamma_{a,b}$ is at most $2+\log_2r$.
+  title: The bound from above
+- id: s5
+  output: Parts (b) and (c) hold.
+  title: Both bounds together
+  after:
+  - s3
+  - s4
+- id: s6
+  output: Part (d) holds.
+  title: No area
+  after:
+  - s5
+hypotheses:
+- hypothesis: $r\ge\frac12$, in parts (a) and (b)
+  used_in:
+  - s4
+  note: In the second and third step the estimates hold for every $r$, but for $r<\frac12$ they are weaker than the bound
+    by the shadow.
+- hypothesis: $r<1$
+  used_in:
+  - s1
+  - s4
+  - s6
+- hypothesis: $a<b$
+  used_in:
+  - s3
+  - s5

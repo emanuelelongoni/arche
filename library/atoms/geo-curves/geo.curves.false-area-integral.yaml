@@ -1,0 +1,17 @@
+id: geo.curves.false-area-integral
+kind: refuted-claim
+cluster: geo-curves
+status: draft
+title: The integral of x dy measures what a curve encloses
+gist: For a closed curve that crosses itself the integral along the curve can miss the enclosed region altogether.
+body: Let $\gamma$ be a smooth closed path in the plane, perhaps with crossings. Then $\bigl|\int_\gamma x\,dy\bigr|$ is
+  the area of the set of all points that cannot be joined to points far away without meeting $\gamma$, that is, of the union
+  of the bounded components of the complement of $\gamma$.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+requires:
+- atom: geo.curves.inside-once
+  capability: read
+  reason: Know that the claim holds for curves without crossings.

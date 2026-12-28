@@ -1,0 +1,25 @@
+id: ana.fractals.roof-length
+kind: statement
+cluster: ana-fractals
+status: draft
+title: No piece of the curve has a length
+gist: If the roofs become lower by a factor of at least one half, there are polygons of any length inscribed between any
+  two points of the curve.
+body: |-
+  For real $u$ let $s(u)$ be the distance from $u$ to the nearest integer, let $0<r<1$, and let
+  $$f(x)=\sum_{n=0}^\infty r^n\,s(2^nx).$$
+  The *length* of the graph of $f$ over $[a,b]$ is the least upper bound of the lengths of all polygons whose corners are finitely many points $(x_i,f(x_i))$ with $a=x_0<x_1<\cdots<x_q=b$.
+
+  (a) Let $\frac12\le r<1$. Then for all $a<b$ the length of the graph over $[a,b]$ is infinite.
+
+  (b) Let $0<r<\frac12$. Then for all $a<b$ the length of the graph over $[a,b]$ is at most $(b-a)\sqrt{1+\frac1{(1-2r)^2}}$.
+
+  Both the infinite length in (a) and the finite length in (b) stay if $f$ is multiplied by a constant $c\ne0$.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+requires:
+- atom: ana.fractals.roofs
+  capability: read
+  reason: Know the function, its cells and its bounds.

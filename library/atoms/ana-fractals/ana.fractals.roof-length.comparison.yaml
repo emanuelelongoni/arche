@@ -1,0 +1,34 @@
+id: ana.fractals.roof-length.comparison
+kind: comparison
+cluster: ana-fractals
+status: draft
+title: Tossing coins or looking for a slope
+gist: One proof measures how fast the inscribed polygons grow, the other one shows that every curve without slopes has no
+  length.
+body: |-
+  *What each one shows*
+
+  [[ana.fractals.roof-length.proof-by-random-slopes]] looks at the chords themselves. Their slopes are all signed sums of numbers that are at least $1$, and the average size of such sums grows at least like $\sqrt m$ after $m$ halvings. It needs nothing but multiplication and the inequality of Cauchy and Schwarz.
+
+  [[ana.fractals.roof-length.proof-by-missing-slopes]] uses only that $f$ has no derivative. The work is done by the theorem that increasing functions have a derivative almost everywhere.
+
+  *How far it reaches*
+
+  The second idea proves more than the statement: if a real function on an interval has a derivative at no point of a set of positive measure, then its graph over the interval has an infinite length. So it applies to every function without slopes, also to a path of a Brownian motion. The first idea needs a function that is built by halving, and then it gives a rate.
+
+  *Where it stops*
+
+  The converse is false. A function can have a derivative at almost every point, and still a graph of infinite length. An example is $x\sin\frac1x$ on $[0,1]$, with the value $0$ at $0$: it has a derivative at each point except $0$, and it goes up and down between the lines $y=x$ and $y=-x$ so often that the heights have an infinite sum.
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+requires: []
+parts:
+- id: reach
+  title: How far it reaches
+- id: stops
+  title: Where it stops
+compares:
+- ana.fractals.roof-length.proof-by-random-slopes
+- ana.fractals.roof-length.proof-by-missing-slopes

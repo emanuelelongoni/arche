@@ -1,0 +1,38 @@
+id: ana.fractals.roof-dimension
+kind: statement
+cluster: ana-fractals
+status: draft
+title: How many boxes a curve of roofs needs
+gist: If the roofs become lower by a factor of at least one half at each step, the graph has a box dimension that this factor
+  alone decides, and no area.
+body: |-
+  For real $u$ let $s(u)$ be the distance from $u$ to the nearest integer, let $0<r<1$, and let
+  $$f(x)=\sum_{n=0}^\infty r^n\,s(2^nx).$$
+  For $a<b$ let $\Gamma_{a,b}=\{(x,f(x)):a\le x\le b\}$, and let $N_\delta$ be the least number of sets with a diameter of at most $\delta$ that cover a set, as in [[ana.fractals.box]].
+
+  (a) Let $\frac12\le r<1$. Then $N_{2^{-n}}(\Gamma_{0,1})\ge\frac{(4r)^n}6$ for all $n\ge0$.
+
+  (b) Let $\frac12\le r<1$ and $a<b$. Then the lower and the upper box dimension of $\Gamma_{a,b}$ are both equal to
+  $$2+\log_2r.$$
+  This number is $1$ for $r=\frac12$, and it lies strictly between $1$ and $2$ for $\frac12<r<1$.
+
+  (c) Let $0<r<\frac12$ and $a<b$. Then both box dimensions of $\Gamma_{a,b}$ are $1$.
+
+  (d) For $0<r<1$ and $a<b$ the set $\Gamma_{a,b}$ has the area $0$.
+
+  Nothing here changes if $f$ is multiplied by a constant $c\ne0$, except the number $6$ in (a).
+source:
+  path: docs/commissions/on-trust/curves.md
+  original: true
+references: []
+requires:
+- atom: ana.fractals.box
+  capability: read
+  reason: Know the number of sets in a covering and the box dimensions.
+- atom: ana.fractals.roofs
+  capability: read
+  reason: Know the function and its bounds.
+relations:
+- relation: illuminates
+  target: ana.fractals.box
+  reason: The graph of a function that is not steeper than a power has at most a certain dimension. Here this bound is reached.

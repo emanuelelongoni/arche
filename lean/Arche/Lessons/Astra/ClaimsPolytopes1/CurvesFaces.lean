@@ -119,6 +119,7 @@ theorem facets (mono : StrictMono t) (hd : 2 ≤ d) (hn : d < n) :
       exact ⟨i, by rw [eq, hi]⟩
     · rintro ⟨i, rfl⟩
       obtain ⟨x, hx, hz⟩ := square mono hd hn i
+      dsimp only
       rw [← hz]
       refine ⟨section_face hx, ?_⟩
       have h := dimension mono hx
@@ -126,6 +127,7 @@ theorem facets (mono : StrictMono t) (hd : 2 ≤ d) (hn : d < n) :
       omega
   · intro i j he
     obtain ⟨x, hx, hz⟩ := square mono hd hn i
+    dsimp only at he
     have h : x ∈ sectionAt d t {j} := by rw [← he, ← hz]; exact self_mem hx
     have m := mem_zeros.mpr (h.2 j (Finset.mem_singleton_self _))
     rw [hz, Finset.mem_singleton] at m

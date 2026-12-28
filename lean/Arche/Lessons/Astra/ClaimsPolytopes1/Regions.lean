@@ -296,7 +296,7 @@ lemma three (A : Finset ι)
 
 def outside (h : ι → E →ᴬ[ℝ] ℝ) (A : Finset ι) := {x | ∀ i ∈ A, h i x ≠ 0}
 
-def regions (h : ι → E →ᴬ[ℝ] ℝ) (A : Finset ι) :=
+def components (h : ι → E →ᴬ[ℝ] ℝ) (A : Finset ι) :=
   connectedComponentIn (outside h A) '' outside h A
 
 lemma cell_outside : cell h A b ⊆ outside h A := by
@@ -324,9 +324,9 @@ lemma component {x : E} (hx : x ∈ cell h A b) :
   exact lt_of_not_ge (fun e => no mx hy hx.le e)
 
 lemma region_count (h : ι → E →ᴬ[ℝ] ℝ) (A : Finset ι) :
-    (regions h A).ncard = (cells h A univ).card := by
+    (components h A).ncard = (cells h A univ).card := by
   classical
-  have e : regions h A = cell h A '' ↑(cells h A univ) := by
+  have e : components h A = cell h A '' ↑(cells h A univ) := by
     ext r
     constructor
     · rintro ⟨x,hx,rfl⟩
@@ -348,7 +348,7 @@ theorem line_regions (h : ι → (Fin 2 → ℝ) →ᴬ[ℝ] ℝ) (A : Finset ι
     (pairs : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → ∃! x, h i x = 0 ∧ h j x = 0)
     (no3 : ∀ i ∈ A, ∀ j ∈ A, ∀ k ∈ A, i ≠ j → i ≠ k → j ≠ k →
       ∀ x, h i x = 0 → h j x = 0 → h k x ≠ 0) :
-    (regions h A).ncard = A.card.choose 2 + A.card + 1 := by
+    (components h A).ncard = A.card.choose 2 + A.card + 1 := by
   rw [region_count]
   apply two A (by intro _ _ _ _ _; trivial) univ_nonempty
   · simpa using proper
@@ -367,9 +367,29 @@ theorem plane_regions (h : ι → (Fin 3 → ℝ) →ᴬ[ℝ] ℝ) (A : Finset �
       ∃! x, h i x = 0 ∧ h j x = 0 ∧ h k x = 0)
     (no4 : ∀ i ∈ A, ∀ j ∈ A, ∀ k ∈ A, ∀ l ∈ A, i ≠ j → i ≠ k → i ≠ l →
       j ≠ k → j ≠ l → k ≠ l → ∀ x, h i x = 0 → h j x = 0 → h k x = 0 → h l x ≠ 0) :
-    (regions h A).ncard = A.card.choose 3 + A.card.choose 2 + A.card + 1 := by
+    (components h A).ncard = A.card.choose 3 + A.card.choose 2 + A.card + 1 := by
   rw [region_count]
   exact three A proper planes cut lines triple no4
+
+theorem regions :
+    (∀ (h : ι → (Fin 2 → ℝ) →ᴬ[ℝ] ℝ) (A : Finset ι)
+    (_proper : ∀ i ∈ A, ∃ x, h i x ≠ 0)
+    (_lines : ∀ i ∈ A, (wall h i).Nontrivial)
+    (_pairs : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → ∃! x, h i x = 0 ∧ h j x = 0)
+    (_no3 : ∀ i ∈ A, ∀ j ∈ A, ∀ k ∈ A, i ≠ j → i ≠ k → j ≠ k →
+      ∀ x, h i x = 0 → h j x = 0 → h k x ≠ 0),
+    (components h A).ncard = A.card.choose 2 + A.card + 1) ∧
+    (∀ (h : ι → (Fin 3 → ℝ) →ᴬ[ℝ] ℝ) (A : Finset ι)
+    (_proper : ∀ i ∈ A, ∃ x, h i x ≠ 0)
+    (_planes : ∀ i ∈ A, (wall h i).Nonempty)
+    (_cut : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → ∃ x ∈ wall h i, h j x ≠ 0)
+    (_lines : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → (wall h i ∩ wall h j).Nontrivial)
+    (_triple : ∀ i ∈ A, ∀ j ∈ A, ∀ k ∈ A, i ≠ j → i ≠ k → j ≠ k →
+      ∃! x, h i x = 0 ∧ h j x = 0 ∧ h k x = 0)
+    (_no4 : ∀ i ∈ A, ∀ j ∈ A, ∀ k ∈ A, ∀ l ∈ A, i ≠ j → i ≠ k → i ≠ l →
+      j ≠ k → j ≠ l → k ≠ l → ∀ x, h i x = 0 → h j x = 0 → h k x = 0 → h l x ≠ 0),
+    (components h A).ncard = A.card.choose 3 + A.card.choose 2 + A.card + 1) :=
+  ⟨line_regions,plane_regions⟩
 
 end
 end Arche.Lessons.Astra.ClaimsPolytopes1.Regions

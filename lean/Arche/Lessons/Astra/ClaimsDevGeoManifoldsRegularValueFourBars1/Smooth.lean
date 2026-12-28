@@ -11,18 +11,28 @@ local notation "T" => ModelWithCorners.prod (𝓡 1) (𝓡 1)
 private def F (a c d : ℝ) (z : Circle × Circle) : ℝ :=
   ‖(a : ℂ) * z.1.val - (d + (c : ℂ) * z.2.val)‖ ^ 2
 
-set_option maxHeartbeats 800000 in
-private lemma smooth (a c d : ℝ) : ContMDiff T 𝓘(ℝ) ∞ (F a c d) := by
+private lemma incl : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun z : Circle => z.val) := by
   let _ : Fact (Module.finrank ℝ ℂ = 1 + 1) := finrank_real_complex_fact'
-  have hc : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun z : Circle => z.val) :=
-    contMDiff_coe_sphere
-  have hp : ContMDiff T 𝓘(ℝ, ℂ × ℂ) ∞ (fun z : Circle × Circle => (z.1.val, z.2.val)) :=
-    by
-      rw [contMDiff_prod_module_iff]
-      exact ⟨hc.comp contMDiff_fst, hc.comp contMDiff_snd⟩
+  exact contMDiff_coe_sphere (E := ℂ) (n := 1)
+
+private lemma inc2 :
+    ContMDiff T 𝓘(ℝ, ℂ × ℂ) ∞ (fun z : Circle × Circle => (z.1.val, z.2.val)) := by
+  rw [contMDiff_prod_module_iff]
+  exact ⟨incl.comp contMDiff_fst, incl.comp contMDiff_snd⟩
+
+private lemma plane (a c d : ℝ) :
+    ContDiff ℝ ∞ (fun z : ℂ × ℂ => ‖(a : ℂ) * z.1 - (d + (c : ℂ) * z.2)‖ ^ 2) := by
   have hf : ContDiff ℝ ∞ (fun z : ℂ × ℂ => (a : ℂ) * z.1 - (d + (c : ℂ) * z.2)) := by
     fun_prop
-  exact ((contDiff_norm_sq ℝ).comp hf).contMDiff.comp hp
+  exact (contDiff_norm_sq ℝ).comp hf
+
+private lemma pull {g : ℂ × ℂ → ℝ} (hg : ContDiff ℝ ∞ g) :
+    ContMDiff T 𝓘(ℝ) ∞ (fun z : Circle × Circle => g (z.1.val, z.2.val)) :=
+  hg.contMDiff.comp inc2
+
+private lemma smooth (a c d : ℝ) : ContMDiff T 𝓘(ℝ) ∞ (F a c d) := by
+  unfold F
+  exact pull (plane a c d)
 
 /-- A nonzero derivative along one of the coordinate curves suffices for regularity. -/
 private lemma onto {f : Circle × Circle → ℝ} (hf : ContMDiff T 𝓘(ℝ) ∞ f)

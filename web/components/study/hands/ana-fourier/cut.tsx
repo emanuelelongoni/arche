@@ -59,7 +59,7 @@ export default function Cut() {
           </p>
         </Say>
       </div>
-      <p className="lab">Above, the shares in the order of the frequencies: orange is kept. Below, the size of the whole block (light) and of the kept part (orange) at each place of the round. Dotted: 2π.</p>
+      <p className="lab">Above, the shares in the order of the frequencies: orange is kept. Below, the size of the whole block (light) and of the kept part (orange) calculated at some hundred places of the round and joined by lines. Dotted: 2π.</p>
     </>
   );
 }

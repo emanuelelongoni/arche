@@ -37,16 +37,14 @@ piles:
       f(n) = \int_0^1f(x)e_{-n}(x)\,dx$.) Is there always a number $M$ such that $S_N\bigl(\frac{f_1}1 + \frac{f_2}4 + \frac{f_3}9
       + \cdots\bigr)(0) \ge \frac14\ln N - M$ for all $N$?
     answer: false
-    explanation: The function $f_N$ enters the sum only with the factor $\frac1{N^2}$, and $\frac{\ln N}{N^2}$ tends to
-      $0$. So its large partial sum contributes next to nothing. One must take only a few of the $f_N$, with $N$ growing
-      so fast that the factors do not spoil it. And it is never so. The weighted
-      sum converges uniformly to a continuous function $g$, and for every continuous $g$ the numbers $\frac{S_Ng(0)}{\ln N}$ tend
-      to $0$. With the proposed bound they would be at least $\frac14 - \frac M{\ln N}$, and this tends to $\frac14$.
+    explanation: It is never so. The weighted sum converges uniformly to a continuous function $g$, and for every continuous
+      $g$ the numbers $\frac{S_Ng(0)}{\ln N}$ tend to $0$. With the proposed bound they would be at least $\frac14 - \frac
+      M{\ln N}$, and this tends to $\frac14$.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierDivergenceHalfOfASmallSum2/All.lean
       declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierDivergenceHalfOfASmallSum2.All.one_for_all
-      scope: "Real continuous witnesses meet every individual bound and the weighted series converges in sup norm. Fejér averages exclude the proposed lower bound for every continuous sum. Does not require the explanatory polynomial construction."
+      scope: "Real continuous witnesses meet every individual bound and the weighted series converges in sup norm. Fejér averages exclude the proposed lower bound for every continuous sum."
 - name: norms
   title: How large can it become?
   show: 3

@@ -23,7 +23,7 @@ and this [passes every bound](/read/dev.ana.series.blocks.over-the-edge) if $n$ 
 [^sines]: The terms with $k$ and $-k$ together make $-2i\frac{\sin2\pi kx}k$. The sums of $\frac{\sin2\pi kx}k$ stay between $-\pi$ and $\pi$. [We have seen why](/read/dev.ana.fourier.gibbs.getting-worse): beside a jump they rise only a little above their limit.
 
 :::write guess line
-A partial sum $S_Nf$ is a piece of $f$, too: one keeps the slow waves and drops the fast ones. For a continuous function $f$, can the values $S_Nf(0)$ become larger and larger without end? What does the example suggest, and what is missing?
+A partial sum $S_Nf$ is a piece of $f$, too: one keeps the slow waves and drops the fast ones. For a continuous function $f$, can the numbers $S_Nf(0)$ with $N = 0, 1, 2, \dots$ be unbounded? What does the example suggest, and what is missing?
 :::
 
 ## Move the cut
@@ -61,7 +61,7 @@ Now look at $S_{2n_j}f(0)$. The term with the number $j$ gives more than $\frac{
 
 Both wishes come true if the $n_j$ grow fast enough, for example with $n_j = 2^{j^3}$.
 
-:::atom ana.fourier.divergence | A continuous function whose series runs away
+:::atom ana.fourier.divergence | A continuous function with unbounded partial sums
 There is a continuous function $f$ with the period $1$ for which the sequence $S_0f(0), S_1f(0), S_2f(0), \dots$ is not bounded. So the Fourier series of $f$ diverges at $0$.
 :::
 
@@ -78,7 +78,7 @@ This passes every bound.
 :::
 
 :::recall guess
-Yes, they can. A small function may have a large half, and the half can be moved to a place where a partial sum cuts. To do it again and again one needs the freedom of infinitely many frequencies.
+Yes, they can, along a sequence of numbers $N$. In between these sums return to $0$ again and again: $S_{3n_j}f(0) = 0$, since every block is then kept as a whole or not at all. A small function may have a large half, and the half can be moved to a place where a partial sum cuts. To do it again and again one needs the freedom of infinitely many frequencies.
 :::
 
 It takes patience to see this function misbehave. For the value $10$ this estimate needs $j = 15$, and then $N = 2n_j$ is $2^{3376}$, a number with more than a thousand digits. No experiment would find this. Only a proof does.
@@ -93,7 +93,7 @@ The partial sum at $0$ is [an average with a weight](/read/dev.ana.fourier.point
 
 $$\begin{aligned}S_Nf(0) &= \int_{-1/2}^{1/2}f(t)D_N(t)\,dt,\\D_N(t) &= \frac{\sin((2N + 1)\pi t)}{\sin\pi t} ,\end{aligned}$$
 
-where $D_N(0) = 2N + 1$. Let $|f| \le 1$. How large can this be? The best choice would be $f = 1$ where $D_N$ is positive and $f = -1$ where it is negative. This is not continuous, but one can make the jumps a little less steep, and one loses as little as one likes. So the least upper bound of $|S_Nf(0)|$ is
+where $D_N(0) = 2N + 1$. Let $|f| \le 1$. How large can this be? The best choice would be $f = 1$ where $D_N$ is positive and $f = -1$ where it is negative. For $N \ge 1$ this function jumps, but one can make the jumps a little less steep, and one loses as little as one likes. So the least upper bound of $|S_Nf(0)|$ is
 
 $$L_N = \int_{-1/2}^{1/2}|D_N(t)|\,dt .$$
 
@@ -139,7 +139,7 @@ $$\|T_nx\| \ge \Bigl(\frac23 - \frac12\Bigr)3^{-n}\|T_n\| \ge \frac16\Bigl(\frac
 
 Take for $X$ the continuous functions with the period $1$, and for $\mathcal T$ the maps $f \mapsto S_Nf(0)$. Their norms $L_N$ are not bounded. So there must be a continuous $f$ whose partial sums at $0$ are not bounded.
 
-Now we have two proofs. The first one shows the function and the numbers $N$. The second one shows none, but it says *why*: the weights have an unbounded absolute integral. It works in the same way for every other method that gives the value at $0$ by an average with a continuous weight. If the absolute integrals of these weights are not bounded, the method fails for some continuous function. And it works at every other point as well as at $0$. So it was no accident.
+Now we have two proofs. The first one shows the function and the numbers $N$. The second one shows none, but it says *why*: the weights have an unbounded absolute integral. It works in the same way for every other method that gives the value at $0$ by an average with a continuous weight. If the absolute integrals of these weights are not bounded, the method fails for some continuous function. And for the partial sums the point $0$ is not special: a translation of the function gives the same norms at every other point. So it was no accident.
 
 ::proofs two-proofs
 
@@ -193,7 +193,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A small sum can have large pieces. Whoever cuts something off must ask about the size of the piece.
 - To make one object with infinitely many bad properties, put finite ones together, each much later than the one before.
 - The norm of an average with a continuous weight is the integral of the absolute value of the weight. If these norms are not bounded, some continuous function has averages that are not bounded.
-- In a complete space, maps that are bounded at each vector are bounded together. So unbounded norms *prove* that a bad vector exists.
+- If continuous linear maps on a complete space are bounded at each vector, their norms are bounded. So unbounded norms *prove* that a bad vector exists.
 - If a series is too wild, integrate it twice.
 :::
 

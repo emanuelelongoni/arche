@@ -21,7 +21,7 @@ $$1, \quad \frac12, \quad \frac13, \quad \frac14, \quad \dots$$
 (Here $e_n(x) = e^{2\pi inx}$.) The squares of these numbers have a finite sum, [as they must for a continuous function](/read/dev.ana.fourier.bessel.the-constant-stays). The balance shows that nevertheless there is no continuous function with these shares.
 
 :::write guess line
-[A continuous function can have a series that runs away.](/read/dev.ana.fourier.divergence.half-of-a-small-sum) It was made of blocks of neighbouring frequencies. If the frequencies have large gaps, do you expect more freedom or less?
+[The partial sums of a continuous function can be unbounded at a point.](/read/dev.ana.fourier.divergence.half-of-a-small-sum) Our example was made of blocks of neighbouring frequencies. If the frequencies have large gaps, do you expect more freedom or less?
 :::
 
 ## Multiply instead of adding

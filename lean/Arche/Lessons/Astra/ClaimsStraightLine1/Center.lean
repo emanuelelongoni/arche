@@ -51,7 +51,7 @@ private lemma translate (μ : Fin d → ℝ) : MeasurePreserving (· + μ) (std 
   have h := Measure.pi_map_pi (μ := fun _ : Fin d => gaussianReal 0 1)
     (f := fun i x => x + μ i) (fun _ => by fun_prop)
   simpa only [gaussianReal_map_add_const, zero_add, law, normal, one_pow, Real.toNNReal_one]
-    using h
+    using! h
 
 private lemma rotatedLaw (L : Rotation d) (μ : Fin d → ℝ) :
     MeasurePreserving (rotate L) (law μ 1) (law (rotate L μ) 1) := by
@@ -99,7 +99,7 @@ private lemma centered {L : Rotation (k+1)} (hl : Aligned L) (y : Fin (k+1) → 
     simp only [residual, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
       Fintype.card_fin, nsmul_eq_mul, mean]
     field_simp
-    <;> ring
+    ring
   have ho : ⟪ones (k+1), toLp 2 (residual y)⟫_ℝ = 0 := by
     simpa [ones, PiLp.inner_apply] using hm
   have hn : ones (k+1) ≠ 0 := by
@@ -117,7 +117,7 @@ private lemma centered {L : Rotation (k+1)} (hl : Aligned L) (y : Fin (k+1) → 
     rw [he, rotate_sub, rotate_smul]
     have hr : rotate L (fun _ => 1) = Pi.single 0 ‖ones (k+1)‖ :=
       congrArg (fun x : E (k+1) => ofLp x) hl
-    simp [hr, Pi.single_apply, Fin.succAbove_ne]
+    simp [hr]
   refine ⟨hz, ht, ?_⟩
   have hz' : rotate L 0 = 0 := by simp [rotate]
   have hb : B L 0 = 0 := by funext i; rw [B, hz']; rfl
@@ -189,7 +189,7 @@ theorem certificate {d : ℕ} (hd : 4 ≤ d) (μ : Fin d → ℝ) :
   obtain ⟨h₁, e₁⟩ := transfer L μ (fun z => nsq (z - B L μ)) hv
   obtain ⟨h₂, e₂⟩ := transfer L μ (fun z => nsq (delta 1 z - B L μ)) hδ
   have eu' : (∫ y, nsq (y - μ) ∂law μ 1) = ((k+1:ℕ):ℝ) := by
-    simpa only [one_pow, mul_one] using eu
+    simpa only [one_pow, mul_one] using! eu
   have ev' : (∫ y, nsq (B L y - B L μ) ∂law μ 1) = k := by
     simpa only [one_pow, mul_one] using e₁.trans ev
   have eδ : (∫ y, nsq (delta 1 (B L y) - B L μ) ∂law μ 1) < k := by
@@ -199,7 +199,7 @@ theorem certificate {d : ℕ} (hd : 4 ≤ d) (μ : Fin d → ℝ) :
   simp_rw [decomposition hl]
   have hu' : Integrable (fun y => nsq (y - μ)) (law μ 1) := hu
   refine ⟨(hu'.sub h₁).add h₂, ?_⟩
-  rw [integral_add (hu'.sub h₁) h₂, integral_sub hu' h₁, eu', ev']
+  erw [integral_add (hu'.sub h₁) h₂, integral_sub hu' h₁, eu', ev']
   linarith
 
 end

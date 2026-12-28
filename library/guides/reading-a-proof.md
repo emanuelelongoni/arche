@@ -47,14 +47,14 @@ The product is 3 times some number $k$. Can $k$ be odd?
 +++
 By line 3 the product is $3k$ for some whole number $k$. By line 2 it is even. If $k$ were odd, $3k$ would be odd too. So $k$ is even, $k=2m$, and the product is $6m$.
 
-What made it work is that 2 and 3 have no common factor except 1. Whenever two numbers are like that and both divide a number, their product divides it. The numbers 4 and 6 are not like that.
+What made it work is that the only positive common factor of 2 and 3 is 1. Whenever two numbers are like that and both divide a number, their product divides it. The numbers 4 and 6 are not like that.
 :::
 
 You stopped at a line and found its reason, which the page had left out. That is the whole skill. At every line, before you go on, put two questions to it.
 
-**Where does it come from?** From the line before, from an earlier one, from what was assumed, from a definition, or from a fact known before. Name it. “From lines 2 and 3, because 2 and 3 have no common factor” is an answer.
+**Where does it come from?** From the line before, from an earlier one, from what was assumed, from a definition, or from a fact known before. Name it. “From lines 2 and 3, because the only positive common factor of 2 and 3 is 1” is an answer.
 
-**What is it for?** Something later needs it. When you first meet a line you often cannot say what. Then leave a mark and go on, and when you find the place, come back.
+**What is it for?** It may be the goal itself, or a later step may need it, or it only helps to see something. When you first meet a line you often cannot say which. Then leave a mark and go on, and when you find the place, come back.
 
 If a question has no answer, you have not failed. You have found the place where the proof has something to teach you, or the place where it is wrong.
 
@@ -66,7 +66,7 @@ Three readers say something about line 3, “One of the three can be divided by 
 - *“Yes, that is clear.”* This says how the reader feels.
 - *“Counting up, every third number is a multiple of 3, so three in a row cannot miss it.”* This gives a reason, and the reason was not in the line.
 
-Only the third reader has learnt something. The first two may understand just as much, but they have no way to tell.
+Only the third reader has given a reason, one that can be checked. The first two may understand just as much, but nothing they said shows it, to us or to themselves.
 
 :::pause no
 Of line 2 somebody says: “Right, $n$ or $n+1$ is an even number, so the product can be halved.” Is that a reason?
@@ -91,7 +91,7 @@ Write a few words under each line, as you would in the margin. Then open the ans
 
 Where does $N$ come from, and what is it for?
 +++
-It comes from nowhere. It is a choice, and nobody can say yet what it is for. Leave a mark: *why this number, and why the 1?*
+It follows from nothing. It is a choice. If you already see what it is for, say it, and check it against the lines below. If not, leave a mark: *why this number, and why the 1?*
 :::
 
 :::write line-2 short | Line 2
@@ -115,7 +115,7 @@ From line 1. Each $p_i$ divides the product $p_1p_2\cdots p_r$, and $N$ is one m
 :::write line-4 short | Line 4
 *So $q$ is not on the list.*
 
-Which lines does “so” stand for? And can you now answer the question you left at line 1?
+Which lines does “so” stand for? And what was the number of line 1 for?
 +++
 Lines 2 and 3. Dividing $N$ by $q$ leaves nothing, and dividing it by a prime on the list leaves 1, so $q$ is none of those.
 
@@ -128,12 +128,14 @@ One can follow every line and still not know what happened. So ask three things 
 
 1. What is the idea, in one sentence without symbols?
 2. Where was each assumption used? If one was never used, either the statement is true without it, or you have missed something.
-3. What would break if something were changed? In the proof you just read, take $-1$ in place of $+1$, and see which line has to be looked at again.
+3. What would break if something were changed? In the proof you just read, take $-1$ in place of $+1$, and see which lines have to be looked at again.
 
 :::pause
 Did you try the third?
 +++
-With $N=p_1\cdots p_r-1$ line 3 still says what is needed: no prime on the list divides $N$, since it is one less than a multiple of each. Line 2 has to be looked at again. If the only prime on the list is 2, then $N=1$, and no prime divides it. As soon as the list holds 3, or any larger prime, $N$ is greater than 1 and the proof works.
+Lines 2 and 3. With $N=p_1\cdots p_r-1$ the remainder in line 3 is no longer 1. Divided by a prime $p_i$ on the list, $N$ leaves $p_i-1$, since it is one less than a multiple of $p_i$. That is not 0 either, so still no prime on the list divides $N$, and this is all that line 4 needs.
+
+Line 2 rests on $N$ being greater than 1, and that can fail. If the list is 2 alone, then $N=1$, no prime divides it, and the proof breaks. If the list is empty, then $N=0$. Every prime divides 0, so line 2 is true there, but for another reason. In every other case the product is at least 3, so $N$ is greater than 1 and the proof works.
 :::
 
 :::write whole proof | Without looking
@@ -146,7 +148,7 @@ Perhaps yours speaks of remainders, as above, and not of the difference. It is t
 
 ## Does it help?
 
-It has been tested, which is rare. In 2014 Mark Hodds, Lara Alcock and Matthew Inglis reported three experiments with mathematics students in Loughborough. In the first, students who had spent about twenty minutes on such training then read a new proof and understood it much better than students who had spent the time in another way. In the third, in ordinary lectures, the gain was smaller, and it was still there twenty days later with another proof.
+Training of this kind, in explaining the lines of a proof to oneself, has been tested, which is rare. This page has not. In 2014 Mark Hodds, Lara Alcock and Matthew Inglis reported three experiments with mathematics students in Loughborough. In the first, students who had spent about twenty minutes on such training then read a new proof and understood it much better than students who had spent the time in another way. In the third, in ordinary lectures, the gain was smaller. The trained group did better over the two tests taken together, and in the second, with another proof some twenty days later, it still scored higher on average.
 
 All three experiments come from one group. They measured how well a proof was understood, not whether the students then wrote better proofs of their own. Their [paper](https://mjinglis.github.io/files/JRME_SelfExpl_Paper.pdf) and the [booklet](https://www.lboro.ac.uk/media/media/schoolanddepartments/mathematics-education-centre/downloads/research/SE-booklet.pdf) they used can be read by anybody.
 

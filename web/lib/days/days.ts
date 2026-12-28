@@ -231,7 +231,7 @@ export const POSTS: Record<PostId, Post> = {
 
 /** The days and their posts, in order and without a gap. Add new days at the end; a day that is over is never changed. */
 export const FIRST = "2026-12-25";
-export const PLAN: PostId[] = ["whole", "isle", "lamps", "seventh", "wager", "pair", "solid", "midnight", "names", "chomp", "boxes", "fifths", "nails"];
+export const PLAN: PostId[] = ["whole", "isle", "lamps", "seventh", "wager", "pair", "solid", "midnight", "names", "chomp", "fifths", "boxes", "nails"];
 
 const DAY = 86_400_000;
 const isDate = (s: string) => /^\d{4}-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);

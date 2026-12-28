@@ -75,7 +75,7 @@ $$|x - x_\infty|_\infty < \varepsilon \quad\text{and}\quad |x - x_p|_p < \vareps
 for all the given primes $p$.
 :::
 
-The trick is the heart of the proof. You will write it down at the end of the page.
+The trick is the heart of the proof. Soon you will write it down yourself.
 
 :::note
 *A theorem that you know.* To be close to an integer $x_p$ at $p$ means to have the same remainder modulo a high power of $p$. So for integers this is the [Chinese remainder theorem](/read/dev.nt.division.linear-congruence.what-remainders-keep): remainders modulo powers of different primes can be prescribed. But an integer cannot, in general, be close to a prescribed number in the usual sense too. A fraction can.

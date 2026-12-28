@@ -484,7 +484,7 @@ Let $m$ be a job before which nothing has to be done. (There is one, because one
 
 In the mirror the film runs backwards, and states become complements: some job is done in at *most* half of all states. Take one for which nothing has to wait.
 
-If one asks only that a list of sets is closed under "or", nobody knows whether some element must be in at least half of the sets.
+Now ask for less. Take a finite list of different sets that is closed under "or", and let at least one of them not be empty. Must some element be in at least half of the sets? Nobody knows.
 :::
 
 :::try votes

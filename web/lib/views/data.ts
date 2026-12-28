@@ -4,7 +4,7 @@ import { inquiries, plan } from "../inquiries";
 import type { PlanReading } from "../plan";
 import { plainText, plainTitle } from "../render";
 import { atomTexts, hasAtom, loadAtom, type Atom } from "../repo";
-import { familyTitle, subjectOf } from "../subjects";
+import { familyTitle, subjectOfFamily } from "../subjects";
 import { arcs, subjects as subjectPages, treatises, turns, type Treatise } from "../treatises";
 import { covers } from "./order";
 import type { ClothIn, Item, OrderIn, Tie, ViewName } from "./types";
@@ -101,7 +101,7 @@ function shelf() {
     subjects,
     ids,
     subject(id: string) {
-      const { key, title } = subjectOf(loadAtom(id)!.cluster);
+      const { key, title } = subjectOfFamily(loadAtom(id)!.cluster);
       const i = subjects.findIndex((s) => s.id === key);
       return i < 0 ? subjects.push({ id: key, title }) - 1 : i;
     },

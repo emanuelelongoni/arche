@@ -1,0 +1,79 @@
+id: geo.ripples.no-smooth.proof
+kind: proof
+cluster: geo-ripples
+status: draft
+title: Proof by the farthest point
+gist: At the farthest point from the origin the Gauss curvature is positive, but lengths as in the plane force it
+  to be zero.
+body: |-
+  *The idea*
+
+  The curvature can be computed twice. From outside, a closed surface is bent like a ball at its farthest point. From inside, where lengths are as in the plane, there is no curvature at all.
+
+  *The argument*
+
+  *Step 1.* Suppose that $F$ keeps lengths. Then $M=F(\mathbb R^2)$ is a closed surface to which [[geo.surfaces.compact]] applies. We have $M=F([0,1]^2)$, so $M$ is compact and not empty. As $g_F=I$, the vectors $F_u$ and $F_v$ are independent everywhere, and $F$ is a patch on each open set. Let $x\in\mathbb R^2$ and let $U$ be the open disc with centre $x$ and radius $\frac14$. As $F$ is without crossings, it gives a homeomorphism from the square ring onto $M$. The image of $U$ in the square ring is open, so $F(U)$ is open in $M$. Hence $F(x)$ has a neighbourhood in $M$ that is the image of the patch $F|_U$.
+
+  *Step 2.* At some point the Gauss curvature is positive. This is [[geo.surfaces.compact]], applied with the patches $F|_U$.
+
+  *Step 3.* At every point the Gauss curvature is $0$. For each patch $F|_U$ we have $E=G=1$ and $F=0$ in the notation of [[geo.surfaces.egregium]], and the formula there gives $K=0$, since all derivatives of $E$ and $G$ vanish.
+
+  Steps 2 and 3 contradict each other. So $F$ does not keep lengths. $\blacksquare$
+
+  *Remarks*
+
+  Step 3 differentiates $E$ and $G$, and behind the formula stand second derivatives of $F$. For a map that has only a continuous first derivative this computation cannot be carried out, and [[geo.ripples.flat-ring]] shows that the conclusion is then false.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references:
+- geo.ripples.flat-ring
+proves: geo.ripples.no-smooth
+requires:
+- atom: geo.surfaces.compact
+  capability: apply
+  reason: Find a point with positive Gauss curvature.
+- atom: geo.surfaces.egregium
+  capability: apply
+  reason: Compute the Gauss curvature from lengths alone.
+- atom: geo.ripples.ring-map
+  capability: apply
+  reason: See the ring as a closed surface made of patches.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The ring is a closed surface
+  output: $F(\mathbb R^2)$ is compact, not empty, and covered by open images of patches.
+- id: s2
+  title: From outside
+  output: At some point the Gauss curvature is positive.
+  after:
+  - s1
+- id: s3
+  title: From inside
+  output: At every point the Gauss curvature is $0$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $F$ has continuous partial derivatives up to the third order
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $F$ is without crossings
+  used_in:
+  - s1
+techniques:
+- atom: tech.compute-one-thing-in-two-ways
+  citation: The Gauss curvature at the farthest point is found once from the position in space and once from lengths
+    inside the surface.
+  distance: 1
+  span:
+  - s2
+  - s3

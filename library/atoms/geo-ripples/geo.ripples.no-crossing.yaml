@@ -1,0 +1,19 @@
+id: geo.ripples.no-crossing
+kind: statement
+cluster: geo-ripples
+status: draft
+title: Small changes make no crossings
+gist: If the derivative changes little compared with the least stretching, and the points move little, then a ring
+  without crossings gets none.
+body: |-
+  Let $F$ be a ring map without crossings, and let $m>0$ be a number with $|DF(x)w|\ge3m|w|$ for all $x,w\in\mathbb R^2$. Then there is $\nu>0$ such that every ring map $G$ with
+  $$\|DG(x)-DF(x)\|\le m\quad\text{and}\quad|G(x)-F(x)|\le\nu\quad\text{for all }x$$
+  is immersed and without crossings.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+requires:
+- atom: geo.ripples.ring-map
+  capability: read
+  reason: Know what it means that a ring has no crossings.

@@ -1,0 +1,82 @@
+id: geo.ripples.many-directions.proof
+kind: proof
+cluster: geo-ripples
+status: draft
+title: Proof by finitely many choices, glued
+gist: Near each matrix three whole vectors suffice. Compactness leaves finitely many triples, and smooth weights
+  glue the coefficients.
+body: |-
+  *The idea*
+
+  Near one matrix three vectors are enough, as [[geo.ripples.three-directions]] shows for the identity. Other matrices need other vectors, but by compactness only finitely many triples occur. Weights that change smoothly lead from one triple to the next. A little that is put aside at the beginning keeps all coefficients positive.
+
+  *The argument*
+
+  *Step 1.* For each positive definite $A$ there are $q_1,q_2,q_3\in\mathbb Z^2$, all different from $0$, for which the matrices $q_jq_j^{\mathsf T}$ are a basis of the space of symmetric $2\times2$ matrices and $A$ has positive coefficients in this basis. There is an invertible matrix $B$ with $A=BB^{\mathsf T}$: complete the square in $w^{\mathsf T}Aw$. With $p_1,p_2,p_3$ from [[geo.ripples.three-directions]]
+  $$A=B\,I\,B^{\mathsf T}=\tfrac34(Bp_1)(Bp_1)^{\mathsf T}+\tfrac18(Bp_2)(Bp_2)^{\mathsf T}+\tfrac18(Bp_3)(Bp_3)^{\mathsf T}.$$
+  The three matrices on the right are a basis, because $S\mapsto BSB^{\mathsf T}$ is an invertible linear map of the symmetric matrices. Now replace $Bp_j$ by vectors with rational entries that are near enough to them. The three matrices stay a basis, since a determinant that is not $0$ stays so, and the coefficients of $A$ change little, by Cramer's rule, so they stay positive. At last multiply the rational vectors by a common denominator $m$. This divides the coefficients by $m^2$.
+
+  *Step 2.* Finitely many triples suffice near $K$. For $A\in K$ let $V_A$ be the set of all symmetric matrices with positive coefficients in the basis that Step 1 gives for $A$. It is open and contains $A$. As $K$ is compact, there are $A_1,\ldots,A_m\in K$ with $K\subseteq V=V_{A_1}\cup\ldots\cup V_{A_m}$. Let $p_1,\ldots,p_n$ be all vectors of the $m$ triples, one after another, so that $n=3m$.
+
+  *Step 3.* On $V$ there are smooth functions $\mu_i\ge0$ with $A=\sum_i\mu_i(A)\,p_ip_i^{\mathsf T}$. By [[geo.manifolds.partition]] there are smooth functions $\psi_1,\ldots,\psi_m\ge0$ on $V$ with the sum $1$ for which the support of $\psi_k$ in $V$ lies in $V_{A_k}$. If $p_i$ belongs to the triple of $A_k$ and $c_i(A)$ is the coefficient of $A$ at $p_ip_i^{\mathsf T}$ in this basis, a linear function of $A$, let $\mu_i=\psi_kc_i$. This is smooth. It is not negative, since $c_i>0$ on $V_{A_k}$ and $\psi_k=0$ elsewhere. And the three terms of the $k$-th triple have the sum $\psi_k(A)A$.
+
+  *Step 4.* The coefficients can be made positive. Let $P=\sum_ip_ip_i^{\mathsf T}$. As $K$ is compact and $V$ open, there is $t>0$ with $A-tP\in V$ for all $A\in K$. Let $U$ be the open set of all symmetric $A$ with $A-tP\in V$, and let $\lambda_i(A)=t+\mu_i(A-tP)$. Then $\lambda_i\ge t>0$ is smooth on $U$, and
+  $$\sum_i\lambda_i(A)\,p_ip_i^{\mathsf T}=tP+(A-tP)=A.\ \blacksquare$$
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+proves: geo.ripples.many-directions
+requires:
+- atom: geo.ripples.three-directions
+  capability: apply
+  reason: Write the identity with three positive coefficients.
+- atom: geo.manifolds.partition
+  capability: apply
+  reason: Glue the coefficients with smooth weights.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One matrix
+  output: Each positive definite $A$ has positive coefficients in a basis of three matrices $q_jq_j^{\mathsf T}$
+    with $q_j\in\mathbb Z^2$.
+- id: s2
+  title: Finitely many triples
+  output: Finitely many of these triples suffice for a neighbourhood $V$ of $K$.
+  after:
+  - s1
+- id: s3
+  title: Glue
+  output: On $V$ there are smooth coefficients that are not negative.
+  after:
+  - s2
+- id: s4
+  title: Put a little aside
+  output: On a neighbourhood $U$ of $K$ there are smooth positive coefficients.
+  after:
+  - s3
+hypotheses:
+- hypothesis: The matrices in $K$ are positive definite
+  used_in:
+  - s1
+- hypothesis: $K$ is compact
+  used_in:
+  - s2
+  - s4
+techniques:
+- atom: tech.finitely-many-choices-suffice
+  citation: For each matrix three vectors are chosen that serve all matrices near it, and finitely many triples
+    cover $K$.
+  distance: 1
+  span:
+  - s1
+  - s2
+- atom: tech.split-the-one
+  citation: The weights $\psi_k$ have the sum $1$, and each is $0$ where its triple would give a negative coefficient.
+  distance: 2
+  span:
+  - s3

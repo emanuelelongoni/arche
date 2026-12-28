@@ -1,0 +1,133 @@
+id: geo.ripples.prescribed.proof
+kind: proof
+cluster: geo-ripples
+status: draft
+title: Proof by many small shares of what is missing
+gist: Give the ring a small share of what it lacks, again and again. The changes of the derivative form a geometric
+  series, so the ripples have a limit with a continuous derivative.
+body: |-
+  *The idea*
+
+  What the ring lacks is the matrix $D=h-g_{F_0}$. One set of ripples cannot supply it exactly, and it leaves a small error. So we do not try. In each step the ring gets a fixed share of what is still missing, and the error is so small that what is missing afterwards still has nearly the direction of $D$. After $k$ steps about $q^kD$ is missing, with a number $q<1$. Since the derivative changes by the *root* of what is added, its changes are at most of the size of $q^{k/2}$. They have a finite sum, and the derivatives converge.
+
+  If $q$ is near to $1$, every single step is small. That is what keeps the ring from crossing itself.
+
+  *The argument*
+
+  *Step 1.* The constants. The set $K$ of all matrices $D(x)$ is compact, since $D$ is continuous and has periods. By [[geo.ripples.many-directions]] there are $p_1,\ldots,p_n\in\mathbb Z^2$, an open set $U\supseteq K$ and smooth functions $\lambda_i:U\to(0,\infty)$ with $A=\sum_i\lambda_i(A)\,p_ip_i^{\mathsf T}$ for $A\in U$. Choose $\eta>0$ such that the compact set $K_\eta$ of all symmetric matrices with a distance at most $\eta$ from $K$ lies in $U$, and let
+  $$M=3\sum_i|p_i|\max_{A\in K_\eta}\sqrt{\lambda_i(A)}.$$
+  As $g_{F_0}$ is positive definite and has periods, there is $m>0$ with $w^{\mathsf T}g_{F_0}(x)w\ge16m^2|w|^2$ for all $x$ and $w$. Choose $q$ with $0<q<1$ and $M\sqrt{1-q}\le\frac m2$. For $k\ge0$ let
+  $$h_k=h-q^kD,\qquad\delta_k=\min\{(1-q)\,q^k\eta,\ 7m^2\}.$$
+  So $h_0=g_{F_0}$, and $h_k=g_{F_0}+(1-q^k)D$. Hence $w^{\mathsf T}h_kw\ge16m^2|w|^2$.
+
+  *Step 2.* One step. *Suppose that $F_k$ is a smooth ring map without crossings and that $\|g_{F_k}-h_k\|\le\delta_k$ everywhere. Then for every $\nu>0$ there is a smooth ring map $F_{k+1}$ without crossings with*
+  $$\|g_{F_{k+1}}-h_{k+1}\|\le\delta_{k+1},\qquad\|DF_{k+1}-DF_k\|\le m\,q^{k/2},\qquad|F_{k+1}-F_k|\le\nu.$$
+  We have $w^{\mathsf T}g_{F_k}w\ge16m^2|w|^2-7m^2|w|^2=9m^2|w|^2$, so $F_k$ is immersed, and $|DF_kw|\ge3m|w|$. What is to be added is
+  $$h_{k+1}-g_{F_k}=(1-q)q^kD+(h_k-g_{F_k})=(1-q)q^k\,(D+E),\qquad E=\frac{h_k-g_{F_k}}{(1-q)q^k}.$$
+  Here $\|E\|\le\eta$, so $D(x)+E(x)\in K_\eta$ for every $x$. The functions $\rho_i=(1-q)q^k\lambda_i(D+E)$ are smooth and positive, they have periods, and $\sum_i\rho_i\,p_ip_i^{\mathsf T}=h_{k+1}-g_{F_k}$. Apply [[geo.ripples.several-ripples]] to $F_k$ with an error $\varepsilon'$ that is at most $\delta_{k+1}$, $\frac m2q^{k/2}$, $\nu$ and the number that [[geo.ripples.no-crossing]] gives for $F_k$ and $m$. The derivative changes by at most
+  $$3\sum_i\sqrt{\rho_i}\,|p_i|+\varepsilon'\le\sqrt{1-q}\;q^{k/2}M+\tfrac m2q^{k/2}\le m\,q^{k/2}\le m.$$
+  So $F_{k+1}$ has no crossings by [[geo.ripples.no-crossing]], and the other bounds hold as well.
+
+  *Step 3.* The sequence. Begin with $F_0$, for which $g_{F_0}=h_0$. For each $k$ let $\nu_k$ be the number that [[geo.ripples.no-crossing]] gives for $F_k$ and $m$, and take $F_{k+1}$ from Step 2 with
+  $$|F_{k+1}-F_k|\le2^{-k-1}\min\{\varepsilon,\nu_0,\ldots,\nu_k\}.$$
+
+  *Step 4.* The limit. By [[ana.exchange.majorant]] the maps $F_k$ converge uniformly to a map $F$, since $\sum_k2^{-k-1}\varepsilon=\varepsilon$, and $|F-F_0|\le\varepsilon$. The derivatives $DF_k$ converge uniformly as well, since $\sum_km\,q^{k/2}$ is finite. By [[ana.exchange.derivative]], applied along segments in the two directions of the coordinates, $F$ has partial derivatives, and they are the limits of those of the $F_k$. As uniform limits of continuous functions they are continuous, so by [[ana.linearise.partials]] $F$ is continuously differentiable with $DF=\lim DF_k$. It is a ring map.
+
+  *Step 5.* The limit has the prescribed lengths. From $DF_k\to DF$ we get $g_{F_k}\to g_F$. On the other hand $\|g_{F_k}-h_k\|\le\delta_k\to0$ and $h_k\to h$. So $g_F=h$.
+
+  *Step 6.* The limit has no crossings. Choose $k$ so large that $\sum_{j\ge k}m\,q^{j/2}\le m$. Then $\|DF-DF_k\|\le m$. And
+  $$|F-F_k|\le\sum_{j\ge k}2^{-j-1}\nu_k\le\nu_k,$$
+  because $\nu_k$ is among the numbers of which the least was taken for each $j\ge k$. So [[geo.ripples.no-crossing]], applied to $F_k$, says that $F$ is without crossings. $\blacksquare$
+
+  *Remarks*
+
+  The second derivatives of the $F_k$ are not controlled. If $h=I$, the partial derivatives of the $F_k$ up to the third order cannot all converge uniformly, since the limit would then be a flat ring that [[geo.ripples.no-smooth]] forbids.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+proves: geo.ripples.prescribed
+requires:
+- atom: geo.ripples.several-ripples
+  capability: apply
+  reason: Add to the lengths what one step is to give.
+- atom: geo.ripples.many-directions
+  capability: apply
+  reason: Write what is missing as positive multiples of finitely many squares.
+- atom: geo.ripples.no-crossing
+  capability: apply
+  reason: Keep each map, and the limit, free of crossings.
+- atom: ana.exchange.majorant
+  capability: apply
+  reason: Get uniform convergence from a geometric series.
+- atom: ana.exchange.derivative
+  capability: apply
+  reason: Differentiate the limit.
+- atom: ana.linearise.partials
+  capability: apply
+  reason: Get the derivative from continuous partial derivatives.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The constants
+  output: $p_i$, $\lambda_i$, $\eta$, $M$, $m$ and $q$ are chosen, with $M\sqrt{1-q}\le\frac m2$.
+- id: s2
+  title: One step
+  output: From $F_k$ one gets $F_{k+1}$ without crossings, with $\|g_{F_{k+1}}-h_{k+1}\|\le\delta_{k+1}$ and $\|DF_{k+1}-DF_k\|\le
+    m\,q^{k/2}$.
+  after:
+  - s1
+- id: s3
+  title: The sequence
+  output: There is a sequence of such maps with $|F_{k+1}-F_k|\le2^{-k-1}\min\{\varepsilon,\nu_0,\ldots,\nu_k\}$.
+  after:
+  - s2
+- id: s4
+  title: The limit
+  output: The $F_k$ converge to a ring map $F$ with $DF=\lim DF_k$ and $|F-F_0|\le\varepsilon$.
+  after:
+  - s3
+- id: s5
+  title: Lengths
+  output: $g_F=h$.
+  after:
+  - s4
+- id: s6
+  title: Crossings
+  output: $F$ is without crossings.
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $h-g_{F_0}$ is positive definite everywhere
+  used_in:
+  - s1
+- hypothesis: $F_0$ is immersed
+  used_in:
+  - s1
+- hypothesis: $F_0$ is without crossings
+  used_in:
+  - s2
+  - s3
+- hypothesis: $F_0$ and $h$ are smooth
+  used_in:
+  - s2
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: No ring of the sequence has the right lengths. Their errors tend to zero, and the limit has them exactly.
+  distance: 1
+  span:
+  - s2
+  - s5
+- atom: tech.prove-it-with-room
+  citation: Each step supplies only the share $1-q$ of what is missing. What is left over is large compared with
+    the error, so the coefficients stay positive.
+  distance: 2
+  span:
+  - s2

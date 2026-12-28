@@ -1,0 +1,66 @@
+id: geo.ripples.no-crossing.proof
+kind: proof
+cluster: geo-ripples
+status: draft
+title: Proof by near and far points
+gist: Near points are kept apart by the derivative, and far points by the distance that they had before.
+body: |-
+  *The idea*
+
+  Two points of the ring can come together in two ways. If they are neighbours on the square, then the map would have to be nearly constant between them, and the derivative forbids it. If they are far apart on the square, then they had a certain distance in space, and a small movement cannot use it up.
+
+  *The argument*
+
+  *Step 1.* Near points. As $DF$ is continuous and has periods, it is uniformly continuous by [[top.compact.heine-cantor]]. So there is $\delta>0$ with $\|DF(x)-DF(y)\|\le m$ for $|x-y|\le\delta$. Let $G$ be as in the statement and $0<|x-y|\le\delta$. The function
+  $$f(t)=G(x+t(y-x))-t\,DF(x)(y-x),\qquad0\le t\le1,$$
+  has the derivative $\bigl(DG(x+t(y-x))-DF(x)\bigr)(y-x)$, whose length is at most $2m|y-x|$. By [[ana.deriv.mean-inequality]] $|f(1)-f(0)|\le2m|y-x|$. Hence
+  $$|G(y)-G(x)|\ge|DF(x)(y-x)|-2m|y-x|\ge m|y-x|>0.$$
+
+  *Step 2.* Far points. Let $Q$ be the set of all $(x,y)$ with $x\in[0,1]^2$, $|x-y|\le2$, and $|x-y-z|\ge\delta$ for all $z\in\mathbb Z^2$. If $Q$ is empty, let $\nu=1$. Otherwise $Q$ is compact, and $|F(x)-F(y)|$ is continuous and never $0$ on $Q$, because $F$ has no crossings. So it has a least value $\kappa>0$ there, and we let $\nu=\frac\kappa3$. For $(x,y)\in Q$ we get $|G(x)-G(y)|\ge\kappa-2\nu>0$.
+
+  *Step 3.* $G$ is immersed and without crossings. We have $|DG(x)w|\ge3m|w|-m|w|>0$ for $w\ne0$. Let $x-y\notin\mathbb Z^2$. Shifts of $x$ and $y$ by elements of $\mathbb Z^2$ change neither $G(x)$ nor $G(y)$. So we may suppose that $x\in[0,1]^2$ and that $y$ is a nearest point to $x$ among all its shifts. Then $0<|x-y|\le\frac1{\sqrt2}$, and $|x-y-z|\ge|x-y|$ for all $z\in\mathbb Z^2$. If $|x-y|\le\delta$, then $G(x)\ne G(y)$ by Step 1. Otherwise $(x,y)\in Q$, and $G(x)\ne G(y)$ by Step 2. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+proves: geo.ripples.no-crossing
+requires:
+- atom: top.compact.heine-cantor
+  capability: apply
+  reason: Find one distance on which the derivative changes little everywhere.
+- atom: ana.deriv.mean-inequality
+  capability: apply
+  reason: Bound how far the map departs from its linear part between near points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Near points
+  output: There is $\delta>0$ with $G(x)\ne G(y)$ for $0<|x-y|\le\delta$.
+- id: s2
+  title: Far points
+  output: There is $\nu>0$ with $G(x)\ne G(y)$ for all pairs that are at least $\delta$ apart on the ring.
+  after:
+  - s1
+- id: s3
+  title: All points
+  output: $G$ is immersed and without crossings.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $F$ is without crossings
+  used_in:
+  - s2
+- hypothesis: $|DF(x)w|\ge3m|w|$
+  used_in:
+  - s1
+  - s3
+- hypothesis: $F$ has periods
+  used_in:
+  - s1
+  - s2
+  - s3

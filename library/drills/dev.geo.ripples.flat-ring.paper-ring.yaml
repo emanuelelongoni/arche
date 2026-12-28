@@ -1,0 +1,116 @@
+owner: dev.geo.ripples.flat-ring.paper-ring
+piles:
+- name: swing
+  title: What becomes small, and what does not
+  show: 2
+  place: before "Ripples on a tyre"
+  note: '*Two things that look alike.* A curve can be near to another one at every moment and still run in quite different directions. Ask each time whether something is said about the points or about the velocity.'
+  items:
+  - id: dev.geo.ripples.flat-ring.paper-ring/ten-times-as-many
+    marks: {purpose: swing-does-not-shrink, capability: explain, about: [geo.ripples.longer-curve], needs: [], world: plane, load: 2, belief: Finer ripples have smaller slopes.}
+    form: choice
+    question: A circular wire is made twice as long by equal ripples, once with $20$ of them and once with $200$. In both cases the velocity has twice the old length and swings by $\alpha \cos 2\pi s$ about the old direction, with a mean that is the old velocity. How do the two greatest angles between the old and the new direction compare?
+    options:
+    - With $200$ ripples the angle is about ten times as small.
+    - With $200$ ripples the angle is about a hundred times as small.
+    - The two angles are the same.
+    - With $200$ ripples the angle is about ten times as large.
+    answer: 2
+    notes:
+    - This is so for the distances from the circle, not for the angle.
+    - ''
+    - ''
+    - The direction swings ten times as often, but not farther.
+    explanation: The width $\alpha$ of the swing is fixed by the condition that the mean of $\cos(\alpha \cos 2\pi s)$ is $\frac12$. The number of ripples does not occur in it. Only the distance from the circle becomes ten times as small.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.geo.ripples.flat-ring.paper-ring/lengths-of-near-curves
+    marks: {purpose: near-points-are-not-near-lengths, capability: explain, about: [geo.ripples.longer-curve], needs: [], world: plane, load: 2, belief: Curves that converge uniformly have converging lengths.}
+    form: fault
+    question: Let $\gamma_n$ and $\gamma$ be curves $[0, 1] \to \mathbb R^2$ with continuous derivatives, and let $\gamma_n \to \gamma$ uniformly. Somebody claims that the lengths converge. Which is the first line that does not follow?
+    lines:
+    - The greatest distance between $\gamma_n(t)$ and $\gamma(t)$ for $0 \le t \le 1$ tends to $0$.
+    - So the greatest value of $|\gamma_n'(t) - \gamma'(t)|$ for $0 \le t \le 1$ tends to $0$.
+    - The length of $\gamma_n$ is $\int_0^1 |\gamma_n'(t)|\,dt$, and it differs from the length of $\gamma$ by at most $\int_0^1 |\gamma_n'(t) - \gamma'(t)|\,dt$.
+    - So the length of $\gamma_n$ tends to the length of $\gamma$.
+    answer: 1
+    explanation: The first line is what uniform convergence means. It says nothing about the derivatives. Rippled circles come as near to a circle as one likes and can still be twice as long, so their velocities do not tend to that of the circle.
+    lean:
+      scope: To be written.
+      status: open
+- name: missing
+  title: Write what is missing as ripples
+  show: 2
+  place: before "Never quite enough"
+  note: '*Three numbers, three squares.* The coefficients say how strong each set of ripples must be. They only make sense if all of them are positive, and the crests only close up on the ring for some directions.'
+  items:
+  - id: dev.geo.ripples.flat-ring.paper-ring/three-strengths
+    marks: {purpose: coefficients-of-squares, capability: apply, about: [geo.ripples.three-directions], needs: [], world: plane, load: 2}
+    form: numbers
+    question: 'Write $10\,x^2 + 8\,xy + 16\,y^2 = \lambda\,x^2 + \mu\,(x + 2y)^2 + \nu\,(x - 2y)^2$ for all real $x$ and $y$. What are $\lambda$, $\mu$ and $\nu$?'
+    rows:
+    - $\lambda$
+    - $\mu$
+    - $\nu$
+    answer:
+    - 6
+    - 3
+    - 1
+    explanation: 'Compare the coefficients. For $xy$ this gives $4\mu - 4\nu = 8$, and for $y^2$ it gives $4\mu + 4\nu = 16$. So $\mu = 3$ and $\nu = 1$. For $x^2$ we need $\lambda + \mu + \nu = 10$, so $\lambda = 6$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.geo.ripples.flat-ring.paper-ring/that-does-not-fit
+    marks: {purpose: ripples-must-close-up, capability: recognise, about: [geo.ripples.ripple], needs: [], world: ring, load: 2}
+    form: choice
+    question: 'On the square $[0, 1]^2$ with glued opposite sides ripples have at the point $x$ the phase $N\,p \cdot x$, with a whole number $N \ge 1$. They fit together at the sides if the phases of glued points always differ by whole numbers. For which $p$ do they fit for no $N$ at all?'
+    options:
+    - $p = (3, -1)$
+    - $p = (0, 1)$
+    - $p = (1, \sqrt 2)$
+    - $p = (\frac12, \frac13)$
+    answer: 2
+    notes:
+    - ''
+    - These ripples follow one another around the tube only, and they fit.
+    - ''
+    - They fit if $N$ is a multiple of $6$.
+    explanation: Glued points differ by $(1, 0)$ or $(0, 1)$ or sums of these, so $N p_1$ and $N p_2$ must be whole numbers. For $p = (1, \sqrt 2)$ this would make $\sqrt 2$ a fraction.
+    lean:
+      scope: To be written.
+      status: open
+- name: rounds
+  title: Round after round
+  show: 2
+  place: before "Why it does not cross itself"
+  note: '*Count the roots.* The amounts and the changes of the derivative fall at different paces. And keep apart what the limit has from what each ring on the way has.'
+  items:
+  - id: dev.geo.ripples.flat-ring.paper-ring/a-quarter-is-left
+    marks: {purpose: the-root-of-the-share, capability: apply, about: [geo.ripples.prescribed], needs: [], world: ring, load: 2}
+    form: choice
+    question: What is added to the squares of the lengths in round $k$ is at most $c\,q^k$, with a constant $c > 0$ and $q = \frac14$. The change of the derivative in this round is bounded by a constant times the root of what is added. By which factor does this bound fall from one round to the next?
+    options:
+    - $\frac1{16}$
+    - $\frac14$
+    - $\frac12$
+    - It does not fall.
+    answer: 2
+    explanation: The root of $c\,q^k$ is $\sqrt c\,(\sqrt q)^k$, and $\sqrt{\frac14} = \frac12$. So the bounds are again a geometric series, and their sum is finite.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.geo.ripples.flat-ring.paper-ring/what-it-cannot-have
+    marks: {purpose: one-derivative-and-not-three, capability: recognise, about: [geo.ripples.flat-ring, geo.ripples.no-smooth], needs: [], world: ring, load: 2, belief: A surface with a tangent plane everywhere is smooth.}
+    form: choice
+    question: A ring in space without crossings lies in a ball of radius $\frac1{100}$. It is given by a map $F$ of the square with side $1$ and glued sides that has a continuous derivative and keeps the lengths of all continuously differentiable curves. Which of these statements about it is false?
+    options:
+    - At every point of the ring there is a tangent plane.
+    - The partial derivatives $F_u$ and $F_v$ have the length $1$ everywhere.
+    - A straight line across the square, parallel to a side, becomes a closed curve of length $1$.
+    - $F$ has continuous partial derivatives of the second and third order.
+    answer: 3
+    explanation: The first three follow from the fact that $F$ keeps lengths, because then $F_u$ and $F_v$ are orthogonal vectors of length $1$. If $F$ had continuous partial derivatives up to the third order, the surface would have positive Gauss curvature at a farthest point, but lengths as on a flat sheet give the curvature $0$.
+    lean:
+      scope: To be written.
+      status: open

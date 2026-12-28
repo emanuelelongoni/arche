@@ -1,0 +1,25 @@
+id: geo.ripples.ripple
+kind: statement
+cluster: geo-ripples
+status: draft
+title: One set of ripples on a ring
+gist: Ripples across one direction of the square add a chosen amount to the squares of lengths in this direction,
+  and to nothing else, up to an error as small as one likes.
+body: |-
+  Let $F$ be a smooth immersed ring map. Let $p\in\mathbb Z^2$ be a column vector with $p\ne0$, and let $\rho:\mathbb R^2\to\mathbb R$ be smooth with $\rho(x)>0$ and $\rho(x+z)=\rho(x)$ for all $x\in\mathbb R^2$ and $z\in\mathbb Z^2$. For every $\varepsilon>0$ there is a smooth immersed ring map $\tilde F$ such that at every point $x$
+
+  (a) $|\tilde F(x)-F(x)|\le\varepsilon$,
+
+  (b) $\|g_{\tilde F}(x)-g_F(x)-\rho(x)\,pp^{\mathsf T}\|\le\varepsilon$, and
+
+  (c) $\|D\tilde F(x)-DF(x)\|\le3\,\sqrt{\rho(x)}\,|p|+\varepsilon$.
+
+  Here $w^{\mathsf T}(pp^{\mathsf T})w=(p\cdot w)^2$. So up to $\varepsilon|w|^2$ the square of the length of the image of $w$ grows by $\rho(x)(p\cdot w)^2$.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+requires:
+- atom: geo.ripples.ring-map
+  capability: read
+  reason: Know ring maps and their matrix of lengths.

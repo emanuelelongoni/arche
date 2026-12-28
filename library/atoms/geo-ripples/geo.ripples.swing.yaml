@@ -1,0 +1,24 @@
+id: geo.ripples.swing
+kind: statement
+cluster: geo-ripples
+status: draft
+title: How far a direction must swing
+gist: A direction that swings evenly to both sides loses part of its mean length, and for each loss there is exactly
+  one width of the swing.
+body: |-
+  For real $\alpha$ let $C(\alpha)=\int_0^1\cos(\alpha\cos2\pi s)\,ds$.
+
+  (a) $C$ has derivatives of all orders. It is strictly decreasing on $[0,\pi]$, with $C(0)=1$ and $C(\pi)<0$.
+
+  (b) For each $r>1$ there is exactly one $\alpha\in(0,\pi)$ with $C(\alpha)=\frac1r$. Call it $A(r)$. The function $A:(1,\infty)\to(0,\pi)$ has derivatives of all orders.
+
+  (c) For $r>1$ and $\theta(s)=A(r)\cos2\pi s$ we have
+  $$\int_0^1r\,e^{i\theta(s)}\,ds=1\qquad\text{and}\qquad|r\,e^{i\theta(s)}-1|^2\le6\,(r^2-1)\ \text{ for all }s.$$
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.riemann
+  capability: read
+  reason: The mean over one swing is an integral.

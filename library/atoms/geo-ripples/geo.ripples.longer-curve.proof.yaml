@@ -1,0 +1,60 @@
+id: geo.ripples.longer-curve.proof
+kind: proof
+cluster: geo-ripples
+status: draft
+title: Proof by a direction that swings
+gist: Turn the velocity to both sides by an angle for which its mean is the old velocity, and let it swing very
+  fast.
+body: |-
+  *The idea*
+
+  Instead of the curve we choose its velocity. It gets the wanted length $\sigma$, and its direction swings to both sides of the old direction. The width of the swing is chosen so that the mean over one swing is the old velocity. If the velocity swings $N$ times while $t$ grows by $1$, the new curve departs from the old one only within one swing, so by an amount of the order $\frac1N$.
+
+  *The argument*
+
+  *Step 1.* The swing. Let $r(t)=\frac{\sigma(t)}{|\gamma'(t)|}>1$ and, with $A$ from [[geo.ripples.swing]],
+  $$\theta(t,s)=A(r(t))\cos2\pi s,\qquad\Phi(t,s)=\int_0^s\bigl(r(t)\,e^{i\theta(t,y)}-1\bigr)\,dy.$$
+  Then $\Phi$ is smooth and has the period $1$ in $t$. It has the period $1$ in $s$ as well, because the function under the integral has this period and its mean over one period is $0$.
+
+  *Step 2.* The new curve. For a whole number $N\ge1$ let $\tilde\gamma(t)=\gamma(t)+\frac1N\Phi(t,Nt)\,\gamma'(t)$. It is smooth and has the period $1$. The product rule and the chain rule give
+  $$\tilde\gamma'(t)=r(t)\,e^{i\theta(t,Nt)}\,\gamma'(t)+\frac1NR_N(t),\qquad R_N(t)=\partial_t\Phi(t,Nt)\,\gamma'(t)+\Phi(t,Nt)\,\gamma''(t).$$
+
+  *Step 3.* The bounds hold for large $N$. The functions $\Phi\gamma'$ and $\partial_t\Phi\,\gamma'+\Phi\gamma''$ of $(t,s)$ are continuous with the period $1$ in both variables, so they are bounded by a number $B$. Take $N\ge\frac B\varepsilon$. Then $|\tilde\gamma-\gamma|\le\varepsilon$ and $\frac1N|R_N|\le\varepsilon$. The first term of $\tilde\gamma'$ has the length $r|\gamma'|=\sigma$, so (b) holds. By [[geo.ripples.swing]] it differs from $\gamma'$ by at most
+  $$\sqrt6\,\sqrt{r^2-1}\,|\gamma'|=\sqrt6\,\sqrt{\sigma^2-|\gamma'|^2},$$
+  so (c) holds. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+proves: geo.ripples.longer-curve
+requires:
+- atom: geo.ripples.swing
+  capability: apply
+  reason: Take the width of the swing for which the mean velocity is the old one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The swing
+  output: $\Phi$ is smooth and has the period $1$ in both variables.
+- id: s2
+  title: The new curve
+  output: $\tilde\gamma'$ is the turned velocity, up to an error of the order $\frac1N$.
+  after:
+  - s1
+- id: s3
+  title: Many ripples
+  output: For large $N$ the bounds (a), (b) and (c) hold.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\sigma>|\gamma'|$ everywhere
+  used_in:
+  - s1
+  note: With equality somewhere the width $A(r)$ would not be a smooth function there.
+- hypothesis: $\gamma'(t)\ne0$
+  used_in:
+  - s1

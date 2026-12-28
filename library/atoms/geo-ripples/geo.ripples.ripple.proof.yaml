@@ -1,0 +1,118 @@
+id: geo.ripples.ripple.proof
+kind: proof
+cluster: geo-ripples
+status: draft
+title: Proof by a direction that swings between tangent and normal
+gist: Let one tangent vector swing towards the normal and back, with the mean unchanged, and count the swings along
+  the chosen direction.
+body: |-
+  *The idea*
+
+  On a curve the velocity swung to the left and to the right, as in [[geo.ripples.longer-curve]]. On a surface it swings up and down, in the plane spanned by the normal and by one tangent direction. This direction is the one that stands at right angles, on the surface in space, to the lines on which $p\cdot x$ is constant. Vectors along these lines are not touched.
+
+  *The argument*
+
+  *Step 1.* Two vectors at each point. Write $g=g_F$, $\xi=g^{-1}p$ and $T=DF\,\xi$. For $w\in\mathbb R^2$
+  $$\langle DF\,w,T\rangle=w^{\mathsf T}g\,g^{-1}p=p\cdot w,\qquad|T|^2=p\cdot\xi=p^{\mathsf T}g^{-1}p>0.$$
+  Let $n=\frac{F_u\times F_v}{|F_u\times F_v|}$, and put $\tau=\frac T{|T|^2}$ and $\nu=\frac n{|T|}$. Both vectors have the length $\frac1{|T|}$, they are orthogonal to each other, and
+  $$\langle DF\,w,\tau\rangle=\frac{p\cdot w}{|T|^2},\qquad\langle DF\,w,\nu\rangle=0.$$
+  All these functions are smooth and take the same values at $x$ and $x+z$ for $z\in\mathbb Z^2$.
+
+  *Step 2.* The swing. Let $r=\sqrt{1+\rho|T|^2}>1$, and with $A$ from [[geo.ripples.swing]] let
+  $$\theta(x,s)=A(r(x))\cos2\pi s,\qquad\Phi(x,s)=\int_0^s\bigl(r(x)\,e^{i\theta(x,y)}-1\bigr)\,dy.$$
+  $\Phi$ is smooth. It has the period $1$ in $s$, since the mean of the function under the integral over one period is $0$. And $\Phi(x+z,s)=\Phi(x,s)$ for $z\in\mathbb Z^2$.
+
+  *Step 3.* The new map. For a whole number $N\ge1$ let
+  $$\tilde F(x)=F(x)+\frac1N\Bigl(\operatorname{Re}\Phi(x,N\,p\cdot x)\,\tau(x)+\operatorname{Im}\Phi(x,N\,p\cdot x)\,\nu(x)\Bigr).$$
+  This is a smooth ring map: if $x$ is replaced by $x+z$, then $N\,p\cdot x$ grows by the whole number $N\,p\cdot z$, and nothing changes. The derivative with respect to $s$ brings a factor $N\,p\cdot w$, which cancels $\frac1N$. So with $\theta=\theta(x,N\,p\cdot x)$
+  $$D\tilde F(x)w=L(x)w+\frac1NR_N(x)w,\qquad L(x)w=DF(x)w+(p\cdot w)\bigl((r\cos\theta-1)\,\tau+r\sin\theta\,\nu\bigr),$$
+  where $R_N(x)w$ is the derivative of $\operatorname{Re}\Phi(x,s)\,\tau(x)+\operatorname{Im}\Phi(x,s)\,\nu(x)$ with respect to $x$ in the direction $w$, taken at $s=N\,p\cdot x$.
+
+  *Step 4.* The main part $L$ has the right lengths. By the formulas of Step 1
+  $$|Lw|^2=|DF\,w|^2+\frac{(p\cdot w)^2}{|T|^2}\Bigl(2(r\cos\theta-1)+(r\cos\theta-1)^2+r^2\sin^2\theta\Bigr).$$
+  The large bracket is $r^2-1=\rho|T|^2$. So $|Lw|^2=|DF\,w|^2+\rho\,(p\cdot w)^2$, that is, $L^{\mathsf T}L=g_F+\rho\,pp^{\mathsf T}$, for every value of $\theta$.
+
+  *Step 5.* The main part is near to $DF$. By [[geo.ripples.swing]]
+  $$|Lw-DF\,w|=\frac{|p\cdot w|}{|T|}\,|r\,e^{i\theta}-1|\le\frac{|p\cdot w|}{|T|}\sqrt6\,\sqrt{r^2-1}=\sqrt6\,\sqrt\rho\,|p\cdot w|.$$
+  So $\|L-DF\|\le\sqrt6\,\sqrt\rho\,|p|\le3\sqrt\rho\,|p|$.
+
+  *Step 6.* For large $N$ all is as claimed. The functions $\Phi\tau$, $\Phi\nu$ and their derivatives with respect to $x$ are continuous and have the period $1$ in both coordinates of $x$ and in $s$, so they are bounded. Hence $|\tilde F-F|$ and $\|D\tilde F-L\|$ are at most $\frac BN$ with a number $B$ that does not depend on $x$ or $N$. As $L$ is bounded too, $\|g_{\tilde F}-L^{\mathsf T}L\|\le\frac{B'}N$ with another such number $B'$. So (a), (b) and (c) hold for large $N$. The matrix $g_F(x)$ is positive definite and continuous with periods, so there is $\mu>0$ with $w^{\mathsf T}g_F(x)w\ge\mu|w|^2$ for all $x$ and $w$. If moreover $\frac{B'}N<\mu$, then $g_{\tilde F}(x)$ is positive definite for all $x$, and $\tilde F$ is immersed. $\blacksquare$
+
+  *Remarks*
+
+  The term $\frac1N R_N$ contains second derivatives of $F$. So each set of ripples uses up derivatives of the map before it, and this is why the lemma speaks of smooth maps.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+proves: geo.ripples.ripple
+requires:
+- atom: geo.ripples.swing
+  capability: apply
+  reason: Take the width of the swing for which the mean is unchanged, and bound the jump.
+- atom: geo.ripples.longer-curve
+  capability: read
+  reason: See the same construction first for a curve in the plane.
+- atom: geo.ripples.ring-map
+  capability: apply
+  reason: Compute the matrix of lengths of the new map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Two vectors at each point
+  output: $\tau$ and $\nu$ have the same length, are orthogonal, and $\langle DF\,w,\tau\rangle=\frac{p\cdot w}{|T|^2}$,
+    $\langle DF\,w,\nu\rangle=0$.
+- id: s2
+  title: The swing
+  output: $\Phi$ is smooth and has the period $1$ in each variable.
+  after:
+  - s1
+- id: s3
+  title: The new map
+  output: $\tilde F$ is a smooth ring map with $D\tilde F=L+\frac1NR_N$.
+  after:
+  - s2
+- id: s4
+  title: Lengths
+  output: $L^{\mathsf T}L=g_F+\rho\,pp^{\mathsf T}$.
+  after:
+  - s3
+- id: s5
+  title: The jump
+  output: $\|L-DF\|\le3\sqrt\rho\,|p|$.
+  after:
+  - s3
+- id: s6
+  title: Many ripples
+  output: For large $N$ (a), (b) and (c) hold, and $\tilde F$ is immersed.
+  after:
+  - s4
+  - s5
+hypotheses:
+- hypothesis: $F$ is immersed
+  used_in:
+  - s1
+  - s6
+- hypothesis: $F$ is smooth
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s6
+- hypothesis: $p\in\mathbb Z^2$
+  used_in:
+  - s3
+  note: Whole numbers are needed so that the ripples fit together at the sides of the square.
+- hypothesis: $p\ne0$
+  used_in:
+  - s1
+- hypothesis: $\rho>0$
+  used_in:
+  - s2
+  note: Then $r>1$, where $A$ is smooth.

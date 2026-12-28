@@ -1,0 +1,42 @@
+id: geo.ripples.three-directions.proof
+kind: proof
+cluster: geo-ripples
+status: draft
+title: Proof by comparing entries
+gist: Three entries give three equations, and near the identity the solutions stay positive.
+body: |-
+  *The argument*
+
+  *Step 1.* There is exactly one solution, the one given. The three matrices are $\begin{pmatrix}1&0\\0&0\end{pmatrix}$, $\begin{pmatrix}1&2\\2&4\end{pmatrix}$ and $\begin{pmatrix}1&-2\\-2&4\end{pmatrix}$. So the equation says
+  $$\lambda_1+\lambda_2+\lambda_3=a,\qquad2(\lambda_2-\lambda_3)=b,\qquad4(\lambda_2+\lambda_3)=d.$$
+  The last two equations give $\lambda_2$ and $\lambda_3$, and then the first one gives $\lambda_1$.
+
+  *Step 2.* The coefficients are positive near $I$. If $|a-1|$, $|b|$ and $|d-1|$ are at most $\frac14$, then $\lambda_1\ge\frac34-\frac5{16}>0$, and $\lambda_2$ and $\lambda_3$ are at least $\frac3{32}-\frac1{16}>0$. $\blacksquare$
+
+  *Remarks*
+
+  With $\binom10$, $\binom01$ and $\binom11$ the identity would get the coefficients $1,1,0$. Then matrices as near to $I$ as one likes would need a negative coefficient, and ripples cannot take length away.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+proves: geo.ripples.three-directions
+requires: []
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Compare entries
+  output: There is exactly one solution, the one given.
+- id: s2
+  title: Near the identity
+  output: The coefficients are positive if $|a-1|$, $|b|$ and $|d-1|$ are at most $\frac14$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $|a-1|$, $|b|$ and $|d-1|$ are at most $\frac14$
+  used_in:
+  - s2

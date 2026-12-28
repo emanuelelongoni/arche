@@ -1,0 +1,53 @@
+id: x.geo.ripples.twice-as-long.solution
+kind: solution
+cluster: geo-ripples
+status: draft
+title: Compare the cosine with two parabolas
+gist: The mean of the cosine must be one half, and two parabolas enclose the cosine.
+body: |-
+  *The answer*
+
+  (a) $r=2$ and $\int_0^1\cos(\alpha\cos2\pi s)\,ds=\frac12$.
+
+  (b) The first inequality comes from $1-\cos x\le\frac{x^2}2$, the second one from $1-\cos x\ge\frac{2x^2}{\pi^2}$ for $|x|\le\pi$.
+
+  *The argument*
+
+  *Step 1.* Part (a). The speed of $\gamma$ is $|\gamma'|=\frac12$, and the wanted speed is $1$, so $r=2$. The mean of $r\,e^{i\theta}$ over one swing must be $1$, and by [[geo.ripples.swing]] this says that $\int_0^1\cos(\alpha\cos2\pi s)\,ds=\frac1r=\frac12$.
+
+  *Step 2.* Part (b). Put $x=\alpha\cos2\pi s$ into the two inequalities and integrate over $s$. As $\int_0^1\cos^2(2\pi s)\,ds=\frac12$,
+  $$\frac{\alpha^2}{\pi^2}\le1-\frac12\le\frac{\alpha^2}4.$$
+  So $\alpha^2\le\frac{\pi^2}2$ and $\alpha^2\ge2$. An angle of $\sqrt2$ is $81.0\ldots$ degrees. The second inequality for the cosine holds because $1-\cos x=2\sin^2\frac x2$ and $\sin\frac x2\ge\frac x\pi$ for $0\le x\le\pi$, as the sine is concave on $[0,\frac\pi2]$. $\blacksquare$
+
+  *Remarks*
+
+  A computer gives $\alpha=1.5211\ldots$, about $87.2^\circ$.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+solves: x.geo.ripples.twice-as-long
+requires:
+- atom: geo.ripples.swing
+  capability: apply
+  reason: Write the condition for the width of the swing.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The condition
+  output: $r=2$ and the mean of $\cos(\alpha\cos2\pi s)$ is $\frac12$.
+- id: s2
+  title: Two parabolas
+  output: $\sqrt2\le\alpha\le\frac\pi{\sqrt2}$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $0<\alpha<\pi$
+  used_in:
+  - s2

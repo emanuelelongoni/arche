@@ -1,0 +1,23 @@
+id: geo.ripples.longer-curve
+kind: statement
+cluster: geo-ripples
+status: draft
+title: Ripples make a curve longer
+gist: A closed curve can be made longer by any amount without moving any point far, and its direction changes little
+  if the gain in length is small.
+body: |-
+  Let $\gamma:\mathbb R\to\mathbb C$ be smooth with $\gamma(t+1)=\gamma(t)$ and $\gamma'(t)\ne0$ for all $t$. Let $\sigma:\mathbb R\to\mathbb R$ be smooth with $\sigma(t+1)=\sigma(t)$ and $\sigma(t)>|\gamma'(t)|$ for all $t$. For every $\varepsilon>0$ there is a smooth $\tilde\gamma:\mathbb R\to\mathbb C$ with $\tilde\gamma(t+1)=\tilde\gamma(t)$ such that for all $t$
+
+  (a) $|\tilde\gamma(t)-\gamma(t)|\le\varepsilon$,
+
+  (b) $\bigl||\tilde\gamma'(t)|-\sigma(t)\bigr|\le\varepsilon$, and
+
+  (c) $|\tilde\gamma'(t)-\gamma'(t)|\le\sqrt6\,\sqrt{\sigma(t)^2-|\gamma'(t)|^2}+\varepsilon$.
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.total-derivative
+  capability: read
+  reason: The velocity of a curve in the plane is its derivative.

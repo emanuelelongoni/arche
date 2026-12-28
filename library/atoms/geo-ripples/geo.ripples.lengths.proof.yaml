@@ -1,0 +1,55 @@
+id: geo.ripples.lengths.proof
+kind: proof
+cluster: geo-ripples
+status: draft
+title: Proof by short straight pieces
+gist: The chain rule gives one direction, and shorter and shorter segments give the other.
+body: |-
+  *The idea*
+
+  A curve tests the matrix only in the directions in which it runs. Short straight segments run in one direction and stay near one point.
+
+  *The argument*
+
+  *Step 1.* If (a) holds, then (b) holds. By the chain rule $(F\circ c)'(t)=DF(c(t))\,c'(t)$, and the square of the length of this vector is $c'(t)^{\mathsf T}g_F(c(t))\,c'(t)$. Take roots and integrate.
+
+  *Step 2.* If (b) holds, then (a) holds. Let $x,w\in\mathbb R^2$ and $c(t)=x+tw$. For every $s>0$ the length of $F\circ c$ on $[0,s]$ is
+  $$\int_0^s\sqrt{w^{\mathsf T}g_F(x+tw)w}\,dt=\int_0^s\sqrt{w^{\mathsf T}h(x+tw)w}\,dt.$$
+  Both functions under the integral are continuous. Divide by $s$ and let $s\to0$. Then $w^{\mathsf T}g_F(x)w=w^{\mathsf T}h(x)w$. This holds for all $w$, and a symmetric matrix $A$ is known from the numbers $w^{\mathsf T}Aw$: they give the entries on the diagonal for $w=e_1$ and $w=e_2$, and the remaining entry from $w=e_1+e_2$.
+
+  The last sentence of the statement is the case $h=I$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/q-flat-ring.md
+  original: true
+references: []
+proves: geo.ripples.lengths
+requires:
+- atom: geo.ripples.ring-map
+  capability: apply
+  reason: Write the length of a velocity with the matrix of lengths.
+- atom: ana.contract.total-derivative
+  capability: apply
+  reason: Use the chain rule along a curve.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: From the matrix to the curves
+  output: If (a) holds, then (b) holds.
+- id: s2
+  title: From the curves to the matrix
+  output: If (b) holds, then (a) holds.
+hypotheses:
+- hypothesis: $h$ is continuous
+  used_in:
+  - s2
+- hypothesis: $F$ has a continuous derivative
+  used_in:
+  - s1
+  - s2
+- hypothesis: $h$ is positive definite
+  used_in: []
+  note: It is not needed. Semidefinite matrices would do.

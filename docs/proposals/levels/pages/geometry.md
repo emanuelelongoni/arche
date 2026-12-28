@@ -832,6 +832,37 @@ Almost everything. The record of the steering wheel gives back the whole road, u
 4. **What does the total curvature know?** 4 atoms.
    - *Needs, traced:* [How often does a map cover a sphere?](topology.md#degree) · [What does a walk round a field know about its inside?](analysis.md#flux) · [How is bending measured?](#inside-surface)
 
+<a id="rippled"></a>
+
+### What can a surface do that has only a tangent plane?
+
+Almost everything that lengths allow. A smooth closed surface is bent somewhere like a ball, and lengths inside it know this. If only the first derivative has to be continuous, then every ring that is too short can be given exactly the prescribed lengths, by ripples upon ripples, and it need hardly move. So a flat sheet becomes a ring in a ball as small as one likes.
+
+*What belongs here.* A reading belongs if it is about maps with one continuous derivative whose lengths are prescribed. What lengths say about a smooth surface belongs to *How can someone inside a surface know that it is curved?*
+
+1. **Can a flat sheet be a ring?** **Exists:** `dev.geo.ripples.flat-ring.paper-ring`. 7 atoms.
+   - *Answer:* Not as a smooth surface, since such a surface has a point where it is bent like a ball. But there is a ring with a tangent plane everywhere that turns without jumps and with all lengths of the sheet. One begins with a tiny tyre and adds ripples in three directions, round after round, each time only a share of what is missing. The derivative changes by about the root of the share, and the roots have a finite sum.
+   - *Opening:* In some old video games a ship that leaves the screen on the right comes back on the left. The screen is a square, but the ship lives on a ring, and everything on it is flat. Can this world be built in space?
+   - *Afterwards the reader can* explain why no smooth ring in space has the lengths of a flat sheet, and where the argument uses more than one derivative
+   - *Afterwards the reader can* make a closed curve longer without moving its points far, and say what does not become small
+   - *Afterwards the reader can* write what is missing as a sum of squares with positive coefficients
+   - *Afterwards the reader can* explain why only a share is added in each round, and why the derivatives converge
+   - *Needs* [What takes the place of the slope?](analysis.md#best-linear): The derivative of a map of the plane into space, and what it does to small arrows.
+   - *Needs* [May one differentiate a limit?](analysis.md#exchange): If the derivatives converge at one pace, the limit has the expected derivative.
+   - *Helped by* [What does not change when a surface is bent?](#inside-surface): The curvature of a smooth surface can be computed from lengths inside it.
+   - *Leads to* [Which lengths can one prescribe for a ring?](#rippled): The construction never used that the wanted lengths are flat.
+   - *For the writer:* The wrong turn is to look for a clever shape of the tyre. The farthest point ends all of these attempts at once, and then the question is what the argument needs. Begin the construction with a wire in the plane, because everything is there except the three directions. The reader must see that more ripples bring the points nearer and leave the swing as it is. The second surprise is that one must not add everything at once. The root is the centre of the page: it makes the sum of the changes finite, and it makes each change small enough that no crossing appears.
+2. **Which lengths can one prescribe for a ring?** 4 atoms.
+   - *Answer:* All that change smoothly from point to point, as soon as they are greater than those of some smooth ring in every direction. That can always be had, since a ring can be made tiny. What is missing then need not look like the identity, but finitely many directions are enough for a compact set of cases, with strengths that change smoothly and stay positive.
+   - *Opening:* Cut a parallelogram out of paper instead of a square, and glue its opposite sides. The pilot of this world finds other round trips, some of them shorter. Is there a ring in space for it as well?
+   - *Afterwards the reader can* prescribe the lengths of a slanted sheet on the square
+   - *Afterwards the reader can* choose directions for a given positive definite matrix
+   - *Afterwards the reader can* glue the choices for finitely many matrices without losing a positive coefficient
+   - *Afterwards the reader can* find the place where the proof needs that the first ring is too short everywhere
+   - *Needs* [Can a flat sheet be a ring?](#rippled): Ripples in three directions, a share in each round, and the limit.
+   - *Needs* [Is there one margin for all points?](topology.md#compact): Choices near each point become finitely many choices.
+   - *For the writer:* The wrong turn is a partition of unity alone. It gives coefficients that are zero in places, and there the width of the swing is not smooth. So put a little of every square aside first. Close with the slanted sheet, x.geo.ripples.slanted. Say that only rings are treated. For a sphere one needs charts, and the strengths must vanish at their rims.
+
 <a id="riemannian"></a>
 
 ### What does a bound on curvature forbid?

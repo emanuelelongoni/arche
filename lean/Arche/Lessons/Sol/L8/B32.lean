@@ -665,7 +665,7 @@ theorem s3_12 :
     -- (c)
     Perm.sign (lam b) = -1 ∧ (¬ ∀ g, lam g ∈ alternatingGroup (Fin 6)) ∧
     -- further remarks
-    Function.Injective lam ∧ (∀ g, num (lam g 0) = g) ∧ (∀ g i, g ≠ 1 → lam g i ≠ i) ∧
+    (∀ g h, lam (g * h) = lam g * lam h) ∧ Function.Injective lam ∧ (∀ g, num (lam g 0) = g) ∧ (∀ g i, g ≠ 1 → lam g i ≠ i) ∧
     Nat.card (Set.range lam) = 6 ∧ Nat.card (Perm (Fin 6)) = 720 := by
   have hA : lam a = c[0, 1, 2] * c[3, 4, 5] := lam_eq _ _ (by unfold num; decide)
   have hB : lam b = swap 0 3 * swap 1 5 * swap 2 4 := lam_eq _ _ (by unfold num; decide)
@@ -691,7 +691,8 @@ theorem s3_12 :
     simp only [num_lam] at this
     exact mul_right_cancel this
   refine ⟨num_bij, num_lam, by decide, hA, hB, lam_eq _ _ (by simp), ?_, ?_, ?_, ?_, ?_, hsignb,
-    ?_, hinj, ?_, ?_, ?_, ?_⟩
+    ?_, fun g h => num_bij.1 |> fun inj => Equiv.ext fun i => inj (by
+      rw [Perm.mul_apply, num_lam, num_lam, num_lam, mul_assoc]), hinj, ?_, ?_, ?_, ?_⟩
   · rw [hct a (by decide), ha3]; rfl
   · rw [hct _ (by decide), ha23]; rfl
   · intro t ht

@@ -244,7 +244,12 @@ theorem s411 :
     (¬ ∃ H : Subgroup S4, H.Normal ∧ Nat.card H = 8) ∧
     (∀ N : Subgroup S4, N.Normal → Nat.card N = 1 ∨ Nat.card N = 4 ∨ Nat.card N = 12 ∨
       Nat.card N = 24) ∧
-    (∃ P : Subgroup S4, Nat.card P = 8 ∧ swap 0 1 ∈ P ∧
+    -- `P_3`, the stabiliser of the splitting `12 | 34`, with the points written `0` to `3`
+    (let P : Subgroup S4 :=
+        MulAction.stabilizer S4 Arche.Lessons.CertFour.PermSmall.Shared.p1
+     (P : Set S4) = {1, c[0,1] * c[2,3], c[0,2] * c[1,3], c[0,3] * c[1,2], swap 0 1, swap 2 3,
+        c[0,2,1,3], c[0,3,1,2]} ∧
+      Nat.card P = 8 ∧ swap 0 1 ∈ P ∧
       (swap 1 2 : S4) * swap 0 1 * (swap 1 2)⁻¹ = swap 0 2 ∧ swap 0 2 ∉ P ∧ ¬ P.Normal) := by
   have total : Nat.card S4 = 24 := by
     rw [Nat.card_eq_fintype_card, Fintype.card_perm, Fintype.card_fin]; rfl
@@ -278,9 +283,16 @@ theorem s411 :
   · have h8 : Nat.card (Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow.P
         Arche.Lessons.CertFour.PermSmall.Shared.p1) = 8 := (S.2.1 _).2 ⟨_, rfl⟩
     have set := S.2.2.2.2.1.2
-    refine ⟨_, h8, ?_, by decide, ?_, fun hn => nn ⟨_, hn, h8⟩⟩
-    · rw [← SetLike.mem_coe, set]; decide
-    · rw [← SetLike.mem_coe, set]; decide
+    refine ⟨?_, h8, ?_, by decide, ?_, fun hn => nn ⟨_, hn, h8⟩⟩
+    · refine set.trans (Set.ext fun x => ?_)
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Finset.mem_coe]
+      revert x; decide +kernel
+    · change swap 0 1 ∈ (Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow.P
+        Arche.Lessons.CertFour.PermSmall.Shared.p1 : Set S4)
+      rw [set]; decide
+    · change swap 0 2 ∉ (Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow.P
+        Arche.Lessons.CertFour.PermSmall.Shared.p1 : Set S4)
+      rw [set]; decide
 
 /-- The homomorphism from the signs to any group that sends `-1` to an involution `t`. -/
 def signTo {G : Type*} [Group G] (t : G) (ht : t * t = 1) : ℤˣ →* G where

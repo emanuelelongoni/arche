@@ -84,6 +84,23 @@ lemma ab_index {n k : ℕ} (hk : 2 < k) (S : Subgroup (Group.Abelianization (Per
   rw [← index_eq_card, h] at this
   omega
 
+/-- The abelianisation of a symmetric group on at least two points is `C₂`. -/
+lemma ab_C2 {n : ℕ} (hn : 2 ≤ n) :
+    Nonempty (Group.Abelianization (Perm (Fin n)) ≃* Multiplicative (ZMod 2)) := by
+  have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.2 hn
+  have le : Nat.card (Group.Abelianization (Perm (Fin n))) ≤ 2 :=
+    comm_image Group.Abelianization.of QuotientGroup.mk_surjective
+  have s : Function.Surjective (Group.Abelianization.lift (Perm.sign (α := Fin n))) := by
+    intro u
+    obtain ⟨g, hg⟩ := Perm.sign_surjective (Fin n) u
+    exact ⟨Group.Abelianization.of g, by rw [Group.Abelianization.lift_apply_of, hg]⟩
+  have ge := Nat.card_le_card_of_surjective _ s
+  have units : Nat.card ℤˣ = 2 := by rw [Nat.card_eq_fintype_card]; rfl
+  have two : Nat.card (Group.Abelianization (Perm (Fin n))) = 2 := by omega
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have := isCyclic_of_prime_card two
+  exact ⟨mulEquivOfCyclicCardEq (two.trans (by simp))⟩
+
 /-- The subgroup `{1, x}` for an element with `x * x = 1`. -/
 def two {G : Type*} [Group G] (x : G) (h : x * x = 1) : Subgroup G where
   carrier := {g | g = 1 ∨ g = x}
@@ -186,6 +203,8 @@ theorem subgroups_of_every_index :
       ¬ (zpowers (swap 0 1 : Perm (Fin 3))).Normal ∧
       ¬ (zpowers (swap 0 2 : Perm (Fin 3))).Normal ∧
       ¬ (zpowers (swap 1 2 : Perm (Fin 3))).Normal) ∧
+    (Nonempty (Group.Abelianization (Perm (Fin 3)) ≃* Multiplicative (ZMod 2)) ∧
+      Nonempty (Group.Abelianization (Perm (Fin 4)) ≃* Multiplicative (ZMod 2))) ∧
     (¬ ∀ (G : Type) [Group G] (n : ℕ), (∀ S : Subgroup (Group.Abelianization G), S.index ≠ n) →
         ∀ H : Subgroup G, H.index ≠ n) ∧
     (∀ (G : Type) [CommGroup G], ∃ e : G ≃* Group.Abelianization G,
@@ -230,7 +249,8 @@ theorem subgroups_of_every_index :
     ne 0 1 0 2 (by decide) (by decide), ne 0 1 1 2 (by decide) (by decide),
     ne 0 2 1 2 (by decide) (by decide),
     nn 0 1 (swap 0 2) (by decide) (by decide), nn 0 2 (swap 0 1) (by decide) (by decide),
-    nn 1 2 (swap 0 1) (by decide) (by decide)⟩, ?_, ?_,
+    nn 1 2 (swap 0 1) (by decide) (by decide)⟩,
+    ⟨ab_C2 (by norm_num), ab_C2 (by norm_num)⟩, ?_, ?_,
     ⟨fun G _ _ h => small_comm G h, card_perm3, nc⟩,
     ⟨V_normal, index_V, ab_index (by norm_num), quot_V, ?_⟩, ?_⟩
   · intro h
@@ -937,6 +957,7 @@ theorem solvable_not_clt :
     ((alternatingGroup (Fin 3)).Normal ∧ Nat.card (alternatingGroup (Fin 3)) = 3 ∧
       (alternatingGroup (Fin 3)).index = 2 ∧
       (∀ N : Subgroup (Perm (Fin 3)), N.Normal → Nat.card N ≠ 2) ∧
+      {H : Subgroup (Perm (Fin 3)) | Nat.card H = 2}.ncard = 3 ∧
       (∀ H K : Subgroup (Perm (Fin 3)), Nat.card H = 2 → Nat.card K = 2 →
         ∃ g : Perm (Fin 3), H.map (MulAut.conj g).toMonoidHom = K)) := by
   have cA : Nat.card A4 = 12 := by
@@ -1073,7 +1094,7 @@ theorem solvable_not_clt :
     refine ⟨t, t2, ?_, by rw [two_eq, ht]⟩
     intro e; rw [e, orderOf_one] at ot; omega
   refine ⟨⟨sol, vmem, ab, d2⟩, ⟨cA, no6⟩, ?_, small, ⟨normals, ?_⟩,
-    inferInstance, cA3, ?_, ?_, ?_⟩
+    inferInstance, cA3, ?_, ?_, ?_, ?_⟩
   · intro h
     exact no6 (h A4 sol 6 (by rw [cA]; norm_num))
   · refine ⟨commutator A4, inferInstance, ?_⟩
@@ -1090,6 +1111,37 @@ theorem solvable_not_clt :
     obtain ⟨g, g1, g2⟩ := this t t1 t2
     have m := hN.conj_mem t (Or.inr rfl) g
     exact (mem_two.mp m).elim g1 g2
+  · have e : {H : Subgroup (Perm (Fin 3)) | Nat.card H = 2} =
+        {zpowers (swap 0 1), zpowers (swap 0 2), zpowers (swap 1 2)} := by
+      ext H
+      simp only [Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+      constructor
+      · intro h
+        obtain ⟨t, t2, t1, rfl⟩ := order2 H h
+        have : ∀ t : Perm (Fin 3), t ≠ 1 → t * t = 1 →
+            t = swap 0 1 ∨ t = swap 0 2 ∨ t = swap 1 2 := by decide
+        rw [two_eq]
+        rcases this t t1 t2 with rfl | rfl | rfl <;> simp
+      · rintro (rfl | rfl | rfl) <;> rw [Nat.card_zpowers] <;>
+          exact orderOf_eq_prime (by decide) (by decide)
+    have ne : ∀ s t : Perm (Fin 3), s * s = 1 → s ≠ 1 → s ≠ t → zpowers s ≠ zpowers t := by
+      intro s t s2 s1 st h
+      have m : s ∈ zpowers t := h ▸ mem_zpowers s
+      have t2 : t * t = 1 := by
+        have key : ∀ x ∈ zpowers s, x * x = 1 := by
+          intro x hx
+          rw [← two_eq s s2, mem_two] at hx
+          rcases hx with rfl | rfl
+          · exact one_mul 1
+          · exact s2
+        exact key t (h ▸ mem_zpowers t)
+      rw [← two_eq t t2, mem_two] at m
+      exact m.elim s1 st
+    rw [e, Set.ncard_insert_of_notMem, Set.ncard_pair]
+    · exact ne _ _ (by decide) (by decide) (by decide)
+    · simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
+      exact ⟨ne _ _ (by decide) (by decide) (by decide),
+        ne _ _ (by decide) (by decide) (by decide)⟩
   · intro H K hH hK
     obtain ⟨s, s2, s1, rfl⟩ := order2 H hH
     obtain ⟨t, t2, t1, rfl⟩ := order2 K hK

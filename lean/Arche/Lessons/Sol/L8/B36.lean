@@ -1,4 +1,7 @@
 import Mathlib
+import Arche.Lessons.Catalogue.Sylow.OrderTwicePrime
+import Arche.Lessons.Astra.ClassificationListUpTo1.Cover
+import Arche.Lessons.Astra.PgroupsOrderPCubed1.Eight
 
 /-!
 Witnesses of false claims about Bezout on exponents, semidirect products and checking on generators.
@@ -394,6 +397,7 @@ theorem aut_V4_involution_table : ∀ a c : V4, ∀ p : V4 → V4, p (v 1 0) = a
 theorem different_actions_same_group :
     (∀ α : MulAut V4, orderOf α = 2 ↔ α = s1 ∨ α = s2 ∨ α = s3) ∧
     (s1 ≠ s2 ∧ s1 ≠ s3 ∧ s2 ≠ s3) ∧
+    (∀ σ ∈ [s1, s2, s3], ∀ τ ∈ [s1, s2, s3], ∃ β : MulAut V4, β * σ * β⁻¹ = τ) ∧
     (f1 ≠ 1 ∧ f2 ≠ 1 ∧ f3 ≠ 1 ∧ f1 ≠ f2 ∧ f1 ≠ f3 ∧ f2 ≠ f3) ∧
     (∀ f ∈ [f1, f2, f3], Nat.card (V4 ⋊[f] Cyc 2) = 8 ∧ (∃ x y : V4 ⋊[f] Cyc 2, x * y ≠ y * x) ∧
       (Finset.univ.filter fun g : V4 ⋊[f] Cyc 2 => g * g = 1 ∧ g ≠ 1).card = 5 ∧
@@ -425,7 +429,16 @@ theorem different_actions_same_group :
     rw [act_gen] at this
     exact h this
   have hf12 : f1 ≠ f2 := hne _ _ _ _ d12
-  refine ⟨?_, ⟨d12, d13, d23⟩, ⟨hne1 _ _ n1, hne1 _ _ n2, hne1 _ _ n3, hf12, hne _ _ _ _ d13,
+  have conj : ∀ σ ∈ [s1, s2, s3], ∀ τ ∈ [s1, s2, s3], ∃ β : MulAut V4, β * σ * β⁻¹ = τ := by
+    have key : ∀ β σ τ : MulAut V4, (∀ x, β (σ x) = τ (β x)) → β * σ * β⁻¹ = τ :=
+      fun β σ τ h => mul_inv_eq_of_eq_mul (MulEquiv.ext h)
+    intro σ hσ τ hτ
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hσ hτ
+    rcases hσ with rfl | rfl | rfl <;> rcases hτ with rfl | rfl | rfl
+    exacts [⟨1, key _ _ _ (by decide)⟩, ⟨s3, key _ _ _ (by decide)⟩, ⟨s2, key _ _ _ (by decide)⟩,
+      ⟨s3, key _ _ _ (by decide)⟩, ⟨1, key _ _ _ (by decide)⟩, ⟨s1, key _ _ _ (by decide)⟩,
+      ⟨s2, key _ _ _ (by decide)⟩, ⟨s1, key _ _ _ (by decide)⟩, ⟨1, key _ _ _ (by decide)⟩]
+  refine ⟨?_, ⟨d12, d13, d23⟩, conj, ⟨hne1 _ _ n1, hne1 _ _ n2, hne1 _ _ n3, hf12, hne _ _ _ _ d13,
     hne _ _ _ _ d23⟩, ?_, ?_, ?_, ?_, ?_⟩
   · intro α
     constructor
@@ -1226,6 +1239,46 @@ theorem gen_A4 : Subgroup.closure ({aA, bA} : Set A4) = ⊤ := by
   · exact mul_mem (mul_mem (pow_mem hb _) (pow_mem ha _)) (pow_mem hb _)
   · exact mul_mem (mul_mem (mul_mem ha (pow_mem hb _)) ha) (pow_mem hb _)
 
+/-- The non-abelian groups of order below 12. -/
+theorem small_nonabelian {G : Type*} [Group G] [Finite G] (h : Nat.card G < 12)
+    (hn : ¬ ∀ x y : G, x * y = y * x) :
+    Nonempty (G ≃* Equiv.Perm (Fin 3)) ∨ Nonempty (G ≃* DihedralGroup 4) ∨
+      Nonempty (G ≃* QuaternionGroup 2) ∨ Nonempty (G ≃* DihedralGroup 5) := by
+  have pos : 0 < Nat.card G := Nat.card_pos
+  have cyc : IsCyclic G → False := fun hc => by
+    let := hc.commGroup
+    exact hn fun x y => mul_comm x y
+  have prime : (Nat.card G).Prime → False := fun hp => by
+    have : Fact (Nat.card G).Prime := ⟨hp⟩
+    exact cyc (isCyclic_of_prime_card rfl)
+  have sq : ∀ p : ℕ, p.Prime → Nat.card G = p ^ 2 → False := fun p hp e => by
+    have : Fact p.Prime := ⟨hp⟩
+    let := IsPGroup.commGroupOfCardEqPrimeSq (p := p) (G := G) e
+    exact hn fun x y => mul_comm x y
+  have twice : ∀ q : ℕ, q.Prime → q ≠ 2 → Nat.card G = 2 * q →
+      Nonempty (G ≃* DihedralGroup q) := fun q hq odd e => by
+    rcases ((Arche.Lessons.Catalogue.Sylow.OrderTwicePrime.certificate hq odd).1 G e).1 with
+      ⟨⟨f⟩⟩ | f
+    · exact (cyc (isCyclic_of_surjective f.symm f.symm.surjective)).elim
+    · exact f
+  obtain h1 | h6 | h8 | h10 | hp | h4 | h9 : Nat.card G = 1 ∨ Nat.card G = 6 ∨ Nat.card G = 8 ∨
+      Nat.card G = 10 ∨ (Nat.card G = 2 ∨ Nat.card G = 3 ∨ Nat.card G = 5 ∨ Nat.card G = 7 ∨
+        Nat.card G = 11) ∨ Nat.card G = 4 ∨ Nat.card G = 9 := by omega
+  · have : Subsingleton G := (Nat.card_eq_one_iff_unique.1 h1).1
+    exact (hn fun x y => Subsingleton.elim _ _).elim
+  · obtain ⟨f⟩ := twice 3 Nat.prime_three (by decide) h6
+    obtain ⟨t⟩ := Arche.Lessons.Astra.ClassificationListUpTo1.Cover.triangle
+    exact Or.inl ⟨f.trans t.symm⟩
+  · have nc : Arche.Lessons.Astra.PgroupsOrderPCubed1.Shared.NC G := hn
+    rcases Arche.Lessons.Astra.PgroupsOrderPCubed1.Eight.pair_case h8 nc with f | f
+    · exact Or.inr (Or.inl f)
+    · exact Or.inr (Or.inr (Or.inl f))
+  · exact Or.inr (Or.inr (Or.inr (twice 5 Nat.prime_five (by decide) h10)))
+  · refine (prime ?_).elim
+    rcases hp with e | e | e | e | e <;> rw [e] <;> norm_num
+  · exact (sq 2 Nat.prime_two h4).elim
+  · exact (sq 3 Nat.prime_three h9).elim
+
 /-- tech.check-on-generators.false-commutators-of-generators.witness -/
 theorem commutators_of_generators :
     (let K : Subgroup A4 := Subgroup.zpowers cA
@@ -1237,6 +1290,10 @@ theorem commutators_of_generators :
       (∀ s ∈ S, ∀ t ∈ S, ⁅s, t⁆ ∈ K) → commutator G ≤ K) ∧
     (∀ (G : Type*) [Group G] [Finite G], Nat.card G < 12 → ∀ (S : Set G) (K : Subgroup G),
       Subgroup.closure S = ⊤ → (∀ s ∈ S, ∀ t ∈ S, ⁅s, t⁆ ∈ K) → commutator G ≤ K) ∧
+    (∀ (G : Type*) [Group G] [Finite G], Nat.card G < 12 → (¬ ∀ x y : G, x * y = y * x) →
+      (Nonempty (G ≃* Equiv.Perm (Fin 3)) ∨ Nonempty (G ≃* DihedralGroup 4) ∨
+        Nonempty (G ≃* QuaternionGroup 2) ∨ Nonempty (G ≃* DihedralGroup 5)) ∧
+      (Nat.card (commutator G)).Prime) ∧
     (∀ (G : Type*) [Group G] (S : Set G) (K : Subgroup G) [K.Normal], Subgroup.closure S = ⊤ →
       (∀ s ∈ S, ∀ t ∈ S, ⁅s, t⁆ ∈ K) → commutator G ≤ K) ∧
     (∀ (G : Type*) [Group G] (g h t : G), ⁅g * h, t⁆ = g * ⁅h, t⁆ * g⁻¹ * ⁅g, t⁆) := by
@@ -1294,7 +1351,8 @@ theorem commutators_of_generators :
       exact orderOf_eq_prime (by decide) (by decide)
     rw [h4, h2] at h1
     omega
-  refine ⟨?_, ?_, ?_, fun G _ S K _ hS h => commutator_le_of_normal S hS K h, ?_⟩
+  refine ⟨?_, ?_, ?_, fun G _ _ hG hn => ⟨small_nonabelian hG hn, card_commutator_prime hG fun h =>
+    hn fun x y => ?_⟩, fun G _ S K _ hS h => commutator_le_of_normal S hS K h, ?_⟩
   · have hg : ∃ g : A4, ¬ (⁅g, bA⁆ = 1 ∨ ⁅g, bA⁆ = cA) := by decide
     obtain ⟨g, hg⟩ := hg
     exact ⟨gen_A4, hmem, haa, hbb, hab, hba, hK, h4, hnle, g, fun c => hg ((hmem _).1 c)⟩
@@ -1322,6 +1380,11 @@ theorem commutators_of_generators :
       · exact h1.ge
     rw [← heq]
     exact Subgroup.zpowers_le.2 (h s hs t ht)
+  · have m : ⁅x, y⁆ ∈ commutator G := by
+      rw [commutator_def]
+      exact Subgroup.commutator_mem_commutator (Subgroup.mem_top _) (Subgroup.mem_top _)
+    rw [h, Subgroup.mem_bot] at m
+    exact commutatorElement_eq_one_iff_mul_comm.1 m
   · intro G _ g h t
     simp only [commutatorElement_def]; group
 

@@ -46,10 +46,10 @@ theorem certificate (hG : Nat.card G = 120) (z : G) (edge : Fin 30 → G)
     (cover : ∀ g : G, ∃ l p, matrix z edge face vertex l p = g)
     (orbit : ∀ l p g, IsConj (matrix z edge face vertex l p) g ↔
       ∃ q, matrix z edge face vertex l q = g)
-    (v : Fin 12) (opp : Fin 12) (hinv : vertex opp = (vertex v)⁻¹) :
+    (v : Fin 12) :
     Nat.card (ConjClasses G) = 9 ∧
     Nat.card ↥(ConjClasses.mk (vertex v)).carrier = 12 ∧
-    IsConj (vertex v) (vertex v)⁻¹ := by
+    (∀ opp : Fin 12, vertex opp = (vertex v)⁻¹ → IsConj (vertex v) (vertex v)⁻¹) := by
   let M := matrix z edge face vertex
   let f : (Σ l, Pole l) → G := fun a => M a.1 a.2
   have hf : Function.Bijective f := by
@@ -79,9 +79,9 @@ theorem certificate (hG : Nat.card G = 120) (z : G) (edge : Fin 30 → G)
   have hcls (g : G) : IsConj (vertex v) g ↔ g ∈ Set.range vertex := by
     rw [← hcorner v, orbit corner v g]
     exact exists_congr fun p => by rw [show matrix z edge face vertex corner p = _ from hcorner p]
-  refine ⟨?_, ?_, (hcls _).2 ⟨opp, hinv⟩⟩
+  refine ⟨?_, ?_, fun opp hinv => (hcls _).2 ⟨opp, hinv⟩⟩
   · rw [← Nat.card_congr (Equiv.ofBijective c hc)]
-    simp [Label, Nat.card_sum]
+    simp [Label]
   · have eq : (ConjClasses.mk (vertex v)).carrier = Set.range vertex := by
       ext g
       rw [ConjClasses.mem_carrier_iff_mk_eq, eq_comm, ConjClasses.mk_eq_mk_iff_isConj, hcls]

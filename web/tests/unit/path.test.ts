@@ -28,6 +28,7 @@ const d: NextData = {
     role: r.reading.role,
     needs: r.needs,
     because: r.needs.map((j) => r.reading.needs[all[j].id] ?? ""),
+    helps: all.flatMap((x, j) => (x.id in r.reading.helps ? [j] : [])),
     able: r.reading.able[0],
     tree: trees.indexOf(r.tree),
     opens: 0,
@@ -121,4 +122,22 @@ test("four different aims are proposed, and what one knows from elsewhere counts
   const ideas = list.filter((o) => o.id.startsWith("idea:"));
   assert.ok(ideas.length === 2 && ideas.every((o) => o.because));
   assert.equal(offer(d, b, [], said(), "read:" + d.readings[at("sylow/existence")].id)!.trees.length, 1);
+});
+
+test("where a question has no answer in the plan yet, its station still says why it is there", () => {
+  const bare = { ...d, inquiries: d.inquiries.map((q) => ({ ...q, answer: "" })), readings: d.readings.map((r) => ({ ...r, because: r.because.map(() => "") })) };
+  for (const g of aims(bare)) for (const x of pathOf(bare, sure(() => false), [], said({ goal: g }), now)!.stations) assert.ok(x.why, `${g}: ${x.title}`);
+});
+
+test("somebody who has begun nothing and names no subject begins where nothing else would have helped", () => {
+  const nothing = believe(d.readings, d.subjects.map(() => 0), []);
+  // Also after questions in one subject after the other, all answered with "Not sure".
+  for (const k of [-1, ...d.subjects.keys()]) {
+    const asked = d.readings.flatMap((r, i) => (r.tree === k && !r.needs.length ? [{ of: i, answer: "unsure" as const, guess: 0.2 }] : []));
+    const first = d.readings[choose(d, believe(d.readings, d.subjects.map(() => 0), asked), [], said({}), now)[0]];
+    assert.deepEqual([first.needs, first.helps], [[], []], `${d.subjects[k]?.id}: ${first.id}`);
+  }
+  // A subject they name is theirs to begin, whatever would help.
+  const [rings] = choose(d, nothing, [], said({ focus: ["rings"] }), now);
+  assert.equal(d.subjects[d.readings[rings].tree].id, "rings");
 });

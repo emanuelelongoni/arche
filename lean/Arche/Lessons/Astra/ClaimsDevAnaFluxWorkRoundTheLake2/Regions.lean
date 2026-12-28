@@ -32,9 +32,8 @@ private lemma good {S : Set Plane} (ho : IsOpen S) (hc : Convex ℝ S) : exactRe
     (fun z hz => (d z hz).differentiableAt.differentiableWithinAt)
   intro z hz x y
   rw [(d z hz).fderiv]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.smul_apply, ContinuousLinearMap.fst_apply, ContinuousLinearMap.snd_apply,
-    smul_eq_mul]
+  change fderiv ℝ p z x * y.1 + fderiv ℝ q z x * y.2 =
+    fderiv ℝ p z y * x.1 + fderiv ℝ q z y * x.2
   rw [coords _ x, coords (fderiv ℝ q z) x, coords _ y, coords (fderiv ℝ q z) y, h z hz]
   ring
 

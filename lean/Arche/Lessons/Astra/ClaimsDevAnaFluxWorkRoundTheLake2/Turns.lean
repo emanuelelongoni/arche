@@ -51,10 +51,9 @@ private lemma shifted : Answer (fun t => 3 + cos t) sin 0 := by
     have dx : deriv (fun s => 3 + cos s) = fun t => -sin t :=
       funext fun t => ((hasDerivAt_cos t).const_add 3).deriv
     rw [dx, Real.deriv_sin]
-    apply Continuous.div
-    · fun_prop
-    · fun_prop
-    · exact fun t => (den t).ne'
+    have hn : Continuous (fun t => -sin t * -sin t + (3 + cos t) * cos t) := by fun_prop
+    have hd : Continuous (fun t => (3 + cos t)^2 + sin t^2) := by fun_prop
+    exact hn.div hd (fun t => (den t).ne')
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => dg t)
     (ct.intervalIntegrable _ _)]
   simp [g]

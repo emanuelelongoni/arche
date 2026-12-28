@@ -23,7 +23,7 @@ theorem counts {ι : Type} [Fintype ι] (M : Surface ι) [Fintype M.Corner]
   have eq : (a:ℝ) - b + c = χ := by unfold χ; linarith
   constructor
   · intro h ha hc
-    have : (b:ℝ) = 7 := by rw [ha,hc] at eq; linarith
+    have : (b:ℝ) = 7 := by rw [ha,hc] at eq; norm_num at eq; linarith
     exact_mod_cast this
   · rintro ⟨n,hn⟩ (h|h|h)
     · have : a+c = b+2 := by exact_mod_cast (show (a:ℝ)+c = b+2 by linarith)

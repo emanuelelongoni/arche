@@ -2,12 +2,12 @@ id: x.grp.nilpotent.normaliser-condition.15.solution
 kind: solution
 cluster: nilpotent
 status: draft
-body: Let $P$ be a Sylow $p$-subgroup of $G$ and suppose $N_G(P) \ne G$. Since $G$ is finite, among the
-  proper subgroups of $G$ containing $N_G(P)$ there is one, $M$, of largest order, and it is maximal.
-  By hypothesis $M \trianglelefteq G$. Now $P \le N_G(P) \le M$, and $P$ is a Sylow $p$-subgroup of $M$,
-  since its order is the largest power of $p$ dividing $|G|$, hence the largest dividing $|M|$. By the
-  Frattini argument ([[grp.sylow.frattini-argument]]), $G = M\, N_G(P)$. But $N_G(P) \le M$, so $G = M$,
-  which contradicts $M \ne G$. Hence $N_G(P) = G$ and $P \trianglelefteq G$. $\blacksquare$
+body: Let $P$ be a Sylow $p$-subgroup of $G$ and suppose $N_G(P) \ne G$. Since $G$ is finite, among the proper subgroups
+  of $G$ containing $N_G(P)$ there is one, $M$, of largest order, and it is maximal. By hypothesis $M \trianglelefteq
+  G$. Now $P \le N_G(P) \le M$, and $P$ is a Sylow $p$-subgroup of $M$, since its order is the largest power of
+  $p$ dividing $|G|$, hence the largest dividing $|M|$. By the Frattini argument ([[grp.sylow.frattini-argument]]),
+  $G = M\, N_G(P)$. But $N_G(P) \le M$, so $G = M$, which contradicts $M \ne G$. Hence $N_G(P) = G$ and $P \trianglelefteq
+  G$. $\blacksquare$
 source:
   path: lessons/groups/nilpotent/05-normaliser-condition.md
   first: 828
@@ -30,6 +30,10 @@ annotations:
   technique_note:
   - '[[tech.frattini-argument]], [[tech.choose-an-extremal-object]].'
   related_uses:
-  - 'This is one step of [[grp.nilpotent.finite-characterisation]], and the same use of the Frattini argument
-    is [[grp.nilpotent.finite-characterisation.proof-frattini-argument-on-a-maximal-subgroup]] and [[grp.nilpotent.frattini-nilpotent.proof-frattini-argument-on-a-sylow-subgroup]].
+  - 'This is one step of [[grp.nilpotent.finite-characterisation]], and the same use of the Frattini argument is
+    [[grp.nilpotent.finite-characterisation.proof-frattini-argument-on-a-maximal-subgroup]] and [[grp.nilpotent.frattini-nilpotent.proof-frattini-argument-on-a-sylow-subgroup]].
     For infinite groups the statement fails: [[grp.nilpotent.false-normaliser-condition-implies-nilpotent]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B30.lean
+  declaration: Arche.Lessons.Sol.L6.B30.sylow_normal_of_maximal_normal
+  scope: Every Sylow subgroup of a finite group (any universe) whose maximal subgroups are all normal is normal.

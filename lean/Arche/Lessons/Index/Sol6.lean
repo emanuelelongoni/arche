@@ -27,6 +27,7 @@ import Arche.Lessons.Sol.L6.B26
 import Arche.Lessons.Sol.L6.B27
 import Arche.Lessons.Sol.L6.B28
 import Arche.Lessons.Sol.L6.B29
+import Arche.Lessons.Sol.L6.B30
 import Arche.Lessons.Sol.L6.B90
 import Arche.Lessons.Sol.L6.B91
 import Arche.Lessons.Sol.L6.B92

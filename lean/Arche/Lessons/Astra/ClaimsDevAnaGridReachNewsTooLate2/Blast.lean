@@ -128,18 +128,18 @@ private lemma coeffV (n : ℕ) (hn : 0 < n) (k : ℕ) :
   | zero => simp [v0]
   | succ k ih =>
     have w : wave n (h n) = I := by
-      have hh : (n:ℝ)*h n = π/2 := by unfold h; field_simp
+      have hh : (n:ℝ)*h n = π/2 := by unfold h; field_simp; norm_num
       rw [wave,hh,ofReal_div,ofReal_ofNat,exp_pi_div_two_mul_I]
     have plus := shift n n hn _ (vp n k)
     rw [w] at plus
     have minus := shift n n hn (fun x => V n k (x-h n)) (by
       intro x
-      rw [add_sub_right_comm, vp n k])
+      dsimp; rw [add_sub_right_comm, vp n k])
     simp only [add_sub_cancel_right, w] at minus
     have eq : coeff n n (V n (k+1)) = coeff n n (V n k) +
         (coeff n n (fun x => V n k (x+h n)) - coeff n n (fun x => V n k (x-h n)))/4 := by
       simp only [coeff, vs, add_mul, div_mul_eq_mul_div, sub_mul, sum_add_distrib,
-        sum_sub_distrib, sum_div]
+        sum_sub_distrib, ← Finset.sum_div]
     rw [eq, ← minus, pow_succ', mul_assoc, ← ih]
     linear_combination (-I/4) * plus + (coeff n n (fun x => V n k (x+h n))/4) * I_sq
 
@@ -155,5 +155,71 @@ private lemma first : ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, (4*n : ℝ)*c ≤ ‖c
     simp [coeff, wave, re_sum]
   rw [he]
   simpa using sum_le_sum (s := range (4*n))
-    (f := fun _ => (g x).re) (g := fun j => (g (j*h n)).re)
+    (f := fun _ => (g x).re) (g := fun j : ℕ => (g (j*h n)).re)
     (fun j _ => hx (Set.mem_range_self _))
+
+private lemma amp : 1 < ‖(1-I/2) * (19/20 : ℂ)‖ := by
+  have hh : ‖(1-I/2) * (19/20 : ℂ)‖^2 = 1805/1600 := by
+    rw [← normSq_eq_norm_sq, normSq_apply]
+    norm_num [div_re, div_im, normSq_apply]
+  nlinarith [norm_nonneg ((1-I/2) * (19/20 : ℂ))]
+
+private lemma blow (B : ℝ) (N : ℕ) :
+    ∃ n : ℕ, N < n ∧ ∃ x : ℝ, B < ‖V n n x‖ := by
+  obtain ⟨c,hc,hc'⟩ := first
+  obtain ⟨n,hN,hB⟩ := ((Filter.eventually_gt_atTop N).and
+    ((tendsto_pow_atTop_atTop_of_one_lt amp).eventually (Filter.eventually_gt_atTop (B/c)))).exists
+  have hn : 0 < n := by omega
+  refine ⟨n,hN,?_⟩
+  by_contra! hsmall
+  have hb : ‖coeff n n (V n n)‖ ≤ (4*n : ℝ) * B := by
+    refine (norm_sum_le _ _).trans ?_
+    have e : (4*n : ℝ) * B = ∑ _j ∈ range (4*n), B := by simp
+    rw [e]
+    apply sum_le_sum
+    intro j _
+    rw [norm_mul, norm_wave, mul_one]
+    exact hsmall _
+  rw [coeffV _ hn, recCoeff n n le_rfl, ← mul_assoc, ← mul_pow, norm_mul, norm_pow] at hb
+  have hl := lt_of_lt_of_le ((div_lt_iff₀ hc).mp hB) le_rfl
+  have he := mul_le_mul_of_nonneg_left (hc' n) (pow_nonneg (norm_nonneg ((1-I/2) * (19/20 : ℂ))) n)
+  exact (not_lt_of_ge (he.trans hb)) (by
+    rw [mul_left_comm]
+    exact mul_lt_mul_of_pos_left hl (by positivity))
+
+private lemma bounded (f : ℝ → ℝ) (hp : Periodic f (2*π)) (hc : Continuous f) :
+    ∃ C : ℝ, ∀ x, |f x| ≤ C := by
+  obtain ⟨C,hC⟩ := isBounded_iff_forall_norm_le.mp (hp.isBounded_of_continuous (by positivity) hc)
+  exact ⟨C, fun x => by simpa using hC (f x) (Set.mem_range_self x)⟩
+
+private lemma dp {f : ℝ → ℝ} (hf : Periodic f (2*π)) : Periodic (deriv f) (2*π) := by
+  intro x
+  rw [← deriv_comp_add_const, show (fun x => f (x+2*π)) = f from funext hf]
+
+theorem certificate : ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ Periodic f (2*π) ∧
+    (∃ M, ∀ x, |deriv (deriv f) x| ≤ M) ∧ ∀ B : ℝ, ∀ N : ℕ, ∃ n : ℕ, N < n ∧
+      ∃ x : ℝ, B < |(rule (2*π / (4*n)))^[n] f x - f (x + π/4)| := by
+  by_contra hno
+  have est (f : ℝ → ℝ) (hc : ContDiff ℝ ∞ f) (hp : Periodic f (2*π)) :
+      ∃ B : ℝ, ∃ N : ℕ, ∀ n : ℕ, N < n → ∀ x, |(rule (h n))^[n] f x| ≤ B := by
+    have d := (contDiff_infty_iff_deriv.mp (contDiff_infty_iff_deriv.mp hc).2).2
+    have he := bounded _ (dp (dp hp)) d.continuous
+    have hh : ¬ ∀ B : ℝ, ∀ N : ℕ, ∃ n : ℕ, N < n ∧
+        ∃ x : ℝ, B < |(rule (h n))^[n] f x - f (x + π/4)| :=
+      fun h1 => hno ⟨f,hc,hp,he,h1⟩
+    push Not at hh
+    obtain ⟨B,N,hB⟩ := hh
+    obtain ⟨C,hC⟩ := bounded _ hp hc.continuous
+    refine ⟨B+C,N,fun n hn x => ?_⟩
+    have hb := (abs_sub_abs_le_abs_sub _ _).trans (hB n hn x)
+    linarith [hC (x+π/4)]
+  obtain ⟨B,N,b⟩ := est (fun x => (g x).re) (reCLM.contDiff.comp gc) (fun x => congrArg re (gp x))
+  obtain ⟨C,M,c⟩ := est (fun x => (g x).im) (imCLM.contDiff.comp gc) (fun x => congrArg im (gp x))
+  obtain ⟨n,hn,x,hx⟩ := blow (B+C) (max N M)
+  apply (not_le_of_gt hx)
+  unfold V
+  refine (norm_add_le _ _).trans ?_
+  rw [norm_mul, norm_I, mul_one, norm_real, norm_real, Real.norm_eq_abs, Real.norm_eq_abs]
+  exact add_le_add (b n (max_lt_iff.mp hn).1 x) (c n (max_lt_iff.mp hn).2 x)
+
+end Arche.Lessons.Astra.ClaimsDevAnaGridReachNewsTooLate2.Blast

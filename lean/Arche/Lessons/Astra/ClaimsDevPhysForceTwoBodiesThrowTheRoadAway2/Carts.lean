@@ -69,3 +69,31 @@ theorem meeting_place (T : ℝ) (hT : 0 < T) (x y v w F : ℝ → ℝ)
     rw [abs_of_nonpos (show w t ≤ 0 by linarith [pos t h, momentum t h])]
     exact (dy t ht).neg
 
+
+noncomputable def μ (m n : ℝ) := m * n / (m + n)
+
+/-- At every instant, subtraction gives the relative acceleration. This
+holds in particular when the force is any function of relative position. -/
+theorem reduced_mass :
+    μ 4 4 = 2 ∧ μ 2 6 = 3/2 ∧ μ 7 42 = 6 ∧
+    ∀ m n : ℝ, 0 < m → 0 < n →
+      0 < μ m n ∧ μ m n < min m n ∧ 1 / μ m n = 1/m + 1/n ∧
+      ∀ {V : Type} [AddCommGroup V] [Module ℝ V] (F : V → V) (x y u v : V),
+        m • u = F (x-y) → n • v = -F (x-y) → μ m n • (u-v) = F (x-y) := by
+  refine ⟨by norm_num [μ], by norm_num [μ], by norm_num [μ], ?_⟩
+  intro m n hm hn
+  have add : 0 < m+n := by positivity
+  have inv : 1 / μ m n = 1/m + 1/n := by unfold μ; field_simp; ring
+  refine ⟨by unfold μ; positivity, lt_min ?_ ?_, inv, ?_⟩
+  · exact (div_lt_iff₀ add).mpr (by nlinarith [sq_pos_of_pos hm])
+  · exact (div_lt_iff₀ add).mpr (by nlinarith [sq_pos_of_pos hn])
+  intro V _ _ F x y u v hu hv
+  have U : (1/m) • F (x-y) = u := by rw [← hu, smul_smul, one_div, inv_mul_cancel₀ hm.ne', one_smul]
+  have W : (1/n) • F (x-y) = -v := by
+    rw [show F (x-y) = -(n • v) by rw [hv, neg_neg], smul_neg, smul_smul, one_div,
+      inv_mul_cancel₀ hn.ne', one_smul]
+  have hμ : 0 < μ m n := by unfold μ; positivity
+  rw [sub_eq_add_neg, ← U, ← W, ← add_smul, ← inv, smul_smul, one_div,
+    mul_inv_cancel₀ hμ.ne', one_smul]
+
+end Arche.Lessons.Astra.ClaimsDevPhysForceTwoBodiesThrowTheRoadAway2.Carts

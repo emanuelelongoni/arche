@@ -11,7 +11,7 @@ theorem generators (G : Type*) [Group G] [Finite G] :
     ∃ S : Finset G, S.card ≤ Nat.log 2 (Nat.card G) ∧
       closure (S : Set G) = ⊤ ∧ Submonoid.closure (S : Set G) = ⊤ := by
   classical
-  letI := Fintype.ofFinite G
+  let := Fintype.ofFinite G
   let F := univ.filter (fun S : Finset G => 2^S.card ≤ Nat.card (closure (S : Set G)))
   have empty : F.Nonempty := by
     refine ⟨∅,mem_filter.mpr ⟨mem_univ _,?_⟩⟩
@@ -23,7 +23,7 @@ theorem generators (G : Type*) [Group G] [Finite G] :
     by_contra h
     obtain ⟨x,hx⟩ : ∃ x : G, x ∉ closure (S : Set G) := by
       by_contra! h'
-      exact h (eq_top_iff'.mpr h')
+      exact h (top_unique (fun x _ => h' x))
     have miss : x ∉ S := fun hs => hx (subset_closure hs)
     have lt : closure (S : Set G) < closure (↑(insert x S) : Set G) := by
       refine lt_of_le_not_ge (closure_mono (fun y hy => mem_insert_of_mem hy)) ?_
@@ -50,7 +50,7 @@ abbrev Code (n : ℕ) := Fin (Nat.log 2 n) → Equiv.Perm (Fin n)
 theorem encode (G : Type*) [Group G] [Finite G] {n : ℕ} (card : Nat.card G = n) :
     ∃ c : Code n, Nonempty (G ≃* closure (Set.range c)) := by
   classical
-  letI := Fintype.ofFinite G
+  let := Fintype.ofFinite G
   let e : G ≃ Fin n := Fintype.equivFinOfCardEq (by rwa [← Nat.card_eq_fintype_card])
   let f := e.permCongrHom.toMonoidHom.comp (MulAction.toPermHom G G)
   have inj : Function.Injective f := by
@@ -71,6 +71,47 @@ theorem encode (G : Type*) [Group G] [Finite G] {n : ℕ} (card : Nat.card G = n
   have all : closure (Set.range a) = ⊤ := top_unique (gen ▸ closure_mono sub)
   have eq : f.range = closure (Set.range (f ∘ a)) := by
     rw [Set.range_comp, ← MonoidHom.map_closure,all,Subgroup.map_top]
-  exact ⟨f ∘ a,⟨(MulEquiv.ofInjective inj).trans (MulEquiv.subgroupCongr eq)⟩⟩
+  exact ⟨f ∘ a,⟨(MonoidHom.ofInjective inj).trans (MulEquiv.subgroupCongr eq)⟩⟩
+
+/-- Any family of pairwise nonisomorphic groups of order n, with arbitrary
+index type, injects into the lists of permutations of the stated length. -/
+theorem kinds {ι : Type*} (G : ι → Type*) [∀ i, Group (G i)] [∀ i, Finite (G i)]
+    (n : ℕ) (size : ∀ i, Nat.card (G i) = n)
+    (diff : ∀ i j, i ≠ j → ¬ Nonempty (G i ≃* G j)) :
+    Finite ι ∧ Nat.card ι ≤ n.factorial ^ Nat.log 2 n ∧
+    (Nat.card ι : ℝ) ≤ (n.factorial:ℝ) ^ Real.logb 2 n := by
+  classical
+  choose c iso using fun i => encode (G i) (size i)
+  have inj : Function.Injective c := by
+    intro i j eq
+    by_contra ne
+    obtain ⟨a⟩ := iso i
+    obtain ⟨b⟩ := iso j
+    rw [eq] at a
+    exact diff i j ne ⟨a.trans b.symm⟩
+  have bound : Nat.card ι ≤ n.factorial ^ Nat.log 2 n := by
+    simpa [Code,Nat.card_eq_fintype_card,Fintype.card_fun,Fintype.card_perm] using
+      Nat.card_le_card_of_injective c inj
+  refine ⟨Finite.of_injective c inj,bound,?_⟩
+  have h : (Nat.card ι:ℝ) ≤ (n.factorial:ℝ) ^ Nat.log 2 n := by exact_mod_cast bound
+  rw [← Real.rpow_natCast] at h
+  exact h.trans (Real.rpow_le_rpow_of_exponent_le
+    (by exact_mod_cast Nat.factorial_pos n : 1 ≤ (n.factorial:ℝ))
+    (by simpa using Real.natLog_le_logb n 2))
+
+theorem certificate (n : ℕ) :
+    (∀ (G : Type*) [Group G] [Finite G], Nat.card G = n →
+      ∃ S : Finset G, S.card ≤ Nat.log 2 n ∧
+        closure (S : Set G) = ⊤ ∧ Submonoid.closure (S : Set G) = ⊤) ∧
+    (∀ {ι : Type*} (G : ι → Type*) [∀ i, Group (G i)] [∀ i, Finite (G i)],
+      (∀ i, Nat.card (G i) = n) → (∀ i j, i ≠ j → ¬ Nonempty (G i ≃* G j)) →
+      Finite ι ∧ Nat.card ι ≤ n.factorial ^ Nat.log 2 n ∧
+        (Nat.card ι : ℝ) ≤ (n.factorial:ℝ) ^ Real.logb 2 n) := by
+  constructor
+  · intro G _ _ h
+    rw [← h]
+    exact generators G
+  · intro ι G _ _ size diff
+    exact kinds G n size diff
 
 end Arche.Lessons.Astra.ClaimsSmallGroups1.Few

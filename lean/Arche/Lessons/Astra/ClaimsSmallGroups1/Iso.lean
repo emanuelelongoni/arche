@@ -158,3 +158,40 @@ lemma lights_inj (e : G f.val ≃* G g.val) : Function.Injective (lights e) := b
   have he := e.injective (G.ext ((map_lamp e u).trans (map_lamp e v).symm) h)
   exact congrArg G.snd he
 
+
+noncomputable def coords (e : G f.val ≃* G g.val) :
+    (V r ≃ₗ[ZMod 2] V r) × (V s ≃ₗ[ZMod 2] V s) :=
+  (LinearEquiv.ofBijective ((switches e).toZModLinearMap 2)
+    ⟨switches_inj e, Finite.surjective_of_injective (switches_inj e)⟩,
+   LinearEquiv.ofBijective ((lights e).toZModLinearMap 2)
+    ⟨lights_inj e, Finite.surjective_of_injective (lights_inj e)⟩)
+
+lemma square_image (e : G f.val ≃* G g.val) (v : V r) :
+    (coords e).2 (f.val (input v v)) =
+      g.val (input ((coords e).1 v) ((coords e).1 v)) := by
+  let x : G f.val := ⟨v,0⟩
+  have he := map_mul e x x
+  rw [sq, sq] at he
+  exact congrArg G.snd he
+
+lemma recover {k : Full r s} (e : G f.val ≃* G g.val) (d : G k.val ≃* G g.val)
+    (h : coords e = coords d) : f = k := by
+  apply Subtype.ext
+  apply LinearMap.ext
+  refine generate (fun x => f.val x = k.val x) (by simp) ?_ ?_
+  · intro x y hx hy
+    rw [map_add, map_add, hx, hy]
+  · intro v
+    apply (coords d).2.injective
+    have hh := square_image e v
+    rw [h] at hh
+    exact hh.trans (square_image d v).symm
+
+theorem embedding (f : Full r s) :
+    Nonempty ({g : Full r s // Nonempty (G g.val ≃* G f.val)} ↪
+      ((V r ≃ₗ[ZMod 2] V r) × (V s ≃ₗ[ZMod 2] V s))) := by
+  refine ⟨⟨fun g => coords (Classical.choice g.property), ?_⟩⟩
+  intro x y h
+  exact Subtype.ext (recover (Classical.choice x.property) (Classical.choice y.property) h)
+
+end Arche.Lessons.Astra.ClaimsSmallGroups1.Iso

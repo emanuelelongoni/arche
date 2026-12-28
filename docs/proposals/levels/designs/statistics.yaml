@@ -178,3 +178,28 @@ readings:
       straight-line/which-terms-needed: Leaving out a true term of a model is another way to win by being a little wrong.
     note: >-
       It leaves the spine after the first page and returns to it at the page on terms of a model. The wrong turn is the opening. It breaks with a small calculation: the squared length of the observations is on average larger than that of the true means, by the number of dimensions, if each variance is $1$. The reader should object that the units are arbitrary, and the page should answer that this is right, and that the total error in these units has no meaning for a cat and a bridge. The theorem is true all the same. The case $d=2$ is a good drill: where does the proof use $d\ge3$?
+
+  - id: why-does-it-take-three
+    question: Why does it take three?
+    role: tangent
+    exists: dev.prob.statistics.two-means.flat-hills
+    answer: >-
+      Because in one and two dimensions a hill can be let down to the ground at almost no cost, and in three it cannot. Take independent normal observations with the same known variance. The gain of any rule over reporting the observations, averaged over the unknown means with the weights $u^2$, is bounded by a constant times the integral of $\|\nabla u\|^2$. On the line and in the plane there are functions $u$ that are $1$ on a large ball and make this integral as small as one likes. So a rule that is never worse gains nothing, and by a comparison with the rule halfway it reports the observations. In space there is a least price for $u$, and Stein's rule uses the room.
+    opening: >-
+      The weight of a cat, the length of a bridge and the price of a book can be estimated better together than one by one. Now the book is lost. Is there a rule for the cat and the bridge? If there is none, how can one be sure, with more rules than anybody can try?
+    able:
+      - say what it means that one rule is better than another for all truths, and why a rule that nobody beats can be bad
+      - bound the gain of an unknown rule by moving a derivative from the density to the weights
+      - build a hill of small energy in the plane, and show that there is none in space
+    needs:
+      statistics/can-three-unrelated-guesses-help: The rule that is better from three numbers on, and integration by parts for the normal law.
+    helps:
+      walks/depend-on-dimension: That a simple walk returns on the line and in the plane and may get lost in space.
+    atoms: [prob.statistics.gain, ana.potential.cheap-fences, prob.statistics.two-means, prob.statistics.worst-case]
+    shows:
+      terms: [prob.statistics.risk]
+      proofs: [prob.statistics.gain.proof, ana.potential.cheap-fences.proof, prob.statistics.two-means.proof]
+    leads:
+      walks/depend-on-dimension: The chance never to come back, multiplied by the number of streets at the start, is the greatest lower bound of the energies of hills over the start. So the walker and the guesser depend on the same hills.
+    note: >-
+      The wrong turn is the family of gentle winds towards zero: in the plane each of them loses far away. The proof that teaches most is the bound for the gain, since the rule vanishes from it. Say that the derivative is taken for the unknown mean, and compare it with the lemma of Stein. The cone in the plane, which costs $\pi$ whatever its radius is, comes before the rings. The theorem of Lawrence Brown is history here, with its source, and no argument may lean on it.

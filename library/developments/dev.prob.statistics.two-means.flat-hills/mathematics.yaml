@@ -1,0 +1,29 @@
+# The mathematics that the reading states in its own prose and in its tools and that no atom holds.
+- id: m1
+  place: '"A rule is a wind", the pause, and the tool on winds'
+  claim: 'Let d >= 1, a > 0, b > 0, and w(x) = -a x/(b+|x|^2) on R^d. Let X have independent normal coordinates with the variance 1 and the means t, and let G(t) = d - E|X + w(X) - t|^2. (i) G(t) is the mean of (2abd - a(a - 2(d-2))s)/(b+s)^2 with s = |X|^2. (ii) If a > 2(d-2), then |t|^2 G(t) tends to -a(a - 2(d-2)) for |t| to infinity, and there is a number T >= 0 such that G(t) > 0 for |t| < T and G(t) < 0 for |t| > T. This is so for every a > 0 if d is 1 or 2. (iii) If a <= 2(d-2), then G(t) > 0 for all t.'
+  lean: {status: open, scope: To be written.}
+- id: m2
+  place: '"A hill that costs nothing", and the tool on hills'
+  claim: 'Let k >= 1, let 1 = h_0, h_1, ..., h_k = 0 be real numbers, and let u on R^d be a function of |x| that is 1 for |x| <= 1, 0 for |x| >= 2^k, equal to h_j for |x| = 2^j, and linear in |x| between 2^j and 2^(j+1). With D_j = h_j - h_(j+1) for 0 <= j < k the integral of |grad u|^2 is the sum over j of 2 D_j^2/2^j for d = 1, of 3 pi D_j^2 for d = 2, and of (28 pi/3) 2^j D_j^2 for d = 3. Among all such functions the least values are 2/(2^k - 1), taken for D_j = 2^j/(2^k - 1), then 3 pi/k, taken for D_j = 1/k, and (28 pi/3)/(2 - 2^(1-k)), taken for D_j proportional to 2^(-j).'
+  lean: {status: open, scope: To be written.}
+- id: m3
+  place: '"A hill that costs nothing"'
+  claim: 'For n > 0 the function u(x) = max(0, 1 - |x|/n) on R^2 has the energy pi. A function on R that is 1 on [-1,1], falls linearly to 0 over a length n on each side and is 0 farther out has the energy 2/n.'
+  lean: {status: open, scope: To be written.}
+- id: m4
+  place: '"Nothing for two", the last pause'
+  claim: 'Let d = 3, and let G be the gain (for variance 1) of a rule that is never worse than X. Then the integral of G over the unit ball is at most 16 pi.'
+  lean: {status: open, scope: 'To be written. It needs the atom on the gain and functions u that are 1 on the unit ball with an energy as near to 4 pi as one likes, for example min(1, 1/|x|) cut off far away and smoothed.'}
+- id: m5
+  place: '"How much three can hope for", the margin note'
+  claim: 'Let d = 3 and let X have independent normal coordinates with the variance 1 and the means t. Then |t|^2 E(1/|X|^2) tends to 1 for |t| to infinity.'
+  lean: {status: open, scope: To be written.}
+- id: m6
+  place: '"A walker and a guesser"'
+  claim: 'Let G be an infinite connected graph with finite degrees and a a vertex. A return to a is certain if and only if for every e > 0 there is a real function f on the vertices with f(a) = 1, f = 0 outside a finite set, and the sum of (f(x)-f(y))^2 over the edges less than e. Such functions exist on the square grid Z^2 and not on the grid Z^3.'
+  lean: {status: open, scope: 'To be written. It follows from prob.walks.fewer-streets, prob.walks.closed-streets and prob.finite.polya.'}
+- id: m7
+  place: '"The case of the plane", part (b), and the sentences on corners'
+  claim: 'For every k >= 1 and e > 0 there is a function on R^2 with continuous partial derivatives that is 1 on the unit disc and 0 outside a bounded set, with values from 0 to 1 and an energy less than 3 pi/k + e.'
+  lean: {status: open, scope: To be written.}

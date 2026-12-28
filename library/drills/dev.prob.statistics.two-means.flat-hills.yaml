@@ -1,0 +1,105 @@
+owner: dev.prob.statistics.two-means.flat-hills
+piles:
+- name: winds
+  title: Gains and losses
+  show: 2
+  place: before "Weigh the truths"
+  note: '*A gain belongs to a truth.* The same rule can save much for one value of the unknown numbers and lose for another. Ask first how the rule errs if there is no noise at all, and then what it does to the noise.'
+  items:
+  - id: dev.prob.statistics.two-means.flat-hills/three-rules
+    marks: {purpose: gain-of-a-rule, capability: apply, about: [prob.statistics.risk], needs: [], world: two numbers, load: 2, belief: A rule has one gain and not one for each truth.}
+    form: numbers
+    question: Two unknown numbers are measured with independent standard normal errors, and $\|\theta\|^2 = 6$. By how much is the mean of the total squared error smaller than for reporting the results $X$? (A loss is a negative number.)
+    rows:
+    - one reports $0$ and does not look at $X$
+    - one reports $X + v$ with the fixed vector $v = (1, 2)$
+    - one reports $\frac12X$, for another truth with $\|\theta\|^2 = 2$
+    answer:
+    - '-4'
+    - '-5'
+    - '1'
+    explanation: Reporting $X$ costs $2$. The rule $0$ costs $\|\theta\|^2 = 6$. A constant wind $v$ adds $\|v\|^2 = 5$, since the errors have the mean $0$. For $\frac12X$ the cost is $\frac14 \cdot 2 + \frac14 \cdot 2 = 1$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.prob.statistics.two-means.flat-hills/best-at-one-truth
+    marks: {purpose: what-better-means, capability: explain, about: [prob.statistics.risk, prob.statistics.two-means], needs: [], world: one number, load: 2, belief: 'If no rule is better than X, then X is the best rule for each truth.'}
+    form: choice
+    many: true
+    question: 'One unknown number $\theta$ is measured once, with a standard normal error. "Better" means: the mean squared error is never larger, whatever $\theta$ is, and smaller for at least one $\theta$. Which statements are true?'
+    options:
+    - No rule is better than reporting $X$.
+    - For $\theta = 0$ no rule has a smaller mean squared error than reporting $X$.
+    - Reporting $X$ is better than always reporting $7$.
+    - Reporting $X$ is better than reporting $2X$.
+    notes:
+    - ''
+    - Which rule makes no error at all if the truth is $0$?
+    - Compare the two rules for $\theta = 7$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The rule that always reports $0$ is perfect for $\theta = 0$, and the one that always reports $7$ is perfect for $\theta = 7$. So neither of them is beaten by $X$, and neither beats it. The rule $2X$ has the mean squared error $4 + \theta^2$, which is always larger than $1$.
+    lean: {status: open, scope: To be written.}
+- name: hills
+  title: The price of a hill
+  show: 2
+  place: before "Nothing for two"
+  note: '*Slope squared, times ground.* A slope that is half as steep costs a quarter for each piece of ground. Whether this is a good bargain depends on how much more ground it needs.'
+  items:
+  - id: dev.prob.statistics.two-means.flat-hills/three-prices
+    marks: {purpose: energy-of-a-hill, capability: apply, about: [ana.potential.cheap-fences], needs: [], world: line and plane, load: 2, belief: 'The gentler the slope, the cheaper the hill, in every dimension.'}
+    form: numbers
+    question: The energy of a hill is the integral of its squared slope. Find the missing numbers.
+    rows:
+    - On the line a hill has the height $1$ on $[-1, 1]$ and falls evenly to $0$ over a length of $40$ on each side. Its energy is $1$ divided by …
+    - In the plane one cone has the height $1$ and the radius $10$, another one has the height $1$ and the radius $1000$. The energy of the first is that of the second, multiplied by …
+    - In the plane a hill falls by $\frac1k$ on each of $k$ rings, evenly in each ring, from the radius $1$ to $2$, from $2$ to $4$, and so on. Its energy is $\frac\pi4$ for $k =$ …
+    answer:
+    - '20'
+    - '1'
+    - '12'
+    explanation: On the line the energy is $2 \cdot 40 \cdot \frac{1}{40^2} = \frac{1}{20}$. A cone of radius $n$ costs $\pi n^2 \cdot \frac{1}{n^2} = \pi$, whatever $n$ is. With $k$ rings the energy is $\frac{3\pi}{k}$, and this is $\frac\pi4$ for $k = 12$. That hill reaches out to the radius $4096$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.prob.statistics.two-means.flat-hills/where-to-fall
+    marks: {purpose: where-a-hill-should-fall, capability: explain, about: [ana.potential.cheap-fences], needs: [], world: 'line, plane and space', load: 2, belief: A steady slope is always the cheapest.}
+    form: choice
+    question: A hill has the height $1$ on the ball of radius $1$ around $0$ and the height $0$ from the radius $64$ on. Its height depends only on the distance from $0$. In which of these is the cheapest hill described correctly, for the line, the plane and space in this order?
+    options:
+    - It falls evenly in all three.
+    - It falls evenly, then by equal heights on each doubling of the distance, then mostly near the ball.
+    - It falls mostly near the ball, then by equal heights on each doubling of the distance, then evenly.
+    - It falls by equal heights on each doubling of the distance in all three.
+    notes:
+    - Is there equally much ground at every distance, in the plane?
+    - ''
+    - Where is the ground small in space?
+    - Would this be good on the line, where the ground does not grow with the distance?
+    answer: 1
+    explanation: On the line there is equally much ground at every distance, so an even slope is best. In the plane the ground grows like the distance $t$, and the best slope falls like $\frac1t$. That means equal heights on each doubling. In space the ground grows like $t^2$, and the best slope falls like $\frac{1}{t^2}$, so half of the height is lost a little before the radius $2$.
+    lean: {status: open, scope: To be written.}
+- name: reach
+  title: Two numbers and three
+  show: 2
+  place: before "How much three can hope for"
+  note: '*Put three where two stood.* A good proof breaks at exactly one place when its theorem becomes false. Look for the line that needs a flat hill.'
+  items:
+  - id: dev.prob.statistics.two-means.flat-hills/which-line-breaks
+    marks: {purpose: where-two-is-used, capability: explain, about: [prob.statistics.two-means, prob.statistics.gain], needs: [], world: three numbers, load: 3, belief: The bound for the gain is false for three numbers.}
+    form: fault
+    question: Three unknown numbers $\theta$ are measured with independent standard normal errors. Somebody proves that a rule $x + w(x)$ that is never worse than reporting $x$ has $w = 0$ almost everywhere. Which is the first line that does not follow?
+    lines:
+    - The rule $x + \frac12w(x)$ has at each $\theta$ a gain $G(\theta)$ of at least $\frac14$ of the mean of $\|w(X)\|^2$.
+    - For each function $u$ with continuous derivatives that is $0$ outside a bounded set, $\int G\,u^2 \le 4\int\|\nabla u\|^2$.
+    - There are such functions that are $1$ on the unit ball, with $\int\|\nabla u\|^2$ as small as one likes. So $\int G \le 0$ over the unit ball.
+    - As $G \ge 0$, there is a $\theta$ in the ball with $G(\theta) = 0$, and there the mean of $\|w(X)\|^2$ is $0$.
+    - The density of $X$ is positive everywhere, so $w = 0$ almost everywhere.
+    answer: 2
+    explanation: In space a function that is $1$ on the unit ball and $0$ far away has at least the energy $4\pi$. The first two lines hold in every dimension, and the last two would follow from the third. The conclusion is false, as the rule of James and Stein shows.
+    lean: {status: open, scope: To be written.}
+  - id: dev.prob.statistics.two-means.flat-hills/two-pairs
+    marks: {purpose: where-two-is-used, capability: apply, about: [prob.statistics.two-means, prob.statistics.stein-paradox], needs: [], world: four numbers, load: 2, belief: 'If two pairs cannot be improved, four numbers cannot be improved.'}
+    form: yesno
+    question: Four unknown numbers are measured with independent standard normal errors. For the first two alone no rule is better than reporting the results, and for the last two alone neither. Does it follow that no rule for all four together has a mean total squared error of less than $4$ for all truths?
+    answer: false
+    explanation: For four numbers the rule $\left(1 - \frac{2}{\|X\|^2}\right)X$ of James and Stein has a mean total squared error of less than $4$ for all truths. It uses the last two results to correct the first two, and the other way round. A rule for one pair alone may not do that.
+    lean: {status: open, scope: To be written.}

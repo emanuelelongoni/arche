@@ -6,8 +6,10 @@
     of s(k/D)^2, where s(y) = sin(pi y)/(pi y) for y other than 0 and s(0) = 1. For D = 1 all terms with k other than 0 are 0 in both sums.
     If 0 < D < 1, the first sum is greater than 1.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightPerfectNothingLost1/Tent.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Tent.m1
+    scope: "All spacings in the question including convergence, the scaled identity, vanishing off zero at unit spacing and strict excess below one. Sums sinc squares via the Fourier series of the second Bernoulli polynomial."
 - id: m2
   place: 'The section "The picture of the missing function"'
   claim: >-
@@ -15,8 +17,10 @@
     all orthogonal T, with the invariant measure. Then F is continuous, depends only on |x|, satisfies the same bound, and F^(y) is the
     mean of f^(Ty). In particular F(0) = f(0) and F^(0) = f^(0). If f(x) <= 0 for |x| >= r, then F(x) <= 0 for |x| >= r, and if f^ >= 0 everywhere, then F^ >= 0 everywhere.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightPerfectNothingLost1/Mean.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Mean.mean
+    scope: "Uses normalized invariant measure on the orthogonal group. Proves continuity, radiality, both bounds with unchanged constant, commutation with Fourier transformation, reality, both origin values and both sign implications."
 - id: m3
   place: 'The section "The picture of the missing function"'
   claim: >-
@@ -24,29 +28,37 @@
     with an integer m >= 1. If s -> f(se) has a derivative at sqrt(2m) for a unit vector e and m >= 2, it is 0. If s -> f^(se) has a derivative at
     sqrt(2m) and m >= 1, it is 0.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightPerfectNothingLost1/Shell.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Shell.certificate
+    scope: "All positive integer shells under exactly the radial linear bound assumptions. Proves lattice summability and Poisson equality with the claimed decay, uses self-duality and the E8 shell counts, then proves both derivative conclusions by local extrema. The real transform is read via its real part."
 - id: m4
   place: 'The section "Two functions, and each its own transform"'
   claim: >-
     Let f be a continuous real function on R^n that depends only on |x|, with |f(x)| and |f^(x)| at most C (1 + |x|)^(-n-1). Then f^ is real and the transform of
     f^ is f. For a = (f + f^)/2 and b = (f - f^)/2 one has a^ = a, b^ = -b, f = a + b and f^ = a - b.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightPerfectNothingLost1/Split.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Split.certificate
+    scope: "For any continuous radial real function with the two decay bounds, proves the transform is real, the double transform is the original function, both eigenfunction identities and both reconstruction identities. Functions are represented in complex values by the real inclusion."
 - id: m5
   place: 'The section "Who else reaches the bound?"'
   claim: >-
     Let P be a packing of unit balls in R^n, and let Q be a subset of P that is infinite and such that for every number K only finitely many points of Q have
     another point of Q within the distance K. Then P without Q is a packing with the same upper density as P.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightPerfectNothingLost1/Sparse.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Sparse.certificate
+    scope: "Proves packing and equality of upper densities for every dimension with the stated sparsity condition. A strict distance cutoff is equivalent because the assumption holds for every real threshold."
 - id: m6
   place: 'The problem "Both parts are there, and both cross"'
   claim: >-
     Let f be as in m3, and suppose that s -> f(se) and s -> f^(se) have the derivatives m and m' at sqrt 2, for a unit vector e. Then m' = 0, and the derivatives of
     (f + f^)/2 and (f - f^)/2 there are both m/2. Neither of the two functions is 0 everywhere.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightPerfectNothingLost1/Shell.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Shell.slopes
+    scope: "Proves the transform derivative vanishes at sqrt 2, both component derivatives equal half the original derivative and neither component is identically zero. No nonzero derivative assumed. Self-duality of the function is excluded by analytic continuation on a ray."

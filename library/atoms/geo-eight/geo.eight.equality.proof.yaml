@@ -43,8 +43,8 @@ steps:
   output: We have $f(0)\ge\sum_{x\in\Lambda}f(x)=\frac1D\sum_{y\in\Lambda^*}\hat f(y)\ge\frac{\hat f(0)}D$.
 - id: s2
   title: Equality
-  output: If $D=\frac{\hat f(0)}{f(0)}$, then $f$ is $0$ on $\Lambda$ and $\hat f$ is $0$ on $\Lambda^*$, except at
-    $0$.
+  output: If $D=\frac{\hat f(0)}{f(0)}$, then $f$ is $0$ on $\Lambda$ and $\hat f$ is $0$ on $\Lambda^*$, except
+    at $0$.
   after:
   - s1
 hypotheses:
@@ -62,3 +62,9 @@ techniques:
   - s1
   - s2
   distance: 1
+lean:
+  path: lean/Arche/Lessons/Astra/GeoEight1/Equality.lean
+  declaration: Arche.Lessons.Astra.GeoEight1.Equality.certificate
+  scope: For every nonsingular real matrix the determinant bound and positivity follow from lattice Poisson. Equality
+    forces all nonzero terms on the lattice and inverse-transpose dual to vanish. The real function g records the
+    Fourier transform.

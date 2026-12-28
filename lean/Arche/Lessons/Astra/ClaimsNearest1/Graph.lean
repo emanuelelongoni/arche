@@ -131,6 +131,7 @@ def Least (d : V → ℝ) (x : Flow E) :=
 
 def Voltage (x : Flow E) := ∃ h : V → ℝ, ∀ e, x e = h (a e) - h (b e)
 
+omit [Fintype V] [DecidableEq V] [Fintype E] in
 lemma voltage_iff (x : Flow E) : Voltage a b x ↔ x ∈ slopes a b := by
   constructor
   · rintro ⟨h,hh⟩
@@ -155,8 +156,7 @@ theorem lazy (d : V → ℝ) (feasible : ∃ x, div a b x = d) :
   have compare (y : Flow E) (hy : div a b y = d) :
       energy y = energy p + ‖y-p‖^2 := by
     have ho := (K.mem_orthogonal _).mp ((same a b y p).mpr (hy.trans hd.symm)) p hp
-    simpa only [add_sub_cancel, add_sub_cancel_left, add_sub_cancel_right,
-      add_sub_cancel_comm, energy_eq] using pyth ho
+    simpa only [show p + (y - p) = y by abel, energy_eq] using pyth ho
   have lp : Least a b d p := by
     refine ⟨hd,fun y hy => ?_⟩
     rw [compare y hy]
@@ -168,3 +168,30 @@ theorem lazy (d : V → ℝ) (feasible : ∃ x, div a b x = d) :
     exact sub_eq_zero.mp (norm_eq_zero.mp this)
   exact ⟨⟨p,lp,uniqueL⟩, fun f => ⟨fun hf => (uniqueL f hf).symm ▸ vp,
     fun hf => (uniqueV f hf).symm ▸ lp⟩, ⟨p,vp,uniqueV⟩⟩
+
+def extend (f : Flow E) : Flow (Option E) := WithLp.toLp 2 (Option.elim · 0 f)
+
+omit [Fintype V] in
+lemma total_extend (s : V) (f : Flow E) (v : V) :
+    total (fun e => Option.elim e s a) (extend f) v = total a f v := by
+  by_cases h : s = v <;> simp [total, sum_filter, Fintype.sum_option, extend, h]
+
+omit [Fintype V] in
+lemma div_extend (s t : V) (f : Flow E) :
+    div (fun e => Option.elim e s a) (fun e => Option.elim e t b) (extend f) = div a b f := by
+  funext v
+  rw [div, div, total_extend, total_extend]
+
+theorem wire (s t : V) (d : V → ℝ) (feasible : ∃ x, div a b x = d) :
+    ∃ f g, Least a b d f ∧
+      Least (fun e => Option.elim e s a) (fun e => Option.elim e t b) d g ∧
+      energy g ≤ energy f := by
+  obtain ⟨f,hf⟩ := (lazy a b d feasible).1.exists
+  have hd := (div_extend a b s t f).trans hf.1
+  obtain ⟨g,hg⟩ := (lazy (fun e => Option.elim e s a) (fun e => Option.elim e t b) d
+    ⟨extend f,hd⟩).1.exists
+  refine ⟨f,g,hf,hg,?_⟩
+  simpa [energy, Fintype.sum_option, extend] using hg.2 (extend f) hd
+
+end
+end Arche.Lessons.Astra.ClaimsNearest1.Graph

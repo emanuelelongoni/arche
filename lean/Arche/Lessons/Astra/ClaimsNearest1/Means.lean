@@ -20,7 +20,9 @@ lemma average_gap (a : P → A) (h : P → ℝ) (g : A → ℝ) :
     intro y hy
     have hn : ((univ.filter fun i => a i = y).card : ℝ) ≠ 0 := by
       obtain ⟨j,hj,rfl⟩ := mem_image.mp hy
-      exact_mod_cast (card_pos.mpr ⟨j,mem_filter.mpr ⟨hj,rfl⟩⟩).ne'
+      apply Nat.cast_ne_zero.mpr
+      apply Nat.ne_of_gt
+      exact card_pos.mpr ⟨j,mem_filter.mpr ⟨hj,rfl⟩⟩
     calc
       _ = ∑ i with a i = y, (h i - mean a h y) * (mean a h y - g y) := by
         apply sum_congr rfl
@@ -103,12 +105,12 @@ lemma centered (a : Fin m → Fin n → ℝ) (hm : 0 < m) (hn : 0 < n) :
       card_univ, Fintype.card_fin, nsmul_eq_mul, ← sum_div]
     rw [sum_comm (f := fun j i => a i j)]
     field_simp
-    <;> ring
+    ring
   · intro j
     simp only [center, row, col, grand, sum_add_distrib, sum_sub_distrib, sum_const,
       card_univ, Fintype.card_fin, nsmul_eq_mul, ← sum_div]
     field_simp
-    <;> ring
+    ring
 
 theorem sums (a : Fin m → Fin n → ℝ) (hm : 0 < m) (hn : 0 < n) :
     Balanced (center a) ∧ ∀ b : Fin m → Fin n → ℝ, Balanced b →
@@ -150,7 +152,7 @@ lemma twice (h : Fin n → ℝ) : energy (res d h) = 2 * loss d h := by
     · simp [hij, not_lt.mpr hij.le]
     · have he : d i i = 0 := by linarith [hd i i]
       simp [he]
-    · simp only [if_neg (not_lt.mpr hji.le), if_pos hji, zero_add]
+    · simp only [ite_eq_right (not_lt.mpr hji.le), ite_eq_left hji, zero_add]
       rw [hd i j]
       ring
   unfold energy
@@ -190,3 +192,35 @@ lemma loss_gap (hn : 0 < n) (h : Fin n → ℝ) :
   funext i j
   unfold res
   ring
+
+include hd in
+theorem pairs (hn : 0 < n) (h : Fin n → ℝ) :
+    ((∑ i, h i) = 0 ∧ ∀ g : Fin n → ℝ, (∑ i, g i) = 0 → loss d h ≤ loss d g) ↔
+      h = row d := by
+  constructor
+  · rintro ⟨hz,hmin⟩
+    let w := fun i j => (row d i - h i) + (h j - row d j)
+    have he : energy w = 0 := by
+      refine le_antisymm ?_ (nonneg w)
+      unfold w
+      linarith [loss_gap d hd hn h, hmin (row d) (zeroSum d hd)]
+    funext i
+    have e := (sum_eq_zero_iff_of_nonneg
+      (fun i _ => sum_nonneg (s := univ) (fun j _ => sq_nonneg (w i j)))).mp he i (mem_univ _)
+    have e' (j) := sq_eq_zero_iff.mp
+      ((sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg (w i j))).mp e j (mem_univ _))
+    have et : (∑ j, w i j) = 0 := sum_eq_zero fun j _ => e' j
+    simp only [w, sum_add_distrib, sum_sub_distrib, sum_const, card_univ, Fintype.card_fin,
+      nsmul_eq_mul, hz, zeroSum d hd] at et
+    have hp : (0:ℝ) < n := by positivity
+    apply (mul_left_cancel₀ hp.ne')
+    linarith
+  · rintro rfl
+    refine ⟨zeroSum d hd, ?_⟩
+    intro g _
+    have e := loss_gap d hd hn g
+    linarith [nonneg (fun i j => (row d i - g i) + (g j - row d j))]
+
+end Tables
+end
+end Arche.Lessons.Astra.ClaimsNearest1.Means

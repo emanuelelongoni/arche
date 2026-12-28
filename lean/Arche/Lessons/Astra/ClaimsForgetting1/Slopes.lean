@@ -82,7 +82,7 @@ lemma remove_last (P : Prog (Fin n) ℝ s) (o : Op) (a b : Wire n s)
     total (P.step o a b) w i =
       total P (credit (credit u a (p * left o (valOf P b))) b (p * right o (valOf P a))) i := by
   dsimp only
-  rw [total_credit,total_credit,← add_assoc]
+  rw [total_credit,total_credit]
   unfold total
   rw [Fin.sum_univ_castSucc]
   simp only [value_castSucc,value_last,chain,Src.lift,valOf]
@@ -142,8 +142,67 @@ theorem symbolic (P : Prog (Fin n) ℝ s) (a : Wire n s) :
     split
     · simpa using constant (valOf P) .nil 1
     · simpa using constant (valOf P) .nil 0
-  obtain ⟨U,hu⟩ := unwind P (valOf P) .nil w (fun c => ⟨.input c,rfl⟩) hw
-  rw [zero_add] at U hu
+  have h := unwind P (valOf P) .nil w (fun c => ⟨.input c,rfl⟩) hw
+  rw [zero_add] at h
+  obtain ⟨U,hu⟩ := h
   refine ⟨U,fun i => (hu i).choose,fun i => ?_⟩
   rw [(hu i).choose_spec]
   simp [w,total_credit,show total P (fun _ => 0) i = 0 by simp [total]]
+
+lemma eval_value (x : Fin n → ℝ) (P : Prog (Fin n) ℝ s) (j : Fin s) :
+    eval x (P.value C X j) = P.value id x j := by
+  induction P with
+  | nil => exact j.elim0
+  | @step s P o a b ih =>
+    have read (c : Wire n s) : eval x (valOf P c) = c.read id x (P.value id x) := by
+      cases c with
+      | value l => exact ih l
+      | _ => simp [valOf,Src.read]
+    refine Fin.lastCases ?_ (fun l => ?_) j
+    · rw [value_last,value_last,← read a,← read b]
+      cases o <;> simp [Op.run,valOf]
+    · rw [value_castSucc,value_castSucc,ih]
+
+lemma eval_read (x : Fin n → ℝ) (P : Prog (Fin n) ℝ s) (a : Wire n s) :
+    eval x (valOf P a) = a.read id x (P.value id x) := by
+  cases a with
+  | value l => exact eval_value x P l
+  | _ => simp [valOf,Src.read]
+
+lemma derivative (x : Fin n → ℝ) (i : Fin n) (R : Poly n) :
+    HasDerivAt (fun t => eval (Function.update x i t) R) (eval x (pderiv i R)) (x i) := by
+  induction R using MvPolynomial.induction_on with
+  | C a => simpa using (hasDerivAt_const (x i) a)
+  | add p q hp hq => simpa using! hp.add hq
+  | mul_X p j hp =>
+    have h : HasDerivAt (fun t => Function.update x i t j)
+        (eval x (pderiv i (X j))) (x i) := by
+      by_cases hj : j = i
+      · subst j
+        simpa using hasDerivAt_id' (x i)
+      · simpa [Function.update_of_ne hj,pderiv_X_of_ne hj] using
+          hasDerivAt_const (x i) (x j)
+    simpa [pderiv_mul, add_comm,mul_comm] using! hp.mul h
+
+/-- All input derivatives are simultaneous outputs of one suffix of length 4s.
+The graft allows access to all old operands, without recomputing them. -/
+theorem certificate (P : Prog (Fin n) ℝ s) (a : Wire n s) :
+    ∃ Q : Prog (Wire n s) ℝ (4*s), ∃ out : Fin n → Src (Wire n s) ℝ (4*s),
+      ∀ i, let b := (out i).graft id
+           let program := P.graft id Q
+           valOf program b = pderiv i (valOf P a) ∧
+           ∀ x : Fin n → ℝ,
+             HasDerivAt (fun t => a.read id (Function.update x i t)
+               (P.value id (Function.update x i t)))
+               (b.read id x (program.value id x)) (x i) := by
+  obtain ⟨Q,out,h⟩ := symbolic P a
+  refine ⟨Q,out,fun i => ?_⟩
+  have he : valOf (P.graft id Q) ((out i).graft id) = pderiv i (valOf P a) := by
+    unfold valOf
+    rw [read_graft]
+    exact h i
+  refine ⟨he,fun x => ?_⟩
+  simp_rw [← eval_read,he]
+  exact derivative x i _
+end
+end Arche.Lessons.Astra.ClaimsForgetting1.Slopes

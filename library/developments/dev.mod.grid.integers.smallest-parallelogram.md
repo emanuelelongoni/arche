@@ -130,9 +130,9 @@ No. A generator would divide $2$, so it would be an integer, and it would divide
 
 The two entries have the greatest common divisor $1$, but $1$ is no combination of them. So the first step of the elimination is not available. For $A$ it is not needed, for there a $-1$ stands in the column.
 
-[The same ideal][^history] in another dress: put $\sqrt{-5}$ for $t$. Then $2$ and $1 + \sqrt{-5}$ generate an ideal in $\mathbb{Z}[\sqrt{-5}]$ that has no single generator. This is the ideal that repairs [the failure of unique factorisation](/read/dev.nt.whole.splitting.no-number-to-divide) for $6 = 2 \cdot 3$.
+[The same ideal][^history] in another dress: put $\sqrt{-5}$ for $t$. Then $2$ and $1 + \sqrt{-5}$ generate an ideal in $\mathbb{Z}[\sqrt{-5}]$ that has no single generator. It repairs the two factorisations $6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})$, as [other ideals do for the number $21$](/read/dev.nt.whole.splitting.no-number-to-divide).
 
-[^history]: In 1933 Latimer and MacDuffee published a theorem on this connection: for a polynomial with whole coefficients, leading coefficient $1$ and no factorisation, the classes of integer matrices that it kills correspond to classes of ideals in the ring with one of its roots.
+[^history]: In 1933 Latimer and MacDuffee published a theorem on this connection: for a polynomial of degree $n$ with whole coefficients, leading coefficient $1$ and no factorisation, the classes of $n \times n$ integer matrices that it kills correspond to classes of ideals in the ring with one of its roots.
 
 ## A matrix and its mirror image
 
@@ -149,7 +149,7 @@ $$\begin{gathered} q'(Pv) = q_C(v) \\ \text{with } q'(x, y) = 3x^2 - xy + 2y^2 .
 [Both forms have the same values][^three], for $q'(x, y) = q_C(y, -x)$. So the set of all areas does not help this time. But we know a bit more: $P$ sends each vector to one with the same value.
 
 [^three]: ![three]
-  The shortest vectors of both forms, with their values. $P$ would have to exchange the two axes, and then the values at $(1, 1)$ do not fit.
+  Two shortest vectors of each form and their sum, with the values. $P$ would have to exchange the two axes, and then the values at $(1, 1)$ do not fit.
 
 :::pause
 $q_C$ has the value $2$ only at $\pm(1, 0)$ and the value $3$ only at $\pm(0, 1)$. The form $q'$ has the value $2$ only at $\pm(0, 1)$ and the value $3$ only at $\pm(1, 0)$. What does $P$ look like? Then look at $(1, 1)$.

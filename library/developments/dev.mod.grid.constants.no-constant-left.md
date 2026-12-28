@@ -35,7 +35,7 @@ $$\begin{pmatrix} D^2 + 1 & D^2 \\ D^2 & D^2 - 1 \end{pmatrix} \begin{pmatrix} x
 
 This is a system of linear equations whose coefficients are polynomials in $D$. Polynomials in $D$ can be added and multiplied like polynomials in a letter $t$, because $D$ commutes with itself and with constants. [*So the polynomials are the scalars, and the functions are the vectors.*](/read/dev.lin.annihilate.module.times-t) One is used to the opposite: usually functions are what one calculates with. Here a function is something on which a polynomial acts.
 
-What can we do with such a system? We may add a polynomial multiple of one equation to another one, and we may replace the unknowns by others, as long as every step can be undone. This is [what brings a matrix over a principal ideal domain to a diagonal](/read/dev.mod.grid.diagonal.six-ten-fifteen), and $K[t]$ is one for every field $K$. So with $PAQ$ diagonal and $x = Qz$ the system falls apart into equations with one unknown each,
+What can we do with such a system? We may add a polynomial multiple of one equation to another one, and we may replace the unknowns by others, as long as every step can be undone. This is [what brings a matrix over a principal ideal domain to a diagonal](/read/dev.mod.grid.diagonal.six-ten-fifteen), and $K[t]$ is one for every field $K$. So let $A$ be the matrix of the system, and let $P$ and $Q$ be invertible matrices of polynomials such that $PAQ$ is diagonal. Write the column of the unknowns as $Qz$. Then the system falls apart into equations with one unknown each,
 
 $$a_1(D)\,z_1 = 0 , \quad a_2(D)\,z_2 = 0 , \quad \dots$$
 
@@ -85,7 +85,7 @@ One says that $F$ is *divisible*: one can divide by each $p \ne 0$. But one shou
 
 ## Count along the diagonal
 
-Now let $A$ be an $n \times n$ matrix of polynomials with $\det A \ne 0$, and $PAQ$ its diagonal form with the entries $a_1, \dots, a_n$. As $Q$ can be undone, the solutions of $Ax = 0$ correspond to those of the diagonal system. There $z_i$ has $\deg a_i$ free constants. The product $a_1 \cdots a_n$ is the determinant of $A$ up to a constant factor, because $\det P$ and $\det Q$ are units, that is, constants other than $0$. And degrees add.
+Now let $A$ be an $n \times n$ matrix of polynomials with $\det A \ne 0$, and $PAQ$ its diagonal form with the entries $a_1, \dots, a_n$. As $Q$ can be undone, the solutions of $Ay = 0$ correspond to those of the diagonal system. There $z_i$ has $\deg a_i$ free constants. The product $a_1 \cdots a_n$ is the determinant of $A$ up to a constant factor, because $\det P$ and $\det Q$ are units, that is, constants other than $0$. And degrees add.
 
 :::atom mod.grid.constants | The degree of the determinant
 Let $K$ be a field and $F$ a module over $K[t]$ in which for every $p \ne 0$ the solutions of $py = 0$ form a space of dimension $\deg p$. Let $A$ be an $m \times n$ matrix over $K[t]$ with $m, n \ge 1$.
@@ -149,9 +149,9 @@ Let $R$ be a principal ideal domain and $F$ an $R$-module in which $ay = f$ has 
 :::
 
 :::pause
-Prove it with the diagonal form $D = PAQ$. Which rows $u$ does one need?
+Prove it with the diagonal form $\Delta = PAQ$. Which rows $u$ does one need?
 +++
-If $Ay = f$ and $uA = 0$, then $uf = uAy = 0$. Conversely put $y = Qz$ and $h = Pf$. The system becomes $Dz = h$. An equation $a_iz_i = h_i$ with $a_i \ne 0$ has a solution, since we can divide in $F$. If the $i$-th row of $D$ is $0$, let $u$ be the $i$-th row of $P$. Then $uAQ = 0$, so $uA = 0$, and by assumption $h_i = uf = 0$. So this equation says $0 = 0$. Put all other $z_i$ equal to $0$.
+If $Ay = f$ and $uA = 0$, then $uf = uAy = 0$. Conversely put $y = Qz$ and $h = Pf$. The system becomes $\Delta z = h$. An equation $a_iz_i = h_i$ with $a_i \ne 0$ has a solution, since we can divide in $F$. If the $i$-th row of $\Delta$ is $0$, let $u$ be the $i$-th row of $P$. Then $uAQ = 0$, so $uA = 0$, and by assumption $h_i = uf = 0$. So this equation says $0 = 0$. Put all other $z_i$ equal to $0$.
 :::
 
 It is the same proof as for whole numbers, line by line. There a row was needed for each number that could not be divided out. *The more one can divide among the unknowns, the fewer obstacles there are.*
@@ -169,7 +169,7 @@ None. The two highest terms are equal and cancel. The determinant $-1$ has the d
 :::write whole-proof proof | The degree counts
 Let $A$ be an $n \times n$ matrix over $K[t]$, $n \ge 1$, with $\det A \ne 0$, and let $F$ be a $K[t]$-module in which for each $p \ne 0$ the solutions of $py = 0$ form a space of dimension $\deg p$. You may use that $PAQ$ is diagonal for some invertible matrices $P$ and $Q$ over $K[t]$. Prove without looking back that the solutions $y$ in $F^n$ of $Ay = 0$ form a space of dimension $\deg \det A$.
 +++
-Let $a_1, \dots, a_n$ be the diagonal of $D = PAQ$. For $z$ in $F^n$ put $y = Qz$. As $Q$ is invertible, this is a linear bijection of $F^n$. We have $Ay = 0$ exactly if $PAQz = 0$, since $P$ is invertible, that is, if $a_iz_i = 0$ for all $i$. As $\det D = \det P \cdot \det A \cdot \det Q$ and $\det P$, $\det Q$ are constants other than $0$, no $a_i$ is $0$. So the $z$ form a space of dimension $\deg a_1 + \dots + \deg a_n = \deg(a_1 \cdots a_n) = \deg \det A$.
+Let $a_1, \dots, a_n$ be the diagonal of $\Delta = PAQ$. For $z$ in $F^n$ put $y = Qz$. As $Q$ is invertible, this is a linear bijection of $F^n$. We have $Ay = 0$ exactly if $PAQz = 0$, since $P$ is invertible, that is, if $a_iz_i = 0$ for all $i$. As $\det \Delta = \det P \cdot \det A \cdot \det Q$ and $\det P$, $\det Q$ are constants other than $0$, no $a_i$ is $0$. So the $z$ form a space of dimension $\deg a_1 + \dots + \deg a_n = \deg(a_1 \cdots a_n) = \deg \det A$.
 :::
 
 ## What to take with you

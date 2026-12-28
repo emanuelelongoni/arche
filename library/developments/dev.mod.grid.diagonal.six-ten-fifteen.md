@@ -50,7 +50,7 @@ with $P$ and $Q$ invertible over $R$. The matrix $P$ works on the rows of $A$ an
 
 ## A matrix in the place of division
 
-Let $a \ne 0$ stand in the corner of a matrix, and let $b$ be another entry of the first column. If $a$ divides $b$, then subtract $\frac ba$ times the first row, and $b$ is gone. What if it does not?
+If a matrix is not $0$, exchange rows and columns until an entry $a \ne 0$ stands in the corner. Let $b$ be another entry of the first column. If $a$ divides $b$, then subtract $\frac ba$ times the first row, and $b$ is gone. What if it does not?
 
 For integers one can divide with remainder, exchange the two rows, divide again, and so on, until the greatest common divisor stands in the corner. But this works in more rings. Let $R$ be a [principal ideal domain][^pid]. Then $a$ and $b$ have a greatest common divisor $d$, and it is a combination of them,
 
@@ -90,7 +90,7 @@ $$\begin{aligned} \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix} &\to \begin{pmatr
 Exchange the columns, and change the sign of the second row. The diagonal has the entries $1$ and $6$.
 :::
 
-So before we cut off the corner we ask for more. It shall divide *every* entry of the matrix. Let its row and its column be cleared, and let $c$ be an entry of the rest that $a$ does not divide. Add the row of $c$ to the first row. Now $c$ is a neighbour of $a$, and the step with the greatest common divisor takes another prime factor from the corner. So this ends too.
+So before we cut off the corner we ask for more. It should divide *every* entry of the matrix. Let its row and its column be cleared, and let $c$ be an entry of the rest that $a$ does not divide. Add the row of $c$ to the first row. Now $c$ is a neighbour of $a$, and the step with the greatest common divisor takes another prime factor from the corner. So this ends too.
 
 When the corner divides everything, we may cut it off. The entries of the rest stay multiples of it, whatever we do with them afterwards, because all new entries are combinations of the old ones.
 
@@ -98,7 +98,7 @@ When the corner divides everything, we may cut it off. The entries of the rest s
 Let $R$ be a principal ideal domain. For every $m \times n$ matrix $A$ over $R$ there are matrices $P$ and $Q$, invertible over $R$, such that $PAQ$ is diagonal with entries $a_1, a_2, \dots$, and $a_i$ divides $a_{i+1}$ for all $i$.
 :::
 
-This is *Smith's normal form*. Over a field an entry other than $0$ divides everything, and the theorem gives nothing but ones and zeros. Over $R$ some entries may be $0$ as well, and then they are the last ones, because $0$ divides only $0$.
+This is *Smith's normal form*. Over a field an entry other than $0$ divides everything, and with rows multiplied by suitable numbers nothing but ones and zeros is left. Over $R$ some entries may be $0$ as well, and then they are the last ones, because $0$ divides only $0$.
 
 ## What no operation can change
 
@@ -140,7 +140,7 @@ Let $R$ be a principal ideal domain, and let $A$ and $B$ be two $m \times n$ mat
 
 For if these divisors agree, both matrices have the same diagonal, up to units. Units can be absorbed in $P$. So each of the matrices can be turned into the diagonal, and from there into the other one.
 
-Below you can work on a matrix yourself. The two greatest common divisors stand beside it, and nothing you do will move them.
+Below you can work on a matrix yourself. The greatest common divisors of its entries and of its $2 \times 2$ minors, if it has any, stand beside it, and nothing you do will move them.
 
 ::live mod-grid/moves
 

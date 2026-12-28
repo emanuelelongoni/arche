@@ -71,8 +71,8 @@ export default function Reach({ show = "proof" }: { show?: "proof" | "moduli" })
               </p>
               <p>
                 {x
-                  ? `There is a whole solution, so there is one modulo every number. The last entry on the diagonal is ${last}.`
-                  : `There is none modulo ${no.join(", ").replace(/, (\d+)$/, " and $1")}. The last entry on the diagonal is ${last}, and this number had to be among them.`}
+                  ? `There is a whole solution, so there is one modulo every number. The last entry of the diagonal form is ${last}.`
+                  : `There is none modulo ${no.join(", ").replace(/, (\d+)$/, " and $1")}. The last entry of the diagonal form is ${last}, and this number had to be among them.`}
               </p>
             </>
           ) : x ? (

@@ -46,7 +46,7 @@ Now the question. A hundred equations have no solution in whole numbers. Must th
 
 ## One unknown in each equation
 
-If each equation has one unknown only, nothing is hidden. The equation $a_iy_i = c_i$ with $a_i \ne 0$ has a whole solution exactly if $a_i$ divides $c_i$, and otherwise $\frac1{a_i}$ is a certificate. The equation $0 = c_i$ is true or false.
+If each equation has at most one unknown, and no two have the same, nothing is hidden. The equation $a_iy_i = c_i$ with $a_i \ne 0$ has a whole solution exactly if $a_i$ divides $c_i$, and otherwise $\frac1{a_i}$ is a certificate. The equation $0 = c_i$ is true or false.
 
 And every system can be brought to this form. [There are integer matrices $P$ and $Q$][^smith], both with integer inverses, such that $D = PAQ$ is diagonal. Put $x = Qy$ and multiply the system by $P$:
 
@@ -107,7 +107,7 @@ Let $A$ be an $m \times n$ matrix of integers and $b$ in $\mathbb{Z}^m$. The sys
 
 [Two other proofs are known][^others]. For us the certificate has done the work.
 
-[^others]: One solves the diagonal system modulo a suitable $N$. The other looks at $\mathbb{Z}^m$ modulo the reached points and finds a homomorphism to $\mathbb{Q}/\mathbb{Z}$ that does not vanish at $b$. Its values at the unit vectors are the entries of a certificate. [The two compared](/atom/mod.pid.solve-integers.comparison)
+[^others]: One solves the diagonal system modulo a suitable $N$. The other looks at $\mathbb{Z}^m$ modulo the reached points and finds a homomorphism to $\mathbb{Q}/\mathbb{Z}$ that does not vanish at $b$. Fractions that stand for its values at the unit vectors are the entries of a certificate. [The two compared](/atom/mod.pid.solve-integers.comparison)
 
 But one has to ask all numbers, and not only the primes. The equation $4x = 2$ has a solution modulo $2$, where it says $0 = 0$, and modulo every odd prime. Modulo $4$ it says $0 = 2$. In the system at the beginning the same equation was hidden.
 
@@ -138,11 +138,11 @@ For the system at the beginning $a_r = 4$. So one look at it modulo $4$ would ha
 ::drills moduli
 
 :::recall guess
-A solution in fractions and one modulo every prime together prove nothing. Among the moduli the $4$ was missing.
+A solution in fractions and one modulo every prime are not enough, even together. Among the moduli the $4$ was missing.
 :::
 
 :::note
-*Equations of higher degree.* For these one often asks for rational solutions, and tests the real numbers and all powers of primes. This decides for [equations of degree two](/read/dev.nt.places.quartic.one-sign-too-many), and it fails for some of higher degree.
+*Equations of higher degree.* For these one often asks for solutions in fractions, and tests the real numbers and, for every prime number $p$, the $p$-adic numbers. For one equation of degree two in which all terms have the degree two this decides whether there is a solution other than $0$. [For some equations of higher degree it does not.](/read/dev.nt.places.quartic.one-sign-too-many)
 :::
 
 :::write whole-proof proof | From no solution to a modulus
@@ -165,15 +165,15 @@ Let $A$ be an integer matrix with $m$ rows, and let $b$ be a column of $m$ integ
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To show that a system has no whole solution, look for fractions of the equations that make the left side whole and the right side not.
-- Such a certificate always exists, if there is no whole solution. It is a row of the elimination, divided by what could not be divided out.
+- Such a certificate always exists, if there is no whole solution. One finds it in a row of the elimination, divided by a suitable number.
 - The denominator of a certificate is a modulus that sees the obstacle.
-- A solution modulo every prime proves nothing. If there is a solution in fractions and the matrix is not $0$, the last entry of the diagonal is a modulus that decides.
+- A solution modulo every prime is not enough. If there is a solution in fractions and the matrix is not $0$, the last entry other than $0$ of the diagonal form is a modulus that decides.
 :::
 
 ## Problems
 
 :::write in-a-circle proof | Neighbours in a circle
-Let $n \ge 3$ persons sit in a circle. Each thinks of a whole number. Then for each two neighbours the sum of their numbers is told to you: $s_1$ for the first and the second person, $s_2$ for the second and the third, and so on, and $s_n$ for the last and the first.
+Let $n \ge 3$ people sit in a circle. Each thinks of a whole number. Then for each two neighbours the sum of their numbers is told to you: $s_1$ for the first and the second person, $s_2$ for the second and the third, and so on, and $s_n$ for the last and the first.
 
 (a) For $n = 3$ which triples $s_1, s_2, s_3$ of whole numbers are possible? Give a certificate for the others.
 
@@ -206,7 +206,7 @@ $$N^{n-r} \cdot \gcd(N, a_1) \cdots \gcd(N, a_r) .$$
 :::
 
 :::write no-smaller-modulus proof | Is a smaller modulus enough?
-Let $A \ne 0$ be an integer matrix with the last entry $a_r > 1$ on its diagonal, and let $d$ be a divisor of $a_r$ with $1 \le d < a_r$. Find a column $b$ of integers such that $Ax = b$ has a solution in fractions and one modulo $d$, but none in integers.
+Let $A \ne 0$ be an integer matrix. Let $a_r$ be the last entry other than $0$ of its diagonal form in which each entry divides the next, and suppose that $a_r > 1$. Let $d$ be a divisor of $a_r$ with $1 \le d < a_r$. Find a column $b$ of integers such that $Ax = b$ has a solution in fractions and one modulo $d$, but none in integers.
 +++
 Let $e$ be the column with $1$ in place $r$ and $0$ elsewhere, and take $b = P^{-1}(d\,e)$. The system $Ax = b$ becomes $Dy = d\,e$. The $r$-th equation is $a_ry_r = d$, and all others can be solved by $0$. So $y_r = \frac d{a_r}$ gives a solution in fractions, but $a_r$ does not divide $d$. Modulo $d$ the column $d\,e$ is $0$, and $y = 0$ is a solution. So no proper divisor of $a_r$ can do its work for all right sides.
 :::

@@ -39,7 +39,7 @@ Which points $(k, 0)$ belong to $N$? Subtract multiples of $(3, 2)$ from $(1, 4)
 $(1, 4) - 2 \cdot (3, 2) = (-5, 0)$ and $(5, 6) - 3 \cdot (3, 2) = (-4, 0)$. Their difference is $(-1, 0)$. So all points $(k, 0)$ belong to $N$.
 :::
 
-So $N$ has the basis $(1, 0), (3, 2)$. [One vector for each row][^rows], and none of the three generators had to be a member, although one is.
+So $N$ has the basis $(1, 0), (3, 2)$. [One vector for each coordinate][^rows], and none of the three generators had to be a member, although one is.
 
 [^rows]: ![rows]
   The points of $N$ lie in rows. The lowest row above the axis has the height $2$. One point in it, together with the first point on the axis, gives all the others.
@@ -62,7 +62,7 @@ $N_0$ has one coordinate less that counts, and we can go on with it. After $n$ s
 Let $R$ be a principal ideal domain. Every submodule of $R^n$ has a basis with at most $n$ elements.
 :::
 
-One generator of one ideal was needed for each coordinate, and nothing else.
+For each coordinate we needed one generator of one ideal, and that no $r \ne 0$ kills it.
 
 There is a difference to vector spaces that remains. In $\mathbb{Z}^1$ the submodule of the even numbers has a basis with one element, as many as $\mathbb{Z}$ has. It is not everything. *A proper submodule may have as many basis elements as the whole.* So one cannot find that $N$ is everything by counting, and in general a basis of $N$ cannot be completed to a basis of $R^n$.
 
@@ -133,7 +133,7 @@ Let $R$ be a principal ideal domain, and let $M$ be a finitely generated $R$-mod
 :::
 
 :::pause
-The rational numbers are a module over $\mathbb{Z}$ without torsion. Any two of them satisfy a relation, for example $\frac pq$ and $\frac rs$, both not $0$, satisfy $(qr) \cdot \frac pq = (ps) \cdot \frac rs$. Has $\mathbb{Q}$ a basis?
+The rational numbers are a module over $\mathbb{Z}$ without torsion. Any two of them satisfy a relation, for if $\frac pq$ and $\frac rs$ are not $0$, then $(qr) \cdot \frac pq = (ps) \cdot \frac rs$. Has $\mathbb{Q}$ a basis?
 +++
 A basis could have only one element $c$. But $\frac c2$ is no whole multiple of $c$. So there is none. Of course $\mathbb{Q}$ is not finitely generated: each generator has a multiple that is whole, but no single number $a \ne 0$ makes all fractions whole.
 :::
@@ -175,7 +175,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If you cannot divide, do not choose a basis among generators. Make new elements, with one coordinate after the other.
 - Over a principal ideal domain each submodule of $R^n$ has a basis with at most $n$ elements. It may have $n$ elements and still not be everything.
-- Two elements of an ideal always depend on each other, $f \cdot e = e \cdot f$. So the theorem holds for no other commutative rings.
+- Two elements of an ideal always depend on each other, $f \cdot e = e \cdot f$. So an ideal with a basis has a single generator, and nothing but $0$ may kill it. So among the commutative rings with $1 \ne 0$ the theorem holds only for principal ideal domains.
 - A finitely generated module without torsion over a principal ideal domain has a basis. The rational numbers show that "finitely generated" is needed.
 :::
 
@@ -220,5 +220,5 @@ Let $M$ be a subgroup of $\mathbb{Q}$, considered as a module over $\mathbb{Z}$.
 +++
 (a) Any two fractions other than $0$ satisfy a relation, so a basis has at most one element. If it is $\frac pq$ with $q \ge 1$, then $q$ makes all elements of $M$ whole. If the basis is empty, take $a = 1$. Conversely let $ax$ be whole for all $x$ in $M$. Then $x \mapsto ax$ is a linear bijection from $M$ to a submodule of $\mathbb{Z}$, and this has a basis.
 
-(b) No. If $\frac ap$ is whole, then $p$ divides $a$. No integer $a \ge 1$ is divisible by all prime numbers, since there are infinitely many. By the way, no element of this group can be halved without end: only finitely many prime numbers, each at most once, appear in a denominator.
+(b) No. If $\frac ap$ is whole, then $p$ divides $a$. No integer $a \ge 1$ is divisible by all prime numbers, since there are infinitely many. By the way, no element of this group other than $0$ can be halved without end: only finitely many prime numbers, each at most once, appear in a denominator.
 :::

@@ -21,7 +21,7 @@ export default function Halves() {
   const flip = (i: number) => put(on.includes(i) ? on.filter((j) => j !== i) : [...on, i]);
   return (
     <>
-      <p>Choose the common zeros of your functions on the circle, once each and no others, by touching the marks. Then halve the angle.</p>
+      <p>Choose the common zeros of your functions, once each, by touching the marks. All of them lie on the circle, so there are no complex ones besides. Then halve the angle.</p>
       <Choose names={["t", "t/2", "t/4", "t/8"]} at={k} on={halve} label="The angle that is admitted" />
       <div className="duo">
         <svg viewBox="0 0 480 480" className="art art--square" role="group" aria-label={`The circle of ${["t", "t/2", "t/4", "t/8"][k]} with ${count} common zeros`}>
@@ -54,7 +54,7 @@ export default function Halves() {
           </p>
           <p>
             {!count
-              ? "Then 1 is a combination of your functions. The ideal is the whole ring."
+              ? "Your functions have no common zero, and no complex one either. Then 1 is a combination of them. The ideal is the whole ring."
               : single(count)
                 ? `So one function generates the ideal. In this ring it is a product of ${count / 2} irreducible ${count === 2 ? "element, so it is irreducible itself" : "ones"}.`
                 : "So no single function generates the ideal. Admit half the angle."}

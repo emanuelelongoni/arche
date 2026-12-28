@@ -113,7 +113,7 @@ A vector $v$ of $K^n$ is sent to $Uv = U_0v + tU_1v + t^2U_2v + \dots$, and in $
 $$P = U_0 + BU_1 + B^2U_2 + \dots$$
 :::
 
-Other matrices $U$ and $V$ give another $P$. So do not expect to find the diagonal matrix with $3$ and $2$ again. Try with your own matrix.
+Other matrices $U$ and $V$ may give another $P$, so there is more than one answer. If one only wants some $S$ for a given matrix, one can also solve $SA = A^{\mathsf T}S$ directly. These are linear equations for the entries of $S$. Try it with three rows.
 
 ::live mod-grid/similar
 
@@ -125,7 +125,7 @@ $$\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix} , \qquad N = \begin{pmatrix} 0 & 
 
 both have $t^2$, and they are not similar. Then perhaps the characteristic polynomial together with the *minimal* polynomial $\mu$, the polynomial with leading coefficient $1$ of the smallest degree with $\mu(A) = 0$?
 
-Let $a_1, \dots, a_n$ be the diagonal of $tI - A$, each a divisor of the next. The module $M_A$ is the direct sum of the $K[t]/(a_i)$. A polynomial kills it if and only if it is a multiple of all $a_i$, that is, of the last one. So $a_n = \mu$, and the product of the others is $\chi/\mu$.
+Let $a_1, \dots, a_n$ be the diagonal form of $tI - A$, each a divisor of the next and with leading coefficient $1$. So $d_k = a_1 \cdots a_k$. The module $M_A$ is the direct sum of the $K[t]/(a_i)$. A polynomial kills it if and only if it is a multiple of all $a_i$, that is, of the last one. So $a_n = \mu$, and the product of the others is $\chi/\mu$.
 
 :::pause
 Show that for $n \le 3$ the two polynomials $\chi$ and $\mu$ determine the whole list.

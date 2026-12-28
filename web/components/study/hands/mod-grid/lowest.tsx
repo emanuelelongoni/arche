@@ -40,7 +40,7 @@ export default function Lowest() {
               ? mine === 2
                 ? "This time both are among your generators, up to the sign."
                 : mine
-                  ? "One of them is among your generators, up to the sign. The other had to be made."
+                  ? "One of them is among your generators, up to the sign. The other is not."
                   : "None of them is among your generators, not even up to the sign."
               : basis.length
                 ? "All three points lie on one line through 0. One element is enough."

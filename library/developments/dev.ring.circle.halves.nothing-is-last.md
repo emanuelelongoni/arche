@@ -21,7 +21,7 @@ What must be true of a ring in which some element can be split for ever?
 
 First say which functions are allowed. Let $T$ be the ring of all functions that one can write with real numbers, $\cos t$ and $\sin t$, by adding and multiplying. In $T$ the first line above is no factorisation, for $\sin\frac t2$ is not in $T$. It is $1$ at $\pi$ and $-1$ at $3\pi$, but all functions in $T$ have the period $2\pi$.
 
-In $T$ every function has [a degree][^degree], and degrees add up when one multiplies. The constants other than $0$ are the units, and they have the degree $0$. So each splitting makes the degree smaller, and it must come to an end. In $T$ [the elements of degree $1$ are exactly the irreducible ones](/read/dev.ring.circle.degree.three-ways), and $\sin t$ is one of them.
+In $T$ every function has [a degree][^degree], and degrees add up when one multiplies. The constants other than $0$ are the units, and they have the degree $0$. So each splitting makes the degree smaller, and it must come to an end. In $T$ [the elements of degree $1$ are exactly the irreducible ones](/atom/ring.circle.primes), and $\sin t$ is one of them. For a function of degree $n \ge 2$ has $2n$ zeros, if one also admits complex values of $u = e^{it}$. Two of them, both on the circle or a pair $a$ and $1/\bar a$, are the zeros of a function of degree $1$, and this one divides it.
 
 [^degree]: The largest $k$ for which $\cos kt$ or $\sin kt$ is needed, if one writes the function as a sum of such terms and a constant.
 
@@ -39,9 +39,9 @@ With $s = \frac t2$ the function $\cos kt$ becomes $\cos 2ks$. So the degree dou
 
 *In $T_\infty$ nothing is irreducible, and so nothing ever finishes.* No element except the units is a product of irreducible ones, for there are none.
 
-There are [other rings of this kind][^leaves]. But this one has a second surprise.
+There are [other rings with elements that never finish][^leaves]. But this one has a second surprise.
 
-[^leaves]: One is made of polynomials [with fractions as exponents](/atom/ring.factors.no-atoms), where $x = x^{1/2} \cdot x^{1/2}$ and so on. In another one [a variable has a square root, and this has one](/atom/ring.factors.square-tower), again and again.
+[^leaves]: One is made of polynomials over a field [with fractions as exponents](/atom/ring.factors.no-atoms), where $x = x^{1/2} \cdot x^{1/2}$ and so on. In another one [a variable has a square root, and this has one](/atom/ring.factors.square-tower), again and again. There at least the variable never finishes.
 
 ## Is this ring worse than the first?
 
@@ -67,16 +67,16 @@ Six is even. So here is hope for a function with exactly these zeros. The zeros 
 $$d = \sin t\,\bigl(\cos\tfrac t2 - \sin\tfrac t2\bigr) .$$
 
 :::pause
-Show that $d$ divides $f$ and $g$ in $T_1$. Then write $d$ as a combination of $f$ and $g$. (With $c = \cos\frac t2$ and $s = \sin\frac t2$ we have $\cos t = c^2 - s^2$, $\sin t = 2sc$ and $1 = c^2 + s^2$.)
+Show that $d$ divides $f$ and $g$ in $T_1$. Then write $d$ as a combination of $f$ and $g$. (With $p = \cos\frac t2$ and $q = \sin\frac t2$ we have $\cos t = p^2 - q^2$, $\sin t = 2pq$ and $1 = p^2 + q^2$.)
 +++
-$\cos t = (c - s)(c + s)$, so $f = d \cdot (c + s)$. And
-$$\begin{aligned} \cos t + \sin t - 1 &= 2sc - 2s^2 \\ &= 2s\,(c - s) , \end{aligned}$$
-so $g = d \cdot 2s$. The two other factors have the combinations
-$$s = \tfrac12 \cdot 2s , \qquad c = (c + s) - s ,$$
-and $c \cdot c + s \cdot s = 1$. So $1$ is a combination of $c + s$ and $2s$, and $d$ is one of $f$ and $g$.
+$\cos t = (p - q)(p + q)$, so $f = d \cdot (p + q)$. And
+$$\begin{aligned} \cos t + \sin t - 1 &= 2pq - 2q^2 \\ &= 2q\,(p - q) , \end{aligned}$$
+so $g = d \cdot 2q$. The two other factors have the combinations
+$$q = \tfrac12 \cdot 2q , \qquad p = (p + q) - q ,$$
+and $p \cdot p + q \cdot q = 1$. So $1$ is a combination of $p + q$ and $2q$, and $d$ is one of $f$ and $g$.
 :::
 
-*The divisor that was missing in $T$ is there as soon as half the angle is admitted.* This happens always. Whatever functions one takes, after one halving the number of their common zeros on the circle is even.
+*The divisor that was missing in $T$ is there as soon as half the angle is admitted.* This happens always. Whatever functions one takes, if not all of them are $0$, then after one halving the number of their common zeros on the circle, counted with multiplicity, is even.
 
 :::atom ring.circle.half-angles | Nothing irreducible, but common divisors
 $T_\infty$ is an integral domain, and its units are the constants other than $0$.
@@ -227,5 +227,5 @@ Let $R$ be the set of all sums of products of rational whole numbers and of the 
 +++
 (a) Sums and products of such sums are again such sums, and $0$ and $1$ are among them. If $2$ were a unit in $R$, then $\frac12$ would be in $R$. It would satisfy such an equation, so it would be a whole number.
 
-(b) Let $a_k$ be the number with $a_k^{2^k} = 2$, so $a_0 = 2$ and $a_k = a_{k+1}^2$. So $a_{k+1}$ divides $a_k$. If $a_k$ divided $a_{k+1}$, then $a_{k+1} = a_{k+1}^2e$ with $e$ in $R$, so $a_{k+1}e = 1$, and $a_{k+1}$ would be a unit. Then its power $2$ would be a unit, against (a).
+(b) Let $a_k$ be the positive number with $a_k^{2^k} = 2$, so $a_0 = 2$ and $a_k = a_{k+1}^2$. So $a_{k+1}$ divides $a_k$. If $a_k$ divided $a_{k+1}$, then $a_{k+1} = a_{k+1}^2e$ with $e$ in $R$, so $a_{k+1}e = 1$, and $a_{k+1}$ would be a unit. Then its power $2$ would be a unit, against (a).
 :::

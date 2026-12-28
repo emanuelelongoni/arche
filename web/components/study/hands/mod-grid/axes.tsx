@@ -64,10 +64,14 @@ export default function Axes() {
                 {b.a2 > 1 ? <>{b.a2} divides <i>l</i></> : <><i>k</i> and <i>l</i> are whole</>}.
               </p>
               <p>{Math.abs(cross(v, w)) === 1 ? "It reaches every point." : `It reaches one point in ${Math.abs(cross(v, w))}.`}</p>
-              {b.a1 > 1 && <p>All coordinates of your moves are multiples of {b.a1}. So every linear function takes only such values.</p>}
+              {b.a1 > 1 && <p>All coordinates of your moves are multiples of {b.a1}. So at the points that the piece reaches every linear function takes only such values.</p>}
             </>
           ) : (
-            <p className="big">Both moves lie on one line through (0, 0). The piece stays on it, and no box is closed.</p>
+            <p className="big">
+              {[...v, ...w].every((x) => x === 0)
+                ? "Neither move leads away from (0, 0)."
+                : "Both moves lie on one line through (0, 0). The piece stays on it, and no box is closed."}
+            </p>
           )}
         </div>
       </div>

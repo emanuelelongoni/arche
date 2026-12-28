@@ -51,7 +51,7 @@ The second attempt is to read off the first axis from the coordinates. Let $N$ b
 
 $$f(p, q) = q - p .$$
 
-At the point $(2, 3)$ of $N$ it has the value $1$. *There is a point in $N$ that no coordinate shows, but another linear function does.*
+At the point $(2, 3)$ of $N$ it has the value $1$. *No coordinate takes the value $1$ on $N$, but another linear function does.*
 
 :::pause
 Take $y_1 = (2, 3)$ and $y_2 = (1, 1)$, which are a basis of $\mathbb{Z}^2$. The function $q - p$ is $0$ at $y_2$. Which multiples of $y_2$ belong to $N$?
@@ -84,7 +84,7 @@ $$\begin{gathered} F = Ry \oplus \ker f , \\ N = Ray \oplus (N \cap \ker f) . \e
 [^split]: ![split]
   The lines on which $f = q - p$ is constant, for the pattern of $(2, 0)$ and $(0, 3)$. The ringed point has the value $1$. The rest of the pattern is to be found on the line with the value $0$.
 
-$\ker f$ is a submodule of $F$, so it has a basis, and together with $y$ this is a basis of $F$. So it has $n - 1$ elements. Go on with $N \cap \ker f$ in $\ker f$. After at most $n$ steps nothing is left of $N$.
+$\ker f$ is a submodule of $F$, so it has a basis, and together with $y$ this is a basis of $F$. So it has $n - 1$ elements, for [all bases of $F$ have equally many](/read/dev.mod.free.rank.how-many). Go on with $N \cap \ker f$ in $\ker f$. After at most $n$ steps nothing is left of $N$.
 
 It remains to see that $a = a_1$ divides $a_2$. Take the function that has the value $1$ at $y_1$ and at $y_2$ and $0$ at the other $y_i$. On $N$ it takes the values $a_1$ and $a_2$. So the generator of its ideal divides $a_1$. As before it differs from $a_1$ by a unit only, and it divides $a_2$.
 
@@ -92,9 +92,7 @@ It remains to see that $a = a_1$ divides $a_2$. Take the function that has the v
 Let $R$ be a principal ideal domain, $F$ a free module over $R$ with a basis of $n$ elements, and $N$ a submodule. There are a basis $y_1, \dots, y_n$ of $F$, a number $r \le n$ and elements $a_1, \dots, a_r$ of $R$ other than $0$, such that $a_1y_1, \dots, a_ry_r$ is a basis of $N$ and $a_i$ divides $a_{i+1}$ for $1 \le i < r$.
 :::
 
-::drills axes
-
-The first number has now a meaning: $a_1$ is what the best linear function sees.
+The first number now has a meaning: $a_1$ is what the best linear function sees.
 
 ## The same with a matrix
 
@@ -103,6 +101,8 @@ There is another proof, and you may know it. Write a basis of $N$ as the columns
 ::proofs two-proofs
 
 If you want to calculate, take the matrix. For our two moves it is $\begin{pmatrix} 3 & 1 \\ 1 & 2 \end{pmatrix}$, with entries without a common divisor and the determinant $5$. So the box is $1$ by $5$ without any search. The function does not tell you how it can be found. But it says what $a_1$ is, without any choice of bases.
+
+::drills axes
 
 ## What a finitely generated module looks like
 
@@ -145,7 +145,7 @@ What dimension does a part $R$ contribute, and what a part $R/(a)$ with $a \ne 0
 $R$ contributes $1$ for every $j$, for $p^jR/p^{j+1}R$ is $R/(p)$. In $R/(a)$ let $p^i$ be the highest power of $p$ that divides $a$. The multiples of $p^j$ and those of $a$ together are the multiples of $p^{\min(i, j)}$. So for $j \ge i$ nothing changes any more from $p^j$ to $p^{j+1}$, and for $j < i$ the contribution is $1$. So $R/(a)$ contributes $1$ if $p^{j+1}$ divides $a$, and $0$ otherwise.
 :::
 
-[So the dimension][^count] is $r$ plus the number of the $a_i$ that are multiples of $p^{j+1}$. For large $j$ it is $r$. Now subtract. For each prime power we know *how many* $a_i$ it divides. Since each $a_i$ divides the next, these are the last ones in the list. So we know which ones, and we know the list, up to units. If $R$ is a field, there are no primes. Then there are no $a_i$ either, and $r$ is the dimension of $M$.
+[So the dimension][^count] is $r$ plus the number of the $a_i$ that are multiples of $p^{j+1}$. For large $j$ it is $r$. Now subtract. For each prime power we know *how many* $a_i$ it divides. Since each $a_i$ divides the next, these are the last ones in the list. How long the list is we know too: some prime divides $a_1$, which is no unit, and so it divides all $a_i$. So we know which ones each prime power divides, and we know the list, up to units. If $R$ is a field, there are no primes. Then there are no $a_i$ either, and $r$ is the dimension of $M$.
 
 [^count]: ![count]
   $\mathbb{Z}/2 \oplus \mathbb{Z}/12 \oplus \mathbb{Z}/24$ for the prime number $2$. The columns belong to the exponents $1, 2, 3$ in $2, 12, 24$. The rows are what one counts in $M$: three, two, one.
@@ -163,7 +163,7 @@ One point in five. And one can say it in one sentence: take $(1, 2)$ and five ti
 :::write whole-proof proof | The first axis
 Let $R$ be a principal ideal domain, $F$ a module with a finite basis, and $N \ne 0$ a submodule. Prove without looking back that there are a linear function $f$ from $F$ to $R$, an $a \ne 0$ in $R$ and a $y$ in $F$ with
 $$\begin{gathered} F = Ry \oplus \ker f , \\ N = Ray \oplus (N \cap \ker f) , \end{gathered}$$
-and that $a$ divides all values that linear functions take at $ay$.
+and that $a$ divides every value that a linear function takes on $N$.
 +++ hint
 Choose $f$ such that the generator of $f(N)$ has as few prime factors as possible. To compare $f$ with another function $g$, combine them.
 +++
@@ -172,6 +172,8 @@ Some coordinate function is not $0$ on $N$. Among all linear $f$ with $f(N) \ne 
 Let $g$ be linear and $d = ua + vg(x)$ a greatest common divisor of $a$ and $g(x)$. The function $h = uf + vg$ has $h(x) = d \ne 0$. The generator of $h(N)$ divides $d$, and $d$ divides $a$. As it does not have fewer prime factors than $a$, the three differ by units. So $a$ divides $g(x)$.
 
 For the coordinate functions this says that $x = ay$ with a $y$ in $F$. From $af(y) = f(x) = a$ we get $f(y) = 1$. Each $z$ in $F$ is $f(z)y + (z - f(z)y)$, and the second term is in $\ker f$. If $z$ is in $N$, then $f(z) = ra$, so $f(z)y = rx$ is in $N$, and so is the second term. If $ry$ lies in $\ker f$, then $r = f(ry) = 0$. So both sums are direct.
+
+Now let $g$ be linear and $z$ in $N$. We have $z = rx + z'$ with $z'$ in $N \cap \ker f$. As $a$ divides $g(x)$, only $g(z')$ is left. Let $g' = g - g(y)f$. This is $0$ at $y$, and at $z'$ it has the value $g(z')$. The function $f + g'$ has the value $a$ at $x$, so $a$ lies in the ideal of its values on $N$. By the choice of $f$ the generator of this ideal is $a$, up to a unit. So $a$ divides $(f + g')(z') = g(z')$.
 :::
 
 ## What to take with you

@@ -274,11 +274,14 @@ export default {
       const b = e.target.closest?.("[data-do]");
       if (!b) return;
       const wish = b.dataset.do;
-      if (wish === "x" || wish === "y") o.queue.push(wish);
       const n = +/^n([4-7])$/.exec(wish)?.[1];
+      // Whoever writes a word or chooses a group needs no move that shows what is acted on.
+      if (n || ["x", "y", "clear"].includes(wish)) o.auto = null;
+      if (wish === "x" || wish === "y") o.queue.push(wish);
       if (n || wish === "clear") Object.assign(o, { n: n || o.n, word: [], way: [UNIT], code: null, queue: [], step: null });
       if (!MOVES[wish]) return;
       used.groups = true;
+      o.auto = null;
       o.make(wish);
     });
     const under = (e) => {
@@ -295,6 +298,7 @@ export default {
       const key = under(e);
       if (!key) return;
       used.groups = true;
+      o.auto = null;
       o.make(key);
     });
   },
@@ -309,8 +313,9 @@ export default {
     const here = Math.round(p);
     if (here !== o.seen && Math.abs(p - here) < 0.06) {
       o.seen = here;
-      if (!still && here < 11 && (here !== 7 || o.n === 4)) o.auto = KEYS[here % 4];
+      o.auto = !still && here < 11 && (here !== 7 || (o.n === 4 && !o.word.length && !o.queue.length)) ? KEYS[here % 4] : null;
     }
+    if (here !== o.seen) o.auto = null;
     // It comes after the moves of the reader.
     if (o.auto && !o.move) {
       const key = o.auto;

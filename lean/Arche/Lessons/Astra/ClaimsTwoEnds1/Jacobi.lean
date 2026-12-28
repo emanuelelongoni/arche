@@ -267,3 +267,157 @@ theorem between (r : Rope p w) (h : Mode p w L u du) (hg : Shape g)
     fun _ he => reg_bound r h hg zero he)
 
 end Arche.Lessons.Astra.ClaimsTwoEnds1.Jacobi
+
+namespace Arche.Lessons.Astra.ClaimsTwoEnds1.Jacobi
+set_option autoImplicit false
+
+variable {p w f g k : ℝ → ℝ} {B : (ℝ → ℝ) → (ℝ → ℝ) → ℝ}
+
+lemma Shape.add (hf : Shape f) (hg : Shape g) : Shape (f + g) := by
+  refine ⟨by simp [hf.left,hg.left], by simp [hf.right,hg.right], ?_⟩
+  obtain ⟨C,hC⟩ := hf.lip
+  obtain ⟨D,hD⟩ := hg.lip
+  refine ⟨C+D, LipschitzOnWith.of_dist_le_mul fun x hx y hy => ?_⟩
+  rw [NNReal.coe_add,add_mul]
+  exact (dist_add_add_le _ _ _ _).trans
+    (add_le_add (hC.dist_le_mul x hx y hy) (hD.dist_le_mul x hx y hy))
+
+lemma Shape.smul (hf : Shape f) (c : ℝ) : Shape (c • f) := by
+  refine ⟨by simp [hf.left],by simp [hf.right],?_⟩
+  obtain ⟨C,hC⟩ := hf.lip
+  refine ⟨‖c‖₊*C,LipschitzOnWith.of_dist_le_mul fun x hx y hy => ?_⟩
+  rw [Pi.smul_apply,Pi.smul_apply,dist_smul₀,NNReal.coe_mul,mul_assoc]
+  exact mul_le_mul_of_nonneg_left (hC.dist_le_mul x hx y hy) (norm_nonneg _)
+
+lemma Shape.sub (hf : Shape f) (hg : Shape g) : Shape (f - g) := by
+  simpa [sub_eq_add_neg] using hf.add (hg.smul (-1))
+
+lemma Shape.zero : Shape 0 := by
+  exact ⟨rfl,rfl,0,LipschitzOnWith.of_dist_le_mul (by simp)⟩
+
+structure Form (B : (ℝ → ℝ) → (ℝ → ℝ) → ℝ) : Prop where
+  comm : ∀ f g, B f g = B g f
+  add : ∀ {f g k}, Shape f → Shape g → Shape k → B (f+g) k = B f k + B g k
+  smul : ∀ c : ℝ, ∀ {f k}, Shape f → Shape k → B (c • f) k = c * B f k
+
+lemma mass_comm (w f g : ℝ → ℝ) : mass w f g = mass w g f := by
+  apply intervalIntegral.integral_congr
+  intro x _
+  dsimp; ring
+
+lemma energy_comm (p f g : ℝ → ℝ) : energy p f g = energy p g f := by
+  apply intervalIntegral.integral_congr
+  intro x _
+  dsimp; ring
+
+lemma Rope.mass_form (r : Rope p w) : Form (mass w) := by
+  refine ⟨mass_comm w, ?_, ?_⟩
+  · intro f g k hf hg hk
+    unfold mass
+    rw [← intervalIntegral.integral_add (mass_int r hf hk) (mass_int r hg hk)]
+    apply intervalIntegral.integral_congr
+    intro x _
+    simp only [Pi.add_apply,mul_add,add_mul]
+  · intro c f k hf hk
+    unfold mass
+    rw [← intervalIntegral.integral_const_mul]
+    apply intervalIntegral.integral_congr
+    intro x _
+    simp only [Pi.smul_apply,smul_eq_mul]; ring
+
+lemma Rope.energy_form (r : Rope p w) : Form (energy p) := by
+  refine ⟨energy_comm p, ?_, ?_⟩
+  · intro f g k hf hg hk
+    unfold energy
+    rw [← intervalIntegral.integral_add (energy_int r hf hk) (energy_int r hg hk)]
+    apply intervalIntegral.integral_congr_ae
+    filter_upwards [hf.ae_diff,hg.ae_diff] with x df dg hx
+    rw [uIoc_of_le zero_le_one] at hx
+    have h := Ioc_subset_Icc_self hx
+    rw [deriv_add (df h) (dg h),mul_add,add_mul]
+  · intro c f k hf hk
+    unfold energy
+    rw [← intervalIntegral.integral_const_mul]
+    apply intervalIntegral.integral_congr_ae
+    filter_upwards [hf.ae_diff] with x df hx
+    rw [uIoc_of_le zero_le_one] at hx
+    rw [deriv_const_smul c (df (Ioc_subset_Icc_self hx)),smul_eq_mul]
+    ring
+
+lemma Form.sub (b : Form B) (hf : Shape f) (hg : Shape g) (hk : Shape k) :
+    B (f-g) k = B f k - B g k := by
+  simpa [sub_eq_add_neg, b.smul (-1) hg hk] using
+    (b.add hf (hg.smul (-1)) hk).trans (congrArg (B f k + ·) (b.smul (-1) hg hk))
+
+
+lemma Form.pythagoras (b : Form B) (hf : Shape f) (hg : Shape g) (ho : B f g = 0) :
+    B (f+g) (f+g) = B f f + B g g := by
+  rw [b.add hf hg (hf.add hg),b.comm f (f+g),b.comm g (f+g),b.add hf hg hf,
+    b.add hf hg hg,b.comm g f,ho,zero_add,add_zero]
+
+variable {L : ℕ → ℝ} {u du : ℕ → ℝ → ℝ} {n : ℕ}
+
+lemma mix_expand {ι : Type} (b : Form B) (hg : Shape g) (v : ι → ℝ → ℝ)
+    (hv : ∀ i, Shape (v i)) (s : Finset ι) :
+    Shape (∑ i ∈ s, v i) ∧ B (∑ i ∈ s, v i) g = ∑ i ∈ s, B (v i) g := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    simp only [Finset.sum_empty]
+    refine ⟨Shape.zero, ?_⟩
+    simpa using b.smul 0 Shape.zero hg
+  | @insert i s hi ih =>
+    rw [Finset.sum_insert hi,Finset.sum_insert hi,b.add (hv i) ih.1 hg,ih.2]
+    exact ⟨(hv i).add ih.1,rfl⟩
+
+lemma mix_eq (u : ℕ → ℝ → ℝ) (a : Fin n → ℝ) :
+    mix u a = ∑ i, a i • u i := by
+  ext x
+  simp [mix,Finset.sum_apply]
+
+lemma Tones.shape (t : Tones p w L u du) (r : Rope p w) (i : ℕ) :
+    Shape (u i) := (t.mode i).shape r
+
+lemma Tones.mix_shape (t : Tones p w L u du) (r : Rope p w) (a : Fin n → ℝ) :
+    Shape (mix u a) := by
+  rw [mix_eq]
+  exact (mix_expand r.mass_form Shape.zero (fun i => a i • u i)
+    (fun i => (t.shape r i).smul (a i)) Finset.univ).1
+
+lemma Form.mix_left (b : Form B) (r : Rope p w) (t : Tones p w L u du) (a : Fin n → ℝ)
+    (hg : Shape g) : B (mix u a) g = ∑ i, a i * B (u i) g := by
+  rw [mix_eq,(mix_expand b hg (fun i => a i • u i)
+    (fun i => (t.shape r i).smul (a i)) Finset.univ).2]
+  exact Finset.sum_congr rfl fun i _ => b.smul _ (t.shape r i) hg
+
+lemma Tones.orth (t : Tones p w L u du) (r : Rope p w) {i j : ℕ} (h : i ≠ j) :
+    mass w (u i) (u j) = 0 ∧ energy p (u i) (u j) = 0 := by
+  have H := energy_comm p (u i) (u j)
+  rw [(t.mode i).green r (t.shape r j),(t.mode j).green r (t.shape r i),
+    mass_comm w (u j) (u i)] at H
+  have hz := (mul_eq_zero.mp (show (L i - L j)*mass w (u i) (u j) = 0 by
+    rw [sub_mul,H,sub_self])).resolve_left (sub_ne_zero.mpr (t.strict.injective.ne h))
+  exact ⟨hz,by rw [(t.mode i).green r (t.shape r j),hz,mul_zero]⟩
+
+lemma Tones.project (t : Tones p w L u du) (r : Rope p w) (a : Fin n → ℝ) (i : Fin n) :
+    mass w (mix u a) (u i) = a i := by
+  rw [r.mass_form.mix_left r t a (t.shape r i),Finset.sum_eq_single i]
+  · rw [t.norm,mul_one]
+  · exact fun j _ h => by rw [(t.orth r (Fin.val_ne_of_ne h)).1,mul_zero]
+  · simp
+
+lemma Tones.mass_mix (t : Tones p w L u du) (r : Rope p w) (a : Fin n → ℝ) :
+    mass w (mix u a) (mix u a) = ∑ i, a i ^ 2 := by
+  rw [r.mass_form.mix_left r t a (t.mix_shape r a)]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [mass_comm,t.project r a i,sq]
+
+lemma Tones.energy_mix (t : Tones p w L u du) (r : Rope p w) (a : Fin n → ℝ) :
+    energy p (mix u a) (mix u a) = ∑ i : Fin n, L i * a i ^ 2 := by
+  rw [r.energy_form.mix_left r t a (t.mix_shape r a)]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [(t.mode i).green r (t.mix_shape r a),mass_comm,t.project r a i]
+  ring
+

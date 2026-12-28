@@ -1,0 +1,22 @@
+import Mathlib
+open Set MeasureTheory Filter
+open scoped Topology NNReal Interval
+#check intervalIntegral.integral_pos_of_nonneg_of_exists_pos
+#check intervalIntegral.integral_pos_of_continuousOn
+#check intervalIntegral.integral_pos
+#check intervalIntegral.integral_mono_interval
+#check AbsolutelyContinuousOnInterval.mono
+#check AbsolutelyContinuousOnInterval.integral_deriv_mul_eq_sub
+#check IntervalIntegrable.mono_set
+#check IntervalIntegrable.mono_set'
+#check tendsto_add_atTop_iff_nat
+#check tendsto_pow_atTop_nhds_zero_of_lt_one
+#check tendsto_of_tendsto_of_tendsto_of_le_of_le
+#check Real.tendsto_sqrt
+#check tendsto_zero_iff_abs_tendsto_zero
+#check Real.sqrt_sq_eq_abs
+#check intervalIntegral.integral_mono_on_of_le_Ioo
+#check intervalIntegral.integral_nonneg_of_forall
+#check intervalIntegral.integral_nonneg
+#check isCompact_Icc.exists_isMinOn
+#check ContinuousOn.exists_pos_of_integral_pos

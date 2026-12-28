@@ -403,7 +403,7 @@ private lemma motion (h : Tone p w u v l n) (r : Rope p w)
     rw [sqrt_div pw.le,sqrt_mul pp.le]
     have sp := sqrt_pos.2 pp
     field_simp
-    <;> rw [sq_sqrt pp.le]
+    rw [sq_sqrt pp.le]
   refine ⟨h.cv,(continuousOn_const.mul (r.cp.mul r.cw).sqrt).mul h.cu,
     continuousOn_const.mul (r.cw.div r.cp (fun t ht => (r.pp t ht).ne')).sqrt,
     cd.div (continuousOn_const.mul (r.cp.mul r.cw)) (fun t ht =>
@@ -424,8 +424,8 @@ private lemma motion (h : Tone p w u v l n) (r : Rope p w)
       rw [mul_pow,sq_sqrt pl.le,sq_sqrt (mul_pos pp (r.pw t j)).le]
     change -(c t / p t) * (c t * u t) = _
     field_simp
-    <;> rw [cs]
-    <;> ring
+    rw [cs]
+    ring
   · intro t ht
     have j : t ∈ J := Ioo_subset_Icc_self ht
     have pp := r.pp t j
@@ -436,12 +436,11 @@ private lemma motion (h : Tone p w u v l n) (r : Rope p w)
       convert ((hd t ht).sqrt ps.ne').const_mul (√l) using 1
       unfold c
       field_simp
-      <;> rw [sq_sqrt ps.le]
-      <;> ring
+      rw [sq_sqrt ps.le]
+      ring
     convert dc.mul ((h.du t j).hasDerivAt (Icc_mem_nhds ht.1 ht.2)) using 1
     change A t * v t + _ * (c t * u t) = _
     rw [eq t j]
-    change c t / p t * v t + _ * (c t * u t) = _
     ring
 
 private lemma speed_bound (H : Motion X Y A B) (t : ℝ) (ht : t ∈ J) :

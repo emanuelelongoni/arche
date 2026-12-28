@@ -7,6 +7,7 @@ import { at, complex, CX, CY, Hold, ONE, Plane, Said, through } from "./plane";
 
 const FIRST: Point[] = [[0.7, 0.6], [-0.9, 0.3], [0.2, -0.9], [1.9, 0.9]];
 const own = kept({ all: FIRST, k: 4, R: 1.4, c: [0.9, -0.7] as Point });
+const WIDEST = 3;
 const count = (n: number) => (n === 1 ? "one zero" : `${n || "no"} zeros`);
 
 /** The reader's own zeros and a disc: the values go round 0 as often as there are zeros inside. With `leash`, a constant is added. */
@@ -76,7 +77,7 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
       </div>
       <Said tall="9em">
         <p>
-          The disc has the radius <Scrub value={R} min={0.2} max={3} step={0.1} px={12} label="Radius of the disc" show={(v) => dec(v, 1)} on={(v) => own.set({ R: +v.toFixed(1) })} />.
+          The disc has the radius <Scrub value={R} min={0.2} max={WIDEST} step={0.1} px={12} label="Radius of the disc" show={(v) => dec(v, 1)} on={(v) => own.set({ R: +v.toFixed(1) })} />.
         </p>
         {edge ? (
           <p className="big">A zero lies on the edge. Then f(z) runs through 0, and there is no number of turns.</p>
@@ -85,7 +86,7 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
             <p className="big">
               {count(n)[0].toUpperCase() + count(n).slice(1)} inside, and f(z) goes {n ? (n === 1 ? "once" : `${n} times`) : "0 times"} round 0.
             </p>
-            <p>{n === 0 ? "The values may run round 0 for a while. But they turn back, and in the end no turn is left." : n === k ? "All zeros are inside. A larger disc changes nothing any more." : "For a zero a outside, the direction of z − a swings to and fro, and adds nothing in the end. Widen the disc until the edge passes over it."}</p>
+            <p>{n === 0 ? "The values may run round 0 for a while. But they turn back, and in the end no turn is left." : n === k ? "All zeros are inside. A larger disc changes nothing any more." : `For a zero a outside, the direction of z − a swings to and fro, and adds nothing in the end. ${zeros.some((a) => size(a) > R && size(a) < WIDEST) ? "Widen the disc until the edge passes over it." : "Pull it over the edge into the disc."}`}</p>
           </>
         ) : (
           <>
@@ -103,7 +104,7 @@ export default function Zeros({ show = "count" }: { show?: "count" | "leash" }) 
             </p>
           </>
         )}
-        {leash && away.length > 0 && <p>Zeros of f + c outside the drawing: {away.map((a) => complex(a, 2)).join(", ")}.</p>}
+        {leash && away.length > 0 && <p>Zeros of f + c whose rings do not fit in the drawing: {away.map((a) => complex(a, 2)).join(", ")}.</p>}
       </Said>
       <p className="lab">The second drawing shows f(z){leash ? " in green and f(z) + c in orange" : ""}. The directions seen from 0 are true, the distances are pressed together.{hidden && " Here a curve comes so close to 0 that the point hides on which side it passes."}</p>
     </>

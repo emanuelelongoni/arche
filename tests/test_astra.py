@@ -187,7 +187,8 @@ def test_the_drawing_of_a_story_is_read_with_it(repo):
     days = "web/components/days"
     before = astra.Tree(commit(repo, {f"{days}/stories/Pair.tsx": "text\n", f"{days}/pictures/Pair.tsx": "a drawing\n"}))
     assert before.parts("story:Pair") == [f"{days}/pictures/Pair.tsx", f"{days}/stories/Pair.tsx"]
-    after = astra.Tree(commit(repo, {f"{days}/pictures/Pair.tsx": "another drawing\n"}))
+    after = astra.Tree(commit(repo, {f"{days}/pictures/Pair.tsx": "another drawing\n", f"{days}/Pair.tsx": "to play with\n"}))
+    assert after.context("story:Pair") == [f"{days}/Pair.tsx"]
     assert before.fingerprint("story:Pair") != after.fingerprint("story:Pair")
 
 

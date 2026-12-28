@@ -9,7 +9,9 @@ test("a visitor is told what this place is, and can try a question", async ({ pa
   await expect(page.getByText(/All of them are drafts written by AI/)).toBeVisible();
   const card = page.locator(".welcome__card");
   await card.scrollIntoViewIfNeeded();
-  await card.getByRole("button").first().click();
+  // There is another question each day. Some ask for numbers, and then "Check" waits until one has written them.
+  for (const box of await card.getByRole("textbox").all()) await box.fill("7");
+  await card.getByRole("button", { disabled: false }).first().click();
   await expect(page.getByRole("link", { name: "Find where to begin" })).toBeVisible();
   // To try the question is not to begin.
   expect(await page.evaluate(() => localStorage.getItem("arche-drills"))).toBeNull();

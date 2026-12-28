@@ -135,9 +135,9 @@ And if one knows nothing but the smallest eigenvalue $m$ and the largest $L$? Th
 
 $$|x_k - x_*|_A \le 2\left(\frac{\sqrt\kappa - 1}{\sqrt\kappa + 1}\right)^k|x_*|_A .$$
 
-For steepest descent the factor for each step is $\frac{\kappa - 1}{\kappa + 1}$ in the worst case. With $\kappa = 10\,000$ these are $0.9802$ and $0.9998$. To gain a given factor, one needs about $\sqrt\kappa$ steps where the other method may need $\kappa$.
+For steepest descent the factor for each step is $\frac{\kappa - 1}{\kappa + 1}$ in the worst case. With $\kappa = 10\,000$ these are $0.9802$ and $0.9998$. So to make the error smaller by a given factor, a number of steps of the order of $\sqrt\kappa$ is always enough, and often far fewer will do. Steepest descent may need a number of the order of $\kappa$.
 
-[^cheb]: Stretched to this interval and divided by its value at $0$, such a polynomial $P$ of degree $k$ takes the values $\pm M$ in turn at $k + 1$ points, where $M$ is its greatest absolute value there. If another $Q$ stayed below $M$, then $P - Q$ would change its sign from each of these points to the next. It would have $k$ zeros between them and one more at $0$, which is too many for its degree. The proof of the estimate is [here](/atom/ana.optimisation.conjugate.proof).
+[^cheb]: Stretched to this interval and divided by its value at $0$, such a polynomial $P$ of degree $k$ takes the values $\pm M$ in turn at $k + 1$ points, where $M$ is its greatest absolute value there. Suppose that another polynomial $Q$ of degree at most $k$ with $Q(0) = 1$ had $|Q(t)| < M$ on the whole interval. Then $P - Q$ would change its sign from each of these points to the next. It would have $k$ zeros between them and one more at $0$, which is too many for its degree. The proof of the estimate is [here](/atom/ana.optimisation.conjugate.proof).
 
 ::drills polynomials
 

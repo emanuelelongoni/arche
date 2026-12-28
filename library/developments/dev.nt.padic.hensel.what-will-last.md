@@ -55,7 +55,7 @@ It is not. Take $x^2 = 3$ and $p = 3$. Here $0$ is a root modulo $3$. But a $3$-
 
 What is the reason in both cases? Look at the first steps of the expansion that [we know from Newton's method](/read/dev.ana.deriv.newton.what-was-dropped):
 $$f(a + h) = f(a) + f'(a)\,h + c\,h^2 .$$
-Here $f$ has $p$-adic integers as coefficients, $a$ and $h$ are $p$-adic integers, and so is $c$. The number $f'(a)$ is called the *slope* at $a$. In our two cases it is $0$ and $2$. Let $a$ be a root modulo $p$. We want to choose an $h$ that is divisible by $p$, so that everything vanishes. Then $c\,h^2$ is smaller than $h$. If the slope is a unit, a change of $h$ by one digit changes the value at the same digit. Then each digit is forced, and any root modulo $p$ will do. If $p$ divides the slope, the term $f'(a)\,h$ shows a digit of $h$ only later. For $x^2$ and $p = 2$ the slope is $2a$, and this is why we saw everything one step late.
+Here $f$ has $p$-adic integers as coefficients, $a$ and $h$ are $p$-adic integers, and so is $c$. The number $f'(a)$ is called the *slope* at $a$. In our two cases it is $0$ and $2$. Let $a$ be a root modulo $p$. We want to choose an $h$ that is divisible by $p$, so that everything vanishes. If $h$ is not $0$, then $c\,h^2$ is smaller than $h$. If the slope is a unit, a change of $h$ by one digit changes the value at the same digit. Then each digit is forced, and a root modulo $p$ with such a slope is enough. If $p$ divides the slope, the term $f'(a)\,h$ shows a digit of $h$ only later. For $x^2$ and $p = 2$ the slope is $2a$, and this is why we saw everything one step late.
 
 So the value must be small *compared with the slope*. But how small?
 
@@ -76,8 +76,9 @@ Continue the row for $a^2 - 17$ by one number. Which rule do you see?
 The next number is $34$. If $2$ divides the value $m$ times, then it divides the step $h$ exactly $m - 1$ times. The first two terms cancel, and here $c = 1$. So the new value is $h^2$, and $2$ divides it $2m - 2$ times. This grows if $m > 2$.
 :::
 
-The rule also shows where the border is. With $m = 2$ the value would never become smaller. Write $\delta = |f'(a)|_p$ for the size of the slope. The step has the size $|f(a)|_p / \delta$. The size of the new value is at most the square of this. If the old value is not $0$, we want the new one to be smaller:
+The rule also shows where the border is. With $m = 2$ the value does not become smaller. This happens for $x^2 = 5$. From $1$ the step leads to $3$, and $2$ divides both values, $-4$ and $4$, exactly twice. Write $\delta = |f'(a)|_p$ for the size of the slope. The step has the size $|f(a)|_p / \delta$. If $|f(a)|_p \le \delta$, the step is a $p$-adic integer, and the size of the new value is at most the square of the size of the step. If the old value is not $0$, we want the new one to be smaller. For this it is enough that
 $$\frac{|f(a)|_p^2}{\delta^2} < |f(a)|_p , \quad\text{that is}\quad |f(a)|_p < \delta^2 .$$
+Since $\delta \le 1$, the step is then a $p$-adic integer too.
 
 :::atom nt.padic.hensel | The value against the square of the slope
 Let $f$ be a polynomial with $p$-adic integers as coefficients, and let $a$ be a $p$-adic integer with
@@ -153,7 +154,7 @@ For example $-7$ is a square in $\mathbb{Q}_2$, because $-7 = 1 - 8$. And if $p$
 
 ## Solutions other than zero
 
-In the next steps we shall study equations like $x^2 + y^2 = 3z^2$. All terms have the same degree. Then one can multiply a solution by a number, and one solution is always there: all unknowns are $0$. It tells us nothing. We ask for another one.
+In the next steps we shall study equations like $x^2 + y^2 = 3z^2$. All terms have the same positive degree. Then one can multiply a solution by a number, and one solution is always there: all unknowns are $0$. It tells us nothing. We ask for another one.
 
 Is there a solution in $\mathbb{Q}_p$ other than zero? We may multiply it by a power of $p$, so that all unknowns are $p$-adic integers, and *not all of them* are divisible by $p$. Take the last $n$ digits. Then we have a solution modulo $p^n$ in integers that are not all divisible by $p$. The converse is true as well, and you will prove it at the end of the page.
 

@@ -139,7 +139,7 @@ export default function SquareRoots({ show = "tree" }: { show?: "tree" | "shoots
         <div className="duo">
           <div className="nt-keep" style={{ "--keep": "6em" } as React.CSSProperties}>
             <p>
-              The value: {signed(a)}² {c < 0 ? "+" : "−"} {Math.abs(c)} = {signed(a * a - c)}. {exact ? "It is 0." : `${p} divides it ${often(s.m)}.`}
+              The value: {a < 0 ? `(${signed(a)})` : a}² {c < 0 ? "+" : "−"} {Math.abs(c)} = {signed(a * a - c)}. {exact ? "It is 0." : `${p} divides it ${often(s.m)}.`}
             </p>
             <p>
               The slope: 2 · {a < 0 ? `(${signed(a)})` : a} = {signed(2 * a)}. {a ? `${p} divides it ${often(s.s)}.` : "It is 0."}
@@ -157,7 +157,7 @@ export default function SquareRoots({ show = "tree" }: { show?: "tree" | "shoots
                   {s.m} is more than 2 · {s.s}. There is a root near {signed(a)}.
                 </p>
                 <p>
-                  {p} divides its distance from {signed(a)} exactly {often(s.right)}, for {s.m} − {s.s} = {s.right}. So the last {s.right === 1 ? "digit" : `${s.right} digits`} of {signed(a)} {s.right === 1 ? "is" : "are"} right, and the next one is wrong.
+                  The difference between the root and {signed(a)} is divisible by {p} exactly {often(s.right)}, for {s.m} − {s.s} = {s.right}. So the last {s.right === 1 ? "digit" : `${s.right} digits`} of {signed(a)} {s.right === 1 ? "is" : "are"} right, and the next one is wrong.
                 </p>
               </>
             ) : (

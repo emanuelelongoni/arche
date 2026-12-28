@@ -34,7 +34,7 @@ lemma factor (n : ℕ) :
   ext i j
   have hp := Nat.gcd_pos_of_pos_left (j.val+1) (Nat.succ_pos i.val)
   have hle := (Nat.gcd_le_left (j.val+1) (Nat.succ_pos i.val)).trans i.isLt
-  rw [table,of_apply, ← totients hp hle,mul_apply,sum_filter]
+  rw [table,of_apply, ← totients hp hle,Matrix.mul_apply,sum_filter]
   refine sum_congr rfl fun r _ => ?_
   rw [mul_diagonal,transpose_apply]
   simp only [incidence,of_apply,Nat.dvd_gcd_iff]
@@ -55,6 +55,7 @@ theorem certificate (n : ℕ) : (table n).rank = n := by
     rw [factor,det_mul,det_mul,det_transpose,det_incidence,det_diagonal,one_mul,mul_one]
     apply prod_ne_zero_iff.mpr
     intro i _
+    unfold weights
     exact_mod_cast (Nat.totient_pos.mpr (Nat.succ_pos i.val)).ne'
   exact (rank_of_det_mem_nonZeroDivisors (mem_nonZeroDivisors_iff_ne_zero.mpr h)).trans
     (Fintype.card_fin n)

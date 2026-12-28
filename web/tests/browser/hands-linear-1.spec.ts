@@ -350,9 +350,11 @@ test("ranks of powers, a product read by rows and by columns, sums of powers", a
   const ranks = plates(page, "Rank of A to the power 3");
   await expect(ranks).toContainText("No matrix has these ranks.");
   await step(page, ranks, "Rank of A to the power 3", ["ArrowRight"]);
+  await expect(ranks).toContainText("The image of A3 lies inside it, and there 2 dimensions would have to go.");
+  await step(page, ranks, "Rank of A to the power 4", ["ArrowRight"]);
   await expect(ranks).toContainText("There is such a matrix.");
   await step(page, ranks, "Rank of I, the number of rows", Array(3).fill("ArrowLeft"));
-  await expect(ranks).toContainText("The first step loses nothing");
+  await expect(ranks).toContainText("the map kills nothing");
   await open(page, "dev.lin.rank.rows.thousand-rows");
   const width = plates(page, "B, row 1, column 1");
   await width.getByRole("button", { name: "column 3" }).click();

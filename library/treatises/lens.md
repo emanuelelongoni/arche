@@ -15,7 +15,7 @@ A curve, and above it a lens. In the lens one sees a small piece of the curve, e
 
 At first there are hills. Then there is one slope, a little bent. And then a straight line, wherever the point is.
 
-From very far everything looks like a point, and from very near this curve looks like a line. A line through a given point is known by one number. So there is one number for each point of the curve, and this page asks what these numbers are worth. For whoever looks through a lens sees only what is near. How does one come back from there to the whole?
+From very far everything looks like a point, and from very near this curve looks like a line. A line through a given point is known by one number. So there is one number for each point of the curve. What are these numbers worth? Whoever looks through a lens sees only what is near. How does one come back from there to the whole?
 
 ## Straight
 @ When does a curve have a slope?
@@ -139,7 +139,7 @@ $$f\left(a+\tfrac x{\sqrt n}\right)^n\;\to\;e^{-\frac c2x^2}.$$ {bell}
 
 One of them is hidden in $n!$, for this is the area under $t^ne^{-t}$ from $0$ on. (The slope of $t^ne^{-t}$ is $nt^{n-1}e^{-t}-t^ne^{-t}$, and for $n\ge1$ the function $t^ne^{-t}$ is $0$ at the beginning and tends to $0$ far away. So the area for $n$ is $n$ times the area for $n-1$, and for $0$ it is $1$.) The top is at $t=n$. Measure across in units of $n$, so $t=ns$. Then the function is $\left(\frac ne\right)^n$ times the $n$-th power of $s\,e^{1-s}$, a hill with the top at $1$ and with $c=1$. In the lens, $t=n+\sqrt n\,x$, so
 $$n!=\sqrt n\left(\frac ne\right)^n\cdot A_n,$$
-where $A_n$ is the area under the curve in the lens. It begins at $x=-\sqrt n$, where $t=0$, and we let it be $0$ to the left of that. This curve tends to $e^{-x^2/2}$ at each $x$. {T0: The areas tend to the area under the bell too. For that it is not enough that the curves do. But all of them lie below one curve with a finite area, $e^{-x^2/2}$ on the left of $0$ and $e^{-x^2/(2+2x)}$ on the right, and that is enough.} {T0: [The area under the bell](R:dev.ana.integral.gaussian.under-the-bell) $e^{-x^2/2}$ is $\sqrt{2\pi}$.} So
+where $A_n$ is the area under the curve in the lens. It begins at $x=-\sqrt n$, where $t=0$, and we let it be $0$ to the left of that. This curve tends to $e^{-x^2/2}$ at each $x$. The areas tend to the area under the bell too. For that it is not enough that the curves do. But all of them lie below one curve with a finite area, $e^{-x^2/2}$ on the left of $0$ and $e^{-x^2/(2+2x)}$ on the right, and [that is enough](/atom/ana.measure.dominated). [The area under the bell](R:dev.ana.integral.gaussian.under-the-bell) $e^{-x^2/2}$ is $\sqrt{2\pi}$. So
 $$n!\approx\sqrt{2\pi n}\left(\frac ne\right)^n .$$ {stirling}
 For $n=10$ this gives $3598696$, and $10!$ is $3628800$. There is [another way to it](R:dev.ana.series.stirling.pack-of-cards), with a pack of cards.
 
@@ -158,7 +158,7 @@ What we knew stays true. If one map follows another, the linear maps follow one 
 
 Take the map that squares a complex number $z=x+iy$. Because $(z+h)^2=z^2+2zh+h^2$, its linear map is multiplication by $2z$. So for $z\ne0$ the squares in the lens are only turned, and stretched $2|z|$ times, and they stay squares. At $z=0$ the linear map is $0$, and it presses them into a point. There one needs the second lens again, and it shows the squaring itself. It takes $h$ to $h^2$. The angle through which one turns from the axis on the right to $h$ is doubled, where full turns do not count.
 
-In this fold the determinant is $0$ along a whole line. The squares are pressed flat there, and beyond it the net comes back on itself. {T0: Where the determinant is not $0$ and the linear map changes continuously with the point, the map can be undone near the point. This is the inverse function theorem.}
+In this fold the determinant is $0$ along a whole line. The squares are pressed flat there, and beyond it the net comes back on itself. Where the determinant is not $0$ and the linear map changes continuously with the point, the map can be undone near the point. This is [the inverse function theorem](/atom/ana.contract.inverse-function).
 
 ## What no lens shows
 @ Is a function known by all its lenses at one point?

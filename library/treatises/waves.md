@@ -22,7 +22,7 @@ Suppose that the shape $f$ is a sum of waves, $f(x)=\sum c_n\sin n\pi x$. How mu
 
 $$c_n=2\int_0^1 f(x)\,\sin n\pi x\,dx .$$
 
-Geometry knows this. Functions are vectors, the area under a product is the scalar product, the waves stand at right angles, and $c_n$ is the shadow of $f$ on one axis. Pythagoras then holds with infinitely many sides: $\sum c_n^2=2\int f^2$. {parseval} {T0:For a finite sum this is multiplying out. For infinitely many waves it is Parseval's theorem. We use it again for closed curves.}
+Geometry knows this. Functions are vectors, the area under a product is the scalar product, the waves stand at right angles, and $c_n$ is the shadow of $f$ on one axis. Pythagoras then holds with infinitely many sides: $\sum c_n^2=2\int f^2$. {parseval} For a finite sum this is multiplying out. For infinitely many waves it is [Parseval's theorem](/atom/ana.fourier.parseval). We use it again for closed curves.
 
 For a string pulled to the height $h$ at the place $a$ the integral gives
 
@@ -43,20 +43,20 @@ Where the shape jumps, they do not. Look at the lower line. It runs from $x=0$ t
 
 $$\frac2\pi\int_0^{u}\frac{\sin t}{t}\,dt ,$$
 
-which is largest at $u=\pi$. For beyond $\pi$ the arches of $\frac{\sin t}t$ lie in turn below and above zero, and each is smaller than the one before. The value there is about $1.179$, where it ought to be $1$. So for every large number of waves, however large, the sum rises too high somewhere near the end, by about nine hundredths of the jump. {gibbs} {T:The same happens at a jump inside, if the shape is smooth on both sides of it, up to the jump.} Only the place where it does so moves closer to the edge.
+which is largest at $u=\pi$. For beyond $\pi$ the arches of $\frac{\sin t}t$ lie in turn below and above zero, and each is smaller than the one before. The value there is about $1.179$, where it ought to be $1$. So for every large number of waves, however large, the sum rises too high somewhere near the end, by about nine hundredths of the jump. {gibbs} At a jump inside, if the shape is smooth on both sides of it, up to the jump, the sums go too far by the same share of the jump. {inside} Only the place where they do so moves closer to the edge.
 
 There is a cure. Do not take the last sum, but the average of the first $N$ sums, and count the empty sum, which is $0$, as the first. [[#cure]]This replaces each value of $f$ by an average of its neighbours. For that let $f$ be continued beyond the ends: as an odd function that repeats itself after $2$, and with the value $0$ at all whole numbers. The neighbour at the distance $t$, with $t$ from $-1$ to $1$, has the weight
 
 $$\frac1{2N}\Bigl(\frac{\sin(N\pi t/2)}{\sin(\pi t/2)}\Bigr)^2 .$$
 
-(At $t=0$ this means $\frac N2$.) It is a square, so it is *never negative*, and for large $N$ almost all the weight gathers near the point. {T0:That the waves add up to this formula is a calculation with sines.} Such an average cannot shoot over: if $f$ stays between $-C$ and $C$, so does the average. And for every continuous $f$ that is $0$ at both ends it comes close to $f$ everywhere at once. {fejer} So every continuous shape with fixed ends is made of waves after all, if one adds them with patience. That is Fejér's theorem. He proved it in 1900, at the age of twenty.
+(At $t=0$ this means $\frac N2$.) It is a square, so it is *never negative*, and for large $N$ almost all the weight gathers near the point. That the waves add up to this formula is [a calculation with sines](/atom/ana.fourier.fejer). Such an average cannot shoot over: if $f$ stays between $-C$ and $C$, so does the average. And for every continuous $f$ that is $0$ at both ends it comes close to $f$ everywhere at once. {fejer} So every continuous shape with fixed ends is made of waves after all, if one adds them with patience. That is Fejér's theorem. He proved it in 1900, at the age of twenty.
 
 ## The roundest shape
 @ What can a sum of waves know about a shape?
 
 A closed cord lies on the floor. How must it lie to enclose the most? Everybody knows the answer. Few have seen a reason, and waves give one in five lines.
 
-Let the cord be $2\pi$ long, a smooth curve without crossings, and walk along it at speed $1$, with the inside on the left. After the time $t$ we stand at $z(t)$, a complex number, and after $2\pi$ we are back. So $z$ is a sum of waves that fit into $2\pi$. This is the theorem on the string once more, with cosines and sines together: {T0:For smooth closed curves it is proved in the same way.}
+Let the cord be $2\pi$ long, a smooth curve without crossings, and walk along it at speed $1$, with the inside on the left. After the time $t$ we stand at $z(t)$, a complex number, and after $2\pi$ we are back. So $z$ is a sum of waves that fit into $2\pi$. This is the theorem on the string once more, with cosines and sines together, and [smooth closed curves are such sums](/atom/ana.fourier.smooth):
 
 $$z(t)=\sum_{n}c_n\,e^{int},$$
 
@@ -99,7 +99,7 @@ $$\begin{aligned}V&=\int x^2|f(x)|^2dx,\\W&=\int \xi^2|\hat f(\xi)|^2d\xi .\end{
 
 $$\begin{aligned}1=\int |f|^2&=-\int x\,\bigl(|f|^2\bigr)'dx\\&\le\ 2\int |x f|\,|f'|\\&\le\ 2\,\sqrt V\,\sqrt{\textstyle\int|f'|^2} .\end{aligned}$$
 
-To differentiate is to multiply the share of $\xi$ by $2\pi i\xi$, so the last integral is $4\pi^2W$, by Pythagoras. {T:That Pythagoras holds on the whole line too is Plancherel's theorem.} Therefore
+To differentiate is to multiply the share of $\xi$ by $2\pi i\xi$, so the last integral is $4\pi^2W$, by Pythagoras. That Pythagoras holds on the whole line too is [Plancherel's theorem](/atom/ana.transform.plancherel). {plancherel} Therefore
 
 $$\sqrt V\,\sqrt W\ \ge\ \frac1{4\pi}. \qquad\square$$ {uncertainty}
 
@@ -107,12 +107,12 @@ When are the two sides equal? In the second line nothing may cancel: where $f'$ 
 
 [[short|A short knock]] [[long|A long tone]]
 
-{T:Now a word of physics.} In quantum mechanics $f$ describes a particle, and $\hat f$ its momentum, which is $\xi$ times Planck's constant. The same three lines are then Heisenberg's principle. It is not about clumsy instruments. It is about waves.
+In quantum mechanics $f$ describes a particle, and $\hat f$ its momentum, which is $\xi$ times Planck's constant. The same three lines are then Heisenberg's principle. It is not about clumsy instruments. It is about waves.
 
 ## One tool, four times
 The same thought carried each step. Multiply by a wave, integrate, and whatever does not swing in time with it cancels.
 
-It is not tied to strings. It asks only for functions on something that can be shifted, and for waves, which a shift merely multiplies by a number, as it does the $e^{2\pi i x\xi}$. {shift} On the last digits $1,3,7,9$, which can be multiplied, such waves share out the primes. On a finite group that does not commute they become matrices, and their traces are its characters. {T0:This is told, not shown.} And on the string it all began with one question: how much of this wave is in it?
+It is not tied to strings. It asks only for functions on something that can be shifted, and for waves, which a shift merely multiplies by a number, as it does the $e^{2\pi i x\xi}$. {shift} On the last digits $1,3,7,9$, which can be multiplied, such waves share out the primes. On a finite group that does not commute they become matrices, and their traces are its characters. And on the string it all began with one question: how much of this wave is in it?
 
 ## Where it goes
 ::inquiries

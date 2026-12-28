@@ -4,7 +4,7 @@ question: What does a table of numbers say?
 subject: Mathematics
 tree: linear
 needs: >-
-  You need no linear algebra. A *vector* is here a triple of numbers, or the arrow from zero to the point with these coordinates. A *table* is a square of numbers, called a matrix elsewhere, and what it makes of a vector is said at the beginning. This page tells what happened and gives a reason where one is short. The proofs belong to the parts, for example to [the readings on determinants](R:dev.lin.det.maps.same-factor) and on [the lines that a map keeps](R:dev.lin.invariant.lines.ten-times).
+  You need no linear algebra. A *vector* is here a triple of numbers, or the arrow from zero to the point with these coordinates. A *table* is a square of numbers, called a matrix elsewhere, and what it makes of a vector is said at the beginning.
 ---
 
 Three sorts of grain stand in the field, good, middling and poor. Three bundles of the good, two of the middling and one of the poor give $39$ measures. Two, three and one give $34$. One, two and three give $26$. How much does one bundle of each sort give?
@@ -14,7 +14,7 @@ $$M=\begin{pmatrix}3&2&1\\2&3&1\\1&2&3\end{pmatrix}.$$
 
 [[ones|One each]] [[two|1, 1, −3]] [[third|2, −3, 2]] [[answer|The answer]]
 
-*The whole page returns to this one table.* Only once does one of its nine numbers change, to show what can go wrong. What changes otherwise is what one gives it: three numbers $x,y,z$, for the three sorts. It returns the three totals $3x+2y+z$, $2x+3y+z$ and $x+2y+3z$. Set the numbers below the picture and try to hit the three marks. The next section finds them. From there on you may set them as you like, and see which pictures answer.
+*This one table has been looked at in new ways ever since.* One gives it three numbers $x,y,z$, for the three sorts, a *vector* as one says today. It returns the three totals $3x+2y+z$, $2x+3y+z$ and $x+2y+3z$. Set the numbers below the picture and try to hit the three marks. The next section finds them. From there on you may set them as you like, and see which pictures answer.
 
 ## Before 263: something to clear away
 @ How does one find what was given?
@@ -27,7 +27,7 @@ Why may one do this? Each step can be taken back, so nothing is lost and nothing
 
 Further on in the chapter numbers below zero appear in the columns. Liu Hui's remark on them says: [red rods for the positive, black for the negative](https://repository.kulib.kyoto-u.ac.jp/server/api/core/bitstreams/b3de5f58-b2f4-430e-bfc3-cf09ddd30deb/content).
 
-The treatise [Elimination and rank](/treatise/planes) begins here.
+How far one may go with such steps, and [what they never change](/treatise/planes), is a treatise of its own.
 
 ## 1750: one number
 @ Can the question be answered at all?
@@ -132,4 +132,4 @@ Each part of the subject is an argument of its own. One of them is written.
 
 ::treatises
 
-This page has kept to one square table with whole numbers in it, and it was a lucky one. Tables that are not square, two maps that one compares, and products of several factors have histories of their own.
+This one table was square, with whole numbers in it, and a lucky one. Tables that are not square, two maps that one compares, and products of several factors have histories of their own.

@@ -115,7 +115,7 @@ First say $2=0$. Only $0$ and $1$ are left, and that is a field. Now take the po
 $$x^8+x^4+x^3+x^2+1=0 .$$
 If this had parts, one of them would have a degree from $1$ to $4$. There are $30$ such polynomials, and none of them divides it. *So one may divide, and every byte is a number of a field with $256$ numbers.* {byte}
 
-[[#powers]]We call $x$ in this field $\alpha$. {T: Its powers $1,\alpha,\alpha^2,\ldots,\alpha^{254}$ are all different, and so they are all numbers that are not zero. That is found by calculating them.} Sort the table by them, and the noise becomes stripes, for $\alpha^i\alpha^j=\alpha^{i+j}$. With other polynomials this need not succeed, even if they have no parts. {T0: But in every finite field there is some number whose powers are all the numbers that are not zero.}
+[[#powers]]We call $x$ in this field $\alpha$. Its powers $1,\alpha,\alpha^2,\ldots,\alpha^{254}$ are all different, and so they are all numbers that are not zero. That is found by calculating them. {powers} Sort the table by them, and the noise becomes stripes, for $\alpha^i\alpha^j=\alpha^{i+j}$. With other polynomials this need not succeed, even if they have no parts. But [in every finite field there is some number whose powers are all the numbers that are not zero](/atom/grp.abelian.finite-subgroup-of-field-cyclic).
 
 ## Nine signs and seventeen more
 @ How does one write so that it can be spoilt?
@@ -138,7 +138,7 @@ Now choose $P$ as the product of all $x-\beta_j$ except one. It has a degree of 
 
 So if at most eight signs are wrong, only one word fits. For two words, each with at most eight signs different from what one sees, would differ from each other in at most sixteen. If exactly nine are wrong, no word is so near, for another one would differ from the right one in at most $17$. Then the page sees at least that it cannot read. If more are wrong, even that is not certain: what is left can lie near to a different word. And if one knows *which* signs are missing, seventeen may be missing: any nine of the $26$ determine all the others. {far}
 
-Irving Reed and Gustave Solomon found such codes in 1960. {T: They are as good as can be: whenever $q^9$ words of $26$ signs are chosen from an alphabet of $q$ signs, with $q\ge2$, some two of them differ in at most $18$.}
+Irving Reed and Gustave Solomon found such codes in 1960. They are [as good as can be](/atom/comb.algebraic.reed-solomon): whenever $q^9$ words of $26$ signs are chosen from an alphabet of $q$ signs, with $q\ge2$, some two of them differ in at most $18$. {bound}
 
 ## Where it was spoilt
 @ How does the page find the wrong signs?
@@ -173,9 +173,9 @@ Nothing was used in all this but the zeros of polynomials, and that one may divi
 
 [[#three]]It is the only one, if one wants to go on calculating. Let a map take a ring to another one, and let it respect sums, products and $1$. Let $N$ be all that goes to $0$. Sums of such things go to $0$, and multiples too, so $N$ is an ideal. And $a$ and $b$ go to the same thing exactly if $a-b$ goes to $0$. *So what the map can still tell apart is the ring in which $N$ has been declared zero, and nothing else.* And [to map out of such a ring](R:dev.ring.quotient.kill.maps-out) is to map out of the old one, so that what was declared zero goes to zero. {map}
 
-A shape can be made in this way too. Take the polynomials in $x$ and $y$ with real coefficients, and say $x^2+y^2-1=0$. {T: Two of them are equal then exactly if they have the same values at all points of the circle.} So the ring that is left is the circle, as far as polynomials can see it. With $x^2+y^2+1=0$ there is a ring too, and in the real plane there is not one point to it. [What a point is](R:dev.ring.points.functions.a-space-from-its-ring) must then be said anew, out of the ring.
+A shape can be made in this way too. Take the polynomials in $x$ and $y$ with real coefficients, and say $x^2+y^2-1=0$. Two of them are equal then exactly if they have the same values at all points of the circle. {circle} So the ring that is left is the circle, as far as polynomials can see it. With $x^2+y^2+1=0$ there is a ring too, and in the real plane there is not one point to it. [What a point is](R:dev.ring.points.functions.a-space-from-its-ring) must then be said anew, out of the ring.
 
-And however many things one declares zero, {T: in polynomials in finitely many variables over a field, finitely many of them are enough. The others follow.} David Hilbert proved it in 1890.
+And however many things one declares zero, in polynomials in finitely many variables over a field, [finitely many of them are enough](/atom/ring.chains.finitely-many). The others follow. {hilbert} David Hilbert proved it in 1890.
 
 [[eight|Spoil eight signs]] [[mend|Mend it]]
 

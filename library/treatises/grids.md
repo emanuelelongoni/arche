@@ -13,10 +13,12 @@ The dark dots are its multiples. They are the whole grid once more, turned and s
 
 With these numbers one can calculate and factor as with the integers. But not every grid is so kind. If one takes $\sqrt{-5}$ for $i$, then
 $$6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5}),$$
-and none of the four factors can be split any further, except by taking out $1$ or $-1$. In the nineteenth century this was a disaster for some proofs. It looks as if numbers were missing. **They are missing, and one can see their multiples all the same.** On this page we find out how many kinds of missing numbers there are, by drawing circles.
+and none of the four factors can be split any further, except by taking out $1$ or $-1$. In the nineteenth century this was a disaster for some proofs. It looks as if numbers were missing. **They are missing, and one can see their multiples all the same.** How many kinds of missing numbers are there? One finds out by drawing circles.
 
 ## Circles
 @ Why does factoring work at all?
+
+To multiply by a complex number $\alpha$ is to turn the plane and to stretch it by $|\alpha|$. We call $N(\alpha)=|\alpha|^2$ the *norm*, so $N(\alpha\beta)=N(\alpha)N(\beta)$.
 
 Let $\alpha\ne0$. Around each multiple of $\alpha$ we draw a disc with the radius $|\alpha|$. *Drag the golden $\alpha$ and the red $\beta$.*
 
@@ -116,7 +118,7 @@ $$2p=x^2+5y^2 .$$
 
 *Why?* If $p=x^2+5y^2$, then $p$ leaves the same remainder as $x^2$ on division by $5$, so $1$ or $4$. And one of $x,y$ is odd and the other even, so on division by $4$ the remainder is $1$. Together that is $1$ or $9$ modulo $20$. If $2p=x^2+5y^2$, then $2p$ leaves $1$ or $4$ on division by $5$, so $p$ leaves $3$ or $2$. And $x$ and $y$ are both odd, for if both were even, $4$ would divide $2p$. So $2p$ leaves the remainder $6$ on division by $8$, and $p$ leaves $3$ on division by $4$. That is $3$ or $7$ modulo $20$. {twenty}
 
-{T: And every prime number that leaves $1$, $3$, $7$ or $9$ divides some $n^2+5$. This is a case of quadratic reciprocity.}
+And every prime number that leaves $1$, $3$, $7$ or $9$ divides some $n^2+5$. {reciprocity} This is a case of [quadratic reciprocity](/atom/nt.reciprocity.reciprocity).
 
 ## Forty primes
 @ How much does it help if there is only one shape?
@@ -127,7 +129,7 @@ Calculate $x^2+x+41$ for $x=0,1,2,\dots$ One gets $41$, $43$, $47$, $53$, and so
 
 Let $\omega=\frac{1+\sqrt{-163}}2$ and take the grid of all $a+b\omega$. Its norm is
 $$\begin{aligned}N(a+b\omega)&=a^2+ab+41b^2\\[2pt] &=\left(a+\tfrac b2\right)^2+\tfrac{163}4b^2 .\end{aligned}$$
-The cells are very high, and discs of radius $1$ cover only a small part of them. {T: Yet all ideals of this grid other than $0$ have one shape.} So let $q$ be a prime number that divides $x^2+x+41$, which is the norm of $x+\omega$. The ideal $(q,\,x+\omega)$ contains one in $q$ of all numbers: send $a+b\omega$ to the remainder of $a-bx$, which respects products because $\omega^2-\omega+41=0$ and $q$ divides $(-x)^2-(-x)+41$. As it consists of the multiples of one number, $q$ is a norm:
+The cells are very high, and discs of radius $1$ cover only a small part of them. Yet all ideals of this grid other than $0$ have one shape. {oneshape} So let $q$ be a prime number that divides $x^2+x+41$, which is the norm of $x+\omega$. The ideal $(q,\,x+\omega)$ contains one in $q$ of all numbers: send $a+b\omega$ to the remainder of $a-bx$, which respects products because $\omega^2-\omega+41=0$ and $q$ divides $(-x)^2-(-x)+41$. As it consists of the multiples of one number, $q$ is a norm:
 $$q=\left(a+\tfrac b2\right)^2+\tfrac{163}4b^2 .$$
 Here $b\ne0$, for $q$ is not a square. So $q\ge\frac{163}4$, that is, $q\ge41$. *But for $x\le39$ the number $x^2+x+41$ is smaller than $41^2$.* If it were not prime, it would have a prime factor below $41$. So it is prime. For $x=40$ it is $41^2$.
 

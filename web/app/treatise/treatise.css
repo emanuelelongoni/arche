@@ -433,6 +433,12 @@
   --k: #FF8A5C;
   --ff: Ysabeau,sans-serif;
 }
+.treatise[data-style=analysis] {
+  --b: #24323B;
+  --c: #F3F1E7;
+  --k: #FFB45C;
+  --ff: Literata,serif;
+}
 .treatise[data-style=halves] {
   --b: #F08A4B;
   --c: #1D0F2B;
@@ -444,6 +450,12 @@
   --c: #17171F;
   --k: #A3122E;
   --ff: Newsreader,serif;
+}
+.treatise[data-style=averages] {
+  --b: #F4E7DA;
+  --c: #1B1722;
+  --k: #A3201A;
+  --ff: Fraunces,serif;
 }
 .treatise[data-style=lists] {
   --b: #1B2FBF;
@@ -493,7 +505,7 @@
   color: var(--c);
   background: none;
 }
-.treatise:is([data-style="waves"], [data-style="primes"], [data-style="bells"], [data-style="squares"], [data-style="roots"], [data-style="lists"], [data-style="linear"]) .top {
+.treatise:is([data-style="waves"], [data-style="primes"], [data-style="bells"], [data-style="squares"], [data-style="roots"], [data-style="lists"], [data-style="linear"], [data-style="analysis"]) .top {
   --sign: var(--c);
 }
 .treatise .pin {
@@ -522,12 +534,6 @@
 }
 .treatise .at {
   font-size: 0;
-}
-.treatise .tell {
-  font-size: .74em;
-  opacity: .75;
-  margin-left: 5px;
-  white-space: nowrap;
 }
 .treatise[data-style=film] .words strong {
   font-weight: 500;

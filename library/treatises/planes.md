@@ -15,7 +15,7 @@ Each is printed in its own ink, and where all three lie over one another the pap
 
 [[swing|Swing a plane]] [[home|Put them back]]
 
-Now swing a plane. Subtract the first equation from the second, and the second plane is another plane. *The point has not moved.* One can change every equation and never the answer. This page asks how far that goes: what may be changed, and what stays?
+Now swing a plane. Subtract the first equation from the second, and the second plane is another plane. *The point has not moved.* One can change every equation and never the answer. How far does that go: what may be changed, and what stays?
 
 ## The planes swing
 @ What does elimination decide?
@@ -73,7 +73,7 @@ Nobody has said which lamps to press. We only know that nothing prevents it. Kla
 ## Every road, one end
 @ Why does every road lead to the same reduced matrix?
 
-Leave the unknowns away and keep the numbers. An elimination is now a play with the rows of a table. One may add a multiple of one row to another, multiply a row by a number that is not $0$, and exchange rows. Play until the table looks like this: each row that is not all zeros begins with a $1$, farther to the right than the row above, this $1$ stands alone in its column, and rows of zeros lie at the bottom.
+Leave the unknowns away and keep the numbers. An elimination is now a play with the rows of a table, or *matrix*. One may add a multiple of one row to another, multiply a row by a number that is not $0$, and exchange rows. Play until the table looks like this: each row that is not all zeros begins with a $1$, farther to the right than the row above, this $1$ stands alone in its column, and rows of zeros lie at the bottom.
 
 There are many ways to go. On the picture two players begin with one table, and each chooses by chance. So that the numbers stay small, they are counted modulo $5$: only the remainder on division by $5$ is kept, and $1:2$ is $3$, because $2\cdot3=6$.
 
@@ -133,6 +133,6 @@ We asked one question three times. Say what may be changed, and find what stays.
 
 [[#sixteen]]Each time the list is complete, for slides as long as the rows are independent. If two tables of the same size agree in what stays, one can get from the one to the other. The picture shows the first two games for small tables, two by two with $0$ and $1$. There are $16$ of them. When rows move they fall into $5$ families, and when columns move too into $3$. {sixteen} Blue has rank $1$ and pink has rank $2$.
 
-There is a fourth game, and it is the hardest. Here each move on the rows forces one on the columns, which comes after it. Whoever adds $m$ times the second row to the first must then take $m$ times the first column from the second. Whoever exchanges two rows must exchange the same two columns, and whoever multiplies a row by $c$ must divide the column with the same number by $c$. That is what happens to the table of a map from a space to itself when one looks at it from another basis. Then the rank stays and the determinant stays, and so does the sum of the numbers on the diagonal. Still they are not all. The tables $\begin{pmatrix}1&0\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ agree in all three, but the first one never changes. {T:Over the complex numbers the whole list is known, for tables of one size: for every number $\lambda$ and every $k\ge1$, the rank of $(A-\lambda)^k$, where $\lambda$ is taken from each place of the diagonal.}
+There is a fourth game, and it is the hardest. Here each move on the rows forces one on the columns, which comes after it. Whoever adds $m$ times the second row to the first must then take $m$ times the first column from the second. Whoever exchanges two rows must exchange the same two columns, and whoever multiplies a row by $c$ must divide the column with the same number by $c$. That is what happens to the table of a map from a space to itself when one looks at it from another basis. Then the rank stays and the determinant stays, and so does the sum of the numbers on the diagonal. Still they are not all. The tables $\begin{pmatrix}1&0\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ agree in all three, but the first one never changes. Over the complex numbers [the whole list is known](/atom/lin.operator.jordan), for tables of one size: for every number $\lambda$ and every $k\ge1$, the rank of $(A-\lambda)^k$, where $\lambda$ is taken from each place of the diagonal. {similar}
 
 ::inquiries

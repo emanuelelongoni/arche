@@ -1,4 +1,4 @@
-// The subject of groups: the same 24 moves of four things, and what they have been let act on since 1771.
+// The subject of groups: the same 24 moves of four things, and what they have been let act on from 1771 to 2004.
 // Everything in the picture is a set on which they act. A thing y of such a set lies at the place g·y, where g is all
 // that has been done so far, so that one press moves everything at once.
 import { clamp, ease, hint, mix, past, seg, still, used } from "./engine.js";
@@ -8,6 +8,7 @@ const INK = "#17130C";
 const RED = "#A3200F";
 const ROOTS = [RED, "#1D4E89", "#FFF9E8", INK];
 const FACE = "Bricolage, sans-serif";
+const TAU = 2 * Math.PI;
 
 // ── The group ────────────────────────────────────────────────────────────────────────────────
 const every = (n) => (n ? every(n - 1).flatMap((w) => [...Array(n).keys()].map((i) => [...w.slice(0, i), n - 1, ...w.slice(i)])) : [[]]);
@@ -88,16 +89,176 @@ const spun = ({ n, angle, d }, t, v) => {
   return v.map((_, i) => side[i] * Math.cos(angle * t) + up[i] * Math.sin(angle * t) + n[i] * along * mix(1, d, t));
 };
 
-const YEARS = [1771, 1832, 1854, 1870, 1872, 1897, 1911];
-const TAU = 2 * Math.PI;
+// ── Words in two letters ─────────────────────────────────────────────────────────────────────
+// The laws xx, yyy and n times xy. Their group moves the tiles of a ball (n = 4, 5), of a plane (6) or of a plane with more
+// than one parallel (7). A point has three coordinates, and lies on x² + y² + z² = 1, on z = 1 or on z² - x² - y² = 1.
+const UNIT = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+export const product = (a, b) => a.map((r) => [0, 1, 2].map((j) => r[0] * b[0][j] + r[1] * b[1][j] + r[2] * b[2][j]));
+const round = (a) => [[Math.cos(a), -Math.sin(a), 0], [Math.sin(a), Math.cos(a), 0], [0, 0, 1]];
+const shift = (bend, d) => {
+  const [c, s] = bend > 0 ? [Math.cos(d), Math.sin(d)] : bend < 0 ? [Math.cosh(d), Math.sinh(d)] : [1, d];
+  return [[c, 0, s], [0, 1, 0], [-bend * s, 0, c]];
+};
+/** The way back, for a move that keeps x² + y² + bend·z², or for bend 0 the lengths in the plane z = 1. */
+export const back = (bend, m) => {
+  const t = [0, 1, 2].map((i) => [0, 1, 2].map((j) => m[j][i]));
+  if (bend) return t.map((r, i) => r.map((v, j) => v * (i === 2 ? bend : 1) * (j === 2 ? bend : 1)));
+  const [a, b] = [m[0][2], m[1][2]];
+  return [[t[0][0], t[0][1], -t[0][0] * a - t[0][1] * b], [t[1][0], t[1][1], -t[1][0] * a - t[1][1] * b], [0, 0, 1]];
+};
+// The same moves once more, without rounding: tables of whole numbers and of m = 4cos²(π/n), which solves an equation with whole
+// coefficients. They are products of two of the three reflections s(e_j) = e_j - c[i][j]·e_i, where c[i][j]·c[j][i] is 0, 1 or m.
+// Different moves have different tables (Tits), so whether a word does nothing is decided by them, and the pictures only draw it.
+/** m to the power d, by the lower powers; d is the length. */
+const POWER = { 4: [2], 5: [-1, 3], 6: [3], 7: [1, -6, 5] };
+const exact = (n, of) => {
+  const top = POWER[n].map(of);
+  const d = top.length;
+  const num = (...a) => Array.from({ length: d }, (_, i) => of(a[i] ?? 0));
+  const m = d > 1 ? num(0, 1) : num(POWER[n][0]);
+  const add = (a, b) => a.map((v, i) => v + b[i]);
+  const mul = (a, b) => {
+    const c = Array(2 * d - 1).fill(of(0));
+    a.forEach((v, i) => b.forEach((w, j) => (c[i + j] += v * w)));
+    for (let k = 2 * d - 2; k >= d; k--) top.forEach((w, i) => (c[k - d + i] += c[k] * w));
+    return c.slice(0, d);
+  };
+  const times = (A, B) => A.map((r) => [0, 1, 2].map((j) => add(add(mul(r[0], B[0][j]), mul(r[1], B[1][j])), mul(r[2], B[2][j]))));
+  const unit = [0, 1, 2].map((i) => [0, 1, 2].map((j) => num(i === j ? 1 : 0)));
+  // The reflections 0 and 1 commute, 1 and 2 make a move of three, 0 and 2 a move of n.
+  const c = [[num(2), num(0), num(-1)], [num(0), num(2), num(-1)], [m.map((v) => -v), num(-1), num(2)]];
+  const flip = (i) => unit.map((r, k) => (k === i ? r.map((v, j) => add(v, c[i][j].map((w) => -w))) : r));
+  return { times, unit, x: times(flip(0), flip(1)), y: times(flip(1), flip(2)) };
+};
+const REACH = { 4: 24, 5: 24, 6: 24, 7: 19 };
+const tilings = {};
+/** The tiles that at most REACH[n] letters reach, a letter being x, y or y backwards. One tile has the corners A, C, D; y turns about A, and x about the middle of CD. */
+export const tiling = (n) =>
+  (tilings[n] ??= (() => {
+    const bend = Math.sign(6 - n);
+    const sixty = Math.PI / 3;
+    const arc = bend > 0 ? Math.acos : Math.acosh;
+    const near = bend ? arc(Math.cos(Math.PI / n) / Math.sin(sixty)) : 0.5;
+    const far = bend ? arc(1 / Math.tan(sixty) / Math.tan(Math.PI / n)) : 1;
+    const part = (letter, t) => (letter === "y" ? round((t * TAU) / 3) : product(product(shift(bend, near), round(t * Math.PI)), shift(bend, -near)));
+    const at = (d, a) => product(round(a), shift(bend, d)).map((r) => r[2]);
+    const [x, y] = [part("x", 1), part("y", 1)];
+    // So few letters make small whole numbers. Words can be of any length, and are made with numbers of any length.
+    const own = exact(n, Number);
+    const steps = [[x, own.x], [y, own.y], [product(y, y), own.times(own.y, own.y)]];
+    const list = [{ m: UNIT, e: own.unit, far: 0 }];
+    const seen = new Map([[String(own.unit), UNIT]]);
+    for (const t of list) {
+      if (t.far === REACH[n]) break;
+      for (const [s, e] of steps) {
+        const next = own.times(t.e, e);
+        const k = String(next);
+        if (seen.has(k)) continue;
+        const m = product(t.m, s);
+        seen.set(k, m);
+        list.push({ m, e: next, far: t.far + 1 });
+      }
+    }
+    return { bend, part, x, y, list, seen, long: exact(n, BigInt), corners: [at(0, 0), at(far, sixty), at(far, -sixty)], middle: at(near * 0.55, 0) };
+  })());
+/** One letter more: the exact table of the word, and the move that is drawn. Where a tile of the list is met, it is taken from there, so that errors of rounding do not add up. */
+export const further = (n, { code, m }, letter) => {
+  const T = tiling(n);
+  const next = T.long.times(code ?? T.long.unit, T.long[letter]);
+  return { code: next, m: T.seen.get(String(next)) ?? product(m, T[letter]) };
+};
+/** Whether a word does nothing, by its exact table. */
+export const nothing = (n, code) => !code || String(code) === String(tiling(n).long.unit);
+/** As moves of four things: x exchanges two, and x and then y moves all four round. */
+export const LETTERS = { x: [1, 0, 2, 3], y: [2, 1, 3, 0] };
+/** A shortest word for each of the four moves at the foot. */
+export const WORDS = (() => {
+  const found = new Map([[G[0].map((_, i) => i).join(), ""]]);
+  for (const [h, w] of found)
+    for (const [c, l] of Object.entries(LETTERS)) {
+      const k = times(l, h.split(",").map(Number)).join();
+      if (!found.has(k)) found.set(k, w + c);
+    }
+  return Object.fromEntries(KEYS.map((k) => [k, found.get(MOVES[k].join())]));
+})();
+
+// ── The plane over the three remainders ──────────────────────────────────────────────────────
+/** Its points but zero, with the remainder 2 written as -1. The first and the fifth lie on one line through zero, and so on. */
+const POINTS = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+const third = (v) => ((((v + 1) % 3) + 3) % 3) - 1;
+const sent = ([a, b, c, d], [x, y]) => POINTS.findIndex(([u, v]) => u === third(a * x + b * y) && v === third(c * x + d * y));
+/** For each move of the four lines a table that makes it, as the places to which it sends the eight points. */
+export const TABLES = (() => {
+  const all = new Map();
+  for (let k = 0; k < 81; k++) {
+    const m = [27, 9, 3, 1].map((q) => (Math.floor(k / q) % 3) - 1);
+    if (!third(m[0] * m[3] - m[1] * m[2])) continue;
+    const to = POINTS.map((v) => sent(m, v));
+    const move = to.slice(0, 4).map((i) => i % 4).join();
+    all.set(move, [...(all.get(move) ?? []), to]);
+  }
+  return all;
+})();
+
+// ── All groups with 24 elements ──────────────────────────────────────────────────────────────
+/** A permutation of twelve things, written in circles. */
+const circles = (text) => {
+  const h = [...Array(12).keys()];
+  for (const c of text.split(" ")) [...c].forEach((d, i) => (h[parseInt(d, 12)] = parseInt(c[(i + 1) % c.length], 12)));
+  return h;
+};
+// Each by four moves. The first generates a group of two or three elements, and each further one makes it twice or three times as large.
+// The eight things 0 to 7 are 1, i, j, k and their opposites where quaternions are used.
+const [MINUS, I, J] = ["04 15 26 37", "0145 2367", "0246 1753"];
+export const FIFTEEN = [
+  ["04 15 26 37", "0246 1357", "01234567", "89a"],
+  ["02 13", "0123", "45", "678"],
+  ["01", "23", "45", "678"],
+  ["456", "02 13", "0123", "13 45"],
+  ["89a", MINUS, I, `${J} 89`],
+  ["89a", "04 15 26 37", "0246 1357", "01234567 89"],
+  ["02 13", "0123", "456", "45"],
+  ["01 23", "02 13", "012", "01"],
+  ["01", "23", "456", "45"],
+  ["45", "678", "02 13", "0123 67"],
+  ["456", "02 13", "0123", "13"],
+  ["89a", MINUS, I, J],
+  ["456", "02 13", "13", "0123 45"],
+  [MINUS, I, J, "123 567"],
+  ["45", "01 23", "02 13", "012"],
+].map((moves) => {
+  const by = moves.map(circles);
+  let list = [circles("0")];
+  for (const m of by) {
+    const own = new Set(list.map(String));
+    const next = [...list];
+    for (let p = m; !own.has(String(p)); p = times(m, p)) next.push(...list.map((h) => times(p, h)));
+    list = next;
+  }
+  const at = new Map(list.map((h, i) => [String(h), i]));
+  return { by, list, at, table: list.map((h) => list.map((k) => at.get(String(times(h, k))))) };
+});
+/** The group of the page among them, with its elements as moves of four things. */
+const OURS = 7;
+Object.assign(FIFTEEN[OURS], { list: FIFTEEN[OURS].list.map((h) => h.slice(0, 4)) });
+FIFTEEN[OURS].at = new Map(FIFTEEN[OURS].list.map((h, i) => [String(h), i]));
+
+const YEARS = [1771, 1832, 1854, 1870, 1872, 1897, 1911, 1987, 1995, 2004];
 
 export default {
   setup() {
     const o = this;
     Object.assign(o, { g: MOVES.two.map((_, i) => i), old: null, move: null, t0: 0, seen: 0, keys: [], waiting: [], auto: null, long: 850, last: MOVES.two.map((_, i) => i) });
+    Object.assign(o, { n: 4, word: [], way: [UNIT], code: null, queue: [], step: null, rows: FIFTEEN.map((q) => [q.list[0], q.list[0]]) });
     o.old = o.g;
-    o.make = (key) => {
+    o.make = (key, waited = false) => {
       const now = performance.now();
+      // The four moves are words in the group of 24. In the other groups the same words would do something else, so they lead back.
+      // This is settled when the move is pressed and not when its picture comes, for the reader may choose another group meanwhile.
+      if (o.seen === 7 && !waited) {
+        if (o.n !== 4) Object.assign(o, { n: 4, word: [], way: [UNIT], code: null, queue: [], step: null });
+        o.queue.push(...WORDS[key]);
+      }
       // Presses during a move are made after it, all of them and in their order, and faster the more there are.
       if (o.move) {
         o.waiting.push(key);
@@ -105,13 +266,23 @@ export default {
       }
       o.long = 850 / (1 + o.waiting.length);
       Object.assign(o, { old: o.g, g: times(MOVES[key], o.g), move: MOVES[key], last: MOVES[key], turn: spin(MOVES[key]), t0: now, key });
+      const k = KEYS.indexOf(key);
+      o.rows = o.rows.map(([, c], i) => [c, times(i === OURS ? MOVES[key] : FIFTEEN[i].by[k], c)]);
     };
     o.turn = spin(MOVES.three);
     o.el.addEventListener("click", (e) => {
       const b = e.target.closest?.("[data-do]");
-      if (!b || !MOVES[b.dataset.do]) return;
+      if (!b) return;
+      const wish = b.dataset.do;
+      const n = +/^n([4-7])$/.exec(wish)?.[1];
+      // Whoever writes a word or chooses a group needs no move that shows what is acted on.
+      if (n || ["x", "y", "clear"].includes(wish)) Object.assign(o, { auto: null, mine: true });
+      if (wish === "x" || wish === "y") o.queue.push(wish);
+      if (n || wish === "clear") Object.assign(o, { n: n || o.n, word: [], way: [UNIT], code: null, queue: [], step: null });
+      if (!MOVES[wish]) return;
       used.groups = true;
-      o.make(b.dataset.do);
+      o.auto = null;
+      o.make(wish);
     });
     const under = (e) => {
       const b = o.cv.getBoundingClientRect();
@@ -127,6 +298,7 @@ export default {
       const key = under(e);
       if (!key) return;
       used.groups = true;
+      o.auto = null;
       o.make(key);
     });
   },
@@ -136,20 +308,21 @@ export default {
     const g = o.cv.getContext("2d");
     const ms = performance.now();
     if (o.move && ms - o.t0 > o.long + 50) Object.assign(o, { old: o.g, move: null });
-    if (!o.move && o.waiting.length) o.make(o.waiting.shift());
+    if (!o.move && o.waiting.length) o.make(o.waiting.shift(), true);
     // Whenever a new picture has come up, one move shows what is acted on. After that it waits for the reader.
     const here = Math.round(p);
     if (here !== o.seen && Math.abs(p - here) < 0.06) {
       o.seen = here;
-      if (!still && here < 8) o.auto = KEYS[here % 4];
+      o.auto = !still && here < 11 && (here !== 7 || !(o.mine || o.word.length || o.queue.length || o.step)) ? KEYS[here % 4] : null;
     }
+    if (here !== o.seen) o.auto = null;
     // It comes after the moves of the reader.
     if (o.auto && !o.move) {
       const key = o.auto;
       o.auto = null;
       o.make(key);
     }
-    if (!still && !used.groups && !o.move && (p < 0.05 || p > 8.6) && ms - o.t0 > 2200) o.make(KEYS[Math.floor(Math.random() * 4)]);
+    if (!still && !used.groups && !o.move && (p < 0.05 || p > 11.6) && ms - o.t0 > 2200) o.make(KEYS[Math.floor(Math.random() * 4)]);
     const raw = o.move ? clamp((ms - o.t0) / o.long) : 1;
     const t = still ? 1 : ease(raw);
     const lift = Math.sin(Math.PI * t);
@@ -172,8 +345,8 @@ export default {
       g.restore();
     };
 
-    if (!o.narrow) show(Math.min(seg(p, 0.5, 1), 1 - seg(p, 6.1, 6.6)), () => timeline(pen, x, y, w));
-    const large = Math.max(1 - seg(p, 0.1, 0.9), seg(p, 8.2, 8.9));
+    if (!o.narrow) show(Math.min(seg(p, 0.5, 1), 1 - seg(p, 9.1, 9.6)), () => timeline(pen, x, y, w));
+    const large = Math.max(1 - seg(p, 0.1, 0.9), seg(p, 11.2, 11.9));
     show(large, () => roots(pen, square(box, 0.3), Math.min(box.w, box.h) * 0.105));
 
     // The 24 arrangements go from the three values to the pieces, and from there to the rows of the square.
@@ -194,8 +367,11 @@ export default {
       const sums = seg(past(o, "sums"), -90, 70);
       solid(pen, box, sums);
     });
-    show(on(7), () => wall(pen, box));
-    show(on(8), () => around(pen, box, ms));
+    show(on(7), () => words(pen, box, ms));
+    show(on(8), () => nine(pen, box, seg(past(o, "curve"), -90, 70)));
+    show(on(9), () => fifteen(pen, box));
+    show(on(10), () => wall(pen, box));
+    show(on(11), () => around(pen, box, ms));
 
     // The four things themselves are always there, beside the four buttons.
     keys(pen, x, y + h - bar, w, bar, 1 - large);
@@ -253,16 +429,17 @@ const roots = (pen, places, r) => {
 };
 
 const timeline = ({ g, o, p }, x, y, w) => {
-  const at = (year) => x + 18 + ((w - 36) * (year - 1771)) / 140;
+  const at = (year) => x + 18 + ((w - 36) * (year - 1771)) / 233;
   g.strokeStyle = INK;
   g.lineWidth = 1.5;
-  lines(g, [[at(1771), y], [at(1911), y]]);
+  lines(g, [[at(1771), y], [at(2004), y]]);
   g.stroke();
   YEARS.forEach((year) => disc(g, at(year), y, 3, INK));
   // The last section has two years: the second preface comes with its own paragraph.
-  const k = clamp(p - 1, 0, 5) + (p > 5.9 ? seg(past(o, "later"), -90, 70) : 0);
+  const late = clamp(p - 1, 0, 5) + (p > 5.9 ? seg(past(o, "later"), -90, 70) : 0);
+  const k = p > 7 ? Math.min(9, p) : p > 6 ? mix(late, 7, p - 6) : late;
   const i = Math.floor(k);
-  const now = mix(YEARS[i], YEARS[Math.min(6, i + 1)], ease(k - i));
+  const now = mix(YEARS[i], YEARS[Math.min(9, i + 1)], ease(k - i));
   disc(g, at(now), y, 9, RED);
   label(g, String(Math.round(now)), clamp(at(now), x + 24, x + w - 24), y + 36, 24, RED, 600);
 };
@@ -537,6 +714,206 @@ const solid = (pen, b, sums) => {
   g.restore();
 };
 
+/** The tiles of the group of words, seen from the one where the word has led. */
+const words = (pen, b, ms) => {
+  const { g, o } = pen;
+  const { bend, part, list, corners, middle } = tiling(o.n);
+  // One letter after another, and faster the more are waiting.
+  if (!o.step && o.queue.length) o.step = { letter: o.queue.shift(), t0: ms, long: still ? 1 : 620 / (1 + o.queue.length * 0.4) };
+  let s = o.step ? ease(clamp((ms - o.step.t0) / o.step.long)) : 0;
+  if (s === 1) {
+    o.word.push(o.step.letter);
+    const { code, m } = further(o.n, { code: o.code, m: o.way.at(-1) }, o.step.letter);
+    o.way.push(m);
+    Object.assign(o, { code, step: null });
+    s = 0;
+  }
+  const small = pen.narrow;
+  const f = small ? 14 : 18;
+  const R = Math.min(b.w / 2, (b.h - f * 4.6) / 2);
+  const [cx, cy] = [b.x + b.w / 2, b.y + R + 2];
+  // The world moves the other way, so that the reader stays in the middle.
+  const move = s ? back(bend, part(o.step.letter, s)) : UNIT;
+  const lean = bend > 0 ? [[1, 0, 0], [0, Math.cos(0.5), -Math.sin(0.5)], [0, Math.sin(0.5), Math.cos(0.5)]] : UNIT;
+  const view = product(lean, move);
+  const zoom = o.n === 6 ? R * mix(0.2, 0.085, seg(past(o, "afar"), -60, 160)) : R;
+  const flat = (v) => (bend < 0 ? [cx + (R * v[0]) / (1 + v[2]), cy - (R * v[1]) / (1 + v[2])] : [cx + zoom * v[0], cy - zoom * v[1]]);
+  const outline = (P) =>
+    P.flatMap((u, i) => {
+      if (!bend) return [flat(u)];
+      const v = P[(i + 1) % 3];
+      const parts = bend > 0 ? 6 : u[2] > 6 ? 1 : 4;
+      return Array.from({ length: parts }, (_, j) => {
+        const q = u.map((k, l) => mix(k, v[l], j / parts));
+        const l = Math.sqrt(Math.abs(q[0] ** 2 + q[1] ** 2 + bend * q[2] ** 2));
+        // What lies behind the ball is pushed to its rim.
+        const rim = bend > 0 && q[2] < 0 ? Math.hypot(q[0], q[1]) : l;
+        return flat(q.map((k) => k / rim));
+      });
+    });
+  g.save();
+  disc(g, cx, cy, R, blend(BACK, INK, 0.16));
+  g.clip();
+  const start = product(view, back(bend, o.way.at(-1)));
+  const tile = (m, fill, line) => {
+    const P = corners.map((v) => apply(m, v));
+    lines(g, outline(P), true);
+    g.fillStyle = fill;
+    g.fill();
+    if (!line) return;
+    g.strokeStyle = BACK;
+    g.lineWidth = line;
+    g.stroke();
+  };
+  const centre = (m) => apply(m, middle);
+  const thick = small ? 1 : 1.5;
+  const drawn = list.map(({ m }) => {
+    const v = product(view, m);
+    return [v, centre(v)];
+  });
+  const way = o.way.slice(-80).map((m) => centre(product(start, m)));
+  const trail = (front) => {
+    g.strokeStyle = RED;
+    g.lineWidth = small ? 2 : 3;
+    way.forEach((v, i) => {
+      if (!i || (bend > 0 && v[2] + way[i - 1][2] > 0 !== front)) return;
+      lines(g, [flat(way[i - 1]), flat(v)]);
+      g.stroke();
+    });
+  };
+  if (bend > 0) {
+    const seen = (v) => corners.some((q) => apply(v, q)[2] > 0);
+    drawn.filter(([v]) => seen(v)).forEach(([v, c]) => tile(v, blend("#1D4E89", "#FFF9E8", clamp(c[2]) ** 2), thick));
+    if (seen(start)) tile(start, RED, thick);
+    // The way behind the ball shines through.
+    g.save();
+    g.globalAlpha *= 0.3;
+    trail(false);
+    g.restore();
+  } else {
+    const size = o.n === 6 ? R / zoom : 1;
+    drawn.forEach(([v, c]) => {
+      const d = bend ? (c[2] - 1) / (c[2] + 1) : (c[0] ** 2 + c[1] ** 2) / size ** 2;
+      if (d > 1.1) return;
+      tile(v, blend("#FFF9E8", "#1D4E89", clamp(Math.sqrt(d) * 1.05)), bend && c[2] > 9 ? 0 : thick * (bend ? clamp(2 / c[2], 0.25, 1) : clamp(zoom / 40, 0.4, 1)));
+    });
+    if (Number.isFinite(start[0][0])) tile(start, RED, 0);
+  }
+  trail(true);
+  const me = flat(centre(lean));
+  disc(g, ...me, Math.max(4, Math.min(R * 0.035, zoom * 0.14)), INK);
+  g.restore();
+  const word = o.word.join("");
+  const over = word && nothing(o.n, o.code);
+  const most = small ? 18 : 26;
+  label(g, word ? (word.length > most ? "…" : "") + word.slice(-most) : "the empty word", b.x + b.w / 2, cy + R + f * 1.9, f * 1.5, over ? RED : INK, 600);
+  const reached = list.length;
+  const count = { 4: "24 tiles, and no more", 5: "60 tiles, and no more", 6: `${reached} tiles within 24 letters`, 7: "4,616 tiles within 24 letters" }[o.n];
+  label(g, over ? "This word does nothing. You are back." : count, b.x + b.w / 2, cy + R + f * 3.5, f, over ? RED : INK, over ? 600 : 400);
+};
+
+/** The plane of nine points and its four lines, and a curve on which these nine lie. */
+const nine = (pen, b, more) => {
+  const { g, o, t } = pen;
+  const small = pen.narrow;
+  const top = mix(b.h, b.h * 0.56, more);
+  const u = Math.min(b.w, top) * 0.36;
+  const [cx, cy] = [b.x + b.w / 2, b.y + top / 2];
+  const at = (v) => [cx + u * v[0], cy - u * v[1]];
+  const [from, to] = [o.old, o.g].map((h) => TABLES.get(h.join())[0]);
+  const places = POINTS.map(at);
+  const now = POINTS.map((_, i) => travel(places[from[i]], places[to[i]], t, 0.16));
+  for (let k = 0; k < 4; k++) {
+    const [p, q] = [now[k], now[k + 4]];
+    const [dx, dy] = [(p[0] - q[0]) * 0.13, (p[1] - q[1]) * 0.13];
+    lines(g, [[p[0] + dx, p[1] + dy], [q[0] - dx, q[1] - dy]]);
+    g.strokeStyle = INK;
+    g.lineWidth = u * 0.075;
+    g.stroke();
+    g.strokeStyle = ROOTS[k];
+    g.lineWidth = u * 0.05;
+    g.stroke();
+  }
+  now.forEach(([x, y], i) => {
+    disc(g, x, y, u * 0.125, INK);
+    disc(g, x, y, u * 0.1, ROOTS[i % 4]);
+  });
+  disc(g, cx, cy, u * 0.13, INK);
+  label(g, "0", cx, cy + u * 0.055, u * 0.16, BACK, 600);
+  if (more < 0.01) return;
+  // The curve y² = x³ - x + 1. Its two real points of order three are those where it bends neither way.
+  g.save();
+  g.globalAlpha *= more;
+  const h = b.h * 0.4;
+  const [ox, oy, s] = [b.x + b.w * 0.44, b.y + b.h * 0.6 + h / 2, Math.min(h / 5.4, b.w / 6.4)];
+  const put = (x, y) => [ox + s * x, oy - s * y];
+  const height = (x) => Math.sqrt(Math.max(0, x ** 3 - x + 1));
+  const left = -1.3247179572;
+  const xs = Array.from({ length: 90 }, (_, i) => left + 3.55 * (i / 89) ** 2);
+  g.beginPath();
+  g.rect(b.x, oy - h / 2, b.w, h);
+  g.clip();
+  const X = INFLEXION;
+  const Y = height(X);
+  const slope = (3 * X * X - 1) / (2 * Y);
+  g.setLineDash([6, 6]);
+  for (const side of [1, -1]) {
+    lines(g, [put(X - 2.6, side * (Y - 2.6 * slope)), put(X + 2.6, side * (Y + 2.6 * slope))]);
+    g.strokeStyle = INK;
+    g.lineWidth = 1.2;
+    g.stroke();
+  }
+  g.setLineDash([]);
+  lines(g, [...xs.toReversed().map((x) => put(x, height(x))), ...xs.map((x) => put(x, -height(x)))]);
+  g.lineWidth = small ? 2.5 : 3.5;
+  g.stroke();
+  for (const side of [1, -1]) {
+    disc(g, ...put(X, side * Y), small ? 7 : 10, INK);
+    disc(g, ...put(X, side * Y), small ? 5 : 7.5, ROOTS[0]);
+  }
+  label(g, "y² = x³ − x + 1", b.x + b.w * 0.97, oy + h / 2 - 10, small ? 13 : 17, INK, 400, "right");
+  g.restore();
+};
+/** The root between 0 and 1 of 3x⁴ - 6x² + 12x - 1. */
+export const INFLEXION = (() => {
+  let x = 0.1;
+  for (let i = 0; i < 20; i++) x -= (3 * x ** 4 - 6 * x * x + 12 * x - 1) / (12 * x ** 3 - 12 * x + 12);
+  return x;
+})();
+
+/** The squares of all groups with 24 elements. A press moves the rows of each by one of its own elements. */
+const fifteen = (pen, b) => {
+  const { g, o, t } = pen;
+  const tall = b.h > b.w * 1.1;
+  const [C, R] = tall ? [3, 5] : [5, 3];
+  const gap = pen.narrow ? 9 : 16;
+  const s = Math.min((b.w - gap * (C - 1)) / C, (b.h - gap * (R - 1)) / R);
+  const [x0, y0] = [b.x + (b.w - C * s - (C - 1) * gap) / 2, b.y + (b.h - R * s - (R - 1) * gap) / 2];
+  const smooth = g.imageSmoothingEnabled;
+  g.imageSmoothingEnabled = false;
+  FIFTEEN.forEach((q, i) => {
+    q.picture ??= (() => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 24;
+      const d = c.getContext("2d");
+      q.table.forEach((row, y) => row.forEach((k, x) => ((d.fillStyle = SHADE[k]), d.fillRect(x, y, 1, 1))));
+      return c;
+    })();
+    const [x, y] = [x0 + (i % C) * (s + gap), y0 + Math.floor(i / C) * (s + gap)];
+    const [old, now] = o.rows[i];
+    const cell = s / 24;
+    q.list.forEach((h, k) => {
+      const at = mix(q.at.get(String(times(old, h))), q.at.get(String(times(now, h))), t);
+      g.drawImage(q.picture, 0, k, 24, 1, x, y + at * cell, s, cell + 0.5);
+    });
+    g.strokeStyle = i === OURS ? RED : INK;
+    g.lineWidth = i === OURS ? 5 : 1;
+    const out = i === OURS ? 4 : 0;
+    g.strokeRect(x - out, y - out, s + 2 * out, s + 2 * out);
+  });
+  g.imageSmoothingEnabled = smooth;
+};
+
 /** Everything at once. */
 const wall = (pen, b) => {
   const { g } = pen;
@@ -641,7 +1018,7 @@ const NEAR = [
 ];
 const around = (pen, b, ms) => {
   const { g, o } = pen;
-  const part = o.stops[8];
+  const part = o.stops[11];
   const list = (o.near ??= [...part.querySelectorAll("li")]);
   let own = -1;
   list.forEach((li, i) => {

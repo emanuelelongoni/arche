@@ -23,9 +23,9 @@ private lemma critical (hf : ContMDiff (𝓡 2) 𝓘(ℝ) ∞ f) {p : M}
   have h : IsLocalExtr (f ∘ φ.symm) (φ p) := by
     rcases hp with h | h
     · left
-      exact Eventually.of_forall fun x => by simpa only [Function.comp_apply, left_inv φ pφ] using
-        (show (f ∘ φ.symm) (φ p) ≤ (f ∘ φ.symm) x by
-          simp only [Function.comp_apply, left_inv φ pφ]; exact h _)
+      exact Eventually.of_forall fun x => by
+        change (f ∘ φ.symm) (φ p) ≤ (f ∘ φ.symm) x
+        simp only [Function.comp_apply, left_inv φ pφ]; exact h _
     · right
       exact Eventually.of_forall fun x => by
         change (f ∘ φ.symm) x ≤ (f ∘ φ.symm) (φ p)

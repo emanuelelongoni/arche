@@ -4,7 +4,7 @@ namespace Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers1.Wave
 
 noncomputable section
 open Real Set Filter Topology
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 100000
 def base (k : ℕ) : ℝ := k * π
 def bump (k : ℕ) (t : ℝ) := exp (-((t + base k)^2)) * sin t
 def slope (k : ℕ) (t : ℝ) := cos t - 2 * (t + base k) * sin t
@@ -81,7 +81,7 @@ lemma lim : Tendsto M atTop (𝓝 0) := by
   have hu : Tendsto u atTop atTop := tendsto_atTop_mono
     (show base ≤ u from fun k => le_add_of_nonneg_left (vp k).1.le) ht
   have e : Tendsto (fun k => exp (-((u k)^2))) atTop (𝓝 0) :=
-    tendsto_exp_atBot.comp ((tendsto_pow_atTop (n := 2) (by decide)).comp hu).neg_atTop
+    tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot.comp ((tendsto_pow_atTop (n := 2) (by decide)).comp hu))
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds e
     (fun k => (mp k).le) (fun k => mul_le_of_le_one_right (exp_pos _).le (sin_le_one _))
 
@@ -95,12 +95,16 @@ lemma ab (k : ℕ) {x : ℝ} (hx : x ∈ Ioo 0 π) : |g (x + base k)| = bump k x
     abs_of_pos (show 0 < bump k x from mul_pos (exp_pos _) (sin_pos_of_pos_of_lt_pi hx.1 hx.2))]
 
 lemma crit (k : ℕ) : HasDerivAt g 0 (u k) := by
-  have d := db k (v k)
-  rw [vz, mul_zero] at d
-  have s : HasDerivAt (fun t => t - base k) 1 (u k) := (hasDerivAt_id' (u k)).sub_const (base k)
-  rw [show v k = u k - base k by simp [u]] at d
-  have e := (d.const_mul ((-1 : ℝ)^k)).comp (u k) s
-  simpa [Function.comp_def, ← shift] using e
+  have d := db 0 (u k)
+  have z : slope 0 (u k) = 0 := by
+    have e := vz k
+    unfold slope at *
+    simp only [u,base,Nat.cast_zero,zero_mul,add_zero,cos_add_nat_mul_pi,sin_add_nat_mul_pi]
+    unfold base at e
+    linear_combination (-1:ℝ)^k * e
+  rw [z,mul_zero] at d
+  rw [show bump 0 = g by ext; simp [bump,base,g]] at d
+  exact d
 
 theorem small (ε : ℝ) (h : 0 < ε) :
     ∃ x, HasDerivAt f 0 x ∧ 0 < |f x| ∧ |f x| < ε := by
@@ -108,8 +112,35 @@ theorem small (ε : ℝ) (h : 0 < ε) :
   have e : |f (1/u k)| = M k := by
     unfold f; rw [one_div_one_div]; exact ab k (vp k)
   refine ⟨1/u k, ?_, by rw [e]; exact mp k, by rw [e]; exact hk⟩
-  have a := (hasDerivAt_id' (1/u k)).const_div 1 (by exact one_div_ne_zero (up k).ne')
+  have a := (hasDerivAt_const (1/u k) (1:ℝ)).div (hasDerivAt_id' (1/u k)) (one_div_ne_zero (up k).ne')
   have b : HasDerivAt g 0 (1/(1/u k)) := by rw [one_div_one_div]; exact crit k
-  simpa [f,Function.comp_def] using b.comp (1/u k) a
+  have c := b.comp (1/u k) a
+  rw [zero_mul] at c
+  exact c
+lemma tangent (k : ℕ) {x : ℝ} (hx : x ∈ Ioo 0 π) :
+    tan (x + base k) = 1/(2*(x + base k)) ↔ x = v k := by
+  rw [show tan (x+base k) = tan x from tan_add_nat_mul_pi x k, tan_eq_sin_div_cos]
+  have hp := add_pos_of_pos_of_nonneg hx.1 (bd k)
+  have hs := sin_pos_of_pos_of_lt_pi hx.1 hx.2
+  constructor
+  · intro e
+    have hc : cos x ≠ 0 := by
+      intro h
+      rw [h, div_zero] at e
+      exact (show 0 < 1/(2*(x+base k)) by positivity).ne e
+    rw [div_eq_div_iff hc (by positivity)] at e
+    have z : slope k x = 0 := by unfold slope; linarith
+    rcases lt_trichotomy x (v k) with a|a|a
+    · exact ((left k hx.1 a).ne' z).elim
+    · exact a
+    exact ((right k hx.2 a).ne z).elim
+  intro eq
+  subst x
+  have z := vz k
+  unfold slope at z
+  have hc : cos (v k) ≠ 0 := by nlinarith [mul_pos hp hs]
+  rw [div_eq_div_iff hc (by positivity)]
+  linarith
+
 end
 end Arche.Lessons.Astra.ClaimsDevTopDrawingsCommonNetTwoMapmakers1.Wave

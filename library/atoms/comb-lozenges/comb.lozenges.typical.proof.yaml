@@ -8,7 +8,7 @@ gist: The number of walks in a set on one line varies little, so the counts are 
 body: |-
   *The idea*
 
-  The theorem on the triangle gives means. A mean alone does not say what a typical tiling looks like, for two very different halves can have it together. But on each vertical line the number of walks in a given set is a sum of independent tosses, so it stays near its mean.
+  The theorem on the triangle gives means. A mean alone does not say what a typical tiling looks like, for two very different halves can have it together. But on each vertical line the number of walks in a given set is distributed like the sum of independent tosses, so it stays near its mean.
 
   *The argument*
 
@@ -26,7 +26,7 @@ body: |-
 
   *Remarks*
 
-  The first step does not use what the limit looks like. The theorem does not forbid single exceptions far outside of the ellipse, and says nothing about how many there are beyond the bound $\varepsilon n^2$. The tilings of the claim [[comb.lozenges.false-every-tiling]] are such exceptions on a large scale, but very few among all.
+  The first step does not use what the limit looks like. The theorem does not forbid single exceptions far outside of the ellipse, and says nothing about how many there are beyond the bound $\varepsilon n^2$. The tilings of [[comb.lozenges.false-every-tiling.witness]] are such exceptions on a large scale, but very few among all.
 source:
   path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
   original: true
@@ -34,8 +34,8 @@ references: []
 proves: comb.lozenges.typical
 relations:
 - relation: contrasts-with
-  target: comb.lozenges.false-every-tiling
-  reason: The theorem speaks of nearly all tilings, and the claim of all.
+  target: comb.lozenges.false-every-tiling.witness
+  reason: The theorem speaks of nearly all tilings, and this one is an exception.
 requires:
 - atom: prob.finite.subspace-set
   capability: apply
@@ -94,10 +94,14 @@ steps:
   after:
   - s3
 hypotheses:
-- hypothesis: All tilings have the same weight.
+- hypothesis: All tilings have the same chance.
   used_in:
   - s1
   - s2
+- hypothesis: $\frac{a_n}n\to\alpha$, $\frac{b_n}n\to\beta$, $\frac{c_n}n\to\gamma$
+  used_in:
+  - s2
+  - s3
 - hypothesis: The boundary of $U$ has the area $0$.
   used_in:
   - s2

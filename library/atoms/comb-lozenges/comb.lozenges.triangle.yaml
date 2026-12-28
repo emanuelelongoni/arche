@@ -3,7 +3,8 @@ kind: statement
 cluster: comb-lozenges
 status: draft
 title: The triangle behind a random tiling
-gist: Near each point of a large hexagon the three kinds of lozenges occur in the proportion of the angles of a triangle.
+gist: Near a point of a large hexagon the three kinds of lozenges occur in the proportion of the angles of a triangle,
+  and where there is none only one kind remains.
 body: |-
   *The three numbers*
 
@@ -21,16 +22,11 @@ body: |-
 
   *The theorem*
 
-  (b) Let $a_n,b_n,c_n$ be positive integers with $\frac{a_n}n\to\alpha$, $\frac{b_n}n\to\beta$, $\frac{c_n}n\to\gamma$ for $n\to\infty$, and let all tilings of $H(a_n,b_n,c_n)$ have the same chance. Let $\sigma_n$ be a unit segment of the direction $(i)$ in this hexagon, with an end $(t_n,x_n)$ such that $\bigl(\frac{t_n}n,\frac{x_n}n\bigr)\to P$. Then
-  $$P(\sigma_n\text{ is the short diagonal of a lozenge of the tiling})\to p_i .$$
+  (b) Let $a_n,b_n,c_n$ be positive integers with $\frac{a_n}n\to\alpha$, $\frac{b_n}n\to\beta$, $\frac{c_n}n\to\gamma$ for $n\to\infty$, and let all tilings of $H(a_n,b_n,c_n)$ have the same chance. Let $\sigma_n$ be a unit segment of the direction $(i)$ in this hexagon, with an end $(t_n,x_n)$ such that $\bigl(\frac{t_n}n,\frac{x_n}n\bigr)\to P$. Then the chance that $\sigma_n$ is the short diagonal of a lozenge of the tiling tends to $p_i$.
 source:
   path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
   original: true
 references: []
-relations:
-- relation: same-idea-as
-  target: prob.concentration.semicircle
-  reason: There too the moments of a random spectrum are found by counting closed walks.
 requires:
 - atom: comb.lozenges.hexagon
   capability: read

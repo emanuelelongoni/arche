@@ -15,7 +15,9 @@ body: |-
 
   *The argument*
 
-  If a point has the distance $h$ from the line through the centre that is parallel to two opposite sides, its distances from these sides are $1-h$ and $1+h$. So the product is $1-h^2$. Let $u$ be the product for the pair of sides with the chosen direction, and $v,v'$ the other two. By [[comb.lozenges.triangle]] the proportion $p$ of upright lozenges is given by $\cos(\pi p)=\frac{v+v'-u}{2\sqrt{vv'}}$, cut off at $1$ and $-1$.
+  By [[comb.lozenges.typical]] the proportions near a point are, in nearly all coverings, as close as one likes to the numbers of [[comb.lozenges.triangle]].
+
+  If a point has the distance $h$ from the line through the centre that is parallel to two opposite sides, its distances from these sides are $1-h$ and $1+h$. So the product is $1-h^2$. Let $u$ be the product for the pair of sides with the chosen direction, and $v,v'$ the other two. So the proportion $p$ of upright lozenges is given by $\cos(\pi p)=\frac{v+v'-u}{2\sqrt{vv'}}$, cut off at $1$ and $-1$.
 
   *Step 1.* Part (a) holds. In the centre $u=v=v'=1$. The triangle has equal sides, and each angle is $\frac\pi3$.
 
@@ -35,6 +37,9 @@ requires:
 - atom: comb.lozenges.triangle
   capability: apply
   reason: Compute an angle from three products of distances.
+- atom: comb.lozenges.typical
+  capability: apply
+  reason: Pass from chances to proportions in nearly all coverings.
 parts:
 - id: answer
   title: The answer

@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The number is $\det\binom t{x_j-k}$ with the rows $k=0,\ldots,c-1$ and the columns $j=1,\ldots,c$. Use the graph with the vertices $(s,x)$ for $0\le s\le t$, with edges from $(s,x)$ to $(s+1,x)$ and $(s+1,x+1)$. From $(0,k)$ to $(t,x)$ there are $\binom t{x-k}$ paths, where the binomial coefficient is $0$ if $x-k<0$ or $x-k>t$. If two walkers never meet, their order stays the same, because their distance changes by at most $1$ in each step. So in [[comb.tableaux.paths]] only the families in which the $i$-th start is joined to the $i$-th end occur, each with the sign $+1$. If some place $x_i$ lies outside $0\le x\le t+c-1$, no walker can reach it.
+  *Step 1.* The number is $\det\binom t{x_j-k}$ with the rows $k=0,\ldots,c-1$ and the columns $j=1,\ldots,c$. In $t$ steps no walker can leave the range $0\le x\le t+c-1$, so for other places the number is $0$. For places in the range use the graph with the vertices $(s,x)$ for $0\le s\le t$ and $0\le x\le t+c-1$, with edges from $(s,x)$ to $(s+1,x)$ and $(s+1,x+1)$ where these are vertices. No path from a start $(0,k)$ with $k\le c-1$ is lost by the bounds. From $(0,k)$ to $(t,x)$ there are $\binom t{x-k}$ paths, where the binomial coefficient is $0$ if $x-k<0$ or $x-k>t$. If two walkers never meet, their order stays the same, because their distance changes by at most $1$ in each step. So in [[comb.tableaux.paths]] only the families in which the $i$-th start is joined to the $i$-th end occur, each with the sign $+1$.
 
   *Step 2.* The determinant does not change if the row $k$ is replaced by $\binom{t+k}{x_j}$. We have $\binom{t+k}x=\sum_{l=0}^k\binom kl\binom t{x-l}$, since one can choose $x$ of $t+k$ things by choosing $l$ of the last $k$. So the new row is the old row $k$ plus a combination of the rows before it.
 
@@ -62,6 +62,11 @@ hypotheses:
   used_in:
   - s1
   - s2
+- hypothesis: $0\le x_i\le t+c-1$
+  used_in:
+  - s1
+  - s3
+  - s4
 - hypothesis: No two walkers are at the same place at the same time.
   used_in:
   - s1

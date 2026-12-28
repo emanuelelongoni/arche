@@ -31,7 +31,7 @@ body: |-
 
   *Step 5.* Part (c) holds. For $\alpha=\beta=\gamma$ the turn by $120^\circ$ around the centre of the hexagon sends the hexagon to itself and exchanges the $u_i$. So it sends the ellipse to itself. An ellipse that is not a circle is sent to itself only by turns by multiples of $180^\circ$ about its centre. So here it is a circle, and by the fourth step it touches all six sides.
 
-  *Step 6.* Part (d) holds. Let $T_1,\ldots,T_6$ be the points of contact, in this order around the hexagon. They lie in $K$, and $K$ is convex. So the interior of the hexagon outside of $K$ lies in the six triangles that have a corner $C$ of the hexagon and the two points of contact beside it as corners. Let $P$ be a point of such a triangle in the interior of the hexagon and outside of $K$, and let $Q$ be a point between $P$ and $C$. If $Q$ were in $K$, continue the ray from $C$ through $Q$ and $P$ until it meets the segment between the two points of contact, which lies in $K$. Then $P$ would lie between two points of $K$, a contradiction. So the whole segment from $P$ to $C$, without $C$, belongs to the piece, and the piece is connected.
+  *Step 6.* Part (d) holds. Let $T_1,\ldots,T_6$ be the points of contact, in this order around the hexagon. They lie in $K$, and $K$ is convex. So the interior of the hexagon outside of $K$ lies in the six triangles that have a corner $C$ of the hexagon and the two points of contact beside it as corners. Let $P$ be a point of such a triangle in the interior of the hexagon and outside of $K$, and let $Q$ be a point between $P$ and $C$. If $Q$ were in $K$, continue the ray from $C$ through $Q$ and $P$ until it meets the segment between the two points of contact, which lies in $K$. Then $P$ would lie between two points of $K$, a contradiction. So the whole segment from $P$ to $C$, without $C$, belongs to the piece. The set $K$ is closed and does not contain $C$, since by the third step it meets the lines of the sides only inside of the sides. So all points of the interior of the hexagon that are close enough to $C$ belong to the piece, and they form a sector of a disc, which is connected. Every point of the piece is joined to this sector by such a segment. So the piece is connected.
   By the first step and (a) of [[comb.lozenges.triangle]], in each point of the piece exactly one of the three inequalities $\sqrt{u_i}\ge\sqrt{u_j}+\sqrt{u_k}$ holds, for two of them would give $u_k\le0$ for the third number. Each of them holds on a closed part of the piece. So one of them holds on the whole piece. Near the corner where the sides of the directions $(j)$ and $(k)$ meet, $u_j$ and $u_k$ tend to $0$ and $u_i$ to a positive number. So it is the one with $\sqrt{u_i}$ on the left. $\blacksquare$
 source:
   path: docs/commissions/trust-2026-12/21-circle-in-the-hexagon.md
@@ -80,12 +80,17 @@ steps:
   output: Part (d) holds.
   after:
   - s1
+  - s3
   - s4
 hypotheses:
 - hypothesis: $\alpha,\beta,\gamma>0$
   used_in:
   - s2
   - s3
+- hypothesis: $P$ lies in the interior, in parts (a) and (d).
+  used_in:
+  - s1
+  - s6
 - hypothesis: $\alpha=\beta=\gamma$, in part (c)
   used_in:
   - s5

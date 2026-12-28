@@ -531,13 +531,63 @@ theorem every_shape (r : Rope p w) (t : Tones p w L u du) (hf : Shape f) (n : �
 end Arche.Lessons.Astra.ClaimsTwoEnds1.Jacobi
 
 
-#check AbsolutelyContinuousOnInterval.mono
-#check IntervalIntegrable.mono_set
-#check intervalIntegral.integral_mono_interval
-#check intervalIntegral.integral_div
-#check IsCompact.exists_isMinOn
-#check IntervalIntegrable.div_const
-#check IntervalIntegrable.const_mul
-#check IsCompact.exists_bound_of_continuousOn
-#check intervalIntegral.integral_mono_interval_of_nonneg
+
+namespace Arche.Lessons.Astra.ClaimsTwoEnds1.Jacobi
+set_option autoImplicit false
+
+/-- Uniform pointwise control with an adjustable balance of mass and energy. -/
+lemma point_bound {p w : ℝ → ℝ} (r : Rope p w) :
+    ∃ K : ℝ, 0 < K ∧ ∀ (f : ℝ → ℝ), Shape f → ∀ s ∈ I, ∀ δ : ℝ, 0 < δ →
+      f s ^ 2 ≤ K * (δ * energy p f f + mass w f f / δ) := by
+  obtain ⟨z,hz,hmin⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.mpr zero_le_one)
+    (show ContinuousOn (fun x => min (p x) (w x)) I from fun x hx => (r.cp x hx).min (r.cw x hx))
+  let m := min (p z) (w z)
+  have hm : 0 < m := lt_min (r.pp z hz) (r.pw z hz)
+  refine ⟨m⁻¹, inv_pos.mpr hm, ?_⟩
+  intro f hf s hs δ hδ
+  have sub : uIcc 0 s ⊆ uIcc (0:ℝ) 1 := by
+    rw [uIcc_of_le hs.1,unit]
+    exact Icc_subset_Icc le_rfl hs.2
+  have hac := (hf.ac.mul hf.ac).mono sub
+  let F := fun x => δ * (p x * deriv f x * deriv f x) + (w x * f x * f x) / δ
+  have hE := (energy_int r hf hf).const_mul δ
+  have hM := (mass_int r hf hf).div_const δ
+  have hF : IntervalIntegrable F volume 0 1 := hE.add hM
+  rw [le_inv_mul_iff₀ hm]
+  calc
+    m * f s ^ 2 = ∫ x in (0:ℝ)..s, m * deriv (f * f) x := by
+      rw [intervalIntegral.integral_const_mul, hac.integral_deriv_eq_sub]
+      simp [hf.left,sq]
+    _ ≤ ∫ x in (0:ℝ)..s, F x := by
+      apply intervalIntegral.integral_mono_ae_restrict hs.1
+        (hac.intervalIntegrable_deriv.const_mul m) (hF.mono_set sub)
+      apply (ae_restrict_iff' measurableSet_Icc).mpr
+      filter_upwards [hf.ae_diff] with x hd hx
+      have hx' : x ∈ I := ⟨hx.1,hx.2.trans hs.2⟩
+      have h : m ≤ min (p x) (w x) := hmin hx'
+      obtain ⟨hp,hw⟩ := le_min_iff.mp h
+      change m * deriv (f * f) x ≤ F x
+      rw [deriv_mul (hd hx') (hd hx')]
+      unfold F
+      rw [add_comm (δ * _), ← sub_le_iff_le_add,le_div_iff₀ hδ]
+      nlinarith only [mul_nonneg hm.le (sq_nonneg (δ * deriv f x - f x)),
+        mul_nonneg (sub_nonneg.mpr hp) (sq_nonneg (δ * deriv f x)),
+        mul_nonneg (sub_nonneg.mpr hw) (sq_nonneg (f x))]
+    _ ≤ ∫ x in (0:ℝ)..1, F x := by
+      apply intervalIntegral.integral_mono_interval le_rfl hs.1 hs.2 _ hF
+      filter_upwards [ae_restrict_mem measurableSet_Ioc] with x hx
+      have hx' := Ioc_subset_Icc_self hx
+      change 0 ≤ F x
+      unfold F
+      rw [mul_assoc (p x),mul_assoc (w x),← sq,← sq]
+      have hp := r.pp x hx'
+      have hw := r.pw x hx'
+      positivity
+    _ = _ := by
+      unfold F
+      rw [intervalIntegral.integral_add hE hM,intervalIntegral.integral_const_mul,
+        intervalIntegral.integral_div]
+      rfl
+
+end Arche.Lessons.Astra.ClaimsTwoEnds1.Jacobi
 

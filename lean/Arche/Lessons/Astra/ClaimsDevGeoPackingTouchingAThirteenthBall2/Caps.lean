@@ -1,0 +1,101 @@
+import Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall1.Caps
+import Arche.Lessons.Astra.GeoPackingOTouchingBalls1.Twelve
+
+set_option autoImplicit false
+noncomputable section
+namespace Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall2.Caps
+
+open Real Metric Set
+open scoped RealInnerProductSpace
+open Arche.Lessons.Astra.ClaimsDevGeoPackingTouchingAThirteenthBall1.Caps
+open Arche.Lessons.Astra.GeoPackingOTouchingBalls1
+open Arche.Lessons.Pde.MeanValue (E S σ)
+
+abbrev V := E 3
+
+private lemma unit (x : S 3) : ‖x.val‖ = 1 := mem_sphere_zero_iff_norm.mp x.property
+
+def centre (x : S 3) := (2 : ℝ) • x.val
+
+/-- A direction is hidden in the interior of the cap precisely if its ray
+meets the interior of the ball. -/
+lemma shadow (x y : S 3) : y ∈ openCap x ↔ ∃ r : ℝ, 0 ≤ r ∧ r • y.val ∈ ball (centre x) 1 := by
+  let a := ⟪x.val,y.val⟫
+  have sqd (r : ℝ) (hr : 0 ≤ r) :
+      dist (r • y.val) (centre x) ^ 2 = r^2 - 4*a*r + 4 := by
+    rw [centre,dist_eq_norm,norm_sub_sq_real,norm_smul,norm_smul,
+      real_inner_smul_left,real_inner_smul_right,real_inner_comm x.val y.val,
+      unit,unit,Real.norm_of_nonneg hr,Real.norm_of_nonneg (by norm_num)]
+    unfold a
+    ring
+  change cos (π/6) < a ↔ _
+  rw [cos_pi_div_six]
+  have e := sq_sqrt (by norm_num : (0:ℝ) ≤ 3)
+  have f := sqrt_nonneg (3:ℝ)
+  constructor
+  · intro h
+    have hr : 0 ≤ 2*a := by linarith
+    refine ⟨2*a,hr,mem_ball.mpr ?_⟩
+    nlinarith [sqd _ hr, sq_pos_of_pos (show 0 < 2*a-√3 by linarith)]
+  · rintro ⟨r, hr, h⟩
+    have l := mem_ball.mp h
+    have lt : r^2 - 4*a*r + 4 < 1 := by
+      rw [← sqd _ hr]; nlinarith [dist_nonneg (x := r • y.val) (y := centre x)]
+    have pa : 0 < a := by
+      by_contra! h'
+      nlinarith [mul_nonpos_of_nonpos_of_nonneg h' hr]
+    nlinarith [sq_nonneg (r-2*a)]
+
+lemma cap_iff (x y : S 3) :
+    Disjoint (openCap x) (openCap y) ↔ ⟪x.val,y.val⟫ ≤ 1/2 := by
+  refine ⟨fun h => ?_, fun h => disjoint h⟩
+  by_contra! gt
+  let v := x.val + y.val
+  have e : ‖v‖^2 = 2 + 2 * ⟪x.val,y.val⟫ := by
+    unfold v; rw [norm_add_sq_real,unit,unit]; ring
+  have pos : 0 < ‖v‖ := by nlinarith [norm_nonneg v]
+  let z : S 3 := ⟨‖v‖⁻¹ • v,mem_sphere_zero_iff_norm.mpr (by
+    rw [norm_smul,Real.norm_of_nonneg (by positivity),inv_mul_cancel₀ pos.ne'])⟩
+  have high (u : S 3) (hu : ⟪u.val,v⟫ = 1 + ⟪x.val,y.val⟫) : z ∈ openCap u := by
+    change cos (π/6) < ⟪u.val, ‖v‖⁻¹ • v⟫
+    rw [cos_pi_div_six,real_inner_smul_right,hu,lt_inv_mul_iff₀ pos]
+    have big : √3 < ‖v‖ := by nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 3)]
+    nlinarith [mul_lt_mul_of_pos_left big pos]
+  exact Set.disjoint_left.mp h (high x (by
+    rw [show v = x.val+y.val by rfl,inner_add_right,real_inner_self_eq_norm_sq,unit]; ring))
+    (high y (by
+      rw [show v = x.val+y.val by rfl,inner_add_right,real_inner_self_eq_norm_sq,unit,
+        real_inner_comm y.val x.val]; ring))
+
+lemma balls (x y : S 3) :
+    Disjoint (ball (centre x) 1) (ball (centre y) 1) ↔ Disjoint (openCap x) (openCap y) := by
+  rw [cap_iff,disjoint_ball_ball_iff one_pos one_pos,centre,centre,
+    dist_eq_norm,← smul_sub,norm_smul,Real.norm_of_nonneg (by norm_num)]
+  have e := norm_sub_sq_real x.val y.val
+  rw [unit,unit] at e
+  constructor <;> intro <;> nlinarith [norm_nonneg (x.val-y.val)]
+
+theorem fourteen_by_area :
+    (∀ x : S 3, dist (centre x) 0 = 2 ∧
+      ∀ y, y ∈ openCap x ↔ ∃ r : ℝ, 0 ≤ r ∧ r • y.val ∈ ball (centre x) 1) ∧
+    (∀ x y, Disjoint (ball (centre x) 1) (ball (centre y) 1) ↔
+      Disjoint (openCap x) (openCap y)) ∧
+    (∀ x : S 3, (σ 3).real (cap x) / (σ 3).real univ = (1 - cos (π/6))/2) ∧
+    14 * ((1 - cos (π/6))/2) < 1 ∧ 1 < 15 * ((1 - cos (π/6))/2) ∧
+    (∀ n (x : Fin n → S 3), Pairwise (fun i j => Disjoint (openCap (x i)) (openCap (x j))) →
+      n ≤ 14) ∧
+    ¬ ∃ x : Fin 14 → S 3, Pairwise (fun i j => Disjoint (openCap (x i)) (openCap (x j))) := by
+  refine ⟨fun x => ⟨by norm_num [centre,norm_smul,unit], shadow x⟩,balls,?_,
+    by linarith [share3.2.1],by linarith [share3.1],?_,?_⟩
+  · intro x
+    exact (m3 x 0 Fin.elim0 (fun i => Fin.elim0 i)).1
+  · intro n x h
+    by_cases hn : n = 0
+    · omega
+    exact (m3 (x ⟨0,by omega⟩) n x
+      (fun i j ne => (cap_iff _ _).mp (h ne))).2.2.2.2
+  · rintro ⟨x,h⟩
+    have := Twelve.angles (fun i => (x i).val) (fun _ => unit _)
+      (fun i j ne => (cap_iff _ _).mp (h ne))
+    omega
+

@@ -1,0 +1,105 @@
+# What the text states in its own words and no atom was found to hold.
+- id: three-numbers
+  place: 'Try three'
+  claim: 'Let $K$ be a field in which $3 \ne 0$. Call a $3$ by $3$ table over $K$ magic if its three rows, its three columns and its two diagonals all have the same sum. A table $(m_{ij})$, $1 \le i, j \le 3$, is magic if and only if there are $e, a, b \in K$ with the rows $(e+a, e-a-b, e+b)$, $(e-a+b, e, e+a-b)$, $(e-b, e+a+b, e-a)$. These $e, a, b$ are unique, and the common sum is $3e$.'
+  lean: {status: open}
+- id: eight-squares
+  place: 'Try eight'
+  claim: 'There are exactly eight $3$ by $3$ tables that contain each of the numbers $1, \dots, 9$ once and whose rows, columns and two diagonals all have the same sum.'
+  lean: {status: open}
+- id: adding-in-disguise
+  place: 'The law "Every smooth rule is adding in disguise"'
+  claim: 'Let $I \subseteq \mathbb R$ be an open interval with $0 \in I$ and $F : I \times I \to I$ with $F(F(x,y),z) = F(x,F(y,z))$ and $F(x,0) = x = F(0,x)$ for all $x, y, z \in I$. For each $x \in I$ let $y \mapsto F(x,y)$ be differentiable on $I$, let $p(x)$ be its derivative at $y = 0$, and let $p$ be positive and continuous on $I$. Put $\varphi(x) = \int_0^x \frac{ds}{p(s)}$. Then $\varphi : I \to \mathbb R$ is bijective and strictly increasing, and $\varphi(F(x,y)) = \varphi(x) + \varphi(y)$ for all $x, y \in I$. In particular $F(x,y) = F(y,x)$.'
+  lean: {status: open}
+- id: discounts-and-speeds
+  place: 'Try whatp'
+  claim: 'For $x, y < 1$ one has $x + y - xy < 1$ and $-\log(1 - (x + y - xy)) = -\log(1-x) - \log(1-y)$. For $x, y \in (-1, 1)$ one has $\frac{x+y}{1+xy} \in (-1,1)$, and with $\varphi(x) = \frac12\log\frac{1+x}{1-x}$ one has $\varphi\left(\frac{x+y}{1+xy}\right) = \varphi(x) + \varphi(y)$.'
+  lean: {status: open}
+- id: prime-clocks
+  place: 'Try whichclocks'
+  claim: 'Let $n \ge 2$. There are a field $K$ and a scalar multiplication that make the additive group $\mathbb Z/n$ a vector space over $K$ if and only if $n$ is a prime.'
+  lean: {status: open}
+- id: scaled-by-a-field
+  place: 'The law "What can be scaled by a field"'
+  claim: 'Let $A$ be a commutative group, written additively, with more than one element. There are a field $K$ and a scalar multiplication that make $A$ a vector space over $K$ with the given addition if and only if (1) there is a prime $p$ with $pa = 0$ for all $a \in A$, or (2) for each integer $n \ge 1$ and each $a \in A$ there is exactly one $b \in A$ with $nb = a$. In case (1) there is exactly one structure of a vector space over $\mathbb Z/p$ on $A$ with the given addition, and in case (2) exactly one over $\mathbb Q$.'
+  lean: {status: open}
+- id: decimals-not-scaled
+  place: 'The section after try complex'
+  claim: 'The additive group of the rational numbers of the form $\frac{m}{10^k}$ with $m \in \mathbb Z$, $k \ge 0$ is not the additive group of a vector space over any field.'
+  lean: {status: open}
+- id: power-of-a-prime
+  place: 'Try powers'
+  claim: 'Let $p$ be a prime. A finite vector space over $\mathbb Z/p$ has $p^n$ elements for some integer $n \ge 0$.'
+  lean: {status: open}
+- id: two-complex-scalings
+  place: 'Try complex'
+  claim: 'Let $J : \mathbb R^2 \to \mathbb R^2$ be a linear map with $J(J(v)) = -v$ for all $v$. Then $(s + ti)v = sv + tJ(v)$ makes $\mathbb R^2$ a complex vector space. The maps $J(x,y) = (-y, x)$ and $J(x,y) = (-2y, \frac x2)$ have this property and are different.'
+  lean: {status: open}
+- id: rule-of-three-colours
+  place: 'Try rulesum'
+  claim: 'For $x, y, z \in \mathbb Z/3$ one has $x + y + z = 0$ if and only if $x = y = z$ or $x, y, z$ are pairwise different.'
+  lean: {status: open}
+- id: third-step
+  place: 'Try moves'
+  claim: 'Let $A$ be a commutative group and write $x \triangleright a = 2a - x$. For all $a, b, c \in A$ one has $a \triangleright a = a$, $(x \triangleright a) \triangleright a = x$ and $(c \triangleright b) \triangleright a = (c \triangleright a) \triangleright (b \triangleright a)$.'
+  lean: {status: open}
+- id: trefoil-count
+  place: 'The law "The number of colourings"'
+  claim: 'The number of triples $(x, y, z) \in (\mathbb Z/3)^3$ with $2x = y + z$, $2y = z + x$ and $2z = x + y$ is $9$. For a prime $p \ne 3$ the number of such triples in $(\mathbb Z/p)^3$ is $p$.'
+  lean: {status: open}
+- id: chain-of-trefoils
+  place: 'Try chain'
+  claim: 'Let $k \ge 0$. The number of lists $(x_0, \dots, x_k; y_1, \dots, y_k; z_1, \dots, z_k)$ in $\mathbb Z/3$ with $x_{i-1} + y_i + z_i = 0$ and $x_i + y_i + z_i = 0$ for $1 \le i \le k$ and $x_k = x_0$ is $3^{k+1}$.'
+  lean: {status: open}
+- id: figure-eight-count
+  place: 'Try eightknot'
+  claim: 'The number of $(a_0, a_1, a_2, a_3) \in (\mathbb Z/n)^4$ with $2a_3 = a_0 + a_1$, $2a_2 = a_3 + a_0$, $2a_0 = a_1 + a_2$ and $2a_1 = a_2 + a_3$ is $25$ for $n = 5$ and $3$ for $n = 3$. For $n = 5$, in each solution the four numbers are all equal or pairwise different.'
+  lean: {status: open}
+- id: difference-of-circles
+  place: 'Try threelines'
+  claim: 'Let $M_1, M_2, M_3 \in \mathbb R^2$ not lie on one line, $r_1, r_2, r_3 \in \mathbb R$ and $c_i(P) = |P - M_i|^2 - r_i^2$. Then there is exactly one point $P$ with $c_1(P) = c_2(P) = c_3(P)$. If $i \ne j$, the set $\{P : c_i(P) = c_j(P)\}$ is a line that is perpendicular to $M_j - M_i$.'
+  lean: {status: open}
+- id: three-common-chords
+  place: 'The law "Three common chords"'
+  claim: 'Let three circles in the plane have centres that do not lie on one line, and let each two of them have exactly two common points. Then the three lines, each through the two common points of two of the circles, have exactly one common point.'
+  lean: {status: open}
+- id: perpendicular-circle
+  place: 'Try perpendicular'
+  claim: 'Let $M \in \mathbb R^2$, $r > 0$, $P \in \mathbb R^2$ with $q = |P - M|^2 - r^2 > 0$, and $R > 0$. There is a point $T$ with $|T - M| = r$, $|T - P| = R$ and $(T - M) \cdot (T - P) = 0$ if and only if $R^2 = q$. In this case $(T - M) \cdot (T - P) = 0$ holds for every point $T$ with $|T - M| = r$ and $|T - P| = R$.'
+  lean: {status: open}
+- id: what-looks-alike
+  place: 'The law "What looks alike"'
+  claim: 'Let $V$ be a vector space over a field $K$ and $\sim$ an equivalence relation on $V$ such that $u \sim u''$ and $v \sim v''$ imply $u + v \sim u'' + v''$, and $u \sim u''$ implies $ru \sim ru''$ for all $r \in K$. Then $W = \{w : w \sim 0\}$ is a subspace, and $u \sim u''$ if and only if $u - u'' \in W$.'
+  lean: {status: open}
+- id: four-lights
+  place: 'Try fourlights'
+  claim: 'Let $S : V \to \mathbb R^3$ be a linear map from a real vector space and $u_1, u_2, u_3, u_4 \in V$. There are $r_1, \dots, r_4 \in \mathbb R$, not all zero, with $S\left(\sum_{r_i > 0} r_iu_i\right) = S\left(\sum_{r_i < 0} (-r_i)u_i\right)$, where the sums run over the $i$ with the given sign.'
+  lean: {status: open}
+- id: covering-over-p
+  place: 'Try lines'
+  claim: 'Let $p$ be a prime. The plane $(\mathbb Z/p)^2$ is the union of $p + 1$ subspaces of dimension one. A finite vector space over $\mathbb Z/p$ is not the union of $p$ subspaces that are different from the whole space.'
+  lean: {status: open}
+- id: avoiding-equations
+  place: 'Try avoid'
+  claim: 'Let $n \ge 1$, $m \ge 0$, and let $a^{(1)}, \dots, a^{(m)} \in \mathbb R^n$ be different from $0$. There is an integer $t$ with $1 \le t \le m(n-1) + 1$ and $a^{(j)}_1 + a^{(j)}_2t + \cdots + a^{(j)}_nt^{n-1} \ne 0$ for all $j$.'
+  lean: {status: open}
+- id: finitely-many-subspaces
+  place: 'The law "Finitely many are not enough"'
+  claim: 'Let $V$ be a vector space over an infinite field and $W_1, \dots, W_m$ subspaces with $V = W_1 \cup \dots \cup W_m$, $m \ge 1$. Then $W_j = V$ for some $j$.'
+  lean: {status: open}
+- id: four-corners
+  place: 'Try fourcorners'
+  claim: 'Let $(m_{ij})$, $1 \le i, j \le 4$, be real numbers such that all rows, all columns and both diagonals have the sum $s$. Then $m_{11} + m_{14} + m_{41} + m_{44} = s$ and $m_{22} + m_{23} + m_{32} + m_{33} = s$.'
+  lean: {status: open}
+- id: no-interval-for-the-tangent
+  place: 'Try tangent'
+  claim: 'There is no open interval $I \subseteq \mathbb R$ with $0 \in I$ such that for all $x, y \in I$ one has $xy \ne 1$ and $\frac{x+y}{1-xy} \in I$.'
+  lean: {status: open}
+- id: round-the-clock
+  place: 'Try roundclock'
+  claim: 'Let $n \ge 3$ and $d : \mathbb Z/n \to \mathbb R$. There is an $x : \mathbb Z/n \to \mathbb R$ with $2x_h - x_{h-1} - x_{h+1} = d_h$ for all $h$ if and only if $\sum_h d_h = 0$. If $x$ is one solution, the solutions are exactly the $x + c$ with constant $c$.'
+  lean: {status: open}
+- id: twisted-strands
+  place: 'Try fiveknot'
+  claim: 'Let $p$ be a prime and $n \ge 1$ odd. The number of $(x_0, \dots, x_{n+1})$ in $\mathbb Z/p$ with $x_{k+1} = 2x_k - x_{k-1}$ for $1 \le k \le n$, $x_n = x_0$ and $x_{n+1} = x_1$ is $p^2$ if $p$ divides $n$, and $p$ otherwise.'
+  lean: {status: open}

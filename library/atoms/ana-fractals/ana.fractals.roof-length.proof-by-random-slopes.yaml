@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-fractals
 status: draft
 title: The slopes behave like coin tosses
-gist: If the factor is at least one half, each halving adds a weight of at least one to a slope or takes it away, and the
-  average size of the slopes grows without bound.
+gist: If the factor is at least one half, each halving adds a weight of at least one to a slope or takes it away,
+  and the average size of the slopes grows without bound.
 body: |-
   *The idea*
 
@@ -47,13 +47,13 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Let $I$ be a cell of level $k$, and let $\sigma$ be the slope of the chord of $f$ over $I$; then the slopes of
-    the chords over the $2^m$ cells of level $k+m$ in $I$ are the numbers $\sigma+\varepsilon_0c_0+\cdots+\varepsilon_{m-1}c_{m-1}$
+  output: Let $I$ be a cell of level $k$, and let $\sigma$ be the slope of the chord of $f$ over $I$; then the slopes
+    of the chords over the $2^m$ cells of level $k+m$ in $I$ are the numbers $\sigma+\varepsilon_0c_0+\cdots+\varepsilon_{m-1}c_{m-1}$
     with $c_i=(2r)^{k+i}$, one for each choice of signs $\varepsilon_i=\pm1$.
   title: Every sequence of signs occurs once
 - id: s2
-  output: Let $m\ge1$ and $c_0,\ldots,c_{m-1}\ge1$, and let $E$ denote the average over all $2^m$ choices of signs; then $S=\varepsilon_0c_0+\cdots+\varepsilon_{m-1}c_{m-1}$
-    satisfies $E|S|\ge\sqrt{\frac m3}$.
+  output: Let $m\ge1$ and $c_0,\ldots,c_{m-1}\ge1$, and let $E$ denote the average over all $2^m$ choices of signs;
+    then $S=\varepsilon_0c_0+\cdots+\varepsilon_{m-1}c_{m-1}$ satisfies $E|S|\ge\sqrt{\frac m3}$.
   title: The average size of a signed sum
 - id: s3
   output: For every real $\sigma$ we have $E|\sigma+S|\ge E|S|$.
@@ -75,3 +75,9 @@ hypotheses:
 - hypothesis: $r<\frac12$, in part (b)
   used_in:
   - s5
+lean:
+  path: lean/Arche/Lessons/Astra/AnaFractalsCurves1/Length.lean
+  declaration: Arche.Lessons.Astra.AnaFractalsCurves1.Length.random
+  scope: Both length claims on all nondegenerate intervals and all nonzero real rescalings. Identifies the slopes
+    on every refined cell with shifted signed sums, computes their second and fourth moments, applies Cauchy–Schwarz
+    twice and sign reversal, and gives the stated growth rate for ratios at least one half.

@@ -9,11 +9,11 @@ body: |-
 
   Let $\theta(x,\lambda)$ be the angle in the proof of [[ana.ends.tones]]. It satisfies $\theta'=\frac{\cos^2\theta}p+(\lambda w-q)\sin^2\theta$ and $\theta(b,\lambda_n)=\theta_b+(n-1)\pi$ with $0<\theta_b\le\pi$.
 
-  *Step 1.* On an interval $J\subseteq[a,b]$ of the length $\ell$ let $p_-\le p\le p_+$ and $0<\Lambda_-\le\lambda w-q\le\Lambda_+$. Then the gain $g$ of $\theta$ over $J$ satisfies
+  *Step 1.* On an interval $J\subseteq[a,b]$ of the length $\ell$ let $0<p_-\le p\le p_+$ and $0<\Lambda_-\le\lambda w-q\le\Lambda_+$. Then the gain $g$ of $\theta$ over $J$ satisfies
   $$\ell\sqrt{\frac{\Lambda_-}{p_+}}-\pi\le g\le\ell\sqrt{\frac{\Lambda_+}{p_-}}+\pi.$$
   We have $\theta'\ge h(\theta)=\frac{\cos^2\theta}{p_+}+\Lambda_-\sin^2\theta>0$, so $\int\frac{d\theta}{h(\theta)}\ge\ell$ over the values that $\theta$ runs through. The integral of $\frac1h$ over each interval of the length $\pi$ is $\pi\sqrt{p_+/\Lambda_-}$. So $\ell\le\bigl(\frac g\pi+1\bigr)\pi\sqrt{p_+/\Lambda_-}$. This is the first inequality. The second one follows in the same way from $\theta'\le\frac{\cos^2\theta}{p_-}+\Lambda_+\sin^2\theta$, with $\ell\ge\bigl(\frac g\pi-1\bigr)\pi\sqrt{p_-/\Lambda_+}$.
 
-  *Step 2.* $\frac{\theta(b,\lambda)}{\sqrt\lambda}\to\tau$ for $\lambda\to\infty$. Cut $[a,b]$ into $m$ equal pieces $J_i$ of the length $\ell$. Let $p_i^\pm$ and $w_i^\pm$ be the largest and the smallest values of $p$ and $w$ on $J_i$. Add the inequalities of the first step, divide by $\sqrt\lambda$, and let $\lambda\to\infty$ with $m$ fixed. The numbers $\pi m$ and $\theta(a,\lambda)$ and the function $q$ disappear, and every limit point of $\frac{\theta(b,\lambda)}{\sqrt\lambda}$ lies between
+  *Step 2.* $\frac{\theta(b,\lambda)}{\sqrt\lambda}\to\tau$ for $\lambda\to\infty$. Cut $[a,b]$ into $m$ equal pieces $J_i$ of the length $\ell$. Let $p_i^\pm$ and $w_i^\pm$ be the largest and the smallest values of $p$ and $w$ on $J_i$. They are positive. For large $\lambda$ the first step applies on each $J_i$, with $\Lambda_\pm=\lambda w_i^\pm\pm\max|q|$. Add its inequalities, divide by $\sqrt\lambda$, and let $\lambda\to\infty$ with $m$ fixed. The numbers $\pi m$ and $\theta(a,\lambda)$ and the function $q$ disappear, and every limit point of $\frac{\theta(b,\lambda)}{\sqrt\lambda}$ lies between
   $$\sum_i\ell\sqrt{\frac{w_i^-}{p_i^+}}\qquad\text{and}\qquad\sum_i\ell\sqrt{\frac{w_i^+}{p_i^-}}.$$
   For $m\to\infty$ both sums tend to $\tau$, because $p$ and $w$ are uniformly continuous and $p$ has a positive lower bound.
 
@@ -35,7 +35,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: On an interval $J\subseteq[a,b]$ of the length $\ell$ let $p_-\le p\le p_+$ and $0<\Lambda_-\le\lambda w-q\le\Lambda_+$.
+  output: On an interval $J\subseteq[a,b]$ of the length $\ell$ let $0<p_-\le p\le p_+$ and $0<\Lambda_-\le\lambda w-q\le\Lambda_+$.
   title: One piece
 - id: s2
   output: $\frac{\theta(b,\lambda)}{\sqrt\lambda}\to\tau$ for $\lambda\to\infty$.

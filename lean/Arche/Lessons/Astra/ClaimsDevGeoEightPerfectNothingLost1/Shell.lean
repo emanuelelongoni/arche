@@ -141,5 +141,29 @@ theorem certificate (h : Perfect f C) (m : ℕ) (hm : 1 ≤ m) :
     rw [z.2, Complex.zero_re]
     exact h.nonneg _
 
+theorem slopes (h : Perfect f C) (e : E 8) (he : ‖e‖ = 1) (m m' : ℝ)
+    (df : HasDerivAt (fun s : ℝ => f (s • e)) m (Real.sqrt 2))
+    (dt : HasDerivAt (fun s : ℝ => (𝓕 (lift f) (s • e)).re) m' (Real.sqrt 2)) :
+    let a := fun x => (f x + (𝓕 (lift f) x).re) / 2
+    let b := fun x => (f x - (𝓕 (lift f) x).re) / 2
+    m' = 0 ∧ HasDerivAt (fun s : ℝ => a (s • e)) (m / 2) (Real.sqrt 2) ∧
+    HasDerivAt (fun s : ℝ => b (s • e)) (m / 2) (Real.sqrt 2) ∧ a ≠ 0 ∧ b ≠ 0 := by
+  intro a b
+  have zero := ((certificate h 1 le_rfl).2 e he m').2 (by simpa using dt)
+  have pos : 0 < f 0 := h.eq.symm ▸ h.pos
+  refine ⟨zero, ?_, ?_, ?_, ?_⟩
+  · simpa only [zero, add_zero, a, Pi.add_apply] using (df.add dt).div_const 2
+  · simpa only [zero, sub_zero, b, Pi.sub_apply] using (df.sub dt).div_const 2
+  · intro eq
+    have := congrFun eq 0
+    simp only [a, Pi.zero_apply] at this
+    linarith [h.pos]
+  · intro eq
+    apply Sign.not_self f h.cont pos h.outside h.nonneg
+    funext x
+    have := congrFun eq x
+    simp only [b, Pi.zero_apply] at this
+    exact Complex.ext (by simp only [lift, Complex.ofReal_re]; linarith) (h.realFT x)
+
 end
 end Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Shell

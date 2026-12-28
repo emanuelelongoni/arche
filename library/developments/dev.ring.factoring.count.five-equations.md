@@ -144,7 +144,7 @@ $$\begin{aligned} X^7 - 1 = {}& (X + 1)(X^3 + X + 1) \\ & \cdot (X^3 + X^2 + 1) 
 Let $n \ge 1$ be not divisible by $p$. Then $X^n - 1$ has no repeated factor over $\mathbb{F}_p$. The number of its irreducible factors is the number of cycles of the permutation $i \mapsto pi$ of the remainders modulo $n$. The degrees of the factors are the sizes of the cycles, each as often as it occurs.
 :::
 
-We have seen why the number is right. That the degrees fit as well, we quote.
+We have seen why the number is right. [The degrees fit as well](/atom/ring.factoring.roots-of-unity).
 
 :::pause
 How many factors has $X^9 - 1$ over $\mathbb{F}_2$, and of which degrees?

@@ -23,14 +23,11 @@ source:
   last: 310
 cited_uses:
 - atom: grp.cosets.centraliser
-  citation: '[[grp.solvable.central-commutator-powers]], [[grp.solvable.commutator-trivial-iff-commute]],
-    [[grp.cosets.centraliser]].'
+  citation: '[[grp.solvable.central-commutator-powers]], [[grp.solvable.commutator-trivial-iff-commute]], [[grp.cosets.centraliser]].'
 - atom: grp.solvable.central-commutator-powers
-  citation: '[[grp.solvable.central-commutator-powers]], [[grp.solvable.commutator-trivial-iff-commute]],
-    [[grp.cosets.centraliser]].'
+  citation: '[[grp.solvable.central-commutator-powers]], [[grp.solvable.commutator-trivial-iff-commute]], [[grp.cosets.centraliser]].'
 - atom: grp.solvable.commutator-trivial-iff-commute
-  citation: '[[grp.solvable.central-commutator-powers]], [[grp.solvable.commutator-trivial-iff-commute]],
-    [[grp.cosets.centraliser]].'
+  citation: '[[grp.solvable.central-commutator-powers]], [[grp.solvable.commutator-trivial-iff-commute]], [[grp.cosets.centraliser]].'
 proves: grp.solvable.power-of-product-with-central-commutator
 scope_review: reconciled
 references:
@@ -55,3 +52,8 @@ requires:
 - atom: grp.solvable.commutator-trivial-iff-commute
   capability: apply
   reason: Turn each transposition into the corresponding commutator factor.
+lean:
+  path: lean/Arche/Lessons/Astra/SolvableCommutators1/Product.lean
+  declaration: Arche.Lessons.Astra.SolvableCommutators1.Product.certificate
+  scope: All integer exponents by moving x past powers of y in the induction, then inverting and exchanging the
+    two negative powers. Uses the cited commutator power rule.

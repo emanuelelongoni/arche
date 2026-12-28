@@ -153,7 +153,7 @@ With $60$ rows this is more than $5 \cdot 10^{17}$. In double precision the neig
 
 We let it run. We chose a solution for $60$ rows and calculated the right side from it. The error of the answer was longer than [half of the solution that we had chosen][^run]. Yet the condition number of this matrix is only about $27$.
 
-[^run]: The relative error was about $0.555$. With $50$ rows it was about $0.0012$, and with $40$ rows about $9.4 \cdot 10^{-8}$. The program is `library/evidence/replays/lin.numeric.calculated-answers.py`, and its output is in the file `lin.numeric.calculated-answers.json` beside it.
+[^run]: The relative error was about $0.555$. With $50$ rows it was about $0.0012$, and with $40$ rows about $9.4 \cdot 10^{-8}$.
 
 Should one be afraid? Elimination with the largest pivot has been in daily use for many decades, and such growth is hardly ever met. That is experience. Theorems about random matrices explain a part of it. The example shows that a proof for *all* matrices is impossible.
 

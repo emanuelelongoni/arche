@@ -112,9 +112,9 @@ How to read the columns is explained in [README.md](README.md).
 | Boundary value problems, Sturm–Liouville, Green's functions | BSc | C-IB Methods; O-A6 | 2 | two-ends | – | 0 of 4 | in part | the general theory: Green's function, expansion in eigenfunctions, Frobenius's method, special functions |
 | Measure and Lebesgue integral | BSc | C-II Probability and Measure; O-A4; M-18.125 | 43 | measure, limit-integral, averages | – | 3 of 15 | in part |  |
 | Lp spaces, maximal function | MSc | O-B4.5; C-II Analysis of Functions | 26 | averages, limit-integral | multipliers | 2 of 13 | in part |  |
-| Complex analysis: Cauchy, residues | BSc | C-IB Complex Analysis; O-A2.2 | 42 | holomorphic | residues, continuation, conformal, zeros | 1 of 23 | in part |  |
+| Complex analysis: Cauchy, residues | BSc | C-IB Complex Analysis; O-A2.2 | 42 | holomorphic, residues | continuation, conformal, zeros | 9 of 23 | in part |  |
 | Laplace transform, inversion by contours | BSc | C-IB Complex Methods; O-ASO Integral Transforms; M-18.03 | 0 | – | to-algebra | 0 of 2 | outline without atoms | everything, though Watson's lemma is here |
-| Fourier series and transform | BSc | C-IB Methods; O-M5; O-C4.7; M-18.103 | 27 | fourier-series | fourier-converge, fourier-transform, uncertainty | 0 of 15 | in part |  |
+| Fourier series and transform | BSc | C-IB Methods; O-M5; O-C4.7; M-18.103 | 27 | fourier-series, fourier-converge, fourier-transform | uncertainty | 12 of 15 | in part |  |
 | Harmonic analysis: singular integrals, multipliers | MSc | M-18.155; O-C4.7 | 19 | – | multipliers, oscillation | 0 of 7 | outline |  |
 | Banach and Hilbert spaces, the great theorems | BSc | C-II Linear Analysis; O-B4.1; O-B4.2 | 30 | operators | banach, compact-operators | 4 of 11 | in part |  |
 | Weak topologies, reflexivity, geometry of Banach spaces | MSc | O-C4.1; P3 Functional Analysis | 11 | – | banach | 0 of 4 | outline | uniform convexity, Schauder bases |
@@ -174,9 +174,9 @@ How to read the columns is explained in [README.md](README.md).
 | Percolation, Ising model | MSc | P3 Percolation; P3 The Ising Model | 26 | – | thresholds, spins | 0 of 8 | outline |  |
 | Schramm–Loewner evolutions | MSc | P3 Schramm–Loewner Evolutions | 0 | – | – | 0 of 0 | nothing | everything |
 | Random matrices | MSc | O-C7.7; M-18.338 | 8 | – | concentration | 0 of 3 | outline | eigenvalue densities, determinantal processes |
-| Estimation, tests, confidence, Bayesian inference | BSc | C-IB Statistics; C-II Principles of Statistics; O-A9; M-18.650 | 15 | – | statistics | 0 of 4 | outline | confidence regions, likelihood ratio tests, asymptotic normality of the best estimator |
-| Linear models, analysis of variance | BSc | C-IB Statistics; C-II Statistical Modelling | 1 | – | straight-line | 0 of 3 | outline | everything: Gauss–Markov, the laws of t, F and chi-squared, regression |
-| Generalised linear models, exponential families | BSc | C-II Statistical Modelling | 0 | – | chance-as-answer | 0 of 2 | outline without atoms | everything |
+| Estimation, tests, confidence, Bayesian inference | BSc | C-IB Statistics; C-II Principles of Statistics; O-A9; M-18.650 | 15 | statistics | – | 6 of 6 | written | confidence regions, likelihood ratio tests, asymptotic normality of the best estimator |
+| Linear models, analysis of variance | BSc | C-IB Statistics; C-II Statistical Modelling | 1 | straight-line | – | 3 of 3 | written | everything: Gauss–Markov, the laws of t, F and chi-squared, regression |
+| Generalised linear models, exponential families | BSc | C-II Statistical Modelling | 0 | chance-as-answer | – | 3 of 3 | outline without atoms | everything |
 | Modern statistics: high dimension, causality, robustness | MSc | P3 Modern Statistical Methods; P3 Causal Inference | 12 | – | sparse | 0 of 2 | outline | the lasso as an estimator, false discovery, causal graphs |
 | Statistical learning, neural networks | BSc | C-II Mathematics of Machine Learning; O-C6.5 | 11 | – | learning | 0 of 2 | outline | kernels, networks, approximation by networks |
 | Time series and filtering | MSc | M-18.642 | 0 | – | – | 0 of 0 | nothing | everything |
@@ -254,5 +254,5 @@ How to read the columns is explained in [README.md](README.md).
 
 | Stage | Topics | written | in part | outline | outline without atoms | atoms without a place | nothing |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| BSc | 97 | 24 | 44 | 24 | 3 | 1 | 1 |
+| BSc | 97 | 26 | 44 | 22 | 3 | 1 | 1 |
 | MSc | 79 | 0 | 17 | 50 | 8 | 0 | 4 |

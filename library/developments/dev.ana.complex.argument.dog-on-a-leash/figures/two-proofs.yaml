@@ -1,0 +1,46 @@
+# How the proofs hang together. Every strut is a true dependence: what stands higher uses what stands lower.
+alt: >-
+  Two stems rise to one goal: f and f + g have equally many zeros in the disc. Left stem: both ways go round 0 equally often. Right stem: for t from 0 to 1
+  all f + tg have equally many zeros. Both stems use two rooms: between them stands that g is smaller than f at the edge, and in the ground that an
+  integral counts the zeros, and that it counts turns. Also in the ground stands that a continuous function on an interval with whole values is constant,
+  which only the right stem uses.
+caption: 'Both proofs need the short leash, and both need the integral that counts the zeros. The left one reads it as turns and compares the two ways. The right one lets the leash grow from $0$ to its full length. The integral changes continuously and is always whole, so it does not change at all.'
+height: {wide: 610, narrow: 920}
+ground: {wide: 462, narrow: 570}
+rooms:
+  goal:
+    text: '$f$ and $f + g$ have equally<br>many zeros in the disc'
+    wide: [50, 62, 42, 96]
+    narrow: [50, 62, 76, 96]
+    tone: goal
+  turns:
+    text: 'Both go round $0$<br>equally often, and<br>so the counts agree'
+    wide: [19, 232, 34, 108]
+    narrow: [24, 226, 45, 120]
+  constant:
+    text: 'For $0 \le t \le 1$ all<br>$f + tg$ have equally<br>many zeros'
+    wide: [81, 232, 34, 108]
+    narrow: [76, 226, 45, 120]
+  leash:
+    text: 'At the edge<br>$|g| < |f|$'
+    wide: [50, 332, 22, 88]
+    narrow: [46, 404, 25, 88]
+    tone: shared
+  count:
+    text: 'An integral counts<br>the zeros, and<br>it counts turns'
+    wide: [46, 546, 29, 108]
+    narrow: [32, 650, 44, 108]
+    tone: ground
+  whole:
+    text: 'A continuous function<br>on an interval with<br>whole values is constant'
+    wide: [84, 546, 30, 108]
+    narrow: [71, 830, 55, 112]
+    tone: ground
+struts:
+  - [turns, goal, 14, -16]
+  - [constant, goal, 14, 16]
+  - [leash, turns, 12, 0]
+  - [leash, constant, 12, 0]
+  - [count, turns, 12, [-30, -75]]
+  - [count, constant, 12, [30, 130]]
+  - [whole, constant, 12, [10, 125]]

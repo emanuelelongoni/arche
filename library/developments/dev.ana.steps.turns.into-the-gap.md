@@ -182,13 +182,13 @@ because $e^{sA}B = Be^{sA}$. Hence $V(1) = V(0) = 1$. For $B = -A$ the same argu
 :::write three-shears proof | A rotation as three shears
 Find numbers $a$ and $b$ such that for a given angle $t$ with $0 < t < \pi$
 $$\begin{gathered} \begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ b & 1 \end{pmatrix} \begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix} \\ = \begin{pmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{pmatrix}. \end{gathered}$$
-What does this say about the palindrome of this page? And how could one turn a picture made of square dots without losing a single dot?
+What does this say about the palindrome $e^{\frac h2A}e^{hB}e^{\frac h2A}$? And how could one turn a picture made of square dots without losing a single dot?
 +++ hint
 Multiply the three matrices and compare the lower left entries first.
 +++
 The product is $\begin{pmatrix} 1 + ab & 2a + a^2b \\ b & 1 + ab \end{pmatrix}$. So $b = \sin t$, and $1 + ab = \cos t$ gives $a = \frac{\cos t - 1}{\sin t}$. Then
 $$\begin{aligned} 2a + a^2b &= a(2 + ab) = a(1 + \cos t) \\ &= \frac{\cos^2t - 1}{\sin t} = -\sin t . \end{aligned}$$
-So a palindrome of two shears can even give a rotation exactly. The palindrome of this page, with $h = -t$, has the amounts $-\frac t2$ and $t$. The exact ones are $a = -\tan\frac t2$ and $b = \sin t$, and for small $t$ they differ from these only by terms of the size of $t^3$.
+So a palindrome of two shears can even give a rotation exactly. That palindrome, with $h = -t$, has the amounts $-\frac t2$ and $t$. The exact ones are $a = -\tan\frac t2$ and $b = \sin t$, and for small $t$ they differ from these only by terms of the size of $t^3$.
 
 Each shear moves the rows or the columns of the picture along themselves. If one moves each of them by a rounded whole number of dots, no dot is lost and no two fall together. So the picture turns, a little ruggedly, and can be turned back exactly.
 :::

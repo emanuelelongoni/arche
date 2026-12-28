@@ -171,7 +171,11 @@ For the planet the push always points to the sun. Look at the triangle with the 
 
 It is an old proof. Newton let the planet run straight on for a short time, gave it a push towards the sun, and let it run on again. He then made the pieces shorter and shorter. We may stop before that, and we have a good algorithm.
 
-And the energy? For the swing we have a proof that its error stays bounded, if $0 < h < 2$. For the planet we have only seen it in an experiment. One knows theorems that explain it for very long times, but not for ever, and they are much harder.
+And the energy? For the swing we have a proof that its error stays bounded, if $0 < h < 2$. For the planet we have only seen it in an experiment, over a thousand turns.
+
+In 1994 Giancarlo Benettin and Antonio Giorgilli [published a theorem][^interpolation] about steps that keep areas in this way. If such a step is short, it is almost exactly a piece of the true motion under a slightly different law. This other law has an energy of its own, close to the one we measure, and the calculated planet nearly keeps it. This explains why the energy stays good for a very long time, though not for ever, as long as the calculated planet neither comes too near to the sun nor runs far away.
+
+[^interpolation]: G. Benettin and A. Giorgilli, "On the Hamiltonian interpolation of near to the identity symplectic mappings with application to symplectic integration algorithms", *Journal of Statistical Physics* 74 (1994). How the energy follows from it is told by L. Gauckler, E. Hairer and C. Lubich in "Dynamics, numerical analysis, and some geometry" (2017), section 2.4. This is told without a proof, and no argument leans on it.
 
 :::recall guess
 Has your idea come up?

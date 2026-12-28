@@ -66,7 +66,7 @@ $A$ is $(1, 0, 0)$ and $B$ is $(0, 1, 0)$. The middle needs $z = 0$ and equal we
 There are points of this world in every spot of the paper, however small, since fractions lie everywhere. So whatever region you name for your next point, the other person can serve you from the world. You never leave it, and the middle is not in it.
 
 :::law A ruler alone cannot halve
-Let $A$ and $B$ be two points. There is no construction with a ruler alone that reaches the middle of $AB$ for every position of the further points.
+Let $A$ and $B$ be two different points. There is no construction with a ruler alone that reaches the middle of $AB$ for every position of the further points.
 :::
 
 It was not enough to say that all ways fail. We found something that *all ways have in common*: a world that contains the beginning, that no stroke can leave, and in which the goal is missing.

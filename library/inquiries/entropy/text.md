@@ -342,7 +342,7 @@ The parts of different rows do not overlap, and so neither do the parts of their
 A message with the chance $w$ can be written with fewer than $\log_2\frac1w + 2$ bits, by a clear list in which each message gets a word inside its own part of the line. The average is less than $H + 2$, for the message as a whole, however long it is.
 :::
 
-Two bits are lost, for a whole book. Jorma Rissanen and Richard Pasco made a practical method of it in 1976, independently of each other. The numbers have to be rounded with care, and then the bits can be written while the message is still coming.
+Fewer than two bits are lost on average, for a whole book. Jorma Rissanen and Richard Pasco made a practical method of it in 1976, independently of each other. The numbers have to be rounded with care, and then the bits can be written while the message is still coming.
 
 And something else has happened quietly. We cut the line in the proportion $9 : 1$ each time, but nothing depends on this. *One may cut in a different proportion at each step*, if only the receiver knows which. After a Q one gives nearly everything to the U. Now the twin is back, who guesses exactly as you do. You say before each letter how likely you think each of the $27$ possibilities is, and cut the line like that. The twin does the same and reads. What you expected costs next to nothing, and a letter that you held for possible with the chance $\frac1{1000}$ costs about ten bits. The length of the whole message is the sum of your surprises.
 
@@ -451,14 +451,14 @@ As with the surprise of a long row, the sum over many independent races stays cl
 Here $H = 1.75$, so the money doubles about every four races. If one divides it evenly, $q_i = \frac14$, one has every day what one had before.
 :::
 
-To divide the money is to divide the room. Whoever can squeeze the results of the races to $H$ bits, instead of the $2$ bits that four horses would need, has $2 - H$ bits left over with each race. *With each bit that is saved the money doubles once.*
+To divide the money is to divide the room. Whoever can squeeze the results of the races to $H$ bits, instead of the $2$ bits that four horses would need, has on average $2 - H$ bits left over with each race. *With each bit that is saved the money doubles once.*
 
 :::try odds
 A cleverer bookmaker believes in the chances $r_1, \dots, r_n$ with the sum $1$ and pays $\frac1{r_i}$ times the stake for the horse $i$. When does your money grow?
 +++ Ours
 The mean growth is $\sum p_i\log_2\frac{q_i}{r_i}$. Write $\frac{q_i}{r_i}$ as $\frac{p_i}{r_i} \cdot \frac{q_i}{p_i}$. This gives
 $$D(p, r) - D(p, q) .$$
-You need not know the truth. You win in the long run if your belief is less wrong than the bookmaker's, and what you win with each race is the difference of the two prices.
+You need not know the truth. You win in the long run if your belief is less wrong than the bookmaker's, and the logarithm of your money grows, on average for each race, by the difference of the two prices.
 :::
 
 John Kelly of Bell Laboratories published this in 1956. The numbers of Shannon, Kelly showed, have a meaning even where nobody thinks of squeezing anything.
@@ -472,7 +472,7 @@ A row of $n$ letters contains each letter exactly as often as the chances $p_i$ 
 +++ Ours
 Under $q$ the row has the chance $\prod q_i^{p_in}$, and under $p$ it is $\prod p_i^{p_in}$. The quotient is
 $$\prod\left(\frac{q_i}{p_i}\right)^{p_in} = 2^{-n\sum p_i\log_2\frac{p_i}{q_i}} = 2^{-nD(p, q)} .$$
-So with every letter the belief $q$ looks less likely by the factor $2^{-D}$, compared with the truth. With the exchanged coin and as many heads as tails this is $0.6$ for each toss. After twenty tosses the old belief has fallen behind by a factor of more than $27\,000$.
+So on average each letter makes the belief $q$ look less likely by the factor $2^{-D}$, compared with the truth. With the exchanged coin and as many heads as tails this is $0.6$ for each toss. After twenty tosses the old belief has fallen behind by a factor of more than $27\,000$.
 :::
 
 :::law One number, three times
@@ -514,7 +514,7 @@ The last part is the chance that $k$ heads come in $n$ tosses, and it is at most
 For a thousand tosses these are less than ten bits, *whatever the coin is*.
 :::
 
-For each toss the loss is $\frac{\log_2(n+1)}n$, and this goes to $0$. So in the long run it costs nothing at all not to know the coin. How is this possible? Somewhere the list must find out what coin it is.
+For each toss the loss is at most $\frac{\log_2(n+1)}n$, and this goes to $0$. So in the long run it costs nothing at all not to know the coin. How is this possible? Somewhere the list must find out what coin it is.
 
 :::try next
 Look at the room like a line that is cut toss by toss. So far $m$ tosses have come, and $k$ of them were heads. In which proportion does our list cut the line at the next toss?
@@ -777,7 +777,7 @@ Form groups. Give the group number $k$ the weight $2^{-k}$, and divide it equall
 +++ Ours
 Let the group number $k = 1, 2, 3, \dots$ have the weight $2^{-k}$, divided equally among $2^{2^k}$ messages. Each of these has the chance $2^{-k-2^k}$, and its surprise is $k + 2^k$. So the group contributes $2^{-k}(k + 2^k) > 1$ to the sum, each group, without end.
 
-Every message can have a word, with $k + 2^k$ bits for the group $k$, and the rooms fit exactly. Each day a finite word arrives. But the average length is infinite. If one takes the mean over the days so far, it grows beyond all bounds, although nothing infinite ever happens.
+Every message can have a word, with $k + 2^k$ bits for the group $k$, and the rooms fit exactly. Each day a finite word arrives. But the average length is infinite. If the messages of the days are independent of each other, then the mean over the days so far surely grows beyond all bounds in the long run, although nothing infinite ever happens.
 :::
 
 **It does not know what matters.** "The bridge is closed" and "The bridge is open" may differ by one bit, and so may "tea" and "coffee". Shannon said it on the first page in 1948: for the task of the engineer the meaning of a message does not matter. The bits say how much there is to choose. They do not say what the choice is about.
@@ -835,7 +835,7 @@ On the left stands the number of rows of $n$ tosses with at most $k$ heads. Draw
 
 All places have the same chance $x$ of a head, because one may exchange places. The average number of heads is $xn$ and at most $k$. So $x \le \frac kn \le \frac12$, and $h(x) \le h\left(\frac kn\right)$. Together the logarithm is at most $n\,h\left(\frac kn\right)$.
 
-For $n = 1000$ and $k = 100$ this is $2^{469}$, the number that we know from the bent coin.
+For $n = 1000$ and $k = 100$ this is about $2^{469}$, the number that we know from the bent coin.
 :::
 
 ## Still open

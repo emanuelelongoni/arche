@@ -3,49 +3,79 @@
   place: 'The law "Colours are a length"'
   claim: 'Let a finite graph need exactly $q$ colours. However its lines are directed, there is a directed way through at least $q$ different points. And the lines can be directed so that no directed way passes more than $q$ points.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsColouring1/Drive.lean
+    declaration: Arche.Lessons.Astra.ClaimsColouring1.Drive.drive
+    scope: "Both directed path bounds via the existing maximal acyclic subgraph proof, including the empty graph with the empty list."
 - id: tickets
   place: 'The law "Tickets"'
   claim: 'The pairs $i < j$ of $n$ stations can be coloured with $q$ colours, so that no pair $(i, j)$ has the colour of a pair $(j, k)$, exactly if $n \le 2^q$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsColouring1/Tickets.lean
+    declaration: Arche.Lessons.Astra.ClaimsColouring1.Tickets.tickets
+    scope: "All finite station and colour counts including zero, by outgoing sets and binary digits that rise along each ticket."
 - id: station-everywhere
   place: 'Try everywhere'
   claim: 'The pairs $x < y$ of real numbers can be coloured with the colours $1, 2, 3, \dots$ so that $(x, y)$ and $(y, z)$ never have the same colour.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsColouring1/Tickets.lean
+    declaration: Arche.Lessons.Astra.ClaimsColouring1.Tickets.everywhere
+    scope: "Every increasing real pair gets a positive natural colour by encoding an intermediate rational."
 - id: arrows
   place: 'Try logarithm'
   claim: 'Let $D$ be a graph with an arrow on each line, and let $D''$ be the graph of its arrows, two of them joined if one ends where the other begins. If $D''$ can be coloured with $q$ colours, then $D$ can be coloured with $2^q$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsColouring1/Shared.lean
+    declaration: Arche.Lessons.Astra.ClaimsColouring1.Shared.arrows
+    scope: "For any directed relation, assign each vertex its set of outgoing colours and encode these sets by 2^q colours."
 - id: harmless-parts
   place: 'The law "Every small part is harmless", try shorter'
   claim: 'In the graph of the journeys $(a_1 < \dots < a_k)$ through $k$ stations, in which $(a_1, \dots, a_k)$ and $(a_2, \dots, a_{k+1})$ are joined, each closed walk of odd length has at least $2k + 1$ steps. So for all $q$ and $m$ there is a graph that needs more than $q$ colours, although each part with at most $m$ points needs at most two.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsColouring1/Journeys.lean
+    declaration: Arche.Lessons.Astra.ClaimsColouring1.Journeys.certificate
+    scope: "For all positive journey lengths proves the odd closed walk bound by deleting turns. Constructs finite examples with unbounded chromatic number and two-colourability of every small subgraph."
 - id: rent
   place: 'Try rent'
   claim: 'Give each family of groups of $90$ out of $200$ people in which any two groups have a common member a weight that is not negative, so that for each group the weights of the families that contain it have a sum of at least $1$. The least possible sum of all weights is $\frac{200}{90}$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsColouring1/Rent.lean
+    declaration: Arche.Lessons.Astra.ClaimsColouring1.Rent.certificate
+    scope: "Minimum total nonnegative weight for all intersecting families of 90-subsets of 200 people, via the star cover and the Katona bound."
 - id: mixed-ladders
   place: 'Try wholecircle and the law "Too few labels"'
   claim: 'Give each word with $n \ge 1$ letters $+, -, 0$, except $0 \cdots 0$, a label from $\pm1, \dots, \pm m$, so that opposite words have opposite labels and no word grows into one with the opposite label. Then the number of ladders of $n$ words, each growing into the next, whose labels have different sizes and alternating signs in the order of their sizes, beginning with plus, is odd. So $m \ge n$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsColouring1/Ladders.lean
+    declaration: Arche.Lessons.Astra.ClaimsColouring1.Ladders.certificate
+    scope: "Odd count of positive alternating full chains of signed words by the two incidence counts, and the resulting bound n ≤ m."
 - id: hajos
   place: 'The law "Every reason can be built"'
   claim: 'A finite graph needs more than $q \ge 1$ colours exactly if it can be made from blocks of $q + 1$ mutual neighbours by the three steps of the text: adding points and lines, uniting two points that are not joined, and coupling two graphs at a line of each.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsColouring1/Hajos.lean
+    declaration: Arche.Lessons.Astra.ClaimsColouring1.Hajos.certificate
+    scope: "Both directions on finite simple graphs, with block, addition, pair identification and coupling formalized inductively."
 - id: courts
   place: 'Try courts'
   claim: 'Twenty-eight players each play once against each other, no game is a draw, and each game is on one of three kinds of court. Then there are $a, b, c, d$ such that $a$ has beaten $b$, $b$ has beaten $c$, $c$ has beaten $d$, all on the same kind of court.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsColouring1/Drive.lean
+    declaration: Arche.Lessons.Astra.ClaimsColouring1.Drive.courts
+    scope: "Any three oriented court relations covering all pairs on 28 players admit a monochromatic directed path on four distinct players."
 - id: strangers
   place: 'Try stranger'
   claim: 'A graph with $n \ge 1$ points and without triangles can be coloured with fewer than $2\sqrt n + 1$ colours.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsColouring1/Strangers.lean
+    declaration: Arche.Lessons.Astra.ClaimsColouring1.Strangers.certificate
+    scope: "Strict colour bound for every nonempty finite triangle-free graph by removing large independent neighbourhoods and greedily colouring the rest."

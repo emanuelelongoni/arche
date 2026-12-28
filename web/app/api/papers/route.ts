@@ -1,5 +1,5 @@
 import { gunzipSync, gzipSync } from "node:zlib";
-import { foreign, ready, reader, sql } from "../../../lib/account/server";
+import { exists, foreign, ready, reader, sql, staying } from "../../../lib/account/server";
 import type { Question, Reply } from "../../../lib/account/papers";
 import { readPaper, VERSION } from "../../../lib/study/backup";
 
@@ -54,8 +54,9 @@ export async function POST(request: Request) {
   // One writer at a time for each reader: the first statement holds their row until the end. Versions
   // therefore become visible in their order, and whoever has read up to one has missed none before it.
   const n = send.length;
-  const [, ...rows] = await db.transaction([
-    db`insert into study_readers as r (reader, version) values (${who.id}, ${n}) on conflict (reader) do update set version = r.version + excluded.version`,
+  const [, there, ...rows] = await db.transaction([
+    staying(who.id),
+    db`insert into study_readers as r (reader, version) select ${who.id}, ${n}::bigint where ${exists(who.id)} on conflict (reader) do update set version = r.version + excluded.version returning reader`,
     ...send.map(
       (s, i) => db`
         insert into study_papers as p (reader, id, version, body, size)
@@ -70,6 +71,8 @@ export async function POST(request: Request) {
         from study_papers where reader = ${who.id} and version > ${q.since}::bigint
       ) as news where upto - size <= ${ANSWER}::int order by version limit 1000`,
   ]);
+  // The account was deleted after the sign-in check, or on another device.
+  if (!there.length) return no(401, "signin");
   const news = rows.pop() as { id: string; version: number; body: string | null; last: number }[];
   const taken = rows.flat() as Reply["taken"];
   const own = new Map(taken.map((x) => [x.id, x.version]));

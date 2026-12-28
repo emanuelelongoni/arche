@@ -9,7 +9,7 @@ namespace Arche.Lessons.Astra.ClaimsDevAnaGridReachNewsTooLate2.Blast
 
 def rule (h : ℝ) (v : ℝ → ℝ) (x : ℝ) := v x + (v (x+h) - v (x-h))/4
 
-private def h (n : ℕ) : ℝ := 2*π/(4*n)
+def h (n : ℕ) : ℝ := 2*π/(4*n)
 private def wave (m : ℕ) (x : ℝ) : ℂ := exp (↑((m:ℝ)*x) * I)
 private def coeff (n m : ℕ) (v : ℝ → ℂ) :=
   ∑ j ∈ range (4*n), v (j*h n) * wave m (j*h n)
@@ -61,6 +61,7 @@ private lemma empty (n m : ℕ) (hm : 0 < m) (hmn : m ≤ n) :
   exact (mul_eq_zero.mp (show coeff n m (fun _ => 1) * (wave m (h n) - 1) = 0 by
     rw [mul_sub, mul_one, hh, sub_self])).resolve_right (sub_ne_zero.mpr hw)
 
+/-- Its sampled Fourier coefficients obey a geometric recurrence. -/
 private def g (x : ℝ) : ℂ := (1 - 19/20 * wave 1 (-x))⁻¹
 
 private lemma den (x : ℝ) : 0 < (1 - 19/20 * wave 1 (-x)).re := by
@@ -158,6 +159,7 @@ private lemma first : ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, (4*n : ℝ)*c ≤ ‖c
     (f := fun _ => (g x).re) (g := fun j : ℕ => (g (j*h n)).re)
     (fun j _ => hx (Set.mem_range_self _))
 
+/-- The multiplier beats the decay of the initial coefficient at frequency n. -/
 private lemma amp : 1 < ‖(1-I/2) * (19/20 : ℂ)‖ := by
   have hh : ‖(1-I/2) * (19/20 : ℂ)‖^2 = 1805/1600 := by
     rw [← normSq_eq_norm_sq, normSq_apply]
@@ -165,7 +167,7 @@ private lemma amp : 1 < ‖(1-I/2) * (19/20 : ℂ)‖ := by
   nlinarith [norm_nonneg ((1-I/2) * (19/20 : ℂ))]
 
 private lemma blow (B : ℝ) (N : ℕ) :
-    ∃ n : ℕ, N < n ∧ ∃ x : ℝ, B < ‖V n n x‖ := by
+    ∃ n : ℕ, N < n ∧ ∃ j : ℕ, j < 4*n ∧ B < ‖V n n (j*h n)‖ := by
   obtain ⟨c,hc,hc'⟩ := first
   obtain ⟨n,hN,hB⟩ := ((Filter.eventually_gt_atTop N).and
     ((tendsto_pow_atTop_atTop_of_one_lt amp).eventually (Filter.eventually_gt_atTop (B/c)))).exists
@@ -177,9 +179,9 @@ private lemma blow (B : ℝ) (N : ℕ) :
     have e : (4*n : ℝ) * B = ∑ _j ∈ range (4*n), B := by simp
     rw [e]
     apply sum_le_sum
-    intro j _
+    intro j hj
     rw [norm_mul, norm_wave, mul_one]
-    exact hsmall _
+    exact hsmall j (mem_range.mp hj)
   rw [coeffV _ hn, recCoeff n n le_rfl, ← mul_assoc, ← mul_pow, norm_mul, norm_pow] at hb
   have hl := lt_of_lt_of_le ((div_lt_iff₀ hc).mp hB) le_rfl
   have he := mul_le_mul_of_nonneg_left (hc' n) (pow_nonneg (norm_nonneg ((1-I/2) * (19/20 : ℂ))) n)
@@ -196,30 +198,40 @@ private lemma dp {f : ℝ → ℝ} (hf : Periodic f (2*π)) : Periodic (deriv f)
   intro x
   rw [← deriv_comp_add_const, show (fun x => f (x+2*π)) = f from funext hf]
 
-theorem certificate : ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ Periodic f (2*π) ∧
+/-- After n steps of length h/2, the displacement is −π/4. The witness is
+a sampled grid point within one period of a single smooth profile. -/
+theorem sampled : ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ Periodic f (2*π) ∧
     (∃ M, ∀ x, |deriv (deriv f) x| ≤ M) ∧ ∀ B : ℝ, ∀ N : ℕ, ∃ n : ℕ, N < n ∧
-      ∃ x : ℝ, B < |(rule (2*π / (4*n)))^[n] f x - f (x + π/4)| := by
+      ∃ j : ℕ, j < 4*n ∧ B < |(rule (h n))^[n] f (j*h n) - f (j*h n + π/4)| := by
   by_contra hno
   have est (f : ℝ → ℝ) (hc : ContDiff ℝ ∞ f) (hp : Periodic f (2*π)) :
-      ∃ B : ℝ, ∃ N : ℕ, ∀ n : ℕ, N < n → ∀ x, |(rule (h n))^[n] f x| ≤ B := by
+      ∃ B : ℝ, ∃ N : ℕ, ∀ n : ℕ, N < n → ∀ j : ℕ, j < 4*n → |(rule (h n))^[n] f (j*h n)| ≤ B := by
     have d := (contDiff_infty_iff_deriv.mp (contDiff_infty_iff_deriv.mp hc).2).2
     have he := bounded _ (dp (dp hp)) d.continuous
     have hh : ¬ ∀ B : ℝ, ∀ N : ℕ, ∃ n : ℕ, N < n ∧
-        ∃ x : ℝ, B < |(rule (h n))^[n] f x - f (x + π/4)| :=
+        ∃ j : ℕ, j < 4*n ∧ B < |(rule (h n))^[n] f (j*h n) - f (j*h n + π/4)| :=
       fun h1 => hno ⟨f,hc,hp,he,h1⟩
     push Not at hh
     obtain ⟨B,N,hB⟩ := hh
     obtain ⟨C,hC⟩ := bounded _ hp hc.continuous
-    refine ⟨B+C,N,fun n hn x => ?_⟩
-    have hb := (abs_sub_abs_le_abs_sub _ _).trans (hB n hn x)
-    linarith [hC (x+π/4)]
+    refine ⟨B+C,N,fun n hn j hj => ?_⟩
+    have hb := (abs_sub_abs_le_abs_sub _ _).trans (hB n hn j hj)
+    linarith [hC (j*h n+π/4)]
   obtain ⟨B,N,b⟩ := est (fun x => (g x).re) (reCLM.contDiff.comp gc) (fun x => congrArg re (gp x))
   obtain ⟨C,M,c⟩ := est (fun x => (g x).im) (imCLM.contDiff.comp gc) (fun x => congrArg im (gp x))
-  obtain ⟨n,hn,x,hx⟩ := blow (B+C) (max N M)
+  obtain ⟨n,hn,j,hj,hx⟩ := blow (B+C) (max N M)
   apply (not_le_of_gt hx)
   unfold V
   refine (norm_add_le _ _).trans ?_
   rw [norm_mul, norm_I, mul_one, norm_real, norm_real, Real.norm_eq_abs, Real.norm_eq_abs]
-  exact add_le_add (b n (max_lt_iff.mp hn).1 x) (c n (max_lt_iff.mp hn).2 x)
+  exact add_le_add (b n (max_lt_iff.mp hn).1 j hj) (c n (max_lt_iff.mp hn).2 j hj)
+
+theorem certificate : ∃ f : ℝ → ℝ, ContDiff ℝ ∞ f ∧ Periodic f (2*π) ∧
+    (∃ M, ∀ x, |deriv (deriv f) x| ≤ M) ∧ ∀ B : ℝ, ∀ N : ℕ, ∃ n : ℕ, N < n ∧
+      ∃ x : ℝ, B < |(rule (2*π / (4*n)))^[n] f x - f (x + π/4)| := by
+  obtain ⟨f,hc,hp,hd,hs⟩ := sampled
+  refine ⟨f,hc,hp,hd,fun B N => ?_⟩
+  obtain ⟨n,hn,j,_,hj⟩ := hs B N
+  exact ⟨n,hn,j*h n,hj⟩
 
 end Arche.Lessons.Astra.ClaimsDevAnaGridReachNewsTooLate2.Blast

@@ -73,7 +73,7 @@ set_option autoImplicit false
 def jump (x : ℝ) : ℝ := if x ≤ 1/2 then 2*x else if x = 1 then 1 else 0
 
 lemma middle (x : ℝ) (hx : x ∈ Ioo (1/2:ℝ) 1) : jump x = 0 := by
-  simp [jump,hx.1.not_ge,hx.2.ne]
+  rw [jump,ite_eq_right hx.1.not_ge,ite_eq_right hx.2.ne]
 
 lemma discontinuous : ¬ ContinuousWithinAt jump (Icc 0 1) (1/2) := by
   intro hc
@@ -83,7 +83,7 @@ lemma discontinuous : ¬ ContinuousWithinAt jump (Icc 0 1) (1/2) := by
   have ht' : t ≤ δ/2 := min_le_left _ _
   have ht'' : t ≤ 1/4 := min_le_right _ _
   have hm : 1/2 + t ∈ Ioo (1/2:ℝ) 1 := ⟨by linarith,by linarith⟩
-  have h := hd (y := 1/2 + t) ⟨by linarith,hm.2.le⟩ (by
+  have h := hd (x := 1/2 + t) ⟨by linarith,hm.2.le⟩ (by
     rw [Real.dist_eq,add_sub_cancel_left,abs_of_pos ht]; linarith)
   rw [middle _ hm,Real.dist_eq] at h
   norm_num [jump] at h

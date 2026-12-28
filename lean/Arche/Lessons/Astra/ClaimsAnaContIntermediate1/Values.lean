@@ -71,7 +71,7 @@ theorem six_values :
   · refine ⟨by unfold polygon; fun_prop,?_⟩
     norm_num [polygon,max_def]
   · ext x
-    simp only [mem_setOf_eq,mem_Icc,mem_insert_iff,mem_singleton_iff,polygon,max_def]
+    simp only [mem_ofPred_eq,mem_Icc,mem_insert_iff,mem_singleton_iff,polygon,max_def]
     split_ifs <;> grind
 
 end

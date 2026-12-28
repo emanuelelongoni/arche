@@ -30,6 +30,32 @@ Junyi Academy published the answers of 247,606 learners to 722 exercises of scho
 
 School exercises are not proofs, and these numbers may be different here.
 
+## The repairs of 28 December
+
+The tables above and below were made on 24 and 25 December, with fewer readings and the calculation of that time. With 442 readings in thirteen subjects a fresh look found four faults. The simulations had not shown them, because they ran on four subjects and no invented learner had begun nothing.
+
+| Fault | Before | Now |
+|---|---|---|
+| Somebody who says "Nothing yet" everywhere: how probable the first readings of the subjects seemed | 0.65 to 0.67 | 0.23 to 0.26 |
+| The same answers with another draw of the 1200 sets: readings whose probability moved by more than 0.2 | 12 to 77 of 442 | none, and none by more than 0.1, with four draws of four examples |
+| A step deeper after twenty times "Not sure" | offered | needs a sign that you have what it starts from |
+| After 1,800 answers about 300 readings: readings it still knew of | 166 | 300 |
+
+The second came from the way the sets were drawn. Now they are built reading by reading, each choice weighed by the answers, and at the end each subject of each set is drawn anew as a whole, and kept or not by how well it fits. A test compares the outcome with an exact count on small examples.
+
+A fifth fault came to light during the repair: whoever had begun nothing could press *I know this* and see no change. The word of the reader now counts as three answers.
+
+Twelve invented learners of each kind study for twelve weeks in all thirteen subjects (`node web/scripts/simulate-study.mjs 12 84`), with the engine before and after:
+
+| Learners | The proposal fits, before | Now | Mean squared error, before | Now | Readings still there a month later, before | Now |
+|---|---|---|---|---|---|---|
+| As the calculation expects | 89 ± 3% | 88 ± 4% | 0.043 | 0.036 | 53.0 ± 2.1 | 51.5 ± 2.1 |
+| Had begun nothing | 88 ± 2% | 93 ± 1% | 0.011 | 0.002 | 44.2 ± 1.0 | 44.8 ± 0.9 |
+| Knew much before | 81 ± 4% | 85 ± 3% | 0.091 | 0.080 | 108.3 ± 12.1 | 109.3 ± 12.0 |
+| Knew things here and there | 69 ± 4% | 69 ± 3% | 0.203 | 0.197 | 134.4 ± 12.2 | 133.1 ± 12.4 |
+
+So the repairs help those who begin, and for the others this shows no difference beyond chance. It is no evidence that real readers learn more.
+
 ## Known before, or learned here?
 
 Invented learners study for sixteen weeks, one reading on each of five days a week, 80 readings in four subjects. They forget; what they work on lasts longer, and what stands on it helps by the 0.28 above. The engine sees only their answers (`node web/scripts/simulate-study.mjs 40 112`; 40 learners, the same for every way; standard errors of the last column 0.6 to 2.4).

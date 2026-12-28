@@ -25,12 +25,13 @@ private lemma down (a b : ℕ) (h : 2^b = 3^a + 1) : 3^a = 1 ∨ 3^a = 3 := by
     have := three_mod a
     omega
   have : 0 < 3^a := by positivity
-  interval_cases b <;> norm_num at h <;> omega
+  have : 2^b = 1 ∨ 2^b = 2 ∨ 2^b = 4 := by interval_cases b <;> decide
+  omega
 
 private lemma up (a b : ℕ) (h : 3^a = 2^b + 1) : 2^b = 2 ∨ 2^b = 8 := by
   by_cases hb : b < 2
   · have := three_mod a
-    interval_cases b <;> norm_num at h ⊢ <;> omega
+    interval_cases b <;> norm_num at h ⊢; omega
   have hd : 4 ∣ 2^b := pow_dvd_pow 2 (by omega : 2 ≤ b)
   obtain ⟨c,hc⟩ : Even a := by
     by_contra ne
@@ -40,7 +41,7 @@ private lemma up (a b : ℕ) (h : 3^a = 2^b + 1) : 2^b = 2 ∨ 2^b = 8 := by
     rw [pow_two] at h
     have eq : 3^k * 3^k % 8 = 1 := by
       rw [Nat.mul_mod]
-      rcases this with e|e <;> rw [e] <;> decide
+      rcases this with e|e <;> rw [e]
     omega
   rw [hc, pow_add] at h
   have hp : 0 < 3^c := by positivity

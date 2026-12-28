@@ -82,7 +82,9 @@ private lemma nonregular : ¬ equalDigits.IsRegular := by
   have test (m n : ℕ) :
       List.replicate m false ++ List.replicate n true ∈ D.accepts ↔ m = n := by
     rw [h]
-    simp [equalDigits,List.count_replicate]
+    change (List.replicate m false ++ List.replicate n true).count false =
+      (List.replicate m false ++ List.replicate n true).count true ↔ m = n
+    simp [List.count_replicate]
   have inj : Function.Injective (fun n => D.eval (List.replicate n false)) := by
     intro m n e
     exact (test m n).mp ((future D _ _ (List.replicate n true) e).mpr ((test n n).mpr rfl))

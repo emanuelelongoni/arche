@@ -8,7 +8,7 @@ theorem bench :
     (let D := {i : ℕ | 0 < i}
      0 ∉ D ∧ Set.InjOn id D ∧ (∀ i ∈ D, id i ∈ family i) ∧
        ∀ b ∈ family 0, ∃ i ∈ D, id i = b) := by
-  refine ⟨fun S => witness.1 S,witness.2,by simp,Set.injOn_id,?_,?_⟩
+  refine ⟨fun S => witness.1 S,witness.2,by simp,Set.injOn_id _,?_,?_⟩
   · intro i hi
     simp [family,show i ≠ 0 from Nat.ne_of_gt hi]
   · intro b hb

@@ -86,7 +86,7 @@ theorem cosets {G : Type*} [Group G] [Finite G] (H : Subgroup G) :
     ∃ f : (G ⧸ H) ≃ Quotient (QuotientGroup.rightRel H), ∀ x, ∃ g : G,
       QuotientGroup.mk g = x ∧ Quotient.mk (QuotientGroup.rightRel H) g = f x := by
   classical
-  letI := Fintype.ofFinite (G ⧸ H)
+  let := Fintype.ofFinite (G ⧸ H)
   let r (x y : G ⧸ H) := ∃ g : G, QuotientGroup.mk g = x ∧ QuotientGroup.mk g⁻¹ = y
   have hall : ∀ s : Finset (G ⧸ H), #s ≤ #{y | ∃ x ∈ s, r x y} := by
     intro s
@@ -94,7 +94,7 @@ theorem cosets {G : Type*} [Group G] [Finite G] (H : Subgroup G) :
     let pre (u : Finset (G ⧸ H)) : Set G := QuotientGroup.mk ⁻¹' (u : Set (G ⧸ H))
     have cnt (u : Finset (G ⧸ H)) : Nat.card (pre u) = Nat.card H * #u := by
       rw [Nat.card_congr (QuotientGroup.preimageMkEquivSubgroupProdSet H (u : Set (G ⧸ H))),
-        Nat.card_prod, Nat.card_coe_set_eq]
+        Nat.card_prod, Nat.card_coe_set_eq, Set.ncard_coe_finset]
     let i : pre s → pre t := fun g => ⟨g.val⁻¹,
       mem_filter.mpr ⟨mem_univ _, QuotientGroup.mk g.val, g.property, g.val, rfl, rfl⟩⟩
     have hi : Injective i := fun _ _ he => Subtype.ext (inv_injective (congrArg Subtype.val he))
@@ -108,3 +108,20 @@ theorem cosets {G : Type*} [Group G] [Finite G] (H : Subgroup G) :
   obtain ⟨g, hg, hg'⟩ := hr x
   refine ⟨g, hg, ?_⟩
   exact e.eq_symm_apply.mpr hg'
+
+theorem table {G α : Type*} [Group G] [Finite G] (H : Subgroup G)
+    [Fintype α] (hα : Fintype.card α = 7) :
+    (∃ f : (G ⧸ H) ≃ Quotient (QuotientGroup.rightRel H), ∀ x, ∃ g : G,
+      QuotientGroup.mk g = x ∧ Quotient.mk (QuotientGroup.rightRel H) g = f x) ∧
+    (∃ f : Layer α 3 → Layer α 4, Injective f ∧ ∀ s, s.val ⊆ (f s).val) :=
+  ⟨cosets H, larger 3 (by omega)⟩
+
+theorem problems {A B α : Type*} [Fintype A] [DecidableEq A] [DecidableEq B]
+    (N : A → Finset B) (d : ℕ) (h : ∀ s : Finset A, s.card - d ≤ (s.biUnion N).card)
+    [Fintype α] (k : ℕ) (hk : 2*k < Fintype.card α) :
+    (∃ s : Finset A, (univ \ s).card ≤ d ∧
+      ∃ f : s → B, Injective f ∧ ∀ a : s, f a ∈ N a) ∧
+    (∃ f : Layer α k → Layer α (k+1), Injective f ∧ ∀ s, s.val ⊆ (f s).val) :=
+  ⟨missing N d h, larger k hk⟩
+
+end Arche.Lessons.Astra.ClaimsCombOrderHall2.Regular

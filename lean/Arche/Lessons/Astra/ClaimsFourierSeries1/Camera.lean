@@ -21,7 +21,9 @@ private lemma kernel {f : ℝ → ℂ} (hc : Continuous f) (hp : Periodic f 1)
   have per' : Periodic f l := by
     have e : deriv F = f := funext fun x => (hc.integral_hasStrictDerivAt 0 x).hasDerivAt.deriv
     rw [← e]
-    exact per.deriv
+    intro x
+    have eq : (fun u => F (u+l)) = F := funext per
+    rw [← deriv_comp_add_const,eq]
   have dense := dense_addSubgroupClosure_pair_iff (a := l) (b := 1) |>.mpr (by simpa)
   have eq : f = fun _ => f 0 := by
     funext x
@@ -74,7 +76,7 @@ theorem certificate {l : ℝ} (hl : 0 < l) (_hl' : l < 1) :
       have a := congrFun h x
       unfold average at a
       rw [intervalIntegral.integral_sub (cf.intervalIntegrable _ _) (cg.intervalIntegrable _ _)]
-      exact sub_eq_zero.mpr ((div_left_inj' (Complex.ofReal_ne_zero.mpr hl.ne')).mp a)
+      exact sub_eq_zero.mpr ((div_left_inj₀ (Complex.ofReal_ne_zero.mpr hl.ne')).mp a)
     exact funext fun x => sub_eq_zero.mp (congrFun e x)
 
 end

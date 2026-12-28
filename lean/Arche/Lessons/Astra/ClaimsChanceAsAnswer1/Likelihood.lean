@@ -31,7 +31,8 @@ theorem burning (k s : ℝ) (hk : 1 ≤ k) (hs : 0 < s) :
     log_rpow hm, log_rpow ht, log_exp, log_exp]
   have e : k * (s / k / m) = s/m := by field_simp
   have d : -s / (s/k) = -k := by field_simp
-  linarith only [mul_lt_mul_of_pos_left lt hp, e, d]
+  rw [d, neg_div]
+  linarith only [mul_lt_mul_of_pos_left lt hp, e]
 
 end
 end Arche.Lessons.Astra.ClaimsChanceAsAnswer1.Likelihood

@@ -68,7 +68,37 @@ private lemma equal_slope (hn : 3 ≤ n) (h : Honest n f)
   have dg : HasDerivAt G (u * deriv f u - v * deriv f v) 0 := by
     have hu' : HasDerivAt f (deriv f u) (u + 0) := by simpa using du
     have hv' : HasDerivAt f (deriv f v) (v - 0) := by simpa using dv
-    simpa [G, Function.comp_def, sub_eq_add_neg] using
-      ((hu'.comp 0 ((hasDerivAt_id' (0 : ℝ)).const_add u)).const_mul u).add
+    simpa [G, Function.comp_def, sub_eq_add_neg] using!
+      ((hu'.comp 0 ((hasDerivAt_id' (0 : ℝ)).const_add u)).const_mul u).fun_add
       ((hv'.comp 0 ((hasDerivAt_id' (0 : ℝ)).const_sub v)).const_mul v)
   exact sub_eq_zero.mp (hm.hasDerivAt_eq_zero dg)
+
+theorem certificate (hn : 3 ≤ n) (hf : DifferentiableOn ℝ f (Ioo 0 1))
+    (h : Honest n f) : ∃ k c : ℝ, 0 ≤ k ∧ ∀ x ∈ Ioo (0 : ℝ) 1, f x = k * Real.log x + c := by
+  let k := (1/2 : ℝ) * deriv f (1/2)
+  have slope (x : ℝ) (hx : x ∈ Ioo (0 : ℝ) 1) : x * deriv f x = k := by
+    let y := (1 - x) / 2
+    have hy : 0 < y := by unfold y; linarith [hx.2]
+    exact (equal_slope hn h hf hx.1 hy (by unfold y; linarith [hx.2])).trans
+      (equal_slope hn h hf (show (0 : ℝ) < 1/2 by norm_num) hy
+        (by unfold y; linarith [hx.1])).symm
+  have lg (x : ℝ) (hx : x ∈ Ioo (0 : ℝ) 1) :
+      HasDerivAt (fun y => k * Real.log y) (k * x⁻¹) x :=
+    (Real.hasDerivAt_log hx.1.ne').const_mul k
+  have eq : EqOn (deriv f) (deriv (fun y => k * Real.log y)) (Ioo 0 1) := by
+    intro x hx
+    rw [(lg x hx).deriv, ← slope x hx, mul_comm x, mul_inv_cancel_right₀ hx.1.ne']
+  obtain ⟨c, hc⟩ := isOpen_Ioo.exists_eq_add_of_deriv_eq isPreconnected_Ioo hf
+    (fun x hx => (lg x hx).differentiableAt.differentiableWithinAt) eq
+  refine ⟨k, c, ?_, fun _ hx => hc hx⟩
+  -- Swapping these two unequal probabilities rules out a negative multiplier.
+  have hi := transfer hn h (show (0 : ℝ) < 1/4 by norm_num) (show (0 : ℝ) < 1/2 by norm_num)
+    (by norm_num) (show (0 : ℝ) < 1/2 by norm_num) (show (0 : ℝ) < 1/4 by norm_num) (by ring)
+  rw [hc (show (1/4 : ℝ) ∈ Ioo 0 1 by norm_num), hc (show (1/2 : ℝ) ∈ Ioo 0 1 by norm_num)] at hi
+  by_contra! hneg
+  have hlt := Real.log_lt_log (show (0 : ℝ) < 1/4 by norm_num)
+    (show (1/4 : ℝ) < 1/2 by norm_num)
+  linarith [mul_lt_mul_of_neg_left hlt hneg]
+
+end
+end Arche.Lessons.Astra.ClaimsChanceAsAnswer1.LogScore

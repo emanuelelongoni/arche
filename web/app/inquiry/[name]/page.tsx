@@ -129,7 +129,7 @@ export default async function InquiryPage({ params }: Props) {
           </section>
         )}
         <KeepAll paths={order.flatMap((m) => (m.dev ? [`/read/${m.dev}`] : []))} />
-        {q.missing.length > 0 && (
+        {!text && q.missing.length > 0 && (
           <section className="links">
             <h2>What the library still lacks for it</h2>
             <ul className="rows">

@@ -42,7 +42,7 @@ lemma wrong (j : Fin 4) (hj : j ≠ 2) :
     let r := sides p.1 p.2
     let t := target a b
     (∀ i, 0 < b i) ∧ ∑ i, b i = 1 ∧ r.1 * t.2 ≠ r.2 * t.1 := by
-  fin_cases j <;> norm_num [options,sides,target,Fin.sum_univ_two,Fin.forall_fin_two] at hj ⊢
+  fin_cases j <;> first | exact (hj rfl).elim | norm_num [options,sides,target,Fin.sum_univ_two,Fin.forall_fin_two]
 
 theorem choose_lists (j : Fin 4) :
     (∀ (n : ℕ) (a b : ListOf n), (∀ i, 0 < b i) → ∑ i, b i = 1 →

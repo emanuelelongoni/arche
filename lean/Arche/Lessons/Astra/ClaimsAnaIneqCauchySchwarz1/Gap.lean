@@ -54,8 +54,10 @@ lemma noOrder : ¬ ∃ r, Compatible r := by
     | succ m ih =>
       rw [succ_nsmul]
       exact tr _ _ _ ha (by simpa using add _ _ a ih)
-  have e : (7 : ℕ) • a = 0 := by rw [nsmul_eq_mul]; norm_num
-  exact irr 0 (e ▸ (show r 0 ((7 : ℕ) • a) from pos 6))
+  have e : (7 : ℕ) • a = 0 := by rw [nsmul_eq_mul,ZMod.natCast_self,zero_mul]
+  have h : r 0 ((7 : ℕ) • a) := pos 6
+  rw [e] at h
+  exact irr _ h
 
 theorem moduloSeven :
     (∀ n : ℕ, ∀ a b : Fin n → ZMod 7, product a b - square a b = pairs a b) ∧
@@ -63,6 +65,7 @@ theorem moduloSeven :
     (let a : Fin 3 → ZMod 7 := ![1,2,3]
      let b : Fin 3 → ZMod 7 := ![1,1,1]
      (product a b).val < (square a b).val ∧ (∑ i, a i^2) = 0 ∧ ∀ i, a i^2 ≠ 0) := by
+  let : Fact (Nat.Prime 7) := ⟨by decide⟩
   refine ⟨fun _ a b => mul_left_cancel₀ (by decide : (2 : ZMod 7) ≠ 0) (double a b).symm,
     noOrder,?_⟩
   decide +kernel

@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Let $\varepsilon>0$. By [[ana.cont.uniform]] there is $\delta>0$ with $|f(x)-f(y)|<\frac\varepsilon{2(b-a)}$ for $|x-y|<\delta$. Choose a partition with pieces shorter than $\delta$. The function is bounded, and on each piece $M_i-m_i\le\frac\varepsilon{2(b-a)}$. So $U(f,P)-L(f,P)\le\frac\varepsilon2<\varepsilon$.
+  *Step 1.* Part (a) holds. Let $\varepsilon>0$. By [[ana.cont.uniform]] there is $\delta>0$ with $|f(x)-f(y)|<\frac\varepsilon{2(b-a)}$ for $|x-y|<\delta$. Choose a partition with pieces shorter than $\delta$. On each piece $|f|$ is at most $\frac\varepsilon{2(b-a)}$ plus its value at the left end. There are finitely many pieces, so $f$ is bounded. And on each piece $M_i-m_i\le\frac\varepsilon{2(b-a)}$. So $U(f,P)-L(f,P)\le\frac\varepsilon2<\varepsilon$.
 
   *Step 2.* Part (b) holds. The values lie between $f(a)$ and $f(b)$. Divide $[a,b]$ into $n$ pieces of length $\frac{b-a}n$. On each piece $m_i=f(x_{i-1})$ and $M_i=f(x_i)$. So
   $$U(f,P)-L(f,P)=\frac{b-a}n\sum_{i=1}^n\bigl(f(x_i)-f(x_{i-1})\bigr)=\frac{b-a}n\bigl(f(b)-f(a)\bigr),$$

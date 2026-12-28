@@ -17,7 +17,7 @@ Now take a city drawn on squared paper. You go from corner to corner. One step l
 [^cities]: ![cities]
   The corners within ten steps: with four kinds of steps, with six, and with eight.
 
-There is no dent anywhere. Perhaps we have chosen the wrong steps. Let us try to build a star. Allow long steps along the streets, three corners at a time, and short ones along the diagonals, to the next corner. The places that you reach with one step are the tips and the dents of a star. But look at [two steps, and at six][^fills]. The dents fill up, all but a frayed edge.
+There is no dent anywhere. Perhaps we have chosen the wrong steps. Let us try to build a star. Allow long steps along the streets, three corners at a time, and short ones along the diagonals, to the next corner. The places that you reach with one step are the tips and the dents of a star. But look at [two steps, and at six][^fills]. The dents fill up more and more. What remains is a frayed edge, and a single corner missing here and there.
 
 [^fills]: ![fills]
   All places within one, two and six steps, drawn so that the arms look equally long.
@@ -35,7 +35,7 @@ Say that from $P$ one comes to the tip $P + v$ with the length $1$ or less, and 
 
 Take the share $1 - s$ of the first arm and the share $s$ of the second, for any $s$ between $0$ and $1$. You arrive at $P + (1 - s)v + sw$. These are all the points on the straight line between the two tips. So what lies between two places that you can reach, you can reach too. A dent is impossible.
 
-On squared paper one cannot take half a step, and so the star of the first step has its dents. But of many steps one can take one part along one arm and the rest along the other. Of $n$ steps, take the whole number nearest to $ns$ along the second arm. Then the share is wrong by at most $\tfrac1{2n}$. So with many steps every share is met as closely as you like, and the dents fill up. (Nor do gaps remain further in. For a place $(a, b)$ of the drawing with $|a| + |b| \le 3$ take $\tfrac{n|a|}3$ long steps to the side and $\tfrac{n|b|}3$ up or down, both rounded down to whole numbers. These are at most $n$ steps, and in each coordinate they miss the place by less than $\tfrac3n$.)
+On squared paper one cannot take half a step, and so the star of the first step has its dents. But of many steps one can take one part along one arm and the rest along the other. Of $n$ steps, take the whole number nearest to $ns$ along the second arm. Then the share is wrong by at most $\tfrac1{2n}$. So with many steps every share is met as closely as you like, and the dents fill up. (Further in, single corners may still be missed, but the dots come close to every place. In the drawing all coordinates are divided by $n$. For a place $(a, b)$ of it with $|a| + |b| \le 3$ take $\tfrac{n|a|}3$ long steps to the side and $\tfrac{n|b|}3$ up or down, both rounded down to whole numbers. These are at most $n$ steps. They lead to a dot whose two coordinates differ from $a$ and $b$ by less than $\tfrac3n$ each.)
 
 ::live ana-near/own-shape
 
@@ -182,7 +182,7 @@ In $\mathbb R^n$ we shall never disagree about a limit, however strange our leng
 
 How different were two days? Compare the curves of their temperatures. You may take the largest gap between them, or the area between them. Both are lengths, [on the vector space][^functions] of continuous functions $f$ for $0 \le x \le 1$: the *height* $\max|f(x)|$ and the *area* $\int_0^1|f(x)|\,dx$.
 
-[^functions]: [Functions can be added and multiplied by numbers](/read/dev.lin.spaces.laws.adding-and-scaling). A continuous function on this interval has [a largest value](/atom/ana.cont.extreme) and [an integral](/atom/ana.integral.continuous). If $f$ is not the zero function, then $|f|$ lies above some positive number on a whole piece, and the area is not $0$. At each $x$ we have $|tf(x)| = |t|\,|f(x)|$ and $|f(x) + g(x)| \le |f(x)| + |g(x)|$. The largest value and the integral [respect multiples, sums and inequalities](/atom/ana.integral.rules), so both are lengths.
+[^functions]: [Functions can be added and multiplied by numbers](/read/dev.lin.spaces.laws.adding-and-scaling). A continuous function on this interval has [a largest value](/atom/ana.cont.extreme) and [an integral](/atom/ana.integral.continuous). If $f$ is not the zero function, then $|f|$ lies above some positive number on a whole piece, and the area is not $0$. Since $|tf(x)| = |t|\,|f(x)|$, both numbers are multiplied by $|t|$ if $f$ is multiplied by $t$. And $|f(x) + g(x)| \le |f(x)| + |g(x)|$ at each $x$. The right side is at most $\max|f| + \max|g|$, so the largest value of the left side is too. For the area [integrate both sides](/atom/ana.integral.rules).
 
 Now look at [the functions $x, x^2, x^3$][^thin] and so on. Each has the height $1$. The areas are $\tfrac12, \tfrac13, \tfrac14, \dots$, because $\tfrac{x^{n + 1}}{n + 1}$ has the derivative $x^n$, and so the integral of $x^n$ is [the change of this function](/atom/ana.integral.fundamental-two) from $0$ to $1$. For the area this sequence converges to $0$. For the height it does not.
 

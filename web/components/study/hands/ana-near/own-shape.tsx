@@ -136,7 +136,7 @@ export default function OwnShape({ show = "steps" }: { show?: "steps" | "length"
       <p>
         {show === "steps" ? (
           <>
-            Pull the four tips. The dots show where you can get with at most <Scrub value={n} min={1} max={12} label="How many steps" on={(k) => own.set({ n: k })} /> {n === 1 ? "step" : "steps"}. The picture is divided by the number of steps, so that the arms look equally long.
+            Pull the four tips. The dots show where you can get with at most <Scrub value={n} min={1} max={12} label="How many steps" on={(k) => own.set({ n: k })} /> {n === 1 ? "step" : "steps"}. The coordinates of every dot are divided by this number, also if fewer steps lead there, so that the arms look equally long.
           </>
         ) : show === "length" ? (
           "Here are your tips from the beginning, joined by straight lines. Let every vector on this edge have the length 1. Is this a length?"

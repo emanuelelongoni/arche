@@ -40,7 +40,7 @@ around `0`. -/
 noncomputable def length (B : Set (ℝ × ℝ)) (v : ℝ × ℝ) : ℝ :=
   if v = 0 then 0 else sInf (factors B v)
 
-/-- For `v ≠ 0` there are such `r`, because `B` contains a disc. -/
+/-- For `v ≠ 0` there are such `r`, because `B` contains a disc of positive radius around `0`. -/
 theorem factors_nonempty {ρ : ℝ} (hρ : 0 < ρ) (hd : ∀ v, two v ≤ ρ → v ∈ B) {v : ℝ × ℝ}
     (hv : v ≠ 0) : (factors B v).Nonempty := by
   have p := two_isNorm.pos hv
@@ -55,7 +55,8 @@ theorem factors_bound {R : ℝ} (hR : 0 < R) (hb : ∀ v ∈ B, two v ≤ R) {v 
   rw [two_isNorm.smul, Real.norm_of_nonneg (inv_nonneg.2 hr.1.le), inv_mul_le_iff₀ hr.1] at this
   rwa [div_le_iff₀ hR]
 
-/-- For `v ≠ 0` there is a smallest one, because `B` is closed. -/
+/-- For `v ≠ 0` there are factors, and they have a positive lower bound. Because `B` is closed, `v` divided by
+their greatest lower bound is in `B` too, so this bound is the smallest factor. -/
 theorem length_isLeast (hc : IsClosed B) {ρ R : ℝ} (hρ : 0 < ρ) (hd : ∀ v, two v ≤ ρ → v ∈ B)
     (hR : 0 < R) (hb : ∀ v ∈ B, two v ≤ R) {v : ℝ × ℝ} (hv : v ≠ 0) :
     IsLeast (factors B v) (length B v) := by

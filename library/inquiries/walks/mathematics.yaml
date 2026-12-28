@@ -3,54 +3,87 @@
   place: 'The section "Cut and move" and the law "Home, and never home"'
   claim: 'Cutting a walk of $2n$ steps that ends at home at its first lowest place, turning the front part round and joining it to the end, gives a one-to-one correspondence with the walks of $2n$ steps that never go below home. The numbers of walks of $2n$ steps that end at home, and of those that never come home after the start, are both $\binom{2n}n$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsWalks1/Cut.lean
+    declaration: Arche.Lessons.Astra.ClaimsWalks1.Cut.certificate
+    scope: "An equivalence implementing the first minimum cut and reversed initial segment, and both binomial cardinalities including n = 0."
 - id: time-home
   place: 'The law "The mean time home"'
-  claim: 'In a net, finite or infinite, with the same finite number of streets at each place, all walked in both directions, let the walker surely come from each place to each other. Then between two visits home each other place is visited once on average, and the mean time from one visit home to the next is the number of places, infinite if there are infinitely many.'
+  claim: 'In a net, finite or infinite, with the same finite number of streets at each place, at least one, all walked in both directions, let the walker surely come from each place to each other. Then between two visits home each other place is visited once on average, and the mean time from one visit home to the next is the number of places, infinite if there are infinitely many.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsWalks1/Visits.lean
+    declaration: Arche.Lessons.Astra.ClaimsWalks1.Visits.Net.timeHome
+    scope: "Positive finite common degree and symmetric streets, including infinite networks. Reverses every surviving path to a first hit. Assumes certain hitting of home from all other vertices. Counts home initially and uses the tail sum for mean return time."
 - id: two-nails
   place: 'The law "Two nails"'
   claim: 'A walker goes at each step, with equal chances, one of $a, a^{-1}, b, b^{-1}$. The sums of the steps with $a$ and with $b$ are both $0$ infinitely often, surely. The reduced word is empty only finitely often, surely, and the chance that it is never empty after the start is $\frac23$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsWalks1/Nails.lean
+    declaration: Arche.Lessons.Astra.ClaimsWalks1.Nails.certificate
+    scope: "Matches the stack with free reduction and the signed counts with the plane walk. Computes the first return and escape chances and both infinite-visit probabilities by limits of finite path counts."
 - id: least-area
   place: 'The law "The least area"'
   claim: 'In a finite net that hangs together, with home and a border that is not empty, let $h$ be $1$ at home, $0$ on the border and at each other place the mean of its values at the neighbours. Among all $f$ that are $1$ at home and $0$ on the border the sum $A(f)$ of the squares of the differences over all streets is smallest for $f = h$ alone, and $A(h)$ is the number of streets at home times the chance to reach the border before coming home.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsWalks1/Least.lean
+    declaration: Arche.Lessons.Astra.ClaimsWalks1.Least.certificate
+    scope: "Unique energy minimum for finite connected nets with disjoint home and nonempty border. The minimizing energy equals home degree times the first-step average of border-before-home probabilities."
 - id: slow-fall
   place: 'Try slow'
   claim: 'On the net of the plane, heights that depend only on the distance $n = |x| + |y|$, with the falls $d_n = \frac1{(8n-4)S_N}$, $S_N = \sum_{n=1}^N \frac1{8n-4}$, have the area $\frac1{S_N}$, and this tends to $0$. So the walker surely comes home.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsWalks1/Grid.lean
+    declaration: Arche.Lessons.Astra.ClaimsWalks1.Grid.slow
+    scope: "On one floor with home at the origin, proves the prescribed drops indexed from zero, the exact area for every positive cutoff, its limit and certain return."
 - id: closing-streets
   place: 'The law "Closing streets"'
   claim: 'In an infinite net with finitely many streets at each place let a walker surely come home. If streets are closed, but not all at home, the walker still surely comes home.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsWalks1/Capacity.lean
+    declaration: Arche.Lessons.Astra.ClaimsWalks1.Capacity.closing
+    scope: "Proves recurrence survives decreasing arbitrary symmetric street multiplicities with positive remaining home degree. Uses finite-time hitting probabilities and the infimum of finite-support energies, allowing disconnected graphs."
 - id: fan
   place: 'The section "A fan", the law "Lost in space"'
   claim: 'From home in space a way goes in stage $j = 0, 1, 2, \dots$ along $2^j$ streets in one of the three directions $(1,0,0), (0,1,0), (0,0,1)$, each with the chance $\frac13$. A street of a ray of stage $j$ lies on the way with the chance $3^{-(j+1)}$, no two different rays share a street, and the squares of the chances of all streets have the sum $1$. So each $f$ that is $1$ at home and $0$ outside a finite set has an area of at least $1$, already on the streets of the fan, and the walker who uses all streets of space never comes home with a chance of at least $\frac16$. With a second fan it is at least $\frac13$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsWalks1/Space.lean
+    declaration: Arche.Lessons.Astra.ClaimsWalks1.Space.certificate
+    scope: "Counts uniform prefixes and distinct lattice streets, sums squared probabilities and proves both energy and escape bounds using the fan and its reflection."
 - id: lost-on-fan
   place: 'The text after "Lost in space"'
   claim: 'A walker who uses only the streets of the fan does not surely come home.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsWalks1/Space.lean
+    declaration: Arche.Lessons.Astra.ClaimsWalks1.Space.lost_on_fan
+    scope: "Restricts to fan streets, computes home degree three and bounds escape below by one third."
 - id: knight
   place: 'Try knight'
-  claim: 'In a finite net that hangs together, with $r(z)$ streets at $z$, the mean time home is $\frac{\sum_z r(z)}{r(\text{home})}$. For a knight in the corner of the chessboard it is $168$.'
+  claim: 'In a finite net that hangs together and has at least one street, with $r(z)$ streets at $z$, the mean time home is $\frac{\sum_z r(z)}{r(\text{home})}$. For a knight in the corner of the chessboard it is $168$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsWalks1/Visits.lean
+    declaration: Arche.Lessons.Astra.ClaimsWalks1.Visits.knight
+    scope: "Degree-ratio theorem for finite connected networks with positive degrees. Proves connectivity and counts the legal moves on the eight by eight board, yielding 168 for the corner."
 - id: two-walkers
   place: 'Try meet'
   claim: 'Two walkers who start at the same corner of the net of the plane and move independently at the same moments surely meet again. In space they do not surely meet again.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsWalks1/Meet.lean
+    declaration: Arche.Lessons.Astra.ClaimsWalks1.Meet.certificate
+    scope: "Independent uniform pairs of simultaneous steps from any common start via the difference walk. Computes return probabilities by renewal and the lattice return series."
 - id: floors
   place: 'Try floors'
   claim: 'The walker on the net of the plane times a finite number of floors, with stairs between neighbouring floors at each corner, surely comes home.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsWalks1/Grid.lean
+    declaration: Arche.Lessons.Astra.ClaimsWalks1.Grid.floors
+    scope: "For any finite stack and any home floor at horizontal origin proves zero escape. Counts horizontal edges and assigns the same height on all floors."

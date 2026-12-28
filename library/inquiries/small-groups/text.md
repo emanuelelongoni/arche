@@ -119,7 +119,7 @@ Now let us find all groups with six, ten, fourteen elements, and with any other 
 :::try halfturn
 Let a group with $2p$ elements have no golden move. Show that it has an element $a$ of order $p$.
 +++ A hint
-Which orders are left? Suppose that all are $2$, and take two different elements $x$ and $y$.
+Which orders are left? Suppose that each element other than $1$ has the order $2$, and take two different ones, $x$ and $y$.
 +++ Ours
 The orders divide $2p$, so they are $1$, $2$ or $p$. Suppose that all elements other than $1$ have the order $2$. Take two different ones, $x$ and $y$. Then $xy$ is neither of them and not $1$, and it has the order $2$: from $xyxy = 1$ we get $xy = yx$ by undoing $x$ on the left and $y$ on the right. So $1, x, y, xy$ form a group of four elements. But $4$ does not divide $2p$.
 :::
@@ -390,11 +390,11 @@ $$(a^kb)^2 = a^k \cdot ba^kb^{-1} \cdot b^2 = a^{k + tk + c} .$$
 :::try eight
 Find all kinds of groups with $8$ elements.
 +++ A hint
-If there is no element of order $8$ and none of order $4$, all orders are $2$. If there is one of order $4$, one is in the piece, with $m = 4$.
+If there is no element of order $8$ and none of order $4$, each element other than $1$ has the order $2$. If there is one of order $4$, one is in the piece, with $m = 4$.
 +++ Another hint
 Modulo $4$ only $t = 1$ and $t = -1$ satisfy $t^2 = 1$. Which $c$ are allowed? What do the formulas for $(a^kb)^2$ say?
 +++ Ours
-*All orders are $2$.* Then all elements can change places, as we have seen with $xyxy = 1$. Take $x \ne 1$, then $y$ different from $1$ and $x$, then $z$ outside of $\{1, x, y, xy\}$. The eight products are all the elements, and one calculates as with three switches. This is $Z_2 \times Z_2 \times Z_2$.
+*Each element other than $1$ has the order $2$.* Then all elements can change places, as we have seen with $xyxy = 1$. Take $x \ne 1$, then $y$ different from $1$ and $x$, then $z$ outside of $\{1, x, y, xy\}$. The eight products are all the elements, and one calculates as with three switches. This is $Z_2 \times Z_2 \times Z_2$.
 
 *There is a golden element.* This is $Z_8$.
 
@@ -564,7 +564,7 @@ Let $p$, $q$, $c$ be the three decisions, $0$ or $1$ each. What are $x^2$, $y^2$
 +++ Ours
 We have $x^2 = p$, $y^2 = q$ and $(xy)^2 = p + q + c$, where $1$ means a change of the lamp. The other elements are these, together with a change of the lamp, which makes no difference to the square.
 
-If $c = 0$, all elements can change places. For $p = q = 0$ all orders are $2$, and we have $Z_2 \times Z_2 \times Z_2$. In the other three cases exactly one of $x, y, xy$ has the order $2$, and we have $Z_4 \times Z_2$.
+If $c = 0$, all elements can change places. For $p = q = 0$ each element other than $1$ has the order $2$, and we have $Z_2 \times Z_2 \times Z_2$. In the other three cases exactly one of $x, y, xy$ has the order $2$, and we have $Z_4 \times Z_2$.
 
 If $c = 1$, then $x$ and $y$ cannot change places. For $p = q = 1$ all three squares are $1$, and we have $Q_8$. In the other three cases two of the squares are $0$ and one is $1$, and we have $D_4$.
 

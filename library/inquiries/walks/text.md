@@ -239,7 +239,7 @@ The round reaches $z$ with the chance $p$. When the walker is at $z$, they get h
 The number $p$ has cancelled. Rare visitors stay long, and the two effects are in balance to the last digit.
 
 :::law The mean time home
-In a net with the same number of streets at every place, all to be walked in both directions, let the walker surely come from each place to each other. Then between two visits home every other place is visited once on average, and the mean time from one visit home to the next is *the number of places*.
+In a net with the same number of streets at every place, at least one, all to be walked in both directions, let the walker surely come from each place to each other. Then between two visits home every other place is visited once on average, and the mean time from one visit home to the next is *the number of places*.
 :::
 
 For each step of a round leads to some place. Count home once, for the end of the round, and each other place once on average.

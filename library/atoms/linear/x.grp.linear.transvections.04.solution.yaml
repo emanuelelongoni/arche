@@ -19,12 +19,16 @@ references:
 - x.grp.linear.transvections.02
 annotations:
   technique_note:
-  - None from the registry. The proof combines the Cayley–Hamilton identity with the characterisation
-    of transvections.
+  - None from the registry. The proof combines the Cayley–Hamilton identity with the characterisation of transvections.
   related_uses:
-  - The witness of [[grp.linear.false-unipotent-is-a-transvection]] shows that for $3 \times 3$ matrices
-    unipotence (characteristic polynomial $(x - 1)^3$) is weaker than $N^2 = 0$; [[grp.linear.fixed-points-of-mobius-maps]]
-    sorts the elements of $PGL_2(F)$ by their fixed points on the projective line, the eigenlines of a
-    representing matrix, and by this exercise the elements other than the identity with exactly one fixed
-    point are the images of transvections (if $g \ne \lambda I$ has the repeated eigenvalue $\lambda \in
-    F$, then $\lambda^{-1} g$ has determinant $1$ and trace $2$); [[x.grp.linear.transvections.02]].
+  - The witness of [[grp.linear.false-unipotent-is-a-transvection]] shows that for $3 \times 3$ matrices unipotence
+    (characteristic polynomial $(x - 1)^3$) is weaker than $N^2 = 0$; [[grp.linear.fixed-points-of-mobius-maps]]
+    sorts the elements of $PGL_2(F)$ by their fixed points on the projective line, the eigenlines of a representing
+    matrix, and by this exercise the elements other than the identity with exactly one fixed point are the images
+    of transvections (if $g \ne \lambda I$ has the repeated eigenvalue $\lambda \in F$, then $\lambda^{-1} g$ has
+    determinant $1$ and trace $2$); [[x.grp.linear.transvections.02]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B38.lean
+  declaration: Arche.Lessons.Sol.L4.B38.tr04
+  scope: The three equations of the lines, the equivalence of being a transvection with trace 2 for g other than
+    I, and the two counterexamples refuting lines X and Y. The logical order of the lines is not formalised.

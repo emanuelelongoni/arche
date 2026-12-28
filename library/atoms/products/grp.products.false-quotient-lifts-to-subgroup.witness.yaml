@@ -21,7 +21,8 @@ parts:
   title: The object
 - id: reasons
   title: Two general reasons
-  reason: The same group fails both general tests for a complement, one by the orders in a coset and one by the subgroups that all contain $N$.
+  reason: The same group fails both general tests for a complement, one by the orders in a coset and one by the
+    subgroups that all contain $N$.
 - id: failure
   title: Where the argument fails
   reason: The transversal $\lbrace 0, 1 \rbrace$ is the set the tempting argument produces, and it is not closed.
@@ -37,7 +38,8 @@ references:
 requires:
 - atom: grp.products.complement
   capability: apply
-  reason: The object is tested against the two conditions, and the only subgroup of the right order fails the condition $N \cap H = \lbrace e \rbrace$.
+  reason: The object is tested against the two conditions, and the only subgroup of the right order fails the condition
+    $N \cap H = \lbrace e \rbrace$.
 - atom: grp.products.semidirect-unique-factorisation
   capability: apply
   reason: A complement is isomorphic to $G/N$, so here it would have order $2$.
@@ -53,10 +55,18 @@ relations:
   reason: The witness rests on C₄ having exactly one subgroup of order 2, namely N.
 - relation: same-idea-as
   target: grp.solvable.false-normal-subgroup-has-complement.witness
-  reason: Both exhibit C₄ over its subgroup of order 2, whose only subgroup of order 2 is N itself, so N has no complement.
+  reason: Both exhibit C₄ over its subgroup of order 2, whose only subgroup of order 2 is N itself, so N has no
+    complement.
 - relation: illuminates
   target: grp.products.complement-is-transversal-subgroup
-  reason: The two transversals of N containing 0 are {0, 1} and {0, 3}, and neither is a subgroup, so by that statement N has no complement.
+  reason: The two transversals of N containing 0 are {0, 1} and {0, 3}, and neither is a subgroup, so by that statement
+    N has no complement.
 - relation: illuminates
   target: x.grp.products.internal-semidirect-product.07
   reason: That problem asks whether each of four extra hypotheses on N or G rescues the claim this object refutes.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B44.lean
+  declaration: Arche.Lessons.Sol.L4.B44.quotientLifts
+  scope: C4 over its subgroup of order 2 has quotient of order 2, no complement, the listed subgroups, the coset
+    of 1 has order 2 but its elements have order 4, the transversal {0,1} is not closed, the false claim fails,
+    and no smaller finite group gives a counterexample. The pointer to the later problem is left out.

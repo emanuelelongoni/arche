@@ -29,7 +29,15 @@ import Arche.Lessons.Sol.L4.B34
 import Arche.Lessons.Sol.L4.B35
 import Arche.Lessons.Sol.L4.B36
 import Arche.Lessons.Sol.L4.B37
+import Arche.Lessons.Sol.L4.B38
+import Arche.Lessons.Sol.L4.B39
 import Arche.Lessons.Sol.L4.B4
+import Arche.Lessons.Sol.L4.B40
+import Arche.Lessons.Sol.L4.B41
+import Arche.Lessons.Sol.L4.B42
+import Arche.Lessons.Sol.L4.B43
+import Arche.Lessons.Sol.L4.B44
+import Arche.Lessons.Sol.L4.B45
 import Arche.Lessons.Sol.L4.B5
 import Arche.Lessons.Sol.L4.B6
 import Arche.Lessons.Sol.L4.B7

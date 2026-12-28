@@ -23,9 +23,15 @@ references:
 - x.grp.linear.gl-and-sl.16
 annotations:
   technique_note:
-  - None from the registry. Part (a) is settled by one conjugation, part (b) by comparing two orders that
-    are coprime, part (c) by the commutator formula.
+  - None from the registry. Part (a) is settled by one conjugation, part (b) by comparing two orders that are coprime,
+    part (c) by the commutator formula.
   related_uses:
-  - Part (b) is the reason $U_n(\mathbb{F}_q)$ is the unique Sylow $p$-subgroup of $B_n(\mathbb{F}_q)$,
-    used for [[grp.linear.borel-subgroup]]. Part (a) and its sharper form in [[x.grp.linear.gl-and-sl.16]]
-    count the Sylow $p$-subgroups of $GL_n(\mathbb{F}_q)$ as complete flags.
+  - Part (b) is the reason $U_n(\mathbb{F}_q)$ is the unique Sylow $p$-subgroup of $B_n(\mathbb{F}_q)$, used for
+    [[grp.linear.borel-subgroup]]. Part (a) and its sharper form in [[x.grp.linear.gl-and-sl.16]] count the Sylow
+    $p$-subgroups of $GL_n(\mathbb{F}_q)$ as complete flags.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B39.lean
+  declaration: Arche.Lessons.Sol.L4.B39.u03
+  scope: (a) false for every n at least 2 and every field; (b) true for every n over every field of prime characteristic
+    p, finite or not; (c) every element of the derived subgroup of H(F) is a single commutator, for every field.
+    The remark that the normaliser of U_n is B_n is left out.

@@ -3,7 +3,8 @@ kind: witness
 cluster: products
 status: draft
 title: The cyclic group of order 4 over its subgroup of order 2
-gist: The smallest group in which a normal subgroup with cyclic quotient of prime order has no complement, with the one step of the proof for infinite cyclic quotients that the finite order blocks.
+gist: The smallest group in which a normal subgroup with cyclic quotient of prime order has no complement, with
+  the one step of the proof for infinite cyclic quotients that the finite order blocks.
 body: |-
   *The object*
 
@@ -27,14 +28,23 @@ parts:
   title: The object
 - id: failure
   title: Where the argument fails
-  reason: The witness is small enough to name the lift that the proof for an infinite quotient would have used, and to see why neither candidate is allowed.
+  reason: The witness is small enough to name the lift that the proof for an infinite quotient would have used,
+    and to see why neither candidate is allowed.
 requires:
 - atom: grp.products.complement
   capability: apply
-  reason: A complement of $N$ in $C_4$ would have order $2$ and meet $N$ trivially, and the subgroups of order $2$ are listed against that.
+  reason: A complement of $N$ in $C_4$ would have order $2$ and meet $N$ trivially, and the subgroups of order $2$
+    are listed against that.
 - atom: grp.homs.homs-from-cyclic
   capability: apply
-  reason: Its condition for a finite cyclic domain, that the image $y$ of a generator of order $m$ has $y^m = e$, is tested on the two elements of the coset $aN$.
+  reason: Its condition for a finite cyclic domain, that the image $y$ of a generator of order $m$ has $y^m = e$,
+    is tested on the two elements of the coset $aN$.
 - atom: grp.products.infinite-cyclic-quotient-splits.proof-define-the-section-on-a-generator
   capability: read
   reason: The second part points at the step of that proof where the infinite order of the quotient is used.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B42.lean
+  declaration: Arche.Lessons.Sol.L4.B42.cyclicQuotient
+  scope: C4 over its subgroup of order 2 has index 2, cyclic quotient and no complement, N is the only subgroup
+    of order 2, finite groups of order below 4 have only trivial normal subgroups, both lifts of the generator have
+    order 4 so no section exists, and the false claim is refuted.

@@ -3,8 +3,7 @@ kind: witness
 cluster: products
 status: draft
 title: $Q_8$ with $C_2$ acting as conjugation by $i$
-gist: A semidirect product by an inner action that has seven involutions, where the direct product has
-  three.
+gist: A semidirect product by an inner action that has seven involutions, where the direct product has three.
 body: |-
   *The example*
 
@@ -48,3 +47,10 @@ requires:
 - atom: grp.pgroups.central-product
   capability: read
   reason: The group is identified as a central product of $Q_8$ and $C_4$.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B42.lean
+  declaration: Arche.Lessons.Sol.L4.B42.innerAction
+  scope: Q8 with C2 acting by conjugation by i has 7 involutions against 3 in Q8 x C2, the sheared element commutes
+    with the normal copy, has order 4, meets it in two elements and with it generates the group, no homomorphism
+    chooses the conjugators, the statement holds for trivial centre, and the false claim is refuted. The central
+    product is stated through these internal properties.

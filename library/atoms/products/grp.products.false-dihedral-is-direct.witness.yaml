@@ -3,8 +3,8 @@ kind: witness
 cluster: products
 status: draft
 title: $D_3$ is not abelian
-gist: In the dihedral group of order six a reflection does not commute with a rotation, and the subgroup
-  it generates is not normal.
+gist: In the dihedral group of order six a reflection does not commute with a rotation, and the subgroup it generates
+  is not normal.
 body: |-
   *The example*
 
@@ -32,3 +32,9 @@ requires:
 - atom: grp.products.direct-factor
   capability: state
   reason: An internal direct product needs both subgroups normal.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B42.lean
+  declaration: Arche.Lessons.Sol.L4.B42.dThree
+  scope: For every n at least 3 the reflection does not commute with the rotation, the reflection subgroup is not
+    normal, the rotations are a normal subgroup with that complement, and D_n is not C_n x C2; the isomorphism holds
+    for n = 1 and 2, and the false claim is refuted.

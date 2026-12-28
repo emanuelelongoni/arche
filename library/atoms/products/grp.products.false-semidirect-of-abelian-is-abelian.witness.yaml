@@ -29,8 +29,16 @@ references:
 requires:
 - atom: grp.products.semidirect-product
   capability: apply
-  reason: The two products are computed with the rule $(x, j)(y, k) = (x + (-1)^j y,\ j + k)$ of its part on cyclic factors.
+  reason: The two products are computed with the rule $(x, j)(y, k) = (x + (-1)^j y,\ j + k)$ of its part on cyclic
+    factors.
 relations:
 - relation: illuminates
   target: grp.products.semidirect-abelian-iff
-  reason: That criterion asks for abelian factors and a trivial action; here the factors are abelian and the action is inversion.
+  reason: That criterion asks for abelian factors and a trivial action; here the factors are abelian and the action
+    is inversion.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B45.lean
+  declaration: Arche.Lessons.Sol.L4.B45.abelian_witness
+  scope: The two non-commuting products in the group of order 6 isomorphic to S3, commutativity of every group of
+    order below 6, failure of the claim, and that for abelian factors the product is abelian exactly if the action
+    is trivial. The pointer to the general product formula is not restated.

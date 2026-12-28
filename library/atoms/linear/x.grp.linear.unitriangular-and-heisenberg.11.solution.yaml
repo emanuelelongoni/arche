@@ -43,8 +43,13 @@ annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], [[tech.check-on-generators]].'
   related_uses:
-  - Automorphisms of a group act on its quotient by the centre, here a vector space; the same reduction
-    to linear algebra gives $\mathrm{Aut}(C_p^n) \cong GL_n(\mathbb{F}_p)$ in [[grp.linear.aut-of-elementary-abelian]].
-    For $p$ odd, the coordinates $(v, s)$ make the product depend on $\det$ alone, which is why $SL_2(\mathbb{F}_p)$
-    acts on $H(\mathbb{F}_p)$ fixing the centre pointwise; for $p = 2$ these coordinates do not exist,
-    and by (d) only a subgroup of order $2$ of $SL_2(\mathbb{F}_2) = GL_2(\mathbb{F}_2)$ is induced.
+  - Automorphisms of a group act on its quotient by the centre, here a vector space; the same reduction to linear
+    algebra gives $\mathrm{Aut}(C_p^n) \cong GL_n(\mathbb{F}_p)$ in [[grp.linear.aut-of-elementary-abelian]]. For
+    $p$ odd, the coordinates $(v, s)$ make the product depend on $\det$ alone, which is why $SL_2(\mathbb{F}_p)$
+    acts on $H(\mathbb{F}_p)$ fixing the centre pointwise; for $p = 2$ these coordinates do not exist, and by (d)
+    only a subgroup of order $2$ of $SL_2(\mathbb{F}_2) = GL_2(\mathbb{F}_2)$ is induced.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B40.lean
+  declaration: Arche.Lessons.Sol.L4.B40.s11
+  scope: All four parts for every prime p, with H/Z read through the first two entries of a triple and the kernel
+    equal to the inner automorphisms. The remark on why the construction of (c) fails for p = 2 is left out.

@@ -4,8 +4,8 @@ cluster: products
 status: draft
 refutes: grp.products.false-multiplier-order-determines-group
 title: Three groups of order thirty from three units of order two
-gist: Modulo 15 the units 4, 11 and 14 all have order two, and the centres of the three products have
-  orders 3, 5 and 1.
+gist: Modulo 15 the units 4, 11 and 14 all have order two, and the centres of the three products have orders 3,
+  5 and 1.
 body: |-
   *The witness*
 
@@ -57,23 +57,20 @@ requires:
   reason: Isomorphic groups have centres of the same order.
 - atom: grp.products.metacyclic-equal-multiplier-subgroups
   capability: apply
-  reason: The least-order paragraph uses that the claim holds whenever the units modulo n form a cyclic
-    group.
+  reason: The least-order paragraph uses that the claim holds whenever the units modulo n form a cyclic group.
 - atom: grp.homs.cyclic-unit-groups
   capability: apply
   reason: The least-order paragraph needs the list of moduli up to 15 whose group of units is not cyclic.
 - atom: grp.sylow.false-same-group-for-composite-modulus.witness
   capability: apply
-  reason: Supplies the three pairwise non-isomorphic groups of order 16 with multipliers of order 2 modulo
-    8.
+  reason: Supplies the three pairwise non-isomorphic groups of order 16 with multipliers of order 2 modulo 8.
 - atom: grp.products.crt
   capability: apply
-  reason: The identification of the three groups splits Z/15 as Z/3 x Z/5 and reads each multiplier on
-    the two coordinates.
+  reason: The identification of the three groups splits Z/15 as Z/3 x Z/5 and reads each multiplier on the two coordinates.
 - atom: grp.products.dihedral-as-semidirect
   capability: apply
-  reason: The identification of the three groups recognises the semidirect product with multiplier -1
-    as a dihedral group.
+  reason: The identification of the three groups recognises the semidirect product with multiplier -1 as a dihedral
+    group.
 references:
 - grp.products.metacyclic-invariants
 - grp.homs.isomorphism-invariants
@@ -87,3 +84,9 @@ source:
   path: library/migration/source/blueprint/grp.products.yaml
   first: 635
   last: 635
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B43.lean
+  declaration: Arche.Lessons.Sol.L4.B43.multiplier_order_all
+  scope: The units 4, 11, 14 mod 15 have order 2 and give pairwise non-isomorphic groups of order 30 with centres
+    of orders 3, 5, 1, isomorphic to C3 x D5, C5 x S3 and D15; the least order nm of a witness is 16; the units
+    mod 15 are not cyclic.

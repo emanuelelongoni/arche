@@ -24,8 +24,8 @@ parts:
   title: The example
 - id: failure
   title: The step that fails
-  reason: It shows the complement moved by a conjugation, and the same failure as a pair of elements that
-    do not commute.
+  reason: It shows the complement moved by a conjugation, and the same failure as a pair of elements that do not
+    commute.
 requires:
 - atom: grp.zoo.s3
   capability: read
@@ -33,3 +33,9 @@ requires:
 - atom: grp.products.sn-as-semidirect
   capability: apply
   reason: It gives the failure for every $n \ge 3$.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B45.lean
+  declaration: Arche.Lessons.Sol.L4.B45.sn_witness
+  scope: S3 has trivial centre and A3 times C2 is cyclic of order 6; for every n at least 3 no complement of A_n
+    is normal and S_n is not isomorphic to A_n times C2; the two conjugation computations and the claim from n at
+    least 2 fails.

@@ -18,9 +18,14 @@ references:
 - x.grp.linear.gl-and-sl.15
 annotations:
   technique_note:
-  - None from the registry. The flawed step is found by testing the smallest case where $n > p$. The binomial
-    expansion is made in steps (2) and (3) of the argument, which are correct; the solution makes no expansion
-    of its own, and takes $g^2 = I + N^2$ in the witness from step (3).
+  - None from the registry. The flawed step is found by testing the smallest case where $n > p$. The binomial expansion
+    is made in steps (2) and (3) of the argument, which are correct; the solution makes no expansion of its own,
+    and takes $g^2 = I + N^2$ in the witness from step (3).
   related_uses:
   - The same confusion between "nilpotent" and "nilpotent of a given index" is behind [[grp.linear.false-unitriangular-has-exponent-p]];
     the correct exponent is in [[x.grp.linear.gl-and-sl.15]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B40.lean
+  declaration: Arche.Lessons.Sol.L4.B40.s08
+  scope: Steps (2) and (3) hold for every prime and n, step (4) fails by the displayed witness and for every n >
+    p, step (5) follows from step (4), and the conclusion does hold when n <= p.

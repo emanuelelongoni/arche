@@ -17,8 +17,8 @@ source:
 solves: x.tech.define-on-generators-and-check-relations.04
 techniques:
 - atom: tech.pin-down-a-map-by-generator-images
-  citation: '[[tech.pin-down-a-map-by-generator-images]]: the homomorphism is determined by the images
-    of a generating set, and the order of each image divides $2$.'
+  citation: '[[tech.pin-down-a-map-by-generator-images]]: the homomorphism is determined by the images of a generating
+    set, and the order of each image divides $2$.'
 references:
 - grp.permutations.alternating-group
 - grp.permutations.conjugacy-is-cycle-type
@@ -27,9 +27,14 @@ references:
 - tech.pin-down-a-map-by-generator-images
 annotations:
   technique_note:
-  - '[[tech.pin-down-a-map-by-generator-images]]: the homomorphism is determined by the images of a generating
-    set, and the order of each image divides $2$.'
+  - '[[tech.pin-down-a-map-by-generator-images]]: the homomorphism is determined by the images of a generating set,
+    and the order of each image divides $2$.'
   related_uses:
-  - '[[grp.solvable.derived-subgroup]] turns this into a general statement about homomorphisms to abelian
-    groups; [[grp.permutations.alternating-group]] uses the same argument to show that $A_n$ is the only
-    subgroup of index $2$ in $S_n$.'
+  - '[[grp.solvable.derived-subgroup]] turns this into a general statement about homomorphisms to abelian groups;
+    [[grp.permutations.alternating-group]] uses the same argument to show that $A_n$ is the only subgroup of index
+    $2$ in $S_n$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B65.lean
+  declaration: Arche.Lessons.Sol.L8.B65.no_surjection_s4_c4
+  scope: There is no surjective homomorphism from S_4 to C_4, and there are exactly two homomorphisms, the trivial
+    one and the one sending odd permutations to the element of order 2.

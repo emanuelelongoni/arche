@@ -23,8 +23,7 @@ source:
 solves: x.tech.count-two-ways.14
 techniques:
 - atom: tech.count-two-ways
-  citation: '[[tech.count-two-ways]]: $G$ is counted by orders, and compared with $C_n$ counted the same
-    way.'
+  citation: '[[tech.count-two-ways]]: $G$ is counted by orders, and compared with $C_n$ counted the same way.'
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.cosets.order-of-element-divides
@@ -38,3 +37,9 @@ annotations:
   related_uses:
   - '[[grp.foundations.totient-sum]], where $C_n$ is counted by orders in the same way; [[grp.abelian.finite-subgroup-of-field-cyclic]],
     which applies this exercise to a field, where $x^d = 1$ has at most $d$ roots; [[grp.sylow.elements-of-order-p]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B65.lean
+  declaration: Arche.Lessons.Sol.L8.B65.cyclic_of_few_roots
+  scope: Every finite group with at most d roots of x^d=1 for each divisor d of its order is cyclic, with exactly
+    phi(d) elements of each such order d. The count phi(d) is taken from the cyclicity, proved by a Mathlib criterion,
+    instead of the other way round.

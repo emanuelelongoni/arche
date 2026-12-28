@@ -23,11 +23,11 @@ source:
 solves: x.tech.define-the-smallest-such-object.04
 techniques:
 - atom: tech.define-the-smallest-such-object
-  citation: '[[tech.define-the-smallest-such-object]] for the existence; [[tech.show-normal-by-uniqueness]]
-    for the subgroup of order $3$.'
+  citation: '[[tech.define-the-smallest-such-object]] for the existence; [[tech.show-normal-by-uniqueness]] for
+    the subgroup of order $3$.'
 - atom: tech.show-normal-by-uniqueness
-  citation: '[[tech.define-the-smallest-such-object]] for the existence; [[tech.show-normal-by-uniqueness]]
-    for the subgroup of order $3$.'
+  citation: '[[tech.define-the-smallest-such-object]] for the existence; [[tech.show-normal-by-uniqueness]] for
+    the subgroup of order $3$.'
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -42,7 +42,15 @@ references:
 - tech.show-normal-by-uniqueness
 annotations:
   technique_note:
-  - '[[tech.define-the-smallest-such-object]] for the existence; [[tech.show-normal-by-uniqueness]] for
-    the subgroup of order $3$.'
+  - '[[tech.define-the-smallest-such-object]] for the existence; [[tech.show-normal-by-uniqueness]] for the subgroup
+    of order $3$.'
   related_uses:
-  - '[[grp.sylow.p-core]], the same closure by a count of orders for normal $p$-subgroups; [[grp.extensions.normal-p-complement]], a normal subgroup of order prime to $p$ with quotient a $p$-group, which when it exists is $O_{p''}(G)$; [[grp.nilpotent.p-core-self-centralising]], whose hypotheses are that $G$ is solvable and $O_{p''}(G)$ is trivial.'
+  - '[[grp.sylow.p-core]], the same closure by a count of orders for normal $p$-subgroups; [[grp.extensions.normal-p-complement]],
+    a normal subgroup of order prime to $p$ with quotient a $p$-group, which when it exists is $O_{p''}(G)$; [[grp.nilpotent.p-core-self-centralising]],
+    whose hypotheses are that $G$ is solvable and $O_{p''}(G)$ is trivial.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B67.lean
+  declaration: Arche.Lessons.Sol.L8.B67.largest_normal_prime_to_p
+  scope: Existence and uniqueness for every finite group and prime, the four answers for D6 and A4, the facts about
+    D6 used and the failure of the description by elements. The exclusion of order 2 and order 4 subgroups is proved
+    directly and not through Sylow theory.

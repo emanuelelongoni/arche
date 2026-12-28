@@ -25,11 +25,9 @@ source:
 solves: x.tech.count-two-ways.15
 techniques:
 - atom: tech.count-two-ways
-  citation: '[[tech.count-two-ways]], twice; [[tech.pin-down-a-map-by-generator-images]] for the number
-    of homomorphisms.'
+  citation: '[[tech.count-two-ways]], twice; [[tech.pin-down-a-map-by-generator-images]] for the number of homomorphisms.'
 - atom: tech.pin-down-a-map-by-generator-images
-  citation: '[[tech.count-two-ways]], twice; [[tech.pin-down-a-map-by-generator-images]] for the number
-    of homomorphisms.'
+  citation: '[[tech.count-two-ways]], twice; [[tech.pin-down-a-map-by-generator-images]] for the number of homomorphisms.'
 references:
 - grp.homs.aut-of-cyclic
 - grp.homs.first-isomorphism
@@ -44,3 +42,9 @@ annotations:
   - '[[tech.count-two-ways]], twice; [[tech.pin-down-a-map-by-generator-images]] for the number of homomorphisms.'
   related_uses:
   - '[[grp.pgroups.elementary-abelian-subgroup-count]]; [[grp.pgroups.maximal-subgroup-count]]; [[grp.linear.counting-subspaces]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B65.lean
+  declaration: Arche.Lessons.Sol.L8.B65.subgroups_order_p_and_index_p
+  scope: For every prime p and n at least 1, C_p^n has as many subgroups of order p^(n-1) as of order p, namely
+    1+p+...+p^(n-1), with the homomorphism counts and both double counts. The number of index p subgroups is taken
+    from the certificate of an earlier exercise, and the value 7 for n=3, p=2 is the separate theorem seven_of_each.

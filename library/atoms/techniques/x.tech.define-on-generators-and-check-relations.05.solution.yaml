@@ -17,8 +17,8 @@ source:
 solves: x.tech.define-on-generators-and-check-relations.05
 techniques:
 - atom: tech.define-on-generators-and-check-relations
-  citation: '[[tech.define-on-generators-and-check-relations]]: the repair checks all three relators of
-    a presentation, where the flawed step checked two relations that merely hold.'
+  citation: '[[tech.define-on-generators-and-check-relations]]: the repair checks all three relators of a presentation,
+    where the flawed step checked two relations that merely hold.'
 references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - tech.define-on-generators-and-check-relations
@@ -28,7 +28,12 @@ annotations:
   - '[[tech.define-on-generators-and-check-relations]]: the repair checks all three relators of a presentation,
     where the flawed step checked two relations that merely hold.'
   related_uses:
-  - '[[tech.define-on-generators-and-check-relations.false-some-relations-are-enough]] is the same error
-    in $S_3$; [[grp.permutations.a4-no-subgroup-of-order-6]] is what the corrected computation proves,
-    since a subgroup of order $6$ would have index $2$ and so be the kernel of a homomorphism onto $\lbrace
-    1, -1 \rbrace$.'
+  - '[[tech.define-on-generators-and-check-relations.false-some-relations-are-enough]] is the same error in $S_3$;
+    [[grp.permutations.a4-no-subgroup-of-order-6]] is what the corrected computation proves, since a subgroup of
+    order $6$ would have index $2$ and so be the kernel of a homomorphism onto $\lbrace 1, -1 \rbrace$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B65.lean
+  declaration: Arche.Lessons.Sol.L8.B65.a4_flawed_step
+  scope: Steps 1 to 3 hold, the homomorphism of step 4 does not exist, step 5 follows from step 4 in every group
+    (any homomorphism to the signs taking the value -1 is surjective), ab has order dividing 3, the three relators
+    present A_4, and the only homomorphism from A_4 to the signs is trivial.

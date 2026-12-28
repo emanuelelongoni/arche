@@ -6,52 +6,68 @@
     (100,2000), (100,1960). The solution of u_t = u_xx on [0,1] with this start and ends at 0 has the value 0.3021 at x
     = 1/2, t = 1/10.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridHeatFortyStepsSaved1/Table.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved1.Table.certificate
+    scope: "All four explicit rows by exact integer recurrence and strict rounding intervals. Constructs a classical solution on the rod and bounds the midpoint at time 1/10 for every such solution, giving 0.3021 rounded."
 - id: m2
   place: '"exactly 2000 steps"'
   claim: For h = 1/100, the least n with (1/10)/n <= h^2/2 is 2000.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridHeatFortyStepsSaved1/Steps.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved1.Steps.least
+    scope: "Least positive integer step count for the stated time and mesh. The quotient requires n positive."
 - id: m3
   place: '"the value after n steps at the place j is the average temperature"'
   claim: Let f be a function on the integers and (Sf)(j) = (f(j-1) + f(j+1))/2. Then (S^n f)(j) = 2^(-n) sum over i of binomial(n,i)
     f(j + 2i - n), the expected value of f(j + X_n) for a walk X_n of n independent steps +1 or -1 with chance 1/2 each.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridHeatFortyStepsSaved1/Walk.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved1.Walk.average
+    scope: "Iterated averaging equals both the binomial sum and the expectation on all subsets of the n toss indices, each with product mass (1/2)^n."
 - id: m4
   place: '"The mean of the square of the distance is n"'
   claim: For the walk X_n of n independent steps +1 or -1 with chance 1/2 each, the expected value of X_n^2 is n.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridHeatFortyStepsSaved1/Walk.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved1.Walk.second_moment
+    scope: "Mean square displacement n on the same uniform space of all n-toss walks."
 - id: m5
   place: '"The same argument works for a rod whose ends are kept at 0"'
   claim: Let s > 0, w_0 = w_M = 0 and w_j - s(w_(j+1) - 2w_j + w_(j-1)) = v_j for 0 < j < M. Then min(0, min v) <= w_j <=
     max(0, max v) for all j, and for each v there is exactly one such w.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridHeatFortyStepsSaved1/Maximum.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved1.Maximum.rod
+    scope: "Existence, uniqueness and bounds by the extrema of the interior data together with zero, for every rod length including no interior sites."
 - id: m6
   place: Table with the new neighbours
   claim: With the same start, M = 100 and n = 20, 100, 200 steps of the equations with the new values up to the time 1/10,
     the value in the middle is, rounded, 0.309, 0.3036, 0.3029.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridHeatFortyStepsSaved1/Implicit.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved1.Implicit.certificate
+    scope: "Proves strict rounding intervals for the exact implicit solutions at all three step counts. Kernel-checked integer sweeps bound every residual and the discrete maximum principle propagates the errors."
 - id: m7
   place: Whole proof
-  claim: If two calculations with the new neighbours on a ring begin with values that differ by at most epsilon, their results
-    differ by at most epsilon.
+  claim: If one step with the new neighbours on a ring is calculated from two starts that differ by at most epsilon, the
+    two results differ by at most epsilon.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridHeatFortyStepsSaved1/Maximum.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved1.Maximum.ring_error
+    scope: "For any positive step ratio on any nonempty cyclic grid, the pointwise absolute error stays within epsilon. One step, as in the claim."
 - id: m8
   place: Problem "A plate"
   claim: On the grid Z^2 the rule (1-4s)v + s(sum of the four neighbours) has weights >= 0 if and only if 0 <= s <= 1/4.
     The chessboard pattern is multiplied by 1 - 8s, which is less than -1 for s > 1/4.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridHeatFortyStepsSaved1/Plate.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved1.Plate.certificate
+    scope: "Exact weights, their sum and nonnegativity interval, checkerboard update on integer coordinate pairs and strict instability factor."

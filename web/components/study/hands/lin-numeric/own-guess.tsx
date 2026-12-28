@@ -64,11 +64,11 @@ export default function OwnGuess() {
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "14em" } as React.CSSProperties}>
           <p className="big">
-            {none ? "One cannot solve with this matrix." : mu === 2 ? "The line swings and does not settle." : stuck ? "It stays where it is." : there ? "It is there already." : `The lines turn to ${name}.`}
+            {none ? "There is no unique solution." : mu === 2 ? (stuck || there ? "It stays where it is." : "The line swings and does not settle.") : stuck ? "It stays where it is." : there ? "It is there already." : `The lines turn to ${name}.`}
           </p>
           <p>
             {none
-              ? `You have guessed the eigenvalue ${mu} exactly, and A − μI has no inverse. Move a hair to the side: the next guess is as good as one can wish.`
+              ? `You have guessed the eigenvalue ${mu} exactly, and A − μI has no inverse: a system has no solution or infinitely many. Move a hair to the side, and the guess is as good as one can wish.`
               : mu === 2
                 ? stuck || there
                   ? "This vector is an eigenvector, so its line stays. All other lines swing between two places, for 2 is equally far from both eigenvalues."

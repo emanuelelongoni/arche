@@ -12,10 +12,11 @@ const Y = (v: number) => 210 - clamp(v, -4, 5) * 130;
 /** An error in words. */
 function Size({ e }: { e: number }) {
   if (e >= 0.001 && e < 1000) return <>{dec(e, e < 0.1 ? 4 : 2)}</>;
-  const p = Math.floor(Math.log10(e || 1e-16));
+  if (e === 0) return <>0</>;
+  const [m, p] = e.toExponential(1).split("e");
   return (
     <>
-      10<sup>{dec(p, 0)}</sup>
+      {m} · 10<sup>{dec(Number(p), 0)}</sup>
     </>
   );
 }

@@ -6,23 +6,29 @@
     .14, .04. The rule with weights 3/8, 3/4, -1/8 for the left neighbour, the place and the right neighbour gives .95,
     1.06, 1.17, .99, .56, .21, .05, .01. All rounded to two places.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridFrontsNothingLeftToAverage1/Tables.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridFrontsNothingLeftToAverage1.Tables.eight
+    scope: "All sixteen eight-step values have error strictly below half a hundredth from the displayed entries, verified by scaled integer arithmetic for the infinite front."
 - id: m2
   place: '"The front writes the weights into the table" and its pause'
   claim: Let a be a finitely supported real function on the integers and (Sv)(j) the sum of a(m)v(j-m). For v = 1 on j <=
     0 and v = 0 on j > 0 one has (Sv)(j) - (Sv)(j+1) = a(j) for all j. So Sv is nonincreasing if and only if all a(m) >=
     0, and then S maps every nonincreasing v to a nonincreasing one.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridFrontsNothingLeftToAverage1/Weights.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridFrontsNothingLeftToAverage1.Weights.drops
+    scope: "Proves the drop identity, iff criterion and preservation for all nonincreasing inputs and arbitrary finite real weights."
 - id: m3
   place: Note "The value at the place j is the probability"
   claim: For 0 <= r <= 1 and the rule (1-r)v(j) + r v(j-1), started with v = 1 on j <= 0 and 0 on j > 0, the value at j
     after n steps is the probability that a binomial variable with n trials and chance r is at least j.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridFrontsNothingLeftToAverage1/Binomial.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridFrontsNothingLeftToAverage1.Binomial.m3
+    scope: "Identifies each iterate at every integer position with the corresponding tail probability of the binomial measure for every probability in the unit interval."
 - id: m4
   place: Section "Look first", pause
   claim: For a real sequence v let sigma(j) be 0 if (v(j)-v(j-1))(v(j+1)-v(j)) <= 0, and otherwise the one of these two
@@ -30,26 +36,34 @@
     sigma(j-1)). Then w(j) is the mean over [j-1/2, j+1/2] of the function x -> P(x-r), where P(x) = v(j) + sigma(j)(x-j)
     on [j-1/2, j+1/2). If v is nonincreasing, so is w. If v lies between two bounds, so does w.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridFrontsNothingLeftToAverage1/Look.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridFrontsNothingLeftToAverage1.Look.certificate
+    scope: "Proves the half-open cell formula and integral mean for every cell and every displacement r with 0 ≤ r ≤ 1, with preservation of monotonicity and both bounds."
 - id: m5
   place: Table after forty steps
   claim: 'With r = 1/2 and the start 1 on j <= 0, 0 on j > 0, after forty steps: the first rule has greatest value 1 and
     eight values strictly between 0.1 and 0.9. The parabola rule has greatest value 1.20 (rounded) and four such values.
     The rule of the section "Look first" has greatest value 1 and four such values.'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridFrontsNothingLeftToAverage1/Tables.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridFrontsNothingLeftToAverage1.Tables.forty
+    scope: "Proves the three maxima including strict rounding for the parabolic peak and exact counts over all integer positions. The computation uses an integer recurrence with constant tails."
 - id: m6
   place: '"it is not linear"'
   claim: The rule of the section "Look first" with 0 < r < 1 is not additive on the real sequences.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridFrontsNothingLeftToAverage1/Look.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridFrontsNothingLeftToAverage1.Look.nonadditive
+    scope: "Gives two sequences witnessing failure of additivity for each displacement strictly between zero and one."
 - id: m7
   place: Problem "The least spread"
   claim: Let a be a finitely supported probability on the integers with mean r in [0,1]. Its variance is at least r(1-r),
     with equality if and only if a is supported in {0, 1}.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridFrontsNothingLeftToAverage1/Weights.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaGridFrontsNothingLeftToAverage1.Weights.spread
+    scope: "Proves the bound for any real mean and the precise support condition for equality."

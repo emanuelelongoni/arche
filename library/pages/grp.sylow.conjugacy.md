@@ -52,7 +52,7 @@ neighbours:
     items:
       - atom: grp.sylow.false-same-order-means-conjugate
         name: Subgroups with the same number of elements are conjugate
-        says: 'False in general, even for $p$-subgroups. They have to be Sylow subgroups.'
+        says: 'False in general, even for $p$-subgroups. The same size alone is not enough. It is enough if both are Sylow subgroups for the same prime.'
       - atom: grp.sylow.false-conjugacy-in-infinite-groups
         name: The same in an infinite group
         says: 'False in general, if one calls a $p$-subgroup that lies in no larger one a Sylow $p$-subgroup.'
@@ -73,7 +73,7 @@ neighbours:
 *All alike, or of two kinds.* The pentagon has five mirrors. Each goes through a corner and the middle of a side. In the hexagon three go through corners, and the three dashed ones through the middles of two sides.
 :::
 
-Along which lines can one fold a regular polygon so that the two halves lie on each other? A polygon with $n$ corners has $n$ such lines. Call them its *mirrors*.
+Along which lines can one fold a regular polygon so that the two halves lie on each other? A regular polygon with $n$ corners has $n$ such lines. Call them its *mirrors*.
 
 In the pentagon all five mirrors look the same. In fact one can turn the pentagon so that any one of them comes to the place of any other. In the hexagon this is not possible: a mirror through corners never comes to the place of a mirror through sides.
 
@@ -85,7 +85,7 @@ In the pentagon all five mirrors look the same. In fact one can turn the pentago
 | $6$ | $12 = 4 \cdot 3$ | $6$ | two |
 | $7$ | $14 = 2 \cdot 7$ | $7$ | one |
 
-One kind for odd $n$, two kinds for even $n$. One can see this in the pictures. But that there is only one kind for odd $n$ can also be read from the second column, without any picture.
+For a regular polygon there is one kind for odd $n$, and there are two kinds for even $n$. One can see this in the pictures. But that there is only one kind for odd $n$ can also be read from the second column, without any picture.
 
 A reflection $s$ is its own inverse. So $e$ and $s$ form a subgroup with two elements. If $n$ is odd, then $2$ divides the number $2n$ of symmetries only once. So these small subgroups are Sylow $2$-subgroups, and the theorem says that any two are conjugate: $t = gsg^{-1}$. This means that $g$ carries the mirror of $s$ to the mirror of $t$. If $n$ is even, then $4$ divides $2n$. So the subgroups with two elements are too small to be Sylow subgroups, and the theorem says nothing about them.
 
@@ -126,7 +126,7 @@ and there are $p$ of them. The theorem says that every subgroup with $p$ element
 
 **Show it for one.** Conjugate subgroups are isomorphic. So if one Sylow $p$-subgroup of $G$ is cyclic, or commutative, all are. If one of them lies in a normal subgroup $K$, all do, for $gSg^{-1}$ lies in $gKg^{-1} = K$.
 
-**Only one is normal.** $S$ is normal exactly when all its conjugates are $S$ itself. By the theorem this means that there is no other Sylow $p$-subgroup.
+**Normal exactly when it is the only one.** $S$ is normal exactly when all its conjugates are $S$ itself. By the theorem this means that there is no other Sylow $p$-subgroup.
 
 **Correct an element.** This use is the most surprising. An element $g$ does something that one does not want. The theorem gives a second element that undoes just this.
 
@@ -200,7 +200,7 @@ Let $t \in T$ send the coset $gS$ to $tgS$. The size of each orbit divides $p^k$
 
 The group has to be finite. Take a polygon with infinitely many corners: the points $\dots, -1, 0, 1, 2, \dots$ on a line. Its symmetries are the shifts $x \mapsto x + c$ and the reflections $x \mapsto c - x$, with an integer $c$. Again there are two kinds of mirrors, those in a point of the row and those in the middle between two neighbours. Consider the subgroups that consist of $e$ and one reflection. In each of them every element has order $1$ or $2$, and none lies in a larger subgroup in which the order of every element is a power of $2$. So they are as large as such subgroups can be here. But they are not all conjugate.
 
-For finite even $n$ the crosses saved the theorem. Here there are no crosses, since there is no half turn that goes with two mirrors at once: the product of two different reflections is a shift, and it never comes back.
+In the hexagon crosses of two mirrors took the place of single mirrors. Here there are no crosses, since there is no half turn that goes with two mirrors at once: the product of two different reflections is a shift, and it never comes back.
 
 ::drills careful
 
@@ -215,7 +215,7 @@ For finite even $n$ the crosses saved the theorem. Here there are no crosses, si
 ## Problems
 
 :::write twice-odd proof | Twice an odd number
-Let $G$ be a group with $2m$ elements, where $m$ is odd. Show that any two elements of order $2$ in $G$ are conjugate, and that the number of these elements divides $m$. What does this say about the mirrors of a polygon?
+Let $G$ be a group with $2m$ elements, where $m$ is odd. Show that any two elements of order $2$ in $G$ are conjugate, and that the number of these elements divides $m$. What does this say about the mirrors of a regular polygon?
 +++ hint
 To which Sylow subgroup does an element of order $2$ belong?
 +++ hint
@@ -225,7 +225,7 @@ The Sylow $2$-subgroups of $G$ have two elements. If $s$ and $t$ have order $2$,
 
 So the elements of order $2$ form a single orbit under conjugation. There is at least one, since $G$ has a Sylow $2$-subgroup. The orbit of $t$ has $2m/|C|$ elements, where $C$ is the subgroup of all elements that commute with $t$. It contains $\lbrace e, t \rbrace$, so $|C| = 2d$ for some $d$. So the number of elements of order $2$ is $m/d$, and it divides $m$.
 
-The symmetries of a polygon with an odd number $n$ of corners are $2n$. The elements of order $2$ are the $n$ reflections, since a turn of order $2$ does not exist for odd $n$. They are all conjugate, so each mirror can be carried to each other one. Here $d = 1$: only $e$ and $t$ commute with $t$.
+A regular polygon with an odd number $n$ of corners has $2n$ symmetries. The elements of order $2$ are the $n$ reflections, since a turn of order $2$ does not exist for odd $n$. They are all conjugate, so each mirror can be carried to each other one. Here $d = 1$: only $e$ and $t$ commute with $t$.
 :::
 
 ::problem x.grp.sylow.conjugacy-and-counting.13

@@ -7,7 +7,7 @@ reading:
   - id: dev.lin.det.sign.two-squares
     says: Why an area should have a sign, and what this has to do with exchanges.
 says: |-
-  Let $\sigma$ be a permutation of $n$ things. It can be written as a product of exchanges of two things, and in many ways. But the number of exchanges is either even in all these ways or odd in all of them. Put $\operatorname{sgn}(\sigma) = 1$ in the first case and $\operatorname{sgn}(\sigma) = -1$ in the second. Then
+  Let $\sigma$ be a permutation of $n$ things. It can be written as a product of exchanges of two things. For $n \ge 2$ there are many ways to do so, since one can always add the same exchange twice. But the number of exchanges is either even in all these ways or odd in all of them. Put $\operatorname{sgn}(\sigma) = 1$ in the first case and $\operatorname{sgn}(\sigma) = -1$ in the second. Then
 
   $$\operatorname{sgn}(\sigma\tau) = \operatorname{sgn}(\sigma) \cdot \operatorname{sgn}(\tau)$$
 
@@ -51,15 +51,15 @@ neighbours:
       - atom: comb.games.fifteen
         name: The puzzle with fifteen tiles
         how: a use
-        says: 'Half of the arrangements cannot be reached, because each move is an exchange with the empty place.'
+        says: 'Half of the arrangements cannot be reached, because each move does two things. It exchanges a tile with the empty place, which changes the sign, and it carries the empty place to a cell of the other colour, if the cells are coloured like a chessboard. So when the empty place is back in its cell, the number of moves was even, and so is the permutation of the tiles.'
   confused:
     items:
       - atom: grp.permutations.false-number-of-transpositions-is-determined
         name: The number of exchanges is determined
-        says: 'False. Only whether it is even or odd is determined.'
+        says: 'False for $n \ge 2$: the number can vary. But it is always even or always odd.'
       - atom: grp.permutations.false-sign-is-parity-of-cycle-count
-        name: The sign says whether the number of cycles is even
-        says: 'False in general. One needs the difference of $n$ and the number of cycles. For even $n$ the two agree.'
+        name: The sign is $(-1)^c$, where $c$ is the number of cycles
+        says: 'False in general. It is $(-1)^{n - c}$. For even $n$ the two agree, for odd $n$ they are opposite.'
       - atom: grp.permutations.false-parity-for-any-generating-set
         name: The same for other building blocks in place of exchanges
         says: 'False in general. A cycle of three things is also the square of another one, so it is a product of one such cycle and of two.'
@@ -77,7 +77,7 @@ neighbours:
 *Twice the same ends.* In both pictures the points above are joined to the same points below. On the left there are three crossings, on the right seven.
 :::
 
-Draw five points in a row, and five more in a row below. Join each point above to one below by a string, so that each point below gets one string. All strings run downwards. They may bend as they like. But where two strings meet they really cross, and never three meet in one point.
+Draw five points in a row, and five more in a row below. Join each point above to one below by a string, so that each point below gets one string. All strings run downwards. They may bend, but two strings meet only finitely often. Where they meet they really cross, and never three meet in one point.
 
 Two people join the points as in the picture on the left, but each draws the strings differently. Then they count the crossings.
 
@@ -108,7 +108,7 @@ The same sign can be read from a permutation in many forms.
 | as a row $\sigma(1), \sigma(2), \dots, \sigma(n)$ | how many pairs stand in the wrong order? |
 | as a product of exchanges | how many factors are there? |
 | by its cycles | how large is $n$ minus the number of cycles? |
-| by the matrix that sends $e_i$ to $e_{\sigma(i)}$ | is its determinant $1$ or $-1$? |
+| by the matrix that sends $e_i$ to $e_{\sigma(i)}$ | is its determinant, a whole number, $1$ or $-1$? |
 
 ## How to find the sign
 
@@ -117,7 +117,7 @@ The same sign can be read from a permutation in many forms.
 *Seven things, three cycles.* $7 - 3 = 4$ is even, so this permutation is even.
 :::
 
-The fastest way is by cycles. A cycle of length $l$ is a product of $l - 1$ exchanges: to move four things round, three exchanges are enough. So a cycle of length $l$ has the sign $(-1)^{l-1}$. Add the numbers $l - 1$ over all cycles, and count each thing that stays where it is as a cycle of length one. The sum is $n$ minus the number of cycles.
+A quick way is by cycles. A cycle of length $l$ is a product of $l - 1$ exchanges: to move four things round, three exchanges are enough. So a cycle of length $l$ has the sign $(-1)^{l-1}$. Add the numbers $l - 1$ over all cycles, and count each thing that stays where it is as a cycle of length one. The sum is $n$ minus the number of cycles.
 
 Be careful with the words. A cycle of length $4$ is an *odd* permutation, and a cycle of length $5$ is an *even* one.
 
@@ -184,7 +184,7 @@ Begin with $e$, which has $n$ cycles, and multiply by $m$ exchanges one after th
 
 Take the polynomial
 $$\Delta = \prod_{i < j} (x_j - x_i)$$
-in $n$ variables, one factor for each pair. Let $\sigma$ replace each $x_i$ by $x_{\sigma(i)}$. The factors are only permuted among each other, but for each pair that $\sigma$ reverses the factor gets a minus sign. So $\Delta$ becomes $(-1)^{r(\sigma)} \Delta$. An exchange reverses an odd number of pairs, so it turns $\Delta$ into $-\Delta$. So a product of $m$ exchanges turns $\Delta$ into $(-1)^m \Delta$. This depends only on the product, and $\Delta$ is not $0$. So $(-1)^m$ depends only on the product too.
+in $n$ variables with whole numbers as coefficients, one factor for each pair. Let $\sigma$ replace each $x_i$ by $x_{\sigma(i)}$. The factors are only permuted among each other, but for each pair that $\sigma$ reverses the factor gets a minus sign. So $\Delta$ becomes $(-1)^{r(\sigma)} \Delta$. An exchange reverses an odd number of pairs, so it turns $\Delta$ into $-\Delta$. So a product of $m$ exchanges turns $\Delta$ into $(-1)^m \Delta$. This depends only on the product, and $\Delta$ and $-\Delta$ are different. So $(-1)^m$ depends only on the product too.
 
 So this is the first proof once more. The polynomial does the counting: it keeps for each pair only a sign, and two signs $-1$ cancel by themselves.
 
@@ -195,6 +195,8 @@ So this is the first proof once more. The polynomial does the counting: it keeps
 | What else does one learn? | how many exchanges of *neighbours* are needed: $r(\sigma)$ | how many exchanges are needed: $n - c(\sigma)$ | there is a polynomial that is multiplied by the sign |
 
 The table shows something strange. The first proof uses an order of the things, and the result does not depend on it. The second proof explains why: cycles do not know any order.
+
+The last line of the table says how many exchanges are needed. For neighbours look at the row $\sigma(1), \dots, \sigma(n)$. If two neighbours in it are exchanged, only this one pair changes its order, so $r$ changes by $1$. Hence at least $r(\sigma)$ such exchanges are needed. [They are also enough](/atom/grp.permutations.adjacent-length-is-inversions): as long as the row is not in order, some two neighbours stand in the wrong order, and exchanging them makes $r$ smaller by $1$. If any two things may be exchanged, the number of cycles changes by $1$ each time, and it has to grow from $c(\sigma)$ to $n$. So at least $n - c(\sigma)$ exchanges are needed, and [these are enough](/atom/grp.permutations.minimal-transposition-length), since a cycle of length $l$ is a product of $l - 1$.
 
 ::proofs sign-three
 

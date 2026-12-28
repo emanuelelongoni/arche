@@ -77,9 +77,9 @@ function Squares({ r, n }: { r: number; n: number }) {
       </p>
       <p>
         {r < 0.5
-          ? "In the long run the factor is 2 here too: the dimension is 1, and the length is finite."
+          ? "In the long run the factor is 2 on average here too: the dimension is 1, and the length is finite."
           : r === 0.5
-            ? "In the long run the factor is 2 here too: the dimension is 1. And still the length is infinite."
+            ? "In the long run the factor is 2 on average here too: the dimension is 1. And still the length is infinite."
             : `In the long run the factor is 4r = ${dec(4 * r, 2)} on average. The dimension is ${dec(dimension(r), 2)}, and the length is infinite.`}
       </p>
     </>

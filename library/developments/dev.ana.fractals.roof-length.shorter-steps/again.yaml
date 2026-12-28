@@ -5,21 +5,21 @@
     have no corner inside the cell, so their sum is a straight line there. The rest is $r^nf(2^nx)$, and it is $0$ at both ends. So the
     curve passes $\frac{r^n}2$ above the middle of the chord.'
 - part: 'What a halving does to a slope'
-  ask: 'Why does the curve with the factor $r$ have a slope at no point if $\frac12 \le r < 1$?'
+  ask: 'Let $s(u)$ be the distance from $u$ to the nearest whole number and $f(x) = \sum_{n \ge 0}r^ns(2^nx)$. Why does $f$ have a finite slope at no point if $\frac12 \le r < 1$?'
   say: 'If a cell of level $n$ is halved, the slope of the chord becomes greater by $(2r)^n$ on the left and smaller by the same number on
     the right. If the curve had a slope at $x$, the slopes of the chords over the nested cells that contain $x$ would tend to it. But
     each of them differs from the next by $(2r)^n \ge 1$.'
 - part: 'Tossing coins on a mountain'
-  ask: 'The metres up and down with $2^m$ equal strides are the average size of $\pm1 \pm 2r \pm \cdots \pm (2r)^{m - 1}$ over all signs. Let $\frac12 \le r < 1$. Why does this average grow beyond all
+  ask: 'Let $s(u)$ be the distance from $u$ to the nearest whole number and $f(x) = \sum_{n \ge 0}r^ns(2^nx)$. The metres up and down on its graph over $[0, 1]$, with $2^m$ equal strides, are the average size of $\pm1 \pm 2r \pm \cdots \pm (2r)^{m - 1}$ over all signs. Let $\frac12 \le r < 1$. Why does this average grow beyond all
     bounds, and why are the squares alone not enough to see it?'
   say: 'The average of the squares is $A = 1 + (2r)^2 + \cdots + (2r)^{2(m - 1)} \ge m$. But a few huge values could be responsible for it, while the size is almost always
     small. The average of the fourth powers is at most $3A^2$, and this excludes such values: the average size is at least $\sqrt{A/3} \ge \sqrt{m/3}$.'
 - part: 'A curve with a length has slopes'
   ask: 'Let $h$ be a continuous real function on $[a, b]$ with $a < b$ whose graph has a finite length. Why does $h$ have a slope somewhere?'
-  say: 'Let $v(x)$ be the least upper bound of all metres up and down from $a$ to $x$. Then $v$ and $w = v - h$ are continuous and only rise, and
-    $h = v - w$. A continuous function that only rises has a finite slope at almost every point. So almost everywhere both have one, and there $h$ has one too.'
+  say: 'Let $v(x)$ be the least upper bound of all metres up and down from $a$ to $x$. Then $v$ and $w = v - h$ are continuous and never fall, and
+    $h = v - w$. A continuous function that never falls has a finite slope at almost every point. So almost everywhere both have one, and there $h$ has one too.'
 - part: 'Counting squares'
-  ask: 'Let $\frac12 < r < 1$. Why does one need about $(4r)^n$ squares of the side $\frac1{2^n}$ to cover the curve over $[0, 1]$? Which dimension follows?'
+  ask: 'Let $s(u)$ be the distance from $u$ to the nearest whole number and $f(x) = \sum_{n \ge 0}r^ns(2^nx)$. Let $\frac12 < r < 1$. Why does one need about $(4r)^n$ squares of the side $\frac1{2^n}$ to cover the graph over $[0, 1]$? Which dimension follows?'
   say: 'In each of the $2^n$ columns the heights differ by at least $\frac{r^n}2$ and at most by a constant times $r^n$. So a column needs about
     $(2r)^n$ squares, up to constant factors. Since $(4r)^n = (2^n)^{2 + \log_2r}$, the box dimension is $2 + \log_2r$. For $r = \frac12$ the
     dimension is $1$, although the length is infinite.'

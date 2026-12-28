@@ -31,7 +31,7 @@ $$\begin{aligned}f(x) = s(x) &+ r\,s(2x) + r^2s(4x)\\&+ r^3s(8x) + \cdots\end{al
 
 For $r = \frac12$ this is the ridge. We have [met it before](/read/dev.ana.exchange.double-sum.coins-and-debts) as a continuous function with a corner on a corner on a corner. For every $r < 1$ the heights $\frac{r^n}2$ have a finite sum, so $f$ is continuous.
 
-Cut $[0, 1]$ into $2^n$ equal parts and call them the *cells* of level $n$. What does the curve do over one cell $[a, b]$?
+Cut $[0, 1]$ into $2^n$ equal parts and call them the *cells* of level $n$. (As $f(x + 1) = f(x)$, it is enough to look at $[0, 1]$.) What does the curve do over one cell $[a, b]$?
 
 :::pause
 Split the sum into the first $n$ zigzags and the rest. What is each of the two parts over a cell of level $n$?
@@ -42,7 +42,7 @@ The corners of the first $n$ zigzags all lie at multiples of $\frac1{2^n}$. So o
 So [over each cell the curve is its chord, plus a small copy of the whole curve][^copy]. Since $f(\frac12) = \frac12$, the copy is $\frac{r^n}2$ high in the middle of the cell. With this one can calculate all heights at the corners, halving again and again.
 
 [^copy]: ![halving]
-  A cell of level $n$ with its chord. The curve passes $\frac{r^n}2$ above the middle of the chord. So the left half is steeper by $(2r)^n$ and the right half is less steep by the same number.
+  A cell of level $n$ with its chord. The curve passes $\frac{r^n}2$ above the middle of the chord. So the slope of the left half is greater by $(2r)^n$ than that of the chord, and the slope of the right half is smaller by the same number.
 
 ::drills heights
 
@@ -63,7 +63,7 @@ and *each* choice of the signs occurs exactly once, since each cell is reached b
 Everything now hangs on $2r$. If $r < \frac12$, the changes become small so fast that they have a finite sum. All slopes lie between $-\frac1{1 - 2r}$ and $\frac1{1 - 2r}$. If $r \ge \frac12$, no change is smaller than $1$.
 
 :::pause
-Let $r \ge \frac12$. Could $f$ have a slope at some point $x$?
+Let $r \ge \frac12$. Could $f$ have a slope, a finite number, at some point $x$?
 +++
 No. For each $n$ choose a cell $[a_n, b_n]$ of level $n$ that contains $x$, each one a half of the one before. If $f$ had the slope $f'(x)$, the slopes of the chords over these cells [would tend to it][^chord]. But each differs from the next one by $(2r)^n \ge 1$. Such numbers do not converge.
 :::
@@ -122,9 +122,9 @@ $$2\Bigl(\frac b3\Bigr)^{3/2} \cdot \text{average of } |S| \ge bA - 3A^2 .$$
 For $b = 9A$ the right side is $6A^2$, and the factor on the left is $2\,(3A)^{3/2} = 6\sqrt3\,A\sqrt A$. So the average of $|S|$ is at least $\dfrac{\sqrt A}{\sqrt3}$.
 :::
 
-With $A \ge m$ we get what we wanted: $C_m \ge \sqrt{\frac m3}$ for $r \ge \frac12$. It does not matter how little each new stride adds. The total passes every number.
+With $A \ge m$ we get what we wanted: $C_m \ge \sqrt{\frac m3}$ for $r \ge \frac12$. It does not matter how little each new halving of the strides adds. The total passes every number.
 
-What about a piece of the ridge? Each interval contains a cell. Over a cell of level $k$ the chord has some slope $\sigma$, and all slopes of the small chords in it are $\sigma + S$, with $S = \pm(2r)^k \pm \cdots$ The number $\sigma$ does no harm. The sums $S$ and $-S$ occur equally often, and $|\sigma + S| + |\sigma - S| \ge 2|S|$. So the average size of $\sigma + S$ is not smaller than that of $S$.
+What about a piece of the ridge? Each interval in $[0, 1]$ that is more than a point contains a cell. Over a cell of level $k$ the chord has some slope $\sigma$, and all slopes of the small chords in it are $\sigma + S$, with $S = \pm(2r)^k \pm \cdots$ The number $\sigma$ does no harm. The sums $S$ and $-S$ occur equally often, and $|\sigma + S| + |\sigma - S| \ge 2|S|$. So the average size of $\sigma + S$ is not smaller than that of $S$.
 
 A stride is at least as long as its height, and at most as long as its height and its width together. So the length of a polygon with its corners on the curve is unbounded exactly if the metres up and down are.
 
@@ -147,7 +147,7 @@ There is no such number. But the ridge hides it well. With $4^{17}$ equal stride
 
 We know two facts about the ridge: it has no slope at any point, and no piece of it has a length. Is this one fact or two?
 
-Suppose that the graph of some continuous function $h$ over $[a, b]$ has a finite length. Let $v(x)$ be the least upper bound of all metres up and down that one can count from $a$ to $x$, with any strides. This is a finite number, because it is at most the length. The function $v$ only rises. And between $x$ and $y > x$ it rises by at least $|h(y) - h(x)|$, because one can take this one stride more. So $w = v - h$ only rises, too. We have found
+Suppose that the graph of some continuous function $h$ over $[a, b]$ has a finite length. Let $v(x)$ be the least upper bound of all metres up and down that one can count from $a$ to $x$, with any strides. This is a finite number, because it is at most the length. The function $v$ only rises: it never falls, though it may stay level. And between $x$ and $y > x$ it rises by at least $|h(y) - h(x)|$, because one can take this one stride more. So $w = v - h$ only rises, too. We have found
 
 $$h = v - w ,$$
 
@@ -156,14 +156,14 @@ a [difference of two functions that only rise][^updown].
 [^updown]: ![updown]
   A curve $h$, all metres up and down so far, $v$, and the difference $w = v - h$. Where the curve falls, $w$ rises twice as much.
 
-Both are continuous, because $h$ is. For let $\varepsilon > 0$, and choose strides whose total is greater than $v(b) - \varepsilon$. Between two neighbouring points of these strides nobody can gain more than $\varepsilon$ over the single stride. So for $x < y$ between them $v(y) - v(x) \le |h(y) - h(x)| + \varepsilon$.
+Both are continuous, because $h$ is. For let $\varepsilon > 0$, and choose strides whose total is greater than $v(b) - \varepsilon$. Between two neighbouring points of these strides nobody can gain more than $\varepsilon$ over the single stride. So for $x < y$ in the piece between them, its two ends included, $v(y) - v(x) \le |h(y) - h(x)| + \varepsilon$. As $h$ is continuous and $\varepsilon$ was arbitrary, $v$ has no jump, and then $w$ has none.
 
 A continuous function that only rises [has a finite slope at almost every point](/atom/ana.lebesgue.monotone): the exceptions can be covered by intervals of an arbitrarily small total length. So there are points where both $v$ and $w$ have a slope, and there $h$ has one.
 
 :::pause
 What does this say about the ridge, and about the other curves with $r \ge \frac12$?
 +++
-They have no slope anywhere. So no piece of them can have a finite length. This is a second proof of the theorem, and it needs no calculation with signs.
+They have no slope anywhere. So no piece of them can have a finite length. This is a second proof that the length is infinite, and it needs no calculation with signs.
 :::
 
 ::proofs length
@@ -239,7 +239,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - That each new addition is smaller than the last does not bound the total.
 - If a curve contains small copies of itself, ask what one step changes. Here a halving changes a slope by $(2r)^n$, and the rest follows from this number.
-- An average of squares says little about an average size. The fourth powers can show that no few huge values are behind it.
+- An average of squares bounds an average size from above, but not from below. The fourth powers can show that no few huge values are behind it.
 - A continuous function whose graph has a finite length has a slope at almost every point.
 - Where the length is infinite, count squares and look at the exponent. A curve with the exponent of a line can still be infinitely long.
 :::

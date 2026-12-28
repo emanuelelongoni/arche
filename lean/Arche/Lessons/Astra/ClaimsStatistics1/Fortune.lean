@@ -86,7 +86,7 @@ private lemma product {Y : ℕ → Ω → ℝ} (hy : ∀ i, Measurable (Y i)) (h
     exact indep_of_indep_of_le h hg.comap_le (le_iSup₂_of_le n (mem_singleton n) le_rfl)
   have hint (n : ℕ) : Integrable (F n) μ := by
     induction n with
-    | zero => simpa [F] using (integrable_const (μ := μ) (1 : ℝ))
+    | zero => simp [F]
     | succ n ih =>
       rw [step]
       exact (past n _ (had n)).integrable_mul ih (hi n)

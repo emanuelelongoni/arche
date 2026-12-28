@@ -2,17 +2,17 @@
 - id: zero-finder
   title: A machine that finds zeros
   question: |-
-    Write a program that finds all zeros of a polynomial in a square, by counting only.
+    Write a program that finds all zeros of a polynomial in a square, by counting only. The polynomial is not $0$ everywhere.
 
     1. Go round the square in small steps and add up the changes of the angle of $p(z)$. When is a step too large? Let $z$ and $w$ be two neighbouring points of the path. Find a condition that can be checked with a bound for $|p'|$, and that makes sure that the program follows the angle correctly between them.
-    2. The result of the count is a whole number. How exactly must the computer calculate, so that nothing can go wrong? What happens if there is a zero on the edge, and what if there is one very close to it?
-    3. If the square contains zeros, cut it into four and count again. Prove that the program finds every zero as exactly as one likes. What does it say about a zero of order $2$, and can it tell such a zero from two zeros that are very close?
+    2. The result of the count is a whole number. How exactly must the computer calculate, so that nothing can go wrong? What happens if there is a zero on the edge, and what if there is one very close to it? When must the program say that it does not know?
+    3. Suppose now that there is no zero on the edge of the first square, and that the count has found some inside. Cut the square into four parts and count again. But a zero may lie on a cut. So let the program try several places for the cuts, all in the middle third, and let the parts be rectangles. Prove that it will find good cuts, if it tries the places by turns and calculates more and more exactly, and that in the end it finds every zero as exactly as one likes. What does it say about a zero of order $2$, and can it tell such a zero from two zeros that are very close?
     4. Let the program work on $z^5 - z - 1$ and on a polynomial of degree $20$ of your choice. Predict one of its answers without the machine, by finding the term that wins on a circle.
     5. What changes if $p$ is replaced by $e^z - 3z$, or by a quotient with poles?
   good:
     - "The condition on the steps is proved and not only tried, and the program checks it."
     - "It is said what the program does if a zero lies on an edge."
-    - "The counts of the four small squares have the sum of the large one, and the program uses this as a test."
+    - "The counts of the four parts have the sum of the whole, and the program uses this as a test."
     - "The predicted answer is proved with a comparison on a circle."
   note: |-
     If $|p(w) - p(z)| < |p(z)|$ for all $w$ on a piece of the path, then $\frac{p(w)}{p(z)}$ stays on one side of the plane.
@@ -21,12 +21,12 @@
 - id: scribble
   title: The numbers of a scribble
   question: |-
-    Draw a closed curve that crosses itself several times, without lifting the pen and without running along the same piece twice, and give it a direction. It cuts the plane into regions. Write into each region how often the curve goes round its points.
+    Draw a closed curve that crosses itself several times, without lifting the pen, and give it a direction. It may not run along the same piece twice, and at each crossing exactly two pieces cut through each other. It cuts the plane into regions. Two regions are neighbours if a piece of the curve lies between them. To meet in a point is not enough. Write into each region how often the curve goes round its points.
 
     1. How do the numbers of two neighbouring regions differ? State a rule and prove it for curves made of finitely many straight pieces. Then number a difficult scribble without following the curve.
     2. Show that the regions can be coloured with two colours, so that neighbours are different.
     3. Calculate $\frac1{2i}\int\bar z\,dz$ round a triangle, and then round any closed curve made of straight pieces. What do the numbers of the regions have to do with it?
-    4. Which numberings are possible? Suppose that every region of a drawing has got a whole number and the outside has got $0$. When is there one closed curve that belongs to it, and when does one need several?
+    4. Now take a drawing made of finitely many straight pieces that meet only at their ends, however many at one point. Suppose that every region has got a whole number and the outside has got $0$. One wants closed curves that run along each piece exactly once, and nowhere else, and that together have these numbers. For which numberings are there such curves? How many does one need at least?
     5. Let $f$ be a polynomial, and let the curve be the image under $f$ of a circle that is run through once, counterclockwise. Which numbers cannot occur?
   good:
     - "The rule says which side has the larger number, for a given direction."
@@ -34,7 +34,7 @@
     - "In the fourth part there is an example that needs two curves."
     - "The last answer is proved by counting solutions of $f(z) = w$."
   why: |-
-    *One number for each region.* The integral that counts turns is constant where it can be, and changes by one where it must. So a drawing carries all the information.
+    *One number for each region.* The integral that counts turns is constant in each region, and changes by one where one crosses a piece that is run through once. So a drawing carries all the information.
 - id: which-path
   title: Which path?
   question: |-

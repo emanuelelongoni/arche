@@ -157,3 +157,15 @@ with Fig("three-numbers", 168) as f:
     f.arrow(X(0), Y(0), X(a), Y(d), 0, cut=(7, 8))
     f.text(X(e) + 4, Y(0) + 21, "(_e_, 0)", size=14)
     f.text(X(a) + 6, Y(d) - 9, "(_a_, _d_)", size=14)
+
+# ---------------------------------------------------------------- four friends
+folder("dev.grp.abelian.matrix.four-friends")
+with Fig("table", 148) as f:
+    seats = [(74, 30), (182, 30), (182, 118), (74, 118)]
+    for i in range(4):
+        for j in range(i):
+            f.line(*seats[i], *seats[j], "h")
+    for x, y in seats:
+        f.dot(x, y, "a", 7)
+    for (x, y), m in zip(seats, "ABCD"):
+        f.text(x + (-20 if x < 128 else 20), y + 6, f"_{m}_")

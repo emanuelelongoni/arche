@@ -62,3 +62,45 @@
 .ab-plane .grab circle {
   pointer-events: auto;
 }
+.art .ab-seat {
+  cursor: pointer;
+  outline: none;
+}
+.ab-seat circle {
+  fill: var(--air-2);
+  stroke: var(--canopy);
+  stroke-width: 1.6;
+}
+.ab-seat:hover circle {
+  fill: var(--moss-soft);
+}
+.ab-seat:focus-visible circle {
+  stroke-width: 5;
+}
+.art:not(.art--square) .ab-seat .ab-coins {
+  font-size: 38px;
+  font-feature-settings: "lnum";
+  fill: var(--ink);
+}
+.ab-matrix {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 84px));
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 6px 14px;
+  gap: 6px;
+  font-size: 1.35em;
+  font-feature-settings: "tnum", "lnum";
+  text-align: center;
+  border-inline: 2px solid var(--ink-3);
+  border-radius: 14px;
+}
+.ab-matrix > span {
+  min-width: 2.4em;
+  padding: 7px 0;
+  border-radius: 6px;
+}
+.ab-matrix [data-mark] {
+  background: #f3cf9f;
+}

@@ -25,7 +25,10 @@ private lemma longer (k : ℕ) (hk : 1 ≤ k) (hle : k ≤ n) (h2 : n < 2 * k) :
     k * #(has n k) = n.factorial := by
   have e := long (X := Fin n) k hk (by simpa using hle) (by simpa using h2)
   rw [Fintype.card_fin] at e
-  exact e
+  refine e.symm ▸ ?_
+  congr 2
+  ext s
+  simp [has]
 
 theorem individual : #(has 4 4) = 6 ∧ #(has 5 4) = 30 ∧ #(has 5 5) = 24 := by
   have a := longer (n := 4) 4 (by decide) (by decide) (by decide)
@@ -62,11 +65,12 @@ private lemma split (h : n ≤ 5) : count n 3 + (#(has n 4) + #(has n 5)) = n.fa
 theorem only_id (s : Arr n) : Short 1 s ↔ s = 1 := by
   constructor
   · intro h
-    ext x
+    apply Equiv.ext
+    intro x
     exact card_le_one.mp (show #(cyc s x) ≤ 1 from h x) (s x)
       ((mem_cyc _ _ _).mpr ⟨1, by simp⟩) x ((mem_cyc _ _ _).mpr (.refl _ _))
   · rintro rfl x
-    simp [Equiv.Perm.sameCycle_one]
+    simp [Equiv.Perm.sameCycle_one, card_le_one]
 
 theorem small : count 4 3 = 18 ∧ count 5 3 = 66 ∧ count 3 1 = 1 := by
   have empty : has 4 5 = ∅ := by
@@ -80,14 +84,15 @@ theorem small : count 4 3 = 18 ∧ count 5 3 = 66 ∧ count 3 1 = 1 := by
   rw [empty, card_empty, a, show Nat.factorial 4 = 24 by decide] at e
   rw [b,c, show Nat.factorial 5 = 120 by decide] at f
   refine ⟨by omega, by omega, ?_⟩
-  simp [count, only_id]
+  rw [count, show (univ.filter fun s : Arr 3 => Short 1 s) = {1} by ext s; simp [only_id], card_singleton]
 
 theorem hundred : (0.3118 : ℚ) < (count 100 50 : ℚ) / (Nat.factorial 100 : ℚ) ∧
     (count 100 50 : ℚ) / (Nat.factorial 100 : ℚ) < 0.3119 := by
   have e : (count 100 50 : ℚ) = (Nat.factorial 100 : ℚ) * (1 - tail 50) := by
     have eq (s : Arr 100) : (∀ C ∈ cycles s, #C ≤ 50) ↔ Short 50 s := by
-      simpa only [cycles, mem_image, mem_univ, true_and, forall_exists_index,
-        forall_apply_eq_imp_iff] using (Iff.rfl : Short 50 s ↔ Short 50 s)
+      simp only [cycles, mem_image, mem_univ, true_and, forall_exists_index,
+        forall_apply_eq_imp_iff]
+      rfl
     have h := noLong (X := Fin 100) 50 (by simp)
     simp only [eq] at h
     exact h

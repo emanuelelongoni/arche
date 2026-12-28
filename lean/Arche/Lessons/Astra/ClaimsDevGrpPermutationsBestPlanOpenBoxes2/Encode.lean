@@ -73,9 +73,9 @@ private lemma step_ne (r : Arr n) (i : Fin n) (h : cont r i) :
 
 private lemma later (r : Arr n) (i j : Fin n) (lt : i < j)
     (e : current r i = current r j) : cont r j := by
-  refine ⟨by omega, le_antisymm (mono r (by simp only [Fin.le_def, Fin.lt_def, prev]; omega)) ?_⟩
+  refine ⟨by omega, le_antisymm (mono r (by simp only [Fin.le_def, prev]; omega)) ?_⟩
   rw [← e]
-  exact mono r (by simp only [Fin.le_def, Fin.lt_def, prev]; omega)
+  exact mono r (by simp only [Fin.le_def, prev]; omega)
 
 private lemma distinct (r : Arr n) (i j : Fin n) (lt : i < j) : box r i ≠ box r j := by
   intro h
@@ -113,9 +113,12 @@ theorem inj : Function.Injective (encode (n := n)) := by
     have hi := eq_of_prefix r s i ih
     have hb : box r i = box s i := by
       by_cases h : 0 < i.val
-      · have hp : prev i < i := by simp only [Fin.le_def, Fin.lt_def, prev]; omega
+      · have hp : prev i < i := by simp only [Fin.lt_def, prev]; omega
         have hj := eq_of_prefix r s (prev i) (fun j hj => ih j (hj.trans hp))
-        simp only [box, cont, hi, hj, ih _ hp]
+        have hc : cont r i ↔ cont s i := by simp only [cont, hi, hj]
+        by_cases hr : cont r i
+        · simp [box, hr, hc.mp hr, ih _ hp]
+        · simp [box, hr, mt hc.mpr hr, hi]
       · simp [box,cont,h,hi]
     rw [← read_box r i, ← read_box s i, hb, e]
 

@@ -20,11 +20,11 @@ theorem faces {n : ℕ} (f : Space n → Space n) (hf : ContinuousOn f (cube n))
   let U : Set (Space n) := {x | ∀ i, |x i| < 1}
   have op : IsOpen U := by
     unfold U
-    rw [setOf_forall]
+    rw [ofPred_forall]
     exact isOpen_iInter_of_finite fun i => isOpen_lt (by fun_prop) continuous_const
   have cl : IsClosed (cube n) := by
     unfold cube
-    rw [setOf_forall]
+    rw [ofPred_forall]
     exact isClosed_iInter fun i => isClosed_le (by fun_prop) continuous_const
   have sub : closure U ⊆ cube n :=
     closure_minimal (fun _ hx i => (hx i).le) cl
@@ -49,13 +49,16 @@ theorem faces {n : ℕ} (f : Space n → Space n) (hf : ContinuousOn f (cube n))
     have ha := (hx' i).antisymm (le_of_not_gt hi')
     intro e
     have eq : (1-t)*x i + t*f x i = 0 := congrArg (fun z : Space n => z i) e
+    rcases ht.1.eq_or_lt with ht0|ht0
+    · rw [← ht0] at eq
+      simp [show x i = 0 by simpa using eq] at ha
     rcases le_total 0 (x i) with h|h
     · rw [abs_of_nonneg h] at ha
       rw [ha] at eq
-      nlinarith [hi x hx' i ha, ht.1, ht.2]
+      linarith [mul_pos ht0 (hi x hx' i ha), ht.2]
     · rw [abs_of_nonpos h, neg_eq_iff_eq_neg] at ha
       rw [ha] at eq
-      nlinarith [lo x hx' i ha, ht.1, ht.2]
+      linarith [mul_neg_of_pos_of_neg ht0 (lo x hx' i ha), ht.2]
   obtain ⟨D,spec⟩ := Degree.degree (Space n)
   obtain ⟨_,one,hom,_,exc⟩ := spec U op bd
   have eq := hom H (fun _ => 0) hc continuousOn_const av 1 (by simp) 0 (by simp)

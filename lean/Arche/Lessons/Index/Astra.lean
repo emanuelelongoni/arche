@@ -9,6 +9,26 @@ import Arche.Lessons.Astra.ClaimsArrowsFirst1.Polynomials
 import Arche.Lessons.Astra.ClaimsArrowsFirst1.Rings
 import Arche.Lessons.Astra.ClaimsArrowsFirst1.Stars
 import Arche.Lessons.Astra.ClaimsArrowsFirst1.Trees
+import Arche.Lessons.Astra.ClaimsAveragesSettle1.Bernstein
+import Arche.Lessons.Astra.ClaimsAveragesSettle1.Bulbs
+import Arche.Lessons.Astra.ClaimsAveragesSettle1.Digits
+import Arche.Lessons.Astra.ClaimsAveragesSettle1.Friends
+import Arche.Lessons.Astra.ClaimsAveragesSettle1.Median
+import Arche.Lessons.Astra.ClaimsAveragesSettle1.Pointer
+import Arche.Lessons.Astra.ClaimsAveragesSettle1.Quotients
+import Arche.Lessons.Astra.ClaimsAveragesSettle1.Rare
+import Arche.Lessons.Astra.ClaimsAveragesSettle1.Records
+import Arche.Lessons.Astra.ClaimsAveragesSettle1.Runs
+import Arche.Lessons.Astra.ClaimsAveragesSettle1.Stick
+import Arche.Lessons.Astra.ClaimsAveragesSettle1.Values
+import Arche.Lessons.Astra.ClaimsBestSolution1.Clocks
+import Arche.Lessons.Astra.ClaimsBestSolution1.Cube
+import Arche.Lessons.Astra.ClaimsBestSolution1.Fire
+import Arche.Lessons.Astra.ClaimsBestSolution1.Pegs
+import Arche.Lessons.Astra.ClaimsBestSolution1.Rings
+import Arche.Lessons.Astra.ClaimsBestSolution1.Roommates
+import Arche.Lessons.Astra.ClaimsBestSolution1.Sand
+import Arche.Lessons.Astra.ClaimsBestSolution1.Universal
 import Arche.Lessons.Astra.ClaimsForgetting1.Divisors
 import Arche.Lessons.Astra.ClaimsForgetting1.Elementary
 import Arche.Lessons.Astra.ClaimsForgetting1.Film
@@ -100,5 +120,3 @@ import Arche.Lessons.Astra.TreatisesNew.Rays
 import Arche.Lessons.Astra.TreatisesNew.Roots
 import Arche.Lessons.Astra.TreatisesNew.Squares
 import Arche.Lessons.Astra.TreatisesNew.Weaving
-
--- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

@@ -3,84 +3,135 @@
   place: 'The first chapter with the friend, try mean'
   claim: 'Let $N$ be a random whole number with the chance $\frac1k$ that $N \ge k$, for each $k \ge 1$, so with the chance $\frac1{k(k+1)}$ that $N = k$. Its mean is infinite.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Friends.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Friends.friend
+    scope: "From the integer tail law derives the point probabilities and infinite expectation."
 - id: rising-polynomials
   place: 'Try order'
   claim: 'If $f$ on the numbers from $0$ to $1$ never falls, then none of its polynomials $B_n(x) = \sum_k f\left(\frac kn\right)\binom nk x^k(1-x)^{n-k}$ falls there.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Bernstein.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Bernstein.rising
+    scope: "For every degree and any nondecreasing function on the unit interval proves monotonicity of the stated binomial sum via conditioning on one toss."
 - id: corner-slow
   place: 'Try corner'
   claim: 'For $f(x) = |x - \frac12|$ there are $c, C > 0$ with $\frac c{\sqrt n} \le B_n\left(\frac12\right) - f\left(\frac12\right) \le \frac C{\sqrt n}$ for all $n \ge 1$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Bernstein.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Bernstein.corner
+    scope: "Uses the second and fourth centered moments of the binomial sum to bound the error at the corner between 1/(16√n) and 1/(2√n) for all positive n."
 - id: records
   place: 'The text on records'
   claim: 'Let $U_1, U_2, \dots$ be independent and equally spread between $0$ and $1$. The events "$U_n$ is larger than all before it" are independent, and the $n$-th has the chance $\frac1n$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Records.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Records.certificate
+    scope: "Proves mutual independence and the exact probability of every finite intersection, with index zero denoting year one."
 - id: rare
   place: 'Try rare'
   claim: 'Let independent wins be $\pm2^k$, each with the chance $\frac1{2k}$, at the moment $2^k$, $k \ge 1$, and $0$ otherwise. Then the averages tend to $0$ in probability, and surely they do not converge.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Rare.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Rare.rare
+    scope: "For independent signed payoffs at powers of two, with zeros between, proves convergence to zero in probability and almost sure failure of finite convergence over all elapsed times."
 - id: friends-average
   place: 'Try never, try up'
   claim: 'Let $N_1, N_2, \dots$ be independent like the friend''s number. Then surely their averages tend to infinity.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Friends.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Friends.friends_average
+    scope: "For independent copies proves almost sure divergence of their averages to positive infinity by truncation and the strong law."
 - id: pointer
   place: 'The law "The average of pointers is a pointer", try star'
   claim: 'If $X_1, \dots, X_n$ are independent with the density $\frac1{\pi(1 + x^2)}$, then their average has the same density. In particular $\frac{1 + iA}{1 - iA}$, for the average $A$, is spread equally on the circle.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Pointer.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Pointer.certificate
+    scope: "For every positive sample size proves the standard Cauchy law is unchanged by averaging, and the transformed average has uniform angular law over one full turn. Uses characteristic functions."
 - id: medians
   place: 'Try median'
   claim: 'For the same $X_1, X_2, \dots$ the medians of the first $n$ surely tend to $0$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Median.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Median.certificate
+    scope: "Almost surely every selection of sample medians tends to zero, including all choices in the even-sample median interval."
 - id: friends-log
   place: 'Try twosides, try log, try stays'
   claim: 'For the averages $A_n$ of the first $n$ friends'' numbers, $\frac{A_n}{\ln n}$ tends to $1$ in probability, and surely $A_n > 100\ln n$ for infinitely many $n$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Friends.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Friends.friends_log
+    scope: "Proves the unit limit in probability after logarithmic scaling and infinitely many strict hundredfold overshoots almost surely, using capped observations for the concentration bound."
 - id: infinite-mean
   place: 'The law "When averages settle", second part'
   claim: 'Let $X_1, X_2, \dots$ be independent, always with the same chances, and let $|X_1|$ have an infinite mean. Then surely the averages tend to no number.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Friends.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Friends.infinite_mean
+    scope: "Infinite absolute expectation for iid real variables excludes every finite limit of the averages almost surely."
 - id: next-quotient
   place: 'The tasks fraction and nearly'
   claim: 'Let $x$ be equally spread between $0$ and $1$, and let the first $n$ quotients of its continued fraction be given, with any values that are possible. For each whole number $k \ge 1$ the chance that the next quotient is at least $k$ lies between $\frac1k$ and $\frac2k$, both included.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Quotients.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Quotients.next_quotient
+    scope: "Proves positive prefix probability and both conditional bounds for the actual reciprocal and floor algorithm on the unit interval, for every positive finite prefix and k."
 - id: quotients-no-bound
   place: 'Try quotients, the law "Two kinds of digits"'
   claim: 'For almost every $x$ between $0$ and $1$ the averages of the first $n$ quotients of its continued fraction have no bound.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Quotients.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Quotients.quotients_no_bound
+    scope: "For Lebesgue almost every input in the unit interval shows the actual continued fraction digit averages exceed every bound."
 - id: swinging-digits
   place: 'Try swing'
   claim: 'The number between $0$ and $1$ in base two whose digits are blocks of $1, 2, 4, 8, \dots$ equal digits, by turns $1$ and $0$, has a share of ones that tends to no limit. Its lowest and highest limits are $\frac13$ and $\frac23$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Digits.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Digits.certificate
+    scope: "Constructs the real number, verifies its actual binary digits and proves the share of ones has lower and upper limits one third and two thirds and no limit."
 - id: stick
   place: 'Try stick'
   claim: 'If $U_1, U_2, \dots$ are independent and equally spread between $0$ and $1$, then surely $\sqrt[n]{U_1 \cdots U_n} \to \frac1e$, while the mean of $U_1 \cdots U_n$ is $\frac1{2^n}$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Stick.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Stick.certificate
+    scope: "For iid uniform draws on the unit interval proves the exact expected product for all n and almost sure convergence of its nth root by the strong law for logs."
 - id: bulbs
   place: 'Try bulbs'
   claim: 'Let independent positive times with the same chances have the finite mean $\mu$. The number of bulbs used up until the time $t$, divided by $t$, surely tends to $\frac1\mu$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Bulbs.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Bulbs.certificate
+    scope: "Positive iid integrable times give a positive mean and almost surely finite counts at every time with count divided by time tending to the reciprocal mean, via the strong law and renewal squeeze."
 - id: new-values
   place: 'Try values'
   claim: 'Results are drawn independently, always with the same chances, from countably many values. Then the number of different values among the first $n$, divided by $n$, surely tends to $0$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Values.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Values.certificate
+    scope: "For iid draws from any countable discrete space proves almost sure convergence of the distinct share to zero without moment conditions."
 - id: longest-run
   place: 'Try run'
   claim: 'For independent tosses of a fair coin the length $R_n$ of the longest unbroken row of heads among the first $n$ surely satisfies $\frac{R_n}{\log_2 n} \to 1$.'
   lean:
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsAveragesSettle1/Runs.lean
+    declaration: Arche.Lessons.Astra.ClaimsAveragesSettle1.Runs.certificate
+    scope: "The actual maximum length of a consecutive block of heads divided by the base-two logarithm of the sample size tends to one almost surely."

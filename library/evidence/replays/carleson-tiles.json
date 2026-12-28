@@ -1,0 +1,30 @@
+{
+  "path": "library/evidence/replays/carleson-tiles.py",
+  "sha256": "10bc4b04aba1e1a07da1a8074b66d1be16b65bfff9fb60b379d3c53fe4bf2515",
+  "exit": 0,
+  "output_lines": 9,
+  "executed": "2026-12-28",
+  "command": "python3 library/evidence/replays/carleson-tiles.py",
+  "version": "Python 3.13, numpy 2.5.3",
+  "failures": 0,
+  "atoms": [
+    "ana.tiles.average.proof",
+    "ana.tiles.size.proof",
+    "ana.tiles.packets",
+    "ana.fourier-mean.kolmogorov.proof",
+    "ana.fourier-mean.null-sets.proof",
+    "x.ana.fourier-mean.powers-of-two.solution"
+  ],
+  "scope": "One scale of the grid averaged over its positions in frequency, and the average over the scales, for one bump; the order of the choice of trees and its consequences on 60 random sets of tiles; orthogonality in all upper trees of a small grid; the sums over 3 and 5 random points at 12 places; the logarithm and the polynomial for three short arcs; the inner sum over powers of two up to 3000. Tests with floating numbers, except for the tiles, which are compared exactly. Not proofs.",
+  "output": [
+    "ok   mean over the grid is mu largest error 1.2e-05, mu(-1/2) = 0.0133",
+    "ok   mean over the scales does not depend on the distance 0.021254 0.021254 0.021254 0.021254",
+    "ok   disturbing tiles come later, outside of the top, and are disjoint 367 pairs",
+    "ok   upper trees: packets of different scales are orthogonal, distance to the top frequency",
+    "ok   largest partial sum of 3 masses at least 11.3 times ln n / 3 pi",
+    "ok   largest partial sum of 5 masses at least 10.7 times ln n / 3 pi",
+    "ok   real part of Q on the arcs at least 133, bound 29",
+    "ok   a bounded polynomial with a large partial sum largest value 0.77, partial sum on the arcs at least 1.55",
+    "ok   inner sum over the powers of two largest 1.3333"
+  ]
+}

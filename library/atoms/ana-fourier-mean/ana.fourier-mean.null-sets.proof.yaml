@@ -1,0 +1,67 @@
+id: ana.fourier-mean.null-sets.proof
+kind: proof
+cluster: ana-fourier-mean
+status: draft
+title: A logarithm that is large on short arcs
+gist: A holomorphic function with positive real part can be huge on short arcs. Its logarithm has a bounded imaginary part
+  and a large real part, and a partial sum turns the one into the other.
+body: |-
+  *The idea*
+
+  A partial sum can cut a real function $g$ in two: the positive frequencies on one side, the negative ones on the other. If $g$ is the imaginary part of a holomorphic function $G$ with $G(0)=0$, each half has the absolute value $\frac12|G|$. So we want $G$ with a bounded imaginary part and a large real part. A logarithm does this.
+
+  *The argument*
+
+  Let $e_n(x)=e^{2\pi inx}$.
+
+  *Step 1.* Let $I_1,\ldots,I_r$ be open intervals in $\mathbb R$ with the lengths $\ell_j\le1$, and $\delta=\sum\ell_j$. There is a function $Q$, holomorphic on a disc with the centre $0$ and a radius larger than $1$, with $Q(0)=1$, $\operatorname{Re}Q>\frac12$, and $\operatorname{Re}Q(e^{2\pi ix})\ge\frac1{50\delta}$ for all $x$ in the union of the $I_j$. Let $t_j$ be the centre of $I_j$, $z_j=(1+\ell_j)e^{2\pi it_j}$ and
+  $$Q(z)=\sum_j\frac{\ell_j}\delta\cdot\frac1{1-z/z_j}.$$
+  For $|a|<1$ we have $\operatorname{Re}\frac1{1-a}>\frac12$. The weights have the sum $1$. So the first claims hold on the disc with the radius $1+\min\ell_j$. Now let $x\in I_j$ and $a=e^{2\pi ix}/z_j$. Then $\operatorname{Re}(1-a)\ge1-\frac1{1+\ell_j}\ge\frac{\ell_j}2$. Moreover $|1-a|\le|z_j-e^{2\pi ix}|\le\ell_j+2\pi|x-t_j|\le5\ell_j$. So $\operatorname{Re}\frac1{1-a}=\frac{\operatorname{Re}(1-a)}{|1-a|^2}\ge\frac1{50\ell_j}$. All other terms of $Q$ have a positive real part.
+
+  *Step 2.* In the same situation there is a trigonometric polynomial $v$ with $|v|\le1$ and $\max_N|S_Nv(x)|\ge\frac14\ln\frac1{50\delta}-1$ for all $x$ in the union of the $I_j$. Let $G=\log Q$ with the branch for which $|\operatorname{Im}G|<\frac\pi2$. It is holomorphic on the same disc, $G(0)=0$, so $G(z)=\sum_{n\ge1}c_nz^n$, and this converges absolutely for $|z|=1$. For $x$ in the union of the $I_j$ we have $|G(e^{2\pi ix})|\ge\ln|Q(e^{2\pi ix})|\ge\ln\frac1{50\delta}$. Let $g(x)=\operatorname{Im}G(e^{2\pi ix})$. Then
+  $$g=\frac1{2i}\sum_{n\ge1}c_ne_n-\frac1{2i}\sum_{n\ge1}\overline{c_n}\,e_{-n}.$$
+  Choose $d$ so large that $\sum_{n>d}|c_n|\le\frac14$, and let $v=\frac12e_{-d}\,S_dg$. As $|S_dg|\le\frac\pi2+\frac14<2$, we have $|v|\le1$. The frequencies of $v$ lie between $-2d$ and $0$. The partial sum $S_{d-1}v$ keeps those from $-(d-1)$ on, which come from the positive frequencies of $g$. So
+  $$|S_{d-1}v(x)|=\frac14\Bigl|\sum_{n=1}^dc_ne_n(x)\Bigr|\ge\frac14\Bigl(|G(e^{2\pi ix})|-\frac14\Bigr).$$
+
+  *Step 3.* Part (a) holds. For each $i\ge1$ the set $Z$ can be covered by countably many open intervals with lengths of at most the sum $2^{-i}$. Put all these intervals for all $i$ into one sequence $I_1,I_2,\ldots$ Their lengths have a finite sum, and each $x\in Z$ lies in infinitely many of them. Choose $n_1<n_2<\cdots$ such that $\delta_k=\sum_{j\ge n_k}|I_j|$ satisfies $\frac14\ln\frac1{50\delta_k}-1\ge4^k$. Use the second step for the intervals $I_j$ with $n_k\le j<n_{k+1}$. This gives $v_k$. If $x\in Z$, then $x$ lies in intervals of infinitely many of these groups, because each group is finite.
+
+  *Step 4.* Part (b) holds. Let $a_k=2^{-k}$ and $u_k=v_k$ in [[ana.fourier-mean.blocks]]. The function $f$ there is continuous. For $x\in Z$ we have $a_k\max_N|S_Nv_k(x)|\ge2^k$ for infinitely many $k$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.fourier-mean.null-sets
+requires:
+- atom: ana.fourier-mean.blocks
+  capability: apply
+  reason: Put the polynomials together to one continuous function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Large on short arcs
+  output: There is a holomorphic $Q$ with $Q(0)=1$, $\operatorname{Re}Q>\frac12$ and $\operatorname{Re}Q\ge\frac1{50\delta}$
+    on the given arcs.
+- id: s2
+  title: One polynomial
+  output: There is a trigonometric polynomial $v$ with $|v|\le1$ and a partial sum of at least the size $\frac14\ln\frac1{50\delta}-1$
+    on the given intervals.
+  after:
+  - s1
+- id: s3
+  title: A sequence for the null set
+  output: Part (a) holds.
+  after:
+  - s2
+- id: s4
+  title: One function
+  output: Part (b) holds.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $Z$ has measure zero
+  used_in:
+  - s3

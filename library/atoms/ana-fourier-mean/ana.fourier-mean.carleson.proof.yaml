@@ -1,0 +1,64 @@
+id: ana.fourier-mean.carleson.proof
+kind: proof
+cluster: ana-fourier-mean
+status: draft
+title: From the largest partial sum to the points
+gist: The bound for the largest partial sum gives convergence almost everywhere for exponents up to two, and larger exponents
+  give smaller spaces.
+body: |-
+  *The idea*
+
+  The whole difficulty lies in the bound for the largest partial sum. Trigonometric polynomials converge trivially, they are dense, and the bound says that a small rest does little harm at most points.
+
+  *The argument*
+
+  *Step 1.* The theorem holds for $1<p\le2$. By [[ana.fourier-mean.largest]] the largest partial sum $S^*u$ of a trigonometric polynomial $u$ satisfies $\lambda(S^*u>t)\le(C_p\|u\|_p/t)^p$ for all $t>0$. This is the assumption of [[ana.fourier-mean.maximal]], whose conclusion is that $S_Nf\to f$ almost everywhere for all $f\in L^p([0,1])$.
+
+  *Step 2.* The theorem holds for $2<p\le\infty$. On an interval of length $1$ we have $\|f\|_2\le\|f\|_p$. So $f\in L^2([0,1])$, and the first step applies with the exponent $2$. $\blacksquare$
+
+  *Remarks*
+
+  The way to the bound is that of M. Lacey and C. Thiele, *A proof of boundedness of the Carleson operator*, Math. Res. Lett. 7 (2000), 361–370, for the exponent $2$. The cut at a frequency that depends on the point is an average of sums over tiles ([[ana.tiles.average]]). The tiles are sorted into trees ([[ana.tiles.sorting]]), and one tree is treated like the Hilbert transform ([[ana.tiles.tree]]). For the exponents below $2$ one more idea is needed, the exceptional set in [[ana.tiles.sets]].
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.fourier-mean.carleson
+requires:
+- atom: ana.fourier-mean.largest
+  capability: apply
+  reason: Bound the largest partial sum of a trigonometric polynomial.
+- atom: ana.fourier-mean.maximal
+  capability: apply
+  reason: Conclude the convergence almost everywhere from the bound.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Exponents up to two
+  output: For $1<p\le2$ and $f\in L^p([0,1])$ we have $S_Nf\to f$ almost everywhere.
+- id: s2
+  title: Larger exponents
+  output: For $2<p\le\infty$ and $f\in L^p([0,1])$ we have $S_Nf\to f$ almost everywhere.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $p>1$
+  used_in:
+  - s1
+- hypothesis: $f\in L^p([0,1])$
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.approach-and-take-the-limit
+  citation: The easy functions are the trigonometric polynomials. They come as close as one likes to every function, and
+    the bound for the largest partial sum carries the convergence over.
+  distance: 1
+  span:
+  - s1

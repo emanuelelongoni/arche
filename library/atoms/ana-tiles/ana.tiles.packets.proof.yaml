@@ -1,0 +1,82 @@
+id: ana.tiles.packets.proof
+kind: proof
+cluster: ana-tiles
+status: draft
+title: Support in frequency, decay in time
+gist: The frequencies of a packet fill less than half of its interval, and a product of two bumps is small where the wider
+  one is.
+body: |-
+  *The idea*
+
+  Orthogonality comes from the frequencies: two functions whose transforms never meet are orthogonal. For tiles with the same frequencies it comes from the distance in time, and a sum over all intervals of one length converges.
+
+  *The argument*
+
+  All numbers $C$ depend only on $\varphi$ and may change from line to line.
+
+  *Step 1.* Part (a) holds. By the rules in [[ana.transform.rules]]
+  $$|\hat\varphi_s(\zeta)|=|I_s|^{1/2}\Bigl|\hat\varphi\bigl(|I_s|(\zeta-c(\omega_{s1}))\bigr)\Bigr|,$$
+  which vanishes for $|\zeta-c(\omega_{s1})|>\frac1{10}|\omega_s|$. The half $\omega_{s1}$ contains all $\zeta$ with $|\zeta-c(\omega_{s1})|<\frac14|\omega_s|$. So $\hat\varphi_s$ lives in $\omega_{s1}$, and by [[ana.transform.plancherel]] $\langle\varphi_s,\varphi_u\rangle=0$ if $\omega_{s1}$ and $\omega_{u1}$ are disjoint. Let $s,u$ belong to an upper tree with the top $t$, and let $|\omega_u|<|\omega_s|$. Both intervals contain $\omega_{t2}$, so $\omega_u\subset\omega_s$, and $\omega_u$ lies in one of the halves of $\omega_s$. As it contains $\omega_{t2}\subseteq\omega_{s2}$, it lies in $\omega_{s2}$. So $\omega_{u1}\cap\omega_{s1}=\varnothing$. If $|\omega_u|=|\omega_s|$, then $\omega_u=\omega_s$, because both contain $\omega_{t2}$.
+
+  *Step 2.* Part (b) holds. As $\varphi$ is a Schwartz function, $|\varphi(y)|\le C(1+|y|)^{-20}$. Put $y=\frac{x-c(I_s)}{|I_s|}$.
+
+  *Step 3.* Part (c) holds. Let $a=\frac{|x-c(I_s)|}{|I_s|}$, $b=\frac{|x-c(I_u)|}{|I_u|}$ and $d=\frac{|c(I_s)-c(I_u)|}{|I_s|}$. As $|I_u|\le|I_s|$, we have $d\le a+b$ and so $1+d\le(1+a)(1+b)$. By (b)
+  $$|\langle\varphi_s,\varphi_u\rangle|\le\frac C{|I_s|^{1/2}|I_u|^{1/2}}\int\frac{dx}{(1+a)^{20}(1+b)^{20}}\le\frac C{|I_s|^{1/2}|I_u|^{1/2}}\,(1+d)^{-10}\int\frac{dx}{(1+b)^2}=C\Bigl(\frac{|I_u|}{|I_s|}\Bigr)^{1/2}(1+d)^{-10}.$$
+  For $x\in I_u$ we have $a\le d+\frac12$, so $1+a\le2(1+d)$. Hence $\int_{I_u}w_{I_s}\ge2^{-10}\frac{|I_u|}{|I_s|}(1+d)^{-10}$, and the claim follows.
+
+  *Step 4.* Part (d) holds. For a tile $s\in S$ let $S(s)$ be the set of all $u\in S$ with $\omega_u=\omega_s$. Their intervals $I_u$ have the length of $I_s$ and are disjoint. By (c)
+  $$\sum_{u\in S(s)}|\langle\varphi_s,\varphi_u\rangle|\le C\sum_{u\in S(s)}\int_{I_u}w_{I_s}\le C.$$
+  For all other $u\in S$ the product is $0$ by (a). Since $2|a_sa_u|\le|a_s|^2+|a_u|^2$ and the products are symmetric in size,
+  $$\Bigl\|\sum a_s\varphi_s\Bigr\|_2^2\le\sum_{s,u}|a_s||a_u||\langle\varphi_s,\varphi_u\rangle|\le\sum_s|a_s|^2\sum_u|\langle\varphi_s,\varphi_u\rangle|\le C\sum|a_s|^2.$$
+  Now let $a_s=\langle f,\varphi_s\rangle$ and $A=\sum|a_s|^2$. Then $A=\langle f,\sum a_s\varphi_s\rangle\le\|f\|_2(CA)^{1/2}$, and so $A\le C\|f\|_2^2$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.tiles.packets
+requires:
+- atom: ana.tiles.tile
+  capability: apply
+  reason: Use the definition of the packets and of an upper tree.
+- atom: ana.transform.rules
+  capability: apply
+  reason: Compute the transform of a function that is shifted, stretched and multiplied by a wave.
+- atom: ana.transform.plancherel
+  capability: apply
+  reason: Functions with disjoint frequencies are orthogonal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Frequencies
+  output: Part (a) holds.
+- id: s2
+  title: Decay
+  output: Part (b) holds.
+- id: s3
+  title: Two packets
+  output: Part (c) holds.
+  after:
+  - s2
+- id: s4
+  title: Whole families
+  output: Part (d) holds.
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $\hat\varphi$ vanishes outside $[-\frac1{10},\frac1{10}]$
+  used_in:
+  - s1
+- hypothesis: $\varphi$ is a Schwartz function
+  used_in:
+  - s2
+- hypothesis: In (c), $|I_u|\le|I_s|$
+  used_in:
+  - s3
+- hypothesis: In (d), $S$ has one frequency interval or is an upper tree
+  used_in:
+  - s4

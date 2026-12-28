@@ -1,0 +1,61 @@
+id: ana.tiles.tile
+kind: definition
+cluster: ana-tiles
+status: draft
+title: Tiles, trees, size and mass
+gist: A function is cut into pieces that live in one interval of time and one interval of frequency, and such pieces are
+  ordered like the notes of a score.
+body: |-
+  *Tiles*
+
+  The *dyadic intervals* are the intervals $[j2^k,(j+1)2^k)$ with integers $j,k$. Two of them are disjoint, or one contains the other. A *tile* is a rectangle $s=I_s\times\omega_s$ of two dyadic intervals with $|I_s|\cdot|\omega_s|=1$. We think of $I_s$ as an interval of time and of $\omega_s$ as an interval of frequencies. Let $\omega_{s1}$ be the left half and $\omega_{s2}$ the right half of $\omega_s$. These are dyadic too. For an interval $J$ let $c(J)$ be its centre. For $a>0$ let $aJ$ be the interval with the same centre and $a$ times the length.
+
+  *Packets*
+
+  Fix once and for all a Schwartz function $\varphi:\mathbb R\to\mathbb C$ for which $\hat\varphi\ge0$ is not the zero function and vanishes outside $[-\frac1{10},\frac1{10}]$. The *packet* of the tile $s$ is
+  $$\varphi_s(x)=|I_s|^{-1/2}\,\varphi\Bigl(\frac{x-c(I_s)}{|I_s|}\Bigr)e^{2\pi i\,c(\omega_{s1})x}.$$
+  It is concentrated near $I_s$, and it oscillates with frequencies from the left half $\omega_{s1}$. The right half serves as a label. For $f,g\in L^2(\mathbb R)$ let $\langle f,g\rangle=\int f\bar g$.
+
+  *Order and trees*
+
+  We write $s\le u$ if $I_s\subseteq I_u$ and $\omega_u\subseteq\omega_s$. Two tiles have a common point if and only if $s\le u$ or $u\le s$. A *tree* is a finite set $T$ of tiles together with a tile $t$, its *top*, with $s\le t$ for all $s\in T$. The top need not belong to $T$. For $s\in T$ the interval $\omega_{t2}$ lies in one of the halves of $\omega_s$. If it lies in $\omega_{s2}$ for all $s\in T$, the tree is called an *upper tree*. If it lies in $\omega_{s1}$ for all $s\in T$, it is a *lower tree*. Every tree is the union of an upper and a lower one with the same top.
+
+  *Size*
+
+  Let $f\in L^2(\mathbb R)$. The *size* of a finite set $S$ of tiles is the smallest number $\sigma\ge0$ with
+  $$\sum_{s\in T}|\langle f,\varphi_s\rangle|^2\le\sigma^2|I_t|\qquad\text{for every upper tree }T\subseteq S\text{ and every top }t\text{ of }T.$$
+  A single tile is an upper tree with itself as the top. So $|\langle f,\varphi_s\rangle|\le\sigma|I_s|^{1/2}$ for $s\in S$.
+
+  *Mass*
+
+  Let $E\subseteq\mathbb R$ be a measurable set of finite measure, and let $\xi:\mathbb R\to\mathbb R$ be measurable. For an interval $\omega$ let $E_\omega=\{x\in E:\xi(x)\in\omega\}$. For an interval $I$ let
+  $$w_I(x)=\frac1{|I|}\Bigl(1+\frac{|x-c(I)|}{|I|}\Bigr)^{-10}.$$
+  Its integral is $\frac29$. The *mass* of a tile is
+  $$m(s)=\sup_{u\ge s}\int_{E_{\omega_u}}w_{I_u}(x)\,dx,$$
+  where $u$ runs through all tiles with $u\ge s$. The mass of a finite set of tiles is the largest mass of its tiles, and $0$ for the empty set. It is always less than $1$.
+
+  *Model sums*
+
+  For a finite set $S$ of tiles, $f,h\in L^2(\mathbb R)$ and $\xi$ as above let
+  $$\Lambda_S(f,h)=\sum_{s\in S}\Bigl|\langle f,\varphi_s\rangle\int_{\{\xi(x)\in\omega_{s2}\}}\varphi_s(x)\,\overline{h(x)}\,dx\Bigr|.$$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.schwartz
+  capability: read
+  reason: Know the Fourier transform and Schwartz functions, from which the packets are made.
+parts:
+- id: tiles
+  title: Tiles
+- id: packets
+  title: Packets
+- id: order-and-trees
+  title: Order and trees
+- id: size
+  title: Size
+- id: mass
+  title: Mass
+- id: model-sums
+  title: Model sums

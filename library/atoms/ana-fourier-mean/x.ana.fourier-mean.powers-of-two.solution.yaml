@@ -1,0 +1,71 @@
+id: x.ana.fourier-mean.powers-of-two.solution
+kind: solution
+cluster: ana-fourier-mean
+status: draft
+title: Compare with the averages
+gist: The partial sum and the average differ by small multiples of the coefficients, and each coefficient is counted with
+  a geometric series.
+body: |-
+  *The answer*
+
+  (a) and (b) follow from a comparison with the averages. (c) For $N_{j+1}\ge qN_j$ the constant $\frac43$ becomes $\frac{q^2}{q^2-1}$. For all positive integers there is no such constant.
+
+  *The argument*
+
+  *Step 1.* We have $\int_0^1|S_Nf-\sigma_Nf|^2=\sum_{|n|\le N}\frac{n^2}{N^2}|\hat f(n)|^2$ for $N\ge1$. The coefficient of $\sigma_Nf$ at $n$ is $(1-\frac{|n|}N)\hat f(n)$ for $|n|\le N$. So that of the difference is $\frac{|n|}N\hat f(n)$. The waves are orthonormal by [[ana.fourier.bessel]].
+
+  *Step 2.* Part (a) holds. Exchange the sums:
+  $$\sum_{k\ge0}\int_0^1|S_{2^k}f-\sigma_{2^k}f|^2=\sum_{n\ne0}|\hat f(n)|^2\sum_{2^k\ge|n|}\frac{n^2}{4^k}.$$
+  The inner sum is a geometric series whose first term is at most $1$, so it is at most $\frac43$. And $\sum|\hat f(n)|^2\le\int_0^1|f|^2$, because $0\le\int_0^1|f-S_Nf|^2=\int_0^1|f|^2-\sum_{|n|\le N}|\hat f(n)|^2$.
+
+  *Step 3.* Part (b) holds. By [[ana.measure.monotone]] and (a) the function $\sum_k|S_{2^k}f-\sigma_{2^k}f|^2$ has a finite integral. So it is finite at almost every $x$, and there $S_{2^k}f(x)-\sigma_{2^k}f(x)\to0$. By [[ana.fourier-pointwise.fejer-lebesgue]] $\sigma_{2^k}f(x)\to f(x)$ at almost every $x$.
+
+  *Step 4.* Part (c) holds. For $N_{j+1}\ge qN_j$ the inner sum is $\sum_{N_j\ge|n|}\frac{n^2}{N_j^2}\le\frac1{1-q^{-2}}$, and the rest is as before. For all positive integers the inner sum is $\sum_{N\ge|n|}\frac{n^2}{N^2}\ge|n|$, because $\sum_{N\ge m}\frac1{N^2}\ge\frac1m$. So it has no bound that is common to all $n$, and the exchange of the sums gives nothing. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+solves: x.ana.fourier-mean.powers-of-two
+requires:
+- atom: ana.fourier.bessel
+  capability: apply
+  reason: The waves are orthonormal.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: A series of nonnegative functions with finite total integral converges almost everywhere.
+- atom: ana.fourier-pointwise.fejer-lebesgue
+  capability: apply
+  reason: The averages converge almost everywhere.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The difference
+  output: $\int_0^1|S_Nf-\sigma_Nf|^2=\sum_{|n|\le N}\frac{n^2}{N^2}|\hat f(n)|^2$.
+- id: s2
+  title: The sum over the powers
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: Almost everywhere
+  output: Part (b) holds.
+  after:
+  - s2
+- id: s4
+  title: Other sequences
+  output: Part (c) holds.
+  after:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.exchange-the-order
+  citation: The sum over the scales of sums over the frequencies becomes, for each frequency, a geometric series over the
+    scales.
+  distance: 1
+  span:
+  - s2

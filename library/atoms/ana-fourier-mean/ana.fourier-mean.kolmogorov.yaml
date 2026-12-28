@@ -1,0 +1,25 @@
+id: ana.fourier-mean.kolmogorov
+kind: statement
+cluster: ana-fourier-mean
+status: draft
+title: A Fourier series that diverges everywhere
+gist: For functions that are only integrable the partial sums can be unbounded at every single point.
+body: |-
+  For a periodic function $f$ with the period $1$ that is integrable over $[0,1]$ let $S_Nf(x)=\sum_{|n|\le N}\hat f(n)e^{2\pi inx}$.
+
+  (Kolmogorov 1923, 1926) There is a function $f$ with the period $1$, integrable over $[0,1]$, for which the numbers $S_Nf(x)$, $N\ge0$, are not bounded for any real $x$. So the Fourier series of $f$ converges at no point.
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the partial sums of a Fourier series.
+relations:
+- relation: contrasts-with
+  target: ana.fourier-mean.carleson
+  reason: For every exponent larger than one the series converges almost everywhere.
+- relation: contrasts-with
+  target: ana.fourier-pointwise.fejer-lebesgue
+  reason: The averages of the same partial sums converge almost everywhere.

@@ -1,0 +1,23 @@
+id: ana.tiles.mass
+kind: statement
+cluster: ana-tiles
+status: draft
+title: Heavy tiles lie under few tops
+gist: The tiles whose mass is within a factor four of the largest can be collected into trees whose tops have a small total
+  length.
+body: |-
+  There is an absolute number $C$ with the following property. Let $E\subseteq\mathbb R$ be measurable with finite measure and $\xi:\mathbb R\to\mathbb R$ measurable. Let $S$ be a finite set of tiles with a mass of at most $m>0$, in the sense of [[ana.tiles.tile]]. Then $S=S'\cup S''$, where the mass of $S'$ is at most $\frac m4$, and $S''$ is the union of finitely many trees whose tops $t$ satisfy
+  $$\sum_t|I_t|\le\frac Cm|E|.$$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.tiles.tile
+  capability: read
+  reason: Know the mass of a tile and the order of the tiles.
+relations:
+- relation: contrasts-with
+  target: ana.tiles.size
+  reason: There the tiles are collected by the size of a function on them, and orthogonality takes the place of disjoint
+    sets.

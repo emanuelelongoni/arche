@@ -1,0 +1,117 @@
+id: ana.tiles.small-size.proof
+kind: proof
+cluster: ana-tiles
+status: draft
+title: Taking away the peaks
+gist: On the places where the set is dense the function is replaced by its mean. The difference has mean zero there, and
+  the packets of the tree hardly feel it.
+body: |-
+  *The idea*
+
+  If $|f|\le\alpha$ everywhere, the claim would follow from the orthogonality in the tree. In general $f$ is large on a small set. Cover this set by intervals $J$ on which $F$ has the density about $\alpha$, and replace $f$ there by its mean, measured against the common wave of the tree. A packet that is longer than $J$ does not notice the difference. No tile of $S$ lies inside of $J$, so the short packets are outside.
+
+  *The argument*
+
+  Numbers $C$ depend only on $\varphi$. Let $T\subseteq S$ be a nonempty upper tree with the top $t$. We must show $\sum_{s\in T}|\langle f,\varphi_s\rangle|^2\le C\alpha^2|I_t|$.
+
+  *Step 1.* If an interval $I$ contains a point $p$ with $M1_F(p)\le\alpha$, then $|F\cap I|\le2\alpha|I|$ and $\int_Fw_I\le C\alpha$. For every $r>|I|$ the interval $I$ lies in $(p-r,p+r)$, so $|F\cap I|\le2r\alpha$. Let $r\to|I|$. In the same way the points of $F$ at a distance less than $2^k|I|$ from $c(I)$ have at most the measure $2\alpha(2^k+1)|I|$. Where the distance is at least $2^{k-1}|I|$, we have $w_I\le|I|^{-1}2^{-10(k-1)}$. Sum over $k\ge1$, and use $w_I\le\frac1{|I|}$ for the points with a distance less than $|I|$.
+
+  *Step 2.* Let $f_2$ be $f$ outside of $3I_t$ and $0$ on $3I_t$. Then $\sum_{s\in T}|\langle f_2,\varphi_s\rangle|^2\le C\alpha^2|I_t|$. For $s\in T$ and $x\notin3I_t$ we have $|x-c(I_s)|\ge|I_t|$. By part (b) of [[ana.tiles.packets]] and the first step
+  $$|\langle f_2,\varphi_s\rangle|\le C|I_s|^{1/2}\Bigl(\frac{|I_s|}{|I_t|}\Bigr)^{10}\int_Fw_{I_s}\le C\alpha|I_s|^{1/2}\Bigl(\frac{|I_s|}{|I_t|}\Bigr)^{10}.$$
+  For each length $\ell\le|I_t|$ there are at most $|I_t|/\ell$ tiles in $T$ with $|I_s|=\ell$. So the sum of the squares is at most $C\alpha^2\sum_\ell|I_t|(\ell/|I_t|)^{20}$.
+
+  *Step 3.* Let $f_1=f-f_2$ and $F_1=F\cap3I_t$. Let $\mathcal J$ be the set of the maximal dyadic intervals $J$ with $|F_1\cap J|>4\alpha|J|$. They are disjoint, $|F_1\cap J|\le8\alpha|J|$, and $\sum_{J}|J|\le|I_t|$. Almost everywhere outside of them $|f_1|\le4\alpha$. For each $s\in T$ and $J\in\mathcal J$ either $I_s\cap J=\varnothing$, or $J\subset I_s$ and $J\ne I_s$. Since $F_1$ has finite measure, long intervals do not have the property, so maximal ones exist. The interval of twice the length that contains $J$ does not have it, so $|F_1\cap J|\le8\alpha|J|$. The interval $I_t$ contains some $I_s$ and so a point $p$ as in the first step. For all $x\in3I_t$ we have $|x-p|<2|I_t|$, so $|F_1|\le4\alpha|I_t|$ and $\sum|J|\le\frac{|F_1|}{4\alpha}\le|I_t|$. Let $x$ lie in no $J$. Then all dyadic intervals $I$ around $x$ satisfy $|F_1\cap I|\le4\alpha|I|$. By [[ana.lebesgue.differentiation]] for almost every such $x\in F_1$ the density of $F_1$ in them tends to $1$, so $1\le4\alpha$. Therefore $|f_1(x)|\le4\alpha$ almost everywhere outside. Finally, if $I_s\subseteq J$, then $J$ would contain a point $p$ as in the first step, and $|F\cap J|\le2\alpha|J|$, a contradiction.
+
+  *Step 4.* Choose $\zeta_0\in\omega_{t2}$, and write $e(x)=e^{2\pi i\zeta_0x}$. Let $g=f_1$ outside of all $J$, and $g=\gamma_Je$ on $J\in\mathcal J$ with $\gamma_J=\frac1{|J|}\int_Jf_1\bar e$. Then $\sum_{s\in T}|\langle g,\varphi_s\rangle|^2\le C\alpha^2|I_t|$. By the third step $|g|\le8\alpha$ almost everywhere, and $g=0$ outside of $3I_t$ and the $J$, which have together at most the length $4|I_t|$. So $\|g\|_2^2\le256\,\alpha^2|I_t|$. Now use part (d) of [[ana.tiles.packets]].
+
+  *Step 5.* For $J\in\mathcal J$ let $b_J=f_1-g$ on $J$ and $0$ elsewhere. Then
+  $$\sum_{s\in T}|I_s|^{1/2}\,|\langle b_J,\varphi_s\rangle|\le C\alpha|J|.$$
+  We have $\int b_J\bar e=0$ and $\int|b_J|\le2|F_1\cap J|\le16\alpha|J|$. Let first $|I_s|\ge|J|$, and let $\chi_s=\bar e\varphi_s$. Its frequencies are at most $|\omega_s|=\frac1{|I_s|}$ away from $0$, and so
+  $$|\chi_s'(x)|\le C|I_s|^{-3/2}\Bigl(1+\frac{|x-c(I_s)|}{|I_s|}\Bigr)^{-2}.$$
+  As $\langle b_J,\varphi_s\rangle=\int b_J\bar e\,\bigl(\overline{\chi_s}-\overline{\chi_s(c(J))}\bigr)$, it is at most $\int|b_J|$ times $|J|$ times the largest value of $|\chi_s'|$ on $J$. So
+  $$|I_s|^{1/2}|\langle b_J,\varphi_s\rangle|\le C\alpha|J|\,\frac{|J|}{|I_s|}\Bigl(1+\frac{\operatorname{dist}(I_s,J)}{|I_s|}\Bigr)^{-2}.$$
+  The sum over the tiles of one length $\ell$ is at most $C\alpha|J|\frac{|J|}\ell$, and the sum over all $\ell\ge|J|$ at most $C\alpha|J|$.
+
+  Now let $|I_s|<|J|$. By the third step $I_s\cap J=\varnothing$. Since $|b_J|\le1_F+8\alpha$, the first step gives $\int|b_J|w_{I_s}\le C\alpha$. So by part (b) of [[ana.tiles.packets]]
+  $$|I_s|^{1/2}|\langle b_J,\varphi_s\rangle|\le C\alpha|I_s|\Bigl(1+\frac{\operatorname{dist}(I_s,J)}{|I_s|}\Bigr)^{-10}.$$
+  The sum over the tiles of one length $\ell$ is at most $C\alpha\ell$, and the sum over all $\ell<|J|$ at most $C\alpha|J|$.
+
+  *Step 6.* Let $b=f_1-g=\sum_Jb_J$. Then $\sum_{s\in T}|\langle b,\varphi_s\rangle|^2\le C\alpha^2|I_t|$, and the theorem follows. As $|b|\le1_F+8\alpha$, the first step and part (b) of [[ana.tiles.packets]] give $|\langle b,\varphi_s\rangle|\le C\alpha|I_s|^{1/2}$. So by the fifth and the third step
+  $$\sum_{s\in T}|\langle b,\varphi_s\rangle|^2\le C\alpha\sum_{s\in T}|I_s|^{1/2}\sum_J|\langle b_J,\varphi_s\rangle|\le C\alpha\sum_JC\alpha|J|\le C\alpha^2|I_t|.$$
+  Since $f=f_2+g+b$, the second, the fourth and this step give the bound for $f$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.tiles.small-size
+requires:
+- atom: ana.tiles.packets
+  capability: apply
+  reason: Use the decay of the packets and the orthogonality in an upper tree.
+- atom: ana.lebesgue.maximal
+  capability: read
+  reason: Know that the maximal function bounds the density of the set in all intervals around a point.
+- atom: ana.lebesgue.differentiation
+  capability: apply
+  reason: Outside of the chosen intervals the function is small almost everywhere.
+relations:
+- relation: illuminates
+  target: ana.sobolev.calderon-zygmund
+  reason: The same decomposition is used, with the mean taken against the wave of the tree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Density near a good point
+  output: If $I$ contains $p$ with $M1_F(p)\le\alpha$, then $|F\cap I|\le2\alpha|I|$ and $\int_Fw_I\le C\alpha$.
+- id: s2
+  title: The far part
+  output: The part of $f$ outside of $3I_t$ contributes at most $C\alpha^2|I_t|$.
+  after:
+  - s1
+- id: s3
+  title: The dense intervals
+  output: The maximal dyadic $J$ with $|F_1\cap J|>4\alpha|J|$ have at most the total length $|I_t|$ and contain no $I_s$,
+    and outside of them $|f_1|\le4\alpha$ almost everywhere.
+  after:
+  - s1
+- id: s4
+  title: The good part
+  output: The function $g$ contributes at most $C\alpha^2|I_t|$.
+  after:
+  - s3
+- id: s5
+  title: One dense interval
+  output: $\sum_{s\in T}|I_s|^{1/2}|\langle b_J,\varphi_s\rangle|\le C\alpha|J|$.
+  after:
+  - s1
+  - s3
+- id: s6
+  title: The bad part
+  output: The function $b$ contributes at most $C\alpha^2|I_t|$, and so does $f$.
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+hypotheses:
+- hypothesis: $|f|\le1$ on $F$ and $f=0$ outside
+  used_in:
+  - s2
+  - s3
+  - s5
+  - s6
+- hypothesis: Each $I_s$ contains a point $p$ with $M1_F(p)\le\alpha$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+  - s6
+- hypothesis: $F$ has finite measure
+  used_in:
+  - s3

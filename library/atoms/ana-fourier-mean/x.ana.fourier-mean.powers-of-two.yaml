@@ -1,0 +1,34 @@
+id: x.ana.fourier-mean.powers-of-two
+kind: problem
+cluster: ana-fourier-mean
+status: draft
+title: Looking only at the partial sums of order $2^k$
+gist: Show with elementary means that a sparse sequence of partial sums converges almost everywhere for every square integrable
+  function.
+body: |-
+  Let $f:\mathbb R\to\mathbb C$ have the period $1$ and an integrable square, let $S_Nf(x)=\sum_{|n|\le N}\hat f(n)e^{2\pi inx}$ and $\sigma_Nf=\frac1N(S_0f+\cdots+S_{N-1}f)$.
+
+  (a) Show that $\sum_{k\ge0}\int_0^1|S_{2^k}f-\sigma_{2^k}f|^2\le\frac43\int_0^1|f|^2$.
+
+  (b) Conclude without the theorem of Carleson that $S_{2^k}f(x)\to f(x)$ for $k\to\infty$ at almost every $x$.
+
+  (c) Let $q>1$. Show that the powers of $2$ can be replaced by every sequence of positive integers with $N_{j+1}\ge qN_j$ for all $j$. Where does the argument break down for the sequence of all positive integers?
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier-pointwise.fejer-lebesgue
+  capability: read
+  reason: Know what the averages of the partial sums do at almost every point.
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the partial sums and their averages.
+exercises:
+- atom: ana.fourier-pointwise.fejer-lebesgue
+  capability: apply
+- atom: ana.fourier-mean.carleson
+  capability: explain
+cue: hinted
+difficulty:
+- idea

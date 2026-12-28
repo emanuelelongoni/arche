@@ -1,0 +1,58 @@
+id: ana.tiles.sorting.proof
+kind: proof
+cluster: ana-tiles
+status: draft
+title: Taking away the heavy and the large tiles in turn
+gist: At each level first the heavy tiles are removed and then the large trees, and both leave tops of the same total length.
+body: |-
+  *The idea*
+
+  The two lemmas on heavy tiles and on large trees each remove trees and improve one quantity. Apply them in turn, with bounds that are chosen so that both cost the same.
+
+  *The argument*
+
+  *Step 1.* For a large number $N$ the size of $S$ is at most $2^N\|f\|_2$ and the mass at most $4^N|E|$. Both are finite, and $\|f\|_2$ and $|E|$ are positive.
+
+  *Step 2.* Let $R\subseteq S$ have a size of at most $2^n\|f\|_2$ and a mass of at most $4^n|E|$. Then $R$ is the disjoint union of $S_n$ and $R'$, where $S_n$ satisfies (a) and (b), and $R'$ has a size of at most $2^{n-1}\|f\|_2$ and a mass of at most $4^{n-1}|E|$. By [[ana.tiles.mass]] with $m=4^n|E|$ we can remove trees whose tops have at most the total length $C4^{-n}$, so that the rest has at most the mass $4^{n-1}|E|$. By [[ana.tiles.size]] with $\sigma=2^n\|f\|_2$ we can remove trees from this rest whose tops again have at most the total length $C4^{-n}$, so that a set $R'$ with size at most $2^{n-1}\|f\|_2$ is left. Its mass has not grown. Size and mass of a subset are at most those of the set. This gives (a) for the set $S_n$ of all removed tiles. A tree without some of its tiles is a tree with the same top. So one may take disjoint sets.
+
+  *Step 3.* The claim holds. Begin with $R=S$ and $n=N$, and repeat the second step for $n=N-1,N-2,\ldots$ If $\langle f,\varphi_s\rangle\ne0$, then a set that contains $s$ has at least the size $|\langle f,\varphi_s\rangle||I_s|^{-1/2}>0$. So $s$ is removed at some time. As $S$ is finite, after finitely many steps only tiles with $\langle f,\varphi_s\rangle=0$ are left. Stop there. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.tiles.sorting
+requires:
+- atom: ana.tiles.mass
+  capability: apply
+  reason: Remove the heavy tiles of one level.
+- atom: ana.tiles.size
+  capability: apply
+  reason: Remove the large trees of one level.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The first level
+  output: For some $N$ the size of $S$ is at most $2^N\|f\|_2$ and the mass at most $4^N|E|$.
+- id: s2
+  title: One level
+  output: A set that satisfies the bounds for $n$ consists of a part $S_n$ with (a) and (b) and a part that satisfies the
+    bounds for $n-1$.
+- id: s3
+  title: All levels
+  output: After finitely many steps only tiles are left on which the coefficient vanishes.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $\|f\|_2>0$ and $0<|E|<\infty$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $S$ is finite
+  used_in:
+  - s1
+  - s3

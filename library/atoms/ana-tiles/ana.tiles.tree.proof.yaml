@@ -1,0 +1,138 @@
+id: ana.tiles.tree.proof
+kind: proof
+cluster: ana-tiles
+status: draft
+title: A partition that follows the tree
+gist: The line is cut into intervals that are as long as the tree allows. On each of them the short tiles are far away,
+  and the long ones are active only on a small set.
+body: |-
+  *The idea*
+
+  All tiles of the tree have frequencies near one point, the frequency of the top. Seen from there the tree is a sum over scales, as for the Hilbert transform. Cut the line into intervals $J$ that are just too short to contain a tile of the tree nearby. Short tiles are then far from $J$, and their packets are small there. Long tiles are nearly constant on $J$ apart from the common wave, and they are switched on only where $\xi$ is near the top frequency. The mass says that this set is small.
+
+  *The argument*
+
+  Numbers $C$ depend only on $\varphi$. Write $a_s=\langle f,\varphi_s\rangle$, and $E_\omega=\{x\in E:\xi(x)\in\omega\}$. For $s\in T$ let $\varepsilon_s$ be a number with $|\varepsilon_s|=1$ for which $\varepsilon_sa_s\int_{E_{\omega_{s2}}}\varphi_s\bar h\ge0$. For one scale all tiles of $T$ have the same interval $\omega_s$, the one that contains $\omega_t$, and so different intervals $I_s$.
+
+  *Step 1.* For one tile $s\in T$ and an interval $J$
+  $$|a_s|\int_{J\cap E_{\omega_{s2}}}|\varphi_s|\le C\sigma m|I_s|\Bigl(1+\frac{\operatorname{dist}(I_s,J)}{|I_s|}\Bigr)^{-10}.$$
+  We have $|a_s|\le\sigma|I_s|^{1/2}$. By part (b) of [[ana.tiles.packets]] $|\varphi_s|\le C|I_s|^{1/2}w_{I_s}$ times the last factor on $J$. And $\int_{E_{\omega_s}}w_{I_s}\le m(s)\le m$.
+
+  *Step 2.* It is enough to prove the claim for the tree $T'$ of all $s\in T$ with $|I_s|<|I_t|$. If $s\in T$ and $|I_s|=|I_t|$, then $I_s=I_t$, and $\omega_s=\omega_t$. So at most one tile is left out, and by the first step with $J=\mathbb R$ it contributes at most $C\sigma m|I_t|$. If $T'$ is empty, nothing is left to prove. Otherwise let $\mathcal J$ be the set of the maximal dyadic intervals $J$ for which $3J$ contains no $I_s$ with $s\in T'$. For each point the short intervals around it have this property and the long ones do not. So $\mathcal J$ is a partition of the line. The sum for $T'$ is at most
+  $$\sum_{J\in\mathcal J}\ \sum_{|I_s|\le2|J|}|a_s|\int_{J\cap E_{\omega_{s2}}}|\varphi_s|\;+\;\sum_{J\in\mathcal J}\int_J\Bigl|\sum_{|I_s|>2|J|}\varepsilon_sa_s1_{E_{\omega_{s2}}}\varphi_s\Bigr|,$$
+  with sums over $s\in T'$.
+
+  *Step 3.* If $J\in\mathcal J$ is not contained in $3I_t$ and $D=\operatorname{dist}(J,I_t)$, then $D\ge|I_t|$ and $\frac D6\le|J|\le D$. No $s\in T'$ has $|I_s|>2|J|$. If $|J|\le|I_t|$, then $J\cap3I_t=\varnothing$ and $D\ge|I_t|\ge|J|$. If $|J|>|I_t|$, then $3J$ does not contain $I_t$, because it would contain some $I_s$. So $3J\cap I_t=\varnothing$ and $D\ge|J|>|I_t|$. Let $J'$ be the dyadic interval of twice the length that contains $J$. By the choice of $J$ some $I_s\subseteq I_t$ lies in $3J'$. So $D\le6|J|$. In particular $|J|\ge\frac16|I_t|$. Both lengths are powers of $2$, so $|J|\ge\frac14|I_t|$, while $|I_s|\le\frac12|I_t|$ for $s\in T'$.
+
+  *Step 4.* The first sum in the second step is at most $C\sigma m|I_t|$. First let $J\subseteq3I_t$. For a scale $\ell\le|J|$ the $I_s$ of the length $\ell$ do not meet $3J$, since they are not contained in it. So their distance from $J$ is at least $|J|$. By the first step they contribute at most $C\sigma m\,\ell\,(\ell/|J|)^{8}$, because $\sum(1+\operatorname{dist}/\ell)^{-10}$ over disjoint intervals of length $\ell$ with distances at least $|J|$ is at most $C(\ell/|J|)^8$. For $\ell=2|J|$ they contribute at most $C\sigma m\ell$. The sum over all $\ell\le2|J|$ is at most $C\sigma m|J|$, and the lengths of the disjoint $J\subseteq3I_t$ have at most the sum $3|I_t|$.
+
+  Now let $J\not\subseteq3I_t$, and let $2^i|I_t|\le D<2^{i+1}|I_t|$. For $\ell=2^{-j}|I_t|$ there are at most $2^j$ tiles, and each has at least the distance $D$ from $J$. So they contribute at most $C\sigma m|I_t|2^{-10(i+j)}$, and all $j$ together at most $C\sigma m|I_t|2^{-10i}$. By the third step the $J$ with this $i$ have at least the length $\frac162^i|I_t|$, are disjoint, and lie within the distance $4\cdot2^i|I_t|$ from $I_t$. So there are at most $C$ of them, and the sum over $i\ge0$ converges.
+
+  *Step 5.* Let $J\in\mathcal J$, $J\subseteq3I_t$, and let $G_J$ be the set of all $x\in J$ that lie in $E_{\omega_{s2}}$ for some $s\in T'$ with $|I_s|>2|J|$. Then $|G_J|\le Cm|J|$. Let there be such an $s$. Then $4|J|\le|I_s|\le|I_t|$. By the choice of $J$ there is $u\in T'$ with $I_u\subseteq3J'$, where $J'$ is as in the third step. So $|I_u|\le6|J|$, and as this is a power of $2$ times $|J|$, $|I_u|\le4|J|$. Let $I$ be the dyadic interval of the length $4|J|$ that contains $I_u$, and $\omega$ the one of the length $\frac1{4|J|}\ge|\omega_t|$ that contains $\omega_t$. The tile $v=I\times\omega$ satisfies $v\ge u$. So $\int_{E_\omega}w_I\le m(u)\le m$. The interval $I$ has its centre at most $C|J|$ away from $J$, so $w_I\ge\frac1{C|J|}$ on $J$. Hence $|J\cap E_\omega|\le Cm|J|$. All $s\in T'$ with $|I_s|\ge4|J|$ have $\omega_t\subseteq\omega_s$ and $|\omega_s|\le|\omega|$, so $\omega_s\subseteq\omega$. Therefore $G_J\subseteq J\cap E_\omega$.
+
+  *Step 6.* The part of the second sum in the second step that belongs to the lower tree in $T'$ is at most $C\sigma m|I_t|$. Let $s,u$ be in the lower tree and $|\omega_u|<|\omega_s|$. Then $\omega_u$ contains $\omega_{t2}\subseteq\omega_{s1}$, so $\omega_u\subseteq\omega_{s1}$ and $\omega_{u2}\cap\omega_{s2}=\varnothing$. So for each $x$ only one scale has $\xi(x)\in\omega_{s2}$. By (b) of [[ana.tiles.packets]] the tiles of this scale give at most
+  $$\sum_s\sigma|I_s|^{1/2}|\varphi_s(x)|\le C\sigma.$$
+  By the fifth step the integral over $J\subseteq3I_t$ is at most $C\sigma|G_J|\le C\sigma m|J|$. By the third step no other $J$ occur.
+
+  *Step 7.* Let $T''$ be the upper tree in $T'$, $g=\sum_{s\in T''}\varepsilon_sa_s\varphi_s$, and $Mg$ its maximal function as in [[ana.lebesgue.maximal]]. For $J\in\mathcal J$ and $x\in J$
+  $$\Bigl|\sum_{s\in T'',\,|I_s|>2|J|}\varepsilon_sa_s1_{E_{\omega_{s2}}}(x)\,\varphi_s(x)\Bigr|\le C\bigl(\sigma+\inf_JMg\bigr).$$
+  If $|\omega_u|<|\omega_s|$ for $s,u\in T''$, then $\omega_u\subseteq\omega_{s2}$, as in the proof of part (a) of [[ana.tiles.packets]]. So the sets $\omega_{s2}$ are nested, and the scales with $\xi(x)\in\omega_{s2}$ are those with $|\omega_s|$ at least some bound. So the sum is a sum over all $s\in T''$ with $\rho_1\le|\omega_s|<\rho_2$, where $\rho_1\le\rho_2=\frac1{2|J|}$ are powers of $2$, or it is $0$.
+
+  Choose a point $\zeta_0\in\omega_{t2}$ and a Schwartz function $k$ for which $\hat k$ is $1$ on $[-0.11,0.11]$ and vanishes outside $[-0.15,0.15]$. For a power $\rho$ of $2$ let $k_\rho(x)=e^{2\pi i\zeta_0x}\rho\,k(\rho x)$. Its transform is $\hat k\bigl(\frac{\zeta-\zeta_0}\rho\bigr)$. Let $s\in T''$ and let $\hat\varphi_s(\zeta)\ne0$. As $\zeta_0\in\omega_{s2}$ and $|\zeta-c(\omega_{s1})|\le\frac1{10}|\omega_s|$, we have
+  $$0.15\,|\omega_s|\le\zeta_0-\zeta\le0.85\,|\omega_s|.$$
+  So $\varphi_s-k_\rho*\varphi_s=\varphi_s$ if $|\omega_s|\ge\rho$, and $\varphi_s-k_\rho*\varphi_s=0$ if $|\omega_s|\le\frac\rho8$. For the two scales between, $|\omega_s|=\frac\rho2$ and $\frac\rho4$, we have $|k_\rho*\varphi_s(x)|\le C|I_s|^{1/2}w_{I_s}(x)$, because $k_\rho$ is a bump of the width $\frac1\rho$ and height $\rho$. So these tiles contribute at most $C\sigma$ at each point. It follows that
+  $$\Bigl|\sum_{|\omega_s|\ge\rho}\varepsilon_sa_s\varphi_s(x)-\bigl(g-k_\rho*g\bigr)(x)\Bigr|\le C\sigma.$$
+  Take the difference for $\rho=\rho_1$ and $\rho=\rho_2$. It remains to bound $k_\rho*g$ for $\frac1\rho\ge2|J|$. For $x,z\in J$ and all $y$ we have $1+\rho|z-y|\le2(1+\rho|x-y|)$, so
+  $$|k_\rho*g(x)|\le C\int|g(y)|\frac{\rho\,dy}{(1+\rho|x-y|)^2}\le C\int|g(y)|\frac{\rho\,dy}{(1+\rho|z-y|)^2}\le C\,Mg(z).$$
+  For the last step cut the line into the rings $2^{i-1}\le\rho|z-y|<2^i$ and the middle part.
+
+  *Step 8.* The part of the second sum that belongs to the upper tree is at most $C\sigma m|I_t|$, which completes the proof. By the fifth and the seventh step the integral over $J\subseteq3I_t$ is at most
+  $$|G_J|\,C\bigl(\sigma+\inf_JMg\bigr)\le Cm\Bigl(\sigma|J|+\int_JMg\Bigr).$$
+  The sum over these $J$ is at most $Cm\bigl(\sigma|I_t|+|3I_t|^{1/2}\|Mg\|_2\bigr)$. By part (b) of [[ana.sobolev.marcinkiewicz]] $\|Mg\|_2\le C\|g\|_2$. By part (d) of [[ana.tiles.packets]] and the definition of the size $\|g\|_2^2\le C\sum_{s\in T''}|a_s|^2\le C\sigma^2|I_t|$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.tiles.tree
+requires:
+- atom: ana.tiles.packets
+  capability: apply
+  reason: Use the decay of the packets and that an upper tree behaves like an orthonormal family.
+- atom: ana.lebesgue.maximal
+  capability: read
+  reason: Know the maximal function, which bounds all averages at once.
+- atom: ana.sobolev.marcinkiewicz
+  capability: apply
+  reason: The maximal function is bounded in the mean square.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One tile
+  output: For $s\in T$ and an interval $J$ we have $|a_s|\int_{J\cap E_{\omega_{s2}}}|\varphi_s|\le C\sigma m|I_s|(1+\operatorname{dist}(I_s,J)/|I_s|)^{-10}$.
+- id: s2
+  title: The partition
+  output: It is enough to consider the tiles with $|I_s|<|I_t|$, and their sum is at most a sum over short tiles and one
+    over long tiles for the intervals $J$ of a partition of the line.
+  after:
+  - s1
+- id: s3
+  title: Intervals far from the top
+  output: If $J\not\subseteq3I_t$ and $D=\operatorname{dist}(J,I_t)$, then $D\ge|I_t|$, $\frac D6\le|J|\le D$, and no long
+    tiles occur for $J$.
+  after:
+  - s2
+- id: s4
+  title: Short tiles
+  output: The sum over the short tiles is at most $C\sigma m|I_t|$.
+  after:
+  - s1
+  - s3
+- id: s5
+  title: Long tiles are rarely active
+  output: The points of $J\subseteq3I_t$ at which some long tile is active form a set of the measure at most $Cm|J|$.
+  after:
+  - s2
+- id: s6
+  title: The lower tree
+  output: The long tiles of the lower tree contribute at most $C\sigma m|I_t|$.
+  after:
+  - s3
+  - s5
+- id: s7
+  title: Partial sums over scales
+  output: On $J$ the sum over the active long tiles of the upper tree is at most $C(\sigma+\inf_JMg)$.
+  after:
+  - s2
+- id: s8
+  title: The upper tree
+  output: The long tiles of the upper tree contribute at most $C\sigma m|I_t|$.
+  after:
+  - s3
+  - s5
+  - s7
+hypotheses:
+- hypothesis: $T$ is a tree with the top $t$
+  used_in:
+  - s2
+  - s3
+  - s5
+  - s6
+  - s7
+- hypothesis: The size is at most $\sigma$
+  used_in:
+  - s1
+  - s6
+  - s7
+  - s8
+- hypothesis: The mass is at most $m$
+  used_in:
+  - s1
+  - s5
+- hypothesis: $|h|\le1$ on $E$ and $h=0$ outside
+  used_in:
+  - s1
+  - s2

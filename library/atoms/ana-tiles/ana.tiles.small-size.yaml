@@ -1,0 +1,23 @@
+id: ana.tiles.small-size
+kind: statement
+cluster: ana-tiles
+status: draft
+title: Size is controlled by averages
+gist: If a function lives on a set that is thin near every tile, then its size on the tiles is as small as the density of
+  the set.
+body: There is a number $C$ that depends only on $\varphi$ with the following property. Let $F\subseteq\mathbb R$ be measurable
+  with finite measure, let $f$ be measurable with $|f|\le1$ on $F$ and $f=0$ outside of $F$, and let $M1_F$ be the maximal
+  function of the function that is $1$ on $F$ and $0$ elsewhere, as in [[ana.lebesgue.maximal]]. Let $\alpha>0$, and let
+  $S$ be a finite set of tiles such that each $I_s$ with $s\in S$ contains a point $p$ with $M1_F(p)\le\alpha$. Then the
+  size of $S$ with respect to $f$ is at most $C\alpha$.
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.tiles.tile
+  capability: read
+  reason: Know the size of a set of tiles.
+- atom: ana.lebesgue.maximal
+  capability: read
+  reason: Know the maximal function.

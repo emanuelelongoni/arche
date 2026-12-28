@@ -1,0 +1,78 @@
+id: ana.fourier-mean.largest.proof
+kind: proof
+cluster: ana-fourier-mean
+status: draft
+title: A periodic function under a wide tent
+gist: A trigonometric polynomial times a very wide bump is a function on the line, whose cuts between the whole frequencies
+  are the partial sums times the bump.
+body: |-
+  *The idea*
+
+  The bound is known on the line. A periodic function does not belong to the line, but it does after multiplication with a wide bump. If the frequencies of the bump are tiny, each whole frequency becomes a tiny interval, and a cut between two whole numbers cuts between two of these intervals.
+
+  *The argument*
+
+  *Step 1.* There is a Schwartz function $\psi$ whose transform vanishes outside $[-\frac1{10},\frac1{10}]$ and with $|\psi(x)|\ge1$ for $|x|\le1$. Let $\varphi$ be the function in [[ana.tiles.tile]]. By the inversion formula [[ana.transform.inversion]] $\varphi(x)=\int\hat\varphi(\zeta)e^{2\pi ix\zeta}d\zeta$ with $\hat\varphi\ge0$. For $|x|\le1$ and $|\zeta|\le\frac1{10}$ the real part of $e^{2\pi ix\zeta}$ is at least $\cos\frac\pi5>0$. So $|\varphi(x)|\ge\cos\frac\pi5\int\hat\varphi>0$. Let $\psi$ be a multiple of $\varphi$.
+
+  *Step 2.* Let $u=\sum_{|n|\le d}c_ne_n$ be a trigonometric polynomial, $e_n(x)=e^{2\pi inx}$, let $R\ge1$ be an integer and $g(x)=u(x)\psi(\frac xR)$. For each integer $m$ and with the cut $P_a$ of [[ana.tiles.line]]
+  $$P_{m-\frac12}\,g(x)=\psi\Bigl(\frac xR\Bigr)\sum_{n<m}c_ne_n(x).$$
+  By [[ana.transform.rules]] the transform of $e_n(x)\psi(\frac xR)$ is $R\,\hat\psi(R(\zeta-n))$. It vanishes for $|\zeta-n|>\frac1{10R}$. So the cut at $m-\frac12$ keeps the terms with $n<m$ and removes the others.
+
+  *Step 3.* The bound holds for trigonometric polynomials $u$. Let $V(x)=\max_m|\sum_{n<m}c_ne_n(x)|$. Since $|S_Nu|\le|\sum_{n<N+1}c_ne_n|+|\sum_{n<-N}c_ne_n|$, we have $S^*u\le2V$. The function $V$ has the period $1$. By the first and second step $\sup_{a\in\mathbb Q}|P_ag|\ge V$ on $[-R,R]$. So [[ana.tiles.line]] gives
+  $$2R\,\lambda(V>t)\le\Bigl(\frac{C\|g\|_p}t\Bigr)^p.$$
+  As $\psi$ is a Schwartz function, $|\psi(y)|\le C(1+|y|)^{-2}$. So
+  $$\|g\|_p^p\le\|u\|_p^p\sum_{k\in\mathbb Z}\max_{k\le x\le k+1}\bigl|\psi\bigl(\tfrac xR\bigr)\bigr|^p\le C\|u\|_p^p\sum_{k\in\mathbb Z}\Bigl(1+\frac{|k|}R\Bigr)^{-2p}\le CR\,\|u\|_p^p.$$
+  The factor $R$ cancels, and $\lambda(S^*u>t)\le\lambda(V>\frac t2)\le(C\|u\|_p/t)^p$.
+
+  *Step 4.* The bound holds for all $f\in L^p([0,1])$. This is the first statement of [[ana.fourier-mean.maximal]]. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.fourier-mean.largest
+requires:
+- atom: ana.tiles.line
+  capability: apply
+  reason: Bound the largest cut of the function on the line.
+- atom: ana.transform.rules
+  capability: apply
+  reason: Compute the frequencies of a wave times a wide bump.
+- atom: ana.transform.inversion
+  capability: apply
+  reason: Show that the bump is not zero near the origin.
+- atom: ana.fourier-mean.maximal
+  capability: apply
+  reason: Pass from trigonometric polynomials to all functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The bump
+  output: There is a Schwartz function $\psi$ whose transform vanishes outside $[-\frac1{10},\frac1{10}]$ and with $|\psi|\ge1$
+    on $[-1,1]$.
+- id: s2
+  title: Cuts between whole frequencies
+  output: $P_{m-1/2}\,g(x)=\psi(\frac xR)\sum_{n<m}c_ne_n(x)$ for $g(x)=u(x)\psi(\frac xR)$.
+  after:
+  - s1
+- id: s3
+  title: Trigonometric polynomials
+  output: $\lambda(S^*u>t)\le(C\|u\|_p/t)^p$ for trigonometric polynomials $u$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: All functions
+  output: $\lambda(S^*f>t)\le(C_p\|f\|_p/t)^p$ for $f\in L^p([0,1])$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $1<p\le2$
+  used_in:
+  - s3
+- hypothesis: $f\in L^p([0,1])$
+  used_in:
+  - s4

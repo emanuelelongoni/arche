@@ -1,0 +1,99 @@
+id: ana.fourier-mean.kolmogorov.proof
+kind: proof
+cluster: ana-fourier-mean
+status: draft
+title: Many small masses in general position
+gist: A mass is divided among many points without rational relations. For almost every point some partial sum lets all of
+  them act in the same direction.
+body: |-
+  *The idea*
+
+  Divide the mass $1$ among $n$ points. The partial sum of the order $M$ at $x$ is the sum of $\frac1n\cdot\frac{\sin(2M+1)\pi(x-x_j)}{\sin\pi(x-x_j)}$. The signs of the numerators change with $M$. If there are no rational relations between the points, some $M$ makes all terms nearly as large as possible at the same time, and the sum is like $1+\frac12+\cdots+\frac1n$. To find $M$ take a mean over all $M$ with a weight that is nowhere negative and knows the wanted signs.
+
+  *The argument*
+
+  Let $D_M(y)=\sum_{|m|\le M}e^{2\pi imy}$. This is $\frac{\sin(2M+1)\pi y}{\sin\pi y}$ if $y$ is not an integer.
+
+  *Step 1.* For each $n\ge1$ there are points $x_j\in[\frac{j-1}n,\frac jn)$, $j=1,\ldots,n$, such that $1,x_1,\ldots,x_n$ are linearly independent over $\mathbb Q$. For all $x$ outside of a countable set the numbers $1,x-x_1,\ldots,x-x_n$ are then linearly independent over $\mathbb Q$ as well. Choose $x_1,x_2,\ldots$ one after the other. Each time only countably many numbers are forbidden, the rational combinations of $1$ and the points before. Let $q_0+\sum_jq_j(x-x_j)=0$ with rational numbers that are not all $0$. If $\sum_{j\ge1}q_j\ne0$, then $x$ is one of countably many numbers. If $\sum_{j\ge1}q_j=0$, then $q_0-\sum q_jx_j=0$, and all $q_j$ are $0$.
+
+  *Step 2.* Let $1,y_1,\ldots,y_n$ be linearly independent over $\mathbb Q$, let $\beta_1,\ldots,\beta_n$ be real and $b_1,\ldots,b_n\ge0$, not all $0$. Then there is an integer $M\ge0$ with $\sum_jb_j\cos2\pi(My_j-\beta_j)\ge\frac13\sum_jb_j$. Let
+  $$W(M)=\prod_{j=1}^n\bigl(1+\cos2\pi(My_j-\beta_j)\bigr)\ge0.$$
+  Written with exponentials, $W(M)$ is a finite sum of terms $c_ke^{2\pi iM(k_1y_1+\cdots+k_ny_n)}$ with $k_j\in\{-1,0,1\}$, and $c_0=1$. If $k\ne0$, the number $k_1y_1+\cdots+k_ny_n$ is not an integer, and so the mean of $e^{2\pi iM(\ldots)}$ over $0\le M<K$ tends to $0$ for $K\to\infty$. So the mean of $W$ tends to $1$. In the product $W(M)\cos2\pi(My_j-\beta_j)$ a constant term arises only from $\cos^2$, whose mean is $\frac12$. For
+  $$(1+\cos\alpha)\cos\alpha=\tfrac12+\cos\alpha+\tfrac12\cos2\alpha,$$
+  and the other factors have different $y_i$. So the mean of $W(M)\sum_jb_j\cos2\pi(My_j-\beta_j)$ tends to $\frac12\sum b_j$. If the sum were less than $\frac13\sum b_j$ for all $M\ge0$, this limit would be at most $\frac13\sum b_j$.
+
+  *Step 3.* For $x$ outside of the countable set of the first step
+  $$\sup_{M\ge0}\frac1n\sum_{j=1}^nD_M(x-x_j)\ge\frac{\ln n}{3\pi}.$$
+  No $y_j=x-x_j$ is an integer. We have
+  $$D_M(y_j)=\frac{\sin(2\pi My_j+\pi y_j)}{\sin\pi y_j}=\frac{\cos2\pi(My_j-\beta_j)}{|\sin\pi y_j|}$$
+  with a suitable $\beta_j$ that does not depend on $M$. By the second step the supremum is at least $\frac1{3n}\sum_j\frac1{|\sin\pi y_j|}$. All terms depend only on the position modulo $1$. Begin with the interval $[\frac{i-1}n,\frac in)$ modulo $1$ that contains $x$, and go to the right. The point in the $k$-th interval, $k=0,1,\ldots,n-1$, has at most the distance $\frac{k+1}n$ from $x$ modulo $1$. As $|\sin\pi y|\le\pi\operatorname{dist}(y,\mathbb Z)$, the sum is at least $\sum_{k=0}^{n-1}\frac n{\pi(k+1)}\ge\frac{n\ln n}\pi$.
+
+  *Step 4.* For each $k\ge1$ there is a trigonometric polynomial $u_k$ with $\int_0^1|u_k|\le1$ and a set $A_k\subseteq[0,1)$ of at most the measure $2^{-k}$ such that $\max_M|S_Mu_k(x)|\ge4^k$ for all $x\in[0,1)\setminus A_k$. Choose $n$ with $\frac{\ln n}{3\pi}>4^k+2$. By the third step and the continuity of a measure on increasing sets there is $M_0$ such that $\max_{M\le M_0}\frac1n\sum_jD_M(x-x_j)>4^k+1$ outside of a set $A_k$ with the measure at most $2^{-k}$. Let $F_L=\sum_{|m|<L}\bigl(1-\frac{|m|}L\bigr)e_m$ with $e_m(x)=e^{2\pi imx}$ be the mean of $D_0,\ldots,D_{L-1}$. It is not negative, and $\int_0^1F_L=1$, as shown in [[ana.fourier-mean.false-integrable.witness]]. Let $u_k(x)=\frac1n\sum_jF_L(x-x_j)$. Then $\int_0^1|u_k|=1$. For $L\to\infty$ and each of the finitely many $M\le M_0$ the coefficients of $S_Mu_k$ tend to those of $\frac1n\sum_jD_M(x-x_j)$, so the convergence is uniform. Choose $L$ so large that the difference is at most $1$ for all $M\le M_0$.
+
+  *Step 5.* The function $f$ exists. Let $Z\subseteq[0,1)$ be the set of all $x$ that lie in infinitely many $A_k$. By [[ana.measure.borel-cantelli]] it has measure zero. Let $v_1,v_2,\ldots$ be the polynomials for $Z$ from part (a) of [[ana.fourier-mean.null-sets]]. Apply [[ana.fourier-mean.blocks]] to the sequence $u_1,v_1,u_2,v_2,\ldots$ with the factors $\frac12,\frac12,\frac14,\frac14,\ldots$, so that $u_k$ and $v_k$ have the factor $2^{-k}$. The sum of the factors times the integrals is finite. Let $x\in[0,1)$. If $x\notin Z$, then $2^{-k}\max_M|S_Mu_k(x)|\ge2^k$ for all large $k$. If $x\in Z$, then $2^{-k}\max_M|S_Mv_k(x)|\ge2^k$ for infinitely many $k$. In both cases the numbers $S_Nf(x)$ are not bounded. $\blacksquare$
+
+  *Remarks*
+
+  The first four steps with [[ana.fourier-mean.blocks]] alone give divergence almost everywhere, which is Kolmogorov's theorem of 1923. The continuous blocks $v_k$ close the last gap, the set of measure zero.
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.fourier-mean.kolmogorov
+requires:
+- atom: ana.fourier-mean.blocks
+  capability: apply
+  reason: Add the polynomials so that the divergence of each remains visible.
+- atom: ana.fourier-mean.null-sets
+  capability: apply
+  reason: Produce divergence on the remaining set of measure zero.
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: Almost every point lies in only finitely many exceptional sets.
+- atom: ana.fourier-mean.false-integrable.witness
+  capability: apply
+  reason: The averages of the Dirichlet kernels are not negative and have the integral one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Points without relations
+  output: There are $x_j\in[\frac{j-1}n,\frac jn)$ such that for all but countably many $x$ the numbers $1,x-x_1,\ldots,x-x_n$
+    are linearly independent over $\mathbb Q$.
+- id: s2
+  title: One moment for all signs
+  output: For independent $1,y_1,\ldots,y_n$, real $\beta_j$ and $b_j\ge0$ some $M\ge0$ has $\sum b_j\cos2\pi(My_j-\beta_j)\ge\frac13\sum
+    b_j$.
+- id: s3
+  title: The masses together
+  output: $\sup_M\frac1n\sum_jD_M(x-x_j)\ge\frac{\ln n}{3\pi}$ for all but countably many $x$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Polynomials
+  output: There are trigonometric polynomials $u_k$ with $\int|u_k|\le1$ and $\max_M|S_Mu_k|\ge4^k$ outside of sets $A_k$
+    of measure at most $2^{-k}$.
+  after:
+  - s3
+- id: s5
+  title: One function
+  output: The function $f$ exists.
+  after:
+  - s4
+hypotheses:
+- hypothesis: None
+  used_in: []
+  note: The theorem states that such a function exists.
+techniques:
+- atom: tech.average-forces-a-good-one
+  citation: The mean over all $M$, with a weight that is large where the signs are right, is at least a third of the greatest
+    possible value. So some $M$ reaches this value.
+  distance: 1
+  span:
+  - s2

@@ -1,0 +1,20 @@
+id: ana.fourier-mean.false-almost-everywhere
+kind: refuted-claim
+cluster: ana-fourier-mean
+status: draft
+title: Fourier series of integrable functions converge almost everywhere
+gist: The theorem of Carleson and Hunt does not extend to the exponent one.
+body: Let $f:\mathbb R\to\mathbb C$ have the period $1$ and be integrable over $[0,1]$, and let $S_Nf(x)=\sum_{|n|\le N}\hat
+  f(n)e^{2\pi inx}$. Then $S_Nf(x)\to f(x)$ for almost every $x$.
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the partial sums.
+relations:
+- relation: contrasts-with
+  target: ana.fourier-mean.carleson
+  reason: There a power of the function with an exponent above one is integrable, and the conclusion is true.

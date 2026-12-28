@@ -1,0 +1,28 @@
+id: ana.fourier-mean.null-sets
+kind: statement
+cluster: ana-fourier-mean
+status: draft
+title: Every set of measure zero can be a set of divergence
+gist: 'Carleson''s theorem cannot be improved for continuous functions: on any given set of measure zero the Fourier series
+  of a suitable continuous function diverges.'
+body: |-
+  For a periodic function $f$ with the period $1$ that is integrable over $[0,1]$ let $S_Nf(x)=\sum_{|n|\le N}\hat f(n)e^{2\pi inx}$. Let $Z\subseteq[0,1)$ be a set of measure zero.
+
+  (a) There are trigonometric polynomials $v_1,v_2,\ldots$ with $|v_k|\le1$ such that for every $x\in Z$ there are infinitely many $k$ with $\max_N|S_Nv_k(x)|\ge4^k$.
+
+  (b) (Kahane and Katznelson, 1966) There is a continuous function $f$ with the period $1$ for which the numbers $S_Nf(x)$, $N\ge0$, are not bounded for any $x\in Z$.
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know partial sums and trigonometric polynomials.
+relations:
+- relation: illuminates
+  target: ana.fourier-mean.carleson
+  reason: By that theorem the exceptional set has measure zero. Here every such set occurs.
+- relation: illuminates
+  target: ana.fourier.divergence
+  reason: That is divergence at a single point.

@@ -1,0 +1,21 @@
+id: ana.tiles.sorting
+kind: statement
+cluster: ana-tiles
+status: draft
+title: Sorting the tiles by mass and size
+gist: Every finite set of tiles falls into layers. From layer to layer the size halves and the mass falls to a quarter,
+  while the length of the tops at most grows by the factor four.
+body: |-
+  There is a number $C$ that depends only on $\varphi$ with the following property. Let $f\in L^2(\mathbb R)$ with $\|f\|_2>0$, let $E\subseteq\mathbb R$ have finite positive measure, let $\xi:\mathbb R\to\mathbb R$ be measurable, and let $S$ be a finite set of tiles. Then $S$ is the disjoint union of sets $S_n$ with $n\in\mathbb Z$, of which only finitely many are not empty, and a set of tiles $s$ with $\langle f,\varphi_s\rangle=0$, such that for each $n$
+
+  (a) the size of $S_n$ is at most $2^n\|f\|_2$, and its mass is at most $4^n|E|$;
+
+  (b) $S_n$ is the union of finitely many trees whose tops satisfy $\sum_t|I_t|\le C\,4^{-n}$.
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.tiles.tile
+  capability: read
+  reason: Know size, mass and trees.

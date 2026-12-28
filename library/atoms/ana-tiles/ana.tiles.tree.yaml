@@ -1,0 +1,22 @@
+id: ana.tiles.tree
+kind: statement
+cluster: ana-tiles
+status: draft
+title: The contribution of one tree
+gist: For the tiles below a common top the model sum is at most size times mass times the length of the top.
+body: |-
+  There is a number $C$ that depends only on $\varphi$ with the following property. Let $E\subseteq\mathbb R$ be measurable with finite measure, $\xi:\mathbb R\to\mathbb R$ measurable, $f\in L^2(\mathbb R)$, and let $h$ be measurable with $|h|\le1$ on $E$ and $h=0$ outside of $E$. Let $T$ be a tree with the top $t$. If its size is at most $\sigma$ and its mass at most $m$, in the sense of [[ana.tiles.tile]], then
+  $$\Lambda_T(f,h)=\sum_{s\in T}\Bigl|\langle f,\varphi_s\rangle\int_{\{\xi(x)\in\omega_{s2}\}}\varphi_s\bar h\Bigr|\le C\,\sigma\,m\,|I_t|.$$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+requires:
+- atom: ana.tiles.tile
+  capability: read
+  reason: Know trees, size and mass.
+relations:
+- relation: illuminates
+  target: ana.sobolev.hilbert-transform
+  reason: One tree behaves like a single operator of the kind of the Hilbert transform, cut off at a scale that depends
+    on the point.

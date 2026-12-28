@@ -1,0 +1,89 @@
+id: ana.tiles.size.proof
+kind: proof
+cluster: ana-tiles
+status: draft
+title: Choosing the lowest frequency first
+gist: If the trees are removed in the order of their frequencies, tiles of different trees whose packets are not orthogonal
+  lie apart in time.
+body: |-
+  *The idea*
+
+  Remove large upper trees one after the other. If all packets in them were orthogonal, the squares of the coefficients would add up to at most $\|f\|_2^2$, and each tree has at least $\frac{\sigma^2}4|I_t|$ of them. They are not orthogonal, but the order of the choice helps: always take the tree with the lowest frequency, and remove with it everything below its top. Then a tile of a later tree that could disturb a tile of an earlier one lies outside of the interval of the earlier top.
+
+  *The argument*
+
+  Numbers $C$ depend only on $\varphi$. Write $a_s=\langle f,\varphi_s\rangle$.
+
+  *Step 1.* There is a choice of trees as follows. Let $S_1=S$. If the size of $S_i$ is larger than $\frac\sigma2$, there is an upper tree $T\subseteq S_i$ with a top $t$ and $\sum_{s\in T}|a_s|^2>\frac{\sigma^2}4|I_t|$. Among all such pairs $(T,t)$ take one, $(T_i,t_i)$, for which the left end of $\omega_{t2}$ is as small as possible. Let $S_{i+1}$ be $S_i$ without all tiles $s\le t_i$. This is possible because only finitely many tops occur: $S$ has finitely many subsets $T$, the length $|I_t|$ is bounded by $\frac4{\sigma^2}\sum_{s\in S}|a_s|^2$, and $I_t$ contains and $\omega_t$ is contained in an interval of some $s\in S$. Each step removes at least one tile. So at last a set $S'$ with size at most $\frac\sigma2$ is left, and the removed tiles form trees with the tops $t_i$.
+
+  *Step 2.* Let $s\in T_i$, $u\in T_j$ and $\omega_s\subseteq\omega_{u1}$. Then $i\ne j$ and $I_u\cap I_{t_i}=\varnothing$. If $i=j$, then $\omega_s$ would contain $\omega_{t_i2}\subseteq\omega_{u2}$, which is disjoint from $\omega_{u1}$. So $i\ne j$. We have $\omega_{t_i2}\subseteq\omega_s\subseteq\omega_{u1}$ and $\omega_{t_j2}\subseteq\omega_{u2}$. So the left end of $\omega_{t_i2}$ is smaller than that of $\omega_{t_j2}$. If $j<i$, then $T_i\subseteq S_i\subseteq S_j$, and $(T_i,t_i)$ would have been the better choice at the step $j$. So $i<j$, and $u\in S_j$ was not removed at the step $i$. This means that $u\le t_i$ is false. But $\omega_{t_i}\subseteq\omega_s\subseteq\omega_u$. So $I_u\not\subseteq I_{t_i}$. As $|\omega_u|>|\omega_s|\ge|\omega_{t_i}|$, the interval $I_u$ is shorter than $I_{t_i}$, and so the two are disjoint.
+
+  *Step 3.* For fixed $s\in T_i$ the intervals $I_u$ of all $u\in\bigcup_jT_j$ with $\omega_s\subseteq\omega_{u1}$ are pairwise disjoint. Let $u\ne u'$ be two such tiles, with $|\omega_{u'}|\le|\omega_u|$. Both $\omega_u$ and $\omega_{u'}$ contain $\omega_s$. If $\omega_u=\omega_{u'}$, then $I_u\ne I_{u'}$ have the same length and are disjoint. Otherwise $\omega_{u'}$ lies in a half of $\omega_u$. This half contains $\omega_s\subseteq\omega_{u1}$, so $\omega_{u'}\subseteq\omega_{u1}$. By the second step, with $u'$ in place of $s$, $I_u$ is disjoint from the interval of the top of the tree of $u'$, and this contains $I_{u'}$.
+
+  *Step 4.* Let $R=\bigcup_iT_i$ and $A=\sum_{s\in R}|a_s|^2$. Then $\bigl\|\sum_{s\in R}a_s\varphi_s\bigr\|_2^2\le CA+C\sigma^2\sum_i|I_{t_i}|$. The trees $T_i$ are disjoint, since the tiles of each are removed. Expand the square. By part (a) of [[ana.tiles.packets]] a product $\langle\varphi_s,\varphi_u\rangle$ can only be different from $0$ if $\omega_{s1}\cap\omega_{u1}\ne\varnothing$. Then $\omega_s=\omega_u$, or $\omega_s\subseteq\omega_{u1}$, or $\omega_u\subseteq\omega_{s1}$. The pairs with $\omega_s=\omega_u$ contribute at most $CA$, by part (d) there for each interval $\omega_s$. The other two kinds are symmetric. So consider $\omega_s\subseteq\omega_{u1}$ with $s\in T_i$. We have $|a_s|\le\sigma|I_s|^{1/2}$ and $|a_u|\le\sigma|I_u|^{1/2}$. By part (c) there and by the second and third step
+  $$\sum_u|a_sa_u|\,|\langle\varphi_s,\varphi_u\rangle|\le C\sigma^2\sum_u|I_s|^{1/2}|I_u|^{1/2}\Bigl(\frac{|I_s|}{|I_u|}\Bigr)^{1/2}\int_{I_u}w_{I_s}\le C\sigma^2|I_s|\int_{\mathbb R\setminus I_{t_i}}w_{I_s}.$$
+  In the upper tree $T_i$ the interval $\omega_s$ is determined by its length, so each interval $I_s$ occurs once. Consider the tiles $s\in T_i$ with $|I_s|=\ell$. If $n$ intervals of the length $\ell$ fit between $I_s$ and the nearer end of $I_{t_i}$, the last integral is at most $C(1+n)^{-9}$, and each $n$ occurs at most twice. So these tiles contribute at most $C\sigma^2\ell$, and all lengths $\ell\le|I_{t_i}|$ together at most $C\sigma^2|I_{t_i}|$.
+
+  *Step 5.* We have $\sum_i|I_{t_i}|\le\frac C{\sigma^2}\|f\|_2^2$. By the choice of the trees $\sigma^2\sum_i|I_{t_i}|<4A$. So the fourth step gives $\|\sum_{s\in R}a_s\varphi_s\|_2^2\le CA$. Therefore
+  $$A=\Bigl\langle f,\sum_{s\in R}a_s\varphi_s\Bigr\rangle\le\|f\|_2\,(CA)^{1/2},$$
+  so $A\le C\|f\|_2^2$, and again $\sigma^2\sum_i|I_{t_i}|<4A$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/19-carleson.md
+  original: true
+references: []
+proves: ana.tiles.size
+requires:
+- atom: ana.tiles.packets
+  capability: apply
+  reason: Decide which packets are orthogonal, and bound the products of the others.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The order of the choice
+  output: Upper trees $T_i$ with tops $t_i$ and $\sum_{s\in T_i}|a_s|^2>\frac{\sigma^2}4|I_{t_i}|$ are chosen by the lowest
+    frequency, each time all tiles below $t_i$ are removed, and a set of size at most $\frac\sigma2$ is left.
+- id: s2
+  title: Later tiles lie outside
+  output: If $s\in T_i$, $u\in T_j$ and $\omega_s\subseteq\omega_{u1}$, then $i\ne j$ and $I_u\cap I_{t_i}=\varnothing$.
+  after:
+  - s1
+- id: s3
+  title: They are disjoint
+  output: For fixed $s$ the $I_u$ of all chosen $u$ with $\omega_s\subseteq\omega_{u1}$ are disjoint.
+  after:
+  - s2
+- id: s4
+  title: Almost orthogonal
+  output: $\|\sum_{s\in R}a_s\varphi_s\|_2^2\le CA+C\sigma^2\sum_i|I_{t_i}|$.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  title: The length of the tops
+  output: $\sum_i|I_{t_i}|\le\frac C{\sigma^2}\|f\|_2^2$.
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: $f\in L^2(\mathbb R)$
+  used_in:
+  - s5
+- hypothesis: The size of $S$ is at most $\sigma$
+  used_in:
+  - s4
+- hypothesis: $S$ is finite
+  used_in:
+  - s1
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: Of all large trees the one with the lowest frequency is taken. If a later tile disturbed it from inside its
+    interval, the tile would lie under its top and would have been removed.
+  distance: 1
+  span:
+  - s1
+  - s2

@@ -340,6 +340,22 @@ test("the page loses its bar of chocolate to whoever follows its advice, and win
   await expect(page.getByRole("button", { name: "Can I still win?" })).toBeVisible();
 });
 
+test("the calendar page stands beside the words, also on a tablet held upright", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-01-02T12:00:00+01:00"));
+  for (const width of [821, 834, 900, 1024, 1194, 1440]) {
+    await page.setViewportSize({ width, height: 1112 });
+    await page.goto("/");
+    await expect(page.locator(".leaf").last()).toContainText("2027");
+    const words = (await page.locator(".stage__say").boundingBox())!;
+    for (const part of await page.locator(".leaf, .almanac__names button").all()) {
+      const box = (await part.boundingBox())!;
+      expect(box.x, `${width}`).toBeGreaterThanOrEqual(words.x + words.width);
+      expect(box.x + box.width, `${width}`).toBeLessThanOrEqual(width);
+    }
+    expect(await page.locator(".leaf").evaluateAll((all) => all.every((leaf) => leaf.scrollWidth <= leaf.clientWidth)), `${width}`).toBe(true);
+  }
+});
+
 test("a hundred people are sent in, and one of them follows the numbers", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2027-01-04T12:00:00+01:00"));
   await page.goto("/");

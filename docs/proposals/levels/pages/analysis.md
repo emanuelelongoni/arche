@@ -1150,7 +1150,7 @@ Because a complex derivative forbids every distortion, and this makes walks roun
 3. **Which definite integrals fall to residues?** *(tangent)* 6 atoms.
    - *Needs, traced:* [What do functions with given zeros and poles look like?](#continuation) · [What is the Gamma function?](#continuation) · [What does a circle know about its inside?](#holomorphic) · [What happens near a hole?](#residues)
 4. **How can an integral take only whole numbers as values?** *(bridge)* 6 atoms.
-   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What can be known about an operator by counting solutions?](#compact-operators) · [What does the index count?](#compact-operators) · [Why is no value skipped?](#continuity) · [How much of such a function decides all of it?](#holomorphic) · [How does one measure the angle along a path?](topology.md#loops-first) · [What happens near a hole?](#residues)
+   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology) · [What can be known about an operator by counting solutions?](#compact-operators) · [What does the index count?](#compact-operators) · [Why is no value skipped?](#continuity) · [When does the work depend on the way?](#flux) · [How much of such a function decides all of it?](#holomorphic) · [How does one measure the angle along a path?](topology.md#loops-first) · [What happens near a hole?](#residues)
    - Joins: [What does a loop remember after it is deformed?](topology.md#loops-first) · [What is gained by measuring cycles instead of counting them?](topology.md#cohomology) · [Which operators on a Hilbert space have enough eigenvectors?](#compact-operators)
 
 <a id="continuation"></a>
@@ -1436,6 +1436,123 @@ Linear algebra with limits.
 
 The delta: differential equations and best functions.
 
+<a id="first-equations"></a>
+
+### How does one read the future from a rule for the rate?
+
+Often without a formula. If the rate depends on the state alone, one asks *when* a place is reached, and not where the thing is at a given time, and as long as the rate is not 0 the answer is an area. If the rate is a fixed positive multiple of the gap to surroundings that change, the state is an average of its beginning and of the past, in which recent times count more. And near a lowest point of a smooth energy with a positive second derivative the pull is nearly in proportion to the distance, so small swings of very different things are nearly alike. In each case one finds more than one motion. One finds what the beginning decides, and what is forgotten.
+
+*What belongs here.* A reading belongs if one number, or a number and its rate, change by a rule, and if one can say what happens with first-year calculus. Systems with many numbers stand in *How is a linear law of change solved?* When a rule has exactly one future is settled in *Repeating a step*. Heat and waves have a rule for each point of a line and stand in *How does heat forget, and how does a wave remember?*
+
+1. **What happens if the rate depends on the state alone?** **Exists:** `dev.ana.rates.travel-time.the-last-friday`. 2 atoms.
+   - *Answer:* If the rate is not too steep a function of the state, there is no turning back on a line: the state rests, or it moves in one direction as long as the motion lasts. Where the rate is continuous and not 0, the time from one place to another is the integral of 1/f. If a motion heads for infinity, upwards or downwards, and this integral is finite in that direction, the future ends on a date.
+   - *Opening:* In 1960 three researchers at the University of Illinois published in *Science* a day on which the number of people on Earth would approach infinity, if it went on growing as before: Friday, 13 November 2026. The day has passed, and we are finitely many. How can a law of growth have a last day at all?
+   - *Afterwards the reader can* find the time between two states as an area, and tell whether it is finite
+   - *Afterwards the reader can* read the direction of a motion from the signs of its rate, and ask the area how long it lasts
+   - *Afterwards the reader can* tell exponential growth from growth that ends on a date, by looking at the reciprocal
+   - *Afterwards the reader can* test such a law with data, and say where it stopped
+   - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): An area with a moving end has the height as its slope.
+   - *Needs* [What does the sign of a slope say?](#derivative-first): A slope of one sign means one direction.
+   - *Helped by* [When does a law of change fix the future?](#contraction): Why a rule has only one future, and when it has more.
+   - *Leads to* [How much of the past does a thing remember?](#first-equations): The rate may also depend on the time.
+   - *Leads to* [How does a body know that it must turn back?](physics.md#law-of-force): The energy turns a law of force into a rule for the rate.
+   - *Leads to* [How does a differential equation show at a resting point whether the motion dies out?](dynamics.md#fixed): Places of rest in more than one dimension.
+   - *For the writer:* Data - von Foerster, Mora and Amiot, Science 132 (1960), 1291 to 1295, only reported from its title; population from Our World in Data. In that series the product of the population and the time that is left was between about 190 and 230 billion years from 1700 to 1990. We know no reason for it, and the page must give none. The quadratic law is our example. We have not read the paper and must not say what its formula is. The bucket of the witness is the one of the reading "one future", so point there and do not open with it.
+2. **How much of the past does a thing remember?** 2 atoms.
+   - *Answer:* If a thing is pulled towards its surroundings in proportion to the gap, its state is an average of its beginning and of what the surroundings have been since. The weight of the beginning, and of each past time, halves in equal times. If the surroundings go up and down in one wave, then after the beginning is forgotten the state follows a slow wave closely, and a quick one with little height and late, but always by less than a quarter of a period. Slow and quick are meant in comparison with the rate.
+   - *Opening:* Go down into an old cellar in July, and it is cold. Go down in October, and it is warmer than in July, though outside the summer is long over. When is the cellar warmest, and what does it know of the hottest day of the year?
+   - *Afterwards the reader can* solve a linear equation of first order by turning one side into one slope
+   - *Afterwards the reader can* read the solution as an average with weights, and bound it without calculating it
+   - *Afterwards the reader can* find the lag and the loss of height of a wave with one angle
+   - *Afterwards the reader can* estimate the rate from a lag, or from a half-life
+   - *Needs* [What happens if the rate depends on the state alone?](#first-equations): The case in which the surroundings do not change.
+   - *Leads to* [How is a linear law of change solved?](linear.md#exponential): The same with many numbers and a matrix.
+   - *Leads to* [How does a system answer a sudden push?](#to-algebra): The weights are the answer to one sudden push.
+   - *Leads to* [How does heat spread?](#heat-wave): The ground above a cellar is not one number. There every depth has its own lag.
+   - *For the writer:* Experiment - a thermometer in a glass of water that is carried from a warm room to a cold one, and the times at which the gap has halved. A real cellar lies under soil, in which heat spreads, and then the lag can be more than a quarter of a year. Say so on the page. The problem on doses (x.ana.rates.doses) belongs here, and no advice on medicines may be read from them.
+3. **Why does nearly everything swing in the same way?** **Exists:** `dev.ana.rates.swing.the-shadow-of-a-wheel`. 2 atoms.
+   - *Answer:* Near a lowest point of a smooth energy with a positive second derivative the pull is nearly in proportion to the distance. If it is exactly so, the motion is the shadow of a point that goes round on a circle, the period does not depend on the width, and the number 2π comes from the circle. The true period approaches this one when the swings get smaller and smaller.
+   - *Opening:* A car on its springs, a ship, a wine glass, keys on a thread. Push any of them a little, and it goes to and fro. As long as the swings are small, twice the push makes them about twice as wide, but hardly slower. What do they have in common? And where does the 2π in the time of a swing come from, although nothing goes round?
+   - *Afterwards the reader can* see a swing as the shadow of a rotation, and read width and beginning as an arrow
+   - *Afterwards the reader can* prove with a sum of squares that place and velocity fix the motion
+   - *Afterwards the reader can* find the period of small swings from a second derivative
+   - *Afterwards the reader can* say what is not covered - wide swings, and lowest points with second derivative 0
+   - *Needs* [What can be known of a swing without calculating it?](physics.md#before-forces): There the 2π was left open.
+   - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): A function with slope 0 is constant.
+   - *Helped by* [When does a law of change fix the future?](#contraction): Place and velocity fix the future of such a motion.
+   - *Leads to* [How can a breath move a hammer?](#first-equations): What happens if somebody goes on pushing.
+   - *Leads to* [How do coupled things oscillate?](physics.md#conserved): Several swings at once.
+   - *Leads to* [Which tones does an uneven string have?](#two-ends): Comparing the zeros of two equations is Sturm's idea.
+   - *For the writer:* Experiment - a spoon or a ruler with a coin at the edge of a table, or keys on an elastic band, whose period one predicts from how far the band is stretched at rest. The rubber band is not exactly linear, which must be said. Problems x.ana.rates.taps and x.phys.force.tunnel.
+4. **How can a breath move a hammer?** 2 atoms.
+   - *Answer:* Because small pushes add up if they come in the rhythm of the thing itself. Take a thing that is pulled back in proportion to the distance and at first hangs at rest, and a push that goes up and down in one cosine wave. Without friction the width grows in proportion to the time if the wave has the rhythm of the thing, and stays bounded if it has another. With friction in proportion to the speed the beginning is forgotten, and what remains is a swing in the rhythm of the push, and near the rhythm of the thing its width shows how little friction there is.
+   - *Opening:* Hang a heavy hammer on a string and blow at it. It hardly moves. Go on blowing, always when it swings away from you, and it swings further and further. You have not blown harder. How far can you bring it in a minute, only by choosing the moments?
+   - *Afterwards the reader can* add taps as arrows, and find when they cancel
+   - *Afterwards the reader can* solve the pushed swing in its own rhythm and in another
+   - *Afterwards the reader can* use one complex number for the width and the delay of an answer
+   - *Afterwards the reader can* find the friction from the width of the swing that remains, if the strength of the push for each unit of mass, its rhythm and the rhythm of the thing are known
+   - *Needs* [Why does nearly everything swing in the same way?](#first-equations): The motion that is pushed.
+   - *Needs* [How much of the past does a thing remember?](#first-equations): Friction makes a thing forget its beginning.
+   - *Leads to* [What happens if each wave fades at its own rate?](#fourier-series): If a push is a sum of finitely many waves, one adds the answers to each. For infinitely many one has to show that the sum converges.
+   - *Leads to* [How does a system answer a sudden push?](#to-algebra): The answer to one tap knows the answer to everything.
+   - *For the writer:* Galileo speaks in the *Two New Sciences* of setting a heavy pendulum in motion by breath. Read the passage before it is quoted. Do not tell the collapse of the bridge at Tacoma as an example of resonance - the usual story is disputed by engineers. The experiment has not been done by us, so the page promises no width. A resonance has a peak only if the friction is small enough, so do not speak of the width of a peak without saying so. All this is for friction in proportion to the speed: dry friction can hold a thing in many places. Problem x.ana.rates.taps.
+
+<a id="flux"></a>
+
+### What does the edge know about the inside?
+
+A sum over the edge, with its direction, counts something inside. On a line this is the theorem on slope and area. The work round a loop counts the curl of the field in the region inside, and what flows out through a closed surface counts the divergence in the space inside. The field must be smooth in all of the inside. So a field that looks the same from all sides can be found by counting what passes through a sphere. In a model of the Earth made of even shells, the Earth pulls everything outside as if all of it sat at its centre.
+
+*What belongs here.* A reading belongs if it calculates something about a region from its border, or a border from its region, with arrows in the plane and in space. Forms on manifolds and what they detect stand in *What can integrals of differential forms detect?* Functions of a complex number stand in the inquiry on residues.
+
+1. **When does the work depend on the way?** 2 atoms.
+   - *Answer:* For a continuous field on an open region in one piece it does not if the arrows are the slope of a hill, and only then. Then every closed walk brings the work 0, and one can build the hill by walking. To look at each small piece is not enough: round a hole the pieces can all be right and the whole wrong.
+   - *Opening:* Cycle round a lake and come back to your door. The road has gone up exactly as much as it has gone down. The wind owes you no such balance: with bad luck you have it in your face all the way round. What is the difference between the slope and the wind?
+   - *Afterwards the reader can* calculate the work of a field along a path
+   - *Afterwards the reader can* build the hill of a field, or show that there is none
+   - *Afterwards the reader can* tell a condition on small pieces from a condition on closed ways
+   - *Needs* [How does a body know that it must turn back?](physics.md#law-of-force): On a line every continuous force has a hill. There the force points downhill. Here the arrows are the slope itself and point uphill, so this hill is minus the energy.
+   - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The slope adds up to the change.
+   - *Leads to* [What does a walk round a field know about its inside?](#flux): How much is missing on a closed way.
+   - *Leads to* [What can integrals of differential forms detect?](topology.md#cohomology): What the holes of a region do to this question.
+   - *For the writer:* Begin the definition of the integral along a path here. It is in no other reading.
+2. **What does a walk round a field know about its inside?** 1 atoms.
+   - *Answer:* Its area, for one thing. Walk once round a border that does not cross itself, with the inside on your left. If a field is smooth on the border and in all of the inside, the work is the sum of all the small circulations inside, because along every inner line two neighbours cancel. For a field whose curl is 1 everywhere this sum is the area. A planimeter uses this and measures an area by running along its border.
+   - *Opening:* There is an instrument with two arms and a small wheel. You lead a pin once round a lake on a map, and the wheel shows the area of the lake. The pin has never been inside. How does the wheel know?
+   - *Afterwards the reader can* calculate an area from its border, with a field of curl 1 such as (0, x)
+   - *Afterwards the reader can* prove Green's theorem for a rectangle and pass to other regions
+   - *Afterwards the reader can* explain a planimeter, and say where it may stand
+   - *Needs* [When does the work depend on the way?](#flux): Work along a path.
+   - *Leads to* [Why does the Earth pull as if it were a point?](#flux): The same one dimension higher.
+   - *Leads to* [What can integrals of differential forms detect?](topology.md#cohomology): One theorem for all dimensions.
+   - *Missing, statement:* Green's theorem for a region bounded by one simple closed curve of finitely many smooth pieces, run through with the inside on the left, and a field that is smooth near the region. The library proves it for a disc. The page needs rectangles, and the planimeter needs the border of a lake.
+   - *Missing, example:* The polar planimeter measures the area of a region if its pole lies outside, the whole border is within reach and its two arms are never in one line. The opening promises it, and the page has to prove it. The travel of the wheel counts with its sign and a fixed factor.
+   - *For the writer:* The reader can build a crude planimeter, the hatchet planimeter of Prytz, from a bent wire. It measures only approximately, so say how well. The field of the hole in the reading before has curl 0 wherever it is defined and still work round the circle, so the condition on the inside must be said with the theorem.
+3. **Why does the Earth pull as if it were a point?** 2 atoms.
+   - *Answer:* Because the pull that passes through a sphere depends only on the mass inside, and because all directions are alike, if the Earth is made of even shells round one centre. At each distance from the centre only the mass that is nearer to it counts, as if it sat at the centre. Outside that is the whole mass. In the empty inside of an even hollow ball there is no pull at all, and in a mine only the ball below counts.
+   - *Opening:* An apple that comes loose high up in a tall tree falls about 4.9 metres in the first second, if the air hardly matters. The nearest stone of the Earth is some ten metres away from it, and the farthest nearly thirteen thousand kilometres. Newton calculated with the distance to the centre alone, about 6371 kilometres. By what right?
+   - *Afterwards the reader can* find a field that looks the same from all sides by counting its flux
+   - *Afterwards the reader can* calculate the pull in a mine, in a hollow ball and outside of a star
+   - *Afterwards the reader can* tell what is proved from the symmetry and what is assumed
+   - *Needs* [What does a walk round a field know about its inside?](#flux): Neighbours cancel, and the edge is left.
+   - *Leads to* [How do four laws about edges give a wave?](#flux): The same counting for charges.
+   - *Leads to* [What does the boundary know about the inside?](#heat-wave): A function without sources, a harmonic one, on a bounded region and continuous up to the edge is decided by its values on the edge.
+   - *Leads to* [Why do planets move on ellipses?](physics.md#conserved): There the Sun is a point.
+   - *For the writer:* Assumed are the law div g = -4πGρ and the symmetry. Counting alone does not find the field: a constant field can be added, and the symmetry excludes it. The atom has sources that push outwards, so gravity is -G times its field. On the way down the pull grows where the density is less than two thirds of the mean density of all that lies deeper. That the Earth is denser inside is not enough. For the real Earth cite a measured profile of its density. Newton's own theorem is in the *Principia*, book I, propositions 70 and 71. Read them before quoting. Problems x.ana.forms.point-charge and x.phys.force.tunnel.
+4. **How do four laws about edges give a wave?** 1 atoms.
+   - *Answer:* Each of Maxwell's laws says what a surface or a loop counts. In a region without charges and without currents the curl of each of the two fields gives the rate of change of the other, and each component obeys the equation of a wave. The speed in it is fixed by two numbers that are measured on a table with charges and currents, and it is the speed of light.
+   - *Opening:* In 1862 one could measure the force between charges and the force between wires with a current. Two numbers, found with things that do not shine. Maxwell calculated a speed from them, and it was the speed of light. How can two numbers from a table know anything about light?
+   - *Afterwards the reader can* read each of the four laws as a statement about an edge
+   - *Afterwards the reader can* derive the equation of a wave where there are neither charges nor currents
+   - *Afterwards the reader can* explain why a change of the electric field had to be added to one of the laws
+   - *Needs* [Why does the Earth pull as if it were a point?](#flux): The flux through a closed surface.
+   - *Needs* [What does a walk round a field know about its inside?](#flux): The work round a loop.
+   - *Leads to* [Why do velocities not add?](physics.md#relativity): These equations have one speed in them, and no observer to whom it belongs.
+   - *Leads to* [What does parallel transport measure?](physics.md#gauge): The same field as a curvature.
+   - *Missing, statement:* Where the density of charge and the density of current are both 0, each component of a twice continuously differentiable solution of Maxwell's equations satisfies the wave equation with the speed c, where c² = 1/(ε₀μ₀). The library holds Maxwell's equations as forms with all constants 1, without the wave.
+   - *Missing, statement:* For smooth fields the four differential laws are equivalent to four integral laws, for closed surfaces that bound a space and for fixed surfaces with a direction and the loops around them, with the direction that belongs to it. The page reads the laws as statements about edges, and the library has only the differential form.
+   - *For the writer:* The laws themselves are measured and not proved. Without charges but with a current the fields need not be a wave, so name both conditions. If a loop moves, as a growing circle in a constant magnetic field, the law for it needs a further term. So keep the surfaces fixed. The date and the numbers are from memory and must be read in Maxwell's *On Physical Lines of Force* before the page is written.
+
 <a id="heat-wave"></a>
 
 ### How does heat forget, and how does a wave remember?
@@ -1456,7 +1573,7 @@ The delta: differential equations and best functions.
 
 1. **What is a distribution?** 5 atoms.
 2. **What does one point source solve?** 3 atoms.
-   - *Needs, traced:* [How does a bent map move volume?](#averages) · [What is a distribution?](#distributions) · [What does the boundary know about the inside?](#heat-wave) · [What are the three theorems?](#limit-integral)
+   - *Needs, traced:* [How does a bent map move volume?](#averages) · [What is a distribution?](#distributions) · [Why does the Earth pull as if it were a point?](#flux) · [What does the boundary know about the inside?](#heat-wave) · [What are the three theorems?](#limit-integral)
 3. **What is a weak derivative worth?** 4 atoms.
    - *Needs, traced:* [What is a distribution?](#distributions) · [How is a product of sums bounded?](#inequalities-ana) · [Why the ball?](geometry.md#isoperimetric)
 4. **When does a weak solution exist?** 3 atoms.

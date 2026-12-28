@@ -21,6 +21,8 @@ export interface NextReading {
   needs: number[];
   /** Why it needs each of them, as HTML; empty where nobody wrote it down. */
   because: string[];
+  /** Readings that help with it although one can do without them, in whatever subject. */
+  helps?: number[];
   /** What one can do after it, as HTML. */
   able?: string;
   /** The place of its subject. */
@@ -275,13 +277,20 @@ function drawn(d: NextData, log: Logged[], s: Said, now: number): number[] {
   return d.subjects.map(({ id }, k) => (s.focus.length ? (s.focus.includes(id) ? 4 : 1) : 1 + n[k]) * 0.9 ** off[k]);
 }
 
+/**
+ * What is left of the worth of a reading for somebody who has nothing of what helps with it. The plan asks only for what
+ * nobody can do without, so the first reading on rings stands open to a beginner; but its examples are groups.
+ */
+const UNHELPED = 0.7;
+const eased = (r: NextReading, b: Belief) => (r.helps?.length ? UNHELPED + ((1 - UNHELPED) * r.helps.reduce((n, i) => n + b.held[i], 0)) / r.helps.length : 1);
+
 /** What to read next: the first, and at most two others, from other inquiries where there are any. */
 export function choose(d: NextData, b: Belief, log: Logged[], s: Said, now: number): number[] {
   const way = s.goal ? wayTo(d, s.goal) : null;
   const latest = log.length ? readingOf(d, log[log.length - 1].drill) : -1;
   const begun = latest < 0 ? null : d.readings[latest].inquiry;
   const subject = drawn(d, log, s, now);
-  const worth = d.readings.map((r, i) => subject[r.tree] * (1 + 0.15 * Math.log2(1 + r.opens)) * (r.role === "spine" ? 1 : 0.75) * (r.inquiry === begun ? 1.15 : 1) * (way?.has(i) ? 6 : 1));
+  const worth = d.readings.map((r, i) => subject[r.tree] * (1 + 0.15 * Math.log2(1 + r.opens)) * (r.role === "spine" ? 1 : 0.75) * (r.inquiry === begun ? 1.15 : 1) * (way?.has(i) ? 6 : 1) * eased(r, b));
   const not = new Set(d.readings.flatMap((r, i) => ((s.later[r.id] ?? 0) > now ? [i] : [])));
   const all = proposals(b, { worth, not });
   // What the reader said they want comes first, as long as anything there is open, even if it is less certain to fit:

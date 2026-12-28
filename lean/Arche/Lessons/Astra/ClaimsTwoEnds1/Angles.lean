@@ -175,7 +175,7 @@ private lemma comparePiece (r : Rope p w) (h : Tone p w u v l n)
       ((h.du t H).mul (k.dv t H))).const_mul c).hasDerivAt
       (mem_of_superset (Icc_mem_nhds ht.1 ht.2) d.sub)
     convert G using 1
-    simp only [Pi.mul_apply,div_eq_mul_inv]
+    simp only [div_eq_mul_inv]
     ring
   have le (t) (ht : t ∈ J) : l * w t ≤ L * W t :=
     mul_le_mul hl (hw t ht) (r.pw t ht).le ((h.pos r).le.trans hl)
@@ -186,6 +186,7 @@ private lemma comparePiece (r : Rope p w) (h : Tone p w u v l n)
       exact fun t ht => (D t ht).differentiableAt.differentiableWithinAt
     rw [interior_Icc]
     intro t ht
+    change 0 ≤ deriv R t
     rw [(D t ht).deriv]
     exact mul_nonneg (sub_nonneg.mpr (le t (d.sub (Ioo_subset_Icc_self ht)))) (pos t ht).le
   have ra : 0 ≤ R a := by
@@ -209,4 +210,52 @@ private lemma comparePiece (r : Rope p w) (h : Tone p w u v l n)
   exact (hw t H).eq_or_lt.resolve_right fun lt =>
     eq.not_gt ((mul_lt_mul_of_pos_left lt (h.pos r)).trans_le
       (mul_le_mul_of_nonneg_right hl ((r.pw t H).trans lt).le))
+
+private lemma rigid {a : ℝ} (r : Rope p w) (h : Tone p w u v l n)
+    (k : Tone p W z q L m) (cw : ContinuousOn W J) (hw : ∀ t ∈ J, w t ≤ W t)
+    (hl : l ≤ L) (a0 : 0 ≤ a) (a1 : a < 1) (ua : u a = 0)
+    (cards : (zeros z a).ncard ≤ (zeros u a).ncard) :
+    z a = 0 ∧ EqOn w W (Icc a 1) ∧ (zeros z a).ncard = (zeros u a).ncard := by
+  have fin := k.finite.subset (zsub a0)
+  have extend {b : ℝ} (d : Piece u a b) (nz : ∀ t ∈ Ioo a b, z t ≠ 0) :
+      z a = 0 ∧ EqOn w W (Icc a b) := by
+    obtain ⟨za,_,e⟩ := comparePiece r h k hw hl d nz
+    exact ⟨za,e.of_subset_closure (r.cw.mono d.sub) (cw.mono d.sub)
+      Ioo_subset_Icc_self (by rw [closure_Ioo d.lt.ne])⟩
+  rcases split a0 a1 ua h.stop (h.finite.subset (zsub a0)) with ⟨d,e⟩|⟨b,d,b1,e⟩
+  · have nz (t) (ht : t ∈ Ioo a 1) (g : z t = 0) : False := by
+      have := (Set.ncard_pos fin).mpr ⟨t,ht,g⟩
+      omega
+    exact ⟨(extend d nz).1,(extend d nz).2,by omega⟩
+  have s : zeros z b ⊆ zeros z a := zsub d.lt.le
+  have smaller : (zeros z b).ncard < (zeros z a).ncard := by
+    apply ncard_lt_ncard _ fin
+    refine ⟨s,fun ss => ?_⟩
+    have nz (t) (ht : t ∈ Ioo a b) (g : z t = 0) : False :=
+      ht.2.not_ge (ss (show t ∈ zeros z a from ⟨⟨ht.1,ht.2.trans b1⟩,g⟩)).1.1.le
+    have zb := (comparePiece r h k hw hl d nz).2.1
+    exact lt_irrefl b (ss (show b ∈ zeros z a from ⟨⟨d.lt,b1⟩,zb⟩)).1.1
+  obtain ⟨zb,eq,sz⟩ := rigid (a := b) r h k cw hw hl (a0.trans d.lt.le) b1 d.last (by omega)
+  have ins : insert b (zeros z b) = zeros z a := by
+    apply eq_of_subset_of_ncard_le (insert_subset (show b ∈ zeros z a from ⟨⟨d.lt,b1⟩,zb⟩) s) _ fin
+    rw [ncard_insert_of_notMem (s := zeros z b) (a := b) (fun g => lt_irrefl b g.1.1)
+      (fin.subset s)]
+    omega
+  have nz (t) (ht : t ∈ Ioo a b) (g : z t = 0) : False := by
+    have mem : t ∈ zeros z a := ⟨⟨ht.1,ht.2.trans b1⟩,g⟩
+    rw [← ins,mem_insert_iff] at mem
+    exact mem.elim ht.2.ne (fun m => ht.2.not_ge m.1.1.le)
+  obtain ⟨za,eq'⟩ := extend d nz
+  refine ⟨za,fun t ht => ?_,by omega⟩
+  exact (le_total t b).elim (fun l => eq' ⟨ht.1,l⟩) (fun l => eq ⟨l,ht.2⟩)
+termination_by (zeros u a).ncard
+decreasing_by omega
+
+/-- Strict comparison of same-index Dirichlet tones, by counting zeros in the
+    half-open nodal intervals. Equality of counts forces equality of weights. -/
+theorem thicker (r : Rope p w) (s : Rope p W) (hw : ∀ t ∈ J, w t ≤ W t)
+    (ne : ¬ EqOn w W J) (h : Tone p w u v l n) (k : Tone p W z q L n) : L < l := by
+  by_contra! e
+  exact ne (rigid r h k s.cw hw e le_rfl zero_lt_one h.start
+    (by have := h.count; have := k.count; omega)).2.1
 

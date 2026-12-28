@@ -1,0 +1,146 @@
+# What the text states in its own words, for a certificate.
+- id: two-questions
+  place: 'The law "Two questions", try base, try single'
+  claim: 'Let $f, g$ be polynomials whose coefficients are whole numbers $\ge 0$, with $f(1) = g(1) = s$ and $f(s + 1) = g(s + 1)$. Then $f = g$. For each whole number $a \ge 0$ there are two different polynomials of this kind with the same value at $a$.'
+  lean:
+    status: open
+- id: transcendental-question
+  place: 'Try pi'
+  claim: 'If $f$ and $g$ are polynomials with whole coefficients and $f(\pi) = g(\pi)$, then $f = g$.'
+  lean:
+    status: open
+- id: negative
+  place: 'Try negative, try balanced'
+  claim: 'For each finite set $A$ of whole numbers there is a polynomial $f \neq 0$ with whole coefficients that is $0$ on $A$. If all coefficients of $f$ and of $g$ are whole numbers from $-4$ to $4$ and $f(10) = g(10)$, then $f = g$.'
+  lean:
+    status: open
+- id: width
+  place: 'Try width'
+  claim: 'Let $f, g$ have at most $n$ coefficients, whole numbers from $0$ to $M$, and let $B > nM^2$ and $B \ge 2$. Then all coefficients of $fg$ are less than $B$, and they are the digits of $f(B)g(B)$ in base $B$.'
+  lean:
+    status: open
+- id: fibonacci-fraction
+  place: 'Try fibonacci'
+  claim: 'With $F_0 = 0$, $F_1 = 1$, $F_{n + 2} = F_{n + 1} + F_n$ the sum of all $F_n / 1000^{n + 1}$ for $n \ge 0$ is $\frac{1}{998999}$.'
+  lean:
+    status: open
+- id: whole-numbers-fraction
+  place: 'Try missing, try squares'
+  claim: 'The sum of all $n / 100^{n + 1}$ is $\frac1{9801}$. For $0 \le i \le 101$ the digits of $\frac{1}{9801}$ at the places $2i + 1$ and $2i + 2$ after the point form the number $i$ for $i \le 97$, and $99, 0, 1, 2$ for $i = 98, 99, 100, 101$. The sum of all $n^2 / 1000^n$ is $\frac{1001000}{997002999}$.'
+  lean:
+    status: open
+- id: blind-places
+  place: 'Try blind, try enemy'
+  claim: 'Let $p$ be a prime, and let $f \neq g$ be polynomials of degree less than $n$ over $\mathbb Z/p$. Then $f(a) = g(a)$ for at most $n - 1$ elements $a$. If $p \ge 27$ and $27^n > p$, then for each $a \in \mathbb Z/p$ there are two different lists of $n$ whole numbers from $0$ to $26$ that give polynomials with the same value at $a$.'
+  lean:
+    status: open
+- id: rare-zeros
+  place: 'The law "Zeros are rare", try rare, try proof'
+  claim: 'A polynomial $f \neq 0$ of total degree $d$ in $n \ge 1$ letters over a field $F$ has at most $dq^{n - 1}$ zeros in $S^n$ for a set $S \subseteq F$ with $q \ge 1$ elements.'
+  lean:
+    status: open
+- id: dice-mod-five
+  place: 'Try five'
+  claim: 'For $k \ge 0$ the number of $k$-tuples of whole numbers from $1$ to $6$ whose sum has the remainder $r$ on division by $5$ is $\frac{6^k - 1}5 + 1$ if $r$ is the remainder of $k$, and $\frac{6^k - 1}5$ otherwise.'
+  lean:
+    status: open
+- id: dice-mod-seven
+  place: 'Try seven'
+  claim: 'For $k \ge 0$ the number of $k$-tuples of whole numbers from $1$ to $6$ whose sum is divisible by $7$ is $\frac{6^k + 6(-1)^k}7$.'
+  lean:
+    status: open
+- id: every-nth
+  place: 'The law "Every n-th coefficient", try turning'
+  claim: 'Let $f = \sum a_kX^k$ be a complex polynomial, $n \ge 1$ and $\omega = e^{2\pi i/n}$. Then the sum of the $a_k$ with $n \mid k$ is $\frac1n\sum_{j = 0}^{n - 1}f(\omega^j)$.'
+  lean:
+    status: open
+- id: subsets
+  place: 'Try subsets, try primes'
+  claim: 'For an odd prime $p$ the number of subsets of $\{1, \dots, 2p\}$ whose sum is divisible by $p$ is $\frac{4^p + 4(p - 1)}p$.'
+  lean:
+    status: open
+- id: divided-differences
+  place: 'Try differences'
+  claim: 'For a polynomial $f$ with whole coefficients and whole numbers $a, b$ the number $a - b$ divides $f(a) - f(b)$.'
+  lean:
+    status: open
+- id: no-circle-of-three
+  place: 'The law "No circle of three", try circle'
+  claim: 'Let $f \in \mathbb Z[X]$, $x \in \mathbb Z$, $m \ge 1$ and $f^m(x) = x$, where $f^m$ is $f$ applied $m$ times. Then $f(f(x)) = x$.'
+  lean:
+    status: open
+- id: denominators
+  place: 'Try quarter, try denominators'
+  claim: 'Under $x \mapsto x^2 - \frac{29}{16}$ the numbers $-\frac14, -\frac74, \frac54$ form a circle. If $c$ is a whole number and $x$ is a rational number with $g^m(x) = x$ for $g(x) = x^2 + c$ and some $m \ge 1$, then $x$ is a whole number.'
+  lean:
+    status: open
+- id: behind-the-powers
+  place: 'The law "The polynomials behind the powers", try reciprocal, try behind'
+  claim: 'For each $n \ge 1$ there is exactly one $P_n \in \mathbb Z[X]$ with $P_n(x + \frac1x) = x^n + \frac1{x^n}$ for all complex $x \neq 0$. For $m, n \ge 1$ it is $P_m(P_n(X)) = P_{mn}(X)$.'
+  lean:
+    status: open
+- id: nearly-whole
+  place: 'Try nearly'
+  claim: '$(2 + \sqrt3)^{10} + (2 - \sqrt3)^{10} = 524174$ and $0 < (2 - \sqrt3)^{10} < 2 \cdot 10^{-6}$.'
+  lean:
+    status: open
+- id: heptagon
+  place: 'Try heptagon'
+  claim: 'For $\varphi = \frac{2\pi}7$ the numbers $2\cos\varphi, 2\cos2\varphi, 2\cos4\varphi$ are different, and $x \mapsto x^2 - 2$ sends the first to the second, the second to the third and the third to the first.'
+  lean:
+    status: open
+- id: at-most-one-partner
+  place: 'Try unique'
+  claim: 'Let $c \in \mathbb R$, $q = X^2 + c$ and $n \ge 1$. There is at most one $P \in \mathbb R[X]$ of degree $n$ with $P(q(X)) = q(P(X))$.'
+  lean:
+    status: open
+- id: two-families
+  place: 'The law "Only two families", try families'
+  claim: 'If $c \in \mathbb R$ and $P \in \mathbb R[X]$ of degree $3$ satisfies $P(X^2 + c) = P(X)^2 + c$, then $c = 0$ and $P = X^3$, or $c = -2$ and $P = X^3 - 3X$.'
+  lean:
+    status: open
+- id: plane-lines
+  place: 'Try plane'
+  claim: 'A set of points of $F^2$ over a field with $q$ elements that contains a line in every direction has at least $\frac{q(q + 1)}2$ points. For $q = 5$ the smallest number is $17$.'
+  lean:
+    status: open
+- id: kakeya
+  place: 'The law "Lines in every direction", try vanish, try along, try finish'
+  claim: 'Let $F$ be a field with $q$ elements, $n \ge 1$, and let $E \subseteq F^n$ contain a line $\{a + tb : t \in F\}$ for each $b \neq 0$. Then $|E| \ge \binom{q + n - 1}n \ge \frac{q^n}{n!}$.'
+  lean:
+    status: open
+- id: sets-of-cards
+  place: 'Try sum'
+  claim: 'Three elements $u, v, w$ of $\mathbb Z/3$ have the sum $0$ exactly if they are all equal or all different. There are $1080$ sets of three different elements of $(\mathbb Z/3)^4$ with the sum $0$. There are $20$ elements of $(\mathbb Z/3)^4$ among which no three different ones have the sum $0$.'
+  lean:
+    status: open
+- id: few-return
+  place: 'Try fixed'
+  claim: 'Let $f \in \mathbb Z[X]$ have the degree $n \ge 2$. There are at most $n$ whole numbers $x$ with $f^m(x) = x$ for some $m \ge 1$.'
+  lean:
+    status: open
+- id: one-and-minus-one
+  place: 'Try four'
+  claim: 'If $f \in \mathbb Z[X]$ has the value $1$ at four different whole numbers, it does not have the value $-1$ at any whole number. The polynomial $1 + (X - 1)(X + 1)(X + 2)$ is $1$ at $1, -1, -2$ and $-1$ at $0$.'
+  lean:
+    status: open
+- id: product-of-caps
+  place: 'Try caps'
+  claim: 'Call $A \subseteq (\mathbb Z/3)^k$ free if no three different elements of it have the sum $0$. The largest free sets of $(\mathbb Z/3)^2$ have four elements. If $A \subseteq (\mathbb Z/3)^k$ and $B \subseteq (\mathbb Z/3)^l$ are free, then $A \times B$ is free.'
+  lean:
+    status: open
+- id: three-products
+  place: 'Try karatsuba, try thousand'
+  claim: 'In every commutative ring $(aX + b)(cX + d) = acX^2 + ((a + b)(c + d) - ac - bd)X + bd$.'
+  lean:
+    status: open
+- id: circles-of-two
+  place: 'Try pairs'
+  claim: 'For rational numbers $x \neq y$ and $c$ it holds that $x^2 + c = y$ and $y^2 + c = x$ if and only if $x + y = -1$ and $c = -(x^2 + x + 1)$.'
+  lean:
+    status: open
+- id: eight-return
+  place: 'Try count'
+  claim: 'For $g(x) = x^2 - 2$ there are exactly $8$ real numbers $x$ with $g(g(g(x))) = x$. Those with $g(x) = x$ are $2$ and $-1$.'
+  lean:
+    status: open

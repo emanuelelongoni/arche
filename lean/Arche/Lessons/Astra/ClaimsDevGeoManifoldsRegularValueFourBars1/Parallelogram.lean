@@ -30,14 +30,16 @@ def second (ha : 0 < a) (hd : 0 < d) (hne : a ≠ d) (z : Circle) : Circle :=
     have e : (a : ℂ)*z.val-d = z.val * conj ((a : ℂ)-d*z.val) := by
       have h : z.val * conj z.val = 1 := by simp [Complex.mul_conj']
       rw [map_sub, map_mul, Complex.conj_ofReal, Complex.conj_ofReal]
-      linear_combination -(d : ℂ)*h
+      linear_combination (d : ℂ)*h
     rw [norm_div, e, norm_mul, Circle.norm_coe, one_mul, RCLike.norm_conj,
       div_self (norm_ne_zero_iff.mpr (denom ha hd hne z))]⟩
 
 private theorem cont (ha : 0 < a) (hd : 0 < d) (hne : a ≠ d) :
     Continuous (second ha hd hne) := by
-  apply Continuous.subtype_mk
-  exact Continuous.div (by fun_prop) (by fun_prop) (denom ha hd hne)
+  have h : Continuous (fun z : Circle => z.val) := continuous_subtypeVal
+  have num : Continuous (fun z : Circle => (a : ℂ)*z.val-d) := (continuous_const.mul h).sub continuous_const
+  have den : Continuous (fun z : Circle => (a : ℂ)-d*z.val) := continuous_const.sub (continuous_const.mul h)
+  exact Continuous.subtype_mk (num.div den (denom ha hd hne)) _
 
 def graph (f : Circle → Circle) := {p : Circle × Circle | p.2 = f p.1}
 
@@ -54,14 +56,14 @@ private theorem diff (x w : ℝ) :
       (2*Complex.I*(Circle.exp x).val)*(sin w : ℂ) := by
   rw [sub_eq_add_neg x w, Circle.exp_add, Circle.exp_add, Circle.coe_mul, Circle.coe_mul]
   have e : (Circle.exp w).val - (Circle.exp (-w)).val = 2*Complex.I*(sin w : ℂ) := by
-    simp [Circle.coe_exp, Complex.exp_mul_I, ← Complex.ofReal_sin, ← Complex.ofReal_cos]
+    simp only [Circle.coe_exp, Complex.exp_mul_I, ← Complex.ofReal_sin, ← Complex.ofReal_cos, Complex.sin_neg, Complex.cos_neg, Complex.ofReal_neg]
     ring
   linear_combination (Circle.exp x).val*e
 
 private theorem eqSecond (ha : 0 < a) (hd : 0 < d) (hne : a ≠ d) (z y : Circle) :
     y = second ha hd hne z ↔
       (a : ℂ)*(y.val-z.val) - d*(z.val*y.val-1) = 0 := by
-  rw [Subtype.ext_iff]
+  rw [← Circle.coe_inj]
   change y.val = ((a : ℂ)*z.val-d)/((a : ℂ)-d*z.val) ↔ _
   rw [eq_div_iff (denom ha hd hne z)]
   constructor <;> intro h <;> linear_combination h
@@ -80,10 +82,10 @@ private theorem lines (ha : 0 < a) (hd : 0 < d) (hne : a ≠ d) (t u : ℝ) :
     exact diff x w
   have p : (Circle.exp t).val*(Circle.exp u).val - 1 = m * (sin x : ℂ) := by
     rw [← Circle.coe_mul, ← Circle.exp_add, show t+u = x+x by unfold x; ring]
-    simpa [sub_self] using diff x x
+    simpa only [sub_self, Circle.exp_zero, Circle.coe_one, m] using diff x x
   constructor
   · change Circle.exp u = Circle.exp t ↔ sin w = 0
-    rw [Subtype.ext_iff, ← sub_eq_zero, e, mul_eq_zero, or_iff_right hm, Complex.ofReal_eq_zero]
+    rw [← Circle.coe_inj, ← sub_eq_zero, e, mul_eq_zero, or_iff_right hm, Complex.ofReal_eq_zero]
   · change Circle.exp u = second ha hd hne (Circle.exp t) ↔ a*sin w-d*sin x = 0
     rw [eqSecond, e, p]
     have h : (a : ℂ)*(m*sin w)-d*(m*sin x) = m*((a*sin w-d*sin x : ℝ) : ℂ) := by

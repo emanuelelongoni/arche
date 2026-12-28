@@ -44,7 +44,7 @@ lemma distances (p : ℂ) {c : ℝ} (hc : 0 < c) :
     have hn : 0 < ‖p‖ := norm_pos_iff.mpr h
     refine ⟨⟨p / (‖p‖:ℂ), ?_⟩,?_⟩
     · apply mem_sphere_zero_iff_norm.mpr
-      simp [norm_div, div_self hn.ne']
+      simp [div_self hn.ne']
     · change p = _ * (p / (‖p‖:ℂ))
       field_simp
   apply (isPreconnected_range (f := fun z : Circle => ‖p - (c : ℂ)*z.val‖) (by fun_prop)).Icc_subset
@@ -64,7 +64,7 @@ theorem rotation {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 
   rw [Complex.norm_real,Real.norm_eq_abs,abs_of_pos hd,abs_sub_comm d a,add_comm d a] at h
   rw [← h,Set.range_subset_iff]
   have ex := Circle.exp_surjective
-  rw [← ex.forall]
+  rw [ex.forall]
   apply forall_congr'
   intro t
   let p := (a:ℂ)*(Circle.exp t).val-d
@@ -72,7 +72,7 @@ theorem rotation {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 
   change _ ↔ ‖p‖ ∈ _
   have e : (∃ u, G a c d t u = b^2) ↔
       b ∈ Set.range (fun z : Circle => ‖p - (c : ℂ)*z.val‖) := by
-    rw [Set.mem_range,← ex.exists]
+    rw [Set.mem_range,ex.exists]
     apply exists_congr
     intro u
     dsimp only [p]

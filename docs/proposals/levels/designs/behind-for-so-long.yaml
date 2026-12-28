@@ -1,0 +1,33 @@
+title: Behind for so long
+question: Why does a table of the primes not show what happens in the end?
+answer: >-
+  Because it sees only the logarithm of its last number. On the scale of the square root the count of the primes is a drift of minus one and a sum of waves in the logarithm, one for each pair of zeros. The first twenty waves together cannot make up for the drift. More of them can, and near the start they do, since the trivial zeros force it. What finitely many waves did once they do again, but only after a wait that is long beyond any table. If a zero lies off the middle line, the waves are larger still.
+belongs: >-
+  A reading belongs if it says how the zeros of zeta make the error in the count of the primes change its sign, or how large it must be again and again. Upper bounds for the error, and the proof that the count is asymptotic to the integral, belong with the question why the prime number theorem is true. Races between two classes of primes would belong here too, but have no entries yet.
+readings:
+  - id: why-no-table-shows-it
+    question: Why would no table have shown it?
+    role: spine
+    exists: dev.nt.oscillation.littlewood.no-table
+    answer: >-
+      The drift comes from the squares of the primes, and each wave is feeble against it. Near the time zero all waves are in step, and enough of them climb above any height. A mean with a nonnegative weight carries this to late times, and hears only finitely many waves. So no bound on one side can hold. A bound on one side would also put all zeros on the middle line, so the other case needs no waves at all.
+    opening: >-
+      From two to ten million million million the number of primes is smaller than the logarithmic integral, without an exception. And yet the primes overtake it, again and again. What keeps them behind for so long?
+    able:
+      - say where the drift in the count of the primes comes from
+      - explain why finitely many waves return nearly to an earlier position, and how long that may take
+      - use a nonnegative sum of waves as a weight that hears only some frequencies
+      - conclude from a bound on one side how far a transform converges
+    needs: {}
+    helps:
+      pnt/what-zeta-function-know: The zeta function, its product over the primes and its zeros.
+      pnt/what-best-known-remainder-say: The formula with one term for each zero, for the weighted count.
+      continued/what-can-be-promised: Several numbers that are nearly whole at the same time.
+    atoms: [nt.oscillation.littlewood, nt.oscillation.returning-waves, nt.oscillation.all-zeros, nt.oscillation.landau-integral, nt.oscillation.one-sided, nt.explicit.prime-count]
+    shows:
+      proofs: [nt.oscillation.littlewood.proof, nt.oscillation.returning-waves.proof, nt.oscillation.all-zeros.proof, nt.oscillation.landau-integral.proof, nt.oscillation.one-sided.proof, nt.explicit.prime-count.proof]
+      refutes: [nt.oscillation.false-always-below]
+    leads:
+      pnt/what-best-known-remainder-say: How large can the error be at most?
+    note: >-
+      Begin with the table and take its side. The wrong turn is to look for one late moment at which the first waves are in step, and to forget the rest, whose heights have an infinite sum. The weight is the remedy. Say plainly that the start has nothing to do with primes. The reader adds waves near zero, and then waits for their return. Close with x.nt.oscillation.mobius.

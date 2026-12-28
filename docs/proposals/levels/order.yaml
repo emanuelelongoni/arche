@@ -1272,27 +1272,6 @@ inequalities-ana/what-derivative-control:
   inequalities-ana/how-product-sums-bounded: ana.inequalities-two.hardy uses ana.inequalities-two.hoelder, and 3 more
   inequalities-ana/what-convexity-give-for-nothing: ana.ineq.nesbitt uses ana.ineq.amgm-two, and 2 more
   limit-integral/may-one-integrate-either-order: ana.inequalities-two.hardy uses ana.measure.fubini, and 1 more
-residues/what-happens-near-hole:
-  holomorphic/how-rigid-such-function: ana.complex.removable uses ana.complex.local-form
-  holomorphic/what-circle-know-about-inside: ana.complex.removable uses ana.complex.analytic, and 1 more
-residues/how-integral-count-zeros:
-  continuity/why-no-value-skipped: ana.complex.rouche uses ana.cont.intermediate
-  holomorphic/how-rigid-such-function: ana.complex.argument uses ana.complex.identity, and 1 more
-  residues/what-happens-near-hole: ana.complex.argument uses ana.complex.residue
-residues/which-definite-integrals-fall-residues:
-  continuation/what-functions-with-given-zeros: ana.gamma.reflection uses ana.gamma.sine
-  continuation/what-gamma-function: ana.gamma.reflection uses ana.gamma.beta
-  holomorphic/what-circle-know-about-inside: ana.complex.residue uses ana.complex.cauchy-formula
-  residues/what-happens-near-hole: ana.complex.residue uses ana.complex.removable
-residues/why-integral-only-whole-numbers:
-  cohomology/what-can-integrals-differential-forms: ana.forms.winding uses ana.forms.homotopy
-  compact-operators/what-can-known-about-operator: ana.fredholm.toeplitz uses ana.fredholm.atkinson
-  compact-operators/what-index-count: ana.fredholm.toeplitz uses ana.fredholm.toeplitz-products
-  continuity/why-no-value-skipped: ana.complex.rouche uses ana.cont.intermediate
-  flux/when-does-way-matter: ana.forms.winding uses ana.forms.poincare
-  holomorphic/how-rigid-such-function: ana.complex.argument uses ana.complex.identity
-  loops-first/how-one-measure-angle-along: ana.forms.winding uses top.loops.path-lifting, and 1 more
-  residues/what-happens-near-hole: ana.complex.argument uses ana.complex.residue
 continuation/what-functions-with-given-zeros:
   holomorphic/what-circle-know-about-inside: ana.conformal.mittag-leffler uses ana.complex.analytic, and 1 more
 continuation/why-has-zeta-function-symmetry:
@@ -1603,15 +1582,13 @@ pnt/can-done-without-complex-numbers:
   arithmetic-functions/what-mobius-undo: nt.elementary-primes.equivalents uses nt.functions.mobius-sum, and 1 more
   primes-first/how-many-there-up-x: nt.elementary-primes.mangoldt-sums uses nt.functions.chebyshev-order
 pnt/what-best-known-remainder-say:
-  arithmetic-functions/how-large-typical-value: nt.elementary-primes.remainder uses nt.functions.harmonic-sum
-  holomorphic/how-rigid-such-function: nt.explicit.riemann-hypothesis uses ana.complex.identity
-  holomorphic/what-circle-know-about-inside: nt.explicit.zeros uses ana.complex.analytic
-  holomorphic/when-does-a-round-trip-cost-nothing: nt.explicit.formula uses ana.complex.goursat, and 1 more
-  holomorphic/where-can-it-be-largest: nt.explicit.zeros uses ana.complex.open-mapping
-  pnt/can-done-without-complex-numbers: nt.elementary-primes.remainder uses nt.elementary-primes.mangoldt-sums
-  pnt/what-zeta-function-know: nt.explicit.formula uses nt.analytic.zeta, and 2 more
-  residues/what-happens-near-hole: nt.explicit.formula uses ana.complex.residue
-  zeros/how-many-zeros-can-bounded: nt.explicit.zeros uses ana.conformal.jensen
+  arithmetic-functions/what-mobius-undo: nt.explicit.mobius-sums uses nt.functions.mobius-sum, and 1 more
+  holomorphic/how-rigid-such-function: nt.explicit.mobius-sums uses ana.complex.identity, and 2 more
+  holomorphic/what-circle-know-about-inside: nt.explicit.mobius-sums uses ana.complex.morera, and 1 more
+  holomorphic/when-does-a-round-trip-cost-nothing: nt.explicit.formula uses ana.complex.goursat, and 2 more
+  holomorphic/where-can-it-be-largest: nt.explicit.mobius-sums uses ana.complex.open-mapping, and 1 more
+  pnt/can-done-without-complex-numbers: nt.elementary-primes.remainder uses nt.elementary-primes.mangoldt-sums, and 1 more
+  pnt/what-zeta-function-know: nt.explicit.formula uses nt.analytic.zeta, and 4 more
 progressions/what-character-for:
   duality-ab/how-many-characters-has-finite: grp.abelian.orthogonality-relations uses grp.abelian.character-extension
   holomorphic/how-rigid-such-function: nt.analytic.landau uses ana.complex.identity
@@ -1619,8 +1596,17 @@ progressions/what-character-for:
   pnt/what-zeta-function-know: nt.analytic.characters uses nt.analytic.zeta
 progressions/why-there-no-zero-at:
   loops-first/how-one-measure-angle-along: nt.analytic.dirichlet uses top.loops.lifting
+  primes-first/how-many-there-up-x: nt.progressions.product-in-order uses nt.elementary-primes.mangoldt-sums
   primes-first/which-limit-is-possible: nt.analytic.mertens uses nt.functions.mertens-first
-  progressions/what-character-for: nt.analytic.dirichlet uses grp.abelian.orthogonality-relations, and 1 more
+  progressions/what-character-for: nt.analytic.dirichlet uses grp.abelian.orthogonality-relations, and 2 more
+  series/may-terms-moved: nt.progressions.product-in-order uses ana.series.dirichlet-test
+progressions/does-each-class-get-its-share:
+  holomorphic/what-circle-know-about-inside: nt.progressions.prime-number-theorem uses ana.complex.morera
+  pnt/how-analysis-return-counting: ana.tauberian.dirichlet-series uses nt.analytic.newman, and 1 more
+  pnt/what-zeta-function-know: nt.progressions.prime-number-theorem uses nt.analytic.zeta
+  primes-first/how-many-there-up-x: nt.progressions.prime-number-theorem uses nt.primes.chebyshev-upper
+  progressions/what-character-for: nt.progressions.line-one uses nt.analytic.characters, and 1 more
+  progressions/why-there-no-zero-at: nt.progressions.line-one uses nt.analytic.l-one
 sieves/what-simplest-sieve-give:
   arithmetic-functions/what-mobius-undo: nt.sieves.legendre uses nt.functions.mobius-sum
   primes-first/how-many-there-up-x: nt.elementary-primes.smooth uses nt.functions.chebyshev-order

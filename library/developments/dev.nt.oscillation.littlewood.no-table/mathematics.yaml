@@ -1,0 +1,43 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The sections "A drift and many waves" and "A listener who hears only the low notes"'
+  claim: >-
+    Suppose that every zero rho = beta + i gamma of the Riemann zeta function with 0 < beta < 1 has beta = 1/2. For x >= 2 let pi_0(x) be the mean of the
+    left and right limits of the prime counting function at x, and li the logarithmic integral from 0 (principal value).
+    Then the limit for T to infinity of the sum over the zeros with 0 < gamma <= T, with multiplicity, of (2/|rho|) cos(gamma ln x - arg rho) exists for every x >= 2,
+    and (pi_0(x) - li(x)) ln x / sqrt x + 1 + this limit tends to 0 for x to infinity.
+  lean:
+    scope: To be written.
+    status: open
+- id: m2
+  place: 'The section "In step at the start", with the margin note on before and after'
+  claim: >-
+    Suppose that every zero rho of zeta in the strip 0 < Re < 1 has the real part 1/2. For T > 0 and real v let S_T(v) be the sum over the zeros with
+    0 < gamma <= T, with multiplicity, of (2/|rho|) cos(gamma v - arg rho). For b > 0 and s = b + 1/2 the integral of b e^(-bv) S_T(v) over v > 0 tends to
+    (b/s) times the sum over all rho of s/(rho (s - rho)) for T to infinity. For every K there are T and v > 0 with S_T(v) > K, and there are T and v < 0 with S_T(v) < -K.
+    Moreover S_T(v) + S_T(-v) is the sum over the same zeros of 2 cos(gamma v)/|rho|^2.
+  lean:
+    scope: To be written.
+    status: open
+- id: m3
+  place: 'The section "What they did once they do again" and its pause'
+  claim: >-
+    Let gamma_1, ..., gamma_k be real numbers, Q >= 1 an integer and h > 0. There is an integer n with 1 <= n <= Q^k such that for w = nh every gamma_j w differs from an integer multiple of 2 pi
+    by less than 2 pi/Q. For real a_j and phi_j and S(u) = sum of a_j cos(gamma_j u - phi_j) one then has |S(w + v) - S(v)| <= (2 pi/Q) times the sum of the |a_j|, for all real v.
+  lean:
+    scope: To be written.
+    status: open
+- id: m4
+  place: 'The section "A listener who hears only the low notes"'
+  claim: >-
+    For an integer N >= 1 and real alpha and u, (1/N) |sum over 0 <= j < N of e^(i j alpha u)|^2 equals the sum over all integers n with |n| < N of (1 - |n|/N) e^(i n alpha u).
+  lean:
+    scope: To be written.
+    status: open
+- id: m5
+  place: 'The problem "Waves without a constant"'
+  claim: >-
+    Let h(u) be a finite sum of terms a_j cos(gamma_j u - phi_j) with real a_j, phi_j and gamma_j > 0. If there is u_0 with h(u) >= 0 for all u >= u_0, then h(u) = 0 for all real u.
+  lean:
+    scope: To be written.
+    status: open

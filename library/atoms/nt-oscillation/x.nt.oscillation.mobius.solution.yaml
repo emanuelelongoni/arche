@@ -19,7 +19,7 @@ body: |-
   *Step 2.* Part (a) holds. Let $g=K-h$, so $g(u)\ge0$ for large $u$, and its transform is $G(z)=\frac Kz-\frac1{s\zeta(s)}$. For real $s>\frac12$, $s\ne1$, we have $\zeta(s)\ne0$: it is positive for $s>1$, and negative for $s<1$ by [[nt.analytic.zeta-strip]]. At $s=1$ the function $\frac1\zeta$ is holomorphic with the value $0$. So $G$ is holomorphic near the real half-line $z>0$. By [[nt.oscillation.landau-integral]] the integral converges for $\operatorname{Re}z>0$ and is holomorphic there. So $\frac1{s\zeta(s)}$ has no pole with $\operatorname{Re}s>\frac12$, and $\zeta$ has no zero there. By [[nt.explicit.continuation]] (c) there is none with $0<\operatorname{Re}s<\frac12$ either.
 
   *Step 3.* Part (b) holds. Let $B$ be the integral of $|g(u)|$ from $0$ to a point from which on $g$ is not negative. For $\delta>0$ and real $\gamma$
-  $$|G(\delta+i\gamma)|\le\int_0^\infty|g(u)|e^{-\delta u}\,du\le G(\delta)+2B.$$
+  $$\begin{aligned}|G(\delta+i\gamma)|&\le\int_0^\infty|g(u)|e^{-\delta u}\,du\\&\le G(\delta)+2B.\end{aligned}$$
   As $\zeta(\frac12)\ne0$, the right side is at most $\frac K\delta$ plus a constant for $0<\delta\le1$. At a zero $\frac12+i\gamma$ of order $m$ the left side grows like a positive constant times $\delta^{-m}$. So $m=1$. $\blacksquare$
 
   *Remarks*

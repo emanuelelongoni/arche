@@ -48,6 +48,7 @@ theorem roots :
     linarith
 
 
+set_option maxHeartbeats 600000 in
 theorem poincare (F g : ℝ → ℝ) (h0 : F 0 = 0)
     (hd : ∀ x ∈ Icc (0:ℝ) 1, HasDerivWithinAt F (g x) (Icc 0 1) x)
     (hg : ContinuousOn g (Icc 0 1)) :
@@ -80,8 +81,8 @@ theorem poincare (F g : ℝ → ℝ) (h0 : F 0 = 0)
     rw [hh] at H
     rw [mul_comm]
     exact (div_le_iff₀ hp).mp (H.trans en)
-  have H := integral_mono_on zero_le_one ((hf.pow 2).intervalIntegrable_of_Icc
-    (μ := volume) zero_le_one) ((continuous_id.mul continuous_const).intervalIntegrable 0 1) main
+  have H := integral_mono_on (f := fun x : ℝ => F x ^ 2) (g := fun x : ℝ => x * E) zero_le_one ((hf.pow 2).intervalIntegrable_of_Icc
+    (μ := volume) zero_le_one) ((show Continuous (fun x : ℝ => x * E) by fun_prop).intervalIntegrable 0 1) main
   change (∫ t in (0:ℝ)..1, F t ^ 2) ≤ ∫ t in (0:ℝ)..1, t * E at H
   rw [intervalIntegral.integral_mul_const, integral_id] at H
   norm_num only [one_pow, zero_pow (by decide : 2 ≠ 0), sub_zero] at H

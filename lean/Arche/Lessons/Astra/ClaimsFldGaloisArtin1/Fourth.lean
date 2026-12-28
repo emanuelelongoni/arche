@@ -10,7 +10,7 @@ theorem certificate (L : Type*) [Field L] [Fintype L] (h : Fintype.card L = 64) 
       Nat.card (FixedPoints.subfield (Subgroup.zpowers σ) L) = 4 := by
   classical
   have hc : ringChar L = 2 := FiniteField.even_card_iff_char_two.mpr (by rw [h])
-  haveI : CharP L 2 := hc ▸ ringChar.charP L
+  have : CharP L 2 := hc ▸ ringChar.charP L
   let σ := (frobeniusEquiv L 2).trans (frobeniusEquiv L 2)
   have apply (x : L) : σ x = x^4 := by
     change (x^2)^2 = x^4
@@ -18,7 +18,7 @@ theorem certificate (L : Type*) [Field L] [Fintype L] (h : Fintype.card L = 64) 
   have ht : σ^3 = 1 := by
     ext x
     change σ (σ (σ x)) = x
-    rw [apply,apply,apply,← pow_mul,← pow_mul, show 4*4*4 = Fintype.card L by rw [h];decide]
+    rw [apply,apply,apply,← pow_mul,← pow_mul, show 4*4*4 = Fintype.card L by rw [h]]
     exact FiniteField.pow_card x
   have hn : σ ≠ 1 := by
     intro he
@@ -36,8 +36,9 @@ theorem certificate (L : Type*) [Field L] [Fintype L] (h : Fintype.card L = 64) 
   refine ⟨σ,apply,hg,?_⟩
   let G := Subgroup.zpowers σ
   let K := FixedPoints.subfield G L
-  letI : Fintype G := Fintype.ofFinite _
-  letI : Fintype K := Fintype.ofFinite _
+  have : Finite G := Nat.finite_of_card_ne_zero (by rw [show Nat.card G = 3 from hg];decide)
+  let : Fintype G := Fintype.ofFinite _
+  let : Fintype K := Fintype.ofFinite _
   have e : finrank K L = 3 := (FixedPoints.finrank_eq_card G L).trans (Nat.card_eq_fintype_card.symm.trans hg)
   have f : Fintype.card L = Fintype.card K ^ finrank K L := Module.card_eq_pow_finrank
   rw [h,e] at f

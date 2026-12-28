@@ -10,13 +10,15 @@ abbrev L := Arche.Lessons.Transcendental.SymmetricFunctions.Rat ℚ 3
 abbrev S := Equiv.Perm (Fin 3)
 abbrev move := act ℚ 3
 
+section
+attribute [local -instance] DivisionRing.toRatAlgebra
 def fixed (H : Subgroup S) := fixedField (H.map move)
 
 lemma deg (H : Subgroup S) : finrank (fixed H) L = Nat.card H := by
   have hinj : Function.Injective move :=
     action_injective (var ℚ 3) (var_independent ℚ 3) move (symmetric ℚ 3).1
   let e := H.equivMapOfInjective move hinj
-  letI : Finite (H.map move) := Finite.of_equiv H e.toEquiv
+  have : Finite (H.map move) := Finite.of_equiv H e.toEquiv
   exact (artin (H.map move)).2.1.trans (Nat.card_congr e.toEquiv).symm
 
 lemma mem (H : Subgroup S) (z : L) :
@@ -42,6 +44,8 @@ theorem certificate :
     | succ n ih =>
       rw [pow_succ, map_mul, AlgEquiv.mul_apply, hz]
       exact ih (Subgroup.npow_mem_zpowers _ _)
+/^end Arche/i end
+
   · rw [deg, Nat.card_zpowers]
     apply orderOf_eq_prime
     · ext i

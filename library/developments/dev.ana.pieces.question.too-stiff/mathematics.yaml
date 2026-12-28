@@ -2,8 +2,9 @@
 - id: m1
   place: Opening table
   claim: Let u be the weak solution of -Laplace u = 1 on the unit square with u = 0 on the border, and u_V the calculated
-    one for m x m squares with diagonals. The integral of u is 0.03514, that of u_V is 0.01563, 0.02881, 0.03342, 0.03470
-    for m = 2, 4, 8, 16, and the L^2 norms of grad(u - u_V) are 0.1397, 0.0796, 0.0415, 0.0210, all rounded.
+    one for m x m squares, each cut by the diagonal from the lower left to the upper right corner. The integral of u is
+    0.03514, that of u_V is 0.01563, 0.02881, 0.03342, 0.03470 for m = 2, 4, 8, 16, and the L^2 norms of grad(u - u_V) are
+    0.1397, 0.0796, 0.0415, 0.0210, all rounded to the last place shown, ties upwards.
   lean:
     scope: To be written.
     status: open
@@ -12,33 +13,43 @@
   claim: For 0 < y < 1 let z(x) = (1-y)x for x <= y and z(x) = y(1-x) for x >= y. For each absolutely continuous u on [0,1]
     with u(0) = u(1) = 0 the integral of u'z' is u(y).
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesQuestionTooStiff1/Evaluation.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesQuestionTooStiff1.Evaluation.certificate
+    scope: "Exact integral identity using the derivative of the explicit piecewise linear representer for all absolutely continuous functions with zero endpoints."
 - id: m3
   place: Note "In the plane the height at one point is not such a question"
   claim: On the smooth functions with compact support in the open unit square the map v -> v(p) is not continuous for the
     norm (int |grad v|^2)^(1/2), for any point p of the square.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesQuestionTooStiff1/Point.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesQuestionTooStiff1.Point.certificate
+    scope: "Failure of continuity at zero at every interior point. Smooth compactly supported functions taking value one there have arbitrarily small gradient norm on the square."
 - id: m4
   place: Drill "which-exact"
   claim: For the string with corners at 1/4, 1/2, 3/4 the calculated value of u(1/2), of u(1/4)+u(3/4) and of the integral
     of u' from 1/4 to 1/2 is exact for every continuous load. For f = 1 the calculated value of u(1/3) and that of the integral
     of u are not exact.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesQuestionTooStiff1/String.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesQuestionTooStiff1.String.certificate
+    scope: "Uses ana.pieces.string-exact (a) for identification with nodal interpolation. All three exact values for absolutely continuous shapes, and both failures for the checked unit-load solution."
 - id: m5
   place: Drill "finer-space"
   claim: 'For a symmetric form as in Cea''s lemma and V contained in W, both of finite dimension: f(u_V) <= f(u_W) <= f(u).'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesQuestionTooStiff1/Nested.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesQuestionTooStiff1.Nested.certificate
+    scope: "Monotonicity on arbitrary nested real subspaces with Galerkin solutions for a symmetric nonnegative bilinear form. No finite dimensionality needed."
 - id: m6
   place: Problem "Two fingers"
   claim: Let a be a symmetric bilinear form on a space V of functions, and Z_x, Z_y in V with a(v, Z_x) = v(x) and a(v,
     Z_y) = v(y) for all v in V. Then Z_x(y) = Z_y(x).
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaPiecesQuestionTooStiff1/Fingers.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaPiecesQuestionTooStiff1.Fingers.certificate
+    scope: "Symmetric bilinear form on any submodule of functions over a commutative semiring, with the two evaluation identities."

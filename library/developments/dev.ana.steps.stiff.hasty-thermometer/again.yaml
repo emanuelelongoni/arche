@@ -1,22 +1,26 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: "Too eager"
   ask: >-
-    The solution is smooth and slow. Why must Euler's method take tiny steps all the same?
+    After a short time the solution has become slow. Why must Euler's method go on in tiny steps all the same?
   say: >-
     It sees how fast a small difference shrinks at this moment and goes on at that speed for the whole step. For $y' = -1000(y - \cos t)$ a
     difference is multiplied by $1 - 1000h$. If $h > \frac{2}{1000}$, this is less than $-1$, and every small error starts a growing zigzag.
 - part: "Can a cleverer method help?"
   ask: >-
-    Why can no method that uses only earlier answers be safe for every step size?
+    In an explicit Runge–Kutta method each place where one asks, and also the new value, is the old value plus $h$ times a fixed combination of
+    the earlier answers. Why can no such method of order at least $1$ be safe for every step size?
   say: >-
     For $y' = \lambda y$ its step multiplies by a polynomial in $h\lambda$, and a method of order at least $1$ has one that is not constant.
-    So it is unbounded for $h\lambda \to -\infty$. If $|\lambda|h$ is too large, the calculated values grow while the solution dies out.
+    So it is unbounded for $h\lambda \to -\infty$. Take a real $\lambda < 0$ and $y(0) = 1$. If $h|\lambda|$ is large enough, the calculated values grow beyond
+    all bounds, while the solution tends to $0$.
 - part: "Ask at the other end"
   ask: >-
-    What does the implicit method keep from the law, and what follows for its error?
+    Let $\langle f(t, x) - f(t, w), x - w\rangle \le 0$ for all $t$, $x$ and $w$. What does the implicit method keep from such a law, and what
+    follows for its error?
   say: >-
-    If two solutions never move apart, two calculations do not either, however large the step is. So old errors do not grow, and the errors
-    of the single steps only add up: at most $\frac{tM}{2}h$, if $\|y''\| \le M$. The price is an equation to solve in each step.
+    Two calculations in implicit steps with the same times never move apart, however large the steps are, whenever their equations have
+    solutions. So old errors do not grow, and the errors of the single steps only add up. If the calculation begins exactly on a solution with
+    $\|y''\| \le M$, its error at the time $t = kh$ is at most $\frac{tM}{2}h$. The price is an equation to solve in each step.
 - part: "Halfway"
   ask: >-
     The trapezium rule has the higher order. In what is the implicit method better?

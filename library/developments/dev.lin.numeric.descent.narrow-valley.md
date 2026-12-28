@@ -92,7 +92,7 @@ Then $x_k$ is the lowest point of $f$ in the span of $b, Ab, \dots, A^{k-1}b$. F
 
 Why is one correction enough? All directions up to $p_{k-1}$ lie in the span $K$ of $b, \dots, A^{k-1}b$. The residual $r_k$ is perpendicular to $K$, because $x_k$ is the lowest point there. If $i \le k - 2$, then $Ap_i$ still lies in $K$. So $\langle r_k, Ap_i \rangle = 0$, and [$r_k$ is conjugate to $p_i$ already][^symmetry]. Only the last direction $p_{k-1}$ needs care.
 
-[^symmetry]: This uses $\langle r_k, Ap_i \rangle = \langle Ar_k, p_i \rangle$, that is, the symmetry of $A$. For other matrices the shortcut is lost, and one has to keep the old directions.
+[^symmetry]: This uses $\langle r_k, Ap_i \rangle = \langle Ar_k, p_i \rangle$, that is, the symmetry of $A$. Without the symmetry this argument no longer shows that one correction is enough.
 
 Try it by hand on $2x + y = 3$, $x + 2y = 0$. From $x_0 = (0, 0)$ the first direction is $b = (3, 0)$. With $Ap_0 = (6, 3)$ one gets $\alpha_0 = \frac{9}{18}$, so $x_1 = (\frac32, 0)$ and $r_1 = (0, -\frac32)$.
 
@@ -112,14 +112,14 @@ A point in the span of $b, Ab, \dots, A^{k-1}b$ is $s(A)b$ with a polynomial $s$
 
 $$\begin{gathered} x_* - s(A)Ax_* = Q(A)\,x_*, \\ Q(t) = 1 - t\,s(t) . \end{gathered}$$
 
-So $Q$ can be any polynomial of degree at most $k$ with $Q(0) = 1$, and the method finds the best one. It does so without being told. In a basis of eigenvectors $Q(A)$ multiplies each part of $x_*$ by $Q(\lambda)$. We measure errors by $|z|_A = \sqrt{\langle z, Az \rangle}$, and get
+So $Q$ can be any polynomial of degree at most $k$ with $Q(0) = 1$. We measure errors by $|z|_A = \sqrt{\langle z, Az \rangle}$. The point $x_k$ is the lowest one in the span, so the method finds, without being told, a polynomial for which $|Q(A)\,x_*|_A$ is smallest. In a basis of eigenvectors $Q(A)$ multiplies each part of $x_*$ by $Q(\lambda)$. So we get
 
 $$|x_k - x_*|_A \le \max_\lambda|Q(\lambda)| \cdot |x_*|_A$$
 
 for *every* such $Q$, where $\lambda$ runs through the eigenvalues. So we ask for a polynomial that is $1$ at $0$ and [small at all eigenvalues][^poly].
 
 [^poly]: ![poly]
-  The value at $0$ is $1$. The eigenvalues are the marks on the line. A polynomial of degree $3$ can vanish at three of them. For steepest descent one has no such choice.
+  The value at $0$ is $1$. The eigenvalues are the marks on the line. This polynomial has the degree $3$. Each of the first two zeros lies between two marks of a close pair, and here the polynomial is small at all four of them. If there were only three marks, it could be zero at all of them. For steepest descent one has no such choice.
 
 The best case is a polynomial that is *zero* at all of them.
 
@@ -127,17 +127,17 @@ The best case is a polynomial that is *zero* at all of them.
 Let $A$ be a symmetric real matrix whose eigenvalues are all positive, and let $d$ be the number of its different eigenvalues. In exact calculation the method of conjugate gradients from $x_0 = 0$ reaches the solution after at most $d$ steps.
 :::
 
-The size of the matrix does not occur. A million equations with three different eigenvalues need three steps.
+The size of the matrix does not occur. A million equations with three different eigenvalues need at most three steps, and exactly three if $b$ has a part in each of the three eigenspaces.
 
 ::live lin-numeric/three-zeros
 
-And if one knows nothing but the smallest eigenvalue $m$ and the largest $L$? Then one wants a polynomial that is small on the whole interval from $m$ to $L$. [The best ones are Chebyshev's][^cheb]. With $\kappa = \frac Lm$ they give
+And if one knows nothing but the smallest eigenvalue $m$ and the largest $L$? Then one wants a polynomial that is small on the whole interval from $m$ to $L$. [The best ones are Chebyshev's][^cheb]. With $\kappa = \frac Lm > 1$ they give
 
 $$|x_k - x_*|_A \le 2\left(\frac{\sqrt\kappa - 1}{\sqrt\kappa + 1}\right)^k|x_*|_A .$$
 
-For steepest descent the factor for each step is $\frac{\kappa - 1}{\kappa + 1}$ in the worst case. With $\kappa = 10\,000$ these are $0.9802$ and $0.9998$. To gain a given factor, one needs about $\sqrt\kappa$ steps where the other method may need $\kappa$.
+For steepest descent the factor for each step is $\frac{\kappa - 1}{\kappa + 1}$ in the worst case. With $\kappa = 10\,000$ these are $0.9802$ and $0.9998$. So to make the error smaller by a given factor, a number of steps of the order of $\sqrt\kappa$ is always enough, and often far fewer will do. Steepest descent may need a number of the order of $\kappa$.
 
-[^cheb]: They swing between two bounds as often as their degree allows. The proof of the estimate is [here](/atom/ana.optimisation.conjugate.proof).
+[^cheb]: Stretched to this interval and divided by its value at $0$, such a polynomial $P$ of degree $k$ takes the values $\pm M$ in turn at $k + 1$ points, where $M$ is its greatest absolute value there. Suppose that another polynomial $Q$ of degree at most $k$ with $Q(0) = 1$ had $|Q(t)| < M$ on the whole interval. Then $P - Q$ would change its sign from each of these points to the next. It would have $k$ zeros between them and one more at $0$, which is too many for its degree. The proof of the estimate is [here](/atom/ana.optimisation.conjugate.proof).
 
 ::drills polynomials
 
@@ -145,7 +145,9 @@ For steepest descent the factor for each step is $\frac{\kappa - 1}{\kappa + 1}$
 
 On paper the method ends after at most $n$ steps. For this reason it was first seen as a rival of elimination. With rounding the directions slowly lose their conjugacy, and the promise is broken.
 
-We took twelve unknowns and eigenvalues from $1$ to $10^8$. After twelve steps the error should be $0$. It was still $0.0008$ of its first size. After $31$ steps it was $10^{-14}$. So the method took longer than allowed, and arrived all the same.
+We took twelve unknowns and [eigenvalues from $1$ to $10^8$][^twelve]. After twelve steps the error should be $0$. It was still $0.0008$ of its first size. After $31$ steps it was about $10^{-14}$ of it. So the method took longer than allowed, and arrived all the same.
+
+[^twelve]: The matrix was diagonal with the entries $10^{8j/11}$ for $j = 0, \dots, 11$, all entries of $x_*$ were $1$, and the start was $0$. The machine kept about sixteen digits, and the error was measured by $|\cdot|_A$.
 
 It has a second life as a method that *comes near*. One stops when the residual is small enough, often long before $n$ steps. In each step the matrix is only asked for one product $Ap$. A matrix with millions of rows may have a few entries in each, and then this product is cheap.
 
@@ -176,7 +178,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A symmetric system with positive eigenvalues is the search for the lowest point of a bowl. Then "a better point" has a meaning.
 - When progress in one direction keeps spoiling another, look for the inner product in which the right directions are perpendicular.
-- If a method builds its answer from $b, Ab, A^2b, \dots$, its error is a polynomial in $A$. What the polynomial does at the eigenvalues tells how good it is.
+- If a method builds its answer from $b, Ab, A^2b, \dots$, its error is $Q(A)\,x_*$ with a polynomial $Q$ and $Q(0) = 1$. If $Q$ is small at all eigenvalues, the answer is good.
 - An algorithm that is exact on paper may be used as one that comes near. The estimate for $k$ steps then matters more than the theorem about $n$.
 :::
 

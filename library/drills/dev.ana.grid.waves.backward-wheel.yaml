@@ -23,8 +23,10 @@ piles:
     - 0
     explanation: 'Subtract multiples of $11$: $8 - 11 = -3$, $12 - 11 = 1$, $-6 + 11 = 5$ and $22 - 22 = 0$.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridWavesBackwardWheel2/Alias.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridWavesBackwardWheel2.Alias.slow_ones
+      scope: "Agreement of the actual complex waves at every grid point is equivalent to congruence modulo eleven. Each given frequency has exactly the stated representative in the slow band."
   - id: dev.ana.grid.waves.backward-wheel/three-points
     marks: {purpose: values-to-waves, capability: apply, about: [ana.grid.aliasing], needs: [], world: three points on a
         circle, load: 2, belief: The sum of waves stays between the given values.}
@@ -42,8 +44,10 @@ piles:
     explanation: Only the first value is not $0$, and there every wave is $1$. So each $\gamma_j$ is $\frac13 \cdot 3 =
       1$, and $F(x) = 1 + e^{\mathrm ix} + e^{-\mathrm ix} = 1 + 2\cos x$. At $\pi$ this is $-1$, below all given values.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridWavesBackwardWheel2/Three.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridWavesBackwardWheel2.Three.three_points
+      scope: "For arbitrary data with the three prescribed values, computes every discrete Fourier coefficient, the interpolant everywhere and at pi, and verifies all three samples."
 - name: divide
   title: Wave by wave
   show: 2
@@ -68,8 +72,10 @@ piles:
     explanation: The equation multiplies $\cos 3x$ by $10$, so $C = 1$. On $5$ points $3$ is taken for $3 - 5 = -2$, and
       $\cos 3x$ for $\cos 2x$. The number for this wave is $5$, so $C' = \frac{10}5 = 2$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridWavesBackwardWheel2/Solve.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridWavesBackwardWheel2.Solve.three_seen_as_two
+      scope: "Determines the exact amplitude within the given cosine form. Computes the full five-point transform and shows that spectral division gives twice the cosine at frequency two."
   - id: dev.ana.grid.waves.backward-wheel/one-solution
     marks: {purpose: when-division-fails, capability: recognise, about: [ana.grid.solve-by-waves], needs: [], world: equations
         on a circle, load: 2, belief: One can always divide wave by wave.}
@@ -91,11 +97,14 @@ piles:
     - 0
     - 3
     explanation: The wave $e^{\mathrm ijx}$ is multiplied by $j^2 + 3$, $j^2$, $4 - j^2$ and $\mathrm ij + 1$. The second
-      number is $0$ for $j = 0$ and the third one for $j = \pm2$. The other two are never $0$. There such a wave on the
-      right side has no solution, and on the left side one can add it for free.
+      number is $0$ for $j = 0$ and the third one for $j = \pm2$. The other two are never $0$. If the number of a wave is
+      $0$, there is no solution with this wave as the right side, and the wave can be added to any solution without changing
+      the right side.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridWavesBackwardWheel2/ODE.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridWavesBackwardWheel2.ODE.certificate
+      scope: "All four multipliers and their zeros, with unique smooth periodic solvability for every smooth complex forcing for choices zero and three by integrating factors. The two other choices fail uniqueness at zero forcing."
 - name: pay
   title: Do waves pay?
   show: 2
@@ -120,8 +129,10 @@ piles:
     explanation: The sum over $j > n$ is $2^{-n}$, and there are two sides. So the bound is $4 \cdot 2^{-n}$. For $n = 4$
       this is $\frac14$. Two more points mean one more $n$. For $\frac1{16}$ one needs $n = 6$, so $13$ points.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridWavesBackwardWheel2/Half.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridWavesBackwardWheel2.Half.halved_each_time
+      scope: "Evaluates the two infinite coefficient tails by pairing the positive and negative indices outside the band. Proves the bound for nine points, halving and the least admissible odd count."
   - id: dev.ana.grid.waves.backward-wheel/which-pay
     marks: {purpose: continue-into-the-plane, capability: recognise, about: [ana.grid.fast-fall], needs: [], world: functions
         on a circle, load: 2, belief: A continuous function has coefficients that fall fast.}
@@ -146,5 +157,7 @@ piles:
       $\sin^3x$ is a sum of four waves. At $0$ the function $|\sin x|$ has a corner. If its coefficients fell like a geometric
       sequence, the series would give a function that is smooth there.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaGridWavesBackwardWheel2/Fall.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaGridWavesBackwardWheel2.Fall.certificate
+      scope: "Proves the four geometric decay decisions for the normalized Fourier integrals with x=2πt. Uses contour shifts for all three positive cases and differentiability at the corner for the negative case."

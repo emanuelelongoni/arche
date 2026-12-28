@@ -65,18 +65,21 @@ lemma rod_iff (s : ℝ) (v w : Fin (M + 1) → ℝ) :
   · rintro ⟨h0,hM,h⟩
     funext j
     by_cases hj : 0 < j.val ∧ j.val < M
-    · simpa only [system, LinearMap.coe_mk, AddHom.coe_mk, data, right, left, dif_pos hj, if_pos hj] using h j hj.1 hj.2
+    · simpa only [system, LinearMap.coe_mk, AddHom.coe_mk, data, right, left,
+        dite_eq_left hj, ite_eq_left hj] using h j hj.1 hj.2
     have hw : w j = 0 := by
       rcases (show j = 0 ∨ j = Fin.last M by
         simp only [Fin.ext_iff, Fin.val_zero, Fin.val_last]; omega) with rfl|rfl
       · exact h0
       · exact hM
-    simp only [system, LinearMap.coe_mk, AddHom.coe_mk, data, right, left, dif_neg hj, if_neg hj, endpt, hw]
+    simp only [system, LinearMap.coe_mk, AddHom.coe_mk, data, right, left,
+      dite_eq_right hj, ite_eq_right hj, endpt, hw]
   · intro h
     refine ⟨?_, ?_, fun j h1 h2 => ?_⟩
     · simpa [system, data, right, left, endpt] using congrFun h 0
     · simpa [system, data, right, left, endpt] using congrFun h (Fin.last M)
-    · simpa only [system, LinearMap.coe_mk, AddHom.coe_mk, data, right, left, dif_pos (And.intro h1 h2), if_pos (And.intro h1 h2)] using congrFun h j
+    · simpa only [system, LinearMap.coe_mk, AddHom.coe_mk, data, right, left,
+        dite_eq_left (And.intro h1 h2), ite_eq_left (And.intro h1 h2)] using congrFun h j
 
 /-- The extrema of the data include the two fixed zeros and exactly the
 interior values of v, even when the interior is empty. -/
@@ -93,3 +96,21 @@ theorem rod (s : ℝ) (hs : 0 < s) (v : Fin (M + 1) → ℝ) :
     rw [(rod_iff _ _ _).mp hu]
     exact ⟨inf'_le _ (mem_univ j), le_sup' _ (mem_univ j)⟩
 
+
+/-- One step on a ring cannot enlarge the maximum absolute error. -/
+theorem ring_error {N : ℕ} [NeZero N] (s ε : ℝ) (hs : 0 < s) (v w δ η : ZMod N → ℝ)
+    (step : ∀ j, w j - s * (w (j+1) - 2 * w j + w (j-1)) = v j)
+    (perturbed : ∀ j, (w+η) j - s * ((w+η) (j+1) - 2 * (w+η) j + (w+η) (j-1)) = (v+δ) j)
+    (err : ∀ j, |δ j| ≤ ε) : ∀ j, |η j| ≤ ε := by
+  let r (j : ZMod N) := j + 1
+  let l (j : ZMod N) := j - 1
+  have hw : system r l s w = v := funext step
+  have hp : system r l s (w + η) = v + δ := funext perturbed
+  rw [map_add, hw] at hp
+  have he : system r l s η = δ := add_left_cancel hp
+  have h := bounds r l hs η (a := -ε) (b := ε)
+    (fun j => by rw [he]; exact abs_le.mp (err j))
+  exact fun j => abs_le.mpr (h j)
+
+end
+end Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved1.Maximum

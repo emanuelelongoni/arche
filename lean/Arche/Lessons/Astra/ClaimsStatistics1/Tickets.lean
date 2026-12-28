@@ -75,3 +75,49 @@ theorem gaps (k N : ℕ) (hk : 1 ≤ k) (hN : k ≤ N) :
   push_cast at he
   linear_combination -he
 
+def G (m : ℕ) : ℝ := 5/4*m-1
+
+def Unbiased (g : Finset ℕ → ℝ) := ∀ N : ℕ, 4 ≤ N → mean 4 N g = N
+
+def mse (N : ℕ) (g : Finset ℕ → ℝ) := mean 4 N (fun s => (g s-N)^2)
+
+lemma count_pos (N : ℕ) (hN : 4 ≤ N) : 0 < ((draws 4 N).card : ℝ) := by
+  rw [count]
+  exact_mod_cast Nat.choose_pos hN
+
+lemma unbiased : Unbiased (fun s => G (M s)) := by
+  intro N hN
+  have he := gaps 4 N (by decide) hN
+  norm_num [mean] at he
+  have h := count_pos N hN
+  rw [mean, div_eq_iff h.ne']
+  unfold G
+  rw [sum_sub_distrib, ← mul_sum,sum_const,nsmul_eq_mul]
+  field_simp at he
+  linarith
+
+lemma total {g : Finset ℕ → ℝ} (hg : Unbiased g) (N : ℕ) :
+    (∑ s ∈ draws 4 N, g s) = N * ((draws 4 N).card : ℝ) := by
+  by_cases hn : 4 ≤ N
+  · exact (div_eq_iff (count_pos N hn).ne').mp (hg N hn)
+  have he : draws 4 N = ∅ := card_eq_zero.mp (by rw [count,Nat.choose_eq_zero_of_lt (by omega)])
+  simp [he]
+
+/-- Subtracting consecutive box totals gives equality of the two totals
+on each layer, including empty layers. -/
+lemma layer_zero {g : Finset ℕ → ℝ} (hg : Unbiased g) (N : ℕ) :
+    (∑ s ∈ layer 4 N, (g s - G (M s))) = 0 := by
+  have he := (total hg (N+1)).trans (total unbiased (N+1)).symm
+  rw [step,step 4 N (fun s => G (M s)),total hg,total unbiased] at he
+  rw [sum_sub_distrib]
+  exact sub_eq_zero.mpr (add_right_cancel he)
+
+theorem only_rule (h : ℕ → ℝ) (hh : Unbiased (fun s => h (M s))) (m : ℕ) (hm : 4 ≤ m) :
+    h m = 5/4*m-1 := by
+  obtain _|n := m
+  · omega
+  have e := layer_zero hh n
+  rw [layer_sum 3 n (fun t => h t - G t)] at e
+  have hc : 0 < (n.choose 3 : ℝ) := by exact_mod_cast Nat.choose_pos (show 3 ≤ n by omega)
+  exact sub_eq_zero.mp ((mul_eq_zero.mp e).resolve_left hc.ne')
+

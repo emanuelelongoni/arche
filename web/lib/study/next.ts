@@ -290,6 +290,8 @@ export function walked(d: Placing, b: Belief, log: Logged[], way: Way): (i: numb
 /** The goals that do not rest, in the reader's order. Everything has no way of its own and is not among them. */
 export const active = (s: Said) => goalsOf(s).filter((g) => g !== EVERYTHING && !s.rest?.includes(g));
 /** The readings on the ways to all these goals; null, if there is none. */
+/** Whether every goal rests: then nothing new is proposed, and only what was read comes back. */
+export const paused = (s: Said) => goalsOf(s).length > 0 && goalsOf(s).every((g) => s.rest?.includes(g));
 const wayAll = (d: NextData, s: Said) => (active(s).length ? new Set(active(s).flatMap((g) => [...wayTo(d, g)])) : null);
 /** So many of the last steps say whose turn it is. */
 const STEPS = 60;
@@ -397,6 +399,7 @@ export const eased = (r: NextReading, b: Pick<Belief, "held">) => (r.helps?.leng
 
 /** What to read next: the first, and at most two others, from other inquiries where there are any. */
 export function choose(d: NextData, b: Belief, log: Logged[], s: Said, now: number): number[] {
+  if (paused(s)) return [];
   const way = wayAll(d, s);
   const latest = log.length ? readingOf(d, log[log.length - 1].drill) : -1;
   const begun = latest < 0 ? null : d.readings[latest].inquiry;

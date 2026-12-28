@@ -83,7 +83,7 @@ export function turn(d: NextData, lanes: Lane[], has: (i: number) => boolean, of
       }
       const more = lane.read.filter((i) => lacks(i) && d.readings[i].inquiry === kind(last));
       const of = more.find(ready);
-      if (of !== undefined && (run < RUN || (run === RUN && more.length === 1))) return { lane, step: { of } };
+      if (of !== undefined && (run < RUN || run + more.length <= RUN + 2)) return { lane, step: { of } };
     }
   }
   const waits = open.map((l) => past.length - 1 - past.findLastIndex((x) => serves(l, x)));

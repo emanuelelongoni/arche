@@ -16,9 +16,9 @@ Of the 78 pairs of subjects 20 have nothing in common, and none lies inside anot
 
 1. **One order.** All goals together are one partial order in which each reading stands once. What was read for one goal is there for the others.
 2. **A goal inside another** is a stop on the way. It is reached first and costs nothing.
-3. **Turns.** After a few readings (3, or 4 if that ends the inquiry) the goal comes next that waited longest. A reading that serves several goals counts as a turn for each. A new goal has the next turn.
+3. **Turns.** After three readings the goal comes next that waited longest. If at most two readings of the inquiry are left on the way, they are read first (at most five in all), so that none comes back alone much later. A reading that serves several goals counts as a turn for each. A new goal has the next turn.
 4. **What is shared comes first** in the turn of a goal, but after three such readings comes one of its own, if one is open.
-5. **A goal that rests** takes no turns. What it shares with the others goes on. A goal that is reached takes none either.
+5. **A goal that rests** takes no turns. What it shares with the others goes on. A goal that is reached takes none either. If all goals rest, nothing new is proposed, and only what was read comes back.
 6. **One after the other** is possible too. The goals then come in the reader's order.
 
 ## Why these
@@ -27,13 +27,13 @@ All orders take equally long until everything is reached, since each reading is 
 
 | | by turns | one after the other |
 |---|---|---|
-| longest wait of a goal, in readings (median, 9 of 10 below) | 8, 12 | 34, 102 |
-| first reading that is only for this goal (median, 9 of 10 below) | 8th, 24th | 31st, 120th |
-| steps at which the inquiry changes | 38 % | 37 % |
-| the first goal is reached after this part of the whole | 44 % | 40 % |
+| longest wait of a goal, in readings (median, 9 of 10 below) | 9, 13 | 34, 102 |
+| first reading that is only for this goal (median, 9 of 10 below) | 8th, 26th | 31st, 120th |
+| steps at which the inquiry changes | 36 % | 37 % |
+| the first goal is reached after this part of the whole | 42 % | 40 % |
 | a goal is reached after this part, on average | 72 % | 71 % |
 
-The way to one goal already changes the inquiry often, so turns add almost no changes. With runs of 2 readings there are more changes (44 %), with 5 fewer (35 %) and longer waits. Without rule 4 one goal in ten waits 40 readings and more for something of its own instead of 24, and with shared readings only as long as there are any, 46.
+The way to one goal already changes the inquiry often, so turns add almost no changes. Stopping after exactly three readings gave a little more changes (38 %) and left single readings behind; finishing an inquiry with three left instead of two gained almost nothing. Without rule 4 one goal in ten waits 42 readings and more for something of its own instead of 26, and with shared readings only as long as there are any, 48.
 
 Research speaks for mixing, but not about this very case. In a meta-analysis of 59 studies mixing kinds of tasks helped (g = 0.42; 0.34 in mathematics), most where the kinds are easily confused ([Brunmair and Richter 2019](https://pubmed.ncbi.nlm.nih.gov/31556629/)). Those are exercises in one session and not whole subjects over months. For subjects in parallel or one after the other we found reports of single universities and no strong comparison. So the reader decides, and turns are only where we begin.
 

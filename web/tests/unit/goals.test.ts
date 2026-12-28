@@ -64,7 +64,7 @@ test("nothing in common: the goals take turns, and an inquiry is not torn apart"
   assert.equal(walk.length, x.size + y.size);
   // While both are open none waits longer than one turn of the other.
   const both = walk.slice(0, 1 + Math.min(walk.findLastIndex((i) => x.has(i)), walk.findLastIndex((i) => y.has(i))));
-  for (const way of [x, y]) assert.ok(waited(both, way) <= RUN + 1, `${waited(both, way)}`);
+  for (const way of [x, y]) assert.ok(waited(both, way) <= RUN + 2, `${waited(both, way)}`);
   // No turn ends after one reading, if its inquiry had more to give.
   for (let k = 1; k < both.length - 1; k++) {
     const [p, q, r] = [k - 1, k, k + 1].map((n) => real.readings[both[n]].inquiry);
@@ -104,7 +104,7 @@ test("three subjects, five subjects, and a long list of questions: every goal is
     assert.equal(new Set(walk).size, walk.length);
     assert.equal(walk.length, union(real, ...all).size);
     const open = lanesOf(real, all, "straight");
-    for (const l of open) assert.ok(waited(walk, l.way) <= (RUN + 1) * open.length, `${l.goal}: ${waited(walk, l.way)}`);
+    for (const l of open) assert.ok(waited(walk, l.way) <= (RUN + 2) * open.length, `${l.goal}: ${waited(walk, l.way)}`);
   }
 });
 
@@ -117,6 +117,9 @@ test("one after the other, a goal that rests, and one that goes on", () => {
   assert.deepEqual(new Set(only), union(real, a, c));
   const g = goals(real, sure((i) => t.has.has(i)), t.log, t.s, t.at)!;
   assert.deepEqual(g.goals.map((x) => [x.state, x.until === null]), [["reached", false], ["rest", true], ["reached", false]]);
+  const still = { ...want(a, b), rest: [a, b] };
+  assert.deepEqual([choose(real, sure(() => false), [], still, now), compose(real, sure(() => false), [], still, now).parts], [[], []], "all rest: nothing new");
+  assert.ok(!today(real, sure(() => false), [], still, now, 60).some((i) => i.kind === "read"));
   t.s.rest = [];
   assert.equal(play(real, t).length, [...wayTo(real, b)].filter((i) => !only.includes(i)).length);
 });

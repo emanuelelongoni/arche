@@ -20,8 +20,8 @@ lemma pos_idx (k : ℕ) (h : k < Fintype.card V) : (order V (idx k h)).val = k :
 omit [DecidableEq V] in
 lemma pos_eq {k : ℕ} {h : k < Fintype.card V} {i : V} :
     (order V i).val = k ↔ i = idx k h := by
-  rw [← pos_idx k h]
-  exact ⟨fun he => (order V).injective (Fin.ext he), fun e => congrArg _ (congrArg _ e)⟩
+  exact ⟨fun he => (order V).injective (Fin.ext (he.trans (pos_idx k h).symm)),
+    fun e => e.symm ▸ pos_idx k h⟩
 
 lemma lower {k : ℕ} {h : k < Fintype.card V} {i : V} (hi : k ≤ (order V i).val) :
     eig G k h ≤ (lap G).eigenvalues i := by
@@ -34,7 +34,7 @@ lemma lower {k : ℕ} {h : k < Fintype.card V} {i : V} (hi : k ≤ (order V i).v
 lemma zero_iff (hc : G.Connected) (hn : 0 < Fintype.card V) (i : V) :
     (lap G).eigenvalues i = 0 ↔ i = idx 0 hn := by
   have he := pieces G
-  rw [← Nat.card_eq_fintype_card G.ConnectedComponent,
+  rw [← (show Nat.card G.ConnectedComponent = Fintype.card G.ConnectedComponent from Nat.card_eq_fintype_card),
     (SimpleGraph.card_connectedComponent_eq_one_iff).mpr hc] at he
   obtain ⟨z,hz⟩ := Fintype.card_eq_one_iff.mp he
   have h0 : (lap G).eigenvalues (idx 0 hn) = 0 :=
@@ -60,7 +60,7 @@ lemma centered_mode (hc : G.Connected) {k : ℕ} (hk : k < Fintype.card V) (hk' 
     rw [Ne, zero_iff G hc (by omega), ← pos_eq, pos_idx]
     exact hk'.ne'
   have he := sym (lap G) (v (lap G) (idx k hk)) 1
-  rw [G.lapMatrix_mulVec_one_eq_zero, diagonal (lap G), smul_dotProduct, dotProduct_zero,
+  rw [G.lapMatrix_mulVec_one_eq_zero ℝ, diagonal (lap G), smul_dotProduct, dotProduct_zero,
     smul_eq_mul] at he
   exact (mul_eq_zero.mp he.symm).resolve_left hn
 
@@ -75,7 +75,75 @@ lemma second (hc : G.Connected) (hn : 1 < Fintype.card V) (x : V → ℝ)
       zero_projection G hc _ x hx]
     simp
 
-#check Fin.rev_le_rev
-#check SimpleGraph.lapMatrix_mulVec_eq_zero_iff_forall_reachable
-#check SimpleGraph.card_connectedComponent_eq_one_iff
-#check Matrix.toLinearMap₂'_apply'
+lemma third (hc : G.Connected) (hn : 2 < Fintype.card V) (x : V → ℝ)
+    (hx : x ⬝ᵥ 1 = 0) (hu : x ⬝ᵥ x = 1) :
+    eig G 2 hn + (eig G 1 (by omega) - eig G 2 hn) *
+      (v (lap G) (idx 1 (by omega)) ⬝ᵥ x)^2 ≤ x ⬝ᵥ G.lapMatrix ℝ *ᵥ x := by
+  let p : V := idx 1 (by omega)
+  let w (i : V) := (v (lap G) i ⬝ᵥ x)^2
+  have hm : ∑ i, w i = 1 := (mass (lap G) x).trans hu
+  let d := eig G 1 (by omega) - eig G 2 hn
+  have hi : (∑ i : V, if i = p then d*w p else 0) = d*w p := by simp
+  rw [quad (lap G)]
+  calc
+    _ = ∑ i, (eig G 2 hn * w i + if i = p then d*w p else 0) := by
+      rw [sum_add_distrib, ← mul_sum, hm, hi, mul_one]
+    _ ≤ _ := by
+      apply sum_le_sum
+      intro i _
+      split_ifs with e
+      · subst i
+        change eig G 2 hn * w p + (eig G 1 _ - eig G 2 hn) * w p ≤ eig G 1 _ * w p
+        exact le_of_eq (by ring)
+      · rw [add_zero]
+        by_cases hi : 2 ≤ (order V i).val
+        · exact mul_le_mul_of_nonneg_right (lower G hi) (sq_nonneg _)
+        have hi' : (order V i).val ≠ 1 := fun e' => e ((pos_eq (h := (by omega : 1 < Fintype.card V))).mp e')
+        unfold w
+        rw [(pos_eq (h := (by omega : 0 < Fintype.card V))).mp (by omega : (order V i).val = 0),
+          zero_projection G hc _ x hx]
+        simp
+
+def Allowed (x y : V → ℝ) :=
+  x ⬝ᵥ x = 1 ∧ y ⬝ᵥ y = 1 ∧ x ⬝ᵥ y = 0 ∧ x ⬝ᵥ 1 = 0 ∧ y ⬝ᵥ 1 = 0
+
+/-- Divide by two because the two orientations of each edge are counted. -/
+def drawing (x y : V → ℝ) : ℝ :=
+  (∑ i, ∑ j, if G.Adj i j then (x i-x j)^2 + (y i-y j)^2 else 0) / 2
+
+lemma energy (x y : V → ℝ) :
+    drawing G x y = x ⬝ᵥ G.lapMatrix ℝ *ᵥ x + y ⬝ᵥ G.lapMatrix ℝ *ᵥ y := by
+  rw [← toLinearMap₂'_apply', ← toLinearMap₂'_apply', G.lapMatrix_toLinearMap₂',
+    G.lapMatrix_toLinearMap₂', ← add_div]
+  unfold drawing
+  simp only [← sum_add_distrib]
+  congr 1
+  apply sum_congr rfl
+  intro i _
+  apply sum_congr rfl
+  intro j _
+  split_ifs <;> simp
+
+theorem shortest_lines (hc : G.Connected) (hn : 2 < Fintype.card V) :
+    IsLeast {e | ∃ x y : V → ℝ, Allowed x y ∧ drawing G x y = e}
+      (eig G 1 (by omega) + eig G 2 hn) := by
+  let p : V := idx 1 (by omega)
+  let q : V := idx 2 hn
+  have hp : (order V p).val = 1 := pos_idx _ _
+  have hq : (order V q).val = 2 := pos_idx _ _
+  have hpq : p ≠ q := by intro e; rw [e] at hp; omega
+  constructor
+  · refine ⟨v (lap G) p, v (lap G) q,
+      ⟨unit _ _,unit _ _,orth _ hpq,centered_mode G hc _ (by decide),
+        centered_mode G hc _ (by decide)⟩,?_⟩
+    rw [energy, diagonal (lap G), diagonal (lap G), dotProduct_smul, dotProduct_smul,
+      unit, unit,smul_eq_mul,smul_eq_mul,mul_one,mul_one]
+    rfl
+  · rintro _ ⟨x,y,⟨hx,hy,ho,h1,h2⟩,rfl⟩
+    rw [energy]
+    have hle : eig G 1 (by omega) ≤ eig G 2 hn :=
+      lower G (i := q) (by omega)
+    have hb := bessel x y (v (lap G) p) hx hy (unit _ _) ho
+    have h := mul_le_mul_of_nonneg_left hb (sub_nonneg.mpr hle)
+    unfold p at h
+    linarith [third G hc hn x h1 hx, third G hc hn y h2 hy]

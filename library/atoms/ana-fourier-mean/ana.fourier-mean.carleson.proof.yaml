@@ -31,6 +31,19 @@ requires:
 - atom: ana.fourier-mean.maximal
   capability: apply
   reason: Conclude the convergence almost everywhere from the bound.
+relations:
+- relation: illuminates
+  target: ana.tiles.average
+  reason: There the cut that depends on the point becomes an average of sums over tiles.
+- relation: illuminates
+  target: ana.tiles.sorting
+  reason: There the tiles are sorted into trees.
+- relation: illuminates
+  target: ana.tiles.tree
+  reason: There one tree is bounded.
+- relation: illuminates
+  target: ana.tiles.sets
+  reason: There the exponents below two are reached.
 parts:
 - id: idea
   title: The idea

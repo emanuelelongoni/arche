@@ -31,6 +31,9 @@ source:
 references: []
 proves: ana.fourier-mean.largest
 requires:
+- atom: ana.tiles.tile
+  capability: read
+  reason: Take the function from which the packets are made as the bump.
 - atom: ana.tiles.line
   capability: apply
   reason: Bound the largest cut of the function on the line.

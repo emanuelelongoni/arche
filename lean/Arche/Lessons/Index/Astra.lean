@@ -111,6 +111,7 @@ import Arche.Lessons.Astra.AnaRates1.Travel
 import Arche.Lessons.Astra.AnaRates2.Bucket
 import Arche.Lessons.Astra.AnaRates3.Doses
 import Arche.Lessons.Astra.AnaRates3.Taps
+import Arche.Lessons.Astra.AnaWavesCurves1.String
 import Arche.Lessons.Astra.CatModelLTopologyCategories1.Quillen
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Closure
 import Arche.Lessons.Astra.ClaimsAnaExchangeUniform1.Examples

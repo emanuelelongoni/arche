@@ -1,8 +1,8 @@
 title: Adding up what changes
 question: What does an integral add up?
 answer: >-
-  Values, each counted as long as it lasts. If a quantity changes all the time, one cuts the time into pieces and encloses the total between a sum that is too small and one that is too large. If the two can be brought as close as one likes, the number between them is the integral. The total, seen as a function of its end, has as its slope the quantity itself, wherever this is continuous. So an area can be found by guessing
-  a function with a given slope. The rules for slopes, read backwards, become rules for areas, and a sum over whole numbers can be compared with an integral, with corrections that come only from the two ends, and a small rest.
+  Values, each counted as long as it lasts. If a quantity changes all the time, one cuts the time into pieces and encloses the total between a sum that is not too large and one that is not too small. If the two can be brought as close as one likes, exactly one number lies between all the lower and all the upper sums, and this is the integral. The total, seen as a function of its end, has as its slope the quantity itself, wherever this is continuous. So an area can be found by guessing
+  a function with a given slope. The rules for slopes, read backwards, become rules for areas, and a sum over whole numbers can be compared with an integral, with corrections that come only from the two ends, and a rest for which there is a formula.
 belongs: >-
   A reading belongs if it encloses, calculates or uses the integral of a function on a closed interval of real numbers, or a limit of such integrals. Sets that are no intervals, and limits under the integral in general, belong to *What can be measured, and what cannot?* and the inquiry after it. Integrals along paths in the plane belong to the functions of a complex variable.
 readings:
@@ -11,13 +11,12 @@ readings:
     role: spine
     exists: dev.ana.integral.fundamental-one.broken-milometer
     answer: >-
-      Let the right end of a region under a graph move. In a short step the area grows by a strip, and this strip is about as high as the graph at this place. So the slope of the area is the height. The other direction adds up small changes: the change of a function on a short piece is its slope somewhere on the piece, times the length of the piece. The first needs a graph without a jump at this place,
-      the second a slope that can be integrated. So every continuous function is the slope of another one, and two such functions differ by a constant.
+      Let the right end of a region under a graph move. In a short step the area grows by a strip, and this strip is about as high as the graph at this place. So the slope of the area is the height. The other direction adds up small changes: the change of a function on a short piece is its slope somewhere on the piece, times the length of the piece. For the first it is enough that the function is continuous at this place. For the second it is enough that the slope exists everywhere and can be integrated. So every continuous function is the slope of another one, and two such functions differ by a constant.
     opening: >-
       The milometer of a car is broken, but the needle for the speed works. A passenger writes down the lowest and the highest speed of every minute. At the end of the trip, do they know how far they have come? Not exactly. But they can say a number that is surely not too large, and one that is surely not too small. Now they do it for every second.
     able:
       - enclose an area between lower and upper sums and make the difference small
-      - give a bounded function that has no integral, and one with infinitely many jumps that has one
+      - give a bounded function that has no integral, and one with infinitely many discontinuities that has one
       - prove both halves of the theorem that joins area and slope, and say what each of them assumes
       - find an antiderivative of any continuous function, and say which of them has a given value at a given point
       - estimate an integral without calculating it
@@ -42,7 +41,7 @@ readings:
       contraction/when-law-change-fix-future: A law of change is written as an integral, and then it is a contraction on a short time, if the law is tame enough.
       measure/what-length-for-complicated-set: The function that is 1 on the fractions has no integral here. With another idea of length it has one.
     note: >-
-      Lower and upper sums are the two numbers of the passenger. Show that a further point in the partition never makes the lower sum smaller, because any lower sum lies below any upper sum for this reason only. For a rising function the gap is one stack of boxes, height of the whole rise times one width: the picture that carries the proof, and it needs no theorem on continuity.
+      Lower and upper sums are the two numbers of the passenger. Show that a further point in the partition never makes the lower sum smaller, because any lower sum lies below any upper sum for this reason only. In the same way a further point never makes the upper sum larger, and two partitions have a common refinement. For a rising function and pieces of equal length the gap is one stack of boxes, height of the whole rise times one width: the picture that carries the proof, and it needs no theorem on continuity.
       The two halves of the main theorem are two readings of one picture, the strip. The map shows which of the two needs the mean value theorem and which does not. Say that a function that grows by its slope needs an integrable slope, and that slopes exist that are not. Pictures: the stack of boxes; the strip. The meeting of area, slope and border in higher dimensions is only named.
 
   - id: what-can-calculated
@@ -50,10 +49,10 @@ readings:
     role: spine
     exists: dev.ana.integral.gaussian.under-the-bell
     answer: >-
-      Everything whose antiderivative one can guess, and more. The product rule and the chain rule, read backwards, turn one integral into another. An area that is symmetric can be known without an antiderivative. A volume can be cut in two directions, and the two results agree. In this way even the area under the bell curve is found, which is the square root of $\pi$, although its antiderivative has no formula.
-      Often a comparison is enough: a sum of falling terms that are not negative has a value exactly if the area under the curve has a bound.
+      The integral of every integrable function for which one can guess an antiderivative, and more. The product rule and the chain rule, read backwards, turn one integral into another. An area that is symmetric can be known without an antiderivative. A volume can be cut in two directions, and the two results agree. In this way even the area under the bell curve $e^{-x^2}$ is found, which is the square root of $\pi$, although this function has no elementary antiderivative.
+      Often a comparison is enough. If a function on $[1,\infty)$ is falling and never negative, the sum of its values at the whole numbers has a value exactly if the areas under the curve have a common bound.
     opening: >-
-      Archimedes was proud of a bound: the number $\pi$ is a little less than twenty-two sevenths. He needed polygons with ninety-six sides. Here is a proof in one line. The function $\frac{x^4(1-x)^4}{1+x^2}$ is positive between 0 and 1. Its area is exactly $\frac{22}7-\pi$.
+      Archimedes proved that the number $\pi$ is a little less than twenty-two sevenths. He used a polygon with ninety-six sides. Here is a proof in one line. The function $\frac{x^4(1-x)^4}{1+x^2}$ is positive between 0 and 1. Its area is exactly $\frac{22}7-\pi$.
     able:
       - turn an integral into a simpler one by parts or by a change of the variable
       - find an integral from a symmetry
@@ -76,6 +75,7 @@ readings:
       riemann-integral/how-sum-compared-with-integral: The sum and the area differ by a number that settles down. How can the difference be calculated?
       limit-integral/may-one-integrate-either-order: The same exchange for functions that are not continuous, and where it fails.
       residues/which-definite-integrals-fall-residues: Some areas on the line are found by a walk through the complex plane.
+      cycles/how-many-cycles-has-permutation: The sum $1 + \frac12 + \dots + \frac1n$ is the average number of cycles of a permutation of $n$ things. With Euler's constant one can now say how many that is. For a million things it is about $\ln 1\,000\,000 + 0.577$, or $14.39$.
     note: >-
       The bell curve is the centre. Give the proof by a parameter in full, because it stays on the line and uses only what the reader has. The proof by polar coordinates uses areas in the plane that are not yet founded; show its picture, say what is missing, and let the map show that both come from the same triangle. Integrals over the whole line are limits, and the page defines them in a sentence.
       The change of the order needs only that a continuous function on a rectangle varies little on all small boxes. Problem: x.ana.integral.mirror. Pictures: the staircase of a falling function; the hill over the plane, cut in slices and in rings.
@@ -85,7 +85,7 @@ readings:
     role: spine
     exists: dev.ana.series.stirling.pack-of-cards
     answer: >-
-      Between two whole numbers the difference is an integral of the slope, with a weight that is a saw. Integrating by parts again and again, one finds corrections that depend only on the two ends, and a rest that can be bounded. The corrections contain one sequence of fractions, the numbers of Bernoulli, and the same numbers give the formulas for the sums of powers. With $\ln$ in the place of the function one finds how
+      Add the values of a function with a continuous slope at the whole numbers from $a$ to $b$, and count the two ends with half their weight. This sum minus the integral is the integral of the slope times a saw. Integrating by parts again and again, one finds, if the function has enough derivatives, corrections that depend only on the two ends, and a rest that can be bounded. The corrections contain one sequence of fractions, the numbers of Bernoulli, and the same numbers give the formulas for the sums of powers. With $\ln$ in the place of the function one finds how
       large $n!$ is: about $\bigl(\frac ne\bigr)^n\sqrt{2\pi n}$. The number under the root comes from a product that Wallis found.
     opening: >-
       How many digits has the number of orders of a pack of 52 cards? Multiplying takes time. A little formula gives 68 at once, and gives the number itself with an error of less than two in a thousand. In it stand $e$ and $\pi$. What have cards to do with a circle?
@@ -105,7 +105,7 @@ readings:
     leads:
       continuation/what-gamma-function: A function that has the value $n!$ at $n+1$.
       pnt/how-analysis-return-counting: 'The sum of $\ln k$ over all $k \le n$ is close to an integral. The prime number theorem concerns the sum over primes only: it says that the sum of $\ln p$ over the primes $p \le x$, divided by $x$, goes to $1$.'
-      walks/depend-on-dimension: By Stirling's formula, a walk on the line is back at its start after $2n$ steps with a chance of about $\frac{1}{\sqrt{\pi n}}$. The sum of these chances passes every bound, so the walk returns with certainty. In space it may not.
+      walks/depend-on-dimension: By Stirling's formula, a walk on the line that goes one step left or right with equal chances is back at its start after $2n$ steps with a chance of about $\frac{1}{\sqrt{\pi n}}$. The sum of these chances is the expected number of visits, and it passes every bound. If the chance $r$ of ever returning were less than $1$, the expected number would be $\frac1{1-r}$, since each return is a new start. So the walk returns with probability $1$. In space it may not.
     note: >-
-      Begin with the saw: $\{x\}-\frac12$ is an antiderivative of 1 on each piece, chosen with mean 0. Choose the next antiderivative again with mean 0, and so on. So the polynomials of Bernoulli are found and not defined first. The series of corrections does not converge in general: say that one stops where the terms are smallest. The proof of Stirling's formula by the falling quotients uses no Bernoulli number and finds the constant with Wallis. The proof in the cluster of the Gamma function ends with the bell curve.
-      The map has both ways. Check that the page asks for the constant before it gives it. Problem: x.ana.gamma.raabe. Pictures: the saw and its smooth relatives; the gap between the staircase and the curve, pushed together into one box.
+      Begin with the saw: $\{x\}-\frac12$ is an antiderivative of 1 on each piece, chosen with mean 0. Choose the next antiderivative again with mean 0, and so on. The $n$th function in this row is $B_n(x)/n!$ on each piece, where $x$ runs from 0 to 1. So the polynomials of Bernoulli are found, up to the factor $n!$, and not defined first. The series of corrections does not converge in general. Say that a bound for the rest decides where to stop. In examples in which the corrections first become smaller this is often near the smallest one. The corrections alone do not tell: for $M\cos(2\pi x)$ on $[0,1]$ all of them are 0, and the rest is $M$. The proof of Stirling's formula by the falling quotients uses no Bernoulli number and finds the constant with Wallis. The proof in the cluster of the Gamma function ends with the bell curve. It uses the theorem on dominated convergence, which comes later, so it is only an outlook here.
+      The map has both ways. Check that the page asks for the constant before it gives it. Problem for later: x.ana.gamma.raabe, whose solution uses the reflection formula of the Gamma function. Pictures: the saw and its smooth relatives; the gap between the staircase and the curve, pushed together into one box.

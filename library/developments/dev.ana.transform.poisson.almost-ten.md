@@ -97,7 +97,7 @@ $$\theta(t) = \frac1{\sqrt t}\,\theta\Bigl(\frac1t\Bigr) . \tag{1}$$
 
 For small $t$ the left series is terribly slow. The right one is then very fast. For $t = 1$ both are equally good, and three or four terms give more digits than one needs. So nobody ever has to add up a slow one. This equation is also the beginning of [a long story about prime numbers][^zeta].
 
-[^zeta]: From the symmetry between $t$ and $\frac1t$ Riemann derived in 1859 a symmetry of the zeta function $\sum\frac1{n^s}$.
+[^zeta]: For $s > 1$ let $\zeta(s) = \sum\frac1{n^s}$. From the symmetry between $t$ and $\frac1t$ Riemann derived in 1859 that $\pi^{-s/2}\,\Gamma(\frac s2)\,\zeta(s)$ can be continued beyond the $s$ for which the sum converges, and that [the continued function does not change](/atom/ana.gamma.zeta-functional) if one replaces $s$ by $1 - s$.
 
 And we learn something about sums of rectangles in general. With the step $h > 0$ the formula says
 
@@ -173,7 +173,7 @@ The function $s$ is $1$ at $0$ and $0$ at all other whole numbers. So at the who
 [^sinc]: ![sinc]
   A function whose frequencies lie between $-\frac12$ and $\frac12$ (red), and the pieces $f(n)s(x - n)$ for five whole numbers $n$. At each whole number at most one piece is not $0$.
 
-This is how music is stored. One first takes away all frequencies above some limit, because nobody hears them. If one then measures what is left more than twice as often per second as this limit, and exactly, nothing more is lost, in theory. The ear hears up to about $20\,000$ vibrations a second. On a compact disc there are $44\,100$ measurements a second, and not just a few more than $40\,000$. Why the difference?
+This is how music is stored. One first takes away all frequencies above some limit, because nobody hears them. If one then measures what is left more than twice as often per second as this limit, and exactly, nothing more is lost, in theory. The ear hears up to about $20\,000$ vibrations a second. On a compact disc there are $44\,100$ measurements a second for each of the two channels. What does one gain by a margin above $40\,000$?
 
 :::write errors proof | The price of being exact
 Every measured value has a small error. Let $\varepsilon > 0$, and let the errors be $\varepsilon_n$ with $|\varepsilon_n| \le \varepsilon$. By how much can they change the rebuilt value at $x = \frac12$, if we use the formula of the theorem? Take only finitely many errors, but as many as you like.

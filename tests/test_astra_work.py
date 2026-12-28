@@ -701,6 +701,30 @@ def test_kinds_that_are_certified_here_stay_out_merged_or_not(desk, github):
     assert units(everything=True, here=["solution"]) == units()
 
 
+def test_short_proofs_stay_out_where_the_plan_says_so(desk, github):
+    git(desk, "checkout", "-q", "-b", "claude/one", "origin/main")
+    for name, words in (("grp.n.short", 5), ("grp.n.long", 6)):
+        text = "\n".join(line for line in proof(name, "grp.n", "04-four").splitlines() if not line.startswith(("body:", " " * 2 + "Body")))
+        (desk / f"library/atoms/c/{name}.yaml").write_text(f"{text}\nbody: |-\n  one two\n\n  {'word ' * (words - 2)}\nstatus: draft\n")
+    git(desk, "add", "library")
+    git(desk, "commit", "-qm", "one")
+    git(desk, "push", "-q", "origin", "claude/one")
+    github["pulls"] = [{"number": 7, "id": 0, "draft": False, "base": {"ref": "main"},
+                        "head": {"ref": "claude/one", "repo": {"full_name": astra.REPO}}}]
+
+    def kept_out(everything=False, **short):
+        def units(**more):
+            return {unit for _, _, _, unit, *_ in w.uncertified(w.Library(**more), set(), {}, everything)}
+        return units() - units(short=short)
+
+    assert kept_out(words=5, pulls=[7]) == {"atom:grp.n.short"}
+    assert kept_out(words=6, pulls=[7]) == {"atom:grp.n.short", "atom:grp.n.long"}
+    assert kept_out(words=5, pulls=[8]) == set()
+    assert kept_out(words=5, pulls=[7], back=["grp.n.short"]) == set()
+    assert "atom:grp.n.short" in kept_out(words=5)
+    assert kept_out(everything=True, words=5) == set()
+
+
 def test_claims_that_are_certified_here_stay_out(desk, github):
     (desk / "library/pages").mkdir()
     (desk / "library/pages/grp.z.mathematics.yaml").write_text("- id: one\n  lean:\n    status: open\n")

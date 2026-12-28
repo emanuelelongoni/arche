@@ -149,9 +149,10 @@ def waiting(skip):
 class Library:
     """The newest text: open pull requests, then the integration branch, then main."""
 
-    def __init__(self, skip=(), last=(), kept=(), soon=(), here=(), enough=()):
+    def __init__(self, skip=(), last=(), kept=(), soon=(), here=(), enough=(), short=None):
         self.here = tuple(here)  # kinds of atoms, and "claims", that sessions here certify, so that Astra leaves them
         self.enough = tuple(enough)  # folders of Lean files: what is certified there needs no review by Astra
+        self.short = short or {}  # which proofs sessions here certify; see `leaves`
         self.last = last  # pull requests whose certificates let those of the others go first
         self.kept = tuple(kept)  # beginnings of the names of texts that the owner judges, before and after their merge
         self.main = astra.Tree("origin/main")
@@ -175,6 +176,17 @@ class Library:
     def offers(self, unit):
         """Whether Astra may get this unit: not if it is one of the texts that the owner judges without Astra."""
         return not about(unit).removeprefix("x.").startswith(self.kept)
+
+    def leaves(self, name, text, branch):
+        """Whether sessions here certify this proof: it has at most `words` words, belongs to one of the pull requests
+        `pulls` (to any, or to none, if the plan names no pull requests), and is not among those they gave back (`back`)."""
+        if not self.short or field("kind", text) != "proof" or name in self.short.get("back", []):
+            return False
+        numbers = {number for number, its_branch, _, _ in self.pulls if its_branch == branch}
+        if "pulls" in self.short and not numbers & set(self.short["pulls"]):
+            return False
+        body = re.search(r"^body:(.*\n(?:(?:[ \t].*)?\n)*)", text + "\n", re.M)
+        return bool(body) and len(re.sub(r"\A *[|>][-+0-9]*", "", body[1]).split()) <= self.short["words"]
 
     def settled(self, unit, tree):
         """Whether the certificate of this atom is enough: the owner wants no review where sessions here certified it."""
@@ -232,7 +244,7 @@ def uncertified(library, busy, dealt, everything=False):
         for name in names:
             text = tree.read(tree.atoms[name])
             kind = field("kind", text)
-            if kind not in kinds or kind in here or f"atom:{name}" in seen or not library.offers(f"atom:{name}") or re.search(r"^lean:", text, re.M) or (
+            if kind not in kinds or kind in here or (not everything and library.leaves(name, text, branch)) or f"atom:{name}" in seen or not library.offers(f"atom:{name}") or re.search(r"^lean:", text, re.M) or (
                     name in base.atoms and re.search(r"^lean:", base.read(base.atoms[name]), re.M)):
                 continue
             seen.add(f"atom:{name}")
@@ -571,7 +583,7 @@ def next_piece(kind, wait, lane=None):
     if work().exists() and run("git", "status", "--porcelain").strip():
         sys.exit("astra: build/work holds changes that were not saved. Save them, or remove them, then ask again.")
     library = Library(todo["skip"], todo.get("certificates_last", []), todo.get("judged_by_owner", []), todo.get("pulls_first", []),
-                      todo.get("certified_here", []), todo.get("certificate_is_enough", []))
+                      todo.get("certified_here", []), todo.get("certificate_is_enough", []), todo.get("short_proofs"))
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
@@ -744,7 +756,7 @@ def show_board():
     read, wanted, _ = records
     todo = plan()
     library = Library(todo["skip"], kept=todo.get("judged_by_owner", []), soon=todo.get("pulls_first", []),
-                      here=todo.get("certified_here", []), enough=todo.get("certificate_is_enough", []))
+                      here=todo.get("certified_here", []), enough=todo.get("certificate_is_enough", []), short=todo.get("short_proofs"))
     for c in claims:
         state = c["state"]
         if state == "working":
@@ -768,6 +780,9 @@ def show_board():
     print("to certify: " + ", ".join(f"{n} {k}" for k, n in counts.items()))
     if library.here:
         print(f"of these, certified here and not by Astra: {', '.join(library.here)}")
+    if library.short:
+        some = "".join(f" #{n}" for n in library.short.get("pulls", [])) or " all texts"
+        print(f"also here: proofs of at most {library.short['words']} words in{some}")
     lines, total = [], 0
     for place, (number, branch, tree, units) in enumerate(library.pulls):
         new, old = ([u for u in some if not library.settled(u, tree)] for some in unread(tree, units, records))

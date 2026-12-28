@@ -23,9 +23,14 @@ references:
 - grp.zoo.dic3
 annotations:
   technique_note:
-  - None from the registry. The series are computed from their definitions, using the order of a quotient
-    to bound $\gamma_2$ and the classification of groups of order $6$ to find $Z_2$.
+  - None from the registry. The series are computed from their definitions, using the order of a quotient to bound
+    $\gamma_2$ and the classification of groups of order $6$ to find $Z_2$.
   related_uses:
   - This group is the dicyclic group of order $12$ ([[grp.zoo.dic3]]). With $D_6$ it is a witness to [[grp.nilpotent.false-upper-series-reaches-1-or-g]];
-    unlike $D_6$ it is not a direct product of its centre with something else, since its only element
-    of order $2$ is $b^2$.
+    unlike $D_6$ it is not a direct product of its centre with something else, since its only element of order $2$
+    is $b^2$.
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B15.lean
+  declaration: Arche.Lessons.Sol.L6.B15.central_series_01
+  scope: b^-1 a b = a^-1, G has order 12 with elements a^i b^j, a has order 3, Z_i = {1,b^2} for every i at least
+    1 and gamma_i = <a> for every i at least 2. The route is an isomorphism with the dicyclic group of order 12.

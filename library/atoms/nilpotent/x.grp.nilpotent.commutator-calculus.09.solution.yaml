@@ -23,13 +23,13 @@ source:
 solves: x.grp.nilpotent.commutator-calculus.09
 techniques:
 - atom: tech.rotate-with-three-subgroups-lemma
-  citation: '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]].
-    The first step, placing a group and its automorphisms in one group so that the commutator calculus
-    applies to both, is not in the registry; it is described under "Techniques in this lesson".'
+  citation: '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]]. The first
+    step, placing a group and its automorphisms in one group so that the commutator calculus applies to both, is
+    not in the registry; it is described under "Techniques in this lesson".'
 - atom: tech.translate-into-commutator-language
-  citation: '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]].
-    The first step, placing a group and its automorphisms in one group so that the commutator calculus
-    applies to both, is not in the registry; it is described under "Techniques in this lesson".'
+  citation: '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]]. The first
+    step, placing a group and its automorphisms in one group so that the commutator calculus applies to both, is
+    not in the registry; it is described under "Techniques in this lesson".'
 references:
 - grp.nilpotent.commutator-of-normal-products
 - grp.nilpotent.commutator-subgroup-basics
@@ -40,10 +40,16 @@ references:
 - tech.translate-into-commutator-language
 annotations:
   technique_note:
-  - '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]]. The first
-    step, placing a group and its automorphisms in one group so that the commutator calculus applies to
-    both, is not in the registry; it is described under "Techniques in this lesson".'
+  - '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]]. The first step, placing
+    a group and its automorphisms in one group so that the commutator calculus applies to both, is not in the registry;
+    it is described under "Techniques in this lesson".'
   related_uses:
-  - The group $\Gamma$ for $A = \mathrm{Aut}(G)$ is the holomorph ([[grp.products.holomorph]]). Part (a)
-    is the case $n = 2$ of Exercise 18. Automorphisms that induce the identity on $G/Z(G)$ are the central
-    automorphisms; by (b) with $N = Z(G)$, those that also fix $Z(G)$ elementwise fix $G'$ elementwise.
+  - The group $\Gamma$ for $A = \mathrm{Aut}(G)$ is the holomorph ([[grp.products.holomorph]]). Part (a) is the
+    case $n = 2$ of Exercise 18. Automorphisms that induce the identity on $G/Z(G)$ are the central automorphisms;
+    by (b) with $N = Z(G)$, those that also fix $Z(G)$ elementwise fix $G'$ elementwise.
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B20.lean
+  declaration: Arche.Lessons.Sol.L6.B20.ex09
+  scope: Parts (a) and (b) for every group and every group of automorphisms satisfying the two conditions, and the
+    S4 example of (c). The proof computes directly and in the quotient by [N,G] instead of using the semidirect
+    product, which is not formalised.

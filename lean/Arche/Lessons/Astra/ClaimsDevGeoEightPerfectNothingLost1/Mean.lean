@@ -53,6 +53,7 @@ lemma radial_average (f : E n → ℝ) : Radial (average f) := by
 lemma continuous_average {f : E n → ℝ} (hf : Continuous f) : Continuous (average f) := by
   have ha : Continuous (fun p : E n × O n => iso p.2 p.1) :=
     (continuous_subtypeVal.comp continuous_snd).clm_apply continuous_fst
+  unfold average
   simpa only [average, Measure.restrict_univ] using
     (continuous_parametric_integral_of_continuous (μ := μ n)
       (f := fun x g => f (iso g x)) (hf.comp ha) isCompact_univ)
@@ -91,3 +92,37 @@ lemma fourier_average {f : E n → ℂ} {C : ℝ} (hf : Continuous f) (hd : Deca
       exact integral_congr_ae (ae_of_all _ fun g =>
         Real.fourier_comp_linearIsometry (iso g) f y)
 
+/-- Averaging over the full orthogonal group preserves the linear-programming
+constraints and both values at zero, with the original decay constant. -/
+theorem mean {C : ℝ} (f : E n → ℝ) (hf : Continuous f)
+    (hd : Decay C (lift f)) (hD : Decay C (𝓕 (lift f)))
+    (hr : ∀ y, (𝓕 (lift f) y).im = 0) :
+    Continuous (average f) ∧ Radial (average f) ∧
+    Decay C (lift (average f)) ∧ Decay C (𝓕 (lift (average f))) ∧
+    𝓕 (lift (average f)) = average (𝓕 (lift f)) ∧
+    (∀ y, (𝓕 (lift (average f)) y).im = 0) ∧
+    average f 0 = f 0 ∧ 𝓕 (lift (average f)) 0 = 𝓕 (lift f) 0 ∧
+    (∀ r : ℝ, (∀ x, r ≤ ‖x‖ → f x ≤ 0) → ∀ x, r ≤ ‖x‖ → average f x ≤ 0) ∧
+    ((∀ y, 0 ≤ (𝓕 (lift f) y).re) → ∀ y, 0 ≤ (𝓕 (lift (average f)) y).re) := by
+  rw [lift_average, fourier_average (Complex.continuous_ofReal.comp hf) hd]
+  let F (y : E n) := (𝓕 (lift f) y).re
+  have he : average (𝓕 (lift f)) = lift (average F) := by
+    rw [lift_average]
+    congr 1
+    funext y
+    exact Complex.ext rfl (hr y)
+  refine ⟨continuous_average hf, radial_average f, decay_average hd, decay_average hD,
+    rfl, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [he]
+    exact fun _ => rfl
+  · simp [average]
+  · simp [average]
+  · intro r hs x hx
+    exact integral_nonpos fun g => hs (iso g x) (by simpa using hx)
+  · rw [he]
+    intro hs y
+    change 0 ≤ average F y
+    exact integral_nonneg fun g => hs (iso g y)
+
+end
+end Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Mean

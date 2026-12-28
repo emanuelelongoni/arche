@@ -48,7 +48,7 @@ For which $h$ does the difference not grow? How many steps up to the time $1$ ar
 $|1 - 1000h| \le 1$ means $h \le \frac{2}{1000}$. So one needs at least $500$ steps.
 :::
 
-With $499$ steps the factor is about $-1.004$, and with $100$ steps it is $-9$. Already the first step can miss the curve badly, and this error grows. Nor would it help to begin later, when the fast part of the solution has died out. On the slow curve the method makes a small new error in each step, and such an error can start another growing zigzag.
+With $499$ steps the factor is about $-1.004$, and with $100$ steps it is $-9$. Already the first step can miss the curve badly, and this error grows. Beginning later, when the fast part of the solution has died out, makes the first error much smaller, but it does not change the factor. On the slow curve, too, the method makes a small new error in each step, and such an error can start another growing zigzag.
 
 ::live ana-steps/thermometer
 

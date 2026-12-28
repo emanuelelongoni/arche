@@ -29,6 +29,7 @@ lemma greedy (s : Finset V) (k : ℕ)
     have ne (b : V) (hb : b ∈ s) : b ≠ a := by rintro rfl; exact ha hb
     refine ⟨fun b => if b = a then c else f b, ?_, ?_⟩
     · intro b hb
+      dsimp only
       split
       · exact mem_range.mp hc
       · exact hf b ((mem_insert.mp hb).resolve_left (by assumption))
@@ -55,15 +56,17 @@ lemma peel (tri : ∀ a b c, G.Adj a b → G.Adj a c → ¬ G.Adj b c)
     obtain ⟨k,f,⟨hf,ok⟩,budget⟩ := peel tri t ht (s \ N)
     refine ⟨k+1, fun b => if b ∈ N then k else f b, ⟨?_, ?_⟩, ?_⟩
     · intro b hb
+      dsimp only
       split
       · exact Nat.lt_succ_self k
       · exact Nat.lt_succ_of_lt (hf b (mem_sdiff.mpr ⟨hb,by assumption⟩))
     · intro b hb c hc e
-      split_ifs with h h'
+      dsimp only
+      split_ifs with h h' h''
       · exact False.elim (tri a b c (mem_filter.mp h).2 (mem_filter.mp h').2 e)
       · exact (hf c (mem_sdiff.mpr ⟨hc,h'⟩)).ne.symm
       · exact (hf b (mem_sdiff.mpr ⟨hb,h⟩)).ne
-      · exact ok b (mem_sdiff.mpr ⟨hb,h⟩) c (mem_sdiff.mpr ⟨hc,h'⟩) e
+      · exact ok b (mem_sdiff.mpr ⟨hb,h⟩) c (mem_sdiff.mpr ⟨hc,h''⟩) e
     · have eq : ((s \ N).card : ℝ) + N.card = s.card := by exact_mod_cast size
       change t ≤ (N.card : ℝ) at large
       push_cast

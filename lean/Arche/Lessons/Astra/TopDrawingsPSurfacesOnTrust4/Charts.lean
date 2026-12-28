@@ -52,10 +52,10 @@ lemma coverT : IsLocalHomeomorph torus := by
   obtain ⟨d,k,ed⟩ := AddCircle.isLocalHomeomorph_coe (1:ℝ) p.2
   exact ⟨e.prod d,⟨h,k⟩,funext fun x => Prod.ext (congrFun eq x.1) (congrFun ed x.2)⟩
 
-theorem examples : Landscape torus ∧ Landscape FalseField.q := by
+theorem transitions : ContMDiffTransitions 𝓘(ℝ,P) ∞ torus ∧
+    ContMDiffTransitions 𝓘(ℝ,P) ∞ FalseField.q := by
   constructor
-  · apply make _ both.1 coverT
-    intro x y e
+  · intro x y e
     obtain ⟨a,b⟩ := Prod.mk.inj (show ((y.1:T),(y.2:T)) = ((x.1:T),(x.2:T)) from e.symm)
     obtain ⟨k,hk⟩ := (modOne _ _).mp a
     obtain ⟨l,hl⟩ := (modOne _ _).mp b
@@ -64,13 +64,16 @@ theorem examples : Landscape torus ∧ Landscape FalseField.q := by
       fun_prop
     · intro z
       exact Prod.ext ((modOne _ _).mpr ⟨k,rfl⟩) ((modOne _ _).mpr ⟨l,rfl⟩)
-  · apply make _ both.2 FalseField.chart.isCoveringMap.isLocalHomeomorph
-    intro x y e
+  · intro x y e
     obtain ⟨k,l,he⟩ := (FalseField.q_eq y x).mp e.symm
     refine ⟨FalseField.motion k l,he,?_,Filter.Eventually.of_forall fun p =>
       (FalseField.q_eq _ _).mpr ⟨k,l,rfl⟩⟩
     apply ContDiffAt.contMDiffAt
     change ContDiffAt ℝ ∞ (fun p : P => (p.1+k, (FalseField.sg k:ℝ) * p.2 + l)) x
     fun_prop
+
+theorem examples : Landscape torus ∧ Landscape FalseField.q :=
+  ⟨make _ both.1 coverT transitions.1,
+    make _ both.2 FalseField.chart.isCoveringMap.isLocalHomeomorph transitions.2⟩
 end
 end Arche.Lessons.Astra.TopDrawingsPSurfacesOnTrust4.Charts

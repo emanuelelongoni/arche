@@ -12,7 +12,7 @@ needs: 'What an *inner product* on a real vector space is, for example $x_1 y_1 
 techniques:
   - atom: tech.choose-coordinates-that-fit
     name: Calculate where the operator is a list of numbers
-    says: 'Is a statement about a self-adjoint operator and its powers? Write it in an orthonormal basis of eigenvectors. It becomes a statement about each eigenvalue alone.'
+    says: 'Is it an equation $p(T) = 0$ with a polynomial $p$, such as $T^3 = T$? Write it in an orthonormal basis of eigenvectors. It holds exactly if $p(\lambda) = 0$ for every eigenvalue $\lambda$. Now each eigenvalue can be treated alone.'
   - atom: tech.split-off-one-piece
     name: Take away one eigenvector and go on
     says: 'If $u$ is an eigenvector, the vectors perpendicular to $u$ are mapped to such vectors. So a proof may go down one dimension.'
@@ -51,7 +51,7 @@ neighbours:
       - atom: prob.chains.reversible
         name: Random walks that look the same backwards
         how: a case of this, for an inner product with weights
-        says: 'The table of the probabilities need not be symmetric. It is self-adjoint once each place has the right weight: its share in a distribution for which as many walkers go from $x$ to $y$ as from $y$ to $x$.'
+        says: 'The table of the probabilities need not be symmetric. It is self-adjoint once each place has the right weight: its share in a distribution in which every place has a positive share, and as many walkers go from $x$ to $y$ as from $y$ to $x$.'
   confused:
     items:
       - atom: lin.operator.diagonalisable
@@ -59,7 +59,7 @@ neighbours:
         says: 'The matrix $\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$ has one, $(1, 0)$ and $(1, 1)$, but not a perpendicular one.'
       - atom: lin.spectral.false-symmetric-complex
         name: Symmetric matrices with complex entries
-        says: 'They may have no basis of eigenvectors at all. For complex entries one has to ask that the matrix equals its *conjugate* transpose.'
+        says: 'They may have no basis of eigenvectors at all. The theorem for complex entries, with real eigenvalues, is about the matrices that are equal to their *conjugate* transpose.'
       - atom: lin.forms.diagonal
         name: Completing the square
         says: 'It also removes the mixed terms of a form, over many fields and without any root. But the new axes need not be perpendicular, and the new coefficients need not be eigenvalues.'
@@ -67,7 +67,7 @@ neighbours:
     items:
       - atom: lin.spectral.courant-fischer
         name: Each eigenvalue as a best value
-        says: 'The largest eigenvalue is a maximum. The others can be described too, without the eigenvectors before them.'
+        says: 'If $V \ne \lbrace 0 \rbrace$, the largest eigenvalue is a maximum, of $\langle Tv, v \rangle$ on the vectors of length $1$. The others can be described too, without the eigenvectors before them.'
       - atom: lin.spectral.square-root
         name: Roots of operators
         says: 'If no eigenvalue is negative, take the root of each. This gives an operator whose square is $T$.'
@@ -124,7 +124,7 @@ One direction is the theorem. For the other let $e_1, \dots, e_n$ be an orthonor
 So the equation $\langle Tv, w \rangle = \langle v, Tw \rangle$, which one checks without knowing a single eigenvector, says exactly that the good basis exists. This is what makes the theorem useful. In the good basis one can read off:
 
 - *what happens after many steps*: $T^n$ multiplies the coordinates by $\lambda_i^n$;
-- *how much $T$ can stretch*: no vector becomes longer than $\max |\lambda_i|$ times its length;
+- *how much $T$ can stretch*: if $V \ne \lbrace 0 \rbrace$, no vector becomes longer than $\max |\lambda_i|$ times its length;
 - *which values $\langle Tv, v \rangle$ can take.*
 
 :::claim range | The values on the unit vectors
@@ -141,7 +141,7 @@ If $T$ is self-adjoint and $Tu = \lambda u$, then every $w$ perpendicular to $u$
 $$\langle Tw, u \rangle = \langle w, Tu \rangle = \lambda \langle w, u \rangle = 0 .$$
 So $T$ keeps the space of the vectors perpendicular to $u$. The first two proofs find one eigenvector $u$ in every space $V \ne \lbrace 0 \rbrace$ and then go on in this smaller space. The third one takes the whole basis at once.
 
-### Go where the stretching is largest
+### Look for the largest value
 
 Among the vectors of length $1$ there is one, $u$, where $\langle Tu, u \rangle$ is as large as possible. Call this value $\lambda$. Then $\langle Tv, v \rangle \le \lambda \langle v, v \rangle$ for all $v$. Put $v = u + sw$ with a real number $s$. As $T$ is self-adjoint, the terms with one factor $s$ are $2s \langle Tu, w \rangle$ and $2s \lambda \langle u, w \rangle$, and the terms without $s$ are equal. So
 $$2s\, \langle Tu - \lambda u, w \rangle \le s^2 c \qquad \text{for all } s ,$$
@@ -153,15 +153,19 @@ Take an orthonormal basis of $V$, so that $T$ becomes a real symmetric matrix $A
 
 ### Turn the axes until nothing is left to gain
 
-In an orthonormal basis let $T$ have the matrix $(a_{ij})$. The sum of the squares of *all* entries is the same in every orthonormal basis. Take a basis in which the entries *on the diagonal* have the largest possible sum of squares. If some $a_{ij}$ with $i \ne j$ were not $0$, turn $e_i$ and $e_j$ in their plane. During a quarter turn the entry goes from $a_{ij}$ to $-a_{ij}$, so on the way it is $0$. Then the two entries $a_{ij}$ and $a_{ji}$ have given their squares to the diagonal places $i$ and $j$. The other diagonal entries did not change. So the sum has grown by $2a_{ij}^2$, and it was not the largest. So the matrix is diagonal.
+In an orthonormal basis let $T$ have the matrix $(a_{ij})$. The sum of the squares of *all* entries is the same in every orthonormal basis. For another basis the matrix is $Q^{\mathsf T} A Q$, with $Q^{\mathsf T} Q = I$. Multiplying by $Q^{\mathsf T}$ on the left keeps the length of each column, and multiplying by $Q$ on the right keeps the length of each row.
+
+Take a basis in which the entries *on the diagonal* have the largest possible sum of squares. There is one: the matrices $Q$ with $Q^{\mathsf T} Q = I$ form a closed and bounded set that is not empty, and the sum depends continuously on $Q$.
+
+If some $a_{ij}$ with $i \ne j$ were not $0$, turn $e_i$ and $e_j$ in their plane. A quarter turn, $e_i$ to $e_j$ and $e_j$ to $-e_i$, changes the entry from $a_{ij}$ to $-a_{ji}$, which is $-a_{ij}$ by symmetry. The entry changes continuously, so somewhere on the way it is $0$. Stop there. The four entries in the rows and columns $i$ and $j$ form a small matrix, and it was changed by the same turn. So the sum of its four squares is the same as before. As $a_{ij}$ and $a_{ji}$ are now $0$, their squares have gone to the diagonal places $i$ and $j$. The other diagonal entries did not change. So the sum on the diagonal has grown by $2a_{ij}^2$, and it was not the largest. So the matrix is diagonal.
 
 ::proofs three-ways
 
-|  | Largest stretching | Complex number | Turning the axes |
+|  | Largest value | Complex number | Turning the axes |
 | --- | --- | --- | --- |
 | What it finds | the largest eigenvalue, then the next | some eigenvalue | all at once |
-| How often symmetry is used | for $u$, and for the step down | for $\lambda$ real, and for the step down | once: $a_{ij}$ and $a_{ji}$ vanish together |
-| What it quotes | a largest value exists | a polynomial has a root | a best basis exists |
+| How often symmetry is used | for $u$, and for the step down | for $\lambda$ real, and for the step down | for the change of sign, and because $a_{ij}$ and $a_{ji}$ vanish together |
+| What it quotes | a largest value exists | a polynomial has a root | a best basis exists, and a continuous change of sign passes $0$ |
 | What it is good for | estimates | short calculations by hand | calculations by machine |
 
 ::drills proofs
@@ -186,7 +190,7 @@ The equation $\langle Tv, w \rangle = \langle v, Tw \rangle$ is pure algebra, an
 
 What happens if one changes something else?
 
-- *Complex numbers*, with $\langle Tv, w \rangle = \langle v, Tw \rangle$ for the complex inner product. All three proofs still work. In the first one takes $w = Tu - \lambda u$. The second becomes shorter, since one need not come back to real vectors. In the third a turn may have to include a complex factor of size $1$.
+- *Complex numbers*, with $\langle Tv, w \rangle = \langle v, Tw \rangle$ for the complex inner product. All three proofs still work. In the first the terms with $s$ are $2s$ times the real part of $\langle Tu - \lambda u, w \rangle$, and one takes $w = Tu - \lambda u$. The second becomes shorter, since one need not come back to real vectors. In the third one adds the squares $|a_{ij}|^2$ of the absolute values. Before the turn one multiplies $e_j$ by a number of absolute value $1$ that makes $a_{ij}$ real.
 - *Infinite dimension*. A largest value need not be reached, and there are self-adjoint operators [without any eigenvector](/atom/ana.hilbert.false-eigenvalue). For compact operators the first proof can be saved, with $|\langle Tv, v \rangle|$ in place of $\langle Tv, v \rangle$.
 - *A product with both signs.* For $x_1 y_1 - x_2 y_2$ on $\mathbb{R}^2$ the quarter turn $(x_1, x_2) \mapsto (x_2, -x_1)$ satisfies the equation of a self-adjoint operator, and it has no eigenvector. Here “the vectors with $\langle v, v \rangle = 1$” form a hyperbola. It is not bounded, and no largest value is reached.
 
@@ -201,7 +205,7 @@ If there is such an inner product, use the theorem. Conversely let $b_1, \dots, 
 :::pause
 Is $\begin{pmatrix} 1 & 4 \\ 1 & 1 \end{pmatrix}$ self-adjoint for some product $\langle x, y \rangle = x_1 y_1 + g\, x_2 y_2$ with $g > 0$?
 +++
-$\langle Ax, y \rangle = (x_1 + 4x_2) y_1 + g (x_1 + x_2) y_2$. It must not change when $x$ and $y$ are exchanged. So the number at $x_2 y_1$, which is $4$, must be the number at $x_1 y_2$, which is $g$. So $g = 4$. The eigenvectors are $(2, 1)$ and $(2, -1)$, with the eigenvalues $3$ and $-1$. Their new product is $4 - 4 = 0$.
+$\langle Ax, y \rangle = (x_1 + 4x_2) y_1 + g (x_1 + x_2) y_2$. It must not change when $x$ and $y$ are exchanged. So the number at $x_2 y_1$, which is $4$, must be the number at $x_1 y_2$, which is $g$. So $g = 4$. The vectors $(2, 1)$ and $(2, -1)$ are eigenvectors, with the eigenvalues $3$ and $-1$, and every other eigenvector is a multiple of one of them. Their new product is $4 - 4 = 0$.
 :::
 
 :::recall guess-rational
@@ -219,13 +223,13 @@ This was your guess about rational matrices:
 ## Problems
 
 :::write big-rooms proof | Rooms of different size
-There are $n$ rooms. To warm room $i$ by one degree takes the amount $a_i > 0$ of heat. In one hour the amount $k_{ij} (t_j - t_i)$ of heat goes from room $j$ to room $i$, where $t_i$ and $t_j$ are the temperatures at the beginning of the hour, and $k_{ij} = k_{ji} \ge 0$ for $i \ne j$. If the amount is negative, heat goes the other way. Let $M$ be the map that gives the temperatures one hour later.
+There are $n \ge 1$ rooms. To warm room $i$ by one degree takes the amount $a_i > 0$ of heat. In one hour the amount $k_{ij} (t_j - t_i)$ of heat goes from room $j$ to room $i$, where $t_i$ and $t_j$ are the temperatures at the beginning of the hour, and $k_{ij} = k_{ji} \ge 0$ for $i \ne j$. If the amount is negative, heat goes the other way. Let $M$ be the map that gives the temperatures one hour later.
 
 (a) Write $M$ down. Is its matrix symmetric?
 
 (b) Find an inner product for which $M$ is self-adjoint.
 
-(c) Suppose that $(1, \dots, 1)$ and its multiples are the only eigenvectors with the eigenvalue $1$, and that every other eigenvalue lies between $-1$ and $1$, without the ends. What do the temperatures tend to?
+(c) Suppose that $Mt = t$ holds only for the multiples of $(1, \dots, 1)$, and that every other eigenvalue lies between $-1$ and $1$, without the ends. What do the temperatures tend to?
 +++ hint
 (b) A large room should count more.
 +++ hint
@@ -239,7 +243,7 @@ In the second sum write $i$ for $j$ and $j$ for $i$. As $k_{ij} = k_{ji}$, it is
 $$-\tfrac12 \sum_{i \ne j} k_{ij} (x_i - x_j)(y_i - y_j) .$$
 This does not change when $x$ and $y$ are exchanged. So $\langle Mx, y \rangle = \langle My, x \rangle = \langle x, My \rangle$.
 
-(c) By the theorem there is an orthonormal basis of eigenvectors for this product. One of them, $e_1$, is a multiple of $u = (1, \dots, 1)$, and the others have eigenvalues between $-1$ and $1$. Write $t = \sum c_i e_i$. Then $M^n t = c_1 e_1 + \sum_{i \ge 2} \lambda_i^n c_i e_i$ tends to $c_1 e_1$. This is the projection of $t$ onto the line of $u$, so it is
+(c) By the theorem there is an orthonormal basis of eigenvectors for this product. One of them, $e_1$, is a multiple of $u = (1, \dots, 1)$, and the others have eigenvalues between $-1$ and $1$. Write $t = \sum c_i e_i$. After $m$ hours the temperatures are $M^m t = c_1 e_1 + \sum_{i \ge 2} \lambda_i^m c_i e_i$. When $m$ grows, this tends to $c_1 e_1$. This is the projection of $t$ onto the line of $u$, so it is
 $$\frac{\langle t, u \rangle}{\langle u, u \rangle}\, u = \frac{a_1 t_1 + \dots + a_n t_n}{a_1 + \dots + a_n}\, u .$$
 All rooms tend to the average of the temperatures, in which each room counts with its size. Nobody had to calculate an eigenvalue.
 :::
@@ -261,7 +265,7 @@ Let $T$ be a self-adjoint operator on a real space $V$ of finite dimension. Let 
 $$(3w + x,\ w + 2x + y,\ x + 2y + z,\ y + 3z) .$$
 Turning the row round before or after makes no difference.
 
-*In $E$:* $(p, q, q, p)$ becomes $\frac14 (3p + q,\ p + 3q, \dots)$. The eigenvectors are $(1, 1, 1, 1)$ with the factor $1$, and $(1, -1, -1, 1)$ with the factor $\frac12$.
+*In $E$:* $(p, q, q, p)$ becomes $\frac14 (3p + q,\ p + 3q, \dots)$. Up to multiples the eigenvectors are $(1, 1, 1, 1)$ with the factor $1$, and $(1, -1, -1, 1)$ with the factor $\frac12$.
 
 *In $O$:* $(p, q, -q, -p)$ becomes $\frac14 (3p + q,\ p + q, \dots)$. Put $p = 1$. The factor is $\frac{3 + q}4$, and it must satisfy $1 + q = (3 + q)\, q$. So $q^2 + 2q - 1 = 0$ and $q = -1 \pm \sqrt2$. The factors are $\frac{2 + \sqrt2}4 \approx 0.85$ and $\frac{2 - \sqrt2}4 \approx 0.15$.
 

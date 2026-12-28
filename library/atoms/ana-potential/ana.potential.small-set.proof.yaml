@@ -40,6 +40,10 @@ source:
   original: true
 references: []
 proves: ana.potential.small-set
+relations:
+- relation: uses
+  target: x.ana.potential.disc
+  reason: A disc has positive capacity, so the thickened sets have equilibrium measures.
 techniques:
 - atom: tech.compare-with-a-known-one
   citation: The unknown difference of two solutions is put below a small multiple of a potential that is enormous near
@@ -75,6 +79,12 @@ requires:
 - atom: ana.measure.weak-limit
   capability: apply
   reason: Find a limit of the equilibrium measures.
+- atom: ana.pde.mean-value
+  capability: apply
+  reason: Compute the means of the logarithm over circles that do not surround its singularity.
+- atom: ana.pde.maximum
+  capability: apply
+  reason: Bound the solution in the disc by its values on the circle.
 - atom: ana.pde.poisson-ball
   capability: apply
   reason: Solve the problem in a disc without the set.

@@ -11,7 +11,7 @@ body: |-
 
   *What is true*
 
-  By [[lin.numeric.shifted-qr]] the steps converge very fast once the last row is close enough to a diagonal one. In the example $B-\mu I=0$, so that theorem says nothing. With the shift $1$, which is an eigenvalue, one step is enough here: $A_0-I=\begin{pmatrix}-1&1\\1&-1\end{pmatrix}=QR$ with $Q=\frac1{\sqrt2}\begin{pmatrix}-1&1\\1&1\end{pmatrix}$ and $R=\sqrt2\begin{pmatrix}1&-1\\0&0\end{pmatrix}$, and $RQ+I=\begin{pmatrix}-1&0\\0&1\end{pmatrix}$.
+  By [[lin.numeric.shifted-qr]] (b) the steps converge very fast if the entries $w$ beside the last diagonal entry $\mu$ are small compared with the distance $\delta$ of $\mu$ from the eigenvalues of $B$: it is enough that $\delta>0$ and $\|w\|\le\frac\delta3$. In the example $B-\mu I=0$, so $\delta=0$. It does not help if the entries are small: the matrix $\varepsilon A_0$ does not change either, however small $\varepsilon>0$ is. With the shift $1$, which is an eigenvalue, one step is enough here: $A_0-I=\begin{pmatrix}-1&1\\1&-1\end{pmatrix}=QR$ with $Q=\frac1{\sqrt2}\begin{pmatrix}-1&1\\1&1\end{pmatrix}$ and $R=\sqrt2\begin{pmatrix}1&-1\\0&0\end{pmatrix}$, and $RQ+I=\begin{pmatrix}-1&0\\0&1\end{pmatrix}$.
 source:
   path: docs/commissions/trust-2026-12/13-heat-and-grids.md
   original: true

@@ -3,8 +3,8 @@ kind: statement
 cluster: lin-numeric
 status: draft
 title: The QR method with a shift
-gist: 'If the last diagonal entry is subtracted before each step, the last row becomes diagonal with enormous speed:
-  near the end the number of right digits triples in each step.'
+gist: If the last row of a Hermitian matrix is nearly diagonal, compared with the distance of its last entry from the
+  eigenvalues of the rest, a shift by this entry roughly triples the number of right digits in each step.
 body: |-
   Let $n\ge2$, and let $A$ be a complex $n$ by $n$ matrix with the last diagonal entry $\mu$. A *step with the shift $\mu$* is
   $$A-\mu I=QR,\qquad A_+=RQ+\mu I$$
@@ -21,7 +21,7 @@ body: |-
 
   *Example*
 
-  For $n=2$, $B=(1)$, $\mu=0$ and $v=w=\frac1{10}$ we have $|w_1|=\frac{w^3}{1+w^2}<0.001$. Without a shift each step multiplies the entry below the diagonal in the long run only by a fixed factor, the quotient of the two eigenvalues.
+  For $n=2$, $B=(1)$, $\mu=0$ and $v=w=\frac1{10}$ we have $|w_1|=\frac{w^3}{1+w^2}<0.001$. As $\mu=0$, the first step is the same without a shift. But if one goes on without shifts, the absolute value of the entry below the diagonal is multiplied in the long run only by about a fixed factor in each step. This is the quotient of the smaller absolute value of an eigenvalue by the greater one, here about $\frac1{100}$.
 source:
   path: docs/commissions/trust-2026-12/13-heat-and-grids.md
   original: true

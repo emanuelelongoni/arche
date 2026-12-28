@@ -31,7 +31,7 @@ body: |-
   *Step 4.* The theorem holds for $F\in\mathcal D(U)$. In $U$ the derivatives of the smooth function $u$ are its weak derivatives. So $u\in H^2(U)$ by Step 3, and
   $$\int_U(u_{xx}^2+2u_{xy}^2+u_{yy}^2)=\int_U(u_{xx}+u_{yy})^2-2\int_U(u_{xx}u_{yy}-u_{xy}^2)=\int_UF^2.$$
 
-  *Step 5.* The theorem holds for all $F\in L^2(U)$. Choose $F_j\in\mathcal D(U)$ with $F_j\to F$ in $L^2(U)$, and let $u_j$ be the weak solutions. The function $u_j-u$ is the weak solution for $F_j-F$. With $v=u_j-u$ in the equation of [[ana.sobolev.dirichlet]] and the inequality $\|v\|_2\le d\|\nabla v\|_2$ of [[ana.sobolev.poincare]] we get $\|\nabla(u_j-u)\|_2\le d\,\|F_j-F\|_2$. So $u_j\to u$ in $H^1(U)$. By Step 4 for $F_j-F_i$ the second derivatives of the $u_j$ form Cauchy sequences in $L^2(U)$. Their limits are the weak second derivatives of $u$, since the definition of these derivatives passes to the limit. The equation passes to the limit as well. $\blacksquare$
+  *Step 5.* The theorem holds for all $F\in L^2(U)$. Choose $F_j\in\mathcal D(U)$ with $F_j\to F$ in $L^2(U)$, and let $u_j$ be the weak solutions. The function $u_j-u$ is the weak solution for $F_j-F$. With $v=u_j-u$ in the equation of [[ana.sobolev.dirichlet]] and the inequality $\|v\|_2\le d\|\nabla v\|_2$ of [[ana.sobolev.poincare]], where $U$ lies in a strip of the width $d$, we get $\|\nabla(u_j-u)\|_2\le d\,\|F_j-F\|_2$. So $u_j\to u$ in $H^1(U)$. By Step 4 for $F_j-F_i$ the second derivatives of the $u_j$ form Cauchy sequences in $L^2(U)$. Their limits are the weak second derivatives of $u$, since the definition of these derivatives passes to the limit. The equation passes to the limit as well. $\blacksquare$
 
   *Remarks*
 
@@ -41,6 +41,10 @@ source:
   original: true
 references: []
 proves: ana.sobolev.convex-polygon
+relations:
+- relation: contrasts-with
+  target: ana.sobolev.false-every-polygon
+  reason: There one corner points inwards, and the exponent in the second step is less than one.
 techniques:
 - atom: tech.choose-coordinates-that-fit
   citation: In the coordinate $z^{\pi/\omega}$ the corner is a straight side, and there a reflection answers the question.
@@ -113,7 +117,11 @@ hypotheses:
 - hypothesis: The border of $U$ consists of finitely many segments.
   used_in:
   - s1
+  - s2
   - s3
+- hypothesis: $U$ is bounded.
+  used_in:
+  - s5
 - hypothesis: $F\in L^2(U)$.
   used_in:
   - s5

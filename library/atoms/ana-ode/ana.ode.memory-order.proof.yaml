@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-ode
 status: draft
 title: Turn the disc into a half-plane
-gist: In a new variable stability says that certain coefficients are not negative, and the order asks that a sum of terms
-  with one sign be zero.
+gist: In a new variable stability forces certain coefficients to be at least zero, and too high an order would ask that
+  a sum of terms with one sign, not all of them zero, be zero.
 body: |-
   *The idea*
 
@@ -42,8 +42,8 @@ references: []
 proves: ana.ode.memory-order
 techniques:
 - atom: tech.choose-coordinates-that-fit
-  citation: In the variable $z$ with $w=\frac{1+z}{1-z}$ the unit disc is a half-plane, and stability becomes a statement
-    about the signs of coefficients.
+  citation: In the variable $z$ with $w=\frac{1+z}{1-z}$ the unit disc is a half-plane, and stability implies that no
+    coefficient of $R$ is negative.
   distance: 1
   span:
   - s2
@@ -92,6 +92,13 @@ hypotheses:
   - s2
   - s4
   - s5
+- hypothesis: The rule has at least the order $p$.
+  used_in:
+  - s4
+  - s5
+- hypothesis: The coefficients of the rule are real.
+  used_in:
+  - s2
 - hypothesis: $\alpha_m=1$.
   used_in:
   - s2

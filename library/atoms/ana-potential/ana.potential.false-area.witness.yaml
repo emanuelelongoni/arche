@@ -11,13 +11,16 @@ body: |-
 
   *What is true*
 
-  By [[ana.potential.small-set]] the capacity decides and not the area. A segment has positive capacity.
+  By [[ana.potential.small-set]] the capacity decides and not the area, at least if $U$ is bounded. A segment has positive capacity: the distances of its points from one end fill an interval, and by [[ana.potential.shrink]] (b) this is impossible for the capacity $0$.
 source:
   path: docs/commissions/trust-2026-12/13-heat-and-grids.md
   original: true
 references: []
 refutes: ana.potential.false-area
 requires:
+- atom: ana.potential.shrink
+  capability: apply
+  reason: A segment has positive capacity.
 - atom: ana.potential.small-set
   capability: explain
   reason: Say which sets are not noticed.

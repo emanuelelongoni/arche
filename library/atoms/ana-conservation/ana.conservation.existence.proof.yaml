@@ -8,13 +8,13 @@ gist: In each step the density is divided into a part that walks to the right an
 body: |-
   *The idea*
 
-  Imagine that all people walk with the same speed $L$, some to the right and some to the left. If the density at a place is $a$, let $P(a)$ of them turn to the right and $N(a)$ to the left, such that $P(a)+N(a)=a$ and the flow $L\,(P(a)-N(a))$ is the prescribed $f(a)$. All walk for a short time $\tau$, and then each place divides its people anew. This game is $S_\tau$. If $P$ and $N$ increase with the density, two densities do not move apart. This one fact gives the entropy inequality and also the convergence.
+  Imagine that all people walk with the same speed $L$, some to the right and some to the left. If the density at a place is $a$, let $P(a)$ of them turn to the right and $N(a)$ to the left, such that $P(a)+N(a)=a$ and the flow $L\,(P(a)-N(a))$ is the prescribed $f(a)$. In this picture the numbers $P(a)$ and $N(a)$ may be negative. All walk for a short time $\tau$, and then each place divides its people anew. This game is $S_\tau$. If $P$ and $N$ increase with the density, two densities do not move apart. This one fact gives the entropy inequality and also the convergence.
 
   *The argument*
 
   Let $P(a)=\frac12\bigl(a+\frac{f(a)}L\bigr)$, $N(a)=\frac12\bigl(a-\frac{f(a)}L\bigr)$ and $h=L\tau$. Then $S_\tau w(x)=P(w(x-h))+N(w(x+h))$. On $[-M,M]$ the functions $P$ and $N$ do not decrease, because $|f'|\le L$. Let $q(a,k)=\operatorname{sgn}(a-k)(f(a)-f(k))$ as in [[ana.conservation.entropy]].
 
-  *Step 1.* Let $w,z:\mathbb R\to[-M,M]$ be measurable. If $w\le z$, then $S_\tau w\le S_\tau z$. If $w$ is a constant, $S_\tau w=w$. So $a\le w\le b$ implies $a\le S_\tau w\le b$. For all $R>0$
+  *Step 1.* Let $w,z:\mathbb R\to[-M,M]$ be measurable. If $w\le z$, then $S_\tau w\le S_\tau z$. If $w$ is a constant, $S_\tau w=w$. So $a\le w\le b$ implies $a\le S_\tau w\le b$ for $a,b\in[-M,M]$, and for other $a,b$ it follows from this with $\max(a,-M)$ and $\min(b,M)$. For all $R>0$
   $$\int_{-R}^R|S_\tau w-S_\tau z|\,dx\le\int_{-R-h}^{R+h}|w-z|\,dx.$$
   The first claims follow from the monotonicity of $P$ and $N$ and from $P+N=\mathrm{id}$. For $a,b\in[-M,M]$ the numbers $P(a)-P(b)$ and $N(a)-N(b)$ are not of opposite signs, so $|P(a)-P(b)|+|N(a)-N(b)|=|a-b|$. We have
   $$|S_\tau w-S_\tau z|(x)\le|P(w)-P(z)|(x-h)+|N(w)-N(z)|(x+h).$$
@@ -52,7 +52,7 @@ body: |-
 
   *Remarks*
 
-  The speed $L$ need not be the least possible one. With a larger $L$ the steps blur the jumps more, but the limit is the same. In the picture of the crowds nobody walks faster than $L$. This is the bound for the speed of information in [[ana.conservation.kruzhkov]].
+  The speed $L$ need not be the least possible one. With a larger $L$ the steps blur the jumps more, but the limit is the same. In the picture of the crowds nobody walks faster than $L$. If $L$ is the maximum of $|f'|$ on $[-M,M]$, this is the bound for the speed of information in [[ana.conservation.kruzhkov]].
 source:
   path: docs/commissions/trust-2026-12/13-heat-and-grids.md
   original: true
@@ -120,10 +120,12 @@ hypotheses:
   - s1
   - s2
   - s4
+  - s5
+  - s6
 - hypothesis: $u_0$ is bounded and measurable.
   used_in:
-  - s1
   - s5
+  - s6
 - hypothesis: $f$ is continuously differentiable.
   used_in:
   - s4

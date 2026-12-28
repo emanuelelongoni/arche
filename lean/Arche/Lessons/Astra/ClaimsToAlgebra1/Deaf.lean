@@ -22,12 +22,13 @@ def past (u : V) : ℝ := Classical.choose u.property
 lemma tends (u : V) : Tendsto u.val atBot (𝓝 (past u)) :=
   Classical.choose_spec u.property
 
-def shift (k : ℤ) (u : V) : V := by
-  have hk : Tendsto (fun n : ℤ => n-k) atBot atBot := by
-    refine tendsto_atBot.mpr fun b => ?_
-    filter_upwards [eventually_le_atBot (b+k)] with n hn
-    omega
-  exact ⟨fun n => u.val (n-k), past u, (tends u).comp hk⟩
+lemma translate (k : ℤ) : Tendsto (fun n : ℤ => n-k) atBot atBot := by
+  refine tendsto_atBot.mpr fun b => ?_
+  filter_upwards [eventually_le_atBot (b+k)] with n hn
+  omega
+
+def shift (k : ℤ) (u : V) : V :=
+  ⟨fun n => u.val (n-k), past u, (tends u).comp (translate k)⟩
 
 def M : V →ₗ[ℝ] V where
   toFun u := constant (past u)
@@ -53,12 +54,7 @@ theorem certificate :
   have one : M (constant 1) = constant 1 := answer _ tendsto_const_nhds
   refine ⟨fun u _ ha => answer u ha, ?_, ?_, one, ?_⟩
   · intro k u
-    change M (shift k u) = constant (past u)
-    apply answer
-    apply (tends u).comp (f := fun n : ℤ => n-k)
-    refine tendsto_atBot.mpr fun b => ?_
-    filter_upwards [eventually_le_atBot (b+k)] with n hn
-    omega
+    exact answer (shift k u) ((tends u).comp (translate k))
   · intro u b h
     change M u = constant 0
     apply answer

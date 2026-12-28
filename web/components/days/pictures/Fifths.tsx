@@ -39,7 +39,7 @@ export function TwoLadders() {
       {Array.from({ length: 7 }, (_, i) => <rect key={i} className={i % 2 ? "soft edge" : "g ring"} x={x(i * 1200)} y={40} width={x(1200) - x(0)} height={42} />)}
       {Array.from({ length: 12 }, (_, i) => <rect key={i} className={i % 2 ? "fa" : "fi"} x={x(i * FIFTH) + 0.5} y={112} width={FIFTH * 0.0526 - 1} height={42} />)}
       <text x={x(0)} y={26}>2 · 2 · 2 · 2 · 2 · 2 · 2</text>
-      <text x={x(0)} y={186}>twelve times 3/2</text>
+      <text x={x(0)} y={186}>twelve factors of 3/2</text>
       <path className="q dash" d={path([[x(8360), 158], [x(8360), 172], [14, 206], [14, 214]]) + path([[x(8430), 158], [near(8430), 214]])} />
       <rect className="soft edge" x={14} y={218} width={near(8400) - 14} height={38} />
       <rect className="fa" x={14} y={262} width={near(8400 + COMMA) - 14} height={38} />

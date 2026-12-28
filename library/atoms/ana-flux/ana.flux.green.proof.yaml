@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-flux
 status: draft
 title: Every function is a sum of poles
-gist: A function with bounded support is an integral of the functions 1/(z−ζ), and the integral of such a function along
-  a closed path counts turns.
+gist: A function with bounded support is an integral of the functions 1/(z−ζ), and the integral of such a function
+  along a closed path counts turns.
 body: |-
   *The idea*
 
@@ -49,8 +49,8 @@ steps:
   output: We may assume that $P$ and $Q$ are defined on the plane and $0$ outside of a bounded set.
   title: Cut off
 - id: s2
-  output: $f(z)=\frac1\pi\int\frac{\bar\partial f(\zeta)}{z-\zeta}\,d\zeta$ for $f$ with continuous derivatives that
-    is $0$ far out.
+  output: $f(z)=\frac1\pi\int\frac{\bar\partial f(\zeta)}{z-\zeta}\,d\zeta$ for $f$ with continuous derivatives
+    that is $0$ far out.
   title: A sum of poles
 - id: s3
   output: $\int_\gamma f\,dz=\int w\,\bigl(i\frac{\partial f}{\partial x}-\frac{\partial f}{\partial y}\bigr)$.
@@ -63,3 +63,8 @@ steps:
   after:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaFlux2/Green.lean
+  declaration: Arche.Lessons.Astra.AnaFlux2.Green.certificate
+  scope: General closed piecewise C¹ walks, winding-weighted curl, unit-winding region and area by cutoff and polar
+    Pompeiu. Uses independent continuous extensions of each arc and velocity and combines P and Q as P-iQ

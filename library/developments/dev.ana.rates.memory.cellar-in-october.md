@@ -30,7 +30,7 @@ As long as $b$ stays the same, the gap $u = x - b$ satisfies $u' = -a\,u$. So it
 $$h = \frac{\log 2}a .$$
 
 [^halving]: ![halving]
-  The gap after one, two, three and four halvings. It never becomes $0$, and after ten halvings less than a thousandth is left.
+  The gap after one, two, three and four halvings. A gap that is not $0$ at the start never becomes $0$, but after ten halvings less than a thousandth is left.
 
 :::pause
 The water has $20$ degrees when you carry it out into the frost at $0$ degrees. After six minutes it has $10$. When has it $5$ degrees? And if you had carried it into a room of $4$ degrees instead, what would it have had after six minutes?
@@ -124,7 +124,7 @@ From the middle of July a quarter of a year leads to the middle of October, and 
 This was your day.
 :::
 
-Now the date tells us something about the walls. Say that the cellar is warmest on 29 September, $76$ days after the hottest day. Of the $365$ days of a full turn these are nearly $\frac5{24}$, so $\delta$ is $75°$. Then $a = \frac\omega{\tan75°}$ is about $0.0046$ for each day, and the halving time $\frac{\log2}a$ is about $150$ days. The height is $\cos75°$, about a quarter. If the months outside go from $1$ to $21$ degrees, the cellar goes from about $8.4$ to $13.6$. [This one date has told us how much the cellar forgets in a month][^month], and how far it will ever get from the mean of the year.
+Now the date tells us something about the walls. Say that the cellar is warmest on 29 September, $76$ days after the hottest day. Of the $365$ days of a full turn these are nearly $\frac5{24}$, so $\delta$ is about $75°$. Calculate with $75°$. Then $a = \frac\omega{\tan75°}$ is about $0.0046$ for each day, and the halving time $\frac{\log2}a$ is about $150$ days. The height is $\cos75°$, about a quarter. If the months outside go from $1$ to $21$ degrees, the cellar goes from about $8.4$ to $13.6$. [This one date has told us how much the cellar forgets in a month][^month], and how far it will ever get from the mean of the year.
 
 [^month]: In $30$ days the factor is $e^{-0.0046 \cdot 30}$, about $0.87$. So the cellar has forgotten about an eighth of what it knew a month ago.
 

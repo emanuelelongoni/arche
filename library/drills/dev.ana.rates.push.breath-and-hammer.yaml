@@ -26,8 +26,10 @@ piles:
       a square, and after four it is closed. The next four close it again. Half a turn apart each puff undoes the one before,
       so after an odd number one is left.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer2/Puffs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Puffs.chains
+      scope: "In the undamped phase-arrow model from rest with any fixed unit puff, proves widths 8, 0, 1 at the stated angles and closure after four quarter-turn puffs."
   - id: dev.ana.rates.push.breath-and-hammer/where-to-push
     marks: {purpose: push-with-the-motion, capability: select, about: [ana.rates.swing], needs: [], world: spring, load: 1,
       belief: 'One should push at the turning point, where the body is easiest to turn round.'}
@@ -44,8 +46,10 @@ piles:
       That is in the middle on the way to the right. At the turning points only $u^2$ is gained, and on the way to the left
       a small push takes something away.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer2/Puffs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Puffs.where_to_push
+      scope: "Using squared phase radius proves the unique maximum at zero position moving right, gains at both turning points, and loss moving left at the centre for a positive kick below twice the peak speed."
   - id: dev.ana.rates.push.breath-and-hammer/three-in-a-turn
     marks: {purpose: chain-of-puffs, capability: explain, about: [ana.rates.swing], needs: [], world: three seconds, load: 2,
       belief: Puffs that come a whole number of times in each turn add up.}
@@ -61,8 +65,10 @@ piles:
     explanation: The three arrows of three puffs are turned by a third of a turn against each other and make a triangle.
       After each group of three the body is at rest again.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer2/Puffs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Puffs.three_in_a_turn
+      scope: "In the undamped phase-arrow model from rest, with any fixed puff and a third of a turn between puffs, the arrow is zero after every 3k puffs. The rotation between puffs is the model and is not derived from the equation."
 - name: friction
   title: Pushed in one wave
   show: 3
@@ -78,7 +84,7 @@ piles:
       $11$ full turns in a minute.
     rows:
     - after how many minutes the first swelling is over
-    - after how many minutes the slow factor is largest for the first time
+    - after how many minutes the slow factor, without its sign, is largest for the first time
     answer:
     - 1
     - 1/2
@@ -107,8 +113,10 @@ piles:
       is a right angle. The velocity is then in step with the push. With half the friction $R$ is twice as large. The place
       is $0$ when the push is greatest, and not greatest itself.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer2/Delay.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Delay.own_rhythm_delay
+      scope: "Convergence to the resonant swing, amplitude and quarter-period delay, doubled amplitude at half friction, matching velocity and forcing maxima, and zero nonmaximal displacement at forcing maxima."
   - id: dev.ana.rates.push.breath-and-hammer/no-friction-fault
     marks: {purpose: division-by-zero, capability: explain, about: [ana.rates.push], needs: [], world: proof, load: 2, belief: A
         bounded push always gives a bounded motion.}
@@ -125,5 +133,7 @@ piles:
     explanation: The division needs $\omega \ne \omega_0$. For $\omega = \omega_0$ no multiple of $\cos\omega t$ is a solution,
       and the motion from rest is $\frac{t\sin\omega_0t}{2\omega_0}$, which grows beyond every bound.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesPushBreathAndHammer2/Fault.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesPushBreathAndHammer2.Fault.certificate
+      scope: "Checks the trial equation, identifies the invalid division at resonance, proves the unique bounded rest solution off resonance and unbounded resonant rest solution with the stated formula."

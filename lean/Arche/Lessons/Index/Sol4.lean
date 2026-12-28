@@ -12,6 +12,14 @@ import Arche.Lessons.Sol.L4.B19
 import Arche.Lessons.Sol.L4.B2
 import Arche.Lessons.Sol.L4.B20
 import Arche.Lessons.Sol.L4.B21
+import Arche.Lessons.Sol.L4.B22
+import Arche.Lessons.Sol.L4.B23
+import Arche.Lessons.Sol.L4.B24
+import Arche.Lessons.Sol.L4.B25
+import Arche.Lessons.Sol.L4.B26
+import Arche.Lessons.Sol.L4.B27
+import Arche.Lessons.Sol.L4.B28
+import Arche.Lessons.Sol.L4.B29
 import Arche.Lessons.Sol.L4.B3
 import Arche.Lessons.Sol.L4.B4
 import Arche.Lessons.Sol.L4.B5

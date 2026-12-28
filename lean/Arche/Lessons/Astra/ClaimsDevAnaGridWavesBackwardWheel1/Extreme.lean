@@ -14,7 +14,7 @@ def interp (n : ℕ) (f : ℝ → ℂ) (x : ℝ) : ℂ :=
 lemma coeff (i j : ℤ) :
     AddCircle.fourierCoeffOn (by positivity : 0 < 2*π) (wave i) j =
       if j = i then 1 else 0 := by
-  letI : Fact (0 < 2*π) := ⟨by positivity⟩
+  let : Fact (0 < 2*π) := ⟨by positivity⟩
   have h (x : ℝ) : wave i x = AddCircle.fourier i (x : AddCircle (2*π)) := by
     rw [wave, AddCircle.fourier_coe_apply]
     congr 1
@@ -96,7 +96,7 @@ theorem certificate (n : ℕ) :
     rw [hf, show F (π / N) = 1 from constant n _]
     rw [show (-1:ℂ) - 1 = -2 by norm_num, norm_neg, norm_ofNat]
   · rw [tsum_eq_single (N : ℤ)]
-    · have h : (n : ℤ) < |(N : ℤ)| := by rw [abs_of_nonneg (by omega)]; omega
+    · have h : n < N := by unfold N; omega
       simp [h, c, f, coeff]
     · intro j hj
       simp [c, f, coeff, hj]

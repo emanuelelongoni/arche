@@ -87,11 +87,11 @@ private lemma others (h : OneDirection G) (ht : ∃ v ∈ shifts G, v ≠ 0)
   constructor
   · intro hx
     rw [show shift (2*(x-c)) = half x * half c by
-      ext1 <;> simp [half] <;> ring]
+      ext1 <;> simp [half] ; ring]
     exact G.mul_mem hx hc'
   · intro hx
     rw [show half x = shift (2*(x-c)) * half c by
-      ext1 <;> simp [half] <;> ring]
+      ext1 <;> simp [half] ; ring]
     exact G.mul_mem hx hc'
 
 private lemma same (h : OneDirection G) (ht : ∃ v ∈ shifts G, v ≠ 0)
@@ -102,6 +102,53 @@ private lemma same (h : OneDirection G) (ht : ∃ v ∈ shifts G, v ≠ 0)
     rcases sign h ht hg with e | e
     · rw [show shift (g • c - c) = g by ext1 <;> simp [act,e]]
       exact hg
-    · rw [show shift (g • c - c) = g * half c by ext1 <;> simp [act,e,half] <;> ring]
+    · rw [show shift (g • c - c) = g * half c by ext1 <;> simp [act,e,half] ; ring]
       exact G.mul_mem hg ((centre h ht c).mp hc)
   · exact fun hx => ⟨shift (x-c),hx,by simp⟩
+
+theorem certificate (tidy : Tidy G) (h : OneDirection G)
+    (ht : ∃ v ∈ shifts G, v ≠ 0) :
+    (∀ x, ¬ Centre G x) ∨
+    ((∀ x, Centre G x → order G x = 2) ∧
+      ∃ c d : ℂ, Centre G c ∧ Centre G d ∧ ¬ Same G c d ∧
+        ∀ x, Centre G x → Same G c x ∨ Same G d x) := by
+  by_cases existsC : ∃ c, Centre G c
+  · right
+    obtain ⟨c,hc⟩ := existsC
+    obtain ⟨v,hv,hn,least⟩ := shortest tidy ht
+    let d := c + v/2
+    have hd : Centre G d := by
+      rw [others h ht hc,show 2*(d-c)=v by unfold d; ring]
+      exact hv
+    refine ⟨two h ht,c,d,hc,hd,?_,?_⟩
+    · rw [same h ht hc, show d-c = v/2 by unfold d; ring]
+      intro hm
+      have le := least _ hm (div_ne_zero hn (by norm_num))
+      rw [norm_div,Complex.norm_ofNat] at le
+      linarith [norm_pos_iff.mpr hn]
+    intro x hx
+    have hw := (others h ht hc x).mp hx
+    obtain ⟨t,he⟩ := line h hv hn _ hw
+    rw [he] at hw
+    obtain ⟨k,rfl⟩ := Restrict.onLine hv hn least hw
+    push_cast at he
+    have step : ((k/2 : ℤ):ℂ) * v ∈ shifts G := by
+      rw [← zsmul_eq_mul]
+      exact (shifts G).zsmul_mem hv _
+    rw [same h ht hc,same h ht hd]
+    have parity : k = 2*(k/2) ∨ k = 2*(k/2)+1 := by omega
+    rcases parity with e|e
+    · left
+      have eq : (k:ℂ) = 2*((k/2 : ℤ):ℂ) := by exact_mod_cast e
+      rw [eq] at he
+      rw [show x-c = ((k/2 : ℤ):ℂ)*v by linear_combination he / 2]
+      exact step
+    · right
+      have eq : (k:ℂ) = 2*((k/2 : ℤ):ℂ)+1 := by exact_mod_cast e
+      rw [eq] at he
+      rw [show x-d = ((k/2 : ℤ):ℂ)*v by unfold d; linear_combination he / 2]
+      exact step
+  · exact Or.inl (not_exists.mp existsC)
+
+end
+end Arche.Lessons.Astra.ClaimsRotations1.Ribbon

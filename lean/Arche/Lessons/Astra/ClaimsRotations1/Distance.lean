@@ -30,6 +30,9 @@ lemma negative {a : V} (ha : a ⬝ᵥ a = 1) : (-a) ⬝ᵥ (-a) = 1 := by
 lemma orderThree {G : Subgroup S} [Finite G] {g : S} {a : V}
     (ha : a ⬝ᵥ a = 1) (hg : g ∈ G) (hga : act g a = a) (ho : orderOf g = 3) :
     third a ha ∈ G := by
+  have : Finite (stab G a) :=
+    Finite.of_injective (fun g : stab G a => (⟨g.val, g.property.1⟩ : G))
+      (fun _ _ h => Subtype.ext (congrArg (fun x : G => x.val) h))
   let x : stab G a := ⟨g,hg,hga⟩
   have hd := orderOf_dvd_natCard x
   rw [← Subgroup.orderOf_coe,show x.val = g from rfl,ho] at hd
@@ -89,7 +92,7 @@ lemma small {a b : V} (ha : a ⬝ᵥ a = 1) (hb : b ⬝ᵥ b = 1)
       by_cases h : g ∈ stab G p
       · exact Or.inl h.2
       · exact Or.inr (pair G hp (by omega) g hg h)
-    all_goals simp [e]; omega
+    all_goals simp [e] <;> omega
   intro g hg
   obtain ⟨p,hp,div⟩ := (polesOfRotationGroup G).2.2.2.2.2.2 gn g hg
   have he := lo _ (Twelve.occurs G hn hp)
@@ -134,3 +137,59 @@ lemma common (x : ℝ) (h : poly x = 0) (k : poly (1/2-x) = 0) :
   linear_combination
     8*(-32*x^4/105 + 104*x^3/105 - 19*x^2/21 - x/140 + 197/840)*h +
     8*(-32*x^4/105 - 8*x^3/21 + 13*x^2/105 + 9*x/28 + 23/210)*k
+
+lemma productRoot {a b : V} (ha : a ⬝ᵥ a = 1) (hb : b ⬝ᵥ b = 1)
+    (G : Subgroup S) (hG : Small G) (u : third a ha ∈ G) (v : third b hb ∈ G)
+    {d : ℝ} (hd : a ⬝ᵥ b = cos d) (lo : -1 < cos d) (hi : cos d < 1) :
+    poly (1/4 - 3/4 * cos d) = 0 := by
+  obtain ⟨c,hc,γ,r,he⟩ := Third.certificate a b ha hb (π/3) (π/3) d hd
+  rw [← mul_div_assoc] at r
+  change third b hb * third a ha = _ at r
+  have eq : cos γ = 1/4 - 3/4 * cos d := by
+    rw [he,cos_pi_div_three,sin_pi_div_three]
+    linear_combination -cos d / 4 * (sq_sqrt (by norm_num : (0:ℝ) ≤ 3))
+  obtain ⟨n,h₂,h₅,en⟩ := hG _ (G.mul_mem v u)
+  rw [r] at en
+  have ne : sin γ ≠ 0 := by
+    intro h
+    rcases sin_eq_zero_iff_cos_eq.mp h with h|h <;> linarith
+  rw [← eq]
+  exact roots γ ne n h₂ h₅ (sine hc γ n en)
+
+def Allowed (x : ℝ) := x = 1/3 ∨ x = -1/3 ∨ x = √5/3 ∨ x = -√5/3
+
+def generated (a b : V) (ha : a ⬝ᵥ a = 1) (hb : b ⬝ᵥ b = 1) :=
+  Subgroup.closure ({third a ha,third b hb} : Set S)
+
+theorem necessary {a b : V} (ha : a ⬝ᵥ a = 1) (hb : b ⬝ᵥ b = 1)
+    {d : ℝ} (hd : a ⬝ᵥ b = cos d) (h₀ : 0 < d) (hπ : d < π)
+    (hf : Finite (generated a b ha hb)) : Allowed (cos d) := by
+  have lo : -1 < cos d := by
+    simpa using cos_lt_cos_of_nonneg_of_le_pi h₀.le le_rfl hπ
+  have hi : cos d < 1 := by
+    simpa using cos_lt_cos_of_nonneg_of_le_pi le_rfl hπ.le h₀
+  let G := generated a b ha hb
+  have u : third a ha ∈ G := Subgroup.subset_closure (by simp)
+  have v : third b hb ∈ G := Subgroup.subset_closure (by simp)
+  have w : third (-b) (negative hb) ∈ G :=
+    orderThree (negative hb) v ((mulVec_neg _ _).trans (congrArg Neg.neg (fixes b hb))) (order b hb)
+  have hne : a ≠ b := by intro e; rw [e,hb] at hd; linarith
+  have hop : a ≠ -b := by intro e; rw [e,neg_dotProduct,hb] at hd; linarith
+  have hg := small ha hb hne hop G u v
+  have first := productRoot ha hb G hg u v hd lo hi
+  have second := productRoot ha (negative hb) G hg u w
+    (show a ⬝ᵥ (-b) = cos (π-d) by rw [dotProduct_neg,hd,cos_pi_sub])
+    (by rw [cos_pi_sub]; linarith) (by rw [cos_pi_sub]; linarith)
+  rw [cos_pi_sub,show 1/4 - 3/4 * -cos d = 1/2 - (1/4 - 3/4 * cos d) by ring] at second
+  have h := common _ first second
+  rcases mul_eq_zero.mp h with h|h
+  · rcases mul_eq_zero.mp h with h|h
+    · exact Or.inl (by linarith)
+    · exact Or.inr (Or.inl (by linarith))
+  · have eq : (3*cos d)^2 = (√5)^2 := by rw [sq_sqrt (by norm_num)]; linarith
+    rcases sq_eq_sq_iff_eq_or_eq_neg.mp eq with he|he
+    · exact Or.inr (Or.inr (Or.inl (by linarith)))
+    · exact Or.inr (Or.inr (Or.inr (by linarith)))
+
+end
+end Arche.Lessons.Astra.ClaimsRotations1.Distance

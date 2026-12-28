@@ -29,7 +29,7 @@ lemma trace (h : Tidy G) (ht : ∃ v ∈ shifts G, v ≠ 0) {g : Motion} (hg : g
   obtain ⟨v,hv,hn,least⟩ := shortest h ht
   have eq : ((2*g.rot.re : ℝ) : ℂ) = g.rot + g.rot⁻¹ := by
     rw [Complex.inv_eq_conj g.unit]
-    ext <;> simp <;> ring
+    apply Complex.ext <;> simp; ring
   have mem : ((2*g.rot.re : ℝ) : ℂ) * v ∈ shifts G := by
     rw [eq, add_mul]
     exact (shifts G).add_mem (rotates hg hv) (rotates (G.inv_mem hg) hv)

@@ -82,8 +82,9 @@ private def second (n : ℕ) (x t : ℝ) :=
 private lemma dx (n : ℕ) (x t : ℝ) :
     HasDerivAt (fun y => wave n y t) (first n x t) x := by
   unfold first wave
-  simpa using (((((hasDerivAt_id' x).sub_const (1/2)).const_mul (freq n)).cos).const_mul
-    (a n)).mul_const (exp (-(freq n)^2 * t))
+  convert (((((hasDerivAt_id' x).sub_const (1/2)).const_mul (freq n)).cos).const_mul
+    (a n)).mul_const (exp (-(freq n)^2 * t)) using 1
+  ring
 
 private lemma dxx (n : ℕ) (x t : ℝ) :
     HasDerivAt (fun y => first n y t) (second n x t) x := by
@@ -116,7 +117,7 @@ private lemma dom (k n : ℕ) (c : ℝ) (hc : |c| ≤ 1) {s t : ℝ} (hs : 0 < s
   rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_mul, abs_pow, abs_of_nonneg hp,
     abs_of_nonneg (apos n), abs_of_pos (exp_pos _)]
   calc
-    _ ≤ 1 * (1 * freq n ^ k) * exp (-(π^2*s)*n) := by gcongr; exact exp_le_exp.mpr he
+    _ ≤ 1 * (1 * freq n ^ k) * exp (-(π^2*s)*n) := by gcongr
     _ = _ := by unfold major freq; rw [mul_pow]; ring
 
 private lemma dom1 (n : ℕ) (x : ℝ) {s t : ℝ} (hs : 0 < s) (ht : s ≤ t) :
@@ -130,7 +131,9 @@ private lemma dom2 (n : ℕ) (x : ℝ) {s t : ℝ} (hs : 0 < s) (ht : s ≤ t) :
 
 private theorem solved : Solution U := by
   constructor
-  · exact continuousOn_tsum (f := fun n p => wave n p.1 p.2)
+  · unfold U
+    exact continuousOn_tsum (f := fun n (p : ℝ × ℝ) => wave n p.1 p.2)
+      (s := Icc (0:ℝ) 1 ×ˢ Icc (0:ℝ) (1/10))
       (fun n => (show Continuous (fun p : ℝ × ℝ => wave n p.1 p.2) by
         unfold wave; fun_prop).continuousOn)
       mass.summable (fun n p hp => wave_le n _ hp.2.1)
@@ -160,4 +163,154 @@ private theorem solved : Solution U := by
         hlt (wave_sum x ht'.le) hlt).hasDerivWithinAt
 
 theorem exists_solution : ∃ u, Solution u := ⟨U, solved⟩
+
+private lemma curvature {w g : ℝ → ℝ} {a b : ℝ} (ha : a ∈ Ioo (0:ℝ) 1)
+    (hm : ∀ x ∈ Icc (0:ℝ) 1, w x ≤ w a)
+    (h : ∀ x ∈ Ioo (0:ℝ) 1, HasDerivAt w (g x) x)
+    (d : HasDerivAt g b a) : b ≤ 0 := by
+  have max : IsLocalMax w a := by
+    filter_upwards [isOpen_Ioo.mem_nhds ha] with x hx using hm x (Ioo_subset_Icc_self hx)
+  have he : deriv w =ᶠ[𝓝 a] g := by
+    filter_upwards [isOpen_Ioo.mem_nhds ha] with x hx using (h x hx).deriv
+  have hg : deriv (deriv w) a = b := (d.congr_of_eventuallyEq he).deriv
+  by_contra! p
+  have m := isLocalMin_of_deriv_deriv_pos (hg.symm ▸ p : 0 < deriv (deriv w) a)
+    max.deriv_eq_zero (h a ha).continuousAt
+  have e : w =ᶠ[𝓝 a] fun _ => w a := by
+    filter_upwards [max,m] with x h₁ h₂ using le_antisymm h₁ h₂
+  have q := e.deriv.deriv_eq
+  simp at q
+  linarith
+
+private lemma left {f : ℝ → ℝ} {a d : ℝ} (ha : 0 < a) (ht : a ≤ T)
+    (h : ∀ t ∈ Icc 0 T, f t ≤ f a) (D : HasDerivWithinAt f d (Icc 0 T) a) :
+    0 ≤ d := by
+  have sub : Icc (0 : ℝ) T \ {a} ∈ 𝓝[<] a := by
+    filter_upwards [mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds ha),
+      self_mem_nhdsWithin] with x hx hxa
+    exact ⟨⟨le_of_lt hx,(show x < a from hxa).le.trans ht⟩,(show x < a from hxa).ne⟩
+  have L := (hasDerivWithinAt_iff_tendsto_slope.mp D).mono_left
+    (nhdsWithin_le_iff.mpr sub)
+  apply ge_of_tendsto L
+  filter_upwards [sub,self_mem_nhdsWithin] with t ht' lt
+  rw [slope_def_field]
+  exact div_nonneg_of_nonpos (sub_nonpos.mpr (h t ht'.1)) (sub_nonpos.mpr (le_of_lt lt))
+
+/-- The comparison barrier makes the difference of two solutions strictly
+subcaloric. A positive maximum violates the two derivative tests. -/
+private theorem compare {u v : ℝ → ℝ → ℝ} (hu : Solution u) (hv : Solution v) :
+    u (1/2) T ≤ v (1/2) T := by
+  by_contra! h
+  let ε := u (1/2) T - v (1/2) T
+  have ep : 0 < ε := sub_pos.mpr h
+  let w (x t : ℝ) := u x t - v x t - ε*t
+  have pos : 0 < w (1/2) T := by
+    change 0 < ε - ε*(1/10)
+    linarith
+  let S := Icc (0:ℝ) 1 ×ˢ Icc (0:ℝ) T
+  have hw : ContinuousOn (fun p : ℝ × ℝ => w p.1 p.2) S :=
+    (hu.cont.sub hv.cont).sub (continuous_const.mul continuous_snd).continuousOn
+  have mid : ((1/2:ℝ), T) ∈ S := by norm_num [S,T]
+  obtain ⟨⟨x,t⟩, ⟨hx,ht⟩, hm⟩ :=
+    (isCompact_Icc.prod isCompact_Icc).exists_isMaxOn ⟨_,mid⟩ hw
+  change x ∈ Icc (0:ℝ) 1 at hx
+  change t ∈ Icc (0:ℝ) T at ht
+  have hpos : 0 < w x t := pos.trans_le (hm mid)
+  unfold w at hpos
+  have ht' : 0 < t := by
+    rcases ht.1.eq_or_lt with h0 | hp
+    · rw [← h0, hu.start x hx, hv.start x hx] at hpos
+      simp at hpos
+    exact hp
+  have hx' : x ∈ Ioo (0:ℝ) 1 := by
+    have e := mul_pos ep ht'
+    rcases hx.1.eq_or_lt with h0 | hp
+    · rw [← h0, (hu.ends t ht).1, (hv.ends t ht).1] at hpos
+      linarith
+    rcases hx.2.eq_or_lt with h1 | hlt
+    · rw [h1, (hu.ends t ht).2, (hv.ends t ht).2] at hpos
+      linarith
+    exact ⟨hp,hlt⟩
+  obtain ⟨g, hg⟩ := hu.heat t ⟨ht',ht.2⟩
+  obtain ⟨k, hk⟩ := hv.heat t ⟨ht',ht.2⟩
+  obtain ⟨b,hb,db⟩ := (hg x hx').2
+  obtain ⟨c,hc,dc⟩ := (hk x hx').2
+  have dx₂ : b-c ≤ 0 := curvature (w := fun y => w y t) (g := g-k) hx'
+    (fun y hy => hm (show (y,t) ∈ S from ⟨hy,ht⟩))
+    (fun y hy => (((hg y hy).1.sub (hk y hy).1).sub_const (ε*t))) (hb.sub hc)
+  have dt' : 0 ≤ b-c-ε*1 := left (f := w x) ht' ht.2
+    (fun r hr => hm (show (x,r) ∈ S from ⟨hx,hr⟩))
+    ((db.sub dc).sub (((hasDerivAt_id' t).const_mul ε).hasDerivWithinAt))
+  linarith
+
+private def q := exp (-π^2 * T)
+
+private lemma numeric :
+    0.81056 < a 1 ∧ a 1 < 0.81058 ∧ 0.37270 < q ∧ q < 0.37271 := by
+  have p : 0.98696 < π^2 / 10 ∧ π^2 / 10 < 0.986961 := by
+    constructor <;> nlinarith [pi_gt_d6, pi_lt_d6, pi_pos]
+  have aa : a 1 = 8 / π^2 := by norm_num [a]; ring
+  rw [aa]
+  refine ⟨?_,?_,?_,?_⟩
+  · rw [lt_div_iff₀ (by positivity)]
+    linarith
+  · rw [div_lt_iff₀ (by positivity)]
+    linarith
+  · have hh := Real.exp_bound (x := -0.986961) (by norm_num) (n:=10) (by norm_num)
+    norm_num [Finset.sum_range_succ, Nat.factorial] at hh
+    exact lt_trans (show 0.37270 < exp (-0.986961) by linarith [(abs_le.mp hh).1])
+      (exp_lt_exp.mpr (by unfold T; linarith))
+  · have hh := Real.exp_bound (x := -0.98696) (by norm_num) (n:=10) (by norm_num)
+    norm_num [Finset.sum_range_succ, Nat.factorial] at hh
+    exact lt_trans (exp_lt_exp.mpr (by unfold T; linarith))
+      (show exp (-0.98696) < 0.37271 by linarith [(abs_le.mp hh).2])
+
+private theorem enclosure : 0.30205 < U (1/2) T ∧ U (1/2) T < 0.30215 := by
+  have center (n : ℕ) : wave n (1/2) T = a n * exp (-(freq n)^2 * T) := by simp [wave]
+  have one : wave 1 (1/2) T = a 1 * q := by simp [center, freq, q]
+  have pos : 0 < q := exp_pos _
+  obtain ⟨al,au,ql,qu⟩ := numeric
+  have ht : 0 < T := by norm_num [T]
+  have hs := wave_sum (1/2) ht.le
+  constructor
+  · apply lt_of_lt_of_le _ (hs.le_tsum 1 fun j _ => by rw [center]; exact mul_nonneg (apos j) (exp_pos _).le)
+    rw [one]
+    nlinarith
+  · have rem : q^9 ≤ 0.00015 := by
+      exact (pow_le_pow_left₀ pos.le qu.le 9).trans (by norm_num)
+    let d := a 1 * q - q^9 * a 1
+    have maj (n : ℕ) : wave n (1/2) T ≤ q^9 * a n + (if n = 1 then d else 0) := by
+      by_cases hn : n = 1
+      · subst n
+        simp only [one, ite_true]
+        unfold d
+        linarith
+      rw [if_neg hn, add_zero, center, mul_comm (q^9)]
+      by_cases hl : n < 3
+      · interval_cases n <;> norm_num [a,cos_nat_mul_pi] at *
+      refine mul_le_mul_of_nonneg_left ?_ (apos n)
+      unfold q
+      rw [← Real.exp_nat_mul, exp_le_exp]
+      have h : (3:ℝ) ≤ n := by exact_mod_cast not_lt.mp hl
+      unfold freq
+      push_cast
+      nlinarith [mul_le_mul_of_nonneg_right (by nlinarith : (9:ℝ) ≤ (n:ℝ)^2)
+        (show 0 ≤ π^2 * T by positivity)]
+    have hb := (mass.mul_left (q^9)).add (hasSum_ite_eq (1:ℕ) d)
+    refine lt_of_le_of_lt (hs.tsum_le_tsum maj hb.summable) ?_
+    rw [hb.tsum_eq]
+    unfold d
+    have e₁ : a 1 * q < 0.81058 * 0.37271 :=
+      mul_lt_mul au qu.le pos (by norm_num)
+    have e₂ := mul_le_mul rem (show 1 - a 1 ≤ 0.2 by linarith) (by linarith) (by norm_num)
+    linarith
+
+theorem certificate {u : ℝ → ℝ → ℝ} (h : Solution u) :
+    0.30205 < u (1/2) (1/10) ∧ u (1/2) (1/10) < 0.30215 := by
+  have e := le_antisymm (compare h solved) (compare solved h)
+  change 0.30205 < u (1/2) T ∧ u (1/2) T < 0.30215
+  rw [e]
+  exact enclosure
+
+end Arche.Lessons.Astra.ClaimsDevAnaGridHeatFortyStepsSaved1.Continuous
 

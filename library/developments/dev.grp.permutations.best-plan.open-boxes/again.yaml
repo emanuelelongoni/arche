@@ -1,0 +1,27 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: One person alone
+  ask: Why does it not help to look at each person by themselves?
+  say: 'If everybody goes on until they find their name or have opened $m$ of the $n$ boxes, each has the chance $\frac mn$,
+    whatever the plan is. A plan only changes which people fail in the same games.'
+- part: An easier game
+  ask: The boxes stay open. Why must one also say that people stop when they see their own name?
+  say: 'Otherwise a person can use what is left of their $m$ boxes for the others. Four people with two boxes each then win
+    with the chance $\frac12$, and with closed boxes the loops give $\frac5{12}$. If people must stop, every plan that wins
+    the old game for some arrangement still wins the open one.'
+- part: What the game writes down
+  ask: Why does each row of numbers appear exactly once, whatever the plan is?
+  say: 'Who knows the plan and the row can fill the boxes one after another. So different arrangements give different rows,
+    and there are $n!$ of both.'
+- part: Which rows are good
+  ask: How can somebody who does not know the plan tell from the row whether the team has won the open game?
+  say: 'Each turn ends with the smallest number that had not appeared when it began. So the row can be cut into turns without
+    the plan, and the team has won if no turn has more than $m$ numbers. So all plans win the open game equally often.'
+- part: The loops lose nothing
+  ask: Why are open boxes of no use to people who follow the loops?
+  say: 'When a turn begins, the open boxes form whole loops. The person whose turn it is does not see their number, so
+    their own loop is still closed, and they go around it once. So the loops win the open game exactly when they win the old
+    one.'
+- part: How good the best plan is
+  ask: What happens to the best chance when there are more and more people, and each may open half of the boxes?
+  say: 'For $2m$ people it is $1-\left(\frac1{m+1}+\cdots+\frac1{2m}\right)$. It becomes smaller when $m$ grows, but it stays
+    above $1-\log2=0.3068\ldots$ and tends to this number.'

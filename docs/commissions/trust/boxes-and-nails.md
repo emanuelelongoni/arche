@@ -31,3 +31,11 @@ The texts are our own. The ideas come from these places.
 - All plans, with choices that depend on what was found: for 2 people and 1 box, 3 people and 1 box, and 3 people and 2 boxes, the largest number of winning arrangements is 1, 1 and 4. For 4 people and 2 boxes it is at most 10. In each case this is the number for the loops.
 - $\sigma_1^2\sigma_2^2\sigma_1^{-2}\sigma_2^{-2}=(\sigma_1\sigma_2^{-1})^3$, in the Burau representation at $t=3$.
 - The words in the examples of `grp.letters.falling-rules`, for every set of pulled nails.
+
+## For the certificates
+
+TauCeti is said to hold the fundamental group of the plane without finitely many points, free on them: `TauCeti.nonempty_fundamentalGroup_compl_mulEquiv_freeGroup` in `AlgebraicTopology/FundamentalGroup/PlaneMinusPoints.lean`. It may help with `top.turns.n-nails`. It was not compiled here, and the entry also says which loops are the free generators.
+
+## The reading
+
+`dev.grp.permutations.best-plan.open-boxes`, "Can another plan for the boxes be better?", tells the proof of `grp.permutations.best-plan`.

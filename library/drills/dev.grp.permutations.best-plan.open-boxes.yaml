@@ -1,0 +1,191 @@
+owner: dev.grp.permutations.best-plan.open-boxes
+piles:
+- name: open
+  title: The game with open boxes
+  show: 2
+  place: before "What the game writes down"
+  note: '*Look twice before you open.* A box that stands open costs nothing. Ask at the end of each turn which numbers can
+    be seen, and only then who comes next. Some people never have a turn.'
+  items:
+  - id: dev.grp.permutations.best-plan.open-boxes/play-one-game
+    marks: {purpose: play-the-open-game, capability: apply, about: [grp.permutations.best-plan], needs: [], world: boxes, load: 2}
+    form: numbers
+    question: The boxes $1, 2, 3, 4$ contain the numbers $3, 1, 4, 2$, in this order. Boxes that have been opened stay open.
+      It is always the turn of the person with the smallest number that is not visible yet, and they open boxes until they
+      see their own number. Each begins with the box that has their own number and goes on to the next box on the right. After
+      box $4$ comes box $1$. Boxes that are open already are passed over. In which order do the numbers become visible?
+    rows:
+    - first
+    - second
+    - third
+    - fourth
+    answer:
+    - 3
+    - 1
+    - 4
+    - 2
+    explanation: Person $1$ opens box $1$ and finds $3$, then box $2$ and finds $1$. Now it is the turn of person $2$. Box
+      $2$ is open, so they open box $3$ and find $4$, then box $4$ and find $2$. The persons $3$ and $4$ never have a turn.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.permutations.best-plan.open-boxes/and-back
+    marks: {purpose: what-open-boxes-change, capability: recognise, about: [grp.permutations.best-plan], needs: [], world: boxes,
+      load: 2, belief: open-boxes-change-nothing}
+    form: yesno
+    question: Three people look for their numbers in three boxes, one number in each, and each may open at most two boxes. Their
+      plan names for each person the boxes to open. With some arrangement of the numbers they succeed if opened boxes stay
+      open for those who come later. Do they then also succeed with this plan and this arrangement if every box is closed
+      again?
+    answer: false
+    explanation: Let everybody open box $1$ and then box $2$, passing over boxes that are open, and let the boxes contain $1,
+      2, 3$. If they stay open, person $1$ opens the first, person $2$ the second and person $3$ the third. If they are closed
+      again, person $3$ finds only $1$ and $2$.
+    lean:
+      scope: To be written.
+      status: open
+- name: turns
+  title: Read the row
+  show: 2
+  place: before "The loops lose nothing"
+  note: '*Cut before you count.* In each row look for $1$ first. Then ask which number is the smallest one that is still missing,
+    and look for that one. The people themselves are not needed any more, nor is their plan.'
+  items:
+  - id: dev.grp.permutations.best-plan.open-boxes/good-rows
+    marks: {purpose: turns-from-the-row, capability: apply, about: [grp.permutations.best-plan], needs: [], world: boxes, load: 2}
+    form: choice
+    many: true
+    question: Four people look for their numbers in four boxes, and opened boxes stay open. It is always the turn of the person
+      with the smallest number that is not visible yet. They open boxes until they see their own number, and then they stop.
+      The numbers are written down in the order in which they become visible. In which cases has nobody opened more than two
+      boxes?
+    options:
+    - $3\ 1\ 4\ 2$
+    - $1\ 4\ 2\ 3$
+    - $2\ 3\ 1\ 4$
+    - $4\ 1\ 3\ 2$
+    - $1\ 3\ 4\ 2$
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The turns are $3\,1 \mid 4\,2$, then $1 \mid 4\,2 \mid 3$, then $2\,3\,1 \mid 4$, then $4\,1 \mid 3\,2$, and
+      $1 \mid 3\,4\,2$. In the third case person $1$ has opened three boxes, and in the last one person $2$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.permutations.best-plan.open-boxes/fill-the-boxes
+    marks: {purpose: boxes-from-the-row, capability: apply, about: [grp.permutations.best-plan], needs: [], world: boxes, load: 2}
+    form: numbers
+    question: Four people look for their numbers in the boxes $1, 2, 3, 4$, and opened boxes stay open. It is always the turn
+      of the person with the smallest number that is not visible yet. They begin with the box that has their own number, always
+      go on to the box whose number they have just found, and stop when they find their own. The numbers became visible in
+      the order $3, 1, 4, 2$. What lies in the boxes?
+    rows:
+    - in box $1$
+    - in box $2$
+    - in box $3$
+    - in box $4$
+    answer:
+    - 3
+    - 4
+    - 1
+    - 2
+    explanation: Person $1$ opened box $1$ first, so $3$ lies there. Then they went to box $3$ and found $1$. The next was person
+      $2$, who found $4$ in box $2$ and then $2$ in box $4$.
+    lean:
+      scope: To be written.
+      status: open
+- name: helpers
+  title: Where the argument would break
+  show: 2
+  place: before "How good the best plan is"
+  note: '*Change one rule.* All plans were equally good because of two facts: the row determines the boxes, and the row determines
+    the turns. For each new rule ask about both of them, one after the other.'
+  items:
+  - id: dev.grp.permutations.best-plan.open-boxes/with-help
+    marks: {purpose: which-rule-is-used, capability: explain, about: [grp.permutations.false-open-boxes], needs: [], world: boxes,
+      load: 2, belief: stopping-is-a-detail}
+    form: fault
+    question: Four people look for their numbers in four boxes, and opened boxes stay open. It is always the turn of the person
+      with the smallest number that is not visible yet. In a turn they may open two boxes, and they may open the second one
+      even if they have found their number in the first. What they open is told by a plan. The team wins if everybody sees
+      their number in the end. Somebody wants to prove that all plans win equally often. Which is the first line that does not
+      follow?
+    lines:
+    - Let the game go on until all boxes are open, also after a turn that has failed, and write down the numbers in the order
+      in which they become visible. For a fixed plan, two different arrangements never give the same row.
+    - There are $24$ arrangements and $24$ rows. So for each plan every row appears exactly once.
+    - Each turn ends with the number of the person whose turn it is. So the turns can be read from the row.
+    - So whether the team wins can be read from the row, and all plans win for the same number of arrangements.
+    answer: 2
+    explanation: 'A turn may go on after the own number has been found. The row $1\,2\,3\,4$ can begin with the turn $1$ or with
+      the turn $1\,2$, and only the plan tells which. The conclusion is false, too. If everybody always opens two boxes, the
+      team wins for $12$ of the $24$ arrangements. If everybody stops at their own number, it wins for $10$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.permutations.best-plan.open-boxes/largest-first
+    marks: {purpose: which-rule-is-used, capability: explain, about: [grp.permutations.best-plan], needs: [], world: boxes, load: 2}
+    form: yesno
+    question: A team looks for its numbers in closed boxes, one number in each. Boxes that have been opened stay open. It is
+      always the turn of the person with the *largest* number that is not visible yet. They open boxes, in an order told
+      by a plan, until they see their own number, and then they must stop. The team wins if nobody has to open more than $m$
+      boxes. Do all plans win for the same number of arrangements?
+    answer: true
+    explanation: The plan and the row of numbers still determine what lies in each box. And the turns can still be read from the
+      row alone. The first one ends with the largest number of all, and each later one with the largest number that has not
+      appeared. That the smallest number came first was only an agreement.
+    lean:
+      scope: To be written.
+      status: open
+- name: chance
+  title: The best chance
+  show: 2
+  place: after "everybody does as well as that"
+  note: '*What all plans have in common.* A bound for the whole team is a statement about every plan that somebody may invent.
+    Before you calculate, ask whether two loops can be too long at the same time.'
+  items:
+  - id: dev.grp.permutations.best-plan.open-boxes/how-many-at-most
+    marks: {purpose: compute-the-best-chance, capability: apply, about: [grp.permutations.best-plan, grp.permutations.no-long-cycle],
+      needs: [], world: boxes, load: 2}
+    form: numbers
+    question: The numbers of $n$ people lie in $n$ closed boxes, one in each. One after another, each person may open at most
+      $m$ boxes and closes them again, and nobody can tell the others anything. A plan wins for an arrangement if everybody
+      finds their own number. For how many of the $n!$ arrangements can a plan win at most?
+    rows:
+    - $n = 4$ and $m = 3$
+    - $n = 5$ and $m = 3$
+    - $n = 3$ and $m = 1$
+    answer:
+    - 18
+    - 66
+    - 1
+    explanation: No plan is better than following the numbers from box to box, and this wins if no cycle is longer than $m$.
+      For $n = 4$ there are $\frac{24}4 = 6$ permutations with a cycle of length $4$, and $24 - 6 = 18$. For $n = 5$ there are
+      $\frac{120}4 + \frac{120}5 = 54$ with a cycle of length $4$ or $5$, and $120 - 54 = 66$. For $m = 1$ all cycles must have
+      length $1$, and only one arrangement is like this.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.permutations.best-plan.open-boxes/which-are-impossible
+    marks: {purpose: what-a-plan-can-change, capability: recognise, about: [grp.permutations.best-plan], needs: [], world: boxes,
+      load: 2, belief: one-person-tells-all}
+    form: choice
+    many: true
+    question: The names of $100$ people lie in $100$ closed boxes, one in each, placed at random. One after another, each may
+      open $50$ boxes and closes them again, and nobody can tell the others anything. Which of these is no plan able to do?
+    options:
+    - All $100$ find their own names with the chance $0.4$.
+    - Person $1$ finds their own name with the chance $0.5$.
+    - At least $50$ people find their own names, for every arrangement.
+    - On average $60$ people find their own names.
+    answer:
+    - 0
+    - 3
+    explanation: The best chance that all find their names is $0.3118\ldots$ Each person alone finds their name with a chance
+      of at most $0.5$, and this can be reached. So on average at most $50$ people succeed. If all open the same $50$ boxes,
+      exactly $50$ people find their names, every time.
+    lean:
+      scope: To be written.
+      status: open

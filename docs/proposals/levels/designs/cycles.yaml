@@ -254,3 +254,31 @@ readings:
       Each person still wins with chance one half. The plan only makes the wins happen together. An average number is a chance only where there can be at most one:
       on three points there is one fixed point on average, and the chance of having any is $\tfrac46$.
       The page needs only the first reading of this inquiry, except for two closing problems, which use the third.
+
+  - id: can-another-plan-be-better
+    exists: dev.grp.permutations.best-plan.open-boxes
+    question: Can another plan for the boxes be better?
+    role: tangent
+    answer: >-
+      No. Let opened boxes stay open, and let everybody stop at their own name. Then no plan loses anything, all plans win equally often, and
+      following the names from box to box still wins the old game whenever it wins the new one. For $2m$ people with $m$ boxes each the best chance
+      is $1-(\tfrac1{m+1}+\dots+\tfrac1{2m})$, which falls towards $1-\log2$.
+    opening: >-
+      A hundred people may agree on a plan and then win with the chance $0.3118\ldots$ by following the names from box to box. A plan may be much more complicated.
+      Already four people with two boxes each have $108^4$ plans. How can one know that none of them is better, if nobody can try them all?
+    able:
+      - find a bound for all plans by changing the game
+      - say why a row of numbers and a plan determine the arrangement, and why the row alone determines the turns
+      - compute the greatest chance when each person may open at least half of the boxes
+    needs:
+      cycles/how-permutation-cut-into-cycles: Each point lies in exactly one cycle.
+      cycles/how-many-cycles-has-permutation: The plan of the loops, and the chance that some cycle is longer than half of all points.
+    atoms: [grp.permutations.best-plan, grp.permutations.no-long-cycle]
+    shows:
+      proofs: [grp.permutations.best-plan.proof, grp.permutations.no-long-cycle.proof]
+      refutes: [grp.permutations.false-open-boxes]
+    note: >-
+      The wrong turn is the game with open boxes in which people may help each other. It is easier than the old one, but too easy: four people win it with the chance $\tfrac12$,
+      and that no plan beats one half was clear from the first person alone. What has to be forbidden is exactly the help. The tool lets the reader put a plan for three people together.
+      Every plan wins the open game for four of the six arrangements, and only six of the $1728$ plans keep all four when the boxes are closed again. The idea is that of
+      E. Curtin and M. Warshauer.

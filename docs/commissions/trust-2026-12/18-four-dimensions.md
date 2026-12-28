@@ -25,9 +25,9 @@ The proofs are written for this library.
 
 News of research, which wants a source and not a proof, if a text mentions it:
 
-- In dimension at most three the problem is solved for closed orientable manifolds; the same paper cites G. Kuperberg, 2019, and Perelman's geometrisation.
+- In dimension three the problem is solved for closed oriented manifolds: G. Kuperberg, *Algorithmic homeomorphism of 3-manifolds as a corollary of geometrization*, Pacific Journal of Mathematics 301 (2019), 189–241. It uses Perelman's geometrisation.
 - Whether the sphere of dimension four can be recognised is open according to the same paper.
 
-## A reading that could follow
+## The reading
 
-"Can a procedure tell whether two spaces are the same?" It is designed in `docs/proposals/levels/designs/no-procedure.yaml`: the exchange of a curve for a sphere, a drawing of a word with bridges that the reader makes, and the finite list of suspects. It is not written.
+"Can a procedure tell whether two spaces are the same?", `dev.top.surgery.no-procedure.the-suspects`, belongs to the inquiry `no-procedure`. The reader pulls a curve that spells a law, and trades the curves of two tangled laws away. Its own claims are in its `mathematics.yaml`, without certificates.

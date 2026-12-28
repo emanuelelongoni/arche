@@ -1,0 +1,80 @@
+owner: dev.top.surgery.no-procedure.the-suspects
+piles:
+- name: spell
+  title: Read a walk
+  show: 1
+  place: after "The law ab = ba becomes the walk"
+  note: '*Only the threads count.* Everything that the walk does between them, below the holes or beside them, leaves no trace in the word. This is why very different walks can say the same.'
+  items:
+  - id: dev.top.surgery.no-procedure.the-suspects/which-word
+    marks: {purpose: read-a-loop-as-a-word, capability: apply, about: [top.surgery.spun-plane], needs: [], world: plane with holes, load: 1, belief: A walk past a hole always counts.}
+    form: choice
+    question: 'A sheet has two holes, and a thread leads from each of them to the upper edge. A closed walk crosses the left thread from left to right, then the right thread from left to right, then the right thread from right to left, and goes home below the holes. Write $a$ and $b$ for the crossings from left to right. Which walk has the same class?'
+    options: ['once around both holes', 'once around the left hole', 'once around the right hole', 'one that stands still']
+    notes: ['For this the right thread would have to be crossed only once.', '', 'The two crossings of the right thread cancel.', 'One crossing of the left thread is left.']
+    answer: 1
+    explanation: 'The word is $abb^{-1}$. The last two letters cancel, and $a$ is left. The walk went over the right thread and came back the same way, so this part can be pulled back.'
+    lean:
+      scope: To be written.
+      status: open
+- name: gap
+  title: What the group does not say
+  show: 1
+  place: after "This is the gap in the idea"
+  note: '*Two directions.* From the same space to the same group is one thing, from the same group to the same space another. Before one uses such a translation, one should ask which of the two one has.'
+  items:
+  - id: dev.top.surgery.no-procedure.the-suspects/what-follows
+    marks: {purpose: one-direction-of-a-translation, capability: recognise, about: [top.surgery.every-group], needs: [], world: spaces and groups, load: 1, belief: Spaces with the same fundamental group are the same.}
+    form: choice
+    question: 'Two closed connected spaces of dimension four have the groups $G$ and $H$ of loops. Which of these conclusions is right for all such spaces?'
+    options: ['If $G$ and $H$ are isomorphic, the spaces are homeomorphic.', 'If the spaces are homeomorphic, $G$ and $H$ are isomorphic.', 'If the spaces are not homeomorphic, $G$ and $H$ are not isomorphic.', 'If $G$ and $H$ are trivial, both spaces are the sphere $S^4$.']
+    notes: ['Compare $S^4$ and $S^2 \times S^2$.', '', 'This says the same as the first one.', 'In $S^2 \times S^2$ every loop can be pulled together too.']
+    answer: 1
+    explanation: 'A homeomorphism carries loops to loops and deformations to deformations. So it gives an isomorphism of the groups. The other three fail for $S^4$ and $S^2 \times S^2$, which both have the trivial group and are not homeomorphic.'
+    lean:
+      scope: To be written.
+      status: open
+- name: trades
+  title: Superfluous, and still needed
+  show: 2
+  place: after "Finitely many suspects"
+  note: '*Look at what is left.* Whether a curve may be traded has nothing to do with the curve itself. The others decide, those that stay.'
+  items:
+  - id: dev.top.surgery.no-procedure.the-suspects/may-be-traded
+    marks: {purpose: superfluous-relations, capability: apply, about: [top.surgery.finite-list], needs: [], world: groups with few laws, load: 2, belief: In a list of laws for the trivial group every law can be left out.}
+    form: choice
+    many: true
+    question: 'Three laws in the letters $a$ and $b$ are given: $a = b^2$, $\ a^2 = b^3$ and $\ b^2 = 1$. Together they leave only the trivial group. Which of the laws can be left out, so that the other two still leave only the trivial group?'
+    options: ['$a = b^2$', '$a^2 = b^3$', '$b^2 = 1$']
+    notes: ['Without it $a^2 = b$ is left, because $b^3 = b$, and $b^2 = 1$. So $a$ can have order $4$.', 'Without it $a = b^2 = 1$ is left, and $b$ can have order $2$.', 'Put $a = b^2$ into the second law.']
+    answer: [2]
+    explanation: 'Without the third law we have $a = b^2$, and so $b^4 = a^2 = b^3$, that is, $b = 1$ and $a = 1$. Without the first law the group is cyclic of order $4$, with the generator $a$ and $b = a^2$. Without the second law it is cyclic of order $2$, with the generator $b$ and $a = 1$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.top.surgery.no-procedure.the-suspects/the-same-number
+    marks: {purpose: an-invariant-that-does-not-help, capability: explain, about: [x.top.surgery.same-group, top.surgery.finite-list], needs: [], world: closed spaces of dimension four, load: 2, belief: The Euler characteristic can tell the suspects apart.}
+    form: numbers
+    question: 'The closed space of dimension four that belongs to $n$ letters without laws has the Euler characteristic $2 - 2n$. Each surgery along a curve adds $2$ to it. Three letters are given, and five laws, which leave only the trivial group. Three empty laws are added, and all eight surgeries are done. What is the Euler characteristic? What is it if the five laws are replaced by five other ones that also leave only the trivial group?'
+    rows: ['for the first laws', 'for the other laws']
+    answer: [12, 12]
+    explanation: 'It is $2 - 2 \cdot 3 + 2 \cdot 8 = 12$ in both cases, since only the number of the laws counts. So all suspects for fixed numbers of letters and laws have the same Euler characteristic, and it cannot help to tell them apart.'
+    lean:
+      scope: To be written.
+      status: open
+- name: logic
+  title: Where finitely many is used
+  show: 1
+  place: after the proof "From many programs to none"
+  note: '*Change the number.* A proof that has just been read can be tested by weakening one of its conditions. The line that no longer holds shows what the condition was for.'
+  items:
+  - id: dev.top.surgery.no-procedure.the-suspects/infinitely-many
+    marks: {purpose: finitely-many-programs-in-one, capability: explain, about: [top.surgery.no-procedure], needs: [], world: programs, load: 2, belief: Infinitely many programs can always be joined into one.}
+    form: fault
+    question: 'Somebody wants to prove more. The spaces $L_1, L_2, L_3, \dots$ are now infinitely many, and it is only known that for each of them some program recognises it. The aim is a program that decides whether a given space is one of them. Which is the first line that does not follow?'
+    lines: ['For each $i$ there is a program $A_i$ that decides whether a space is the same as $L_i$.', 'For each number $N$ there is one program that asks $A_1, \dots, A_N$ one after the other.', 'So there is one program that, for every $i$, can ask $A_i$.', 'If a space is one of the $L_i$, this program finds it.']
+    answer: 2
+    explanation: 'Finitely many programs can be written into one. For infinitely many one would need a single program that produces $A_i$ from $i$, and nobody has said that there is one. Even with it the search would not stop for a space that is none of the $L_i$, so the aim would still not be reached.'
+    lean:
+      scope: To be written.
+      status: open

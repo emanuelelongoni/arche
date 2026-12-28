@@ -19,13 +19,13 @@ lemma cv (p : Point) (red : Bool) : Convex ℝ (good p red) := by
   intro x hx y hy a b ha hb e
   have eq : val (a • x + b • y) p = a*val x p + b*val y p := by
     simp [val]; ring
-  cases red <;> simp only [good,Set.mem_setOf_eq,Bool.false_eq_true,
+  cases red <;> simp only [good,Set.mem_ofPred_eq,Bool.false_eq_true,
     ite_false,ite_true,eq] at hx hy ⊢ <;>
     rcases ha.eq_or_lt with h|h
-  · rw [← h] at e ⊢; simp_all
+  · subst a; rw [zero_add] at e; simpa [e] using hy
   · exact add_neg_of_neg_of_nonpos (mul_neg_of_pos_of_neg h hx)
       (mul_nonpos_of_nonneg_of_nonpos hb hy.le)
-  · rw [← h] at e ⊢; simp_all
+  · subst a; rw [zero_add] at e; simpa [e] using hy
   · exact add_pos_of_pos_of_nonneg (mul_pos h hx) (mul_nonneg hb hy.le)
 
 lemma all_four (s : Finset ι) (size : 4 ≤ s.card) (p : ι → Point) (red : ι → Bool)
@@ -56,7 +56,7 @@ lemma three (t : Finset (Fin 4)) (ht : t.card = 3) : separates t square colours 
   · fin_cases j <;> norm_num [line]
   intro i hi
   have ne : i ≠ j := by rintro rfl; contradiction
-  fin_cases i <;> fin_cases j <;> norm_num [line,square,colours,good,val] at ne ⊢
+  fin_cases i <;> fin_cases j <;> norm_num [line,square,colours,good,val] at *
 
 lemma fail : ¬ separates univ square colours := by
   rintro ⟨c,_,hc⟩

@@ -9,7 +9,7 @@ The owner decided this on 28 December 2026.
 - **Handing off publishes nothing at once.** Every day at 22:00 in Rome, everything that was handed off and is not online yet goes online in one release: the lists under "Release approved" and the texts under "Approved". If nothing waits, nothing is built.
 - **Earlier only if the owner says so**, in the project and in plain words. A handoff is no such instruction.
 - Before 22:00 the release is prepared and tested, but `online` stays where it is.
-- A text that changed after the yes, or needs something that is not finished, stays behind and is taken up on a later evening. Tell the owner which ones, and why.
+- A text that changed after the yes, or shows something that is not finished, stays behind and is taken up on a later evening. Tell the owner which ones, and why.
 
 ## The path of a text
 
@@ -99,7 +99,7 @@ python3 tools/release.py prepare --target <commit> --yes <file with what the des
 - each group without a yes stays as it is online, or away (next section);
 - a new reading is named in the plan, with its question and no more, although the design of its inquiry waits, and `/next` asks only about what is there.
 
-The command stops if an approved text shows or links to something that is held back. Approve that too, or wait. If the owner agrees that plain links to readings may lead nowhere yet, add `--to-come`: the site shows the words of such a link with "(to come)", and the link itself as soon as the reading is there. It names the links of the site itself, such as the footer, that lead to a text which is held back: repair them in the release. Then, before `online` moves:
+The command stops if an approved text shows or links to something that is held back. Approve that too, or wait. A plain link to a reading does not stop it (the owner, 28 December 2026): at 22:00 whatever is finished and handed off gets its link, and for the rest the site shows the words of the link with "(to come)". The link comes by itself with the release that brings the reading, and nothing has to be taken away by hand. The command lists these readings: name them to the owner. It also names the links of the site itself, such as the footer, that lead to a text which is held back: repair them in the release. Then, before `online` moves:
 
 1. Check out the commit in a worktree, `npm ci`, `npm run build`, `npm start`, and `npm run check:pages`. It must end with 0 faults. The mixture is tested, not its two sources.
 2. Try the log: `python3 tools/release.py log --release <commit> --yes <file> --dry-run`.

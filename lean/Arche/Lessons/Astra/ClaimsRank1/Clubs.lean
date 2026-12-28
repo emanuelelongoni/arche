@@ -11,6 +11,7 @@ variable {I : Type} [Fintype I]
 def rows (K : Type) [Field K] (A : I → Finset V) : Matrix I V K :=
   Matrix.of fun i v => if v ∈ A i then 1 else 0
 
+omit [Fintype I] in
 lemma overlap (K : Type) [Field K] (A : I → Finset V) (i j : I) :
     (rows K A * (rows K A)ᵀ) i j = ((A i ∩ A j).card : K) := by
   have e : ((A i ∩ A j).card : K) = ∑ v ∈ A i ∩ A j, (1 : K) := by simp
@@ -142,7 +143,7 @@ theorem evenClubs (hv : Fintype.card V = 32) :
       ext x
       have h' := congrFun (congrArg (fun w : W => w.val) eq) x
       by_cases a : x ∈ i.val <;> by_cases b : x ∈ j.val <;>
-        simp [g,M,rows,Matrix.mulVec_single_one,a,b] at h' ⊢
+        simp [g,M,rows,a,b] at h' ⊢
     have b := Fintype.card_le_of_injective g ig
     rw [Fintype.card_coe,Module.card_eq_pow_finrank (K := ZMod 2) (V := ↥W),ZMod.card] at b
     exact b.trans (Nat.pow_le_pow_right (by decide) dim)

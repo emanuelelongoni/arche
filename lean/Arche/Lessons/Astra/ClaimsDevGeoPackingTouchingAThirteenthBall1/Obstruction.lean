@@ -35,8 +35,8 @@ theorem certificate {m : ℕ} {Q : ℕ → ℝ[X]} (hQ : ∀ k ≤ m, IsP 3 k (Q
     have p : t*u > 1 := by nlinarith
     exact sub_eq_zero.mp ((mul_eq_zero.mp
       (show (t-u)*(t*u-1) = 0 by linarith)).resolve_right (by linarith))
-  have inf := (Set.Ioo_infinite (show (1:ℝ) < Real.sqrt 3 by
-    nlinarith [Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3])).image_of_injOn inj
+  have inf := (Set.infinite_image_iff inj).mpr (Set.Ioo_infinite (show (1:ℝ) < Real.sqrt 3 by
+    nlinarith [Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3]))
   apply inf
   refine f.roots.toFinset.finite_toSet.subset ?_
   rintro _ ⟨t,h,rfl⟩

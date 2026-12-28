@@ -84,7 +84,7 @@ The last sentence of the theorem looks like an appendix. It is the best part.
 
 We measured the state with the length $|x|$. From $(0, 1)$ it falls for a very short moment, and then it rises to almost four. Is this the fault of the machine or the fault of the ruler?
 
-Let us look for a better one. It should fall along *every* solution other than $0$, from the first moment on. Here is an idea. What is certainly less tomorrow than today, if everything dies out? *What is still to come.* So add up the squares of all lengths in the whole future:
+Let us look for a better one. For this construction take $A$ and the initial state to be real. The length should fall along *every* solution other than $0$, from the first moment on. Here is an idea. What is certainly less tomorrow than today, if everything dies out? *What is still to come.* So add up the squares of all lengths in the whole future:
 
 $$V(x_0) = \int_0^\infty|x(t)|^2\,dt ,$$
 
@@ -188,7 +188,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - $A^k \to 0$ exactly if all eigenvalues satisfy $|\lambda| < 1$, and $e^{tA} \to 0$ for $t \to \infty$ exactly if all have a negative real part.
 - Before the decay there may be a growth. It comes from the factors $k^j$ and $t^j$, or from eigenvectors that are not perpendicular. If they are nearly parallel, it can be large.
-- If every solution of $x' = Ax$ dies out, the squares of the lengths in the whole future, added up, are a quadratic form that falls along every solution other than $0$.
+- If $A$ is real and every solution of $x' = Ax$ dies out, the squares of the lengths in the whole future, added up, are a quadratic form that falls along every real solution other than $0$.
 - This form can be found from linear equations, and it also proves the decay for laws that are only nearly linear, near the point of rest.
 :::
 

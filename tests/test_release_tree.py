@@ -110,6 +110,14 @@ def test_a_reading_finds_its_place_although_the_design_is_held_back():
     made, lost = link(old, target, old.files | reading)
     assert made[DESIGN]["readings"] == [{"id": "r", "question": "Old?", "exists": "dev.x"}] and not lost
     assert release_tree.without_links(made[DESIGN]) == release_tree.without_links(yaml.safe_load(old.files[DESIGN]))
+    # A place that the design online does not have: after the reading that comes before it, with its question and no more.
+    old = Commit("old", plan([{"id": "s", "question": "?"}, {"id": "t", "question": "Last?"}]))
+    more = plan([{"id": "s", "question": "?"}, {"id": "r", "question": "New?", "exists": "dev.x", "answer": "Not approved."}, {"id": "t", "question": "Other?"}])
+    made, lost = link(old, Commit("new", more | reading), old.files | reading)
+    was, now = yaml.safe_load(old.files[DESIGN]), made[DESIGN]
+    assert [r["id"] for r in now["readings"]] == ["s", "r", "t"] and not lost
+    assert now["readings"][1:] == [{"id": "r", "question": "New?", "exists": "dev.x"}, {"id": "t", "question": "Last?"}]
+    assert release_tree.without_links(was) == release_tree.without_links(now, {"s", "t"}) != release_tree.without_links(now)
     bare = Commit("bare", plan())
     made, lost = link(bare, target, bare.files | reading)
     assert made[UNIT]["treatises"][0]["inquiries"][0]["readings"] == [{"id": "r", "question": "New?", "exists": "dev.x"}] and not lost
@@ -126,6 +134,12 @@ def test_next_asks_only_what_is_there():
     assert made[asked]["readings"] == {"loops/r": [{"drill": "dev.x/one"}]}
     assert made[steps] == {"deepen": {"loops/r": [{"to": "top.a"}]}}
     assert made[paths]["paths"] == [{"id": "whole", "stations": [{"read": ["loops/r"]}]}]
+
+
+def test_the_order_of_the_plan_names_only_readings_that_are_in_it():
+    text = "# Traced.\nloops/r:\n  loops/s: a uses b\n  loops/gone: a uses c\nloops/gone:\n  loops/r: c uses a\nloops/s:\n  loops/r: b uses a\n"
+    files = plan([{"id": "r"}, {"id": "s"}]) | {release_tree.ORDER: text}
+    assert release_tree.trim(files, files.__getitem__) == {release_tree.ORDER: "# Traced.\nloops/r:\n  loops/s: a uses b\nloops/s:\n  loops/r: b uses a\n"}
 
 
 def test_an_approved_text_that_needs_what_is_held_back_is_named():

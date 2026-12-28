@@ -1,6 +1,15 @@
 # From draft to published
 
-The owner decided this process on 27 December 2026. Nothing goes online without one yes of theirs for each release, which covers its whole list. Publishing without that yes is not allowed.
+The owner decided this process on 27 December 2026. Nothing goes online without their yes: either to the whole list of a release, or to the single text. They give it by handing off at the desk. Publishing without that yes is not allowed.
+
+## When it goes online
+
+The owner decided this on 28 December 2026.
+
+- **Handing off publishes nothing at once.** Every day at 22:00 in Rome, everything that was handed off and is not online yet goes online in one release: the lists under "Release approved" and the texts under "Approved". If nothing waits, nothing is built.
+- **Earlier only if the owner says so**, in the project and in plain words. A handoff is no such instruction.
+- Before 22:00 the release is prepared and tested, but `online` stays where it is.
+- A text that changed after the yes, or needs something that is not finished, stays behind and is taken up on a later evening. Tell the owner which ones, and why.
 
 ## The path of a text
 
@@ -72,18 +81,18 @@ The site is one, but the owner approves single texts. So a release is a commit o
 python3 tools/release.py prepare --target <commit> --yes <file with what the desk copied>
 ```
 
-`--target` is a commit with `main` and the working branch merged, whose checks have passed. The release takes its site and its library, but
+`--target` is a commit with `main` and the working branch merged, whose checks have passed. An approved version can stand in an open pull request only, because the desk shows those too. Then gather the open pull requests as well, as `gather` in `tools/desk/prepare.mjs` does. They need not be merged for this, since each text without a yes stays out. The release takes its site and its library, but
 
 - each text without a yes stays as it is online, or away if it was never there;
 - the stories that are online change together or not at all, because they share one list of days. A new one can wait by itself, and its day leads to a reading until then;
 - an atom that claims something, is new or changed, and has no certificate stays as it is online, or away;
-- a new reading is named in the plan although the design of its inquiry waits, and `/next` asks only about what is there.
+- a new reading is named in the plan, with its question and no more, although the design of its inquiry waits, and `/next` asks only about what is there.
 
 The command stops if an approved text shows or links to something that is held back. Approve that too, or wait. Then, before `online` moves:
 
 1. Check out the commit in a worktree, `npm ci`, `npm run build`, `npm start`, and `npm run check:pages`. It must end with 0 faults. The mixture is tested, not its two sources.
 2. Try the log: `python3 tools/release.py log --release <commit> --yes <file> --dry-run`.
-3. Move `online` to the commit, once for the whole release. When the site is up, write the log and merge it into `main`.
+3. At 22:00, move `online` to the commit, once for the whole release. When the site is up, write the log and merge it into `main`.
 
 What changed in the site itself, its look and its tools, has no route of its own. Say it in one sentence when you ask for the yes.
 

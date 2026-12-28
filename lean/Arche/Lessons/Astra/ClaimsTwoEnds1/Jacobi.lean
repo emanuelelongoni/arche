@@ -473,3 +473,71 @@ lemma Tones.low_strict (t : Tones p w L u du) (r : Rope p w) (a : Fin n → ℝ)
     mul_le_mul_of_nonneg_right (t.strict i.isLt).le (sq_nonneg _))
     ⟨j,Finset.mem_univ _,mul_lt_mul_of_pos_right (t.strict j.isLt) (sq_pos_of_ne_zero hj)⟩
 
+
+def evaluate (u : ℕ → ℝ → ℝ) (z : Fin n → ℝ) : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) where
+  toFun := fun a k => mix u a (z k)
+  map_add' := by
+    intro a b
+    ext k
+    simp [mix,add_mul,Finset.sum_add_distrib]
+  map_smul' := by
+    intro c a
+    ext k
+    simp [mix,mul_assoc,Finset.mul_sum]
+
+lemma zero_extend (hg : Shape g) (v : ℝ → ℝ) (z : Fin n → ℝ)
+    (hz : ∀ x ∈ Ioo (0:ℝ) 1, v x = 0 ↔ ∃ k, z k = x) (h : ∀ k, g (z k) = 0) :
+    ∀ x ∈ I, v x = 0 → g x = 0 := by
+  intro x hx hv
+  rcases hx.1.eq_or_lt with he|hl
+  · rw [← he,hg.left]
+  rcases hx.2.eq_or_lt with he|hr
+  · rw [he,hg.right]
+  obtain ⟨k,rfl⟩ := (hz x ⟨hl,hr⟩).mp hv
+  exact h k
+
+/-- Interpolation at the next tone's nodes is a square system. A nonzero
+kernel vector would give conflicting strict and weak energy bounds. -/
+lemma fit (r : Rope p w) (t : Tones p w L u du) (z : Fin n → ℝ)
+    (hz : ∀ x ∈ Ioo (0:ℝ) 1, u n x = 0 ↔ ∃ k, z k = x) :
+    Function.Surjective (evaluate u z) := by
+  apply LinearMap.injective_iff_surjective.mp
+  rw [injective_iff_map_eq_zero]
+  intro a ha
+  have hm := t.mix_shape r a
+  have hb := between r (t.mode n) hm (zero_extend hm _ z hz (fun k => congrFun ha k))
+  exact by_contra fun h => (t.low_strict r a h).not_ge hb
+
+theorem every_shape (r : Rope p w) (t : Tones p w L u du) (hf : Shape f) (n : ℕ) :
+    let y := residual w u f n
+    L n * mass w y y ≤ energy p y y ∧ mass w y y ≤ energy p f f / L n := by
+  intro y
+  have hy : Shape y := residual_shape r t hf n
+  obtain ⟨z,hz⟩ := t.zeros n
+  obtain ⟨a,ha⟩ := fit r t z hz (fun k => -y (z k))
+  have hm := t.mix_shape r a
+  have hs := hy.add hm
+  have hb := between r (t.mode n) hs (zero_extend hs _ z hz (by
+    intro k
+    have H : mix u a (z k) = -y (z k) := congrFun ha k
+    rw [Pi.add_apply,H,add_neg_cancel]))
+  obtain ⟨h1,h2⟩ := residual_mix r t hf a
+  rw [r.mass_form.pythagoras hy hm h1,r.energy_form.pythagoras hy hm h2,mul_add] at hb
+  have he : L n * mass w y y ≤ energy p y y := by linarith only [hb,t.low r a]
+  refine ⟨he,(le_div_iff₀ (t.pos n)).mpr ?_⟩
+  rw [mul_comm]
+  exact he.trans (residual_le r t hf n)
+
+end Arche.Lessons.Astra.ClaimsTwoEnds1.Jacobi
+
+
+#check AbsolutelyContinuousOnInterval.mono
+#check IntervalIntegrable.mono_set
+#check intervalIntegral.integral_mono_interval
+#check intervalIntegral.integral_div
+#check IsCompact.exists_isMinOn
+#check IntervalIntegrable.div_const
+#check IntervalIntegrable.const_mul
+#check IsCompact.exists_bound_of_continuousOn
+#check intervalIntegral.integral_mono_interval_of_nonneg
+

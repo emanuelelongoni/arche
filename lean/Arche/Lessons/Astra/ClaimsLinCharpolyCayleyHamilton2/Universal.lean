@@ -17,8 +17,8 @@ private theorem specialize (f : R →+* S) (A : Matrix (Fin n) (Fin n) R) :
     simp [algebraMap_eq_diagonal, Matrix.diagonal_apply]; split <;> simp
   | add p q hp hq => rw [map_add, map_add, Polynomial.map_add, map_add, hp, hq]
   | monomial k a hp =>
-    rw [pow_succ, ← mul_assoc, map_mul, map_mul, hp, Polynomial.map_mul, Polynomial.map_X,
-      map_mul (aeval (A.map f)), aeval_X, aeval_X]; rfl
+    rw [pow_succ, ← mul_assoc, map_mul, map_mul, Polynomial.map_mul, Polynomial.map_X,
+      map_mul (aeval (A.map f)), aeval_X, aeval_X, hp]; rfl
 
 /-- Test the integer polynomial entries on integer points, embedded in the complex numbers. -/
 theorem letters (h : ∀ A : Matrix (Fin n) (Fin n) ℂ, aeval A A.charpoly = 0)

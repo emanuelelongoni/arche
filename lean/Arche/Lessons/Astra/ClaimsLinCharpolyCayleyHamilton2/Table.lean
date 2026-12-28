@@ -86,11 +86,22 @@ theorem quadratic :
     simp [value,mult,mulVec,dotProduct,Fin.sum_univ_two]
     ring_nf
     norm_num
-    <;> ring
   · rw [charpoly_fin_two]
     rw [show (mult a b).trace = 2*a by simp [mult,trace,Fin.sum_univ_two,two_mul]]
     congr 2
-    all_goals simp [mult,trace,Fin.sum_univ_two,det_fin_two] <;> ring
+    simp [mult,det_fin_two]
+    ring
+
+theorem table :
+    (∀ (φ : ℝ), turn φ ^ 2 = (2 * Real.cos φ) • turn φ - 1) ∧
+    (∀ (A : Matrix (Fin 2) (Fin 2) ℝ), A.trace = 0 → A.det = -1 → A ^ 2 = 1) ∧
+    (∀ {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
+    (_dim : finrank ℝ V = 3) (P : Module.End ℝ V) (_hp : P * P = P)
+    (_rank : finrank ℝ (LinearMap.range P) = 2), P.charpoly = X*(X-1)^2 ∧ P*(P-1) = 0 ∧ P*(P-1)^2 = 0) ∧
+    (Function.Injective value ∧
+    ∀ a b : ℚ, (∀ v, value (mult a b *ᵥ v) = (a + b * Real.sqrt 2) * value v) ∧
+      (mult a b).charpoly = X^2 - C (2*a)*X + C (a^2 - 2*b^2)) :=
+  ⟨rotation,reflection,projection,quadratic⟩
 
 end
 end Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton2.Table

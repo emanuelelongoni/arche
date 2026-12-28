@@ -28,7 +28,7 @@ def last (x : Journey n (k+1)) : Journey n k :=
   ⟨fun i => x.val i.succ, x.property.comp Fin.strictMono_succ⟩
 
 lemma endpoints (x : Journey n (k+1)) : Next (first x) (last x) :=
-  ⟨x.property (show (0 : Fin (k+1)).castSucc < (0 : Fin (k+1)).succ from Fin.castSucc_lt_succ), fun i => rfl⟩
+  ⟨x.property (show (0 : Fin (k+1)).castSucc < (0 : Fin (k+1)).succ from Fin.castSucc_lt_succ), fun _ => rfl⟩
 
 lemma overlap (x y : Journey n (k+1)) : Next x y ↔ last x = first y := by
   constructor
@@ -48,7 +48,7 @@ lemma first_join (x y : Journey n k) (h : Next x y) : first (join x y h) = x := 
   funext i
   refine Fin.cases ?_ (fun j => ?_) i
   · rfl
-  · simp [first, join, Fin.succ_castSucc, h.2]
+  · simp [first, join, h.2]
 
 lemma last_join (x y : Journey n k) (h : Next x y) : last (join x y h) = y := by
   apply Subtype.ext
@@ -136,11 +136,11 @@ private lemma eraseTurns {x y : Journey n (k+1)} (p : (graph n (k+1)).Walk x y)
       cases b
       · exact le_trans mono (le_of_lt lt)
       · exact le_trans (le_of_lt lt) mono
-    · have e : i = !b := by cases i <;> cases b <;> simp_all
+    · have e : i = !b := by cases i <;> cases b <;> simp at h ⊢
       refine ⟨r.copy (eq.symm.trans (congrArg (side x) e.symm)) rfl, ?_⟩
       simp only [Walk.length_copy, Walk.length_cons]
       refine ⟨by omega, ?_, fun he => False.elim (by omega)⟩
-      cases i <;> cases b <;> cases j <;> simp_all <;> omega
+      cases i <;> cases b <;> cases j <;> simp at h par ⊢ <;> omega
 
 /-- On a closed walk use the first step as both boundary directions for
 the remaining walk. There must be a turn since the first station cannot
@@ -160,6 +160,44 @@ private lemma shorten {x : Journey n (k+1)} (p : (graph n (k+1)).Walk x x)
       · exact (not_le_of_gt lt) mono
       · exact (not_le_of_gt lt) mono
     refine ⟨_, r.copy rfl e, ?_⟩
-    simp only [Walk.length_copy, Walk.length_cons, Nat.odd_iff, if_true] at par odd ⊢
+    simp only [Walk.length_copy, Walk.length_cons, Nat.odd_iff, ite_true] at par odd ⊢
     omega
 
+
+theorem odd_length (x : Journey n k) (p : (graph n k).Walk x x)
+    (odd : Odd p.length) : 2*(k+1)+1 ≤ p.length := by
+  induction k with
+  | zero =>
+    have ne := p.length_ne_one
+    rw [Nat.odd_iff] at odd
+    omega
+  | succ k ih =>
+    obtain ⟨y,r,hr,lt⟩ := shorten p odd
+    have := ih y r hr
+    omega
+
+/-- This covers arbitrary subgraphs, even allowing a homomorphism in
+place of their inclusion. -/
+theorem small {V : Type} [Finite V] (B : SimpleGraph V) (f : B →g graph n k)
+    (size : Nat.card V ≤ 2*(k+1)) : B.Colorable 2 := by
+  apply (Arche.Lessons.Heights.Camps.partB B).mpr
+  rintro ⟨x,p,cyc,odd⟩
+  have h := odd_length (f x) (p.map f) (by rwa [Walk.length_map])
+  rw [Walk.length_map] at h
+  have := cyc.length_le_natCard
+  omega
+
+/-- Every odd closed walk among journeys through k+1 stations has at least
+2(k+1)+1 steps. The small-parts examples are these same finite graphs. -/
+theorem certificate :
+    (∀ n k (x : Journey n k) (p : (graph n k).Walk x x),
+      Odd p.length → 2*(k+1)+1 ≤ p.length) ∧
+    ∀ q m : ℕ, ∃ n k : ℕ, Finite (Journey n k) ∧ ¬ (graph n k).Colorable q ∧
+      ∀ (V : Type) [Finite V] (B : SimpleGraph V),
+        Nat.card V ≤ m → (B →g graph n k) → B.Colorable 2 := by
+  refine ⟨fun _ _ => odd_length, ?_⟩
+  intro q m
+  obtain ⟨n,h⟩ := many (m+1) q
+  exact ⟨n,m+1,inferInstance,h,fun V _ B bound f => small B f (by omega)⟩
+
+end Arche.Lessons.Astra.ClaimsColouring1.Journeys

@@ -240,7 +240,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - One step in two directions: backwards it shows that something cannot exist, and forwards it comes as close as you like.
 :::
 
-Least upper bounds, rising sequences, nested intervals: each of them promises that some number is there. Do they all promise the same? This is the question of the next page.
+Least upper bounds, rising sequences, nested intervals: each of them promises that some number is there. [Do they all promise the same?](/read/dev.ana.line.equivalent-forms.six-promises)
 
 ## Problems
 

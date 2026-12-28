@@ -198,7 +198,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - *For every point there is a $\delta$* is less than *there is a $\delta$ for every point*.
 :::
 
-What if she does stop? Then the time at which she passes a place jumps, although nobody jumps. The first problem shows what this can do, and [the next page](/read/dev.ana.cont.injective-monotone.first-arrivals) turns the story over.
+What if she does stop? Then the time at which she passes a place jumps, although nobody jumps. The first problem shows what this can do. And the story can be [turned over](/read/dev.ana.cont.injective-monotone.first-arrivals): the clock instead of the way.
 
 ## Problems
 

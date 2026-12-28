@@ -141,7 +141,7 @@ Where does $T$ jump? At each fraction $r_n$: every later place is reached more t
 [^stairs]: ![stairs]
   The time $T$ with the rests at $\tfrac12, \tfrac13, \tfrac23, \tfrac14, \tfrac34, \dots$ The first jumps can be seen. The others are there, too, between any two points.
 
-And her place, as a function of the time? She never goes faster than one kilometre in a minute. So in a short time she gets only a short way, and [$s$ is continuous][^place]. The worst function of this page is turned over, and nothing bad is left.
+And her place, as a function of the time? She never goes faster than one kilometre in a minute. So in a short time she gets only a short way, and [$s$ is continuous][^place]. The worst of these functions is turned over, and nothing bad is left.
 
 [^place]: For every time $t$ from $0$ to $2$ let $s(t)$ be the least upper bound of all $x$ with $T(x) \le t$. For places $x < y$ we have $T(y) - T(x) \ge y - x$. From this one gets $0 \le s(t') - s(t) \le t' - t$ for $t < t'$.
 
@@ -153,7 +153,7 @@ Could she rest at *every* point? No, and the reason is short. Each rest before t
 Let $f$ be a function on the whole line with $f(x) \le f(y)$ for all $x \le y$. Then the points at which $f$ is not continuous can be put in a list, finite or infinite.
 :::
 
-(For a function on $[a, b]$, continue it by $f(a)$ on the left and by $f(b)$ on the right.) So a function that goes up may be bad at infinitely many places, and even between any two points. But most points are good. Without the order nothing like this is true, as [the next page](/read/dev.ana.cont.continuous-at-irrationals.marks-everywhere) shows.
+(For a function on $[a, b]$, continue it by $f(a)$ on the left and by $f(b)$ on the right.) So a function that goes up may be bad at infinitely many places, and even between any two points. But most points are good. Without the order [nothing like this is true](/read/dev.ana.cont.continuous-at-irrationals.marks-everywhere).
 
 ::drills jumps
 

@@ -229,7 +229,7 @@ A point is a continuous function with $f(x + 1) = f(x)$. The step is $(Tf)(x) = 
 Nothing is missing, each time for a reason of its own: closed sheets lie inside each other, $\mathbb R^n$ is complete, there are finitely many remainders, and if continuous functions come close to a function everywhere at once, it is continuous too.
 :::
 
-[The solution][^mountain] is a mountain. On each slope stands a smaller mountain, and on its slopes smaller ones. It is described by one line, and like the first picture of this page, it is made of itself.
+[The solution][^mountain] is a mountain. On each slope stands a smaller mountain, and on its slopes smaller ones. It is described by one line, and like the first picture above, it is made of itself.
 
 [^mountain]: ![mountain]
   Three steps from $0$, and the function to which they lead.

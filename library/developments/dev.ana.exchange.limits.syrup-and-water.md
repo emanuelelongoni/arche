@@ -102,7 +102,7 @@ Let $S$ be a set, $Y$ a metric space, and let $f_1, f_2, \dots$ and $f$ be maps 
 
 We met such a promise before. [A uniformly continuous map][^before] has one $\delta$ for all points. Here is one $N$ for all points.
 
-[^before]: [In the first page on distances.](/read/dev.ana.near.limits.distances-alone) There we saw that such a map takes sequences that settle to sequences that settle.
+[^before]: Such a map [takes sequences that settle to sequences that settle](/read/dev.ana.near.limits.distances-alone).
 
 For functions with real values one can see it. Draw [a strip][^strip] of the width $\varepsilon$ on both sides of the graph of $f$. Uniform convergence means that all late graphs lie in the strip, from one end to the other, however narrow it is. In other words, the *largest gap* between $f_n$ and $f$ goes to $0$. (There need not be a largest one. We mean the least upper bound of the gaps, which may be infinite for the first few $n$.)
 
@@ -204,7 +204,7 @@ The short proof also tells us what to ask first of any other operation that we w
 [^others]: ![waves]
   The waves $\tfrac1n \sin(n^2x)$ for $n = 1, 2, 4$, from $0$ to $2\pi$. They become lower and lower, and steeper and steeper.
 
-So something more must be promised before one may exchange a slope with a limit. That will need a page of its own.
+So something more must be promised before one may exchange a slope with a limit. [What is it?](/read/dev.ana.exchange.derivative.stairs-and-diagonal)
 
 ::drills corner
 
@@ -255,7 +255,7 @@ What stands on the diagonal?
 1. Both are $0$. For a fixed $n$ we have $0 \le a_{mn} \le \frac{mn}{m^2} = \frac nm$, which goes to $0$ if $m$ grows. The table does not change if $m$ and $n$ are exchanged.
 2. No. On the diagonal $a_{nn} = \tfrac12$, so the value could only be $\tfrac12$. But each row goes to $0$, so as far out as we like there are entries close to $0$.
 3. No, for then there would be a value at the corner, by *The other edge*. Or run along: in the column $n$ take the row $m = n$. The error is always $\tfrac12$. So the two orders can agree by accident. The theorem gives a reason why they must agree, but it is not the only way to agree.
-4. It is $\dfrac{xy}{x^2 + y^2}$. With the value $0$ at $(0, 0)$ it is continuous in $x$ for each $y$ and in $y$ for each $x$, but as a function of both it is not continuous at $(0, 0)$. [Another page](/read/dev.top.built.product-map.all-coordinates) meets the same function with another question: is a function of two variables continuous if it is so in each of them?
+4. It is $\dfrac{xy}{x^2 + y^2}$. With the value $0$ at $(0, 0)$ it is continuous in $x$ for each $y$ and in $y$ for each $x$, but as a function of both it is not continuous at $(0, 0)$. So it answers another question too: [is a function of two variables continuous if it is so in each of them?](/read/dev.top.built.product-map.all-coordinates)
 
 ([The same table, with more details](/atom/x.ana.exchange.table).)
 :::

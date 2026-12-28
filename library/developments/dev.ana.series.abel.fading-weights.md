@@ -164,7 +164,7 @@ And now we know what the $\frac12$ of the lamp means. Its partial sums are bound
 
 Inside the circle everything converges absolutely, and one can calculate as with finite sums. Abel's theorem carries the results to the border. Here is an old debt that it pays.
 
-In an earlier reading we multiplied [two sums without end][^product], $a_0 + a_1 + \cdots$ with the value $A$ and $b_0 + b_1 + \cdots$ with the value $B$, by going along the diagonals: $c_n = a_0b_n + a_1b_{n - 1} + \cdots + a_nb_0$. If one of the two converges absolutely, the $c_n$ have the sum $AB$. If neither does, the $c_n$ may have no sum. But suppose that they have one. Could it be another number than $AB$?
+One can multiply [two sums without end][^product], $a_0 + a_1 + \cdots$ with the value $A$ and $b_0 + b_1 + \cdots$ with the value $B$, by going along the diagonals: $c_n = a_0b_n + a_1b_{n - 1} + \cdots + a_nb_0$. If one of the two converges absolutely, the $c_n$ have the sum $AB$. If neither does, the $c_n$ may have no sum. But suppose that they have one. Could it be another number than $AB$?
 
 [^product]: [May the terms of an infinite sum be moved?](/read/dev.ana.series.rearrangement.the-head-start) There $1 - \frac1{\sqrt2} + \frac1{\sqrt3} - \cdots$, multiplied by itself, gave a sum without a value.
 

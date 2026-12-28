@@ -208,7 +208,7 @@ This was your guess about the tea and the bucket. Can you now say it with one nu
 :::
 
 :::write whole-proof proof | Only one film, with nothing in front of you
-Let $|F(p) - F(q)| \le L\,|p - q|$ for all states $p$ and $q$, with $F$ continuous. Let $x$ and $y$ obey $x' = F(x)$ for $0 \le t \le T$, with $x(0) = y(0)$. Prove that $x = y$, without using the theorems of this page. Where does your proof break down for the backward bucket?
+Let $|F(p) - F(q)| \le L\,|p - q|$ for all states $p$ and $q$, with $F$ continuous. Let $x$ and $y$ obey $x' = F(x)$ for $0 \le t \le T$, with $x(0) = y(0)$. Prove that $x = y$, without using the theorems above. Where does your proof break down for the backward bucket?
 +++ hint
 Let $u(t) = |x(t) - y(t)|$. Bound $u(t)$ by an integral of $u$.
 +++ hint
@@ -238,7 +238,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 The first one uses only that there is only one.
 
 :::write addition proof | Addition formulas for nothing
-Use the theorem of this page, and of $\sin$ and $\cos$ only that they have the derivatives $\cos$ and $-\sin$, and $\sin 0 = 0$ and $\cos 0 = 1$. Prove that $\sin(s + t) = \sin s\cos t + \cos s\sin t$ for all real $s$ and $t$. How does one get $e^{s + t} = e^s e^t$ in the same way?
+Use the theorem above, and of $\sin$ and $\cos$ only that they have the derivatives $\cos$ and $-\sin$, and $\sin 0 = 0$ and $\cos 0 = 1$. Prove that $\sin(s + t) = \sin s\cos t + \cos s\sin t$ for all real $s$ and $t$. How does one get $e^{s + t} = e^s e^t$ in the same way?
 +++ hint
 Keep $s$ fixed. Both sides are functions of $t$. Which law do they obey?
 +++

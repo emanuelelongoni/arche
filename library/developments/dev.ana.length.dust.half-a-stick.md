@@ -57,7 +57,7 @@ where $I_1, I_2, I_3, \dots$ is a finite or endless sequence of bounded interval
 
 A sequence, but not more. If one could buy an interval for each point, [every set][^points] would be free, for a single point costs nothing.
 
-[^points]: The interval $[x, x]$ has the length $0$. In the [plane or in space](/atom/ana.lebesgue.existence) one covers with boxes, and a box costs its area or its volume. Everything on this page goes in the same way there.
+[^points]: The interval $[x, x]$ has the length $0$. In the [plane or in space](/atom/ana.lebesgue.existence) one covers with boxes, and a box costs its area or its volume. Everything here goes in the same way there.
 
 ## Is everything free now?
 

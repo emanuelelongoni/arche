@@ -97,7 +97,7 @@ Was $x^2 = 2$ special? Take any polynomial $f$ and look for a zero. Put $x + h$ 
 
 $$f(x + h) = f(x) + f'(x)\,h + r\,h^2 .$$
 
-The number that multiplies $h$ is [the derivative $f'(x)$][^expand]. The $r$ is some polynomial in $x$ and $h$. If the coefficients of $f$ are whole numbers, so are those of $r$. Everything on this page comes from this one line.
+The number that multiplies $h$ is [the derivative $f'(x)$][^expand]. The $r$ is some polynomial in $x$ and $h$. If the coefficients of $f$ are whole numbers, so are those of $r$. Everything below comes from this one line.
 
 [^expand]: For $f(x) = x^3$: $(x + h)^3 = x^3 + 3x^2\,h + (3x + h)\,h^2$. For every power, $(x + h)^n = x^n + nx^{n-1}\,h + \cdots$, where the dots all contain $h^2$. Among the real numbers, divide by a small $h$, and you see that $f'(x)$ is the slope.
 

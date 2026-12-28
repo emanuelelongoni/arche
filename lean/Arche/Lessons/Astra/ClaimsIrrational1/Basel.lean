@@ -31,14 +31,20 @@ theorem certificate
     (irr : Irrational (π^2)) :
     Set.Infinite {p : ℕ | p.Prime} := by
   intro fin
-  letI : Fintype Nat.Primes := fin.fintype
+  let : Fintype Nat.Primes := fin.fintype
   have e := basel.tsum_eq.symm.trans
     (product_formula Finset.univ (fun p => Finset.mem_univ p) basel.summable)
   apply irr
   refine ⟨6 * ∏ p : Nat.Primes, factor p, ?_⟩
+  rw [Rat.cast_mul, ← e]
   push_cast
-  rw [← e]
   ring
+
+theorem from_known_values : Set.Infinite {p : ℕ | p.Prime} := by
+  apply certificate hasSum_zeta_two
+  have tr : Transcendental ℚ π :=
+    fun h => Real.transcendental_pi ((IsFractionRing.isAlgebraic_iff ℤ ℚ ℝ).mpr h)
+  exact (tr.pow (by decide : 0 < 2)).irrational
 
 end
 end Arche.Lessons.Astra.ClaimsIrrational1.Basel

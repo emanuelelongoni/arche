@@ -7,6 +7,7 @@ open Polynomial
 
 lemma tiny {m : ℤ} (h : |(m:ℝ)| < 1) : m = 0 := by
   have hm : |m| < 1 := by exact_mod_cast h
+  rw [abs_lt] at hm
   omega
 
 lemma small {s : Multiset ℂ} (ne : s ≠ 0) (h : ∀ z ∈ s, ‖z‖ < 1) : ‖s.prod‖ < 1 := by
@@ -49,7 +50,7 @@ lemma power (d : ℕ) (p : ℤ[X]) (hm : p.Monic) (hd : p.natDegree = d)
     have hh : ∀ z : ℂ, (p.divX.map (Int.castRingHom ℂ)).IsRoot z → ‖z‖ < 1 := by
       intro z e
       apply h
-      rw [← fact, Polynomial.map_mul, IsRoot.def, eval_mul, e.eq, zero_mul]
+      rw [← fact, Polynomial.map_mul, IsRoot.def, eval_mul, e, zero_mul]
     exact fact.symm.trans (by rw [ih p.divX pm pd hh, pow_succ])
 
 theorem certificate :

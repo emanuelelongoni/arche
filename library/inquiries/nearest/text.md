@@ -351,11 +351,13 @@ Bring everything to one denominator. Which degree has the numerator? To find the
 One has $R(s) = \frac1{m + s + 1} - \frac{c_1}{n_1 + s + 1} - \dots - \frac{c_k}{n_k + s + 1}$. On one denominator the numerator is a polynomial of degree at most $k$. As $f$ is perpendicular to each $x^{n_i}$, it is $0$ for $s = n_1, \dots, n_k$. So
 $$R(s) = c\,\frac{(s - n_1) \cdots (s - n_k)}{(s + m + 1)(s + n_1 + 1) \cdots (s + n_k + 1)}$$
 with a number $c$. This is an equation between fractions of polynomials and holds for all $s$ where the denominator is not $0$. Multiply both forms of $R$ by $s + m + 1$ and put $s = -m - 1$. From the first form one gets $1$, from the second
-$$c\,\frac{(-m-1-n_1) \cdots (-m-1-n_k)}{(n_1 - m) \cdots (n_k - m)} = c\,\frac{(m + n_1 + 1) \cdots (m + n_k + 1)}{(m - n_1) \cdots (m - n_k)} .$$
+$$c\,\frac{(-m-1-n_1) \cdots (-m-1-n_k)}{(n_1 - m) \cdots (n_k - m)} .$$
+Turn the sign of every factor, above and below. So
+$$1 = c\,\frac{(m + n_1 + 1) \cdots (m + n_k + 1)}{(m - n_1) \cdots (m - n_k)} .$$
 So $c$ is the product of all $\frac{m - n_i}{m + n_i + 1}$.
 
 Finally $f \cdot f = f \cdot x^m$, because $f$ is perpendicular to the other powers. So the square of the distance is
-$$R(m) = c \cdot \frac1{2m + 1} \cdot \frac{(m - n_1) \cdots (m - n_k)}{(m + n_1 + 1) \cdots (m + n_k + 1)} ,$$
+$$R(m) = \frac c{2m + 1} \cdot \frac{(m - n_1) \cdots (m - n_k)}{(m + n_1 + 1) \cdots (m + n_k + 1)} ,$$
 and that is the square of the product in the law.
 :::
 

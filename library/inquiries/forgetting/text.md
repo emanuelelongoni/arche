@@ -173,7 +173,7 @@ Let the rooms be connected. Then the net of walls has no rings, by what we prove
 In a maze there is exactly one way between any two rooms if and only if for the mouse in the walls there is exactly one way between any two places, where the outer wall is one place.
 :::
 
-The two sentences are the same sentence, once about rooms and once about posts. A net of ways without rings that joins everything is called a *tree*. So the corridors are a tree exactly if the walls are. Every maze contains two trees, one between the branches of the other. Whoever builds a good maze builds two, and whoever proves something about good mazes has proved it about their walls.
+The two sentences are the same sentence, once about rooms and once about posts. A net of ways without rings that joins everything is called a *tree*. So the corridors are a tree exactly if the walls are. Every good maze contains two trees, one between the branches of the other. Whoever builds a good maze builds two, and whoever proves something about good mazes has proved it about their walls.
 
 :::try cheap
 Taking away a wall costs money, and not every wall costs the same. The rooms are to be connected as cheaply as possible. One can always take away the cheapest wall that joins two parts which are not yet connected. What does this method look like for the mouse?

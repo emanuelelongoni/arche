@@ -33,11 +33,11 @@ source:
 solves: x.grp.extensions.factor-sets.14
 techniques:
 - atom: tech.distinguish-by-an-invariant
-  citation: '[[tech.take-an-outside-element-and-find-its-relations]]: each group is fixed by $u x u^{-1}$
-    and $u^2$; [[tech.distinguish-by-an-invariant]]: abelianness and the number of involutions.'
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]]: each group is fixed by $u x u^{-1}$ and $u^2$;
+    [[tech.distinguish-by-an-invariant]]: abelianness and the number of involutions.'
 - atom: tech.take-an-outside-element-and-find-its-relations
-  citation: '[[tech.take-an-outside-element-and-find-its-relations]]: each group is fixed by $u x u^{-1}$
-    and $u^2$; [[tech.distinguish-by-an-invariant]]: abelianness and the number of involutions.'
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]]: each group is fixed by $u x u^{-1}$ and $u^2$;
+    [[tech.distinguish-by-an-invariant]]: abelianness and the number of involutions.'
 references:
 - grp.extensions.factor-set
 - grp.extensions.h2-of-cyclic
@@ -48,9 +48,16 @@ references:
 - tech.take-an-outside-element-and-find-its-relations
 annotations:
   technique_note:
-  - '[[tech.take-an-outside-element-and-find-its-relations]]: each group is fixed by $u x u^{-1}$ and
-    $u^2$; [[tech.distinguish-by-an-invariant]]: abelianness and the number of involutions.'
+  - '[[tech.take-an-outside-element-and-find-its-relations]]: each group is fixed by $u x u^{-1}$ and $u^2$; [[tech.distinguish-by-an-invariant]]:
+    abelianness and the number of involutions.'
   related_uses:
-  - '[[grp.pgroups.cyclic-maximal-subgroup]] does the same for every order $2^n$ and $p^n$, naming the
-    families [[grp.pgroups.dihedral-quaternion-semidihedral]] and [[grp.pgroups.modular-group]]; the groups
-    of order $8$ are the case $|A| = 4$ (Exercise 2).'
+  - '[[grp.pgroups.cyclic-maximal-subgroup]] does the same for every order $2^n$ and $p^n$, naming the families
+    [[grp.pgroups.dihedral-quaternion-semidihedral]] and [[grp.pgroups.modular-group]]; the groups of order $8$
+    are the case $|A| = 4$ (Exercise 2).'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B13.lean
+  declaration: Arche.Lessons.Sol.L5.B13.order16_with_c8
+  scope: Every group of order 16 with an element of order 8 is isomorphic to one of six explicit models given by
+    u b u^-1 = lambda b and u^2 = a; each model has order 16 and an element of order 8, they are pairwise non-isomorphic
+    with the stated numbers of involutions and commutativity, and four are identified with C8 x C2, C16, the dihedral
+    group and the quaternion group of order 16. The semidihedral and modular groups are the models with those relations.

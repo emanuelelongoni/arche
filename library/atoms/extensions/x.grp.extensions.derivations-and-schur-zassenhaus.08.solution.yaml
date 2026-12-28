@@ -13,8 +13,8 @@ source:
 solves: x.grp.extensions.derivations-and-schur-zassenhaus.08
 techniques:
 - atom: tech.average-over-the-group
-  citation: None from the registry. Each step is tested against the statement it cites; the failing step
-    is the division that [[tech.average-over-the-group]] needs.
+  citation: None from the registry. Each step is tested against the statement it cites; the failing step is the
+    division that [[tech.average-over-the-group]] needs.
 references:
 - grp.extensions.factor-set
 - grp.extensions.false-complements-are-conjugate
@@ -23,8 +23,13 @@ references:
 - tech.average-over-the-group
 annotations:
   technique_note:
-  - None from the registry. Each step is tested against the statement it cites; the failing step is the
-    division that [[tech.average-over-the-group]] needs.
+  - None from the registry. Each step is tested against the statement it cites; the failing step is the division
+    that [[tech.average-over-the-group]] needs.
   related_uses:
   - '[[grp.extensions.false-every-extension-splits]] is this extension; [[grp.extensions.false-complements-are-conjugate]]
     shows the same failure of the division in the conjugacy half.'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B8.lean
+  declaration: Arche.Lessons.Sol.L5.B8.ex08
+  scope: Steps 1 to 4 hold, the cochain of step 5 does not exist because 2 kills A, the subgroup A of Z/4 has no
+    complement, 2 is the only element of order 2, and step 6 would follow from step 5.

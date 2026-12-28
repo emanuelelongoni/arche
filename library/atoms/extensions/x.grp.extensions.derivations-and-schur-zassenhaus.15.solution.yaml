@@ -25,11 +25,11 @@ source:
 solves: x.grp.extensions.derivations-and-schur-zassenhaus.15
 techniques:
 - atom: tech.bezout-on-exponents
-  citation: '[[tech.build-a-set-to-act-on]]: the transversals built from a complement in $H$ are the set
-    tailored to the conclusion. [[tech.bezout-on-exponents]]: $m$-th roots in $A$ exist and are unique.'
+  citation: '[[tech.build-a-set-to-act-on]]: the transversals built from a complement in $H$ are the set tailored
+    to the conclusion. [[tech.bezout-on-exponents]]: $m$-th roots in $A$ exist and are unique.'
 - atom: tech.build-a-set-to-act-on
-  citation: '[[tech.build-a-set-to-act-on]]: the transversals built from a complement in $H$ are the set
-    tailored to the conclusion. [[tech.bezout-on-exponents]]: $m$-th roots in $A$ exist and are unique.'
+  citation: '[[tech.build-a-set-to-act-on]]: the transversals built from a complement in $H$ are the set tailored
+    to the conclusion. [[tech.bezout-on-exponents]]: $m$-th roots in $A$ exist and are unique.'
 references:
 - grp.extensions.order-kills-cohomology
 - grp.extensions.schur-zassenhaus-abelian-kernel
@@ -38,10 +38,15 @@ references:
 - tech.build-a-set-to-act-on
 annotations:
   technique_note:
-  - '[[tech.build-a-set-to-act-on]]: the transversals built from a complement in $H$ are the set tailored
-    to the conclusion. [[tech.bezout-on-exponents]]: $m$-th roots in $A$ exist and are unique.'
+  - '[[tech.build-a-set-to-act-on]]: the transversals built from a complement in $H$ are the set tailored to the
+    conclusion. [[tech.bezout-on-exponents]]: $m$-th roots in $A$ exist and are unique.'
   related_uses:
-  - 'The transversal-action proof of [[grp.extensions.schur-zassenhaus-abelian-kernel]] is the case $H = A$. The same theorem
-    is proved by restriction and corestriction in the cohomology of finite groups. [[grp.nilpotent.abelian-normal-complemented]]
-    gives a different sufficient condition for an abelian normal subgroup to have a complement: that its
-    intersection with the Frattini subgroup is $\lbrace e \rbrace$.'
+  - 'The transversal-action proof of [[grp.extensions.schur-zassenhaus-abelian-kernel]] is the case $H = A$. The
+    same theorem is proved by restriction and corestriction in the cohomology of finite groups. [[grp.nilpotent.abelian-normal-complemented]]
+    gives a different sufficient condition for an abelian normal subgroup to have a complement: that its intersection
+    with the Frattini subgroup is $\lbrace e \rbrace$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B9.lean
+  declaration: Arche.Lessons.Sol.L5.B9.ex15
+  scope: 'Gaschutz''s theorem as stated, for every finite group. The proof differs: a crossed homomorphism from
+    H onto A is extended to G by a product over the cosets of H, and its kernel is the complement.'

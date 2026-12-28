@@ -15,11 +15,9 @@ source:
 solves: x.grp.extensions.burnside-normal-complement.06
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.use-the-smallest-prime-divisor]] for (a); [[tech.search-the-small-groups-first]] for
-    (b).'
+  citation: '[[tech.use-the-smallest-prime-divisor]] for (a); [[tech.search-the-small-groups-first]] for (b).'
 - atom: tech.use-the-smallest-prime-divisor
-  citation: '[[tech.use-the-smallest-prime-divisor]] for (a); [[tech.search-the-small-groups-first]] for
-    (b).'
+  citation: '[[tech.use-the-smallest-prime-divisor]] for (a); [[tech.search-the-small-groups-first]] for (b).'
 references:
 - grp.extensions.cyclic-sylow-smallest-prime
 - grp.sylow.twice-odd-order
@@ -29,5 +27,11 @@ annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]] for (a); [[tech.search-the-small-groups-first]] for (b).'
   related_uses:
-  - Exercise 13 decides exactly when a group with Klein four Sylow $2$-subgroups has a normal $2$-complement.
-    The case $|G| = 2m$ is [[grp.sylow.twice-odd-order]].
+  - Exercise 13 decides exactly when a group with Klein four Sylow $2$-subgroups has a normal $2$-complement. The
+    case $|G| = 2m$ is [[grp.sylow.twice-odd-order]].
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B2.lean
+  declaration: Arche.Lessons.Sol.L5.B2.ex06
+  scope: (a) Proved for every finite group of order 4m, m odd, with cyclic Sylow 2-subgroups, with both examples
+    (the dicyclic group of order 12, and a faithful C5 semidirect C4). (b) A4 has Klein four Sylow 2-subgroups,
+    no normal subgroup of index 4, and four Sylow 3-subgroups, none normal.

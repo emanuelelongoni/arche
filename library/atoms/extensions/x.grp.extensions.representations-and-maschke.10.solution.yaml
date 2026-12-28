@@ -24,11 +24,17 @@ references:
 - grp.sylow.sylow-of-gl
 annotations:
   technique_note:
-  - None from the registry. Part (a) computes powers and eigenvalues. Part (b) reads a matrix of finite
-    order as a representation of a cyclic group and applies two theorems of the lesson to it.
+  - None from the registry. Part (a) computes powers and eigenvalues. Part (b) reads a matrix of finite order as
+    a representation of a cyclic group and applies two theorems of the lesson to it.
   related_uses:
-  - The matrix $u$ generates a Sylow $p$-subgroup of $GL_2(\mathbb{F}_p)$, a group of order $p(p - 1)^2(p
-    + 1)$ ([[grp.sylow.sylow-of-gl]]), and every element of $p$-power order in $GL_n(\mathbb{F}_p)$ is
-    conjugate to an upper unitriangular matrix, whose only eigenvalue is $1$ ([[grp.linear.unipotent-matrix]]).
-    The witness of [[grp.extensions.false-maschke-for-infinite-groups]] is the same matrix over $\mathbb{C}$,
-    where it has infinite order. Exercise 5 is the statement about groups behind part (a).
+  - The matrix $u$ generates a Sylow $p$-subgroup of $GL_2(\mathbb{F}_p)$, a group of order $p(p - 1)^2(p + 1)$
+    ([[grp.sylow.sylow-of-gl]]), and every element of $p$-power order in $GL_n(\mathbb{F}_p)$ is conjugate to an
+    upper unitriangular matrix, whose only eigenvalue is $1$ ([[grp.linear.unipotent-matrix]]). The witness of [[grp.extensions.false-maschke-for-infinite-groups]]
+    is the same matrix over $\mathbb{C}$, where it has infinite order. Exercise 5 is the statement about groups
+    behind part (a).
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B17.lean
+  declaration: Arche.Lessons.Sol.L5.B17.sol10
+  scope: (a) For every prime p the matrix (1 1; 0 1) has order p in GL_2(F_p) and is not conjugate to a diagonal
+    matrix over any field extension. (b) Every matrix of finite order in GL_n(C) is conjugate to a diagonal one,
+    proved through semisimplicity of the minimal polynomial instead of representations of C_m.

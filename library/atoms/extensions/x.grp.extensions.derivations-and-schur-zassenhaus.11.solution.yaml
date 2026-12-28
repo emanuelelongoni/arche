@@ -32,15 +32,13 @@ source:
 solves: x.grp.extensions.derivations-and-schur-zassenhaus.11
 techniques:
 - atom: tech.pair-off-with-an-involution
-  citation: '[[tech.test-against-infinite-groups]]: with $Q$ finite cyclic no finite module can work,
-    so the search tries $\mathbb{Z}$ with the sign action. [[tech.pair-off-with-an-involution]], in the
-    finite example: $g \mapsto u g^{-1} u^{-1}$ pairs off the nine lifts of $\rho$, and a lift paired
-    with itself is inverted by $u$.'
+  citation: '[[tech.test-against-infinite-groups]]: with $Q$ finite cyclic no finite module can work, so the search
+    tries $\mathbb{Z}$ with the sign action. [[tech.pair-off-with-an-involution]], in the finite example: $g \mapsto
+    u g^{-1} u^{-1}$ pairs off the nine lifts of $\rho$, and a lift paired with itself is inverted by $u$.'
 - atom: tech.test-against-infinite-groups
-  citation: '[[tech.test-against-infinite-groups]]: with $Q$ finite cyclic no finite module can work,
-    so the search tries $\mathbb{Z}$ with the sign action. [[tech.pair-off-with-an-involution]], in the
-    finite example: $g \mapsto u g^{-1} u^{-1}$ pairs off the nine lifts of $\rho$, and a lift paired
-    with itself is inverted by $u$.'
+  citation: '[[tech.test-against-infinite-groups]]: with $Q$ finite cyclic no finite module can work, so the search
+    tries $\mathbb{Z}$ with the sign action. [[tech.pair-off-with-an-involution]], in the finite example: $g \mapsto
+    u g^{-1} u^{-1}$ pairs off the nine lifts of $\rho$, and a lift paired with itself is inverted by $u$.'
 references:
 - grp.actions.cauchy
 - grp.actions.eg-p-equals-two-by-inverses
@@ -60,13 +58,20 @@ references:
 - x.grp.extensions.factor-sets.13
 annotations:
   technique_note:
-  - '[[tech.test-against-infinite-groups]]: with $Q$ finite cyclic no finite module can work, so the search
-    tries $\mathbb{Z}$ with the sign action. [[tech.pair-off-with-an-involution]], in the finite example:
-    $g \mapsto u g^{-1} u^{-1}$ pairs off the nine lifts of $\rho$, and a lift paired with itself is inverted
-    by $u$.'
+  - '[[tech.test-against-infinite-groups]]: with $Q$ finite cyclic no finite module can work, so the search tries
+    $\mathbb{Z}$ with the sign action. [[tech.pair-off-with-an-involution]], in the finite example: $g \mapsto u
+    g^{-1} u^{-1}$ pairs off the nine lifts of $\rho$, and a lift paired with itself is inverted by $u$.'
   related_uses:
   - '[[grp.extensions.false-divisible-kernel-kills-h1]] and [[grp.extensions.false-coprime-without-finiteness]]
-    are other infinite modules where a finite pattern breaks. In the answer splitting comes from $A^Q
-    = 0$, not from a free quotient as in [[grp.extensions.free-quotient-splits]]. [[grp.actions.eg-p-equals-two-by-inverses]],
-    the case $p = 2$ of [[grp.actions.cauchy]], pairs off the elements of a group by $x \mapsto x^{-1}$
-    as the finite example pairs off lifts.'
+    are other infinite modules where a finite pattern breaks. In the answer splitting comes from $A^Q = 0$, not
+    from a free quotient as in [[grp.extensions.free-quotient-splits]]. [[grp.actions.eg-p-equals-two-by-inverses]],
+    the case $p = 2$ of [[grp.actions.cauchy]], pairs off the elements of a group by $x \mapsto x^{-1}$ as the finite
+    example pairs off lifts.'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B9.lean
+  declaration: Arche.Lessons.Sol.L5.B9.ex11
+  scope: 'Sign action on Z: H^1 = Z/2, H^2 = 0, Z semidirect C_2 is the infinite dihedral group, the complements
+    are {1, (k, t)} with classes by the parity of k. S_3 on the sum-zero vectors of F_3^3: 9 derivations all of
+    the form x.w - w, 3 principal ones, H^1 of order 3, H^2 = 0 (every extension splits), 9 complements in 3 classes
+    of 3, conjugate exactly when the coordinate sums agree. Left out: the remark on why a finite cyclic Q needs
+    an infinite module, the extra example with Q = Z, the geometric picture and the script checks.'

@@ -34,9 +34,15 @@ references:
 - grp.extensions.permutation-character
 annotations:
   technique_note:
-  - None from the registry. The solution writes the orthogonality of the rows as a matrix equation and
-    uses that a one-sided inverse of a square matrix is two-sided.
+  - None from the registry. The solution writes the orthogonality of the rows as a matrix equation and uses that
+    a one-sided inverse of a square matrix is two-sided.
   related_uses:
-  - '[[grp.abelian.orthogonality-relations.proof-invert-the-table]] obtains the column relations of an
-    abelian group from the row relations by the same matrix argument; Exercise 18 uses the case $g = h$
-    summed over $g$ implicitly, since $\sum_g |C_G(g)|$ is $|G|$ times the number of classes.'
+  - '[[grp.abelian.orthogonality-relations.proof-invert-the-table]] obtains the column relations of an abelian group
+    from the row relations by the same matrix argument; Exercise 18 uses the case $g = h$ summed over $g$ implicitly,
+    since $\sum_g |C_G(g)|$ is $|G|$ times the number of classes.'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B7.lean
+  declaration: Arche.Lessons.Sol.L5.B7.column_orthogonality
+  scope: The full column relation for any complete list of irreducible representations; the number of characters
+    is proved equal to the number of classes rather than assumed. The two special cases noted at the end are not
+    stated separately.

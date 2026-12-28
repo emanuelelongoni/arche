@@ -21,8 +21,8 @@ source:
 solves: x.grp.extensions.derivations-and-schur-zassenhaus.14
 techniques:
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.tabulate-and-guess]]: compute $p = 2, 3$, guess that the answer depends on $\binom{p}{2}$
-    modulo $p$, then prove it.'
+  citation: '[[tech.tabulate-and-guess]]: compute $p = 2, 3$, guess that the answer depends on $\binom{p}{2}$ modulo
+    $p$, then prove it.'
 references:
 - grp.classification.order-8
 - grp.extensions.complements-and-h1
@@ -34,8 +34,15 @@ references:
 - tech.tabulate-and-guess
 annotations:
   technique_note:
-  - '[[tech.tabulate-and-guess]]: compute $p = 2, 3$, guess that the answer depends on $\binom{p}{2}$
-    modulo $p$, then prove it.'
+  - '[[tech.tabulate-and-guess]]: compute $p = 2, 3$, guess that the answer depends on $\binom{p}{2}$ modulo $p$,
+    then prove it.'
   related_uses:
-  - '[[grp.pgroups.order-p-cubed]] sorts the groups of order $p^3$ by the same distinction between $p
-    = 2$ and odd $p$; [[grp.extensions.h2-of-cyclic]] computes the matching $H^2 = A^Q / N(A)$.'
+  - '[[grp.pgroups.order-p-cubed]] sorts the groups of order $p^3$ by the same distinction between $p = 2$ and odd
+    $p$; [[grp.extensions.h2-of-cyclic]] computes the matching $H^2 = A^Q / N(A)$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B9.lean
+  declaration: Arche.Lessons.Sol.L5.B9.ex14
+  scope: 'For every prime p: the action, the norm and 1 - t, G of order p^3 and non-abelian, G is the group of unitriangular
+    3 x 3 matrices over F_p; for p = 2 two complements in one class, two elements of order 2 outside A and G = D_4;
+    for odd p there are p^2 complements in p classes of p and every non-identity element has order p. The closing
+    remark on larger Jordan blocks is left out.'

@@ -31,29 +31,25 @@ source:
 solves: x.grp.extensions.mixed-sheet.01
 techniques:
 - atom: tech.abelianise
-  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] in (a) and (b): what $\operatorname{Aut}(C_7)$
-    contains decides how the quotient can act. [[tech.abelianise]] in (c). [[tech.evaluate-a-word-on-lifts]]
-    in (e): the relation $t^3 = e$ is evaluated on a lift. [[tech.rule-out-a-complement-by-element-orders]]
-    in (f), in the form: an element that every subgroup of index $2$ must contain already lies in the
-    centre.'
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] in (a) and (b): what $\operatorname{Aut}(C_7)$ contains
+    decides how the quotient can act. [[tech.abelianise]] in (c). [[tech.evaluate-a-word-on-lifts]] in (e): the
+    relation $t^3 = e$ is evaluated on a lift. [[tech.rule-out-a-complement-by-element-orders]] in (f), in the form:
+    an element that every subgroup of index $2$ must contain already lies in the centre.'
 - atom: tech.act-on-normal-subgroup-by-automorphisms
-  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] in (a) and (b): what $\operatorname{Aut}(C_7)$
-    contains decides how the quotient can act. [[tech.abelianise]] in (c). [[tech.evaluate-a-word-on-lifts]]
-    in (e): the relation $t^3 = e$ is evaluated on a lift. [[tech.rule-out-a-complement-by-element-orders]]
-    in (f), in the form: an element that every subgroup of index $2$ must contain already lies in the
-    centre.'
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] in (a) and (b): what $\operatorname{Aut}(C_7)$ contains
+    decides how the quotient can act. [[tech.abelianise]] in (c). [[tech.evaluate-a-word-on-lifts]] in (e): the
+    relation $t^3 = e$ is evaluated on a lift. [[tech.rule-out-a-complement-by-element-orders]] in (f), in the form:
+    an element that every subgroup of index $2$ must contain already lies in the centre.'
 - atom: tech.evaluate-a-word-on-lifts
-  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] in (a) and (b): what $\operatorname{Aut}(C_7)$
-    contains decides how the quotient can act. [[tech.abelianise]] in (c). [[tech.evaluate-a-word-on-lifts]]
-    in (e): the relation $t^3 = e$ is evaluated on a lift. [[tech.rule-out-a-complement-by-element-orders]]
-    in (f), in the form: an element that every subgroup of index $2$ must contain already lies in the
-    centre.'
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] in (a) and (b): what $\operatorname{Aut}(C_7)$ contains
+    decides how the quotient can act. [[tech.abelianise]] in (c). [[tech.evaluate-a-word-on-lifts]] in (e): the
+    relation $t^3 = e$ is evaluated on a lift. [[tech.rule-out-a-complement-by-element-orders]] in (f), in the form:
+    an element that every subgroup of index $2$ must contain already lies in the centre.'
 - atom: tech.rule-out-a-complement-by-element-orders
-  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] in (a) and (b): what $\operatorname{Aut}(C_7)$
-    contains decides how the quotient can act. [[tech.abelianise]] in (c). [[tech.evaluate-a-word-on-lifts]]
-    in (e): the relation $t^3 = e$ is evaluated on a lift. [[tech.rule-out-a-complement-by-element-orders]]
-    in (f), in the form: an element that every subgroup of index $2$ must contain already lies in the
-    centre.'
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]] in (a) and (b): what $\operatorname{Aut}(C_7)$ contains
+    decides how the quotient can act. [[tech.abelianise]] in (c). [[tech.evaluate-a-word-on-lifts]] in (e): the
+    relation $t^3 = e$ is evaluated on a lift. [[tech.rule-out-a-complement-by-element-orders]] in (f), in the form:
+    an element that every subgroup of index $2$ must contain already lies in the centre.'
 references:
 - grp.cosets.index-two-contains-squares
 - grp.extensions.central-coprime-is-direct
@@ -79,12 +75,17 @@ references:
 - x.grp.extensions.split-extensions.07
 annotations:
   technique_note:
-  - '[[tech.act-on-normal-subgroup-by-automorphisms]] in (a) and (b): what $\operatorname{Aut}(C_7)$ contains
-    decides how the quotient can act. [[tech.abelianise]] in (c). [[tech.evaluate-a-word-on-lifts]] in
-    (e): the relation $t^3 = e$ is evaluated on a lift. [[tech.rule-out-a-complement-by-element-orders]]
-    in (f), in the form: an element that every subgroup of index $2$ must contain already lies in the
-    centre.'
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]] in (a) and (b): what $\operatorname{Aut}(C_7)$ contains decides
+    how the quotient can act. [[tech.abelianise]] in (c). [[tech.evaluate-a-word-on-lifts]] in (e): the relation
+    $t^3 = e$ is evaluated on a lift. [[tech.rule-out-a-complement-by-element-orders]] in (f), in the form: an element
+    that every subgroup of index $2$ must contain already lies in the centre.'
   related_uses:
   - '[[grp.extensions.false-isomorphic-middle-groups-equivalent]] for (e); [[x.grp.extensions.split-extensions.07]]
-    for (f), where $Q_8$ fails to split over its centre for the same reason; [[grp.sylow.order-pq]] for
-    (a) and (b).'
+    for (f), where $Q_8$ fails to split over its centre for the same reason; [[grp.sylow.order-pq]] for (a) and
+    (b).'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B13.lean
+  declaration: Arche.Lessons.Sol.L5.B13.mixed_sheet_01
+  scope: 'All six verdicts: (a) and (d) proved in general, and (b), (c), (e), (f) refuted by the group of order
+    21, S3 over A3, two extensions of Z/3 by C3 with middle group Z/9, and GL2(F3) with its centre shown to be plus
+    or minus the identity.'

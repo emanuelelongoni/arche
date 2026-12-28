@@ -26,17 +26,17 @@ source:
 solves: x.grp.extensions.mixed-sheet.09
 techniques:
 - atom: tech.act-on-normal-subgroup-by-automorphisms
-  citation: '[[tech.use-the-smallest-prime-divisor]] in (b); [[tech.act-on-normal-subgroup-by-automorphisms]]
-    in (d), where the order of $\operatorname{Aut}(\langle a \rangle)$ leaves no room for an element of
-    order $7$; [[tech.narrow-the-sylow-count]] is the method that fails in (d).'
+  citation: '[[tech.use-the-smallest-prime-divisor]] in (b); [[tech.act-on-normal-subgroup-by-automorphisms]] in
+    (d), where the order of $\operatorname{Aut}(\langle a \rangle)$ leaves no room for an element of order $7$;
+    [[tech.narrow-the-sylow-count]] is the method that fails in (d).'
 - atom: tech.narrow-the-sylow-count
-  citation: '[[tech.use-the-smallest-prime-divisor]] in (b); [[tech.act-on-normal-subgroup-by-automorphisms]]
-    in (d), where the order of $\operatorname{Aut}(\langle a \rangle)$ leaves no room for an element of
-    order $7$; [[tech.narrow-the-sylow-count]] is the method that fails in (d).'
+  citation: '[[tech.use-the-smallest-prime-divisor]] in (b); [[tech.act-on-normal-subgroup-by-automorphisms]] in
+    (d), where the order of $\operatorname{Aut}(\langle a \rangle)$ leaves no room for an element of order $7$;
+    [[tech.narrow-the-sylow-count]] is the method that fails in (d).'
 - atom: tech.use-the-smallest-prime-divisor
-  citation: '[[tech.use-the-smallest-prime-divisor]] in (b); [[tech.act-on-normal-subgroup-by-automorphisms]]
-    in (d), where the order of $\operatorname{Aut}(\langle a \rangle)$ leaves no room for an element of
-    order $7$; [[tech.narrow-the-sylow-count]] is the method that fails in (d).'
+  citation: '[[tech.use-the-smallest-prime-divisor]] in (b); [[tech.act-on-normal-subgroup-by-automorphisms]] in
+    (d), where the order of $\operatorname{Aut}(\langle a \rangle)$ leaves no room for an element of order $7$;
+    [[tech.narrow-the-sylow-count]] is the method that fails in (d).'
 references:
 - grp.cosets.index-two-contains-squares
 - grp.extensions.all-sylow-cyclic
@@ -55,9 +55,15 @@ references:
 - x.grp.extensions.mixed-sheet.06
 annotations:
   technique_note:
-  - '[[tech.use-the-smallest-prime-divisor]] in (b); [[tech.act-on-normal-subgroup-by-automorphisms]]
-    in (d), where the order of $\operatorname{Aut}(\langle a \rangle)$ leaves no room for an element of
-    order $7$; [[tech.narrow-the-sylow-count]] is the method that fails in (d).'
+  - '[[tech.use-the-smallest-prime-divisor]] in (b); [[tech.act-on-normal-subgroup-by-automorphisms]] in (d), where
+    the order of $\operatorname{Aut}(\langle a \rangle)$ leaves no room for an element of order $7$; [[tech.narrow-the-sylow-count]]
+    is the method that fails in (d).'
   related_uses:
   - '[[grp.extensions.eg-small-z-groups]], which lists the groups of orders $30$ and $42$; [[x.grp.extensions.mixed-sheet.06]]
     for (b); [[grp.extensions.false-three-primes-solvable]] for what (a) does not extend to.'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B14.lean
+  declaration: Arche.Lessons.Sol.L5.B14.groups_of_order_210
+  scope: Every group of order 210 is solvable, has exactly one subgroup of index 2 and every Sylow 7-subgroup is
+    normal; C10 x G(7,3,2) has order 210 and a subgroup of index 2 that is not cyclic. The closing remark on the
+    largest prime of any square-free order is left out.

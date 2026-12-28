@@ -17,8 +17,8 @@ source:
 solves: x.grp.extensions.factor-sets.10
 techniques:
 - atom: tech.distinguish-by-an-invariant
-  citation: '[[tech.distinguish-by-an-invariant]]: $f(x, y) - f(y, x)$ is unchanged within a class, and
-    abelianness of the middle group is unchanged by equivalence.'
+  citation: '[[tech.distinguish-by-an-invariant]]: $f(x, y) - f(y, x)$ is unchanged within a class, and abelianness
+    of the middle group is unchanged by equivalence.'
 references:
 - grp.extensions.central-extensions-of-c2-by-v4
 - grp.extensions.commutator-pairing
@@ -26,9 +26,15 @@ references:
 - tech.distinguish-by-an-invariant
 annotations:
   technique_note:
-  - '[[tech.distinguish-by-an-invariant]]: $f(x, y) - f(y, x)$ is unchanged within a class, and abelianness
-    of the middle group is unchanged by equivalence.'
+  - '[[tech.distinguish-by-an-invariant]]: $f(x, y) - f(y, x)$ is unchanged within a class, and abelianness of the
+    middle group is unchanged by equivalence.'
   related_uses:
-  - The quantity $f(x, y) - f(y, x)$ is the commutator of two lifts, and for central extensions of an
-    abelian group it is a bilinear invariant of the class ([[grp.extensions.commutator-pairing]]); the
-    classes of $H^2(V_4, \mathbb{Z}/2)$ are sorted by it in [[grp.extensions.central-extensions-of-c2-by-v4]].
+  - The quantity $f(x, y) - f(y, x)$ is the commutator of two lifts, and for central extensions of an abelian group
+    it is a bilinear invariant of the class ([[grp.extensions.commutator-pairing]]); the classes of $H^2(V_4, \mathbb{Z}/2)$
+    are sorted by it in [[grp.extensions.central-extensions-of-c2-by-v4]].
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B13.lean
+  declaration: Arche.Lessons.Sol.L5.B13.factor_sets_10
+  scope: 'Q8 is a central extension of Z/2 by V4 with a normalised cocycle f such that no cocycle cohomologous to
+    f is symmetric, so the statement is false. Also proved: a symmetric cocycle over an abelian quotient gives a
+    commutative multiplication, and Q8 is not commutative.'

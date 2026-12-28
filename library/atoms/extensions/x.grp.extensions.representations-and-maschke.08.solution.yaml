@@ -21,9 +21,9 @@ source:
 solves: x.grp.extensions.representations-and-maschke.08
 techniques:
 - atom: tech.average-over-the-group
-  citation: None from the registry. Each step is tested over a field of characteristic dividing $|G|$.
-    The argument examined is an instance of [[tech.average-over-the-group]], and the flaw is the condition
-    in that move that the number of terms be invertible.
+  citation: None from the registry. Each step is tested over a field of characteristic dividing $|G|$. The argument
+    examined is an instance of [[tech.average-over-the-group]], and the flaw is the condition in that move that
+    the number of terms be invertible.
 references:
 - grp.extensions.false-divisible-kernel-kills-h1
 - grp.extensions.false-every-extension-splits
@@ -32,11 +32,18 @@ references:
 - tech.average-over-the-group
 annotations:
   technique_note:
-  - None from the registry. Each step is tested over a field of characteristic dividing $|G|$. The argument
-    examined is an instance of [[tech.average-over-the-group]], and the flaw is the condition in that
-    move that the number of terms be invertible.
+  - None from the registry. Each step is tested over a field of characteristic dividing $|G|$. The argument examined
+    is an instance of [[tech.average-over-the-group]], and the flaw is the condition in that move that the number
+    of terms be invertible.
   related_uses:
-  - The remark after [[grp.extensions.order-kills-cohomology]] on what fails when multiplication by $|Q|$
-    is not a bijection, and [[grp.extensions.false-divisible-kernel-kills-h1]], where it is onto but not
-    one to one. Without coprimality in the Schur–Zassenhaus theorem a complement can fail to exist, as
-    for the subgroup of order $2$ in $C_4$ ([[grp.extensions.false-every-extension-splits]]).
+  - The remark after [[grp.extensions.order-kills-cohomology]] on what fails when multiplication by $|Q|$ is not
+    a bijection, and [[grp.extensions.false-divisible-kernel-kills-h1]], where it is onto but not one to one. Without
+    coprimality in the Schur–Zassenhaus theorem a complement can fail to exist, as for the subgroup of order $2$
+    in $C_4$ ([[grp.extensions.false-every-extension-splits]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B17.lean
+  declaration: Arche.Lessons.Sol.L5.B17.sol08
+  scope: 'Over any field and finite group: steps 1 to 4 hold, sigma w = |G| w, sigma kills W when |G| is 0 in F
+    and is then not onto W if W is non-zero, step 6 follows if sigma is bijective on W, and for invertible order
+    ker sigma is a complement equal to the kernel of the average; the C_2 counterexample over F_2 with its sigma,
+    kernel and lack of invariant complement.'

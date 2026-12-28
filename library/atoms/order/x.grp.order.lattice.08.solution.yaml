@@ -24,8 +24,15 @@ references:
 - grp.order.sublattice-and-homomorphism
 annotations:
   technique_note:
-  - None from the registry. The solution tests step 4 on the smallest group with two subgroups neither
-    of which contains the other.
+  - None from the registry. The solution tests step 4 on the smallest group with two subgroups neither of which
+    contains the other.
   related_uses:
-  - '[[grp.order.false-abelian-subgroup-lattice-distributive]]; [[grp.order.ore-locally-cyclic]], which
-    says exactly when $\operatorname{Sub}(G)$ is distributive.'
+  - '[[grp.order.false-abelian-subgroup-lattice-distributive]]; [[grp.order.ore-locally-cyclic]], which says exactly
+    when $\operatorname{Sub}(G)$ is distributive.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B18.lean
+  declaration: Arche.Lessons.Sol.L2.B18.lattice08
+  scope: Step 4 is wrong (in every group a union of two subgroups is a subgroup only if one contains the other,
+    the join is the generated subgroup, and V4 gives a counterexample), steps 1 to 3 and step 5 (for any lattice
+    terms in any sublattice) hold, and the claim is false by the triple in V4. That the power set is a lattice is
+    Mathlib's instance and is not restated.

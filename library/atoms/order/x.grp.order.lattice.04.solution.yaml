@@ -17,9 +17,9 @@ source:
 solves: x.grp.order.lattice.04
 techniques:
 - atom: tech.read-the-hasse-diagram
-  citation: '[[tech.read-the-hasse-diagram]]: the upper bounds of each pair are read off the upward lines
-    of the diagram. The lower bound uses no technique from the registry: it shows that each pair needs
-    an upper bound of its own, avoiding $T$.'
+  citation: '[[tech.read-the-hasse-diagram]]: the upper bounds of each pair are read off the upward lines of the
+    diagram. The lower bound uses no technique from the registry: it shows that each pair needs an upper bound of
+    its own, avoiding $T$.'
 references:
 - grp.order.eg-finite-divisor-sets
 - grp.order.eg-hasse-diagrams
@@ -27,9 +27,14 @@ references:
 - tech.read-the-hasse-diagram
 annotations:
   technique_note:
-  - '[[tech.read-the-hasse-diagram]]: the upper bounds of each pair are read off the upward lines of the
-    diagram. The lower bound uses no technique from the registry: it shows that each pair needs an upper
-    bound of its own, avoiding $T$.'
+  - '[[tech.read-the-hasse-diagram]]: the upper bounds of each pair are read off the upward lines of the diagram.
+    The lower bound uses no technique from the registry: it shows that each pair needs an upper bound of its own,
+    avoiding $T$.'
   related_uses:
   - '[[grp.order.false-bounded-pairs-have-suprema]] is the same failure for one pair; [[grp.order.eg-finite-divisor-sets]]
     shows it among divisors; [[grp.order.eg-hasse-diagrams]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B18.lean
+  declaration: Arche.Lessons.Sol.L2.B18.lattice04
+  scope: The seven-element poset has the stated covers, upper bounds and suprema, and every poset of any size with
+    the required property has at least seven distinct elements.

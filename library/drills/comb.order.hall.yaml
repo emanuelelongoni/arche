@@ -23,8 +23,10 @@ piles:
     explanation: For the first take $1, 2, 3$, for the third $1, 2, 3, 4$. In the second, three sets have only the numbers
       $1$ and $2$ between them. In the last, five sets have only four numbers.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsCombOrderHall1/Examples.lean
+      declaration: Arche.Lessons.Astra.ClaimsCombOrderHall1.Examples.lists
+      scope: "Two explicit choices and two cardinal obstructions for the actual four families."
   - id: comb.order.hall/four-and-three
     marks: {purpose: is-there-a-matching, capability: apply, about: [comb.order.hall], needs: [], world: any, load: 2, belief: One
         has to know who has read what.}
@@ -36,8 +38,10 @@ piles:
     explanation: From a group $S$ of pupils go $4|S|$ lines to books, and at most three of them end at the same book. So
       the group has read at least $\tfrac43|S|$ books, and this is at least $|S|$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsCombOrderHall1/Groups.lean
+      declaration: Arche.Lessons.Astra.ClaimsCombOrderHall1.Groups.fourAndThree
+      scope: "Double counting gives the sharper neighbourhood bound and hence an injective choice by Hall."
 - name: which-proof
   title: Follow the questions
   show: 2
@@ -58,8 +62,10 @@ piles:
     explanation: $P$ needs $1$, so $Q$ takes $2$, so $R$ takes $3$, so $S$ takes $4$, which was free. There is no other
       plan.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsCombOrderHall1/Examples.lean
+      declaration: Arche.Lessons.Astra.ClaimsCombOrderHall1.Examples.chain
+      scope: "The unique full plan serves P through S in numerical order. Exactly three previous assignments change."
   - id: comb.order.hall/no-plan
     marks: {purpose: improve-a-matching, capability: select, about: [comb.order.hall], needs: [], world: any, load: 2, belief: 'If
         a proof shows that something exists, it also shows what to do when it does not.'}
@@ -76,8 +82,10 @@ piles:
       each time. When it leads to none, all who were asked, together with the person left over, have too few things. The
       other two proofs begin with the assumption that no group is too large.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsCombOrderHall1/Search.lean
+      declaration: Arche.Lessons.Astra.ClaimsCombOrderHall1.Search.certificate
+      scope: "For finite wish lists and any finite population, alternating paths enlarge any partial plan or exhibit a deficient group. The run length is bounded and the Hall premise fails even after deleting a wish. Identifying the three proof texts is a prose comparison."
 - name: careful
   title: Where does it go wrong?
   show: 2
@@ -100,8 +108,10 @@ piles:
     explanation: A group $S$ that had exactly $|S|$ things may now have one less. If Ada wants Monday or Tuesday and Bruno
       only Monday, one must not give Monday to Ada. The proof has to treat such tight groups first.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsCombOrderHall1/Groups.lean
+      declaration: Arche.Lessons.Astra.ClaimsCombOrderHall1.Groups.greedy
+      scope: "Checks the nonempty induction step through deletion and the conditional extension, with the Ada and Bruno obstruction at line four."
   - id: comb.order.hall/one-with-all-wishes
     marks: {purpose: the-condition-in-use, capability: apply, about: [comb.order.hall], needs: [infinite-sets], world: any,
       load: 2, belief: More wishes can only make it easier.}
@@ -112,8 +122,10 @@ piles:
     explanation: Let the person $0$ accept every thing $1, 2, 3, \dots$, and for each $n \ge 1$ let the person $n$ want
       only the thing $n$. Every finite group has enough. But the persons $1, 2, 3, \dots$ take everything.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsCombOrderHall1/Infinite.lean
+      declaration: Arche.Lessons.Astra.ClaimsCombOrderHall1.Infinite.certificate
+      scope: "An explicit assignment on every finite group uses a spare number above its maximum, but a global assignment would repeat the choice at zero."
 - name: sizes
   title: Tight groups
   show: 1
@@ -130,5 +142,7 @@ piles:
     explanation: The people in $S$ have $|S|$ different things, all from $N(S)$. So they have all of them, and nothing of
       $N(S)$ is left for others.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsCombOrderHall1/Groups.lean
+      declaration: Arche.Lessons.Astra.ClaimsCombOrderHall1.Groups.othersTight
+      scope: "A tight group exhausts its union of wishes in any full matching."

@@ -18,8 +18,10 @@ piles:
     - 250
     explanation: The height $30x^2 - 4x^3$ has this slope. At $5$ it is $750 - 500 = 250$, and at $0$ it is $0$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo1/Endpoints.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo1.Endpoints.stage
+      scope: "Polynomial derivative and integral and the height difference for every road with this slope."
   - id: ana.integral.fundamental-two/which-antiderivative
     marks: {purpose: only-the-ends, capability: apply, about: [ana.integral.fundamental-two], needs: [], world: R, load: 1,
       belief: There is only one right function.}
@@ -38,8 +40,10 @@ piles:
     explanation: The first three have the derivative $\tfrac1x$, for $\ln(5x) = \ln 5 + \ln x$. A constant cancels in the
       difference. The last one is the *derivative* of $\tfrac1x$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo1/Reciprocals.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo1.Reciprocals.which_antiderivative
+      scope: "Derivatives and interval integral for all three correct options. The fourth gives both a wrong derivative and a wrong endpoint difference."
 - name: mountain
   title: A sum and its ends
   show: 2
@@ -56,8 +60,10 @@ piles:
     explanation: Both changes, $F(1) - F(0)$ and $G(1) - G(0)$, are the integral of the common derivative. The functions
       themselves may differ by a constant.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo1/Roads.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo1.Roads.same_slope
+      scope: "Common Riemann integral gives both endpoint changes and constant difference throughout."
   - id: ana.integral.fundamental-two/through-a-hole
     marks: {purpose: only-the-ends, capability: explain, about: [ana.integral.fundamental-two], needs: [], world: R, load: 1,
       belief: It is enough to look at the two ends.}
@@ -72,8 +78,10 @@ piles:
     explanation: At $0$ the function $F$ has no value and no derivative. The theorem needs a derivative at every point of
       the interval. And $\tfrac1{x^2}$ has no bound near $0$, so it has no integral of this kind there at all.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo1/Reciprocals.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo1.Reciprocals.through_a_hole
+      scope: "Correct off zero. Every filling fails differentiability there and the integrand is unbounded, neither Riemann nor interval integrable."
 - name: inside
   title: Inside the proof
   show: 2
@@ -93,8 +101,10 @@ piles:
     explanation: The average slope is $\tfrac{25 - 1}4 = 6$, and $F'(x) = 2x = 6$ for $x = 3$. For $x^2$ it is always the
       middle of the piece.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo1/Endpoints.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo1.Endpoints.where_is_xi
+      scope: "Average six and unique point three, with the unique midpoint formula on every nondegenerate interval."
   - id: ana.integral.fundamental-two/which-proof
     marks: {purpose: follow-the-proof, capability: select, about: [ana.integral.fundamental-two], needs: [], world: R, load: 2,
       belief: Without continuity the integral does not exist.}
@@ -111,8 +121,10 @@ piles:
       the theorem about its slope asks for continuity at this point, so this proof stops here. The other proof does not need
       it, and shows afterwards that $G$ has the slope $F'(x)$ all the same.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo1/Roads.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo1.Roads.which_proof
+      scope: "The derivative of the area lacks the continuity premise of FTC I at some point. Continuity of the area and zero-slope constancy still hold. FTC II independently recovers the derivative everywhere."
 - name: careful
   title: A few bad points
   show: 2
@@ -129,8 +141,10 @@ piles:
     explanation: On the way from $0$ to $\tfrac12$ the function is constant, and since it is continuous, $F(\tfrac12)$ has
       the same value. The same holds on the other side.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo1/Endpoints.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo1.Endpoints.one_corner
+      scope: "Constancy on both closed halves and equal endpoint values using only interior derivatives and continuity."
   - id: ana.integral.fundamental-two/one-jump
     marks: {purpose: exceptions, capability: apply, about: [ana.integral.fundamental-two], needs: [], world: R, load: 1,
       belief: 'A single point never matters for an integral, so it does not matter here.'}
@@ -141,5 +155,7 @@ piles:
     explanation: Let $F$ be $0$ up to $\tfrac12$, and $1$ after it. At $\tfrac12$ it is not continuous. The slope knows
       nothing of the jump.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo1/Endpoints.lean
+      declaration: Arche.Lessons.Astra.ClaimsAnaIntegralFundamentalTwo1.Endpoints.one_jump
+      scope: "The stated step function, derivative away from the midpoint, unequal endpoints and midpoint discontinuity."

@@ -19,8 +19,10 @@ piles:
     explanation: The group has two elements. One leaves all $3^4 = 81$ patterns unchanged. The other leaves those unchanged
       that read the same from both ends, $3^2 = 9$. The average is $\tfrac{81 + 9}2 = 45$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpActionsOrbitCounting1/Strips.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Strips.certificate
+      scope: "All 81 strips and 9 palindromes. Counts 45 quotient classes directly via canonical representatives and proves their equivalence relation is equality up to reversal."
   - id: grp.actions.orbit-counting/missing-number
     marks: {purpose: count-orbits, capability: apply, about: [grp.actions.orbit-counting], needs: [], world: any, load: 2,
       belief: The numbers of fixed points of different elements have nothing to do with each other.}
@@ -37,8 +39,10 @@ piles:
       let $a, b, c$ be the elements other than $e$, each its own inverse, and take five orbits of two points. On one of
       them $a$ leaves both points in place, on two others $b$ does, and on the last two $c$ does.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpActionsOrbitCounting1/Klein.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Klein.missingNumber
+      scope: "Divisibility for every such action and a concrete action on five pairs realizing the only possible option."
 - name: backwards
   title: From the average to the elements
   show: 2
@@ -57,8 +61,10 @@ piles:
     - 120
     explanation: The $120$ permutations have a single orbit on the five places. So the average is $1$, and the sum is $120$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpActionsOrbitCounting1/Permutations.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Permutations.all_arrangements
+      scope: "Transitivity and the fixed point total for all 120 permutations."
   - id: grp.actions.orbit-counting/two-orbits
     marks: {purpose: read-the-average-backwards, capability: apply, about: [grp.actions.orbit-counting], needs: [], world: any,
       load: 2, belief: With more than one orbit nothing can be said about single elements.}
@@ -69,8 +75,10 @@ piles:
     explanation: The average is $2$. The element $e$ leaves at least three points in place, so it lies above the average,
       and some other element must lie below it.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpActionsOrbitCounting1/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Counts.twoOrbits
+      scope: "The identity lies strictly above the two-orbit average, so some group element fixes fewer than two points."
 - name: inside
   title: Inside the proofs
   show: 2
@@ -92,8 +100,10 @@ piles:
     explanation: Each orbit contributes $12$ pairs, whatever its size is. In the orbit of three they are shared by three
       points, so each has $4$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpActionsOrbitCounting1/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Counts.pairs
+      scope: "For arbitrary actions with the stated orbit sizes, count actual fixing pairs by summing stabilizer sizes on both orbits."
   - id: grp.actions.orbit-counting/two-elements
     marks: {purpose: follow-a-proof, capability: select, about: [grp.actions.orbit-counting], needs: [], world: F2, load: 2,
       belief: A proof with matrices works over every field.}
@@ -136,8 +146,10 @@ piles:
     explanation: There are one element of the first kind, three of the second and two of the third. The average over the
       group is $\tfrac{1 \cdot 3 + 3 \cdot 1 + 2 \cdot 0}6 = 1$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpActionsOrbitCounting1/Permutations.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Permutations.kinds
+      scope: "Conjugacy classification by fixed point count in S3, class sizes and the discrepancy between weighted and unweighted averages."
   - id: grp.actions.orbit-counting/each-has-one
     marks: {purpose: what-the-average-is, capability: apply, about: [grp.actions.orbit-counting], needs: [], world: V4,
       load: 2, belief: “Each leaves a point in place” and “a point is left in place by each” say the same.}
@@ -150,5 +162,7 @@ piles:
       The element $a$ leaves the two cosets of $\lbrace e, a \rbrace$ in place, and so on. But each of the three orbits
       has two points.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsGrpActionsOrbitCounting1/Klein.lean
+      declaration: Arche.Lessons.Astra.ClaimsGrpActionsOrbitCounting1.Klein.eachHasOne
+      scope: "Six-point Klein group action on three pairs via the three nonzero binary characters. Each element fixes a point but no point is globally fixed."

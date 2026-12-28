@@ -21,8 +21,10 @@ piles:
     - 3
     explanation: $\tfrac14$ belongs to the list, so its points go to $\tfrac18$. $\tfrac13$ does not, so its points stay.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein1/Maps.lean
+      declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein1.Maps.plate_points
+      scope: "The specified radial map sends norm one quarter to one eighth and fixes all points of norm one third in any real normed space."
   - id: set.size.schroeder-bernstein/as-many-as-n
     marks: {purpose: two-maps, capability: recognise, about: [set.size.schroeder-bernstein], needs: [], world: N, load: 2,
       belief: All infinite sets have the same size.}
@@ -41,8 +43,10 @@ piles:
       can be written as a finite word in finitely many signs. Endless words in $a$ and $b$ are as many as all sets of natural
       numbers, and these are more. The same holds for the numbers from $0$ to $1$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein1/Counting.lean
+      declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein1.Counting.as_many_as_n
+      scope: "All four cardinalities with binary codes for finite subsets and integer polynomials and strict inequalities for infinite words and the real interval."
 - name: wasteful
   title: Between two sets
   show: 1
@@ -58,8 +62,10 @@ piles:
     explanation: Leaving each element in place gives $|X| \le |Y| \le |Z|$, and $|Z| = |X|$. So $|X| \le |Y|$ and $|Y| \le
       |X|$, and the theorem applies.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein1/Maps.lean
+      declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein1.Maps.sandwich
+      scope: "Both equivalences by inclusion, composition and Schroeder-Bernstein, including empty sets."
 - name: histories
   title: Histories
   show: 2
@@ -82,8 +88,10 @@ piles:
       $f$ is used, and $4$ goes to $5$. The line of $5 \in X$ ends with $0 \in Y$. So $g$ is used backwards, and $5$ goes
       to $4$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein1/Maps.lean
+      declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein1.Maps.two_copies
+      scope: "Following parents alternates rows. The resulting bijection uses the successor on even indices and its inverse on odd ones, pairing 4 with 5 and 5 with 4."
   - id: set.size.schroeder-bernstein/finite-sets
     marks: {purpose: trace-ancestors, capability: reconstruct, about: [set.size.schroeder-bernstein], needs: [], world: sets,
       load: 2, belief: Every line of ancestors must begin somewhere.}
@@ -94,8 +102,10 @@ piles:
     explanation: The sets have equally many elements, so both maps reach everything. Every element has a parent, and each
       line goes round in a circle.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein1/Maps.lean
+      declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein1.Maps.finite_sets
+      scope: "Both maps are bijections and every alternating chain cycles on the finite tagged sets."
 - name: careful
   title: More than sets?
   show: 2
@@ -117,8 +127,10 @@ piles:
     explanation: 'If $x$ belongs to the part where $f$ is used and $y$ to the other, nothing connects $h(xy)$ with $h(x)h(y)$.
       The claim is false: the free groups with two and with three generators fit into each other, and they are not isomorphic.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein1/Groups.lean
+      declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein1.Groups.groups
+      scope: "The first two lines hold jointly. Free groups on two and three generators embed into each other with a piecewise bijection violating multiplication and no isomorphism."
   - id: set.size.schroeder-bernstein/onto-both
     marks: {purpose: only-sets, capability: apply, about: [set.size.schroeder-bernstein], needs: [], world: sets, load: 2,
       belief: Maps onto a set say nothing about one-to-one maps.}
@@ -129,5 +141,7 @@ piles:
     explanation: Choose for each $y$ one $x$ that is sent to $y$. This gives a one-to-one map from $Y$ into $X$. In the
       same way one gets one from $X$ into $Y$. Now use the theorem.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsSetSizeSchroederBernstein1/Maps.lean
+      declaration: Arche.Lessons.Astra.ClaimsSetSizeSchroederBernstein1.Maps.onto_both
+      scope: "Injective sections chosen for both surjections and the resulting equivalence."

@@ -5,84 +5,108 @@
     + I, the vectors A^m(1, 0, 0) for m = 0, …, 6 are the rows of the table, and every sequence u(A^m v) with u linear satisfies
     x(m+3) = x(m+2) + x(m+1) + x(m).
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton2/Birds.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton2.Birds.birds
+    scope: "Characteristic polynomial and cubic identity, all seven population rows, and recurrence after every integer-linear observation of every starting state."
 - id: backwards
   place: The move it allows
   claim: 'For the same A: A(A² − A − I) = I, and (A² − A − I)(1, 0, 0) = (0, −1, 1).'
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton2/Birds.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton2.Birds.backwards
+    scope: "The displayed inverse product and its value on the newborn state."
 - id: inverse
   place: The move it allows
   claim: Let A be an n×n matrix, n ≥ 1, over a commutative ring with χ_A = tⁿ + c(n−1)tⁿ⁻¹ + … + c₀ and c₀ a unit. Then
     A has the inverse −c₀⁻¹(Aⁿ⁻¹ + c(n−1)Aⁿ⁻² + … + c₁I), and c₀ = (−1)ⁿ det A. Every matrix that commutes with A commutes
     with this inverse.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton2/Inverse.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton2.Inverse.inverse
+    scope: "The coefficient formula in all positive sizes with both product identities, determinant sign and commutation."
 - id: table
   place: the table
   claim: (1) A rotation matrix by φ satisfies A² = 2cos φ·A − I. (2) A real 2×2 matrix with trace 0 and determinant −1 satisfies
     A² = I. (3) A projection of a real three-dimensional space with an image of dimension 2 has χ = t(t − 1)² and satisfies
     A(A − I) = 0. (4) The matrix of multiplication by a + b√2 on the basis 1, √2 has χ = t² − 2at + (a² − 2b²).
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton2/Table.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton2.Table.table
+    scope: "Rotation, trace and determinant, rank-two projection in three dimensions and multiplication in the rational basis one and square root of two."
 - id: own-equation
   place: Three proofs
   claim: Let A be a square matrix over a field, v ≠ 0 a vector and f the monic polynomial of least degree with f(A)v = 0.
     Then f divides χ_A.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton2/Stairs.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton2.Stairs.ownEquation
+    scope: "Use the certified cyclic-block argument and polynomial division. A nonzero remainder gives a shorter monic relation."
 - id: stairs
   place: Three proofs
   claim: Let T be an upper triangular n×n matrix over a field with diagonal λ₁, …, λₙ. For i ≤ n the product (T − λ₁I)…(T
     − λᵢI) sends the first i unit vectors to 0.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton2/Stairs.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton2.Stairs.stairs
+    scope: "Ordered factors annihilate each of the specified unit vectors, via the stronger span statement."
 - id: letters
   place: Three proofs
   claim: If χ_A(A) = 0 for every n×n matrix over the complex numbers, then χ_A(A) = 0 for every n×n matrix over every commutative
     ring.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton2/Universal.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton2.Universal.letters
+    scope: "Transfer through integer matrices, polynomial identity on integer tuples, and specialization to arbitrary commutative rings."
 - id: adjugate
   place: Three proofs
   claim: For every n×n matrix A over a commutative ring, n ≥ 1, there is a polynomial p over the ring with adj(A) = p(A).
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton2/Universal.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton2.Universal.adjugate
+    scope: "The constant term of the adjugate of the characteristic matrix at minus A gives the required polynomial."
 - id: newborn
   place: Three proofs
   claim: For the 3×3 matrix with rows (0, 1, 2), (1, 0, 0), (0, 1, 1) over the rational numbers and v = (1, 0, 0) the vectors
     v, Av, A²v are linearly independent.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton2/Birds.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton2.Birds.newborn
+    scope: "Independence over the rationals of the first three iterates by their coordinates."
 - id: bench
   place: the bench
   claim: (1) Let a, d be elements of a ring with ad ≠ da and A the diagonal matrix with entries a, d. Then A² − (a + d)A
     + (ad)I has the entry ad − da in the first place, and is not 0. (2) For A with rows (0, 1), (1, 0) let f(t) = t² + 1
     be the permanent of tI − A. Then f(A) = 2I. (3) χ_I(0) = I for matrices of size two.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton2/Bench.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton2.Bench.bench
+    scope: "The noncommuting diagonal obstruction and the permanent and wrong-matrix evaluations. The last two identities hold over arbitrary commutative rings."
 - id: ring-elements
   place: Its neighbours
   claim: Let A ⊆ B be commutative rings with the same 1, b in B, and let M ⊆ B be an A-submodule generated by finitely many
     elements that contains 1, with bM ⊆ M. Then b is a root of a monic polynomial over A.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton2/Inverse.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton2.Inverse.ringElements
+    scope: "For any commutative algebra, restrict multiplication to the finite submodule and evaluate its monic annihilating relation at one."
 - id: problems
   place: Problems
   claim: (1) Let x ≠ 0 be complex with x + 1/x an integer. Then x^m + x^(−m) is an integer for all m ≥ 0; for x + 1/x =
     3 and m = 6 it is 322. (2) Let A and C be square complex matrices without a common eigenvalue and AX = XC. Then X =
     0.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsLinCharpolyCayleyHamilton2/Problems.lean
+    declaration: Arche.Lessons.Astra.ClaimsLinCharpolyCayleyHamilton2.Problems.problems
+    scope: "The companion matrix trace recurrence gives the integers and 322. Characteristic polynomial factorization and intertwining force every rectangular solution to vanish for disjoint spectra."

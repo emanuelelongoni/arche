@@ -115,7 +115,7 @@ If one allows only finitely many coins, then only fractions can be paid. One mig
 # Purses full of holes
 @ What does the set of all possible amounts look like?
 
-If one coin leaves a hole, then it leaves many. For the coins $\frac13, \frac19, \frac1{27}, \dots$ each coin is worth twice as much as all later ones together. The first leaves the hole between $\frac16$ and $\frac13$. The second leaves one to the left of it, and one to the right, for it does not matter whether the first coin lies on the table. The third leaves four. What remains?
+For the coins $\frac13, \frac19, \frac1{27}, \dots$ each coin leaves holes, because it is worth twice as much as all later ones together. The first leaves the hole between $\frac16$ and $\frac13$. The second leaves one to the left of it, and one to the right, for it does not matter whether the first coin lies on the table. The third leaves four. What remains?
 
 :::piece holes
 :::

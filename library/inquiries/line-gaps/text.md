@@ -264,7 +264,7 @@ She begins with $a_1 = 0.333\dots$ and always plays numbers of the set that end 
 And $c$ belongs to the set. For her numbers $a_1 < a_2 < \cdots$ all have the digits $3$ and $4$ only. The first digit never falls, so in the end it stays the same. From then on the second digit never falls, and so on. The digits that stay give a number of the set. It is at least as large as every $a_n$, and for each $k$ the numbers $a_n$ agree with it in the first $k$ digits from some moment on. So it is $c$.
 :::
 
-So this set, which looks like dust and contains no interval, cannot be written in a list either. In general Lena can win if the target is a set with at least two members that contains its border points, and in which no member stands alone, that is, in which each has others as near as one likes. Baker shows this in the same paper.
+So this set, which looks like dust and contains no interval, cannot be written in a list either. In general Lena can win if the target is a set of numbers between $0$ and $1$ with at least two members that contains its border points, and in which no member stands alone, that is, in which each has others as near as one likes. Baker shows this in the same paper.
 
 :::try lonely
 Where the members do stand alone, the opposite is true. Let $S$ be a set of real numbers such that each member $s$ has a stretch around it in which there is no other member. Show that $S$ can be written in a list, even if its members come as near to each other as they like.

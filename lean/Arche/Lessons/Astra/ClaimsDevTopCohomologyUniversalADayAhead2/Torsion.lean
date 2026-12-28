@@ -38,7 +38,7 @@ lemma count {G A F : Type} [AddCommGroup G] [AddCommGroup A] [IsAddTorsionFree A
   refine ⟨fun x => (e x.val).2, fun y => ⟨e.symm (0,y), ?_⟩, ?_, ?_⟩
   · apply isOfFinAddOrder_iff_nsmul_eq_zero.mpr
     exact ⟨Nat.card F, Nat.card_pos, by rw [← map_nsmul, Prod.smul_mk, smul_zero,
-      card_nsmul_eq_zero', ← Prod.mk_zero_zero, map_zero]⟩
+      card_nsmul_eq_zero', Prod.mk_zero_zero, map_zero]⟩
   · intro x
     obtain ⟨n,h,hx⟩ := isOfFinAddOrder_iff_nsmul_eq_zero.mp x.property
     have a := congrArg Prod.fst (congrArg e hx)

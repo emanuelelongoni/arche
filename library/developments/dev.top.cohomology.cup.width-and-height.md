@@ -63,7 +63,7 @@ $$7 \cdot 1 - 7 \cdot 0 = 7.$$
 
 Two tables count as the same measurement if they differ by clocks. If the product shall be worth anything, it must respect this. Let $u$ be numbers at the towns, and change $f$ by their differences. Then the product changes by
 $$\bigl(u(v_1) - u(v_0)\bigr) \, g[v_1, v_2].$$
-This is not zero. But look for a table on the roads that explains it. Take $k[v_0, v_1] = u(v_0) \, g[v_0, v_1]$, in the direction of each road. The sum of $k$ around the field is
+This need not be zero. But look for a table on the roads that explains it. Take $k[v_0, v_1] = u(v_0) \, g[v_0, v_1]$, in the direction of each road. The sum of $k$ around the field is
 $$\begin{aligned} & u(v_0)\, g[v_0, v_1] + u(v_1)\, g[v_1, v_2] \\ & \quad - u(v_0)\, g[v_0, v_2], \end{aligned}$$
 and $g[v_0, v_2] - g[v_0, v_1] = g[v_1, v_2]$, since $g$ does not disagree. So the sum is exactly the change. *The product changes by a* $\delta k$, *and if one adds up a* $\delta k$ *over a closed surface, each road is counted twice, with opposite signs.* The total remains $7$.
 

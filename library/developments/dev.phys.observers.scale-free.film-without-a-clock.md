@@ -207,7 +207,7 @@ If $T = c\,r^q$, then $\frac{T'}T = \left(\frac{r'}r\right)^q$. Take logarithms.
 +++
 From Io and Europa $q = \frac{\log(3.551/1.769)}{\log(671/422)}$, which is about $1.50$. With $q = \tfrac32$ the period of Ganymede should be $1.769 \cdot (1070/422)^{3/2}$, about $7.14$ days, and that of Callisto $1.769 \cdot (1883/422)^{3/2}$, about $16.67$ days. Both fit to better than one part in a hundred.
 
-If the ratio of two periods depends only on the ratio of the two distances, then $T$ is a function of $r$ with the property of this page, with $r$ in the place of the time. If it never falls, it is a power. Kepler had found the exponent $\tfrac32$ [for the planets](/atom/ana.ode.kepler).
+If the ratio of two periods depends only on the ratio of the two distances, then $T$ obeys the same law as the way of the stone, with $r$ in the place of the time. If it never falls, it is a power. Kepler had found the exponent $\tfrac32$ [for the planets](/atom/ana.ode.kepler).
 :::
 
 :::write half-speed proof | A film that is lawful at half speed

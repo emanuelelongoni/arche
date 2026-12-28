@@ -35,7 +35,7 @@ export default function Averages() {
           </p>
           <p className="big">
             <span className="wv-key" style={{ "--key": "var(--other)" } as React.CSSProperties} />
-            {constant(h) ? "The partial sum is the constant itself." : out > 0.0005 ? `The partial sum leaves the strip, by ${dec(out, 3)}.` : "Here the partial sum stays in the strip."}
+            {constant(h) ? "The partial sum is the constant itself." : out > 1e-9 ? `The partial sum leaves the strip, by ${out < 0.0005 ? "less than 0.001" : dec(out, 3)}.` : "At the places calculated here the partial sum stays in the strip."}
           </p>
           <p className="big">
             <span className="wv-key" style={{ "--key": "var(--canopy)" } as React.CSSProperties} />
@@ -44,12 +44,12 @@ export default function Averages() {
           {!constant(h) && (
             <p>
               Largest distance from your function: about {dec(ds, 3)} for the partial sum, about {dec(dt, 3)} for the average.{" "}
-              {ds < dt - 0.0005 ? "So the average is slower here. What it offers is something else: it comes back for every continuous function." : dt < ds - 0.0005 ? "Here the average is even nearer." : ""}
+              {ds < dt - 0.0005 ? "With this N the average is farther away. What it offers is something else: it comes back for every continuous function." : dt < ds - 0.0005 ? "With this N the average is nearer." : ""}
             </p>
           )}
         </Say>
       </div>
-      <p className="lab">The strip between the dotted lines goes from the lowest to the highest value of your function.</p>
+      <p className="lab">The strip between the dotted lines goes from the lowest to the highest value of your function. Distances are calculated at {GRID.length} places of the round.</p>
     </>
   );
 }

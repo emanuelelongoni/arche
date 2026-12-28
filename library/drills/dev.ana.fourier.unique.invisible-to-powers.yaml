@@ -42,15 +42,15 @@ piles:
     notes:
     - ''
     - Is one of the weights negative somewhere?
-    - For this one needs the integral of the absolute value of the weight.
+    - Take an example for the second statement, and shift and shrink its values.
     - ''
     answer:
     - 0
     - 3
     explanation: Both weights have the total $1$, so constants are not changed, and both have the same average as $f$, since
       the factor of $e_0$ is $1$. The weight of $\sigma_5$ is never negative, so $\sigma_5f$ stays between the bounds of
-      $f$. The weight $D_5$ of $S_5$ has negative parts. If $f \ge 0$ is large only where $D_5(-t)$ is negative, then $S_5f(0)
-      < 0$. For example $h(x) = 2(1 - \cos6\pi x)^2 = 3 - 4\cos6\pi x + \cos12\pi x$ has values from $0$ to $8$, and $S_5h(0)
+      $f$. The weight $D_5$ of $S_5$ has negative parts. If $f \ge 0$ is not $0$, but is $0$ outside an interval on which $D_5$ is
+      negative, then $S_5f(0) < 0$. For example $h(x) = 2(1 - \cos6\pi x)^2 = 3 - 4\cos6\pi x + \cos12\pi x$ has values from $0$ to $8$, and $S_5h(0)
       = 3 - 4 = -1$. So $\frac h4 - 1$ has absolute values of at most $1$, and its sum $S_5$ has the value $-\frac54$ at
       $0$.
     lean:
@@ -62,8 +62,8 @@ piles:
   title: What is known then?
   show: 2
   place: after the sentence on pointing at a single place
-  note: '*Can you find every share?* If the data give all the shares, they give the function. If a share is missing, change
-    it, and for a real function its partner at $-n$ as well.'
+  note: '*Can you find every share?* If the data give all the shares, they give the function. If a share is missing, ask whether
+    the other data give it. If they do not, change it, and for a real function its partner at $-n$ as well.'
   items:
   - id: dev.ana.fourier.unique.invisible-to-powers/what-determines-f
     marks: {purpose: decide-what-is-known, capability: apply, about: [ana.fourier.unique], needs: [], world: a circle, load: 2,
@@ -85,7 +85,7 @@ piles:
     - 0
     - 3
     explanation: As $f$ is real, $\hat f(-n) = \overline{\hat f(n)}$, so the first data give all shares. In the last case
-      divide the share by $e_n(\frac13)$. If the share at $5$ is missing, one can add $\cos10\pi x$. And $f(x)$ and $f(x
+      divide the share by $e_n(\frac13)$. If the shares at $5$ and at $-5$ are both missing, one can add $\cos10\pi x$. And $f(x)$ and $f(x
       + \frac14)$ have shares of the same sizes, but they are different for $f(x) = \cos2\pi x$.
     lean:
       status: certified
@@ -128,7 +128,8 @@ piles:
     marks: {purpose: compute-a-mean-square, capability: apply, about: [ana.fourier.parseval], needs: [], world: the mean
         square, load: 2, belief: The mean square is the square of the sum of the coefficients.}
     form: numbers
-    question: A continuous function $f$ with period $1$ has the shares $\hat f(n) = 2^{-|n|}$ for all whole numbers $n$.
+    question: A continuous function $f$ with period $1$ has the shares $\hat f(n) = 2^{-|n|}$ for all whole numbers $n$, also the
+      negative ones.
       Find
     rows:
     - $\|f\|^2$
@@ -162,8 +163,8 @@ piles:
   title: How often must it cross?
   show: 1
   place: after the remark on the proof of the theorem
-  note: '*Find the slowest wave.* Look for the smallest frequency that occurs in the function at all. The theorem counts
-    from there, and on a circle the number of changes is even.'
+  note: '*Find the slowest wave.* Look for the least $|n|$ among the frequencies $n$ that occur in the function at all. The theorem
+    counts from there. And if the number of changes on a circle is finite, it is even.'
   items:
   - id: dev.ana.fourier.unique.invisible-to-powers/least-changes
     marks: {purpose: count-changes-of-sign, capability: apply, about: [ana.waves.sign-changes], needs: [], world: a circle,

@@ -7,7 +7,7 @@ checks: dev.ana.fourier.unique.invisible-to-powers/checks/
 mathematics: dev.ana.fourier.unique.invisible-to-powers/mathematics.yaml
 assumes: []
 raised: 2026-12-27
-mathematics-changed: no
+mathematics-changed: yes
 ---
 
 Somebody hides a continuous function $f$ on the half line $x \ge 0$. You may ask for the integral of $f(x)$, of $xf(x)$, of $x^2f(x)$, and so on, always from $0$ to infinity. For every power you get the answer $0$. Is $f = 0$?
@@ -32,7 +32,9 @@ $$4\int_0^\infty s^{4n + 3}e^{-ws}\,ds = \frac{4(4n + 3)!}{w^{4n + 4}} .$$
 Now $(1 - i)^2 = -2i$ and $(1 - i)^4 = -4$. So $w^{4n + 4} = (-4)^{n + 1}$ is a *real* number. The imaginary part is $0$, for every $n$.
 :::
 
-So infinitely many measurements can all miss a function. For the powers it happens on the half line. (On a closed and bounded interval it cannot happen.) What about the waves on a circle?
+So infinitely many measurements can all miss a function. For the powers it happens on the half line. [On a closed and bounded interval of a positive length it cannot happen.][^bounded] What about the waves on a circle?
+
+[^bounded]: Let $f$ be real and continuous there, and let all these integrals be $0$. There are [polynomials $p$ that are uniformly as close to $f$ as one likes](/atom/ana.integral.weierstrass). As $\int fp = 0$, we have $\int f^2 = \int f(f - p)$, and this is as small as one likes. So it is $0$, and $f = 0$.
 
 :::write guess line
 Let $f$ be continuous with $f(x + 1) = f(x)$, and let all shares $\hat f(n) = \int_0^1f(x)e^{-2\pi inx}\,dx$ be $0$. Must $f$ be $0$? What would a proof have to do?
@@ -77,7 +79,7 @@ There is an old remedy for sums that swing to and fro: [take the averages of the
 
 $$\sigma_Nf = \frac1N(S_0f + S_1f + \dots + S_{N - 1}f) .$$
 
-The wave $e_n$ occurs in $S_k$ if $k \ge |n|$. So it is in $N - |n|$ of these $N$ sums, and it gets the factor $1 - \frac{|n|}N$. The new weight is
+The wave $e_n$ occurs in $S_k$ if $k \ge |n|$. So for $|n| < N$ it is in $N - |n|$ of these $N$ sums, and otherwise in none. It gets the factor $1 - \frac{|n|}N$. The new weight is
 
 $$F_N = \sum_{|n| < N}\Bigl(1 - \frac{|n|}N\Bigr)e_n .$$
 
@@ -88,10 +90,10 @@ $$F_N(t) = \frac1N\,\bigl|1 + e_1(t) + \dots + e_{N - 1}(t)\bigr|^2 .$$
 +++ hint
 $|z|^2 = z\bar z$. Multiply out. How often does $e_n$ occur?
 +++
-The product of the sum with its conjugate is the sum of all $e_k\overline{e_l} = e_{k - l}$ with $k$ and $l$ from $0$ to $N - 1$. The difference $k - l$ is equal to $n$ for exactly $N - |n|$ pairs. So the right side is $\frac1N\sum_{|n| < N}(N - |n|)e_n = F_N$.
+The product of the sum with its conjugate is the sum of all $e_k\overline{e_l} = e_{k - l}$ with $k$ and $l$ from $0$ to $N - 1$. For $|n| < N$ the difference $k - l$ is equal to $n$ for exactly $N - |n|$ pairs, and for the other $n$ for none. So the right side is $\frac1N\sum_{|n| < N}(N - |n|)e_n = F_N$.
 :::
 
-A square is never negative! So $\sigma_Nf(x)$ is a true average of the values of $f$. It lies between the smallest and the largest value, if $f$ is real. And as $N$ grows, the weight crowds at $t = 0$. Indeed the sum in the square is a geometric one. For $t$ that is not a whole number
+A square is never negative! So $\sigma_Nf(x)$ is a true average of the values of $f$. It lies between the smallest and the largest value, if $f$ is real. And as $N$ grows, the weight crowds at $t = 0$. Indeed the sum in the square is a geometric one. For every real $t$ that is none of the numbers $0, \pm1, \pm2, \dots$
 
 $$\begin{aligned}\bigl|1 + e_1(t) + \dots + e_{N - 1}(t)\bigr| &= \Bigl|\frac{e_N(t) - 1}{e_1(t) - 1}\Bigr|\\&\le \frac2{2|\sin\pi t|} .\end{aligned}$$
 
@@ -106,14 +108,14 @@ Let $|f| \le M$ and $\varepsilon > 0$. Show that $|\sigma_Nf(x) - f(x)| \le 2\va
 +++ hint
 $f(x) = \int f(x)F_N(t)\,dt$, because the weights add up to $1$. Split the integral into $|t| \le \delta$ and the rest. [For every $\varepsilon$ one $\delta$ is good for all $x$.](/atom/ana.cont.uniform)
 +++
-Choose $\delta \le \frac12$ with $|f(x - t) - f(x)| \le \varepsilon$ for all $x$ and all $|t| \le \delta$. As $F_N \ge 0$,
+Choose $\delta \le \frac12$ with $|f(x - t) - f(x)| \le \varepsilon$ for all $x$ and all $|t| \le \delta$. (By the period it is enough to look at $x$ in $[0, 1]$. So take a $\delta$ that is good on the interval $[-1, 2]$ for the real and for the imaginary part of $f$, each with $\frac\varepsilon2$.) As $F_N \ge 0$,
 
 $$\begin{aligned}&|\sigma_Nf(x) - f(x)|\\&\qquad \le \int_{-1/2}^{1/2}|f(x - t) - f(x)|F_N(t)\,dt .\end{aligned}$$
 
 Over $|t| \le \delta$ this is at most $\varepsilon$, for the weights there add up to at most $1$. Over the rest the difference is at most $2M$ and the weight at most $\frac1{N\sin^2\pi\delta}$. Together we get at most $\varepsilon + \frac{2M}{N\sin^2\pi\delta}$. For large $N$ the second part is at most $\varepsilon$, and $N$ does not depend on $x$.
 :::
 
-Where did we use that the weight is not negative? In the first line. There we moved the absolute value inside, and $|F_N| = F_N$ still has the integral $1$. For $D_N$ the integral of the *absolute value* is larger, and it grows beyond all bounds with $N$.
+Where did we use that the weight is not negative? In the first line. There we moved the absolute value inside, and $|F_N| = F_N$ still has the integral $1$. For $D_N$ with $N \ge 1$ the integral of the *absolute value* is larger than $1$, and it grows beyond all bounds with $N$.
 
 ::live ana-fourier/averages
 
@@ -122,7 +124,7 @@ Where did we use that the weight is not negative? In the first line. There we mo
 ## Nobody hides
 
 :::atom ana.fourier.unique | The coefficients determine the function
-Let $f$ and $g$ be continuous and periodic, and let $\hat f(n) = \hat g(n)$ for all whole numbers $n$. Then $f = g$.
+Let $f$ and $g$ be continuous and periodic, and let $\hat f(n) = \hat g(n)$ for all whole numbers $n$, also the negative ones. Then $f = g$.
 :::
 
 :::pause
@@ -135,7 +137,7 @@ The averages $\sigma_Nf$ and $\sigma_Ng$ are made from the shares only. So they 
 Yes, $f$ must be $0$. A proof needs a way back from the shares to the function. The averages of the partial sums are such a way. That the partial sums themselves come back was not shown, and we do not need it.
 :::
 
-There is another proof, and it uses no formula for the way back. It is a [detector][^peaks]. Suppose that $h$ is real, continuous and not $0$, with all shares $0$. Then $h$ is perpendicular to *every* finite sum of waves. After a shift and perhaps a change of the sign $h(0) > 0$. So $h$ is positive on some interval $|x| \le \delta$. Now build a finite sum of waves that is huge near $0$ and small elsewhere. For this take
+There is another proof, and it uses no formula for the way back. It is a [detector][^peaks]. Suppose that $h$ is continuous and not $0$, with all shares $0$. The share of $\bar h$ at $n$ is the conjugate of the share of $h$ at $-n$. So the real and the imaginary part of $h$ have only shares $0$, too, and one of them is not $0$. Take this one: let $h$ be real. Then $h$ is perpendicular to *every* finite sum of waves. A shift only multiplies each share by a number. So after a shift and perhaps a change of the sign $h(0) > 0$. So $h$ is positive on some interval $|x| \le \delta$. Now build a finite sum of waves that is huge near $0$ and small elsewhere. For this take
 
 $$p(x) = 1 + \cos2\pi x - \cos2\pi\delta .$$
 
@@ -147,7 +149,7 @@ Let $\delta \le \frac14$. Where is $p \ge 1$? How large is $|p|$ elsewhere? Why 
 +++
 For $|x| \le \delta$ we have $\cos2\pi x \ge \cos2\pi\delta$, so $p \ge 1$. For the other $x$ with $|x| \le \frac12$ we have $p < 1$, and $p \ge -\cos2\pi\delta \ge -1$. A product of two waves is a wave, so all powers of $p$ are finite sums of waves.
 
-Now look at $\int hp^k$. Outside the interval it stays bounded for all $k$. On the interval nothing is negative. And near the middle $p$ is larger than some number $q > 1$, so there the integral grows like $q^k$. For large $k$ the sum is positive. But it should be $0$.
+Now look at $\int hp^k$. Outside the interval it stays bounded for all $k$. On the interval nothing is negative. And as $p(0) > 1$ and $h(0) > 0$, there are numbers $q > 1$, $c > 0$ and $\eta > 0$ with $p \ge q$ and $h \ge c$ for $|x| \le \eta$. So this part of the integral is at least $2\eta c\,q^k$, and it grows beyond all bounds. For large $k$ the sum is positive. But it should be $0$.
 :::
 
 Both proofs show that the waves can point at a single place. The first does it with the weight $F_N$, the second with $p^k$.
@@ -165,13 +167,15 @@ Let $f$ and $g$ be continuous and periodic. Then $\|f - S_Nf\| \to 0$ for $N \to
 
 $$\begin{aligned}\int_0^1|f(x)|^2\,dx &= \sum_n|\hat f(n)|^2,\\\int_0^1f(x)\overline{g(x)}\,dx &= \sum_n\hat f(n)\overline{\hat g(n)} ,\end{aligned}$$
 
-where $n$ runs through all whole numbers.
+where $n$ runs through all whole numbers, also the negative ones.
 :::
 
 :::pause
 Fejér's theorem is about the averages $\sigma_Nf$. Why does it follow that $\|f - S_Nf\| \to 0$?
 +++
 $\sigma_Nf$ is one of the sums with frequencies up to $N$, and $S_Nf$ is the best of them in the mean. So $\|f - S_Nf\| \le \|f - \sigma_Nf\|$. The right side is at most the greatest value of $|f - \sigma_Nf|$, and this tends to $0$. The first identity follows, because $\|f - S_Nf\|^2 = \|f\|^2 - \sum_{|n| \le N}|\hat f(n)|^2$.
+
+For the second one, $\sum_{|n| \le N}\hat f(n)\overline{\hat g(n)}$ is the integral of $S_Nf\,\bar g$. By the inequality of Cauchy and Schwarz it differs from the integral of $f\bar g$ by at most $\|f - S_Nf\| \cdot \|g\|$, and this tends to $0$. The sum of the sizes $|\hat f(n)||\hat g(n)|$ is finite, too, since $ab \le \frac12(a^2 + b^2)$.
 :::
 
 So a function and the list of its shares are two pictures of the same thing, with the same lengths and the same angles. For lists of numbers this is the theorem of Pythagoras, with infinitely many sides.
@@ -199,14 +203,14 @@ The mean square is $2\int_0^{1/2}x^2\,dx = \frac1{12}$. So $\frac1{12} = \frac1{
 
 ## Without slow waves
 
-The detector can do more. Let $f$ be real, and let it contain no slow waves: $\hat f(n) = 0$ for all $|n| \le N$. It need not be $0$ now. But it cannot be quiet either.
+The detector can do more. Let $f$ be real and continuous with period $1$, and let it contain no slow waves: $\hat f(n) = 0$ for all $|n| \le N$. It need not be $0$ now. But if it is not $0$, it cannot be quiet either.
 
 For $N = 0$ this is clear. The average is $0$, so $f$ is positive somewhere and negative somewhere. On a circle there are at least two changes of the sign.
 
 :::pause
-Let $\hat f(n) = 0$ for $n = 0, 1, -1$. Suppose that $f$ changes its sign only twice in a round. Find a contradiction. (Look for a sum $a + b\cos(2\pi x + \varphi)$ that has the same sign as $f$ everywhere.)
+Let $f$ be not $0$, but $\hat f(n) = 0$ for $n = 0, 1, -1$. Suppose that $f$ changes its sign only twice in a round. Find a contradiction. (Look for a sum $q(x) = a + b\cos(2\pi x + \varphi)$ for which $fq$ is nowhere negative, but not $0$ everywhere.)
 +++
-Then $f$ is nowhere negative on one arc and nowhere positive on the other. Take a cosine wave with its crest in the middle of the first arc, and move it up or down until it is $0$ at the two ends of the arc. This is a sum $q$ of the waves $e_{-1}$, $e_0$ and $e_1$, and $fq$ is nowhere negative. But $f$ is perpendicular to $q$, so the integral of $fq$ is $0$. Hence $fq = 0$ everywhere, and as $f$ is continuous, $f = 0$.
+Then $f$ is nowhere negative on one arc and nowhere positive on the other. Take a cosine wave with its crest in the middle of the first arc, and move it up or down until it is $0$ at the two ends of the arc. This is a sum $q$ of the waves $e_{-1}$, $e_0$ and $e_1$, and $fq$ is nowhere negative. But $f$ is perpendicular to $q$, so the integral of $fq$ is $0$. Hence $fq = 0$ everywhere. In a round $q$ is $0$ only at two points. So $f$ is $0$ at all others, and as it is continuous, $f = 0$. This is the contradiction.
 :::
 
 :::atom ana.waves.sign-changes | Without slow waves a function changes its sign often
@@ -225,10 +229,10 @@ The [proof](/atom/ana.waves.sign-changes.proof) goes in the same way. If there a
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - "All measurements are $0$, so the function is $0$" needs a proof. For the powers on the half line it is false.
-- The partial sums are averages with a weight that has negative parts. Their averages have the weight $\frac1N|1 + e_1 + \dots + e_{N - 1}|^2$, which is never negative and crowds at $0$.
+- For $N \ge 1$ the partial sum $S_Nf$ is an average with a weight that has negative parts. The averages of the partial sums have the weight $\frac1N|1 + e_1 + \dots + e_{N - 1}|^2$, which is never negative and crowds at $0$.
 - A positive weight with the total $1$ that crowds at a point gives back every continuous function.
 - So the shares determine a continuous function, and the squares of their sizes add up to the whole mean square.
-- To show that something is $0$, build a detector that has the same sign.
+- To show that a function is $0$, build a detector: the product of the two is nowhere negative, and if the function were not $0$, the product would be positive somewhere.
 :::
 
 The shares know everything about a continuous function. So they must also know how smooth it is. How does one see it? [What do the shares know about smoothness?](/read/dev.ana.fourier.smooth.same-waves-moved)
@@ -264,5 +268,5 @@ Which shares of $\rho$ are $0$?
 +++
 1. $z(1) = \int_0^1\rho(t)e_1(t)\,dt = \hat\rho(-1)$. So the path is closed exactly if $\hat\rho(-1) = 0$. As $\rho$ is real, this is the same as $\hat\rho(1) = 0$.
 2. Let $f = \rho - \hat\rho(0)$. This is real, continuous and not $0$, and its shares at $0$, $1$ and $-1$ are $0$. By the theorem with $N = 1$ there are four points with alternating signs. Changing the numbering, we may begin with a positive one.
-3. The radius of the circle that fits best at a point is $\frac{\rho(x)}{2\pi}$, because the direction turns by $2\pi$ while $x$ grows by $1$. Between $x_2$ and $x_4$ the function $\rho$ has a largest value. It is larger than the average, because of $x_3$, so it is not taken at the ends. In the same way there is a place between $x_4$ and $x_2 + 1$, and there are two places where $\rho$ is least. Where $\rho$ is greatest among the points nearby, the bending is least, and the other way round.
+3. The direction at the time $x$ is the angle $2\pi x$, and the length of the way grows with the speed $\rho(x)$. So for a unit of length the direction turns by $\frac{2\pi}{\rho(x)}$, and the radius of the circle that fits best is $\frac{\rho(x)}{2\pi}$. Between $x_2$ and $x_4$ the function $\rho$ has a largest value. It is larger than the average, because of $x_3$, so it is not taken at the ends. In the same way there is a place between $x_4$ and $x_2 + 1$, and there are two places where $\rho$ is least among the points nearby. Where $\rho$ is greatest among the points nearby, the bending is least, and the other way round.
 :::

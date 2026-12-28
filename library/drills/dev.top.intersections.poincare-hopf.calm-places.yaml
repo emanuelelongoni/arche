@@ -23,8 +23,10 @@ piles:
     - 2
     explanation: The first three are linear, with the determinants $1$, $-1$ and $1$. The last one is $z \mapsto z^2$ in the complex plane, and it doubles the angle.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopIntersectionsPoincareHopfCalmPlaces2/Indices.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopIntersectionsPoincareHopfCalmPlaces2.Indices.fourFields
+      scope: "For all four given maps the only zero is the origin. Computes rotations on all positive-radius circles."
   - id: dev.top.intersections.poincare-hopf.calm-places/six-zeros
     marks: {purpose: border-gives-the-sum, capability: apply, about: [top.intersections.rotation-sum], needs: [], world: plane, load: 2}
     form: numbers
@@ -36,8 +38,10 @@ piles:
     - 2
     explanation: The sum of the indices is $-2$. With $k$ zeros of index $1$ and $6 - k$ of index $-1$ we have $2k - 6 = -2$, so $k = 2$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopIntersectionsPoincareHopfCalmPlaces2/Disc.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopIntersectionsPoincareHopfCalmPlaces2.Disc.certificate
+      scope: "Arbitrary disc, all zeros interior. Derive the sum of local rotations by radial extension to the circumscribed square, then count the positive indices."
   - id: dev.top.intersections.poincare-hopf.calm-places/no-turn
     marks: {purpose: only-one-direction, capability: recognise, about: [top.intersections.rotation-sum], needs: [], world: plane, load: 1,
       belief: If the arrow does not turn along the border there is no zero inside.}
@@ -46,8 +50,10 @@ piles:
     answer: false
     explanation: The sum of the indices is $0$, but there can be a source and a pass, or a single zero with the index $0$, as for $(x^2 + y^2, 0)$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopIntersectionsPoincareHopfCalmPlaces2/Indices.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopIntersectionsPoincareHopfCalmPlaces2.Indices.noTurn
+      scope: "The east-pointing field with squared radial magnitude is continuous with exactly one zero of index zero and no net turn along the unit circle."
 - name: surfaces
   title: Which winds are possible
   show: 3
@@ -64,8 +70,10 @@ piles:
     - 2
     explanation: The indices have the sum $2$. So there are $6$ zeros with the index $1$, and $6 - 3 - 1 = 2$ of them are whirls.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopIntersectionsPoincareHopfCalmPlaces2/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopIntersectionsPoincareHopfCalmPlaces2.Counts.four
+      scope: "Using the sphere Euler characteristic 2 and standard local indices as inputs on a triangulation including the zeros, Poincaré–Hopf forces two whirls. Ordinary vertices contribute zero."
   - id: dev.top.intersections.poincare-hopf.calm-places/eight-triangles
     marks: {purpose: sum-from-the-net, capability: apply, about: [top.intersections.poincare-hopf], needs: [], world: surface, load: 2}
     form: numbers
@@ -76,14 +84,16 @@ piles:
     - -2
     explanation: There are $\frac{3 \cdot 8}2 = 12$ edges. So the sum is $2 - 12 + 8 = -2$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopIntersectionsPoincareHopfCalmPlaces2/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopIntersectionsPoincareHopfCalmPlaces2.Counts.eight
+      scope: "For the glued triangle model derive 12 edges and sum −2 for every small radius from the proved incidence and index theorems."
   - id: dev.top.intersections.poincare-hopf.calm-places/which-can-be-calm-free
     marks: {purpose: which-surfaces, capability: recognise, about: [top.intersections.poincare-hopf, top.intersections.false-field], needs: [], world: surface, load: 1,
-      belief: Only the tyre has a field without zeros.}
+      belief: Only the tyre can have the index zero everywhere.}
     form: choice
     many: true
-    question: On which of these closed surfaces is there a continuous tangent field without zeros? Mark all.
+    question: 'These closed surfaces are glued from triangles, and a tangent field on them may be zero only at corners. On which of them can the triangles and the field be chosen so that the index is $0$ at every corner? Mark all.'
     options:
     - the sphere
     - the tyre
@@ -92,8 +102,7 @@ piles:
     answer:
     - 1
     - 2
-    explanation: On the sphere the indices have the sum $2$, on the pretzel with two holes $-2$, so there each field has a zero. The tyre and the Klein bottle have the
-      number $0$, and both can be combed.
+    explanation: On the sphere the indices have the sum $2$, on the pretzel with two holes $-2$, so there some index is not $0$. The tyre and the Klein bottle can be glued from a square cut into flat triangles, and an arrow along the side that is glued without a flip fits together everywhere.
     lean:
       status: open
       scope: To be written.

@@ -22,8 +22,10 @@ piles:
     explanation: $(f \cup g)[v_0, v_1, v_2] = f[v_0, v_1]\, g[v_1, v_2] = 2 \cdot 4 = 8$. For the other product one needs
       $f[v_1, v_2] = f[v_0, v_2] - f[v_0, v_1] = -1$, so it is $3 \cdot (-1) = -3$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyCupWidthAndHeight2/Products.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyCupWidthAndHeight2.Products.triangle
+      scope: "Both ordered triangle evaluations from the given cocycle values over any commutative ring"
   - id: dev.top.cohomology.cup.width-and-height/totals
     marks: {purpose: total-is-determinant, capability: apply, about: [top.cohomology.torus], needs: [], world: torus, load: 2}
     form: numbers
@@ -38,8 +40,10 @@ piles:
     explanation: Squares are $0$ and $y \cup x = - x \cup y$. So the first total is $2 \cdot 3 - 1 \cdot 1 = 5$ and the second
       one is $1 \cdot 4 - 2 \cdot 2 = 0$. In the second product one factor is twice the other.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyCupWidthAndHeight2/Products.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyCupWidthAndHeight2.Products.totals
+      scope: "The two rational cup totals on any two-cycle with the stated normalization"
   - id: dev.top.cohomology.cup.width-and-height/what-keeps-the-class
     marks: {purpose: product-of-classes, capability: recognise, about: [top.cohomology.cup], needs: [], world: abstract, load: 2,
       belief: Any change of the tables changes the product.}
@@ -61,8 +65,10 @@ piles:
     explanation: The class of the product depends only on the classes of the factors, and not on the order of the vertices.
       Two minus signs cancel. If one exchanges the factors, the class changes its sign, and on the torus there are products that are not $0$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyCupWidthAndHeight2/Changes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyCupWidthAndHeight2.Changes.certificate
+      scope: "All five changes for rational degree-one products with exchange refuted by a nonzero torus product"
 - name: square
   title: Is there a product?
   show: 3
@@ -85,8 +91,10 @@ piles:
     explanation: On the sphere $H^1$ is $0$. On the second space each class of degree $1$ has a cocycle that is $0$ on the
       sphere, where all triangles are. For the last space $H^2$ with rational values is $0$, since it has no cycle of dimension $2$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyCupWidthAndHeight2/Spaces.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyCupWidthAndHeight2.Spaces.certificate
+      scope: "Four standard simplicial models for all directions and punctures. No triangulation invariance theorem. The puncture lemma covers all connected closed simplicial surfaces"
   - id: dev.top.cohomology.cup.width-and-height/which-rings
     marks: {purpose: squares-by-ring, capability: recognise, about: [top.cohomology.false-square, top.cohomology.cup], needs: [], world: abstract, load: 2,
       belief: The square of a class of degree one is always zero.}
@@ -106,8 +114,10 @@ piles:
       $f$ in whole numbers $f \cup f$ is the coboundary of $- \frac{f(f-1)}{2}$, taken on each edge in its direction. Modulo $2$ there is a
       class on the projective plane whose square is not $0$.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyCupWidthAndHeight2/Rings.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyCupWidthAndHeight2.Rings.certificate
+      scope: "All four universal square tests including the integral primitive and a projective plane counterexample modulo two"
   - id: dev.top.cohomology.cup.width-and-height/total-zero
     marks: {purpose: total-decides, capability: recognise, about: [top.cohomology.universal, top.cohomology.cup], needs: [], world: torus, load: 2}
     form: yesno
@@ -117,5 +127,7 @@ piles:
     explanation: The cycles of dimension $2$ are the multiples of the sum of all triangles. So $f \cup g$ vanishes on all
       cycles, and over a field such a cocycle is a coboundary.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopCohomologyCupWidthAndHeight2/Products.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopCohomologyCupWidthAndHeight2.Products.vanished
+      scope: "A rational cup product with zero total is a coboundary on any connected closed surface with a coherent signing"

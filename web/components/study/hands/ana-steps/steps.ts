@@ -60,13 +60,15 @@ export function orbit(method: number, h: number, n: number, far = 40): State[] {
 /** The nearest whole number, and the even one if two are equally near. */
 const whole = (x: number) => (Math.abs(x % 1) === 0.5 ? 2 * Math.round(x / 2) : Math.round(x));
 /** The swing in whole numbers: only the amounts that are added are rounded. */
+/** h is a multiple of 1/20. The product is formed in whole numbers, since 1.1 * 55 is not exactly 60.5 in the machine. */
+const amount = (h: number, x: number) => whole((Math.round(20 * h) * x) / 20);
 export const push = ([q, p]: State, h: number): State => {
-  const r = p + whole(-h * q);
-  return [q + whole(h * r), r];
+  const r = p - amount(h, q);
+  return [q + amount(h, r), r];
 };
 export const pull = ([q, p]: State, h: number): State => {
-  const o = q - whole(h * p);
-  return [o, p - whole(-h * o)];
+  const o = q - amount(h, p);
+  return [o, p + amount(h, o)];
 };
 /** The points until the start comes back, or as many as `most`. */
 export function cycle(from: State, h: number, most = 20000): { points: State[]; back: boolean } {

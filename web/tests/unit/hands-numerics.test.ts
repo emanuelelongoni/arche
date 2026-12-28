@@ -133,6 +133,7 @@ test("the swing: what each step does to the energy, and the whole numbers come b
     }
   }
   assert.equal(S.cycle([1000, 0], 0.1).points.length, 1068);
+  assert.deepEqual(S.push([-30, 22], 1.1), [30, 55]); // a tie, 60.5, goes to the even number 60
   assert.equal(S.orbit(2, 1, 6).length, 7);
 });
 

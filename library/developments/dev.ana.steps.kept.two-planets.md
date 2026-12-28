@@ -10,17 +10,19 @@ raised: 2026-12-27
 mathematics-changed: yes
 ---
 
-Two programs calculate the same planet on a long ellipse around the sun. Both ask for the force four hundred times in each turn. The first program uses a method of order $4$, the second one a method of order $2$.
+Two programs calculate the same planet on a long ellipse around the sun. In the time that the true planet needs for one turn, [both ask for the force four hundred times][^count]. The first program uses a method of order $4$, the second one a method of order $2$.
 
-The energy of the planet should not change. After one turn it is off by $0.0001$ in the first program, and by less than a tenth of this in the second. We let them run.
+The energy of the planet should not change. After the time of one turn it is off by $0.0001$ in the first program, and by less than a tenth of this in the second. We let them run.
 
-| turns | order $4$ | order $2$ |
+| true turns | order $4$ | order $2$ |
 |---|---|---|
 | $10$ | $0.0011$ | $0.0005$ |
 | $100$ | $0.011$ | $0.0009$ |
 | $1000$ | $0.11$ | $0.0009$ |
 
-The true energy is $-0.5$. After a thousand turns the first program has changed it by a fifth, always in the same direction. The second one is [as good as after a hundred turns][^measured].
+The true energy is $-0.5$. After a thousand turns the first program has changed it by a fifth. Its energy goes up and down a little, but in the long run it sinks and sinks. The second program is [as good as after a hundred turns][^measured].
+
+[^count]: The first one takes $100$ steps of the classical method with four questions, the second one $400$ steps of the method called leapfrog, which we shall meet below.
 
 [^measured]: These are results of one calculation, for an ellipse of eccentricity $0.6$. At no time in the thousand turns is the energy of the second program off by more than $0.00092$.
 
@@ -42,7 +44,7 @@ What does this step do to $q^2 + p^2$?
 $(q + hp)^2 + (p - hq)^2 = (1 + h^2)(q^2 + p^2)$, since the terms with $2hqp$ cancel.
 :::
 
-So a point other than $(0, 0)$ [moves outwards in every step][^spirals], whatever $h \ne 0$ is. With $h = \frac{1}{10}$ it is after a hundred turns, or $6283$ steps, more than $10^{13}$ times too far out. The implicit method, which takes both directions at the end of the step, divides by $1 + h^2$ in place of multiplying. With it the swing comes to rest.
+So a point other than $(0, 0)$ [moves outwards in every step][^spirals], whatever $h \ne 0$ is. With $h = \frac{1}{10}$ it is after $6283$ steps, the time of about a hundred true turns, more than $10^{13}$ times too far out. The implicit method, which takes both directions at the end of the step, divides by $1 + h^2$ in place of multiplying. With it the swing comes to rest.
 
 [^spirals]: ![spirals]
   The swing in three calculations: outwards, inwards, and round and round.
@@ -51,7 +53,7 @@ Now change one letter. First calculate the new speed, and then use *it* for the 
 
 $$p_1 = p - hq, \qquad q_1 = q + h\,p_1 .$$
 
-This costs nothing. It is still only of order $1$. But if $h$ is less than $2$, the points stay on a closed curve.
+This costs nothing. It is still only of order $1$. But if $0 < h < 2$, the points from any start other than $(0, 0)$ stay on a closed curve.
 
 :::pause
 Some of the calculated points for $h = 1$ from $(1, 0)$ are $(0, -1)$, $(-1, -1)$, $(-1, 0)$, $(0, 1)$, $(1, 1)$. For which number $c$ does $q^2 + p^2 + c\,qp$ have the same value at all of them?
@@ -64,7 +66,7 @@ Let $p_1 = p - hq$ and $q_1 = q + hp_1$. Then
 
 $$q_1^2 + p_1^2 - h\,q_1p_1 = q^2 + p^2 - h\,qp .$$
 
-For $0 < h < 2$ the calculated points stay for ever on an ellipse around $0$, and $q^2 + p^2$ stays between $\frac{2 - h}{2 + h}$ and $\frac{2 + h}{2 - h}$ times its first value.
+Let $0 < h < 2$. From a start other than $(0, 0)$ the calculated points stay for ever on an ellipse around $0$, and $q^2 + p^2$ stays between $\frac{2 - h}{2 + h}$ and $\frac{2 + h}{2 - h}$ times its first value.
 :::
 
 To check the identity, use $q_1 - hp_1 = q$ and $p_1 + hq = p$: the left side is $q_1(q_1 - hp_1) + p_1^2 = q_1q + p_1^2 = q^2 + p_1(hq + p_1) = q^2 + p_1p$, and this is the right side.
@@ -126,7 +128,9 @@ The second part is an old friend. In a bounded region there are only finitely ma
 
 [^cycle]: This is why [a permutation is made of cycles](/read/dev.grp.permutations.cycle-decomposition.eight-shuffles). For a step that is not a bijection a path may have a tail that leads into a cycle and is never seen again.
 
-Try it with the swing, with $h = \frac{1}{10}$ and all numbers rounded to whole ones. From $(1000, 0)$ the calculation is back at $(1000, 0)$ after $1068$ steps, which are $17$ turns. One can let it run for ten thousand steps, turn the time round, and arrive exactly at $(1000, 0)$ again. With Euler's method, with steps of $\frac{1}{100}$ and no rounding at all, a thousand steps forward and a thousand back lead from $(1, 0)$ to about $(1.105, 0)$.
+Try it with the swing, with $h = \frac{1}{10}$ and whole numbers. Only [the amounts that are added are rounded][^ties]. From $(1000, 0)$ the calculation is back at $(1000, 0)$ after $1068$ steps, which are $17$ turns. One can let it run for ten thousand steps, undo them one by one as in the pause, and arrive exactly at $(1000, 0)$ again. With Euler's method, with steps of $\frac{1}{100}$ and no rounding at all, a thousand steps forward and a thousand back lead from $(1, 0)$ to about $(1.105, 0)$.
+
+[^ties]: Each to the nearest whole number, and to the even one if two are equally near. With another rule for these cases the path can be another one. For every rule one can go back.
 
 ::live ana-steps/own-swing show=whole
 
@@ -138,18 +142,18 @@ The second program of the beginning used a step that looks the same from both en
 
 $$\begin{gathered} \tilde p = p + \tfrac h2b(q), \qquad q_1 = q + h\,a(\tilde p), \\ p_1 = \tilde p + \tfrac h2b(q_1) . \end{gathered}$$
 
-It is made of shears, so all we have said is true of it. And there is something new: the step with $-h$ [undoes the step with $h$][^palindrome]. The true motion has this property too. It has a surprising consequence for the error.
+It is made of shears, so all we have said is true of it. And there is something new: the step with $-h$ [undoes the step with $h$][^palindrome], if one calculates exactly. The true motion has this property too. It has a surprising consequence for the error.
 
-[^palindrome]: Read the three lines from the bottom to the top. Subtracting is adding with $-h$. In the push followed by a drift the order would be reversed.
+[^palindrome]: Read the three lines from the bottom to the top. Subtracting is adding with $-h$. In the push followed by a drift the order would be reversed. With rounded amounts this needs a rounding that treats $x$ and $-x$ alike.
 
 :::atom ana.steps.symmetric | A symmetric step has an even order
-Let a step $\Phi_h$ depend smoothly on $h$ and on the point, with $\Phi_0(x) = x$ and $\Phi_{-h}(\Phi_h(x)) = x$. Suppose that the solution of $y' = f(y)$ through $x$, taken after the time $h$, minus $\Phi_h(x)$ is $c(x)h^{p+1}$, up to terms of size $h^{p+2}$, uniformly near each point. Here $c$ is continuous and not $0$ everywhere, and $f$ is smooth. Then $p$ is even.
+Let a step $\Phi_h$ depend smoothly on $h$ and on the point, with $\Phi_0(x) = x$ and $\Phi_{-h}(\Phi_h(x)) = x$. Suppose that the solution of $y' = f(y)$ through $x$, taken after the time $h$, minus $\Phi_h(x)$ is $c(x)h^{p+1}$ with a whole number $p \ge 1$, up to terms of size $h^{p+2}$, uniformly near each point. Here $c$ is continuous and not $0$ everywhere, and $f$ is smooth. Then $p$ is even.
 :::
 
 :::pause
 Go forward with the true motion for the time $h$, and then back with the method. You arrive at $x + c\,h^{p+1}$, nearly. Why? And what does the formula say about a step of length $-h$?
 +++
-After the true motion one stands $c\,h^{p+1}$ away from the point where the method would be. From that point the method leads exactly back to $x$, and going back hardly changes a small difference. But the true motion back leads to $x$ itself. So for the step $-h$ the true motion minus the method is $-c\,h^{p+1}$, and by the formula it is $c\,(-h)^{p+1}$. The two agree only if $(-1)^{p+1} = -1$.
+Take a point $x$ with $c(x) \ne 0$. After the true motion one stands $c\,h^{p+1}$ away from the point where the method would be. From that point the method leads exactly back to $x$, and going back hardly changes a small difference, since a short step is close to standing still, and so is its derivative to the identity. But the true motion back leads to $x$ itself. So for the step $-h$ the true motion minus the method is $-c\,h^{p+1}$, and by the formula it is $c\,(-h)^{p+1}$. (The formula is used at the point that the true motion has reached. There $c$ is nearly the same, as it is continuous.) The two agree only if $(-1)^{p+1} = -1$.
 :::
 
 So a symmetric step that has the order $1$ at all has at least the order $2$. Leapfrog gets this without asking for the force more than once in each step, since the force at the end of a step is used again at the beginning of the next one.
@@ -178,7 +182,7 @@ The step is the shear $(q, p) \mapsto (q, p + hb(q))$ followed by $(q, p) \mapst
 $$\begin{pmatrix} 1 & 0 \\ hb'(q) & 1 \end{pmatrix} \quad\text{and}\quad \begin{pmatrix} 1 & ha'(p) \\ 0 & 1 \end{pmatrix},$$
 both with the determinant $1$. By the chain rule the derivative of the step is a product of two such matrices.
 
-If both old values are used, the step cannot be cut into two shears. The derivative is $\begin{pmatrix} 1 & ha'(p) \\ hb'(q) & 1 \end{pmatrix}$ with the determinant $1 - h^2a'(p)b'(q)$. For the swing this is $1 + h^2$.
+If both old values are used, the step is in general not made of two such shears. The derivative is $\begin{pmatrix} 1 & ha'(p) \\ hb'(q) & 1 \end{pmatrix}$ with the determinant $1 - h^2a'(p)b'(q)$. For the swing this is $1 + h^2$, and not $1$ if $h \ne 0$.
 :::
 
 ## What to take with you
@@ -187,7 +191,7 @@ If both old values are used, the step cannot be cut into two shears. The derivat
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - For a long time the size of an error matters less than whether it always has the same direction. Ask what the true motion keeps, and look for a step that keeps the same or something near it.
-- Add to one coordinate something that depends only on the others. This can always be undone, even if it is rounded.
+- Add to one coordinate something that depends only on the others. This can always be undone, even if the amount is rounded before it is added.
 - A symmetry can kill an error: what must be both even and odd is $0$.
 - A result that looks right for a thousand turns is an experiment and not a proof.
 :::

@@ -15,7 +15,7 @@ theorem certificate (r : ℝ) :
     · exact Eventually.of_forall fun n => mul_nonneg (log_nonneg (by simp; positivity)) (by positivity)
     · filter_upwards [eventually_gt_atTop 0] with n hn
       have hn' : 0 < (n:ℝ) := by positivity
-      have b := abs_sin_le_abs (2*π/n)
+      have b := abs_sin_le_abs (x := 2*π/n)
       have l := log_le_sub_one_of_pos (show 0 < 1+r^2*sin (2*π/n)^2 by positivity)
       calc
         _ ≤ r^2 * (2*π/n)^2 * ((n:ℝ)/2) := by
@@ -24,7 +24,9 @@ theorem certificate (r : ℝ) :
         _ ≤ _ := by field_simp; nlinarith [sq_nonneg (r*π)]
   have e := h.rexp
   rw [exp_zero] at e
-  exact e.congr (Eventually.of_forall fun _ => (rpow_def_of_pos (by positivity) _).symm)
+  apply e.congr
+  intro n
+  exact (rpow_def_of_pos (by positivity) _).symm
 
 end
 end Arche.Lessons.Astra.ClaimsDevAnaGridLaxWaveNobodyPutIn1.Limit

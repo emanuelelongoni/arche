@@ -209,7 +209,7 @@ Let $K$ and $L$ be ordered fields in which every set that is not empty and has a
 
 Why *exactly one*? The order cannot be cheated. A number $x \ne 0$ is positive exactly if it is a square, $x = z^2$, because *Border* gives roots. Whoever respects products takes squares to squares, and so positive numbers to positive ones. If sums are respected too, then so is the order, for $x < y$ says that $y - x$ is positive. The $1$ must go to the $1$, and then each fraction to itself. So the partner of $x$ has the same fractions below it as $x$, and there is no choice left.
 
-A thing is known by what it does, up to one matching that nobody has to choose. [Products are known in the same way][^product]. So it does not matter how the real numbers are made, if only somebody makes them. (That it can be done we take for granted.) What matters is that they keep the promise.
+A thing is known by what it does, up to one matching that nobody has to choose. [Products are known in the same way][^product]. So it does not matter how the real numbers are made, if only [somebody makes them](/atom/set.numbers.reals-work). What matters is that they keep the promise.
 
 [^product]: [The product of two objects](/read/dev.cat.products.comparison.known-by-arrows) is known by the arrows into it, and exactly one matching of any two products respects these arrows.
 

@@ -114,7 +114,7 @@ The real numbers are what we get if we do not accept such gaps. They are a syste
 
 [^field]: Such a system is called an *ordered field*. One can add, subtract, multiply, and divide by everything except $0$. Of any two different numbers one is the smaller. If $x < y$ and $y < z$, then $x < z$. And one may add the same number on both sides of $x < y$, or multiply both by the same positive number. The fractions are an ordered field too.
 
-That there is such a system we take for granted here. Let us see what the demand can do.
+[There is such a system](/atom/set.numbers.reals-work), and it can be made from the fractions. Let us see what the demand can do.
 
 First the paper. Let $S$ be the set of all real numbers $x > 0$ with $x^2 < 2$. It contains $1$. And $2$ is an upper bound, because $x > 2$ gives $x^2 > 4$. So there is $s = \sup S$, and $s \ge 1$. What is $s^2$?
 

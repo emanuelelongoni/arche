@@ -54,7 +54,7 @@ export default function Moves() {
             label="The row or column that you take"
           />
           {others.map((j) => (
-            <div key={j} className="hands__acts" role="group" aria-label={`${LINES[kind]} ${j + 1}`}>
+            <div key={j} className="hands__acts mg-do" role="group" aria-label={`${LINES[kind]} ${j + 1}`}>
               <span className="lab">
                 {LINES[kind]} {j + 1}:
               </span>

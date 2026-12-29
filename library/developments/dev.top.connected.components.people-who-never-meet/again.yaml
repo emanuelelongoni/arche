@@ -1,0 +1,20 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Two ways to cut a space into pieces
+  ask: What are the two kinds of pieces, and how do they lie to each other?
+  say: The component of a point is the largest connected part that contains it. The path component consists of all points
+    that a path reaches from it. A path component is connected, so it lies in one component. A component may consist of several
+    path components.
+- part: Painting the pieces
+  ask: Is a function continuous if it is constant on each piece?
+  say: Not always. In the space of $0$ and all $\frac1n$ the pieces are single points, and a function that is $1$ at $0$ and
+    $0$ elsewhere is not continuous. It is always true if every piece is open.
+- part: If one can walk near every point
+  ask: Every point has a path connected neighbourhood. Why are the pieces open, and why does one reach every point of a component?
+  say: Fix a point and call good what can be reached from it. Near a good point all are good, and near a bad point all are
+    bad. So the reachable points form an open set and the others too. A component is connected, so if it contains a good point,
+    all its points are good.
+- part: The count, with proofs
+  ask: How does one count the pieces of the space of arrangements of three people on a line?
+  say: The signs of the three differences divide the space into open parts, and only six patterns of signs occur. Within one
+    pattern everybody walks straight to the new place, and nobody meets anybody. So each part is path connected, and there
+    are six pieces.

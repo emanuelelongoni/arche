@@ -1,0 +1,164 @@
+owner: ring.climb.primes-below
+piles:
+- name: lists
+  title: Which lists will do?
+  show: 2
+  note: '*Two tests.* Each prime ideal contains $I$, and the product lies in $I$.'
+  items:
+  - id: ring.climb.primes-below/valid-lists
+    marks:
+      purpose: is-it-a-valid-list
+      capability: recognise
+      about:
+      - ring.climb.primes-below
+      needs: []
+      world: polynomials
+      load: 2
+      belief: The minimal prime ideals, each once, always do.
+    form: choice
+    many: true
+    question: Let $I = (x^2y)$ in $K[x, y]$. Which lists consist of prime ideals over $I$ whose product lies in $I$?
+    options:
+    - $(x), (y)$
+    - $(x), (x), (y)$
+    - $(x), (y), (x), (y)$
+    - $(x^2), (y)$
+    notes:
+    - The product is $(xy)$, and $xy$ is no multiple of $x^2y$.
+    - ''
+    - ''
+    - $(x^2)$ is not prime.
+    answer:
+    - 1
+    - 2
+    explanation: The product must be divisible by $x^2y$. The minimal prime ideals $(x)$ and $(y)$ must appear, and $(x)$
+      alone gives one factor $x$ only.
+    lean:
+      scope: To be written.
+      status: open
+  - id: ring.climb.primes-below/count-minimal
+    marks:
+      purpose: count-the-minimal-primes
+      capability: apply
+      about:
+      - ring.climb.primes-below
+      needs: []
+      world: several
+      load: 2
+      belief: Each generator gives one minimal prime ideal.
+    form: numbers
+    question: How many prime ideals are minimal over this ideal?
+    rows:
+    - $(360)$ in $\mathbb{Z}$
+    - $(xy, zw)$ in $\mathbb{Q}[x, y, z, w]$
+    - $(x^2, xy)$ in $\mathbb{Q}[x, y]$
+    answer:
+    - 3
+    - 4
+    - 1
+    explanation: $360 = 2^3 \cdot 3^2 \cdot 5$. For $(xy, zw)$ one factor of each product must lie in the prime ideal, which
+      gives $(x, z)$, $(x, w)$, $(y, z)$ and $(y, w)$. For $(x^2, xy)$ only $(x)$ is minimal.
+    lean:
+      scope: To be written.
+      status: open
+- name: use
+  title: One exponent
+  show: 1
+  note: '*Multiply the prime ideals.* How often each one appears in the list gives the exponent.'
+  items:
+  - id: ring.climb.primes-below/exponent-from-list
+    marks:
+      purpose: one-exponent-for-all
+      capability: apply
+      about:
+      - ring.climb.primes-below
+      needs: []
+      world: any commutative
+      load: 3
+      belief: If each element of an ideal has a power zero, a power of the ideal is zero in every ring.
+    form: choice
+    question: In a commutative ring each element of the ideal $N$ has some power that is $0$. When does it follow that $N^n
+      = 0$ for some $n$?
+    options:
+    - If the ring is Noetherian.
+    - Always.
+    - Never, if $N \ne 0$.
+    notes:
+    - ''
+    - The exponents may grow without a bound.
+    - In $\mathbb{Z}/8$ take the multiples of $2$.
+    answer: 0
+    explanation: In a Noetherian ring the theorem gives $n$. Without it, adjoin $x_1, x_2, \dots$ to a field with $x_k^k =
+      0$ for each $k$. Then $x_k^{k-1} \ne 0$, so no $n$ will do.
+    lean:
+      scope: To be written.
+      status: open
+- name: which-proof
+  title: Which proof shows more?
+  show: 1
+  note: '*Ask what must be known in advance.* The tree needs a way to cut, the exception does not.'
+  items:
+  - id: ring.climb.primes-below/to-find-a-list
+    marks:
+      purpose: compare-proofs
+      capability: explain
+      about:
+      - ring.climb.primes-below
+      - ring.climb.primes-below.proof
+      needs: []
+      world: any Noetherian
+      load: 3
+      belief: A shorter proof gives a better method.
+    form: choice
+    question: For some ring you have a method that decides if an ideal is prime, and that finds $a$ and $b$ if it is not.
+      Which proof tells you how to get a list for $I$?
+    options:
+    - The tree of cuts.
+    - The largest exception.
+    - Both in the same way.
+    notes:
+    - ''
+    - It supposes that there is an ideal without a list and refutes this.
+    - Only one of them says what to do with $I$.
+    answer: 0
+    explanation: Follow the tree of cuts. Every branch ends, so all of it ends. The other proof begins with a largest ideal
+      without a list, and there is none.
+    lean:
+      scope: To be written.
+      status: open
+- name: words
+  title: Exactly what is claimed
+  show: 1
+  note: '*Contained or equal.* The product lies in $I$. It need not be $I$.'
+  items:
+  - id: ring.climb.primes-below/what-is-claimed
+    marks:
+      purpose: exact-statement
+      capability: state
+      about:
+      - ring.climb.primes-below
+      needs: []
+      world: any Noetherian
+      load: 2
+      belief: Every ideal is a product of prime ideals.
+    form: choice
+    many: true
+    question: Which statements hold for every ideal $I$ of a commutative Noetherian ring?
+    options:
+    - $I$ is a product of prime ideals.
+    - $I$ contains a product of prime ideals that contain $I$.
+    - Only finitely many prime ideals contain $I$.
+    - Only finitely many prime ideals are minimal over $I$.
+    notes:
+    - Not $(4, X)$ in $\mathbb{Z}[X]$.
+    - ''
+    - Take $I = 0$ in $\mathbb{Z}$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: For $(4, X)$ in $\mathbb{Z}[X]$ the only prime ideal over it is $(2, X)$. Its square lies in $(4, X)$ and
+      is smaller. The first statement fails there.
+    lean:
+      scope: To be written.
+      status: open

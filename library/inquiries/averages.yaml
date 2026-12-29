@@ -1,0 +1,52 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: own-dust
+  title: Weigh your own dust
+  question: |-
+    Take the interval $[0, 1]$ and choose numbers $a_1, a_2, \dots$ between $0$ and $1$. In round $n$ remove from the middle of each piece the part $a_n$ of its length.
+
+    1. When does something of positive length remain? Find a condition on the numbers $a_n$ and prove it.
+    2. Let something of positive length remain. For almost every grain the part of dust in small intervals around it tends to $1$. How fast? Choose the numbers $a_n$ such that it is very slow, and make precise what you mean by this.
+    3. Which grains see something else? Find one grain at which the part of dust has no limit, or prove that there is none.
+    4. Let nothing of positive length remain. Define a staircase that grows only on the dust. At which points has it an infinite slope? Is there one in each piece?
+    5. Can two copies of a dust of length $0$, moved by all possible distances, fill an interval with their differences? Try the one with $a_n = \frac13$.
+  good:
+    - "The condition in the first part is an equivalence, and both directions are proved."
+    - "The speed in the second part is a statement about almost every grain, and not about one."
+    - "In the third part the grain is described by its left and right turns."
+    - "In the last part the answer is compared with the theorem on differences of sets of positive length, and it is said what this theorem does not say."
+  why: |-
+    *Sets and averages.* The theorem says what happens at almost every point. Here you see what is left to the exceptions, and how slowly the rule may work.
+- id: how-many-throws
+  title: How many throws are enough?
+  question: |-
+    One of two coins is thrown again and again. The fair one shows heads with the chance $\frac12$, the bent one with a known chance $p$. You may stop when you like, and then you must say which coin it is.
+
+    1. You stop as soon as the ratio $L_n$ is above a number $A$ or below $\frac1A$. Why do you stop at some time, with the chance $1$?
+    2. Show that you are wrong with the chance of at most $\frac1A$. The average of $L_n$ over all lists of the fair coin is $1$. What does this give?
+    3. About how many throws does it take? Find the average change of $\ln L_n$ in one throw, for each of the coins, and test your answer with real throws or with a computer.
+    4. Compare it with a plan in which the number of throws is fixed before. Which plan needs fewer throws, if both are wrong equally often?
+    5. Somebody tests a new drug and stops the study as soon as the result looks good. What does your calculation say about this, and what does it not say?
+  good:
+    - "The bound in the second part is proved, and it uses only the average of the ratio."
+    - "The estimate of the number of throws is written as a formula in $p$ and $A$, with the assumption under which it is only approximate."
+    - "The comparison uses the same chance of an error for both plans."
+    - "In the last part it is said which rule for stopping is allowed, and what must be known beforehand."
+  why: |-
+    *Measure and decisions.* The weight that disappears in the limit is exactly what makes one certain. The question is how fast.
+- id: fair-maps
+  title: A map that is fair to areas
+  question: |-
+    A map of the earth shows a sphere on a flat sheet. No such map shows all lengths in the right ratio. But one can show all areas in the right ratio.
+
+    1. Project the sphere from its axis horizontally onto a cylinder around it, and unroll the cylinder. Calculate the factor for the area. Which old theorem do you find?
+    2. Draw circles of latitude at equal distances from the pole, or not at equal distances, on a flat disc. How must one choose their radii, so that all areas are right?
+    3. In the map that one often sees angles are right. Calculate its factor for areas. By how much does it make Greenland too large, compared with a country at the equator?
+    4. Show that a map cannot be right for angles and for areas at once. Which theorem do you need, and where does it enter?
+    5. Choose a thousand random points, evenly on the sphere. How do you do this with two even choices in $[0, 1]$? Test it by counting.
+  good:
+    - "The factors are derived from a small box, and checked at one place by the total area."
+    - "In the third part it is said from which latitudes the number comes."
+    - "The fourth part separates what is shown near one point from what is shown for a whole region."
+    - "The count in the last part is compared with what one expects, with a word on how far it may differ."
+  why: |-
+    *Analysis and geography.* The determinant decides what a map may promise.

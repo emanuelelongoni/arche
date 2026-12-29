@@ -46,7 +46,7 @@ If $S\subseteq E$ are finite fields, $E$ is a vector space over $S$. If $S$ has 
 
 The second reason says more. If a field with $p^d$ elements lies in one with $p^n$ elements, then $p^n=(p^d)^k$, so $n=dk$. So *$d$ must divide $n$*. In a field with $64=2^6$ elements only $2$, $4$, $8$ and $64$ come into question. A field with $16$ elements cannot lie there. This explains why $x^{16}=x$ cannot have $16$ solutions: by the reasoning of [the last reading][^field] they would form a field.
 
-[^field]: The solutions of $x^{p^m}=x$ in a field with $p\cdot1=0$ form a field. [Is there a field with $8$ elements?](/read/dev.fld.power.one-field.eight-elements)
+[^field]: The solutions of $x^{p^m}=x$ in a field with $p\cdot1=0$ form a field. [Is there a field with $8$ elements, and is there only one?](/read/dev.fld.power.one-field.eight-elements)
 
 It does not explain why there are $4$ solutions. And we do not know yet whether each divisor $d$ really occurs, and how often.
 

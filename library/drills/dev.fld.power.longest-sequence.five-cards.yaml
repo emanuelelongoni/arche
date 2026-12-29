@@ -25,7 +25,9 @@ piles:
     answer:
     - 8
     - 8
-    explanation: $0,1,1,2,0,2,2,1$ and then $0,1$ again. So the period is $8=3^2-1$. These are the numbers of Fibonacci modulo $3$.
+    explanation: $0,1,1,2,0,2,2,1$ and then $0,1$ again. So the period is $8=3^2-1$. These are the numbers of Fibonacci modulo $3$. The term $0$ returns
+      after $4$ steps, and it is tempting to stop there. But then the next term is $2$ and not $1$. Only a pair of neighbours decides how the sequence goes
+      on.
     lean:
       status: open
   - id: dev.fld.power.longest-sequence.five-cards/oldest-term-missing
@@ -162,6 +164,7 @@ piles:
     - 1
     - 1
     - 1
-    explanation: The sixth is $u_2+u_0=0+1=1$, the seventh $u_3+u_1=0+1=1$, the eighth $u_4+u_2=1+0=1$.
+    explanation: 'The sixth is $u_2+u_0=0+1=1$, the seventh $u_3+u_1=0+1=1$, the eighth $u_4+u_2=1+0=1$. It is tempting to use only the five given colours
+      each time. But the window moves on: for the ninth card one also needs the sixth.'
     lean:
       status: open

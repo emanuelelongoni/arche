@@ -48,7 +48,7 @@ To find out we have to talk about *all* loops at once.
 
 Let $p$ be a covering from $E$ to $X$, and $x$ a point below. A loop $\gamma$ at $x$ [can be lifted](/read/dev.top.coverings.homotopy-lifting.ant-and-shadow) from each point $e$ over $x$. The lift ends over $x$ again, *but perhaps at another point*. Write $e \cdot \gamma$ for this end. If $\gamma$ is deformed with fixed ends, the end above does not change. So it depends only on the class $[\gamma]$.
 
-If one runs first through $\gamma$ and then through $\delta$, one gets first to $e \cdot \gamma$, and from there to $(e \cdot \gamma) \cdot \delta$. We read products of loops from left to right. *So loops act from the right.*
+If one runs first through $\gamma$ and then through $\delta$, one gets first to $e \cdot \gamma$, and from there to $(e \cdot \gamma) \cdot \delta$. We read products of loops from left to right. *So loops act from the right.* This action is called the *monodromy* of the covering.
 
 You have seen this [with three roots and two nails](/read/dev.top.turns.two-nails.picture-on-two-nails): the solutions of $z^3 - 3z = w$ are the points over $w$, and each of the two loops exchanges two of them.
 
@@ -120,7 +120,7 @@ Let $Y$ be path connected and locally path connected, and let $f$ be a continuou
 :::
 
 :::recall guess
-This was your guess. Did you ask about one walk, or about all loops?
+The product has a root, for every cut that joins $-2$ and $2$ and leaves the plane in one piece. Did you ask about one walk, or about all loops? For the answer one needs all of them, and here they are easy to survey.
 :::
 
 ::drills choose-a-root

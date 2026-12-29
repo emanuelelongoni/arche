@@ -128,6 +128,65 @@ piles:
     lean:
       scope: To be written.
       status: open
+  - id: dev.grp.solvable.rounds.four-books/rounds-of-a-product
+    marks:
+      purpose: derived-length-of-a-product
+      capability: apply
+      about:
+      - grp.solvable.closure-properties
+      needs: []
+      world: products
+      load: 2
+      belief: In a product the numbers of rounds add up.
+    form: numbers
+    question: How many rounds are always enough in the product? Give the smallest number.
+    rows:
+    - $S_4 \times S_3$
+    - $A_4 \times C_5$
+    - $S_3 \times S_3$
+    answer:
+    - 3
+    - 2
+    - 2
+    explanation: In a product one plays in both places at the same time. So one waits for the slower one, and the larger number
+      counts. $S_4$ needs $3$ rounds, $S_3$ and $A_4$ need $2$, and a commutative group needs $1$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.rounds.four-books/inside-a-subgroup
+    marks:
+      purpose: derived-series-of-a-subgroup
+      capability: explain
+      about:
+      - grp.solvable.closure-properties
+      needs: []
+      world: any group
+      load: 3
+      belief: The derived subgroup of a part is the part of the derived subgroup.
+    form: choice
+    many: true
+    question: $U$ is a subgroup of $G$. After three rounds of commutators one is always at $e$ in $G$, but not always after
+      two. What is true for every such $U$?
+    options:
+    - $U' \subseteq G'$
+    - Three rounds are enough in $U$.
+    - If $U \ne G$, two rounds are enough in $U$.
+    - $U' = U \cap G'$
+    notes:
+    - ''
+    - ''
+    - Take $S_4$ in $S_4 \times C_2$.
+    - Take $\{e, (1\,2\,3), (1\,3\,2)\}$ in $S_4$.
+    answer:
+    - 0
+    - 1
+    explanation: 'Commutators of elements of $U$ are commutators of elements of $G$. So $U'' \subseteq G''$, and in the same
+      way in each round. Three rounds are enough for $U$. A smaller group may need just as many: $S_4$ lies in $S_4 \times
+      C_2$. And $U''$ can be smaller than $U \cap G''$. For $U = \{e, (1\,2\,3), (1\,3\,2)\}$ in $S_4$ the first is $\{e\}$.
+      The second is $U$, since $U$ lies in $S_4'' = A_4$.'
+    lean:
+      scope: To be written.
+      status: open
 - name: five
   title: Two free places
   show: 1

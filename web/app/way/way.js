@@ -1,6 +1,9 @@
 // The way to a goal, and its picture. Nothing here touches the page.
 const Way = {};
 {
+  // A synthesis follows the relevant branches when both are in the path.
+  // Choosing it alone does not enrol the reader in every one of them.
+  Way.before = (r) => r.after ? r.n.concat(r.after) : r.n;
   /** The readings that some stand on, themselves included. */
   Way.below = (R, from) => {
     const out = new Set();
@@ -24,11 +27,13 @@ const Way = {};
       for (const q of new Set([...left].map((i) => R[i].q))) {
         const row = [],
           has = new Set(done),
-          own = [...left].filter((i) => R[i].q === q).sort((a, b) => a - b);
+          // Entries are materialised on demand. Their catalogue order is
+          // stable even when other paths were previewed earlier.
+          own = [...left].filter((i) => R[i].q === q).sort((a, b) => (R[a].entry ?? a) - (R[b].entry ?? b));
         for (let more = true; more;) {
           more = false;
           for (const i of own)
-            if (!has.has(i) && R[i].n.every((j) => has.has(j) || !want.has(j))) {
+            if (!has.has(i) && Way.before(R[i]).every((j) => has.has(j) || !want.has(j))) {
               has.add(i);
               row.push(i);
               more = true;
@@ -75,7 +80,7 @@ const Way = {};
     S.forEach((s, k) => s.read.forEach((i) => at.set(i, k)));
     const up = S.map(
       (s, k) =>
-        new Set([...s.read.flatMap((i) => R[i].n.map((j) => at.get(j))), ...(s.on ?? [])].filter((x) => x !== undefined && x !== k)),
+        new Set([...s.read.flatMap((i) => Way.before(R[i]).map((j) => at.get(j))), ...(s.on ?? [])].filter((x) => x !== undefined && x !== k)),
     );
     const all = [];
     S.forEach((_, k) => {

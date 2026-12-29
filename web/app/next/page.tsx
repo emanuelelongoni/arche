@@ -13,7 +13,7 @@ export default function NextPage() {
       <main className="page page--desk">
         <h1 className="t-h1">What next?</h1>
         <ContinueJourney>
-          <p><a href="/way">Find your way</a> · <a href="/way#journey">Your journey</a></p>
+          <p><a href="/way">Find your way</a></p>
           <Next />
         </ContinueJourney>
         <p className="quiet">

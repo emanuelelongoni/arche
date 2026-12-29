@@ -1,18 +1,22 @@
 // Build from the release tree. A planned reading with no page cannot be a step.
 import { plan } from "../../lib/inquiries";
+import { subjectNames } from "../../lib/treatises";
 import { courses } from "../../lib/placed";
 import { familyIds, home, incoming, loadAtom, ROOT } from "../../lib/repo";
+import { courseFor, listed } from "../../lib/subjectKeys";
 import { familyTitle, subjectOf } from "../../lib/subjects";
 import { plainTitle, plainText, inline } from "../../lib/render";
 import fields from "./themes.json";
 import { plant } from "./grove.js";
 import { Land } from "./land.js";
+import { worksOf } from "./works.js";
 
 export function catalogue() {
   const subjects = [],
     chapters = [],
     readings = [],
     raw = [];
+  const written = new Set(subjectNames());
   for (const tree of plan().trees) {
     const t = subjects.length,
       start = readings.length;
@@ -51,7 +55,7 @@ export function catalogue() {
           });
         }
       }
-    subjects.push({ id: tree.id, title: tree.title, n: readings.length - start });
+    subjects.push({ id: tree.id, title: tree.title, written: written.has(tree.id), n: readings.length - start });
   }
   const at = new Map(readings.map((r, i) => [r.id, i])),
     shown = new Map();
@@ -91,7 +95,7 @@ export function catalogue() {
     for (const id of catalog.get(name)) {
       const a = loadAtom(id);
       if (!["definition", "statement", "object", "construction", "technique", "representation"].includes(a.kind)) continue;
-      entries.push([id, plainTitle(id), a.kind, subjects[t]?.title ?? "Techniques", +shown.has(id), [], [], f, []]);
+      entries.push([id, plainTitle(id), a.kind, subjects[t]?.title ?? (t === -1 ? "Techniques" : familyTitle(name)), +shown.has(id), [], [], f, []]);
     }
     return [f];
   }
@@ -102,25 +106,6 @@ export function catalogue() {
   }
   // Catalogue families can arrive before a chapter is written. Use the subject
   // of the cluster, not the first family that happens to share a prefix.
-  const subjectsByKey = {
-    grp: "groups",
-    ring: "rings",
-    mod: "rings",
-    fld: "fields",
-    lin: "linear",
-    nt: "numbers",
-    comb: "combinatorics",
-    ana: "analysis",
-    prob: "probability",
-    geo: "geometry",
-    top: "topology",
-    phys: "physics",
-    alg: "algebra",
-    cat: "categories",
-    logic: "logic",
-    set: "logic",
-    chem: "chemistry",
-  };
   const further = new Map();
   for (const name of catalog.keys()) {
     if (byFamily.has(name)) continue;
@@ -129,9 +114,14 @@ export function catalogue() {
       continue;
     }
     const key = subjectOf(catalog.get(name)[0]).key;
-    const id = subjectsByKey[key] ?? "other";
+    // A withdrawn family keeps its entry numbers for existing bookmarks.
+    if (!listed(key)) {
+      file(name, null);
+      continue;
+    }
+    const id = courseFor.get(key) ?? "other";
     let t = subjects.findIndex((x) => x.id === id);
-    if (t < 0) t = subjects.push({ id, title: id === "chemistry" ? "Chemistry" : "Other subjects", n: 0 }) - 1;
+    if (t < 0) t = subjects.push({ id, title: "Other subjects", n: 0 }) - 1;
     if (!further.has(t)) further.set(t, []);
     further.get(t).push(...file(name, t));
   }
@@ -163,8 +153,9 @@ export function catalogue() {
     e[5] = [...on];
   }
   const data = { subjects, readings, inquiries: chapters, ideas, entries, families, themes, lands: {} };
+  Object.assign(data, worksOf(data));
   const grove = plant(data);
-  if (grove.where.size !== entries.length + readings.length) throw Error("Missing leaves in the library");
+  if (grove.where.size !== entries.filter((e) => families[e[7]][1] !== null && families[e[7]][1] >= 0).length + readings.length) throw Error("Missing leaves in the library");
   for (const wide of [0.62, 1.2, 1.75]) data.lands[wide] = Land.make(data, grove.list, wide);
   return data;
 }

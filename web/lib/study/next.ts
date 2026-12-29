@@ -122,6 +122,8 @@ export interface Said {
   goal: string | null;
   /** Which primary goal came from Find your way, if any. */
   journey?: string | null;
+  /** Named places added from search outside the course catalogue, e.g. a particular proof. */
+  places?: Record<string, { title: string; kind: string }>;
   /** Goals beside it that they study at the same time: see goals.ts. */
   also?: string[];
   /** Those of their goals that rest for now. */

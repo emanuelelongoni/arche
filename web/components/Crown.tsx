@@ -7,7 +7,7 @@ import { moved } from "../data/garden.json";
 import { CrownEngine } from "../lib/crown/engine";
 import { DISTANCES, LISTS, nameOf, samePick, tiesOf, type CrownIn, type Distance, type List, type PageIn, type Pick } from "../lib/crown/types";
 import { Header } from "./Mark";
-import { BAR, BAR_BENEATH, ViewBar } from "./views/ViewBar";
+import { ViewBar, viewTop } from "./views/ViewBar";
 
 const LEVEL_NAMES: Record<List | Distance, string> = { atlas: "Atlas", arcs: "Arcs", treatises: "Treatises", subjects: "Subjects", inquiries: "Inquiries", readings: "Readings" };
 const NARROW = "(max-width: 720px)";
@@ -238,10 +238,9 @@ export function Crown({ data, children }: { data: CrownIn; children: ReactNode }
 
 /** What covers the crown at its edges. */
 function insets(open: boolean) {
-  // The bar with the views has a line of its own there (viewbar.css).
-  const bar = window.matchMedia(BAR_BENEATH).matches ? BAR : 0;
-  if (window.matchMedia(NARROW).matches) return { left: 6, right: 6, top: 60 + bar, bottom: open ? Math.round(window.innerHeight * 0.46) : 70 };
-  return { left: open ? 416 : 24, right: 24, top: 64 + bar, bottom: 68 };
+  const top = viewTop();
+  if (window.matchMedia(NARROW).matches) return { left: 6, right: 6, top, bottom: open ? Math.round(window.innerHeight * 0.46) : 70 };
+  return { left: open ? 416 : 24, right: 24, top, bottom: 68 };
 }
 
 interface SaidProps {

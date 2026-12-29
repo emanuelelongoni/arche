@@ -14,13 +14,13 @@ Opened on 29 December 2026. The papers of Ringel, Mnëv, Richter-Gebert, Douady 
 | The crossing from Brouwer's theorem | Maehara, [The Jordan curve theorem via the Brouwer fixed point theorem](https://webhomes.maths.ed.ac.uk/~v1ranick/jordan/maehara.pdf), American Mathematical Monthly 91, 1984, Lemma 2 |
 | Chains can be straightened | Connelly, Demaine and Rote, Discrete and Computational Geometry 30, 2003. The page of the journal did not open; the sentence follows the summary in the paper on trees |
 | Trees that cannot be brought into each other, exponentially many pieces | Biedl and others, [Locked and unlocked polygonal chains and trees](https://arxiv.org/abs/cs/9910024), abstract |
-| Four sticks as a circuit or two | Mauroy, Taslakian, Langerman and Jungers, [The four bars problem](https://arxiv.org/abs/1512.09177), opening pages. The name of Grashof is from general knowledge |
+| Four sticks as a circuit or two | Mauroy, Taslakian, Langerman and Jungers, [The four bars problem](https://arxiv.org/abs/1512.09177), opening pages. It supports the condition. The name of Franz Grashof and the remark on the crank of a pump are from general knowledge |
 | The Mandelbrot set is in one piece (Douady, Hubbard) | [Mandelbrot set](https://en.wikipedia.org/wiki/Mandelbrot_set) |
-| The announcements of December 2026 | [the page of the author](https://manvirjaswal.github.io/), with the date 20 December 2026, and [the entry with the state of the review](https://vibemathed.com/problem/mandelbrot-local-connectivity-conjecture), which gives 1984 for the question, 25 December for the version checked by a computer, and says that no independent mathematician has confirmed the argument |
+| The announcements of December 2026 | [the page of the author](https://manvirjaswal.github.io/), with the date 20 December 2026, and [the entry with the state of the review](https://vibemathed.com/problem/mandelbrot-local-connectivity-conjecture), which gives 1984 for the question and 25 December for the proof checked by a computer. It says that this proof replaces one cited theorem by an argument of its own, and that on 27 December no independent mathematician had checked the argument |
 
 **Look again before this goes online:** the paragraph on the Mandelbrot set, and whether an example with fewer than thirteen points is known. A repository on the web claims one with twelve points (seen on 29 December 2026, not confirmed), so the text says only what was known in 2013.
 
-The proof of the condition for four sticks by the two doors, the task on the tangent and the four problems were worked out for this text. None of them is claimed to be new.
+The proof of the condition for four sticks by the two doors, the task on the tangent and the problems on equal sticks, on forms and on nested sets were worked out for this text. None of them is claimed to be new. The product of three signs in the problem on three wires is known: Viro and Drobotukhina, Configurations of skew lines, 1989; see the survey [arXiv math/0611374](https://arxiv.org/abs/math/0611374), of which only the summary was seen.
 
 ## On trust
 
@@ -36,6 +36,8 @@ These atoms say something near to a claim of the text. Titles and statements wer
 | In one piece | `top.connected.in-one-piece`, `top.trace.connected` |
 | Pieces that ways reach, open pieces | `top.connected.components` |
 | Brouwer's theorem | `top.loops.brouwer` |
+| The crossing | `top.second-proofs.crossing`, with the same proof |
+| No value is left out | `top.trace.image` and `top.trace.intervals` together |
 | The greatest value inside | `ana.potential.maximum`, `ana.pde.maximum` |
 
 For the others no atom was found by a search through names and words. They stand in `mathematics.yaml`, with open certificates.
@@ -43,6 +45,10 @@ For the others no atom was found by a search through names and words. They stand
 ## Neighbours
 
 "Exactly twice" asks what continuity forces and has the table, the climbers and the curve that fills a square; none of them is used here. The zero of a function appears here only as a wall that must be met. "Around nothing" and the texts on turning numbers count turns; here Brouwer's theorem is only used. The readings on spaces in one piece have the comb and the first definitions with open sets. Here the definition is the painting with two colours, and the path of the moth is another example than the comb.
+
+## Reviewed
+
+A fresh session of Opus 5.6, which did not write the text, read all of it on 29 December 2026 and calculated the four sticks, the fourteen rows and the thirteen points with its own programs. It found four faults: a wrong reason in a problem that has since been replaced, a missing case for the weights of the point 13, flat frames that were excluded too late, and a sentence on the news that said more than its source. All are corrected. This does not replace the independent review by another model.
 
 ## Checked, and not
 

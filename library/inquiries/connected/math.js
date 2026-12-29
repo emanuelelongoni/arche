@@ -67,6 +67,9 @@ export const open = (ring, a) => {
   for (let i = 1; i < ring.length / 4; i++) if (size(ring[i]) > size(ring[best])) best = i;
   return best;
 };
+/** Where a shape of the circuit stands among the four copies: [diagonal, side of B, side of D]. */
+export const standing = (s, a) => [Math.hypot(...s.C), area([0, 0], s.C, [a, 0]) > 0 ? 1 : -1, area([0, 0], s.C, s.D) > 0 ? 1 : -1];
+export const doorWords = ([, b, d], name) => `B is ${b > 0 ? "on the left" : "on the right"} and D ${d > 0 ? "on the left" : "on the right"} of the way from A to C.${name ? ` The triangle with ${name} is nearly flat: here is its door.` : ""}`;
 export const mirror = ({ C, D }) => ({ C: [C[0], -C[1]], D: [D[0], -D[1]] });
 export const apart = (s, t) => Math.max(far(s.C, t.C), far(s.D, t.D));
 /** From place i of a closed list on, as long as `cost` becomes smaller. */
@@ -149,6 +152,15 @@ export function drive(place, who, to) {
   }
   return { place: p, free: true };
 }
+/** How much of each road is behind one, from 0 to 1. */
+export const behind = roads.map((road) => {
+  const sum = [0];
+  for (let i = 1; i < road.length; i++) sum.push(sum[i - 1] + far(road[i - 1], road[i]));
+  return sum.map((x) => x / sum.at(-1));
+});
+export const at = (who, share) => behind[who].findIndex((x) => x >= share - 1e-12);
+/** The way of the friends: side by side, never more than the rope apart. */
+export const friends = Array.from({ length: last + 1 }, (_, i) => [i, i]);
 export const wagonWords = ([i, j], free) => (i === last && j === 0 ? "Both wagons have arrived." : `The middles are ${Math.round(gap(i, j))} metres apart.${free ? "" : " Now the loads touch, and this wagon must stop."}`);
 
 // ---- the moth
@@ -180,3 +192,27 @@ export const tableWords = (list) => {
   if (!list.length) return "None of the 286 entries has changed.";
   return `${list.length} of the 286 entries ${list.length === 1 ? "has" : "have"} changed.`;
 };
+
+// ---- painting: sets made of little squares. A square of the set is a letter of a row.
+const field = (w, h, inside) => Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => (inside(x + 0.5, y + 0.5) ? 1 : 0)));
+export const sets = {
+  ring: { name: "A ring", cells: field(36, 24, (x, y) => ((r) => r < 11.4 && r > 5.5)(Math.hypot(x - 18, y - 12))), cut: [] },
+  split: { name: "A square without one line", cells: field(36, 24, (x, y) => x > 7 && x < 29 && y > 1 && y < 23), cut: [18] },
+  tail: { name: "A disc and a thin bridge", cells: field(36, 24, (x, y) => Math.hypot(x - 9, y - 12) < 7.5 || Math.hypot(x - 28, y - 12) < 6.5 || (y > 11 && y < 12 && x > 9 && x < 28)), cut: [] },
+  discs: { name: "Two discs", cells: field(36, 24, (x, y) => Math.hypot(x - 9, y - 12) < 7.5 || Math.hypot(x - 27, y - 12) < 7.5), cut: [] },
+};
+/** The borders between squares of different colours that lie in the set: [x, y, upright]. `colour[y][x]` is 0 or 1. */
+export function seams({ cells, cut }, colour) {
+  const out = [];
+  cells.forEach((row, y) => row.forEach((c, x) => {
+    if (!c) return;
+    if (row[x + 1] && !cut.includes(x + 1) && colour[y][x] !== colour[y][x + 1]) out.push([x + 1, y, true]);
+    if (cells[y + 1]?.[x] && colour[y][x] !== colour[y + 1][x]) out.push([x, y + 1, false]);
+  }));
+  return out;
+}
+export function paintWords(set, colour, n) {
+  const used = new Set(set.cells.flatMap((row, y) => row.flatMap((c, x) => (c ? [colour[y][x]] : []))));
+  if (used.size < 2) return "Only one colour is used.";
+  return n ? "Both colours are used. On the gold seam there are points that have no neighbourhood in their own colour." : "Both colours are used, and each point has a neighbourhood in its own colour. So this set is not in one piece.";
+}

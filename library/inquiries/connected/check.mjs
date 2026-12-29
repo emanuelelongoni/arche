@@ -40,6 +40,11 @@ const sticks = (f) => {
     close(len([a, 0], s.C), b, 1e-6), close(len(s.C, s.D), c, 1e-6), close(len(s.D, [0, 0]), d, 1e-6);
     assert(X.apart(s, ring[(i + 1) % ring.length]) < 0.4, `a jump for ${f}`);
   });
+  // on a circuit a side changes only at the end with its door
+  ring.forEach((s, i) => {
+    const p = X.standing(s, a), q = X.standing(ring[(i + 1) % ring.length], a), [lo, hi] = X.reach(f);
+    [1, 2].forEach((w) => p[w] !== q[w] && assert(X.doors(f)[p[0] > (lo + hi) / 2 ? 1 : 0] === w - 1));
+  });
   const [low, high] = X.doors(f);
   assert.equal(low === high ? 2 : 1, X.pieces(f), String(f));
   const goal = X.mirror(ring[X.open(ring, a)]), best = Math.min(...ring.map((s) => X.apart(s, goal)));
@@ -135,6 +140,32 @@ close([1, 2, 3, 4, 5, 6].reduce((t, n) => t + 2 ** -n, 0), 1 - 2 ** -6);
     assert.equal(inside, A || B, `${s} ${t} ${u}`);
   }
   assert(same > 1000);
+}
+
+// painting: only the square without a line and the two discs can be painted without a seam
+for (const [name, set] of Object.entries(X.sets)) {
+  const h = set.cells.length, w = set.cells[0].length, colour = set.cells.map((r) => r.map(() => 0)), todo = [];
+  outer: for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (set.cells[y][x]) { todo.push([x, y]); break outer; }
+  // fill from one square as far as squares touch
+  while (todo.length) {
+    const [x, y] = todo.pop();
+    if (!set.cells[y]?.[x] || colour[y][x]) continue;
+    colour[y][x] = 1;
+    if (!set.cut.includes(x + 1)) todo.push([x + 1, y]);
+    if (!set.cut.includes(x)) todo.push([x - 1, y]);
+    todo.push([x, y + 1], [x, y - 1]);
+  }
+  assert.equal(X.seams(set, colour).length, 0);
+  assert.equal(/not in one piece/.test(X.paintWords(set, colour, 0)), ["split", "discs"].includes(name), name);
+}
+
+// three wires: the product of the signs belongs to the wires, and the mirror changes it
+for (let k = 0; k < 2000; k++) {
+  const v = () => [rnd() - 0.5, rnd() - 0.5, rnd() - 0.5], P = [v(), v(), v()], U = [v(), v(), v()], minus = (a, b) => a.map((x, i) => x - b[i]);
+  const s = (p, u, i, j) => Math.sign(X.det(u[i], u[j], minus(p[j], p[i]))), all = (p, u) => s(p, u, 0, 1) * s(p, u, 0, 2) * s(p, u, 1, 2);
+  assert.equal(s(P, U, 0, 1), s(P, U, 1, 0));
+  assert.equal(all(P, U), all(P, [U[0].map((x) => -x), U[1], U[2]]));
+  assert.equal(all(P, U), -all(...[P, U].map((l) => l.map(([x, y, z]) => [x, y, -z]))));
 }
 
 // problems: three circles for equal sticks, forms

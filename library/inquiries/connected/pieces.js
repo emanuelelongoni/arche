@@ -18,6 +18,57 @@ const tag = (g, name) => ((S("text", { y: 7, class: "tag" }, g).textContent = na
 /** From places with y upwards to the picture and back. */
 const flip = ([x, y]) => [x, -y];
 
+/** The two wagons on their roads, with or without the square of all pairs of places. */
+function drive(box, square) {
+  const K = 2.7, svg = picture(box, "-22 0 652 340", "Two roads from A to B, with a wagon on each"), says = line();
+  const at = (p) => p.map((x) => x * K), [one, two] = X.roads;
+  let place = [0, X.last], free = true, trace = [[0, X.last]];
+  path(svg, one.map(at), "wagons__road wagons__road--one");
+  path(svg, two.map(at), "wagons__road wagons__road--two");
+  [[one[0], "A", -1], [one.at(-1), "B", 1]].forEach(([p, n, d]) => (dot(svg, at(p), 9, "wagons__town"), text(svg, [at(p)[0] + 4 * d, at(p)[1] + 58], "wagons__name", n)));
+  const loads = ["one", "two"].map((n) => S("circle", { r: X.load * K, class: `wagons__load wagons__load--${n}` }, svg)), mids = ["one", "two"].map((n) => dot(svg, [0, 0], 6, `wagons__mid wagons__mid--${n}`));
+  const spot = ([i, j]) => [200 * X.behind[0][i], 200 - 200 * X.behind[1][j]];
+  let route, now;
+  const go = (who) => (v) => {
+    const r = X.drive(place, who, who ? X.last - v : v);
+    place = r.place;
+    free = r.free;
+    trace.push(place);
+    draw();
+  };
+  const bars = [slider("First wagon, from A", 0, X.last, 1, 0, go(0)), slider("Second wagon, from B", 0, X.last, 1, 0, go(1))];
+  const draw = () => {
+    place.forEach((n, w) => {
+      const p = at(X.roads[w][n]);
+      for (const c of [loads[w], mids[w]]) (c.setAttribute("cx", f1(p[0])), c.setAttribute("cy", f1(p[1])));
+      bars[w].querySelector("input").value = w ? X.last - n : n;
+    });
+    if (square) {
+      route.setAttribute("d", `M${trace.map((q) => spot(q).map(f1).join(" ")).join("L")}`);
+      const q = spot(place);
+      now.setAttribute("cx", f1(q[0]));
+      now.setAttribute("cy", f1(q[1]));
+    }
+    says.textContent = X.wagonWords(place, free);
+  };
+  const again = () => ((place = [0, X.last]), (free = true), (trace = [[0, X.last]]), draw());
+  const low = el(`<div class="wagons__low${square ? " wagons__low--two" : ""}"></div>`);
+  low.append(side(...bars, says, buttons([["From the beginning", again]])));
+  if (square) {
+    const pairs = picture(low, "-30 -30 260 262", "The square of all pairs of places: the grey pairs are forbidden for the wagons, and the way of the friends runs through them from corner to corner"), M = 50, cell = 200 / M;
+    for (let i = 0; i < M; i++) for (let j = 0; j < M; j++) if (X.gap(X.at(0, (i + 0.5) / M), X.at(1, (j + 0.5) / M)) < 2 * X.load) S("rect", { x: i * cell, y: 200 - (j + 1) * cell, width: cell + 0.3, height: cell + 0.3, class: "wagons__bad" }, pairs);
+    S("rect", { x: 0, y: 0, width: 200, height: 200, class: "wagons__square" }, pairs);
+    text(pairs, [100, 226], "wagons__side", "first road");
+    S("text", { transform: "translate(-12 100) rotate(-90)", class: "wagons__side" }, pairs).textContent = "second road";
+    path(pairs, X.friends.map(spot), "wagons__friends");
+    dot(pairs, [200, 200], 8, "wagons__goal");
+    route = S("path", { class: "wagons__route" }, pairs);
+    now = dot(pairs, [0, 0], 7, "wagons__pair");
+  }
+  box.append(low);
+  draw();
+}
+
 export const pieces = {
   three(box) {
     const svg = picture(box, "-200 -150 400 300", "Three points on a table, and the places where they should go"), says = line();
@@ -121,6 +172,58 @@ export const pieces = {
     take(0);
   },
 
+  doors(box) {
+    const svg = picture(box, "0 0 620 330", "The four copies of the interval with their doors, and the frame that belongs to the marked point"), says = line();
+    const rows = [[1, 1], [-1, 1], [-1, -1], [1, -1]], y = (r) => 60 + 70 * r, L = 345, R = 575;
+    let f, ring, i = 0, half = 0, mark, frame, K, off;
+    const ground = S("g", {}, svg);
+    const across = (x) => {
+      const [lo, hi] = X.reach(f);
+      return L + ((R - L) * (x - lo)) / (hi - lo);
+    };
+    const sheet = () => {
+      const [low, high] = X.doors(f);
+      ground.replaceChildren();
+      // a door for B joins the lines 1 and 2, and 3 and 4; a door for D joins 2 and 3, and 1 and 4
+      for (const [x, d, door] of [[L, -1, low], [R, 1, high]]) for (const [p, q] of door ? [[1, 2], [0, 3]] : [[0, 1], [2, 3]]) {
+        const w = q - p > 1 ? 34 : 18;
+        S("path", { d: `M${x} ${y(p)}C${x + d * w * 1.4} ${y(p)} ${x + d * w * 1.4} ${y(q)} ${x} ${y(q)}`, class: "doors__door" }, ground);
+      }
+      rows.forEach((s, r) => {
+        seg(ground, [[L, y(r)], [R, y(r)]], "doors__line");
+      });
+      text(ground, [(L + R) / 2, 26], "doors__name", "length of the diagonal AC");
+      mark = dot(ground, [0, 0], 11, "doors__mark");
+      const xs = ring.flatMap((s) => [s.C[0], s.D[0]]).concat(0, f[0]), lo = Math.min(...xs), hi = Math.max(...xs), top = Math.max(...ring.flatMap((s) => [Math.abs(s.C[1]), Math.abs(s.D[1])]));
+      K = Math.min(270 / (hi - lo), 145 / top);
+      off = [150 - (K * (lo + hi)) / 2, 165];
+      S("path", { class: "doors__diagonal" }, ground);
+      frame = S("path", { class: "doors__frame" }, ground);
+      names.forEach((n) => S("text", { class: "doors__corner" }, ground).textContent = n);
+    };
+    const draw = () => {
+      const s = ring[i], at = ([x, h]) => [off[0] + x * K, off[1] - h * K], c = [[0, 0], [f[0], 0], s.C, s.D].map(at), here = X.standing(s, f[0]), [lo, hi] = X.reach(f), r = rows.findIndex((q) => q[0] === here[1] && q[1] === here[2]);
+      frame.setAttribute("d", `M${c.map((p) => p.map(f1).join(" ")).join("L")}Z`);
+      ground.querySelector(".doors__diagonal").setAttribute("d", `M${c[0].map(f1).join(" ")}L${c[2].map(f1).join(" ")}`);
+      const mid = c.reduce((m, p) => m.map((v, k) => v + p[k] / 4), [0, 0]);
+      ground.querySelectorAll(".doors__corner").forEach((t, k) => {
+        const d = [c[k][0] - mid[0], c[k][1] - mid[1]], l = Math.hypot(...d) || 1;
+        t.setAttribute("x", f1(c[k][0] + (17 * d[0]) / l));
+        t.setAttribute("y", f1(c[k][1] + (17 * d[1]) / l + 7));
+      });
+      mark.setAttribute("cx", f1(across(here[0])));
+      mark.setAttribute("cy", y(r));
+      const e = (hi - lo) * 0.02, door = here[0] < lo + e ? 0 : here[0] > hi - e ? 1 : -1;
+      says.textContent = X.doorWords(here, door < 0 ? "" : ["B", "D"][X.doors(f)[door]]);
+    };
+    const bar = slider("Along the circuit", 0, 1, 0.002, 0, (v) => ((i = Math.min(ring.length - 1, Math.round(v * ring.length))), draw()));
+    const start = () => ((ring = X.circuit(f, half ? [-1, -1] : [1, 1])), (i = Math.round(ring.length * 0.1)), (bar.querySelector("input").value = 0.1), sheet(), draw());
+    const take = (k) => ((f = X.frames[k]), (half = 0), (other.children[0].disabled = X.pieces(f) === 1), start());
+    const other = buttons([["The other circuit", () => ((half = 1 - half), start())]]);
+    box.append(side(bar, says, choice([[0, "Sticks 5, 2, 4, 6"], [1, "Sticks 4, 3, 5, 7"]], 0, take), other));
+    take(0);
+  },
+
   roots(box) {
     const K = 88, view = "-215 -120 430 240", svg = picture(box, view, "The four roots in the plane of complex numbers"), graph = picture(box, "-215 -110 430 220", "The graph of the polynomial"), says = line();
     let s = X.rootsStart();
@@ -147,48 +250,49 @@ export const pieces = {
   },
 
   wagons(box) {
-    const K = 2.7, svg = picture(box, "-22 0 652 340", "Two roads from A to B, with a wagon on each"), says = line();
-    const at = (p) => p.map((x) => x * K), [one, two] = X.roads;
-    let place = [0, X.last], free = true, trace = [[0, X.last]], shown = false;
-    path(svg, one.map(at), "wagons__road wagons__road--one");
-    path(svg, two.map(at), "wagons__road wagons__road--two");
-    [[one[0], "A", -1], [one.at(-1), "B", 1]].forEach(([p, n, d]) => (dot(svg, at(p), 9, "wagons__town"), text(svg, [at(p)[0] + 4 * d, at(p)[1] + 50], "wagons__name", n)));
-    const loads = ["one", "two"].map((n) => S("circle", { r: X.load * K, class: `wagons__load wagons__load--${n}` }, svg)), mids = ["one", "two"].map((n) => dot(svg, [0, 0], 6, `wagons__mid wagons__mid--${n}`));
-    // the square of pairs: across the first road, upwards the second
-    const pairs = picture(box, "-30 -30 260 262", "The square of all pairs of places"), M = 40, cell = 200 / M;
-    for (let i = 0; i < M; i++) for (let j = 0; j < M; j++) if (X.gap(Math.round(((i + 0.5) / M) * X.last), Math.round(((j + 0.5) / M) * X.last)) < 2 * X.load) S("rect", { x: i * cell, y: 200 - (j + 1) * cell, width: cell + 0.3, height: cell + 0.3, class: "wagons__bad" }, pairs);
-    S("rect", { x: 0, y: 0, width: 200, height: 200, class: "wagons__square" }, pairs);
-    text(pairs, [100, 226], "wagons__side", "first road");
-    S("text", { transform: "translate(-12 100) rotate(-90)", class: "wagons__side" }, pairs).textContent = "second road";
-    const goal = dot(pairs, [200, 200], 8, "wagons__goal"), route = S("path", { class: "wagons__route" }, pairs), pointAt = dot(pairs, [0, 0], 7, "wagons__pair");
-    goal.setAttribute("aria-hidden", "true");
-    const spot = ([i, j]) => [(200 * i) / X.last, 200 - (200 * j) / X.last];
-    const go = (who) => (v) => {
-      const r = X.drive(place, who, who ? X.last - v : v);
-      place = r.place;
-      free = r.free;
-      trace.push(place);
+    drive(box, false);
+  },
+
+  pairs(box) {
+    drive(box, true);
+  },
+
+  paint(box) {
+    const svg = picture(box, "0 0 540 360", "A set that is painted with two colours"), says = line(), W = 15;
+    const ground = S("g", {}, svg), seam = S("path", { class: "paint__seam" }, svg);
+    let set, colour, nodes, at, brush = 1;
+    const draw = () => {
+      const list = X.seams(set, colour);
+      seam.setAttribute("d", list.map(([x, y, up]) => `M${x * W} ${y * W}${up ? "v" : "h"}${W}`).join("") || "M0 0");
+      nodes.forEach((row, y) => row.forEach((n, x) => n?.classList.toggle("on", !!colour[y][x])));
+      hand.draw();
+      says.textContent = X.paintWords(set, colour, list.length);
+    };
+    const dab = () => {
+      set.cells.forEach((row, y) => row.forEach((c, x) => c && Math.hypot((x + 0.5) * W - at[0], (y + 0.5) * W - at[1]) < 28 && (colour[y][x] = brush)));
+    };
+    const hand = grip(svg, {
+      label: () => "Brush", cls: "brush", step: 15, at: () => at,
+      to: ([x, y]) => {
+        // no gaps when the hand is quick
+        const goal = [Math.max(10, Math.min(530, x)), Math.max(10, Math.min(350, y))], n = Math.ceil(Math.hypot(goal[0] - at[0], goal[1] - at[1]) / 12), from = at;
+        for (let k = 1; k <= n; k++) (at = [0, 1].map((i) => from[i] + ((goal[i] - from[i]) * k) / n)), dab();
+        draw();
+      },
+    });
+    const take = (name) => {
+      set = X.sets[name];
+      colour = set.cells.map((row) => row.map(() => 0));
+      at = [270, 340];
+      ground.replaceChildren();
+      nodes = set.cells.map((row, y) => row.map((c, x) => (c ? S("rect", { x: x * W, y: y * W, width: W + 0.4, height: W + 0.4, class: "paint__cell" }, ground) : null)));
+      for (const x of set.cut) S("line", { x1: x * W, x2: x * W, y1: 0, y2: 360, class: "paint__cut" }, ground);
       draw();
     };
-    const bars = [slider("First wagon, from A", 0, X.last, 1, 0, go(0)), slider("Second wagon, from B", 0, X.last, 1, 0, go(1))];
-    const draw = () => {
-      place.forEach((n, w) => {
-        const p = at(X.roads[w][n]);
-        for (const c of [loads[w], mids[w]]) (c.setAttribute("cx", f1(p[0])), c.setAttribute("cy", f1(p[1])));
-        bars[w].querySelector("input").value = w ? X.last - n : n;
-      });
-      route.setAttribute("d", `M${trace.map((q) => spot(q).map(f1).join(" ")).join("L")}`);
-      const q = spot(place);
-      pointAt.setAttribute("cx", f1(q[0]));
-      pointAt.setAttribute("cy", f1(q[1]));
-      says.textContent = X.wagonWords(place, free);
-    };
-    const again = () => ((place = [0, X.last]), (free = true), (trace = [[0, X.last]]), draw());
-    const show = buttons([["Show the square of pairs", () => ((shown = !shown), box.classList.toggle("shown", shown), (show.children[0].textContent = shown ? "Hide the square of pairs" : "Show the square of pairs"))], ["From the beginning", again]]);
-    const controls = el('<div class="wagons__low"></div>');
-    controls.append(side(...bars, says, show), pairs);
-    box.append(controls);
-    draw();
+    let chosen = "ring";
+    const tones = choice([[1, "Paint red"], [0, "Paint blue"]], 1, (v) => (brush = v));
+    box.append(side(says, tones, choice(Object.entries(X.sets).map(([k, s]) => [k, s.name]), chosen, (k) => take((chosen = k))), buttons([["All blue", () => take(chosen)]])));
+    take(chosen);
   },
 
   moth(box) {

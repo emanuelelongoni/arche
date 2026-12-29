@@ -13,7 +13,7 @@ In the integers the multiples of $72$ are the common multiples of $8$ and $9$. A
 
 Now take the integer polynomials whose constant term is a multiple of $4$. They form the ideal $(4, X)$. How does it fall apart?
 
-A *prime* ideal is one that contains a product only if it contains a factor. Which prime ideals contain $(4, X)$? In such an ideal lies $4 = 2 \cdot 2$, hence $2$, and $X$. So the only one is $P = (2, X)$. But $P$ is larger than $(4, X)$. And $P^2 = (4, 2X, X^2)$ does not contain $X$.
+A *prime* ideal is an ideal other than the whole ring that contains a product only if it contains a factor. Which prime ideals contain $(4, X)$? In such an ideal lies $4 = 2 \cdot 2$, hence $2$, and $X$. So the only one is $P = (2, X)$. But $P$ is larger than $(4, X)$. And $P^2 = (4, 2X, X^2)$ does not contain $X$.
 
 :::pause
 Can $(4, X)$ be a product of prime ideals? Can it be an intersection of powers of prime ideals?
@@ -41,9 +41,13 @@ Say this for an ideal $Q$ of a ring $R$, without speaking of calculation modulo 
 $Q$ is not the whole ring, and if a product $ab$ lies in $Q$ and $a$ does not, then some power $b^n$ lies in $Q$.
 :::
 
-Such an ideal is called *primary*. The elements that have a power in $Q$ form a prime ideal $P$. [It is called the radical of $Q$][^radical]. For $(8)$ it is $(2)$, for $(4, X)$ it is $(2, X)$.
+Such an ideal is called *primary*. Once more, since everything rests on it:
 
-[^radical]: *Why is it prime?* Let $ab$ have a power $a^nb^n$ in $Q$, and let no power of $a$ lie in $Q$. Then a power of $b^n$ does.
+*An ideal $Q$ of $R$ is primary if $Q \ne R$ and if from $ab \in Q$ and $a \notin Q$ it follows that $b^n \in Q$ for some $n \ge 1$.*
+
+The elements that have a power in $Q$ form an ideal $P$, the *radical* of $Q$. For a primary ideal [it is prime][^radical]. For $(8)$ it is $(2)$, for $(4, X)$ it is $(2, X)$.
+
+[^radical]: *Why?* It does not contain $1$, since $Q \ne R$. Let $ab$ have a power $a^nb^n$ in $Q$, and let no power of $a$ lie in $Q$. Then a power of $b^n$ does.
 
 Prime ideals are primary. In the integers the primary ideals are $0$ and the $(p^k)$ with a prime $p$ and $k \ge 1$. In other rings there are more, and they do not always look like powers.
 
@@ -63,7 +67,7 @@ The elements that $b^n$ kills form an ideal, and it grows with $n$. So from some
 Let $y = db^n$ be also a multiple of $a$. Then $yb = 0$, because $ab = 0$. So $db^{n+1} = 0$, hence $db^n = 0$, and $y = 0$. So $(a) \cap (b^n) = 0$. As $0$ cannot be split and $(b^n) \ne 0$, we get $(a) = 0$.
 :::
 
-*An ideal other than the whole ring that cannot be split is primary.* So we have the decomposition. If two components have the same radical, [their intersection is again primary][^collect] with this radical, and we put them together. If a component contains the intersection of the others, we leave it out. What remains is called a *minimal* decomposition.
+*An ideal other than the whole ring that cannot be split is primary.* So we have the decomposition. The primary ideals that occur are called the *components*. If two components have the same radical, [their intersection is again primary][^collect] with this radical, and we put them together. If a component contains the intersection of the others, we leave it out. What remains is called a *minimal* decomposition.
 
 [^collect]: Let $ab$ lie in $Q \cap Q'$ and $a$ not, say not in $Q$. Then $b$ lies in the common radical. So a power of $b$ lies in $Q$ and a power in $Q'$, and a high power in both.
 
@@ -79,23 +83,23 @@ Let $R$ be a commutative Noetherian ring and $I \ne R$ an ideal.
 
 Emanuel Lasker, who was world champion in chess, proved (a) for polynomials in 1905. In 1921 Emmy Noether saw that only the climb of ideals matters.
 
-The prime ideals in (b) are old friends. They are [the prime annihilators](/read/dev.ring.noether.killers.one-partner) of elements in $R/I$. For $(72)$ they are $(2) = (72 : 36)$ and $(3) = (72 : 24)$.
+The prime ideals in (b) are called the *associated prime ideals* of $I$. They are old friends. They are [the prime annihilators](/read/dev.ring.noether.killers.one-partner) of elements in $R/I$. For $(72)$ they are $(2) = (72 : 36)$ and $(3) = (72 : 24)$.
 
 :::pause
-Let $s_j$ lie in $P_j$ and not in $P_1$, for all $j \ne 1$. How can one say which $a$ lie in $Q_1$, using only $I$?
+Let $P_1$ contain no other $P_j$. Then for each $j \ne 1$ there is an $s_j$ that lies in $P_j$ and not in $P_1$. How can one say which $a$ lie in $Q_1$, using only $I$?
 +++
 Those $a$ for which some $s$ outside $P_1$ satisfies $sa \in I$.
 
 Let $a$ lie in $Q_1$. A high power of $s_j$ lies in $Q_j$. The product $s$ of these powers lies in all $Q_j$ with $j \ne 1$, and not in $P_1$. So $sa$ lies in all components, hence in $I$. Conversely let $sa$ lie in $I$, hence in $Q_1$, with $s$ outside $P_1$. No power of $s$ lies in $Q_1$. As $Q_1$ is primary, $a$ lies in $Q_1$.
 
-The $s_j$ exist exactly if $P_1$ contains no other $P_j$. This is (c).
+So $Q_1$ can be read off from $I$ and $P_1$, and $P_1$ is known by (b). This is (c).
 :::
 
 [The proof of (b)](/atom/ring.primary.decomposition.proof) goes along the same lines.
 
 ## The component that nobody can pin down
 
-What if one $P_i$ does contain another? Take $I = (x^2, xy)$ in the polynomials in $x$ and $y$ over a field $K$. The zeros of $x^2$ and $xy$ are the points of the line $x = 0$, no more. But $x$ itself does not lie in $I$. What do the polynomials in $I$ know, apart from being $0$ on the line?
+What if one $P_i$ does contain another? Then $Q_i$ is called an *embedded* component, because its zeros lie within the zeros of another one. Take $I = (x^2, xy)$ in the polynomials in $x$ and $y$ over a field $K$. The common zeros of $x^2$ and $xy$ are the points of the line $x = 0$, no more. But $x$ itself does not lie in $I$. What do the polynomials in $I$ know, apart from being $0$ on the line?
 
 :::pause
 Let $f$ be a multiple of $x$, say $f = xg$. When does it lie in $I$?
@@ -114,7 +118,7 @@ The ideal $(x^2, y)$ asks that $f$ is $0$ at the origin and does not begin to gr
 
 ::live ring-noether/thick-point
 
-So $I = (x) \cap (x^2, y + cx)$ for every $c$ in $K$. The component $(x)$ is always there. The radical $(x, y)$ of the other component is always the same. But the component itself is not determined. *One sees where the point is, and not in which direction it is thick.*
+So $I = (x) \cap (x^2, y + cx)$ for every $c$ in $K$. The component $(x)$ is always there. The radical $(x, y)$ of the other component is always the same. But the component itself is not determined. A point at which an ideal asks for more than the value $0$ may be called *thick*. *One sees where the thick point is, and not in which direction it is thick.*
 
 ::drills components
 
@@ -137,7 +141,7 @@ Find a product that lies in $P^2$ and shows that $P^2$ is not primary.
 $z^2$ lies in $P^2$, and $z^2 = xy$. But $x$ does not lie in $P^2$, since all elements of $P^2$ come from polynomials without terms of degree $1$, and so does the relation $xy - z^2$. And no power of $y$ lies in $P^2$, not even in $P$, since $y$ is not $0$ on the line.
 :::
 
-It is the tip that does it. Away from the tip $y$ is not $0$, and $x = \frac{z^2}y$. So near such a point $z$ alone describes the line. At the tip one equation is not enough.
+It is the tip that does it. On the line, away from the tip, $y$ is not $0$, and near such a point $x = \frac{z^2}y$. So there $z$ alone describes the line. At the tip one equation is not enough.
 
 :::write whole-proof proof | What cannot be split, with nothing in front of you
 Let $R$ be a commutative Noetherian ring in which $0$ is not the intersection of two ideals other than $0$. Let $ab = 0$ and $a \ne 0$. Prove that $b^n = 0$ for some $n \ge 1$.
@@ -165,11 +169,13 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - In a Noetherian ring every ideal other than the whole ring is a finite intersection of primary ideals. Modulo such an ideal whatever kills something other than $0$ has a power that is $0$.
 - An ideal other than the whole ring that cannot be split is primary. The reason is that the elements killed by $b$, $b^2$, $b^3$ and so on cannot go on growing.
 - Everybody finds the same prime ideals, and the same components for those that contain no other.
-- The remaining components sit inside the zeros of others and are not determined.
+- The remaining components are embedded: their zeros lie within those of others. They are not determined.
 - A primary ideal need not be a power of a prime ideal, and a power of a prime ideal need not be primary.
 :::
 
 ## Problems
+
+In part (d) of the first problem the points are the prime ideals $P$ that contain $I$, and an element is zero at the point $P$ if it lies in $P$. Compare this with being zero modulo a component.
 
 ::problem x.ring.climb.hidden-point
 

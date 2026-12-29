@@ -136,6 +136,8 @@ Take any $v \ne 0$ in $N$ and apply $\alpha - 1$, then $\alpha - 2$, and so on. 
 In the end one gets $(\alpha^{p-1} - 1)v = 0$. So at some step the result becomes $0$ for the first time. Let $w$ be the last result that is not $0$. The next step gives $(\alpha - c)w = 0$, so $\alpha w = cw$.
 :::
 
+Such a $w \ne 0$ is called an *eigenvector* of $\alpha$.
+
 ::live grp-solvable/direction
 
 For several maps let $W$ be the set of all $w$ in $N$ with $\alpha w = cw$. It is a subspace, and it is not $0$. If $\beta$ commutes with $\alpha$, then $\alpha\beta w = \beta\alpha w = c\beta w$. So $\beta$ carries $W$ to itself. *Now look in $W$ for a direction of $\beta$, and so on.* In the end there is a $w \ne 0$ that every element of $Q$ carries to a multiple of itself.

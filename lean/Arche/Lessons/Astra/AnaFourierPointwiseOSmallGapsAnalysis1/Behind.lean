@@ -55,7 +55,10 @@ lemma compare {n : ℕ} (h : 1 ≤ n) {u : ℝ} (x : u ∈ Ioo 0 π) :
   rw [D_quot n a b,show (2*(n:ℝ)+1)*π*(u/(N*π)) = u from mul_div_cancel₀ _ (mul_pos p pi_pos).ne',
     show π*(u/(N*π)) = u/N by field_simp,sinc_of_ne_zero pu.ne']
   calc
-    _ = sin u / N * (1/sin (u/N) - 1/(u/N)) := by ring
+    _ = sin u / N * (1/sin (u/N) - 1/(u/N)) := by
+      rw [one_div_div]
+      have m := Real.sin_pos_of_pos_of_lt_pi (div_pos pu p) (v.trans_lt (by linarith [pi_pos]))
+      field_simp
     _ ≤ _ := c.trans_eq (by ring)
 
 lemma moment : (∫ u in (0:ℝ)..π, u*sin u) = π := by
@@ -73,6 +76,7 @@ lemma improve {n : ℕ} (h : 1 ≤ n) :
   have b : Continuous (fun t => π/(12*(freq n)^2) * (t*sin t)) := by fun_prop
   have c := intervalIntegral.integral_mono_on_of_le_Ioo (μ := volume) pi_pos.le
     ((a.sub continuous_sinc).intervalIntegrable _ _) (b.intervalIntegrable _ _) (fun _ x => compare h x)
+  simp only [Pi.sub_apply] at c
   rw [intervalIntegral.integral_sub (a.intervalIntegrable _ _) (continuous_sinc.intervalIntegrable _ _),
     rescale,intervalIntegral.integral_const_mul,moment] at c
   exact c.trans_eq (by ring)

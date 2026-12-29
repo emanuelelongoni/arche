@@ -1,9 +1,6 @@
 ---
 id: ana.lebesgue.change-of-variables
 status: draft
-reading:
-  - id: dev.ana.lebesgue.change-of-variables.crowded-field
-    says: Why random points crowd in the middle of a field, and how one inequality gives the whole formula.
 says: |-
   Let $U$ and $V$ be open sets in $\mathbb R^n$. Let $\varphi : U \to V$ be one to one and onto, and let $\varphi$ and $\varphi^{-1}$ have continuous partial derivatives. For every Borel function $g : V \to [0, \infty]$
   $$\int_V g(y)\,dy = \int_U g(\varphi(x))\,|\det D\varphi(x)|\,dx .$$
@@ -55,7 +52,7 @@ neighbours:
 ## One small box
 
 :::note
-![boxes]
+![variables-boxes]
 *Small boxes.* The map bends the lines, but a small box becomes almost a parallelogram.
 :::
 

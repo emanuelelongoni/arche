@@ -1,9 +1,6 @@
 ---
 id: ana.measure.radon-nikodym
 status: draft
-reading:
-  - id: dev.ana.density.decomposition.one-of-two-coins
-    says: Two coins and a list, and a proof that finds the density and the part without a density at once.
 says: |-
   Let $\mu$ and $\nu$ be finite measures on the same measurable sets of $X$. Suppose that $\nu(A) = 0$ for every $A$ with $\mu(A) = 0$.
 
@@ -57,7 +54,7 @@ neighbours:
 ## A weight at each place
 
 :::note
-![weight]
+![density-weight]
 *The weight.* The mass of $\nu$ over a piece is the area below $h$, if $\mu$ is the length.
 :::
 

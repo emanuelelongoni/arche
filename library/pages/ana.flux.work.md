@@ -1,9 +1,6 @@
 ---
 id: ana.flux.work
 status: draft
-reading:
-  - id: dev.ana.flux.work.wind-owes-nothing
-    says: Slope and wind on a way round a lake, how one builds a hill by walking, and what a hole changes.
 says: |-
   A *way* is continuous and consists of finitely many pieces with a continuous derivative. Let $U \subseteq \mathbb R^n$ be open and not empty, and let any two points of $U$ be joined by a way in $U$. The **work** of a continuous field $F : U \to \mathbb R^n$ along a way $\gamma : [a, b] \to U$ is
   $$\int_\gamma F = \int_a^b\langle F(\gamma(t)), \gamma'(t)\rangle\,dt .$$
@@ -41,7 +38,7 @@ neighbours:
         name: Energy
         how: what it means for a force
         says: 'On a line, with the force $-V''$: the sum of the energy of the motion and $V$ does not change.'
-      - atom: ana.flux.region
+      - atom: ana.forms.green
         name: Green’s theorem
         how: how much is missing
         says: 'The field is smooth on the whole plane. Then the work on a closed way without crossings, counterclockwise, is the sum of the curl inside.'
@@ -61,7 +58,7 @@ neighbours:
 ## Money that comes back
 
 :::note
-![back]
+![work-back]
 *Two ways and one closed way.* There on the one way and back on the other.
 :::
 

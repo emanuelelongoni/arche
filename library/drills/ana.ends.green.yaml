@@ -1,0 +1,106 @@
+owner: ana.ends.green
+piles:
+- name: table
+  title: Two shapes, one constant
+  show: 2
+  place: after the table
+  note: '*Find $u_1$ and $u_2$ without a load, one for each end. Then calculate $c$ at a convenient place.*'
+  items:
+  - id: ana.ends.green/free-end
+    marks:
+      purpose: greens-function-with-a-free-end
+      capability: apply
+      about:
+      - ana.ends.green
+      needs: []
+      world: space
+      load: 1
+      belief: A free end does not move.
+    form: numbers
+    question: 'For $-u'''' = f$ on $[0, 1]$ with $u(0) = 0$ and $u''(1) = 0$: what is $G\bigl(\tfrac14, \tfrac12\bigr)$? And for the load $f = 1$, how far
+      does the free end move?'
+    rows:
+    - $G\bigl(\tfrac14, \tfrac12\bigr)$
+    - the free end
+    answer:
+    - 1/4
+    - 1/2
+    explanation: With $u_1 = x$, $u_2 = 1$ and $c = 1$ we get $G(x, s) = \min(x, s)$. At $x = 1$ the load $1$ gives $\int_0^1s\,ds = \frac12$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.ends.green/square-pull
+    marks:
+      purpose: greens-function-of-a-rope
+      capability: apply
+      about:
+      - ana.ends.green
+      needs: []
+      world: space
+      load: 2
+      belief: ''
+    form: numbers
+    question: A rope on $[0, 1]$ with held ends has the pull $p(x) = (1 + x)^2$. What is $G\bigl(\tfrac12, \tfrac12\bigr)$?
+    answer: 1/9
+    explanation: $u'$ is a multiple of $\frac1{(1 + x)^2}$. Take $u_1 = 1 - \frac1{1 + x}$ and $u_2 = \frac1{1 + x} - \frac12$. Then $pu_1' = 1$, $pu_2'
+      = -1$ and $c = u_2 + u_1 = \frac12$. At $\frac12$ we have $u_1 = \frac13$ and $u_2 = \frac16$. So $G = 2 \cdot \frac13 \cdot \frac16$.
+    lean:
+      status: open
+      scope: To be written.
+- name: spring
+  title: Read a kernel
+  show: 2
+  place: after the spring
+  note: '*At $x = s$ the slope falls by $\frac1{p(s)}$. Everywhere else $Lu = 0$.*'
+  items:
+  - id: ana.ends.green/which-kernel
+    marks:
+      purpose: kernels-with-the-right-kink
+      capability: recognise
+      about:
+      - ana.ends.green
+      needs: []
+      world: functions
+      load: 2
+      belief: Every symmetric function of $x$ and $s$ will do.
+    form: choice
+    question: Which of these functions of $x$ can be the answer of a problem $-u'' + qu = f$ with constant $q$, on $[0, 1]$, to one push at $s$ with the
+      strength $1$, for each $0 < s < 1$?
+    many: true
+    options:
+    - $\min(x, s)$
+    - $|x - s|$
+    - $\frac12e^{-|x - s|}$
+    - $xs$
+    notes:
+    - ''
+    - Does the slope fall at $s$?
+    - ''
+    - Is there a kink at $s$?
+    answer:
+    - 0
+    - 2
+    explanation: At $x = s$ the slope has to fall by $1$. For $\min(x, s)$ it falls from $1$ to $0$. For $\frac12e^{-|x - s|}$ it falls from $\frac12$ to
+      $-\frac12$, with $q = 1$. For $|x - s|$ it rises by $2$, and $xs$ has no kink.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.ends.green/with-spring
+    marks:
+      purpose: one-spring-more
+      capability: apply
+      about:
+      - ana.ends.green
+      needs: []
+      world: space
+      load: 1
+      belief: The spring holds everything.
+    form: numbers
+    question: An even string on $[0, 1]$ with the pull $1$ and held ends is pushed in the middle with the strength $1$. A spring with $k = 4$ is tied to
+      its middle. How far does the middle move?
+    answer: 1/8
+    explanation: Without the spring $u_0 = G\bigl(\tfrac12, \tfrac12\bigr) = \frac14$. With it $\frac{1/4}{1 + 4 \cdot 1/4} = \frac18$. Then the spring
+      holds half of the push.
+    lean:
+      status: open
+      scope: To be written.

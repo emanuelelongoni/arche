@@ -123,3 +123,10 @@ if reading("dev.grp.series.operator-jordan-holder-equivalence.kept-by-the-turn")
                     X, Y = cx + s * (x - (p - 1) / 2), 50 - s * (y - (p - 1) / 2)
                     f.dot(X, Y, "a" if 0 in on else "b" if on else "c")
             f.text(cx, 110, f"_p_ = {p}", size=13)
+
+if reading("dev.grp.series.jordan-holder.two-routes-down"):
+    with Fig("classes", 132) as f:
+        for i, n in enumerate((1, 12, 12, 15, 20)):
+            y = 14 + 26 * i
+            f.text(18, y + 5, str(n), size=13)
+            for k in range(n): f.dot(38 + 11 * k, y, "b" if n == 1 else "a")

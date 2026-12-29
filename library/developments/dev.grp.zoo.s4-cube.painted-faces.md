@@ -149,7 +149,7 @@ The list hides a trap. In two of its lines there are groups that consist of the 
 :::pause no
 In each of these groups any two half turns commute, and the product of two is the third. As groups they are isomorphic. So $V$ is normal, and the others are normal as well?
 +++
-No. Take the axis through the middles of two opposite edges. The turns that keep it are the identity, the half turn about it, the half turn about another such axis at a right angle to it, and one half turn about an axis through two faces. As permutations of the diagonals these are $e, (1\,2), (3\,4), (1\,2)(3\,4)$. A turn that carries the marked axis to a different one, for example to that of $(1\,3)$, carries this group to another group. $V$ contains *all* half turns of the first kind, and so every turn keeps it. Being normal depends on how a subgroup lies in the group and not only on its own table.
+No. Take the axis through the middles of two opposite edges. The turns that keep it are the identity, the half turn about it, the half turn about another such axis at a right angle to it, and one half turn about an axis through two faces. As permutations of the diagonals these are $e, (1\,2), (3\,4), (1\,2)(3\,4)$. A turn that carries the marked axis to that of $(1\,3)$ carries this group to $\lbrace e, (1\,3), (2\,4), (1\,3)(2\,4) \rbrace$, and that is another group. $V$ contains *all* half turns of the first kind, and so every turn keeps it. Being normal depends on how a subgroup lies in the group and not only on its own table.
 :::
 
 The normal subgroups are few.

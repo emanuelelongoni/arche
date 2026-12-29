@@ -71,7 +71,7 @@ export default function Committees() {
           </>
         ) : (
           <>
-            <p>Touch the place to which {WHO[to.length]} goes. It may be its own.</p>
+            <p>Touch the place to which {WHO[to.length]} goes.{free([1, 2, 4][to.length]) ? " It may be its own." : ""}</p>
             {to.length === 2 && <p>{to[0] ^ to[1]} is not free. It is needed for 3, who sits with 1 and 2.</p>}
           </>
         )}

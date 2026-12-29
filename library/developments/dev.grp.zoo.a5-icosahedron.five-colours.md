@@ -134,13 +134,13 @@ The group moves the cosets of $H$ by $g \cdot aH = gaH$. There are $4$, $3$ or $
 $A_5$ has no subgroup with $15$, $20$ or $30$ elements, although these numbers divide $60$.
 :::
 
-So a subgroup other than the whole group has at most $12$ elements. The turns that keep one colour form such a subgroup, with $\frac{60}5 = 12$ elements. They keep three axes at right angles, and they are the turns of a tetrahedron. The turns that keep an axis through two corners are $\frac{60}6 = 10$, and those that keep an axis through two triangles are $\frac{60}{10} = 6$. *Every subgroup other than the whole group lies in one of these three sorts.*
+So a subgroup other than the whole group has at most $12$ elements. The turns that keep one colour form such a subgroup, with $\frac{60}5 = 12$ elements. They keep three axes at right angles, and they are the turns of a tetrahedron. The turns that keep an axis through two corners are $\frac{60}6 = 10$, and those that keep an axis through two triangles are $\frac{60}{10} = 6$. *Every subgroup other than the whole group [lies in one of these three sorts](/atom/grp.zoo.a5-subgroups).*
 
 ::drills missing
 
 ## A symmetry that no motion shows
 
-A turn by $72°$ and one by $144°$ about the same axis are not conjugate. As permutations of the five colours both are cycles of five.
+A turn by $72°$ and one by $144°$ about the same axis are not conjugate, although both have order five.
 
 :::atom grp.zoo.false-five-cycles-form-one-class-in-a5 | Are all cycles of five alike?
 "The $24$ cycles of five form one conjugacy class of $A_5$."
@@ -148,10 +148,10 @@ A turn by $72°$ and one by $144°$ about the same axis are not conjugate. As pe
 No. They form two classes with twelve elements each. If $x$ is a cycle of five, then $x$ is conjugate to $x^{-1}$ and not to $x^2$. This can also be seen without the solid, because $24$ does not divide $60$, and [the size of a class divides the order of the group](/read/dev.grp.actions.class-equation.conjugating-itself).
 :::
 
-But is there really a difference between the two kinds, if one only knows the table of the group and not the angles? Exchange two of the five colours *on paper*. That is, take the odd permutation $s = (1\,2)$ and replace every permutation $g$ by $sgs^{-1}$. This is a symmetry of the group $A_5$. And it exchanges the two kinds.
+But is there really a difference between the two kinds, if one only knows the table of the group and not the angles? Exchange two of the five colours *on paper*. That is, take the odd permutation $s = (1\,2)$ and replace every permutation $g$ by $sgs^{-1}$. This is a symmetry of the group $A_5$. And it exchanges the two kinds, because [a permutation that carries $x$ to $x^2$ by conjugation is odd](/atom/grp.zoo.a5-classes).
 
 :::atom grp.zoo.a5-automorphisms | All symmetries of the group
-Every automorphism of $A_5$ has the form $g \mapsto sgs^{-1}$ with exactly one $s \in S_5$. If $s$ is even, it is a conjugation from inside. If $s$ is odd, it exchanges the two classes of cycles of five.
+Every automorphism of $A_5$ has the form $g \mapsto sgs^{-1}$ with exactly one $s \in S_5$. If $s$ is even, it is a conjugation from inside.
 :::
 
 For the tetrahedron, too, there was a symmetry that no turn gives. There it was a mirror. Here a mirror does not help. *A motion $m$ of space that carries the solid to itself changes $g$ into $mgm^{-1}$, and this turns by the same angle, with or without a mirror.* So no motion of the icosahedron can carry the turns by $72°$ to those by $144°$. The table of the group has a symmetry that the solid does not show.
@@ -166,7 +166,7 @@ Sixty of the $120$ arrangements occur, namely the even ones, and each comes from
 
 - The sixty turns of the icosahedron are the even permutations of five triples of axes.
 - A normal subgroup is a union of classes, and its order divides the order of the group. For $1, 15, 20, 12, 12$ only everything or nothing is left.
-- A simple group acts so that every element is seen, or not at all. So it has no subgroup of small index, and no element of $A_5$ can make an odd permutation.
+- A simple group acts so that every element is seen, or not at all. So $A_5$ has no subgroup of index $2$, $3$ or $4$, and however it moves finitely many things, it makes only even permutations.
 - With reflections one gets $120$ symmetries, but not $S_5$.
 - Turns by $72°$ and $144°$ are different in space. An automorphism of the group exchanges them.
 

@@ -50,6 +50,8 @@ The permutations of the seven points that carry lines to lines are the invertibl
 
 Why $168$? Choose where $1$, $2$ and $4$ go. For $1$ there are seven places, for $2$ six, and for $4$ only four, since it may not land on the line through the first two. After that everything is fixed. This makes $7 \cdot 6 \cdot 4 = 168$.
 
+The same group appears [in quite another place](/read/dev.grp.zoo.psl2-f7-fano-model.two-models), among the $2 \times 2$ matrices modulo $7$, where it moves eight points.
+
 ::live grp-solids/committees
 
 ::drills renaming
@@ -183,7 +185,7 @@ In (b) hold one card in your hand and count the others by the picture that they 
 
 (b) Take one card. Every other card has exactly one picture in common with it. Each of the $k$ pictures of the card is on $k - 1$ other cards. So there are $1 + k(k - 1)$ cards. If one exchanges the words card and picture, the conditions stay the same. So there are also $1 + k(k - 1)$ pictures.
 
-(c) $1 + 8 \cdot 7 = 57$. So two cards are missing, and some pictures are on fewer than eight cards. The game still works with $55$, because leaving out cards does not harm the rule that any two cards share exactly one picture.
+(c) $1 + 8 \cdot 7 = 57$. So a game with $55$ cards cannot fulfil all conditions of (b). In fact it is such a game from which two cards were left out, so some pictures are on fewer than eight cards. It still works, because leaving out cards does not harm the rule that any two cards share exactly one picture.
 :::
 
 ::problem x.grp.zoo.matrix-groups-over-small-fields.13

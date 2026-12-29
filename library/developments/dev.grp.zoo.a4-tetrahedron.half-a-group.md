@@ -68,7 +68,7 @@ This is all. We need not look at the choices of six turns one by one, and there 
 The group $A_4$ has twelve elements and no subgroup with six elements.
 :::
 
-[Lagrange's theorem](/read/dev.grp.cosets.lagrange.equal-cosets) says that the number of elements of a subgroup divides the number of elements of the group. *It does not promise a subgroup for every divisor.* This is the smallest group in which one is missing.
+[Lagrange's theorem](/read/dev.grp.cosets.lagrange.equal-cosets) says that the number of elements of a subgroup divides the number of elements of the group. *It does not promise a subgroup for every divisor.* No [smaller group](/atom/grp.solvable.eg-a4-not-supersolvable) misses one, which we quote.
 
 :::pause no
 For the hexagon a half exists. Does the argument with squares say nothing there?
@@ -150,7 +150,7 @@ Every automorphism of $A_4$ is a new numbering of the four corners, $g \mapsto s
 ::drills thirds
 
 :::recall guess
-One gets $1$, $2$, $3$, $4$ or $12$ turns, never six. One half turn and one turn by a third already give all twelve.
+One gets $2$, $3$, $4$ or $12$ turns, never six. One half turn and one turn by a third already give all twelve.
 :::
 
 ## What to take with you
@@ -206,7 +206,7 @@ In (b) there are six ways to choose the two corners for hydrogen. How do the tur
 
 (c) The two hydrogens could be next to each other or opposite each other, and no motion carries the one arrangement to the other. So there would be two.
 
-(d) It speaks against the square, since there one would expect two. It does not prove the tetrahedron, for other arrangements could predict one substance as well, and a second substance might have been overlooked. Jacobus van 't Hoff argued in this way for the tetrahedron in 1874. The mirror images from (a) were a second and stronger reason.
+(d) It speaks against the square, since there one would expect two. It also speaks against every other rigid arrangement. If there is only one substance, each pair of places can be carried to each other pair. Then all six distances are equal, and that is the regular tetrahedron. It is still no proof. A second substance might have been overlooked, or the neighbours might change places so quickly that two arrangements cannot be separated. Jacobus van 't Hoff argued in this way for the tetrahedron in 1874. The mirror images from (a) were a second and stronger reason.
 :::
 
 ::problem x.grp.zoo.alternating-group-a4.14

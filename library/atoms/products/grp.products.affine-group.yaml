@@ -62,3 +62,13 @@ relations:
   reason: In both, the translations are the kernel of the map to the linear part, the stabiliser of the
     origin is a complement, and it acts on the translations as on the space; E(n) is the subgroup of AGL_n(R)
     with orthogonal linear part.
+requires:
+- atom: grp.products.internal-semidirect-product
+  capability: read
+  reason: The group is built from the translations and the multiplications in this way.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The affine maps are written as invertible matrices.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The multiplier is a homomorphism, and the translations are its kernel.

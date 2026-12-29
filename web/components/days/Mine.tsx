@@ -28,16 +28,18 @@ export function WhereYouWere() {
   );
 }
 
-/** The front page of somebody who wants to go on with their own work. */
+/** What somebody read and wrote last. It stands under their next step. */
 export function Mine() {
   const steps = useTrail();
   const papers = useAll();
   if (!steps || !papers) return <div className="mine" aria-hidden="true" />;
   const [last, ...rest] = steps;
   const written = papers.filter((p) => p.id.startsWith("board:") || (p.id.startsWith("page:") && p.strokes.length + p.things.length > 0)).slice(0, 4);
+  // Then their next step says all there is to say.
+  if (!last && !written.length) return null;
   return (
     <div className="mine">
-      {last ? (
+      {last && (
         <>
           <h1>
             <small>Go on where you were</small>
@@ -46,11 +48,6 @@ export function Mine() {
             </Link>
           </h1>
           {last.part && <p>You were at “{last.part.title}”.</p>}
-        </>
-      ) : (
-        <>
-          <h1>Nothing is begun yet</h1>
-          <p>What you read and write will be here, so that you can go on with it.</p>
         </>
       )}
       <div className="mine__rest">
@@ -85,11 +82,6 @@ export function Mine() {
         <section>
           <h2>Elsewhere</h2>
           <ul>
-            <li>
-              <Link href="/next" prefetch={false}>
-                What next?
-              </Link>
-            </li>
             <li>
               <Link href="/desk" prefetch={false}>
                 Your desk

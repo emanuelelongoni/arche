@@ -33,13 +33,13 @@ source:
 solves: x.grp.linear.exceptional-isomorphisms.15
 techniques:
 - atom: tech.classify-matrices-by-canonical-form
-  citation: '[[tech.classify-matrices-by-canonical-form]]: the element of order $5$ is put in a block
-    form by factoring $x^5 - 1$, and its centraliser is read off the blocks. [[tech.lift-from-a-quotient]]
-    for the step from "commute modulo scalars" to "commute".'
+  citation: '[[tech.classify-matrices-by-canonical-form]]: the element of order $5$ is put in a block form by factoring
+    $x^5 - 1$, and its centraliser is read off the blocks. [[tech.lift-from-a-quotient]] for the step from "commute
+    modulo scalars" to "commute".'
 - atom: tech.lift-from-a-quotient
-  citation: '[[tech.classify-matrices-by-canonical-form]]: the element of order $5$ is put in a block
-    form by factoring $x^5 - 1$, and its centraliser is read off the blocks. [[tech.lift-from-a-quotient]]
-    for the step from "commute modulo scalars" to "commute".'
+  citation: '[[tech.classify-matrices-by-canonical-form]]: the element of order $5$ is put in a block form by factoring
+    $x^5 - 1$, and its centraliser is read off the blocks. [[tech.lift-from-a-quotient]] for the step from "commute
+    modulo scalars" to "commute".'
 references:
 - grp.linear.projective-groups-centreless
 - grp.sylow.simple-168-first-facts
@@ -48,11 +48,16 @@ references:
 - tech.lift-from-a-quotient
 annotations:
   technique_note:
-  - '[[tech.classify-matrices-by-canonical-form]]: the element of order $5$ is put in a block form by
-    factoring $x^5 - 1$, and its centraliser is read off the blocks. [[tech.lift-from-a-quotient]] for
-    the step from "commute modulo scalars" to "commute".'
+  - '[[tech.classify-matrices-by-canonical-form]]: the element of order $5$ is put in a block form by factoring
+    $x^5 - 1$, and its centraliser is read off the blocks. [[tech.lift-from-a-quotient]] for the step from "commute
+    modulo scalars" to "commute".'
   related_uses:
-  - '[[grp.zoo.two-by-two-normal-form]], where the centraliser of a non-scalar $2 \times 2$ matrix is
-    found; [[grp.linear.projective-groups-centreless]], whose statement $(\ast)$ is the same passage from
-    commuting up to scalars to an honest statement; [[grp.sylow.simple-168-first-facts]], statement 3,
-    where the centraliser of an element of order $7$ excludes elements of order $14$ and $21$.'
+  - '[[grp.zoo.two-by-two-normal-form]], where the centraliser of a non-scalar $2 \times 2$ matrix is found; [[grp.linear.projective-groups-centreless]],
+    whose statement $(\ast)$ is the same passage from commuting up to scalars to an honest statement; [[grp.sylow.simple-168-first-facts]],
+    statement 3, where the centraliser of an element of order $7$ excludes elements of order $14$ and $21$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B22.lean
+  declaration: Arche.Lessons.Sol.L4.B22.psl34_no_element_of_order_fifteen
+  scope: Over any field with four elements, parts (a), (b) and (c) and the conclusion that PSL3 has no element of
+    order 15. It is proved that (x-1)(x^2+ex+1) annihilates A, not that it is the minimal polynomial; dimensions
+    are found by linear algebra in place of the minimal polynomial.

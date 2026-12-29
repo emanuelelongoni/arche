@@ -18,3 +18,10 @@ source:
   last: 171
 references:
 - grp.order.acc-iff-maximal-condition
+requires:
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: The hypothesis on the ordered set is the minimal condition.
+- atom: grp.order.acc-iff-maximal-condition
+  capability: state
+  reason: It says that the hypothesis is the same as the descending chain condition.

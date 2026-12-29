@@ -19,3 +19,13 @@ relations:
   target: grp.permutations.conjugation-relabels
   reason: With Y = X and f a permutation τ of X, the isomorphism σ -> f σ f^{-1} is conjugation by τ,
     and its effect on a cycle, (a_1 ... a_k) -> (f(a_1) ... f(a_k)), is the relabelling formula.
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It defines the two groups of permutations that are compared.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion is an isomorphism of groups.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: It gives the number of permutations of any finite set.

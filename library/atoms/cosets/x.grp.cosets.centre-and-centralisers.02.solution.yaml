@@ -32,13 +32,11 @@ source:
 solves: x.grp.cosets.centre-and-centralisers.02
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: '[[tech.conjugate-by-relabelling]], for the conjugates of $(1\,2)(3\,4)$ and for the fixed
-    point of a conjugate; [[tech.compare-sizes-to-force-equality]], where twelve distinct products fill
-    $A_4$.'
+  citation: '[[tech.conjugate-by-relabelling]], for the conjugates of $(1\,2)(3\,4)$ and for the fixed point of
+    a conjugate; [[tech.compare-sizes-to-force-equality]], where twelve distinct products fill $A_4$.'
 - atom: tech.conjugate-by-relabelling
-  citation: '[[tech.conjugate-by-relabelling]], for the conjugates of $(1\,2)(3\,4)$ and for the fixed
-    point of a conjugate; [[tech.compare-sizes-to-force-equality]], where twelve distinct products fill
-    $A_4$.'
+  citation: '[[tech.conjugate-by-relabelling]], for the conjugates of $(1\,2)(3\,4)$ and for the fixed point of
+    a conjugate; [[tech.compare-sizes-to-force-equality]], where twelve distinct products fill $A_4$.'
 references:
 - grp.actions.class-size-finite-order
 - grp.cosets.conjugate
@@ -48,11 +46,11 @@ references:
 - tech.conjugate-by-relabelling
 annotations:
   technique_note:
-  - '[[tech.conjugate-by-relabelling]], for the conjugates of $(1\,2)(3\,4)$ and for the fixed point of
-    a conjugate; [[tech.compare-sizes-to-force-equality]], where twelve distinct products fill $A_4$.'
+  - '[[tech.conjugate-by-relabelling]], for the conjugates of $(1\,2)(3\,4)$ and for the fixed point of a conjugate;
+    [[tech.compare-sizes-to-force-equality]], where twelve distinct products fill $A_4$.'
   related_uses:
-  - Exercise 19 finds $Z(S_n)$ by watching where conjugation sends the points of a transposition. Exercise
-    1(a) and Exercise 21 go the other way, reading the order of a centraliser off a known class size.
+  - Exercise 19 finds $Z(S_n)$ by watching where conjugation sends the points of a transposition. Exercise 1(a)
+    and Exercise 21 go the other way, reading the order of a centraliser off a known class size.
 requires:
 - atom: grp.cosets.conjugation-preserves-structure
   capability: apply
@@ -60,3 +58,8 @@ requires:
 - atom: grp.permutations.conjugacy-is-cycle-type
   capability: apply
   reason: A conjugate is found by applying the conjugator to the entries of the cycles.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B34.lean
+  declaration: Arche.Lessons.Sol.L1.B34.classesA4
+  scope: The centraliser, class and product of sizes for every element of A_4, with V and the two classes of 3-cycles
+    listed. Proved by finite computation.

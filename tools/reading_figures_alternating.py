@@ -276,3 +276,20 @@ if reading("dev.grp.renaming.no-sign.endless-hotel"):
             for y, s in zip(ys, names):
                 f.dot(cx, y, "a")
                 f.text(cx + 14, y + 5, s.replace("_S__n_", "_Sₙ_").replace("_A__n_", "_Aₙ_"), "start")
+
+if WANTED in "pages":
+    from itertools import combinations
+
+    df.HERE = DEVS / "dev.grp.renaming.three-cycle.hundred-cards/figures"
+    with Fig("a5-class-sums", 96) as f:
+        X = lambda k: 14 + 228 * k / 60
+        sums = {1 + sum(c) for r in range(5) for c in combinations((12, 12, 15, 20), r)}
+        f.line(X(0), 48, X(60), 48, "h")
+        for s in sorted(sums):
+            f.line(X(s), 48, X(s), 32)
+            f.dot(X(s), 30, "a" if 60 % s == 0 else "c", 3.4)
+        for d in (k for k in range(1, 61) if 60 % k == 0):
+            f.line(X(d), 48, X(d), 64)
+            f.dot(X(d), 66, "a" if d in sums else "b", 3.4)
+        f.text(X(1), 17, "1", size=12); f.text(X(60), 17, "60", size=12)
+        f.text(128, 17, "sums", size=12); f.text(128, 88, "divisors", size=12)

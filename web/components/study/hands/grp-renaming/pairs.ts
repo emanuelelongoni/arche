@@ -1,5 +1,5 @@
 /** The pairs of rooms that change places: some of them near the middle, and perhaps all from `END` on. */
-export const START = -3;
+export const START = -2;
 export const END = 4;
 export type Pairs = { some: number[]; tail: boolean };
 export const has = (a: Pairs, k: number) => (k >= END ? a.tail : a.some.includes(k));

@@ -5,7 +5,7 @@ import { Choose, Scrub } from "../kit";
 import { END, has, left, START, type Pairs } from "./pairs";
 import "./renaming.css";
 
-const LAST = 7;
+const LAST = 6;
 const FROM: [string, Pairs, number][] = [
   ["The hotel", { some: [0, 1, 2, 3], tail: true }, 1],
   ["Two steps", { some: [0, 1, 2, 3], tail: true }, 2],
@@ -28,7 +28,7 @@ export default function Hotel() {
     <>
       <Choose names={FROM.map((f) => f[0])} at={at} on={(i) => (set(FROM[i][1]), move(FROM[i][2]))} label="Begin with" />
       <div className="hotel">
-        <svg viewBox="0 0 560 208" className="art renames" role="group" aria-label="Rooms of an endless hotel; touch a pair to let its guests change places">
+        <svg viewBox="0 0 470 208" className="art renames" role="group" aria-label="Rooms of an endless hotel; touch a pair to let its guests change places">
           {KS.map((k) => {
             const [one, two] = [has(a, k), has(a, k - step)];
             return (
@@ -41,7 +41,7 @@ export default function Hotel() {
                 {rest.includes(k) && <path d={bow(k, 180, 1)} className="swap" />}
                 {[0, 1].map((i) => (
                   <g key={i}>
-                    <text x={x(2 * k + i)} y={77} style={{ fontSize: 12.5 }}>
+                    <text x={x(2 * k + i)} y={77} style={{ fontSize: 14.5 }}>
                       {String(2 * k + i).replace("-", "−")}
                     </text>
                     <circle cx={x(2 * k + i)} cy={184} r={4} className={rest.includes(k) ? "place place--left" : "place"} />
@@ -50,7 +50,7 @@ export default function Hotel() {
               </g>
             );
           })}
-          <text x={x(2 * LAST + 1) + 22} y={77} style={{ fontSize: 12.5 }}>…</text>
+          <text x={x(2 * LAST + 1) + 22} y={77} style={{ fontSize: 14.5 }}>…</text>
         </svg>
         <p>
           Touch a pair to let its guests change places. The pairs from room 8 on go together. The second action is the first one, moved on by <Scrub value={step} min={1} max={3} label="Step, in pairs of rooms" on={move} /> {step === 1 ? "pair" : "pairs"} of rooms.

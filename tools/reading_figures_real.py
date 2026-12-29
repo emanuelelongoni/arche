@@ -484,3 +484,98 @@ with Fig("fences", 180) as f:
     for r in (.4, .8, 1.2, 1.6):
         f.raw(f'<circle class="h" cx="{n1(X(2.3))}" cy="{n1(Y(1))}" r="{n1(74 * r)}"/>' if r < .9 else "")
     f.dot(X(2.3), Y(1), "o"); f.text(X(2.3) + 9, Y(1) + 5, "tree", "start", 13); f.dot(X(1.5), Y(1), "a")
+
+# ---------------------------------------------------------------- What does the second derivative decide?
+reading("dev.ana.linearise.level-point.every-line-goes-up")
+
+with Fig("between", 170) as f:
+    X, Y = lambda x: 128 + 80 * x, lambda y: 140 - 80 * y
+    a, b = 1.27, 1.27 / 2 ** .5
+    one = [(-a + 2 * a * i / 60) for i in range(61)]
+    two = [(b - 2 * b * i / 60) for i in range(61)]
+    f.path("M" + "L".join([f"{n1(X(x))} {n1(Y(x * x))}" for x in one] + [f"{n1(X(x))} {n1(Y(2 * x * x))}" for x in two]) + "Z", "wash")
+    curve(f, lambda x: x * x, X, Y, -a, a); curve(f, lambda x: 2 * x * x, X, Y, -b, b)
+    f.line(X(-1.4), Y(-.35), X(1.4), Y(.35), "h"); f.line(X(-.2), Y(-.34), X(.9), Y(1.53), "h")
+    f.dot(X(0), Y(0), "a")
+    f.text(X(1.34), Y(1.05), "_y_ = _x_²", "middle", 12); f.text(X(.05), Y(1.66), "_y_ = 2_x_²", "middle", 12)
+
+with Fig("contours", 300) as f:
+    for k, (F, name) in enumerate(((lambda x, y: x * x + .5 * y * y, "a pit"), (lambda x, y: x * x - y * y, "a pass"), (lambda x, y: x * x, "a level valley"))):
+        cx, cy = (72, 60) if k == 0 else (190, 60) if k == 1 else (128, 208)
+        X, Y = (lambda x, cx=cx: cx + 48 * x), (lambda y, cy=cy: cy - 48 * y)
+        for v in ((.12, .4, .9) if k == 0 else (-.6, -.2, .2, .6) if k == 1 else (.06, .3, .7)):
+            level(f, F, X, Y, (-1, 1, -1, 1), v, "h" if k != 1 or v < 0 else "h", n=30)
+        if k == 1:
+            f.line(X(-1), Y(-1), X(1), Y(1)); f.line(X(-1), Y(1), X(1), Y(-1))
+        if k == 2:
+            f.line(X(0), Y(-1), X(0), Y(1))
+        f.dot(X(0), Y(0), "a"); f.text(cx, cy + 72, name, size=13)
+
+# ---------------------------------------------------------------- When is a lowest point nearby the lowest of all?
+reading("dev.ana.linearise.convex-test.one-hollow")
+
+with Fig("map", 200) as f:
+    X, Y = lambda x: 56 + 44 * x, lambda y: 100 - 22 * y
+    F = lambda x, y: x * x + y * y * (1 - x) ** 3
+    rim = [(1 + (4.4 - 1) * i / 60) for i in range(1, 61)]
+    side = [(x, x / (x - 1) ** 1.5) for x in rim if x / (x - 1) ** 1.5 <= 4]
+    f.path("M" + "L".join([f"{n1(X(x))} {n1(Y(y))}" for x, y in [(side[0][0], 4)] + side + [(4.4, 4)]]) + "Z", "wash")
+    f.path("M" + "L".join([f"{n1(X(x))} {n1(Y(-y))}" for x, y in [(side[0][0], 4)] + side + [(4.4, 4)]]) + "Z", "wash")
+    for v in (.15, .5, 2, 4): level(f, F, X, Y, (-1, 4.4, -4, 4), v, "h", n=90)
+    f.raw(f'<path class="h" stroke-dasharray="4 4" d="M{n1(X(1))} {n1(Y(4))}V{n1(Y(-4))}"/>')
+    f.dot(X(0), Y(0), "a")
+    f.text(X(3.5), Y(2.6), "lower", size=12); f.text(X(3.5), Y(-3), "lower", size=12)
+
+with Fig("chord", 150) as f:
+    X, Y = lambda x: 128 + 52 * x, lambda y: 128 - 30 * y
+    g = lambda x: .75 * x * x + .12 * x ** 3 + .1
+    curve(f, g, X, Y, -2, 1.8)
+    a, b = -1.5, 1.5
+    f.line(X(a), Y(g(a)), X(b), Y(g(b)), "h")
+    f.dot(X(a), Y(g(a)), "a"); f.dot(X(b), Y(g(b)), "a")
+    f.text(X(a) - 8, Y(g(a)) + 18, "_x_"); f.text(X(b) + 10, Y(g(b)) + 18, "_y_")
+
+with Fig("strings", 170) as f:
+    cx, cy = 128, 92
+    for k in range(3):
+        w = math.radians(90 + 120 * k)
+        x, y = cx + 66 * math.cos(w), cy - 66 * math.sin(w)
+        f.line(cx, cy, x, y); f.dot(x, y, "o")
+    f.dot(cx, cy, "a")
+    p = "M" + "L".join(f"{n1(cx + 18 * math.cos(math.radians(a)))} {n1(cy - 18 * math.sin(math.radians(a)))}" for a in range(-30, 91, 6))
+    f.path(p, "h"); f.text(cx + 40, cy - 14, "120°", size=12)
+
+# ---------------------------------------------------------------- What do peaks, passes and pits count together?
+reading("dev.top.morse.heights.seven-summits")
+
+with Fig("pass", 170) as f:
+    X, Y = lambda x: 128 + 62 * x, lambda y: 84 - 62 * y
+    F = lambda x, y: (x * x + y * y) ** 2 - 2 * (x * x - y * y)
+    for v in (-.8, -.4, 0, .9, 2.4): level(f, F, X, Y, (-1.95, 1.95, -1.25, 1.25), v, "l" if v == 0 else "h", n=100)
+    f.dot(X(-1), Y(0), "o"); f.dot(X(1), Y(0), "o"); f.dot(X(0), Y(0), "a")
+
+with Fig("sea", 190) as f:
+    pts = [(128 + 62 * math.cos(math.radians(60 * k + 10)), 95 - 52 * math.sin(math.radians(60 * k + 10))) for k in range(6)]
+    f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts) + "Z", "wash")
+    for k in range(6):
+        (x, y), (u, v) = pts[k], pts[(k + 1) % 6]
+        f.line(x, y, u, v); f.line(x, y, 120, 90)
+        d = math.hypot(x - 128, y - 95); f.line(x, y, x + 34 * (x - 128) / d, y + 34 * (y - 95) / d, "h")
+    for x, y in pts + [(120, 90)]: f.dot(x, y, "a")
+    f.text(238, 22, "sea", size=13); f.text(16, 182, "sea", "start", 13)
+
+with Fig("ring", 104) as f:
+    for m, low in enumerate(((0, 1), (0, 3), (0, 2, 4))):
+        cx, cy = 46 + 82 * m, 50
+        q = [(cx + 32 * math.sin(math.radians(60 * k)), cy - 32 * math.cos(math.radians(60 * k))) for k in range(6)]
+        for k in range(6):
+            f.line(*q[k], *q[(k + 1) % 6], "l" if k in low and (k + 1) % 6 in low else "h"); f.line(cx, cy, *q[k], "l" if k in low else "h")
+        for k in range(6): f.dot(*q[k], "a" if k in low else "o", 4)
+        f.dot(cx, cy, "c", 4.6)
+        f.text(cx, 100, ("one", "two", "three")[m], size=12)
+
+with Fig("torus", 200) as f:
+    f.raw('<path class="wash" fill-rule="evenodd" d="M62 100A66 88 0 1 1 194 100A66 88 0 1 1 62 100ZM106 100A22 40 0 1 1 150 100A22 40 0 1 1 106 100Z"/><ellipse class="l" cx="128" cy="100" rx="66" ry="88"/><ellipse class="l" cx="128" cy="100" rx="22" ry="40"/>')
+    for y, k, name in ((188, "a", "pit"), (140, "b", "pass"), (60, "b", "pass"), (12, "a", "peak")):
+        f.dot(128, y, k)
+        f.text(206, y + 5, name, "start", 13); f.line(136, y, 200, y, "h")

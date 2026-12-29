@@ -4,7 +4,8 @@ piles:
   title: Find the shares
   show: 2
   place: after the theorem on mixtures
-  note: '*Multiply by a tone and integrate.* All other tones disappear, and what remains is one share. If a formula for
+  note: '*Multiply by a tone and integrate.* All other tones disappear, and what remains is one share. For this the integral of the square of
+    the tone must be $1$. For $\sin n\pi x$ on $[0, 1]$ it is $\frac12$, so there one takes twice the integral. If a formula for
     the function already is a mixture of sines, read the shares off. Then ask whether the function fits the ends.'
   items:
   - id: dev.ana.ends.basis.turned-round/cube-of-a-sine
@@ -52,8 +53,8 @@ piles:
     answer:
     - 1
     - 3
-    explanation: All shapes $u_n$ are $0$ at $0$ and at $1$, so the sum is $0$ there. The functions $1$, $x$ and $\cos\pi
-      x$ are not $0$ at both ends. The other two have a continuous second derivative and are $0$ at both ends, so the theorem
+    explanation: All shapes $u_n$ are $0$ at $0$ and at $1$, so the sum is $0$ there. Each of the functions $1$, $x$ and $\cos\pi
+      x$ is different from $0$ at one end at least. The other two have a continuous second derivative and are $0$ at both ends, so the theorem
       promises it for them. In the mean the sum is $f$ for all five.
     lean:
       status: certified

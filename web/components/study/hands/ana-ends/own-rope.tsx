@@ -183,10 +183,12 @@ function Diagonal({ svg, r, knots, first }: Part) {
   const Y = scale(0, top, 270, 160);
   const shares = first.slice(0, 4).map((l) => 1 / l);
   const known = shares.reduce((a, b) => a + b, 0);
+  // Rounded down, with room for the error of the area, so that it stays a bound.
+  const least = Math.floor(100 / (r.area + 1e-5)) / 100;
   let at = L;
   return {
     tall: 330,
-    says: `How far each place gives way to its own push. The area is ${dec(r.area, 3)}`,
+    says: `How far each place gives way to its own push. The area is about ${dec(r.area, 3)}`,
     drawing: (
       <>
         <Strip svg={svg} p={r.p} knots={knots} />
@@ -202,12 +204,12 @@ function Diagonal({ svg, r, knots, first }: Part) {
     ),
     words: (
       <>
-        <p className="big">The area is {dec(r.area, 3)}, and so is the sum over all your tones.</p>
+        <p className="big">The area is about {dec(r.area, 3)}, and so is the sum over all your tones.</p>
         <p>
-          The first four give {shares.map((v) => dec(v, 3)).join(" + ")} = {dec(known, 3)}. All the others together have what remains, {dec(r.area - known, 3)}, the pale piece of the bar. Nobody has calculated them.
+          The first four give about {shares.map((v) => dec(v, 3)).join(", ")}, and together about {dec(known, 3)}. All the others together have what remains, about {dec(r.area - known, 3)}, the pale piece of the bar. For this one need not calculate any of them.
         </p>
         <p>
-          The area alone says that <i>λ</i>₁ is greater than {dec(1 / r.area)}. It is {dec(first[0])}.
+          The area alone says that <i>λ</i>₁ is greater than {dec(least)}. It is about {dec(first[0])}.
         </p>
       </>
     ),

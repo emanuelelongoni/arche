@@ -10,12 +10,12 @@
     scope: "Green kernel from two homogeneous solutions with endpoint and Wronskian checks, diagonal, exact integral and strict bounds."
 - id: m2
   place: '''Shares'', the second pause'
-  claim: The functions sin(n pi x) are 0 at 0 and 1 and satisfy -u'' = n^2 pi^2 u, and these numbers have no upper bound.
+  claim: For n >= 1 the functions sin(n pi x) are 0 at 0 and 1 and satisfy -u'' = n^2 pi^2 u, and these numbers have no upper bound.
   lean:
     status: certified
     path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsBasisTurnedRound1/Sines.lean
     declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsBasisTurnedRound1.Sines.certificate
-    scope: "Endpoints and differential equations for all natural indices, and unboundedness of their eigenvalues."
+    scope: "Endpoints and differential equations for all natural indices, and unboundedness of these numbers. For n = 0 the function is 0, so the eigenfunctions are those with n >= 1."
 - id: m3
   place: Caption of the picture 'give'
   claim: For the lowest eigenvalue lambda_1 of -((1/7 + x)u')' = lambda u with u(0) = u(1) = 0 the quotient of 1/lambda_1
@@ -24,7 +24,7 @@
     status: certified
     path: lean/Arche/Lessons/Astra/ClaimsDevAnaEndsBasisTurnedRound1/Share.lean
     declaration: Arche.Lessons.Astra.ClaimsDevAnaEndsBasisTurnedRound1.Share.certificate
-    scope: "For the real first mode with no interior zero supplied by ana.ends.tones (b), proves both strict share bounds by rational comparisons and Rolle."
+    scope: "For the real first mode with no interior zero supplied by ana.ends.tones (b), proves both strict share bounds by rational comparisons and Rolle. The decimals of the tones in the text are not part of it."
 - id: m4
   place: '''Can there be no tone at all?'''
   claim: For every complex lambda the only solution of -u'' = lambda u on [0,1] with u(0) = u'(0) = 0 is 0. For continuous

@@ -48,7 +48,7 @@ export const pieces = {
       for (const c of [1, 2, 3]) S("path", { d: now.flatMap((r, y) => r.map((v, x) => (v === c ? `M${(x * w).toFixed(2)} ${(y * w).toFixed(2)}h${(w + 0.3).toFixed(2)}v${(w + 0.3).toFixed(2)}h${(-w - 0.3).toFixed(2)}Z` : ""))).join(""), class: `ca-fur${c}` }, svg);
       says.textContent = k === 0 ? "No step has been done yet." : `After ${k} ${k === 1 ? "step" : "steps"}.${home ? " The picture is back, with every point in its place." : ""}`;
     };
-    box.append(says, choice([[24, "24 points"], [25, "25 points"], [29, "29 points"]], 24, (v) => ((N = v), (k = 0), draw())), buttons([["One step", () => (k++, draw())], ["Begin again", () => ((k = 0), draw())]]));
+    box.append(says, choice([[24, "24 × 24 points"], [25, "25 × 25 points"], [29, "29 × 29 points"]], 24, (v) => ((N = v), (k = 0), draw())), buttons([["One step", () => (k++, draw())], ["Begin again", () => ((k = 0), draw())]]));
     draw();
   },
 
@@ -152,10 +152,11 @@ export const pieces = {
 
   mirror(box) {
     let kind = "diagonal", v = [3, 1];
+    // The point stays where the whole parallelogram fits: its far corner is (x + y, x + y) or (2x, 0).
     const best = { diagonal: null, flat: null }, k = 44, O = [350, 220], svg = picture(box, "0 0 700 440", "Squared paper with a mirror, a point and its image"), says = line(), on = ([x, y]) => [O[0] + k * x, O[1] - k * y];
     const back = group(svg), fig = group(svg);
     for (let x = -7; x <= 7; x++) for (let y = -4; y <= 4; y++) { const [a, b] = on([x, y]); S("circle", { cx: a, cy: b, r: 3, class: "ca-grid" }, back); }
-    const g = grip(svg, { label: () => "The point", cls: "ca-grip", step: k, at: () => on(v), to: ([x, y]) => { const c = (z, m) => Math.max(-m, Math.min(m, Math.round(z))); v = [c((x - O[0]) / k, kind === "flat" ? 7 : 4), c((O[1] - y) / k, 4)]; draw(); } });
+    const g = grip(svg, { label: () => "The point", cls: "ca-grip", step: k, at: () => on(v), to: ([x, y]) => { const c = (z, m) => Math.max(-m, Math.min(m, Math.round(z))); const a = c((x - O[0]) / k, kind === "flat" ? 3 : 4), b = c((O[1] - y) / k, 4); v = [a, kind === "flat" ? b : Math.max(-4 - a, Math.min(4 - a, b))]; draw(); } });
     const draw = () => {
       const w = X.mirrors[kind](v), a = X.area(v, w), o = on([0, 0]), p = on(v), q = on(w), s = on([v[0] + w[0], v[1] + w[1]]), m = kind === "flat" ? [on([-7.6, 0]), on([7.6, 0])] : [on([-4.7, -4.7]), on([4.7, 4.7])];
       if (a) best[kind] = Math.min(best[kind] ?? 99, a);

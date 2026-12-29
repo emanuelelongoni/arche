@@ -50,5 +50,10 @@ assert.equal(X.area([1, 0], X.mirrors.diagonal([1, 0])), 1);
 assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8].map((k) => 2 ** k % 51), [2, 4, 8, 16, 32, 13, 26, 1]);
 { let deck = [...Array(52).keys()], k = 0; do { deck = deck.map((_, i) => deck[i % 2 ? 26 + (i - 1) / 2 : i / 2]); k++; } while (deck.some((c, i) => c !== i)); assert.equal(k, 8); }
 for (const p of [2, 3, 5, 7]) for (let k = 0; k < p; k++) assert.equal(((k < p - 1 ? k + 1 : 0) - k + p * p) % p, 1);
-assert(2 ** 64 > 18e18);
+// The point of the piece "mirror" keeps all corners on the paper, which shows |x| <= 7 and |y| <= 4
+for (let x = -4; x <= 4; x++) for (let y = Math.max(-4, -4 - x); y <= Math.min(4, 4 - x); y++) assert(Math.abs(x + y) <= 4);
+// Fibonacci: the period is twice that of the cat, modulo p and modulo p * p
+for (const N of [7, 11, 13, 49, 121, 169]) { let [a, b] = [1, 0], k = 0; do { [a, b] = [(a + b) % N, a]; k++; } while (a !== 1 || b !== 0); assert.equal(k, 2 * X.period(N)); }
+// Primes for which the picture needs all p + 1 steps
+{ let all = 0, full = 0; for (let p = 7; p < 2000; p++) if (prime(p)) { all++; if (X.period(p) === p + 1) full++; } console.log("full p + 1 steps:", full, "of", all, "primes"); assert(Math.abs(full / all - 0.39) < 0.04); }
 console.log("canonical: all numbers agree");

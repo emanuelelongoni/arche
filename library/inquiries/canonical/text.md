@@ -38,7 +38,7 @@ Let the film run backwards. The step back is $(x, y) \mapsto (x - y,\, 2y - x)$.
 +++ A hint
 The quarter turn is $T(x, y) = (y, -x)$. Compare "first the step back, then $T$" with "first $T$, then the step forward".
 +++ Ours
-First $T$, then the step forward: $(x, y) \mapsto (y, -x) \mapsto (2y - x,\; y - x)$. First the step back, then $T$: $(x, y) \mapsto (x - y,\, 2y - x) \mapsto (2y - x,\; y - x)$. They are the same. So $TA^{-1} = AT$, or $A^{-1} = T^{-1}AT$. If somebody holds the picture turned by a quarter, they cannot tell the film from the one that runs backwards.
+First $T$, then the step forward: $(x, y) \mapsto (y, -x) \mapsto (2y - x,\; y - x)$. First the step back, then $T$: $(x, y) \mapsto (x - y,\, 2y - x) \mapsto (2y - x,\; y - x)$. They are the same. So $TA^{-1} = AT$, or $A^{-1} = T^{-1}AT$. If somebody looks at the picture turned in this way, they cannot tell the film from the one that runs backwards. (This is a quarter turn about the point $(0, 0)$ in the corner, calculated modulo $N$ like everything here. If one turns the square itself about its middle, one row comes to stand on the other side, and one has to push the picture back by this row.)
 :::
 
 So two moves can look quite different and still be the same, seen from another side. That is what we want to understand.
@@ -55,7 +55,7 @@ Here are two moves of seven points. Each arrow says where a point goes.
 :::piece names
 :::
 
-*On the right side you may exchange the names of two points: press one after the other.* The arrows on the right remain between the same things, only the names wander. Can both sides be made to agree?
+*On the right side you may exchange the names of two points: press one after the other.* The right side is then drawn again with the numbers in their old order. So on the paper the arrows move and the numbers stay. But it is still the same move, and only two names have been exchanged. Can both sides be made to agree?
 
 For points it is easy to say what counts. Follow a point until it comes back. This gives a *cycle*. The names do not matter, but the lengths of the cycles do.
 
@@ -136,7 +136,7 @@ Back to the cat, now with a prime $p$ in place of $24$. The picture is a plane w
 :::piece orbit
 :::
 
-*Press a point.* You see all the places that it visits until it returns. For one of the primes there are points that never leave a line through zero. Which prime is it?
+*Press a point.* You see all the places that it visits until it returns. For one of the primes there are points other than zero that never leave their line through zero. Which prime is it?
 
 If a point $v \neq 0$ stays on its line through zero, then $Av = \lambda v$ with a number $\lambda$. Then one knows everything about it: after $k$ steps it is at $\lambda^kv$. If one finds two such points on different lines, one takes them as a basis, and the move becomes the simplest that one can think of: the one coordinate is multiplied by $\lambda$, the other one by $\mu$.
 
@@ -164,7 +164,7 @@ It is even enough to take half as many. For $\lambda = \left(\frac{1+r}2\right)^
 
 ## If the lines are missing
 
-For $p = 7$ no point stays on its line. Then one does not find any names in which the move is a multiplication by two numbers. But something else is always possible: take *any* point $v$ that is not a multiple of its image and choose $v$ and $Av$ as the basis.
+For $p = 7$ no point but zero stays on its line. Then one does not find any names in which the move is a multiplication by two numbers. But something else is always possible: take *any* point $v$ for which $Av$ is not a multiple of $v$, and choose $v$ and $Av$ as the basis.
 
 :::try companion
 Let $A$ be a table with two rows and columns, over any field, that is not a multiple of $1$. Let $t$ be its trace and $d$ its determinant. Show that $A$ is similar to $\begin{pmatrix} 0 & -d\\ 1 & t\end{pmatrix}$.
@@ -219,7 +219,7 @@ So everything depends on which numbers are available, and on the case in which s
 # Chains
 @ What does a move look like that destroys everything in the end?
 
-Take the polynomials whose degree is at most $4$ and the move "take the derivative". It makes $x^4$ into $4x^3$, then $12x^2$, $24x$, $24$, and then $0$. After five steps everything is gone. Such a move is called *nilpotent*.
+Take the polynomials with real coefficients whose degree is at most $4$, and the move "take the derivative". It makes $x^4$ into $4x^3$, then $12x^2$, $24x$, $24$, and then $0$. After five steps everything is gone. Such a move is called *nilpotent*.
 
 :::try difference
 Another move on the same polynomials is "take the difference": $f(x)$ goes to $f(x + 1) - f(x)$. Show that both are the same move with different names. Which polynomials take the place of $\frac{x^k}{k!}$?
@@ -228,7 +228,7 @@ The derivative takes $\frac{x^k}{k!}$ to $\frac{x^{k-1}}{(k-1)!}$. Which polynom
 +++ Another hint
 Think of Pascal's triangle.
 +++ Ours
-Let $b_k = \frac{x(x-1)\cdots(x-k+1)}{k!}$, and $b_0 = 1$. By the rule of Pascal's triangle, $\binom{x+1}k - \binom xk = \binom x{k-1}$ for all whole $x \geq 0$, and so for all $x$, since both sides are polynomials. So the difference takes $b_k$ to $b_{k-1}$ for $k \geq 1$ and $b_0$ to $0$.
+Let $b_k = \frac{x(x-1)\cdots(x-k+1)}{k!}$, and $b_0 = 1$. By the rule of Pascal's triangle, $\binom{x+1}k - \binom xk = \binom x{k-1}$ for all whole $x \geq 0$, and so for all $x$, since both sides are real polynomials, and they agree at infinitely many places. So the difference takes $b_k$ to $b_{k-1}$ for $k \geq 1$ and $b_0$ to $0$.
 
 The polynomials $\frac{x^k}{k!}$ for $k = 0, \dots, 4$ form a basis, and so do the $b_k$, since each degree occurs once. Let $P$ be the linear map with $P\frac{x^k}{k!} = b_k$. Then "derivative, then $P$" and "$P$, then difference" do the same to each basis vector. So the difference is $P\,(\text{derivative})\,P^{-1}$.
 :::
@@ -259,7 +259,7 @@ Let $N$ be a nilpotent move of a space $V$ of finite dimension. Show that $V$ ha
 +++ A hint
 By induction on the dimension. The image $NV$ is smaller than $V$ (if $V \ne 0$). Suppose that it already has such a basis.
 +++ Another hint
-Each chain in $NV$ can be made longer by one at its beginning. Then something is still missing at the end.
+Each chain in $NV$ can be made longer by one at its beginning. Then something may still be missing at the end.
 +++ Ours
 If $V \neq 0$, then $NV \neq V$, for otherwise $N^kV = V$ for all $k$. So by induction $NV$ has a basis of chains, with beginnings $w_1, \dots, w_s$ and lengths $m_1, \dots, m_s$. Choose $v_i$ with $Nv_i = w_i$. So we get chains $v_i, Nv_i, \dots$ of length $m_i + 1$. Their last vectors $z_i = N^{m_i}v_i$ are independent and lie in the kernel of $N$. Complete them by $u_1, \dots, u_t$ to a basis of the kernel. Each $u_j$ is a chain of length one.
 
@@ -304,7 +304,7 @@ So if $T = S^2$, then cycles of even length can arise in $T$ only in pairs. For 
 :::
 
 :::try mirrorhalf
-A mirror sends $(x, y)$ to $(-x, y)$. Show that no real move of the plane is a half of it. And show that the mirror of the line, $x \mapsto -x$, gets a half if one doubles the line, that is, for $(x, y) \mapsto (-x, -y)$.
+A mirror sends $(x, y)$ to $(-x, y)$. Show that no real *linear* move of the plane is a half of it. And show that the mirror of the line, $x \mapsto -x$, gets a half if one doubles the line, that is, for $(x, y) \mapsto (-x, -y)$.
 +++ Ours
 If $S^2$ is the mirror, then $(\det S)^2 = -1$. For real numbers this is impossible. But $(x, y) \mapsto (-x, -y)$ is a half turn, and a quarter turn is a half of it.
 
@@ -338,7 +338,9 @@ Conversely, if two chains $a_1, \dots, a_k$ and $b_1, \dots, b_l$ with $k = l$ o
 $5, 4, 4, 3, 1$: the pairs $(5, 4)$ and $(4, 3)$, and the $1$ alone. So there is a half. $5, 3, 1$: the $5$ finds no partner, so there is none.
 :::
 
-So the difficulty lies only at the number $0$. An *invertible* complex move [always has a half](A:lin.operator.square-root). For $1 + N$ with nilpotent $N$ one can even write it down, by the series for the square root, which breaks off:
+What about a complex move $T$ of a space of finite dimension that is not nilpotent? If it is *invertible*, it [always has a half](A:lin.operator.square-root). In general the space is the sum of two parts, and $T$ takes each to itself. On the one it is invertible, on the other nilpotent. They are the image and the kernel of a high power $T^m$, as the next chapter shows. If $S^2 = T$, then $ST = S^3 = TS$, so $S$ takes the image and the kernel of $T^m$ to themselves too. On the second part it is a half of the nilpotent part of $T$. Conversely a half on each part gives a half on the whole space. So $T$ has a half exactly if its nilpotent part has one, and the difficulty lies only at the number $0$.
+
+For $1 + N$ with nilpotent $N$ one can even write it down, by the series for the square root, which breaks off:
 
 :::try rootseries
 Find a half of $1 + N$ if $N^3 = 0$ and one may divide by $2$.
@@ -367,7 +369,7 @@ So exchanging finitely many points cannot be spread out over time. A turn of a d
 # Everything ends at one place
 @ How probable is it that a random move destroys everything?
 
-Take $n$ points and draw an arrow from each one to a point that is chosen at random, possibly to itself. If one follows the arrows, one arrives in a circle some time. It can happen that all points arrive at *one* place, which points to itself.
+Take $n$ points and draw an arrow from each one to a point that is chosen at random, possibly to itself. Here and below each of the $n$ points is equally probable as the end of an arrow, and no arrow depends on the others. If one follows the arrows, one arrives in a circle some time. It can happen that all points arrive at *one* place, which points to itself.
 
 :::piece ends
 :::
@@ -375,13 +377,13 @@ Take $n$ points and draw an arrow from each one to a point that is chosen at ran
 *Toss once a few times, and then a thousand times.* What do you suspect for three, four and five points?
 
 :::try absorb
-Let $k$ of $n$ points be *holes*, $1 \leq k \leq n$. From each of the other $n - k$ points an arrow goes to any of the $n$ points, chosen at random. Show: the probability that every point ends in a hole is $\frac kn$.
+Let $k$ of $n$ points be *holes*, $1 \leq k \leq n$. From each of the other $n - k$ points an arrow goes to any of the $n$ points, chosen at random as above. Show: the probability that every point ends in a hole is $\frac kn$.
 +++ A hint
 By induction on $n - k$. Let $j$ be the number of the points that point directly to a hole. What must the others do then?
 +++ Another hint
 Now make these $j$ points the new holes, and forget the old ones.
 +++ Ours
-If $k = n$, it is certain. Now let $k < n$, and put $m = n - k$. Let $j$ be the number of points that point directly to a hole. If $j = 0$, no point ends in a hole. If $j \geq 1$, then the other $m - j$ points point to one of the $m$ points that were no holes, each with the same probability. All end in a hole exactly if these end in one of the $j$ points. That is the same question with $m$ points and $j$ holes, and by induction the probability is $\frac jm$. This is also right for $j = 0$.
+If $k = n$, it is certain. Now let $k < n$, and put $m = n - k$. Let $j$ be the number of points that point directly to a hole. If $j = 0$, no point ends in a hole. If $j \geq 1$, then the other $m - j$ points point to one of the $m$ points that were no holes, each with the same probability, and still independently of each other. All end in a hole exactly if these end in one of the $j$ points. That is the same question with $m$ points and $j$ holes, and by induction the probability is $\frac jm$. This is also right for $j = 0$.
 
 So the probability we look for is the average of $\frac jm$. Each of the $m$ points points to a hole with probability $\frac kn$. So $j$ is $m\frac kn$ on average, and $\frac jm$ is $\frac kn$.
 :::
@@ -396,7 +398,7 @@ So of the $n^n$ ways of drawing the arrows $n^{n-1}$ end at one place. These are
 
 ## The same for spaces
 
-Now let a random table with $n$ rows and columns be given, over a field with $q$ elements. When does everything end at zero, that is, when is it nilpotent? The set has $n$ points and the answer $\frac1n$. The space has $q^n$ points. One hardly dares to hope.
+Now let a random table with $n$ rows and columns be given, over a field with $q$ elements. All $q^{n^2}$ tables shall be equally probable. When does everything end at zero, that is, when is it nilpotent? The set has $n$ points and the answer $\frac1n$. The space has $q^n$ points. One hardly dares to hope.
 
 :::try twoparts
 Let $A$ be any move of a space $V$ of finite dimension. Show that $V$ is the sum of two parts $U$ and $W$, with only $0$ in common, so that $A$ takes each part to itself, is invertible on $U$ and nilpotent on $W$. Show that there is only one such pair.
@@ -427,7 +429,7 @@ As $(n-1)^2 + (n - 1) = n^2 - n$, the last product is $q^{n^2-n}(q^n - 1) = q^{n
 :::
 
 :::law One over the number of points
-A random map of a set with $n \geq 1$ points to itself ends at one place with the probability $\frac1n$. A random linear map of a space with $Q$ points to itself, over a finite field, is nilpotent with the probability $\frac1Q$.
+Let all maps of a set with $n \geq 1$ points to itself be equally probable. Then a random one ends at one place with the probability $\frac1n$. Let all linear maps of a space with $Q$ points to itself, over a finite field, be equally probable. Then a random one is nilpotent with the probability $\frac1Q$.
 :::
 
 In both cases it is one over the number of *points*. For the space this is $q^n$, since $\frac{q^{n^2-n}}{q^{n^2}} = \frac1{q^n}$. Nathan Fine and Israel Herstein found the second part in 1958. That the two sentences are so alike has made people look for a common reason, and Tom Leinster found a proof that is nearly the same for both.
@@ -437,7 +439,7 @@ In both cases it is one over the number of *points*. For the space this is $q^n$
 :::
 
 # Where portraits end
-@ When does no list of numbers decide any more?
+@ What if fewer names are allowed, or if one looks at two moves at once?
 
 ## Whole numbers
 
@@ -460,7 +462,7 @@ There is also a shorter way: calculate modulo $2$.
 *Modulo $2$.* There $-1 = 1$, so $B$ becomes the move that does nothing. From $PA = BP = P$ it would follow that $A$ does nothing. But it exchanges $x$ and $y$ also modulo $2$.
 :::
 
-So the table of a move over the whole numbers knows more than its traces and its ranks. Such questions lead deep into the theory of numbers. There is a method that decides always whether two tables of whole numbers are the same in this sense. Fritz Grunewald and Ran Sarkisyan found it independently of each other about 1980. But there is no portrait that one can see at a glance.
+So the table of a move over the whole numbers knows more than its traces and its ranks. Such questions lead deep into the theory of numbers. There is a method that decides always whether two tables of whole numbers are the same in this sense. R. A. Sarkisyan and Fritz Grunewald found it independently of each other, and published it in 1979 and 1980. But there is no portrait that one can see at a glance.
 
 ## Two moves at once
 
@@ -480,11 +482,13 @@ If $B_i' = QB_iQ^{-1}$ for all $i$, let $P$ have the block $Q$ everywhere on the
 Conversely let $PX = XP$ and $PY = Y'P$ with an invertible $P$. For the block $P_{ij}$ the first equation says $jP_{ij} = iP_{ij}$, so $P_{ij} = 0$ for $i \neq j$. Only the blocks $P_i = P_{ii}$ on the diagonal are left, and each is invertible. The second equation says on the diagonal $P_iB_i = B_i'P_i$, and next to it $P_i = P_{i+1}$. So all $P_i$ are equal to one $Q$, and $B_i' = QB_iQ^{-1}$ for all $i$.
 :::
 
-So *two* are already as difficult as a thousand. Whoever had a portrait for pairs would have one for everything. In algebra such problems are called *wild*, and one counts it as a result if one can show of a question that it contains this one. Then one knows that one need not look for a list.
+So *two* are already as difficult as a thousand. Whoever had a portrait for pairs would have one for everything. In algebra such problems are called *wild*, and one counts it as a result if one can show of a question that it contains this one. Then one knows that a full description of its classes would also be one for the lists of a thousand tables.
+
+This is not to say that one cannot decide. Let two pairs $(A, B)$ and $(A', B')$ over the complex numbers be given. Then $PA = A'P$ and $PB = B'P$ are linear equations for the entries of $P$. One solves them. All solutions are $P = t_1P_1 + \cdots + t_sP_s$ with fixed tables $P_i$ and any numbers $t_i$. The determinant of $P$ is a polynomial in the $t_i$, and there is an invertible solution exactly if it is not the polynomial $0$. So every single question has an answer that one can calculate. What is missing is a survey of all classes, as the pictures of dots give it for one move.
 
 ## Endless spaces
 
-In a space of infinite dimension there are moves without any chains, and without any $\lambda$. But over the complex numbers in finite dimension, $2$ or more, each move leaves at least one line in its place, as a whole. For a long time one asked whether each bounded move of the Hilbert space, of the lists of complex numbers with a finite sum of squares, takes at least some closed part of the space to itself, neither $0$ nor everything. On 2 December 2026 the company Anthropic published a move for which this is not so, with a proof that a computer has checked line by line. Twelve days later Terence Tao published an explanation of how one could have found it. So there are moves in which one cannot see even the smallest piece of a portrait.
+In a space of infinite dimension there are moves without any chains, and without any $\lambda$. But over the complex numbers in finite dimension, $2$ or more, each move leaves at least one line in its place, as a whole. For a long time one asked whether each bounded linear move $T$ of the Hilbert space leaves some part of it in its place in this sense. The points of this space are the infinite lists of complex numbers for which the squares of the absolute values have a finite sum. The part is to be a closed *linear subspace* $M$, neither $0$ nor everything, and $T$ is to take each point of $M$ to a point of $M$. On 2 December 2026 the company Anthropic published a move for which this is not so, with a proof that a computer has checked line by line. Twelve days later Terence Tao published an explanation of how one could have found it. So there are moves in which one cannot see even the smallest piece of a portrait.
 
 # Your turn
 @ Which move is it?
@@ -537,18 +541,18 @@ Modulo $p$ consider polynomials of degree less than $p$. Let $A$ be the derivati
 
 ## Still open
 
-**Does the cat hesitate?** For a prime $p > 5$ let the picture with $p$ times $p$ points return after $R$ steps. With $p^2$ times $p^2$ points it returns after $R$ steps or after $pR$ steps. In all cases that have been calculated it is $pR$. Is there a prime for which it is $R$? Donald Wall asked this in 1960, for the Fibonacci numbers, and that is the same question, because the cat is two steps of $(x, y) \mapsto (x + y, x)$. All primes up to $2^{64}$, more than eighteen million million million, have been tried without finding one. Nobody has proved that there is none.
+**Does the cat hesitate?** For a prime $p > 5$ let $R$ be the *least* number of steps, at least $1$, after which every point of the picture with $p$ times $p$ points is back. With $p^2$ times $p^2$ points the least number is $R$ or $pR$. For it is a multiple of $R$, since what holds modulo $p^2$ holds modulo $p$. And $A^R = 1 + pC$ with a table $C$ of whole numbers, so $A^{pR} = (1 + pC)^p = 1$ modulo $p^2$. In all cases that have been calculated it is $pR$. Is there a prime for which it is $R$? Donald Wall asked this in 1960, for the Fibonacci numbers, and that is the same question. For the cat is two steps of $Q(x, y) = (x + y, x)$, which moves along the Fibonacci numbers: it takes $(F_{n+1}, F_n)$ to $(F_{n+2}, F_{n+1})$. The points $(1, 0)$ and $Q(1, 0) = (1, 1)$ are a basis, so the least number for $Q$ is the period of these numbers. It is even, modulo $p$ and modulo $p^2$, because $\det Q = -1$. So it is twice the number for the cat both times. No such prime has been found, although all primes up to $2^{64}$ have been tried. Nobody has proved that there is none.
 
-**How long is it noise?** For most sizes $N$ the picture seems to need rather a lot of steps, but never more than $3N$, as Freeman Dyson and Harold Falk showed in 1992. For $24$ it was only twelve. Are there infinitely many *primes* $p$ for which the picture needs the full $p + 1$ steps? One expects it, for a fixed share of all primes. A proof is known only under the assumption of a great conjecture on primes, the generalised Riemann hypothesis.
+**How long is it noise?** For most sizes $N$ the picture seems to need rather a lot of steps, but never more than $3N$, as Freeman Dyson and Harold Falk showed in 1992. For $24$ it was only twelve. Are there infinitely many *primes* $p$ for which the picture needs the full $p + 1$ steps? One expects it for a fixed share of all primes, about $39$ in a hundred. Hans Roskam proved such statements in 2000, but only under the assumption of a great conjecture on primes, the generalised Riemann hypothesis.
 
 :::answer 3
-**When are two moves the same up to a change of basis?** Answer for the last time. Say what one compares, how one finds good names, and where no list is enough.
+**When are two moves the same up to a change of basis?** Answer for the last time. Say what one compares, how one finds good names, which changes of names are allowed, and what happens with two moves at once.
 :::
 
 :::ours
-**Our answer.** Two moves are the same if one can rename the points of the space so that the one becomes the other. To show that they are different one looks for something that does not depend on the names: the trace, the determinant, the ranks of $A - \lambda$ and its powers. To show that they are the same one gives both the same portrait.
+**Our answer.** Two linear moves are the same if a change of basis, that is, an invertible linear renaming, makes the one into the other. Any renaming of the points would allow too much: on the line modulo $5$, multiplying by $2$ and multiplying by $3$ both leave $0$ in its place and send the other four points round in one cycle. But they are different linear moves, for their traces are $2$ and $3$. To show that they are different one looks for something that does not depend on the names: the trace, the determinant, the ranks of $A - \lambda$ and its powers. To show that they are the same one gives both the same portrait.
 
-For points the portrait is the list of the lengths of the cycles. For two rows and columns it is the trace and the determinant, if the move is not a multiple of $1$. For a move that destroys everything in the end it is the list of the lengths of the chains, and one reads it from the ranks of the powers. Over the complex numbers each move of a space of finite dimension is made of such chains, one picture for each number $\lambda$.
+For ways of exchanging points, where any renaming is allowed, the portrait is the list of the lengths of the cycles. For two rows and columns over one field it is the trace and the determinant, if the move is not a multiple of $1$. For a move that destroys everything in the end it is the list of the lengths of the chains, and one reads it from the ranks of the powers. Over the complex numbers each move of a space of finite dimension is made of such chains, one picture for each number $\lambda$.
 
 With good names much becomes easy that looked like chaos: when the cat returns, which moves have a half, how probable it is that everything ends at zero. But the names must be allowed. If only whole numbers may be used, two mirrors are different that are the same for fractions. And for two moves at once there is no portrait that would not at the same time be one for a thousand.
 :::

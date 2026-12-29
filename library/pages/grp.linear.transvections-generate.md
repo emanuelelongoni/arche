@@ -160,12 +160,12 @@ So a half turn takes four, since $-1 \ne 1$ for real numbers. And a turn by near
 
 *It is enough to look at shears.* Do you want to know that all matrices of determinant $1$ keep the volume? It is enough to see it for a shear, and that is a matter of shifting layers. Do you want to lead a real matrix of determinant $1$ to the identity without leaving these matrices? Let the number $c$ in each factor $E_{ij}(c)$ go to $0$.
 
-*A homomorphism is known by its values at shears.* If it goes to an abelian group and there are more than three numbers in the field, then it sends every shear to the identity. For $E_{ij}((d - 1)a)$ is the [commutator](/read/dev.grp.linear.slides.turned-square) of a diagonal matrix with the entry $d$ in place $i$ and ones elsewhere, and $E_{ij}(a)$.
+*A homomorphism is known by its values at shears.* A homomorphism from the group of *all* invertible matrices to an abelian group sends every shear to the identity, if there are more than two numbers in the field. For $E_{ij}((d - 1)a)$ is the [commutator](/read/dev.grp.linear.slides.turned-square) of a diagonal matrix with the entry $d$ in place $i$ and ones elsewhere, and $E_{ij}(a)$.
 
 :::pause
-In the last sentence the diagonal matrix has the determinant $d$. So it does not lie in the group of the matrices of determinant $1$. What would you take instead, if you want to stay in this group? Where is it used that the field has more than three elements?
+In the last sentence the diagonal matrix has the determinant $d$. So it does not lie in the group of the matrices of determinant $1$. What would you take instead, if you want to stay in this group? How many elements must the field have?
 +++
-For size two take $\operatorname{diag}(d, d^{-1})$. The commutator with $E(a)$ is $E((d^2 - 1)a)$. One needs a $d$ other than $0$ with $d^2 \ne 1$. In the fields with two and three elements there is none. In every larger field there is one, since $d^2 = 1$ has at most two solutions. For larger sizes, a third row helps, and all fields will do.
+For size two take $\operatorname{diag}(d, d^{-1})$. The commutator with $E(a)$ is $E((d^2 - 1)a)$. So one needs a $d$ other than $0$ with $d^2 \ne 1$. In the fields with two and three elements there is none. In every larger field there is one, since $d^2 = 1$ has at most two solutions. For larger sizes, a third row helps, and all fields will do.
 :::
 
 ## Techniques

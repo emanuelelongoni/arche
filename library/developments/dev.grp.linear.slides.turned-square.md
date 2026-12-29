@@ -143,7 +143,7 @@ The right side knows nothing of $g$ but its determinant.
 Let $F$ be a field, $n \ge 1$, and $A$ an abelian group. Suppose that $n \ne 2$ or that $F$ has more than two elements. Then for every homomorphism $\varphi : GL_n(F) \to A$ there is exactly one homomorphism $\psi : F^\ast \to A$ with $\varphi(g) = \psi(\det g)$ for all $g$.
 :::
 
-*So the determinant is not one useful number among many. For products, it is the only one.* Whatever multiplies along with matrices, in any field and with any formula, is made from it.
+*So the determinant is not one useful number among many. For products, it is the only one.* Apart from the case that we left aside, whatever multiplies along with invertible matrices and has its values in an abelian group is made from it.
 
 ::drills blind
 
@@ -162,7 +162,7 @@ It permutes them. A matrix that leaves all three where they are is the identity.
 [^three]: ![three]
   The slide that adds $e_1$ to $e_2$. It leaves $e_1$ alone and exchanges $e_2$ with $e_1 + e_2$.
 
-So here is a rule that sees slides. The theorem fails, and it fails exactly where the proof had nothing to divide by.
+So here is a rule that sees slides. The theorem fails, and it fails exactly where the proof had neither a number to divide by nor a third place.
 
 :::write whole-proof proof | Slides, from memory
 Let $F$ be a field with more than two elements, and let $A$ be an abelian group. Prove for $2 \times 2$ matrices, without looking back: if $\varphi : GL_2(F) \to A$ is a homomorphism and $\det g = 1$, then $\varphi(g) = 1$.

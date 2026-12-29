@@ -137,7 +137,7 @@ The vectors $x$ with $mx = 0$ form a space with $2^d$ elements, and one of them 
 For $n = 100$ the shares are $0.289$ for none, $0.578$ for one, $0.128$ for three, $0.005$ for seven, and nearly nothing for more. The average is about $0.578 + 3 \cdot 0.128 + 7 \cdot 0.005 \approx 1$. The matrices with three or seven make up for those with none.
 :::
 
-*An average says how much there is, and not how it is spread.* Dangers that like to come together leave more room for matrices that have none. The same thing happens [whenever one counts by averages](/read/dev.grp.actions.burnside.counting-orbits).
+*An average says how much there is, and not how it is spread.* If the $N = 2^{100} - 1$ dangers had nothing to do with each other, all of them would be avoided with the chance $\bigl(1 - \frac1{N+1}\bigr)^N$, which is about $\frac1e$ or $37$ in a hundred. Here $2$, $4$, $5$ or $6$ vanishing sums never occur, and the shares are others: about $29$ of a hundred matrices have none, and $58$ have exactly one.
 
 ## The matrices that keep the volume
 
@@ -177,7 +177,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - An invertible matrix is an ordered basis, written as a list of columns. Exactly one invertible matrix carries a given basis to another given one.
 - Count a basis vector by vector. The next vector has to avoid the span of the old ones, and the size of this span depends only on their number.
 - Over a finite field a random large matrix is invertible with a chance that has a positive limit. The danger lies in the last few columns.
-- An average of one does not mean that it happens nearly always. Look for a reason why the events come together.
+- An average of one does not mean that it happens nearly always. Ask how the number is spread. Some matrices have three vanishing sums or more, and others have none.
 - Each determinant other than $0$ belongs to equally many matrices.
 :::
 

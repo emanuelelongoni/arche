@@ -86,6 +86,8 @@ $$s(v_1) = v_1, \qquad s(v_i) = v_i + v_{i-1} \quad (i \ge 2) .$$
 Which vectors does $s$ leave where they are?
 +++
 $s(c_1v_1 + \dots + c_nv_n) - (c_1v_1 + \dots + c_nv_n) = c_2v_1 + c_3v_2 + \dots + c_nv_{n-1}$. This is $0$ only if $c_2 = \dots = c_n = 0$. So $s$ fixes exactly the multiples of $v_1$.
+
+It keeps no other line either. Let $s(x) = \lambda x$ with $x \ne 0$, and compare the last coefficient of $x$ that is not $0$. The map $s$ does not change it, so $\lambda = 1$.
 :::
 
 *So one can point at any line with a matrix: it is the set of all vectors that this matrix leaves alone.* This helps with a question that does not speak of lines at all.

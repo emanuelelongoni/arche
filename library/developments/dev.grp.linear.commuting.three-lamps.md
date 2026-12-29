@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: []
 ---
 
-Three lamps stand in a row, each on or off. At every tick each pattern moves one place to the left, and the state of the leftmost lamp is lost. On the right a new lamp is added. It is on exactly if one, and only one, of the first two lamps was on. Write $1$ for on and $0$ for off. Then the tick is
+Three lamps stand in a row, each on or off. At every tick each pattern moves one place to the left, and the leftmost lamp leaves the row. On the right a new lamp is added. It is on exactly if one, and only one, of the first two lamps was on. Write $1$ for on and $0$ for off. Then the tick is
 
 $$(a, b, c) \mapsto (b, c, a + b) ,$$
 
@@ -181,5 +181,5 @@ Let $F$ be a field with $q$ elements, $q > 2$, and let $a \ne 1$ be another elem
 
 (b) If $h$ commutes with $g$, it maps the vectors with $gx = x$ to such vectors, and those with $gx = ax$ too. These are the plane of the first two axes and the third axis. So $h$ consists of a $2 \times 2$ block and one number, and all such matrices commute with $g$. There are $(q^2 - 1)(q^2 - q)(q - 1)$ invertible ones.
 
-(c) With a cyclic vector every commuting matrix is a polynomial in $g$, and polynomials in $g$ commute with one another. The $h$ with $hg = gh$ correspond to the vectors $w = hv$, and $w$ may be any vector. So there are exactly $q^n$ of them, for $n = 3$ that is $q^3$. In (b) there are $q^4 \cdot q = q^5$. *When no single vector carries the space, more matrices commute with $g$, and they no longer commute with one another.*
+(c) With a cyclic vector every commuting matrix is a polynomial in $g$, and polynomials in $g$ commute with one another. The $h$ with $hg = gh$ correspond to the vectors $w = hv$, and $w$ may be any vector. So there are exactly $q^n$ of them, for $n = 3$ that is $q^3$. In (b) there are $q^4 \cdot q = q^5$. *Here no single vector carries the space. More matrices commute with $g$, and they do not all commute with one another.*
 :::

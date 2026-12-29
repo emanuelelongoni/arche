@@ -86,13 +86,13 @@ piles:
       load: 2
       belief: The set outside an open set is open.
     form: fault
-    question: Someone proves that the height is continuous if the open sets $U(r)$ are only nested. Which is the first line
-      that does not follow?
+    question: Someone proves that the height is continuous if the open sets $U(r)$ are only nested. Let $0 < t < 1$. Which
+      is the first line that does not follow?
     lines:
     - $f(x) < t$ holds exactly if $x$ lies in $U(r)$ for some $r < t$. So these $x$ form an open set.
     - $f(x) > t$ holds exactly if $x$ lies outside $U(r)$ for some $r > t$.
     - For each $r$ the points outside $U(r)$ form an open set.
-    - So $f$ is continuous.
+    - For all other $t$ this is easy to see. So $f$ is continuous.
     answer: 2
     explanation: The points outside an open set form a *closed* set. Both descriptions before are right. To get open sets
       one has to use the points outside the closure of $U(r)$, and for this the closures must be nested.

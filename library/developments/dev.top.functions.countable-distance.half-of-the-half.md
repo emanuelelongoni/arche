@@ -11,7 +11,7 @@ assumes: []
 
 Take two endless lists of the digits $0$ and $1$. Go through them place by place, and add $\frac1{2^n}$ for each place $n$ at which they differ. This is a distance. Lists that agree at the first three places and differ at all later ones have the distance $\frac1{16} + \frac1{32} + \dots = \frac18$.
 
-Now take a digit not for every place $1, 2, 3, \dots$, but for *every real number*. Such a list is nothing but a set of real numbers, with $1$ for yes and $0$ for no. Call a family of lists open if with each list it contains all lists that agree with it at some finitely many places. This space is [compact, and any two lists have disjoint open sets around them](/read/dev.top.compact.tychonoff.shoes-and-socks).
+Now take a digit not for every place $1, 2, 3, \dots$, but for *every real number*. Such a list is nothing but a set of real numbers, with $1$ for yes and $0$ for no. Call a family of lists open if with each list it contains all lists that agree with it at some finitely many places. This space is [compact](/read/dev.top.compact.tychonoff.shoes-and-socks). Two different lists differ at some place. The lists with $0$ at this place and those with $1$ there are two disjoint open sets. So it is a Hausdorff space.
 
 :::write guess line | A distance?
 Is there a distance on these lists that has exactly these open sets? What do you believe, and what speaks for it?
@@ -64,7 +64,7 @@ Let $f$ be any continuous real function on it, and let $x$ be a list. Continuous
 [^countable]: ![places]
   Finitely many places for $1$, for $\frac12$, for $\frac13$ and so on. All together form a list, and most real numbers are not in it.
 
-*But there are more real numbers than a list can hold.* So there is a place that does not matter to $f$. Change the digit of $x$ there. The new list $y$ is different from $x$, and $f(y) = f(x)$. So no continuous function is $0$ only at one point.
+*But there are more real numbers than a list can hold.* So there is a place at which $x$ can be changed without $f$ noticing. Change the digit of $x$ there. The new list $y$ is different from $x$, and $f(y) = f(x)$. So no continuous function is $0$ only at one point.
 
 :::atom top.functions.big-cube | No distance
 Let $J$ be an uncountable set. The space of all lists of digits $0$ and $1$ with one place for each element of $J$ is a compact Hausdorff space, and its topology does not come from any distance.

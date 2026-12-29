@@ -46,7 +46,7 @@ export default function TwoValues() {
         <p className="big">
           Distance from 0 on the stretch {dec(t)}, distance of the images {dec(d)}
         </p>
-        <p>{t < 0.6 ? "Both points are near to each other." : same && pair === 2 && t < 4 ? "At π both functions are 0 again. They do not even tell these two points apart." : d < 0.35 ? "The images are near, and the points are far from each other." : "Here the two values tell the point from 0 clearly."}</p>
+        <p>{t < 0.8 ? "Both points are near to each other." : same && pair === 2 && t < 4 ? "At π both functions are 0 again. They do not even tell these two points apart." : d < 0.35 ? "The images are near, and the points are far from each other." : "Here the two values tell the point from 0 clearly."}</p>
       </div>
     </>
   );

@@ -70,9 +70,9 @@ No. The mountain is very steep near the left end, but it does not jump. The clos
 
 A function to the numbers is continuous if for each $t$ the points with $f(x) < t$ form an open set, and those with $f(x) > t$ too. So let us describe these two sets by the lines.
 
-*Lower than $t$.* The height of $x$ is less than $t$ exactly if $x$ lies in some $U(r)$ with $r < t$. This is what greatest lower bound means. So the set is a union of open sets.
+*Lower than $t$.* Let $0 < t \le 1$. For all other $t$ the set is empty or the whole space. The height of $x$ is less than $t$ exactly if $x$ lies in some $U(r)$ with $r < t$. This is what greatest lower bound means. So the set is a union of open sets.
 
-*Higher than $t$.* We claim that $f(x) > t$ holds exactly if $x$ lies [outside the *closure* of some $U(r)$ with $r > t$][^two-steps]. The points outside a closure form an open set. So this set is a union of open sets too.
+*Higher than $t$.* Let $0 \le t < 1$. For all other $t$ the set is again empty or the whole space. We claim that $f(x) > t$ holds exactly if $x$ lies [outside the *closure* of some $U(r)$ with $r > t$][^two-steps]. The points outside a closure form an open set. So this set is a union of open sets too.
 
 - If $f(x) > t$, choose two fractions $r$ and $s$ with $t < r < s < f(x)$. The point $x$ is not in $U(s)$. And $\overline{U(r)}$ lies in $U(s)$. So $x$ is not in $\overline{U(r)}$.
 - If $x$ is not in $\overline{U(r)}$, where $r > t$, then it lies in no $U(q)$ with $q \le r$. So its height is at least $r$, and more than $t$.
@@ -138,7 +138,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A function can be made from open sets only. It is the height on a mountain whose contour lines are given.
 - The lines must not touch: the closure of each set lies in the next one. Nested sets alone may give cliffs.
 - To get all the lines one needs only room for one more, again and again. This is the same as separating disjoint closed sets by open ones.
-- Spaces with a distance and compact Hausdorff spaces have this room. A countable Hausdorff space in one piece does not.
+- Spaces with a distance and compact Hausdorff spaces have this room. A countable Hausdorff space in one piece with at least two points does not.
 :::
 
 ## Problems

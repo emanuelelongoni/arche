@@ -92,7 +92,7 @@ And how does one see that a piece is a circle and not an interval? In an interva
 
 ## What the ring does not know
 
-The theorem is about compact Hausdorff spaces. Both words are needed.
+The theorem is about compact Hausdorff spaces. Both words are needed. Two points, with only the empty set and the whole space open, form a compact space with the same ring as one point. It is not a Hausdorff space. Here are two examples that are not compact.
 
 *The changed line.* If one takes the points $\frac1n$ out of open intervals and calls the rest open, one gets [a finer topology with the same continuous functions](/read/dev.top.metrisation.completely-regular.all-the-values). The rings are not only isomorphic, they are equal. The spaces are not homeomorphic, for only one of them has enough functions to tell points from closed sets.
 
@@ -165,9 +165,9 @@ Let $X$ be a compact Hausdorff space. For an ideal $I$ of $C(X)$ let $Z(I)$ be t
 +++ hint
 In (c), look for a function that is $0$ at $0$ but grows faster than every multiple of $t$ near $0$.
 +++
-(a) $x \in Z(J(A))$ says that every function that is $0$ on $A$ is $0$ at $x$. By part (b) of the theorem this says that $x$ lies in the closure of $A$.
+(a) $x \in Z(J(A))$ says that every function that is $0$ on $A$ is $0$ at $x$. By the description of the closure with ideals this says that $x$ lies in the closure of $A$.
 
 (b) If $Z(I)$ is empty, $I$ lies in no $M_x$. Then finitely many functions of $I$ have no common zero, the sum of their squares lies in $I$ and has an inverse, and $I = C(X)$.
 
-(c) The only common zero is $0$, so $J(Z(I)) = M_0$. The function $\sqrt t$ lies in $M_0$. If $\sqrt t = t \, g(t)$ with a continuous $g$, then $g(t) = \frac1{\sqrt t}$ for $t > 0$, and this is not bounded near $0$. So $\sqrt t$ is not in $I$. The ideals of $C(X)$ are not in bijection with the closed sets. Only the ideals of the form $J(A)$ are.
+(c) The only common zero is $0$, so $J(Z(I)) = M_0$. The function $\sqrt t$ lies in $M_0$. If $\sqrt t = t \, g(t)$ with a continuous $g$, then $g(t) = \frac1{\sqrt t}$ for $t > 0$, and this is not bounded near $0$. So $\sqrt t$ is not in $I$. So different ideals can have the same set of zeros. Among the ideals of the form $J(A)$ this does not happen.
 :::

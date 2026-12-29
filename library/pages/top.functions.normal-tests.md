@@ -26,7 +26,7 @@ techniques:
   name: Put something in between, again and again
   says: Condition (b) gives an open set between any two that are given. Do this for all fractions with the denominators $2,
     4, 8, \dots$ and read off a height.
-- atom: top.sep.zones-result
+- atom: top.compact.urysohn-metric
   name: Compare two distances
   says: In a space with a distance no induction is needed. The function $\frac{d(x, A)}{d(x, A) + d(x, B)}$ does everything
     at once, if neither set is empty.
@@ -37,10 +37,11 @@ techniques:
 neighbours:
   weaker:
     items:
-    - atom: top.sep.zones-result
+    - atom: top.compact.urysohn-metric
       name: Spaces with a distance
       says: All of them are normal.
-    - name: Compact Hausdorff spaces
+    - atom: top.sep.zones-result
+      name: Compact Hausdorff spaces
       says: First separate a point from a closed set by finitely many open sets, and then two closed sets.
     - atom: top.compact.metrisation
       name: Regular spaces with a countable base
@@ -118,7 +119,7 @@ The closures in the second step are essential. If only $U(r) \subseteq U(s)$ hol
 
 ## What it does not say
 
-*Nothing about the points outside $A \cup B$.* The function in (c) may be $0$ at some of them. For a closed set $A$ in a space with a distance there is a function that is $0$ exactly on $A$, namely the distance from $A$. In a general normal space there need not be one. It exists exactly if $A$ is an intersection of countably many open sets.
+*Nothing about the points outside $A \cup B$.* The function in (c) may be $0$ at some of them. For a closed set $A$ in a space with a distance there is a function that is $0$ exactly on $A$, namely the distance from $A$ (and the constant $1$ if $A$ is empty). In a general normal space there need not be one. It exists exactly if $A$ is an intersection of countably many open sets.
 
 *Nothing about points, unless they are closed.* On a set with at least two points in which only the empty set and the whole set are open there are no two nonempty disjoint closed sets. So this space is normal, and all continuous real functions on it are constant. For this reason one often asks in addition that points are closed.
 

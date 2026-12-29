@@ -79,16 +79,17 @@ piles:
       lines to $0$ at the neighbouring peaks, and let the first one stay $1$ for $x \ge 1$. Is every point near only finitely
       many hats?
     answer: true
-    explanation: Around $x > 0$ there is an interval that ends before $\frac x2$, and only finitely many peaks are greater
-      than $\frac x2$. If $0$ belonged to the space, the answer would be no.
+    explanation: Around $x > 0$ there is an interval that ends before $\frac x2$, only finitely many peaks are greater than
+      $\frac x2$, and at most one more hat, with its peak at or below $\frac x2$, reaches into the interval. If $0$ belonged
+      to the space, the answer would be no.
     lean:
       status: open
       scope: To be written.
 - name: what-to-average
   title: What can be averaged?
   show: 2
-  note: '*Take two solutions and their mean.* If the mean, and all averages with positive weights, are solutions again, then
-    local solutions give a global one.'
+  note: '*Take two allowed values at one point, and all values between them.* If these are always allowed too, local solutions
+    give one on the whole space. If not, look closer.'
   items:
   - id: top.functions.partition/averaging-tasks
     marks:

@@ -15,7 +15,8 @@ says: |-
 
   All spaces with a distance and all compact Hausdorff spaces are normal.
 needs: '[Urysohn''s lemma](/atom/top.functions.normal-tests): a function between two disjoint closed sets. And that a [uniform
-  limit](/atom/ana.exchange.uniform) of continuous functions is continuous.'
+  limit](/atom/ana.exchange.continuous) of continuous functions is continuous. The proof for spaces with a distance works
+  on every space.'
 techniques:
 - atom: top.compact.tietze
   name: Guess and correct
@@ -55,7 +56,7 @@ neighbours:
     - name: Extending from a dense subset
       says: Then there is at most one extension to a Hausdorff space, and often none. Here $A$ is closed, and there are in
         general many extensions.
-    - atom: ana.forms.no-retraction
+    - atom: top.loops.no-retraction
       name: Extending a map to a circle or to a sphere
       says: This may be impossible. The identity of the circle does not extend to the disc.
   next:

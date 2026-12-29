@@ -17,8 +17,8 @@ needs: '[Continuous functions](/atom/top.limits.continuity) and the distance of 
 techniques:
 - atom: top.functions.convex-choice
   name: Average local solutions
-  says: Solve the problem near each point, and take the average with the weights $\rho_i$. This works if averages of solutions
-    are solutions.
+  says: Solve the problem near each point, and take the average with the weights $\rho_i$. This works if the task prescribes
+    at each point a convex set of allowed values. A condition on derivatives is not of this kind.
 - atom: top.functions.partition
   name: Cut a global object into small ones
   says: Write $f = \sum \rho_i f$. Each term lives in one $U_i$, where one may have coordinates. Prove or define something
@@ -32,8 +32,8 @@ neighbours:
     items:
     - atom: top.metrisation.paracompact
       name: Paracompact Hausdorff spaces
-      says: For a Hausdorff space such weights exist for every open covering exactly if the space is paracompact. Every space
-        with a distance is.
+      says: For a Hausdorff space such weights exist for every open covering exactly if the space is paracompact. This is
+        quoted here without a proof. Every space with a distance is paracompact.
   weaker:
     items:
     - atom: top.functions.normal-tests
@@ -56,8 +56,8 @@ neighbours:
     - name: A partition of a set
       says: There each point belongs to exactly one part. Here it belongs to several, with shares that add up to $1$.
     - name: Analytic functions
-      says: There are no analytic weights that are $0$ on an open set, on a connected space. For complex analytic functions,
-        passing from local to global is a real question.
+      says: On a connected space an analytic function that is $0$ on a nonempty open set is $0$ everywhere. So analytic weights
+        exist only in trivial cases. For complex analytic functions, passing from local to global is a real question.
   next:
     items:
     - atom: top.functions.convex-choice
@@ -75,9 +75,9 @@ On a round table lies a cloth. From above it is covered by the light of three la
 For the line and the sets $x < 1$ and $x > 0$ one can write down such lamps. Let $\rho_1$ be $1$ for $x \le \frac13$ and $0$ for $x \ge \frac23$, with a straight line between, and let $\rho_2 = 1 - \rho_1$. The closure of the set where $\rho_1 \ne 0$ consists of all $x \le \frac23$, and it lies in the first set.
 
 :::pause
-Suppose that near each point of the line somebody has found a positive continuous function with some property, and that the property holds also for all averages of functions that have it. How do you get one function on the whole line?
+Suppose that near each point of the line somebody has found a positive continuous function with some property. The property says only that at each point $x$ the value lies in a certain convex set $C_x$. How do you get one function on the whole line?
 +++
-Cover the line by the intervals on which there is a function $s_i$, take weights $\rho_i$, and let $s = \sum \rho_i s_i$, where a term is $0$ outside its interval. Near each point this is a finite sum.
+Cover the line by the intervals on which there is a function $s_i$, take weights $\rho_i$, and let $s = \sum \rho_i s_i$, where a term is $0$ outside its interval. Near each point this is a finite sum. At each $x$ the value $s(x)$ is an average of points of $C_x$, so it lies in $C_x$.
 :::
 
 ## What one does with it
@@ -108,7 +108,9 @@ They are $0$ outside $U_i$, but not before the border. If $s_i$ grows without a 
 
 ## Where it cannot help
 
-The weights exist always, *but averages of solutions must be solutions*. On the circle there is near each point a continuous square root, and [no continuous square root on the whole circle](/atom/top.functions.false-local-choice). The mean of two square roots is not one. In such a case the obstruction itself becomes interesting. It is counted by winding numbers and coverings, and later by cohomology.
+The weights exist always, *but the allowed values at each point must form a convex set*. It is not enough that averages with constant weights are solutions. On the circle the task "the derivative with respect to the angle is $1$" has solutions near each point, and their averages with constant weights are solutions. But with weights that change, the derivatives of the weights come in. And there is no solution on the whole circle, for it would have grown by $2 \pi$ after one round.
+
+The square root is another example. On the circle there is near each point a continuous square root, and [no continuous square root on the whole circle](/atom/top.functions.false-local-choice). The mean of two square roots is not one. In such a case the obstruction itself becomes interesting. It is counted by winding numbers and coverings, and later by cohomology.
 
 ::drills what-to-average
 

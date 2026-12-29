@@ -39,22 +39,22 @@ export default function NameIt() {
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => `${g.c}` === `${c}`)} on={(i) => set(GIVEN[i].c)} label="A polynomial to begin with" />
       <div className="duo__say" aria-live="polite" style={{ "--say": "12em" } as React.CSSProperties}>
         <p>
-          <i>The value at 1?</i> {minus(one)}. {base === 10 ? "Then the next question is at 10." : `This is more than 9, so I ask at ${base}, where each coefficient has room for ${`${base}`.length - 1} digits.`}
+          <i>The value at 1?</i> {minus(one)}. {one < 0 ? `This is negative, so you have used a negative coefficient. I ask at ${base} all the same.` : base === 10 ? "Then the next question is at 10." : `This is more than 9, so I ask at ${base}, where each coefficient has room for ${`${base}`.length - 1} digits.`}
         </p>
         <p>
           <i>The value at {base}?</i> {minus(value)}.
         </p>
         <p className="big">
-          <Raised>{!named ? "That is negative, and I am lost." : `Then it is ${poly(named)}.`}</Raised>
+          <Raised>{!named ? "That is negative, and my rule does not work." : `Then it is ${poly(named)}.`}</Raised>
         </p>
         <p>
           {!named
-            ? "A negative value has no digits that could be coefficients. It only tells me that you have used a negative one."
+            ? "A negative value has no digits that could be coefficients. So you have used a negative one, and my rule does not find your polynomial."
             : right
               ? base === 10
                 ? "Right. The digits are the coefficients."
-                : "Right. The digits, two and two from the right, are the coefficients."
-              : `Wrong. My polynomial has the same value at ${base}, for I read it off there. But at 1 it is ${at(named, 1)}, not ${minus(one)}. So I notice that you have used a negative coefficient, and do not know which.`}
+                : "Right. Take the digits in groups of two from the right, with a 0 in front if one is missing. The groups are the coefficients."
+              : `Wrong. My polynomial has the same value at ${base}, for I read it off there. But at 1 it is ${at(named, 1)}, not ${minus(one)}. So I notice that you have used a negative coefficient. The digits do not show me which one.`}
         </p>
       </div>
     </>

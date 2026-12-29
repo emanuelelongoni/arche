@@ -15,7 +15,7 @@ const SHAPES: [string, (a: number, n: number) => number][] = [
 ];
 const shape = (i: number, n: number) => upTo(n).map((a) => SHAPES[i][1](a, n));
 
-/** Any values on a clock with n hours: the polynomial that has them, or two hours at which no polynomial can have them. */
+/** Any values on a clock with 2 to 7 hours: a polynomial that has them, or two hours at which no polynomial can have them. With 8 hours there can be neither. */
 export default function Wild() {
   const [h, set] = useState([3, 0, 1, 1, 4]);
   const n = h.length;
@@ -42,7 +42,7 @@ export default function Wild() {
         <p>
           <Raised>{p
             ? prime
-              ? `A clock with ${n} hours is a field, so there had to be one. It is the only one of degree less than ${n}. The others arise from it by adding multiples of X${"²³⁴⁵⁶⁷"[n - 2]} − X.`
+              ? `A clock with ${n} hours is a field, so there had to be one. It is the only one that is 0 or of degree less than ${n}. The others arise from it by adding multiples of X${"²³⁴⁵⁶⁷"[n - 2]} − X.`
               : `A clock with ${n} hours is no field, so this was not sure beforehand. Change one value, and it may be over.`
             : bad ? `The hours ${bad.a} and ${bad.b} are the same modulo ${bad.g}, and ${bad.g} divides ${n}. So the two values of a polynomial there are the same modulo ${bad.g} as well. But ${h[bad.a]} and ${h[bad.b]} are not.` : ""}</Raised>
         </p>

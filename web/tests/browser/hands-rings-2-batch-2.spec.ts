@@ -20,7 +20,7 @@ test("a die is found from its sums, and hides when only even and odd are told", 
 test("three people open the safe, and a clock with four hours has a function without a polynomial", async ({ page }) => {
   await open(page, "/read/dev.ring.free.values.do-values-decide");
   const safe = plates(page).nth(1);
-  await expect(safe).toContainText("Two people know nothing about the secret.");
+  await expect(safe).toContainText("Two people learn nothing about the secret.");
   await safe.getByRole("button", { name: /^Person 5/ }).click();
   await expect(safe).toContainText("the secret is 7");
   const wild = plates(page).nth(2);

@@ -45,7 +45,10 @@ export function through(h: number[]): number[] | null {
   while (p.length > 1 && !p.at(-1)) p.pop();
   return p;
 }
-/** Two hours a and b that are equal modulo a divisor g of n, but whose values are not. */
+/**
+ * Two hours a and b that are equal modulo a divisor g of n, but whose values are not. Then no polynomial has the values.
+ * For n up to 7 there are such hours whenever no polynomial has the values. For n = 8 this is false: take 4 at 4, and 0 elsewhere.
+ */
 export function conflict(h: number[]): { a: number; b: number; g: number } | null {
   const n = h.length;
   for (let b = 1; b < n; b++)

@@ -21,9 +21,13 @@ export interface Found {
 /** What somebody can narrow a search to. */
 export const KINDS: { key: string; name: string; kinds: ReadonlySet<string> }[] = [
   { key: "readings", name: "Readings", kinds: new Set(["reading", "reading to come", "inquiry"]) },
+  { key: "books", name: "Longer works", kinds: new Set(["inquiry", "chapter", "treatise", "subject", "arc", "atlas"]) },
   { key: "statements", name: "Definitions and theorems", kinds: new Set(["definition", "statement", "object", "construction", "representation"]) },
   { key: "techniques", name: "Techniques", kinds: new Set(["technique"]) },
   { key: "examples", name: "Examples", kinds: new Set(["example", "refuted-claim", "witness"]) },
   { key: "proofs", name: "Proofs", kinds: new Set(["proof", "comparison"]) },
   { key: "exercises", name: "Exercises", kinds: new Set(["problem"]) },
 ];
+
+/** Addresses of the reference in Find your way, including older links. */
+export const referenceRoute = (hash: string) => /^#(?:find|reference|(?:theme|themes|az)-[\w.-]+)$/.test(hash) ? hash.slice(1) : "";

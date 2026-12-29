@@ -33,7 +33,6 @@ export function plant(D) {
       ["groups", [44, 92, 62]],
       ["logic", [122, 128, 52]],
       ["combinatorics", [140, 128, 46]],
-      ["techniques", [134, 144, 104]],
       ["geometry", [54, 116, 104]],
       ["rings", [84, 120, 54]],
       ["categories", [104, 122, 78]],
@@ -50,12 +49,15 @@ export function plant(D) {
   R.forEach((_, i) => height(i));
   const shown = R.map(() => []),
     fam = D.families.map(() => []);
-  D.entries.forEach((e, i) => (e[4] ? shown[e[5][0]] : fam[e[7]]).push(i));
+  D.entries.forEach((e, i) => {
+    // Techniques belong to the reference, not to any one subject.
+    if (D.families[e[7]][1] >= 0) (e[4] ? shown[e[5][0]] : fam[e[7]]).push(i);
+  });
   const byName = (a, b) => D.entries[a][1].localeCompare(D.entries[b][1]);
   const where = new Map(),
     trees = [];
   for (const { id } of D.subjects) if (!PLACE.some(([key]) => key === id)) PLACE.push([id, [77, 112, 92]]);
-  for (const [id, green] of PLACE.filter(([id]) => id === "techniques" || D.subjects.some((x) => x.id === id))) {
+  for (const [id, green] of PLACE.filter(([id]) => D.subjects.some((x) => x.id === id))) {
     const s = D.subjects.findIndex((x) => x.id === id),
       boughs = [];
     // The crown: chapters from the lowest to the topmost, on the two sides in turn.
@@ -76,29 +78,14 @@ export function plant(D) {
         return { text: n === 1 ? f.text : `${f.text}, ${k + 1}`, leaves: l };
       });
     };
-    const fields =
-      s < 0
-        ? D.families.flatMap((f, i) => {
-            if (f[1] >= 0 || !fam[i].length) return [];
-            fam[i].sort(byName);
-            const m = Math.ceil(fam[i].length / 64),
-              w = (e) => D.entries[e][1].split(" ")[0];
-            return Array.from({ length: m }, (_, k) => {
-              const l = fam[i].slice(Math.round((k * fam[i].length) / m), Math.round(((k + 1) * fam[i].length) / m));
-              return {
-                text: `${w(l[0])} to ${w(l.at(-1))}`,
-                twigs: cut({ text: "", leaves: l }, 11).map((x) => ({ ...x, text: `${w(x.leaves[0])} to ${w(x.leaves.at(-1))}` })),
-              };
-            });
-          })
-        : D.themes
-            .filter((x) => x[0] === s)
-            .map(([, h, l]) => {
-              const own = l.filter((f) => fam[f].length),
-                n = own.reduce((a, f) => a + fam[f].length, 0),
-                most = clampTo(Math.ceil(n / Math.max(4, 17 - own.length)), 13, 18);
-              return { text: h, twigs: own.flatMap((f) => cut({ text: D.families[f][0], leaves: fam[f].sort(byName) }, most)) };
-            });
+    const fields = D.themes
+      .filter((x) => x[0] === s)
+      .map(([, h, l]) => {
+        const own = l.filter((f) => fam[f].length),
+          n = own.reduce((a, f) => a + fam[f].length, 0),
+          most = clampTo(Math.ceil(n / Math.max(4, 17 - own.length)), 13, 18);
+        return { text: h, twigs: own.flatMap((f) => cut({ text: D.families[f][0], leaves: fam[f].sort(byName) }, most)) };
+      });
     const ferns = fields.filter((f) => f.twigs.length);
     // Every chapter is a tree with its foot on the land, and every shrub grows near the chapters that its entries rest on.
     [...boughs, ...ferns].forEach((b, i) => {
@@ -121,7 +108,7 @@ export function plant(D) {
         size: fern ? 0.5 : 0.8 + 0.09 * Math.min(6, b.twigs.length),
       });
     });
-    const t = { s, id, text: s < 0 ? "Techniques" : D.subjects[s].title, boughs: [...ferns, ...boughs], green, at: [0, 0] };
+    const t = { s, id, text: D.subjects[s].title, boughs: [...ferns, ...boughs], green, at: [0, 0] };
     if (!t.boughs.length) continue;
     const k = trees.push(t) - 1;
     t.boughs.forEach((b, j) =>

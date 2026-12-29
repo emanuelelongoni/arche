@@ -152,7 +152,7 @@
 @media (min-width: 1000px) {
   .way {
     left: 0;
-    top: 56px;
+    top: 65px;
     bottom: 0;
     display: flex;
     align-items: center;
@@ -251,9 +251,9 @@
 }
 @media (max-width: 999.98px) {
   .way {
-    top: 10px;
-    right: 68px;
-    z-index: 6;
+    position: relative;
+    flex: none;
+    z-index: 4;
   }
   .way__button {
     display: block;
@@ -272,8 +272,10 @@
   }
   .way ol {
     display: none;
-    margin-right: -56px;
-    margin-top: 8px;
+    position: absolute;
+    top: 100%;
+    right: max(-125px, -38vw);
+    margin-top: 6px;
     width: min(320px, calc(100vw - 24px));
     box-sizing: border-box;
     padding: 10px 18px;
@@ -283,10 +285,6 @@
     box-shadow: var(--glass-shadow);
   }
   @media (max-width: 380px) {
-    .way {
-      top: 6px;
-      right: 60px;
-    }
     .way__button {
       display: grid;
       width: 40px;
@@ -301,9 +299,6 @@
     }
     .way__button span {
       display: none;
-    }
-    .way ol {
-      margin-right: -48px;
     }
   }
   .way[data-open="true"] ol {

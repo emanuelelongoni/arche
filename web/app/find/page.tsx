@@ -9,7 +9,7 @@ export default function FindPage() {
   return (
     <>
       <Header />
-      <main className="page">
+      <main className="page find-page">
         <h1 className="t-h1">Find</h1>
         <Search />
         <p>

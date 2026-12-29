@@ -17,7 +17,7 @@ export function ContinueJourney({ children, home = false, were = false }: { chil
       {were && <WhereYouWere />}
       <section className={styles.plan} aria-label="Your saved journey" data-journey="">
         <div>
-          <small>Your next step{reading && ` · ${reading.minutes} minutes`}</small>
+          <small>Your next step{reading && ` · ${reading.kind}${reading.minutes ? ` · ${reading.minutes} minutes` : ""}`}</small>
           <h2>
             {reading ? <a href={reading.href} dangerouslySetInnerHTML={{ __html: reading.title }} /> :
              entry ? <a href={entry.href}>{entry.title}</a> : waiting ? "Your journeys are resting" : "You are there"}

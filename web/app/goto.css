@@ -1,33 +1,107 @@
 /* ── Going anywhere by name ── */
-.goto {
-  display: inline-flex;
+.top.masthead {
+  --side: max(20px, calc((100vw - 1240px) / 2));
+  position: sticky;
+  top: 0;
+  display: flex;
   align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  height: 65px;
+  padding: 10px var(--side);
+  font: 400 18px/1.35 "Newsreader Cut", "STIX Two Text", Georgia, serif;
+  background: color-mix(in srgb, var(--air) 95%, transparent);
+  border-bottom: 1px solid var(--rule);
+}
+.top.masthead.immersive {
+  position: relative;
+  background: none;
+  border: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.treatise .top.masthead.immersive {
+  position: absolute;
+}
+.masthead .top__home {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 25px;
+  color: var(--sign);
+  min-height: 44px;
+  text-decoration: none;
+}
+.goto {
+  display: flex;
   gap: 9px;
-  flex: none;
-  min-height: 38px;
+  align-items: center;
   margin-left: auto;
-  padding: 0 12px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 9px 18px;
   border: 1px solid var(--rule-strong);
-  border-radius: 999px;
+  border-radius: 99px;
   background: var(--air-2);
+  min-width: clamp(168px, 18vw, 210px);
   color: var(--ink-3);
-  font-size: 15.5px;
-  cursor: pointer;
+  text-decoration: none;
 }
 .goto:hover {
   border-color: var(--canopy);
   color: var(--ink);
 }
-.goto kbd {
-  padding-left: 4px;
-  font: 13px var(--font-body);
-  color: var(--ink-4);
+.page-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 46px;
+  padding: 0 max(20px, calc((100vw - 1240px) / 2));
 }
-.goto ~ .own {
-  margin-left: 0;
+.page-tools .crumbs {
+  flex: 1 1 0;
+  min-width: 0;
 }
-.top__side ~ .goto {
-  margin-left: 0;
+.page-tools .crumbs a:last-of-type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.page-tools .own {
+  margin: 0;
+}
+.page-tools .own :is(button, a) {
+  height: 44px;
+  width: 44px;
+}
+.page-tools.text-tools {
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 0;
+  margin: 0 0 12px;
+}
+.text-tools .own {
+  margin-left: auto;
+}
+.page__head > .crumbs, .folio__head > .crumbs {
+  margin-bottom: 12px;
+  gap: 10px;
+}
+.page-tools.text-tools .top__map {
+  line-height: 1.3;
+  font-size: 16px;
+  padding-block: 12px;
+}
+.text-tools .way__button {
+  min-height: 44px;
+}
+@media (max-width: 999.98px) {
+  .text-tools .way ol {
+    left: 0;
+    right: auto;
+    max-width: calc(100vw - 48px);
+  }
+  .page-tools.text-tools {
+    gap: clamp(8px, 3.25vw, 18px);
+  }
 }
 .top__map {
   flex: none;
@@ -117,6 +191,23 @@
     font-size: 16px;
   }
 }
+body:has(.profile__panel) .case--shut {
+  visibility: hidden;
+}
+@media (max-height: 500px) and (min-width: 500px) {
+  .profile__panel {
+    width: min(660px, calc(100vw - 40px));
+    max-height: calc(100dvh - 74px - env(safe-area-inset-bottom, 0px));
+  }
+  .profile__goals {
+    max-height: 45px;
+    box-sizing: border-box;
+    padding-block: 5px;
+  }
+  .profile__tree {
+    min-height: 100px;
+  }
+}
 .top__account {
   color: var(--sign);
   display: grid;
@@ -139,23 +230,30 @@
 .top__account:focus-visible {
   outline: 2px solid var(--sign);
 }
+html:has(.going[open]) {
+  overflow: hidden;
+}
 .going {
-  width: min(680px, calc(100vw - 24px));
+  box-sizing: border-box;
+  width: min(1056px, calc(100vw - 48px));
+  height: min(88dvh, 1080px);
   max-width: none;
-  max-height: min(720px, calc(100svh - 24px));
-  margin: min(11vh, 96px) auto auto;
+  max-height: none;
+  margin: auto;
   padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: var(--air-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: 24px;
+  background: var(--air);
   color: var(--ink);
-  box-shadow: 0 40px 90px -30px rgba(21, 36, 27, 0.5);
+  overscroll-behavior: contain;
+  box-shadow: 0 40px 90px -30px rgba(21, 36, 27, 0.4);
 }
 .going::backdrop {
-  background: rgba(21, 36, 27, 0.3);
+  background: rgba(21, 36, 27, 0.4);
 }
 .going__sheet {
-  padding: 20px 24px 18px;
+  padding: 0 clamp(20px, 4vw, 56px) 28px;
+  font: 400 18px/1.45 "Newsreader Cut", "STIX Two Text", Georgia, serif;
 }
 .going .search {
   margin-top: 0;
@@ -164,12 +262,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 2px 22px;
-  margin-top: 16px;
+  margin-top: 32px;
   padding-top: 10px;
-  border-top: var(--hairline) solid var(--rule-strong);
+  border-top: 1px solid var(--rule);
 }
 .going nav a {
-  padding: 9px 0;
+  padding: 10px 0;
   font-size: 16px;
   color: var(--ink-3);
 }
@@ -181,22 +279,32 @@
   stroke-linejoin: round;
 }
 @media (max-width: 720px) {
-  .goto {
-    width: 38px;
-    padding: 0;
-    justify-content: center;
-    border-color: transparent;
-    background: none;
-  }
-  .goto :is(span, kbd) {
-    display: none;
+  .masthead .goto {
+    min-width: 0;
+    padding-inline: 14px;
   }
   .crumbs__wide {
     display: none;
   }
-  .top {
+  .page-tools {
     gap: 8px;
-    padding: 0 14px;
+    padding-inline: 16px;
+  }
+  .going {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    border: 0;
+  }
+}
+@media (max-width: 480px) {
+  .masthead .goto {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .goto span {
+    display: none;
   }
 }
 

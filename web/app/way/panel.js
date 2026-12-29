@@ -3,8 +3,8 @@ import { centreTree, treeTools, watchTitles } from "./tree.js";
 
 /** A window on the current journey, without replacing the open text. */
 export function mountPanel(host, D, journey, signal) {
-  const { S, has, goal, plan } = journey;
-  const { tree, united, name, next, LEAF } = treeTools(D, S, has);
+  const { S, R, has, goal, plan } = journey;
+  const { tree, united, name, next, LEAF } = treeTools(journey);
   const o = S.goals.length > 1 ? united(plan()) : goal(S.goals[0]);
   const root = surface(host);
   root.classList.add("pocket");
@@ -15,11 +15,12 @@ export function mountPanel(host, D, journey, signal) {
   const toggle = tools.querySelector("button");
   const titles = watchTitles(root, signal);
   const here = location.pathname;
-  const href = (i) => "/read/" + D.readings[i].d;
+  const href = (i) => R[i].href;
+  const isHere = (i) => href(i) === here || href(i) === here + location.hash;
 
   pane.innerHTML = tree(o, { room: pane.clientWidth, compact: true });
   const nodes = [...pane.querySelectorAll(".stage")];
-  const current = o.stages.findIndex((s) => s.read.some((i) => here === href(i)));
+  const current = o.stages.findIndex((s) => s.read.some(isHere));
   if (current >= 0) nodes[current].classList.add("here");
   const first = nodes[current] ?? pane.querySelector(".stage.now") ?? nodes.at(-1);
   const diagram = pane.firstElementChild;
@@ -30,10 +31,18 @@ export function mountPanel(host, D, journey, signal) {
   const position = () => {
     if (diagram.hidden) return;
     if (details.hidden) tools.hidden = diagram.offsetWidth + 12 < pane.clientWidth && diagram.offsetHeight + 64 < pane.clientHeight;
+    // On small phones the open text can be low in the list. Keep it
+    // within reach through rotation without scrolling the page underneath.
+    const current = details.querySelector('a[aria-current="page"]');
+    if (current && !details.matches(":focus-within")) {
+      const bottom = current.getBoundingClientRect().bottom - details.getBoundingClientRect().bottom;
+      details.scrollTop = Math.max(0, Math.ceil(details.scrollTop + bottom));
+    }
     centreTree(pane);
   };
   const resize = new ResizeObserver(position);
   resize.observe(pane);
+  resize.observe(details);
   signal.addEventListener("abort", () => resize.disconnect(), { once: true });
 
   // A long journey can branch far beyond the panel. Keep its overview
@@ -69,21 +78,20 @@ export function mountPanel(host, D, journey, signal) {
     button.setAttribute("aria-pressed", "true");
     const s = o.stages[+button.dataset.k], nx = next(o);
     const links = s.read.map((i) => {
-      const current = here === href(i) ? ' aria-current="page"' : "";
+      const current = isHere(i) ? ' aria-current="page"' : "";
       const status = has(i) ? "Completed" : i === nx ? "Next" : "";
-      return `<a href="${href(i)}"${current}>${LEAF(has(i) ? "has" : i === nx ? "now" : "")}<span>${D.readings[i].h}</span>
+      return `<a href="${href(i)}"${current}>${LEAF(has(i) ? "has" : i === nx ? "now" : "")}<span>${R[i].kind !== "reading" ? `<small>${R[i].kind}</small>` : ""}${R[i].h}</span>
         ${status && `<small>${status}</small>`}</a>`;
     });
     const target = s.for ? goal(s.for[0]) : o;
-    const topic = s.q !== null ? `<a href="/inquiry/${D.inquiries[s.q].id}">Read the inquiry</a>`
-      : s.read.length ? "" : target.entry !== undefined
-        ? `<a href="/atom/${D.entries[target.entry][0]}">Open the entry</a>`
-        : `<a href="/way#to-${target.id}">See this journey</a>`;
+    const topic = s.read.length ? "" : target.entry !== undefined
+      ? `<a href="/atom/${D.entries[target.entry][0]}">Open the entry</a>`
+      : `<a href="/way#to-${target.id}">See this journey</a>`;
     details.innerHTML = `<div><h2>${name(s)}</h2><button type="button" class="link" aria-label="Close stage">×</button></div>${topic}${links.join("")}`;
     details.hidden = false;
     details.scrollTop = 0;
-    centreTree(pane);
     if (button.matches(":focus-visible")) details.querySelector("button").focus({ preventScroll: true });
+    position();
   }
   root.addEventListener("click", (e) => {
     if (e.target.closest("button") === toggle) return overview(!diagram.hidden);

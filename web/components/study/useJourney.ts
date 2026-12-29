@@ -8,10 +8,12 @@ import { said } from "../../lib/study/next";
 export function watchProgress(refresh: () => void) {
   const off = onDone(refresh);
   window.addEventListener("pageshow", refresh);
+  window.addEventListener("hashchange", refresh);
   window.addEventListener("arche-done-kept", refresh);
   return () => {
     off();
     window.removeEventListener("pageshow", refresh);
+    window.removeEventListener("hashchange", refresh);
     window.removeEventListener("arche-done-kept", refresh);
   };
 }

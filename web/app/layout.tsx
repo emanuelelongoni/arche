@@ -16,6 +16,7 @@ import { first } from "../lib/letters";
 import Counted from "../components/Counted";
 import { Foot } from "../components/foot/Foot";
 import { Keeper } from "../components/offline/Keeper";
+import { OtherStep } from "../components/study/ReadingBar";
 import { Study } from "../components/study/Study";
 import { SEARCH_ENGINES_MAY_LIST } from "../lib/site";
 
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-GB" suppressHydrationWarning className={`${macron.variable} ${mono.variable} ${hand.variable}`}>
       <body>
         {children}
+        <OtherStep />
         <Foot />
         <Study />
         <Counted />

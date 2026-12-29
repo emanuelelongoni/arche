@@ -43,7 +43,7 @@ function PathPreview() {
 
 /** Without a path, go straight to the account. Otherwise let the reader see
  * their progress and return to the tree without losing their place first. */
-export function AccountAccess({ slot }: { slot?: string }) {
+export function AccountAccess() {
   const hasGoal = useHasGoal();
   const [open, setOpen] = useState(false);
   const control = useRef<HTMLButtonElement>(null);
@@ -77,7 +77,7 @@ export function AccountAccess({ slot }: { slot?: string }) {
     </svg>
   );
   return (
-    <div slot={slot} className="profile" ref={box}>
+    <div className="profile" ref={box}>
       {hasGoal ? (
         <button ref={control} type="button" className="top__account" aria-label="Your journey and account"
           title="Your journey and account" aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen(!open)}>

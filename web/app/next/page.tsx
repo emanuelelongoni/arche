@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "What next?" };
 export default function NextPage() {
   return (
     <>
-      <Header account />
+      <Header />
       <main className="page page--desk">
         <h1 className="t-h1">What next?</h1>
         <ContinueJourney>

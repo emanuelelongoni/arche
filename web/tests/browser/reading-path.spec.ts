@@ -93,9 +93,9 @@ test("on narrow screens the controls clear the pencil, the header and the edge, 
     const contents = page.getByRole("button", { name: "Contents" });
     if (await contents.isVisible()) {
       const c = (await contents.boundingBox())!;
-      const desk = (await page.getByRole("banner").getByRole("link", { name: "Your desk" }).boundingBox())!;
-      expect(desk.x + desk.width, `${width}px, desk`).toBeLessThanOrEqual(c.x);
-      expect(c.x + c.width, `${width}px, account`).toBeLessThanOrEqual((await account(page).boundingBox())!.x);
+      const map = (await page.locator(".page-tools .top__map").first().boundingBox())!;
+      expect(c.x + c.width, `${width}px, contents`).toBeLessThanOrEqual(map.x);
+      expect(c.y, `${width}px, header`).toBeGreaterThanOrEqual((await account(page).boundingBox())!.y + 44 - await page.evaluate(() => scrollY));
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
@@ -106,12 +106,20 @@ test("on narrow screens the controls clear the pencil, the header and the edge, 
   await expect(controls(page)).toBeInViewport();
 });
 
-test("the account icon follows the light lettering on a dark subject page", async ({ page }) => {
-  await page.goto("/subject/linear");
-  const link = page.getByRole("link", { name: "Your account", exact: true });
-  await expect(link).toHaveAttribute("href", "/account");
-  const lettering = await page.locator(".treatise").first().evaluate((node) => getComputedStyle(node).color);
-  await expect(link.locator("svg")).toHaveCSS("stroke", lettering);
+test("immersive texts show only the home mark which scrolls away with the page", async ({ page }) => {
+  // Even the short inquiry introduction needs room to scroll in this check.
+  const viewport = page.viewportSize()!;
+  await page.setViewportSize({ width: viewport.width, height: Math.min(viewport.height, 720) });
+  for (const url of ["/subject/linear", "/treatise/bells", "/arc/best", "/inquiry/polytopes", "/inquiry/polytopes/1"]) {
+    await page.goto(url);
+    const header = page.locator(".masthead");
+    await expect(header.locator("a, button")).toHaveCount(1);
+    await expect(header.getByRole("link", { name: /Archē/ })).toHaveAttribute("href", "/");
+    await expect(header).toBeInViewport();
+    await end(page);
+    expect(await page.evaluate(() => scrollY), url).toBeGreaterThan(65);
+    await expect(header, url).not.toBeInViewport();
+  }
 });
 
 test("an old bookmark leads to the text, and higher pages have independent marks", async ({ page }) => {
@@ -238,7 +246,7 @@ for (const width of [320, 390, 1440]) {
     await stage.click();
     await expect(page).toHaveURL(first);
     await expect(tree.locator('[aria-current="page"]')).toHaveAttribute("href", first);
-    await expect(panel.getByRole("link", { name: "Read the inquiry" })).toBeVisible();
+    await expect(panel.locator('a[href="/inquiry/group-laws"]')).toContainText(/inquiry/i);
     await tree.locator(`a[href="${second}"]`).click();
     await expect(page).toHaveURL(second!);
     await account(page).click();
@@ -302,4 +310,37 @@ test("arrow keys move through the panel and Escape closes one level at a time", 
   await page.keyboard.press("Escape");
   await expect(account(page)).toBeFocused();
   await expect(tree).toHaveCount(0);
+});
+
+test("short landscape screens show the stage and its first reading side by side", async ({ page }) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await start(page);
+  await end(page);
+  const icon = (await account(page).boundingBox())!;
+  const toggle = () => page.touchscreen.tap(icon.x + icon.width / 2, icon.y + icon.height / 2);
+  await toggle();
+  const tree = page.getByRole("group", { name: "Journey tree" });
+  await expect(controls(page)).toBeHidden();
+  await expect(page.getByRole("button", { name: "Write on this page" })).toBeHidden();
+  const current = tree.locator(".stage.now");
+  await current.tap();
+  const reading = tree.locator('a[aria-current="page"]');
+  await expect(reading).toBeInViewport({ ratio: 0.9 });
+  const stage = (await current.boundingBox())!;
+  expect(stage.x + stage.width).toBeLessThan((await reading.boundingBox())!.x);
+  await toggle();
+  await expect(tree).toHaveCount(0);
+  await expect(controls(page)).toBeInViewport();
+  const second = await next(page).getAttribute("href");
+  await next(page).tap();
+  await expect(page).toHaveURL(second!);
+  await expect(previous(page)).toBeAttached();
+  await toggle();
+  await tree.locator(".stage.here").tap();
+  await expect(reading).toHaveAttribute("href", second!);
+  await expect(reading).toBeInViewport({ ratio: 0.99 });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(reading).toBeInViewport({ ratio: 0.99 });
+  await page.setViewportSize({ width: 568, height: 320 });
+  await expect(reading).toBeInViewport({ ratio: 0.99 });
 });

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { Html } from "../../../components/Html";
 import { ReadingBar } from "../../../components/study/ReadingBar";
-import { Header } from "../../../components/Mark";
+import { Header, TextTools } from "../../../components/Mark";
 import { KeepAll } from "../../../components/offline/KeepAll";
 import { BuiltFrom, Joined, MemberLink } from "../../../components/Members";
 import { Answer } from "../../../components/study/Answer";
@@ -70,15 +70,12 @@ export default async function InquiryPage({ params }: Props) {
   const work = assignments(q.name);
   return (
     <>
-      <Header account map={`/map?in=${q.name}`}>
-        <nav className="crumbs" aria-label="Where you are">
-          <Link href={`/plan/${q.tree}#${q.name}`}>{tree.title}</Link>
-        </nav>
-      </Header>
+      <Header immersive={!!text} map={`/map?in=${q.name}`} />
       <main className={work.length ? "page page--reading" : "page"}>
         <header className="page__head" style={{ marginBottom: 36 }}>
-          <span className="atom__kind">Inquiry</span>
+          <span className="atom__kind">Inquiry{!text && <> · <Link href={`/plan/${q.tree}#${q.name}`}>{tree.title}</Link></>}</span>
           <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: inline(q.title) }} />
+          {!text && <TextTools map={`/map?in=${q.name}`} path={q.members.some((m) => m.dev) ? `/way#to-question-${q.name}` : undefined} />}
           <p className="draft">{text ? "A draft, not yet accepted by the owner of the library." : q.designed ? "The plan and its texts are drafts, not yet accepted by the owner of the library." : "This is an outline and a draft: the questions and the statements under them, before anyone has thought the inquiry through."}</p>
         </header>
         {text ? <Chapters q={text} /> : q.designed && <Html className="prose" html={md(q.question)} />}

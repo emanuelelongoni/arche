@@ -26,7 +26,7 @@ export default async function GuidePage({ params }: Props) {
   const others = guideNames().filter((n) => n !== g.name).map((n) => guide(n)!);
   return (
     <>
-      <Header account />
+      <Header />
       <Way title={inline(g.title)} parts={sections} />
       <main className="page page--reading" id="top">
         <header className="page__head">

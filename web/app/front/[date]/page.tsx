@@ -22,7 +22,7 @@ export default async function Home({ params }: Props) {
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: FIRST_LOOK }} />
-      <Header account />
+      <Header />
       <DayPage home date={date} hello={<Hello />} welcome={<Welcome facts={facts()} date={date} />} />
     </>
   );

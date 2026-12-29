@@ -2,8 +2,7 @@ import { Way } from "./way.js";
 
 // The landscape previews, the planner and the reader's account use the same
 // stages, layout, colours and progress. Only the space for the drawing differs.
-export function treeTools(D, S, has) {
-  const R = D.readings;
+export function treeTools({ R, topics, S, has }) {
   const left = (o) => o.order.filter((i) => !has(i));
   const next = (o) => o.id === "all" ? o.next : left(o)[0];
   const INKS = [
@@ -26,7 +25,7 @@ export function treeTools(D, S, has) {
   const LEAF = (c = "") =>
     `<svg class="leaf ${c}" viewBox="-5 -8 10 16" aria-hidden="true"><path d="M0-7.4A8.5 8.5 0 0 1 0 7.4A8.5 8.5 0 0 1 0-7.4Z"/></svg>`;
   const leaves = (l, nx) =>
-    `<span class="leaves" role="img" aria-label="${l.filter(has).length} of ${l.length} readings done">${l.map((i) => LEAF(has(i) ? "has" : i === nx ? "now" : "")).join("")}</span>`;
+    `<span class="leaves" role="img" aria-label="${l.filter(has).length} of ${l.length} steps done">${l.map((i) => LEAF(has(i) ? "has" : i === nx ? "now" : "")).join("")}</span>`;
   const state = (s, nx) =>
     s.fruit && !s.read.length ? "" : s.read.every(has) ? "has" : s.read.includes(nx) ? "now" : s.read.some(has) ? "part" : "";
 
@@ -68,7 +67,7 @@ export function treeTools(D, S, has) {
       const kind = state(s, nx);
       const colour = s.fruit && s.for ? `background:${css(ink(s.for[0]))};border-color:${css(ink(s.for[0]))};color:#fff;` : "";
       const [x, y] = L.at[k];
-      const marks = s.fruit ? "" : s.for ? `<span class="dots2">${s.for.map(dot).join("")}</span>` : leaves(s.read, nx);
+      const marks = s.kind ? `<small>${s.kind}</small>` : s.fruit ? "" : s.for ? `<span class="dots2">${s.for.map(dot).join("")}</span>` : leaves(s.read, nx);
       return `<button type="button" class="stage ${kind} ${s.fruit ? "goal" : ""}" data-k="${k}" data-node-title="${nodeTitle(name(s))}"
         ${kind === "now" ? 'aria-current="step"' : ""} aria-pressed="${k === chosen}"
         style="${colour}left:${x - W / 2}px;top:${y - H / 2}px;width:${W}px;min-height:${H}px"><b>${name(s)}</b>${marks}</button>`;
@@ -88,13 +87,13 @@ export function treeTools(D, S, has) {
 
   /** All goals in one tree: each stage once, with the colours of the goals that it serves. */
   function united(p) {
-    const live = p.lanes.filter((l) => l.state === "open" || l.state === "within");
+    const live = p.lanes.filter((l) => !S.rest.includes(l.id));
     const L = live.length ? live : p.lanes,
       want = new Set(L.flatMap((l) => l.order)),
       aims = L.flatMap((l) => l.aims);
     const st = Way.stages(R, want, aims).map((s) => ({
         ...s,
-        h: D.inquiries[s.q].h,
+        h: topics[s.q].h, kind: topics[s.q].kind,
         for: L.filter((l) => s.read.some((i) => l.want.has(i))).map((l) => l.id),
       })),
       part = {};

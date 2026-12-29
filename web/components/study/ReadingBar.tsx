@@ -10,13 +10,15 @@ import styles from "./ReadingBar.module.css";
 
 function Neighbour({ text, back = false }: { text: TextLink; back?: boolean }) {
   const word = back ? "Previous" : "Next";
+  const label = `${text.kind} · ${text.title}`;
+  const caption = <span className={styles.caption}>{word}<small>{label}</small></span>;
   return (
-    <Link data-leave="" prefetch={false} className={styles.turn} href={text.href} aria-label={`${word} in your journey, ${text.title}`} title={text.title}>
-      {!back && <span>{word}</span>}
+    <Link data-leave="" prefetch={false} className={styles.turn} href={text.href} aria-label={`${word} in your journey, ${label}`} title={label}>
+      {!back && caption}
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
         <path d={back ? "M20 12H4m7-7-7 7 7 7" : "M4 12h16m-7-7 7 7-7 7"} />
       </svg>
-      {back && <span>{word}</span>}
+      {back && caption}
     </Link>
   );
 }
@@ -54,7 +56,7 @@ function useReadingEnd(path: string) {
   return { end, shown };
 }
 
-export function ReadingBar({ text, subject }: { text?: string; subject?: string }) {
+export function ReadingBar({ text, subject, onlyStep = false }: { text?: string; subject?: string; onlyStep?: boolean }) {
   const path = usePathname();
   const { end, shown } = useReadingEnd(path);
   const plan = useJourney(path);
@@ -62,10 +64,11 @@ export function ReadingBar({ text, subject }: { text?: string; subject?: string 
   const step = saved?.step;
   // Overviews have their own mark. Reading one is not a claim about all its children.
   const id = step?.id ?? text ?? "page:" + path;
+  const tree = step?.subject ?? subject;
   const complete = useSyncExternalStore(watchProgress, () => {
     const s = said();
     const mark = s.says[id];
-    return !!mark?.has && (!subject || mark.at >= (s.fresh?.[subject] ?? 0));
+    return !!mark?.has && (!tree || mark.at >= (s.fresh?.[tree] ?? 0));
   }, () => false);
   const toggle = () => {
     say((s) => {
@@ -74,6 +77,7 @@ export function ReadingBar({ text, subject }: { text?: string; subject?: string 
   };
   // A reference sheet borrows the server-rendered main element of a text.
   // Its controls belong to the full page only.
+  if (onlyStep && !step) return null;
   if (plan === "loading") return <div ref={end} />;
   return (
     <>
@@ -84,6 +88,12 @@ export function ReadingBar({ text, subject }: { text?: string; subject?: string 
         </div>
       )}
       <div ref={end} />
+      {step && (step.previous || step.next) && (
+        <div className={styles.neighbours} data-study="">
+          {step.previous && <Link data-leave="" prefetch={false} href={step.previous.href}><small>Previous · {step.previous.kind}</small>{step.previous.title}</Link>}
+          {step.next && <Link data-leave="" prefetch={false} href={step.next.href}><small>Next · {step.next.kind}</small>{step.next.title}</Link>}
+        </div>
+      )}
       <nav className={styles.bar} data-shown={shown} data-study="" aria-label="Reading controls">
         {saved && (
           <a className={styles.path} href="/way#journey" title="Your journey"
@@ -107,4 +117,16 @@ export function ReadingBar({ text, subject }: { text?: string; subject?: string 
       </nav>
     </>
   );
+}
+
+/** A family, a chapter in the catalogue or another place outside the text
+ * routes gets controls only when explicitly added from Search. */
+export function OtherStep() {
+  const path = usePathname();
+  const here = useSyncExternalStore(watchProgress, () => {
+    if (/^\/(?:read|atom|inquiry|treatise|subject|arc|atlas|guide)\//.test(path)) return false;
+    const s = said();
+    return !!s.goal && !!(s.places?.[path] || s.places?.[path + location.hash]);
+  }, () => false);
+  return here ? <ReadingBar onlyStep /> : null;
 }

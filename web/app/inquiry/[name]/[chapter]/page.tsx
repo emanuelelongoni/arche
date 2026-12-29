@@ -100,11 +100,7 @@ export default async function ChapterPage({ params }: Props) {
   const next = q.chapters[n];
   return (
     <div className="inq" style={{ "--you": q.colour } as CSSProperties}>
-      <Header account map={`/map?in=${name}`}>
-        <nav className="crumbs" aria-label="Where you are">
-          <Link href={home}>{q.plain}</Link>
-        </nav>
-      </Header>
+      <Header immersive />
       <main className="inq__page" key={n}>
         <header className="inq__head">
           <details className="inq__where">

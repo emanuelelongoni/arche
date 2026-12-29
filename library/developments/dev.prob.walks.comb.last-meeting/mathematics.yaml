@@ -11,14 +11,18 @@
   place: '"How often on average?", the numbers and the figure growth'
   claim: 'Two independent walkers start at (0,0) on the comb of prob.walks.comb. The mean number of times n with 0 <= n <= N at which they are at the same place is 2.05, 3.34, 5.39 and 8.88 for N = 10, 100, 1000 and 10000, rounded to two decimals. If a meeting at the height h counts 1/max(1,h), the mean total weight up to N is 1.94, 2.66, 3.19 and 3.55.'
   lean:
-    scope: To be written. The numbers were calculated from the exact chances in floating point.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbWalksCombLastMeeting1/Growth.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbWalksCombLastMeeting1.Growth.certificate
+    scope: "For two independent comb walkers from the origin, the count and reciprocal-height weight with unit weight on the avenue, from time zero through each of 10, 100, 1000 and 10000 inclusive. Each mean is strictly within 0.005 of the stated value."
 - id: m3
   place: 'The tool in "Count a crowd as one"'
   claim: 'Two independent fair walks on the integers start at h, 1 <= h <= 40, and each stops when it reaches 0. Let M(h) be the mean number of times m with 0 <= m <= h^2 at which both are at the same place and neither has stopped, and W(h) the mean of the sum of 1/k over these times, where k is the common place. Then h < M(h) < 1.3 h and 1.1 < W(h) < 1.16.'
   lean:
-    scope: To be written. The numbers were calculated from the exact chances in floating point.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbWalksCombLastMeeting1/Stopped.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbWalksCombLastMeeting1.Stopped.certificate
+    scope: "For every starting height 1 through 40, all four strict bounds for two independent fair walks through time h squared, including the start and excluding a meeting from the first killing time onward. The integer calculation has a proved absolute error at most 0.0004."
 - id: m4
   place: '"Meetings come in crowds", the margin note'
   claim: 'For two independent fair walks on the integers with a common start the chance to be together after m steps, multiplied by the square root of m, tends to 1/sqrt(pi) = 0.564..., and the mean number of times m with 1 <= m <= h^2 at which they are together, divided by h, tends to 2/sqrt(pi) = 1.128... for h to infinity.'
@@ -39,5 +43,7 @@
   place: '"What the comb has and the grid has not"'
   claim: 'For two independent walkers who are together at the height h on the comb let q(h) be the chance that they are together again at some later time. Then q(h) tends to 1 for h to infinity, and q(0) < 1.'
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbWalksCombLastMeeting1/Again.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbWalksCombLastMeeting1.Again.certificate
+    scope: "For arbitrary independent walks from any common vertex the probability of a meeting at a strictly positive time depends only on the height. It is less than one on the avenue and tends to one as height increases."

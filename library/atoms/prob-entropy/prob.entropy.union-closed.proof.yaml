@@ -3,8 +3,8 @@ kind: proof
 cluster: prob-entropy
 status: draft
 title: Draw two sets and unite them
-gist: If every element were rare, the union of two sets drawn from the list would be more uncertain than one of them,
-  although it is drawn from the same list.
+gist: If every element were rare, the union of two sets drawn from the list would be more uncertain than one of
+  them, although it is drawn from the same list.
 body: |-
   *The idea*
 
@@ -89,6 +89,13 @@ hypotheses:
   note: It is used before the steps, in the case that the list has only one member.
 techniques:
 - atom: tech.compute-one-thing-in-two-ways
-  citation: The entropy of the union is bounded from above by the length of the list and from below by the single elements.
+  citation: The entropy of the union is bounded from above by the length of the list and from below by the single
+    elements.
   distance: 2
   span: whole
+lean:
+  path: lean/Arche/Lessons/Astra/ProbEntropyChanceAndNets2/Family.lean
+  declaration: Arche.Lessons.Astra.ProbEntropyChanceAndNets2.Family.certificate
+  scope: All finite union-closed families with a nonempty member, on any ambient type. Includes the singleton case,
+    exact powerset frequencies and impossibility above one half. The two entropy sums telescope together by induction
+    on the exposed coordinates. The half bound for general families is a conjecture only.

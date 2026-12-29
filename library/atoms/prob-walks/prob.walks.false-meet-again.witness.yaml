@@ -3,7 +3,8 @@ kind: witness
 cluster: prob-walks
 status: draft
 title: The comb
-gist: Each of two walkers on the comb comes home infinitely often, but the two are at the same place only finitely often.
+gist: Each of two walkers on the comb comes home infinitely often, but the two are at the same place only finitely
+  often.
 body: |-
   Take the comb of [[prob.walks.comb]]: the places are those of the square grid, and all streets from east to west are closed except those on the single avenue $y=0$. By part (a) there a walker almost surely returns to the start, even infinitely often. By part (b) two independent walkers who start together almost surely meet only finitely often.
 
@@ -30,3 +31,10 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/ProbWalksChanceAndNets2/Witness.lean
+  declaration: Arche.Lessons.Astra.ProbWalksChanceAndNets2.Witness.certificate
+  scope: The infinite connected locally finite comb admits independent same-start walks at every vertex. Each returns
+    infinitely often almost surely, whereas meetings are almost surely finite with infinite mean including time
+    zero. Also proves the positive comparison for the corrected symmetry assumption and rules it out on the comb
+    by degrees.

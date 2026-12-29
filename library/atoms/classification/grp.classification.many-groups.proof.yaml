@@ -3,8 +3,8 @@ kind: proof
 cluster: classification
 status: draft
 title: Let one small prime turn several large ones
-gist: A number with a prime factor p and k further prime factors that leave the remainder one on division by p is the
-  order of k + 1 groups with commutator subgroups of different sizes.
+gist: A number with a prime factor p and k further prime factors that leave the remainder one on division by p is
+  the order of k + 1 groups with commutator subgroups of different sizes.
 body: |-
   *The idea*
 
@@ -44,12 +44,12 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $n$ be divisible by a prime $p$ and by $k$ different primes $q_1,\ldots,q_k$ that leave the remainder $1$
-    on division by $p$; then $\operatorname{gnu}(n)\ge k+1$.
+  output: Let $n$ be divisible by a prime $p$ and by $k$ different primes $q_1,\ldots,q_k$ that leave the remainder
+    $1$ on division by $p$; then $\operatorname{gnu}(n)\ge k+1$.
   title: Build the groups
 - id: s2
-  output: For every $\varepsilon>0$ and every prime $p$ there are $k$ finite sets $T_1,\ldots,T_k$ of primes that leave
-    the remainder $1$ on division by $p$, no two with a common element, with $\prod_{q\in T_i}\bigl(1-\frac1q\bigr)<\varepsilon$
+  output: For every $\varepsilon>0$ and every prime $p$ there are $k$ finite sets $T_1,\ldots,T_k$ of primes that
+    leave the remainder $1$ on division by $p$, no two with a common element, with $\prod_{q\in T_i}\bigl(1-\frac1q\bigr)<\varepsilon$
     for each $i$.
   title: Separate sets of primes
 - id: s3
@@ -69,3 +69,9 @@ techniques:
   distance: 1
   span:
   - s1
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationChanceAndNets1/Many.lean
+  declaration: Arche.Lessons.Astra.ClassificationChanceAndNets1.Many.certificate
+  scope: For every positive k the number of positive integers through a real cutoff x with at most k group isomorphism
+    classes, divided by x, tends to zero. Uses the initial semidirect products, their exact commutator orders, and
+    disjoint prime blocks in each progression.

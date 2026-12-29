@@ -15,3 +15,10 @@ source:
   last: 172
 references:
 - grp.order.false-unique-maximal-is-greatest
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The theorem is about finite partially ordered sets.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: It defines maximal and greatest elements.

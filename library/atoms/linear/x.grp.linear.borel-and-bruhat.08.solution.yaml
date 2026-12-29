@@ -15,8 +15,7 @@ source:
 solves: x.grp.linear.borel-and-bruhat.08
 techniques:
 - atom: tech.separate-orbits-by-an-invariant
-  citation: '[[tech.separate-orbits-by-an-invariant]] (proposed): a proposed invariant is tested against
-    both multiplications.'
+  citation: '[[tech.separate-orbits-by-an-invariant]] (proposed): a proposed invariant is tested against both multiplications.'
 references:
 - grp.linear.bruhat.proof-ranks-of-corner-submatrices
 - grp.linear.bruhat.proof-relative-position-of-two-flags
@@ -24,8 +23,13 @@ references:
 - x.grp.linear.projective-space.11
 annotations:
   technique_note:
-  - '[[tech.separate-orbits-by-an-invariant]] (proposed): a proposed invariant is tested against both
-    multiplications.'
+  - '[[tech.separate-orbits-by-an-invariant]] (proposed): a proposed invariant is tested against both multiplications.'
   related_uses:
-  - '[[grp.linear.bruhat.proof-relative-position-of-two-flags]], where the invariant is the dimension
-    of $V_i \cap gV_j$; a wrong step of the same kind about points in general position is [[x.grp.linear.projective-space.11]].'
+  - '[[grp.linear.bruhat.proof-relative-position-of-two-flags]], where the invariant is the dimension of $V_i \cap
+    gV_j$; a wrong step of the same kind about points in general position is [[x.grp.linear.projective-space.11]].'
+lean:
+  path: lean/Arche/Lessons/Sol/First/B05.lean
+  declaration: Arche.Lessons.Sol.First.B05.bruhatWrongStep
+  scope: 'Over every field and size: steps (2), (3) and (4) hold, the general criterion for when the lowest non-zero
+    entry of column j of P_w b'' lies in row w(j) holds, step (5) fails for the stated 2 by 2 witness, and (6) would
+    follow from (5). The closing remarks on corner-block ranks and on why an algorithm works are left out.'

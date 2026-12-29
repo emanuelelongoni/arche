@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "../../components/Mark";
+import { ViewBar } from "../../components/views/ViewBar";
 import { subjects } from "../../lib/subjects";
 
 export const metadata: Metadata = { title: "All subjects" };
@@ -10,9 +11,7 @@ export default function LibraryPage() {
   return (
     <>
       <Header>
-        <nav className="crumbs" aria-label="Where you are">
-          <Link href="/map">The map</Link>
-        </nav>
+        <ViewBar here="/library" />
       </Header>
       <main className="page page--subjects">
         <header className="page__head">

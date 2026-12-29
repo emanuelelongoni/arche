@@ -21,9 +21,15 @@ references:
 - grp.zoo.cn-subgroup-lattice
 annotations:
   technique_note:
-  - None from the registry. The solution reduces to the two models of a cyclic group and reads the count
-    of subgroups off the lattice theorem.
+  - None from the registry. The solution reduces to the two models of a cyclic group and reads the count of subgroups
+    off the lattice theorem.
   related_uses:
-  - Groups of prime order are cyclic, [[grp.classification.order-up-to-7]]; groups whose only normal subgroups
-    are the trivial subgroup and the whole group are the simple groups, [[grp.homs.simple-group]], and
-    the abelian simple groups are exactly the $\mathbb{Z}/p$ by this exercise.
+  - Groups of prime order are cyclic, [[grp.classification.order-up-to-7]]; groups whose only normal subgroups are
+    the trivial subgroup and the whole group are the simple groups, [[grp.homs.simple-group]], and the abelian simple
+    groups are exactly the $\mathbb{Z}/p$ by this exercise.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B13.lean
+  declaration: Arche.Lessons.Sol.L8.B13.only_trivial_subgroups
+  scope: For every group, the only subgroups are trivial and whole exactly when the group is trivial or cyclic of
+    prime order; this gives the exercise and the converse stated in the answer. The route does not pass through
+    Z/n and its subgroup lattice.

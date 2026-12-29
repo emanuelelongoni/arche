@@ -49,7 +49,12 @@ annotations:
   - '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]]
     (Route 1), [[tech.map-into-a-product-by-components]] (Route 2).'
   related_uses:
-  - Exercise 7; [[grp.sylow.order-pq]]; [[grp.products.crt]]. Route 2 is the move of [[grp.cosets.poincare]]
-    and [[grp.nilpotent.finite-characterisation]]. The number $561$ satisfies $\gcd(561, \varphi(561))
-    = \gcd(561, 320) = 1$; a theorem not proved in this library says that every group of order $n$ is
-    cyclic exactly when $\gcd(n, \varphi(n)) = 1$.
+  - Exercise 7; [[grp.sylow.order-pq]]; [[grp.products.crt]]. Route 2 is the move of [[grp.cosets.poincare]] and
+    [[grp.nilpotent.finite-characterisation]]. The number $561$ satisfies $\gcd(561, \varphi(561)) = \gcd(561, 320)
+    = 1$; a theorem not proved in this library says that every group of order $n$ is cyclic exactly when $\gcd(n,
+    \varphi(n)) = 1$.
+lean:
+  path: lean/Arche/Lessons/Sol/First/B01.lean
+  declaration: Arche.Lessons.Sol.First.B01.order_561_cyclic
+  scope: Every group of order 561 is cyclic. Proved by showing that the Sylow subgroups of orders 11 and 17 are
+    central, a variant of the first route; the second route is not formalised.

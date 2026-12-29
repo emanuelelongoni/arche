@@ -21,8 +21,7 @@ source:
 solves: x.grp.zoo.symmetric-group-s3.06
 techniques:
 - atom: tech.list-the-possible-kernels
-  citation: '[[tech.list-the-possible-kernels]] in (b) and (c): a homomorphism''s kernel is one of $1$,
-    $A_3$, $S_3$.'
+  citation: '[[tech.list-the-possible-kernels]] in (b) and (c): a homomorphism''s kernel is one of $1$, $A_3$, $S_3$.'
 references:
 - grp.foundations.exponent-two-abelian
 - grp.zoo.a5
@@ -30,10 +29,14 @@ references:
 - tech.list-the-possible-kernels
 annotations:
   technique_note:
-  - '[[tech.list-the-possible-kernels]] in (b) and (c): a homomorphism''s kernel is one of $1$, $A_3$,
-    $S_3$.'
+  - '[[tech.list-the-possible-kernels]] in (b) and (c): a homomorphism''s kernel is one of $1$, $A_3$, $S_3$.'
   related_uses:
-  - 'The same kernel list shows that every homomorphism from $A_5$ is injective or trivial ([[grp.zoo.a5]]);
-    for part (a) in general: if the elements with $g^2 = e$ form a subgroup, that subgroup is abelian
-    by [[grp.foundations.exponent-two-abelian]], so they never form a subgroup in a group with two non-commuting
-    elements of order $2$.'
+  - 'The same kernel list shows that every homomorphism from $A_5$ is injective or trivial ([[grp.zoo.a5]]); for
+    part (a) in general: if the elements with $g^2 = e$ form a subgroup, that subgroup is abelian by [[grp.foundations.exponent-two-abelian]],
+    so they never form a subgroup in a group with two non-commuting elements of order $2$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B31.lean
+  declaration: Arche.Lessons.Sol.L8.B31.s3_true_or_false
+  scope: All five verdicts in Perm (Fin 3) with their witnesses or proofs, including the list of normal subgroups
+    with their indices and that any two different transpositions generate. The intermediate order-of-image argument
+    in (c) is replaced by a direct one.

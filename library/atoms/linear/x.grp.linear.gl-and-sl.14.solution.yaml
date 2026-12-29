@@ -25,9 +25,9 @@ source:
 solves: x.grp.linear.gl-and-sl.14
 techniques:
 - atom: tech.distinguish-by-an-invariant
-  citation: None from the registry. Part (b) separates two automorphisms by a quantity that every inner
-    automorphism preserves; the registry records that move for groups ([[tech.distinguish-by-an-invariant]])
-    but not for automorphisms, so it is not tagged.
+  citation: None from the registry. Part (b) separates two automorphisms by a quantity that every inner automorphism
+    preserves; the registry records that move for groups ([[tech.distinguish-by-an-invariant]]) but not for automorphisms,
+    so it is not tagged.
 references:
 - grp.homs.inner-automorphisms
 - grp.linear.sl-normal-in-gl
@@ -35,15 +35,22 @@ references:
 - tech.distinguish-by-an-invariant
 annotations:
   technique_note:
-  - None from the registry. Part (b) separates two automorphisms by a quantity that every inner automorphism
-    preserves; the registry records that move for groups ([[tech.distinguish-by-an-invariant]]) but not
-    for automorphisms, so it is not tagged.
+  - None from the registry. Part (b) separates two automorphisms by a quantity that every inner automorphism preserves;
+    the registry records that move for groups ([[tech.distinguish-by-an-invariant]]) but not for automorphisms,
+    so it is not tagged.
   related_uses:
   - That inner automorphisms form a normal subgroup of the automorphism group is [[grp.homs.inner-automorphisms]].
-    The map $\theta$ exchanges the stabiliser of a line with the stabiliser of a hyperplane, which is
-    why it appears in the study of the action on points in `grp.linear.stabiliser-of-a-point`. For $n
-    = 2$, where lines and hyperplanes coincide, the computation of $JAJ^{-1}$ in (c) did not use $\det
-    A = 1$, and with $A^{-1} = (\det A)^{-1} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$ it gives
-    $\theta(A) = (\det A)^{-1} JAJ^{-1}$ on all of $GL_2(F)$. So $\theta(H) = JHJ^{-1}$ for every subgroup
-    $H$ that contains the scalar matrices, such as the stabiliser of a line $\langle v \rangle$, which
-    $\theta$ therefore carries to the stabiliser of $\langle Jv \rangle$.
+    The map $\theta$ exchanges the stabiliser of a line with the stabiliser of a hyperplane, which is why it appears
+    in the study of the action on points in `grp.linear.stabiliser-of-a-point`. For $n = 2$, where lines and hyperplanes
+    coincide, the computation of $JAJ^{-1}$ in (c) did not use $\det A = 1$, and with $A^{-1} = (\det A)^{-1} \begin{pmatrix}
+    d & -b \\ -c & a \end{pmatrix}$ it gives $\theta(A) = (\det A)^{-1} JAJ^{-1}$ on all of $GL_2(F)$. So $\theta(H)
+    = JHJ^{-1}$ for every subgroup $H$ that contains the scalar matrices, such as the stabiliser of a line $\langle
+    v \rangle$, which $\theta$ therefore carries to the stabiliser of $\langle Jv \rangle$.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B24.lean
+  declaration: Arche.Lessons.Sol.L4.B24.glsl14
+  scope: Parts (a) to (c) for all fields, with n at least 1 (as in the definition of GL_n) for non-innerness when
+    F has more than three elements; also the listed cases F_3 with n=2 and F_2 with n=3 (not inner), GL_1 over F_2
+    and F_3 and GL_2(F_2) (inner), and the formula theta(A) = det(A)^-1 J A J^-1 on GL_2. The side remarks that
+    the determinant cannot separate theta over F_3 and F_2, and that GL_2(F_2) = SL_2(F_2), are not stated. The
+    other related remarks (stabilisers of lines and hyperplanes) are left out.

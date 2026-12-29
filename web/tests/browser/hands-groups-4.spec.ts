@@ -14,9 +14,9 @@ test("primes are multiplied, and a line between two of them gives a second group
 test("two groups are compared, and an order is pressed in the sieve", async ({ page }) => {
   await open(page, "/read/dev.grp.classification.order-statistics.counting-orders");
   const plate = page.locator(".plate", { has: page.locator(".chips") });
-  await expect(plate.locator(".big")).toHaveText("All orders agree.");
+  await expect(plate.locator(".big")).toHaveText("Each order occurs equally often.");
   await plate.getByRole("button", { name: "8", exact: true }).click();
-  await expect(plate.locator(".big")).toHaveText("The orders tell them apart.");
+  await expect(plate.locator(".big")).toHaveText("The numbers for the orders differ.");
   await open(page, "/read/dev.grp.classification.simple-up-to-200.which-resist");
   const sieve = page.locator(".plate", { has: page.locator(".sieve") });
   const box = (await sieve.locator(".sieve").boundingBox())!;

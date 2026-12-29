@@ -947,3 +947,44 @@ def test_an_incomplete_inquiry_is_not_offered_even_if_one_part_is_in_the_queue(d
     library = w.Library()
     assert w.to_review(library, [], ([], set(), []), [unit])["units"] == [unit]
     assert w.to_review(library, [], ([], set(), []), [unit], inquiry_sources={unit: [30, 20]}) is None
+
+
+def test_pause_is_owner_only_and_resumes_on_newest_board(desk, github):
+    def say(issue, command):
+        return astra.gh(f"issues/{issue}/comments", {"body": command})
+    say(w.BOARDS[0], "/arche pause")
+    say(w.BOARD, "/arche resume")["author_association"] = "NONE"
+    assert w.status(w.board())["paused"]
+    with pytest.raises(SystemExit, match="paused"):
+        w.main(["next", "review"])
+    assert not w.board()
+    say(w.BOARD, "/arche resume")
+    assert not w.status(w.board())["paused"]
+    assert w.status(w.board())["remaining"] == 2498
+
+
+def test_explain_uses_the_selector_and_takes_nothing(desk, github, capsys):
+    w.main(["board", "--explain", "reading:dev.a"])
+    result = json.loads(capsys.readouterr().out)
+    assert result["unit"] == "reading:dev.a"
+    assert result["reason"] == "eligible"
+    assert not w.board()
+    assert result["board"] == w.BOARD
+
+
+def test_pause_after_selection_withdraws_only_new_claim(desk, github):
+    astra.gh(f"issues/{w.BOARD}/comments", {"body": "/arche pause"})
+    claim = dict(name="New", state="working", units=["reading:dev.a"], kind="review", at=w.now().isoformat())
+    with pytest.raises(SystemExit, match="Paused during claim"):
+        w.take(claim)
+    assert w.board().paused
+    assert not w.board()
+
+
+def test_explain_current_record_and_reservation(desk, github):
+    lib = w.Library([])
+    unit = "reading:dev.a"
+    todo = dict(asked=[], lanes={"courses": [unit]})
+    records = ([dict(unit=unit, text=lib.base.fingerprint(unit), sha=lib.base.sha)], set(), [])
+    assert w.explain(unit, None, [], lib, todo, records)["reason"] == "reserved or outside lane"
+    assert w.explain(unit, "courses", [], lib, todo, records)["reason"] == "reviewed at current revision"

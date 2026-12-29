@@ -66,15 +66,29 @@ def now():
     return datetime.datetime.now(datetime.timezone.utc)
 
 
+class Claims(list):
+    paused = False
+    comment_count = 0
+
+
 def board():
     """All claims, oldest first. Comment IDs link successive rounds across issues."""
-    out = []
+    out = Claims()
+    control = -1
     for issue in BOARDS:
         for c in astra.comments(issue):
+            if issue == BOARD:
+                out.comment_count += 1
+            command = c["body"].strip()
+            if (c.get("author_association") == "OWNER" and c["id"] > control
+                    and command in ("/arche pause", "/arche resume")):
+                control = c["id"]
+                out.paused = command == "/arche pause"
             found = CLAIM.search(c["body"]) if astra.ours(c) else None
             if found:
                 out.append({**json.loads(found[1]), "comment": c["id"], "url": c["html_url"]})
-    return sorted(out, key=lambda claim: claim["comment"])
+    out.sort(key=lambda claim: claim["comment"])
+    return out
 
 
 def age(claim):
@@ -121,6 +135,9 @@ def take(claim):
     claim.update(comment=posted["id"], url=posted["html_url"])
     time.sleep(SETTLE)
     claims = board()
+    if getattr(claims, "paused", False):
+        astra.gh(f"issues/comments/{claim['comment']}", method="DELETE")
+        sys.exit("Paused during claim. No new work taken.")
     units = set(claim["units"])
     for other in claims:
         if other["comment"] >= claim["comment"] or not holds(other, claims):
@@ -128,6 +145,8 @@ def take(claim):
         busy = held_for_review(other) if claim["kind"] == "review" else taken([other])[0]
         if other["name"] == claim["name"] or not units.isdisjoint(busy):
             astra.gh(f"issues/comments/{claim['comment']}", method="DELETE")
+            print(f"Conflict with {other['name']} on {sorted(units.intersection(busy)) or 'piece name'} "
+                  f"at {other.get('url', other['comment'])}")
             return False
     return True
 
@@ -312,15 +331,15 @@ def taken(claims):
     return busy, dealt
 
 
-def to_certify(library, claims):
+def to_certify(library, claims, *, rows=None, limit=CERTIFY):
     busy, dealt = taken(claims)
-    todo = uncertified(library, busy, dealt)
+    todo = uncertified(library, busy, dealt) if rows is None else rows
     if not todo:
         return None
     tier = min(t[0] for t in todo)
     todo = [t for t in todo if t[0] == tier]
     first = min(todo, key=lambda t: (-t[6], t[5], t[3]))
-    some = sorted((t for t in todo if t[4] == first[4]), key=lambda t: (-t[6], t[5], t[3]))[:CERTIFY]
+    some = sorted((t for t in todo if t[4] == first[4]), key=lambda t: (-t[6], t[5], t[3]))[:limit]
     folders = {p.split("/")[4] for p in library.base.files if p.startswith(f"{FOLDER}/") and p.count("/") > 4}
     stem = camel(" ".join(first[4])) if first[0][2] >= 0 else camel("claims " + about(first[3]))
     piece = {"name": fresh_name(stem, claims, folders), "kind": "certify",
@@ -628,7 +647,7 @@ def note_same(library, read, _, same):
     return count
 
 
-def next_piece(kind, wait, lane=None):
+def next_piece(kind, wait, lane=None, *, selector=None):
     refresh()
     todo = plan()
     if lane and lane not in todo.get("lanes", {}):
@@ -647,12 +666,14 @@ def next_piece(kind, wait, lane=None):
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
+        if getattr(claims, "paused", False):
+            sys.exit("New assignments paused by the owner. Finish or checkpoint existing work.")
         if lane == DESK_LANE:
-            for c in claims:
-                if c.get("lane") == lane and c["state"] == "working" and holds(c, claims):
-                    path = desk(c["name"])
-                    if path.exists() and json.loads(path.read_text()).get("comment") == c["comment"]:
-                        sys.exit(f"astra: this checkout still holds {c['name']}. Resume it before taking another.")
+            for c in local_claims(claims):
+                if c.get("lane") == lane:
+                    sys.exit(f"astra: this checkout still holds {c['name']}. Resume it before taking another.")
+        if selector:
+            return selector(library, claims)
         records = astra.ledger()
         if lane != DESK_LANE and note_same(library, *records):
             records = astra.ledger()
@@ -847,13 +868,77 @@ def post(claim, path, settled):
     say(claim, CLOSED if settled else OPUS, text)
 
 
-def show_board():
-    refresh()
+def local_claims(claims):
+    for c in claims:
+        if c["state"] == "working" and holds(c, claims) and re.fullmatch(r"[a-zA-Z0-9_-]+", c["name"]):
+            path = desk(c["name"])
+            if path.exists() and json.loads(path.read_text()).get("comment") == c["comment"]:
+                yield c
+
+
+def status(claims):
+    return {"board": BOARD, "ledger": astra.LEDGER, "remaining": max(0, 2500 - claims.comment_count),
+            "paused": claims.paused,
+            "resume": [{k: c[k] for k in ("name", "round", "url", "said", "start", "shas", "assignment_sha") if k in c}
+                       for c in local_claims(claims)]}
+
+
+def explain(unit, lane, claims, library, todo, records):
+    """Reuse the real dispatcher and its review queue, without take() or note_same()."""
+    lanes = todo.get("lanes", {})
+    if lane and lane not in lanes:
+        sys.exit(f"Unknown lane {lane}")
+    owners = [name for name, units in lanes.items() if unit in with_drills(units)]
+    related = {unit}
+    if lane == DESK_LANE:
+        for title in lanes[lane]:
+            pair = with_drills([title])
+            if unit in pair:
+                related.update(pair)
+    held = [c for c in claims if holds(c, claims) and not related.isdisjoint(held_for_review(c))]
+    kept = {u for units in lanes.values() for u in with_drills(units)}
+    queue = review_queue(library, claims, records, lanes.get(lane), () if lane else kept,
+                         inquiry_sources=todo.get("inquiry_sources", {}) if lane == DESK_LANE else None)
+    selected = choose("review", claims, library, todo, records, lane)
+    reason = "outside current review queue"
+    if getattr(claims, "paused", False):
+        reason = "paused"
+        selected = None
+    elif held:
+        reason = "claimed" if held[0]["state"] == "working" else "awaiting reply"
+    elif unit in queue:
+        reason = "eligible"
+    elif (owners and lane not in owners) or (lane and lane not in owners):
+        reason = "reserved or outside lane"
+    elif not library.offers(unit):
+        reason = "owner review"
+    else:
+        trees = [tree for _, _, tree, units in library.pulls if unit in units]
+        if unit in todo.get("inquiry_sources", {}) and lane == DESK_LANE:
+            pairs = desk_pairs(library, {unit: todo["inquiry_sources"][unit]}, set(), set())
+            trees = [tree for _, tree in pairs]
+        elif not trees:
+            current, sources = astra.present("origin/main", astra.AHEAD)
+            trees = [current[unit]] if unit in current else [tree for tree in sources if tree.has(unit)]
+        if trees and any(r["unit"] == unit and r["text"] == trees[0].fingerprint(unit) for r in records[0]):
+            reason = "reviewed at current revision"
+    return dict(unit=unit, lane=lane, reason=reason, reserved=owners, eligible_components=len(queue),
+                holders=[dict(name=c["name"], turn=c.get("turn"), url=c["url"]) for c in held],
+                next_review=selected and selected["name"])
+
+
+def show_board(unit=None, lane=None):
+    if not unit:
+        refresh()
     claims, records = board(), astra.ledger()
     read, wanted, _ = records
     todo = plan()
     library = Library(todo["skip"], kept=todo.get("judged_by_owner", []), soon=todo.get("pulls_first", []),
                       here=todo.get("certified_here", []), enough=todo.get("certificate_is_enough", []), ours=todo.get("proofs_here", []))
+    if unit:
+        print(json.dumps({**status(claims), **explain(unit, lane, claims, library, todo, records)}, indent=2))
+        return
+    print(json.dumps(status(claims)))
     for c in claims:
         state = c["state"]
         if state == "working":
@@ -917,7 +1002,11 @@ def main(argv=None):
     p.add_argument("--wait", action="store_true", help="if nothing is left, look again for 45 minutes")
     p.add_argument("--lane", help="only the texts that the plan keeps under this name")
     p = sub.add_parser("board")
-    p.add_argument("--acceptance", action="store_true", help="compare settled open certificate PRs with source attachments")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--explain", metavar="UNIT", help="explain review eligibility without a claim")
+    group.add_argument("--status", action="store_true", help="show current board, pause state and capacity")
+    p.add_argument("--lane")
+    group.add_argument("--acceptance", action="store_true", help="compare settled open certificate PRs with source attachments")
     for name in ("save", "finish", "post", "answer", "back", "renew"):
         p = sub.add_parser(name)
         p.add_argument("name")
@@ -936,10 +1025,15 @@ def main(argv=None):
     if args.command == "next":
         return next_piece(args.kind, args.wait, args.lane)
     if args.command == "board":
+        if args.lane and not args.explain:
+            top.error("--lane requires --explain")
+        if args.status:
+            print(json.dumps(status(board())))
+            return 0
         if args.acceptance:
             import astra_acceptance
             return astra_acceptance.show(board(), list(pulls_open()), astra_acceptance.remote_heads())
-        show_board()
+        show_board(args.explain, args.lane)
         return 0
     if args.command == "back":
         for claim in board():

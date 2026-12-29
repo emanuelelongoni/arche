@@ -467,6 +467,11 @@ import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet4.Median
 import Arche.Lessons.Astra.ClaimsDevGrpActionsLucasCongruenceRingsOfBeads1.Beads
 import Arche.Lessons.Astra.ClaimsDevGrpActionsOrbitCountingCommuting1.Commuting
 import Arche.Lessons.Astra.ClaimsDevGrpCosetsIndexTwoOneOtherCoset1.Squares
+import Arche.Lessons.Astra.ClaimsDevGrpCrystalSeventeenFootprints1.Footprint
+import Arche.Lessons.Astra.ClaimsDevGrpCrystalSeventeenFootprints2.Examples
+import Arche.Lessons.Astra.ClaimsDevGrpCrystalSeventeenFootprints2.HalfTurn
+import Arche.Lessons.Astra.ClaimsDevGrpCrystalSeventeenFootprints2.Mirrors
+import Arche.Lessons.Astra.ClaimsDevGrpCrystalSeventeenFootprints2.Orders
 import Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1.Carry
 import Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1.Classes
 import Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1.Nine
@@ -1138,6 +1143,8 @@ import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Complete
 import Arche.Lessons.Astra.GeoConvexBodiesKSeventhSelection1.JohnBound
 import Arche.Lessons.Astra.GeoManifoldsLTopologyCategories1.DeRham
 import Arche.Lessons.Astra.GeoRiemannRochNMissingGeometry1.Euler
+import Arche.Lessons.Astra.GrpCrystalPatterns1.Folding
+import Arche.Lessons.Astra.GrpCrystalPatterns1.Mirrors
 import Arche.Lessons.Astra.IntervalsAreConnected.Intervals
 import Arche.Lessons.Astra.LinMultilinearLMissingAlgebra1.Schur
 import Arche.Lessons.Astra.LinearBorelAndBruhat1.BN

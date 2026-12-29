@@ -71,7 +71,7 @@ A lake is not made of rectangles. But we can use the calculation for the rectang
 Let $D$ lie [between two graphs][^graphs]: $a \le x \le b$ and $g(x) \le y \le h(x)$. Show that the part with $P$ is right: $\int_{\partial D}P\,dx = -\int_D\frac{\partial P}{\partial y}\,dx\,dy$.
 +++
 On the vertical sides $x$ is constant, so they give nothing. The lower graph is walked to the right and the upper one to the left. So
-$$\begin{aligned}\int_{\partial D}P\,dx &= \int_a^b\bigl(P(x, g(x)) - P(x, h(x))\bigr)\,dx \\[2pt] &= -\int_a^b\int_{g(x)}^{h(x)}\frac{\partial P}{\partial y}\,dy\,dx .\end{aligned}$$
+$$\int_{\partial D}P\,dx = \int_a^b\bigl(P(x, g(x)) - P(x, h(x))\bigr)\,dx = -\int_a^b\int_{g(x)}^{h(x)}\frac{\partial P}{\partial y}\,dy\,dx .$$
 :::
 
 [^graphs]: ![graphs]
@@ -163,9 +163,9 @@ Treat $P$ and $Q$ separately. Describe $D$ once by $x$ and once by $y$. For the 
 $D$ is described by $0 \le x \le b$, $0 \le y \le \frac hbx$, and also by $0 \le y \le h$, $\frac bhy \le x \le b$.
 
 On the vertical side $dx = 0$. The lower side is walked to the right and the slanted one to the left, so
-$$\begin{aligned}\int_{\partial D}P\,dx &= \int_0^b\left(P(x, 0) - P\left(x, \tfrac hbx\right)\right)dx \\[2pt] &= -\int_0^b\int_0^{hx/b}\frac{\partial P}{\partial y}\,dy\,dx = -\int_D\frac{\partial P}{\partial y} .\end{aligned}$$
+$$\int_{\partial D}P\,dx = \int_0^b\left(P(x, 0) - P\left(x, \tfrac hbx\right)\right)dx = -\int_0^b\int_0^{hx/b}\frac{\partial P}{\partial y}\,dy\,dx = -\int_D\frac{\partial P}{\partial y} .$$
 On the lower side $dy = 0$. The vertical side is walked upwards and the slanted one downwards, so
-$$\begin{aligned}\int_{\partial D}Q\,dy &= \int_0^h\left(Q(b, y) - Q\left(\tfrac bhy, y\right)\right)dy \\[2pt] &= \int_0^h\int_{by/h}^b\frac{\partial Q}{\partial x}\,dx\,dy = \int_D\frac{\partial Q}{\partial x} .\end{aligned}$$
+$$\int_{\partial D}Q\,dy = \int_0^h\left(Q(b, y) - Q\left(\tfrac bhy, y\right)\right)dy = \int_0^h\int_{by/h}^b\frac{\partial Q}{\partial x}\,dx\,dy = \int_D\frac{\partial Q}{\partial x} .$$
 Add both.
 
 A right-angled triangle in another position becomes $D$ if one turns, shifts and perhaps reflects the axes. The work is a sum of products $\langle F, h\rangle$ and does not change if one turns or shifts them. Neither does the curl. Near a point $z_0$ the field is $F(z_0) + A(z - z_0)$ with the matrix $A$ of the partial derivatives, up to an error that is small compared with $|z - z_0|$. In axes with the directions $e$ and $e'$, where $e'$ is $e$ turned to the left by a right angle, the curl is $\langle Ae, e'\rangle - \langle Ae', e\rangle$. For $e = (\cos s, \sin s)$ and $e' = (-\sin s, \cos s)$ this is $A_{21} - A_{12}$, whatever $s$ is. A reflection changes the sign of both. Every triangle is cut by a height into two right-angled ones, and a polygon is cut into triangles. Along each cut the two works cancel.

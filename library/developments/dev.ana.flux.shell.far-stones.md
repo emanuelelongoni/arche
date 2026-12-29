@@ -147,7 +147,7 @@ Let $\varrho \ge 0$ be a continuous function of the distance $r \ge 0$, and let 
 Use the sphere around the centre that goes through the point.
 +++
 Let $r > 0$, and let $K$ be the ball with the radius $r$ around the centre. The flux of $g$ out through its sphere is the integral of $\langle g, \nu\rangle$ with $\nu = \frac x{|x|}$, so it is $-h(r)$ times the area, $-4\pi r^2h(r)$. By the theorem on the ball it is also
-$$\begin{aligned}\int_K\operatorname{div}g &= -4\pi G\int_K\varrho(|x|)\,dx \\[2pt] &= -4\pi G\int_0^r4\pi s^2\varrho(s)\,ds = -4\pi G\,M(r) .\end{aligned}$$
+$$\int_K\operatorname{div}g = -4\pi G\int_K\varrho(|x|)\,dx = -4\pi G\int_0^r4\pi s^2\varrho(s)\,ds = -4\pi G\,M(r) .$$
 So $h(r) = \frac{G\,M(r)}{r^2}$.
 
 If $\varrho(s) = 0$ for $s < r_0$, then $M(r) = 0$ for $r \le r_0$, and $g = 0$ there. If $\varrho(s) = 0$ for $s > r_1$, then $M(r) = M(r_1)$ for all $r \ge r_1$, the whole mass. So $h(r) = \frac{G\,M(r_1)}{r^2}$, and this is the pull of a point with this mass in the centre.

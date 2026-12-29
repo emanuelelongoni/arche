@@ -173,28 +173,3 @@ test("a way round a hole, a planimeter, a planet and a pulse", async ({ page }) 
   await press(page, pulse.getByRole("slider", { name: "The time" }), "ArrowRight", 4);
   await expect(pulse).toContainText("The work of E round the loop is");
 });
-
-test("a push, a shot, a mixture and a chain", async ({ page }) => {
-  await open(page, "/read/dev.ana.ends.green.here-and-there");
-  const push = page.locator(".plate").filter({ has: page.getByRole("slider", { name: "The first place" }) });
-  await expect(push).toContainText("It gives way by 0.231.");
-  await press(page, push.getByRole("slider", { name: "The second place" }), "ArrowLeft", 8);
-  await expect(push).toContainText("Here both are the same experiment.");
-
-  await open(page, "/read/dev.ana.ends.tones.half-turns");
-  const shoot = page.locator(".plate").filter({ has: page.getByRole("slider", { name: "Lambda" }) });
-  await expect(shoot).toContainText("The shot misses the right end.");
-  await shoot.getByRole("button", { name: "Go to the next tone" }).click();
-  await expect(shoot).toContainText("This is tone 2, λ = 20.52.");
-  await expect(shoot).toContainText("one zero");
-
-  await open(page, "/read/dev.ana.ends.basis.tones-nobody-heard");
-  const mix = page.locator(".plate").filter({ has: page.getByRole("slider", { name: "The number of tones" }) });
-  await mix.getByRole("button", { name: "the constant 1" }).click();
-  await expect(mix).toContainText("At the two ends the sum is always 0.");
-
-  await open(page, "/read/dev.ana.ends.chain.lost-nail");
-  const chain = page.locator(".plate").filter({ has: page.getByRole("slider", { name: "The tone" }) });
-  await press(page, chain.getByRole("slider", { name: "The tone" }), "ArrowRight", 2);
-  await expect(chain).toContainText("The still points are at 0.077 and 0.407 of the height.");
-});

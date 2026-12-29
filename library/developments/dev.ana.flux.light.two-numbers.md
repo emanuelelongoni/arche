@@ -110,7 +110,7 @@ The curl of the one is the change of the other. So one takes the curl twice.
 Calculate the first component of $\operatorname{curl}\operatorname{curl}E$, and use $\operatorname{div}E = 0$. Write $\Delta$ for $\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2}$.
 +++
 It is
-$$\begin{aligned}&\frac\partial{\partial y}\left(\frac{\partial E_2}{\partial x} - \frac{\partial E_1}{\partial y}\right) - \frac\partial{\partial z}\left(\frac{\partial E_1}{\partial z} - \frac{\partial E_3}{\partial x}\right) \\[2pt] &\quad = \frac\partial{\partial x}\left(\frac{\partial E_2}{\partial y} + \frac{\partial E_3}{\partial z}\right) - \frac{\partial^2E_1}{\partial y^2} - \frac{\partial^2E_1}{\partial z^2} .\end{aligned}$$
+$$\frac\partial{\partial y}\left(\frac{\partial E_2}{\partial x} - \frac{\partial E_1}{\partial y}\right) - \frac\partial{\partial z}\left(\frac{\partial E_1}{\partial z} - \frac{\partial E_3}{\partial x}\right) = \frac\partial{\partial x}\left(\frac{\partial E_2}{\partial y} + \frac{\partial E_3}{\partial z}\right) - \frac{\partial^2E_1}{\partial y^2} - \frac{\partial^2E_1}{\partial z^2} .$$
 Since $\operatorname{div}E = 0$, the bracket on the right is $-\frac{\partial E_1}{\partial x}$. So the result is $-\Delta E_1$. The other components are alike.
 :::
 

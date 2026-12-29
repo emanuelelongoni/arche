@@ -20,3 +20,13 @@ relations:
     the whole group while G^(i+1) = [G^(i), G^(i)] brackets a term with itself; induction gives G^(i)
     <= gamma_{i+1}, so the derived series falls at least as fast, and S_3 shows that it can fall further
     (its derived series reaches 1, its lower central series stops at A_3).
+requires:
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: It shows that each term is normal and contains the next one.
+- atom: grp.nilpotent.central-modulo-n
+  capability: apply
+  reason: It turns the definition of the next term into the statement on the centre of the quotient.
+- atom: grp.solvable.derived-subgroup
+  capability: recognise
+  reason: The second term is the derived subgroup.

@@ -125,6 +125,7 @@ export function nextData(): NextData {
       role: r.reading.role,
       needs: r.needs,
       because: r.needs.map((j) => inline(r.reading.needs[readings[j].id] ?? "")),
+      helps: readings.flatMap((x, j) => (x.id in r.reading.helps ? [j] : [])),
       able: r.reading.able[0] && inline(r.reading.able[0]),
       tree: subjects.findIndex((t) => t.id === r.tree),
       opens: opened[i],
@@ -160,7 +161,7 @@ export function placing(): Placing {
 }
 
 /** The first placed reading that shows each atom: as its own statement, or else beside it. */
-function shown(): Map<string, number> {
+export function shown(): Map<string, number> {
   if (g.__archeShown) return g.__archeShown;
   const out = new Map<string, number>();
   for (const list of ["atoms", "shows"] as const) all().forEach((r, i) => r.reading[list].forEach((a) => !out.has(a) && out.set(a, i)));

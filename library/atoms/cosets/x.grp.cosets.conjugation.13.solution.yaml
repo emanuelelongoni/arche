@@ -24,8 +24,8 @@ references:
 - grp.cosets.set-product-laws
 annotations:
   technique_note:
-  - None from the registry. The solution uses that cosets on one side sharing an element are equal, then
-    cancels $a$.
+  - None from the registry. The solution uses that cosets on one side sharing an element are equal, then cancels
+    $a$.
   related_uses:
   - Requiring this for every $a$ is one of the descriptions of a normal subgroup ([[grp.cosets.normal-subgroup]]).
     The witness in (b) is [[grp.cosets.false-left-coset-is-right-coset]].
@@ -39,3 +39,8 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: The right cosets Ha and Hb agree because a belongs to Hb.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B36.lean
+  declaration: Arche.Lessons.Sol.L1.B36.conjugation13
+  scope: For any group, aH is a right coset of H exactly when aHa^-1 = H, and aH = (aHa^-1)a. In S3 the listed cosets
+    and conjugate are computed and aH is no right coset of H.

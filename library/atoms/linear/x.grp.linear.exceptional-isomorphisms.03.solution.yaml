@@ -21,11 +21,11 @@ source:
 solves: x.grp.linear.exceptional-isomorphisms.03
 techniques:
 - atom: tech.define-on-generators-and-check-relations
-  citation: '[[tech.identify-by-a-faithful-action-and-order]] in (b), with the step from $S_9$ to $A_9$
-    by simplicity; [[tech.define-on-generators-and-check-relations]] in (c).'
+  citation: '[[tech.identify-by-a-faithful-action-and-order]] in (b), with the step from $S_9$ to $A_9$ by simplicity;
+    [[tech.define-on-generators-and-check-relations]] in (c).'
 - atom: tech.identify-by-a-faithful-action-and-order
-  citation: '[[tech.identify-by-a-faithful-action-and-order]] in (b), with the step from $S_9$ to $A_9$
-    by simplicity; [[tech.define-on-generators-and-check-relations]] in (c).'
+  citation: '[[tech.identify-by-a-faithful-action-and-order]] in (b), with the step from $S_9$ to $A_9$ by simplicity;
+    [[tech.define-on-generators-and-check-relations]] in (c).'
 references:
 - grp.actions.simple-group-embeds-in-an
 - grp.free.polyhedral-presentations
@@ -38,8 +38,15 @@ references:
 - tech.identify-by-a-faithful-action-and-order
 annotations:
   technique_note:
-  - '[[tech.identify-by-a-faithful-action-and-order]] in (b), with the step from $S_9$ to $A_9$ by simplicity;
-    [[tech.define-on-generators-and-check-relations]] in (c).'
+  - '[[tech.identify-by-a-faithful-action-and-order]] in (b), with the step from $S_9$ to $A_9$ by simplicity; [[tech.define-on-generators-and-check-relations]]
+    in (c).'
   related_uses:
   - '[[grp.actions.simple-group-embeds-in-an]]; [[grp.linear.psl2-f9-is-a6.proof-icosahedral-subgroup-of-index-six]];
     Exercise 12 looks for such pairs $a, b$ systematically.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B19.lean
+  declaration: Arche.Lessons.Sol.L4.B19.iso03
+  scope: All three verdicts are true. (a) and (b) for every field of 4 resp. 8 elements, (b) as an injective homomorphism
+    into A_9, and (c) with the two matrices of the answer, their relations in PSL_2(F_11), and the subgroup they
+    generate of order 60 and index 11. The formula for the composite as 3z+5 and the Cayley-Hamilton computation
+    are not stated.

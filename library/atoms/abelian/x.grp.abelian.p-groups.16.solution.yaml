@@ -19,14 +19,14 @@ source:
 solves: x.grp.abelian.p-groups.16
 techniques:
 - atom: tech.pin-down-a-map-by-generator-images
-  citation: '[[tech.project-onto-a-factor]], in (a); [[tech.pin-down-a-map-by-generator-images]], in (b)
-    and (c); [[tech.tabulate-and-guess]], in (b).'
+  citation: '[[tech.project-onto-a-factor]], in (a); [[tech.pin-down-a-map-by-generator-images]], in (b) and (c);
+    [[tech.tabulate-and-guess]], in (b).'
 - atom: tech.project-onto-a-factor
-  citation: '[[tech.project-onto-a-factor]], in (a); [[tech.pin-down-a-map-by-generator-images]], in (b)
-    and (c); [[tech.tabulate-and-guess]], in (b).'
+  citation: '[[tech.project-onto-a-factor]], in (a); [[tech.pin-down-a-map-by-generator-images]], in (b) and (c);
+    [[tech.tabulate-and-guess]], in (b).'
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.project-onto-a-factor]], in (a); [[tech.pin-down-a-map-by-generator-images]], in (b)
-    and (c); [[tech.tabulate-and-guess]], in (b).'
+  citation: '[[tech.project-onto-a-factor]], in (a); [[tech.pin-down-a-map-by-generator-images]], in (b) and (c);
+    [[tech.tabulate-and-guess]], in (b).'
 references:
 - grp.abelian.dual-group
 - grp.abelian.exponent
@@ -38,9 +38,17 @@ references:
 - tech.tabulate-and-guess
 annotations:
   technique_note:
-  - '[[tech.project-onto-a-factor]], in (a); [[tech.pin-down-a-map-by-generator-images]], in (b) and (c);
-    [[tech.tabulate-and-guess]], in (b).'
+  - '[[tech.project-onto-a-factor]], in (a); [[tech.pin-down-a-map-by-generator-images]], in (b) and (c); [[tech.tabulate-and-guess]],
+    in (b).'
   related_uses:
-  - Complements of a normal subgroup in general are [[grp.products.complement]]; subgroups of a direct
-    product described through their projections are [[grp.products.goursat]]; homomorphisms into a cyclic
-    group are counted again for characters in [[grp.abelian.dual-group]].
+  - Complements of a normal subgroup in general are [[grp.products.complement]]; subgroups of a direct product described
+    through their projections are [[grp.products.goursat]]; homomorphisms into a cyclic group are counted again
+    for characters in [[grp.abelian.dual-group]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B2.lean
+  declaration: Arche.Lessons.Sol.L4.B2.p_groups_16
+  scope: (a) each K_phi is a complement and every complement is K_phi for exactly one phi; (b) the number of complements
+    of <x> is p^min(a,b) in any abelian group <x> x <y> with these orders; (c) for u of largest order in any finite
+    abelian group the number of complements of <u> is the index. The table values are instances of the formula and
+    are not listed; the closing examples and the remark that the count can be 0 when u is not of largest order are
+    left out.

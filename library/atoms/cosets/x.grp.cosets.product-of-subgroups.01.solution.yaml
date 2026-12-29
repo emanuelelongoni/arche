@@ -37,7 +37,8 @@ techniques:
   span:
   - s1
   - s2
-  citation: Both products have four elements, a proper divisor of eight, so the size decides neither case. Comparing $HK$ with $KH$ is the step the size test leaves open.
+  citation: Both products have four elements, a proper divisor of eight, so the size decides neither case. Comparing
+    $HK$ with $KH$ is the step the size test leaves open.
 references:
 - grp.cosets.product-formula
 - grp.cosets.product-is-subgroup
@@ -45,8 +46,8 @@ references:
 - x.grp.cosets.product-of-subgroups.18
 annotations:
   related_uses:
-  - '[[x.grp.cosets.product-of-subgroups.18]] does the same computation in every $D_n$ and finds the rule.
-    The structure of $D_n$ is collected in [[grp.zoo.dn]].'
+  - '[[x.grp.cosets.product-of-subgroups.18]] does the same computation in every $D_n$ and finds the rule. The structure
+    of $D_n$ is collected in [[grp.zoo.dn]].'
 title: Reflection products in both orders
 gist: The two products have four elements each, but only the first is a subgroup.
 steps:
@@ -78,3 +79,8 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: With trivial intersections each product has $2\cdot2/1=4$ elements.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B54.lean
+  declaration: Arche.Lessons.Sol.L1.B54.reflectionProducts
+  scope: 'Both pairs in D4: the two products in both orders listed, the first a subgroup which is a Klein four-group
+    and the second not, with r in HK but r^2 not, and both intersections trivial.'

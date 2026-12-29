@@ -35,7 +35,9 @@ references:
 - grp.foundations.finite-subgroup-test
 annotations:
   related_uses:
-  - The same unjustified swap is the flaw to look for in any claim that a set of products is closed; compare [[grp.cosets.false-permuting-means-commuting]], and the product of cosets in [[grp.cosets.coset-multiplication-well-defined]], where the swap is exactly what normality supplies.
+  - The same unjustified swap is the flaw to look for in any claim that a set of products is closed; compare [[grp.cosets.false-permuting-means-commuting]],
+    and the product of cosets in [[grp.cosets.coset-multiplication-well-defined]], where the swap is exactly what
+    normality supplies.
 title: Repairing the interchange
 gist: Line four exchanges elements without justification. Permuting the subgroups suffices.
 steps:
@@ -77,3 +79,9 @@ relations:
 - relation: contrasts-with
   target: grp.cosets.product-is-subgroup.proof-one-step-test
   reason: It tests $xy^{-1}$ in place of $xy$ and so needs no finiteness.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B54.lean
+  declaration: Arche.Lessons.Sol.L1.B54.interchangeRepair
+  scope: The S3 counterexample with the values of xy and HK, an example with KH inside HK but not elementwise commuting,
+    the repair by KH inside HK in every group, and the soundness of the other steps. Remarks on which other atom
+    proves what are left out.

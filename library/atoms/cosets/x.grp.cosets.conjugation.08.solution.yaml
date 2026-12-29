@@ -26,9 +26,9 @@ annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'
   related_uses:
-  - The subgroups of order $3$ of $A_4$ are its Sylow $3$-subgroups, and their being conjugate is an instance
-    of [[grp.sylow.conjugacy]]. $V$ being its own only conjugate is the first example of a normal subgroup
-    ([[grp.cosets.normal-subgroup]]); see also [[grp.zoo.a4]].
+  - The subgroups of order $3$ of $A_4$ are its Sylow $3$-subgroups, and their being conjugate is an instance of
+    [[grp.sylow.conjugacy]]. $V$ being its own only conjugate is the first example of a normal subgroup ([[grp.cosets.normal-subgroup]]);
+    see also [[grp.zoo.a4]].
 requires:
 - atom: grp.cosets.conjugate-subgroup
   capability: apply
@@ -36,3 +36,8 @@ requires:
 - atom: grp.permutations.conjugation-relabels
   capability: apply
   reason: Conjugating relabels the entries of the cycles of the generators.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B51.lean
+  declaration: Arche.Lessons.Sol.L1.B51.subgroupClasses
+  scope: Proves the five classes of the listed subgroups of A4 and the two classes in part (b). That the listed
+    subgroups are all the subgroups of A4 is given by the exercise and is not proved.

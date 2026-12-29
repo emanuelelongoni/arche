@@ -30,9 +30,9 @@ annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]], [[tech.trap-a-commutator-in-two-normal-subgroups]].'
   related_uses:
-  - A product of two nilpotent normal subgroups is nilpotent, which is how the Fitting subgroup is built
-    ([[grp.nilpotent.fitting-subgroup]]); (a) shows that "abelian" is not kept by the same product. Part
-    (b) is [[grp.products.internal-direct-product]] for abelian factors.
+  - A product of two nilpotent normal subgroups is nilpotent, which is how the Fitting subgroup is built ([[grp.nilpotent.fitting-subgroup]]);
+    (a) shows that "abelian" is not kept by the same product. Part (b) is [[grp.products.internal-direct-product]]
+    for abelian factors.
 requires:
 - atom: grp.cosets.eg-d4-product-of-normal-abelian
   capability: apply
@@ -40,3 +40,10 @@ requires:
 - atom: grp.classification.order-up-to-7
   capability: apply
   reason: The only non-abelian group of order less than 8 is S_3.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B43.lean
+  declaration: Arche.Lessons.Sol.L1.B43.nc13
+  scope: Both examples D4=RV and Q8=<i><j> with all their properties, that every group of order below 8 which is
+    a product of two abelian normal subgroups is abelian, the abelian normal subgroups of S3, and part (b) for any
+    group. The remark naming S3 as the only non-abelian group of order below 8 is not stated; minimality is proved
+    without it.

@@ -30,9 +30,9 @@ annotations:
   technique_note:
   - '[[tech.count-two-ways]].'
   related_uses:
-  - 'The same double count for a general action is [[grp.actions.orbit-counting]]: for $G$ acting on itself
-    by conjugation, the number of points fixed by $y$ is $|C_G(y)|$, and the number of orbits is $k$.
-    Dividing by $|G|^2$ gives the probability that two elements commute, bounded in [[grp.cosets.commuting-probability]].'
+  - 'The same double count for a general action is [[grp.actions.orbit-counting]]: for $G$ acting on itself by conjugation,
+    the number of points fixed by $y$ is $|C_G(y)|$, and the number of orbits is $k$. Dividing by $|G|^2$ gives
+    the probability that two elements commute, bounded in [[grp.cosets.commuting-probability]].'
 requires:
 - atom: grp.actions.class-size-finite-order
   capability: apply
@@ -43,3 +43,8 @@ requires:
 - atom: grp.permutations.conjugacy-is-cycle-type
   capability: apply
   reason: The classes of S_4 are the cycle types.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B35.lean
+  declaration: Arche.Lessons.Sol.L1.B35.centre17
+  scope: The count of commuting pairs for every finite group, and the class numbers and pair counts for S_3, A_4
+    and S_4, with representatives of the five cycle types of S_4.

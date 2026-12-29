@@ -11,7 +11,7 @@ body: |-
 
   (c) A subgroup $H$ of order $p^2$ containing $Z$ contains some $x \notin Z$, so $A_x \subseteq H$, and both have $p^2$ elements, so $H = A_x$. Two such subgroups are the full preimages of the subgroups $\langle xZ \rangle$ of $G/Z$, and $A_x = A_y$ exactly when $\langle xZ \rangle = \langle yZ \rangle$. By (a) every subgroup of order $p$ of $G/Z$ consists of the identity and $p - 1$ elements of order $p$; two different ones share only the identity; and every non-identity element lies in one. So there are $(p^2 - 1)/(p - 1) = p + 1$ of them, hence $p + 1$ subgroups $A_x$. Every $x \notin Z$ lies in $A_x$, and every element of $Z$ lies in all of them.
 
-  (d) $p = 2$, so three subgroups of order $4$ containing the centre. For $p = 2$ the exercise says that each of the two non-abelian groups of order $8$ ([[grp.classification.order-8]]) has a centre of order $2$ with a four-group as quotient. In $D_4$: $\lbrace e, r, r^2, r^3 \rbrace$, $\lbrace e, r^2, s, r^2 s \rbrace$, $\lbrace e, r^2, rs, r^3 s \rbrace$. In $Q_8$: $\lbrace \pm 1, \pm i \rbrace$, $\lbrace \pm 1, \pm j \rbrace$, $\lbrace \pm 1, \pm k \rbrace$. These are the subgroups found in the pair. The script also checks the unitriangular group over the field with $3$ elements, with four such subgroups of order $9$.
+  (d) $p = 2$, so three subgroups of order $4$ containing the centre. Each of the two non-abelian groups of order $8$ ([[grp.classification.order-8]]) has a centre of order $2$, and by (a) the quotient by it is a four-group. In $D_4$: $\lbrace e, r, r^2, r^3 \rbrace$, $\lbrace e, r^2, s, r^2 s \rbrace$, $\lbrace e, r^2, rs, r^3 s \rbrace$. In $Q_8$: $\lbrace \pm 1, \pm i \rbrace$, $\lbrace \pm 1, \pm j \rbrace$, $\lbrace \pm 1, \pm k \rbrace$. These are the subgroups found in the pair. The script also checks the unitriangular group over the field with $3$ elements, with four such subgroups of order $9$.
 source:
   path: lessons/groups/cosets/13-quotient-by-centre.md
   first: 724
@@ -36,9 +36,8 @@ annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]], [[tech.lift-from-a-quotient]].'
   related_uses:
-  - The groups of order $p^3$ are listed in [[grp.pgroups.order-p-cubed]]; (a) says the quotient is $C_p
-    \times C_p$ ([[grp.pgroups.order-p-squared]]). The pairing of two cosets to a central commutator is
-    [[grp.pgroups.class-two-commutator-pairing]].
+  - The groups of order $p^3$ are listed in [[grp.pgroups.order-p-cubed]]; (a) says the quotient is $C_p \times
+    C_p$ ([[grp.pgroups.order-p-squared]]). The pairing of two cosets to a central commutator is [[grp.pgroups.class-two-commutator-pairing]].
 requires:
 - atom: grp.cosets.quotient-by-centre-cyclic
   capability: apply
@@ -55,3 +54,9 @@ requires:
 - atom: grp.cosets.centraliser-sandwich
   capability: apply
   reason: A_x lies in C_G(x), which is not G.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B46.lean
+  declaration: Arche.Lessons.Sol.L1.B46.q15
+  scope: Parts (a), (b), (c) for every non-abelian group of order p^3, including that the centre has order p. Part
+    (d) is the companion theorem Arche.Lessons.Sol.L1.B46.q15d for D4 and Q8 with the three subgroups listed; the
+    unitriangular group over F3 is covered only by the general statement.

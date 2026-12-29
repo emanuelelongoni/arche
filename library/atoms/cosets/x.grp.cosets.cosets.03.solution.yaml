@@ -36,11 +36,11 @@ references:
 - tech.turn-coset-equality-into-membership
 annotations:
   technique_note:
-  - '[[tech.turn-coset-equality-into-membership]] in every part, and [[tech.search-the-small-groups-first]]
-    for the witnesses in (b) and (d).'
+  - '[[tech.turn-coset-equality-into-membership]] in every part, and [[tech.search-the-small-groups-first]] for
+    the witnesses in (b) and (d).'
   related_uses:
-  - Statement (a) is the well-definedness of [[grp.cosets.left-right-bijection]]. Statement (d) holds
-    for every $c$ exactly when $H$ is normal, the condition under which cosets can be multiplied ([[grp.cosets.coset-multiplication-well-defined]]).
+  - Statement (a) is the well-definedness of [[grp.cosets.left-right-bijection]]. Statement (d) holds for every
+    $c$ exactly when $H$ is normal, the condition under which cosets can be multiplied ([[grp.cosets.coset-multiplication-well-defined]]).
     Compare [[grp.cosets.false-same-coset-same-square]].
 requires:
 - atom: grp.cosets.coset-equality
@@ -55,3 +55,8 @@ requires:
 - atom: grp.permutations.cycle
   capability: read
   reason: The witnesses for (b) and (d) are permutations in S_3.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B52.lean
+  declaration: Arche.Lessons.Sol.L1.B52.cosets03
+  scope: Verdicts (a) and (c) proved in every group, (b) and (d) refuted by the stated witnesses in S_3 with the
+    listed cosets, together with the membership criteria and that every group of order below 6 is commutative.

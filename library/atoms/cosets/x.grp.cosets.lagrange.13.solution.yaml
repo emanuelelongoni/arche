@@ -35,6 +35,11 @@ annotations:
     arithmetic that makes $(\mathbb{Z}/p)^\times$ a group.
   related_uses:
   - 'This is a third proof of Fermat''s little theorem, beside [[grp.cosets.fermat-euler.proof-order-in-the-unit-group]]
-    and [[grp.cosets.fermat-euler.proof-multiply-all-units]]. It gives Fermat''s theorem and not Euler''s:
-    for a composite $n$ the binomial coefficients $\binom{n}{j}$ need not be divisible by $n$ (for example
-    $\binom{4}{2} = 6$), and indeed $a^n \equiv a \pmod n$ fails for $n = 4$, $a = 2$.'
+    and [[grp.cosets.fermat-euler.proof-multiply-all-units]]. It gives Fermat''s theorem and not Euler''s: for a
+    composite $n$ the binomial coefficients $\binom{n}{j}$ need not be divisible by $n$ (for example $\binom{4}{2}
+    = 6$), and indeed $a^n \equiv a \pmod n$ fails for $n = 4$, $a = 2$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B41.lean
+  declaration: Arche.Lessons.Sol.L1.B41.fermat_by_induction
+  scope: The binomial lemma, Fermat for every integer by induction on naturals, and the deduction, with no group
+    theory used.

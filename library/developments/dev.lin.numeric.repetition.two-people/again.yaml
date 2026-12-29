@@ -9,8 +9,9 @@
   ask: >-
     What made the repetition slow for our two nearly parallel lines, and what would turn it into a walk away from the solution?
   say: >-
-    The lines lie so close together that, after the first move, every step is small beside the way that is left. If the two people exchange
-    the unknowns for which they solve, the same staircase is walked in the other direction. Then each round multiplies the error in $x$ by
+    The lines lie so close together that each round leaves nearly the whole error. If they answer one after the other, the staircase has
+    small steps after the first move. If they answer at the same time, the point jumps to and fro and comes nearer just as slowly. If the two people exchange
+    the unknowns for which they solve and answer one after the other, the same staircase is walked in the other direction. Then each round multiplies the error in $x$ by
     $\frac{1}{0.9801}$, and it grows, unless it was $0$ at the start.
 - part: "What decides in general"
   ask: >-
@@ -20,11 +21,12 @@
     absolute values less than $1$. They do not tell the way there. An error can first become much longer before it dies out.
 - part: "A mistake fades"
   ask: >-
-    Why does a mistake in one round do no lasting harm?
+    Let each round make every length at most $q$ times as large, with $q < 1$. What becomes of a mistake in one round, and what if the
+    later rounds are rounded?
   say: >-
-    It is only another guess, and the next rounds begin from it. If each round makes every length at most $q$ times as large, with $q < 1$, and each
-    makes an error of at most $\eta$, then in the end one is at most about $\frac{\eta}{1 - q}$ away. For $q$ near $1$ this can still be
-    much.
+    A mistake is only another guess, and the next rounds begin from it. If they are exact, the difference that it has caused becomes at most $q$ times
+    as long in each round, and so it fades. If each round makes an error of its own of length at most $\eta$, the distance from the solution is in
+    the end at most about $\frac{\eta}{1 - q}$. For $q$ near $1$ this can still be much, and a trace of the mistake may remain.
 - part: "A walk between two doors"
   ask: >-
     In the row of places the diagonal does not outweigh the rest in every equation. Why do the errors die out all the same?

@@ -76,7 +76,7 @@ $$x + 0.99\,y = 1.98, \qquad 0.99\,x + y = 2 .$$
 
 The solution is $(0, 2)$. Here $q = 0.99$, so all is well in theory. An error of one of them becomes an error of the other that is $0.99$ times as large. We let a machine count. From $(0, 0)$ it takes $757$ rounds of Jacobi's method until both numbers are right to $0.001$, and $379$ rounds of the other one.
 
-[The staircase is the same as before][^narrow]. But the lines are so close to each other that after the first move every step is small beside the way that is left.
+In the method of Gauss and Seidel [the staircase is the same as before][^narrow]. But the lines are so close to each other that after the first move every step is small beside the way that is left. In Jacobi's method the point jumps to and fro in long steps. What goes slowly in both is that the error becomes smaller.
 
 [^narrow]: ![narrow]
   When the lines are close together, the staircase has many small steps. In the picture they are less close than in the text.
@@ -91,13 +91,17 @@ No. An error $d$ in $x$ becomes the error $-\frac{d}{0.99}$ in Clara's $y$, and 
 
 ## What decides in general
 
-One round is a step $x \mapsto Gx + c$ with a fixed matrix $G$ and a fixed vector $c$. If $x$ is the solution, then $x = Gx + c$, and by subtraction
+One round is a step $x \mapsto Gx + c$ with a fixed matrix $G$ and a fixed vector $c$. Suppose first that there is a solution $x$. Then $x = Gx + c$, and by subtraction
 
 $$x_k - x = G^k(x_0 - x) .$$
 
-So the question is whether the powers of $G$ go to zero. If $v$ is an eigenvector for $\lambda$, then $G^k v = \lambda^k v$. So every $\lambda$ must have $|\lambda| < 1$. This is also enough, for [every matrix, with a basis of eigenvectors or without][^powers].
+So the question is whether the powers of $G$ go to zero. If $v$ is an eigenvector for $\lambda$, then $G^k v = \lambda^k v$. So every $\lambda$ must have $|\lambda| < 1$. And then the powers do go to zero, for [every matrix, with a basis of eigenvectors or without][^powers].
+
+Is there a solution at all? If the sequences have a limit, [it is one][^limit]. And if every $|\lambda| < 1$, then $1$ is not an eigenvalue of $G$. So $1 - G$ is invertible, and $x = (1 - G)^{-1}c$ is the only solution of $x = Gx + c$.
 
 [^powers]: The theorem is [here](/atom/lin.positive.powers-vanish). In a basis of eigenvectors it is clear at once. Complex eigenvalues must be counted too, even if $G$ is real.
+
+[^limit]: If $x_k \to x$, then $x_{k+1} = Gx_k + c$ goes to $Gx + c$. But it also goes to $x$.
 
 :::atom lin.numeric.iteration | When a repetition comes to one end
 Let $G$ be a complex $n$ by $n$ matrix, $c \in \mathbb{C}^n$ and $x_{k+1} = Gx_k + c$. The sequences from all starts $x_0$ converge to one and the same limit if and only if $|\lambda| < 1$ for every eigenvalue $\lambda$ of $G$. The limit is then the only solution of $x = Gx + c$.
@@ -122,7 +126,9 @@ Take $G = \begin{pmatrix} \frac12 & 100 \\ 0 & \frac12 \end{pmatrix}$. Both eige
 
 So far everybody calculated exactly. Now Clara rounds, and Hugo even makes a mistake: in some round he writes $7$ where he should have written $1$.
 
-What happens? The number $7$ is simply another poor guess. The next rounds start from it, and they do not care where a guess comes from. A mistake is a new start.
+What happens? The number $7$ is simply another poor guess. The next rounds start from it, and they do not care where a guess comes from. A mistake is a new start. If all later rounds are exact, or if each of them makes the same error that it would have made without the mistake, then the difference that the mistake has caused is multiplied by $G$ in each round. So it goes to zero if the powers of $G$ do.
+
+But Clara's rounding depends on the number that she has before her. What can one say then?
 
 :::atom lin.numeric.self-correction | Errors that are forgotten
 Let $\|Gx\| \le q\|x\|$ for all $x$, with $q < 1$, and $x = Gx + c$. In each round let an error of length at most $\eta$ be made: $y_{k+1} = Gy_k + c + e_k$. Then
@@ -131,6 +137,10 @@ $$\|y_k - x\| \le q^k\,\|y_0 - x\| + \frac{\eta}{1 - q} .$$
 :::
 
 After $k$ rounds the error $e_{k-1}$ of the last one counts fully. The one before has become $Ge_{k-2}$ and is at most $q\eta$ long, the one before that has become $G^2e_{k-3}$ and is at most $q^2\eta$ long, and so on. So together they are at most $\eta(1 + q + q^2 + \cdots)$ long, however long one goes on. What is left of the first guess comes on top.
+
+So in the end they are not much farther than $\frac{\eta}{1 - q}$ from the solution, whatever mistakes were made long ago. This does not mean that [a mistake leaves no trace][^trace] when the later rounds are rounded.
+
+[^trace]: Take the slow pair. Let Clara answer first and round to two decimals, and let Hugo take her number and calculate exactly. If they begin at the solution $(0, 2)$, they stay there. Now let Hugo once write $1.9901$ in place of $2$. Then Clara finds $1.98 - 0.99 \cdot 1.9901 = 0.009801$ and writes $0.01$, and Hugo finds $2 - 0.99 \cdot 0.01 = 1.9901$ again. So it goes on for ever.
 
 ::live lin-numeric/two-people show=mistake
 
@@ -189,7 +199,7 @@ $$|d_i'| \le \frac{1}{|a_{ii}|}\sum_{j \ne i}|a_{ij}|\,d \le qd .$$
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To understand a repetition $x \mapsto Gx + c$, follow the difference from the solution. It is multiplied by $G$ in each round, and $c$ is gone.
-- If every round makes the largest error smaller by a fixed factor, a single mistake does no lasting harm.
+- If every round makes the largest error smaller by a fixed factor, the effect of a single mistake fades when the later rounds are exact. When they are rounded, one still comes near the solution, up to a bound that depends on the factor and on the size of the rounding.
 - Eigenvalues less than $1$ in absolute value decide what happens in the end. They do not say what happens on the way.
 - One can often read a sum of products of numbers between $0$ and $1$ as a chance, and a power of a matrix as a long walk.
 :::
@@ -199,11 +209,13 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.lin.numeric.seidel-rate
 
 :::write long-row proof | How often does a round halve the error?
-In a row of $n + 2$ places the ends are fixed, and each of the $n$ inner places should be the average of its two neighbours. Show that the vector with the entries $\sin\frac{i\pi}{n+1}$ for $i = 1, \dots, n$ is an eigenvector of the matrix $G$ of Jacobi's method. What is its eigenvalue? What does this say about long rows?
+Let $n \ge 1$. In a row of $n + 2$ places the ends are fixed, and each of the $n$ inner places should be the average of its two neighbours. Show that the vector with the entries $\sin\frac{i\pi}{n+1}$ for $i = 1, \dots, n$ is an eigenvector of the matrix $G$ of Jacobi's method. What is its eigenvalue? What does this say about long rows?
 +++ hint
 $\sin(s - t) + \sin(s + t) = 2\sin s\cos t$.
 +++
 Let $t = \frac{\pi}{n+1}$ and $v_i = \sin(it)$. This formula also gives $0$ for $i = 0$ and $i = n + 1$, so at the ends nothing is missing, and
 $$\begin{aligned} (Gv)_i &= \tfrac12\bigl(\sin((i - 1)t) + \sin((i + 1)t)\bigr) \\ &= \cos t\,\sin(it) . \end{aligned}$$
-So $v$ is an eigenvector with the eigenvalue $\cos\frac{\pi}{n+1}$. For large $n$ this is close to $1 - \frac{\pi^2}{2(n+1)^2}$. An error of this form is multiplied by this number in each round. So to halve it, one needs a number of rounds that grows like $n^2$.
+So $v$ is an eigenvector with the eigenvalue $\cos\frac{\pi}{n+1}$. An error of this form is multiplied by $\cos t$ in each round. For $n = 1$ this is $0$, and one round is enough.
+
+Let $n \ge 2$. The error is at most half as large as soon as $\cos^kt \le \frac12$, that is, for $k \ge \frac{\log2}{-\log\cos t}$. For small $t$ we have $1 - \cos t = 2\sin^2\frac t2$, and the quotient of this and $\frac{t^2}2$ tends to $1$. The quotient of $-\log\cos t$ and $1 - \cos t$ tends to $1$ too. So for large $n$ one needs about $\frac{2\log2}{t^2} = \frac{2\log2}{\pi^2}(n+1)^2$ rounds, and this grows like $n^2$.
 :::

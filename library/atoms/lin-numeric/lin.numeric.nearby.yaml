@@ -3,8 +3,8 @@ kind: statement
 cluster: lin-numeric
 status: draft
 title: The answer to a nearby problem
-gist: If the calculated answer solves a slightly changed system, its error is at most about twice the change times
-  the condition number.
+gist: If the calculated answer solves a slightly changed system, and the change times the condition number is small,
+  then its error is at most about twice this product.
 body: |-
   Let $A$ be an invertible $n$ by $n$ matrix over $\mathbb R$ or $\mathbb C$ with $n\ge1$, and $\kappa=\|A\|\,\|A^{-1}\|$ its condition number, with the operator norm. Let $Ax=b\ne0$. Suppose that $y$ solves
   $$(A+E)y=b+e\qquad\text{with }\|E\|\le\varepsilon\|A\|,\ \|e\|\le\varepsilon\|b\|$$

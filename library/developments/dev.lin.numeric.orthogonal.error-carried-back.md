@@ -14,7 +14,7 @@ Take the matrix
 
 $$A = \begin{pmatrix} 1 & 0.99 \\ 0.99 & 1 \end{pmatrix}$$
 
-and multiply it by its transpose, with three digits. On the diagonal stands $1 + 0.9801$, which is rounded to $1.98$. Beside it stands $0.99 + 0.99 = 1.98$. So the machine writes down
+and multiply it by its transpose, with three digits. The square of $0.99$ is $0.9801$, and it is rounded to $0.980$. So on the diagonal stands $1 + 0.980 = 1.98$. Beside it stands $0.99 + 0.99 = 1.98$. So the machine writes down
 
 $$\begin{pmatrix} 1.98 & 1.98 \\ 1.98 & 1.98 \end{pmatrix}.$$
 
@@ -36,7 +36,7 @@ To solve a system one wants a triangle of zeros. Elimination makes a zero by sub
 
 $$G = \begin{pmatrix} c & s \\ -s & c \end{pmatrix}, \qquad c = \frac ar, \quad s = \frac br$$
 
-sends $(a, b)$ to $(r, 0)$. In a larger matrix one applies it to two rows and leaves the others alone. So one goes through [the places below the diagonal][^places]. If the two entries in question are both $0$, there is nothing to do. Otherwise one turns the two rows, and the right side with them, and then writes $0$ in the place, because rounding may have left a tiny number there. At the end the matrix is an upper triangle $R$. If there is no $0$ on its diagonal, one solves from the last row upwards. Otherwise the method has to stop.
+sends $(a, b)$ to $(r, 0)$. In a larger matrix one applies it to two rows and leaves the others alone. One goes through [the places below the diagonal][^places]. For the place in row $q$ and column $p$ one takes the rows $p$ and $q$, and $a$ and $b$ are their present entries in column $p$. If both are $0$, there is nothing to do. Otherwise one turns the two rows, and the right side with them, and then writes $0$ in the place, because rounding may have left a tiny number there. At the end the matrix is an upper triangle $R$. If there is no $0$ on its diagonal, one solves from the last row upwards. Otherwise the method has to stop.
 
 [^places]: ![places]
   A matrix with five rows. The numbers say in which order the zeros are made. Every zero that has been made stays: a later rotation leaves its row alone, or it mixes two rows that both have a zero in that column.
@@ -65,7 +65,7 @@ Which matrix $E$ must be added to $A$ at the beginning, so that *exact* rotation
 We want $G_2 G_1 (A + E) = G_2 G_1 A + G_2 F_1 + F_2$. So $E = G_1^{-1}F_1 + G_1^{-1}G_2^{-1}F_2$.
 :::
 
-This works for any invertible steps, elimination included. An error made late can always be sent back to the beginning. The question is how large it is when it arrives. For most matrices $G^{-1}F$ may be much larger than $F$. For a rotation, [$G^{-1}$ is a rotation too][^discs], and
+This works for any invertible steps, elimination included. An error made late can always be sent back to the beginning. The question is how large it is when it arrives. In general $G^{-1}F$ can be larger than $F$ by any factor. For a rotation, [$G^{-1}$ is a rotation too][^discs], and
 
 $$\|G_1^{-1}G_2^{-1}F_2\| = \|F_2\| .$$
 
@@ -86,7 +86,7 @@ $$\begin{aligned} \|E\|_F &\le \bigl((1 + \eta)^N(1 + \gamma_n) - 1\bigr)\,\|A\|
 Here $\gamma_n = \frac{nu}{1 - nu}$, and $\eta$ is the number from one rotation.
 :::
 
-Each rotation contributes a factor $1 + \eta$, and [the triangle at the end][^tri] contributes $1 + \gamma_n$. In double precision and with a thousand unknowns, the bound for the relative change of the matrix is about $4 \cdot 10^{-10}$. The change itself is usually far less.
+Each rotation contributes a factor $1 + \eta$, and [the triangle at the end][^tri] contributes $1 + \gamma_n$. In double precision and with a thousand unknowns, the bound for the relative change of the matrix is about $4 \cdot 10^{-10}$. The change itself can be far less.
 
 [^tri]: Solving a triangle changes each entry by a tiny part of itself. That was shown in [Can a good problem be spoiled by the way it is solved?](/read/dev.lin.numeric.elimination.small-pivot)
 
@@ -120,11 +120,11 @@ So there are three things, and it is worth keeping them apart:
 - the *backward error* of the method, which rotations keep small whatever the condition is, if the work runs to its end and $N\eta$ and $nu$ are small;
 - the *relative error of the answer*, which for an invertible $A$ and $b \ne 0$ is at most about twice [the product of the two][^product], if this product is small.
 
-[^product]: This is [The answer to a nearby problem](/atom/lin.numeric.nearby). There the changes $E$ and $e$ are measured by $\frac{\|E\|}{\|A\|}$ and $\frac{\|e\|}{\|b\|}$, with the greatest stretching $\|A\|$ and not with $\|A\|_F$. So the bound for $\frac{\|E\|_F}{\|A\|_F}$ above must first be multiplied by $\frac{\|A\|_F}{\|A\|}$. The backward error in the product is then the larger one of this number and the bound for $\frac{\|e\|}{\|b\|}$.
+[^product]: This is [The answer to a nearby problem](/atom/lin.numeric.nearby). There the changes $E$ and $e$ are measured by $\frac{\|E\|}{\|A\|}$ and $\frac{\|e\|}{\|b\|}$, with the greatest stretching $\|A\|$ and not with $\|A\|_F$. So the bound for $\frac{\|E\|_F}{\|A\|_F}$ above must first be multiplied by $\frac{\|A\|_F}{\|A\|}$. The larger one of this number and the bound for $\frac{\|e\|}{\|b\|}$ can be taken for $\varepsilon$ in the theorem, if its product with the condition number is less than $1$. The backward error itself is the smallest $\varepsilon$ that is possible for the calculated answer. It may be much smaller than this bound, and [one finds it from the residual](/atom/lin.numeric.residual).
 
 What about the matrix with sixty rows on which elimination failed? Its condition number is about $27$. By rotations the answer came out with [an error of $10^{-15}$][^cost].
 
-[^cost]: Why does anybody still use elimination? Because for a large matrix without zeros rotations need several times as many operations, and the bad cases are very rare.
+[^cost]: Why does anybody still use elimination? Because for a large matrix without zeros rotations need several times as many operations. And whether elimination has done well for a given system can be checked afterwards, by putting the answer into the equations.
 
 ## A detour that costs half of the digits
 
@@ -138,7 +138,7 @@ This is a correct theorem, and for calculation it can be a trap. The greatest an
 
 $$\kappa(A^{\mathsf T}A) = \kappa(A)^2 .$$
 
-Our matrix goes from $199$ to $39\,601$. With the condition number $10^8$ one can still count on some digits in double precision. Its square is $10^{16}$, and then nothing is promised any more.
+Our matrix goes from $199$ to $39\,601$. Suppose that the backward error is about $10^{-16}$, the size of one rounding in double precision. Then with the condition number $10^8$ one can still count on some seven digits. The square is $10^{16}$, and with it nothing is promised any more.
 
 Rotations avoid the detour. Turn $A$ and $b$ until $A$ has a triangle in its upper rows and zeros below. Lengths have not changed, so the $x$ that is best for the turned system is best for the old one. And there one can read it off: the upper rows can be satisfied, if the columns of $A$ are independent, and [the lower rows of the right side][^rest] are what remains.
 

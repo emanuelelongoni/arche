@@ -34,7 +34,7 @@ test("the swing in whole numbers comes back, and the robot does not", async ({ p
 test("the reader's two lines go on through the text", async ({ page }) => {
   await open(page, "/read/dev.lin.numeric.repetition.two-people");
   const lines = page.locator(".plate", { has: page.getByRole("button", { name: "Let them exchange the unknowns" }) });
-  await expect(lines).toContainText("each round leaves 8.3% of the error.");
+  await expect(lines).toContainText("each round leaves about 8.3% of the error.");
   await page.getByRole("button", { name: "Next round" }).click();
   await expect(page.locator(".plate", { has: page.getByRole("button", { name: "Next round" }) })).toContainText("Whatever you did to it before is on its way out.");
 });
@@ -55,4 +55,16 @@ test("two lines that are one have more than one solution", async ({ page }) => {
   for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowLeft");
   await expect(lines).toContainText("Every point of it is a solution.");
   await expect(page.locator(".plate", { has: page.getByRole("button", { name: "Next round" }) })).toContainText("The two lines are one");
+});
+
+test("with other lines the history of the point begins again", async ({ page }) => {
+  await open(page, "/read/dev.lin.numeric.repetition.two-people");
+  const lines = page.locator(".plate", { has: page.getByRole("button", { name: "Let them exchange the unknowns" }) });
+  const rounds = page.locator(".plate", { has: page.getByRole("button", { name: "Next round" }) });
+  for (let i = 0; i < 3; i++) await rounds.getByRole("button", { name: "Next round" }).click();
+  await expect(rounds.locator(".bar")).toHaveCount(4);
+  await lines.getByRole("button", { name: "At right angles" }).click();
+  await expect(rounds.locator(".bar")).toHaveCount(1);
+  await rounds.getByRole("button", { name: "Next round" }).click();
+  await expect(rounds.locator(".bar")).toHaveCount(2);
 });

@@ -62,7 +62,7 @@ const Rule = ({ f, one, other }: { f: number | null; one: boolean; other: boolea
   return (
     <>
       <p className="big">
-        {one ? "The two lines are one." : f === null ? "One of them cannot answer." : g < 1e-9 ? "At most two rounds, and they are there." : even(g) ? "Round and round, and no nearer." : g < 1 ? `From the second round on, each round leaves ${percent}% of the error.` : `From the second round on, each round makes the error ${g < 1.01 ? "a little larger" : `${dec(g, g < 20 ? 2 : 0)} times as large`}.`}
+        {one ? "The two lines are one." : f === null ? "One of them cannot answer." : g < 1e-9 ? "At most two rounds, and they are there." : even(g) ? "Round and round, and no nearer." : g < 1 ? `From the second round on, each round leaves ${percent.startsWith("more") ? "" : "about "}${percent}% of the error.` : `From the second round on, each round makes the error ${g < 1.01 ? "a little larger" : `${dec(g, g < 20 ? 2 : 0)} times as large`}.`}
       </p>
       <p>
         {one
@@ -74,9 +74,9 @@ const Rule = ({ f, one, other }: { f: number | null; one: boolean; other: boolea
               : even(g)
                 ? "From the second round on, each round leads to the opposite side of the solution, just as far away. Only a guess with the right value at the beginning ends there at once."
                 : g < 1
-                  ? `So ${more} ${more === 1 ? "round" : "rounds"} after the first one ${more === 1 ? "makes" : "make"} the error at least a thousand times smaller, wherever the point begins.`
+                  ? `Calculated with the exact factor, ${more} ${more === 1 ? "round" : "rounds"} after the first one ${more === 1 ? "makes" : "make"} the error at least a thousand times smaller, wherever the point begins.`
                   : "They walk away from the solution, unless the value they begin with happens to be exact. Let them exchange the unknowns."}
-        {!one && f !== null && f < 0 && !even(g) && " The error changes its sign in each round, so the way winds around the solution."}
+        {!one && f !== null && f < 0 && !even(g) && " In each of these rounds the error also changes its sign, so the way winds around the solution."}
       </p>
       <p className="lab">{other ? "Clara moves the point up or down to the green line, Hugo sideways to the other." : "Clara moves the point sideways to the green line, Hugo up or down to the other."}</p>
     </>
@@ -105,10 +105,16 @@ function Lines() {
   );
 }
 
-const BEGIN: { points: Vec[]; sizes: number[]; moved: boolean } = { points: [[1.6, -1.8]], sizes: [len([1.6, -1.8])], moved: false };
+/** The way of the point and the sizes of its error. `rule` says for which lines they were found. */
+const BEGIN: { points: Vec[]; sizes: number[]; moved: boolean; rule?: string } = { points: [[1.6, -1.8]], sizes: [len([1.6, -1.8])], moved: false };
 function Mistake() {
   const { clara, hugo, other } = own.use();
-  const [way, setWay] = useState(BEGIN);
+  const [last, setLast] = useState(BEGIN);
+  const rule = [clara, hugo, other].join();
+  // With other lines the point stays where it is, and its history begins again.
+  const from = last.points[last.points.length - 1];
+  const way = last === BEGIN || last.rule === rule ? last : { points: [from], sizes: [len(from)], moved: false };
+  const setWay = (next: typeof BEGIN) => setLast({ ...next, rule });
   const f = factor(clara, hugo, other);
   const now = way.points[way.points.length - 1];
   const more = stairs(clara, hugo, now, 1, other).slice(1);
@@ -137,7 +143,8 @@ function Mistake() {
             )}
           </p>
           <svg viewBox="0 0 360 130" className="art art--square" role="img" aria-label="The size of the error in the last rounds">
-            {way.sizes.map((s, i) => (
+            {/* If the lines are one, there is no single solution from which to measure. */}
+            {(clara === hugo ? [] : way.sizes).map((s, i) => (
               <rect key={i} className="bar" x={i * 40} y={120 - (110 * s) / most} width={28} height={Math.max(1.5, (110 * s) / most)} />
             ))}
           </svg>

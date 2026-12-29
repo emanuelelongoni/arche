@@ -77,7 +77,7 @@ export default function SentHome() {
             : l === 0
               ? "This step changes nothing, so the error stays what it was."
               : after < before * 0.999
-                ? `This error is lucky. Another one of the same length comes home ${short(most)} times as long. Turn it and see.`
+                ? `This error is lucky. The worst one of the same length comes home ${short(most)} times as long. Turn yours, and see how near you can come to that.`
                 : `The worst error for ${k === 1 ? "this step" : "these steps"} comes home ${short(most)} times as long. Take more steps, and it grows further.`}
         </p>
       </div>

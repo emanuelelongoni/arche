@@ -3,7 +3,7 @@ kind: solution
 cluster: techniques
 status: draft
 body: |-
-  *How the choice could be made.* The conclusion is false (Problem 1: $Q_8$), so some step fails, and the witness locates it. The repair, a hypothesis under which the argument goes through, is the third outcome of the move.
+  *How the choice could be made.* The conclusion is false (every subgroup of $Q_8$ is normal, and $Q_8$ is not abelian), so some step fails, and the witness locates it. The repair, a hypothesis under which the argument goes through, is the third outcome of the move.
 
   **Answer.** Step 5. Two different cyclic subgroups can meet in more than the identity: in $Q_8$, $\langle i \rangle \cap \langle j \rangle = \lbrace \pm 1 \rbrace$. With $x = i$ and $y = j$, steps 1 to 4 are correct and give $c = i j i^{-1} j^{-1} = k \cdot (-i)(-j) = k \cdot k = -1$, which lies in that intersection and is not $1$.
 
@@ -30,8 +30,15 @@ references:
 - tech.trap-a-commutator-in-two-normal-subgroups
 annotations:
   technique_note:
-  - '[[tech.trap-a-commutator-in-two-normal-subgroups]], which is steps 1 to 4; [[tech.ask-for-the-converse]]
-    for the repair.'
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]], which is steps 1 to 4; [[tech.ask-for-the-converse]] for
+    the repair.'
   related_uses:
-  - '[[grp.products.internal-direct-product]], where the intersection is trivial by hypothesis and the
-    argument is sound; [[grp.zoo.false-all-subgroups-normal-implies-abelian]]; [[grp.cosets.dedekind-group]].'
+  - '[[grp.products.internal-direct-product]], where the intersection is trivial by hypothesis and the argument
+    is sound; [[grp.zoo.false-all-subgroups-normal-implies-abelian]]; [[grp.cosets.dedekind-group]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B47.lean
+  declaration: Arche.Lessons.Sol.L8.B47.flaw
+  scope: Proves that in Q8 every subgroup is normal and x = i, y = j satisfy steps 1 to 4 while c is not 1 and the
+    two cyclic subgroups meet in order 2; that steps 1 to 4 hold in every such group and give commutation when the
+    intersection is trivial; and that a group with all subgroups normal and all non-identity elements of prime order
+    is abelian.

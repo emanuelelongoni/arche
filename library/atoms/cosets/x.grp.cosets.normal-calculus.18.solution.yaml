@@ -45,9 +45,9 @@ annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.search-the-small-groups-first]].'
   related_uses:
-  - The list of small groups is [[grp.classification.order-up-to-15]]; groups in which normality is transitive
-    are the setting of [[grp.series.subnormal-subgroup]], where every subnormal subgroup of a T-group
-    is normal; the dicyclic group is [[grp.zoo.dic3]].
+  - The list of small groups is [[grp.classification.order-up-to-15]]; groups in which normality is transitive are
+    the setting of [[grp.series.subnormal-subgroup]], where every subnormal subgroup of a T-group is normal; the
+    dicyclic group is [[grp.zoo.dic3]].
 requires:
 - atom: grp.cosets.dedekind-group
   capability: apply
@@ -67,3 +67,12 @@ requires:
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
   reason: A group of prime order is cyclic.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B43.lean
+  declaration: Arche.Lessons.Sol.L1.B43.nc18
+  scope: 'A finite group of order at most 12 is a T-group exactly when it is neither D4 nor A4; the sufficient condition
+    (every proper normal subgroup cyclic), the groups it covers, the four T-groups it misses and that there are
+    no others of order at most 12, and failure for S3 x Cn when 3 divides n. The dicyclic group is taken as QuaternionGroup
+    3; the unproved suggestion for 3 not dividing n and the subgroup lists used in the prose proof are left out;
+    not stated: the closing side remark that both failures, D4 and A4, have a normal four-group with a subgroup
+    of order 2 that the whole group moves.'

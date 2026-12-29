@@ -22,8 +22,14 @@ references:
 - grp.linear.order-of-gl
 annotations:
   technique_note:
-  - None from the registry. The definition of normality is checked directly, using that the sign is a
-    homomorphism into an abelian group.
+  - None from the registry. The definition of normality is checked directly, using that the sign is a homomorphism
+    into an abelian group.
   related_uses:
-  - Every kernel is normal by this computation ([[grp.homs.kernel-normal]]); the determinant does the
-    same for $SL_n$ inside $GL_n$ ([[grp.linear.order-of-gl]] counts both).
+  - Every kernel is normal by this computation ([[grp.homs.kernel-normal]]); the determinant does the same for $SL_n$
+    inside $GL_n$ ([[grp.linear.order-of-gl]] counts both).
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B29.lean
+  declaration: Arche.Lessons.Sol.L3.B29.normalDirect
+  scope: For every n, the even permutations contain the identity, are closed under products and inverses, and are
+    closed under conjugation by every permutation. Conjugation preserves sign and cycle type, and equal cycle type
+    gives equal sign.

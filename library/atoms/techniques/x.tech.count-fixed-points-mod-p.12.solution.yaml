@@ -15,8 +15,8 @@ source:
 solves: x.tech.count-fixed-points-mod-p.12
 techniques:
 - atom: tech.rule-out-cyclic-central-quotient
-  citation: '[[tech.rule-out-cyclic-central-quotient]]. Line E cites [[grp.pgroups.centre-nontrivial]],
-    whose proof is the argument of Problem 1 of this lesson; here it is used, not proved.'
+  citation: '[[tech.rule-out-cyclic-central-quotient]]. Line E cites [[grp.pgroups.centre-nontrivial]], which is
+    itself proved by counting modulo $p$; here it is used, not proved.'
 references:
 - grp.pgroups.centre-index-at-least-p-squared
 - grp.pgroups.centre-nontrivial
@@ -24,7 +24,14 @@ references:
 - tech.rule-out-cyclic-central-quotient
 annotations:
   technique_note:
-  - '[[tech.rule-out-cyclic-central-quotient]]. Line E cites [[grp.pgroups.centre-nontrivial]], whose
-    proof is the argument of Problem 1 of this lesson; here it is used, not proved.'
+  - '[[tech.rule-out-cyclic-central-quotient]]. Line E cites [[grp.pgroups.centre-nontrivial]], which is itself
+    proved by counting modulo $p$; here it is used, not proved.'
   related_uses:
   - '[[grp.pgroups.order-p-squared.proof-quotient-by-centre-cyclic]]; [[grp.pgroups.centre-index-at-least-p-squared]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B63.lean
+  declaration: Arche.Lessons.Sol.L8.B63.order_p_sq
+  scope: Every group of order p squared is abelian, through the steps of the ordered lines, with p prime; also that
+    the cyclic group of order p squared has an element of order p squared, has only one subgroup of order p and
+    is not a direct product of two subgroups of order p. The ordering of the lines is followed in substance and
+    not stated as a list.

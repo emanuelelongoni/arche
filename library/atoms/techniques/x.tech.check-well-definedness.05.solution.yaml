@@ -3,7 +3,7 @@ kind: solution
 cluster: techniques
 status: draft
 body: |-
-  *How the choice could be made.* After the transpositions of Problem 3 one might frame this as "the parity of the number of reflections in a product equal to $r$ is well defined" and compare factorisations. But nothing is defined from a factorisation here: the claim is that something cannot be done in an odd number of steps, and a property of each element, whether it is a rotation or a reflection, changes at every step and settles it.
+  *How the choice could be made.* Since the parity of the number of transpositions in a product is well defined, one might frame this as "the parity of the number of reflections in a product equal to $r$ is well defined" and compare factorisations. But nothing is defined from a factorisation here: the claim is that something cannot be done in an odd number of steps, and a property of each element, whether it is a rotation or a reflection, changes at every step and settles it.
 
   **Answer.** False.
 
@@ -28,5 +28,11 @@ annotations:
   technique_note:
   - '[[tech.track-a-parity-invariant]]: every reflection flips the value of $\varepsilon$.'
   related_uses:
-  - '[[grp.zoo.dn]]; [[grp.zoo.euclidean-plane]], where the same parity separates the isometries that
-    keep orientation from those that reverse it; [[grp.permutations.sign]].'
+  - '[[grp.zoo.dn]]; [[grp.zoo.euclidean-plane]], where the same parity separates the isometries that keep orientation
+    from those that reverse it; [[grp.permutations.sign]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B54.lean
+  declaration: Arche.Lessons.Sol.L8.B54.sol05
+  scope: 'The statement is false in the dihedral group of order 12: no odd product of reflections is r, r is a product
+    of two, and the rotations form a normal subgroup of index 2 that is the kernel of the sign to plus or minus
+    1.'

@@ -29,17 +29,14 @@ source:
 solves: x.grp.nilpotent.commutator-calculus.18
 techniques:
 - atom: tech.induct-along-a-series
-  citation: '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]],
-    [[tech.induct-along-a-series]]. Placing $G$ and $A$ in one group is the move described under "Techniques
-    in this lesson".'
+  citation: '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]], [[tech.induct-along-a-series]].
+    Placing $G$ and $A$ in one group is the move described under "Techniques in this lesson".'
 - atom: tech.rotate-with-three-subgroups-lemma
-  citation: '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]],
-    [[tech.induct-along-a-series]]. Placing $G$ and $A$ in one group is the move described under "Techniques
-    in this lesson".'
+  citation: '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]], [[tech.induct-along-a-series]].
+    Placing $G$ and $A$ in one group is the move described under "Techniques in this lesson".'
 - atom: tech.translate-into-commutator-language
-  citation: '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]],
-    [[tech.induct-along-a-series]]. Placing $G$ and $A$ in one group is the move described under "Techniques
-    in this lesson".'
+  citation: '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]], [[tech.induct-along-a-series]].
+    Placing $G$ and $A$ in one group is the move described under "Techniques in this lesson".'
 references:
 - grp.nilpotent.commutator-subgroup-basics
 - grp.nilpotent.commutators-of-series-terms
@@ -55,9 +52,13 @@ annotations:
   - '[[tech.translate-into-commutator-language]], [[tech.rotate-with-three-subgroups-lemma]], [[tech.induct-along-a-series]].
     Placing $G$ and $A$ in one group is the move described under "Techniques in this lesson".'
   related_uses:
-  - The induction is Proof A of [[grp.nilpotent.commutators-of-series-terms]] with the chain $G_i$ and
-    the series $\gamma_j(A)$ in place of two copies of the lower central series. The case $n = 2$ is Exercise
-    9(a). For a field $F$, let $G$ be the group of column vectors $F^n$ under addition and $G_i$ the subgroup
-    of vectors whose last $i$ coordinates vanish; an upper unitriangular matrix $u$ satisfies $uv - v
-    \in G_{i+1}$ for $v \in G_i$, so the group of such matrices has class at most $n - 1$, in agreement
-    with [[grp.nilpotent.unitriangular-nilpotent]].
+  - The induction is the three-subgroups proof of [[grp.nilpotent.commutators-of-series-terms]] with the chain $G_i$
+    and the series $\gamma_j(A)$ in place of two copies of the lower central series. The case $n = 2$ is Exercise
+    9(a). For a field $F$, let $G$ be the group of column vectors $F^n$ under addition and $G_i$ the subgroup of
+    vectors whose last $i$ coordinates vanish; an upper unitriangular matrix $u$ satisfies $uv - v \in G_{i+1}$
+    for $v \in G_i$, so the group of such matrices has class at most $n - 1$, in agreement with [[grp.nilpotent.unitriangular-nilpotent]].
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B21.lean
+  declaration: Arche.Lessons.Sol.L6.B21.exercise18
+  scope: The full statement for every group, chain of normal subgroups and group of automorphisms satisfying the
+    hypothesis.

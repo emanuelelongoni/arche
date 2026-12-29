@@ -1,0 +1,209 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: without-two
+  place: 'Try never and the law "No even number"'
+  claim: 'Let $I \subseteq \mathbb R$ be an interval with more than one point and $n \ge 2$ even. There is no continuous $f : I \to \mathbb R$ such that each $v \in f(I)$ has exactly $n$ preimages.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont1.lean
+    declaration: Arche.Lessons.Claims.Cont1.without_two
+    scope: "The claim in full, for every order-connected set of reals with more than one point."
+- id: three-times
+  place: 'Try thrice'
+  claim: 'For each odd $n \ge 1$ there is a continuous $f : \mathbb R \to \mathbb R$ such that each real number has exactly $n$ preimages.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont1.lean
+    declaration: Arche.Lessons.Claims.Cont1.three_times
+    scope: "The claim in full: for every odd n a continuous function on the line with exactly n preimages of every real number."
+- id: closed-never
+  place: 'Try closed'
+  claim: 'For $a < b$ and $n \ge 2$ there is no continuous $f : [a, b] \to \mathbb R$ such that each $v \in f([a, b])$ has exactly $n$ preimages.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont1.lean
+    declaration: Arche.Lessons.Claims.Cont1.closed_never
+    scope: "The claim in full."
+- id: square-table
+  place: 'Try square'
+  claim: 'Let $h : \mathbb R \to \mathbb R$ be continuous with period $2\pi$. There is $\theta \in [0, \frac\pi2]$ with $h(\theta) + h(\theta + \pi) = h(\theta + \frac\pi2) + h(\theta + \frac{3\pi}2)$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont1.lean
+    declaration: Arche.Lessons.Claims.Cont1.square_table
+    scope: "The claim in full."
+- id: rectangle-table
+  place: 'Try rectangle'
+  claim: 'Let $h : \mathbb R \to \mathbb R$ be continuous with period $2\pi$ and $\alpha \in \mathbb R$. There is $\theta$ with $h(\theta) + h(\theta + \pi) = h(\theta + \alpha) + h(\theta + \alpha + \pi)$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont1.lean
+    declaration: Arche.Lessons.Claims.Cont1.rectangle_table
+    scope: "The claim in full."
+- id: four-quarters
+  place: 'Try quarters'
+  claim: 'Let $K$ be a compact convex set in the plane with interior points. There are two lines at right angles such that each of the four closed quadrants that they form contains exactly a quarter of the area of $K$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont1.lean
+    declaration: Arche.Lessons.Claims.Cont1.four_quarters
+    scope: "The claim in full, with the plane as pairs of reals, area as Lebesgue measure and the two perpendicular lines given by an angle and two offsets."
+- id: two-cuts
+  place: 'Try beads-why'
+  claim: 'Let $m \ge 1$ and let $b_1, \dots, b_{2m} \in \{0, 1\}$ have an even sum $2r$. There is $i$ with $0 \le i \le m$ and $b_{i+1} + \dots + b_{i+m} = r$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont1.lean
+    declaration: Arche.Lessons.Claims.Cont1.two_cuts
+    scope: "The claim in full, with the beads numbered from 0."
+- id: every-length
+  place: 'Try cable'
+  claim: 'Let $f : [0, 1] \to [0, \infty)$ be continuous with $f(0) = f(1) = 0$ and $0 \le \ell \le 1$. There is $x \in [0, 1 - \ell]$ with $f(x) = f(x + \ell)$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont1.lean
+    declaration: Arche.Lessons.Claims.Cont1.every_length
+    scope: "The claim in full."
+- id: climbers
+  place: 'The law "The two climbers"'
+  claim: 'Let $f, g : [0, 1] \to [0, 1]$ be continuous with $f(0) = g(0) = 0$ and $f(1) = g(1) = 1$, each made of finitely many affine pieces none of which is constant. There are continuous $s, t : [0, 1] \to [0, 1]$ with $s(0) = t(0) = 0$, $s(1) = t(1) = 1$ and $f(s(\tau)) = g(t(\tau))$ for all $\tau$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont1.lean
+    declaration: Arche.Lessons.Claims.Cont1.climbers
+    scope: "The claim in full. A way of finitely many affine pieces, none constant, is stated as a finite increasing subdivision of the interval from 0 to 1 with a nonzero slope on each piece."
+- id: level-path
+  place: 'Try flat'
+  claim: 'There are continuous $f, g : [0, 1] \to [0, 1]$ with $f(0) = g(0) = 0$ and $f(1) = g(1) = 1$ for which no continuous $s, t : [0, 1] \to [0, 1]$ with $s(0) = t(0) = 0$, $s(1) = t(1) = 1$ and $f \circ s = g \circ t$ exist.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont2.lean
+    declaration: Arche.Lessons.Claims.Cont2.level_path
+    scope: "Explicit continuous f and g on [0,1] with values in [0,1] and the right end values (f with a level piece at 1/2, g swinging around 1/2) for which no continuous s and t as described exist."
+- id: covering-loop
+  place: 'Try cover and try loop'
+  claim: 'Let $J$ be an interval, $f : J \to J$ continuous, $n \ge 1$ and $I_0, \dots, I_{n-1} \subseteq J$ compact intervals with more than one point, $I_{k+1} \subseteq f(I_k)$ for $k < n - 1$ and $I_0 \subseteq f(I_{n-1})$. There is $x \in I_0$ with $f^n(x) = x$ and $f^k(x) \in I_k$ for all $k < n$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont2.lean
+    declaration: Arche.Lessons.Claims.Cont2.covering_loop
+    scope: "For every interval J, continuous f from J to J, n at least 1 and intervals I_k as stated, there is x in I_0 with f^n x = x and f^k x in I_k for all k below n."
+- id: five-not-three
+  place: 'Try five'
+  claim: 'Let $f : [1, 5] \to [1, 5]$ be continuous, affine between neighbouring whole numbers, with $f(1) = 3$, $f(2) = 5$, $f(3) = 4$, $f(4) = 2$, $f(5) = 1$. The point $1$ has least period $5$, and no point has least period $3$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont2.lean
+    declaration: Arche.Lessons.Claims.Cont2.five_not_three
+    scope: "Every f that is affine on [1,2], [2,3], [3,4], [4,5] with the five stated values has 1 of least period 5 and no point of [1,5] of least period 3."
+- id: egg
+  place: 'The law "The longest triangle"'
+  claim: 'Let $K$ be a compact strictly convex set in the plane with interior points, with exactly one supporting line at each boundary point. There are $P, Q, R$ on its boundary for which $|PQ| + |QR| + |RP|$ is greatest. They are different, and at each of them the two sides of the triangle make equal angles with the supporting line.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont2.lean
+    declaration: Arche.Lessons.Claims.Cont2.egg
+    scope: "For every compact strictly convex K in the plane with interior and unique supporting unit normals, a triangle of greatest perimeter with corners on the boundary exists; every such triangle has distinct corners, and at each corner the sum of the unit vectors from the neighbours is a positive multiple of the outward normal, so both sides make equal angles with the supporting line."
+- id: two-point-path
+  place: 'Try longest'
+  claim: 'Let $K$ be as in the claim `egg`, and let $P, Q$ be boundary points with the greatest distance. The segment $PQ$ is perpendicular to the supporting lines at $P$ and at $Q$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont2.lean
+    declaration: Arche.Lessons.Claims.Cont2.two_point_path
+    scope: "For K as in egg and boundary points P, Q at greatest distance, P differs from Q and the outward unit normal of every supporting line at P and at Q is the unit vector along PQ."
+- id: fades
+  place: 'Try fades'
+  claim: 'Let $f : \mathbb R \to (0, \infty)$ be continuous with limit $0$ at $\infty$ and at $-\infty$. Then $f$ has a greatest value and no least one.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont2.lean
+    declaration: Arche.Lessons.Claims.Cont2.fades
+    scope: "A continuous positive function on the line with limit 0 at both infinities has a greatest value and no least one."
+- id: root-table
+  place: 'Try root'
+  claim: 'For $0 \le x \le y$ one has $\sqrt y - \sqrt x \le \sqrt{y - x}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont2.lean
+    declaration: Arche.Lessons.Claims.Cont2.root_table
+    scope: "The inequality sqrt y - sqrt x at most sqrt (y - x) for 0 at most x at most y."
+- id: two-ends
+  place: 'Try ends'
+  claim: 'A continuous $f : (0, 1) \to \mathbb R$ is uniformly continuous if and only if it is the restriction of a continuous function on $[0, 1]$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont2.lean
+    declaration: Arche.Lessons.Claims.Cont2.two_ends
+    scope: "A function continuous on (0,1) is uniformly continuous there if and only if it agrees there with a function continuous on [0,1]."
+- id: nearly
+  place: 'Try nearly'
+  claim: 'Let $f, g : [0, 1] \to [0, 1]$ be continuous with $f(0) = g(0) = 0$ and $f(1) = g(1) = 1$, and $\varepsilon > 0$. There are continuous $s, t : [0, 1] \to [0, 1]$ with $s(0) = t(0) = 0$, $s(1) = t(1) = 1$ and $|f(s(\tau)) - g(t(\tau))| < \varepsilon$ for all $\tau$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont2.lean
+    declaration: Arche.Lessons.Claims.Cont2.nearly
+    scope: "The whole claim, for all continuous f and g from [0,1] to [0,1] with the stated end values and every positive epsilon. Proved through a discrete version of the two climbers by parity of degrees."
+- id: square-curve
+  place: 'Try fills and try values'
+  claim: 'There is a continuous surjective $h : [0, 1] \to [0, 1]^2$ with $|h(s) - h(t)| \le \frac{\sqrt5}{2^n}$ whenever $|s - t| \le \frac1{4^n}$, $n \ge 0$. For each such $h$ the first coordinate takes each value in $[0, 1]$ uncountably often.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont3.lean
+    declaration: Arche.Lessons.Claims.Cont3.square_curve
+    scope: "Both sentences proved, with the Euclidean distance. The curve is built as the fixed point of the four quarter maps of Hilbert, and uncountability is shown for every continuous surjection with the estimate."
+- id: not-once
+  place: 'Try once'
+  claim: 'There is no continuous bijection from $[0, 1]$ to $[0, 1]^2$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont3.lean
+    declaration: Arche.Lessons.Claims.Cont3.not_once
+    scope: "There is no continuous bijection from the unit interval onto the unit square."
+- id: speed-limit
+  place: 'Try speed'
+  claim: 'There is no surjective $h : [0, 1] \to [0, 1]^2$ with a number $L$ such that $|h(s) - h(t)| \le L|s - t|$ for all $s, t$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont3.lean
+    declaration: Arche.Lessons.Claims.Cont3.speed_limit
+    scope: "No surjection from the unit interval onto the unit square is Lipschitz for the Euclidean distance with any constant L. Proved by Hausdorff dimension rather than by areas of discs."
+- id: wild
+  place: 'Try wild'
+  claim: 'There is $f : (0, 1) \to [0, 1]$ that takes every value in $[0, 1]$ on every open subinterval that is not empty. Each such $f$ is continuous nowhere.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont3.lean
+    declaration: Arche.Lessons.Claims.Cont3.wild
+    scope: "Both sentences proved. The existing function is obtained from the cosets of the rationals, not from the digit construction of the reading."
+- id: one-half
+  place: 'Try mean'
+  claim: 'Let $n \ge 1$ and $y_1, \dots, y_n \in [0, 1]$. There is $x \in [0, 1]$ with $\frac1n\sum|x - y_i| = \frac12$. No other real number in place of $\frac12$ has this property for all $n$ and all $y_i$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont3.lean
+    declaration: Arche.Lessons.Claims.Cont3.one_half
+    scope: "Both sentences proved: existence of the place for every finite family of houses, and that no other real number works for all families."
+- id: square-frame
+  place: 'Try boxed'
+  claim: 'Each compact convex set in the plane with more than one point lies in a square each of whose four sides contains one of its points.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont3.lean
+    declaration: Arche.Lessons.Claims.Cont3.square_frame
+    scope: "For every compact convex set in the plane with more than one point there is a turned square of positive side containing it, with a point of the set on each of the four side lines."
+- id: both-agree
+  place: 'Try knife'
+  claim: 'Let $u, v : [0, 1] \to [0, 1]$ be continuous and strictly increasing with $u(0) = v(0) = 0$ and $u(1) = v(1) = 1$. There are $x \le y$ in $[0, 1]$ with $u(y) - u(x) = v(y) - v(x) = \frac12$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont3.lean
+    declaration: Arche.Lessons.Claims.Cont3.both_agree
+    scope: "The claim as stated, with u and v as maps of the unit interval to itself."
+- id: commuting
+  place: 'Try commute'
+  claim: 'Let $f, g : [0, 1] \to [0, 1]$ be continuous with $f \circ g = g \circ f$. There is $x$ with $f(x) = g(x)$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Cont3.lean
+    declaration: Arche.Lessons.Claims.Cont3.commuting
+    scope: "The claim as stated."

@@ -3,7 +3,7 @@ kind: solution
 cluster: techniques
 status: draft
 body: |-
-  *How the choice could be made.* The congruence $n_p \equiv 1 \pmod p$ was proved by the move (Problem 2), but here it is a known theorem to be applied, together with the divisibility of the index. Nothing needs to act.
+  *How the choice could be made.* The congruence $n_p \equiv 1 \pmod p$ is proved by the move, but here it is a known theorem to be applied, together with the divisibility of the index. Nothing needs to act.
 
   **Answer.** $n_2 \in \lbrace 1, 3 \rbrace$ and $n_3 \in \lbrace 1, 4, 16 \rbrace$.
 
@@ -26,3 +26,9 @@ annotations:
   - '[[tech.narrow-the-sylow-count]].'
   related_uses:
   - '[[grp.sylow.arithmetic-condition]]; [[grp.sylow.eg-order-twenty]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B62.lean
+  declaration: Arche.Lessons.Sol.L8.B62.sol06
+  scope: For every finite group of order 48, the divisibility and congruence conditions on the two Sylow counts
+    and the resulting lists, and that these conditions on a natural number allow exactly 1, 3 and exactly 1, 4,
+    16.

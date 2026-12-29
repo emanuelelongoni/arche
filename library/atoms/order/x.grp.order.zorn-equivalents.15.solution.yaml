@@ -13,15 +13,13 @@ source:
 solves: x.grp.order.zorn-equivalents.15
 techniques:
 - atom: tech.finitely-many-elements-lie-in-one-member
-  citation: '(a) [[tech.take-a-maximal-object-by-zorn]], with partial injections ordered by extension
-    (a move not yet in the registry) and [[tech.finitely-many-elements-lie-in-one-member]]. (b) None from
-    the registry: a recursion on $\mathbb{N}$ in which the well-ordering replaces each choice by "the
-    least".'
+  citation: '(a) [[tech.take-a-maximal-object-by-zorn]], with partial injections ordered by extension (a move not
+    yet in the registry) and [[tech.finitely-many-elements-lie-in-one-member]]. (b) None from the registry: a recursion
+    on $\mathbb{N}$ in which the well-ordering replaces each choice by "the least".'
 - atom: tech.take-a-maximal-object-by-zorn
-  citation: '(a) [[tech.take-a-maximal-object-by-zorn]], with partial injections ordered by extension
-    (a move not yet in the registry) and [[tech.finitely-many-elements-lie-in-one-member]]. (b) None from
-    the registry: a recursion on $\mathbb{N}$ in which the well-ordering replaces each choice by "the
-    least".'
+  citation: '(a) [[tech.take-a-maximal-object-by-zorn]], with partial injections ordered by extension (a move not
+    yet in the registry) and [[tech.finitely-many-elements-lie-in-one-member]]. (b) None from the registry: a recursion
+    on $\mathbb{N}$ in which the well-ordering replaces each choice by "the least".'
 references:
 - grp.order.eg-choice-by-a-rule
 - grp.order.every-set-a-group
@@ -30,9 +28,15 @@ references:
 - tech.take-a-maximal-object-by-zorn
 annotations:
   technique_note:
-  - '(a) [[tech.take-a-maximal-object-by-zorn]], with partial injections ordered by extension (a move
-    not yet in the registry) and [[tech.finitely-many-elements-lie-in-one-member]]. (b) None from the
-    registry: a recursion on $\mathbb{N}$ in which the well-ordering replaces each choice by "the least".'
+  - '(a) [[tech.take-a-maximal-object-by-zorn]], with partial injections ordered by extension (a move not yet in
+    the registry) and [[tech.finitely-many-elements-lie-in-one-member]]. (b) None from the registry: a recursion
+    on $\mathbb{N}$ in which the well-ordering replaces each choice by "the least".'
   related_uses:
-  - Exercise 11 (partial choice functions); the proof of statement 1 of [[grp.order.every-set-a-group]],
-    which uses (b); [[grp.order.eg-choice-by-a-rule]].
+  - Exercise 11 (partial choice functions); the proof of statement 1 of [[grp.order.every-set-a-group]], which uses
+    (b); [[grp.order.eg-choice-by-a-rule]].
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B36.lean
+  declaration: Arche.Lessons.Sol.L2.B36.sol15
+  scope: Of any two types one injects into the other (by Mathlib), and in an infinite well-ordered set the least
+    element not yet taken gives an injective sequence. That (b) needs no further choice is proved in graph form,
+    with the excluded middle as a premise, by the helper sol15_graph in the same namespace.

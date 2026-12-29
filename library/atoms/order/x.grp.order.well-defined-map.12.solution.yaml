@@ -30,6 +30,11 @@ annotations:
   - '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
   related_uses:
   - 'The map $G/H \to G/K$ for $H \subseteq K$ has fibres of size $[K : H]$, which is [[grp.cosets.index-multiplicative]]
-    seen as a canonical factorisation. Part (a) is a well-defined map that fails to be a homomorphism,
-    a companion to [[grp.order.false-well-defined-so-injective]], where well-definedness was mistaken
-    for injectivity.'
+    seen as a canonical factorisation. Part (a) is a well-defined map that fails to be a homomorphism, a companion
+    to [[grp.order.false-well-defined-so-injective]], where well-definedness was mistaken for injectivity.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B34.lean
+  declaration: Arche.Lessons.Sol.L2.B34.well_defined_not_hom_not_injective
+  scope: (a) the squaring map on ZMod 4 is well defined and not additive. (b) every rule on cosets of the trivial
+    subgroup is well defined, the map from S3 cosets of 1 to cosets of A3 is not injective, and for all groups gH
+    to gK is well defined exactly when H is contained in K and is then injective exactly when H = K.

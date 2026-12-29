@@ -28,10 +28,15 @@ references:
 - grp.permutations.generators-of-sn
 annotations:
   technique_note:
-  - None from the registry. (a) and (b) are found by trying cycles that share one point; (c) is a case
-    split on how two transpositions meet.
+  - None from the registry. (a) and (b) are found by trying cycles that share one point; (c) is a case split on
+    how two transpositions meet.
   related_uses:
-  - The orders $1, 2, 3$ in (c) are why two transpositions generate a group of order at most $6$; the
-    relations they satisfy appear in the presentation of $S_n$ ([[grp.permutations.generators-of-sn]]).
-    For overlapping cycles in general, the order of a product is not the least common multiple of the
-    lengths ([[grp.permutations.false-lcm-for-overlapping-cycles]]).
+  - The orders $1, 2, 3$ in (c) are why two transpositions generate a group of order at most $6$; the relations
+    they satisfy appear in the presentation of $S_n$ ([[grp.permutations.generators-of-sn]]). For overlapping cycles
+    in general, the order of a product is not the least common multiple of the lengths ([[grp.permutations.false-lcm-for-overlapping-cycles]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B40.lean
+  declaration: Arche.Lessons.Sol.L3.B40.cycles13
+  scope: The two products in (a) and (b) are computed with points numbered from 0 and shown to move 5 and 4 points.
+    In (c), for any type with decidable equality, the three cases have orders 1, 3 (with the stated 3-cycle identity)
+    and 2, so two transpositions never have a product of order 4.

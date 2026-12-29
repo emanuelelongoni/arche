@@ -1,0 +1,31 @@
+id: top.drawings.smooth-surfaces
+kind: statement
+cluster: top-drawings
+status: draft
+title: The number of a smooth surface
+gist: Closed smooth surfaces are the surfaces of the list, and all nets on one surface have the same alternating sum.
+body: |-
+  Let $M$ be a closed smooth surface.
+
+  (a) If $M$ is connected and not empty, it is homeomorphic to exactly one of the surfaces $S_g$ with $g\ge0$ and $N_k$ with $k\ge1$ of [[top.surfaces.normal-form]].
+
+  (b) Let $F_0$ be a field. For every net on $M$ with $V$ corners, $E$ edges and $F$ faces
+  $$V-E+F=\sum_{k=0}^2(-1)^k\dim H_k(M;F_0).$$
+  So all nets on $M$ have the same number $V-E+F$. It is called the *Euler characteristic* $\chi(M)$. Homeomorphic surfaces have the same one.
+
+  (c) $\chi(M)=2-2g$ if $M$ is homeomorphic to $S_g$, and $\chi(M)=2-k$ if it is homeomorphic to $N_k$.
+source:
+  path: docs/commissions/atoms-2026-12/p-surfaces-on-trust.md
+  original: true
+references: []
+requires:
+- atom: top.drawings.drawing
+  capability: read
+  reason: Know nets and their numbers.
+- atom: top.surfaces.normal-form
+  capability: state
+  reason: Know the list of closed surfaces.
+relations:
+- relation: generalises
+  target: top.simplicial.euler
+  reason: There the faces are simplices; here they can have any number of sides, and the lines may be curved.

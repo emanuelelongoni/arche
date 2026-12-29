@@ -111,7 +111,8 @@ theorem same_killers {N : Type*} [AddCommGroup N] [Module R N] (e : M ≃ₗ[R] 
 /-- mod.first.cyclic.proof, parts (a) to (d).
 (a) For each `m` exactly one linear map has `φ(1) = m`, namely `r ↦ rm`, and `φ ↦ φ(1)` is a
 bijection. (b) `ann(m)` is a left ideal and `r + ann(m) ↦ rm` is an isomorphism onto `Rm`.
-(c) Cyclic means isomorphic to some `R/I`. (d) In a commutative ring `R/I ≅ R/J` gives `I = J`. -/
+(c) Cyclic means isomorphic to some `R/I`. (d) In a commutative ring `R/I ≅ R/J` as
+`R`-modules gives `I = J`. -/
 theorem certificate :
     ((∀ m : M, (∃! φ : R →ₗ[R] M, φ 1 = m) ∧
         ∀ φ : R →ₗ[R] M, φ 1 = m → ∀ r, φ r = r • m) ∧

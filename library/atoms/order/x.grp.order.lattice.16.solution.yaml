@@ -25,11 +25,11 @@ source:
 solves: x.grp.order.lattice.16
 techniques:
 - atom: tech.read-the-hasse-diagram
-  citation: '[[tech.tabulate-and-guess]]: the counts for $n \le 5$ suggest a rule, which is then tested
-    at $n = 6$ and fails. [[tech.read-the-hasse-diagram]]: bounds in each candidate are read off its diagram.'
+  citation: '[[tech.tabulate-and-guess]]: the counts for $n \le 5$ suggest a rule, which is then tested at $n =
+    6$ and fails. [[tech.read-the-hasse-diagram]]: bounds in each candidate are read off its diagram.'
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.tabulate-and-guess]]: the counts for $n \le 5$ suggest a rule, which is then tested
-    at $n = 6$ and fails. [[tech.read-the-hasse-diagram]]: bounds in each candidate are read off its diagram.'
+  citation: '[[tech.tabulate-and-guess]]: the counts for $n \le 5$ suggest a rule, which is then tested at $n =
+    6$ and fails. [[tech.read-the-hasse-diagram]]: bounds in each candidate are read off its diagram.'
 references:
 - grp.order.false-bounded-pairs-have-suprema
 - grp.order.false-every-lattice-is-a-subgroup-lattice
@@ -41,8 +41,15 @@ references:
 - x.grp.order.poset.10
 annotations:
   technique_note:
-  - '[[tech.tabulate-and-guess]]: the counts for $n \le 5$ suggest a rule, which is then tested at $n
-    = 6$ and fails. [[tech.read-the-hasse-diagram]]: bounds in each candidate are read off its diagram.'
+  - '[[tech.tabulate-and-guess]]: the counts for $n \le 5$ suggest a rule, which is then tested at $n = 6$ and fails.
+    [[tech.read-the-hasse-diagram]]: bounds in each candidate are read off its diagram.'
   related_uses:
   - '[[x.grp.order.poset.10]], which classifies the posets with four elements; [[grp.order.false-every-lattice-is-a-subgroup-lattice]];
     [[grp.order.pentagon-criterion]], where $N_5$ and $M_3$ return.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B19.lean
+  declaration: Arche.Lessons.Sol.L2.B19.lattice16
+  scope: The numbers of lattices with 1 to 6 elements with representatives, that for n from 2 to 6 the posets with
+    n-2 elements (bottom and top added) are listed once each, with 16 for n = 6, which of the lattices with at most
+    five elements are divisor lattices, and that M3 is the subgroup lattice of V4. Left out are the drawings and
+    the remark that the other three five-element lattices are subgroup lattices of no group.

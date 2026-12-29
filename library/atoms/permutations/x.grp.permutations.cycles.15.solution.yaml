@@ -9,7 +9,7 @@ body: |-
 
   $$\frac{|S_n|}{|H_A|} = \frac{n!}{k!\,(n-k)!} .$$
 
-  (c) The same three checks show that $K_A = \lbrace \sigma : \sigma(a) = a \text{ for all } a \in A \rbrace$ is a subgroup. Its elements are the permutations of $B$, extended by fixing $A$, so $|K_A| = (n-k)!$ and $[S_n : K_A] = n!/(n-k)!$. By the argument of (b), its left cosets correspond to the ways of sending the elements of $A$, in a fixed order, to $k$ distinct points: $n(n-1)\cdots(n-k+1)$ of them, the same number. For $k = 1$, $A = \lbrace n \rbrace$, this is the subgroup $H$ of Proof B of [[grp.permutations.order-of-sn]], of index $n$.
+  (c) The same three checks show that $K_A = \lbrace \sigma : \sigma(a) = a \text{ for all } a \in A \rbrace$ is a subgroup. Its elements are the permutations of $B$, extended by fixing $A$, so $|K_A| = (n-k)!$ and $[S_n : K_A] = n!/(n-k)!$. By the argument of (b), its left cosets correspond to the ways of sending the elements of $A$, in a fixed order, to $k$ distinct points: $n(n-1)\cdots(n-k+1)$ of them, the same number. For $k = 1$, $A = \lbrace n \rbrace$, this is the subgroup $H$ of the stabiliser proof of [[grp.permutations.order-of-sn]], of index $n$.
 source:
   path: lessons/groups/permutations/01-cycles.md
   first: 846
@@ -17,11 +17,11 @@ source:
 solves: x.grp.permutations.cycles.15
 techniques:
 - atom: tech.count-two-ways
-  citation: '[[tech.fibres-are-cosets]] (the permutations with the same image of $A$ form one coset) and
-    [[tech.count-two-ways]] (the number of cosets is both the index and the number of subsets).'
+  citation: '[[tech.fibres-are-cosets]] (the permutations with the same image of $A$ form one coset) and [[tech.count-two-ways]]
+    (the number of cosets is both the index and the number of subsets).'
 - atom: tech.fibres-are-cosets
-  citation: '[[tech.fibres-are-cosets]] (the permutations with the same image of $A$ form one coset) and
-    [[tech.count-two-ways]] (the number of cosets is both the index and the number of subsets).'
+  citation: '[[tech.fibres-are-cosets]] (the permutations with the same image of $A$ form one coset) and [[tech.count-two-ways]]
+    (the number of cosets is both the index and the number of subsets).'
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.cosets.coset
@@ -38,6 +38,12 @@ annotations:
   - '[[tech.fibres-are-cosets]] (the permutations with the same image of $A$ form one coset) and [[tech.count-two-ways]]
     (the number of cosets is both the index and the number of subsets).'
   related_uses:
-  - The index computed here is the size of an orbit, by [[grp.actions.orbit-stabiliser-index]]. Subgroups of
-    small index in $S_n$, of which $H_A$ for $k = 1$ is the first example, are the subject of [[grp.permutations.small-index-in-sn]]
+  - The index computed here is the size of an orbit, by [[grp.actions.orbit-stabiliser-index]]. Subgroups of small
+    index in $S_n$, of which $H_A$ for $k = 1$ is the first example, are the subject of [[grp.permutations.small-index-in-sn]]
     and [[grp.permutations.index-n-subgroups]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B40.lean
+  declaration: Arche.Lessons.Sol.L3.B40.cycles15
+  scope: 'All of (a), (b) and (c) for every n, k with 1 <= k <= n and every k-element subset: both subgroups and
+    their orders, the coset criteria, surjectivity onto the k-subsets and onto the injections of A, both indices
+    and the index n when k is 1. The restriction argument is replaced by a stabiliser count.'

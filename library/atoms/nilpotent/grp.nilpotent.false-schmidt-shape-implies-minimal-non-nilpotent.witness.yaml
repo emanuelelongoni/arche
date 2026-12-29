@@ -4,8 +4,7 @@ cluster: nilpotent
 status: draft
 refutes: grp.nilpotent.false-schmidt-shape-implies-minimal-non-nilpotent
 title: The product of a cyclic group of order three with the symmetric group on three letters
-gist: A group of order 18 with every property in Schmidt's theorem that still contains a proper copy of
-  S_3.
+gist: A group of order 18 with every property in Schmidt's theorem that still contains a proper copy of S_3.
 body: |-
   *The witness*
 
@@ -28,12 +27,12 @@ parts:
 requires:
 - atom: grp.nilpotent.finite-characterisation
   capability: apply
-  reason: A finite group with a Sylow subgroup that is not normal is not nilpotent; used for the group
-    and for its subgroup of order 6.
+  reason: A finite group with a Sylow subgroup that is not normal is not nilpotent; used for the group and for its
+    subgroup of order 6.
 - atom: grp.sylow.sylow-theorems
   capability: apply
-  reason: A subgroup of order 9 or 2 in a group of order 18 is a Sylow subgroup, and Sylow subgroups for
-    one prime are conjugate.
+  reason: A subgroup of order 9 or 2 in a group of order 18 is a Sylow subgroup, and Sylow subgroups for one prime
+    are conjugate.
 - atom: grp.nilpotent.schmidt-minimal-non-nilpotent
   capability: read
   reason: The witness is measured against the four conclusions of that theorem.
@@ -44,3 +43,9 @@ references:
 - grp.nilpotent.finite-characterisation
 source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B13.lean
+  declaration: Arche.Lessons.Sol.L6.B13.c3s3_witness
+  scope: C3 x S3 has order 18, a normal subgroup of order 9 and index 2, cyclic Sylow 2-subgroups with central proper
+    subgroups, is not nilpotent and has a proper non-nilpotent subgroup of order 6 equal to P B, where P and B do
+    not commute, so the claim is false.

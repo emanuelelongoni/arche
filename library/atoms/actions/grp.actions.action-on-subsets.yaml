@@ -18,7 +18,7 @@ body: |-
 
   *How they sit among other actions*
 
-  Conjugation of subsets carries subgroups to subgroups; restricted to $\mathrm{Sub}(G)$ it is the action of [[grp.actions.conjugation-on-subgroups]], and restricted to the one-element subsets $\lbrace x \rbrace$ it is the action of $G$ on itself by conjugation ([[grp.actions.class-equation]]). Left translation does not keep subgroups: $aH$ is a subgroup only when $e \in aH$, that is when $a \in H$. Right translation $S \mapsto Sa$ is a left action only when $G$ is abelian; the rule $a \cdot S = Sa^{-1}$ is a left action in every group.
+  Conjugation of subsets carries subgroups to subgroups; restricted to $\mathrm{Sub}(G)$ it is the action of [[grp.actions.conjugation-on-subgroups]], and restricted to the one-element subsets $\lbrace x \rbrace$ it is the action of $G$ on itself by conjugation ([[grp.actions.class-equation]]). Left translation need not carry a subgroup $H$ to a subgroup: $aH$ is a subgroup exactly when $a \in H$, and then $aH = H$. Right translation $S \mapsto Sa$ is a left action only when $G$ is abelian; the rule $a \cdot S = Sa^{-1}$ is a left action in every group.
 parts:
 - id: rules
   title: The two rules
@@ -27,7 +27,7 @@ parts:
   reason: The definition is of use only because both rules are actions that keep the size of a subset, and that assertion is a statement of its own.
 - id: neighbours
   title: How they sit among other actions
-  reason: Conjugation restricts to subgroups and to single elements, translation does neither, and right translation needs an inverse to be a left action.
+  reason: Both actions carry one-element subsets to one-element subsets. Conjugation also carries subgroups to subgroups, and left translation need not. Right translation is a left action only in an abelian group, unless one takes the inverse.
 source:
   path: lessons/groups/actions/07-subgroups-and-subsets.md
   first: 174

@@ -3,7 +3,8 @@ kind: witness
 cluster: techniques
 status: draft
 title: The centre of the product of a group of order 2 with the square's symmetries
-gist: A group of order 16 whose centre has no complement although the group is a semidirect product of a second four-group by a third, and the isomorphism puts a subgroup that is not central in the place of the centre.
+gist: A group of order 16 whose centre has no complement although the group is a semidirect product of a second
+  four-group by a third, and the isomorphism puts a subgroup that is not central in the place of the centre.
 body: |-
   *The object*
 
@@ -43,19 +44,29 @@ parts:
   reason: The elements of order 2 outside the centre are listed, and any two that commute multiply into the centre.
 - id: semidirect
   title: The group is a semidirect product all the same
-  reason: A different normal four-group does have a complement, and both it and its complement are isomorphic to the groups the claim names.
+  reason: A different normal four-group does have a complement, and both it and its complement are isomorphic to
+    the groups the claim names.
 - id: minimal
   title: No smaller witness
 - id: failure
   title: The step that breaks
-  reason: The isomorphism found in the third part carries the normal factor to a subgroup that is not central, so not to the given $N$; where that factor goes is the one thing the claim forgot to ask.
+  reason: The isomorphism found in the third part carries the normal factor to a subgroup that is not central, so
+    not to the given $N$; where that factor goes is the one thing the claim forgot to ask.
 requires:
 - atom: grp.products.complement
   capability: apply
-  reason: The definition is tested twice, against the centre $N$, for which no subgroup of order $4$ qualifies, and against $M$, for which $K$ does.
+  reason: The definition is tested twice, against the centre $N$, for which no subgroup of order $4$ qualifies,
+    and against $M$, for which $K$ does.
 - atom: grp.products.semidirect-finite-criterion
   capability: apply
   reason: From the trivial intersection of $M$ and $K$ and the product of their orders it gives $G = M \rtimes K$.
 - atom: grp.products.centre-of-product
   capability: apply
   reason: It identifies the centre of $C_2 \times D_4$ as the product of the two centres.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B42.lean
+  declaration: Arche.Lessons.Sol.L8.B42.abstractly_split_witness
+  scope: The group of order 16, its centre with no complement and no section, the semidirect isomorphism moving
+    the normal factor off the centre, and no direct product decomposition. That there is no smaller witness is proved
+    for every group of order at most 15 by a direct argument, so the computer check and the list of 28 groups are
+    not used; the remark on the infinite witness of another atom is left out.

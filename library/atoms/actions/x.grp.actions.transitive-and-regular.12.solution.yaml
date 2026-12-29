@@ -33,11 +33,17 @@ annotations:
   - '[[tech.compare-sizes-to-force-equality]].'
   related_uses:
   - The same squeeze proves that the rotations act transitively on vertices and on edges in [[grp.actions.eg-cube-rotations]].
-    The rotation group of each Platonic solid acts regularly on its vertex–edge pairs; for the other Platonic
-    solids, see the lesson on them in this cluster and [[grp.linear.rotation-groups-of-the-solids]]. With faces
-    added, the full group of symmetries, reflections included, acts regularly on the triples (vertex,
-    edge, face) with the vertex on the edge and the edge on the face; such a triple is what is usually
-    called a *flag*. A polyhedron is usually called regular when its symmetry group is transitive on flags;
-    the action on flags is then free automatically, since a symmetry that fixes a flag fixes a vertex,
-    the midpoint of an edge, the centre of a face and the centre of the solid, four points not in one
-    plane, and so is the identity.
+    The rotation group of each Platonic solid acts regularly on its vertex–edge pairs; for the other Platonic solids,
+    see the lesson on them in this cluster and [[grp.linear.rotation-groups-of-the-solids]]. With faces added, the
+    full group of symmetries, reflections included, acts regularly on the triples (vertex, edge, face) with the
+    vertex on the edge and the edge on the face; such a triple is what is usually called a *flag*. A polyhedron
+    is usually called regular when its symmetry group is transitive on flags; the action on flags is then free automatically,
+    since a symmetry that fixes a flag fixes a vertex, the midpoint of an edge, the centre of a face and the centre
+    of the solid, four points not in one plane, and so is the identity.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B17.lean
+  declaration: Arche.Lessons.Sol.L3.B17.sol12
+  scope: 'For the rotations of the cube as the subgroup of SO(3) over the reals preserving the vertex set (order
+    24 from the certificate of grp.zoo.s4-cube): there are 24 vertex-edge pairs, the action is free, transitive
+    and regular, and exactly one rotation carries any pair to any other. Freeness is proved by matrix algebra, so
+    the answer''s step about the three rotations fixing a vertex is not formalised.'

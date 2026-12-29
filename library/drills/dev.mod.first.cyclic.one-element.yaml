@@ -11,7 +11,7 @@ piles:
     marks: {purpose: what-elements-generate, capability: apply, about: [mod.first.generated], needs: [], world: Z/n, load: 2,
       belief: The number of multiples of $x$ is found by dividing $n$ by $x$.}
     form: numbers
-    question: On a clock with $n$ hours one adds the numbers $0, \dots, n - 1$ and keeps the remainder on division by $n$.
+    question: On a clock with $n \ge 1$ hours one adds the numbers $0, \dots, n - 1$ and keeps the remainder on division by $n$.
       On the clock with $24$ hours, how many hours can be written as sums of integer multiples of the given ones?
     rows:
     - $6$
@@ -39,7 +39,7 @@ piles:
         x Z/n, load: 2, belief: A module of pairs needs two generators.}
     form: choice
     many: true
-    question: On a clock with $n$ hours one adds the numbers $0, \dots, n - 1$ and keeps the remainder on division by $n$.
+    question: On a clock with $n \ge 1$ hours one adds the numbers $0, \dots, n - 1$ and keeps the remainder on division by $n$.
       Consider pairs of hours, one from each of two clocks, added place by place. For which clocks is there one pair whose
       integer multiples are all the pairs?
     options:
@@ -56,7 +56,7 @@ piles:
     - 0
     - 3
     explanation: With $4$ and $9$ hours, $k$ times $(1, 1)$ is $(0, 0)$ only if $4$ and $9$ divide $k$, so only if $36$
-      does. So there are $36$ different multiples, and this is all. The same holds for $5$ and $6$. With $4$ and $6$ hours
+      does. So there are $36$ different multiples, and this is all. With $5$ and $6$ hours it is $(0, 0)$ only if $30$ divides $k$, so $(1, 1)$ has $30$ different multiples, and there are $30$ pairs. With $4$ and $6$ hours
       every pair becomes $(0, 0)$ after $12$ steps, but there are $24$ pairs. With $6$ and $9$ hours it does so after $18$
       steps, and there are $54$ pairs.
     lean:
@@ -77,7 +77,7 @@ piles:
     marks: {purpose: find-the-annihilator, capability: apply, about: [mod.first.cyclic], needs: [], world: Z/n, load: 2,
       belief: The number that kills an element is the number of hours of its clock.}
     form: numbers
-    question: On a clock with $n$ hours one adds the numbers $0, \dots, n - 1$ and keeps the remainder on division by $n$.
+    question: On a clock with $n \ge 1$ hours one adds the numbers $0, \dots, n - 1$ and keeps the remainder on division by $n$.
       For each element, which is the least integer $r \ge 1$ such that $r$ times the element is $0$?
     rows:
     - $10$ on the clock with $12$ hours
@@ -118,7 +118,7 @@ piles:
     answer: 1
     explanation: 'If $rx = 0$ and $ry = 0$, then $r(x + y) = 0$. So $I \cap J$ lies in $A$. But $A$ may be larger: for $y
       = -x$ the sum is $0$, and everything kills it. Then $A = R$, while $I \cap J = I$ is smaller than $R$ if $x \ne 0$.
-      And $r = 6$ kills the sum of $3$ and $2$ on the clock with six hours, and nothing between $1$ and $5$ does, though
+      On the clock with six hours the sum of $3$ and $2$ is $5$, which is $-1$. So only the multiples of $6$ kill it, and none of $1, 2, 3, 4, 5$ does, though
       $2$ kills $3$ and $3$ kills $2$. So $A$ need not contain $I$ or $J$.'
     lean:
       status: certified
@@ -137,7 +137,7 @@ piles:
     marks: {purpose: maps-out-of-a-cyclic-module, capability: apply, about: [mod.first.cyclic], needs: [], world: Z/n, load: 2,
       belief: 'A map out of $\mathbb{Z}/n$ may send $1$ anywhere.'}
     form: numbers
-    question: Let $\mathbb{Z}/n$ be the group of the numbers $0, \dots, n - 1$, added with remainders on division by $n$.
+    question: For $n \ge 1$ let $\mathbb{Z}/n$ be the group of the numbers $0, \dots, n - 1$, added with remainders on division by $n$.
       How many maps $f$ with $f(a + b) = f(a) + f(b)$ are there?
     rows:
     - from $\mathbb{Z}$ to $\mathbb{Z}/6$
@@ -164,9 +164,8 @@ piles:
       load: 2, belief: A rule given by a formula always defines a map.}
     form: choice
     many: true
-    question: Let $\mathbb{Z}/n$ be the group of the numbers $0, \dots, n - 1$, added with remainders on division by $n$.
-      Take the remainder of an integer $k$ on division by $12$, and send it to the remainder of $k$ on division by $m$.
-      For which $m$ does the result not depend on which $k$ was taken?
+    question: For $n \ge 1$ let $\mathbb{Z}/n$ be the group of the numbers $0, \dots, n - 1$, added with remainders on division by $n$.
+      We want to send the remainder of $k$ on division by $12$ to the remainder of $k$ on division by $m$, for every integer $k$. This makes sense if integers with the same remainder on division by $12$ always have the same remainder on division by $m$. For which $m$ is it so?
     options:
     - $m = 4$
     - $m = 5$
@@ -187,8 +186,7 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/OneGenerator.lean
       declaration: Arche.Drills.Items.OneGenerator.does_the_rule_make_sense
-      scope: The result does not depend on k for m = 4 and m = 6, and it does for m = 5 and m = 24, as 0 and 12 show. For
-        every m ≥ 1 it does not depend on k if and only if m divides 12.
+      scope: Integers with the same remainder modulo 12 have the same remainder modulo m for m = 4 and m = 6, but not always for m = 5 and m = 24, as 0 and 12 show. For every m ≥ 1 they always do if and only if m divides 12.
 - name: two-sides
   title: Another generator
   show: 1
@@ -199,7 +197,7 @@ piles:
     marks: {purpose: different-generators, capability: apply, about: [mod.first.false-cyclic], needs: [], world: M2(Q),
       load: 2, belief: Two generators of a module are killed by the same scalars.}
     form: choice
-    question: Matrices with two rows and two columns of rational numbers act on columns with two entries. Which of them
+    question: Matrices with two rows and two columns of rational numbers act on columns with two rational entries. Which of them
       send the column with the entries $1, 1$ to $0$?
     options:
     - those whose first column is $0$
@@ -214,7 +212,7 @@ piles:
     answer: 2
     explanation: The product of a matrix with this column is the sum of the two columns of the matrix. It is $0$ exactly
       when the second column is minus the first. These matrices form a left ideal. It is different from the set of matrices
-      with first column $0$, which kill the column with the entries $1, 0$, although both columns generate the same module.
+      with first column $0$, which kill the column with the entries $1, 0$, although both columns generate the same module. For the matrix with the columns $v$ and $0$ sends each of them to $v$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/OneGenerator.lean
@@ -235,7 +233,7 @@ piles:
       world: Z/n, load: 2, belief: 'A module over $\mathbb{Z}/n$ must have $n$ elements.'}
     form: choice
     many: true
-    question: Let $\mathbb{Z}/n$ be the numbers $0, \dots, n - 1$, added and multiplied with remainders on division by $n$.
+    question: For $n \ge 1$ let $\mathbb{Z}/n$ be the numbers $0, \dots, n - 1$, added and multiplied with remainders on division by $n$.
       Which of these abelian groups can be made a module over the ring $\mathbb{Z}/6$?
     options:
     - $\mathbb{Z}/3$
@@ -254,7 +252,7 @@ piles:
     - 1
     - 4
     explanation: One needs $6a = 0$ for all $a$, and this is enough. It holds in $\mathbb{Z}/3$ and for the pairs. The even
-      hours of the clock with $12$ hours are multiples of $2$, and $6 \cdot 2 = 12$. But in $\mathbb{Z}/4$ we have $6 \cdot
+      hours of the clock with $12$ hours are multiples of $2$, and $6 \cdot 2$ is $12$ in the integers, which gives $0$ on this clock. But in $\mathbb{Z}/4$ we have $6 \cdot
       1 = 2$, and in $\mathbb{Z}/12$ we have $6 \cdot 1 = 6$.
     lean:
       status: certified

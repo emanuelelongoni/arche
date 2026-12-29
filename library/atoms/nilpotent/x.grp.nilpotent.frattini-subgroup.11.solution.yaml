@@ -24,11 +24,16 @@ references:
 - grp.pgroups.frattini-of-subgroups-and-quotients
 annotations:
   technique_note:
-  - None from the registry. The flaw is found by testing the step against a group in which the conclusion
-    is known to fail.
+  - None from the registry. The flaw is found by testing the step against a group in which the conclusion is known
+    to fail.
   related_uses:
-  - For $p$-groups the statement is part 2 of [[grp.pgroups.frattini-of-subgroups-and-quotients]], proved
-    there from the description of $\Phi$ by $p$-th powers and commutators; the corrected argument above
-    is a second proof of it. That the maximal subgroups of $H$ need not come from maximal subgroups of
-    $G$ is also the point of [[grp.pgroups.false-frattini-of-subgroup-in-general]], where the witness
-    is a copy of $D_4$ inside $S_4$.
+  - For $p$-groups the statement is part 2 of [[grp.pgroups.frattini-of-subgroups-and-quotients]], proved there
+    from the description of $\Phi$ by $p$-th powers and commutators; the corrected argument above is a second proof
+    of it. That the maximal subgroups of $H$ need not come from maximal subgroups of $G$ is also the point of [[grp.pgroups.false-frattini-of-subgroup-in-general]],
+    where the witness is a copy of $D_4$ inside $S_4$.
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B25.lean
+  declaration: Arche.Lessons.Sol.L6.B25.solution11
+  scope: The witness in the group of order 20 (affine maps of the field with 5 elements) with all its stated properties,
+    the correct steps, the repair when the maximal subgroup is normal of prime index, and the resulting inclusion
+    for every finite nilpotent group.

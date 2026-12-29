@@ -3,7 +3,7 @@ kind: statement
 cluster: sylow
 status: draft
 title: Existence of a subgroup of the full power of p
-gist: A finite group has a subgroup whose order is the largest power of $p$ dividing the order of the group.
+gist: For each prime $p$, a finite group has a subgroup whose order is the largest power of $p$ dividing the order of the group.
 body: |-
   *The theorem*
 
@@ -34,8 +34,7 @@ requires:
 relations:
 - relation: uses
   target: grp.actions.stabiliser-of-subset-under-translation
-  reason: Wielandt's proof lets G act by left translation on its subsets of size p^k and needs that the
-    stabiliser of such a subset has order dividing p^k, which is this theorem.
+  reason: Wielandt's proof lets G act by left translation on its subsets of size p^n, the full power of p, and needs that the stabiliser of such a subset has order dividing p^n, which is this theorem.
 - relation: uses
   target: grp.sylow.first-facts
   reason: Its part (c) is what makes a subgroup of order $p^n$ a maximal $p$-subgroup, so that the theorem gives a Sylow $p$-subgroup.

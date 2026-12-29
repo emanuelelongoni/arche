@@ -20,8 +20,7 @@ references:
 - grp.cosets.coset-multiplication-well-defined
 - grp.cosets.pair-residues-quaternions-and-s3
 title: A coset in the symmetric group on three letters squared in two ways
-gist: One coset of a subgroup of order two, multiplied by itself through two of its names, gives two different
-  cosets.
+gist: One coset of a subgroup of order two, multiplied by itself through two of its names, gives two different cosets.
 parts:
 - id: witness
   title: The witness
@@ -47,3 +46,9 @@ relations:
 - relation: uses
   target: grp.cosets.pair-residues-quaternions-and-s3
   reason: Its third case lists the three cosets of this subgroup and computes the same two products.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B33.lean
+  declaration: Arche.Lessons.Sol.L1.B33.quotient_any_witness
+  scope: In S3 one coset squared through two names gives different cosets so no operation on cosets exists, every
+    subgroup of a group of order below 6 is normal with a quotient group, and the claim is false. Points are numbered
+    0, 1, 2.

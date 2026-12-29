@@ -26,9 +26,15 @@ references:
 - grp.zoo.q8
 annotations:
   technique_note:
-  - None from the registry. The solution finds one element that lies in every non-trivial subgroup, so
-    in every non-trivial stabiliser, and that element is in the kernel.
+  - None from the registry. The solution finds one element that lies in every non-trivial subgroup, so in every
+    non-trivial stabiliser, and that element is in the kernel.
   related_uses:
-  - In $Q_8$ every subgroup is normal ([[grp.zoo.q8]], [[grp.cosets.dedekind-group]]), so Proof A of [[grp.actions.abelian-faithful-transitive-is-regular]]
-    gives (b) directly. A faithful action on $n$ points is an embedding into $S_n$, which is the use made
-    of actions in [[grp.actions.n-factorial]].
+  - In $Q_8$ every subgroup is normal ([[grp.zoo.q8]], [[grp.cosets.dedekind-group]]), so the stabiliser proof of
+    [[grp.actions.abelian-faithful-transitive-is-regular]] gives (b) directly. A faithful action on $n$ points is
+    an embedding into $S_n$, which is the use made of actions in [[grp.actions.n-factorial]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B17.lean
+  declaration: Arche.Lessons.Sol.L3.B17.sol14
+  scope: 'For Mathlib''s quaternion group of order 8 with the stated relations: every non-trivial subgroup contains
+    -1, the group is not abelian, every faithful transitive action on any set is regular, every faithful action
+    admits an injection of the group into the set, and it embeds in S8 but in no smaller S_n.'

@@ -17,7 +17,7 @@ body: |-
 
   So the product is $(1\,3\,2)$.
 
-  In both parts the answer is a $3$-cycle built from $x$ and one conjugate of $x$. They are the two computations of Proof B with $(a, b, c, d, f) = (1, 3, 2, 5, 4)$ in (a) and $(a, b, c, d, f) = (1, 3, 5, 2, 4)$ in (b); the formulas there give $(a\,b\,f) = (1\,3\,4)$ for the product in the order used in (a), and $(a\,b\,d) = (1\,3\,2)$ in (b).
+  In both parts the answer is a $3$-cycle built from $x$ and one conjugate of $x$. They are the two computations of the 3-cycle proof with $(a, b, c, d, f) = (1, 3, 2, 5, 4)$ in (a) and $(a, b, c, d, f) = (1, 3, 5, 2, 4)$ in (b); the formulas there give $(a\,b\,f) = (1\,3\,4)$ for the product in the order used in (a), and $(a\,b\,d) = (1\,3\,2)$ in (b).
 source:
   path: lessons/groups/permutations/10-a5-simple.md
   first: 491
@@ -36,6 +36,11 @@ annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'
   related_uses:
-  - The same two products are the cases of [[grp.permutations.a5-simple.proof-force-a-3-cycle]]; with
-    more cycle types they are the computations of [[grp.permutations.an-simple]]. Conjugating without
-    multiplying out is used throughout [[grp.permutations.conjugacy-is-cycle-type]].
+  - The same two products are the cases of [[grp.permutations.a5-simple.proof-force-a-3-cycle]]; with more cycle
+    types they are the computations of [[grp.permutations.an-simple]]. Conjugating without multiplying out is used
+    throughout [[grp.permutations.conjugacy-is-cycle-type]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B26.lean
+  declaration: Arche.Lessons.Sol.L3.B26.exercise01
+  scope: Both conjugates, the inverse of x in (b) and both products are computed, with the points 1 to 5 written
+    0 to 4. The comparison with the general formulas of the 3-cycle proof is left out.

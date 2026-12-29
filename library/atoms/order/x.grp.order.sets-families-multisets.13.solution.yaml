@@ -20,9 +20,15 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 annotations:
   technique_note:
-  - None from the registry. Each step is tested against what its hypothesis supplies; step (3) asks for
-    a multiset and is given a set.
+  - None from the registry. Each step is tested against what its hypothesis supplies; step (3) asks for a multiset
+    and is given a set.
   related_uses:
   - 'The pairing in step (3), done correctly, is the construction in [[grp.order.multiset-as-orbit.proof-match-the-fibres]]:
-    equal multiplicities give a bijection block by block. The same slip, replacing a multiset by its support,
-    is [[grp.order.false-set-of-cycle-lengths]].'
+    equal multiplicities give a bijection block by block. The same slip, replacing a multiset by its support, is
+    [[grp.order.false-set-of-cycle-lengths]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B30.lean
+  declaration: Arche.Lessons.Sol.L2.B30.ex13
+  scope: 'Step (3) is wrong: in S_5 the two permutations have length sets {1,2}, cycle-length multisets {2,1,1,1}
+    and {2,2,1}, no length-preserving pairing, and are not conjugate. For every n a pairing exists iff the multisets
+    agree, step (2) holds for written cycles, and equal multisets imply conjugacy by the pairing construction.'

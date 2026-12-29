@@ -19,11 +19,11 @@ source:
 solves: x.grp.nilpotent.commutator-calculus.14
 techniques:
 - atom: tech.induct-on-nilpotency-class
-  citation: '[[tech.induct-on-nilpotency-class]], with the central piece $\gamma_c$ handled by the bilinear
-    map; [[tech.test-against-infinite-groups]] for (b).'
+  citation: '[[tech.induct-on-nilpotency-class]], with the central piece $\gamma_c$ handled by the bilinear map;
+    [[tech.test-against-infinite-groups]] for (b).'
 - atom: tech.test-against-infinite-groups
-  citation: '[[tech.induct-on-nilpotency-class]], with the central piece $\gamma_c$ handled by the bilinear
-    map; [[tech.test-against-infinite-groups]] for (b).'
+  citation: '[[tech.induct-on-nilpotency-class]], with the central piece $\gamma_c$ handled by the bilinear map;
+    [[tech.test-against-infinite-groups]] for (b).'
 references:
 - grp.cosets.lagrange
 - grp.extensions.schur-centre-finite-index
@@ -36,11 +36,16 @@ references:
 - tech.test-against-infinite-groups
 annotations:
   technique_note:
-  - '[[tech.induct-on-nilpotency-class]], with the central piece $\gamma_c$ handled by the bilinear map;
-    [[tech.test-against-infinite-groups]] for (b).'
+  - '[[tech.induct-on-nilpotency-class]], with the central piece $\gamma_c$ handled by the bilinear map; [[tech.test-against-infinite-groups]]
+    for (b).'
   related_uses:
-  - The group in (b) is [[grp.zoo.infinite-dihedral]]. The same induction, with "finitely generated" in
-    place of "finite", shows that every term $\gamma_i$ of a finitely generated nilpotent group is finitely
-    generated. Bounding a group through a bilinear map out of finite abelian groups is also how the finiteness
-    of $G'$ is obtained when $G/Z(G)$ is finite ([[grp.extensions.schur-centre-finite-index]]), though
-    that proof needs more than bilinearity.
+  - The group in (b) is [[grp.zoo.infinite-dihedral]]. The same induction, with "finitely generated" in place of
+    "finite", shows that every term $\gamma_i$ of a finitely generated nilpotent group is finitely generated. Bounding
+    a group through a bilinear map out of finite abelian groups is also how the finiteness of $G'$ is obtained when
+    $G/Z(G)$ is finite ([[grp.extensions.schur-centre-finite-index]]), though that proof needs more than bilinearity.
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B21.lean
+  declaration: Arche.Lessons.Sol.L6.B21.ex14
+  scope: Part (a) for every nilpotent group with finite abelianization, and part (b) with Mathlib's DihedralGroup
+    0 as the infinite dihedral group, including that it is not nilpotent. The finiteness is proved factor by factor
+    along the lower central series, not by induction on the class.

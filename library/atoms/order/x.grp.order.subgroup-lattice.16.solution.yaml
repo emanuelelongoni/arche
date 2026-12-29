@@ -15,13 +15,13 @@ source:
 solves: x.grp.order.subgroup-lattice.16
 techniques:
 - atom: tech.drop-a-hypothesis
-  citation: '[[tech.project-onto-a-factor]]: a product subgroup is the product of its projections, and
-    the diagonal subgroup $\langle (x, y) \rangle$ is too small for that. [[tech.drop-a-hypothesis]]:
-    the solution shows that coprimality cannot be dropped from the theorem for any pair of groups.'
+  citation: '[[tech.project-onto-a-factor]]: a product subgroup is the product of its projections, and the diagonal
+    subgroup $\langle (x, y) \rangle$ is too small for that. [[tech.drop-a-hypothesis]]: the solution shows that
+    coprimality cannot be dropped from the theorem for any pair of groups.'
 - atom: tech.project-onto-a-factor
-  citation: '[[tech.project-onto-a-factor]]: a product subgroup is the product of its projections, and
-    the diagonal subgroup $\langle (x, y) \rangle$ is too small for that. [[tech.drop-a-hypothesis]]:
-    the solution shows that coprimality cannot be dropped from the theorem for any pair of groups.'
+  citation: '[[tech.project-onto-a-factor]]: a product subgroup is the product of its projections, and the diagonal
+    subgroup $\langle (x, y) \rangle$ is too small for that. [[tech.drop-a-hypothesis]]: the solution shows that
+    coprimality cannot be dropped from the theorem for any pair of groups.'
 references:
 - grp.actions.cauchy
 - grp.order.false-product-of-subgroup-lattices
@@ -33,9 +33,14 @@ references:
 - tech.project-onto-a-factor
 annotations:
   technique_note:
-  - '[[tech.project-onto-a-factor]]: a product subgroup is the product of its projections, and the diagonal
-    subgroup $\langle (x, y) \rangle$ is too small for that. [[tech.drop-a-hypothesis]]: the solution
-    shows that coprimality cannot be dropped from the theorem for any pair of groups.'
+  - '[[tech.project-onto-a-factor]]: a product subgroup is the product of its projections, and the diagonal subgroup
+    $\langle (x, y) \rangle$ is too small for that. [[tech.drop-a-hypothesis]]: the solution shows that coprimality
+    cannot be dropped from the theorem for any pair of groups.'
   related_uses:
-  - '[[grp.order.product-of-coprime-lattices.proof-no-common-quotient]], where the common quotient $\langle
-    x \rangle \cong \langle y \rangle$ is what Goursat''s lemma uses; [[grp.products.goursat]]; [[grp.products.crt]].'
+  - '[[grp.order.product-of-coprime-lattices.proof-no-common-quotient]], where the common quotient $\langle x \rangle
+    \cong \langle y \rangle$ is what Goursat''s lemma uses; [[grp.products.goursat]]; [[grp.products.crt]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B32.lean
+  declaration: Arche.Lessons.Sol.L2.B32.product_subgroups
+  scope: For all finite G and H, every subgroup of G x H is a product A x B if and only if the orders are coprime;
+    also the graph of a transposition in S3 x C2 is a subgroup and not a product.

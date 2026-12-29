@@ -19,11 +19,9 @@ source:
 solves: x.grp.order.zorn.13
 techniques:
 - atom: tech.finitely-many-elements-lie-in-one-member
-  citation: '[[tech.finitely-many-elements-lie-in-one-member]]; [[tech.test-against-infinite-groups]]
-    for the failures.'
+  citation: '[[tech.finitely-many-elements-lie-in-one-member]]; [[tech.test-against-infinite-groups]] for the failures.'
 - atom: tech.test-against-infinite-groups
-  citation: '[[tech.finitely-many-elements-lie-in-one-member]]; [[tech.test-against-infinite-groups]]
-    for the failures.'
+  citation: '[[tech.finitely-many-elements-lie-in-one-member]]; [[tech.test-against-infinite-groups]] for the failures.'
 references:
 - grp.free.free-group
 - grp.order.eg-families-not-closed-under-chain-unions
@@ -34,8 +32,15 @@ references:
 - tech.test-against-infinite-groups
 annotations:
   technique_note:
-  - '[[tech.finitely-many-elements-lie-in-one-member]]; [[tech.test-against-infinite-groups]] for the
-    failures.'
+  - '[[tech.finitely-many-elements-lie-in-one-member]]; [[tech.test-against-infinite-groups]] for the failures.'
   related_uses:
-  - '[[grp.order.inductive-properties-of-subgroups]]; [[grp.order.false-union-of-chain-of-proper]]; Exercise
-    2.'
+  - '[[grp.order.inductive-properties-of-subgroups]]; [[grp.order.false-union-of-chain-of-proper]]; Exercise 2.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B39.lean
+  declaration: Arche.Lessons.Sol.L2.B39.zorn13_all
+  scope: 'For non-empty chains in any group: abelian, exponent dividing n, torsion, p-group, simple, normal, every
+    element a commutator and equal to its derived subgroup pass to the union, as do for-all-exist properties with
+    conditions built from equations and inequations with and, or. Cyclic, finitely generated, proper and free fail
+    on the chain (1/n!)Z in Q, and finite fails in Q/Z. The informal description of what the survivors share is
+    certified only in this for-all-exist form. The condition with a quantifier over the subgroup inside it, that
+    one element has every element as a power, holds in each member of the chain (1/n!)Z and fails in the union.'

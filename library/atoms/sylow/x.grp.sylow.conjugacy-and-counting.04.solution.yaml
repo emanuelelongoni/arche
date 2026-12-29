@@ -25,11 +25,11 @@ source:
 solves: x.grp.sylow.conjugacy-and-counting.04
 techniques:
 - atom: tech.narrow-the-sylow-count
-  citation: '[[tech.narrow-the-sylow-count]] and [[tech.recognise-a-product-from-inside]] in (d). Parts
-    (a) and (b) apply [[grp.sylow.conjugacy]] directly.'
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.recognise-a-product-from-inside]] in (d). Parts (a) and
+    (b) apply [[grp.sylow.conjugacy]] directly.'
 - atom: tech.recognise-a-product-from-inside
-  citation: '[[tech.narrow-the-sylow-count]] and [[tech.recognise-a-product-from-inside]] in (d). Parts
-    (a) and (b) apply [[grp.sylow.conjugacy]] directly.'
+  citation: '[[tech.narrow-the-sylow-count]] and [[tech.recognise-a-product-from-inside]] in (d). Parts (a) and
+    (b) apply [[grp.sylow.conjugacy]] directly.'
 references:
 - grp.classification.order-up-to-7
 - grp.cosets.product-formula
@@ -44,10 +44,16 @@ references:
 - tech.recognise-a-product-from-inside
 annotations:
   technique_note:
-  - '[[tech.narrow-the-sylow-count]] and [[tech.recognise-a-product-from-inside]] in (d). Parts (a) and
-    (b) apply [[grp.sylow.conjugacy]] directly.'
+  - '[[tech.narrow-the-sylow-count]] and [[tech.recognise-a-product-from-inside]] in (d). Parts (a) and (b) apply
+    [[grp.sylow.conjugacy]] directly.'
   related_uses:
-  - Part (d) is the pattern "all Sylow subgroups normal, so the group is their direct product", which
-    is one of the descriptions of a finite nilpotent group in [[grp.nilpotent.finite-characterisation]];
-    part (e) shows that this pattern does not give commutativity by itself. Part (b) is the first step
-    of the argument that $N_G(P)$ is its own normaliser ([[grp.sylow.normaliser-self-normalising]]).
+  - Part (d) is the pattern "all Sylow subgroups normal, so the group is their direct product", which is one of
+    the descriptions of a finite nilpotent group in [[grp.nilpotent.finite-characterisation]]; part (e) shows that
+    this pattern does not give commutativity by itself. Part (b) is the first step of the argument that $N_G(P)$
+    is its own normaliser ([[grp.sylow.normaliser-self-normalising]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L5/C1.lean
+  declaration: Arche.Lessons.Sol.L5.C1.true_or_false
+  scope: All five verdicts for all finite groups and primes, with the witnesses D6 of order 12 for (c) and both
+    D4 and Q8 for (e), and both claims that no smaller group is a witness, including that S3 (as D3) has three Sylow
+    2-subgroups. In (d) every group of order 99 is shown abelian.

@@ -17,11 +17,9 @@ source:
 solves: x.tech.bezout-on-exponents.05
 techniques:
 - atom: tech.pin-down-a-map-by-generator-images
-  citation: '[[tech.pin-down-a-map-by-generator-images]] in (a); [[tech.squeeze-by-coprime-divisibility]]
-    in (b).'
+  citation: '[[tech.pin-down-a-map-by-generator-images]] in (a); [[tech.squeeze-by-coprime-divisibility]] in (b).'
 - atom: tech.squeeze-by-coprime-divisibility
-  citation: '[[tech.pin-down-a-map-by-generator-images]] in (a); [[tech.squeeze-by-coprime-divisibility]]
-    in (b).'
+  citation: '[[tech.pin-down-a-map-by-generator-images]] in (a); [[tech.squeeze-by-coprime-divisibility]] in (b).'
 references:
 - grp.cosets.lagrange
 - grp.homs.first-isomorphism
@@ -35,5 +33,10 @@ annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]] in (a); [[tech.squeeze-by-coprime-divisibility]] in (b).'
   related_uses:
-  - '[[grp.homs.homs-between-cyclic]] gives $\gcd(m, n)$ homomorphisms $\mathbb{Z}/m \to \mathbb{Z}/n$
-    in general; [[grp.products.coprime-normal-subgroups]] and [[grp.sylow.order-pq]] use the same squeeze.'
+  - '[[grp.homs.homs-between-cyclic]] gives $\gcd(m, n)$ homomorphisms $\mathbb{Z}/m \to \mathbb{Z}/n$ in general;
+    [[grp.products.coprime-normal-subgroups]] and [[grp.sylow.order-pq]] use the same squeeze.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B48.lean
+  declaration: Arche.Lessons.Sol.L8.B48.bezout05
+  scope: There are exactly 6 homomorphisms from Z/12 to Z/18, with images of 1 exactly 0, 3, 6, 9, 12, 15, and exactly
+    1 homomorphism from Z/12 to Z/35.

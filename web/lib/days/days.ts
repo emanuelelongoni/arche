@@ -193,7 +193,7 @@ export const POSTS: Record<PostId, Post> = {
     read: { href: "#story", text: "Read the story" },
     ways: [
       way(ON, "dev.grp.permutations.average-number-of-cycles.hundred-boxes", "under", "How many cycles has a permutation on average?", "The boxes again, with a proof of the chance to win. And what if somebody who knows the plan has filled them?"),
-      way(UNDER, "dev.grp.permutations.cycle-decomposition.eight-shuffles", "eight", "How is a permutation cut into cycles?", "Eight perfect shuffles bring a deck of 52 cards back. Its loops say why, without any shuffling."),
+      way(UNDER, "dev.grp.permutations.cycle-decomposition.eight-shuffles", "eight", "How is a permutation cut into cycles?", "Eight perfect shuffles that leave the top card on top bring a deck of 52 cards back. Its loops say why, without any shuffling."),
       way(ALIKE, "dev.grp.permutations.conjugacy-is-cycle-type.other-names", "cables", "When are two permutations conjugate?", "In a cipher machine six pairs of letters trade names. Every loop keeps its length."),
     ],
     look: "A wall of steel lockers, as in a station or a swimming bath.",

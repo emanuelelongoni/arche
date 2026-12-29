@@ -19,13 +19,13 @@ source:
 solves: x.grp.permutations.alternating-group.13
 techniques:
 - atom: tech.abelianise
-  citation: '[[tech.write-generators-as-commutators]] in (a): each member of the generating set of $3$-cycles
-    is written as a commutator inside $A_n$. [[tech.abelianise]] in (b): the commutators are trapped in
-    $V$ by passing to the abelian quotient $A_4 / V$.'
+  citation: '[[tech.write-generators-as-commutators]] in (a): each member of the generating set of $3$-cycles is
+    written as a commutator inside $A_n$. [[tech.abelianise]] in (b): the commutators are trapped in $V$ by passing
+    to the abelian quotient $A_4 / V$.'
 - atom: tech.write-generators-as-commutators
-  citation: '[[tech.write-generators-as-commutators]] in (a): each member of the generating set of $3$-cycles
-    is written as a commutator inside $A_n$. [[tech.abelianise]] in (b): the commutators are trapped in
-    $V$ by passing to the abelian quotient $A_4 / V$.'
+  citation: '[[tech.write-generators-as-commutators]] in (a): each member of the generating set of $3$-cycles is
+    written as a commutator inside $A_n$. [[tech.abelianise]] in (b): the commutators are trapped in $V$ by passing
+    to the abelian quotient $A_4 / V$.'
 references:
 - grp.cosets.quotient-group
 - grp.permutations.commutators-in-sn
@@ -36,9 +36,16 @@ references:
 - tech.write-generators-as-commutators
 annotations:
   technique_note:
-  - '[[tech.write-generators-as-commutators]] in (a): each member of the generating set of $3$-cycles
-    is written as a commutator inside $A_n$. [[tech.abelianise]] in (b): the commutators are trapped in
-    $V$ by passing to the abelian quotient $A_4 / V$.'
+  - '[[tech.write-generators-as-commutators]] in (a): each member of the generating set of $3$-cycles is written
+    as a commutator inside $A_n$. [[tech.abelianise]] in (b): the commutators are trapped in $V$ by passing to the
+    abelian quotient $A_4 / V$.'
   related_uses:
-  - '[[grp.permutations.commutators-in-sn]] for $S_n$; [[grp.solvable.sn-not-solvable]], where (a) shows
-    that $A_n$ equals its own derived subgroup for $n \ge 5$; [[grp.solvable.derived-subgroup]].'
+  - '[[grp.permutations.commutators-in-sn]] for $S_n$; [[grp.solvable.sn-not-solvable]], where (a) shows that $A_n$
+    equals its own derived subgroup for $n \ge 5$; [[grp.solvable.derived-subgroup]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B30.lean
+  declaration: Arche.Lessons.Sol.L3.B30.ex13
+  scope: 'Proved: every 3-cycle of A_n with n at least 5 is a commutator in A_n; V consists of e and the three fixed-point-free
+    involutions, is normal in S_4, has index 3 in A_4, contains every commutator of A_4, each non-identity element
+    is a commutator and these generate V, with the displayed commutator and conjugates; no 3-cycle of S_4 is one.
+    The abelian quotient is not stated separately, and the choice of x and y in (a) appears only inside the proof.'

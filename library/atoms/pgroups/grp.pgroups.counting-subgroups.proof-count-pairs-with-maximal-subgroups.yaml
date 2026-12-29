@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the theorem on subgroups: count pairs $(H, M)$ with $M$ maximal.**
 
-  *Idea.* Count the pairs $(H, M)$ with $|H| = p^k$, $M$ maximal and $H \le M$. Counted by $M$: there are $1$ modulo $p$ maximal subgroups, and by induction each holds $1$ modulo $p$ subgroups of order $p^k$. Counted by $H$: each $H$ lies in $1$ modulo $p$ maximal subgroups. So the number of $H$ is $1$ modulo $p$.
+  *Idea.* Let $k < n$. Count the pairs $(H, M)$ with $|H| = p^k$, $M$ maximal and $H \le M$. Counted by $M$: there are $1$ modulo $p$ maximal subgroups, and by induction each holds $1$ modulo $p$ subgroups of order $p^k$. Counted by $H$: each $H$ lies in $1$ modulo $p$ maximal subgroups. So the number of $H$ is $1$ modulo $p$.
 
   The proof is by induction on $n$, for all $k$ at once: the statement to prove for $n$ is that every group of order $p^n$ has $s_k \equiv 1 \pmod p$ for every $k$ with $0 \le k \le n$. If $n = 0$, then $G$ is trivial and $s_0(G) = 1$. Let $n \ge 1$ and suppose the statement holds for $n - 1$. For $k = n$ the only subgroup of order $p^n$ is $G$, so $s_n(G) = 1$. Let $0 \le k \le n - 1$, let $\mathcal{M}$ be the set of maximal subgroups of $G$, and let
 
@@ -21,7 +21,7 @@ body: |-
 
   Comparing, $s_k(G) \equiv 1 \pmod p$. $\blacksquare$
 
-  The number $c(H)$ is not the same for all $H$ (in $D_4$ it is $3$ for $\langle r^2 \rangle$ and $1$ for $\langle s \rangle$; see [[grp.pgroups.eg-double-count-in-d4]]). The proof needs only that all the $c(H)$ have the same residue.
+  The number $c(H)$ can vary with $H$ (in $D_4$ it is $3$ for $\langle r^2 \rangle$ and $1$ for $\langle s \rangle$; see [[grp.pgroups.eg-double-count-in-d4]]). The proof needs only that all the $c(H)$ have the same residue.
 source:
   path: lessons/groups/pgroups/08-counting-subgroups.md
   first: 213

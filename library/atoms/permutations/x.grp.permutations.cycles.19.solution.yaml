@@ -15,7 +15,7 @@ body: |-
 
   For example, the out-shuffle of $6$ cards is doubling modulo $5$ on positions $0$ to $4$: $1 \mapsto 2 \mapsto 4 \mapsto 8 \equiv 3 \mapsto 6 \equiv 1$.
 
-  (c) *Observation.* The in-shuffle of $2m$ cards has the same cycles as the out-shuffle of $2m + 2$ cards. *Explanation.* By (a), both are $x \mapsto 2x$ modulo $2m + 1$ on the positions $1, \dots, 2m$; the out-shuffle of $2m + 2$ cards also fixes its top and bottom positions, $0$ and $2m + 1$. In card terms: an out-shuffle never moves its top and bottom cards, and on the cards between them it acts as an in-shuffle. *A further pattern.* The cycle through position $1$ is $1, 2, 4, 8, \dots$, the powers of $2$ modulo $M$ (with $M = 2m - 1$ or $2m + 1$). A position $x$ returns after $k$ shuffles when $2^k x \equiv x$ modulo $M$; if $x$ and $M$ have no common factor, $x$ can be cancelled and this says $2^k \equiv 1$, the same condition as for position $1$. So every position prime to $M$ lies in a cycle of the same length as position $1$, while a position sharing a factor with $M$ can lie in a shorter cycle, as $3$ does in $(3\,6)$ for $M = 9$.
+  (c) *Observation.* The in-shuffle of $2m$ cards has the same cycles as the out-shuffle of $2m + 2$ cards. *Explanation.* By (a), both are $x \mapsto 2x$ modulo $2m + 1$ on the positions $1, \dots, 2m$; the out-shuffle of $2m + 2$ cards also fixes its top and bottom positions, $0$ and $2m + 1$. In card terms: an out-shuffle never moves its top and bottom cards, and on the cards between them it acts as an in-shuffle. *A further pattern.* The cycle through position $1$ is $1, 2, 4, 8, \dots$, the powers of $2$ modulo $M$ (with $M = 2m - 1$ for an out-shuffle of at least $4$ cards, and $M = 2m + 1$ for an in-shuffle). A position $x$ returns after $k$ shuffles when $2^k x \equiv x$ modulo $M$; if $x$ and $M$ have no common factor, $x$ can be cancelled and this says $2^k \equiv 1$, the same condition as for position $1$. So every position prime to $M$ lies in a cycle of the same length as position $1$, while a position sharing a factor with $M$ can lie in a shorter cycle, as $3$ does in $(3\,6)$ for $M = 9$.
 
   (d) Out-shuffle of $8$: the cycles have lengths $3, 3, 1, 1$. By Part 2 of [[grp.permutations.orbits-of-a-permutation]], the $k$-th power fixes a point in a cycle of length $L$ exactly when $L$ divides $k$, so the deck returns exactly when $3$ divides $k$: $3$ out-shuffles. In-shuffle of $8$: lengths $6$ and $2$, so the deck returns exactly when both $6$ and $2$ divide $k$: $6$ in-shuffles.
 
@@ -37,6 +37,12 @@ annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'
   related_uses:
-  - The number of shuffles that restore a deck is the order of the permutation, the least common multiple
-    of its cycle lengths ([[grp.permutations.order-from-cycle-type]]). The length of the cycle through
-    $1$ is the order of $2$ in the group of units modulo $M$ ([[grp.zoo.units-mod-n]]).
+  - The number of shuffles that restore a deck is the order of the permutation, the least common multiple of its
+    cycle lengths ([[grp.permutations.order-from-cycle-type]]). The length of the cycle through $1$ is the order
+    of $2$ in the group of units modulo $M$ ([[grp.zoo.units-mod-n]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B40.lean
+  declaration: Arche.Lessons.Sol.L3.B40.cycles19
+  scope: Shuffles are defined by interleaving the two halves of a list, and the position formulas of (a) are proved
+    for every deck of 2m cards. Also the six cycle lists, the comparison and the return pattern for general m and
+    M, the orders 3 and 6 for 8 cards, and the number 8 for 52 cards.

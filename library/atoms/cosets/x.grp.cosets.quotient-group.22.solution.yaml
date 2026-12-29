@@ -32,10 +32,15 @@ annotations:
   technique_note:
   - '[[tech.check-well-definedness]], [[tech.test-against-infinite-groups]].'
   related_uses:
-  - A finitely generated group that is residually finite is never isomorphic to a proper quotient of itself
-    ([[grp.free.hopfian]]); $\mathbb{Q}/\mathbb{Z}$ is not finitely generated. The first isomorphism theorem
-    gives the same result from $x + \mathbb{Z} \mapsto nx + \mathbb{Z}$ ([[grp.homs.first-isomorphism]]).
+  - A finitely generated group that is residually finite is never isomorphic to a proper quotient of itself ([[grp.free.hopfian]]);
+    $\mathbb{Q}/\mathbb{Z}$ is not finitely generated. The first isomorphism theorem gives the same result from
+    $x + \mathbb{Z} \mapsto nx + \mathbb{Z}$ ([[grp.homs.first-isomorphism]]).
 requires:
 - atom: grp.zoo.q-and-q-mod-z
   capability: read
   reason: The example is Q/Z.
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B1.lean
+  declaration: Arche.Lessons.Sol.L2.B1.sol22
+  scope: For every n at least 2, Q/Z modulo C_n is isomorphic to Q/Z with C_n non-trivial, and no finite group is
+    isomorphic to its quotient by a non-trivial normal subgroup.

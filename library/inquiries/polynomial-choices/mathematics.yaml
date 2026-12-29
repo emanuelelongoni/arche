@@ -1,0 +1,233 @@
+# What the text states in its own words, for a certificate.
+- id: two-questions
+  place: 'The law "Two questions", try base, try single'
+  claim: 'Let $f, g$ be polynomials whose coefficients are whole numbers $\ge 0$, with $f(1) = g(1) = s$ and $f(s + 1) = g(s + 1)$. Then $f = g$. For each whole number $a \ge 0$ there are two different polynomials of this kind with the same value at $a$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC1.lean
+    declaration: Arche.Lessons.Claims.PC1.two_questions
+    scope: "Both parts proved for polynomials with natural coefficients: equal values at 1 and at s+1 give equality, and for every natural a two different such polynomials agree at a."
+- id: transcendental-question
+  place: 'Try pi'
+  claim: 'If $f$ and $g$ are polynomials with whole coefficients and $f(\pi) = g(\pi)$, then $f = g$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC1.lean
+    declaration: Arche.Lessons.Claims.PC1.transcendental_question
+    scope: "Proved as stated for integer polynomials, using Mathlib's transcendence of pi."
+- id: negative
+  place: 'Try negative, try balanced'
+  claim: 'For each finite set $A$ of whole numbers there is a polynomial $f \neq 0$ with whole coefficients that is $0$ on $A$. If all coefficients of $f$ and of $g$ are whole numbers from $-4$ to $4$ and $f(10) = g(10)$, then $f = g$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC1.lean
+    declaration: Arche.Lessons.Claims.PC1.negative
+    scope: "Proved as stated: for every finite set of integers a nonzero integer polynomial vanishing on it, and coefficients from -4 to 4 with equal values at 10 force equality."
+- id: width
+  place: 'Try width'
+  claim: 'Let $f, g$ have at most $n$ coefficients, whole numbers from $0$ to $M$, and let $B > nM^2$ and $B \ge 2$. Then all coefficients of $fg$ are less than $B$, and they are the digits of $f(B)g(B)$ in base $B$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC1.lean
+    declaration: Arche.Lessons.Claims.PC1.width
+    scope: "Proved for natural polynomials with at most n nonzero terms each, of any degrees: every coefficient of fg is below B and equals the corresponding base B digit of f(B)g(B). Two digits can fail: for f = g = 9+9X+9X^2 and B = 100 some coefficient of fg differs from the digit."
+- id: fibonacci-fraction
+  place: 'Try fibonacci'
+  claim: 'With $F_0 = 0$, $F_1 = 1$, $F_{n + 2} = F_{n + 1} + F_n$ the sum of all $F_n / 1000^{n + 1}$ for $n \ge 0$ is $\frac{1}{998999}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC1.lean
+    declaration: Arche.Lessons.Claims.PC1.fibonacci_fraction
+    scope: "Proved as stated, as a convergent real series with the Fibonacci numbers of Mathlib."
+- id: whole-numbers-fraction
+  place: 'Try missing, try squares'
+  claim: 'The sum of all $n / 100^{n + 1}$ is $\frac1{9801}$. For $0 \le i \le 101$ the digits of $\frac{1}{9801}$ at the places $2i + 1$ and $2i + 2$ after the point form the number $i$ for $i \le 97$, and $99, 0, 1, 2$ for $i = 98, 99, 100, 101$. The sum of all $n^2 / 1000^n$ is $\frac{1001000}{997002999}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC1.lean
+    declaration: Arche.Lessons.Claims.PC1.whole_numbers_fraction
+    scope: "All three parts proved. The two digits at places 2i+1 and 2i+2 are read as the floor of 10^(2i+2)/9801 taken mod 100, for all i up to 101."
+- id: blind-places
+  place: 'Try blind, try enemy'
+  claim: 'Let $p$ be a prime, and let $f \neq g$ be polynomials of degree less than $n$ over $\mathbb Z/p$. Then $f(a) = g(a)$ for at most $n - 1$ elements $a$. If $p \ge 27$ and $27^n > p$, then for each $a \in \mathbb Z/p$ there are two different lists of $n$ whole numbers from $0$ to $26$ that give polynomials with the same value at $a$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC1.lean
+    declaration: Arche.Lessons.Claims.PC1.blind_places
+    scope: "Proved as stated: at most n-1 agreements for degree below n, and two different lists of n letters from 0 to 26 with the same value at any a."
+- id: rare-zeros
+  place: 'The law "Zeros are rare", try rare, try proof'
+  claim: 'A polynomial $f \neq 0$ of total degree $d$ in $n \ge 1$ letters over a field $F$ has at most $dq^{n - 1}$ zeros in $S^n$ for a set $S \subseteq F$ with $q \ge 1$ elements.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC1.lean
+    declaration: Arche.Lessons.Claims.PC1.rare_zeros
+    scope: "Proved as stated for n letters over a field, from Mathlib's Schwartz-Zippel lemma, with total degree and a finite set S of q at least 1 elements."
+- id: dice-mod-five
+  place: 'Try five'
+  claim: 'For $k \ge 0$ the number of $k$-tuples of whole numbers from $1$ to $6$ whose sum has the remainder $r$ on division by $5$ is $\frac{6^k - 1}5 + 1$ if $r$ is the remainder of $k$, and $\frac{6^k - 1}5$ otherwise.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC2.lean
+    declaration: Arche.Lessons.Claims.PC2.dice_mod_five
+    scope: "Proved for every k and every remainder r mod 5, including that 5 divides 6^k - 1; a throw of value d is encoded by an element of Fin 6 standing for d + 1."
+- id: dice-mod-seven
+  place: 'Try seven'
+  claim: 'For $k \ge 0$ the number of $k$-tuples of whole numbers from $1$ to $6$ whose sum is divisible by $7$ is $\frac{6^k + 6(-1)^k}7$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC2.lean
+    declaration: Arche.Lessons.Claims.PC2.dice_mod_seven
+    scope: "Proved for every k, in the form 7 times the count equals 6^k + 6(-1)^k in the integers."
+- id: every-nth
+  place: 'The law "Every n-th coefficient", try turning'
+  claim: 'Let $f = \sum a_kX^k$ be a complex polynomial, $n \ge 1$ and $\omega = e^{2\pi i/n}$. Then the sum of the $a_k$ with $n \mid k$ is $\frac1n\sum_{j = 0}^{n - 1}f(\omega^j)$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC2.lean
+    declaration: Arche.Lessons.Claims.PC2.every_nth
+    scope: "Proved for every complex polynomial and every n at least 1; the sum over k is taken over the support of f."
+- id: subsets
+  place: 'Try subsets, try primes'
+  claim: 'For an odd prime $p$ the number of subsets of $\{1, \dots, 2p\}$ whose sum is divisible by $p$ is $\frac{4^p + 4(p - 1)}p$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC2.lean
+    declaration: Arche.Lessons.Claims.PC2.subsets_count
+    scope: "Proved for every odd prime p, in the form count times p equals 4^p + 4(p - 1)."
+- id: divided-differences
+  place: 'Try differences'
+  claim: 'For a polynomial $f$ with whole coefficients and whole numbers $a, b$ the number $a - b$ divides $f(a) - f(b)$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC2.lean
+    declaration: Arche.Lessons.Claims.PC2.divided_differences
+    scope: "Proved as stated for integer polynomials and integers a, b."
+- id: no-circle-of-three
+  place: 'The law "No circle of three", try circle'
+  claim: 'Let $f \in \mathbb Z[X]$, $x \in \mathbb Z$, $m \ge 1$ and $f^m(x) = x$, where $f^m$ is $f$ applied $m$ times. Then $f(f(x)) = x$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC2.lean
+    declaration: Arche.Lessons.Claims.PC2.no_circle_of_three
+    scope: "Proved as stated for every integer polynomial, integer x and m at least 1."
+- id: denominators
+  place: 'Try quarter, try denominators'
+  claim: 'Under $x \mapsto x^2 - \frac{29}{16}$ the numbers $-\frac14, -\frac74, \frac54$ form a circle. If $c$ is a whole number and $x$ is a rational number with $g^m(x) = x$ for $g(x) = x^2 + c$ and some $m \ge 1$, then $x$ is a whole number.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC2.lean
+    declaration: Arche.Lessons.Claims.PC2.denominators
+    scope: "Proved both parts, the circle of three with its numbers different, and that a rational periodic point of X^2 + c with integer c is an integer."
+- id: behind-the-powers
+  place: 'The law "The polynomials behind the powers", try reciprocal, try behind'
+  claim: 'For each $n \ge 1$ there is exactly one $P_n \in \mathbb Z[X]$ with $P_n(x + \frac1x) = x^n + \frac1{x^n}$ for all complex $x \neq 0$. For $m, n \ge 1$ it is $P_m(P_n(X)) = P_{mn}(X)$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC2.lean
+    declaration: Arche.Lessons.Claims.PC2.behind_the_powers
+    scope: "Proved existence and uniqueness of P_n in Z[X] for each n at least 1, and that P_m composed with P_n equals P_mn for m, n at least 1."
+- id: nearly-whole
+  place: 'Try nearly'
+  claim: '$(2 + \sqrt3)^{10} + (2 - \sqrt3)^{10} = 524174$ and $0 < (2 - \sqrt3)^{10} < 2 \cdot 10^{-6}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC3.lean
+    declaration: Arche.Lessons.Claims.PC3.nearly_whole
+    scope: "The whole claim: the sum of the tenth powers is 524174 and the conjugate power is positive and below two millionths."
+- id: heptagon
+  place: 'Try heptagon'
+  claim: 'For $\varphi = \frac{2\pi}7$ the numbers $2\cos\varphi, 2\cos2\varphi, 2\cos4\varphi$ are different, and $x \mapsto x^2 - 2$ sends the first to the second, the second to the third and the third to the first.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC3.lean
+    declaration: Arche.Lessons.Claims.PC3.heptagon
+    scope: "The whole claim: the three cosines are pairwise different and the map sends them round in the stated order."
+- id: at-most-one-partner
+  place: 'Try unique'
+  claim: 'Let $c \in \mathbb R$, $q = X^2 + c$ and $n \ge 1$. There is at most one $P \in \mathbb R[X]$ of degree $n$ with $P(q(X)) = q(P(X))$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC3.lean
+    declaration: Arche.Lessons.Claims.PC3.at_most_one_partner
+    scope: "The whole claim, for every real c and every n at least 1."
+- id: two-families
+  place: 'The law "Only two families", try families'
+  claim: 'If $c \in \mathbb R$ and $P \in \mathbb R[X]$ of degree $3$ satisfies $P(X^2 + c) = P(X)^2 + c$, then $c = 0$ and $P = X^3$, or $c = -2$ and $P = X^3 - 3X$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC3.lean
+    declaration: Arche.Lessons.Claims.PC3.two_families
+    scope: "The whole claim, as stated: each partner of degree 3 is one of the two."
+- id: plane-lines
+  place: 'Try plane'
+  claim: 'A set of points of $F^2$ over a field with $q$ elements that contains a line in every direction has at least $\frac{q(q + 1)}2$ points. For $q = 5$ the smallest number is $17$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC3.lean
+    declaration: Arche.Lessons.Claims.PC3.plane_lines
+    scope: "The lower bound for every finite field, and for the field with 5 elements both a set of 17 points and that no set with fewer points has a line in every direction."
+- id: kakeya
+  place: 'The law "Lines in every direction", try vanish, try along, try finish'
+  claim: 'Let $F$ be a field with $q$ elements, $n \ge 1$, and let $E \subseteq F^n$ contain a line $\{a + tb : t \in F\}$ for each $b \neq 0$. Then $|E| \ge \binom{q + n - 1}n \ge \frac{q^n}{n!}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC3.lean
+    declaration: Arche.Lessons.Claims.PC3.kakeya
+    scope: "Both inequalities for every finite field and every n at least 1, the second read in the rational numbers. The first uses the Archē certificate of the Kakeya bound."
+- id: sets-of-cards
+  place: 'Try sum'
+  claim: 'Three elements $u, v, w$ of $\mathbb Z/3$ have the sum $0$ exactly if they are all equal or all different. There are $1080$ sets of three different elements of $(\mathbb Z/3)^4$ with the sum $0$. There are $20$ elements of $(\mathbb Z/3)^4$ among which no three different ones have the sum $0$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC3.lean
+    declaration: Arche.Lessons.Claims.PC3.sets_of_cards
+    scope: "The whole claim: the sum criterion, the count 1080, and an explicit set of 20 elements with no three different ones of sum 0."
+- id: few-return
+  place: 'Try fixed'
+  claim: 'Let $f \in \mathbb Z[X]$ have the degree $n \ge 2$. There are at most $n$ whole numbers $x$ with $f^m(x) = x$ for some $m \ge 1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC3.lean
+    declaration: Arche.Lessons.Claims.PC3.few_return
+    scope: "The whole claim: the set of whole numbers that return is finite with at most n elements."
+- id: one-and-minus-one
+  place: 'Try four'
+  claim: 'If $f \in \mathbb Z[X]$ has the value $1$ at four different whole numbers, it does not have the value $-1$ at any whole number. The polynomial $1 + (X - 1)(X + 1)(X + 2)$ is $1$ at $1, -1, -2$ and $-1$ at $0$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC4.lean
+    declaration: Arche.Lessons.Claims.PC4.one_and_minus_one
+    scope: "Every whole polynomial with value 1 at four different integers never takes -1 at an integer. The displayed cubic is checked at 1, -1, -2 and 0."
+- id: product-of-caps
+  place: 'Try caps'
+  claim: 'Call $A \subseteq (\mathbb Z/3)^k$ free if no three different elements of it have the sum $0$. The largest free sets of $(\mathbb Z/3)^2$ have four elements. If $A \subseteq (\mathbb Z/3)^k$ and $B \subseteq (\mathbb Z/3)^l$ are free, then $A \times B$ is free.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC4.lean
+    declaration: Arche.Lessons.Claims.PC4.product_of_caps
+    scope: "The largest free sets of (Z/3)^2 have four elements, and the product of free sets for any k and l is free. The product A x B is read inside (Z/3)^(k+l) by joining the coordinates."
+- id: three-products
+  place: 'Try karatsuba, try thousand'
+  claim: 'In every commutative ring $(aX + b)(cX + d) = acX^2 + ((a + b)(c + d) - ac - bd)X + bd$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC4.lean
+    declaration: Arche.Lessons.Claims.PC4.three_products
+    scope: "The identity of polynomials in every commutative ring."
+- id: circles-of-two
+  place: 'Try pairs'
+  claim: 'For rational numbers $x \neq y$ and $c$ it holds that $x^2 + c = y$ and $y^2 + c = x$ if and only if $x + y = -1$ and $c = -(x^2 + x + 1)$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC4.lean
+    declaration: Arche.Lessons.Claims.PC4.circles_of_two
+    scope: "The full equivalence for rational x, y, c with x different from y."
+- id: eight-return
+  place: 'Try count'
+  claim: 'For $g(x) = x^2 - 2$ there are exactly $8$ real numbers $x$ with $g(g(g(x))) = x$. Those with $g(x) = x$ are $2$ and $-1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/PC4.lean
+    declaration: Arche.Lessons.Claims.PC4.eight_return
+    scope: "Exactly eight real x return after three steps of x^2 - 2. The real fixed points are exactly 2 and -1, and they are among the eight."

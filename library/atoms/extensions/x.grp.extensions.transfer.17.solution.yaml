@@ -40,5 +40,12 @@ annotations:
   technique_note:
   - '[[tech.use-the-transfer]], [[tech.count-fixed-points-mod-p]], [[tech.act-on-cosets]].'
   related_uses:
-  - Composing the transfer with a further quotient of $P$ is the move of [[grp.extensions.focal-subgroup]].
-    The fixed-point count modulo $p$ is the engine of [[grp.actions.fixed-point-congruence]] and of [[grp.sylow.counting]].
+  - Composing the transfer with a further quotient of $P$ is the move of [[grp.extensions.focal-subgroup]]. The
+    fixed-point count modulo $p$ is the engine of [[grp.actions.fixed-point-congruence]] and of [[grp.sylow.counting]].
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B24.lean
+  declaration: Arche.Lessons.Sol.L5.B24.cyclicSylowTwoIndexTwo
+  scope: Every finite group with cyclic non-trivial Sylow 2-subgroups has a normal subgroup of index 2, and it has
+    a normal subgroup of odd order and index 2^a consisting of the elements of odd order. The second part uses Mathlib's
+    normal complement theorem instead of the iteration of the atom, whose intermediate statements about G_1 are
+    not stated.

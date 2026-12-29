@@ -29,13 +29,18 @@ annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]], [[tech.search-the-small-groups-first]].'
   related_uses:
-  - The statement becomes true for a finite group in which each set $G_p$ of elements of $p$-power order
-    is a subgroup, by Exercise 15 and one more step. Exercise 15 makes $G$ the internal direct product
-    of the $G_p$, with elements of different $G_p$ commuting. Write $g = \prod_p g_p$ with $g_p \in G_p$;
-    then $g^m = \prod_p g_p^m$ with $g_p^m \in G_p$, so by uniqueness $g^m = e$ exactly when every $g_p^m
-    = e$. For $p$ dividing $m$ this always holds, since the order of $g_p$ is a power of $p$ dividing
-    $mn$ and $p \nmid n$; for $p$ not dividing $m$ it holds only when $g_p = e$. So $G[m]$ is the product
-    of the $G_p$ with $p \mid m$, and likewise $G[n]$ is the product of the $G_p$ with $p \mid n$ (every
-    $G_p$ with $p \nmid mn$ is trivial). These are normal subgroups meeting only in $e$ whose product
-    is $G$, so $G \cong G[m] \times G[n]$. Such groups are the finite nilpotent groups ([[grp.nilpotent.finite-characterisation]]).
-    The same failure of closure is the false statement [[grp.abelian.false-primary-parts-nonabelian]].
+  - The statement becomes true for a finite group in which each set $G_p$ of elements of $p$-power order is a subgroup,
+    by Exercise 15 and one more step. Exercise 15 makes $G$ the internal direct product of the $G_p$, with elements
+    of different $G_p$ commuting. Write $g = \prod_p g_p$ with $g_p \in G_p$; then $g^m = \prod_p g_p^m$ with $g_p^m
+    \in G_p$, so by uniqueness $g^m = e$ exactly when every $g_p^m = e$. For $p$ dividing $m$ this always holds,
+    since the order of $g_p$ is a power of $p$ dividing $mn$ and $p \nmid n$; for $p$ not dividing $m$ it holds
+    only when $g_p = e$. So $G[m]$ is the product of the $G_p$ with $p \mid m$, and likewise $G[n]$ is the product
+    of the $G_p$ with $p \mid n$ (every $G_p$ with $p \nmid mn$ is trivial). These are normal subgroups meeting
+    only in $e$ whose product is $G$, so $G \cong G[m] \times G[n]$. Such groups are the finite nilpotent groups
+    ([[grp.nilpotent.finite-characterisation]]). The same failure of closure is the false statement [[grp.abelian.false-primary-parts-nonabelian]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B2.lean
+  declaration: Arche.Lessons.Sol.L4.B2.primary_06
+  scope: 'Steps 1 to 4 in every group, and the S3 witness: the orders, the sets G[2] and G[3], G[2] not a subgroup,
+    how often each element arises as a product, and S3 not isomorphic to a product of groups of orders 2 and 3.
+    The closing remarks on closure and the abelian theorem are left out.'

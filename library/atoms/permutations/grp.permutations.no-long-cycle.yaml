@@ -1,0 +1,27 @@
+id: grp.permutations.no-long-cycle
+kind: statement
+cluster: permutations
+status: draft
+title: Permutations without a long cycle
+gist: If at least half of the points fit into one cycle, the permutations with a longer cycle are counted by adding fractions,
+  and for exactly half more than three in ten have none.
+body: |-
+  Let $1\le m\le n\le2m$. Among the $n!$ permutations of $n$ points exactly
+  $$n!\left(1-\sum_{k=m+1}^{n}\frac1k\right)$$
+  have no cycle that is longer than $m$. For $m=n$ the sum is empty and has the value $0$.
+
+  For $n=2m$ let
+  $$p_m=1-\left(\frac1{m+1}+\frac1{m+2}+\cdots+\frac1{2m}\right)$$
+  be the share of these permutations. Then $p_1>p_2>p_3>\cdots$, every $p_m$ is greater than $1-\log2=0.3068\ldots$, and $p_m$ tends to $1-\log2$ as $m$ grows.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: The cycles of a permutation, in which each point lies exactly once.
+relations:
+- relation: uses
+  target: grp.permutations.average-number-of-cycles
+  reason: The number of all cycles of one length is taken from there.

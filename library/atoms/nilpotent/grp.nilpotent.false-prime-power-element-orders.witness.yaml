@@ -5,10 +5,15 @@ status: draft
 body: |-
   $S_3$, with element orders $1, 2, 3$. Its centre is trivial, and its lower series stalls at $\gamma_2 = \gamma_3 = A_3$. $A_5$, with element orders $1, 2, 3, 5$, is another.
 
-  *Where the argument fails.* Nilpotency is not decided element by element: it needs one central series for the whole group. Proofs A and B use that the order of every quotient is a power of a single prime, so that its centre is non-trivial; with two primes, the quotient $S_3$ of itself has trivial centre.
+  *Where the argument fails.* Nilpotency is not decided element by element: it needs one central series for the whole group. The order-induction and upper-series proofs use that the order of every quotient is a power of a single prime, so that its centre is non-trivial; with two primes, the quotient $S_3$ of itself has trivial centre.
 source:
   path: lessons/groups/nilpotent/03-p-groups-nilpotent.md
   first: 502
   last: 510
 refutes: grp.nilpotent.false-prime-power-element-orders
 references: []
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B12.lean
+  declaration: Arche.Lessons.Sol.L6.B12.s3_element_orders
+  scope: S3 has element orders 1, 2, 3, trivial centre and lower series stalling at A3, A5 has element orders 1,
+    2, 3, 5 and is not nilpotent, and the claim is false.

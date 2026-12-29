@@ -1,0 +1,145 @@
+# What the text states in its own words and no atom was found to hold.
+- id: way-or-reason
+  place: 'The law "Either a way or a reason"'
+  claim: 'Let $w_1, \dots, w_n$ and $v$ be vectors of a space over a field. Exactly one of two things is true: $v$ is a linear combination of $w_1, \dots, w_n$, or there is a linear functional $f$ with $f(w_i) = 0$ for all $i$ and $f(v) = 1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B06.lean
+    declaration: Arche.Lessons.Claims.P3082B06.way_or_reason
+    scope: "Over any field and any vector space, with any number n of vectors (zero included), exactly one of the two alternatives holds."
+- id: clocks-object
+  place: 'Try clock'
+  claim: 'Let $w_1, \dots, w_n, v \in \mathbb Z^k$ with $k \ge 1$. Exactly one of two things is true: $v$ is a combination of the $w_i$ with integer coefficients, or there is a homomorphism $f$ from $\mathbb Z^k$ to $\mathbb R/\mathbb Z$ with $f(w_i) = 0$ for all $i$ and $f(v) \ne 0$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B06.lean
+    declaration: Arche.Lessons.Claims.P3082B06.clocks_object
+    scope: "For all k at least 1 and any finitely many integer vectors, exactly one of an integer combination and a homomorphism to R/Z vanishing on the w_i but not on v exists."
+- id: fractions-to-whole
+  place: 'Try blind'
+  claim: 'The only homomorphism from the additive group of the rational numbers to the additive group of the integers is $0$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B06.lean
+    declaration: Arche.Lessons.Claims.P3082B06.fractions_to_whole
+    scope: "Every additive homomorphism from the rationals to the integers is zero."
+- id: same-zeros
+  place: 'Try samestripes'
+  claim: 'Let $f$ and $g$ be linear functionals on a vector space, both not $0$, with the same kernel. Then $g = cf$ with a number $c \ne 0$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B06.lean
+    declaration: Arche.Lessons.Claims.P3082B06.same_zeros
+    scope: "For nonzero linear functionals with equal kernels on a vector space over any field, g is a nonzero multiple of f."
+- id: centre-of-gravity
+  place: 'Try centre'
+  claim: 'Let $L$ be the space of the functions $a + bx + cy$ on the real plane, and $A$ a linear functional on $L$ with $A(1) = 1$. There is exactly one point $P$ of the plane with $A(g) = g(P)$ for all $g \in L$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B06.lean
+    declaration: Arche.Lessons.Claims.P3082B06.centre_of_gravity
+    scope: "For L the span of 1, x, y as functions on the real plane and A linear on L with A(1) = 1, there is exactly one point whose evaluation is A."
+- id: three-points-for-a-disc
+  place: 'Try threepoints'
+  claim: 'Let three points form an equilateral triangle on the circle with radius $\frac1{\sqrt2}$ around the centre of the disc of radius $1$. For every real polynomial in $x, y$ of degree at most $2$ the average of its values at the three points is its average over the disc.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B06.lean
+    declaration: Arche.Lessons.Claims.P3082B06.three_points_for_a_disc
+    scope: "For three points on the circle of radius 1/sqrt 2 with equal pairwise distances and two of them distinct, the mean of the values equals the area average over the closed unit disc for every polynomial of degree at most 2, written by its six coefficients."
+- id: two-points-are-not-enough
+  place: 'Try twopoints'
+  claim: 'There are no points $P_1, P_2$ of the plane and real numbers $w_1, w_2$ so that $w_1g(P_1) + w_2g(P_2)$ is the average of $g$ over the disc of radius $1$ for every real polynomial $g$ in $x, y$ of degree at most $2$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B06.lean
+    declaration: Arche.Lessons.Claims.P3082B06.two_points_are_not_enough
+    scope: "No two points (equal or not) and two real weights reproduce the area average over the unit disc on all polynomials of degree at most 2, written by their six coefficients."
+- id: values-are-enough
+  place: 'Try enough'
+  claim: 'Let $F$ be a vector space of dimension $N \ge 1$ that consists of functions from a set $X$ to a field. There are $N$ points of $X$ so that every linear functional on $F$ is a linear combination of the values at these points.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B06.lean
+    declaration: Arche.Lessons.Claims.P3082B06.values_are_enough
+    scope: "For an N-dimensional space F of functions from any set X to a field with N at least 1, there are N points such that every linear functional on F is a combination of the values there."
+- id: seatings
+  place: 'The law "The measurement of the seatings"'
+  claim: 'Let $L$ be the linear functional on the real polynomials with $L(x(x-1)\cdots(x-k+1)) = 1$ for all $k \ge 0$. Then $L(x^n)$ is the number of partitions of a set with $n$ elements for every $n \ge 0$, $L(x\,p(x-1)) = L(p)$ and $L(p) = \frac1e\sum_{j \ge 0}\frac{p(j)}{j!}$ for every real polynomial $p$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B06.lean
+    declaration: Arche.Lessons.Claims.P3082B06.seatings
+    scope: "There is exactly one linear L on real polynomials with value 1 on all falling factorials; for it L(x^n) is the number of set partitions of an n-element set, L(x p(x-1)) = L(p), and the series converges with L(p) equal to 1/e times its sum."
+- id: hats
+  place: 'Try hats'
+  claim: 'Let $M$ be the linear functional on the real polynomials with $M(x^n) = n!$ for all $n \ge 0$. Then $M((x-1)^n)$ is the number of permutations of $n$ things without a fixed point.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B07.lean
+    declaration: Arche.Lessons.Claims.P3082B07.hats
+    scope: "Full claim: for every linear M with M(X^n)=n! and every n, M((X-1)^n) is the number of permutations of Fin n without a fixed point."
+- id: finite-looks
+  place: 'Try finitelooks'
+  claim: 'Let $V$ be a vector space, $\Phi \in V^{**}$ and $f_1, \dots, f_n \in V^*$. There is a $v \in V$ with $f_i(v) = \Phi(f_i)$ for all $i$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B07.lean
+    declaration: Arche.Lessons.Claims.P3082B07.finite_looks
+    scope: "Full claim over an arbitrary field and vector space of any dimension."
+- id: endless-whole-lists
+  place: 'The law "Whole measurements of endless lists"'
+  claim: 'Let $f$ be a homomorphism from the group of all sequences $(a_0, a_1, \dots)$ of integers to the integers. There are $n \ge 0$ and integers $c_0, \dots, c_n$ with $f(a) = c_0a_0 + \dots + c_na_n$ for all $a$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B07.lean
+    declaration: Arche.Lessons.Claims.P3082B07.endless_whole_lists
+    scope: "Full claim (Specker): every additive map from all integer sequences to the integers is a finite integer combination of the entries."
+- id: prison
+  place: 'Try clones'
+  claim: 'Tokens stand on cells $(x,y)$ with $x, y \ge 0$, at most one on each. In a move a token at $(x,y)$ is replaced by one at $(x+1,y)$ and one at $(x,y+1)$, if these cells are empty. From the position with tokens at $(0,0), (1,0), (0,1)$ no finite sequence of moves leads to a position in which these three cells are empty.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B07.lean
+    declaration: Arche.Lessons.Claims.P3082B07.prison
+    scope: "Full claim: tokens are a finite set of cells of N x N, a move is as stated, and no sequence of moves from the three starting cells reaches a position with all three empty."
+- id: hole
+  place: 'Try hole'
+  claim: 'A board of $8 \times 8$ cells without the cell in row $r$ and column $c$, with $0 \le r, c \le 7$, can be covered with bars of three cells without overlapping exactly if $r, c \in \{2, 5\}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B07.lean
+    declaration: Arche.Lessons.Claims.P3082B07.hole
+    scope: "Full claim: for 0 <= r, c <= 7 the 8 x 8 board without cell (r,c) is a disjoint union of lying or standing three-cell bars exactly if r and c are in {2,5}."
+- id: ring-of-thermometers
+  place: 'Try polygon'
+  claim: 'Let $n \ge 3$ and let $g$ be a real polynomial in $x, y$ of degree less than $n$. The average of $g$ over the corners of a regular polygon with $n$ corners is the average of $g$ over its circumscribed circle.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B07.lean
+    declaration: Arche.Lessons.Claims.P3082B07.ring_of_thermometers
+    scope: "Full claim for n >= 3 and total degree below n, for every centre, radius and starting angle; the average over the circle is the integral over the angle divided by 2 pi."
+- id: no-fair-average
+  place: 'Try nomean'
+  claim: 'A linear functional $A$ on the real polynomials with $A(p(x+1)) = A(p(x))$ for all $p$ is $0$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B07.lean
+    declaration: Arche.Lessons.Claims.P3082B07.no_fair_average
+    scope: "Full claim for real polynomials."
+- id: numbers-on-a-circle
+  place: 'Try circle'
+  claim: 'Let $n \ge 3$ integers $a_1, \dots, a_n$ stand on a circle. A move adds $1$ to two neighbours. If $n$ is odd, all numbers can be made equal by finitely many moves. If $n$ is even, this is possible exactly if $a_1 - a_2 + a_3 - \dots - a_n = 0$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B07.lean
+    declaration: Arche.Lessons.Claims.P3082B07.numbers_on_a_circle
+    scope: "Full claim: places are Fin n taken cyclically and a move adds 1 to two neighbours; odd n always reaches equal numbers, even n exactly if the alternating sum is 0."
+- id: adding-equations
+  place: 'Try nosolution'
+  claim: 'A system of $m \ge 1$ linear equations over a field in $n \ge 1$ unknowns has no solution exactly if a linear combination of its equations is the equation $0 = 1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B07.lean
+    declaration: Arche.Lessons.Claims.P3082B07.adding_equations
+    scope: "Full claim over an arbitrary field with m, n >= 1."

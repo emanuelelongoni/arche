@@ -17,7 +17,7 @@ body: |-
 
   $$[H, K, L] \le [K, L, H]\,[L, H, K] .$$
 
-  Each of the three triple commutators lies in the product of the other two, since the statement may be applied to $(K, L, H)$ and to $(L, H, K)$ as well. This is the form of [[grp.nilpotent.three-subgroups-lemma]] for normal subgroups, proved at the end of its Proof A: the right side is a normal subgroup $N$ containing $[K, L, H]$ and $[L, H, K]$, and the lemma for the triple $(K, L, H)$ gives $[H, K, L] \le N$.
+  Each of the three triple commutators lies in the product of the other two, since the statement may be applied to $(K, L, H)$ and to $(L, H, K)$ as well. This is the form of [[grp.nilpotent.three-subgroups-lemma]] for normal subgroups, proved at the end of its Hall–Witt proof: the right side is a normal subgroup $N$ containing $[K, L, H]$ and $[L, H, K]$, and the lemma for the triple $(K, L, H)$ gives $[H, K, L] \le N$.
 
   *Test.* The normal subgroups of $S_4$ are $1, V_4, A_4, S_4$, with $[S_4, S_4] = [S_4, A_4] = A_4$, $[S_4, V_4] = [A_4, A_4] = [A_4, V_4] = V_4$ and $[V_4, V_4] = 1$. For $(H, K, L) = (S_4, S_4, A_4)$: $[H, K, L] = [A_4, A_4] = V_4$, $[K, L, H] = [A_4, S_4] = A_4$, $[L, H, K] = [A_4, S_4] = A_4$. So $V_4 \le A_4$, an inclusion that is strict; the two bracketings $[[H, K], L] = V_4$ and $[H, [K, L]] = A_4$ differ here too. The check script confirms the inclusion for all $64$ triples.
 
@@ -31,14 +31,14 @@ source:
 solves: x.grp.nilpotent.commutator-calculus.16
 techniques:
 - atom: tech.rotate-with-three-subgroups-lemma
-  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.search-the-small-groups-first]] in (b)
-    and (d); [[tech.rotate-with-three-subgroups-lemma]] in (c).'
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.search-the-small-groups-first]] in (b) and (d);
+    [[tech.rotate-with-three-subgroups-lemma]] in (c).'
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.search-the-small-groups-first]] in (b)
-    and (d); [[tech.rotate-with-three-subgroups-lemma]] in (c).'
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.search-the-small-groups-first]] in (b) and (d);
+    [[tech.rotate-with-three-subgroups-lemma]] in (c).'
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.search-the-small-groups-first]] in (b)
-    and (d); [[tech.rotate-with-three-subgroups-lemma]] in (c).'
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.search-the-small-groups-first]] in (b) and (d);
+    [[tech.rotate-with-three-subgroups-lemma]] in (c).'
 references:
 - grp.nilpotent.commutator-of-normal-products
 - grp.nilpotent.commutator-subgroup-basics
@@ -52,10 +52,16 @@ references:
 - tech.tabulate-and-guess
 annotations:
   technique_note:
-  - '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.search-the-small-groups-first]] in (b) and (d);
-    [[tech.rotate-with-three-subgroups-lemma]] in (c).'
+  - '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.search-the-small-groups-first]] in (b) and (d); [[tech.rotate-with-three-subgroups-lemma]]
+    in (c).'
   related_uses:
-  - The inclusion in (c) stands to the operation $[H, K]$ on normal subgroups as the Jacobi identity stands
-    to a Lie bracket; for elements the corresponding statement is [[grp.nilpotent.hall-witt]]. The lattice
-    of normal subgroups with this operation is where the proofs of [[grp.nilpotent.commutators-of-series-terms]]
-    and [[grp.nilpotent.lower-against-upper]] take place.
+  - The inclusion in (c) stands to the operation $[H, K]$ on normal subgroups as the Jacobi identity stands to a
+    Lie bracket; for elements the corresponding statement is [[grp.nilpotent.hall-witt]]. The lattice of normal
+    subgroups with this operation is where the proofs of [[grp.nilpotent.commutators-of-series-terms]] and [[grp.nilpotent.lower-against-upper]]
+    take place.
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B21.lean
+  declaration: Arche.Lessons.Sol.L6.B21.ex16
+  scope: The six subgroups of S3, the rule for [H,K], the counts 15, 21 and 50, the normal triple, the inclusion
+    of (c) for all normal subgroups of every group, the normal subgroups of S4 with their commutator table and the
+    test triple, and the counterexample of (d). The closing remarks on what else a reader might find are left out.

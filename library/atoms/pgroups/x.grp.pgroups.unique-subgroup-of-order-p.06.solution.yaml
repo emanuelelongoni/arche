@@ -13,7 +13,7 @@ body: |-
 
   *Marking.* Any five different groups from this list are a correct answer to (b). In fact these five are all the groups of order $16$ with exactly three involutions; that needs the list of the $14$ groups of order $16$ ([[grp.classification.eg-order-16-families]]), which this lesson does not prove, and it is not part of the exercise.
 
-  (c) Let $G$ be a $2$-group with exactly three involutions. Its centre contains an involution $u$ ([[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]]). Let $v$ be another involution. Then $uv = vu$, so $(uv)^2 = u^2 v^2 = e$, and $uv \ne e$, $uv \ne u$, $uv \ne v$. So $uv$ is the third involution, and $V = \lbrace e, u, v, uv \rbrace$ is closed under multiplication: a Klein subgroup. It is the set of all solutions of $g^2 = e$ in $G$, and conjugation carries a solution to a solution, so $V$ is normal.
+  (c) Let $G$ be a finite $2$-group with exactly three involutions. Its centre contains an involution $u$ ([[grp.pgroups.centre-nontrivial]], [[grp.actions.cauchy]]). Let $v$ be another involution. Then $uv = vu$, so $(uv)^2 = u^2 v^2 = e$, and $uv \ne e$, $uv \ne u$, $uv \ne v$. So $uv$ is the third involution, and $V = \lbrace e, u, v, uv \rbrace$ is closed under multiplication: a Klein subgroup. It is the set of all solutions of $g^2 = e$ in $G$, and conjugation carries a solution to a solution, so $V$ is normal.
 source:
   path: lessons/groups/pgroups/12-unique-subgroup-of-order-p.md
   first: 606
@@ -21,9 +21,8 @@ source:
 solves: x.grp.pgroups.unique-subgroup-of-order-p.06
 techniques:
 - atom: tech.distinguish-by-an-invariant
-  citation: '[[tech.distinguish-by-an-invariant]] in (b): commutativity, the largest order of an element
-    and the number of squares tell the five groups apart. Part (a) applies the main theorem; part (c)
-    is a direct computation.'
+  citation: '[[tech.distinguish-by-an-invariant]] in (b): commutativity, the largest order of an element and the
+    number of squares tell the five groups apart. Part (a) applies the main theorem; part (c) is a direct computation.'
 references:
 - grp.actions.cauchy
 - grp.pgroups.centre-nontrivial
@@ -36,9 +35,14 @@ references:
 - tech.distinguish-by-an-invariant
 annotations:
   technique_note:
-  - '[[tech.distinguish-by-an-invariant]] in (b): commutativity, the largest order of an element and the
-    number of squares tell the five groups apart. Part (a) applies the main theorem; part (c) is a direct
-    computation.'
+  - '[[tech.distinguish-by-an-invariant]] in (b): commutativity, the largest order of an element and the number
+    of squares tell the five groups apart. Part (a) applies the main theorem; part (c) is a direct computation.'
   related_uses:
   - '[[grp.pgroups.order-16-invariants]]; [[grp.pgroups.false-unique-involution-q8-or-cyclic]]; [[grp.pgroups.false-modular-distinguished-by-order-statistics]],
     where $M_{16}$ and $C_8 \times C_2$ cannot be told apart by element orders.'
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B91.lean
+  declaration: Arche.Lessons.Sol.L6.B91.uniqueSubgroupSix
+  scope: Parts (a), (b) and (c), with which of the five groups are abelian and with the element orders, squares
+    and intersection used to tell them apart, and (c) for every 2-group, finite or not. The marking remark that
+    these five are all the groups of order 16 with three involutions is left out.

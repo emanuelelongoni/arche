@@ -23,8 +23,14 @@ references:
 - grp.zoo.cn-generators
 annotations:
   technique_note:
-  - None from the registry. The solution translates generation in $\mathbb{Z}/n$ into greatest common
-    divisors and assigns one prime to each element left out.
+  - None from the registry. The solution translates generation in $\mathbb{Z}/n$ into greatest common divisors and
+    assigns one prime to each element left out.
   related_uses:
   - The second false statement above, whose witness $C_6$ is the case of two elements; [[grp.pgroups.false-minimal-generating-sets-same-size]];
     [[grp.zoo.cn-generators]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B57.lean
+  declaration: Arche.Lessons.Sol.L8.B57.smallest_cyclic_three_generators
+  scope: Z/30 is cyclic and {6,10,15} generates it while no proper subset does, every finite cyclic group with a
+    three-element generating set of this kind has order at least 30, and residues generate Z/n exactly when their
+    gcd with n is 1. The remark that an infinite cyclic group cannot be the smallest is not restated.

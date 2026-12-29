@@ -11,7 +11,7 @@ body: |-
 
   (b) The subgroups of $\mathbb{Z}$ are the $n\mathbb{Z}$ with $n \ge 0$ ([[grp.foundations.subgroups-of-cyclic]]), and $n\mathbb{Z}$ is proper unless $n = 1$. For a prime $p$, $p\mathbb{Z}$ is maximal, since a subgroup $d\mathbb{Z}$ containing it has $d$ dividing $p$. Now $0\mathbb{Z} = \lbrace 0 \rbrace \le 2\mathbb{Z}$, and for $n \ge 2$ any prime $p$ dividing $n$ gives $n\mathbb{Z} \le p\mathbb{Z}$.
 
-  (c) $\lbrace 0 \rbrace$ is proper, and $\mathbb{Q}$ has no maximal subgroup at all: a maximal $M$ would make $\mathbb{Q}/M$ cyclic of some prime order $p$, but every element of $\mathbb{Q}$ is $p$ times an element of $\mathbb{Q}$, so $\mathbb{Q}/M$ would be trivial. The details are in the third false statement above.
+  (c) $\lbrace 0 \rbrace$ is proper, and $\mathbb{Q}$ has no maximal subgroup at all: a maximal $M$ would make $\mathbb{Q}/M$ cyclic of some prime order $p$, but every element of $\mathbb{Q}$ is $p$ times an element of $\mathbb{Q}$, so $\mathbb{Q}/M$ would be trivial. The details are in [[tech.choose-an-extremal-object.false-every-group-has-a-maximal-subgroup.witness]].
 source:
   path: lessons/techniques/choose-an-extremal-object.md
   first: 250
@@ -19,22 +19,28 @@ source:
 solves: x.tech.choose-an-extremal-object.02
 techniques:
 - atom: tech.choose-an-extremal-object
-  citation: '[[tech.choose-an-extremal-object]] in (a). Parts (b) and (c) use none from the registry:
-    (b) lists the subgroups of $\mathbb{Z}$, and (c) argues directly that $\mathbb{Q}/M$ would be cyclic
-    of prime order and yet every element of it would be divisible by that prime. The test against an infinite
-    group is made by the exercise, which names $\mathbb{Q}$, not by the solution.'
+  citation: '[[tech.choose-an-extremal-object]] in (a). Parts (b) and (c) use none from the registry: (b) lists
+    the subgroups of $\mathbb{Z}$, and (c) argues directly that $\mathbb{Q}/M$ would be cyclic of prime order and
+    yet every element of it would be divisible by that prime. The test against an infinite group is made by the
+    exercise, which names $\mathbb{Q}$, not by the solution.'
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.order.eg-maximal-subgroups-of-z
 - grp.order.false-every-group-has-maximal-subgroup
 - grp.order.maximal-subgroup-exists
 - tech.choose-an-extremal-object
+- tech.choose-an-extremal-object.false-every-group-has-a-maximal-subgroup.witness
 annotations:
   technique_note:
-  - '[[tech.choose-an-extremal-object]] in (a). Parts (b) and (c) use none from the registry: (b) lists
-    the subgroups of $\mathbb{Z}$, and (c) argues directly that $\mathbb{Q}/M$ would be cyclic of prime
-    order and yet every element of it would be divisible by that prime. The test against an infinite group
-    is made by the exercise, which names $\mathbb{Q}$, not by the solution.'
+  - '[[tech.choose-an-extremal-object]] in (a). Parts (b) and (c) use none from the registry: (b) lists the subgroups
+    of $\mathbb{Z}$, and (c) argues directly that $\mathbb{Q}/M$ would be cyclic of prime order and yet every element
+    of it would be divisible by that prime. The test against an infinite group is made by the exercise, which names
+    $\mathbb{Q}$, not by the solution.'
   related_uses:
   - '[[grp.order.maximal-subgroup-exists]], the finitely generated case; [[grp.order.false-every-group-has-maximal-subgroup]];
     [[grp.order.eg-maximal-subgroups-of-z]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B56.lean
+  declaration: Arche.Lessons.Sol.L8.B56.maximal_subgroups
+  scope: All three verdicts for every finite group, the integers and the rationals, with the largest-order choice
+    in (a), the listing of subgroups of Z as nZ, maximality of pZ, and that Q has no maximal subgroup.

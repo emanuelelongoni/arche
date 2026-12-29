@@ -26,14 +26,14 @@ source:
 solves: x.grp.actions.n-factorial.13
 techniques:
 - atom: tech.act-on-itself-by-translation
-  citation: '[[tech.pair-off-with-an-involution]] in (a). [[tech.act-on-itself-by-translation]] in (b).
-    [[tech.show-normal-as-a-kernel]] in (c).'
+  citation: '[[tech.pair-off-with-an-involution]] in (a). [[tech.act-on-itself-by-translation]] in (b). [[tech.show-normal-as-a-kernel]]
+    in (c).'
 - atom: tech.pair-off-with-an-involution
-  citation: '[[tech.pair-off-with-an-involution]] in (a). [[tech.act-on-itself-by-translation]] in (b).
-    [[tech.show-normal-as-a-kernel]] in (c).'
+  citation: '[[tech.pair-off-with-an-involution]] in (a). [[tech.act-on-itself-by-translation]] in (b). [[tech.show-normal-as-a-kernel]]
+    in (c).'
 - atom: tech.show-normal-as-a-kernel
-  citation: '[[tech.pair-off-with-an-involution]] in (a). [[tech.act-on-itself-by-translation]] in (b).
-    [[tech.show-normal-as-a-kernel]] in (c).'
+  citation: '[[tech.pair-off-with-an-involution]] in (a). [[tech.act-on-itself-by-translation]] in (b). [[tech.show-normal-as-a-kernel]]
+    in (c).'
 references:
 - grp.actions.cauchy
 - grp.actions.false-smallest-prime-index-exists
@@ -51,6 +51,14 @@ annotations:
   - '[[tech.pair-off-with-an-involution]] in (a). [[tech.act-on-itself-by-translation]] in (b). [[tech.show-normal-as-a-kernel]]
     in (c).'
   related_uses:
-  - The element of order $2$ in (a) is the case $p = 2$ of [[grp.actions.cauchy]]. Groups of order $2m$
-    with $m$ odd are among the first orders cleared in [[grp.sylow.no-simple-below-60]], and the same
-    argument applies to orders $2m$ up to $200$ in [[grp.classification.simple-up-to-200]].
+  - The element of order $2$ in (a) is the case $p = 2$ of [[grp.actions.cauchy]]. Groups of order $2m$ with $m$
+    odd are among the first orders cleared in [[grp.sylow.no-simple-below-60]], and the same argument applies to
+    orders $2m$ up to $200$ in [[grp.classification.simple-up-to-200]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B11.lean
+  declaration: Arche.Lessons.Sol.L3.B11.translationParity
+  scope: Parts (a) to (c) for every finite group of order 2m with m odd, the general sign of a translation, and
+    part (d) for every group of order 12 with all the named examples, the dicyclic group being the quaternion group
+    of order 12 in Mathlib. The closing remark that a simple group of order above 2 acts by even permutations on
+    the cosets of any subgroup is not restated; only its consequence that a simple group of order 2m has order 2
+    is proved.

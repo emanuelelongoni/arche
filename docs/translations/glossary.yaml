@@ -1,0 +1,281 @@
+# Words for the translations, read by tools/translations.py. How it is used: docs/translations/README.md
+#
+# find    the English word as a regular expression
+# use     the word to use
+# accept  the forms that the check takes for it (the stem, broken plurals); without it, the word itself
+# source  where the word was also found: the title of the article in that language's Wikipedia, or the mathematics
+#         glossaries of the State of New York (https://steinhardt.nyu.edu/metrocenter/language-rbern/education/glossaries-ells-mlls-accommodations).
+#         "none" means that the word was chosen by the translator, Claude Opus 5.6, and that a mathematician who teaches in
+#         the language has to confirm it. No word has been confirmed by such a reader yet.
+operators: {}
+terms:
+- en: theorem
+  find: 'theorems?'
+  it: {use: 'teorema', accept: 'teorem', source: Wikipedia and New York}
+  ar: {use: 'مبرهنة', accept: 'مبرهن', source: Wikipedia and New York}
+  sw: {use: 'nadharia', source: none}
+- en: proof
+  find: 'proofs?(?! by)'
+  it: {use: 'dimostrazione', accept: 'dimostra', source: Wikipedia and New York}
+  ar: {use: 'برهان', accept: 'برهان|براهين|برهن|إثبات', source: Wikipedia and New York}
+  sw: {use: 'uthibitisho', accept: 'thibiti', source: Wikipedia and New York}
+- en: conjecture
+  find: 'conjectures?'
+  it: {use: 'congettura', accept: 'congettur', source: Wikipedia and New York}
+  ar: {use: 'حدسية', accept: 'حدسي', source: Wikipedia and New York}
+  sw: {use: 'kisio', accept: 'kisi', source: New York}
+- en: definition
+  find: 'definitions?'
+  it: {use: 'definizione', accept: 'defini', source: Wikipedia and New York}
+  ar: {use: 'تعريف', source: Wikipedia and New York}
+  sw: {use: 'fasili', source: New York}
+- en: counterexample
+  find: 'counterexamples?'
+  it: {use: 'controesempio', accept: 'controesemp', source: Wikipedia and New York}
+  ar: {use: 'مثال مضاد', accept: 'مضاد', source: New York}
+  sw: {use: 'mfano kinzani', accept: 'kinzani', source: New York}
+- en: prime number
+  find: 'primes?(?! ideal)'
+  it: {use: 'numero primo', accept: 'prim[oi]', source: Wikipedia and New York}
+  ar: {use: 'عدد أولي', accept: 'أولي', source: Wikipedia and New York}
+  sw: {use: 'namba tasa', accept: 'tasa', source: Wikipedia and New York}
+- en: divisor
+  find: 'divisors?'
+  it: {use: 'divisore', accept: 'divisor', source: Wikipedia and New York}
+  ar: {use: 'قاسم', accept: 'قاسم|قواسم', source: Wikipedia and New York}
+  sw: {use: 'kigawo', accept: 'gawo', source: none}
+- en: multiple
+  find: 'multiples?'
+  it: {use: 'multiplo', accept: 'multipl', source: New York}
+  ar: {use: 'مضاعف', source: New York}
+  sw: {use: 'kigawe', accept: 'gawe', source: New York}
+- en: remainder
+  find: 'remainders?'
+  it: {use: 'resto', accept: 'rest[oi]', source: Wikipedia and New York}
+  ar: {use: 'باق', accept: 'باق|بواق', source: Wikipedia}
+  sw: {use: 'baki', source: New York}
+- en: even (number)
+  find: '(?:is|are|an|both) even(?! if)'
+  it: {use: 'pari', source: Wikipedia and New York}
+  ar: {use: 'زوجي', source: Wikipedia and New York}
+  sw: {use: 'shufwa', source: Wikipedia and New York}
+- en: odd (number)
+  find: 'odd(?! in)'
+  it: {use: 'dispari', source: Wikipedia and New York}
+  ar: {use: 'فردي', source: Wikipedia and New York}
+  sw: {use: 'witiri', source: Wikipedia and New York}
+- en: sum
+  find: '(?<!small )(?<!any )sums?'
+  it: {use: 'somma', accept: 'somm', source: New York}
+  ar: {use: 'مجموع', accept: 'مجموع|مجاميع', source: New York}
+  sw: {use: 'jumla', source: Wikipedia and New York}
+- en: product
+  find: 'products?'
+  it: {use: 'prodotto', accept: 'prodott', source: New York}
+  ar: {use: 'جداء', accept: 'جدا[ءؤئ]', source: none}
+  sw: {use: 'zao', accept: '\bzao|mazao|zidish', source: New York}
+- en: fraction
+  find: 'fractions?'
+  it: {use: 'frazione', accept: 'frazion', source: Wikipedia and New York}
+  ar: {use: 'كسر', accept: 'كسر|كسور', source: Wikipedia and New York}
+  sw: {use: 'sehemu', source: New York}
+- en: equation
+  find: 'equations?'
+  it: {use: 'equazione', accept: 'equazion', source: Wikipedia and New York}
+  ar: {use: 'معادلة', accept: 'معادل', source: Wikipedia and New York}
+  sw: {use: 'mlinganyo', accept: 'linganyo', source: Wikipedia and New York}
+- en: polynomial
+  find: 'polynomials?'
+  it: {use: 'polinomio', accept: 'polinomi', source: Wikipedia and New York}
+  ar: {use: 'متعددة حدود', accept: 'متعدد|حدود', source: Wikipedia and New York}
+  sw: {use: 'polinomia', source: none}
+- en: degree (of a polynomial)
+  find: 'degrees? of (?:the )?(?:polynomial|\w{1,2}\b)'
+  it: {use: 'grado', accept: 'grad[oi]', source: New York}
+  ar: {use: 'درجة', accept: 'درج', source: Wikipedia and New York}
+  sw: {use: 'digrii', source: New York}
+- en: coefficient
+  find: 'coefficients?'
+  it: {use: 'coefficiente', accept: 'coefficient', source: Wikipedia and New York}
+  ar: {use: 'معامل', source: Wikipedia and New York}
+  sw: {use: 'kizidishi', accept: 'zidishi', source: New York}
+- en: function
+  find: 'functions?'
+  it: {use: 'funzione', accept: 'funzion', source: Wikipedia and New York}
+  ar: {use: 'دالة', accept: 'دال|دوال', source: Wikipedia and New York}
+  sw: {use: 'kitendakazi', accept: 'tendakazi', source: none}
+- en: continuous
+  find: 'continuous'
+  it: {use: 'continuo', accept: 'continu', source: Wikipedia}
+  ar: {use: 'مستمر', source: Wikipedia}
+  sw: {use: 'endelevu', source: none}
+- en: connected
+  find: 'connected'
+  it: {use: 'connesso', accept: 'conness', source: Wikipedia}
+  ar: {use: 'مترابط', source: none}
+  sw: {use: '-unganika', accept: 'ungan', source: none}
+- en: interval
+  find: 'intervals?'
+  it: {use: 'intervallo', accept: 'intervall', source: New York}
+  ar: {use: 'فترة', accept: 'فتر', source: New York}
+  sw: {use: 'kipindi', accept: 'pindi', source: none}
+- en: set
+  find: 'sets?(?= of)'
+  it: {use: 'insieme', accept: 'insiem', source: Wikipedia and New York}
+  ar: {use: 'مجموعة', accept: 'مجموع', source: Wikipedia and New York}
+  sw: {use: 'seti', source: New York}
+- en: ring
+  find: 'rings?'
+  it: {use: 'anello', accept: 'anell', source: Wikipedia}
+  ar: {use: 'حلقة', accept: 'حلق', source: Wikipedia}
+  sw: {use: 'ringi', source: none}
+- en: integral domain
+  find: '(?:integral )?domains?'
+  it: {use: 'dominio d''integrità', accept: 'domin', source: Wikipedia}
+  ar: {use: 'مجال تكاملي', accept: 'مجال', source: Wikipedia}
+  sw: {use: 'kikoa kamili', accept: 'koa kamili', source: none}
+- en: unit (of a ring)
+  find: '(?<!of )(?:a|two|the|its|are|non-?)\s?units?'
+  it: {use: 'elemento invertibile', accept: 'invertibil', source: none}
+  ar: {use: 'عنصر قابل للعكس', accept: 'للعكس', source: none}
+  sw: {use: 'elementi yenye kinyume', accept: 'kinyume', source: none}
+- en: irreducible
+  find: 'irreducible'
+  it: {use: 'irriducibile', accept: 'irriducibil', source: Wikipedia}
+  ar: {use: 'غير قابل للاختزال', accept: 'للاختزال', source: Wikipedia}
+  sw: {use: '-siotenganika', accept: 'tenganik', source: none}
+- en: idempotent
+  find: 'idempotents?'
+  it: {use: 'idempotente', accept: 'idempotent', source: none}
+  ar: {use: 'متساوي القوى', accept: 'متساوي', source: none}
+  sw: {use: 'idempotenti', source: none}
+- en: Chinese remainder theorem
+  find: 'Chinese remainder theorem'
+  it: {use: 'teorema cinese del resto', accept: 'cinese', source: Wikipedia}
+  ar: {use: 'مبرهنة الباقي الصينية', accept: 'الصيني', source: Wikipedia}
+  sw: {use: 'nadharia ya Kichina ya mabaki', accept: 'Kichina', source: none}
+- en: matrix
+  find: 'matri(?:x|ces)'
+  it: {use: 'matrice', accept: 'matric', source: Wikipedia}
+  ar: {use: 'مصفوفة', accept: 'مصفوف', source: Wikipedia}
+  sw: {use: 'matriksi', source: none}
+- en: row
+  find: '(?<!in a )rows?(?! of \w* ?numbers)'
+  it: {use: 'riga', accept: 'rig[ah]|fil[ae]', source: none}
+  ar: {use: 'صف', source: none}
+  sw: {use: 'safumlalo', accept: 'safu', source: none}
+- en: column
+  find: 'columns?'
+  it: {use: 'colonna', accept: 'colonn', source: New York}
+  ar: {use: 'عمود', accept: 'عمود|أعمدة', source: New York}
+  sw: {use: 'safuwima', source: none}
+- en: vector
+  find: 'vectors?'
+  it: {use: 'vettore', accept: 'vettor', source: New York}
+  ar: {use: 'متجه', source: New York}
+  sw: {use: 'vekta', source: none}
+- en: basis
+  find: 'bas(?:is|es)'
+  it: {use: 'base', accept: 'bas[ei]', source: Wikipedia and New York}
+  ar: {use: 'أساس', accept: 'أساس|أسس|قاعد', source: none}
+  sw: {use: 'msingi', accept: 'singi', source: none}
+- en: orthonormal
+  find: 'orthonormal'
+  it: {use: 'ortonormale', accept: 'ortonormal', source: Wikipedia}
+  ar: {use: 'متعامد منظم', accept: 'متعامد', source: Wikipedia}
+  sw: {use: 'othonomali', source: none}
+- en: dimension
+  find: 'dimensions?'
+  it: {use: 'dimensione', accept: 'dimension', source: Wikipedia and New York}
+  ar: {use: 'بعد', accept: 'بعد|أبعاد', source: Wikipedia and New York}
+  sw: {use: 'kipimo', accept: 'pimo', source: New York}
+- en: rank
+  find: 'ranks?'
+  it: {use: 'rango', accept: 'rang', source: Wikipedia and New York}
+  ar: {use: 'رتبة', accept: 'رتب', source: Wikipedia and New York}
+  sw: {use: 'ranki', source: none}
+- en: kernel
+  find: 'kernels?'
+  it: {use: 'nucleo', accept: 'nucle', source: none}
+  ar: {use: 'نواة', accept: 'نوا', source: Wikipedia}
+  sw: {use: 'kiini', source: none}
+- en: norm
+  find: 'norms?'
+  it: {use: 'norma', accept: 'norm', source: Wikipedia}
+  ar: {use: 'معيار', source: Wikipedia}
+  sw: {use: 'normu', source: none}
+- en: determinant
+  find: 'determinants?'
+  it: {use: 'determinante', accept: 'determinant', source: Wikipedia}
+  ar: {use: 'محدد', source: Wikipedia}
+  sw: {use: 'determinanti', source: none}
+- en: trace (of a matrix)
+  find: 'trace(?! of the splitting)'
+  it: {use: 'traccia', accept: 'tracc', source: Wikipedia}
+  ar: {use: 'أثر', source: Wikipedia}
+  sw: {use: 'tresi', source: none}
+- en: transpose
+  find: 'transposed?'
+  it: {use: 'trasposta', accept: 'traspost', source: Wikipedia}
+  ar: {use: 'منقول', source: Wikipedia}
+  sw: {use: 'transposi', source: none}
+- en: singular value
+  find: 'singular values?'
+  it: {use: 'valore singolare', accept: 'singolar', source: Wikipedia}
+  ar: {use: 'قيمة منفردة', accept: 'منفرد', source: Wikipedia}
+  sw: {use: 'thamani singula', accept: 'singula', source: none}
+- en: identity matrix
+  find: 'identity matrix'
+  it: {use: 'matrice identità', accept: 'identit', source: Wikipedia}
+  ar: {use: 'مصفوفة الوحدة', accept: 'الوحد', source: Wikipedia}
+  sw: {use: 'matriksi ya utambulisho', accept: 'utambulisho', source: none}
+- en: vertex
+  find: 'vert(?:ex|ices)'
+  it: {use: 'vertice', accept: 'vertic', source: Wikipedia and New York}
+  ar: {use: 'رأس', accept: 'رأس|رؤوس', source: Wikipedia and New York}
+  sw: {use: 'kipeo', accept: 'peo\b|pembe', source: New York}
+- en: edge
+  find: 'edges?'
+  it: {use: 'spigolo', accept: 'spigol|lat[oi]|bord', source: none}
+  ar: {use: 'حرف', accept: 'حرف|حروف|أحرف|حواف|حافة|ضلع|أضلاع', source: New York}
+  sw: {use: 'ukingo', accept: 'kingo', source: New York}
+- en: face (of a solid)
+  find: 'faces?'
+  it: {use: 'faccia', accept: 'facc', source: New York}
+  ar: {use: 'وجه', accept: 'وجه|أوجه|وجوه', source: New York}
+  sw: {use: 'uso', accept: '\buso|nyuso', source: New York}
+- en: angle
+  find: 'angles?'
+  it: {use: 'angolo', accept: 'angol', source: Wikipedia and New York}
+  ar: {use: 'زاوية', accept: 'زاوي|زوايا', source: Wikipedia and New York}
+  sw: {use: 'pembe', source: Wikipedia and New York}
+- en: right angle
+  find: 'right angles?'
+  it: {use: 'angolo retto', accept: 'rett', source: Wikipedia and New York}
+  ar: {use: 'زاوية قائمة', accept: 'قائم', source: Wikipedia and New York}
+  sw: {use: 'pembemraba', source: Wikipedia and New York}
+- en: polygon
+  find: 'polygons?'
+  it: {use: 'poligono', accept: 'poligon', source: Wikipedia and New York}
+  ar: {use: 'مضلع', source: Wikipedia and New York}
+  sw: {use: 'pembenyingi', accept: 'pembe', source: Wikipedia and New York}
+- en: solid
+  find: 'solids?'
+  it: {use: 'solido', accept: 'solid', source: New York}
+  ar: {use: 'مجسم', source: New York}
+  sw: {use: 'gimba', source: none}
+- en: probability
+  find: 'probabilit(?:y|ies)'
+  it: {use: 'probabilità', accept: 'probabilit', source: Wikipedia and New York}
+  ar: {use: 'احتمال', source: Wikipedia and New York}
+  sw: {use: 'uwezekano', accept: 'wezekan', source: New York}
+- en: natural number
+  find: 'natural numbers?'
+  it: {use: 'numero naturale', accept: 'natural', source: Wikipedia}
+  ar: {use: 'عدد طبيعي', accept: 'طبيعي', source: Wikipedia}
+  sw: {use: 'namba asilia', accept: 'asilia', source: Wikipedia}
+- en: integer
+  find: 'integers?'
+  it: {use: 'numero intero', accept: 'inter[oi]', source: Wikipedia and New York}
+  ar: {use: 'عدد صحيح', accept: 'صحيح', source: Wikipedia and New York}
+  sw: {use: 'namba kamili', accept: 'kamili|nzima', source: Wikipedia and New York}

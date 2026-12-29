@@ -20,3 +20,10 @@ relations:
   target: grp.solvable.derived-subgroup
   reason: The inductive step is that H' lies in N whenever N is normal in H with H/N abelian, which is
     the description of the derived subgroup as the smallest normal subgroup with abelian quotient.
+requires:
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The theorem compares this series with others.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The factors of the other series are abelian quotients.

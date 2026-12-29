@@ -11,7 +11,7 @@ body: |-
 
   For $k = n$, (a) reads $\binom{N}{p^n} = mQ$. By (b), $A \equiv (-1)^{p^n - 1} B \pmod p$, so $QB \equiv (-1)^{p^n - 1} B$, and since $B$ is invertible modulo $p$, $Q \equiv (-1)^{p^n - 1} \pmod p$. If $p$ is odd, $p^n - 1$ is even and $Q \equiv 1$; if $p = 2$, then $-1 \equiv 1 \pmod 2$. Either way $Q \equiv 1$ and $\binom{N}{p^n} \equiv m \pmod p$. (For $n = 0$ the product is empty and $Q = 1$.) $\blacksquare$
 
-  This is a third proof of the case $k = n$ of [[grp.sylow.binomial-congruence]] when $p \nmid m$, by pure arithmetic, and a proof of the exact power $p^{n-k}$, which Proof A of the subgroups of prime power order needs.
+  This is a third proof of the case $k = n$ of [[grp.sylow.binomial-congruence]] when $p \nmid m$, by pure arithmetic, and a proof of the exact power $p^{n-k}$, which the subset-counting proof of the subgroups of prime power order needs.
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 806
@@ -24,9 +24,14 @@ references:
 - grp.sylow.binomial-congruence.proof-count-in-a-cyclic-group
 annotations:
   technique_note:
-  - None from the registry. The move is to pair each factor $N - i$ of the numerator with the factor $i$
-    of the denominator that has the same power of $p$.
+  - None from the registry. The move is to pair each factor $N - i$ of the numerator with the factor $i$ of the
+    denominator that has the same power of $p$.
   related_uses:
-  - '[[grp.sylow.binomial-congruence.proof-count-in-a-cyclic-group]] reaches the same exact power by counting
-    orbits; [[grp.actions.lucas-congruence]] is the classical congruence of which the case $k = n$ is
-    an iterate.'
+  - '[[grp.sylow.binomial-congruence.proof-count-in-a-cyclic-group]] reaches the same exact power by counting orbits;
+    [[grp.actions.lucas-congruence]] is the classical congruence of which the case $k = n$ is an iterate.'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/C4.lean
+  declaration: Arche.Lessons.Sol.L5.C4.ex17
+  scope: Parts (a) to (c) for all p, n, m, k as stated, with the product taken in the rationals and v written as
+    the multiplicity of p, and also that the binomial coefficient Q is prime to p and is 1 modulo p for k = n. The
+    remarks placing this among other proofs are left out.

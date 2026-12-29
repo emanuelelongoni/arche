@@ -19,13 +19,11 @@ source:
 solves: x.grp.order.chains-and-antichains.11
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]] in (c): $S_3$, $D_4$, $Q_8$ and $A_4$ have maximal
-    subgroups of at most two orders, and $S_4$ is the next to try. [[tech.test-against-infinite-groups]]
-    in (a).'
+  citation: '[[tech.search-the-small-groups-first]] in (c): $S_3$, $D_4$, $Q_8$ and $A_4$ have maximal subgroups
+    of at most two orders, and $S_4$ is the next to try. [[tech.test-against-infinite-groups]] in (a).'
 - atom: tech.test-against-infinite-groups
-  citation: '[[tech.search-the-small-groups-first]] in (c): $S_3$, $D_4$, $Q_8$ and $A_4$ have maximal
-    subgroups of at most two orders, and $S_4$ is the next to try. [[tech.test-against-infinite-groups]]
-    in (a).'
+  citation: '[[tech.search-the-small-groups-first]] in (c): $S_3$, $D_4$, $Q_8$ and $A_4$ have maximal subgroups
+    of at most two orders, and $S_4$ is the next to try. [[tech.test-against-infinite-groups]] in (a).'
 references:
 - grp.order.acc-iff-maximal-condition
 - grp.order.false-both-conditions-finite-height
@@ -35,8 +33,14 @@ references:
 - tech.test-against-infinite-groups
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]] in (c): $S_3$, $D_4$, $Q_8$ and $A_4$ have maximal subgroups
-    of at most two orders, and $S_4$ is the next to try. [[tech.test-against-infinite-groups]] in (a).'
+  - '[[tech.search-the-small-groups-first]] in (c): $S_3$, $D_4$, $Q_8$ and $A_4$ have maximal subgroups of at most
+    two orders, and $S_4$ is the next to try. [[tech.test-against-infinite-groups]] in (a).'
   related_uses:
   - The Prüfer group in (a) is also used in [[grp.zoo.false-every-nontrivial-group-has-a-maximal-subgroup.witness]].
     For the distinction between the chain conditions and bounded length, see [[grp.order.false-both-conditions-finite-height]].
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B12.lean
+  declaration: Arche.Lessons.Sol.L2.B12.ex11
+  scope: All four parts, with the Prüfer 2-group (its chain condition, its proper subgroups), a discrete infinite
+    poset, the list of exactly eight maximal subgroups of S4 with their orders 6, 8 and 12 and that A4 is the only
+    subgroup of order 12, and no poset with both chain conditions has an infinite chain.

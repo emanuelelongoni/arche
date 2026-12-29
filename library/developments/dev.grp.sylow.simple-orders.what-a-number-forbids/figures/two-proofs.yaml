@@ -1,0 +1,30 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs that no group with 30 elements is simple, drawn as two stems on one ground. The left one counts the elements of order 5 and of order 3, which would be more than 30. The right one multiplies by an element of order 2, which is an odd permutation of the 30 elements. Both stand on the meaning of the word simple: there is no normal subgroup other than the trivial one and the whole group.
+caption: 'On the left the word *simple* forbids a single Sylow subgroup, on the right a subgroup of index $2$. The right proof works for every number that is twice an odd one, from $6$ on.'
+height: {wide: 472, narrow: 512}
+ground: {wide: 330, narrow: 350}
+rooms:
+  goal:
+    text: 'No group with $30$<br>elements is simple'
+    wide: [50, 52, 50, 84]
+    narrow: [50, 52, 84, 88]
+    tone: goal
+  left:
+    text: '**Too many to fit**<br>$24$ elements of<br>order $5$ and $20$<br>of order $3$'
+    wide: [24, 224, 36, 132]
+    narrow: [23, 235, 43, 150]
+  right:
+    text: '**Odd and even**<br>an element of<br>order $2$ makes<br>$15$ exchanges'
+    wide: [76, 224, 36, 132]
+    narrow: [77, 235, 43, 150]
+  ground:
+    text: 'A simple group has no normal<br>subgroup other than $\lbrace e \rbrace$ and itself'
+    wide: [50, 402, 56, 92]
+    narrow: [50, 432, 86, 112]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]

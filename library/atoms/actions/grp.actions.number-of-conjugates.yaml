@@ -17,7 +17,7 @@ body: |-
 
   *What the index measures*
 
-  The index of the normaliser measures how far $H$ is from being normal: it is $1$ for a normal subgroup and as large as $[G:H]$ for a subgroup that is its own normaliser.
+  The index of the normaliser measures how far $H$ is from being normal: it is $1$ exactly for a normal subgroup, and if $[G:H]$ is finite, it is as large as $[G:H]$ exactly for a subgroup that is its own normaliser.
 source:
   path: lessons/groups/actions/07-subgroups-and-subsets.md
   first: 156
@@ -30,14 +30,13 @@ relations:
     a is the centraliser and the class of a has [G:C_G(a)] elements, which the class equation adds up;
     on subgroups the stabiliser of H is the normaliser and H has [G:N_G(H)] conjugates.
 title: The number of conjugates of a subgroup
-gist: A subgroup has as many conjugates as its normaliser has cosets, so their number divides the index
-  of the subgroup.
+gist: A subgroup has as many conjugates as its normaliser has cosets, and if the index of the subgroup is finite, their number divides it.
 parts:
 - id: statement
   title: The statement
 - id: meaning
   title: What the index measures
-  reason: The two extreme values of the count are a normal subgroup and a subgroup equal to its normaliser.
+  reason: The count is 1 exactly for a normal subgroup, and when the index of the subgroup is finite, it is equal to this index exactly for a subgroup that is its own normaliser.
 requires:
 - atom: grp.cosets.conjugate-subgroup
   capability: read

@@ -17,19 +17,23 @@ source:
 solves: x.grp.extensions.burnside-normal-complement.02
 techniques:
 - atom: tech.trap-a-commutator-in-two-normal-subgroups
-  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]]: $c = [u, x]$ is bracketed once to lie
-    in $K$ and once to lie in $P$. Here only $K$ is normal, and $u$ normalises $P$, which is all that
-    the second bracketing needs.'
+  citation: '[[tech.trap-a-commutator-in-two-normal-subgroups]]: $c = [u, x]$ is bracketed once to lie in $K$ and
+    once to lie in $P$. Here only $K$ is normal, and $u$ normalises $P$, which is all that the second bracketing
+    needs.'
 references:
 - grp.extensions.normal-p-complement
 - grp.products.internal-direct-product
 - tech.trap-a-commutator-in-two-normal-subgroups
 annotations:
   technique_note:
-  - '[[tech.trap-a-commutator-in-two-normal-subgroups]]: $c = [u, x]$ is bracketed once to lie in $K$
-    and once to lie in $P$. Here only $K$ is normal, and $u$ normalises $P$, which is all that the second
-    bracketing needs.'
+  - '[[tech.trap-a-commutator-in-two-normal-subgroups]]: $c = [u, x]$ is bracketed once to lie in $K$ and once to
+    lie in $P$. Here only $K$ is normal, and $u$ normalises $P$, which is all that the second bracketing needs.'
   related_uses:
-  - The same trap gives that two normal subgroups with trivial intersection commute elementwise, used
-    in [[grp.products.internal-direct-product]]; and the converse question is the subject of Exercise
-    3.
+  - The same trap gives that two normal subgroups with trivial intersection commute elementwise, used in [[grp.products.internal-direct-product]];
+    and the converse question is the subject of Exercise 3.
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B2.lean
+  declaration: Arche.Lessons.Sol.L5.B2.ex02
+  scope: 'For a finite group with abelian Sylow p-subgroup P and normal p-complement K: K meets P trivially, KP
+    = G, P commutes with N_G(P), N_G(P) is (N_G(P) meet K) times P with commuting factors, and G has a normal p-complement
+    iff P is central in N_G(P). The explanation of why lines (b) and (f) do not give the step is not formalised.'

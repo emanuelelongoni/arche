@@ -24,9 +24,15 @@ references:
 - grp.order.false-both-conditions-finite-height
 annotations:
   technique_note:
-  - None from the registry. Part (a) checks each axiom by cases according to which part each element lies
-    in; part (b) splits a chain or antichain into its two parts.
+  - None from the registry. Part (a) checks each axiom by cases according to which part each element lies in; part
+    (b) splits a chain or antichain into its two parts.
   related_uses:
-  - '[[grp.order.false-both-conditions-finite-height]] and Exercise 13(b), which use disjoint sums of
-    chains; the pair, where the subgroups of the Prüfer group form the ordinal sum of $\mathbb{N}$ and
-    one point.'
+  - '[[grp.order.false-both-conditions-finite-height]] and Exercise 13(b), which use disjoint sums of chains; the
+    pair, where the subgroups of the Prüfer group form the ordinal sum of $\mathbb{N}$ and one point.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B13.lean
+  declaration: Arche.Lessons.Sol.L2.B13.chains_18
+  scope: Both sums are partial orders that induce the given orders, and for posets of any size with finite heights
+    and widths the four height and width formulas hold, together with the example of a three-element chain and a
+    two-element antichain. The sums are relations on the disjoint union type, and height h means that some finite
+    chain has h+1 elements and none has more (likewise width for antichains).

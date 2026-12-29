@@ -7,6 +7,7 @@ import { Search } from "./study/Search";
 
 const PLACES = [
   ["/", "The page of the day"],
+  ["/way", "Find your way"],
   ["/map", "The map"],
   ["/next", "What next?"],
   ["/desk", "Your desk"],

@@ -63,15 +63,17 @@ test("the choice goes with the account", async ({ browser }) => {
   };
   const mac = await device();
   await mac.goto("/");
-  await mac.getByLabel("My own work first").check();
+  // With an account one's own work comes first by itself.
+  await expect(mac.getByLabel("My own work first")).toBeChecked();
+  await mac.getByLabel("Only my own work").check();
   // Nobody leaves within a few milliseconds of choosing. The choice is stored in that time.
   await mac.waitForTimeout(500);
   await mac.goto("/desk");
   await expect(mac.locator(".standing")).toHaveAttribute("data-state", "same");
   const pad = await device();
   await pad.goto("/");
-  await expect(pad.getByLabel("My own work first")).toBeChecked();
-  await expect(pad.getByText("Nothing is begun yet")).toBeVisible();
+  await expect(pad.getByLabel("Only my own work")).toBeChecked();
+  await expect(pad.getByRole("region", { name: "Your day" })).toBeVisible();
 });
 
 test("an old address of the crown leads to the map", async ({ page }) => {
@@ -313,7 +315,7 @@ test("a choice is kept in the account though its page is left before anything co
     if (location.pathname === "/") indexedDB.open = () => ({}) as IDBOpenDBRequest;
   });
   await page.goto("/");
-  await page.getByLabel("My own work first").check();
+  await page.getByLabel("Only my own work").check();
   await page.goto("/desk");
   await expect(page.locator(".standing")).toHaveAttribute("data-state", "same");
   const kept = await page.evaluate(async () => {
@@ -321,7 +323,7 @@ test("a choice is kept in the account though its page is left before anything co
     const db = await new Promise<IDBDatabase>((yes) => (((r) => (r.onsuccess = () => yes(r.result)))(indexedDB.open(name))));
     return new Promise((yes) => ((r) => (r.onsuccess = () => yes(r.result?.kind)))(db.transaction("papers").objectStore("papers").get("set:door")));
   });
-  expect(kept).toBe("work");
+  expect(kept).toBe("only");
 });
 
 test("the page loses its bar of chocolate to whoever follows its advice, and wins when it begins", async ({ page }) => {

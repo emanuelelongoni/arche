@@ -15,8 +15,8 @@ source:
 solves: x.grp.cosets.cosets.08
 techniques:
 - atom: tech.turn-coset-equality-into-membership
-  citation: '[[tech.turn-coset-equality-into-membership]]: the whole proof is the passage between $aH
-    = bH$ and $b^{-1} a \in H$.'
+  citation: '[[tech.turn-coset-equality-into-membership]]: the whole proof is the passage between $aH = bH$ and
+    $b^{-1} a \in H$.'
 references:
 - grp.cosets.coset-equality
 - grp.cosets.coset.proof-equivalence-relation
@@ -24,9 +24,14 @@ references:
 - tech.turn-coset-equality-into-membership
 annotations:
   technique_note:
-  - '[[tech.turn-coset-equality-into-membership]]: the whole proof is the passage between $aH = bH$ and
-    $b^{-1} a \in H$.'
+  - '[[tech.turn-coset-equality-into-membership]]: the whole proof is the passage between $aH = bH$ and $b^{-1}
+    a \in H$.'
   related_uses:
-  - The same passage, with the kernel of a homomorphism in place of $H$, shows that $f(a) = f(b)$ exactly
-    when $a$ and $b$ lie in one coset of the kernel ([[grp.homs.first-isomorphism]]); for right cosets
-    see [[grp.cosets.coset-equality]].
+  - The same passage, with the kernel of a homomorphism in place of $H$, shows that $f(a) = f(b)$ exactly when $a$
+    and $b$ lie in one coset of the kernel ([[grp.homs.first-isomorphism]]); for right cosets see [[grp.cosets.coset-equality]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B37.lean
+  declaration: Arche.Lessons.Sol.L1.B37.cosets08
+  scope: For every group and subgroup, each mathematical step of lines E, B, F, A, G and C, the equivalence relation,
+    and that line D gives hb equal to the conjugate of a by b, which is a exactly when a and b commute, with a witness
+    in S3. The ordering of the lines and the comparison with another proof are not formalised.

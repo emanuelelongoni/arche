@@ -20,7 +20,12 @@ annotations:
   technique_note:
   - None from the registry. The solution compares the divisor lists of the two values of $m$.
   related_uses:
-  - 'Part (a) says that a group of order $n$ forced at $p$ passes the property to the orders of all its
-    subgroups and quotients that $p$ divides; compare the lesson on normalisers and inheritance, where
-    Sylow subgroups are followed into subgroups and quotients. Part (b) is the arithmetic behind [[grp.sylow.false-unforced-means-not-normal]]:
+  - 'Part (a) says that a group of order $n$ forced at $p$ passes the property to the orders of all its subgroups
+    and quotients that $p$ divides; compare the lesson on normalisers and inheritance, where Sylow subgroups are
+    followed into subgroups and quotients. Part (b) is the arithmetic behind [[grp.sylow.false-unforced-means-not-normal]]:
     order $15$ is forced at $5$ and order $30$ is not.'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/C5.lean
+  declaration: Arche.Lessons.Sol.L5.C5.divisors_and_doubling
+  scope: Part (a) for every prime p and all n and d, and the falsity of part (b) by n = 15 and p = 5. Forced is
+    the predicate ForcedAt of the certificates of grp.sylow.forced-means-normal.

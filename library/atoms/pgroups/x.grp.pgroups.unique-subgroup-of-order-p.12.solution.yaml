@@ -25,10 +25,9 @@ source:
 solves: x.grp.pgroups.unique-subgroup-of-order-p.12
 techniques:
 - atom: tech.average-over-the-group
-  citation: '[[tech.average-over-the-group]]: the sum of the images of $v$ over a subgroup is fixed by
-    that subgroup, by shifting the index of summation. Here the sums are not divided by anything; they
-    are forced to vanish, and comparing the sums over the subgroups of order $p$ with the sum over $E$
-    leaves $p\,v$.'
+  citation: '[[tech.average-over-the-group]]: the sum of the images of $v$ over a subgroup is fixed by that subgroup,
+    by shifting the index of summation. Here the sums are not divided by anything; they are forced to vanish, and
+    comparing the sums over the subgroups of order $p$ with the sum over $E$ leaves $p\,v$.'
 references:
 - grp.extensions.all-sylow-cyclic
 - grp.extensions.maschke
@@ -39,10 +38,16 @@ references:
 - tech.average-over-the-group
 annotations:
   technique_note:
-  - '[[tech.average-over-the-group]]: the sum of the images of $v$ over a subgroup is fixed by that subgroup,
-    by shifting the index of summation. Here the sums are not divided by anything; they are forced to
-    vanish, and comparing the sums over the subgroups of order $p$ with the sum over $E$ leaves $p\,v$.'
+  - '[[tech.average-over-the-group]]: the sum of the images of $v$ over a subgroup is fixed by that subgroup, by
+    shifting the index of summation. Here the sums are not divided by anything; they are forced to vanish, and comparing
+    the sums over the subgroups of order $p$ with the sum over $E$ leaves $p\,v$.'
   related_uses:
   - '[[grp.extensions.maschke]], where the same sum over a group produces an invariant complement; [[grp.pgroups.elementary-abelian-subgroup-count]],
-    which counts the $p + 1$ lines of $C_p \times C_p$; [[grp.extensions.all-sylow-cyclic]], which treats
-    the groups all of whose Sylow subgroups are cyclic.'
+    which counts the $p + 1$ lines of $C_p \times C_p$; [[grp.extensions.all-sylow-cyclic]], which treats the groups
+    all of whose Sylow subgroups are cyclic.'
+lean:
+  path: lean/Arche/Lessons/Sol/L6/B07.lean
+  declaration: Arche.Lessons.Sol.L6.B07.sol12
+  scope: Subgroups of order p^2 are cyclic for every field of characteristic not p, vector space and finite group
+    of linear maps without fixed vectors; Sylow p-subgroups are cyclic or, for p=2, generalised quaternion; the
+    instance Q8 in SL2(F3).

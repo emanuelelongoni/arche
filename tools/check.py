@@ -128,11 +128,13 @@ def content(report, fork, full):
         "drills": py("tools/drills.py"),
         "mistakes": py("tools/mistakes.py"),
         "pages": py("tools/pages.py"),
+        "what a reader takes in hand": py("tools/hands.py"),
         "levels": py("tools/levels.py"),
         "frozen graph": py("tools/validate.py"),
         "anchor file": py("tools/gen_anchor_check.py", "--check"),
         "book indexes": py("tools/book_index.py", "--check"),
         "conflict markers and home paths": py("tools/check_tree.py", "--base", fork),
+        "characters that nobody can see": py("tools/unseen.py"),
         "edits against earlier versions": py("tools/lint_atom_edits.py", "--base", fork),
     }
     with ThreadPoolExecutor(os.cpu_count() or 2) as pool:

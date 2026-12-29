@@ -42,10 +42,12 @@ references:
 requires:
 - atom: grp.sylow.stabiliser-of-a-subset
   capability: apply
-  reason: Its third part matches each orbit of size prime to $p$ with the one subgroup of order $p^n$ that the orbit contains.
+  reason: Its third part matches each orbit of size prime to $p$ with the one subgroup of order $p^n$ that the orbit
+    contains.
 - atom: grp.cosets.product-formula
   capability: apply
-  reason: It gives the order of the product of two subgroups of order $p^n$ in an abelian group, which is too large a power of $p$.
+  reason: It gives the order of the product of two subgroups of order $p^n$ in an abelian group, which is too large
+    a power of $p$.
 - atom: grp.cosets.product-is-subgroup
   capability: apply
   reason: In an abelian group $PQ = QP$, and this makes the product of the two subgroups a subgroup.
@@ -64,4 +66,12 @@ relations:
   reason: That problem asks for the orbits of $S_3$ on its two-element subsets, which are the witness.
 - relation: illuminates
   target: x.grp.sylow.existence.18
-  reason: That problem asks for a proof that the number of orbits of size prime to $p$ is the number of subgroups of order $p^n$, and for what the count modulo $p$ then says about that number.
+  reason: That problem asks for a proof that the number of orbits of size prime to $p$ is the number of subgroups
+    of order $p^n$, and for what the count modulo $p$ then says about that number.
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B28.lean
+  declaration: Arche.Lessons.Sol.L5.B28.oneOrbitOfSizePrimeToP
+  scope: In S3 the two-element subsets form three orbits of size 3 (left cosets of the subgroups of order 2) and
+    one of size 6, every group of order below 6 has exactly one orbit of size prime to p, and the claim is false.
+    Minimality is proved directly, not by the cited lemmas, and the general remark that the number of such orbits
+    is 1 modulo p is left out.

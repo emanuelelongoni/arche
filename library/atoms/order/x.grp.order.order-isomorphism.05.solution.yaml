@@ -13,9 +13,9 @@ source:
 solves: x.grp.order.order-isomorphism.05
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: None from the registry. The solution tests each step's warrant. The faulty step is the move
-    [[tech.compare-sizes-to-force-equality]] made without its hypothesis that the sets are finite; the
-    solution finds that misuse and does not itself make the move.
+  citation: None from the registry. The solution tests each step's warrant. The faulty step is the move [[tech.compare-sizes-to-force-equality]]
+    made without its hypothesis that the sets are finite; the solution finds that misuse and does not itself make
+    the move.
 references:
 - grp.homs.false-injective-endo-onto
 - grp.order.false-injective-self-map-is-onto
@@ -26,9 +26,14 @@ references:
 annotations:
   technique_note:
   - None from the registry. The solution tests each step's warrant. The faulty step is the move [[tech.compare-sizes-to-force-equality]]
-    made without its hypothesis that the sets are finite; the solution finds that misuse and does not
-    itself make the move.
+    made without its hypothesis that the sets are finite; the solution finds that misuse and does not itself make
+    the move.
   related_uses:
-  - The same unwarranted step, "injective from a set to itself, so onto", is the flaw in the natural proof
-    that an injective endomorphism of a group is an automorphism; $n \mapsto 2n$ on $\mathbb{Z}$ is the
-    witness ([[grp.homs.false-injective-endo-onto]]).
+  - The same unwarranted step, "injective from a set to itself, so onto", is the flaw in the natural proof that
+    an injective endomorphism of a group is an automorphism; $n \mapsto 2n$ on $\mathbb{Z}$ is the witness ([[grp.homs.false-injective-endo-onto]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B24.lean
+  declaration: Arche.Lessons.Sol.L2.B24.flaw_is_step_three
+  scope: Steps (1), (2), (4), (5) hold in every poset, step (3) holds when the poset is finite, and it fails for
+    n to n+1 on the naturals and for the pair map of n to n+1 on a copy of the integers ordered by m=n or 0 at most
+    m at most n, where the pair (0,1) is not in the image and the conclusion is false.

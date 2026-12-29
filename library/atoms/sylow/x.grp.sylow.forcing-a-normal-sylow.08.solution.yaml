@@ -2,12 +2,11 @@ id: x.grp.sylow.forcing-a-normal-sylow.08.solution
 kind: solution
 cluster: sylow
 status: draft
-body: By Exercise 1, $45$ is forced at $3$ and at $5$, so the Sylow subgroups $P_3$ (order $9$) and $P_5$
-  (order $5$) are both normal ([[grp.sylow.forced-means-normal]]). Their intersection has order dividing
-  $9$ and $5$, so it is $\lbrace e \rbrace$, and $|P_3 P_5| = 9 \cdot 5 = 45$ by the product formula,
-  so $P_3 P_5 = G$. By [[grp.products.internal-direct-product]], $G \cong P_3 \times P_5$. A group of
-  order $9 = 3^2$ is abelian ([[grp.pgroups.order-p-squared]]), and a group of order $5$ is cyclic. So
-  $G$ is a direct product of abelian groups, hence abelian.
+body: By Exercise 1, $45$ is forced at $3$ and at $5$, so the Sylow subgroups $P_3$ (order $9$) and $P_5$ (order
+  $5$) are both normal ([[grp.sylow.forced-means-normal]]). Their intersection has order dividing $9$ and $5$, so
+  it is $\lbrace e \rbrace$, and $|P_3 P_5| = 9 \cdot 5 = 45$ by the product formula, so $P_3 P_5 = G$. By [[grp.products.internal-direct-product]],
+  $G \cong P_3 \times P_5$. A group of order $9 = 3^2$ is abelian ([[grp.pgroups.order-p-squared]]), and a group
+  of order $5$ is cyclic. So $G$ is a direct product of abelian groups, hence abelian.
 source:
   path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
   first: 493
@@ -32,3 +31,8 @@ annotations:
   - '[[tech.narrow-the-sylow-count]], [[tech.recognise-a-product-from-inside]].'
   related_uses:
   - The order $85$ example [[grp.sylow.eg-order-85]]; [[grp.nilpotent.finite-characterisation]]; [[grp.abelian.primary-decomposition]].
+lean:
+  path: lean/Arche/Lessons/Sol/L5/C5.lean
+  declaration: Arche.Lessons.Sol.L5.C5.order_45_abelian
+  scope: 'For every group of order 45: both Sylow subgroups normal of orders 9 and 5, trivial intersection, join
+    G, G isomorphic to their product, and G abelian.'

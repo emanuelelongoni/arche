@@ -9,7 +9,7 @@ body: |-
 
   The second form says: choose the support ($\binom{n}{k}$ ways), then arrange it as a cycle starting from its least point ($(k-1)!$ ways).
 
-  For $k = 1$ the formula gives $n$, but every $1$-cycle is the identity. The step that fails is "exactly $k$ spellings": the identity has $n$ spellings as a $1$-cycle, one for each point, not one.
+  For $k = 1$ the formula gives $n$, but every $1$-cycle is the identity, so there is only one, and the formula is wrong as soon as $n \ge 2$. The step that fails is "exactly $k$ spellings": the identity has $n$ spellings as a $1$-cycle, one for each point, not one.
 
   For instance, $S_5$ has $5!/(2 \cdot 3!) = 10$ transpositions, $5!/(3 \cdot 2!) = 20$ three-cycles, $5!/(4 \cdot 1!) = 30$ four-cycles and $5!/5 = 24$ five-cycles, as in Exercise 6.
 source:
@@ -30,3 +30,9 @@ annotations:
   related_uses:
   - The same division by the number of spellings counts every cycle type ([[grp.permutations.count-by-cycle-type]]).
     The number $(n-1)!$ of $n$-cycles reappears in Exercise 20.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B39.lean
+  declaration: Arche.Lessons.Sol.L3.B39.countCycles
+  scope: For 2 ≤ k ≤ n the number of k-cycles, the number of sequences of k distinct points, the binomial form,
+    the k = 1 facts and the four numbers for five points are proved. The count uses the cycle type formula of Mathlib,
+    so the step that each k-cycle has exactly k spellings is not proved separately.

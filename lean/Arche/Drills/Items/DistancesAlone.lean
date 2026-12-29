@@ -487,7 +487,7 @@ def Cont (δ : X → X → ℝ) (δ' : Y → Y → ℝ) (f : X → Y) : Prop := 
 def Unif (δ : X → X → ℝ) (δ' : Y → Y → ℝ) (f : X → Y) : Prop :=
   ∀ ε > 0, ∃ r > 0, ∀ x x', δ x x' < r → δ' (f x) (f x') < ε
 
-/-- `f` is a Lipschitz map with the constant `L`. -/
+/-- The Lipschitz inequality. For `L ≥ 0` it says that `f` is a Lipschitz map with the constant `L`. -/
 def Lip (δ : X → X → ℝ) (δ' : Y → Y → ℝ) (L : ℝ) (f : X → Y) : Prop :=
   ∀ x x', δ' (f x) (f x') ≤ L * δ x x'
 
@@ -714,9 +714,9 @@ theorem Shows.not_unif {f : ℝ → ℝ} {x y : ℕ → ℝ} (h : Shows f x y) :
   rw [Real.dist_eq, sub_zero, abs_abs]
   exact hd _ _ (hN n hn)
 
-/-- Drill `dev.ana.near.limits.distances-alone/which-pair`. Only `n` and `n + 1/n` show that `x²` is not
-uniformly continuous on the real line (option 1). For `n` and `n + 1` the points do not come close to each
-other; for `0` and `1/n`, and for `n` and `n + 1/n²`, the points do, and so do the images. The distances
+/-- Drill `dev.ana.near.limits.distances-alone/which-pair`. Of the four pairs only `n` and `n + 1/n`
+(option 1) passes the test `Shows`: the distances of its points tend to 0 and those of the images do not. For
+`n` and `n + 1` the points do not come close to each other; for `0` and `1/n`, and for `n` and `n + 1/n²`, the points do, and so do the images. The distances
 of the images are `2 + 1/n² > 2` for option 1 and `2/n + 1/n⁴` for option 3. -/
 theorem which_pair :
     let f : ℝ → ℝ := fun x => x ^ 2

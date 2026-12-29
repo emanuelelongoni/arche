@@ -19,8 +19,8 @@ source:
 solves: x.grp.permutations.cayley.16
 techniques:
 - atom: tech.realise-inside-a-concrete-group
-  citation: '[[tech.realise-inside-a-concrete-group]]: the group is built from affine maps of $\mathbb{Z}/7$
-    written as permutations.'
+  citation: '[[tech.realise-inside-a-concrete-group]]: the group is built from affine maps of $\mathbb{Z}/7$ written
+    as permutations.'
 references:
 - grp.foundations.subgroup
 - grp.permutations.conjugation-relabels
@@ -30,8 +30,14 @@ references:
 - tech.realise-inside-a-concrete-group
 annotations:
   technique_note:
-  - '[[tech.realise-inside-a-concrete-group]]: the group is built from affine maps of $\mathbb{Z}/7$ written
-    as permutations.'
+  - '[[tech.realise-inside-a-concrete-group]]: the group is built from affine maps of $\mathbb{Z}/7$ written as
+    permutations.'
   related_uses:
-  - '[[grp.permutations.eg-cayley-search-in-symmetric-groups]]; [[grp.zoo.c7-c3]], the data sheet of this
-    group; [[grp.products.affine-group]], the general construction $x \mapsto ax + b$.'
+  - '[[grp.permutations.eg-cayley-search-in-symmetric-groups]]; [[grp.zoo.c7-c3]], the data sheet of this group;
+    [[grp.products.affine-group]], the general construction $x \mapsto ax + b$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B32.lean
+  declaration: Arche.Lessons.Sol.L3.B32.order21
+  scope: With points 0 to 6, t and u generate a non-abelian subgroup of Sym(7) of order 21, equal to the set of
+    products t^i u^j. The affine description, the relations utu^-1 = t^2 and u^j t^i = t^(2^j i) u^j and the orders
+    7 and 3 are proved.

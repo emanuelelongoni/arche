@@ -11,7 +11,7 @@ Certificate for the claim `m7` of `dev.ana.near.unit-ball.no-dents`, stated in t
 "Can two lengths disagree about a limit?".
 
 `ConvergesTo N x v` says that `N (x k - v)` tends to `0`. In the plane `sup`, `two` and `one` are
-the larger of `|x|` and `|y|`, the root of `x² + y²`, and `|x| + |y|`. The second half is the
+the larger of `|x|` and `|y|`, the root of the sum `x² + y²`, and `|x| + |y|`. The second half is the
 argument of the text, by a subsequence along which all coordinates converge
 (`FiniteDimension.lower`).
 -/
@@ -28,7 +28,7 @@ theorem certificate :
     -- three lengths in the plane
     (∀ x y : ℝ, max |x| |y| ≤ √(x ^ 2 + y ^ 2) ∧ √(x ^ 2 + y ^ 2) ≤ |x| + |y| ∧
       |x| + |y| ≤ 2 * max |x| |y|) ∧
-    -- any length on `ℝⁿ` against the sum of the coordinates
+    -- any length on `ℝⁿ` against the sum of the absolute values of the coordinates
     ∀ (n : ℕ), 1 ≤ n → ∀ N : (Fin n → ℝ) → ℝ, IsNorm ℝ N →
       -- `C` is the largest of the lengths of the usual basis vectors
       (∃ C : ℝ, IsGreatest (Set.range fun i : Fin n => N (Pi.single i 1)) C ∧ 0 < C ∧

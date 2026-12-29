@@ -2,11 +2,10 @@ id: x.grp.sylow.existence.08.solution
 kind: solution
 cluster: sylow
 status: draft
-body: '**Answer.** By Lagrange''s theorem $p^n m = |G| = [G : C] \cdot |C|$. Since $p$ does not divide
-  $[G : C]$, the factor $p^n$ of the left side divides $|C|$. Since $|C|$ divides $|G| = p^n m$ and $p
-  \nmid m$, $p^{n+1}$ does not divide $|C|$. So the full power of $p$ in $|C|$ is $p^n$. Since $x \notin
-  Z(G)$, some $g \in G$ does not commute with $x$; then $g \notin C$, so $[G : C] \ge 2$ and $|C| \le
-  |G|/2 < |G|$.'
+body: '**Answer.** By Lagrange''s theorem $p^n m = |G| = [G : C] \cdot |C|$. Since $p$ does not divide $[G : C]$,
+  the factor $p^n$ of the left side divides $|C|$. Since $|C|$ divides $|G| = p^n m$ and $p \nmid m$, $p^{n+1}$
+  does not divide $|C|$. So the full power of $p$ in $|C|$ is $p^n$. Since $x \notin Z(G)$, some $g \in G$ does
+  not commute with $x$; then $g \notin C$, so $[G : C] \ge 2$ and $|C| \le |G|/2 < |G|$.'
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 594
@@ -18,8 +17,13 @@ references:
 - grp.sylow.sylow-descends-to-subgroup.proof-orbits-on-cosets
 annotations:
   technique_note:
-  - None from the registry. The step is Lagrange's theorem and the fact that a prime dividing a product
-    of two integers divides one of them.
+  - None from the registry. The step is Lagrange's theorem and the fact that a prime dividing a product of two integers
+    divides one of them.
   related_uses:
-  - Case 1 of [[grp.sylow.existence.proof-class-equation-induction]]; the same bookkeeping of powers of
-    $p$ is in Exercise 16 and in the descent proof [[grp.sylow.sylow-descends-to-subgroup.proof-orbits-on-cosets]].
+  - Case 1 of [[grp.sylow.existence.proof-class-equation-induction]]; the same bookkeeping of powers of $p$ is in
+    Exercise 16 and in the descent proof [[grp.sylow.sylow-descends-to-subgroup.proof-orbits-on-cosets]].
+lean:
+  path: lean/Arche/Lessons/Sol/L5/C3.lean
+  declaration: Arche.Lessons.Sol.L5.C3.ex08
+  scope: The full power of p in the centraliser, the strict inequality of orders, and the passage of the subgroup
+    up to G.

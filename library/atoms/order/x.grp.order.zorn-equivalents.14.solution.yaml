@@ -25,11 +25,11 @@ source:
 solves: x.grp.order.zorn-equivalents.14
 techniques:
 - atom: tech.finitely-many-elements-lie-in-one-member
-  citation: '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]]
-    (two pairs of the union lie in one member).'
+  citation: '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (two pairs
+    of the union lie in one member).'
 - atom: tech.take-a-maximal-object-by-zorn
-  citation: '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]]
-    (two pairs of the union lie in one member).'
+  citation: '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (two pairs
+    of the union lie in one member).'
 references:
 - grp.order.basis-exists
 - grp.order.inductive-properties-of-subgroups
@@ -38,9 +38,14 @@ references:
 - tech.take-a-maximal-object-by-zorn
 annotations:
   technique_note:
-  - '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (two pairs
-    of the union lie in one member).'
+  - '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (two pairs of the
+    union lie in one member).'
   related_uses:
-  - '[[grp.order.basis-exists]], where a maximal independent set spans because a vector outside its span
-    could be added; Exercise 21, where a maximal set of "positive" elements is shown to decide every sign;
-    [[grp.order.inductive-properties-of-subgroups]].'
+  - '[[grp.order.basis-exists]], where a maximal independent set spans because a vector outside its span could be
+    added; Exercise 21, where a maximal set of "positive" elements is shown to decide every sign; [[grp.order.inductive-properties-of-subgroups]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B36.lean
+  declaration: Arche.Lessons.Sol.L2.B36.sol14
+  scope: Every partial order on any type is contained in a linear order (by Mathlib's extension theorem rather than
+    the written Zorn argument), and for incomparable a, b the relation R' of the answer is a partial order containing
+    R and the pair (a, b).

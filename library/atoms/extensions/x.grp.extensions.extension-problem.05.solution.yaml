@@ -17,8 +17,8 @@ source:
 solves: x.grp.extensions.extension-problem.05
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]]: the action must be non-trivial and $N$ must have
-    automorphisms that move the action, so $N = V_4$ and $G = D_4$ are the first place to look.'
+  citation: '[[tech.search-the-small-groups-first]]: the action must be non-trivial and $N$ must have automorphisms
+    that move the action, so $N = V_4$ and $G = D_4$ are the first place to look.'
 references:
 - grp.extensions.false-h2-ignores-the-action
 - grp.extensions.twisted-classes
@@ -26,8 +26,15 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]]: the action must be non-trivial and $N$ must have automorphisms
-    that move the action, so $N = V_4$ and $G = D_4$ are the first place to look.'
+  - '[[tech.search-the-small-groups-first]]: the action must be non-trivial and $N$ must have automorphisms that
+    move the action, so $N = V_4$ and $G = D_4$ are the first place to look.'
   related_uses:
   - Conjugate homomorphisms into $\operatorname{Aut}(N)$ give isomorphic semidirect products in [[grp.products.semidirect-isomorphism-criterion]];
     [[grp.extensions.false-h2-ignores-the-action]] shows that the action changes the classification.
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B10.lean
+  declaration: Arche.Lessons.Sol.L5.B10.ep05
+  scope: 'The witness with N = V4, G = D4 and Q = C2: both extensions, the identity carrying kernel to kernel, the
+    two actions, the falsity of the statement, that the second inclusion is the first twisted by the swap of a and
+    b, and that equivalence preserves the action while an isomorphism of middle groups preserves it up to automorphisms
+    of N and Q.'

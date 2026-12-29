@@ -19,13 +19,11 @@ source:
 solves: x.grp.extensions.transfer.16
 techniques:
 - atom: tech.act-on-cosets
-  citation: '[[tech.act-on-cosets]], [[tech.check-on-generators]]. The transfer itself is named in the
-    statement; the moves are to read the cosets of the stabiliser as points, and to compare two homomorphisms
-    on the transpositions.'
+  citation: '[[tech.act-on-cosets]], [[tech.check-on-generators]]. The transfer itself is named in the statement;
+    the moves are to read the cosets of the stabiliser as points, and to compare two homomorphisms on the transpositions.'
 - atom: tech.check-on-generators
-  citation: '[[tech.act-on-cosets]], [[tech.check-on-generators]]. The transfer itself is named in the
-    statement; the moves are to read the cosets of the stabiliser as points, and to compare two homomorphisms
-    on the transpositions.'
+  citation: '[[tech.act-on-cosets]], [[tech.check-on-generators]]. The transfer itself is named in the statement;
+    the moves are to read the cosets of the stabiliser as points, and to compare two homomorphisms on the transpositions.'
 references:
 - grp.actions.transitive-is-coset-action
 - grp.permutations.sign
@@ -33,10 +31,16 @@ references:
 - tech.check-on-generators
 annotations:
   technique_note:
-  - '[[tech.act-on-cosets]], [[tech.check-on-generators]]. The transfer itself is named in the statement;
-    the moves are to read the cosets of the stabiliser as points, and to compare two homomorphisms on
-    the transpositions.'
+  - '[[tech.act-on-cosets]], [[tech.check-on-generators]]. The transfer itself is named in the statement; the moves
+    are to read the cosets of the stabiliser as points, and to compare two homomorphisms on the transpositions.'
   related_uses:
   - Identifying the cosets of a point stabiliser with the points is [[grp.actions.transitive-is-coset-action]].
-    The sign itself is built by a parity count in [[grp.permutations.sign]]; Exercise 15 counts fixed
-    cosets in the same way as part (a).
+    The sign itself is built by a parity count in [[grp.permutations.sign]]; Exercise 15 counts fixed cosets in
+    the same way as part (a).
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B24.lean
+  declaration: Arche.Lessons.Sol.L5.B24.pointStabiliserTransfer
+  scope: For the stabiliser of any point in S_n, the transfer read into 1,-1 through the sign equals sign(g)^n,
+    so it is (-1)^n on every transposition, the sign for n odd and trivial for n even. That H/H' has order 2, which
+    the exercise states, is not proved, the proof does not go through the cycle formula, and the closing suggestions
+    about other subgroups are left out.

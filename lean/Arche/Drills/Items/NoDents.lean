@@ -252,7 +252,7 @@ theorem norm_eq_of_ball {V : Type*} [AddCommGroup V] [Module ℝ V] {N N' : V �
 /-- Drill `dev.ana.near.unit-ball.no-dents/read-the-length`. There is a norm on the plane whose unit
 ball is the full diamond with the corners `(±2, 0)` and `(0, ±1)`. Every such norm is `|x|/2 + |y|`, so
 `(2, 1)` has the length `2` and `(0, 3)` the length `3`. The diamond is the set with
-`|x|/2 + |y| ≤ 1`; the one of twice the size has the corners `(±4, 0)` and `(0, ±2)` and consists of the
+`|x|/2 + |y| ≤ 1`; the one stretched from `0` by the factor `2` has the corners `(±4, 0)` and `(0, ±2)` and consists of the
 vectors of length at most `2`; and `(2, 1)` is the middle between `(4, 0)` and `(0, 2)`. -/
 theorem read_the_length :
     let D : Set (ℝ × ℝ) := convexHull ℝ {((2 : ℝ), (0 : ℝ)), (-2, 0), (0, 1), (0, -1)}

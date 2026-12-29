@@ -23,9 +23,9 @@ source:
 solves: x.tech.bezout-on-exponents.01
 techniques:
 - atom: tech.bezout-on-exponents
-  citation: 'In (a) none from the registry: it applies [[grp.foundations.order-of-element]], that $g^j
-    = e$ exactly when $20$ divides $j$, and solves the divisibility. [[tech.bezout-on-exponents]] in (b),
-    applied to $x^2$ after splitting off the common factor $2$.'
+  citation: 'In (a) none from the registry: it applies [[grp.foundations.order-of-element]], that $g^j = e$ exactly
+    when $20$ divides $j$, and solves the divisibility. [[tech.bezout-on-exponents]] in (b), applied to $x^2$ after
+    splitting off the common factor $2$.'
 references:
 - grp.foundations.order-of-element
 - grp.foundations.order-of-power
@@ -34,10 +34,15 @@ references:
 - tech.bezout-on-exponents
 annotations:
   technique_note:
-  - 'In (a) none from the registry: it applies [[grp.foundations.order-of-element]], that $g^j = e$ exactly
-    when $20$ divides $j$, and solves the divisibility. [[tech.bezout-on-exponents]] in (b), applied to
-    $x^2$ after splitting off the common factor $2$.'
+  - 'In (a) none from the registry: it applies [[grp.foundations.order-of-element]], that $g^j = e$ exactly when
+    $20$ divides $j$, and solves the divisibility. [[tech.bezout-on-exponents]] in (b), applied to $x^2$ after splitting
+    off the common factor $2$.'
   related_uses:
-  - '[[grp.foundations.order-of-power]] is (a) in general; [[grp.foundations.powers-of-a-power]] is the
-    move used in (b), stated in general; [[grp.zoo.cn-generators.proof-bezout]] uses it to find the generators
-    of a cyclic group.'
+  - '[[grp.foundations.order-of-power]] is (a) in general; [[grp.foundations.powers-of-a-power]] is the move used
+    in (b), stated in general; [[grp.zoo.cn-generators.proof-bezout]] uses it to find the generators of a cyclic
+    group.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B48.lean
+  declaration: Arche.Lessons.Sol.L8.B48.bezout01
+  scope: For any group and g of order 20, g^14 has order 10, the powers x of g with x^6 = g^4 are exactly g^4 and
+    g^14, and these two are distinct.

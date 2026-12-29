@@ -32,8 +32,13 @@ annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'
   related_uses:
-  - The same check, for the rule $[x]_m \mapsto [kx]_n$ in general, is Exercise 6. Part (g) is the question
-    of when $g^x$ depends only on $x$ modulo $m$, which is when the order of $g$ divides $m$ ([[grp.foundations.order-of-element]]).
-    In the same way $(-1)^m$ depends only on $m$ modulo $2$, the order of $-1$; that the parity of $m$
-    is the same for every factorisation of a permutation into $m$ transpositions is a separate check,
-    made in [[grp.permutations.sign]].
+  - The same check, for the rule $[x]_m \mapsto [kx]_n$ in general, is Exercise 6. Part (g) is the question of when
+    $g^x$ depends only on $x$ modulo $m$, which is when the order of $g$ divides $m$ ([[grp.foundations.order-of-element]]).
+    In the same way $(-1)^m$ depends only on $m$ modulo $2$, the order of $-1$; that the parity of $m$ is the same
+    for every factorisation of a permutation into $m$ transpositions is a separate check, made in [[grp.permutations.sign]].
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B33.lean
+  declaration: Arche.Lessons.Sol.L2.B33.wd_one
+  scope: All verdicts of (a) to (g) with the witnesses, the differences computed, and the criterion that a power
+    of g depends on the exponent modulo m exactly when the order of g divides m. The closing remarks on powers of
+    minus one and on the parity of a permutation are left out.

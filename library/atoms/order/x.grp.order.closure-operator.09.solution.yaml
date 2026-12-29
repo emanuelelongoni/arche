@@ -19,8 +19,14 @@ references:
 - grp.order.union-of-chain-of-subgroups.proof-two-elements-in-one-member
 annotations:
   technique_note:
-  - None from the registry. The flaw is found by asking which property of $c$ the step uses, and noticing
-    that it is the definition of an algebraic closure operator.
+  - None from the registry. The flaw is found by asking which property of $c$ the step uses, and noticing that it
+    is the definition of an algebraic closure operator.
   related_uses:
   - '[[grp.order.eg-topological-closure]]; [[grp.order.union-of-chain-of-subgroups.proof-two-elements-in-one-member]],
     where the corresponding step is justified.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B14.lean
+  declaration: Arche.Lessons.Sol.L2.B14.find_the_wrong_step
+  scope: 'Step 4 is wrong: only one inclusion holds in general, equality holds for algebraic closures and non-empty
+    chains, and the closure on the naturals with finite sets and everything closed refutes both step 4 and the claim.
+    Steps 2, 5 and 6 are checked; chains are taken non-empty.'

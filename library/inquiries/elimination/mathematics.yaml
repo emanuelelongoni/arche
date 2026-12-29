@@ -1,0 +1,193 @@
+# What the text states in its own words and no atom was found to hold.
+- id: squares-by-elimination
+  place: 'Try always'
+  claim: 'Let $n \ge 1$, let $p_1, \dots, p_n$ be different primes, and let more than $n$ positive integers be given (as a finite list) whose prime divisors are among them. Then a non-empty part of the list has a square as its product. For $n$ integers this need not hold.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B08.lean
+    declaration: Arche.Lessons.Claims.P3082B08.squaresByElimination
+    scope: "For all n >= 1 and distinct primes, every longer list of positive integers with these prime divisors has a non-empty part with square product, and the list of the n primes themselves has none."
+- id: splitting-1649
+  place: 'Try split'
+  claim: 'The number $1649$ divides $114^2 - 80^2$ and divides neither $114 - 80$ nor $114 + 80$, and $1649 = 17 \cdot 97$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B08.lean
+    declaration: Arche.Lessons.Claims.P3082B08.splitting1649
+    scope: "The two divisibility statements in the integers and the factorisation 1649 = 17 * 97."
+- id: useful-drop
+  place: 'Try newdrop'
+  claim: 'Let $0 \le r \le n$ and let $U$ be a subspace of dimension $r$ of $\mathbb F_2^n$. A uniformly random vector of $\mathbb F_2^n$ lies outside $U$ with probability $1 - 2^{r-n}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B08.lean
+    declaration: Arche.Lessons.Claims.P3082B08.usefulDrop
+    scope: "For every subspace of dimension r of F_2^n the proportion of vectors outside it is 1 - 2^(r-n)."
+- id: few-extra-drops
+  place: 'Try extra'
+  claim: 'Let $n \ge 1$ and $k \ge 0$. A uniformly random matrix over $\mathbb F_2$ with $n + k$ rows and $n$ columns has rank $n$ with a probability greater than $1 - 2^{-k}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B08.lean
+    declaration: Arche.Lessons.Claims.P3082B08.fewExtraDrops
+    scope: "The proportion of (n+k) by n matrices over F_2 of rank n is greater than 1 - 2^(-k), for all n >= 1 and k >= 0."
+- id: square-system-modulo-two
+  place: 'The law "As many equations as unknowns, modulo two"'
+  claim: 'Let $n \ge 1$. A uniformly random $n$ by $n$ matrix over $\mathbb F_2$ is invertible with probability $\prod_{i=1}^n(1 - 2^{-i})$. This decreases with $n$ to a limit between $0.2887$ and $0.2889$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B08.lean
+    declaration: Arche.Lessons.Claims.P3082B08.squareSystemModuloTwo
+    scope: "The proportion of invertible n by n matrices over F_2 is the product, the product is strictly decreasing, and it has a limit strictly between 0.2887 and 0.2889."
+- id: chords
+  place: 'Try chords'
+  claim: 'Let the vertices of a finite simple graph be removed one after the other, where at each removal all remaining neighbours of the removed vertex are joined. If no new edge arises in this way, every cycle of length at least $4$ has a chord.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B08.lean
+    declaration: Arche.Lessons.Claims.P3082B08.chords
+    scope: "For a finite graph with a removal order given by an injective numbering, in which any two later neighbours of a vertex are already adjacent in G, every cycle of length at least 4 has a chord. This adjacency condition is how no new edge arises is stated; the process of removing vertices and joining their neighbours is not itself modelled."
+- id: shadow-of-inequalities
+  place: 'The law "The shadow of inequalities"'
+  claim: 'Let $n \ge 1$ and let $P \subseteq \mathbb R^n$ be the set of solutions of finitely many inequalities $a \cdot x \le b$. Its image under leaving out the last coordinate is the set of solutions of finitely many such inequalities in $\mathbb R^{n-1}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B08.lean
+    declaration: Arche.Lessons.Claims.P3082B08.shadowOfInequalities
+    scope: "For every finite system in n = m+1 unknowns, the image under dropping the last coordinate is the solution set of a finite system in m unknowns."
+- id: contradiction-in-a-sum
+  place: 'Try contradiction'
+  claim: 'Let $a_i \in \mathbb R^n$ and $b_i \in \mathbb R$ for $1 \le i \le m$. If no $x \in \mathbb R^n$ satisfies $a_i \cdot x \le b_i$ for all $i$, there are real numbers $\lambda_i \ge 0$ with $\sum_i\lambda_ia_i = 0$ and $\sum_i\lambda_ib_i = -1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B08.lean
+    declaration: Arche.Lessons.Claims.P3082B08.contradictionInASum
+    scope: "For every n and every finite system without a solution there are non-negative multipliers with sum of multiples of the a_i zero and of the b_i equal to -1."
+- id: linear-sentences
+  place: 'The chapter "Shadows", last paragraph'
+  claim: 'For each formula made of inequalities $a_1x_1 + \cdots + a_nx_n \le b$ with rational $a_i$ and $b$, of "and", "or", "not" and of quantifiers over the real numbers, there is a formula of this kind without quantifiers and with the same free variables that is true for the same real values of these.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B09.lean
+    declaration: Arche.Lessons.Claims.P3082B09.linear_sentences
+    scope: "Full claim: every formula in n free variables built from rational linear inequalities with and, or, not, exists and for all over the reals is equivalent, at all real values, to a quantifier-free such formula in the same n variables."
+- id: leaving-out-a-town
+  place: 'Try leaveout'
+  claim: 'Let a finite simple graph have positive lengths on its edges, and let $k$ be a vertex. Remove $k$, and for any two different neighbours $i, j$ of $k$ let the edge $ij$ have the smaller of its old length (if there is one) and $d_{ik} + d_{kj}$. The distances between the other vertices do not change.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B09.lean
+    declaration: Arche.Lessons.Claims.P3082B09.leaving_out_a_town
+    scope: "Full claim: the distance, defined as the infimum of the lengths of walks (infinite if there is none), is the same between any two vertices other than k before and after. Proved for any graph, finite or not."
+- id: words-without-bb
+  place: 'Try twowords'
+  claim: 'Let $s_n$ be the number of words of length $n$ in two letters $a, b$ in which no two $b$ are next to each other. Then $s_0 = 1$, $s_1 = 2$ and $s_n = s_{n-1} + s_{n-2}$ for $n \ge 2$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B09.lean
+    declaration: Arche.Lessons.Claims.P3082B09.words_without_bb
+    scope: "Full claim: s_n is the number of lists of length n in two letters with no two adjacent b, and s_0 = 1, s_1 = 2, s_n = s_(n-1) + s_(n-2) for n at least 2."
+- id: common-zero-of-two-quadratics
+  place: 'Try common'
+  claim: 'Let $a, b, c, d$ be complex numbers. There is a complex $y$ with $y^2 + ay + b = 0$ and $y^2 + cy + d = 0$ if and only if $(d-b)^2 + a(d-b)(a-c) + b(a-c)^2 = 0$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B09.lean
+    declaration: Arche.Lessons.Claims.P3082B09.common_zero_of_two_quadratics
+    scope: "Full claim over the complex numbers."
+- id: curve-that-crosses-itself
+  place: 'Try hiddentime'
+  claim: 'For real $x, y$ there is a real $t$ with $x = t^2$ and $y = t^3 - t$ if and only if $y^2 = x(x-1)^2$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B09.lean
+    declaration: Arche.Lessons.Claims.P3082B09.curve_that_crosses_itself
+    scope: "Full claim for real x and y."
+- id: heron
+  place: 'Try heron'
+  claim: 'A triangle in the plane with the sides $a, b, c$ and the area $F$ satisfies $16F^2 = (a+b+c)(-a+b+c)(a-b+c)(a+b-c)$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B09.lean
+    declaration: Arche.Lessons.Claims.P3082B09.heron
+    scope: "Full claim: the triangle is given by any three points of the plane (degenerate ones included), the sides are euclidean distances and the area is the Lebesgue measure of the convex hull."
+- id: waiting-for-heads
+  place: 'Try waiting'
+  claim: 'In independent tosses of a fair coin, the expected number of tosses until two heads have come directly after each other is $6$, and the expected number until tails has come directly after heads is $4$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B09.lean
+    declaration: Arche.Lessons.Claims.P3082B09.waiting_for_heads
+    scope: "Full claim: for the infinite product of fair coin measures, the integral of the waiting time (infinite if the pattern never comes) is 6 for heads twice and 4 for heads then tails."
+- id: the-other-size
+  place: 'Try othersize'
+  claim: 'Let $A$ be an $m$ by $n$ and $B$ an $n$ by $m$ matrix over a field, $m, n \ge 1$. If $1 - AB$ has the inverse $C$, then $1 - BA$ has the inverse $1 + BCA$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B09.lean
+    declaration: Arche.Lessons.Claims.P3082B09.the_other_size
+    scope: "Full claim over any field with m, n at least 1, with the inverse on both sides."
+- id: rooks
+  place: 'Try rooks'
+  claim: 'Let $A$ be an invertible $n$ by $n$ matrix over a field, $n \ge 1$. By adding multiples of rows to later rows and multiples of columns to later columns one can reach a matrix with exactly one entry other than $0$ in each row and column, and the places of these entries depend only on $A$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B10.lean
+    declaration: Arche.Lessons.Claims.P3082B10.rooks
+    scope: "For every n at least 1, field and invertible n by n matrix: the elementary steps (a multiple of a row added to a later row, of a column to a later column) reach a matrix with exactly one non-zero entry in each row and column, and any two such reachable matrices have their non-zero entries at the same places."
+- id: number-of-square-choices
+  place: 'Try howmany'
+  claim: 'Let a list of $m$ positive integers be given whose prime divisors are among $n$ primes. The number of parts of the list, the empty one included, whose product is a square is $2^d$ with an integer $d \ge m - n$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B10.lean
+    declaration: Arche.Lessons.Claims.P3082B10.number_of_square_choices
+    scope: "For a list of m positive integers whose prime divisors lie in a set of n primes, the number of sets of positions (the empty one included) with square product is 2 to the d for some natural d at least m minus n."
+- id: counting-atoms
+  place: 'Try chemist'
+  claim: 'The integers $a, c, d, e, f, g$ satisfy $2 = d$, $2 = 2e$, $c = d + e$, $2a + 2c = 2g$ and $2a + 8 + 4c = 4d + 4e + 2f + g$ if and only if $c = 3$, $d = 2$, $e = 1$, $g = a + 3$ and $a + 5 = 2f$. With $f = a$ only $a = 5$ remains.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B10.lean
+    declaration: Arche.Lessons.Claims.P3082B10.counting_atoms
+    scope: "The five integer equations are equivalent to the stated values of c, d, e, g and a + 5 = 2f, and with f = a the system has a solution exactly when a = 5."
+- id: drops-on-average
+  place: 'Try collector'
+  claim: 'For every $n \ge 1$ we have $\sum_{r=0}^{n-1}\frac1{1 - 2^{r-n}} < n + 2$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B10.lean
+    declaration: Arche.Lessons.Claims.P3082B10.drops_on_average
+    scope: "For every n at least 1 the sum over r from 0 to n - 1 of 1/(1 - 2^(r-n)) in the reals is less than n + 2."
+- id: a-loop-in-every-order
+  place: 'Try polygon'
+  claim: 'Let the vertices of a cycle of length $n \ge 3$ be removed one after the other, where at each removal all remaining neighbours of the removed vertex are joined. Whatever the order, exactly $n - 3$ new edges arise.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B10.lean
+    declaration: Arche.Lessons.Claims.P3082B10.a_loop_in_every_order
+    scope: "For the cycle graph on n at least 3 vertices and every order listing each vertex once, joining the remaining neighbours of each removed vertex creates exactly n - 3 new edges in total."
+- id: timetable
+  place: 'Try timetable'
+  claim: 'Let $n \ge 1$, let $R$ be a set of pairs $(i,j)$ with $i \ne j$ in $\{1, \dots, n\}$, and let $d_{ij}$ be real for $(i,j) \in R$. There are real $x_1, \dots, x_n$ with $x_j - x_i \le d_{ij}$ for all $(i,j) \in R$ if and only if every closed directed walk along pairs in $R$ has a total length $\ge 0$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B10.lean
+    declaration: Arche.Lessons.Claims.P3082B10.timetable
+    scope: "For n at least 1, any set R of pairs of different indices and real d: a real timetable exists exactly if every closed directed walk along pairs of R, given as its list of vertices, has non-negative total length."
+- id: sum-of-two-roots
+  place: 'Try rootsum'
+  claim: 'The number $x = \sqrt2 + \sqrt[3]3$ satisfies $(x^3 + 6x - 3)^2 = 2(3x^2 + 2)^2$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B10.lean
+    declaration: Arche.Lessons.Claims.P3082B10.sum_of_two_roots
+    scope: "The real number sqrt 2 plus the real cube root of 3 satisfies the stated equation."
+- id: a-positive-root
+  place: 'Try forevery'
+  claim: 'Let $p, q$ be real. Then $x^2 + px + q \ge 0$ for all real $x$ if and only if $p^2 \le 4q$. There is a real $x > 0$ with $x^2 + px + q = 0$ if and only if $q < 0$, or $p < 0$ and $p^2 \ge 4q$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/P3082B10.lean
+    declaration: Arche.Lessons.Claims.P3082B10.a_positive_root
+    scope: "For all real p and q both equivalences: non-negativity everywhere, and existence of a positive real root."

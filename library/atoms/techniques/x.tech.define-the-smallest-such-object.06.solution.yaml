@@ -17,9 +17,9 @@ source:
 solves: x.tech.define-the-smallest-such-object.06
 techniques:
 - atom: tech.check-on-generators
-  citation: '[[tech.check-on-generators]]: the elements $x$ with $g x g^{-1} \in J$ form the subgroup
-    $g^{-1} J g$, which contains $U$ and so contains $J$. Nothing is shown to exist, so the move of this
-    lesson is not made; its universal property is only used.'
+  citation: '[[tech.check-on-generators]]: the elements $x$ with $g x g^{-1} \in J$ form the subgroup $g^{-1} J
+    g$, which contains $U$ and so contains $J$. Nothing is shown to exist, so the move of this lesson is not made;
+    its universal property is only used.'
 references:
 - grp.cosets.normality-on-generators
 - grp.order.normal-subgroup-lattice
@@ -27,9 +27,14 @@ references:
 - tech.check-on-generators
 annotations:
   technique_note:
-  - '[[tech.check-on-generators]]: the elements $x$ with $g x g^{-1} \in J$ form the subgroup $g^{-1}
-    J g$, which contains $U$ and so contains $J$. Nothing is shown to exist, so the move of this lesson
-    is not made; its universal property is only used.'
+  - '[[tech.check-on-generators]]: the elements $x$ with $g x g^{-1} \in J$ form the subgroup $g^{-1} J g$, which
+    contains $U$ and so contains $J$. Nothing is shown to exist, so the move of this lesson is not made; its universal
+    property is only used.'
   related_uses:
-  - '[[grp.order.normal-subgroup-lattice]]; [[grp.solvable.derived-subgroup-functorial]], where the same
-    argument with an automorphism in place of a conjugation shows that $G''$ is characteristic; [[grp.cosets.normality-on-generators]].'
+  - '[[grp.order.normal-subgroup-lattice]]; [[grp.solvable.derived-subgroup-functorial]], where the same argument
+    with an automorphism in place of a conjugation shows that $G''$ is characteristic; [[grp.cosets.normality-on-generators]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B67.lean
+  declaration: Arche.Lessons.Sol.L8.B67.join_of_normal_subgroups
+  scope: 'For any family of normal subgroups of any group: the steps of lines D, E, A and B and that J is normal,
+    with counterexamples to the reasons in lines C and F. That no other order of the lines is a proof is left out.'

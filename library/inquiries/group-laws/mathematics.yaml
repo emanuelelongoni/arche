@@ -1,0 +1,93 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: fourth-corner
+  place: 'The law "The fourth corner", try corner'
+  claim: 'For $r, s, c, d$ in a group, $sd = (sc)(rc)^{-1}(rd)$.'
+  lean: {status: open}
+- id: coinciding-letters
+  place: 'Try overlapping'
+  claim: 'If $A, B, C, D, E$ in a group satisfy $D = CA^{-1}B$ and $A = ED^{-1}C$, then $E = B$.'
+  lean: {status: open}
+- id: corners-are-enough
+  place: 'The law "Corners are enough", try associative'
+  claim: 'Let $L$ be a finite Latin square with rows $R$, columns $C$ and symbols $S$, all of the same size $n \ge 1$, such that $L(r,c) = L(r'',c'')$, $L(r,d) = L(r'',d'')$ and $L(s,c) = L(s'',c'')$ imply $L(s,d) = L(s'',d'')$. Choose $r_0$ in $R$ and $c_0$ in $C$, and define $x \cdot y$ as $L(r, c)$ with $L(r, c_0) = x$ and $L(r_0, c) = y$. Then $S$ is a group with this product and the neutral element $L(r_0, c_0)$. Conversely the table of every group has this property.'
+  lean: {status: open}
+- id: four-letters
+  place: 'Try four'
+  claim: 'Every Latin square of order at most $4$ has the property of the fourth corner. Of the $56$ reduced Latin squares of order $5$ exactly $6$ have it, and of the $9408$ reduced Latin squares of order $6$ exactly $80$.'
+  lean: {status: open}
+- id: division-is-enough
+  place: 'Try division'
+  claim: 'Let a set have an operation $/$ and an element $e$ with $x/x = e$, $x/e = x$ and $(x/z)/(y/z) = x/y$ for all $x, y, z$. Then $xy = x/(e/y)$ makes it a group with the neutral element $e$, and $x/y = xy^{-1}$.'
+  lean: {status: open}
+- id: only-the-generators
+  place: 'The law "Only the generators", try middle'
+  claim: 'In a magma, if $(xa)y = x(ay)$ and $(xb)y = x(by)$ for all $x, y$, then $(x(ab))y = x((ab)y)$ for all $x, y$. So if a generating set of a magma consists of elements $a$ with $(xa)y = x(ay)$ for all $x, y$, the operation is associative.'
+  lean: {status: open}
+- id: one-lie
+  place: 'Try onelie'
+  claim: 'Let $G$ be a group with $n \ge 3$ elements, and change its table in one field $(p, q)$ to $w \ne pq$. Then at most $4n$ triples violate the associative law, and for each $a \ne 1$ there are $x, y$ with $(xa)y \ne x(ay)$.'
+  lean: {status: open}
+- id: good-elements-form-a-group
+  place: 'Try clever'
+  claim: 'In a finite loop the elements $a$ with $(xa)y = x(ay)$ for all $x, y$ form a group.'
+  lean: {status: open}
+- id: three-crowds
+  place: 'Try crowds'
+  claim: 'Let a finite set $S$ with a binary operation be given that is not associative. Extend the operation bilinearly to $\mathbb F_2^S$. For independent uniform $X, Y, Z$ in $\mathbb F_2^S$ the chance that $(XY)Z \ne X(YZ)$ is at least $\frac18$.'
+  lean: {status: open}
+- id: short-word-moves
+  place: 'The law "A short word moves a card", try path'
+  claim: 'For every reduced word of length $n \ge 1$ in letters and their inverses there are permutations of $\{0, \dots, n\}$ for the letters such that the word sends $0$ to $n$.'
+  lean: {status: open}
+- id: nothing-is-missing
+  place: 'The law "Nothing is missing"'
+  claim: 'If a word in letters and their inverses takes the value $1$ for all choices of permutations of all finite sets, then its reduced form is empty.'
+  lean: {status: open}
+- id: which-equations
+  place: 'Try decide'
+  claim: 'In every group $(ab)^{-1} = b^{-1}a^{-1}$, $(aba^{-1})^5 = ab^5a^{-1}$ and $a(ba)^3 = (ab)^3a$. In $S_3$ there are $a, b$ with $(ab)^2 \ne a^2b^2$.'
+  lean: {status: open}
+- id: only-clocks
+  place: 'Try onlyclocks'
+  claim: 'If a word takes the value $0$ for all choices of its letters in all groups $\mathbb Z/n$, then each letter has the exponent sum $0$ in it.'
+  lean: {status: open}
+- id: mutual-squares
+  place: 'Try mutual'
+  claim: 'If $aba^{-1} = b^2$ and $bab^{-1} = a^2$ in a group, then $a = b = 1$.'
+  lean: {status: open}
+- id: ring-in-a-finite-group
+  place: 'Try smallest'
+  claim: 'Let $n \ge 1$ and let $a_1, \dots, a_n$ in a finite group satisfy $a_ia_{i+1}a_i^{-1} = a_{i+1}^2$ for all $i$ modulo $n$. Then all $a_i$ are $1$.'
+  lean: {status: open}
+- id: product-respects-products
+  place: 'The law "Two products are one", try exchange, try homo'
+  claim: 'Let a set have two operations with a common two-sided neutral element and $(a \cdot b) * (c \cdot d) = (a * c) \cdot (b * d)$ for all $a, b, c, d$. Then the operations are equal, commutative and associative. A group satisfies $(ab)(cd) = (ac)(bd)$ for all $a, b, c, d$ if and only if it is abelian.'
+  lean: {status: open}
+- id: shapes-without-a-group
+  place: 'The law "The same from everywhere", try stick'
+  claim: 'A topological group is homogeneous. The closed interval, the wedge of two circles and the wedge of three closed intervals at an end of each carry no structure of a topological group.'
+  lean: {status: open}
+- id: no-group-on-the-sphere
+  place: 'Try ball'
+  claim: 'There is no topological group whose space is homeomorphic to the unit sphere of $\mathbb R^3$.'
+  lean: {status: open}
+- id: net-of-ten
+  place: 'Try petersen'
+  claim: 'Every automorphism $t$ of the Petersen graph with $t^2 = 1$ fixes a vertex. So no group acts simply transitively on its vertices by automorphisms.'
+  lean: {status: open}
+- id: diagonal
+  place: 'Try diagonal'
+  claim: 'In a finite group the map $x \mapsto x^2$ is a bijection if and only if the order of the group is odd.'
+  lean: {status: open}
+- id: cube-corners
+  place: 'Try cube'
+  claim: 'The group of the $48$ symmetries of the cube has subgroups isomorphic to $(\mathbb Z/2)^3$, $\mathbb Z/4 \times \mathbb Z/2$ and the dihedral group with $8$ elements that act simply transitively on the $8$ corners.'
+  lean: {status: open}
+- id: one-from-each-line
+  place: 'Try even'
+  claim: 'For $n \ge 1$ there is a permutation $\pi$ of $\mathbb Z/n$ for which $x \mapsto x + \pi(x)$ is a permutation if and only if $n$ is odd.'
+  lean: {status: open}
+- id: law-of-three-cards
+  place: 'Try threecards'
+  claim: '$a^2b^2 = b^2a^2$ holds for all $a, b$ in $S_3$, but not for all $a, b$ in $S_4$.'
+  lean: {status: open}

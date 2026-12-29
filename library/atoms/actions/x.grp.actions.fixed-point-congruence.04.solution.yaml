@@ -13,15 +13,13 @@ source:
 solves: x.grp.actions.fixed-point-congruence.04
 techniques:
 - atom: tech.count-fixed-points-mod-p
-  citation: '[[tech.orbit-sizes-divide-the-order]]: the missing step writes $|X|$ as a sum of divisors
-    of $p^n$ and notes which of those divisors are multiples of $p$. (The claim being proved is itself
-    the case $p \nmid |X|$ of [[tech.count-fixed-points-mod-p]], so that move is the conclusion here,
-    not a tool.)'
+  citation: '[[tech.orbit-sizes-divide-the-order]]: the missing step writes $|X|$ as a sum of divisors of $p^n$
+    and notes which of those divisors are multiples of $p$. (The claim being proved is itself the case $p \nmid
+    |X|$ of [[tech.count-fixed-points-mod-p]], so that move is the conclusion here, not a tool.)'
 - atom: tech.orbit-sizes-divide-the-order
-  citation: '[[tech.orbit-sizes-divide-the-order]]: the missing step writes $|X|$ as a sum of divisors
-    of $p^n$ and notes which of those divisors are multiples of $p$. (The claim being proved is itself
-    the case $p \nmid |X|$ of [[tech.count-fixed-points-mod-p]], so that move is the conclusion here,
-    not a tool.)'
+  citation: '[[tech.orbit-sizes-divide-the-order]]: the missing step writes $|X|$ as a sum of divisors of $p^n$
+    and notes which of those divisors are multiples of $p$. (The claim being proved is itself the case $p \nmid
+    |X|$ of [[tech.count-fixed-points-mod-p]], so that move is the conclusion here, not a tool.)'
 references:
 - grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
 - grp.actions.orbit-stabiliser-finite-count
@@ -31,9 +29,15 @@ references:
 - tech.orbit-sizes-divide-the-order
 annotations:
   technique_note:
-  - '[[tech.orbit-sizes-divide-the-order]]: the missing step writes $|X|$ as a sum of divisors of $p^n$
-    and notes which of those divisors are multiples of $p$. (The claim being proved is itself the case
-    $p \nmid |X|$ of [[tech.count-fixed-points-mod-p]], so that move is the conclusion here, not a tool.)'
+  - '[[tech.orbit-sizes-divide-the-order]]: the missing step writes $|X|$ as a sum of divisors of $p^n$ and notes
+    which of those divisors are multiples of $p$. (The claim being proved is itself the case $p \nmid |X|$ of [[tech.count-fixed-points-mod-p]],
+    so that move is the conclusion here, not a tool.)'
   related_uses:
-  - The same step is statement 1 of [[grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p]]
-    and the step "each term is a power $p^t$ with $t \ge 1$" of [[grp.pgroups.centre-nontrivial.proof-class-equation]].
+  - The same step is statement 1 of [[grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p]] and
+    the step "each term is a power $p^t$ with $t \ge 1$" of [[grp.pgroups.centre-nontrivial.proof-class-equation]].
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B09.lean
+  declaration: Arche.Lessons.Sol.L3.B09.fpc04
+  scope: For a group of order p^n acting on a finite set, every orbit has size dividing p^n and every orbit with
+    more than one point has size divisible by p; hence if p does not divide the size of X some point is fixed. The
+    remark on why the step is needed is left out.

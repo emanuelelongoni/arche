@@ -17,13 +17,13 @@ source:
 solves: x.tech.check-well-definedness.12
 techniques:
 - atom: tech.check-well-definedness
-  citation: '[[tech.check-well-definedness]], comparing each decomposition with the choice-free count;
-    [[tech.study-the-nth-power-map]] (proposed by the abelian cluster; not yet in the registry) for the
-    count, which is the size of the kernel of $x \mapsto 2x$.'
+  citation: '[[tech.check-well-definedness]], comparing each decomposition with the choice-free count; [[tech.study-the-nth-power-map]]
+    (proposed by the abelian cluster; not yet in the registry) for the count, which is the size of the kernel of
+    $x \mapsto 2x$.'
 - atom: tech.study-the-nth-power-map
-  citation: '[[tech.check-well-definedness]], comparing each decomposition with the choice-free count;
-    [[tech.study-the-nth-power-map]] (proposed by the abelian cluster; not yet in the registry) for the
-    count, which is the size of the kernel of $x \mapsto 2x$.'
+  citation: '[[tech.check-well-definedness]], comparing each decomposition with the choice-free count; [[tech.study-the-nth-power-map]]
+    (proposed by the abelian cluster; not yet in the registry) for the count, which is the size of the kernel of
+    $x \mapsto 2x$.'
 references:
 - grp.abelian.finite-structure
 - grp.abelian.invariant-factors
@@ -34,8 +34,14 @@ references:
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]], comparing each decomposition with the choice-free count; [[tech.study-the-nth-power-map]]
-    (proposed by the abelian cluster; not yet in the registry) for the count, which is the size of the
-    kernel of $x \mapsto 2x$.'
+    (proposed by the abelian cluster; not yet in the registry) for the count, which is the size of the kernel of
+    $x \mapsto 2x$.'
   related_uses:
   - '[[tech.check-well-definedness.eg-rank]], where $F/2F$ plays the same part; [[grp.abelian.finite-structure]],
     whose uniqueness half extends this count to all primes and powers; [[grp.abelian.invariant-factors]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B55.lean
+  declaration: Arche.Lessons.Sol.L8.B55.decompositions_compared
+  scope: Part (a) is refuted by Z/6 and Z/2 x Z/3, including the order of (1,1). Part (b) is proved for all finite
+    families of moduli at least 2 by counting the solutions of 2x = 0, which number 2^e, and the example Z/2 x Z/6
+    is checked.

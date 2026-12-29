@@ -25,9 +25,14 @@ annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'
   related_uses:
-  - The set found is the centraliser of $\lbrace (1\,2), (2\,3) \rbrace$; the centraliser of an arbitrary
-    permutation is computed the same way in [[grp.permutations.centraliser-of-permutation]]. The answer,
-    with the points $1, 2, 3$ renamed, says that a permutation commuting with $(a\,b)$ and $(b\,c)$ fixes
-    $a$, $b$ and $c$, for any three distinct points. For $n \ge 3$ every point lies in such a triple,
-    so a permutation commuting with every transposition fixes every point; this shows that the centre
-    of $S_n$ is trivial for $n \ge 3$ ([[grp.permutations.centre-of-sn]]).
+  - The set found is the centraliser of $\lbrace (1\,2), (2\,3) \rbrace$; the centraliser of an arbitrary permutation
+    is computed the same way in [[grp.permutations.centraliser-of-permutation]]. The answer, with the points $1,
+    2, 3$ renamed, says that a permutation commuting with $(a\,b)$ and $(b\,c)$ fixes $a$, $b$ and $c$, for any
+    three distinct points. For $n \ge 3$ every point lies in such a triple, so a permutation commuting with every
+    transposition fixes every point; this shows that the centre of $S_n$ is trivial for $n \ge 3$ ([[grp.permutations.centre-of-sn]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B40.lean
+  declaration: Arche.Lessons.Sol.L3.B40.cycles14
+  scope: 'For every n at least 3: the conjugation formula, both characterisations, both counts 2(n-2)! and (n-3)!,
+    triviality of the common centraliser when n is 3 and hence that S_3 is not abelian. The points 1, 2, 3 are numbered
+    0, 1, 2.'

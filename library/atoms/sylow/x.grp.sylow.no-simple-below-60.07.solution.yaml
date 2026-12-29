@@ -15,11 +15,11 @@ source:
 solves: x.grp.sylow.no-simple-below-60.07
 techniques:
 - atom: tech.compare-the-order-with-n-factorial
-  citation: None from the registry. The flaw is found by checking each congruence against the numbers;
-    the argument itself uses [[tech.normalise-a-sylow-intersection]] and [[tech.compare-the-order-with-n-factorial]].
+  citation: None from the registry. The flaw is found by checking each congruence against the numbers; the argument
+    itself uses [[tech.normalise-a-sylow-intersection]] and [[tech.compare-the-order-with-n-factorial]].
 - atom: tech.normalise-a-sylow-intersection
-  citation: None from the registry. The flaw is found by checking each congruence against the numbers;
-    the argument itself uses [[tech.normalise-a-sylow-intersection]] and [[tech.compare-the-order-with-n-factorial]].
+  citation: None from the registry. The flaw is found by checking each congruence against the numbers; the argument
+    itself uses [[tech.normalise-a-sylow-intersection]] and [[tech.compare-the-order-with-n-factorial]].
 references:
 - grp.sylow.counting-mod-higher-power
 - grp.sylow.false-converse-of-higher-power-congruence
@@ -32,8 +32,16 @@ references:
 - tech.normalise-a-sylow-intersection
 annotations:
   technique_note:
-  - None from the registry. The flaw is found by checking each congruence against the numbers; the argument
-    itself uses [[tech.normalise-a-sylow-intersection]] and [[tech.compare-the-order-with-n-factorial]].
+  - None from the registry. The flaw is found by checking each congruence against the numbers; the argument itself
+    uses [[tech.normalise-a-sylow-intersection]] and [[tech.compare-the-order-with-n-factorial]].
   related_uses:
-  - The same congruence modulo $p^2$ is read correctly at orders $24$, $36$ and $48$ in Proof B of [[grp.sylow.no-simple-below-60]],
-    and its converse fails in [[grp.sylow.false-converse-of-higher-power-congruence]].
+  - The same congruence modulo $p^2$ is read correctly at orders $24$, $36$ and $48$ in the family-by-family proof
+    of [[grp.sylow.no-simple-below-60]], and its converse fails in [[grp.sylow.false-converse-of-higher-power-congruence]].
+lean:
+  path: lean/Arche/Lessons/Sol/L5/C7.lean
+  declaration: Arche.Lessons.Sol.L5.C7.ex07
+  scope: For every simple group of order 60, steps 1 and 2 hold, no two Sylow 2-subgroups meet in order 2, the Sylow
+    2-count is 5 not 15 and distinct Sylow 2-subgroups meet trivially; 5 is 1 mod 4 and 15 is not; a group of order
+    12 with three Sylow 2-subgroups has a normal Sylow 3-subgroup; and A5 is simple of order 60 with these properties.
+    The intermediate claims of steps 4 and 5 (|M| = 4t, t = 3) are used inside the proof but not stated separately,
+    and the remark that the higher-power congruence gives no constraint is shown only through the trivial intersections.

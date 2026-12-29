@@ -23,9 +23,15 @@ references:
 - grp.order.well-defined-map
 annotations:
   technique_note:
-  - 'None from the registry. Each part applies the definition of an induced map: (a) and (b) directly,
-    and (c) to the projection, the simplest map constant on classes.'
+  - 'None from the registry. Each part applies the definition of an induced map: (a) and (b) directly, and (c) to
+    the projection, the simplest map constant on classes.'
   related_uses:
-  - Part (a) is what makes "taking the quotient" compatible with composition, which is used whenever a
-    chain of homomorphisms is passed to quotients, as in [[grp.homs.correspondence]]. Part (c) is [[grp.order.false-well-defined-so-injective]]
+  - Part (a) is what makes "taking the quotient" compatible with composition, which is used whenever a chain of
+    homomorphisms is passed to quotients, as in [[grp.homs.correspondence]]. Part (c) is [[grp.order.false-well-defined-so-injective]]
     from the other side.
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B34.lean
+  declaration: Arche.Lessons.Sol.L2.B34.induced_maps_true_false
+  scope: (a) true, for all sets and relations; (b) true; (c) false, with the projection from Z to Z/2 as witness;
+    and the corrected statements that the induced map is injective exactly when the relation is the kernel of f,
+    and f is injective exactly when moreover every class has one element.

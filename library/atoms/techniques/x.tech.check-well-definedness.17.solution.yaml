@@ -17,15 +17,13 @@ source:
 solves: x.tech.check-well-definedness.17
 techniques:
 - atom: tech.rule-out-cyclic-central-quotient
-  citation: '[[tech.work-in-a-quotient]], read upwards: the equation $xZ = (gZ)^a$, which holds in the
-    small group $G/Z$, is lifted to $x = g^a z$ with an error $z$ that is central and so does no harm.
-    [[tech.rule-out-cyclic-central-quotient]] is the habit of applying this result once it is proved,
-    so it is not tagged here.'
+  citation: '[[tech.work-in-a-quotient]], read upwards: the equation $xZ = (gZ)^a$, which holds in the small group
+    $G/Z$, is lifted to $x = g^a z$ with an error $z$ that is central and so does no harm. [[tech.rule-out-cyclic-central-quotient]]
+    is the habit of applying this result once it is proved, so it is not tagged here.'
 - atom: tech.work-in-a-quotient
-  citation: '[[tech.work-in-a-quotient]], read upwards: the equation $xZ = (gZ)^a$, which holds in the
-    small group $G/Z$, is lifted to $x = g^a z$ with an error $z$ that is central and so does no harm.
-    [[tech.rule-out-cyclic-central-quotient]] is the habit of applying this result once it is proved,
-    so it is not tagged here.'
+  citation: '[[tech.work-in-a-quotient]], read upwards: the equation $xZ = (gZ)^a$, which holds in the small group
+    $G/Z$, is lifted to $x = g^a z$ with an error $z$ that is central and so does no harm. [[tech.rule-out-cyclic-central-quotient]]
+    is the habit of applying this result once it is proved, so it is not tagged here.'
 references:
 - grp.cosets.quotient-by-centre-cyclic
 - grp.nilpotent.central-series
@@ -34,9 +32,14 @@ references:
 - tech.work-in-a-quotient
 annotations:
   technique_note:
-  - '[[tech.work-in-a-quotient]], read upwards: the equation $xZ = (gZ)^a$, which holds in the small group
-    $G/Z$, is lifted to $x = g^a z$ with an error $z$ that is central and so does no harm. [[tech.rule-out-cyclic-central-quotient]]
+  - '[[tech.work-in-a-quotient]], read upwards: the equation $xZ = (gZ)^a$, which holds in the small group $G/Z$,
+    is lifted to $x = g^a z$ with an error $z$ that is central and so does no harm. [[tech.rule-out-cyclic-central-quotient]]
     is the habit of applying this result once it is proved, so it is not tagged here.'
   related_uses:
-  - '[[grp.cosets.quotient-by-centre-cyclic]]; [[grp.pgroups.order-p-squared]], which uses this to show
-    that groups of order $p^2$ are abelian; [[grp.nilpotent.central-series]].'
+  - '[[grp.cosets.quotient-by-centre-cyclic]]; [[grp.pgroups.order-p-squared]], which uses this to show that groups
+    of order $p^2$ are abelian; [[grp.nilpotent.central-series]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B55.lean
+  declaration: Arche.Lessons.Sol.L8.B55.abelian_of_cyclic_central_quotient
+  scope: For every group and every g whose coset generates G/Z, the group is abelian; since g is arbitrary the conclusion
+    does not depend on the choice of generating coset or representative.

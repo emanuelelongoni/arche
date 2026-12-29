@@ -26,9 +26,14 @@ references:
 - lesson.grp.extensions.central-extensions
 annotations:
   technique_note:
-  - None from the registry. The witness is found among small finite groups, and its derived subgroup is
-    pulled back through the quotient by the centre.
+  - None from the registry. The witness is found among small finite groups, and its derived subgroup is pulled back
+    through the quotient by the centre.
   related_uses:
   - The same pull-back of a derived subgroup through a central quotient is used in [[grp.extensions.eg-exponent-in-small-groups]];
     $SL_2(\mathbb{F}_3)$ as a non-split central extension of $C_2$ by $A_4$ is in [[lesson.grp.extensions.central-extensions]].
     Exercise 16 shows $|G'|$ can even exceed $n$.
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B19.lean
+  declaration: Arche.Lessons.Sol.L5.B19.sl2_three
+  scope: 'The statement is false: SL_2(F_3) has centre of index 12 and derived subgroup of order 8 and exponent
+    4, and 8 does not divide 12. The explicit matrices a and b and the map to A4 used in the prose are not stated.'

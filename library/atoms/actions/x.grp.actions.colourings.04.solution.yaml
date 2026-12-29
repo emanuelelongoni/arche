@@ -20,6 +20,11 @@ annotations:
   technique_note:
   - None from the registry. The step is a known theorem applied to the element $j$ of $\mathbb{Z}/n\mathbb{Z}$.
   related_uses:
-  - 'The same computation gives the cycle type of the $j$-th power of an $n$-cycle in $S_n$: $\gcd(n,
-    j)$ cycles of length $n/\gcd(n,j)$ ([[grp.permutations.order-from-cycle-type]] treats orders of permutations);
-    it is Proof A of [[grp.actions.necklace-count]].'
+  - 'The same computation gives the cycle type of the $j$-th power of an $n$-cycle in $S_n$: $\gcd(n, j)$ cycles
+    of length $n/\gcd(n,j)$ ([[grp.permutations.order-from-cycle-type]] treats orders of permutations); it is the
+    rotation-cycle proof of [[grp.actions.necklace-count]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B08.lean
+  declaration: Arche.Lessons.Sol.L3.B08.colourings04
+  scope: 'For all n at least 1 and natural j: j has additive order n / gcd(n,j) in Z/n, the subgroup it generates
+    has that many elements and gcd(n,j) cosets, and each cycle of the rotation by j has that length.'

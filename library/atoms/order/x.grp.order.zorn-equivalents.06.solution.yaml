@@ -15,8 +15,8 @@ source:
 solves: x.grp.order.zorn-equivalents.06
 techniques:
 - atom: tech.take-a-minimal-counterexample
-  citation: '[[tech.take-a-minimal-counterexample]], in its order-theoretic form: suppose the statement
-    fails, take the least element at which it fails, and produce a smaller one.'
+  citation: '[[tech.take-a-minimal-counterexample]], in its order-theoretic form: suppose the statement fails, take
+    the least element at which it fails, and produce a smaller one.'
 references:
 - grp.order.bourbaki-witt
 - grp.order.order-isomorphism
@@ -24,9 +24,14 @@ references:
 - tech.take-a-minimal-counterexample
 annotations:
   technique_note:
-  - '[[tech.take-a-minimal-counterexample]], in its order-theoretic form: suppose the statement fails,
-    take the least element at which it fails, and produce a smaller one.'
+  - '[[tech.take-a-minimal-counterexample]], in its order-theoretic form: suppose the statement fails, take the
+    least element at which it fails, and produce a smaller one.'
   related_uses:
-  - '[[grp.order.well-founded-induction]], which is this move for any poset with the minimal condition;
-    the induction along the ordinals in Proof B of [[grp.order.bourbaki-witt]]; Exercise 18(b), where
-    a least element is sought among the powers of an element and none exists.'
+  - '[[grp.order.well-founded-induction]], which is this move for any poset with the minimal condition; the induction
+    along the ordinals in the ordinal proof of [[grp.order.bourbaki-witt]]; Exercise 18(b), where a least element
+    is sought among the powers of an element and none exists.'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B35.lean
+  declaration: Arche.Lessons.Sol.L2.B35.zorn06
+  scope: All of (a), (b) and (c), and that the argument of (a) needs only a least element of the set of points moved
+    down.

@@ -9,7 +9,7 @@ body: |-
 
   (c) Given an action of $G$ on $X$, restrict it to $N$: by hypothesis $|Y| \equiv |X| \pmod p$. By (b) and the hypothesis on $G/N$, $|\operatorname{Fix}_G(X)| = |\operatorname{Fix}_{G/N}(Y)| \equiv |Y| \pmod p$. Together, $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$. $\blacksquare$
 
-  (d) Proof B used the centrality of $Z$ twice: in step (i), only to conclude that $Z$ is normal, and in step (iii), to show that $G$ carries $\operatorname{Fix}_Z(X)$ to itself, where part (a) shows that normality is enough. So normality is all it needed. It used $|Z| = p$ only to know the congruence for $Z$ by inspection. By (c), any normal subgroup $N$ with $\lbrace e \rbrace \ne N \ne G$ will do: both $N$ and $G/N$ then have order a smaller power of $p$ ([[grp.cosets.lagrange]]), so strong induction on $n$ gives the theorem. The induction runs only if such an $N$ exists whenever $n \ge 2$, and it does: step (i) of Proof B finds a subgroup $Z$ of order $p$ inside the centre, which is normal, and $Z \ne G$ because $p < p^n$. A group of order $p$ (the case $n = 1$) needs no subgroup at all, since its orbits have size $1$ or $p$, and the case $n = 0$ is the base. So the centre was used only as a place to find a proper non-trivial normal subgroup; its elements commuting with everything was more than the proof needed.
+  (d) the central-subgroup proof used the centrality of $Z$ twice: in Step 2, only to conclude that $Z$ is normal, and in Step 4, to show that $G$ carries $\operatorname{Fix}_Z(X)$ to itself, where part (a) shows that normality is enough. So normality is all it needed. It used $|Z| = p$ only to know the congruence for $Z$ by inspection. By (c), any normal subgroup $N$ with $\lbrace e \rbrace \ne N \ne G$ will do: both $N$ and $G/N$ then have order a smaller power of $p$ ([[grp.cosets.lagrange]]), so strong induction on $n$ gives the theorem. The induction runs only if such an $N$ exists whenever $n \ge 2$, and it does: Step 2 of the central-subgroup proof finds a subgroup $Z$ of order $p$ inside the centre, which is normal, and $Z \ne G$ because $p < p^n$. A group of order $p$ (the case $n = 1$) needs no subgroup at all, since its orbits have size $1$ or $p$, and the case $n = 0$ is the base. So the centre was used only as a place to find a proper non-trivial normal subgroup; its elements commuting with everything was more than the proof needed.
 source:
   path: lessons/groups/actions/08-fixed-point-congruence.md
   first: 582
@@ -35,6 +35,12 @@ annotations:
   technique_note:
   - '[[tech.restrict-the-action-to-a-subgroup]], [[tech.work-in-a-quotient]], [[tech.ask-what-the-proof-used]].'
   related_uses:
-  - '[[grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time]], which this exercise takes
-    apart; [[grp.actions.quotient-acts-faithfully]], where a quotient acts because a normal subgroup fixes
-    every point; [[tech.induct-through-the-centre]] in the cluster on $p$-groups ([[grp.pgroups.subgroups-of-every-order]]).'
+  - '[[grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time]], which this exercise takes apart; [[grp.actions.quotient-acts-faithfully]],
+    where a quotient acts because a normal subgroup fixes every point; [[tech.induct-through-the-centre]] in the
+    cluster on $p$-groups ([[grp.pgroups.subgroups-of-every-order]]).'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B10.lean
+  declaration: Arche.Lessons.Sol.L3.B10.normalSubgroupStep
+  scope: 'Parts (a) to (c) for all groups and sets, and the facts behind (d): orders of N and G/N, existence of
+    a central subgroup of order p when n is at least 2, orbit sizes when n is 1, and the congruence for every p-group
+    by induction.'

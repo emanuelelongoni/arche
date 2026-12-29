@@ -27,8 +27,7 @@ requires:
   reason: The kernel of the map to the automorphism group is the centre.
 - atom: grp.permutations.centre-of-sn
   capability: apply
-  reason: S_2 is abelian, so its centre is the whole group, while the centre of S_n is trivial from degree
-    3.
+  reason: S_2 is abelian, so its centre is the whole group, while the centre of S_n is trivial from degree 3.
 references:
 - grp.permutations.aut-of-sn
 - grp.homs.conjugation-automorphism
@@ -37,3 +36,9 @@ source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 798
   last: 798
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B19.lean
+  declaration: Arche.Lessons.Sol.L3.B19.autSnWitness
+  scope: Proves that S_2 has order 2 and trivial automorphism group, that Aut(S_n) is isomorphic to S_n for every
+    n other than 2 and 6, that the kernel of conjugation is the centre (trivial from degree 3, all of S_2), and
+    that the claim is false.

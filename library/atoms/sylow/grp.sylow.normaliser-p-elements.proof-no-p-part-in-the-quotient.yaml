@@ -3,7 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof of the lemma: the quotient $N/S$ has order prime to $p$, so a $p$-subgroup has no image in it.**
+  **Proof of the lemma: the quotient $N/S$ has order prime to $p$, so a $p$-subgroup has a trivial image in it.**
 
   *Idea.* Prove part 3 first. Then a $p$-subgroup of $N$ maps into $N/S$ onto a subgroup whose order divides both a power of $p$ and a number prime to $p$.
 
@@ -69,8 +69,7 @@ requires:
   reason: The preimage of that subgroup would be a strictly larger p-subgroup containing S.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: The image of a p-subgroup in that quotient has prime-power order dividing an order prime to p, so it is
-    trivial.
+  reason: The order of the image of a p-subgroup in that quotient is a power of p and divides [N:S], which is prime to p, so the image is trivial.
 lean:
   path: lean/Arche/Lessons/Catalogue/Sylow/NormaliserOfASylow.lean
   declaration: Arche.Lessons.Catalogue.Sylow.NormaliserOfASylow.quotientPrimeToP

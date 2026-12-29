@@ -16,12 +16,12 @@ solves: x.tech.choose-an-extremal-object.05
 techniques:
 - atom: tech.carry-over-by-analogy
   citation: '[[tech.search-the-small-groups-first]], which finds the test case $S_3$; [[tech.carry-over-by-analogy]],
-    which puts "abelian subgroup" in place of "$p$-subgroup" and asks whether the argument survives. Beyond
-    that, the solution tells a maximal member from a member of largest order.'
+    which puts "abelian subgroup" in place of "$p$-subgroup" and asks whether the argument survives. Beyond that,
+    the solution tells a maximal member from a member of largest order.'
 - atom: tech.search-the-small-groups-first
   citation: '[[tech.search-the-small-groups-first]], which finds the test case $S_3$; [[tech.carry-over-by-analogy]],
-    which puts "abelian subgroup" in place of "$p$-subgroup" and asks whether the argument survives. Beyond
-    that, the solution tells a maximal member from a member of largest order.'
+    which puts "abelian subgroup" in place of "$p$-subgroup" and asks whether the argument survives. Beyond that,
+    the solution tells a maximal member from a member of largest order.'
 references:
 - grp.order.false-maximal-is-greatest
 - grp.sylow.false-maximal-means-largest
@@ -30,8 +30,15 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]], which finds the test case $S_3$; [[tech.carry-over-by-analogy]],
-    which puts "abelian subgroup" in place of "$p$-subgroup" and asks whether the argument survives. Beyond
-    that, the solution tells a maximal member from a member of largest order.'
+  - '[[tech.search-the-small-groups-first]], which finds the test case $S_3$; [[tech.carry-over-by-analogy]], which
+    puts "abelian subgroup" in place of "$p$-subgroup" and asks whether the argument survives. Beyond that, the
+    solution tells a maximal member from a member of largest order.'
   related_uses:
   - '[[grp.sylow.false-maximal-means-largest]], the same witness; [[grp.order.false-maximal-is-greatest]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B56.lean
+  declaration: Arche.Lessons.Sol.L8.B56.flaw_in_step_four
+  scope: Proves that step 3 holds, that the conclusion of step 4 is true for p-subgroups, that maximal p-subgroups
+    have equal order (by Sylow theory) and satisfy Exercise 4 (a), and the S3 counterexample with maximal abelian
+    subgroups of orders 2 and 3. That step 4 is not a logical consequence of its premise is shown only through this
+    abelian analogue.

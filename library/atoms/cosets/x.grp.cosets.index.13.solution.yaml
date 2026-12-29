@@ -11,7 +11,7 @@ body: |-
   (b) The cycle through $4$ is $(3\,4)$, of length $2$; $g^4 = e \in H$.
   (c) The cycle has length $4$; $g^4 = e \in H$.
 
-  In each case $k \le 4 = [S_4 : H]$, as [[grp.cosets.power-lands-in-finite-index]] says, and $k$ is the number of distinct cosets among $H, gH, g^2H, \dots$, as Proof B says. Part (a) is a second witness for [[grp.cosets.false-index-power-lands]].
+  In each case $k \le 4 = [S_4 : H]$, as [[grp.cosets.power-lands-in-finite-index]] says, and $k$ is the number of distinct cosets among $H, gH, g^2H, \dots$, as the exponent-subgroup proof says. Part (a) is a second witness for [[grp.cosets.false-index-power-lands]].
 source:
   path: lessons/groups/cosets/03-index.md
   first: 621
@@ -37,3 +37,8 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: Two permutations lie in the same left coset of H exactly when they agree at 4.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B40.lean
+  declaration: Arche.Lessons.Sol.L1.B40.index13
+  scope: The least exponents, whether the fourth power lies in H, the powers of each element, and that k is at most
+    4 and counts the distinct cosets.

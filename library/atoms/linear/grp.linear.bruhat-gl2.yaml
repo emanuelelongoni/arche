@@ -22,3 +22,10 @@ relations:
   target: grp.linear.psl2-two-transitive
   reason: B is the stabiliser of a point of the projective line, and a point stabiliser has exactly two
     double cosets exactly when the action is 2-transitive (Exercise 10).
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The pieces are made from the triangular and unitriangular groups.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It defines the group that is divided into pieces.

@@ -30,8 +30,15 @@ references:
 - grp.order.pair-gcd-lcm-and-subgroups-of-s3
 annotations:
   technique_note:
-  - None from the registry. Each part exhibits five elements and checks their meets and joins; the move
-    of looking for one of the two forbidden lattices is described under "Techniques in this lesson".
+  - None from the registry. Each part exhibits five elements and checks their meets and joins; the move of looking
+    for one of the two forbidden lattices is described under "Techniques in this lesson".
   related_uses:
-  - '[[grp.order.eg-pentagon-and-diamond]]; [[grp.order.false-every-lattice-is-a-subgroup-lattice]], where
-    $N_5$ and $M_3$ are tested as subgroup lattices; [[grp.order.eg-diamonds-among-normal-subgroups]].'
+  - '[[grp.order.eg-pentagon-and-diamond]]; [[grp.order.false-every-lattice-is-a-subgroup-lattice]], where $N_5$
+    and $M_3$ are tested as subgroup lattices; [[grp.order.eg-diamonds-among-normal-subgroups]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B24.lean
+  declaration: Arche.Lessons.Sol.L2.B24.find_M3_or_N5
+  scope: 'All four parts: copies of M3 or N5 with their meets and joins, the count of 8 elements and 4 subgroups
+    of order 3 in C3 x C3 with any three giving M3, all partitions of a three-set, the meet and join descriptions,
+    non-modularity of the partition lattice of a four-set and a copy of M3 in it. Partitions are modelled as equivalence
+    relations (Mathlib Setoid).'

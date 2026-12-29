@@ -32,7 +32,12 @@ annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'
   related_uses:
-  - Part (d) is why the count of orbits by averaging fixed points can be done one conjugacy class at a
-    time ([[grp.actions.orbit-counting]]). The computation in (c) is the one that gives $G_{h \cdot x}
-    = h G_x h^{-1}$ ([[grp.actions.stabilisers-conjugate]]), read with the roles of points and elements
-    exchanged.
+  - Part (d) is why the count of orbits by averaging fixed points can be done one conjugacy class at a time ([[grp.actions.orbit-counting]]).
+    The computation in (c) is the one that gives $G_{h \cdot x} = h G_x h^{-1}$ ([[grp.actions.stabilisers-conjugate]]),
+    read with the roles of points and elements exchanged.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B02.lean
+  declaration: Arche.Lessons.Sol.L3.B02.actions15
+  scope: Proves (a) for every action, refutes (b) with the swap on two points and proves the inclusion of Fix(g)
+    in Fix(g^2), refutes (c) with g = (12) and h = (13) on three points (hgh^-1 = (23), its fixed set is {1}, that
+    of g is {3}, h sends 3 to 1), proves Fix(hgh^-1) = h Fix(g) for every action, and proves (d) for finite X.

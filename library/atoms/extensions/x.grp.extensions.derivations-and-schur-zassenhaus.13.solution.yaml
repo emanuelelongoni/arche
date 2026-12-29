@@ -19,8 +19,8 @@ source:
 solves: x.grp.extensions.derivations-and-schur-zassenhaus.13
 techniques:
 - atom: tech.act-on-normal-subgroup-by-automorphisms
-  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]: the complement acts on the normal $C_5$
-    through $\operatorname{Aut}(C_5) \cong C_4$, and the image decides the group.'
+  citation: '[[tech.act-on-normal-subgroup-by-automorphisms]]: the complement acts on the normal $C_5$ through $\operatorname{Aut}(C_5)
+    \cong C_4$, and the image decides the group.'
 references:
 - grp.classification.order-12
 - grp.classification.order-4p
@@ -33,8 +33,15 @@ references:
 - tech.act-on-normal-subgroup-by-automorphisms
 annotations:
   technique_note:
-  - '[[tech.act-on-normal-subgroup-by-automorphisms]]: the complement acts on the normal $C_5$ through
-    $\operatorname{Aut}(C_5) \cong C_4$, and the image decides the group.'
+  - '[[tech.act-on-normal-subgroup-by-automorphisms]]: the complement acts on the normal $C_5$ through $\operatorname{Aut}(C_5)
+    \cong C_4$, and the image decides the group.'
   related_uses:
   - '[[grp.classification.order-4p]] is the same classification for every prime $p$; [[grp.classification.order-12]]
     is the case $p = 3$, where the Sylow $3$-subgroup need not be normal; [[grp.solvable.pair-groups-of-order-20-and-42]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B9.lean
+  declaration: Arche.Lessons.Sol.L5.B9.ex13
+  scope: Every group of order 20 is a semidirect product of a cyclic subgroup of order 5 by a subgroup of order
+    4, and is isomorphic to C_20, C_10 x C_2, D_10, Dic_5 (QuaternionGroup 5) or F_20 (the affine maps of F_5),
+    which are told apart by being cyclic, abelian, and having 1, 11 and 5 involutions; D_10 is isomorphic to D_5
+    x C_2. The structure of each group beyond these facts is not restated.

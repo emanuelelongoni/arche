@@ -40,8 +40,8 @@ annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]].'
   related_uses:
-  - In both checks the $n - 1$ elements with no fixed point, together with $e$, form a normal subgroup; that
-    this always happens is Frobenius's theorem, whose proof needs character theory. [[grp.actions.derangement-exists]]
+  - In both checks the $n - 1$ elements with no fixed point, together with $e$, form a normal subgroup; that this
+    always happens is Frobenius's theorem, whose proof needs character theory. [[grp.actions.derangement-exists]]
     is the weaker statement $D \ge 1$, and [[x.grp.actions.orbit-counting.16]] bounds $D$ from below in general.
 title: Exactly one fewer derangement than points
 gist: Exactly $n-1$ elements fix no point, as illustrated by $A_4$ and the affine group over $\mathbb F_5$.
@@ -77,3 +77,9 @@ relations:
 - relation: contrasts-with
   target: x.grp.actions.orbit-counting.16
   reason: There the hypothesis on fixed points is dropped and only a lower bound remains.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B13.lean
+  declaration: Arche.Lessons.Sol.L3.B13.fewDerangements
+  scope: 'The count n-1 for every finite group with a transitive action on a finite set, and both examples: hypotheses,
+    fixed points of each element type, which elements have no fixed point, and their number. The maps x to ax+b
+    are taken as a subgroup of the permutations of Z/5.'

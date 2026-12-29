@@ -19,11 +19,18 @@ references:
 - grp.order.maximal-subgroup-exists
 annotations:
   technique_note:
-  - None from the registry. The proof takes one element from outside each subgroup and asks where their
-    product lies.
+  - None from the registry. The proof takes one element from outside each subgroup and asks where their product
+    lies.
   related_uses:
-  - 'The same proof shows that the union of two subgroups $H, K$ is a subgroup only when one contains
-    the other: if $L = H \cup K$ is a subgroup, then $L$ is the union of its subgroups $H$ and $K$, so
-    one of them is not proper in $L$. Three proper subgroups can cover a group: $V_4$ is the union of
-    its three subgroups of order $2$. A finitely generated group is not the union of a chain of proper
-    subgroups, which is the proof of [[grp.order.maximal-subgroup-exists]].'
+  - 'The same proof shows that the union of two subgroups $H, K$ is a subgroup only when one contains the other:
+    if $L = H \cup K$ is a subgroup, then $L$ is the union of its subgroups $H$ and $K$, so one of them is not proper
+    in $L$. Three proper subgroups can cover a group: $V_4$ is the union of its three subgroups of order $2$. A
+    finitely generated group is not the union of a chain of proper subgroups, which is the proof of [[grp.order.maximal-subgroup-exists]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B27.lean
+  declaration: Arche.Lessons.Sol.L2.B27.poset07
+  scope: No group is the union of two proper subgroups, with lines B to F stated in order as implications under
+    the supposition of line A; line G is false (a union of subgroups is a subgroup only if one contains the other,
+    the supremum is the generated subgroup, and in V4 no two distinct subgroups of order 2 have a subgroup as union);
+    every subgroup contains the identity. The ordering of the lines is represented only by this chain of implications,
+    and the closing remarks on three subgroups and on chains are left out.

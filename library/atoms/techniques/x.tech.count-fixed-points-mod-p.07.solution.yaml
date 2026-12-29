@@ -17,8 +17,7 @@ source:
 solves: x.tech.count-fixed-points-mod-p.07
 techniques:
 - atom: tech.count-fixed-points-mod-p
-  citation: None from the registry. The solution locates a misapplied fact; steps 1 to 4, which it checks,
-    are [[tech.count-fixed-points-mod-p]].
+  citation: None from the registry. The solution locates a misapplied fact; steps 1 to 4, which it checks, are [[tech.count-fixed-points-mod-p]].
 references:
 - grp.pgroups.false-normal-of-order-p-squared-central
 - grp.pgroups.normal-of-order-p-central
@@ -26,8 +25,13 @@ references:
 - tech.rule-out-cyclic-central-quotient
 annotations:
   technique_note:
-  - None from the registry. The solution locates a misapplied fact; steps 1 to 4, which it checks, are
-    [[tech.count-fixed-points-mod-p]].
+  - None from the registry. The solution locates a misapplied fact; steps 1 to 4, which it checks, are [[tech.count-fixed-points-mod-p]].
   related_uses:
-  - '[[grp.pgroups.false-normal-of-order-p-squared-central]]; [[grp.pgroups.normal-of-order-p-central]],
-    the true statement for order $p$, where step 4 already forces $N \cap Z(G) = N$.'
+  - '[[grp.pgroups.false-normal-of-order-p-squared-central]]; [[grp.pgroups.normal-of-order-p-central]], the true
+    statement for order $p$, where step 4 already forces $N \cap Z(G) = N$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B62.lean
+  declaration: Arche.Lessons.Sol.L8.B62.sol07
+  scope: Steps 3 to 5 and the true conclusion of step 6 (N is abelian) for every finite p-group and normal subgroup
+    of order p squared, the falsity of the claim, and every stated property of the witness in the dihedral group
+    of order 8. Steps 1 and 2 are used inside the proof and not stated separately.

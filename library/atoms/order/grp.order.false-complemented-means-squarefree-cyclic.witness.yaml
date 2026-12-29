@@ -5,7 +5,7 @@ status: draft
 body: |-
   $V_4 = \lbrace e, a, b, ab \rbrace$. The complement of $\lbrace e \rbrace$ is $V_4$ and the reverse; each subgroup of order $2$ meets each of the other two in $\lbrace e \rbrace$ and joins it to $V_4$, so it has two complements. $V_4$ is not cyclic. It is the smallest witness: a group of order $1$, $2$ or $3$ is trivial or cyclic of prime order, hence cyclic of squarefree order, and the other group of order $4$, $C_4$, has a subgroup of order $2$ with no complement (the only subgroup whose intersection with it is $\lbrace e \rbrace$ is $\lbrace e \rbrace$ itself, and its join with that is not $C_4$). $S_3$ is another witness: its four non-trivial proper subgroups pairwise meet in $\lbrace e \rbrace$ and join to $S_3$.
 
-  *Where the argument fails.* A lattice of subsets is complemented and distributive. Proof A of [[grp.order.boolean-subgroup-lattice]] uses distributivity to get a cyclic group; complements alone do not give it, and in $V_4$ the complement of a subgroup of order $2$ is not even unique, which cannot happen in a distributive lattice.
+  *Where the argument fails.* A lattice of subsets is complemented and distributive. The distributivity proof of [[grp.order.boolean-subgroup-lattice]] uses distributivity to get a cyclic group; complements alone do not give it, and in $V_4$ the complement of a subgroup of order $2$ is not even unique, which cannot happen in a distributive lattice.
 source:
   path: lessons/groups/order/13-mixed-sheet.md
   first: 332
@@ -13,3 +13,11 @@ source:
 refutes: grp.order.false-complemented-means-squarefree-cyclic
 references:
 - grp.order.boolean-subgroup-lattice
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B3.lean
+  declaration: Arche.Lessons.Sol.L2.B3.complemented_not_squarefree_cyclic
+  scope: The Klein four-group has a complemented subgroup lattice with exactly two complements for each subgroup
+    of order 2 and is not cyclic; groups of order at most 3 are cyclic of squarefree order, a group of order 4 is
+    cyclic or Klein, and a cyclic one of order 4 is not complemented; S_3 is another witness with four proper non-trivial
+    subgroups; complements are unique in bounded distributive lattices. The remark about the proof of the Boolean
+    lattice theorem is left out.

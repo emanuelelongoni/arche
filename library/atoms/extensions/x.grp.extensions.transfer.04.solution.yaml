@@ -13,8 +13,7 @@ source:
 solves: x.grp.extensions.transfer.04
 techniques:
 - atom: tech.abelianise
-  citation: '[[tech.abelianise]]. The question about a homomorphism into an abelian group is pushed into
-    $G/G''$.'
+  citation: '[[tech.abelianise]]. The question about a homomorphism into an abelian group is pushed into $G/G''$.'
 references:
 - grp.extensions.burnside-normal-complement
 - grp.extensions.eg-transfer-from-s4-to-d4
@@ -25,7 +24,13 @@ annotations:
   technique_note:
   - '[[tech.abelianise]]. The question about a homomorphism into an abelian group is pushed into $G/G''$.'
   related_uses:
-  - The same reasoning shows in [[grp.extensions.eg-transfer-from-s4-to-d4]] that a transfer out of $S_4$
-    factors through $S_4/A_4$, and it is the second check in Exercise 10. The transfer is useful exactly
-    when it is not trivial, which is why theorems built on it, such as [[grp.extensions.burnside-normal-complement]],
-    produce normal subgroups of groups that are far from perfect.
+  - The same reasoning shows in [[grp.extensions.eg-transfer-from-s4-to-d4]] that a transfer out of $S_4$ factors
+    through $S_4/A_4$, and it is the second check in Exercise 10. The transfer is useful exactly when it is not
+    trivial, which is why theorems built on it, such as [[grp.extensions.burnside-normal-complement]], produce normal
+    subgroups of groups that are far from perfect.
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B23.lean
+  declaration: Arche.Lessons.Sol.L5.B23.transfer04
+  scope: For every group with G' = G, every subgroup H and every finite left transversal, the transfer is 1; also
+    A5 is perfect and has a subgroup of index 5 isomorphic to A4, with abelianisation of order 3, to which the transfer
+    is trivial. The finite-index hypothesis is carried by the finite transversal.

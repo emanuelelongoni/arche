@@ -4,7 +4,7 @@
 
 330 atoms that the proposed readings need and the library does not hold: 315 statement, 5 definition, 2 example, 5 proof, 1 construction, 2 refuted-claim.
 106 atoms that the proposed readings need and the library does not hold: 93 statement, 6 definition, 1 example, 5 proof, 1 construction.
-331 atoms that the proposed readings need and the library does not hold: 316 statement, 5 definition, 2 example, 5 proof, 1 construction, 2 refuted-claim.
+326 atoms that the proposed readings need and the library does not hold: 311 statement, 5 definition, 2 example, 5 proof, 1 construction, 2 refuted-claim.
 334 atoms that the proposed readings need and the library does not hold: 320 statement, 5 definition, 1 example, 5 proof, 1 construction, 2 refuted-claim.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
@@ -30,7 +30,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 327 atoms.
 101 atoms.
-328 atoms.
+323 atoms.
 331 atoms.
 
 ### Groups

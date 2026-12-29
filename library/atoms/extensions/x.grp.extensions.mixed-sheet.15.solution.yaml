@@ -21,11 +21,11 @@ source:
 solves: x.grp.extensions.mixed-sheet.15
 techniques:
 - atom: tech.assemble-from-normal-subgroup-and-quotient
-  citation: '[[tech.take-a-minimal-counterexample]]: the class of admissible orders is closed under taking
-    divisors, so a least counterexample is simple. [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  citation: '[[tech.take-a-minimal-counterexample]]: the class of admissible orders is closed under taking divisors,
+    so a least counterexample is simple. [[tech.assemble-from-normal-subgroup-and-quotient]].'
 - atom: tech.take-a-minimal-counterexample
-  citation: '[[tech.take-a-minimal-counterexample]]: the class of admissible orders is closed under taking
-    divisors, so a least counterexample is simple. [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  citation: '[[tech.take-a-minimal-counterexample]]: the class of admissible orders is closed under taking divisors,
+    so a least counterexample is simple. [[tech.assemble-from-normal-subgroup-and-quotient]].'
 references:
 - grp.extensions.simple-group-order-restriction
 - grp.extensions.z-group-is-solvable
@@ -36,9 +36,14 @@ references:
 - x.grp.extensions.burnside-normal-complement.05
 annotations:
   technique_note:
-  - '[[tech.take-a-minimal-counterexample]]: the class of admissible orders is closed under taking divisors,
-    so a least counterexample is simple. [[tech.assemble-from-normal-subgroup-and-quotient]].'
+  - '[[tech.take-a-minimal-counterexample]]: the class of admissible orders is closed under taking divisors, so
+    a least counterexample is simple. [[tech.assemble-from-normal-subgroup-and-quotient]].'
   related_uses:
-  - '[[grp.extensions.z-group-is-solvable]], proved by the same descent for square-free orders and beyond;
-    [[grp.solvable.feit-thompson]], which gives solvability for every odd order and is not used here;
-    [[x.grp.extensions.burnside-normal-complement.05]].'
+  - '[[grp.extensions.z-group-is-solvable]], proved by the same descent for square-free orders and beyond; [[grp.solvable.feit-thompson]],
+    which gives solvability for every odd order and is not used here; [[x.grp.extensions.burnside-normal-complement.05]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B15.lean
+  declaration: Arche.Lessons.Sol.L5.B15.ms15
+  scope: Proved for every finite group of cube-free order not divisible by 12, by induction with a normal complement
+    for the smallest prime rather than a least simple counterexample, and A5 as the example of order 60 which is
+    not solvable. The remarks on orders p^2 q and p^2 q^2 are left out.

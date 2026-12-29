@@ -4,8 +4,8 @@ cluster: permutations
 status: draft
 refutes: grp.permutations.false-aut-s6-is-a-direct-product
 title: The two centres are different
-gist: An automorphism commuting with every conjugation is the identity, while the factor of order 2 is
-  central in the direct product.
+gist: An automorphism commuting with every conjugation is the identity, while the factor of order 2 is central in
+  the direct product.
 body: |-
   *The witness*
 
@@ -37,8 +37,8 @@ requires:
   reason: Isomorphic groups have centres of the same order.
 - atom: grp.homs.inner-automorphisms
   capability: apply
-  reason: Conjugating the inner automorphism given by g by an automorphism f gives the inner automorphism
-    given by f(g).
+  reason: Conjugating the inner automorphism given by g by an automorphism f gives the inner automorphism given
+    by f(g).
 - atom: grp.permutations.centre-of-sn
   capability: apply
   reason: The centre of S_6 is trivial.
@@ -54,3 +54,9 @@ source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 800
   last: 800
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B19.lean
+  declaration: Arche.Lessons.Sol.L3.B19.autS6Witness
+  scope: Proves that Aut(S_6) has trivial centre while S_6 x C_2 has centre of order 2, so they are not isomorphic,
+    that a centreless group has centreless automorphism group, and the criterion for an index 2 normal subgroup
+    N to give an isomorphism with N x C_2 extending the inclusion of N.

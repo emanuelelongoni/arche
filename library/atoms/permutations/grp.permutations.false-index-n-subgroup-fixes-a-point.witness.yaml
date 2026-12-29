@@ -2,8 +2,9 @@ id: grp.permutations.false-index-n-subgroup-fixes-a-point.witness
 kind: witness
 cluster: permutations
 status: draft
-body: |-
-  The natural action of $PGL_2(\mathbb F_5)$ on its projective line embeds it as a subgroup of index $6$ in $S_6$ ([[grp.linear.s6-outer-automorphism-from-pgl2-f5]], part 1). The action is transitive on six points, so this subgroup has no common fixed point.
+body: The natural action of $PGL_2(\mathbb F_5)$ on its projective line embeds it as a subgroup of index $6$ in
+  $S_6$ ([[grp.linear.s6-outer-automorphism-from-pgl2-f5]], part 1). The action is transitive on six points, so
+  this subgroup has no common fixed point.
 source:
   path: lessons/groups/linear/11-exceptional-isomorphisms.md
   first: 283
@@ -15,3 +16,8 @@ requires:
 - atom: grp.linear.s6-outer-automorphism-from-pgl2-f5
   capability: apply
   reason: Its first statement supplies the specific transitive subgroup of index six.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B22.lean
+  declaration: Arche.Lessons.Sol.L3.B22.index_n_fixes_point
+  scope: Proves that the action of PGL2 over the field of five elements on its projective line, numbered by six
+    points, is an embedding into S6 with range of index six, transitive and fixing no point, so the claim is false.

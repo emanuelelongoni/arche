@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the theorem on normal subgroups: pair each normal subgroup with the central subgroups of order $p$ inside it.**
 
-  *Idea.* Count the pairs $(N, Z)$ with $N$ normal of order $p^k$ and $Z$ a central subgroup of order $p$ inside $N$. Each $N$ holds $1$ modulo $p$ such $Z$, because $N$ meets the centre; each $Z$ lies in $1$ modulo $p$ such $N$, by induction in $G/Z$; and there are $1$ modulo $p$ such $Z$.
+  *Idea.* For $k = 0$ there is only $\lbrace e \rbrace$. Let $1 \le k \le n$, and count the pairs $(N, Z)$ with $N$ normal of order $p^k$ and $Z$ a central subgroup of order $p$ inside $N$. Each $N$ holds $1$ modulo $p$ such $Z$, because $N$ meets the centre in more than $e$; each $Z$ lies in $1$ modulo $p$ such $N$, by induction in $G/Z$; and there are $1$ modulo $p$ such $Z$.
 
   *A count first.* Let $A$ be a non-trivial finite abelian $p$-group. Then the number of subgroups of order $p$ of $A$ is $(p^a - 1)/(p - 1)$ for some $a \ge 1$, so it is congruent to $1$ modulo $p$. Reason: $\Omega_1(A) = \lbrace x \in A : x^p = e \rbrace$ is an elementary abelian subgroup of $A$ ([[grp.pgroups.omega-and-p-th-powers]]), of order $p^a$ for some $a$ by [[grp.cosets.lagrange]]. Every subgroup of $A$ of order $p$ lies in $\Omega_1(A)$, since its elements satisfy $x^p = e$. And $a \ge 1$: $A$ has an element $y \ne e$, of order $p^t$ with $t \ge 1$, and $y^{p^{t-1}}$ has order $p$ ([[grp.foundations.order-of-power]]) and lies in $\Omega_1(A)$. So the subgroups of order $p$ of $A$ are those of $\Omega_1(A) \cong C_p^a$ ([[grp.pgroups.elementary-abelian-classification]]), and there are $(p^a - 1)/(p - 1) = 1 + p + \cdots + p^{a-1}$ of them ([[grp.pgroups.elementary-abelian-subgroup-count]], the case $k = 1$).
 

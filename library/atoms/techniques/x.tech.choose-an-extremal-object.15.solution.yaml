@@ -15,8 +15,8 @@ source:
 solves: x.tech.choose-an-extremal-object.15
 techniques:
 - atom: tech.choose-an-extremal-object
-  citation: '[[tech.choose-an-extremal-object]]: the improvement step (drop $s_{i+1}$) makes every step
-    of the chain strict.'
+  citation: '[[tech.choose-an-extremal-object]]: the improvement step (drop $s_{i+1}$) makes every step of the chain
+    strict.'
 references:
 - grp.abelian.minimal-number-of-generators
 - grp.cosets.lagrange
@@ -24,8 +24,13 @@ references:
 - tech.choose-an-extremal-object
 annotations:
   technique_note:
-  - '[[tech.choose-an-extremal-object]]: the improvement step (drop $s_{i+1}$) makes every step of the
-    chain strict.'
+  - '[[tech.choose-an-extremal-object]]: the improvement step (drop $s_{i+1}$) makes every step of the chain strict.'
   related_uses:
-  - '[[grp.order.chain-length-bound]]; the fourth worked instance, where the same improvement step gives
-    the exact size for a $p$-group; [[grp.abelian.minimal-number-of-generators]].'
+  - '[[grp.order.chain-length-bound]]; the fourth worked instance, where the same improvement step gives the exact
+    size for a $p$-group; [[grp.abelian.minimal-number-of-generators]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B57.lean
+  declaration: Arche.Lessons.Sol.L8.B57.minimal_generating_set_bound
+  scope: A finite group with an irredundant generating set of k elements has order at least 2^k, and C_2^k with
+    its basis vectors is an example for every k, where leaving one out generates the kernel of that coordinate,
+    of order 2^(k-1).

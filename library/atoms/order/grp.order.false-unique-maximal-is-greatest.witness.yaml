@@ -11,7 +11,7 @@ body: |-
   - $M$ is the only maximal subgroup. Let $L$ be a maximal subgroup. By the correspondence theorem ([[grp.homs.correspondence]]; $L$ is normal since $G$ is abelian), the quotient $G/L$ has no subgroup other than itself and the trivial one, and it is not trivial; so it is cyclic of prime order $p$ (Exercise 12 proves this). Every $q \in \mathbb{Q}$ is $p$ times $q/p$, so the coset of $(q, 0)$ is $p$ times the coset of $(q/p, 0)$, which is the identity of $G/L$ because $G/L$ has order $p$. So $(q, 0) \in L$ for every $q$, that is $M \subseteq L$, and $L = M$ because $M$ is maximal and $L$ is proper.
   - $M$ is not greatest. The proper subgroup $\lbrace 0 \rbrace \times C_2 = \lbrace (0, 0), (0, 1) \rbrace$ does not lie in $M$.
 
-  *Where the argument fails.* The proof for finite posets finds, above any $x$, a maximal element, and that element must be the only one. Here, above $x = \lbrace 0 \rbrace \times C_2$, the proper subgroups are the sets $A \times C_2$ with $A$ a proper subgroup of $\mathbb{Q}$, and $\mathbb{Q}$ has no maximal subgroup ([[grp.order.abelian-maximal-subgroup-criterion]]), so the climb of Proof A never stops. The group $G$ is not finitely generated, so [[grp.order.maximal-subgroup-exists]] does not apply either.
+  *Where the argument fails.* The proof for finite posets finds, above any $x$, a maximal element, and that element must be the only one. Here, above $x = \lbrace 0 \rbrace \times C_2$, the proper subgroups are the sets $A \times C_2$ with $A$ a proper subgroup of $\mathbb{Q}$, and $\mathbb{Q}$ has no maximal subgroup ([[grp.order.abelian-maximal-subgroup-criterion]]), so the climb of the climbing proof never stops. The group $G$ is not finitely generated, so [[grp.order.maximal-subgroup-exists]] does not apply either.
 source:
   path: lessons/groups/order/04-poset.md
   first: 434
@@ -21,3 +21,10 @@ references:
 - grp.homs.correspondence
 - grp.order.abelian-maximal-subgroup-criterion
 - grp.order.maximal-subgroup-exists
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B10.lean
+  declaration: Arche.Lessons.Sol.L2.B10.unique_maximal_not_greatest
+  scope: The integers with one incomparable point have exactly one maximal element and no greatest one, while finite
+    posets do satisfy the claim. In Q x C_2 the subgroup Q x 0 is the only maximal subgroup and is not greatest,
+    Q has no maximal subgroup and Q x C_2 is not finitely generated. The description of all proper subgroups above
+    0 x C_2 is left out, and uniqueness is taken from an earlier certificate.

@@ -21,11 +21,11 @@ source:
 solves: x.grp.permutations.alternating-group.18
 techniques:
 - atom: tech.conjugate-by-relabelling
-  citation: '[[tech.conjugate-by-relabelling]] in Case 2. [[tech.reach-a-known-generating-set]]: in Case
-    1 the generating set of part 1 is reached on a larger set of points.'
+  citation: '[[tech.conjugate-by-relabelling]] in Case 2. [[tech.reach-a-known-generating-set]]: in Case 1 the generating
+    set of part 1 is reached on a larger set of points.'
 - atom: tech.reach-a-known-generating-set
-  citation: '[[tech.conjugate-by-relabelling]] in Case 2. [[tech.reach-a-known-generating-set]]: in Case
-    1 the generating set of part 1 is reached on a larger set of points.'
+  citation: '[[tech.conjugate-by-relabelling]] in Case 2. [[tech.reach-a-known-generating-set]]: in Case 1 the generating
+    set of part 1 is reached on a larger set of points.'
 references:
 - grp.permutations.an-generated-by-3-cycles
 - grp.permutations.conjugation-relabels
@@ -37,9 +37,15 @@ references:
 - tech.reach-a-known-generating-set
 annotations:
   technique_note:
-  - '[[tech.conjugate-by-relabelling]] in Case 2. [[tech.reach-a-known-generating-set]]: in Case 1 the
-    generating set of part 1 is reached on a larger set of points.'
+  - '[[tech.conjugate-by-relabelling]] in Case 2. [[tech.reach-a-known-generating-set]]: in Case 1 the generating
+    set of part 1 is reached on a larger set of points.'
   related_uses:
-  - '[[grp.permutations.primitive-with-a-transposition]], where transpositions play the part of the $3$-cycles
-    and the conclusion is $S_n$; [[grp.permutations.transposition-graph]], the same argument for transpositions
-    in the language of graphs.'
+  - '[[grp.permutations.primitive-with-a-transposition]], where transpositions play the part of the $3$-cycles and
+    the conclusion is $S_n$; [[grp.permutations.transposition-graph]], the same argument for transpositions in the
+    language of graphs.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B30.lean
+  declaration: Arche.Lessons.Sol.L3.B30.ex18
+  scope: 'Proved for every n at least 3 and every set T of 3-cycles in S_n whose generated group is transitive on
+    n points: that group equals A_n. The argument enlarges full sets as in the solution, but its intermediate identities
+    are not stated separately.'

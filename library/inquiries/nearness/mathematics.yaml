@@ -1,0 +1,201 @@
+# What the text states in its own words and no atom was found to hold, with its certificates.
+- id: midpoint-table
+  place: 'Try cannot'
+  claim: 'Let $o, a, b, c$ be points of a Euclidean space of any dimension with $|o - a| = |o - b| = |o - c| = 3$. Then $|a - b|$, $|a - c|$ and $|b - c|$ are not all $6$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near1.lean
+    declaration: Arche.Lessons.Claims.Near1.midpoint_table
+    scope: "Proved in every real inner product space, of any dimension."
+- id: three-places
+  place: 'Try three'
+  claim: 'For real $a, b, c > 0$ with $a \le b + c$, $b \le a + c$ and $c \le a + b$ there are three points of the plane with these three distances.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near1.lean
+    declaration: Arche.Lessons.Claims.Near1.three_places
+    scope: "Three points of the Euclidean plane with the given side lengths are constructed."
+- id: new-distances
+  place: 'Try new'
+  claim: 'If $d$ and $d''$ are distances on a set, then so are $\min(d, 1)$, $\sqrt d$, $\frac d2$ and $d + d''$. The square of the distance $|x - y|$ on $\{0, 1, 2\}$ is none.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near1.lean
+    declaration: Arche.Lessons.Claims.Near1.new_distances
+    scope: "For any two distances on any set, min with 1, square root, half and sum are distances; on {0,1,2} the usual distance is one and its square is not."
+- id: rows
+  place: 'The law "The world of rows", try rowproof, try fewer'
+  claim: 'Let $d$ be a distance on a finite set $X$ with at least two members and $q \in X$. Then $d(x, y)$ is the maximum of $|d(x, p) - d(y, p)|$ over all $p$ in $X$, and for $x \ne y$ also the maximum over all $p \ne q$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near1.lean
+    declaration: Arche.Lessons.Claims.Near1.rows
+    scope: "On a finite set with two members or more, d(x,y) is the greatest of the differences over all p, and for x different from y also over all p other than q."
+- id: king
+  place: 'Try king'
+  claim: 'In $\mathbb R^2$ with the distance $\max(|x_1 - y_1|, |x_2 - y_2|)$ there are at most four points that have the distance $3$ from $(0, 0)$ and the distance $6$ from each other, and there are four.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near1.lean
+    declaration: Arche.Lessons.Claims.Near1.king
+    scope: "Every finite set of points of the plane with max distance that satisfies the conditions has at most four members, and one with four is given."
+- id: witnesses
+  place: 'Try where'
+  claim: 'Let $p_1, p_2, p_3$ be points of the Euclidean plane that are not on one line. If $|x - p_i| = |y - p_i|$ for $i = 1, 2, 3$, then $x = y$. For any two points $p_1, p_2$ there are different $x, y$ with $|x - p_i| = |y - p_i|$ for $i = 1, 2$. In a set with $n \ge 2$ members in which different members have the distance $1$, a subset $P$ has the property that each member $x$ is determined by its distances from the members of $P$ if and only if $P$ has at least $n - 1$ members.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near1.lean
+    declaration: Arche.Lessons.Claims.Near1.witnesses
+    scope: "All three parts: three points of the Euclidean plane not on a line determine a point, two never do, and in a finite set with all distances 1 a subset determines everyone exactly if it has at least n-1 members."
+- id: tree-table
+  place: 'The law "A table that is a tree"'
+  claim: 'Let $d$ be a distance on a finite set $X$, not empty. There are a finite tree with positive lengths of its edges and a map from $X$ to its vertices such that $d(x, y)$ is always the length of the path between the images, if and only if for all $x, y, z, w$ in $X$ the two largest of $d(x, y) + d(z, w)$, $d(x, z) + d(y, w)$, $d(x, w) + d(y, z)$ are equal. It is enough to ask this for all $x, y, z$ and one fixed $w$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near1.lean
+    declaration: Arche.Lessons.Claims.Near1.tree_table
+    scope: "Both directions for a finite non-empty set, with a tree on finitely many vertices and positive edge lengths, and that for any one fixed w the condition for all x, y, z suffices."
+- id: equal-heights
+  place: 'Try clock'
+  claim: 'Let $d$ be the distance of a table that is a tree, and let $x, y, z$ have the same distance from $o$. Then the two largest of $d(x, y)$, $d(x, z)$, $d(y, z)$ are equal.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near1.lean
+    declaration: Arche.Lessons.Claims.Near1.equal_heights
+    scope: "A table that is a tree is stated as a tree with positive edge lengths realising the distance; then the two largest of the three distances are equal."
+- id: four-points
+  place: 'Try quadrilateral'
+  claim: 'For points $a, b, c, d$ of a Euclidean space $|a - b|^2 + |b - c|^2 + |c - d|^2 + |d - a|^2 - |a - c|^2 - |b - d|^2 = |a - b + c - d|^2$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near1.lean
+    declaration: Arche.Lessons.Claims.Near1.four_points
+    scope: "Proved in every real inner product space."
+- id: cube
+  place: 'The law "The cube does not lie flat"'
+  claim: 'Let $n \ge 1$ and let $d(x, y)$ be the number of places in which $x, y \in \{0, 1\}^n$ differ. If $f$ maps $\{0, 1\}^n$ to a Euclidean space of any dimension with $d(x, y) \le |f(x) - f(y)| \le D\,d(x, y)$ for all $x, y$, then $D \ge \sqrt n$. For $D = \sqrt n$ there is such a map.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near2.lean
+    declaration: Arche.Lessons.Claims.Near2.cube
+    scope: "Both parts for every n at least 1: the lower bound for maps into Euclidean spaces of any finite dimension, and a map with D equal to the square root of n. Distance is the Hamming distance on Fin n to Bool."
+- id: flat-table
+  place: 'The law "A table that is flat"'
+  claim: 'Let $d$ be a distance on a finite set $X$ and $o \in X$. There is a map $f$ from $X$ to a Euclidean space of finite dimension with $|f(x) - f(y)| = d(x, y)$ for all $x, y$ if and only if $\sum_{x, y} c_xc_y\bigl(d(o, x)^2 + d(o, y)^2 - d(x, y)^2\bigr) \ge 0$ for all real $c_x$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near2.lean
+    declaration: Arche.Lessons.Claims.Near2.flat_table
+    scope: "The full equivalence for a distance on a finite set with a chosen point; Euclidean spaces of finite dimension."
+- id: root-of-tree
+  place: 'Try root'
+  claim: 'Let $d$ be the distance of a finite table that is a tree. Then there is a map $f$ from the table to a Euclidean space of finite dimension with $|f(x) - f(y)|^2 = d(x, y)$ for all $x, y$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near2.lean
+    declaration: Arche.Lessons.Claims.Near2.root_of_tree
+    scope: "Proved for a table given by a map into a finite tree with positive edge lengths, the distance being the sum of the lengths along the path between the images."
+- id: equally-far
+  place: 'The law "Everybody is equally far"'
+  claim: 'Let $k \ge 2$, $n \ge 1$ and $t > 0$, and let $x_1, \dots, x_k$ be independent and uniformly distributed in $\{0, 1\}^n$. The probability that for some $i < j$ the number of places in which $x_i$ and $x_j$ differ has a distance of at least $tn$ from $\frac n2$ is at most $\frac{k^2}{8t^2n}$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near2.lean
+    declaration: Arche.Lessons.Claims.Near2.equally_far
+    scope: "The bound on the share of all k-tuples of corners (uniform independent choice stated as counting). The assumption that k is at least 2 is not needed."
+- id: exactly-equal
+  place: 'Try exact'
+  claim: 'If $m$ points of the Euclidean space $\mathbb R^n$ have the distance $1$ from each other, then $m \le n + 1$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near2.lean
+    declaration: Arche.Lessons.Claims.Near2.exactly_equal
+    scope: "At most n+1 points at pairwise distance 1 in Euclidean n-space."
+- id: nearly-equal
+  place: 'Chapter "Very many dimensions"'
+  claim: 'There are $10^{10}$ members of $\{0, 1\}^{10000}$ of which any two differ in more than $4500$ and in less than $5500$ places.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near2.lean
+    declaration: Arche.Lessons.Claims.Near2.nearly_equal
+    scope: "Existence of 10^10 different members of the 10000-cube with all pairwise Hamming distances strictly between 4500 and 5500."
+- id: newcomer
+  place: 'The law "The newcomer"'
+  claim: 'Let $d$ be a distance on a set $X$ and $f : X \to [0, \infty)$. There is a set $Y \supseteq X$ with a distance that extends $d$ and a member $p$ of $Y$ with $d(p, x) = f(x)$ for all $x \in X$, if and only if $f(x) - f(y) \le d(x, y) \le f(x) + f(y)$ for all $x, y \in X$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near2.lean
+    declaration: Arche.Lessons.Claims.Near2.newcomer
+    scope: "The full equivalence; the larger set is taken in the same universe as X and contains it through an injective map."
+- id: carried-on
+  place: 'Try guest'
+  claim: 'Let $d$ be a distance on $X$, let $A$ be a finite subset, not empty, and let $f : A \to [0, \infty)$ satisfy $f(a) - f(b) \le d(a, b) \le f(a) + f(b)$ on $A$. Then $g(y) = \min_{a \in A}(f(a) + d(a, y))$ satisfies the same inequalities on $X$, and $g = f$ on $A$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near2.lean
+    declaration: Arche.Lessons.Claims.Near2.carried_on
+    scope: "The minimum formula gives a non-negative function with both inequalities everywhere and equal to f on A."
+- id: nobody-missing
+  place: 'The law "Nobody is missing"'
+  claim: 'Let $d$ be a distance on a set $X$, not empty, and let $\hat X$ be the set of all $f : X \to [0, \infty)$ with $f(x) - f(y) \le d(x, y) \le f(x) + f(y)$ for all $x, y$ and $\inf f = 0$. Then $\sup_x |f(x) - g(x)|$ is a distance on $\hat X$ for which $\hat X$ is complete, $x \mapsto d(x, \cdot)$ preserves distances, its image is dense, and the distance of $f$ from $d(x, \cdot)$ is $f(x)$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near2.lean
+    declaration: Arche.Lessons.Claims.Near2.nobody_missing
+    scope: "All parts: the supremum is finite and a distance, every Cauchy sequence has a limit, the copies preserve distances, are dense, and lie at distance f(x) from f."
+- id: one-and-two
+  place: 'Try onetwo, chapter "A house with room for everybody"'
+  claim: 'For $m < n$ in $\mathbb N$ let $d(m, n) = d(n, m)$ be $1$ if the binary digit of $n$ that stands for $2^m$ is $1$, and $2$ if it is $0$, and let $d(n, n) = 0$. This is a distance. For each finite subset $A$ of $\mathbb N$ and each $f : A \to \{1, 2\}$ there is $n \notin A$ with $d(m, n) = f(m)$ for all $m \in A$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near3.lean
+    declaration: Arche.Lessons.Claims.Near3.one_and_two
+    scope: "All parts are proved: the formula, that it is a distance on the natural numbers, and the extension to every finite set with wished values 1 or 2."
+- id: house
+  place: 'The law "The house", try build, try same'
+  claim: 'There is a countable set $U$, not empty, with a distance with rational values, such that for each finite subset $A$ of $U$, not empty, and each $f : A \to \mathbb Q \cap [0, \infty)$ with $f(a) - f(b) \le d(a, b) \le f(a) + f(b)$ on $A$ there is $u \in U$ with $d(u, a) = f(a)$ for all $a \in A$. If $U$ and $V$ are two such sets, each bijection that preserves distances between finite subsets of $U$ and of $V$, not empty, extends to a bijection $U \to V$ that preserves distances. Each countable set with a distance with rational values has a map to $U$ that preserves distances.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near3.lean
+    declaration: Arche.Lessons.Claims.Near3.house
+    scope: "A countable non-empty house with rational distances exists, any finite distance-preserving bijection between two houses extends to an isometry of the houses, and every countable metric space with rational distances embeds in every house. The houses and the embedded sets are taken in Lean's lowest universe."
+- id: no-distance
+  place: 'The law "No distance says it"'
+  claim: 'There is no distance $d$ on the set of all functions $\mathbb R \to \mathbb R$ such that for all $f$ and $f_1, f_2, \dots$ the numbers $d(f_n, f)$ tend to $0$ if and only if $f_n(x)$ tends to $f(x)$ for each $x$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near3.lean
+    declaration: Arche.Lessons.Claims.Near3.no_distance
+    scope: "No function satisfying the rules of a distance on all real functions has exactly pointwise convergence as its convergence to 0 of distances. Nothing is left out."
+- id: capital
+  place: 'Try capital'
+  claim: 'Let $n \ge 3$ and $h_1, \dots, h_n > 0$, and let $d(0, i) = h_i$ and $d(i, j) = h_i + h_j$ for $i \ne j$ in $\{1, \dots, n\}$. This is a distance on $\{0, 1, \dots, n\}$ that no map to a Euclidean space preserves. If all $h_i$ are equal, some map from $\{1, \dots, n\}$ to a Euclidean space preserves it.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near3.lean
+    declaration: Arche.Lessons.Claims.Near3.capital
+    scope: "For towns indexed by Fin n with the capital added, the table is a distance, no map into any real inner product space preserves it, and for equal h a map of the towns into a Euclidean space preserves it."
+- id: nobody-closer
+  place: 'Try closer'
+  claim: 'Let $d$ be a distance on a finite set $X$ and $f : X \to X$ with $d(f(x), f(y)) \ge d(x, y)$ for all $x, y$. Then $d(f(x), f(y)) = d(x, y)$ for all $x, y$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near3.lean
+    declaration: Arche.Lessons.Claims.Near3.nobody_closer
+    scope: "Proved for every finite metric space. Nothing is left out."
+- id: one-for-all
+  place: 'Try serve'
+  claim: 'Let $p_1, \dots, p_m \in \mathbb R^n$, $m, n \ge 1$, let $r_1, \dots, r_m \ge 0$, and let $\|\cdot\|$ be the largest absolute value of a coordinate. If $\|p_i - p_j\| \le r_i + r_j$ for all $i, j$, there is $q$ with $\|q - p_i\| \le r_i$ for all $i$. In the Euclidean plane this is false for three points at the distance $1$ from each other and the radii $\frac12$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near3.lean
+    declaration: Arche.Lessons.Claims.Near3.one_for_all
+    scope: "The common point is found for the largest-coordinate norm on R^n, and in the Euclidean plane three points at distance 1 exist and no point is within 1/2 of all of any such three."
+- id: odd-distances
+  place: 'Try odd'
+  claim: 'There are no four points of the Euclidean plane whose six distances are odd integers.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Claims/Near3.lean
+    declaration: Arche.Lessons.Claims.Near3.odd_distances
+    scope: "No four points of the Euclidean plane have all six distances odd integers. Nothing is left out."

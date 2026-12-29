@@ -20,11 +20,11 @@ references:
 - grp.foundations.false-join-is-product-set
 annotations:
   technique_note:
-  - None from the registry. Each step is tested against the definitions, and the failing step is confirmed
-    by a witness.
+  - None from the registry. Each step is tested against the definitions, and the failing step is confirmed by a
+    witness.
   related_uses:
-  - The same confusion of the join with the product set is [[grp.foundations.false-join-is-product-set]];
-    compare [[grp.cosets.false-product-is-subgroup]].
+  - The same confusion of the join with the product set is [[grp.foundations.false-join-is-product-set]]; compare
+    [[grp.cosets.false-product-is-subgroup]].
 requires:
 - atom: grp.cosets.product-is-subgroup
   capability: apply
@@ -32,3 +32,8 @@ requires:
 - atom: grp.cosets.eg-pentagon-in-d4
   capability: apply
   reason: The subgroups of D_4 for which step (2) and the conclusion fail.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B37.lean
+  declaration: Arche.Lessons.Sol.L1.B37.dedekind06
+  scope: For every group the sound steps and the exact condition for step 2, the repaired identity when HK equals
+    KH, and the witness in the dihedral group of order 8 inside the permutations of four points.

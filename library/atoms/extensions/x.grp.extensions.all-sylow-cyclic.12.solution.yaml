@@ -18,8 +18,13 @@ references:
 - grp.sylow.order-pq-structure
 annotations:
   technique_note:
-  - None from the registry. The missing step is arithmetic on the order of $r$ modulo $p$, with Lagrange's
-    theorem in $(\mathbb{Z}/p)^\times$.
+  - None from the registry. The missing step is arithmetic on the order of $r$ modulo $p$, with Lagrange's theorem
+    in $(\mathbb{Z}/p)^\times$.
   related_uses:
-  - This is the proof of [[grp.extensions.cyclic-numbers]]; [[grp.classification.cyclic-orders]] proves
-    the same theorem by a minimal counterexample. The case of two primes is part 4 of [[grp.sylow.order-pq-structure]].
+  - This is the proof of [[grp.extensions.cyclic-numbers]]; [[grp.classification.cyclic-orders]] proves the same
+    theorem by a minimal counterexample. The case of two primes is part 4 of [[grp.sylow.order-pq-structure]].
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B1.lean
+  declaration: Arche.Lessons.Sol.L5.B1.missing_step
+  scope: 'The missing step: if gcd(N, phi(N)) = 1, mn = N, r^n = 1 mod m and gcd(m, n(r-1)) = 1 then m = 1, with
+    m and n positive. Uses the certified lemma of the cyclic numbers theorem.'

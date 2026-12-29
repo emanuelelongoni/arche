@@ -10,6 +10,7 @@ export default function AccountPage() {
       <Header />
       <main className="page page--account">
         <h1 className="t-h1">Your account</h1>
+        <p><a href="/way#journey">Your journey</a></p>
         <Account />
       </main>
     </>

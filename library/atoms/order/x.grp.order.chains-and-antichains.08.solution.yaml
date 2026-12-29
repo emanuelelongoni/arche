@@ -15,8 +15,8 @@ source:
 solves: x.grp.order.chains-and-antichains.08
 techniques:
 - atom: tech.test-against-infinite-groups
-  citation: '[[tech.test-against-infinite-groups]]: the counting step is tested against an infinite group
-    and breaks there.'
+  citation: '[[tech.test-against-infinite-groups]]: the counting step is tested against an infinite group and breaks
+    there.'
 references:
 - grp.order.conjugates-form-antichain
 - grp.order.eg-conjugating-into-is-a-monoid
@@ -24,8 +24,11 @@ references:
 - tech.test-against-infinite-groups
 annotations:
   technique_note:
-  - '[[tech.test-against-infinite-groups]]: the counting step is tested against an infinite group and
-    breaks there.'
+  - '[[tech.test-against-infinite-groups]]: the counting step is tested against an infinite group and breaks there.'
   related_uses:
-  - Proof A of [[grp.order.conjugates-form-antichain]], where the same count is used with $H$ finite;
-    [[grp.order.eg-conjugating-into-is-a-monoid]].
+  - The size proof of [[grp.order.conjugates-form-antichain]], where the same count is used with $H$ finite; [[grp.order.eg-conjugating-into-is-a-monoid]].
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B11.lean
+  declaration: Arche.Lessons.Sol.L2.B11.step_four_is_wrong
+  scope: Doubling is a bijection of Z onto the even integers; the translation and doubling witness in the permutations
+    of Q; steps 2, 3 and 5 for any group; step 4 and the conclusion hold when H is finite.

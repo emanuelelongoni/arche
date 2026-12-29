@@ -28,10 +28,16 @@ references:
 - tech.act-by-conjugation-on-subgroups
 annotations:
   technique_note:
-  - None from the registry. The solution computes the induced permutation of the subgroups from the known
-    automorphism groups, and counts poset automorphisms by what they do to the atoms.
+  - None from the registry. The solution computes the induced permutation of the subgroups from the known automorphism
+    groups, and counts poset automorphisms by what they do to the atoms.
   related_uses:
   - In $C_6$ the poset sees a symmetry the group does not have, as in [[grp.order.false-lattice-isomorphism-keeps-normality]].
     For $C_n$ in general the kernel is all of $\operatorname{Aut}(C_n)$, by the same argument; the homomorphism
-    $G \to \operatorname{Aut}(G)$ by conjugation, composed with this one, is the action of $G$ on its
-    subgroups by conjugation ([[tech.act-by-conjugation-on-subgroups]]).
+    $G \to \operatorname{Aut}(G)$ by conjugation, composed with this one, is the action of $G$ on its subgroups
+    by conjugation ([[tech.act-by-conjugation-on-subgroups]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B26.lean
+  declaration: Arche.Lessons.Sol.L2.B26.iso14
+  scope: 'For C6, V4 and S3: the number of order automorphisms of the subgroup lattice (2, 6, 24), and the kernel
+    and image of the map sending an automorphism to the induced one (C6 all and trivial with Aut(C6) of order 2;
+    V4 trivial and everything; S3 trivial and of order 6, equal to the lattice automorphisms fixing A3).'

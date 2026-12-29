@@ -23,11 +23,11 @@ source:
 solves: x.grp.permutations.cayley.10
 techniques:
 - atom: tech.compute-order-as-lcm
-  citation: '[[tech.compute-order-as-lcm]] for $C_6$; [[tech.orbit-sizes-divide-the-order]] for $C_2^3$,
-    where the orbit sizes are forced to be powers of $2$ and their sum bounds the order.'
+  citation: '[[tech.compute-order-as-lcm]] for $C_6$; [[tech.orbit-sizes-divide-the-order]] for $C_2^3$, where the
+    orbit sizes are forced to be powers of $2$ and their sum bounds the order.'
 - atom: tech.orbit-sizes-divide-the-order
-  citation: '[[tech.compute-order-as-lcm]] for $C_6$; [[tech.orbit-sizes-divide-the-order]] for $C_2^3$,
-    where the orbit sizes are forced to be powers of $2$ and their sum bounds the order.'
+  citation: '[[tech.compute-order-as-lcm]] for $C_6$; [[tech.orbit-sizes-divide-the-order]] for $C_2^3$, where the
+    orbit sizes are forced to be powers of $2$ and their sum bounds the order.'
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.stabilisers-conjugate
@@ -41,9 +41,15 @@ references:
 - tech.orbit-sizes-divide-the-order
 annotations:
   technique_note:
-  - '[[tech.compute-order-as-lcm]] for $C_6$; [[tech.orbit-sizes-divide-the-order]] for $C_2^3$, where
-    the orbit sizes are forced to be powers of $2$ and their sum bounds the order.'
+  - '[[tech.compute-order-as-lcm]] for $C_6$; [[tech.orbit-sizes-divide-the-order]] for $C_2^3$, where the orbit
+    sizes are forced to be powers of $2$ and their sum bounds the order.'
   related_uses:
-  - '[[grp.permutations.eg-cayley-minimal-degrees]], where the same orbit argument shows that $Q_8$ needs
-    $8$ points; [[grp.permutations.landau-function]], the largest element order in $S_n$; [[grp.actions.transitive-is-coset-action]],
+  - '[[grp.permutations.eg-cayley-minimal-degrees]], where the same orbit argument shows that $Q_8$ needs $8$ points;
+    [[grp.permutations.landau-function]], the largest element order in $S_n$; [[grp.actions.transitive-is-coset-action]],
     which turns a faithful transitive action into a subgroup with trivial core.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B32.lean
+  declaration: Arche.Lessons.Sol.L3.B32.minimalDegrees
+  scope: For C4, V4, S3, D4, C6 and C2 x C2 x C2 an injective homomorphism into Sym(n) exists for n = 4, 4, 3, 4,
+    5, 6 and into no smaller symmetric group. The bound for C2 x C2 x C2 is proved by comparing Sylow 2-subgroups
+    of Sym(5) with D4, not by the orbit-size argument, and C4 by element orders rather than the cited theorem.

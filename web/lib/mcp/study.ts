@@ -1,5 +1,6 @@
 // What one reader has done, told to their assistant, and what they want to keep from a conversation.
 import { inWords, isRead } from "../handwriting/lines";
+import { endingOf } from "../ending";
 import { nextData } from "../next";
 import { isWorth, VERSION } from "../study/backup";
 import { joinDone } from "../study/done";
@@ -30,6 +31,8 @@ export function told(papers: Paper[], now: number, reviews: Reviewed[] = []): st
   const { kept, said: words } = joinDone({ kept: { v: 1, piles: {}, met: {}, log: [] }, said: null }, papers, VERSION);
   const said = words ?? NOTHING;
   const d = nextData();
+  const ending = said.goal?.startsWith("atom:") ? endingOf(said.goal.slice(5)) : null;
+  if (ending) d.endings = { [said.goal!.slice(5)]: ending };
   const parts: string[] = [];
   if (kept.log.length || said.began) {
     const b = beliefOf(d, kept.log, said, now);
@@ -41,7 +44,10 @@ export function told(papers: Paper[], now: number, reviews: Reviewed[] = []): st
     const path = pathOf(d, b, kept.log, said, now);
     if (path && !path.reached) {
       const left = path.stations.flatMap((s) => s.read.flatMap((r) => (r.has ? [] : [r.of])));
-      list(`Their aim is “${d.readings.find((r) => `read:${r.id}` === path.goal.id)?.plain ?? plain(path.goal.title)}”. They seem to have ${path.had} of the ${path.all} readings on the way, and the others take about ${path.minutes} minutes. The next of them, in order:`, left.slice(0, WAY));
+      const entries = path.last.filter((e) => !e.has);
+      const reading = entries.reduce((n, e) => n + e.minutes, 0);
+      list(`Their aim is “${d.readings.find((r) => `read:${r.id}` === path.goal.id)?.plain ?? ending?.plain ?? plain(path.goal.title)}”. They seem to have ${path.had} of the ${path.all} readings on the way, and the others take about ${path.minutes - reading} minutes. The next of them, in order:`, left.slice(0, WAY));
+      if (entries.length) parts.push(`${left.length ? "After these readings" : `On the way to their aim, “${ending!.plain}”, only`} entries of the library are left, about ${reading} minutes, in order:\n${entries.slice(0, WAY).map((e) => `- ${e.plain} (${e.kind}) ${SITE}${e.href}`).join("\n")}`);
     }
     list(`To be asked about again now, at ${SITE}/next:`, due(d, b, kept.log, now).slice(0, 8));
     const soon = rests(d, kept.log).flatMap((r, i) => (r && r.due > now && r.due < now + AHEAD * DAY && b.held[i] >= 0.4 ? [{ i, at: r.due }] : []));

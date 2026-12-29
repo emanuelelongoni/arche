@@ -41,9 +41,15 @@ annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'
   related_uses:
-  - The least common multiple of cycle lengths is also the tool for the largest order of an element of
-    $S_n$, and the order of a product of two commuting elements whose cyclic subgroups meet only in $e$,
-    such as two disjoint cycles or two elements of coprime orders, is the least common multiple of their
-    orders ([[tech.compute-order-as-lcm]]); without that condition it can be smaller, as for $g$ and $g^{-1}$.
-    Tabulating small cases before a conjecture is also the method of [[x.grp.actions.orbit-stabiliser.16]],
-    on groups with few conjugacy classes.
+  - The least common multiple of cycle lengths is also the tool for the largest order of an element of $S_n$, and
+    the order of a product of two commuting elements whose cyclic subgroups meet only in $e$, such as two disjoint
+    cycles or two elements of coprime orders, is the least common multiple of their orders ([[tech.compute-order-as-lcm]]);
+    without that condition it can be smaller, as for $g$ and $g^{-1}$. Tabulating small cases before a conjecture
+    is also the method of [[x.grp.actions.orbit-stabiliser.16]], on groups with few conjugacy classes.
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B02.lean
+  declaration: Arche.Lessons.Sol.L3.B02.actions14
+  scope: Proves the table of mu(n) for n from 2 to 12, the formula mu(n) = sum of the prime-power factors for every
+    n >= 2, and mu(n) = n exactly when n is a prime power. Faithful actions on k points are injective homomorphisms
+    from ZMod n into Perm (Fin k). The upper bound uses translation on the disjoint union of the cyclic groups of
+    prime-power order. The closing remarks (mu not increasing, non-cyclic groups) are left out.

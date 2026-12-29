@@ -17,18 +17,24 @@ source:
 solves: x.grp.extensions.schur-centre-finite-index.07
 techniques:
 - atom: tech.test-against-infinite-groups
-  citation: '[[tech.test-against-infinite-groups]] (the hunt is among infinite groups, since a finite
-    group has finite derived subgroup).'
+  citation: '[[tech.test-against-infinite-groups]] (the hunt is among infinite groups, since a finite group has
+    finite derived subgroup).'
 references:
 - grp.products.semidirect-product
 - grp.zoo.euclidean-plane
 - tech.test-against-infinite-groups
 annotations:
   technique_note:
-  - '[[tech.test-against-infinite-groups]] (the hunt is among infinite groups, since a finite group has
-    finite derived subgroup).'
+  - '[[tech.test-against-infinite-groups]] (the hunt is among infinite groups, since a finite group has finite derived
+    subgroup).'
   related_uses:
-  - The same construction, a free abelian group with a finite group acting on it, gives the symmetry groups
-    of plane patterns inside the isometries of the plane ([[grp.zoo.euclidean-plane]]); with $\sigma =
-    -1$ it is the infinite dihedral group of the first false statement, in two dimensions. A centre that
-    is infinite but of infinite index also occurs in $\mathbb{Z} \times D_\infty$.
+  - The same construction, a free abelian group with a finite group acting on it, gives the symmetry groups of plane
+    patterns inside the isometries of the plane ([[grp.zoo.euclidean-plane]]); with $\sigma = -1$ it is the infinite
+    dihedral group of the first false statement, in two dimensions. A centre that is infinite but of infinite index
+    also occurs in $\mathbb{Z} \times D_\infty$.
+lean:
+  path: lean/Arche/Lessons/Sol/L5/B19.lean
+  declaration: Arche.Lessons.Sol.L5.B19.swap_semidirect
+  scope: Z^2 semidirect C2 with the swap action is finitely generated, has an abelian subgroup of index 2, has derived
+    subgroup exactly the pairs (t,-t) which is infinite, has centre the diagonal, infinite and of infinite index,
+    and is not isomorphic to the infinite dihedral group. The other examples named as possible are not treated.

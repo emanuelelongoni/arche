@@ -1,0 +1,16 @@
+.hv-spot {
+  cursor: pointer;
+}
+.hv-spot:focus {
+  outline: none;
+}
+.hv-spot:focus-visible .hit {
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+}
+.hv-spot circle:not(.hit) {
+  fill: var(--ink-5);
+}
+.hv-spot [data-on]:not(.hit) {
+  fill: var(--canopy);
+}

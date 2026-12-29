@@ -26,17 +26,23 @@ source:
 solves: x.grp.order.chains-and-antichains.04
 techniques:
 - atom: tech.double-inclusion
-  citation: '[[tech.double-inclusion]] in (a), where the chain $E$ is shown to be inside $C \cup D$, the
-    other inclusion being given.'
+  citation: '[[tech.double-inclusion]] in (a), where the chain $E$ is shown to be inside $C \cup D$, the other inclusion
+    being given.'
 references:
 - grp.order.chain-length-bound
 - grp.order.covering-and-hasse
 - tech.double-inclusion
 annotations:
   technique_note:
-  - '[[tech.double-inclusion]] in (a), where the chain $E$ is shown to be inside $C \cup D$, the other
-    inclusion being given.'
+  - '[[tech.double-inclusion]] in (a), where the chain $E$ is shown to be inside $C \cup D$, the other inclusion
+    being given.'
   related_uses:
-  - The equality case of [[grp.order.chain-length-bound]], where a chain of subgroups of greatest length
-    is assembled from steps of prime index; Proof B of [[grp.order.covering-and-hasse]], where chains
-    of covers are joined end to end.
+  - The equality case of [[grp.order.chain-length-bound]], where a chain of subgroups of greatest length is assembled
+    from steps of prime index; the interval-splitting proof of [[grp.order.covering-and-hasse]], where chains of
+    covers are joined end to end.
+lean:
+  path: lean/Arche/Lessons/Sol/L2/B11.lean
+  declaration: Arche.Lessons.Sol.L2.B11.maximal_chains_between
+  scope: 'All claims for any poset: the interval characterisation, (a) true, (b) true and degenerate, the witness
+    in the four-element chain for (c), the repaired statement with a minimal and c maximal, and that a literal maximal
+    chain from a to b forces a minimal and b maximal.'

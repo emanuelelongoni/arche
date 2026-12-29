@@ -15,19 +15,19 @@ source:
 solves: x.tech.count-two-ways.06
 techniques:
 - atom: tech.count-elements-until-no-room
-  citation: '[[tech.count-two-ways]] for step 2; [[tech.count-elements-until-no-room]] for steps 2 to
-    5 together, in a variant. The registry''s form of that move assumes that no Sylow subgroup is normal
-    and shows that the elements the Sylow subgroups force exceed $|G|$. Here the count of step 2, which
-    is the counting half of that move, leaves exactly $4$ elements, and steps 3 to 5 fit $P$ into them;
-    in the contradiction form, two different Sylow $2$-subgroups would together contain at least $5$ elements
-    whose order is not $3$, and there are only $4$.'
+  citation: '[[tech.count-two-ways]] for step 2; [[tech.count-elements-until-no-room]] for steps 2 to 5 together,
+    in a variant. The registry''s form of that move assumes that no Sylow subgroup is normal and shows that the
+    elements the Sylow subgroups force exceed $|G|$. Here the count of step 2, which is the counting half of that
+    move, leaves exactly $4$ elements, and steps 3 to 5 fit $P$ into them; in the contradiction form, two different
+    Sylow $2$-subgroups would together contain at least $5$ elements whose order is not $3$, and there are only
+    $4$.'
 - atom: tech.count-two-ways
-  citation: '[[tech.count-two-ways]] for step 2; [[tech.count-elements-until-no-room]] for steps 2 to
-    5 together, in a variant. The registry''s form of that move assumes that no Sylow subgroup is normal
-    and shows that the elements the Sylow subgroups force exceed $|G|$. Here the count of step 2, which
-    is the counting half of that move, leaves exactly $4$ elements, and steps 3 to 5 fit $P$ into them;
-    in the contradiction form, two different Sylow $2$-subgroups would together contain at least $5$ elements
-    whose order is not $3$, and there are only $4$.'
+  citation: '[[tech.count-two-ways]] for step 2; [[tech.count-elements-until-no-room]] for steps 2 to 5 together,
+    in a variant. The registry''s form of that move assumes that no Sylow subgroup is normal and shows that the
+    elements the Sylow subgroups force exceed $|G|$. Here the count of step 2, which is the counting half of that
+    move, leaves exactly $4$ elements, and steps 3 to 5 fit $P$ into them; in the contradiction form, two different
+    Sylow $2$-subgroups would together contain at least $5$ elements whose order is not $3$, and there are only
+    $4$.'
 references:
 - grp.sylow.elements-of-order-p
 - grp.sylow.order-12
@@ -36,11 +36,16 @@ references:
 - tech.count-two-ways.eg-sylow-count-in-gl2
 annotations:
   technique_note:
-  - '[[tech.count-two-ways]] for step 2; [[tech.count-elements-until-no-room]] for steps 2 to 5 together,
-    in a variant. The registry''s form of that move assumes that no Sylow subgroup is normal and shows
-    that the elements the Sylow subgroups force exceed $|G|$. Here the count of step 2, which is the counting
-    half of that move, leaves exactly $4$ elements, and steps 3 to 5 fit $P$ into them; in the contradiction
-    form, two different Sylow $2$-subgroups would together contain at least $5$ elements whose order is
-    not $3$, and there are only $4$.'
+  - '[[tech.count-two-ways]] for step 2; [[tech.count-elements-until-no-room]] for steps 2 to 5 together, in a variant.
+    The registry''s form of that move assumes that no Sylow subgroup is normal and shows that the elements the Sylow
+    subgroups force exceed $|G|$. Here the count of step 2, which is the counting half of that move, leaves exactly
+    $4$ elements, and steps 3 to 5 fit $P$ into them; in the contradiction form, two different Sylow $2$-subgroups
+    would together contain at least $5$ elements whose order is not $3$, and there are only $4$.'
   related_uses:
   - '[[grp.sylow.elements-of-order-p]]; [[grp.sylow.order-12]]; [[tech.count-two-ways.eg-sylow-count-in-gl2]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B64.lean
+  declaration: Arche.Lessons.Sol.L8.B64.sylowElementCount
+  scope: In every group of order 12 with no normal Sylow 3-subgroup there are exactly 8 elements of order 3, found
+    by counting pairs, and the Sylow 2-subgroup is normal. The A4 example is proved too, with its four Sylow 3-subgroups,
+    eight three-cycles and normal subgroup of order 4 and exponent 2 formed by the other elements.

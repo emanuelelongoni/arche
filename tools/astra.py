@@ -124,7 +124,7 @@ class Tree:
         elif kind == "inquiry":
             own = self.asking.get(name, [])
         elif kind in ("page", "guide"):
-            own = [p for p in (f"{base}.md", f"{base}.mathematics.yaml") if p in self.files]
+            own = [p for p in (f"{base}.md", f"{base}.mathematics.yaml", f"{base}.bench.yaml", f"{base}.again.yaml") if p in self.files]
         else:
             own = [p for p in (f"{base}.{ENDS.get(kind, 'yaml')}",) if p in self.files]
         if not own:

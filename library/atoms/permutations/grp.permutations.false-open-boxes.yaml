@@ -1,0 +1,17 @@
+id: grp.permutations.false-open-boxes
+kind: refuted-claim
+cluster: permutations
+status: draft
+title: Open boxes are of no use to the others
+gist: Perhaps the team gains nothing if opened boxes stay open for those who come later.
+body: Suppose that in the game of [[grp.permutations.best-plan]] the people come one after another and the boxes stay
+  open, so that everybody sees what the earlier ones have opened. Each may still open at most $m$ closed boxes. Then
+  no plan wins with a greater chance than the share of the permutations without a cycle longer than $m$.
+source:
+  path: docs/commissions/trust/boxes-and-nails.md
+  original: true
+references: []
+requires:
+- atom: grp.permutations.best-plan
+  capability: read
+  reason: The game with closed boxes and its best chance.

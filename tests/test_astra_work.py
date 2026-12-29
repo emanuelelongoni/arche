@@ -306,6 +306,52 @@ def test_what_the_plan_puts_first_is_read_first(desk, github, capsys):
     assert "page:grp.z" not in capsys.readouterr().out
 
 
+
+def test_what_the_plan_puts_first_comes_before_what_a_session_left_behind(desk, github, capsys):
+    (desk / "library/pages").mkdir()
+    (desk / "library/pages/grp.z.md").write_text("A page.\n")
+    (desk / w.NOTES / "plan.json").write_text('{"skip": [], "asked": [], "first": ["page:grp.z"]}')
+    git(desk, "add", "-A")
+    git(desk, "commit", "-qm", "first")
+    git(desk, "push", "-q", "origin", "HEAD:main")
+    w.main(["next", "certify"])
+    certificate(desk, "COne1", ["grp.a.p"])
+    w.main(["save", "COne1"])
+    older(github, w.STALE + 1)
+    capsys.readouterr()
+    w.main(["next"])
+    assert "page:grp.z" in capsys.readouterr().out
+    w.main(["next"])
+    assert "COne1: certify" in capsys.readouterr().out
+
+
+def test_a_proof_with_a_settled_certificate_is_still_read(desk, github):
+    library = w.Library()
+    records = ([], {"atom:grp.a.p"}, [])
+    piece = {"name": "COne1", "kind": "certify", "units": ["atom:grp.a.p"], "state": "done", "comment": 1,
+             "at": w.now().isoformat()}
+    assert w.to_review(library, [{**piece, "turn": w.OPUS}], records, ["atom:grp.a.p"]) is None
+    assert w.to_review(library, [{**piece, "turn": w.CLOSED}], records, ["atom:grp.a.p"])["units"] == ["atom:grp.a.p"]
+
+
+def test_the_plan_can_put_a_whole_pull_request_first(desk, github):
+    for number, name in ((7, "one"), (8, "two")):
+        git(desk, "checkout", "-q", "-b", f"claude/{name}", "origin/main")
+        (desk / f"library/developments/dev.{name}.md").write_text("A new reading.\n")
+        (desk / f"library/atoms/c/grp.{name}.yaml").write_text(f"id: grp.{name}\nkind: theorem\ncluster: c\nbody: New.\n")
+        git(desk, "add", "library")
+        git(desk, "commit", "-qm", name)
+        git(desk, "push", "-q", "origin", f"claude/{name}")
+        github.setdefault("pulls", []).append(pull(number, f"claude/{name}", "main"))
+    git(desk, "fetch", "-q", "origin")
+    library, records, seen = w.Library(), ([], set(), []), set()
+    while piece := w.to_review(library, [], records, ["pull:8"], seen):
+        assert piece["place"] == 8
+        seen |= set(piece["units"])
+    assert seen == {"reading:dev.two", "atom:grp.two"}
+    assert w.to_review(library, [], records, ["pull:12345"]) is None
+
+
 def test_a_claim_written_on_one_line_counts():
     short = "- id: one\n  lean: {status: open, scope: To be written.}\n- id: two\n  lean: {status: certified, path: x}\n"
     assert w.entries(short, "open") == ["one"]
@@ -536,3 +582,156 @@ def test_the_claims_of_a_pull_request_can_let_the_others_go_first(desk, github):
     assert w.to_certify(w.Library(last=[7]), [])["start"] == "claude/two"
     first = {**w.to_certify(w.Library(last=[7]), []), "comment": 1, "state": "working", "at": w.now().isoformat()}
     assert w.to_certify(w.Library(last=[7]), [first])["start"] == "claude/one"  # still before what is merged
+
+
+def pull(number, branch, base=astra.AHEAD.removeprefix("origin/")):
+    return {"id": -number, "number": number, "draft": False, "head": {"ref": branch, "repo": {"full_name": astra.REPO}}, "base": {"ref": base}}
+
+
+def test_the_writer_hears_of_certificates_on_their_own_pull_request(desk, github, tmp_path, monkeypatch, capsys):
+    git(desk, "checkout", "-q", "-b", "claude/new")
+    (desk / "library/atoms/c/grp.n.p.yaml").write_text(proof("grp.n.p", "grp.n", "09-new"))
+    git(desk, "add", "-A")
+    git(desk, "commit", "-qm", "new")
+    git(desk, "push", "-q", "origin", "claude/new")
+    git(desk, "checkout", "-q", "main")
+    github["pulls"] = [pull(7, "claude/new")]
+    w.main(["next", "certify"])
+    name = w.board()[0]["name"]
+    certificate(desk, name, ["grp.n.p"])
+    run = w.run
+    monkeypatch.setattr(w, "run", lambda *a, **k: "ACCEPTED" if "lean_accept.py" in str(a[1]) else run(*a, **k))
+    report = tmp_path / "report.md"
+    report.write_text(f"## {astra.NAME} certificates: {name}\n")
+    w.main(["finish", name, "--report", str(report)])
+    assert len(github[7]) == 1 and "1 certificates" in github[7][0]["body"] and "#77" in github[7][0]["body"]
+    capsys.readouterr()
+    w.main(["board"])
+    assert f"for #7        {name}" in capsys.readouterr().out
+
+
+def test_a_review_goes_to_a_pull_request_that_is_open_and_changes_the_text(desk, github, tmp_path):
+    ahead = astra.AHEAD.removeprefix("origin/")
+    (desk / "library/developments/dev.a.md").write_text("A reading ahead.\n")
+    git(desk, "commit", "-qam", "ahead")
+    git(desk, "push", "-q", "origin", f"HEAD:{ahead}", "HEAD:claude/same")
+    github["pulls"] = [pull(5, "claude/same", "main")]
+    claim = w.to_review(w.Library(), w.board(), astra.ledger())
+    assert claim["place"] == 5
+    github["pulls"] = [pull(6, "claude/same")]  # the same commit, but it changes nothing there
+    w.main(["next", "review"])
+    assert w.board()[0]["place"] == astra.LEDGER
+    # given out for 5, which has been merged since; 8 changes the text now
+    claim = {**claim, "said": ""}
+    git(desk, "checkout", "-q", "-b", "claude/later")
+    (desk / "library/developments/dev.a.md").write_text("A later reading.\n")
+    git(desk, "commit", "-qam", "later")
+    git(desk, "push", "-q", "origin", "claude/later")
+    github["pulls"] = [pull(8, "claude/later")]
+    assert w.writers(claim) == 8
+    github["pulls"] = []
+    assert w.writers(claim) is None
+
+
+def test_a_lane_belongs_to_the_session_that_names_it(desk, github, tmp_path, capsys):
+    for name in ("b", "c"):
+        (desk / f"library/developments/dev.{name}.md").write_text("A reading.\n")
+    (desk / w.NOTES / "plan.json").write_text(json.dumps(
+        {"skip": [], "asked": [], "first": ["reading:dev.a"], "lanes": {"study": ["reading:dev.b", "reading:dev.a"]}}))
+    git(desk, "add", "-A")
+    git(desk, "commit", "-qm", "lanes")
+    git(desk, "push", "-q", "origin", "HEAD:main")
+    report, reply = tmp_path / "r.md", tmp_path / "a.md"
+    report.write_text(f"## {astra.NAME} review\n")
+    reply.write_text("## Opus 5.6 answer\n")
+
+    def next_units(*args):
+        capsys.readouterr()
+        w.main(["next", *args])
+        said = capsys.readouterr().out
+        return [u for u in ("reading:dev.a", "drills:dev.a", "reading:dev.b", "reading:dev.c") if f"{u}\n" in said]
+
+    assert next_units("review") == ["reading:dev.c"]
+    assert next_units("review") == []  # what is left is kept for the lane, also the drills and what the plan puts first
+    assert next_units("--lane", "study") == ["reading:dev.b"]
+    name = next(c["name"] for c in w.board() if c["units"] == ["reading:dev.b"])
+    w.main(["post", name, "--report", str(report)])
+    w.main(["answer", name, "--report", str(reply)])
+    assert next_units("review") == []
+    assert next_units("--lane", "study") == ["reading:dev.b"]  # the answer to its report, before new work
+    w.main(["post", name, "--report", str(report)])
+    w.main(["answer", name, "--report", str(reply)])
+    assert next_units("--lane", "study") == ["reading:dev.b"]
+    w.main(["post", name, "--report", str(report), "--settled"])
+    assert next_units("--lane", "study") == ["reading:dev.a", "drills:dev.a"]
+    assert next_units("--lane", "study") == []
+    with pytest.raises(SystemExit, match="no lane other"):
+        w.main(["next", "--lane", "other"])
+
+
+def test_an_answer_that_its_lane_leaves_lying_goes_to_any_session(desk, github):
+    claim = {"name": "N1", "kind": "review", "units": ["reading:dev.a"], "state": "done", "turn": w.ASTRA, "lane": "study",
+             "at": w.now().isoformat(), "comment": 1}
+    todo = {"asked": [], "lanes": {"study": ["reading:dev.a"]}}
+    library, records = w.Library(), ([], set(), [])
+    assert w.choose("review", [claim], library, todo, records) is None
+    claim["at"] = (w.now() - datetime.timedelta(hours=w.STALE + 1)).isoformat()
+    assert w.choose("review", [claim], library, todo, records)["name"] == "N1"
+
+
+def test_kinds_that_are_certified_here_stay_out_merged_or_not(desk, github):
+    git(desk, "checkout", "-q", "-b", "claude/one", "origin/main")
+    (desk / "library/atoms/c/grp.n.s.yaml").write_text(proof("grp.n.s", "grp.n", "04-four").replace("kind: proof", "kind: solution"))
+    git(desk, "add", "library")
+    git(desk, "commit", "-qm", "one")
+    git(desk, "push", "-q", "origin", "claude/one")
+    git(desk, "checkout", "-q", "main")
+    (desk / "library/atoms/c/grp.a.s.yaml").write_text(proof("grp.a.s", "grp.a", "01-one").replace("kind: proof", "kind: solution"))
+    git(desk, "add", "library")
+    git(desk, "commit", "-qm", "merged")
+    git(desk, "push", "-q", "origin", "main", f"main:{astra.AHEAD.removeprefix('origin/')}")
+    github["pulls"] = [{"number": 7, "id": 0, "draft": False, "base": {"ref": "main"},
+                        "head": {"ref": "claude/one", "repo": {"full_name": astra.REPO}}}]
+
+    def units(everything=False, **more):
+        return {unit for _, _, _, unit, *_ in w.uncertified(w.Library(**more), set(), {}, everything)}
+
+    assert units() - units(here=["solution"]) == {"atom:grp.a.s", "atom:grp.n.s"}
+    assert "atom:grp.a.p" in units(here=["solution"])
+    assert units(everything=True, here=["solution"]) == units()
+
+
+def test_proofs_that_the_plan_leaves_to_sessions_here_stay_out(desk, github):
+    def units(everything=False, **more):
+        return {unit for _, _, _, unit, *_ in w.uncertified(w.Library(**more), set(), {}, everything)}
+
+    assert "atom:grp.a.p" in units()
+    assert units() - units(ours=["grp.a.p"]) == {"atom:grp.a.p"}
+    assert units(everything=True, ours=["grp.a.p"]) == units()
+
+
+def test_claims_that_are_certified_here_stay_out(desk, github):
+    (desk / "library/pages").mkdir()
+    (desk / "library/pages/grp.z.mathematics.yaml").write_text("- id: one\n  lean:\n    status: open\n")
+    git(desk, "add", "library")
+    git(desk, "commit", "-qm", "claims")
+    git(desk, "push", "-q", "origin", "main", f"main:{astra.AHEAD.removeprefix('origin/')}")
+
+    def files(**more):
+        return [t[3] for t in w.uncertified(w.Library(**more), set(), {}) if t[3].startswith("file:")]
+
+    assert files() == ["file:library/pages/grp.z.mathematics.yaml"]
+    assert files(here=["claims"]) == []
+
+
+def test_a_certificate_that_is_enough_spares_the_review(desk, github):
+    text = proof("grp.a.p", "grp.a", "01-one")
+    for name, folder in (("grp.a.p", "Sol/L1"), ("grp.b.p", "Index")):
+        lean = f"lean:\n  path: lean/Arche/Lessons/{folder}/One.lean\n  declaration: x\n"
+        (desk / f"library/atoms/c/{name}.yaml").write_text(text.replace("grp.a.p", name) + lean)
+    git(desk, "add", "library")
+    git(desk, "commit", "-qm", "certified")
+    git(desk, "push", "-q", "origin", "main", f"main:{astra.AHEAD.removeprefix('origin/')}")
+    both, records = ["atom:grp.a.p", "atom:grp.b.p"], ([], {"atom:grp.a.p", "atom:grp.b.p"}, [])
+    assert w.to_review(w.Library(), [], records, both)["units"] == both
+    assert w.to_review(w.Library(enough=["lean/Arche/Lessons/Sol/"]), [], records, both)["units"] == ["atom:grp.b.p"]

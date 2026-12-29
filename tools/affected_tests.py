@@ -19,7 +19,7 @@ The rules, in order, for each changed path:
    only the tests whose text names the changed file: its atom ID or the ID's
    family (`mod.cone.`), its source unit, its cluster, or its Lean file. Most
    content changes select nothing.
-5. `docs/`, `lessons/`, `web/`, `design/`, `.claude/` and Markdown select nothing.
+5. `docs/`, `lessons/`, `web/`, `apps/`, `design/`, `.claude/` and Markdown select nothing.
 
 Rule 4 is a text match, not proof of independence. The full suite still runs on
 main twice a week (.github/workflows/validate.yml).
@@ -34,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EVERYTHING = ["tests"]
 WHOLE_SUITE = ("tests/conftest.py", "schema/", ".github/workflows/")
-NOTHING = ("docs/", "lessons/", "web/", "design/", "authoring/", "jobs/", ".claude/", ".agents/",
+NOTHING = ("docs/", "lessons/", "web/", "apps/", "design/", "authoring/", "jobs/", ".claude/", ".agents/",
            "LICENSE", "vercel.json", ".gitignore")
 # Data that only one tool module reads: a change is a change to that module.
 DATA = {"commission/": "commission", "graph/": "mmgraph", "spec/": "mmgraph"}

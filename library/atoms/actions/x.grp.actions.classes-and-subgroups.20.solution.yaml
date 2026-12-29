@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Answer.** Step (3) is wrong. Step (2) leaves $3$ as a possible size, and it occurs: the three transpositions form a class of size $3$, which is odd. In fact the class equation is $6 = 1 + 2 + 3$, and $Z(S_3) = \lbrace e \rbrace$.
 
-  Steps (1) and (2) are true, and (4) and (5) follow correctly from what comes before them. The same argument is valid for a group of order $p^n$ with $p$ prime, where every class size greater than $1$ is a power of $p$ greater than $1$ ([[grp.actions.eg-centre-of-a-p-group]]).
+  Steps (1) and (2) are true, and (4) and (5) follow correctly from what comes before them. The same argument is valid for a group of order $p^n$ with $p$ prime and $n \ge 1$, where every class size greater than $1$ is a power of $p$ greater than $1$ ([[grp.actions.eg-centre-of-a-p-group]]).
 source:
   path: lessons/groups/actions/11-classes-and-subgroups.md
   first: 1006
@@ -22,3 +22,9 @@ annotations:
   related_uses:
   - '[[grp.actions.false-every-group-has-non-trivial-centre]] states the general error; [[grp.actions.fixed-point-congruence]]
     is the correct version for $p$-groups acting on any finite set.'
+lean:
+  path: lean/Arche/Lessons/Sol/L3/B00.lean
+  declaration: Arche.Lessons.Sol.L3.B00.solution_20
+  scope: 'For S_3: steps (1) and (2) are true, step (3) is false because the three transpositions form a class of
+    size 3, (4) and (5) follow as inferences, the class sizes are 1, 2, 3 and the centre is trivial. The same argument
+    is proved for every group of order p^n with p prime and n at least 1.'

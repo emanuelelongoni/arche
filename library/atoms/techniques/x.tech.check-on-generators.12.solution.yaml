@@ -17,13 +17,13 @@ source:
 solves: x.tech.check-on-generators.12
 techniques:
 - atom: tech.check-on-generators
-  citation: '[[tech.search-the-small-groups-first]] for the verdict: the solution tests whether the set
-    in question is closed under products, finds that it is not, and looks for a witness in the smallest
-    non-abelian group. The remark on abelian groups uses [[tech.check-on-generators]].'
+  citation: '[[tech.search-the-small-groups-first]] for the verdict: the solution tests whether the set in question
+    is closed under products, finds that it is not, and looks for a witness in the smallest non-abelian group. The
+    remark on abelian groups uses [[tech.check-on-generators]].'
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]] for the verdict: the solution tests whether the set
-    in question is closed under products, finds that it is not, and looks for a witness in the smallest
-    non-abelian group. The remark on abelian groups uses [[tech.check-on-generators]].'
+  citation: '[[tech.search-the-small-groups-first]] for the verdict: the solution tests whether the set in question
+    is closed under products, finds that it is not, and looks for a witness in the smallest non-abelian group. The
+    remark on abelian groups uses [[tech.check-on-generators]].'
 references:
 - grp.homs.determined-on-generators
 - grp.zoo.dn
@@ -31,10 +31,16 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]] for the verdict: the solution tests whether the set in question
-    is closed under products, finds that it is not, and looks for a witness in the smallest non-abelian
-    group. The remark on abelian groups uses [[tech.check-on-generators]].'
+  - '[[tech.search-the-small-groups-first]] for the verdict: the solution tests whether the set in question is closed
+    under products, finds that it is not, and looks for a witness in the smallest non-abelian group. The remark
+    on abelian groups uses [[tech.check-on-generators]].'
   related_uses:
   - '[[grp.homs.determined-on-generators]] is the correct statement, for two homomorphisms; in $D_4$ ([[grp.zoo.dn]]),
-    conjugation by $s$ sends $r$ to $r^{-1}$ and $s$ to $s = s^{-1}$, but sends $rs$ to $r^{-1} s$, which
-    is not $(rs)^{-1} = rs$ because $r^2 \ne e$: a second witness.'
+    conjugation by $s$ sends $r$ to $r^{-1}$ and $s$ to $s = s^{-1}$, but sends $rs$ to $r^{-1} s$, which is not
+    $(rs)^{-1} = rs$ because $r^2 \ne e$: a second witness.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B53.lean
+  declaration: Arche.Lessons.Sol.L8.B53.ex12
+  scope: False, with S3 and its two adjacent transpositions and the identity automorphism; the statement holds for
+    every abelian group and every finite group of order below 6, and S3 has order 6. The D4 witness in the annotations
+    is left out.

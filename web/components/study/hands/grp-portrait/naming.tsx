@@ -19,9 +19,9 @@ export function Naming({ from, star }: { from: [string, Names][]; star?: boolean
     if (held !== i) set(names.map((v, j) => (j === held ? names[i] : j === i ? names[held] : v)));
     hold(null);
   };
-  const step = Math.min((names[1] - names[0] + n) % n, (names[0] - names[1] + n) % n);
   // Lines join the points whose names follow one another.
   const place = names.map((_, k) => names.indexOf(k));
+  const step = Math.min((place[1] - place[0] + n) % n, (place[0] - place[1] + n) % n);
   return (
     <>
       <Choose names={from.map((f) => f[0])} at={from.findIndex((f) => f[1].join() === names.join())} on={(i) => (set(from[i][1]), hold(null))} label="Name tags" />

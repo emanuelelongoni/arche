@@ -118,7 +118,7 @@ Join the middles of the sides of a square. You get another square, smaller and t
 
 So the group of the square is just as much the group of the other square. It does not belong to one of them more than to the other. That is what the additional automorphism means.
 
-The same thing happens in space. The middles of the faces of a cube are the corners of an octahedron, and both have the same motions. There the group can tell the two apart a little better, because three is not four: [three faces meet at a corner of the cube](/read/dev.geo.motions.solids.three-pentagons), and four edges bound a face.
+The same thing happens in space. The middles of the faces of a cube are the corners of an octahedron, and both have the same motions. There the group knows a little more. It can tell the axes through the corners of the cube from the axes through the middles of its faces, because three is not four: [three faces meet at a corner of the cube](/read/dev.geo.motions.solids.three-pentagons), and four edges bound a face. But it does not say whether the cube or the octahedron was drawn.
 
 :::write whole-proof proof | The eight automorphisms, from memory
 Let $r$ and $s$ generate the group $D_4$ of the square, with $r$ of order four and $srs = r^{-1}$, $s^2 = e$. Show that there are at most eight automorphisms. Then give one that is not a conjugation, and prove both that it is an automorphism and that it is no conjugation.

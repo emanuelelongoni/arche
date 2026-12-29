@@ -134,7 +134,7 @@ So for every $n \ge 3$, odd or even, the group $D_n$ has $n\varphi(n)$ automorph
 No. The pentagon and the five-pointed star have the same corners and the same ten permutations.
 :::
 
-One could try to do better. Perhaps there is a clever sentence about the ten permutations that says "$x$ and $y$ are neighbours in the pentagon". The renaming $x \mapsto 2x$ shows that there is none. It keeps everything that can be said about points with the help of the list, and it carries neighbours to points that are not neighbours. So no sentence of this kind can be true for neighbours only.
+One could try to do better. Perhaps there is a clever sentence about the ten permutations that says "$x$ and $y$ are neighbours in the pentagon". The renaming $x \mapsto 2x$ shows that there is none. It keeps everything that can be said about points with the help of the list, and it carries neighbours to points that are not neighbours. So no sentence of this kind is true for all neighbours and for no other two points.
 
 That is a method, and it goes far beyond figures. To show that something [cannot be defined](/atom/logic.sentences.definable), change it, and keep all that the definition would be allowed to use.
 
@@ -155,7 +155,7 @@ Conversely let $\pi D\pi^{-1} = D$, and let $\rho(x) = x + 1$. Then $\pi\rho\pi^
 - A group of permutations sorts the pairs of points into families. It does not say which family was meant.
 - To find all renamings that keep a group, ask where one element of a special order can go.
 - To show that something cannot be told, find a change that keeps all the data and alters the thing itself.
-- The numbers $3$, $4$ and $6$ are the ones for which only $1$ and $-1$ have an inverse.
+- Among the numbers $n \ge 3$, only for $3$, $4$ and $6$ do no remainders except $1$ and $-1$ have an inverse.
 
 ## Problems
 

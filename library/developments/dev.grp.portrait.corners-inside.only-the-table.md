@@ -134,7 +134,7 @@ These three groups are isomorphic: the group of the motions of an equilateral tr
 
 So the three vectors are the corners. Each of them belongs to a matrix of order two, the one that leaves this vector alone.
 
-Another example: the equation $x^3 = 2$ has three complex solutions. [The symmetries of the numbers that can be made from them](/atom/fld.galois.correspondence) exchange the three solutions in all six ways. Whoever knows only the table of these symmetries can find the three solutions in it, as the three elements of order two.
+Another example: the equation $x^3 = 2$ has three complex solutions. [The symmetries of the numbers that can be made from them](/atom/fld.galois.eg-cubics) exchange the three solutions in all six ways. Whoever knows only the table of these symmetries can find the three solutions in it, as the three elements of order two.
 
 :::write whole-proof proof | All automorphisms, from memory
 Let $G$ be the group of all permutations of three points. Show that every automorphism of $G$ is a conjugation, and that different elements of $G$ give different conjugations.

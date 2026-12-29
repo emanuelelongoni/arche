@@ -100,9 +100,9 @@ In the group of the regular pentagon, how many relabellings give the same automo
 Only one. Every mirror goes through a single corner. So different corners have different stabilisers, and there is only one possible $y$.
 :::
 
-If the stabiliser of a point consists of $e$ alone, every automorphism is visible. For it carries $\lbrace e \rbrace$ to $\lbrace e \rbrace$, and this is the stabiliser of every point. An example is a group that [acts on itself by multiplication](/read/dev.grp.actions.regular.two-translations). So there is always a picture on which nothing is hidden. It has as many points as the group has elements.
+If $G$ is transitive and the stabiliser of a point consists of $e$ alone, every automorphism is visible. For it carries $\lbrace e \rbrace$ to $\lbrace e \rbrace$, and this is the stabiliser of every point. An example is a group that [acts on itself by multiplication](/read/dev.grp.actions.regular.two-translations). So there is always a picture on which nothing is hidden. It has as many points as the group has elements.
 
-But fewer points can be enough. The four corners of the square together with the middles of the four sides show all eight automorphisms. This is part of the problem at the end.
+But fewer points can be enough. The five corners of the regular pentagon show [all twenty automorphisms](/atom/grp.portrait.polygon-relabellings) of its group, which has ten elements. And the points need not form one orbit. The four corners of the square together with the middles of the four sides show all eight automorphisms of its group. This is part of the problem at the end.
 
 :::recall guess
 Eight ways. And none of them exchanges the two kinds of reflections, because one kind leaves two people alone and the other leaves nobody.

@@ -9,7 +9,7 @@ Certificate for the claim `m4` of `dev.ana.near.nested.nowhere-to-meet`, stated 
 "No gap in the wall": the way up from dimension to dimension.
 
 Of the scalars only completeness is used. Mathlib's theorems on finite-dimensional normed spaces are
-not used, and nothing is compact.
+not used, and the proof uses no compactness.
 -/
 
 namespace Arche.Developments.NowhereToMeet.Claim4

@@ -3,12 +3,12 @@ kind: proof
 cluster: ana-near
 status: draft
 title: Take larger and larger steps
-gist: A Cauchy sequence has a subsequence whose steps are shorter than the powers of one half, and its members are
-  the partial sums of an absolutely convergent series.
+gist: A Cauchy sequence has a subsequence whose steps are at most the powers of one half, and its members are
+  the partial sums of an absolutely convergent series that begins with the first member.
 body: |-
   *The idea*
 
-  A sequence is the sequence of the partial sums of its steps. If the steps are short enough, their lengths have a finite sum. A Cauchy sequence need not have short steps, but one can skip members until it has.
+  The first member of a sequence and its steps form a series, and the partial sums of this series are the members. If the steps are short enough, their lengths have a finite sum. The steps of a Cauchy sequence tend to zero, but their lengths need not have a finite sum. One can skip members until they have.
 
   *The argument*
 
@@ -24,8 +24,8 @@ references: []
 proves: ana.near.absolute-series
 techniques:
 - atom: tech.telescope
-  citation: Members $x_{n_k}$ of a Cauchy sequence are chosen with steps of length at most $2^{-k}$. The steps form
-    an absolutely convergent series, and its partial sums collapse to the $x_{n_k}$.
+  citation: Members $x_{n_k}$ of a Cauchy sequence are chosen with steps of length at most $2^{-k}$. The first member
+    and the steps form an absolutely convergent series, and its partial sums collapse to the $x_{n_k}$.
   distance: 2
   span:
   - s3

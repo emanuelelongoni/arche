@@ -21,13 +21,11 @@ source:
 solves: x.grp.foundations.coprime-orders.13
 techniques:
 - atom: tech.argue-one-prime-at-a-time
-  citation: '[[tech.argue-one-prime-at-a-time]], on one element: a generator is assembled from elements
-    of orders $2^a$, $3^b$, $5^c$, one prime power at a time, and [[tech.compute-order-as-lcm]] gives
-    the order of the product.'
+  citation: '[[tech.argue-one-prime-at-a-time]], on one element: a generator is assembled from elements of orders
+    $2^a$, $3^b$, $5^c$, one prime power at a time, and [[tech.compute-order-as-lcm]] gives the order of the product.'
 - atom: tech.compute-order-as-lcm
-  citation: '[[tech.argue-one-prime-at-a-time]], on one element: a generator is assembled from elements
-    of orders $2^a$, $3^b$, $5^c$, one prime power at a time, and [[tech.compute-order-as-lcm]] gives
-    the order of the product.'
+  citation: '[[tech.argue-one-prime-at-a-time]], on one element: a generator is assembled from elements of orders
+    $2^a$, $3^b$, $5^c$, one prime power at a time, and [[tech.compute-order-as-lcm]] gives the order of the product.'
 references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.foundations.eg-units-mod-19-by-order
@@ -38,9 +36,13 @@ references:
 - tech.compute-order-as-lcm
 annotations:
   technique_note:
-  - '[[tech.argue-one-prime-at-a-time]], on one element: a generator is assembled from elements of orders
-    $2^a$, $3^b$, $5^c$, one prime power at a time, and [[tech.compute-order-as-lcm]] gives the order
-    of the product.'
+  - '[[tech.argue-one-prime-at-a-time]], on one element: a generator is assembled from elements of orders $2^a$,
+    $3^b$, $5^c$, one prime power at a time, and [[tech.compute-order-as-lcm]] gives the order of the product.'
   related_uses:
-  - '[[grp.foundations.primitive-root-mod-p]], which proves that such elements exist for every prime $p$;
-    [[grp.foundations.eg-units-mod-19-by-order]]; [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+  - '[[grp.foundations.primitive-root-mod-p]], which proves that such elements exist for every prime $p$; [[grp.foundations.eg-units-mod-19-by-order]];
+    [[grp.abelian.finite-subgroup-of-field-cyclic]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B12.lean
+  declaration: Arche.Lessons.Sol.L1.B12.elementsFromCoprimeOrders
+  scope: All orders and product elements of (a) to (c), and that the three unit groups are cyclic with generators
+    2, 21 and 30.

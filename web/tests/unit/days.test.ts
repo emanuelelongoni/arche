@@ -8,8 +8,15 @@ import { lampAt } from "../../lib/days/midnight.ts";
 import { codeOf, pairOf } from "../../lib/days/pair.ts";
 import { fold } from "../../lib/days/solid.ts";
 import { BREAKS, cell, flight, project, RISE, ROUND, STEPS, TRUE_VIEW } from "../../lib/days/stairs.ts";
+import { onCopy, scaleFor, TURN } from "../../lib/days/isle.ts";
 import { quarrels } from "../../lib/days/clocks.ts";
 import { culprit, odd, withChecks } from "../../lib/days/seven.ts";
+import { cornerOf, NAMES, type Sides } from "../../lib/days/corner.ts";
+import { towards } from "../../lib/days/target.ts";
+import { answer, bite, full, good, left, winning } from "../../lib/days/chomp.ts";
+import { alone, chance, loops, seeded, shuffled } from "../../lib/days/boxes.ts";
+import { COMMA, height, miss, within } from "../../lib/days/fifths.ts";
+import { both, tight, TRICK, without, type Cord } from "../../lib/days/nails.ts";
 import { card, OUT } from "../../lib/days/cards.ts";
 
 const LIBRARY = path.join(import.meta.dirname, "..", "..", "..", "library", "developments");
@@ -82,6 +89,24 @@ test("the staircase only climbs, and its end hides its beginning exactly", () =>
     assert.ok(Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-9);
   }
 });
+test("the turned copy of the island fits on a sheet of any shape", () => {
+  for (const [W, H] of [[2560, 540], [990, 600], [390, 500], [540, 2560], [320, 320], [5120, 700]]) {
+    const scale = scaleFor(W, H);
+    assert.ok(scale > 0.1 && scale <= 0.42);
+    assert.ok(scale * (W * Math.cos(TURN) + H * Math.abs(Math.sin(TURN))) + 8 < W);
+    assert.ok(scale * (W * Math.abs(Math.sin(TURN)) + H * Math.cos(TURN)) + 8 < H);
+  }
+  assert.equal(scaleFor(1440, 800), 0.42);
+});
+test("a press near a corner of the turned copy is on it, and one beside it is not", () => {
+  // The upper right corner at 1200 by 720, twenty pixels of the sheet inside both edges, and twenty outside.
+  const corner = (inside: number) => {
+    const [x, y] = [0.42 * (600 - inside), -0.42 * (360 - inside)];
+    return onCopy(x * Math.cos(TURN) - y * Math.sin(TURN), x * Math.sin(TURN) + y * Math.cos(TURN), 1200, 720);
+  };
+  assert.equal(corner(20), true);
+  assert.equal(corner(-20), false);
+});
 test("no setting of the clocks changes the sum of the disagreements", () => {
   let x = 7;
   for (let k = 0; k < 200; k++) {
@@ -98,5 +123,79 @@ test("the three circles name whichever of the seven lamps was switched, for each
     for (let i = 0; i < 7; i++) assert.equal(culprit(sent.map((on, j) => (i === j ? 1 - on : on))), i);
     // Two at once, and an innocent lamp is accused, as the story says.
     for (let i = 0; i < 7; i++) for (let j = 0; j < i; j++) assert.ok(![i, j, null].includes(culprit(sent.map((on, k) => (k === i || k === j ? 1 - on : on)))));
+  }
+});
+
+test("the same payments lead to any amount, and each comes once", () => {
+  for (const target of [-2, -0.5, 0, 0.7, 2, 4]) {
+    const { payments, total } = towards(target, 10000);
+    assert.equal(new Set(payments).size, 10000);
+    assert.ok(payments.every((p) => p % 2 !== 0 === p > 0));
+    assert.ok(Math.abs(total - target) < 0.01, `${target}: ${total}`);
+  }
+});
+test("cards of one kind close to five solids and no more, with corners less edges plus faces two", () => {
+  const found: string[] = [];
+  for (const sides of [3, 4, 5, 6] as Sides[])
+    for (const many of [3, 4, 5, 6]) {
+      const c = cornerOf(sides, many);
+      if (c.gap <= 0) continue;
+      found.push(`${c.name} ${c.corners}`);
+      assert.equal(c.corners! - (c.corners! * many) / 2 + c.faces!, 2);
+    }
+  assert.equal(found.length, Object.keys(NAMES).length);
+  assert.deepEqual(found.sort(), ["the cube 8", "the dodecahedron 20", "the icosahedron 12", "the octahedron 6", "the tetrahedron 4"]);
+});
+test("whoever begins can win on every bar, and the page wins from every shape that allows it", () => {
+  for (let m = 1; m <= 5; m++) for (let n = m === 1 ? 2 : 1; n <= 8; n++) assert.ok(good(full(m, n)), `${m} by ${n}`);
+  // The page begins, and the other player tries every bite.
+  const lost = (bar: number[]): boolean => {
+    if (left(bar) === 1) return false;
+    const mine = bite(bar, answer(bar)!);
+    return left(mine) === 1 || mine.every((length, row) => Array.from({ length }, (_, col) => col).every((col) => row + col === 0 || lost(bite(mine, { row, col }))));
+  };
+  assert.ok(lost(full(3, 4)));
+  // What the story says: the square, two rows, three rows, 72, and the two bites on eight rows of ten.
+  for (let n = 2; n < 8; n++) assert.deepEqual(winning(full(n, n)), [{ row: 1, col: 1 }]);
+  for (let n = 2; n < 12; n++) assert.deepEqual(winning(full(2, n)), [{ row: 1, col: n - 1 }]);
+  const rows = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((n) => (assert.equal(winning(full(3, n)).length, 1), winning(full(3, n))[0].row + 1));
+  assert.deepEqual(rows, [2, 3, 2, 3, 2, 3, 2, 2, 3, 2]);
+  assert.deepEqual(winning(full(3, 4)), [{ row: 1, col: 2 }]);
+  assert.equal(winning(full(8, 10)).length, 2);
+});
+test("in a hundred boxes the loops decide, and the chances are those of the story", () => {
+  assert.ok(Math.abs(chance(100) - 0.3118278) < 1e-6);
+  assert.ok(chance(1_000_000) > 1 - Math.log(2) && chance(1_000_000) < 0.30686);
+  assert.ok(Math.abs(alone(100).reduce((a, b) => a + b) - 1) < 1e-9);
+  const random = seeded(1);
+  let won = 0;
+  for (let i = 0; i < 20000; i++) {
+    const all = loops(shuffled(100, random));
+    assert.equal(all.flat().length, 100);
+    if (all[0].length <= 50) won++;
+  }
+  assert.ok(Math.abs(won / 20000 - 0.3118) < 0.015, `${won}`);
+});
+test("twelve fifths miss seven octaves by the comma, and the star closes when it is shared", () => {
+  assert.ok(Math.abs(2 ** (COMMA / 1200) - 3 ** 12 / 2 ** 19) < 1e-12);
+  assert.ok(Math.abs(height(12, 1) - 8400) < 1e-9);
+  assert.ok(Math.abs(within(height(1, 1)) - 700) < 1e-9);
+  let best = Infinity;
+  const records = Array.from({ length: 53 }, (_, i) => i + 1).filter((n) => Math.abs(miss(n)) < best && ((best = Math.abs(miss(n))), true));
+  assert.deepEqual(records, [1, 2, 5, 12, 41, 53]);
+});
+test("the cords hold with all nails and with none missing, and their lengths are those of the story", () => {
+  const needsAll = (cord: Cord, nails: number) => tight(cord).length === cord.length && Array.from({ length: nails }, (_, n) => n).every((n) => tight(without(cord, n)).length === 0);
+  let cord = TRICK;
+  assert.ok(needsAll(cord, 2));
+  for (let n = 3; n <= 8; n++) {
+    cord = both(cord, [[n - 1, 1]]);
+    assert.ok(needsAll(cord, n));
+    assert.equal(cord.length, 3 * 2 ** (n - 1) - 2);
+  }
+  const halves = (from: number, n: number): Cord => (n === 1 ? [[from, 1]] : both(halves(from, n / 2), halves(from + n / 2, n / 2)));
+  for (const n of [2, 4, 8, 128]) {
+    assert.equal(halves(0, n).length, n * n);
+    assert.ok(needsAll(halves(0, n), n));
   }
 });

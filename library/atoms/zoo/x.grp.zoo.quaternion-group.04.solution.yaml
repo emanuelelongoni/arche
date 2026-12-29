@@ -17,8 +17,8 @@ source:
 solves: x.grp.zoo.quaternion-group.04
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]] for (b): the smallest non-abelian groups, $S_3$ and
-    $D_4$, fail the hypothesis, and $Q_8$ is the next one tried.'
+  citation: '[[tech.search-the-small-groups-first]] for (b): the smallest non-abelian groups, $S_3$ and $D_4$, fail
+    the hypothesis, and $Q_8$ is the next one tried.'
 references:
 - grp.classification.order-8
 - grp.cosets.dedekind-group
@@ -27,8 +27,13 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]] for (b): the smallest non-abelian groups, $S_3$ and $D_4$,
-    fail the hypothesis, and $Q_8$ is the next one tried.'
+  - '[[tech.search-the-small-groups-first]] for (b): the smallest non-abelian groups, $S_3$ and $D_4$, fail the
+    hypothesis, and $Q_8$ is the next one tried.'
   related_uses:
-  - The same search produces the witnesses of [[grp.zoo.false-class-equation-determines-the-group]] and
-    [[grp.zoo.false-unique-subgroup-of-order-p-means-cyclic]]; the property in (a) is the subject of [[grp.cosets.dedekind-group]].
+  - The same search produces the witnesses of [[grp.zoo.false-class-equation-determines-the-group]] and [[grp.zoo.false-unique-subgroup-of-order-p-means-cyclic]];
+    the property in (a) is the subject of [[grp.cosets.dedekind-group]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B25.lean
+  declaration: Arche.Lessons.Sol.L8.B25.q8_normal
+  scope: Every subgroup of Q_8 (as QuaternionGroup 2) is normal; it is false that a group with all subgroups normal
+    is abelian; every non-abelian group of order 8 with all subgroups normal is isomorphic to Q_8.

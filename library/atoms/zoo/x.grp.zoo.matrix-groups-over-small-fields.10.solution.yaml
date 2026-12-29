@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Answer.** Four Sylow $3$-subgroups and three Sylow $2$-subgroups. One Sylow $3$-subgroup is $\lbrace I, u, u^{-1} \rbrace$, the matrices $\begin{pmatrix} 1 & \beta \\ 0 & 1 \end{pmatrix}$. One Sylow $2$-subgroup is the set of the $16$ invertible matrices that have either no zero entry ($8$ of them) or exactly two zero entries (the $8$ monomial matrices, diagonal or anti-diagonal).
 
-  *Order $3$.* $|GL_2(\mathbb{F}_3)| = 48 = 16 \cdot 3$. A Sylow $3$-subgroup has order $3$ and holds two elements of order $3$; there are eight such elements ([[grp.zoo.gl2-f3-data-sheet]]), so four subgroups. Each fixes exactly one line pointwise: $\langle u \rangle$ fixes $e_1$, and its elements $I + \beta N$ fix no other vector. The four lines give the four subgroups. (Sylow's theorem alone gives $n_3 \in \lbrace 1, 4, 16 \rbrace$.)
+  *Order $3$.* $|GL_2(\mathbb{F}_3)| = 48 = 16 \cdot 3$. A Sylow $3$-subgroup has order $3$ and holds two elements of order $3$; there are eight such elements ([[grp.zoo.gl2-f3-data-sheet]]), so four subgroups. Each fixes exactly one line pointwise: $\langle u \rangle$ fixes $e_1$, and its elements $I + \beta N$ with $\beta \ne 0$ fix only the multiples of $e_1$. The four lines give the four subgroups. (Sylow's theorem alone gives $n_3 \in \lbrace 1, 4, 16 \rbrace$.)
 
   *Order $16$.* By [[grp.zoo.gl2-f3-acts-on-four-lines]], $\pi$ maps $GL_2(\mathbb{F}_3)$ onto $S_4$ with kernel $\lbrace \pm I \rbrace$. A Sylow $2$-subgroup $P$ of order $16$ contains $-I$: otherwise $P \lbrace \pm I \rbrace$ would be a $2$-subgroup of order $32$. So $\pi(P)$ has order $8$, a Sylow $2$-subgroup of $S_4$, and $P = \pi^{-1}(\pi(P))$. Conversely the preimage of each Sylow $2$-subgroup of $S_4$ has order $16$. So the Sylow $2$-subgroups of $GL_2(\mathbb{F}_3)$ match the three Sylow $2$-subgroups of $S_4$ ([[grp.zoo.s4-sylow-subgroups]]), the stabilisers of the three ways of splitting the four lines into two pairs.
 
@@ -35,5 +35,12 @@ annotations:
   - '[[tech.lift-from-a-quotient]], [[tech.count-elements-by-order]].'
   related_uses:
   - The same correspondence through $\pi$ counted the subgroups of $GL_2(\mathbb{F}_3)$ in [[grp.zoo.gl2-f3-data-sheet]],
-    and it is the move of [[grp.homs.correspondence]]. The Sylow $3$-subgroups of $GL_n(\mathbb{F}_p)$
-    for $p = 3$ are the unitriangular groups of [[grp.sylow.sylow-of-gl]].
+    and it is the move of [[grp.homs.correspondence]]. The Sylow $3$-subgroups of $GL_n(\mathbb{F}_p)$ for $p =
+    3$ are the unitriangular groups of [[grp.sylow.sylow-of-gl]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B24.lean
+  declaration: Arche.Lessons.Sol.L8.B24.ex10
+  scope: Both Sylow numbers, one fixed line for each Sylow 3-subgroup, the two example subgroups, the sign-pattern
+    counts, the splitting description of the order-16 example and the correspondence with the Sylow 2-subgroups
+    of S4. Left out are the remark that Sylow theory alone allows 1, 4 or 16 and the naming of the other two Sylow
+    2-subgroups as stabilisers of the other two splittings.

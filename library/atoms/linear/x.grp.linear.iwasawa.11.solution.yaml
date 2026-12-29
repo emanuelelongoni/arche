@@ -19,11 +19,11 @@ source:
 solves: x.grp.linear.iwasawa.11
 techniques:
 - atom: tech.pass-through-a-characteristic-subgroup
-  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the subgroup $L$ is defined without choices
-    inside $N$, so it is normal in $G$); [[tech.take-a-minimal-normal-subgroup]] in (d).'
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the subgroup $L$ is defined without choices inside
+    $N$, so it is normal in $G$); [[tech.take-a-minimal-normal-subgroup]] in (d).'
 - atom: tech.take-a-minimal-normal-subgroup
-  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the subgroup $L$ is defined without choices
-    inside $N$, so it is normal in $G$); [[tech.take-a-minimal-normal-subgroup]] in (d).'
+  citation: '[[tech.pass-through-a-characteristic-subgroup]] (the subgroup $L$ is defined without choices inside
+    $N$, so it is normal in $G$); [[tech.take-a-minimal-normal-subgroup]] in (d).'
 references:
 - grp.actions.abelian-faithful-transitive-is-regular
 - grp.actions.cauchy
@@ -37,11 +37,17 @@ references:
 - tech.take-a-minimal-normal-subgroup
 annotations:
   technique_note:
-  - '[[tech.pass-through-a-characteristic-subgroup]] (the subgroup $L$ is defined without choices inside
-    $N$, so it is normal in $G$); [[tech.take-a-minimal-normal-subgroup]] in (d).'
+  - '[[tech.pass-through-a-characteristic-subgroup]] (the subgroup $L$ is defined without choices inside $N$, so
+    it is normal in $G$); [[tech.take-a-minimal-normal-subgroup]] in (d).'
   related_uses:
   - 'The affine groups $AGL_n(\mathbb{F}_p)$ are the model: they are $2$-transitive ([[grp.linear.affine-general-linear-two-transitive]]),
-    hence primitive ([[grp.linear.two-transitive-action-is-primitive]]), and the translations are an abelian
-    normal subgroup ([[grp.products.affine-group]]); the
-    same subgroup $L$ appears in [[grp.solvable.minimal-normal-elementary-abelian]]; regular normal subgroups
-    give semidirect products as in Exercise 8.'
+    hence primitive ([[grp.linear.two-transitive-action-is-primitive]]), and the translations are an abelian normal
+    subgroup ([[grp.products.affine-group]]); the same subgroup $L$ appears in [[grp.solvable.minimal-normal-elementary-abelian]];
+    regular normal subgroups give semidirect products as in Exercise 8.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B25.lean
+  declaration: Arche.Lessons.Sol.L4.B25.abelianNormal
+  scope: 'Parts (a) and (b) for groups of any order, parts (c) and (d) for finite groups on at least two points,
+    and for (e) the affine group of the rationals: faithful, primitive, with an abelian normal group of translations
+    isomorphic to Q whose non-identity elements have infinite order. Remarks on why one proof of (b) or (c) breaks
+    are left out.'

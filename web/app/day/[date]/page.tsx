@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { DayPage } from "../../../components/days/DayPage";
 import { Header } from "../../../components/Mark";
 import { inWords, latest, shownOn } from "../../../lib/days/days";
+import "../../days.css";
 
 type Props = { params: Promise<{ date: string }> };
 

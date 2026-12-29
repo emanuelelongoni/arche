@@ -49,3 +49,10 @@ lean:
   declaration: Arche.Lessons.Characters.InducedFormula.formula
   scope: Coset insertion and evaluation split the identity, and cyclicity of trace leaves the fixed blocks before
     averaging over H. The support transport, evaluation inverse on each block and vanishing case are separate lemmas.
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The induced representation is a space of functions on which the group acts.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The space splits into one part for each coset.

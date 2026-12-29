@@ -24,7 +24,7 @@ on `n`, and the zigzags from the number `n` on are `0` at both ends. So the slop
 `T` change by exactly `1` from `n` to `n + 1`, and they cannot converge.
 -/
 
-/-- The distance from `x` to the nearest whole number (see `s_isLeast`). -/
+/-- The distance from `x` to the nearest integer, positive, negative or `0` (see `s_isLeast`). -/
 noncomputable def s (x : ℝ) : ℝ := |x - round x|
 
 /-- `s x` is the least of all distances from `x` to a whole number. -/
@@ -120,7 +120,7 @@ theorem T_uniform : TendstoUniformly (fun n x => ∑ k ∈ range n, zigzag k x) 
 theorem zigzag_continuous (k : ℕ) : Continuous (zigzag k) :=
   (s_continuous.comp (continuous_const.mul continuous_id)).div_const _
 
-/-- At `m/2^n` only the first `n` zigzags are not `0`. -/
+/-- At `m/2^n` all zigzags from the number `n` on are `0`. (Earlier ones may be `0` too.) -/
 theorem T_dyadic (m : ℤ) (n : ℕ) :
     T (m / 2 ^ n) = ∑ k ∈ range n, zigzag k (m / 2 ^ n) := by
   refine tsum_eq_sum fun k hk => ?_
@@ -131,7 +131,8 @@ theorem T_dyadic (m : ℤ) (n : ℕ) :
     field_simp
   rw [zigzag, e, s_int, zero_div]
 
-/-- The slope at `x` of the first `n` zigzags together. -/
+/-- The slope of the first `n` zigzags together on the interval from `⌊2^n x⌋/2^n` to the next such
+number. (At such a number itself it is the slope to the right.) -/
 noncomputable def chord (x : ℝ) (n : ℕ) : ℝ := ∑ k ∈ range n, sign ⌊2 ^ (k + 1) * x⌋
 
 /-- The difference of `T` between the two dyadic neighbours of `x`. -/

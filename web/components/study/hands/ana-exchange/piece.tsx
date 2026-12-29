@@ -15,7 +15,7 @@ const Bin = ({ v }: { v: number }) => {
   return d === 1 ? <>{v}</> : <span className="fr"><sup>{v * d}</sup>⁄<sub>{d}</sub></span>;
 };
 
-/** The reader cuts a finite piece out of the endless table. With `show=less` the later rows are worth less and less. */
+/** The reader cuts a finite piece out of the endless table. With `show=less` the sizes in the later rows are smaller and smaller. */
 export default function Piece({ show = "coins" }: { show?: "coins" | "less" }) {
   const less = show === "less";
   const [[m, n], set] = useState([3, less ? 5 : 3]);
@@ -24,7 +24,7 @@ export default function Piece({ show = "coins" }: { show?: "coins" | "less" }) {
   const { worth, sizes } = piece(m, n, less);
   return (
     <>
-      <p>{less ? "Here the coin and the debt in row 1 are worth one half, in row 2 one quarter, and so on, always half as much." : "Pull the corner of the piece, higher and wider."}{less && " Pull the corner again."}</p>
+      <p>{less ? "Here the coin in row 1 is one half and its debt is one half, in row 2 both are one quarter, and so on, always half as much. (The smallest circles are drawn larger than they should be.)" : "Pull the corner of the piece, higher and wider."}{less && " Pull the corner again."}</p>
       <div className="duo">
         <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label={`The first ${m} rows and ${n} columns of the table`}>
           <rect className="cut-out" x={L} y={L} width={n * C} height={m * C} />
@@ -54,12 +54,12 @@ export default function Piece({ show = "coins" }: { show?: "coins" | "less" }) {
               <p>
                 The sizes in it add up to <Bin v={sizes} />. All sizes together are worth 2, so outside of it lies no more than <Bin v={2 - sizes} />.
               </p>
-              <p>However you go on, higher or wider, row by row or in leaps, your result will never move by more than that. The total is 0 for everybody.</p>
+              <p>If you only add new places, in whatever order, your result will never move by more than that. In every row the coin and its debt cancel. So the total is 0 for everybody.</p>
             </>
           ) : (
             <>
               <p>{m >= n ? `It is at least as high as wide. The debt of row ${n} lies just outside, to the right.` : `It is wider than high. Every coin in it has its debt beside it.`}</p>
-              <p>{m >= n ? "Make it higher, and nothing changes. So does your brother." : "Make it wider, and nothing changes. So does your sister."} Inside there are {sizes} coins and debts, and outside endlessly many.</p>
+              <p>{m >= n ? "Make it higher, and nothing changes. So does your brother." : "Make it wider, and nothing changes. So does your sister."} Inside there are {sizes === 1 ? "one coin and no debt" : `${sizes} coins and debts together`}, and outside endlessly many.</p>
             </>
           )}
         </div>

@@ -417,7 +417,7 @@ def LimitInside (a : ℕ → ℕ → ℝ) : Prop :=
   ∃ (r l : ℕ → ℝ) (t : ℝ), (∀ n ≥ 1, ValueIs (a n) (r n)) ∧
     (∀ k ≥ 1, Tendsto (fun n => a n k) atTop (𝓝 (l k))) ∧ ValueIs l t ∧ Tendsto r atTop (𝓝 t)
 
-/-- A ceiling with a finite sum over all rows. -/
+/-- A ceiling for all rows: the numbers `M k` have a finite sum over `k`, and bound the entries of every row. -/
 def CeilingOver (a : ℕ → ℕ → ℝ) (M : ℕ → ℝ) : Prop :=
   HasValue M ∧ ∀ n ≥ 1, ∀ k ≥ 1, |a n k| ≤ M k
 
@@ -457,7 +457,7 @@ theorem limit_inside :
     -- the ceilings 2/2^k and 1/3^k
     CeilingOver (fun n k => (1 + 1 / (n : ℝ)) * (1 / 2 ^ k)) (fun k => 2 / 2 ^ k) ∧
     CeilingOver (fun n k => (n : ℝ) / (n + k) * (1 / 3 ^ k)) (fun k => 1 / 3 ^ k) ∧
-    -- such a ceiling is enough
+    -- such a ceiling is enough if every term has a limit
     (∀ (a : ℕ → ℕ → ℝ) (M l : ℕ → ℝ), CeilingOver a M →
       (∀ k ≥ 1, Tendsto (fun n => a n k) atTop (𝓝 (l k))) → LimitInside a) := by
   have enough : ∀ (a : ℕ → ℕ → ℝ) (M l : ℕ → ℝ), CeilingOver a M →

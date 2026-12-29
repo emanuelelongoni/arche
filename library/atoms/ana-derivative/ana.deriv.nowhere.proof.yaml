@@ -3,15 +3,15 @@ kind: proof
 cluster: ana-derivative
 status: draft
 title: Slopes that keep changing by one
-gist: On ever shorter dyadic intervals around the point the chord slope changes by one each time.
+gist: Halve the dyadic interval around the point again and again. Each time the slope of the chord changes by exactly one.
 body: |-
   *The idea*
 
-  The $k$-th zigzag $2^{-k}s(2^kx)$ has slopes $1$ and $-1$ only. On an interval from $\frac j{2^n}$ to $\frac{j+1}{2^n}$ the first $n$ zigzags are straight, and all later ones vanish at both ends. So the slope of the chord is a sum of $n$ numbers $\pm1$. As $n$ grows, it changes by $1$ each time and cannot converge.
+  The $k$-th zigzag $2^{-k}s(2^kx)$ has slopes $1$ and $-1$ only. On an interval from $\frac j{2^n}$ to $\frac{j+1}{2^n}$ the first $n$ zigzags are straight, and all later ones vanish at both ends. So the slope of the chord is a sum of $n$ numbers $\pm1$. Take for each $n$ the interval of this kind that contains the point. From $n$ to $n+1$ the slope changes by $1$, and so it cannot converge.
 
   *The argument*
 
-  We have $0\le s(u)\le\frac12$ and $|s(u)-s(v)|\le|u-v|$. So the series converges by [[ana.series.comparison-test]].
+  We have $0\le s(u)\le\frac12$. If $z$ is an integer nearest to $v$, then $s(u)\le|u-z|\le|u-v|+s(v)$. The same holds with $u$ and $v$ exchanged, so $|s(u)-s(v)|\le|u-v|$. By the first estimate the series converges by [[ana.series.comparison-test]].
 
   *Step 1.* The function $T$ is continuous. Let $\varepsilon>0$ and choose $N\ge1$ with $2^{-N}<\varepsilon$. The terms with $k\ge N$ have a sum between $0$ and $2^{-N}$. Each of the first $N$ terms changes by at most $|x-y|$ when $x$ is replaced by $y$. So $|T(x)-T(y)|\le N|x-y|+2^{-N}$, and this is less than $\varepsilon$ if $|x-y|$ is small enough.
 
@@ -53,7 +53,7 @@ steps:
   - s2
   - s3
 hypotheses:
-- hypothesis: The intervals shrink to the point.
+- hypothesis: The intervals contain the point, and their lengths tend to zero.
   used_in:
   - s2
   - s4

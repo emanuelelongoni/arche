@@ -32,12 +32,12 @@ test("coins and debts: a piece of the table, the staircase, the heaps", async ({
   await expect(pieces.last()).toContainText("The total is 0 for everybody.");
   const stairs = plate(page, "The chance of heads, in tenths");
   await pull(stairs, "The chance of heads, in tenths", "ArrowLeft");
-  await expect(stairs).toContainText("Together you pay 2.50 euros on average.");
+  await expect(stairs).toContainText("All together you pay 2.50 euros on average.");
   await stairs.getByRole("button", { name: "cut into columns" }).click();
-  await expect(stairs).toContainText("Throw 2 takes place with the chance 0.6000");
+  await expect(stairs).toContainText("Throw 2 takes place with a chance of 0.6000");
   const heaps = plate(page, "The number x");
   await pull(heaps, "The number x", "ArrowLeft", 8);
-  await expect(heaps).toContainText("The heaps change their signs");
+  await expect(heaps).toContainText("The heaps are positive and negative in turn");
 });
 
 test("syrup and water: ways to the corner, and one number for all places", async ({ page }) => {

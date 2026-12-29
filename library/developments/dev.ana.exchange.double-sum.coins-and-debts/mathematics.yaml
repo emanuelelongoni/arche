@@ -103,7 +103,7 @@
     declaration: Arche.Developments.CoinsAndDebts.Claim6.certificate
     scope: All parts of the claim. The value 2 of the sum is found by turning the staircase over, as in the text. The chances are proved for every sequence
       of independent throws of a fair coin, together with the chance 1/2^n that the first head comes at the throw n, and such sequences are shown to exist.
-      The expectation is the Lebesgue integral of the number of throws; it is 2 whatever value this number is given if no head ever comes. It is found by
+      The expectation is the Lebesgue integral of the number of throws; it is 2 whatever value in [0, infinity] this number is given if no head ever comes. It is found by
       columns, as the sum of the chances that the throw k takes place, and this sum is also stated.
     status: certified
     axioms:
@@ -116,7 +116,7 @@
   claim: >
     With a_nk = 1 for k = n and 0 otherwise, all row sums are 1 and all columns go to 0, and every M with |a_nk| <= M_k
     for all n, k has M_k >= 1. If |a_nk| <= M_k, the M_k have a finite sum, and a_nk -> a_k for each k, then the sum of
-    the a_k converges absolutely and the row sums go to it. For real x: |C(n,k) x^k/n^k| <= |x|^k/k!, these have a finite
+    the a_k converges absolutely and the row sums go to it. For real x, whole n >= 1 and k >= 0 (with C(n,k) = 0 for k > n): |C(n,k) x^k/n^k| <= |x|^k/k!, these have a finite
     sum, and (1 + x/n)^n goes to the sum of all x^k/k!.
   lean:
     path: lean/Arche/Developments/CoinsAndDebts/Claim7.lean
@@ -170,13 +170,13 @@
 - id: m10
   place: Problem 'A table and its mirror image'
   claim: >-
-    If a(j,k) = -a(k,j) and rows first gives R, columns first gives -R; if the sizes have bounded finite sums, R = 0. For a(j,k) = 1/(j^2 - k^2), j != k,
+    Let j, k >= 1. If a(j,k) = -a(k,j) and rows first gives R, columns first gives -R; if the sizes have bounded finite sums, R = 0. For a(j,k) = 1/(j^2 - k^2), j != k,
     and 0 for j = k, the row j has the sum -3/(4j^2), rows first gives R = -(3/4)(1 + 1/4 + 1/9 + ...), which is not 0, so the finite sums of the sizes
     have no bound. Still the entries become small in every direction: for each e > 0 only finitely many of them have a size of e or more.
   lean:
     path: lean/Arche/Developments/CoinsAndDebts/Claim10.lean
     declaration: Arche.Developments.CoinsAndDebts.Claim10.certificate
-    scope: 'All parts of the claim, for tables of real numbers. The row sum is found as in the text: what remains is 1/j + 1/(2j) and, with a minus, 2j
+    scope: 'All parts of the claim, for tables of real numbers. The row sum is found as in the text: it is -1/(2j) times a bracket, and in the bracket remain 1/j + 1/(2j) and, with a minus, 2j
       terms that go to 0. It is also stated that columns first gives another number than rows first. That the totals agree under a common bound is taken
       from the certificate of ana.exchange.double-sum. That the entries become small in every direction is stated as the limit 0 along the filter of the
       sets of places that leave out only finitely many.'
@@ -190,7 +190,7 @@
   place: >-
     The game with another coin (web/components/study/hands/ana-exchange/staircase.tsx)
   claim: >-
-    Let 0 < h < 1 and q = 1 - h. The table with the entry h q^(n-1) in row n and column k for k <= n, and 0 for k
+    Let 0 < h < 1, q = 1 - h and n, k >= 1. The table with the entry h q^(n-1) in row n and column k for k <= n, and 0 for k
     > n, has the row sums n h q^(n-1) and the column sums q^(k-1), and both orders of adding give 1/h. (For h = 1
     only the first entry is not 0, and the total is 1.)
   lean:

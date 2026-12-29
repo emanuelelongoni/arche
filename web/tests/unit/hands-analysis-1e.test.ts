@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { ROWS, share } from "../../components/study/hands/ana-exchange/pace.ts";
-import { entry, goal, heap, lasts, piece, takes } from "../../components/study/hands/ana-exchange/tables.ts";
+import { entry, goal, heap, lasts, piece, rest, takes } from "../../components/study/hands/ana-exchange/tables.ts";
 import { GAPS, height, long, off, quotient, steep, zigzag, type P } from "../../components/study/hands/ana-exchange/ways.ts";
 
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${a} is not ${b}`);
@@ -100,4 +100,19 @@ test("the upper border of the strip does not count", () => {
   // The value is exactly 0.1 there, though the calculation with fractions gives a little less.
   assert.ok(!tents.low(38, 0.05, 0.1) && tents.low(39, 0.05, 0.1));
   assert.ok(!sunk.low(8, 0.2, 0.1) && sunk.low(9, 0.2, 0.1));
+});
+
+test("the strips after a number, by rows and by columns", () => {
+  const all = upTo(2000);
+  for (let t = 2; t <= 9; t++)
+    for (const i of [1, 4, 12]) {
+      const late = all.filter((k) => k > i);
+      near(rest(t / 10, i, true), late.reduce((s, k) => s + k * lasts(t / 10, k), 0));
+      near(rest(t / 10, i, false), late.reduce((s, k) => s + takes(t / 10, k), 0));
+    }
+});
+
+test("the heaps after number 10 are no farther from their limits than an earlier one", () => {
+  const far = (n: number, k: number, x: number) => Math.abs(goal(k, x) - heap(n, k, x));
+  for (let x = -4; x <= 4; x += 0.5) for (let n = 1; n <= 100; n++) for (let k = 11; k <= 40; k++) assert.ok(far(n, k, x) <= far(n, 2, x) + 1e-12);
 });

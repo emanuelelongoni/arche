@@ -68,7 +68,7 @@ section Exponential
 
 open Nat (choose factorial)
 
-/-- The factor `(n - j)/n`; it is `0` for `j ≥ n`. -/
+/-- The factor `max (n - j) 0 / n`; it is `0` for `j ≥ n`, because the subtraction is that of `ℕ`. -/
 noncomputable def factor (n j : ℕ) : ℝ := ((n - j : ℕ) : ℝ) / n
 
 theorem factor_nonneg (n j : ℕ) : 0 ≤ factor n j := by unfold factor; positivity

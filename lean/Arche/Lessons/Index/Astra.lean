@@ -1285,6 +1285,7 @@ import Arche.Lessons.Astra.PermutationsGeneratorsOfSn1.Two
 import Arche.Lessons.Astra.PermutationsGrpPermutations1.Prime
 import Arche.Lessons.Astra.PermutationsGrpPermutations1.Stabiliser
 import Arche.Lessons.Astra.PermutationsGrpPermutations1.Tuples
+import Arche.Lessons.Astra.PermutationsGrpPermutations3.Statistics
 import Arche.Lessons.Astra.PermutationsOrderAndCycleType1.FillTemplate
 import Arche.Lessons.Astra.PermutationsOrderAndCycleType1.InTurn
 import Arche.Lessons.Astra.PermutationsS4AndA41.Classes
@@ -1646,4 +1647,5 @@ import Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Pairings
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
+
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

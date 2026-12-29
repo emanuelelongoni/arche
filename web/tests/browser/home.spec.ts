@@ -38,7 +38,9 @@ test("somebody who studies here has their next step and their way, and no advert
   await expect(yours.getByText(/you seem to have \d+ of \d+ readings/)).toBeVisible();
   // What they study comes before the page of the day, until they choose otherwise.
   await expect(page.locator(".stage")).toHaveCount(0);
-  await page.getByLabel("The page of the day").check();
+  // The page of the day is fetched first, and the mark follows it a moment later. check() would look too early.
+  await page.getByLabel("The page of the day").click();
+  await expect(page.getByLabel("The page of the day")).toBeChecked();
   await expect(page.locator(".stage")).toBeVisible();
   await page.reload();
   await expect(page.locator(".stage")).toBeVisible();

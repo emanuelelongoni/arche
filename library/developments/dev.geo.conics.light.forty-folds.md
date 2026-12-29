@@ -151,7 +151,7 @@ On $\ell$ one may replace $F_1$ by $G$.
 :::
 
 :::recall guess
-This was your guess about the creases:
+The creases are tangents of an ellipse with the foci in the mark and in the centre of the disc, and with the thread of length $8$. If the mark is the centre, the ellipse is a circle. This was your guess about the creases:
 :::
 
 ## What to take with you

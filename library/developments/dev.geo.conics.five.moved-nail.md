@@ -66,6 +66,8 @@ On the line through $p_1$ and $p_2$. Then $R$ has three zeros on this line, so t
 [^family]: ![family]
   Conics through the same four nails: two ellipses, a hyperbola, and two pairs of lines.
 
+All combinations $\lambda Q + \mu Q'$ of two conics together are called a *pencil* of conics. A conic that breaks into two lines is called *degenerate*.
+
 If three of the points are on one line $\ell$, no wish is needed. Then each $Q$ is $\ell m$, and $m$ must pass through the two other points. So there is only one $m$.
 
 ## The four nails
@@ -151,7 +153,7 @@ Otherwise combine the two polynomials so that the combination has a further zero
 :::
 
 :::recall guess
-This was your guess about the fifth nail:
+A hyperbola passes through the five nails, and its two branches share them. Five points fix a conic if no four of them are on one line. They do not fix an ellipse, because it need not be one. This was your guess about the fifth nail:
 :::
 
 ## What to take with you

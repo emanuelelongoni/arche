@@ -31,7 +31,10 @@ Now sort the same angles by the points at which they lie. What is the sum at one
 +++
 Around an inner point the angles [fill a full turn][^fan], $360^\circ$, however many there are. At each corner of the square they fill $90^\circ$. Together this is
 
-$$5 \cdot 360^\circ + 4 \cdot 90^\circ = 2160^\circ = 12 \cdot 180^\circ .$$
+$$\begin{aligned}
+5 \cdot 360^\circ + 4 \cdot 90^\circ &= 2160^\circ \\
+&= 12 \cdot 180^\circ .
+\end{aligned}$$
 
 So there are twelve triangles, always.
 :::
@@ -46,7 +49,10 @@ What is the sum of the angles at an inner point, at a point in the middle of a s
 +++
 At an inner point it is $360^\circ$, and in the middle of a side $180^\circ$. A convex polygon with $k$ corners can be cut into $k - 2$ triangles from one corner, so its angles have the sum $180^\circ(k - 2)$. Together:
 
-$$360^\circ(n - h) + 180^\circ(h - k) + 180^\circ(k - 2) = 180^\circ(2n - h - 2) .$$
+$$\begin{aligned}
+&360^\circ(n - h) + 180^\circ(h - k) + 180^\circ(k - 2) \\
+&\quad= 180^\circ(2n - h - 2) .
+\end{aligned}$$
 
 So there are $2n - h - 2$ triangles. *The number $k$ has dropped out.*
 :::
@@ -169,7 +175,7 @@ Together the area is $\frac12(2I + B - 2) = I + \frac B2 - 1$.
 :::
 
 :::recall guess
-This was your guess about the number twelve:
+There are always twelve. The number follows from the sum of all angles, and this sum can be found in two ways. This was your guess about the number twelve:
 :::
 
 ## What to take with you

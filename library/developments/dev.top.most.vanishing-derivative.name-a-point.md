@@ -115,7 +115,7 @@ Let us go through the hypotheses once more, for each of them has its place.
 
 *Derivatives of every order.* They were needed for the points that stand alone: with $n$ larger than both degrees the $n$th derivative had to be continuous at the seam. For a function with only $1000$ derivatives the theorem is false. Let $f(x) = 0$ for $x \le 0$ and $f(x) = x^{1001}$ for $x > 0$. This function has a continuous $1000$th derivative. At each $x \le 0$ the function itself is $0$, and at each $x > 0$ the $1002$nd derivative exists and is $0$. It is no polynomial.
 
-*Each point.* One point without a number spoils everything. The function with $f(x) = 0$ for $x \le 0$ and $f(x) = e^{-1/x}$ for $x > 0$ has derivatives of every order. All points $x \le 0$ have their number. The points to the right of $0$ do not all have one, and [the function is no polynomial][^flat].
+*Each point.* It is not enough that many points have a number. The function with $f(x) = 0$ for $x \le 0$ and $f(x) = e^{-1/x}$ for $x > 0$ has derivatives of every order. All points $x \le 0$ have their number. But to the right of $0$ only countably many points have one, and [the function is no polynomial][^flat]. (A few points without a number would do no harm: the proof still works if they fit on a list.)
 
 [^flat]: ![flat]
   The function $e^{-1/x}$, continued by $0$ to the left. It leaves the axis so slowly that all its derivatives at $0$ are $0$.

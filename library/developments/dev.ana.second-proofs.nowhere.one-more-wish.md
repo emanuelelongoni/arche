@@ -152,7 +152,7 @@ But one must learn to wish. *Different values at any two different points*: for 
 :::pause
 Is this wish granted by most functions?
 +++
-By none that has already received the third gift. A continuous function that takes different values at different points of an interval [must rise all the way or fall all the way](/read/dev.ana.cont.injective-monotone.first-arrivals). The single wishes are harmless, but there are more pairs of points than fit on a list, and for so many the theorem promises nothing.
+By none that rises or falls on no interval. A continuous function that takes different values at different points of an interval [must rise all the way or fall all the way](/read/dev.ana.cont.injective-monotone.first-arrivals). The single wishes are harmless, but there are more pairs of points than fit on a list, and for so many the theorem promises nothing.
 :::
 
 And yet "no slope at any point" is a wish for each point, too, and there are as many points as in the interval. It was granted because we could *pack it* into countably many closed sets, and this was the work of the last section. The points were allowed to wander, and the closed interval kept them in.

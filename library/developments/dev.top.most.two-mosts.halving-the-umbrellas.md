@@ -76,7 +76,7 @@ Who stays dry at every stage?
 The fractions, certainly. Each has its own umbrella, and stands under the middle of it. Is that all? One would think so, since the umbrellas shrink to nothing. But the dry places of each stage are an open dense set. By Baire's theorem most points of the metre lie in *all* of them, and these are more than fit on a list. So besides the fractions there are many others who never get wet. They stand very near to one fraction, and later under the umbrella of another, still nearer.
 :::
 
-Let $B$ be the set of all who always stay dry. At stage $m$ they are all under umbrellas of a total width of $\frac{2}{2^m}$ millimetres, and this is as small as we like. So $B$ has length zero. And let $A$ be the set of all others, who get wet sooner or later. The places that are wet at stage $m$ form a closed set without an interval, so $A$ is a union of countably many such sets. It is meagre.
+Let $B$ be the set of all who always stay dry. After $m$ halvings they are all under umbrellas of a total width of $\frac{2}{2^m}$ millimetres, and this is as small as we like. So $B$ has length zero. And let $A$ be the set of all others, who get wet sooner or later. The places that are wet at stage $m$ form a closed set without an interval, so $A$ is a union of countably many such sets. It is meagre.
 
 ::live top-most/umbrellas
 

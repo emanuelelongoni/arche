@@ -27,7 +27,7 @@ Is there still a point on none of the sets? What would you like to know about th
 
 For the lines there is a second argument, without any arithmetic. Take a vertical line over some number $x$. It meets each of our lines in one point. So on it only the points of a list are lost. And [the points of a line do not fit on a list](/atom/top.trace.interval-uncountable). Something is left over.
 
-This argument knows more than $(\sqrt2, \sqrt3)$ does. It works for all sets that meet some vertical line only in the points of a list. But now take the set $S$ of all points $(x, y)$ for which $y$ can be written with [the digits $0$ and $9$ only][^dust], such as $0.9909\dots$ This set contains no disc, not even a vertical piece of a line, however short. Yet it meets *every* vertical line in more points than fit on a list. After $S$ alone we cannot say any more that hardly anything is lost, and countably many such sets are still to come.
+This argument knows more than $(\sqrt2, \sqrt3)$ does. It works whenever there is one vertical line that all the sets meet only in the points of a list. But now take the set $S$ of all points $(x, y)$ for which $y$ can be written with [the digits $0$ and $9$ only][^dust], such as $0.9909\dots$ This set contains no disc, not even a vertical piece of a line, however short. Yet it meets *every* vertical line in more points than fit on a list. After $S$ alone we cannot say any more that hardly anything is lost, and countably many such sets are still to come.
 
 [^dust]: ![dust]
   Which heights are allowed? Those in all the rows. Each row leaves the lowest and the highest tenth of every piece of the row above. Here $0.1 = 0.0999\dots$ is allowed, so the pieces have their ends.

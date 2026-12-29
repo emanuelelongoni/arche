@@ -21,7 +21,7 @@ export default function Umbrellas() {
   const [m, setM] = useState(0);
   const [at, setAt] = useState<{ x: number; name: string }>(GIVEN[3]);
   const svg = useRef<SVGSVGElement>(null);
-  const list = useMemo(() => fractions(400), []);
+  const list = useMemo(() => fractions(800), []);
   // The point is one of the list only if it was named as such.
   const own = at.name === "one third" ? 4 : at.name === "two sevenths" ? list.findIndex(([p, q]) => p === 2 && q === 7) + 1 : at.name === "0.34" ? list.findIndex(([p, q]) => p === 17 && q === 50) + 1 : 0;
   const by = over(at.x, m, list) || own;
@@ -61,10 +61,10 @@ export default function Umbrellas() {
           {own
             ? own === by
               ? "It is this fraction itself, so it stays dry for ever, however narrow its umbrella becomes."
-              : "It has an umbrella of its own as well, far down the list, and will stand under it for ever."
+              : "It has an umbrella of its own as well, far down the list, and will stand under that one for ever."
             : by
               ? "It is dry so far. Halve them once more."
-              : "None of the first four hundred umbrellas covers it, and all the others together are too narrow to be seen. Once wet, always wet: the later umbrellas are smaller."}{" "}
+              : "None of the first eight hundred umbrellas covers it, and all the others together are too narrow to be seen. Once wet, always wet: the later umbrellas are smaller."}{" "}
           Laid side by side, all the umbrellas together cover {total === "1" ? "as much as the whole metre" : `${total} of the metre`}.
         </p>
       </Said>

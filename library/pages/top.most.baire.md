@@ -34,12 +34,12 @@ neighbours:
     items:
       - atom: logic.games.banach-mazur
         name: A game with open sets
-        says: 'Two players choose smaller and smaller open sets. The second can force their common points out of a set exactly if the set is meagre. This holds in every space that is not empty, and it says for each set who wins.'
+        says: 'Two players choose smaller and smaller open sets. The second can force their common points out of a set exactly if the set is meagre. This holds in every space that is not empty. If the set is not meagre, the second player has no plan that always wins, but the first need not have one either.'
   weaker:
     items:
       - atom: top.most.countable-complete
         name: A countable space without isolated points
-        says: 'It is never complete, whatever distance one takes among those with the same open sets. For its points are countably many closed sets without a ball.'
+        says: 'If it is not empty, it is never complete, whatever distance one takes among those with the same open sets. For its points are countably many closed sets without a ball.'
       - name: The points of an interval do not fit on a list
         says: 'Each point is a closed set without an interval, so countably many do not cover an interval. This is Cantor’s theorem, and his proof with intervals inside each other is the same proof.'
   elsewhere:
@@ -58,7 +58,7 @@ neighbours:
         name: The space must be complete
         says: 'It is not necessary. There is a part of the plane for which (a) holds and which has no complete distance with the same open sets.'
       - name: Dense sets have a common point
-        says: 'Only if they are open. The rational and the irrational numbers are both dense, and they have nothing in common.'
+        says: 'One can be sure of it only if they are open, on a list, and the space is complete and not empty. The rational and the irrational numbers are both dense, and they have nothing in common.'
   next:
     items:
       - atom: top.most.one-bound
@@ -107,7 +107,7 @@ This set is closed, since it is an intersection of closed sets, one for each $k$
 
 Three things were done, and they are done each time: **give the points for which $n$ is good enough a name, check that they form a closed set, and take the ball**. Where the ball lies nobody says. It can be found in every open set, because (b) may be used for any $U$.
 
-Often the ball is only the beginning. In a space of vectors one can shift it to $0$ and enlarge it, and then one number serves everywhere. This is how one shows that [linear maps that are bounded at each vector are bounded together](/atom/ana.fourier.uniform-boundedness).
+Often the ball is only the beginning. In a space of vectors one can shift it to $0$ and enlarge it, and then one number serves everywhere. This is how one shows that [continuous linear maps on a complete space that are bounded at each vector are bounded together](/atom/ana.fourier.uniform-boundedness).
 
 ::drills name-the-sets
 
@@ -144,11 +144,11 @@ Take the point $x_n$ out of $G_n$. The set stays open. It stays dense, too: ever
 ## Problems
 
 :::write squares proof | Powers that depend on the point
-Let $f : \mathbb R \to \mathbb R$ be continuous, and suppose that for each $x$ there is a whole number $n \ge 1$ with $f(x)^n = f(x)$. Which functions are these? Then drop the word *continuous*, suppose instead that $f$ is a limit of continuous functions at each point, and show that $f$ is constant on some interval.
+Let $f : \mathbb R \to \mathbb R$ be continuous, and suppose that for each $x$ there is a whole number $n \ge 2$ with $f(x)^n = f(x)$. Which functions are these? Then drop the word *continuous*, suppose instead that $f$ is a limit of continuous functions at each point, and show that $f$ is constant on some interval.
 +++ hint
-Beware of $n = 1$, which says nothing. Let $n \ge 2$. Which numbers $t$ satisfy $t^n = t$?
+Let $n \ge 2$. Which numbers $t$ satisfy $t^n = t$?
 +++
-With $n = 1$ allowed the condition is always fulfilled, so all continuous functions are of this kind. Let us ask for $n \ge 2$. Then $f(x)$ is $0$, $1$ or $-1$.
+Each value $f(x)$ is $0$, $1$ or $-1$.
 
 If $f$ is continuous, it takes no other value between two of these, so it is constant.
 

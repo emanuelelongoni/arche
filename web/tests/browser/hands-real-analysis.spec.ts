@@ -29,8 +29,9 @@ test("the share of heads never settles, and the umbrellas shrink", async ({ page
   await game.getByRole("button", { name: "Begin again" }).click();
   await expect(game).toContainText("1000 results, half of them heads");
   await expect(line).toContainText("under the umbrella of 1/3");
-  await press(page, line.getByRole("slider", { name: "How often the umbrellas have been halved" }), "ArrowRight", 4);
   await expect(line).toContainText("umbrella of its own as well, far down the list");
+  await press(page, line.getByRole("slider", { name: "How often the umbrellas have been halved" }), "ArrowRight", 4);
+  await expect(line).toContainText("under the umbrella of 17/50, the 762nd on the list");
   await line.getByRole("button", { name: "one third" }).click();
   await expect(line).toContainText("It is this fraction itself");
 });
@@ -46,7 +47,7 @@ test("a sequence that runs into a hole does not come together any more", async (
   await press(page, holes.getByRole("slider", { name: "The step of the sequence" }), "End", 1);
   await expect(holes).toContainText("adds its full share at every step, 1 part in 8");
   await holes.getByRole("button", { name: "the root of one half" }).click();
-  await expect(holes).toContainText("Every wall becomes quiet");
+  await expect(holes).toContainText("Each single wall becomes quiet");
 });
 
 test("every tool of these readings bears its ends", async ({ page }) => {

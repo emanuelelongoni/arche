@@ -98,7 +98,7 @@ Now let $x$ lie in every $G_n$. For each $n$ there is such an interval $I_n$ tha
 
 ## Too many holes
 
-Now the rational numbers. They have a hole at every irrational number, and these do not fit on a list. So there is no $n$th wall with the weight $\frac1{2^n}$. Our method fails.
+Now the rational numbers. They have a hole at every irrational number, and these do not fit on a list. So with one wall for each hole there is no $n$th wall with the weight $\frac1{2^n}$. Our method fails.
 
 A method that fails proves nothing. Perhaps there is a complete distance of quite another kind, with the same convergent sequences among fractions?
 
@@ -112,7 +112,7 @@ Suppose that there were such a distance on the rational numbers. Each single fra
 Let $X$ be a countable space with a distance, not empty and without isolated points. Then there is no complete distance on $X$ with the same open sets. In particular there is none for the rational numbers.
 :::
 
-So this is the answer to both questions. The holes of the irrational numbers can be pushed away, though there is one in every interval. Those of the rational numbers cannot. It is not important how close the holes are. It is important how many there are.
+So this is the answer to both questions. The holes of the irrational numbers can be pushed away, though there is one in every interval. Those of the rational numbers cannot. It is not important how close the holes are. It is important whether they can be packed into countably many closed sets, for each closed set needs only one wall. The irrational numbers cannot be packed like this.
 
 A point is *isolated* if there is no other point in some ball around it. The theorem speaks of all countable spaces without such points. In truth it speaks of [one space only](/atom/top.characterisations.rationals): each of them is a copy of the rational numbers, with the same convergent sequences.
 

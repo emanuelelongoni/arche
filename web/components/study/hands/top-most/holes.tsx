@@ -48,8 +48,8 @@ export default function Holes() {
           {k < 8
             ? "Each frame shows how much a wall can add at most, and the filled part how much it does add. Go on."
             : goal.hole
-              ? `All the walls have become quiet but one. The wall at ${goal.x === 0.5 ? "1/2" : "2/3"} adds its full share at every step, 1 part in ${2 ** (own + 1)}. So the sequence does not come together.`
-              : "Every wall becomes quiet, some later than others. The sequence comes together, and its limit has not been taken away."}
+              ? `Of the walls shown here all have become quiet but one. The wall at ${goal.x === 0.5 ? "1/2" : "2/3"} adds its full share at every step, 1 part in ${2 ** (own + 1)}. So the sequence does not come together.`
+              : "Each single wall becomes quiet sooner or later. The sequence comes together, and its limit has not been taken away."}
         </p>
       </Said>
       <p className="lab">The walls stand in the order of the list. So that the later ones can be seen, their frames are drawn higher than their weights allow.</p>

@@ -6,8 +6,17 @@ import { data } from "../../components/study/readings";
 import { makeJourney } from "./journey.js";
 import { said, say, answers } from "../../lib/study/next";
 import { onDone } from "../../lib/study/drilled";
+import { VIEWS, viewNames } from "../../lib/views/types";
 
 export function mountWay(root) {
+  // Old bookmarks to today's story must work even when the catalogue is unavailable.
+  function dailyStory() {
+    if (location.pathname !== "/" || location.hash !== "#story") return false;
+    location.replace("/day#story");
+    return true;
+  }
+  if (dailyStory()) return;
+
   const life = new AbortController(),
     { signal } = life;
   const listen = (type, f) =>
@@ -169,24 +178,27 @@ export function mountWay(root) {
   // ── Frame ──────────────────────────────────────────────────────────────
   const MARK = `<svg viewBox="-3 -4.4 7 7" width="27" height="27" aria-hidden="true"><path d="M-0.5 2.2L-0.5 1A0.5 0.5 0 0 0 -1 0.5A1.5 1.5 0 0 1 -2.5 -1A3 3 0 0 1 3.5 -1A2.5 2.5 0 0 1 1 1.5A0.5 0.5 0 0 1 0.5 1A0.5 0.5 0 0 1 1 0.5A1.5 1.5 0 0 0 2.5 -1A2 2 0 0 0 -1.5 -1A0.5 0.5 0 0 0 -1 -0.5A0.5 0.5 0 0 0 -0.5 -1A1 1 0 0 1 1.5 -1A0.5 0.5 0 0 1 1 -0.5A0.5 0.5 0 0 1 0.5 -1" fill="none" stroke="var(--sign)" stroke-width=".56" stroke-linecap="round" stroke-linejoin="round"/><circle cx=".5" cy="-1" r=".42" fill="var(--fruit)"/></svg>`;
   const GLASS = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16.5 10.5a6 6 0 1 1-12 0a6 6 0 0 1 12 0M15 15l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
-  const PLACES = [
+  // Draw the header once so the account link works immediately and keeps keyboard focus
+  // while the catalogue loads or progress arrives from another device.
+  const places = [
     ["subjects", "Subjects"],
-    ["journey", "Your journey"],
+    ["journey", "Your journey", "Journey"],
     ["reference", "Reference"],
     ["more", "Look around"],
   ];
+  const link = (h, t) => `<a href="#${h}">${t}</a>`;
+  $("#top").innerHTML =
+    `<a class="mark" href="#start" aria-label="Archē, to the start">${MARK}<i>Archē</i></a>
+     <nav aria-label="Main">${places.map(([h, t]) => link(h, t)).join("")}</nav>
+     <a class="find" href="#find" aria-label="Find anything">${GLASS}<span>Find anything</span></a>
+     <a class="account" href="/account" aria-label="Your account" title="Your account"><img src="/account.svg" alt="" width="26" height="26"></a>`;
+  $("#tabs").innerHTML = link("start", "Start") + places.map(([h, t, short]) => link(h, short ?? t)).join("");
+  const navigation = $$("#top nav a, #top .find, #tabs a");
   function frame(at) {
-    $("#top").innerHTML =
-      `<a class="mark" href="#start" aria-label="Archē, to the start">${MARK}<i>Archē</i></a><nav aria-label="Main">${PLACES.map(([h, t]) => `<a href="#${h}"${h === at ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav><a class="find" href="#find"${at === "find" ? ' aria-current="page"' : ""}>${GLASS}<span>Find anything</span></a>`;
-    $("#tabs").innerHTML = [
-      ["start", "Start"],
-      ["subjects", "Subjects"],
-      ["journey", "Journey"],
-      ["reference", "Reference"],
-      ["more", "More"],
-    ]
-      .map(([h, t]) => `<a href="#${h}"${h === at ? ' aria-current="page"' : ""}>${t}</a>`)
-      .join("");
+    for (const a of navigation) {
+      if (a.hash === "#" + at) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    }
   }
 
   // ── Search ─────────────────────────────────────────────────────────────
@@ -962,23 +974,28 @@ export function mountWay(root) {
       ${up.length ? `<h2>It leads to</h2><ul>${up.map((k) => `<li><a href="#read-${k}">${R[k].h}</a></li>`).join("")}</ul>` : ""}</footer></article>`;
   }
   function more() {
-    const L = [
-      ["The page of the day", "/", "A picture to play with and a story, new each day."],
-      ["What next?", "/next", "Place yourself and practise what you have learned."],
-      ["Your account", "/account", "Keep your work across devices."],
+    const pictures = [
+      ["The page of the day", "/day", "A picture to play with and a story, new each day."],
       ["The map", "/map", "All of mathematics in the plan as one plant from above."],
-      ["What rests on what", "/views/rests-on", "Every reading as a mountain."],
-      ["What throws light on what", "/views/throws-light-on", "A town at night."],
-      ["Techniques", "/techniques", "What one can try when one sees something."],
-      ["Every name there is", "/library", "The families of the catalogue."],
+      ...viewNames.map((id) => [VIEWS[id].title, `/views/${id}`, VIEWS[id].about]),
+      ["The library by name", "/library", "All the subjects, with their families of definitions, theorems and problems."],
+      ["The whole plan", "/plan", "Every subject with its questions, including the readings still to come."],
+      ["Techniques", "/techniques", "What to try when you recognise a familiar problem."],
+      ["Search the library", "/find", "Look up a name, a formula or a question."],
     ];
-    main.innerHTML = `<section><h1>Look around</h1><p class="lead">When you want to wander and have no goal.</p></section><section><h2>Ideas that run through several subjects</h2><ul class="ideas">${D.ideas.map((x) => `<li><a href="#to-idea-${x.id}"><b>${x.h}</b><span>${x.q}</span></a></li>`).join("")}</ul></section><section><h2>Pictures and stories</h2><ul class="ideas">${L.map(([t, u, a]) => `<li><a href="${u}" target="_blank" rel="noopener"><b>${t}</b><span>${a}</span></a></li>`).join("")}</ul></section>`;
+    main.innerHTML = `<section><h1>Look around</h1><p class="lead">When you want to wander and have no goal.</p></section>
+      <section aria-labelledby="pictures"><h2 id="pictures">Pictures and stories</h2>
+        <ul class="ideas">${pictures.map(([title, href, about]) => `<li><a href="${href}"><b>${esc(title)}</b><span>${esc(about)}</span></a></li>`).join("")}</ul>
+      </section>
+      <section><h2>Ideas that run through several subjects</h2><ul class="ideas">${D.ideas.map((x) => `<li><a href="#to-idea-${x.id}"><b>${x.h}</b><span>${x.q}</span></a></li>`).join("")}</ul></section>
+      <section><h2>Your study</h2><p><a href="/next">What next?</a> · <a href="/desk">Your desk</a></p></section>`;
   }
   const lost = () => {
     main.innerHTML = '<section><h1>There is nothing here</h1><p><a href="#start">Back to the start</a></p></section>';
   };
 
   function go() {
+    if (dailyStory()) return;
     let h = location.hash.slice(1) || "start";
     // Links from the library survive changes to the order of the catalogue.
     if (h.startsWith("atom-")) h = "to-entry-" + D.entries.findIndex((e) => e[0] === h.slice(5));
@@ -1087,7 +1104,7 @@ export function mountWay(root) {
   listen("keydown", (e) => {
     if (
       ((e.metaKey || e.ctrlKey) && e.key === "k") ||
-      (e.key === "/" && !/INPUT|TEXTAREA/.test(root.getRootNode().activeElement.tagName))
+      (e.key === "/" && !/INPUT|TEXTAREA/.test(root.getRootNode().activeElement?.tagName))
     ) {
       e.preventDefault();
       location.hash = "find";

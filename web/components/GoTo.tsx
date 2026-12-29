@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Search } from "./study/Search";
 
 const PLACES = [
-  ["/", "The page of the day"],
+  ["/day", "The page of the day"],
   ["/way", "Find your way"],
   ["/map", "The map"],
   ["/next", "What next?"],

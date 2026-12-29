@@ -31,7 +31,7 @@ function Name() {
 }
 
 /** At the top of every page: the way home, where one is, the way to anywhere by name, and the map, opened at this place. */
-export function Header({ children, map = "/map" }: { children?: ReactNode; map?: string }) {
+export function Header({ children, map = "/map", account = false }: { children?: ReactNode; map?: string; account?: boolean }) {
   return (
     <header className="top">
       <Link href="/" prefetch={false} className="top__home" aria-label="Archē, to the front page">
@@ -41,6 +41,11 @@ export function Header({ children, map = "/map" }: { children?: ReactNode; map?:
       {children}
       <GoTo map={map} />
       <Own />
+      {account && (
+        <Link href="/account" prefetch={false} className="top__account" aria-label="Your account" title="Your account">
+          <img src="/account.svg" alt="" width={26} height={26} />
+        </Link>
+      )}
     </header>
   );
 }

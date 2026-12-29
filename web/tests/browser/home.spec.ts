@@ -1,6 +1,66 @@
-import { expect, test } from "@playwright/test";
+import { NEON_AUTH_SESSION_COOKIE_NAME } from "@neon/auth/server";
+import { expect, test, type Page } from "@playwright/test";
+import { signIn } from "./account";
 
 const step = (n: number) => ({ href: `/read/dev.grp.actions.torsor.points-without-origin`, title: `Page ${n}`, at: n });
+
+async function openAccount(page: Page) {
+  const account = page.getByRole("banner").getByRole("link", { name: "Your account" });
+  await expect(account).toHaveAttribute("href", "/account");
+  await expect(account).toBeInViewport();
+  const box = (await account.boundingBox())!;
+  expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+  expect(box.x + box.width).toBeGreaterThan(page.viewportSize()!.width - 100);
+  await account.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(account).toBeFocused();
+  await expect(account).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/account$/);
+}
+
+for (const width of [390, 1280]) {
+  test(`home follows sign-in, a first journey and sign-out at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    await expect(page.locator(".stage h1")).toBeVisible();
+    await expect(page.locator(".welcome")).toBeVisible();
+    await openAccount(page);
+    await expect(page.getByLabel("Your email address")).toBeVisible();
+    await signIn(page, `home${width}`);
+    await page.getByRole("link", { name: "Archē, to the front page" }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator("#main h1")).toHaveText("What do you want to understand?");
+    await expect(page.locator("#main canvas")).toBeVisible();
+    await expect(page.locator("main.front")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Find anything" })).toBeVisible();
+    await page.locator('[data-go="subject-groups"]').click();
+    await expect(page).toHaveURL(/\/#journey$/);
+    await page.locator(".next [data-know]").first().click();
+    await expect(page.locator(".bar")).toContainText("1 of");
+    const next = await page.locator(".next h2 a").innerText();
+    await page.goto("/");
+    await expect(page.locator("#main h1")).toHaveText("Go on");
+    await expect(page.locator(".next h2 a")).toHaveText(next);
+    await expect(page.locator(".hero")).toContainText("Your journey to Groups");
+    await openAccount(page);
+    await page.getByRole("button", { name: "Sign out", exact: true }).click();
+    await expect(page.getByLabel("Your email address")).toBeVisible();
+    await page.getByRole("link", { name: "Archē, to the front page" }).click();
+    await expect(page.locator(".stage h1")).toBeVisible();
+    await expect(page.locator(".welcome")).toBeVisible();
+    await expect(page.locator("#main")).toHaveCount(0);
+  });
+}
+
+test("a stale account cookie still opens the guest homepage", async ({ page, baseURL }) => {
+  await page.context().addCookies([{ domain: new URL(baseURL!).hostname, path: "/", name: NEON_AUTH_SESSION_COOKIE_NAME, value: "expired", secure: true }]);
+  expect((await page.context().cookies(baseURL)).map((c) => c.name)).toContain(NEON_AUTH_SESSION_COOKIE_NAME);
+  await page.goto("/");
+  await expect(page.locator(".stage h1")).toBeVisible();
+  await expect(page.locator(".welcome")).toBeVisible();
+});
 
 test("a visitor is told what this place is, and can try a question", async ({ page }) => {
   await page.goto("/");
@@ -9,7 +69,10 @@ test("a visitor is told what this place is, and can try a question", async ({ pa
   await expect(page.getByText(/All of them are drafts written by AI/)).toBeVisible();
   const card = page.locator(".welcome__card");
   await card.scrollIntoViewIfNeeded();
+  // Some days the question has number fields instead of yes/no buttons.
+  for (const field of await card.getByRole("textbox").all()) await field.fill("1");
   await card.getByRole("button").first().click();
+  await expect(card.locator(".drill__after")).toBeVisible();
   await expect(page.getByRole("link", { name: "Find where to begin" })).toBeVisible();
   // To try the question is not to begin.
   expect(await page.evaluate(() => localStorage.getItem("arche-drills"))).toBeNull();

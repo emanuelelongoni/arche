@@ -1,4 +1,57 @@
 import { expect, test } from "@playwright/test";
+import { viewNames } from "../../lib/views/types";
+import { signIn } from "./account";
+
+test("the header keeps keyboard focus while a link to a reading loads", async ({ page }) => {
+  const account = page.getByRole("link", { name: "Your account" });
+  await page.route("**/way-data.json", async (route) => {
+    await account.focus();
+    await route.continue();
+  });
+  await page.goto("/way#text-dev.grp.cosets.lagrange.equal-cosets");
+  await expect(page.locator("#main h1")).toHaveText("Why do all the cosets of a subgroup have the same size?");
+  await expect(account).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/account");
+});
+
+test("Look around has today's page and every library view, on desktop and phone", async ({ page }) => {
+  const places = ["/day", "/map", ...viewNames.map((id) => `/views/${id}`), "/library", "/plan", "/techniques", "/find"];
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    if (width === 390) await signIn(page, "pictures");
+    const path = width === 390 ? "/" : "/way";
+    await page.goto(path);
+    await expect(page.locator("#main canvas")).toBeVisible();
+    for (const href of places) await expect(page.locator(`#main a[href="${href}"]`)).toHaveCount(0);
+    await page.getByRole("link", { name: "Look around" }).click();
+    await expect(page).toHaveURL(path + "#more");
+    const pictures = page.getByRole("region", { name: "Pictures and stories" });
+    await expect(pictures).toBeVisible();
+    for (const href of places) await expect(pictures.locator(`a[href="${href}"]`)).toBeVisible();
+    await expect(page.locator('#main a[href="/next"]')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await pictures.getByRole("link", { name: /The page of the day/ }).click();
+    await expect(page).toHaveURL("/day");
+    await expect(page.locator(".stage h1")).toBeVisible();
+    await page.goBack();
+    await expect(pictures).toBeVisible();
+  }
+  for (const href of places) expect((await page.request.get(href)).status(), href).toBe(200);
+});
+
+test("a guest journey stays in this browser and does not sign the visitor in", async ({ page }) => {
+  await page.goto("/way#subjects");
+  await page.locator('[data-go="subject-groups"]').click();
+  await page.locator(".next [data-know]").first().click();
+  const next = await page.locator(".next h2 a").innerText();
+  await page.goto("/");
+  await expect(page.locator("[data-journey] h2")).toHaveText(next);
+  await expect(page.locator(".door")).toBeVisible();
+  await page.goto("/way#journey");
+  await expect(page.locator(".next h2 a")).toHaveText(next);
+  await expect(page.locator(".bar")).toContainText("1 of");
+});
 
 test("the landscape, reference and paths lead to real pages", async ({ page }) => {
   const errors: string[] = [];
@@ -9,7 +62,7 @@ test("the landscape, reference and paths lead to real pages", async ({ page }) =
   await expect(page.locator("#hits .hit").first()).toBeVisible();
   await page.locator("#top a[href='#reference']").click();
   await page.getByRole("link", { name: "A to Z", exact: true }).click();
-  await page.locator("[data-shelf]").selectOption("groups");
+  await page.locator('[data-shelf="az"]').selectOption("groups");
   await expect(page).toHaveURL(/#az-groups-/);
   await page.locator(".index a[href^='#entry-']").first().click();
   const entry = page.getByRole("link", { name: "Open the entry", exact: true });

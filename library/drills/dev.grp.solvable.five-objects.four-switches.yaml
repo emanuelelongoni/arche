@@ -1,0 +1,58 @@
+owner: dev.grp.solvable.five-objects.four-switches
+piles:
+- name: lists
+  title: Read a plan
+  show: 2
+  place: before "Where the order does not matter"
+  note: '*Off means $e$.* Strike out the steps of the switches that are off, and multiply the rest.'
+  items:
+  - id: dev.grp.solvable.five-objects.four-switches/length
+    marks:
+      purpose: count-the-steps
+      capability: apply
+      about:
+      - grp.layers.five-objects
+      needs: []
+      world: five letters
+      load: 2
+      belief: Each new switch doubles the length.
+    form: numbers
+    question: How many steps has the list that one gets by joining halves?
+    rows:
+    - two switches
+    - eight switches
+    - five switches
+    answer:
+    - 4
+    - 64
+    - 64
+    explanation: $2^k$ switches need $4^k$ steps. For five or six switches one takes the plan for eight.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.five-objects.four-switches/which-off
+    marks:
+      purpose: what-is-left-of-a-list
+      capability: apply
+      about:
+      - grp.layers.five-objects
+      needs: []
+      world: five letters
+      load: 2
+      belief: If a switch is off, all steps of its half still act.
+    form: choice
+    question: The list is $P, Q, P^{-1}, Q^{-1}$, with $P$ for the switches $1, 2$ and $Q$ for $3, 4$. Only switch $3$ is
+      off. Why are the books back?
+    options:
+    - $Q$ and $Q^{-1}$ do nothing, and $P^{-1}$ undoes $P$.
+    - All four parts do nothing.
+    - $P$ and $P^{-1}$ do nothing, and $Q^{-1}$ undoes $Q$.
+    notes:
+    - ''
+    - The switches $1$ and $2$ are on, so $P$ moves the books.
+    - Switch $3$ belongs to $Q$.
+    answer: 0
+    explanation: $Q$ and $Q^{-1}$ give $e$, because one of their switches is off. $P$ gives $\alpha$ and $P^{-1}$ gives $\alpha^{-1}$.
+    lean:
+      scope: To be written.
+      status: open

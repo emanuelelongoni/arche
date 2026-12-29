@@ -39,7 +39,7 @@ neighbours:
         says: 'On a line two at a time are enough: if any two of finitely many intervals meet, all have a common point. The largest left end is not to the right of the smallest right end.'
       - atom: geo.helly.coin
         name: One shape, shifted about
-        says: 'If a compact convex shape can be shifted over any $n + 1$ points of a set, it can be shifted over the whole set.'
+        says: 'If a compact convex shape can be shifted over any $n + 1$ or fewer points of a set, it can be shifted over the whole set.'
   elsewhere:
     items:
       - name: Subtrees of a tree

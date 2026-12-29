@@ -41,7 +41,7 @@ neighbours:
         says: 'The square tables of numbers $\ge 0$, in which every row and every column has the sum $1$, form a compact convex set. Its corners are the permutations.'
       - name: Prime numbers
         how: only alike
-        says: 'What cannot be divided further makes up everything else. But a number is a product of primes in only one way, and a point of a square is an average of corners in many ways.'
+        says: 'What cannot be divided further makes up everything else. But a number is a product of primes in only one way, and a point inside a square is an average of its corners in many ways.'
   confused:
     items:
       - atom: geo.helly.false-corner-alone
@@ -124,7 +124,7 @@ Use induction on the dimension $d$ of the smallest flat that contains $C$, and s
 *Closed.* A disc without its edge has no corner at all. *Bounded.* A closed half-plane has none either, and a quarter of the plane, $x \ge 0$ and $y \ge 0$, has one, the point $0$. One corner alone does not make a quarter of a plane. *Finite dimension.* In spaces of infinite dimension there are compact convex sets with points that are no finite averages of corners, and there are closed and bounded convex sets without any corner.
 
 :::claim no-corners | A closed bounded convex set without corners
-Let $V$ be the space of all sequences $x = (x_1, x_2, \dots)$ of real numbers that tend to $0$, and let $C$ be the set of those with $|x_i| \le 1$ for all $i$. Then $C$ is convex and has no extreme point.
+Let $V$ be the space of all sequences $x = (x_1, x_2, \dots)$ of real numbers that tend to $0$, with the norm $\sup |x_i|$, and let $C$ be its closed unit ball, the set of all $x$ with $|x_i| \le 1$ for all $i$. Then $C$ is convex and has no extreme point.
 +++
 If $|x_i| \le 1$ and $|y_i| \le 1$, then the same holds for every average. So $C$ is convex.
 
@@ -153,7 +153,7 @@ Suppose that there are $n + 2$ different extreme points $e_1, \dots, e_{n+2}$. B
 *Such a set is a point, a segment, a triangle, a tetrahedron and so on. In a triangle the weights of a point can be read off, and in a square they cannot.*
 :::
 
-:::write ball-of-sums proof | The corners of a tilted cube
+:::write ball-of-sums proof | The corners of an octahedron, in any dimension
 Let $C$ be the set of all $x \in \mathbb{R}^n$ with $|x_1| + \dots + |x_n| \le 1$, where $n \ge 1$.
 
 (a) Find all its extreme points.

@@ -125,7 +125,7 @@ for all $y_i \in C_i$. *One wall in a large space has fallen apart into $k$ func
 :::pause
 How do you get functions $f_i$ with $f_i \ge 0$ on $C_i$ and the sum $-1$?
 +++
-Let $m_i$ be the smallest value of $l_i$ on $C_i$. It exists, since $C_i$ is compact. Then $l_i - m_i \ge 0$ on $C_i$. The sum of these functions is $0 - (m_1 + \dots + m_k)$. This is a negative number, because $m_1 + \dots + m_k$ is one of the sums above, and so it is positive. Divide by it.
+Let $m_i$ be the smallest value of $l_i$ on $C_i$. It exists, since $C_i$ is compact. Then $l_i - m_i \ge 0$ on $C_i$. The sum of these functions is $0 - (m_1 + \dots + m_k)$. The number $m_1 + \dots + m_k$ is one of the sums above, so it is positive. Divide the functions by it, and their sum is $-1$.
 :::
 
 ## At most three

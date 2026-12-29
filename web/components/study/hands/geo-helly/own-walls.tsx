@@ -4,7 +4,7 @@ import { useState, type CSSProperties } from "react";
 import { Choose } from "../kit";
 import { dec } from "../numbers";
 import { Field, LETTERS, view } from "./field";
-import { smallest, type P } from "./small";
+import { down, smallest, up, type P } from "./small";
 import "./helly.css";
 
 const GIVEN: { name: string; p: P[] }[] = [
@@ -19,6 +19,7 @@ export default function OwnWalls() {
   const [p, set] = useState(GIVEN[0].p);
   const { c: z, r, by, t } = smallest(p);
   const apart = r > 1 + 1e-9;
+  const digits = [3, 4, 6].find((n) => down(r * r, n) > 1) ?? 9;
   return (
     <>
       <p>Pull the centres of the three discs. Each has the radius 1.</p>
@@ -46,14 +47,14 @@ export default function OwnWalls() {
                     {dec(t[k])} |<i>x</i> − <i>{LETTERS[i]}</i>|²
                   </span>
                 ))}{" "}
-                is at least {dec(r * r, 3)}. In a common point it would be at most 1.
+                is at least {dec(down(r * r, digits), digits)}. In a common point it would be at most 1.
               </p>
               <p>{by.length < 3 ? "Two of the discs are enough for this. Each amber wall has one of them behind it." : "Each amber wall has one disc behind it, and no place is behind all three."}</p>
             </>
           ) : (
             <>
               <p className="big">They have a common point.</p>
-              <p>The hollow point is at most {dec(Math.ceil(r * 100 - 1e-7) / 100)} away from each of the three centres. A single point is the whole proof.</p>
+              <p>The hollow point is at most {dec(up(r))} away from each of the three centres. A single point is the whole proof.</p>
             </>
           )}
         </div>

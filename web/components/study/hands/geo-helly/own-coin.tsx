@@ -4,7 +4,7 @@ import { useState, type CSSProperties } from "react";
 import { Choose } from "../kit";
 import { dec } from "../numbers";
 import { Field, LETTERS, view } from "./field";
-import { smallest, type P } from "./small";
+import { down, smallest, up, type P } from "./small";
 import "./helly.css";
 
 const GIVEN: { name: string; p: P[] }[] = [
@@ -57,7 +57,7 @@ export default function OwnCoin() {
                 .
               </p>
               <p>
-                No two crumbs are more than {dec(d)} apart. So the radius is at most {dec(d / Math.sqrt(3))}, and at least {dec(d / 2)}.
+                No two crumbs are more than {dec(up(d))} apart. So the radius is at most {dec(up(d / Math.sqrt(3)))}, and at least {dec(down(d / 2))}.
               </p>
             </>
           )}

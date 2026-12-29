@@ -94,3 +94,7 @@ export function nearest(t: readonly [P, P, P]): { z: P; by: number[] } {
   }
   return best!;
 }
+
+/** Rounded such that "at most" and "at least" stay true on the screen. */
+export const up = (v: number, n = 2) => Math.ceil(v * 10 ** n - 1e-7) / 10 ** n;
+export const down = (v: number, n = 2) => Math.floor(v * 10 ** n + 1e-7) / 10 ** n;

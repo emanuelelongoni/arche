@@ -44,7 +44,7 @@ How does one find a corner? With a wall. Push a straight wall towards the set un
 
 ## Walls that touch
 
-First, how does one get a wall that touches at a given place? [From a point outside we know it](/read/dev.geo.between.wall.sea-and-garden). If $C$ is closed and convex and $x$ is not in it, there is a nearest point $p$ of $C$, and the wall through $p$ perpendicular to $x - p$ has all of $C$ behind it.
+First, how does one get a wall that touches at a given place? [From a point outside we know it](/read/dev.geo.between.wall.sea-and-garden). If $C$ is closed, convex and not empty and $x$ is not in it, there is a nearest point $p$ of $C$, and the wall through $p$ perpendicular to $x - p$ has all of $C$ behind it.
 
 :::atom geo.convex.nearest-point | The nearest point of a convex set
 Let $C \subseteq \mathbb{R}^n$ be closed, convex and not empty, and let $x \in \mathbb{R}^n$. There is exactly one $p \in C$ with $|x - p| \le |x - y|$ for all $y \in C$. A point $p \in C$ has this property if and only if
@@ -126,7 +126,7 @@ If $C$ is empty, or $d = 0$ and $C$ is a single point, there is nothing to show.
 A function $f$ on a convex set is *convex* if on every segment it stays below its chord: $f(tx + (1 - t)y) \le t f(x) + (1 - t) f(y)$ for $0 \le t \le 1$. The distance from a given place is such a function, and so is every affine function.
 
 :::pause
-Let $f$ be convex and continuous on a compact convex set $C$. Show that some corner has the greatest value of $f$.
+Let $f$ be convex and continuous on a compact convex set $C$ that is not empty. Show that some corner has the greatest value of $f$.
 +++
 Let $x$ be a point with the greatest value $m$. Write $x = \sum t_ie_i$ with corners $e_i$ and $t_i > 0$. Then $m = f(x) \le \sum t_if(e_i) \le m$, since no value is greater than $m$. So all the $f(e_i)$ are equal to $m$.
 :::
@@ -137,7 +137,7 @@ Let $C \subseteq \mathbb{R}^n$ be compact, convex and not empty, and let $f \col
 
 A set with infinitely many points, and perhaps only four corners to be tested: this is what makes it possible to calculate the best plan for a factory or a railway, where the conditions are inequalities and the aim is an affine function.
 
-One must be careful with limits. In space the corners need not form a closed set. Take a circle that lies flat, and [a vertical needle through one of its points][^needle], sticking out above and below. In the hull of both this point is the middle of the needle. So it is no corner, but all other points of the circle are, as near to it as one likes.
+One must be careful with limits. In space the corners need not form a closed set. Take a circle that lies flat, and [a vertical needle through one of its points][^needle], sticking out equally far above and below. In the hull of both this point is the middle of the needle. So it is no corner, but all other points of the circle are, as near to it as one likes.
 
 [^needle]: ![needle]
   A circle and a needle. The hollow point is not a corner of the hull, and its neighbours on the circle are.

@@ -74,7 +74,7 @@ Let $S \subseteq \mathbb{R}^n$ be compact and not empty.
 (c) There is a subset of $S$ with at most $n + 1$ points that has the same smallest ball as $S$.
 :::
 
-One half we have. For the other half let $c$ *not* be in the hull of the points at the edge. Say there are finitely many crumbs. Then [there is a wall between $c$ and this hull](/read/dev.geo.between.wall.sea-and-garden). So there is a direction $u$ with $u \cdot (s - c) > 0$ for all crumbs $s$ at the edge.
+One half we have. For the other half let $c$ *not* be in the hull of the points at the edge. Say there are finitely many crumbs. If none of them lies at the edge, the coin can be made smaller at once. Otherwise [there is a wall between $c$ and this hull](/read/dev.geo.between.wall.sea-and-garden). So there is a direction $u$ with $u \cdot (s - c) > 0$ for all crumbs $s$ at the edge.
 
 :::pause
 Move the centre by a small step $\varepsilon u$. What happens to the crumbs at the edge? And what about the others?
@@ -94,7 +94,7 @@ Let $S \subseteq \mathbb{R}^n$ be compact. Then the hull of $S$ is compact, and 
 
 That it is compact [follows from the last page][^hull]. The word *extreme* will be explained [later](/read/dev.geo.helly.corners.rubber-band).
 
-And why are $n + 1$ points enough? The centre is an average of the points at the edge. [An average of many points of the plane is one of three of them](/read/dev.geo.helly.few.crumbs-and-coin). So *two or three crumbs hold the coin*, and the other nine hundred and ninety-seven could be taken away.
+And why are $n + 1$ points enough? The centre is an average of the points at the edge. [An average of many points of the plane is one of three of them](/read/dev.geo.helly.few.crumbs-and-coin). So *two or three crumbs hold the coin*, if they do not all lie at one place, and the other nine hundred and ninety-seven could be taken away.
 
 ::live geo-helly/own-coin
 
@@ -182,7 +182,7 @@ This was your guess for a million dimensions:
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Something is smallest if one cannot improve it in any direction. Here this means that the points at the edge lie around the centre, and this can be written with weights.
+- If something is smallest, one cannot improve it in any direction. Here the converse is true as well. It means that the points at the edge lie around the centre, and this can be written with weights.
 - The mean of the squares of the distances from $x$ is the one from the average $c$ plus $|x - c|^2$. Multiply out, and the mixed terms vanish.
 - An identity that holds for all places may be used at the most convenient one, or at several of them, and then one adds.
 - The smallest greatest distance and the smallest mean of the squares are different aims, and they lead to different middles.
@@ -205,7 +205,7 @@ Use the identity with the points that hold the smallest ball.
 
 $$|x - c|^2 + R^2 = \sum t_i|x - s_i|^2 \le r^2 .$$
 
-(b) $|x - c|^2 \le 102.01 - 100 = 2.01$, so the distance is less than $1.42$. The radius is $1\%$ too large, but the centre may be $14\%$ of the radius away. *It is easy to find nearly the best size, and hard to find the best place.* Near its smallest value the greatest distance changes little. (For two crumbs with the distance $20$ and a shift perpendicular to their segment, equality holds.)
+(b) $|x - c|^2 \le 102.01 - 100 = 2.01$, so the distance is less than $1.42$. The radius is $1\%$ too large, but the centre may be $14\%$ of the radius away. *A size that is nearly the best does not yet mean a place that is nearly the best.* In some directions the greatest distance changes very little. For two crumbs with the distance $20$, a shift by $h$ perpendicular to their segment changes it only from $10$ to $\sqrt{100 + h^2}$. There equality holds in (a).
 :::
 
 :::write farthest-crumb proof | Always towards the farthest crumb

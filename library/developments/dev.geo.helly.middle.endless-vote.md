@@ -104,6 +104,8 @@ If a place $c$ as in the theorem is proposed, nobody can beat it badly.
 There are $1000$ friends in the plane. How many of them can prefer another place $y$ to $c$, at most?
 +++
 Those who do not prefer $y$ live in a closed half-plane that contains $c$. There are at least $\frac{1000}3$ of them, so at least $334$. So at most $666$ prefer $y$.
+
+And at least $334$ prefer $c$. For the parallel line through $c$ itself also bounds a closed half-plane that contains $c$, on the side away from $y$. At least $334$ friends live there, and all of them are nearer to $c$ than to $y$.
 :::
 
 So $700$ votes are never reached. But a majority against $c$ may well exist. *The voting can go on for ever, and still there is a place that never loses worse than two to one.*

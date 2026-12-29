@@ -3,8 +3,8 @@ kind: proof
 cluster: comb-disorder
 status: draft
 title: Each colour begins where the others end
-gist: A colour that begins late may be used as often as its first number allows, and so each new colour can double what
-  has been coloured before.
+gist: A colour that begins late may be used as often as its first number allows, and so each new colour can double
+  what has been coloured before.
 body: |-
   *The idea*
 
@@ -38,8 +38,8 @@ parts:
 steps:
 - id: s1
   title: Bad colourings
-  output: A colouring is bad exactly if every colour that occurs is used fewer than $\max(m,b)$ times, where $b$ is the
-    first number with this colour.
+  output: A colouring is bad exactly if every colour that occurs is used fewer than $\max(m,b)$ times, where $b$
+    is the first number with this colour.
 - id: s2
   title: The bound
   output: If a colouring of $\{1,\ldots,N\}$ with $c$ colours is bad, then $N\le2^{c-1}(m-1)$.
@@ -66,3 +66,8 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Astra/CombDisorderParisHarrington1/Singleton.lean
+  declaration: Arche.Lessons.Astra.CombDisorderParisHarrington1.Singleton.certificate
+  scope: Both exact least cutoffs for every positive palette size and target size, with the monochromatic large-set
+    condition and without it. Includes smaller counterexamples, unused colours and cutoff zero.

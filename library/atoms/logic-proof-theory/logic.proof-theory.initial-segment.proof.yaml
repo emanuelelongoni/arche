@@ -3,8 +3,8 @@ kind: proof
 cluster: logic-proof-theory
 status: draft
 title: Replace unbounded search by search up to the next member
-gist: Whether a formula is true in the segment can be read off in the large structure, with each quantifier bounded by a
-  member of the sequence.
+gist: Whether a formula is true in the segment can be read off in the large structure, with each quantifier bounded
+  by a member of the sequence.
 body: |-
   *The idea*
 
@@ -62,14 +62,14 @@ steps:
   output: Part (a) holds.
 - id: s2
   title: What passes to the segment
-  output: A formula without quantifiers has the same truth value in $I$ and in $M$ for all values in $I$, and all axioms
-    of $\mathrm{PA}$ except induction are true in $I$.
+  output: A formula without quantifiers has the same truth value in $I$ and in $M$ for all values in $I$, and all
+    axioms of $\mathrm{PA}$ except induction are true in $I$.
   after:
   - s1
 - id: s3
   title: Quantifiers with bounds
-  output: If $a$ is a list in $I$ with $\langle a\rangle<h_i$, and $i<i_1<\cdots<i_n$, then $I\models B(a)$ exactly if $M\models
-    B^*(a;h_{i_1},\ldots,h_{i_n})$.
+  output: If $a$ is a list in $I$ with $\langle a\rangle<h_i$, and $i<i_1<\cdots<i_n$, then $I\models B(a)$ exactly
+    if $M\models B^*(a;h_{i_1},\ldots,h_{i_n})$.
   after:
   - s1
   - s2
@@ -96,8 +96,14 @@ hypotheses:
   - s1
 techniques:
 - atom: tech.take-a-minimal-counterexample
-  citation: The least number for which the bounded relation fails is not zero, and the number before it shows that the step
-    of the induction fails.
+  citation: The least number for which the bounded relation fails is not zero, and the number before it shows that
+    the step of the induction fails.
   distance: 1
   span:
   - s4
+lean:
+  path: lean/Arche/Lessons/Astra/LogicProofTheoryParisHarrington1/Segment.lean
+  declaration: Arche.Lessons.Astra.LogicProofTheoryParisHarrington1.Segment.certificate
+  scope: For every structure satisfying all true arithmetic sentences and every sequence as stated, proves closure
+    of its initial segment under all primitive recursive symbols and satisfaction of every PA axiom with the restricted
+    functions, including induction with parameters.

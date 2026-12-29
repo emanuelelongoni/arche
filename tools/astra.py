@@ -386,7 +386,8 @@ def unchanged(tree, base, units, read, same):
     for unit in units:
         if (unit, tree.fingerprint(unit)) in known:
             continue
-        sha = last[unit]["sha"] if unit in last else None
+        # A two-commit review cannot be compared against the chapter commit alone.
+        sha = last[unit]["sha"] if unit in last and not last[unit].get("assignment_sha") else None
         if sha and sha not in seen_at:  # the commit may be gone with its branch
             seen_at[sha] = Tree(sha) if git("cat-file", "-t", sha, fails=True).strip() == "commit" else None
         seen = seen_at.get(sha)

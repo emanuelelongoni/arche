@@ -3,6 +3,7 @@
 
     python3 tools/astra_work.py next [certify|review] [--wait]  take the next piece of work, and say what it is
     python3 tools/astra_work.py next --lane LANE [--wait]      the same for a session that reads only one list of the plan
+    python3 tools/astra_work.py renew NAME                     renew a live review in this checkout
     python3 tools/astra_work.py save NAME [-m MESSAGE]         push the certificates so far, and keep the claim
     python3 tools/astra_work.py finish NAME --report FILE      check the certificates, push them, open the pull request
     python3 tools/astra_work.py post NAME --report FILE        hand in a review
@@ -13,7 +14,7 @@
 Nothing keeps a list of the work by hand. To certify are the atoms without a `lean:` block, and the drills and claims of
 pages with `status: open`; to review is the queue of tools/astra.py. The newest text counts: open pull requests that are
 not drafts, then branch AHEAD, then main. docs/agents/astra-batch/plan.json holds the few pieces that no program can
-find, the pull requests to pass over, and under `lanes` the lists of texts that are kept for one session each.
+find, the pull requests to pass over, and under `lanes` the lists of texts kept for the sessions that use that lane.
 
 A claim is a comment on one of the issues in BOARDS. New claims go to the last issue. The earliest comment that names
 a piece holds it. A claim that was not renewed for STALE hours (a session ended, or hit its usage limit) no longer
@@ -25,6 +26,7 @@ and "closed" ends it. The words are comments on the pull request; each begins wi
 it is Astra's turn, `next` gives the piece out again, under the same name, before any new work.
 """
 import argparse
+import copy
 import datetime
 import json
 import os
@@ -51,6 +53,7 @@ CERTIFY, REVIEW = 8, 6  # at most so many proofs, or atoms to review, in one pie
 CLAIM = re.compile(r"<!-- astra-claim (\{.*\}) -->")
 FOLDER = "lean/Arche/Lessons/Astra"
 NOTES = "docs/agents/astra-batch"
+DESK_LANE = "desk-276"
 PROVED = ["proof", "witness", "solution"]  # in this order, first where the statement has no certificate at all; an example of a new pull request comes last
 OPUS, ASTRA, CLOSED = "Opus 5.6", astra.NAME, "closed"
 WAITS = 9  # times five minutes, with `next --wait`
@@ -349,8 +352,47 @@ def with_drills(units):
     return [v for u in units for v in (u, "drills:" + u.split(":", 1)[1]) if v == u or u.startswith(("reading:", "page:"))]
 
 
-def to_review(library, claims, records, only=None, without=()):
-    """The next text to read; with `only`, the first of these units that Astra has not read, in their order.
+def with_assignment(tree, unit, source):
+    """The chapter and its interactive files come from tree. Its assignment comes from source.
+
+    Keep both commits and the actual file blobs. Do not write a merge or change the shared Tree.
+    """
+    kind, name = unit.split(":", 1)
+    path = f"library/inquiries/{name}.yaml"
+    if kind != "inquiry" or f"library/inquiries/{name}/text.md" not in tree.files or path not in source.files:
+        raise ValueError(f"{unit} needs both a chapter and an assignment")
+    view = copy.copy(tree)
+    view.files = tree.files | {path: source.files[path]}
+    view.asking = tree.asking | {name: sorted(set(tree.asking[name]) | {path})}
+    view.assignment_sha = source.sha
+    return view
+
+
+def review_tree(claim, unit):
+    tree = astra.Tree(claim["shas"][unit])
+    if claim.get("assignment_sha"):
+        return with_assignment(tree, unit, astra.Tree(claim["assignment_sha"]))
+    return tree
+
+
+def desk_pairs(library, sources, done, busy):
+    """Pick only complete inquiries. A merged source is now on the working branch."""
+    pulls = {n: tree for n, _, tree, _ in library.pulls}
+    for unit, (chapter, assignment) in sources.items():
+        if unit in busy or not library.offers(unit):
+            continue
+        tree = pulls.get(chapter, library.base)
+        source = pulls.get(assignment, library.base)
+        name = unit.partition(":")[2]
+        if f"library/inquiries/{name}/text.md" not in tree.files or f"library/inquiries/{name}.yaml" not in source.files:
+            continue
+        view = with_assignment(tree, unit, source)
+        if (unit, view.fingerprint(unit)) not in done:
+            yield unit, view
+
+
+def review_queue(library, claims, records, only=None, without=(), *, inquiry_sources=None):
+    """The available texts. With `only`, keep its unread units in the given order.
 
     There "pull:<number>" stands for all texts that this open pull request changes.
     """
@@ -370,11 +412,23 @@ def to_review(library, claims, records, only=None, without=()):
     for u, t in todo:
         first.setdefault(u, t)
     todo = {u: t for u, t in first.items() if u not in busy and library.offers(u) and not library.settled(u, t)}
+    if inquiry_sources is not None:
+        # Keep a reading together with its exercises, even for an older claim covering one part.
+        only = [u for u in only if busy.isdisjoint(with_drills([u]))]
+        for unit in inquiry_sources:
+            todo.pop(unit, None)  # a partial version must never stand in for the whole inquiry
+        done = {(r["unit"], r["text"]) for r in read}
+        todo.update(desk_pairs(library, inquiry_sources, done, busy))
     if only is not None:
         texts = {f"pull:{number}": list(dict.fromkeys(u for u, t in changed + kept if t is tree))
                  for number, _, tree, _ in library.pulls}
         only = [v for u in only for v in (texts.get(u, []) if u.startswith("pull:") else [u])]
         todo = {u: todo[u] for u in with_drills(only) if u in todo}
+    return todo
+
+
+def to_review(library, claims, records, only=None, without=(), *, inquiry_sources=None):
+    todo = review_queue(library, claims, records, only, without, inquiry_sources=inquiry_sources)
     if not todo:
         return None
     unit, tree = next(iter(todo.items()))
@@ -389,6 +443,7 @@ def to_review(library, claims, records, only=None, without=()):
         name = cluster
     return {"name": fresh_name(f"Read{camel(name)}", claims), "kind": "review", "units": some,
             "shas": {u: todo[u].sha for u in some},
+            **({"assignment_sha": tree.assignment_sha} if hasattr(tree, "assignment_sha") else {}),
             "place": next((n for n, _, t, mine in library.pulls if unit in mine and t.sha == todo[unit].sha), astra.LEDGER)}
 
 
@@ -412,13 +467,16 @@ def choose(kind, claims, library, todo, records, lane=None):
     by hand, and new work.
 
     New work is of the kind that was given out less often lately. A session with a lane gets the texts of that list and the
-    answers to its reports, and nothing else. The other sessions get neither, but for an answer that the lane has left
-    lying for STALE hours.
+    answers to its reports. An unattended single-reader lane can pass answers on after STALE hours.
+    The shared Desk lane has its own pool of readers to recover unanswered work.
     """
     lanes = todo.get("lanes", {})
 
     def ours(claim):
         theirs = claim.get("lane") if claim.get("lane") in lanes else None
+        # Multiple dedicated readers can recover one another's work. Keep their replies in that pool.
+        if theirs == DESK_LANE:
+            return lane == DESK_LANE
         return theirs == lane or (lane is None and age(claim) >= STALE)
 
     mine = [c for c in claims if kind in (None, c["kind"]) and not followed(c, claims) and ours(c)]
@@ -434,7 +492,8 @@ def choose(kind, claims, library, todo, records, lane=None):
         if c["state"] == "working" and not holds(c, claims) and (c["kind"] == "certify" or c.get("round", 1) > 1):
             return again(c)
     if lane:
-        found = to_review(library, claims, records, lanes[lane])
+        pairs = todo.get("inquiry_sources", {}) if lane == DESK_LANE else None
+        found = to_review(library, claims, records, lanes[lane], inquiry_sources=pairs)
         return found and {**found, "lane": lane}
     asked = by_hand(todo["asked"], claims) if kind != "review" else None
     if asked:
@@ -588,8 +647,14 @@ def next_piece(kind, wait, lane=None):
 
     def pick():
         claims = board()  # before the records: a review that is settled in between is found in one of the two
+        if lane == DESK_LANE:
+            for c in claims:
+                if c.get("lane") == lane and c["state"] == "working" and holds(c, claims):
+                    path = desk(c["name"])
+                    if path.exists() and json.loads(path.read_text()).get("comment") == c["comment"]:
+                        sys.exit(f"astra: this checkout still holds {c['name']}. Resume it before taking another.")
         records = astra.ledger()
-        if note_same(library, *records):
+        if lane != DESK_LANE and note_same(library, *records):
             records = astra.ledger()
         return choose(kind, claims, library, todo, records, lane)
 
@@ -618,8 +683,13 @@ def next_piece(kind, wait, lane=None):
     if claim["kind"] == "review":
         last = {r["unit"]: r["sha"] for r in astra.records()[0]}
         for unit in claim["units"]:
-            tree = astra.Tree(claim["shas"][unit])
-            print(f"{unit}\n  commit {tree.sha}\n  " + "\n  ".join(tree.parts(unit)))
+            tree = review_tree(claim, unit)
+            paths = tree.parts(unit)
+            if claim.get("assignment_sha"):
+                assignment = f"library/inquiries/{unit.partition(':')[2]}.yaml"
+                paths.remove(assignment)
+                print(f"  assignment at {tree.assignment_sha}\n  {assignment}")
+            print(f"{unit}\n  commit {tree.sha}\n  " + "\n  ".join(paths))
             if unit in last and astra.git("cat-file", "-t", last[unit], fails=True).strip() == "commit":
                 print(f"  read before at {last[unit]}: begin with what changed since, git diff {last[unit][:12]} {tree.sha[:12]} -- <file>")
             print("  rests on:\n    " + "\n    ".join(tree.context(unit)))
@@ -697,17 +767,37 @@ def say(claim, turn, text):
     print(f"handed in: {claim['said']}")
 
 
-def answer(name, path, close, sha):
+def answer(name, path, close, sha, assignment_sha=None):
     """The writer's side. The same comment on the board changes its turn."""
     claims = board()
     claim = next((c for c in claims if c["name"] == name and c["state"] == "done" and not followed(c, claims)), None)
     if not claim or claim.get("turn", OPUS) != OPUS:
         sys.exit(f"astra: {name} does not wait for an answer")
     text = report(path, f"## {OPUS} answer")
+    if assignment_sha:
+        if not claim.get("assignment_sha"):
+            sys.exit("astra: only a two-source inquiry has a separate assignment")
+        source = astra.Tree(assignment_sha)
+        unit, = claim["units"]
+        if f"library/inquiries/{unit.partition(':')[2]}.yaml" not in source.files:
+            sys.exit(f"astra: no assignment for {unit} at {source.sha}")
+        claim["assignment_sha"] = source.sha
     if sha and claim["kind"] == "review":  # the text that Astra is to read now, and that counts as read once Astra has
         tree = astra.Tree(sha)
-        claim["shas"] = {u: tree.sha for u in claim["units"] if tree.has(u)}
-        claim["units"] = list(claim["shas"])
+        if claim.get("assignment_sha"):
+            unit, = claim["units"]
+            slug = unit.partition(":")[2]
+            if f"library/inquiries/{slug}/text.md" in tree.files:
+                claim["shas"][unit] = tree.sha
+            elif not assignment_sha and f"library/inquiries/{slug}.yaml" in tree.files:
+                claim["assignment_sha"] = tree.sha
+            else:
+                sys.exit(f"astra: {unit} has neither chapter nor assignment at {tree.sha}")
+        else:
+            if claim.get("lane") == DESK_LANE and not all(tree.has(u) for u in claim["units"]):
+                sys.exit("astra: the corrected revision needs every unit of the Desk review")
+            claim["shas"] = {u: tree.sha for u in claim["units"] if tree.has(u)}
+            claim["units"] = list(claim["shas"])
     say(claim, CLOSED if close else ASTRA, text)
 
 
@@ -746,7 +836,11 @@ def finish(claim, path, settled):
 
 def post(claim, path, settled):
     text = report(path, f"## {astra.NAME} review")
-    marks = [astra.record(u, astra.Tree(claim["shas"][u]), by=astra.NAME, way="codex") for u in claim["units"]]
+    if claim.get("assignment_sha"):
+        unit, = claim["units"]
+        text += f"\n\nChapter at `{claim['shas'][unit]}` and assignment at `{claim['assignment_sha']}`."
+    extra = {"assignment_sha": claim["assignment_sha"]} if claim.get("assignment_sha") else {}
+    marks = [astra.record(u, review_tree(claim, u), by=astra.NAME, way="codex", **extra) for u in claim["units"]]
     # the record first: whoever sees the claim settled must find it
     where = f"see #{claim['place']}" if claim["place"] != astra.LEDGER else "the report follows"
     astra.comment(astra.LEDGER, f"{claim['name']}, round {claim.get('round', 1)}: read, {where}\n", *marks)
@@ -802,6 +896,11 @@ def show_board():
     print(f"to review: {len(merged)} units, "
           f"and {total} that pull requests change")
     for lane, units in todo.get("lanes", {}).items():
+        if lane == DESK_LANE:
+            queue = review_queue(library, claims, records, units, inquiry_sources=todo.get("inquiry_sources", {}))
+            available = sum(any(v in queue for v in with_drills([u])) for u in units)
+            print(f"lane {lane}: {available} of its {len(units)} titles available for new reviews")
+            continue
         mine = {r[0] for r in merged}
         for _, _, tree, changed in library.pulls:
             mine -= set(changed)
@@ -816,9 +915,9 @@ def main(argv=None):
     p = sub.add_parser("next")
     p.add_argument("kind", nargs="?", choices=("certify", "review"))
     p.add_argument("--wait", action="store_true", help="if nothing is left, look again for 45 minutes")
-    p.add_argument("--lane", help="only the texts that the plan keeps under this name, for one session")
+    p.add_argument("--lane", help="only the texts that the plan keeps under this name")
     sub.add_parser("board")
-    for name in ("save", "finish", "post", "answer", "back"):
+    for name in ("save", "finish", "post", "answer", "back", "renew"):
         p = sub.add_parser(name)
         p.add_argument("name")
         if name == "save":
@@ -830,6 +929,7 @@ def main(argv=None):
         if name == "answer":
             p.add_argument("--close", action="store_true", help="nothing is left for Astra to check")
             p.add_argument("--sha", help="the pushed commit with the corrected text")
+            p.add_argument("--assignment-sha", help="the separate corrected assignment of a two-source inquiry")
     args = top.parse_args(argv)
     os.environ["PATH"] = f"{Path.home() / '.elan/bin'}{os.pathsep}{os.environ['PATH']}"
     if args.command == "next":
@@ -845,9 +945,18 @@ def main(argv=None):
         return 0
     if args.command == "answer":
         refresh()
-        answer(args.name, args.report, args.close, args.sha)
+        answer(args.name, args.report, args.close, args.sha, args.assignment_sha)
         return 0
     claim = held(args.name)
+    if args.command == "post" and claim.get("lane") == DESK_LANE and not holds(claim, [claim]):
+        sys.exit("astra: this Desk review has expired. Check the board before resuming.")
+    if args.command == "renew":
+        if claim["kind"] != "review" or not holds(claim, [claim]):
+            sys.exit("astra: only a live review can be renewed")
+        claim["at"] = now().isoformat(timespec="seconds")
+        update(claim)
+        desk(args.name).write_text(json.dumps(claim))
+        return 0
     if (claim["kind"] == "review") != (args.command == "post"):
         sys.exit(f"astra: {args.name} is a {claim['kind']} piece; see `--help`")
     if args.command == "save":

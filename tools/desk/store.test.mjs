@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { read } from "./again.mjs";
-import { barred, blamed, fromGit, joined, onceEach, oneHead } from "./prepare.mjs";
+import { barred, blamed, fromGit, joined, mergeOptions, onceEach, oneHead } from "./prepare.mjs";
 import { both, closed, lines } from "./rules.mjs";
 import { Refused, Store, again, checks, decide, handing, letGo, offered, passes, release, sane, standing, waits } from "./store.mjs";
 
@@ -279,4 +279,30 @@ test("while GitHub's hourly limit is reached, git alone says what is there", () 
   const last = { newest: 7, pulls: [{ n: 3, branch: "claude/a", base: "main", sha: "a1", draft: true, title: "A" }, { n: 5, branch: "claude/gone", base: "main", sha: "g1", draft: false, title: "Gone" }] };
   const refs = ["a2\trefs/heads/claude/a", "m1\trefs/heads/main", "n1\trefs/heads/claude/new", "c1\trefs/heads/codex/x", "o1\trefs/heads/claude/old", "a2\trefs/pull/3/head", "g1\trefs/pull/5/head", "o1\trefs/pull/6/head", "n1\trefs/pull/8/head", "c1\trefs/pull/9/head", "m1\trefs/pull/10/head"].join("\n");
   assert.deepEqual(fromGit(last, refs).map((p) => [p.n, p.sha, p.title]), [[3, "a2", "A"], [8, "n1", "Pull request 8"]]);
+});
+
+test("a shared rename beside a new import keeps that import in the preview and hand-off", (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), "desk-merge-"));
+  t.after(() => rmSync(cwd, { recursive: true }));
+  const git = (...args) => execFileSync("git", ["-c", "user.name=Desk", "-c", "user.email=desk@localhost", "-c", "commit.gpgsign=false", ...args], { cwd, encoding: "utf8" }).trim();
+  git("init", "-q", "-b", "base");
+  const file = "web/lib/views/data.ts";
+  mkdirSync(join(cwd, "web/lib/views"), { recursive: true });
+  const put = (text) => {
+    writeFileSync(join(cwd, file), text);
+    git("add", file);
+    git("commit", "-qm", "views");
+  };
+  const old = 'import { loadAtom } from "../repo";\nimport { familyTitle, subjectOf } from "../subjects";\n\nconst x = home(id);\nfunction home() {}\n';
+  const renamed = old.replace("subjectOf", "subjectOfFamily");
+  const moved = renamed.replace("loadAtom", "home, loadAtom").replace("function home() {}\n", "");
+  put(old);
+  git("checkout", "-qb", "working");
+  put(moved);
+  git("checkout", "-q", "base");
+  put(renamed);
+  for (const preview of [true, false]) {
+    const tree = git(...mergeOptions(join(cwd, "attributes"), preview), "merge-tree", "--write-tree", "-X", "theirs", "working", "base");
+    assert.equal(git("show", tree + ":" + file), moved.trim());
+  }
 });

@@ -1,0 +1,191 @@
+owner: dev.geo.constructions.origami.two-things-at-once
+piles:
+- name: crease
+  title: From the equation to the paper
+  show: 2
+  place: after the fold for a cubic equation
+  note: '*Read the coefficients as places.* The points are $(a,1)$ and $(c,b)$, the lines are $y=-1$ and $x=-c$. Then the slope of a crease is a solution.
+    Check one crease by mirroring a point.'
+  items:
+  - id: dev.geo.constructions.origami.two-things-at-once/places
+    marks:
+      purpose: cubic-to-fold
+      capability: apply
+      about:
+      - geo.constructions.origami
+      needs: []
+      world: folded paper
+      load: 1
+      belief: The second point is (b, c).
+    form: numbers
+    question: For $t^3+2t^2-5t-6=0$ one folds a point $Q$ onto the line $x=6$. Find the coordinates of $Q$.
+    rows:
+    - first
+    - second
+    answer:
+    - -6
+    - -5
+    explanation: $a=2$, $b=-5$, $c=-6$. So $Q=(c,b)=(-6,-5)$, and the line is $x=-c=6$. The other point is $(2,1)$.
+    lean:
+      status: open
+  - id: dev.geo.constructions.origami.two-things-at-once/count-creases
+    marks:
+      purpose: number-of-creases
+      capability: apply
+      about:
+      - geo.constructions.origami
+      needs: []
+      world: folded paper
+      load: 2
+      belief: There are always three creases.
+    form: numbers
+    question: How many creases carry $(0,1)$ onto the line $y=-1$ and $(8,0)$ onto the line $x=-8$? And which slope has the steepest of them?
+    rows:
+    - number
+    - slope
+    answer:
+    - 1
+    - -2
+    explanation: Here $a=b=0$ and $c=8$, so $t^3+8=0$. The only real solution is $-2$.
+    lean:
+      status: open
+  - id: dev.geo.constructions.origami.two-things-at-once/mirror-check
+    marks:
+      purpose: mirror-a-point
+      capability: apply
+      about:
+      - geo.constructions.origami
+      needs: []
+      world: folded paper
+      load: 2
+      belief: The image of a point lies straight below it.
+    form: numbers
+    question: The crease $y=2x-4$ carries $(0,1)$ to a point of the line $y=-1$. Which first coordinate has this point?
+    rows:
+    - first coordinate
+    answer:
+    - 4
+    explanation: The step to the image is a multiple of $(-2,1)$, and it goes down by $2$. So it is $(4,-2)$, and the image is $(4,-1)$. The middle $(2,0)$
+      lies on the crease.
+    lean:
+      status: open
+  - id: dev.geo.constructions.origami.two-things-at-once/surplus
+    marks:
+      purpose: where-degree-three-comes-from
+      capability: explain
+      about:
+      - geo.constructions.origami
+      needs: []
+      world: folded paper
+      load: 2
+      belief: A reflection is more than ruler and compass can do.
+    form: choice
+    question: Where does the fold get its power from?
+    options:
+    - A mirror image cannot be found with ruler and compass.
+    - The paper can be bent, and a drawing cannot.
+    - The crease is found by two conditions that hold at the same time.
+    - One may fold as often as one likes.
+    notes:
+    - One draws a perpendicular and lays off the distance.
+    - After the fold only a straight line remains.
+    - ''
+    - One may also use the compass as often as one likes.
+    answer: 2
+    explanation: One condition alone gives nothing new. Two conditions at once give an equation of degree $3$ for the slope.
+    lean:
+      status: open
+- name: degrees
+  title: Fold or compass?
+  show: 2
+  place: after the theorem on folded polygons
+  note: '*Calculate $\varphi(n)$ and factor it.* For the compass only the prime $2$ may occur, for the fold also $3$. The degree is the whole answer here,
+    because the symmetries commute.'
+  items:
+  - id: dev.geo.constructions.origami.two-things-at-once/three-lists
+    marks:
+      purpose: decide-folded-polygon
+      capability: apply
+      about:
+      - fld.reach.fold-polygons
+      needs: []
+      world: regular polygons
+      load: 2
+      belief: All primes up to 19 can be folded.
+    form: choice
+    many: true
+    question: Which of these regular polygons can be drawn with folds, but not with ruler and compass alone?
+    options:
+    - $14$ corners
+    - $17$ corners
+    - $22$ corners
+    - $25$ corners
+    - $27$ corners
+    - $37$ corners
+    notes:
+    - ''
+    - This one needs no fold.
+    - $\varphi(22)=10$.
+    - $\varphi(25)=20$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 4
+    - 5
+    explanation: $\varphi(14)=6$, $\varphi(27)=18$ and $\varphi(37)=36$ have only the primes $2$ and $3$, and none is a power of $2$.
+    lean:
+      status: open
+  - id: dev.geo.constructions.origami.two-things-at-once/impossible-degree
+    marks:
+      purpose: degree-bound-for-folds
+      capability: apply
+      about:
+      - fld.reach.fold-degree
+      needs: []
+      world: real numbers
+      load: 2
+      belief: With enough folds one reaches every algebraic number.
+    form: choice
+    many: true
+    question: Which of these numbers can certainly *not* be reached with folds, because of their degree?
+    options:
+    - $\sqrt[3]{7}$
+    - $\sqrt[5]{2}$
+    - $\sqrt[9]{2}$
+    - $\sqrt[10]{3}$
+    notes:
+    - One fold.
+    - ''
+    - A cube root of a cube root.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: The degrees are $3$, $5$, $9$ and $10$. The numbers $5$ and $10$ contain the prime $5$.
+    lean:
+      status: open
+  - id: dev.geo.constructions.origami.two-things-at-once/too-many-creases
+    marks:
+      purpose: finitely-many-creases
+      capability: explain
+      about:
+      - fld.reach.fold-degree
+      needs: []
+      world: folded paper
+      load: 2
+      belief: Any crease that satisfies two conditions may be used.
+    form: choice
+    question: The rule for folds allows only creases that are one of *finitely many*. What would happen without this word?
+    options:
+    - Nothing, since there are never more than three creases.
+    - One could choose a crease of any slope, for example with $P=Q$ and $g=h$, and so "reach" every number.
+    - The slope would have a degree greater than $3$.
+    notes:
+    - What if both conditions say the same?
+    - ''
+    - If the slope can be chosen freely, it may have no degree at all.
+    answer: 1
+    explanation: For $P=Q$ and $g=h$ there is one crease for each slope, except possibly for one direction. A free choice is not a construction.
+    lean:
+      status: open

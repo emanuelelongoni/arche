@@ -7,6 +7,7 @@ belongs: >-
 readings:
   - id: what-each-stroke-pencil-solve
     question: What does each stroke of the pencil solve?
+    exists: dev.fld.draw.criterion.what-a-stroke-solves
     role: spine
     answer: >-
       An equation of degree one or two whose coefficients come from the marks that are already there. In the other direction ruler and compass can add, subtract, multiply, divide and take square roots. So the numbers that can be reached are exactly the elements of the real fields that one gets from the rational numbers by adjoining one real square root after the other.
@@ -42,6 +43,7 @@ readings:
 
   - id: which-lengths-out-reach
     question: Which lengths are out of reach?
+    exists: dev.fld.draw.required.out-of-reach
     role: spine
     answer: >-
       Certainly all numbers whose degree over the rational numbers is not a power of $2$, and all numbers that satisfy no rational equation. For the degree of a tower is a power of $2$, and the degree of each number in it divides this power. So the cube cannot be doubled and the angle of $60°$ cannot be divided into three equal parts.
@@ -74,6 +76,7 @@ readings:
 
   - id: is-power-two-enough
     question: Is a power of two enough?
+    exists: dev.fld.reach.quartic-test.two-ladders
     role: spine
     answer: >-
       No. There are numbers of degree $4$ that cannot be drawn. A real algebraic number can be drawn exactly if the field that all its conjugates generate has a power of $2$ as its degree, and then the square roots can be chosen inside the field of the number itself. For an irreducible equation of degree $4$ one cubic equation decides about the real roots: one looks whether it has a rational root.
@@ -107,6 +110,7 @@ readings:
 
   - id: which-polygons-can-drawn
     question: Which polygons can be drawn?
+    exists: dev.geo.constructions.seventeen.which-corners-belong-together
     role: spine
     answer: >-
       Those whose number of corners is a power of $2$ times different primes of the form $2^{2^k}+1$, such as $3$, $5$ and $17$. The symmetries that decide are not the rotations of the polygon. They are the maps $\zeta\mapsto\zeta^k$ with $k$ coprime to the number of corners. They keep the corner at the number $1$, and except for $k=\pm1$ they carry neighbours apart. For $17$ corners they form a cyclic group of order $16$, and halving it again and again gives the square roots.
@@ -137,6 +141,7 @@ readings:
 
   - id: what-fold-paper-add
     question: What does one fold of paper add?
+    exists: dev.geo.constructions.origami.two-things-at-once
     role: spine
     answer: >-
       The roots of cubic equations, and nothing more. If only finitely many folds bring two points onto two lines, each crease is vertical or has a slope of degree at most $3$ over the field of the drawing. So degrees may now contain the prime $3$ besides $2$. The heptagon and the polygon with $9$ corners can be folded, and the one with $11$ corners cannot.
@@ -166,6 +171,7 @@ readings:
 
   - id: what-can-one-tool-alone
     question: What can a ruler do alone?
+    exists: dev.geo.constructions.ruler-only.what-the-coin-knows
     role: tangent
     answer: >-
       From two points not even their midpoint. A photograph of a correct drawing with a ruler is again a correct drawing, and photographs do not in general keep midpoints. But if one circle with its centre lies on the table, the ruler finds every point that ruler and compass find.
@@ -192,6 +198,7 @@ readings:
 
   - id: can-stick-replace-compass
     question: Can a stick of length one replace the compass?
+    exists: dev.fld.reach.totally-real.the-other-picture
     role: tangent
     answer: >-
       Not entirely. Suppose that all points with rational coordinates are marked. With a ruler and a stick that lays off the length $1$ on a line one reaches square roots of sums of two squares, and so $\sqrt2$ and $\sqrt5$ and even the regular pentagon. But every number that one reaches has only real conjugates. The line $x=\sqrt2-1$ meets the unit circle at the heights $\pm0.910\ldots$, and these two numbers do not have this property.

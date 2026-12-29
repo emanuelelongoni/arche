@@ -7,31 +7,39 @@
     For 0 <= y < xi there is a shortest dyadic interval that contains both, y lies in its lower half and xi in its upper half, and it is the only dyadic interval
     in which they lie in different halves.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove1/Tiles.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.Tiles.dyadic_cut
+    scope: "For every positive real cut the specified lower halves partition the interval from zero to the cut, with at most one interval per scale. The interval separating any two indicated points is the unique separating interval and has minimum scale among intervals containing both."
 - id: m2
   place: 'The pause in the section "Tops"'
   claim: >-
     Let s = I_s x omega_s and u = I_u x omega_u be tiles, that is, rectangles of two dyadic intervals with |I||omega| = 1. They have a common point if and only if
     I_s is contained in I_u and omega_u in omega_s, or I_u is contained in I_s and omega_s in omega_u.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove1/Tiles.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.Tiles.tile_overlap
+    scope: "Two dyadic area-one tiles intersect exactly when the time intervals are nested and the frequency intervals are nested in the opposite direction."
 - id: m3
   place: 'The pause in the section "Heavy and loud tiles are few"'
   claim: >-
     Let E be a measurable set of real numbers of finite measure, xi a measurable real function, m > 0, and t_1, ..., t_r pairwise disjoint tiles such that
     for each i the set of x in E and I_{t_i} with xi(x) in omega_{t_i} has at least the measure m |I_{t_i}|. Then the sum of the |I_{t_i}| is at most |E|/m.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove1/Tiles.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.Tiles.disjoint_measure
+    scope: "The summed time lengths of disjoint tiles with the stated individual measurable hit bounds are at most the finite measure of the original set divided by m."
 - id: m4
   place: 'The section "Adding up", with the question on the sum of the layers'
   claim: >-
     For every real a > 0 the sum over all integers n of min(2^n a, 2^(-n)) is less than 4 sqrt(a).
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove1/Layers.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.Layers.layer_sum
+    scope: "The stated bilateral series converges and its sum is strictly below four times the square root of the positive parameter."
 - id: m5
   place: 'The section "Back to the points"'
   claim: >-
@@ -56,5 +64,7 @@
     and among them those with a time x at which h(x) lies in the upper half of the frequencies. If h is constant and not 0, those that lie under no other one
     have the total length 8 in time, and all have the same length.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFourierTilesCutsThatMove1/Score.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFourierTilesCutsThatMove1.Score.constant_cut
+    scope: "For any constant nonzero selector on the eight time slots, the serving maximal tiles have the same time length and their time lengths sum to eight."

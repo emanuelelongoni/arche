@@ -49,7 +49,7 @@ def test_only_the_target_with_a_link_counts():
 def case(monkeypatch):
     claim = dict(comment=1, name="P", place=3119, turn="closed", state="done", kind="certify")
     pr = dict(number=3119, head=dict(ref="codex/cert-p", sha="proposal"), base=dict(ref="writer", sha="base"))
-    monkeypatch.setattr(check, "available", lambda sha: sha != "missing")
+    monkeypatch.setattr(check, "available", lambda sha: bool(sha) and sha != "missing")
     monkeypatch.setattr(check, "object_at", lambda sha, path: sha if path.endswith(".txt") else "old")
     monkeypatch.setattr(check.astra, "Tree", lambda sha: source())
     manifest = f"{TARGET} | {PATH} | {DECL} | scope\n{FILE}#sibling | {PATH} | Other | scope"

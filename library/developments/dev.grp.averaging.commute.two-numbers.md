@@ -86,7 +86,7 @@ Show it for all $n \ge 2$. Let $W \ne 0$ be a kept subspace of $S$, over the com
 A list $x \ne 0$ with the sum zero is not constant, for $nc = 0$ gives $c = 0$. So there are such $i$ and $j$. The difference is $(x_i - x_j)(e_i - e_j)$. So $e_i - e_j \in W$, and by renaming $e_k - e_l \in W$ for all $k \ne l$. These lists span $S$. So $W = S$.
 :::
 
-So there are two pieces, $L$ and $S$. For $n \ge 3$ they have different dimensions. For $n = 2$ both are lines, but the exchange is $1$ on one of them and $-1$ on the other. So there are no maps between them, and on each of them there are only numbers. *These are the two free numbers, for a hundred towns as well.* Another rule with the same symmetry has other numbers, but the same pieces. The pieces belong to the symmetry and not to the rule.
+So there are two pieces, $L$ and $S$. For $n \ge 3$ they have different dimensions. For $n = 2$ both are lines, but the exchange is $1$ on one of them and $-1$ on the other. So there are no maps between them, and on each of them there are only numbers. *These are the two free numbers, for a hundred towns as well.* Another rule with the same symmetry may have other numbers, but it has the same pieces. The pieces belong to the symmetry and not to the rule.
 
 If a kind of piece occurs more than once, there is more freedom. Let $V$ be a complex space of finite dimension that consists of pieces of $r$ different kinds, the $i$-th kind $m_i$ times. Then a map that commutes with the group is given by a matrix of $m_i^2$ numbers for each kind. So the number of free numbers is
 
@@ -153,7 +153,7 @@ Two of the four numbers were equal. The same happens in chemistry. A molecule vi
 
 Each eigenspace of such a matrix $T$ is kept by the group, for it is the kernel of $T - \lambda\,\mathrm{id}$. So it is a sum of pieces. *If a piece of dimension two occurs, two frequencies are equal*, and no change of the masses or springs that respects the symmetry can separate them. If one sees *these* two frequencies move apart, the symmetry is broken.
 
-A molecule of methane has a carbon atom in the middle of four hydrogen atoms, with the symmetry of a tetrahedron. It can vibrate in nine independent ways, but it has at most four frequencies. They belong to pieces of the dimensions $1$, $2$, $3$ and $3$, whatever the forces are, as long as they respect the symmetry. (To find these four pieces one needs the [traces of the symmetries](/atom/grp.chars.average), and we only state the result.)
+A molecule of methane has a carbon atom in the middle of four hydrogen atoms, with the symmetry of a tetrahedron. It can vibrate in nine independent ways, but it has at most four frequencies. They belong to pieces of the dimensions $1$, $2$, $3$ and $3$, whatever the forces are, as long as they respect the symmetry. (To find these four pieces one needs the [traces of the symmetries](/atom/grp.extensions.character-orthogonality), and we only state the result.)
 
 :::write whole-proof proof | Schur's lemma, from memory
 Let a group act irreducibly on complex spaces $V$ and $V'$ of finite dimension. Show without looking back: a linear map $T : V \to V'$ that commutes with the group is zero or an isomorphism, and for $V = V'$ (with the same action) it is a number times the identity.

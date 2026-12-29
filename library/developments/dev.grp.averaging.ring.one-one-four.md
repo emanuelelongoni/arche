@@ -109,14 +109,14 @@ So $r$ is the number of classes. The permutations of three things have three cla
 This makes a hard count easy. Take three cards and let two of them change places, again and again, each time any two. In how many ways are the cards in order after $k$ exchanges? Let $x$ be the sum of the three exchanges. The answer is the coefficient of $1$ in $x^k$.
 
 :::pause
-The sum $x$ commutes with everything, so it is a number on each piece: $3$, $-3$ and $0$ on the pieces of the dimensions $1$, $1$ and $2$. Multiplication by $\sum_g a_g\,g$ on the whole algebra has the trace $6a_1$. Why? Now compute the trace of $x^k$ in a second way.
+The sum $x$ commutes with everything, so it is a number on each piece: $3$, $-3$ and $0$ on the pieces of the dimensions $1$, $1$ and $2$. (On the plane each exchange has the trace $1 - 1 = 0$, so the number there is $0$.) Multiplication by $\sum_g a_g\,g$ on the whole algebra has the trace $6a_1$. Why? Now compute the trace of $x^k$ in a second way.
 +++
 Multiplication by $g \ne 1$ moves every element of the group, so its trace is $0$, and for $g = 1$ it is $6$.
 
 The algebra contains each piece as often as its dimension. So the trace of $x^k$ is $1 \cdot 3^k + 1 \cdot (-3)^k + 4 \cdot 0^k$. For $k \ge 1$ there are $\frac{3^k + (-3)^k}6$ ways: none for odd $k$, $3$ for $k = 2$ and $27$ for $k = 4$. *Orders of cards are no numbers, and still powers of numbers count them.*
 :::
 
-With these two rules one can often find all dimensions without knowing a single piece. The dimension one occurs at least once, since every group has the piece on which each $g$ is $1$.
+With the sum of the squares and the number of classes one can often find all dimensions without knowing a single piece. The dimension one occurs at least once, since every group has the piece on which each $g$ is $1$.
 
 :::pause
 A group with eight elements that is not abelian has five classes. Which dimensions do its pieces have?

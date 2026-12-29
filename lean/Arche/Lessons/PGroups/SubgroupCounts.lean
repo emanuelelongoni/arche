@@ -55,7 +55,7 @@ theorem abelian_count {p : ℕ} (hp : p.Prime) {A : Type*} [Group A] [Finite A]
   have hΩ : Nat.card Ω = Nat.card {x : A // x ^ p = 1} := rfl
   obtain ⟨a, ha⟩ := IsPGroup.iff_card.1 (hA.to_subgroup Ω)
   have pos : 1 ≤ a := by
-    -- a power of `y ≠ 1` has order `p`
+    -- by Cauchy's theorem there is an element of order `p`
     obtain ⟨m, hm, e⟩ := hA.nontrivial_iff_card.1 h1
     obtain ⟨x, hx⟩ := exists_prime_orderOf_dvd_card' (G := A) p (e ▸ dvd_pow_self p hm.ne')
     refine Nat.one_le_iff_ne_zero.2 fun h0 => ?_

@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 title: Reducing the class equation modulo $p$
-gist: The class equation of a group of order $p^n$, $n \ge 1$, has every term except $|Z(G)|$ divisible
+gist: For a prime $p$ and $n \ge 1$ the class equation of a group of order $p^n$ has every term except $|Z(G)|$ divisible
   by $p$, which forces $p$ to divide $|Z(G)|$.
 body: |-
   *The idea*
@@ -148,7 +148,7 @@ requires:
     : C_G(x)] elements.'
 - atom: grp.cosets.centre
   capability: read
-  reason: A class of one element is recognised as a central element.
+  reason: A class with one element consists of a central element.
 relations:
 - relation: uses
   target: grp.pgroups.p-group-iff-prime-power-order
@@ -158,6 +158,6 @@ lean:
   path: lean/Arche/Lessons/PGroups/PCentre.lean
   declaration: Arche.Lessons.PGroups.PCentre.centreClasses
   scope: >-
-    For a group of order p^n with n ≥ 1, the centraliser indices and class equation give
+    For p prime and a group of order p^n with n ≥ 1, the centraliser indices and class equation give
     divisibility of the centre order by p, at least p central elements and at least p minus one
     nonidentity central elements. A p-group given by the orders of its elements is not treated.

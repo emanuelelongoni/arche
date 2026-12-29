@@ -21,7 +21,8 @@ open Subgroup Equiv MulAction
 def SylowIn {G : Type*} [Group G] (p : ℕ) (N P : Subgroup G) : Prop :=
   ∃ Q : Sylow p N, Q.toSubgroup.map N.subtype = P
 
-/-- The subgroups with `n` elements. -/
+/-- For `n > 0` the subgroups with `n` elements. For `n = 0` these are the infinite subgroups, because `Nat.card` is zero
+on infinite types. -/
 def ofOrder (G : Type*) [Group G] (n : ℕ) : Set (Subgroup G) := {T | Nat.card T = n}
 
 /-- The subgroups `sRs⁻¹`, where `s` runs through `S`. -/

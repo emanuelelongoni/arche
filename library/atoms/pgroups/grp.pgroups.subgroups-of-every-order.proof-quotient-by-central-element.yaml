@@ -5,9 +5,9 @@ status: draft
 body: |-
   **Proof: divide by a central subgroup of order $p$.**
 
-  *Idea.* A central element $z$ of order $p$ generates a normal subgroup $Z$. The quotient $G/Z$ is one step smaller; a normal subgroup of order $p^{k-1}$ there pulls back to a normal subgroup of order $p^k$ in $G$.
+  *Idea.* For $k = 0$ take $\lbrace e \rbrace$. Let $1 \le k \le n$. A central element $z$ of order $p$ generates a normal subgroup $Z$. The quotient $G/Z$ is one step smaller; a normal subgroup of order $p^{k-1}$ there pulls back to a normal subgroup of order $p^k$ in $G$.
 
-  We prove by induction on $n$ that every group of order $p^n$ has a normal subgroup of order $p^k$ for each $0 \le k \le n$.
+  Let $p$ be prime. We prove by induction on $n$ that every group of order $p^n$ has a normal subgroup of order $p^k$ for each $0 \le k \le n$.
 
   If $n = 0$, then $G$ is trivial, $k = 0$, and $G$ itself will do. Let $n \ge 1$, let $G$ have order $p^n$ and let $0 \le k \le n$. If $k = 0$, the trivial subgroup is normal of order $1$. Let $k \ge 1$.
 
@@ -66,5 +66,5 @@ requires:
 lean:
   path: lean/Arche/Lessons/Astra/PgroupsSubgroupsOfEveryOrder1/Orders.lean
   declaration: Arche.Lessons.Astra.PgroupsSubgroupsOfEveryOrder1.Orders.quotientByCentralElement
-  scope: Every prime-power order through the group order and every divisor. Takes a central power of order p and
+  scope: For p prime and |G| = p^n, normal subgroups of every order p^k with 0 ≤ k ≤ n, which are all the divisors of |G|. Takes a central power of order p and
     lifts from the quotient by its cyclic subgroup, including the trivial case.

@@ -140,7 +140,9 @@ Two actions on the same set gave two facts. Which of them needed the second theo
 The first. To say that $n_p$ is the size of one orbit, we must know that there is only one. For the congruence it does not matter how many orbits the whole group has: $S$ acts on all the Sylow $p$-subgroups, and only $S$ stays.
 :::
 
-The proof that there is a subgroup of order $p^n$ counts subsets with $p^n$ elements. It also gives the number of these subgroups modulo $p$, without comparing two of them, and we know now that they are the Sylow $p$-subgroups. The proof here does compare them: it says which subgroup stays in its place, and one can go on and ask how large the other orbits are.
+The proof that there is a subgroup of order $p^n$ counts subsets with $p^n$ elements. If one goes on and counts all orbits, it also gives the number of these subgroups modulo $p$,[^subsets] without comparing two of them, and we know now that they are the Sylow $p$-subgroups. The proof here does compare them: it says which subgroup stays in its place, and one can go on and ask how large the other orbits are.
+
+[^subsets]: The subsets whose stabiliser has order $p^n$ are the right cosets of the subgroups of this order, and the stabiliser tells which subgroup it is. Each of these subgroups has $m$ right cosets. The other orbits have sizes divisible by $p$. So $m\,n_p$ and the number of all subsets with $p^n$ elements leave the same remainder modulo $p$. That number [leaves the same remainder as $m$](/atom/grp.sylow.binomial-congruence), and $p$ does not divide $m$. So $n_p \equiv 1 \pmod p$.
 
 ## What the two conditions leave
 
@@ -150,7 +152,7 @@ The conditions are easy to use, because they involve only the order of $G$. Take
 
 The last line uses a word that will return: a group is *simple* if it has exactly two normal subgroups, $\lbrace e \rbrace$ and itself. A group whose order is $p^a$ with $a \ge 2$ [is never simple][^power]. Why the number $1$ has to do with normal subgroups is the next question.
 
-[^power]: Let the group conjugate its own elements. The number of elements that stay is a multiple of $p$, and it is not $0$, since $e$ stays. So some $z \ne e$ [commutes with everything](/atom/grp.pgroups.centre-nontrivial). A power of $z$ has order $p$, and the subgroup it generates is normal.
+[^power]: Let the group conjugate its own elements. The number of elements that stay is a multiple of $p$, and it is not $0$, since $e$ stays. So some $z \ne e$ [commutes with everything](/atom/grp.pgroups.centre-nontrivial). A power of $z$ has order $p$, and it also commutes with everything. So the subgroup it generates is normal. It has $p$ elements, and because $a \ge 2$ it is neither $\lbrace e \rbrace$ nor the whole group.
 
 If there is only one Sylow $p$-subgroup, it has no conjugate but itself, and so it is normal. Conversely, if one of them is normal, it is its only conjugate, and by the second theorem there are no others.
 
@@ -176,7 +178,7 @@ You gave a reason why $H$ belongs to one of the squares. Does your reason also w
 ## What to take with you
 
 - In a finite group any two Sylow $p$-subgroups are conjugate, and every $p$-subgroup lies in one of them.
-- If a group acts on a finite set whose size $p$ does not divide, every $p$-subgroup leaves some point of the set in its place. Choose the set so that this point tells you what you want.
+- If a group acts on a finite set whose size $p$ does not divide, every finite $p$-subgroup leaves some point of the set in its place. Choose the set so that this point tells you what you want.
 - To find the conjugates of $P$ that contain $H$, let $H$ act on the left cosets of $P$ and look for those that stay. If the order of $H$ is a power of $p$, and the index of $P$ is finite and not divisible by $p$, there is one.
 - One set can be used twice. The action of the whole group gave a divisor, and the action of one Sylow $p$-subgroup gave a remainder.
 - The conditions on $n_p$ only exclude. If they leave more than one number, some of these may still be impossible.

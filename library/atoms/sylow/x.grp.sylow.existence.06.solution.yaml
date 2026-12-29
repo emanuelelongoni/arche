@@ -15,7 +15,7 @@ body: |-
 
   *Trivial stabiliser.* The remaining $495 - 3 - 36 = 456$ subsets form $456 / 12 = 38$ orbits of size $12$.
 
-  The number of orbits of odd size is $1$, the number of subgroups of order $4$; and $495$ is odd, as $m = 3$ is.
+  The number of orbits of odd size is $1$, the number of subgroups of order $4$; and $495$ is odd, as it must be: $12 = 2^2 m$ with $m = 3$, and $495 \equiv 3 \pmod 2$.
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 542
@@ -31,12 +31,14 @@ annotations:
   - None from the registry. The action is given; the lemma sorts the subsets by their stabilisers, and the orbit–stabiliser
     theorem turns each count of subsets into a count of orbits.
   related_uses:
-  - '[[grp.sylow.eg-subsets-of-s4]] is the same count in $S_4$; Exercise 18 asks why the number of orbits of size
-    prime to $p$ is the number of subgroups of order $p^n$.'
+  - '[[grp.sylow.eg-subsets-of-s4]] is the same count in $S_4$; Exercise 18 asks why, for the full power $p^n$
+    of a prime $p$ in $|G|$, the number of orbits of size prime to $p$ on the subsets with $p^n$ elements is the number of
+    subgroups of order $p^n$.'
 lean:
   path: lean/Arche/Lessons/Sol/L5/S8.lean
   declaration: Arche.Lessons.Sol.L5.S8.a4Orbits
-  scope: The orbit numbers 1, 6 and 38 of sizes 3, 6 and 12 and no other sizes, element orders in A4, the unique
+  scope: The orbit numbers 1, 6 and 38 of sizes 3, 6 and 12 and no other sizes, that each element of A4 has order 1, 2 or 3 (without the numbers of elements
+    by cycle type), the unique
     and normal subgroup of order 4, three subgroups of order 2, the counts 3, 36 and 456 of subsets by stabiliser
     order, 15 and 12 for each subgroup of order 2, and that a stabiliser of order 4 is V4 with the subset a right
     coset of it.

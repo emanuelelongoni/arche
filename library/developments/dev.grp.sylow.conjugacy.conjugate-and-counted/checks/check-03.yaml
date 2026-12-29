@@ -15,7 +15,7 @@ choice:
   - '$H$ fixes neither of the two cosets of $P$, and so the fixed-point congruence fails for this action.'
   answer: [0]
 explanation: |-
-  The cosets of $P$ are $P = \lbrace e, a \rbrace$ and $bP = \lbrace b, ab \rbrace$. The element $b$ carries $P$ to $bP$ and $bP$ to $b^2P = P$, so it fixes neither. The number of fixed cosets is $0$ and the number of cosets is $2$, and $0 \equiv 2 \pmod 2$: the congruence holds, and with a set whose size is a multiple of $p$ it does not give a fixed point. That is where the proof stops. It needs $P$ to have order $p^n$, so that the number of cosets is $m$, which $p$ does not divide.
+  The cosets of $P$ are $P = \lbrace e, a \rbrace$ and $bP = \lbrace b, ab \rbrace$. The element $b$ carries $P$ to $bP$ and $bP$ to $b^2P = P$, so it fixes neither. The number of fixed cosets is $0$ and the number of cosets is $2$, and $0 \equiv 2 \pmod 2$: the congruence holds, and with a set whose size is a multiple of $p$ it does not give a fixed point. That is where the proof stops. The congruence forces a fixed coset when $p$ does not divide the number of cosets. For a $p$-subgroup $P$ of a finite group this says that $P$ has order $p^n$, and then the number of cosets is $m$.
 
   The second and third options are excluded by the count; and a coset fixed by $H$ always names a conjugate of $P$ that contains $H$. The fourth is false because the congruence holds here, as it does for every group of order a power of $p$ acting on a finite set.
 lean:

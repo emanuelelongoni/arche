@@ -38,8 +38,8 @@ piles:
   title: This one, or another?
   show: 2
   place: after the theorem of containment
-  note: '*Which conjugate?* The order of a Sylow $p$-subgroup is the full power of $p$, so $p$ does not divide its index, and
-    each $p$-subgroup lies in one of its conjugates. If it has only one conjugate, there is no choice.'
+  note: '*Which conjugate?* In a finite group $G$ a Sylow $p$-subgroup has the full power of $p$ in $|G|$ as its order, so $p$
+    does not divide its index, and each $p$-subgroup lies in one of its conjugates. If it has only one conjugate, there is no choice.'
   items:
   - id: dev.grp.sylow.conjugacy.conjugate-and-counted/in-this-one
     marks: {purpose: place-of-a-p-subgroup, capability: recognise, about: [grp.sylow.containment], needs: [], world: any,
@@ -76,7 +76,7 @@ piles:
   title: The same order
   show: 2
   place: after the theorem of containment
-  note: '*Is it the full power?* Two subgroups of a finite group whose order is the full power of a prime in the order of the group are conjugate, and so they have the same structure. For smaller orders this can fail in one and the same group.'
+  note: '*Is it the full power?* Fix a prime $p$. If two subgroups of a finite group $G$ both have the full power of $p$ in $|G|$ as their order, they are conjugate, and so they have the same structure. For smaller orders this can fail in one and the same group.'
   items:
   - check: dev.grp.sylow.conjugacy.conjugate-and-counted.check-03
     marks: {purpose: what-the-proof-needs, needs: [], world: klein, load: 2}
@@ -126,7 +126,7 @@ piles:
     marks: {purpose: orbit-under-one-sylow, needs: [permutations], world: permutations, load: 2}
   - id: dev.grp.sylow.conjugacy.conjugate-and-counted/eight-of-order-seven
     marks: {purpose: what-the-number-says, capability: apply, about: [grp.sylow.counting], needs: [], world: any, load: 2,
-      belief: The normaliser contains elements of other Sylow subgroups for the same prime.}
+      belief: The normaliser of $S$ can contain an element of order $7$ outside $S$.}
     form: numbers
     question: A group $G$ of order $168 = 8 \cdot 3 \cdot 7$ has eight subgroups of order $7$. Let $S$ be one of them, and
       let $M$ consist of all $g$ in $G$ with $gSg^{-1} = S$. How many elements are there?
@@ -207,6 +207,7 @@ piles:
       path: lean/Arche/Drills/Items/ConjugateAndCounted.lean
       declaration: Arche.Drills.Items.ConjugateAndCounted.left_but_not_there
       scope: 'Proved: the two conditions leave 1 and 6, and every group of order 30 has exactly one subgroup of order 5.
-        The steps of the explanation are proved too: the counts 24 and 20, the numbers 1 and 10 for order 3, the normal
+        The certificate includes these intermediate results: the counts 24 and 20, the numbers 1 and 10 for order 3, the normal
         subgroup TP of order 15 that contains every element of order 5, and that a group of order 15 has only one subgroup
-        of order 5.'
+        of order 5. That TP contains every x of order 5 is proved with squares: x² lies in TP because the index is 2, and
+        (x²)³ = x. The explanation uses that TP is normal and that the subgroups of order 5 are conjugate.'

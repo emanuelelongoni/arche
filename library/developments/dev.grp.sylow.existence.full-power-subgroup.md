@@ -107,7 +107,7 @@ If $p$ is a prime, $n \ge 0$ and $m \ge 1$, then
 
 $$\binom{p^n m}{p^n} \equiv m \pmod p .$$
 
-So if $p$ does not divide $m$, it does not divide the number of subsets.
+So if $p$ does not divide $m$, it does not divide the number of subsets with $p^n$ elements.
 :::
 
 Now return to the unknown group.

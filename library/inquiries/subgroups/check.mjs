@@ -67,6 +67,19 @@ eq(new Set([0, 1, -1, 2, -2].map((x) => X.mod(x, 5))).size, 5);
 { const s = []; for (let x = -2; x <= 2; x++) for (let y = -2; y <= 2; y++) if (Math.abs(x) + Math.abs(y) <= 2) s.push(X.mod(x + 5 * y, 13)); eq([s.length, new Set(s).size], [13, 13]); }
 // lines on the board
 for (const p of [2, 3, 5]) { const l = new Set(); for (const x of upto(p)) for (const y of upto(p)) if (x || y) l.add(X.lineOf(p, [x, y]).map(String).sort().join("|")); eq(l.size, p + 1); }
+eq([2, 3, 5].map((p) => X.bare(p, [])), [4, 9, 25]), eq(X.bare(3, [[1, 0]]), 6), eq(X.bare(3, [[1, 0], [0, 1], [1, 1], [1, 2]]), 0);
+// b, a, b, a, a, a, b, a doubles; and with p = 3 the two maps give only 12 of 24
+eq([..."babaaaba"].reduce((q, k) => q.map((x) => (k === "a" ? X.A : X.B)[x]), upto(6)), [0, 2, 4, 1, 3, 5]);
+eq(X.all({ a: [1, 2, 0, 3], b: [3, 2, 1, 0] }).length, 12);
+// the even shuffles of four cards: no four of the smaller subgroups cover them
+{
+  const E = perms(4).filter((p) => sign(p) === 1), k = (p) => p.join(), gen = (l) => new Set(X.all(Object.fromEntries(l.map((g, i) => [i, g]))).map(({ p }) => k(p)));
+  const subs = [...new Map(E.flatMap((g) => E.map((h) => gen([g, h]))).filter((s) => s.size < 12).map((s) => [[...s].sort().join("|"), s])).values()];
+  const least = (left) => (left.size ? 1 + Math.min(...subs.filter((s) => s.has([...left][0])).map((s) => least(new Set([...left].filter((x) => !s.has(x)))))) : 0);
+  eq(least(new Set(E.map(k))), 5);
+}
+// the field of the grid stays in the view: heads up to 3, points up to 6, 36 units each
+assert(6 * 36 + 9 < 230);
 // less than one half more, for all sets on clocks and among the shuffles of three cards
 for (const n of [6, 7, 8, 9, 10, 12]) for (let s = 1; s < 1 << n; s++) {
   const A = upto(n).filter((i) => (s >> i) & 1), m = X.sums(n, A).length;

@@ -53,7 +53,9 @@ Let a finite group with $n$ elements move a picture, let $h$ of them leave it un
 
 *Proof.* Let $g$ carry the picture $P$ to $P'$. The movements that carry $P$ to $P'$ are exactly the $gk$, where $k$ keeps $P$. For $k = g^{-1}g'$ keeps $P$ if and only if $g'$ carries $P$ to $P'$ as well. So for each of the $\ell$ looks there are $h$ movements. $\square$
 
-For a subgroup $H$ the number of looks is called its *index*. It says how far $H$ is from everything. The larger the subgroup, the fewer looks.
+Now the list of ten can be checked. Each subgroup of the eight movements is what some painting forgives, so its size divides $8$. A subgroup with two elements consists of $1$ and a movement that is its own way back: the half turn or one of the four mirrors. That makes five. Let a subgroup have four elements. If it contains a quarter turn, it consists of the four turns. If not, at least two of its elements are mirrors. Two different mirrors, one after the other, give a turn, and here it can only be the half turn. So their axes are perpendicular, and there are only these two. The subgroup consists of $1$, the half turn and two mirrors with perpendicular axes. That makes three with four elements.
+
+The same can be said without a picture. Let $H$ be a subgroup of any group. For each $g$ in the group take the *shifted copy* $gH$ of all $gh$ with $h$ in $H$. Two such copies are equal or have no element in common: if $z$ lies in $xH$ and in $yH$, then $xH = zH = yH$. Each copy has as many elements as $H$. So *in a finite group the size of a subgroup divides the size of the group*. The number of different copies is called the *index* of $H$. If a picture forgives exactly the movements in $H$, the copies belong to the looks of the picture, one to each. The larger the subgroup, the smaller its index.
 
 ## Coarser pictures
 
@@ -66,7 +68,7 @@ If it forgives the half turn, then opposite corners have the same colour. Which 
 +++ Ours
 Seven. If the quarter turn is forgiven, all four corners have the same colour, and everything is forgiven. So the four turns alone cannot be obtained. If the half turn is forgiven, opposite corners have the same colour, and then turning over about a diagonal is forgiven too. So the half turn alone cannot be obtained. If turning over about the upright *and* about the level axis is forgiven, again all corners have the same colour.
 
-The other seven are possible: four different colours, the four axes with one of them each, both diagonals (two colours, opposite corners alike), and everything.
+The other seven are possible. Four different colours forgive only to do nothing. For an axis parallel to the sides, give the two corners on one side of the axis different colours, and each of the other two corners the colour of its mirror image. For a diagonal, give its two ends different colours, and the two other corners a third one. Two colours, with opposite corners alike, forgive the half turn and both diagonals. One colour forgives everything.
 :::
 
 So it depends on what one paints. A picture on the corners cannot tell the four turns from all eight movements. Whoever forgives a quarter turn there must forgive a mirror too.
@@ -88,7 +90,9 @@ Take the row $(1, 2, \dots, n)$ of all things, and all rows into which $H$ carri
 
 With rules that long one can say everything. How short may they be? Sometimes one has to look at almost all things at once.
 
-An *even* shuffle is one that can be made from an even number of exchanges of two things. Half of all shuffles of $n \ge 2$ things are even, and they form a subgroup.
+An *even* shuffle is one that can be made from an even number of exchanges of two things. The others are called *odd*. No shuffle can be made from an even and also from an odd number of exchanges. For count the pairs of things that stand in the wrong order. If two neighbours are exchanged, this number changes by one. An exchange of two things at the distance $d$ can be made from $2d - 1$ exchanges of neighbours, so it changes the number by an odd amount. So an even number of exchanges leads to an even number of wrong pairs, and an odd number to an odd one.
+
+The even shuffles form a subgroup. For $n \ge 2$ they are half of all, because one more exchange, always the same, pairs the even shuffles with the odd ones.
 
 :::try evenrules
 Show that nobody can recognise the even shuffles by looking at few things at a time: a rule of length at most $n - 2$ that is kept by all even shuffles of $n$ things is kept by *all* shuffles.
@@ -104,7 +108,7 @@ For $n \ge 3$ the group of even shuffles of $n$ things is given by a rule of len
 
 *Proof.* The second half is the task. (Several rules, all of them of length at most $n - 2$ and kept by all even shuffles, are each kept by everything.) For the first half take the row $(1, 2, \dots, n - 1)$ and all rows into which even shuffles carry it. If $g$ carries it to a row into which an even $h$ carries it, then $g$ and $h$ agree on $n - 1$ things, and so on the last one too. $\square$
 
-This is why the famous puzzle with fifteen sliding pieces can look almost solved, with only two pieces exchanged, and is hopeless. Each small part of the picture is possible.
+The famous puzzle with fifteen sliding pieces shows this. Colour its sixteen places like a chessboard. Each move exchanges the hole with a piece, and the hole goes to a place of the other colour. If the hole is at its old place again, the number of moves was even, and so the pieces have made an even shuffle. So nobody can exchange two pieces and leave all the others where they were. But every even shuffle of the fifteen pieces can be reached. Johnson and Story [showed this in 1879](https://en.wikipedia.org/wiki/15_puzzle). So any thirteen pieces can be brought to any thirteen of the fifteen places, in any order. Only the last two show whether the whole is possible.
 
 ## A net for every group
 
@@ -134,9 +138,11 @@ Put two new points on each line. What can one attach to them so that the directi
 +++ Another hint
 Tails of different lengths. And make sure that nobody can mistake a new point for an old one. How many lines meet in an old point?
 +++ Ours
-We may assume that $G$ has more than one element, that no $s_i$ is $1$, and that there are at least two colours. (If need be, use the same $s$ for two colours.) Replace the arrow of the colour $i$ from $x$ to $y$ by the path $x, u, v, y$ with two new points. Attach to $u$ a tail of $2i - 1$ further points in a row, and to $v$ a tail of $2i$ points.
+If $G$ has only one element, a single point is enough. So let $G$ have more. We may assume that no $s_i$ is $1$, and that there are at least two colours. (If need be, use the same $s$ for two colours.) Replace the arrow of the colour $i$ from $x$ to $y$ by the path $x, u, v, y$ with two new points. Attach to $u$ a tail of $2i - 1$ further points in a row, and to $v$ a tail of $2i$ points.
 
-At an old point meet two lines for each colour, so at least four. At $u$ and $v$ meet three, on the tails two or one. So a symmetry of the new net carries old points to old points and little figures to little figures. The lengths of the two tails tell the colour, and which of them is the shorter tells the direction. So the symmetry of the old points keeps the coloured arrows, and is $x \mapsto gx$ for some $g$. If it keeps every old point, it also keeps each little figure, because no two figures between the same two old points have the same colour and the same direction. So there are exactly as many symmetries as elements in $G$, and they multiply in the same way.
+At an old point meet two lines for each colour, so at least four. At $u$ and $v$ meet three, on the tails two or one. So a symmetry of the new net carries old points to old points and little figures to little figures. The lengths of the two tails tell the colour, and which of them is the shorter tells the direction. So on the old points the symmetry keeps the coloured arrows, and is $x \mapsto gx$ for some $g$.
+
+Conversely, each map $x \mapsto gx$ carries every arrow to an arrow of the same colour. So it can be continued to the little figures: the figure of the one arrow goes to the figure of the other, each point to the point with the same place in it. There is no other way to continue it, because no two figures between the same two old points have the same colour and the same direction. So there are exactly as many symmetries as elements in $G$, and they multiply in the same way.
 :::
 
 So a subgroup is what a picture keeps, and each finite group is what some net keeps.
@@ -153,7 +159,7 @@ Six cards lie in a row. Two moves are allowed.
 :::piece sift
 :::
 
-*Try to bring the cards into the order that is asked for.* First by hand. Then let the staircase do it: it puts the right card into the first place, then the right one into the second without touching the first, and so on.
+*Try to bring the cards into the order that is asked for.* First by hand. Then let the staircase do it: it puts the right card into the first place, then the right one into the second, and so on. On the way it may move the cards that already stand right, but at the end of each step they stand right again.
 
 The six cards have $720$ orders. How many of them can be reached with $a$ and $b$? One could write them all down. With $52$ cards one could not. But there is a way to know the number, and to decide for each order whether it can be reached, without a list.
 
@@ -162,10 +168,10 @@ The six cards have $720$ orders. How many of them can be reached with $a$ and $b
 All that can be reached forms a subgroup $G$ of the group of all shuffles. Inside it lie those elements that keep the first card where it is. Inside these, those that keep the first two, and so on:
 $$G = G_0 \supseteq G_1 \supseteq G_2 \supseteq \dots \supseteq G_n = \{1\} .$$
 
-To know $G$ it is enough to know for each step $i$ which places the card $i$ can reach by elements of $G_{i-1}$, and *one* element for each of these places. Let $m_i$ be the number of these places, with its own counted.
+To know $G$ it is enough to know for each step $i$ which places the card $i$ can reach by elements of $G_{i-1}$, and *one* chosen element of $G_{i-1}$ for each of these places. It carries the card $i$ from its own place to that place. Its inverse brings the card back. Let $m_i$ be the number of these places, with its own counted. For its own place we choose $1$.
 
 :::law The staircase
-An order can be reached if and only if one can put the cards right one after the other: the first by one of the $m_1$ chosen elements, then the second by one of the $m_2$, and so on. The number of orders that can be reached is $m_1m_2 \cdots m_n$.
+An order can be reached if and only if one can put the cards right one after the other: the first by the inverse of one of the $m_1$ chosen elements, then the second by the inverse of one of the $m_2$, and so on. The number of orders that can be reached is $m_1m_2 \cdots m_n$.
 :::
 
 :::try staircase
@@ -173,9 +179,9 @@ Prove it.
 +++ A hint
 Let $g$ be in $G$ and let it carry the first card to the place $p$. Let $t$ be the chosen element that does the same. What does $t^{-1}g$ do with the first card?
 +++ Ours
-Let $g$ be in $G$. It carries card $1$ to some place, and a chosen $t_1$ in $G$ carries it to the same place. So $t_1^{-1}g$ keeps card $1$, and it lies in $G_1$. It carries card $2$ to some place, a chosen $t_2$ in $G_1$ does the same, and $t_2^{-1}t_1^{-1}g$ lies in $G_2$. At the end nothing is left but $1$, so $g = t_1t_2 \cdots t_n$.
+Let $g$ be in $G$. It carries card $1$ to some place, and a chosen $t_1$ in $G$ carries it to the same place. So $t_1^{-1}g$ keeps card $1$, and it lies in $G_1$. It carries card $2$ to some place, a chosen $t_2$ in $G_1$ does the same, and $t_2^{-1}t_1^{-1}g$ lies in $G_2$. At the end nothing is left but $1$. So the inverses, first $t_1^{-1}$, then $t_2^{-1}$ and so on, have put all cards right, and $g = t_1t_2 \cdots t_n$.
 
-In each step the choice was forced, for $t_i$ is determined by where the card $i$ goes. So each $g$ in $G$ is such a product in exactly one way, and there are $m_1m_2 \cdots m_n$ products. If $g$ is not in $G$, the procedure must stop somewhere. If it ran to the end, $g$ would be a product of elements of $G$.
+In each step the choice was forced, for there is only one chosen element for each place that the card $i$ can reach. So each $g$ in $G$ is such a product in exactly one way. Conversely every such product is in $G$. So $G$ has $m_1m_2 \cdots m_n$ elements. If $g$ is not in $G$, the procedure must stop somewhere. If it ran to the end, $g$ would be a product of elements of $G$.
 :::
 
 For $52$ cards the staircase has at most $52 + 51 + \dots + 1 = 1378$ entries. The group can have more than $10^{67}$ elements. And still each question "can this be reached?" is answered in at most $52$ steps.
@@ -202,23 +208,27 @@ So from generators of $G$ one gets generators of $G_1$, from these generators of
 
 ## Six, five, four
 
-For the six cards the staircase has steps of the heights $6, 5, 4, 1, 1, 1$. So $120$ orders can be reached, one in six. And one sees something strange. Any three cards can be brought to the first three places, in any order. After that *everything is decided*.
+For the six cards a computer has followed the moves and found steps of the heights $6, 5, 4, 1, 1, 1$. So $120$ orders can be reached, one in six. The next task proves it. And one sees something strange. Any three cards can be brought to the first three places, in any order. After that *everything is decided*.
 
 :::try fractions
-Give the six places the names $0, 1, 2, 3, 4$ and $\infty$, and calculate with remainders on division by $5$. Then $a$ is the map $x \mapsto x + 1$, with $\infty \mapsto \infty$. Show that $b$ is the map $x \mapsto \frac2x$, with $0 \mapsto \infty$ and $\infty \mapsto 0$. Use this to explain why an element that keeps three places keeps all.
+Give the six places the names $0, 1, 2, 3, 4$ and $\infty$, and calculate with remainders on division by $5$. Then $a$ is the map $x \mapsto x + 1$, with $\infty \mapsto \infty$. Show that $b$ is the map $x \mapsto \frac2x$, with $0 \mapsto \infty$ and $\infty \mapsto 0$. Use this to explain why an element that keeps three places keeps all. Then show that there are exactly $120$ elements.
 +++ A hint
 Modulo $5$ one has $\frac21 = 2$ and $\frac23 = 4$. What form have all maps that one gets from $x + 1$ and $\frac2x$ by doing them one after the other?
 +++ Another hint
-They are fractions $\frac{px + q}{rx + s}$. How many solutions can $\frac{px + q}{rx + s} = x$ have?
+They are fractions $\frac{px + q}{rx + s}$. How many solutions can $\frac{px + q}{rx + s} = x$ have? For the number of elements, look for one that keeps $0$ and $\infty$ and doubles all the others.
 +++ Ours
 $\frac21 = 2$, $\frac22 = 1$, $\frac23 = 4$ because $3 \cdot 4 = 12$ leaves $2$, and $\frac24 = 3$ because $4 \cdot 3 = 12$. So $b$ exchanges $0$ with $\infty$, $1$ with $2$ and $3$ with $4$. These are the first and the sixth place, the second and the third, the fourth and the fifth.
 
-If one puts such maps into one another, one gets maps $x \mapsto \frac{px + q}{rx + s}$ with $ps - qr \neq 0$, where $\infty$ goes to $\frac pr$.
+If one puts such maps into one another, one gets maps $x \mapsto \frac{px + q}{rx + s}$ with $ps - qr \neq 0$. A number $x$ with $rx + s = 0$ goes to $\infty$, and $\infty$ goes to $\frac pr$, or to $\infty$ if $r = 0$.
 
-*Suppose such a map keeps three places.* If $\infty$ is one of them, then $r = 0$, and the map is $x \mapsto \frac psx + \frac qs$. It keeps two of the numbers, so $\bigl(\frac ps - 1\bigr)x + \frac qs = 0$ has two solutions. Then $\frac ps = 1$ and $\frac qs = 0$, and the map keeps everything. If $\infty$ is not kept, then $rx^2 + (s - p)x - q = 0$ has three solutions modulo the prime $5$. An equation of the second degree has at most two, so $r = s - p = q = 0$. Again the map keeps everything.
+*Suppose such a map keeps three places.* If $\infty$ is one of them, then $r = 0$, and the map is $x \mapsto \frac psx + \frac qs$. It keeps two of the numbers, so $\bigl(\frac ps - 1\bigr)x + \frac qs = 0$ has two solutions. Then $\frac ps = 1$ and $\frac qs = 0$, and the map keeps everything. If $\infty$ is not kept, then $r \neq 0$. A number $x$ that is kept satisfies $rx^2 + (s - p)x - q = 0$. This is an equation of the second degree modulo the prime $5$, and it has at most two solutions. So three places cannot be kept.
+
+*There are at most $6 \cdot 5 \cdot 4$ elements*, because an element is determined by the places to which it carries three chosen ones.
+
+*All of these occur.* With $a$ and $b$ the place $\infty$ can be carried to all six places. The moves $a, a^2, \dots$ keep $\infty$ and carry $0$ to all five numbers. Now do $b, a, b, a, a, a, b, a$, one after the other. From $x$ one gets $\frac2x$, $\frac{x + 2}x$, $\frac{2x}{x + 2}$, then after three times $a$ the fraction $\frac{5x + 6}{x + 2} = \frac1{x + 2}$, then $2x + 4$, and at last $2x$. This keeps $\infty$ and $0$ and carries $1$ to $2, 4, 3$ and back to $1$ when it is repeated. So a staircase that begins with the cards at $\infty$, $0$ and $1$ has the heights $6$, $5$ and $4$.
 :::
 
-So there are at most $6 \cdot 5 \cdot 4 = 120$ elements, and the staircase finds them all. The same can be done with any prime number of cards and one more. [Three places decide](A:grp.linear.projective-line-triples-uniquely-related), however many cards there are. With $p + 1$ cards one gets a group with $(p + 1)p(p - 1)$ elements.
+So the two moves give all fractions of this kind modulo $5$, and there are $120$. One can take any prime number $p$ in place of $5$, with $p + 1$ cards and *all* maps $x \mapsto \frac{cx + d}{ex + f}$ modulo $p$ with $cf - de \neq 0$. Again [three places decide](A:grp.linear.projective-line-triples-uniquely-related), and they can be carried to any three. So this group has $(p + 1)p(p - 1)$ elements. But the two maps $x + 1$ and $\frac2x$ alone do not always give all of it. For $p = 3$ they give only $12$ of the $24$ elements, and for $p = 2$ the second one makes no sense.
 
 :::answer 1
 **What lies between doing nothing and doing everything?** Has your answer changed? You have now seen subgroups as what is kept, and as what a few moves can reach. Which of the two tells you more?
@@ -232,7 +242,7 @@ Take all points of the plane with whole coordinates. One can add them, like arro
 :::piece grid
 :::
 
-*Pull the heads of the arrows.* The marked points form a subgroup of the grid. If the arrows do not lie on one line, the marked points lie everywhere at the same density: one point in $n$ is marked. Watch the number $n$, and the area of the shaded field.
+*Pull the heads of the arrows.* The marked points form a subgroup of the grid. Put two points of the grid into the same class if their difference is marked. The marked points are one class, and the other classes are shifted copies of it. If the arrows do not lie on one line, there are finitely many classes, say $n$. Then we say that *one point in $n$ is marked*. Watch the number $n$, and the area of the shaded field.
 
 Choosing other arrows, one can often mark the same points. So how many *different* subgroups are there in which one point of $n$ is marked?
 
@@ -255,7 +265,7 @@ Let $d$ be the smallest positive height of a marked point, and let $(a, 0)$ be t
 +++ Another hint
 In the row at the height $d$ there is exactly one marked point $(b, d)$ with $0 \le b < a$. Show that the box with the breadth $a$ and the height $d$ contains each class of points once.
 +++ Ours
-Let one point of $n$ be marked, for a subgroup $H$. (To be exact: the points fall into $n$ classes, where two points belong to the same class if their difference is marked.) Among $(1, 0), (2, 0), (3, 0), \dots$ two belong to the same class, so there are marked points on the row through the origin. Let $(a, 0)$ be the first to the right. Likewise there are marked points at positive heights. Let $d$ be the smallest such height.
+Let one point of $n$ be marked, for a subgroup $H$. So the points fall into $n$ classes. Among $(1, 0), (2, 0), (3, 0), \dots$ two belong to the same class, so there are marked points on the row through the origin. Let $(a, 0)$ be the first to the right. Likewise there are marked points at positive heights. Let $d$ be the smallest such height.
 
 *The rows.* Every marked point has a height that is a multiple of $d$, for otherwise the remainder would be a smaller height. On the row at the height $d$ the marked points follow each other at the distance $a$. So there is exactly one, $(b, d)$, with $0 \le b < a$. The subgroup consists of all $i(a, 0) + j(b, d)$. So it is determined by $a$, $b$ and $d$.
 
@@ -264,7 +274,11 @@ Let one point of $n$ be marked, for a subgroup $H$. (To be exact: the points fal
 *Counting.* Conversely each choice of $a, d \ge 1$ with $ad = n$ and of $b$ from $0$ to $a - 1$ gives a subgroup, and different choices give different ones. For each divisor $a$ of $n$ there are $a$ choices of $b$. Together this is the sum of the divisors.
 :::
 
-So for every twelfth point there are $1 + 2 + 3 + 4 + 6 + 12 = 28$ ways. And one more thing has been proved. However many arrows one begins with, two are always enough. The subgroups of the grid are never more complicated than the grid.
+So for every twelfth point there are $1 + 2 + 3 + 4 + 6 + 12 = 28$ ways.
+
+*Why is $n$ the area of the field?* For the arrows $(a, 0)$ and $(b, d)$ the area is $ad$, and that is $n$. Let two other arrows mark the same points. Then each pair can be written with whole numbers in terms of the other. So each of the two areas is a whole multiple of the other, and they are equal.
+
+*Two arrows are always enough*, however many one begins with, and also if all marked points lie on one line. The heights of the marked points are closed under addition and subtraction. So they are the multiples of one number $d \ge 0$, by the argument with the remainder. In the same way the marked points on the row through the origin are the multiples of one $(a, 0)$ with $a \ge 0$. Let $(b, d)$ be a marked point at the height $d$. From any marked point one can subtract a multiple of $(b, d)$ and come to the row through the origin. So $(a, 0)$ and $(b, d)$ reach all marked points. The subgroups of the grid are never more complicated than the grid.
 
 ## Wells
 
@@ -295,7 +309,7 @@ With $c = 5$ the steps of the length one give $\pm1, \pm5$. Those of the length 
 # Can smaller ones fill it?
 @ How many subgroups does it take to cover the whole?
 
-Every element lies in some subgroup, for instance in the one that it generates itself. So many groups are the union of smaller ones. How few will do?
+Every element lies in some subgroup, for instance in the one that it generates itself. So a group that is not generated by a single element is the union of smaller subgroups. Here *smaller* means: not the whole group. How few will do?
 
 :::try two
 Show that a group is never the union of two of its subgroups, unless one of them is the whole group.
@@ -305,15 +319,15 @@ Take $x$ in the first but not in the second, and $y$ in the second but not in th
 Suppose $H$ and $K$ together are everything, and neither is. Then there is an $x$ outside $K$, so it is in $H$, and a $y$ outside $H$, so it is in $K$. If $xy$ were in $H$, then $y = x^{-1}(xy)$ would be too. If it were in $K$, then $x = (xy)y^{-1}$ would be too. So $xy$ is in neither.
 :::
 
-Three can be enough. The tile gives an example. Leave it alone, turn it by a half, turn it over about the upright or the level axis: these four movements form a group, and it is the union of three subgroups with two elements each. Gaetano Scorza [found in 1926](https://arxiv.org/abs/1001.3984) that this is the only pattern: a group is the union of three smaller subgroups only if one can find this group of four elements in it as a coarse picture.
+Three can be enough. The tile gives an example. Leave it alone, turn it by a half, turn it over about the upright or the level axis: these four movements form a group, and it is the union of three subgroups with two elements each. Gaetano Scorza [found in 1926](https://arxiv.org/abs/1001.3984) that this is the only pattern. A group is the union of three smaller subgroups exactly if it can be mapped *onto* this group of four elements in such a way that products go to products. The four elements are then a coarse picture of the whole group. They need not be a part of it. Take the eight elements $\pm1, \pm i, \pm j, \pm k$ with $i^2 = j^2 = k^2 = ijk = -1$. The multiples of $i$, of $j$ and of $k$ by $\pm1$, each together with $\pm1$, are three subgroups that cover it. If one forgets the signs, four elements remain. But inside the eight there is no such group of four, because only $-1$ is its own inverse, apart from $1$.
 
 :::piece lines
 :::
 
-*Press a point to mark the line through it.* The board is a clock in two directions: with $p$ hours to the right and $p$ hours up, one goes on from the edge on the opposite side. A line consists of all multiples of a point. How many lines do you need to cover the board?
+*Press a point to mark the line through it.* The board is a clock in two directions: with $p$ hours to the right and $p$ hours up, one goes on from the edge on the opposite side. A line consists of all multiples of a point other than the origin. So the origin lies on every line. How many lines do you need to cover the board?
 
 :::try smallestprime
-Let the group have $n$ elements, and let $p$ be the smallest prime that divides $n$. Show that at least $p + 1$ smaller subgroups are needed to cover it. Show that for the board with $p \cdot p$ points this number is enough.
+Let the group have $n > 1$ elements, and let $p$ be the smallest prime that divides $n$. Show that at least $p + 1$ smaller subgroups are needed to cover it. Show that for the board with $p \cdot p$ points this number is enough.
 +++ A hint
 How large can a subgroup be if it is not everything? And which element lies in all of them?
 +++ Ours
@@ -322,11 +336,11 @@ The size of a subgroup divides $n$. If it is not $n$, it is at most $\frac np$. 
 On the board each point other than the origin lies on exactly one line, and each line has $p - 1$ points beside the origin. So there are $\frac{p^2 - 1}{p - 1} = p + 1$ lines, and together they cover everything.
 :::
 
-Which numbers can occur as the *smallest* number of subgroups that cover some group? $3$, $4$, $5$ and $6$ can. $7$ cannot: there is no group for which seven are enough and six are not. Martino Garonzi, Luise-Charlotte Kappe and Eric Swartz [found for all numbers up to $129$](https://arxiv.org/abs/1805.09047) whether they occur.
+Which numbers can occur as the *smallest* number of smaller subgroups that cover some group? The boards with $p = 2, 3, 5$ give $3$, $4$ and $6$. The twelve even shuffles of four cards give $5$. Among them are eight that send three cards round. They lie in four subgroups with three elements, and each of these four is needed, because no other smaller subgroup contains its elements. The remaining four even shuffles form a fifth subgroup. But $7$ cannot occur: there is no group for which seven smaller subgroups are enough and six are not. Martino Garonzi, Luise-Charlotte Kappe and Eric Swartz [found for all numbers up to $129$](https://arxiv.org/abs/1805.09047) whether they occur.
 
 ## Shifted copies
 
-One can also cover with shifted copies $xH$ of subgroups. (They are called cosets.) For the whole numbers these are the progressions: the even numbers and the odd numbers cover everything. With infinite groups there is a surprise. Finitely many copies of *thin* subgroups cannot do it, however cleverly they are shifted.
+One can also cover with the shifted copies $xH$ of subgroups. (They are called cosets.) For the whole numbers these are the progressions: the even numbers and the odd numbers cover everything. With infinite groups there is a surprise. Finitely many copies of *thin* subgroups cannot do it, however cleverly they are shifted.
 
 :::law Thin copies never fill
 Let a group be the union of finitely many shifted copies $x_1H_1, \dots, x_kH_k$ of subgroups. Then at least one of the subgroups has finite index: finitely many of its own copies fill the group.
@@ -359,7 +373,9 @@ Countably many are not enough either, but the law does not say so. Take a line i
 # Almost closed
 @ What if a set only nearly has the property?
 
-A subgroup is closed: products of its elements are again in it. Suppose a set is only nearly closed. Write $AA$ for the set of all products $xy$ with $x$ and $y$ in $A$. For a finite subgroup, $AA = A$. For a set of random elements $AA$ is much larger than $A$. What if it is only a little larger?
+A subgroup is closed: products of its elements are again in it. Suppose a set is only nearly closed. Write $AA$ for the set of all products $xy$ with $x$ and $y$ in $A$. For a finite subgroup, $AA = A$. For a few elements that are chosen at random from a large group, $AA$ is usually much larger than $A$. What if it is only a little larger?
+
+This asks how much the set *grows*, and not whether the products lie in $A$ itself. The odd hours of a clock with $12$ hours have only six sums, as many as there are odd hours. But all these sums are even. The odd hours are a shifted copy of a subgroup.
 
 :::piece sums
 :::
@@ -367,7 +383,7 @@ A subgroup is closed: products of its elements are again in it. Suppose a set is
 *Choose some hours of the clock.* The piece adds each to each and counts. For most choices the sums are many. Look for sets with *few* sums, compared with the number of chosen hours. What do they look like?
 
 :::try integers
-On an infinite line there is no finite subgroup but $\{0\}$. Show that $k \ge 1$ whole numbers always have at least $2k - 1$ different sums $x + y$ (where $x = y$ is allowed), and that this can happen.
+On an infinite line there is no finite subgroup but $\{0\}$. Show that $k \ge 1$ different whole numbers always have at least $2k - 1$ different sums $x + y$ (where $x = y$ is allowed), and that this can happen.
 +++ A hint
 Write the numbers in order, $x_1 < x_2 < \dots < x_k$, and find a long rising row of sums.
 +++ Ours
@@ -375,7 +391,7 @@ $$x_1 + x_1 < x_1 + x_2 < x_2 + x_2 < x_2 + x_3 < \dots < x_k + x_k .$$
 These are $2k - 1$ sums. The numbers $1, 2, \dots, k$ have the sums $2, 3, \dots, 2k$, exactly as many.
 :::
 
-So with whole numbers a set almost doubles. If in some group a set grows by less than one half, something else must be behind it. There is no middle way.
+So a large set of whole numbers has at least almost twice as many sums as elements, and often far more. If in some group a set grows by less than one half, there must be a subgroup behind it.
 
 :::law Less than one half more
 Let $A$ be a finite non-empty set in a group, and suppose that $AA$ has less than $\frac32$ times as many elements as $A$. Then the elements $x^{-1}y$ with $x$ and $y$ in $A$ form a subgroup $H$. The set $A$ lies in a shifted copy of $H$ and is more than half of it, and $AA$ has exactly as many elements as $H$.
@@ -399,9 +415,9 @@ Show first that $x^{-1}y$ can be written in more than $\frac{|A|}2$ ways as $cd^
 
 The number $\frac32$ cannot be improved. The set $\{0, 1\}$ on a long clock has the three sums $0, 1, 2$, and it is not more than half of any copy of a subgroup.
 
-What if one allows more, say $|AA| \le 10\,|A|$? Then there are other examples, like progressions, and boxes in many dimensions. But they are all related to subgroups and progressions. For the clocks with two hours in many directions, where one adds rows of zeros and ones, Katalin Marton supposed that a set with $|A + A| \le K\,|A|$ is covered by not too many copies of a subgroup that is not larger than $A$, where "not too many" means a fixed power of $K$. Timothy Gowers, Ben Green, Freddie Manners and Terence Tao proved it in 2023. It [appeared in 2025](https://annals.math.princeton.edu/2025/201-2/p05).
+What if one allows more, say $|AA| \le 10\,|A|$? Then there are other examples, like progressions, and boxes in several dimensions. For one family of groups the answer is again only about subgroups. Take the clocks with two hours in many directions, where one adds rows of zeros and ones modulo $2$. Katalin Marton supposed that a non-empty set with $|A + A| \le K\,|A|$ is covered by at most $CK^c$ copies of a subgroup that is not larger than $A$, with two numbers $C$ and $c$ that are the same for all sets and all numbers of directions. Timothy Gowers, Ben Green, Freddie Manners and Terence Tao [proved it in 2023](https://arxiv.org/abs/2311.05762), with $2K^{12}$ copies. It [appeared in 2025](https://annals.math.princeton.edu/2025/201-2/p05).
 
-So one can be a subgroup more or less, and the sums say how much.
+So the number of sums can reveal a subgroup that one does not see in the set itself.
 
 :::answer 2
 **What lies between doing nothing and doing everything?** The question has changed its meaning: sets that are not subgroups, but nearly. What do you now think is the reason that there is so little in between?
@@ -422,7 +438,7 @@ Take two lengths, say a step of $1$ and a step of $\alpha$. Walk with these step
 *Change the second step.* The marks show what can be reached with at most a certain number of steps of each kind. For some lengths the marks stay apart. For others they come nearer and nearer to each other, as one allows more steps.
 
 :::law Grid or dust
-A subgroup of the line, with addition, that contains more than $0$ either consists of the multiples of one length, or has elements in every interval, however small.
+A subgroup of the line, with addition, that contains more than $0$ either consists of the multiples of one length, or has elements in every interval of positive length, however short.
 :::
 
 :::try dust
@@ -436,12 +452,12 @@ If $x$ is in the subgroup $H$, so is $-x$. So there are positive elements.
 
 *Suppose there is a smallest positive element $d$.* Take any $x$ in $H$. Subtract the largest multiple $kd$ that is not above $x$. The rest $x - kd$ is in $H$, at least $0$ and smaller than $d$. So it is $0$, and $x$ is a multiple of $d$.
 
-*Suppose there is none.* Then below every positive element there is a smaller one. We need elements below every bound. Let $c$ be the largest number that lies below or at all positive elements. If $c$ were positive, it would not belong to $H$, as there is no smallest element. So there would be infinitely many elements of $H$ just above $c$, two of them at a distance less than $c$. The distance is a positive element of $H$ smaller than $c$, a contradiction. So $c = 0$. In an interval of the length $\varepsilon$ take an element $x < \varepsilon$ of $H$ with $x > 0$. The multiples of $x$ cannot jump over the interval.
+*Suppose there is none.* Then below every positive element there is a smaller one. We need elements below every bound. Let $c$ be the largest number that lies below or at all positive elements. If $c$ were positive, it would not belong to $H$, as there is no smallest element. So there would be infinitely many elements of $H$ just above $c$, two of them at a distance less than $c$. The distance is a positive element of $H$ smaller than $c$, a contradiction. So $c = 0$. Now let an interval of the length $\varepsilon > 0$ be given, anywhere on the line. Choose an element $x$ of $H$ with $0 < x < \varepsilon$ and walk with the step $x$. The multiples of $x$ are all in $H$, and they cannot jump over the interval.
 
 *The steps $1$ and $\alpha$.* If all are multiples of $d$, then $1 = md$ and $\alpha = kd$ with whole numbers $m$ and $k$, so $\alpha = \frac km$ is a fraction. Conversely, if $\alpha = \frac km$, then all reachable points are multiples of $\frac1m$. So one gets dust exactly if $\alpha$ is not a fraction.
 :::
 
-Every subgroup of the whole numbers is a grid with one generator. In the plane two are enough. Is a subgroup always simpler than its group?
+Every subgroup of the whole numbers consists of the multiples of one number, which may be $0$. For the grid of points with whole coordinates two arrows are enough. Is a subgroup always simpler than its group?
 
 :::try notfinite
 No. Let two movements of the line be given: the shift $x \mapsto x + 1$ and the stretching $x \mapsto 2x$. Consider the group of all movements that one can compose from these and their inverses. Show that the *shifts* in it form a subgroup that cannot be generated by finitely many elements.
@@ -453,9 +469,9 @@ First double $k$ times, then shift by $1$, then halve $k$ times: $x \mapsto \fra
 Finitely many shifts $\frac{m_1}{2^{k_1}}, \dots$ are all multiples of $\frac1{2^k}$, where $k$ is the largest of the exponents. So everything that they generate is a multiple of $\frac1{2^k}$, and $\frac1{2^{k+1}}$ is missing.
 :::
 
-So two elements can generate a group in which something is hidden that no finite number of elements can generate. In finite groups this sounds harmless. In infinite ones it means that the staircase of the six cards has no counterpart in general.
+So two elements can generate a group in which something is hidden that no finite number of elements can generate. The staircase of the six cards went from generators of a group to generators of a subgroup. The formula gave finitely many, because the first card could reach only finitely many places. It still works for every subgroup with finitely many shifted copies. But the shifts have infinitely many copies here: the stretchings by $1, 2, 4, 8, \dots$ all lie in different ones. So already the first step down can fail.
 
-And at the other end there are infinite groups with almost nothing in between. In 1979 Alexander Olshanskii [constructed infinite groups](https://en.wikipedia.org/wiki/Tarski_monster_group) in which every subgroup other than $\{1\}$ and the whole group has exactly $p$ elements, for a huge prime $p$. Any two elements that do not lie together in one of these small subgroups generate the whole infinite group. Nothing lies between $p$ and infinity.
+And at the other end there are infinite groups with almost nothing in between. In 1979 Alexander Olshanskii [announced infinite groups](https://www.mathnet.ru/eng/dan42623) in which every subgroup other than $\{1\}$ and the whole group has a prime number of elements. There these primes may differ from subgroup to subgroup. In 1982 he [constructed such groups](https://www.mathnet.ru/eng/al1786) for every large enough prime $p$, in which all these subgroups have exactly $p$ elements. Any two elements that do not lie together in one of these small subgroups generate the whole infinite group. Nothing lies between $p$ and infinity.
 
 # Your turn
 @ What must be there, and what cannot?
@@ -497,7 +513,7 @@ With at most four subgroups there are at most two that are neither $\{1\}$ nor e
 +++ Ours
 With at most four subgroups there are, beside the group itself, at most two that are not $\{1\}$. Two smaller subgroups never cover a group, so some element lies in no smaller subgroup, and it generates everything. So the group consists of the powers of one element. It is not infinite, since otherwise the powers of $x^2$, of $x^3$ and so on would all be different subgroups. So it is a clock.
 
-A clock with $n$ hours has one subgroup for each divisor of $n$. *Two* divisors have exactly the primes. *Three* have the squares of primes. *Four* have the numbers $p^3$ and the numbers $pq$ with two different primes.
+A clock with $n$ hours has [exactly one subgroup for each divisor](A:grp.foundations.subgroups-of-cyclic) of $n$. *Two* divisors have exactly the primes. *Three* have the squares of primes. *Four* have the numbers $p^3$ and the numbers $pq$ with two different primes.
 
 With five the argument breaks down: three subgroups can cover a group, and the group of four movements of a tile, each its own inverse, has just five subgroups.
 :::
@@ -509,14 +525,14 @@ If $x$ and $y$ are superfluous and $xy$ together with a set $S$ generates everyt
 +++ Ours
 $1$ is superfluous. Let $x$ and $y$ be superfluous, and let $xy$ and the elements of $S$ generate the group. Then $x$, $y$ and $S$ do so as well. Leave out $x$, and then $y$. So $S$ alone generates the group. If $x$ is superfluous, so is $x^{-1}$, since the two generate the same.
 
-On the clock with $12$ hours some hours generate everything if and only if they and $12$ have no common divisor above $1$, so if not all are even and not all are divisible by $3$. An hour that is divisible by $6$ never helps with this. So $0$ and $6$ are superfluous. Any other hour is needed at some time. An odd hour is needed beside $2$. An even hour that is not divisible by $3$ is needed beside $3$.
+On the clock with $12$ hours some hours generate exactly the multiples of the greatest common divisor of them and $12$. So they generate everything if and only if they and $12$ have no common divisor above $1$, so if not all are even and not all are divisible by $3$. An hour that is divisible by $6$ never helps with this. So $0$ and $6$ are superfluous. Any other hour is needed at some time. An odd hour is needed beside $2$. An even hour that is not divisible by $3$ is needed beside $3$.
 :::
 
 ## Still open
 
-*Covering numbers.* For every whole number up to $129$ it is known whether it is the smallest number of smaller subgroups that cover some group. Beyond that nobody knows a rule. It is not even proved, as far as we know, that infinitely many numbers fail to occur. The authors named above showed it for [a large family of groups](https://arxiv.org/abs/1805.09047).
+*Covering numbers.* For every whole number up to $129$ it is known whether it is the smallest number of smaller subgroups that cover some group. Beyond that nobody knows a rule. It is not even proved, as far as we know, that infinitely many numbers fail to occur. The authors named above showed that infinitely many numbers do not occur [for one large family](https://arxiv.org/abs/1805.09047): the finite groups whose proper coarse pictures are all *solvable*, that is, built from commutative groups in finitely many steps. Other groups could still fill the gaps.
 
-*How many wells?* The plans with exactly one well near each crossing are now understood, if the new proof stands. But if one only asks for *few* wells, so that nobody walks more than two blocks in three dimensions, one must accept that some crossings have two wells nearby. How few are enough, in three, four, five dimensions and for longer walks? For most cases only bounds are known.
+*How many wells?* From the third dimension on, and for walks of two blocks or more, no plan has exactly one well near each crossing, if the new proof stands. So if nobody shall walk more than two blocks in three dimensions, some crossings have two wells nearby. The town has no edge, so every plan needs infinitely many wells. But one can ask for the smallest *density*: what share of the crossings in a large box must have a well? Here any plan is allowed, not only subgroups. How small can this share be, in three, four, five dimensions and for longer walks? For most cases only bounds are known.
 
 :::answer 3
 **What lies between doing nothing and doing everything?** Give your answer for the last time. A good one says what a subgroup is, how one can get hold of one, and why there are so few of them.
@@ -527,7 +543,7 @@ On the clock with $12$ hours some hours generate everything if and only if they 
 
 From below, it is what a few moves can reach. For shuffles of finitely many things one can climb down a staircase, one card at a time, and then knows everything: how many there are, and for each one whether it belongs to it.
 
-There is little in between, because being closed is a strong demand. Copies of a subgroup never overlap in part, so its size divides the whole. In the grid there are just as many as the divisors allow. Two subgroups never fill a group, and thin ones never do, however many copies one takes, as long as there are finitely many. Even a set that is closed only up to less than one half is, looked at closely, more than half of a copy of a subgroup.
+There is little in between, because being closed is a strong demand. The shifted copies of a subgroup never overlap in part, so in a finite group its size divides the whole. In the grid the subgroups with $n$ classes are only as many as the sum of the divisors of $n$. Two smaller subgroups never fill a group, and finitely many copies of thin ones never do. Even a finite set that only grows by less than one half, when it is multiplied by itself, is more than half of a copy of a subgroup.
 
 In infinite groups the order is lost at both ends. A subgroup can be more complicated than the group in which it lies. And there are infinite groups in which between a few elements and all of them there is nothing.
 :::
@@ -538,7 +554,7 @@ In infinite groups the order is lost at both ends. A subgroup can be more compli
 - Every finite group is what a net of points and lines keeps
 - The staircase counts what a few shuffles can reach, and decides for each order whether it can be reached
 - The subgroups of the grid with $n$ classes are as many as the sum of the divisors of $n$
-- No group is the union of two smaller subgroups, a finite one not of $p$ or fewer, where $p$ is the smallest prime that divides its size
+- No group is the union of two smaller subgroups, and a finite one with more than one element not of $p$ or fewer, where $p$ is the smallest prime that divides its size
 - Finitely many copies of subgroups of infinite index never fill a group
-- A finite set $A$ with $|AA| < \frac32|A|$ is more than half of a copy of a subgroup
+- A finite non-empty set $A$ with $|AA| < \frac32|A|$ is more than half of a copy of a subgroup
 :::

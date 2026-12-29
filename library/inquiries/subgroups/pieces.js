@@ -93,7 +93,7 @@ export const pieces = {
       if (!e) return draw(`Cards $1$ to $${i}$ stand right, and no element that keeps them there brings card $${i + 1}$ to its place. This order cannot be reached.`);
       cards = X.play(cards, e.p);
       hand += e.w.length;
-      draw(`$${e.w}$, read from left to right, brings card $${i + 1}$ to place $${i + 1}$${i ? ` and leaves ${i === 1 ? "card $1$" : `cards $1$ ${i === 2 ? "and" : "to"} $${i}$`} alone` : ""}.`);
+      draw(`$${e.w}$, read from left to right, brings card $${i + 1}$  to place $${i + 1}$.${i ? ` At the end ${i === 1 ? "card $1$ stands" : `cards $1$ ${i === 2 ? "and" : "to"} $${i}$ stand`} right again.` : ""}`);
     };
     const mix = () => {
       const c = [1, 2, 3, 4, 5, 6];
@@ -109,7 +109,7 @@ export const pieces = {
 
   grid(box) {
     let u = [2, 1], v = [-1, 2];
-    const svg = used(box, "0 0 460 460", "Points with whole coordinates, two arrows, and the points that they reach"), says = line(), under = group(svg), U = 40, to = ([x, y]) => [230 + U * x, 230 - U * y];
+    const svg = used(box, "0 0 460 460", "Points with whole coordinates, two arrows, and the points that they reach"), says = line(), under = group(svg), U = 36, to = ([x, y]) => [230 + U * x, 230 - U * y];
     const arrow = (w, cls) => {
       const [x, y] = to(w), l = Math.hypot(...w);
       if (!l) return;
@@ -117,12 +117,12 @@ export const pieces = {
       S("line", { x1: 230, y1: 230, x2: b[0] - 10 * e[0], y2: b[1] - 10 * e[1], class: `arm arm--${cls}` }, under);
       S("polygon", { points: [b, [b[0] - 15 * e[0] - 8 * e[1], b[1] - 15 * e[1] + 8 * e[0]], [b[0] - 15 * e[0] + 8 * e[1], b[1] - 15 * e[1] - 8 * e[0]]].map((p) => p.map((z) => z.toFixed(1)).join()).join(" "), class: `head--${cls}` }, under);
     };
-    const near = ([x, y]) => [Math.round((x - 230) / U), Math.round((230 - y) / U)].map((z) => Math.max(-5, Math.min(5, z)));
+    const near = ([x, y]) => [Math.round((x - 230) / U), Math.round((230 - y) / U)].map((z) => Math.max(-3, Math.min(3, z)));
     const grips = [["first", () => u, (p) => (u = p)], ["second", () => v, (p) => (v = p)]].map(([name, get, set]) => grip(svg, { cls: `hand hand--${name}`, step: U, label: () => `Head of the ${name} arrow, at ${get().join(", ")}`, at: () => to(get()), to: (p) => (set(near(p)), draw()) }));
     const draw = () => {
       under.replaceChildren();
       S("polygon", { points: [[0, 0], u, [u[0] + v[0], u[1] + v[1]], v].map((p) => to(p).join()).join(" "), class: "field" }, under);
-      for (let x = -5; x <= 5; x++) for (let y = -5; y <= 5; y++) { const m = X.marked(u, v, [x, y]), [cx, cy] = to([x, y]); S("circle", { cx, cy, r: m ? 9 : 3.5, class: m ? "lit" : "dim" }, under); }
+      for (let x = -6; x <= 6; x++) for (let y = -6; y <= 6; y++) { const m = X.marked(u, v, [x, y]), [cx, cy] = to([x, y]); S("circle", { cx, cy, r: m ? 9 : 3.5, class: m ? "lit" : "dim" }, under); }
       arrow(u, "first"), arrow(v, "second");
       grips.forEach((g) => g.draw());
       const D = Math.abs(X.det(u, v));
@@ -145,7 +145,7 @@ export const pieces = {
         if (k !== undefined || o) word(g, [cx, cy + 8], o ? "0" : k + 1, "tag tag--light");
         if (!o) press(g, `Point ${x}, ${y}${k === undefined ? "" : `, on line ${k + 1}`}`, () => { if (k === undefined) on.push([x, y]); else on.splice(k, 1); draw(); layer.children[x * p + y].focus({ preventScroll: true }); });
       }
-      const free = p * p - 1 - of.size;
+            const free = X.bare(p, on);
       say(says, `${on.length === 1 ? "$1$ line" : `$${on.length}$ lines`}. ${free ? `$${free}$ of the $${p * p}$ points ${free === 1 ? "lies" : "lie"} on none of them.` : "The board is covered."}`);
     };
     box.append(says, choice([2, 3, 5].map((q) => [q, `$p = ${q}$`]), p, (q) => ((p = q), (on = []), draw())), caption("Press a point again to take its line away."));

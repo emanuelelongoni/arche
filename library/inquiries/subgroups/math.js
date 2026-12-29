@@ -44,6 +44,8 @@ export const marked = (u, v, [x, y]) => {
 
 // ---- lines on the board with p times p points
 export const lineOf = (p, [x, y]) => [...Array(p).keys()].map((k) => [(k * x) % p, (k * y) % p]);
+// how many points lie on none of the lines; the origin is on every line, but on none if there is no line
+export const bare = (p, on) => p * p - new Set(on.flatMap((q) => lineOf(p, q).map(String))).size;
 
 // ---- sums on a clock
 export const sums = (n, A) => [...new Set(A.flatMap((a) => A.map((b) => (a + b) % n)))].sort((a, b) => a - b);

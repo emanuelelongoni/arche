@@ -43,7 +43,10 @@ test("the circle without a point is a line, and a double quotient lies in a disc
   await cut.getByRole("button", { name: "q itself" }).click();
   await expect(cut).toContainText("has no image");
   const disc = page.locator(".plate", { has: page.getByRole("slider", { name: "The quotient z" }) });
-  await expect(disc).toContainText("2β = γα");
+  await expect(disc).toContainText("If α and β lie in an ideal, so does 2β − γα, and it is smaller than α. Here it is not 0.");
+  await expect(disc).not.toContainText("2β = γα");
+  await disc.getByRole("button", { name: "farthest away" }).click();
+  await expect(disc).toContainText("Here it is 0: 2β = γα.");
   await disc.getByRole("button", { name: "in a disc" }).click();
   await expect(disc).toContainText("z lies in a disc.");
 });

@@ -116,14 +116,6 @@ The map may move the points of some region very little without fixing any of the
 
 ## Problems
 
-:::write pushed-outwards proof | An equation with a condition on the rim
-Let $g$ be a continuous map from the closed disc $D$ to the plane with $x \cdot g(x) \ge 0$ for every point $x$ of the rim. Here $x \cdot y$ is the scalar product. Show that $g(x) = 0$ for some $x$ in $D$.
-+++ hint
-Suppose that $g$ is never $0$. Then $f(x) = - \frac{g(x)}{|g(x)|}$ maps the disc to its rim.
-+++
-Suppose that $g(x) \ne 0$ for all $x$. Then $f(x) = - \frac{g(x)}{|g(x)|}$ is a continuous map from $D$ to $D$. By the theorem there is $x$ with $f(x) = x$. Since $|f(x)| = 1$, this $x$ is on the rim. Then $g(x) = -|g(x)| \, x$, so $x \cdot g(x) = -|g(x)| < 0$. This contradicts the condition.
-:::
-
 :::write not-moved-far proof | A map that moves little covers the middle
 Let $f$ be a continuous map from the closed unit disc $D$ to the plane, and let $|f(x) - x| \le r$ for all $x$ on the rim, with $0 \le r < 1$. Show that $f(D)$ contains every point $q$ with $|q| < 1 - r$. Show that nothing needs to be known about the inside.
 +++ hint

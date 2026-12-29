@@ -49,7 +49,7 @@ export const pieces = {
       S("rect", { x: 0, y: 0, width: 600, height: 600, class: "tiles__square" }, svg);
       const t = X.plan(p, q, other), K = 600 / p;
       if (t) for (const [x, y, w, h] of X.tiles(p, q, other)) if (w > 0 && q[0] > 0) S("rect", { x: x * K, y: y * K, width: w * K, height: h * K, class: w > h ? "tiles__lie" : "tiles__stand" }, svg);
-      if (t && q[0] < 0) for (let k = 0; k < p; k++) S("rect", { x: 0, y: k * K, width: 606, height: K, class: "tiles__long" }, svg);
+      if (t && t.r > 0 && q[0] < 0) for (let k = 0; k < p; k++) S("rect", { x: 0, y: k * K, width: 606, height: K, class: "tiles__long" }, svg);
       says.textContent = X.planWords(p, q, other);
     };
     const two = buttons([["Take the other root", () => ((other = !other), draw())]]);

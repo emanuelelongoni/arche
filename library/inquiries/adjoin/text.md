@@ -1,7 +1,7 @@
 title: The price of a root
 question: What does it cost to give a polynomial a root?
 design: adjoin
-needs: polynomials and division with remainder; complex numbers; dimension of a vector space; calculating with remainders modulo a prime; continuous functions and the derivative of a polynomial
+needs: polynomials and division with remainder; complex numbers; dimension of a vector space; calculating with remainders modulo a prime; continuous functions and nested intervals; the derivative of a polynomial; Fermat's theorem on powers modulo a prime (for one remark)
 colour: #0d5c8c
 form: chapters
 
@@ -329,7 +329,7 @@ So help is mutual, but not in the way in which one would say it first. "If $c$ c
 $$(x^2 + 3c^2)(x^2 + 3cx + 3c^2)(x^2 - 3cx + 3c^2) .$$
 Who would have looked for that? [For all fields](A:fld.adjoin.reciprocity) it is proved with one ring that is read in two ways.
 
-The equation $me = nd$ says more. Let $g$ be the greatest common divisor of $m$ and $n$. Then $e$ is a multiple of $\frac ng$. The degrees $e$ of all pieces add up to $n$. So *the common divisor $g$ is written as a sum, with one summand for each piece.* For $6$ and $3$ it is $3 = 1 + 1 + 1$. If $g = 1$, there is only one summand, and nothing falls apart. For $x^2 - 2$ and $x^2 - 3$ we have $2 = 2$, and for $x^2 - 2$ and $x^2 - 8$ we have $2 = 1 + 1$.
+The equation $me = nd$ says more. Let $t$ be the greatest common divisor of $m$ and $n$. Then $e$ is a multiple of $\frac nt$. The degrees $e$ of all pieces add up to $n$. So *the common divisor $t$ is written as a sum, with one summand for each piece.* For $6$ and $3$ it is $3 = 1 + 1 + 1$. If $t = 1$, there is only one summand, and nothing falls apart. For $x^2 - 2$ and $x^2 - 3$ we have $2 = 2$, and for $x^2 - 2$ and $x^2 - 8$ we have $2 = 1 + 1$.
 
 And because help is mutual, one may ask the easier of two questions.
 
@@ -507,7 +507,7 @@ Let $\bar f$ have the conjugate coefficients. The coefficients of $f\bar f$ do n
 
 Pierre-Simon Laplace gave a proof of this kind in 1795. In those days [it had a gap](https://en.wikipedia.org/wiki/Fundamental_theorem_of_algebra): it calculated with the roots of $f$ before anybody had shown that there are such things. With roots made to order nothing has to be found in advance. *One calculates with things that one has ordered, and at the end they turn out to be old acquaintances.*
 
-Could everything cost $3$ in some other world, or $10$? No. If over some field all roots of all polynomials together have a finite price, then it is $1$ or $2$, and in the second case one root of $x^2 + 1$ is all that one has to buy. Emil Artin and Otto Schreier proved this in 1927 ([a proof](https://users.ox.ac.uk/~kebl6646/ASThm.pdf)).
+Could everything cost $3$ in some other world, or $10$? No. If over some field all roots of all polynomials together have a finite price, then it is $1$ or $2$, and in the second case one root of $x^2 + 1$ is all that one has to buy. Emil Artin and Otto Schreier proved this in 1926 and 1927 ([a proof](https://kconrad.math.uconn.edu/blurbs/galoistheory/artinschreier.pdf)).
 
 :::read R:dev.ana.complex.fundamental-algebra.unseen-roots
 The same idea at a single equation, $x^4 + x + 1 = 0$: one finds the sum of two roots before one knows whether there are any, and then the roots themselves.
@@ -602,7 +602,7 @@ Everybody who goes round will bring home the same thing: all numbers with a pric
 $$\sqrt{10} + \sqrt{11} \quad\text{and}\quad \sqrt5 + \sqrt{18} .$$
 That they are different one knows at once, without any decimals: $\sqrt{10}$, $\sqrt{11}$, $\sqrt5$ and $3\sqrt2$ are independent. Which one is larger? One has to calculate: $6.4789\dots$ and $6.4787\dots$. For the first question equations are enough. For the second they are not.
 
-*Not whether a number can be drawn.* With ruler and compass one can draw square roots, so each number that one reaches has a price $2^k$. But the largest root of $x^4 - x - 1$ has the price $4$ and cannot be drawn. A cubic polynomial tells it, here $y^3 + 4y - 1$, which [has no rational root](R:dev.fld.reach.quartic-test.two-ladders). What counts is the price of all roots together, and with the same cubic one finds that [it is $24$](R:dev.fld.inverse-galois.resolvent.three-colours).
+*Not whether a number can be drawn.* With ruler and compass one can draw square roots, so each number that one reaches has a price $2^k$. But the largest root of $x^4 - x - 1$ has the price $4$ and cannot be drawn. [A cubic polynomial tells it](R:dev.fld.reach.quartic-test.two-ladders), here $y^3 + 4y - 1$. It has no rational root, for $1$ and $-1$ are none. What counts is the price of all roots together, and with the same cubic one finds that [it is $24$](R:dev.fld.inverse-galois.resolvent.three-colours).
 
 *Not much, if one cannot divide.* Modulo $8$ the equation $x^2 = 1$ has the four roots $1, 3, 5, 7$.
 
@@ -691,7 +691,7 @@ Two numbers $x, y \ne 0$ have the same cube exactly if $z = x/y$ satisfies $z^3 
 
 *If there is one, $\omega$*, then also $\omega^2 \ne \omega$, and always three numbers have the same cube. So a third of the numbers $1, \dots, p-1$ are cubes. Let $d$ be no cube. Then $x^3 - d$ has no root, and as its degree is $3$, it is irreducible. A root $a$ costs $3$. The cubes, $d$ times the cubes and $d^2$ times the cubes are three sets of equal size. The first two have nothing in common, and neither have the last two. If the first and the third had something in common, $d^2$ would be a cube, and with it $d = d^3/d^2$. So together they are all numbers. Each of them has a cube root now: $x$, $ax$ or $a^2x$. So the price is $3$, for all of them together. For $p = 7$ the cubes are $1$ and $6$.
 
-Whoever wants *all three* cube roots of each number needs $\omega$ too. In the second case it is there already. In the first case it costs $2$ more.
+Whoever wants *all three* cube roots of each number other than $0$ needs $\omega$ too. In the second case it is there already. In the first case it costs $2$.
 
 (One can say when which case happens. The numbers $1, \dots, p - 1$ fall into sets $\{x, \omega x, \omega^2x\}$ in the second case, so $3$ divides $p - 1$. And if $3$ divides $p - 1$, then there are at most $\frac{p-1}3$ roots of $x^{(p-1)/3} = 1$. So take some $y$ among $1, \dots, p - 1$ that is none. By Fermat's theorem $z = y^{(p-1)/3}$ has $z^3 = 1$ and $z \ne 1$.)
 :::
@@ -708,7 +708,7 @@ This does not contradict the round through all equations. There the buyer also h
 
 ## Still open
 
-One can decide whether two sums of square roots of whole numbers are equal, since the roots of different numbers without square factors are independent. To decide which one is *larger*, one needs enough decimals, and nobody knows whether always a moderate number of them suffices. If it does, there is a procedure whose time is bounded by a fixed power of the length of the input. Whether there is such a procedure at all, in this way or in another, is [a well-known open problem](https://arxiv.org/abs/2312.02057). Friedrich Eisenbrand, Matthieu Haeberle and Neta Singer gave a new bound for the smallest possible distance in 2023, but it does not settle the question.
+One can decide whether two sums of square roots of whole numbers are equal, since the roots of different numbers without square factors are independent. To decide which one is *larger*, one needs enough decimals. Nobody knows whether the number of decimals that one needs is always bounded by a fixed power of the length of the input. If it is, there is a procedure whose time is bounded in the same way. Whether there is such a procedure at all, in this way or in another, is [a well-known open problem](https://arxiv.org/abs/2312.02057). Friedrich Eisenbrand, Matthieu Haeberle and Neta Singer gave a new bound for the smallest possible distance in 2023, but it does not settle the question.
 
 :::answer 3
 **What does it cost to give a polynomial a root?** What is a price, what does one get for it, and when does one pay less than expected?

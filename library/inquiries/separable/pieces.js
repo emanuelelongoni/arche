@@ -118,11 +118,11 @@ export const pieces = {
         b.addEventListener("click", () => { asked.add((last = p)); keep(row, draw); });
         return b;
       }));
-      if (!last) return say(says, `$y' = ay$ with $a = ${e.name}$. Press a prime.`), steps.replaceChildren();
+      if (!last) return say(says, `$y' = ay$ with $a = ${e.name}$. Press a prime. The steps begin with 1.`), steps.replaceChildren(el("<p><b>0</b><span>1</span></p>"));
       const c = X.chain(e, last), h = X.trim(e.under.map((k) => X.mod(k, last))), base = h.length === 1 ? "" : X.written(h);
       say(says, `Modulo ${last}, after ${last} steps: ${X.solvable(e, last) ? "0. So there is a solution." : "not 0. So there is only the solution 0."}`);
       const show = c.length > 8 ? [0, 1, 2, 3, c.length - 2, c.length - 1] : range(c.length);
-      steps.replaceChildren(...show.map((k) => { const t = X.written(c[k]), long = c[k].filter((x) => x).length > 5; return el(`<p><b>${k}</b><span>${inline(long ? `a fraction whose numerator has the degree ${c[k].length - 1}` : `$${base && k && c[k].length ? `\\frac{${t}}{${/ /.test(base) ? `(${base})` : base}${k > 1 ? `^{${k}}` : ""}}` : t}$`)}</span></p>`); }));
+      steps.replaceChildren(...show.map((k) => { const t = X.written(c[k]), long = c[k].filter((x) => x).length > 5; return el(`<p><b>${k}</b><span>${inline(long ? `a fraction whose numerator has the degree ${c[k].length - 1}` : `$${base && k && c[k].length ? `\\frac{${t}}{${k > 1 && base !== "x" ? `(${base})` : base}${k > 1 ? `^{${k}}` : ""}}` : t}$`)}</span></p>`); }));
     };
     const load = (v) => ((e = v), (asked = new Set()), (last = undefined), draw());
     box.append(side(choice(X.equations.map((v) => [v, `$a = ${v.name}$`]), e, load), says, row, steps));
@@ -142,7 +142,7 @@ export const pieces = {
       });
       const seen = rows.map((r, i) => (r[k] ? i : -1)).filter((i) => i >= 0), missed = range(n).filter((i) => i >= k && !rows[i][k]);
       const list = (l) => (l.length > 7 ? `${l.slice(0, 7).join(", ")}, …` : l.join(", ")) || "none";
-      say(says, `$H_{${k}}$ sees $x^n$ for $n$ = ${list(seen)} It misses, from ${k} on: ${list(missed)}`.replace(/(\d|none) It/, "$1. It").replace(/(\d|none)$/, "$1."));
+      say(says, `Of the powers up to $x^{31}$, $H_{${k}}$ sees those with $n$ = ${list(seen)}. From ${k} on it misses ${missed.length ? list(missed) : "none of them"}.`.replaceAll("…. ", "… ").replace(/…\.$/, "…"));
     };
     const eye = slider("The eye $k$", 1, 27, 1, k, (v) => ((k = v), draw()));
     box.append(side(choice([2, 3, 5].map((q) => [q, `Modulo ${q}`]), p, (q) => ((p = q), draw())), eye, says));

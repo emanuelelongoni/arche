@@ -72,3 +72,7 @@ for (const p of [2, 3, 5]) X.pascal(40, p).forEach((r, n) => r.forEach((c, k) =>
   range(4).forEach((k) => assert(Math.abs(r.reduce((s, x, i) => s + x ** k * w[i], 0) - +(k === 3)) < 1e-9));
 }
 for (const p of [3, 5, 7]) { const f = range(p + 1).map((i) => (i === p ? 1 : i === 1 ? p - 1 : 0)); same(X.slope(f, p), [p - 1]), assert(range(p).every((x) => X.at(f, x, p) === 0)); }
+// the coordinates of 1/(1 + x) for p = 3, and cubes near squares where p ones are 0
+same(X.mul([1, 1], X.mul([1, 1], [1, 1], 3), 3), [1, 0, 0, 1]), same(X.mul([1, 1], [1, 1], 3), [1, 2, 1]);
+// a step with square 0 leaves the p-th power alone
+for (const p of [2, 3, 5]) for (const w of range(p)) { let u = [1, 0]; for (const _ of range(p)) u = [u[0] * 2, u[0] * w + u[1] * 2]; same([u[0] % p, u[1] % p], [2 ** p % p, 0]); }

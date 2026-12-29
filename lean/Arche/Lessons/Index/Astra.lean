@@ -1145,6 +1145,8 @@ import Arche.Lessons.Astra.GeoManifoldsLTopologyCategories1.DeRham
 import Arche.Lessons.Astra.GeoRiemannRochNMissingGeometry1.Euler
 import Arche.Lessons.Astra.GrpFusionSmallGapsAlgebra1.Transfer
 import Arche.Lessons.Astra.GrpSmallSimpleSmallGapsAlgebra1.Centralisers
+import Arche.Lessons.Astra.GrpSmallSimpleSmallGapsAlgebra2.Four
+import Arche.Lessons.Astra.GrpSmallSimpleSmallGapsAlgebra2.Involution
 import Arche.Lessons.Astra.IntervalsAreConnected.Intervals
 import Arche.Lessons.Astra.LevelsAboveTreatises.BestRows
 import Arche.Lessons.Astra.LevelsAboveTreatises.GroupsRows
@@ -1217,6 +1219,7 @@ import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Orders
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Series
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Solvable
 import Arche.Lessons.Astra.ModFirstSmallGapsAlgebra1.Trace
+import Arche.Lessons.Astra.ModFirstSmallGapsAlgebra2.Leavitt
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Characteristic
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Products
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Upper

@@ -3,8 +3,8 @@ kind: proof
 cluster: comb-corridors
 status: draft
 title: Look at the three edges that lead into the piece
-gist: Count how many of the three edges between the piece and the rest a path uses, and follow the walk while its end
-  is inside.
+gist: Count how many of the three edges between the piece and the rest a path uses, and follow the walk while its
+  end is inside.
 body: |-
   *The idea*
 
@@ -48,8 +48,8 @@ steps:
   output: Part (a) holds.
 - id: s2
   title: Doors far from the piece
-  output: A door of $G$ from $P$ to $Q$ over $wx$ with $x\ne k$, where neither end is $k$, becomes a door from $P'$ to
-    $Q'$.
+  output: A door of $G$ from $P$ to $Q$ over $wx$ with $x\ne k$, where neither end is $k$, becomes a door from $P'$
+    to $Q'$.
   after:
   - s1
 - id: s3
@@ -90,3 +90,9 @@ techniques:
     like a vertex.
   distance: 2
   span: whole
+lean:
+  path: lean/Arche/Lessons/Astra/CombCorridorsHardQuestions1/Insert.lean
+  declaration: Arche.Lessons.Astra.CombCorridorsHardQuestions1.Insert.certificate
+  scope: Both bijections by crossing replacement and the full weighted walk rule, including the first edge, uniqueness
+    at that length, the single vertex and the case v = k. Vertices are named by the outside set plus k or the piece.
+    The through walk uses a marker for the outside run between the other ports.

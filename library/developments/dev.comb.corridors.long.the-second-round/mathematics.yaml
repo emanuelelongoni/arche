@@ -5,16 +5,20 @@
     Let G be a finite simple graph with N >= 4 vertices, all of degree 3, and let uv be an edge. There are at most 2^(N-2) paths through all vertices of G
     whose first two vertices are u and v, in this order.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombCorridorsLongTheSecondRound1/Bound.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound1.Bound.certificate
+    scope: "A finite cubic simple graph on N vertices has at most 2^(N-2) Hamilton paths with the specified ordered first edge, and every room in the count visits all N vertices."
 - id: m2
   place: 'The section "How long is it?" and the tool "walk"'
   claim: >-
     In the graph of the cube, for every edge uv and in both directions, exactly four Hamilton cycles contain uv, and each walk through doors that begins in a room with one door
     ends after exactly two steps.
   lean:
-    scope: To be written.
-    status: open
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombCorridorsLongTheSecondRound1/Examples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombCorridorsLongTheSecondRound1.Examples.cube_certificate
+    scope: "For each oriented cube edge there are exactly four Hamilton cycles counted by undirected edge set. Every room with one door is a closing path and its forced walk stops at a different closing path after two doors."
 - id: m3
   place: 'The sections "How long is it?" and "Nets within nets", and the tool "walk"'
   claim: >-

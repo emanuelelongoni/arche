@@ -56,7 +56,7 @@ near(gap(r, evening(n)), gaps.reduce((a, b) => Math.max(a, b), 0), 2e-3);
   }
 });
 
-test("evenings: the largest gap is exact, and it is said whether it is reached", () => {
+test("evenings: the least upper bound of the gaps is exact, and it is said whether it is reached", () => {
   // A switch one minute after eight and evening 39: just before the jump the gap tends to 2/3, and there it is 1/3.
   const p = peak({ s: 1, t: 1 }, evening(39));
   near(p.v, 2 / 3, 1e-12);

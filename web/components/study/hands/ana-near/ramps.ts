@@ -9,7 +9,8 @@ export const light = ({ s, t }: Ramp, x: number) => (x <= s && s < t ? 0 : x >= 
 export const evening = (n: number): Ramp => ({ s: 0, t: 60 / (n + 1) });
 export const SWITCH: Ramp = { s: 0, t: 0 };
 
-/** The area between two ramps, in hours. Between neighbouring corners the gap is a straight line, which may cross 0. */
+/** The area between two ramps, in hours. Between neighbouring corners the difference is linear, and the gap is its absolute value. If the difference
+ * changes its sign, the piece is split there. */
 export function area(f: Ramp, g: Ramp): number {
   const at = [f.s, f.t, g.s, g.t].sort((x, y) => x - y);
   let sum = 0;
@@ -32,7 +33,7 @@ export interface Peak {
   v: number;
   /** The moment where the gap is `v`, or just before which it comes as close to `v` as one likes. */
   at: number;
-  /** The two heights there. */
+  /** The two heights at `at`, or their limits from the left if `v` is not reached. */
   heights: [number, number];
   reached: boolean;
 }
@@ -56,7 +57,8 @@ export function peak(f: Ramp, g: Ramp): Peak {
 export const gap = (f: Ramp, g: Ramp) => peak(f, g).v;
 /**
  * What the area and the largest gap tend to, from a ramp to later and later evenings. For s < t this is the claim m11 of the reading.
- * For a switch at the moment a: the evenings tend to SWITCH for the area, so the areas tend to |a| minutes. If a <= 0, the switch is
+ * For a switch at the moment a: the area from the evening n to SWITCH is a triangle, 1/(2(n+1)) hours, and this goes to 0. By the
+ * triangle inequality the areas to any curve tend to its area to SWITCH, and for the switch at a this is |a| minutes. If a <= 0, the switch is
  * bright at a and every evening is dark there, so the gap is 1. If a > 0, the late evenings are bright before a and the switch is not
  * yet, so the gap is 1 again.
  */

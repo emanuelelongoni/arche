@@ -37,7 +37,7 @@ piles:
       declaration: Arche.Drills.Items.NowhereToMeet.which_are_complete
       scope: 'With the usual distance the whole numbers (with or without the negative ones) and the set of 1, 1/2, 1/3,
         … and 0 are complete, and the positive numbers and the irrational numbers are not. The reasons of the explanation
-        are proved too: Cauchy sequences of whole numbers stand still, a limit other than 0 in the third set is equal to
+        are proved too: Cauchy sequences of whole numbers stand still from some place on, a limit other than 0 in the third set is equal to
         all terms from some place on, and the two sequences named converge to 0.'
   - id: dev.ana.near.nested.nowhere-to-meet/powers-and-area
     marks: {purpose: for-the-given-distance, capability: explain, about: [ana.near.eg-missing-function, top.baire.complete],
@@ -50,7 +50,7 @@ piles:
     answer: true
     explanation: The area under $x^n$ is $\tfrac1{n + 1}$, and it goes to $0$. So they converge to the curve that is $0$
       everywhere. The area does not notice a single point. At each single $x$ the values converge to $0$ for $x < 1$ and to $1$ for $x = 1$.
-      This limit jumps at $x = 1$, so for the values at each point there is no continuous limit. But if one changes it at this one point, it is $0$
+      This limit is not continuous at $x = 1$, so for the values at each point there is no continuous limit. But if one changes it at this one point, it is $0$
       everywhere, and for the area it is not the values at each $x$ that must converge.
     lean:
       status: certified
@@ -63,7 +63,7 @@ piles:
   title: Inside the fences
   show: 1
   place: after "left out by some fence"
-  note: '*Look for the culprit.* Each set lies in the one before, none is empty, all are closed, their sizes go to zero,
+  note: '*Look for the culprit.* Each set lies in the one before, none is empty, all are closed, their diameters go to $0$,
     and the space is complete. When a common point is missing, which of these has failed?'
   items:
   - id: dev.ana.near.nested.nowhere-to-meet/who-is-inside
@@ -85,9 +85,8 @@ piles:
     answer:
     - 0
     - 3
-    explanation: 'In the first case it is $0$, and in the last each $x$ from $0$ to $1$, although these sets do not shrink
-      to size zero. A point in all of the second sets would satisfy $0 \le x \le \tfrac1n$ for every $n$, so it would be $0$, and $0$ is not in them. These sets
-      are not closed on the line. For the third only $\sqrt2$ would do, and it is not a fraction. These sets are closed among the fractions and shrink, but the space is not complete.'
+    explanation: 'In the first case it is $0$, and in the last each $x$ from $0$ to $1$, although the diameters do not go to $0$. A point in all the second sets would satisfy $0 \le x \le \tfrac1n$ for every $n$, so it would be $0$, and $0$ is not in them. These sets
+      are not closed on the line. For the third only $\sqrt2$ would do, and it is not a fraction. These sets are not empty, they are closed among the fractions, since the condition passes to limits, and their diameters are at most $\tfrac2n$. But the space is not complete.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/NowhereToMeet.lean
@@ -131,7 +130,7 @@ piles:
       load: 2, belief: 'If the steps go to zero, the walk converges.'}
     form: choice
     many: true
-    question: In a complete normed space with more than one point somebody takes steps $v_1, v_2, v_3, \dots$ You know only
+    question: In a complete normed space over the real numbers, with more than one point, somebody takes steps $v_1, v_2, v_3, \dots$ You know only
       their lengths. In which cases can you be sure that the walk converges?
     options:
     - $\|v_n\| = \frac1{2^{n - 1}}$
@@ -202,7 +201,7 @@ piles:
   title: Distance from a wall
   show: 1
   place: after "show what can happen"
-  note: '*What controls a coordinate?* Not the length of its basis vector, but how far this vector is from the wall that
+  note: '*What controls a coordinate?* The length of its basis vector alone does not tell it. What counts is how far this vector is from the wall that
     the others span.'
   items:
   - id: dev.ana.near.nested.nowhere-to-meet/how-large-a-coordinate
@@ -219,8 +218,7 @@ piles:
     - 2
     explanation: The distance of $b_2$ from the line through $0$ and $b_1$ is $4$, and $t_1b_1 + t_2b_2$ is $|t_2|$ times
       as far. The line contains $0$, so $4|t_2| \le 8$. The line through $0$ and $b_2$ consists of the points with $4x =
-      3y$, and the distance of $b_1$ from it is $\tfrac45$. So $\tfrac45|t_1| \le 8$. Each value is reached, by
-      two different vectors. $(0, 8)$ stands at a right angle to $b_1$ and has $|t_2| = 2$, and $(\tfrac{32}5, -\tfrac{24}5)$ stands at a right
+      3y$, and the distance of $b_1$ from it is $\tfrac45$. So $\tfrac45|t_1| \le 8$. Both values are reached, but not by the same vector. $(0, 8)$ stands at a right angle to $b_1$ and has $|t_2| = 2$, and $(\tfrac{32}5, -\tfrac{24}5)$ stands at a right
       angle to $b_2$ and has $|t_1| = 10$.
     lean:
       status: certified
@@ -257,7 +255,7 @@ piles:
     - 3
     explanation: 'Measuring $|x^3 - y^3|$ means to measure on the image under $x \mapsto x^3$. This is again the whole line,
       for every number is a cube, and the line is complete. The image under $x \mapsto 2^x$ consists of the positive numbers:
-      $-1, -2, -3, \dots$ settles, and nothing is at $0$. For the third distance less than $\varepsilon$ means less than $\tfrac\varepsilon5$ in the usual sense.
+      the images of $-1, -2, -3, \dots$ go to $0$, so this sequence settles, but $0$ is not an image. For the third distance less than $\varepsilon$ means less than $\tfrac\varepsilon5$ in the usual sense.
       For the last one it means the same as usual if $\varepsilon \le 1$. So for both the same sequences settle as in the usual sense,
       and they have the same limits.'
     lean:

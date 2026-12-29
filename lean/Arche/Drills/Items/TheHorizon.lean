@@ -204,7 +204,8 @@ theorem down_values : down 0 = 1 ∧ down 1 = 1.4 ∧ down 2 = 1.41 ∧ down 3 =
   · rw [key 3 1414 (by norm_num; linarith) (by norm_num; linarith)]; norm_num
   · rw [key 5 141421 (by norm_num; linarith) (by norm_num; linarith)]; norm_num
 
-/-- `√2 · 10ⁿ` is never a whole number, so rounding up gives one more than rounding down. -/
+/-- `√2 · 10ⁿ` is never a whole number, so rounding it up gives one more than rounding it down, and the two
+decimals differ by `1/10ⁿ`. -/
 theorem up_sub_down (n : ℕ) : up n - down n = 1 / 10 ^ n := by
   have irr : Irrational (√2 * 10 ^ n) := by
     have := irrational_sqrt_two.mul_natCast (m := 10 ^ n) (by positivity)
@@ -315,8 +316,8 @@ def Possible.{u} (v : ℝ) : Prop :=
     Tendsto (fun n => dist (x n) a) atTop (𝓝 3) ∧ Tendsto (fun n => dist (x n) b) atTop (𝓝 5) ∧
     dist a b = v
 
-/-- Drill `dev.ana.near.completion.the-horizon/from-the-limit`. In every metric space `d(a, b)` lies between
-`2` and `8`. So `1` (option 0) and `9` (option 3) are impossible, and `2` (option 1) and `8` (option 2) are
+/-- Drill `dev.ana.near.completion.the-horizon/from-the-limit`. In every metric space with such a sequence `d(a, b)` lies
+between `2` and `8`. So `1` (option 0) and `9` (option 3) are impossible, and `2` (option 1) and `8` (option 2) are
 possible: on the line take a sequence that goes to `0`, `a = 3`, and `b = 5` or `b = -5`. In every
 completion the sequence has a limit, with the distance `3` from `a` and `5` from `b`. -/
 theorem from_the_limit.{u} :

@@ -77,7 +77,7 @@ def steps (y : ℕ → V) : ℕ → V
   | 0 => y 0
   | k + 1 => y (k + 1) - y k
 
-/-- Step 3. The partial sums of the steps are the members of the sequence. -/
+/-- Step 3. The sum of the first `k + 1` entries of `steps y`, of which the first is `y 0`, is `y k`. -/
 theorem sum_steps (y : ℕ → V) (k : ℕ) : ∑ i ∈ range (k + 1), steps y i = y k := by
   induction k with
   | zero => simp [steps]

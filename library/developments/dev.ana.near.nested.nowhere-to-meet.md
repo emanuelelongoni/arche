@@ -27,14 +27,14 @@ What does the curve of that evening look like? And could you turn a dimmer like 
 
 It is an evening with a *switch*: dark before eight, and bright [from then on][^at-eight]. But a dimmer has no switch. Its curves are *continuous*, and the curve of a switch is not. Among the curves that a dimmer can draw, the evenings come closer and closer to each other, and there is nothing where they should meet.
 
-[^at-eight]: And at eight itself? Each evening is still dark at this moment. But the area does not notice a single moment, so for the area it makes no difference what we say. If one allows curves with jumps, one has to count two curves as equal if they enclose no area.
+[^at-eight]: And at eight itself? Each evening is still dark at this moment. But the area does not notice a single moment, so for the area it makes no difference what we say. (Between the $n$th evening and the switch lies a triangle with the area $\tfrac1{2(n + 1)}$ of an hour. This goes to $0$.) If one allows curves with jumps, one has to count two curves as equal if they enclose no area.
 
 Let us be careful, for perhaps some other continuous curve would do, one that we have not thought of. Suppose that the evenings converge to a continuous curve $f$. Before eight they are all dark, so the area between them and $f$ is at least the area under $|f|$ before eight. This area does not depend on the evening, and the whole area between the evenings and $f$ goes to $0$. So it is $0$. A continuous curve that encloses no area with the axis for half an hour lies on it all this time, so $f = 0$ before eight, and also *at* eight.
 
 :::pause
 And after eight? Finish the argument.
 +++
-Take a moment a little after eight, say $a$, and look at the time from $a$ to half past eight. From some evening on, the lamp is fully bright all this time. So the area between $f$ and the height $1$ there is $0$, and $f = 1$ from $a$ to half past eight. This holds for every $a$ after eight, as close to eight as we like. So $f$ is $0$ at eight and $1$ immediately afterwards. It jumps, and it is not continuous.
+Take a moment a little after eight, but before half past eight, say $a$, and look at the time from $a$ to half past eight. From some evening on, the lamp is fully bright all this time. So the area between $f$ and the height $1$ there is $0$, and $f = 1$ from $a$ to half past eight. This holds for every such $a$, as close to eight as we like. So $f$ is $0$ at eight and $1$ at every later moment. It jumps, and it is not continuous.
 :::
 
 ::live ana-near/evening
@@ -72,7 +72,7 @@ But [the real line is complete](/read/dev.ana.line.equivalent-forms.six-promises
 How do you lead somebody to a point that you cannot name? There are at least three ways.
 
 - *Footprints.* You give them points, one after the other, and from some place on all of them are as close to each other as you like.
-- *Fences.* You say: it is inside this fence. And inside this one, which lies in the first. And so on, and the fences become as small as you like.
+- *Fences.* You say: it is inside this fence. And inside this one, which lies in the first. And so on, and the fences become as small as you like. (The fence itself belongs to what it encloses.)
 - *Steps.* You say: from here go so far in this direction, then so far in that one, and so on. All the steps together have a finite length.
 
 For each of them one can ask whether there is always something at the place. We shall see that the three tests ask the same of a space. (For the third we take a space of vectors, where steps can be added.)
@@ -174,7 +174,7 @@ What must we know about the floor, so that this is impossible? And how can we kn
 We must know that the floor is *closed*. Then there is a ball around $b_3$ that does not meet the floor, and $\delta$ is at least its radius. And the floor is closed if it is *complete*. It has one basis vector less than the room. So we can go up from dimension to dimension: first show that a line is complete, then a plane, then a room.
 :::
 
-And here is the way up. Suppose that all spaces with $n - 1$ basis vectors are complete, for every norm. In a space with $n$ basis vectors each $b_i$ has a wall opposite to it, spanned by the others. The wall is complete, so it is closed. So $b_i$ has a distance $\delta_i > 0$ from it, and $|t_i| \le \tfrac1{\delta_i}\|v\|$ for all $v = t_1b_1 + \cdots + t_nb_n$. Add these $n$ inequalities. This gives the inequality above, with $\tfrac1c = \tfrac1{\delta_1} + \cdots + \tfrac1{\delta_n}$. If vectors settle, use it for the differences of late ones: each of the coordinates settles too. These are numbers, so they converge. And if the coordinates of a vector are small, so is the vector, for $\|v\| \le |t_1|\,\|b_1\| + \cdots + |t_n|\,\|b_n\|$. Use this for the difference to the vector whose coordinates are the limits. So the vectors converge too, and the space with $n$ basis vectors is complete. (The beginning is the space with no basis vector. It has one point.)
+And here is the way up. Suppose that all spaces with $n - 1$ basis vectors are complete, for every norm. In a space with $n \ge 1$ basis vectors each $b_i$ has a wall opposite to it, spanned by the others. The wall is complete, so it is closed. So $b_i$ has a distance $\delta_i > 0$ from it, and $|t_i| \le \tfrac1{\delta_i}\|v\|$ for all $v = t_1b_1 + \cdots + t_nb_n$. Add these $n$ inequalities. This gives the inequality above, with $\tfrac1c = \tfrac1{\delta_1} + \cdots + \tfrac1{\delta_n}$. If vectors settle, use it for the differences of late ones: each of the coordinates settles too. These are numbers, so they converge. And if the coordinates of a vector are small, so is the vector, for $\|v\| \le |t_1|\,\|b_1\| + \cdots + |t_n|\,\|b_n\|$. Use this for the difference to the vector whose coordinates are the limits. So the vectors converge too, and the space with $n$ basis vectors is complete. (The beginning is the space with no basis vector. It has one point.)
 
 :::atom ana.near.finite-dimension | In finite dimension nothing is missing
 Let $V$ be a real vector space with a finite basis and a norm. Then $V$ is complete. And a sequence in $V$ converges exactly if each of its coordinates converges.
@@ -184,11 +184,11 @@ Let $V$ be a real vector space with a finite basis and a norm. Then $V$ is compl
 
 Both proofs carry the same roof on the same pillar, the inequality. But they stand on different ground. The first needs that every bounded sequence of numbers has a convergent subsequence, that is, that bounded numbers pile up. The second needs only that numbers which settle converge. For the real numbers [both are true][^both]. There are [other systems of numbers][^cp] with a size, for which the first fails and the second holds, and there only the second proof works.
 
-[^cp]: One of them begins with [another size of fractions](/atom/nt.padic.absolute-value), the one for $p = 2$. There $\tfrac{4^n}3$ has the size $\tfrac1{4^n}$, as for the halving distance. Add what is missing, then all roots of polynomials, to which the size can be extended, and then again what is missing. We only mention this. In the result there are numbers $z \ne 1$ with $z^3 = 1$, with $z^9 = 1$, with $z^{27} = 1$ and so on. Infinitely many of them have the size $1$ and the distance $1$ from each other. So no subsequence settles, and they do not pile up.
+[^cp]: One of them begins with [another size of fractions](/atom/nt.padic.absolute-value), the one for $p = 2$. There $\tfrac{4^n}3$ has the size $\tfrac1{4^n}$, as for the halving distance. Add what is missing, then all roots of polynomials, to which the size can be extended, and then again what is missing. We only mention this. In the result there is for each $k \ge 1$ a number $z_k$ for which $3^k$ is the first power that gives $1$. All these $z_k$ have the size $1$, and any two of them have the distance $1$ from each other. (For let $a \ne 1$ be the quotient of two of them. It has the size $1$, and $a^q = 1$ for a power $q$ of $3$. Then $1 + a + \cdots + a^{q - 1} = 0$, so $-q$ is the sum of all $a^i - 1$. Each of these is a multiple of $a - 1$ and has at most the size of $a - 1$, and a sum is never larger than its largest term. But $q$ is odd and has the size $1$.) So no subsequence settles, and they do not pile up.
 
 [^both]: In an ordered field without infinitely large numbers, with the usual absolute value, each follows from the other. They are two of [the six promises](/read/dev.ana.line.equivalent-forms.six-promises).
 
-With infinitely many basis vectors the way up never comes to an end. The continuous functions on an hour, with all real values and with the area under $|f|$ as the length of $f$, show what can happen.
+With infinitely many basis vectors the way up never comes to an end. The continuous functions on an hour, with real numbers as values and with the area under $|f|$ as the length of $f$, show what can happen. There the evenings settle without a limit. So this space has no finite basis.
 
 ::drills walls
 
@@ -200,7 +200,7 @@ Completeness speaks of limits. So one may think: if two distances agree about al
 Let $d$ and $d'$ be two distances on a set $X$ for which the same sequences converge to the same points. If $X$ is complete for $d$, then $X$ is complete for $d'$.
 :::
 
-[Draw the whole line on a finite strip][^squeeze]: put the number $x$ at the place $h(x) = \frac x{1 + |x|}$, between $-1$ and $1$. The number $1$ stands at $\tfrac12$, the number $9$ at $\tfrac9{10}$, the number $-99$ at $-\tfrac{99}{100}$. Now measure on the strip: let $d'(x, y) = |h(x) - h(y)|$.
+[Draw the whole line on a finite strip][^squeeze]: put the number $x$ at the place $h(x) = \frac x{1 + |x|}$, between $-1$ and $1$. The number $1$ stands at $\tfrac12$, the number $9$ at $\tfrac9{10}$, the number $-99$ at $-\tfrac{99}{100}$. Larger numbers stand farther to the right, for $h$ is strictly increasing. So different numbers have different places, and we can measure on the strip: let $d'(x, y) = |h(x) - h(y)|$.
 
 [^squeeze]: ![squeeze]
   The whole line on a strip, with the numbers $0$, $\pm1$, $\pm2$ and so on. Both ends of the strip are empty.
@@ -210,7 +210,7 @@ Which sequences converge for $d'$ and not for the usual distance? Which settle f
 +++
 None converges for one and not for the other. The map $h$ and the way back, $u \mapsto \frac u{1 - |u|}$, are both continuous, so $x_n \to x$ holds exactly if $h(x_n) \to h(x)$.
 
-But $1, 2, 3, \dots$ settles for $d'$. On the strip these numbers crowd at the right end, and no number stands there. The new ones are exactly the sequences that run off to one end, beyond every number. For if $x_1, x_2, \dots$ settles for $d'$, then the numbers $h(x_n)$ have a limit $u$ on the line, from $-1$ to $1$. If $u$ lies strictly between, the way back shows that the $x_n$ converge as usual. If $u = 1$, then for each number $M$ we have $h(x_n) > h(M)$ from some place on, and so $x_n > M$. It is the same at the other end. (The sequence $-1, 2, -3, 4, \dots$ leaves every bounded part of the line, but it does not settle for $d'$.)
+But $1, 2, 3, \dots$ settles for $d'$. On the strip these numbers crowd at the right end, and no number stands there. The new ones are exactly the sequences that run off to one end, beyond every number. If a sequence does this, the numbers $h(x_n)$ go to $1$ or to $-1$, so it settles for $d'$. But it has no bound, so it does not settle as usual. Conversely, if $x_1, x_2, \dots$ settles for $d'$, then the numbers $h(x_n)$ have a limit $u$ on the line, from $-1$ to $1$. If $u$ lies strictly between, the way back shows that the $x_n$ converge as usual. If $u = 1$, then for each number $M$ we have $h(x_n) > h(M)$ from some place on, and so $x_n > M$. It is the same at the other end. (The sequence $-1, 2, -3, 4, \dots$ leaves every bounded part of the line, but it does not settle for $d'$.)
 :::
 
 So the limits do not tell which sequences *ought* to have a limit. The distance tells it. A space is complete or not *for a distance*.
@@ -222,7 +222,7 @@ And the evenings? They settle if you measure the area. If you measure the *large
 ::live ana-near/evening show=gap
 
 :::recall guess
-Is the curve that you guessed a limit of the evenings if one measures the largest gap? And if one measures the area and may use curves with jumps?
+Is the curve that you guessed a limit of the evenings if one measures the largest gap (or the least upper bound of the gaps, if none is the largest)? And if one measures the area and may use curves with jumps?
 :::
 
 With completeness one can *make* something by approximation, without having it beforehand: whatever settles has a limit. In a complete space with at least one point, a map of the space into itself that shortens all distances at least by one common factor below $1$ [leads to its fixed point](/read/dev.ana.contract.banach.repeating-a-step) in this way, from wherever one begins, and many laws of change [lead to their solution](/read/dev.ana.contract.picard.one-future).
@@ -242,7 +242,7 @@ For each $N$ all $x_n$ with $n \ge N$ are in $A_N$. Since $A_N$ is *closed*, $p$
 
 If $q$ is also in all $A_n$, then $d(p, q)$ is at most the diameter of each $A_n$. These go to $0$, so $d(p, q) = 0$ and $p = q$.
 
-Now the examples. Without *complete*: among the fractions, those with $|x - \sqrt2| \le \tfrac1n$. The others are on the real line. Without *inside each other*: $A_n = \{n\}$. The diameters are $0$. Without *closed*: the $x$ with $0 < x < \tfrac1n$. Their limit $0$ is missing, and each $x > 0$ is left out by some $A_n$. Without *not empty*: all $A_n$ empty. The empty set is closed and has the diameter $0$. Without *diameters go to $0$*: the $x$ with $x \ge n$. The diameters are infinite, and each number is left out by some $A_n$. For the fractions, a common point $x$ would have $|x - \sqrt2| \le \tfrac1n$ for all $n$, so it would be $\sqrt2$. None of these sets is empty, since there are fractions as close to $\sqrt2$ as we like.
+Now the examples. Without *complete*: among the fractions, those with $|x - \sqrt2| \le \tfrac1n$. The others are on the real line. Without *inside each other*: $A_n = \{n\}$. The diameters are $0$. Without *closed*: the $x$ with $0 < x < \tfrac1n$. Sequences in them can go to $0$, and $0$ is in none of them. And each $x > 0$ is left out by some $A_n$. Without *not empty*: all $A_n$ empty. The empty set is closed and has the diameter $0$. Without *diameters go to $0$*: the $x$ with $x \ge n$. The diameters are infinite, and each number is left out by some $A_n$. The sets of fractions are closed among the fractions, because the condition $|x - \sqrt2| \le \tfrac1n$ passes to limits, and their diameters are at most $\tfrac2n$. A common point $x$ would have $|x - \sqrt2| \le \tfrac1n$ for all $n$, so it would be $\sqrt2$. None of these sets is empty, since there are fractions as close to $\sqrt2$ as we like.
 :::
 
 ## What to take with you
@@ -254,7 +254,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Footprints, fences, steps: three ways to point at a place. If one of them always finds something, so do the others (we have seen it for steps in a space of vectors).
 - To see that a space is complete, look at sequences that hurry. In a Cauchy sequence one can always skip until it does.
 - Complete is what a space is by itself. Closed is how it lies in another one.
-- The size of a coordinate says how far one is from a wall. It is under control because the wall is closed. And the wall is closed because it is complete.
+- The size of a coordinate says how far one is from a wall. It is under control because the wall is closed. And the wall is closed because it is complete, as every space over the real numbers with a finite basis.
 - Always say for which distance.
 :::
 
@@ -263,7 +263,7 @@ What if something is missing? Can one add it, as the switch to the dimmers, and 
 ## Problems
 
 :::write height proof | Measured by the largest gap
-Let the distance of two continuous functions $f$ and $g$ with real values, for $0 \le x \le 1$, be the largest value of $|f(x) - g(x)|$. (There is one, because this is a continuous function on an interval with both its ends.) Show that this space is complete.
+Let the distance of two continuous functions $f$ and $g$ with real values, for $0 \le x \le 1$, be the largest value of $|f(x) - g(x)|$. (There is one, because this is a continuous function on an interval with both its ends. And this is a distance: the triangle inequality holds at each single $x$, and so for the largest values.) Show that this space is complete.
 +++ hint
 First find the limit at each single $x$.
 +++ hint
@@ -277,7 +277,7 @@ Is $f$ continuous at $p$? Since $f_N$ is, $|f_N(x) - f_N(p)| < \varepsilon$ for 
 
 $$\begin{aligned}|f(x) - f(p)| \le{}& |f(x) - f_N(x)| + |f_N(x) - f_N(p)| \\ &+ |f_N(p) - f(p)| < 3\varepsilon .\end{aligned}$$
 
-So $f$ is a point of the space, and the distance of $f_n$ from $f$ is at most $\varepsilon$ for $n \ge N$. ([The step for the continuity, told for itself](/atom/ana.exchange.continuous).)
+So $f$ is a point of the space, and the distance of $f_n$ from $f$ is at most $\varepsilon$ for $n \ge N$. Since $\varepsilon$ and $3\varepsilon$ can be made as small as one likes, this is all we need. ([The step for the continuity, told for itself](/atom/ana.exchange.continuous).)
 :::
 
 :::write balls proof | Balls that do not shrink

@@ -8,7 +8,7 @@ const FIRST = 6;
 /** The first lamps are the reader's, the others follow a rule. */
 const own = kept<{ first: number[]; rule: number }>({ first: [1, 0, 1, 0, 1, 0], rule: 1 });
 const [W, H] = [960, 330];
-/** The foot of lamp n: 1/n below the horizon, and as much nearer to the point where the road ends. */
+/** The foot of lamp n. Its offsets from the point where the road ends, down and to the side, are 1/n of those of the first lamp. */
 const HOR = 84;
 const foot = (n: number) => [836 - 760 / n, HOR + 216 / n] as const;
 const COUNT = 60;
@@ -22,22 +22,22 @@ function Say({ rule, first }: { rule: number; first: number[] }) {
       <>
         <p className="big">The horizon must be {r.limit ? "bright" : "dark"}.</p>
         <p>
-          {r.f(7) === r.limit ? `All lamps from the seventh on are ${r.limit ? "bright" : "dark"}.` : "The light of the lamps tends to 0."} With this value the function is continuous at every lamp and at the horizon.{early}
+          {r.f(7) === r.limit ? `All lamps from the seventh on are ${r.limit ? "bright" : "dark"}.` : "From the seventh on, lamp n has the light 1/n. This tends to 0."} With this value the function is continuous at every lamp and at the horizon.{early}
         </p>
       </>
     );
   const why = [
     "",
     <>Lamp <i>n</i> and lamp <i>n</i> + 1 come as close to each other as you like, and from the seventh lamp on one is bright and the other dark. So for ε = 1 no δ serves for all lamps.</>,
-    "From the seventh lamp on only every tenth is bright. But however near the horizon you look, there is a bright one, and right beside it a dark one.",
+    "From the seventh lamp on, just the lamps 10, 20, 30 and so on are bright. But however near the horizon you look, there is a bright one, and right beside it a dark one.",
     "",
-    <>The difference between neighbours goes to 0. But lamp <i>n</i> and lamp 2<i>n</i> come as close to each other as you like too, and when <i>n</i> is 8, 16, 32 or a later power of 2, one of them is bright and the other dark.</>,
+    <>From the seventh on, lamp <i>n</i> has the light (1 + cos(π log<sub>2</sub> <i>n</i>))/2. The difference between neighbours is at most π log<sub>2</sub>(1 + 1/<i>n</i>)/2, and this goes to 0. But lamp <i>n</i> and lamp 2<i>n</i> come as close to each other as you like too, and when <i>n</i> is 8, 16, 32 or a later power of 2, one of them is bright and the other dark.</>,
   ][rule];
   return (
     <>
       <p className="big">Nothing fits the horizon.</p>
       <p>
-        {why}
+        {why} The values 0 and 1 both occur as near to the horizon as you like, so the light has no limit there.
         {early}
       </p>
     </>
@@ -63,7 +63,7 @@ export default function Horizon() {
           const lamp = (
             <>
               <path className="post" d={`M${x} ${y}V${y - tall}`} style={{ strokeWidth: Math.max(0.6, 5 / n) }} />
-              <circle className="bulb" cx={x} cy={y - tall} r={wide} style={{ "--light": `${Math.round(v * 100)}%` } as React.CSSProperties} />
+              <circle className="bulb" cx={x} cy={y - tall} r={wide} style={{ "--light": `${Math.round(v * 1e4) / 100}%` } as React.CSSProperties} />
             </>
           );
           if (n > FIRST) return <g key={n}>{lamp}</g>;

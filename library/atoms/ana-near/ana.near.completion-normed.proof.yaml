@@ -3,7 +3,7 @@ kind: proof
 cluster: ana-near
 status: draft
 title: Equations on a dense set
-gist: The equations and the triangle inequality hold on a dense set and pass to the limit. That only zero has length zero comes from the distance.
+gist: The equations and the triangle inequality hold on a dense set. Both sides are continuous, so they pass to the limit. That only zero has length zero comes from the distance.
 body: |-
   *The idea*
 
@@ -27,7 +27,7 @@ references: []
 proves: ana.near.completion-normed
 techniques:
 - atom: tech.approach-and-take-the-limit
-  citation: New points $y,z$ are limits of old vectors $v_n,w_n$, and $y+z$ is the limit of $v_n+w_n$. The equations and weak inequalities hold for the old vectors, and by continuity they hold for the limits.
+  citation: New points $y,z$ are limits of $i(v_n),i(w_n)$ for old vectors $v_n,w_n$, and $y+z$ is the limit of $i(v_n+w_n)$. The equations and weak inequalities hold for the old vectors, and by continuity they hold for the limits.
   distance: 2
   span:
   - s1
@@ -42,7 +42,7 @@ techniques:
 requires:
 - atom: top.compact.extension
   capability: apply
-  reason: Extend addition and scaling from a dense subset.
+  reason: Extend addition, and scaling by a fixed number, from a dense subset.
 - atom: ana.near.limits
   capability: apply
   reason: Limits are unique, and distances pass to the limit.

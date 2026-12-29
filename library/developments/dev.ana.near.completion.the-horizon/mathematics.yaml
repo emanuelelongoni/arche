@@ -2,14 +2,14 @@
 - id: m1
   place: 'The opening: lamps on a drawing'
   claim: >
-    An eye at the height 1 above a plane ground looks at an upright pane at the distance 1, perpendicular to the direction straight ahead. The point of the ground at the
-    distance n (n >= 1) straight ahead appears on the pane at the depth 1/n below the height of the eye (the point of the
+    An eye at the height 1 above a plane ground looks at an upright pane at the distance 1, perpendicular to the direction straight ahead. The point of the ground that is n ahead (n >= 1),
+    measured along the ground from the point below the eye, appears on the pane at the depth 1/n below the height of the eye (the point of the
     pane on the segment from the eye to it).
   lean:
     path: lean/Arche/Developments/TheHorizon/Claim1.lean
     declaration: Arche.Developments.TheHorizon.Claim1.certificate
     scope: 'The claim, in coordinates in space: the segment from the eye to the point of the ground meets the pane in one
-      point, and that point is 1/n below the height of the eye. Proved for every real distance s >= 1, and also when the point of the ground lies a to the right of the line straight ahead, so that s is only its forward coordinate, as for the lamps of the text. For two such points the distance on the pane is
+      point, and that point is 1/n below the height of the eye. Proved for every real distance s >= 1, and also when the point of the ground lies a to the right of the line straight ahead (to the left for a < 0), so that s is only its forward coordinate, as for the lamps of the text. For two such points the distance on the pane is
       sqrt(a^2+1) |1/s - 1/t|, so it is |1/s - 1/t| for a = 0. That the horizon is drawn at the height of the eye is not
       part of the statement.'
     status: certified
@@ -45,7 +45,7 @@
   lean:
     path: lean/Arche/Developments/TheHorizon/Claim3.lean
     declaration: Arche.Developments.TheHorizon.Claim3.certificate
-    scope: All parts of the claim. In the tool of m10 the odd lamps are bright; exchange 0 and 1. The larger space {0, 1, 1/2, ...} has the distance of the real line. It is also proved
+    scope: All parts of the claim. In the tool of m10, with the lamps bright and dark in turn, the odd lamps from the seventh on are bright and the even ones dark; exchange 0 and 1. The first six are free there, and they change no limit. The larger space {0, 1, 1/2, ...} has the distance of the real line. It is also proved
       that the gap 1/n - 1/(n+1) is positive.
     status: certified
     axioms:

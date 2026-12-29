@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Choose, Grip, Scrub, kept } from "../kit";
-import { about, clamp, some } from "../numbers";
+import { about, clamp, gcd, some } from "../numbers";
 import { area, evening, lastArea, lastGap, light, peak, type Ramp } from "./ramps";
 import "./near.css";
 
@@ -33,12 +33,15 @@ export default function Evening({ show = "area" }: { show?: "area" | "gap" }) {
   const rest = show === "area" ? lastArea(r) : lastGap(r);
   const worst = peak(r, e);
   const now = show === "area" ? area(r, e) : worst.v;
+  // Not reached is only the gap just before a switch at t > 0 with t (n+1) <= 60. There the evening has the height t (n+1)/60.
+  const k = gcd(t * (n + 1), 60);
+  const sup = now === 1 ? "1" : `${(t * (n + 1)) / k}/${60 / k}, ${about(now, 3)}`;
   // The area between the curves, as strips.
   const strips = Array.from({ length: 480 }, (_, i) => -30 + (i + 0.5) / 8).map((m) => [m, light(r, m), light(e, m)]);
   return (
     <>
       <p>
-        {show === "area" ? "Propose a last evening yourself: pull the moment when the light begins, and the moment when it is full." : "This is the evening that you proposed. Now the largest gap counts."} Compare it with evening{" "}
+        {show === "area" ? "Propose a last evening yourself: pull the moment when the light begins, and the moment when it is full." : "This is the evening that you proposed. Now the largest gap counts, or the least upper bound of the gaps if none is the largest."} Compare it with evening{" "}
         <Scrub value={n} min={1} max={99} px={6} label="Number of the evening" on={(k) => own.set({ n: k })} />.
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.r.s === s && g.r.t === t)} on={(i) => own.set(GIVEN[i].r)} label="An evening to begin with" />
@@ -56,12 +59,13 @@ export default function Evening({ show = "area" }: { show?: "area" | "gap" }) {
           <Grip svg={svg} x={X(t)} y={Y(1)} now={t} min={-28} max={28} says={when(t)} kind="a" label="The light is full" move={(x) => to(back(x))} nudge={(d) => to(t + d)} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
+          {jump && <p>At the moment of the jump your light is already full: the upper dot counts.</p>}
           <p>
             {show === "area"
               ? `The area between yours and evening ${n} is ${some(now)} of an hour.`
               : worst.reached
                 ? `The largest gap between yours and evening ${n} is ${some(now)}.`
-                : `Just before yours jumps, the gap to evening ${n} comes as close to ${now === 1 ? "1" : some(now)} as you like, and it does not reach this number.`}
+                : `Just before yours jumps, the gap to evening ${n} goes to ${sup}. It never reaches this number.`}
           </p>
           {show === "area" ? (
             rest === 0 ? (
@@ -73,7 +77,7 @@ export default function Evening({ show = "area" }: { show?: "area" | "gap" }) {
               <>
                 <p className="big">Yours is not the last evening.</p>
                 <p>
-                  The areas to later and later evenings tend to {some(rest)}, not to 0. {s < 0 ? "Yours is not dark before eight." : `Yours is not bright ${jump ? `until ${when(t)}` : "at once after eight"}.`}
+                  The areas to later and later evenings tend to {some(rest)}, not to 0. {s < 0 ? "Yours is already on for a while before eight." : `Yours is not bright ${jump ? `until ${when(t)}` : "at once after eight"}.`}
                   {jump && " And it jumps."}
                 </p>
               </>

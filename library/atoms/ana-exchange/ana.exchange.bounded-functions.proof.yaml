@@ -3,7 +3,7 @@ kind: proof
 cluster: ana-exchange
 status: draft
 title: A limit at each point, reached at one pace
-gist: The values at each point are a Cauchy sequence and converge because the space of values is complete, and the common pace survives the limit.
+gist: For a Cauchy sequence of bounded maps the values at each point are a Cauchy sequence. They converge because the space of values is complete, and the common pace survives the limit.
 body: |-
   *The idea*
 
@@ -17,7 +17,7 @@ body: |-
 
   *Step 3.* If $S$ is a metric space, the bounded continuous maps form a closed subset. If continuous maps $f_n$ converge to $f$ in $B(S,Y)$, they converge uniformly, so $f$ is continuous by [[ana.exchange.continuous]]. A closed subset of a complete space is complete by [[ana.near.closed]].
 
-  *Step 4.* Part (c) holds. If $Y$ is a Banach space, a map $f$ is bounded if and only if the numbers $\|f(s)\|$ are bounded: fix $t\in S$. If all $\|f(s)-f(t)\|\le C$, then $\|f(s)\|\le C+\|f(t)\|$, and if all $\|f(s)\|\le B$, then $\|f(s)-f(t)\|\le2B$. Sums and multiples of bounded maps are bounded, and $d(f,g)=\|f-g\|$. So the triangle inequality and $\|f\|=0$ only for $f=0$ follow from Step 1. For a scalar $c$ the least upper bound of the numbers $|c|\,\|f(s)\|$ is $|c|\,\|f\|$. Sums and multiples of continuous maps are continuous. $\blacksquare$
+  *Step 4.* Part (c) holds. If $Y$ is a Banach space, a map $f$ is bounded if and only if the numbers $\|f(s)\|$ are bounded: fix $t\in S$. If $\|f(s)-f(t)\|\le C$ for all $s$, then $\|f(s)\|\le C+\|f(t)\|$ for all $s$. And if $\|f(s)\|\le B$ for all $s$, then $\|f(s)-f(s')\|\le2B$ for all $s,s'\in S$. Sums and multiples of bounded maps are bounded, and $d(f,g)=\|f-g\|$. So the triangle inequality and $\|f\|=0$ only for $f=0$ follow from Step 1. For a scalar $c$ the least upper bound of the numbers $|c|\,\|f(s)\|$ is $|c|\,\|f\|$. (For $c\ne0$ divide an upper bound by $|c|$.) Sums and multiples of continuous maps are continuous. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -39,7 +39,7 @@ requires:
   reason: Distances pass to the limit.
 - atom: ana.near.closed
   capability: apply
-  reason: The continuous maps are closed among the bounded ones, so they form a complete space.
+  reason: The bounded continuous maps are closed among the bounded ones, so they form a complete space.
 parts:
 - id: idea
   title: The idea
@@ -56,7 +56,7 @@ steps:
   - s1
 - id: s3
   output: If $S$ is a metric space, the bounded continuous maps form a closed subset.
-  title: The continuous maps are closed
+  title: The bounded continuous maps are closed
   after:
   - s2
 - id: s4

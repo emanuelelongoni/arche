@@ -30,7 +30,7 @@ test("distances alone: two balls never overlap in part, and the reader's own wal
   await expect(pair).toContainText("Every distance becomes 0.");
 });
 
-test("nowhere to meet: no proposed evening is the last one", async ({ page }) => {
+test("nowhere to meet: only the switch is a limit for the area, and nothing is one for the largest gap", async ({ page }) => {
   await open(page, "/read/dev.ana.near.nested.nowhere-to-meet");
   const p = plates(page, "The light begins");
   await expect(p).toHaveCount(2);

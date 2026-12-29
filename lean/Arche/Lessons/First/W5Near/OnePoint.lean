@@ -218,7 +218,7 @@ theorem extension_of_limit {f : X → ℝ} {c : ℝ} (hf : HasLimit f c) {F : Y 
     (F0 : F zero = c) (e : ∀ m, F (i m) = f m) : Continuous F := by
   refine continuous_iff_continuousAt.mpr fun y => ?_
   rcases cases y with rfl | ⟨m, rfl⟩
-  · -- At `0`: the points `y` with `|y| < 1/M` are `0` or `1/m` with `m > M`.
+  · -- At `0`: the points `y` with `|y| < 1/(M+1)` are `0` or `1/m` with `m > M+1`.
     refine Metric.continuousAt_iff.mpr fun ε he => ?_
     obtain ⟨M, hM⟩ := hf ε he
     have hp : (0 : ℝ) < 1 / ((M : ℝ) + 1) := by positivity

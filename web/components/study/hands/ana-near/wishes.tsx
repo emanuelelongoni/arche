@@ -27,7 +27,7 @@ export default function Wishes() {
   return (
     <>
       <p>
-        Choose two walks along the lamps. The lamp <i>k</i> is <Scrub value={k} min={1} max={9} px={26} label="The lamp k" on={setK} />.
+        Choose two walks along the lamps. In the first three the <i>n</i>th lamp is <i>n</i>, 2<i>n</i> or <i>n</i>². The lamp <i>k</i> is <Scrub value={k} min={1} max={9} px={26} label="The lamp k" on={setK} />.
       </p>
       <div className="wishes">
         <span className="lab ink-a">the first</span>
@@ -62,7 +62,7 @@ export default function Wishes() {
         </p>
         <p>
           The distance between their <i>n</i>th lamps is {apart(1)} for <i>n</i> = 1, {apart(10)} for <i>n</i> = 10 and {apart(1000)} for <i>n</i> = 1000.{" "}
-          {none ? `The walk to and fro comes to lamp 1 and to lamp ${k} again and again, and these two always have the same distance. So its terms do not come close to each other.` : p === q ? (p ? `This point is no new one. It is lamp ${k}.` : "In both walks 1 divided by the lamp goes to 0, so both go to the horizon. The two sequences count as one new point.") : `This is how far the horizon is from lamp ${k}.`}
+          {none ? `The walk to and fro comes to lamp 1 and to lamp ${k} again and again, and these two always have the same distance. So, however late one begins, not all terms are close to each other.` : p === q ? (p ? `This point is no new one. It is lamp ${k}.` : "In both walks 1 divided by the lamp goes to 0, so both go to the horizon. The two sequences count as one new point.") : `These numbers tend to the distance of the horizon from lamp ${k}, for one walk goes to the horizon and the other stays.`}
         </p>
       </div>
     </>

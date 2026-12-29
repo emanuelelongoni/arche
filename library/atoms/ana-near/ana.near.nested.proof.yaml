@@ -3,8 +3,7 @@ kind: proof
 cluster: ana-near
 status: draft
 title: Points from sets and sets from points
-gist: A point chosen in each set gives a Cauchy sequence, and the closed tails of a Cauchy sequence are shrinking
-  sets.
+gist: Points chosen in nested sets whose diameters tend to zero form a Cauchy sequence, and the closures of the tails of a Cauchy sequence are such sets.
 body: |-
   *The idea*
 
@@ -45,6 +44,12 @@ steps:
   output: If (b) holds, then $X$ is complete.
   title: From sets to completeness
 hypotheses:
+- hypothesis: $X$ is complete, in the first direction
+  used_in:
+  - s1
+- hypothesis: Every chain as in (b) has a common point, in the second direction
+  used_in:
+  - s3
 - hypothesis: Each set contains the next one
   used_in:
   - s1

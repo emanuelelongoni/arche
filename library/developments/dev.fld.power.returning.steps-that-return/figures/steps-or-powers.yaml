@@ -1,0 +1,31 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs of the formula for the greatest common divisor of q^m-1 and q^n-1, drawn as two stems. The left one counts the solutions of one equation in a finite field twice. The right one runs Euclid's algorithm on the
+  exponents. Both rest on one ground: who returns after m and after n steps returns after the difference.
+caption: 'The left proof needs a field with $q^n$ elements, so $q$ must be a power of a prime. The right one is true for every $q\ge2$. Below both is the same subtraction.'
+height: {wide: 560, narrow: 660}
+ground: {wide: 416, narrow: 500}
+rooms:
+  goal:
+    text: '$\gcd(q^m-1,q^n-1)$<br>$=q^{\gcd(m,n)}-1$'
+    wide: [50, 62, 46, 100]
+    narrow: [50, 60, 84, 100]
+    tone: goal
+  field:
+    text: '**Count twice**<br>the solutions of<br>$x^{q^m}=x$, by powers<br>and by steps'
+    wide: [24, 246, 36, 140]
+    narrow: [23, 270, 43, 166]
+  numbers:
+    text: '**Divide numbers**<br>$q^m-1$ by $q^n-1$<br>leaves $q^r-1$, if $m$<br>by $n$ leaves $r$'
+    wide: [76, 246, 36, 140]
+    narrow: [77, 270, 43, 166]
+  ground:
+    text: 'Subtract the smaller exponent<br>from the larger one, as Euclid did'
+    wide: [50, 490, 56, 100]
+    narrow: [50, 582, 88, 116]
+    tone: ground
+struts:
+  - [field, goal, 14, -20]
+  - [numbers, goal, 14, 20]
+  - [ground, field, 14, -20]
+  - [ground, numbers, 14, 20]

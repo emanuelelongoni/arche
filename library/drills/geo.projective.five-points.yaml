@@ -1,0 +1,127 @@
+owner: geo.projective.five-points
+piles:
+- name: count
+  title: Points and coefficients
+  show: 2
+  note: '*Coefficients minus one.* This is the number of points for which a curve always exists. Whether there is only one is another question.'
+  items:
+  - id: geo.projective.five-points/conics-with-centre
+    marks: {purpose: count-the-coefficients, capability: apply, about: [geo.projective.five-points], needs: [], world: curves of a special form, load: 2}
+    form: numbers
+    question: Look only at the curves $Ax^2 + Bxy + Cy^2 = F$, which are symmetric about the origin.
+    rows:
+    - Through how many given points can one always find such a curve, with coefficients that are not all zero?
+    answer:
+    - 3
+    explanation: There are four coefficients. So three linear equations always have a solution other than zero, and four points in general do not.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.projective.five-points/which-five
+    marks: {purpose: check-the-hypothesis, capability: recognise, about: [geo.projective.five-points], needs: [], world: points of the plane, load: 1}
+    form: choice
+    many: true
+    question: Through which sets of five points passes *more* than one curve of degree two?
+    options:
+    - $(0,0), (1,0), (2,0), (3,0), (0,1)$
+    - $(0,0), (1,0), (2,0), (0,1), (0,2)$
+    - $(0,0), (1,0), (2,0), (3,0), (4,0)$
+    - $(0,0), (1,1), (2,4), (3,9), (4,16)$
+    notes:
+    - ''
+    - How many of them are on one line?
+    - ''
+    - They lie on $y = x^2$. Are three of them on one line?
+    answer:
+    - 0
+    - 2
+    explanation: In the first and the third set four points are on the line $y = 0$. In the second set only three points are on each of the two axes, and
+      the only conic is $xy = 0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.projective.five-points/comet-again
+    marks: {purpose: use-uniqueness, capability: explain, about: [geo.projective.five-points], needs: [], world: sightings of a comet, load: 2}
+    form: choice
+    question: Two astronomers know the same five places of a comet on its orbit, an ellipse. Each finds an equation of degree two, and the equations look
+      different. What can you say?
+    options:
+    - One equation is a multiple of the other.
+    - One of them has made a mistake.
+    - Both curves share the five points and may differ elsewhere.
+    - They have used different units.
+    notes:
+    - ''
+    - Must equations of the same curve be written in the same way?
+    - How many conics pass through five points of an ellipse?
+    - Then the places would have other coordinates.
+    answer: 0
+    explanation: No three points of an ellipse are on one line. So there is only one form of degree two up to a factor.
+    lean:
+      status: open
+      scope: To be written.
+- name: proofs
+  title: Wishes and pairs of lines
+  show: 2
+  note: '*The line through two of the points.* A third zero on it, and it splits off.'
+  items:
+  - id: geo.projective.five-points/write-it-down
+    marks: {purpose: write-the-combination, capability: apply, about: [geo.projective.five-points], needs: [], world: five points of the plane, load: 2}
+    form: choice
+    question: The four points are $(0,0)$, $(1,0)$, $(0,1)$, $(1,1)$ and the fifth is $(2, 3)$. All conics through the four are $\lambda\,y(y - 1) + \mu\,x(x
+      - 1) = 0$. Which one contains the fifth?
+    options:
+    - $y(y - 1) = 3x(x - 1)$
+    - $y(y - 1) = 6x(x - 1)$
+    - $3y(y - 1) = x(x - 1)$
+    - $y(y - 1) + 3x(x - 1) = 0$
+    notes:
+    - ''
+    - Compute both products at $(2, 3)$.
+    - Which of the two products is larger at $(2, 3)$?
+    - Both products are positive at $(2, 3)$.
+    answer: 0
+    explanation: $3 \cdot 2 = 6$ and $2 \cdot 1 = 2$. So $6 = 3 \cdot 2$. The curve is a hyperbola.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.projective.five-points/where-the-wish
+    marks: {purpose: spend-the-free-choice, capability: explain, about: [geo.projective.five-points.proof], needs: [], world: two conics, load: 2, belief: Any
+        further point leads to the contradiction.}
+    form: choice
+    question: In the first proof the combination gets a further zero $r$. Why does one choose $r$ on the line $p_1p_2$ and not anywhere?
+    options:
+    - Only then the combination has three zeros on one line, and the line splits off.
+    - Elsewhere there is no combination that is zero at $r$.
+    - Because $Q$ and $Q'$ are zero there anyway.
+    - It does not matter where $r$ is.
+    notes:
+    - ''
+    - This is one linear equation for $\lambda$ and $\mu$. Has it a solution?
+    - Then the line would belong to both.
+    - What would one know about a conic through six points in general position?
+    answer: 0
+    explanation: A combination that is zero at any $r$ exists always. But a conic through six points is no contradiction, if no three of them are on one
+      line.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.projective.five-points/determinant
+    marks: {purpose: one-number-decides, capability: recognise, about: [geo.projective.five-points], needs: [], world: six points, load: 2}
+    form: choice
+    question: For six points the determinant of the matrix with the rows $(x^2, xy, y^2, x, y, 1)$ is zero. What follows?
+    options:
+    - Some curve of degree at most two contains all six.
+    - They lie on an ellipse.
+    - Three of them are on one line.
+    - Two of them are equal.
+    notes:
+    - ''
+    - Take six points of a parabola.
+    - Take six points of a circle.
+    - Take six points of a circle.
+    answer: 0
+    explanation: A vector in the kernel of the matrix is an equation of degree at most two that holds for all six points.
+    lean:
+      status: open
+      scope: To be written.

@@ -1,0 +1,36 @@
+# Two proofs of Pascal's theorem (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs of Pascal's theorem, drawn as two stems. The left one sends a line to infinity and stands on angles in a circle. The right one
+  takes two products of three sides and stands on the number of zeros of a form.
+caption: 'The left proof sees the line as a horizon. The right one finds it as the rest of a curve of degree three.'
+height: {wide: 560, narrow: 700}
+ground: {wide: 410, narrow: 530}
+rooms:
+  goal:
+    text: '**Pascal''s theorem**<br>three points on one line'
+    wide: [50, 56, 46, 84]
+    narrow: [50, 54, 80, 84]
+    tone: goal
+  photo:
+    text: '**A good photograph**<br>the line is the horizon'
+    wide: [23, 232, 38, 92]
+    narrow: [25, 240, 46, 120]
+  cubic:
+    text: '**Two products**<br>$f - \lambda g = Q\,m$'
+    wide: [77, 232, 38, 92]
+    narrow: [75, 240, 46, 120]
+  angles:
+    text: '**Angles in a circle**<br>equal sums,<br>parallel chords'
+    wide: [23, 484, 38, 112]
+    narrow: [25, 612, 46, 140]
+    tone: ground
+  zeros:
+    text: '**A form of degree six**<br>is known by its<br>six zeros'
+    wide: [77, 484, 40, 112]
+    narrow: [75, 612, 47, 140]
+    tone: ground
+struts:
+  - [photo, goal, 14, -20]
+  - [cubic, goal, 14, 20]
+  - [angles, photo, 13, 0]
+  - [zeros, cubic, 13, 0]

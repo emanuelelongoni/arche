@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A field that is written by hand
+  ask: How can one see that the two irreducible polynomials of degree $3$ modulo $2$ give the same field?
+  say: Adjoin a root $a$ of $X^3+X+1$. Then $a+1$ is a root of $X^3+X^2+1$ in the same field with $8$ elements.
+- part: An equation for everybody
+  ask: Which equation do all elements of a field with $q$ elements satisfy, and why?
+  say: $x^q=x$. The $q-1$ elements other than $0$ form a group, so $x^{q-1}=1$ for them. So the field is the set of all $q$ roots of $X^q-X$.
+- part: From the equation back to the field
+  ask: The solutions of $x^3=x$ modulo $5$ do not form a field. Why do the solutions of $x^q=x$ in a field with $p\cdot1=0$ form one, if $q$ is a power
+    of $p$? Why are there $q$ of them in a field where $X^q-X$ splits?
+  say: There $(x+y)^q=x^q+y^q$, so sums of solutions are solutions. The derivative of $X^q-X$ is $-1$, so no root occurs twice.
+- part: Why there is only one
+  ask: Why are two fields with the same finite number $q=p^n$ of elements isomorphic?
+  say: Each of them is a splitting field of $X^q-X$ over its smallest subfield, which has $p$ elements. Two splitting fields of the same polynomial are
+    isomorphic, but usually in more than one way.
+- part: What the two ways can do
+  ask: Why is there an irreducible polynomial of every degree $n\ge1$ modulo a prime $p$?
+  say: There is a field with $p^n$ elements, and its nonzero elements are the powers of one element $c$. So $c$ generates the field, and its minimal polynomial
+    over $\mathbb{F}_p$ has degree $n$.

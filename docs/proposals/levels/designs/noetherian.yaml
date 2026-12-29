@@ -8,6 +8,7 @@ readings:
   - id: what-finite-generation-give
     question: Can one go on for ever naming elements that are missing?
     role: spine
+    exists: dev.ring.noether.finish.what-is-missing
     answer: >-
       Not in a Noetherian ring, however the elements are chosen. That every such list ends says the same as that every ideal has finitely many generators, and the same as that every nonempty family of ideals has a member that lies in no other member. There need not be a bound for the length of the list. In a commutative ring it is enough to know that the prime ideals have finitely many generators.
     opening: >-
@@ -42,6 +43,7 @@ readings:
   - id: why-one-more-variable-no
     question: Can infinitely many equations say more than finitely many?
     role: spine
+    exists: dev.ring.noether.hilbert.the-lowest-first
     answer: >-
       Not if they are polynomial equations in finitely many unknowns with coefficients in a field, or in any commutative Noetherian ring. If every ideal of $R$ has a finite list of generators, so has every ideal of $R[X]$. The reason is that the leading coefficients in an ideal of $R[X]$ cannot go on being new. The proof does not say how many equations are enough.
     opening: >-
@@ -71,6 +73,7 @@ readings:
   - id: how-chain-conditions-pass-between
     question: Can a part need more generators than the whole?
     role: spine
+    exists: dev.ring.noether.parts.more-than-the-whole
     answer: >-
       It can need more, and sometimes infinitely many. Over a commutative Noetherian ring every submodule of a finitely generated module is finitely generated. Quotients and rings of fractions of such a ring are Noetherian too. A subring need not be. It is, if the ring can be projected onto it by an additive map that fixes $1$ and respects multiplication by the elements of the subring.
     opening: >-
@@ -107,6 +110,7 @@ readings:
   - id: two-codes
     question: Are finitely many words enough to test whether two codes agree?
     role: bridge
+    exists: dev.ring.noether.words.two-codes
     answer: >-
       For every set of words over a finite alphabet finitely many of its words are enough, and the same ones for all pairs of codes. Words become matrices without losing anything, agreement on a word becomes four polynomial equations, and finitely many equations say as much as all. The proof does not find the words.
     opening: >-
@@ -129,6 +133,7 @@ readings:
   - id: why-finitely-many-pieces
     question: Into how many pieces can the solutions of equations fall?
     role: spine
+    exists: dev.ring.noether.pieces.plane-and-line
     answer: >-
       Into finitely many, each given by a prime ideal. For every ideal $I$ of a commutative Noetherian ring there are finitely many prime ideals, not necessarily different, that contain $I$ and whose product lies in $I$. Every prime ideal over $I$ contains one of them. So only finitely many prime ideals are minimal over $I$, and the elements that have a power in $I$ are those that lie in all of them.
     opening: >-
@@ -155,6 +160,7 @@ readings:
   - id: one-partner-for-all
     question: If each element of an ideal kills something, is there one thing that all of them kill?
     role: spine
+    exists: dev.ring.noether.killers.one-partner
     answer: >-
       For an ideal of a commutative Noetherian ring yes, and for its action on a finitely generated module other than $0$ as well. Among the elements that kill something other than $0$ one looks for the largest ideals that kill a common element. They are prime, only finitely many prime ideals arise from elements in this way, and an ideal that is covered by finitely many prime ideals lies in one of them. Without the chain condition the answer can be no.
     opening: >-
@@ -181,6 +187,7 @@ readings:
   - id: what-replaces-prime-factorisation-for
     question: What is left of factorisation into primes?
     role: spine
+    exists: dev.ring.noether.primary.thick-point
     answer: >-
       Every ideal other than the whole ring, in a commutative Noetherian ring, is an intersection of finitely many primary ideals. In the integers these are $0$ and the multiples of $p^k$ with a prime $p$ and $k\ge1$. In general a primary ideal need not be a power of a prime ideal, and a power of a prime ideal need not be primary. The prime ideals that belong to the components are determined by the ideal, if no component is superfluous and no prime ideal occurs twice. So are the components whose prime ideal contains no other one of them. The other components are not determined.
     opening: >-
@@ -209,6 +216,7 @@ readings:
   - id: what-if-ideals-cannot-descend
     question: What if ideals cannot descend for ever either?
     role: spine
+    exists: dev.ring.noether.down.five-steps
     answer: >-
       Then much more is true. In a commutative ring with $1$ in which every descending sequence of ideals stops, every climbing one stops too, and there is even one bound for the number of steps in all chains of ideals. Every prime ideal is maximal, and there are only finitely many. Conversely a commutative Noetherian ring in which every prime ideal is maximal has this property. The condition looks like the mirror image of the first one and is much stronger.
     opening: >-

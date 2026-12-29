@@ -186,7 +186,7 @@ If $e < 4n$, then $I < m + 4n$. Otherwise $\frac{e^3}{64n^2} \le \frac{m^2}2$, s
 :::
 
 :::recall guess
-This was your guess about the difference between paper and the small plane:
+On paper the lines are a drawing, and a drawing with many edges must have many crossings. Modulo $1009$ there is no 'between', and so no crossing. This was your guess about the difference between paper and the small plane:
 :::
 
 ## What to take with you
@@ -217,7 +217,10 @@ Let $p$ be one of the points, and count the ordered pairs $(q, r)$ of the points
 
 A line $\ell$ of $L_p$ can come from at most two points $q$: its direction is that of $pq$, and its distance from $p$ is $\frac2{|pq|}$. So the number of the pairs $(q, r)$ is at most twice the number of meetings of the $n$ points with the lines of $L_p$, and this is at most
 
-$$2\left(4\,(2n \cdot n)^{2/3} + 2n + 4n\right) = 8 \cdot 2^{2/3}\,n^{4/3} + 12n \le 13\,n^{4/3} + 12\,n^{4/3} = 25\,n^{4/3} .$$
+$$\begin{aligned}
+2\left(4\,(2n \cdot n)^{2/3} + 2n + 4n\right) &= 8 \cdot 2^{2/3}\,n^{4/3} + 12n \le 13\,n^{4/3} + 12\,n^{4/3} \\
+&= 25\,n^{4/3} .
+\end{aligned}$$
 
 Add this for all $n$ points $p$. Each triangle is counted six times, once for each order of its corners. So there are at most $\frac{25}6\,n^{7/3} < 5\,n^{7/3}$ triangles.
 :::

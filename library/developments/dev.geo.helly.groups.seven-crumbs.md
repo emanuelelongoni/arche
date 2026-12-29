@@ -162,7 +162,7 @@ If $y \cdot z > 0$ for all blue points $y$, this would hold for all averages of 
 :::
 
 :::recall guess
-This was your guess for four groups:
+Ten crumbs are enough for four groups in the plane, and in general $3(r - 1) + 1$ for $r$ groups. This was your guess for four groups:
 :::
 
 ## What to take with you

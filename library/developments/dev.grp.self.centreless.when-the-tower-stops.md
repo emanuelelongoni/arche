@@ -9,7 +9,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-The symmetries of a group form a group. This has symmetries again, and so on. Let us count.
+The symmetries of a group, its *automorphisms*, form a group. This has symmetries again, and so on. Let us count.
 
 | begin with | elements | symmetries | symmetries of these | once more |
 |---|---|---|---|---|
@@ -52,6 +52,10 @@ No. In the group of the pentagon only $e$ commutes with everything. So there are
 :::
 
 ::drills complete
+
+:::write own short | A row of your own
+Begin with a group that is not in the table. Is it complete? If not, which of the two conditions fails?
+:::
 
 ## Repair it
 
@@ -116,6 +120,10 @@ So they have something in common. The common part is normal in both, and both ar
   Three sequences. The double line is an isomorphism $g \mapsto c_g$. For the square the numbers are equal, but the map is none.
 
 ::live grp-aut/towers
+
+:::recall own
+This was your group. If only $e$ commutes with all its elements, the step to its symmetries keeps this property. If some other element does, too, nothing that we have shown says how its row goes on.
+:::
 
 ::drills repair
 

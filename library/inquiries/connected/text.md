@@ -144,7 +144,7 @@ There are two cases. The two doors may be for the same triangle or for different
 :::piece doors
 :::
 
-*Each of the four lines is one copy of the interval, and the point is the shape that you see.* Follow a circuit. Which two doors does it use?
+*Each of the four lines is one copy of the interval, and the point is the shape that you see.* Follow a circuit. Which of the gold doors does it pass?
 
 In the first case we have found the difference: *the side on which $D$ lies*. It cannot be seen on the table at once, because the diagonal is not a stick. And if there is no such difference, we have a way. Again there is nothing else that can stand in the way.
 
@@ -168,13 +168,7 @@ Add the first two, and $2b < 2d$ follows. Add the first and the third, and $b < 
 Let four sticks form a closed frame in the plane, and let the frame never be completely flat. Its shapes form two separate circuits if the shortest and the longest stick are together shorter than the other two, and otherwise one single circuit. In the first case there is no way from a shape to its mirror image, and in the second there always is.
 :::
 
-Engineers call the condition after Franz Grashof. They need it for another reason: in the first case the shortest stick can turn all the way round against its neighbours, like the crank of a pump.
-
-:::try crank
-Prove this last remark: in the first case, the angle between the shortest stick $b$ and its neighbour $a$ takes every value.
-+++ Ours
-The angle between $a$ and $b$ fixes the diagonal $x$, which runs from $a - b$ to $a + b$ as the angle opens. For each such $x$ we have $|c - d| < a - b \le x \le a + b < c + d$. So there is a triangle with the sides $c, d, x$, and the frame can be closed.
-:::
+Engineers call the condition after Franz Grashof.
 
 :::answer 1
 You have found ways, and you have proved that there are none. **When can one get from here to there, and what proves that one cannot?** What did one have to find each time?
@@ -378,7 +372,7 @@ Let $X$ be in one piece, and let $f$ be a continuous real function on $X$. If $f
 
 *Proof.* If not, paint $x$ red if $f(x) < c$ and blue if $f(x) > c$. All points are painted, both colours are used, and near each point $f$ stays on the same side of $c$. This cannot be in a set in one piece. $\square$
 
-This is the wall once more, and now $X$ may be anything: at each moment there are two opposite points of the equator with the same temperature. For on the equator, a set in one piece, the difference between the temperature here and the one at the opposite point changes its sign when one goes to the other side.
+This is the wall once more, and now $X$ may be any set in one piece. If the temperature changes along the equator without jumps, there are at each moment two opposite points with the same temperature. For on the equator, a set in one piece, the difference between the temperature here and the one at the opposite point changes its sign when one goes to the other side.
 
 :::try drum
 Let $G$ be an open set in the plane, in one piece. Let $u$ be a continuous real function on $G$ such that for each point $x$ the value $u(x)$ is the average of $u$ over each small circle about $x$. (The temperature of a plate that has come to rest is like this, and the height of a soap film that is nearly flat is so nearly.) Show: if $u$ has a greatest value somewhere in $G$, then $u$ is constant.
@@ -566,7 +560,7 @@ Is $s$ defined for *every* picture with this table, and does it change continuou
 +++ Ours
 Take any picture on such a way. The point $4$ is inside the triangle $123$ as before, because the table says so. So one can choose the units of the weights such that $4 = (1,1,1)$, and the change of units is continuous. The points $5$, $7$ and $9$ are on their lines, so they give numbers $s$, $t$, $u$. For example
 $$s = \frac{[523]\,[124]}{[125]\,[423]} ,$$
-with the signed areas from the beginning. None of these four areas is ever $0$, because in the table these triples are not on one line. So $s$ is a continuous function on the way. All other points follow with the ruler. In the table $1$, $4$ and $8$ are not on one line, so $t \ne 1$, and then none of the rows of weights that we have calculated is $(0, 0, 0)$. So the points have these weights, up to factors that are not $0$.
+with the signed areas from the beginning. None of these four areas is ever $0$, because in the table these triples are not on one line. So $s$ is a continuous function on the way. All other points follow with the ruler. In the table neither $1$, $3$, $7$ nor $1$, $4$, $8$ are on one line. So $t$ is neither $0$ nor $1$, and then none of the rows of weights that we have calculated is $(0, 0, 0)$. So the points have these weights, up to factors that are not $0$.
 
 The determinant of $9$, $12$ and $13$ is never $0$ on the way. So $1 - 2s$ is never $0$. At the beginning it is $\frac12$ and at the end it is $-\frac16$. No continuous function does this without a zero. So there is no way.
 :::
@@ -599,7 +593,7 @@ So the law "a way or a difference" is true, and in a certain sense it does not h
 For each of them one has to decide what to look for: a way, a difference, or something that spreads.
 
 :::try pencils
-**Two pencils and three.** Two straight wires, endless in both directions, hang in space. They may be moved, but at no moment may they meet or be parallel. Can the two be brought into the position of their mirror image? Now hang up three wires, any two of which do not meet and are not parallel. The same rule holds for any two of them. Can they be brought into the position of their mirror image? Try it with pencils.
+**Two pencils and three.** Two straight wires, endless in both directions, hang in space. They may be moved, but at no moment may they meet or be parallel. Can the two be brought into the position of their mirror image? Now hang up three wires, any two of which do not meet and are not parallel. The same rule holds for any two of them. Can they be brought into the position of their mirror image? Try it with pencils, but think of them as endless.
 +++ A hint
 Lay the first wire on the ground and the second above it. By which angle must one turn the second to see the mirror image?
 +++ Another hint
@@ -609,7 +603,7 @@ For three wires you need something that does not change. Choose a direction on e
 
 *Three wires cannot.* Let $s_{12}$ be the sign of the determinant with the rows $u_1$, $u_2$, $p_2 - p_1$. It does not depend on which points of the wires one takes, for another choice adds multiples of $u_1$ and $u_2$ to the last row. The determinant is $0$ only if the wires are parallel or lie in one plane, and in one plane they meet or are parallel. So it is never $0$, and on a way, with directions that move along, the sign does not change. If one exchanges the wires, the first two rows are exchanged and the last one changes its sign, so $s_{21} = s_{12}$. If one turns the direction of one wire round, the sign changes.
 
-Now take the product $s_{12}\,s_{13}\,s_{23}$. If one direction is turned round, two of the three factors change, and the product does not. So it belongs to the wires, whatever directions one has chosen. It does not change on any way. But in a mirror each determinant changes its sign, so all three factors change, and so does the product. So there is no way.
+Now take the product $s_{12}\,s_{13}\,s_{23}$. If one direction is turned round, two of the three factors change, and the product does not. So it belongs to the wires, whatever directions one has chosen. It does not change on any way. As $s_{ij} = s_{ji}$, it is also the same however the wires are numbered. But in a mirror each determinant changes its sign, so all three factors change, and so does the product. So there is no way.
 :::
 
 :::try rhombus

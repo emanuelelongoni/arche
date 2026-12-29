@@ -198,7 +198,7 @@ const field = (w, h, inside) => Array.from({ length: h }, (_, y) => Array.from({
 export const sets = {
   ring: { name: "A ring", cells: field(36, 24, (x, y) => ((r) => r < 11.4 && r > 5.5)(Math.hypot(x - 18, y - 12))), cut: [] },
   split: { name: "A square without one line", cells: field(36, 24, (x, y) => x > 7 && x < 29 && y > 1 && y < 23), cut: [18] },
-  tail: { name: "A disc and a thin bridge", cells: field(36, 24, (x, y) => Math.hypot(x - 9, y - 12) < 7.5 || Math.hypot(x - 28, y - 12) < 6.5 || (y > 11 && y < 12 && x > 9 && x < 28)), cut: [] },
+  tail: { name: "Two discs and a thin bridge", cells: field(36, 24, (x, y) => Math.hypot(x - 9, y - 12) < 7.5 || Math.hypot(x - 28, y - 12) < 6.5 || (y > 11 && y < 12 && x > 9 && x < 28)), cut: [] },
   discs: { name: "Two discs", cells: field(36, 24, (x, y) => Math.hypot(x - 9, y - 12) < 7.5 || Math.hypot(x - 27, y - 12) < 7.5), cut: [] },
 };
 /** The borders between squares of different colours that lie in the set: [x, y, upright]. `colour[y][x]` is 0 or 1. */

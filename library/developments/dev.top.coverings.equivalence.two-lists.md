@@ -161,7 +161,7 @@ An automorphism over $\mathbb C(z)$ multiplies each $z^{1/n}$ by an $n$-th root 
 The choices only have to fit together. For $z^{1/2}, z^{1/4}, z^{1/8}, \dots$ there are two possibilities at each step, once the step before is chosen. *So there are uncountably many automorphisms*, and $\mathbb Z$ is countable. Each finite step alone looks like a whole number of rounds. But for all steps together there need not be one whole number.
 :::
 
-There is a reason. Over the plane without $0$ lies also [the line of logarithms](/read/dev.top.coverings.homotopy-lifting.ant-and-shadow), with infinitely many sheets. The logarithm is not a root of any polynomial with coefficients in $\mathbb C(z)$. *So to this covering no algebraic extension belongs.* The likeness is between finite coverings and finite extensions.
+There is a reason. Over the plane without $0$ lies also [the plane of logarithms](/read/dev.top.sheets.rotations.belt), by $z \mapsto e^z$, with infinitely many sheets. The logarithm is not a root of any polynomial with coefficients in $\mathbb C(z)$. *So to this covering no algebraic extension belongs.* The likeness is between finite coverings and finite extensions.
 
 Which parts of all this are theorems?
 

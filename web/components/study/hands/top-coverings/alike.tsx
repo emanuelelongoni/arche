@@ -32,7 +32,7 @@ export default function Alike() {
         <Net at={AT} a={SIX[a]} b={SIX[b]} names={["1", "2", "3"]} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "7.6em" } as React.CSSProperties}>
-        <p className="big">Can be exchanged with a and b: {SIX.map((p, i) => (good.some((g) => same(g, p)) ? NAMES[i] : "")).filter(Boolean).join(", ")}</p>
+        <p className="big">Can be exchanged with a and b: {good.length === 1 ? "only the identity" : SIX.map((p, i) => (good.some((g) => same(g, p)) ? (NAMES[i] === "nothing" ? "the identity" : NAMES[i]) : "")).filter(Boolean).join(", ")}</p>
         <p>{!whole ? "The space above falls into pieces. For this case the theorem says nothing." : normal ? "So there are three symmetries. All sheets are alike, and the covering is normal." : "Only the symmetry that moves nothing is left. The sheets are not alike, although loops lead from each to each."}</p>
       </div>
     </>

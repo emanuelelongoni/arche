@@ -110,7 +110,7 @@ Let $Y$ be path connected and locally path connected, and let $f$ be a continuou
 (d) On the plane without the segment from $-2$ to $2$ the function $z^2 - 4$ has a continuous square root, and $z - 2$ and $z + 2$ have none.
 :::
 
-*Now the zigzag.* Let $\alpha$ be a loop that does not touch the cut. Count how often it turns around a point $c$ of the cut, and [move $c$ along the cut][^move] from $-2$ to $2$. The number depends continuously on $c$, for $\alpha$ never meets $c$. It is whole, so it does not change. *So $\alpha$ turns equally often around both ends of the cut*, say $k$ times. For $z^2 - 4 = (z - 2)(z + 2)$ the turns are added, and $2k$ is even. So there is a root. The form of the cut did not matter, only that it leads from $-2$ to $2$ and that the plane without it is in one piece.
+*Now the zigzag.* Let $\alpha$ be a loop that does not touch the cut. Count how often it turns around a point $c$ of the cut, and [move $c$ along the cut][^move] from $-2$ to $2$. The number depends continuously on $c$, for $\alpha$ never meets $c$. It is whole, so it does not change. *So $\alpha$ turns equally often around both ends of the cut*, say $k$ times. For $z^2 - 4 = (z - 2)(z + 2)$ the turns are added, and $2k$ is even. So there is a root. The form of the cut did not matter, only that it leads from $-2$ to $2$. (The theorem is quoted for a plane without the cut that is in one piece.)
 
 [^move]: ![move]
   A loop around the cut. Seen from each point of the cut it makes the same number of turns.

@@ -74,8 +74,8 @@ piles:
       load: 1
       belief: A covering with one sheet need not be a homeomorphism.
     form: yesno
-    question: $p$ is a covering of $X$ by a path connected space, and every loop below has a closed lift from one point $e$
-      over $x$. Is $p$ a homeomorphism?
+    question: $p$ is a covering of a path connected space $X$ by a path connected space, and every loop below has a closed
+      lift from one point $e$ over $x$. Is $p$ a homeomorphism?
     answer: true
     explanation: The subgroup is the whole group, with index $1$. So there is one sheet, and a covering with one sheet is
       a bijection that is a homeomorphism near each point.
@@ -153,19 +153,19 @@ piles:
       belief: A circle is covered only by circles.
     form: choice
     many: true
-    question: Which spaces occur above in a path connected covering of a circle?
+    question: Let $e(t) = \cos 2 \pi t + i \sin 2 \pi t$. Which of these are path connected coverings of a circle?
     options:
-    - a circle
-    - the line
-    - a circle and a line
+    - a circle, by $z \mapsto z^n$ with some $n \ge 1$
+    - the line, by $t \mapsto e(t)$
+    - a circle and beside it a line, by $z \mapsto z$ and $t \mapsto e(t)$
     - the open interval $0 < t < 2$, by $t \mapsto e(t)$
-    - a figure eight
+    - two circles that touch at one point, each mapped to the circle by $z \mapsto z$
     notes:
     - ''
     - ''
     - In one piece?
     - Count the points over $1$.
-    - Does every point have a neighbourhood like an arc?
+    - Look near the point where they touch.
     answer:
     - 0
     - 1

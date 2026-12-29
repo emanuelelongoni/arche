@@ -99,7 +99,7 @@ It is a lift of $p$ from $E$ to $E$, and so is the identity. Both have the value
 
 ## Six squares
 
-For the torus every subgroup is conjugate only to itself. So we count subgroups of $\mathbb Z \times \mathbb Z$ with index $n$. Take the shifts to the right that are still allowed. They are the multiples of some $c$. In the direction upwards let $d$ be the least height that occurs among the allowed shifts, with $cd = n$. A shift with this height goes $r$ steps to the right, and only the remainder of $r$ after division by $c$ matters. *So for each divisor $c$ of $n$ there are $c$ subgroups.*
+For the torus every subgroup is conjugate only to itself. So we count subgroups of $\mathbb Z \times \mathbb Z$ with index $n$. Take the shifts to the right that are still allowed. They are the multiples of some $c$. In the direction upwards let $d$ be the least positive height that occurs among the allowed shifts, with $cd = n$. A shift with this height goes $r$ steps to the right, and only the remainder of $r$ after division by $c$ matters. *So for each divisor $c$ of $n$ there are $c$ subgroups.*
 
 :::atom top.sheets.torus-coverings | The coverings of a torus
 Let $T = S^1 \times S^1$ and $n \ge 1$. Up to isomorphism $T$ has exactly $\sigma(n)$ path connected coverings with $n$ sheets, where $\sigma(n)$ is the sum of the positive divisors of $n$. The space above is each time homeomorphic to $T$.

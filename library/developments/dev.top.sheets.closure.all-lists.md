@@ -34,7 +34,7 @@ $$u + \frac1u, \qquad \omega u + \frac1{\omega u}, \qquad \omega^2 u + \frac1{\o
 Now let $w$ be given, different from $2$ and $-2$. From $u^3 + \frac1{u^3} = w$ one gets two values for $u^3$, and three values of $u$ for each. *So six values of $u$ belong to one $w$.* If $u$ is one of them, the others are
 $$\omega u, \quad \omega^2 u, \quad \frac1u, \quad \frac\omega u, \quad \frac{\omega^2}u.$$
 
-These are six rules, and each is good for all $u$ at once. In the space of the $u$ [all six points are alike][^six].
+Together with $u \mapsto u$ these are six rules, and each is good for all $u$ at once. In the space of the $u$ [all six points are alike][^six].
 
 [^six]: ![six]
   Six values of $u$ over one $w$. Three lie on a circle of radius $r$, and three on a circle of radius $\frac1r$. Rotations by thirds and $u \mapsto \frac1u$ lead from one to all.
@@ -114,7 +114,7 @@ For (c) use the remark from before: a loop that brings back one point of a norma
 
 ## The same thing with roots
 
-The points over $w$ were roots of a polynomial. A list of all points is a list of all roots. *To add all lists is to add all roots at once*, and not only one. For fields this is what one does too: one takes one root after the other into the field, until the polynomial falls into linear factors. For degree $n$ [the degree of the new field is at most $n!$](/atom/fld.adjoin.all-roots), and the reason is the same: there are at most $n!$ ways to shuffle the roots.
+The points over $w$ were roots of a polynomial. A list of all points is a list of all roots. *To add all lists is to add all roots at once*, and not only one. For fields this is what one does too: one takes one root after the other into the field, until the polynomial falls into linear factors. For degree $n$ [the degree of the new field is at most $n!$](/atom/fld.embeddings.factorial). The first root costs at most the degree $n$, the next one at most $n - 1$, and so on. If the roots are all different, the degree is the number of shuffles of the roots that come from the field, just as the number of sheets is the number of shuffles that come from loops.
 
 :::recall guess
 This was your calculation. Six values of $u$: each stands for one list of the three roots, $r(u), r(\omega u), r(\omega^2 u)$ in this order.

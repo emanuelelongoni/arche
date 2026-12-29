@@ -36,7 +36,7 @@ export default function RingRoads() {
       <p>Walk on two ring roads that touch at the crossing. One round is a or b, forwards or backwards. The picture is the map: every way to the crossing has its own place.</p>
       <div className="choose" role="group" aria-label="Walk one round">
         {STEPS.map((l) => (
-          <button key={l} type="button" disabled={at.length >= MOST && at[at.length - 1] !== -l} onClick={() => setWalk([...walk, l].slice(-60))}>
+          <button key={l} type="button" disabled={at.length >= MOST && at[at.length - 1] !== -l} onClick={() => setWalk([...walk, l])}>
             {NAME[l]}
           </button>
         ))}

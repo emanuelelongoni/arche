@@ -117,7 +117,7 @@ Follow such a choice along one full turn. It would be a lift of this loop, and i
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If every point has a neighbourhood that all motions except the identity move off itself, the space lies evenly over the space of its orbits.
-- That no motion has a fixed point is not enough for this, if there are infinitely many motions.
+- That no motion except the identity has a fixed point is not always enough for this, if there are infinitely many motions.
 - If the space above is simply connected, the loops below form the group of motions itself.
 - The rotations of space have two sheets of quaternions above them. A full turn leads from the one sheet to the other.
 - So a full turn cannot be deformed to rest with fixed ends, and two full turns can.

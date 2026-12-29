@@ -124,7 +124,7 @@ Why is every covering with two sheets normal? Why is every covering of a torus n
 A subgroup of index two [is always normal](/read/dev.grp.cosets.index-two.one-other-coset). The loops of a torus commute, so every subgroup is normal.
 :::
 
-The unfolded space belongs to the subgroup with one element. This is normal. *So the symmetries of the unfolded space form the whole group of loops of $X$.* For the line over the circle these are the shifts by whole numbers. And for a covering by [a space of orbits](/read/dev.top.sheets.rotations.belt) the group that moves the space gives the symmetries.
+The unfolded space belongs to the subgroup with one element. This is normal. *So the symmetries of the unfolded space form the whole group of loops of $X$.* For the line over the circle these are the shifts by whole numbers. And for a covering by [a space of orbits](/read/dev.top.sheets.rotations.belt) the group that moves the space gives the symmetries, if the space above is connected.
 
 ::drills normal-or-not
 
@@ -134,7 +134,7 @@ The unfolded space belongs to the subgroup with one element. This is normal. *So
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A symmetry carries each point to a point over the same place. If the space above is in one piece, one value determines it.
-- Two points over $x$ can be exchanged by a symmetry only if the same loops bring them back. For path connected and locally path connected spaces this is also enough.
+- A symmetry can carry one point over $x$ to another only if the same loops bring both back. For path connected and locally path connected spaces this is also enough.
 - Over $x$ the symmetries are the shuffles that can be exchanged with all loops.
 - All sheets are alike exactly if the subgroup is normal. With two sheets, or if the loops of $X$ commute, this is always so.
 - The three roots of $z^3 - 3z = w$ are not alike. No continuous rule makes another root out of a root.

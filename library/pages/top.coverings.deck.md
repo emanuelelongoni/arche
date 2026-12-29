@@ -68,7 +68,7 @@ neighbours:
 
 Is there a continuous way to get from a point on a spiral stair to the point one storey higher? Yes, go straight up. This rule works for every point at once, and it keeps the shadow. *It is a symmetry of the stair.* All storeys look alike.
 
-Now take three rooms over one room, joined by doors in such a way that one door leads from the first to the second, another from the second to the third, and nothing else. The room in the middle has two neighbours, the others have one. So the rooms are not alike, although one can walk from each to each.
+Now take three rooms over one room, joined by doors in such a way that one door leads from the first to the second, another from the second to the third, and the remaining door of each outer room leads back into the same room. The room in the middle has two neighbours, the others have one. So the rooms are not alike, although one can walk from each to each.
 
 :::pause
 The covering $z \mapsto z^n$ of the circle has $n$ sheets. Find all symmetries.

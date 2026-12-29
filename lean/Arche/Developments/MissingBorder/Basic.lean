@@ -45,7 +45,7 @@ theorem step_pos : 0 < step a r := by
   have : 0 < a := by linarith
   unfold step; positivity
 
-/-- Below the border the step goes up and stays below. -/
+/-- For `a > 1` and `r > 0` with `r² < a` the step goes up, and its square stays below `a`. -/
 theorem step_up (h : r ^ 2 < a) : r < step a r ∧ step a r ^ 2 < a := by
   have p : 0 < r + a := by linarith
   have q : 0 < a * (a - 1) := mul_pos (by linarith) (by linarith)
@@ -54,7 +54,7 @@ theorem step_up (h : r ^ 2 < a) : r < step a r ∧ step a r ^ 2 < a := by
   · rw [step_sq_sub ha hr]
     exact div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg q (by linarith)) (by positivity)
 
-/-- Above the border the step goes down and stays above. -/
+/-- For `a > 1` and `r > 0` with `r² > a` the step goes down, and its square stays above `a`. -/
 theorem step_down (h : a < r ^ 2) : step a r < r ∧ a < step a r ^ 2 := by
   have p : 0 < r + a := by linarith
   have q : 0 < a * (a - 1) := mul_pos (by linarith) (by linarith)
@@ -74,7 +74,7 @@ theorem one_mem_lower {a : K} (ha : 1 < a) : (1 : K) ∈ lower a := ⟨one_pos, 
 theorem upper_bound {a b : K} (hb : 0 < b) (h : a ≤ b ^ 2) : b ∈ upperBounds (lower a) :=
   fun _ hx => (lt_of_pow_lt_pow_left₀ 2 hb.le (hx.2.trans_le h)).le
 
-/-- Moving the bound: a least upper bound of `lower a` has the square `a`. If `s² < a`, the step
+/-- Moving the bound, for `a > 1`: a least upper bound of `lower a` has the square `a`. If `s² < a`, the step
 from `s` leads to an element of the set above `s`. If `s² > a`, it leads to a smaller upper
 bound. -/
 theorem sq_of_isLUB {a s : K} (ha : 1 < a) (h : IsLUB (lower a) s) : s ^ 2 = a := by

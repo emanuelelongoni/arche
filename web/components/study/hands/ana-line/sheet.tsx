@@ -33,7 +33,7 @@ export default function Sheet() {
   return (
     <>
       <p>
-        Your sheet is <Scrub value={mine.p} min={1} max={420} px={4} label="Long side" on={(p) => take(p, mine.q)} /> long and <Scrub value={mine.q} min={1} max={420} px={4} label="Short side" on={(q) => take(mine.p, q)} /> wide.
+        Your sheet is <Scrub value={mine.p} min={mine.q} max={420} px={4} label="Long side" on={(p) => take(p, mine.q)} /> long and <Scrub value={mine.q} min={1} max={mine.p} px={4} label="Short side" on={(q) => take(mine.p, q)} /> wide.
       </p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.p === mine.p && g.q === mine.q)} on={(i) => take(GIVEN[i].p, GIVEN[i].q)} label="A sheet to begin with" />
       <div className="duo">
@@ -60,9 +60,15 @@ export default function Sheet() {
           <p>
             {rest
               ? "Two squares can be cut off, and the green piece is left."
-              : s.p >= 2 * s.q
-                ? `Here the cutting ends: after one square ${s.p === 2 * s.q ? "a square is left, and after two nothing" : "the rest is too long for the second"}.`
-                : `Here the cutting ends: ${s.p === s.q ? "after one square nothing is left" : `there is no room for a square with the side ${s.q}`}.`}
+              : `Here the cutting ends: ${
+                  s.p === s.q
+                    ? "after one square nothing is left"
+                    : s.p === 2 * s.q
+                      ? "after one square a square is left, and after two nothing"
+                      : s.p > 2 * s.q
+                        ? `after the first square, one with the side ${s.p} − ${s.q} does not fit into the rest`
+                        : "after two squares the piece that is left is longer the other way"
+                }.`}
           </p>
         </div>
       </div>

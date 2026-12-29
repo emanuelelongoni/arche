@@ -44,7 +44,7 @@ export default function Border() {
           {low ? "Yours is not an upper bound." : "Yours is an upper bound, but not the least."}
         </p>
         <p>
-          The square of <Fraction r={r} /> is {low ? "less" : "greater"} than 2. Take <Fraction r={better} />. {low ? "Its square is still less than 2, so it belongs to the lower crowd. And it is larger than yours." : "Its square is still greater than 2, so it is an upper bound as well. And it is smaller than yours."}
+          The square of <Fraction r={r} /> is {low ? "less" : "greater"} than 2. Take <Fraction r={better} />. {low ? "It is positive and its square is less than 2, so it belongs to the lower crowd. And it is larger than yours." : "It is positive and its square is still greater than 2, so it is an upper bound as well. And it is smaller than yours."}
         </p>
         <p>{full ? "The page stops here, for its numbers become too long. The step goes on for ever." : tries ? `You have taken my fraction ${tries === 1 ? "once" : `${tries} times`}, and it was not the last.` : ""}</p>
       </div>

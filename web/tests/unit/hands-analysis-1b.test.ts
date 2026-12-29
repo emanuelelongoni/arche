@@ -144,13 +144,18 @@ test("paper: the number changes its sign, cutting ends, and the better fraction 
   for (const p of upTo(1, 80)) for (const q of upTo(1, 80)) {
     const s = { p, q };
     assert.equal(off(grow(s)), -off(s));
-    assert.deepEqual(cut(grow(s)), s);
-    const c = cut(s);
-    // By hand: a square of side q, and then one of side p - q, and something is left.
-    assert.equal(!!c, p - q > 0 && q - (p - q) > 0);
-    if (c) assert.ok(off(c) === -off(s) && c.p < p && c.q < q);
-    const { all, own } = family(s, 3);
-    assert.ok(all[own].p === p && !cut(all[0]) && all.length === own + 4);
+    if (p >= q) {
+      assert.deepEqual(cut(grow(s)), s);
+      const c = cut(s);
+      // By hand: a square of side q, then one of side p - q, and what is left is not longer the other way.
+      const [left, side] = [q - (p - q), p - q];
+      assert.equal(!!c, side > 0 && left >= side);
+      if (c) assert.ok(off(c) === -off(s) && c.p < p && c.q < q);
+      const { all, own } = family(s, 3);
+      assert.ok(all[own].p === p && !cut(all[0]) && all.length === own + 4);
+      // The long side is always the first number, so the sign says whether a sheet is too long.
+      for (const a of all) assert.ok(a.p >= a.q && a.q > 0 && off(a) > 0 === (Math.max(a.p, a.q) / Math.min(a.p, a.q)) ** 2 > 2);
+    }
     const b = closer(s);
     assert.ok(off(b) * off(s) > 0 && Math.sign(b.p / b.q - p / q) === -Math.sign(off(s)));
     assert.ok(Math.abs((b.p / b.q) ** 2 - 2) < Math.abs((p / q) ** 2 - 2) / 2);

@@ -13,7 +13,8 @@ the reading, with 3 in the place of 2.
 /-- The claim `m11`. The proof of `s² = 3` is `sq_of_isLUB` in `Basic.lean`: the step moves the
 bound. -/
 theorem certificate :
-    -- a third of a sheet of `r` by 1 has the sides 1 and `r/3`
+    -- a third of a sheet of `r` by 1 has the sides 1 and `r/3`; this is assumed, and the quotient is
+    -- calculated. It is the ratio of the long side to the short one for `1 ≤ r ≤ 3`.
     (∀ r : ℝ, 0 < r → 1 / (r / 3) = 3 / r) ∧
     -- the step
     (∀ r : ℝ, 0 < r →

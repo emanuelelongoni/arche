@@ -22,12 +22,12 @@ neighbours:
       - atom: grp.homs.homs-from-simple
         name: Every homomorphism from $G$ forgets nothing or everything
         says: For a group with more than one element this says the same, since the normal subgroups are the kernels.
-  stronger:
+  weaker:
     items:
       - atom: grp.homs.simple-abelian
         name: No subgroups at all except $\lbrace e \rbrace$ and $G$
         says: Then $G$ has a prime number of elements. These are also all the commutative simple groups.
-  weaker:
+  stronger:
     items:
       - atom: grp.series.characteristically-simple-group
         name: Only two characteristic subgroups
@@ -80,7 +80,7 @@ A report is a homomorphism $f$. What it reports as "nothing" are the elements $x
 | the turns of a dodecahedron, a copy of $A_5$ | yes | The class sizes do not fit. |
 | the turns of a cube, a copy of $S_4$ | no | The even ones form half. |
 | the whole numbers | no | The even numbers. |
-| the invertible matrices with two rows | no | Those of determinant $1$. |
+| the invertible real matrices with two rows | no | Those of determinant $1$. |
 
 :::pause
 Is the group with one element simple?

@@ -9,7 +9,12 @@ const account = (page: Page) => page.getByRole("button", { name: "Your journey a
 const read = (page: Page) => page.getByRole("link", { name: "Read", exact: true });
 
 async function end(page: Page) {
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  // Wait for the text and the reader's saved plan before measuring the page.
+  await expect(controls(page)).toBeAttached();
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    window.scrollTo(0, document.documentElement.scrollHeight);
+  });
   await expect(controls(page)).toBeInViewport({ ratio: 0.99 });
 }
 

@@ -34,6 +34,7 @@ for (const w of Object.values(X.W)) {
   for (let k = 1; k <= 2 * m; k++) assert.equal(range(m).reduce((s, i) => w.add(s, w.powers[(i * k) % m]), 0), k % m ? 0 : minus);
 }
 same(range(8).map((k) => X.onemore(X.W[9], k)), [4, 2, 7, 6, undefined, 3, 5, 1]);
+same(range(7).map((k) => X.onemore(X.W[8], k)), [undefined, 3, 6, 1, 5, 4, 2]);
 same(X.W[13].powers, [1, 2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7]);
 same(range(12).filter((g) => g && new Set(range(12).map((k) => Number(BigInt(g) ** BigInt(k) % 13n))).size === 12), [2, 6, 7, 11]);
 

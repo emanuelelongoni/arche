@@ -159,7 +159,7 @@ Here the same is done the other way round: one does not look for a polynomial at
 @ Can one multiply by turning?
 
 Take the world modulo $13$. Begin with $1$ and double again and again:
-$$1,\ 2,\ 4,\ 8,\ 3,\ 6,\ 12,\ 11,\ 9,\ 5,\ 10,\ 7,\ \text{and again } 1 .$$
+$$\begin{aligned} & 1,\ 2,\ 4,\ 8,\ 3,\ 6,\ 12, \\ & 11,\ 9,\ 5,\ 10,\ 7,\ \text{and again } 1 . \end{aligned}$$
 All twelve numbers other than $0$ have come, each once. Write them round a circle in this order. Then multiplying by $2$ is a turn by one place, and multiplying by $8 = 2^3$ is a turn by three places. *Two such rings, one inside the other, are a slide rule.*
 
 :::piece slide
@@ -219,19 +219,21 @@ $g^i + g^j = g^i\,(1 + \dots)$.
 
 *So a whole world is a circle and one list.* For the world with $9$ numbers and a $g$ with $g^2 = g + 1$ this is all:
 
-$$\begin{array}{c|cccccccc} k & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\ \hline Z(k) & 4 & 2 & 7 & 6 & - & 3 & 5 & 1 \end{array}$$
+$$\begin{array}{c|cccccccc} k & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\ \hline Z(k) & 4 & 2 & 7 & 6 & & 3 & 5 & 1 \end{array}$$
+
+At $4$ the list is silent, for $1 + g^4 = 0$.
 
 :::piece adder
 :::
 
 *Press two numbers on the circle. The piece adds them and shows the triangle that it uses.* Press other pairs with the same distance. What happens to the triangle?
 
-It is turned, and nothing else. For each distance there is one triangle, that of $1$, $g^k$ and $1 + g^k$, and all sums with this distance are this one in another place. The reason is $x(y + z) = xy + xz$: *turning is multiplying, and multiplying keeps sums.* This rule is the only bond between the two operations, and everything that follows hangs on it.
+It is turned, and nothing else. For each distance $k$ there is one triangle, that of $1$, $g^k$ and $1 + g^k$, and all sums with this distance are this one in another place. (For $k = 0$, or where the list is silent, only a line is left of it.) The reason is $x(y + z) = xy + xz$: *turning is multiplying, and multiplying keeps sums.* Among the rules of the beginning this is the only one in which both operations occur.
 
 :::try shortlist
 The list has much less in it than it seems. Show for all $k$ for which it is not silent
 $$Z(-k) = Z(k) - k \quad\text{and}\quad Z(pk) = p\,Z(k) ,$$
-where places are counted modulo $q - 1$ and $p$ is the prime with $q = p^n$. Then fill the list for $9$ numbers, if you know only $Z(1) = 2$ and $Z(0) = 4$.
+where places are counted modulo $q - 1$ and $p$ is the prime with $q = p^n$. Then write the list for the world with $8$ numbers and a $g$ with $g^3 = g + 1$. You know only $Z(1) = 3$.
 +++ A hint
 For the second rule compare $(1 + x)^p$ with $1 + x^p$.
 +++ Another hint
@@ -241,7 +243,7 @@ $1 + g^{-k} = g^{-k}(g^k + 1) = g^{Z(k) - k}$. This is the first rule.
 
 For $0 < i < p$ the number $\binom pi = \frac{p!}{i!\,(p-i)!}$ is divisible by $p$, since $p$ occurs above and not below. So $(1 + x)^p = 1 + x^p$ in our world. For $x = g^k$ it says $g^{pZ(k)} = 1 + g^{pk} = g^{Z(pk)}$.
 
-Now let $q = 9$ and $p = 3$, places modulo $8$. From $Z(1) = 2$ the second rule gives $Z(3) = 6$. The first gives $Z(-1) = Z(7) = 1$, and $Z(-3) = Z(5) = 6 - 3 = 3$. There remain $k = 2$ and $6$. Adding one three times brings back every number. From $7$ one more leads to $1$, and one more again to $2$. So the third step leads from $2$ to $7$: $Z(2) = 7$. And $Z(6) = 3 \cdot 7 = 21 = 5$ modulo $8$. At $4$ the list is silent, since $4$ is opposite to $0$.
+Now let $q = 8$ and $p = 2$, places modulo $7$. From $Z(1) = 3$ the second rule gives $Z(2) = 6$ and $Z(4) = 12 = 5$. The first gives $Z(6) = Z(-1) = 3 - 1 = 2$. The second again: $Z(5) = Z(12) = 4$ and $Z(3) = Z(10) = 8 = 1$. At $0$ the list is silent, since $1 + 1 = 0$. So a single entry has given all six.
 :::
 
 # A ruler for a round table
@@ -310,7 +312,7 @@ $$0,\ 0,\ 1,\ 0,\ 1,\ 2,\ 1,\ 1,\ 2,\ 0,\ 1,\ 1,\ 1 .$$
 The plane of $1$ and $g$ contains $g^k$ exactly if $u_k = 0$. So the lamps stand at $0$, $1$, $3$, $9$.
 :::
 
-Four lamps on thirteen seats, and all one needs is to add and to double. [Such sequences](R:dev.fld.power.longest-sequence.five-cards) run through all patterns before they repeat. One can perform a card trick with them.
+Four lamps on thirteen seats, and all one needs is to add and to double. Because this $g$ visits all $26$ numbers, the sequence runs through every pattern of three remainders except $0, 0, 0$ before it repeats. [With such a sequence one can perform a card trick](R:dev.fld.power.longest-sequence.five-cards).
 
 :::try shifts
 Turn the lamps together by $1, 2, \dots, N - 1$ places. Call each of the $N$ positions a *line* and each seat a *point*. Show that two different points lie on exactly one line, and that two different lines have exactly one point in common.
@@ -350,7 +352,7 @@ $$g^{i+a} = g^i + b , \quad\text{so}\quad g^i\,(g^a - 1) = b .$$
 Let first $a \ne 0$. The columns $i$ and $i + a$ lie between $1$ and $p - 1$. So $|a| < p - 1$, and $g^a \ne 1$. So $g^i$ is determined, and with it $i$, since the powers $g^1, \dots, g^{p-1}$ are different. If $a = 0$, then $b = 0$ modulo $p$. The heights also lie between $1$ and $p - 1$, so $|b| < p - 1$ and $b = 0$. This is not a shift.
 :::
 
-What was needed? A shift in time multiplies the heights by $g^a$, a shift in height adds $b$. Together they ask for a number with $g^i(g^a - 1) = b$, and such an equation has only one solution. The ladder uses addition for both shifts. There the equation says $a = b$ and does not contain $i$ at all. So either no column fits, or nearly every one.
+What was needed? A shift in time multiplies the heights by $g^a$, a shift in height adds $b$. Together they ask for a number with $g^i(g^a - 1) = b$, and for $a \ne 0$ at most one $i$ satisfies this. The ladder uses addition for both shifts. There the equation says $a = b$ and does not contain $i$ at all. So either no column fits, or every one that is still on the board after the shift.
 
 Such patterns are called Costas arrays. John Costas wrote about them in 1965 for sonar, and in the same year Edgar Gilbert published patterns of this kind. The construction with one walker gives boards with $p - 1$ columns. With two walkers one gets other sizes.
 
@@ -490,7 +492,7 @@ In the product the terms with $i$ and with $j$ cancel. The terms with $ij$ and $
 
 With a power of $2$ it is no better. Then $-1 = 1$, so $ij = ji$, and $(1 + i)^2 = 1 + i^2 = 0$.
 
-This is no special misfortune of the quaternions. Joseph Wedderburn published the general theorem in 1905: *if a finite set of numbers has all the rules except perhaps $xy = yx$, then it has this one too* ([with a proof](A:ring.witt.wedderburn)). So in a finite system, if one can divide, the order of the factors does not matter.
+This is no special misfortune of the quaternions. Joseph Wedderburn published the general theorem in 1905: *if a finite set of numbers has all the rules except perhaps $xy = yx$, then it has this one too* ([with a proof](A:ring.witt.wedderburn)). So if a finite system has all the other rules and one can divide in it, the order of the factors does not matter.
 
 *A formula is more than its values.* Over the real numbers two polynomials with the same values are the same polynomial. Here $x^q - x$ has the value $0$ everywhere and is not the polynomial $0$. In return every function has a formula.
 
@@ -508,7 +510,7 @@ In an infinite field this is false: a polynomial that is $0$ everywhere except a
 
 *No finite world is complete.* Take the product of all $x - c$ and add $1$. This polynomial has the value $1$ everywhere. So in each finite world there is an equation without a solution. One can always go on to a larger one, and the largest does not exist.
 
-*Nearly the same is not the same.* What if one gives up another rule? There are [finite systems](A:grp.permutation-groups.near-field) in which one can add, subtract, multiply and divide, but $x(y + z) = xy + xz$ holds only in this order, and $(y + z)x = yx + zx$ does not. One of them has $9$ numbers. And with $9$ points on each line there are [planes that no numbers describe](R:dev.geo.affine.coordinates.nine-players).
+*Nearly the same is not the same.* What if one gives up another rule? There are [finite systems](A:grp.permutation-groups.near-field) in which one can add, subtract, multiply and divide, but $x(y + z) = xy + xz$ holds only in this order, and $(y + z)x = yx + zx$ does not. One of them has $9$ numbers. And with $9$ points on each line there are [planes that no field describes](R:dev.geo.affine.coordinates.nine-players).
 
 ## Your own worlds
 
@@ -581,7 +583,7 @@ Is there a signal with $32$ tones whose shifted copies have at most one dot in c
 :::ours
 **Our answer.** The number of its numbers is a power $q = p^n$ of a prime, and each power occurs once. All worlds with $q$ numbers are the same. In each of them the numbers are all the solutions of the single equation $x^q = x$, so the polynomial from which one of them is made has a root in every other.
 
-Without $0$ it is a circle. One number walks round it and visits all the others, and multiplying is turning. Addition cannot be seen on this circle. One needs a list that says for each place except one where the number stands that is one more. Then each sum is a triangle from this list, turned. Because one can divide, equations of the first degree have one solution. This makes rulers that measure each distance once, and signals that agree with a shifted copy in at most one tone.
+Without $0$ it is a circle. One number walks round it and visits all the others, and multiplying is turning. Addition cannot be seen on this circle. One needs a list that says for each place except one where the number stands that is one more. Then each sum is a triangle from this list, turned. Because one can divide, $ax = b$ with $a \ne 0$ has exactly one solution. This makes rulers that measure each distance once, and signals that agree with a shifted copy in at most one tone.
 
 The numbers on the circle can also change places without disturbing any calculation: $x \mapsto x^p$ keeps sums and products. After $n$ jumps everything is back. What is back sooner, after $d$ jumps, is a smaller world with $p^d$ numbers, for each divisor $d$ of $n$ exactly one. The rings of the others are the irreducible polynomials.
 

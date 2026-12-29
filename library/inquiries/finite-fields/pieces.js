@@ -131,7 +131,7 @@ export const pieces = {
       }
       const N = (i) => X.name(w, w.powers[i]);
       say(says, `${N(a)} plus ${N(b)} ${z === undefined ? "is 0" : `is ${N(sum)}`}. The places are ${a} and ${b}, their distance is ${k}. ${z === undefined ? "Here the list is silent." : `The list says $Z(${k}) = ${z}$, and ${a} + ${z} = ${a + z}${a + z >= m ? `, that is ${sum}` : ""}.`}`);
-      say(list, next ? "Now press the second number, or the same one again." : "The thin triangle is the one of the list. It begins at the number 1.");
+      say(list, next ? "Now press the second number, or the same one again." : "The dashed figure is the one of the list. It begins at the number 1.");
     };
     box.append(side(choice([7, 13, 8, 9].map((q) => [X.W[q], `${q} numbers`]), w, (v) => ((w = v), (a = 1), (b = 2), (next = 0), draw())), says, list));
     draw();

@@ -1,0 +1,68 @@
+id: comb.disorder.large-single.proof
+kind: proof
+cluster: comb-disorder
+status: draft
+title: Each colour begins where the others end
+gist: A colour that begins late may be used as often as its first number allows, and so each new colour can double what
+  has been coloured before.
+body: |-
+  *The idea*
+
+  A colour that is used for the first time at the number $b$ may be used up to $b-1$ times without giving a large set. Before $b$ there are $b-1$ numbers. So each new colour can at most double the part that is already coloured, once this part has at least $m-1$ numbers.
+
+  *The argument*
+
+  Call a colouring of $\{1,\ldots,N\}$ bad if it has no set $Y$ as described.
+
+  *Step 1.* A colouring is bad exactly if every colour that occurs is used fewer than $\max(m,b)$ times, where $b$ is the first number with this colour. Let $Z$ be the set of all numbers of one colour. A set $Y\subseteq Z$ has at most as many elements as $Z$, and $\min Y\ge\min Z=b$. So if some $Y\subseteq Z$ is as described, then $Z$ is so too, and this means $|Z|\ge m$ and $|Z|\ge b$.
+
+  *Step 2.* If a colouring of $\{1,\ldots,N\}$ with $c$ colours is bad, then $N\le2^{c-1}(m-1)$. For $N=0$ this is clear. Let $N\ge1$, and let $b_1<b_2<\cdots<b_k$ be the first numbers of the colours that occur, so $k\le c$ and $b_1=1$. Let $n_i$ be the number of times that the $i$-th of these colours is used, and $s_i=n_1+\cdots+n_i$. By the first step $s_1=n_1\le m-1$. For $i\ge2$ all numbers smaller than $b_i$ have one of the first $i-1$ colours, so $b_i-1\le s_{i-1}$. Hence
+  $$n_i\le\max(m-1,b_i-1)\le\max(m-1,s_{i-1}).$$
+  We show $s_i\le2^{i-1}(m-1)$ by induction. For $i=1$ we have seen it. For $i\ge2$ both $m-1$ and $s_{i-1}$ are at most $2^{i-2}(m-1)$, so $s_i=s_{i-1}+n_i\le2\cdot2^{i-2}(m-1)$. For $i=k$ we get $N=s_k\le2^{k-1}(m-1)\le2^{c-1}(m-1)$.
+
+  *Step 3.* For $N=2^{c-1}(m-1)$ there is a bad colouring. If $m=1$, then $N=0$ and nothing has to be coloured. Let $m\ge2$. Give the first colour to $1,\ldots,m-1$. For $2\le i\le c$ give the $i$-th colour to the numbers $x$ with
+  $$2^{i-2}(m-1)<x\le2^{i-1}(m-1).$$
+  The first colour is used $m-1$ times. The $i$-th colour is used $2^{i-2}(m-1)$ times, and its first number is $2^{i-2}(m-1)+1$. So the colouring is bad by the first step.
+
+  *Step 4.* The least $N$ are as claimed. The restriction of a bad colouring to $\{1,\ldots,N-1\}$ is bad, so by the third step there are bad colourings for all $N\le2^{c-1}(m-1)$, and by the second step there are none for larger $N$. If only $|Y|\ge m$ is asked, a colouring without such a $Y$ uses each colour at most $m-1$ times, so $N\le c(m-1)$, and for $N\le c(m-1)$ there is one. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/16-paris-harrington.md
+  original: true
+references: []
+proves: comb.disorder.large-single
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Bad colourings
+  output: A colouring is bad exactly if every colour that occurs is used fewer than $\max(m,b)$ times, where $b$ is the
+    first number with this colour.
+- id: s2
+  title: The bound
+  output: If a colouring of $\{1,\ldots,N\}$ with $c$ colours is bad, then $N\le2^{c-1}(m-1)$.
+  after:
+  - s1
+- id: s3
+  title: Blocks that double
+  output: For $N=2^{c-1}(m-1)$ there is a bad colouring.
+  after:
+  - s1
+- id: s4
+  title: The least numbers
+  output: The least $N$ are as claimed.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: There are at most c colours.
+  used_in:
+  - s2
+  - s4
+- hypothesis: $m\ge1$.
+  used_in:
+  - s2
+  - s3
+  - s4

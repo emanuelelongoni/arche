@@ -1,0 +1,16 @@
+id: comb.disorder.false-one-value
+kind: refuted-claim
+cluster: comb-disorder
+status: draft
+title: Do small values become constant?
+gist: It is claimed that a number at most as large as the smallest element of a set takes a single value on a suitable part.
+body: |-
+  Let $r\ge1$. There is $N>r$ such that for every function $f$ that assigns to each subset $S$ of $\{1,\ldots,N\}$ with $r$ elements a number in $\{0,1,\ldots,\min S\}$ there is a set $H\subseteq\{1,\ldots,N\}$ with $r+1$ elements such that $f$ has the same value on all subsets of $H$ with $r$ elements.
+source:
+  path: docs/commissions/trust-2026-12/16-paris-harrington.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.hypergraph
+  capability: compare
+  reason: With a fixed number of values this is Ramsey's theorem.

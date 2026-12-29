@@ -1,0 +1,26 @@
+id: x.logic.proof-theory.missing-set
+kind: problem
+cluster: logic-proof-theory
+status: draft
+title: Where the large set is missing
+gist: Look at the numbers for which a model of arithmetic has no large set of one colour.
+body: |-
+  Let $\mathrm{PH}$ and $P$ be as in [[logic.proof-theory.paris-harrington]]. Let $I$ be a model of $\mathrm{PA}$ in which $\mathrm{PH}$ is false.
+
+  (a) Let $r,c,m\in I$ with $1\le r\le m$ and $1\le c$, such that no $N\in I$ satisfies $P(r,c,m,N)=0$. Show that at least one of $r$, $c$ and $m$ is larger than every numeral $\overline n$ in $I$.
+
+  (b) Show that the theory that consists of $\mathrm{PA}$ and $\neg\mathrm{PH}$ is free of contradiction, although it contains a false sentence.
+source:
+  path: docs/commissions/trust-2026-12/16-paris-harrington.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.paris-harrington
+  capability: read
+  reason: Know the sentence and the three claims about it.
+exercises:
+- atom: logic.proof-theory.paris-harrington
+  capability: apply
+cue: hinted
+difficulty:
+- idea

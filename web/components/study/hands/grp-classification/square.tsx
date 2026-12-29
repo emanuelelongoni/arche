@@ -27,7 +27,7 @@ export default function Square() {
   const back = powerOf(t, d - 1, l);
   return (
     <>
-      <p>The residues other than 0 modulo ℓ. One step on the circle multiplies by {generator(l)}. Press the t that b shall have.</p>
+      <p>The residues other than 0 modulo ℓ. One step on the circle multiplies by {generator(l)}. Try a t: can an element b of order 4 have bab⁻¹ = aᵗ, where a has order ℓ?</p>
       <Choose names={LS.map((x) => `ℓ = ${x}`)} at={LS.indexOf(l)} on={(i) => set({ l: LS[i], t: LS[i] - 1 })} label="The prime ℓ" />
       <div className="duo">
         <svg viewBox="0 0 320 320" className="art art--square rings" role="group" aria-label={`The residues modulo ${l} on a circle`}>
@@ -55,13 +55,13 @@ export default function Square() {
             {d === 2 && <>b inverts a, and b² commutes with a. This is Dic<sub>{l}</sub>.</>}
             {d === 4 && (
               <>
-                b² inverts a. This is F<sub>{4 * l}</sub>. For t = {back} one runs round the same square the other way, and gets the same group.
+                b² inverts a. This is F<sub>{4 * l}</sub>. For t = {back} one runs round the same square the other way, and gets an isomorphic group.
               </>
             )}
             {!good && <Raised>{`b^4 = e must leave a alone. But to multiply four times by t is to multiply by ${powerOf(t, 4, l)}. So no b of order 4 does this.`}</Raised>}
           </p>
           <p>
-            Among the {l - 1} points on the circle there is {four ? "a square" : "no square"}, since 4 {four ? "divides" : "does not divide"} {l - 1}. So for groups with {4 * l} elements and a cyclic subgroup of order 4 there are {four ? "three" : "two"} possibilities.
+            {four ? "Two numbers t on the circle give a square" : "No number t on the circle gives a square"}, since 4 {four ? "divides" : "does not divide"} {l - 1}. So for groups with {4 * l} elements and a cyclic subgroup of order 4 there are {four ? "three" : "two"} possibilities up to isomorphism.
           </p>
         </div>
       </div>

@@ -56,8 +56,8 @@ theorem as_power [Finite G] {x : G} (hx : x ∈ zpowers a) : ∃ t < orderOf a, 
   obtain ⟨t, ht, h⟩ := hx
   exact ⟨t, Finset.mem_range.1 ht, h⟩
 
-/-- If `b` commutes with `a`, and half of the group consists of powers of `a`, the group is
-commutative. -/
+/-- If half of the group consists of powers of `a`, and an element `b` outside this half commutes
+with `a`, the group is commutative. -/
 theorem comm_of_half (hi : (zpowers a).index = 2) (hb : b ∉ zpowers a) (h : b * a = a * b) :
     ∀ x y : G, x * y = y * x := by
   have key : ∀ x ∈ closure {a, b}, ∀ y ∈ closure {a, b}, x * y = y * x := by
@@ -77,8 +77,9 @@ theorem comm_of_half (hi : (zpowers a).index = 2) (hb : b ∉ zpowers a) (h : b 
   rw [generate hi hb] at key
   exact fun x y => key x trivial y trivial
 
-/-- If an element of order `2` outside inverts `a`, the group is that of the symmetries of a regular
-polygon. -/
+/-- Let a group with `2n` elements have an element `a` of order `n`. If an element of order `2`
+outside the powers of `a` inverts `a`, the group is the dihedral group, for `n ≥ 3` that of the
+symmetries of a regular polygon. -/
 theorem dihedral_of_rules [NeZero n] (hG : Nat.card G = 2 * n) (ha : orderOf a = n)
     (hb : b ∉ zpowers a) (h2 : b ^ 2 = 1) (h : b * a * b⁻¹ = a⁻¹) :
     Nonempty (G ≃* DihedralGroup n) := by
@@ -92,7 +93,8 @@ theorem dihedral_of_rules [NeZero n] (hG : Nat.card G = 2 * n) (ha : orderOf a =
   exact Split.iso ⟨hc, hi, ho, hd, surj_of_card hi ho hd (by rw [hG]; simp [mul_comm])⟩
     (split_dihedral n)
 
-/-- If an element of order `2` outside commutes with `a`, the group is `Cₙ × C₂`. -/
+/-- Let a group with `2n` elements have an element `a` of order `n`. If an element of order `2`
+outside the powers of `a` commutes with `a`, the group is `Cₙ × C₂`. -/
 theorem product_of_rules [NeZero n] (hG : Nat.card G = 2 * n) (ha : orderOf a = n)
     (hb : b ∉ zpowers a) (h2 : b ^ 2 = 1) (h : b * a * b⁻¹ = a) :
     Nonempty (G ≃* C n × C 2) := by

@@ -15,8 +15,10 @@ piles:
     answer: 1
     explanation: 'The word is $abb^{-1}$. The last two letters cancel, and $a$ is left. The walk went over the right thread and came back the same way, so this part can be pulled back.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSurgeryNoProcedureTheSuspects2/Exercises.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSurgeryNoProcedureTheSuspects2.Exercises.which_word
+      scope: "The stated signed crossings give the conjugacy class of the left generator, distinct from the classes of the other three choices."
 - name: gap
   title: What the group does not say
   show: 1
@@ -50,8 +52,10 @@ piles:
     answer: [2]
     explanation: 'Without the third law we have $a = b^2$, and so $b^4 = a^2 = b^3$, that is, $b = 1$ and $a = 1$. Without the first law the group is cyclic of order $4$, with the generator $a$ and $b = a^2$. Without the second law it is cyclic of order $2$, with the generator $b$ and $a = 1$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSurgeryNoProcedureTheSuspects2/Relators.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSurgeryNoProcedureTheSuspects2.Relators.may_be_traded
+      scope: "Exactly omission of the third law yields the trivial group; the other two omissions yield the stated cyclic groups."
   - id: dev.top.surgery.no-procedure.the-suspects/the-same-number
     marks: {purpose: an-invariant-that-does-not-help, capability: explain, about: [x.top.surgery.same-group, top.surgery.finite-list], needs: [], world: closed spaces of dimension four, load: 2, belief: The Euler characteristic can tell the suspects apart.}
     form: numbers
@@ -60,8 +64,10 @@ piles:
     answer: [12, 12]
     explanation: 'It is $2 - 2 \cdot 3 + 2 \cdot 8 = 12$ in both cases, since only the number of the laws counts. So all suspects for fixed numbers of letters and laws have the same Euler characteristic, and it cannot help to tell them apart.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSurgeryNoProcedureTheSuspects2/Exercises.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSurgeryNoProcedureTheSuspects2.Exercises.the_same_number
+      scope: "Using the stated initial characteristic and increment, the eight surgeries give 12 for either five-law list."
 - name: logic
   title: Where finitely many is used
   show: 1
@@ -76,5 +82,7 @@ piles:
     answer: 2
     explanation: 'Finitely many programs can be written into one. For infinitely many one would need a single program that produces $A_i$ from $i$, and nobody has said that there is one. Even with it the search would not stop for a space that is none of the $L_i$, so the aim would still not be reached.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevTopSurgeryNoProcedureTheSuspects2/Programs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevTopSurgeryNoProcedureTheSuspects2.Programs.infinitely_many
+      scope: "Each individual type and finite prefix is decidable, yet those facts imply neither a uniform tester nor a decidable full union."

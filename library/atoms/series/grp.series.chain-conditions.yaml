@@ -42,3 +42,10 @@ relations:
   target: grp.order.chain-conditions
   reason: Max, Min, Max-n, Min-n, Max-sn and Min-sn are the ascending and descending chain conditions
     of a poset, applied to the subgroups, the normal subgroups and the subnormal subgroups of a group.
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: One pair of conditions is about these subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Another pair is about normal subgroups.

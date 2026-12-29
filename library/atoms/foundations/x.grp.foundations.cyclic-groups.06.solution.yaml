@@ -42,8 +42,13 @@ references:
 - grp.zoo.units-mod-n
 annotations:
   technique_note:
-  - None from the registry. The solution computes powers and uses that every order divides the order of
-    the group to cut the work to one power per prime.
+  - None from the registry. The solution computes powers and uses that every order divides the order of the group
+    to cut the work to one power per prime.
   related_uses:
-  - '[[grp.foundations.eg-cyclic-or-not-units-mod-5-and-15]]; Exercise 19, which explains the pattern;
-    [[grp.zoo.units-mod-n]].'
+  - '[[grp.foundations.eg-cyclic-or-not-units-mod-5-and-15]]; Exercise 19, which explains the pattern; [[grp.zoo.units-mod-n]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B15.lean
+  declaration: Arche.Lessons.Sol.L1.B15.solution06
+  scope: For every n from 2 to 20 the unit group mod n is cyclic exactly when n is not 8, 12, 15, 16 or 20; the
+    named generator generates in each cyclic case, and the largest element orders in the other cases are 2, 2, 4,
+    4, 4. The general generator test and the table of power checks are not stated as theorems.

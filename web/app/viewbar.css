@@ -1,0 +1,69 @@
+/* The ways to look at the whole catalogue, in the line at the top of each of them. */
+.viewbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  font-size: 15.5px;
+  font-style: italic;
+  white-space: nowrap;
+}
+.viewbar a {
+  padding: 8px 11px;
+  border-radius: 999px;
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.viewbar a:hover {
+  color: var(--ink);
+}
+.viewbar [aria-current] {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+/* The bar has the map already. */
+.viewbar ~ .top__map {
+  display: none;
+}
+/* Where the line is too short for it, it has a line of its own beneath. */
+@media (max-width: 1239px) {
+  .viewbar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 46px;
+    padding: 0 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--air);
+    border-bottom: var(--hairline) solid var(--glass-stroke);
+  }
+  .viewbar a {
+    flex: none;
+  }
+  .top:has(.viewbar) {
+    margin-bottom: 46px;
+  }
+  .crown .viewbar {
+    background: color-mix(in srgb, var(--air) 85%, transparent);
+    border: 0;
+  }
+  .crown .side {
+    top: 112px;
+    max-height: calc(100% - 196px);
+  }
+  .crown .listing {
+    top: 110px;
+  }
+  .subject {
+    scroll-margin-top: 126px;
+  }
+}
+/* There the panel of the map is a sheet at the foot (globals.css). */
+@media (max-width: 720px) {
+  .crown .side {
+    top: auto;
+    max-height: none;
+  }
+}

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Belief } from "../../lib/study/known";
 import { rightly } from "../../lib/study/known";
 import { keep, type Logged } from "../../lib/study/drilled";
+import { shows } from "../../lib/study/signs";
 import { again, answers, type Asks, type NextData, type NextReading } from "../../lib/study/next";
 import { Drill } from "../Drill";
 import { Html } from "../Html";
@@ -71,6 +72,8 @@ export function Back({ data: d, belief: b, of, lacks, onDone }: { data: NextData
   const r = d.readings[of];
   const { got, wait } = useAsks(r);
   const [turn, setTurn] = useState(0);
+  // The answer fits a mistake, and the drill itself offers a question about it. A second offer would only confuse.
+  const [led, setLed] = useState(false);
   const [result, setResult] = useState<Logged["result"] | null>(null);
   // Chosen once for each turn: the answer itself must not change the question.
   const q = useMemo(() => got && again(got.pool, answers(), lacks, Date.now()), [got, turn]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -86,10 +89,18 @@ export function Back({ data: d, belief: b, of, lacks, onDone }: { data: NextData
         onDone={(x, given) => {
           answered(d, b, of, drill.id, x, given, q.hard);
           setResult(x);
+          setLed(x === "wrong" && shows(drill.signs, given) !== null);
           if (x === "right" || turn > 0) onDone();
         }}
       />
-      {other && other.id !== drill.id && (
+      {led && turn === 0 && (
+        <p className="pile__next">
+          <button type="button" className="drill__link" onClick={onDone}>
+            Go on
+          </button>
+        </p>
+      )}
+      {!led && other && other.id !== drill.id && (
         <p className="pile__next">
           <button
             type="button"
@@ -106,7 +117,7 @@ export function Back({ data: d, belief: b, of, lacks, onDone }: { data: NextData
           </button>
         </p>
       )}
-      {result && result !== "right" && (
+      {!led && result && result !== "right" && (
         <p className="quiet">
           If the explanation is not enough, it is built up in{" "}
           <Link href={r.href}>

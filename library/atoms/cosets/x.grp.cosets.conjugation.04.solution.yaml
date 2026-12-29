@@ -30,8 +30,8 @@ annotations:
   - '[[tech.turn-coset-equality-into-membership]].'
   related_uses:
   - The subgroup $N$ is the normaliser [[grp.cosets.normaliser]]; the count of conjugates is the orbit–stabiliser
-    theorem [[grp.actions.orbit-stabiliser-index]] for $G$ acting on its subgroups by conjugation, which is
-    how [[grp.sylow.counting]] begins.
+    theorem [[grp.actions.orbit-stabiliser-index]] for $G$ acting on its subgroups by conjugation, which is how
+    [[grp.sylow.counting]] begins.
 requires:
 - atom: grp.cosets.conjugation-preserves-structure
   capability: apply
@@ -39,3 +39,8 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: y^{-1} x in N is the same as xN = yN.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B35.lean
+  declaration: Arche.Lessons.Sol.L1.B35.conjugation04
+  scope: Both parts for all groups and subgroups, including the bijection from left cosets of N onto the set of
+    conjugates.

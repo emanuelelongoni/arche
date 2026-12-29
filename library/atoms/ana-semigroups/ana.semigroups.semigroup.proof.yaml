@@ -61,3 +61,13 @@ lean:
     derivative of T(t-s)S(s)x. Differences: integrals are Bochner integrals (the remark on Riemann sums is not formalised),
     and A R(λ)x = R(λ)Ax is obtained from T(h)R(λ) = R(λ)T(h) and the continuity of R(λ) instead of approximating
     sums and closedness.'
+requires:
+- atom: ana.operators.bounded
+  capability: read
+  reason: The operators of the semigroup have norm at most one.
+- atom: ana.integral.fundamental-one
+  capability: recognise
+  reason: The means of the orbit over short intervals tend to its value, as for functions with values in the numbers.
+- atom: top.baire.complete
+  capability: apply
+  reason: The space is complete, so the integrals of the orbit converge.

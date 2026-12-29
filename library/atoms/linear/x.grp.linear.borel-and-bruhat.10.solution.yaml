@@ -63,20 +63,20 @@ references:
 - tech.restrict-the-action-to-a-subgroup
 annotations:
   technique_note:
-  - '[[tech.restrict-the-action-to-a-subgroup]]: the orbits of $\Gamma$ on pairs are the orbits of the point
-    stabiliser $H$ on $X$, and these are the double cosets. [[tech.act-on-cosets]] for the set $X$.'
+  - '[[tech.restrict-the-action-to-a-subgroup]]: the orbits of $\Gamma$ on pairs are the orbits of the point stabiliser
+    $H$ on $X$, and these are the double cosets. [[tech.act-on-cosets]] for the set $X$.'
   related_uses:
   - '[[grp.actions.double-cosets]], [[grp.actions.orbits-on-cosets-are-double-cosets]] and [[grp.actions.orbits-on-pairs]]
-    state the general facts; [[grp.linear.psl2-two-transitive]] and [[grp.linear.sl-two-transitive-on-points]]
-    are 2-transitivity proved directly; [[grp.linear.bruhat.proof-relative-position-of-two-flags]] is (a) used
-    in the other direction.'
+    state the general facts; [[grp.linear.psl2-two-transitive]] and [[grp.linear.sl-two-transitive-on-points]] are
+    2-transitivity proved directly; [[grp.linear.bruhat.proof-relative-position-of-two-flags]] is (a) used in the
+    other direction.'
 relations:
 - relation: illuminates
   target: grp.actions.orbits-on-cosets-are-double-cosets
   reason: Fixing the first coordinate reduces the pair action to subgroup orbits on cosets.
 title: The relative position of two cosets
-gist: Double cosets classify pairs of flags and give transitivity on distinct pairs precisely in dimension
-  two for $n\ge2$.
+gist: Double cosets classify pairs of flags and give transitivity on distinct pairs precisely in dimension two for
+  $n\ge2$.
 requires:
 - atom: grp.linear.flag-action
   capability: apply
@@ -123,3 +123,10 @@ parts:
 - id: argument
   title: The argument
   reason: Checking the correspondence before specialising to flags explains which orbit has to be removed.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B16.lean
+  declaration: Arche.Lessons.Sol.L4.B16.solution10
+  scope: 'All three parts: the bijection from orbits of pairs of cosets to double cosets for any group and subgroup,
+    the two-orbit criterion for a proper subgroup, and for GL_n over any field the count n! of double cosets of
+    B, two-point transitivity on lines of the plane, transitivity on complete flags, n!-1 orbits of pairs of distinct
+    flags and n!>2 for n at least 3. Points of the projective line are taken as one-dimensional subspaces of F^2.'

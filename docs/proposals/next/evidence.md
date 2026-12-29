@@ -30,6 +30,36 @@ Junyi Academy published the answers of 247,606 learners to 722 exercises of scho
 
 School exercises are not proofs, and these numbers may be different here.
 
+## The repairs of 28 December
+
+The tables above and below were made on 24 and 25 December, with fewer readings and the calculation of that time. With 442 readings in thirteen subjects a fresh look found four faults. The simulations had not shown them, because they ran on four subjects and no invented learner had begun nothing.
+
+| Fault | Before | Now |
+|---|---|---|
+| Somebody who says "Nothing yet" everywhere: how probable the first readings of the subjects seemed | 0.65 to 0.67 | 0.23 to 0.26 |
+| The same answers with another draw of the 1200 sets: readings whose probability moved by more than 0.2 | 12 to 77 of 442 | none, and none by more than 0.1, with four draws of four examples |
+| A step deeper after twenty times "Not sure" | offered | needs a sign that you have what it starts from |
+| After 1,800 answers about 300 readings: readings it still knew of | 166 | 300 |
+
+The second came from the way the sets were drawn. Now they are built reading by reading, each choice weighed by the answers, and at the end each subject of each set is drawn anew as a whole, and kept or not by how well it fits. A test compares the outcome with an exact count on small examples.
+
+A fifth fault came to light during the repair: whoever had begun nothing could press *I know this* and see no change. The word of the reader now counts as three answers.
+
+Twelve invented learners of each kind study for twelve weeks in all thirteen subjects (`node web/scripts/simulate-study.mjs 12 84`), with the engine before and after:
+
+| Learners | The proposal fits, before | Now | Mean squared error, before | Now | Readings still there a month later, before | Now |
+|---|---|---|---|---|---|---|
+| As the calculation expects | 89 ± 3% | 88 ± 4% | 0.043 | 0.036 | 53.0 ± 2.1 | 51.5 ± 2.1 |
+| Had begun nothing | 88 ± 2% | 93 ± 1% | 0.011 | 0.002 | 44.2 ± 1.0 | 44.8 ± 0.9 |
+| Knew much before | 81 ± 4% | 85 ± 3% | 0.091 | 0.080 | 108.3 ± 12.1 | 109.3 ± 12.0 |
+| Knew things here and there | 69 ± 4% | 69 ± 3% | 0.203 | 0.197 | 134.4 ± 12.2 | 133.1 ± 12.4 |
+
+So the repairs help those who begin, and for the others this shows no difference beyond chance. It is no evidence that real readers learn more.
+
+The same evening the page was opened as a beginner who names no subject, and it offered the first reading on rings, "What does it mean that a ring acts?". By the plan it needs nothing, but its examples are groups. The plan says so under `helps`, and the engine had not read that. Now a reading was worth up to 30% less to somebody who has nothing of what helps with it. The 30% was a guess. The first proposal is now one that nothing else would have helped. In the simulation nothing changes beyond chance: proposals fit 93% before and now for those who had begun nothing, and 69% before and now for those who knew things here and there.
+
+On the evening of 28 December the 30% became 40%. At 30% the first proposal for a beginner still hung on the draws in 4 of 336 cases (24 draws, each with "Not sure" in one of the thirteen subjects or in none), and one more reading in the plan was enough to change it. At 35% and more it happened in none of them. For twenty invented beginners over 84 days the change makes no difference beyond chance: proposals fit 92% before and 89 ± 2% now with check-ups, 91% before and 92% now without them. The test now looks at several draws.
+
 ## Known before, or learned here?
 
 Invented learners study for sixteen weeks, one reading on each of five days a week, 80 readings in four subjects. They forget; what they work on lasts longer, and what stands on it helps by the 0.28 above. The engine sees only their answers (`node web/scripts/simulate-study.mjs 40 112`; 40 learners, the same for every way; standard errors of the last column 0.6 to 2.4).
@@ -108,6 +138,23 @@ Sixty invented readers of each kind walk to a goal, after an assessment of at mo
 | The whole way, nothing passed over | 17.6 | 3.4 | 74% | 17.1 | 3.1 | 78% |
 
 So the site uses 0.8. A best next step that knows only the subjects, and not the goal, took more than 70 readings and brought about 60%; it was not made for this. The readers are invented, the shares of understanding are assumptions, and with 60 readers differences of a few points mean nothing. The last way does nearly as well as a path here, because these readers know little on the way: 2 to 5 readings of 17.
+
+## A goal of several weeks, and how wide its mix should be
+
+Sixteen invented learners who study everything, 84 days, one reading on each of five days a week (`node web/scripts/simulate-study.mjs 16 84 "mix:"`, 28 December 2026). Each value has its standard error. "Links" counts the pairs of readings from different subjects, both still there a month later, of which one needs or helps the other. "Whole" counts inquiries of which everything is there.
+
+| Way | Proposal fits | Needs are there | Still there a month later | Links | Whole | Subjects |
+|---|---|---|---|---|---|---|
+| One reading at a time, as before | 0.91 ± 0.01 | 0.98 ± 0.01 | 53.3 ± 2.2 | 4.1 ± 1.1 | 1.9 ± 0.3 | 5.8 ± 0.5 |
+| A goal, only going on | 0.89 ± 0.02 | 0.95 ± 0.01 | 53.8 ± 1.7 | 5.8 ± 1.4 | 3.2 ± 0.3 | 6.3 ± 0.5 |
+| A goal, with something near | 0.90 ± 0.01 | 0.95 ± 0.01 | 53.2 ± 1.5 | 6.3 ± 1.0 | 3.2 ± 0.4 | 6.7 ± 0.4 |
+| **A goal, the mix of the page** | 0.87 ± 0.01 | 0.94 ± 0.01 | 51.7 ± 1.9 | 7.1 ± 1.3 | 2.8 ± 0.4 | 7.2 ± 0.4 |
+| A goal, wide | 0.86 ± 0.02 | 0.92 ± 0.02 | 51.5 ± 2.1 | 7.2 ± 1.1 | 2.3 ± 0.3 | 7.1 ± 0.4 |
+| A goal, very wide | 0.89 ± 0.02 | 0.95 ± 0.01 | 53.4 ± 1.8 | 6.5 ± 0.9 | 3.4 ± 0.3 | 7.1 ± 0.4 |
+
+A goal costs a little of the fit, since a plan for weeks cannot follow every answer. No way makes these learners keep measurably more or less. With a goal they bring more inquiries to an end and perhaps join more across subjects. Between the mixes there is no difference that sixteen learners can show, so **no optimal mix is known**. The mix of the page is a judgement: enough of one thing to get somewhere, and something of another subject every week. The learners do not get tired or curious, and they gain nothing from seeing how things hang together, which is the reason for going wide at all. Only real readers can decide it.
+
+A first version took ground that was there with a probability of 0.6. Its proposals fitted in 77% only. The goal now stands on what is there with 0.75, or comes earlier in it.
 
 ## What is still a guess
 

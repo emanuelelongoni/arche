@@ -148,7 +148,7 @@ export default function OwnPattern() {
               Orders of the centres on no mirror: {list(m.free)}. Orders of the centres on mirrors: {list(m.corners)}. Number of borders: {m.borders}.
               {c.over !== "none" && !m.borders && " The plane is turned over, and there is no mirror."}
             </p>
-            {origin === kind && <p>One gets the same kind if the origin goes to itself. Only the place of the origin is another one.</p>}
+            {origin === kind && <p>One gets the same kind if the origin goes to itself. A shift of the origin carries one group of motions to the other. If the foot moves by the same shift, so does the whole picture.</p>}
             {kind === "pmg" && <p>There are mirrors in one direction, and only glides in the other.</p>}
           </>
         ) : (

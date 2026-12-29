@@ -16,5 +16,5 @@ test("a pattern put together: its kind, the impossible case, and the pin in anot
   await press("half the first shift");
   await expect(plate).toContainText("There is no such pattern.");
   await press("half of both");
-  await expect(plate).toContainText("Only the place of the origin is another one.");
+  await expect(plate).toContainText("A shift of the origin carries one group of motions to the other.");
 });

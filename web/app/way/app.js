@@ -791,7 +791,7 @@ export function mountWay(root) {
   function placeTree(pane, o, fallback = null) {
     pane.classList.add("tree-pane");
     const at = chosen ?? fallback;
-    if (at !== null && (o.id !== "all" || o.stages[at]?.read.length)) {
+    if (o.stages[at] && (o.id !== "all" || o.stages[at].read.length)) {
       if (innerWidth < 860) pane.insertAdjacentHTML("beforebegin", stage(o, at));
       else $("aside").insertAdjacentHTML("beforeend", stage(o, at));
     }

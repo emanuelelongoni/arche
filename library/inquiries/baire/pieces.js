@@ -207,10 +207,11 @@ export const pieces = {
     let list, part = 0.6;
     const act = (g) => {
       if (part === 1) return says(words, X.cutWords(list, true));
-      if (list.length < 40) list = X.lay(list, g, part);
-      keep(svg, draw);
+      const old = list;
+      if (list.length < 600) list = X.lay(list, g, part);
+      keep(svg, () => draw(old === list));
     };
-    const draw = () => {
+    const draw = (narrow) => {
       svg.replaceChildren();
       S("line", { x1: 0, x2: 1000, y1: 0, y2: 0, class: "cut__rest" }, svg);
       for (const [a, b] of list) S("rect", { x: a * 1000, width: Math.max(1.5, (b - a) * 1000), y: -24, height: 48, class: "cut__piece" }, svg);
@@ -223,14 +224,15 @@ export const pieces = {
         S("rect", { x: mid - w / 2, width: w, y: -50, height: 100, class: "cut__far" }, g);
         press(g, `Gap ${i + 1} of ${all.length}`, () => act(i));
       });
-      says(words, X.cutWords(list));
+      says(words, X.cutWords(list, false, narrow));
     };
     const start = () => ((list = X.firstPieces), draw());
     const kinds = choice([[0.6, "a piece in the middle"], [0.96, "nearly the whole gap"], [1, "from end to end"]], part, (p) => (part = p));
     box.append(side(words, el('<p class="quiet">Lay into the gap that I press:</p>'), kinds, buttons([["Into every gap", () => {
       if (part === 1) return says(words, X.cutWords(list, true));
+      const old = list;
       for (let i = X.gaps(list).length - 1; i >= 0 && list.length < 600; i--) list = X.lay(list, i, part);
-      draw();
+      draw(old === list);
     }], ["Begin again", start]])));
     start();
   },

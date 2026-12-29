@@ -51,7 +51,7 @@ The plan did not use anything about fractions except that they fit on a list. Th
 :::try alone
 Suppose that you always write a single $5$. At each of my turns I take the first fraction on the list that can still come out, and I write the smallest digit that rules it out. (If it has two rows and both are still possible, the digit has to rule out both.) Which number comes out? Is it a number that one can *know*?
 +++ Ours
-Everybody can calculate it, digit after digit, as far as they like. The list of the fractions is given, your digits are given, and my digits follow from a rule. It begins with $0.51505050$. This looks as if it repeated itself, but it cannot go on like this for ever. For $0.51505050\dots$ would be the fraction $\frac{5099}{9900}$, and that is on the list too.
+Everybody can calculate it, digit after digit, as far as they like. The list of the fractions is given, your digits are given, and my digits follow from a rule. It begins with $0.51505150$. This looks as if it repeated itself, but it cannot go on like this for ever. For $0.51505150\dots$ would be the fraction $\frac{5150}{9999}$, and that is on the list too.
 
 So the plan is more than a proof that there are numbers which are not fractions. It is a recipe for one, although the number will never have a name of its own.
 :::
@@ -541,7 +541,7 @@ If I had a plan, $S$ would be small. Then the rows outside $S$ would form a smal
 If you had a plan, there would be a beginning $p$ such that the rows that begin with $p$ and are outside $S$ form a small set. Now exchange in the same way the digit that comes right after $p$. So the rows that begin with $p$ and lie in $S$ form a small set, too. Then all rows that begin with $p$ form a small set, and they do not.
 :::
 
-Is there such a wish? Call two rows related if they differ at finitely many places only. Choose from each family of related rows one member. Let $S$ contain a row if its differences from the chosen member of its family, added up over all places, give an even number. This does what we want. But we had to choose one member from each of infinitely many families, without any rule, and more families than fit on a list. This is the *axiom of choice*. Is it necessary?
+Is there such a wish? Call two rows related if they differ at finitely many places only. Choose from each family of related rows one member. Let $S$ contain a row if its differences from the chosen member of its family, added up over all places, give an even number. This does what we want. But we had to choose one member from each of infinitely many families, without any rule, and more families than fit on a list. This is the *axiom of choice*. Can one also build such a wish step by step, from beginnings?
 
 :::try simple
 Let $B_p$ be the set of all rows that begin with $p$. Call a wish *simple* if one can make it from the sets $B_p$ by taking unions of lists and complements, again and again. Show that for a simple wish one of us has a plan.

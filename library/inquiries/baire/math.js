@@ -24,13 +24,19 @@ export const rowsOf = ([p, q]) => {
   for (let k = 0, r = p; r; k++) (r = (r * 10) % q), (last = k);
   return [at, (k) => (k < last ? at(k) : k === last ? at(k) - 1 : 9)];
 };
-const LIST = fractions(400), ROWS = LIST.map(rowsOf);
-/** How many fractions at the head of the list are excluded for good by a beginning. */
-export const excluded = (digits) => {
-  const i = ROWS.findIndex((rows) => rows.some((r) => digits.every((d, k) => r(k) === d)));
-  return i < 0 ? ROWS.length : i;
+/** The simplest fraction between n/d and m/e, ends included: the smallest denominator, and then the smallest numerator. */
+const simplest = (n, d, m, e) => {
+  const w = n / d;
+  if (w * d === n) return [w, 1n];
+  if (m / e > w) return [w + 1n, 1n];
+  const [q, p] = simplest(e, m - w * e, d, n - w * d);
+  return [w * q + p, q];
 };
-export const nameOf = (i) => (LIST[i][1] === 1 ? `${LIST[i][0]}` : `\\frac{${LIST[i][0]}}{${LIST[i][1]}}`);
+/** The first fraction on the list that can still come out after these digits. */
+export const firstLeft = (digits) => {
+  const a = BigInt(`0${digits.join("")}`), t = 10n ** BigInt(digits.length);
+  return simplest(a, t, a + 1n, t);
+};
 const HALF = "70710678118654752440084436210484903928483593768847403658833986899536623923105351942519376716382078636750692311545614851246241802792536860632206074854996791570661133296375279637789997525057639103028573505477998580298513726729843100736425870932044459930477616461524215435716072541988130181399762570399484362669827316590441482031030762917619752737287514";
 export const wishes = {
   fraction: "a fraction",
@@ -44,8 +50,9 @@ export const reply = (wish, digits) => {
   if (wish === "seven") return [7];
   if (wish === "root") return [digits.every((d, i) => d === +HALF[i]) ? (+HALF[k] + 1) % 10 : 0];
   if (wish === "again") return [3, 3, 3];
-  const i = excluded(digits), bad = i < ROWS.length ? ROWS[i].map((r) => r(k)) : [];
-  // both rows of one fraction agree up to a place, so one digit is enough unless they part right here: then a digit that is neither
+  const [p, q] = firstLeft(digits), a = BigInt(`0${digits.join("")}`), t = p * 10n ** BigInt(k + 1), one = t / q;
+  // the one or two rows of p/q, one place further than the digits that stand there
+  const rows = one * q === t && p > 0n ? [one, one - 1n] : [one], bad = rows.filter((r) => r / 10n === a).map((r) => Number(r % 10n));
   return [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].find((d) => !bad.includes(d))];
 };
 export const penWords = (wish, digits, turns) => {
@@ -56,8 +63,8 @@ export const penWords = (wish, digits, turns) => {
     const n = digits.filter((d) => d === 7).length;
     return `So far there ${n === 1 ? "is one $7$" : `are ${n || "no"} sevens`}. I cannot hinder you from writing another one.`;
   }
-  const n = excluded(digits);
-  return n < LIST.length ? `The first ${n === 1 ? "fraction" : `${n} fractions`} on my list can no longer come out. The next one is $${nameOf(n)}$.` : `None of the first ${LIST.length} fractions on my list can come out any more. I go on with the next one.`;
+  const [p, q] = firstLeft(digits), long = String(q).length;
+  return long < 8 ? `The first fraction on my list that can still come out is $${q === 1n ? p : `\\frac{${p}}{${q}}`}$. All before it are ruled out for ever.` : `All fractions whose denominators have fewer than ${long} digits are ruled out for ever. I go on with the next one.`;
 };
 
 // ---- ways out: the boxes ----
@@ -222,14 +229,18 @@ export const seriesWords = (stages, failed) => {
 // ---- the stick ----
 export const firstPieces = [[0, 0.18], [0.8, 1]];
 export const gaps = (list) => list.slice(1).map((p, i) => [list[i][1], p[0]]);
+/** A gap narrower than a thousand-millionth stays as it is: the picture and the computer's numbers end there. */
 export const lay = (list, g, part) => {
-  const [a, b] = gaps(list)[g], r = ((1 - part) / 2) * (b - a);
+  const [a, b] = gaps(list)[g];
+  if (b - a < 1e-9) return list;
+  const r = ((1 - part) / 2) * (b - a);
   return [...list.slice(0, g + 1), [a + r, b - r], ...list.slice(g + 1)];
 };
 export const open = (list) => gaps(list).reduce((s, [a, b]) => s + b - a, 0);
-export const cutWords = (list, touched) => {
+export const cutWords = (list, touched, narrow) => {
   const n = list.length;
   if (touched) return "This piece would touch its neighbours. Then each end of the gap would belong to two pieces.";
+  if (narrow) return `${n} pieces, and ${n - 1} gaps between them. They have become too narrow for this picture, but not one is closed.`;
   const left = open(list) * 100;
   return `${n} pieces, and ${n - 1} ${n === 2 ? "gap" : "gaps"} between them. ${left < 0.01 ? "Less than $0.01$" : `About $${left.toFixed(left < 10 ? 2 : 0)}$`} hundredths of the stick are uncovered.`;
 };

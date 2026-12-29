@@ -14,24 +14,30 @@ for (const f of X.fractions(300)) for (const r of X.rowsOf(f)) {
 }
 assert.equal(X.rowsOf([1, 2]).length, 2);
 assert.equal(X.rowsOf([5, 12]).length, 1);
-// at each of my turns at least one more fraction goes, and none comes back
+// the first fraction that is left is the first one on the list with a row that begins like this
+const LIST = X.fractions(3000), ROWS = LIST.map(X.rowsOf);
+for (let g = 0; g < 400; g++) {
+  const d = range(1 + int(4)).map(() => int(10)), i = ROWS.findIndex((rows) => rows.some((r) => d.every((x, k) => r(k) === x)));
+  if (i >= 0) assert.equal(X.firstLeft(d).join("/"), LIST[i].join("/"), d.join(""));
+}
+// at each of my turns it is ruled out, and none comes back
 for (let g = 0; g < 60; g++) {
-  let d = [], n = 0;
+  let d = [];
   for (let t = 0; t < 60; t++) {
     d.push(...range(1 + int(3)).map(() => (g % 3 ? int(10) : [0, 9, 5][(g / 3) % 3])));
-    const r = X.reply("fraction", d);
+    const [p, q] = X.firstLeft(d), r = X.reply("fraction", d);
     assert(r.length === 1 && r[0] >= 0 && r[0] <= 9);
     d = [...d, ...r];
-    const m = X.excluded(d);
-    assert(m > n || m === 400), (n = m), words(X.penWords("fraction", d, t + 1));
+    const [u, v] = X.firstLeft(d);
+    assert(v > q || (v === q && u > p)), words(X.penWords("fraction", d, t + 1));
   }
 }
 // the number of the text: always 5, and I answer as in the piece
 {
   const d = [];
   for (let n = 0; n < 4; n++) d.push(5), d.push(...X.reply("fraction", d));
-  assert.equal(d.join(""), "51505050");
-  assert(Math.abs(5099 / 9900 - 0.51505050505) < 1e-11);
+  assert.equal(d.join(""), "51505150");
+  assert(Math.abs(5150 / 9999 - 0.515051505150) < 1e-11);
 }
 {
   let d = "7071".split("").map(Number);
@@ -151,5 +157,6 @@ words(X.seriesWords([], true)), words(X.seriesWords([]));
     l = X.lay(l, int(l.length - 1), rnd() < 0.5 ? 0.6 : 0.96);
     assert(X.gaps(l).length === l.length - 1 && X.gaps(l).every(([a, b]) => b > a)), words(X.cutWords(l));
   }
-  words(X.cutWords(l, true));
+  words(X.cutWords(l, true)), words(X.cutWords(l, false, true));
+  for (let i = 0, k = X.firstPieces; i < 40; i++) (k = X.lay(k, 0, 0.96)), assert(X.gaps(k).every(([a, b]) => b > a));
 }

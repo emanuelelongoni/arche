@@ -15,8 +15,9 @@ pages with `status: open`; to review is the queue of tools/astra.py. The newest 
 not drafts, then branch AHEAD, then main. docs/agents/astra-batch/plan.json holds the few pieces that no program can
 find, the pull requests to pass over, and under `lanes` the lists of texts that are kept for one session each.
 
-A claim is a comment on issue BOARD. The earliest comment that names a piece holds it. A claim that was not renewed
-for STALE hours (a session ended, or hit its usage limit) no longer counts, and the next session goes on from its branch.
+A claim is a comment on one of the issues in BOARDS. New claims go to the last issue. The earliest comment that names
+a piece holds it. A claim that was not renewed for STALE hours (a session ended, or hit its usage limit) no longer
+counts, and the next session goes on from its branch.
 What was tried in vain is not given out again. Nothing here merges anything.
 
 A piece that was handed in goes back and forth until it is settled: `turn` in its claim says who is next, OPUS or ASTRA,
@@ -39,7 +40,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import astra  # noqa: E402
 
-BOARD = 1686
+# Append a new issue when the current one fills. Earlier claims can still change turns in place.
+BOARDS = (1686, 3191)
+BOARD = BOARDS[-1]
 STALE = 3  # hours
 SOON = "astra-first"  # the label of a pull request that goes before the others
 STILL = 0.75  # hours, for a later round of a review, which takes minutes
@@ -61,13 +64,14 @@ def now():
 
 
 def board():
-    """All claims, oldest first."""
+    """All claims, oldest first. Comment IDs link successive rounds across issues."""
     out = []
-    for c in astra.comments(BOARD):
-        found = CLAIM.search(c["body"]) if astra.ours(c) else None
-        if found:
-            out.append({**json.loads(found[1]), "comment": c["id"], "url": c["html_url"]})
-    return out
+    for issue in BOARDS:
+        for c in astra.comments(issue):
+            found = CLAIM.search(c["body"]) if astra.ours(c) else None
+            if found:
+                out.append({**json.loads(found[1]), "comment": c["id"], "url": c["html_url"]})
+    return sorted(out, key=lambda claim: claim["comment"])
 
 
 def age(claim):
@@ -683,6 +687,8 @@ def say(claim, turn, text):
     claim.update(state="done", turn=turn, at=now().isoformat(timespec="seconds"))  # it waits from now on
     if claim["kind"] == "review" and claim.get("place", astra.LEDGER) != astra.LEDGER:
         claim["place"] = writers(claim) or astra.LEDGER  # nobody reads a pull request that is closed
+    if claim.get("place") in BOARDS:  # an answer to a report on a full issue
+        claim["place"] = BOARD
     place = claim.setdefault("place", astra.LEDGER if claim["kind"] == "review" else BOARD)
     head = f"**{claim['name']}, round {claim.get('round', 1)}. " + (
         "Settled.**" if turn == CLOSED else f"Next: {turn}.**")
@@ -722,7 +728,7 @@ def finish(claim, path, settled):
         save(claim, f"{len(have)} certificates")
     claim["left"] = left
     text += f"\n\n{len(have)} certificates, {len(left)} left."
-    if have and "place" not in claim:
+    if have and ("place" not in claim or claim["place"] in BOARDS):
         pull = astra.gh("pulls", {"title": f"{claim['name']}: {len(have)} certificates ({astra.NAME})", "base": claim["start"],
                                   "head": branch_of(claim["name"]), "body": astra.quiet(text)})
         claim["place"] = pull["number"]

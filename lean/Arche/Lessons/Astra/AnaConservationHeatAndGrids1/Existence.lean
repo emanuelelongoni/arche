@@ -88,8 +88,8 @@ example (w : State) (x : ℝ) : approx id 1 w 1 x 1 = w (x-1) := by
   rw [cell id _ _ (j := 1) (by norm_num) _ _ (by norm_num) (by norm_num)]
   simp [S]; ring
 
-/-- The assertion about greater blurring in the closing remark needs
-qualification for interacting jumps. Alternate zero and one on unit intervals. -/
+/-- Why the closing remark singles out one jump. With interacting jumps
+the faster step can leave the data intact. Alternate zero and one on unit intervals. -/
 def stripes (x : ℝ) : ℝ := if ⌊x⌋ % 2 = 0 then 1 else 0
 
 lemma stripes_data : Data 1 stripes := by
@@ -131,6 +131,42 @@ lemma single_jump (f : State) (L τ a b x : ℝ) (h : - (L*τ) ≤ x) (h' : x < 
   simp only [ite_eq_left (by linarith : x-L*τ < 0),ite_eq_right (by linarith : ¬ x+L*τ < 0)]
   unfold P N
   ring
+
+/-- The complete first step in the corrected remark. The initial value
+at zero is b, which fixes the values at both endpoints. -/
+theorem jump_step (f : State) (L τ a b x : ℝ) (hl : 0 < L) (ht : 0 < τ) :
+    S f L τ (fun z => if z < 0 then a else b) x =
+      if x < -(L*τ) then a else if x < L*τ then P f L a + N f L b else b := by
+  have pos := mul_pos hl ht
+  split
+  · next hx =>
+      simp only [S,ite_eq_left (show x-L*τ < 0 by linarith),ite_eq_left (show x+L*τ < 0 by linarith)]
+      ring
+  · next hx =>
+      split
+      · next h => exact single_jump f L τ a b x (le_of_not_gt hx) h
+      · next h =>
+          simp only [S,ite_eq_right (show ¬ x-L*τ < 0 by linarith),ite_eq_right (show ¬ x+L*τ < 0 by linarith)]
+          ring
+
+theorem jump_width {L' : ℝ} (hl : 0 < L) (lt : L < L') (ht : 0 < τ) :
+    volume.real (Ico (-(L*τ)) (L*τ)) < volume.real (Ico (-(L'*τ)) (L'*τ)) := by
+  have h := mul_pos hl ht
+  have h' := mul_lt_mul_of_pos_right lt ht
+  rw [Real.volume_real_Ico_of_le (by linarith), Real.volume_real_Ico_of_le (by linarith)]
+  linarith
+
+/-- One common entropy solution for all admissible positive speeds,
+even if the bound on the same initial state is changed. -/
+theorem same_limit (H : Speed f M L) (hw : Data M w) :
+    ∃ u, IsEntropySolution f w u ∧
+      ∀ B L' : ℝ, (∀ x, |w x| ≤ B) → Speed f B L' →
+        ∀ R > 0, ∀ T > 0, Tendsto
+          (fun τ => ∫ t in (0:ℝ)..T, ∫ x in -R..R, |approx f L' w τ x t-u (x,t)|)
+          (𝓝[>] 0) (𝓝 0) := by
+  obtain ⟨u, hu⟩ := (certificate H.diff hw.meas hw.bd H.pos H.bound).1
+  refine ⟨u, hu, fun B L' b H' => ?_⟩
+  exact ((certificate H'.diff hw.meas b H'.pos H'.bound).2 u hu).2.2.1
 
 end
 end Arche.Lessons.Astra.AnaConservationHeatAndGrids1.Existence

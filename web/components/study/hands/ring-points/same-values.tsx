@@ -18,7 +18,7 @@ export default function SameValues() {
   return (
     <>
       <p>
-        My ring is ℤ/<Scrub value={n} min={2} max={36} label="The modulus" on={(v) => set({ n: v, x: Math.min(x, v - 1) })} />. Press an element. The light ones have the same value as it at every point:
+        My ring is ℤ/<Scrub value={n} min={2} max={36} label="The modulus" on={(v) => set({ n: v, x: Math.min(x, v - 1) })} />. Press an element. It turns dark, and the light ones are the others that have the same value as it at every point:
       </p>
       <Choose names={GIVEN.map((g) => `ℤ/${g}`)} at={GIVEN.indexOf(n)} on={(i) => set({ n: GIVEN[i], x: Math.min(x, GIVEN[i] - 1) })} label="A ring to begin with" />
       <div className="places" style={{ "--n": 12, "--few": 6 } as React.CSSProperties}>
@@ -30,13 +30,13 @@ export default function SameValues() {
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
         <p>
-          The points are the multiples of {and(at)}. {at.length > 1 ? `There ${x} has the values ${and(at.map((p) => mod(x, p)))}.` : `There ${x} has the value ${mod(x, at[0])}.`}
+          {at.length > 1 ? `There are ${at.length} points, one for each prime number that divides ${n}: the ideals (${at.join("), (")}) of all multiples.` : `There is one point, the ideal (${at[0]}) of all multiples of ${at[0]}.`} The value of {x} is {and(at.map((p) => `${mod(x, p)} at (${p})`))}.
         </p>
         <p className="big">{more ? `${same.length} elements have ${at.length > 1 ? "these values" : "this value"}.` : `Only ${x} has ${at.length > 1 ? "these values" : "this value"}.`}</p>
         <p>
           {more
-            ? `They differ by multiples of ${n / same.length}. In ℤ/${n} these are zero at every point, and not all of them are 0.`
-            : `No prime number divides ${n} twice. So here an element is known from its values.`}
+            ? `Two elements have the same value at (p) if p divides their difference. So here the difference must be a multiple of ${n / same.length}. In ℤ/${n} not all of these are 0.`
+            : `Two elements have the same value at (p) if p divides their difference. No prime number divides ${n} twice, so here the difference must be a multiple of ${n}, and an element is known from its values.`}
         </p>
       </div>
     </>

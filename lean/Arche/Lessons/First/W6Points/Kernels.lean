@@ -100,7 +100,7 @@ theorem domain_subring : IsDomain R ↔
       (RingHom.injective_iff_ker_eq_bot _).1 (Subtype.val_injective.comp e.injective)
     exact hk ▸ kernel_prime (S.subtype.comp e.toRingHom)
 
-/-- Step 5. The rule `θ(f(a)) = g(a)` defines an isomorphism exactly if the kernels are equal. -/
+/-- Step 5. For two surjective homomorphisms the rule `θ(f(a)) = g(a)` defines an isomorphism exactly if the kernels are equal. -/
 theorem same_kernel {K : Type v} {L : Type w} [Field K] [Field L] (f : R →+* K) (g : R →+* L)
     (hf : Function.Surjective f) (hg : Function.Surjective g) :
     RingHom.ker f = RingHom.ker g ↔ ∃ θ : K ≃+* L, ∀ a, g a = θ (f a) := by

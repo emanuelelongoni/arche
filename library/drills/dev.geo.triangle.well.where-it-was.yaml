@@ -1,0 +1,154 @@
+owner: dev.geo.triangle.well.where-it-was
+piles:
+- name: bound
+  title: Only directions count
+  show: 2
+  note: '*Turn, then add.* What cancels, and when is nothing lost?'
+  items:
+  - id: dev.geo.triangle.well.where-it-was/moved-town
+    marks: {purpose: see-that-only-directions-count, capability: apply, about: [geo.shapes.eg-three-roads], needs: [], world: three towns, load: 1, belief: The
+        best place moves towards a town that moves away.}
+    form: numbers
+    question: From a well three roads of $4$, $5$ and $6$ kilometres lead to three towns and make equal angles. The first town moves $10$ kilometres further
+      out along its road. How long are the shortest three roads now, in kilometres?
+    rows:
+    - the sum
+    answer:
+    - 25
+    explanation: The directions at the old well have not changed, so it is still the best place, with $14 + 5 + 6$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.well.where-it-was/how-good-is-it
+    marks: {purpose: use-a-bound, capability: apply, about: [geo.shapes.well], needs: [], world: a place and a bound, load: 2}
+    form: choice
+    question: For three towns one knows $3|Q| = 20$. Somebody has found a place with roads of the total length $20.5$. What does one know for certain?
+    options:
+    - No place saves more than half a kilometre compared with this one.
+    - This is the best place.
+    - There is a place with the total length $20$.
+    - The best place is within half a kilometre of this one.
+    notes:
+    - ''
+    - Perhaps another one has $20.1$.
+    - If one angle is larger than $120^\circ$, the bound is not reached.
+    - The bound speaks of lengths of roads, not of places.
+    answer: 0
+    explanation: Every sum is at least $20$. That is all that the bound says.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.well.where-it-was/what-if-squares
+    marks: {purpose: choose-the-middle, capability: recognise, about: [geo.shapes.eg-three-roads], needs: [], world: three towns, load: 1}
+    form: choice
+    question: For which task is the centroid of the three towns the best place, for every triangle?
+    options:
+    - The sum of the squares of the three distances should be as small as possible.
+    - The sum of the three distances should be as small as possible.
+    - The largest of the three distances should be as small as possible.
+    - The three distances should be equal.
+    notes:
+    - ''
+    - Move one town far away.
+    - Move one town far away.
+    - This is another centre.
+    answer: 0
+    explanation: The sum of the squares at $p$ exceeds that at the centroid $g$ by $3|p - g|^2$.
+    lean:
+      status: open
+      scope: To be written.
+- name: cases
+  title: Between the towns or in a town?
+  show: 2
+  note: '*Look at the largest angle.* The border is not at a right angle.'
+  items:
+  - id: dev.geo.triangle.well.where-it-was/which-case
+    marks: {purpose: decide-the-case, capability: recognise, about: [geo.plane.fermat], needs: [], world: a triangle with sides, load: 2, belief: An obtuse
+        angle already gives the well to the town.}
+    form: choice
+    question: A triangle has the sides $a = 9$, $b = 5$, $c = 6$. Where is the best place for the well?
+    options:
+    - Between the towns. All angles are smaller than $120^\circ$.
+    - In the town $A$, because the angle there is obtuse.
+    - In the town $A$, because the angle there is at least $120^\circ$.
+    - In the centroid.
+    notes:
+    - ''
+    - Obtuse is not enough.
+    - Compute the cosine.
+    - This is the place for the squares.
+    answer: 0
+    explanation: $\cos\angle A = \frac{25 + 36 - 81}{60} = -\frac13 > -\frac12$. So the angle at $A$ is obtuse but smaller than $120^\circ$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.well.where-it-was/in-the-town
+    marks: {purpose: decide-the-case, capability: apply, about: [geo.plane.fermat], needs: [], world: a triangle with a large angle, load: 1}
+    form: numbers
+    question: Two roads of $5$ and $7$ kilometres lead from a town to two other towns. The angle between them is $150^\circ$. How long are the shortest
+      roads that join the three towns to one well, in kilometres?
+    rows:
+    - the sum
+    answer:
+    - 12
+    explanation: The angle is at least $120^\circ$, so the well is in the first town, and the roads are $5 + 7 + 0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.well.where-it-was/why-no-slope
+    marks: {purpose: check-the-exception, capability: explain, about: [geo.plane.fermat.proof], needs: [], world: a smallest value, load: 2, belief: At
+        a smallest value the gradient is zero.}
+    form: choice
+    question: Why must one look at the towns separately when one searches for the smallest sum with the gradient?
+    options:
+    - At a town the distance to it has no gradient, so the smallest value may be there without a gradient that is $0$.
+    - At a town the gradient is always $0$.
+    - The towns are far away from the best place.
+    - At a town the sum of the distances is infinite.
+    notes:
+    - ''
+    - At a town there is no gradient.
+    - In the case of a large angle the best place is a town.
+    - It is the sum of two sides.
+    answer: 0
+    explanation: The distance from a point has a corner there, like $|x|$ at $0$.
+    lean:
+      status: open
+      scope: To be written.
+- name: lengths
+  title: Without looking for the well
+  show: 1
+  note: '*Sides and area are enough.* But check the largest angle first.'
+  items:
+  - id: dev.geo.triangle.well.where-it-was/right-triangle-roads
+    marks: {purpose: compute-the-shortest-sum, capability: apply, about: [geo.shapes.well], needs: [], world: a triangle with a right angle, load: 2}
+    form: choice
+    question: Three towns are the corners of a right triangle with the sides $3$, $4$, $5$. What is the square of the length of the shortest roads to one
+      well?
+    options:
+    - $25 + 12\sqrt3$
+    - $50 + 12\sqrt3$
+    - $49$
+    - $25$
+    notes:
+    - ''
+    - Only half the sum of the squares is taken.
+    - This is a well in the town at the right angle, with $3 + 4$.
+    - Then the roads would be as long as the longest side.
+    answer: 0
+    explanation: All angles are smaller than $120^\circ$. Half the sum of the squares is $25$ and the area is $6$. The square is about $45.8$, so the length
+      is about $6.77$, less than $7$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.well.where-it-was/large-angle-formula
+    marks: {purpose: compute-the-shortest-sum, capability: explain, about: [geo.shapes.well], needs: [], world: a formula and its hypothesis, load: 2}
+    form: yesno
+    question: In a triangle one angle is $150^\circ$. Is the length of the shortest roads to one well still the root of half the sum of the squares of the
+      sides plus $2\sqrt3$ times the area?
+    answer: false
+    explanation: This number is $3|Q|$. It is still a lower bound, but it is not reached if an angle is larger than $120^\circ$. The shortest roads lead
+      to the town at the large angle and are longer.
+    lean:
+      status: open
+      scope: To be written.

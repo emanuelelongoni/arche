@@ -1,0 +1,51 @@
+# Notes on "From here to there"
+
+Written by Opus 5.6, 29 December 2026.
+
+## Sources
+
+Opened on 29 December 2026. The papers of Ringel, Mnëv, Richter-Gebert, Douady and Hubbard, and Grashof's book were not opened.
+
+| Sentence | Source |
+|---|---|
+| Ringel's question of 1956; the thirteen points and their weights; for at most eight points the pictures with one table are always in one piece; the smallest number was not known in 2013 | Tsukamoto, [New examples of oriented matroids with disconnected realization spaces](https://arxiv.org/abs/1201.2560), Discrete and Computational Geometry 49, 2013 |
+| Mnëv 1988 | the same paper, introduction |
+| The two friends and the two wagons | [Futility Closet, 6 January 2017](https://www.futilitycloset.com/2017/01/06/), after Tabachnikov, Geometry and Billiards, who names N. Konstantinov. There the rope and the radii are given with letters |
+| The crossing from Brouwer's theorem | Maehara, [The Jordan curve theorem via the Brouwer fixed point theorem](https://webhomes.maths.ed.ac.uk/~v1ranick/jordan/maehara.pdf), American Mathematical Monthly 91, 1984, Lemma 2 |
+| Chains can be straightened | Connelly, Demaine and Rote, Discrete and Computational Geometry 30, 2003. The page of the journal did not open; the sentence follows the summary in the paper on trees |
+| Trees that cannot be brought into each other, exponentially many pieces | Biedl and others, [Locked and unlocked polygonal chains and trees](https://arxiv.org/abs/cs/9910024), abstract |
+| Four sticks as a circuit or two | Mauroy, Taslakian, Langerman and Jungers, [The four bars problem](https://arxiv.org/abs/1512.09177), opening pages. The name of Grashof is from general knowledge |
+| The Mandelbrot set is in one piece (Douady, Hubbard) | [Mandelbrot set](https://en.wikipedia.org/wiki/Mandelbrot_set) |
+| The announcements of December 2026 | [the page of the author](https://manvirjaswal.github.io/), with the date 20 December 2026, and [the entry with the state of the review](https://vibemathed.com/problem/mandelbrot-local-connectivity-conjecture), which gives 1984 for the question, 25 December for the version checked by a computer, and says that no independent mathematician has confirmed the argument |
+
+**Look again before this goes online:** the paragraph on the Mandelbrot set, and whether an example with fewer than thirteen points is known. A repository on the web claims one with twelve points (seen on 29 December 2026, not confirmed), so the text says only what was known in 2013.
+
+The proof of the condition for four sticks by the two doors, the task on the tangent and the four problems were worked out for this text. None of them is claimed to be new.
+
+## On trust
+
+Nothing in the main line except Brouwer's theorem, which is linked with its proof, and the sentence that sets described by polynomials have ways near each point, which no proof uses. The reports on few points, on Mnëv, on chains and trees and the section "Still open" are without proof.
+
+## Theorems
+
+These atoms say something near to a claim of the text. Titles and statements were read. Their certificates were not looked at.
+
+| Claim | Atom |
+|---|---|
+| A function on an interval that is constant near each point is constant | `top.connected.intervals` |
+| In one piece | `top.connected.in-one-piece`, `top.trace.connected` |
+| Pieces that ways reach, open pieces | `top.connected.components` |
+| Brouwer's theorem | `top.loops.brouwer` |
+| The greatest value inside | `ana.potential.maximum`, `ana.pde.maximum` |
+
+For the others no atom was found by a search through names and words. They stand in `mathematics.yaml`, with open certificates.
+
+## Neighbours
+
+"Exactly twice" asks what continuity forces and has the table, the climbers and the curve that fills a square; none of them is used here. The zero of a function appears here only as a wall that must be met. "Around nothing" and the texts on turning numbers count turns; here Brouwer's theorem is only used. The readings on spaces in one piece have the comb and the first definitions with open sets. Here the definition is the painting with two colours, and the path of the moth is another example than the comb.
+
+## Checked, and not
+
+`check.mjs` tests by numbers: that the pulled triangle keeps its sense; the fourteen rows; for the four frames and for 300 random ones the doors against the condition of the law, and that the hinges alone lead to the mirror image where it can be reached; the pulled roots; that the friends can go and the wagons cannot, by a search over all pairs of places; for 60 000 choices of $s, t, u$ the points made with the ruler, the determinant of 9, 12 and 13, the formula for $s$ and that the table of the first picture occurs exactly in two separate regions; that the two pictures agree in all 286 entries. None of this proves the general statements.
+
+A script brought every piece to its goal, or as near to it as can be, at 1100 and 390 pixels. Safari, Firefox and a real phone were not tried. No proof has a certificate.

@@ -52,6 +52,7 @@ import Arche.Lessons.Astra.AbelianSmithNormalForm2.Torsion
 import Arche.Lessons.Astra.AbelianSmithNormalForm3.Aligned
 import Arche.Lessons.Astra.AbelianSmithNormalForm3.Minors
 import Arche.Lessons.Astra.AbelianSmithNormalForm3.Quotient
+import Arche.Lessons.Astra.AnaConservationHeatAndGrids1.Existence
 import Arche.Lessons.Astra.AnaDensityAnalysis1.Decomposition
 import Arche.Lessons.Astra.AnaDensityAnalysis1.Derivative
 import Arche.Lessons.Astra.AnaDensityAnalysis1.PushForward

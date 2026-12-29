@@ -75,7 +75,7 @@ The same counting in a small table, where each pair is a mark that one can see.
 
 In our example $2574$ of the $3072$ moves leave no square alone, and one move leaves all $288$ alone. The mean must be $2$, and it is.
 
-With this law [Ed Russell and Frazer Jarvis](https://en.wikipedia.org/wiki/Mathematics_of_Sudoku) counted the kinds of the usual sudoku with nine digits. There are $6\,670\,903\,752\,021\,072\,936\,960$ squares and $1\,218\,998\,108\,160$ moves. Dividing gives about $5\,472\,447\,994$. The true number of kinds is $5\,472\,730\,538$. This time dividing is not useless. It is wrong by one part in twenty thousand. When is it useless, and when is it nearly right?
+With this law [Ed Russell and Frazer Jarvis](https://en.wikipedia.org/wiki/Mathematics_of_Sudoku) counted the kinds of the usual sudoku with nine digits. There are $6\,670\,903\,752\,021\,072\,936\,960$ squares and $1\,218\,998\,108\,160$ moves. Dividing gives about $5\,472\,447\,994$. The true number of kinds is $5\,472\,730\,538$. This time dividing is not useless. It is wrong by about one part in twenty thousand. When is it useless, and when is it nearly right?
 
 :::answer 0
 **How does one count things that a group confuses?** A first answer, however rough: what goes wrong with dividing, and what can be counted instead?
@@ -112,12 +112,12 @@ $$\frac{256 + 6 \cdot 4 + 3 \cdot 16 + 8 \cdot 16 + 6 \cdot 16}{24} = \frac{552}
 A turn with the exchange leaves a pattern alone if inside and outside alternate along each cycle. This is possible if all cycles have even length, and then there are two ways for each cycle. The identity and the turns about a corner have a cycle of odd length and leave nothing alone. The others give $6 \cdot 4 + 3 \cdot 16 + 6 \cdot 16 = 168$. Now there are $48$ moves, and the mean is $\frac{552 + 168}{48} = 15$.
 :::
 
-So the number in the table is right. And with only $15$ pictures there were surfaces with holes. In 1988 Martin Dürst pointed out that the table is not complete, and that some patterns allow several surfaces. We want to see what has happened. For this it is enough to look at one face between two cubes.
+So the number in the table is right. (If reflections were allowed as well, there would be only $14$.) And with only $15$ pictures there were surfaces with holes. In 1988 Martin Dürst pointed out that the table is not complete, and that some patterns allow several surfaces. We want to see what has happened. For this it is enough to look at one face between two cubes.
 
 :::piece face
 :::
 
-*Press the corners of the face that two cubes share.* On the left the surface cuts off the corners that are inside. On the right it cuts off those that are outside. The lines are the edges of the two surfaces, and they should meet.
+*Press the corners of the face that two cubes share.* The lines are the edges of the two surfaces on this face, and they should be the same lines. If the four corners alternate, the surface on the left cuts off the corners that are inside, and the one on the right those that are outside. On every other face there is only one way to draw the line.
 
 If on a face two *opposite* corners are inside and the others are outside, there are two ways to draw the lines. Both are reasonable. But two neighbours must take the same one.
 
@@ -139,7 +139,7 @@ Let the rule cut off, say, the corners that are inside. A quarter turn about the
 If the lines remained the same when inside and outside are exchanged, then in the new pattern the *old* inner corners would be cut off, and these are now outside. That is a contradiction. If the rule cuts off the corners that are outside, the same reasoning holds.
 :::
 
-So there is nothing wrong with the counting. But the exchange is not a move that one may use for this purpose. It confuses patterns that must be told apart. With turns alone there are $23$ pictures to be drawn, and nothing breaks for this reason.
+So there is nothing wrong with the counting. But the exchange is not a move that one may use for this purpose. It confuses patterns that must be told apart. With turns alone there are $23$ pictures to be drawn, and this contradiction does not arise. (One still has to draw them so that the lines of neighbours agree on every face.)
 
 :::try mirror
 If reflections of the cube are allowed besides the turns, and no exchange, there are $22$ kinds. How many patterns, up to turns, are different from their mirror image? Find one.
@@ -151,7 +151,7 @@ A reflection takes turned patterns to turned patterns, so it moves the $23$ kind
 Here is one of them. Start at a corner and go along three edges in the three different directions, first to the right, then to the back, then up. The four corners on this way are inside. The three steps, right, back and up, lie like thumb, first and middle finger of one hand. In the mirror image they lie like those of the other hand. A turn of the cube does not change the hand. Nor does it help to walk the same way from its other end: then the steps are down, to the front and to the left. All three are reversed, and the first and the last have changed places, and these two changes together give the same hand again.
 :::
 
-Before counting one has to say which differences do not matter. The group is this decision, written down. A larger group means less work, and more that is lost.
+Before counting one has to say which differences do not matter. The group is this decision, written down. If one allows more moves, the number of kinds can only become smaller or stay the same. It becomes smaller exactly if a new move leads some thing to one that was of another kind. Then there is less to draw, and a difference has been lost.
 
 :::found
 - $23$ patterns up to turns, and $15$ if inside and outside may be exchanged
@@ -167,7 +167,7 @@ Take $n$ points and join some of them by lines. Such a net is a choice of pairs.
 :::piece nets
 :::
 
-*Choose the number of points.* For four points, [as one can draw](A:grp.actions.eg-graphs-on-four-vertices), there are $11$ kinds, while dividing gives $64 : 24$, less than three. For five points dividing is wrong by the factor $4$. But then something happens.
+*Choose the number of points.* For four points, [as one can draw](A:grp.actions.eg-graphs-on-four-vertices), there are $11$ kinds, while dividing gives $64 : 24$, less than three. For five points dividing is wrong by a factor of almost $4$, namely $\frac{255}{64}$. But then something happens.
 
 :::try eleven
 How does one find such numbers? A move of the points moves the pairs. Let $c$ be the number of cycles of pairs. Then it leaves $2^c$ nets alone. Find $c$ for each kind of move of $5$ points, and show that there are $34$ kinds of nets.
@@ -210,11 +210,13 @@ One chooses the points that are moved and says for each where it goes. This can 
 The number of kinds times $n!$ is the sum of the $2^c$ over all moves. The move $1$ contributes $2^e$, and the others contribute something positive. So the quotient is at least $1$. By the last task the moves with $m$ moved points contribute at most $n^m \cdot 2^{\,e - m(n-2)/4} = 2^e q^m$.
 :::
 
-For large $n$ the power of two wins against $n$, and $q$ becomes as small as one likes. As soon as $q < \frac12$, the sum $q^2 + q^3 + \dots + q^n$ is less than $2q^2$, so it becomes as small as one likes too. For $n = 50$ it is about $0.012$.
+For large $n$ the power of two wins against $n$, and $q$ becomes as small as one likes. As soon as $q < \frac12$, the sum $q^2 + q^3 + \dots + q^n$ is less than $2q^2$, so it becomes as small as one likes too. For $n = 50$ we have $q \approx 0.012$, and the sum is about $0.00015$.
 
 :::law Nearly right
 The number of kinds of nets with $n$ points, divided by $2^e/n!$, tends to $1$ as $n$ grows.
 :::
+
+This is a statement about the quotient of the two numbers. Their difference does not become small. It even grows without bound, for the exchanges of two points alone contribute $\frac{n(n-1)}2 \cdot 2^{e - (n - 2)} : n!$ to it.
 
 :::try worst
 In other cases dividing gets worse and worse. Take rows of $n$ coins, each showing heads or tails, and let all $n!$ moves of the places be allowed. How many kinds are there, and what does dividing give for $n = 10$?
@@ -222,12 +224,16 @@ In other cases dividing gets worse and worse. Take rows of $n$ coins, each showi
 Two rows are of the same kind if they show the same number of heads. So there are $n + 1$ kinds. Dividing gives $2^n : n!$. For $n = 10$ this is $1024 : 3\,628\,800$, less than $\frac1{3000}$, instead of $11$.
 :::
 
-What makes the difference? In both cases there are $n!$ moves. But a net has about $\frac{n^2}{2}$ places where one can see a move, and a row of coins has only $n$. If two coins change places, half of all rows do not notice. If two points of a net change places, $n - 2$ pairs of lines would have to agree. So dividing is nearly right if a thing has so many details that hardly a move can pass unseen. The great sudoku is of this kind.
+What makes the difference? For each move take the share of all things that it leaves alone, and add up these shares over all moves. By the law of the mean this sum tells how many times too small the simple quotient is. The move that does nothing contributes $1$. So dividing is nearly right exactly if the shares of all other moves *together* are small.
+
+In both cases there are $n!$ moves. But a net has about $\frac{n^2}{2}$ places where one can see a move, and a row of coins has only $n$. If two coins change places, half of all rows do not notice. If two points of a net change places, $n - 2$ pairs of lines would have to agree. So for nets the shares are so small that even all of them together do not matter. For the great sudoku they are small too.
+
+It is not enough that hardly any thing is left alone by a move other than $1$. Let $n$ places in a ring be turned, in $n$ ways, and let one more place rest in the middle. Only this one is left alone by a real turn, one of $n + 1$ places. But there are two kinds, and dividing gives $\frac{n+1}n$. For large $n$ this is wrong by a factor of nearly $2$.
 
 :::found
 - $34$ kinds of nets with five points
-- For nets the mistake disappears as $n$ grows
-- For rows of coins it does not
+- For nets the number of kinds divided by the simple quotient tends to $1$ as $n$ grows
+- For rows of coins it grows without bound
 :::
 
 # A fair choice
@@ -238,13 +244,13 @@ Throw four coins and count the heads. There are five kinds of results, from $0$ 
 For the coins one can simply choose a number from $0$ to $4$. But for nets with $20$ points nobody can write a list of the kinds. There are more than $6 \cdot 10^{38}$.
 
 :::try pairchoice
-Suppose that you could choose one of all the pairs $(g, x)$ with $gx = x$, each with the same chance. Show that then the kind of $x$ has the same chance as every other kind. Would it also be right to choose first a move $g$, each with the same chance, and then something that $g$ leaves alone?
+Suppose that you could choose one of all the pairs $(g, x)$ with $gx = x$, each with the same chance. Show that then the kind of $x$ has the same chance as every other kind. Would the pair also be chosen fairly if one first chose a move $g$, each with the same chance, and then something that $g$ leaves alone?
 +++ A hint
 For the second question take two coins.
 +++ Ours
 Each kind has $|G|$ pairs, so the same number. That is the law of the mean once more.
 
-The second way is wrong in general. For two coins there are two moves. Nothing: then all four rows have the chance $\frac14$. Exchange: then there are two rows, both with equal coins. So two heads have the chance $\frac12 \cdot \frac14 + \frac12 \cdot \frac12 = \frac38$, and one head has only $\frac14$. Moves that leave much alone have more pairs and would have to be chosen more often.
+The second way is wrong in general. Often it cannot be carried out at all, because the chosen move leaves nothing alone. And if it can, it need not be fair. For two coins there are two moves. Nothing: then all four rows have the chance $\frac14$. Exchange: then there are two rows, both with equal coins. So two heads have the chance $\frac12 \cdot \frac14 + \frac12 \cdot \frac12 = \frac38$, and one head has only $\frac14$. Moves that leave much alone have more pairs. For a fair pair they would have to be chosen more often, in proportion to the number of things that they leave alone.
 :::
 
 :::try cut
@@ -254,10 +260,10 @@ How many things does the kind of $x$ have?
 +++ Ours
 The kind of $x$ has $\frac{|G|}{s}$ things. So the chance that $x$ is of a given kind and is kept is, for a set of $N$ things, $\frac{|G|}{sN} \cdot \frac{s}{|G|} = \frac1N$. It is the same for all kinds.
 
-In one attempt the chance of keeping something is the number of kinds divided by $N$. For nets with $20$ points this is hardly more than $\frac1{20!}$, as we have seen, and $20!$ is more than $2 \cdot 10^{18}$.
+In one attempt the chance of keeping something is the number of kinds divided by $N$. For nets with $20$ points the number of kinds is only about $1.0007$ times the simple quotient $N : 20!$, as the piece shows. So the chance is hardly more than $\frac1{20!}$, and $20!$ is more than $2 \cdot 10^{18}$.
 :::
 
-One would have to choose $g$ according to how much it leaves alone. For this one must know these numbers, and there may be too many moves to go through. In 1993 Mark Jerrum proposed to walk instead of choosing.
+To get a fair pair, one would have to choose $g$ according to how much it leaves alone. For this one must know these numbers, and there may be too many moves to go through. In 1993 Mark Jerrum proposed to walk instead of choosing.
 
 :::law The walk
 Let a finite group $G$ act on a finite set. Begin with any thing $x$. Then repeat: choose by chance one of the moves that leave $x$ alone, all with the same chance. Then choose by chance one of the things that this move leaves alone, all with the same chance, and call it $x$. After $t$ rounds each kind has the same chance, up to a mistake of at most $\left(1 - \frac{1}{|G|}\right)^t$.
@@ -268,7 +274,7 @@ For four coins this means: mix the coins that show heads among themselves, and t
 :::piece fair
 :::
 
-*Do one round after the other, and then a thousand.* Compare with throwing four coins.
+*Do one round after the other, and then a thousand.* The dotted line marks the share $\frac15$. The walk begins with four heads, and only after many rounds the chances are near to $\frac15$. Compare with throwing four coins.
 
 :::try walk
 Prove the law in two steps. First: if the pair $(g, x)$ is chosen fairly among all pairs and one does a round, the new pair is again chosen fairly. Second: it does not matter for long where one began.
@@ -279,10 +285,10 @@ For the second step let two people walk with different beginnings. Each time the
 +++ Ours
 First. Let the pair be fair. If one knows only $x$, each move that leaves $x$ alone is equally likely as $g$. So if one forgets $g$ and chooses a new one among them, the pair is fair as before. In the same way one can forget $x$ and choose a new one among the things that $g$ leaves alone.
 
-Second. The first person begins with the given thing, the second with a fair pair. By the first step the second person always has a fair pair, and so a fair kind. In each round both choose the move that does nothing with a chance of at least $\frac1{|G|}$. Let them do this with the same throw as far as possible: with the chance $\frac1{|G|}$ both take this move together. It leaves everything alone, so both choose from the whole set, and again they do it with the same throw. From then on they are at the same place, and can go on together. So after $t$ rounds they are at different places with a chance of at most $\left(1 - \frac1{|G|}\right)^t$. For each kind their chances differ by no more than this.
+Second. The first person begins with the given thing, the second with a fair pair. By the first step the second person always has a fair pair, and so a fair kind. In each round both choose the move that does nothing with a chance of at least $\frac1{|G|}$. Of this chance set apart exactly $\frac1{|G|}$ for each of them, and let one common throw decide about this part: with the chance $\frac1{|G|}$ both take the move that does nothing together. Otherwise each chooses with what is left of their own chances. It leaves everything alone, so both choose from the whole set, and again they do it with the same throw. From then on they are at the same place, and can go on together. So after $t$ rounds they are at different places with a chance of at most $\left(1 - \frac1{|G|}\right)^t$. For each kind their chances differ by no more than this.
 :::
 
-The bound is poor, for $|G|$ is large. Often the walk is much faster. But [not for all groups](https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/burnside-process-converges-slowly/2552810B02E0F60DEC16965562652559): Leslie Ann Goldberg and Mark Jerrum found groups that move $n$ points, for which the number of rounds needed grows exponentially with $n$.
+The bound is poor, for $|G|$ is large. Often the walk is much faster. But [not for all groups](https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/burnside-process-converges-slowly/2552810B02E0F60DEC16965562652559): Leslie Ann Goldberg and Mark Jerrum studied words with $m$ letters, where a group moves the $m$ places of the letters. They found groups for which the walk among the words mixes slowly. There is a beginning for which, after a number of rounds that grows faster than every power of $m$, some event still has a chance that is wrong by more than $\frac13$.
 
 :::try coinfair
 Check one case for four coins by calculation. If each number of heads has the chance $\frac15$, and all rows with the same number are equally likely, what is the chance that the next row shows four heads?
@@ -304,7 +310,7 @@ $$\frac15\left(2 \cdot \frac{35}{128} + 2 \cdot \frac12 \cdot \frac5{16} + \frac
 :::found
 - A fair pair gives a fair kind
 - One can walk from pair to pair without knowing any numbers
-- Five kinds of rows with four coins, each with the chance $\frac15$
+- Five kinds of rows with four coins, and a walk that comes near to the chance $\frac15$ for each
 :::
 
 # Fewer than no colours
@@ -357,7 +363,7 @@ If two places have the same colour, their swap leaves the colouring alone, and i
 (The formula for $P$ is quickly found. Lay the $n$ things of the bag in a row, sorted, with $k - 1$ sticks between the sorts. One has to choose the places of the sticks among $n + k - 1$.)
 :::
 
-So choosing with repetition and choosing without are one and the same polynomial, read forwards and backwards.
+So choosing with repetition and choosing without belong to one and the same polynomial. $P(k)$ counts the first, and $(-1)^nP(-k)$ counts the second.
 
 :::try faces
 The faces of a cube are coloured with $k$ colours. For the $24$ turns one finds $P(k) = \frac{k^6 + 3k^4 + 12k^3 + 8k^2}{24}$. So there are $P(2) = 10$ kinds in black and white. Calculate $P(-2)$. Which turns are odd on the faces? Which cubes are the ones that are counted?
@@ -384,9 +390,9 @@ What does $k = -1$ say? With one colour there is one colouring, and all moves le
 The same thing happens in other places where one counts. If one counts whole points in polygons whose corners are whole points, blown up $k$ times, a polynomial arises too, and at $-k$ it counts the points without the border. One calls such statements *reciprocity*.
 
 :::found
-- Dominoes with $-k$ colours are dominoes with two different halves
-- With a minus the formula counts what no odd move leaves alone
-- Choosing with repetition and without is one polynomial
+- For dominoes $P(-k)$ counts those with two different halves
+- $(-1)^nP(-k)$ counts the kinds of colourings that no odd move leaves alone
+- One polynomial gives the number of choices with repetition at $k$ and without repetition, up to the sign, at $-k$
 :::
 
 # Nobody stays
@@ -402,11 +408,11 @@ Up to now we wanted to know the number of kinds, and moves were the means. Turn 
 The move that does nothing leaves all $n$ places alone, which is far more than the mean, if $n \ge 2$. So there must be a move that leaves less than one alone, that is, none. That is a known theorem of Camille Jordan. But how many are there? Is there perhaps only a single one among very many?
 
 :::try square
-Let $f(g)$ be the number of places that $g$ leaves alone. Show that the mean of $f(g)^2$ is the number of kinds of *pairs* of places. Conclude that for $n \ge 2$ it is at least $2$, if all places are of one kind.
+Let $f(g)$ be the number of places that $g$ leaves alone. Show that the mean of $f(g)^2$ is the number of kinds of *pairs* $(p, q)$ of places, where the order matters and $p = q$ is allowed. Conclude that for $n \ge 2$ it is at least $2$, if all places are of one kind.
 +++ A hint
 Let the group move pairs $(p, q)$ of places. Which pairs does $g$ leave alone?
 +++ Ours
-$g$ takes $(p, q)$ to $(gp, gq)$. It leaves the pair alone if it leaves $p$ and $q$ alone. So $f(g)^2$ is the number of pairs that $g$ leaves alone, where $p = q$ is allowed. Its mean is the number of kinds of pairs by our law. A pair with $p = q$ never becomes a pair with $p \ne q$, and for $n \geq 2$ both occur. So there are at least two kinds.
+$g$ takes $(p, q)$ to $(gp, gq)$. It leaves the pair alone if it leaves $p$ and $q$ alone. So $f(g)^2$ is the number of pairs that $g$ leaves alone. Its mean is the number of kinds of pairs by our law. A pair with $p = q$ never becomes a pair with $p \ne q$, and for $n \geq 2$ both occur. So there are at least two kinds.
 :::
 
 Now comes a little trick. We know the mean of $f$ and something about the mean of $f^2$. We want to know how often $f = 0$. For this look at the product $(f - 1)(f - n)$.
@@ -425,7 +431,7 @@ On the other hand the product is $f^2 - (n + 1)f + n$. Its mean is the mean of $
 Let a finite group move $n \ge 2$ places so that each can be reached from each. Then at least the $n$th part of its elements leaves no place alone.
 :::
 
-This proof is of 1992. Hendrik Lenstra had asked the question [at the end of May 1991](https://arxiv.org/abs/2611.21894), because he needed the answer for a new method to divide large numbers into factors. Peter Cameron and Arjeh Cohen answered it. For Lenstra the places were the solutions of an equation, and a move that leaves none alone meant a prime number $p$ for which the equation has no solution among the remainders modulo $p$. He needed such a prime, and he wanted to find it by trying. The law says that he does not have to try for long. If the equation has the degree $n \geq 2$ and cannot be divided into factors, at least the $n$th part of all primes is good.
+This proof is of 1992. Hendrik Lenstra had asked the question [at the end of May 1991](https://arxiv.org/abs/2611.21894), because he needed the answer for a new method to divide large numbers into factors. Peter Cameron and Arjeh Cohen answered it. For Lenstra the places were the solutions of an equation, and a move that leaves none alone meant a prime number $p$ for which the equation has no solution among the remainders modulo $p$. He needed such a prime, and he wanted to find it by trying. The law says that good primes are not rare. Let the equation have the degree $n \geq 2$, whole numbers as coefficients and the highest coefficient $1$, and let it not be divisible into factors of this sort. Among the primes up to a bound take the share of the good ones. As the bound grows, this share tends to a limit, and the limit is at least $\frac1n$. (For this one also needs a theorem of Nikolai Chebotarev, which leads from the moves to the primes. How long one has to wait for the first good prime, this does not say.)
 
 :::try sharp
 Can it be exactly the $n$th part? Let $p$ be a prime, and take as places the remainders modulo $p$. The moves are $x \mapsto ax + b$ with $a \ne 0$. How many of them leave nothing alone?
@@ -434,12 +440,16 @@ There are $p(p - 1)$ moves. If $a \neq 1$, the equation $x = ax + b$ has exactly
 :::
 
 :::try patience
-Moves are chosen by chance, one after the other, all with the same chance each time. There are $n = 5$ places of one kind. After how many attempts has one found a move that leaves nothing alone, with a chance of more than $99$ in $100$?
+Moves are chosen by chance, one after the other. Each time all moves of the group have the same chance, whatever has been chosen before. One knows only that there are $n = 5$ places of one kind. After how many attempts can one be sure, whatever the group is, that one has found a move that leaves nothing alone with a chance of more than $99$ in $100$?
 +++ Ours
-In each attempt one fails with a chance of at most $\frac45$. After $21$ attempts without success the chance for this was at most $\left(\frac45\right)^{21}$, less than $0.0093$. In general about $4.6 \cdot n$ attempts are enough, since $\left(1 - \frac1n\right)^{t}$ is less than $2.718^{-t/n}$.
+In each attempt one fails with a chance of at most $\frac45$. So one fails $21$ times in succession with a chance of at most $\left(\frac45\right)^{21}$, less than $0.0093$. Fewer attempts are not always enough: for the moves $x \mapsto ax + b$ modulo $5$ the chance to fail is exactly $\frac45$, and $\left(\frac45\right)^{20}$ is more than $0.0115$.
+
+For any $n$ it is enough that the number $t$ of attempts is at least $4.61 \cdot n$. For $\left(1 - \frac1n\right)^{t}$ is less than $e^{-t/n}$ with $e = 2.718\dots$, and $e^{-4.61}$ is less than $\frac1{100}$.
 :::
 
-So the law cannot be improved for prime $n$. But when all $n!$ moves are allowed, the share is much larger, about $\frac{1}{2.718}$. And in between there is much to discover.
+So the law cannot be improved for prime $n$. But what if all $n!$ moves are allowed? Count all moves, take away those that leave a chosen place alone, add those that leave two chosen places alone, which have been taken away twice, and so on. In this way one finds the share
+$$1 - 1 + \frac1{2!} - \frac1{3!} + \dots \pm \frac1{n!} .$$
+For $n = 2$ and $n = 3$ this is exactly $\frac1n$. But as $n$ grows, it tends to $\frac1e = 0.367\dots$, while $\frac1n$ tends to $0$. And in between there is much to discover.
 
 :::try letters
 Let all moves of $n \geq 2$ places be allowed. Show that $f$ has the mean $1$ and that the mean of $(f - 1)^2$ is $1$ too, whatever $n$ is.
@@ -456,7 +466,7 @@ If a million people get back their hats by chance, one of them on average gets t
 :::
 
 :::found
-- The mean of $f$ counts the kinds of places, the mean of $f^2$ the kinds of pairs
+- The mean of $f$ counts the kinds of places, the mean of $f^2$ the kinds of pairs $(p, q)$, with $p = q$ allowed
 - With $n \ge 2$ places of one kind, at least one move in $n$ leaves nothing alone
 - It can be exactly one in $n$
 :::
@@ -491,7 +501,7 @@ With two kinds that have at least two places each it is possible too. Let all si
 +++ A hint
 Can such a group contain an odd move?
 +++ Ours
-Let $g$ be a move, and let $m$ be the smallest positive number with $g^m = 1$. Then $m$ divides the number of elements, so it is odd. If $g$ were odd, $g^m$ would be a product of an odd number of odd moves, so odd. But $1$ is even. So all moves are even, $n - c(g)$ is even for all of them, and only powers $k^{c}$ occur for which $n - c$ is even.
+Let $g$ be a move, and let $m$ be the smallest positive number with $g^m = 1$. The moves $1, g, \dots, g^{m-1}$ are a group with $m$ elements, and its lots $h, hg, \dots, hg^{m-1}$ divide the whole group into parts with $m$ elements each. So $m$ divides the number of elements, and it is odd. If $g$ were odd, $g^m$ would be a product of an odd number of odd moves, so odd. But $1$ is even. So all moves are even, $n - c(g)$ is even for all of them, and only powers $k^{c}$ occur for which $n - c$ is even.
 
 So no kind is lost in the law of the minus: $(-1)^nP(-k) = P(k)$. For the ring with three beads and its three turns $P(k) = \frac{k^3 + 2k}{3}$, and indeed $P(-k) = -P(k)$.
 :::
@@ -508,20 +518,20 @@ For $n = 1000$ and $c = 17$ this is $\frac{1001}{131\,072}$, less than $0.008$.
 
 ## Still open
 
-**The number of nets.** With our formula one can calculate the number of kinds of nets with $n$ points. One goes through all types of moves, that is, through all ways to write $n$ as a sum. Their number grows faster than every power of $n$. Is there a way for which the number of steps is bounded by a power of $n$? [Herbert Wilf asked this in 1982](https://arxiv.org/abs/1803.06636), when he considered what one should call an answer to a question of counting. We have found no decision. Here one knows an exact formula, and does not know whether it is a good one.
+**The number of nets.** With our formula one can calculate the number of kinds of nets with $n$ points. One goes through all types of moves, that is, through all ways to write $n$ as a sum. Their number grows faster than every power of $n$: already the numbers $2, 3, \dots, s$ with $s^2 \le n$ can be used or left out as one likes, and the rest is filled with ones, and this gives $2^{s-1}$ ways. Is there a way for which the number of steps is bounded by a power of $n$? [Herbert Wilf asked this in 1982](https://arxiv.org/abs/1803.06636), when he considered what one should call an answer to a question of counting. We have found no decision. Here one knows an exact formula, and does not know whether it is a good one.
 
-**One net or two.** Counting the kinds is one thing. Another is to decide for two given nets whether they are of the same kind. In 2015 László Babai [showed](https://arxiv.org/abs/1512.03547) that this can be done in a number of steps that grows only a little faster than every power of $n$. Whether a power is enough is not known.
+**One net or two.** Counting the kinds is one thing. Another is to decide for two given nets whether they are of the same kind. In 2015 László Babai [showed](https://arxiv.org/abs/1512.03547) that a number of steps of at most $2^{(\log n)^c}$ is enough, with a fixed number $c$. This bound grows a little faster than every power of $n$, but much more slowly than $2^n$. Whether a power is enough is not known.
 
 :::answer 3
 **How does one count things that a group confuses?** Give your answer for the last time. What is counted, what must be decided before one counts, and what else can the mean do?
 :::
 
 :::ours
-**Our answer.** One does not count the things, and one does not divide them, for the kinds are of different size. One counts pairs of a move and a thing that it leaves alone. Of these each kind has the same number, as many as there are moves. So the number of kinds is a mean, and to find it one need not see a single kind. One has to know what each move leaves alone.
+**Our answer.** One does not count the things, and one does not simply divide their number by the number of moves. That is right only if no move except $1$ leaves anything alone. One counts pairs of a move and a thing that it leaves alone. Of these each kind has the same number, as many as there are moves. So the number of kinds is a mean, and to find it one need not see a single kind. One has to know what each move leaves alone.
 
 Before counting one has to decide which moves are allowed. This decision does not come from the counting. The number $15$ was right, and it was the wrong question for a surface without holes.
 
-If things have so many details that nearly every move is noticed, the mean is nearly the simple quotient, as for nets with many points. With a sign for odd moves the same pairs count the things without an odd symmetry. If one chooses the pairs by chance, one gets a fair choice of a kind. And read backwards, the mean says something about the moves. If all places are of one kind, a move leaves one place alone on average, and if there are $n \ge 2$ places, at least one move in $n$ leaves nothing alone.
+Take for each move except $1$ the share of the things that it leaves alone. If all these shares together are small, the mean is nearly the simple quotient, as for nets with many points. With a sign for odd moves the same pairs count the kinds of things without an odd symmetry. If one chooses the pairs by chance, one gets a fair choice of a kind. And read backwards, the mean says something about the moves. If all places are of one kind, a move leaves one place alone on average, and if there are $n \ge 2$ places, at least one move in $n$ leaves nothing alone.
 :::
 
 :::found

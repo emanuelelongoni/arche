@@ -109,6 +109,15 @@ for (const [n, s] of [[1, 1], [2, 3], [3, 4], [4, 7]]) {
 }
 eq([5, 6].map((n) => upto(n + 1).filter((d) => d && n % d === 0).reduce((t, d) => t + d, 0)), [6, 12]);
 
+// the three values for degree four, from the coefficients
+for (let k = 0; k < 100; k++) {
+  const [x, y, z, w] = upto(4).map(() => Math.floor(Math.random() * 19) - 9), e = [x + y + z + w, x * y + x * z + x * w + y * z + y * w + z * w, x * y * z + x * y * w + x * z * w + y * z * w, x * y * z * w];
+  const [r, s, t] = [x * y + z * w, x * z + y * w, x * w + y * z];
+  assert(r + s + t === e[1] && r * s + r * t + s * t === e[0] * e[2] - 4 * e[3] && r * s * t === e[0] ** 2 * e[3] + e[2] ** 2 - 4 * e[1] * e[3]);
+}
+// each prime of the piece has at least two pairs of points to show
+for (const p of [7, 11, 23, 41, 71, 79, 103, 127, 173]) assert(X.pairs(p).length > 1);
+
 // four squares
 const prime = (n) => n > 1 && upto(n).every((d) => d < 2 || n % d);
 const kinds = new Set();

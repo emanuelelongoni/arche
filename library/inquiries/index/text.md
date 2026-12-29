@@ -53,7 +53,7 @@ So asking for numbers of values is asking for indices of subgroups. For four let
 
 ## What is it good for?
 
-Around 1770 Joseph-Louis Lagrange wanted to understand why one can solve equations of the third and fourth degree by formulas. His answer: because there are expressions with few values. Let $x_1, \dots, x_4$ be the four solutions of an equation of degree four. One does not know them. But everything that does not depend on their order can be calculated from the coefficients. So one can write down the equation that has the three values of $x_1x_2 + x_3x_4$ as solutions. It is of degree *three*. Whoever can solve it has nearly won.
+Around 1770 Joseph-Louis Lagrange wanted to understand why one can solve equations of the third and fourth degree by formulas. His answer: because there are expressions with few values. Let $x_1, \dots, x_4$ be the four solutions of an equation of degree four. One does not know them. But take an expression that is made of the solutions by adding and multiplying and that no exchange of the letters changes. It can always be calculated from the coefficients, by adding and multiplying. The coefficients tell four such expressions at once: the sum $e_1$ of the four solutions, the sum $e_2$ of all products of two of them, the sum $e_3$ of all products of three, and the product $e_4$ of all four. For the three values of $x_1x_2 + x_3x_4$ one finds that their sum is $e_2$, that the sum of their products in pairs is $e_1e_3 - 4e_4$, and that their product is $e_1^2e_4 + e_3^2 - 4e_2e_4$. So one can write down the equation that has these three values as solutions. It is of degree *three*. Whoever can solve it has nearly won.
 
 :::try cubic
 Let $x_1, x_2, x_3, x_4$ be the solutions of $x^4 - 3x^2 + 1 = 0$. The coefficients say that $x_1 + x_2 + x_3 + x_4 = 0$, and that the sum of all six products of two solutions is $-3$. Show that the three values $x_1x_2 + x_3x_4$ and so on have the sum $-3$. Solve the equation, and calculate the three values.
@@ -65,7 +65,7 @@ Each of the six products occurs in exactly one of the three values. So their sum
 From $y^2 - 3y + 1 = 0$ follows $y = \frac{3 \pm \sqrt5}2$. Both are positive. Let $\pm s$ and $\pm t$ be the four solutions. Then $s^2t^2 = 1$, so $st = 1$ if $s$ and $t$ are positive, and $s^2 + t^2 = 3$. Pairing $s$ with $-s$ gives $-s^2 - t^2 = -3$. Pairing $s$ with $t$ gives $st + st = 2$, and pairing $s$ with $-t$ gives $-2$. The sum is $-3$. The solutions themselves need $\sqrt5$: they are $\frac{\pm1 \pm \sqrt5}2$. The three values are whole numbers.
 :::
 
-Then he turned to five letters. There one would need an expression with at most four values. He did not find a useful one. Was he only unlucky?
+Then he turned to five letters. To bring down the degree in the same way, one would need an expression with fewer than five values that still tells something about the single solutions. He did not find a useful one. Was he only unlucky?
 
 :::answer 0
 **What does the index of a subgroup control?** A first answer, however rough: for an expression the index is the number of its values. What can such a number do?
@@ -90,7 +90,7 @@ How many moves do four things have?
 There are $120$ moves of the letters and at most $24$ of the values. So two different moves $g$ and $g'$ of the letters move the values in the same way. Then $g^{-1}g'$ is not $1$, and it leaves every value in its place.
 :::
 
-The moves of the letters that leave every value in its place are a subgroup $N$, and a special one. If $k$ is in it, then so is $gkg^{-1}$ for each $g$: undo $g$, change nothing among the values, do $g$ again. A subgroup with this property is called **normal**. And for five or more letters there are very few of those. [Apart from the smallest and the largest there is just one](A:grp.permutations.an-simple), the even moves, those made of an even number of exchanges.
+The moves of the letters that leave every value in its place are a subgroup $N$, and a special one. If $k$ is in it, then so is $gkg^{-1}$ for each $g$: undo $g$, change nothing among the values, do $g$ again. A subgroup with this property is called **normal**. And for five or more letters there are very few of those. [Apart from the smallest and the largest there is just one](A:grp.permutations.normal-subgroups-of-sn), the even moves, those made of an even number of exchanges.
 
 :::try gap
 Let $n \ge 5$. Show that an expression in $n$ letters with fewer than $n$ values takes only one or two values. Which expression takes two?
@@ -106,7 +106,7 @@ Two values has the product of all differences, $(x_1 - x_2)(x_1 - x_3) \cdots (x
 Let $n \ge 5$. An expression in $n$ letters takes one value, or two values, or at least $n$ values.
 :::
 
-With $n = 4$ this is false, as we have seen: $3$ lies between $2$ and $4$. That is why the equation of degree four can be brought down to degree three, and the one of degree five cannot be brought down in this way.
+With $n = 4$ this is false, as we have seen: $3$ lies between $2$ and $4$. That is why the equation of degree four can be brought down to degree three, and the one of degree five cannot be brought down in this way: an expression with three or four values does not exist, and one with a single value or with two says too little. (That there is no formula of any other kind either is a further theorem, and does not follow from this alone.)
 
 What made this work? We knew only one number, the index $m$, and it gave us a *normal* subgroup. This is quite general, and has nothing to do with letters.
 
@@ -151,7 +151,9 @@ $$(x_1x_2 + x_2x_3 + x_3x_4 + x_4x_5 + x_5x_1)(x_1x_3 + x_3x_5 + x_5x_2 + x_2x_4
 is the product for the pentagon and the star. It has one value for each couple. Different couples give different expressions, because one can read off the two factors: they cannot be divided into factors any further, and a factor names its five pairs. (If such a sum were a product of two factors with letters in both, no letter could occur in both of them, since there are no squares. Then each letter of the one would be paired with each letter of the other. That makes $1 \cdot 4$ or $2 \cdot 3$ pairs, and not five. And a division into factors that cannot be divided is possible in only one way, up to numbers as factors.)
 :::
 
-So the $120$ moves of five letters also move *six* things, the couples, and different moves move them differently. Five letters have a second picture, in which there are six. With such an expression of six values one gets an equation of degree six for an equation of degree five. That does not look like progress. And yet it is useful: it can be used to [find out whether an equation of degree five can be solved by roots](https://en.wikipedia.org/wiki/Quintic_function).
+So the $120$ moves of five letters also move *six* things, the couples. Different moves move them differently. For the moves that leave every couple in its place are a normal subgroup. If it were not $\{1\}$, it would contain all even moves, and then the couples would be moved in at most two ways. But one can get from one couple to each of the six. So five letters have a second picture, in which there are six.
+
+With such an expression of six values one gets an equation of degree six for an equation of degree five. That does not look like progress. And yet it is useful. Let the equation have rational coefficients, and shift the solutions so that their sum is $0$. Let $A$ and $B$ be the two factors above, for the pentagon and for the star. Then $A + B$ is the coefficient $p$ of $x^3$, and so the six numbers $(A - B)^2 = p^2 - 4AB$ are the solutions of an equation of degree six with rational coefficients. If the equation of degree five cannot be divided into factors of smaller degree with rational coefficients, it can be solved by roots [exactly if this one has a rational solution](https://en.wikipedia.org/wiki/Quintic_function).
 
 :::found
 - For five letters no expression with three or four values
@@ -219,7 +221,7 @@ $f^{-1}(H)$ is a subgroup. $x$ and $y$ lie in the same lot of it exactly if $f(x
 Different $H$ give different $f^{-1}(H)$, since $H$ consists of the $f(x)$ with $x$ in $f^{-1}(H)$. So $H \mapsto f^{-1}(H)$ sends the *finitely many* subgroups of index $n$ to different ones, so it reaches each of them. So each subgroup of index $n$ is some $f^{-1}(H)$, and $k$ lies in it, because $f(k) = 1$ is in $H$.
 :::
 
-So if in a group with finitely many generators each element other than $1$ is missing in some subgroup of finite index, then a map $f$ of this kind never confuses two elements. [Words without rules](A:grp.geometric.residually-finite) are such a group, and so are the whole numbers, for each number $k \ne 0$ is missing among the multiples of $|k| + 1$.
+So if in a group with finitely many generators each element other than $1$ is missing in some subgroup of finite index, then a map $f$ of this kind never confuses two elements. [Words without rules](A:grp.free.residually-finite) in finitely many letters are such a group, and so are the whole numbers, for each number $k \ne 0$ is missing among the multiples of $|k| + 1$.
 
 :::answer 1
 **What does the index of a subgroup control?** A number that is only known to be finite has now said a lot. What follows from "finite index" alone, and what from "small index"?
@@ -286,7 +288,7 @@ The house has two rooms, and each door leads to the other room. Let the door $a$
 :::
 
 :::try rank
-Let $G$ be any group that is generated by $r \geq 1$ elements, and $H$ a subgroup of the finite index $n$. Show that $H$ is generated by $n(r-1) + 1$ elements. Show that for an infinite index finitely many may not be enough: in the group of the words in $a$ and $b$ take those that contain as many $a$ as $a^{-1}$.
+Let $G$ be any group that is generated by $r \geq 1$ elements, and $H$ a subgroup of the finite index $n$. Show that $H$ is generated by at most $n(r-1) + 1$ elements. Show that for an infinite index finitely many may not be enough: in the group of the words in $a$ and $b$ take those that contain as many $a$ as $a^{-1}$.
 +++ A hint
 For the first part make rooms from the lots of $H$. Which part of the reasoning still holds if there are rules?
 +++ Another hint
@@ -297,7 +299,7 @@ The rooms are the lots $gH$, and the $r$ generators are the doors. The green tre
 For the second part let a word lead to the room with the number (letters $a$) less (letters $a^{-1}$). The door $a$ leads from each room to the next one, and the door $b$ back into the same room. Suppose that finitely many words of $H$ were enough. Walking along each of them one gets only to finitely many rooms, let us say from $-s$ to $s$. Each of these words, and each of them undone, begins and ends in the room $0$. So all their products pass the doors $b$ only in these rooms, and striking out adds no new steps. But $a^{-s-1}\,b\,a^{s+1}$ is in $H$, nothing in it can be struck out, and it passes the door $b$ in the room $s + 1$.
 :::
 
-There is a strange consequence. In the group of the words in two letters a subgroup that is made of five letters without rules has either the index $4$, or an infinite one. One only has to count its letters, and one knows how thin it lies. (The number of letters is determined by the group: a group without rules in $r$ letters has $2^r - 1$ subgroups of index $2$.)
+There is a strange consequence. In the group of the words in two letters a subgroup that is made of five letters without rules has either the index $4$, or an infinite one. One only has to count its letters, and one knows how thin it lies. (The number of letters is determined by the group: a group without rules in $r$ letters has $2^r - 1$ subgroups of index $2$. For in a house with two rooms the doors of each letter either exchange the two rooms or lead back into the same room, and the second must not happen for all letters.)
 
 :::found
 - For each house a green tree and $n + 1$ rounds
@@ -351,11 +353,11 @@ Check that these six rows take every number.
 It is enough to look at $0$ to $23$, since all steps divide $24$. The even numbers and the multiples of $3$ are taken by the first two rows. There remain $1, 5, 7, 11, 13, 17, 19, 23$. The third row takes $1, 5, 13, 17$. The fourth takes $11$ and $19$, the fifth $7$ and $19$, and the last one $23$.
 :::
 
-Paul Erdős liked such systems. Can the smallest step be as large as one likes, with all steps different? For a long time that was believed. In 2015 Bob Hough [showed](https://arxiv.org/abs/1307.0874) that it is not so. The smallest step is at most $10^{16}$, and later [others](https://arxiv.org/abs/1811.03547) came down to $616\,000$. From some size on it is impossible to take all numbers with different steps, however many rows one uses.
+Paul Erdős liked such systems of finitely many rows. Can the smallest step be as large as one likes, with all steps different? For a long time that was believed. In 2015 Bob Hough [showed](https://arxiv.org/abs/1307.0874) that it is not so. The smallest step is at most $10^{16}$, and later [others](https://arxiv.org/abs/1811.03547) came down to $616\,000$. A [new manuscript](https://arxiv.org/abs/2611.15110) of November 2026 gives $14\,000$. So from some size on it is impossible to take all numbers with finitely many rows whose steps are different, however large their number may be. (With infinitely many rows it is easy: go through the whole numbers one after the other, and take for each of them a row with a new, larger step.)
 
 ## In other groups
 
-The share of a lot is the inverse of the index, also in other groups. This is a simple but strong tool.
+In any group let a lot of a subgroup of finite index have the inverse of this index as its *share*. If finitely many such lots cover the group, their shares have at least the sum $1$, and the sum is $1$ exactly if no element is taken twice. In a finite group one sees this by counting the elements. In an infinite group one counts something else. Let $D$ be what all the subgroups have in common. It has a finite index $N$ too, because a lot of $D$ is known if one knows in which lot of each of the finitely many subgroups it lies. A lot with the share $\frac1m$ consists of $\frac Nm$ lots of $D$, and there are $N$ of them in the whole group. This is a simple but strong tool.
 
 :::try looks
 A finite group $G$ has a subgroup $H$ that is not everything. For $g$ in $G$ the set $gHg^{-1}$ of all $ghg^{-1}$ is a subgroup too, the *look* of $H$ from $g$. Show that all looks of $H$ together are not the whole group.
@@ -369,7 +371,7 @@ If $g'$ lies in the lot $gH$, so $g' = gh$, then $g'Hg'^{-1} = ghHh^{-1}g^{-1} =
 
 So if $H$ is a subgroup of a *finite* group $G$, and each element of $G$ is $ghg^{-1}$ with some $h$ in $H$ and some $g$ in $G$, then $H$ is already everything. For infinite groups this can fail.
 
-And infinite indices? A lot of a subgroup of infinite index should have the share $0$. That is true in the following sense.
+And infinite indices? We give a lot of a subgroup of infinite index the share $0$. That fits in the following sense: such lots alone never cover a group. (But for a cover in which both kinds occur, the sum can be $1$ although elements are taken twice. All whole numbers together are one lot with the share $1$, and one may add the row that consists of $0$ alone.)
 
 :::try drop
 A group is the union of finitely many lots of subgroups. Show that at least one of the subgroups has a finite index. Conclude: the plane is not the union of finitely many straight lines through the origin.
@@ -384,15 +386,15 @@ The plane with addition is a group, and a line through the origin is a subgroup.
 :::
 
 :::found
-- Shares: $\frac1{m_1} + \dots + \frac1{m_r} = 1$
-- The largest step occurs twice, by arrows on a clock
+- Finitely many rows that take each number exactly once have shares with the sum $\frac1{m_1} + \dots + \frac1{m_r} = 1$
+- Their largest step occurs at least twice, by arrows on a clock
 - The looks of a subgroup that is not everything never fill a finite group, and finitely many lots of infinite index never fill any group
 :::
 
 # The area of a cell
 @ Can one see an index?
 
-A piece in a fairy tale chess can jump by the vector $v$ or by the vector $w$, forwards or backwards, as often as it likes, on an endless board. Which squares does it reach? Let us put a point in the middle of each square. The points of the board are all pairs of whole numbers. The points that are reached form a subgroup $L$.
+A piece in a fairy tale chess can jump by the vector $v$ or by the vector $w$, forwards or backwards, as often as it likes, on an endless board. Which squares does it reach? Let us put a point in the middle of each square. The points of the board are all pairs of whole numbers. The piece starts at $(0, 0)$. The points that are reached form a subgroup $L$.
 
 :::piece cell
 :::
@@ -408,7 +410,9 @@ For the area take a very large square and fill it with moved copies of the paral
 +++ Ours
 Let $C$ be the parallelogram, with $0 \le s < 1$ and $0 \le t < 1$. From each whole point $sv + tw$ exactly one point of $C$ is reached by steps of $L$: subtract from $s$ and $t$ their whole parts. It is a whole point again. So each lot has exactly one point in $C$.
 
-Move $C$ by all elements of $L$. The copies fill the plane without overlaps. As the elements of $L$ are whole vectors, each copy contains the same number $m$ of whole points. Take a square with the side $R$. The copies that touch it lie in a square with the side $R + 2c$, and those that lie in it fill at least a square with the side $R - 2c$, where $c$ is the longest distance in $C$. If $k$ copies lie in the square, they contain $km$ whole points, and they have the area $kF$, where $F$ is the area of $C$. The number of whole points in the square and its area differ, compared with $R^2$, by a share that goes to $0$ as $R$ grows. The copies at the border do too. So $\frac{km}{kF}$, which is always $\frac mF$, must be $1$.
+Move $C$ by all elements of $L$. The copies fill the plane without overlaps. As the elements of $L$ are whole vectors, each copy contains the same number $m$ of whole points. Let $c$ be the sum of the lengths of $v$ and $w$. Two points of $C$ never have a larger distance than $c$. Take a square with the side $R > 2c + 1$, with sides in the directions of the axes, and in its middle a smaller one with the side $R - 2c$. Let $k$ copies of $C$ lie completely in the large square. They cover the small one, because a copy that has a point in the small square does not reach the border of the large one.
+
+These $k$ copies have the area $kF$, where $F$ is the area of $C$. So $kF$ lies between $(R - 2c)^2$ and $R^2$. And they contain $km$ whole points. A square with the side $S \geq 1$ contains at least $(S - 1)^2$ and at most $(S + 1)^2$ whole points. So $km$ lies between $(R - 2c - 1)^2$ and $(R + 1)^2$. If one divides by $R^2$ and lets $R$ grow, all four bounds come as near to $1$ as one likes. So $\frac{km}{kF}$ does too. But this is always $\frac mF$. So $m = F$.
 :::
 
 :::law The area of a cell
@@ -487,7 +491,7 @@ Show that the index of $L$ is $p^2$. Show that for each point of $L$ the number 
 +++ Ours
 Two points are in the same lot exactly if the two expressions have the same remainders for both. All $p \cdot p$ pairs of remainders occur, already for $x = y = 0$. So there are $p^2$ lots.
 
-In $L$ we have, up to multiples of $p$, $z^2 + w^2 = (ax + by)^2 + (bx - ay)^2 = (a^2 + b^2)(x^2 + y^2)$, for the mixed terms cancel. So the sum of all four squares is $(1 + a^2 + b^2)(x^2 + y^2)$ up to multiples of $p$, and the bracket is one.
+In $L$ we have, up to multiples of $p$, $z^2 + w^2 = (ax + by)^2 + (bx - ay)^2 = (a^2 + b^2)(x^2 + y^2)$, for the mixed terms cancel. So the sum of all four squares is $(1 + a^2 + b^2)(x^2 + y^2)$ up to multiples of $p$. The first bracket is divisible by $p$, by the choice of $a$ and $b$. So the sum is a multiple of $p$.
 :::
 
 :::try box
@@ -519,12 +523,12 @@ For $3p$ the sum is a multiple of $3$. So the number of those that are not multi
 Every prime is the sum of four squares of whole numbers, where $0$ is allowed.
 :::
 
-For $2 = 1 + 1 + 0 + 0$ and $3 = 1 + 1 + 1 + 0$ one sees it directly. And from the primes one gets to all numbers, because a product of two sums of four squares [is a sum of four squares again](A:nt.squares.euler-four).
+For $2 = 1 + 1 + 0 + 0$ and $3 = 1 + 1 + 1 + 0$ one sees it directly. And from the primes one gets to all whole numbers that are not negative. For $0$ and $1$ one sees it directly, and every other one is a product of primes. A product of two sums of four squares [is a sum of four squares again](A:nt.squares.euler-four).
 
-Look at what the index has done. It said how many boxes there are, $p^2$. Everything else was to choose points that are close to one another and that are more than $p^2$. *A small index means: near every place there is something of $L$.* A large index means that $L$ is thin.
+Look at what the index has done. It said how many boxes there are, $p^2$. Everything else was to choose more than $p^2$ points that are close to one another. If two of them lie in one lot, their difference is in $L$, and it is short *because they are close*. *The smaller the index, the fewer points are needed, and the smaller is the box in which one finds enough of them.*
 
 :::found
-- With more points than lots there is a short vector in the subgroup
+- With more points than lots, all in a small box, there is a short vector in the subgroup
 - $p$, $2p$ or $3p$, and two repairs
 - Every prime is a sum of four squares
 :::
@@ -578,18 +582,18 @@ The subgroup that $(1, 0)$ and $(0, n)$ generate has the index $n$ and contains 
 
 ## Still open
 
-**Twice the same index.** If the whole numbers are shared among at least two rows, the largest step occurs twice. Marcel Herzog and Jochanan Schönheim asked in 1974 whether something like this is true in *every* group: if a group is shared out among finitely many lots of subgroups, at least two of them, so that each element is taken once, must two of the subgroups have the same index? It is known that it is enough to prove it for finite groups. For simple groups and for the groups of all moves of $n$ things Martino Garonzi and Leo Margolis [proved it in 2025](https://arxiv.org/abs/2509.25118). In general nobody knows.
+**Twice the same index.** If the whole numbers are shared among finitely many rows, at least two, the largest step occurs at least twice. Marcel Herzog and Jochanan Schönheim asked in 1974 whether something like this is true in *every* group: if a group is shared out among finitely many lots of subgroups, at least two of them, so that each element is taken once, must two of the subgroups have the same index? It is known that it is enough to prove it for finite groups. For simple groups and for the groups of all moves of $n$ things Martino Garonzi and Leo Margolis [proved it in 2025](https://arxiv.org/abs/2509.25118). Two manuscripts of 2026 go further. Murali Menon proves it for all groups that are [solvable](https://arxiv.org/abs/2611.11002), that is, that can be taken apart into commutative ones step by step. Ali Uyar proves it for all finite groups whose number of elements has [at most five different prime divisors](https://doi.org/10.5281/zenodo.25139322). In general nobody knows.
 
-**Odd steps.** Can one take all whole numbers with finitely many rows whose steps are all different, larger than $1$, and all *odd*? [Paul Erdős and John Selfridge asked this](https://www.erdosproblems.com/7). If there is such a system, the least common multiple of its steps [is divisible by $9$ or by $15$](https://arxiv.org/abs/1811.03547). A decision is missing.
+**Odd steps.** Can one take all whole numbers with finitely many rows whose steps are all different, larger than $1$, and all *odd*? [Paul Erdős and John Selfridge asked this](https://www.erdosproblems.com/7). If there is such a system, the least common multiple of its steps [is divisible by $9$ or by $15$](https://arxiv.org/abs/1811.03547). A [new manuscript](https://arxiv.org/abs/2611.15110) of November 2026 proves that it is even divisible by $45$, and that the smallest step is at most $9$. A decision is missing.
 
 :::answer 3
 **What does the index of a subgroup control?** Give your answer for the last time. What does a small index force, what does a finite one, and what does the index not see?
 :::
 
 :::ours
-**Our answer.** The index says in how many ways something looks different when the group moves it. So it is a count of values, of rooms, and of lots. It also says how much of the group a lot takes: the share is its inverse. For a subgroup of finite index among the whole points of the plane, the index is the area of a cell.
+**Our answer.** The index says in how many ways something looks different when the group moves it. So it is a count of values, of rooms, and of lots. If it is finite, it also says how much of the group a lot takes: the share is its inverse. For a subgroup of finite index among the whole points of the plane, the index is the area of a cell.
 
-A small index leaves little room. The group moves few lots, and if it is larger than the group of all their moves, some move other than $1$ does not move them at all. So there is a normal subgroup other than $\{1\}$ inside the given one, and in five or more letters this forbids all expressions with three or four values. A finite index still brings a normal subgroup, there are only finitely many subgroups of each index if there are finitely many generators, and among more points than lots two are in the same one. For a finite index $n$ and $r \ge 1$ generators of the group, $n(r - 1) + 1$ generators are enough for the subgroup.
+A small index leaves little room. The group moves few lots, and if it is larger than the group of all their moves, some move other than $1$ does not move them at all. So there is a normal subgroup other than $\{1\}$ inside the given one, and in five or more letters this forbids all expressions with three or four values. A finite index still brings a normal subgroup, there are only finitely many subgroups of each finite index if there are finitely many generators, and among more points than lots two are in the same one. For a finite index $n$ and $r \ge 1$ generators of the group, $n(r - 1) + 1$ generators are enough for the subgroup.
 
 The index does not say how the lots lie. A grid of large index can have a very short vector, and two subgroups with the same index can be quite different.
 :::

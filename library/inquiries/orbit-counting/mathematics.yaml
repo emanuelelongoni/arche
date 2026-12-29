@@ -23,6 +23,10 @@
   place: 'The law "Nearly right", try few, try sum'
   claim: 'Let $n \ge 2$, $e = n(n-1)/2$ and $q = n \cdot 2^{-(n-2)/4}$. A permutation of $n$ points that moves exactly $m \geq 2$ of them fixes at most $2^{e - m(n-2)/4}$ graphs on these points. The number of graphs with $n$ vertices up to isomorphism, multiplied by $n!/2^e$, is at least $1$ and at most $1 + q^2 + \dots + q^n$, and it tends to $1$.'
   lean: {status: open}
+- id: sum-of-shares
+  place: 'The text after try worst'
+  claim: 'Let a finite group $G$ act on a finite non-empty set $X$. The number of orbits divided by $|X|/|G|$ is the sum over all $g \in G$ of the share of the points of $X$ that $g$ fixes. If a cyclic group of order $n \ge 2$ acts regularly on $n$ points and fixes one further point, this quotient is $\frac{2n}{n+1}$.'
+  lean: {status: open}
 - id: keep-or-throw
   place: 'Try pairchoice, try cut'
   claim: 'Let a finite group $G$ act on a finite non-empty set $X$. If a pair $(g, x)$ with $gx = x$ is chosen uniformly, the orbit of $x$ is uniformly distributed. If $x$ is chosen uniformly from $X$ and kept with probability $|G_x|/|G|$, each orbit is kept with the same probability $1/|X|$.'
@@ -58,6 +62,10 @@
 - id: sharp
   place: 'Try sharp'
   claim: 'For a prime $p$ exactly $p - 1$ of the $p(p-1)$ maps $x \mapsto ax + b$, $a \neq 0$, of the integers modulo $p$ have no fixed point.'
+  lean: {status: open}
+- id: nobody-stays-in-all
+  place: 'The text after try patience'
+  claim: 'For $n \ge 1$ the share of the permutations of $n$ things without a fixed point is $\sum_{j=0}^n\frac{(-1)^j}{j!}$.'
   lean: {status: open}
 - id: letters
   place: 'Try letters'

@@ -95,7 +95,7 @@ export const pieces = {
         });
         label(g, 70, 196, name, "small");
       });
-      say(says, String(L.map(String).sort()) === String(R.map(String).sort()) ? (L.length ? "The two surfaces meet along the same line." : "No surface passes through this face.") : "The lines do not meet. Between the two surfaces there is a hole.");
+      say(says, String(L.map(String).sort()) === String(R.map(String).sort()) ? (L.length ? "The two surfaces meet along the same line." : "No surface passes through this face.") : "The two surfaces begin at the same four points, but they join them by different lines. Between them there is a hole.");
     };
     box.append(says);
     draw();
@@ -116,7 +116,8 @@ export const pieces = {
         S("rect", { x: 46 + 29 * i, y: 220 - 48 * w, width: 23, height: 48 * w, class: `bar ${i + 1 === n ? "bar--now" : ""}` }, svg);
         if (!(i % 5) || i === 19) label(svg, 57 + 29 * i, 242, i + 1, "small");
       });
-      say(says, `With $${n}$ ${n === 1 ? "point" : "points"} the quotient is too small by the factor $${wrong[n - 1].toFixed(wrong[n - 1] < 1.1 ? 4 : 2)}$.`);
+            const w = wrong[n - 1], rounded = w.toFixed(w < 1.1 ? 4 : 2);
+      say(says, w === 1 ? "With $1$ point the quotient is right." : `With $${n}$ points the quotient is too small, by the factor $${rounded}$${+rounded === w ? "" : ", rounded"}.`);
       text.innerHTML = `<p>Kinds: ${String(kinds[n - 1]).replace(/\B(?=(\d{3})+$)/g, " ")}</p><p>${inline(`$2^{${(n * (n - 1)) / 2}} : ${n}!$ is ${n > 14 ? "nearly" : "about"} $${n > 14 ? X.plain(n).toExponential(4).replace(/e\+(\d+)/, " \\cdot 10^{$1}") : plain(X.plain(n))}$`)}</p>`;
     };
     box.append(says, text, slider("Points", 1, 20, 1, n, (v) => ((n = v), draw())));
@@ -142,12 +143,12 @@ export const pieces = {
       const all = tally.reduce((a, b) => a + b, 0);
       tally.forEach((t, h) => {
         const share = all ? t / all : 0;
-        S("rect", { x: 90 + 100 * h, y: 265 - 300 * Math.min(share, 0.5), width: 60, height: 300 * Math.min(share, 0.5), class: "bar" }, svg);
+                S("rect", { x: 90 + 100 * h, y: 265 - 175 * share, width: 60, height: 175 * share, class: "bar" }, svg);
         label(svg, 120 + 100 * h, 290, h, "small");
       });
       if (all) {
-        S("line", { x1: 70, x2: 570, y1: 205, y2: 205, class: "aim" }, svg);
-        label(svg, 600, 211, "⅕", "small");
+                S("line", { x1: 70, x2: 570, y1: 230, y2: 230, class: "aim" }, svg);
+        label(svg, 600, 236, "⅕", "small");
       }
       const move = last?.cycles.map((c) => `(${c.map((i) => i + 1).join("\\,")})`).join("");
       say(says, `${all ? `${count(all, "round", "rounds")}, so far with $0, 1, 2, 3, 4$ heads: ${tally.map((t) => `$${t}$`).join(", ")}.` : "Four coins, all heads."} ${how === "walk" && last ? `Last move: $${move}$.` : ""}`);
@@ -173,7 +174,7 @@ export const pieces = {
           else S("circle", { cx, cy, r: 9, class: `bead bead--${c}` }, g);
         });
       });
-      say(says, `$P(${k}) = ${all.length}$ ${all.length === 1 ? "kind" : "kinds"}. $P(-${k}) = ${X.polynomial(F, -k)}$. ${minus === 1 ? "One frame is" : `$${minus}$ frames are`} not dashed.`);
+      say(says, `$P(${k}) = ${all.length}$ ${all.length === 1 ? "kind" : "kinds"}. $P(-${k}) = ${X.polynomial(F, -k)}$. Without its sign this is $${minus}$, and ${minus === 1 ? "one frame is" : `$${minus}$ frames are`} not dashed.`);
     };
     box.append(says, choice(Object.entries(X.FIGURES).map(([id, F]) => [id, F.name]), which, (v) => ((which = v), draw())), choice([[1, "One colour"], [2, "Two"], [3, "Three"]], k, (v) => ((k = v), draw())));
     draw();

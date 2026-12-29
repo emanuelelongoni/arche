@@ -156,3 +156,13 @@ eq([tables(2), tables(3)], [10, 3330]);
   assert(1001 / 2 ** 17 < 0.008);
 }
 console.log("orbit-counting: all right");
+{
+  // with reflections and the exchange there are fourteen kinds of patterns
+  const all = Array.from({ length: 256 }, (_, x) => x), least = (x) => Math.min(...X.kindOf(x, "mirror"), ...X.kindOf(255 ^ x, "mirror"));
+  assert.equal(new Set(all.map(least)).size, 14);
+  // the quotient for five points, and the attempts with five places
+  assert.equal((34 * 120) / 1024, 255 / 64);
+  assert(0.8 ** 21 < 0.0093 && 0.8 ** 20 > 0.0115 && Math.exp(-4.61) < 0.01);
+  const q = 50 * 2 ** -12;
+  assert(Math.abs((q ** 2 - q ** 51) / (1 - q) - 0.00015) < 0.00001);
+}

@@ -28,15 +28,26 @@ const doorway = (p, q, C, k) => {
   const l = Math.hypot(q[0] - p[0], q[1] - p[1]), e = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], m = [-e[1], e[0]], bend = k === "a" ? 14 : 38;
   return `M${[p[0] + 24 * e[0] + 8 * m[0], p[1] + 24 * e[1] + 8 * m[1]]}Q${[(p[0] + q[0]) / 2 + bend * m[0], (p[1] + q[1]) / 2 + bend * m[1]]} ${[q[0] - 27 * e[0] + 8 * m[0], q[1] - 27 * e[1] + 8 * m[1]]}`;
 };
-/** Where the sign of a door stands. */
-const middle = (p, q, C, k) => {
+/** The point of the way of a door at the time t between 0 and 1. For a door back into the same room there is only one place for the sign. */
+const spot = (p, q, C, k, t) => {
   if (p[0] === q[0] && p[1] === q[1]) {
     const out = Math.hypot(p[0] - C[0], p[1] - C[1]), u = [(p[0] - C[0]) / out, (p[1] - C[1]) / out], s = k === "a" ? 1 : -1;
     return [p[0] - 39 * s * u[1] + 42 * u[0], p[1] + 39 * s * u[0] + 42 * u[1]];
   }
-  // nearer to the beginning for a and to the end for b, so that two signs do not cover each other
-  const l = Math.hypot(q[0] - p[0], q[1] - p[1]), m = [(p[1] - q[1]) / l, (q[0] - p[0]) / l], [f, d] = k === "a" ? [0.36, 12] : [0.64, 24];
-  return [p[0] + f * (q[0] - p[0]) + d * m[0], p[1] + f * (q[1] - p[1]) + d * m[1]];
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]), e = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], m = [-e[1], e[0]], bend = k === "a" ? 14 : 38;
+  return [0, 1].map((i) => (1 - t) ** 2 * (p[i] + 24 * e[i] + 8 * m[i]) + 2 * t * (1 - t) * ((p[i] + q[i]) / 2 + bend * m[i]) + t ** 2 * (q[i] - 27 * e[i] + 8 * m[i]));
+};
+/** Places for the signs of all doors, so that no two cover each other: the two nearest signs are moved along their doors, again and again. */
+const signs = (doors, P, C) => {
+  const times = [0.34, 0.66, 0.5, 0.26, 0.74, 0.42, 0.58, 0.3, 0.7, 0.38, 0.62, 0.46, 0.54, 0.22, 0.78];
+  const place = (i, t) => spot(P(doors[i].from), P(doors[i].to), C, doors[i].l, t), far = (x, y) => Math.hypot(x[0] - y[0], x[1] - y[1]);
+  const at = doors.map((d, i) => place(i, d.l === "a" ? 0.34 : 0.66)), room = (i) => Math.min(...at.map((y, j) => (j === i ? 99 : far(at[i], y))));
+  for (let k = 0; k < 12; k++) doors.forEach((_, i) => {
+    if (room(i) >= 38) return;
+    const tried = times.map((t) => ((at[i] = place(i, t)), [room(i), at[i]]));
+    at[i] = tried.reduce((s, t) => (t[0] > s[0] ? t : s))[1];
+  });
+  return at;
 };
 const mix = (n) => upto(n).map((x) => [Math.random(), x]).sort((s, t) => s[0] - t[0]).map(([, x]) => x);
 
@@ -145,7 +156,7 @@ export const pieces = {
     const draw = () => {
       svg.replaceChildren();
       for (const k of ["a", "b", "green"]) arrow(svg, k);
-      const n = a.length, C = [320, 170], P = (k) => around(C, 105, k + (n % 2 ? 0 : 0.5), n), h = X.rounds(a, b), now = h.rounds[chosen];
+            const n = a.length, C = [320, 170], P = (k) => around(C, n === 4 ? 125 : 105, k + (n % 2 ? 0 : 0.5), n), h = X.rounds(a, b), now = h.rounds[chosen], at = signs(h.doors, P, C);
       const used = new Set(), knobs = S("g");
       X.walk(now.word, a, b).forEach((r, i, way) => {
         if (!i) return;
@@ -155,9 +166,14 @@ export const pieces = {
       for (const d of h.doors) {
         const green = h.green.includes(d), j = h.rounds.findIndex((r) => r.d === d), g = group(svg, { class: used.has(`${d.l}${d.from}`) ? "path--now" : "path--not" });
         const way = doorway(P(d.from), P(d.to), C, d.l);
-        S("path", { d: way, class: `door ${green ? "door--green" : `door--${d.l}`}`, "marker-end": `url(#tip-${green ? "green" : d.l})` }, g);
-        if (green) continue;
-        const [x, y] = middle(P(d.from), P(d.to), C, d.l), knob = group(knobs, { class: `knob${j === chosen ? " knob--on" : ""}` });
+        S("path", { d: way, class: `door door--${d.l}${green ? " door--green" : ""}`, "marker-end": `url(#tip-${green ? "green" : d.l})` }, g);
+                const [x, y] = at[h.doors.indexOf(d)];
+        if (green) {
+          S("circle", { cx: x, cy: y, r: 11, class: "back" }, knobs);
+          label(knobs, x, y + 6, d.l, "tag tag--green");
+          continue;
+        }
+        const knob = group(knobs, { class: `knob${j === chosen ? " knob--on" : ""}` });
         S("circle", { cx: x, cy: y, r: 16, class: "disc" }, knob);
         label(knob, x, y + 6, d.l);
         press(knob, `Door ${d.l} from room ${d.from + 1} to room ${d.to + 1}`, () => ((chosen = j), draw()));
@@ -213,6 +229,7 @@ export const pieces = {
       arrow(under, "v");
       const N = X.area(v, w), L = N ? X.lots(v, w) : [];
       if (N) S("polygon", { points: [[0, 0], v, [v[0] + w[0], v[1] + w[1]], w].map((p) => at(p).join()).join(" "), class: "cell" }, under);
+            // the corners of the cell are at most 6 steps away from the origin, so the whole cell is in the picture
       for (let x = -6; x <= 6; x++) for (let y = -6; y <= 6; y++) {
         const [px, py] = at([x, y]), k = N ? L.indexOf(X.lot(v, w, [x, y])) : -1;
         S("circle", { cx: px, cy: py, r: k === 0 ? 14 : 11, class: `point ${k === 0 ? "point--in" : ""}` }, under);
@@ -226,7 +243,7 @@ export const pieces = {
       say(says, `$v = (${v})$, $w = (${w})$. ${N ? `The cell has the area $${N}$, and there ${N === 1 ? "is one lot" : `are $${N}$ lots`}.` : "The two lie on one line. There are infinitely many lots."}`);
     };
     const set = (which) => ([px, py]) => {
-      const p = [Math.round((px - 280) / U), Math.round((280 - py) / U)].map((t) => Math.max(-5, Math.min(5, t)) + 0);
+      const p = [Math.round((px - 280) / U), Math.round((280 - py) / U)].map((t) => Math.max(-3, Math.min(3, t)) + 0);
       if (which === "v") v = p;
       else w = p;
       draw();

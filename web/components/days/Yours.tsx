@@ -9,6 +9,7 @@ import type { Progress } from "../../lib/study/stretch";
 import { drawer, reader } from "../../lib/study/reader";
 import { begun } from "../../lib/study/trail";
 import { Weeks } from "../study/Weeks";
+import { ContinueJourney } from "../study/ContinueJourney";
 import { WhereYouWere } from "./Mine";
 
 /** Whether somebody studies here. False until this browser has been asked, and then again whenever something arrives. */
@@ -54,6 +55,10 @@ const COUNT = ["", "a question", "two questions", "three questions", "four quest
 
 /** A reader's own day: where they were, what is next and why, and the way that it is a part of. */
 export function Yours({ were = true }: { were?: boolean }) {
+  return <ContinueJourney home were={were}><OrdinaryDay were={were} /></ContinueJourney>;
+}
+
+function OrdinaryDay({ were }: { were: boolean }) {
   const [day, set] = useState<Day | null>(null);
   const [failed, fail] = useState(false);
   const look = useCallback(() => void work().then(set, () => fail(true)), []);

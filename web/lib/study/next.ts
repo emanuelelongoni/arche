@@ -120,6 +120,8 @@ export interface Said {
   later: Record<string, number>;
   /** What they want to reach: see `stops` in way.ts. */
   goal: string | null;
+  /** Which primary goal came from Find your way, if any. */
+  journey?: string | null;
   /** Goals beside it that they study at the same time: see goals.ts. */
   also?: string[];
   /** Those of their goals that rest for now. */
@@ -138,7 +140,7 @@ export interface Said {
   set: Partial<Record<Field, number>>;
 }
 type Field = Exclude<keyof Said, "v" | "set">;
-const nothing = (): Said => ({ v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, also: [], rest: [], turns: null, way: null, grounds: [], fresh: {}, stretch: null, set: {} });
+const nothing = (): Said => ({ v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, journey: null, also: [], rest: [], turns: null, way: null, grounds: [], fresh: {}, stretch: null, set: {} });
 
 export function said(r?: Reader | null): Said {
   try {

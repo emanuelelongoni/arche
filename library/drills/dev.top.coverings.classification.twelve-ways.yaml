@@ -1,0 +1,175 @@
+owner: dev.top.coverings.classification.twelve-ways
+piles:
+- name: name-the-covering
+  title: Name the covering
+  show: 2
+  place: after the theorem on coverings and subgroups
+  note: '*Which loops have a closed lift from the marked point?* They form the name. A subgroup of finite index can be described
+    by the shuffle that it leaves of the sheets.'
+  items:
+  - id: dev.top.coverings.classification.twelve-ways/three-sheets-names
+    marks:
+      purpose: covering-subgroup
+      capability: apply
+      about:
+      - top.coverings.classification
+      - top.coverings.fibre-action
+      needs: []
+      world: two rings
+      load: 1
+      belief: A loop that is closed at one point is closed at every point over x.
+    form: choice
+    many: true
+    question: The covering of two touching rings with the sheets $1, 2, 3$, where $a$ exchanges $1$ and $2$ and $b$ exchanges
+      $2$ and $3$, is given. Which loops belong to the subgroup of the point $1$?
+    options:
+    - $b$
+    - $a$
+    - $a \, a$
+    - $a \, b \, b \, a$
+    - $a \, b \, a$
+    notes:
+    - ''
+    - Where does the lift from $1$ end?
+    - ''
+    - ''
+    - Follow it step by step.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'From $1$: $b$ stays. $aa$ goes to $2$ and back. $abba$ goes $1, 2, 3, 2, 1$. $aba$ goes $1, 2, 3, 3$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.classification.twelve-ways/same-space
+    marks:
+      purpose: covering-subgroup
+      capability: recognise
+      about:
+      - top.coverings.classification
+      - top.sheets.torus-coverings
+      needs: []
+      world: torus
+      load: 1
+      belief: Homeomorphic spaces above mean isomorphic coverings.
+    form: yesno
+    question: Two path connected coverings of one torus have two sheets each, and both spaces above are tori. Must they be
+      isomorphic as coverings?
+    answer: false
+    explanation: There are three that are not isomorphic. An isomorphism has to carry each point to a point over the same
+      place.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.classification.twelve-ways/one-sheet
+    marks:
+      purpose: covering-subgroup
+      capability: apply
+      about:
+      - top.coverings.classification
+      - top.coverings.fibre-action
+      needs: []
+      world: coverings
+      load: 1
+      belief: A covering with one sheet need not be a homeomorphism.
+    form: yesno
+    question: $p$ is a covering of a path connected space $X$ by a path connected space, and every loop below has a closed
+      lift from one point $e$ over $x$. Is $p$ a homeomorphism?
+    answer: true
+    explanation: The subgroup is the whole group, with index $1$. So there is one sheet, and a covering with one sheet is
+      a bijection that is a homeomorphism near each point.
+    lean:
+      status: open
+      scope: To be written.
+- name: count-the-coverings
+  title: Count the coverings
+  show: 2
+  place: after the note on the circle
+  note: '*Count subgroups, up to conjugation.* For a commutative group each subgroup counts by itself. For $\mathbb Z \times
+    \mathbb Z$ add up the divisors.'
+  items:
+  - id: dev.top.coverings.classification.twelve-ways/torus-numbers
+    marks:
+      purpose: count-coverings
+      capability: apply
+      about:
+      - top.sheets.torus-coverings
+      needs: []
+      world: torus
+      load: 1
+      belief: There is one covering for each factorisation of the number.
+    form: numbers
+    question: How many path connected coverings with so many sheets has the torus, up to isomorphism?
+    rows:
+    - $4$ sheets
+    - $5$ sheets
+    - $12$ sheets
+    answer:
+    - '7'
+    - '6'
+    - '28'
+    explanation: $1 + 2 + 4 = 7$, $1 + 5 = 6$, and $1 + 2 + 3 + 4 + 6 + 12 = 28$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.classification.twelve-ways/few-loops
+    marks:
+      purpose: count-coverings
+      capability: apply
+      about:
+      - top.coverings.classification
+      needs: []
+      world: finite groups
+      load: 2
+      belief: There are as many coverings as subgroups.
+    form: numbers
+    question: How many path connected coverings, up to isomorphism, with any number of sheets, has a space that can be unfolded
+      and has this group of loops?
+    rows:
+    - a group with one element
+    - a group with a prime number of elements
+    - the cyclic group with $12$ elements
+    - the group of the six permutations of three things
+    answer:
+    - '1'
+    - '2'
+    - '6'
+    - '4'
+    explanation: A cyclic group with $12$ elements has one subgroup for each of the six divisors of $12$. The group of permutations
+      has six subgroups, but the three with two elements are conjugate.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.classification.twelve-ways/over-the-circle
+    marks:
+      purpose: count-coverings
+      capability: recognise
+      about:
+      - top.coverings.classification
+      needs: []
+      world: circle
+      load: 1
+      belief: A circle is covered only by circles.
+    form: choice
+    many: true
+    question: Let $e(t) = \cos 2 \pi t + i \sin 2 \pi t$. Which of these are path connected coverings of a circle?
+    options:
+    - a circle, by $z \mapsto z^n$ with some $n \ge 1$
+    - the line, by $t \mapsto e(t)$
+    - a circle and beside it a line, by $z \mapsto z$ and $t \mapsto e(t)$
+    - the open interval $0 < t < 2$, by $t \mapsto e(t)$
+    - two circles that touch at one point, each mapped to the circle by $z \mapsto z$
+    notes:
+    - ''
+    - ''
+    - In one piece?
+    - Count the points over $1$.
+    - Look near the point where they touch.
+    answer:
+    - 0
+    - 1
+    explanation: The subgroups of $\mathbb Z$ are $n \mathbb Z$. For $n \ge 1$ the space is a circle, for $n = 0$ the line.
+    lean:
+      status: open
+      scope: To be written.

@@ -44,7 +44,7 @@ The argument was so short because we had the squares. In a general group we cann
 
 ## Cosets instead of squares
 
-Each of the three squares belongs to a conjugate of the first subgroup $P$. The conjugate $gPg^{-1}$ can be named by the coset $gP$: if we replace $g$ by $gx$ with $x$ in $P$, [the conjugate is the same][^same]. In other groups different cosets may give the same conjugate, as they do when $P$ is normal, and this does no harm. So let $H$ act on the left cosets of $P$ by $h \cdot gP = hgP$. When does $h$ leave a coset where it is?
+Each of the three squares belongs to a conjugate of the first subgroup $P$. The conjugate $gPg^{-1}$ can be named by the coset $gP$: if we replace $g$ by $gx$ with $x$ in $P$, [the conjugate is the same][^same]. In other groups different cosets may give the same conjugate, and this does no harm. If $P$ is normal and not all of $G$, there are at least two left cosets, and they all give $P$. So let $H$ act on the left cosets of $P$ by $h \cdot gP = hgP$. When does $h$ leave a coset where it is?
 
 $$hgP = gP \iff g^{-1}hg \in P \iff h \in gPg^{-1} .$$
 
@@ -177,7 +177,7 @@ You gave a reason why $H$ belongs to one of the squares. Does your reason also w
 
 - In a finite group any two Sylow $p$-subgroups are conjugate, and every $p$-subgroup lies in one of them.
 - If a group acts on a finite set whose size $p$ does not divide, every $p$-subgroup leaves some point of the set in its place. Choose the set so that this point tells you what you want.
-- To find the conjugates of $P$ that contain $H$, let $H$ act on the left cosets of $P$ and look for those that stay. If the order of $H$ is a power of $p$ and $p$ does not divide the index of $P$, there is one.
+- To find the conjugates of $P$ that contain $H$, let $H$ act on the left cosets of $P$ and look for those that stay. If the order of $H$ is a power of $p$, and the index of $P$ is finite and not divisible by $p$, there is one.
 - One set can be used twice. The action of the whole group gave a divisor, and the action of one Sylow $p$-subgroup gave a remainder.
 - The conditions on $n_p$ only exclude. If they leave more than one number, some of these may still be impossible.
 

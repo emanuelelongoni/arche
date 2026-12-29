@@ -27,8 +27,10 @@ body: |-
   Each of these comes from Lagrange's theorem ([[grp.cosets.lagrange]]) and the fact that the only divisors of $p^k$ are the powers $p^j$ with $j \le k$:
 
   1. A subgroup of a $p$-group is a $p$-group: its order divides a power of $p$.
-  2. An element $g$ is a $p$-element exactly when $\langle g \rangle$ is a $p$-subgroup, because $|\langle g \rangle|$ is the order of $g$.
-  3. Every element of a $p$-group is a $p$-element: its order divides the order of the group.
+  2. An element $g \ne e$ is a $p$-element exactly when $\langle g \rangle$ is a $p$-subgroup, because $|\langle g \rangle|$ is the order of $g$.
+  3. Every element of a $p$-group other than $e$ is a $p$-element: its order divides the order of the group and is not $1$.
+
+  The identity is left out in the last two remarks because it is not a $p$-element ([[grp.pgroups.p-group]]), although $\langle e \rangle$ is a $p$-subgroup.
 parts:
 - id: formulations
   title: The two formulations
@@ -46,6 +48,7 @@ source:
   last: 128
 references:
 - grp.cosets.lagrange
+- grp.pgroups.p-group
 - grp.sylow.first-facts
 - grp.sylow.maximal-has-full-order
 requires:

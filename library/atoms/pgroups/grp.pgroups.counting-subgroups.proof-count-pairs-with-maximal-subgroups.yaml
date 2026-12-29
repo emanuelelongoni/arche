@@ -48,14 +48,14 @@ annotations:
 requires:
 - atom: grp.pgroups.maximal-subgroup-count
   capability: apply
-  reason: The number of maximal subgroups is congruent to one modulo p.
+  reason: For k < n the group is not trivial, so the number of its maximal subgroups is congruent to one modulo p.
 - atom: grp.pgroups.maximal-subgroups
   capability: apply
-  reason: Each maximal subgroup has order smaller than the original group, allowing induction there.
+  reason: Each maximal subgroup has index p, so order p^(n-1), and induction applies to it.
 - atom: grp.pgroups.maximal-subgroups-containing-a-subgroup
   capability: apply
-  reason: The number of maximal subgroups containing a subgroup of the selected order is congruent to one modulo
-    p.
+  reason: For k < n a subgroup of order p^k is proper, so the number of maximal subgroups containing it is congruent
+    to one modulo p.
 lean:
   path: lean/Arche/Lessons/PGroups/SubgroupCounts.lean
   declaration: Arche.Lessons.PGroups.SubgroupCounts.pairs_with_maximal_subgroups

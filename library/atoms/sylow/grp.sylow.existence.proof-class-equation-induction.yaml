@@ -64,8 +64,8 @@ annotations:
   - Strong induction on $|G|$, with two cases.
 techniques:
 - atom: tech.induct-on-the-order
-  citation: Either some proper centraliser still has order divisible by $p^n$, or there is a central subgroup $Z$
-    of order $p$. The claim is known for the centraliser and for $G/Z$, which are smaller.
+  citation: For $n = 0$ the trivial subgroup will do. For $n \ge 1$ either some proper centraliser still has order
+    divisible by $p^n$, or there is a central subgroup $Z$ of order $p$. The claim is known for the centraliser and for $G/Z$, which are smaller.
   distance: 1
   span: whole
 - atom: tech.lift-from-a-quotient
@@ -82,7 +82,8 @@ relations:
 requires:
 - atom: grp.actions.class-equation
   capability: apply
-  reason: Either a noncentral class index is prime to p, or the centre order is divisible by p.
+  reason: For n ≥ 1, if no class with more than one element has size prime to p, then p divides the order of the group and
+    all these sizes, so it divides the order of the centre.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The centraliser of a noncentral element is smaller than the group, and if its index is prime to p, its order has the same p-part.

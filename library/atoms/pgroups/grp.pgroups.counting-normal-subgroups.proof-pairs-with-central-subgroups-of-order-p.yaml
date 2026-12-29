@@ -80,7 +80,7 @@ requires:
   reason: The intersection of each nontrivial normal subgroup with the centre has a nontrivial p-primary component.
 - atom: grp.pgroups.centre-nontrivial
   capability: apply
-  reason: There exist central subgroups of order p, the other variable in the double count.
+  reason: For n ≥ 1 there exist central subgroups of order p, the other variable in the double count.
 - atom: grp.pgroups.omega-and-p-th-powers
   capability: apply
   reason: The central elements killed by p form an elementary abelian subgroup containing all central order-p subgroups.
@@ -94,7 +94,7 @@ requires:
 lean:
   path: lean/Arche/Lessons/PGroups/SubgroupCounts.lean
   declaration: Arche.Lessons.PGroups.SubgroupCounts.pairs_with_central_subgroups
-  scope: 'The whole theorem: in a group of order p^n the number of normal subgroups of order p^k is 1 modulo p,
+  scope: 'The whole theorem: in a group of order p^n, for a prime p, the number of normal subgroups of order p^k is 1 modulo p,
     for every k from 0 to n. The proof is the induction of the prose, with the pairs (N, Z) counted by N inside
     the intersection of N with the centre and by Z in the quotient G/Z. In the preliminary count for an abelian
     p-group, the formula (p^a - 1)/(p - 1) is obtained by sorting the elements of order p by the subgroup they generate,

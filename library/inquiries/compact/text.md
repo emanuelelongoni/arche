@@ -185,7 +185,7 @@ Now let $x$ and $y$ be nearer to each other than $\delta$. The point $x$ is unde
 *For $\frac1x$ it is false.* At the points $\frac1n$ and $\frac1{n+1}$ the values differ by $1$, and the points are as near to each other as one likes. The missing point $0$ has no umbrella.
 :::
 
-This is called uniform continuity. [Every continuous function on a compact set has it](A:top.compact.heine-cantor), and this word we now explain.
+This is called uniform continuity. [Every continuous function on a compact set has it](A:top.compact.heine-cantor). What *compact* means we now explain.
 
 ## The word for it
 
@@ -341,7 +341,7 @@ Let the number $j$ of a chosen form be at least $k$. *Each point of $K$ is near 
 
 ## The best form is there
 
-Let forms without dents settle down to a form $K$. (*Without dents* means again: with two points they contain the segment between them.) Then $K$ has no dents either. For let $p$ and $q$ be points of $K$, and $m$ a point of the segment between them. The chosen form $K_j$ has points $p_j$ and $q_j$ that tend to $p$ and $q$, and the point that divides the segment from $p_j$ to $q_j$ in the same ratio lies in $K_j$ and tends to $m$. So there are points of $K$ as near to $m$ as one likes, and as $K$ is closed, $m$ belongs to $K$.
+Let forms $K_1, K_2, \dots$ without dents settle down to a form $K$. (*Without dents* means again: with two points they contain the segment between them.) Then $K$ has no dents either. For let $p$ and $q$ be points of $K$, and $m$ a point of the segment between them. The form $K_j$ has points $p_j$ and $q_j$ that tend to $p$ and $q$, and the point that divides the segment from $p_j$ to $q_j$ in the same ratio lies in $K_j$ and tends to $m$. So there are points of $K$ as near to $m$ as one likes, and as $K$ is closed, $m$ belongs to $K$.
 
 What about the area, and the length of the border?
 
@@ -358,7 +358,7 @@ Suppose that $p = \left(1 - \frac\varepsilon r\right)k$ with $k$ in $K$ does not
 :::piece squeeze
 :::
 
-*Move $k$ along the border, turn the blue line and change $\varepsilon$.* The point $p$ is $\left(1 - \frac\varepsilon r\right)k$, so it lies on the dashed form, which is $K$, reduced by this factor. From $p$ one goes the distance $\varepsilon$ at a right angle to the blue line and reaches $q$. The point $d$ lies in the same direction from $0$, at the distance $r$. Whatever direction the line has, $d$ lies in the disc, and $q$ lies between $k$ and $d$. So $q$ never leaves the form $K$.
+*Move $k$ along the border, turn the blue line and change $\varepsilon$.* The point $p$ is $\left(1 - \frac\varepsilon r\right)k$, so it lies on the dashed form, which is $K$, reduced by this factor. From $p$ one goes the distance $\varepsilon$ at a right angle to the blue line and reaches $q$. The point $d$ lies in the same direction from $0$, at the distance $r$. Whatever direction the line has, $d$ lies in the disc, and $q$ lies between $k$ and $d$. So $q$ never leaves the form $K$. If $p$ were not in $L$, then for some direction of the line all of $L$ would lie on the other side of it. Then $q$ would be a point of $K$ that is farther than $\varepsilon$ from all of $L$.
 
 :::try settle
 Let forms $K_j$ without dents settle down to a form $K$ that contains a disc. Show that their areas tend to the area of $K$, and the lengths of their borders to the length of its border.
@@ -436,7 +436,7 @@ If one applies the rule to the whole text, one gets the same text again. Apply i
 Now let any part be given. The text begins with $A_n$ for each $n$, so for large $n$ the block $A_n$ contains the part. So $d = 4 \cdot 2^n$ is enough.
 :::
 
-For the second text nearly the same proof works. No two ones follow one another in it, so among any two blocks there is an $A_n$, and the block of a $1$ is not longer than that of a $0$.
+For the second text nearly the same proof works. No two ones follow one another in it, so among any two blocks that follow one another there is an $A_n$, and the block of a $1$ is not longer than that of a $0$.
 
 :::try zeros
 In the text $\ 0\,1\,0\,0\,1\,0\,0\,0\,1\,0\,0\,0\,0\,1\dots$ the stretches of zeros become longer and longer. It is the third text above. Is it calm? Which calm texts are there *all of whose parts* occur in it?

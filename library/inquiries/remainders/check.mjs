@@ -100,6 +100,8 @@ for (const p of [7, 13]) for (const k of range(p)) for (let c = 1; c < p; c++) a
   for (const [x, q] of [[5, 19], [9, 7], [13, 139]]) assert(X.factors(x * x - 3 * x + 9).includes(q) && q % 4 === 3);
   for (let x = -399; x < 400; x += 4) assert(X.factors(x * x - 3 * x + 9).some((q) => q % 4 === 3 && [...range(q)].every((y) => (y * y + 16) % q)));
 }
+assert.equal(15 ** 3 - 11, 58 ** 2);
+for (let x = -20; x < 20; x++) if (mod(x, 4) !== 1) for (let y = 0; y < 4; y++) assert(mod(y * y - x ** 3 - 11, 4));
 // the family: k = M³ - N²
 {
   const fine = (n) => X.factors(Math.abs(n)).every((q) => q % 4 !== 3), ks = new Set();

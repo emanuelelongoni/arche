@@ -300,11 +300,11 @@ No clock forbids $y^2 = x^3 + 11$. So remainders cannot show that there is no so
 A sum of two cubes comes apart: $x^3 + M^3 = (x + M)(x^2 - Mx + M^2)$. So let us try to turn the right side into one, and to keep something simple on the left.
 
 :::try sixteen
-Add the same square to both sides of $y^2 = x^3 + 11$, so that the right side becomes a sum of two cubes. Which square will do?
+Add the same square to both sides of $y^2 = x^3 + 11$, so that the right side becomes a sum of two cubes. Find such a square.
 +++ A hint
 You need a cube that is $11$ larger than a square.
 +++ Ours
-$27 - 11 = 16$ is a square. So add $16 = 4^2$. The other small cubes give $1 - 11$ and $8 - 11$, which are negative, and $64 - 11 = 53$, which is no square.
+$27 - 11 = 16$ is a square. So add $16 = 4^2$. Of the other small cubes, $1 - 11$ and $8 - 11$ are negative, and $64 - 11 = 53$ is no square. Farther out there is another one: $15^3 - 11 = 3364 = 58^2$. It would do as well, but the numbers are larger.
 :::
 
 So we get
@@ -344,7 +344,7 @@ And it was remainders that showed it, together with one thing that no clock sees
 
 How does this fit with the clocks that all said yes? Take any pair $x, y$ with $x \equiv 1 \pmod 4$. The number $x^2 - 3x + 9$ has a prime factor $q$ that leaves $3$, and on the clock $q$ the two sides $y^2 + 16$ and $x^3 + 27$ are different: the second is $0$, and the first is not. So $q$ refutes this pair. For another pair it may be another $q$. For $x = 5$ it is $19$, for $x = 9$ it is $7$, for $x = 13$ it is $139$. A clock that refutes all pairs at once does not exist.
 
-That there is some clock for each pair is no wonder. If two numbers differ, every clock larger than their difference notices it. But for that one has to know already that they differ. Here we can say *beforehand* where to look: among the prime factors of $x^2 - 3x + 9$. There a clock is waiting for each pair, whatever $y$ is.
+That there is some clock for each pair is no wonder. If two numbers differ, every clock larger than their difference notices it. But for that one has to know already that they differ. Here we can say *beforehand* where to look. If $x$ does not leave $1$ on division by $4$, the clock $4$ refutes the pair. If it does, one of the prime factors of $x^2 - 3x + 9$ refutes it, whatever $y$ is.
 
 ## A whole family
 
@@ -379,7 +379,7 @@ Nor can $17$ be hidden among the numbers of the law. They all leave $3$ on divis
 :::
 
 :::answer 2
-All clocks said yes, and yet remainders have shown that there is no solution. **What do remainders know about an equation?** What would you say now? What is the difference between "for each pair there is a clock" and "there is a clock for all pairs"?
+All clocks said yes, and yet remainders, together with one sign, have shown that there is no solution. **What do remainders know about an equation?** What would you say now? What is the difference between "for each pair there is a clock" and "there is a clock for all pairs"?
 :::
 
 # A clock and a size
@@ -420,7 +420,7 @@ $$N \equiv -\binom{15}{10} \cdot 11^5 = -3003 \cdot 161\,051 \equiv 24 \pmod{31}
 
 So $N$ is $24$, or $55$, or $86$, and so on. Now a size is enough. [Helmut Hasse showed](A:nt.elliptic.hasse) that the number of solutions on the clock $p$ differs from $p$ by at most $2\sqrt p$, if $p$ divides neither $6$ nor $k$. Here $2\sqrt{31}$ is less than $12$. So $N$ lies between $20$ and $42$, and $N = 24$. We have counted without seeing a single solution.
 
-The size alone knows something as well. Since $N \ge p - 2\sqrt p$, and this is larger than $0$ for $p \ge 5$, there is always a solution on the clock $p$ if $p$ does not divide $k$. For this we needed the remainder of $N$, and a whole calculation. But Hasse's theorem is much harder to prove than that calculation.
+The size alone knows something as well. Since $N \ge p - 2\sqrt p$, and this is larger than $0$ for $p \ge 5$, there is always a solution on the clock $p$ if $p$ does not divide $k$. Before, we needed the remainder of $N$ for this, and a whole calculation. But Hasse's theorem is much harder to prove than that calculation.
 
 :::try hassesize
 From which prime on does the remainder of $N$ together with Hasse's bound always give $N$ itself? Find $N$ for $p = 37$ and $k = 1$.
@@ -440,7 +440,7 @@ And if there is no bound for the size? [On every clock $-1$ is a sum of four squ
 
 So one asks two witnesses: all clocks, and the size. If an equation has solutions on every clock, and also in ordinary real numbers, must it have one in whole numbers? You know the answer already. $y^2 = x^3 + 11$ passes both tests: every $x$ from $-2$ on has a real $y$. It has no solution.
 
-If one asks only for fractions, the two witnesses are sometimes enough. Take an equation $ax^2 + by^2 + cz^2 = 0$, where none of $a$, $b$, $c$ is $0$, and look for a solution other than $(0,0,0)$. Here clocks and size together decide, if one asks on each clock $p^e$ for a solution in which $p$ does not divide all three numbers. [That is a theorem of Adrien-Marie Legendre.](A:nt.quadratic.ternary) For cubes it breaks. The equation $3x^3 + 4y^3 + 5z^3 = 0$ [passes all these tests](A:nt.places.selmer), and it has no solution other than $(0,0,0)$, as Ernst Selmer showed in 1951.
+If one asks only for fractions, the two witnesses are sometimes enough. Take an equation $ax^2 + by^2 + cz^2 = 0$, where none of $a$, $b$, $c$ is $0$, and look for a solution other than $(0,0,0)$. Here clocks and size together decide, if one asks for real numbers that are not all $0$, and on each clock $p^e$ for a solution in which $p$ does not divide all three numbers. [That is a theorem of Adrien-Marie Legendre.](A:nt.quadratic.ternary) For cubes it breaks. The equation $3x^3 + 4y^3 + 5z^3 = 0$ [passes all these tests](A:nt.places.selmer), and it has no solution other than $(0,0,0)$, as Ernst Selmer showed in 1951.
 
 :::try strong
 Why must one ask for a solution in which $p$ does not divide all three numbers? Show that $ax^3 + by^3 + cz^3 = 0$ has a solution other than $(0,0,0)$ on the clock $8$, whatever $a$, $b$, $c$ are. Then show that the stronger demand is a fair one.
@@ -558,20 +558,15 @@ Without $z$ only choices of $0, p, 2p, \dots$ points count, and $4p$ points do n
 With $z$ the number of solutions is divisible by $p$ too. Choices of $4p - 1$ points do not exist either. So the number is the number without $z$, and added to it $-[p-1] + [2p-1] - [3p-1]$. So this is divisible by $p$.
 :::
 
-:::piece tally
-:::
-
-*Put nine points on the clock $3$.* Each of the nine places may be used several times. You see how many choices of each size have the sum $(0, 0)$. Try to bring $[3]$ down to $0$.
-
 ## Two ways to count the same
 
 Three steps are left. Let $X$ have $4p - 3$ points, and suppose from now on that $[p] = 0$: no $p$ points have a whole centre. We look for a contradiction.
 
 *First step.* Then $[3p] = 0$ too. For $3p$ points with the sum $(0,0)$ would contain $p$ such points. So the first congruence gives $[2p] \equiv -1$.
 
-*Second step.* The last congruence holds for each list $J$ of $3p - 3$ points from $X$. Add it up over all these $J$. A choice of $j$ points lies in as many $J$ as there are ways to leave out $p$ of the other $4p - 3 - j$ points.
+*Second step.* For each list $J$ of $3p - 3$ points from $X$ we have $1 - [p-1] - [p] + [2p-1] + [2p] \equiv 0$, counted in $J$. Add this up over all these $J$. A choice of $j$ points lies in as many $J$ as there are ways to leave out $p$ of the other $4p - 3 - j$ points.
 
-The number of these is easy to know on the clock $p$. If $n = ap + b$ with $0 \le b < p$, then $\binom np \equiv a$. For on this clock $(1 + t)^p = 1 + t^p$, so $(1 + t)^n = (1 + t^p)^a (1 + t)^b$, and the coefficient of $t^p$ is $a$.
+The number of these is easy to know on the clock $p$. If $n = ap + b$ with $0 \le b < p$, then $\binom np \equiv a$. For $p$ divides $\binom pi$ if $0 < i < p$, so on this clock $(1 + t)^p = 1 + t^p$ and $(1 + t)^n = (1 + t^p)^a (1 + t)^b$. As $b < p$, the coefficient of $t^p$ is $a$.
 
 :::try binomials
 Conclude that in $X$
@@ -582,6 +577,11 @@ The $1$ is counted once for each $J$.
 +++ Ours
 The $1$ is counted $\binom{4p-3}p$ times. As $4p - 3 = 3p + (p - 3)$, this is $3$ on the clock $p$. For $j = p - 1$ we get $\binom{3p-2}p \equiv 2$, for $j = p$ we get $\binom{3p-3}p \equiv 2$, for $j = 2p - 1$ we get $\binom{2p-2}p \equiv 1$, and for $j = 2p$ we get $\binom{2p-3}p \equiv 1$. Here $p$ is at least $3$, so $p - 3$ and $p - 2$ lie between $0$ and $p$.
 :::
+
+:::piece tally
+:::
+
+*Put nine points on the clock $3$.* Each of the nine places may be used several times. You see how many choices of each size have the sum $(0, 0)$. Try to bring $[3]$ down to $0$.
 
 *Third step.* Cut $X$ into three parts $A$, $B$, $C$ with $p - 1$, $p - 2$ and $2p$ points, such that $A$ and $C$ both have the sum $(0,0)$. In how many ways is that possible? Count it twice.
 
@@ -637,7 +637,7 @@ $12$ is a multiple of $3$ and of $4$.
 +++ Ours
 On the clock $13$ cubes are $0, 1, 5, 8, 12$, and fourth powers are $0, 1, 3, 9$. So $x^4 + 6$ is $6$, $7$, $9$ or $2$, and none of these is a cube.
 
-For $y^2 = x^3 + k$ and $k \not\equiv 0$ the number of solutions leaves the same as $-\binom64 k^2 = -15k^2$ on division by $13$, and this is not $0$. For $k \equiv 0$ there is the solution $x = y = 0$. Few values forbid only something if they also lie badly.
+For $y^2 = x^3 + k$ and $k \not\equiv 0$ the number of solutions leaves the same as $-\binom64 k^2 = -15k^2$ on division by $13$, and this is not $0$. For $k \equiv 0$ there is the solution $x = y = 0$. Few values forbid something only if they also lie badly.
 :::
 
 :::try space
@@ -691,9 +691,9 @@ A cube with $48$ digits, and a square less than two million away. Marshall Hall 
 :::ours
 **Our answer.** A single clock can say no, and then the matter is closed for all numbers. It cannot say yes. It forgets how large a number is and which sign it has, and even if all clocks agree, there may be no solution.
 
-But one may ask more of remainders than "does this clock forbid the equation?". One may let the clock depend on the numbers. For $y^2 = x^3 + 11$ no clock forbids everything, and yet one can say beforehand where each pair finds a prime that forbids it. And one may ask not for the solutions but for their number. If it leaves a remainder other than $0$, it is not $0$. Or one supposes that nothing is there, and the remainders of several counts contradict each other. So remainders can promise that something is there, though they do not say where: a solution on the clock $p$, or $p$ points with a whole centre among $4p - 3$.
+But one may ask more of remainders than "does this clock forbid the equation?". One may let the clock depend on the numbers. For $y^2 = x^3 + 11$ no clock forbids everything, and yet one can say beforehand where each pair finds a clock that forbids it. And one may ask not for the solutions but for their number. If it leaves a remainder other than $0$, it is not $0$. Or one supposes that nothing is there, and the remainders of several counts contradict each other. So remainders can promise that something is there, though they do not say where: a solution on the clock $p$, or $p$ points with a whole centre among $4p - 3$.
 
-With a size a remainder becomes a full answer. Two numbers that agree on enough clocks and are not too far apart are equal. A count is known exactly if one knows its remainder on the clock $p$ and its size to within less than $p$. And sometimes the sign is enough: without it the proof for $11$ would fall.
+With a size a remainder becomes a full answer. Two numbers that agree on enough clocks and are not too far apart are equal. A count is known exactly if one knows its remainder on the clock $p$ and an interval shorter than $p$ in which it lies. And sometimes all that one needs of the size is the sign, as in the proof for $11$.
 
 So remainders know when two things are different. Everything else we have to bring along: which two things we compare, on which clock, how far apart they can be, and which sign they have.
 :::

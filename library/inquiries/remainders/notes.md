@@ -38,6 +38,7 @@ Opened on 29 December 2026, unless something else is said. The articles of the e
 | Too many unknowns | `nt.modular.warning-count` | proved in the text |
 | Hasse's bound | `nt.elliptic.hasse` | the atom counts one more point, so $p + 1$ there is $p$ here |
 | $-1$ as four squares on every clock | `nt.remainders.eg-no-sign` | same argument |
+| Legendre's theorem on $ax^2 + by^2 + cz^2 = 0$ | `nt.quadratic.ternary` | the atom speaks of symbols at all places; the text says it with clocks and real numbers |
 | When agreement is enough | `grp.products.crt-congruences` | proved in one line |
 
 The others have no atom and are listed in `mathematics.yaml`.

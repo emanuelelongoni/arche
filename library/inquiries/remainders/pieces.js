@@ -88,7 +88,7 @@ export const pieces = {
       ["One more", act(() => (d[pick] = (d[pick] + 1) % (pick === 9 ? 11 : 10)))],
       ["Exchange with the next", act(() => {
         const j = pick < 9 ? pick + 1 : pick - 1;
-        if (d[9] === 10 && (pick === 9 || j === 9)) return "X stands only at the end, so this exchange cannot happen by a slip of the pen.";
+        if (d[9] === 10 && (pick === 9 || j === 9)) return "X may stand only at the end, so everybody would notice this exchange.";
         [d[pick], d[j]] = [d[j], d[pick]];
         pick = j;
       })],

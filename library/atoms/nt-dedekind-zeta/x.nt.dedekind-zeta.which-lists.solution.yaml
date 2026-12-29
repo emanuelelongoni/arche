@@ -3,8 +3,8 @@ kind: solution
 cluster: nt-dedekind-zeta
 status: draft
 title: Nine, eight, and no list
-gist: The roots of the first two polynomials are made of roots of unity, and the symmetries of the roots of the third
-  do not commute.
+gist: The roots of the first two polynomials are made of roots of unity, and the symmetries of the roots of the
+  third do not commute.
 body: |-
   *The answer*
 
@@ -33,7 +33,8 @@ requires:
   reason: The Frobenius element in a cyclotomic field is a power map.
 - atom: nt.frobenius.element
   capability: apply
-  reason: A prime splits completely if its Frobenius element is $1$, and Frobenius elements restrict to smaller fields.
+  reason: A prime splits completely if its Frobenius element is $1$, and Frobenius elements restrict to smaller
+    fields.
 - atom: fld.galois.eg-cubics
   capability: apply
   reason: It gives the three roots of the first polynomial.
@@ -55,3 +56,9 @@ steps:
 - id: s3
   title: Symmetries that do not commute
   output: For $X^4-2$ there is no list.
+lean:
+  path: lean/Arche/Lessons/Astra/NtDedekindZetaNumbers1/Lists.lean
+  declaration: Arche.Lessons.Astra.NtDedekindZetaNumbers1.Lists.certificate
+  scope: All three answers for distinct roots, allowing finitely many exceptional primes. Counts the first two by
+    Frobenius over finite fields. For every positive modulus it uses Bauer’s theorem to find arbitrarily large primes
+    in the class of 1 both with and without four roots of X⁴ − 2.

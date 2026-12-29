@@ -60,8 +60,8 @@ parts:
 steps:
 - id: s1
   title: A reduced solution
-  output: If there is a rational solution other than $0$, there are integers with $X^3+6Y^3=10Z^3$ such that $X$ and
-    $Y$ have no common prime divisor and $Z$ is odd.
+  output: If there is a rational solution other than $0$, there are integers with $X^3+6Y^3=10Z^3$ such that $X$
+    and $Y$ have no common prime divisor and $Z$ is odd.
 - id: s2
   title: The ideal of the linear factor
   output: $(X+Y\theta)=(2-\theta)(\theta-1)J^3$ for some ideal $J$.
@@ -91,3 +91,10 @@ techniques:
   distance: 2
   span:
   - s4
+lean:
+  path: lean/Arche/Lessons/Astra/NtPlacesNumbers3/Selmer.lean
+  declaration: Arche.Lessons.Astra.NtPlacesNumbers3.Selmer.certificate
+  scope: Both rational cubics have only the zero solution, and the original cubic has a nonzero solution at every
+    place. The proof reduces to coprime integers with odd Z, factors the linear ideal using the unique primes and
+    their exponents, takes out the unit up to cubes and compares coefficients modulo three. It proves the required
+    generator and unit facts directly in coordinates and uses the cited local theorem.

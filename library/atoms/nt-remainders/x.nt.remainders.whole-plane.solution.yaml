@@ -3,8 +3,8 @@ kind: solution
 cluster: nt-remainders
 status: draft
 title: No polynomial of degree two does it
-gist: On the whole grid the quadratic form must be positive in every direction, and then the remainders are not shared
-  out evenly.
+gist: On the whole grid the quadratic form must be positive in every direction, and then the remainders are not
+  shared out evenly.
 body: |-
   *The answer*
 
@@ -61,3 +61,9 @@ steps:
   output: This is impossible.
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/NtRemaindersNumbers2/WholePlane.lean
+  declaration: Arche.Lessons.Astra.NtRemaindersNumbers2.WholePlane.solution
+  scope: No real polynomial of total degree at most two gives a bijection from all integer pairs to the naturals,
+    zero included. Uses the six-coefficient expansion and a collision at opposite points. The modular counting argument
+    is outside this solution certificate.

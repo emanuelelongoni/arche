@@ -1156,6 +1156,8 @@ import Arche.Lessons.Astra.GeoRiemannRochNMissingGeometry1.Euler
 import Arche.Lessons.Astra.GrpCrystalPatterns1.Folding
 import Arche.Lessons.Astra.GrpCrystalPatterns1.Mirrors
 import Arche.Lessons.Astra.GrpCrystalPatterns3.Witness
+import Arche.Lessons.Astra.GrpCrystalPatterns4.Classification
+import Arche.Lessons.Astra.GrpCrystalPatterns4.Thirteen
 import Arche.Lessons.Astra.IntervalsAreConnected.Intervals
 import Arche.Lessons.Astra.LinMultilinearLMissingAlgebra1.Schur
 import Arche.Lessons.Astra.LinearBorelAndBruhat1.BN

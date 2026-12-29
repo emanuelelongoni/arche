@@ -13,7 +13,7 @@ import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands
 import { common, left, sizes } from "../../components/study/hands/fld-finite/sizes.ts";
 import { coordinates, exponentDigits, fromCoordinates, fromExponentDigits, normalExponent } from "../../components/study/hands/fld-finite/words.ts";
 import { ELEMENTARY, EQUATIONS as ASKED, EXPRESSIONS, GROUPS, PERMUTATIONS, ask, even, heads, orbit, others, pattern, reduction, shadow } from "../../components/study/hands/fld-ask/ask.ts";
-import { type Own, discriminant, factors as ownFactors, roots as ownRoots, sums, symmetries, which } from "../../components/study/hands/fld-ask/own.ts";
+import { type Own, discriminant, factors as ownFactors, roots as ownRoots, sums, symmetries, which } from "../../components/study/hands/fld-ask/quartic.ts";
 
 type C = [number, number];
 const mul = ([a, b]: C, [c, d]: C): C => [a * c - b * d, a * d + b * c];

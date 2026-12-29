@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { Scrub, kept, signed } from "../kit";
 import { GROUPS, PERMUTATIONS, PRIMES, pattern } from "./ask";
-import { FAR, FIRST, type Own, discriminant, factors, resolvent, roots, size, sums, symmetries, which } from "./own";
+import { FAR, FIRST, type Own, discriminant, factors, resolvent, roots, size, sums, symmetries, which } from "./quartic";
 import { wholeRoots } from "../fld-draw/draw";
 import "./ask.css";
 import "../fld-between/between.css";

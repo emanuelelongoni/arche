@@ -95,7 +95,21 @@ export const isHome = (h, k) => k === 0 || (h > 0 && k % h === 0);
 export const sayDials = (d, k) => {
   const [l, r] = d.home.map((h) => isHome(h, k)), one = `After ${k} ${k === 1 ? "step" : "steps"}`;
   if (!k) return "Both pointers are home.";
+  if (k === 60 && !d.home[0]) return "After 60 steps neither pointer is home. We stop here, but it would go on like this for ever, for √2 and √3 are not fractions.";
   if (l && r) return `${one} both pointers are home.`;
   if (l || r) return `${one} only the ${l ? "left" : "right"} pointer is home. The table can tell the two turns apart.`;
   return `${one} neither pointer is home.`;
 };
+
+// ---- The ball. The images of [1,0,0], [0,1,0], [0,0,1] are at home; the other two are [1, a, 0] and [1, 0, b] with a, b = 1 or -1.
+export const ballAxes = ([a, b]) => [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, a, 0], [1, 0, b]];
+export const halfTurn = (n) => (v) => {
+  const t = (2 * n.reduce((s, x, i) => s + x * v[i], 0)) / n.reduce((s, x) => s + x * x, 0);
+  return v.map((x, i) => t * n[i] - x);
+};
+/** What the half turn about axis i = 1, 2, 3 makes of the two signs. */
+export const ballTurn = (flips, i) => {
+  const [, , , u, v] = ballAxes(flips).map(halfTurn(ballAxes([1, 1])[i - 1]));
+  return [u[1] / u[0], v[2] / v[0]];
+};
+export const ballHome = ([a, b]) => a === 1 && b === 1;

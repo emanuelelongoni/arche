@@ -14,13 +14,9 @@ Now somebody writes a strange letter on each motion, and then takes the paper aw
 
 Could you find the paper again?
 
-:::piece box
-:::
-
-*Eight motions have been taken out of the table.* Each of them, done twice, is nothing. For each two of them you see how often their product must be repeated until it is nothing. Some of the eight are reflections in a line, and some are half turns about a point. Which are which?
 
 :::try twice
-Which motions of the plane are nothing if one does them twice, without being nothing themselves?
+Begin with the motions that undo themselves: done twice, they are nothing, but once they are not. Which ones are they?
 +++ A hint
 Go through the four kinds.
 +++ Ours
@@ -29,20 +25,32 @@ A shift done twice is a shift by twice as much, so it is not nothing. A glide do
 
 There is one half turn for each point, and one reflection for each line. So the points and the lines are still there! Each stands in the table under a letter, and one finds them by asking which letters are nothing if they are done twice. But they lie in one heap.
 
+:::piece box
+:::
+
+*Eight of these letters have been taken out of the heap.* For each two of them you see how often their product must be repeated until it is nothing. Two reflections make a turn by twice the angle between their lines, or a shift, if the lines are parallel. Which letters are points, and which are lines?
+
 From now on we do not distinguish between a point and the half turn about it, nor between a line and the reflection in it. We write $P, Q, R$ for points and $a, b, c$ for lines. So $aP$ is a motion: first the half turn about $P$, then the reflection in $a$. We read products from the right, and $1$ is the motion that does nothing.
+
+One product will be needed again and again. Let $a$ be a line, and let $g$ be a motion that carries $a$ to the line $b$. How does one get the reflection in $b$, if one has only $a$ and $g$?
+
+:::piece detour
+:::
+
+*Go back with $g^{-1}$, reflect in $a$, and go forward again with $g$.* The flag arrives where the reflection in $b$ would have put it. So $gag^{-1} = b$. In the same way $gPg^{-1}$ is the half turn about the point to which $g$ carries $P$. We call $gsg^{-1}$ a *copy* of $s$. (The usual word is *conjugate*.)
 
 :::try tell
 How can one see from products alone which letters are points and which are lines? You may use every motion in the table, not only the eight.
 +++ A hint
 Which pairs of these motions commute? Can two half turns do so?
 +++ Another hint
-For a motion $g$ the product $gag^{-1}$ is the reflection in the line to which $g$ carries $a$, and $gPg^{-1}$ is the half turn about the point to which $g$ carries $P$. So a line under other names is any line, and a point is any point.
+Every line can be carried to every other line, and every point to every other point. So the copies of a line are all lines, and the copies of a point are all points.
 +++ Ours
 Two half turns about different points never commute. $PQ$ is a shift by twice the way from $Q$ to $P$, and $QP$ is the shift in the opposite direction.
 
 Two reflections in lines at a right angle do commute, and each line can be carried to one that is perpendicular to it.
 
-So a letter $s$ with $s^2 = 1$, $s \ne 1$ is a line exactly if there is a motion $g$ such that $s$ and $gsg^{-1}$ are different and commute. This is a sentence about products only.
+So a letter $s$ with $s^2 = 1$, $s \ne 1$ is a line exactly if there is a motion $g$ such that $s$ and its copy $gsg^{-1}$ are different and commute. This is a sentence about products only.
 :::
 
 So we have the points and the lines, each in its own heap. But a heap of points and a heap of lines is not yet a plane. Which points lie on which lines?
@@ -62,12 +70,18 @@ What is $aPa$?
 :::
 
 :::law The dictionary
-In the group of the motions of the plane, points and lines are the elements $s \ne 1$ with $s^2 = 1$. A line is one that commutes with one of its own copies under other names. A point $P$ lies on a line $a$ exactly if $Pa = aP$. Two different lines $a$ and $b$ are perpendicular exactly if $ab = ba$, and then $ab$ is their common point.
+In the group of the motions of the plane, points and lines are the elements $s \ne 1$ with $s^2 = 1$. A line is one that commutes with a copy $gsg^{-1}$ that is *different* from itself. A point never does. A point $P$ lies on a line $a$ exactly if $Pa = aP$. Two different lines $a$ and $b$ are perpendicular exactly if $ab = ba$, and then $ab$ is their common point.
 :::
 
 So the paper is not lost. *The table is the paper, written in another script.* Whoever has the table can say where the lines cross, which triangles have a right angle, and where the middle of two points is.
 
-To write geometry wholly in this script was the plan of a book by Friedrich Bachmann that appeared in 1959 ([told here](https://arxiv.org/abs/2003.02881)). We take a few steps in it, and then we shall ask the other question: *what does the table not know?*
+To write geometry wholly in this script is the plan of Friedrich Bachmann's book *Aufbau der Geometrie aus dem Spiegelungsbegriff*, a geometry built from reflections alone ([told here](https://arxiv.org/abs/2003.02881)).
+
+:::read R:dev.grp.portrait.corners-inside.only-the-table | Can the triangle be found again in the table of its six motions?
+The same search with six letters, which one can do completely by hand.
+:::
+
+But a language is good for more than names. Can one also *argue* in it?
 
 # Proofs without a picture
 @ Can one prove theorems about triangles in a group?
@@ -95,14 +109,16 @@ It looks harmless. But it contains many of the theorems on triangles.
 :::piece bisectors
 :::
 
-*Pull the corners.* $u$ is the line in the middle between $P$ and $Q$, so that $uPu = Q$, and $v$ is the line in the middle between $Q$ and $R$. The point where they meet is $O$, and $d$ is the line through $O$ and $P$. Now follow the point $P$: $d$ leaves it where it is, $u$ carries it to $Q$, and $v$ carries it on to $R$.
+*Pull the corners.* If one folds the paper along $u$, then $P$ comes to lie on $Q$. So $uPu = Q$, and we call $u$ the *fold* of $P$ and $Q$. In the same way $v$ is the fold of $Q$ and $R$. They meet in the point $O$. Where will the fold of $P$ and $R$ run? Say it first, and then let it be drawn.
 
 :::try circum
-Show without any distance that the three middle lines of a triangle go through one point.
+Show without any distance that the three folds of a triangle go through one point.
 +++ A hint
-What is $vud$?
+Find a motion made of $u$ and $v$ that carries $P$ to $R$. It is not a reflection yet.
++++ Another hint
+Let $d$ be the line through $O$ and $P$. What is $vud$?
 +++ Ours
-$P$, $Q$, $R$ are not on one line, so $u$ and $v$ are not parallel. They meet in a point $O$. All three of $d$, $u$, $v$ go through $O$. So $w = vud$ is a line through $O$, by the law on three mirrors. It carries $P$ to $P$, then to $Q$, then to $R$. So $w$ is the line in the middle between $P$ and $R$, and it goes through $O$.
+$P$, $Q$, $R$ are not on one line, so $u$ and $v$ are not parallel. They meet in a point $O$. All three of $d$, $u$, $v$ go through $O$. By the law on three mirrors $w = vud$ is a line through $O$. Follow the point $P$: $d$ leaves it where it is, $u$ carries it to $Q$, and $v$ carries it on to $R$. So $w$ is the fold of $P$ and $R$, and it goes through $O$.
 :::
 
 One line of calculation, and no circle, although $O$ is of course the centre of the circle through the three corners.
@@ -119,7 +135,7 @@ Let $a$, $b$, $c$ be the sides, $u$ the line that halves the inner angle between
 There are two lines that carry $a$ to $c$. They are perpendicular to each other, and go through the common corner of $a$ and $c$. One halves the inner angle and goes through the inside of the triangle. The other does not touch the inside. As $w$ goes through $O$, which lies inside, it is the first.
 :::
 
-In the last step we looked at the picture, for the word *inside* is not in our dictionary. Remember this place. We shall come back to it.
+In the last step we looked at the picture, for the word *inside* is not in our dictionary. Can it be said with products at all?
 
 ## Points only
 
@@ -136,10 +152,10 @@ So three points make a point, as three lines through one point make a line. With
 :::piece middles
 :::
 
-*Somebody drew a figure with five corners, marked the midpoints of its five sides, and wiped out everything else.* Can the figure be found again? Take any point as the first corner and go on: half a turn about the first midpoint, half a turn about the second, and so on. Pull the starting point until the way closes.
+*Somebody drew a figure with five corners, marked the midpoints of its five sides, and wiped out everything else.* Can the figure be found again? (It may be flat, or cross itself.) Take any point as the first corner and go on: half a turn about the first midpoint, half a turn about the second, and so on. Pull the starting point until the way closes.
 
 :::try midpoints
-Show that for five midpoints there is always exactly one figure. How do you find it at once? What happens with four?
+Show that for five midpoints there is always exactly one figure, if one also allows flat ones and ones that cross themselves. How do you find it at once? What happens with four?
 +++ A hint
 What is the product of all five half turns?
 +++ Ours
@@ -167,7 +183,7 @@ Say this exactly. Let $s$ be a map of the plane to itself, for which all distanc
 $s^{-1}$ multiplies distances by $\frac1\lambda$, then $g$ leaves them, and $s$ multiplies them by $\lambda$. So $sgs^{-1}$ is a motion. We have $s(gh)s^{-1} = (sgs^{-1})(shs^{-1})$. And each motion $k$ comes from exactly one, namely from $s^{-1}ks$.
 :::
 
-A map $\alpha$ of a group onto itself that is one to one, with $\alpha(gh) = \alpha(g)\alpha(h)$, we call a *renaming* of the group. (The usual word is *automorphism*.) It is what can be done with the letters so that nobody who has only the table notices. What the table knows are exactly the things that no renaming changes.
+A map $\alpha$ of a group onto itself that is one to one, with $\alpha(gh) = \alpha(g)\alpha(h)$, we call a *renaming* of the group. (The usual word is *automorphism*.) It is what can be done with the letters so that nobody who has only the table notices. What the table knows is changed by no renaming. This gives a way to show that something *cannot* be said: change it, and keep all products.
 
 The map $s$ is called a *similarity*. So the renamings of our group include one for each similarity. Whatever the table knows is true in every enlarged and in every shrunk picture. It cannot know a length. What about comparing two lengths?
 
@@ -193,18 +209,23 @@ A square with the side $PQ$ has a diagonal that is $\sqrt2$ times as long. So: t
 A right angle with the short sides $1$ and $2$ gives $\sqrt5$, and with the short sides $\sqrt n$ and $1$ one comes from $\sqrt n$ to $\sqrt{n+1}$. So all can be done, one after the other.
 :::
 
-And $\pi$? Or the ratio $1.10100100010000\dots$? Each sentence that we can write is finite. There are far more ratios than sentences, so most ratios have no sentence of their own. *May the table confuse them?* Is there perhaps a renaming that leaves all fractions and all roots alone and moves $\pi$ a little to the side?
+And $\pi$? Or the ratio $1.10100100010000\dots$? Each sentence that we can write is finite. There are far more ratios than sentences, so most ratios have no sentence of their own, and for $\pi$ we have found none. *May the table confuse them?* Is there perhaps a renaming that leaves all fractions and all roots alone and moves $\pi$ a little to the side?
 
 ## Between
 
 For this one needs to know something about places on a line. When we halved the angles of a triangle, a word was missing: *inside*. Take the simplest case. Three points $P$, $R$, $Q$ lie on one line. Does $R$ lie between $P$ and $Q$? Points, lines, right angles: where is a "between" in this?
 
+:::piece between
+:::
+
+*Pull the point $S$, and look for places from which $P$ and $Q$ are seen at a right angle.* Each place that you find leaves a mark. $R$ is the foot of the perpendicular from $S$. Where does it stand when the angle is a right one?
+
 :::try between
-Find a sentence for it that uses only words of the dictionary.
+Find a sentence for "$R$ lies between $P$ and $Q$" that uses only words of the dictionary, and prove that it is right.
 +++ A hint
-Draw a triangle with a right angle at $S$ and the long side $PQ$. Where does the altitude from $S$ arrive?
+Which places of $R$ belong to a right angle at $S$?
 +++ Another hint
-Which points of the line $PQ$ can one reach in this way?
+For the proof let $P = (0,0)$, $Q = (1,0)$, $R = (r, 0)$. How high must $S$ stand above $R$?
 +++ Ours
 $R$ is a point of the line $PQ$, different from $P$ and $Q$. It lies between them exactly if there is a point $S$, not on this line, such that $SP$ is perpendicular to $SQ$ and $SR$ is perpendicular to $PQ$.
 
@@ -226,7 +247,7 @@ A length is lost, equal lengths are not, and neither are $\sqrt2$ and "between".
 
 Let $\alpha$ be any renaming of the group of the motions of the plane. We know nothing of it. It need not be continuous, it need not come from a map of the paper. It is a rearrangement of letters that keeps the products, and that is all.
 
-But we have the dictionary. A letter for a line is one that commutes with one of its copies, and this property is kept by $\alpha$. So $\alpha$ carries lines to lines and points to points. Let $\varphi(P)$ be the point to which $P$ is carried. So we do have a map of the paper, whether we wanted one or not.
+But we have the dictionary. A letter for a line is one that commutes with a copy different from itself, and this property is kept by $\alpha$. So $\alpha$ carries lines to lines and points to points. Let $\varphi(P)$ be the point to which $P$ is carried. So we do have a map of the paper, whether we wanted one or not. Keep the two apart: $\alpha$ moves letters, and $\varphi$ moves points.
 
 :::try keeps
 Which properties does $\varphi$ have? Make a list.
@@ -250,7 +271,7 @@ The triangle has a right angle at $O$, and $E$ and $F$ are equally far from $O$.
 
 Now let $\beta(g) = s^{-1}\alpha(g)s$. This is again a renaming, first $\alpha$ and then the one that belongs to $s^{-1}$. Its map of the paper is $\psi = s^{-1}\varphi$, and it leaves $O$, $E$ and $F$ where they are. If we can show that $\beta$ changes nothing at all, we have $\alpha(g) = sgs^{-1}$, and that was the claim.
 
-$\psi$ carries the line $OE$ to itself. So there is a map $f$ of the numbers with $\psi(x, 0) = (f(x), 0)$, and $f(0) = 0$, $f(1) = 1$.
+$\psi$ carries the line $OE$ to itself. So a third map appears, a map $f$ of the *numbers* on this line, with $\psi(x, 0) = (f(x), 0)$, and $f(0) = 0$, $f(1) = 1$.
 
 :::try room
 Show that $f(x) = x$ for all numbers $x$. Begin with $f(2)$ and $f(\frac12)$.
@@ -264,7 +285,12 @@ Midpoints go to midpoints, so $f(\frac{x+y}2) = \frac{f(x) + f(y)}2$. With $y = 
 Now let $x$ be any number. If $p < x < q$ with fractions $p$ and $q$, then $f(x)$ lies between $f(p) = p$ and $f(q) = q$. This is so for all fractions on both sides of $x$. There are fractions as near to $x$ as one likes. So $f(x) = x$.
 :::
 
-Here it is decided what happens to $\pi$. No sentence speaks of it. But it lies between fractions, and the fractions hold it fast from both sides.
+Here it is decided what happens to $\pi$. We have no sentence for it. But it lies between fractions, and they do not move.
+
+:::piece caught
+:::
+
+*Somebody claims that $f$ moves $\pi$ a little.* The two ends stay where they are, and so does their midpoint. Say in which half $\pi$ lies, and $f(\pi)$ must lie in the same half. How much room is left after ten steps?
 
 :::try finish
 Finish the proof.
@@ -273,10 +299,10 @@ How does one find the point $(x, y)$ with right angles, if one knows $(x, 0)$ an
 +++ Ours
 The points $(0, y)$ stay where they are for the same reason, with $F$ in place of $E$. The point $(x, y)$ is the common point of the line through $(x, 0)$ that is perpendicular to $OE$ and the line through $(0, y)$ that is perpendicular to $OF$. Both lines are carried to themselves. So $(x, y)$ stays where it is.
 
-So $\beta$ leaves all points alone. A line is known if one knows its points, so $\beta$ leaves all lines alone, too. Every motion is a product of at most three reflections. So $\beta(g) = g$ for every motion $g$.
+So $\beta$ leaves all points alone. Now take any motion $g$. It carries a point $P$ to the point $gPg^{-1}$, and $\beta(g)$ carries $P$ to $\beta(g)P\beta(g)^{-1} = \beta(gPg^{-1}) = gPg^{-1}$. So $\beta(g)$ and $g$ do the same with every point, and $\beta(g) = g$.
 :::
 
-What a theorem! We allowed every rearrangement of the letters, however wild, and nothing is possible but to enlarge the paper, to push it, to turn it, or to turn it over. Nobody had said that the renaming should be continuous. *The group knew it by itself.*
+We allowed every rearrangement of the letters, however wild, and nothing is possible but to enlarge the paper, to push it, to turn it, or to turn it over. Nobody had said that the renaming should be continuous. *The group knew it by itself.*
 
 :::try howmany
 Can two different similarities give the same renaming?
@@ -284,18 +310,26 @@ Can two different similarities give the same renaming?
 No. If $sgs^{-1} = tgt^{-1}$ for all motions $g$, then $t^{-1}s$ commutes with all $g$, also with all half turns. $rPr^{-1} = P$ says that $r$ carries the point $P$ to itself. So $t^{-1}s$ leaves all points alone, and $s = t$.
 :::
 
-:::read R:dev.geo.affine.lines.where-did-it-go | Must a map that keeps straight lines be linear?
-There one asks for less, only that lines go to lines, and nothing about right angles. The answer needs another idea, and it is not the same for all numbers.
-:::
+The proof used that there are fractions near every number, and that every positive number has a root. *What if some of the numbers are missing?*
 
 # The other plane
 @ What if the paper has gaps?
 
-On a real sheet of paper nobody can mark all points. Let us take only some of them, so many that one can still do geometry. We allow the numbers $a + b\sqrt2$ with fractions $a$ and $b$. They can be added, subtracted, multiplied and divided, and one stays among them, because $\frac1{a + b\sqrt2} = \frac{a - b\sqrt2}{a^2 - 2b^2}$. Our new paper consists of the points $(x, y)$ whose coordinates are both such numbers. Between any two of them there are infinitely many more. With the naked eye one sees no gap.
+On a real sheet of paper nobody can mark all points. Let us take only those whose coordinates are both fractions. Between any two of them there are infinitely many more, and with the naked eye one sees no gap. But there are gaps everywhere. The circle around $(0,0)$ through $(1, 1)$ crosses the first axis at a place where there is no point, because $\sqrt2$ is missing.
 
-Its motions are the motions of the plane that carry this paper to itself. Reflections in the lines through two of its points belong to them, and so do half turns about its points. The whole dictionary is still right.
+The motions of this paper are the motions of the plane that carry it to itself. Reflections in the lines through two of its points belong to them, and so do half turns about its points. If two pairs of its points are equally far apart, such a motion carries one pair to the other. So the dictionary is right here, too.
 
-But now there is a new renaming. To see it, change the sign of $\sqrt2$ everywhere:
+:::try fractions
+Now not every positive number has a root. Does the group of this paper forget more than the size? Guess first. Then go through the proof for the whole plane, step by step.
++++ A hint
+For which numbers $x$ was "between" needed?
++++ Ours
+It forgets nothing more. Lines, points, midpoints, right angles and equal distances are kept as before. The images of $O$, $E$, $F$ are points of the paper. If $\varphi(E) - \varphi(O) = (c, d)$, then $\varphi(F) - \varphi(O)$ is $(-d, c)$ or $(d, -c)$, so the similarity $s$ has fractions as coefficients and carries the paper to itself. After it, midpoints give $f(x) = x$ for all fractions, *and there are no other numbers*. "Between" is not even needed. The last step is the same as before.
+:::
+
+So gaps alone do no harm. Now let us fill some of them. We allow all numbers $a + b\sqrt2$ with fractions $a$ and $b$. They can be added, subtracted, multiplied and divided, and one stays among them, because $\frac1{a + b\sqrt2} = \frac{a - b\sqrt2}{a^2 - 2b^2}$. The new paper consists of the points $(x, y)$ whose coordinates are both such numbers. It has more points than the last one, and all its points with fractions are still there. The dictionary is right again, for the same reasons.
+
+One would think that a fuller paper is remembered better. *But now there is a new renaming.* To see it, change the sign of $\sqrt2$ everywhere:
 $$\sigma(a + b\sqrt2) = a - b\sqrt2 .$$
 
 :::piece other
@@ -326,26 +360,32 @@ Let $P = (0, 0)$, $Q = (1, 0)$ and $R = (r, 0)$ with $r = \sqrt2 - 1$. Look for 
 +++ Ours
 It is the law on "between". One needs a point $S = (r, h)$ with $h^2 = r(1 - r)$, and on the new paper this point is often missing. For $r = \sqrt2 - 1$ we would need $h^2 = (\sqrt2 - 1)(2 - \sqrt2) = 3\sqrt2 - 4$. If $h$ were a number of our kind, then $\sigma(h)^2 = \sigma(3\sqrt2 - 4) = -3\sqrt2 - 4$ would be negative, and that cannot be.
 
-So on this paper one can say less with right angles. A positive number need not be a square, and so the order cannot be seen from the products.
+A positive number need not be a square here, so our sentence for "between" is no longer right. And no other sentence can take its place, for $\Sigma$ keeps every sentence about products and does not keep "between".
 :::
 
-It is the gaps that make the freedom. As long as every positive number has a root, the order is held fast by the multiplication, and the order holds everything else.
+The paper with fractions forgets only its size, the paper with $\sqrt2$ forgets much more, and the whole plane again only its size. So the gaps do not decide it. What decides is whether *the numbers themselves* can be renamed so that sums and products are kept. The fractions cannot: $1$ stays, and with it everything. The numbers $a + b\sqrt2$ can, because nothing in their sums and products distinguishes $\sqrt2$ from $-\sqrt2$. In the full plane this is distinguished: $\sqrt2$ is a square there, and $-\sqrt2$ is not.
+
+:::read R:dev.geo.affine.lines.where-did-it-go | Must a map that keeps straight lines be linear?
+There one asks for less, only that lines go to lines, and nothing about right angles. The answer shows that every freedom beyond the affine maps comes from a renaming of the numbers.
+:::
 
 ## The pentagon
 
-Among all points in the plane the five corners of a regular pentagon are easily told from any others. On paper with gaps this can be different.
+Among all points in the plane the five corners of a regular pentagon are easily told from any others. On a paper with the right numbers this is different.
 
 Let $w = 2\sin 72°$. Take all numbers that one can make from $1$ and $w$ by adding, subtracting, multiplying and dividing. Each of them can be written as $a + bw + cw^2 + dw^3$ with fractions $a, b, c, d$, in one way only, because $w^4 = 5w^2 - 5$ and $w$ satisfies no equation of smaller degree with fractions as coefficients (Eisenstein's criterion with the prime $5$). There $\cos 72° = \frac{w^2 - 3}2$. So the paper with these numbers contains the pentagon with the corners
 $$C_k = (\cos 72°k, \sin 72°k), \quad k = 0, 1, 2, 3, 4 .$$
 
 :::try star
-The number $w' = 2\sin 144°$ satisfies the same equation as $w$. So the rule that puts $w'$ in place of $w$ everywhere respects sums and products. Show that it carries the corner $C_k$ to $C_{2k}$. (Count modulo $5$.)
+The number $w' = 2\sin 144°$ satisfies the same equation as $w$. So the rule that puts $w'$ in place of $w$ everywhere respects sums and products. (a) Show that $w'$ is one of our numbers, and that the rule reaches every number exactly once. (b) Show that it carries the corner $C_k$ to $C_{2k}$. (Count modulo $5$.)
 +++ A hint
-Begin with $C_1$. What does $2\cos 72° = w^2 - 3$ become? The number $c = 2\cos 144°$ satisfies $c^2 = 1 - c$.
+For (a) use $\sin 2t = 2\sin t\cos t$. For (b) begin with $C_1$. What does $2\cos 72° = w^2 - 3$ become? The number $c = 2\cos 144°$ satisfies $c^2 = 1 - c$.
 +++ Another hint
 $C_k$ comes from $C_0$, if one turns $k$ times by $72°$. The turn has a matrix.
 +++ Ours
-$2\cos 72° = w^2 - 3$ goes to $w'^2 - 3 = 4\sin^2 144° - 3 = 1 - 4\cos^2 144°$. With $c = 2\cos 144° = -1.618\dots$, which satisfies $c^2 = 1 - c$, this is $1 - c^2 = c$. So $\cos 72°$ goes to $\cos 144°$, and $\sin 72°$ goes to $\sin 144°$. So $C_1$ goes to $C_2$, and the matrix of the turn by $72°$ goes to the matrix of the turn by $144°$. As products go to products, the $k$-th power of the one goes to the $k$-th power of the other. So $C_k$ goes to $C_{2k}$.
+(a) $w' = 2\sin 144° = 4\sin 72°\cos 72° = w(w^2 - 3)$. The rule carries $a + bw + cw^2 + dw^3$ to $a + bw' + cw'^2 + dw'^3$. As $w'$ satisfies no equation of smaller degree either, the numbers $1, w', w'^2, w'^3$ are independent over the fractions. All our numbers are made with fractions from four of them, so these four make all numbers, and each in one way.
+
+(b) $2\cos 72° = w^2 - 3$ goes to $w'^2 - 3 = 4\sin^2 144° - 3 = 1 - 4\cos^2 144°$. With $c = 2\cos 144° = -1.618\dots$, which satisfies $c^2 = 1 - c$, this is $1 - c^2 = c$. So $\cos 72°$ goes to $\cos 144°$, and $\sin 72°$ goes to $\sin 144°$. So $C_1$ goes to $C_2$, and the matrix of the turn by $72°$ goes to the matrix of the turn by $144°$. As products go to products, the $k$-th power of the one goes to the $k$-th power of the other. So $C_k$ goes to $C_{2k}$.
 :::
 
 So this map of the paper carries $C_0, C_1, C_2, C_3, C_4$ to $C_0, C_2, C_4, C_1, C_3$. Whoever draws the sides of the pentagon on the left sees on the right a *star*.
@@ -353,7 +393,7 @@ So this map of the paper carries $C_0, C_1, C_2, C_3, C_4$ to $C_0, C_2, C_4, C_
 :::piece star
 :::
 
-*All corners of the polygon are carried, and with them its sides.* On paper that contains the corners, nobody can say with lines, right angles and equal distances which of the figures is the polygon and which is a star. Whatever theorem one proves with these words for the one is true for the other.
+*All corners of the polygon are carried, and with them its sides.* On *this* paper nobody can say with lines, right angles and equal distances which of the two figures is the pentagon and which is the star. Whatever one proves with these words for the one is true for the other. In the whole plane one can say it, for there one has "between". (For seven and nine corners it is the same on the paper made from the coordinates of their corners. We do not prove it here.)
 
 :::try transfer
 In a regular pentagon let $q$ be the square of the ratio of a diagonal to a side. It is $q = \frac{3 + \sqrt5}2$. What is the square of this ratio in the star, whose "sides" are the diagonals of the pentagon and whose "diagonals" are its sides? What does the change of the paper do with $\sqrt5$, and what follows for $q$?
@@ -368,7 +408,7 @@ The same confusion with nothing but five points and the ten motions that keep th
 :::
 
 :::answer 2
-The whole plane forgets only its size. The paper with gaps forgets also what is near and what is between. **What can be found again if only the group is left?** What does it depend on?
+The whole plane forgets only its size, and so does the paper with the fractions. The paper with $\sqrt2$ forgets also what is near and what is between. **What can be found again if only the group is left?** What does it depend on?
 :::
 
 # One point
@@ -381,7 +421,7 @@ Reflections are lines through $O$. Perpendicular lines commute. The product of t
 :::try fifth
 What can the products say about a turn by $72°$? Can they tell it from a turn by $144°$? From a turn by $90°$?
 +++ Ours
-It is nothing after five repetitions and not before. So it differs from the turn by $90°$, which is nothing after four. The turn by $144°$ is also nothing after five repetitions and not before. We shall see that no sentence about products separates the two.
+It is nothing after five repetitions and not before. So it differs from the turn by $90°$, which is nothing after four. The turn by $144°$ is also nothing after five repetitions and not before. Whether some longer sentence about products separates the two is not decided by this.
 :::
 
 We measure turns in full turns. So the turn by $x$ is the same as the turn by $x + 1$, and the numbers $x$ count only up to whole numbers. Two turns done one after the other: the numbers are added. Of any multiplication the table knows nothing now.
@@ -398,26 +438,36 @@ When do $x$ and $y$ give the same turn? For the reflections let one line $a$ sta
 +++ Ours
 $x$ and $y$ give the same turn exactly if $x - y$ is a whole number $n$. As $f(n) = nf(1) = \pm n$, and as $f$ is one to one, this is so exactly if $f(x) - f(y)$ is a whole number. So the rule makes sense and is one to one, and it respects sums.
 
-Let $r_x$ be the turn by $x$. Every reflection is $r_xa$ with one $r_x$, and $ar_xa = r_{-x}$. We let $r_xa$ go to $r_{f(x)}a$. All products can be calculated from $r_xr_y = r_{x+y}$, $a^2 = 1$ and $ar_x = r_{-x}a$, and these rules are respected, because $f(-x) = -f(x)$.
+Let $r_x$ be the turn by $x$. Every reflection is $r_xa$ with one $r_x$, and $ar_xa = r_{-x}$. We let $r_xa$ go to $r_{f(x)}a$. All products can be calculated from $r_xr_y = r_{x+y}$, $a^2 = 1$ and $ar_x = r_{-x}a$, and these rules are respected, because $f(-x) = -f(x)$. Every turn is reached, and so is every reflection, because $f$ is a map onto all numbers.
 :::
 
 And there are wild maps $f$ of this kind. The numbers $1$, $\sqrt2$, $\sqrt3$ are independent in this sense: $a + b\sqrt2 + c\sqrt3 = 0$ with fractions $a, b, c$ holds only for $a = b = c = 0$. One can go on and choose more and more numbers, until every real number is a sum of fractions times the chosen numbers, in one way only. That one can come to an end with this choice is not shown by a calculation. It is one of the places in mathematics where infinitely many choices are made at once. Now let $f$ exchange $\sqrt2$ and $\sqrt3$ and leave $1$ and all other chosen numbers as they are. *So nobody who has only the products can tell the turn by $\sqrt2$ full turns from the turn by $\sqrt3$ full turns.*
 
 :::try fifths
-Find a renaming of the group of the turns about $O$ that carries the fifth of a turn to two fifths. You may use this: the group of the turns has a subgroup $T$, in which one can divide by $5$ in exactly one way, such that every turn is in exactly one way the sum of a turn in $T$ and a turn that is nothing after $5$, or $25$, or $125, \dots$ repetitions.
+Find a renaming of the group of the pinned paper that carries the fifth of a turn to two fifths. The chosen numbers will help, with $1$ among them.
 +++ A hint
-In the first part $x \mapsto 2x$ is almost what we want. Why does $x \mapsto 2x$ not work for all turns?
+Doubling is almost what we want. Why is $x \mapsto 2x$ no renaming of the turns?
++++ Another hint
+Double only what belongs to the $5$. It is $\frac7{15} = \frac23 - \frac15$. Can every fraction be split like this?
 +++ Ours
-If one doubles all turns, then the half turn goes to nothing, so this is no renaming. But in the first part, where $5^k x = 0$ for some $k$, doubling is one to one. For if $2x = 0$ and $5^kx = 0$, then $x = 0$, since $5^k$ is odd. And each $x$ in it is the double of something, namely of $\frac{5^k + 1}2x$. So double the first part and leave the second part as it is. This carries $\frac15$ to $\frac25$.
+If one doubles all turns, the half turn goes to nothing. So we double only a part.
+
+Every number $x$ is a fraction $r$ plus a sum $v$ of fractions times chosen numbers other than $1$. And every fraction can be written as $r = \frac u{5^k} + \frac mn$, where $5$ does not divide $n$. (If the denominator of $r$ is $5^kn$, write the numerator as $un + m5^k$.) Up to whole numbers there is only one way to do this. For if $\frac u{5^k} + \frac mn$ is a whole number, then $\frac u{5^k}$ has a denominator that divides $n$, so both parts are whole numbers.
+
+Our rule carries the turn by $\frac u{5^k} + \frac mn + v$ to the turn by $2\frac u{5^k} + \frac mn + v$. It respects sums. If the result is a whole number, then $v = 0$ and $2\frac u{5^k}$ is a whole number, and since $5^k$ is odd, $\frac u{5^k}$ is one, too. So only nothing goes to nothing, and the rule is one to one. Every turn is reached, because $\frac u{5^k}$ is up to a whole number the double of $\frac{5^k + 1}2 \cdot \frac u{5^k}$. And $\frac15$ goes to $\frac25$.
+
+It can be extended to the reflections as before, because $-x$ goes to minus the image of $x$.
 :::
 
-So the table of the pinned paper has forgotten nearly everything. It knows that two lines are perpendicular, and it knows of a turn after how many repetitions it is nothing, if this ever happens. It does not know what is a large turn and what is a small one.
+So the table of the pinned paper has forgotten nearly everything. It still knows that two lines are perpendicular, and that two angles are equal. But of a *single* turn it knows only after how many repetitions it is nothing, if this ever happens. It does not know what is a large turn and what is a small one.
 
 *The whole plane has forgotten almost nothing, one point of it almost everything.* The points hold each other fast.
 
 ## One point in space
 
 Let us try the same in space. A ball is fixed at its centre $O$. Its motions are the turns about all axes through $O$. (We leave out the reflections. It will be enough.) Again there is only one point, and no distance that one could compare. One expects that a lot is forgotten here, too.
+
+The pinned paper is even contained in it, once for each axis. Take the turns of the ball that carry one axis to itself. They are the turns about this axis, and the half turns about the axes perpendicular to it. In the plane perpendicular to the axis, the former do what the turns of the pinned paper do, and the latter are the reflections. So this part of the group is the group of the pinned paper, which has forgotten nearly everything.
 
 :::try ballwords
 Find the axes through $O$ in the group of the turns of a ball. How does one see that two axes are perpendicular? That three axes lie in one plane?
@@ -451,6 +501,11 @@ The half turn about $[1,1,0]$ is perpendicular to $[0,0,1]$ and exchanges $[1,0,
 The axis $[0,1,-1]$ lies in the plane of $[0,1,0]$ and $[0,0,1]$ and in the plane of $[1,1,0]$ and $[1,0,1]$. These are different planes, so it is the only one, and it stays where it is.
 :::
 
+:::piece ball
+:::
+
+*On the left are five axes, on the right the axes to which a renaming carries them, after the first three have been laid back.* Only half turns about the first three axes are allowed now. Can you bring the last two home? When all five are home, the sixth follows, and you can move the number $x$.
+
 The axis $[1, x, 0]$ lies in the plane of the first two, and is not the second. So its image has the form $[1, f(x), 0]$, with a map $f$ of the numbers, and $f(0) = 0$, $f(1) = 1$. The half turn about $[0,1,-1]$ carries $[1,x,0]$ to $[1,0,x]$. It stays, so $[1,0,x]$ goes to $[1,0,f(x)]$ with the same $f$.
 
 :::try ballnumbers
@@ -481,10 +536,10 @@ $f(z^2) = f(z)^2$, so $f$ carries positive numbers to numbers that are not negat
 So the axes $[1, x, y]$ stay where they are. The other axes lie in the plane that is perpendicular to $[1,0,0]$. Each $[0, y, z]$ of them is the common axis of this plane and of the plane of $[1, 0, 0]$ and $[1, y, z]$, so it stays, too. So all half turns stay. Every turn of the ball is a product of two half turns, about two axes that are perpendicular to its own and form half its angle. So every turn stays where it is.
 :::
 
-Here even the size is not lost. If the ball is enlarged from its centre, every turn stays the turn that it was, so the table has no size that it could lose. *The group of the ball knows every angle.* On the pinned paper $72°$ and $144°$ could not be told apart. As turns of a ball they can, although each axis for itself has the same turns as the pinned paper has. What makes the difference is that the axes can be compared with each other.
+Here even the size is not lost. If the ball is enlarged from its centre, every turn stays the turn that it was, so the table has no size that it could lose. *The group of the ball knows every angle.* On the pinned paper $72°$ and $144°$ could not be told apart. As turns of a ball they can, although each axis for itself has the same turns as the pinned paper has. A wild renaming of one pinned paper cannot be extended to the whole ball. What makes the difference is that the axes can be compared with each other.
 
 :::found
-Points and lines stand in the group as the elements that are nothing if they are done twice, and right angles are what commutes. The right angle brings in the square, the square brings in the order, and the order holds every number fast. Then only the size can be lost. Where a root is missing, or where there is only one centre in the plane, the group confuses near and far, and the pentagon with its star.
+Points and lines stand in the group as the elements that are nothing if they are done twice, and right angles are what commutes. The right angle brings in the square, the square brings in the order, and the order holds every number fast. Then only the size can be lost. Where the numbers themselves can be renamed, the group confuses near and far, and the pentagon with its star. Where there is only one centre in the plane, it does not even know the products of numbers, and forgets nearly every angle.
 :::
 
 # Your turn
@@ -548,18 +603,18 @@ The swap $(i\,j)$ is the only one in $T_i$ and $T_j$. A renaming that carries sw
 
 ## Still open
 
-**How hard is it to compare two tables?** Two finite groups are given by their tables, each with $n$ letters. Are they the same but for the names? One can try all images of a few elements from which everything can be made, and there are never more than about $\log_2 n$ of them. So about $n^{\log n}$ steps are enough. Nobody knows whether a fixed power of $n$ is enough. In 2023 [Xiaorui Sun](https://arxiv.org/abs/2303.15412) found a faster way for a class of groups that was regarded as the hardest one. The question itself is open.
+**How hard is it to compare two tables?** Two finite groups are given by their tables, each with $n$ letters. Are they the same but for the names? One can try all images of a few elements from which everything can be made, and there are never more than about $\log_2 n$ of them. So about $n^{\log n}$ steps are enough. Nobody knows whether a fixed power of $n$ is enough. In 2023 [Xiaorui Sun](https://arxiv.org/abs/2303.15412) found a faster way for a class of groups that had long stood in the way of every improvement of this kind. It still needs more steps than any fixed power of $n$. The question itself is open.
 
-**Numbers from a group.** Take all numbers that satisfy an equation with fractions as coefficients, and all renamings of this set of numbers that respect sums and products. They form a group, and it knows astonishingly much. If one replaces the fractions by a field with finitely many more roots, it is known that the group still tells which field was taken. Alexander Grothendieck supposed in 1983 that even the solutions of many equations can be read off from such groups. This is called the *section conjecture*, and [in 2026 it is still open](https://jtnb.centre-mersenne.org/articles/10.5802/jtnb.1362/).
+**Numbers from a group.** Take all numbers that satisfy an equation with fractions as coefficients, and all renamings of this set of numbers that respect sums and products. They form a group. If one begins with a larger field, made from the fractions and finitely many such numbers, one gets another group in the same way. Jürgen Neukirch and Kôji Uchida showed that [this group still tells which field was taken](https://arxiv.org/abs/1909.08829), if one is also told which of its elements are near each other. Alexander Grothendieck asked for much more. For certain curves even the points with coordinates in the field should be found again in a group that belongs to the curve. This is his *section conjecture*, and [in 2026 it is still open](https://jtnb.centre-mersenne.org/articles/10.5802/jtnb.1362/).
 
 :::answer 3
 **What can be found again if only the group is left?** Somebody gives you a table of products and says that it comes from a figure. What would you do first, and what would you never ask?
 :::
 
 :::ours
-Everything that can be said with products, and nothing else. That is much more than one would think, because many things turn out to be products. A point is a half turn, a line is a reflection, a right angle is an exchange that changes nothing.
+Everything that can be said with products, and nothing that a renaming changes. That is much more than one would think, because many things turn out to be products. A point is a half turn, a line is a reflection, a right angle is an exchange that changes nothing.
 
 How much is lost is decided by the renamings. For the plane they are the similarities, and only the size is lost. For the ball nothing is. What holds the numbers fast is that they can be multiplied and that every positive one has a root. Then there is an order, and between the fractions there is no room.
 
-Where this is missing, the group is a bad witness. It sees every line and every right angle, and it takes a star for a pentagon.
+Where the numbers can be renamed, the group is a bad witness. It sees every line and every right angle, and it takes a star for a pentagon.
 :::

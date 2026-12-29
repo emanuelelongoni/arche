@@ -72,6 +72,22 @@ for (let k = 0; k < 500; k++) {
 near((X.R2 - 1) * (2 - X.R2), 3 * X.R2 - 4);
 assert.equal(X.say([0, -1]), "−√2"); assert.equal(X.say([-1, 2]), "−1 + 2√2"); assert.equal(X.say([0, 0]), "0");
 
+// the paper with fractions: a pair at the same distance is reached by a reflection with fractions, here (3,4) and (5,0)
+{ const g = X.mirror([0, 0], [8, 4]); near(X.act(g, [3, 4])[0], 5); near(X.act(g, [3, 4])[1], 0); }
+// the copy gag^-1 is the reflection in the line to which g carries a
+for (let k = 0; k < 50; k++) { const p = pt(), a = 3 * rnd(), d = 360 * rnd(), q = pt(), t = X.turn(d), g = [t[0], t[1], q], back = X.turn(-d), inv = [back[0], back[1], X.act(back, [-q[0], -q[1]])]; same(mul(g, inv), X.none); same(mul(g, line(p, a), inv), line(X.act(g, p), a + (d * Math.PI) / 180)); }
+// doubling the part that belongs to 5
+{
+  const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a)), whole = ([a, b]) => a % b === 0;
+  const split = (a, b) => { let five = 1, n = b; while (n % 5 === 0) (n /= 5), (five *= 5); for (let u = 0; u < five; u++) if ((a - u * n) % five === 0) return [u, five, (a - u * n) / five, n]; };
+  const f = ([a, b]) => { const [u, five, m, n] = split(a, b); return [2 * u * n + m * five, five * n]; }, mod = ([a, b]) => { const g = gcd(a, b), c = b / g; return `${(((a / g) % c) + c) % c}/${c}`; };
+  assert.equal(mod(f([1, 5])), "2/5"); assert.equal(mod(f([1, 2])), "1/2");
+  for (const b of [5, 15, 50, 60, 75]) { const seen = new Set(); for (let a = 0; a < b; a++) { seen.add(mod(f([a, b]))); assert.equal(whole(f([a, b])), a === 0); for (let c = 0; c < b; c++) { const [p, q] = [f([a, b]), f([c, b])]; assert.equal(mod(f([a + c, b])), mod([p[0] * q[1] + q[0] * p[1], p[1] * q[1]])); } } assert.equal(seen.size, b); }
+}
+// the ball piece: from each start the half turns lead home, and the sixth axis exchanges the two thin ones
+for (const f of [[1, -1], [-1, -1], [-1, 1]]) assert([1, 2, 3].some((i) => X.ballHome(X.ballTurn(f, i))));
+for (const x of [-3, 0.4, 2]) X.halfTurn([0, 1, -1])([1, x, 0]).forEach((v, i) => near(-v, [1, 0, x][i]));
+
 // the pentagon
 {
   const s = (d) => Math.sin((d * Math.PI) / 180), c = (d) => Math.cos((d * Math.PI) / 180), w = 2 * s(72), v = 2 * s(144);

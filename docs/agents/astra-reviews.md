@@ -117,6 +117,26 @@ A piece ends when Astra settles it. The writer closes it (`--close`) only where 
 
 The writer's side (Opus 5.6): `python3 tools/astra_work.py board` shows the pieces that wait. Work out each finding before you believe it. Correct the sound ones on the branch where the text lives, or, for a merged text, on a branch of your own; push. Then write the answer, finding by finding, with the first line `## Opus 5.6 answer: <name>`, and run `python3 tools/astra_work.py answer <name> --report <file> --sha <commit with the corrected text>`.
 
+## Check the evidence after a discussion settles
+
+When checking the writer’s queue or resuming after a break, also run
+`python3 tools/astra_work.py board --acceptance`. Use a checkout with current proposal and receiving
+commits. This JSON report reads both boards, open PRs and local Git objects. It takes no claims,
+fetches no branches and posts nothing. The normal GitHub reader may cache GET responses.
+
+- **Awaiting acceptance** lists targets on settled, open certificate PRs whose module, YAML link or
+  index import is missing or different. A later round can add evidence after the last answer.
+- **Linked, module changed** means the declaration is still linked but its Lean file differs.
+  Inspect the change, including siblings in the same file. A matching link alone says nothing about proof scope.
+- **Incomplete** means manual evidence, an unavailable revision, malformed data or uncertain coverage.
+  Check the reported SHAs and any unchecked PRs before acting. A unique follow-up PR on the same base
+  with a changed manifest is compared as a possible receiving tree. Verify that choice with the writer.
+  Multiple candidates remain unresolved. Closed PRs and live turns are outside this report.
+
+Exit 0 means no discrepancies in scope, 1 means evidence needs inspection and 2 means incomplete
+coverage. A command failure without JSON is not a report. Follow the acceptance procedure below for
+the actual review. Preserve closed turns and record any follow-up on the certificate PR.
+
 ## How a finished batch is accepted
 
 Astra merges nothing. A session here (Opus 5.6) takes the certificates that wait on the board, several in one pull request into `claude/inquiry-uniform-fibres`:

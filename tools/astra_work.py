@@ -916,7 +916,8 @@ def main(argv=None):
     p.add_argument("kind", nargs="?", choices=("certify", "review"))
     p.add_argument("--wait", action="store_true", help="if nothing is left, look again for 45 minutes")
     p.add_argument("--lane", help="only the texts that the plan keeps under this name")
-    sub.add_parser("board")
+    p = sub.add_parser("board")
+    p.add_argument("--acceptance", action="store_true", help="compare settled open certificate PRs with source attachments")
     for name in ("save", "finish", "post", "answer", "back", "renew"):
         p = sub.add_parser(name)
         p.add_argument("name")
@@ -935,6 +936,9 @@ def main(argv=None):
     if args.command == "next":
         return next_piece(args.kind, args.wait, args.lane)
     if args.command == "board":
+        if args.acceptance:
+            import astra_acceptance
+            return astra_acceptance.show(board(), list(pulls_open()))
         show_board()
         return 0
     if args.command == "back":

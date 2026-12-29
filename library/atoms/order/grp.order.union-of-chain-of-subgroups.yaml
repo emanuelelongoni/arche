@@ -22,3 +22,13 @@ relations:
   target: grp.order.algebraic-closure-operator
   reason: Statement 1 of the former, that a directed union of subgroups is a subgroup, is the implication
     from (a) to (b) of the latter for the closure operator that generates subgroups.
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The members and their union are subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The second part is about normal subgroups.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Every chain of subgroups satisfies the condition.

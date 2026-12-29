@@ -25,12 +25,12 @@ references:
 - grp.zoo.q8
 annotations:
   technique_note:
-  - None from the registry. Each part applies [[grp.cosets.power-lands-in-finite-index]] with $n = 2$
-    and then the tower law.
+  - None from the registry. Each part applies [[grp.cosets.power-lands-in-finite-index]] with $n = 2$ and then the
+    tower law.
   related_uses:
   - Subgroups of index $2$ are studied in [[grp.cosets.index-two-normal]] and [[grp.cosets.index-two-contains-squares]],
-    which proves the first step again from normality. Part (b) is the case $n = 2$ of Exercise 17. The
-    quaternion group is [[grp.zoo.q8]].
+    which proves the first step again from normality. Part (b) is the case $n = 2$ of Exercise 17. The quaternion
+    group is [[grp.zoo.q8]].
 requires:
 - atom: grp.cosets.power-lands-in-finite-index
   capability: apply
@@ -41,3 +41,7 @@ requires:
 - atom: grp.cosets.transversal
   capability: read
   reason: Part (b) uses a transversal of 2Z^2.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B40.lean
+  declaration: Arche.Lessons.Sol.L1.B40.index12
+  scope: The complete lists of subgroups of index 2 in Z, Z x Z and Q8, with squares lying in every such subgroup.

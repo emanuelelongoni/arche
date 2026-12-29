@@ -21,13 +21,12 @@ references:
 - grp.zoo.infinite-dihedral
 annotations:
   technique_note:
-  - None from the registry. Part (a) reads the cosets off as lines; part (b) runs through a known list
-    of subgroups.
+  - None from the registry. Part (a) reads the cosets off as lines; part (b) runs through a known list of subgroups.
   related_uses:
-  - Groups in which every subgroup is finite or of finite index include every finite group and $\mathbb{Z}$;
-    the infinite dihedral group is another ([[grp.zoo.infinite-dihedral]]). The subgroup $\mathbb{Z}$
-    of $\mathbb{Q}$ in the second answer is also an example of a finitely generated subgroup of infinite
-    index in a group that is not finitely generated ([[grp.foundations.q-not-finitely-generated]]).
+  - Groups in which every subgroup is finite or of finite index include every finite group and $\mathbb{Z}$; the
+    infinite dihedral group is another ([[grp.zoo.infinite-dihedral]]). The subgroup $\mathbb{Z}$ of $\mathbb{Q}$
+    in the second answer is also an example of a finitely generated subgroup of infinite index in a group that is
+    not finitely generated ([[grp.foundations.q-not-finitely-generated]]).
 requires:
 - atom: grp.foundations.subgroups-of-z
   capability: apply
@@ -35,3 +34,8 @@ requires:
 - atom: grp.products.direct-product
   capability: read
   reason: The example is Z x Z.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B40.lean
+  declaration: Arche.Lessons.Sol.L1.B40.index06
+  scope: Both examples (Z x Z with its cosets indexed by height, and Z in Q) and part (b) with the subgroups of
+    Z and their indices.

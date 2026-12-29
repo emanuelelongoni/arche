@@ -30,9 +30,8 @@ annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'
   related_uses:
-  - The same bound by two centralisers gives the centres in [[grp.cosets.eg-centres-of-small-groups]]
-    and [[grp.cosets.eg-centre-of-dn]]; for every $n \ge 3$ the centre of $S_n$ is found in Exercise 19
-    by another route.
+  - The same bound by two centralisers gives the centres in [[grp.cosets.eg-centres-of-small-groups]] and [[grp.cosets.eg-centre-of-dn]];
+    for every $n \ge 3$ the centre of $S_n$ is found in Exercise 19 by another route.
 requires:
 - atom: grp.cosets.centre-from-generators
   capability: apply
@@ -46,3 +45,8 @@ requires:
 - atom: grp.permutations.conjugacy-is-cycle-type
   capability: apply
   reason: The classes of a transposition and of a 4-cycle in S_4.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B34.lean
+  declaration: Arche.Lessons.Sol.L1.B34.centreA4S4
+  scope: The centres of A_4 and S_4 are trivial, with the stated products, centralisers, class sizes in S_4 and
+    the generation of A_4 by the two chosen elements.

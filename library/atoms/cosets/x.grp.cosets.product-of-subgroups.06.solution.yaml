@@ -23,8 +23,8 @@ references:
 - grp.foundations.commuting-coprime-orders
 annotations:
   technique_note:
-  - None from the registry. Part (a) combines the product formula with the fact that element orders divide
-    the group order; (b) is settled by the first witness in $S_3$.
+  - None from the registry. Part (a) combines the product formula with the fact that element orders divide the group
+    order; (b) is settled by the first witness in $S_3$.
   related_uses:
   - For commuting elements of coprime orders the order of the product is exactly $|h| \cdot |k|$ ([[grp.foundations.commuting-coprime-orders]]).
     The witness in (b) is [[grp.cosets.false-order-of-product-divides]].
@@ -44,3 +44,7 @@ requires:
 - atom: grp.permutations.cycle
   capability: read
   reason: The witness for (b) is in S_3.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B45.lean
+  declaration: Arche.Lessons.Sol.L1.B45.prod06
+  scope: All three verdicts, with proofs of (a) and (c) for all groups and the S3 witness for (b).

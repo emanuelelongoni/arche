@@ -26,9 +26,9 @@ annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'
   related_uses:
-  - The classification in [[grp.cosets.dedekind-group]] predicts (b), since $C_n$ is of the form $E \times
-    B$ exactly when $4 \nmid n$ ([[grp.products.crt]]). The passage from a subgroup to the whole group
-    in (b) is also used in [[x.grp.cosets.normal-calculus.20]].
+  - The classification in [[grp.cosets.dedekind-group]] predicts (b), since $C_n$ is of the form $E \times B$ exactly
+    when $4 \nmid n$ ([[grp.products.crt]]). The passage from a subgroup to the whole group in (b) is also used
+    in [[x.grp.cosets.normal-calculus.20]].
 requires:
 - atom: x.grp.cosets.normal-calculus.16.solution
   capability: apply
@@ -36,3 +36,8 @@ requires:
 - atom: grp.cosets.normality-is-relative
   capability: apply
   reason: 'Part 2: a subgroup not normal in a subgroup is not normal in the group.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B43.lean
+  declaration: Arche.Lessons.Sol.L1.B43.nc17
+  scope: The subgroup <(i,c)> of Q8 x C4 has order 4 and is not normal, and for every n at least 1 the group Q8
+    x Cn is Hamiltonian exactly when 4 does not divide n.

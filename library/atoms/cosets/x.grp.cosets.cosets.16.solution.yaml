@@ -21,8 +21,8 @@ source:
 solves: x.grp.cosets.cosets.16
 techniques:
 - atom: tech.fibres-are-cosets
-  citation: '[[tech.fibres-are-cosets]]: the solution set of $x^n = c$ is a fibre of the homomorphism
-    $x \mapsto x^n$, so it is a coset of the kernel $A[n]$.'
+  citation: '[[tech.fibres-are-cosets]]: the solution set of $x^n = c$ is a fibre of the homomorphism $x \mapsto
+    x^n$, so it is a coset of the kernel $A[n]$.'
 references:
 - grp.cosets.coset-equality
 - grp.cosets.eg-matrices-of-fixed-determinant
@@ -31,12 +31,12 @@ references:
 - tech.fibres-are-cosets
 annotations:
   technique_note:
-  - '[[tech.fibres-are-cosets]]: the solution set of $x^n = c$ is a fibre of the homomorphism $x \mapsto
-    x^n$, so it is a coset of the kernel $A[n]$.'
+  - '[[tech.fibres-are-cosets]]: the solution set of $x^n = c$ is a fibre of the homomorphism $x \mapsto x^n$, so
+    it is a coset of the kernel $A[n]$.'
   related_uses:
-  - '[[grp.cosets.eg-matrices-of-fixed-determinant]] is a fibre of the determinant; the solutions of a
-    system of linear equations form a translate of the solutions of the homogeneous system; the general
-    statement is part of [[grp.homs.first-isomorphism]].'
+  - '[[grp.cosets.eg-matrices-of-fixed-determinant]] is a fibre of the determinant; the solutions of a system of
+    linear equations form a translate of the solutions of the homogeneous system; the general statement is part
+    of [[grp.homs.first-isomorphism]].'
 requires:
 - atom: grp.foundations.commuting-powers
   capability: apply
@@ -47,3 +47,8 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: Membership of x_0^{-1} x in A[n] is membership of x in the coset x_0 A[n].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B52.lean
+  declaration: Arche.Lessons.Sol.L1.B52.cosets16
+  scope: Part (a) for every abelian group, the solution set and coset in Z/12, the set of square roots of e in S_3
+    is no left or right coset, and the closing computations in S_3.

@@ -3,7 +3,7 @@ import { upTo } from "../grp-permutations/perm.ts";
 import { modulo, powerOf } from "./orders.ts";
 
 export interface Group { n: number; times: (g: number, h: number) => number }
-/** aⁿ = e, b a b⁻¹ = aʳ, bᵐ = aˢ. The element aⁱbʲ is number i + nj. */
+/** The nm elements aⁱbʲ with i < n and j < m, where aⁿ = e, b a b⁻¹ = aʳ and bᵐ = aˢ. This is a group if rᵐ = 1 and rs = s modulo n. The element aⁱbʲ is number i + nj, so e is number 0. */
 export const turned = (n: number, m: number, r: number, s: number): Group => ({
   n: n * m,
   times: (g, h) => {
@@ -59,7 +59,7 @@ export const SMALL: Record<number, [string, Group, string?][]> = {
   ],
 };
 export interface Counted { orders: Map<number, number>; squares: number; pairs: number }
-/** The number of elements of each order, of squares, and of pairs that commute. */
+/** The number of elements of each order, of squares, and of ordered pairs (g, h) that commute, with g = h counted too. */
 export function counted({ n, times }: Group): Counted {
   const orders = new Map<number, number>();
   for (const g of upTo(n)) {
@@ -71,7 +71,7 @@ export function counted({ n, times }: Group): Counted {
 }
 export const row = (c: Counted) => [...c.orders].sort((a, b) => a[0] - b[0]).map((x) => x.join(":")).join(" ");
 const all = (c: Counted) => `${row(c)} ${c.squares} ${c.pairs}`;
-/** The name of a group with at most sixteen elements. In the lists above no two groups agree in all that is counted. */
+/** The name of a group with one of the numbers of elements in the lists above, or with at most three elements, and otherwise undefined. In the lists no two groups with the same number of elements agree in all that is counted. */
 export const nameOf = (G: Group) => {
   const c = all(counted(G));
   return SMALL[G.n]?.find(([, H]) => all(counted(H)) === c)?.[0] ?? (G.n < 4 ? `C${"₀₁₂₃"[G.n]}` : undefined);

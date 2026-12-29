@@ -14,7 +14,7 @@ const name = (n: number, r: number, s: number) => {
   return /[KQ]/.test(is) && n === 8 ? "A group with sixteen elements." : `This is ${is}.`;
 };
 
-/** The powers of a, one element b outside, and where the squares of all elements outside lie. */
+/** The group that a and b generate if b conjugates a to a power of a and b² is a power of a: the powers of a, the other coset, and where its squares lie. */
 export default function Outside() {
   const [{ n, r, s }, set] = useState({ n: 6, r: 5, s: 3 });
   const units = upTo(n).filter((k) => gcd(k, n) === 1);
@@ -42,10 +42,10 @@ export default function Outside() {
   return (
     <>
       <p>
-        a has order <Scrub value={n} min={3} max={8} px={26} label="The order of a" on={(v) => set({ n: v, r: v - 1, s: v % 2 ? 0 : v / 2 })} />, and b lies outside its powers. Let bab<Up>−1</Up> = <Scrub value={units.indexOf(r)} min={0} max={units.length - 1} px={30} label="What b makes of a" show={(i) => <A k={units[i]} />} on={(i) => set({ n, r: units[i], s })} /> and b<Up>2</Up> = <Scrub value={s} min={0} max={n - 1} px={26} label="The square of b" show={(i) => <A k={i} />} on={(v) => set({ n, r, s: v })} />.
+        a has order <Scrub value={n} min={3} max={8} px={26} label="The order of a" on={(v) => set({ n: v, r: v - 1, s: v % 2 ? 0 : v / 2 })} />, b lies outside its powers, and a and b generate the group. Let bab<Up>−1</Up> = <Scrub value={units.indexOf(r)} min={0} max={units.length - 1} px={30} label="What b makes of a" show={(i) => <A k={units[i]} />} on={(i) => set({ n, r: units[i], s })} /> and b<Up>2</Up> = <Scrub value={s} min={0} max={n - 1} px={26} label="The square of b" show={(i) => <A k={i} />} on={(v) => set({ n, r, s: v })} />.
       </p>
       <div className="duo">
-        <svg viewBox="0 0 400 210" className="art art--square rings" role="img" aria-label="Lines from each element outside to its square">
+        <svg viewBox="0 0 400 210" className="art art--square rings" role="img" aria-label={good ? "Lines from each element outside to its square" : "The names of the elements, without lines, since there is no such group"}>
           {good && squares.map((q, i) => {
             const [[x, y], [u, v]] = [at(i, 305), at(q, 95)];
             return <path key={i} className="squareway" d={`M${x} ${y}Q${round((x + u) / 2)} ${round((y + v) / 2 - 14)} ${u} ${v}`} />;
@@ -63,7 +63,7 @@ export default function Outside() {
           {good && c ? (
             <>
               <p className="big">{name(n, r, s)}</p>
-              <p>{hit.length === 1 ? <>All {n} elements outside have the same square <A k={hit[0]} />. No other choice of b changes it.</> : <>The elements outside have {hit.length} different squares. {hit.includes(0) ? s ? "One of them is e, so one could have chosen b with b² = e." : "Another choice of b gives another square." : "None of them is e, so no choice of b has order 2."}</>}</p>
+              <p>{hit.length === 1 ? <>All {n} elements outside have the same square <A k={hit[0]} />. No other choice of b changes it.</> : <>The elements outside have {hit.length} different squares. {hit.includes(0) ? s ? "One of them is e, so one could have chosen b with b² = e." : "Some other choice of b has another square." : "None of them is e, so no choice of b has order 2."}</>}</p>
               <p>Elements of order 2: {c.orders.get(2) ?? 0}. Largest order: {Math.max(...c.orders.keys())}. {r === 1 ? "The group is commutative." : "The group is not commutative."}</p>
             </>
           ) : (
@@ -81,7 +81,7 @@ export default function Outside() {
                 )}
               </p>
               <p>
-                With this rule for a, b<Up>2</Up> can be <Raised>{(r * r) % n === 1 ? upTo(n).filter((k) => (r * k) % n === k).map((k) => (k > 1 ? `a^${k}` : k ? "a" : "e")).join(" or ") : "nothing at all"}</Raised>.
+                {(r * r) % n === 1 ? <>With this rule for a, b<Up>2</Up> can be one of these powers of a: <Raised>{upTo(n).filter((k) => (r * k) % n === k).map((k) => (k > 1 ? `a^${k}` : k ? "a" : "e")).join(", ")}</Raised>.</> : <>With this rule for a, no power of a can be b<Up>2</Up>.</>}
               </p>
             </>
           )}

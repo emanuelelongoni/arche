@@ -97,7 +97,7 @@ We were looking for a game in which we could find the best plan. We have found o
 
 How many good rows are there? Any plan will tell us, so let us take the one that we know best. How do people go on in the open game when this plan has come to its end? We agree that they keep following their loop. So person $1$ follows the loop from box $1$ until their number appears, even if this takes more than $m$ boxes and the game is lost. Their number appears where the loop closes. So the boxes of this loop are open, and no others. Now the next person begins at the box with their own number. It is closed, for the open boxes form a whole loop, and this person's number is not among those that can be seen. So they too go once around their own loop. Each turn opens exactly one loop.
 
-So with the loops the open game is won exactly when no loop has more than $m$ boxes, if each person may open $m$. But then the old game is won, too. The open boxes were of no use to anybody.
+So with the loops the open game is won exactly when no loop has more than $m$ boxes, if each person may open $m$. But then the old game is won, too. So for the loops, leaving the boxes open adds no arrangement for which the team wins.
 
 :::figure square
 Four numbers of arrangements. Above, the boxes are closed again; below, they stay open. On the left stands any plan, on the right the loops, with everybody going around their loop until it closes.

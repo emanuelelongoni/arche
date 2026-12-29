@@ -156,7 +156,7 @@ Let $p$ be a polynomial over $\mathbb{C}$, and let $\bar p$ be the polynomial wi
 Every nonconstant polynomial with complex coefficients has a complex root.
 :::
 
-Split off the factor $X-z$ and go on with what is left. So every such polynomial is a product of factors of degree $1$ over $\mathbb{C}$. All the roots of all real polynomials together cost $2$.
+Split off the factor $X-z$ and go on with what is left. So every such polynomial is a product of factors of degree $1$ over $\mathbb{C}$. So one field of degree $2$ over $\mathbb{R}$ contains all the roots of all real polynomials. In this sense they cost $2$ together.
 
 :::note
 *Several proofs.* Most proofs of this theorem come from analysis: they look for the place where $|p(z)|$ is smallest, or count how often a curve goes around $0$. The one told here goes back to Laplace. It uses as little about the real numbers as possible. [All proofs](/atom/ana.complex.fundamental-algebra)

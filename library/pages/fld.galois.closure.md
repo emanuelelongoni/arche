@@ -21,7 +21,7 @@ needs: 'An element is *algebraic* over $K$ if it is a root of a polynomial over 
 techniques:
   - name: Put everything into one place
     atom: fld.embeddings.extend
-    says: 'If several algebraic extensions of $K$ are to be compared, place them all in one algebraic closure. There one can speak of their intersection, of the smallest field that contains two of
+    says: 'If several extensions of $K$ of finite degree are to be compared, place them all in one algebraic closure. There one can speak of their intersection, of the smallest field that contains two of
       them, and of all roots of a polynomial.'
   - name: Descend to the small field
     says: 'To solve an equation with coefficients in an algebraic extension of $K$, look for a multiple of it with coefficients in $K$.'
@@ -59,7 +59,7 @@ neighbours:
         says: 'An algebraic closure of $\mathbb{Q}$ has infinite degree over $\mathbb{Q}$.'
       - atom: fld.transcendental.steinitz
         name: How many algebraically closed fields there are
-        says: 'Up to isomorphism such a field is known by its characteristic and one more number, which says how many independent elements without equations it has.'
+        says: 'Up to isomorphism an uncountable one is known by its characteristic and its size. For countable ones this is false.'
 ---
 
 ## When is the game over?
@@ -68,7 +68,7 @@ At school one learns several kinds of numbers, and each comes from an equation t
 
 The question has a clear meaning only if one says what "over" means:
 
-> The game is over if every equation that one can *write down with the numbers that one has* also has a solution among them.
+> The game is over if every polynomial of degree at least $1$ that one can *write down with the numbers that one has* also has a root among them.
 
 In $\mathbb{C}$ this is so. But the game may be over in too large a field as well. Somebody who starts from $\mathbb{Q}$ and plays only with equations will never come to $\pi$, however long they play. The numbers that they can come to are the *algebraic numbers*. They, too, are enough: an equation with algebraic coefficients has algebraic solutions.
 
@@ -87,7 +87,7 @@ So there are two demands, [and they pull in opposite directions][^two]. One want
 | a finite field | a union of larger and larger finite fields | infinite |
 | any subfield $K$ of $\mathbb{C}$ | the complex numbers that are algebraic over $K$ | $1$, $2$ or infinite |
 
-The last row has a surprise in it. If the degree is finite, it is $1$ or $2$. [This is a theorem of Artin and Schreier](/atom/fld.galois.artin-schreier), and it is true for every field.
+The last row has a surprise in it. If the degree is finite, it is $1$ or $2$. This is a theorem of Artin and Schreier, which is not proved here, and it is true for every field.
 
 :::pause no
 Can an algebraically closed field be finite?

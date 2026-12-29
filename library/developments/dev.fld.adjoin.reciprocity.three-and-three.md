@@ -129,7 +129,7 @@ Exchange the roles. Over $\mathbb{Q}(i)$ the polynomial has as many factors as $
 
 [A question about degree ten][^exchange] has become a question about degree two.
 
-[^exchange]: *The habit.* If you are to factor $f$ over $\mathbb{Q}(b)$, look first at the minimal polynomial of $b$ over $\mathbb{Q}(a)$. The number of pieces is the same. Often one of the two questions is easy.
+[^exchange]: *The habit.* If you are to factor $f$ over $\mathbb{Q}(b)$, take the minimal polynomial $g$ of $b$ over $\mathbb{Q}$ and look first how $g$ breaks over $\mathbb{Q}(a)$, where $a$ is a root of $f$. The number of pieces is the same. Often one of the two questions is easy.
 
 It works in the other direction too. Let $z$ be a root of $X^4+1$, so $z^4=-1$. The field $\mathbb{Q}(z)$ contains $z^2$, whose square is $-1$. It contains $z+z^{-1}$ with the square $z^2+2+z^{-2}=2$, since $z^{-2}=-z^2$. And it contains $z-z^{-1}$ with the square $-2$. So $X^2+1$, $X^2-2$ and $X^2+2$ all fall into two pieces over $\mathbb{Q}(z)$. Therefore $X^4+1$, which is irreducible over $\mathbb{Q}$, must fall into two pieces of degree $2$ over each of the three small fields. Knowing this, one finds them soon:
 

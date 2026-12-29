@@ -176,7 +176,7 @@ $$r\cdot[L:K]\le n!=r\cdot|\operatorname{Aut}(L/K)| .$$
 
 So $L$ has at least as many automorphisms as its degree. But [it cannot have more][^most]. So the two numbers are equal, and everything fits without a gap.
 
-[^most]: An extension of degree $d$ has at most $d$ embeddings into any field, and so at most $d$ automorphisms. [In how many ways does a field embed?](/read/dev.fld.embeddings.count.consistent-choices)
+[^most]: An extension of $K$ of degree $d$ has at most $d$ embeddings over $K$ into any field that contains $K$, and so at most $d$ automorphisms over $K$. [In how many ways does a field embed?](/read/dev.fld.embeddings.count.consistent-choices)
 
 :::atom fld.adjoin.all-roots-field | The price is the size of an island
 Let $L$ be a splitting field of $f$ over $K$, and let $f$ have $n$ different roots in $L$. Then $L$ has exactly $[L:K]$ automorphisms over $K$. The ring $A$ has exactly $\frac{n!}{[L:K]}$ maximal ideals, and it is isomorphic to a product of so many copies of $L$.

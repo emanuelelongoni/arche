@@ -49,7 +49,7 @@ export default function OwnPower() {
               : `${primes.length > 1 ? `The prime numbers ${primes.join(" and ")} divide` : `Only the prime number ${primes[0]} divides`} ${n}, and ${signed(a)} is no ${primes.map((q) => (q === 2 ? "square" : q === 3 ? "cube" : `${q}th power`)).join(" and no ")}. ${n % 4 ? `4 does not divide ${n}.` : `4 divides ${n}, but ${signed(a)} is not −4b⁴.`} There is no third reason.`}
           </p>
         )}
-        {!why && a < 0 && <p>{reason(4, a) ? "Pull n to the next multiple of 4. There it factors." : "The second reason needs a multiple of 4 for n, and −4, −64 or −324 for a."}</p>}
+        {!why && a < 0 && <p>{reason(4, a) ? "Pull n to the next multiple of 4. There it factors." : "The second reason needs a multiple of 4 for n, and a = −4b⁴. Of the whole numbers that you can choose here these are −4, −64 and −324."}</p>}
       </Say>
     </Up>
   );

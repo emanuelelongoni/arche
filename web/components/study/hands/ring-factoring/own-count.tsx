@@ -46,7 +46,7 @@ function Equations() {
             {h && (
               <p>
                 The greatest common divisors with h − c, for {p === 2 ? "c = 0 and 1" : `c = 0 to ${p - 1}`}, give {parts.map((g) => inBrackets(g)).join(" · ")}.{" "}
-                {parts.length === b.length ? "These are all the factors." : `One of these can be split further, with another solution: ${all.map((g) => inBrackets(g)).join(" · ")}.`}
+                {parts.length === b.length ? "These are all the factors." : `Not all of these are irreducible. Other solutions split them further, and in the end one gets ${all.map((g) => inBrackets(g)).join(" · ")}.`}
               </p>
             )}
           </>
@@ -59,6 +59,8 @@ function Equations() {
 function Cycles() {
   const { n, p } = turning.use();
   const ok = n % p !== 0;
+  let free = n;
+  while (free % p === 0) free /= p;
   const all = ok ? cycles(n, p) : [];
   const sizes = all.map((c) => c.length).sort((a, b) => a - b);
   return (
@@ -75,11 +77,11 @@ function Cycles() {
         </div>
       )}
       <Say high="6em">
-        <p className="big">{ok ? `${count(all.length, "cycle")}, so ${count(all.length, "factor")}.` : `${p} divides ${n}. Here the cycles say nothing.`}</p>
+        <p className="big">{ok ? `${count(all.length, "cycle")}, so ${count(all.length, "factor")}.` : `${p} divides ${n}. Here one cannot count by cycles.`}</p>
         <p>
           {ok
             ? `${all.length === 1 ? "Its degree is" : "The degrees are"} ${sizes.join(" + ")}${all.length > 1 ? ` = ${n}` : ""}. Multiplying by ${p} ${n > 1 ? "moves the numbers round" : "has only 0 to move"}, and one has not looked at a single factor.`
-            : `Multiplying by ${p} does not even permute the remainders. And X${n > 1 ? raised(n) : ""} − 1 = (X${n / p > 1 ? raised(n / p) : ""} − 1)${raised(p)}, so factors are repeated.`}
+            : `Multiplying by ${p} does not permute the remainders, so they do not all lie on cycles. And X${n > 1 ? raised(n) : ""} − 1 = (X${n / p > 1 ? raised(n / p) : ""} − 1)${raised(p)}, so factors are repeated. The different ones are those of X${free > 1 ? raised(free) : ""} − 1.`}
         </p>
       </Say>
     </Up>

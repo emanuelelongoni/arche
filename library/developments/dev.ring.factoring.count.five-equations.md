@@ -15,13 +15,15 @@ $$X^5 + X^2 + 1 , \qquad X^5 + X + 1 .$$
 
 Neither has a root: at $0$ and at $1$ both have the value $1$. One of them is irreducible, and the other is a product. Which is which?
 
-One could try all possible factors of degree $2$. Here there are few. But for degree $50$ one would have to try all degrees up to $25$, and of degree $25$ alone there are $2^{25}$ candidates, more than thirty millions. There is a better way. *Five linear equations with five unknowns say how many factors there are, before one knows any of them.* For degree $50$ one needs only fifty equations.
+One could try all possible factors of degree $2$. Here there are few. But for degree $50$ one would have to go up to degree $25$. Of degree $25$ alone there are $2^{25}$ polynomials, more than thirty millions, and [more than a million of them are irreducible][^million]. There is a better way. *Five linear equations with five unknowns say how many different irreducible factors there are, before one knows any of them.* For degree $50$ one needs only fifty equations.
+
+[^million]: There are $\tfrac{2^{25} - 2^5}{25} = 1342176$. In the field with $2^{25}$ elements each element outside the field with $2^5$ elements is a root of one of them, and each of them has $25$ roots there.
 
 :::write guess line
 How could the solutions of linear equations know something about factors? One line, or a wild idea.
 :::
 
-Let $p$ be a prime number, and let $\mathbb{F}_p$ be the field of the remainders modulo $p$. All polynomials have coefficients in $\mathbb{F}_p$. By *factors* we mean irreducible factors, and constants do not count.
+Let $p$ be a prime number, and let $\mathbb{F}_p$ be the field of the remainders modulo $p$. All polynomials have coefficients in $\mathbb{F}_p$. By *factors* we mean irreducible factors. Constants do not count, and two factors count as one if one is a constant times the other.
 
 ## First, no repeated factors
 
@@ -175,7 +177,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If no factor of $f$ is repeated, the remainders modulo $f$ form a product of fields, one for each irreducible factor.
 - In each of these fields exactly the $p$ constants satisfy $a^p = a$. So the solutions in the whole ring count the factors.
-- The equation $a^p = a$ is linear in characteristic $p$. A solution that is not a constant splits $f$ by greatest common divisors.
+- The equation $a^p = a$ is linear over $\mathbb{F}_p$. A solution that is not a constant splits $f$ by greatest common divisors.
 - For $X^n - 1$, with $n$ not divisible by $p$, one counts the cycles of $i \mapsto pi$ modulo $n$.
 :::
 

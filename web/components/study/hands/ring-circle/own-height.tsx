@@ -15,22 +15,26 @@ const GIVEN = [
   { name: "above everything", c: 1.25 },
 ];
 const [C, R] = [150, 88];
+/** We look at the sphere a little from above: a circle in a horizontal plane becomes an ellipse with this ratio. */
+const FLAT = 0.2;
+const RISE = Math.sqrt(1 - FLAT * FLAT);
 
 function Cut({ c, round }: { c: number; round: boolean }) {
   const svg = useRef<SVGSVGElement>(null);
-  const y = C - c * R;
+  const up = round ? R * RISE : R;
+  const y = C - c * up;
   const r = Math.sqrt(Math.max(0, 1 - c * c)) * R;
   const put = (v: number) => own.set({ c: clamp(Math.round(v * 4) / 4, -1.5, 1.5) });
   return (
     <svg ref={svg} viewBox="0 0 300 300" className="art art--square" role="group" aria-label={`${round ? "The sphere" : "The circle"}, cut at the height ${c}`}>
-      {round && <path d={`M${C - R} ${C}a${R} 24 0 0 0 ${2 * R} 0`} className="axis" />}
-      {round && <path d={`M${C - R} ${C}a${R} 24 0 0 1 ${2 * R} 0`} className="axis" strokeDasharray="3 5" />}
+      {round && <path d={`M${C - R} ${C}a${R} ${R * FLAT} 0 0 0 ${2 * R} 0`} className="axis" />}
+      {round && <path d={`M${C - R} ${C}a${R} ${R * FLAT} 0 0 1 ${2 * R} 0`} className="axis" strokeDasharray="3 5" />}
       <circle cx={C} cy={C} r={R} className="axis" />
-      {round ? <path d={`M34 ${y + 17}L70 ${y - 17}H266L230 ${y + 17}Z`} className="chord-b" style={{ fill: "#f3cf9f", fillOpacity: 0.35 }} /> : <path d={`M34 ${y}H266`} className="chord-b" />}
-      {round && r > 0 && <ellipse cx={C} cy={y} rx={r} ry={r * 0.2} className="chord-a" style={{ strokeWidth: 4 }} />}
+      {round ? <path d={`M34 ${y + 20}L70 ${y - 20}H266L230 ${y + 20}Z`} className="chord-b" style={{ fill: "#f3cf9f", fillOpacity: 0.35 }} /> : <path d={`M34 ${y}H266`} className="chord-b" />}
+      {round && r > 0 && <ellipse cx={C} cy={y} rx={r} ry={r * FLAT} className="chord-a" style={{ strokeWidth: 4 }} />}
       {!round && r > 0 && [-r, r].map((x) => <circle key={x} cx={C + x} cy={y} r={6} className="bar" />)}
       {Math.abs(c) === 1 && <circle cx={C} cy={y} r={6} className="bar" />}
-      <Grip svg={svg} x={round ? 248 : 266} y={y} now={c} min={-1.5} max={1.5} says={`the height ${signed(c)}`} kind="b" label={round ? "Height of the plane" : "Height of the line"} move={(_, q) => put((C - q) / R)} nudge={(d) => put(c + d / 4)} />
+      <Grip svg={svg} x={round ? 248 : 266} y={y} now={c} min={-1.5} max={1.5} says={`the height ${signed(c)}`} kind="b" label={round ? "Height of the plane" : "Height of the line"} move={(_, q) => put((C - q) / up)} nudge={(d) => put(c + d / 4)} />
       <text x={C} y={290} className="cap">
         {round ? "sphere" : "circle"}
       </text>

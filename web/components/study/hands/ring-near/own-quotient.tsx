@@ -75,15 +75,24 @@ export default function OwnQuotient({ ring = "five" }: { ring?: "five" | "ninete
         <Say high="13em">
           <p className="big">{near ? "z lies in a disc." : "z lies in no disc. But 2z does."}</p>
           <p>
-            {!near && <>From z to the nearest number of the ring it is {dec(one.far)}. </>}
-            From {near ? "z" : "2z"} to <i>{q}</i> = {g} it is {dec((near ? one : two).far)}.
+            {!near && <>From z to the nearest number of the ring it is {dec(one.far, 3)}. </>}
+            From {near ? "z" : "2z"} to <i>{q}</i> = {g} it is {dec((near ? one : two).far, 3)}.
           </p>
           {five ? (
             <>
               <p>
-                So {near ? "β" : "2β"} − γα is in the ideal and smaller than α. As α was the smallest, it must be 0: <b>{near ? "β" : "2β"} = γα</b>.
+                If α and β lie in an ideal, so does {near ? "β" : "2β"} − γα, and it is smaller than α.{" "}
+                {(near ? one : two).far > 1e-9 ? (
+                  <>
+                    Here it is not 0. <b>So α is not the smallest</b> element of the ideal.
+                  </>
+                ) : (
+                  <>
+                    Here it is 0: <b>{near ? "β" : "2β"} = γα</b>.
+                  </>
+                )}
               </p>
-              {(near ? one : two).far > 1e-9 && <p>So if α and β come from the ideal, {near ? "z" : "2z"} is not only near γ but γ itself.</p>}
+              {(near ? one : two).far > 1e-9 && <p>If α is the smallest, {near ? "z" : "2z"} can only be a number of the ring itself. Try to pull it there.</p>}
             </>
           ) : near ? (
             <p>{one.far < 1e-9 ? "It is the centre of the disc. So a divides b." : "So b − qa is smaller than a, and not 0. This is ordinary division."}</p>

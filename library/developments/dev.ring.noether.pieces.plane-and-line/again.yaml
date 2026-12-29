@@ -1,0 +1,17 @@
+- part: Cut
+  ask: The product $ab$ lies in $I$. How does one cut?
+  say: The zeros of $I$ are those of $I + (a)$ and those of $I + (b)$ together. If neither $a$ nor $b$ lies in $I$, both ideals
+    are larger. A prime ideal cannot be cut.
+- part: Do not cut at all
+  ask: How does one show without a tree that each ideal has finitely many prime ideals over it whose product lies in it?
+  say: Take an ideal for which it fails, as large as possible. It is not prime and not the whole ring, so $ab$ lies in $I$
+    with $a$ and $b$ outside. For $I + (a)$ and $I + (b)$ it holds, and the product of all these prime ideals lies in $(I
+    + (a))(I + (b)) \subseteq I$.
+- part: What is a piece, really?
+  ask: Are the zeros of a prime ideal always one piece?
+  say: No. Over the real numbers $x^2(x - 1)^2 + y^2$ generates a prime ideal and has two zeros. It is true for the minimal
+    prime ideals over the ideal of *all* polynomials that vanish on a given set of solutions.
+- part: And the sine?
+  ask: Why is the ring of all functions with a complex derivative everywhere not Noetherian?
+  say: Over the ideal of $\sin z$ infinitely many prime ideals are minimal, one for each zero $k\pi$. In a Noetherian ring
+    there are only finitely many.

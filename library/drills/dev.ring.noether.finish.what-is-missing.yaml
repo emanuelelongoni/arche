@@ -1,0 +1,175 @@
+owner: dev.ring.noether.finish.what-is-missing
+piles:
+- name: noetherian
+  title: Does every game end?
+  show: 2
+  place: before "Every climb stops, but when"
+  note: '*Look for a finite list or for a climb.* A list for each ideal shows that a ring is Noetherian. One climb that never
+    stops shows that it is not.'
+  items:
+  - id: dev.ring.noether.finish.what-is-missing/how-many-answers
+    marks:
+      purpose: length-of-a-climb
+      capability: apply
+      about:
+      - ring.chains.finish
+      - ring.chains.uniform
+      needs: []
+      world: integers
+      load: 1
+      belief: The number of answers is the number of divisors.
+    form: numbers
+    question: In the integers you name the number. At most how often can I name something that is missing?
+    rows:
+    - $60$
+    - $97$
+    - $1$
+    - $144$
+    answer:
+    - 4
+    - 1
+    - 0
+    - 6
+    explanation: Each answer replaces the number by a proper divisor and uses up at least one prime factor. $60 = 2 \cdot
+      2 \cdot 3 \cdot 5$ has four, $97$ is a prime, and $1$ generates everything.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.noether.finish.what-is-missing/which-are-noetherian
+    marks:
+      purpose: is-it-noetherian
+      capability: recognise
+      about:
+      - ring.chains.finish
+      - ring.chains.reverse
+      needs: []
+      world: several
+      load: 2
+      belief: A ring is Noetherian exactly if it is not too large.
+    form: choice
+    many: true
+    question: Which of these rings are Noetherian?
+    options:
+    - the field $\mathbb{R}$
+    - the integers modulo $360$
+    - the Gaussian integers $a + bi$
+    - the polynomials in $X_1, X_2, X_3, \dots$ with rational coefficients
+    - all sequences of rational numbers, added and multiplied place by place
+    notes:
+    - ''
+    - ''
+    - ''
+    - The ideals $(X_1, \dots, X_n)$ climb for ever.
+    - Look at the sequences that are $0$ from the place $n$ on.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Fields have two ideals, and a finite ring has only finitely many. Among the Gaussian integers each ideal
+      has one generator. For the sequences, those that are $0$ from the place $n$ on form an ideal $I_n$, and these ideals
+      climb for ever.
+    lean:
+      scope: To be written.
+      status: open
+- name: largest
+  title: As large as possible
+  show: 1
+  place: before "It is enough to look at the prime ideals"
+  note: '*Only the family counts.* A maximal member need not be a maximal ideal of the ring. Nothing in the family lies above
+    it, and that is all.'
+  items:
+  - id: dev.ring.noether.finish.what-is-missing/maximal-members
+    marks:
+      purpose: maximal-in-a-family
+      capability: recognise
+      about:
+      - ring.chains.maximal
+      - ring.chains.pair
+      needs: []
+      world: integers
+      load: 2
+      belief: A family has only one maximal member.
+    form: choice
+    many: true
+    question: Take the family of these five ideals of the integers. Which of them are maximal in it?
+    options:
+    - $(8)$
+    - $(12)$
+    - $(18)$
+    - $(24)$
+    - $(36)$
+    notes:
+    - ''
+    - ''
+    - ''
+    - $24$ is divisible by $8$.
+    - $36$ is divisible by $12$.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: $(m)$ lies in $(n)$ exactly if $n$ divides $m$. So $(24)$ lies in $(8)$ and in $(12)$, and $(36)$ in $(12)$
+      and in $(18)$. None of $8$, $12$, $18$ is divisible by another one of the five numbers.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.noether.finish.what-is-missing/a-bound-by-mistake
+    marks:
+      purpose: no-common-bound
+      capability: explain
+      about:
+      - ring.chains.reverse
+      - ring.chains.uniform
+      needs: []
+      world: any
+      load: 2
+      belief: If every climb stops, there is a longest one.
+    form: fault
+    question: Somebody wants to show that in a Noetherian ring there is one number $n$, such that every climb stops at step
+      $n$ at the latest. Which is the first line that does not follow?
+    lines:
+    - Let $I_1 \subseteq I_2 \subseteq \cdots$ be a climb. Its union $U$ has a finite list of generators.
+    - All of them lie in one $I_n$.
+    - So the climb is constant from $I_n$ on.
+    - This $n$ is the same for every climb, since the ring is the same.
+    answer: 3
+    explanation: Another climb has another union, or the same union with generators that come later. So $n$ depends on the
+      climb. In the integers there are climbs of every finite length.
+    lean:
+      scope: To be written.
+      status: open
+- name: primes
+  title: Prime ideals are enough
+  show: 1
+  place: before "What to take with you"
+  note: '*Largest among the bad.* What is larger than $M$ is good. So in the proof one looks for ideals that are larger than
+    $M$.'
+  items:
+  - id: dev.ring.noether.finish.what-is-missing/where-is-b
+    marks:
+      purpose: use-of-a-hypothesis
+      capability: explain
+      about:
+      - ring.climb.cohen
+      needs: []
+      world: any commutative
+      load: 3
+      belief: Only $a$ is used, and $b$ is there for symmetry.
+    form: choice
+    question: In the proof that $M$ is prime, where is it used that $b$ does not lie in $M$?
+    options:
+    - It shows that $J$ is larger than $M$, so that $J$ has a finite list.
+    - It shows that $M + (a)$ is larger than $M$.
+    - It shows that $ab$ lies in $M$.
+    - Nowhere.
+    notes:
+    - ''
+    - For this one uses that $a$ does not lie in $M$.
+    - This is assumed.
+    - Without it $J$ could be $M$ itself, and $M$ has no finite list.
+    answer: 0
+    explanation: The ideal $J$ consists of the $r$ with $ra$ in $M$. It contains $M$ and $b$. Because $b$ is not in $M$, it
+      is larger than $M$, and so it has a finite list. For $M + (a)$ one uses that $a$ is not in $M$.
+    lean:
+      scope: To be written.
+      status: open

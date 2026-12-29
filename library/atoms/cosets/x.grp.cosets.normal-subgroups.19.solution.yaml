@@ -24,8 +24,8 @@ annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]].'
   related_uses:
-  - The case $p = 2$ is Exercise 3(d). The same choice of the smallest prime shows that a subgroup whose
-    index is the smallest prime dividing $|G|$ is normal ([[grp.actions.smallest-prime-index]]).
+  - The case $p = 2$ is Exercise 3(d). The same choice of the smallest prime shows that a subgroup whose index is
+    the smallest prime dividing $|G|$ is normal ([[grp.actions.smallest-prime-index]]).
 requires:
 - atom: grp.cosets.normal-union-of-classes
   capability: apply
@@ -36,3 +36,8 @@ requires:
 - atom: grp.cosets.class-of-central-element
   capability: apply
   reason: An element whose class is a single element is central.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B44.lean
+  declaration: Arche.Lessons.Sol.L1.B44.normal19
+  scope: For every finite group with p its smallest prime divisor, a normal subgroup of order p is central; the
+    example in the symmetric group on three letters showing the hypothesis is needed is included.

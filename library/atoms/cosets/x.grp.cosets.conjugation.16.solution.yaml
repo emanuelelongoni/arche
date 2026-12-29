@@ -22,12 +22,12 @@ references:
 - grp.zoo.c7-c3
 annotations:
   technique_note:
-  - None from the registry. The solution iterates one conjugation relation and then uses that a power
-    of $a$ is trivial.
+  - None from the registry. The solution iterates one conjugation relation and then uses that a power of $a$ is
+    trivial.
   related_uses:
   - 'The condition in (a) is exactly what is needed to build a group of order $mn$ from $a$ and $x$ ([[grp.products.semidirect-product]]);
-    the group in (c) is $C_7 \rtimes C_3$, listed as [[grp.zoo.c7-c3]]. That $t$ is a unit modulo $n$
-    is [[grp.homs.aut-of-cyclic]] in disguise: conjugation by $a$ is an automorphism of $\langle x \rangle$.'
+    the group in (c) is $C_7 \rtimes C_3$, listed as [[grp.zoo.c7-c3]]. That $t$ is a unit modulo $n$ is [[grp.homs.aut-of-cyclic]]
+    in disguise: conjugation by $a$ is an automorphism of $\langle x \rangle$.'
 requires:
 - atom: grp.cosets.conjugation-preserves-structure
   capability: apply
@@ -38,3 +38,8 @@ requires:
 - atom: grp.foundations.exponent-divisibility-criterion
   capability: apply
   reason: Since x has order n, x^(t^m-1) = e implies that n divides t^m-1.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B36.lean
+  declaration: Arche.Lessons.Sol.L1.B36.conjugation16
+  scope: Part (a) for any group with a and x of finite order, part (b) for any group, and part (c) for the two maps
+    of Z/7 with all the stated equalities and orders.

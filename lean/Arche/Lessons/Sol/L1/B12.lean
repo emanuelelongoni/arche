@@ -615,11 +615,14 @@ theorem rootsAndGlides :
 /-- `x.grp.foundations.coprime-orders.18.solution`. -/
 theorem trueOrFalse :
     ((∃ (G : Type) (_ : CommGroup G), Infinite G ∧ Monoid.exponent G = 2) ∧
-      ¬ (∀ (G : Type) [Group G], Monoid.exponent G ≠ 0 → Finite G)) ∧
+      ¬ (∀ (G : Type) [Group G], Monoid.exponent G ≠ 0 → Finite G) ∧
+      -- the witness of (a): sequences of zeros and ones
+      (Infinite (ℕ → ZMod 2) ∧ (∀ x : ℕ → ZMod 2, x + x = 0) ∧
+        AddMonoid.exponent (ℕ → ZMod 2) = 2)) ∧
     (∀ (G : Type*) [Group G] (a b : G), Commute a b → IsOfFinOrder a → ¬ IsOfFinOrder b →
       ¬ IsOfFinOrder (a * b)) ∧
-    ((∃ a b : Multiplicative ℤ, Commute a b ∧ ¬ IsOfFinOrder a ∧ ¬ IsOfFinOrder b ∧
-        orderOf (a * b) = 1) ∧
+    ((¬ IsOfFinAddOrder (1 : ℤ) ∧ ¬ IsOfFinAddOrder (-1 : ℤ) ∧
+        addOrderOf ((1 : ℤ) + (-1)) = 1) ∧
       ¬ (∀ (G : Type) [Group G] (a b : G), Commute a b → ¬ IsOfFinOrder a → ¬ IsOfFinOrder b →
         ¬ IsOfFinOrder (a * b))) ∧
     ((addOrderOf (3 : ZMod 6) = 2 ∧ addOrderOf (1 : ZMod 6) = 6 ∧
@@ -660,8 +663,28 @@ theorem trueOrFalse :
     · rw [addOrderOf_eq_iff (by norm_num)]; decide
     · exact ZMod.addOrderOf_one 6
     · rw [addOrderOf_eq_iff (by norm_num)]; decide
-  refine ⟨⟨e1, ?_⟩, ?_, ⟨⟨_, _, Commute.all _ _, inf 1 one_ne_zero, inf (-1) (by norm_num), c1⟩,
-    ?_⟩, d, ?_⟩
+  have seq2 : ∀ x : ℕ → ZMod 2, x + x = 0 := by
+    intro x; funext i
+    have : ∀ z : ZMod 2, z + z = 0 := by decide
+    exact this _
+  have seqexp : AddMonoid.exponent (ℕ → ZMod 2) = 2 := by
+    have h2 : AddMonoid.exponent (ℕ → ZMod 2) ∣ 2 :=
+      AddMonoid.exponent_dvd_of_forall_nsmul_eq_zero (fun x => by rw [two_nsmul]; exact seq2 x)
+    have o : addOrderOf (fun _ => 1 : ℕ → ZMod 2) = 2 := by
+      refine addOrderOf_eq_prime (by rw [two_nsmul]; exact seq2 _) ?_
+      intro h
+      exact one_ne_zero (congrFun h 0)
+    have d := AddMonoid.addOrder_dvd_exponent (fun _ => 1 : ℕ → ZMod 2)
+    rw [o] at d
+    exact Nat.dvd_antisymm h2 d
+  have ninf : ∀ k : ℤ, k ≠ 0 → ¬ IsOfFinAddOrder k := by
+    intro k hk h
+    rw [isOfFinAddOrder_iff_nsmul_eq_zero] at h
+    obtain ⟨n, hn, h⟩ := h
+    simp at h
+    omega
+  refine ⟨⟨e1, ?_, inferInstance, seq2, seqexp⟩, ?_,
+    ⟨⟨ninf 1 one_ne_zero, ninf (-1) (by norm_num), by simp⟩, ?_⟩, d, ?_⟩
   · intro h
     obtain ⟨G, _, hinf, he⟩ := e1
     have := h G (by rw [he]; norm_num)

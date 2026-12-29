@@ -24,10 +24,9 @@ annotations:
   technique_note:
   - '[[tech.build-normal-subgroups-from-classes]].'
   related_uses:
-  - The count rules out a normal subgroup of order $6$; since a subgroup of index $2$ is always normal
-    ([[grp.cosets.index-two-normal]]), it follows that $A_4$ has no subgroup of order $6$ at all, which
-    is [[grp.permutations.a4-no-subgroup-of-order-6]]. The same method gives the normal subgroups of $S_4$
-    in [[grp.cosets.eg-normal-subgroups-of-s4]].
+  - The count rules out a normal subgroup of order $6$; since a subgroup of index $2$ is always normal ([[grp.cosets.index-two-normal]]),
+    it follows that $A_4$ has no subgroup of order $6$ at all, which is [[grp.permutations.a4-no-subgroup-of-order-6]].
+    The same method gives the normal subgroups of $S_4$ in [[grp.cosets.eg-normal-subgroups-of-s4]].
 requires:
 - atom: grp.cosets.normal-union-of-classes
   capability: apply
@@ -35,3 +34,9 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The order of a subgroup divides 12.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B44.lean
+  declaration: Arche.Lessons.Sol.L1.B44.normal07
+  scope: The normal subgroups of the alternating group of degree 4 are exactly the trivial group, the elements squaring
+    to one (a subgroup of order 4) and the whole group; the sum counts over class sizes 3, 4, 4 are checked. The
+    class sizes given by the exercise are not proved separately.

@@ -405,6 +405,8 @@ theorem phi_elements_witness :
     (Subgroup.zpowers va ≠ Subgroup.zpowers vb ∧ Subgroup.zpowers va ≠ Subgroup.zpowers vc ∧
       Subgroup.zpowers vb ≠ Subgroup.zpowers vc ∧ Nat.card (Subgroup.zpowers va) = 2 ∧
       Nat.card (Subgroup.zpowers vb) = 2 ∧ Nat.card (Subgroup.zpowers vc) = 2) ∧
+    (∀ H : Subgroup V, Nat.card H = 2 ↔
+      H = Subgroup.zpowers va ∨ H = Subgroup.zpowers vb ∨ H = Subgroup.zpowers vc) ∧
     (∀ (G : Type) [Group G] [Finite G], Nat.card G ≤ 3 → IsCyclic G ∧
       ∀ d, d ∣ Nat.card G → Nat.card {x : G // orderOf x = d} = Nat.totient d) ∧
     Nat.card {x : Equiv.Perm (Fin 3) // orderOf x = 2} = 3 ∧
@@ -444,7 +446,7 @@ theorem phi_elements_witness :
   refine ⟨V_card, V_sq, mul_comm, hV2, by decide, hV4, by decide, by decide,
     ⟨one_subgroup_per_order_witness.2.2.1.1, one_subgroup_per_order_witness.2.2.1.2.1,
       one_subgroup_per_order_witness.2.2.1.2.2, V_zpowers_card _ hab.1,
-      V_zpowers_card _ hab.2.1, V_zpowers_card _ hab.2.2⟩, ?_, hS2, hS6, ?_⟩
+      V_zpowers_card _ hab.2.1, V_zpowers_card _ hab.2.2⟩, V_subgroups_two, ?_, hS2, hS6, ?_⟩
   · intro G _ _ h
     have hc := (small_group h).1
     refine ⟨hc, fun d hd => ?_⟩
@@ -469,7 +471,8 @@ theorem power_subgroup_order_witness :
     (∀ (G : Type) [Group G] (g : G), orderOf g = 12 →
       orderOf (g ^ 8) = 3 ∧ g ^ 16 = g ^ 4 ∧
       (∀ x, x ∈ Subgroup.zpowers (g ^ 8) ↔ x = 1 ∨ x = g ^ 8 ∨ x = g ^ 4) ∧
-      Subgroup.zpowers (g ^ 8) = Subgroup.zpowers (g ^ 4)) ∧
+      Subgroup.zpowers (g ^ 8) = Subgroup.zpowers (g ^ 4) ∧
+      Subgroup.zpowers (g ^ 8) ≠ Subgroup.zpowers g ∧ Subgroup.zpowers (g ^ 8) ≠ ⊤) ∧
     (∀ (G : Type) [Group G] (g : G) (n a : ℕ), orderOf g = n → 0 < a →
       Nat.card (Subgroup.zpowers (g ^ a)) = n / Nat.gcd n a) ∧
     (∀ (G : Type) [Group G] (g : G) (n a : ℕ), orderOf g = n →
@@ -543,7 +546,17 @@ theorem power_subgroup_order_witness :
         exact Subgroup.npow_mem_zpowers _ _
       · rw [Subgroup.zpowers_le, ← e2]
         exact Subgroup.npow_mem_zpowers _ _
-    refine ⟨ho, h16, fun x => ?_, heq⟩
+    have hne : Subgroup.zpowers (g ^ 8) ≠ Subgroup.zpowers g := by
+      intro h
+      have := congrArg (fun H : Subgroup G => Nat.card H) h
+      simp only [Nat.card_zpowers, ho, hg] at this
+      omega
+    have hntop : Subgroup.zpowers (g ^ 8) ≠ ⊤ := by
+      intro h
+      apply hne
+      refine le_antisymm (Subgroup.zpowers_le.mpr (Subgroup.npow_mem_zpowers _ _)) ?_
+      rw [h]; exact le_top
+    refine ⟨ho, h16, fun x => ?_, heq, hne, hntop⟩
     constructor
     · intro hx
       obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.mp hx

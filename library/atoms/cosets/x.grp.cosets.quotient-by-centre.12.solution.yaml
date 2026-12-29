@@ -15,11 +15,9 @@ source:
 solves: x.grp.cosets.quotient-by-centre.12
 techniques:
 - atom: tech.rule-out-cyclic-central-quotient
-  citation: '[[tech.rule-out-cyclic-central-quotient]] in (a), [[tech.test-against-infinite-groups]] in
-    (b).'
+  citation: '[[tech.rule-out-cyclic-central-quotient]] in (a), [[tech.test-against-infinite-groups]] in (b).'
 - atom: tech.test-against-infinite-groups
-  citation: '[[tech.rule-out-cyclic-central-quotient]] in (a), [[tech.test-against-infinite-groups]] in
-    (b).'
+  citation: '[[tech.rule-out-cyclic-central-quotient]] in (a), [[tech.test-against-infinite-groups]] in (b).'
 references:
 - grp.cosets.central-quotient-not-prime
 - grp.cosets.false-abelian-central-quotient
@@ -41,3 +39,8 @@ requires:
 - atom: grp.products.direct-product
   capability: read
   reason: The example for (b) is a direct product.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B54.lean
+  declaration: Arche.Lessons.Sol.L1.B54.abelianCentralQuotient
+  scope: D4 and Q8 have order 8, are non-abelian and have four-group central quotients; every finite non-abelian
+    group with abelian central quotient has order at least 8; D4 times Z is the infinite example.

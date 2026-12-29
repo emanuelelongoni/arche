@@ -61,3 +61,10 @@ lean:
   scope: For exact rows ending and beginning in zero respectively, the lift formula defines the connecting map independently
     of choices. The four interior exactness claims and both conditional endpoints use the induced kernel and quotient
     maps.
+requires:
+- atom: mod.exact.sequence
+  capability: apply
+  reason: Every step uses exactness of one of the rows to find or to compare elements.
+- atom: mod.kernel.quotient
+  capability: read
+  reason: The classes in the cokernels are elements of quotient modules.

@@ -22,12 +22,12 @@ references:
 - grp.cosets.quotient-group
 annotations:
   technique_note:
-  - None from the registry. The solution moves $b$ to the left past $H$, which turns $H$ into the conjugate
-    $b^{-1} H b$, and then counts with the product formula.
+  - None from the registry. The solution moves $b$ to the left past $H$, which turns $H$ into the conjugate $b^{-1}
+    H b$, and then counts with the product formula.
   related_uses:
-  - 'For a normal subgroup the same rearrangement gives $(aN)(bN) = abN$ for all pairs: condition 7 of
-    [[grp.cosets.normal-subgroup]], and the multiplication of [[grp.cosets.quotient-group]]. The rearrangement
-    is [[grp.cosets.move-past-normal]] applied to a subgroup that is not normal.'
+  - 'For a normal subgroup the same rearrangement gives $(aN)(bN) = abN$ for all pairs: condition 7 of [[grp.cosets.normal-subgroup]],
+    and the multiplication of [[grp.cosets.quotient-group]]. The rearrangement is [[grp.cosets.move-past-normal]]
+    applied to a subgroup that is not normal.'
 requires:
 - atom: grp.cosets.eg-product-of-cosets-in-s3
   capability: apply
@@ -38,3 +38,8 @@ requires:
 - atom: grp.permutations.conjugation-relabels
   capability: apply
   reason: The conjugate of (1 2) by b^{-1} is found by relabelling.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B44.lean
+  declaration: Arche.Lessons.Sol.L1.B44.normal16
+  scope: The set product is computed in the symmetric group on three letters, and of the nine ordered pairs exactly
+    the three with second coset H give a coset.

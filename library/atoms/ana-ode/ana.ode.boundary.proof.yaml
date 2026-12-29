@@ -39,3 +39,10 @@ lean:
   scope: Splits the Green integral at the moving endpoint, differentiates twice within the closed interval, proves
     positivity and shows that a difference of solutions is affine and vanishes. The kernel uses minimum and maximum,
     and uniqueness means equality on the interval.
+requires:
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: It differentiates the two integrals with a variable end.
+- atom: ana.integral.rules
+  capability: apply
+  reason: The integral of a function that is never negative is not negative.

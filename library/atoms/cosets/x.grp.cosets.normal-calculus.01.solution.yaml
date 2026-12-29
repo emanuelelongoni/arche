@@ -36,9 +36,9 @@ annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]], [[tech.compare-sizes-to-force-equality]].'
   related_uses:
-  - The same count builds a dihedral group in [[grp.cosets.eg-hn-in-s4]]; parts (c) and (d) are factorisations
-    of $S_4$ as in [[grp.cosets.eg-factorisations-of-s4]]; part (d) with $H \cap N = \lbrace e \rbrace$
-    is a semidirect product, [[grp.products.internal-semidirect-product]].
+  - The same count builds a dihedral group in [[grp.cosets.eg-hn-in-s4]]; parts (c) and (d) are factorisations of
+    $S_4$ as in [[grp.cosets.eg-factorisations-of-s4]]; part (d) with $H \cap N = \lbrace e \rbrace$ is a semidirect
+    product, [[grp.products.internal-semidirect-product]].
 requires:
 - atom: grp.cosets.subgroup-times-normal
   capability: apply
@@ -46,3 +46,7 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: '|HN| = |H||N|/|H ∩ N|.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B42.lean
+  declaration: Arche.Lessons.Sol.L1.B42.normal_calculus_01
+  scope: The two orders and the identification of HN in all four cases, with the points 1 to 4 written 0 to 3.

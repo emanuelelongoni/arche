@@ -408,3 +408,27 @@ test("a reading goes into the reader's own calendar", async ({ page }) => {
   await first.getByLabel("When?").fill("");
   await expect(first.getByRole("link", { name: "Calendar file" })).toHaveCount(0);
 });
+
+test("an entry of the library can be the goal: the readings that lead there first, and then the entries themselves", async ({ page }) => {
+  // Readings stand before it, and none shows it.
+  const { id, end, readings } = await page.goto("/next").then(() =>
+    page.evaluate(async () => {
+      const { items } = (await (await fetch("/views/data/is-a-case-of")).json()) as { items: { id: string }[] };
+      const { readings } = (await (await fetch("/next/data")).json()) as { readings: { id: string; title: string }[] };
+      for (const { id } of items) {
+        const end = (await (await fetch(`/next/to/${id}`)).json()) as { on: number[]; last: { id: string }[] };
+        if (end.on.length && end.last.length) return { id, end, readings };
+      }
+      throw new Error("There is no such entry.");
+    }),
+  );
+  expect((await page.request.get("/next/to/no.such.entry")).status()).toBe(404);
+  const about = { far: {}, focus: ["groups"], began: 1, ended: 2, goal: `atom:${id}` };
+  await before(page, [], about);
+  await expect(page.locator("[data-first] .next__title")).toHaveAttribute("href", /^\/read\//);
+  await before(page, [], { ...about, says: Object.fromEntries(readings.map((r) => [r.id, { has: true, at: Date.now() }])) });
+  const step = page.locator('[data-kind="step"]').first();
+  await expect(step.locator(".next__title")).toHaveAttribute("href", `/atom/${end.last[0].id}`);
+  await step.getByRole("button", { name: "I know this" }).click();
+  await expect(page.locator(`[data-kind="step"] a.next__title[href="/atom/${end.last[0].id}"]`)).toHaveCount(0);
+});

@@ -24,3 +24,13 @@ source:
   last: 141
 references:
 - grp.extensions.false-h2-ignores-the-action
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The group acts on the abelian group by automorphisms.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The action is a homomorphism into this group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second cohomology group is a quotient of abelian groups.

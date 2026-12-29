@@ -908,7 +908,8 @@ theorem maxMinInfinite :
     (∀ (G : Type) [Group G] [IsSimpleGroup G] [Infinite G],
       WellFoundedGT {N : Subgroup G // N.Normal} ∧ WellFoundedLT {N : Subgroup G // N.Normal} ∧
       WellFoundedGT {H : Subgroup G // H.IsSubnormal} ∧
-      WellFoundedLT {H : Subgroup G // H.IsSubnormal}) ∧
+      WellFoundedLT {H : Subgroup G // H.IsSubnormal} ∧
+      (⊥ : Subgroup G) < ⊤ ∧ IsSimpleGroup (G ⧸ (⊥ : Subgroup G))) ∧
     (Infinite (finitaryAlternating ℕ) ∧ IsSimpleGroup (finitaryAlternating ℕ) ∧
       (∀ N : Subgroup (finitaryAlternating ℕ), N.Normal → N = ⊥ ∨ N = ⊤) ∧
       WellFoundedGT {N : Subgroup (finitaryAlternating ℕ) // N.Normal} ∧
@@ -937,11 +938,13 @@ theorem maxMinInfinite :
   have general : ∀ (G : Type) [Group G] [IsSimpleGroup G] [Infinite G],
       WellFoundedGT {N : Subgroup G // N.Normal} ∧ WellFoundedLT {N : Subgroup G // N.Normal} ∧
       WellFoundedGT {H : Subgroup G // H.IsSubnormal} ∧
-      WellFoundedLT {H : Subgroup G // H.IsSubnormal} := by
+      WellFoundedLT {H : Subgroup G // H.IsSubnormal} ∧
+      (⊥ : Subgroup G) < ⊤ ∧ IsSimpleGroup (G ⧸ (⊥ : Subgroup G)) := by
     intro G _ _ _
     have g1 := finite_two (G := G) (fun N => N.Normal) fun N h => h.eq_bot_or_eq_top
     have g2 := finite_two (G := G) (fun H => H.IsSubnormal) fun H h => subnormal_simple H h
-    exact ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
+    exact ⟨inferInstance, inferInstance, inferInstance, inferInstance, bot_lt_top,
+      (QuotientGroup.quotientBot (G := G)).isSimpleGroup⟩
   refine ⟨mem, general, ⟨inf, simple, normal, inferInstance, inferInstance, inferInstance, inferInstance,
     bot_lt_top, q⟩, ?_, fun h => ?_⟩
   · intro A _ _

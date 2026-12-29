@@ -46,7 +46,9 @@ references:
 - grp.zoo.circle
 annotations:
   related_uses:
-  - Two subgroups each of which is a transversal of the other, meeting only in the identity, give a decomposition of the group as a product; here $\mathbb{C}^\times$ is the internal direct product of $\mathbb{R}_{>0}$ and $\mathbb{T}$ ([[grp.products.internal-direct-product]]). The circle group is [[grp.zoo.circle]].
+  - Two subgroups each of which is a transversal of the other, meeting only in the identity, give a decomposition
+    of the group as a product; here $\mathbb{C}^\times$ is the internal direct product of $\mathbb{R}_{>0}$ and
+    $\mathbb{T}$ ([[grp.products.internal-direct-product]]). The circle group is [[grp.zoo.circle]].
 title: Polar coordinates as transversals
 gist: Circles and rays are the two coset families and supply reciprocal transversals.
 steps:
@@ -74,7 +76,13 @@ parts:
 requires:
 - atom: grp.cosets.eg-geometric-cosets
   capability: apply
-  reason: States that the cosets of $\mathbb{T}$ are the circles about $0$ and the cosets of $\mathbb{R}_{>0}$ the open rays from $0$.
+  reason: States that the cosets of $\mathbb{T}$ are the circles about $0$ and the cosets of $\mathbb{R}_{>0}$ the
+    open rays from $0$.
 - atom: grp.cosets.transversal-unique-factorisation
   capability: apply
   reason: Turns the two transversals into the unique polar form $w=tu$.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B52.lean
+  declaration: Arche.Lessons.Sol.L1.B52.cosets11
+  scope: Cosets of the circle and of the positive reals described, left equal to right, each circle meets each ray
+    in the stated single point, each subgroup is a transversal of the other, and the polar factorisation is unique.

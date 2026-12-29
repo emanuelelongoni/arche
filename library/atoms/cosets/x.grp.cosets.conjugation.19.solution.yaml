@@ -23,11 +23,11 @@ references:
 - grp.cosets.product-is-subgroup
 annotations:
   technique_note:
-  - None from the registry. Part (a) inserts $g^{-1} g$ between factors; part (b) carries an equation
-    of sets across the bijection $c_g$.
+  - None from the registry. Part (a) inserts $g^{-1} g$ between factors; part (b) carries an equation of sets across
+    the bijection $c_g$.
   related_uses:
-  - '[[grp.cosets.product-is-subgroup]] and [[grp.cosets.product-formula]]; subgroups with $HK = KH$ are
-    studied in [[grp.cosets.permutable-subgroups]], and families of them in [[grp.cosets.join-of-permuting-family]].'
+  - '[[grp.cosets.product-is-subgroup]] and [[grp.cosets.product-formula]]; subgroups with $HK = KH$ are studied
+    in [[grp.cosets.permutable-subgroups]], and families of them in [[grp.cosets.join-of-permuting-family]].'
 requires:
 - atom: grp.cosets.conjugation-preserves-structure
   capability: apply
@@ -35,3 +35,8 @@ requires:
 - atom: grp.cosets.conjugate-subgroup
   capability: apply
   reason: A conjugate of a subgroup is a subgroup.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B36.lean
+  declaration: Arche.Lessons.Sol.L1.B36.conjugation19
+  scope: Parts (a) and (b) for any group, and in S3 that conjugation by (2 3) exchanges H and K and carries HK to
+    KH, both of size four and neither a subgroup.

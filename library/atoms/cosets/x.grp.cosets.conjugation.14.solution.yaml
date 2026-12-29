@@ -26,8 +26,8 @@ annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'
   related_uses:
-  - Part (a) is [[grp.cosets.centraliser-of-conjugate]]. Counting square roots, or solutions of any equation
-    in the group, is a standard way to tell elements or groups apart; compare [[grp.foundations.order-of-conjugate]]
+  - Part (a) is [[grp.cosets.centraliser-of-conjugate]]. Counting square roots, or solutions of any equation in
+    the group, is a standard way to tell elements or groups apart; compare [[grp.foundations.order-of-conjugate]]
     and [[grp.classification.order-8]].
 requires:
 - atom: grp.cosets.conjugation-preserves-structure
@@ -36,3 +36,9 @@ requires:
 - atom: grp.permutations.conjugation-relabels
   capability: apply
   reason: (1 2 3 4) conjugates (1 2 3) to (2 3 4).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B36.lean
+  declaration: Arche.Lessons.Sol.L1.B36.conjugation14
+  scope: In any group the centraliser of a conjugate is the conjugate centraliser and conjugation is a bijection
+    of square roots, so the numbers agree as cardinals. In S4 each of the two 3-cycles has exactly the one stated
+    square root; the intermediate remarks about element orders are replaced by a direct check.

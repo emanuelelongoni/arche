@@ -36,8 +36,8 @@ annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]].'
   related_uses:
-  - The matching in Step 2 is the case of [[grp.homs.correspondence]] for the subgroup $2\mathbb{Z}^n$.
-    Subgroups of index $2$ of a group correspond to the non-trivial homomorphisms onto $C_2$ ([[grp.cosets.index-two-normal]]);
+  - The matching in Step 2 is the case of [[grp.homs.correspondence]] for the subgroup $2\mathbb{Z}^n$. Subgroups
+    of index $2$ of a group correspond to the non-trivial homomorphisms onto $C_2$ ([[grp.cosets.index-two-normal]]);
     for a free group of rank $n$ there are again $2^n - 1$ ([[grp.free.counting-finite-index-subgroups]]).
 requires:
 - atom: x.grp.cosets.index.12.solution
@@ -46,3 +46,9 @@ requires:
 - atom: grp.linear.vector-space-basis
   capability: read
   reason: Subgroups containing 2Z^n are matched with subspaces of F_2^n of dimension n - 1.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B40.lean
+  declaration: Arche.Lessons.Sol.L1.B40.index17
+  scope: The count 2^n - 1 with the explicit subgroups, the count of index p subgroups for every prime p with their
+    description by linear forms up to a scalar, including 4 for p = 3 and n = 2, and that (p^n - 1)/(p - 1) is also
+    the number of lines through 0 in F_p^n.

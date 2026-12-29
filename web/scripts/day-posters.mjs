@@ -16,6 +16,16 @@ const before = {
     await p.getByLabel("Your result").fill("17");
     await p.getByRole("button", { name: "Name them" }).click();
   },
+  chomp: async (p) => {
+    await p.getByRole("button", { name: "Row 3, piece 4", exact: true }).click();
+    await p.waitForTimeout(1500);
+    await p.mouse.move(5, 5);
+  },
+  boxes: (p) => p.getByRole("button", { name: "Send in all hundred" }).click(),
+  fifths: async (p) => {
+    await p.getByRole("button", { name: "All twelve" }).click();
+    await p.waitForTimeout(7000);
+  },
   solid: (p) => p.getByRole("slider").fill("0.8"),
   wager: async (p) => {
     await p.getByRole("button", { name: "Not the same" }).click();

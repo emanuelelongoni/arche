@@ -85,6 +85,10 @@ test("a finger scrolls and does not write, also after a pencil", async ({ page }
   await swipe();
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(150);
   await expect(drawn(page)).toHaveCount(0);
+  // The page coasts on, and an exercise may come under the pencil, where it does not write. So back to the text at the top.
+  let at = -1;
+  await expect.poll(async () => at === (at = await page.evaluate(() => scrollY)), { intervals: [200] }).toBe(true);
+  await page.evaluate(() => scrollTo(0, 0));
   await line(cdp, 300, 500);
   await expect(drawn(page)).toHaveCount(1);
   await page.waitForTimeout(600); // a touch just after the pencil passes for a palm

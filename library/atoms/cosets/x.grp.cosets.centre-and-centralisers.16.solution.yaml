@@ -33,9 +33,15 @@ annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]].'
   related_uses:
-  - The conjugation formulas are those of [[grp.cosets.eg-classes-of-dn]], and [[x.grp.cosets.conjugation.02]]
-    finds the classes directly from them, without centralisers. The value $5/8$ is the bound of [[grp.cosets.commuting-probability]].
+  - The conjugation formulas are those of [[grp.cosets.eg-classes-of-dn]], and [[x.grp.cosets.conjugation.02]] finds
+    the classes directly from them, without centralisers. The value $5/8$ is the bound of [[grp.cosets.commuting-probability]].
 requires:
 - atom: grp.actions.class-size-finite-order
   capability: apply
   reason: The size of a class from the order of the centraliser.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B35.lean
+  declaration: Arche.Lessons.Sol.L1.B35.centre16
+  scope: Parts (a) to (d) for every n at least 3, with r^k s written as r^k times s, the class counts, the proportion
+    of commuting pairs with its limit and its maximum 5/8 exactly at n = 4. The geometric description of the two
+    reflection classes through vertices and edge midpoints is left out.

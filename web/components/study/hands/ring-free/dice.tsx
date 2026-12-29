@@ -72,7 +72,7 @@ function Recover() {
             Together with the ordinary die {next.cases === 1 ? "this face gives" : "these faces give"} each sum from {next.face + 1} to {next.sum} in {cases(next.cases)}. Take these away.
           </p>
         )}
-        {!next && <p>{steps.length === 1 ? "One step was enough, since all faces show the same number." : `It took ${steps.length} steps, one for each number on the die. Each time nothing else could have made the largest sum. So the row that I was told at the beginning belongs to these numbers only. On which face each of them stands it does not say.`}</p>}
+        {!next && <p>{steps.length === 1 ? "One step was enough, since all faces show the same number." : `It took ${steps.length} steps, one for each different number on the die. Each time nothing else could have made the largest sum. So the row that I was told at the beginning belongs to these numbers only. On which face each of them stands it does not say.`}</p>}
       </div>
       <p className="hands__acts">
         {next && (

@@ -9,14 +9,14 @@ mathematics-changed: yes
 assumes: []
 ---
 
-Throw two dice, a white one and a black one, and add the points. Each face of one can come with each face of the other, which makes $36$ cases. In how many of them do you get $7$? One can count. One can also write $X^k$ for "$k$ points" and [multiply][^dice]:
+Throw two ordinary dice, a white one and a black one, each with $1, 2, 3, 4, 5, 6$ on its faces, and add the points. Each face of one can come with each face of the other, which makes $36$ cases. In how many of them do you get $7$? One can count. One can also write $X^k$ for "$k$ points" and [multiply][^dice]:
 
 $$\begin{aligned} (X &+ X^2 + X^3 + X^4 + X^5 + X^6)^2 \\ &= X^2 + 2X^3 + 3X^4 + \cdots + 6X^7 + \cdots + X^{12} . \end{aligned}$$
 
 [^dice]: ![dice]
   How often each sum occurs. To multiply $X^i$ by $X^j$ is to add $i$ and $j$. Dark: the six cases with the sum $7$.
 
-The answer is the coefficient of $X^7$, which is $6$. Multiplying out does the counting. It takes every case of the first die with every case of the second, adds the exponents, and collects what is equal. This is a count because no coefficient is negative. In general the coefficients are multiplied and added, and then terms can also cancel.
+The answer is the coefficient of $X^7$, which is $6$. Multiplying out does the counting. It takes every case of the first die with every case of the second, adds the exponents, and collects what is equal. This is a count because in each factor the coefficient of $X^k$ is the number of faces with $k$ points. In general the coefficients are multiplied and added, and then terms can also cancel, as in $(1 - X + X^2)(1 + X) = 1 + X^3$.
 
 Now I have a second die that you cannot see. On its six faces are positive whole numbers that I have chosen, perhaps some of them more than once. I throw it together with an ordinary die, and I tell you how often each sum occurs among the $36$ cases. Can you find out what is on my die?
 
@@ -32,7 +32,7 @@ A [*monoid*][^monoid] is a set $M$ in which any two elements $m$ and $n$ have a 
 
 [^monoid]: A [group](/read/dev.grp.foundations.one-sided-axioms.how-little) is a monoid in which every element has an inverse. The even integers under multiplication are no monoid, for want of a neutral element. If $e$ were one, then $2e = 2$, but $e = 1$ is not even.
 
-Take coefficients from a ring $R$. We form finite sums $a_1m_1 + \cdots + a_km_k$, with $a_i$ in $R$ and $m_i$ in $M$, and multiply them as we did with the dice: every term with every term, by $am \cdot bn = ab\,mn$, and then we collect. To collect means to add the coefficients that stand at the same element of $M$. An element that does not occur has the coefficient $0$. Two sums are equal if and only if each element of $M$ has the same coefficient in both. The result is called $R[M]$.
+Take coefficients from a ring $R$. All rings on this page have a $1$. We form finite sums $a_1m_1 + \cdots + a_km_k$, with $a_i$ in $R$ and $m_i$ in $M$, and multiply them as we did with the dice: every term with every term, by $am \cdot bn = ab\,mn$, and then we collect. To collect means to add the coefficients that stand at the same element of $M$. An element that does not occur has the coefficient $0$. Two sums are equal if and only if each element of $M$ has the same coefficient in both. It does not matter whether one collects before or after multiplying. For if the $a_i$ at the same $m$ add up to $a$ and the $b_j$ at the same $n$ to $b$, then by the distributive law the products $a_ib_j$ at $mn$ add up to $ab$. One adds sums by adding the coefficients at each element. The sum without terms is $0$, one gets the negative of a sum by changing the sign of each coefficient, and $1 \cdot 1$ is neutral for the product. The result is called $R[M]$.
 
 :::pause
 For polynomials one has to show that the product does not depend on brackets. Why is this so in $R[M]$?
@@ -40,7 +40,7 @@ For polynomials one has to show that the product does not depend on brackets. Wh
 By the distributive law in $R$, both ways of multiplying three sums are sums over all choices of one term from each, and there are only finitely many choices. So it is enough to look at single terms. There $(am \cdot bn) \cdot cp$ is $(ab)c\,(mn)p$, and the other way gives $a(bc)\,m(np)$. These are equal, because brackets matter neither in $R$ nor in $M$.
 :::
 
-Here are five kinds of results. With integer coefficients the ring keeps an account of [how often each result occurs][^plane].
+Here are five kinds of results. If the coefficients count how often each result occurs, the product in this ring counts [how often each combined result occurs][^plane].
 
 | The results | are combined by | The ring $R[M]$ |
 |---|---|---|
@@ -69,11 +69,11 @@ Let $\varphi : R \to S$ be a ring homomorphism, and let $\mu : M \to S$ be a map
 
 The proof is the one for polynomials. In $R[M]$ we have $(a1)(1m) = am = (1m)(a1)$. So the images of $a1$ and $1m$ have to commute, and the value at $am$ is forced, and so is the value at every sum. Conversely, the formula respects sums and sends $1$ to $1$. For single terms it respects products because $\mu(m)$ can pass $\varphi(b)$, and then it does so for all sums.
 
-Take integer coefficients. The integer $n$ has to go to $n$ times the $1$ of $S$, and this commutes with everything. So one only has to ask what a map $\mu$ is that respects products and sends $1$ to $1$. For the powers of $X$ it is the choice of one element. For two numbers at once it is a choice of two elements that commute with each other. If negative powers are allowed, the element must have an inverse. For words in the letters $x$ and $y$ it is the choice of any two elements, without a condition. And for even and odd it is the choice of an element $s$ with $s^2 = 1$. In each case every such choice gives a map: $X^i$ goes to $s^i$, $X^iY^j$ to $s^it^j$, and a word to the product of the chosen elements in the order of its letters, with $1$ for the empty word.
+Take integer coefficients. Ring homomorphisms on this page send $1$ to $1$. So the integer $n$ has to go to $n$ times the $1$ of $S$, and this commutes with everything, for by the distributive laws multiplying $s$ by it from either side gives $n$ times $s$. So one only has to ask what a map $\mu$ is that respects products and sends $1$ to $1$. For the powers of $X$ it is the choice of one element. For two numbers at once it is a choice of two elements that commute with each other. If negative powers are allowed, the element must have an inverse. For words in the letters $x$ and $y$ it is the choice of any two elements, without a condition. And for even and odd it is the choice of an element $s$ with $s^2 = 1$. In each case every such choice gives a map: $X^i$ goes to $s^i$, $X^iY^j$ to $s^it^j$, and a word to the product of the chosen elements in the order of its letters, with $1$ for the empty word. For even and odd $1$ goes to $1$ and $g$ to $s$, and the only product to be tested is $gg = 1$, that is, $s^2 = 1$. Here $s = 1$ is allowed. For pairs one uses that $t^j$ can pass $s^k$, and for negative powers that $s^{-1}$ is the inverse of $s$ on both sides.
 
 Try some of these on the die $d = X + X^2 + \cdots + X^6$. If $X$ goes to the integer $1$, then $d$ goes to $6$, the number of faces. If $X$ goes to the integer $-1$, then $d$ goes to the number of even faces minus the number of odd ones, which is $0$. And if $X$ goes to the $g$ of the last line of the table, then $d$ goes to $3 + 3g$. This last homomorphism forgets everything about a number of points except whether it is even.
 
-If $M$ is a group $G$, then $R[G]$ is called a *group ring*. Let $G$ act on an abelian group $A$ by invertible additive maps, as the turns about the origin act on the plane. Different elements of $G$ may act in the same way. Then $\mathbb{Z}[G]$ acts on $A$: the sum $\sum a_gg$ sends $v$ to $\sum a_g \cdot g(v)$. Conversely, if $\mathbb{Z}[G]$ acts, so does $G$. *To let a group act by additive maps is the same as to let its group ring $\mathbb{Z}[G]$ act.* So [all that is known about modules](/read/dev.mod.first.action.what-a-ring-does) can be used for such actions.
+If $M$ is a group $G$, then $R[G]$ is called a *group ring*. Let $G$ act on an abelian group $A$ by invertible additive maps, as the turns about the origin act on the plane. Different elements of $G$ may act in the same way. Then $\mathbb{Z}[G]$ acts on $A$: the sum $\sum a_gg$ sends $v$ to $\sum a_g \cdot g(v)$. Here a ring acts on $A$ if there is a ring homomorphism from it to the ring of additive maps from $A$ to $A$. Conversely, if $\mathbb{Z}[G]$ acts, so does $G$: the image of $g$ has the image of $g^{-1}$ as its inverse, since the image of $1$ moves nothing. *To let a group act by additive maps is the same as to let its group ring $\mathbb{Z}[G]$ act.* So [all that is known about modules](/read/dev.mod.first.action.what-a-ring-does) can be used for such actions.
 
 :::note
 *The words are the freest.* Every choice of two elements in any ring gives a map from the ring of words with integer coefficients. The polynomials in two variables do the same for every two elements that commute. If one asks instead that both have inverses, one comes to the group ring of a free group on two letters. For [any two elements of a group are the images of the two letters under exactly one homomorphism](/atom/grp.free.universal-property), and here the group consists of the invertible elements of the ring.
@@ -91,19 +91,19 @@ For polynomials with integer coefficients it cannot. Why? *Hint:* look at the la
 Let $u$ and $v$ be polynomials other than $0$. Let $aX^i$ be the term of $u$ with the largest exponent, and $bX^j$ that of $v$. In $uv$ the exponent $i + j$ arises only from these two terms, because all other products of a term of $u$ and a term of $v$ have smaller exponents. So the coefficient of $X^{i + j}$ is $ab$. This is not $0$, since $a$ and $b$ are integers other than $0$.
 :::
 
-So you can find the numbers on my die, and how often each occurs, though not on which face it stands. It is even easy: the largest sum minus $6$ is the largest number on my die, and the number of cases with the largest sum tells you on how many faces it stands. Take away all sums that these faces give with the six faces of the ordinary die. What is left belongs to the other faces of my die. Go on with it, until nothing is left.
+So you can find the numbers on my die, and how often each occurs. If they are not all the same, you cannot tell on which face each of them stands. It is even easy: the largest sum minus $6$ is the largest number on my die, and the number of cases with the largest sum tells you on how many faces it stands. Take away all sums that these faces give with the six faces of the ordinary die. What is left belongs to the other faces of my die. Go on with it, until nothing is left.
 
 ::live ring-free/dice
 
-What did the argument use? That $ab \ne 0$ for coefficients other than $0$, that of two different results one is always the larger, and that a larger one combined with a third is larger than a smaller one combined with it. Pairs of numbers can be compared too, for instance [in the order of a dictionary][^lex]: first by the first place, and if this is equal, by the second.
+What did the argument use? That $ab \ne 0$ for coefficients other than $0$, that the results are in an order, of two different ones always one the larger, and that a larger one combined with a third, from the left or from the right, is larger than a smaller one combined with it in the same way. Pairs of numbers can be compared too, for instance [in the order of a dictionary][^lex]: first by the first place, and if this is equal, by the second.
 
 [^lex]: ![lex]
-  The points of $u$, of $v$ and of $uv$, for $u = 1 + X + Y$ and $v = X + Y$, with $X$ to the right and $Y$ upwards. In $u$ and $v$ all coefficients are $1$. In $uv$ the number is the coefficient. The dark points are the last ones in the order of a dictionary. $XY$ arises in two ways from a point of $u$ and a point of $v$, but the dark point of $uv$ in one way only.
+  The points of $u$, of $v$ and of $uv$, for $u = 1 + X + Y$ and $v = X + Y$, with $X$ to the right and $Y$ upwards. At every point that is shown for $u$ or for $v$ the coefficient is $1$. In $uv$ the number is the coefficient. The dark points are the last ones in the order of a dictionary. $XY$ arises in two ways from a point of $u$ and a point of $v$, but the dark point of $uv$ in one way only.
 
 :::atom ring.free.ordered | Highest terms cannot cancel
 Let $R$ be a ring with $1 \ne 0$ in which $ab = 0$ only if $a = 0$ or $b = 0$. Let $M$ be a monoid whose elements can be put in an order, of two different ones always one the smaller, so that $m < m'$ always implies $mn < m'n$ and $nm < nm'$. (An order also means that $m < m'$ and $m' < m''$ imply $m < m''$, and that never $m < m$.) Then a product of two elements of $R[M]$ is $0$ only if one of them is.
 
-The proof is the argument above. Let $m$ and $n$ be the largest elements that occur in $u$ and in $v$. If $m'$ occurs in $u$ and $n'$ in $v$, then $m'n' \le mn' \le mn$, and for every other pair than $m, n$ one of the steps is strict. So the term at $mn$ stays. This applies to the polynomials in $n$ variables, also if negative exponents are allowed.
+The proof is the argument above. Let $u, v \ne 0$, and let $m$ and $n$ be the largest elements with a coefficient other than $0$ in $u$ and in $v$. There are such elements, since only finitely many occur. If $m'$ occurs in $u$ and $n'$ in $v$, then $m'n' \le mn' \le mn$, and for every other pair than $m, n$ one of the steps is strict. So the coefficient of $uv$ at $mn$ is the product of the two coefficients, and this is not $0$. This applies to the polynomials in $n$ variables, also if negative exponents are allowed. One compares the rows of exponents at the first place where they differ.
 :::
 
 ::drills highest
@@ -128,14 +128,14 @@ Compare with your guess.
 :::
 
 :::pause
-With which other dice in place of the ordinary one would you have learned just as little?
+With which other dice with six faces in place of the ordinary one would you have learned just as little, whatever is on mine?
 +++
 Exactly with those that have three even and three odd faces. Let the known die have $r$ even faces, and mine $a$. Then $ra + (6 - r)(6 - a) = 6(6 - r) + (2r - 6)a$ of the sums are even. For $r = 3$ this is $18$, whatever $a$ is. For every other $r$ you can find $a$ from it, but no more than $a$.
 :::
 
-This has a use. Suppose that I want to send you a yes or a no, and that others can listen. We have thrown a fair coin beforehand, for this one answer. The coin does not depend on my answer, and nobody else knows the result. If it was heads, I send my answer, and if it was tails, I send the opposite. Whatever my answer is, a yes will be sent with probability one half. So the listeners learn nothing, but you can undo the change. With $26$ letters in place of two answers one adds to each letter of a message a new letter, [as on a clock][^wheel]. These letters are drawn by lot and agreed beforehand, each of the $26$ with the same chance, each independent of the others and of the message.
+This has a use. Suppose that I want to send you a yes or a no, and that others can listen. We have thrown a fair coin beforehand, for this one answer. The coin does not depend on my answer, and nobody else knows the result. If it was heads, I send my answer, and if it was tails, I send the opposite. Whatever my answer is, a yes will be sent with probability one half. So the listeners learn nothing, but you can undo the change. With $26$ letters in place of two answers one adds to each letter of a message a new letter, [as on a clock][^wheel]. These letters are drawn by lot and agreed beforehand, as many as the message has, and kept secret. Each row of so many letters has the same chance, whatever the message is. Everybody may know the length of the message. Adding a given message to all these rows only changes their order. So every row of letters is sent with the same chance, whatever the message is.
 
-[^wheel]: Let $g$ be one step on a clock with $n$ hours, so $g^n = 1$, and let $G$ consist of $1, g, \dots, g^{n - 1}$. A fair wheel shows each hour once. It is $e = 1 + g + \cdots + g^{n - 1}$. Then $eg = e$: one step further, a fair wheel is still fair. So $eg^i = e$ for every $i$, and for every $u$ in $\mathbb{Z}[G]$ the product $eu$ is $e$ times the sum of the coefficients of $u$.
+[^wheel]: Let $g$ be one step on a clock with $n$ hours, so $g^n = 1$, and let $G$ consist of $1, g, \dots, g^{n - 1}$. Let these $n$ powers be different. A wheel that shows each hour once is $e = 1 + g + \cdots + g^{n - 1}$. If all its $n$ parts have the same chance, it is fair. Then $eg = e$: one step further, it still shows each hour once. So $eg^i = e$ for every $i$, and for every $u$ in $\mathbb{Z}[G]$ the product $eu$ is $e$ times the sum of the coefficients of $u$.
 
 The same calculation works in every group with an element $g \ne 1$ for which some power $g^n$ with $n \ge 2$ is $1$. Take the smallest such $n$, and let $e = 1 + g + \cdots + g^{n - 1}$. Then $e(1 - g) = 1 - g^n = 0$. Suppose that $1 \ne 0$ in $R$. The elements $1, g, \dots, g^{n - 1}$ are different, so both factors have the coefficient $1$ at the neutral element, and neither is $0$. So [such a group ring][^domain] always contains two elements other than $0$ with the product $0$.
 
@@ -148,7 +148,7 @@ The same calculation works in every group with an element $g \ne 1$ for which so
 :::write whole-proof proof | Two variables, from memory
 Let $u$ and $v$ be polynomials in $X$ and $Y$ with integer coefficients, both not $0$. Prove that $uv \ne 0$, without quoting a statement about ordered exponents. Use the order of a dictionary for the exponents, and say what you need to know about it.
 +++ hint
-Take the last pair of $u$ and the last pair of $v$ in this order. Which other pairs could have the same sum?
+Take the last pair that occurs in $u$ and the last that occurs in $v$ in this order. Could a different choice of one pair from $u$ and one from $v$ have the same sum?
 +++ hint
 Show first: if $(i, j) < (i', j')$, then $(i, j) + (k, l) < (i', j') + (k, l)$.
 +++
@@ -164,10 +164,10 @@ So in $uv$ the pair $p + q$ arises only from the term of $u$ at $p$ and the term
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Multiplying out combines every case with every case and counts. The exponents may be the elements of any monoid: two of them can be combined, brackets do not matter, and there is a neutral one.
-- To map a ring that is built from parts, map the parts, and check that what holds between them still holds.
-- Suppose that of two different exponents one is always the larger, and stays the larger when both are combined with a third. Then look at the largest terms. Nothing can cancel their product, as long as $ab \ne 0$ for coefficients $a, b \ne 0$.
-- If $g^n = 1$, add up a whole round $1 + g + \cdots + g^{n - 1}$. The sum is not changed by a further step with $g$, and it hides at which power of $g$ one has begun.
+- Multiplying out combines every case with every case. If the coefficients of the factors count cases, so do those of the product. The exponents may be the elements of any monoid: two of them can be combined, brackets do not matter, and there is a neutral one.
+- To map a ring that is given by generators and rules between them, choose the images of the generators, and check that all these rules hold for the images. Then there is exactly one homomorphism with these values.
+- Suppose that the exponents have an order, of two different ones always one the larger, and that the larger one stays larger when both are combined with a third, from the left or from the right. Then look at the largest terms of two factors other than $0$. Nothing can cancel their product, as long as $ab \ne 0$ for coefficients $a, b \ne 0$.
+- If $g^n = 1$ and $n \ge 1$, add up a whole round $1 + g + \cdots + g^{n - 1}$. The sum is not changed by a further step with $g$, and it hides at which power of $g$ one has begun.
 - If $uv = 0$ and $v \ne 0$, then multiplying by $u$ loses something. For every $x$ the products $ux$ and $u(x + v)$ are equal. So if both $x$ and $x + v$ are possible, one cannot tell them apart from the product.
 :::
 
@@ -208,9 +208,9 @@ Calculate $T(T(x, y))$ first.
 +++ hint
 In (c), use (b) to write $a + bT + cT^2$ with $1$ and $T$ alone, and look at the image of $(1, 0)$.
 +++
-(a) Both $-y$ and $x - y$ respect sums of pairs, so $T$ is additive. Next, $T^2(x, y) = T(-y, x - y) = (-(x - y), -y - (x - y)) = (y - x, -x)$. Then $T^3(x, y) = T(y - x, -x) = (x, y - x + x) = (x, y)$. As $g^3 = 1$ and $T^3 = 1$, on both sides only the remainder of $k$ on division by $3$ matters. So $g^k \mapsto T^k$ is a map that respects products. The integers commute with every additive map, so the theorem gives the homomorphism.
+(a) Both $-y$ and $x - y$ respect sums of pairs, so $T$ is additive. Next, $T^2(x, y) = T(-y, x - y) = (-(x - y), -y - (x - y)) = (y - x, -x)$. Then $T^3(x, y) = T(y - x, -x) = (x, y - x + x) = (x, y)$. The elements $1, g, g^2$ are different and $g^3 = 1$. So if $g^k = g^l$, then $k$ and $l$ have the same remainder on division by $3$, and as $T^3 = 1$, also $T^k = T^l$. So $g^k \mapsto T^k$ is a map. It respects products, since exponents are added on both sides, and $1$ goes to $1$. The integers commute with every additive map, so the theorem gives the homomorphism.
 
 (b) The sum of $(x, y)$, $(-y, x - y)$ and $(y - x, -x)$ is $(0, 0)$. But $1 + g + g^2$ has the coefficients $1, 1, 1$ and is not $0$ in $\mathbb{Z}[G]$. There $1$, $g$ and $g^2$ are only names for three different things, and no sum of them is $0$ except the one with all coefficients $0$. A homomorphism may forget this.
 
-(c) By (b) $T^2 = -1 - T$, so $a + bT + cT^2 = (a - c) + (b - c)T$. Since $T(1, 0) = (0, 1)$, this sends $(1, 0)$ to $(a - c, 0) + (b - c)(0, 1) = (a - c, b - c)$. If this is $(0, 0)$, then $a = b = c$. Conversely, $a + ag + ag^2$ goes to $a(1 + T + T^2) = 0$. So these are the multiples of $1 + g + g^2$.
+(c) By (b) $T^2 = -1 - T$, so $a + bT + cT^2 = (a - c) + (b - c)T$. Since $T(1, 0) = (0, 1)$, this sends $(1, 0)$ to $(a - c, 0) + (b - c)(0, 1) = (a - c, b - c)$. If this is $(0, 0)$, then $a = b = c$. Conversely, $a + ag + ag^2$ goes to $a(1 + T + T^2) = 0$. So these are the integer multiples of $1 + g + g^2$.
 :::

@@ -223,7 +223,7 @@ theorem falseDomain (K : Type*) [Field K] :
         (single 1 1 + single g 1 : MonoidAlgebra K G).coeff 1 = 1 ∧
         (single 1 1 - single g 1 : MonoidAlgebra K G) ≠ 0 ∧
         (single 1 1 + single g 1 : MonoidAlgebra K G) ≠ 0 ∧
-        -- where the argument breaks: no order is respected
+        -- where the argument breaks: no strict total order is respected
         ∀ lt : G → G → Prop, (∀ {a b}, lt a b → lt (g * a) (g * b)) →
           (lt 1 g → lt g (g ^ 2) ∧ lt g 1) ∧ (lt g 1 → lt (g ^ 2) g ∧ lt 1 g) ∧
           ¬Respected G lt) ∧

@@ -5,7 +5,7 @@ status: draft
 title: Five kinds of exponents
 gist: Polynomials in one or many variables, Laurent polynomials, polynomials in variables for which no rule xy = yx is imposed and group rings differ only in the monoid.
 body: |-
-  Let $R$ be a ring with $1$. In each case $\varphi:R\to S$ is a ring homomorphism, and the elements chosen in $S$ have to commute with all $\varphi(r)$. Then their products commute with all $\varphi(r)$ too, and so do the inverses of invertible ones. By [[ring.free.monoid]] it remains to see what a homomorphism from the monoid to $S$ under multiplication is. The conditions below are those for such a homomorphism. For a ring homomorphism that extends $\varphi$, the chosen elements must also commute with all $\varphi(r)$.
+  Let $R$ be a ring with $1$. In each case $\varphi:R\to S$ is a ring homomorphism, and the elements chosen in $S$ have to commute with all $\varphi(r)$. Then their products commute with all $\varphi(r)$ too, and so do the inverses of invertible ones: from $xc=cx$ one gets $cx^{-1}=x^{-1}c$ by multiplying with $x^{-1}$ on both sides. By [[ring.free.monoid]] it remains to see what a homomorphism from the monoid to $S$ under multiplication is. The conditions below are those for such a homomorphism. For a ring homomorphism that extends $\varphi$, the chosen elements must also commute with all $\varphi(r)$.
 
   *One variable*
 
@@ -25,7 +25,7 @@ body: |-
 
   *Groups*
 
-  If $M=G$ is a group, a homomorphism $G\to S$ under multiplication has invertible values, so it is a homomorphism from $G$ to the group of invertible elements of $S$. Take $R=K$ a field and $S=\operatorname{End}_K(V)$ for a vector space $V$ over $K$, with $\varphi(c)$ the multiplication by $c$. Then the ring homomorphisms $K[G]\to\operatorname{End}_K(V)$ that extend $\varphi$ correspond to the actions of $G$ on $V$ by linear maps.
+  If $M=G$ is a group, a homomorphism $G\to S$ under multiplication has invertible values, so it is a homomorphism from $G$ to the group of invertible elements of $S$. Take $R=K$ a field and $S=\operatorname{End}_K(V)$ for a vector space $V$ over $K$, with $\varphi(c)$ the multiplication by $c$. Then the ring homomorphisms $K[G]\to\operatorname{End}_K(V)$ that extend $\varphi$ correspond to the actions of $G$ on $V$ by linear maps, since such maps commute with all $\varphi(c)$.
 source:
   path: docs/commissions/first-words/README.md
   original: true

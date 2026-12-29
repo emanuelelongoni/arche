@@ -3,7 +3,7 @@ kind: witness
 cluster: ring-free
 status: draft
 title: An element of order two
-gist: If g squared is 1, then 1 − g and 1 + g multiply to zero.
+gist: If g squared is 1 and g is not 1, then 1 − g and 1 + g are not zero, but their product is.
 body: |-
   Let $G=\{1,g\}$ be a group with two elements, so $g\ne1$ and $g^2=1$. In $K[G]$
   $$(1-g)(1+g)=1-g^2=0.$$
@@ -15,7 +15,7 @@ body: |-
 
   *What is true*
 
-  By [[ring.free.ordered]] the claim holds if $G$ has a total order that multiplication strictly respects, that is, $m<m'$ implies $mn<m'n$. It fails for every group with an element of finite order $n\ge2$.
+  By [[ring.free.ordered]] the claim holds if $G$ has a total order that multiplication strictly respects, that is, $m<m'$ implies $mn<m'n$ and $nm<nm'$. In a commutative group these two are the same. With both of them it holds for groups that are not commutative too. It fails for every group with an element of finite order $n\ge2$.
 source:
   path: docs/commissions/first-words/README.md
   original: true

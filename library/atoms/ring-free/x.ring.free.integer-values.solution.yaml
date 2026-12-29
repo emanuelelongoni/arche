@@ -13,7 +13,7 @@ body: |-
 
   *Step 2.* Each $f\in\mathbb Q[X]$ that is $0$ or has degree at most $n$ can be written as $f=\sum_{k=0}^nc_k\binom Xk$ with unique $c_k\in\mathbb Q$. The polynomial $\binom Xk$ has degree $k$ and the leading coefficient $\frac1{k!}\ne0$. So $c_n$ must be $n!$ times the coefficient of $X^n$ in $f$. If $n=0$, then $f$ is the constant $c_0$. If $n>0$, then $f-c_n\binom Xn$ is $0$ or has degree at most $n-1$, and the same argument applies to it with $n-1$ in place of $n$.
 
-  *Step 3.* If $f(0),\ldots,f(n)$ are integers, then all $c_k$ are integers. For $0\le j\le n$ we have $\binom jk=0$ for $k>j$ and $\binom jj=1$. Hence
+  *Step 3.* If $f(0),\ldots,f(n)$ are integers, then all $c_k$ in the expansion of Step 2 are integers. For $0\le j\le n$ we have $\binom jk=0$ for $k>j$ and $\binom jj=1$. Hence
   $$f(j)=c_j+\sum_{k<j}c_k\binom jk.$$
   So $c_0=f(0)$, and if $c_0,\ldots,c_{j-1}$ are integers, then so is $c_j$, since the numbers $\binom jk$ are integers by Step 1. Together with Step 2 this proves (b).
 
@@ -42,8 +42,8 @@ steps:
     Xk$ with unique $c_k\in\mathbb Q$.
   title: Rational coefficients
 - id: s3
-  output: If $f(0),\ldots,f(n)$ are integers, then all $c_k$ are integers.
-  title: The coefficients are integers
+  output: If $f(0),\ldots,f(n)$ are integers, then all $c_k$ in the expansion of Step 2 are integers.
+  title: Integer coefficients in this expansion
   after:
   - s1
   - s2

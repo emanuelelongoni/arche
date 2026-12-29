@@ -82,9 +82,9 @@
   place: >-
     What the tool "wild" says under "Where every function has a polynomial"
   claim: >-
-    Let n >= 2, let p be a polynomial with coefficients in Z/n, let g be a divisor of n, and let a and b be integers that are congruent modulo g. Then p(a) and p(b) are congruent modulo g. This excludes some tables of values. It is not claimed that every table without such a conflict belongs to a polynomial, and modulo 8 this is false.
+    Let n >= 2, let p be a polynomial with coefficients in Z/n, let g be a divisor of n, and let a and b be integers that are congruent modulo g. Then p(a) and p(b) are congruent modulo g. If n is not prime, this excludes some tables of values, for a divisor d of n with 1 < d < n that with 1 at 0 and 0 at d. If n is prime, every table belongs to a polynomial. It is not claimed for every n that a table without such a conflict belongs to a polynomial, and modulo 8 this is false: take 4 at 4 and 0 elsewhere. There is no conflict, since gcd(4 - a, 8) divides 4 for a different from 4. But for a polynomial h the number h(0) - 4 h(1) + 6 h(2) - 4 h(3) + h(4) is 0 modulo 8, since for h = X(X - 1)...(X - k + 1) it is 0 for k < 4 and for k > 4, and 24 for k = 4.
   lean:
     status: certified
     path: lean/Arche/Lessons/Astra/ClaimsDevRingFreeValuesDoValuesDecide1/Wild.lean
     declaration: Arche.Lessons.Astra.ClaimsDevRingFreeValuesDoValuesDecide1.Wild.certificate
-    scope: "For all integer inputs and every signed divisor of n, congruence is preserved by evaluating any polynomial over Z/n, both for canonical output residues and all their integer representatives. The remark on the converse is not covered."
+    scope: "For all integer inputs and every signed divisor of n, congruence is preserved by evaluating any polynomial over Z/n, both for canonical output residues and all their integer representatives. The remarks on prime n and on the converse are not covered."

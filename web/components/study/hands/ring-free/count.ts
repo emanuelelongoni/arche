@@ -8,7 +8,7 @@ export function sums(one: number[], two: number[]): number[] {
   return out;
 }
 export type Taken = { sum: number; cases: number; face: number; left: number[] };
-/** The faces of a die, found from the sums with an ordinary one: the largest sum first. */
+/** The numbers on a die and how often each occurs, found from the sums with an ordinary one: the largest sum first, one step for each different number. */
 export function recover(told: number[]): Taken[] {
   const steps: Taken[] = [];
   let left = told;
@@ -31,7 +31,12 @@ export function powers(u: number, v: number, n: number): [number, number][] {
   return out;
 }
 
-/** A polynomial with the values h at 0, …, n - 1 modulo n, the constant coefficient first, or null if there is none. */
+/**
+ * A polynomial with the values h at 0, …, n - 1 modulo n, the constant coefficient first, or null if there is none.
+ * Each polynomial is a sum of multiples of e_k = X(X - 1)…(X - k + 1), and e_k is 0 at 0, …, k - 1. If two choices at step k
+ * differ by d, then k! · d = 0 modulo n. As e_k has at every m a multiple of k! as value, they give the same function.
+ * So it does not matter which one is taken.
+ */
 export function through(h: number[]): number[] | null {
   const n = h.length;
   let [p, product]: [number[], number[]] = [[0], [1]];
@@ -47,7 +52,9 @@ export function through(h: number[]): number[] | null {
 }
 /**
  * Two hours a and b that are equal modulo a divisor g of n, but whose values are not. Then no polynomial has the values.
- * For n up to 7 there are such hours whenever no polynomial has the values. For n = 8 this is false: take 4 at 4, and 0 elsewhere.
+ * For n up to 7 there are such hours whenever no polynomial has the values. For n prime, every h has a polynomial. For n = 4 there are
+ * 4 · 4 · 2 · 2 = 64 tables without such hours, as many as have a polynomial. For n = 6 take a polynomial modulo 2 and one modulo 3, and put their
+ * coefficients together. For n = 8 it is false: take 4 at 4, and 0 elsewhere.
  */
 export function conflict(h: number[]): { a: number; b: number; g: number } | null {
   const n = h.length;

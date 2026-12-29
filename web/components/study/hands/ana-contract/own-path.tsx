@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { contour, frame, trace, type Vec } from "../contours";
 import { Choose, Grip, kept } from "../kit";
 import { clamp, dec } from "../numbers";
-import { climb, flats, height, hill, multiplier, through } from "./best-points";
+import { climb, flats, height, hill, multiplier, onMap, through } from "./best-points";
 import "./maps.css";
 
 const GIVEN = [
@@ -25,17 +25,6 @@ const WORDS = {
   neither: "But the path rises before it and after it, or falls before it and after it. So this is no highest point, not even nearby.",
 };
 
-/** The place to which the walker goes: `to`, or if the path is outside the map there, the next place inside it, first in the direction of the walk. */
-const inside = (at: number[], to: number, from = to) => {
-  const q = through(at);
-  const ok = (s: number) => Math.abs(s) <= 2.9 && Math.abs(q.y(s)) <= 1.95;
-  const way = Math.sign(to - from);
-  const steps = Array.from({ length: 300 }, (_, i) => i / 50);
-  const next = way && steps.map((d) => to + way * d).find(ok);
-  if (typeof next === "number" && ok(next)) return next;
-  return steps.flatMap((d) => [to - d, to + d]).find(ok) ?? to;
-};
-
 /** A path that the reader bends across a mountain, and a walker on it. */
 export default function OwnPath() {
   const { at, x: raw } = own.use();
@@ -48,8 +37,8 @@ export default function OwnPath() {
   const [v, h] = [climb(q, x), height(q, x)];
   const seen = all.filter((f) => Math.abs(f.x) < 2.9 && Math.abs(q.y(f.x)) < 2);
   const summit = flat && Math.hypot(x, y) < 1e-6;
-  const go = (to: number) => own.set({ x: inside(at, clamp(Math.round(to * 50) / 50, -2.9, 2.9), raw) });
-  const lay = (to: number[]) => own.set({ at: to, x: inside(to, raw) });
+  const go = (to: number) => own.set({ x: onMap(at, clamp(Math.round(to * 50) / 50, -2.9, 2.9), raw) });
+  const lay = (to: number[]) => own.set({ at: to, x: onMap(to, raw) });
   const bend = (i: number, to: number) => lay(at.map((o, k) => (k === i ? clamp(Math.round(to * 10) / 10, -1.9, 1.9) : o)));
   const path: Vec[] = Array.from({ length: 121 }, (_, i) => -3 + i * 0.05).map((s) => [s, q.y(s)]);
   return (

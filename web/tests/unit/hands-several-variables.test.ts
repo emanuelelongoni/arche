@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { comes, corrections, hand, off, slope, turnFor, reachable } from "../../components/study/hands/ana-contract/arm-angles.ts";
-import { climb, flats, garden, height, hill, multiplier, through } from "../../components/study/hands/ana-contract/best-points.ts";
+import { climb, flats, garden, height, hill, multiplier, onMap, through } from "../../components/study/hands/ana-contract/best-points.ts";
 import { LANDS, meeting, roots } from "../../components/study/hands/ana-contract/lines-heights.ts";
 import { extremes, parabolas, stretch, value, verdict } from "../../components/study/hands/ana-linearise/forms.ts";
 import { best, country, dist, pipes, pull, wall } from "../../components/study/hands/ana-optimisation/lands.ts";
@@ -76,6 +76,9 @@ const contourless = (f: (t: number) => number) => {
 };
 
 test("the path on the hill and the garden: no place is better than the one that is named", () => {
+  // The walker stays where it is if the new path is on the map there, and else goes to a place that the map shows.
+  assert.equal(onMap([1.6, -1.4, 1.6], -1.165), -1.165);
+  assert.ok(Math.abs(through([1.6, -1.4, 1.6]).y(onMap([1.6, -1.4, 1.6], 2.9))) <= 1.95);
   for (const l of [-1.6, 0, 1, 1.6]) for (const m of [-1.4, 0, 0.8]) for (const r of [-1, 0, 1.6]) {
     const q = through([l, m, r]);
     near(q.y(-2.5), l), near(q.y(0), m), near(q.y(2.5), r);

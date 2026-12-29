@@ -9,6 +9,15 @@ export function through([l, m, r]: number[], d = 2.5) {
   return { y: (x: number) => a + b * x + c * x * x, slope: (x: number) => b + 2 * c * x };
 }
 export type Path = ReturnType<typeof through>;
+/** The place to which a walker on the path goes: `to`, or if the map does not show the path there, the next place that it shows, first in the direction of the walk. */
+export function onMap(at: number[], to: number, from = to) {
+  const q = through(at);
+  const seen = (x: number) => Math.abs(x) <= 2.9 && Math.abs(q.y(x)) <= 1.95;
+  const steps = Array.from({ length: 300 }, (_, i) => i / 50);
+  const way = Math.sign(to - from);
+  const ahead = way ? steps.map((d) => to + way * d).find(seen) : undefined;
+  return ahead ?? steps.flatMap((d) => [to - d, to + d]).find(seen) ?? to;
+}
 export const height = (q: Path, x: number) => hill(x, q.y(x));
 /** How fast one climbs, going to the right. */
 export const climb = (q: Path, x: number) => -x / 2 - 2 * q.y(x) * q.slope(x);

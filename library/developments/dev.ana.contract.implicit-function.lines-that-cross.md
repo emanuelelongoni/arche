@@ -231,6 +231,7 @@ Let $\Phi(x, y) = (x, F(x, y))$. It is continuously differentiable, and its deri
 As $V$ is open, there is an open ball $P$ around $a$ with $(x, 0)$ in $V$ for all $x$ in $P$. For these $x$ write $\Psi(x, 0) = (x', g(x))$. Then $(x, 0) = \Phi(x', g(x)) = (x', F(x', g(x)))$. So $x' = x$ and $F(x, g(x)) = 0$. The map $g$ is a part of $\Psi$, so it is continuously differentiable, and $\Psi(a, 0) = (a, b)$ gives $g(a) = b$.
 
 This is the existence. That there is a fixed ball $Q$ around $b$ in which $g(x)$ is the *only* solution, for each $x$ in a smaller $P$, follows from the same map: $\Phi$ takes no value twice in $W$. Take $Q$ so small that all $(x, y)$ with $y$ in $Q$ and $x$ close to $a$ lie in $W$, and then $P$ so small that $g(x)$ stays in $Q$. [The whole proof](/atom/ana.contract.implicit-function).
+:::
 
 ## What to take with you
 

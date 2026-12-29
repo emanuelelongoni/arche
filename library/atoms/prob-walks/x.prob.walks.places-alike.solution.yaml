@@ -3,8 +3,8 @@ kind: solution
 cluster: prob-walks
 status: draft
 title: Every meeting is a new beginning
-gist: The chance to meet again is the same at every place, so the number of meetings has a geometric law, and its mean
-  decides.
+gist: The chance to meet again is the same at every place, so the number of meetings has a geometric law, and its
+  mean decides.
 body: |-
   *The answer*
 
@@ -19,7 +19,7 @@ body: |-
   $$p_{2n+1}(a,a)=\sum_zp_n(a,z)\,p_{n+1}(z,a)\le\tfrac12\sum_zp_n(a,z)^2+\tfrac12\sum_zp_{n+1}(a,z)^2=\tfrac12\bigl(p_{2n}(a,a)+p_{2n+2}(a,a)\bigr).$$
   So the sum over the odd numbers is at most the sum over the even ones. Hence the sum of all $p_{2n}(a,a)$ is infinite. By (a) this is the mean number of meetings, with the start included.
 
-  *Step 3.* Part (c) holds. Let $q$ be the chance that two walkers who are together meet again at some later time. A map that takes one place to another and keeps the streets turns walks into walks with the same chances. So $q$ does not depend on the place. When the walkers meet, everything begins anew. So for every $k\ge0$ there are at least $k$ meetings after the start with the chance $q^k$. If $q<1$, the mean number of meetings would be $1+q+q^2+\cdots=\frac1{1-q}$, which is finite. This contradicts (b). So $q=1$, and for each $k$ there are at least $k$ meetings with the chance $1$. $\blacksquare$
+  *Step 3.* Part (c) holds. Let $q$ be the chance that two walkers who are together meet again at some later time. A map as in the exercise that takes one place to another turns walks into walks with the same chances. So $q$ does not depend on the place. When the walkers meet, everything begins anew. So for every $k\ge0$ there are at least $k$ meetings after the start with the chance $q^k$. If $q<1$, the mean number of meetings would be $1+q+q^2+\cdots=\frac1{1-q}$, which is finite. This contradicts (b). So $q=1$, and for each $k$ there are at least $k$ meetings with the chance $1$. $\blacksquare$
 
   *Remarks*
 
@@ -54,3 +54,10 @@ steps:
   title: The chance to meet again
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Astra/ProbWalksChanceAndNets4/PlacesAlike.lean
+  declaration: Arche.Lessons.Astra.ProbWalksChanceAndNets4.PlacesAlike.solution
+  scope: Both walks use the locally finite graph-walk law, with a common start and independent entire paths. Covers
+    the exact even-time return identity, divergent mean and almost-sure infinitely many meetings under recurrence,
+    and the same next-meeting chance at every diagonal point with the geometric tail. The closing comparison with
+    the comb is outside the exercise and is not included.

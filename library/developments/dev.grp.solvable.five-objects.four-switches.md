@@ -117,7 +117,7 @@ And smaller groups? One must not say that they fail altogether.
 With four books there are also two rearrangements that do not commute, and their commutators need not commute either. For how many switches would you expect that joining halves works? Recall how many rounds of commutators one needs until all four books are back.
 :::
 
-It works for four switches, but not for eight. For with four books three rounds of commutators always give $e$. *What the group of the four books lacks is not the “and” but the possibility to nest it without end.* Every solvable group lacks this. One can still reach every number of switches by adding them one at a time. But then the lists grow like $2^n$ and not like $n^2$.
+It works for four switches, but not for eight. For with four books three rounds of commutators always give $e$. *What the group of the four books lacks is not the “and” but the possibility to nest it without end.* Every solvable group lacks this. With four books one can still reach every number of switches by adding them one at a time. But then the lists grow like $2^n$ and not like $n^2$.
 
 ::problem x.grp.layers.three-books
 

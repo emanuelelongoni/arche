@@ -25,7 +25,7 @@ The answer to the first question is that a subgroup with six elements in $S_4$ n
 
 ## Layers that are lines
 
-How would one build a subgroup for a given divisor? One goes [down a chain of normal subgroups](/read/dev.grp.solvable.hall.several-primes), and keeps a layer or cuts it off. In $A_4$ the lowest layer $V$ has four elements. For a subgroup with $6$ elements one would need half of it, and this is not possible, because the elements with three turn its three lines round. *If each layer had only a prime number of elements, there would be nothing to halve.*
+How would one build a subgroup for a given divisor? One goes [down a chain of normal subgroups](/read/dev.grp.solvable.hall.several-primes), and keeps a layer or cuts it off. In $A_4$ the lowest layer $V$ has four elements. For a subgroup with $6$ elements one would need half of it, and this is not possible, because the elements of order three turn its three lines round. *If each layer had only a prime number of elements, there would be nothing to halve.*
 
 :::atom grp.solvable.supersolvable-group | Supersolvable groups
 A finite group $G$ is called *supersolvable* if there is a chain $G = G_0 \supset G_1 \supset \cdots \supset G_n = \{e\}$ of subgroups, each of them *normal in $G$*, such that each layer $G_i/G_{i+1}$ has a prime number of elements.
@@ -83,7 +83,7 @@ In $G/N$ one takes the images $G_iN/N$. The layers are images of those of $G$.
 :::
 
 :::atom grp.solvable.supersolvable-closure | Subgroups, quotients and one way up
-(a) Subgroups and quotients of supersolvable groups are supersolvable, and so is the product of two supersolvable groups.
+(a) Subgroups and quotients of supersolvable groups are supersolvable, and so is the direct product $G_1 \times G_2$ of two supersolvable groups.
 
 (b) Let $N$ be a *cyclic* normal subgroup of $G$, and let $G/N$ be supersolvable. Then $G$ is supersolvable.
 :::

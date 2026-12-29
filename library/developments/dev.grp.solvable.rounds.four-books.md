@@ -66,7 +66,9 @@ For a group $G$ the following are equivalent.
 (b) There is a finite chain $G = G_0 \supseteq G_1 \supseteq \cdots \supseteq G_n = \{e\}$ in which each term is normal in the one before, with commutative quotients.
 :::
 
-The first is good for proving that a group is *not* solvable. The second is good for proving that it is, for one may choose. The number of rounds that one needs is called the *derived length*.
+The first is good for proving that a group is *not* solvable. The second is good for proving that it is, for one may choose. The smallest such $n$ is called the *derived length*. It is [the number of rounds that one needs][^needed].
+
+[^needed]: Fewer rounds are not enough. Let $D_n$ be the set of all results after $n$ rounds, and suppose that $D_{n-1}$ generates $G^{(n-1)}$. Conjugation carries $D_n$ to itself, so $D_n$ generates a normal subgroup. Modulo this subgroup the elements of $D_{n-1}$ commute, and so do those of $G^{(n-1)}$. So $D_n$ generates $G^{(n)}$. If $D_n = \{e\}$, then $G^{(n)} = \{e\}$.
 
 ::drills series
 

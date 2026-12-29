@@ -110,7 +110,7 @@ There are theorems that declare infinitely many numbers harmless.
 :::pause
 What does the theorem of Feit and Thompson say about simple groups?
 +++
-The odd numbers contain with each number all its divisors. So it says the same as this: no simple group that is not commutative has an odd number of elements. By [Cauchy's theorem](/read/dev.grp.actions.fixed-point-congruence.modulo-p) one can also say that every such group contains an element $x \ne e$ with $x^2 = e$.
+The odd numbers contain with each number all its divisors. So it says the same as this: no simple group that is not commutative has an odd number of elements. By [Cauchy's theorem](/read/dev.grp.actions.cauchy.rotating-tuples) one can also say that every such group contains an element $x \ne e$ with $x^2 = e$.
 :::
 
 :::write whole-proof proof | The theorem, with nothing in front of you

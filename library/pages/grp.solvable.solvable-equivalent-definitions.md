@@ -110,7 +110,7 @@ No. The derived subgroup is normal, so it is $\{e\}$ or the whole group. It is n
 
 *So the derived series goes down fastest.* The derived length is the smallest length of a chain as in (b). And one gets something for free: the terms of the derived series are normal in the whole group. So whenever there is a chain as in (b), there is one whose terms are all normal in $G$.
 
-**Prime steps in a finite group.** Let $G_i/G_{i+1}$ be commutative and finite with more than one element. If its order is not a prime, it has a subgroup other than $\{e\}$ and itself, for example the one that an element of prime order generates. All its subgroups are normal. So one can put a group between $G_i$ and $G_{i+1}$, and both new quotients are commutative. As $G$ is finite, this ends. In the end every quotient has prime order.
+**Prime steps in a finite group.** Leave out repeated terms of the chain. Let $G_i/G_{i+1}$ be commutative and finite with more than one element. If its order is not a prime, it has a subgroup other than $\{e\}$ and itself, for example the one that an element of prime order generates. All its subgroups are normal. So one can put a group between $G_i$ and $G_{i+1}$, and both new quotients are commutative. As $G$ is finite, this ends. In the end every quotient has prime order.
 
 :::pause
 The new terms are normal in the one before. Are they normal in $G$?
@@ -124,7 +124,7 @@ In general not. In $A_4$ the four elements $e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4
 
 *The chain must be finite.* Take the product of the groups $H_1, H_2, H_3, \dots$, where $H_n$ is a finite solvable group with derived length $n$. In each place the derived series reaches $e$. But after $n$ steps the place $n + 1$ is still not done. So this product is not solvable.
 
-*Normal in the one before is enough.* This is why the property goes from $N$ and $G/N$ to $G$. If one asked for cyclic quotients and terms normal in the whole group, [this would fail](/read/dev.grp.solvable.supersolvable.every-divisor).
+*Normal in the one before is enough.* So one can put a chain of $N$ under one of $G/N$, and the property goes from $N$ and $G/N$ to $G$. If one asked for cyclic quotients and terms normal in the whole group, [it would no longer do so](/read/dev.grp.solvable.supersolvable.every-divisor).
 
 ## Techniques
 

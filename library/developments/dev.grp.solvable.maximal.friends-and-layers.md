@@ -112,7 +112,7 @@ Let $G$ be a finite solvable group and $M$ a maximal subgroup. Then the index of
 The group $S_4$ shows it all. Its layers have $2$, $3$ and $4$ elements, and [its maximal subgroups][^missing] are $A_4$, three subgroups with eight elements and four with six. $A_4$ misses the top layer, those with eight elements miss the middle one, and those with six miss the plane at the bottom. The indices are $2$, $3$ and $4$.
 
 [^missing]: ![missing]
-  Three layers, and three kinds of maximal subgroups. Each lacks one layer and contains the other two.
+  Three layers, and three kinds of maximal subgroups. Each misses one layer and meets every coset of the other two.
 
 ::drills index
 
@@ -124,7 +124,7 @@ If all maximal subgroups have an index that is a power of a prime, is the group 
 Let $G$ be a finite group in which the index of every maximal subgroup is a power of a prime. Then $G$ is solvable.
 :::
 
-This is false. The invertible matrices with three rows and columns over the field with two elements form [a simple group with $168$ elements](/read/dev.grp.small-simple.one-six-eight.eight-points). Its maximal subgroups have the indices $7$, $7$ and $8$. *The proof above needs a commutative normal subgroup, and a simple group that is not commutative has none except $\{e\}$.*
+This is false. The invertible matrices with three rows and columns over the field with two elements form [a simple group with $168$ elements](/read/dev.grp.small-simple.one-six-eight.eight-points). Up to conjugation it has three maximal subgroups, with the indices $7$, $7$ and $8$. *The proof above needs a commutative normal subgroup, and a simple group that is not commutative has none except $\{e\}$.*
 
 :::write whole-proof proof | The index, with nothing in front of you
 Let $G$ be a finite solvable group and $M$ a maximal subgroup. Prove that the index of $M$ is a power of a prime. You may use that $G/K$ is solvable for each normal subgroup $K$, and that a minimal normal subgroup of a finite solvable group is commutative with a prime power as number of elements.
@@ -143,7 +143,7 @@ Let $D = M \cap N$. For $m$ in $M$ we have $mDm^{-1} = D$, since $m$ carries $M$
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A group moves points without keeping sets of friends exactly if the stabiliser of a point is maximal.
+- Let a group bring each of at least two points to every other one. It keeps no sets of friends exactly if the stabiliser of a point is maximal.
 - For statements on all maximal subgroups divide only by subgroups that are normal in the whole group.
 - A minimal normal subgroup of a finite solvable group is a vector space over a field with $p$ elements. It can have more than one dimension.
 - A maximal subgroup contains a commutative minimal normal subgroup, or it meets it only in $e$. In the second case its index is the size of this layer.

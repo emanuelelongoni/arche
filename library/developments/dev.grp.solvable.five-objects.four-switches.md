@@ -34,7 +34,7 @@ If both switches are off, nothing happens. If only the first is on, one does $\a
 
 A note on the order. We write products so that the factor on the right acts first. So a tour carries out a product from its last factor to its first. In what follows a *list* is a product written down, and [who walks takes it from the end][^walk].
 
-[^walk]: One may also write down the inverse of the product and walk from the left. It comes to the same.
+[^walk]: One may also write the list down in the reverse order and walk from the left. This is the same tour.
 
 ## Join two plans
 
@@ -107,7 +107,7 @@ A friend has a plan with rearrangements that all commute. The books are back if 
 
 ## How much can one do in this way?
 
-With the plan for “and”, and with asking for off instead of on, one also gets “or”: some switch is on exactly if not all are off. So one can build up more complicated questions. David Barrington found in $1989$ [what one gets in the end][^barr].
+With the plan for “and” one also gets “or”: some switch is on exactly if not all are off. So one asks for off instead of on. At the end one undoes the cycle in any case, whatever the switches say. Then the books have moved exactly if some switch is on. So one can build up more complicated questions. David Barrington found in $1989$ [what one gets in the end][^barr].
 
 [^barr]: The yes-or-no questions that lists with five letters answer, if the length may grow like a power of $n$, are the same as those that circuits answer whose depth grows like the logarithm of $n$ and whose gates have two inputs. For each $n$ one may choose a list or a circuit. This is quoted and not proved here.
 
@@ -117,7 +117,7 @@ And smaller groups? One must not say that they fail altogether.
 With four books there are also two rearrangements that do not commute, and their commutators need not commute either. For how many switches would you expect that joining halves works? Recall how many rounds of commutators one needs until all four books are back.
 :::
 
-It works for four switches, but not for eight. For with four books three rounds of commutators always give $e$. *What a solvable group lacks is not the “and” but the possibility to nest it without end.* One can still reach every number of switches by adding them one at a time. But then the lists grow like $2^n$ and not like $n^2$.
+It works for four switches, but not for eight. For with four books three rounds of commutators always give $e$. *What the group of the four books lacks is not the “and” but the possibility to nest it without end.* Every solvable group lacks this. One can still reach every number of switches by adding them one at a time. But then the lists grow like $2^n$ and not like $n^2$.
 
 ::problem x.grp.layers.three-books
 

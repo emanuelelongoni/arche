@@ -66,7 +66,7 @@ In each column stands the number of subgroups whose order is the part of $|G|$ m
 :::pause
 The polygon has $30$ symmetries. Which are the five subgroups with six elements, and why are they conjugate?
 +++
-In the polygon one can draw five triangles whose corners are corners of the polygon. For each of them six symmetries of the polygon carry it to itself. Turning by one corner carries each triangle to another one, and after five such turns it is the first again. So the five subgroups are conjugate.
+In the polygon one can draw five equilateral triangles whose corners are corners of the polygon. For each of them six symmetries of the polygon carry it to itself. Turning by one corner carries each triangle to another one, and after five such turns it is the first again. So the five subgroups are conjugate.
 :::
 
 ::drills orders
@@ -76,7 +76,7 @@ In the polygon one can draw five triangles whose corners are corners of the poly
 In a finite solvable group you may write: *let $H$ be a Hall subgroup for $\pi$.* The most useful cases are these.
 
 - *All primes except $p$.* If $P$ is a normal Sylow subgroup for $p$, then $G = PQ$ and $P \cap Q = \{e\}$ for a Hall subgroup $Q$. So one can study how $Q$ acts on $P$.
-- *Two primes.* A question about a solvable group with many primes can often be answered in the Hall subgroups for two of them, and there Burnside's and Sylow's theorems say more.
+- *Two primes.* A question about a solvable group with many primes can often be answered in the Hall subgroups for two of them, and there every element is a product of one from a Sylow subgroup for the first prime and one from a Sylow subgroup for the second.
 - *In a normal subgroup.* It is enough that $N$ is solvable. Then $G = N \cdot N_G(H)$ for a Hall subgroup $H$ of $N$.
 
 What it does not give is a subgroup for each divisor. And to choose a Hall subgroup for $\{2\}$ and another for $\{3\}$ does not give one for $\{2, 3\}$: [the choices must fit together](/read/dev.grp.solvable.hall.several-primes).

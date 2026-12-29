@@ -28,7 +28,7 @@ Can one just multiply a Sylow subgroup for one prime by one for another? Take th
 :::pause
 How many subgroups with two and with three elements are there? For how many of the pairs $(A, B)$ is [the set $AB$ a subgroup][^six]?
 +++
-A map with $a \ne 1$ has exactly one fixed point. The maps with two elements have $a = -1$, so there are seven, one for each fixed point. Those of order three have $a = 2$ or $a = 4$, so again there is one subgroup for each fixed point.
+A map with $a \ne 1$ has exactly one fixed point. The maps of order two have $a = -1$, so there are seven, one for each fixed point. Those of order three have $a = 2$ or $a = 4$, so again there is one subgroup for each fixed point.
 
 A subgroup with six elements consists of the six maps with one common fixed point. So the two must have the same fixed point. Of the $49$ pairs only $7$ work.
 :::
@@ -110,7 +110,7 @@ Philip Hall proved it in $1928$. For the second part let $H$ and $K$ be two of t
 
 [^image]: $HM/M$ has $|H| / |H \cap M|$ elements, so only primes in $\pi$ occur. Its index in $G/M$ is that of $HM$ in $G$, and it divides the index of $H$, so no prime of $\pi$ occurs in it.
 
-So one can also count. [The number of subgroups conjugate to $H$](/read/dev.grp.cosets.normaliser-universal-property.best-answer) is the index of its normaliser. In the group of the $42$ maps there are seven Hall subgroups with six elements, one for each point, but only one with $14$ and one with $21$ elements.
+So one can also count. [The number of subgroups conjugate to $H$](/read/dev.grp.actions.coset-spaces.conjugate-subgroups) is the index of its normaliser. In the group of the $42$ maps there are seven Hall subgroups with six elements, one for each point, but only one with $14$ and one with $21$ elements.
 
 ::drills hall
 

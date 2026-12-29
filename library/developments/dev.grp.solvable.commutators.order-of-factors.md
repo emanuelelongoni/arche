@@ -118,7 +118,7 @@ Let $G$ be a group. Then every element of $G'$ is of the form $aba^{-1}b^{-1}$.
 
 This is false. A product of two commutators need not be one. Small groups do not warn us: [among all groups with fewer than $96$ elements][^ninetysix] there is no example.
 
-A group in which one can see it [is made from vectors](/atom/grp.solvable.false-derived-subgroup-is-set-of-commutators.witness). Its elements are pairs of a vector $u$ with four entries modulo $2$ and a matrix. Every commutator belongs to two vectors $u$ and $v$, and only few matrices arise in this way. But all their sums belong to $G'$. *Counting shows it:* there are fewer pairs of vectors than one would need.
+A group in which one can see it [is made from vectors](/atom/grp.solvable.false-derived-subgroup-is-set-of-commutators.witness). Its elements are pairs of a vector $u$ with four entries modulo $2$ and a matrix. Every commutator belongs to two vectors $u$ and $v$, and only few matrices arise in this way. But all their sums belong to $G'$. *Counting shows it:* many pairs of vectors give the same matrix. $G'$ has $64$ elements, and only $36$ of them are commutators.
 
 [^ninetysix]: This was found by a computer that went through all of them.
 

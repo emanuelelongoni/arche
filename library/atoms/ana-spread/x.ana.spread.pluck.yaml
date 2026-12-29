@@ -1,0 +1,30 @@
+id: x.ana.spread.pluck
+kind: problem
+cluster: ana-spread
+status: draft
+title: Which tones does a pluck leave out?
+gist: Find the shares of a plucked string in its tones, and see which are missing.
+body: |-
+  A string on $[0,1]$ is held at both ends. It is pulled aside at the point $a$, with $0<a<1$, by the height $1$, so that its shape is a triangle, and is let go at rest. Let $b_n=2\int_0^1f(x)\sin n\pi x\,dx$ be the shares of the triangle $f$ in the tones.
+
+  (a) Find $b_n$.
+
+  (b) Which tones are missing for $a=\frac12$, and which for $a=\frac13$? For which $a$ is no tone missing?
+
+  (c) A string that is struck starts with $u=0$ and the speed $v>0$ on a short interval $(a-\delta,a+\delta)$ inside of $(0,1)$, and with the speed $0$ elsewhere. Its shape is $\sum_ns_n\sin n\pi ct\,\sin n\pi x$ with $s_n=\frac{d_n}{n\pi c}$, where $d_n$ are the shares of the speed. Compare it with the plucked string: how does $\frac{s_n}{b_n}$ depend on $n$, for the tones with $b_n\ne0$? Up to which $n$ do the higher tones gain weight by the stroke?
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+requires:
+- atom: ana.spread.string
+  capability: read
+  reason: Know the string between two walls.
+exercises:
+- atom: ana.spread.string
+  capability: read
+- atom: ana.ode.boundary
+  capability: recognise
+cue: unnamed
+difficulty:
+- length

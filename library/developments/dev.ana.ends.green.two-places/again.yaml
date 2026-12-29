@@ -1,0 +1,26 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: What the pull must do
+  ask: A force is spread along the rope. Which quantity shows it directly?
+  say: 'The pull times the slope, $pu''$. It has to fall by exactly the force that acts on the way: $-(pu'')'' = f$. If
+    a push of size $1$ acts at one height $s$ only, $pu''$ falls by $1$ there. So the slope falls by $\frac1{p(s)}$, and
+    the rope has a kink.'
+- part: Fit from below, fit from above
+  ask: How does one build the answer to a push at one place from shapes that feel no push?
+  say: 'Take a shape $u_1$ that fits the lower end and a shape $u_2$ that fits the upper end, and glue them at the push
+    $s$: a multiple of $u_2(s)\,u_1(x)$ below it, and the same multiple of $u_1(s)\,u_2(x)$ above it. The size of the kink
+    gives the factor. For the rope it is the same for every $s$.'
+- part: What two solutions exchange
+  ask: Why did the factor not depend on the place of the push?
+  say: 'For two solutions $u$ and $v$ of $-(pu'')'' + qu = 0$ the quantity $p\,(uv'' - u''v)$ is the same at every place.
+    It is $0$ exactly if $u$ and $v$ are dependent. That is why a push at $s$ is seen at $x$ as a push at $x$ is seen at
+    $s$.'
+- part: All loads from one push
+  ask: The answers to many small pushes should add up. When do they, and how does one check it?
+  say: 'If only $u = 0$ satisfies $Lu = 0$ and both conditions, every continuous load $f$ has exactly one answer, $u(x)
+    = \int_a^bG(x, s)\,f(s)\,ds$. To check it, cut the integral at $x$ and take the slope twice. The first time what the
+    moving ends give cancels. The second time it gives the load.'
+- part: When a shape can stand by itself
+  ask: There are two free constants and two conditions. Why may there still be no solution?
+  say: 'A shape $y \ne 0$ may satisfy $Ly = 0$ and both conditions, as a turning skipping rope does. Then a continuous load
+    $f$ has an answer exactly if $\int_a^bf\,y\,dx = 0$, that is, if it does no work on $y$. And then there are infinitely
+    many answers, $u + ty$.'

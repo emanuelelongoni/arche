@@ -1,0 +1,16 @@
+id: ana.spread.false-forever
+kind: refuted-claim
+cluster: ana-spread
+status: draft
+title: Heat for every start and for all times
+gist: If the start grows too fast far away, the heat that comes in from there arrives all at once.
+body: Let $f:\mathbb R\to\mathbb R$ be continuous. Then $u(x,t)=\frac1{\sqrt{4\pi t}}\int_{\mathbb R}e^{-(x-y)^2/(4t)}f(y)\,dy$
+  is finite for all $x$ and all $t>0$.
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+requires:
+- atom: ana.pde.heat-kernel
+  capability: read
+  reason: Know the formula for bounded starts.

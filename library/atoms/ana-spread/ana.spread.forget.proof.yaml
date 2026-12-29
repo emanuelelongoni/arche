@@ -1,0 +1,50 @@
+id: ana.spread.forget.proof
+kind: proof
+cluster: ana-spread
+status: draft
+title: A wide bell hardly notices a small shift
+gist: The steepest slope of the bell falls like one over the time.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. As $\int K_t=1$ and $K_t>0$, the double integral of $K_t(x-y)|f(y)|$ is $\int|f|$, which is finite. So one may exchange the order of integration by [[ana.measure.fubini]].
+
+  *Step 2.* The slope of $K_t$ satisfies $|K_t'(x)|\le\frac1{t\sqrt{8\pi e}}$. We have $K_t'(x)=-\frac x{2t}K_t(x)$. The function $xe^{-x^2/(4t)}$ of $x\ge0$ has its largest value at $x=\sqrt{2t}$, namely $\sqrt{2t}\,e^{-1/2}$. So $|K_t'|\le\frac{\sqrt{2t}}{2t\sqrt{4\pi t}\sqrt e}=\frac1{t\sqrt{8\pi e}}$.
+
+  *Step 3.* Part (b) holds. By the mean value theorem and the second step $|K_t(x-y)-K_t(x)|\le\frac{|y|}{t\sqrt{8\pi e}}$. Multiply by $|f(y)|$ and integrate over $y$. As $u(x,t)-MK_t(x)=\int(K_t(x-y)-K_t(x))f(y)\,dy$, this is the claim. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+proves: ana.spread.forget
+requires:
+- atom: ana.spread.forget
+  capability: read
+  reason: Know the claim.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange two integrals.
+- atom: ana.pde.heat-kernel
+  capability: read
+  reason: Know the kernel.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Heat is not lost
+- id: s2
+  output: The slope of $K_t$ satisfies $|K_t'(x)|\le\frac1{t\sqrt{8\pi e}}$.
+  title: The steepest place of the bell
+- id: s3
+  output: Part (b) holds.
+  title: Shift the bell
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaSpreadHeatWave1/Forget.lean
+  declaration: Arche.Lessons.Astra.AnaSpreadHeatWave1.Forget.certificate
+  scope: Fubini conservation, sharp derivative maximum, mean value shift and integrated error, absolute peak and
+    explicit relative bound tending to zero. Continuity and integrability with finite first absolute moment suffice
+    without a separate uniform bound.

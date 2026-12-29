@@ -1,0 +1,66 @@
+id: x.ana.laplace.half.solution
+kind: solution
+cluster: ana-laplace
+status: draft
+title: A power of one over p
+gist: Integrating once divides the transform by p. So integrating one half times divides it by the root.
+body: |-
+  *The answer*
+
+  (a) $J^1f=\int_0^tf$, and $J^af$ has the transform $p^{-a}F(p)$. (b) $J^{1/2}J^{1/2}f=\int_0^tf$. (c) $\dfrac{\Gamma(a)\Gamma(b+1)}{\Gamma(a+b+1)}$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. $J^af$ is the convolution of $\frac{t^{a-1}}{\Gamma(a)}$ with $f$. The first has the transform $p^{-a}$, by [[ana.laplace.rules]] (c). By (d) there, the transform of $J^af$ is $p^{-a}F(p)$.
+
+  *Step 2.* Part (b) holds. Both sides have the transform $p^{-a-b}F(p)$ for large real $p$, and both have moderate growth. By [[ana.laplace.unique]] they are equal.
+
+  *Step 3.* Part (c) holds. The function $1$ has the transform $\frac1p$, so $J^b1$ has the transform $p^{-b-1}$ and is $\frac{t^b}{\Gamma(b+1)}$. By (b) $J^a$ sends it to $\frac{t^{a+b}}{\Gamma(a+b+1)}$. At $t=1$ this says $\frac1{\Gamma(a)}\int_0^1(1-s)^{a-1}\frac{s^b}{\Gamma(b+1)}ds=\frac1{\Gamma(a+b+1)}$. $\blacksquare$
+
+  *Remarks*
+
+  This is a further proof of [[ana.gamma.beta]] for $y>1$. For $a=b=\frac12$ part (b) is the trick in [[ana.laplace.abel]].
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+solves: x.ana.laplace.half
+requires:
+- atom: x.ana.laplace.half
+  capability: read
+  reason: Know the question.
+- atom: ana.laplace.rules
+  capability: apply
+  reason: Find the transforms.
+- atom: ana.laplace.unique
+  capability: apply
+  reason: Conclude from equal transforms.
+- atom: ana.gamma.beta
+  capability: read
+  reason: Compare with the known proofs.
+- atom: ana.laplace.abel
+  capability: read
+  reason: Compare with half an integral of times.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Divide by a power of p
+- id: s2
+  output: Part (b) holds.
+  title: The powers add up
+- id: s3
+  output: Part (c) holds.
+  title: Read off an integral
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLaplaceToAlgebra3/Half.lean
+  declaration: Arche.Lessons.Astra.AnaLaplaceToAlgebra3.Half.certificate
+  scope: All parts for complex signals. Normalized power convolution, transform on the complex right half-plane
+    by analytic continuation, composition by uniqueness, the half case, constant input and the stated Beta integral
+    by evaluating the kernel identity at one.

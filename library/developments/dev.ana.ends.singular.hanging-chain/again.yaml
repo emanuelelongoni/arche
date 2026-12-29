@@ -1,0 +1,27 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: No pull at the end
+  ask: Why is it no use to nail down the lower end of the chain?
+  say: 'There is no pull there. Give the rope a small pull $\varepsilon$ at the bottom and move the nail. Then only the
+    places very near to it follow, and for $\varepsilon \to 0$ every fixed place $x > 0$ stays where it was. So $u(0) =
+    0$ cannot be the right condition.'
+- part: Looking for two series
+  ask: 'The power series gives only one solution, up to a factor. How does one learn what the others do near $0$?'
+  say: 'Two solutions exchange a constant, $x\,(yu'' - y''u) = k$. Take for $y$ the series, which is close to $1$ near $0$.
+    Then $\frac uy$ has the slope $\frac k{x\,y^2}$, and for $k \ne 0$ it grows like a logarithm. So *that the shape stays
+    bounded* is a condition, and it leaves one shape up to a factor.'
+- part: The tones of the chain
+  ask: How do all tones and all shapes of the chain come from one function?
+  say: 'The bounded shape is $B(\lambda x)$, and at the hand it must be $0$. So the tones are the zeros $\mu_1 < \mu_2 <
+    \cdots$ of $B$. The shape of the $n$-th tone is $B(\mu_nx)$, with its still points at $\frac{\mu_1}{\mu_n}, \dots, \frac{\mu_{n
+    - 1}}{\mu_n}$. And $\sum_n\frac1{\mu_n} = 1$.'
+- part: A mild breakdown
+  ask: What makes a breakdown mild, and what does one ask the equation first?
+  say: 'It has the form $x^2u'''' + x\,b(x)\,u'' + c(x)\,u = 0$ with power series $b$ and $c$. One asks for the possible
+    starting powers $x^r$: they satisfy $r(r - 1) + b(0)\,r + c(0) = 0$. For the root with the larger real part there is
+    always a solution, $x^r$ times a series that converges wherever those of $b$ and $c$ do. The second solution may need
+    a logarithm.'
+- part: A violent breakdown
+  ask: All coefficients of a series fit the equation. Why may there still be no function?
+  say: 'Because the series may converge nowhere except at $0$. For $x^2u'''' + (3x - 1)u'' + u = 0$ one divides by $n +
+    1$ only, and $(n + 1)^2$ stands on the other side. So $a_n = n!\,a_0$. In a mild breakdown the divisor grows like $n^2$,
+    and the factors on the other side at most like $n$.'

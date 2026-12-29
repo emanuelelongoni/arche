@@ -1,0 +1,20 @@
+id: ana.spread.recover
+kind: statement
+cluster: ana-spread
+status: draft
+title: Forgotten, but not lost
+gist: Two different starts never give exactly the same temperatures, but the difference can be as small as one likes.
+body: |-
+  For bounded continuous $f:\mathbb R\to\mathbb R$ and $t>0$ let $(T_tf)(x)=\int K_t(x-y)f(y)\,dy$ with $K_t(x)=\frac1{\sqrt{4\pi t}}e^{-x^2/(4t)}$. Let $t_0>0$.
+
+  (a) If $T_{t_0}f=T_{t_0}g$ for bounded continuous $f$ and $g$, then $f=g$.
+
+  (b) For every $\varepsilon>0$ there is a bounded continuous $f$ with $\sup|f|=1$ and $\sup|T_{t_0}f|<\varepsilon$. For example $f(x)=\sin kx$ has $T_tf=e^{-k^2t}f$.
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+requires:
+- atom: ana.semigroups.heat
+  capability: read
+  reason: Know that heat over two times is heat over their sum.

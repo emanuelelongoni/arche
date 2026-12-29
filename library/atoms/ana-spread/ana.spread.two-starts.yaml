@@ -1,0 +1,47 @@
+id: ana.spread.two-starts
+kind: example
+cluster: ana-spread
+status: draft
+title: Two starts and one shock
+gist: Two different starts of a wave that breaks agree after a finite time.
+body: |-
+  We look at the entropy solutions of $u_t+\bigl(\frac{u^2}2\bigr)_x=0$ for two starts.
+
+  *The first start*
+
+  Let $f(x)=1$ for $x<\frac12$ and $f(x)=0$ for $x>\frac12$. Let $u(x,t)=1$ for $x<\frac{1+t}2$ and $u(x,t)=0$ for $x>\frac{1+t}2$. By [[ana.conservation.jump]] the jump from $1$ to $0$ has the right speed $\frac12$, and by [[ana.conservation.entropy-jump]] (b) it is allowed, since it goes downwards.
+
+  *The second start*
+
+  Let $g(x)=1$ for $x\le0$, $g(x)=1-x$ for $0\le x\le1$, and $g(x)=0$ for $x\ge1$. The solution $v$ is in [[ana.conservation.eg-after-breaking]]. For $t<1$ it is continuous, and for $t\ge1$ it is $1$ for $x<1+\frac{t-1}2$ and $0$ for $x>1+\frac{t-1}2$. Its only jump goes downwards. The inequality for entropy solutions holds before and after $t=1$ by [[ana.conservation.entropy-jump]], and the two parts fit together at $t=1$ as in the example, by a cut-off in time.
+
+  *They become equal*
+
+  We have $1+\frac{t-1}2=\frac{1+t}2$. So $u(x,t)=v(x,t)$ for all $t\ge1$ and all $x$ outside of the jump. For $t<1$ they are different. By [[ana.conservation.kruzhkov]] each start has only one entropy solution, up to a set of measure $0$ in space and time. The two functions above agree at each time $t\ge1$ everywhere outside of the jump. So nobody who sees this common picture at the time $1$ or later can tell which of the two starts it had.
+
+  *Where it goes*
+
+  The value that starts at $y$ travels on a straight line with its own speed, until the line runs into the jump. In the second solution all values strictly between $0$ and $1$ have arrived at the jump at the time $1$. No line comes out of it.
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+requires:
+- atom: ana.conservation.eg-after-breaking
+  capability: apply
+  reason: Take over the second solution.
+- atom: ana.conservation.jump
+  capability: apply
+  reason: Find the speed of the jump.
+- atom: ana.conservation.entropy-jump
+  capability: apply
+  reason: See that a jump downwards is allowed.
+- atom: ana.conservation.kruzhkov
+  capability: read
+  reason: Know that there is only one entropy solution.
+lean:
+  path: lean/Arche/Lessons/Astra/AnaSpreadHeatWave4/Shock.lean
+  declaration: Arche.Lessons.Astra.AnaSpreadHeatWave4.Shock.certificate
+  scope: Both explicit entropy solutions and space-time almost everywhere uniqueness. Includes initial traces, continuity
+    before breaking, distinct profiles before time one, agreement off the jump thereafter, speed and characteristic
+    paths. Chooses zero on the jumps and removes the collision point by a space-time cutoff.

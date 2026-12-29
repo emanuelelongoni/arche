@@ -1,0 +1,18 @@
+id: ana.spread.segment
+kind: statement
+cluster: ana-spread
+status: draft
+title: The capacity of a segment
+gist: Charge on a segment gathers near the ends as the shadow of a circle, and the capacity is a quarter of the length.
+body: |-
+  The logarithmic capacity of $[-1,1]\subset\mathbb R^2$ is $\frac12$. The equilibrium measure is the image of the uniform probability measure on the unit circle under $(x_1,x_2)\mapsto(x_1,0)$. It has the density $\dfrac1{\pi\sqrt{1-x^2}}$ on $(-1,1)$.
+
+  So a segment of the length $\ell$ has the capacity $\frac\ell4$.
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+requires:
+- atom: ana.potential.capacity
+  capability: read
+  reason: Know capacity and equilibrium measure.

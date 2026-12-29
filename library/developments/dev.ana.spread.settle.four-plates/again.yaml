@@ -1,0 +1,32 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Heat at rest
+  ask: How does symmetry give the temperature in the middle of the plate, and what must one know for it?
+  say: 'Turn the plate by a quarter three times, and add the four temperatures. The sum is $100$ degrees on the border.
+    If the border decides what happens inside, it is $100$ everywhere. The four middles are equal, so each has $25$ degrees.
+    The *if* is what has to be proved.'
+- part: Each point is an average
+  ask: What does rest mean for a single point of the plate?
+  say: 'Its temperature is the average over each circle around it that lies in the plate with all its inside. For the average
+    changes with the radius only by what is produced inside the circle, and $\Delta u = 0$. In the other direction, a continuous
+    function with all these averages is harmonic.'
+- part: The border decides
+  ask: Why are two states of rest equal if they agree on the border?
+  say: 'Their difference is harmonic, and it is $0$ on the border. In a bounded plate a harmonic function that is continuous
+    up to the border takes its largest value on the border, for no average is larger than all the values in it. So the difference
+    is at most $0$, and the same holds for its negative.'
+- part: How the start is lost
+  ask: How does one see that the start is forgotten without solving the equation?
+  say: 'Put a known solution above the difference from the state of rest $h$. If the plate lies in a disc of radius $R$
+    around $0$, the function $e^{-t/R^2}\cos\frac xR$ is positive on it and falls exponentially. By the maximum principle
+    for heat a multiple of it stays above $|u - h|$. This needs a border that is kept at the temperatures of $h$.'
+- part: When the border is too far away
+  ask: What can go wrong if the plate is not bounded, and what still holds on the whole plane?
+  say: 'On the strip $0 < y < \pi$ both $0$ and $e^x\sin y$ are harmonic and $0$ on the border. On the whole plane a harmonic
+    function that is bounded from below is constant. For two very large discs around two points hardly differ, and so the
+    averages over them agree in the limit.'
+- part: A needle that nobody notices
+  ask: Why can one not prescribe the temperature at a single point in the middle of a disc?
+  say: 'Let the rim of the disc of radius $1$ be at $0$ and the point at $1$. The tent $\varepsilon\ln\frac1{|x|}$ is harmonic
+    outside of the point, $0$ on the rim, and higher than $1$ near the point. So it lies above every state of rest, for
+    each $\varepsilon > 0$. At a fixed place it becomes as low as one likes. So the plate would be at most at $0$ everywhere
+    else, and there is no such state of rest.'

@@ -1,0 +1,30 @@
+id: ana.laplace.rules
+kind: statement
+cluster: ana-laplace
+status: draft
+title: The rules of the Laplace transform
+gist: A derivative in time becomes a multiplication by the rate, and a sum over the past becomes a product.
+body: |-
+  Let $a\ge0$. We say that $f:(0,\infty)\to\mathbb C$ has *moderate growth with the exponent $a$* if $f$ is continuous, $\int_0^1|f|<\infty$, and there is a $C$ with $|f(t)|\le Ce^{at}$ for $t\ge1$. Its *Laplace transform* is
+  $$F(p)=(\mathcal Lf)(p)=\int_0^\infty e^{-pt}f(t)\,dt\qquad(\operatorname{Re}p>a).$$
+
+  Let $f$ and $g$ have moderate growth with the exponent $a$, and let $F$ and $G$ be their transforms.
+
+  (a) The integral converges absolutely. $F$ is holomorphic for $\operatorname{Re}p>a$, and $-F'$ is the transform of $t\,f(t)$. For real $p\to\infty$ we have $F(p)\to0$.
+
+  (b) Let $f$ also have a continuous derivative on $(0,\infty)$ with moderate growth with the exponent $a$, and let $f(t)\to f(0)$ for $t\to0$. Then
+  $$(\mathcal Lf')(p)=p\,F(p)-f(0).$$
+
+  (c) For $b\in\mathbb C$ the transform of $e^{bt}f(t)$ is $F(p-b)$, for $\operatorname{Re}p>a+|b|$. For $s>0$ the transform of $t^{s-1}$ is $\dfrac{\Gamma(s)}{p^s}$, for real $p>0$.
+
+  (d) The *convolution*
+  $$(f*g)(t)=\int_0^tf(t-s)\,g(s)\,ds\qquad(t>0)$$
+  has moderate growth with every exponent $b>a$, and $\mathcal L(f*g)=F\cdot G$ for $\operatorname{Re}p>a$.
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+requires:
+- atom: ana.gamma.integral
+  capability: read
+  reason: Know the Gamma function.

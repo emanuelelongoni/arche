@@ -1,0 +1,53 @@
+/* Curves of the plates on differential equations. Shared by ana-ends, ana-spread and ana-laplace. */
+.art :is(.pl-a, .pl-b, .pl-pale, .pl-dots, .pl-force) {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.art .pl-a {
+  stroke: var(--canopy);
+  stroke-width: 3.5;
+}
+.art .pl-b {
+  stroke: var(--other);
+  stroke-width: 3.5;
+}
+.art .pl-pale {
+  stroke: var(--moss);
+  stroke-width: 2.5;
+}
+.art .pl-dots {
+  stroke: var(--ink-3);
+  stroke-width: 2;
+  stroke-dasharray: 1 7;
+}
+.art .pl-force {
+  stroke: var(--other);
+  stroke-width: 4;
+}
+.art .pl-area {
+  fill: color-mix(in srgb, var(--moss) 32%, transparent);
+}
+.art .pl-fill-b {
+  fill: var(--other);
+}
+.art .pl-faint {
+  fill: color-mix(in srgb, var(--ink-4) 34%, transparent);
+}
+.art [data-end] {
+  text-anchor: end;
+}
+.page .plate .pl-pull {
+  margin: 10px 0 14px;
+}
+.pl-pull span {
+  flex: none;
+  min-width: 7.2em;
+}
+.plate--none .choose {
+  margin-bottom: 0;
+}
+/* On a phone the line to pull stands below the words. It must not jump while it is pulled. */
+.page .plate .duo:has(+ .pl-pull) .duo__say {
+  min-height: var(--say);
+}

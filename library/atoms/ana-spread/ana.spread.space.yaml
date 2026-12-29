@@ -1,0 +1,28 @@
+id: ana.spread.space
+kind: statement
+cluster: ana-spread
+status: draft
+title: A sound in space
+gist: In space the start is felt at one moment only. In the plane and on a line it goes on being felt.
+body: |-
+  (Poisson, Kirchhoff) Let $c>0$. For a continuous $h:\mathbb R^3\to\mathbb R$ and $r\ge0$ let $m_h(x,r)$ be the mean of $h$ over the sphere with the centre $x$ and the radius $r$, and $m_h(x,0)=h(x)$.
+
+  (a) Let $f:\mathbb R^3\to\mathbb R$ have continuous partial derivatives up to the third order and $g:\mathbb R^3\to\mathbb R$ up to the second. There is exactly one function $u$ on $\mathbb R^3\times[0,\infty)$ with continuous partial derivatives up to the second order, $u_{tt}=c^2\Delta u$, $u(x,0)=f(x)$ and $u_t(x,0)=g(x)$. It is
+  $$u(x,t)=\frac{\partial}{\partial t}\bigl(t\,m_f(x,ct)\bigr)+t\,m_g(x,ct).$$
+
+  (b) If $f$ and $g$ are $0$ outside of the ball with the centre $0$ and the radius $\varrho$, then $u(x,t)=0$ for $ct<|x|-\varrho$ and also for $ct>|x|+\varrho$.
+
+  (c) Let $f=0$, and let $g(x)=\gamma(x_1,x_2)$ not depend on $x_3$. Then
+  $$u(x,t)=\frac1{2\pi c}\int_{|y|<ct}\frac{\gamma(x_1+y_1,x_2+y_2)}{\sqrt{c^2t^2-|y|^2}}\,dy,$$
+  an integral over a disc in the plane. If $\gamma\ge0$ is $0$ outside of a disc with the centre $0$ and the radius $\varrho$, and $\gamma\ne0$, then $u(x,t)>0$ for *all* $t$ with $ct>\sqrt{x_1^2+x_2^2}+\varrho$. The function $u$ does not depend on $x_3$ and solves $u_{tt}=c^2(u_{x_1x_1}+u_{x_2x_2})$ in the plane.
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+requires:
+- atom: ana.pde.wave
+  capability: read
+  reason: Compare with the line.
+- atom: ana.pde.mean-value
+  capability: read
+  reason: Know means over spheres.

@@ -1,0 +1,65 @@
+id: ana.laplace.unique.proof
+kind: proof
+cluster: ana-laplace
+status: draft
+title: All time in a unit interval
+gist: Measure the time by the value of a coin that shrinks. Then the transforms are moments.
+body: |-
+  *The idea*
+
+  Put $x=e^{-ht}$. All times $t\ge0$ become the points $x$ of $(0,1]$, and $e^{-nht}$ becomes the power $x^n$. So the values of $F$ are the moments of a function on $[0,1]$. A continuous function is determined by its moments. As $f$ may be wild near $0$ and near $\infty$, first integrate it once.
+
+  *The argument*
+
+  *Step 1.* The function $g(t)=\int_0^te^{-qs}f(s)\,ds$ is continuous on $[0,\infty)$ with $g(0)=0$ and has the limit $F(q)$ for $t\to\infty$. This holds because $e^{-qs}f(s)$ is integrable, as $q>a$.
+
+  *Step 2.* We have $\int_0^\infty e^{-nht}g(t)\,dt=0$ for $n=1,2,3,\ldots$ On $(0,\infty)$ we have $g'(t)=e^{-qt}f(t)$. Since $g$ is bounded and $g(0)=0$, an integration by parts gives
+  $$0=F(q+nh)=\int_0^\infty e^{-nht}g'(t)\,dt=nh\int_0^\infty e^{-nht}g(t)\,dt.$$
+
+  *Step 3.* The function $f$ is $0$. For $0<x\le1$ let $G(x)=g\bigl(\frac1h\ln\frac1x\bigr)$, and $G(0)=F(q)$. By the first step $G$ is continuous on $[0,1]$. Put $x=e^{-ht}$, so $dt=-\frac{dx}{hx}$. The second step says $\int_0^1x^{n-1}G(x)\,dx=0$ for all $n\ge1$. By [[ana.integral.moments]], for the real and the imaginary part, $G=0$. So $g=0$, and $f(t)=e^{qt}g'(t)=0$.
+
+  *Step 4.* Finitely many points $p_1,\ldots,p_m>a$ are not enough. The functions $1,e^{-t},\ldots,e^{-mt}$ are linearly independent, and the map $f\mapsto(F(p_1),\ldots,F(p_m))$ from the $m+1$ dimensions that they span to $\mathbb C^m$ is linear. So it sends some $f\ne0$ to $0$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+proves: ana.laplace.unique
+requires:
+- atom: ana.laplace.unique
+  capability: read
+  reason: Know the claim.
+- atom: ana.laplace.rules
+  capability: read
+  reason: Know that the integrals converge.
+- atom: ana.integral.moments
+  capability: apply
+  reason: Conclude that the function is zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $g(t)=\int_0^te^{-qs}f(s)\,ds$ is continuous on $[0,\infty)$ with $g(0)=0$ and has the limit
+    $F(q)$ for $t\to\infty$.
+  title: Integrate once
+- id: s2
+  output: We have $\int_0^\infty e^{-nht}g(t)\,dt=0$ for $n=1,2,3,\ldots$ On $(0,\infty)$ we have $g'(t)=e^{-qt}f(t)$.
+  title: By parts
+- id: s3
+  output: The function $f$ is $0$.
+  title: Moments
+- id: s4
+  output: Finitely many points $p_1,\ldots,p_m>a$ are not enough.
+  title: Finitely many points
+hypotheses:
+- hypothesis: there are infinitely many points $q+nh$
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLaplaceToAlgebra1/Unique.lean
+  declaration: Arche.Lessons.Astra.AnaLaplaceToAlgebra1.Unique.certificate
+  scope: Complex signals of moderate growth on positive time. Uses the weighted primitive, integration by parts,
+    exponential substitution and real and imaginary moments. Includes equality of two signals and failure at any
+    finite list by dimension.

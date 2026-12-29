@@ -1,0 +1,31 @@
+id: x.ana.laplace.half
+kind: problem
+cluster: ana-laplace
+status: draft
+title: Half an integral
+gist: Integrate one half times, twice, and find the Beta integral on the way.
+body: |-
+  For $a>0$ and a function $f$ of moderate growth on $(0,\infty)$ let
+  $$(J^af)(t)=\frac1{\Gamma(a)}\int_0^t(t-s)^{a-1}f(s)\,ds.$$
+
+  (a) What is $J^1f$? Which transform has $J^af$, if $f$ has the transform $F$?
+
+  (b) Show that $J^aJ^bf=J^{a+b}f$ for $a,b>0$. What is $J^{1/2}J^{1/2}f$?
+
+  (c) Take $f=1$ and find $\int_0^1x^{b}(1-x)^{a-1}dx$ for $a,b>0$ from (b), without calculating an integral.
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+requires:
+- atom: ana.laplace.rules
+  capability: read
+  reason: Know the transform of a power and of a convolution.
+exercises:
+- atom: ana.laplace.rules
+  capability: apply
+- atom: ana.laplace.unique
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

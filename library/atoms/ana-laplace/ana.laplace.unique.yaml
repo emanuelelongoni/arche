@@ -1,0 +1,20 @@
+id: ana.laplace.unique
+kind: statement
+cluster: ana-laplace
+status: draft
+title: Prices at the rates one, two, three and so on are enough
+gist: Two functions with the same Laplace transform at equally spaced points without end are equal.
+body: |-
+  (Lerch) Let $f$ have moderate growth with the exponent $a$, as in [[ana.laplace.rules]], and let $F$ be its Laplace transform. Let $q>a$ and $h>0$ be real. If
+  $$F(q+h)=F(q+2h)=F(q+3h)=\cdots=0,$$
+  then $f=0$.
+
+  So if two functions of moderate growth have the same transform at the points $q+h,q+2h,q+3h,\ldots$, they are equal. Finitely many points are never enough.
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+requires:
+- atom: ana.laplace.rules
+  capability: read
+  reason: Know the transform.

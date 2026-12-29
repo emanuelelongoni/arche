@@ -1,0 +1,53 @@
+id: ana.spread.segment.proof
+kind: proof
+cluster: ana-spread
+status: draft
+title: The shadow of a circle
+gist: The potential of the shadow is constant on the segment, and this is enough.
+body: |-
+  *The argument*
+
+  Let $\mu$ be the image measure, so that $\int F\,d\mu=\frac1{2\pi}\int_0^{2\pi}F(\cos\theta)\,d\theta$.
+
+  *Step 1.* We have $\int_0^{2\pi}\ln\bigl|2\sin\frac\theta2\bigr|\,d\theta=0$. The function $\ell(\theta)=\ln\bigl|2\sin\frac\theta2\bigr|$ has the period $2\pi$, and the integral $J$ over a period is finite, since the logarithm is integrable near $0$. From $2\sin\theta=2\sin\frac\theta2\cdot2\cos\frac\theta2$ we get $\ell(2\theta)=\ell(\theta)+\ell(\theta+\pi)$. The integrals over a period are $J$ on the left and $J+J$ on the right. So $J=0$.
+
+  *Step 2.* For $x\in[-1,1]$ we have $\int\ln\frac1{|x-y|}\,d\mu(y)=\ln2$. Let $x=\cos\alpha$. Then $\cos\alpha-\cos\theta=2\sin\frac{\theta-\alpha}2\sin\frac{\theta+\alpha}2$, so $\ln|\cos\alpha-\cos\theta|=\ell(\theta-\alpha)+\ell(\theta+\alpha)-\ln2$. By the first step the mean over $\theta$ is $-\ln2$.
+
+  *Step 3.* The claim holds. By the second step $I(\mu)=\ln2$, and $I(\mu,\nu)=\ln2$ for every probability measure $\nu$ on $[-1,1]$. If $I(\nu)$ is finite, [[ana.potential.energy]] gives $2\ln2\le\ln2+I(\nu)$. So $I(\nu)\ge\ln2$. So the least energy is $\ln2$, the capacity is $e^{-\ln2}=\frac12$, and $\mu$ is the equilibrium measure. The substitution $y=\cos\theta$ on $(0,\pi)$ gives the density. By [[ana.potential.capacity]] (b) a segment of the length $\ell=2r$ has the capacity $\frac r2=\frac\ell4$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/heat-wave.yaml
+  original: true
+references: []
+proves: ana.spread.segment
+requires:
+- atom: ana.spread.segment
+  capability: read
+  reason: Know the claim.
+- atom: ana.potential.energy
+  capability: apply
+  reason: Compare two energies.
+- atom: ana.potential.capacity
+  capability: apply
+  reason: Change the length.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\int_0^{2\pi}\ln\bigl|2\sin\frac\theta2\bigr|\,d\theta=0$.
+  title: A mean that is zero
+- id: s2
+  output: For $x\in[-1,1]$ we have $\int\ln\frac1{|x-y|}\,d\mu(y)=\ln2$.
+  title: A constant potential
+  after:
+  - s1
+- id: s3
+  output: The claim holds.
+  title: The least energy
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Astra/AnaSpreadHeatWave1/Segment.lean
+  declaration: Arche.Lessons.Astra.AnaSpreadHeatWave1.Segment.certificate
+  scope: Capacity and unique equilibrium by the periodic logarithm and mixed energy, density tested on all bounded
+    measurable tests of magnitude at most one, length law for all planar segments.

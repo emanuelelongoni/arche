@@ -1,0 +1,55 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: pluck
+  title: Where was it plucked?
+  question: |-
+    Somebody plucks a string and records the sound. You get only the recording. Can you find out where the string was plucked?
+
+    1. In our equation, a string that is plucked at $a$ to the height $1$ has the share $b_n = \frac{2\sin(n\pi a)}{a(1 - a)\,n^2\pi^2}$ in its $n$-th tone. Which places $a$ can one tell apart if one knows the size of all shares, up to a common factor? Prove your answer.
+    2. A microphone does not hear the shares $b_n$ themselves. Think of what lies between the string and the recording, and write down how you expect it to change the $n$-th tone. Find a way to compare two recordings of the same string such that most of this cancels.
+    3. Try it. Record a string that you pluck at several places, measure the strength of the first ten tones with a program that shows a spectrum, and guess the places from the numbers. Let somebody else pluck, so that you do not know the answer.
+    4. The high tones die away faster than the low ones. Add a term to the equation of the string that does this. What does your term do to a corner?
+  good:
+    - "The first part says exactly which places cannot be told apart, and why no others."
+    - "The recordings are compared with a prediction that was written down before."
+    - "Errors are given with the results, and cases that did not work are shown too."
+    - "It is said why the new term is there, and what else it changes."
+  note: |-
+    The shares of a pluck at $a$ and of one at $1 - a$ differ only in their signs: $\sin(n\pi(1 - a)) = (-1)^{n + 1}\sin(n\pi a)$.
+  why: |-
+    *Analysis and an experiment.* The start is still there in the sound. The question is how much of it survives the way to the ear.
+- id: sharpen
+  title: Make a blurred picture sharp
+  question: |-
+    A camera out of focus does to a picture nearly what heat does to a temperature. So one should be able to run it backwards. How far does one get?
+
+    1. Work with one line of the picture, a list of $N$ numbers on a ring. Write a program that lets heat flow for the time $t$ by multiplying each wave by its factor. Then write the program that goes back. Test it on a line with a few sharp steps.
+    2. Now round the blurred numbers to three digits before you go back. Try several $t$. What do you see, and at which waves does it begin? Predict from the size of the rounding and from $t$ which waves can still be saved.
+    3. Find a rule that saves what can be saved: which waves should be multiplied by how much? Compare at least two rules, on the same data.
+    4. Suppose that you know something about the true picture, for instance that it is never negative, or that it has only few steps. Can you use this to get further back? Try it, and say what you have proved and what you have only seen.
+  good:
+    - "The program is tested on a case whose answer is known."
+    - "The limit in the second part is predicted by a formula, and then compared with the experiment."
+    - "The rules are judged by a number that was chosen before, and not only by looking."
+    - "The last part says honestly what the additional knowledge costs if it is wrong."
+  note: |-
+    With an error of the size $\delta$ in each share, the share of the wave $\sin kx$ comes back with an error of the size $\delta e^{k^2t}$. It is at most $1$ exactly for $k^2 \le \frac1t\ln\frac1\delta$.
+  why: |-
+    *Exact and useless.* A theorem says that nothing is lost. The rounding of the third digit shows what this is worth.
+- id: walkers
+  title: Temperatures by lot
+  question: |-
+    In a plate at rest each value is the average of the values around it. A walker who goes about at random and reads the temperature at the border should therefore bring back the right temperature on average.
+
+    1. Take a square grid with border points and inner points. A walker starts at an inner point and goes to one of the four neighbours, each with the chance $\frac14$, until they reach the border. Show that they reach it with the chance $1$, and that the mean of the border values they find is the solution for the plate made of points.
+    2. Write a program that does this for a square with one side at $100$ and three at $0$. How many walkers does one need for an error of about $1$ degree in the middle? Predict the number first.
+    3. Now take a plate for which you do not know the answer, for example one in the shape of an L, or one with a hole. Compare the walkers with another method, such as repeated averaging. When are the walkers better?
+    4. Put a needle, one single point at $100$, into the middle of a square with $0$ on the border. How does the temperature at a fixed place change when the grid becomes finer and finer? Compare your numbers with what the logarithm predicts.
+  good:
+    - "The proof in the first part says where it uses that there are only finitely many points."
+    - "The number of walkers is predicted with a variance."
+    - "The two methods are compared by the work they cost for the same error."
+    - "In the last part several grids are used, and the numbers are drawn against a quantity in which the prediction is a straight line."
+  note: |-
+    From the centre of a square grid the walker reaches each of the four sides with the chance $\frac14$. So a single walker pays $100$ with the chance $\frac14$ and $0$ otherwise, and the variance is $1875$.
+  why: |-
+    *Heat and chance.* Two subjects that look as if they had nothing to do with each other solve the same equations.

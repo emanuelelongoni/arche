@@ -1,0 +1,52 @@
+id: x.ana.laplace.echo.solution
+kind: solution
+cluster: ana-laplace
+status: draft
+title: An echo against the echo
+gist: The inverse is a series of further echoes with changing signs.
+body: |-
+  *The answer*
+
+  (a) $u_n=v_n-c\,v_{n-d}+c^2v_{n-2d}-\cdots$, where the sum ends when the index becomes negative. (b) Exactly for $c<1$, and then the error is less than $\frac\varepsilon{1-c}$. This bound cannot be improved.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The room is the multiplication by $1+cz^d$, by [[ana.laplace.machine]]. Its inverse is $1-cz^d+c^2z^{2d}-\cdots$
+
+  *Step 2.* For $c<1$ the error is bounded. The rule in (a) is linear, so the errors $e_n$ of $v$ produce the error $e_n-c\,e_{n-d}+c^2e_{n-2d}-\cdots$ It has the size at most $\varepsilon(1+c+c^2+\cdots+c^m)$ with $m=\lfloor\frac nd\rfloor$, which is less than $\frac\varepsilon{1-c}$.
+
+  *Step 3.* The bound is the best one, and for $c\ge1$ there is none. Let $e_{jd}=(-1)^j\varepsilon$ and $e_n=0$ for all other $n$. At $n=md$ the error is $(-1)^m\varepsilon(1+c+\cdots+c^m)$. For $c<1$ it comes as close to $\frac\varepsilon{1-c}$ as one likes. For $c\ge1$ it is at least $(m+1)\varepsilon$ in size. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+solves: x.ana.laplace.echo
+requires:
+- atom: x.ana.laplace.echo
+  capability: read
+  reason: Know the question.
+- atom: ana.laplace.machine
+  capability: apply
+  reason: Write the room as a power series and invert it.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Invert the series
+- id: s2
+  output: For $c<1$ the error is bounded.
+  title: A weak echo
+- id: s3
+  output: The bound is the best one, and for $c\ge1$ there is none.
+  title: Errors that work together
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Astra/AnaLaplaceToAlgebra3/Echo.lean
+  declaration: Arche.Lessons.Astra.AnaLaplaceToAlgebra3.Echo.certificate
+  scope: Exact inverse by cancellation for arbitrary positive delay. For every positive tolerance, the boundedness
+    criterion, strict upper bound and a single alternating error attaining the limit or forcing unbounded growth.

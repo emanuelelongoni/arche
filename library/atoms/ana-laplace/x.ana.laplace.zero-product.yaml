@@ -1,0 +1,28 @@
+id: x.ana.laplace.zero-product
+kind: problem
+cluster: ana-laplace
+status: draft
+title: Can a sum over the past vanish?
+gist: On time that has a beginning, a convolution of two functions is zero only if one of them is zero.
+body: |-
+  (a) Let $f$ and $g$ have moderate growth on $(0,\infty)$ and $f*g=0$. Show that $f=0$ or $g=0$.
+
+  (b) On a circle there is no beginning. For continuous functions $f,g$ with the period $2\pi$ let $(f\star g)(t)=\int_0^{2\pi}f(t-s)g(s)\,ds$. Find $f\ne0$ and $g\ne0$ with $f\star g=0$.
+source:
+  path: docs/proposals/levels/designs/to-algebra.yaml
+  original: true
+references: []
+requires:
+- atom: ana.laplace.rules
+  capability: read
+  reason: Know the transform of a convolution.
+exercises:
+- atom: ana.laplace.rules
+  capability: apply
+- atom: ana.laplace.unique
+  capability: apply
+- atom: ana.complex.identity
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -175,11 +175,11 @@ const Ref = {};
         .filter((x) => x[0] === t)
         .map(([, h, l]) => ({
           h,
-          themes: l.filter((f) => size.get(f)).map((f) => ({ f, text: D.families[f][0], n: size.get(f) })),
+          themes: l.map((f) => ({ f, text: D.families[f][0], n: size.get(f) ?? 0 })),
           chapters: [],
         })),
       filed = new Set(parts.flatMap((p) => p.themes.map((x) => x.f)));
-    const rest = D.families.flatMap((x, f) => (x[1] === t && size.get(f) && !filed.has(f) ? [{ f, text: x[0], n: size.get(f) }] : []));
+    const rest = D.families.flatMap((x, f) => (x[1] === t && !filed.has(f) ? [{ f, text: x[0], n: size.get(f) ?? 0 }] : []));
     // A chapter stands where most of what it tells is filed.
     const vote = D.inquiries.map(() => new Map());
     E.forEach((e) => {

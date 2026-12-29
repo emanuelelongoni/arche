@@ -318,7 +318,7 @@ export function mountWay(root) {
     });
   }
   function warning(o) {
-    const gaps = o.order.filter((i) => R[i].missing);
+    const gaps = o.order.filter((i) => R[i].missing && !has(i));
     if (!gaps.length) return "";
     return `<details class="missing"><summary>Some prerequisites are missing from the library.</summary>
       <p>The path to these texts may have gaps.</p><ul>${gaps.map((i) => `<li><a href="${readHref(i)}">${R[i].h}</a></li>`).join("")}</ul></details>`;
@@ -412,7 +412,7 @@ export function mountWay(root) {
         return `<li class="${l.state}"><h3>${dot(l.id)}<a href="#to-${l.id}">${l.h}</a></h3><span class="meter"><i style="width:${(100 * done) / Math.max(1, l.order.length)}%;background:${css(ink(l.id))}"></i></span><p>${says[l.state](l)}</p><p>${l.state === "rest" ? `<button type="button" class="link" data-wake="${l.id}">Go on with it</button>` : l.state === "open" && p.lanes.length > 1 ? `<button type="button" class="link" data-rest="${l.id}">Let it rest</button>` : ""}${S.one && l.state === "open" && l !== p.run[0] ? `<button type="button" class="link" data-first="${l.id}">Put it first</button>` : ""}<button type="button" class="link" data-drop="${l.id}">${l.state === "reached" ? "Put it away" : "Leave it"}</button></p></li>`;
       })
       .join("");
-    main.innerHTML = `<section class="journey several"><div class="cols"><aside><header><h1>Your journeys</h1><div class="bar" role="img" aria-label="${d} of ${total.size} steps done"><span><i style="width:${(100 * d) / Math.max(1, total.size)}%"></i></span>${total.size ? `${d} of ${total.size} done` : "Nothing is under way"}${p.order.length ? `, ${hours(p.order)} left` : ""}</div></header>${turn(p)}</aside><div class="view">${
+    main.innerHTML = `<section class="journey several"><div class="cols"><aside><header><h1>Your journeys</h1><div class="bar" role="img" aria-label="${d} of ${total.size} steps done"><span><i style="width:${(100 * d) / Math.max(1, total.size)}%"></i></span>${total.size ? `${d} of ${total.size} done` : "Nothing is under way"}${p.order.length ? `, ${hours(p.order)} left` : ""}</div></header>${turn(p)}${warning(p)}</aside><div class="view">${
       p.order.length
         ? `<div class="shape">${
             p.run.length > 1

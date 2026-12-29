@@ -57,7 +57,7 @@ export async function reference(host, route, signal, browse, toggle, planning) {
     `<div class="fields">${Ref.contents(D, t)
       .map(
         (p) =>
-          `<section><h3>${esc(p.h)}</h3><ul>${p.themes.map((x) => `<li><a href="${theme(x.f)}">${esc(x.text)}</a> <span>${x.n}</span></li>`).join("")}</ul>${p.chapters.length ? `<p class="quiet">Inquiries</p><ul class="related">${p.chapters.map((q) => `<li>${inquiry(q)}</li>`).join("")}</ul>` : ""}</section>`,
+          `<section><h3>${esc(p.h)}</h3><ul>${p.themes.map((x) => `<li><a href="${x.n ? theme(x.f) : "/family/" + D.families[x.f][2]}">${esc(x.text)}</a>${x.n ? ` <span>${x.n}</span>` : ""}</li>`).join("")}</ul>${p.chapters.length ? `<p class="quiet">Inquiries</p><ul class="related">${p.chapters.map((q) => `<li>${inquiry(q)}</li>`).join("")}</ul>` : ""}</section>`,
       )
       .join("")}</div>`;
   /** What stands at the head of each page of the reference: how it is ordered, and of what. */
@@ -140,7 +140,7 @@ export async function reference(host, route, signal, browse, toggle, planning) {
       seq = C.flatMap((p) => p.themes),
       k = seq.findIndex((x) => x.f === f),
       P = C.find((p) => p.themes.some((x) => x.f === f));
-    main.innerHTML = `<article class="read"><p class="crumbs"><a href="#themes-all">Reference</a>${t < 0 ? "" : ` / <a href="#themes-${D.subjects[t].id}">${esc(D.subjects[t].title)}</a>${P ? ` / ${esc(P.h)}` : ""}`}</p><h1>${esc(name)}</h1><p class="quiet">${n(l.length, "entry").replace("entrys", "entries")}${t < 0 ? "" : ", each after those of this theme that it needs"}</p><ul class="entries">${l
+    main.innerHTML = `<article class="read"><p class="crumbs"><a href="#themes-all">Reference</a>${t < 0 ? "" : ` / <a href="#themes-${D.subjects[t].id}">${esc(D.subjects[t].title)}</a>${P ? ` / ${esc(P.h)}` : ""}`}</p><h1>${esc(name)}</h1><p class="quiet">${l.length ? n(l.length, "entry").replace("entrys", "entries") + (t < 0 ? "" : ", each after those of this theme that it needs") : ""}${t < 0 ? "" : ` <a href="/family/${c}">All texts in this family</a>`}</p><ul class="entries">${l
       .map((i) => {
         const e = D.entries[i];
         return `<li>${entry(i, e[1])}${e[2] === "statement" ? "" : `<span>${KINDS[e[2]]}</span>`}</li>`;

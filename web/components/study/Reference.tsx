@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { SearchJourney } from "../../app/way/resume";
 import { planningRoute, referenceRoute, type Place } from "../../lib/search/kinds";
 import { courseFor } from "../../lib/subjectKeys";
@@ -16,14 +16,16 @@ function indexAt(hash: string) {
 
 /** One copy of the index and its progress controls, in the two search
  * contexts and on the Reference page itself. */
-export function useReference({ route, browse, standalone = false }: {
+export function useReference({ route, browse, standalone = false, fallback }: {
   route?: string;
   browse?: (route: string) => void;
   standalone?: boolean;
+  fallback?: ReactNode;
 } = {}) {
   const [index, setIndex] = useState("reference");
   const [journey, update] = useState<SearchJourney>();
   const [notice, tell] = useState("");
+  const [ready, setReady] = useState(false);
   const [unavailable, failedReference] = useState(false);
   const host = useRef<HTMLDivElement>(null);
   const added = useRef(new Set<string>());
@@ -95,6 +97,7 @@ export function useReference({ route, browse, standalone = false }: {
       const { reference } = await import("../../app/way/reference.js");
       const sync = await reference(node, at, signal, move, toggle, planning);
       if (signal.aborted) return;
+      if (sync && standalone) setReady(true);
       refresh.current = sync;
       sync?.(currentJourney.current?.included ?? new Set(), added.current);
       if (jump.current) {
@@ -110,17 +113,19 @@ export function useReference({ route, browse, standalone = false }: {
       }
     })().catch(() => { if (!signal.aborted) failedReference(true); });
     return () => { controller.abort(); refresh.current = undefined; };
-  }, [at, move, planning, toggle]);
+  }, [at, move, planning, standalone, toggle]);
+  // On /library the server index remains usable if the catalogue cannot load.
+  // Remove it once the interactive index has attached its shadow root.
   const reference = (
     <div ref={host} className="search__reference" tabIndex={-1}>
-      {unavailable ? <p>Reference is unavailable. <a href="/find">Search the library</a></p> : "Loading Reference…"}
+      {standalone ? (ready ? null : fallback) : unavailable ? <p>Reference is unavailable. <a href="/find">Search the library</a></p> : "Loading Reference…"}
     </div>
   );
   return { reference, host, backTo, journey, added, toggle, planning, notice, tell, unavailable };
 }
 
-export function LibraryReference() {
-  const { reference, notice } = useReference({ standalone: true });
+export function LibraryReference({ children }: { children: ReactNode }) {
+  const { reference, notice } = useReference({ standalone: true, fallback: children });
   return (
     <>
       <p className="sr" role="status">{notice}</p>

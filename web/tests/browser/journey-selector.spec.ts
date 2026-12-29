@@ -154,3 +154,54 @@ test("planner results for a text, inquiry chapter and theorem preview the same p
     await expect(selector(page)).toBeVisible();
   }
 });
+
+for (const mode of ["no JavaScript", "a failed catalogue request"]) {
+  test(`Reference still links to the families with ${mode}`, async ({ browser, baseURL }) => {
+    const page = await browser.newPage({ baseURL, javaScriptEnabled: mode !== "no JavaScript", serviceWorkers: "block" });
+    try {
+      if (mode !== "no JavaScript") await page.route("**/way-data.json*", (r) => r.abort());
+      await page.goto("/library#ana");
+      await expect(page.locator("main h1")).toHaveText("Reference");
+      await expect(page.locator("main .draft")).toBeVisible();
+      await expect(page.locator('a[href^="/family/chem-"]')).toHaveCount(0);
+      await page.locator("#ana summary").click();
+      const link = page.locator('#ana a[href^="/family/ana-"]').first();
+      const href = await link.getAttribute("href");
+      await link.click();
+      await expect(page).toHaveURL(href!);
+      await expect(page.locator('main a[href^="/atom/"]').first()).toBeVisible();
+    } finally {
+      await page.close();
+    }
+  });
+}
+
+for (const width of [390, 1290]) {
+  test(`combined entry goals count each step and warn only about active gaps at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const bar = page.locator("#main .bar");
+    await page.goto("/way#atom-grp.foundations.additive-and-multiplicative-notation");
+    await expect(bar).toContainText("0 of 1");
+    await page.locator(".preview [data-go]").click();
+    await expect(page.locator(".journey.preview")).toHaveCount(0);
+    await page.goto("/way#atom-grp.foundations.operation");
+    await page.getByRole("button", { name: "Study it beside the rest" }).click();
+    const gaps = page.locator("#main .missing");
+    await expect(bar).toContainText("0 of 2");
+    await expect(gaps).toHaveCount(1);
+    const first = page.locator(".lanes > li").first();
+    await first.locator("[data-rest]").click();
+    await expect(bar).toContainText("0 of 1");
+    await expect(gaps).toHaveCount(0);
+    await first.locator("[data-wake]").click();
+    await expect(gaps).toHaveCount(1);
+    await page.locator(".next [data-know]").click();
+    await expect(bar).toContainText("1 of 2");
+    await page.locator(".next [data-know]").click();
+    await expect(bar).toContainText("2 of 2");
+    await expect(gaps).toHaveCount(0);
+    await page.reload();
+    await expect(bar).toContainText("2 of 2");
+    await expect(gaps).toHaveCount(0);
+  });
+}

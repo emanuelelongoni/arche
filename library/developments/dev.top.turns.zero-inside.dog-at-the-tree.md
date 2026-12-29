@@ -64,7 +64,7 @@ For $n = 0$ there are no turns on the large circle, and (b) says nothing. For a 
 Every polynomial with complex coefficients that is not constant has a complex root.
 :::
 
-*Polynomials are only one example.* The equation $z^7 + \overline z^{\,3} + \sin |z| = 0$ has a solution for the same reason.
+*Polynomials are only one example.* The equation $z^7 + \overline z^{\,3} + \cos |z| = 0$ has a solution for the same reason.
 
 ::drills on-the-rim
 

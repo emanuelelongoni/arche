@@ -129,7 +129,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - During a deformation of the space the base point may move. Then one has to add a change of the base point, and this is an isomorphism.
 - Ring and Möbius band have the same group. So the group alone does not see the twist.
 - But the rim of the ring is a generator, and the rim of the band is twice a generator. It matters where a loop lies in the group.
-- If a part is a retract, a loop in the part cannot become a proper multiple of another loop.
+- If a part is a retract, a loop in the part that is not a proper multiple of another loop there does not become one in the whole space.
 :::
 
 ## Problems

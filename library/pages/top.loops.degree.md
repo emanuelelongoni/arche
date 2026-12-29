@@ -38,8 +38,7 @@ neighbours:
         subtract how often backwards. This gives the degree.
   elsewhere:
     items:
-    - atom: top.loops.winding
-      name: An integral
+    - name: An integral
       how: the same number, computed
       says: For a loop in the complex plane without $0$ that is differentiable with a continuous derivative, the number of
         turns is $\frac1{2 \pi i} \int \frac{dz}z$.

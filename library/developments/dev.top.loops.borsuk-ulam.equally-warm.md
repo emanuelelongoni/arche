@@ -82,7 +82,7 @@ There is no continuous map from the surface of a ball to the plane that sends di
 
 At every place let the wind along the ground be an arrow that touches the globe. It depends continuously on the place. Must there be a place without wind?
 
-On a circle the answer would be no: let all arrows point forwards. On the globe an east wind everywhere seems to do. But at the poles, what is east?
+On a circle the answer would be no: let all arrows point forwards. On the globe a wind that blows to the east everywhere seems to do. But at the poles, what is east?
 
 Suppose that the wind is never $0$. Make all arrows of length $1$. We draw [two flat pictures][^two] of the wind, one of each hemisphere, both seen from the north. The southern one is seen through the earth. For each place, tilt the ground there into the horizontal plane, by the shortest rotation that brings the place to the pole of its hemisphere, and draw the arrow as it lies then.
 

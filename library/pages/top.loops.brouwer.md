@@ -9,8 +9,9 @@ says: |-
 
   The same holds for every space that is homeomorphic to $D$, for example a square or a triangle with its inside. It also holds for closed balls of every dimension, but this needs other tools.
 needs: '[A disc cannot be mapped to its rim](/atom/top.loops.no-retraction) such that the rim stays fixed. This follows from
-  the [number of turns](/atom/top.loops.degree). The proofs with colours need only that [each sequence in a compact set has
-  a convergent subsequence](/atom/ana.line.bolzano-weierstrass).'
+  the [number of turns](/atom/top.loops.degree). The proofs with colours need no turns. They need a counting argument on a
+  [triangle](/atom/top.loops.three-colours) or on a [board](/atom/top.second-proofs.hex), and a passage to a limit, or that
+  a continuous map on a square is [uniformly continuous](/atom/top.compact.heine-cantor).'
 techniques:
 - atom: top.loops.brouwer.proof-by-retraction
   name: Draw a ray
@@ -41,7 +42,7 @@ neighbours:
       name: Contracting maps
       how: more is assumed, and much more follows
       says: If $f$ makes all distances smaller by a fixed factor, there is exactly one fixed point, and repeated application
-        finds it. The space need only be complete.
+        finds it. The space need only be complete and nonempty.
     - atom: top.loops.perron
       name: Matrices with positive entries
       how: a use in linear algebra
@@ -92,7 +93,7 @@ Some particle is again where it was in the beginning. It does not say that this 
 ## How it can be proved
 
 - *By a ray.* If no point is fixed, the ray from $f(x)$ through $x$ leads to a point $r(x)$ of the rim. This $r$ would be continuous, with $r(x) = x$ on the rim. But the rim makes one turn, and a map that extends to the disc makes none.
-- *By colours.* Describe the points of a triangle by three numbers with the sum $1$. If a point moves, one of the numbers becomes smaller. Colour the point by it. In each fine division there is a small triangle with all three colours. In the limit it shrinks to a point where no number can become smaller, nor larger.
+- *By colours.* Describe the points of a triangle by three numbers with the sum $1$. If a point moves, one of the numbers becomes smaller. Colour the point by it. In each fine division there is a small triangle with all three colours. In the limit it shrinks to a point where no number becomes larger. As the sum stays $1$, none becomes smaller either, and the point stays.
 - *By a game.* In a square give each point the colour red if it moves far to the left or right, and blue if it moves far up or down. A chain of one colour from side to side would have to turn back in the middle.
 
 The first proof is the shortest, and the others show how to find a point that *almost* stays: calculate the colours on a fine grid.

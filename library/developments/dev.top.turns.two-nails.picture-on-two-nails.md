@@ -84,7 +84,7 @@ Begin at $w = 0$. The roots are $0$, $\sqrt 3$ and $-\sqrt 3$. Let $w$ run throu
 
 *A line that no root crosses.* On the loop $a$ the real part of $w$ is never negative. But for $z = 1 + iy$ the real part of $z^3 - 3z$ is $-2 - 3y^2$, which is negative. So no root ever crosses the line of all $z$ with real part $1$. The root that begins at $\sqrt 3$ stays to the right of it, and it comes back to $\sqrt 3$.
 
-*A mirror.* Half way we have $w = 4$. There only one real root exists, and the other two, $c$ and $\overline c$, are mirror images. The root that begins at $0$ is at one of them, say at $c$, and the one that begins at $-\sqrt 3$ is at $\overline c$. The second half of the loop $a$ is the mirror image of the first half, run backwards. So from $c$ on, the first root runs [through the mirror image][^mirror] of the way on which the other one came, backwards. It ends at $-\sqrt 3$. The other one ends at the place that is left, $0$.
+*A mirror.* Half way we have $w = 4$. There only one real root exists, and it is greater than $2$. So it lies to the right of the line, and it is the place of the root that began at $\sqrt 3$. The other two, $c$ and $\overline c$, are mirror images. The root that begins at $0$ is at one of them, say at $c$, and the one that begins at $-\sqrt 3$ is at $\overline c$. The second half of the loop $a$ is the mirror image of the first half, run backwards. So from $c$ on, the first root runs [through the mirror image][^mirror] of the way on which the other one came, backwards. It ends at $-\sqrt 3$. The other one ends at the place that is left, $0$.
 
 [^mirror]: If $z$ is a root for $w$, then $\overline z$ is a root for $\overline w$. And there is only one way to follow a root.
 
@@ -169,7 +169,7 @@ If $X$, the plane without two points, were homeomorphic to a topological group $
 :::
 
 :::write three-nails proof | A cord on three nails
-(a) Let $a$, $b$, $c$ be loops around three nails, each once around its own nail and not around the others. Find a product of these loops and their inverses that can be pulled off as soon as *any one* of the three nails is taken out. Why does the picture fall?
+(a) Let $a$, $b$, $c$ be loops at one point. Each runs once around its own nail, inside a disc that contains neither of the other two nails. Find a product of these loops and their inverses that can be pulled off as soon as *any one* of the three nails is taken out. Why does the picture fall?
 
 (b) Your product has the property for three nails. Describe how one goes on to four nails.
 
@@ -179,7 +179,7 @@ For two nails the answer has the form $x \, y \, x^{-1} y^{-1}$. What could $x$ 
 +++
 (a) Let $x = a \, b \, a^{-1} b^{-1}$ and take $x \, c \, x^{-1} c^{-1}$. If the nail of $a$ or of $b$ is taken out, $x$ can be pulled to a point, and $c \, c^{-1}$ is left. If the nail of $c$ is taken out, $c$ can be pulled to a point, and $x \, x^{-1}$ is left.
 
-(b) If $y$ is a product for $n$ nails, take $y \, d \, y^{-1} d^{-1}$ with a loop $d$ around the next nail. If one of the first $n$ nails is taken out, $y$ disappears. If the new one is taken out, $d$ disappears.
+(b) If $y$ is a product for $n$ nails, take $y \, d \, y^{-1} d^{-1}$ with a loop $d$ at the same point that runs once around the next nail, inside a disc that contains none of the others. If one of the first $n$ nails is taken out, $y$ disappears. If the new one is taken out, $d$ disappears.
 
 (c) For two nails there are $4$ letters. If there are $L$ letters for $n$ nails, there are $2L + 2$ for $n + 1$. So the numbers are $4, 10, 22, 46, \dots$, that is $3 \cdot 2^{n - 1} - 2$. (With more care one can do it with fewer letters: divide the nails into two halves and take the products of both halves for $x$ and $y$.)
 

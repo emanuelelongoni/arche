@@ -58,7 +58,7 @@ Look at where this takes place. *The averages are taken in the interval, not in 
 So the first two laws hold for classes. [Brackets do not matter][^strips], and joining with standing still changes nothing.
 
 [^strips]: ![strips]
-  The square of the homotopy from $(\alpha \cdot \beta) \cdot \gamma$, below, to $\alpha \cdot (\beta \cdot \gamma)$, above. In each strip one walks through one of the three loops.
+  The square of a homotopy from $(\alpha \cdot \beta) \cdot \gamma$, below, to $\alpha \cdot (\beta \cdot \gamma)$, above. In each strip one walks through one of the three loops. Here the times at which the loops change move evenly, so the borders are straight. If one averages the timetables, the right border is slightly bent.
 
 :::pause
 The third law speaks about $\alpha$ followed by the same way back, $\overline\alpha$. Which deformation makes this disappear? Think of the string.
@@ -174,7 +174,7 @@ Two lemmas do almost everything: a change of the timetable, and pulling in a way
 :::
 
 :::write all-ways-agree proof | When all ways agree
-Let any two points of $X$ be joined by a path. Show that the following say the same.
+Let $X$ have at least one point, and let any two points of $X$ be joined by a path. Show that the following say the same.
 
 (i) For any two points $a$ and $b$, any two paths from $a$ to $b$ are homotopic with fixed ends.
 

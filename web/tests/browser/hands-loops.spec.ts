@@ -7,6 +7,9 @@ test("a hurried round is overlooked if the notes are too few", async ({ page }) 
   await open(page, read("loops.degree-homotopy.four-bearings"));
   const plate = page.locator(".plate").first();
   await expect(plate).toContainText("True turns: 1. The keeper’s sum: 1.");
+  await plate.getByRole("button", { name: "there and back" }).click();
+  await plate.getByRole("button", { name: "3 notes" }).click();
+  await expect(plate).toContainText("The number is right, but only by chance.");
   await plate.getByRole("button", { name: "with a hurried round" }).click();
   await plate.getByRole("button", { name: "24 notes" }).click();
   await expect(plate).toContainText("True turns: 2. The keeper’s sum: 0.");
@@ -47,7 +50,7 @@ test("the rim of a twisted band closes after two rounds", async ({ page }) => {
   const plate = page.locator(".plate").first();
   await plate.getByRole("slider", { name: "The walk along the rim" }).focus();
   for (let i = 0; i < 12; i++) await page.keyboard.press("ArrowRight");
-  await expect(plate).toContainText("One round, and you are at the opposite rim");
+  await expect(plate).toContainText("One round, and you are opposite the place where you began");
   for (let i = 0; i < 24; i++) await page.keyboard.press("ArrowRight");
   await expect(plate).toContainText("Back after two rounds");
 });

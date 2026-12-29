@@ -37,7 +37,7 @@ neighbours:
       says: 'The same question for points instead of loops: which can be moved to each other?'
   stronger:
     items:
-    - atom: top.loops.groupoid
+    - atom: cat.maps.groupoid
       name: All paths at once
       says: The classes of all paths between all points can be multiplied whenever the first ends where the second begins.
         No base point is preferred.
@@ -81,7 +81,7 @@ If the dog goes on a second trip, its class is multiplied with that of the first
 :::pause
 Is the loop $\alpha$ followed by its own way back the same as standing still? Is it homotopic to it?
 +++
-It is not the same: at the time $\frac14$ one is somewhere on the way. But it is homotopic to standing still. At the height $t$ of the homotopy go only a part of the way, up to the time $1 - t$, and turn back.
+In general it is not the same: if $\alpha$ leaves its beginning at all, so does this walk. But it is homotopic to standing still. At the height $t$ of the homotopy go only a part of the way, up to the time $1 - t$, and turn back.
 :::
 
 ## Examples

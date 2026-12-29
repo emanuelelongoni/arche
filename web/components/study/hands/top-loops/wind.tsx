@@ -57,7 +57,7 @@ export default function Wind() {
         <p className="big">
           Turns in the north {dec(1 + k, 0)}, in the south {dec(1 - k, 0)}
         </p>
-        <p>{k === 1 || k === -1 ? "One picture can be filled without a calm place. In the other one some place is calm." : "In both pictures some place is calm, wherever the wind blows inside."} The sum is 2.</p>
+        <p>{k === 1 || k === -1 ? "One picture can be filled without a calm place. In the other one some place is calm." : "In both pictures some place is calm, however the wind blows inside."} The sum is 2.</p>
       </div>
     </>
   );

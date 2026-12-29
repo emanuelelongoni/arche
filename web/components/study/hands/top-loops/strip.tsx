@@ -56,7 +56,7 @@ export default function Strip() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.2em" } as React.CSSProperties}>
         <p className="big">
-          {now === 0 ? "Here the walk begins" : home ? `Back after ${need === 1 ? "one round" : "two rounds"}` : now === STEP ? "One round, and you are at the opposite rim" : `${now < STEP ? "In the first round" : "In the second round"}`}
+          {now === 0 ? "Here the walk begins" : home ? `Back after ${need === 1 ? "one round" : "two rounds"}` : now === STEP ? "One round, and you are opposite the place where you began" : `${now < STEP ? "In the first round" : "In the second round"}`}
         </p>
         <p>{need === 2 ? "The band has one rim. Pulled to the middle, it goes twice around." : "The band has two rims. Pulled to the middle, each goes once around."}</p>
       </div>

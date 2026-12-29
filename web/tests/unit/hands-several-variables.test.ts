@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { comes, corrections, hand, off, slope, turnFor } from "../../components/study/hands/ana-contract/arm-angles.ts";
+import { comes, corrections, hand, off, slope, turnFor, reachable } from "../../components/study/hands/ana-contract/arm-angles.ts";
 import { climb, flats, garden, height, hill, multiplier, through } from "../../components/study/hands/ana-contract/best-points.ts";
 import { LANDS, meeting, roots } from "../../components/study/hands/ana-contract/lines-heights.ts";
 import { extremes, parabolas, stretch, value, verdict } from "../../components/study/hands/ana-linearise/forms.ts";
@@ -30,7 +30,16 @@ test("the arm: the derivative, the table of the page, and the turn for one milli
   const all = corrections([0, Math.PI / 2], [1.2, 1.1], 4);
   assert.deepEqual(all.map((x) => (250 * off(x, [1.2, 1.1])).toFixed(1)), ["55.9", "5.3", "0.7", "0.1", "0.0"]);
   assert.equal(comes([0, Math.PI / 2], [1.2, 1.1]), "same");
-  assert.equal(comes([0, Math.PI / 2], [2, 2]), "no");
+  // A place beyond the reach, and a place that is reached only after many more corrections: 400 of them decide neither.
+  assert.equal(comes([0, Math.PI / 2], [2, 2]), "open");
+  assert.equal(comes([0, Math.PI / 2], [-0.4, 1.55]), "open");
+  assert.ok(off(corrections([0, Math.PI / 2], [-0.4, 1.55], 1500).at(-1)!, [-0.4, 1.55]) < 1e-12);
+  // The stretched arm folds the square of angles: both halves are outlined the same way round, and the arc of full reach belongs to both.
+  const halves = reachable([0, 0], 0.1);
+  assert.equal(halves.length, 2);
+  const turn = (p: readonly (readonly number[])[]) => p.reduce((s, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]; return s + x * v - y * u; }, 0);
+  assert.ok(halves.every((h) => turn(h) > 0 && Math.max(...h.map(([x, y]) => Math.hypot(x, y))) > 2 - 1e-12));
+  assert.equal(reachable([0, Math.PI / 2], 0.1).length, 1);
   assert.deepEqual(corrections([0, 0], [1, 1], 3), []);
   assert.equal(turnFor(0, 0.004), null);
   near((turnFor(0, -0.004)! * 180) / Math.PI, 7.25, 0.01);

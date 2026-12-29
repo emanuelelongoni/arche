@@ -1,0 +1,129 @@
+owner: dev.geo.triangle.feet.three-sticks
+piles:
+- name: feet
+  title: The triangle of the feet
+  show: 2
+  note: '*A side of the triangle times the distance from the opposite corner, divided by the diameter.*'
+  items:
+  - id: dev.geo.triangle.feet.three-sticks/feet-of-centre
+    marks: {purpose: compute-the-feet, capability: apply, about: [geo.shapes.feet], needs: [], world: a triangle with a right angle, load: 1}
+    form: numbers
+    question: A triangle has the sides $|BC| = 6$, $|CA| = 8$, $|AB| = 10$, and $P$ is its circumcentre. Compute $|EF|$, $|FD|$ and $|DE|$ for the triangle
+      of its feet.
+    rows:
+    - $|EF|$
+    - $|FD|$
+    - $|DE|$
+    answer:
+    - 3
+    - 4
+    - 5
+    explanation: $R = 5$, and $|PA| = |PB| = |PC| = 5$. So each side is multiplied by $\frac5{10}$. The feet are the middles of the sides.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.feet.three-sticks/impossible-distances
+    marks: {purpose: test-the-sticks, capability: recognise, about: [geo.shapes.feet], needs: [], world: distances from three corners, load: 1}
+    form: choice
+    question: A point has three distances from the corners of an equilateral triangle, whose size is not known. Which list is impossible?
+    options:
+    - $3, 4, 8$
+    - $3, 5, 8$
+    - $5, 5, 5$
+    - $0, 7, 7$
+    notes:
+    - ''
+    - This happens on the circumcircle, if the side is $7$.
+    - This is the centre.
+    - The point is a corner.
+    answer: 0
+    explanation: $8 > 3 + 4$, so there is no such triangle of the feet, not even a flat one.
+    lean:
+      status: open
+      scope: To be written.
+- name: flat
+  title: Flat or turned over?
+  show: 2
+  note: '*How far is the point from the circumcentre?*'
+  items:
+  - id: dev.geo.triangle.feet.three-sticks/area-of-feet
+    marks: {purpose: compute-the-area, capability: apply, about: [geo.triangles.pedal], needs: [], world: a triangle and a point, load: 1}
+    form: numbers
+    question: A triangle has the area $40$ and the circumradius $10$. A point has the distance $6$ from the circumcentre. How large is the area of the triangle
+      of its feet?
+    rows:
+    - the area
+    answer:
+    - 6.4
+    explanation: $\frac{100 - 36}{400} \cdot 40 = 6.4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.feet.three-sticks/as-large-as-centre
+    marks: {purpose: read-the-area, capability: recognise, about: [geo.triangles.pedal], needs: [], world: points outside, load: 2, belief: The triangle
+        of the feet is largest for the circumcentre.}
+    form: choice
+    question: For which points $P \ne O$ is the triangle of the feet as large as for the circumcentre $O$?
+    options:
+    - for those with $|OP| = \sqrt2\,R$
+    - for none, the circumcentre gives the largest one
+    - for those of the circumcircle
+    - for the three corners
+    notes:
+    - ''
+    - This is true only inside the circle.
+    - There the area is $0$.
+    - The corners are on the circumcircle.
+    answer: 0
+    explanation: $\bigl|R^2 - |OP|^2\bigr| = R^2$ holds for $|OP|^2 = 2R^2$ (and for $0$). There the triangle is turned over.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.feet.three-sticks/fourth-corner
+    marks: {purpose: read-the-area, capability: apply, about: [geo.triangles.simson, geo.triangles.pedal], needs: [], world: four points, load: 1}
+    form: yesno
+    question: $ABCP$ is a rectangle. Are the three feet of $P$ on the side lines of the triangle $ABC$ on one line?
+    answer: true
+    explanation: The four corners of a rectangle lie on one circle, so $P$ is on the circumcircle of $ABC$. The feet on $AB$ and $BC$ are $A$ and $C$, and
+      the third one is on $AC$.
+    lean:
+      status: open
+      scope: To be written.
+- name: shadow
+  title: Twice the sum
+  show: 2
+  note: '*Compare with the shadow.*'
+  items:
+  - id: dev.geo.triangle.feet.three-sticks/least-sum
+    marks: {purpose: use-the-inequality, capability: apply, about: [geo.triangles.erdos-mordell], needs: [], world: an equilateral triangle, load: 1}
+    form: numbers
+    question: In an equilateral triangle with the altitude $6$ the distances of an inner point from the three sides always have the sum $6$. What is the
+      least value of the sum of its distances from the corners?
+    rows:
+    - the least value
+    answer:
+    - 12
+    explanation: It is at least $2 \cdot 6$, and the centre has the distance $4$ from each corner.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.feet.three-sticks/useless-truth
+    marks: {purpose: choose-the-inequality, capability: explain, about: [geo.triangles.erdos-mordell], needs: [], world: two inequalities, load: 2}
+    form: choice
+    question: Let $x, y, z$ be the distances of an inner point $P$ from the sides $a, b, c$. Both $a|PA| \ge by + cz$ and $a|PA| \ge cy + bz$ are true.
+      Why does only the second one lead to $|PA| + |PB| + |PC| \ge 2(x + y + z)$?
+    options:
+    - After dividing by the sides and adding, the factor of $x$ is $\frac cb + \frac bc$, a number and its inverse.
+    - The first one is not true if the angle at $A$ is obtuse.
+    - The second one is always sharper.
+    - The first one uses areas, and areas do not say anything on lengths.
+    notes:
+    - ''
+    - It is true for every triangle.
+    - Which one is sharper depends on $y$ and $z$.
+    - They do, but not enough here.
+    answer: 0
+    explanation: The first one gives $\frac ab + \frac ac$ as the factor of $x$, and this can be smaller than $2$.
+    lean:
+      status: open
+      scope: To be written.

@@ -1,0 +1,133 @@
+owner: dev.geo.triangle.thirds.seven-pieces
+piles:
+- name: around
+  title: Fit the pieces
+  show: 2
+  note: '*Go once around the point.*'
+  items:
+  - id: dev.geo.triangle.thirds.seven-pieces/pieces-equilateral
+    marks: {purpose: compute-the-angles, capability: apply, about: [geo.plane.morley], needs: [], world: an equilateral triangle, load: 1}
+    form: numbers
+    question: The large triangle is equilateral. What are the angles of the gap $a, b, p$?
+    rows:
+    - at $a$
+    - at $b$
+    - at $p$
+    answer:
+    - 20
+    - 20
+    - 140
+    explanation: $\alpha = \beta = \gamma = 20^\circ$ and $\gamma^{++} = 140^\circ$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.thirds.seven-pieces/pieces-right
+    marks: {purpose: compute-the-angles, capability: apply, about: [geo.plane.morley], needs: [], world: a triangle with a right angle, load: 1}
+    form: numbers
+    question: The large triangle has the angles $90^\circ, 45^\circ, 45^\circ$ at $a, b, c$. What are the angles of the triangle $a, p, r$ on the side of
+      the equilateral one?
+    rows:
+    - at $a$
+    - at $p$
+    - at $r$
+    answer:
+    - 30
+    - 75
+    - 75
+    explanation: $\alpha = 30^\circ$, $\beta = \gamma = 15^\circ$, so $\beta^+ = \gamma^+ = 75^\circ$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.thirds.seven-pieces/why-ratio
+    marks: {purpose: find-the-hinge, capability: explain, about: [geo.plane.morley], needs: [], world: the proof from the inside, load: 2, belief: The angles
+        in the gap follow from their sum.}
+    form: choice
+    question: The angle at $p$ of the gap $a, b, p$ is $\gamma^{++}$. Why is this not yet enough to know its angles at $a$ and $b$?
+    options:
+    - Only their sum $\alpha + \beta$ is known. The ratio of the sides $ap$ and $bp$ decides how it is divided.
+    - The angle at $p$ could be more than $180^\circ$.
+    - The gap could overlap with another triangle.
+    - It is enough, because the three angles have the sum $180^\circ$.
+    notes:
+    - ''
+    - It is $180^\circ - \alpha - \beta$.
+    - The angles around $p$ add up to a full turn.
+    - One equation for two unknown angles.
+    answer: 0
+    explanation: 'The ratio is $\sin\beta : \sin\alpha$, as in a triangle with the angles $\alpha, \beta, \gamma^{++}$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: end
+  title: Begin with the end?
+  show: 1
+  note: '*Does what you build cover all cases?*'
+  items:
+  - id: dev.geo.triangle.thirds.seven-pieces/allowed-or-not
+    marks: {purpose: check-that-all-are-reached, capability: explain, about: [geo.plane.morley], needs: [], world: three plans for a proof, load: 2, belief: 'If
+        the construction works, the theorem is proved.'}
+    form: choice
+    question: Somebody wants to prove a theorem on *all quadrilaterals*. They build around a square a quadrilateral with four given angles, for which the
+      theorem is true. What is missing?
+    options:
+    - Quadrilaterals with the same angles need not be similar, so the given one may not be reached.
+    - Nothing, the plan is the same as for triangles.
+    - The sum of the four angles.
+    - One may never begin with the end.
+    notes:
+    - ''
+    - Think of a square and a long rectangle.
+    - This sum is $360^\circ$ and can be respected.
+    - One may, if one reaches everything.
+    answer: 0
+    explanation: A triangle is determined by its angles up to similarity. A quadrilateral is not.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.thirds.seven-pieces/which-transfer
+    marks: {purpose: check-that-all-are-reached, capability: recognise, about: [geo.plane.morley], needs: [], world: a similarity, load: 1}
+    form: yesno
+    question: Is it important in the last step that the triangle that one has built has the same *size* as the given one?
+    answer: false
+    explanation: A similarity may enlarge. It keeps angles, so it keeps their thirds, and it keeps equilateral triangles.
+    lean:
+      status: open
+      scope: To be written.
+- name: turns
+  title: Turns and mirrors
+  show: 2
+  note: '*Twice the angle between the mirrors.*'
+  items:
+  - id: dev.geo.triangle.thirds.seven-pieces/angle-of-product
+    marks: {purpose: multiply-turns, capability: apply, about: [geo.plane.morley], needs: [], world: an equilateral triangle, load: 1}
+    form: numbers
+    question: The large triangle is equilateral. By which angle does $f_1f_2$ turn, and by which $f_1f_2f_3$? (In degrees, between $0$ and $360$.)
+    rows:
+    - $f_1f_2$
+    - $f_1f_2f_3$
+    answer:
+    - 80
+    - 120
+    explanation: Each $f_i$ turns by $2 \cdot 20^\circ$, and the angles add up.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.thirds.seven-pieces/what-cancels
+    marks: {purpose: name-what-cancels, capability: recognise, about: [geo.plane.morley], needs: [], world: products of turns, load: 1}
+    form: choice
+    question: Which product is the identity for every triangle?
+    options:
+    - $f_1^3f_2^3f_3^3$
+    - $f_1f_2f_3$
+    - $(f_1f_2)^3$
+    - $f_1f_2$
+    notes:
+    - ''
+    - This turns by $120^\circ$.
+    - This turns by $6\alpha + 6\beta$, less than a full turn.
+    - This has only one fixed point.
+    answer: 0
+    explanation: The cubes are turns by twice the angles of the triangle, and in each a pair of mirrors in the sides cancels.
+    lean:
+      status: open
+      scope: To be written.

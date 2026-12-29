@@ -70,3 +70,50 @@ export function well(t: T): { at: P; corner: number } {
   return { at: add(o[0], by(k, d)), corner: -1 };
 }
 export const roads = (t: T, p: P) => t.reduce((s, q) => s + far(p, q), 0);
+
+const turnBy = (radians: number): P => [Math.cos(radians), Math.sin(radians)];
+export const conj = (p: P): P => [p[0], -p[1]];
+export const over = (p: P, q: P): P => by(1 / dot(q, q), mul(p, conj(q)));
+
+/** The point of the sphere of shapes: its shadow and its height. Null for three equal points. */
+export function shape(t: T): { shadow: P; height: number } | null {
+  const { Q, P: R } = parts(t);
+  const n = dot(Q, Q) + dot(R, R);
+  return n < 1e-12 ? null : { shadow: by(2 / n, mul(Q, conj(R))), height: (dot(Q, Q) - dot(R, R)) / n };
+}
+/** The second end of the chord from p that touches the coin (centre c, radius r) and has it on its left. The circle goes through p and has the centre 0. */
+export function tangentChord(p: P, c: P, r: number): P {
+  const u = sub(c, p);
+  const d = mul(turnBy(-Math.asin(r / len(u))), by(1 / len(u), u));
+  return add(p, by(-2 * dot(p, d), d));
+}
+/** The point -(uv + vw + wu), when the corner a at the angle 90° + t has walked on by t and its root u has gone along. */
+export function walked(t: number, beta = 200, gamma = 320) {
+  const u = unit((90 + t) / 2);
+  const v = by(-1, unit(beta / 2));
+  const w = unit(gamma / 2);
+  const j = by(-1, add(mul(u, v), mul(v, w), mul(w, u)));
+  return { corners: [unit(90 + t), unit(beta), unit(gamma)] as T, j };
+}
+/** One round: the tips w with z' - w = ζ^k (z - w). */
+export function round(z: readonly P[], k: number): P[] {
+  const n = z.length;
+  const q = unit((360 * k) / n);
+  return z.map((p, j) => over(sub(z[(j + 1) % n], mul(q, p)), sub([1, 0], q)));
+}
+/** The factors of the n regular parts. */
+export const factors = (z: readonly P[]): P[] => z.map((_, l) => by(1 / z.length, add(...z.map((p, j) => mul(p, unit((-360 * l * j) / z.length))))));
+
+/** The common points of the rays that divide the angles into thirds: beside ab, bc and ca. */
+export function thirds(t: T): T {
+  const ray = (p: P, q: P, r: P): P => {
+    const [x, y] = [sub(q, p), sub(r, p)];
+    return mul(turnBy(Math.atan2(det(x, y), dot(x, y)) / 3), x);
+  };
+  const meet = (a: P, u: P, b: P, v: P) => add(a, by(det(sub(b, a), v) / det(u, v), u));
+  const side = (i: number) => {
+    const [p, q, r] = [t[i], t[(i + 1) % 3], t[(i + 2) % 3]];
+    return meet(p, ray(p, q, r), q, ray(q, p, r));
+  };
+  return [side(0), side(1), side(2)];
+}

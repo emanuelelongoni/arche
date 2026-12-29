@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { add, area, by, centroid, circumcentre, dot, falseProof, far, incentre, len, mid, mul, orthocentre, parts, roads, sides, sub, turned, V, W, well, type P, type T } from "../../components/study/hands/geo-triangle/plane.ts";
+import { add, area, by, centroid, circumcentre, dot, factors, falseProof, far, foot, incentre, len, mid, mul, orthocentre, parts, roads, round, shape, sides, sub, tangentChord, thirds, turned, unit, V, W, walked, well, type P, type T } from "../../components/study/hands/geo-triangle/plane.ts";
 
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
 const SOME: T[] = [];
@@ -69,4 +69,65 @@ test("no place on a fine net has shorter roads than the well, and the bound is r
     else assert.ok(least > bound - 1e-9);
   }
   near(far(well([[1, 0], by(2, W), by(3, V)]).at, [0, 0]), 0);
+});
+
+test("the sphere of shapes: the height is the area, and the shadow knows the sides", () => {
+  for (const t of SOME) {
+    const s = shape(t)!;
+    const x = sides(t).map((l) => l * l);
+    const sum = x[0] + x[1] + x[2];
+    near(dot(s.shadow, s.shadow) + s.height ** 2, 1);
+    near(s.height, (4 * Math.sqrt(3) * area(t)) / sum);
+    near(x[0] / sum, (1 - s.shadow[0]) / 3);
+    near(x[1] / sum, (1 - mul(V, s.shadow)[0]) / 3);
+  }
+});
+
+test("the third chord comes back exactly at the distance of the two radii", () => {
+  for (const [r, d] of [[3, 4], [2, Math.sqrt(32)], [4, 0]]) for (let a = 0; a < 360; a += 17) {
+    const p = by(8, unit(a));
+    const c: P = [0, -d];
+    let q = p;
+    for (let i = 0; i < 3; i++) {
+      const n = tangentChord(q, c, r);
+      near(len(n), 8, 1e-6);
+      near(far(c, foot(c, q, n)), r, 1e-6);
+      q = n;
+    }
+    near(far(q, p), 0, 1e-5);
+  }
+  for (let d = 0; d <= 3; d += 0.25) for (let a = 0; a < 360; a += 17) {
+    let q: P = by(8, unit(a));
+    for (let i = 0; i < 3; i++) q = tangentChord(q, [0, -d], 5);
+    assert.ok(far(q, by(8, unit(a))) > 0.5);
+  }
+});
+
+test("the walking corner turns the incentre into the excentre opposite to it", () => {
+  const { corners, j } = walked(0);
+  near(far(incentre(corners), j), 0);
+  const m = unit(260);
+  near(far(walked(360).j, sub(by(2, m), j)), 0);
+  near(far(walked(720).j, j), 0);
+});
+
+test("two rounds make a square, three a regular pentagon, in any order", () => {
+  for (const z of [[[-3, -2], [1, -2], [3, 2], [-3, 0]], [[-3, -2], [2, -3], [3, 1], [0, 1.5], [-2, 3]]] as P[][]) {
+    const n = z.length;
+    const ks = Array.from({ length: n - 2 }, (_, i) => i + 2);
+    const one = ks.reduce(round, z);
+    const two = [...ks].reverse().reduce(round, z);
+    one.forEach((p, i) => near(far(p, two[i]), 0, 1e-9));
+    factors(one).forEach((c, l) => l > 1 && near(len(c), 0));
+    assert.ok(len(factors(one)[1]) > 0.1);
+  }
+});
+
+test("the thirds of the angles make an equilateral triangle, for both directions", () => {
+  for (const t of SOME) {
+    const s = sides(thirds(t));
+    near(s[0], s[1], 1e-6);
+    near(s[0], s[2], 1e-6);
+    assert.ok(s[0] > 0);
+  }
 });

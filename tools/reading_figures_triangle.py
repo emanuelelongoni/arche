@@ -271,3 +271,127 @@ if reading("dev.geo.triangle.well.where-it-was"):
             for q, m in zip(steps, (MOSS, WARM, "")):
                 seg(f, at, z, z + q, "l", m)
                 z += q
+
+if reading("dev.geo.triangle.sphere.three-darts"):
+    with Fig("caps", 216) as f:
+        at = frame(128, 106, 82)
+        # Seen from above the cap of a is the part of the disc with Re(zeta) <= -1/2; those of b and c are turned by thirds.
+        for k, t in ((0, "a"), (1, "b"), (2, "c")):
+            u = W ** k
+            arc = [-u * cmath.exp(1j * math.radians(s)) for s in range(-60, 61, 4)]
+            f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in map(at, arc)) + "Z", "wash")
+            seg(f, at, arc[0], arc[-1])
+            assert abs((arc[0] * u.conjugate()).real + 0.5) < 1e-9
+            name(f, at, -0.74 * u, t, 0, 4)
+        ring(f, at, 0, 1)
+        dots(f, at, [0], "a")
+        name(f, at, 0, "equilateral", 0, 18, size=12)
+        name(f, at, 0, "acute", 0, -14, size=12)
+
+if reading("dev.geo.triangle.arcs.ring-and-coin"):
+    with Fig("arcs", 220) as f:
+        a, b, c = (cmath.exp(1j * math.radians(t)) for t in (70, 200, 330))
+        ma, mb, mc = (cmath.exp(1j * math.radians(t)) for t in (265, 20, 135))
+        j = ma + mb + mc
+        for p, m in ((a, ma), (b, mb), (c, mc)):
+            assert abs(((j - p) * (m - p).conjugate()).imag) < 1e-9
+        at = frame(128, 110, 84)
+        ring(f, at, 0, 1, "h")
+        poly(f, at, [a, b, c])
+        poly(f, at, [ma, mb, mc], "l", MOSS)
+        for p, m in ((a, ma), (b, mb), (c, mc)):
+            seg(f, at, p, m, "h", DASH)
+        dots(f, at, [ma, mb, mc, j])
+        for z, t in ((a, "a"), (b, "b"), (c, "c"), (ma, "m a"), (mb, "m b"), (mc, "m c")):
+            name(f, at, z * 1.13, t.replace(" ", ""), 0, 5)
+        name(f, at, j, "j", 9, -5)
+    with Fig("two", 200) as f:
+        at = frame(128, 100, 11)
+        ring(f, at, 0, 8)
+        A = 8j
+        for d, m in ((4, MOSS), (-4, WARM)):
+            y = -d - 3
+            h = math.sqrt(64 - y * y)
+            B, C = complex(-h, y), complex(h, y)
+            J = -1j * d
+            assert abs(abs(J - foot(J, A, B)) - 3) < 1e-9
+            poly(f, at, [A, B, C], "l", m)
+            ring(f, at, J, 3, "h")
+        dots(f, at, [0], "a", 3)
+
+if reading("dev.geo.triangle.feet.three-sticks"):
+    with Fig("four", 268) as f:
+        A, B, C = (cmath.exp(1j * math.radians(t)) for t in (105, 205, 335))
+        for k, P in enumerate((0, 0.45 * cmath.exp(0.6j), cmath.exp(1j * math.radians(55)), 1.35 * cmath.exp(1j * math.radians(55)))):
+            at = frame(62 + 124 * (k % 2), 66 + 132 * (k // 2), 44)
+            D, E, F = foot(P, B, C), foot(P, C, A), foot(P, A, B)
+            ring(f, at, 0, 1, "h")
+            poly(f, at, [A, B, C], "h")
+            for q, (r, s) in ((D, (B, C)), (E, (C, A)), (F, (A, B))):
+                seg(f, at, P, q, "h", DASH)
+                t = dot(q - r, s - r) / abs(s - r) ** 2
+                if t > 1 or t < 0:
+                    seg(f, at, s if t > 1 else r, q, "h", DASH)
+            poly(f, at, [D, E, F], "l", WARM if k == 3 else MOSS)
+            dots(f, at, [P], "a", 3.6)
+
+if reading("dev.geo.triangle.ellipse.two-nails"):
+    with Fig("wheels", 130) as f:
+        at = frame(100, 65, 40)
+        P, Q = 1, 2
+        zs = [Q + P, W * Q + W * W * P, W * W * Q + W * P]
+        assert all(abs(z ** 3 - 6 * z - 9) < 1e-9 for z in zs)
+        poly(f, at, zs)
+        poly(f, at, [complex(1.5 * math.cos(t / 20 * math.pi), 0.5 * math.sin(t / 20 * math.pi)) for t in range(40)], "l", MOSS)
+        z = complex(1.5 * math.cos(1.1), 0.5 * math.sin(1.1))
+        assert abs(abs(z - 2 ** 0.5) + abs(z + 2 ** 0.5) - 3) < 1e-9
+        poly(f, at, [-math.sqrt(2), z, math.sqrt(2)], "h", DASH, False)
+        dots(f, at, [2 ** 0.5, -(2 ** 0.5)], "b", 4)
+        dots(f, at, [(zs[0] + zs[1]) / 2, (zs[1] + zs[2]) / 2, (zs[2] + zs[0]) / 2], "a", 3)
+
+if reading("dev.geo.triangle.rounds.crooked-quadrilateral"):
+    with Fig("parts", 236) as f:
+        for l in range(4):
+            at = frame(68 + 122 * (l % 2), 50 + 118 * (l // 2), 30)
+            zs = [1j ** (l * k) for k in range(4)]
+            if l in (1, 3):
+                poly(f, at, zs, "l", MOSS if l == 1 else WARM)
+            elif l == 2:
+                seg(f, at, 1, -1, "l")
+            dots(f, at, sorted(set(zs), key=str), "a", 3)
+            for k, z in enumerate(zs):
+                if l in (1, 3):
+                    name(f, at, z * 1.45, str(k), 0, 4, size=12)
+            if l == 0:
+                name(f, at, 1, "0, 1, 2, 3", -8, -10, size=11)
+            if l == 2:
+                name(f, at, 1, "0, 2", -2, -10, size=11)
+                name(f, at, -1, "1, 3", 2, -10, size=11)
+            name(f, at, -1.35 - 1.1j, f"e{'₀₁₂₃'[l]}", 0, 4)
+
+if reading("dev.geo.triangle.thirds.seven-pieces"):
+    with Fig("around", 224) as f:
+        al, be, ga = 28, 14, 18
+        s = lambda t: math.sin(math.radians(t))
+        p, q, r = 0, 1, cmath.exp(1j * math.pi / 3)
+        # On pr stands a, against the clock a, p, r; the others in the same way.
+        a = p + s(ga + 60) / s(al) * turn((r - p), 0, be + 60)
+        b = q + s(al + 60) / s(be) * turn((p - q), 0, ga + 60)
+        c = r + s(be + 60) / s(ga) * turn((q - r), 0, al + 60)
+        ang = lambda x, y, z: abs(math.degrees(cmath.phase((y - x) / (z - x))))
+        assert abs(ang(a, p, r) - al) < 1e-9 and abs(ang(a, b, c) - 3 * al) < 1e-6 and abs(ang(a, b, p) - al) < 1e-6
+        assert abs(ang(b, a, c) - 3 * be) < 1e-6 and abs(ang(c, a, b) - 3 * ga) < 1e-6
+        rot = (abs(c - b)) / (c - b)
+        zs = [z * rot for z in (a, b, c, p, q, r)]
+        lo, hi = min(z.real for z in zs), max(z.real for z in zs)
+        bot, top = min(z.imag for z in zs), max(z.imag for z in zs)
+        k = min(226 / (hi - lo), 184 / (top - bot))
+        at = frame(128 - k * (lo + hi) / 2, 112 + k * (bot + top) / 2, k)
+        a, b, c, p, q, r = zs
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in map(at, (p, q, r))) + "Z", "wash")
+        poly(f, at, [a, b, c])
+        for x, y in ((a, p), (a, r), (b, p), (b, q), (c, q), (c, r)):
+            seg(f, at, x, y, "h")
+        poly(f, at, [p, q, r], "l", MOSS)
+        for z, t, dx, dy in ((a, "a", 0, -6), (b, "b", -4, 15), (c, "c", 4, 15), (p, "p", -9, 2), (q, "q", 0, 15), (r, "r", 10, 0)):
+            name(f, at, z, t, dx, dy)

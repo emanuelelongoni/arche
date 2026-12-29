@@ -26,7 +26,7 @@ First, forget the polynomial. Is there an ellipse that touches the three sides i
 :::pause
 How can one use the equilateral triangle for all others?
 +++
-An [affine map](/read/dev.geo.affine.three.square-in-a-photo) carries the corners $1, \omega, \omega^2$ of an equilateral triangle to $a, b, c$. It carries middles to middles, lines to lines, and points inside to points inside. So the image of the incircle meets each side in its middle, and everywhere else it is inside the triangle.
+An [affine map](/read/dev.geo.affine.determined.three-points) carries the corners $1, \omega, \omega^2$ of an equilateral triangle to $a, b, c$. It carries middles to middles, lines to lines, and points inside to points inside. So the image of the incircle meets each side in its middle, and everywhere else it is inside the triangle.
 :::
 
 No tangent had to be computed. But is the image of the circle an *ellipse*, a curve with two nails? For this we need the map in a good form. We have it already. [Each triangle is $g$ and two equilateral triangles](/read/dev.geo.triangle.parts.two-that-run-round) that run around in opposite directions:

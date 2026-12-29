@@ -30,7 +30,8 @@ theorem place_ne_zero {m : ℕ} (hm : 1 ≤ m) : (1 : ℝ) / m ≠ 0 := by
   have : (0 : ℝ) < m := by exact_mod_cast hm
   positivity
 
-/-- The table with its two edges and its corner as one function on the square. -/
+/-- The table with its two edges and its corner as one function. Only its values at the places
+`side ×ˢ side` have a meaning. -/
 noncomputable def whole (a : ℕ → ℕ → ℝ) (b c : ℕ → ℝ) (L : ℝ) (p : ℝ × ℝ) : ℝ :=
   if p.1 = 0 then if p.2 = 0 then L else c (number p.2)
   else if p.2 = 0 then b (number p.1) else a (number p.1) (number p.2)
@@ -113,7 +114,7 @@ theorem certificate (a : ℕ → ℕ → ℝ) (b c : ℕ → ℝ) (rows : Unifor
       (∀ ε > 0, ∃ K, 1 ≤ K ∧ ∀ m ≥ K, ∀ n ≥ K, |a m n - L| < ε) ∧
       -- the limits of the columns are uniform too
       (∀ ε > 0, ∃ M, ∀ m ≥ M, ∀ n, 1 ≤ n → |a m n - c n| < ε) ∧
-      -- the square with both edges and the corner carries one continuous function
+      -- the table with both edges and the corner is one function, continuous on `side ×ˢ side`
       ∃ F : ℝ × ℝ → ℝ, ContinuousOn F (side ×ˢ side) ∧ F (0, 0) = L ∧
         (∀ m : ℕ, 1 ≤ m → F (1 / m, 0) = b m) ∧ (∀ n : ℕ, 1 ≤ n → F (0, 1 / n) = c n) ∧
         ∀ m n : ℕ, 1 ≤ m → 1 ≤ n → F (1 / m, 1 / n) = a m n := by

@@ -8,9 +8,9 @@ namespace Arche.Developments.SyrupAndWater.Claim9
 
 /-!
 Certificate for the claim `m9` of `dev.ana.exchange.limits.syrup-and-water`, stated in the problem
-"How far from the jump?".
+"Without the last point".
 
-`sum x` is the sum of the series `1 + x + x² + ⋯`, and `part n x = 1 + x + ⋯ + xⁿ`.
+For `0 ≤ x < 1` the series converges, and `sum x` is the sum of the series `1 + x + x² + ⋯`, and `part n x = 1 + x + ⋯ + xⁿ`.
 -/
 
 open Filter Topology Set Finset
@@ -19,7 +19,7 @@ open Arche.Lessons.First.W5Exchange.Continuous (continuousAt_limit)
 /-- The finite sum `1 + x + ⋯ + xⁿ`. -/
 noncomputable def part (n : ℕ) (x : ℝ) : ℝ := ∑ i ∈ range (n + 1), x ^ i
 
-/-- The sum of the series `1 + x + x² + ⋯`. -/
+/-- The sum of the series `1 + x + x² + ⋯`, for `0 ≤ x < 1`. (Where the series diverges, Lean has the value `0`.) -/
 noncomputable def sum (x : ℝ) : ℝ := ∑' i : ℕ, x ^ i
 
 /-- For `0 ≤ x < 1` the finite sums converge to `sum x`. -/
@@ -27,7 +27,7 @@ theorem part_tendsto {x : ℝ} (h0 : 0 ≤ x) (h1 : x < 1) :
     Tendsto (fun n => part n x) atTop (𝓝 (sum x)) :=
   (tendsto_add_atTop_iff_nat 1).2 (summable_geometric_of_lt_one h0 h1).hasSum.tendsto_sum_nat
 
-/-- What is missing after the term `xⁿ` is `x^(n+1) + x^(n+2) + ⋯`. This is not negative, and term
+/-- What is missing after the term `xⁿ` is `x^(n+1) + x^(n+2) + ⋯`. For `0 ≤ x ≤ q < 1` this is not negative, and term
 by term at most `q^(n+1) + q^(n+2) + ⋯ = q^(n+1) / (1 - q)`. -/
 theorem missing {q x : ℝ} (h0 : 0 ≤ x) (hx : x ≤ q) (h1 : q < 1) (n : ℕ) :
     0 ≤ sum x - part n x ∧ sum x - part n x ≤ q ^ (n + 1) / (1 - q) := by

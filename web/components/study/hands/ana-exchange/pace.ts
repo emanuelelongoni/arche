@@ -1,6 +1,7 @@
 // A jug with syrup and water, and functions on a set of places that all go to 0: at one pace or not.
+// The places x are hundredths from 0 to 1 (below 1 for the powers), the heights e are 0.1, 0.2, …, 0.9, and the functions begin with number 2.
 
-/** The share of syrup in lowest terms. */
+/** The share of syrup in lowest terms, for whole numbers m and n from 1 on. */
 export function share(m: number, n: number): [number, number] {
   const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
   const g = gcd(m, m + n);
@@ -21,12 +22,13 @@ export interface Row {
   here: (x: number, e: number) => number;
   /** The same for all places at once, or null if there is none. */
   all: ((e: number) => number) | null;
-  /** Where to run, so that the value stays large. */
+  /** Where to run along with the function number n, and the value there: the top of the tent, or the place where the power is 0.9. */
   run: (n: number) => [string, number];
 }
 /** The numbers begin here, on the page too. */
 const FIRST = 2;
-/** Goes back from a late number, as long as the value at x stays below e. */
+/** Goes back from a late number, as long as the value at x stays below e. The value must be below e from `late` on. For x > 0 a tent is at least e
+ * exactly if e <= nx <= 2 - e, so it is below e for all n > (2 - e)/x. For the tents that sink the number for all places serves. */
 function settle(low: Row["low"], x: number, e: number, late: number): number {
   let n = Math.max(FIRST, late);
   while (n > FIRST && low(n - 1, x, e)) n--;
@@ -59,7 +61,7 @@ export const ROWS: Row[] = [
   {
     name: "xⁿ without the place 1",
     f: (n, x) => x ** n,
-    // For x in hundredths and n from 2 on, a power is never exactly a number of tenths, and none is close enough for rounding to matter.
+    // For x in hundredths below 1 and n from 2 on, a power is never one of the heights 0.1, …, 0.9, and none is close enough for rounding to matter.
     low: (n, x, e) => x ** n < e,
     here: (x, e) => {
       let n = FIRST;

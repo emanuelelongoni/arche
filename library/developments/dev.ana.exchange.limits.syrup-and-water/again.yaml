@@ -16,7 +16,7 @@
   ask: >-
     What is the difference between pointwise and uniform convergence, and how does one refute the second?
   say: >-
-    Pointwise: for each $\varepsilon > 0$ each point has its own $N$. Uniform: one $N$ serves for all points. To
+    Pointwise: for each $\varepsilon > 0$ each point has its own $N$, from which on the error at this point is less than $\varepsilon$. Uniform: one such $N$ serves for all points. To
     refute it run along: find points $s_n$ at which the error $d(f_n(s_n), f(s_n))$ does not go to $0$, as at the
     tops of the narrow tents.
 - part: 'One late map stands for all'
@@ -25,7 +25,7 @@
     the proof choose?
   say: >-
     It is enough that the maps $f_n$ go to a complete metric space, converge uniformly on $D$, and each has a limit at $a$, where every ball around $a$ contains points of $D$. For
-    $\varepsilon > 0$ first choose $n$, so late that it serves for all $x$, and keep it. Then choose $\delta$ for
+    $\varepsilon > 0$ first choose $n$, so late that it serves for all $x$ and that its limit $L_n$ is close to the limit of the $L_n$, and keep it. (The $L_n$ settle, so in a complete space they have a limit.) Then choose $\delta$ for
     this one map. So a uniform limit of continuous maps is continuous, and for this the space need not be
     complete.
 - part: 'A space made of maps'

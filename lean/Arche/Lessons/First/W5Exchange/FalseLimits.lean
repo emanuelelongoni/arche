@@ -77,7 +77,7 @@ theorem two_orders :
   simpa using h.tendsto.mono_left nhdsWithin_le_nhds
 
 /-- Where the argument breaks. (1) Near `1` a small value of `xⁿ` needs a large `n`: every `N` has
-an `x < 1` with `xⁿ ≥ 1/2` for all `n ≤ N`. (2) `xⁿ` falls just below `1` with slope `n`.
+an `x < 1` with `xⁿ ≥ 1/2` for all `n ≤ N`. (2) At `1` the function `xⁿ` has the slope `n`.
 (3) For every `n` the points closer to `1` than some `δ` do have `xⁿ` near `1`. (4) But the two
 steps are never short together: `xⁿ` and `1 - xⁿ` are not both less than `1/2`. -/
 theorem pointwise_break :

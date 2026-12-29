@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The number $d(f,g)$ is finite, $d$ is a distance on $B(S,Y)$, and convergence for $d$ is uniform convergence. Fix $t\in S$. Then $d(f(s),g(s))\le d(f(s),f(t))+d(f(t),g(t))+d(g(t),g(s))$, and the right side is bounded for $s\in S$. For the triangle inequality, $d(f(s),h(s))\le d(f(s),g(s))+d(g(s),h(s))\le d(f,g)+d(g,h)$ for each $s$, so the least upper bound $d(f,h)$ of the left sides is at most $d(f,g)+d(g,h)$. Symmetry is clear, and if $d(f,g)=0$, then $f(s)=g(s)$ for all $s$. If $\sup_sd(f_n(s),f(s))$ tends to $0$, the convergence is uniform. Conversely, if $d(f_n(s),f(s))<\frac\varepsilon2$ for all $s$, then the supremum is at most $\frac\varepsilon2$, and so less than $\varepsilon$.
 
-  *Step 2.* The space $B(S,Y)$ is complete. Let $(f_n)$ be a Cauchy sequence in it. For each $s$ we have $d(f_m(s),f_n(s))\le d(f_m,f_n)$, so the values $f_n(s)$ form a Cauchy sequence in $Y$. Let $f(s)$ be the limit. For $\varepsilon>0$ choose $N$ with $d(f_m,f_n)\le\varepsilon$ for $m,n\ge N$. Fix $n\ge N$ and $s$, and let $m\to\infty$ in $d(f_m(s),f_n(s))\le\varepsilon$. This gives $d(f(s),f_n(s))\le\varepsilon$ for all $s$ and all $n\ge N$. So $f_n\to f$ uniformly. Finally $f$ is bounded, since $d(f(s),f(t))\le2\varepsilon+d(f_N(s),f_N(t))$.
+  *Step 2.* The space $B(S,Y)$ is complete. Let $(f_n)$ be a Cauchy sequence in it. For each $s$ we have $d(f_m(s),f_n(s))\le d(f_m,f_n)$, so the values $f_n(s)$ form a Cauchy sequence in $Y$. Let $f(s)$ be the limit. For $\varepsilon>0$ choose $N$ with $d(f_m,f_n)\le\varepsilon$ for $m,n\ge N$. Fix $n\ge N$ and $s$, and let $m\to\infty$ in $d(f_m(s),f_n(s))\le\varepsilon$. This gives $d(f(s),f_n(s))\le\varepsilon$ for all $s$ and all $n\ge N$. Since $\varepsilon$ was arbitrary, $f_n\to f$ uniformly. Finally $f$ is bounded, since $d(f(s),f(t))\le2\varepsilon+d(f_N(s),f_N(t))$.
 
   *Step 3.* If $S$ is a metric space, the bounded continuous maps form a closed subset. If continuous maps $f_n$ converge to $f$ in $B(S,Y)$, they converge uniformly, so $f$ is continuous by [[ana.exchange.continuous]]. A closed subset of a complete space is complete by [[ana.near.closed]].
 
@@ -70,6 +70,13 @@ hypotheses:
 - hypothesis: $Y$ is complete
   used_in:
   - s2
+- hypothesis: $S$ is a metric space, where continuous maps are mentioned
+  used_in:
+  - s3
+  - s4
+- hypothesis: $Y$ is a Banach space, in (c)
+  used_in:
+  - s4
 - hypothesis: $S$ is not empty
   used_in:
   - s1

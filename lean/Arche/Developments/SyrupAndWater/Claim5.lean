@@ -17,7 +17,7 @@ Certificate for the claim `m5` of `dev.ana.exchange.limits.syrup-and-water`, sta
 open Filter Topology Set
 open Arche.Lessons.First.W5Exchange.Limits
 
-/-- To take a limit does not increase distances. -/
+/-- To take a limit at a point of the closure of `D` does not increase distances. -/
 theorem limit_map {X Y : Type*} [MetricSpace X] [MetricSpace Y] {D : Set X} {a : X}
     (ha : a ∈ closure D) {f g : D → Y} {L M : Y} {r : ℝ} (hf : LimAt f a L) (hg : LimAt g a M)
     (h : ∀ x, dist (f x) (g x) ≤ r) : dist L M ≤ r := by

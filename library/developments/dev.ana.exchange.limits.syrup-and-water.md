@@ -42,9 +42,9 @@ Always take three times as much water as syrup. What do you bring to the corner?
 +++
 With $n = 3m$ the share is always $\frac14$. In the same way every fraction strictly between $0$ and $1$ is the share of some mixture, and one can keep the mixture and take more and more of it. So one can bring every such fraction to the corner.
 
-One can even bring every number $t$ from $0$ to $1$. In the step $k$ divide $k^2$ parts into syrup and water, as nearly in the proportion $t$ to $1 - t$ as whole parts allow, and add $k$ parts of each. Then both amounts are at least $k$. The syrup differs from $tk^2$ by at most $k + 1$, and there are $k^2 + 2k$ parts in all. So the share goes to $t$.
+One can even bring every number $t$ from $0$ to $1$. In the step $k$ divide $k^2$ parts into syrup and water, as nearly in the proportion $t$ to $1 - t$ as whole parts allow (there may be none of one of them), and add $k$ parts of each. This is what the jug then holds. Then both amounts are at least $k$. The syrup differs from $tk^2$ by at most $k + 1$, and there are $k^2 + 2k$ parts in all. So the share goes to $t$.
 
-And one can come without any number. Always double the syrup, and take in turn just as much water as syrup and twice as much. The share is $\frac12$ and $\frac13$ in turn.
+And one can come without any number. Always double the syrup, and fill up with water so that the jug holds in turn just as much water as syrup and twice as much. The share is $\frac12$ and $\frac13$ in turn.
 :::
 
 So "infinitely much of both" does not name a mixture. A value at the corner would be a number to which the shares come as close as we like as soon as $m$ and $n$ are *both* large enough. There is none, since however large both must be, the shares $\frac14$ and $\frac12$ still occur. The corner has no value, and the two orders are two ways to it.
@@ -86,9 +86,9 @@ The first step is short if $n$ is large. The second is short if $x$ is close to 
 :::pause
 Where is the mistake? For each of the three steps ask what the choice depends on. (Try it with $x^n$, $a = 1$, and an error of less than $\tfrac1{10}$ for each step.)
 +++
-How large $n$ must be for the first step may depend on $x$. How close $x$ must be to $a$ for the second step may depend on $n$. So we first need $x$, then $n$, and then $x$ again. We run in a circle.
+How large $n$ must be for the first step may depend on $x$. How close $x$ must be to $a$ for the second step may depend on $n$. So we first need $x$, then $n$, and then $x$ again. We run in a circle. (The third step only asks for a late $n$. It makes no trouble, and for the powers all $L_n$ are $1$.)
 
-For $x = 0.9$ one needs $n = 22$ to have $x^n < \tfrac1{10}$. But $x^{22} > \tfrac9{10}$ only holds for $x > 0.995$. And for $x = 0.996$ one needs $n = 575$, and so on. In fact the first two steps are never both short. For $x < 1$ their lengths are $x^n$ and $1 - x^n$, and together they make $1$.
+For $x = 0.9$ the first $n$ with $x^n < \tfrac1{10}$ is $22$. But $x^{22} > \tfrac9{10}$ can only hold for $x > 0.995$. And for $x = 0.996$ the first such $n$ is $575$, and so on. In fact the first two steps are never both short. For $x < 1$ their lengths are $x^n$ and $1 - x^n$, and together they make $1$.
 :::
 
 The circle breaks if from some place on every $n$ is good for *all* $x$ at once. Then we choose $n$ first, so late that the third step is short too. It stays fixed, and only after that $x$ moves towards $a$.
@@ -123,7 +123,7 @@ Let $f_1, f_2, \dots$ and $f$ be continuous functions on $0 \le x \le 1$, and le
 :::pause
 Refute it. It is enough to find continuous functions with the limit $0$ at each point which never fit into a low strip.
 +++
-[Tents.][^tents] For $n \ge 2$ let $f_n$ rise in a straight line from $0$ at $x = 0$ to $1$ at $x = \tfrac1n$, fall in a straight line to $0$ at $x = \tfrac2n$, and stay there. (For $f_1$ take any continuous function.) At $x = 0$ all values are $0$. And if $x > 0$, the tent has passed by as soon as $\tfrac2n \le x$. So the limit is $0$ everywhere. But each of these $f_n$ has the value $1$ somewhere.
+[Tents.][^tents] For $n \ge 2$ let $f_n$ rise in a straight line from $0$ at $x = 0$ to $1$ at $x = \tfrac1n$, fall in a straight line to $0$ at $x = \tfrac2n$, and stay there. (For $f_1$ take $f_1(x) = x$.) At $x = 0$ all values are $0$. And if $x > 0$, the tent has passed by as soon as $\tfrac2n \le x$. So the limit is $0$ everywhere. But each of these $f_n$ has the value $1$ somewhere.
 
 Whoever stands at a point sees the tent pass by, and then nothing more. But whoever runs along with the top never sees it become lower.
 :::
@@ -158,7 +158,7 @@ In particular the limit on the left exists.
 
 [^complete]: [Complete](/read/dev.ana.near.nested.nowhere-to-meet) means that every sequence that settles (every Cauchy sequence) converges in the space.
 
-*Proof.* First, the $L_n$ settle. Let $\varepsilon > 0$, and let $N$ be such that for $n \ge N$ all $f_n(x)$ are closer than $\varepsilon$ to $f(x)$. Take two numbers $m$ and $n$ from $N$ on. Then $f_m(x)$ and $f_n(x)$ are closer than $2\varepsilon$ to each other, for every $x$. Now let $x$ go to $a$, which is possible since there are points of $D$ as close to $a$ as we like. We get $d(L_m, L_n) \le 2\varepsilon$, and $\varepsilon$ was arbitrary. The space is complete, so there is a limit $L$.
+*Proof.* First, the $L_n$ settle. Let $\varepsilon > 0$, and let $N$ be such that for $n \ge N$ all $f_n(x)$ are closer than $\varepsilon$ to $f(x)$. Take two numbers $m$ and $n$ from $N$ on. Then $f_m(x)$ and $f_n(x)$ are closer than $2\varepsilon$ to each other, for every $x$. Now let $x$ run through a sequence of points of $D$ that goes to $a$. There is one, since there are points of $D$ as close to $a$ as we like. Then $f_m(x)$ goes to $L_m$ and $f_n(x)$ to $L_n$, and their distance goes to that of $L_m$ and $L_n$. So $d(L_m, L_n) \le 2\varepsilon$, and $\varepsilon$ was arbitrary. The space is complete, so there is a limit $L$.
 
 Second, the way round. Let $\varepsilon > 0$. *Choose $n$* so large that $d(f(x), f_n(x)) < \varepsilon$ for all $x$, and $d(L_n, L) < \varepsilon$. This $n$ we keep. *Then choose $\delta$* so small that $d(f_n(x), L_n) < \varepsilon$ if $x$ is closer than $\delta$ to $a$. For these $x$
 
@@ -171,7 +171,7 @@ And if only *one* of the $f_n$ has a limit at $a$? What breaks?
 +++
 Both parts of the proof. We get $L$ from the $L_n$ with arbitrarily late $n$, and the late $n$ that we choose must be one of these. (If infinitely many of the $f_n$ have a limit at $a$, the proof works with these alone and shows that $f$ has one.)
 
-And the result can fail. Let $f_n(x) = \sin\tfrac1x$ for $x > 0$ and $n \ge 2$, and $f_1 = 0$. The convergence is uniform, for from the second map on nothing changes. But the limit function has no limit at $0$: for $k = 1, 2, 3, \dots$ it is $0$ at $\tfrac1{2\pi k}$ and $1$ at $\tfrac1{2\pi k + \pi/2}$. It need not fail, though. With $\tfrac1n\sin\tfrac1x$ in the place of $\sin\tfrac1x$ the limit function is $0$.
+And the result can fail. Let $f_n(x) = \sin\tfrac1x$ for $x > 0$ and $n \ge 2$, and $f_1 = 0$. The convergence is uniform, for from the second map on nothing changes. But the limit function has no limit at $0$: for $k = 1, 2, 3, \dots$ it is $0$ at $\tfrac1{2\pi k}$ and $1$ at $\tfrac1{2\pi k + \pi/2}$. But the limit function may have a limit at $0$ all the same. With $\tfrac1n\sin\tfrac1x$ in the place of $\sin\tfrac1x$ it is $0$ everywhere. Only the other side of the exchange has no meaning then, for from the second map on there are no $L_n$.
 :::
 
 And now the question of continuity. Suppose that all $f_n$ are continuous at a point $a$ of $D$. Then $L_n = f_n(a)$, and these points go to $f(a)$. So the end of the way round is known before we start, and nobody needs a complete space.
@@ -182,7 +182,7 @@ Let the maps $f_1, f_2, \dots$ from a metric space $X$ to a metric space $Y$ con
 
 For the last sentence go the same three steps from $f(x)$ to $f(x')$: the $\delta$ of $f_n$ now serves for all pairs of points $x$ and $x'$ with $d(x, x') < \delta$.
 
-The theorem can also be read backwards. If all $f_n$ are continuous at $a$ and their limit is not, the convergence was not uniform. One needs no $\varepsilon$ to see this for $x^n$.
+The theorem can also be read backwards. If all $f_n$ are continuous at $a$ and their limit is not, the convergence was not uniform. One needs no $\varepsilon$ to see this for $x^n$. (But if the limit is continuous, this says nothing, as the tents show.)
 
 ::proofs one-late-map
 
@@ -198,19 +198,19 @@ We have spoken of maps that converge to a map. Then maps ought to be points. Let
 Let $Y$ be a complete metric space, and $S$ a set that is not empty. The bounded maps from $S$ to $Y$, with the largest gap as distance, are a complete metric space. If $S$ is a metric space, the continuous ones among them are a closed subset. So they are a complete metric space as well.
 :::
 
-That it is complete uses the old trick once more. If the $f_n$ settle, then at each point $s$ the values settle, and because $Y$ is complete they have a limit $f(s)$. This is only the pointwise limit. But $d(f_m(s), f_n(s)) \le \varepsilon$ holds for all late $m$ and $n$ and *all* $s$. Keep $n$, and let $m$ go to infinity. Then $d(f(s), f_n(s)) \le \varepsilon$ for all $s$. So the convergence is uniform. And $f$ is bounded, because it is nowhere further than $\varepsilon$ from the bounded map $f_n$. That the continuous maps are a closed subset is the theorem on uniform limits of continuous maps, said once more.
+That it is complete uses the old trick once more. If the $f_n$ settle, then at each point $s$ the values settle, and because $Y$ is complete they have a limit $f(s)$. This is only the pointwise limit. But $d(f_m(s), f_n(s)) \le \varepsilon$ holds for all late $m$ and $n$ and *all* $s$. Keep $n$, and let $m$ go to infinity. Then $d(f(s), f_n(s)) \le \varepsilon$ for all $s$ and all late $n$. This holds for every $\varepsilon > 0$, so the convergence is uniform. And $f$ is bounded, because two of its values are at most $2\varepsilon$ further apart than those of the bounded map $f_n$. That the continuous maps are a closed subset is the theorem on uniform limits of continuous maps, said once more.
 
-For bounded maps the exchange now has a short proof that hardly looks like one. *To take a limit is itself a map.* Look at the bounded maps on $D$ that have a limit at $a$, and send each of them to this limit. If two maps are nowhere further apart than $r$, their limits are not further apart than $r$ either. So this map does not increase distances, and hence it is continuous. If the limit $f$ of the $f_n$ is one of these maps too, then it is sent to the limit of the $L_n$. And that is the exchange.
+For bounded maps the exchange now has a short proof that hardly looks like one. *To take a limit is itself a map.* Let $D$ and $a$ be as above. Look at the bounded maps on $D$ that have a limit at $a$, and send each of them to this limit. If two maps are nowhere further apart than $r$, their limits are not further apart than $r$ either. So this map does not increase distances, and hence it is continuous. If the limit $f$ of the $f_n$ is one of these maps too, then it is sent to the limit of the $L_n$. And that is the exchange.
 
-Only one thing is not said by this: that $f$ belongs to the maps that have a limit at $a$. If the space of values is complete, the proof above shows it. Without this it can fail. Take $0 < x \le 1$ for $D$ and also for the space of values, and let $f_n(x)$ be the larger of $x$ and $\tfrac1n$. At $0$ these maps have the limits $\tfrac1n$, and they converge uniformly to $f(x) = x$. But $f$ has no limit at $0$ in this space.
+Only one thing is not said by this: that $f$ belongs to the maps that have a limit at $a$. If the space of values is complete, the proof above shows it. Without this it can fail. Take $0 < x \le 1$ for $D$ and also for the space of values, and let $f_n(x)$ be the larger of $x$ and $\tfrac1n$. At $0$ these maps have the limits $\tfrac1n$, and they converge uniformly to $f(x) = x$, for the gaps are at most $\tfrac1n$. But $f$ has no limit at $0$ in this space. It could only be $0$, and $0$ does not belong to the space.
 
 The short proof also tells us what to ask first of any other operation that we want to exchange with a limit of functions. [Does it increase the largest gap much?][^others]
 
 - The area under a continuous curve over $0 \le x \le 1$ is the average of its heights, if what lies below the axis counts as negative. If two curves are nowhere further apart than $r$, their areas are not either. So the areas pass to a uniform limit, which is a continuous curve again.
-- Slopes do not. The waves $\tfrac1n \sin(n^2x)$ converge uniformly to $0$, since they are nowhere higher than $\tfrac1n$. But their slope at $0$ is $n$.
+- Slopes do not. The waves $\tfrac1n \sin(n^2x)$ converge uniformly to $0$, since their size is nowhere more than $\tfrac1n$. But their slope at $0$ is $n$.
 
 [^others]: ![waves]
-  The waves $\tfrac1n \sin(n^2x)$ for $n = 1, 2, 4$, from $0$ to $2\pi$. They become lower and lower, and where they are steepest, steeper and steeper.
+  The waves $\tfrac1n \sin(n^2x)$ for $n = 1, 2, 4$, from $0$ to $2\pi$. Their greatest height is $\tfrac1n$, and their greatest slope is $n$.
 
 So uniform convergence alone does not allow us to exchange a slope with a limit. [What does?](/read/dev.ana.exchange.derivative.stairs-and-diagonal)
 
@@ -231,9 +231,9 @@ For the third part split the columns. In all late columns the entries are near $
 +++
 1. This is the theorem on the exchange, and the real line is complete. Let $D$ be the set of the numbers $\tfrac1m$, and $a = 0$, and let $f_n$ take $\tfrac1m$ to $a_{mn}$. That $\tfrac1m$ goes to $0$ means that $m$ grows beyond every bound. So $f_n$ has the limit $c_n$ at $0$, and the $f_n$ converge uniformly to the map that takes $\tfrac1m$ to $b_m$. By the theorem the $c_n$ have a limit $L$, and the $b_m$ go to the same $L$.
 2. Let $N$ be such that $|a_{mn} - b_m| < \tfrac\varepsilon2$ for all $n \ge N$ and all $m$, and let $M$ be such that $|b_m - L| < \tfrac\varepsilon2$ for $m \ge M$. Take for $K$ the larger of the two. For $m, n \ge K$ we get $|a_{mn} - L| \le |a_{mn} - b_m| + |b_m - L| < \varepsilon$.
-3. Let $\varepsilon > 0$. Take $K$ from the second part, so large that also $|c_n - L| < \varepsilon$ for $n \ge K$. For $n \ge K$ and $m \ge K$ we get $|a_{mn} - c_n| < 2\varepsilon$. There remain the columns before the column $K$. These are finitely many, or none. Each of them has its own place from which on $|a_{mn} - c_n| < 2\varepsilon$, and we take the latest of these places and of $K$. So one place serves for all columns.
+3. Let $\varepsilon > 0$. Take $K$ so large that $|a_{mn} - L| < \tfrac\varepsilon2$ for $m, n \ge K$, by the second part, and that also $|c_n - L| < \tfrac\varepsilon2$ for $n \ge K$. For $n \ge K$ and $m \ge K$ we get $|a_{mn} - c_n| \le |a_{mn} - L| + |L - c_n| < \varepsilon$. There remain the columns before the column $K$. These are finitely many, or none. Each of them has its own place from which on $|a_{mn} - c_n| < \varepsilon$, and we take the latest of these places and of $K$. So one place serves for all columns.
 
-In the drawing: put $a_{mn}$ at the point $\left(\tfrac1m, \tfrac1n\right)$, $b_m$ at $\left(\tfrac1m, 0\right)$, $c_n$ at $\left(0, \tfrac1n\right)$ and $L$ at $(0, 0)$. This is a function on these points only, not on a whole square, and it is continuous. Close to an entry of the table there is no other point. Close to a point of an edge, other than the corner, there are only points of its own row or column, and those converge. And at the corner use the second part and the limits of the $b_m$ and $c_n$.
+As in the drawing, with the corner at $(0, 0)$: put $a_{mn}$ at the point $\left(\tfrac1m, \tfrac1n\right)$, $b_m$ at $\left(\tfrac1m, 0\right)$, $c_n$ at $\left(0, \tfrac1n\right)$ and $L$ at $(0, 0)$. This is a function on these points only, not on a whole square, and it is continuous. Close to an entry of the table there is no other point. Close to a point of an edge, other than the corner, there are only points of its own row or column, and those converge. And at the corner use the second part and the limits of the $b_m$ and $c_n$.
 :::
 
 ## What to take with you
@@ -251,7 +251,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write table proof | The same on both edges
-Let $a_{mn} = \dfrac{mn}{m^2 + n^2}$.
+Let $a_{mn} = \dfrac{mn}{m^2 + n^2}$ for $m, n = 1, 2, 3, \dots$
 
 1. Compute the limits in both orders.
 2. Has the table a value at the corner?
@@ -290,7 +290,7 @@ For the third part suppose that the convergence is not uniform. Then there are b
 We know that $x^n$ does not converge uniformly on $0 \le x \le 1$. If we leave out the point $1$, the limit is $0$ everywhere, and so it is continuous. Is the convergence uniform now?
 
 1. Let $0 < q < 1$. Show that $x^n \to 0$ uniformly on $0 \le x \le q$.
-2. So the convergence is uniform up to $\tfrac9{10}$, up to $\tfrac{99}{100}$, and up to every number below $1$. Is it uniform on all of $0 \le x < 1$?
+2. So the convergence is uniform up to $\tfrac9{10}$, up to $\tfrac{99}{100}$, and up to every $q$ with $0 < q < 1$. Is it uniform on all of $0 \le x < 1$?
 3. Show nevertheless that $f(x) = 1 + x + x^2 + x^3 + \cdots$ is continuous for $0 \le x < 1$. Look only at the terms, and do not use the short formula $\frac1{1 - x}$ for the sum. (Many functions are given by such sums, and one does not always know a shorter formula.)
 4. Which of the statements *bounded*, *continuous*, *uniformly continuous* can one prove for a function on $0 \le x < 1$ by proving it on $0 \le x \le q$ for every $q < 1$?
 +++ hint

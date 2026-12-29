@@ -26,7 +26,7 @@ export default function OneForAll() {
   return (
     <>
       <p>
-        Pull your place along the axis. The strip is <Scrub value={e} min={1} max={9} px={20} label="The height of the strip, in tenths" show={(v) => dec(v / 10, 1)} on={setE} /> high, and its upper border does not count. You see the function number <Scrub value={n} min={2} max={60} px={8} label="The number of the function" on={setN} />. (The numbers begin with 2 and go on after 60.)
+        Pull your place along the axis. The strip is <Scrub value={e} min={1} max={9} px={20} label="The height of the strip, in tenths" show={(v) => dec(v / 10, 1)} on={setE} /> high, and its upper border does not count. You see the function number <Scrub value={n} min={2} max={60} px={8} label="The number of the function" on={setN} />. (The numbers begin with 2 and go on after 60. You can stand only at hundredths, but “every place” means every number from 0 to 1{i === 2 ? ", without 1" : ""}.)
       </p>
       <Choose names={ROWS.map((r) => r.name)} at={i} on={(k) => (setI(k), setX(k === 2 ? 0.75 : 0.25))} label="The functions" />
       <svg ref={svg} viewBox="0 0 960 380" className="art" role="group" aria-label={`The function number ${n}, and the strip`}>
@@ -49,7 +49,7 @@ export default function OneForAll() {
             ? `And number ${all} serves for every place: from there on the whole graph lies in the strip.`
             : i === 0
               ? "At places close to 0, but not at 0 itself, one must wait as long as you like. (A small step towards 0 can make it shorter, too.) No number serves for every place."
-              : "The nearer to 1, the longer one must wait, and there is no bound. No number serves for every place."}
+              : "Nearer to 1 one never waits less, and there is no bound. No number serves for every place."}
         </p>
         <p>
           {all !== null

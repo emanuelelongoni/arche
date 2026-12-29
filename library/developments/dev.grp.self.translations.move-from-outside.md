@@ -11,9 +11,12 @@ mathematics-changed: yes
 
 A square and one of its diagonals are drawn on paper. On the drawing lies a square of glass.
 
-Turn the glass by $45°$ to the right. Now it does not cover the drawing any more. Reflect it in the line on the paper. Then turn it by $45°$ to the left. *It covers the drawing again.*
+Turn the glass by $45°$ to the right. Now it does not cover the drawing any more. Reflect it in the line on the paper. Then turn it by $45°$ to the left. [*It covers the drawing again.*][^glass]
 
 So the three moves together are one of the eight motions of the square, although two of them are not.
+
+[^glass]: ![glass]
+  The square of glass after each of the three moves. The dot marks one of its corners. The line stays where it is.
 
 :::write guess line
 Which one is it? And what do you get if you put another of the eight motions in the place of the reflection?
@@ -23,7 +26,7 @@ Which one is it? And what do you get if you put another of the eight motions in 
 
 Call the turn by $45°$ to the left $t$ and the reflection $s$. We have made $t\,s\,t^{-1}$, with $t^{-1}$ first. This is the reflection in the line that $t$ makes from the diagonal. The line goes through the middles of two sides.
 
-If one puts the quarter turn $r$ in the place of $s$, one gets $trt^{-1} = r$ again. And for every motion $g$ of the square $tgt^{-1}$ is a motion of the square. So $g \mapsto tgt^{-1}$ is a symmetry, or *automorphism*, of the group of the square. It [exchanges the two kinds of reflections](/read/dev.grp.zoo.d4-automorphisms.corners-and-sides).
+If one puts the quarter turn $r$ in the place of $s$, one gets $trt^{-1} = r$ again. And for every motion $g$ of the square $tgt^{-1}$ is a motion of the square. It respects products, for $tgt^{-1} \cdot tht^{-1} = t\,gh\,t^{-1}$, and it can be undone. So $g \mapsto tgt^{-1}$ is an isomorphism of the group of the square with itself. This is what we call a *symmetry* of a group. The usual name is *automorphism*. It [exchanges the two kinds of reflections](/read/dev.grp.zoo.d4-automorphisms.corners-and-sides).
 
 Is it a [conjugation](/read/dev.grp.self.no-three.exactly-three) by an element of the group itself?
 
@@ -33,13 +36,13 @@ What does conjugation by a motion of the square do with the reflection in a diag
 It gives the reflection in the image of the diagonal. A motion of the square carries a diagonal to a diagonal. So a reflection in a diagonal stays one.
 :::
 
-So it is not. A conjugation leaves every class in its place, and our symmetry moves one.
+So it is not. A conjugation leaves every class in its place, and our symmetry moves one. If a symmetry is conjugation by an element of the group itself, we say that it *comes from inside*, and in books it is an *inner automorphism*. Ours is not inner.
 
 :::atom grp.homs.automorphisms-permute-classes | What a symmetry does to the classes
 A symmetry carries every conjugacy class to a conjugacy class of the same size, and elements to elements of the same order. A conjugation by an element of the group carries every class to itself.
 :::
 
-*Such a symmetry comes from outside.* It is a conjugation, but by the element $t$, which does not belong to the group. It belongs to a larger group, the one of the regular octagon, in which our group is normal.
+*Such a symmetry comes from outside*, it is an *outer* automorphism. It is a conjugation, but by the element $t$, which does not belong to the group. It belongs to a larger group, the one of the regular octagon, in which our group is normal.
 
 :::atom grp.zoo.d4-automorphisms | The eight symmetries of the square's group
 The group of the square has eight symmetries. Four of them are conjugations by its own elements. All eight are conjugations by motions of a regular octagon.
@@ -49,7 +52,7 @@ The group of the square has eight symmetries. Four of them are conjugations by i
 
 Perhaps a larger figure always helps. Take the group of the regular pentagon. It has [$20$ symmetries](/read/dev.grp.portrait.visible-automorphisms.new-names), and ten of them come from inside. The regular decagon contains the pentagon as the square lies in the octagon. Does it give the other ten?
 
-It does not. The decagon has only one additional thing to offer, the half turn, and [this commutes with every motion][^why]. No motion of the plane can help. For one of the missing symmetries carries the turn $r$ by $72°$ to $r^2$, a turn by $144°$. And if one moves a turn by a motion, it remains a turn by the same angle, to the left or to the right.
+It does not. The decagon has only one additional thing to offer, the half turn, and [this commutes with every motion of the decagon][^why]. So conjugation by it changes nothing. No motion of the plane can help. For one of the missing symmetries carries the turn $r$ by $72°$ to $r^2$, a turn by $144°$. And if one moves a turn by a motion, it remains a turn by the same angle, to the left or to the right.
 
 [^why]: The group of the decagon has $20$ elements. It consists of the ten motions of the pentagon and of these ten followed by the half turn.
 
@@ -114,14 +117,14 @@ How does one recognise that a symmetry comes from outside? Up to now by a class 
 No. Take all permutations of $1, 2, 3, \dots$ that move only *finitely many* numbers. Exchange $1$ with $2$, $3$ with $4$, $5$ with $6$, and so on without end. Conjugation by this endless exchange $\pi$ is a symmetry of the group.
 :::
 
-Look at a single element $x$ of this group. It moves only numbers up to some $2k$. For $x$ the exchange of $1$ with $2$, and so on up to $2k - 1$ with $2k$, does the same as $\pi$. And this finite exchange belongs to the group. So $x$ goes to a conjugate of $x$. But *no single* element of the group does it for all $x$ at the same time. For each $x$ there is somebody who can help, and there is nobody who can help everybody.
+Look at a single element $x$ of this group. It moves only numbers up to some $2k$. For $x$ the exchange of $1$ with $2$, and so on up to $2k - 1$ with $2k$, does the same as $\pi$. And this finite exchange belongs to the group. So $x$ goes to a conjugate of $x$. But *no single* element $g$ of the group does it for all $x$ at the same time. If $gxg^{-1} = \pi x\pi^{-1}$ for all $x$, then $g^{-1}\pi$ would commute with every exchange $(a\,b)$ of two numbers. So it would keep every pair $\lbrace a, b \rbrace$, and with $\lbrace a, b \rbrace$ and $\lbrace a, c \rbrace$ also $a$ itself. So it would be the identity. Then $\pi$ would be $g$, but $\pi$ moves infinitely many numbers. For each $x$ there is somebody who can help, and there is nobody who can help everybody.
 
 ## What is left over
 
 If one is interested only in what a group cannot do by itself, one counts two symmetries as equal if they differ by a conjugation from inside. The conjugations are a normal subgroup $\operatorname{Inn}(G)$ of the group $\operatorname{Aut}(G)$ of all symmetries, so one can [divide by it](/read/dev.grp.cosets.quotient-group.cosets-form-a-group).
 
 :::atom grp.homs.outer-automorphism-group | What comes from outside
-$\operatorname{Out}(G) = \operatorname{Aut}(G)/\operatorname{Inn}(G)$. It is called the group of *outer* automorphisms.
+$\operatorname{Out}(G) = \operatorname{Aut}(G)/\operatorname{Inn}(G)$. It is called the *outer automorphism group*.
 :::
 
 :::atom grp.homs.outer-automorphism-group-properties | When is it trivial?
@@ -152,7 +155,7 @@ Number the twelve tones of the octave by the remainders modulo $12$, a semitone 
 
 (b) Show that it is no conjugation by an element of $D$.
 
-(c) A major chord consists of tones $x, x + 4, x + 7$. Every map in $D$ carries major chords to major or minor chords, where a minor chord is $x, x + 3, x + 7$. What does $u$ do to them?
+(c) A major chord consists of tones $x, x + 4, x + 7$. Every map in $D$ carries major chords to major or minor chords, where a minor chord is $x, x + 3, x + 7$. Does $u$ do this, too?
 
 (d) The maps $x \mapsto ax + b$ with $a = \pm1, \pm5$ are $48$ permutations of the tones. How many different symmetries of $D$ do they give by conjugation?
 +++ hint

@@ -138,9 +138,9 @@ So a list of thin sets, however cleverly chosen, never contains all rows. One ca
 
 What has this to do with the line? The numbers that begin with $0.41$ fill the interval from $0.41$ to $0.42$. To write further digits is to choose a smaller interval inside the one that we have. So we could throw away the digits and play with intervals.
 
-A set $F$ of numbers is *closed* if every number outside $F$ has an interval around it that is free of $F$. Let $F$ be closed, and suppose that $F$ contains no interval, however short. (Here an interval is always longer than $0$.) Then the rows of the numbers in $F$ form a thin set. For take a beginning and its interval. $F$ does not contain the whole interval, so inside it there is a number outside $F$, and around this one a small interval that is free of $F$. In there we find [the interval of a longer beginning][^inside].
+A set $F$ of numbers is *closed* if every number outside $F$ has an interval around it that is free of $F$. Let $F$ be closed, and suppose that $F$ contains no interval, however short. (Here an interval is always longer than $0$.) Then the rows of the numbers in $F$ form a thin set. For take a beginning and its interval. $F$ does not contain the whole interval, so inside it there is a number outside $F$, and around this one a small interval that is free of $F$. In there we find the interval of a longer beginning.
 
-[^inside]: The number can be chosen away from the two ends of the interval. For if everything between the ends belonged to $F$, the ends would belong to it too, since $F$ is closed.
+(The number can be chosen away from the two ends of the interval. For if everything between the ends belonged to $F$, the ends would belong to it too, since $F$ is closed.)
 
 So my plan works against a list of such sets as well. Nothing in it needs the line. Let us say it for any world with distances. A *ball* consists of all points of the world whose distance from some centre is less than some radius $r > 0$.
 

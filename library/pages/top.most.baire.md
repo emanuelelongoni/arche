@@ -58,7 +58,7 @@ neighbours:
         name: The space must be complete
         says: 'It is not necessary. There is a part of the plane for which (a) holds and which has no complete distance with the same open sets.'
       - name: Dense sets have a common point
-        says: 'One can be sure of it only if they are open, on a list, and the space is complete and not empty. The rational and the irrational numbers are both dense, and they have nothing in common.'
+        says: 'Baire''s theorem promises one if they are open, on a list, and the space is complete and not empty. The rational and the irrational numbers are both dense, and they have nothing in common.'
   next:
     items:
       - atom: top.most.one-bound

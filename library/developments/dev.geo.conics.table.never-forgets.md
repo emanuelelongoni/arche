@@ -50,7 +50,11 @@ If one takes $-n$ in place of $n$, both factors change their signs, and the prod
 Let the ball come to $P$ on the line $L$ and leave it on $L'$. In [the mirror at $P$][^mirror] let $\mu$ be the reflection that turns $L$ into $L'$ and the direction to $F_1$ into the direction to $F_2$. Compare $k(L')$ with $k(L)$.
 +++
 Write $F_1 - P = d_1f_1$ and $F_2 - P = d_2f_2$ with unit vectors $f_1, f_2$. Then $\mu$ exchanges $f_1$ and $f_2$, and $\mu(n)$ is perpendicular to $L'$. A reflection keeps inner products. So
-$$k(L') = d_1d_2\langle f_1, \mu(n)\rangle\langle f_2, \mu(n)\rangle = d_1d_2\langle f_2, n\rangle\langle f_1, n\rangle = k(L) .$$
+$$\begin{aligned}
+k(L') &= d_1d_2\langle f_1, \mu(n)\rangle\langle f_2, \mu(n)\rangle \\
+&= d_1d_2\langle f_2, n\rangle\langle f_1, n\rangle \\
+&= k(L) .
+\end{aligned}$$
 The distances $d_1$ and $d_2$ stay in their places, and the two other factors change places. A product does not care.
 :::
 
@@ -59,6 +63,8 @@ Let $L$ be a line through a point $P$ of an ellipse with different half axes, an
 
 So all lines of the path of a ball have the same number $k$. If $k > 0$, all of them touch one ellipse with the same foci. If $k < 0$, all of them cross the segment between the foci. If $k = 0$, each of them passes through a focus.
 :::
+
+A curve that all lines of the path touch is called a *caustic*, and conics with the same foci are called *confocal*.
 
 Which reflection is $\mu$? Mirror at the tangent or at the normal, it makes no difference for *lines*. For the directions to the foci it is the mirror at the normal, since both foci are on the same side of the tangent.
 
@@ -139,14 +145,19 @@ Which reflection exchanges the directions to the foci? What does it do to $L$ an
 Both foci lie on the same side of the tangent and make equal angles with it. So the reflection $\mu$ in the normal at $P$ exchanges the unit vectors $f_1$, $f_2$ in the directions from $P$ to $F_1$ and $F_2$. The reflections in the tangent and in the normal differ by a half turn about $P$, which carries each line through $P$ to itself. So $\mu$ carries $L$ to $L'$, and $\mu(n)$ is a unit normal of $L'$.
 
 With $F_i - P = d_if_i$ we get
-$$k(L') = d_1d_2\langle f_1, \mu n\rangle\langle f_2, \mu n\rangle = d_1d_2\langle\mu f_1, n\rangle\langle\mu f_2, n\rangle = d_1d_2\langle f_2, n\rangle\langle f_1, n\rangle = k(L) .$$
+$$\begin{aligned}
+k(L') &= d_1d_2\langle f_1, \mu n\rangle\langle f_2, \mu n\rangle \\
+&= d_1d_2\langle\mu f_1, n\rangle\langle\mu f_2, n\rangle \\
+&= d_1d_2\langle f_2, n\rangle\langle f_1, n\rangle \\
+&= k(L) .
+\end{aligned}$$
 Here we used $\langle x, \mu y\rangle = \langle\mu x, y\rangle$, which holds because $\mu$ keeps inner products and $\mu\mu$ is the identity.
 
 A line passes strictly between the foci exactly if they are on different sides, that is, if $k < 0$. Each line of the path is the mirror image of the one before. So if one line has a negative $k$, all have the same negative $k$.
 :::
 
 :::recall guess
-This was your guess about the border, and about how the ball can know:
+The border is an ellipse or a hyperbola with the same foci as the table. The ball knows it by one number, the product of the distances of the two foci from its line, with a sign. No bounce changes it. This was your guess about the border, and about how the ball can know:
 :::
 
 ## What to take with you

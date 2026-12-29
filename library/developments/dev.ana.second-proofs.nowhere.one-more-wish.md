@@ -163,6 +163,8 @@ And yet "no slope at any point" is a wish for each point, too, and there are as 
 This was your guess.
 :::
 
+Repairing one function wish by wish works only if no repair spoils an earlier one. Nobody has to begin anew if each wish is granted by most functions and the wishes fit on a list. Then one function grants them all. What would you do with a wish for each point of the interval?
+
 :::write whole-proof proof | Few functions have a slope
 Let $F_n$ be the set of all continuous $f$ on $[0, 1]$ for which there is $x$ in $[0, 1]$ with $|f(y) - f(x)| \le n|y - x|$ for all $y$ in $[0, 1]$. Prove that each function with a derivative at one point at least lies in some $F_n$, that $F_n$ is closed, and that it contains no ball. You may use that near every continuous function there is a polynomial.
 +++ hint

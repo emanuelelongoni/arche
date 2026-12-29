@@ -129,7 +129,7 @@ So $nL \le 4(LN)^{2/3} + L + 4N$, and one of the numbers $4N$ and $4(LN)^{2/3}$ 
 :::
 
 :::recall guess
-This was your guess about few sums and few products:
+Equal steps give few sums, and equal factors give few products. How far a large set of real numbers can have few of both was open until a short time ago. This was your guess about few sums and few products:
 :::
 
 ## What to take with you

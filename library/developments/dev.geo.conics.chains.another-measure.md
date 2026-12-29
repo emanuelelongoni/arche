@@ -150,7 +150,7 @@ Let $L = \int_0^{2\pi} g$. As $g$ has the period $2\pi$, $G(\theta + 2\pi j) = G
 :::
 
 :::recall guess
-This was your guess about what is equal in all steps:
+The steps are equal in another measure of the circle, one with a density. In this measure every step is the same turn. This was your guess about what is equal in all steps:
 :::
 
 ## What to take with you

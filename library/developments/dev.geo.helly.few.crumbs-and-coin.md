@@ -185,7 +185,7 @@ is an average of the $x_i$ with $i \in I$ and also of the $x_j$ with $j \in J$. 
 :::
 
 :::recall guess
-This was your guess for the ball of glass:
+For the ball one tests four crumbs at a time, one more than the dimension. This was your guess for the ball of glass:
 :::
 
 ## What to take with you

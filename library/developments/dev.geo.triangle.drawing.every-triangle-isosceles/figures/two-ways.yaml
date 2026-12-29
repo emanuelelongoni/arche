@@ -1,0 +1,39 @@
+# How the two proofs of the theorem on equal bisectors hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs that a triangle with two equal bisectors has two equal sides. The left one compares the two terms of each square for a smaller than b.
+  The right one factors the difference of the squares. Both use the length of a bisector, and both use that the sides are positive.
+caption: 'The first proof compares two differences term by term. The second computes the difference of the squares once and for all. Both need a sign, and for exterior bisectors both break down.'
+height: {wide: 620, narrow: 700}
+ground: {wide: 480, narrow: 552}
+rooms:
+  goal:
+    text: 'If $w_A = w_B$,<br>then $a = b$'
+    wide: [50, 50, 40, 84]
+    narrow: [50, 50, 70, 84]
+    tone: goal
+  compare:
+    text: '**Compare**<br>for $a < b$ less is taken<br>from the larger number,<br>so $w_A > w_B$'
+    wide: [23, 210, 36, 132]
+    narrow: [24, 214, 45, 156]
+  factor:
+    text: '**Factor**<br>$w_A^2 - w_B^2$ is $b - a$<br>times a positive number'
+    wide: [77, 210, 36, 110]
+    narrow: [77, 214, 43, 136]
+  length:
+    text: 'the length of a bisector<br>$w_A^2 = bc - \frac{a^2bc}{(b + c)^2}$'
+    wide: [50, 382, 42, 100]
+    narrow: [50, 412, 74, 104]
+    tone: shared
+  ground:
+    text: 'the sides $a, b, c$ are positive'
+    wide: [50, 548, 44, 64]
+    narrow: [50, 624, 76, 70]
+    tone: ground
+struts:
+  - [compare, goal, 14, -20]
+  - [factor, goal, 14, 20]
+  - [length, compare, 12, -16]
+  - [length, factor, 12, 16]
+  - [ground, length, 16, 0]
+  - [ground, compare, 12, -90]
+  - [ground, factor, 12, 90]

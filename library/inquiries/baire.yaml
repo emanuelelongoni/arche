@@ -34,21 +34,22 @@
     Suppose that changing finitely many digits of a number never changes whether it has the property. Then the property is never undecided for chance: it holds with probability $0$ or $1$, if it is of a reasonable kind. For the other sense there is a similar law. You may look up both, under the names of Kolmogorov and of Baire.
   why: |-
     *Chance and topology.* Both are ways to neglect something. One sees what each of them is only beside the other.
-- id: moves
-  title: A game against thin sets
+- id: ruler
+  title: A game with a ruler
   question: |-
-    Two players have a set $A$ of real numbers before them. The first chooses an interval of positive length, with its ends. The second chooses one inside it, the first one inside this, and so on. The second player wins if no number of $A$ lies in all the intervals.
+    Two players choose closed intervals of real numbers in turn, each inside the one before. The first interval may have any length. After that each interval must have *exactly one third* of the length of the one before. In the end one number lies in all the intervals. The first player wants it to lie in a set $A$, the second does not.
 
-    1. Play with $A$ the rational numbers, with $A$ the irrational numbers, and with $A$ Cantor's dust. Who can always win, and how?
-    2. Show that the second player can always win if $A$ is meagre.
-    3. Suppose that $A$ contains all points of some interval except a meagre set. Show that the first player can always win.
-    4. Now suppose that the second player has a plan that always wins. Must $A$ be meagre? Think of all that can happen while the second player follows the plan, and try to choose countably many families of intervals that do not overlap.
-    5. Change the rules. The players write digits in turn, and the number that arises lies in $A$ or not. For which sets does the second player win now? Or let each player choose intervals only from a given family. What is still true?
+    1. Let $A$ be a single point, and then a set whose points fit on a list. Find a plan for the second player.
+    2. In the game without a ruler the second player can avoid every meagre set. Look at the proof and find the line that breaks here.
+    3. Let $A$ be the set of those numbers in whose decimal digits no very long block of sevens occurs: for each number of $A$ there is a bound $k$ such that $k$ sevens never stand side by side. Show that $A$ is meagre and that the *first* player can force the number into $A$. Which places on the line are dangerous when the interval has the length $10^{-n}$, and how many of them are near?
+    4. Now let the ruler be another one: each interval has the share $c$ of the one before, with a fixed $c$ between $0$ and $1$. For which $c$ can you prove that the second player can avoid Cantor's dust? For which $c$ does your plan of the third part still work?
+    5. Suppose that the first player can force the number into $A$, and also into $B$. Can they force it into both at once? In the game without a ruler one deals with $A$ and $B$ at different turns. What does the ruler do to this idea? Find a condition on $A$ and $B$ that is enough.
   good:
-    - "A plan is a rule that gives an answer to every position, and it is written down as such."
-    - "In the third and the fourth part it is said which intervals are considered, and why countably many are enough."
-    - "One changed game has an answer that differs from the first, with a proof."
+    - "A plan is written down as a rule that gives an answer to every position."
+    - "In the third part it is calculated how far the number stays away from each dangerous place, and at which turn this is settled."
+    - "In the fourth part it is said which values of the share are proved and which are left open."
+    - "The last part names what a player must be able to do against slower and faster rulers."
   note: |-
-    The first three parts need only what you know. The fourth is a theorem of Banach, and it is hard to find alone. There are sets for which neither player has a plan. To find one you need a choice for uncountably many plans at once.
+    The first three parts need only patience and a drawing of the scales. Games of this kind were studied by Wolfgang Schmidt in the 1960s. Look him up only after the third part.
   why: |-
-    *Games and analysis.* In the proof of Baire's theorem one gives way at each step and keeps some room. The game says that this is not only a proof of it but what the word *meagre* means.
+    *Games and numbers.* Without a ruler the game says exactly which sets are meagre. With a ruler a meagre set may be impossible to avoid, and one learns that there is more than one way for a set to be large.

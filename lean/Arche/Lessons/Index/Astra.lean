@@ -434,6 +434,12 @@ import Arche.Lessons.Astra.ClaimsDevAnaTransformPoissonAlmostTen2.Reconstruction
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Remainders
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Sets
 import Arche.Lessons.Astra.ClaimsDevCatProductsComparisonKnownByArrows1.Worlds
+import Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Columns
+import Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Geometry
+import Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Weights
+import Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged2.Area
+import Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged2.Counts
+import Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged2.Exceptions
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody1.Actions
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody1.Complements
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody1.Coordinates
@@ -1623,4 +1629,5 @@ import Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Pairings
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
+
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

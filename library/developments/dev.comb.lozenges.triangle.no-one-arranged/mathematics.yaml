@@ -11,16 +11,20 @@
   claim: Let n >= 1 and 0 < t < 2n. In every tiling of the hexagon H(n,n,n) (coordinates of comb.lozenges.hexagon) exactly min(t, 2n-t) of the unit segments
     from (t,x) to (t,x+1) are short diagonals. So every tiling has exactly n^2 lozenges of the first kind.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged1/Columns.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Columns.fixed_numbers
+    scope: "Exact short-diagonal count on each internal column and total count of the first kind in each tiling."
 - id: m3
   place: '"Polynomials of low degree"'
   claim: Let n >= 1, 0 <= t <= n, B(x) = (n+t-1-x)(2n-1-x) and E(x) = x(n-t+x). (i) With w as in comb.lozenges.one-line for a = b = c = n, w(x+1) E(x+1)
     = w(x) B(x) for 0 <= x < n+t-1. (ii) For each k >= 0 the polynomial B(x)(x^k - (x+1)^k) + E(x)(x^k - (x-1)^k) is k(4n-1-k) x^k plus a polynomial of
     degree less than k.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged1/Weights.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Weights.low_degree
+    scope: "Detailed balance for the given factorial weight and the exact leading coefficient with lower-degree remainder."
 - id: m4
   place: '"Close to one place"'
   claim: Let d and h be real numbers and m >= 0 an integer. The sum over all closed walks of m steps on the integers from 0 to 0, each step being -1, 0
@@ -34,16 +38,20 @@
     beta - eta = u2 + u3 - u1. If moreover u1, u2, u3 > 0, then the three numbers arccos((uj+uk-ui)/(2 sqrt(uj uk))), where the fraction is cut off at 1
     and -1, have the sum pi.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged1/Geometry.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Geometry.six_distances
+    scope: "Both product identities and sum of all three clipped opposite angles for positive products."
 - id: m6
   place: '"Where the triangle breaks"'
   claim: (i) For real a, b, c > 0 the number 2(a^2 b^2 + b^2 c^2 + c^2 a^2) - a^4 - b^4 - c^4 is positive if and only if a < b+c, b < c+a and c < a+b. (ii)
     If z1 + z2 + z3 = 0 and ui = 1 - zi^2, then 2(u1 u2 + u2 u3 + u3 u1) - u1^2 - u2^2 - u3^2 = 3 - 2(z1^2 + z2^2 + z3^2). (iii) If the zi are the components
     of a vector of length r along three directions with angles of 120 degrees between them, then z1 + z2 + z3 = 0 and z1^2 + z2^2 + z3^2 = 3 r^2 / 2.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged1/Geometry.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Geometry.breaks
+    scope: "Strict triangle test, quartic cancellation for zero-sum components and projection identities."
 - id: m7
   place: '"Nearly all, but not all"'
   claim: Let n >= 1, 0 < t < 2n, let all tilings of H(n,n,n) have the same chance, and let A be a set of integers. The number of the walkers on the line
@@ -64,16 +72,20 @@
   claim: Let a, b, c > 0. For 0 <= x <= c put u2 = x(a+c-x) and u3 = (b+x)(c-x). Then 2 u2 u3 - u2^2 - u3^2 = -(u2-u3)^2 <= 0, with equality if and only
     if x = bc/(a+b), and this number lies strictly between 0 and c.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged1/Geometry.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Geometry.touches_once
+    scope: "Nonpositive expression and its unique strict-interior equality point on the whole segment."
 - id: m10
   place: The tool on the triangle, and "Six distances"
   claim: Let r be the distance of a point P in the interior of the regular hexagon with the inradius 1 from its centre. On the segment from the centre to
     a corner, for r < 1, the angle opposite to the root of the product for the direction of neither side at this corner is arccos(1 - 2/(4 - 3 r^2)) and
     increases strictly with r from pi/3 to pi.
   lean:
-    status: open
-    scope: To be written.
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged1/Geometry.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Geometry.corner_angle
+    scope: "Angle on the corner ray, exact strict increase and endpoint values."
 - id: m11
   place: The tool on tilings drawn by lot
   claim: For positive integers a, b, c the number of tilings of H(a,b,c) is the product of (i+j+c-1)/(i+j-1) over 1 <= i <= a and 1 <= j <= b.

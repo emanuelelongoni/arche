@@ -32,8 +32,10 @@ piles:
       the hexagon. On $10$ of them there is a walker. The numbers for all inner lines are $1, 2, \ldots, 9, 10, 9, \ldots,
       2, 1$, and their sum is $100$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged1/Columns.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Columns.fixed_numbers
+      scope: "The general count for the regular hexagon with any side n and any inner line t. The question is the case n = 10 and t = 15, where it gives 5 and 100."
   - id: dev.comb.lozenges.triangle.no-one-arranged/two-walkers
     marks:
       purpose: count-ways-apart
@@ -52,8 +54,10 @@ piles:
       the ban the lower walker has $\binom31 = 3$ ways and the upper one $\binom32 = 3$, together $9$. In exactly one of
       these pairs they meet: the lower one goes up at once, and the upper one stays in the first step.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged2/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged2.Counts.two_walkers
+      scope: "Eight pairs of three-step stay-or-rise walks with the stated starts and final places, distinct at every time."
 - name: together
   title: A law for two
   show: 1
@@ -83,8 +87,10 @@ piles:
     explanation: The squares of the distances are $1$ for three pairs, $4$ for two pairs and $9$ for the pair $0, 3$. The
       sum is $20$. The pairs with the place $0$ give $1 + 4 + 9 = 14$ of $20$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged2/Counts.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged2.Counts.equal_weights
+      scope: "Exact total weight and both event weights normalized over unordered distinct pairs."
 - name: share
   title: Read off a share
   show: 1
@@ -208,8 +214,10 @@ piles:
     explanation: The curve is the inscribed circle. If its radius is $1$, its area is $\pi$, and the hexagon has the area
       $2\sqrt3$. The quotient is $\frac\pi{2\sqrt3} \approx 0.907$.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged2/Area.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged2.Area.how_much_is_quiet
+      scope: "Exact hexagon and inscribed-disk areas for every positive inradius and a rounded outside percentage of nine. That the curve is the inscribed circle is comb.lozenges.typical and not part of it."
   - id: dev.comb.lozenges.triangle.no-one-arranged/which-corners
     marks:
       purpose: kind-at-a-corner
@@ -262,5 +270,7 @@ piles:
       for one tiling in a hundred, or in a million. And such tilings exist for every large $n$: the tiling with three areas,
       each of one kind, that looks like an empty room.'
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged2/Exceptions.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged2.Exceptions.lost_exception
+      scope: "The first two lines follow from the limit, and a finite uniform family with the same limit can have an exception at every positive size. The tiling like an empty room in the explanation is not part of it."

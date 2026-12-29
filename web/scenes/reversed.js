@@ -100,6 +100,16 @@ export const polar = (points, far = 60) =>
       return s >= 0 ? [q, ...cut] : cut;
     });
   }, [[-far, -far], [far, -far], [far, far], [-far, far]]);
+/** The same if the middle lies inside the hull k: the corners belong to the sides of k, however far out they are.
+ *  Otherwise null, for then the places have no end. */
+export const bounded = (k) => {
+  const l = k.map(([a, b], i) => {
+    const [c, d] = k[(i + 1) % k.length];
+    const n = a * d - b * c;
+    return [(d - b) / n, (a - c) / n, n];
+  });
+  return k.length > 2 && l.every((q) => q[2] > 1e-9) ? l.map(([x, y]) => [x, y]) : null;
+};
 export const size = (l) => l.reduce((s, p, i) => s + p[0] * l[(i + 1) % l.length][1] - p[1] * l[(i + 1) % l.length][0], 0) / 2;
 
 // ── Drawing ──────────────────────────────────────────────────────────────────────────────────
@@ -392,7 +402,7 @@ const squares = {
     line(g, [...l, l[0]], INK, narrow ? 1.5 : 2);
     l.forEach((q, i) => dot(g, ...q, i ? (narrow ? 3 : 4.5) : narrow ? 5 : 7.5, i ? CARD : "#FFCF3F", INK, 1.5));
     const n = after.filter((a) => o.k % a === 0).length;
-    return [`back after ${many(o.k, "squaring")}`, many(n, "element"), 12 / o.k, Math.log2(n)];
+    return [`left alone by ${many(12 / o.k, "map")}`, many(n, "element"), 12 / o.k, n];
   },
   press: (o, q, b) => {
     const f = squares.frame(b);
@@ -439,7 +449,8 @@ const zeros = {
     line(g, [at(0, -WIDE), at(0, WIDE)], "rgba(20,52,43,.35)", 1);
     o.Z.forEach(([x, y]) => dot(g, ...at(x, y), narrow ? 6 : 9, LIGHT, INK, 2));
     const n = o.Z.length;
-    return [many(n, "point"), n ? `multiples of degree ${n}` : "all polynomials", n + 1, 6 / (n + 1)];
+    // There are infinitely many polynomials in any case: the beam only shows the direction.
+    return [many(n, "point"), n ? `multiples of a polynomial of degree ${n}` : "all polynomials", n + 1, 6 / (n + 1)];
   },
   press: (o, q, b) => {
     const f = squares.frame(b);
@@ -481,7 +492,7 @@ const worlds = {
       });
     };
     const { B, C } = sheet(pen, q, 12, 8, truth, o.S, row, col);
-    return [`${C.length} true sentences`, B.length ? many(B.length, "world") : "no world", C.length / 2, B.length];
+    return [many(C.length, "sentence follows", "sentences follow"), B.length ? many(B.length, "world") : "no world", C.length, B.length];
   },
   press: (o, q, b) => {
     const t = worlds.grid(b);
@@ -499,7 +510,8 @@ const bodies = {
     const f = bodies.frame(b);
     const at = ([x, y]) => [f.x + x * f.u, f.y - y * f.u];
     const K = hull(o.P);
-    const D = polar(K);
+    const end = bounded(K);
+    const D = end ?? polar(K);
     g.save();
     g.beginPath();
     g.rect(b.x, b.y, b.w, b.h);
@@ -527,8 +539,8 @@ const bodies = {
     k.forEach((q) => dot(g, ...q, narrow ? 7 : 9, GREEN, CARD, 2));
     o.P.map(at).forEach((q) => dot(g, ...q, narrow ? 3.5 : 5, GREEN));
     g.restore();
-    const inside = D.every(([x, y]) => Math.max(Math.abs(x), Math.abs(y)) < 59);
-    return [many(K.length, "corner"), inside ? many(K.length, "side") : "has no end", size(K), inside ? size(D) : 30];
+    const area = (l) => `area ${size(l) < 100 ? size(l).toFixed(1) : Math.round(size(l))}`;
+    return [`${many(K.length, "corner")}, ${area(K)}`, end ? `${many(K.length, "side")}, ${area(D)}` : "has no end", size(K), end ? size(D) : 30];
   },
   press: (o, q, b) => {
     const f = bodies.frame(b);

@@ -41,14 +41,14 @@ So there is always a second picture that stands on its head. But this does not s
 
 [[turnover|Exchange the two]]
 
-If all chosen hours are multiples of $g$, where $g$ is the greatest common divisor of them and $12$, then a question $k$ is answered with yes by all exactly if $kg$ is a multiple of $12$. So the partner consists of the multiples of $\frac{12}g$, and there are $g$ of them. The way back gives the multiples of $g$, and there are $\frac{12}g$. **So the closed sets are the six regular patterns, one for each divisor of $12$, and the sizes of two partners always have the product $12$.** {clock}
+Let $g$ be the greatest common divisor of the chosen hours and $12$. If nobody is chosen, $g$ is $12$. Then a question $k$ is answered with yes by all exactly if $kg$ is a multiple of $12$. For the chosen hours are multiples of $g$, and $g$ is a sum of multiples of them and of $12$. So the partner consists of the multiples of $\frac{12}g$, and there are $g$ of them. The way back gives the multiples of $g$, and there are $\frac{12}g$. **So the closed sets are the six regular patterns, one for each divisor of $12$, and the sizes of two partners always have the product $12$.** {clock}
 
 Here not only the direction is turned round, but the size as well. Twice as many hours, half as many questions. This is more than the table had promised, and it can be heard.
 
 ## Waves
-@ Why can a short tone not have a pitch?
+@ Why can a short tone not have one exact pitch?
 
-[[#comb]]Let the question $k$ be a wave that makes $k$ rounds while the hour goes round once: at the hour $h$ it has the value $\omega^{kh}$, where $\omega$ is a twelfth of a full turn. To say yes means that the wave has the value $1$ there. Every function $f$ on the twelve hours is made of these waves, and the wave $k$ has the share
+[[#comb]]Let the question $k$ be a wave that makes $k$ rounds while the hour goes round once: at the hour $h$ it has the value $\omega^{kh}$, where $\omega$ is a twelfth of a full turn. To say yes means that the wave has the value $1$ there. Every function $f$ on the twelve hours is made of these waves, and up to the factor $\frac1{12}$ the share of the wave $k$ is
 $$\hat f(k)=\sum_h f(h)\,\omega^{-kh} .$$
 
 *Press hours on the left clock.* There $f$ is $1$, elsewhere $0$. On the right one sees how strong each wave is in it.
@@ -57,11 +57,11 @@ $$\hat f(k)=\sum_h f(h)\,\omega^{-kh} .$$
 
 If the hours are one of the six patterns, **then exactly the waves of the partner occur, and all others are missing.** {comb} For let $a$ be an hour of the pattern to which the wave does not say $1$. If one shifts the pattern by $a$, it stays the same. But the sum is multiplied by a number that is not $1$. So the sum is $0$.
 
-[[#uncertain]]And if the hours are not a pattern? Then there is no partner, and still something remains. **If $f$ is not zero at $s$ hours, with $s\ge1$, and $t$ waves occur in it, then** {uncertain}
+[[#uncertain]]And if the hours are not a pattern? Then the waves that occur need not be the partner any more. In the hours $1$ and $7$ all six even waves occur, but only the question $0$ gets a yes from both. Still something remains. **If $f$ is not zero at $s$ hours, with $s\ge1$, and $t$ waves occur in it, then** {uncertain}
 $$s\cdot t\ \ge\ 12 .$$
-Let $M$ be the greatest size that $f$ reaches, and $N$ the greatest that $\hat f$ reaches. The sum for $\hat f$ has $s$ terms that are not zero, so $N\le sM$. One gets $f$ back as $f(h)=\frac1{12}\sum_k\hat f(k)\,\omega^{kh}$, and this sum has $t$ terms, so $M\le\frac{tN}{12}$. Together $M\le\frac{st}{12}M$.
+Let $M$ be the greatest size that $f$ reaches, and $N$ the greatest that $\hat f$ reaches. The sum for $\hat f$ has $s$ terms that are not zero, so $N\le sM$. One gets $f$ back as $f(h)=\frac1{12}\sum_k\hat f(k)\,\omega^{kh}$. For if one puts in what $\hat f(k)$ is, then $f(j)$ is multiplied by $\frac1{12}\sum_k\omega^{k(h-j)}$. For $j=h$ this is $1$. Otherwise the sum does not change if it is multiplied by $\omega^{h-j}$, which is not $1$, so it is $0$. The sum for $f(h)$ has $t$ terms that are not zero, so $M\le\frac{tN}{12}$. Together $M\le\frac{st}{12}M$, and $M$ is not $0$.
 
-A click lasts one moment, and all waves are in it. A pure tone has one wave, and it is everywhere. On the number line, in place of twelve hours, this becomes [the inequality of Heisenberg](/atom/ana.hilbert.uncertainty). *What is narrow here is wide there*, and no instrument is to blame for it.
+A click lasts one moment, and all waves are in it. A single wave is everywhere. On the number line, in place of twelve hours, there is a related law, [the inequality of Heisenberg](/atom/ana.hilbert.uncertainty). It no longer counts places. It says that a function that is concentrated near one point must change strongly, and so has fast waves in it. *What is narrow here is wide there*, and no instrument is to blame for it.
 
 A wave comes back to where it was. So one can also wind it up, and look at it from the side.
 
@@ -74,7 +74,9 @@ A wave comes back to where it was. So one can also wind it up, and look at it fr
 
 Take one of the six patterns, with $d$ hours, and *glue together what lies above the same point and belongs to the same pattern, shifted or not*. The thread falls onto itself, and what remains goes round only $\frac{12}d$ times. {coil} The larger the pattern, the shorter the coil. With one hour nothing is glued, and with all twelve only the circle is left. And there is nothing else between: every thread in one piece that lies over the circle, and under the first one, comes about in this way.
 
-So it is for every space that has windings above it, if it is not too wild. Its closed ways form a group, and [the coverings belong to the subgroups](/atom/top.coverings.classification): a large covering to a small subgroup.
+So it is for every space in one piece, if it is not too wild. Choose a point in it, and take the closed ways that begin and end there. Two of them count as the same if one can be pulled into the other while the ends stay. Then they form a group. Now take the coverings in one piece, and choose in each a point above the first one. [They belong to the subgroups](/atom/top.coverings.classification), a large covering to a small subgroup.
+
+On the circle a closed way is known by its number of rounds, so the group consists of the whole numbers. The thread with twelve rounds belongs to the multiples of $12$. The subgroups that contain these are the multiples of $m$, one for each divisor $m$ of $12$, and they belong to the threads with $m$ rounds. That is why there is nothing else between.
 
 The same picture had been seen before anybody spoke of coverings. In place of circles there were numbers.
 
@@ -85,9 +87,13 @@ The same picture had been seen before anybody spoke of coverings. In place of ci
 
 [[k1|After 1 squaring]] [[k2|2]] [[k3|3]] [[k4|4]] [[k6|6]] [[k12|12]]
 
-Let the elements be the rows of a table, and let the question $k$ be: *are you back after $k$ squarings?* Those that say yes for a given $k$ are red. **There are $2^g$ of them, where $g$ is the greatest common divisor of $k$ and $12$, and they are a field themselves.** {field} (Whoever is back after $k$ and after $12$ squarings is back after $g$. And $x^{2^g}=x$ has exactly $2^g$ solutions here, since all elements except $0$ are powers of one of them.) So for the divisors $1,2,3,4,6,12$ there are fields with $2,4,8,16,64$ and $4096$ elements, and there are no others in it.
+Let the elements be the rows of a table, and let the question $k$ be: *are you back after $k$ squarings?* Those that say yes for a given $k$ are red. **There are $2^g$ of them, where $g$ is the greatest common divisor of $k$ and $12$, and they are a field themselves.** {field} So for the divisors $1,2,3,4,6,12$ there are fields with $2,4,8,16,64$ and $4096$ elements, and there are no others in it.
 
-The more squarings must leave everything alone, the smaller the field. In place of the twelve squarings, Évariste Galois takes all the ways to exchange the solutions of an equation. For them he sees, before he is twenty-one, what is taught today as [his theorem](/atom/fld.galois.correspondence): *every* group of exchanges is closed, and so is *every* field between. That is not contained in the table. It is the reason why one can find out from a group whether an equation can be solved with roots.
+*Why?* Whoever is back after $k$ and after $12$ squarings is back after $g$, and the other way round. The $4095$ elements other than $0$ form a group under multiplication, so $x^{4095}=1$ for each of them. So all $4096$ elements are zeros of $X^{4096}-X$. Since $2^g-1$ divides $4095$, the polynomial $X^{2^g}-X$ is a factor of it, and so it has $2^g$ different zeros here. And with $x$ and $y$ also $x+y$, $xy$ and $\frac1x$ are back, since squaring respects sums and products. Now let any field with $q$ elements lie in the large one. The large one is a space of some dimension over it, so $4096$ is a power of $q$, and $q=2^e$ with a divisor $e$ of $12$. As before $x^q=x$ holds for its elements. So they are the $2^e$ elements that are back after $e$ squarings.
+
+To square once, twice, up to twelve times makes twelve maps. If $k$ divides $12$, everybody who is back after $k$ squarings is left alone by the $\frac{12}k$ maps that square $k$, $2k$, and so on up to $12$ times. These are the numbers on the beam. The more maps must leave everything alone, the smaller the field.
+
+Évariste Galois looks at the solutions of an equation in the same way. In place of the squarings he takes those ways to exchange them that keep every relation between them in which only known numbers occur. For $x^2=2$ one can exchange $\sqrt2$ and $-\sqrt2$. For $x^2=1$ one cannot exchange the solutions, for $1\cdot1=1$, but $(-1)(-1)$ is not $-1$. What he sees before he is twenty-one is taught today, in the language of fields, as [his theorem](/atom/fld.galois.correspondence). Let the large field consist of all that can be computed from the solutions of an equation, all of them together and all different. Then *every* group of such exchanges is closed, and so is *every* field between. With only one of the three cube roots of $2$ this would fail. So it is not contained in the table. It is the reason why one can find out from a group whether an equation between numbers can be solved with roots.
 
 And if one does not ask how the solutions are exchanged, but simply where they are?
 
@@ -100,9 +106,9 @@ And if one does not ask how the solutions are exchanged, but simply where they a
 
 If the points are $a_1,\dots,a_n$, all different, their partner consists of all multiples of
 $$(z-a_1)(z-a_2)\cdots(z-a_n).$$
-More points, fewer polynomials. And the way back gives the same points again. **So every finite set of points is closed.** {points} But an infinite one is not, unless it is the whole plane. For only the polynomial $0$ is zero on it, and $0$ is zero everywhere. *An equation of this kind that holds at infinitely many points holds everywhere.*
+More points, fewer polynomials. And the way back gives the same points again. (There are always infinitely many polynomials. The beam only shows that with each further point some are lost.) **So every finite set of points is closed.** {points} But an infinite one is not, unless it is the whole plane. For only the polynomial $0$ is zero on it, and $0$ is zero everywhere. *An equation of this kind that holds at infinitely many points holds everywhere.*
 
-On the other side something is lost as well. $z=0$ and $z^2=0$ have the same solution. So if one begins with the multiples of $z^2$, one comes back with the multiples of $z$. David Hilbert showed, for any number of unknowns, that this is all that is ever lost: a polynomial that comes along has a power that was there before. The main step to it is that [equations without a common solution contradict each other](/atom/ring.comm.weak-nullstellensatz) openly. With two unknowns the solutions can be curves, and with three also surfaces, and each further equation can cut something away.
+On the other side something is lost as well. $z=0$ and $z^2=0$ have the same solution. So if one begins with the multiples of $z^2$, one comes back with the multiples of $z$. David Hilbert showed, for any number of unknowns and with complex numbers, that this is all that is ever lost. Begin with some polynomials, and with everything that can be made from them, the sums of multiples of them. If a polynomial $f$ comes along, then one of its powers can be made from them. The main step to it is that [equations without a common solution contradict each other](/atom/ring.comm.weak-nullstellensatz) openly: then the number $1$ can be made from them. One uses this with a new unknown $T$ and the further equation $T\cdot f=1$. With two unknowns the solutions can be curves, and with three also surfaces, and each further equation can cut something away.
 
 Equations are sentences, and points are places where they are true. One can do the same with all other sentences.
 
@@ -113,11 +119,11 @@ Equations are sentences, and points are places where they are true. One can do t
 
 [[wet|It rains]] [[ifthen|If it rains, there is wind]] [[forget|Forget all]]
 
-The worlds in which all of them hold remain red. More axioms, fewer worlds. Go back: which sentences are true in all the worlds that are left? Those that you have chosen, and some more. *These more are the conclusions.* So to be closed means here that one has already drawn all of them, and the third rule says that the conclusions of all conclusions are nothing new. {follow}
+The worlds in which all of them hold remain red. More axioms, fewer worlds. Go back: which sentences are true in all the worlds that are left? Those that you have chosen, and perhaps some more. *All of them together are what follows.* So to be closed means here that nothing follows that one does not have already, and the third rule says that what follows from all that follows is nothing new. {follow}
 
 If the axioms contradict each other, no world is left, and then every sentence follows. That is the lowest corner on the one side and the highest on the other.
 
-But is a conclusion really something that somebody can write down, step by step, or only something that happens to be true everywhere? For sentences of this kind both are the same. [That is a theorem](/atom/logic.models.completeness), and like Galois' and Hilbert's it is not contained in the table.
+But is a conclusion really something that somebody can write down, step by step, or only something that happens to be true in every world that the axioms leave? For sentences of this kind both are the same. [That is a theorem](/atom/logic.models.completeness), and like Galois' and Hilbert's it is not contained in the table.
 
 In all these tables one thing was asked, and another one answered. There is one in which both are of the same kind.
 
@@ -130,14 +136,14 @@ For a point $y$ other than $0$ this asks whether $x$ lies on the right side of a
 
 [[tri|Three corners]] [[quad|Four]] [[hex|Six]] [[many|Many]]
 
-The partner is red. **Every corner of the one is a side of the other**, if the middle lies inside. {sides} Pull a corner out, and the side that belongs to it moves in. In space a cube becomes an octahedron in this way, and a solid with twelve faces becomes one with twelve corners.
+The partner is red. **Every corner of the one is a side of the other**, if the middle lies inside. {sides} Pull a corner out, and the side that belongs to it moves in. In space a cube becomes an octahedron in this way, and a convex solid with twelve faces and the middle inside becomes one with twelve corners.
 
 [[#bipolar]]Which bodies are closed? *Those that contain the middle, are convex, and contain their border.* {polar} For if a point lies outside such a body, there is a line between them that does not go through the middle, and the line is a question to which the whole body says yes and the point says no. So one can know [such a body](/atom/geo.convex-bodies.polar) from inside, by its points, or from outside, by its walls, and each of the two lists determines the other.
 
 ## What the table knows
 @ Is it always the same reason?
 
-[[#six]]Here is the clock once more, with its six patterns, each joined to those that are next in size. *Turn it over.*
+[[#six]]Here is the clock once more, with its six patterns, each joined to the larger ones that contain it with no other pattern between. *Turn it over.*
 
 [[turn|Turn it over]] [[names|Other names]]
 
@@ -145,7 +151,7 @@ Below stands what is small, above what is large. After half a turn it is the sam
 
 That everything stands on its head has *one* reason in all these places: somewhere there is a table with yes and no. That needs no miracle, and nothing has to be proved a second time.
 
-But what makes each place worth a journey is different each time. That the sizes have a fixed product, on the clock, is counting. That a tone and its waves cannot both be narrow holds also where nothing is closed. That no subgroup and no field between is missing was seen by Galois. That a polynomial comes along only if a power of it was there was proved by Hilbert. That what is true everywhere can also be proved is a theorem of logic. That a point outside a body can be cut off by a line is geometry. *The table says that there is a partner. It does not say who it is.*
+But what makes each place worth a journey is different each time. That the sizes have a fixed product, on the clock, is counting. That a function and its waves cannot both be narrow holds also for hours that are not a closed set. That no subgroup and no field between is missing was seen by Galois. That a polynomial comes along only if a power of it can be made from the given ones was proved by Hilbert. That what is true in all the worlds of the axioms can also be proved from them is a theorem of logic. That a point outside a body can be cut off by a line is geometry. *The table says that there is a partner. It does not say who it is.*
 
 And not everything that is turned round belongs here. When the price goes up, people often buy less. But that is an observation, and there is no table of yes and no from which it would have to follow.
 

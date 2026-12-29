@@ -272,13 +272,15 @@ const threads = {
   },
 };
 
+const signed = (v) => (Math.abs(v) < 1e-9 ? 0 : Math.sign(v));
 const arrows = {
   frame: (b) => ({ u: Math.min(b.w, b.h) / 6.4, x: b.x + b.w * 0.36, y: b.y + b.h * 0.68 }),
   value: (o) => o.a[0] * o.b[1] - o.a[1] * o.b[0],
-  sign: (o) => (Math.abs(arrows.value(o)) < 0.02 ? 0 : Math.sign(arrows.value(o))),
+  // Zero only up to the rounding of the machine: a thin parallelogram still has its sign.
+  sign: (o) => signed(arrows.value(o)),
   lines: (o) => {
     const v = arrows.value(o);
-    return [Math.abs(v) < 0.05 ? "area 0" : `area about ${text(v.toFixed(1))}`];
+    return [!signed(v) ? "area 0" : Math.abs(v) < 0.05 ? `area nearly 0, but ${v > 0 ? "positive" : "negative"}` : `area about ${text(v.toFixed(1))}`];
   },
   draw: ({ g, o, c, b, narrow }) => {
     const f = arrows.frame(b);
@@ -436,8 +438,8 @@ const triangle = {
   hint: "Press a point",
   press: (o, q, b) => {
     const [d, k] = POINTS.map((_, i) => [Math.hypot(...triangle.place(b, i).map((v, j) => v - q[j])), i]).sort((x, y) => x[0] - y[0])[0];
-    if (d > 30) return false;
     const l = allowed(k);
+    if (d > 30 || l.length < 2) return false;
     o.colours[k] = l[(l.indexOf(o.colours[k]) + 1) % l.length];
     return true;
   },
@@ -496,11 +498,12 @@ const electrons = {
     return { x: b.x + (b.w - s) / 2, y: b.y + (b.h - s) / 2, s };
   },
   value: (o) => pairState(STATES[o.state], o.like, ...o.pair),
-  sign: (o) => (Math.abs(electrons.value(o)) < 0.004 ? 0 : Math.sign(electrons.value(o))),
+  sign: (o) => signed(electrons.value(o)),
   lines: (o) => {
-    if (o.like > 0.995) return ["the same state twice:", "f = 0 everywhere"];
+    if (o.like > 1 - 1e-9) return ["the same state twice:", "f = 0 everywhere"];
     const v = electrons.value(o);
-    return Math.abs(v) < 0.05 ? ["f(x, y) near 0"] : [`f(x, y) ≈ ${text(v.toFixed(1))}`, `f(y, x) ≈ ${text((-v).toFixed(1))}`];
+    if (!signed(v)) return ["f(x, y) = 0"];
+    return Math.abs(v) < 0.05 ? [`f(x, y) nearly 0, but ${v > 0 ? "positive" : "negative"}`] : [`f(x, y) ≈ ${text(v.toFixed(1))}`, `f(y, x) ≈ ${text((-v).toFixed(1))}`];
   },
   draw: ({ g, o, c, b, narrow }) => {
     const f = electrons.frame(b);
@@ -599,7 +602,7 @@ export default {
       seat: 0, tone: null, target: 1, queue: 0, tiles: START, place: [...Array(17)].map((_, v) => [(START.indexOf(v) + 4) % 4, Math.floor(Math.max(0, START.indexOf(v)) / 4)]),
       first: [0, 1, 4, 3, 2, 5, 6], second: [2, 0, 1, 3, 4, 6, 5], ends: null, ends2: null, twice: false, two: 1, bent: 0, bending: 0, crossings: [3, 0],
       a: [2.4, 0.5], b: [0.7, 2], far: 0.25, farTo: 0.25, seam: 0, twist: true, halved: false,
-      prime: 0, times: 3, state: 0, like: 0, likeTo: 0, pair: [0.68, 0.3], seven: [1, 2, 3, 4, 5, 6, 0], road: [], numbered: false, spot: null,
+      prime: 0, times: 3, state: 0, like: 0, likeTo: 0, pair: [0.68, 0.3], seven: [0, 1, 2, 3, 4, 5, 6], road: [], numbered: false, spot: null,
     });
     let seed = 5;
     o.chance = (n) => {
@@ -615,10 +618,11 @@ export default {
     };
     const last = () => (o.twice ? "second" : "first");
     const tween = (a, b) => (o.play = { from: [o.a, o.b], to: [a, b], t: still ? 1 : 0 });
-    // The gap first goes to the top, unless it is already on its way there.
+    // The gap first goes to the top, unless it is already on its way there. A round is taken as a whole or not at all.
     const round = (which) => {
+      if (o.road.length > 18) return;
       const from = o.road.length ? o.road.at(-1) : o.seven.indexOf(0);
-      Object.assign(o, { queue: 0, numbered: true, road: [...o.road, ...home(from), ...ROUNDS[which]].slice(0, 24) });
+      Object.assign(o, { queue: 0, numbered: true, road: [...o.road, ...home(from), ...ROUNDS[which]] });
     };
     const act = {
       mix: () => (o.queue = 60),
@@ -655,7 +659,7 @@ export default {
         const [i, j] = two(6);
         o.seven = exchanged(o.seven, l[i], l[j]);
       },
-      start: () => Object.assign(o, { queue: 0, road: [], seven: [1, 2, 3, 4, 5, 6, 0] }),
+      start: () => Object.assign(o, { queue: 0, road: [], seven: [0, 1, 2, 3, 4, 5, 6] }),
     };
     o.el.addEventListener("click", (e) => act[e.target.closest?.("[data-do]")?.dataset.do]?.());
     const point = (e) => {

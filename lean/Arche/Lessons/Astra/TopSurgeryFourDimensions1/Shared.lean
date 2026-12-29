@@ -115,5 +115,64 @@ lemma fix_value (a : ℝ) (v : V) : ∃ b : Param V, atAngle b a = 0 ∧ speed b
   · simp only [atAngle]; module
   · simp only [speed,smul_smul,← add_smul,← sq,neg_sq,Real.sin_sq_add_cos_sq,one_smul]
 
+/-! The spun plane. Product norms are maximum norms. The two
+Euclidean lengths used below are written out in coordinates. Hole j
+in Fin n has number j+1 in the text, and none is the outside rim. -/
+abbrev Plane := ℝ × ℝ
+abbrev Space := ℝ × ℝ × ℝ
+abbrev Five := Plane × Space
+abbrev Rim (n : ℕ) := Option (Fin n)
+
+variable {n : ℕ}
+
+def center : Rim n → Plane
+  | none => ((n:ℝ)/2,1/2)
+  | some j => ((j.val:ℝ)+1/2,1/2)
+def axes : Rim n → Plane
+  | none => ((n:ℝ)/2+1,3/2)
+  | some _ => (1,1)
+def rimRad : Rim n → ℝ
+  | none => 2
+  | some _ => 1/8
+def coreRad : Rim n → ℝ
+  | none => 1
+  | some _ => 1/6
+def sign : Rim n → ℝ
+  | none => -1
+  | some _ => 1
+def coords (i : Rim n) (q : Plane) : Plane :=
+  ((q.1-(center i).1)/(axes i).1,(q.2-(center i).2)/(axes i).2)
+def point (i : Rim n) (z : Plane) : Plane :=
+  ((center i).1+(axes i).1*z.1,(center i).2+(axes i).2*z.2)
+def rho (i : Rim n) (q : Plane) := ‖coords i q‖
+
+/-- Nonnegative means on the permitted side. -/
+def gap (i : Rim n) (r s : ℝ) := sign i * (r-s)
+def flat (i : Rim n) (q : Plane) := gap i (rho i q) (rimRad i)
+def coreGap (i : Rim n) (q : Plane) := gap i (rho i q) (coreRad i)
+def fourth (z : Plane) := z.1^4 + z.2^4
+def quartic (i : Rim n) (q : Plane) :=
+  gap i (fourth (coords i q)) (rimRad i ^ 4)
+def P (n : ℕ) : Set Plane := {q | ∀ i : Rim n, 0 ≤ flat i q}
+def core (n : ℕ) : Set Plane := {q | ∀ i : Rim n, 0 ≤ coreGap i q}
+def Q (n : ℕ) : Set Plane := {q | ∀ i : Rim n, 0 ≤ quartic i q}
+def gamma : ℝ := (1/6:ℝ)^4 - (1/8:ℝ)^4
+def clip (t : ℝ) := t + Real.smoothTransition (2*t/gamma-1) * (1-t)
+def height (n : ℕ) (q : Plane) := ∏ i : Rim n, clip (quartic i q)
+def sq (w : Space) := w.1^2+w.2.1^2+w.2.2^2
+def length (w : Space) := Real.sqrt (sq w)
+def equation (n : ℕ) (z : Five) := sq z.2 - height n z.1
+def level (n : ℕ) : Set Five := {z | equation n z = 0}
+
+def cube : Set Space := Metric.closedBall 0 1
+def body (n : ℕ) : Set Five :=
+  (P n ×ˢ frontier cube) ∪ (frontier (P n) ×ˢ cube)
+def base : Plane := (0,-1/2)
+def pole : Space := (0,0,1)
+def top (u : Plane) : Space := (u.1,u.2,1)
+def faceDomain (n : ℕ) : Set (Plane × Plane) :=
+  interior (core n) ×ˢ Metric.ball 0 1
+def face (z : Plane × Plane) := (z.1,top z.2)
+
 end
 end Arche.Lessons.Astra.TopSurgeryFourDimensions1.Shared

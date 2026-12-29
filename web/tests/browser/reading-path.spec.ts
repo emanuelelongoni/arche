@@ -154,7 +154,9 @@ test("a journey can end with entries, with a way back and no spurious next step"
   const last = "/atom/" + goal[0];
   await page.goto("/way#atom-" + goal[0]);
   await page.locator("[data-go]").first().click();
-  await page.locator(".next ol a").first().click();
+  await expect(page.locator(".bar")).toContainText("0 of 2");
+  await expect(page.locator(".tree .stage")).toHaveCount(2);
+  await page.locator(".next a.btn").click();
   await expect(page).toHaveURL(first);
   await end(page);
   await expect(previous(page)).toHaveCount(0);
@@ -168,7 +170,11 @@ test("a journey can end with entries, with a way back and no spurious next step"
   await complete(page).click();
   await controls(page).getByRole("link", { name: /Your journey/ }).click();
   await expect(page.locator(".next h2")).toHaveText("You are there");
-  await expect(page.locator(".next [data-met]")).toHaveText(["Mark unread", "Mark unread"]);
+  await expect(page.locator(".bar")).toContainText("2 of 2");
+  await expect(page.locator(".tree .stage.has")).toHaveCount(2);
+  await page.locator(".tree .stage.has").last().click();
+  await page.getByRole("button", { name: "Mark stage incomplete" }).click();
+  await expect(page.locator(".bar")).toContainText("1 of 2");
 });
 
 test("marks on the text reach the signed-in homepage and What next on a second device", async ({ browser }) => {

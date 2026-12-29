@@ -29,5 +29,7 @@ export const KINDS: { key: string; name: string; kinds: ReadonlySet<string> }[] 
   { key: "exercises", name: "Exercises", kinds: new Set(["problem"]) },
 ];
 
+export const planningRoute = (route = "") => route === "plan" || route.startsWith("plan-");
+
 /** Addresses of the reference in Find your way, including older links. */
-export const referenceRoute = (hash: string) => /^#(?:find|reference|(?:theme|themes|az)-[\w.-]+)$/.test(hash) ? hash.slice(1) : "";
+export const referenceRoute = (hash: string) => /^#(?:plan|(?:plan-)?(?:find|reference|(?:theme|themes|az)-[\w.-]+))$/.test(hash) ? hash.slice(1) : "";

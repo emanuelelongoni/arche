@@ -92,8 +92,24 @@
   background-color: var(--canopy-tint);
 }
 
-.find-page {
+.find-page, .page.library {
   max-width: 1024px;
+}
+.page.library {
+  padding-top: clamp(18px, 4vw, 48px);
+}
+.library .search__reference {
+  scroll-margin-top: 70px;
+}
+.search .search__guide {
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.search__guide b {
+  color: var(--sign);
+  font-weight: 500;
 }
 .search__top {
   position: sticky;

@@ -1,3 +1,5 @@
+import type { Place } from "../../lib/search/kinds";
+
 export interface TextLink { title: string; href: string; kind: string }
 
 export interface SavedPlan {
@@ -6,12 +8,14 @@ export interface SavedPlan {
   goals: { title: string; rest: boolean; total: number; done: number }[];
   one: boolean;
   reading: { title: string; href: string; kind: string; minutes: number } | null;
-  entry: { title: string; href: string } | null;
 }
 export function resume(path?: string): Promise<SavedPlan | null>;
 
 export interface SearchJourney {
   included: Set<string>;
-  toggle(place: import("../../lib/search/kinds").Place, remove: boolean): void;
+  courses: Place[];
+  path(href: string): { preview: string; steps: number } | null;
+  canAdd(place: Place): boolean;
+  toggle(place: Place, remove: boolean): void;
 }
 export function searchJourney(): Promise<SearchJourney>;

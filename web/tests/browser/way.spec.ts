@@ -59,7 +59,7 @@ test("the landscape, reference and paths lead to real pages", async ({ page }) =
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/way");
   await expect(page.locator("#main canvas")).toBeVisible();
-  await page.getByRole("link", { name: "Search the reference" }).click();
+  await page.getByRole("link", { name: "Find a journey" }).click();
   await expect(page.locator(".shelf h1")).toHaveText("Reference");
   await expect(page.locator("#q")).toBeFocused();
   await page.locator("#q").fill("Sylow");
@@ -68,7 +68,7 @@ test("the landscape, reference and paths lead to real pages", async ({ page }) =
   await expect(page.locator("#q")).toHaveValue("Sylow");
   await expect(page.locator("#q")).toBeFocused();
   await expect(page.locator("#hits .hit").first()).toBeVisible();
-  await page.getByRole("button", { name: "Close Reference" }).click();
+  await page.getByRole("button", { name: "Close journey search" }).click();
   await expect(page).toHaveURL("/way");
   await page.getByRole("link", { name: "Find anything" }).click();
   await expect(page.locator("#q")).toBeFocused();
@@ -124,9 +124,18 @@ test("an entry outside the readings can be a goal and keeps its own progress", a
   await expect(page.getByText(/Some prerequisites are missing/).first()).toBeVisible();
   await page.locator("[data-go]").first().click();
   await expect(page).toHaveURL(/#journey$/);
-  await page.locator("[data-met]").first().click();
+  await expect(page.locator(".next a.btn")).toHaveAttribute("href", "/atom/" + entry[0]);
+  await page.locator(".next a.btn").click();
+  await expect(page).toHaveURL("/atom/" + entry[0]);
+  const bar = page.getByRole("navigation", { name: "Reading controls" });
+  await expect(bar).toBeAttached();
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await bar.getByRole("button", { name: "Mark complete" }).click();
   await page.reload();
-  await expect(page.locator("[data-met]").first()).toHaveText("Mark unread");
+  await expect(bar.getByRole("button", { name: "Mark complete" })).toHaveAttribute("aria-pressed", "true");
+  await page.goto("/way#journey");
+  await expect(page.locator(".bar")).toContainText("1 of 1");
+  await expect(page.locator(".tree .stage.has")).toBeVisible();
 });
 
 test("long combined journeys and phone journeys default to the tree and can switch views", async ({ page }) => {
@@ -156,14 +165,14 @@ test("long combined journeys and phone journeys default to the tree and can swit
 
 test("Close Reference returns to the opener, including from the alphabetical index", async ({ page }) => {
   await page.goto("/way");
-  const open = page.getByRole("link", { name: "Search the reference" });
-  const close = page.getByRole("button", { name: "Close Reference" });
+  const open = page.getByRole("link", { name: "Find a journey" });
+  const close = page.getByRole("button", { name: "Close journey search" });
   await open.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#q")).toBeFocused();
   await page.getByRole("link", { name: "A to Z", exact: true }).click();
   await page.locator('[data-shelf="az"]').selectOption("groups");
-  await expect(page).toHaveURL(/#az-groups-/);
+  await expect(page).toHaveURL(/#plan-az-groups-/);
   await close.click();
   await expect(open).toBeFocused();
   await expect(page).toHaveURL("/way");

@@ -4,6 +4,10 @@ import { Land } from "./land.js";
 // what no reading tells yet. One comes nearer by steps, and each step has one picture and one kind of name. Only what has
 // its name in the picture can be chosen.
 const TAU = Math.PI * 2;
+// The landscape turns at most half a radian to either side. Five intervals
+// on each side keep the labels close to the projection of their hill.
+const MAX_YAW = 0.5;
+const STEPS = 5;
 const clampTo = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = (t) => {
   t = clampTo(t, 0, 1);
@@ -51,7 +55,8 @@ export function plant(D) {
     fam = D.families.map(() => []);
   D.entries.forEach((e, i) => {
     // Techniques belong to the reference, not to any one subject.
-    if (D.families[e[7]][1] >= 0) (e[4] ? shown[e[5][0]] : fam[e[7]]).push(i);
+    const t = D.families[e[7]][1];
+    if (t !== null && t >= 0) (e[4] ? shown[e[5][0]] : fam[e[7]]).push(i);
   });
   const byName = (a, b) => D.entries[a][1].localeCompare(D.entries[b][1]);
   const where = new Map(),
@@ -180,6 +185,12 @@ export class Grove {
     this.gone = new AbortController();
     this.see = new ResizeObserver(() => this.size());
     this.see.observe(canvas);
+    document.fonts.ready.then(() => {
+      if (!this.gone.signal.aborted) {
+        this.nameLayout = null;
+        this.stir();
+      }
+    });
     if (!Grove.last && !this.still) {
       this.rise = 0;
       this.run("rise", 1, 1500);
@@ -221,20 +232,20 @@ export class Grove {
       t.at = [0, 1].map((k) => l.reduce((a, b) => a + b.at[k], 0) / l.length);
     });
     this.unit = 1;
-    this.yaw = 0;
+    this.nameLayout = null;
     let x0 = 9,
       x1 = -9,
       y0 = 9,
       y1 = -9;
     F.list.forEach(({ b }) => {
-      const [x, y] = this.ground(...b.at, b.z, 1);
+      const [x, y] = this.ground(...b.at, b.z, 1, 0);
       x0 = Math.min(x0, x);
       x1 = Math.max(x1, x);
       y0 = Math.min(y0, y - b.S);
       y1 = Math.max(y1, y);
     });
     L.sheets[0].r.flat().forEach(([x, y]) => {
-      const g = this.ground(x, y, L.sheets[0].z, 1);
+      const g = this.ground(x, y, L.sheets[0].z, 1, 0);
       x0 = Math.min(x0, g[0]);
       x1 = Math.max(x1, g[0]);
       y1 = Math.max(y1, g[1]);
@@ -324,7 +335,7 @@ export class Grove {
   }
   beside(by) {
     const p = this.path.slice(0, this.level);
-    if (!p.length) return this.run("yaw", clampTo(this.yaw + by * 0.2, -0.5, 0.5), 350);
+    if (!p.length) return this.run("yaw", clampTo(this.yaw + by * 0.2, -MAX_YAW, MAX_YAW), 350);
     const [t, b] = p,
       n = p.length === 1 ? this.F.trees.length : p.length === 2 ? this.F.trees[t].boughs.length : this.F.trees[t].boughs[b].twigs.length;
     p[p.length - 1] = (p.at(-1) + by + n) % n;
@@ -335,9 +346,9 @@ export class Grove {
 
   // ── Where things are ───────────────────────────────────────────────────
   /** A place on the land, seen slantwise from the front. */
-  ground(x, y, z = this.L.height(x, y), up = clampTo(this.rise * 1.7, 0, 1)) {
-    const c = Math.cos(this.yaw),
-      s = Math.sin(this.yaw),
+  ground(x, y, z = this.L.height(x, y), up = clampTo(this.rise * 1.7, 0, 1), yaw = this.yaw) {
+    const c = Math.cos(yaw),
+      s = Math.sin(yaw),
       u = this.unit;
     return [(x * c - y * s) * u, -((x * s + y * c) * this.tilt + z * this.lift * up) * u];
   }
@@ -477,8 +488,9 @@ export class Grove {
           (this.over && this.level === 1 && mine && this.over[1] !== j ? 0.4 : 1);
       if (o > 0.01) this.tree(F.trees[k], b, k, j, g, o, own, w0);
     }
-    this.words(order);
+    // Measure the caption after the breadcrumb has its new contents.
     this.hooks.moved?.(this.path.slice(0, this.level));
+    this.words();
   }
   /** The land, cut from paper: a sheet for every step of height. */
   land(o) {
@@ -799,7 +811,75 @@ export class Grove {
   }
 
   // ── Names ──────────────────────────────────────────────────────────────
-  words(order) {
+  /** Lay out the names once for this canvas. A name keeps its offset from
+   * its own hill as the land turns. Near the edges, make room for neighbours
+   * at a few angles, then interpolate both the type and its click target. */
+  namePositions(size, bottom) {
+    const { cx, F, w: W, h: H, base } = this;
+    const project = (at, yaw, z) => {
+      const [x, y] = this.ground(...at, z, 1, yaw);
+      return [W / 2 + x - base.x, H / 2 + y - base.y];
+    };
+    const labels = F.trees.map((t, k) => ({
+      t, k, w: cx.measureText(t.text).width / 2, home: project(t.at, 0), at: [],
+    }));
+    const feet = F.list.map(({ b, k }) => {
+      const [x, y] = project(b.at, 0, b.z);
+      const h = b.S * this.unit;
+      return { x, y: y - 0.55 * h, r: h * 0.34, k };
+    });
+    const row = size * 1.15 + 4;
+    const bound = (a, x, y) => [clampTo(x, a.w + 6, W - a.w - 6), clampTo(y, size, bottom)];
+    const placed = [];
+    // Put the widest names down first and prefer clear ground to foliage.
+    for (const a of [...labels].sort((a, b) => b.w - a.w)) {
+      const [x, y] = a.home;
+      let best = Infinity;
+      for (let r = 0; r <= 6; r++) {
+        for (let i = 0; i < (r ? 16 : 1); i++) {
+          const angle = TAU * i / 16;
+          const p = bound(a, x + Math.cos(angle) * r * size, y + Math.sin(angle) * r * size * 0.75);
+          let cost = Math.hypot(p[0] - x, (p[1] - y) * 1.2);
+          if (cost >= best) continue;
+          for (const b of placed) if (Math.abs(b.at[STEPS][0] - p[0]) < a.w + b.w + 7 && Math.abs(b.at[STEPS][1] - p[1]) < row) cost += 900;
+          for (const f of feet) if (Math.abs(f.x - p[0]) < a.w + f.r && Math.abs(f.y - p[1]) < size / 2 + f.r) cost += f.k === a.k ? 10 : 24;
+          if (cost < best) ((best = cost), (a.at[STEPS] = p));
+        }
+      }
+      placed.push(a);
+    }
+    for (const sign of [-1, 1]) for (let step = 1; step <= STEPS; step++) {
+      const i = STEPS + sign * step, prev = i - sign;
+      const gaps = [];
+      for (const a of labels) {
+        const [x, y] = project(a.t.at, sign * step * MAX_YAW / STEPS);
+        a.at[i] = bound(a, x + a.at[STEPS][0] - a.home[0], y + a.at[STEPS][1] - a.home[1]);
+        // Keep each pair separated on the same axis at both ends of this
+        // interval. That also keeps them clear at every intermediate angle.
+        for (const b of labels.slice(0, a.k)) {
+          const width = a.w + b.w + 7;
+          const dx = a.at[prev][0] - b.at[prev][0], dy = a.at[prev][1] - b.at[prev][1];
+          const axis = Math.abs(dx) - width > Math.abs(dy) - row ? 0 : 1;
+          const [lo, hi] = a.at[prev][axis] < b.at[prev][axis] ? [a, b] : [b, a];
+          gaps.push({ lo, hi, axis, gap: axis ? row : width });
+        }
+      }
+      for (let pass = 0; pass < 40; pass++) {
+        let clear = true;
+        for (const { lo, hi, axis, gap } of gaps) {
+          const lack = gap - (hi.at[i][axis] - lo.at[i][axis]);
+          if (lack < 0.05) continue;
+          clear = false;
+          lo.at[i][axis] = Math.max(axis ? size : lo.w + 6, lo.at[i][axis] - lack / 2);
+          hi.at[i][axis] = Math.min(axis ? bottom : W - hi.w - 6, hi.at[i][axis] + lack / 2);
+        }
+        if (clear) break;
+      }
+    }
+    return { labels, bottom };
+  }
+
+  words() {
     const { cx, D, F, w: W, h: H, level } = this,
       st = Grove.style,
       phone = W < 520,
@@ -838,52 +918,19 @@ export class Grove {
       return l;
     };
     if (level === 0) {
-      const size = phone ? 15 : 20,
+      const size = phone ? 15 : H < 400 ? 17 : 20,
         on = this.over && new Set(F.trees[this.over[0]].on.map(([j]) => j)),
-        hit = (a, b, m = 3) => a[0] < b[2] + m && a[2] > b[0] - m && a[1] < b[3] + m && a[3] > b[1] - m;
-      const feet = this.spots.map((s) => ({ k: s.path[0], x: s.x, y: s.y, r: s.px * 0.34 }));
-      // Each name stands on its own ground, where it covers least.
-      const l = F.trees
-        .map((t, k) => {
-          cx.font = `italic ${size}px ${face}`;
-          const own = feet.filter((s) => s.k === k),
-            g = this.ground(...t.at),
-            c = this.to(g[0], g[1]);
-          return {
-            t,
-            k,
-            c,
-            w: cx.measureText(t.text).width,
-            own,
-            room: Math.max(...own.map((s) => Math.hypot(s.x - c[0], s.y - c[1])), 20),
-          };
-        })
-        .sort((a, b) => b.w - a.w);
-      for (const x of l) {
-        let best = null,
-          least = 1e9;
-        for (let r = 0; r <= 1.5; r += 0.25)
-          for (let a = 0; a < (r ? 12 : 1); a++) {
-            const X = clampTo(x.c[0] + Math.cos((a / 12) * TAU) * r * x.room, x.w / 2 + 5, W - x.w / 2 - 5),
-              Y = clampTo(x.c[1] + Math.sin((a / 12) * TAU) * r * x.room * 0.8, size, H - size),
-              q = [X - x.w / 2, Y - size * 0.55, X + x.w / 2, Y + size * 0.55];
-            let cost = Math.hypot(X - x.c[0], (Y - x.c[1]) * 1.2) * (phone ? 1.1 : 0.6);
-            for (const t of taken) if (hit(q, t)) cost += 900;
-            for (const f of feet) if (hit(q, [f.x - f.r, f.y - f.r, f.x + f.r, f.y + f.r], 0)) cost += f.k === x.k ? 12 : 34;
-            if (cost < least) ((least = cost), (best = [X, Y, q]));
-          }
-        taken.push(best[2]);
-        x.at = best;
-        this.named.push([best[2], [x.k]]);
-      }
-      for (const {
-        t,
-        k,
-        at: [X, Y],
-      } of l) {
-        const hot = this.over?.[0] === k,
+        bottom = Math.min(H, ...taken.map((r) => r[1])) - size;
+      cx.font = `italic ${size}px ${face}`;
+      if (this.nameLayout?.bottom !== bottom) this.nameLayout = this.namePositions(size, bottom);
+      const pos = STEPS * (1 + clampTo(this.yaw / MAX_YAW, -1, 1));
+      const i = Math.min(STEPS * 2 - 1, Math.floor(pos));
+      for (const { t, k, at, w } of this.nameLayout.labels) {
+        const X = mixed(at[i][0], at[i + 1][0], pos - i),
+          Y = mixed(at[i][1], at[i + 1][1], pos - i),
+          hot = this.over?.[0] === k,
           up = on?.has(k);
-        cx.font = `italic ${size}px ${face}`;
+        this.named.push([[X - w, Y - size * 0.55, X + w, Y + size * 0.55], [k]]);
         cx.globalAlpha = still * (this.over && !hot && !up ? 0.5 : 1) * smooth(this.rise * 3 - 2);
         put([t.text], X, Y, size, up ? "#8a4f0c" : rgb(tint(t.green, [16, 34, 26], 0.62)), "center", 6);
       }
@@ -1054,6 +1101,7 @@ export class Grove {
       (e) => {
         canvas.setPointerCapture(e.pointerId);
         if (!hands.size) moved = 0;
+        this.hooks.hover?.(null, e);
         hands.set(e.pointerId, local(e));
         delete this.going?.yaw;
       },
@@ -1089,7 +1137,7 @@ export class Grove {
           this.near(Math.log2(gap(now) / gap(was)) * 0.8, (now.x + b.x) / 2, (now.y + b.y) / 2);
           moved += 9;
         } else if (moved > 4) {
-          if (this.level === 0) this.yaw = clampTo(this.yaw + dx * 0.0024, -0.5, 0.5);
+          if (this.level === 0) this.yaw = clampTo(this.yaw + dx * 0.0024, -MAX_YAW, MAX_YAW);
           this.over = null;
           this.stir();
         }

@@ -1,3 +1,5 @@
+import { courseFor } from "../../lib/subjectKeys";
+import { Way } from "./way.js";
 import { makeJourney } from "./journey.js";
 import { answers, said, say } from "../../lib/study/next";
 import { data } from "../../components/study/readings";
@@ -27,39 +29,83 @@ export function library(progress) {
   return Promise.all([catalogue, answers().length || s.far || s.from !== null ? data().catch(() => null) : null]);
 }
 
-// Opening a search result never mutates a journey. Only the adjacent
-// plus does. Use the existing goal for a reading or inquiry, and preserve
-// the precise page for everything else, including individual proofs.
+// Both searches and Reference resolve the same destination. Only the
+// planner uses the tree as its primary link. Other links open the text.
+function destinations(D) {
+  const paths = new Map();
+  const courses = [];
+  D.subjects.forEach(({ id, title }, t) => {
+    if (!D.courses[t].length) return;
+    const g = "subject-" + id;
+    for (const [key, course] of courseFor) if (course === id) paths.set("/library#" + key, g);
+    const href = "/way#to-" + g;
+    paths.set(href, g);
+    courses.push({ href, title, kind: "Subject" });
+  });
+  const subjects = [...paths];
+  D.readings.forEach((r, i) => paths.set("/read/" + r.d, "reading-" + i));
+  D.works.forEach((r, i) => paths.set(r.href,
+    r.kind === "inquiry" ? "question-" + D.inquiries[r.q].id
+    : r.kind === "subject" ? "subject-" + D.subjects[r.t].id
+    : "page-" + (D.readings.length + i)));
+  D.entries.forEach((e, i) => {
+    if (D.families[e[7]][1] !== null) paths.set("/atom/" + e[0], "entry-" + i);
+  });
+  return { paths, courses, subjects };
+}
+let directory;
 export async function searchJourney() {
   const [D, placement] = await library();
   const j = makeJourney(D, placement);
+  const { paths, courses, subjects } = directory ??= destinations(D);
   const included = new Set();
   for (const id of j.S.goals) {
     const o = j.goal(id);
     for (const i of o.order) included.add(j.R[i].href);
-    for (const i of j.finalSteps(o)) included.add("/atom/" + D.entries[i][0]);
   }
+  for (const [href, id] of subjects) if (j.S.goals.includes(id)) included.add(href);
   return {
     included,
+    courses,
+    path(href) {
+      const id = paths.get(href);
+      if (!id) return null;
+      if (id.startsWith("entry-")) {
+        // Count directly from the packed index. Building thirty full trees
+        // on every keystroke would make long searches unnecessarily slow.
+        const e = D.entries[id.slice(6)];
+        return { preview: "#atom-" + e[0], steps: Way.below(j.R, e[5]).size + e[6].length + 1 };
+      }
+      const goal = j.goal(id);
+      if (!goal) return null;
+      const preview = id.startsWith("reading-") ? "#text-" + href.slice(6)
+        : id.startsWith("page-") ? "#work-" + href.slice(1)
+        : "#to-" + id;
+      return { preview, steps: goal.order.length };
+    },
+    canAdd({ href, kind }) {
+      // A navigation link or an unwritten plan is never a reading step.
+      return paths.has(href) || /^\/(?:atom|family|library)\//.test(href)
+        || (href.startsWith("/read/") && kind.toLowerCase() === "reading");
+    },
     toggle({ href, title, kind }, remove) {
-      const i = j.R.findIndex((r) => r.href === href);
-      const r = j.R[i];
-      const id = r?.kind === "reading" && r.d ? "read:" + r.id
-        : r?.kind === "inquiry" && D.inquiries[r.q] ? D.inquiries[r.q].id : "page:" + href;
+      const g = paths.get(href);
+      const id = g ? j.permanent(g) : "page:" + href;
       say((s) => {
-        const ids = new Set([s.goal, ...(s.also ?? [])].filter(Boolean));
+        const ids = new Set([s.goal, ...(s.also ?? [])].filter(Boolean).map(j.canonical));
+        const resting = (s.rest ?? []).map(j.canonical).filter((x) => x !== id);
         if (remove) {
           ids.delete(id);
           if (s.places) delete s.places[href];
-          s.rest = ids.size < 2 ? [] : s.rest?.filter((g) => g !== id);
         } else {
           ids.add(id);
-          if (i < 0 || i >= D.readings.length + D.works.length) (s.places ??= {})[href] = { title, kind };
+          if (!g) (s.places ??= {})[href] = { title, kind };
         }
         const [first, ...also] = ids;
         s.goal = first ?? null;
         s.journey = s.goal;
         s.also = also;
+        s.rest = also.length ? resting : [];
       });
       window.dispatchEvent(new Event("arche-journey-changed"));
     },
@@ -71,21 +117,14 @@ export async function resume(path) {
   const journey = makeJourney(D, placement);
   const { S, R, has, goal, itinerary } = journey;
   if (!S.goals.length) return null;
-  const { readings, entries } = itinerary();
+  const readings = itinerary();
   const r = R[readings.find((i) => !has(i))];
-  const entry = r ? null : D.entries[entries.find((k) => !S.met.has(k))];
   let step = null;
   if (path) {
-    const texts = [
-      ...readings.map((i) => {
-        const { id, href, p, kind, a } = R[i];
-        return { id, title: p, href, kind, aim: a };
-      }),
-      ...entries.map((i) => {
-        const [id, title] = D.entries[i];
-        return { id, title, href: "/atom/" + id, kind: "entry" };
-      }),
-    ];
+    const texts = readings.map((i) => {
+      const { id, href, p, kind, a } = R[i];
+      return { id, title: p, href, kind, aim: a };
+    });
     const exact = texts.findIndex((x) => x.href === path + location.hash);
     const i = exact !== -1 ? exact : texts.findIndex((x) => x.href === path);
     if (i !== -1) step = { id: texts[i].id, subject: D.subjects[R[readings[i]]?.t]?.id, aim: texts[i].aim, number: i + 1, total: texts.length, previous: texts[i - 1], next: texts[i + 1] };
@@ -103,6 +142,5 @@ export async function resume(path) {
     }),
     one: S.one,
     reading: r ? { title: r.h, href: r.href, kind: r.kind, minutes: r.m } : null,
-    entry: entry ? { title: entry[1], href: "/atom/" + entry[0] } : null,
   };
 }

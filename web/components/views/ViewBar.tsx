@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { VIEWS, viewNames } from "../../lib/views/types";
 
-const PLACES = [["/map", "Map"], ...viewNames.map((v) => [`/views/${v}`, VIEWS[v].tab]), ["/library", "By name"]];
+const PLACES = [["/map", "Map"], ...viewNames.map((v) => [`/views/${v}`, VIEWS[v].tab]), ["/library", "Reference"]];
 /** The part of the picture covered by the masthead and the view links. */
 export function viewTop() {
   return document.querySelector(".viewbar")?.getBoundingClientRect().bottom ?? 0;

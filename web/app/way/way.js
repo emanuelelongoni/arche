@@ -27,7 +27,9 @@ const Way = {};
       for (const q of new Set([...left].map((i) => R[i].q))) {
         const row = [],
           has = new Set(done),
-          own = [...left].filter((i) => R[i].q === q).sort((a, b) => a - b);
+          // Entries are materialised on demand. Their catalogue order is
+          // stable even when other paths were previewed earlier.
+          own = [...left].filter((i) => R[i].q === q).sort((a, b) => (R[a].entry ?? a) - (R[b].entry ?? b));
         for (let more = true; more;) {
           more = false;
           for (const i of own)

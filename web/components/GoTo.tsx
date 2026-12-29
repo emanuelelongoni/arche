@@ -1,6 +1,6 @@
 "use client";
 
-import { referenceRoute } from "../lib/search/kinds";
+import { planningRoute, referenceRoute } from "../lib/search/kinds";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Search } from "./study/Search";
@@ -11,7 +11,7 @@ const PLACES = [
   ["/map", "The map"],
   ["/next", "What next?"],
   ["/desk", "Your desk"],
-  ["/library", "All subjects"],
+  ["/library", "Reference"],
   ["/techniques", "Techniques"],
   ["/account", "Your account"],
 ];
@@ -24,6 +24,7 @@ export function GoTo({ way = false, map }: { way?: boolean; map: string }) {
   const [route, setRoute] = useState("");
   const box = useRef<HTMLDialogElement>(null);
   const from = useRef(false);
+  const planning = planningRoute(route);
   const path = usePathname();
   const close = useCallback(() => {
     box.current?.close();
@@ -59,10 +60,10 @@ export function GoTo({ way = false, map }: { way?: boolean; map: string }) {
       setRoute(current);
     };
     change();
-    if (!way) return;
+    if (!way && path !== "/library") return;
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
-  }, [way]);
+  }, [way, path]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.isComposing) return;
@@ -101,7 +102,7 @@ export function GoTo({ way = false, map }: { way?: boolean; map: string }) {
         <span>Find anything</span>
       </a>
       {route && (
-        <dialog ref={box} className="going" aria-label="Go to" onCancel={(e) => { e.preventDefault(); close(); }}
+        <dialog ref={box} className="going" aria-label={planning ? "Find a journey" : "Go to"} onCancel={(e) => { e.preventDefault(); close(); }}
           onClick={(e) => {
             if (e.target === e.currentTarget) close();
             const link = e.nativeEvent.composedPath().find((n) => n instanceof HTMLAnchorElement);
@@ -121,11 +122,11 @@ export function GoTo({ way = false, map }: { way?: boolean; map: string }) {
               const archeSearch = { page: location.href, route, words, kind, from: from.current, top: box.current?.scrollTop };
               history.replaceState({ ...history.state, archeSearch }, "");
             }} />
-            <nav aria-label="Places">
+            {!planning && <nav aria-label="Places">
               {PLACES.filter(([href]) => href !== path).map(([href, name]) => (
                 <a key={href} data-leave="" href={href === "/map" ? map : href}>{name}</a>
               ))}
-            </nav>
+            </nav>}
           </div>
         </dialog>
       )}

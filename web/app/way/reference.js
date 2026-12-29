@@ -3,17 +3,17 @@ import { library } from "./resume.js";
 import { surface } from "./surface.js";
 
 export const KINDS = {
-    representation: "Representation",
-    statement: "Theorem",
-    definition: "Definition",
-    technique: "Technique",
-    object: "Example",
-    construction: "Construction",
-  };
+  representation: "Representation",
+  statement: "Theorem",
+  definition: "Definition",
+  technique: "Technique",
+  object: "Example",
+  construction: "Construction",
+};
 
-/** Shared by the search sheet and /find. The index is computed only when
+/** Shared by the search sheets, /find and /library. The index is computed only when
  * opened and has the same addresses as the original /way reference. */
-export async function reference(host, route, signal, browse, toggle) {
+export async function reference(host, route, signal, browse, toggle, planning) {
   const [D] = await library();
   if (signal.aborted) return;
   const main = surface(host);
@@ -29,11 +29,21 @@ export async function reference(host, route, signal, browse, toggle) {
 
   const n = (k, w) => `${k} ${w}${k === 1 ? "" : "s"}`;
 
-  const list = (l) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} and ${l.at(-1)}`);
-
-  const plus = (i) => {
-    const [id, title, kind] = D.entries[i];
-    return `<button type="button" class="plus" data-plus="${i}" data-page="/atom/${id}" data-title="${esc(title)}" aria-label="Add ${esc(title)} to your journey">+</button>`;
+  const add = (href, title, kind) =>
+    `<button type="button" class="plus" data-page="${href}" data-kind="${kind}" data-title="${esc(title)}" aria-label="Add ${esc(title)} to your journey">+</button>`;
+  const entry = (i, title) => {
+    const [id, name, kind] = D.entries[i];
+    const style = kind === "definition" ? "def" : name.endsWith("…") ? "faint" : "";
+    return `<a href="${planning ? "#atom-" + id : "/atom/" + id}" class="${style}">${esc(title)}</a>${add("/atom/" + id, name, KINDS[kind])}`;
+  };
+  const inquiry = (q) => {
+    const { id, h, name } = D.inquiries[q];
+    return `<a href="${planning ? "#to-question-" + id : "/inquiry/" + id}">${h}</a>${add("/inquiry/" + id, name, "Inquiry")}`;
+  };
+  const course = (t, label) => {
+    const { id, title } = D.subjects[t];
+    const path = "#to-subject-" + id;
+    return `<a href="${planning ? path : "/way" + path}">${label}</a>${add("/way" + path, title, "Subject")}`;
   };
   const theme = (f) => `#theme-${D.families[f][2]}`,
     sid = (t) => (t === null ? "all" : D.subjects[t].id);
@@ -47,7 +57,7 @@ export async function reference(host, route, signal, browse, toggle) {
     `<div class="fields">${Ref.contents(D, t)
       .map(
         (p) =>
-          `<section><h3>${esc(p.h)}</h3><ul>${p.themes.map((x) => `<li><a href="${theme(x.f)}">${esc(x.text)}</a> <span>${x.n}</span></li>`).join("")}</ul>${p.chapters.length ? `<p class="quiet">Told from the beginning in ${list(p.chapters.map((q) => `<a href="/inquiry/${D.inquiries[q].id}">${D.inquiries[q].h}</a><button type="button" class="plus" data-page="/inquiry/${D.inquiries[q].id}" data-title="${esc(D.inquiries[q].name)}" aria-label="Add ${esc(D.inquiries[q].name)} to your journey">+</button>`))}</p>` : ""}</section>`,
+          `<section><h3>${esc(p.h)}</h3><ul>${p.themes.map((x) => `<li><a href="${theme(x.f)}">${esc(x.text)}</a> <span>${x.n}</span></li>`).join("")}</ul>${p.chapters.length ? `<p class="quiet">Inquiries</p><ul class="related">${p.chapters.map((q) => `<li>${inquiry(q)}</li>`).join("")}</ul>` : ""}</section>`,
       )
       .join("")}</div>`;
   /** What stands at the head of each page of the reference: how it is ordered, and of what. */
@@ -77,12 +87,11 @@ export async function reference(host, route, signal, browse, toggle) {
       if (!g) groups.push((g = { k, l: [] }));
       g.l.push(h);
     });
-    const link = (i, x) => `<a href="/atom/${E[i][0]}"${E[i][2] === "definition" ? ' class="def"' : ""}>${esc(x)}</a>${plus(i)}`;
     const row = (h) => {
       const main_ = h.themes.length
         ? `<a class="top" href="${theme(h.themes[0])}">${esc(h.text)}</a> <span>theme</span>`
         : h.own.length
-          ? link(h.own[0], h.text)
+          ? entry(h.own[0], h.text)
           : `<b>${esc(h.text)}</b>`;
       const more = [
           ...h.themes
@@ -91,8 +100,8 @@ export async function reference(host, route, signal, browse, toggle) {
               (f) =>
                 `<a class="top" href="${theme(f)}">${esc(D.families[f][0])}</a> <span>theme in ${esc(D.subjects[D.families[f][1]]?.title ?? "Techniques")}</span>`,
             ),
-          ...h.own.slice(h.themes.length ? 0 : 1).map((i) => `${link(i, h.text)} <span>${esc(E[i][3])}</span>`),
-          ...h.under.map((i) => link(i, E[i][1])),
+          ...h.own.slice(h.themes.length ? 0 : 1).map((i) => `${entry(i, h.text)} <span>${esc(E[i][3])}</span>`),
+          ...h.under.map((i) => entry(i, E[i][1])),
         ],
         few = more.length <= 4;
       return `<li>${main_}${more.length ? (few ? `<ul>${more.map((x) => `<li>${x}</li>`).join("")}</ul>` : `<details><summary>${more.length} entries</summary><ul>${more.map((x) => `<li>${x}</li>`).join("")}</ul></details>`) : ""}</li>`;
@@ -108,20 +117,20 @@ export async function reference(host, route, signal, browse, toggle) {
       tech = D.families.findIndex((f) => f[1] < 0);
     main.innerHTML = `<section>${shelf("themes", t)}${
       t !== null
-        ? `<h2 class="letter">${esc(D.subjects[t].title)}</h2>${fields(t)}<p><a class="btn" href="/way#subject-${id}">Study it from the beginning</a></p>`
+        ? `<h2 class="letter">${esc(D.subjects[t].title)}</h2>${D.courses[t].length ? `<p>${course(t, "See the journey")}</p>` : ""}${fields(t)}`
         : `<div class="fields">${D.subjects
             .map((x, k) => [x, Ref.contents(D, k), k])
             .filter(([, c]) => c.length)
             .map(
-              ([x, c]) =>
-                `<section><h3><a href="#themes-${x.id}">${esc(x.title)}</a></h3><p>${c.map((p) => esc(p.h)).join(", ")}</p></section>`,
+              ([x, c, t]) =>
+                `<section><h3>${planning && D.courses[t].length ? course(t, esc(x.title)) : `<a href="#themes-${x.id}">${esc(x.title)}</a>`}</h3><p>${c.map((p) => esc(p.h)).join(", ")}</p></section>`,
             )
             .join("")}<section><h3><a href="${theme(tech)}">Techniques</a></h3><p>What one can try, in any subject</p></section></div>`
     }</section>`;
   }
   function oneTheme(c) {
     const f = D.families.findIndex((x) => x[2] === c);
-    if (f < 0) return themes("all");
+    if (f < 0 || D.families[f][1] === null) return themes("all");
     const [name, t] = D.families[f],
       l =
         t < 0
@@ -134,7 +143,7 @@ export async function reference(host, route, signal, browse, toggle) {
     main.innerHTML = `<article class="read"><p class="crumbs"><a href="#themes-all">Reference</a>${t < 0 ? "" : ` / <a href="#themes-${D.subjects[t].id}">${esc(D.subjects[t].title)}</a>${P ? ` / ${esc(P.h)}` : ""}`}</p><h1>${esc(name)}</h1><p class="quiet">${n(l.length, "entry").replace("entrys", "entries")}${t < 0 ? "" : ", each after those of this theme that it needs"}</p><ul class="entries">${l
       .map((i) => {
         const e = D.entries[i];
-        return `<li><a href="/atom/${e[0]}"${e[2] === "definition" ? ' class="def"' : e[1].endsWith("…") ? ' class="faint"' : ""}>${esc(e[1])}</a>${plus(i)}${e[2] === "statement" ? "" : `<span>${KINDS[e[2]]}</span>`}</li>`;
+        return `<li>${entry(i, e[1])}${e[2] === "statement" ? "" : `<span>${KINDS[e[2]]}</span>`}</li>`;
       })
       .join(
         "",
@@ -152,7 +161,7 @@ export async function reference(host, route, signal, browse, toggle) {
   }, { signal });
   main.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="#"]');
-    if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    if (a && /^#(?:az|themes?)-/.test(a.hash) && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
       e.preventDefault();
       browse(a.hash.slice(1));
     }
@@ -162,8 +171,7 @@ export async function reference(host, route, signal, browse, toggle) {
       h?.scrollIntoView({ block: "start" });
       h?.focus({ preventScroll: true });
     }
-    if (b?.dataset.page) toggle({ href: b.dataset.page, title: b.dataset.title,
-      kind: b.dataset.plus ? KINDS[D.entries[b.dataset.plus][2]] : "Inquiry" });
+    if (b?.dataset.page) toggle({ href: b.dataset.page, title: b.dataset.title, kind: b.dataset.kind });
   }, { signal });
   return (included, added) => {
     for (const button of main.querySelectorAll("button[data-page]")) {

@@ -10,6 +10,7 @@ import { developments } from "../developments";
 import { gathered, inquiries, plan } from "../inquiries";
 import { texText } from "../render";
 import { atomHead, atomTexts, incoming, PACK, ROOT } from "../repo";
+import { listed } from "../subjectKeys";
 import { familyTitle, subjects } from "../subjects";
 import { formulasIn, pieces, shortNames, signs, withoutFormulas } from "./formula";
 import { fold, words } from "./words";
@@ -97,7 +98,8 @@ const tail = (id: string) => (id.split(".").pop() ?? "").replaceAll("-", " ");
 const prose = (source: string) => source.replace(/^::.*$/gm, " ").replace(/^\+\+\+.*$/gm, " ").replace(/\[\^[\w-]+\]:?/g, " ").replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1");
 
 function* entries(): Generator<Entry> {
-  const place = new Map(subjects().flatMap((s) => s.families.map((f) => [f.name, `${f.title} · ${s.title}`] as const)));
+  const visible = subjects().filter((s) => listed(s.key));
+  const place = new Map(visible.flatMap((s) => s.families.map((f) => [f.name, `${f.title} · ${s.title}`] as const)));
   /** What readings and pages call an atom. */
   const told = new Map<string, Set<string>>();
   const tell = (id: string, name: string) => told.set(id, (told.get(id) ?? new Set()).add(name));
@@ -110,7 +112,7 @@ function* entries(): Generator<Entry> {
   }
   for (const [id, a] of heads) {
     // The solution of a problem is not for somebody who looks for the problem.
-    if (a.kind === "solution") continue;
+    if (a.kind === "solution" || !listed(id.split(".")[0])) continue;
     const x = incoming(id);
     const own = titleOf(id) ?? (a.refutes && titleOf(a.refutes) ? `Witness for: ${titleOf(a.refutes)}` : null);
     const titled = own !== null;
@@ -152,7 +154,7 @@ function* entries(): Generator<Entry> {
     const e = plain(book.href, `${book.kind}:${book.name}`, book.kind, book.title, book.where, book.question, 22, [book.name]);
     yield { ...e, texts: [...e.texts, [1, book.sections.map((s) => `${s.title} ${s.question}`).join(" ")]] };
   }
-  for (const s of subjects()) {
+  for (const s of visible) {
     yield plain(`/library#${s.key}`, `subject:${s.key}`, "subject", s.title, "", s.families.slice(0, 5).map((f) => f.title).join(", ") + (s.families.length > 5 ? " …" : ""), 60);
     for (const f of s.families) yield plain(`/family/${f.name}`, `family:${f.name}`, "family", f.title, s.title, "", 8, [f.name.replaceAll("-", " ")]);
   }

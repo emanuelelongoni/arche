@@ -124,7 +124,7 @@ export function ReadingBar({ text, subject, onlyStep = false }: { text?: string;
 export function OtherStep() {
   const path = usePathname();
   const here = useSyncExternalStore(watchProgress, () => {
-    if (/^\/(?:read|atom|inquiry|treatise|subject|arc|atlas|guide)\//.test(path)) return false;
+    if (path === "/library" || /^\/(?:read|atom|inquiry|treatise|subject|arc|atlas|guide)\//.test(path)) return false;
     const s = said();
     return !!s.goal && !!(s.places?.[path] || s.places?.[path + location.hash]);
   }, () => false);

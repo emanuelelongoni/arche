@@ -1,14 +1,32 @@
 "use client";
 
-import { KINDS, referenceRoute, type Place } from "../../lib/search/kinds";
+import { KINDS, type FoundPlace } from "../../lib/search/kinds";
 import type { SearchJourney } from "../../app/way/resume";
-import { watchProgress } from "./useJourney";
-import { type KeyboardEvent, useCallback, useEffect, useRef, useState } from "react";
+import { useReference } from "./Reference";
+import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fold, isSmall, stem } from "../../lib/search/words";
 import { useFound } from "./find";
 import "./search.css";
 
 const MOST = 30;
+const PLAN_KINDS = KINDS.filter((k) => ["readings", "books", "statements", "techniques"].includes(k.key));
+
+// Keep the normal search order. In the planner, also recognise the names
+// on the landscape (e.g. Groups as well as Group theory). Different links
+// to one course should present one choice.
+function pathsFor(journey: SearchJourney, found: FoundPlace[], query: string, kind: string) {
+  const name = fold(query.trim());
+  const subjects: FoundPlace[] = name.length >= 2 && (!kind || kind === "books")
+    ? journey.courses.filter((p) => fold(p.title).startsWith(name)).map((p) => ({ ...p, name: "", where: "", says: "" }))
+    : [];
+  const seen = new Set<string>();
+  return [...subjects, ...found].flatMap((p) => {
+    const path = journey.path(p.href);
+    if (!path || seen.has(path.preview)) return [];
+    seen.add(path.preview);
+    return [{ ...p, ...path }];
+  }).slice(0, MOST);
+}
 
 /** Marks the words that were asked for, without touching the page: a browser that cannot do it shows them plain. */
 function mark(list: HTMLElement | null, asked: string) {
@@ -40,93 +58,20 @@ export function Search({ route, browse, close, follow }: {
   close?: () => void;
   follow?: (words: string, kind: string) => void;
 } = {}) {
-  const [index, setIndex] = useState("reference");
-  const [journey, update] = useState<SearchJourney>();
-  const [notice, tell] = useState("");
+  const { reference, host, backTo, journey, added, toggle, planning, notice, tell, unavailable } = useReference({ route, browse });
+  const kinds = planning ? PLAN_KINDS : KINDS;
   const [searching, waiting] = useState(false);
-  const [unavailable, failedReference] = useState(false);
-  const host = useRef<HTMLDivElement>(null);
-  const added = useRef(new Set<string>());
-  const refresh = useRef<(included: Set<string>, added: Set<string>) => void>(undefined);
-  const currentJourney = useRef<SearchJourney>(undefined);
-  const jump = useRef(false);
-  const backTo = useRef<number | null>(null);
-  const at = route ?? index;
   const dismiss = useCallback(() => {
     if (close) close();
     else if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) history.back();
     else location.assign("/");
   }, [close]);
-  const move = useCallback((id: string) => {
-    jump.current = true;
-    if (browse) browse(id);
-    else {
-      history.replaceState(history.state, "", "#" + id);
-      setIndex(id);
-    }
-  }, [browse]);
-  const toggle = useCallback(async (place: Place) => {
-    const { href, title } = place;
-    try {
-      const saved = currentJourney.current ?? await (await import("../../app/way/resume")).searchJourney();
-      const remove = added.current.has(href);
-      if (saved.included.has(href) && !remove) return;
-      saved.toggle(place, remove);
-      if (remove) added.current.delete(href);
-      else added.current.add(href);
-      tell(remove ? "Removed from your journey." : "Added to your journey.");
-    } catch {
-      tell(`Could not add “${title}”. Try again.`);
-    }
-  }, []);
-  useEffect(() => {
-    let run = 0;
-    const load = async () => {
-      const here = ++run;
-      try {
-        const { searchJourney } = await import("../../app/way/resume");
-        const state = await searchJourney();
-        if (here !== run) return;
-        currentJourney.current = state;
-        update(state);
-        refresh.current?.(state.included, added.current);
-      } catch {
-        // Results still open if the journey catalogue cannot be reached.
-      }
-    };
-    void load();
-    const off = watchProgress(load);
-    return () => { run++; off(); };
-  }, []);
   useEffect(() => {
     if (route) return;
-    setIndex(referenceRoute(location.hash) || "reference");
     const escape = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape" && !e.defaultPrevented) dismiss(); };
     window.addEventListener("keydown", escape);
     return () => window.removeEventListener("keydown", escape);
   }, [dismiss, route]);
-  useEffect(() => {
-    const controller = new AbortController();
-    const { signal } = controller;
-    const node = host.current!;
-    void (async () => {
-      const { reference } = await import("../../app/way/reference.js");
-      const sync = await reference(node, at, signal, move, toggle);
-      if (signal.aborted) return;
-      refresh.current = sync;
-      sync?.(currentJourney.current?.included ?? new Set(), added.current);
-      if (jump.current) {
-        node.scrollIntoView({ block: "start" });
-        node.focus({ preventScroll: true });
-        jump.current = false;
-      } else if (backTo.current !== null && !box.current?.value) {
-        const dialog = box.current?.closest("dialog");
-        if (dialog) dialog.scrollTop = backTo.current;
-        backTo.current = null;
-      }
-    })().catch(() => { if (!signal.aborted) failedReference(true); });
-    return () => { controller.abort(); refresh.current = undefined; };
-  }, [at, move, toggle]);
   const [q, setQ] = useState<string | null>(null);
   const [kind, setKind] = useState("");
   const box = useRef<HTMLInputElement>(null);
@@ -138,8 +83,12 @@ export function Search({ route, browse, close, follow }: {
   const { found, failed } = useFound(q?.trim() ? q : null, { n: MOST, kind });
   const asked = q?.trim() ?? "";
   const answer = asked ? found : null;
-  const places = answer?.places ?? [];
-  const current = answer?.q === q && answer?.kind === kind;
+  const places: (FoundPlace & { preview?: string; steps?: number })[] = useMemo(() => {
+    if (!answer) return [];
+    if (!planning) return answer.places;
+    return journey ? pathsFor(journey, answer.places, answer.q, answer.kind) : [];
+  }, [answer, journey, planning]);
+  const current = answer?.q === q && answer?.kind === kind && (!planning || !!journey);
 
   useEffect(() => {
     const at = location.pathname === "/find" ? new URLSearchParams(location.search) : null;
@@ -182,7 +131,7 @@ export function Search({ route, browse, close, follow }: {
     if (!hurry.current || !current) return;
     hurry.current = false;
     links()[0]?.click();
-  }, [answer, current]);
+  }, [answer, current, places]);
   useEffect(() => () => mark(null, ""), []);
 
   const keys = (e: KeyboardEvent) => {
@@ -199,17 +148,24 @@ export function Search({ route, browse, close, follow }: {
     e.preventDefault();
   };
 
-  const told = failed
-    ? "The search could not be reached. Try again in a moment."
-    : !asked
-      ? ""
-      : current && !places.length
-        ? `Nothing in the library answers to this${kind ? " among these pages" : ""} yet.`
-        : answer?.instead.length
-          ? answer.instead.map((x) => `The library does not know “${x.typed}”. These are the answers for “${x.taken}”.`).join(" ")
-          : "";
+  function message() {
+    if (planning && unavailable) return "The paths could not be loaded. Try again in a moment.";
+    if (failed) return "The search could not be reached. Try again in a moment.";
+    if (!asked) return "";
+    if (current && !places.length) return planning
+      ? "No journey found. Try a subject, a theorem or a question."
+      : `Nothing in the library answers to this${kind ? " among these pages" : ""} yet.`;
+    if (answer?.instead.length)
+      return answer.instead.map((x) => `The library does not know “${x.typed}”. These are the answers for “${x.taken}”.`).join(" ");
+    return searching && !current ? "Searching…" : "";
+  }
   return (
-    <div className="search" onKeyDown={keys} onClick={(e) => {
+    <div className="search" onKeyDown={keys} onClickCapture={(e) => {
+      // The planner plus changes the hash immediately. Save the answers on
+      // the entry we are leaving, before the button handles the click.
+      if (planning && e.nativeEvent.composedPath().some((n) => n instanceof HTMLButtonElement && n.matches(".search__add, [data-page]")))
+        follow?.(asked, kind);
+    }} onClick={(e) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
       const link = e.nativeEvent.composedPath().find((n) => n instanceof HTMLAnchorElement);
       if (link instanceof HTMLAnchorElement && link.href !== location.href) {
@@ -223,8 +179,8 @@ export function Search({ route, browse, close, follow }: {
           className="input"
           type="search"
           value={q ?? ""}
-          placeholder="Theorem, question, formula"
-          aria-label="What are you looking for?"
+          placeholder={planning ? "Subject, theorem, question" : "Theorem, question, formula"}
+          aria-label={planning ? "Find a journey" : "What are you looking for?"}
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
@@ -244,10 +200,11 @@ export function Search({ route, browse, close, follow }: {
             }
           }}
         />
-        <button type="button" className="search__close" aria-label="Close Reference" onClick={dismiss}>
+        <button type="button" className="search__close" aria-label={planning ? "Close journey search" : "Close Reference"} onClick={dismiss}>
           Close <svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
         </button>
       </div>
+      {planning && <p className="search__guide">Choose a result to see its tree. Use <b>+</b> to add the path to your journey.</p>}
       {asked && (
         <div className="search__kinds" role="group" aria-label="Kinds of pages">
           <button type="button" onClick={() => {
@@ -255,10 +212,10 @@ export function Search({ route, browse, close, follow }: {
             host.current?.focus({ preventScroll: true });
           }}>Reference ↓</button>
           <select aria-label="Filter results" value={kind} onChange={(e) => setKind(e.target.value)}>
-            <option value="">All pages</option>
-            {KINDS.map((k) => <option key={k.key} value={k.key}>{k.name}</option>)}
+            <option value="">{planning ? "All paths" : "All pages"}</option>
+            {kinds.map((k) => <option key={k.key} value={k.key}>{k.name}</option>)}
           </select>
-          {[{ key: "", name: "All" }, ...KINDS].map((k) => (
+          {[{ key: "", name: "All" }, ...kinds].map((k) => (
             <button key={k.key} type="button" aria-pressed={kind === k.key} onClick={() => setKind(k.key)}>
               {k.name}
             </button>
@@ -266,28 +223,26 @@ export function Search({ route, browse, close, follow }: {
         </div>
       )}
       <p className="quiet" role="status">
-        {notice || (searching && asked && !current && !failed ? "Searching…" : told)}
+        {notice || message()}
       </p>
       {places.length > 0 && (
         <ul id="hits" className="search__list" ref={list} aria-label="Answers" aria-busy={!current}>
           {places.map((p) => (
             <li key={p.href}>
-              <a className="hit" data-leave="" href={p.href}>
-                <span className="search__name" dangerouslySetInnerHTML={{ __html: p.name }} />
-                {p.says && <span className="search__says" dangerouslySetInnerHTML={{ __html: p.says }} />}
-                <small>{[p.kind, p.where].filter(Boolean).join(" · ")}</small>
+              <a className="hit" data-leave="" href={p.preview ?? p.href}>
+                {p.name ? <span className="search__name" dangerouslySetInnerHTML={{ __html: p.name }} /> : <span className="search__name">{p.title}</span>}
+                {p.says && !p.preview && <span className="search__says" dangerouslySetInnerHTML={{ __html: p.says }} />}
+                <small>{[p.kind, p.where, p.steps && `${p.steps} ${p.steps === 1 ? "step" : "steps"}`].filter(Boolean).join(" · ")}</small>
               </a>
-              <button type="button" className="search__add"
+              {journey?.canAdd(p) && <button type="button" className="search__add"
                 aria-label={journey?.included.has(p.href) ? (added.current.has(p.href) ? `Remove ${p.title} from your journey` : `${p.title} is in your journey`) : `Add ${p.title} to your journey`}
                 disabled={journey?.included.has(p.href) && !added.current.has(p.href)}
-                onClick={() => void toggle(p)}>{journey?.included.has(p.href) ? "✓" : "+"}</button>
+                onClick={() => void toggle(p)}>{journey?.included.has(p.href) ? "✓" : "+"}</button>}
             </li>
           ))}
         </ul>
       )}
-      <div ref={host} className="search__reference" tabIndex={-1}>
-        {unavailable ? <p>Reference is unavailable. <a href="/library">Browse the library</a></p> : "Loading Reference…"}
-      </div>
+      {reference}
     </div>
   );
 }

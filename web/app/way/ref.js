@@ -49,7 +49,7 @@ const Ref = {};
   Ref.index = (D) => {
     if (Ref.made) return Ref.made;
     const E = D.entries,
-      named = E.flatMap((e, i) => (e[1].endsWith("…") || (/^[^\p{L}]/u.test(e[1]) && e[1].length > 40) ? [] : [i])),
+      named = E.flatMap((e, i) => (D.families[e[7]][1] === null || e[1].endsWith("…") || (/^[^\p{L}]/u.test(e[1]) && e[1].length > 40) ? [] : [i])),
       heads = new Map();
     const head = (key, text) => {
       let h = heads.get(key);
@@ -90,7 +90,8 @@ const Ref = {};
           }
         }
       }
-    D.families.forEach(([t], f) => {
+    D.families.forEach(([t, subject], f) => {
+      if (subject === null) return;
       const w = words(Ref.name(t));
       if (w.length < 4 && !w.every((v) => LIGHT.has(v))) {
         const k = w.join(" ");
@@ -109,7 +110,9 @@ const Ref = {};
       const f = k.split(" ")[0];
       first.set(f, [...(first.get(f) ?? []), k]);
     });
-    D.families.forEach(([t], f) => head(words(Ref.name(t)).join(" "), Ref.name(t)).themes.push(f));
+    D.families.forEach(([t, subject], f) => {
+      if (subject !== null) head(words(Ref.name(t)).join(" "), Ref.name(t)).themes.push(f);
+    });
     for (const i of named) {
       const t = Ref.name(E[i][1]),
         w = words(t),

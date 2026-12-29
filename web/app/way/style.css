@@ -396,6 +396,29 @@ ol {
   padding-inline: 6px;
   margin: 0;
 }
+.missing summary {
+  cursor: pointer;
+}
+.missing ul {
+  padding-left: 20px;
+}
+.preview .preview-actions {
+  display: flex;
+  gap: 8px 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: none;
+  border: none;
+  padding: 0 6px;
+}
+.preview-actions .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.preview-actions p {
+  margin: 0;
+}
 .next li {
   padding: 4px 0;
   font-size: 17px;
@@ -1679,17 +1702,17 @@ details > summary {
   margin-top: 28px;
 }
 @media (max-width: 859px) {
-  .journey:not(.preview) {
+  .journey {
     padding-top: 20px;
   }
-  .journey:not(.preview) header {
+  .journey header {
     gap: 6px;
   }
-  .journey:not(.preview, .several) aside {
+  .journey:not(.several) aside {
     display: contents;
   }
   .journey:not(.preview) .others,
-  .journey:not(.preview) .missing {
+  .journey .missing {
     order: 2;
   }
   .journey:not(.preview) .next {
@@ -1715,6 +1738,12 @@ details > summary {
     line-height: 1.25;
   }
   .tree-pane {
+    max-height: clamp(238px, 31dvh, 360px);
+  }
+  .preview .tree-pane {
+    max-height: clamp(250px, 49dvh, 500px);
+  }
+  .preview .view:has(.about) .tree-pane {
     max-height: clamp(238px, 31dvh, 360px);
   }
   .view > .about {
@@ -1854,8 +1883,24 @@ details > summary {
   padding: 0;
   color: var(--sign);
   border: 1px solid var(--rule);
-  font-size: 19px;
+  font: 400 21px/1 system-ui, sans-serif;
   cursor: pointer;
+}
+.reference .related li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+.reference .fields .quiet {
+  border-top: 1px solid var(--rule);
+  margin: 14px 0 0;
+  padding-top: 12px;
+  font-style: italic;
+}
+.reference .related li a {
+  text-decoration: underline;
 }
 .reference .plus:disabled {
   background: var(--air-3);

@@ -3,7 +3,7 @@ import { centreTree, nodeTitle, treeTools, watchTitles } from "./tree.js";
 import { Plan } from "./plan.js";
 import { Ref } from "./ref.js";
 import { KINDS } from "./reference.js";
-import { referenceRoute } from "../../lib/search/kinds";
+import { planningRoute, referenceRoute } from "../../lib/search/kinds";
 import { Grove, plant } from "./grove.js";
 import { library } from "./resume.js";
 import { makeJourney } from "./journey.js";
@@ -38,7 +38,7 @@ export function mountWay(root) {
     R,
     placement,
     from = null;
-  let S, topics, has, keep, restore, goal, planOf, plan, finalSteps, pending;
+  let S, topics, has, keep, restore, goal, planOf, plan;
   let left, next, css, ink, dot, LEAF, leaves, state, tree, name, united;
   const titles = watchTitles(root, signal);
   function mark(indices, value) {
@@ -128,7 +128,7 @@ export function mountWay(root) {
     `<ul class="tiles">${subjects()
       .map((x) => {
         const o = goal(x.g),
-          own = o.aims,
+          own = o.order,
           d = own.filter(has).length,
           on = S.goals.includes(x.g),
           p = picked.includes(x.g);
@@ -221,7 +221,7 @@ export function mountWay(root) {
     return `${k ? `${k} of them ${k === 1 ? "is" : "are"} on your way already. ` : ""}${more}.${a.holds.length ? ` ${list(a.holds.map((l) => l.h))} ${a.holds.length === 1 ? "lies" : "lie"} on the way to it.` : ""}`;
   }
   const begin = (g, l) =>
-    !l.length && !g.startsWith("entry-")
+    !l.length
       ? ""
       : S.goals.includes(g)
         ? `<button type="button" class="btn btn--go" data-go="${g}">Go on</button>`
@@ -238,12 +238,7 @@ export function mountWay(root) {
     const l = left(x),
       e = x.entry !== undefined && D.entries[x.entry],
       j = joins(g);
-    const open =
-      x.own !== undefined
-        ? `<a class="link" href="${readHref(x.own)}">Open this ${R[x.own].kind}</a>`
-        : e
-          ? `<a class="link" href="/atom/${e[0]}">Open this entry</a>`
-          : "";
+    const open = x.own === undefined ? "" : `<a class="link" href="${readHref(x.own)}">Open this ${e ? "entry" : R[x.own].kind}</a>`;
     box.innerHTML = `<div class="way"><button type="button" class="link" data-wood="back">Back to the whole library</button><figcaption><small>${x.what}</small><b>${x.h}</b><span>${x.order.length ? `${n(l.length, "step")} ${x.order.length === l.length ? "from the very beginning" : "left"}, ${hours(l)}` : "No step leads here yet"}</span>${warning(x)}${j ? `<p>${j}</p>` : ""}</figcaption><a class="mini-a" href="#to-${g}" aria-label="See the journey">${tree(x, { small: true })}</a><p>${begin(g, l)}</p><p><a class="link" href="#to-${g}">See the stages</a> ${open} ${l.length && !S.goals.includes(g) && !picked.includes(g) ? `<button type="button" class="link" data-pick="${g}" data-wood="back">Choose others beside it</button>` : ""}</p></div>`;
     if (innerWidth < 860) box.scrollIntoView({ block: "nearest" });
   }
@@ -256,7 +251,7 @@ export function mountWay(root) {
       main.innerHTML = `<section class="hero hero--wood"><div>
         <h1>What do you want to understand?</h1>
         <p class="lead">Name a theorem, an idea or a whole subject, or pick a leaf. Archē shows what it rests on and takes you there one step at a time.</p>
-        <a class="ask" href="#reference" aria-label="Search the reference">${GLASS} Sylow, compactness, Fourier…</a>
+        <a class="ask" href="#plan" aria-label="Find a journey" aria-haspopup="dialog">${GLASS} Sylow, compactness, Fourier…</a>
         <p class="tries" id="tries"><span>For example</span> ${D.tries.map(([g, t]) => `<button type="button" data-show="${g}" aria-pressed="false">${t}</button>`).join("")}</p>
         <a class="wander" href="#more">Look around <span aria-hidden="true">↓</span></a>
       </div><figure id="demo"></figure></section>`;
@@ -315,38 +310,25 @@ export function mountWay(root) {
   function card(o) {
     const i = next(o);
     if (i === undefined)
-      return `<div class="next"><h2>${pending(o).length ? (o.order.length ? "You have finished the steps" : "Read the entry") : "You are there"}</h2>${last(o)}<p><a href="#subjects">Choose what comes now</a></p></div>`;
+      return `<div class="next"><h2>You are there</h2>${o.own !== undefined ? `<p><a href="${readHref(o.own)}">Read it again</a></p>` : ""}<p><a href="#subjects">Choose what comes now</a></p></div>`;
     return invitation(i, {
       first: left(o).length === o.order.length,
       needs: (k) => o.want.has(k) && !has(k),
       others: open(o).filter((k) => k !== i).slice(0, 3).map((k) => `<li><a href="${readHref(k)}">${R[k].h}</a></li>`),
     });
   }
-  const warning = (o) =>
-    (o.entry !== undefined && [...o.gap, o.entry].some((i) => D.entries[i][9])) || o.order.some((i) => R[i].missing)
-      ? '<p class="missing">Some prerequisites are missing from the library.</p>'
-      : "";
-  // Readings are only part of the way when the destination is an entry that no reading covers.
-  function last(o) {
-    if (o.entry === undefined) return "";
-    const steps = finalSteps(o);
-    if (!steps.length) return `<p><a href="/atom/${D.entries[o.entry][0]}">Open the entry</a></p>`;
-    const todo = pending(o);
-    return `<p>${todo.length ? "After the readings, continue in the library." : "You have read the entries too."}</p>
-      <details ${!left(o).length ? "open" : ""}><summary>${steps.length === 1 ? "One entry" : steps.length + " entries in order"}</summary>
-      <ol>${steps
-        .map(
-          (k) => `<li><a href="/atom/${D.entries[k][0]}">${esc(D.entries[k][1])}</a>
-        <button type="button" class="link" data-met="${k}">${S.met.has(k) ? "Mark unread" : "I’ve read this"}</button></li>`,
-        )
-        .join("")}</ol></details>`;
+  function warning(o) {
+    const gaps = o.order.filter((i) => R[i].missing);
+    if (!gaps.length) return "";
+    return `<details class="missing"><summary>Some prerequisites are missing from the library.</summary>
+      <p>The path to these texts may have gaps.</p><ul>${gaps.map((i) => `<li><a href="${readHref(i)}">${R[i].h}</a></li>`).join("")}</ul></details>`;
   }
 
   function stage(o, k) {
     const s = o.stages[k],
       nx = next(o);
     if (s.fruit && o.id === "all") return `<div class="about"><h2>${s.h}</h2><a href="#to-${s.for[0]}">See this journey</a></div>`;
-    if (s.fruit && !s.read.length) return `<div class="about"><h2>${o.h}</h2><p>${o.what}</p>${last(o)}</div>`;
+    if (s.fruit && !s.read.length) return `<div class="about"><h2>${o.h}</h2><p>${o.what}</p></div>`;
     const q = D.inquiries[s.q];
     const question = q?.q ?? R[s.read[0]].about;
     const topic = q && !s.read.some((i) => R[i].kind === "inquiry")
@@ -360,7 +342,7 @@ export function mountWay(root) {
   function turn(p) {
     const i = p.order[0];
     if (i === undefined)
-      return `<div class="next"><h2>${p.lanes.some((l) => l.state !== "rest" && pending(l).length) ? "Continue with the entries below" : p.lanes.every((l) => l.state === "rest") ? "All of them rest" : p.lanes.some((l) => l.state === "rest") ? "What does not rest is done" : "You are there"}</h2><p><a href="#subjects">Choose what comes now</a></p></div>`;
+      return `<div class="next"><h2>${p.lanes.every((l) => l.state === "rest") ? "All of them rest" : p.lanes.some((l) => l.state === "rest") ? "What does not rest is done" : "You are there"}</h2><p><a href="#subjects">Choose what comes now</a></p></div>`;
     const on = p.serves(i);
     const seen = new Set([i]),
       other = p.run
@@ -418,7 +400,7 @@ export function mountWay(root) {
       total = new Set(p.lanes.filter((l) => l.state !== "rest").flatMap((l) => l.order)),
       d = [...total].filter(has).length;
     const says = {
-      reached: (l) => (l.entry !== undefined && !D.entries[l.entry][4] ? last(l) : "You are there."),
+      reached: () => "You are there.",
       rest: (l) => `Resting. ${n(l.left.length, "step")} left.`,
       within: (l) => `On the way to ${short(l.host)}, reached with step ${l.after} of ${p.order.length}.`,
       open: (l) =>
@@ -465,6 +447,7 @@ export function mountWay(root) {
   }
   let chosen = null,
     shape = null,
+    fromSearch = false,
     shown = null;
   function journey(g, draft) {
     const o = goal(g);
@@ -478,9 +461,13 @@ export function mountWay(root) {
     if (chosen !== null && !o.stages[chosen]) chosen = null;
     const at = chosen ?? o.stages.findIndex((s) => s.read.includes(nx));
     const side = draft
-      ? `<div class="next"><h2>${o.order.length ? `${n(l.length, "step")}, ${hours(l)}` : "No step leads here yet"}</h2><p>${d ? `You have ${d} of the ${o.order.length} already.` : `This is one suggested order.`} ${l.length ? "Choose any stage to open its texts." : ""}</p>${l.length || o.entry !== undefined ? `<p>${begin(g, l)}</p>${joins(g) ? `<p>${joins(g)}</p>` : ""}` : ""}${last(o)}</div>`
+      ? `<div class="next preview-actions">
+          ${l.length ? begin(g, l) : "<p>You have completed this path.</p>"}
+          ${fromSearch ? '<button type="button" class="link" data-results>Back to results</button>' : '<a class="link" href="#plan">Find another journey</a>'}
+          ${joins(g) ? `<p>${joins(g)}</p>` : ""}
+        </div>`
       : card(o);
-    main.innerHTML = `<section class="journey${draft ? " preview" : ""}"><div class="cols"><aside><header><div><small>${draft ? "I want to get here" : "Your journey"}</small><h1>${o.h}</h1></div><div class="bar" role="img" aria-label="${d} of ${o.order.length} steps done"><span><i style="width:${(100 * d) / Math.max(1, o.order.length)}%"></i></span>${d} of ${o.order.length} steps${l.length ? ` · ${hours(l)} left` : ""}</div></header>${side}${warning(o)}${at >= 0 && (chosen !== null || draft) && !narrow && how !== "tree" ? stage(o, at) : ""}${!draft ? `<div class="others"><a href="#subjects">Add a subject</a><a href="#more">Look around</a><details><summary>Manage</summary><button type="button" class="link" data-drop="${g}">Leave this journey</button></details></div>` : ""}</aside><div class="view">${
+    main.innerHTML = `<section class="journey${draft ? " preview" : ""}"><div class="cols"><aside><header><div><small>${draft ? "Journey preview" : "Your journey"}</small><h1>${o.h}</h1></div><div class="bar" role="img" aria-label="${d} of ${o.order.length} steps done"><span><i style="width:${(100 * d) / Math.max(1, o.order.length)}%"></i></span>${d} of ${o.order.length} steps${l.length ? ` · ${hours(l)} left` : ""}</div></header>${side}${warning(o)}${at >= 0 && (chosen !== null || draft) && !narrow && how !== "tree" ? stage(o, at) : ""}${!draft ? `<div class="others"><a href="#subjects">Add a subject</a><a href="#more">Look around</a><details><summary>Manage</summary><button type="button" class="link" data-drop="${g}">Leave this journey</button></details></div>` : ""}</aside><div class="view">${
       `<div class="shape" role="group" aria-label="Show as"><span class="hint">${how === "tree" ? "Choose a stage to see its texts" : "From the beginning"}</span>${[
             ["tree", "Tree"],
             ["list", "List"],
@@ -492,7 +479,7 @@ export function mountWay(root) {
     pane.innerHTML = how === "tree" ? tree(o, { chosen, room: pane.clientWidth }) : rails(o, narrow ? chosen : (chosen ?? -1));
     if (how === "tree") {
       lit(o, chosen);
-      placeTree(pane, o, draft ? at : null);
+      placeTree(pane, o, draft && !narrow ? at : null);
     }
   }
   function placeTree(pane, o, fallback = null) {
@@ -596,6 +583,7 @@ export function mountWay(root) {
   function entry(i) {
     const e = D.entries[i];
     if (!e) return lost();
+    if (D.families[e[7]][1] === null) return location.replace("/atom/" + e[0]);
     const f = e[7],
       [name, t] = D.families[f],
       l = t < 0 ? [] : Ref.theme(D, f),
@@ -627,7 +615,7 @@ export function mountWay(root) {
   }
   /** The start page, with one entry shown where it stands. */
   function land(i) {
-    if (D.entries[i] && D.families[D.entries[i][7]][1] < 0) return location.replace("/atom/" + D.entries[i][0]);
+    if (D.entries[i] && (D.families[D.entries[i][7]][1] ?? -1) < 0) return location.replace("/atom/" + D.entries[i][0]);
     start(true);
     const w = wood.where.get(`e${i}`);
     if (!w) return;
@@ -653,7 +641,7 @@ export function mountWay(root) {
       ["The page of the day", "/day", "A picture to play with and a story, new each day."],
       ["The map", "/map", "All of mathematics in the plan as one plant from above."],
       ...viewNames.map((id) => [VIEWS[id].title, `/views/${id}`, VIEWS[id].about]),
-      ["The library by name", "/library", "All the subjects, with their families of definitions, theorems and problems."],
+      ["Reference", "/library", "Definitions, theorems and techniques, by theme or from A to Z."],
       ["The whole plan", "/plan", "Every subject with its questions, including the readings still to come."],
       ["Techniques", "/techniques", "What to try when you recognise a familiar problem."],
       ["Search the library", "/find", "Look up a name, a formula or a question."],
@@ -676,6 +664,7 @@ export function mountWay(root) {
     let h = (referenceRoute(location.hash) ? from : location.hash.slice(1)) || "start";
     // Links from the library survive changes to the order of the catalogue.
     if (h.startsWith("atom-")) h = "to-entry-" + D.entries.findIndex((e) => e[0] === h.slice(5));
+    if (h.startsWith("work-")) h = "to-page-" + R.findIndex((r) => r.href === "/" + h.slice(5));
     if (h.startsWith("text-")) h = "to-reading-" + R.findIndex((r) => r.d === h.slice(5));
     const [a, ...b] = h.split("-"),
       id = b.join("-");
@@ -714,8 +703,11 @@ export function mountWay(root) {
     go();
     scrollTo(0, y);
   };
-  listen("hashchange", () => {
-    if (!referenceRoute(location.hash) && (location.hash.slice(1) || "start") !== from) go();
+  listen("hashchange", (e) => {
+    if (referenceRoute(location.hash)) return;
+    fromSearch = /^#(?:to-|atom-|text-|work-)/.test(location.hash) && planningRoute(referenceRoute(new URL(e.oldURL).hash));
+    if (fromSearch) chosen = shape = null;
+    if (fromSearch || (location.hash.slice(1) || "start") !== from) go();
   });
   listen("arche-journey-changed", () => {
     restore();
@@ -746,6 +738,7 @@ export function mountWay(root) {
     const b = e.target.closest("button");
     if (!b) return;
     const d = b.dataset;
+    if (d.results !== undefined) return history.back();
     if (d.closeStage !== undefined) {
       const was = chosen;
       chosen = null;
@@ -841,16 +834,6 @@ export function mountWay(root) {
       keep();
       again();
     }
-    if (d.met !== undefined) {
-      const k = +d.met,
-        has = !S.met.has(k);
-      say((s) => {
-        s.says[D.entries[k][0]] = { has, at: Date.now() };
-      });
-      if (has) S.met.add(k);
-      else S.met.delete(k);
-      again();
-    }
   });
 
   (async () => {
@@ -861,7 +844,7 @@ export function mountWay(root) {
       });
       if (signal.aborted) return;
       const journey = makeJourney(D, placement);
-      ({ S, R, topics, has, keep, restore, goal, planOf, plan, finalSteps, pending } = journey);
+      ({ S, R, topics, has, keep, restore, goal, planOf, plan } = journey);
       ({ left, next, css, ink, dot, LEAF, leaves, state, tree, name, united } = treeTools(journey));
       Ref.made = Ref.sizes = null;
       Grove.last = null;
@@ -880,7 +863,7 @@ export function mountWay(root) {
       if (signal.aborted) return;
       console.error(x);
       main.innerHTML =
-        "<section><h1>The library could not be fetched</h1><p>Load the page again or <a href='/library'>browse by subject</a>.</p></section>";
+        "<section><h1>The library could not be fetched</h1><p>Load the page again or <a href='/find'>search the library</a>.</p></section>";
     }
   })();
   const off = onDone(() => {

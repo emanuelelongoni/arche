@@ -136,8 +136,8 @@ const PAINT = (() => {
 })();
 const START = about([1, 2.2, 0.6], 0.9);
 const marks = [];
-/** From which value on a painter uses red, so that it is a tenth of the ball. */
-export const threshold = (k) => (marks[k] ??= EVEN.map(PAINT[k]).sort((a, b) => b - a)[2400]);
+/** From which value on a painter uses red, so that it is a tenth of the ball: exactly for the eight caps, whose heights 1 − t add up to 0.2, and measured with the even points for the others. */
+export const threshold = (k) => (marks[k] ??= k === 1 ? 0.975 : EVEN.map(PAINT[k]).sort((a, b) => b - a)[2400]);
 export const isRed = (k, u) => PAINT[k](u) > threshold(k);
 export const redCorners = (k, q) => CORNERS.filter((c) => isRed(k, turn(q, c))).length;
 export { CORNERS, PAINT };
@@ -150,7 +150,7 @@ const boxOf = (a, b, c) => ({
 const T = 1 / (2 * Math.SQRT2);
 export const BODIES = [
   { name: "cube", ...boxOf(1, 1, 1), low: 1, high: Math.sqrt(3) },
-  // The largest shadow of a tetrahedron is a square with one edge as its diagonal line, the smallest a triangle, half as large in area as that square over √2.
+  // The largest shadow of a tetrahedron is a square with one edge as its diagonal line, the smallest a triangle, whose area is that of the square divided by √2.
   { name: "tetrahedron", points: [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map((q) => q.map((x) => x * T * 1.5)), faces: [[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]] },
   { name: "flat box", ...boxOf(1.3, 1.1, 0.2) },
   { name: "long box", ...boxOf(0.4, 0.4, 1.7) },
@@ -204,17 +204,19 @@ const ellipse = (m, v) => {
 const ALPHA = Math.log10(2);
 /** The first digit of 2 to the n; for the n of this page the place on the circle is never within 1e-7 of a border, but for 1, 2, 4 and 8. */
 export const firstDigit = (n) => (n < 4 ? 2 ** n : Math.floor(10 ** ((n * ALPHA) % 1) + 1e-9));
+/** The first four digits of 2 to the n, cut off and not rounded, so that the first is the one that is counted. */
+export const leading = (n) => (Math.floor(10 ** ((n * ALPHA) % 1) * 1000 + 1e-7) / 1000).toFixed(3);
 const DIGIT = ["#D8392B", "#E8743B", "#EFA63C", "#D9C24A", "#8DB95A", "#4FA58B", "#3E86B5", "#5563B0", "#7E4E9E"];
 
 // ── The tree and the city ────────────────────────────────────────────────────────────────────
-/** The houses up to five streets away from the chosen one: each has a place, the house on the way back, and its distance. */
+/** The houses up to six streets away from the chosen one: each has a place, the house on the way back, and its distance. Those at distance 6 are not drawn; only their coins come into the picture. */
 const TREE = (() => {
   const out = [{ x: 0, y: 0, back: -1, far: 0, from: -1 }];
   const STEP = [[1, 0], [0, 1], [-1, 0], [0, -1]];
-  const LONG = [0.5, 0.25, 0.125, 0.0625, 0.03125];
+  const LONG = [0.5, 0.25, 0.125, 0.0625, 0.03125, 0.015625];
   for (let i = 0; i < out.length; i++) {
     const a = out[i];
-    if (a.far === 5) continue;
+    if (a.far === 6) continue;
     STEP.forEach(([x, y], k) => {
       if (a.far && (k + 2) % 4 === a.from) return;
       const l = LONG[a.far];
@@ -338,7 +340,12 @@ export default {
     const inside = (q) => o.spots && q[0] > o.spots.x - 12 && q[0] < o.spots.x + o.spots.w + 12 && q[1] > o.spots.y - 10 && q[1] < o.spots.y + o.spots.h + 10;
     const station = () => Math.max(1, Math.round(o.p));
     const reach = (q) => {
-      if (station() === 4) o.v = [clamp((q[0] - o.mid[0]) / o.unit, -3.4, 3.4), clamp((o.mid[1] - q[1]) / o.unit, -3.4, 3.4)];
+      if (station() === 4) {
+        const v = [clamp((q[0] - o.mid[0]) / o.unit, -3.4, 3.4), clamp((o.mid[1] - q[1]) / o.unit, -3.4, 3.4)];
+        // The arrow 0 has no ellipse, so v stays a little away from the middle.
+        const l = Math.hypot(...v);
+        o.v = l >= 0.2 ? v : l ? v.map((x) => (x * 0.2) / l) : [0.2, 0];
+      }
       if (station() === 5 && o.bar >= 0) o.list[o.bar] = clamp(Math.round(((o.floor - q[1]) / o.tall) * 2) / 2, 0, 10);
     };
     o.cv.addEventListener("pointerdown", (e) => {
@@ -587,7 +594,7 @@ const heads = ({ g, o, p, b, px, narrow, ms }) => {
     g.fillRect(x - s * 0.2, y - s * 0.09, s * 0.4, s * 0.045);
   }
   label(g, t < 1 ? "…" : `${own} with the right hat`, b.x + b.w / 2, b.y + px * 0.7, px + 2, own ? INK : RED, 600);
-  o.gauge = counted(o, 3, { from: 0, to: Math.max(n, 2), true: p > 3.5 || past(o, "own") > 0 ? 1 : undefined, says: `right hats, from 0 to ${n}` });
+  o.gauge = counted(o, 3, { from: 0, to: Math.max(n, 2), true: p > 3.5 || past(o, "own") > 0 ? 1 : undefined, says: n > 1 ? `right hats, from 0 to ${n}` : "right hats: one person always gets their own" });
 };
 
 // ── An ellipse ───────────────────────────────────────────────────────────────────────────────
@@ -691,7 +698,7 @@ const circle = ({ g, o, b, px, narrow }) => {
   if (n < 40) line(g, [at(n * ALPHA), at((n + 1) * ALPHA)], INK, 1.4, false, [4, 5]);
   dot(g, ...at(here % 1), narrow ? 8 : 12, "#fff");
   dot(g, ...at(here % 1), narrow ? 6 : 9, INK);
-  const big = n < 50 ? [` = ${(2 ** n).toLocaleString("en").replaceAll(",", " ")}`] : [` = ${num(10 ** ((n * ALPHA) % 1), 3)} · 10`, [Math.floor(n * ALPHA)]];
+  const big = n < 50 ? [` = ${(2 ** n).toLocaleString("en").replaceAll(",", " ")}`] : [` = ${leading(n)}… · 10`, [Math.floor(n * ALPHA)]];
   powers(g, ["2", [n], ...big], b.x + b.w / 2, b.y + px * 0.7, px + 2, b.w);
   // How often each digit was the first, beside the length of its arc.
   if (o.counted?.n !== n) {
@@ -702,14 +709,16 @@ const circle = ({ g, o, b, px, narrow }) => {
   const x = b.x + b.w - side + (narrow ? 22 : 36);
   const w = b.x + b.w - x - (narrow ? 4 : 10);
   const H = (b.h - px * 2.4) / 9;
+  // Bars and marks have one scale, on which the longest bar has room.
+  const full = Math.max(0.45, ...o.counted.many.map((q) => q / (n + 1)));
   for (let d = 1; d <= 9; d++) {
     const y = b.y + px * 2.2 + (d - 1) * H;
     const share = o.counted.many[d] / (n + 1);
     const long = Math.log10(1 + 1 / d);
     label(g, String(d), x - 9, y + H * 0.55, narrow ? 13 : 17, INK, 600, "right");
     g.fillStyle = DIGIT[d - 1];
-    g.fillRect(x, y + H * 0.16, Math.min(w, (w * share) / 0.45), H * 0.52);
-    line(g, [[x + (w * long) / 0.45, y + H * 0.08], [x + (w * long) / 0.45, y + H * 0.76]], INK, 2);
+    g.fillRect(x, y + H * 0.16, (w * share) / full, H * 0.52);
+    line(g, [[x + (w * long) / full, y + H * 0.08], [x + (w * long) / full, y + H * 0.76]], INK, 2);
   }
   const mean = o.counted.many[1] / (n + 1);
   o.gauge = { from: 0, to: 1, low: n ? 0 : 1, high: 1, mean, digits: 3, true: TRUTH[6], name: "share", says: `1 if the first digit is a 1, and 0 if not, in ${(n + 1).toLocaleString("en").replaceAll(",", " ")} powers` };
@@ -779,9 +788,10 @@ const tree = ({ g, o, p, b, px, narrow, ms }) => {
     label(g, o.passed && settled ? "Some have more now, and most still have one" : "One coin in each house", b.x + b.w / 2, b.y + px * 0.7, px + 1, INK, 600, "center", b.w);
   } else {
     const at = (a) => [mid[0] + a.x * u, mid[1] - a.y * u];
-    TREE.forEach((a) => a.far && line(g, [at(a), at(TREE[a.back])], "rgba(27,23,34,.6)", [0, 5, 3.4, 2.2, 1.4, 1][a.far]));
-    const size = (far) => u * [0.058, 0.05, 0.036, 0.022, 0.0125, 0.007][far];
+    TREE.forEach((a) => a.far && a.far < 6 && line(g, [at(a), at(TREE[a.back])], "rgba(27,23,34,.6)", [0, 5, 3.4, 2.2, 1.4, 1][a.far]));
+    const size = (far) => u * [0.058, 0.05, 0.036, 0.022, 0.0125, 0.007, 0.004][far];
     TREE.forEach((a, i) => {
+      if (a.far > 5) return;
       const r = size(a.far);
       g.fillStyle = i ? "#6F8440" : RED;
       const [x, y] = at(a);
@@ -798,7 +808,8 @@ const tree = ({ g, o, p, b, px, narrow, ms }) => {
       const k = (turnOf[a.back] = (turnOf[a.back] ?? -1) + 1);
       const R = size(a.far - 1);
       const goal = a.back ? [home[0] + seats[k][0] * R, home[1] + seats[k][1] * R] : [home[0] + [1.15, 0, -1.15, 0][k] * R, home[1] + [0, -1.15, 0, 1.15][k] * R];
-      return coin(g, mix(x, goal[0], m), mix(y, goal[1], m), mix(r * 0.6, R * 0.5, m));
+      // A coin from outside the picture appears on its way.
+      return faded(g, a.far > 5 ? m : 1, () => coin(g, mix(x, goal[0], m), mix(y, goal[1], m), mix(r * 0.6, R * 0.5, m)));
     });
     if (settled)
       TREE.forEach((a) => {

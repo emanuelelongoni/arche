@@ -16,7 +16,7 @@ We shall write one table with a row for each, and then cover up more and more of
 ## Every fibre has the same size
 @ Why is something counted the same number of times over every point?
 
-Choose one of the eleven, say the eight corners, and one corner $x$. For each corner $y$ collect the turns that carry $x$ to $y$. If $g$ is one of them, the others are the $gh$, where $h$ leaves $x$ alone. So each collection is as large as the group $H$ of turns that leave $x$ alone. For the corners that is three, and $8\cdot 3=24$.
+Choose one of the eleven, say the eight corners, and one corner $x$. For each corner $y$ collect the turns that carry $x$ to $y$. If $g$ is one of them, all of them are the $gh$, where $h$ leaves $x$ alone, and $g$ itself comes from the $h$ that does nothing. So each collection is as large as the group $H$ of turns that leave $x$ alone. For the corners that is three, and $8\cdot 3=24$.
 
 $$\#\text{things}\cdot\#H=24 .$$ {fibres}
 
@@ -65,14 +65,14 @@ This is [the count of orbits](R:dev.grp.actions.burnside.counting-orbits), one o
 
 And now something *is* lost, and one can see it in the cube. It has thirteen axes: three through faces, four through corners, six through edges. Put the three and the four on one side. On the other side put the six, and add the cube itself, as one more thing. Seven here, and seven there. **Every single turn leaves as many alone on the left as on the right.** {seven} To do nothing leaves $7$ and $7$, a half turn of either kind $3$ and $3$, a third of a turn $1$ and $1$, a quarter turn $1$ and $1$.
 
-Yet the two are not the same. On the right there is one thing that all turns leave alone, the cube, and on the left there is none. Whoever watches one turn at a time cannot tell them apart, and that is precisely what characters do. Over the complex numbers the two sets give the same representation, because [a representation of a finite group is determined by its character](/atom/grp.extensions.character-determines-representation). {same} In the table the eleven rows, cut to five columns, obey six independent equations of this kind. This is the smallest. With fewer than seven things it cannot happen, and with seven it happens only here. {smallest} This too was found by going through all cases.
+Yet the two are not the same. On the right there is one thing that all turns leave alone, the cube, and on the left there is none. Whoever watches one turn at a time cannot tell them apart, and that is precisely what characters do. For take the things of a set as a basis of a space over the complex numbers, and let each turn move the basis as it moves the things. In the matrix of a turn there is a $1$ on the diagonal for each thing that stays, and a $0$ for each other. So the sum of the diagonal, which is the character, [is the number of things left alone](/atom/grp.extensions.permutation-character). It is the same for both sets, and [a representation of a finite group on a space of finite dimension is determined by its character](/atom/grp.extensions.character-determines-representation) up to a change of basis. So the two sets give the same representation. {same} In the table the eleven rows, cut to five columns, obey six independent equations of this kind. This is the smallest. With fewer than seven things it cannot happen, and with seven it happens only here. {smallest} This too was found by going through all cases.
 
 ## Only how many
 @ How much room does a number leave?
 
 Cover everything but the first column. We know only how many things there are, and that each can be brought to each. A group of order $36$ acts so on four things. What can be said?
 
-[[#pigeon]]There are only $4\cdot3\cdot2\cdot1=24$ ways to rearrange four things. So two different elements $g$ and $g'$ do the same, and $g^{-1}g'$ does nothing at all. The elements that do nothing form a normal subgroup, which is not only the identity, nor the whole group. A group without such a subgroup is called *simple*. **So no group of order $36$ that can act like this is simple.** {thirtysix} In general [a simple group that moves $n$ things in earnest](R:dev.grp.actions.n-factorial.small-index) has at most $n!$ elements.
+[[#pigeon]]There are only $4\cdot3\cdot2\cdot1=24$ ways to rearrange four things. So two different elements $g$ and $g'$ do the same, and $g^{-1}g'$ does nothing at all. The elements that do nothing form a normal subgroup, which is not only the identity, nor the whole group. A group with more than one element and without such a subgroup is called *simple*. **So no group of order $36$ that can act like this is simple.** {thirtysix} In general [a simple group that moves $n$ things in earnest](R:dev.grp.actions.n-factorial.small-index) has at most $n!$ elements.
 
 Where would one find the four things? In the last stage.
 
@@ -81,7 +81,7 @@ Where would one find the four things? In the last stage.
 
 Cover even the number, and keep [what is left of it when it is divided by a prime](R:dev.nt.division.linear-congruence.what-remainders-keep). Look at the table again, and write only whether each mark is even or odd. **Seven of the eleven columns become equal.** They are the columns of the subgroups with $1$, $2$, $4$ or $8$ elements. The other four become equal in pairs, so of eleven columns three are left. For if $K$ is half of a larger subgroup $L$, then $L$ moves the things that $K$ leaves alone in families of one or two, so both columns are even or odd together. The third of a turn is half of a group of six, and the group of twelve is half of all.
 
-*Proof.* Let $K$ have $p^k$ elements, where $p$ is prime. By the first stage every family under $K$ has a number of things that divides $p^k$. It is $1$, or a multiple of $p$. The families of one are the things that $K$ leaves alone. So
+*Proof.* Let $K$ have $p^k$ elements, where $p$ is prime, and let it move the things of a finite set. By the first stage every family under $K$ has a number of things that divides $p^k$. It is $1$, or a multiple of $p$. The families of one are the things that $K$ leaves alone. So
 
 $$\begin{gathered}\#\{\text{things left alone by }K\}\\\equiv\ \#\{\text{all things}\}\pmod p .\end{gathered}$$ {congruence}
 
@@ -106,7 +106,7 @@ the top and the bottom of each fraction after the first hold the same power of $
 ## Nothing, then all
 The stages were one table, seen through a mask with fewer and fewer openings. With all columns it is the set itself. With those of single turns it is a character. With one column it is a number, and modulo two that column agrees with six others.
 
-And the reasons ran in a circle. That every fibre has the same size gave the first line, the sum over the turns, the divisibility along the rows, and at last the remainder. The remainder says least about one set, and it needs no assumption but a group whose order is a power of a prime.
+And the reasons ran in a circle. That every fibre has the same size gave the first line, the sum over the turns, the divisibility along the rows, and at last the remainder. The remainder says least about one set, and it needs only two assumptions: that the order of the group is a power of a prime, and that the set is finite.
 
 ## Where it goes
 ::inquiries

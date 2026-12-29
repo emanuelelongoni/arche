@@ -1,0 +1,35 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs that all roots of an irreducible polynomial are repeated equally often. The left one uses only symmetries and holds in every characteristic. The right one takes the characteristic out of the exponents and also finds the number.
+caption: 'The left way needs a symmetry for each pair of roots, and no characteristic. The right way needs no symmetry. It calculates with exponents, and it also finds *which* number it is.'
+height: {wide: 520, narrow: 640}
+ground: {wide: 384, narrow: 486}
+rooms:
+  goal:
+    text: 'All roots of an irreducible<br>polynomial are repeated<br>equally often'
+    wide: [50, 66, 50, 110]
+    narrow: [50, 68, 88, 114]
+    tone: goal
+  symmetry:
+    text: '**By a symmetry**<br>carry $a$ to $b$:<br>$(X-a)^e$ becomes $(X-b)^e$'
+    wide: [25, 240, 42, 120]
+    narrow: [25, 270, 47, 160]
+  exponents:
+    text: '**By the exponents**<br>$f=g(X^q)$, and $g$ has<br>only simple roots'
+    wide: [76, 240, 40, 120]
+    narrow: [76, 270, 45, 160]
+  enough:
+    text: 'Some symmetry sends<br>$a$ to $b$'
+    wide: [25, 452, 40, 90]
+    narrow: [25, 562, 46, 110]
+    tone: ground
+  power:
+    text: 'Modulo $p$ is<br>$X^q-a^q=(X-a)^q$'
+    wide: [76, 452, 40, 90]
+    narrow: [76, 562, 45, 110]
+    tone: ground
+struts:
+  - [symmetry, goal, 14, -20]
+  - [exponents, goal, 14, 20]
+  - [enough, symmetry, 14, 0]
+  - [power, exponents, 14, 0]

@@ -7,6 +7,7 @@ belongs: >-
 readings:
   - id: what-group-automorphisms-fix
     question: What does a group of automorphisms fix?
+    exists: dev.fld.galois.artin.six-numbers
     role: spine
     answer: >-
       A field. If the group is finite, one finds its elements by adding up over the group, and the large field has as its degree over the fixed field exactly the order of the group. This holds for every field and every finite group, and no further automorphism fixes the same field.
@@ -44,6 +45,7 @@ readings:
 
   - id: why-nothing-lost-either-direction
     question: Do the subgroups find every field in between?
+    exists: dev.fld.galois.correspondence.two-missing-fields
     role: spine
     answer: >-
       Yes, and each exactly once, if the extension is finite and Galois. The way from a group to its field and back is the theorem of Artin. The way from a field to its group and back works for another reason: the large field is Galois over every field in between. So one list, read in two directions, contains all fields and all subgroups.
@@ -82,6 +84,7 @@ readings:
 
   - id: what-symmetries-has-middle-field
     question: Which symmetries does a field in between have itself?
+    exists: dev.fld.between.middle-symmetries.twins
     role: spine
     answer: >-
       Those that come from automorphisms of the large field that carry it to itself. In the group they form the normaliser $N$ of the subgroup $H$, and what is left of them on the field in between is $N/H$. The images of the field under all automorphisms, itself included, are one for each conjugate of $H$. So the degree is the number of symmetries times the number of copies, and the field is Galois over the small one exactly if it has only one copy.
@@ -117,6 +120,7 @@ readings:
 
   - id: what-all-eighth-roots-unity
     question: Which square roots hide in a regular polygon?
+    exists: dev.fld.between.one-square-root.three-corners
     role: tangent
     answer: >-
       One for each subgroup of index $2$ in the group of units modulo the number $n$ of corners. For an odd prime number $p$ of corners there is exactly one, the square root of $p$ or of $-p$, depending on the remainder of $p$ modulo $4$. For eight corners there are three, $\sqrt2$, $\sqrt{-2}$ and $\sqrt{-1}$.
@@ -153,6 +157,7 @@ readings:
 
   - id: why-nothing-missing-complex-numbers
     question: How can a group find a root of an equation?
+    exists: dev.ana.complex.fundamental-algebra.no-room-for-fields
     role: tangent
     answer: >-
       By leaving no room for fields. The real numbers contribute that real polynomials of odd degree have a real root, and that complex numbers have complex square roots. A group of finite order has a subgroup for the prime number $2$, and a group whose order is a power of $2$ greater than $1$ has a subgroup of index $2$. The correspondence turns these subgroups into fields that analysis forbids. So no larger field of finite degree lies above the complex numbers.
@@ -182,6 +187,7 @@ readings:
 
   - id: what-common-all-such-reversals
     question: How much of the correspondence holds without any theorem?
+    exists: dev.fld.between.closed-steps.one-step-as-good-as-all
     role: bridge
     joins: [two-orders, infinite-galois]
     answer: >-

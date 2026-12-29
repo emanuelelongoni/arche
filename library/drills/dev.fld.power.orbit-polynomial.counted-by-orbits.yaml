@@ -4,8 +4,8 @@ piles:
   title: From an element to its polynomial
   show: 2
   place: after the statement on the polynomial of a ring
-  note: '*Follow the element until it returns.* Raise it to the power $q$ again and again. The number of steps is the degree, and the elements on the way
-    are the other roots.'
+  note: '*Follow the element until it returns.* Raise it to the power $q$ again and again. The number of steps is the degree, and the elements on the way are the
+    other roots.'
   items:
   - id: dev.fld.power.orbit-polynomial.counted-by-orbits/degree-of-a-power
     marks:
@@ -27,8 +27,8 @@ piles:
     - 4
     - 2
     - 4
-    explanation: 'Squaring doubles the exponent modulo $15$. From $3$ one gets $6,12,9$ and then $3$ again: four steps. From $5$ one gets $10$ and then
-      $5$: two steps. From $7$ one gets $14,13,11$ and then $7$: four steps.'
+    explanation: 'Squaring doubles the exponent modulo $15$. From $3$ one gets $6,12,9$ and then $3$ again: four steps. From $5$ one gets $10$ and then $5$: two steps.
+      From $7$ one gets $14,13,11$ and then $7$: four steps.'
     lean:
       status: open
   - id: dev.fld.power.orbit-polynomial.counted-by-orbits/other-roots
@@ -66,8 +66,8 @@ piles:
   title: Count without finding
   show: 2
   place: after the estimate of the number of irreducible polynomials
-  note: '*First take away what lives in smaller fields.* Then divide by the length of the ring. Only the divisors of $n$ matter, and each is counted with
-    its own rings.'
+  note: '*First take away what lives in smaller fields.* Then divide by the length of the ring. Only the divisors of $n$ matter, and each is counted with its own
+    rings.'
   items:
   - id: dev.fld.power.orbit-polynomial.counted-by-orbits/degree-four-mod-three
     marks:
@@ -85,8 +85,8 @@ piles:
     - number
     answer:
     - 18
-    explanation: The field with $81$ elements has the smaller subfields with $3$ and $9$ elements, and the first lies in the second. So $81-9=72$ elements
-      have a ring of length $4$, and $\frac{72}4=18$.
+    explanation: The field with $81$ elements has the smaller subfields with $3$ and $9$ elements, and the first lies in the second. So $81-9=72$ elements have a
+      ring of length $4$, and $\frac{72}4=18$.
     lean:
       status: open
   - id: dev.fld.power.orbit-polynomial.counted-by-orbits/product-of-all
@@ -136,16 +136,16 @@ piles:
     - Together these two have $27+9=36$ elements.
     - So $729-36=693$ elements have degree $6$.
     answer: 2
-    explanation: The two subfields share the field with $3$ elements. Together they have $27+9-3=33$ elements. So $729-33=696$ elements have degree $6$,
-      and there are $\frac{696}6=116$ polynomials. The number $693$ is not even a multiple of $6$.
+    explanation: The two subfields share the field with $3$ elements. Together they have $27+9-3=33$ elements. So $729-33=696$ elements have degree $6$, and there
+      are $\frac{696}6=116$ polynomials. The number $693$ is not even a multiple of $6$.
     lean:
       status: open
 - name: apart
   title: Over a larger field
   show: 2
   place: after the statement on larger finite fields
-  note: '*Only two numbers matter:* the degree $n$ of the polynomial and the degree $m$ of the larger field over the smaller one. Their greatest common
-    divisor is the number of factors.'
+  note: '*Only two numbers matter:* the degree $n$ of the polynomial and the degree $m$ of the larger field over the smaller one. Their greatest common divisor is
+    the number of factors.'
   items:
   - id: dev.fld.power.orbit-polynomial.counted-by-orbits/twelve-over-eight
     marks:
@@ -158,15 +158,16 @@ piles:
       load: 1
       belief: The number of factors is the degree of the extension.
     form: numbers
-    question: An irreducible polynomial of degree $12$ over $\mathbb{F}_2$ is factored over the field with $2^8$ elements. How many irreducible factors
-      are there, and of which degree?
+    question: An irreducible polynomial of degree $12$ over $\mathbb{F}_2$ is factored over the field with $2^8$ elements. How many irreducible factors are there,
+      and of which degree?
     rows:
     - number of factors
     - degree of each
     answer:
     - 4
     - 3
-    explanation: $\gcd(8,12)=4$. So the ring with twelve places falls into four rings with three places.
+    explanation: $\gcd(8,12)=4$. So the ring with twelve places falls into four rings with three places. It is tempting to answer $8$ factors, the degree of the larger
+      field. But a step of eight places in a ring of twelve meets only every fourth place, so there are $\gcd(8,12)$ rings.
     lean:
       status: open
   - id: dev.fld.power.orbit-polynomial.counted-by-orbits/first-root
@@ -185,7 +186,7 @@ piles:
     - $m$
     answer:
     - 12
-    explanation: A factor of degree $d$ splits exactly if $d$ divides $m$. So $m$ is the least common multiple of $2$, $3$ and $4$. The product $24$ is
-      larger than needed.
+    explanation: A factor of degree $d$ splits exactly if $d$ divides $m$. So $m$ is the least common multiple of $2$, $3$ and $4$. The product $24$ is larger than
+      needed.
     lean:
       status: open

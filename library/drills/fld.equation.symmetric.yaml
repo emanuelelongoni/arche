@@ -1,0 +1,166 @@
+owner: fld.equation.symmetric
+piles:
+- name: express
+  title: Written with the elementary ones
+  show: 2
+  place: after the pause on two roots
+  note: '*Count degrees.* A term of degree $d$ can come only from products $s_1^{e_1}s_2^{e_2}\cdots$ with $e_1+2e_2+3e_3+\dots=d$.'
+  items:
+  - id: fld.equation.symmetric/candidates
+    marks:
+      purpose: products-of-degree
+      capability: recognise
+      about:
+      - fld.equation.symmetric
+      needs: []
+      world: four letters
+      load: 2
+      belief: All products of the elementary polynomials can occur.
+    form: choice
+    many: true
+    question: A symmetric polynomial in four variables has only terms of degree $4$. Which products can occur in its expression?
+    options:
+    - $s_1^2s_2$
+    - $s_2s_3$
+    - $s_1s_3$
+    - $s_4^2$
+    - $s_2^2$
+    notes:
+    - ''
+    - Degree $5$.
+    - ''
+    - Degree $8$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The degree of $s_k$ is $k$. The complete list is $s_1^4,s_1^2s_2,s_2^2,s_1s_3,s_4$.
+    lean:
+      status: open
+  - id: fld.equation.symmetric/four-roots
+    marks:
+      purpose: value-from-coefficients
+      capability: apply
+      about:
+      - fld.equation.values
+      needs: []
+      world: a quartic
+      load: 2
+      belief: The sign of the coefficients does not matter.
+    form: numbers
+    question: The roots of $x^4-2x^3-x+5$ are $\alpha_1,\dots,\alpha_4$. What are $\sum\alpha_i$, $\sum_{i<j<k}\alpha_i\alpha_j\alpha_k$ and $\sum\alpha_i^2$?
+    rows:
+    - $\sum\alpha_i$
+    - $\sum\alpha_i\alpha_j\alpha_k$
+    - $\sum\alpha_i^2$
+    answer:
+    - 2
+    - 1
+    - 4
+    explanation: The coefficients are $-s_1,s_2,-s_3,s_4$. So $s_1=2$, $s_2=0$, $s_3=1$, and $\sum\alpha_i^2=s_1^2-2s_2$. The signs alternate, and it is tempting
+      to write $-2$ and $-1$ for the first two answers. The product $(x-\alpha_1)\cdots(x-\alpha_4)$ shows that each root brings a minus sign with it.
+    lean:
+      status: open
+  - id: fld.equation.symmetric/symmetric-or-not
+    marks:
+      purpose: recognise-symmetric
+      capability: recognise
+      about:
+      - fld.equation.symmetric
+      needs: []
+      world: three letters
+      load: 1
+      belief: A polynomial that looks regular is symmetric.
+    form: choice
+    many: true
+    question: Which polynomials in $t_1,t_2,t_3$ are symmetric?
+    options:
+    - $t_1^2t_2+t_2^2t_3+t_3^2t_1$
+    - $(t_1+t_2)(t_1+t_3)(t_2+t_3)$
+    - $(t_1-t_2)(t_1-t_3)(t_2-t_3)$
+    - $t_1t_2(t_1+t_2)+t_1t_3(t_1+t_3)+t_2t_3(t_2+t_3)$
+    notes:
+    - The exchange of $t_1$ and $t_2$ changes it.
+    - ''
+    - An exchange changes the sign.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: The second one is $s_1s_2-s_3$, and the fourth one is the sum of all $t_i^2t_j$, so $s_1s_2-3s_3$.
+    lean:
+      status: open
+- name: use
+  title: Without the roots
+  show: 2
+  place: after the pause on fractions
+  note: '*What do the permutations do to the expression?* This question comes before every calculation.'
+  items:
+  - id: fld.equation.symmetric/degree-of-sum
+    marks:
+      purpose: equation-for-sums
+      capability: apply
+      about:
+      - fld.equation.values
+      needs: []
+      world: algebraic integers
+      load: 2
+      belief: The degree of a sum is the sum of the degrees.
+    form: numbers
+    question: $\alpha$ is a root of $x^3-x-1$ and $\beta$ a root of $x^2-2$. The polynomial $\prod_{i,j}(x-\alpha_i-\beta_j)$ has whole coefficients. What is its
+      degree?
+    rows:
+    - degree
+    answer:
+    - 6
+    explanation: There are three $\alpha_i$ and two $\beta_j$. So there are $3\cdot2$ factors. It is tempting to add the degrees, as one adds the roots. But every
+      root of the one polynomial meets every root of the other.
+    lean:
+      status: open
+  - id: fld.equation.symmetric/ring-matters
+    marks:
+      purpose: no-division
+      capability: explain
+      about:
+      - fld.equation.symmetric
+      needs: []
+      world: whole coefficients
+      load: 3
+      belief: The theorem over the rationals gives whole coefficients too.
+    form: choice
+    question: $f$ has whole coefficients and leading coefficient $1$, and $p$ is symmetric with whole coefficients. Why is the value of $p$ at the roots whole, and
+      not only rational?
+    options:
+    - Because the roots are whole
+    - Because the theorem holds over $\mathbb{Z}$, and nothing is divided
+    - Because a rational sum of roots is always whole
+    notes:
+    - The roots of $x^2-2$ are not.
+    - ''
+    - This is true here, but it needs a reason, and it is the same one.
+    answer: 1
+    explanation: $p=P(s_1,\dots,s_n)$ with whole coefficients in $P$, and the $s_k$ are the coefficients of $f$ up to sign.
+    lean:
+      status: open
+  - id: fld.equation.symmetric/leading-not-one
+    marks:
+      purpose: leading-coefficient
+      capability: explain
+      about:
+      - fld.equation.values
+      needs: []
+      world: rational roots
+      load: 2
+      belief: The leading coefficient may be any whole number.
+    form: fault
+    question: Let $a,b$ be the roots of $2x^2-2x+1$. Which line contains the mistake?
+    lines:
+    - $a^2+b^2$ is a symmetric polynomial with whole coefficients in $a$ and $b$.
+    - The equation has whole coefficients, so the value of $a^2+b^2$ is a whole number.
+    - The values $a+b=1$ and $ab=\frac12$ give $a^2+b^2=0$.
+    answer: 1
+    explanation: 'The conclusion happens to be true here, but the reason is wrong: the leading coefficient is $2$. For example $a^4+b^4=(a^2+b^2)^2-2a^2b^2=-\frac12$
+      is not whole.'
+    lean:
+      status: open

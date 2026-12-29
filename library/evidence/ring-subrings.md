@@ -37,3 +37,9 @@ lake env lean -j2 -DwarningAsError=true --stdin < ../tests/subring_sequence_targ
 Both commands passed. The five declarations report only propext,
 Classical.choice and Quot.sound. The coverage record names this direct test
 for these targets. No source proof or target conclusion was replaced.
+
+On 29 December 2026 the summary of `ring.seq.fades-identity` and the wording
+of `ring.seq.single` changed; what they claim did not. The module and the
+direct test, which now also covers `Arche.SequenceRings.single`, were run
+again at `66b61185` with the commands above. Both passed, with the
+same three axioms.

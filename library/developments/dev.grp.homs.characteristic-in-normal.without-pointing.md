@@ -169,7 +169,7 @@ $d$ is the identity, $g$ the half turn, and $b$, $e$ are the quarter turns. The 
 
 - What can be described by products, without a name, is kept by every symmetry.
 - To show that something *cannot* be described, give a symmetry that moves it.
-- Restricting a conjugation of $G$ to a normal subgroup $K$ gives a symmetry of $K$, usually one from outside.
+- Restricting a conjugation of $G$ to a normal subgroup $K$ gives a symmetry of $K$, which need not come from inside $K$.
 - Normal in normal says nothing. Characteristic in normal is normal.
 
 ## Problems

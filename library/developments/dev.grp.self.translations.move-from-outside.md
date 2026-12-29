@@ -162,7 +162,7 @@ For (d): when do two of them give the same symmetry?
 
 (b) A conjugation by an element of $D$ carries $x \mapsto x + 1$ to $x \mapsto x + 1$ or to $x \mapsto x - 1$. For $h(x) = \pm x + c$ one gets $h(h^{-1}(x) + 1) = x \pm 1$. The step by $7$ is neither of them.
 
-(c) $\lbrace 0, 4, 7 \rbrace$ goes to $0, 28, 49$, which are $\lbrace 0, 4, 1 \rbrace$. These are the tones $0, 1, 4$, and no two of them are a fifth or a fourth apart, that is $7$ or $5$ steps. In a major or minor chord two are. So it is neither. The group does not notice the change. The ear does.
+(c) $\lbrace 0, 4, 7 \rbrace$ goes to $0, 28, 49$, which are $\lbrace 0, 4, 1 \rbrace$. These are the tones $0, 1, 4$, and no two of them are a fifth or a fourth apart, that is $7$ or $5$ steps. In a major or minor chord two are. So it is neither. Every other major or minor chord is the image $gM$ of $M = \lbrace 0, 4, 7 \rbrace$ under some $g$ in $D$, and $u(gM) = (ugu^{-1})(uM)$. By (a) $ugu^{-1}$ lies in $D$, so it keeps the distances between tones. So no major or minor chord goes to such a chord. The group does not notice the change. The ear does.
 
 (d) Two of the maps $p$, $q$ give the same symmetry exactly if $q^{-1}p$ commutes with all elements of $D$. If $x \mapsto ax + b$ commutes with $x + 1$, then $a = 1$. If $x \mapsto x + b$ commutes with $-x$, then $b = -b$, so $b$ is $0$ or $6$. These two commute with all of $D$. So always two maps give the same symmetry, and there are $\frac{48}{2} = 24$.
 :::

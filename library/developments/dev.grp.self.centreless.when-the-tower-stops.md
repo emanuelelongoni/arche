@@ -96,7 +96,7 @@ In (b) one direction is still missing, and it is easy: if every symmetry of $A$ 
 
 ## The pentagon and $A_5$
 
-*The pentagon.* We have to see that $I$, with ten elements, can be described in $A$, with twenty. $A$ is a copy of the group of [all maps $x \mapsto ax + b$ modulo $5$](/read/dev.grp.portrait.visible-automorphisms.new-names) with $a \ne 0$, and $I$ consists of those with $a = \pm1$.
+*The pentagon.* We have to see that $I$, with ten elements, can be described in $A$, with twenty. $A$ is a copy of the group of [all maps $x \mapsto ax + b$ modulo $5$](/atom/grp.portrait.polygon-relabellings) with $a \ne 0$, and $I$ consists of those with $a = \pm1$.
 
 The five maps $x \mapsto x + b$ form a normal subgroup $T$, and $A/T$ is a copy of the cyclic group of the four numbers $a$. A subgroup with ten elements contains an element of order five, and [the elements $x$ with $x^5 = e$ are exactly those of $T$](/atom/grp.homs.normal-hall-characteristic). So it contains $T$. In the cyclic group $A/T$ there is only one subgroup with two elements. So $I$ is the *only* subgroup with ten elements, and every symmetry keeps it. By (b) $A$ is complete, and the row stands still.
 
@@ -110,7 +110,7 @@ It is $x \cdot (yx^{-1}y^{-1})$ and lies in $I$. It is also $(xyx^{-1}) \cdot y^
 
 So they have something in common. The common part is normal in both, and both are simple. So it is all of $I$ and all of $\beta(I)$, and $\beta(I) = I$.
 
-[The tower ends after one step][^tower], for every simple group that is not commutative. For $A_5$ it ends with $120$ elements. [This is $S_5$](/atom/grp.permutations.aut-of-sn), but we have not needed it.
+[The tower ends after one step][^tower] at the latest, for every simple group that is not commutative. For $A_5$ it ends with $120$ elements. [This is $S_5$](/atom/grp.zoo.a5-automorphisms), but we have not needed it.
 
 [^tower]: ![tower]
   Three sequences. The double line is an isomorphism $g \mapsto c_g$. For the square the numbers are equal, but the map is none.
@@ -143,7 +143,7 @@ An element of $N$ that also lies in $C$ commutes with everything in $N$, so it i
 The map $N \times C \to G$, $(n, c) \mapsto nc$, is therefore bijective. It respects products, because $c$ commutes with $n'$: $nc \cdot n'c' = nn' \cdot cc'$.
 :::
 
-This, too, is [a theorem with a name of its own: a complete normal subgroup is a direct factor](/atom/grp.series.complete-normal-subgroup-is-a-direct-factor). Whoever builds a larger group around $S_3$ or $S_5$ gets only a product. *A complete group cannot be entangled with anything.*
+This, too, is [a theorem with a name of its own: a complete normal subgroup is a direct factor](/atom/grp.series.complete-normal-subgroup-is-a-direct-factor). Whoever builds a larger group in which $S_3$ or $S_5$ is *normal* gets only a product.
 
 ## What to take with you
 

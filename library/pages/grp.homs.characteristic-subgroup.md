@@ -118,7 +118,7 @@ Every symmetry keeps this set. But it need not be a subgroup. In $S_3$ it has fo
 
 ## Why *every* symmetry
 
-One could ask that only the conjugations keep $H$. That is *normal*, and it is enough for dividing by $H$. But it does not go down two steps. For if $K$ lies in $G$, then $G$ acts on $K$ by conjugation, and from the point of view of $K$ these are symmetries of all kinds. Seen from $K$, one cannot know which of them will come. *So one asks for protection against all.*
+One could ask that only the conjugations keep $H$. That is *normal*, and it is enough for dividing by $H$. But it does not go down two steps. For if $K$ is normal in $G$, then $G$ acts on $K$ by conjugation, and from the point of view of $K$ these can be symmetries of any kind. Seen from $K$, one cannot know which of them will come. *So one asks for protection against all.*
 
 One could also ask that every homomorphism from $G$ to $G$ keeps $H$. This is more, and it is lost easily. The centre of a group need not have this property. For going down two steps one does not need it, because conjugations are always invertible.
 

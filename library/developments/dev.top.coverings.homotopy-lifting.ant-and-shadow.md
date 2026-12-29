@@ -92,7 +92,7 @@ During the deformation the end below stands still. Above it the end of the lift 
 :::
 
 :::recall guess
-This was your guess. The question to ask is about a small neighbourhood *below*, and about everything that lies over it.
+On the wire without ends the ant can always follow, and on the wire with two rounds it cannot. The question to ask is about a small neighbourhood *below*, and about everything that lies over it.
 :::
 
 ## When is it enough to look from above?

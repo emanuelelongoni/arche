@@ -21,7 +21,7 @@ export default function Dog() {
   const names = MAPS.map((x) => x.name);
   return (
     <>
-      <p>On the left z runs around a circle. On the right you see the way of its image, and the tree at 0. Pull the radius down to 0.</p>
+      <p>On the left z runs around a circle. On the right you see the way of its image, and the point 0. Pull the radius down to 0.</p>
       <Choose names={names} at={m} on={setM} label="The function" />
       <svg ref={svg} viewBox="0 0 640 390" className="art dog" role="group" aria-label="A circle and its image">
         <path className="guide" d={`M20 155H270M145 30V280M290 155H570M430 15V295M${L} ${Y}H${L + W}`} />

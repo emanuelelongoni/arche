@@ -66,7 +66,7 @@ Let a compact space with a distance be covered by a family of open sets. Then th
 Such a number is called a *Lebesgue number* of the covering.
 
 :::recall guess
-This was your guess.
+For $[0, 1]$ there always is one. If your reason was that every point has some margin, it is not enough yet: this holds for the numbers strictly between $0$ and $1$ too, and there the open sets $\frac x2 < y < 2x$ have no common margin.
 :::
 
 In the tool you can see how much room each point has. The height of the curve above a point is its *best* margin, taken over all sets of the family.

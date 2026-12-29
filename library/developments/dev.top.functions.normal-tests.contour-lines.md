@@ -125,7 +125,7 @@ No. The theorem says nothing about the other points. All of $U(0)$ gets the heig
 *And a space without functions.* On the positive whole numbers there is a choice of open sets such that [the space is in one piece, and any two points have disjoint open sets around them](/read/dev.top.connected.golomb.what-colour-has-thirty). Let $f$ be a continuous real function on it. Its values form one piece too, so with two values it takes all values between them. But these are too many: the points can be put in a list, and an interval cannot. *So every continuous function is constant.* Between two points of this space one can find a first set of a scale, but nobody will ever finish the scale.
 
 :::recall guess
-This was your first idea about the lines.
+Did you ask that the lines do not cross? This is not enough. They must not touch either: the closure of each set lies inside the next larger one. Then the height has no cliff.
 :::
 
 ::drills room

@@ -29,7 +29,7 @@ test("coins and debts: a piece of the table, the staircase, the heaps", async ({
   await expect(pieces.first()).toContainText("The piece is worth 1.");
   await pull(pieces.first(), "The corner of the piece", "ArrowRight");
   await expect(pieces.first()).toContainText("The piece is worth 0.");
-  await expect(pieces.last()).toContainText("The total is 0 for everybody.");
+  await expect(pieces.last()).toContainText("So the total is 0 for everybody.");
   const stairs = plate(page, "The chance of heads, in tenths");
   await pull(stairs, "The chance of heads, in tenths", "ArrowLeft");
   await expect(stairs).toContainText("All together you pay 2.50 euros on average.");

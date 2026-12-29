@@ -1238,6 +1238,11 @@ import Arche.Lessons.Astra.NilpotentStabilityGroups1.Bottom
 import Arche.Lessons.Astra.NilpotentStabilityGroups1.Coprime
 import Arche.Lessons.Astra.NilpotentStabilityGroups1.Nilpotence
 import Arche.Lessons.Astra.NilpotentStabilityGroups1.Two
+import Arche.Lessons.Astra.NtContinuedFractionsNumbers1.EDistance
+import Arche.Lessons.Astra.NtEllipticNumbers1.CubeMinusTwo
+import Arche.Lessons.Astra.NtFiniteEquationsNumbers1.TwoIsACube
+import Arche.Lessons.Astra.NtRemaindersNumbers1.Pairing
+import Arche.Lessons.Astra.NtRemaindersNumbers2.Wedge
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Congruences
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.FourthRoot
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Quantifiers
@@ -1623,4 +1628,5 @@ import Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Pairings
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
+
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

@@ -1485,6 +1485,8 @@ import Arche.Lessons.Astra.SolvableSupersolvableGroups1.Orders
 import Arche.Lessons.Astra.SolvableSupersolvableGroups1.PGroups
 import Arche.Lessons.Astra.SolvableSupersolvableGroups1.Tower
 import Arche.Lessons.Astra.SylowConjugacyAndCounting1.Fusion
+import Arche.Lessons.Astra.SylowSylowSubgroups1.Transpositions
+import Arche.Lessons.Astra.SylowSylowSubgroups2.Exercises
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Bott
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Bundle
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Characteristic
@@ -1637,4 +1639,5 @@ import Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Pairings
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
+
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

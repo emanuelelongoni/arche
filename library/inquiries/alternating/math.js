@@ -154,10 +154,9 @@ const names = (p) => rings(p).map((r) => `(${r.map((i) => i + 1).join(" ")})`).j
 export const sayUses = (uses) => (uses.length > 4 ? `${uses.length} uses, half of them on and half back.` : uses.map(([on, k]) => `${on ? "on" : "back"}${names(k) ? ` under ${names(k)}` : ""}`).join(", then ").replace(/^./, (c) => c.toUpperCase()) + ".");
 
 /** What the ball says. `list` comes from shrink. */
-export function sayBall(alpha, list) {
+export function sayBall(list) {
   const end = list.at(-1).angle;
   if (list.some((r) => r.angle < 1e-9)) return "Now nothing is left.";
-  if (alpha <= 60) return "Each time less is left, but never nothing.";
   return `After five times ${showAngle(end)} are left.`;
 }
 export const showAngle = (d) => (d < 1e-9 ? "0°" : d < 0.1 ? "< 0.1°" : `${d.toFixed(1)}°`);

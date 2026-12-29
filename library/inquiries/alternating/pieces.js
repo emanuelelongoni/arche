@@ -206,7 +206,7 @@ export const pieces = {
       const t = (v.c * Math.PI) / 180;
       seg([Math.sin(t), 0, Math.cos(t)], "axis axis--second");
       rows.innerHTML = list.map((r, k) => `<div class="tallies__row"><span>${k ? `after ${k} time${k > 1 ? "s" : ""}` : "second turn"}</span><i style="--part:${r.angle / top}"></i><b>${X.showAngle(r.angle).replace("<", "&lt;")}</b></div>`).join("");
-      says.textContent = `First turn ${v.a}°, second turn ${v.b}°, angle between the axes ${v.c === 63.4349 ? "63.4" : v.c}°. ${X.sayBall(v.a, list)}`;
+      says.textContent = `First turn ${v.a}°, second turn ${v.b}°, angle between the axes ${v.c === 63.4349 ? "63.4" : v.c}°. ${X.sayBall(list)}`;
     };
     for (const [k, label, lo, hi, st] of [["a", "First turn", 5, 180, 1], ["b", "Second turn", 5, 180, 1], ["c", "Angle between the axes", 0, 90, 1]]) sliders[k] = slider(label, lo, hi, st, v[k], (x) => ((v[k] = x), draw()));
     const set = (a, b, c) => () => {

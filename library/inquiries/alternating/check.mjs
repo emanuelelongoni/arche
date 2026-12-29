@@ -93,11 +93,17 @@ assert(X.factorial(13) / 2n <= 13n ** 9n && X.factorial(14) / 2n > 13n ** 9n);
 for (let a = 5; a <= 180; a += 5) for (let b = 5; b <= 180; b += 5) for (let c = 0; c <= 90; c += 5) {
   const list = X.shrink(a, b, c, 5), sin = (d) => Math.sin((d * Math.PI) / 180), w = (4 * Math.asin(Math.min(1, sin(a / 2) * sin(b / 2) * sin(c))) * 180) / Math.PI;
   near(list[1].angle, w > 180 ? 360 - w : w, 1e-5);
-  const words = X.sayBall(a, list);
-  if (words.startsWith("Each")) for (let k = 0; k < 5; k++) assert(list[k + 1].angle < list[k].angle && list[k + 1].angle > 0, `${a} ${b} ${c}`);
+  const words = X.sayBall(list);
+  if (a <= 60 && !words.startsWith("Now")) for (let k = 0; k < 5; k++) assert(list[k + 1].angle < list[k].angle && list[k + 1].angle > 0, `${a} ${b} ${c}`);
   if (words.startsWith("Now")) assert(c === 0 || (c === 90 && (a === 180 || b === 180)) || a === 180 || b === 180, `${a} ${b} ${c}`);
 }
 assert(X.shrink(61, 1, 90, 1)[1].angle > 1);
+{ const l = X.shrink(180, 72, 90, 2); assert(l[1].angle > 1); }
+// two uses in the hotel without end, seen on the rooms from -10 to 30: the numbers 0 and 1 stand on the rooms 2 and 3
+{
+  const x = (i) => (i < 0 ? i : i ^ 1), y = (i) => x(i - 2) + 2;
+  assert.deepEqual(Array.from({ length: 41 }, (_, i) => i - 10).filter((i) => y(x(i)) !== i), [0, 1]);
+}
 // the uses that the machine counts make the shuffle that it shows
 for (let k = 0; k < 200; k++) {
   const n = 7, x = X.any(n, rnd);
@@ -107,8 +113,15 @@ for (let k = 0; k < 200; k++) {
 }
 // six swaps, by hand
 assert.deepEqual(X.rings(left(X.pairs(12), X.ring(12, [0, 1, 2]))), [[0, 3], [1, 2]]);
-// the small shuffles of the two riffles: two partners swapped, and nothing smaller is possible
-assert(2 < 52 / 3);
+// the law of the smallest share, for the partners among 8 things: all products of the two riffles of 8 cards with one swap of partners
+{
+  const n = 8, gens = [X.outer(n), X.inner(n), X.ring(n, [0, 7]), X.after(X.ring(n, [0, 1]), X.ring(n, [7, 6]))], G = new Map([[X.still(n).join(), X.still(n)]]);
+  for (const g of G.values()) for (const h of gens) { const p = X.after(h, g); if (!G.has(p.join())) G.set(p.join(), p); }
+  const least = Math.min(...[...G.values()].map((g) => X.moved(g).length).filter((k) => k)), small = [...G.values()].filter((g) => X.moved(g).length === least);
+  assert.equal(G.size, 384);
+  assert(least === 2 && least < n / 3);
+  for (const x of small) for (const y of small) if (common(x, y).length < least / 3) assert.equal(X.moved(left(x, y)).length, 0);
+}
 
 // four things: only double swaps
 for (const h of all(4)) if (!X.odd(h)) { const w = left(X.pairs(4), h); assert((X.shape(h)[0] === 3 ? ["2,2"] : ["", "2,2"]).includes(X.shape(w).join())); }

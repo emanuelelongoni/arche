@@ -257,7 +257,7 @@ Suppose that $\pi$ takes $p$ to $q$ and $q$ to $r$, three different things. Let 
 +++ Ours
 $\pi$ takes $p$ to $q$, and $s^{-1}$ takes it back to $p$. In the same way $q$ goes to $r$ and back to $q$. So $\pi'$ leaves $p$ and $q$ alone. It is even, since $\pi$ and $s$ are. So it is an even shuffle of the $n - 2$ things other than $p$ and $q$, and by the law there is a full ring $c'$ of these things such that $c'\pi'$ is a full ring of them.
 
-If one takes this $c'$ for $\pi$, two things are wrong. $c'$ does not go through $p$ and $q$. And after $\pi = s\pi'$ the ring $s$ stands between $\pi'$ and $c'$.
+If one takes this $c'$ for $\pi$, two things are wrong. $c'$ does not go through $p$ and $q$. And since $c'\pi = c's\pi'$, the ring $s$ stands between $c'$ and $\pi'$.
 :::
 
 The first fault can be mended. The rings $c'$ and $s$ have only $r$ in common. So $c = c's$ is a full ring of all $n$ things. With it
@@ -385,7 +385,7 @@ One can bring $26$ pairs of partners into any order in $26!$ ways, and turn each
 
 How strange this is, if one compares it with the machine whose numbers could be changed. There a single riffle made every even order, in two uses. Here two riffles are prisoners for ever. *Changing the names is not a small thing that one allows on the side.* As soon as there are five things, it breaks every pattern that a shuffle could respect.
 
-# Small turns
+# Sixty degrees
 @ What if one measures how far things move, and not how many?
 
 The four moves have nothing to do with cards. They can be done with any two things that can be done and undone. What is left over is small if the two have little in common. But for a ball that is turned there are no places that stay in peace, except the two ends of the axis. Is there another way to be small?
@@ -399,8 +399,10 @@ Two turns by $25°$ about axes at a right angle leave a turn by $10.7°$. The ne
 
 :::try border
 Look for the border. Keep the first turn fixed and change the second one and the axes. For which first turns does what is left *always* become smaller, whatever the second turn is?
++++ A hint
+The second turn may be very small. Take $5°$, and axes at a right angle. When is what is left larger than $5°$?
 +++ Ours
-For all first turns up to $60°$. We shall prove it. Above $60°$ it depends on the second turn and on the axes.
+For all first turns up to $60°$. We shall prove it. Each time less is left then, but never nothing, unless the axes agree or the second turn is a half turn about an axis at a right angle to the first. Above $60°$ a small second turn grows, and the rest depends on the axes.
 :::
 
 To prove it one has to know how large the turn is that is left.
@@ -426,7 +428,7 @@ But $1 - 8\sin^2\theta + 8\sin^4\theta = \cos4\theta$. So $\omega = 4\theta$ wit
 It says at once what the four moves need. If one of the turns is small, or if the axes are nearly the same, little is left. And now $60°$ comes in, because $\sin 30° = \frac12$.
 
 :::try sixty
-Let $\alpha \le 60°$ and $\beta > 0°$. Show that $\omega < \beta$. Then let $g$ and $h$ belong to a *finite* group of turns of the ball. What must happen if one takes the four moves of $g$ with what is left, again and again?
+Let $0° < \alpha \le 60°$ and $0° < \beta \le 180°$. Show that $\omega < \beta$. Then let $g$ and $h$ belong to a *finite* group of turns of the ball. What must happen if one takes the four moves of $g$ with what is left, again and again?
 +++ A hint
 $\sin\frac\beta2 = 2\sin\frac\beta4\cos\frac\beta4$.
 +++ Another hint
@@ -447,9 +449,12 @@ A turn that is back for the first time after $m$ repetitions is a turn by a mult
 Let a finite group of turns of a ball contain a turn that is back for the first time after $6$ or more repetitions. Then every turn of the group carries the axis of this turn to itself, perhaps upside down.
 :::
 
-So such a group is that of a pyramid or of a prism. *Every other finite group of turns, and so every solid that is regular in more than one direction, has to do with $2$, $3$, $4$ and $5$ alone.* And $5$ does occur, in the icosahedron. Its turns by $72°$ are just large enough that what is left over never becomes smaller.
+So such a group is that of a pyramid or of a prism. *Every other finite group of turns has only turns that are back after at most five repetitions.* And five does occur, in the icosahedron. Its turns by $72°$ are large enough that what is left over need not die away.
 
-## In more dimensions
+And beyond our space? There are turns of four, of five, of a hundred dimensions, and they have no axis.
+
+# Room for the shuffles
+@ What does a finite group of turns look like in many dimensions?
 
 In $\mathbb R^d$ a turn has no single axis and no single angle. But one can still say how large it is. Let $g$ be a linear map of $\mathbb R^d$ that does not change lengths. Its *size* $|g - 1|$ is the greatest distance $|gv - v|$ by which $g$ moves a vector $v$ of length $1$. For a turn of the ball by the angle $\theta \le 180°$ it is $2\sin\frac\theta2$.
 
@@ -490,7 +495,7 @@ If $a$ moves a small part of all things and $b$ moves a small part, and the name
 
 ## Finitely many turns
 
-Among the shuffles of some things the gentlest one moves two things, and the next three, and one is glad to have it. But a size can become smaller and smaller without end. *If a collection of turns is finite, it cannot allow this.* There must be a smallest size. If two small members did not commute, the four moves would go below it. So for the small ones nothing at all may be left over.
+Among the shuffles of some things the gentlest one moves two things, and the next three, and one is glad to have it. But a size can become smaller and smaller without end. *If a collection of turns is finite, it cannot allow this.* If two small members did not commute, the four moves would make smaller and smaller ones. This cannot go on. We shall see that for the small ones nothing at all may be left over.
 
 :::law Small turns commute
 Let $G$ be a finite group of linear maps of $\mathbb R^d$ that do not change lengths. If $g$ and $h$ are in $G$ and $|g - 1| < \frac12$ and $|h - 1| < \frac12$, then $gh = hg$.
@@ -524,7 +529,7 @@ Since $g$ and $g'$ commute, $g'$ carries each $V_\lambda$ to itself, and $V_\lam
 With complex coordinates the size of $h$ is the same as with real ones. For $v = x + iy$ with real $x$, $y$ we have $|hv - v|^2 = |hx - x|^2 + |hy - y|^2$, and this is at most $|h - 1|^2(|x|^2 + |y|^2)$. So $|h - 1| \ge \sqrt2$. This contradicts $|h - 1| < \frac12$.
 :::
 
-## Room for the shuffles
+## Few classes
 
 This is a law about *all* finite groups of matrices. Camille Jordan found in 1878, in another way, what follows from it. Take all products of members of $G$ of size below $\frac12$. They form a commutative group $A$. And $A$ is *normal*, which means closed under renaming by $G$, because $ghg^{-1}$ has the same size as $h$. For $g$ in $G$ let $gA$ be the *class* of all $ga$ with $a$ in $A$. Two members $g$ and $h$ are in the same class exactly if $g^{-1}h$ is in $A$. There are not many classes.
 
@@ -605,7 +610,7 @@ It may make much more. And there is something new. With finitely many things two
 :::try hotel
 A hotel has a room for every whole number, also for the negative ones. A shuffle lets the guests of the rooms $0$ and $1$ change places, those of $2$ and $3$, of $4$ and $5$, and so on without end. In the rooms before $0$ nothing happens. Now all renumberings are allowed. Find one such that two uses, one on and one back, leave a *single swap* over.
 +++ Ours
-Give each room the number of the room two places further on. Under the new numbers the shuffle swaps $2 \leftrightarrow 3$, $4 \leftrightarrow 5$ and so on. Backwards it is the same. So after both uses all these swaps are undone, and $0 \leftrightarrow 1$ is left.
+Give each room the number of the room two places before it. So the numbers $0$ and $1$ now stand on the rooms $2$ and $3$. Under the new numbers the shuffle swaps $2 \leftrightarrow 3$, $4 \leftrightarrow 5$ and so on. Backwards it is the same. So after both uses all these swaps are undone, and $0 \leftrightarrow 1$ is left.
 :::
 
 One use on and one use back, and a swap is left. So the words even and odd have no meaning any more for all shuffles together. The swap is a gentle thing that no finite world would have given us in this way.

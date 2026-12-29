@@ -86,7 +86,7 @@ lemma transform (χ : X K) {s : ℂ} (hs : 1 / 2 < s.re) :
     MellinConvergent (remainder χ) (-s) ∧ DifferentiableAt ℂ (mellin (remainder χ)) (-s) := by
   have ht : remainder χ =O[atTop] fun x : ℝ => x ^ (-(-(1/2 : ℝ))) := by
     simpa using rem_top h₂ hD χ
-  have hu : (-s).re < -(1/2) := by simp [hs]
+  have hu : (-s).re < -(1/2) := by rw [Complex.neg_re]; exact neg_lt_neg hs
   exact ⟨mellinConvergent_of_isBigO_rpow (rem_loc χ) ht hu (rem_bot χ ((-s).re - 1))
       (by linarith), mellin_differentiableAt_of_isBigO_rpow (rem_loc χ) ht hu
         (rem_bot χ ((-s).re - 1)) (by linarith)⟩
@@ -158,6 +158,5 @@ lemma pole :
   have hn : (s : ℂ) - 1 ≠ 0 := sub_ne_zero.mpr (Complex.ofReal_eq_one.not.mpr (ne_of_gt hs))
   rw [decompose h₂ hD 1 (s := (s : ℂ)) hs]
   field_simp
-  <;> ring
 
 end Arche.Lessons.Astra.NtDedekindZetaSmallGapsAlgebra1.Continuation

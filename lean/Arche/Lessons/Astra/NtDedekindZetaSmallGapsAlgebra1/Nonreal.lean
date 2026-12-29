@@ -19,18 +19,28 @@ variable {K : Type*} [Field K] [NumberField K]
 
 variable (h₂ : finrank ℚ K = 2) (hD : discr K < 0)
 
+omit [NumberField K] in
+lemma inv_nontrivial {χ : X K} (hχ : χ ≠ 1) : χ⁻¹ ≠ 1 := by
+  intro h
+  apply hχ
+  ext a
+  have ha : (χ a)⁻¹ = 1 := DFunLike.congr_fun h a
+  exact congrArg Units.val (inv_eq_one.mp ha)
+
 include h₂ hD
 
 lemma conjugate {χ : X K} (hχ : χ ≠ 1) : conj (H χ 1) = H χ⁻¹ 1 := by
-  apply tendsto_nhds_unique _ (limit h₂ hD (inv_ne_one.mpr hχ))
+  apply tendsto_nhds_unique _ (limit h₂ hD (inv_nontrivial hχ))
   simpa only [Function.comp_def, L_conj] using
     (continuous_conj.tendsto _).comp (limit h₂ hD hχ)
 
 /-- Use the difference quotient at a simple pole. This avoids any assumption that
 the supposed zero has order exactly one. -/
 theorem nonzero {χ : X K} (hne : χ⁻¹ ≠ χ) : H χ 1 ≠ 0 := by
-  have hχ : χ ≠ 1 := by rintro rfl; simp at hne
-  have hi := inv_ne_one.mpr hχ
+  have hχ : χ ≠ 1 := by
+    rintro rfl
+    exact hne (MonoidHom.ext fun a => (inv_one : (1 : ℂˣ)⁻¹ = 1))
+  have hi := inv_nontrivial hχ
   intro h0
   let T : Finset (X K) := {1, χ, χ⁻¹}
   let U := Finset.univ \ T

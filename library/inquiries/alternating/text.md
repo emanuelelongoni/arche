@@ -1,7 +1,7 @@
 title: What is left over
 question: What can be made from a single shuffle?
 design: alternating
-needs: permutations and their cycles, even and odd permutations; in the fifth chapter groups, matrices and eigenvectors
+needs: permutations and their cycles, even and odd permutations; in the fifth and sixth chapters groups, matrices and eigenvectors
 colour: #7c3a1d
 form: chapters
 
@@ -402,7 +402,7 @@ Look for the border. Keep the first turn fixed and change the second one and the
 +++ A hint
 The second turn may be very small. Take $5°$, and axes at a right angle. When is what is left larger than $5°$?
 +++ Ours
-For all first turns up to $60°$. We shall prove it. Each time less is left then, but never nothing, unless the axes agree or the second turn is a half turn about an axis at a right angle to the first. Above $60°$ a small second turn grows, and the rest depends on the axes.
+For all first turns up to $60°$. We shall prove it. Each time less is left then, but never nothing, unless the axes agree or the second turn is a half turn about an axis at a right angle to the first. Above $60°$ this is no longer so: a small enough second turn about an axis at a right angle to the first leaves more than itself.
 :::
 
 To prove it one has to know how large the turn is that is left.
@@ -451,12 +451,12 @@ Let a finite group of turns of a ball contain a turn that is back for the first 
 
 So such a group is that of a pyramid or of a prism. *Every other finite group of turns has only turns that are back after at most five repetitions.* And five does occur, in the icosahedron. Its turns by $72°$ are large enough that what is left over need not die away.
 
-And beyond our space? There are turns of four, of five, of a hundred dimensions, and they have no axis.
+And beyond our space? There are turns of four, of five, of a hundred dimensions, and there one axis and one angle no longer say what a turn is.
 
 # Room for the shuffles
 @ What does a finite group of turns look like in many dimensions?
 
-In $\mathbb R^d$ a turn has no single axis and no single angle. But one can still say how large it is. Let $g$ be a linear map of $\mathbb R^d$ that does not change lengths. Its *size* $|g - 1|$ is the greatest distance $|gv - v|$ by which $g$ moves a vector $v$ of length $1$. For a turn of the ball by the angle $\theta \le 180°$ it is $2\sin\frac\theta2$.
+In $\mathbb R^d$ one axis and one angle are in general not enough to describe a turn. But one can still say how large it is. Let $g$ be a linear map of $\mathbb R^d$ that does not change lengths. Its *size* $|g - 1|$ is the greatest distance $|gv - v|$ by which $g$ moves a vector $v$ of length $1$. For a turn of the ball by the angle $\theta \le 180°$ it is $2\sin\frac\theta2$.
 
 :::law Small times small
 Let $g$ and $h$ be linear maps of $\mathbb R^d$ that do not change lengths. Then

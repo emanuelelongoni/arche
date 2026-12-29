@@ -28,7 +28,7 @@ export default function Digits() {
               <path d={`M10 ${y}H${W - 10}`} className="lay__ring" />
               <path d={`M${x.toFixed(1)} ${y}V160`} className="lay__fall" />
               <circle cx={x.toFixed(1)} cy={y} r={6} className={k ? "lay__open" : "lay__dot"} />
-              <text x={at > 0 ? 14 : W - 14} y={y - 7} textAnchor={at > 0 ? "start" : "end"}>
+              <text x={at > 0 ? 14 : W - 14} y={y - 7} className="lay__t" style={{ textAnchor: at > 0 ? "start" : "end" }}>
                 √2 {sign(u)}, √3 {sign(v)}
               </text>
               <circle cx={x.toFixed(1)} cy={160} r={5} className="lay__root" />

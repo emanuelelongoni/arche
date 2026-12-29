@@ -38,11 +38,11 @@ export default function Powers() {
           {n > e && <rect x={70} y={y(n / e)} width={44} height={FOOT - y(n / e)} className="lay__seen" />}
           <rect x={70} y={TOP} width={44} height={y(n / e) - TOP} className="lay__hidden" />
           <path d={`M58 ${FOOT}H126M58 ${TOP}H126`} className="lay__axis" />
-          <text x={50} y={FOOT + 5} textAnchor="end">1</text>
-          <text x={50} y={TOP + 5} textAnchor="end">{n}</text>
-          {n > e && <text x={50} y={y(n / e) + 5} textAnchor="end">{n / e}</text>}
-          <text x={126} y={(TOP + y(n / e)) / 2 + 5}>hidden</text>
-          {n > e && <text x={126} y={(FOOT + y(n / e)) / 2 + 5}>visible</text>}
+          <text x={50} y={FOOT + 5} className="lay__t" style={{ textAnchor: "end" }}>1</text>
+          <text x={50} y={TOP + 5} className="lay__t" style={{ textAnchor: "end" }}>{n}</text>
+          {n > e && <text x={50} y={y(n / e) + 5} className="lay__t" style={{ textAnchor: "end" }}>{n / e}</text>}
+          <text x={136} y={(TOP + y(n / e)) / 2 + 5} className="lay__t" style={{ textAnchor: "start" }}>hidden</text>
+          {n > e && <text x={136} y={(FOOT + y(n / e)) / 2 + 5} className="lay__t" style={{ textAnchor: "start" }}>visible</text>}
           <circle cx={92} cy={y(g[0].x).toFixed(1)} r={7} className="lay__root" />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "16em" } as React.CSSProperties}>

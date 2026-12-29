@@ -85,18 +85,18 @@ This is the whole proof. Since only the identity fixes $V$, the $\sigma(V)$ are 
 
 ## Why only the roots of an irreducible polynomial?
 
-One can find the polynomial with *all* $n!$ values $V_\pi$ as its roots from the coefficients of $f$, since its coefficients are symmetric expressions in the roots. For $x^3-2$ and the difference it is $y^6+108$. If it is irreducible, there are $n!$ rows, and all permutations are symmetries. If not, each of its irreducible factors [has the same degree][^same], the number of the elements of the group. So to find *how many* symmetries there are, one has to factor one polynomial.
+One can find the polynomial with *all* $n!$ values $V_\pi$ as its roots from the coefficients of $f$, since its coefficients are symmetric expressions in the roots. For $x^3-2$ and the difference it is $y^6+108$. If it is irreducible, there are [$n!$ rows][^table], and all permutations are symmetries. If not, each of its irreducible factors [has the same degree][^same], the number of the elements of the group. So to find *how many* symmetries there are, one has to factor one polynomial.
+
+[^table]: ![table]
+  The six rows for $x^3-2$ over $\mathbb{Q}$. Over $\mathbb{Q}(\sqrt{-3})$ only the first three remain, or only the last three, depending on the choice of $V$.
 
 [^same]: A symmetry that fixes some $V_\pi$ is the identity, because it moves the $n!$ different values as it moves the arrangements. So each orbit has as many elements as the group.
 
 :::pause no
 "Over $\mathbb{Q}(\sqrt{-3})$ the polynomial $y^6+108$ still has six roots, and each of them gives the three cube roots of $2$ in some order. So $x^3-2$ has six symmetries over this field too." What is wrong?
 +++
-All six numbers give the three cube roots, this is true. But over $\mathbb{Q}(\sqrt{-3})$ the polynomial factors: $y^6+108=(y^3-6\sqrt{-3})(y^3+6\sqrt{-3})$. $V$ is a root of one factor, and only the roots of *this* factor belong to the table. They are $V$, $\omega V$ and $\omega^2V$ with $\omega=\frac{-1+\sqrt{-3}}2$. Three rows remain, and in them [the roots go round][^table].
+All six numbers give the three cube roots, this is true. But over $\mathbb{Q}(\sqrt{-3})$ the polynomial factors: $y^6+108=(y^3-6\sqrt{-3})(y^3+6\sqrt{-3})$. $V$ is a root of one factor, and only the roots of *this* factor belong to the table. They are $V$, $\omega V$ and $\omega^2V$ with $\omega=\frac{-1+\sqrt{-3}}2$. Three rows remain, and in them the roots go round.
 :::
-
-[^table]: ![table]
-  The six rows for $x^3-2$ over $\mathbb{Q}$. Over $\mathbb{Q}(\sqrt{-3})$ only the first three remain, or only the last three, depending on the choice of $V$.
 
 How does one see the difference without knowing the group? A relation between the roots with coefficients in the small field must hold in each row of the table. The number
 

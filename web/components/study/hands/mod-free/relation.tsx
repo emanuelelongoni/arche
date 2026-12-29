@@ -13,7 +13,7 @@ const GIVEN = [
 ];
 const times = (k: number) => (k < 0 ? `(${minus(k)})` : k);
 
-/** Two integers as generators, and two images: is there a linear map? One relation decides. */
+/** Two integers as generators, and two images: is there a linear map? One relation decides whether there is a map on the multiples of g = gcd(a, b). It extends to all integers only if g also divides the image of g. */
 export default function Relation() {
   const [{ a, b, u, v }, set] = useState(GIVEN[1]);
   const [g, s, t] = euclid(a, b);
@@ -28,7 +28,7 @@ export default function Relation() {
       <Choose names={GIVEN.map((x) => `${x.a} ↦ ${x.u}, ${x.b} ↦ ${x.v}`)} at={GIVEN.findIndex((x) => x.a === a && x.b === b && x.u === u && x.v === v)} on={(i) => set(GIVEN[i])} label="Generators and images to begin with" />
       <div className="duo__say" aria-live="polite" style={{ "--say": "10em" } as React.CSSProperties}>
         <p>
-          The relations between {a} and {b} are the multiples of ({p}, −{q}). For {p} · {a} − {q} · {b} = 0, and if x · {a} + y · {b} = 0, then {q}x = −{p}y. As {p} and {q} have no common divisor greater than 1, {p} divides x, say x = {p}k, and then y = −{q}k. The images have to satisfy the relation:{" "}
+          The relations between {a} and {b} are the multiples of ({p}, −{q}). For {p} · {a} − {q} · {b} = 0, and if x · {a} + y · {b} = 0, then {q}x = −{p}y. A common divisor of {p} and {q}, multiplied by {g}, divides {a} and {b}, so it is 1 or −1. Hence {p} divides x, say x = {p}k, and then y = −{q}k. The images have to satisfy the relation:{" "}
           <span style={{ whiteSpace: "nowrap" }}>
             {p} · {times(u)} − {q} · {times(v)} = {signed(p * u - q * v)}.
           </span>
@@ -37,7 +37,7 @@ export default function Relation() {
         <p>
           {w === null
             ? `The number ${a * p} has two names: ${p} times the first generator, and ${q} times the second. By the first name it would go to ${minus(p * u)}, by the second to ${minus(q * v)}.`
-            : `It sends ${combine(s, a, t, b)} = ${g} to ${minus(w)}${g === 1 ? `, and so every k to ${w === 1 ? "k" : w === -1 ? "−k" : `${minus(w)}k`}` : `. ${w % g ? `It cannot be extended to all integers, for ${g} times the image of 1 would have to be ${minus(w)}` : `It can be extended to all integers, by 1 ↦ ${minus(w / g)}`}`}.`}
+            : `It must send ${combine(s, a, t, b)} = ${g} to ${combine(s, u, t, v)} = ${minus(w)}. Then ${a} = ${q} · ${g} goes to ${q} · ${times(w)} = ${minus(q * w)} and ${b} = ${p} · ${g} to ${p} · ${times(w)} = ${minus(p * w)}, as it should${g === 1 ? `. So every k goes to ${w === 1 ? "k" : w === -1 ? "−k" : `${minus(w)}k`}` : `. ${w % g ? `It cannot be extended to all integers, for ${g} times the image of 1 would have to be ${minus(w)}` : `It can be extended to all integers, by 1 ↦ ${minus(w / g)}`}`}.`}
         </p>
       </div>
     </>

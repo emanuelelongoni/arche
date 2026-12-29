@@ -15,8 +15,8 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-/-- Step 1. A basis of an ideal has at most one element: any two members `a` and `b` satisfy
-`b · a + (-a) · b = 0`. -/
+/-- Step 1. Over a commutative ring with `1 ≠ 0` a basis of an ideal has at most one index: the members `a` and
+`b` at two different indices satisfy `b · a + (-a) · b = 0`. -/
 theorem atMostOne [Nontrivial R] {I : Ideal R} {ι : Type*} (basis : Basis ι R I) :
     Subsingleton ι := by
   classical

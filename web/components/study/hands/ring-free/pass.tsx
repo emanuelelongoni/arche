@@ -49,8 +49,8 @@ export default function Pass() {
         <p className="big">{ok ? "Here s and c commute, and the two results are the same." : "Here s and c do not commute, and the two results differ."}</p>
         <p>
           {ok
-            ? "This c does no harm. But all 2 × 2 matrices with integer entries are coefficients here, and s would have to commute with every one of them."
-            : "The first is the square of the sum. The second comes from putting s into X² + 2cX + c², and it need not be a square. The first minus the second is sc − cs. So one coefficient is enough to forbid this s."}
+            ? "This c does no harm. But all 2 × 2 matrices with integer entries are coefficients here. If they are to stay as they are, s must commute with every one of them, and not only with this c."
+            : "The first is the square of the sum. The second comes from putting s into X² + 2cX + c². The first minus the second is sc − cs. So if the coefficients are to stay as they are, this one c is enough to forbid this s."}
         </p>
       </div>
     </>

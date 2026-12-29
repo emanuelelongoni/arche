@@ -9,7 +9,7 @@ body: |-
 
   *Where the argument breaks*
 
-  In a vector space one takes a relation $c\,x+\sum_ic_ib_i=0$ with $c\ne0$ and divides by $c$ to express $x$ by the $b_i$. In $\mathbb Z$ the relation says $2x=x\cdot2$. To express $x$ by $2$ one would need the coefficient $x/2$, and for odd $x$ this is no integer. The argument shows only that $cx$ is a linear combination of the $b_i$ for some $c\ne0$.
+  In a vector space one takes a relation $c\,x+\sum_ic_ib_i=0$ with $c\ne0$ and divides by $c$ to express $x$ by the $b_i$. In $\mathbb Z$ the relation says $2x=x\cdot2$. To express $x$ by $2$ one would need the coefficient $x/2$, and for odd $x$ this is no integer. Let the $b_i$ be independent, and dependent as soon as $x$ is added. Then the argument shows only that $cx$ is a linear combination of the $b_i$ for some $c\ne0$.
 
   *What is true*
 
@@ -36,6 +36,5 @@ lean:
   path: lean/Arche/Lessons/First/W6Modules/FreeFailures.lean
   declaration: Arche.Lessons.First.W6Modules.FreeFailures.falseIndependent
   scope: The negation of the claim, with {2} in ℤ independent, no set that properly contains it independent (by the relation x·2 −
-    2·x = 0) and generating exactly the even numbers. Also that over every commutative ring the argument gives cx
-    in the span for some c ≠ 0, that 2 has no inverse in ℤ, and the claim over a field, taken from the certificate
+    2·x = 0) and generating exactly the even numbers. Also that over every commutative ring, if S is independent and S ∪ {x} is dependent, then cx lies in the span of S for some c ≠ 0, that 2 has no inverse in ℤ, and the claim over a field, taken from the certificate
     of lin.coords.maximal.

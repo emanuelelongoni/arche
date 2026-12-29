@@ -45,7 +45,8 @@ theorem difference (n : ℕ) : (15 : ZMod 19) ^ n - 5 ^ n = 10 * Nat.fib n := by
       Fibonacci.everywhere (5 : ZMod 19) (by decide) n hn]
     ring
 
-/-- The claim `m6`. In (b) the ring need not be commutative. -/
+/-- The claim `m6`. In (b) the last statement, on `1 - s`, holds in every ring, commutative or not. That `18` is the
+smallest period modulo `19` is not part of the certificate. -/
 theorem certificate :
     -- (a)
     ((4 : ZMod 11) ^ 2 = 4 + 1 ∧ (8 : ZMod 11) ^ 2 = 8 + 1 ∧

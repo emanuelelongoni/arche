@@ -50,11 +50,11 @@ export default function Mesh() {
           <p>
             {!D
               ? line
-                ? `They lie on one line with (0, 0). What is paid are the multiples of ${at(line.step)}. The bill (0, 0) is also ${signed(line.zero[0])} times the first and ${signed(line.zero[1])} times the second, so nothing that is paid is paid in one way only.`
+                ? `They lie on one line with (0, 0). They are ${signed(line.r)} times and ${signed(line.s)} times ${at(line.e)}, the shortest pair of integers on this line. So what is paid are the multiples of ${at(line.step)}, for ${line.h} is the greatest common divisor of ${signed(line.r)} and ${signed(line.s)}. The bill (0, 0) is also ${signed(line.zero[0])} times the first and ${signed(line.zero[1])} times the second, and one can add any multiple of this to a payment. So nothing that is paid is paid in one way only.`
                 : "Both are worth (0, 0). So only (0, 0) is paid, and any number of the two coins pays it."
               : whole
                 ? "Every pair is paid, in exactly one way."
-                : "The filled points are paid, each in one way. The hollow ones are not paid at all."}
+                : `The filled points are paid, each in one way. The hollow ones are not paid at all. The equations for a bill (x, y) have exactly one solution in fractions, with the denominator ${Math.abs(D)}. The bill is paid if both fractions are integers.`}
           </p>
           <p>
             The bill {at(w)}{" "}

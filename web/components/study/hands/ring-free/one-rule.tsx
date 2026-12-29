@@ -54,7 +54,7 @@ export default function OneRule() {
       <div className="duo__say" aria-live="polite" style={{ "--say": "6em" } as React.CSSProperties}>
         <p className="big">{ok ? `${s} satisfies the rule, and all the formulas are true for it.` : `${s} does not satisfy the rule: ${s}² is ${mod(s * s, n)}, but the rule asks for ${mod(u * s + v, n)}.`}</p>
         <p>
-          {ok ? "The formulas were calculated once, without asking what s is." : "So from the second power on nothing is promised. The first formula says s = s and is always true. At the other light places the formula happens to be true all the same."}{" "}
+          {ok ? "The formulas were calculated once, without asking what s is." : "The first formula says s = s and is always true. The second is the rule itself, so it is false here. From the third power on nothing is promised. At the light places the formula happens to be true all the same."}{" "}
           {good.length ? (ok && good.length === 1 ? "On this clock it is the only one." : `On this clock the rule holds for ${and(good)}.`) : `On this clock no hour satisfies the rule.`}
         </p>
       </div>
@@ -79,7 +79,7 @@ export function TwoTerms() {
   return (
     <>
       <p>
-        My sequence begins with <Scrub value={a} min={-9} max={9} label="The first term" on={(x) => set([x, b])} /> and <Scrub value={b} min={-9} max={9} label="The second term" on={(x) => set([a, x])} />. Press a later term.
+        My sequence begins with <Scrub value={a} min={-9} max={9} label="The first term" on={(x) => set([x, b])} /> and <Scrub value={b} min={-9} max={9} label="The second term" on={(x) => set([a, x])} />. Press a term, from number 1 on.
       </p>
       <Choose names={STARTS.map(([x, y]) => `${minus(x)} and ${minus(y)}`)} at={STARTS.findIndex(([x, y]) => x === a && y === b)} on={(i) => set(STARTS[i])} label="Two terms to begin with" />
       <div className="places" style={{ "--n": 7, "--few": 5 } as React.CSSProperties}>

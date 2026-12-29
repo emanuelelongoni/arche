@@ -16,10 +16,10 @@ In a certain country there are only two kinds of coins, worth $2$ and $3$, and a
 
 The next country has only the coins worth $2$. There each even amount, also a negative one, is paid in exactly one way. One cannot add another kind of coin without losing this. If the second kind is worth the integer $x$, then the payments $(x, 0)$ and $(0, 2)$ are different, and both are worth $2x$. This is so even if $x$ is $0$ or $2$. But the odd amounts cannot be paid at all.
 
-Now suppose that amounts are arrows in the plane, and that one may take any real multiple of a coin. Then neither country could exist. A system that pays everything, and in which no coin can be spared, would pay everything in one way. A system in which bills are unique, and to which no coin can be added, would pay everything. What is it that whole numbers lack?
+Now suppose that amounts are arrows in the plane, and that one may take any real multiple of a coin. Then there could be neither of these two countries. If the coins pay everything and none of them can be spared, then everything is paid in only one way. And if every bill that can be paid is paid in only one way, and each new coin would destroy this, then everything can be paid. The proof of the first comes below, and that of the second in a question after it. What is it that whole numbers lack?
 
 :::write guess line
-Now let the amounts be pairs of integers, and let there be two coins, each worth a pair. Find two such coins that pay every pair in exactly one way, other than $(1, 0)$ and $(0, 1)$. Then guess: how can one tell from the four numbers whether two coins do this?
+Now let the amounts be pairs of integers, and let there be two coins, each worth a pair. Neither coin is to be worth $(1, 0)$ or $(0, 1)$. Find two such coins that pay every pair in exactly one way. Then guess: how can one tell from the four numbers whether two coins do this?
 :::
 
 ## Exactly one way
@@ -40,7 +40,7 @@ One can calculate with the coefficients. If $x$ has the coefficients $c_i$ and $
 A family $(b_i)$ is a basis of $M$ if and only if each $x$ in $M$ is a combination of it with exactly one family of coefficients. These coefficients are the *coordinates* of $x$. When elements are added or multiplied by a scalar, so are their coordinates.
 :::
 
-The best known example is $R^n$, the columns with $n$ entries from $R$, with the basis $e_1, \dots, e_n$, where $e_j$ has a $1$ in place $j$ and $0$ elsewhere. For $c_1e_1 + \cdots + c_ne_n$ is the column with the entries $c_1, \dots, c_n$. The Gaussian integers $a + bi$, with integers $a$ and $b$, have the basis $1, i$ as a module over $\mathbb{Z}$, since $a$ and $b$ are the real and the imaginary part of the number. The polynomials with coefficients in $R$ have the infinite basis $1, X, X^2, \dots$, one member for each exponent $n \ge 0$, because a polynomial *is* the list of its coefficients. (As a function it might forget them: $X^2 - X$ has only the value $0$ on $\mathbb{Z}/2$.) And the module $\lbrace 0 \rbrace$ has a basis with no elements at all, because a sum with no terms is $0$.
+The best known example is $R^n$, the columns with $n$ entries from $R$, with the basis $e_1, \dots, e_n$, where $e_j$ has a $1$ in place $j$ and $0$ elsewhere. For $c_1e_1 + \cdots + c_ne_n$ is the column with the entries $c_1, \dots, c_n$. The Gaussian integers $a + bi$, with integers $a$ and $b$, have the basis $1, i$ as a module over $\mathbb{Z}$, since $a$ and $b$ are the real and the imaginary part of the number. The polynomials with coefficients in $R$, where $X$ commutes with the coefficients, have the infinite basis $1, X, X^2, \dots$, one member for each exponent $n \ge 0$. For a polynomial *is* the family of its coefficients, one for each $n \ge 0$ and only finitely many of them not $0$. (As a function it might forget them: $X^2 - X$ has only the value $0$ on $\mathbb{Z}/2$.) And the module $\lbrace 0 \rbrace$ has a basis with no elements at all, because a sum with no terms is $0$.
 
 A basis is a choice. The points of the plane with whole coordinates have the basis $(1, 0), (0, 1)$, but [other pairs do as well][^mesh].
 
@@ -84,7 +84,7 @@ Now let $M = R^n$ and $N = R^m$. A linear map is then the choice of $n$ columns 
 
 [^matrix]: If $R$ is commutative, the map is "matrix times column". If not, one must [watch the order of the factors](/atom/mod.free.matrix): the scalars of $T(v) = v_1T(e_1) + \cdots + v_nT(e_n)$ stand on the left of the columns.
 
-The columns in $R^n$ are $n$ copies of $R$ side by side, and one can put other modules side by side in the same way. Give each index $i$ a module $M_i$ of its own, and calculate entry by entry. All families $(m_i)$ with $m_i$ in $M_i$ form the *product* of the $M_i$, and those in which all but finitely many entries are $0$ form the *direct sum*. For two modules, or finitely many, there is no difference. For infinitely many copies of $\mathbb{Z}$, the product contains the family $(1, 1, 1, \dots)$, and the direct sum does not.
+The columns in $R^n$ are $n$ copies of $R$ side by side, and one can put other modules side by side in the same way. Give each index $i$ a module $M_i$ of its own, all over the same ring $R$, and calculate entry by entry. All families $(m_i)$ with $m_i$ in $M_i$ form the *product* of the $M_i$, and those in which all but finitely many entries are $0$ form the *direct sum*. For two modules, or finitely many, there is no difference. For infinitely many copies of $\mathbb{Z}$, the product contains the family $(1, 1, 1, \dots)$, and the direct sum does not.
 
 :::atom mod.first.sum | Maps into a product, maps out of a direct sum
 Let $M_i$ be $R$-modules, one for each $i$ in $I$, and let $N$ be an $R$-module.
@@ -93,7 +93,7 @@ Let $M_i$ be $R$-modules, one for each $i$ in $I$, and let $N$ be an $R$-module.
 - To give a linear map from the direct sum of the $M_i$ to $N$ is the same as to give a linear map from each $M_i$ to $N$.
 :::
 
-For the first, one reads off the entries. Given linear maps $f_i : N \to M_i$, the only possible map sends $n$ to the family of all $f_i(n)$, and this map is linear, because one calculates entry by entry. For the second, one adds the images. Given linear maps $g_i : M_i \to N$, a family $(m_i)$ in the direct sum is the sum of the families that have the entry $m_i$ at $i$ and $0$ elsewhere. So it must go to the sum of all $g_i(m_i)$, and this map is linear too. Infinitely many of the $g_i$ may be different from $0$. But each family has only finitely many entries that are not $0$, so the sum has only finitely many terms that are not $0$. That is what we need, for the laws of a module speak of finite sums only.
+For the first, one reads off the entries. Given linear maps $f_i : N \to M_i$, the only possible map sends $n$ to the family of all $f_i(n)$, and this map is linear, because one calculates entry by entry. For the second, one adds the images. Given linear maps $g_i : M_i \to N$, a family $(m_i)$ in the direct sum is the sum of the families that have the entry $m_i$ at $i$ and $0$ elsewhere. So it must go to the sum of all $g_i(m_i)$. This map is linear too. For two families, add over all indices at which one of them has an entry other than $0$, and use $g_i(rm_i + sn_i) = rg_i(m_i) + sg_i(n_i)$ at each. And a family with the only entry $m_j$ goes to $g_j(m_j)$. Infinitely many of the $g_i$ may be different from $0$. But each family has only finitely many entries that are not $0$, so the sum has only finitely many terms that are not $0$. That is what we need, for the laws of a module speak of finite sums only.
 
 What has this to do with bases? A module with a basis is, up to isomorphism, a direct sum of copies of $R$, one for each member of the basis: send each element to the family of its coordinates. This is linear, and the way back sends a family $(c_i)$ to the combination with these coefficients. And a linear map from one copy of $R$ to $N$ is the choice of where its $1$ goes. So the second statement tells us once more that a basis can be sent anywhere.
 
@@ -215,7 +215,7 @@ Put $D = ad - bc$. The equation $pu + qv = (x, y)$ means $pa + qb = x$ and $pc +
 
 $$Dp = dx - by , \qquad Dq = ay - cx .$$
 
-Let $D = \pm1$. Then these equations leave one possibility for $p$ and $q$, namely $p = D(dx - by)$ and $q = D(ay - cx)$, which are integers. Putting them in shows that they solve the problem. So every pair is a combination in exactly one way.
+Let $D = \pm1$. Then these equations leave one possibility for $p$ and $q$, namely $p = D(dx - by)$ and $q = D(ay - cx)$, which are integers. Putting them in shows that they solve the problem, for $(dx - by)u + (ay - cx)v = D(x, y)$ and $D^2 = 1$. (For every $D \ne 0$ the same line shows that the fractions $\tfrac{dx - by}D$ and $\tfrac{ay - cx}D$ solve the equation. So then a pair can be paid with integers exactly when both fractions are integers.) So every pair is a combination in exactly one way.
 
 Conversely let $u, v$ be a basis, with $(1, 0) = pu + qv$ and $(0, 1) = ru + sv$. This says
 
@@ -230,8 +230,8 @@ So $D$ is an integer that divides $1$. This half used only that $u, v$ generate 
 The number $\lvert D \rvert$ is the area of the parallelogram. For let $u \ne (0, 0)$, with the length $\lVert u \rVert$. The arrow $(-c, a)$ stands at a right angle to $u$ and has the same length. So the height of $v = (b, d)$ over the side $u$ is $\lvert ad - bc \rvert / \lVert u \rVert$, and side times height is $\lvert D \rvert$. If $D \ne 0$, there is a mesh, and every point with whole coordinates is a corner of it if and only if its parallelograms have the area $1$. If $D = 0$, the area is $0$. Then all combinations lie on one line through $(0, 0)$, or are $(0, 0)$, and there is no mesh.
 :::
 
-:::write lists proof | A linear map is a list of numbers
-Let $P$ be the real vector space of all polynomials in $X$ with real coefficients. It has the basis $1, X, X^2, \dots$, so a linear map from $P$ to $\mathbb{R}$ is given by any list of real numbers, the images of $1, X, X^2, \dots$
+:::write lists proof | Linear maps and lists
+Let $P$ be the real vector space of all polynomials in $X$ with real coefficients. It has the basis $1, X, X^2, \dots$, so a linear map from $P$ to $\mathbb{R}$ is given by any list of real numbers, the images of $1, X, X^2, \dots$ In the same way a linear map from $P$ to $P$ is given by any list of polynomials.
 
 (a) Which map belongs to the list $1, \tfrac12, \tfrac13, \tfrac14, \dots$? You have met it in calculus.
 
@@ -241,7 +241,7 @@ Let $P$ be the real vector space of all polynomials in $X$ with real coefficient
 +++ hint
 In (b) and (c), find the images of $1, X, X^2, \dots$ one after the other.
 +++
-(a) It sends $p$ to the integral of $p$ from $0$ to $1$. This is a linear map, and it sends $X^n$ to $\int_0^1 x^n\,dx = \tfrac1{n + 1}$ for every $n \ge 0$. As there is only one linear map with these values on the basis, this is it.
+(a) It sends $p$ to the integral of $p$ from $0$ to $1$. Polynomials are continuous, so they have an integral, and the integral is linear in $p$. It sends $X^n$ to $\int_0^1 x^n\,dx = \bigl[\tfrac{x^{n + 1}}{n + 1}\bigr]_0^1 = \tfrac1{n + 1}$ for every $n \ge 0$. As there is only one linear map with these values on the basis, this is it.
 
 (b) Let $f(1) = s$. The condition gives $f(X^{n + 1}) = cf(X^n)$, so $f(X^n) = sc^n$, and $f(p) = s\,p(c)$ for every $p$. Conversely, for each $s$ the map $p \mapsto s\,p(c)$ is linear and has the property, since the value of $Xp$ at $c$ is $c\,p(c)$. So these are all: put $c$ into the polynomial, and multiply by a constant.
 

@@ -3,11 +3,11 @@ kind: proof
 cluster: mod-first
 status: draft
 title: A map onto itself that loses a coordinate
-gist: If fewer than n elements could generate R^n, one could build a surjective linear map from R^n to itself that sends a basis vector to 0.
+gist: Let R be a commutative ring with 1 ≠ 0. If fewer than n elements could generate R^n, one could build a surjective linear map from R^n to itself that sends a basis vector to 0, and such a map is injective.
 body: |-
   *The idea*
 
-  Stay with the ring $R$. Suppose that there is a surjective linear map $R^m\to R^n$ with $m<n$. Then there is also one from $R^n$ to itself that goes through $R^m$, and on the way a basis vector is lost. Over a commutative ring this cannot happen.
+  Stay with the ring $R$. Suppose that there is a surjective linear map $R^m\to R^n$ with $m<n$. Before it put the map that keeps the first $m$ entries of a column. This gives a surjective linear map from $R^n$ to itself that sends the basis vector $e_n$ to $0$. As $R$ is commutative and $1\ne0$, this cannot happen.
 
   *The argument*
 

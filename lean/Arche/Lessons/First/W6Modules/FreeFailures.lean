@@ -81,8 +81,8 @@ theorem multipleInside {R : Type u} {M : Type w} [Ring R] [AddCommGroup M] [Modu
     rwa [Set.image_id] at this
 
 /-- `mod.first.false-independent.witness`. The first clause refutes the claim, the next four are
-the facts about `{2}` in `ℤ`. Then come what the argument shows over every ring, the
-step that fails (2 has no inverse in `ℤ`), and the claim over a field. -/
+the facts about `{2}` in `ℤ`. Then come what the argument shows over every commutative ring
+(`multipleInside` proves it for every ring), the step that fails (2 has no inverse in `ℤ`), and the claim over a field. -/
 theorem falseIndependent :
     (¬ ∀ (R F : Type) [CommRing R] [Nontrivial R] [AddCommGroup F] [Module R F]
         [Module.Free R F] (S : Set F), LinearIndepOn R id S →

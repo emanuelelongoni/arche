@@ -3,7 +3,8 @@ import Arche.Lessons.Exterior.Endomorphisms
 /-!
 Two proofs of `mod.first.rank`. Neither uses `InvariantBasisNumber` or `StrongRankCondition`
 for the ring `R`. The first compares dimensions over a residue field, the second uses the
-certified theorem that a surjective square matrix is injective.
+certified theorem that over a commutative ring a square matrix whose map on columns is surjective acts
+injectively.
 -/
 
 set_option autoImplicit false
@@ -108,7 +109,8 @@ noncomputable def reduce (P : Ideal R) (m : ℕ) :
   (quotEquivOfEq _ _ (classes_ker P m)).trans
     ((classes P m).quotKerEquivOfSurjective (classes_onto P m))
 
-/-- Step 1: a surjective map `R^m → R^n` gives a surjective map `k^m → k^n` for a field `k`. -/
+/-- Step 1: for a commutative ring with `1 ≠ 0`, a surjective linear map `R^m → R^n` gives a surjective linear map
+`k^m → k^n` for a field `k`. -/
 theorem over_a_field (one : (1 : R) ≠ 0) {m n : ℕ} (f : (Fin m → R) →ₗ[R] (Fin n → R))
     (hf : Surjective f) :
     ∃ (k : Type u) (_ : Field k) (g : (Fin m → k) →ₗ[k] (Fin n → k)), Surjective g := by

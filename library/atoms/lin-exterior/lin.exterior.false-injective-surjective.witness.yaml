@@ -3,7 +3,7 @@ kind: witness
 cluster: lin-exterior
 status: draft
 title: Doubling the integers
-gist: Doubling loses nothing and misses every odd number.
+gist: Doubling the integers is injective and misses every odd number.
 body: |-
   Let $R=\mathbb Z$, $n=1$ and $A=(2)$. If $2x=0$, then $x=0$, so the map is injective. But $2x=1$ has no integer solution.
 
@@ -21,7 +21,7 @@ requires:
   reason: Test the claim for $n=1$.
 - atom: lin.exterior.multiplicative
   capability: apply
-  reason: See that the determinant of a surjective map is invertible.
+  reason: See that a square matrix over a commutative ring has an invertible determinant if its map is surjective.
 - atom: lin.exterior.adjugate
   capability: apply
   reason: Solve the equations when the determinant is invertible.

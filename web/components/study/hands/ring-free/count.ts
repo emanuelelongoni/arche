@@ -21,7 +21,7 @@ export function recover(told: number[]): Taken[] {
   return steps;
 }
 
-/** The coefficients [a, b] with s^k = as + b, for k = 1, 2, …, if s² = us + v. */
+/** The coefficients [a, b] with s^k = as + b, for k = 1, …, n with n ≥ 1, if s² = us + v. */
 export function powers(u: number, v: number, n: number): [number, number][] {
   const out: [number, number][] = [[1, 0]];
   while (out.length < n) {

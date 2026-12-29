@@ -210,8 +210,8 @@ theorem coordinates_in_a_new_basis :
 `x ≠ 2` the family `2, x` is not independent, with `a = x` and `b = -2` as one possibility, and `b ≠ 0` whenever
 `a · 2 + b · x = 0` and `a`, `b` are not both `0`. The third line does not follow, for `x = 3`, `a = 3`, `b = -2`
 satisfy all that was said and `3` is no integer multiple of `2`; the coefficient `-a/b` is right among the
-fractions. The last line follows from the third. The claim itself is false, though `2` is independent. For a
-vector `b ≠ 0` in a vector space over a field the corresponding claim is true. -/
+fractions. The last line follows from the third. The claim itself is false, though `2` is independent. In a
+vector space over a field a vector `b ≠ 0` generates everything if every family `b, x` with `x ≠ b` is dependent. -/
 theorem largest_independent :
     (∀ x : ℤ, x ≠ 2 → ¬ Independent ℤ ![(2 : ℤ), x] ∧
       (∃ a b : ℤ, (a ≠ 0 ∨ b ≠ 0) ∧ a * 2 + b * x = 0) ∧ x * 2 + -2 * x = 0) ∧
@@ -427,7 +427,8 @@ theorem given_iso {A : Type*} [AddCommGroup A] {r s : ℤ × ℤ} (u v : A)
   · obtain ⟨m, n, rfl⟩ := surj a
     exact ⟨QuotientAddGroup.mk (m, n), val m n⟩
 
-/-- The case in which `x` generates: the group is `ℤ/n` with `x ↦ 1` and `y ↦ t`. -/
+/-- If the relations are exactly the pairs `(a, b)` for which `n` divides `a + bt`, then the group is `ℤ/n` with
+`x ↦ 1` and `y ↦ t`. For `n = 0` this is `ℤ`, and `Nat.card` is `0`. -/
 theorem given_cyclic {n : ℕ} {r s : ℤ × ℤ} (t : ℤ) (hr : (n : ℤ) ∣ r.1 + r.2 * t)
     (hs : (n : ℤ) ∣ s.1 + s.2 * t)
     (ker : ∀ a b : ℤ, (n : ℤ) ∣ a + b * t → ∃ m k : ℤ, m • r + k • s = (a, b)) :
@@ -454,7 +455,8 @@ the stated relations have `6`, `3`, `4` and `3` elements. A relation is written 
 `(a, b)`. That no other relations hold except those that follow is the last statement: into every abelian group
 in which two elements satisfy the relations there is exactly one additive map that takes `x` and `y` to them. In
 the first group each element is `ax + by` for exactly one `a` in `0, 1` and one `b` in `0, 1, 2`. In the other three
-`x` generates, `y` is `-x`, `2x` and `2x`, and `kx = 0` exactly when `3`, `4` and `3` divides `k`. -/
+`x` generates, and `y` is `-x`, `2x` and `2x`. There `kx = 0` holds exactly for the `k` divisible by `3` in the second
+group, by `4` in the third and by `3` in the fourth. -/
 theorem count_from_relations :
     (Nat.card (Given (2, 0) (0, 3)) = 6 ∧ Nat.card (Given (1, 1) (3, 0)) = 3 ∧
       Nat.card (Given (2, -1) (0, 2)) = 4 ∧ Nat.card (Given (1, -2) (2, -1)) = 3) ∧
@@ -502,7 +504,7 @@ theorem count_from_relations :
     rw [← f.injective.eq_iff, map_add, map_nsmul, map_nsmul, h1, h2]
 
 /-- Drill `dev.mod.free.basis.exactly-one-way/test-the-relation`. There is an additive map with the given values in
-the first and the last case, `f(a) = 5a` and `f(a) = a`, and none in the second and the third. For every additive
+the first and the last case, `f(a) = 5a` and `f(a) =` the class of `a` modulo `5`, and none in the second and the third. For every additive
 map `f` from `ℤ` to an abelian group `f(a) = a f(1)` and `3f(4) = 2f(6)`. The second choice violates this equation.
 The third satisfies it, but `2` is not `4` times an integer. The combinations of `4` and `6` are the even
 integers, and `1` is not among them. -/

@@ -52,7 +52,7 @@ theorem integral_zero (f : K[X]) : (integral f).eval 0 = 0 := by
   | add f g hf hg => rw [map_add, eval_add, hf, hg, add_zero]
   | monomial n a => rw [integral_monomial, eval_monomial, zero_pow n.succ_ne_zero, mul_zero]
 
-/-- Polynomials with the same derivative and the same value at `0` are equal. -/
+/-- Over a field of characteristic `0`, polynomials with the same derivative and the same value at `0` are equal. -/
 theorem same {f g : K[X]} (h : derivative f = derivative g) (h0 : f.eval 0 = g.eval 0) : f = g := by
   have := derivative_eq_zero (p := f - g) |>.1 (by rw [derivative_sub, h, sub_self])
   rw [natDegree_eq_zero] at this

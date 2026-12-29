@@ -13,7 +13,7 @@
 - id: m2
   place: '"Exactly one way", the examples'
   claim: >-
-    1, i is a basis of Z[i] over Z. For every ring R the powers 1, X, X^2, ... are a basis of R[X] as a left R-module. The pairs (1, 1), (0, 1) are a basis of Z^2, and (1, 1), (-1, 1) are independent and do not generate Z^2.
+    1, i is a basis of Z[i] over Z. For every ring R the powers 1, X, X^2, ... are a basis of R[X], where X commutes with the coefficients, as a left R-module. The pairs (1, 1), (0, 1) are a basis of Z^2, and (1, 1), (-1, 1) are independent and do not generate Z^2.
   lean:
     path: lean/Arche/Developments/ExactlyOneWay/Claim2.lean
     declaration: Arche.Developments.ExactlyOneWay.Claim2.certificate
@@ -35,7 +35,7 @@
 - id: m4
   place: '"A basis leaves maps free", the note on sums and products'
   claim: >-
-    For R-modules M and N, the pairs M x N with the projections are a product, and with the maps m -> (m, 0) and n -> (0, n) every two linear maps M -> P and N -> P extend to exactly one linear map M x N -> P. For sets with 2 and 3 elements the product has 6 and the disjoint union 5 elements.
+    For left modules M, N and P over one ring R, the pairs M x N with the projections are a product, and with the maps m -> (m, 0) and n -> (0, n) every two linear maps M -> P and N -> P extend to exactly one linear map M x N -> P. For sets with 2 and 3 elements the product has 6 and the disjoint union 5 elements.
   lean:
     path: lean/Arche/Developments/ExactlyOneWay/Claim4.lean
     declaration: Arche.Developments.ExactlyOneWay.Claim4.certificate
@@ -89,9 +89,9 @@
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
-  place: 'Problem "A linear map is a list of numbers"'
+  place: 'Problem "Linear maps and lists"'
   claim: >-
-    (a) The integral from 0 to 1 is the only linear map from the real polynomials to R that sends X^n to 1/(n + 1) for every n >= 0. (b) The linear maps f with f(Xp) = c f(p) for all p are the maps p -> s p(c) with s real.
+    (a) The integral from 0 to 1 is the only linear map from the real polynomials to R that sends X^n to 1/(n + 1) for every n >= 0. (b) For every real c, the real-linear maps f from the real polynomials to R with f(Xp) = c f(p) for all p are the maps p -> s p(c) with s real.
     (c) The derivative is the only linear map D from the real polynomials to themselves with D(1) = 0 and D(Xp) = p + X D(p) for all p.
   lean:
     path: lean/Arche/Developments/ExactlyOneWay/Claim9.lean

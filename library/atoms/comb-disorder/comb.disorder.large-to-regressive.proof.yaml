@@ -3,8 +3,8 @@ kind: proof
 cluster: comb-disorder
 status: draft
 title: Compare neighbours
-gist: Colour a set by how the values change if its second element is replaced by a new last one. A steady rise or fall would
-  need more values than there are.
+gist: Colour a set by how the values change if its second element is replaced by a new last one. A steady rise or
+  fall would need more values than there are.
 body: |-
   *The idea*
 
@@ -48,9 +48,9 @@ parts:
 steps:
 - id: s1
   title: A long set with constant signs
-  output: There is a set $X$ of numbers $x$ with $s<x<N-r$ such that $|X|\ge m$ and $|X|\ge\min X+r+1$, and for every $j$
-    one of the three signs $<,=,>$ stands between $f_j(\{x_0,x_1,\ldots,x_{r-1}\})$ and $f_j(\{x_0,x_2,\ldots,x_r\})$ for
-    all $x_0<x_1<\cdots<x_r$ in $X$.
+  output: There is a set $X$ of numbers $x$ with $s<x<N-r$ such that $|X|\ge m$ and $|X|\ge\min X+r+1$, and for
+    every $j$ one of the three signs $<,=,>$ stands between $f_j(\{x_0,x_1,\ldots,x_{r-1}\})$ and $f_j(\{x_0,x_2,\ldots,x_r\})$
+    for all $x_0<x_1<\cdots<x_r$ in $X$.
 - id: s2
   title: The values do not change
   output: The sign is $=$ for every $j$.
@@ -73,3 +73,9 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/CombDisorderParisHarrington1/Bridge.lean
+  declaration: Arche.Lessons.Astra.CombDisorderParisHarrington1.Bridge.certificate
+  scope: The full implication at the given N for every q ≥ 1, s ≥ 1 and r ≥ 2 with m = s + 2r + 2. Uses the shifted
+    comparison palette, counts strict changes over the sliding windows and moves to the common last r−1 entries.
+    The size bound uses integer subtraction, and both endpoint inequalities are strict.

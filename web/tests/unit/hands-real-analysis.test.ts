@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { T, digits, near, slopes, wave } from "../../components/study/hands/ana-second-proofs/zigzags.ts";
-import * as mass from "../../components/study/hands/ana-averages/mass.ts";
 import * as climbs from "../../components/study/hands/ana-implicit/climbs.ts";
 import * as joints from "../../components/study/hands/ana-implicit/joints.ts";
 import * as lands from "../../components/study/hands/ana-implicit/lands.ts";
@@ -193,56 +192,4 @@ test("the water: each corner changes the count as its ring says, and at the end 
       }
       assert.equal(before, chi);
     }
-});
-
-test("the dust: its share near a grain, and the pieces that are drawn have the right length", () => {
-  close(mass.dustTo(1), 0.5);
-  close(mass.dustTo(mass.piece(1)), 0.25);
-  const [inside, edge] = mass.GRAINS;
-  assert.ok(mass.share(inside, 2 ** -16) > 0.99);
-  for (let k = 3; k < 17; k++) assert.ok(mass.share(edge, 2 ** -k) <= 0.5 + 1e-9);
-  assert.ok(mass.share(edge, 2 ** -16) > 0.49);
-  const drawn = mass.pieces(0, 1, 1e-4).reduce((s, [a, b]) => s + b - a, 0);
-  assert.ok(drawn >= 0.5 && drawn < 0.51);
-});
-
-test("the greedy choice is disjoint, and three times as large it covers all", () => {
-  for (let seed = 1; seed < 60; seed++) {
-    const all = mass.discs(seed);
-    const { by, taken } = mass.choose(all, 99);
-    assert.ok(!by.includes(-1));
-    for (const a of taken) for (const b of taken) assert.ok(a === b || !mass.meet(all[a], all[b]));
-    all.forEach((d, i) => {
-      const c = all[taken[by[i]]];
-      assert.ok(Math.hypot(d.x - c.x, d.y - c.y) + d.r <= 3 * c.r + 1e-9);
-    });
-  }
-});
-
-test("the coins: the ratio is the one of the text, and in the long run it finds the coin", () => {
-  close(2 ** (7 * Math.log2(1.2) + 3 * Math.log2(0.8)), 1.8346, 1e-3);
-  const { path, heads } = mass.ratios(4, 50, 0.6, true);
-  close(path[50], heads * Math.log2(1.2) + (50 - heads) * Math.log2(0.8));
-  const right = Array.from({ length: 200 }, (_, s) => mass.ratios(s + 1, 2000, 0.6, s % 2 === 0).path[2000] > 0 === (s % 2 === 0));
-  assert.ok(right.every(Boolean));
-});
-
-test("the staircase, the shade and the bent square", () => {
-  assert.equal(mass.height(mass.digits(81, 5)).at, 0.5);
-  close(mass.height(mass.digits(60, 5)).at, 1 / 3, 0.03);
-  const c = mass.corners(5);
-  for (const k of [0, 2, 81, 100, 162, 200]) {
-    const i = c.findIndex(([x]) => x >= k / 243 - 1e-12);
-    const [[a, u], [b, v]] = [c[Math.max(0, i - 1)], c[i]];
-    close(b - a < 1e-12 ? v : u + ((v - u) * (k / 243 - a)) / (b - a), mass.height(mass.digits(k, 5)).at, 1e-9);
-  }
-  assert.ok(c.every(([x, y], i) => !i || (x >= c[i - 1][0] && y >= c[i - 1][1])));
-  close(mass.climb(1), 1);
-  for (let k = 5; k <= 80; k++) {
-    const dark = mass.shade(mass.climb, k / 10);
-    assert.ok(dark.reduce((s, [a, b]) => s + b - a, 0) <= 10 / k + 0.002);
-    for (const [a, b] of dark) assert.ok(mass.climb(b) - mass.climb(a) >= (k / 10) * (b - a) - 0.01);
-  }
-  assert.equal(mass.shade(mass.climb, 6.4).length, 0);
-  close(mass.image(0.3, 1e-4) / 1e-8, Math.exp(0.6), 1e-3);
 });

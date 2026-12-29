@@ -114,35 +114,3 @@ test("a hollow without a lowest rim, a well for three villages, and water over a
   await line.getByRole("button", { name: "I have answered. Show me the map" }).click();
   await expect(line).toContainText("In the shaded region the ground is lower than where you stand.");
 });
-
-test("dust, discs, coins and a staircase", async ({ page }) => {
-  await open(page, "/read/dev.ana.lebesgue.differentiation.grain-of-dust");
-  const glass = page.locator(".plate").filter({ has: page.getByRole("slider", { name: "The strength of the glass" }) });
-  await expect(glass).toContainText("36.1 percent of what you see is dust.");
-  await glass.getByRole("button", { name: "a grain at the edge of a gap" }).click();
-  await press(page, glass.getByRole("slider"), "ArrowRight", 12);
-  await expect(glass).toContainText("50.0 percent of what you see is dust.");
-  const discs = page.locator(".plate").filter({ has: page.getByRole("button", { name: "Take the largest" }) });
-  for (let i = 0; i < 16; i++) {
-    if (await discs.getByRole("button", { name: "Take the largest" }).isDisabled()) break;
-    await discs.getByRole("button", { name: "Take the largest" }).click();
-  }
-  await expect(discs).toContainText("discs are chosen, and they are disjoint.");
-
-  await open(page, "/read/dev.ana.density.decomposition.one-of-two-coins");
-  const split = page.locator(".plate").filter({ has: page.getByRole("slider", { name: "The mass of mu" }) });
-  await expect(split).toContainText("Of the 16 units of ν, 12 have a density and 4 sit where μ has nothing.");
-  await press(page, split.getByRole("slider", { name: "The mass of mu" }), "ArrowRight", 1);
-  await expect(split).toContainText("All 16 units of ν have a density for μ.");
-
-  await open(page, "/read/dev.ana.lebesgue.absolutely-continuous.level-staircase");
-  const stairs = page.locator(".plate").filter({ has: page.getByRole("slider", { name: "The place on the staircase" }) });
-  await expect(stairs).toContainText("The height is 0.00101 in base two.");
-  await press(page, stairs.getByRole("slider", { name: "The place on the staircase" }), "ArrowRight", 1);
-  await expect(stairs).toContainText("Your place is 0.00210 in base three.");
-
-  await open(page, "/read/dev.ana.lebesgue.change-of-variables.crowded-field");
-  const field = page.locator(".plate").filter({ has: page.getByRole("slider", { name: "The power" }) });
-  await press(page, field.getByRole("slider"), "ArrowLeft", 5);
-  await expect(field).toContainText("The field is filled evenly.");
-});

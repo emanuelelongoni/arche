@@ -16,7 +16,7 @@ theorem rotate (z : ℂ) (_hz : z ∉ square.lattice) :
   have he := square.weierstrassP_smul i z
   rw [PeriodPair.weierstrassP_eq_of_lattice_eq h] at he
   change square.weierstrassP (I*z) = square.weierstrassP z / I^2 at he
-  simpa [pow_two, Complex.I_mul_I] using he
+  simpa [pow_two, Complex.I_mul_I, div_neg] using he
 
 end
 

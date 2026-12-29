@@ -1,0 +1,226 @@
+owner: dev.top.most.one-bound.hair-wide-targets
+piles:
+- name: hits
+  title: A crowd of strides
+  show: 2
+  place: after the theorem on strides
+  note: '*Two things are used.* The crowd must cover everything from some place on, and the targets must have room in them. Find out from where on, and
+    then ask of each set of targets whether it is open and has no end.'
+  items:
+  - id: dev.top.most.one-bound.hair-wide-targets/from-where
+    marks:
+      purpose: overlapping-multiples
+      capability: apply
+      about:
+      - top.most.strides
+      needs: []
+      world: real line
+      load: 1
+      belief: The gaps close at a place that does not depend on the length of the interval.
+    form: numbers
+    question: All strides from $2$ to $2.1$ are walked. After $n$ steps they cover the places from $2n$ to $2.1n$.
+    rows:
+    - From which $n$ on does the piece after $n$ steps reach the next piece?
+    - From which place on is every place covered?
+    answer:
+    - 20
+    - 40
+    explanation: The next piece begins at $2n + 2$. It is reached if $2.1n \ge 2n + 2$, that is, $n \ge 20$. After $20$ steps the crowd covers the places
+      from $40$ to $42$, and from there on there are no gaps. Just before $40$ there is one, for after $19$ steps the crowd ends at $39.9$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.one-bound.hair-wide-targets/which-targets
+    marks:
+      purpose: open-and-endless
+      capability: recognise
+      about:
+      - top.most.strides
+      needs: []
+      world: real line
+      load: 2
+      belief: The targets must not become too narrow too quickly.
+    form: choice
+    question: For which of these sets $U$ of positive numbers can one be sure, by the theorem on strides, that some stride hits $U$ infinitely often?
+    many: true
+    options:
+    - all $t$ with $n^2 < t < n^2 + 2^{-n}$ for some $n \ge 1$
+    - the numbers $\sqrt p$ with $p$ prime
+    - all $t$ with $0 < t < 100$
+    - all $t > 0$ with $\sin t > \frac{99}{100}$
+    notes:
+    - ''
+    - Is this set open?
+    - Where is a walker after many steps?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'The first and the last set are open and not bounded. The widths of the pieces do not matter, nor how far apart they are. The set of the
+      roots is not open, and indeed no stride hits two of them. The third set is bounded: a stride $x$ is beyond $100$ after more than $\frac{100}x$ steps.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.one-bound.hair-wide-targets/whole-stride
+    marks:
+      purpose: open-and-endless
+      capability: explain
+      about:
+      - top.most.strides
+      needs: []
+      world: real line
+      load: 1
+      belief: Most strides means in particular the simple ones.
+    form: yesno
+    question: Let $U$ be open, positive and not bounded. Must one of the strides $1, 2, 3, \dots$ hit $U$ infinitely often?
+    answer: false
+    explanation: Let $U$ consist of the intervals from $n + \frac14$ to $n + \frac34$. A walker with a whole number as stride only steps on whole numbers.
+      Most strides hit infinitely often, but the exceptions are allowed to be your favourite numbers.
+    lean:
+      status: open
+      scope: To be written.
+- name: bounds
+  title: For all, and for some
+  show: 2
+  place: after the tents
+  note: '*Where the number comes from.* In these questions a number belongs to each point. Ask whether the points with a given number form a closed set,
+    and do not ask for more than one ball at the end.'
+  items:
+  - id: dev.top.most.one-bound.hair-wide-targets/closed-by-words
+    marks:
+      purpose: for-all-keeps-closed
+      capability: recognise
+      about:
+      - top.most.one-bound.proof
+      needs: []
+      world: functions
+      load: 3
+      belief: Conditions with continuous functions and the sign at most always give closed sets.
+    form: choice
+    question: Let $f_1, f_2, \dots$ be continuous functions on the line. Which of these sets are closed, whatever the functions are?
+    many: true
+    options:
+    - all $x$ with $f_n(x) \le 0$ for all $n$
+    - all $x$ with $f_n(x) \le 0$ for some $n$
+    - all $x$ with $|f_m(x) - f_n(x)| \le 1$ for all $m, n \ge 5$
+    - all $x$ for which the numbers $f_1(x), f_2(x), \dots$ are bounded
+    notes:
+    - ''
+    - Try $f_n(x) = 1 + \frac1n - |x|$.
+    - ''
+    - Here a union over all possible bounds is hidden.
+    answer:
+    - 0
+    - 2
+    explanation: In the first and the third set the condition is asked *for all* $n$, or for all $m, n \ge 5$. So these sets are intersections of closed
+      sets. For $f_n(x) = 1 + \frac1n - |x|$ the second set consists of all $x$ with $|x| > 1$. For $f_n(x) = \max(0, n - n^2x)$ the values are at least
+      $n$ if $x \le 0$, and for $x > 0$ only finitely many are not $0$. So the fourth set consists of all $x > 0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.one-bound.hair-wide-targets/tents-at-a-point
+    marks:
+      purpose: bound-at-each-point
+      capability: apply
+      about:
+      - top.most.false-one-bound
+      needs: []
+      world: functions
+      load: 2
+      belief: If the functions grow without end, they do so at some point.
+    form: numbers
+    question: The tent $f_n$ over $[0, 1]$ has the height $n$ at $\frac1n$ and is $0$ at $0$ and from $\frac2n$ on, and it is straight in between. (For
+      $n = 1$ only its left half lies in $[0, 1]$.) Calculate at the point $x = \frac38$.
+    rows:
+    - $f_2(\frac38)$
+    - $f_3(\frac38)$
+    - $f_4(\frac38)$
+    answer:
+    - 3/2
+    - 21/8
+    - '2'
+    explanation: To the left of its top $f_n(x) = n^2x$, to the right $f_n(x) = 2n - n^2x$. So $f_2 = \frac{4 \cdot 3}8$, $f_3 = 6 - \frac{27}8$ and $f_4
+      = 8 - 6$. From $n = 6$ on all tents are $0$ at $\frac38$. The largest value there is $\frac{21}8$, and one bound serves for all points near it too.
+      Near $0$ none does.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.one-bound.hair-wide-targets/largest-number
+    marks:
+      purpose: one-bound-everywhere
+      capability: explain
+      about:
+      - top.most.one-bound
+      needs: []
+      world: functions
+      load: 2
+      belief: The least upper bound of continuous functions is continuous.
+    form: fault
+    question: 'Someone claims: *if continuous functions $f_1, f_2, \dots$ on $[0, 1]$ are bounded at each single point, then one bound serves for all points.*
+      Which is the first line that does not follow?'
+    lines:
+    - For each $x$ let $c(x)$ be the least upper bound of the numbers $|f_1(x)|, |f_2(x)|, \dots$
+    - Each $c(x)$ is a real number, since the values at $x$ are bounded.
+    - As all $|f_n|$ are continuous, so is $c$.
+    - A continuous function on $[0, 1]$ has a largest value, and this is a bound for all functions and all points.
+    answer: 2
+    explanation: For each single $n$ the function $|f_n|$ is continuous. The largest of infinitely many continuous functions need not be. For the tents
+      with the height $n$ over $\frac1n$ the function $c$ is $0$ at $0$, and near $0$ it takes values as large as one likes.
+    lean:
+      status: open
+      scope: To be written.
+- name: balls
+  title: From a ball to everything
+  show: 2
+  place: after the principle of uniform boundedness
+  note: '*Move it, stretch it.* A ball in a linear space can be carried to the origin and made as large as one likes, if the set in question allows sums
+    and multiples.'
+  items:
+  - id: dev.top.most.one-bound.hair-wide-targets/open-subspace
+    marks:
+      purpose: subspace-with-a-ball
+      capability: explain
+      about:
+      - top.most.baire
+      needs: []
+      world: vector spaces
+      load: 1
+      belief: Subspaces can be open sets like any others.
+    form: yesno
+    question: Can a linear subspace $W$ of a space of vectors with a length be open without being the whole space?
+    answer: false
+    explanation: An open $W$ contains $0$, and so a ball around $0$. Every vector has a multiple, not by $0$, that lies in this ball. So every vector is
+      in $W$. A closed subspace, on the other hand, can be small, like a line in the plane.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.one-bound.hair-wide-targets/finite-lists
+    marks:
+      purpose: countable-basis
+      capability: explain
+      about:
+      - top.most.baire
+      needs: []
+      world: vector spaces
+      load: 2
+      belief: A sum of closed finite-dimensional pieces is complete because each piece is.
+    form: choice
+    question: Let $V$ be the space of all lists $(a_1, a_2, a_3, \dots)$ of real numbers in which only finitely many entries are not $0$. The length of
+      a list is the largest $|a_i|$. Is $V$ complete, and why?
+    options:
+    - Yes, because each list has finitely many entries that count, and $\mathbb R$ is complete.
+    - No, because $V$ is the union of the closed subspaces $V_n$ of all lists that are $0$ after the $n$th place, and none of these contains a ball.
+    - No, because the lengths of the lists are not bounded.
+    - Yes, because each $V_n$, the lists that are $0$ after the $n$th place, is complete.
+    notes:
+    - In a Cauchy sequence the number of these entries may grow.
+    - ''
+    - The real line is not bounded either.
+    - A union of complete subspaces need not be complete.
+    answer: 1
+    explanation: 'Let $V_n$ be the lists that are $0$ after the $n$th place. These are subspaces, and not the whole space, so they contain no ball. They
+      are closed, and together they are $V$. In a complete space this is impossible. One can also see it at once: the lists $(1, \frac12, \dots, \frac1n,
+      0, 0, \dots)$ crowd together, and their limit would have no zeros.'
+    lean:
+      status: open
+      scope: To be written.

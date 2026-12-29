@@ -1,0 +1,51 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: robots
+  title: Two robots on rails
+  question: |-
+    Some stations are joined by rails. Two small robots run on the rails, A and B. They may stop anywhere and turn back, and at a station they may take any rail. They must never be at the same place. A position of the two is a point of a space.
+
+    1. Let the rails be a single line, then a ring, then three rails that meet in one station. Into how many pieces does the space of positions fall in each case? Prove your answers.
+    2. Can A and B exchange their places? Say this as a question on two points of the space, and answer it for the three networks.
+    3. Now take three robots on the same three networks. Then four. Keep a table.
+    4. For which networks can any arrangement of two robots be changed into any other? Make a conjecture that speaks only of the network, and test it on at least five more networks. Prove as much of it as you can.
+    5. Robots have a length. What changes?
+  good:
+    - "The space of positions is described before anything is said about its pieces."
+    - "Where there are several pieces, a reason is given why no movement leads from one to the other, and not only that none was found."
+    - "Where there is one piece, a movement is described that a reader can carry out with two coins."
+    - "The conjecture uses words that belong to networks, such as stations, rails, rings and junctions."
+  why: |-
+    *One space for all positions.* A drawing of the rails has one piece. The space of the arrangements may have several, and it is this space that decides what the robots can do.
+- id: walls
+  title: Walls made by an equation
+  question: |-
+    The real $2 \times 2$ matrices form a space of dimension four. The equation $\det A = 0$ is a wall in it.
+
+    1. Into how many pieces does the wall divide the space? Prove it, with a path in each piece that follows the steps of elimination.
+    2. Do the same for $n \times n$ matrices. Then replace the real numbers by the complex ones. Why is there no wall any more, although the equation is the same?
+    3. Now let the matrices be real and *symmetric*, with $\det A \ne 0$. How many pieces are there for $n = 1, 2, 3$? Find for each piece something that can be counted and that tells it from the others.
+    4. The polynomials $x^3 + bx + c$ with real $b$ and $c$ are the points of a plane. Those with a double root form a curve. Draw it. What do the polynomials on one side of it have in common?
+    5. Choose a wall of your own: a family of objects given by numbers, and an equation that the bad ones satisfy. Find the pieces, and say what they mean.
+  good:
+    - "For each count there are two proofs: that one can walk inside each piece, and that one cannot walk from one to another."
+    - "It says where a complex number has room that a real one does not have."
+    - "The numbers that tell the pieces apart are shown to stay the same along every path."
+    - "The last family is one for which the answer was not known to you when you began."
+  why: |-
+    *Linear algebra seen from far away.* Elimination changes a matrix in jumps. Here each step has to be done gradually, and on the way the determinant may not vanish. This shows which of the steps are harmless and which are not.
+- id: own-topology
+  title: Decide what is near
+  question: |-
+    On the positive whole numbers one can choose which sets are to be called open. One choice is known: a set is open if with each number $a$ in it there is a row $a, a + b, a + 2b, \dots$ inside the set, with $b$ having no common factor with $a$. With this choice the whole numbers are in one piece, and any two of them have disjoint open sets around them.
+
+    1. Leave out the condition on $b$. Is the space still in one piece?
+    2. Demand more: let $b$ be a number without a square factor. What stays true? Go through the proof that you know and mark each place at which the condition on $b$ is used.
+    3. Which maps from the space to itself are continuous? Try $n \mapsto n + 1$, $n \mapsto 2n$, $n \mapsto n^2$ and two of your own choice.
+    4. Invent a rule of your own for the whole numbers, for the points of a grid, or for words. Is it a topology? Is the space in one piece? Can any two points be separated? Change the rule until both answers are yes, or explain what stands in the way.
+  good:
+    - "Each claim that a set is open is checked at every point of the set."
+    - "It is clear which step of the proof needs which property of the numbers."
+    - "For a map that is not continuous, one open set and one point are named at which it fails."
+    - "The rule that you invented is the third or fourth attempt, and the earlier ones are there too, with the reason why they failed."
+  why: |-
+    *Number theory with other words.* "In one piece" says here that certain rows always meet. So each question on the space is one on remainders.

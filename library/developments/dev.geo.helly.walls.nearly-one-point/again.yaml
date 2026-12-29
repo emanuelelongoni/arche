@@ -1,0 +1,18 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Reading the proof
+  ask: For discs of the same radius that have no common point, where do the weights of the proof come from?
+  say: From the smallest disc around the centres. Its centre is an average of at most three of them, and its radius $R$ is greater than $r$. With these
+    weights the mean of the squares of the distances is at least $R^2$ everywhere, and in a common point it would be at most $r^2$.
+- part: Two walls are not enough
+  ask: Why is it not a good proof to put a wall between the third set and the common part of the first two?
+  say: The wall exists, but to check it one has to know the common part. A good proof gives a function for each set, which can be tested on this set alone,
+    and then one adds.
+- part: Every time
+  ask: How does one get functions for $k$ sets from a wall between one point and one set?
+  say: Take all lists of the differences $y_i - y_k$. They form a compact convex set that does not contain $0$. A wall between $0$ and this set is a sum
+    of functions of the single differences. Order it by $y_1, \dots, y_k$.
+- part: At most three
+  ask: Why are three functions enough in the plane? And what does one know more than by Helly's theorem?
+  say: The affine functions form a space of dimension three, and $-1$ is a sum of the $f_i$ with weights that are not negative. Slide along relations until
+    the functions that are left are independent. Helly's theorem says that three sets already have no common point, and the functions prove it for these
+    three.

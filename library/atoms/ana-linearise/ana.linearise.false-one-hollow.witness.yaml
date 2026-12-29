@@ -1,0 +1,38 @@
+id: ana.linearise.false-one-hollow.witness
+kind: witness
+cluster: ana-linearise
+status: draft
+title: A hollow with a way out at infinity
+gist: The function has one level point, a hollow, and still goes down without end elsewhere.
+body: |
+  Let $f(x,y)=x^2+y^2(1-x)^3$.
+
+  *One level point*
+
+  The partial derivatives are $f_y=2y(1-x)^3$ and $f_x=2x-3y^2(1-x)^2$. If both are zero, then $x=1$ or $y=0$. For $x=1$ we get $f_x=2$, which is not $0$. So $y=0$, and then $f_x=2x$ gives $x=0$. The only level point is $(0,0)$.
+
+  *A strict minimum nearby*
+
+  For $|x|<1$ we have $1-x>0$, so $f(x,y)>0=f(0,0)$ unless $x=y=0$.
+
+  *What fails*
+
+  We have $f(5,1)=25-64=-39$, and $f(2,y)=4-y^2$ has no lower bound.
+
+  *What is true*
+
+  In one variable the claim holds. The derivative of such a function is zero at one point only, so by [[ana.deriv.darboux]] it has one sign to the left of it and one to the right.
+source:
+  path: docs/proposals/levels/designs/second-order.yaml
+  original: true
+references: []
+refutes: ana.linearise.false-one-hollow
+parts:
+- id: one-level-point
+  title: One level point
+- id: a-strict-minimum-nearby
+  title: A strict minimum nearby
+- id: what-fails
+  title: What fails
+- id: what-is-true
+  title: What is true

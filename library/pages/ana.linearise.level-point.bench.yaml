@@ -1,0 +1,48 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$Df(a) = 0$'
+- id: B
+  says: '$Df$ is differentiable at $a$'
+- id: C
+  says: '$q(h) > 0$ for all $h \ne 0$'
+- id: D
+  says: 'finitely many variables'
+lines:
+- says: 'Let $r(h) = f(a + h) - f(a) - Df(a)h - \frac12q(h)$. Then $\frac{r(h)}{|h|^2} \to 0$ for $h \to 0$.'
+  uses: [B]
+- says: 'On the unit sphere $q$ has a least value $m$, since the sphere is compact and $q$ is continuous.'
+  uses: [B, D]
+- says: 'This $m$ is positive.'
+  uses: [2, C]
+- says: 'So $q(h) \ge m|h|^2$ for all $h$.'
+  uses: [2]
+- says: 'For small $h$ we have $|r(h)| \le \frac m4|h|^2$.'
+  uses: [1, 3]
+- says: 'So $f(a + h) - f(a) \ge \frac m2|h|^2 - \frac m4|h|^2 = \frac m4|h|^2 > 0$ for small $h \ne 0$.'
+  uses: [1, 3, 4, 5, A]
+without:
+  A:
+    instead: 'the ground may slope at $a$'
+    stands: [1, 2, 3, 4, 5]
+    why: 'Line 6 falls. The term $Df(a)h$ remains. In a direction in which it is negative, it outweighs the others near $a$.'
+    still: 'The other lines speak of the form and of the error, and not of the slope.'
+    example: 'Let $f(x) = x + x^2$ on the line and $a = 0$. The second derivative is $2$, and $f$ is negative just to the left of $0$.'
+  B:
+    instead: '$Df$ need not be differentiable at $a$'
+    stands: []
+    why: 'The first line falls. There is no second derivative, and no form $q$.'
+    still: 'Nothing is left. All other lines speak of $q$.'
+    example: 'Let $f(x) = -|x|^{3/2}$ on the line and $a = 0$. The function is differentiable with $f''(0) = 0$, its slope has no derivative at $0$, and there is a maximum.'
+  C:
+    instead: '$q(h) \ge 0$ for all $h$'
+    stands: [1, 2, 4]
+    why: 'Line 3 falls. The least value on the sphere can be $0$, and then there is no margin.'
+    still: 'A least value exists all the same, and line 4 is true with $m = 0$.'
+    example: 'Let $f(x, y) = x^2 - y^4$ and $a = (0, 0)$. The form is $2h_1^2$, and $f(0, y) < 0$ for $y \ne 0$.'
+  D:
+    instead: infinitely many variables are allowed
+    stands: [1]
+    why: 'Line 2 falls. The unit sphere is not compact any more, and $q$ need not take a least value on it.'
+    still: 'The estimate of the error comes from the derivative of $r$ and works in each normed space.'
+    example: 'For sequences with $\sum x_n^2 < \infty$ let $f(x) = \sum\left(\frac{x_n^2}n - x_n^3\right)$. The form is positive for all $h \ne 0$, but $f$ is $-\frac4{n^3}$ at $\frac2n$ times the $n$th unit vector.'

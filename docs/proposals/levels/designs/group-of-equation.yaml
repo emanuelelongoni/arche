@@ -7,6 +7,7 @@ belongs: >-
 readings:
   - id: which-expressions-survive-when-roots
     question: What can one know about the roots of an equation without finding them?
+    exists: dev.fld.equation.symmetric.whole-sums
     role: spine
     answer: >-
       The value of every polynomial expression that no permutation of the roots changes. If the equation begins with $x^n$, the value is a polynomial in the coefficients, and no division is needed. So if the equation and the expression have whole coefficients, the value is a whole number, whatever the roots are.
@@ -40,6 +41,7 @@ readings:
 
   - id: what-cubic-show
     question: If you know one root of a cubic equation, do you know the others?
+    exists: dev.fld.equation.other-roots.a-formula-for-two
     role: spine
     answer: >-
       Let the cubic be irreducible with three different roots, over a field whose characteristic is not $2$. Then the other two roots are polynomials in the first one with coefficients in the field exactly if the discriminant is a square in the field. In this case the group consists of the identity and the two cycles of length three. Otherwise it consists of all six permutations.
@@ -83,6 +85,7 @@ readings:
 
   - id: what-one-expression-asks
     question: What does an expression in the roots tell about the group?
+    exists: dev.fld.equation.resolvent.three-out-of-four
     role: spine
     answer: >-
       Permuting the roots turns one expression into several, and one can find a polynomial whose roots are their values, with coefficients in the field $K$ of the coefficients of the equation. Let the equation have no multiple roots. If the values are different, the irreducible factors of this polynomial show how the group moves the expressions, and it has a root in $K$ exactly if the group keeps one of them. For every group of permutations there is an expression to ask, one that this group keeps and no other permutation does.
@@ -114,6 +117,7 @@ readings:
 
   - id: what-cubic-knows-quartic
     question: What does a cubic know about an equation of degree four?
+    exists: dev.fld.inverse-galois.resolvent.three-colours
     role: spine
     answer: >-
       Nearly the whole group. Let the equation of degree four be irreducible with four different roots. The group permutes the three ways to divide the roots into pairs, and the cubic of the three values shows how. If the image has six or three elements, the group consists of all $24$ or of the $12$ even permutations. If the image has one element, the group has four. If it has two, there remain two possibilities, and one more factorisation decides.
@@ -142,6 +146,7 @@ readings:
 
   - id: how-can-group-found-without
     question: What does an equation modulo $2$ know about its complex roots?
+    exists: dev.fld.equation.prime-shows-element.two-discs
     role: spine
     answer: >-
       One element of the group, up to conjugation. Let the equation have whole coefficients and begin with $x^n$, and let it have no multiple root modulo the prime $p$. Then some symmetry permutes the complex roots exactly as the $p$th power permutes the roots modulo $p$. So the degrees of the factors modulo $p$ are the lengths of its cycles. A few primes are often enough to show that the group consists of all permutations. For a smaller group one needs a bound from above as well.
@@ -180,6 +185,7 @@ readings:
 
   - id: one-number-for-all-roots
     question: What is the group of an equation, if one has neither fields nor maps between them?
+    exists: dev.fld.equation.galois-table.six-orders
     role: tangent
     answer: >-
       A table. Let the field of the coefficients be infinite and the $n$ roots different. Choose an expression $c_1x_1+\cdots+c_nx_n$ that takes $n!$ different values when the roots are permuted in all ways. Its value $V$ gives every root as a polynomial in $V$. Now put into these polynomials all roots of the irreducible equation for $V$, one after the other. The same roots appear each time in another order, and these orders are the group.

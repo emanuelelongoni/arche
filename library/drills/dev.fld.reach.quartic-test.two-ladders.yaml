@@ -4,8 +4,8 @@ piles:
   title: Ask the cubic
   show: 2
   place: after the test for degree four
-  note: '*Write the cubic down with care, and then look only for rational roots.* If its coefficients are whole numbers, a rational root is a whole number
-    that divides the last one. The degree of the original number is not needed.'
+  note: '*Write the cubic down with care, and then look only for rational roots.* If its coefficients are whole numbers, a rational root is a whole number that divides
+    the last one. The degree of the original number is not needed.'
   items:
   - id: dev.fld.reach.quartic-test.two-ladders/write-the-cubic
     marks:
@@ -25,7 +25,8 @@ piles:
     answer:
     - -4
     - -12
-    explanation: Here $a=0$, $b=1$, $c=4$, $d=1$. So $m=ac-4d=-4$ and $n=-(a^2d-4bd+c^2)=-(0-4+16)=-12$.
+    explanation: Here $a=0$, $b=1$, $c=4$, $d=1$. So $m=ac-4d=-4$ and $n=-(a^2d-4bd+c^2)=-(0-4+16)=-12$. It is tempting to read the coefficients off the quartic.
+      Only the second one, $-b=-1$, comes from there directly. The others are mixtures.
     lean:
       status: open
   - id: dev.fld.reach.quartic-test.two-ladders/decide-quartic
@@ -51,8 +52,8 @@ piles:
     - ''
     - $X^4-2$ is irreducible too, and $\sqrt[4]2$ can be drawn.
     answer: 2
-    explanation: $Y^3+12Y-36$ increases, and its values at $2$ and $3$ are $-4$ and $27$. So its only real root lies between $2$ and $3$, and it is not
-      a whole number. A rational root of $X^4-6X-3$ would be $\pm1$ or $\pm3$, and none of them fits.
+    explanation: $Y^3+12Y-36$ increases, and its values at $2$ and $3$ are $-4$ and $27$. So its only real root lies between $2$ and $3$, and it is not a whole number.
+      A rational root of $X^4-6X-3$ would be $\pm1$ or $\pm3$, and none of them fits.
     lean:
       status: open
   - id: dev.fld.reach.quartic-test.two-ladders/three-pairings
@@ -75,15 +76,15 @@ piles:
     - 11
     - 13
     - 17
-    explanation: $1\cdot5+2\cdot3=11$, $1\cdot3+2\cdot5=13$ and $1\cdot2+3\cdot5=17$. For each way to form two pairs one gets one root.
+    explanation: $1\cdot5+2\cdot3=11$, $1\cdot3+2\cdot5=13$ and $1\cdot2+3\cdot5=17$. For each way to form two pairs one gets one root. There are six products of
+      two roots, and it is tempting to look for the cubic among them. But each root of the cubic is a sum of two such products, one for each pair of a pairing.
     lean:
       status: open
 - name: criterion
   title: From the number to its group
   show: 2
   place: after the way back in the criterion
-  note: '*Which field is meant?* $\mathbb{Q}(z)$ belongs to one root, $N$ to all of them. The test asks for the degree of $N$, and the drawing takes place
-    in $\mathbb{Q}(z)$.'
+  note: '*Which field is meant?* $\mathbb{Q}(z)$ belongs to one root, $N$ to all of them. The test asks for the degree of $N$, and the drawing takes place in $\mathbb{Q}(z)$.'
   items:
   - id: dev.fld.reach.quartic-test.two-ladders/degree-of-n
     marks:
@@ -103,7 +104,8 @@ piles:
     answer:
     - 4
     - 8
-    explanation: The roots are $\pm z$ and $\pm iz$. So $N=\mathbb{Q}(z,i)$, and $i$ is not in the real field $\mathbb{Q}(z)$.
+    explanation: The roots are $\pm z$ and $\pm iz$. So $N=\mathbb{Q}(z,i)$, and $i$ is not in the real field $\mathbb{Q}(z)$. The field of one root is enough only
+      if it contains the others. Here $\mathbb{Q}(z)$ lies in the real numbers, and two of the four roots are not real. The step with $i$ doubles the degree.
     lean:
       status: open
   - id: dev.fld.reach.quartic-test.two-ladders/possible-orders

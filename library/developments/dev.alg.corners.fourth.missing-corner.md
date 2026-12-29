@@ -200,6 +200,12 @@ Let $F$ be the free algebra of the class on the letters $x$ and $y$. As the clas
 Each element of $R$ is the value of a term at the three generators. So there is a term $p$ with $p\bigl( (x, x), (x, y), (y, y) \bigr) = (y, x)$. In the first place this says $p(x, x, y) = y$, and in the second $p(x, y, y) = x$. These are equations in $F$ between terms in the letters. So they hold as laws in every member.
 :::
 
+:::recall guess
+This was your guess about the formula:
+:::
+
+For a class that is described by laws there must be one, and the free algebra hands it over. If you had doubts, keep the finite Latin squares in mind. There no corner is ever missing, and no formula with the multiplication alone fits all of them.
+
 ## What to take with you
 
 :::pause

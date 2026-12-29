@@ -4,8 +4,8 @@ piles:
   title: One equation for all
   show: 2
   place: after the sizes of finite fields
-  note: '*Use the exponent.* In a field with $q$ elements $x^q=x$ for all $x$, and $x^{q-1}=1$ for $x\ne0$. So large exponents can be made small. First
-    ask which number $q$ is.'
+  note: '*Use the exponent.* In a field with $q$ elements $x^q=x$ for all $x$, and $x^{q-1}=1$ for $x\ne0$. So large exponents can be made small. First ask which
+    number $q$ is.'
   items:
   - id: dev.fld.power.one-field.eight-elements/reduce-an-exponent
     marks:
@@ -65,8 +65,8 @@ piles:
     - 0
     - 2
     - 4
-    explanation: $27=3^3$, $49=7^2$ and $128=2^7$ are powers of a prime with exponent at least $1$. The numbers $36$ and $1000$ have two different prime
-      divisors. A field has at least the two elements $0$ and $1$.
+    explanation: $27=3^3$, $49=7^2$ and $128=2^7$ are powers of a prime with exponent at least $1$. The numbers $36$ and $1000$ have two different prime divisors.
+      A field has at least the two elements $0$ and $1$.
     lean:
       status: open
   - id: dev.fld.power.one-field.eight-elements/value-everywhere
@@ -91,16 +91,15 @@ piles:
     - Its value at $0$ is $2$.
     - Put in $1$.
     answer: 1
-    explanation: $X^3+2X=X^3-X$, and $x^3=x$ for all $x\in\mathbb{F}_3$. A polynomial and the map that it defines are two different things over a finite
-      field.
+    explanation: $X^3+2X=X^3-X$, and $x^3=x$ for all $x\in\mathbb{F}_3$. A polynomial and the map that it defines are two different things over a finite field.
     lean:
       status: open
 - name: compare
   title: One field, several descriptions
   show: 2
   place: after the statement and its pause
-  note: '*Look for the other root.* Two descriptions give the same field, as soon as they have the same number of elements. An isomorphism sends a root
-    of a polynomial to a root of the same polynomial.'
+  note: '*Look for the other root.* Two descriptions give the same field, as soon as they have the same number of elements. An isomorphism sends a root of a polynomial
+    to a root of the same polynomial.'
   items:
   - id: dev.fld.power.one-field.eight-elements/sqrt-in-seven
     marks:
@@ -120,8 +119,8 @@ piles:
     answer:
     - 2
     - 5
-    explanation: $(kr)^2=3k^2$. We need $3k^2=5$ modulo $7$. Since $3\cdot4=12=5$, $k^2=4$, so $k=2$ or $k=5$. The square root of $5$ lies in the field
-      of a square root of $3$.
+    explanation: $(kr)^2=3k^2$. We need $3k^2=5$ modulo $7$. Since $3\cdot4=12=5$, $k^2=4$, so $k=2$ or $k=5$. The square root of $5$ lies in the field of a square
+      root of $3$.
     lean:
       status: open
   - id: dev.fld.power.one-field.eight-elements/number-of-comparisons
@@ -146,8 +145,8 @@ piles:
     - ''
     - An isomorphism is known by the image of $b$. How many roots can a cubic have?
     answer: 2
-    explanation: The image of $b$ must be a root of $X^3+X^2+1$ in $E$. One root is $a+1$. Squaring respects sums and products, so $(a+1)^2$ and $(a+1)^4$
-      are roots too, and the three are different. Each choice gives an isomorphism.
+    explanation: The image of $b$ must be a root of $X^3+X^2+1$ in $E$. One root is $a+1$. Squaring respects sums and products, so $(a+1)^2$ and $(a+1)^4$ are roots
+      too, and the three are different. Each choice gives an isomorphism.
     lean:
       status: open
   - id: dev.fld.power.one-field.eight-elements/not-only-by-size
@@ -177,16 +176,16 @@ piles:
     answer:
     - 1
     - 4
-    explanation: $X^2+X+1$ has no root modulo $2$, so it is irreducible. In a field with $16$ elements $X^4-X$ divides $X^{16}-X$, so it has four roots
-      there, and they form a field. The three other rings have $4$ elements, but products of nonzero elements can be $0$.
+    explanation: $X^2+X+1$ has no root modulo $2$, so it is irreducible. In a field with $16$ elements $X^4-X$ divides $X^{16}-X$, so it has four roots there, and
+      they form a field. The three other rings have $4$ elements, but products of nonzero elements can be $0$.
     lean:
       status: open
 - name: calculate
   title: Calculate with elements
   show: 2
   place: after the two descriptions have been compared
-  note: '*Replace the highest power.* Use the equation of the generator until all powers are small. In a field where $p\cdot1=0$ the $p$th power of a sum
-    can be taken term by term.'
+  note: '*Replace the highest power.* Use the equation of the generator until all powers are small. In a field where $p\cdot1=0$ the $p$th power of a sum can be taken
+    term by term.'
   items:
   - id: dev.fld.power.one-field.eight-elements/inverse-in-eight
     marks:
@@ -225,14 +224,16 @@ piles:
       load: 2
       belief: Every power of a sum can be taken term by term.
     form: fault
-    question: In the field with $9$ elements $x+yi$, where $i^2=-1$ and $x,y\in\mathbb{F}_3$, someone calculates powers of $1+i$. Which is the first line
-      that is wrong?
+    question: In the field with $9$ elements $x+yi$, where $i^2=-1$ and $x,y\in\mathbb{F}_3$, someone calculates powers of $1+i$. Which is the first line that is
+      wrong?
     lines:
     - $(1+i)^3=1+i^3=1-i$
     - $(1+i)^2=1+i^2$
     - So $(1+i)^2=1-1=0$.
     - So $1+i=0$, although $i\ne-1$.
     answer: 1
-    explanation: 'The third power can be taken term by term, because $3\cdot1=0$. The square cannot: $(1+i)^2=1+2i+i^2=2i=-i$, and this is not $0$.'
+    explanation: 'The third power can be taken term by term, because $3\cdot1=0$. The square cannot: $(1+i)^2=1+2i+i^2=2i=-i$, and this is not $0$. The two lines
+      look alike, and this makes the second one tempting. What counts is whether the middle terms vanish, and for this the exponent must be a power of the characteristic
+      $3$.'
     lean:
       status: open

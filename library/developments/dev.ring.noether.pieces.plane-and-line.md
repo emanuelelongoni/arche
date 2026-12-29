@@ -16,7 +16,7 @@ The equations $xy = 0$ and $xz = 0$ in space have two kinds of solutions. Either
 
 The equation $\sin t = 0$ has infinitely many solutions, and each is a piece of its own. No polynomial equations in one unknown have exactly these solutions, for a polynomial other than $0$ has only finitely many zeros. But in space polynomial equations can have infinitely many solutions. Can one need infinitely many pieces for them?
 
-What is a piece? Let us say: a set of solutions of polynomial equations, not empty, that is not made up of two smaller sets of this kind. The plane is one piece. The plane and the line together are not.
+What is a piece? Let us say: a set of solutions of polynomial equations, not empty, that is not made up of two smaller sets of this kind. The plane is one piece. The plane and the line together are not. Sets of solutions are called *closed* in the *Zariski topology*, and a piece is an *irreducible* closed set. If we count the pieces of a set, we mean the largest ones, those that lie in no other piece. They are its *irreducible components*.
 
 :::write guess line
 What do you expect? Is there always a finite number of pieces, or can one build an example with infinitely many?
@@ -105,6 +105,8 @@ A sum of two squares is $0$ only if both are. So $y = 0$, and $x = 0$ or $x = 1$
 
 The ideal does not know all that vanishes on these two points. For example $y$ vanishes there, and does not lie in the ideal. So begin with a set $V$ of solutions, and take for $I$ *all* polynomials that are $0$ on $V$. Now it works: let $P_1, \dots, P_n$ be the minimal prime ideals over this $I$. Then the zeros of each $P_i$ are one piece, and together they are $V$. The proof is short, and it is one of the problems below.
 
+The pieces do not say everything about an ideal. $(x)$ and $(x^2)$ have the same zeros. [One can also cut in such a way that nothing is lost](/read/dev.ring.noether.primary.thick-point).
+
 So the opening is answered. *The solutions of polynomial equations in finitely many unknowns fall into finitely many pieces.* It does not matter how many equations there are.
 
 ## And the sine?
@@ -136,6 +138,12 @@ $$P_1 \cdots P_mQ_1 \cdots Q_n \subseteq (I + (a))(I + (b)) .$$
 
 A product $(i + ra)(j + sb)$ with $i, j$ in $I$ is $ij + isb + raj + rsab$, and all four terms lie in $I$. So the statement holds for $I$, a contradiction.
 :::
+
+:::recall guess
+This was your guess about the number of pieces:
+:::
+
+For polynomial equations in finitely many unknowns it is always finite. The sine needs infinitely many. So the ring of functions to which it belongs must have a climb that never ends.
 
 ## What to take with you
 

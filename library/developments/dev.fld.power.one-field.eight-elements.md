@@ -164,7 +164,9 @@ We have met two descriptions of a finite field.
 
 Nobody calculates with "the $57$th root of $X^{64}-X$". For this one takes a polynomial. But in order to see that something exists, or that there is only one, one asks which equation *all* the elements satisfy.
 
-By the way, the second description gives something back to the first. The group of the $q-1$ nonzero elements [is cyclic][^cyclic]. Let $c$ generate it. Then $c$ also generates the field, so its minimal polynomial over $\mathbb{F}_p$ has degree $n$. So there *is* an irreducible polynomial of degree $100$ modulo $2$. This time we know it before we have found one.
+By the way, the second description gives something back to the first. The group of the $q-1$ nonzero elements [is cyclic][^cyclic]. Let $c$ generate it. Then $c$ also generates the field, so its minimal polynomial over $\mathbb{F}_p$ has degree $n$. So there *is* an irreducible polynomial of degree $100$ modulo $2$. This time we know it before we have found one. Such a $c$ also makes [very long sequences][^long] from a very short rule.
+
+[^long]: [How long can a rule with a short memory go on before it repeats?](/read/dev.fld.power.longest-sequence.five-cards)
 
 [^cyclic]: Because $x^d=1$ has at most $d$ solutions for each $d$. [Why are the units modulo a prime cyclic?](/read/dev.grp.foundations.primitive-root-mod-p.units-of-a-prime)
 

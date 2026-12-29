@@ -196,6 +196,12 @@ The congruences on $C$ that contain $\theta$ correspond to those on $B$. As $B$ 
 So $J$ has exactly one place $i$. If $c$ and $c'$ have the same entry there, then $h(c) = h(c')$.
 :::
 
+:::recall guess
+This was your law:
+:::
+
+Did it hold in both groups? Then it follows from the laws of groups together with $x^4 = e$ and $x^2 y = y x^2$. Did it fail in one? Then it fails in the other. *There is no third case.*
+
 ## What to take with you
 
 :::pause

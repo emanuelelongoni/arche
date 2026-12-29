@@ -63,7 +63,7 @@ It is not even true here. A root of $X^6+108$ has degree $6$, and $\mathbb{Q}(c)
 
 Let $f$ and $g$ be two irreducible polynomials over $\mathbb{Q}$, of degrees $m$ and $n$. In $\mathbb{C}$ they have $m$ and $n$ [different roots][^different]. Draw a table with a row for each root $a$ of $f$ and a column for each root $b$ of $g$. A cell is a pair $(a,b)$.
 
-[^different]: An irreducible polynomial over a field of characteristic $0$ has no multiple root in any extension. [When can two roots coincide?](/read/dev.fld.embeddings.perfect.roots-coincide)
+[^different]: An irreducible polynomial over a field of characteristic $0$ has no multiple root in any extension. [When can two roots of an irreducible polynomial coincide?](/read/dev.fld.embeddings.perfect.roots-coincide)
 
 Two people who can write down only rational equations look at the table. They cannot tell the rows apart, since all roots of $f$ satisfy the same rational equations. Nor can they tell the columns apart. But some *pairs* they can tell apart: for one pair $18\,b=a^4$ is true, and for another it is false. Give two pairs [the same colour][^colours] if they satisfy the same equations $h(a,b)=0$, where $h$ is a polynomial in two letters with rational coefficients.
 
@@ -151,7 +151,7 @@ $$R\cong K(a)[Y]/(g(Y)) .$$
 
 If $g(Y)=0$ comes first, we get $R\cong K(b)[X]/(f(X))$. So [the same ring][^twice] can be read in two ways, and it does not know which root came first.
 
-[^order]: Dividing by the ideal of two elements is the same as dividing by the first and then by the class of the second. [Which maps leave a quotient?](/read/dev.ring.quotient.kill.maps-out)
+[^order]: Dividing by the ideal of two elements is the same as dividing by the first and then by the class of the second. [Which maps leave a quotient, and which ideals does it have?](/read/dev.ring.quotient.kill.maps-out)
 
 [^twice]: ![twice]
   From the top, each step down imposes one equation. Left first $f$, right first $g$. Below them is the same ring, and below it the fields $R/M_i$, on which both ways agree.

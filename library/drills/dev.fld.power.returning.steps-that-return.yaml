@@ -4,8 +4,8 @@ piles:
   title: Can it lie there?
   show: 1
   place: after the two reasons why four does not lie in eight
-  note: '*Compare exponents, not sizes.* A field with $p^d$ elements can lie in one with $p^n$ elements only if $d$ divides $n$. That one number divides
-    the other, or is smaller, is not enough.'
+  note: '*Compare exponents, not sizes.* A field with $p^d$ elements can lie in one with $p^n$ elements only if $d$ divides $n$. That one number divides the other,
+    or is smaller, is not enough.'
   items:
   - id: dev.fld.power.returning.steps-that-return/which-can-lie
     marks:
@@ -46,8 +46,8 @@ piles:
   title: Steps that return
   show: 2
   place: after the two proofs of the formula
-  note: '*Write the exponent as a power of $q$.* Then the equation speaks of steps, and only the greatest common divisor matters. If the exponent is no
-    power of $q$, count in the cyclic group instead.'
+  note: '*Write the exponent as a power of $q$.* Then the equation speaks of steps, and only the greatest common divisor matters. If the exponent is no power of $q$,
+    count in the cyclic group instead.'
   items:
   - id: dev.fld.power.returning.steps-that-return/solutions-in-ten
     marks:
@@ -87,7 +87,8 @@ piles:
     - greatest common divisor
     answer:
     - 80
-    explanation: It is $3^{\gcd(20,12)}-1=3^4-1=80$. Nobody has to factor numbers with ten digits.
+    explanation: 'It is $3^{\gcd(20,12)}-1=3^4-1=80$. Nobody has to factor numbers with ten digits. It is tempting to factor both numbers. But the exponents behave
+      as in the algorithm of Euclid: $3^{20}-1$ and $3^{12}-1$ have the same common divisors as $3^{12}-1$ and $3^8-1$, and so on.'
     lean:
       status: open
   - id: dev.fld.power.returning.steps-that-return/wrong-form
@@ -112,16 +113,16 @@ piles:
     - The solutions need not form a field.
     - ''
     answer: 3
-    explanation: $10$ is no power of $2$. For $x\ne0$ the equation says $x^9=1$. The group is cyclic with $63$ elements, so there are $\gcd(9,63)=9$ solutions,
-      and $0$ is the tenth. Here the equation has as many solutions as its degree allows, but they form no field, since $10$ is not a power of $2$.
+    explanation: $10$ is no power of $2$. For $x\ne0$ the equation says $x^9=1$. The group is cyclic with $63$ elements, so there are $\gcd(9,63)=9$ solutions, and
+      $0$ is the tenth. Here the equation has as many solutions as its degree allows, but they form no field, since $10$ is not a power of $2$.
     lean:
       status: open
 - name: lattice
   title: The fields inside
   show: 1
   place: after the pictures of the subfields
-  note: '*Draw the divisors first.* The subfields stand to one another as the divisors of $n$ do. Greatest common divisors give intersections. Least common
-    multiples give the smallest common field above.'
+  note: '*Draw the divisors first.* The subfields stand to one another as the divisors of $n$ do. Greatest common divisors give intersections. Least common multiples
+    give the smallest common field above.'
   items:
   - id: dev.fld.power.returning.steps-that-return/in-no-smaller
     marks:
@@ -138,16 +139,16 @@ piles:
     - number of elements
     answer:
     - 990
-    explanation: The larger proper subfields have $2^5=32$ and $2^2=4$ elements, and they share the $2$ elements of the smallest one. Together they have
-      $32+4-2=34$ elements. So $1024-34=990$ remain.
+    explanation: The larger proper subfields have $2^5=32$ and $2^2=4$ elements, and they share the $2$ elements of the smallest one. Together they have $32+4-2=34$
+      elements. So $1024-34=990$ remain.
     lean:
       status: open
 - name: symmetry
   title: Powers of one map
   show: 2
   place: after the symmetries
-  note: '*Ask what stays in its place.* A symmetry over $F$ is a power of $x\mapsto x^q$. What $\varphi^m$ leaves in its place is the field for the greatest
-    common divisor of $m$ and $n$.'
+  note: '*Ask what stays in its place.* A symmetry over $F$ is a power of $x\mapsto x^q$. What $\varphi^m$ leaves in its place is the field for the greatest common
+    divisor of $m$ and $n$.'
   items:
   - id: dev.fld.power.returning.steps-that-return/order-of-a-power
     marks:
@@ -161,8 +162,8 @@ piles:
       load: 2
       belief: The power m fixes the field with q^m elements.
     form: numbers
-    question: Let $K$ have $2^{12}$ elements and let $\varphi(x)=x^2$. After how many repetitions does $\varphi^8$ become the identity, and how many elements
-      does $\varphi^8$ leave in their place?
+    question: Let $K$ have $2^{12}$ elements and let $\varphi(x)=x^2$. After how many repetitions does $\varphi^8$ become the identity, and how many elements does
+      $\varphi^8$ leave in their place?
     rows:
     - least $k\ge1$ with $(\varphi^8)^k=\mathrm{id}$
     - elements in their place
@@ -194,7 +195,6 @@ piles:
     - ''
     - $1^3=1$.
     answer: 1
-    explanation: With $a^3=a+1$ we have $a^3+1^3=a$, but $(a+1)^3=a^9=a^2$. The symmetries are $x\mapsto x$, $x\mapsto x^2$ and $x\mapsto x^4$, and there
-      are no others.
+    explanation: With $a^3=a+1$ we have $a^3+1^3=a$, but $(a+1)^3=a^9=a^2$. The symmetries are $x\mapsto x$, $x\mapsto x^2$ and $x\mapsto x^4$, and there are no others.
     lean:
       status: open

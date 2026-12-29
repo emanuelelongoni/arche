@@ -88,7 +88,7 @@ $(1, 0)^{-1} = (1, 0)$, since $1^{-1} = 1$ and $0^{-1} = 0$. The product is $(1,
 The axiom does not say "there is exactly one". It says "$x = 0$ *or* $x$ has an inverse". In a product each place may choose for itself, one the first and the other the second.
 :::
 
-*The word "exists" can be replaced by a name. The word "or" cannot.*
+*A name can take the place of "exists". It cannot take the place of an "or" between which two places of a product choose differently.*
 
 ## No name at all
 
@@ -107,7 +107,7 @@ Let a class of algebras be described by laws, with any operations. Let $S$ be th
 For (b) we still owe a proof that no field has $6$ elements.
 
 :::pause
-Suppose that $K$ is a field with $6$ elements. Then $6x = 0$ for every $x$, by [Lagrange's theorem](/read/dev.grp.cosets.fermat-euler.what-powers-do) for the group $K$ with addition. Show that $1 + 1 = 0$ or $1 + 1 + 1 = 0$. Why are both impossible?
+Suppose that $K$ is a field with $6$ elements. Then $6x = 0$ for every $x$, since [the order of an element divides the order of the group](/read/dev.grp.foundations.order-divides-group-order.circles), here of $K$ with addition. Show that $1 + 1 = 0$ or $1 + 1 + 1 = 0$. Why are both impossible?
 +++
 $(1 + 1)(1 + 1 + 1) = 6 \cdot 1 = 0$, and in a field one of the factors must be $0$.
 
@@ -117,7 +117,7 @@ If $1 + 1 = 0$, then $x + x = 0$ for all $x$. [In a finite group in which this h
 [^cauchy]: If a prime $p$ divides the number of elements, there is an element of order $p$. This is [Cauchy's theorem](/read/dev.grp.actions.cauchy.rotating-tuples). Here all elements except $0$ have order $2$, so $2$ is the only such prime.
 
 :::recall guess
-So the missing field with $6$ elements is not a detail. *It proves that no operation will ever help.*
+So the missing field with $6$ elements is not a detail. *It proves that no choice of operations will ever help.*
 :::
 
 Fields have the sizes $2, 3, 4, 5, 7, 8, 9, 11, 13, 16, \dots$, the powers of primes. A class that is described by laws and contains a member with $2$ elements and one with $3$ also has one with $6$ and one with $12$. And which sets of sizes do occur? [Exactly those that (a) allows.][^gratzer]
@@ -131,7 +131,7 @@ Fields have the sizes $2, 3, 4, 5, 7, 8, 9, 11, 13, 16, \dots$, the powers of pr
 So one can sort the axioms.
 
 - *Always the same.* This is a law already.
-- *There is exactly one $y$ with …* Give it a name and write two laws: it is a solution, and every solution is equal to it.
+- *For each $x$ there is exactly one $y$ with $t(y) = x$*, where $t$ is a term, such as $yy$ above. Give it a name $r(x)$ and write two laws: $t(r(x)) = x$ and $r(t(y)) = y$. If the condition on $y$ has another form, "every solution is equal to it" is in general a sentence with "if".
 - *There is at least one $y$ with …* One can give a name to a chosen solution. But then the choice belongs to the algebra. The same group with two different choices counts as two algebras.
 - *If …, then …* Such a sentence passes to products and parts. It may fail in images, and then no laws describe the class. Sometimes a name turns it into a law, as with $r$: from $yy = zz$ follows $y = z$.
 - *… or …* In a product two places can choose differently. Often one sees this already in the sizes.
@@ -160,7 +160,7 @@ In the additive group of $K$ we have $6x = 0$ for all $x$. So $(1 + 1)(1 + 1 + 1
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Whether laws describe a class depends on which operations have a name.
-- "There is exactly one" can be replaced by a name and two laws. Then some parts and images are no longer parts and images.
+- "For each $x$ there is exactly one $y$ with $t(y) = x$" can be replaced by a name and two laws. Then some parts and images are no longer parts and images.
 - "Or" cannot be replaced, if two places of a product can choose differently.
 - The finite sizes of a class that is described by laws can be multiplied. The sizes of the fields cannot, so no operations help.
 :::
@@ -187,7 +187,7 @@ For the third part try $x = y^2 z^3$ with powers of $x$.
 Consider the sets with one operation $f$ such that $f(f(x)) = x$ for all $x$ and $f(x) \ne x$ for all $x$.
 
 1. Which finite sizes occur?
-2. Show that no further operations help to describe this class by laws, even though $2$ and $3$ are no obstacle.
+2. Show that no further operations help to describe this class by laws, even though the product of two sizes is again a size.
 3. Which of the three ways lead out of the class of these sets, if they are not empty: parts, images, products? Name every guilty one.
 +++ hint
 Which size belongs to every class that laws describe?

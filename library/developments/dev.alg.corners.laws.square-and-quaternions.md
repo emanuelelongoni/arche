@@ -11,6 +11,8 @@ mathematics-changed: yes
 
 The [symmetries of a square][^square] form a group with eight elements, and so do the quaternions $1, -1, i, -i, j, -j, k, -k$, with $i^2 = j^2 = k^2 = ijk = -1$. Call the first group $D$ and the second $Q$.
 
+[^dual]: Write $x \cap y$ and $x \vee y$ in any lattice where $x \cap (y \vee z) = (x \cap y) \vee (x \cap z)$. Then $(x \vee y) \cap (x \vee z) = x \vee \big((x \vee y) \cap z\big) = x \vee (x \cap z) \vee (y \cap z) = x \vee (y \cap z)$.
+
 [^square]: The four turns and the four reflections.
 
 They are quite different. In $D$ the four reflections and the half turn have order $2$. In $Q$ only $-1$ has.
@@ -48,7 +50,7 @@ Now collect. Why do all laws of $Q$ hold in $D$?
 $T$ is isomorphic to the part $\{1, i, -1, -i\}$ of $Q$. So all laws of $Q$ hold in $T$, in the product $Q \times T$, in its image $P$, and in the part of $P$ that $it$ and $j$ generate. This part is a copy of $D$.
 :::
 
-The way back is the same trick. In $D$ let $\rho$ be a quarter turn and $\sigma$ a reflection. A reflection has the square $1$. Give $D$ an element $t$ that commutes with everything and satisfies $t^2 = \rho^2$. Then $(\sigma t)^2 = \rho^2$, and $\sigma t$ and $\rho$ generate a copy of $Q$. So the laws of $D$ hold in $Q$.
+The way back is the same trick. In $D$ let $\rho$ be a quarter turn and $\sigma$ a reflection. A reflection has the square $1$. Give $D$ an element $t$ that commutes with everything and satisfies $t^2 = \rho^2$. Then $(\sigma t)^2 = \rho^2$ and $(\sigma t)\rho(\sigma t)^{-1} = \rho^{-1}$, and $\sigma t$ and $\rho$ generate a copy of $Q$. So the laws of $D$ hold in $Q$.
 
 *A law speaks about all values. It cannot say how many of them solve an equation.*
 
@@ -108,6 +110,8 @@ Here the vote enters. It makes the congruences on $C$ [distributive](/read/dev.a
 
 $$\theta = \theta \vee (\eta_J \cap \eta_K) = (\theta \vee \eta_J) \cap (\theta \vee \eta_K) .$$
 
+This is the distributive law with $\cap$ and $\vee$ exchanged. It follows from the other one: [spread out the right side][^dual].
+
 :::pause
 Finish it. Why must one of the two congruences on the right be $\theta$ itself?
 +++
@@ -137,7 +141,7 @@ Suppose that $V \cap J$ decides for every $V$ in $U$. Then all sets that contain
 So if neither belongs to $U$, there are such $V$ and $W$. Let $X = V \cap W$. It belongs to $U$, so it decides. It is the union of $X \cap J$ and $X \setminus J$. So one of the two decides. But $X \cap J \subseteq V \cap J$ and $X \setminus J \subseteq W \setminus J$, and a set that contains a deciding one decides as well. So $V \cap J$ decides or $W \setminus J$ does, a contradiction.
 :::
 
-Now take any row. It has only finitely many different entries, because $A$ is finite. The sets of places at which the entry is $a$, one for each $a$ in $A$, are disjoint, and together they are everything. So [exactly one of them belongs to $U$][^one]. *Let its $a$ be the result of the vote.* This gives a homomorphism from $C$ to $A$. If two rows have the same result, they agree on a set in $U$, and this decides. So $B$ is an image of the set of all results, a part of $A$.
+Now take any row. It has only finitely many different entries, because $A$ is finite. The sets of places at which the entry is $a$, one for each $a$ in $A$, are disjoint, and together they are everything. So [exactly one of them belongs to $U$][^one]. *Let its $a$ be the result of the vote.* This gives a homomorphism from $C$ to $A$. For an operation with $k$ places take $k$ rows, and for each of them the set of places with its result. The $k$ sets have their intersection in $U$, and there the new row has the value that the operation gives for the results. If two rows have the same result, they agree on a set in $U$, and this decides. So $B$ is an image of the set of all results, a part of $A$.
 
 [^one]: If none did, all complements would belong to $U$, and so would their intersection, which is empty. But the empty set does not decide. Two disjoint sets cannot both belong to $U$ for the same reason.
 
@@ -171,9 +175,9 @@ Let $A$ be an algebra with a majority term, and let $C$ be a part of $A^n$ with 
 +++ hint
 Let $J$ be a deciding set with as few places as possible.
 +++
-Let $\theta$ relate $c$ and $c'$ if $h(c) = h(c')$, and let $\eta_J$ relate them if they agree at all places in $J$. Say that $J$ decides if $\eta_J \subseteq \theta$. The set of all places decides, since $\eta$ is then equality. As $B$ is irreducible, it has more than one element, so the empty set does not decide.
+Let $\theta$ relate $c$ and $c'$ if $h(c) = h(c')$, and let $\eta_J$ relate them if they agree at all places in $J$. Say that $J$ decides if $\eta_J \subseteq \theta$. The set of all places decides, since $\eta_J$ is equality if $J$ contains all places. As $B$ is irreducible, it has more than one element, so the empty set does not decide.
 
-Let $J$ be a deciding set with as few places as possible. Suppose that $J$ has at least two. Write $J = K \cup L$ with two smaller sets that are not empty. Then $\eta_K \cap \eta_L = \eta_J \subseteq \theta$. By the distributive law
+Let $J$ be a deciding set with as few places as possible. Suppose that $J$ has at least two. Write $J = K \cup L$ with two smaller sets that are not empty. Then $\eta_K \cap \eta_L = \eta_J \subseteq \theta$. By the distributive law, with $\cap$ and $\vee$ exchanged,
 $$\theta = \theta \vee (\eta_K \cap \eta_L) = (\theta \vee \eta_K) \cap (\theta \vee \eta_L) .$$
 The congruences on $C$ that contain $\theta$ correspond to those on $B$. As $B$ is irreducible, there is a least one, $\mu$, among those that are larger than $\theta$. If both $\theta \vee \eta_K$ and $\theta \vee \eta_L$ were larger than $\theta$, both would contain $\mu$, and so would $\theta$. This is impossible. So one of them is $\theta$, and $K$ or $L$ decides. This contradicts the choice of $J$.
 
@@ -215,9 +219,9 @@ Let $G$ be a group with an element $z$ of order $2$ that commutes with everythin
 2. Show that all laws of $G$ hold in $H$.
 3. What is $H$ if $G$ is the group $D$ of the square and $N$ consists of the four rotations? And if $N = \{e, \rho^2, \sigma, \rho^2 \sigma\}$?
 +++ hint
-For the last question count the elements of order $2$ in $H$.
+For the last question count the elements of order $2$ in $H$, and see how two generators exchange places.
 +++
 1. In $P$ we have $t^2 = z$, since $(z, t^2)$ is neutral and $z^{-1} = z$. Let $g, g'$ lie outside $N$. Then $gg'$ lies in $N$, and $gt \cdot g't = gg'z$ lies in $N$. The products of $n$ in $N$ with $gt$ are $ngt$ and $gnt$, and $ng$, $gn$ lie outside $N$. And $(gt)^{-1} = g^{-1}t^{-1} = g^{-1}zt$, because $t^{-1} = t^3 = zt$. So $H$ is a subgroup. An element of $G \times T$ is related to exactly one other one, which has the second entry multiplied by $t^2$. So the elements $n$ and $gt$ are all different in $P$, and $H$ has as many elements as $G$.
 2. $T$ is isomorphic to a part of $G$. So the laws of $G$ hold in $T$, in $G \times T$, in $P$ and in $H$.
-3. For the rotations $H$ consists of the rotations and the elements $\sigma' t$ for the four reflections $\sigma'$. Their squares are $\sigma'^2 t^2 = \rho^2$. So only $\rho^2$ has order $2$, and $H$ is isomorphic to $Q$. In the second case $N$ has four elements, and $e$ is the only one whose order is not $2$. Outside $N$ lie $\rho$, $\rho^3$ and two reflections. We get $(\rho t)^2 = \rho^2 \rho^2 = e$, and in the same way for $\rho^3 t$. The squares of the two reflections with $t$ are $\rho^2$. So $H$ has $3 + 2 = 5$ elements of order $2$. Moreover $\sigma$ and $\sigma' t$ with a reflection $\sigma'$ outside $N$ satisfy $\sigma (\sigma' t) \sigma = \sigma \sigma' \sigma t = (\sigma' t)^{-1}$, because $\sigma \sigma' \sigma = \rho^2 \sigma'$. So $H$ is isomorphic to $D$ again.
+3. For the rotations $H$ consists of the rotations and the elements $\sigma' t$ for the four reflections $\sigma'$. Their squares are $\sigma'^2 t^2 = \rho^2$. So only $\rho^2$ has order $2$. Moreover $(\sigma' t)\rho(\sigma' t)^{-1} = \rho^{-1}$. So $H$ is not cyclic, and it is isomorphic to $Q$, as in the text. In the second case $N$ has four elements, and $e$ is the only one whose order is not $2$. Outside $N$ lie $\rho$, $\rho^3$ and two reflections. We get $(\rho t)^2 = \rho^2 \rho^2 = e$, and in the same way for $\rho^3 t$. The squares of the two reflections with $t$ are $\rho^2$. So $H$ has $3 + 2 = 5$ elements of order $2$. Moreover $\sigma$ and $\sigma' t$ with a reflection $\sigma'$ outside $N$ satisfy $\sigma (\sigma' t) \sigma = \sigma \sigma' \sigma t = (\sigma' t)^{-1}$, because $\sigma \sigma' \sigma = \rho^2 \sigma'$. So $H$ is isomorphic to $D$ again.
 :::

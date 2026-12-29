@@ -30,7 +30,7 @@ Each person is free at two of the three times. The middle time is one of these t
 So there is a *rule*: from three times it makes one, and this lies in every stretch that contains [two of the three][^middle]. Where such a rule exists, one never has to look at more than two sets at a time.
 
 [^middle]: ![middle]
-  Three stretches. Each one contains two of the three points, and so the middle one.
+  Three stretches. Each one contains at least two of the three points, and so the middle one.
 
 :::atom alg.corners.common-point | The middle one belongs to all
 Let $X$ be a set and $m$ any map that assigns an element of $X$ to any three elements of $X$. Let $C_1, \dots, C_n$ with $n \ge 2$ be subsets of $X$ such that $m(a, b, c)$ belongs to $C_i$ whenever at least two of $a, b, c$ do. If any two of the sets have a common point, then all of them have one.
@@ -83,7 +83,7 @@ A set of rows of zeros and ones is given by conditions on two places each [exact
 
 ## When does a class have a vote?
 
-The rows had entries $0$ and $1$. But the argument only used a term. Call a term $m$ a *majority term* if
+The rows had entries $0$ and $1$. But the argument only used the rule for three entries. Now we ask that a term follows it. Call a term $m$ a *majority term* if
 
 $$m(x, x, y) = m(x, y, x) = m(y, x, x) = x$$
 
@@ -126,7 +126,7 @@ Put the two questions side by side. Write what stands in one place as a row.
 | the fourth corner | $xxy$, $\ xyy$ | $y$, $\ x$ |
 | two at a time | $xxy$, $\ xyx$, $\ yxx$ | $x$, $\ x$, $\ x$ |
 
-In the first case the one that stands alone wins. In the second the majority does. *The two rules contradict each other at $xxy$, and yet a class can have both*, with two different terms. In the algebras of subsets of a set $x + y + z$ does the one and the vote does the other.
+In the first case the one that stands alone wins. In the second the majority does. *The two rules contradict each other at $xxy$, and yet a class can have both*, with two different terms. In the algebras of subsets of a set $x + y + z$ does the one and the vote does the other. Here $x + y$ consists of the elements that lie in exactly one of the two sets.
 
 ::drills terms
 
@@ -140,7 +140,7 @@ Let $G$ be a commutative group with an element $g \ne 0$. Look at the triples $(
 The triples form a subgroup $R$ of $G \times G \times G$. In the first two places $(g, 0, 0)$ agrees with $(g, 0, -g)$, in the first and third with $(g, -g, 0)$, in the last two with $(0, 0, 0)$. All these are in $R$, but $(g, 0, 0)$ is not. So (b) fails, and *no class of groups that is described by laws has a majority term*, unless all its members have one element. For if a member has an element $g \ne e$, the powers of $g$ are a commutative group in the class.
 :::
 
-And yet sometimes two at a time are enough for groups too. If one asks for a whole number with given remainders, it suffices that [any two of the conditions can be satisfied together][^crt]. There is no term behind this. *A term is a reason that works for all members and all parts at once. Single cases may have other reasons.*
+And yet sometimes two at a time are enough for groups too. If one asks for a whole number with finitely many given remainders, it suffices that [any two of the conditions can be satisfied together][^crt]. There is no term behind this. *A term is a reason that works for all members and all parts at once. Single cases may have other reasons.*
 
 [^crt]: Split each condition modulo $m$ into conditions modulo the powers of primes in $m$. Look at one prime at a time. Any two conditions agree, so the one with the highest power implies the others. What is left are conditions for coprime moduli, and [these can always be satisfied together](/read/dev.nt.division.linear-congruence.what-remainders-keep).
 
@@ -197,7 +197,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.alg.corners.meetings
 
 :::write boxes-and-trees proof | Boxes and trees
-1. A *box* in space consists of the points $(x, y, z)$ with $x$, $y$, $z$ each in a given interval. Finitely many boxes are given, and any two of them have a common point. Show that all of them have one.
+1. A *box* in space consists of the points $(x, y, z)$ with $x$, $y$, $z$ each in a given interval. At least two, but finitely many boxes are given, and any two of them have a common point. Show that all of them have one.
 2. Let $T$ be a finite tree, that is, a connected graph without cycles. Let $a, b, c$ be three of its vertices. Show that there is a vertex that lies on the path from $a$ to $b$, on the one from $b$ to $c$, and on the one from $a$ to $c$.
 3. Finitely many subtrees of $T$, at least two, are given, and any two of them have a common vertex. Show that all of them have one.
 4. For cycles this is false. Give an example.

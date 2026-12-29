@@ -11,7 +11,7 @@ says: |-
 needs: '[Terms and laws](/atom/alg.universal.variety), products of algebras, and [the free algebra of a class](/atom/alg.universal.free) on two letters. A term as in (a) is called a *majority term*. A *part* is a subalgebra.'
 techniques:
   - name: Three candidates with one fault each
-    says: 'Leave out one place, solve the smaller problem, and do this three times. A vote removes the faults.'
+    says: 'Leave out one place, solve the smaller problem, and do this three times, each time with another place. A vote removes the faults.'
   - name: Ask the free algebra
     says: 'To get a term, let the most general elements generate a part, and ask whether it contains what the term should give.'
   - name: A row that the shadows allow
@@ -26,7 +26,7 @@ neighbours:
     items:
       - atom: alg.corners.common-point
         name: The middle one belongs to all
-        says: 'The same vote for sets, without any algebra. Intervals that meet in pairs have a common point.'
+        says: 'The same vote for sets, without any algebra. Finitely many intervals that meet in pairs have a common point.'
   confused:
     items:
       - atom: alg.corners.rectangles
@@ -78,7 +78,7 @@ With a majority term one may write: *it is enough to check any two places.*
 - *To describe* a part, name its shadows on two places each. There is no further information.
 - *To refute* a majority term, one single part that its shadows do not determine is enough.
 
-What it does not say: the shadows of $R$ need not be *arbitrary*. If one chooses for each two places a set of pairs, there may be no row at all that fits.
+What it does not say: the shadows cannot be chosen freely. If one chooses for each two places a set of pairs, there may be no row at all that fits.
 
 ::drills use
 

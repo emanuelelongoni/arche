@@ -75,8 +75,8 @@ piles:
       load: 2
       belief: A law at the beginning of the list must always hold.
     form: choice
-    question: A list begins with $xy = yx$, and after that this law does not occur again. All its other laws hold in every
-      group whose order is a power of $2$. What does $xy = yx$ do?
+    question: A list begins with $xy = yx$, and after that this law does not occur again. Each group whose order is a power
+      of $2$ satisfies all but finitely many of the other laws. What does $xy = yx$ do?
     options:
     - Nothing. The list describes the same class without it.
     - It allows only commutative groups.
@@ -117,8 +117,9 @@ piles:
     - 3
     - 3
     explanation: 'For the first only the number of letters modulo $3$ matters. In the second a nonempty word is known by its
-      last letter, and the empty word is a class of its own: $\epsilon$ and $a$ behave alike after nothing, but $b$ and $ba$
-      do not. In the third a word matters by its first letter, and the empty word is again alone.'
+      last letter, and the empty word is a class of its own: $a$ belongs to the language and $\epsilon$ does not. And after
+      an $a$ the empty word gives $a$, which belongs to it, while $b$ gives $ab$, which does not. In the third a word matters
+      by its first letter, and the empty word is again alone.'
     lean:
       scope: To be written.
       status: open

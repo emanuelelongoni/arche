@@ -25,7 +25,9 @@ What does a group with $32$ elements do with this list? What does the group with
 
 ::live alg-corners/lists
 
-A group with $2^n$ elements breaks at most the first $n - 1$ laws. From $x^{2^n} = e$ on it obeys them all, by [Lagrange's theorem](/read/dev.grp.cosets.fermat-euler.what-powers-do). The group with $3$ elements breaks every single one. *The list describes the groups whose order is a power of $2$, if one only asks for what holds from some point on.*
+A group with $2^n$ elements, $n \ge 1$, breaks at most the first $n - 1$ laws. From $x^{2^n} = e$ on it obeys them all, since [the order of an element divides the order of the group](/read/dev.grp.foundations.order-divides-group-order.circles). The group with $3$ elements breaks every single one.
+
+No other finite group slips in. If $x^{2^n} = e$ holds in a finite group, no element has an odd prime as its order. So by [Cauchy's theorem](/read/dev.grp.actions.cauchy.rotating-tuples) no odd prime divides the number of elements. *Among the finite groups the list describes those whose order is a power of $2$, if one only asks for what holds from some point on.*
 
 ## Closed under what?
 
@@ -78,7 +80,7 @@ Why does (a) imply (b)? Birkhoff's proof says: *an algebra with all the laws of 
 :::pause
 The free algebra of the class lies in a product of members, one for each pair of terms that must be told apart. What goes wrong?
 +++
-There are infinitely many pairs of terms, so the product has infinitely many factors. It is infinite and does not belong to the class. The free algebra itself can be infinite. For all groups whose order is a power of $2$ it is.
+In general there are infinitely many such pairs. Then the product has infinitely many factors, it can be infinite, and it need not belong to the class. The free algebra itself can be infinite. For all groups whose order is a power of $2$ it is.
 :::
 
 So one does everything with *finitely* many letters and *finitely* many members, and lets both numbers grow. This is the whole idea.
@@ -96,7 +98,7 @@ $$s(t_{c_1}, \dots, t_{c_k}) = t_c \quad \text{for } c = s(c_1, \dots, c_k),$$
 for all operations $s$ and all elements, and of $x_i = t_c$, if $c$ is the class of $x_i$. These are finitely many laws. They hold in $P_n$, and so in its images $A_1, \dots, A_n$. The list is $E_1$, then $E_2$, then $E_3$, and so on. [Each member obeys from some point on.][^stairs]
 
 [^stairs]: ![stairs]
-  The lists $E_1, E_2, \dots$ as steps. A filled place means that all laws of $E_n$ hold. The member $A_m$ stands on all steps from the $m$-th on. An algebra outside the class can stand only on some of the first steps.
+  The lists $E_1, E_2, \dots$ as steps. A filled place means that all laws of $E_n$ hold. The member $A_m$ stands on all steps from the $m$-th on. A finite algebra outside the class can stand only on some of the first steps.
 
 :::pause
 Now let $A$ be a finite algebra in which all but finitely many laws of the list hold. Choose $n$ so large that $E_n$ holds in $A$ and that $A$ has at most $n$ elements. Show that $A$ is an image of $F_n$.
@@ -137,7 +139,7 @@ In the monoid $\{0, 1\}$ all of these laws hold. In the group with two elements 
 [^cycle]: ![cycle]
   The powers of an element of a finite monoid run into a cycle. If the law $x^{n+1} = x^n$ holds for some $n$, the cycle has only one element.
 
-So this list describes the finite monoids [in which no power of an element ever goes round a cycle](/atom/alg.corners.eg-lists). [What does this say about languages?](/atom/logic.finite.syntactic) In $1965$ Schützenberger found an answer. These are exactly the monoids of the languages that one can build from single letters and the empty word with "or", "not" and "followed by", *without the word "repeat"*. We quote this theorem and do not prove it. For the words of even length it says that one cannot do without "repeat".
+So this list describes the finite monoids [in which the powers of an element never go round a cycle with more than one member](/atom/alg.corners.eg-lists). What does this say about languages? In $1965$ Schützenberger found an answer. A language that a machine recognises can be built from single letters and the empty word with "or", "not" and "followed by", *without the word "repeat"*, exactly if its monoid is one of these. We quote this theorem and do not prove it. For the words of even length it says that one cannot do without "repeat".
 
 ::live alg-corners/machine
 

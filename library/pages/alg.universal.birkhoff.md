@@ -10,12 +10,12 @@ reading:
     says: What takes the place of the theorem if all algebras are finite.
 says: |-
   Let $\mathcal K$ be a class of algebras with the same operations, which contains with an algebra all isomorphic ones. There is a set of laws such that $\mathcal K$ consists of all algebras in which they hold exactly if $\mathcal K$ is closed under images, parts and products. Products of any set of algebras are meant, also of none.
-needs: '[Terms and laws](/atom/alg.universal.variety), homomorphisms, products, and [the free algebra of a class](/atom/alg.universal.free): terms in some letters, where two of them are equal if this is a law of the class. A class that laws describe is called a *variety*.'
+needs: '[Terms and laws](/atom/alg.universal.variety), homomorphisms, products, and [the free algebra of a class](/atom/alg.universal.free): terms in some letters, where two of them are equal exactly if this is a law of the class. A class that laws describe is called a *variety*.'
 techniques:
   - name: Leave the class
     says: 'To show that no laws describe a class, find one part, one image or one product of members that is no member.'
   - name: Ask the free algebra
-    says: 'It knows exactly the laws of the class. What is to hold in all members is tested on its letters.'
+    says: 'It knows exactly the laws of the class in its letters. What is to hold in all members is tested on its letters.'
   - name: One letter for each element
     says: 'Every algebra with the laws of the class is an image of a free algebra whose letters are its own elements.'
 neighbours:
@@ -36,10 +36,10 @@ neighbours:
     items:
       - atom: alg.corners.finite-members
         name: Classes of finite algebras
-        says: 'They are never closed under infinite products, unless all members have at most one element. If they are closed under products of two, an endless list describes them, of which finitely many laws may fail.'
+        says: 'They are never closed under infinite products, unless all members have at most one element. Let there be finitely many operations and no empty algebra. If the class contains the algebras with one element and is closed under parts, images and products of two, an endless list describes it, of which finitely many laws may fail.'
       - atom: alg.corners.false-more-names
         name: Do names always help?
-        says: 'Whether laws describe a class depends on its operations. But for the fields no operations help.'
+        says: 'Whether laws describe a class depends on its operations. But for the fields [no operations help](/atom/alg.corners.sizes).'
       - atom: alg.laws.false-implications
         name: Rules with "if"
         says: 'A rule such as "if $xz = yz$, then $x = y$" can hold in an algebra and fail in an image. It is no law.'
@@ -50,7 +50,7 @@ neighbours:
         says: 'In a variety a property of all algebras of pairs is the same as the existence of one term.'
       - atom: alg.corners.small-pieces
         name: Laws and small pieces
-        says: 'If there is a majority term, the products are not needed for irreducible algebras.'
+        says: 'If a finite algebra has a majority term, the irreducible algebras with its laws are images of its parts. No product is needed.'
 ---
 
 ## Four classes, and a way out of three

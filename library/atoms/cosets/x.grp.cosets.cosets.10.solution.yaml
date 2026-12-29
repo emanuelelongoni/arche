@@ -17,11 +17,11 @@ source:
 solves: x.grp.cosets.cosets.10
 techniques:
 - atom: tech.drop-a-hypothesis
-  citation: '[[tech.search-the-small-groups-first]] for the witness in (a); [[tech.drop-a-hypothesis]]
-    in (b) and (c), where the witness shows that finiteness is needed.'
+  citation: '[[tech.search-the-small-groups-first]] for the witness in (a); [[tech.drop-a-hypothesis]] in (b) and
+    (c), where the witness shows that finiteness is needed.'
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]] for the witness in (a); [[tech.drop-a-hypothesis]]
-    in (b) and (c), where the witness shows that finiteness is needed.'
+  citation: '[[tech.search-the-small-groups-first]] for the witness in (a); [[tech.drop-a-hypothesis]] in (b) and
+    (c), where the witness shows that finiteness is needed.'
 references:
 - grp.cosets.coset-equality
 - grp.cosets.false-translates-of-a-submonoid-partition
@@ -31,11 +31,11 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]] for the witness in (a); [[tech.drop-a-hypothesis]] in (b)
-    and (c), where the witness shows that finiteness is needed.'
+  - '[[tech.search-the-small-groups-first]] for the witness in (a); [[tech.drop-a-hypothesis]] in (b) and (c), where
+    the witness shows that finiteness is needed.'
   related_uses:
-  - The witness in (b) is the same set as in [[grp.cosets.false-translates-of-a-submonoid-partition]],
-    and the failure of closure alone to give a subgroup in an infinite group is [[grp.foundations.false-closed-subset-is-subgroup]].
+  - The witness in (b) is the same set as in [[grp.cosets.false-translates-of-a-submonoid-partition]], and the failure
+    of closure alone to give a subgroup in an infinite group is [[grp.foundations.false-closed-subset-is-subgroup]].
 requires:
 - atom: grp.cosets.coset-equality
   capability: apply
@@ -49,3 +49,8 @@ requires:
 - atom: grp.permutations.cycle
   capability: read
   reason: The witness for (a) is in S_3.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B37.lean
+  declaration: Arche.Lessons.Sol.L1.B37.cosets10
+  scope: For every group the classes in (a) are right cosets, with the S3 witness that a class is no left coset;
+    the witness for (b) is the non-negative integers written multiplicatively; (c) holds for every group.

@@ -138,6 +138,8 @@ The three proofs go very different ways. Why can they not end at different point
 
 All three find a $p$ in $U$ with $v - p$ perpendicular to $U$, and there is only one. The first two begin with *perpendicular* and learn at the end that the point is nearest. The third begins with *nearest* and learns that the difference is perpendicular. The claim is the bridge, and one may cross it in both directions.
 
+::proofs nearest-three
+
 The first proof is the second with the best possible equations. If the $b_i$ are perpendicular and have length $1$, the numbers $\langle b_j, b_i \rangle$ are $1$ for $i = j$ and $0$ otherwise. Then the equations say $x_i = \langle v, b_i \rangle$: they are solved before one begins.
 
 What happens if one changes the setting?

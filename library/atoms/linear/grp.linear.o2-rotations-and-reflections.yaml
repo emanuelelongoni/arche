@@ -17,3 +17,10 @@ source:
   last: 140
 references:
 - grp.linear.false-every-isometry-is-linear
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The theorem lists the isometries that fix the origin.
+- atom: lin.exterior.determinant
+  capability: recognise
+  reason: The determinant separates rotations from reflections.

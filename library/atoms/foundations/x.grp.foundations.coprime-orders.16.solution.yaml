@@ -23,9 +23,8 @@ source:
 solves: x.grp.foundations.coprime-orders.16
 techniques:
 - atom: tech.bezout-on-exponents
-  citation: 'First solution: none from the registry beyond applying the two theorems. Second solution:
-    [[tech.bezout-on-exponents]] (to recover $b$ from $b^{j-l}$) inside an induction that enlarges a subgroup
-    by one element at a time.'
+  citation: 'First solution: none from the registry beyond applying the two theorems. Second solution: [[tech.bezout-on-exponents]]
+    (to recover $b$ from $b^{j-l}$) inside an induction that enlarges a subgroup by one element at a time.'
 references:
 - grp.actions.cauchy
 - grp.foundations.commuting-coprime-orders
@@ -41,5 +40,11 @@ annotations:
   - 'First solution: none from the registry beyond applying the two theorems. Second solution: [[tech.bezout-on-exponents]]
     (to recover $b$ from $b^{j-l}$) inside an induction that enlarges a subgroup by one element at a time.'
   related_uses:
-  - '[[grp.sylow.order-pq]], which treats all groups of order $pq$; [[grp.pgroups.elementary-abelian]],
-    where the chain $H_0 \subset H_1 \subset \cdots$ is the choice of a basis; [[grp.foundations.no-proper-subgroups]].'
+  - '[[grp.sylow.order-pq]], which treats all groups of order $pq$; [[grp.pgroups.elementary-abelian]], where the
+    chain $H_0 \subset H_1 \subset \cdots$ is the choice of a basis; [[grp.foundations.no-proper-subgroups]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B48.lean
+  declaration: Arche.Lessons.Sol.L1.B48.abelian_pq_cyclic
+  scope: An abelian group of order pq with p and q distinct primes is cyclic, with elements of orders p and q whose
+    product has order pq; the claim on finite abelian groups of prime exponent; S3 has order 6 and is not cyclic.
+    The two proofs of the prose are not reproduced separately.

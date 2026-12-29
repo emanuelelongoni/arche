@@ -1,0 +1,81 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Doublings that hurry" and the pause after "Ask when, not where"'
+  claim: The solution of x' = x²/200 with x(0) = 1 is x(t) = 200/(200 - t) on [0, 200). It has the values 2, 4, 8, 16 at the times 100, 150, 175, 187.5.
+    For c > 0 a solution of x' = x/70 multiplied by c is a solution again.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesTravelTimeTheLastFriday1/Quadratic.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday1.Quadratic.m1
+    scope: "Solution on [0,200), uniqueness in forward time, all four values, travel integral and positive scaling for the linear law."
+- id: m2
+  place: The pause on last days
+  claim: The improper integrals over [1, ∞) of s^(-1.1) and 1/(1+s²) are finite, the first is 10; those of s^(-1/2) and s^(-1) are infinite.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesTravelTimeTheLastFriday1/Integrals.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday1.Integrals.last_days
+    scope: "Integrability on the closed ray for both convergent examples and integral ten for the first. Infinite nonnegative integrals for both divergent powers."
+- id: m3
+  place: '"What the signs already tell": the bound for the time to a place of rest'
+  claim: Let f(c) = 0 and |f(s)| <= L |s - c| with L > 0 for |s - c| <= r. If x is differentiable with x' = f(x) and 0 < |x(t) - c| <= r for t in [t0, t1] with t0 <= t1,
+    then t1 - t0 >= (1/L) log(|x(t0) - c| / |x(t1) - c|).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesTravelTimeTheLastFriday1/Rest.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday1.Rest.bound
+    scope: "Elapsed time on the indicated nonempty closed interval, explicitly t₀ ≤ t₁, by monotonicity of log distance plus Lt. No monotonicity of distance assumed."
+- id: m4
+  place: '"Does the state really know everything?"'
+  claim: Let x be a differentiable function on an interval with x' > 0. Then there is exactly one function f on the set of its values with x' = f(x). For
+    Torricelli's law x' = -k √x with k > 0 the time from the height h to 0 is (2/k) √h, and the time from 4h to h equals that from h to 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesTravelTimeTheLastFriday1/Flow.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday1.Flow.certificate
+    scope: "Unique rate function on the exact image of an increasing motion. Nonnegative forward Torricelli solutions exist and have both specified first hitting times including zero starting height."
+- id: m5
+  place: '"The last day, with nothing in front of you"'
+  claim: Let k > 0 and let x be differentiable on an interval I containing 0 with x' = k x² and x(0) = x0 > 0. Then t < 1/(k x0) for all t in I, and x(t)
+    = x0/(1 - k x0 t) for all t >= 0 in I.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesTravelTimeTheLastFriday1/Quadratic.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday1.Quadratic.m5
+    scope: "All intervals through zero, derivative within interval. Endpoint bound everywhere, explicit solution and reciprocal identity at nonnegative times, and divergence of the formula approaching the endpoint."
+- id: m6
+  place: '"A law that lives for less than four seconds"'
+  claim: The solution of x' = 1 + x² with x(0) = a on the largest possible interval is tan(t + arctan a) on (-π/2 - arctan a, π/2 - arctan a), an interval
+    of length π for every real a.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesTravelTimeTheLastFriday1/Tangent.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday1.Tangent.maximal
+    scope: "Solution, initial value and interval length for every real initial value. Every solution on an interval through zero is a restriction of this one."
+- id: m7
+  place: '"The last part of the way"'
+  claim: For x' = x(1 - x) with 0 < x < 1 the time from p to q > p is log(q/(1-q)) - log(p/(1-p)). From 1/100 to 1/2 and from 1/2 to 99/100 it is log 99,
+    which lies between 4.59 and 4.60. If x is a solution, then so is 1 - x(-t).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesTravelTimeTheLastFriday1/Logistic.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday1.Logistic.m7
+    scope: "Travel integral and elapsed time, existence through each interior starting value with unique hitting times, exact and bounded numerical logarithms and time reversal."
+- id: m8
+  place: '"What the signs already tell", the motion that runs out to infinity'
+  claim: Let a < 0. The solution of x' = x(1 - x) with x(0) = a on the largest possible interval falls for all t >= 0 of this interval, and tends to minus infinity
+    as t approaches log(1 - 1/a) from below.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesTravelTimeTheLastFriday3/Blowup.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday3.Blowup.certificate
+    scope: "For every negative starting value, proves existence on the full interval before log(1−1/a), strict decrease there, divergence to minus infinity at the right endpoint, and that every solution on an interval through zero is a restriction."
+- id: m9
+  place: '"Ask when, not where" and "What the signs already tell", the law with a power that the reader chooses'
+  claim: Let p and a > 0 be real. The integral of s^(-p) from a to infinity is a^(1-p)/(p-1) if p > 1, and infinite if p <= 1. The integral of s^(-p) from 0
+    to a is a^(1-p)/(1-p) if p < 1, and infinite if p >= 1. The integral from 2b to 4b is 2^(1-p) times that from b to 2b, for every b > 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaRatesTravelTimeTheLastFriday4/Powers.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaRatesTravelTimeTheLastFriday4.Powers.certificate
+    scope: "All real exponents and positive endpoints. Includes integrability and exact values in the finite cases, divergence of truncated integrals to positive infinity in both remaining ranges, and the exact doubling and halving factors."

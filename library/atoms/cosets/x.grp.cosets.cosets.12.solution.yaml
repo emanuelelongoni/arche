@@ -27,8 +27,8 @@ source:
 solves: x.grp.cosets.cosets.12
 techniques:
 - atom: tech.turn-coset-equality-into-membership
-  citation: '[[tech.turn-coset-equality-into-membership]] in (a) and (c), where membership in a coset
-    $aH$ is rewritten as $a^{-1} x \in H$.'
+  citation: '[[tech.turn-coset-equality-into-membership]] in (a) and (c), where membership in a coset $aH$ is rewritten
+    as $a^{-1} x \in H$.'
 references:
 - grp.cosets.conjugate-of-coset
 - grp.cosets.conjugate-subgroup
@@ -39,13 +39,13 @@ references:
 - tech.turn-coset-equality-into-membership
 annotations:
   technique_note:
-  - '[[tech.turn-coset-equality-into-membership]] in (a) and (c), where membership in a coset $aH$ is
-    rewritten as $a^{-1} x \in H$.'
+  - '[[tech.turn-coset-equality-into-membership]] in (a) and (c), where membership in a coset $aH$ is rewritten
+    as $a^{-1} x \in H$.'
   related_uses:
   - Part (d) is the start of conjugation of subgroups ([[grp.cosets.conjugate-subgroup]], [[grp.cosets.conjugate-of-coset]]).
-    Part (c) is the case $b = a$ of the statement that two cosets of $H$ and $K$ meet in a coset of $H
-    \cap K$ or not at all ([[grp.cosets.intersection-of-cosets]]). Part (b) is why [[grp.cosets.cosets-characterised]]
-    can speak of *the* subgroup of which $S$ is a left coset.
+    Part (c) is the case $b = a$ of the statement that two cosets of $H$ and $K$ meet in a coset of $H \cap K$ or
+    not at all ([[grp.cosets.intersection-of-cosets]]). Part (b) is why [[grp.cosets.cosets-characterised]] can
+    speak of *the* subgroup of which $S$ is a left coset.
 requires:
 - atom: grp.cosets.coset-equality
   capability: apply
@@ -56,3 +56,8 @@ requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
   reason: The one-step test shows a H a^{-1} is a subgroup.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B52.lean
+  declaration: Arche.Lessons.Sol.L1.B52.cosets12
+  scope: Parts (a) to (d) for every group, and in S_3 the coset (13)H as a right coset of the subgroup generated
+    by (23) only, and of no right coset of H.

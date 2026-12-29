@@ -22,8 +22,13 @@ references:
 - grp.zoo.false-relations-force-the-order
 annotations:
   technique_note:
-  - None from the registry. Each step is tested against what the hypotheses give; the witness is an image
-    of $D_6$.
+  - None from the registry. Each step is tested against what the hypotheses give; the witness is an image of $D_6$.
   related_uses:
   - Reading a relation $g^n = e$ as "the order is $n$" is the error behind [[grp.zoo.false-relations-force-the-order]];
     the correct reading, "the order divides $n$", is [[grp.foundations.order-of-element]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B18.lean
+  declaration: Arche.Lessons.Sol.L8.B18.wrong_step
+  scope: For every group and every n, steps 1 to 3 hold and the order is twice the order of r, which divides n,
+    hence 2n when that order is n; D_3 with n = 6 satisfies all hypotheses, has a rotation subgroup without 6 elements
+    and does not have order 12.

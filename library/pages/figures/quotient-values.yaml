@@ -1,0 +1,49 @@
+# How the three proofs of G/K ≅ im f hang together. The format is that of web/lib/proofmap.ts.
+alt: >-
+  Three proofs that G/K is a copy of the group of values of f, drawn as three stems that meet at the top. All stand on one ground: f(ab) =
+  f(a)f(b). The first two share a room: f(a) = f(b) exactly when aK = bK. From it one goes on by checking that aK to f(a) respects products,
+  or by carrying the multiplication of the values back to the cosets. The third goes its own way: for each normal N inside K the rule aN to f(a) is
+  a homomorphism, and its kernel consists of the cosets of N in K. Then one takes N = K.
+caption: 'The first two proofs share a room and differ in what they do with it. The third passes it by, and only at the top puts $N = K$.'
+height: {wide: 690, narrow: 900}
+ground: {wide: 536, narrow: 750}
+rooms:
+  goal:
+    text: '$G/K \cong \operatorname{im} f$<br>by $aK \mapsto f(a)$'
+    wide: [50, 56, 34, 90]
+    narrow: [50, 52, 64, 84]
+    tone: goal
+  check:
+    text: '$aK \mapsto f(a)$ is one to one, and $abK$ goes to $f(a)f(b)$'
+    wide: [15, 224, 28, 118]
+    narrow: [20, 214, 38, 150]
+  carry:
+    text: 'Multiply cosets as their values: then $aK \cdot bK = abK$'
+    wide: [48, 224, 28, 118]
+    narrow: [47, 408, 48, 112]
+  less:
+    text: 'For a normal ${N \subseteq K}$: ${aN \mapsto f(a)}$ is a homomorphism, and its kernel is $K/N$'
+    wide: [83, 286, 31, 150]
+    narrow: [77.5, 226, 44, 190]
+  same:
+    text: '$f(a) = f(b)$<br>exactly when $aK = bK$'
+    wide: [32, 412, 36, 90]
+    narrow: [32, 600, 56, 92]
+    tone: shared
+  hom:
+    text: '$f(ab) = f(a)f(b)$'
+    wide: [50, 592, 40, 88]
+    narrow: [50, 804, 70, 90]
+    tone: ground
+struts:
+  - [check, goal, 14, -20]
+  - [carry, goal, 14]
+  - [less, goal, 14, [90, 24]]
+  - [same, check, 14, [-14, -130]]
+  - [same, carry, 14]
+  - [hom, same, 14, -10]
+  - [hom, less, 14, [40, 170]]
+routes:
+  - {text: checking, wide: [13, 134], narrow: [12, 116]}
+  - {text: carrying<br> back, wide: [57.5, 144], narrow: [32, 322]}
+  - {text: asking less, wide: [87, 162], narrow: [88, 104]}

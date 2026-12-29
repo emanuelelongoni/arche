@@ -1,0 +1,93 @@
+title: Two sides of a likelihood
+question: What if the answer is a chance and not a number?
+answer: >-
+  Then the model says how the chance depends on what is known. The common laws can be written so that data and parameter meet only in one product in an exponent. In this form there is one hill at most, and so no second one on which one could get lost. A parameter in the interior is the best one exactly if it makes the expected summary equal to the observed one. But such a parameter need not exist.
+  If two classes have laws of one such family, the logarithm of the odds between them is a constant plus a linear function of the summary. If a study chooses its members only by class, and both classes have a positive chance to be chosen, it changes nothing but the constant. The other way round one can start with such a curve and fit it to answers yes and no. But there need not be a best curve. If the data can be divided too well, every curve can be made better.
+belongs: >-
+  A reading belongs if a law from an exponential family is fitted to data, or if the fitted thing is itself a chance. Estimators, tests and priors in general belong to the law behind the sample, and normal errors around a subspace to weights at right angles. How the maximum is calculated in steps belongs to analysis and to numerical mathematics.
+readings:
+  - id: which-laws-one-family
+    question: What have the common laws in common?
+    role: spine
+    exists: dev.prob.families.derivatives.slope-is-the-mean
+    answer: >-
+      Their densities are the exponential of a product of parameter and summary, divided by a number $Z$ that makes the total mass one. The logarithm of $Z$ knows a lot: in the interior its slope is the mean of the summary, and its curvature is the variance. It is convex, and so the likelihood of independent observations has one hill at most in the natural parameter. A point in the interior is the top exactly if the expected summary there is the observed one. There need not be such a point.
+    opening: >-
+      A coin shows seven heads in ten tosses. A telephone rings $3$, $0$, $4$ and $1$ times in four hours. Three lamps burn for $5$, $1$ and $6$ months. Suppose that the tosses, the hours and the lamps are independent, with the same law each time: a coin with an unknown chance, a Poisson law, an exponential law. In each case multiply the chances of the results, or for the lamps the densities, and look for the parameter that makes the product greatest. Three different calculations give the same answer: choose the parameter for which the mean is what you have seen. Can this be an accident?
+    able:
+      - bring a law into the form of an exponential family, and read off its natural parameter
+      - find mean and variance by differentiating one function
+      - solve a likelihood equation by comparing means, and say when it has no solution
+      - recognise a family that is not exponential
+    needs:
+      statistics/how-well-can-parameter-estimated: Summaries that are sufficient, and the score. The page itself says what a likelihood is.
+      derivative-first/what-sign-say: A function with a slope that decreases has at most one hill.
+    helps:
+      statistics/what-many-observations-tell: How far a zero of the score that comes near the truth is from it, for many observations and under the conditions of the limit theorem there.
+    atoms: [prob.families.derivatives]
+    shows:
+      terms: [prob.families.definition]
+      proofs: [prob.families.derivatives.proof]
+      examples: [prob.families.eg-common-laws]
+    leads:
+      entropy/how-uncertainty-measured: On a finite set let all weights $w(x)$ be equal. If a member of the family has the given mean of the summary, then it has the greatest entropy among all laws with this mean, by a theorem of Gibbs. So it makes no assumption beyond the mean, in the sense of entropy. With other weights the entropy relative to the law proportional to $w$ takes the place of the entropy, and it is smallest.
+      spins/what-spin-model-describe: In physics the summary is the energy, the natural parameter is $-\frac{1}{k_BT}$ with the temperature $T$ and Boltzmann's constant $k_B$, and the normalising sum is called the partition function. That its logarithm yields mean and variance is the same theorem.
+    note: >-
+      The three small calculations are the opening, and the reader does them. The three lamps are watched until each has failed. If one stops watching at a fixed time and some still burn, the law of the data is another one, and x.prob.families.lamps closes the page with this. The wrong turn is that a maximum always exists. For ten heads in ten tosses there is none inside, and the natural parameter runs away to infinity. This prepares the last page of the inquiry.
+      Prove the derivatives first for finitely many values, where nothing has to be justified, and fold the bound for integrals. The picture is the graph of $A$ for the coin, $\ln(1+e^\eta)$, with a tangent whose slope is the observed share. Name the uniform laws on $[0, \theta]$ with an unknown $\theta$ as a family that does not belong. (A single uniform law belongs, with the summary $0$.) The word natural means only that the exponent is linear in this parameter.
+
+  - id: wrong-proportions
+    question: Can one learn a chance from a sample with the wrong proportions?
+    role: spine
+    exists: dev.prob.families.two-classes.half-are-ill
+    answer: >-
+      One part of it. If two classes have laws from one exponential family, the logarithm of the odds is a constant plus a linear function of the summary. The linear part compares the two laws. Let a study choose its members only by class, a member of class $1$ with the chance $s_1 > 0$ and one of class $0$ with the chance $s_0 > 0$. Then the linear part stays the same, and $\ln\frac{s_1}{s_0}$ is added to the constant. The constant contains how common the classes are, and from the study alone one cannot find it if this quotient is not known.
+    opening: >-
+      An illness strikes one person in ten thousand. To find out whether an exposure plays a part, one would have to follow a million people to see about a hundred cases. Instead somebody asks the hundred known patients and a hundred healthy persons about their past. In this group half are ill. So the chance of being ill that one reads off from it is far too large. What can such a study possibly show?
+    able:
+      - turn chances into odds and back, and use the rule of Bayes as a product
+      - derive from two classes with laws of one family that the chance of a class is the function $\sigma(t) = \frac{1}{1 + e^{-t}}$ of a constant plus a linear function of the summary
+      - say which numbers of a study with chosen proportions carry over to everybody, and what is assumed
+    needs:
+      chance-as-answer/which-laws-one-family: Exponential families.
+      statistics/what-should-one-believe-after: Posterior weights.
+      independence/what-new-information-chance: Selection changes chances, and it matters how the news came about.
+    atoms: [prob.families.two-classes]
+    shows:
+      proofs: [prob.families.two-classes.proof]
+    leads:
+      entropy/how-uncertainty-measured: Take the logarithm of the odds of class $1$ against class $0$ after one observation. Its mean over class $1$ is the logarithm of the old odds *plus* the divergence of $P_1$ from $P_0$. Its mean over class $0$ is the logarithm of the old odds *minus* the divergence of $P_0$ from $P_1$. So on average an observation speaks for the class from which it comes, if the two laws are different. If they are equal, it says nothing.
+    note: >-
+      The wrong turn is that the study is worthless because half of its members are ill. It breaks when the reader writes odds in place of chances. In the population the odds are $1$ to $9999$. Let the plan of the study be to make them $1$ to $1$. Then a patient is chosen $9999$ times as easily as a healthy person, and if one chooses only by class, this is one factor in front of all odds. In the logarithm the factor is added to the constant. The picture for one number $x$ as summary with a slope that is not $0$ is this: two curves of the same shape, one shifted to the side. Give the discrete case first, with an exposure that is present or not. The quotient of odds is then the number that the study finds.
+      Show with a table that the quotient of the chances does not carry over, while that of the odds does. Use invented numbers and say so. Name the assumption, and show an example in which it fails: exposed patients are asked twice as often as other patients, and then the coefficient of the exposure changes by $\ln 2$. Another fault is that patients remember an exposure better than healthy persons do. There the choice can be right, but what is measured is another quantity. And say that going together is not being a cause.
+
+  - id: from-line-to-chance
+    question: How can a line predict a chance?
+    role: spine
+    exists: dev.prob.families.logistic.no-best-curve
+    answer: >-
+      By the function $\sigma(t) = \frac{1}{1 + e^{-t}}$, which turns every number into one between zero and one. With this function the likelihood of independent answers has one hill at most, but the hill may have no top. There is a best curve exactly if no plane has all answers yes on one side and all answers no on the other, where points on the plane itself are allowed but not all of them. So data that look clearest are the ones that leave the model without an answer.
+    opening: >-
+      Pupils have learnt for one, two, three or four hours. Those with one or two hours failed, those with three or four passed. The numbers are invented. A program is asked for the best curve $\sigma(a + bx)$ for these answers. It runs for a long time and reports a slope of $47$. Another program reports $212$. Which of them is right?
+    able:
+      - write the likelihood of answers yes and no, and its equation
+      - decide for given data whether a best curve exists, and whether it is the only one
+      - solve the equation for a table with two rows and two columns
+      - say what one gives up if one forces an answer by a prior or a penalty
+    needs:
+      chance-as-answer/which-laws-one-family: The likelihood equation, and why there is one hill at most.
+      straight-line/why-least-squares: A matrix whose rows are the known data of each observation, and what it means that a combination cannot be estimated.
+    helps:
+      chance-as-answer/wrong-proportions: Where the curve comes from.
+      continuity/what-closed-interval-give: A continuous function has a least value on a closed bounded interval. The proof works also for a closed bounded set in $\mathbb{R}^k$ that is not empty, if one chooses a convergent subsequence for one coordinate after the other. The limit lies in the set because it is closed. The page recalls it.
+    atoms: [prob.families.logistic]
+    shows:
+      proofs: [prob.families.logistic.proof]
+      examples: [prob.families.false-clear-cut.witness]
+      refutes: [prob.families.false-clear-cut]
+    leads:
+      learning/how-weak-rules-made-strong: A plane with all answers yes strictly on one side and all answers no strictly on the other helps the perceptron, since its proof needs some space on both sides. For the best curve such a plane is the bad case. There it does harm even if some points lie on the plane, as long as not all of them do.
+      fair-price/no-free-lunch: A market without a free lunch is one in which no portfolio that costs nothing pays at least $0$ in every state and more than $0$ in at least one. The condition here is the same in form, with observations in place of the states of the market. Both are theorems about finitely many inequalities, and which one of two systems can be solved.
+    note: >-
+      Both programs are wrong, since there is no best slope. The reader finds this by making the curve steeper, and should then think that this is a strange exception. It is not. The page asks for the exact border. The proof that teaches most is step three: go out along each direction. If a point lies strictly on the wrong side, the logarithm of the likelihood falls without end. Otherwise it is constant, or the direction separates the data. If no direction separates the data, one constant $c > 0$ works for all unit vectors in the space that the $x_i$ span. This is compactness, and it is used in this space only, because perpendicular to it the function is constant. If all $x_i$ are $0$, there is nothing to prove. The picture shows points of two colours in the plane with a line that separates them, once strictly and once with points of both colours on the line.
+      The hidden plane goes through the origin in one dimension more, because the first entry of each $x_i$ is $1$. Draw it for one variable. Unique answers need another condition, that the vectors span the space, which the reader knows from least squares. Close with x.prob.families.four-numbers. In the leads the comparison with prices is only one of form unless the writer proves both from the same lemma.

@@ -17,8 +17,8 @@ source:
 solves: x.grp.cosets.index-two.05
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: '[[tech.compare-sizes-to-force-equality]]: for $n$ odd only the inclusion $\langle r \rangle
-    \subseteq H$ is proved, and equal sizes give equality.'
+  citation: '[[tech.compare-sizes-to-force-equality]]: for $n$ odd only the inclusion $\langle r \rangle \subseteq
+    H$ is proved, and equal sizes give equality.'
 references:
 - grp.cosets.index-two-contains-squares
 - grp.cosets.lagrange
@@ -27,11 +27,11 @@ references:
 - tech.compare-sizes-to-force-equality
 annotations:
   technique_note:
-  - '[[tech.compare-sizes-to-force-equality]]: for $n$ odd only the inclusion $\langle r \rangle \subseteq
-    H$ is proved, and equal sizes give equality.'
+  - '[[tech.compare-sizes-to-force-equality]]: for $n$ odd only the inclusion $\langle r \rangle \subseteq H$ is
+    proved, and equal sizes give equality.'
   related_uses:
-  - Exercise 6(b) and Exercise 12(b) make the same move; the three subgroups for even $n$ are an instance
-    of [[grp.cosets.two-subgroups-of-index-two]]. The data sheet is [[grp.zoo.dn]].
+  - Exercise 6(b) and Exercise 12(b) make the same move; the three subgroups for even $n$ are an instance of [[grp.cosets.two-subgroups-of-index-two]].
+    The data sheet is [[grp.zoo.dn]].
 requires:
 - atom: grp.cosets.index-two-contains-squares
   capability: apply
@@ -42,3 +42,8 @@ requires:
 - atom: grp.foundations.finite-subgroup-test
   capability: apply
   reason: A finite subset containing e and closed under products is a subgroup.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B38.lean
+  declaration: Arche.Lessons.Sol.L1.B38.index_two_05
+  scope: For n at least 3, the complete list of subgroups of index 2 for n odd and n even, with the three distinct
+    in the even case.

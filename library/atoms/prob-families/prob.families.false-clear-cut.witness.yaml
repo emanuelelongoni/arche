@@ -1,0 +1,30 @@
+id: prob.families.false-clear-cut.witness
+kind: witness
+cluster: prob-families
+status: draft
+title: A curve that wants to be a step
+gist: For separated data every curve can be improved by making it steeper.
+body: |-
+  Take $x=1,2,3,4$ with the answers $0,0,1,1$. For $b>0$ and $a=-2.5\,b$ the four answers have the chances $\frac1{1+e^{-1.5b}}$, $\frac1{1+e^{-0.5b}}$, $\frac1{1+e^{-0.5b}}$, $\frac1{1+e^{-1.5b}}$. For $b\to\infty$ all four tend to $1$. So the product comes as close to $1$ as we like, but it is less than $1$ for all $a$ and $b$. There is no greatest value.
+
+  *What is true*
+
+  By [[prob.families.logistic]] there is a greatest value if and only if the data are not separated. Here it is enough to add one answer $1$ at $x=1$ and one answer $0$ at $x=4$. A program that improves the curve step by step, and stops when the gain becomes small, may report a large $b$. This number says more about the rule for stopping than about the data.
+source:
+  path: docs/proposals/coverage/README.md
+  original: true
+references: []
+refutes: prob.families.false-clear-cut
+requires:
+- atom: prob.families.logistic
+  capability: read
+  reason: The exact condition.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/ProbFamilies2/Clear.lean
+  declaration: Arche.Lessons.Astra.ProbFamilies2.Clear.witness
+  scope: Strict separation, all four observed probabilities and limits, product below one, strict increase on the
+    centered line, arbitrarily better fits and nonattainment. The signed two-column log-likelihood criterion gives
+    attainment after the two additions. No assertion about a numerical program.

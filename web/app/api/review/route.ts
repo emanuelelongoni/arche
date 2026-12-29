@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { foreign, reader, ready, sql } from "../../../lib/account/server";
+import { exists, foreign, reader, ready, sql, staying } from "../../../lib/account/server";
 import { exercise } from "../../../lib/review/exercise";
 import { judge, LONGEST } from "../../../lib/review/judge";
 import { connected, invited } from "../../../lib/review/open";
@@ -43,11 +43,12 @@ export async function POST(request: Request) {
   await ready();
   const db = sql();
   // Counted before the model is asked, and one at a time for each reader, so that nobody gets past the limit by asking twice at once.
-  const [, made] = await db.transaction([
+  const [, , made] = await db.transaction([
+    staying(who.id),
     db`select pg_advisory_xact_lock(hashtext(${`review ${who.id}`}))`,
     db`
       insert into study_reviews (reader, exercise, source) select ${who.id}, ${id}, ${source}
-      where (select count(*) from study_reviews where reader = ${who.id} and asked > now() - interval '1 day') < ${DAILY}::int
+      where ${exists(who.id)} and (select count(*) from study_reviews where reader = ${who.id} and asked > now() - interval '1 day') < ${DAILY}::int
       returning id`,
   ]);
   const row = (made as { id: string }[])[0];

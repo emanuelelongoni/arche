@@ -1,0 +1,44 @@
+# How the three proofs on the page of the spectral theorem hang together (web/lib/proofmap.ts). A strut from below
+# says that the statement above uses the one below.
+alt: >-
+  Three proofs that a self-adjoint operator has an orthonormal basis of eigenvectors. Two of them, the largest value on the vectors of length 1
+  and the complex root, lead to one eigenvector, from which one goes on in the space perpendicular to it. The third, the best basis, leads to the goal
+  directly. All of them rest on the equation of a self-adjoint operator.
+caption: 'On the left, one vector at a time, and two ways to find it. On the right, the whole basis at once.'
+height: {wide: 640, narrow: 740}
+ground: {wide: 500, narrow: 600}
+rooms:
+  basis:
+    text: 'an orthonormal basis<br>of eigenvectors'
+    wide: [50, 48, 46, 84]
+    narrow: [50, 52, 66, 90]
+    tone: goal
+  first:
+    text: '**One eigenvector** $u$<br>then go on in the<br>space $\perp u$'
+    wide: [32, 210, 38, 112]
+    narrow: [31, 214, 56, 116]
+  best:
+    text: '**The best basis**<br>its matrix is $0$<br>off the diagonal'
+    wide: [82, 290, 30, 136]
+    narrow: [82, 250, 34, 176]
+  largest:
+    text: '**Largest value**<br>of $\langle Tu, u \rangle$<br>for $\|u\| = 1$:<br>there $Tu = \lambda u$'
+    wide: [16, 390, 29, 116]
+    narrow: [16, 430, 30, 124]
+  root:
+    text: '**A complex root**<br>it is real'
+    wide: [49, 390, 28, 92]
+    narrow: [53, 430, 28, 116]
+  self:
+    text: '$\langle Tv, w \rangle = \langle v, Tw \rangle$'
+    wide: [50, 580, 60, 76]
+    narrow: [50, 676, 80, 80]
+    tone: ground
+struts:
+  - [first, basis, 14, -20]
+  - [best, basis, 14, 30]
+  - [largest, first, 14, -20]
+  - [root, first, 14, 20]
+  - [self, largest, 14, -40]
+  - [self, root, 14, 0]
+  - [self, best, 14, 60]

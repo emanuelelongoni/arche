@@ -16,3 +16,13 @@ relations:
   target: grp.actions.coset-action
   reason: A closed list of cosets with the generators acting on it is the action on the cosets of a subgroup,
     built from the relators instead of from the group.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The list consists of right cosets.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conclusion bounds the index.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The list is closed under multiplication by generators.

@@ -1,0 +1,61 @@
+# Three proofs that A_n is simple for n >= 5. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  At the bottom: a commutator with a circle of three is a product of two circles of three. On it rest two things. On the left, four cases by the shape of x. On the right,
+  a commutator that is not e and moves at most five points; on this rest a second commutator, in the middle, and the way down to one point fewer, on the right, which also
+  rests on the simplicity of A_5. Each of the three leads to a circle of three in N. With this and the fact that one circle of three gives all, the theorem follows at the top.
+caption: 'Any one of the three ways is enough. The way down goes from $n$ points to $n-1$, for $n \ge 6$, and so it needs the case of five points. The other two do not.'
+height: {wide: 660, narrow: 760}
+ground: {wide: 560, narrow: 640}
+rooms:
+  goal:
+    text: '$A_n$ is simple<br>for $n \ge 5$'
+    wide: [50, 46, 34, 78]
+    narrow: [50, 50, 50, 84]
+    tone: goal
+  gen:
+    text: 'One circle of three in $N$<br>gives all of $A_n$'
+    wide: [80, 176, 34, 80]
+    narrow: [76, 176, 44, 96]
+    tone: shared
+  three:
+    text: '$N$ contains<br>a circle of three'
+    wide: [36, 196, 34, 80]
+    narrow: [26, 196, 42, 90]
+    tone: shared
+  cases:
+    text: 'Four cases by<br>the shape of $x$'
+    wide: [15, 350, 27, 84]
+    narrow: [17, 366, 31, 110]
+  second:
+    text: 'A second<br>commutator'
+    wide: [46, 340, 25, 80]
+    narrow: [50, 350, 29, 96]
+  down:
+    text: '$N$ contains the<br>$A_{n-1}$ of a point'
+    wide: [78, 340, 29, 84]
+    narrow: [83, 366, 31, 110]
+  few:
+    text: 'Some $w \ne e$ in $N$ moves<br>at most five points'
+    wide: [56, 476, 36, 80]
+    narrow: [52, 520, 36, 116]
+    tone: shared
+  five:
+    text: '$A_5$ is<br>simple'
+    wide: [89, 476, 19, 80]
+    narrow: [87, 520, 23, 96]
+  two:
+    text: 'A commutator with a circle of three<br>is a product of two circles of three'
+    wide: [40, 606, 56, 80]
+    narrow: [50, 700, 80, 90]
+    tone: shared
+struts:
+  - [three, goal, 16, 0]
+  - [gen, goal, 16, 0]
+  - [cases, three, 12, 0]
+  - [second, three, 12, 0]
+  - [down, three, 12, 0]
+  - [few, second, 12, 0]
+  - [few, down, 12, 0]
+  - [five, down, 12, 0]
+  - [two, few, 14, 0]
+  - [two, cases, 12, 0]

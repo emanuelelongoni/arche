@@ -1,0 +1,14 @@
+- part: The sum of all powers
+  ask: Why is $1^k + 2^k + \cdots + (p-1)^k$ divisible by the prime $p$ if $p - 1$ does not divide $k$?
+  say: There is a class $c \ne 0$ with $c^k \ne 1$. Multiplying by $c$ only rearranges the classes $1, \dots, p - 1$, so the
+    sum $S$ is the same as $c^kS$. Then $(c^k - 1)S = 0$, and modulo a prime one can divide by $c^k - 1$.
+- part: The sum of all values
+  ask: What does the sum of all values of a polynomial over a field with $q$ elements depend on?
+  say: 'Only on the coefficients of $X^{q-1}, X^{2(q-1)}, \dots$: it is the negative of their sum. So it is $0$ for every
+    polynomial of degree smaller than $q - 1$. A function that is not $0$ at exactly one place needs at least the degree $q
+    - 1$.'
+- part: Back to the shuffles
+  ask: Why does a polynomial of degree $3$ modulo $7$ repeat a value?
+  say: The squares of its values are the values of a polynomial of degree $6$ with the first coefficient $a^2$, so their sum
+    is $-a^2 \ne 0$. If every value were taken once, it would be the sum of all squares, which is $0$. The same works for
+    every degree $d \ge 2$ that divides $q - 1$.

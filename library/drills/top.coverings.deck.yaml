@@ -1,0 +1,161 @@
+owner: top.coverings.deck
+piles:
+- name: how-many-symmetries
+  title: How many symmetries?
+  show: 2
+  note: '*One value determines a symmetry.* So there are at most as many as sheets. Then ask which points can be reached.'
+  items:
+  - id: top.coverings.deck/possible-numbers
+    marks:
+      purpose: number-of-symmetries
+      capability: apply
+      about:
+      - top.coverings.deck
+      needs: []
+      world: coverings
+      load: 1
+      belief: Any number up to n is possible.
+    form: numbers
+    question: The space above is in one piece, and there are $n$ sheets. How many different numbers of symmetries are allowed
+      by the rule that this number divides $n$?
+    rows:
+    - $n = 7$
+    - $n = 12$
+    - $n = 9$
+    answer:
+    - '2'
+    - '6'
+    - '3'
+    explanation: Count the divisors. That each of them really occurs for a suitable covering would need examples.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.coverings.deck/lattice-symmetries
+    marks:
+      purpose: number-of-symmetries
+      capability: apply
+      about:
+      - top.coverings.deck
+      - top.sheets.torus-coverings
+      needs: []
+      world: torus
+      load: 1
+      belief: A torus over a torus has infinitely many symmetries.
+    form: numbers
+    question: The plane modulo shifts by $(a, b)$ with whole $a$ and $b$ is the small torus. The plane modulo shifts by $(2a,
+      3b)$ lies over it. How many sheets and symmetries has this covering?
+    rows:
+    - sheets
+    - symmetries
+    answer:
+    - '6'
+    - '6'
+    explanation: The loops of a torus commute, so every covering in one piece is normal. The symmetries are the shifts by
+      whole numbers, up to those by $(2a, 3b)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.coverings.deck/rotation-of-above
+    marks:
+      purpose: number-of-symmetries
+      capability: recognise
+      about:
+      - top.coverings.deck
+      needs: []
+      world: circle
+      load: 1
+      belief: Every homeomorphism of the space above is a symmetry.
+    form: yesno
+    question: $E$ is the circle, and $p(z) = z^3$ is a covering of the circle. Is the rotation of $E$ by a quarter turn a
+      symmetry of the covering?
+    answer: false
+    explanation: It sends $z$ to $iz$, and $(iz)^3 = -i z^3$. So the place below is changed. The symmetries are the rotations
+      by thirds.
+    lean:
+      status: open
+      scope: To be written.
+- name: normal-coverings
+  title: Is it normal?
+  show: 2
+  note: '*Normal means: as many symmetries as sheets*, if there are finitely many. Or: a loop that brings back one point over
+    $x$ brings back all.'
+  items:
+  - id: top.coverings.deck/certainly-normal
+    marks:
+      purpose: is-it-normal
+      capability: recognise
+      about:
+      - top.coverings.deck
+      needs: []
+      world: coverings
+      load: 1
+      belief: Properties of the space above decide it.
+    form: choice
+    many: true
+    question: $p$ is a covering of $X$ by $E$, both path connected, and $X$ is locally path connected. In which cases is it
+      certainly normal?
+    options:
+    - $\pi_1(X, x)$ is commutative.
+    - $E$ is simply connected.
+    - $E$ is compact.
+    - $p$ has two sheets.
+    - $\pi_1(E, e)$ is commutative.
+    notes:
+    - ''
+    - ''
+    - For a Hausdorff space $X$ this only makes the number of sheets finite.
+    - ''
+    - The subgroup may be commutative and not normal.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: In a commutative group every subgroup is normal, and so are the trivial one and those of index two.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.coverings.deck/tower
+    marks:
+      purpose: is-it-normal
+      capability: recognise
+      about:
+      - top.coverings.deck
+      needs: []
+      world: coverings
+      load: 2
+      belief: Normal over normal is normal.
+    form: yesno
+    question: $F$ is a normal covering of $E$, and $E$ is a normal covering of $X$, all in one piece. Must $F$ be normal over
+      $X$, if both steps have finitely many sheets?
+    answer: false
+    explanation: A normal subgroup of a normal subgroup need not be normal in the whole group. For example, in the group of
+      symmetries of a square a single reflection generates a subgroup of index two in a subgroup of index two, and it is not
+      normal.
+    lean:
+      status: open
+      scope: To be written.
+  - id: top.coverings.deck/above-normal
+    marks:
+      purpose: is-it-normal
+      capability: reconstruct
+      about:
+      - top.coverings.deck
+      - top.sheets.closure
+      - top.sheets.cubic
+      needs: []
+      world: cubic
+      load: 1
+      belief: What lies below a normal covering is normal.
+    form: fault
+    question: $F$ is a normal covering of $X$ in one piece that lies over the covering $E$, also in one piece. Someone shows
+      that $E$ is normal over $X$. Which is the first line that does not follow?
+    lines:
+    - Let $K \subseteq H$ be the subgroups of $F$ and of $E$. Then $K$ is normal in the group of loops of $X$.
+    - So $K$ is also normal in $H$, and $F$ is a normal covering of $E$.
+    - A subgroup that contains a normal subgroup is normal. So $H$ is normal.
+    answer: 2
+    explanation: The trivial subgroup is normal, and every subgroup contains it. The six sheets over the cubic $z^3 - 3z =
+      w$ are alike, but the three roots are not.
+    lean:
+      status: open
+      scope: To be written.

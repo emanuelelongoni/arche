@@ -130,4 +130,3 @@ theorem generator (hz : Z ≠ 0) (root : 6-r^3 = Z*d) :
 
 end
 end Arche.Lessons.Astra.NtPlacesNumbers3.Lattice
-

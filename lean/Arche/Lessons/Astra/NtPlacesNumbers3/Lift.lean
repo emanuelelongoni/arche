@@ -126,4 +126,3 @@ lemma small {p : ℕ} (a : Nat.Prime p)
 
 end
 end Arche.Lessons.Astra.NtPlacesNumbers3.Lift
-

@@ -1,0 +1,40 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$T$ is continuous'
+- id: B
+  says: '$X$ is compact'
+- id: C
+  says: '$p$ belongs to $\omega(x)$'
+lines:
+- says: 'There are times $1 \le n_1 < n_2 < \dots$ at which the points of the orbit converge to $p$.'
+  uses: [C]
+- says: 'Look at the points one step earlier, at the times $n_1 - 1, n_2 - 1, \dots$ Some of them form a subsequence with a limit $q$.'
+  uses: [1, B]
+- says: 'These times, too, go to infinity. So $q$ belongs to $\omega(x)$.'
+  uses: [2]
+- says: 'Take one step from the points of the subsequence. The new points converge to $T(q)$.'
+  uses: [2, A]
+- says: 'But they are among the points of line 1. So they converge to $p$.'
+  uses: [1, 2]
+- says: 'So $T(q) = p$, and $p$ is the image of a point of $\omega(x)$.'
+  uses: [3, 4, 5]
+without:
+  A:
+    instead: '$T$ may jump'
+    stands: [1, 2, 3, 5]
+    why: 'Line 4 falls. Near $q$ the step may lead somewhere else than at $q$.'
+    still: 'The other lines choose subsequences and never compare the images of near points.'
+    example: 'On $[0, 1]$ let $T(x) = \frac x2$ for $x > 0$, and $T(0) = 1$. The orbit of $1$ tends to $0$, so $\omega(1) = \lbrace 0 \rbrace$. But the step sends $0$ to $1$.'
+  B:
+    instead: '$X$ may be any space with a distance'
+    stands: [1]
+    why: 'Line 2 falls. The points one step earlier may run away.'
+    still: 'Line 1 says only what it means that $p$ belongs to $\omega(x)$.'
+    example: 'Let $X$ consist of the numbers $j$ and $j + \frac1k$ with $k \ge 2$ and $0 \le j \le k$. Let $T(j) = j + 1$. Let $T$ send $j + \frac1k$ to $j + 1 + \frac1k$ if $j < k$, and $k + \frac1k$ to $\frac1{k+1}$. The orbit of $\frac12$ climbs again and again, each time higher and nearer to the whole numbers. So $\omega\bigl(\frac12\bigr) = \lbrace 0, 1, 2, \dots \rbrace$. The step is continuous, and it does not reach $0$ from there.'
+  C:
+    instead: '$p$ is any point'
+    stands: []
+    why: 'Line 1 falls. The orbit need not come near $p$ again and again.'
+    still: 'All later lines speak of the times that line 1 has found.'
+    example: 'Halve the numbers of $[0, 1]$, begin with $1$, and let $p = 1$. The limit set is $\lbrace 0 \rbrace$, and $1$ is not even reached from another point.'

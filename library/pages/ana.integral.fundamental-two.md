@@ -3,7 +3,7 @@ id: ana.integral.fundamental-two
 status: draft
 reading:
   - id: dev.ana.integral.fundamental-one.broken-milometer
-    says: 'From the speed to the distance: what the integral is, and why its derivative gives the function back.'
+    says: 'From the speed to the distance: what the integral is, and why its derivative gives the function back wherever the function is continuous.'
 says: |-
   Let $F$ be a real function that has a derivative at every point from $a$ to $b$, both included, where $a < b$. Let $F'$ be *integrable* on this interval. Then
   $$\int_a^b F'(x)\,dx = F(b) - F(a) .$$
@@ -13,7 +13,7 @@ techniques:
   - name: Let the middle cancel
     says: 'Write each term of a sum as the difference of two neighbours. Then only the first and the last remain.'
   - name: Guess, and check by differentiating
-    says: 'It is hard to calculate an integral, and easy to check one. A proposal $F$ is right if $F'' = f$ at every point of the interval.'
+    says: 'It is hard to calculate an integral, and easy to check one. Let $f$ be integrable. A proposal $F$ is right if $F'' = f$ at every point of the interval.'
   - name: Catch a number between two sums
     says: 'If a number lies between every lower and every upper sum, and only one number does, then you know which one it is.'
 neighbours:
@@ -22,14 +22,17 @@ neighbours:
       - atom: ana.lebesgue.absolutely-continuous
         name: The theorem for the Lebesgue integral
         says: 'There a derivative almost everywhere is enough, if $F$ is absolutely continuous.'
-      - atom: ana.forms.stokes
-        name: Stokes’ theorem
-        says: 'In more dimensions: the integral of a derivative over a body is an integral over its boundary. The boundary of an interval consists of two points.'
   weaker:
     items:
       - atom: ana.integral.antiderivative
         name: Continuous functions
-        says: 'If $f$ is continuous, some $F$ has the derivative $f$, and any such $F$ will do.'
+        says: 'If $f$ is continuous and $F'' = f$, then the integral of $f$ is $F(b) - F(a)$. This is a case of our theorem. That there always is such an $F$ is something more, and comes from the derivative of the integral.'
+  elsewhere:
+    items:
+      - atom: ana.forms.stokes
+        name: Stokes’ theorem
+        how: only alike
+        says: 'The same idea in more dimensions, for smooth forms on cubes: the integral of a derivative over a cube is an integral over its faces, with signs. In dimension one the faces are the two ends, the last with plus and the first with minus. It does not contain our theorem, because there everything is smooth, and here $F''$ need not even be continuous.'
   confused:
     items:
       - atom: ana.integral.fundamental-one
@@ -72,24 +75,24 @@ Of course nobody measures it like this. One takes the height of the pass, $1430$
 On a real road the slope changes from metre to metre. Let $F(x)$ be the height at the distance $x$. Then $F'(x)$ is the slope, and the sum over the kilometres becomes an integral. The theorem says that both ways to the height agree:
 $$\int_a^b F'(x)\,dx = F(b) - F(a) .$$
 
-With mountains the right side is the easy one. In mathematics one mostly needs it the other way round. There a slope is given, and one wants the total. No finite sum gives it exactly. But if you find *some* mountain with this slope, you only have to subtract two heights.
+With mountains the right side is the easy one. In mathematics one mostly needs it the other way round. There a slope is given, and one wants the total. If one measures the slope at finitely many places that are fixed beforehand, the sum need not give it exactly, whatever the places are. But if you find *some* mountain with this slope, you only have to subtract two heights.
 
 | What is measured | its rate of change | the theorem says |
 | --- | --- | --- |
 | the height of a road | the slope | all gains together are the difference in height |
 | the volume $\frac43\pi r^3$ of a ball | the surface $4\pi r^2$ | the volume is made of thin shells |
 | the water in a barrel | the inflow minus the outflow | what has come in and not gone out has been added |
-| $-\frac1x$ for $x > 0$ | $\frac1{x^2}$ | the area under $\frac1{x^2}$ from $1$ to $b$ is $1 - \frac1b$ |
+| $-\frac1x$ for $x > 0$ | $\frac1{x^2}$ | for $b \ge 1$ the area under $\frac1{x^2}$ from $1$ to $b$ is $1 - \frac1b$ |
 
 ::drills apply
 
 ## The move it allows
 
-An area is found by guessing a function. How large is the area under $\frac1{x^2}$ from $1$ to $10$? We look for a mountain whose slope is $\frac1{x^2}$. Try $-\frac1x$: its derivative is $\frac1{x^2}$ at every point of the interval. So the area is
+An area is found by guessing a function. (The area is the integral where no value is negative. Elsewhere the parts below the axis count with a minus.) How large is the area under $\frac1{x^2}$ from $1$ to $10$? We look for a mountain whose slope is $\frac1{x^2}$. Try $-\frac1x$: its derivative is $\frac1{x^2}$ at every point of the interval, and this function is continuous there, so it is integrable. So the area is
 $$-\frac1{10} - \left(-\frac11\right) = \frac9{10} .$$
 We have cut nothing into pieces, and there was no limit. And however far to the right we go, the area is $1 - \frac1b$ and stays below $1$.
 
-One can also read the theorem from right to left. Then it turns a difference into an integral, and integrals are easy to estimate. If $|F'(x)| \le M$ everywhere, $F(b)$ and $F(a)$ differ by at most $M(b - a)$. Whoever never drives on a slope of more than $10$ percent does not gain more than $100$ metres on a kilometre.
+One can also read the theorem from right to left. Then it turns a difference into an integral, and integrals are easy to estimate. If $|F'(x)| \le M$ everywhere, and $F'$ is integrable, $F(b)$ and $F(a)$ differ by at most $M(b - a)$. (The mean value theorem gives this bound also if $F'$ is not integrable.) Whoever never drives on a slope of more than $10$ percent does not gain more than $100$ metres on a kilometre.
 
 ::drills mountain
 
@@ -113,11 +116,11 @@ Both proofs stand on the mean value theorem. It is the only place where somethin
 
 The first needs only what an integral *is*: the one number between all sums. So it works for each derivative that is integrable, continuous or not. The point $\xi_i$ is chosen anew for each piece. Nobody has to know where it is.
 
-The second needs what an integral *does*: that it can be differentiated with respect to its upper end. The theorem that says so asks for a continuous $F'$. In return it proves more on the way. For any continuous $f$ the function $\int_a^x f$ is a road with the slope $f$. So there always *is* a mountain to be found, even if no formula describes it. This is so for $e^{-x^2}$.
+The second needs what an integral *does*: that it can be differentiated with respect to its upper end. The theorem that says so asks for a continuous $F'$: at a point where $F'$ is not continuous it promises nothing. If there are only finitely many such points, one can still go on, since $F - G$ is continuous and has the slope $0$ at all other points. In general the proof has a gap there. In return it proves more on the way. For any continuous $f$ the function $\int_a^x f$ is a road with the slope $f$. So there always *is* a mountain to be found, even if it cannot be written with the elementary functions, that is, by calculating with powers, roots, $e^x$, logarithms, sines and the like. [This is so for $e^{-x^2}$](/atom/fld.liouville.eg-gaussian). There are other ways to describe it, for instance by an infinite sum.
 
 | If one asks for … | every cut at once | two roads |
 | --- | --- | --- |
-| a derivative that is integrable but not continuous | holds as it stands | does not reach it |
+| a derivative that is integrable but not continuous | holds as it stands | gives no guarantee; it works, for example, if the bad points are finitely many |
 | whether each continuous $f$ is the derivative of something | says nothing | says yes |
 | what one must know about the integral | what it is | how it changes with its upper end |
 
@@ -125,7 +128,7 @@ The second needs what an integral *does*: that it can be differentiated with res
 
 ## No word can be spared
 
-The first proof, line by line. It needs a derivative only strictly between $a$ and $b$, if $F$ is continuous at the ends too. Take a condition away, and say which line falls first.
+The first proof, line by line. It needs a derivative only strictly between $a$ and $b$, if $F$ is continuous at the ends too. As $F'$ may then have no value at the ends, take a function $f$ on the whole interval that agrees with $F'$ strictly between and has any values at the ends. These two values do not change the integral. Take a condition away, and say which line falls first.
 
 ::bench ana.integral.fundamental-two
 

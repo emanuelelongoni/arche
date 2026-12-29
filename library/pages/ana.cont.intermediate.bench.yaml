@@ -16,7 +16,7 @@ lines:
   uses: [2, B]
 - says: '$f(s) < c$ is impossible: then $s$ is not the right end, since $f(b) \ge c$. The values just to the right of $s$
     would be smaller than $c$, so $S$ would go on beyond $s$.'
-  uses: [2, A, B]
+  uses: [2, A, B, C]
 - says: So $f(s) = c$.
   uses: [3, 4]
 without:
@@ -36,7 +36,8 @@ without:
   C:
     instead: the domain may have gaps
     stands: [1]
-    why: Line 2 falls. The place where $S$ ends may be missing.
+    why: Line 2 falls. The place where $S$ ends may be missing. And if it is there, line 4 may still fall, since there may be
+      no points just to the right of it.
     still: Line 1 needs only the point $a$.
     example: Let the domain be the fractions from $1$ to $2$, let $f(x) = x^2$ and $c = 2$. The set $S$ contains $1$, but
       among the fractions it has no least upper bound. No fraction has the square $2$.

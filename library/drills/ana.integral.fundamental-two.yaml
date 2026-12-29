@@ -27,7 +27,7 @@ piles:
       belief: There is only one right function.}
     form: choice
     many: true
-    question: Which of these functions can be used to calculate $\int_1^2 \frac{dx}x$ as a difference of two values?
+    question: For which of these functions $H$ is $H(2) - H(1)$ the integral $\int_1^2 \frac{dx}x$?
     options:
     - $\ln x$
     - $\ln(5x)$
@@ -38,7 +38,8 @@ piles:
     - 1
     - 2
     explanation: The first three have the derivative $\tfrac1x$, for $\ln(5x) = \ln 5 + \ln x$. A constant cancels in the
-      difference. The last one is the *derivative* of $\tfrac1x$.
+      difference. The last one is the *derivative* of $\tfrac1x$. Its own derivative is $\tfrac2{x^3}$, and its
+      difference is $1 - \tfrac14 = \tfrac34$. That is too much, for $\ln 2$ is less than $0.7$.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo1/Reciprocals.lean
@@ -109,17 +110,17 @@ piles:
     marks: {purpose: follow-the-proof, capability: select, about: [ana.integral.fundamental-two], needs: [], world: R, load: 2,
       belief: Without continuity the integral does not exist.}
     form: choice
-    question: A derivative $F'$ is integrable, but it is not continuous. Which part of the proof with the two roads breaks
-      down?
+    question: A derivative $F'$ is integrable, but it is not continuous. Which part of the proof with the two roads is no
+      longer guaranteed?
     options:
     - $G$ is not defined
     - $G$ is not continuous
     - the theorem about the slope of $G$ no longer gives $G'(x) = F'(x)$ at every point
     - a function with the slope $0$ everywhere need not be constant
     answer: 2
-    explanation: Where $F'$ jumps back and forth, $G(x) = \int_a^x F'$ still exists and is continuous. But
-      the theorem about its slope asks for continuity at this point, so this proof stops here. The other proof does not need
-      it, and shows afterwards that $G$ has the slope $F'(x)$ all the same.
+    explanation: Where $F'$ swings back and forth and is not continuous, $G(x) = \int_a^x F'$ still exists and is continuous. But
+      the theorem about its slope asks for continuity at this point, and promises nothing without it. If there are only
+      finitely many such points, one can cut there and go on. The other proof does not need any of this, and shows afterwards that $G$ has the slope $F'(x)$ all the same.
     lean:
       status: certified
       path: lean/Arche/Lessons/Astra/ClaimsAnaIntegralFundamentalTwo1/Roads.lean
@@ -135,8 +136,8 @@ piles:
     marks: {purpose: exceptions, capability: apply, about: [ana.integral.fundamental-two], needs: [], world: R, load: 2,
       belief: 'If a derivative is missing at one point, nothing can be said.'}
     form: yesno
-    question: A function $F$ is continuous from $0$ to $1$, and at every point except $\frac12$ it has the slope $0$. Must
-      $F(0) = F(1)$?
+    question: A function $F$ is continuous from $0$ to $1$, and at every point other than $\frac12$ it has the slope $0$. About
+      a slope at $\frac12$ nothing is known. Must $F(0) = F(1)$?
     answer: true
     explanation: On the way from $0$ to $\tfrac12$ the function is constant, and since it is continuous, $F(\tfrac12)$ has
       the same value. The same holds on the other side.

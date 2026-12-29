@@ -12,15 +12,15 @@ techniques:
     atom: tech.look-at-the-difference
     says: 'To show that two quantities are equal somewhere, subtract them. Then look for a place where the difference is at most $0$, and for one where it is at least $0$.'
   - name: Halve and keep the change of sign
-    says: 'When a solution is known to lie in an interval, look at the middle. One of the halves still has different signs at its ends, or a $0$. Ten steps make the interval about a thousand times shorter.'
+    says: 'Let $f$ be continuous on an interval, with $f(x) - c$ at most $0$ at one end and at least $0$ at the other. Look at the middle. One of the halves has this property too. Ten steps make the interval about a thousand times shorter.'
   - name: Ask for the last point
     atom: tech.choose-an-extremal-object
-    says: 'If something holds at the beginning and need not hold at the end, look at the least upper bound of the places where it holds. At this place it can be neither clearly true nor clearly false.'
+    says: 'Let $f$ be continuous on an interval from $a$ to $b$ with $f(a) \le c \le f(b)$. Look at the least upper bound of the places where $f(x) \le c$. At this place the value can be neither greater than $c$ nor smaller.'
 neighbours:
   stronger:
     items:
       - atom: top.trace.image
-        name: The image of a connected space is connected
+        name: The image of a connected space under a continuous map is connected
         says: 'Take any [connected](/atom/top.trace.connected) space in place of the interval. A continuous map cannot tear it. For real values this is our theorem, since [a connected set of real numbers has no gaps](/atom/top.connected.intervals).'
   weaker:
     items:
@@ -28,8 +28,8 @@ neighbours:
         name: Real polynomials of odd degree have a root
         says: 'Far to the left and far to the right such a polynomial has values with different signs.'
       - atom: ana.cont.fixed-point
-        name: A continuous map of an interval into itself leaves a point where it is
-        says: 'Look at $f(x) - x$. At the left end it is at least $0$, at the right end at most $0$.'
+        name: A continuous map of a closed bounded interval into itself leaves a point where it is
+        says: 'Let the interval contain a point. Look at $f(x) - x$. At the left end it is at least $0$, at the right end at most $0$. Both ends are needed: on the numbers between $0$ and $1$ without the ends, $\frac x2$ leaves no point where it is.'
   elsewhere:
     items:
       - atom: ana.deriv.darboux
@@ -51,8 +51,8 @@ neighbours:
   next:
     items:
       - atom: ana.cont.injective-monotone
-        name: Continuous and one to one means rising or falling
-        says: 'If the function rose first and fell later, some value would be taken twice.'
+        name: Continuous and one to one on an interval means rising or falling
+        says: 'The function rises everywhere, or it falls everywhere. If it rose first and fell later, some value would be taken twice.'
       - atom: ana.cont.universal-chord
         name: Horizontal chords
         says: 'On a walk that ends at the height where it began, some chord of half the length is level. This also holds for a third and a quarter of the length, but not for two thirds.'
@@ -62,12 +62,12 @@ neighbours:
 
 :::note
 ![two-days]
-*Both days in one picture.* Time runs to the right, height upward. The two lines must cross, however you rest and hurry.
+*Both days in one picture.* Time runs to the right, the way from the foot upward, measured along the path. The two lines must cross, however you rest and hurry.
 :::
 
 On Saturday you walk up a mountain. You start at eight and arrive at six. You rest where you like, and sometimes you go back a little to look for your hat. On Sunday you walk down on the same path, again from eight to six. Is there a place on the path where you are at the same time of the day on both days?
 
-There is one, and nobody can tell you where. Let $h(t)$ be the way from the foot to where you are at the time $t$ on Saturday, minus the way from the foot to where you are at the same time on Sunday. At eight $h$ is negative, for on Sunday you begin at the top. At six it is positive. You never jump from one place to another, so $h$ does not jump either. A number that is negative at first and positive in the end, and that never jumps, must be $0$ at some moment. At this moment you are at the same place on both days.
+There is one, and nobody can tell you where. Let $h(t)$ be the way from the foot to where you are at the time $t$ on Saturday, minus the way from the foot to where you are at the same time on Sunday. At eight $h$ is negative, for on Sunday you begin at the top. At six it is positive. You never jump from one place to another: your place depends *continuously* on the time, and so does $h$. A number that is negative at first and positive in the end, and that changes continuously, must be $0$ at some moment. At this moment you are at the same place on both days.
 
 That last step is the theorem. It sounds as if it said nothing. But it gives a solution where nobody has found one, and it is used in many places where there is no path and no clock.
 
@@ -109,9 +109,9 @@ In all three let $f(a) \le c \le f(b)$. If it is the other way round, replace $f
 *What each of them knows.* One knows where to look next. One knows which solution it has found. One knows neither, and does not even need numbers in the domain.
 :::
 
-All three rest on the same two things. One is that $f$ does not jump. The other is that the line has no gaps. It comes in three forms: intervals that lie inside each other have a common point, a bounded set that is not empty has a least upper bound, an interval is connected. If we allowed only fractions as points of the interval, all three forms would be false, and the theorem as well.
+All three rest on the same two things. One is that $f$ is continuous. The other is that the line has no gaps. It comes in three forms: closed bounded intervals that lie inside each other have a common point, a bounded set that is not empty has a least upper bound, an interval is connected. If we allowed only fractions as points of the interval, all three forms would be false, and the theorem as well.
 
-*Halving* is a method. It asks only whether $f(m) \le c$. After ten steps you know a solution to within a thousandth of the length of the interval. But if there are several solutions, it depends on the places of the middles which of them you reach.
+*Halving* is a method. It asks only whether $f(m) \le c$, and you must be able to answer this for each middle. After ten steps you know a solution to within a thousandth of the length of the interval. That is a bound for the error. It need not tell you the digits: if the solution is $\frac1{2000}$, every interval that you reach from the numbers between $0$ and $1$ still contains smaller and larger numbers, and you never learn whether to round up or down. But if there are several solutions, it depends on the places of the middles which of them you reach.
 
 *The last point* knows which solution it has. Every solution lies in $S$, so none is greater than $s$. This proof finds the *greatest* solution, and with the first point where $f(x) \ge c$ one finds the least. But it does not tell you how to come near it.
 
@@ -119,7 +119,7 @@ All three rest on the same two things. One is that $f$ does not jump. The other 
 
 | If one asks for … | halving | the last point | two open parts |
 | --- | --- | --- | --- |
-| three decimal places | gives them | gives no method | gives no method |
+| a solution with an error of at most $\frac1{1000}$ | gives one, if each $f(m)$ can be compared with $c$ | gives no method | gives no method |
 | the greatest solution | may find another one | finds it | says nothing about it |
 | a sphere, or any connected space, as the domain | has no middle to look at | has no last point | holds as it stands |
 | a domain with gaps, such as the fractions | the common point may be missing | the least upper bound may be missing | the domain is not connected |

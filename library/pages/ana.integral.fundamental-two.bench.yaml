@@ -5,18 +5,19 @@ conditions:
 - id: D
   says: $F$ has a derivative at every point strictly between $a$ and $b$
 - id: I
-  says: $F'$ is integrable
+  says: a function $f$ on the interval, both ends included, is integrable, and $f(x) = F'(x)$ at each point strictly
+    between $a$ and $b$ at which $F$ has a derivative
 lines:
 - says: Cut at $a = x_0 < \dots < x_n = b$. The changes on the pieces add up to $F(b) - F(a)$.
   uses: []
 - says: On each piece there is a point $\xi_i$ with $F(x_i) - F(x_{i-1}) = F'(\xi_i)(x_i - x_{i-1})$.
   uses: [C, D]
-- says: $F'(\xi_i)$ lies between the bounds of $F'$ on the piece. So $F(b) - F(a)$ lies between the lower and the upper
+- says: $F'(\xi_i) = f(\xi_i)$ lies between the bounds of $f$ on the piece. So $F(b) - F(a)$ lies between the lower and the upper
     sum, for every cutting.
   uses: [1, 2, I]
-- says: Only one number lies between all lower and all upper sums, and this is $\int_a^b F'(x)\,dx$.
+- says: Only one number lies between all lower and all upper sums, and this is $\int_a^b f(x)\,dx$.
   uses: [I]
-- says: So $\int_a^b F'(x)\,dx = F(b) - F(a)$.
+- says: So $\int_a^b f(x)\,dx = F(b) - F(a)$.
   uses: [3, 4]
 without:
   C:
@@ -24,20 +25,21 @@ without:
     stands: [1, 4]
     why: The second line falls. On the last piece $F$ may change by a jump, and no slope inside the piece shows it.
     still: The first line only adds and subtracts, and the fourth says what an integral is.
-    example: Let $F(x) = 0$ for $0 \le x < 1$, and $F(1) = 1$. The slope is $0$ at every point strictly between, so the
-      integral is $0$. But $F(1) - F(0) = 1$.
+    example: Let $F(x) = 0$ for $0 \le x < 1$, and $F(1) = 1$. The slope is $0$ at every point strictly between. So
+      take $f = 0$, and the integral is $0$. But $F(1) - F(0) = 1$.
   D:
     instead: $F$ may lack a derivative at some points between, even at infinitely many
     stands: [1, 4]
     why: The second line falls. The mean value theorem says nothing about a piece with a point at which there is no slope.
-    still: The first and the fourth line do not speak of the slope at single points. For the fourth put any bounded values
-      at the missing points for which there is an integral.
+    still: The first line does not speak of a slope, and the fourth speaks only of $f$.
     example: The devil’s staircase is continuous and climbs from $0$ to $1$. Outside a set of length $0$ it has the slope
-      $0$. Put $0$ for the slope at the missing points. The integral is $0$, and the change is $1$.
+      $0$. At the points of this set it has no slope at all, since each of them lies in intervals of length $3^{-n}$ on
+      which the staircase climbs by $2^{-n}$, so that $\left(\frac32\right)^n$ is the average slope there. So $f = 0$
+      agrees with every slope that there is. The integral is $0$, and the change is $1$.
   I:
-    instead: $F'$ may be any derivative
+    instead: $f$ need not be integrable
     stands: [1, 2]
-    why: The third line falls. $F'$ may have no bound on a piece, and then there is no upper or lower sum.
+    why: The third line falls. The slope may have no bound on a piece, and then $f$ has no upper or lower sum.
     still: The first two lines hold for each function with a derivative.
     example: Let $F(x) = x^2 \sin\frac1{x^2}$ for $x \ne 0$, and $F(0) = 0$. There is a derivative at every point from $0$
-      to $1$. But near $0$ it has no bound, so the integral does not exist, while $F(1) - F(0) = \sin 1$.
+      to $1$. But near $0$ it has no bound, so the integral does not exist, whatever $f(0)$ is, while $F(1) - F(0) = \sin 1$.

@@ -1,0 +1,31 @@
+# Two proofs that countably many open dense sets have a common point in every open set (web/lib/proofmap.ts).
+alt: >-
+  Two proofs of the same sentence, drawn as two stems on one ground. The sentence says that countably many open dense sets have a common point in every nonempty open set. Both begin with sets inside sets.
+  In a complete space the radii go to 0 and the centres converge. In a space with compact pieces, closed sets inside each other have a common point.
+caption: 'The ground is the same. The two proofs differ only in how the last point is found.'
+height: {wide: 560, narrow: 620}
+ground: {wide: 440, narrow: 480}
+rooms:
+  goal:
+    text: 'open dense sets $D_1, D_2, \dots$<br>have a common point<br>in every open set'
+    wide: [50, 56, 46, 100]
+    narrow: [50, 58, 82, 104]
+    tone: goal
+  complete:
+    text: '**A complete distance**<br>the radii go to $0$,<br>the centres converge'
+    wide: [25, 260, 38, 116]
+    narrow: [26, 270, 47, 136]
+  compact:
+    text: '**Compact pieces**<br>closed sets in a compact one,<br>each in the one before'
+    wide: [75, 260, 40, 116]
+    narrow: [75, 270, 47, 150]
+  ground:
+    text: 'in every open set there is a smaller one<br>whose closure lies in it and in $D_n$'
+    wide: [50, 506, 60, 84]
+    narrow: [50, 556, 84, 104]
+    tone: ground
+struts:
+  - [complete, goal, 14, -40]
+  - [compact, goal, 14, 40]
+  - [ground, complete, 14, -40]
+  - [ground, compact, 14, 40]

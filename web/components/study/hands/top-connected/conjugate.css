@@ -1,0 +1,33 @@
+.globe .ball {
+  fill: var(--air-2);
+  stroke: var(--ink-5);
+}
+.globe :is(.thin, .way, .shaft) {
+  fill: none;
+}
+.globe .thin {
+  stroke: var(--ink-5);
+}
+.globe .way {
+  stroke: var(--other);
+  stroke-width: 1.6;
+}
+.globe :is(.thin--back, .way--back) {
+  stroke-dasharray: 3 5;
+  opacity: 0.6;
+}
+.globe .shaft {
+  stroke-width: 2.4;
+}
+.globe .shaft.of-n {
+  stroke: var(--canopy);
+}
+.globe .shaft.of-c {
+  stroke: var(--other);
+}
+.globe .pole.of-n {
+  fill: var(--canopy);
+}
+.globe .pole.of-c {
+  fill: var(--other);
+}

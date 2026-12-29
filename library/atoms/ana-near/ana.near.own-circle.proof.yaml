@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-near
 status: draft
 title: A hexagon inside and a parallelogram outside
-gist: Every unit circle carries six points with neighbours at distance one, and it fits into a parallelogram whose sides
-  have length two.
+gist: Every unit circle carries six points with neighbours at distance one, and it fits into a parallelogram whose
+  sides have length two.
 body: |-
   *The idea*
 
@@ -55,12 +55,12 @@ parts:
 steps:
 - id: s1
   title: A polygon inside is not longer
-  output: If $Q$ and $R$ are convex polygons with inner points and $R\subseteq Q$, the sum of the sides of $R$ is at
-    most that of $Q$.
+  output: If $Q$ and $R$ are convex polygons with inner points and $R\subseteq Q$, the sum of the sides of $R$ is
+    at most that of $Q$.
 - id: s2
   title: The hull of the points
-  output: If $p_1,\ldots,p_n$ is a list as in the definition of $\ell$, and $0$ is an inner point of the convex hull
-    $R$ of these points, then the length of the closed polygon is the sum of the sides of $R$.
+  output: If $p_1,\ldots,p_n$ is a list as in the definition of $\ell$, and $0$ is an inner point of the convex
+    hull $R$ of these points, then the length of the closed polygon is the sum of the sides of $R$.
 - id: s3
   title: A polygon around the ball
   output: If $B$ lies in a convex polygon $Q$, then $\ell$ is at most the sum of the sides of $Q$.
@@ -103,3 +103,9 @@ hypotheses:
   - s5
   - s6
   - s7
+lean:
+  path: lean/Arche/Lessons/Astra/AnaNearOSmallGapsAnalysis1/Circle.lean
+  declaration: Arche.Lessons.Astra.AnaNearOSmallGapsAnalysis1.Circle.certificate
+  scope: For every real norm on the coordinate plane, proves the least upper bound is between 6 and 8, equals each
+    polygonal ball’s perimeter, is 8 for parallelograms and 6 for the stated hexagons, is twice pi for Euclidean
+    length, and has half between 3 and 4.

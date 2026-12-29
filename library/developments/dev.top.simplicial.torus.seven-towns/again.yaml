@@ -1,0 +1,33 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'The rule of the roads'
+  ask: 'Seven towns, and each has a road to each other one. Why does this fit on a tyre, with a rule that one can say in a sentence?'
+  say: 'From town $i$ the roads go to $i + 1$, $i + 2$ and $i + 3$ modulo $7$, and the fields are $\lbrace i, i + 1, i + 3 \rbrace$
+    and $\lbrace i, i + 2, i + 3 \rbrace$. The six differences $\pm 1, \pm 2, \pm 3$ are all different, so each pair has exactly one
+    road, and two fields lie at each road. Unrolled, it is the plane cut into triangles, with a number at each corner.'
+- part: 'When are two round trips the same?'
+  ask: 'What do we agree not to count as a difference between two round trips, and which group arises?'
+  say: 'Pushing a trip over a field changes it by the border of this field, and we do not count that. So two trips are the same if their
+    difference is a combination of borders of fields. The classes are the group $H_1$, cycles modulo borders.'
+- part: 'Count your steps'
+  ask: 'How can one see from a round trip on this tyre that it is not a combination of borders of fields? And why does the same test
+    also prove that a trip is one?'
+  say: 'Add up the steps on the unrolled map. Around each field the sum is $(0, 0)$, so a combination of borders has the sum $(0, 0)$
+    too. Conversely, neighbouring steps may be exchanged, since between the two ways lie two fields. So one can sort the steps until
+    they cancel, and only the total counts.'
+- part: 'Three kinds of round trips'
+  ask: 'Twenty-one trips through three towns go around no single field. Why are only two of them independent, and not three or twenty-one?'
+  say: 'Up to the direction they have one of three sums of steps, $(2, -1)$, $(1, 3)$ and $(3, 2)$, and the third is the sum of the
+    first two. Up to borders, only the sum counts.'
+- part: 'Cut out a field'
+  ask: 'You cut one field out of the tyre and leave its roads. Why is there no new way around? What has changed?'
+  say: 'With the right signs the borders of all $14$ fields have the sum $0$. So the rim of the hole is also the border of the other
+    thirteen fields together, up to a sign. What has changed is one dimension higher: the whole surface was a cycle, and now it has
+    a rim. So $H_2$ was $\mathbb{Z}$ and is now $0$.'
+- part: 'Without a map'
+  ask: 'How do you find $H_1$ of a net that nobody can unroll for you?'
+  say: 'Take the edges as unknowns and let each triangle say that its border counts as zero. Each such equation may allow one to eliminate
+    an edge. Among the combinations that are left, take those that are cycles. For a finite net this always comes to an end.'
+- part: 'What the group does not say'
+  ask: 'Two nets have different homology groups, or they have the same ones. What does each case prove?'
+  say: 'Different groups prove that the shapes are different, although the reason comes only in a later reading. Equal groups prove
+    nothing: two separate rings have the same groups as two rings that touch, with a single point beside them.'

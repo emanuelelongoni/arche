@@ -1,0 +1,35 @@
+# The two proofs of Sperner's lemma. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal: the number of small triangles with all labels is odd. The ground: on a side of the large triangle there are only the labels
+  of its two ends, so there the claim is known already. Left stem, cut and push: every side comes back as itself, and so does the triangle. Right stem, through
+  the doors: from outside an odd number of doors leads in, and every door inside joins two rooms.
+caption: 'Both proofs begin at the sides, where the claim is known already, and carry it inside. On the left the whole triangle comes back at once, and one learns more: counted with signs, there is exactly one. On the right one walks from room to room, and so finds one.'
+height: {wide: 556, narrow: 616}
+ground: {wide: 418, narrow: 474}
+rooms:
+  goal:
+    text: 'The number of small triangles<br>with all labels is odd'
+    wide: [50, 50, 50, 82]
+    narrow: [50, 50, 84, 82]
+    tone: goal
+  push:
+    text: 'What keeps<br>the sides keeps<br>the triangle:<br>$\lambda S(s) = s$'
+    wide: [24, 240, 40, 112]
+    narrow: [23, 250, 42, 140]
+  doors:
+    text: 'Each inner door<br>joins two rooms.<br>An odd number<br>leads in'
+    wide: [76, 240, 40, 112]
+    narrow: [77, 250, 42, 140]
+  sides:
+    text: 'On a side stand only the labels<br>of its two ends. So there the<br>claim is known already.'
+    wide: [50, 482, 56, 112]
+    narrow: [50, 542, 84, 112]
+    tone: ground
+struts:
+  - [push, goal, 14, -20]
+  - [doors, goal, 14, 20]
+  - [sides, push, 14, -20]
+  - [sides, doors, 14, 20]
+routes:
+  - {text: cut and push, wide: [18, 136], narrow: [15, 142]}
+  - {text: through the doors, wide: [82, 136], narrow: [83, 142]}

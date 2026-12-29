@@ -1,0 +1,29 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Wait until it stops'
+  ask: 'Why does one not find the fixed point of a continuous map of a disc by repeating the map?'
+  say: 'Repeating need not come to rest. At a quarter turn every point except the centre runs around in a circle of four. If the map
+    brings any two points closer by a fixed factor, repeating works. For all other maps one needs another idea.'
+- part: 'Label the points by what does not grow'
+  ask: 'What does the label of a point of the triangle say about the map $f$? Why does each point have one?'
+  say: 'The label is a number $i$ with $x_i > 0$ and $f(x)_i \le x_i$: this coordinate does not grow. If all positive coordinates of
+    $x$ grew, the coordinates of $f(x)$ would have a sum larger than $1$. A point for which no coordinate grows is a fixed point, since
+    both sums are $1$.'
+- part: 'One room with all labels'
+  ask: 'The labels inside are arbitrary, and only the sides have a rule. Why must there still be a small triangle with all three labels?'
+  say: 'Read each label as the order to go to this corner. Cutting and then going is a chain map that keeps the corners and sends each
+    side to a multiple of itself. So it is the identity. Hence the small triangles with all labels cover the large one, counted with
+    signs, exactly once. Their number is odd.'
+- part: 'In the limit nothing moves'
+  ask: 'How do small triangles with all three labels lead to a fixed point? Where are continuity and the border of the triangle needed?'
+  say: 'Finer and finer nets give three points with three labels, closer and closer together. A subsequence converges to one point $p$,
+    and it lies in the triangle because the triangle contains its border. By continuity no coordinate grows at $p$. As the sums are
+    equal, $f(p) = p$.'
+- part: 'Nobody can pull a drum onto its rim'
+  ask: 'Suppose that the ball could be mapped continuously onto its border, with every point of the border kept. How do you get a contradiction?'
+  say: 'Apply this map, and then go to the opposite point. This is a continuous map of the ball to itself. A fixed point of it would
+    lie on the border and be its own opposite. So there is none, against the fixed point theorem.'
+- part: 'And on the tyre?'
+  ask: 'A tyre can be turned a little, and no point stays. Where does the proof for the triangle stop? Is the hole to blame?'
+  say: 'There are no coordinates with the sum $1$ on the whole tyre, so there are no labels. The hole alone does not decide. A sphere
+    has no hole for a round trip, and yet the map to the opposite point has no fixed point. What counts is what the map does with the
+    holes, in all dimensions.'

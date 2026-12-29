@@ -8,6 +8,7 @@ belongs: >-
 readings:
   - id: why-has-boundary-no-boundary
     question: Why has a boundary no boundary?
+    exists: dev.top.simplicial.boundary.no-rim
     role: spine
     answer: >-
       Because each corner of the border is met twice, once arriving and once leaving. If the border of a piece is written as a sum of its faces with signs, the signs can be chosen so that everything met twice cancels, and up to one choice for all there is only one way to do this. The other direction is not always true. In a cone everything without a border is a border. In the empty shell of a simplex one thing is not, and that is a hole.
@@ -35,6 +36,7 @@ readings:
 
   - id: which-loops-go-round-a-hole
     question: Which round trips go around a hole?
+    exists: dev.top.simplicial.torus.seven-towns
     role: spine
     answer: >-
       Those that cannot be written as a sum of borders of triangles. On a net the question is finite, because it asks which combinations of edges are combinations of borders. On the torus with seven corners one can read off the answer. Unroll the net into the plane and write down how far a round trip has moved in the plane. It is a border exactly if it has not moved at all. The possible displacements form a lattice, so there are two independent directions.
@@ -67,6 +69,7 @@ readings:
 
   - id: how-holes-computed-from-two
     question: Can one count the holes of a whole from two halves?
+    exists: dev.top.simplicial.mayer-vietoris.two-tubes
     role: spine
     answer: >-
       Yes, if one knows also what the halves have in common and how it lies in each of them. A cycle of the whole is cut into two parts. The two cuts have the same border, and it lies in the common part. This border is a class one dimension lower, and it is zero exactly if the cycle is a sum of a cycle of one half and one of the other. This gives a long exact sequence. The groups of the halves alone are not enough. A torus and a Klein bottle can be cut into the same halves.
@@ -100,6 +103,7 @@ readings:
 
   - id: does-finer-net-find-more
     question: Does a finer net catch more holes?
+    exists: dev.top.cohomology.subdivision.finer-net
     role: spine
     answer: >-
       No. Cutting every triangle into six gives a map from the old chains to the new ones, and pushing every new corner to an old corner nearby gives a map back. One way round they give the identity. The other way round they do not, but the difference can be filled, simplex after simplex, because each piece in which one works has no holes. Two maps whose difference can be filled in this way agree on classes.
@@ -124,6 +128,7 @@ readings:
 
   - id: what-follows-from-bare-fact
     question: Must some point stay where it is?
+    exists: dev.top.simplicial.brouwer.crumpled-sheet
     role: spine
     answer: >-
       In a ball yes, on a tyre no. Colour each corner of a fine net on a triangle by a direction in which it does not move away. The colours give a map of the net to the triangle that keeps every side in place, so it covers the triangle once, counted with signs. So somewhere all colours meet, however fine the net is, and where they meet in the limit nothing moves. All that is used is that the shell of a simplex is not the border of something in the shell.
@@ -157,6 +162,7 @@ readings:
 
   - id: why-count-ignores-triangles
     question: Do the holes belong to the space or to its triangles?
+    exists: dev.top.singular.simplicial.no-corners
     role: spine
     answer: >-
       To the space. Allow all continuous triangles in a space, of any shape and as many as there are. This needs no net, so what comes out belongs to the space. It looks impossible to compute, but a deformation of maps changes no class, and small triangles are enough. So for a space made of finitely many simplices the huge complex gives the same groups as the small one. Then two nets on one space agree, although they need not have a common refinement that one can draw.

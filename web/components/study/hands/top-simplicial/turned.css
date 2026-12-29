@@ -1,0 +1,43 @@
+.star .piece {
+  fill: var(--air-2);
+  stroke: var(--moss);
+  stroke-width: 1;
+}
+.star [role="button"] {
+  cursor: pointer;
+}
+.star [role="button"]:hover .piece {
+  fill: var(--moss-soft);
+}
+.star [role="button"]:focus {
+  outline: none;
+}
+.star [role="button"]:focus-visible .piece {
+  stroke: var(--canopy);
+  stroke-width: 3;
+}
+.star .turn {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.star .turnhead {
+  fill: var(--canopy);
+}
+.star .twice {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 5;
+}
+.star .twicehead {
+  fill: var(--other);
+}
+.star text {
+  paint-order: stroke;
+  stroke: var(--air-2);
+  stroke-width: 4;
+  font-size: 22px;
+  font-style: italic;
+  fill: var(--ink);
+  pointer-events: none;
+}

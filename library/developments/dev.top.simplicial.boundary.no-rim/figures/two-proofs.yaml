@@ -1,0 +1,35 @@
+# The two proofs that a border has no border. Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal: a border has no border. The ground: the border leaves out one corner after the other, with signs in turn. Left stem, corner
+  by corner: every simplex is a cone over a smaller one, and the law goes from the base to the cone. Right stem, at one glance: two corners are left out in two
+  orders, and the two signs are opposite.
+caption: 'Both proofs use only which corners are left out, and with which sign. On the left the law climbs from one dimension to the next, and one sees where the signs come from. On the right the signs are given, and one sees all dimensions at once.'
+height: {wide: 556, narrow: 616}
+ground: {wide: 418, narrow: 474}
+rooms:
+  goal:
+    text: 'A border has no border:<br>$\partial \partial c = 0$'
+    wide: [50, 50, 50, 82]
+    narrow: [50, 50, 84, 82]
+    tone: goal
+  cone:
+    text: 'If the base obeys<br>the law, then so<br>does the cone'
+    wide: [24, 240, 40, 112]
+    narrow: [23, 250, 42, 140]
+  pairs:
+    text: 'Two corners go in<br>two orders, with<br>opposite signs'
+    wide: [76, 240, 40, 112]
+    narrow: [77, 250, 42, 140]
+  border:
+    text: 'The border: leave out one corner<br>after the other, and let<br>the signs alternate'
+    wide: [50, 482, 56, 112]
+    narrow: [50, 542, 84, 112]
+    tone: ground
+struts:
+  - [cone, goal, 14, -20]
+  - [pairs, goal, 14, 20]
+  - [border, cone, 14, -20]
+  - [border, pairs, 14, 20]
+routes:
+  - {text: corner by corner, wide: [18, 136], narrow: [16, 142]}
+  - {text: at one glance, wide: [82, 136], narrow: [85, 142]}

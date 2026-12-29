@@ -27,11 +27,38 @@ export function area(f: Ramp, g: Ramp): number {
   }
   return sum / 60;
 }
-/** The largest gap (the least upper bound, if there is a jump). */
-export function gap(f: Ramp, g: Ramp): number {
-  const e = 1e-7;
-  return Math.max(...[f.s, f.t, g.s, g.t].flatMap((x) => [x - e, x, x + e].map((y) => Math.abs(light(f, y) - light(g, y)))));
+export interface Peak {
+  /** The least upper bound of the gaps. */
+  v: number;
+  /** The moment where the gap is `v`, or just before which it comes as close to `v` as one likes. */
+  at: number;
+  /** The two heights there. */
+  heights: [number, number];
+  reached: boolean;
 }
-/** What the area and the largest gap tend to, from a ramp to later and later evenings. */
+/** The height just before the moment `x`. Only a switch jumps, and it is bright at the moment of the jump. */
+const before = (r: Ramp, x: number) => (r.s === r.t && x === r.t ? 0 : light(r, x));
+/**
+ * Where two ramps are farthest apart. Between neighbouring corners the gap is the absolute value of a linear function, so its least
+ * upper bound is the value at a corner or the limit from the left there. The second need not be reached.
+ */
+export function peak(f: Ramp, g: Ramp): Peak {
+  let best: Peak = { v: -1, at: 0, heights: [0, 0], reached: true };
+  for (const at of [f.s, f.t, g.s, g.t])
+    for (const [height, reached] of [[light, true], [before, false]] as const) {
+      const heights: [number, number] = [height(f, at), height(g, at)];
+      const v = Math.abs(heights[0] - heights[1]);
+      if (v > best.v || (v === best.v && reached && !best.reached)) best = { v, at, heights, reached };
+    }
+  return best;
+}
+/** The largest gap, or the least upper bound of the gaps if none is the largest. */
+export const gap = (f: Ramp, g: Ramp) => peak(f, g).v;
+/**
+ * What the area and the largest gap tend to, from a ramp to later and later evenings. For s < t this is the claim m11 of the reading.
+ * For a switch at the moment a: the evenings tend to SWITCH for the area, so the areas tend to |a| minutes. If a <= 0, the switch is
+ * bright at a and every evening is dark there, so the gap is 1. If a > 0, the late evenings are bright before a and the switch is not
+ * yet, so the gap is 1 again.
+ */
 export const lastArea = (f: Ramp) => area(f, SWITCH);
 export const lastGap = (f: Ramp) => (f.s === f.t ? 1 : Math.max(light(f, 0), 1 - light(f, 0)));

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { LEAVES, compare, fate, go, halving, inside, walk, type Ball } from "../../components/study/hands/ana-near/halving.ts";
 import { RULES, all } from "../../components/study/hands/ana-near/lamps.ts";
-import { area, evening, gap, lastArea, lastGap, light, type Ramp } from "../../components/study/hands/ana-near/ramps.ts";
+import { area, evening, gap, lastArea, lastGap, light, peak, type Ramp } from "../../components/study/hands/ana-near/ramps.ts";
 import { between, dent, fraction, hull, ownPi, reached, size, tips, type Star, type Vec } from "../../components/study/hands/ana-near/shape.ts";
 
 const upTo = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
@@ -54,6 +54,22 @@ near(gap(r, evening(n)), gaps.reduce((a, b) => Math.max(a, b), 0), 2e-3);
     assert.ok(lastGap(r) >= 0.5);
     assert.equal(lastArea(r) < 1e-12, r.s === 0 && r.t === 0);
   }
+});
+
+test("evenings: the largest gap is exact, and it is said whether it is reached", () => {
+  // A switch one minute after eight and evening 39: just before the jump the gap tends to 2/3, and there it is 1/3.
+  const p = peak({ s: 1, t: 1 }, evening(39));
+  near(p.v, 2 / 3, 1e-12);
+  assert.ok(!p.reached && p.at === 1);
+  // The quick hand and evening 99: the largest gap is 2/5, at 0.6 minutes.
+  const q = peak({ s: 0, t: 1 }, evening(99));
+  near(q.v, 2 / 5, 1e-12);
+  near(q.at, 0.6, 1e-12);
+  for (const a of upTo(-28, 28))
+    for (const n of upTo(1, 99)) {
+      const h = light(evening(n), a);
+      near(gap({ s: a, t: a }, evening(n)), Math.max(h, 1 - h), 1e-12);
+    }
 });
 
 test("lamps: the horizon gets a value exactly if the rule has a limit, and walks tend to what they wish for", () => {

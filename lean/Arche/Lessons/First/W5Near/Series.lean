@@ -88,7 +88,7 @@ theorem complete (h : ∀ v : ℕ → V, ConvergesAbsolutely v → ∃ s, Conver
     CompleteSpace V := by
   refine Metric.complete_of_cauchySeq_tendsto fun x hx => ?_
   obtain ⟨φ, hφ, hshort⟩ := fast hx
-  -- the lengths of the steps are at most the powers of one half
+  -- after the first member, the lengths of the steps are at most the powers of one half
   have hle : ∀ k, ‖steps (x ∘ φ) (k + 1)‖ ≤ (1 / 2 : ℝ) ^ k := fun k =>
     hshort k _ (hφ.monotone (Nat.le_succ k)) _ le_rfl
   have habs : ConvergesAbsolutely (steps (x ∘ φ)) := by
@@ -97,7 +97,7 @@ theorem complete (h : ∀ v : ℕ → V, ConvergesAbsolutely v → ∃ s, Conver
         (summable_geometric_of_lt_one (by norm_num) (by norm_num))
     exact ⟨_, ((summable_nat_add_iff 1).1 h1).hasSum.tendsto_sum_nat⟩
   obtain ⟨p, hp⟩ := h _ habs
-  -- the partial sums are a subsequence of `x`
+  -- the partial sums with at least one term are a subsequence of `x`
   have hsub : Tendsto (x ∘ φ) atTop (𝓝 p) := by
     have := hp.comp (tendsto_add_atTop_nat 1)
     refine this.congr fun k => ?_

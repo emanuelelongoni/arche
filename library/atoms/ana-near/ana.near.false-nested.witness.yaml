@@ -15,7 +15,7 @@ body: |-
 
   *What is true*
 
-  In $\mathbb R^m$ the claim holds, because bounded sequences there have convergent subsequences. In general it holds if the diameters tend to $0$, by [[ana.near.nested]].
+  In $\mathbb R^m$ the claim holds. Choose $x_n\in A_n$. All these points lie in the bounded set $A_1$, so a subsequence converges to some $p$. For each $N$ its terms lie in the closed set $A_N$ from some index on, so $p\in A_N$. In general it holds if the diameters tend to $0$, by [[ana.near.nested]].
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -37,7 +37,7 @@ parts:
 lean:
   path: lean/Arche/Lessons/First/W5Near/Nested.lean
   declaration: Arche.Lessons.First.W5Near.Nested.false_nested
-  scope: The negation of the claim for all complete metric spaces, with the points 1, 2, 3, ... at mutual distance
-    1 and the sets {n, n+1, ...}. Also that these sets have the diameter 1, that the chosen points are not a Cauchy
+  scope: That the claim does not hold for all complete metric spaces, by one such space, the points 1, 2, 3, ... at mutual distance
+    1, with the sets {n, n+1, ...}. Also that these sets have the diameter 1, that the chosen points are not a Cauchy
     sequence, and that the claim holds in R^m by convergent subsequences. The last remark, on diameters that tend
     to 0, is Arche.Lessons.First.W5Near.Nested.nested.

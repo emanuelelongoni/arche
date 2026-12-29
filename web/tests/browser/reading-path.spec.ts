@@ -169,3 +169,41 @@ test("marks on the text reach the signed-in homepage and What next on a second d
   await b.goto("/next");
   await expect(b.locator("[data-journey] h2 a")).toHaveAttribute("href", second!);
 });
+
+test("opening and closing a tree stage by keyboard keeps the next reading within reach", async ({ page }) => {
+  await page.goto("/way");
+  await page.locator('[data-go="subject-groups"]').click();
+  const first = await read(page).getAttribute("href");
+  const stage = page.locator(".stage.now");
+  await stage.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".about")).toBeFocused();
+  await expect(page.locator(".about .reads a").first()).toHaveAttribute("href", first!);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Close stage" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(stage).toBeFocused();
+  await expect(read(page)).toHaveAttribute("href", first!);
+});
+
+test("a shared plan skips a resting subject and keeps the previous item after marking complete", async ({ page }) => {
+  await page.goto("/way#subjects");
+  for (const id of ["groups", "linear", "analysis"]) await page.locator(`[data-pick="subject-${id}"]`).click();
+  await page.locator("[data-together]").click();
+  await page.locator('[data-rest="subject-linear"]').click();
+  const first = await read(page).getAttribute("href");
+  await read(page).click();
+  await end(page);
+  await expect(previous(page)).toHaveCount(0);
+  const mark = complete(page);
+  await mark.click();
+  await expect(mark).toHaveAttribute("aria-pressed", "true");
+  const second = await next(page).getAttribute("href");
+  await next(page).click();
+  await expect(page).toHaveURL(second!);
+  await expect(previous(page)).toHaveAttribute("href", first!);
+  await page.goto("/next");
+  const card = page.locator("[data-journey]");
+  await expect(card.locator("h2 a")).toHaveAttribute("href", second!);
+  await expect(card.locator("li").nth(1)).toContainText("Resting");
+});

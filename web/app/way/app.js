@@ -686,11 +686,17 @@ export function mountWay(root) {
     pane.classList.add("tree-pane");
     const at = chosen ?? fallback;
     if (o.stages[at]) {
-      if (innerWidth < 860) pane.insertAdjacentHTML("beforebegin", stage(o, at));
+      const panel = stage(o, at);
+      if (innerWidth < 860) pane.insertAdjacentHTML("beforebegin", panel);
       else {
         const card = $("aside .next");
-        card.insertAdjacentHTML("afterend", stage(o, at));
+        card.insertAdjacentHTML("afterend", panel);
         if (chosen !== null && !$(".preview")) card.hidden = true;
+      }
+      if (chosen !== null) {
+        const about = $(".about");
+        about.tabIndex = -1;
+        about.insertAdjacentHTML("afterbegin", `<button type="button" class="link close-stage" data-close-stage>Close stage</button>`);
       }
     }
     const node = pane.querySelector('.stage[aria-pressed="true"]') ?? pane.querySelector(".stage.now");
@@ -1019,11 +1025,29 @@ export function mountWay(root) {
   }
   /** Draws the same page again where it stands. */
   const again = () => {
-    const y = scrollY;
+    const y = scrollY, field = $("#q");
+    const typing = field && field === root.getRootNode().activeElement;
     go();
+    const next = $("#q");
+    if (field && next) {
+      next.value = field.value;
+      next.dispatchEvent(new Event("input"));
+      if (typing) {
+        next.focus({ preventScroll: true });
+        next.setSelectionRange(field.selectionStart, field.selectionEnd);
+      }
+    }
     scrollTo(0, y);
   };
   listen("hashchange", go);
+  // A page restored from the browser's back/forward cache may predate a
+  // completion on the very text we just came back from.
+  listen("pageshow", (e) => {
+    if (e.persisted) {
+      restore();
+      again();
+    }
+  });
   let was = innerWidth;
   listen("resize", () => {
     if (Math.abs(innerWidth - was) > 30) {
@@ -1055,10 +1079,17 @@ export function mountWay(root) {
     const b = e.target.closest("button");
     if (!b) return;
     const d = b.dataset;
+    if (d.closeStage !== undefined) {
+      const was = chosen;
+      chosen = null;
+      again();
+      $(`button[data-k="${was}"]`)?.focus();
+    }
     if (d.k !== undefined) {
       chosen = chosen === +d.k ? null : +d.k;
       again();
-      $(`button[data-k="${d.k}"]`)?.focus({ preventScroll: true });
+      const focus = chosen !== null && $(".tree-pane") && e.detail === 0 ? $(".about") : $(`button[data-k="${d.k}"]`);
+      focus?.focus({ preventScroll: true });
       if (innerWidth < 860 && $(".tree-pane")) $(".view .shape")?.scrollIntoView({ block: "start" });
     }
     if (d.jump) {

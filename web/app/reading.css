@@ -789,6 +789,23 @@
   }
 }
 
+/* A narrow proof map is drawn at 344px. Give it the margins on small
+   phones and scale the diagram and all its labels together on the smallest. */
+@media (max-width: 384px) {
+  .page .proofs {
+    margin-inline: -15px;
+    overflow-x: auto;
+  }
+  .proofs figcaption {
+    margin-inline: 15px;
+  }
+}
+@media (max-width: 355px) {
+  .proofs__in--narrow {
+    zoom: 0.9;
+  }
+}
+
 /* A table to fill in, on a phone: the row's words over its fields, and nothing to scroll. */
 @media (max-width: 720px) {
   .check .md-body__table-wrap :is(table, thead, tbody) {

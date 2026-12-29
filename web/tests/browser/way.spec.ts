@@ -64,6 +64,10 @@ test("the landscape, reference and paths lead to real pages", async ({ page }) =
   await expect(page.locator("#q")).toBeFocused();
   await page.locator("#q").fill("Sylow");
   await expect(page.locator("#hits .hit").first()).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator("#q")).toHaveValue("Sylow");
+  await expect(page.locator("#q")).toBeFocused();
+  await expect(page.locator("#hits .hit").first()).toBeVisible();
   await page.getByRole("link", { name: "Archē, to the start" }).click();
   await page.getByRole("link", { name: "Find anything" }).click();
   await expect(page.locator("#q")).toBeFocused();
@@ -136,8 +140,11 @@ test("long combined journeys and phone journeys default to the tree and can swit
   await page.locator('[data-shape="tree"]').click();
   await page.locator(".tree .stage.now").first().click();
   await expect(page.locator(".view .about .reads")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Read the inquiry" })).toHaveAttribute("href", /^\/inquiry\//);
   await expect(page.locator(".tree .lit").first().or(page.locator('.tree .stage[aria-pressed="true"]')).first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.getByRole("button", { name: "Close stage" }).click();
+  await expect(page.locator(".view .about")).toHaveCount(0);
   for (const id of ["rings", "groups"]) await page.locator('[data-drop="subject-' + id + '"]').click();
   await page.locator('[data-shape="list"]').click();
   await expect(page.locator(".rails")).toBeVisible();

@@ -1,0 +1,92 @@
+.ask__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 10px;
+}
+.ask__row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 8px;
+  border: 1.4px solid var(--sage);
+  border-radius: 12px;
+}
+.ask__row > svg {
+  grid-column: 1 / -1;
+}
+.ask__row > span {
+  text-align: center;
+  border-radius: 8px;
+  padding: 2px 0;
+  opacity: 0.45;
+}
+.ask__row > span[data-on] {
+  opacity: 1;
+  background: var(--canopy);
+  color: var(--air);
+}
+.ask__a {
+  fill: var(--canopy);
+}
+.ask__b {
+  fill: var(--other);
+}
+.ask__c {
+  fill: var(--air);
+  stroke: var(--canopy);
+  stroke-width: 2;
+}
+.ask__stair {
+  fill: var(--canopy);
+  stroke: var(--air);
+  stroke-width: 1.5;
+}
+.ask__table {
+  border-collapse: separate;
+  border-spacing: 0 6px;
+}
+.ask__table td {
+  padding: 2px 10px;
+}
+.ask__table tr[data-on] td {
+  border-block: 1.6px solid var(--other);
+}
+.ask__no {
+  font-size: 13px;
+  fill: var(--canopy);
+}
+.ask__sums,
+.ask__all {
+  margin-bottom: 14px;
+}
+.ask__sums {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 4px;
+}
+.ask__sums > span {
+  text-align: center;
+  padding: 2px 4px 4px;
+  border: 1.4px solid var(--sage);
+  border-radius: 8px;
+}
+.ask__sums > span[data-on] {
+  border-color: var(--other);
+}
+.ask__sums small {
+  display: block;
+}
+.ask__all {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  gap: 4px;
+}
+.ask__all > span {
+  text-align: center;
+  border-radius: 8px;
+  padding: 2px 0;
+}
+.ask__all > span[data-on] {
+  background: var(--canopy);
+  color: var(--air);
+}

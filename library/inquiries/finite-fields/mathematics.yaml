@@ -1,4 +1,4 @@
-# What the text states in its own words and no atom was found to hold, with its certificates.
+# What the text states in its own words and no atom was found to hold in full, with its certificates.
 - id: four-signs
   place: 'Try four'
   claim: 'Every field with four elements $0, 1, a, b$ satisfies $1 + 1 = a + a = b + b = 0$, $1 + a = b$, $1 + b = a$, $a + b = 1$, $a^2 = b$, $b^2 = a$, $ab = 1$.'
@@ -19,10 +19,6 @@
   place: 'Try twowalkers'
   claim: 'Let $g$ and $h$ be generators of the multiplicative group of a field with $q > 3$ elements, and $D$ the set of $(i, j)$ with $1 \le i, j \le q - 2$ and $g^i + h^j = 1$. Then $D$ contains exactly one pair for each $i$ and exactly one for each $j$, and for integers $(a, b) \ne (0, 0)$ the sets $D$ and $D + (a, b)$ have at most one pair in common.'
   lean: {status: open, scope: To be written.}
-- id: rings
-  place: 'Try rings'
-  claim: 'Let $x$ lie in a finite field of characteristic $p$, and let $d \ge 1$ be minimal with $x^{p^d} = x$. Then $\prod_{i=0}^{d-1}(z - x^{p^i})$ has its coefficients in $\mathbb{F}_p$ and is irreducible over $\mathbb{F}_p$.'
-  lean: {status: open, scope: To be written.}
 - id: quaternions
   place: 'Try quaternions'
   claim: 'Over every finite field with an odd number of elements the quaternion algebra with $i^2 = j^2 = -1$ and $ij = -ji$ has two elements other than $0$ whose product is $0$.'
@@ -42,4 +38,24 @@
 - id: all-at-once
   place: 'Try allproduct'
   claim: 'In a field with $q$ elements the product of all elements other than $0$ is $-1$. For $k \ge 1$ the sum of the $k$th powers of all elements is $-1$ if $q - 1$ divides $k$, and $0$ otherwise.'
+  lean: {status: open, scope: To be written.}
+- id: golden
+  place: 'Try golden'
+  claim: 'Let $p$ be a prime other than $2$ and $5$, and let $F_n$ be the Fibonacci numbers with $F_0 = 0$, $F_1 = 1$. Then $(F_m, F_{m+1}) = (0, 1)$ modulo $p$ for $m = p - 1$ if $5$ is a square modulo $p$, and for $m = 2(p + 1)$ if it is not.'
+  lean: {status: open, scope: To be written.}
+- id: seats
+  place: 'Try seats'
+  claim: 'If $D$ is a set of $k \ge 2$ residues modulo $N$ such that each nonzero residue is the difference of exactly one ordered pair of elements of $D$, then $N = k^2 - k + 1$.'
+  lean: {status: open, scope: To be written.}
+- id: shifts
+  place: 'Try shifts'
+  claim: 'For such a set $D$, any two different residues lie together in exactly one translate $D + a$, and any two different translates have exactly one element in common.'
+  lean: {status: open, scope: To be written.}
+- id: every-map
+  place: 'Try everyfunction'
+  claim: 'Every map from a field with $q$ elements to itself is given by exactly one polynomial of degree at most $q - 1$.'
+  lean: {status: open, scope: To be written.}
+- id: rule-for-lamps
+  place: 'Try rule'
+  claim: 'Let $u_0 = u_1 = 0$, $u_2 = 1$ and $u_{k+3} = u_{k+1} + 2u_k$ modulo $3$. For $0 \le k \le 12$ we have $u_k = 0$ exactly for $k = 0, 1, 3, 9$, and each nonzero residue modulo $13$ is the difference of exactly one ordered pair of these four numbers.'
   lean: {status: open, scope: To be written.}

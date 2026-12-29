@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import * as X from "./math.js";
 const range = (n) => Array.from({ length: n }, (_, i) => i), same = (a, b, m) => assert.deepEqual(a, b, m);
 
-// all tables for four signs: exactly the two that differ by the names of a and b obey
+// all tables for four signs: exactly one way of filling them obeys
 {
   let good = [];
   const row = (n) => range(4 ** n).map((c) => range(n).map((i) => Math.floor(c / 4 ** i) % 4));
@@ -52,14 +52,15 @@ const perfect = (l, N) => X.distances(l, N).slice(1).every((n) => n === 1);
 same(X.singer(X.W[8]), [0, 1, 3]), same(X.singer(X.W[27]).length, 4);
 assert(perfect(X.singer(X.W[27]), 13));
 {
-  // thirteen seats: up to a turn and a common factor the lamps are 0, 1, 3, 9
-  const D = X.singer(X.W[27]);
-  assert(range(13).some((a) => range(13).some((u) => u && [0, 1, 3, 9].every((x) => D.includes((x * u + a) % 13)))));
-  // the rule t^3 = t + 2 is one of several; one of them gives 0, 1, 3, 9 itself or not, so the text says only what is tested here
+  // the rule modulo 3 gives the lamps on thirteen seats
+  const u = [0, 0, 1];
+  while (u.length < 13) u.push((u.at(-2) + 2 * u.at(-3)) % 3);
+  same(u, [0, 0, 1, 0, 1, 2, 1, 1, 2, 0, 1, 1, 1]);
+  same(range(13).filter((k) => !u[k]), [0, 1, 3, 9]), same(X.singer(X.W[27]), [0, 1, 3, 9]);
 }
 const D125 = X.singer(X.world(5, [2, 2, 0], 5).powers.length === 124 ? X.world(5, [2, 2, 0], 5) : X.world(5, [2, 3, 0], 5));
 assert(D125.length === 6 && perfect(D125, 31));
-for (const [l, N, L] of [[[0, 1, 3, 9], 13, 7], [[0, 1, 4, 14, 16], 21, 11], [[0, 1, 3, 8, 12, 18], 31, 18]]) {
+for (const [l, N, L] of [[[0, 1, 3, 9], 13, 7], [[0, 1, 4, 14, 16], 21, 11], [[5, 6, 8, 13, 17, 23], 31, 18]]) {
   assert(perfect(l, N));
   const gaps = l.map((x, i) => X.mod(l[(i + 1) % l.length] - x, N));
   assert.equal(N - Math.max(...gaps), L);

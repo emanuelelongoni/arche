@@ -49,7 +49,7 @@ export const pieces = {
 
   sieve(box) {
     let pressed = [];
-    const says = line(), rows = el('<div class="sieve__rows"></div>');
+    const says = line(), rows = el('<div class="sieve__rows"></div>'), tally = el('<p class="quiet"></p>');
     const draw = () => {
       rows.replaceChildren();
       for (const d of [1, 2, 3, 4, 5]) {
@@ -71,12 +71,12 @@ export const pieces = {
       }
       const all = [1, 2, 3, 4, 5].map((d) => X.polynomials(d)), open = all.flat().filter((f) => !X.crossed(pressed, f) && !pressed.includes(f)).length;
       if (!pressed.length) say(says, "The numbers on the left are the degrees. Begin at the top.");
-      if (!open) rows.append(el(`<p class="quiet">${all.map((l, i) => `degree ${i + 1}: ${l.filter((f) => pressed.includes(f) && !X.crossed(pressed, f)).length}`).join(", ")}</p>`));
+      tally.textContent = open ? `${X.many(open, "polynomial is", "polynomials are")} still open.` : `Nothing is open. ${all.map((l, i) => `Degree ${i + 1}: ${l.filter((f) => pressed.includes(f) && !X.crossed(pressed, f)).length}`).join(", ")}.`;
     };
-    box.append(side(says, rows, buttons([
+    box.append(side(says, tally, buttons([
       ["Press the next one", () => { const f = [1, 2, 3, 4, 5].flatMap(X.polynomials).find((g) => !pressed.includes(g) && !X.crossed(pressed, g)); if (f) [...rows.querySelectorAll("button")].find((b) => b.textContent === f.toString(2)).click(); }],
       ["Begin again", () => ((pressed = []), draw())],
-    ])));
+    ]), rows));
     draw();
   },
 
@@ -85,7 +85,7 @@ export const pieces = {
     let w = X.W[13], a = 3, b = 0, shown = 3;
     const draw = (turn = shown) => {
       shown = turn;
-      const m = w.q - 1, size = w.n === 1 ? 22 : w.q > 9 ? 12.5 : 17;
+      const m = w.q - 1, size = w.n === 1 ? 22 : 16;
       svg.replaceChildren();
       dot(svg, [0, 0], 222, "slide__outer"), dot(svg, [0, 0], 162, "slide__inner");
       const sector = at(turn + b, m, 226);
@@ -109,9 +109,32 @@ export const pieces = {
     };
     const load = (v) => ((w = v), (a = 1), (b = 0), draw(1), tell());
     const how = el('<p class="quiet"></p>');
-    const about = () => say(how, w.n === 1 ? `Modulo ${w.p}, the walk multiplies by ${w.g}.` : `Here $t^${w.n} = ${w.q === 9 ? "t + 1" : "t + 1"}$ and the numbers count modulo ${w.p}. The walk multiplies by $t$.`);
-    box.append(side(choice([7, 13, 9, 16].map((q) => [X.W[q], `${q} numbers`]), w, (v) => (load(v), about())), says, how));
+    const about = () => say(how, w.n === 1 ? `Modulo ${w.p}, the walk multiplies by ${w.g}.` : `Here $t^${w.n} = t + 1$ and the numbers count modulo ${w.p}. The walk multiplies by $t$.`);
+    box.append(side(choice([7, 13, 8, 9].map((q) => [X.W[q], `${q} numbers`]), w, (v) => (load(v), about())), says, how));
     about(), draw(3), tell();
+  },
+
+  adder(box) {
+    const svg = picture(box, "-230 -230 460 460", "The numbers other than 0 on a circle, and the triangle of a sum"), says = line(), list = el('<p class="quiet"></p>');
+    let w = X.W[9], a = 2, b = 3, next = 0;
+    const draw = () => {
+      const m = w.q - 1, k = X.mod(b - a, m), z = X.onemore(w, k), sum = z === undefined ? undefined : (a + z) % m, size = w.n === 1 ? 22 : 16;
+      svg.replaceChildren();
+      dot(svg, [0, 0], 178, "jumps__ring");
+      const three = (i, cls) => S("path", { d: `${path((z === undefined ? [0, k] : [0, k, z]).map((x) => at(x + i, m, 178)))}Z`, class: cls }, svg);
+      three(0, "adder__first"), three(a, "adder__now");
+      for (const i of range(m)) {
+        const g = S("g", {}, svg), p = at(i, m, 178), name = X.name(w, w.powers[i]), on = i === a || i === b;
+        dot(g, p, 31, on ? "slide__seat slide__seat--on" : i === sum ? "slide__seat slide__seat--hit" : "slide__seat");
+        S("text", { x: p[0].toFixed(1), y: (p[1] + size / 3).toFixed(1), class: "slide__num", style: `font-size:${size}px${on ? ";fill:#fff" : ""}` }, g).textContent = name;
+        press(g, `Number ${name}`, () => { if (next) b = i; else (a = i), (b = i); next = 1 - next; keep(svg, draw); });
+      }
+      const N = (i) => X.name(w, w.powers[i]);
+      say(says, `${N(a)} plus ${N(b)} ${z === undefined ? "is 0" : `is ${N(sum)}`}. The places are ${a} and ${b}, their distance is ${k}. ${z === undefined ? "Here the list is silent." : `The list says $Z(${k}) = ${z}$, and ${a} + ${z} = ${a + z}${a + z >= m ? `, that is ${sum}` : ""}.`}`);
+      say(list, next ? "Now press the second number, or the same one again." : "The thin triangle is the one of the list. It begins at the number 1.");
+    };
+    box.append(side(choice([7, 13, 8, 9].map((q) => [X.W[q], `${q} numbers`]), w, (v) => ((w = v), (a = 1), (b = 2), (next = 0), draw())), says, list));
+    draw();
   },
 
   ruler(box) {
@@ -139,7 +162,7 @@ export const pieces = {
 
   echo(box) {
     const n = 12, u = 34, svg = picture(box, `${-u * 1.2} ${-u * 1.2} ${u * (n + 2.4)} ${u * (n + 2.4)}`, "A signal on a board, and its shifted copy"), says = line();
-    let s = X.signals[0], a = 1, b = 1, most = 0;
+    let s = X.signals[0], a = 3, b = 0, most = 0;
     const draw = () => {
       svg.replaceChildren();
       for (const i of range(n + 1)) seg(svg, [[i * u, 0], [i * u, n * u]], "echo__line"), seg(svg, [[0, i * u], [n * u, i * u]], "echo__line");
@@ -150,7 +173,7 @@ export const pieces = {
       say(says, a || b ? `Shifted by ${a} in time and ${b} in height: ${X.many(hits.length, "common dot")}. The most so far is ${most}.`.replaceAll("-", "−") : "The copy lies on the original: 12 common dots.");
     };
     const move = (x, y) => () => { a = Math.max(1 - n, Math.min(n - 1, a + x)), b = Math.max(1 - n, Math.min(n - 1, b + y)), draw(); };
-    const load = (v) => ((s = v), (a = b = 1), (most = 0), draw());
+    const load = (v) => ((s = v), (a = 3), (b = 0), (most = 0), draw());
     box.append(side(choice(X.signals.map((v) => [v, v.name]), s, load), says, buttons([["Earlier", move(-1, 0)], ["Later", move(1, 0)], ["Higher", move(0, 1)], ["Lower", move(0, -1)]]), buttons([["Find the worst shift", () => {
       let best = -1;
       for (const x of range(2 * n - 1).map((i) => i - n + 1)) for (const y of range(2 * n - 1).map((i) => i - n + 1)) { const c = X.common(s.h, x, y).length; if ((x || y) && (x > 0 || (x === 0 && y > 0)) && c > best) (best = c), (a = x), (b = y); }
@@ -180,24 +203,24 @@ export const pieces = {
 
   jumps(box) {
     const svg = picture(box, "-215 -215 430 430", "The numbers other than 0 on a circle"), says = line(), tally = el('<p class="quiet"></p>');
-    let w = X.W[16], got;
+    let w = X.W[16], got, last;
     const draw = (words) => {
       const m = w.q - 1, r = m > 40 ? 7 : m > 20 ? 11 : 15;
       svg.replaceChildren();
       dot(svg, [0, 0], 180, "jumps__ring");
-      for (const o of got) if (o.length > 1) S("path", { d: `${path(o.map((k) => at(k, m, 180)))}Z`, class: `jumps__way jumps__way--${o.length}` }, svg);
+      for (const o of got) if (o.length > 1) S("path", { d: `${path(o.map((k) => at(k, m, 180)))}Z`, class: `jumps__way jumps__way--${o.length}${o.includes(last) ? " jumps__way--now" : ""}` }, svg);
       for (const k of range(m)) {
         const g = S("g", {}, svg), p = at(k, m, 180), o = got.find((q) => q.includes(k));
         if (r < 13) dot(g, p, 12, "jumps__far");
         dot(g, p, r, o ? `jumps__dot jumps__dot--${o.length}` : "jumps__dot");
         if (r > 10) S("text", { x: p[0].toFixed(1), y: (p[1] + 5).toFixed(1), class: "jumps__num" }, g).textContent = k;
-        press(g, `Place ${k}`, () => { const q = X.ring(w, k); if (!o) got.push(q); keep(svg, () => draw(`Place${q.length > 1 ? "s" : ""} ${q.join(", ")}: ${X.many(q.length, "jump")}, then it is back.`)); });
+        press(g, `Place ${k}`, () => { const q = X.ring(w, k); last = k; if (!o) got.push(q); keep(svg, () => draw(`Place${q.length > 1 ? "s" : ""} ${q.join(", ")}: ${X.many(q.length, "jump")}, then it is back.`)); });
       }
       say(says, words ?? `Each jump multiplies the place by ${w.p}, on a circle with ${m} places.`);
       const lengths = [...new Set(got.map((o) => o.length))].sort((a, b) => a - b);
       tally.textContent = got.length ? lengths.map((l) => `Length ${l}: ${X.many(got.filter((o) => o.length === l).length, "ring")}`).join(". ") + "." : "Nothing is pressed yet.";
     };
-    const load = (v) => ((w = v), (got = []), draw());
+    const load = (v) => ((w = v), (got = []), (last = undefined), draw());
     box.append(side(choice([8, 9, 16, 27, 64].map((q) => [X.W[q], `${q} numbers`]), w, load), says, tally, buttons([["Show all rings", () => { for (const k of range(w.q - 1)) if (!got.some((o) => o.includes(k))) got.push(X.ring(w, k)); draw("All numbers other than 0 are in rings."); }], ["Begin again", () => load(w)]])));
     load(w);
   },

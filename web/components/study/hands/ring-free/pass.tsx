@@ -12,7 +12,7 @@ const GIVEN: { name: string; s: Two; c: Two }[] = [
   { name: "a turn and a mirror", s: [0, -1, 1, 0], c: [1, 0, 0, -1] },
 ];
 
-/** Two matrices of the reader: the square of the sum, and what the polynomial (X + c)² becomes. */
+/** Two integer matrices of the reader: the square of the sum, and what the expanded polynomial X² + 2cX + c² becomes. */
 export default function Pass() {
   const [{ s, c }, set] = useState<{ s: Two; c: Two }>(GIVEN[0]);
   const [sc, cs] = [times(s, c), times(c, s)];
@@ -46,11 +46,11 @@ export default function Pass() {
         </span>
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6em" } as React.CSSProperties}>
-        <p className="big">{ok ? "Here s and c commute, and the two squares are the same." : "Here s and c do not commute, and the two squares differ."}</p>
+        <p className="big">{ok ? "Here s and c commute, and the two results are the same." : "Here s and c do not commute, and the two results differ."}</p>
         <p>
           {ok
-            ? "This c does no harm. But all matrices are coefficients here, and s would have to commute with every one of them."
-            : "The first minus the second is sc − cs. So one coefficient is enough to forbid this s."}
+            ? "This c does no harm. But all 2 × 2 matrices with integer entries are coefficients here, and s would have to commute with every one of them."
+            : "The first is the square of the sum. The second comes from putting s into X² + 2cX + c², and it need not be a square. The first minus the second is sc − cs. So one coefficient is enough to forbid this s."}
         </p>
       </div>
     </>

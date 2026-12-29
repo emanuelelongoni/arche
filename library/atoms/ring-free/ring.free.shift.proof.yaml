@@ -8,11 +8,11 @@ gist: Two rules for the generators give the rule for all products, and associati
 body: |-
   *The idea*
 
-  To check the associative law for products of polynomials by hand one compares two triple sums. Composition of maps is associative without any computation. So it is enough to find the polynomials among the maps.
+  A polynomial is a sequence with only finitely many entries other than $0$, and zeros at the end are not written. To check the associative law for products of polynomials by hand one compares two triple sums. Composition of maps is associative without any computation. So it is enough to find the polynomials among the maps.
 
   *The argument*
 
-  *Step 1.* The maps $\lambda_a$ and $\sigma$ are additive, and $\lambda_a+\lambda_b=\lambda_{a+b}$, $\lambda_a\lambda_b=\lambda_{ab}$, $\lambda_1=\mathrm{id}$ and $\sigma\lambda_a=\lambda_a\sigma$. The first three rules are the laws of $R$ in each entry. For the last one, both sides send $(c_0,c_1,\ldots)$ to $(0,ac_0,ac_1,\ldots)$, as $a0=0$.
+  *Step 1.* The maps $\lambda_a$ and $\sigma$ are additive, and $\lambda_a+\lambda_b=\lambda_{a+b}$, $\lambda_a\lambda_b=\lambda_{ab}$, $\lambda_1=\mathrm{id}$ and $\sigma\lambda_a=\lambda_a\sigma$. They send $F$ to $F$, because $a0=0$ and a shifted sequence has as many entries other than $0$ as before. The first three rules are the laws of $R$ in each entry, and in the same way $\lambda_0=0$ and $-\lambda_a=\lambda_{-a}$. For the last one, both sides send $(c_0,c_1,\ldots)$ to $(0,ac_0,ac_1,\ldots)$, as $a0=0$.
 
   *Step 2.* The set $P$ is a subring of $\operatorname{End}(F)$. Sums and negatives of maps of the given form have this form, by $\lambda_a+\lambda_b=\lambda_{a+b}$, if one adds terms with the coefficient $0$ where needed. The identity is $\lambda_1$. By Step 1
   $$(\lambda_a\sigma^i)(\lambda_b\sigma^j)=\lambda_{ab}\,\sigma^{i+j}.$$
@@ -59,7 +59,7 @@ hypotheses:
 - hypothesis: The entries of a sequence are multiplied from the left
   used_in:
   - s1
-  - s3
+  - s2
 - hypothesis: $R$ is commutative
   used_in: []
   note: Not assumed. The shift commutes with every $\lambda_a$, and the $\lambda_a$ need not commute with each other.

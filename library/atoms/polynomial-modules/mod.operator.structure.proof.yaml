@@ -10,7 +10,7 @@ body: |-
 
   Throughout, $p = \sum_i a_i t^i$ and $q = \sum_j b_j t^j$.
 
-  *Step 1: the laws without products.* Let $T$ be an operator and write $pv$ for $p \cdot_T v$. Each $T^i$ is additive and $a_i(x + y) = a_i x + a_i y$, so $p(v + w) = pv + pw$. The coefficients of $p + q$ are $a_i + b_i$ and $(a_i + b_i)x = a_i x + b_i x$, so $(p + q)v = pv + qv$. For $a \in R$ and $n \ge 0$ the formula has one term,
+  *Step 1: the laws without products.* Let $T$ be an operator, that is, an $R$-linear map $M \to M$. Here $T^0$ is the identity, and each $T^i$ is again $R$-linear, as a composite of linear maps. Terms with the coefficient $0$ contribute $0$. Write $pv$ for $p \cdot_T v$. Each $T^i$ is additive and $a_i(x + y) = a_i x + a_i y$, so $p(v + w) = pv + pw$. The coefficients of $p + q$ are $a_i + b_i$ and $(a_i + b_i)x = a_i x + b_i x$, so $(p + q)v = pv + qv$. For $a \in R$ and $n \ge 0$ the formula has one term,
   $$(a t^n)v = a\, T^n(v) .$$
   With $n = 0$ this says that the constant $a$ acts as the scalar $a$. So the rule is compatible, and $1v = v$. With $a = 1$ and $n = 1$ it says $tv = T(v)$.
 
@@ -49,8 +49,7 @@ references:
 - A.xIII.5.11
 techniques:
 - atom: tech.let-the-conditions-force-it
-  citation: Constants act as the given scalars and $t$ acts as $T$. The laws of a module then force $t^i$ to act
-    as $T^i$, and $\sum_ia_it^i$ to act as $\sum_ia_iT^i$.
+  citation: Constants act as the given scalars and $t$ acts as $T$. The laws of a module then force $t^i$ to act as $T^i$, and $\sum_ia_it^i$ to act as the additive map $v\mapsto\sum_ia_iT^i(v)$.
   distance: 1
   span:
   - determined

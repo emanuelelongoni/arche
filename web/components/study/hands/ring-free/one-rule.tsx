@@ -35,7 +35,9 @@ export default function OneRule() {
           </button>
         ))}
       </div>
-      <p>The rule turns each power into a multiple of <i>s</i> and a number. Below stands the power itself on the clock:</p>
+      <p>
+        These are the powers <i>s</i>¹ to <i>s</i>⁸. The small line is what the rule makes of the power: if <i>s</i>ᵏ is <i>as</i> + <i>b</i>, multiply by <i>s</i> and replace <i>s</i>² to get the next. Below it stands the power itself on the clock.
+      </p>
       <div className="places" style={{ "--n": 8, "--few": 4 } as React.CSSProperties}>
         {powers(u, v, 8).map(([a, b], i) => {
           power = mod(power * s, n);
@@ -52,7 +54,7 @@ export default function OneRule() {
       <div className="duo__say" aria-live="polite" style={{ "--say": "6em" } as React.CSSProperties}>
         <p className="big">{ok ? `${s} satisfies the rule, and all the formulas are true for it.` : `${s} does not satisfy the rule: ${s}² is ${mod(s * s, n)}, but the rule asks for ${mod(u * s + v, n)}.`}</p>
         <p>
-          {ok ? "The formulas were calculated once, without asking what s is." : "So nothing is promised. At the light places the formula is true all the same."}{" "}
+          {ok ? "The formulas were calculated once, without asking what s is." : "So from the second power on nothing is promised. The first formula says s = s and is always true. At the other light places the formula happens to be true all the same."}{" "}
           {good.length ? (ok && good.length === 1 ? "On this clock it is the only one." : `On this clock the rule holds for ${and(good)}.`) : `On this clock no hour satisfies the rule.`}
         </p>
       </div>
@@ -95,7 +97,7 @@ export function TwoTerms() {
           {f} · {term(b)} + {g} · {term(a)} = {minus(terms[k])}
         </p>
         <p>
-          <i>D</i> done {k === 1 ? "once" : `${k} times`} is {rule(f, g).replace("s", "D")}, whatever the sequence is. {a || b ? "Only the first two terms are yours." : "From two zeros nothing but zeros can come."}
+          <i>D</i> done {k === 1 ? "once" : `${k} times`} is {rule(f, g).replace("s", "D")}, for every sequence in which each term from the third on is the sum of the two before it. A number alone means that many times the sequence itself. {a || b ? "Only the first two terms are yours." : "From two zeros nothing but zeros can come."}
         </p>
       </div>
     </>

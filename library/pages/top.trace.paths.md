@@ -28,7 +28,7 @@ techniques:
   says: To show that there is *no* path from $x$ to $y$, find a continuous function whose values cannot get from its value
     at $x$ to its value at $y$, for example one that is nowhere $0$ and has different signs at $x$ and $y$.
 neighbours:
-  weaker:
+  stronger:
     items:
     - atom: top.connected.in-one-piece
       name: Connected

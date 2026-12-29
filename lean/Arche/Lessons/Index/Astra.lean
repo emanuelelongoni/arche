@@ -599,6 +599,15 @@ import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox1.Span
 import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox2.Projection
 import Arche.Lessons.Astra.ClaimsDevLinSvdRandomBlackBox2.Questions
 import Arche.Lessons.Astra.ClaimsDevLogicSentencesValuesFourCards1.Tables
+import Arche.Lessons.Astra.ClaimsDevNtClassOneNineFivePlaces1.Algebra
+import Arche.Lessons.Astra.ClaimsDevNtClassOneNineFivePlaces1.Bounds
+import Arche.Lessons.Astra.ClaimsDevNtClassOneNineFivePlaces1.Lattice
+import Arche.Lessons.Astra.ClaimsDevNtClassOneNineFivePlaces1.Rounding
+import Arche.Lessons.Astra.ClaimsDevNtClassOneNineFivePlaces2.Chairs
+import Arche.Lessons.Astra.ClaimsDevNtClassOneNineFivePlaces2.Ideals
+import Arche.Lessons.Astra.ClaimsDevNtClassOneNineFivePlaces2.Numbers
+import Arche.Lessons.Astra.ClaimsDevNtClassOneNineFivePlaces2.Shapes
+import Arche.Lessons.Astra.ClaimsDevNtClassOneNineFivePlaces2.Thirds
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Cubic
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Local
 import Arche.Lessons.Astra.ClaimsDevNtPlacesQuarticOneSignTooMany1.Pair
@@ -1238,6 +1247,7 @@ import Arche.Lessons.Astra.NilpotentStabilityGroups1.Bottom
 import Arche.Lessons.Astra.NilpotentStabilityGroups1.Coprime
 import Arche.Lessons.Astra.NilpotentStabilityGroups1.Nilpotence
 import Arche.Lessons.Astra.NilpotentStabilityGroups1.Two
+import Arche.Lessons.Astra.NtClassOneTheLastOne1.FourthPower
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Congruences
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.FourthRoot
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Quantifiers
@@ -1623,4 +1633,5 @@ import Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Pairings
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
+
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

@@ -81,7 +81,7 @@ export const sides = [190, 140];
 export const triangle = (deg) => 0.5 * sides[0] * sides[1] * Math.sin((deg * Math.PI) / 180);
 export const hingeWords = (deg) => {
   const share = (100 * triangle(deg)) / triangle(90);
-  return `The angle at P is ${deg}°. The triangle has ${share > 99.995 ? "100" : share.toFixed(share > 99 ? 2 : 1)} % of the largest area that it can have.`;
+  return `The angle at P is ${deg}°. The triangle has ${share > 99.995 ? "100" : share.toFixed(share > 99 ? 2 : 1)} % of the largest area that it can have. The fence and the sickles have not changed.`;
 };
 
 // ---- forms on squared paper; the large square goes from 0 to 1

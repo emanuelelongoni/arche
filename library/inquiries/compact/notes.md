@@ -10,12 +10,12 @@ Opened on 29 December 2026. The works of Kőnig, Berger, Steiner, Perron, Weiers
 |---|---|
 | Berger 1990, "seemingly impossible" | Escardó, [Seemingly impossible functional programs](https://math.andrej.com/2007/09/28/seemingly-impossible-functional-programs/), 28 September 2007 |
 | Perron's joke | [Perron's paradox](https://susam.net/perrons-paradox.html), as shown by a search |
-| Steiner, and the answer to Dirichlet | an [essay on the history of the isoperimetric problem](https://etd.auburn.edu/handle/10415/8207), as shown by a search. The text says "is said to" |
+| Steiner and Dirichlet | a [sheet of the University of Gothenburg](https://www.math.chalmers.se/Math/Grundutb/GU/MMG720/S17/isoperi_en.pdf), opened |
 | Weierstrass 1870, with the integral and the end points | [an account of the example](https://diagonalargument.com/2020/04/30/weierstrasss-smackdown-of-dirichlets-principle/) |
 | Lebesgue 1914; 0.8441 (Gibbs, preprint of 2018) and 0.832 (Brass and Sharifi, 2005) | [Lebesgue's universal covering problem](https://en.wikipedia.org/wiki/Lebesgue%27s_universal_covering_problem) |
-| Moser 1966; the slice of a disc (Panraksa and Wichiramala, 2021); 0.2322 | [Moser's worm problem](https://en.wikipedia.org/wiki/Moser%27s_worm_problem) |
+| Moser 1966; the slice of a disc (Panraksa and Wichiramala, 2021) | [Moser's worm problem](https://en.wikipedia.org/wiki/Moser%27s_worm_problem) |
 
-**Look again before this goes online:** the numbers in "Still open". A preprint of 2026 (arXiv 2606.04458) claims the better lower bound 0.833 for the smallest cover. It was not checked and is not mentioned.
+**Look again before this goes online:** the numbers in "Still open". The abstracts of [2608.30538](https://arxiv.org/abs/2608.30538) (31 August 2026) and [2609.21968](https://arxiv.org/abs/2609.21968) (18 September 2026) were opened on 29 December 2026. They are preprints, and their mathematics was not checked.
 
 The game with the box of balls is known from Raymond Smullyan and Martin Gardner. No source for it was opened, so the text names nobody. The rule with $k$ balls in step $k$, with its numbers, was worked out for this text. The statement on coloured numbers is known as Brown's lemma. Nothing here is claimed to be new.
 
@@ -35,12 +35,13 @@ These atoms say something near to a claim of the text. Titles and statements wer
 | Selection of forms without dents | `geo.convex-bodies.selection` |
 | The fence | `ana.fourier.isoperimetric`, `geo.integral.isoperimetric` |
 | Candles | `top.compact.dini` |
+| One distance for the whole stretch | `top.compact.heine-cantor` |
 
 For the others no atom was found by a search through names and words.
 
 ## Neighbours
 
-"Exactly twice" has one tolerance for all, the best triangle on a billiard table and the curve that fills a square; none of them is used. "No draw" has the endless crowd with colours of pairs and equal steps, "All in one row" the jigsaw on the endless floor, "The left sock" the price of choosing. The readings on compact spaces have margins, products, new points and the colouring of the plane; none of their problems is repeated. The reading on the isoperimetric theorem proves it with waves, and is linked.
+"The sum of its parts" (`measure`, on two unmerged branches) covers the fractions by intervals of a small total length; a task with awnings was taken out of this text for that reason. "Exactly twice" has one tolerance for all, proved by halving, and here it is proved by umbrellas of half the size. It also has the best triangle on a billiard table and the curve that fills a square; neither is used. Perron's joke stands also in the reading on the fastest kilometre, which is linked. "No draw" has the endless crowd with colours of pairs and equal steps, "All in one row" the jigsaw on the endless floor, "The left sock" the price of choosing. The readings on compact spaces have margins, products, new points and the colouring of the plane; none of their problems is repeated. The reading on the isoperimetric theorem proves it with waves, and is linked.
 
 ## Checked, and not
 

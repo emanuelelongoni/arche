@@ -17,7 +17,7 @@ export default function Compare() {
   const [a, b] = two.map((i) => all[i]);
   const orders = [...new Set([...a.orders.keys(), ...b.orders.keys()])].sort((x, y) => x - y);
   const differ = orders.filter((o) => a.orders.get(o) !== b.orders.get(o));
-  const rows: [string, number, number][] = [...orders.map((o) => [`order ${o}`, a.orders.get(o) ?? 0, b.orders.get(o) ?? 0] as [string, number, number]), ["squares", a.squares, b.squares], ["commuting pairs", a.pairs, b.pairs]];
+  const rows: [string, number, number][] = [...orders.map((o) => [`elements of order ${o}`, a.orders.get(o) ?? 0, b.orders.get(o) ?? 0] as [string, number, number]), ["squares", a.squares, b.squares], ["commuting pairs", a.pairs, b.pairs]];
   const late = [a.squares !== b.squares && "the number of squares", a.pairs !== b.pairs && "the number of commuting pairs"].filter(Boolean) as string[];
   return (
     <>
@@ -53,7 +53,7 @@ export default function Compare() {
           ))}
         </div>
         <div className="duo__say" aria-live="polite" style={{ "--say": "17em" } as React.CSSProperties}>
-          <p className="big">{differ.length ? "The orders tell them apart." : "All orders agree."}</p>
+          <p className="big">{differ.length ? "The numbers for the orders differ." : "Each order occurs equally often."}</p>
           <p>{differ.length ? `The numbers of elements of order ${list(differ)} are different.` : `But ${list(late)} ${late.length > 1 ? "differ" : "differs"}. So the groups are not isomorphic.`}</p>
           {two.map((i) => SMALL[n][i][2] && (
             <p key={i}>
@@ -61,7 +61,7 @@ export default function Compare() {
               <Raised>{`${SMALL[n][i][2]}.`}</Raised>
             </p>
           ))}
-          <p>{n === 16 ? "Among the fourteen groups there are seven pairs in which all orders agree. No two groups agree in everything in the table." : `The orders alone tell the ${WORDS[SMALL[n].length]} groups with ${n} elements apart.`}</p>
+          <p>{n === 16 ? "Among the fourteen groups there are seven pairs of different groups in which each order occurs equally often. No two of the fourteen agree in everything in the table." : `The numbers of elements of each order already tell the ${WORDS[SMALL[n].length]} groups with ${n} elements apart.`}</p>
         </div>
       </div>
     </>

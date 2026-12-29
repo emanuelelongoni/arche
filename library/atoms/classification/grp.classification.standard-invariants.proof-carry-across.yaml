@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof of the five standard invariants: carry each property across.**
 
-  *Idea.* An isomorphism renames the elements and keeps the multiplication. Anything defined from the multiplication alone is renamed with them.
+  *Idea.* An isomorphism gives the elements new names, and the multiplication is rewritten with the new names. Anything that is defined from the multiplication alone, without mentioning a name, is carried along.
 
   First, the inverse $\varphi^{-1} : H \to G$ is also an isomorphism. It is a bijection; for $x, y \in H$, applying $\varphi$ to $\varphi^{-1}(x)\varphi^{-1}(y)$ gives $xy$, because $\varphi$ is a homomorphism, and applying $\varphi$ to $\varphi^{-1}(xy)$ also gives $xy$; since $\varphi$ is injective, $\varphi^{-1}(xy) = \varphi^{-1}(x)\varphi^{-1}(y)$. So in each part it is enough to prove one direction, or one inclusion, and then apply it to $\varphi^{-1}$.
 
@@ -22,7 +22,7 @@ body: |-
   5. Let $z \in Z(G)$ and $h \in H$. Since $\varphi$ is surjective, $h = \varphi(g)$ for some $g \in G$. Then $\varphi(z) h = \varphi(zg) = \varphi(gz) = h \varphi(z)$, so $\varphi(z) \in Z(H)$ ([[grp.cosets.centre]]). This shows $\varphi(Z(G)) \subseteq Z(H)$. The same argument for $\varphi^{-1}$ gives $\varphi^{-1}(Z(H)) \subseteq Z(G)$, and applying $\varphi$ to both sides gives $Z(H) \subseteq \varphi(Z(G))$. So $\varphi(Z(G)) = Z(H)$, and since $\varphi$ is injective the centres have the same order. $\blacksquare$
 
 
-  The five parts are one idea applied five times, so no second proof by a different idea is offered. The same idea proves that any property or quantity defined from the multiplication alone is an invariant: the number of conjugacy classes, the number of homomorphisms to $C_2$, the smallest size of a generating set, the isomorphism class of the automorphism group. Exercises 3 and 14 take up some of these.
+  The five parts are one idea applied five times, so no second proof by a different idea is offered. The same idea proves that any property or quantity defined from the multiplication alone, without reference to the names of the elements, is an invariant: the number of conjugacy classes, the number of homomorphisms to $C_2$, the smallest size of a generating set, the isomorphism class of the automorphism group. Exercises 3 and 14 take up some of these.
 source:
   path: lessons/groups/classification/01-what-classifying-means.md
   first: 197

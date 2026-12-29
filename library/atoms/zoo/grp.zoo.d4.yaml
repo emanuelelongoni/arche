@@ -8,13 +8,15 @@ body: |-
   - $r$, the quarter turn anticlockwise about $0$: $r(x, y) = (-y, x)$;
   - $s$, the reflection in the vertical axis: $s(x, y) = (-x, y)$.
 
-  As matrices acting on column vectors, and as permutations of the corners ($c_i$ written $i$),
+  Number the corners anticlockwise, $c_1 = (1, 1)$, $c_2 = (-1, 1)$, $c_3 = (-1, -1)$, $c_4 = (1, -1)$. As matrices acting on column vectors, and as permutations of the corners ($c_i$ written $i$),
 
   $$r = R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} = (1\,2\,3\,4), \qquad s = S = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix} = (1\,2)(3\,4).$$
 
   They satisfy
 
-  $$r^4 = e, \qquad s^2 = e, \qquad s r s^{-1} = r^{-1}, \quad\text{equivalently}\quad sr = r^3 s \quad\text{and}\quad rs = s r^3 .$$
+  $$r^4 = e, \qquad s^2 = e, \qquad s r s^{-1} = r^{-1} .$$
+
+  Given $r^4 = e$, the third relation says the same as $sr = r^3 s$, and also the same as $rs = s r^3$.
 
   By [[grp.zoo.d4-fixes-the-centre-of-the-square]], $D_4$ has exactly the eight elements below.
 

@@ -15,7 +15,8 @@ piles:
     answer:
     - -1
     - 0
-    explanation: $1 + \omega = -\omega^2$, and its third power is $-\omega^6 = -1$. And $\omega^{10} = \omega$, $\omega^{20} = \omega^2$.
+    explanation: $1 + \omega = -\omega^2$, and its third power is $-\omega^6 = -1$. And $\omega^{10} = \omega$, $\omega^{20} = \omega^2$. One need not write
+      $\omega$ with a root of $3$. The two rules $\omega^3 = 1$ and $1 + \omega + \omega^2 = 0$ are enough for each such sum.
     lean:
       status: open
       scope: To be written.
@@ -51,7 +52,8 @@ piles:
     - The two parts have nothing to do with each other.
     - Their sum is $-P$.
     answer: 0
-    explanation: To find a part one undoes its own turns. The turns of the other part then become other turns, and these cancel in the average.
+    explanation: 'To find a part one undoes its own turns. The turns of the other part then become other turns, and these cancel in the average. The sizes
+      of the parts do not matter for this. That $\omega^2P$ and $\omega P$ cancel is not true: their sum is $-P$, and one needs the first corner, too.'
     lean:
       status: open
       scope: To be written.
@@ -75,7 +77,9 @@ piles:
     - Not always. Try $0$, $1$, $3$.
     - Then both parts would be $0$.
     answer: 0
-    explanation: The area is a multiple of $|Q|^2 - |P|^2 = 0$, and the sum of the squares of the sides is $9(|Q|^2 + |P|^2) > 0$.
+    explanation: 'The area is a multiple of $|Q|^2 - |P|^2 = 0$, and the sum of the squares of the sides is $9(|Q|^2 + |P|^2) > 0$. Two equal sides are
+      something else: they give a condition on the directions of $Q$ and $P$, not on their sizes. And if the three points were equal, both parts would be
+      $0$.'
     lean:
       status: open
       scope: To be written.
@@ -87,7 +91,8 @@ piles:
     - the sum
     answer:
     - 90
-    explanation: $9(9 + 1) = 90$. The area is $\frac{3\sqrt3}4 \cdot 8 = 6\sqrt3$.
+    explanation: $9(9 + 1) = 90$. The area is $\frac{3\sqrt3}4 \cdot 8 = 6\sqrt3$. If one forgets that the mixed terms cancel, one is tempted by $9(3 +
+      1)^2 = 144$. That they cancel is the reason why one takes the sum over all three sides and not one side alone.
     lean:
       status: open
       scope: To be written.
@@ -96,7 +101,9 @@ piles:
     form: yesno
     question: Is there a triangle with the area $10$ whose sides have squares with the sum $60$?
     answer: false
-    explanation: The sum of the squares is at least $4\sqrt3$ times the area, and $40\sqrt3 \approx 69.3$.
+    explanation: The sum of the squares is at least $4\sqrt3$ times the area, and $40\sqrt3 \approx 69.3$. With the sum $69.3$ there is exactly one shape,
+      the equilateral triangle. The number $60$ looks harmless, since one side after another could be chosen. But a small sum of squares leaves no room
+      for the area.
     lean:
       status: open
       scope: To be written.
@@ -120,7 +127,9 @@ piles:
     - A construction of this kind cannot mix them.
     - The new triangle is smaller.
     answer: 0
-    explanation: $\frac{\omega + \omega^2}2 = -\frac12$ is the factor for both. The triangle of the middles is similar to the first one.
+    explanation: $\frac{\omega + \omega^2}2 = -\frac12$ is the factor for both. The triangle of the middles is similar to the first one. The minus sign
+      says that the small triangle stands on its head. If one part disappeared, the triangle of the middles would always be equilateral. This happens for
+      tips with $120^\circ$, not for middles.
     lean:
       status: open
       scope: To be written.
@@ -140,7 +149,8 @@ piles:
     - Only for equilateral triangles.
     - Then neither part would disappear.
     answer: 0
-    explanation: Inwards the part $Q$ is multiplied by $0$ and $P$ by $-1$. As the corners run against the clock, $|Q| > |P|$.
+    explanation: 'Inwards the part $Q$ is multiplied by $0$ and $P$ by $-1$. As the corners run against the clock, $|Q| > |P|$. Outwards it is the other
+      way round: $P$ disappears, and the larger part remains. One can keep in mind that inwards the smaller triangle comes out.'
     lean:
       status: open
       scope: To be written.

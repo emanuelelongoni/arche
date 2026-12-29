@@ -15,7 +15,9 @@ piles:
     - the sum
     answer:
     - 25
-    explanation: The directions at the old well have not changed, so it is still the best place, with $14 + 5 + 6$.
+    explanation: The directions at the old well have not changed, so it is still the best place, with $14 + 5 + 6$. A town that moves away seems to pull
+      harder. But only the direction of the road counts, not its length, because a step of the well changes the length of a long road as much as that of
+      a short one.
     lean:
       status: open
       scope: To be written.
@@ -34,7 +36,8 @@ piles:
     - If one angle is larger than $120^\circ$, the bound is not reached.
     - The bound speaks of lengths of roads, not of places.
     answer: 0
-    explanation: Every sum is at least $20$. That is all that the bound says.
+    explanation: Every sum is at least $20$. That is all that the bound says. If an angle is larger than $120^\circ$, no place has the total length $20$,
+      and the place found may be even better than it looks. Nor does a small difference in length say that the best place is near.
     lean:
       status: open
       scope: To be written.
@@ -53,7 +56,9 @@ piles:
     - Move one town far away.
     - This is another centre.
     answer: 0
-    explanation: The sum of the squares at $p$ exceeds that at the centroid $g$ by $3|p - g|^2$.
+    explanation: The sum of the squares at $p$ exceeds that at the centroid $g$ by $3|p - g|^2$. For the sum of the distances the centroid is best only
+      in special triangles. Squares punish long roads harder, so the best place moves towards a town far away. The smallest *largest* distance is a third
+      task with a third answer.
     lean:
       status: open
       scope: To be written.
@@ -78,7 +83,8 @@ piles:
     - Compute the cosine.
     - This is the place for the squares.
     answer: 0
-    explanation: $\cos\angle A = \frac{25 + 36 - 81}{60} = -\frac13 > -\frac12$. So the angle at $A$ is obtuse but smaller than $120^\circ$.
+    explanation: $\cos\angle A = \frac{25 + 36 - 81}{60} = -\frac13 > -\frac12$. So the angle at $A$ is obtuse but smaller than $120^\circ$. One hears "obtuse"
+      and gives the well to the town. The border is not at $90^\circ$, but at $120^\circ$. There the two other pulls together have exactly the size $1$.
     lean:
       status: open
       scope: To be written.
@@ -91,7 +97,8 @@ piles:
     - the sum
     answer:
     - 12
-    explanation: The angle is at least $120^\circ$, so the well is in the first town, and the roads are $5 + 7 + 0$.
+    explanation: The angle is at least $120^\circ$, so the well is in the first town, and the roads are $5 + 7 + 0$. One is tempted to look for the point
+      with three angles of $120^\circ$. There is none in this triangle. The lower bound $3|Q|$ is a little less than $12$, and no place reaches it.
     lean:
       status: open
       scope: To be written.
@@ -111,7 +118,8 @@ piles:
     - In the case of a large angle the best place is a town.
     - It is the sum of two sides.
     answer: 0
-    explanation: The distance from a point has a corner there, like $|x|$ at $0$.
+    explanation: The distance from a point has a corner there, like $|x|$ at $0$. If one solves only the equation for the gradient, one finds nothing in
+      a triangle with an angle of $150^\circ$, and one may think that there is no best place. The town was never tested.
     lean:
       status: open
       scope: To be written.

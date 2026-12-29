@@ -39,7 +39,8 @@ piles:
     - $3 = |AF| + |FC|$, for the same reason.
     - So $5 = 3$.
     answer: 3
-    explanation: The first three lines are true, with $|AE| = |AF| = 4$ and $|EB| = |FC| = 1$. The foot $F$ is beyond $C$, and $3 = 4 - 1$.
+    explanation: The first three lines are true, with $|AE| = |AF| = 4$ and $|EB| = |FC| = 1$. The foot $F$ is beyond $C$, and $3 = 4 - 1$. One looks for
+      the mistake in the bisector and the right triangles, for there the work was done. It is in a small word, *between*, that one reads from the drawing.
     lean:
       status: open
       scope: To be written.
@@ -49,7 +50,8 @@ piles:
     question: In a triangle $ABC$ the point $K$ on the bisector at $A$ has the same distance from $B$ and $C$. The feet of the perpendiculars from $K$ to
       the lines $AB$ and $AC$ both lie on the sides $AB$ and $AC$. Can one conclude that $|AB| = |AC|$?
     answer: true
-    explanation: Then both sides are the sum of the same two lengths. The false proof is a correct proof under this additional assumption.
+    explanation: 'Then both sides are the sum of the same two lengths. The false proof is a correct proof under this additional assumption. So one need
+      not throw the argument away. It shows exactly this: if the sides are different, one of the feet lies outside.'
     lean:
       status: open
       scope: To be written.
@@ -66,7 +68,9 @@ piles:
     - $w_A^2$
     answer:
     - 18
-    explanation: $w_A^2 = bc - \frac{a^2bc}{(b + c)^2} = 24 - \frac{25 \cdot 24}{100} = 18$.
+    explanation: '$w_A^2 = bc - \frac{a^2bc}{(b + c)^2} = 24 - \frac{25 \cdot 24}{100} = 18$. The number under the bracket is $b + c = 10$, not the perimeter.
+      For comparison: the median from $A$ has the square $\frac{2 \cdot 16 + 2 \cdot 36 - 25}4 = 19.75$. The bisector is a little shorter, as it must be
+      for $b \ne c$.'
     lean:
       status: open
       scope: To be written.
@@ -86,7 +90,9 @@ piles:
     - Compare the sides $a$ and $c$.
     - Then all sides would be equal.
     answer: 0
-    explanation: The longer side has the shorter bisector. So the shortest side has the longest one.
+    explanation: 'The longer side has the shorter bisector. So the shortest side has the longest one. One thinks that a long side needs a long line. But
+      the bisector to the longest side starts at the largest angle, and there the triangle is flat. Think of a very flat triangle: the bisector from the
+      wide angle is tiny.'
     lean:
       status: open
       scope: To be written.
@@ -107,7 +113,9 @@ piles:
     - An identity has no direction.
     - Each triangle in space lies in a plane.
     answer: 0
-    explanation: So if the statement is false for $a, b, -c$, for example, there can be no such proof.
+    explanation: So if the statement is false for $a, b, -c$, for example, there can be no such proof. One thinks only of the case that one wanted. But
+      an identity does not ask whether the numbers are sides. So each such proof proves too much, and this is a test for the plan of a proof before one
+      has worked it out.
     lean:
       status: open
       scope: To be written.

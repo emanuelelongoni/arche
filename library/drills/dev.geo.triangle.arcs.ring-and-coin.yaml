@@ -16,7 +16,8 @@ piles:
     answer:
     - 90
     - 270
-    explanation: The sums must be equal, $100 = 10 + 90$, or differ by $180^\circ$, $280 = 10 + 270$. For $e^{i180^\circ} = -1$.
+    explanation: The sums must be equal, $100 = 10 + 90$, or differ by $180^\circ$, $280 = 10 + 270$. For $e^{i180^\circ} = -1$. Whoever computes $80^\circ
+      - 20^\circ + 10^\circ = 70^\circ$ gets a chord of the same length, but not of the same direction. For the direction the sum counts, not the difference.
     lean:
       status: open
       scope: To be written.
@@ -32,7 +33,9 @@ piles:
     answer:
     - 40
     - 140
-    explanation: Half of $80^\circ$, and half of $360^\circ - 80^\circ = 280^\circ$. The two angles add up to $180^\circ$.
+    explanation: Half of $80^\circ$, and half of $360^\circ - 80^\circ = 280^\circ$. The two angles add up to $180^\circ$. One easily gives $40^\circ$ twice.
+      But the rule of equal angles holds only on one side of the chord. If the point walks over an end of the chord, the angle jumps from $40^\circ$ to
+      $140^\circ$.
     lean:
       status: open
       scope: To be written.
@@ -44,7 +47,8 @@ piles:
     - the length
     answer:
     - 10
-    explanation: $2R\sin30^\circ = 20 \cdot \frac12$.
+    explanation: '$2R\sin30^\circ = 20 \cdot \frac12$. The side is as long as the radius: together with the centre it forms an equilateral triangle, because
+      from there it is seen under $60^\circ$. The two other sides may be anything that fits, and one does not need them.'
     lean:
       status: open
       scope: To be written.
@@ -72,7 +76,8 @@ piles:
     answer:
     - 0
     - 2
-    explanation: The condition is $R \ge 2r$. For $R = 6$, $r = 3$ the triangle is equilateral.
+    explanation: The condition is $R \ge 2r$. For $R = 6$, $r = 3$ the triangle is equilateral. A coin with $r = 3$ fits easily into a ring with $R = 5$,
+      but it is too large for a triangle around it. To lie inside is weaker than to be the incircle.
     lean:
       status: open
       scope: To be written.
@@ -84,7 +89,8 @@ piles:
     - the distance
     answer:
     - 3
-    explanation: $81 - 72 = 9$, and the root is $3$.
+    explanation: '$81 - 72 = 9$, and the root is $3$. One might take $R - r = 5$, as if the coin touched the ring. The coin lies deeper: $R^2 - 2Rr$ is
+      less than $(R - r)^2$ by $r^2$.'
     lean:
       status: open
       scope: To be written.
@@ -103,7 +109,9 @@ piles:
     - The centroid would be a third of the sum.
     - The circumcentre is $0$ for both.
     answer: 0
-    explanation: The chords $am_a$ and $m_bm_c$ are perpendicular, since the products of their ends are opposite.
+    explanation: The chords $am_a$ and $m_bm_c$ are perpendicular, since the products of their ends are opposite. So $am_a$, $bm_b$, $cm_c$ are altitudes
+      there, and in the first triangle they bisect the angles. The sum $m_a + m_b + m_c$ is the orthocentre and not the centroid, because the origin is
+      the circumcentre.
     lean:
       status: open
       scope: To be written.
@@ -127,7 +135,8 @@ piles:
     - Then the distance would be between $3$ and $7$.
     - Then the distance would be smaller than $3$.
     answer: 0
-    explanation: $3 = 5 - 2$, the difference of the radii.
+    explanation: $3 = 5 - 2$, the difference of the radii. If they touched from outside, the distance would be the *sum* $7$. For distances between $3$
+      and $7$ the circles meet in two points, and below $3$ the small one swims inside.
     lean:
       status: open
       scope: To be written.
@@ -139,7 +148,8 @@ piles:
     - the distance
     answer:
     - 1
-    explanation: The circle of the nine points has the radius $5$, and the distance is $5 - 4 = 1$.
+    explanation: The circle of the nine points has the radius $5$, and the distance is $5 - 4 = 1$. The two circles touch from inside, and this is Feuerbach's
+      theorem. Whoever uses $R = 10$ in place of the half of it gets $6$. The circle of the nine points is only half as large as the circumcircle.
     lean:
       status: open
       scope: To be written.

@@ -52,7 +52,9 @@ piles:
     - Subtract $x + y$ from it. Has the difference the length $R$?
     - Then $x + y$ would have to have the length $R$.
     answer: 0
-    explanation: $(x + y + z) - (x + y) = z$ has the length $R$, and the same holds for the two others.
+    explanation: $(x + y + z) - (x + y) = z$ has the length $R$, and the same holds for the two others. The other common points are $x + y$, $y + z$ and
+      $z + x$, for example because $|x + y - x| = |y| = R$. The point $\frac{x + y + z}2$ is tempting, for it is the centre of a circle with half the radius
+      through the middles of the segments from $0$ to these points.
     lean:
       status: open
       scope: To be written.
@@ -74,7 +76,9 @@ piles:
     - 5
     - 1
     - 2
-    explanation: The circumradius is $10$, so the small circle has the radius $5$. Its centre is the middle between circumcentre and orthocentre.
+    explanation: 'The circumradius is $10$, so the small circle has the radius $5$. Its centre is the middle between circumcentre and orthocentre. Two numbers
+      are halved here, for different reasons: the radius because the small circle is a copy of half the size, and the centre because it lies in the middle
+      between $O$ and $H$.'
     lean:
       status: open
       scope: To be written.

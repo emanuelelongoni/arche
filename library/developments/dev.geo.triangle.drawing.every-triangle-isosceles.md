@@ -60,6 +60,8 @@ The text of the proof never says that $F$ lies between $A$ and $C$. It only writ
 - in which order points stand on a line, and on which side of a line a point is;
 - whether three points are exactly on one line, or two lengths exactly equal.
 
+For the second kind take a triangle with the sides $7, 8, 9$. The centre of the inscribed circle seems to lie on the line through the circumcentre and the centroid. It misses this line by a tenth, and [only a proof can say so for certain](/read/dev.geo.triangle.formula.one-odd-power).
+
 This does not mean that one should do without drawings. One should take out of them each time what one uses, write it down as a sentence, and ask whether it holds for *all* triangles. A second drawing of a quite different triangle often does it. The cheapest test is a triangle with numbers.
 
 ::drills order

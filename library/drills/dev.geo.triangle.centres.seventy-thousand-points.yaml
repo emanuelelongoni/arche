@@ -15,6 +15,7 @@ piles:
     answer:
     - 0
     explanation: The reflection $(x, y) \mapsto (-x, y)$ carries the triangle to itself. So the point lies on the axis $x = 0$, whatever the centre is.
+      The number $5$ is not needed. It is only there to make one compute, and no computation could give the first coordinate without the rule.
     lean:
       status: open
       scope: To be written.
@@ -44,7 +45,8 @@ piles:
     - Move the triangle. The point must go along.
     - Turn the triangle.
     answer: 0
-    explanation: This rule needs no names, and similarities keep angles and halves of angles.
+    explanation: 'This rule needs no names, and similarities keep angles and halves of angles. The three other rules prefer something: a name, a place in
+      the plane, or a direction. Turn or shift the triangle, or call its corners by other names, and the point does not go along.'
     lean:
       status: open
       scope: To be written.
@@ -73,7 +75,8 @@ piles:
     - 0
     - 2
     explanation: Middles and medians are described by averages and lines. (The third point is no centre, since it asks for a name. But affine maps respect
-      it.)
+      it.) Altitudes and bisectors speak of angles, and a map such as $(x, y) \mapsto (2x, y)$ changes angles. It is tempting to think that whatever is
+      a centre goes along with every map. A centre has to do so only for similarities.
     lean:
       status: open
       scope: To be written.
@@ -93,7 +96,9 @@ piles:
     - Do affine maps carry bisectors to bisectors?
     - Do affine maps keep the order of lengths?
     answer: 0
-    explanation: Affine maps carry medians to medians and multiply all areas by the same factor. In the equilateral triangle the six parts are congruent.
+    explanation: 'Affine maps carry medians to medians and multiply all areas by the same factor. In the equilateral triangle the six parts are congruent.
+      The theorems on altitudes and on bisectors are true, too, but this proof would be wrong for them: an affine map does not carry altitudes to altitudes
+      or bisectors to bisectors. The simple case is enough only if the maps keep every word of the statement.'
     lean:
       status: open
       scope: To be written.
@@ -112,7 +117,8 @@ piles:
     - That happens if one demands more.
     - No shift carries a triangle to itself, except the identity, so nothing is forbidden.
     answer: 0
-    explanation: For example the point one unit to the right of the centroid is allowed now. Turns would not respect it.
+    explanation: For example the point one unit to the right of the centroid is allowed now. Turns would not respect it. One expects fewer rules from fewer
+      maps. But each map is a demand on the rule. Fewer demands leave more rules.
     lean:
       status: open
       scope: To be written.

@@ -15,7 +15,9 @@ piles:
     answer:
     - 3
     - 1.5
-    explanation: $a + b + c = 3 \cdot (2, 1) = (6, 3)$, and the point is half of this.
+    explanation: $a + b + c = 3 \cdot (2, 1) = (6, 3)$, and the point is half of this. All three corners have the weight $\frac12$, so the weights add up
+      to $\frac32$. The rest $-\frac12$ belongs to the circumcentre, and one does not see it, because this is the origin. The average of the corners would
+      be $(2, 1)$.
     lean:
       status: open
       scope: To be written.
@@ -37,7 +39,8 @@ piles:
     answer:
     - 0
     - 3
-    explanation: This happens exactly if two sides are equal.
+    explanation: This happens exactly if two sides are equal. If two sides are equal, all three points lie on the axis. For $7, 8, 9$ the incentre is only
+      about $0.1$ away from the line, and a drawing would say yes. Only the proof says no.
     lean:
       status: open
       scope: To be written.
@@ -59,6 +62,8 @@ piles:
     - Look at the word 'fixed'.
     answer: 0
     explanation: If one exchanges two names, the weights are exchanged with them. The theorem speaks of numbers that are chosen once for all triangles.
+      A centre may well prefer the longer side, as long as it asks for the length and not for the name. The weights here do so, and that is why they are
+      not fixed.
     lean:
       status: open
       scope: To be written.
@@ -86,7 +91,9 @@ piles:
     answer:
     - 0
     - 2
-    explanation: $u^4 - 3u^{-2} = a^2 - 3\bar a$. Odd powers cannot occur, because a polynomial with infinitely many zeros has only zero coefficients.
+    explanation: $u^4 - 3u^{-2} = a^2 - 3\bar a$. Odd powers cannot occur, because a polynomial with infinitely many zeros has only zero coefficients. One
+      looks for signs or fractions, but negative powers are allowed, since $\bar a = u^{-2}$. Only the parity counts. A single odd power is enough to exclude
+      a formula.
     lean:
       status: open
       scope: To be written.
@@ -106,7 +113,8 @@ piles:
     - Halving an angle always works.
     - It is, but not by a polynomial.
     answer: 0
-    explanation: $-(uv + vw + wu)$ is a formula with square roots.
+    explanation: '$-(uv + vw + wu)$ is a formula with square roots. A polynomial is a formula without roots. The compass can do more than that: it bisects
+      angles, and this takes square roots. So the incentre is harder than the orthocentre, but not out of reach.'
     lean:
       status: open
       scope: To be written.
@@ -119,7 +127,8 @@ piles:
     - the number of rounds
     answer:
     - 3
-    explanation: In one round of $a$ the number $u$ makes only a third of a round.
+    explanation: In one round of $a$ the number $u$ makes only a third of a round. After one round $u$ has the right cube again, and still it is another
+      number. So one must follow the walk and not only look at $a$. For a square root it would be two rounds.
     lean:
       status: open
       scope: To be written.

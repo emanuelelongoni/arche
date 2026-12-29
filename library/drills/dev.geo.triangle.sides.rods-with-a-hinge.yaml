@@ -50,7 +50,9 @@ piles:
     - Each factor is positive in a triangle.
     - Neither does the area of a square.
     answer: 0
-    explanation: The product of four lengths grows with the fourth power. So it must be the square of the area.
+    explanation: 'The product of four lengths grows with the fourth power. So it must be the square of the area. The wrong formula is symmetric and positive
+      for each triangle, so these tests do not find the mistake. It is right for areas of $1$ only. Test every formula for a length, an area or a volume
+      in this way: it costs a moment.'
     lean:
       status: open
       scope: To be written.
@@ -77,7 +79,9 @@ piles:
     answer:
     - 0
     - 2
-    explanation: The largest number must be smaller than the sum of the two others. For $2, 3, 5$ it is equal, and the points are on one line.
+    explanation: The largest number must be smaller than the sum of the two others. For $2, 3, 5$ it is equal, and the points are on one line. One is tempted
+      to test only one sum. For $1, 10, 10$ the short side looks suspicious, but a long thin triangle is a triangle. For $3, 4, 8$ the two short sides do
+      not reach each other.
     lean:
       status: open
       scope: To be written.
@@ -97,7 +101,9 @@ piles:
     - Three numbers with a positive sum may include two negative ones.
     - This is what one wants to find out.
     answer: 0
-    explanation: The number of negative factors is even. Two negative ones are impossible, because the sum of two of the factors is twice a side.
+    explanation: The number of negative factors is even. Two negative ones are impossible, because the sum of two of the factors is twice a side. For three
+      arbitrary numbers the product can be positive with two negative factors, as in $(-1)(-2) \cdot 3$. It is the shape of these factors that excludes
+      it. So one needs one condition in place of three.
     lean:
       status: open
       scope: To be written.

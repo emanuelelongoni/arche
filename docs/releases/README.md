@@ -11,6 +11,25 @@ The owner decided this on 28 December 2026.
 - Before 22:00 the release is prepared and tested, but `online` stays where it is.
 - A text that changed after the yes, or shows something that is not finished, stays behind and is taken up on a later evening. Tell the owner which ones, and why.
 
+## Compare a prepared commit before publishing
+
+Confirm the actual live commit on Vercel. Use a clean local object store containing both commits.
+Run one of these read-only comparisons from the repository root. Save the JSON with the release notes.
+
+```sh
+python3 tools/compare_release.py LIVE CANDIDATE --feature FEATURE_BASE FEATURE_TIP
+python3 tools/compare_release.py LIVE CANDIDATE --expected APPROVED_TREE --handoff desk.md
+```
+
+For a website-only change, supply the feature’s original base and tip. The selection includes only their web paths.
+Inspect any file changed on both sides. Pin its reviewed result with `--resolved path=FULL_BLOB_ID` for each such file.
+For a mixed release, use the tree from the independently approved assembly. Preserve the Desk handoff with its
+approved fingerprints. Using the candidate as its own expected tree defeats the selection check.
+
+Every deletion needs a separate `--remove exact/path` and must also belong to the selection. Resolve each mismatch
+until the command exits zero. It checks the sole parent, paths, modes, objects and, for mixed releases, changed text
+fingerprints. It cannot grant approval, validate the provenance of the inputs or replace the release checks below.
+
 ## The path of a text
 
 1. **Written and merged** into the working branch, `claude/inquiry-uniform-fibres`, when the checks pass. That needs no approval and puts nothing online. While Astra is reviewing, the writer keeps the pull request open and answers there.

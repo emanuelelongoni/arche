@@ -54,7 +54,7 @@ These come first, because most of the others stand on them:
 
 [library/developments/README.md](../../../library/developments/README.md) and [library/drills/README.md](../../../library/drills/README.md) are the rules. The steps:
 
-1. **Read the design as a critic.** You did not write it, or it was some time ago, and no independent reviewer has read it. Rederive its statements. Correct what is wrong in the same pull request and say so. Read its `note`.
+1. **See whether it is begun**: `python3 tools/begun.py <inquiry>`, and open a draft pull request with your first page. **Read the design as a critic.** You did not write it, or it was some time ago, and no independent reviewer has read it. Rederive its statements. Correct what is wrong in the same pull request and say so. Read its `note`.
 2. **Read the neighbours**: each reading under `needs`, and the pages to which `leads` points or that point here. `python3 tools/levels.py --joined <tree>` names those of the written pages. Take up their words and signs, and their examples where they fit.
 3. **Write the page, its drills and its pictures.** The opening takes one minute and has a surprise in it, or a question one wants answered. Where a statement has several proofs worth knowing, draw how they hang together (`::proofs`), and say what each one shows that the others do not.
 4. **Certificates.** Opus 5.6 subagents write the Lean files for the drills and for `mathematics.yaml`, and are asked to report every fault that they find in the text. You compare each statement with the sentence it certifies.

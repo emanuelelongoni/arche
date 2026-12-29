@@ -5,6 +5,7 @@ import { developments } from "./developments";
 import { gather, type Gathered } from "./gather";
 import { hasPlan, readPlan, type Lack, type Links, type Plan, type PlanTree, type Role } from "./plan";
 import { PACK, ROOT } from "./repo";
+import { named } from "./theorem";
 
 export type { Role } from "./plan";
 
@@ -122,7 +123,7 @@ export function links(): Link[] {
               const there = at.get(name);
               if (!there || there.q === here.q) continue;
               const [a, b] = kind === "lead" ? [here, there] : [there, here];
-              out.push({ from: a.q, start: a.m, to: b.q, end: b.m, kind, reason });
+              out.push({ from: a.q, start: a.m, to: b.q, end: b.m, kind, reason: named(reason) });
             }
           };
           add(r.needs, "need");

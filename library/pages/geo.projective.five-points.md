@@ -70,7 +70,7 @@ Two points fix a line and three points fix a circle. One could guess that four a
 | conic | $6$ | $5$ | four are on one line |
 | curve of degree three | $10$ | $9$ | there are many exceptions |
 
-A common factor of the coefficients does not matter, so one point fewer is enough. (For the circle the first coefficient is already chosen.) *Each point is one linear equation.* So there always is a curve. The question is only whether the equations are independent, and the last column says when they are not.
+A common factor of the coefficients does not matter, so one point fewer is enough. (For the circle the first coefficient is already chosen.) *Each point is one linear equation.* For lines, for conics and for curves of degree three the equations are homogeneous. So there always is a solution other than zero, and the question is only whether it is the only one up to a factor. For the circle the first coefficient is fixed, and through three points of a line there is no circle at all. The last column says when something goes wrong.
 
 For the comet: no four points of an orbit are on one line, not even three. So five places are enough.
 

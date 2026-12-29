@@ -92,7 +92,7 @@ Two conics have no common line. In how many points can they meet at most? Use th
 Suppose that they have five common points. If four of these are on one line, the line belongs to both conics, by the argument with three zeros. So no four are on one line, and the theorem says that the two equations are proportional. Then the two conics are equal, and we do not call this two conics. So they meet in at most four points.
 :::
 
-This is a strong tool. *To show that a curve is no conic, show that it shares five points with a conic and is not equal to it.* Here is a case where the eye is wrong.
+This is a strong tool. *To show that a curve is no conic, show that it shares five points, no four of them on one line, with a conic and is not equal to it.* Here is a case where the eye is wrong.
 
 Walk around an elliptic table, always at the distance $1$ from its edge. [Your way][^walk] looks like an ellipse, a little larger than the table. Is it one?
 
@@ -111,7 +111,7 @@ So the way around an ellipse that is no circle [need not be an ellipse](/atom/ge
 
 ## One point finds all others
 
-Five points fix the conic. How does one find its other points? Stand on one of its points and look around. *Each line through this point meets the conic in just one other point,* and an equation of degree two with one known zero is an equation of degree one for the other.
+Five points fix the conic. How does one find its other points? Stand on one of its points and look around. *Each line through this point, except the tangent, meets the conic in just one other point,* and an equation of degree two with one known zero is an equation of degree one for the other.
 
 Take our table and the point $(-4, 0)$. The lines through it are $y = t(x + 4)$.
 
@@ -159,7 +159,7 @@ This was your guess about the fifth nail:
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Count the coefficients and not the shapes. Conditions that are linear equations always have a solution, if there are fewer equations than unknowns.
+- Count the coefficients and not the shapes. Homogeneous linear equations always have a solution other than zero, if there are fewer equations than unknowns.
 - That there is only one solution needs a proof. Two solutions can be combined, and this gives a free wish. Spend it on a third point of a line.
 - Two conics without a common line have at most four common points. This decides whether a curve is a conic.
 - If one solution of an equation of degree two is known, the lines through it find all others.

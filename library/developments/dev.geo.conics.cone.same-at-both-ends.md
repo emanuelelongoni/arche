@@ -86,7 +86,7 @@ And $u_1 - u_2 = (s_2 - s_1)\cos\alpha = d_1 + d_2$. This is not zero, so one ca
 :::
 
 :::atom geo.conics.dandelin-ellipse | A cut through all lines of the cone
-Let the plane $\langle X, m\rangle = \delta$ with $|m| = 1$ and $\delta > 0$ satisfy $\langle m, n\rangle > \sin\alpha$. Then there are exactly two balls inside the upper half of the cone that touch the cone and the plane. If they have the centres $s_1n$ and $s_2n$ with $s_1 < s_2$ and touch the plane in $F_1$ and $F_2$, the cut consists of all points of the plane with
+Let the plane $\langle X, m\rangle = \delta$ with $|m| = 1$ and $\delta > 0$ satisfy $\langle m, n\rangle > \sin\alpha$. Then there are exactly two balls inside the upper half of the cone that touch the cone in a circle and also touch the plane. If they have the centres $s_1n$ and $s_2n$ with $s_1 < s_2$ and touch the plane in $F_1$ and $F_2$, the cut consists of all points of the plane with
 
 $$|X - F_1| + |X - F_2| = (s_2 - s_1)\cos\alpha .$$
 :::
@@ -126,7 +126,7 @@ $$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 .$$
 Turn the plane further. The upper end of the cut runs away, and the large ball grows. When the plane is parallel to a line of the cone, there is no large ball any more. If it is steeper still, the plane cuts the other half of the cone, too, and there is a second ball again, but in the other half.
 
 :::atom geo.conics.dandelin-parabola | Parallel to a line of the cone
-If $\langle m, n\rangle = \sin\alpha$, there is one ball inside the cone that touches the cone and the plane. Let $F$ be its point of contact with the plane, and $\ell$ the line in which the plane meets the plane of the circle of contact. The cut consists of all points of the plane with the same distance from $F$ and from $\ell$.
+If $\langle m, n\rangle = \sin\alpha$, there is exactly one ball inside the cone that touches the cone in a circle and also touches the plane. Let $F$ be its point of contact with the plane, and $\ell$ the line in which the plane meets the plane of the circle of contact. The cut consists of all points of the plane with the same distance from $F$ and from $\ell$.
 :::
 
 :::pause
@@ -165,7 +165,7 @@ The last cases are the cuts through the tip of a cone, except the empty set and 
 ::drills equations
 
 :::write whole-proof proof | The two balls, from memory
-A plane cuts a cone, and two balls in the same half of the cone touch the cone and the plane, one on each side of the plane. Show without looking back that the sum of the distances to the two points of contact $F_1$ and $F_2$ is the same for all points $X$ of the cut.
+A plane cuts a cone, and two balls in the same half of the cone each touch the cone in a circle and touch the plane, one on each side of the plane. Show without looking back that the sum of the distances to the two points of contact $F_1$ and $F_2$ is the same for all points $X$ of the cut.
 +++ hint
 Compare two tangents from $X$ to the same ball.
 +++ hint

@@ -116,7 +116,7 @@ Does the ellipse with the half axes $\sqrt{k + c^2}$ and $\sqrt k$ always lie in
 :::pause
 The case $k = 0$ lies between the two others. Kick two balls from $(0, 3)$, one towards $(2.64, 0)$ and one towards $(2.65, 0)$. How different are their paths? ($\sqrt7 = 2.6457\dots$)
 +++
-At first they are almost the same, and both come near to the long axis. But the first one has $k < 0$ and must cross between the foci each time. The second one has $k > 0$ and must run around both foci. So sooner or later they part. *A small change in the kick changes everything in the long run, but only here at the border.*
+At first they are almost the same, and both come near to the long axis. But the first one has $k < 0$ and must cross between the foci each time. The second one has $k > 0$ and must run around both foci. So sooner or later they part. *Elsewhere a small change in the kick may move the ball far away after many bounces, but the kind of the path stays. Only here at the border the kind changes, too.*
 :::
 
 ## Once more with folding
@@ -129,7 +129,7 @@ Show that $|F_2 - G| = |F_2 - G'|$. Look at the triangles $F_2PG$ and $F_2PG'$.
 Both have the side $PF_2$, and $|P - G| = |P - F_1| = |P - G'|$. What about the angles at $P$? Measure angles from the normal of the edge at $P$, to the left. Let $F_1$ have the angle $\omega$. Then $F_2$ has the angle $-\omega$. If $L$ has the angle $\varphi$, then $L'$ has $-\varphi$. So $G$ has the angle $2\varphi - \omega$ and $G'$ the angle $-2\varphi - \omega$. Seen from $F_2$ at $-\omega$ these are $2\varphi$ and $-2\varphi$. The angles are equally large. So the triangles have two equal sides and the same angle between them, and the third sides are equal.
 :::
 
-So all mirror images of $F_1$ in the lines of the path lie on *one circle around $F_2$*. [On the page before](/read/dev.geo.conics.light.forty-folds) this circle was the edge of the disc of paper, and the creases touched an ellipse. Here the lines of the path are the creases. If the radius of the circle is $2a'$, the inner ellipse is $2a'$ long.
+So all mirror images of $F_1$ in the lines of the path lie on *one circle around $F_2$*. [On the page before](/read/dev.geo.conics.light.forty-folds) this circle was the edge of the disc of paper, and the creases touched an ellipse. Here the lines of the path are the creases. If $k > 0$ and the radius of the circle is $2a'$, the inner ellipse is $2a'$ long. For $k < 0$ the lines belong to a hyperbola.
 
 :::write whole-proof proof | The number of the ball, from memory
 A line $L$ meets an ellipse with the foci $F_1$ and $F_2$ in the point $P$, and $L'$ is its mirror image in the tangent at $P$. For a line with the unit normal $n$ through $P$ let $k = \langle F_1 - P, n\rangle\langle F_2 - P, n\rangle$. You know that the segments from $P$ to the foci make equal angles with the tangent. Show without looking back that $k(L) = k(L')$, and conclude: if one line of the path of a ball passes between the foci, all of them do.

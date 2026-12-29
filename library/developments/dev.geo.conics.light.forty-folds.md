@@ -160,7 +160,7 @@ This was your guess about the creases:
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A broken way with a mirror becomes straight if one replaces a point by its mirror image. Here the straight way is a radius.
-- The creases that lay a point on a circle are the tangents of an ellipse. If the circle is replaced by a line, one gets a parabola.
+- The creases that lay a point inside a circle on this circle are the tangents of an ellipse. If the circle is replaced by a line, one gets a parabola.
 - For the law of the mirror only the tangent counts. The way over the mirror itself need not be the shortest.
 - If something is multiplied by the same factor at each step, look for the right measure of it. Here it is the tangent of half the angle.
 :::

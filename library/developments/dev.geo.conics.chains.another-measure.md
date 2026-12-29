@@ -107,7 +107,7 @@ We return to the circles around the table. As one chain decides for all, we may 
 Let $D$ be the ellipse with the half axes $a > b$, and $S$ the circle with the same centre and the radius $R > a$. All chains close after three steps if and only if $R = a + b$, and after four steps if and only if $R^2 = a^2 + b^2$.
 :::
 
-Three steps were calculated on the last page, beginning at the top. There $h = R\,\frac{a^2 + b^2 - R^2}{a^2 - b^2 + R^2}$ is the height of the third side, and $h = -b$ becomes $(R - a - b)(R + a - b)(R + b) = 0$.
+Three steps were calculated on the last page, beginning at the top. There $h = R\,\frac{a^2 + b^2 - R^2}{a^2 - b^2 + R^2}$ is the height of the third side, and $h = -b$ becomes $(R - a - b)(R + a - b)(R + b) = 0$. (The third side also touches the ellipse if $h = b$. But this gives $R = b$, $a - b$ or $-a - b$, and none of these is larger than $a$.)
 
 :::pause
 Four steps: begin at the top $P = (0, R)$. Let the chain go to $Q$ and then to $P_2$. By symmetry the chain in the other direction is the mirror image. Where must $P_2$ be, if the chain closes after four steps? What does this say about the two tangents through $Q$?
@@ -119,7 +119,7 @@ So the circle that contained the corners of the boxes is also the circle in whic
 
 ## Back to the ball
 
-A ball on an elliptic table [touches a smaller ellipse with the same foci with each line of its path](/read/dev.geo.conics.table.never-forgets), if it does not pass between the foci. So its path is a chain of tangents. By Poncelet's theorem, if one path around this inner ellipse is closed after $n$ bounces, all are. And the lengths?
+A ball on an elliptic table [touches a smaller ellipse with the same foci with each line of its path](/read/dev.geo.conics.table.never-forgets), if its lines pass neither between the foci nor through one of them. So its path is a chain of tangents. By Poncelet's theorem, if one path around this inner ellipse is closed after $n$ bounces, all are. And the lengths?
 
 :::atom geo.table.equal-lengths | Equal lengths
 Let $S$ and $D$ be ellipses with the same foci and different half axes, $D$ inside $S$, and suppose that all chains close after $n \ge 3$ steps. Then all closed chains have the same length.
@@ -159,7 +159,7 @@ This was your guess about what is equal in all steps:
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If a picture cannot be made simple by moving it, change the measure on it.
-- A map of a circle that keeps a measure with a positive density is a turn in disguise. For a turn all points behave alike.
+- Suppose a continuous one-to-one map of a circle keeps the sense of going around and a measure with a positive density. Then it is a turn in disguise. For a turn all points behave alike.
 - On a tangent a quadratic function has a double zero. So its root measures the distance from the point of contact.
 - An integral can be useful without being calculated.
 :::

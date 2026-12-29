@@ -68,7 +68,7 @@ Put yourselves at $(1, 0)$ and $(-1, 0)$. The equation of the curve will turn ou
 
 $$4x^2 - \tfrac43 y^2 = 1, \qquad x > 0 .$$
 
-A third listener gives a second curve of this kind, and the bang was where the two meet. *This is how one finds a storm, and how a telephone finds its place from the signals of several masts.*
+A third listener gives a second curve of this kind, and the bang was at a point where the two meet. There are only a few such points, often just one. *This is how one finds a storm, and how a telephone finds its place from the signals of several masts.*
 
 :::pause
 Your friend hears the bang exactly at the same time as you. Where was it? And what if the delay is six seconds or more?

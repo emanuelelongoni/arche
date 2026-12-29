@@ -70,7 +70,7 @@ So $f - \lambda g$ is zero on the whole conic. Then the equation $Q$ of the coni
 
 $$f - \lambda g = Q \cdot m$$
 
-with a linear form $m$. At the three common points of opposite sides the left side is zero. But they are not on the conic, since a side meets the conic only in its two corners. So $m$ is zero there. *The three points are on the line $m = 0$.*
+with a linear form $m$. It is not zero. Otherwise $f = \lambda g$, and $p_1p_2$ would be one of the lines $p_2p_3$, $p_4p_5$, $p_6p_1$ and contain a third corner. At the three common points of opposite sides the left side is zero. But they are not on the conic, since a side meets the conic only in its two corners. So $m$ is zero there. *The three points are on the line $m = 0$.*
 
 ## The other way round
 
@@ -188,7 +188,7 @@ In Pascal's theorem let $p_6$ move to $p_1$. Which side becomes the tangent? The
 
 It is not zero as a polynomial, because $p_1p_2$ is none of the lines $p_2p_3$, $p_4p_5$, $\tau$. So $m \ne 0$. At $X$ the forms $\ell_{12}$ and $\ell_{45}$ are zero, at $Y$ the forms $\ell_{51}$ and $\ell_{23}$, and at $Z$ the forms $\ell_{34}$ and $\tau$. So $f - \lambda g$ is zero at all three. None of them is on the conic: $X$ would have to be one of $p_1, p_2$ and one of $p_4, p_5$, the point $Y$ one of $p_2, p_3$ and one of $p_5, p_1$, and $Z$ one of $p_3, p_4$ and also $p_1$. So $m$ is zero at $X$, $Y$ and $Z$.
 
-(b) Draw $X$ and $Y$, then the line $XY$. It meets $p_3p_4$ in $Z$. The line $p_1Z$ is the tangent. (The line $XY$ is not the line $p_3p_4$. Otherwise $X$ would be a common point of $p_3p_4$ and $p_4p_5$, so $X = p_4$, but $X$ is on $p_1p_2$.)
+(b) Draw $X$ and $Y$, then the line $XY$. (It is $X \ne Y$: a common point of $p_1p_2$ and $p_5p_1$ is $p_1$, and $p_1$ is not on $p_4p_5$.) It meets $p_3p_4$ in $Z$. The line $p_1Z$ is the tangent. (The line $XY$ is not the line $p_3p_4$. Otherwise $X$ would be a common point of $p_3p_4$ and $p_4p_5$, so $X = p_4$, but $X$ is on $p_1p_2$.)
 
 *One draws a tangent of a curve that nobody has drawn.*
 :::

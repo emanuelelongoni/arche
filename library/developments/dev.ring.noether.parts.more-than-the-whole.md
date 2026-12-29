@@ -11,7 +11,7 @@ mathematics-changed: yes
 
 Let $K$ be a field. The ring $K[x, y]$ is generated as an ideal by the single element $1$. The ideal of all polynomials without terms of degree less than $100$ lies inside, and it needs [$101$ generators][^many]. So a part can need more than the whole. Can it be so bad that no finite number is enough?
 
-[^many]: One for each of $x^{100}, x^{99}y, \dots, y^{100}$. None of them can be spared, since the terms of degree $100$ form a space with these as a basis.
+[^many]: One for each of $x^{100}, x^{99}y, \dots, y^{100}$. No other list is shorter. This is a problem in [an earlier reading](/read/dev.ring.noether.hilbert.the-lowest-first).
 
 For the ideals of $K[x, y]$ [the answer is no](/read/dev.ring.noether.hilbert.the-lowest-first). But take a smaller ring. Let $A$ consist of the polynomials in $x$ and $y$ that become a constant if one puts $x = 0$. For example $3 + xy^7$ lies in $A$, and $y$ does not. In $A$ look at the ideal of all polynomials that become $0$. Every one of them is a multiple of $x$. Is $x$ a generator?
 
@@ -78,7 +78,7 @@ Let $I$ be an ideal of a ring $R$. Then $R$ is Noetherian if and only if $R/I$ i
 
 This gives many Noetherian rings. If a ring $A$ is made from a field or from the integers by sums and products of finitely many elements $a_1, \dots, a_n$, then it is a quotient of a polynomial ring in $n$ variables. [So it is Noetherian.][^fractions]
 
-[^fractions]: *Fractions too.* If $R$ is Noetherian and one allows some denominators, [every ideal of the new ring comes from the ideal of its numerators](/read/dev.ring.points.fractions.in-a-denominator) in $R$. So it has a finite list as well.
+[^fractions]: *Fractions too.* Let $R$ be Noetherian, allow [some denominators](/read/dev.ring.points.fractions.in-a-denominator), and let $J$ be an ideal of the new ring. The $a$ in $R$ with $\frac a1$ in $J$ form an ideal of $R$, with a finite list. As $\frac as = \frac1s \cdot \frac a1$, the same list generates $J$.
 
 ## A smaller ring
 
@@ -110,7 +110,7 @@ This is false, and $A$ is the example. [What $A$ looks like][^pinch] one can alm
 
 ## What would forbid it?
 
-Let $S$ be Noetherian and $A$ a smaller ring in it. Let $I$ be an ideal of $A$. In $S$ it generates a larger ideal, with a finite list, and [the list can be taken from $I$][^inside]: $t_1, \dots, t_k$. So every $a$ in $I$ is
+Let $S$ be Noetherian and $A$ a smaller ring in it. Let $I$ be an ideal of $A$. In $S$ it generates an ideal that may be larger, with a finite list, and [the list can be taken from $I$][^inside]: $t_1, \dots, t_k$. So every $a$ in $I$ is
 
 [^inside]: Each generator in $S$ is a finite combination of elements of $I$. Take all elements of $I$ that occur.
 

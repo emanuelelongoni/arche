@@ -103,7 +103,7 @@ Let $S$ be any set of words over a finite alphabet. There is a finite part $T$ o
 
 Nothing about the set $S$ was used. The words of the codes may use any alphabet. Andrzej Ehrenfeucht had conjectured this. It was open for years, although it speaks only of letters. In 1985 Michael Albert and John Lawrence proved it, and independently [Victor Guba][^guba].
 
-[^guba]: Guba's paper appeared in 1986. That integer polynomials have this power had been known since 1890. What was missing was the thought that a word is a matrix.
+[^guba]: Guba's paper appeared in 1986. That integer polynomials have this power had been known since 1890. What was missing was the thought of using it for words.
 
 And the finite test itself? [The proof does not find it.][^nofind] It says that the ideal of all equations has a finite list, and Hilbert's theorem does not show such a list.
 
@@ -129,7 +129,7 @@ Let $g$ and $h$ be codes that agree on $T$. Put the entries of $\mu(g(a)), \mu(g
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To use a theorem about equations, turn the objects into points and the question into equations.
-- Words can be matrices without loss, because the order counts for both. The larger row shows the first letter.
+- Words can be matrices without loss, if one chooses the two matrices well. The larger row then shows the first letter.
 - Two codes agree on a word if four polynomials are $0$ at a point. So finitely many words say as much as infinitely many.
 - The proof uses nothing about the set of words, and therefore it does not find the test.
 :::

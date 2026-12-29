@@ -31,7 +31,7 @@ For $I = (xy, xz)$ one can begin with the product $xy$. This gives $(x)$ and $(y
 [^tree]: ![tree]
   Two cuts and three leaves. The leaf $(x, y)$ is not needed. Its line lies in the plane.
 
-Write some products yourself, and see how they fall apart.
+Write some products yourself, and see how they fall apart. For the count of pieces let $K$ be infinite. Over a finite field each single point is a piece.
 
 ::live ring-noether/cuts
 
@@ -87,7 +87,7 @@ For (b) let $Q$ be a prime ideal that contains $I$. If each $P_i$ had an element
 For (c) let $a$ lie in all $P_i$. Then $a^n$ lies in $P_1 \cdots P_n$ and so in $I$. Conversely, if a power of $a$ lies in $I$, it lies in each $P_i$, and then so does $a$.
 :::
 
-For every commutative ring one knows that [the elements with a power in $I$ are those that lie in all prime ideals over $I$](/read/dev.ring.spec.radical.zero-everywhere). There one needs Zorn's lemma to find enough prime ideals. Here finitely many are enough, and the climb alone gives them.
+For every commutative ring one knows that [the elements with a power in $I$ are those that lie in all prime ideals over $I$](/read/dev.ring.spec.radical.zero-everywhere). (There this is shown for $I = 0$. Apply it to $R/I$.) There one needs Zorn's lemma to find enough prime ideals. Here finitely many are enough, and the climb alone gives them.
 
 ::drills find
 
@@ -101,7 +101,7 @@ The polynomial $x^2(x - 1)^2 + y^2$ [generates a prime ideal][^prime] in $\mathb
 A sum of two squares is $0$ only if both are. So $y = 0$, and $x = 0$ or $x = 1$. There are just two points, $(0, 0)$ and $(1, 0)$. Each of them is a piece of its own.
 :::
 
-[^prime]: A product of two polynomials of degree one in $y$ would have to be $(y + g)(y - g)$ with $g^2 = -x^2(x - 1)^2$, and there is no such real $g$.
+[^prime]: A product of two polynomials of degree one in $y$ would have to be $(y + g)(y - g)$ with $g^2 = -x^2(x - 1)^2$, and there is no such real $g$. So the polynomial is irreducible. As factorisation in $\mathbb{R}[x, y]$ is unique, it generates a prime ideal.
 
 The ideal does not know all that vanishes on these two points. For example $y$ vanishes there, and does not lie in the ideal. So begin with a set $V$ of solutions, and take for $I$ *all* polynomials that are $0$ on $V$. Now it works: let $P_1, \dots, P_n$ be the minimal prime ideals over this $I$. Then the zeros of each $P_i$ are one piece, and together they are $V$. The proof is short, and it is one of the problems below.
 
@@ -119,7 +119,7 @@ What follows for this ring?
 It has an ideal over which infinitely many prime ideals are minimal. In a Noetherian ring there are only finitely many. So this ring is not Noetherian. One can even name a climb: the functions that are $0$ at $k\pi$ for all $k \ge n$ form an ideal $I_n$, and these grow with $n$.
 :::
 
-*Infinitely many pieces and an endless climb belong together.*
+*Where infinitely many prime ideals are minimal over one ideal, some climb never ends.* The converse is false. Take infinitely many variables, and let every product of two of them be $0$. Then there is only one prime ideal, but $(x_1) \subset (x_1, x_2) \subset \cdots$ climbs for ever.
 
 ::drills count
 

@@ -27,7 +27,7 @@ with Fig("union", 182) as f:
         f.path(f"M{cx - rx} 90a{rx} {ry} 0 1 0 {2 * rx} 0a{rx} {ry} 0 1 0 {-2 * rx} 0", "l" if i in (2, 4) else "h")
     f.dot(124, 76, "a"); f.text(124, 66, "_a_", size=16)
     f.dot(206, 88, "b"); f.text(206, 78, "_b_", size=16)
-    f.dot(172, 112, "c"); f.text(166, 132, "_a_ + _b_", size=16)
+    f.dot(200, 118, "c"); f.text(166, 122, "_a_ + _b_", size=16)
 with Fig("stairs", 190) as f:
     for n, x0 in ((3, 14), (5, 70), (7, 150)):
         w, h, y = 12, 20, 166

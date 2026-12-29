@@ -76,7 +76,7 @@ Now back to our ideal $I$. Each of its elements kills something. So $I$ is cover
 
 With two prime ideals this is easy. Let $a$ in $I$ lie outside $P_1$, and $b$ in $I$ outside $P_2$. Then $a$ lies in $P_2$ and $b$ in $P_1$, so $a + b$ lies in neither.
 
-With three a sum is not enough. [Take the eight elements][^three] $c + dx + ey$ with $c, d, e$ modulo $2$, where $x^2 = xy = y^2 = 0$. The ideal $(x, y)$ has the four elements $0, x, y, x + y$. It is covered by the three ideals $\{0, x\}$, $\{0, y\}$ and $\{0, x + y\}$, and lies in none of them. These three are not prime, since $x^2 = 0$ lies in $\{0, y\}$ and $x$ does not.
+With three a sum is not enough. [Take the eight elements][^three] $c + dx + ey$ with $c, d, e$ modulo $2$, where $x^2 = xy = y^2 = 0$. The ideal $(x, y)$ has the four elements $0, x, y, x + y$. It is covered by the three ideals $\{0, x\}$, $\{0, y\}$ and $\{0, x + y\}$, and lies in none of them. These three are not prime. Each contains $x^2 = 0$ and $y^2 = 0$, but none contains both $x$ and $y$.
 
 [^three]: ![three]
   A plane with four points, covered by three lines through $0$.
@@ -142,7 +142,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - To find a common partner, look at what is killed, and choose something that is killed by as much as possible.
 - Its annihilator is a prime ideal. Every element that kills something lies in such a prime ideal, and there are only finitely many.
-- An ideal that is covered by finitely many prime ideals lies in one of them. For other ideals this is false.
+- An ideal that is covered by finitely many prime ideals lies in one of them. For three or more ideals that are not prime this can fail.
 - Generators that kill something are not enough. All their sums must do so.
 - In a ring that is not Noetherian each element can have its own partner, and there is none for all.
 :::

@@ -57,7 +57,7 @@ export default function Codes() {
           {agree("ab") && agree("aabb") ? " As they agree on ab and on aabb, they agree on all words with first n times a and then n times b." : ""}
         </p>
         <p>
-          As matrices, row by row: ({m[0][0]}, {m[0][1]}), ({m[0][2]}, {m[0][3]}) and ({m[1][0]}, {m[1][1]}), ({m[1][2]}, {m[1][3]}).
+          As matrices, with <i>A</i> for 0 and <i>B</i> for 1 as below, row by row: ({m[0][0]}, {m[0][1]}), ({m[0][2]}, {m[0][3]}) and ({m[1][0]}, {m[1][1]}), ({m[1][2]}, {m[1][3]}).
         </p>
       </div>
     </>

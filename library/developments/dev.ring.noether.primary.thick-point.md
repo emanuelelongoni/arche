@@ -18,7 +18,7 @@ A *prime* ideal is one that contains a product only if it contains a factor. Whi
 :::pause
 Can $(4, X)$ be a product of prime ideals? Can it be an intersection of powers of prime ideals?
 +++
-All prime ideals that occur would contain $(4, X)$, so all would be equal to $P$. A product is then a power of $P$, and an intersection of powers of $P$ is a power of $P$ too. But $P$ is too large. And $P^2, P^3, \dots$ do not contain $X$. So neither is possible.
+All prime ideals that occur would contain $(4, X)$, so all would be equal to $P$. A product is then a power of $P$, and an intersection of finitely many powers of $P$ is a power of $P$ too. But $P$ is too large. And $P^2, P^3, \dots$ do not contain $X$. So neither is possible.
 :::
 
 :::write guess line
@@ -51,9 +51,9 @@ Prime ideals are primary. In the integers the primary ideals are $0$ and the $(p
 
 ## What cannot be split
 
-Now let $R$ be *Noetherian*, so that [no climb of ideals goes on for ever](/read/dev.ring.noether.finish.what-is-missing). We want to write every ideal as an intersection of primary ideals. As with numbers, split as long as it is possible: write $I = I_1 \cap I_2$ with two larger ideals, and go on with these. This ends. For if it failed for some ideals, take one that is as large as possible. It is not primary itself. If it can be split, both parts are larger and hence good, and then it is good too.
+Now let $R$ be *Noetherian*, so that [no climb of ideals goes on for ever](/read/dev.ring.noether.finish.what-is-missing). We want to write every ideal other than the whole ring as an intersection of primary ideals. As with numbers, split as long as it is possible: write $I = I_1 \cap I_2$ with two larger ideals, and go on with these. This ends. For if it failed for some ideals, take one that is as large as possible. It is not primary itself. If it can be split, both parts are larger and hence good, and then it is good too.
 
-So the question is whether an ideal that cannot be split is primary. We may calculate modulo this ideal, so let it be $0$. Suppose that $ab = 0$, and that no power of $b$ is $0$. We must show that $a = 0$. We look for two ideals other than $0$ whose intersection is $0$. The first is $(a)$. For the second take $(b^n)$ with a large $n$.
+So the question is whether an ideal, other than the whole ring, that cannot be split is primary. We may calculate modulo this ideal, so let it be $0$. Suppose that $ab = 0$, and that no power of $b$ is $0$. We must show that $a = 0$. We look for two ideals other than $0$ whose intersection is $0$. The first is $(a)$. For the second take $(b^n)$ with a large $n$.
 
 :::pause
 Which elements does $b$ kill, which does $b^2$ kill, and so on? What happens in the Noetherian ring? Now let $y$ lie in $(a)$ and in $(b^n)$.
@@ -63,7 +63,7 @@ The elements that $b^n$ kills form an ideal, and it grows with $n$. So from some
 Let $y = db^n$ be also a multiple of $a$. Then $yb = 0$, because $ab = 0$. So $db^{n+1} = 0$, hence $db^n = 0$, and $y = 0$. So $(a) \cap (b^n) = 0$. As $0$ cannot be split and $(b^n) \ne 0$, we get $(a) = 0$.
 :::
 
-*What cannot be split is primary.* So we have the decomposition. If two components have the same radical, [their intersection is again primary][^collect] with this radical, and we put them together. If a component contains the intersection of the others, we leave it out. What remains is called a *minimal* decomposition.
+*An ideal other than the whole ring that cannot be split is primary.* So we have the decomposition. If two components have the same radical, [their intersection is again primary][^collect] with this radical, and we put them together. If a component contains the intersection of the others, we leave it out. What remains is called a *minimal* decomposition.
 
 [^collect]: Let $ab$ lie in $Q \cap Q'$ and $a$ not, say not in $Q$. Then $b$ lies in the common radical. So a power of $b$ lies in $Q$ and a power in $Q'$, and a high power in both.
 
@@ -157,7 +157,7 @@ Let $y$ lie in $(a)$ and in $(b^n)$. From $y = ra$ we get $yb = rab = 0$. From $
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - In a Noetherian ring every ideal other than the whole ring is a finite intersection of primary ideals. Modulo such an ideal whatever kills something other than $0$ has a power that is $0$.
-- An ideal that cannot be split is primary. The reason is that the elements killed by $b$, $b^2$, $b^3$ and so on cannot go on growing.
+- An ideal other than the whole ring that cannot be split is primary. The reason is that the elements killed by $b$, $b^2$, $b^3$ and so on cannot go on growing.
 - Everybody finds the same prime ideals, and the same components for those that contain no other.
 - The remaining components sit inside the zeros of others and are not determined.
 - A primary ideal need not be a power of a prime ideal, and a power of a prime ideal need not be primary.

@@ -37,7 +37,7 @@ So we have to show that one more variable does no harm. All rings on this page a
 
 Take an ideal $J$ of integer polynomials in one variable. Let it consist of all polynomials whose coefficients of $1$ and of $X$ are even. How do we find a list of generators?
 
-It is natural to divide. If $f$ and $g$ have the same leading coefficient, one can subtract a multiple $X^k g$ from $f$, and the highest term disappears. So let us look for polynomials in $J$ whose leading coefficients generate all leading coefficients. One is enough: $X^2$ lies in $J$, and its leading coefficient is $1$.
+It is natural to divide. If $f$ and $g$ have the same leading coefficient, and the degree of $g$ is not larger than that of $f$, one can subtract a multiple $X^k g$ from $f$, and the highest term disappears. So let us look for polynomials in $J$ whose leading coefficients generate all leading coefficients. One is enough: $X^2$ lies in $J$, and its leading coefficient is $1$.
 
 :::pause
 Does $X^2$ generate $J$?
@@ -84,7 +84,7 @@ Let $R$ be a Noetherian ring. Then the polynomial ring $R[X]$ is Noetherian.
 
 This is [Hilbert's basis theorem][^hilbert] of 1890. A game among polynomials was turned into a game among coefficients, which must end. [An older proof](/atom/ring.chains.hilbert.proof) collects generators for the leading coefficients of all degrees up to a certain one.
 
-[^hilbert]: *Finite without a list.* Mathematicians before Hilbert had calculated such lists with great labour, case by case. His proof showed at one stroke that a list exists, and did not show the list. Some found this hard to accept.
+[^hilbert]: *Finite without a list.* Mathematicians before Hilbert had calculated finite lists of invariants with great labour, case by case. His theorem showed at one stroke that such lists exist, and did not show them. Some found this hard to accept.
 
 ::drills lowest
 

@@ -44,7 +44,7 @@ export default function Missing() {
         </p>
         <p>
           {bound === null
-            ? "Every number is missing still. As the next one can be as large as you like, no bound for the rest of the game is known."
+            ? "Every number other than 0 is missing still. The next one can have as many prime factors as you like, so no bound for the rest of the game is known."
             : bound === 0
               ? "Nothing is missing any more. The game is over."
               : `${d} has ${bound} prime factor${bound > 1 ? "s" : ""}. So at most ${bound} more name${bound > 1 ? "s" : ""} can follow.`}

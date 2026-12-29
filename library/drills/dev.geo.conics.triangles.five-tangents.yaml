@@ -1,0 +1,96 @@
+owner: dev.geo.conics.triangles.five-tangents
+piles:
+- name: triangles
+  title: All or none
+  show: 4
+  note: '*One case decides.* Take the one that is easiest to calculate. And count tangents: five fix a conic.'
+  items:
+  - id: dev.geo.conics.triangles.five-tangents/circle-around-table
+    marks: {purpose: one-case-decides, capability: apply, about: [geo.table.triangles-close], needs: [], world: an ellipse in a circle, load: 2}
+    form: numbers
+    question: An ellipse with the half axes $a = 2$ and $b = 1$ lies in a circle of radius $R$ with the same centre. A triangle that begins at the top $(0,
+      R)$ has its third side at the height $R\,\frac{a^2 + b^2 - R^2}{a^2 - b^2 + R^2}$.
+    rows:
+    - Twelve times this height, for $R = 3$
+    - In how many points of the circle does a closed triangle begin for $R = 2.5$?
+    answer:
+    - -12
+    - 0
+    explanation: For $R = 3$ the height is $3 \cdot \frac{5 - 9}{3 + 9} = -1 = -b$, so all triangles close. For $R = 2.5$ it is $2.5 \cdot \frac{-1.25}{9.25}
+      \approx -0.34$, so the one from the top does not close, and then none does.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.triangles.five-tangents/six-on-a-circle
+    marks: {purpose: check-the-hypothesis, capability: recognise, about: [geo.table.two-triangles], needs: [], world: two triangles in a circle, load: 2,
+      belief: The two triangles must fit around the same ellipse.}
+    form: choice
+    question: Two triangles have six different corners on a circle. When do their six sides touch one conic?
+    options:
+    - always
+    - only if one arises from the other by a turn
+    - only if both have the same inscribed circle
+    - only if their areas are equal
+    notes:
+    - ''
+    - Did the proof with Pascal's theorem use anything like this?
+    - Then the conic would be a circle. Is this demanded?
+    - Did the proof speak of areas?
+    answer: 0
+    explanation: Pascal's theorem gives the line $UVW$ for any six different points of a conic, and the test for six lines needs nothing else.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.triangles.five-tangents/order-for-pascal
+    marks: {purpose: choose-the-order, capability: apply, about: [geo.table.two-triangles.proof], needs: [], world: six points on a conic, load: 2}
+    form: choice
+    question: Pascal's theorem is to speak of the common point of $AB$ and $A'B'$. In which order may you take the six points?
+    options:
+    - $A, B, C, A', B', C'$
+    - $A, B, A', B', C, C'$
+    - $A, A', B, B', C, C'$
+    - $A, B, C, B', C', A'$
+    notes:
+    - ''
+    - The first side is $AB$. Which is the fourth?
+    - Is $AB$ a side at all?
+    - The first side is $AB$. Which is the fourth?
+    answer: 0
+    explanation: The first side $AB$ is opposite to the fourth, and here this is $A'B'$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.triangles.five-tangents/euler-numbers
+    marks: {purpose: one-case-decides, capability: apply, about: [geo.conics.euler-triangle], needs: [], world: two circles, load: 1}
+    form: numbers
+    question: A triangle has the circle through its corners with $R = 8$ and the inscribed circle with $r = 3$.
+    rows:
+    - the distance of the two centres
+    answer:
+    - 4
+    explanation: $d^2 = 64 - 48 = 16$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.triangles.five-tangents/quadrilaterals
+    marks: {purpose: check-the-method, capability: explain, about: [geo.table.triangles-close.proof], needs: [], world: chains of four tangents, load: 3,
+      belief: The proof carries over word for word to every number of sides.}
+    form: choice
+    question: 'Someone wants to prove the same for quadrilaterals between two ellipses: "Two quadrilaterals with corners on $S$ have eight sides. These
+      touch one conic. Seven of them touch $D$." Where is the gap?'
+    options:
+    - It is not known that the eight sides of two such quadrilaterals touch one conic, and in general they do not.
+    - Seven tangents do not fix a conic.
+    - Two quadrilaterals always have a common corner.
+    - Quadrilaterals between two ellipses never close.
+    notes:
+    - ''
+    - Five are enough.
+    - Turn one of them a little.
+    - Think of the way of length $20$ on the table.
+    answer: 0
+    explanation: A single quadrilateral has only four sides, so for eight lines one needs three conditions. For six lines it was only one, and Pascal's
+      theorem gave just this one.
+    lean:
+      status: open
+      scope: To be written.

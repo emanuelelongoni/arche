@@ -21,6 +21,9 @@ const GIVEN: { name: string; m: Map2 }[] = [
 const KEYS = ["a", "b", "c", "d"] as const;
 const own = kept({ m: GIVEN[0].m, at: 0 });
 const S = 72;
+// Is x more than its two decimals show?
+const cut = (x: number, places = 2) => Math.abs(x * 10 ** places - Math.round(x * 10 ** places)) > 1e-6;
+const about = (m: Map2) => (KEYS.some((k) => cut(m[k])) ? "≈" : "=");
 const Four = ({ m }: { m: Map2 }) => (
   <span className="mat">
     {KEYS.map((k) => (
@@ -32,7 +35,7 @@ const Chosen = () => {
   const { m } = own.use();
   return <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => KEYS.every((k) => g.m[k] === m[k]))} on={(i) => own.set({ m: GIVEN[i].m })} label="A map to begin with" />;
 };
-const side = (d: number) => `${n(Math.abs(d))}°${Math.abs(d) < 0.005 || Math.abs(d) > 179.99 ? "" : d > 0 ? " to the left" : " to the right"}`;
+const side = (d: number) => `${cut(d) ? "about " : ""}${n(Math.abs(d))}°${Math.abs(d) < 0.005 || Math.abs(d) > 179.99 ? "" : d > 0 ? " to the left" : " to the right"}`;
 
 /** The reader's own map as a stretch and then a map that keeps lengths (`steps`), and the nearest map that keeps lengths (`near`). */
 export default function OwnPolar({ show = "steps" }: { show?: "steps" | "near" }) {
@@ -97,9 +100,9 @@ function Steps() {
         </Sheet>
         <div className="duo__say" aria-live="polite" style={{ "--say": "16em" } as React.CSSProperties}>
           <p>
-            <i>A</i> = <Four m={m} /> &ensp; <i>P</i> = <Four m={P} />
+            <i>A</i> = <Four m={m} /> &ensp; <i>P</i> {about(P)} <Four m={P} />
           </p>
-          <p>{exact ? <><i>U</i> = <Four m={U} /></> : <>One possible <i>U</i> is <Four m={U} />.</>}</p>
+          <p>{!exact && "One possible choice: "}<i>U</i> {about(U)} <Four m={U} /></p>
           {none ? (
             <p className="big">Everything is pressed to 0. Every U would do.</p>
           ) : (
@@ -132,30 +135,35 @@ function Near() {
   const s = mirror ? -1 : 1;
   // The best angle among the turns, or among the reflections.
   const best = (Math.atan2(m.c - s * m.b, m.a + s * m.d) * 180) / Math.PI;
-  const [c, d] = unit(at);
+  // In this kind all maps are equally near.
+  const same = Math.hypot(m.c - s * m.b, m.a + s * m.d) < 1e-9;
+  const near = (t: number) => Math.abs(((t - best + 540) % 360) - 180) < 1.3;
+  // The cross lies exactly at the best place as soon as it comes close, also if A is what moves.
+  const lies = !same && near(at) ? best : at;
+  const right = same || lies === best;
+  const [c, d] = unit(lies);
   const Q = { a: c, b: -s * d, c: d, d: s * c };
   const [s1, s2] = singular(m);
   const [now, least] = [apart(m, Q), (s1 - 1) ** 2 + (s2 - 1) ** 2];
-  const done = now - least < 1e-6;
-  const turn = (t: number) => setAt(Math.abs(((t - best + 540) % 360) - 180) < 1.3 ? best : Math.round(t));
+  const done = right && (!exact || (mirror === 1) === reflects);
+  const turn = (t: number) => setAt(!same && near(t) ? best : Math.round(t));
   const [p, q]: P2[] = [[m.a, m.c], [m.b, m.d]];
-  const right = Math.abs(((at - best + 540) % 360) - 180) < 1e-6;
   return (
     <>
       <p>{say("The thick arrows are the columns of your *A*. Lay the cross *Q* as near to them as you can: turn it, or take a reflected one.")}</p>
       <Choose names={["a turned cross", "a reflected cross"]} at={mirror} on={setMirror} label="The kind of Q" />
       <div className="duo">
-        <Sheet svg={svg} s={S} label={`The columns of A, and a cross turned by ${dec(at, 0)} degrees`}>
+        <Sheet svg={svg} s={S} label={`The columns of A, and a cross turned by ${dec(lies, 0)} degrees`}>
           <path className="goal" strokeDasharray="4 5" d={`M${to([Q.a, Q.c], S)}L${to(p, S)}M${to([Q.b, Q.d], S)}L${to(q, S)}`} />
           <Arrow v={p} s={S} kind="a" />
           <Arrow v={q} s={S} kind="b" />
           <Arrow v={[Q.a, Q.c]} s={S} kind="a" thin />
           <Arrow v={[Q.b, Q.d]} s={S} kind="b" thin />
-          <Grip svg={svg} x={CX + Q.a * S} y={CY - Q.c * S} now={Math.round(at)} kind="a" label="Turn the cross Q" move={(x, y) => turn((Math.atan2(CY - y, x - CX) * 180) / Math.PI)} nudge={(d) => turn(Math.round(at) + d * 2)} />
+          <Grip svg={svg} x={CX + Q.a * S} y={CY - Q.c * S} now={Math.round(lies)} kind="a" label="Turn the cross Q" move={(x, y) => turn((Math.atan2(CY - y, x - CX) * 180) / Math.PI)} nudge={(d) => turn(Math.round(lies) + d * 2)} />
         </Sheet>
         <div className="duo__say" aria-live="polite" style={{ "--say": "12em" } as React.CSSProperties}>
           <p className="big">
-            In squares the four differences add up to {n(now, 3)}
+            In squares the four differences add up to {cut(now, 3) && "about "}{n(now, 3)}
             {done ? ", and nothing is nearer." : "."}
           </p>
           <p>
@@ -164,10 +172,10 @@ function Near() {
                 ? say("Your *Q* is the factor *U* of the polar decomposition, and the only nearest one.")
                 : say("*A* has no inverse. So there are other maps that are just as near, among them one of the other kind.")
               : right
-                ? say(`Among the ${mirror ? "reflections" : "turns"} this is the best one. But ${mirror ? "a turn" : "a reflection"} comes nearer, because the determinant of *A* is ${reflects ? "negative" : "positive"}.`)
-                : `The least possible is (σ₁ − 1)² + (σ₂ − 1)² = ${n(least, 3)}.`}
+                ? say(`${same ? `All ${mirror ? "reflections" : "turns"} are equally near.` : `Among the ${mirror ? "reflections" : "turns"} this is the best one.`} But ${mirror ? "a turn" : "a reflection"} comes nearer, because the determinant of *A* is ${reflects ? "negative" : "positive"}.`)
+                : `The least possible is (σ₁ − 1)² + (σ₂ − 1)² ${cut(least, 3) ? "≈" : "="} ${n(least, 3)}.`}
           </p>
-          {done && <p><i>Q</i> = <Four m={exact ? U : Q} /></p>}
+          {done && <p><i>Q</i> {about(Q)} <Four m={Q} /></p>}
         </div>
       </div>
     </>

@@ -55,7 +55,7 @@ export default function OwnAreas() {
               ? "This matrix is similar only to itself."
               : value
                 ? sure
-                  ? "A matrix with another smallest size is not similar to yours over the integers, even if it has the same polynomial. If the sizes agree, this test alone does not decide."
+                  ? `A matrix with another smallest size is not similar to yours over the integers, even if it has the same polynomial. ${value === 1 ? "But every matrix with the same polynomial and the smallest size 1 is similar to yours: where the area is 1 or −1, a vector and its image are a basis over the integers, and in it both matrices look the same." : "If polynomial and size agree, this test alone does not decide."}`
                   : "We have tried the coordinates up to 40. A vector further out could give less."
                 : "There is an eigenvector with whole coordinates. Then this smallest size says nothing more about the matrix."}
           </p>

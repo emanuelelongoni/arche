@@ -161,7 +161,7 @@ As $q(e) \ne 0$, the space is the direct sum of the line of $e$ and $e^\perp$. A
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - In a finite field with an odd number of elements a little more than half of the elements are squares, if one counts $0$. So two variables are enough for every value other than $0$.
-- The points of a conic are counted by the lines through one of them. There is one more or one less than there are elements, and the directions in which the form is zero decide.
+- In a finite field with an odd number of elements let $a, b, c$ be different from $0$. The points with $ax^2 + by^2 = c$ are counted by the lines through one of them. There is one more or one less than there are elements, and the directions in which the form is zero decide.
 - In each dimension $n \ge 1$ there are two kinds of nondegenerate forms. The determinant, up to squares, tells them apart.
 - For real forms there are $n + 1$ kinds. There one cannot always reach the value $1$.
 :::

@@ -1,11 +1,13 @@
 # The two proofs that a matrix is similar to its transpose. Every strut is a true dependence: what stands lower is used
 # by what stands higher.
 alt: >-
-  Two stems that rise from one root and meet at the top. Root: over every field an operator is a sum of cyclic pieces.
-  Left stem, by counting: the ranks of all h(A) tell the pieces; from this, A and its transpose have the same ranks, so
-  the same pieces. Right stem, by a matrix: for one piece there is a symmetric S for which SA is symmetric too; from
-  this, put together, SA is the transpose of A times S, with S invertible. At the top both arrive at: A is similar to its
-  transpose.
+  Two stems that rise from one root and meet at the top. Root: over every field an operator on a space of finite
+  dimension is a sum of cyclic pieces, and each polynomial in their list divides the next. Left stem, by counting: the
+  ranks of h(A) for all polynomials h determine this list; from this, since h(A) and h of the transpose have the same
+  rank for every h, A and its transpose have the same list. Right stem, by a matrix: for one piece there is an invertible
+  symmetric S for which SA is symmetric too; from this, put together and carried back to the first basis, SA is the
+  transpose of A times S, with S symmetric and invertible. At the top both arrive at: the square matrix A is similar to
+  its transpose.
 caption: 'The left proof says that the two are similar, but it shows no matrix that does it. The right one gives a matrix $S$, and a symmetric one.'
 height: {wide: 590, narrow: 660}
 ground: {wide: 434, narrow: 496}
@@ -16,19 +18,19 @@ rooms:
     narrow: [50, 44, 74, 68]
     tone: goal
   same:
-    text: '$A$ and $A^{\mathsf T}$ have the<br>same ranks, so the<br>same pieces'
+    text: '$h(A)$, $h(A^{\mathsf T})$: equal<br>ranks for every $h$,<br>so the same list'
     wide: [22, 202, 36, 104]
     narrow: [21, 204, 39, 112]
   ranks:
-    text: 'The ranks of all<br>$h(A)$ tell<br>the pieces'
+    text: 'The ranks of all<br>$h(A)$ tell<br>the list'
     wide: [22, 356, 36, 104]
     narrow: [21, 380, 39, 112]
   whole:
-    text: 'Together:<br>$SA = A^{\mathsf T}S$,<br>$S$ invertible'
+    text: 'Put together:<br>$SA = A^{\mathsf T}S$,<br>$S$ invertible'
     wide: [78, 202, 36, 104]
     narrow: [79, 204, 39, 112]
   one:
-    text: 'For one piece:<br>$S$ and $SA$<br>are symmetric'
+    text: 'One piece: $S$ and<br>$SA$ symmetric,<br>$S$ invertible'
     wide: [78, 356, 36, 104]
     narrow: [79, 380, 39, 112]
   root:

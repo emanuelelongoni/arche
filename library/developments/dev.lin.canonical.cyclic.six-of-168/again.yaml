@@ -4,9 +4,10 @@
   say: 'Move one vector $v \ne 0$ until $T^dv$ is a combination of the vectors before it. The coefficients give a monic polynomial $f$ with $f(T)v = 0$.
     The vectors $v, Tv, \dots, T^{d-1}v$ span a kept subspace, and there the matrix of $T$ is known from $f$ alone.'
 - part: A tempting cut
-  ask: 'The minimal polynomial is a power of one irreducible $p$. Why is the kernel of $p(T)$ the wrong place to begin?'
-  say: 'It may have no complement that $T$ keeps. For one cyclic vector with the polynomial $(t^2 + 1)^2$ over $\mathbb{R}$, every kept plane is the kernel
-    of $T^2 + 1$ itself. So one has to begin with a largest piece.'
+  ask: 'The minimal polynomial is a power of one irreducible $p$. Is the kernel of $p(T)$ a safe place to begin, if one looks for a complement that $T$ keeps?'
+  say: 'No. It may have no such complement. For one cyclic vector with the polynomial $(t^2 + 1)^2$ over $\mathbb{R}$, every kept plane is the kernel
+    of $T^2 + 1$ itself. A largest cyclic piece
+    always has such a complement. A smaller one may have one or not.'
 - part: The longest first
   ask: 'Which cyclic piece can always be split off, and how does one find its complement?'
   say: 'The piece of a vector $v$ that needs the whole minimal polynomial, of degree $d$. A linear function that sees only $T^{d-1}v$ among the vectors

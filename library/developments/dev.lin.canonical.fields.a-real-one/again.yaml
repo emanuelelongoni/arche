@@ -16,6 +16,7 @@
   say: 'For every polynomial $h$ the matrix $h(A^{\mathsf T})$ is the transpose of $h(A)$, and so has the same rank. These ranks decide. There is even an
     invertible symmetric matrix $S$ with $SA = A^{\mathsf T}S$.'
 - part: Fewer numbers than a field
-  ask: 'How can one see that two whole matrices that are similar over $\mathbb{Q}$ are not similar over the integers?'
-  say: 'If $Q$ and $Q^{-1}$ have whole entries, then $\det Q = \pm 1$. So the areas $\det(v, Av)$ for whole vectors $v$ are the same numbers up to sign
-    for both matrices. If one matrix gives the area $1$ and the other gives neither $1$ nor $-1$, there is no such $Q$.'
+  ask: 'Let $A$ and $B$ be whole matrices of size two that are similar over $\mathbb{Q}$. How can one see that they are not similar over the integers?'
+  say: 'Suppose that $QA = BQ$, where $Q$ and $Q^{-1}$ have whole entries. Then $\det Q = \pm 1$, and $\det(Qv, BQv) = \det Q \cdot \det(v, Av)$. While $v$ runs
+    through all whole vectors, so does $Qv$. So the areas $\det(v, Av)$ and $\det(w, Bw)$ of whole vectors are the same numbers up to sign. If one matrix
+    gives the area $1$ and the other gives neither $1$ nor $-1$, there is no such $Q$.'

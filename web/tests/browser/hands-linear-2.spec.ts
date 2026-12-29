@@ -149,3 +149,33 @@ test("four derivatives bring a function back", async ({ page }) => {
   for (let i = 0; i < 3; i++) await press.click();
   expect(await p.locator(".big").innerText()).toBe(first);
 });
+
+test("the nearest map: the cross lies at the best place also when the map is what moves", async ({ page }) => {
+  await open(page, at("svd.polar.hidden-turn"));
+  const steps = page.locator(".plate", { has: page.getByRole("button", { name: "after P and U" }) });
+  const near = page.locator(".plate", { has: page.getByRole("button", { name: "a reflected cross" }) });
+  const cross = slider(near, "Turn the cross Q");
+  await cross.focus();
+  for (let i = 0; i < 7; i++) await cross.press("ArrowLeft");
+  await expect(near).not.toContainText("and nothing is nearer");
+  await take(steps, "after P and U");
+  await slider(steps, "The image of (0, 1)").press("ArrowLeft");
+  await expect(near).toContainText("add up to about 0.127, and nothing is nearer.");
+  await expect(near).toContainText("Q ≈");
+  await take(near, "a reflected cross");
+  await expect(near).not.toContainText("and nothing is nearer");
+});
+
+test("the point lands on the roots of the determinant, and the curve stays in the picture", async ({ page }) => {
+  await open(page, at("canonical.fields.a-real-one"));
+  const p = page.locator(".plate", { has: page.getByRole("button", { name: "two bad numbers" }) });
+  await take(p, "two bad numbers");
+  const r = slider(p, "The number r");
+  await r.focus();
+  for (let i = 0; i < 12; i++) await r.press("ArrowLeft");
+  await expect(p).toContainText("For the root r ≈ 0.4142 the determinant of X + rY is 0.");
+  await expect(p.locator(".big")).toContainText("This r will not do.");
+  const heights = (await p.locator(".mix__curve").getAttribute("d"))!.match(/ -?[\d.]+/g)!.map(Number);
+  expect(Math.min(...heights)).toBeGreaterThanOrEqual(0);
+  expect(Math.max(...heights)).toBeLessThanOrEqual(300);
+});

@@ -45,7 +45,7 @@ export default function ClockCurve() {
           {c === 0 ? (
             <>
               <p className="big">{all.length === 1 ? "Only the point (0, 0)." : `${all.length} points, on two lines through (0, 0).`}</p>
-              <p>With 0 on the right side this is not a circle or an ellipse. These are the directions in which the form is zero. Take another right side, and draw lines through one of its points.</p>
+              <p>With 0 on the right side this is not a circle or an ellipse. {all.length === 1 ? "So there is no direction in which the form is zero." : "The two lines are the directions in which the form is zero."} Take another right side, and draw lines through one of its points.</p>
             </>
           ) : (
             <>

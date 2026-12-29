@@ -26,11 +26,12 @@ for (let g = 0; g < 60; g++) {
     assert(m > n || m === 400), (n = m), words(X.penWords("fraction", d, t + 1));
   }
 }
-// the plan of the text, row by row: always 5, and I take the smallest digit that differs from the next row
+// the number of the text: always 5, and I answer as in the piece
 {
-  const rows = X.fractions(20).flatMap(X.rowsOf), d = [];
-  for (let n = 0; n < 4; n++) d.push(5), d.push(rows[n](d.length) === 0 ? 1 : 0);
-  assert.equal(d.join(""), "51505150");
+  const d = [];
+  for (let n = 0; n < 4; n++) d.push(5), d.push(...X.reply("fraction", d));
+  assert.equal(d.join(""), "51505050");
+  assert(Math.abs(5099 / 9900 - 0.51505050505) < 1e-11);
 }
 {
   let d = "7071".split("").map(Number);

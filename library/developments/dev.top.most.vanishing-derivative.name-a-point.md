@@ -122,7 +122,7 @@ Let us go through the hypotheses once more, for each of them has its place.
 
 *Countably many.* The numbers $0, 1, 2, \dots$ can be listed. This is the least visible hypothesis and the one on which the proof stands: with more kinds of numbers than fit on a list, the closed sets $A_n$ could be single points.
 
-And the theorem of the beginning was used twice, first for the line and then for the dust. It is the second time that does the work. The same second step decides whether a function can be [a limit of continuous functions](/read/dev.top.most.pointwise-limit.with-more-patience).
+And the theorem of the beginning was used twice, first for the line and then for the dust. It is the second time that does the work. The same second step shows that some functions are [no limits of continuous functions](/read/dev.top.most.pointwise-limit.with-more-patience).
 
 :::recall guess
 This was your guess.

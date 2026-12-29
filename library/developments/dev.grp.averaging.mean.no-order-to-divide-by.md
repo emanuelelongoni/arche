@@ -35,7 +35,9 @@ Before the infinite, look back. What has been averaged so far?
 | any scalar product | a scalar product | the group keeps | sums of positive numbers are positive |
 | the number of points that $g$ leaves alone | the number of orbits | is a whole number | [one counts pairs in two ways](/read/dev.grp.actions.burnside.counting-orbits) |
 
-[Something that depends on a choice goes in][^machine], and something that the group keeps comes out. The same machine works for functions. If a finite group acts on the plane, the average of a polynomial over the group is a polynomial that the group does not change. From this Hilbert and Noether found that [finitely many such polynomials generate all others](/atom/ring.invariants.noether).
+[Something that depends on a choice goes in][^machine], and something that the group keeps comes out. The last row is the same machine as the others. The average of the matrices of all moves, $P = \frac1{|G|}\sum_g \rho(g)$, is a projection onto the vectors that no move changes. Its trace is the dimension of the space of these vectors. If the group moves points and one takes the lists of numbers at the points, the trace of $\rho(g)$ is the number of points that $g$ leaves alone, and a list that nobody changes is constant on each orbit. So the average number of fixed points is the number of orbits.
+
+The same machine works for functions. If a finite group acts on the plane, the average of a polynomial over the group is a polynomial that the group does not change. From this Hilbert and Noether found that [finitely many such polynomials generate all others](/atom/ring.invariants.noether).
 
 [^machine]: ![machine]
   A crooked shape goes in, a symmetric one comes out: the average of a curve over the three turns of a triangle.

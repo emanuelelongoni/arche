@@ -106,6 +106,16 @@ $h\left(\sum a_g\,g\right)h^{-1} = \sum a_g\,hgh^{-1}$. This is the same sum exa
 
 So $r$ is the number of classes. The permutations of three things have three classes: the identity, the three exchanges and the two turns. *So we have not forgotten a piece.*
 
+This makes a hard count easy. Take three cards and let two of them change places, again and again, each time any two. In how many ways are the cards in order after $k$ exchanges? Let $x$ be the sum of the three exchanges. The answer is the coefficient of $1$ in $x^k$.
+
+:::pause
+The sum $x$ commutes with everything, so it is a number on each piece: $3$, $-3$ and $0$ on the pieces of the dimensions $1$, $1$ and $2$. Multiplication by $\sum_g a_g\,g$ on the whole algebra has the trace $6a_1$. Why? Now compute the trace of $x^k$ in a second way.
++++
+Multiplication by $g \ne 1$ moves every element of the group, so its trace is $0$, and for $g = 1$ it is $6$.
+
+The algebra contains each piece as often as its dimension. So the trace of $x^k$ is $1 \cdot 3^k + 1 \cdot (-3)^k + 4 \cdot 0^k$. For $k \ge 1$ there are $\frac{3^k + (-3)^k}6$ ways: none for odd $k$, $3$ for $k = 2$ and $27$ for $k = 4$. *Orders of cards are no numbers, and still powers of numbers count them.*
+:::
+
 With these two rules one can often find all dimensions without knowing a single piece. The dimension one occurs at least once, since every group has the piece on which each $g$ is $1$.
 
 :::pause
@@ -148,7 +158,7 @@ So $m_i = d_i$. Each $V_i$ occurs, and each irreducible subspace is isomorphic t
 :::
 
 :::recall guess
-One can find the coefficients again, because a sum that acts as zero on all pieces is zero. For eight elements the squares of the sizes have the sum $8$: eight blocks of size $1$, or four of size $1$ and one of size $2$. This was your guess:
+One can find the coefficients again, because a sum that acts as zero on all pieces is zero. For eight elements the squares of the sizes have the sum $8$, and at least one size is $1$: eight blocks of size $1$, or four of size $1$ and one of size $2$. This was your guess:
 :::
 
 ## What to take with you

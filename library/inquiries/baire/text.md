@@ -368,6 +368,10 @@ Michael Fekete found such a series, and [Julius Pál reported it in 1914](https:
 
 The trick for the list is worth keeping. There were too many wishes. But each of them was near to one of the wishes on a list, and near was enough, because a wish that is fulfilled roughly has room around it.
 
+:::read R:dev.top.most.one-bound.hair-wide-targets | Targets as narrow as a hair stand on an endless road. Can equal strides hit infinitely many of them?
+Here a small change of the stride is the room. Many strides hit one target far away, and some of these hit the next one.
+:::
+
 :::try nowhere
 What does such a series do at a single point, for instance at $x = \frac12$? For which $x$ does it converge?
 +++ Ours

@@ -93,7 +93,7 @@ export const planWords = (plan, row) => {
   if (!row.length) return "Write the digits of your row.";
   const f = followed(plan, row), yes = f.filter((x) => x === "yes").length, last = f.lastIndexOf("yes");
   if (!yes) return "So far your row has never gone on as the plan says. If it stays so, it comes out of no game with this plan.";
-  return `Your row has gone on as the plan says ${yes === 1 ? "once" : `${yes} times`}, the last time after $0.${row.slice(0, last + 1).join("")}$. If this was the last time for ever, the row comes out of no game with this plan.`;
+  return `Your row has gone on as the plan says ${yes === 1 ? "once" : yes === 2 ? "twice" : `${yes} times`}, the last time after $0.${row.slice(0, last + 1).join("")}$. If this was the last time for ever, the row comes out of no game with this plan.`;
 };
 
 // ---- arrows ----

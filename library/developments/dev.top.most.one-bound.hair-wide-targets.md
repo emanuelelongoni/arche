@@ -136,6 +136,8 @@ The bound has moved to the ball around $0$. By stretching, $|f(v)| \le \frac{4c}
 This was your guess about the targets.
 :::
 
+There is such a stride, between $1$ and $1.01$ too, and it is no lucky exception. Most strides hit infinitely many targets. For one stride chosen by hand it may still be hard to say whether it is one of them.
+
 :::write whole-proof proof | Croft’s theorem, with nothing in front of you
 Let $f$ be continuous for all positive real numbers, and suppose that $f(nx) \to 0$ for each $x > 0$. Prove that $f(t) \to 0$ for $t \to \infty$. Mark the place where it is used that $f$ is continuous.
 +++ hint

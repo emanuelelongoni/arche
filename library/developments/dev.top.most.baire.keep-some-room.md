@@ -70,7 +70,7 @@ Try it. Whatever disc you choose, the next set goes straight through the middle 
 
 Now the whole construction. We are given closed sets $F_1, F_2, \dots$, none of which contains a disc, and somewhere a disc $B_0$ without its rim, in which we want to find a point.
 
-[Choose a disc $B_1$][^rooms] inside $B_0$ that is off $F_1$ even with its rim. Inside $B_1$ choose $B_2$, off $F_2$ even with its rim. Go on like this for ever. If some point lies in all these discs, it is off all the sets.
+[Choose a disc $B_1$][^rooms] inside $B_0$ that is off $F_1$ even with its rim. Inside $B_1$ choose $B_2$, off $F_2$ even with its rim. Go on like this for ever. If some point lies in all these discs, it is off all the sets. In your own game this has begun already. Every point of your last disc is off all the sets that you have dealt with, and nothing that you do inside it can change this.
 
 [^rooms]: ![rooms]
   A disc, a set that crosses it, a disc off this set, the next set, and so on.
@@ -148,7 +148,7 @@ The closure of $A$ consists of [all points that $A$ touches](/read/dev.top.nearn
 
 In the last two lines the theorem speaks. An interval is not meagre: closed sets without a ball do not fill it. And if the numbers that are not fractions were a union of countably many nowhere dense sets, we could add the single fractions to them, and the whole line would be meagre.
 
-The gain of the word is this. *If each of countably many properties holds for most points, then most points have all of them.* For countably many meagre sets together are again meagre, a list of lists being again a list. No percentage behaves like this. Two properties that hold for $99$ points in a hundred may hold together for only $98$, and after a hundred properties nothing need be left.
+The gain of the word is this. *If each of countably many properties holds for most points, then most points have all of them.* For countably many meagre sets together are again meagre, a list of lists being again a list. No percentage behaves like this. Two properties that hold for $99$ points in a hundred may hold together for only $98$, and after a hundred properties nothing need be left. (The two ways to speak can even [contradict each other](/read/dev.top.most.two-mosts.halving-the-umbrellas).) So it is enough to deal with one property at a time. For a walker with equal strides, for instance, it is enough to hit one of infinitely many small targets after the step number $N$, for one $N$ after the other. Then most strides [hit infinitely many of them](/read/dev.top.most.one-bound.hair-wide-targets).
 
 But a warning belongs to it. Among the fractions every set is meagre. So there most points have any property you like, also one that no point has at all. The word *most* is honest only in a space where no open set is meagre, except the empty one. Baire's theorem says that the complete spaces are of this kind.
 
@@ -157,6 +157,8 @@ But a warning belongs to it. Among the fractions every set is meagre. So there m
 :::recall guess
 This was your guess.
 :::
+
+What one has to know is not how many points the sets have, nor how thin they look. It is that each of them is closed and contains no disc, and that they fit on a list. Did you ask for one of these? The plane has to bring something too: it is complete.
 
 :::write whole-proof proof | The theorem, with nothing in front of you
 Let $X$ be a complete metric space, not empty, and let $F_1, F_2, \dots$ be closed sets none of which contains a ball. Prove that some point of $X$ lies in none of them. Mark the place where it is used that the sets are closed, and the place where completeness is used.

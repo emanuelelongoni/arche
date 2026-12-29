@@ -28,7 +28,9 @@ const says = (node, words) => (node.innerHTML = inline(words));
 const pick = (table, first, act) => choice(Object.entries(table).map(([k, v]) => [k, v.name ?? v]), first, act);
 /** An arrow from p to q, a little bent, that ends before the dot at q. */
 const arrow = (parent, p, q, r, bend, cls) => {
-  const d = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(...d) || 1, n = [-d[1] / l, d[0] / l], c = [(p[0] + q[0]) / 2 + n[0] * bend, (p[1] + q[1]) / 2 + n[1] * bend];
+  const d = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(...d) || 1, n = [-d[1] / l, d[0] / l], k = l < 60 ? 0.42 : 0.36;
+  // the bend goes towards the middle of the circle, past the numbers between p and q
+  const c = [0, 1].map((i) => (p[i] + q[i]) * k + n[i] * bend);
   const u = [q[0] - c[0], q[1] - c[1]], m = Math.hypot(...u) || 1, e = [q[0] - (u[0] / m) * r, q[1] - (u[1] / m) * r], a = Math.atan2(u[1], u[0]);
   S("path", { d: `M${p}Q${c} ${e}`, class: cls }, parent);
   tip(parent, e, a, cls.includes("open") ? "tip tip--open" : "tip");
@@ -115,7 +117,7 @@ export const pieces = {
         if (a === b) {
           const [x, y] = place(a).map((v) => v * 1.0), u = [x / 205, y / 205], c = [x + u[0] * 26, y + u[1] * 26];
           S("circle", { cx: c[0], cy: c[1], r: 12, class: cls }, svg);
-        } else arrow(svg, place(a), place(b), 19, Math.abs(a - b) === 1 || Math.abs(a - b) === N - 1 ? -16 : 26, cls);
+        } else arrow(svg, place(a), place(b), 19, 14, cls);
       }
       for (let n = 1; n <= N; n++) {
         const g = S("g", {}, svg), p = place(n);
@@ -177,7 +179,7 @@ export const pieces = {
     let h = [0.5, 0.8, 0.3, -0.4, 0], s = at.map(() => 0), m = 0, stages = [];
     const path = (cls) => S("path", { class: cls }, svg);
     S("line", { x1: 0, x2: 660, y1: 0, y2: 0, class: "axis" }, svg);
-    const band = path("series__band"), sum = path("series__sum"), mine = path("series__mine");
+    const band = path("series__band"), mine = path("series__mine"), sum = path("series__sum");
     const d = (xs, ys) => `M${xs.map((x, i) => `${px(x).toFixed(1)} ${py(Math.max(-1.12, Math.min(1.12, ys[i]))).toFixed(1)}`).join("L")}`;
     const thin = at.map((_, i) => i).filter((i) => i % 4 === 0 || i === at.length - 1), few = (v) => thin.map((i) => v[i]);
     const grips = h.map((_, i) => grip(svg, { label: () => `Height at ${(i + 1) / 5}: ${h[i].toFixed(2)}`, cls: "series__grip", step: 10, at: () => [px((i + 1) / 5), py(h[i])], to: ([, y]) => ((h[i] = Math.max(-1, Math.min(1, -y / 215))), draw(), tell("Let the series follow this curve.")) }));

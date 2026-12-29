@@ -14,8 +14,10 @@ piles:
     answer: [2, 0, 10]
     explanation: '$(z+1)^2 + (z-1)^2 = 2z^2 + 2$, so $z^2$ gives $2$. For $z$ the two shifts cancel, and a constant gives $1 - 2 + 1 = 0$ times itself. So only the square counts, and $5z^2$ gives $10$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightPathsFourWaysToI2/Changes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoEightPathsFourWaysToI2.Changes.second_difference
+      scope: "All three centered second differences for every complex argument."
 - name: zeros
   title: Where the formula speaks
   show: 1
@@ -34,8 +36,10 @@ piles:
     answer: 2
     explanation: 'The integral is $\frac1{\pi(s - 2)}$, and it grows beyond all bounds near $2$. So $h(s)$ is nearly $\frac{\pi^2(s-2)^2}{\pi(s-2)} = \pi(s - 2)$. One of the two zeros is left.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightPathsFourWaysToI2/Limit.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoEightPathsFourWaysToI2.Limit.which_line
+      scope: "The integral and quadratic sine bound hold, the quadratic bound for their product fails, and the ratio tends to pi from the right."
 - name: letters
   title: Playing with three letters
   show: 2
@@ -51,16 +55,18 @@ piles:
     answer: 0
     explanation: 'Above, $V + W$ becomes $W + V$, and $(-U)^2 = U^2$. In the second fraction $W - U$ becomes $V + U$, and $V^2$ becomes $W^2$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightPathsFourWaysToI2/Changes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoEightPathsFourWaysToI2.Changes.one_step
+      scope: "Exact simultaneous substitution in both ratios for any three functions at a point obeying the given shift rules."
   - id: dev.geo.eight.paths.four-ways-to-i/where-does-it-go
-    marks: {purpose: follow-the-paths, capability: apply, about: [geo.eight.functional-equation], needs: [], world: upper half-plane, load: 1, belief: The map takes the lower half of the imaginary axis to itself.}
+    marks: {purpose: follow-the-paths, capability: apply, about: [geo.eight.functional-equation], needs: [], world: upper half-plane, load: 1, belief: The map takes the part of the imaginary axis between $0$ and $i$ to itself.}
     form: choice
     question: 'The point $z$ runs along the imaginary axis from $\tfrac14i$ up to $i$. How does $-\frac1z$ run?'
     options: ['From $4i$ down to $i$', 'From $-4i$ up to $-i$', 'From $\tfrac14i$ up to $i$', 'From $i$ up to $4i$']
     notes: ['', 'What is $\frac1i$?', 'Only $i$ stays where it is.', 'Begin with $z = \tfrac14i$.']
     answer: 0
-    explanation: 'For $z = it$ we have $-\frac1{it} = \frac it$. So $\tfrac14i$ goes to $4i$, and $i$ to itself. The lower half of the axis goes to the upper one, and is run through the other way.'
+    explanation: 'For $z = it$ we have $-\frac1{it} = \frac it$. So $\tfrac14i$ goes to $4i$, and $i$ to itself. The part of the axis between $0$ and $i$ goes to the part above $i$, and is run through the other way.'
     lean:
       scope: To be written.
       status: open

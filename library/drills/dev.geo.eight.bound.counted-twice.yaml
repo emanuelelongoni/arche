@@ -14,8 +14,10 @@ piles:
     answer: [4, 5, 16]
     explanation: 'The four pairs of a car with itself give $4$. A distance of $\tfrac12$ gives an overlap of $\tfrac12$, and it counts twice. If all stand at one place, each of the $16$ pairs gives $1$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightBoundCountedTwice2/Overlaps.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice2.Overlaps.add_overlaps
+      scope: "Ordered unit-arc overlaps for all four positions on the length-ten circle in the three stated arrangements."
   - id: dev.geo.eight.bound.counted-twice/how-small
     marks: {purpose: sum-over-pairs, capability: explain, about: [geo.eight.linear-bound], needs: [], world: circle, load: 2, belief: The sum over the pairs can be made as small as the number of cars.}
     form: choice
@@ -25,8 +27,10 @@ piles:
     answer: 0
     explanation: 'On average $\tfrac{12}8$ cars stand above a place. The sum is the integral of the square of their number, and so at least $8 \cdot \left(\tfrac{12}8\right)^2 = 18$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightBoundCountedTwice2/Overlaps.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice2.Overlaps.how_small
+      scope: "The ordered overlap sum equals the squared count integral and is at least 18 for any twelve positions on the length-eight circle."
 - name: waves
   title: Which functions will do?
   show: 1
@@ -43,8 +47,10 @@ piles:
     answer: [0, 2]
     explanation: 'The constant $1$ contributes $N^2$, and a term $c\cos 2\pi kx$ contributes $c$ times a square. So positive shares are enough, although $1 + 3\cos 2\pi x$ is itself often negative. For $1 - \cos 2\pi x$ a single place gives $0$. For the last one, the places $0$ and $\tfrac12$ give $4 + 0 - 2 = 2$, less than $4$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightBoundCountedTwice2/Waves.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice2.Waves.which_functions
+      scope: "Tests all four formulas for all cardinalities and real representatives of circle positions, with two explicit failures."
 - name: bound
   title: What the bound knows
   show: 2
@@ -60,8 +66,10 @@ piles:
     answer: 0
     explanation: 'All signs stay, and $f(0)$ and $\hat f(0)$ are both multiplied by $5$. Only the shape of $f$ counts.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightBoundCountedTwice2/Scaling.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice2.Scaling.five_times
+      scope: "The fivefold scaling preserves the Fourier and physical admissibility conditions and the density bound expression."
   - id: dev.geo.eight.bound.counted-twice/which-line
     marks: {purpose: read-the-bound, capability: explain, about: [geo.eight.linear-bound], needs: [], world: 'R^n', load: 2, belief: The two conditions on signs concern the same points.}
     form: fault
@@ -74,5 +82,7 @@ piles:
     answer: 2
     explanation: 'To keep only the term with $y = 0$ one must know that no other term is negative. The squares are not negative, but $\hat f(y)$ may be.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightBoundCountedTwice2/Fault.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice2.Fault.which_line
+      scope: "A real Schwartz example for the unit integer lattice satisfies the first two lines and strictly violates the third."

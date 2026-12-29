@@ -14,8 +14,10 @@ piles:
     answer: [4, 4, 2]
     explanation: 'The tent is $0$ at all multiples of $2$ but $0$. So nothing is lost between the first two. The dual grid consists of the multiples of $\tfrac12$, and there $\hat f$ is not always $0$. The missing $2$ is what these values contribute.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightPerfectNothingLost2/Tents.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost2.Tents.two_ends
+      scope: "Exact scaled tent, both convergent grid sums with spacing two and its dual, and both origin and off-origin contributions."
   - id: dev.geo.eight.perfect.nothing-lost/must-vanish
     marks: {purpose: read-off-zeros, capability: apply, about: [geo.eight.equality], needs: [], world: real line, load: 2, belief: The function and its transform vanish at the same points.}
     form: choice
@@ -26,8 +28,10 @@ piles:
     answer: [0, 2, 3]
     explanation: '$f$ must vanish at the multiples of $2$ other than $0$. The dual grid consists of all $y$ for which $2y$ is a whole number. These are the multiples of $\tfrac12$, and $\hat f$ vanishes at them, but for $0$. The stretched tent $\max(0, 1 - \tfrac12|x|)$ is such a function, and for it neither of the other two values is $0$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightPerfectNothingLost2/Equality.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost2.Equality.must_vanish
+      scope: "Exact three universal zero values under one-dimensional equality and the source stretched-tent witness for both other values."
 - name: portrait
   title: Touch or cross
   show: 1
@@ -43,8 +47,10 @@ piles:
     answer: 0
     explanation: 'A function that is nowhere negative never changes its sign, so $\hat f$ does not. Beyond $\sqrt2$ the function $f$ is nowhere positive. At $\sqrt2$ itself nothing is said about the shorter side, and there $f$ may be positive.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightPerfectNothingLost2/Shapes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost2.Shapes.which_may_cross
+      scope: "All positive E8 shells are zeros, the Fourier profile cannot cross at any shell, and a physical crossing is confined to the shortest shell."
 - name: parts
   title: Taken apart
   show: 2
@@ -59,8 +65,10 @@ piles:
     answer: [4, -3, 3]
     explanation: '$a$ is half the sum, $b$ is half the difference $f - \hat f$. Together they give $4 - 3 = 1$, and $4 + 3 = 7$ after the transform.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightPerfectNothingLost2/Shapes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost2.Shapes.half_sum
+      scope: "The unique Fourier-even and Fourier-odd decomposition for the stated radial integrable setup gives four, minus three, and three at the indicated point."
   - id: dev.geo.eight.perfect.nothing-lost/the-bell
     marks: {purpose: both-conditions, capability: recognise, about: [geo.eight.one-sign, geo.eight.linear-bound], needs: [], world: 'R^n', load: 1, belief: A function that is its own transform and decreases fast gives a bound.}
     form: choice
@@ -70,5 +78,7 @@ piles:
     answer: 0
     explanation: 'It is positive everywhere. A function with $\hat f = f$ always breaks one of the conditions, and here it is this one.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoEightPerfectNothingLost2/Bell.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost2.Bell.the_bell
+      scope: "In every positive dimension the Gaussian satisfies the Fourier and decay hypotheses and violates the physical sign at every positive cutoff."

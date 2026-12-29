@@ -19,13 +19,13 @@ source:
 solves: x.grp.cosets.index-two.20
 techniques:
 - atom: tech.do-linear-algebra-over-fp
-  citation: '[[tech.do-linear-algebra-over-fp]]: the quotient by the squares is recognised as a vector
-    space over $\mathbb{F}_2$, and the count becomes a count of hyperplanes. [[tech.lift-from-a-quotient]]:
-    the subgroups of index $2$ are found in $G/Q$ and pulled back.'
+  citation: '[[tech.do-linear-algebra-over-fp]]: the quotient by the squares is recognised as a vector space over
+    $\mathbb{F}_2$, and the count becomes a count of hyperplanes. [[tech.lift-from-a-quotient]]: the subgroups of
+    index $2$ are found in $G/Q$ and pulled back.'
 - atom: tech.lift-from-a-quotient
-  citation: '[[tech.do-linear-algebra-over-fp]]: the quotient by the squares is recognised as a vector
-    space over $\mathbb{F}_2$, and the count becomes a count of hyperplanes. [[tech.lift-from-a-quotient]]:
-    the subgroups of index $2$ are found in $G/Q$ and pulled back.'
+  citation: '[[tech.do-linear-algebra-over-fp]]: the quotient by the squares is recognised as a vector space over
+    $\mathbb{F}_2$, and the count becomes a count of hyperplanes. [[tech.lift-from-a-quotient]]: the subgroups of
+    index $2$ are found in $G/Q$ and pulled back.'
 references:
 - grp.cosets.index-two-contains-squares
 - grp.cosets.index-two-parity
@@ -38,12 +38,12 @@ references:
 - x.grp.cosets.index.17
 annotations:
   technique_note:
-  - '[[tech.do-linear-algebra-over-fp]]: the quotient by the squares is recognised as a vector space over
-    $\mathbb{F}_2$, and the count becomes a count of hyperplanes. [[tech.lift-from-a-quotient]]: the subgroups
-    of index $2$ are found in $G/Q$ and pulled back.'
+  - '[[tech.do-linear-algebra-over-fp]]: the quotient by the squares is recognised as a vector space over $\mathbb{F}_2$,
+    and the count becomes a count of hyperplanes. [[tech.lift-from-a-quotient]]: the subgroups of index $2$ are
+    found in $G/Q$ and pulled back.'
   related_uses:
-  - The same linear algebra counts the subgroups of index $2$ of $\mathbb{Z}^n$ in [[x.grp.cosets.index.17]],
-    and the subgroups of each index in an elementary abelian $p$-group ([[grp.pgroups.elementary-abelian-subgroup-count]]).
+  - The same linear algebra counts the subgroups of index $2$ of $\mathbb{Z}^n$ in [[x.grp.cosets.index.17]], and
+    the subgroups of each index in an elementary abelian $p$-group ([[grp.pgroups.elementary-abelian-subgroup-count]]).
     Exercise 18 found the pattern.
 requires:
 - atom: x.grp.cosets.index-two.10.solution
@@ -61,3 +61,8 @@ requires:
 - atom: grp.linear.vector-space-basis
   capability: read
   reason: Linear maps are determined by their values on a basis.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B39.lean
+  declaration: Arche.Lessons.Sol.L1.B39.ex20
+  scope: All three parts for every finite group, and for every group the bijection between its subgroups of index
+    two and those of the quotient by the squares, with infinitely many of them for the nonzero rationals.

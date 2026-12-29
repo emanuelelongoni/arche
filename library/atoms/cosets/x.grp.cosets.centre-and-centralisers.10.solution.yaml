@@ -17,11 +17,11 @@ source:
 solves: x.grp.cosets.centre-and-centralisers.10
 techniques:
 - atom: tech.act-by-conjugation-on-elements
-  citation: '[[tech.transport-structure-along-an-isomorphism]] in (a), [[tech.act-by-conjugation-on-elements]]
-    in (b).'
+  citation: '[[tech.transport-structure-along-an-isomorphism]] in (a), [[tech.act-by-conjugation-on-elements]] in
+    (b).'
 - atom: tech.transport-structure-along-an-isomorphism
-  citation: '[[tech.transport-structure-along-an-isomorphism]] in (a), [[tech.act-by-conjugation-on-elements]]
-    in (b).'
+  citation: '[[tech.transport-structure-along-an-isomorphism]] in (a), [[tech.act-by-conjugation-on-elements]] in
+    (b).'
 references:
 - grp.cosets.centraliser
 - grp.cosets.class-size-is-index
@@ -33,12 +33,11 @@ references:
 - x.grp.cosets.normal-subgroups.03
 annotations:
   technique_note:
-  - '[[tech.transport-structure-along-an-isomorphism]] in (a), [[tech.act-by-conjugation-on-elements]]
-    in (b).'
+  - '[[tech.transport-structure-along-an-isomorphism]] in (a), [[tech.act-by-conjugation-on-elements]] in (b).'
   related_uses:
-  - 'A normal subgroup of order $2$ is always central: part (d) of [[x.grp.cosets.normal-subgroups.03]].
-    In general $G/C_G(N)$ embeds in the automorphism group of $N$ ([[grp.homs.n-over-c]]), which for $N$
-    of order $3$ has order $2$; that is (b) again.'
+  - 'A normal subgroup of order $2$ is always central: part (d) of [[x.grp.cosets.normal-subgroups.03]]. In general
+    $G/C_G(N)$ embeds in the automorphism group of $N$ ([[grp.homs.n-over-c]]), which for $N$ of order $3$ has order
+    $2$; that is (b) again.'
 requires:
 - atom: grp.cosets.conjugation-preserves-structure
   capability: apply
@@ -55,3 +54,8 @@ requires:
 - atom: grp.products.direct-product
   capability: read
   reason: The second example for (b) is a direct product.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B51.lean
+  declaration: Arche.Lessons.Sol.L1.B51.centreAndOrderThree
+  scope: Proves both parts for arbitrary groups, including the embedding into Aut(N), and the examples Q8, C3 and
+    S3.

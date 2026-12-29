@@ -30,8 +30,14 @@ references:
 - x.grp.linear.psl-simple.01
 annotations:
   technique_note:
-  - None from the registry. The solution brackets the root of an increasing function between consecutive
-    integers.
+  - None from the registry. The solution brackets the root of an increasing function between consecutive integers.
   related_uses:
-  - '[[grp.linear.orders-of-simple-psl]]; [[x.grp.linear.psl-simple.01]]; the equality $|PSL_3(\mathbb{F}_4)|
-    = |A_8|$, which is outside this exercise and does not come from an isomorphism ([[grp.linear.same-order-not-isomorphic]]).'
+  - '[[grp.linear.orders-of-simple-psl]]; [[x.grp.linear.psl-simple.01]]; the equality $|PSL_3(\mathbb{F}_4)| =
+    |A_8|$, which is outside this exercise and does not come from an isomorphism ([[grp.linear.same-order-not-isomorphic]]).'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B22.lean
+  declaration: Arche.Lessons.Sol.L4.B22.psl2_orders_alternating
+  scope: For every finite field with at most 100 elements and 3 <= n <= 10, the order of PSL2 is n!/2 exactly for
+    (q,n) = (3,4), (4,5), (5,5), (9,6), and then PSL2 is isomorphic to A_n; the order formula, fields of those four
+    orders, and PSL2(F2) of order 6 isomorphic to S3 are included. The bracketing table is replaced by a kernel
+    check of all q and n.

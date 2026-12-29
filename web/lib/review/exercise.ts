@@ -1,5 +1,6 @@
 // An exercise by its id, as the reviewer is given it: from the library and never from the browser.
 import { parse } from "yaml";
+import { blocks } from "../../inquiry/parse.js";
 import { incoming, listDir, loadAtom, readText } from "../repo.ts";
 
 /** What library/rubrics says of an exercise. */
@@ -61,6 +62,25 @@ function written(page: string, name: string): Omit<Exercise, "id"> | null {
   return null;
 }
 
+/** A task of an inquiry, or its question where it is asked again (`answer0` to `answer3`). */
+function asked(inquiry: string, name: string): Omit<Exercise, "id"> | null {
+  if (!/^[\w-]+$/.test(inquiry) || !listDir("library", "inquiries", inquiry).includes("text.md")) return null;
+  const [, ...chapters] = readText("library", "inquiries", inquiry, "text.md").split(/^# /m);
+  const stage = /^answer([0-3])$/.exec(name)?.[1];
+  for (const c of chapters) {
+    const all = blocks(c.split("\n").slice(2).join("\n"));
+    const at = all.findIndex((b) => (stage ? b.kind === "answer" && b.arg === stage : b.kind === "try" && b.arg === name));
+    const here = all[at];
+    if (!here || !("parts" in here)) continue;
+    const next = all[at + 1];
+    const ours = stage ? next?.kind === "ours" && next.parts[0].text : here.parts.find((p) => p.label === "Ours")?.text;
+    // The other tasks are left out, as everywhere: they are not what the reader is asked now.
+    const before = all.slice(0, at).flatMap((b) => ("text" in b ? [b.text] : b.kind === "law" ? [`**${b.arg}**`, b.parts[0].text] : []));
+    return { before: plain(before.join("\n\n")), question: plain(here.parts[0].text), answer: plain(ours || "") };
+  }
+  return null;
+}
+
 /**
  * A statement to be written down without the page, with its proof: `<atom>/from-memory`, and `~2` after it for the
  * second time. Only a statement with a title can be asked for.
@@ -85,7 +105,9 @@ export function exercise(id: string): Exercise | null {
   const problem = name === undefined ? loadAtom(id) : null;
   const found =
     name !== undefined
-      ? written(page, name)
+      ? page.startsWith("inquiry.")
+        ? asked(page.slice("inquiry.".length), name)
+        : written(page, name)
       : problem?.kind === "problem"
         ? { question: plain(problem.body), answer: plain(incoming(id).solutions.map((s) => loadAtom(s)?.body ?? "").join("\n\n")) }
         : null;

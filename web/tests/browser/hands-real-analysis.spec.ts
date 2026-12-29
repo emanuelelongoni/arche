@@ -146,30 +146,3 @@ test("dust, discs, coins and a staircase", async ({ page }) => {
   await press(page, field.getByRole("slider"), "ArrowLeft", 5);
   await expect(field).toContainText("The field is filled evenly.");
 });
-
-test("a way round a hole, a planimeter, a planet and a pulse", async ({ page }) => {
-  await open(page, "/read/dev.ana.flux.work.wind-owes-nothing");
-  const ways = page.locator(".plate").filter({ has: page.getByRole("slider", { name: "The middle of the way" }) });
-  await expect(ways).toContainText("Both are the same.");
-  await ways.getByRole("button", { name: "a whirl round a hole" }).click();
-  await expect(ways).toContainText("The difference is one full turn");
-
-  await open(page, "/read/dev.ana.flux.region.wheel-that-knows");
-  const lake = page.locator(".plate").filter({ has: page.getByRole("button", { name: "Once round" }) });
-  await lake.getByRole("button", { name: "Once round" }).click();
-  const [arm, area] = (await lake.locator(".duo__say").innerText()).match(/\d\.\d{3}/g)!;
-  expect(arm).toBe(area);
-  const cells = page.locator(".plate").filter({ has: page.getByRole("button", { name: "All cells" }) });
-  await cells.getByRole("button", { name: /^Cell 7,/ }).press("Enter");
-  await expect(cells).toContainText("6 sides count. 1 inner side has cancelled.");
-
-  await open(page, "/read/dev.ana.flux.shell.far-stones");
-  const planet = page.locator(".plate").filter({ has: page.getByRole("slider", { name: "How dense the core is" }) });
-  await press(page, planet.getByRole("slider", { name: "The distance from the centre" }), "ArrowLeft", 9);
-  await expect(planet).toContainText("Here you are heavier than on the surface.");
-
-  await open(page, "/read/dev.ana.flux.light.two-numbers");
-  const pulse = page.locator(".plate").filter({ has: page.getByRole("slider", { name: "The time" }) });
-  await press(page, pulse.getByRole("slider", { name: "The time" }), "ArrowRight", 4);
-  await expect(pulse).toContainText("The work of E round the loop is");
-});

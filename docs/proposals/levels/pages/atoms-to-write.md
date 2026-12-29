@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-323 atoms that the proposed readings need and the library does not hold: 311 statement, 5 definition, 1 example, 5 proof, 1 construction.
+327 atoms that the proposed readings need and the library does not hold: 314 statement, 5 definition, 2 example, 5 proof, 1 construction.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -25,7 +25,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-320 atoms.
+324 atoms.
 
 ### Groups
 
@@ -107,6 +107,10 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
+| statement | Green's theorem for a region bounded by one simple closed curve of finitely many smooth pieces, run through with the inside on the left, and a field that is smooth near the region | What does a walk round a field know about its inside? | The library proves it for a disc. The page needs rectangles, and the planimeter needs the border of a lake. |
+| example | The polar planimeter measures the area of a region if its pole lies outside, the whole border is within reach and its two arms are never in one line | What does a walk round a field know about its inside? | The opening promises it, and the page has to prove it. The travel of the wheel counts with its sign and a fixed factor. |
+| statement | Where the density of charge and the density of current are both 0, each component of a twice continuously differentiable solution of Maxwell's equations satisfies the wave equation with the speed c, where c² = 1/(ε₀μ₀) | How do four laws about edges give a wave? | The library holds Maxwell's equations as forms with all constants 1, without the wave. |
+| statement | For smooth fields the four differential laws are equivalent to four integral laws, for closed surfaces that bound a space and for fixed surfaces with a direction and the loops around them, with the direction that belongs to it | How do four laws about edges give a wave? | The page reads the laws as statements about edges, and the library has only the differential form. |
 | statement | Two continuous functions of at most exponential growth on the half-line with the same Laplace transform are equal | What does a weighted sum over all times remember? | Lerch's theorem lets one calculate with transforms at all. |
 | statement | The Laplace transform turns derivative into multiplication, with a term for the start, and convolution into product | What does a weighted sum over all times remember? | The rules that solve linear equations with a source. |
 | statement | The solution of a linear equation with constant coefficients that begins at rest is the convolution of the source with the answer to a unit impulse | How does a system answer a sudden push? | It joins the transform to the variation of constants. |

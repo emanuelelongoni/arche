@@ -62,13 +62,28 @@ theorem stabilize (h : PrimeData p) (l : Laws L) (s : Scaled p c L)
     ModTwo p u 1 ∧ σ (℘[L] x) = ℘[L] x ∧ σ (℘[L] y) = ℘[L] y ∧ σ (℘[L] z) = ℘[L] z := by
   have ht : Triple L x y z := by rw [hx,hy,hz]; exact frame h s
   rw [mark_map] at he
-  rcases times h s hu hx hy hz with ⟨_,e⟩|⟨f,e⟩|e|e
+  rcases times h s hu hx hy hz with ⟨_,e⟩|⟨f,e⟩|⟨_,e⟩|⟨_,e⟩
   · exact ((a.half ht.one).1 (by simpa using e.1)).elim
   · exact ⟨f,a.send ht.one e.1,a.send ht.two e.2.1,a.send ht.three e.2.2⟩
   · rw [a.send ht.one e.1,a.send ht.two e.2.1,a.send ht.three e.2.2] at he
     exact (different l ht ng nk he.symm).elim
   · rw [a.send ht.one e.1,a.send ht.two e.2.1,a.send ht.three e.2.2] at he
     exact (different l ht.turn.turn ng nk he).elim
+
+/-- The kernel on half periods is precisely u ≡ 1 (mod 2). -/
+theorem fixes_iff (h : PrimeData p) (l : Laws L) (s : Scaled p c L)
+    (hx : x = c/2) (hy : y = c*om p/2) (hz : z = c*om p^2/2)
+    (ng : L.g₂ ≠ 0) (nk : L.g₃ ≠ 0) (hu : u ∈ ints p) (a : Acts L σ u) :
+    (σ (℘[L] x) = ℘[L] x ∧ σ (℘[L] y) = ℘[L] y ∧ σ (℘[L] z) = ℘[L] z) ↔
+      ModTwo p u 1 := by
+  have ht : Triple L x y z := by rw [hx,hy,hz]; exact frame h s
+  constructor
+  · rintro ⟨ex,ey,ez⟩
+    exact (stabilize h l s hx hy hz ng nk hu a (by rw [mark_map,ex,ey,ez])).1
+  · intro hm
+    exact ⟨a.send ht.one (by simpa using hm.half s ht.one),
+      a.send ht.two (by simpa using hm.half s ht.two),
+      a.send ht.three (by simpa using hm.half s ht.three)⟩
 end
 end Arche.Lessons.Astra.NtClassOneTheLastOne1.Motion
 

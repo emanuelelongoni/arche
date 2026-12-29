@@ -35,7 +35,7 @@ lemma radicals (h : PrimeData p) (l : Laws L) (s : Scaled p c L)
   · intro σ hω he hi
     obtain ⟨hg,u,hu,a⟩ := action σ hω
     obtain ⟨⟨v,hv,eu⟩,ex,ey,ez⟩ := stabilize h l s hx hy hz ng nk hu a he
-    exact eighth_product h l s hx hy hz a hg ey ez eu ((table h l s hx hy hz a hg ex ey ez hv eu).2 hi)
+    exact eighth_product h l s hx hy hz a hg ey ez eu ((table h l s hx hy hz a hg ex ey ez hv eu).2.mp hi)
 
 
 /-- The order-eight action restricts on the half periods to a cyclic
@@ -53,7 +53,7 @@ lemma stable (h : PrimeData p) (s : Scaled p c L) (hx : x = c/2)
   have ht : Triple L x y z := by rw [hx,hy,hz]; exact frame h s
   obtain ⟨_,u,hu,a⟩ := action σ (by simp [om,map_ofNat,hd])
   have images : σ (℘[L] x) ∈ M ∧ σ (℘[L] y) ∈ M ∧ σ (℘[L] z) ∈ M := by
-    rcases times h s hu hx hy hz with ⟨_,d⟩|⟨_,d⟩|d|d
+    rcases times h s hu hx hy hz with ⟨_,d⟩|⟨_,d⟩|⟨_,d⟩|⟨_,d⟩
     · exact ((a.half ht.one).1 (by simpa using d.1)).elim
     · rw [a.send ht.one d.1,a.send ht.two d.2.1,a.send ht.three d.2.2]
       exact ⟨ex,ey,ez⟩
@@ -98,8 +98,8 @@ theorem solve (h : PrimeData p) (l : Laws L) (s : Scaled p c L)
     (ng : L.g₂ ≠ 0) (nk : L.g₃ ≠ 0) (hi : invariant L = (j:ℂ)) (hj : (j:ℝ) < -15^3)
     (action : ∀ σ : Sym, σ (om p) = om p → σ L.g₂ = L.g₂ ∧ ∃ u ∈ ints p, Acts L σ u) :
     ∃ t : ℝ, (t-16)^3 = (j:ℝ)*t ∧ 0 < t ∧ t < 1 ∧
-      (∀ y : ℝ, (y-16)^3 = (j:ℝ)*y → y = t) ∧ Module.finrank ℚ ℚ⟮(t:ℂ)⟯ = 3 ∧
-      ∃ w ∈ ℚ⟮(t:ℂ)⟯, w^4 = (t:ℂ) := by
+      (∀ y : ℝ, (y-16)^3 = (j:ℝ)*y → y = t) ∧ Module.finrank ℚ ℚ⟮t⟯ = 3 ∧
+      ∃ w ∈ ℚ⟮t⟯, w^4 = t := by
   have ht := frame h s
   have hroot := Differences.root (l.distinct ht.one.out ht.two ht.ne)
     (l.distinct ht.two.out ht.three ht.turn.ne) (l.distinct ht.three.out ht.one ht.turn.turn.ne)

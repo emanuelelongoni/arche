@@ -3,6 +3,7 @@ import Arche.Lessons.Astra.NtClassOneTheLastOne1.Lattice
 import Arche.Lessons.Astra.NtClassOneTheLastOne1.Elliptic
 import Arche.Lessons.Astra.NtClassOneTheLastOne1.Construction
 import Arche.Lessons.Astra.NtClassOneTheLastOne1.Eleven
+import Arche.Lessons.Astra.NtClassOneTheLastOne1.ExampleOrder
 
 namespace Arche.Lessons.Astra.NtClassOneTheLastOne1.FourthPower
 noncomputable section
@@ -14,16 +15,15 @@ open PeriodPair IntermediateField Arche.Lessons.Astra.NtClassOneTheLastOne1.Full
 /-- j of the maximal order in the basis (ω,1). -/
 def J (p : ℕ) (h : PrimeData p) := TauCeti.ModularForm.j (tau p h)
 
-/-- The general claim. We use the copy of the real cubic field inside ℂ,
-so the inclusions used in the fixed-field argument are literal. -/
+/-- Both the degree and the fourth root are asserted in the real field ℚ(t). -/
 def Claim (p : ℕ) (h : PrimeData p) : Prop :=
   ∃ n : ℤ, J p h = (n:ℂ) ∧
     ∃ t : ℝ, (t-16)^3 = (n:ℝ)*t ∧ 0 < t ∧ t < 1 ∧
       (∀ y : ℝ, (y-16)^3 = (n:ℝ)*y → y = t) ∧
-      Module.finrank ℚ ℚ⟮(t:ℂ)⟯ = 3 ∧ ∃ w ∈ ℚ⟮(t:ℂ)⟯, w^4 = (t:ℂ)
+      Module.finrank ℚ ℚ⟮t⟯ = 3 ∧ ∃ w ∈ ℚ⟮t⟯, w^4 = t
 
 theorem general (p : ℕ) (h : PrimeData p) (hc : ClassOne p h) : Claim p h := by
-  let _ := order_pid h hc
+  let _ := (order_pid_iff h).mp hc
   obtain ⟨n,hj⟩ := Lattice.whole h
   obtain ⟨L,c,s,ng,nk,hi,hf⟩ := Lattice.normalized_lattice h hj
   refine ⟨n,hj,Construction.solve h (Elliptic.laws L) s ng nk hi (Cusp.bound h hj) ?_⟩
@@ -31,16 +31,16 @@ theorem general (p : ℕ) (h : PrimeData p) (hc : ClassOne p h) : Claim p h := b
   exact ⟨(hf σ).1,Torsion.scalar h s (Representation.rational_multiples L)
     L.exists_weierstrassP_eq (hf σ).1 (hf σ).2 hω⟩
 
-/-- The example is independent of the class number calculation.
+/-- The numerical example also tests the class number hypothesis.
 The indicated enclosures imply the roundings to four decimal places. -/
 def Illustration : Prop :=
-  J 11 ThreeCosets.hp = -32768 ∧
+  ClassOne 11 ThreeCosets.hp ∧ J 11 ThreeCosets.hp = -32768 ∧
     ∃ t w : ℝ, (t-16)^3 = -32768*t ∧
       0.12215 < t ∧ t < 0.12225 ∧ 0.59119 < w ∧ w < 0.59120 ∧
       w^3+2*w^2+12*w-8 = 0 ∧ w^4 = t ∧ w = (t^2+224*t+8448)/14336 ∧ w ∈ ℚ⟮t⟯
 
 theorem illustration : Illustration := by
-  refine ⟨?_, Eleven.example_root⟩
+  refine ⟨(order_pid_iff ThreeCosets.hp).mpr ExampleOrder.principal,?_,Eleven.example_root⟩
   let h := ThreeCosets.hp
   let L := (tau 11 h).periodPair
   rw [J,← Lattice.j_lattice]

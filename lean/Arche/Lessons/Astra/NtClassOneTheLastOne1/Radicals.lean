@@ -69,15 +69,18 @@ theorem extract {a b c s B C d₁ d₂ d₃ : ℂ}
   have mb : Fixed ω T (b/a) := by
     intro σ f g
     rw [map_div₀]
-    rcases common σ f g with ⟨e,d,_⟩|⟨e,d,_⟩ <;> rw [e,d] <;> simp
+    rcases common σ f g with ⟨e,d,_⟩|⟨e,d,_⟩ <;> rw [e,d]
+    simp
   have nc : Fixed ω T (c/a) := by
     intro σ f g
     rw [map_div₀]
-    rcases common σ f g with ⟨e,_,d⟩|⟨e,_,d⟩ <;> rw [e,d] <;> simp
+    rcases common σ f g with ⟨e,_,d⟩|⟨e,_,d⟩ <;> rw [e,d]
+    simp
   have fd : Fixed ω T d₁ := by
     intro σ f g
     rw [← ha,map_pow]
-    rcases common σ f g with ⟨e,_,_⟩|⟨e,_,_⟩ <;> rw [e] <;> simp
+    rcases common σ f g with ⟨e,_,_⟩|⟨e,_,_⟩ <;> rw [e]
+    simp
   let i := s/a
   let γ := B*C/d₁
   have hi : i^2 = -1 := by unfold i; rw [div_pow,hs,ha,neg_div,div_self hd₁]

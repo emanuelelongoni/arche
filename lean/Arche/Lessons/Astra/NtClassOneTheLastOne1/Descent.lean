@@ -75,14 +75,27 @@ lemma real_descent {t : ℝ} (hj : (j:ℝ) < -15^3) (h : PrimeData p)
     rw [div_pow, h4, show delta p^4 = (delta p^2)^2 by ring, delta_sq, neg_sq]
     field_simp
 
+/-- Return from the embedded field in ℂ to the real field ℚ(t). -/
+lemma over_reals {t : ℝ} (hd : Module.finrank ℚ ℚ⟮(t:ℂ)⟯ = 3)
+    {w : ℂ} (hw : w ∈ ℚ⟮(t:ℂ)⟯) (h4 : w^4 = (t:ℂ)) :
+    Module.finrank ℚ ℚ⟮t⟯ = 3 ∧ ∃ x ∈ ℚ⟮t⟯, x^4 = t := by
+  let f : ℝ →ₐ[ℚ] ℂ := Complex.ofRealHom.toRatAlgHom
+  have he : ℚ⟮t⟯.map f = ℚ⟮(t:ℂ)⟯ := by rw [adjoin_map, Set.image_singleton]; rfl
+  rw [← he] at hd hw
+  obtain ⟨x,hx,rfl⟩ := (mem_map _).mp hw
+  refine ⟨(ℚ⟮t⟯.equivMap f).toLinearEquiv.finrank_eq.trans hd, x,hx,?_⟩
+  apply f.injective
+  rw [map_pow]
+  exact h4
+
 theorem descend (h : PrimeData p) (hj : (j:ℝ) < -15^3) {x : ℂ}
     (hx : (x-16)^3 = (j:ℂ)*x)
     (M : IntermediateField (quad p) ℂ) (hM : M = Fields.RootField p x)
     (stable : ∀ σ : Sym, σ (delta p) = delta p → ∀ u ∈ M, σ u ∈ M)
     (hfix : ∃ w ∈ M, w^4 = x) :
     ∃ t : ℝ, (t-16)^3 = (j:ℝ)*t ∧ 0 < t ∧ t < 1 ∧
-      (∀ y : ℝ, (y-16)^3 = (j:ℝ)*y → y = t) ∧ Module.finrank ℚ ℚ⟮(t:ℂ)⟯ = 3 ∧
-      ∃ w ∈ ℚ⟮(t:ℂ)⟯, w^4 = (t:ℂ) := by
+      (∀ y : ℝ, (y-16)^3 = (j:ℝ)*y → y = t) ∧ Module.finrank ℚ ℚ⟮t⟯ = 3 ∧
+      ∃ w ∈ ℚ⟮t⟯, w^4 = t := by
   obtain ⟨t,ht,ht0,ht1,hu⟩ := real_root hj
   obtain ⟨σ,hs,hm⟩ := move hj h hx ht
   obtain ⟨w,hf,hw⟩ := hfix
@@ -97,8 +110,8 @@ theorem descend (h : PrimeData p) (hj : (j:ℝ) < -15^3) {x : ℂ}
     · exact IntermediateField.adjoin_le_iff.mpr (singleton_subset_iff.mpr hin)
     rw [hm3,Fields.rank h hj (by exact_mod_cast ht)]
   have hwM : σ w ∈ Fields.RootField p t := by rw [hv]; exact stable σ hs _ hf
-  refine ⟨t,ht,ht0,ht1,hu,rank hj (by exact_mod_cast ht), σ w,
-    real_descent hj h ht ht0 h4 ?_, h4⟩
+  refine ⟨t,ht,ht0,ht1,hu,over_reals (rank hj (by exact_mod_cast ht))
+    (real_descent hj h ht ht0 h4 ?_) h4⟩
   exact fun τ hd e => Fields.fixed_mem hwM τ (by simp [om,map_ofNat,hd]) e
 end
 end Arche.Lessons.Astra.NtClassOneTheLastOne1.Descent

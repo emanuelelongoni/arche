@@ -100,7 +100,7 @@ def Sends (L : PeriodPair) (u x y z r s t : ℂ) : Prop :=
 lemma times (h : PrimeData p) (s : Scaled p c L) {u : ℂ} (hu : u ∈ ints p)
     (hx : x = c/2) (hy : y = c*om p/2) (hz : z = c*om p^2/2) :
     (ModTwo p u 0 ∧ Sends L u x y z 0 0 0) ∨ (ModTwo p u 1 ∧ Sends L u x y z x y z) ∨
-    Sends L u x y z y z x ∨ Sends L u x y z z x y := by
+    (ModTwo p u (om p) ∧ Sends L u x y z y z x) ∨ (ModTwo p u (om p^2) ∧ Sends L u x y z z x y) := by
   subst x y z
   have ht := frame h s
   have cyc : om p * (c*om p^2/2) - c/2 ∈ L.lattice := by
@@ -111,11 +111,11 @@ lemma times (h : PrimeData p) (s : Scaled p c L) {u : ℂ} (hu : u ∈ ints p)
   rcases four h hu with hu|hu|hu|hu
   · exact Or.inl ⟨hu, by simpa [Sends] using And.intro (hu.half s ht.one) (And.intro (hu.half s ht.two) (hu.half s ht.three))⟩
   · exact Or.inr (Or.inl ⟨hu, by simpa [Sends] using And.intro (hu.half s ht.one) (And.intro (hu.half s ht.two) (hu.half s ht.three))⟩)
-  · refine Or.inr (Or.inr (Or.inl ⟨?_,?_,?_⟩))
+  · refine Or.inr (Or.inr (Or.inl ⟨hu,?_,?_,?_⟩))
     · convert hu.half s ht.one using 1; ring
     · convert hu.half s ht.two using 1; ring
     · convert add_mem (hu.half s ht.three) cyc using 1; ring
-  · refine Or.inr (Or.inr (Or.inr ⟨?_,?_,?_⟩))
+  · refine Or.inr (Or.inr (Or.inr ⟨hu,?_,?_,?_⟩))
     · convert hu.half s ht.one using 1; ring
     · convert add_mem (hu.half s ht.two) cyc using 1; ring
     · convert add_mem (hu.half s ht.three) (multiply s (om_mem _) cyc) using 1; ring

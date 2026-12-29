@@ -4,6 +4,10 @@ import { GROUP, POLYNOMIALS, colours, move, pieces } from "../../components/stud
 import { lineOf, missed, on } from "../../components/study/hands/fld-adjoin/cover-lines.ts";
 import { factors, roots } from "../../components/study/hands/fld-adjoin/quartic-roots.ts";
 import { EXAMPLES, islands } from "../../components/study/hands/fld-adjoin/numberings.ts";
+import { FIELDS, gap, gcd, mul as times, orbits, polynomial, power, powers, size, solutions } from "../../components/study/hands/fld-finite/gf.ts";
+import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands/fld-finite/rules.ts";
+import { common, left, sizes } from "../../components/study/hands/fld-finite/sizes.ts";
+import { coordinates, exponentDigits, fromCoordinates, fromExponentDigits, normalExponent } from "../../components/study/hands/fld-finite/words.ts";
 
 type C = [number, number];
 const mul = ([a, b]: C, [c, d]: C): C => [a * c - b * d, a * d + b * c];
@@ -78,5 +82,67 @@ test("lines over a finite field: q + 1 fill the plane, and q miss one line", () 
       assert.equal(left.length, p - 1);
       assert.ok(left.every(([x, y]) => on(p, l, x, y) && lineOf(p, x, y) === l));
     }
+  }
+});
+
+test("small finite fields: every element obeys x^q = x, and the powers return as the divisors say", () => {
+  for (const f of Object.values(FIELDS)) {
+    const q = size(f);
+    assert.equal(solutions(f, q).length, q);
+    for (let x = 1; x < q; x++) assert.equal(power(f, x, q - 1), 1); // so every element but 0 has an inverse
+  }
+  for (const q of [8, 16, 32, 64]) {
+    const f = FIELDS[q];
+    assert.equal(powers(f, 2).length, q - 1); // a generates
+    for (let m = 1; m <= f.n; m++) {
+      const s = solutions(f, 2 ** m);
+      assert.equal(s.length, 2 ** gcd(m, f.n));
+      assert.equal(gap(f, s), null);
+    }
+    for (const o of orbits(f)) assert.ok(polynomial(f, o).every((c) => c === 0 || c === 1));
+  }
+  assert.deepEqual(orbits(FIELDS[64]).map((o) => o.length).sort(), [1, 1, 2, 3, 3, 6, 6, 6, 6, 6, 6, 6, 6, 6]);
+  assert.notEqual(gap(FIELDS[25], solutions(FIELDS[25], 4)), null);
+});
+
+test("beads: squaring rotates both rings", () => {
+  for (const q of [8, 16, 64]) {
+    const f = FIELDS[q];
+    const b = power(f, 2, normalExponent(f));
+    const turned = (d: number[]) => [d[d.length - 1], ...d.slice(0, -1)];
+    for (let x = 0; x < q; x++) {
+      const [k, c] = [exponentDigits(f, x), coordinates(f, b, x)];
+      assert.equal(fromExponentDigits(f, k), x);
+      assert.equal(fromCoordinates(f, b, c), x);
+      assert.deepEqual(exponentDigits(f, times(f, x, x)), turned(k));
+      assert.deepEqual(coordinates(f, b, times(f, x, x)), turned(c));
+    }
+  }
+});
+
+test("rules: the period, the windows and the factors", () => {
+  assert.equal(run([1, 2, 3, 4]).length, 5);
+  assert.equal(run([3, 4]).length, 15);
+  assert.equal(run([3, 5]).join(""), "0000100101100111110001101110101");
+  for (let n = 3; n <= 6; n++)
+    for (let s = 0; s < 2 ** (n - 1); s++) {
+      const back = [...Array.from({ length: n - 1 }, (_, i) => i + 1).filter((b) => (s >> (b - 1)) & 1), n];
+      const [u, f] = [run(back), polynomialOf(back)];
+      const parts = factorsOf(f);
+      const product = parts.reduce((a, b) => bits(b).reduce((r, c, i) => (c ? r ^ (a << i) : r), 0), 1);
+      assert.equal(product, f);
+      if (u.length === 2 ** n - 1) {
+        assert.equal(parts.length, 1);
+        assert.equal(new Set(u.map((_, k) => Array.from({ length: n }, (_, i) => u[(k + i) % u.length]).join(""))).size, u.length);
+      }
+      assert.ok(u.length < 2 ** n);
+    }
+});
+
+test("classes: the common divisor of the sizes never divides what is to be used up", () => {
+  for (const [q, n] of [[2, 4], [2, 6], [3, 4], [2, 8]]) {
+    assert.ok(sizes(q, n).length > 0);
+    assert.notEqual((q ** n - q) % common(q, n), 0);
+    assert.equal(left(q, n, []), q ** n - q);
   }
 });

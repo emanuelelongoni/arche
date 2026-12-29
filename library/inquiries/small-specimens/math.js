@@ -112,4 +112,6 @@ export const ballTurn = (flips, i) => {
   const [, , , u, v] = ballAxes(flips).map(halfTurn(ballAxes([1, 1])[i - 1]));
   return [u[1] / u[0], v[2] / v[0]];
 };
+/** The angle between two axes, in degrees. Rounding must not push the cosine above 1. */
+export const axesAngle = (a, b) => (Math.acos(Math.min(1, Math.abs(a.reduce((s, x, i) => s + x * b[i], 0)) / Math.hypot(...a) / Math.hypot(...b))) * 180) / Math.PI;
 export const ballHome = ([a, b]) => a === 1 && b === 1;

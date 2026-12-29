@@ -319,9 +319,10 @@ export const pieces = {
   reckon(box) {
     const svg = picture(box, "0 0 760 400", "A ball with two axes, and the angle between them"), says = line(), found = el('<p class="found-list" aria-live="polite"></p>');
     let x = 1, u = 0.5, y = 1, list = [];
+    const put = (v) => `${v}`.replace("-", "−");
     const draw = () => {
       svg.replaceChildren();
-      const c = [220, 200], right = Math.abs(1 + x * u + y) < 1e-9, a = [1, x, 1], b = [1, u, y], dot = 1 + x * u + y, angle = (Math.acos(Math.abs(dot) / Math.hypot(...a) / Math.hypot(...b)) * 180) / Math.PI;
+      const c = [220, 200], right = Math.abs(1 + x * u + y) < 1e-9, a = [1, x, 1], b = [1, u, y], angle = X.axesAngle(a, b);
       spot(svg, c, 178, "dial");
       for (const v of [[1, 0, 0], [0, 1, 0], [0, 0, 1]]) {
         const [p, q] = see(v);
@@ -331,13 +332,13 @@ export const pieces = {
         const [p, q, d] = see(v).map((t) => t * (see(v)[2] < 0 ? -1 : 1));
         seg(svg, c, [c[0] - 178 * p, c[1] + 178 * q], `${cls} axis--back`), seg(svg, c, [c[0] + 178 * p, c[1] - 178 * q], cls), spot(svg, [c[0] + 178 * p, c[1] - 178 * q], 13, `knob ${cls}`);
       }
-      text(svg, [580, 110], "axis__name axis__name--four", `[1, ${num(x, 1)}, 1]`), text(svg, [580, 170], "axis__name axis__name--six", `[1, ${num(u, 1)}, ${num(y, 2)}]`);
+      text(svg, [580, 110], "axis__name axis__name--four", `[1, ${put(x)}, 1]`), text(svg, [580, 170], "axis__name axis__name--six", `[1, ${put(u)}, ${put(y)}]`);
       text(svg, [580, 262], "axis__angle", right ? "90°" : `${num(Math.min(angle, 89.9), 1)}°`), text(svg, [580, 302], "axis__name", "between the axes");
       if (right && !list.some(([p, q]) => p === x && q === u)) list = [...list.slice(-3), [x, u, y]];
-      found.textContent = `Found: ${list.map(([p, q, r]) => `x = ${num(p, 1)}, x′ = ${num(q, 1)}, y′ = ${num(r, 2)}`).join("; ") || "nothing yet"}.`;
+      found.textContent = `Found: ${list.map(([p, q, r]) => `x = ${put(p)}, x′ = ${put(q)}, y′ = ${put(r)}`).join("; ") || "nothing yet"}.`;
       says.textContent = right ? "The two axes are perpendicular. Their half turns commute." : "The two axes are not perpendicular.";
     };
-    const round = (v, k) => Math.round(v * k) / k;
+    const round = (v, k) => Math.round(v * k) / k + 0;
     box.append(side(says, slider("$x$", -2, 2, 0.5, x, (v) => ((x = round(v, 2)), draw())), slider("$x'$", -2, 2, 0.5, u, (v) => ((u = round(v, 2)), draw())), slider("$y'$", -5, 3, 0.25, y, (v) => ((y = round(v, 4)), draw())), found));
     draw();
   },

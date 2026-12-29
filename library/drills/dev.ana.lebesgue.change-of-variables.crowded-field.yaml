@@ -1,0 +1,195 @@
+owner: dev.ana.lebesgue.change-of-variables.crowded-field
+piles:
+- name: carry
+  title: Carry it along
+  show: 2
+  place: after the fair way
+  note: '*Ask for the preimage.* The chance of a set is the chance of all that is carried into it.'
+  items:
+  - id: dev.ana.lebesgue.change-of-variables.crowded-field/image-of-square
+    marks:
+      purpose: image-of-a-measure
+      capability: apply
+      about:
+      - ana.density.push-forward
+      needs: []
+      world: real line
+      load: 1
+      belief: The chance is the length of the interval.
+    form: numbers
+    question: A number $X$ is chosen evenly in $[0, 1]$. What is the chance that $X^2$ lies in $\left[0, \frac14\right]$, and that it lies in $\left[\frac14,
+      1\right]$?
+    rows:
+    - first
+    - second
+    answer:
+    - 1/2
+    - 1/2
+    explanation: The preimage of $\left[0, \frac14\right]$ under $x \mapsto x^2$ is $\left[0, \frac12\right]$. So the squares crowd near $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.lebesgue.change-of-variables.crowded-field/ring-chance
+    marks:
+      purpose: even-in-a-disc
+      capability: apply
+      about:
+      - ana.density.push-forward
+      needs: []
+      world: plane
+      load: 1
+      belief: Both ways are the same.
+    form: numbers
+    question: A point is evenly distributed in a disc of radius $1$. What is the chance that its distance from the centre is more than $\frac12$? What is
+      it if the distance itself is chosen evenly?
+    rows:
+    - even in the disc
+    - even distance
+    answer:
+    - 3/4
+    - 1/2
+    explanation: The inner disc has a quarter of the area. For an even distance the chance is the length $\frac12$.
+    lean:
+      status: open
+      scope: To be written.
+- name: directions
+  title: Which factor?
+  show: 2
+  place: after the two factors in several variables
+  note: '*Total mass decides.* If the set becomes larger and the mass stays, the density becomes smaller. If the image is to be the plain volume, the weight
+    must be larger.'
+  items:
+  - id: dev.ana.lebesgue.change-of-variables.crowded-field/density-of-image
+    marks:
+      purpose: density-of-an-image
+      capability: apply
+      about:
+      - ana.lebesgue.change-of-variables
+      needs: []
+      world: real line
+      load: 1
+      belief: The factor is always the derivative.
+    form: numbers
+    question: The length on $[0, 1]$ is carried along $\varphi(x) = 3x + 1$. What is the density of the image on $[1, 4]$? With which constant weight must
+      one begin, if the image is to be the plain length?
+    rows:
+    - density of the image
+    - weight at the start
+    answer:
+    - 1/3
+    - 3
+    explanation: The total mass is $1$ on an interval of length $3$. For the plain length on $[1, 4]$ one needs the total mass $3$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.lebesgue.change-of-variables.crowded-field/density-of-exponential
+    marks:
+      purpose: density-of-an-image
+      capability: apply
+      about:
+      - ana.lebesgue.change-of-variables
+      needs: []
+      world: real line
+      load: 2
+      belief: It is $e^2$, the derivative of the map.
+    form: numbers
+    question: A number $X$ is chosen evenly in $[0, 1]$, and $Y = e^X$. What is the density of $Y$ at $y = 2$?
+    answer: 1/2
+    explanation: The inverse map is $\ln y$, with the derivative $\frac1y$. So the density is $\frac1y$ on $[1, e]$. Its integral is $1$, as it must be.
+    lean:
+      status: open
+      scope: To be written.
+- name: calculate
+  title: Bend the coordinates
+  show: 2
+  place: after the bell curve
+  note: '*One to one, determinant, absolute value.* Then look whether the new domain is a box.'
+  items:
+  - id: dev.ana.lebesgue.change-of-variables.crowded-field/determinants
+    marks:
+      purpose: determinant-of-coordinates
+      capability: apply
+      about:
+      - ana.lebesgue.change-of-variables
+      needs: []
+      world: plane
+      load: 1
+      belief: The determinant can be used with its sign.
+    form: numbers
+    question: What is $|\det D\varphi|$ for $\varphi(u, v) = (u + v, u - v)$? What is it for $\varphi(u, v) = (uv, v)$ at $(5, 3)$?
+    rows:
+    - first map
+    - second map
+    answer:
+    - 2
+    - 3
+    explanation: The matrices are $\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$, with the determinant $-2$, and $\begin{pmatrix} v & u \\ 0 & 1 \end{pmatrix}$,
+      with the determinant $v = 3$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.lebesgue.change-of-variables.crowded-field/area-of-ellipse
+    marks:
+      purpose: volume-of-an-image
+      capability: apply
+      about:
+      - ana.lebesgue.linear
+      needs: []
+      world: plane
+      load: 1
+      belief: One needs an integral with a root.
+    form: numbers
+    question: The ellipse $\frac{x^2}9 + \frac{y^2}4 < 1$ has the area $c\pi$. What is $c$?
+    answer: 6
+    explanation: The map $(u, v) \mapsto (3u, 2v)$ carries the unit disc to the ellipse, and its determinant is $6$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.lebesgue.change-of-variables.crowded-field/radial-integral
+    marks:
+      purpose: integral-of-the-distance
+      capability: apply
+      about:
+      - ana.lebesgue.polar
+      needs: []
+      world: space
+      load: 2
+      belief: It is the average of $r^2$ over $[0, 1]$, so one third.
+    form: numbers
+    question: What is the average of $x^2 + y^2$ over the unit disc? And of $x^2 + y^2 + z^2$ over the unit ball in space?
+    rows:
+    - disc
+    - ball
+    answer:
+    - 1/2
+    - 3/5
+    explanation: In $\mathbb R^n$ it is $\frac{nv_n}{v_n}\int_0^1r^2 \cdot r^{n-1}\,dr = \frac n{n + 2}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.lebesgue.change-of-variables.crowded-field/forgot-one-to-one
+    marks:
+      purpose: map-must-be-one-to-one
+      capability: explain
+      about:
+      - ana.lebesgue.change-of-variables
+      needs: []
+      world: plane
+      load: 1
+      belief: The determinant must have been wrong.
+    form: choice
+    question: Somebody uses $\varphi(r, \theta) = (r\cos\theta, r\sin\theta)$ for $0 < r < 1$ and $0 < \theta < 4\pi$ and gets $2\pi$ for the area of the
+      unit disc. What went wrong?
+    options:
+    - The determinant is not $r$.
+    - The map is not one to one.
+    - The centre was left out.
+    notes:
+    - It is $r$.
+    - ''
+    - A single point has the area $0$.
+    answer: 1
+    explanation: Each point of the disc except the centre is hit about twice. The formula needs a map that is one to one, up to a set of area $0$.
+    lean:
+      status: open
+      scope: To be written.

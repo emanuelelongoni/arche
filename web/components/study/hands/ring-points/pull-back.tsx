@@ -24,6 +24,10 @@ export default function PullBack() {
   const { f } = G[at];
   // Values of u in twentieths, at the places 0, 1/2 and 1 and straight between them.
   const go = (t: number) => (t <= 10 ? u[0] + ((u[1] - u[0]) * t) / 10 : u[1] + ((u[2] - u[1]) * (t - 10)) / 10) / 20;
+  // The curve needs a corner where u crosses 1/2, for there the third function is 0.
+  const half = [0, 1].flatMap((i) => ((u[i] - 10) * (u[i + 1] - 10) < 0 ? [10 * i + (10 * (10 - u[i])) / (u[i + 1] - u[i])] : []));
+  const ticks = [...upTo(201).map((k) => k / 10), ...half].sort((a, b) => a - b);
+  const short = (w: number) => dec(w, 6).replace(/\.?0+$/, "");
   const put = (i: number, v: number) => bend(u.map((w, j) => (j === i ? clamp(Math.round(v), 0, 20) : w)));
   const s = go(x);
   const v = f(s);
@@ -46,7 +50,7 @@ export default function PullBack() {
             1
           </text>
           <path d={`M${px(x)} ${py(1)}V${Y0}`} className="guide" />
-          <path d={"M" + upTo(201).map((k) => `${px(k / 10).toFixed(1)} ${py(f(go(k / 10))).toFixed(1)}`).join("L")} className="tents__sum" />
+          <path d={"M" + ticks.map((t) => `${px(t).toFixed(2)} ${py(f(go(t))).toFixed(2)}`).join("L")} className="tents__sum" />
           <path d={`M${u.map((w, i) => `${px(10 * i)} ${py(w / 20)}`).join("L")}`} className="hop hop-b" />
           <circle cx={px(x)} cy={py(v)} r={7} className="found" />
           {u.map((w, i) => (
@@ -58,12 +62,12 @@ export default function PullBack() {
             The thin line is <i>u</i>, the thick one is <i>g</i>(<i>u</i>(<i>t</i>)), the function that the homomorphism makes of <i>g</i>. I read it at <i>x</i> = <Scrub value={x} min={0} max={20} label="The place x" show={(w) => dec(w / 20)} on={to} />.
           </p>
           <p className="big">
-            Its value there is <i>g</i>({dec(s, 3).replace(/\.?0+$/, "")}) = {dec(v, 3).replace(/\.?0+$/, "")}.
+            Its value there is <i>g</i>({short(s)}) = {short(v)}.
           </p>
           <p>
             {at === 0
-              ? "This g gives back u itself. So the homomorphism knows the map."
-              : `So the point x of the first interval goes to the point ${dec(s, 3).replace(/\.?0+$/, "")} of the second, and g is read there.`}
+              ? "This g gives back u itself. So the homomorphism determines the map."
+              : `The thin line says that u sends the point x of the first interval to the point ${short(s)} of the second. There g is read.`}
           </p>
         </div>
       </div>

@@ -7,8 +7,8 @@ import Mathlib.Tactic
 
 /-!
 `ring.points.continuous`: the maximal ideals of the ring of continuous functions on `[a,b]` are
-the points of `[a,b]`. Only the compactness of the interval is taken from Mathlib, as the prose
-cites it. Mathlib's results on the ideals of `C(X, ℝ)` are not used.
+the points of `[a,b]`. The compactness of the interval and the maximality of the kernel of a
+surjective ring homomorphism to a field are taken from Mathlib, as the prose cites both. Mathlib's results on the ideals of `C(X, ℝ)` are not used.
 -/
 
 set_option autoImplicit false

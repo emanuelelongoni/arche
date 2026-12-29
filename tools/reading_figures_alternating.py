@@ -230,3 +230,49 @@ if reading("dev.grp.renaming.values.three-values"):
             for j, w in enumerate(row):
                 sub = lambda c: "₁₂₃"[int(c) - 1]
                 f.text(48 + 80 * j, y + 4, f"_x_{sub(w[0])}_x_{sub(w[1])}²_x_{sub(w[2])}³", size=13)
+
+if reading("dev.grp.renaming.no-sign.endless-hotel"):
+    with Fig("two-rows", 92) as f:
+        X = lambda i: 30 + 21 * (i + 2)
+        for k in range(0, 4):
+            arc(f, X(2 * k), 40, X(2 * k + 1), True, "l" if k == 0 else "h", .3)
+            if k:
+                arc(f, X(2 * k), 56, X(2 * k + 1), False, "h", .3)
+        for i in range(-2, 8):
+            f.text(X(i), 53, str(i).replace("-", "−"), size=11.5)
+        f.text(X(8), 53, "…"); f.text(12, 53, "…")
+
+    with Fig("free", 124) as f:
+        X = lambda i: 20 + 27 * (i - 1)
+        for i in range(1, 9):
+            f.line(X(i), 53, X(i), 80, "h")
+            f.dot(X(i), 46, "a" if i % 4 in (1, 2) else "c"); f.dot(X(i), 87, "a" if i % 4 in (1, 2) else "c")
+        for i in (1, 5):
+            arc(f, X(i), 38, X(i + 1), True, flat=.2); arc(f, X(i), 95, X(i + 1), False, flat=.2)
+        for i in range(1, 9):
+            f.text(X(i) + 8, 62, "_a_" + "₁₂₃₄₅₆₇₈"[i - 1], size=11)
+        f.text(X(9), 51, "…"); f.text(X(9), 92, "…")
+
+    with Fig("mirrors", 124) as f:
+        X = lambda k: 128 + 27 * k
+        r, q = (lambda k: -k), (lambda k: 1 - k)
+        assert all(q(r(k)) == k + 1 for k in range(-9, 9))
+        for k in range(1, 4):
+            h = 13 * k
+            f.path(f"M{X(-k)} 50C{X(-k)} {50 - h} {X(k)} {50 - h} {X(k)} 50", "l")
+            f.path(f"M{X(1 - k)} 72C{X(1 - k)} {72 + h} {X(k)} {72 + h} {X(k)} 72", "l")
+        for k in range(-3, 5):
+            f.text(X(k), 66, str(k).replace("-", "−"), size=12.5)
+        f.text(20, 30, "_r_"); f.text(20, 106, "_r′_")
+
+    with Fig("towers", 190) as f:
+        for cx, names, steps in ((52, ["_S__n_", "_A__n_", "{_e_}"], ["2", "_n_!/2"]), (160, ["Sym", "FSym", "FAlt", "{_e_}"], ["∞", "2", "∞"])):
+            ys = [20, 80, 170] if len(names) == 3 else [20, 98, 124, 170]
+            if len(names) == 3:
+                ys = [20, 50, 170]
+            for a, b, s in zip(ys, ys[1:], steps):
+                f.line(cx, a + 7, cx, b - 7)
+                f.text(cx - 8, (a + b) / 2 + 5, s, "end", size=12)
+            for y, s in zip(ys, names):
+                f.dot(cx, y, "a")
+                f.text(cx + 14, y + 5, s.replace("_S__n_", "_Sₙ_").replace("_A__n_", "_Aₙ_"), "start")

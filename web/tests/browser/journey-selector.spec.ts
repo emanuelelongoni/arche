@@ -111,6 +111,8 @@ test("Reference replaces the library landing page and the site search still open
   await expect(page.getByRole("button", { name: "Add Analysis to your journey" })).toBeVisible();
   await page.reload();
   await expect(shelf.locator("select")).toHaveValue("analysis");
+  await expect(shelf.locator("h1")).toBeInViewport();
+  await expect(page.getByRole("heading", { name: "Analysis", exact: true })).toBeInViewport();
   await shelf.getByRole("link", { name: "A to Z" }).click();
   await expect(page).toHaveURL(/\/library#az-analysis-/);
   const a = page.locator(".index a[href^='/atom/']").first();
@@ -164,8 +166,8 @@ for (const mode of ["no JavaScript", "a failed catalogue request"]) {
       await expect(page.locator("main h1")).toHaveText("Reference");
       await expect(page.locator("main .draft")).toBeVisible();
       await expect(page.locator('a[href^="/family/chem-"]')).toHaveCount(0);
-      await page.locator("#ana summary").click();
-      const link = page.locator('#ana a[href^="/family/ana-"]').first();
+      await page.locator('[data-subject="ana"] summary').click();
+      const link = page.locator('[data-subject="ana"] a[href^="/family/ana-"]').first();
       const href = await link.getAttribute("href");
       await link.click();
       await expect(page).toHaveURL(href!);

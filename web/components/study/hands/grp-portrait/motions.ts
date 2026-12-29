@@ -24,3 +24,30 @@ export const table = (list: Motion[], n: number) => list.map((g) => list.map((h)
 export const RECTANGLE = [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => i ^ j));
 export const inverse = (t: number[][], i: number) => t[i].indexOf(0);
 export const conjugate = (t: number[][], g: number, x: number) => t[t[g][x]][inverse(t, g)];
+/** A permutation of the corners, as a list: corner x goes to p[x]. */
+export type Names = number[];
+export const asList = (g: Motion, n: number): Names => Array.from({ length: n }, (_, x) => goes(g, x, n));
+/** The motion g told with the new names p. */
+export const retold = (p: Names, g: Names): Names => {
+  const out: Names = [];
+  p.forEach((name, x) => (out[name] = p[g[x]]));
+  return out;
+};
+export const cycles = (p: Names) => {
+  const seen = new Set<number>();
+  let out = "";
+  p.forEach((_, i) => {
+    if (seen.has(i) || p[i] === i) return;
+    const c = [];
+    for (let j = i; !seen.has(j); j = p[j]) seen.add(j), c.push(j);
+    out += `(${c.join(" ")})`;
+  });
+  return out || "e";
+};
+/** The list of motions of the polygon under new names, and how many of them were on the old list. */
+export function newList(p: Names) {
+  const n = p.length;
+  const old = all(n).map((g) => asList(g, n));
+  const have = new Set(old.map(String));
+  return all(n).map((g, i) => ({ was: old[i], is: retold(p, old[i]), kept: have.has(String(retold(p, old[i]))), turn: g[0] === 1 }));
+}

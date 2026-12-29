@@ -77,3 +77,46 @@
   background: var(--canopy);
   border-color: var(--canopy);
 }
+.portrait .side--pale {
+  opacity: 0.45;
+}
+.portrait .side--new {
+  stroke: var(--other);
+  stroke-dasharray: 5 5;
+}
+.portrait .tag {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.portrait .tag:focus {
+  outline: none;
+}
+.portrait .tag:focus-visible .corner {
+  stroke-width: 4;
+}
+.portrait .corner--held {
+  stroke: var(--other);
+  stroke-width: 3.5;
+}
+.page .plate .motions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 1em;
+  padding: 0;
+  list-style: none;
+}
+.page .plate .motions li {
+  margin: 0;
+  padding: 2px 9px;
+  border: 1.5px solid var(--other);
+  border-radius: 9px;
+  font-size: 16px;
+}
+.page .plate .motions li::before {
+  content: none;
+}
+.page .plate .motions li[data-kept] {
+  background: color-mix(in srgb, var(--canopy) 16%, transparent);
+  border-color: transparent;
+}

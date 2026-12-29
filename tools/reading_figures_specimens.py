@@ -58,3 +58,37 @@ if reading("dev.grp.zoo.dn-two-involutions.two-mirrors"):
         for m in (0, .5):
             f.raw(f'<path class="l" d="M{df.n1(X(m))} 14V34"/>')
         f.text(X(0) - 8, 14, "0", "end", size=11); f.text(X(.5) + 6, 14, "½", "start", size=11)
+
+if reading("dev.grp.zoo.d4-automorphisms.corners-and-sides"):
+    corners = lambda cx, cy, r, a=math.pi / 4: [place(k, 4, cx, cy, r, a) for k in range(4)]
+    axes = lambda f, cx, cy, r, which, a=0.0: [mirror(f, place(k, 8, cx, cy, r, a), place(k + 4, 8, cx, cy, r, a)) for k in which]
+    with Fig("pairs", 104) as f:
+        for cx, which, s in ((66, (1, 3), "_s_, _r_²_s_"), (190, (0, 2), "_rs_, _r_³_s_")):
+            shape(f, corners(cx, 44, 42), "h")
+            axes(f, cx, 44, 34, which)
+            f.text(cx, 101, s, size=13)
+
+    with Fig("eighth", 104) as f:
+        for cx, a in ((66, 0.0), (190, math.pi / 4)):
+            shape(f, corners(cx, 52, 40, math.pi / 4 + a), "h")
+            axes(f, cx, 52, 38, (1, 3), a)
+        f.arrow(108, 52, 146, 52, -8)
+        f.text(127, 38, "_t_")
+
+    with Fig("two", 116) as f:
+        big = corners(128, 58, 66)
+        shape(f, big, "h")
+        mids = [((p[0] + q[0]) / 2, (p[1] + q[1]) / 2) for p, q in zip(big, big[1:] + big[:1])]
+        shape(f, mids)
+        for p in mids:
+            f.dot(*p, "a")
+
+if reading("dev.grp.portrait.visible-automorphisms.new-names"):
+    with Fig("forced", 132) as f:
+        for y, a, b, g in ((34, "_x_", "_g_(_x_)", "_g_"), (104, "_y_", "_α_(_g_)(_y_)", "_α_(_g_)")):
+            f.dot(60, y, "a"); f.dot(196, y, "a" if y < 60 else "b")
+            f.arrow(60, y, 196, y)
+            f.text(128, y - 9 if y < 60 else y + 20, g)
+            f.text(60, y - 14 if y < 60 else y + 22, a); f.text(196, y - 14 if y < 60 else y + 22, b)
+        f.arrow(60, 34, 60, 104, k="h"); f.arrow(196, 34, 196, 104, k="h")
+        f.text(48, 74, "_π_"); f.text(210, 74, "_π_")

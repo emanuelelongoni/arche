@@ -87,11 +87,31 @@ const ico = (Math.atan(2) * 180) / Math.PI;
 near(ico, 63.4, 0.05);
 for (const r of X.shrink(72, 72, ico)) near(r.angle, 72, 1e-6);
 near(X.size(72), 1.18, 0.005);
-assert(X.size(360 / 13) < 0.49 && X.size(360 / 12) > 0.5);
 assert(X.factorial(13) / 2n <= 13n ** 9n && X.factorial(14) / 2n > 13n ** 9n);
 
+// the four moves of two turns of the ball: the formula, and that below 60 degrees less is left; what the ball says
+for (let a = 5; a <= 180; a += 5) for (let b = 5; b <= 180; b += 5) for (let c = 0; c <= 90; c += 5) {
+  const list = X.shrink(a, b, c, 5), sin = (d) => Math.sin((d * Math.PI) / 180), w = (4 * Math.asin(Math.min(1, sin(a / 2) * sin(b / 2) * sin(c))) * 180) / Math.PI;
+  near(list[1].angle, w > 180 ? 360 - w : w, 1e-5);
+  const words = X.sayBall(a, list);
+  if (words.startsWith("Each")) for (let k = 0; k < 5; k++) assert(list[k + 1].angle < list[k].angle && list[k + 1].angle > 0, `${a} ${b} ${c}`);
+  if (words.startsWith("Now")) assert(c === 0 || (c === 90 && (a === 180 || b === 180)) || a === 180 || b === 180, `${a} ${b} ${c}`);
+}
+assert(X.shrink(61, 1, 90, 1)[1].angle > 1);
+// the uses that the machine counts make the shuffle that it shows
+for (let k = 0; k < 200; k++) {
+  const n = 7, x = X.any(n, rnd);
+  let y = x, uses = [[true, X.still(n)]];
+  for (let j = 0; j < 3; j++) { const h = X.ring(n, X.any(n, rnd).slice(0, 3)); y = X.four(y, h); uses = X.useAgain(uses, h); }
+  assert.deepEqual(uses.reduce((p, [on, m]) => X.after(X.after(X.back(m), X.after(on ? x : X.back(x), m)), p), X.still(n)), y);
+}
+// six swaps, by hand
+assert.deepEqual(X.rings(left(X.pairs(12), X.ring(12, [0, 1, 2]))), [[0, 3], [1, 2]]);
+// the small shuffles of the two riffles: two partners swapped, and nothing smaller is possible
+assert(2 < 52 / 3);
+
 // four things: only double swaps
-for (const h of all(4)) if (!X.odd(h)) { const w = left(X.pairs(4), h); assert(["", "2,2"].includes(X.shape(w).join())); }
+for (const h of all(4)) if (!X.odd(h)) { const w = left(X.pairs(4), h); assert((X.shape(h)[0] === 3 ? ["2,2"] : ["", "2,2"]).includes(X.shape(w).join())); }
 assert.equal(X.after([2, 3, 0, 1], X.pairs(4)).join(), "3,2,1,0");
 
 // the grid

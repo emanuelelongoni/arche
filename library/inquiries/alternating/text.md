@@ -1,7 +1,7 @@
 title: What is left over
 question: What can be made from a single shuffle?
 design: alternating
-needs: permutations and their cycles, even and odd permutations; in the fifth chapter eigenvectors and the length of a vector
+needs: permutations and their cycles, even and odd permutations; in the fifth chapter groups, matrices and eigenvectors
 colour: #7c3a1d
 form: chapters
 
@@ -72,7 +72,7 @@ If the new triangle brings in *two* new things, it has one thing in common with 
 +++ Ours
 Let $U$ be the things reached so far, at least three, and suppose that all their even shuffles can be made. At the beginning $U$ is one triangle, and its even shuffles are the ring on, the ring back, and nothing.
 
-*The new triangle has two corners in $U$ and one new thing $w$.* Let $\sigma$ be an even shuffle of $U$ and $w$. We want to make $\sigma$. If $\sigma$ leaves $w$ alone, it is an even shuffle of $U$, and we have it. If $\sigma$ carries $w$ to a place $y$ in $U$, we first turn the new triangle so that $w$ comes to a place $u$ in $U$, and then use an even shuffle of $U$ that carries $u$ to $y$. There is one, because $U$ has at least three things, and a ring of three can carry $u$ to $y$. Now $w$ is where it belongs. What is still to be done moves only things in $U$, and it is even, because all that was done is even. So we can do it.
+*The new triangle has two corners in $U$ and one new thing $w$.* Let $\sigma$ be an even shuffle of $U$ and $w$. We want to make $\sigma$. If $\sigma$ leaves $w$ alone, it is an even shuffle of $U$, and we have it. If not, let $z$ be the thing in $U$ that $\sigma$ carries to the place of $w$. We bring it there ourselves. The new triangle, turned in the right sense, carries some corner $u$ in $U$ to $w$. Some even shuffle of $U$ carries $z$ to $u$, because $U$ has at least three things. Do this first and then turn the triangle. Call the two together $\tau$. It is even, and it carries $z$ to $w$, as $\sigma$ does. So $\sigma\tau^{-1}$ leaves $w$ alone and is even. It is an even shuffle of $U$, and we have it. After $\tau$ it makes $\sigma$.
 
 *The new triangle has one corner $u$ in $U$ and two new things.* Take a ring of three in $U$ that moves $u$. It has exactly the place $u$ in common with the new ring. So the four moves give a ring of three through $u$, one other thing of $U$ and one new thing. This is the first case, and it brings in one of the two. After that the triangle itself has two corners in the larger set, and brings in the other.
 :::
@@ -113,9 +113,24 @@ To be strict with ourselves, we allow only even renumberings. Each time the mach
 
 *Choose three slots. Their numbers are passed round. The machine runs once with the old numbers, and then backwards with the new ones.* How many cards are moved after these two uses? Take what is left as the new shuffle, and go on, until only three are moved.
 
-The two uses are the four moves again. Let $h$ be the passing round of three numbers. Then
-$$h^{-1}x^{-1}hx = (h^{-1}x^{-1}h)\,x .$$
-On the left stand the four moves of $x$ and $h$. On the right stand two uses. The brackets change nothing, and they let us see the same thing from two sides. The right side says that it has been made with the machine alone. And the left side can be bracketed once more, as $h^{-1}(x^{-1}hx)$. *That is a ring of three, and another ring of three under other names.* So it cannot move more than six cards, even if the machine moves a million.
+Let us do one case by hand. The machine makes six swaps with twelve cards,
+$$1 \leftrightarrow 2,\quad 3 \leftrightarrow 4,\quad 5 \leftrightarrow 6,\quad 7 \leftrightarrow 8,\quad 9 \leftrightarrow 10,\quad 11 \leftrightarrow 12 .$$
+Now the numbers $1, 2, 3$ are passed round, so that the old $1$ stands where $3$ was, the old $2$ where $1$ was and the old $3$ where $2$ was. The machine swaps the cards under the labels $1$ and $2$, as always, and these now lie in the slots $3$ and $1$. So it makes the swaps
+$$3 \leftrightarrow 1,\quad 2 \leftrightarrow 4,\quad 5 \leftrightarrow 6,\quad 7 \leftrightarrow 8,\quad 9 \leftrightarrow 10,\quad 11 \leftrightarrow 12 .$$
+Backwards it is the same. The last four swaps are undone. The card in slot $1$ goes to $2$ and then to $4$. The card in $4$ goes to $3$ and then to $1$. The card in $2$ goes to $1$ and then to $3$, and the card in $3$ goes to $4$ and then to $2$. What is left is $1 \leftrightarrow 4$ and $2 \leftrightarrow 3$. Twelve cards were moved, and now it is four.
+
+:::try few
+Is this luck? Let any machine work on a million cards and move all of them. Three numbers are passed round. How many cards can be moved at most after the two uses?
++++ A hint
+A card that is still moved has noticed that the numbers have changed. Which cards can notice it?
++++ Another hint
+Let $h$ be the passing round, a ring of three. The two uses are $(h^{-1}x^{-1}h)\,x$. Put the brackets in another place.
++++ Ours
+$$(h^{-1}x^{-1}h)\,x = h^{-1}\,(x^{-1}hx) .$$
+On the left stand two uses of the machine. On the right stands $h$ backwards, a ring of three, and before it $x^{-1}hx$, which is the ring of three $h$ under other names. Two rings of three touch at most six cards. So at most six are moved, of the million.
+:::
+
+And without any bracket it is $h^{-1}x^{-1}hx$, the four moves of $x$ and $h$. The brackets change nothing, and they let us see the same thing from two sides. From the one side it is made by the machine alone. From the other side it is small.
 
 ## With two who look on
 
@@ -137,7 +152,7 @@ Let a shuffle move something, and let there be two places that it does not move.
 
 ## When nobody looks on
 
-There is another perfect riffle, the inner one, in which the top card goes to the second place. With $52$ cards it moves all of them, in one single ring. Nobody looks on. But after two uses only a few cards are moved, and then there are many who look on.
+There is another perfect riffle, the inner one, in which the top card goes to the second place. With $52$ cards it moves all of them, in one single ring. Nobody looks on.
 
 :::try five
 Let $x$ be any shuffle, and let $x$ carry something from the place $a$ to the place $b$, with $b \ne a$. Take a third place $c$, and let $h$ be the ring from $a$ to $b$ to $c$. Show that the four moves $w = h^{-1}x^{-1}hx$ move at most *five* things. How must $c$ be chosen, so that $w$ is not nothing?
@@ -187,7 +202,7 @@ Any shuffle at all, however it was chosen! It may swap two cards, or push all of
 
 Those who know groups will read the law like this. The even shuffles of $n$ things form a group $A_n$. A *normal subgroup* is a part that is closed under composition, under going back, and under renaming. So it contains with one $x$ all uses of $x$. *For $n \ge 5$ the group $A_n$ has no normal subgroup except itself and the one that contains nothing but "nothing".* One says that it is [simple](A:grp.permutations.an-simple). It is a strange word for something in which everything hangs together with everything.
 
-:::read R:dev.grp.renaming.three-cycle.hundred-cards | What can be made of a single permutation if one may rename the points?
+:::read R:dev.grp.renaming.three-cycle.hundred-cards | What can be made of a single permutation?
 The same theorem with a hundred cards on a table, and two other ways to prove it side by side.
 :::
 
@@ -208,7 +223,7 @@ Suppose that a machine moves $k$ cards of $n$. Show that some even shuffle needs
 There is an even shuffle that moves all $n$ things: the ring of all if $n$ is odd, and for even $n$ a ring of two and another ring of $n - 2$. After $u$ uses at most $uk$ things have been touched. So $uk \ge n$. For $k = n$ this says only that at least one use is needed.
 :::
 
-For the inner riffle nothing speaks against a very short way. And there is one. It surprises everybody who sees it for the first time.
+For the inner riffle nothing speaks against a very short way. And there is one.
 
 :::law Two full rings
 Let $n \ge 1$. Every even shuffle of $n$ things is made of two shuffles, one after the other, each of which is a single ring through all $n$ things.
@@ -230,27 +245,45 @@ Let $\pi$ be the shuffle and $c$ the ring. If $c\pi$ is a full ring $d$, then $\
 So the question is: given an even $\pi$, find a full ring $c$ such that $c\pi$ is a full ring too. We build it step by step. For this we need a third sentence about shuffles that have one place in common.
 
 :::try join
-Two rings have exactly one place in common. Do one after the other, once each. Show that the result is *one* ring through all places of both. (Try it with the beads: A on, B on.)
+Two rings have exactly one place in common. Do one after the other, once each. Show that the result is *one* ring through all places of both. (Try it with the beads: A on, B on.) What if one of the two rings consists of a single thing?
 +++ Ours
 Let the first ring go from $p$ to $a_1, a_2, \dots, a_k$ and back to $p$, and the second from $p$ to $b_1, \dots, b_l$ and back to $p$. Do the first and then the second. A thing at $p$ goes to $a_1$ and is not touched by the second ring. From $a_1$ one goes to $a_2$, and so on to $a_k$. The thing at $a_k$ is brought to $p$ by the first ring, and taken on to $b_1$ by the second. From $b_1$ one goes to $b_2$, and so on, and the thing at $b_l$ goes to $p$. So it is the ring $p, a_1, \dots, a_k, b_1, \dots, b_l$.
+
+A thing that stays is a ring of one. Then $k$ or $l$ is $0$, and what we said is still true.
 :::
 
-:::try fullproof
-Prove the law on two full rings, by taking away a piece of $\pi$ and going back to fewer things. Do first the case in which $\pi$ has a ring of at least three things.
-+++ A hint
-If $\pi$ takes $p$ to $q$ and $q$ to $r$, let $s$ be the ring $p \to q \to r \to p$. What does $s^{-1}\pi$ do with $p$ and $q$?
-+++ Another hint
-Let $\pi = s\pi'$, where $\pi'$ leaves $p$ and $q$ alone. For the other things there is, by induction, a full ring $c'$ such that $c'\pi'$ is full. Try $c = c's$.
-+++ A last hint
-If $\pi$ has no ring of three or more, it consists of swaps, an even number of them. Take two swaps $a \leftrightarrow b$, $c \leftrightarrow d$ as $s$. Try a ring of four things in place of $s$ in the formula for $c$.
+:::try attempt
+Suppose that $\pi$ takes $p$ to $q$ and $q$ to $r$, three different things. Let $s$ be the ring $p \to q \to r \to p$. Take it away from $\pi$: let $\pi' = s^{-1}\pi$. What does $\pi'$ do with $p$ and $q$? Suppose now that for fewer things the law is known. What does it give, and why is this not yet what we want?
 +++ Ours
-If $\pi$ is nothing, any full ring will do. This settles $n = 1$ and $n = 2$. Let $\pi$ be something, and let the law hold for fewer things.
+$\pi$ takes $p$ to $q$, and $s^{-1}$ takes it back to $p$. In the same way $q$ goes to $r$ and back to $q$. So $\pi'$ leaves $p$ and $q$ alone. It is even, since $\pi$ and $s$ are. So it is an even shuffle of the $n - 2$ things other than $p$ and $q$, and by the law there is a full ring $c'$ of these things such that $c'\pi'$ is a full ring of them.
 
-*There is a ring with $p \to q \to r$, three different things.* Let $s$ be the ring $p \to q \to r \to p$ and $\pi' = s^{-1}\pi$. Then $\pi'$ takes $p$ to $q$ and back to $p$, and $q$ to $r$ and back to $q$. So $\pi'$ leaves $p$ and $q$ alone. It is even, and $\pi = s\pi'$. For the $n - 2$ things other than $p$ and $q$ there is a full ring $c'$ such that $c'\pi'$ is a full ring of these things. Let $c = c's$. The rings $c'$ and $s$ have only the place $r$ in common, so $c$ is a full ring of all $n$ things. Now look at
+If one takes this $c'$ for $\pi$, two things are wrong. $c'$ does not go through $p$ and $q$. And after $\pi = s\pi'$ the ring $s$ stands between $\pi'$ and $c'$.
+:::
+
+The first fault can be mended. The rings $c'$ and $s$ have only $r$ in common. So $c = c's$ is a full ring of all $n$ things. With it
 $$c\pi = c's\,s\,\pi' .$$
-Under other names, namely those that $\pi'$ gives, this is $\pi'(c'ss\pi')\pi'^{-1} = (\pi'c')(ss)$, and renaming does not change the lengths of rings. Here $ss$ is $s$ backwards, a ring through $p, q, r$. And $\pi'c' = \pi'(c'\pi')\pi'^{-1}$ is $c'\pi'$ under other names, so it is a full ring of the $n - 2$ things. The two have only $r$ in common. So $c\pi$ is a full ring.
+The second fault is still there: $ss$ stands in the middle, and $c'$ and $\pi'$ do not come together.
 
-*There are only swaps.* As $\pi$ is even, there are at least two, $a \leftrightarrow b$ and $c \leftrightarrow d$. Let $s$ consist of these two, and $\pi = s\pi'$. Then $\pi'$ leaves all four alone. Take a full ring $c'$ of the $n - 3$ things other than $b, c, d$, such that $c'\pi'$ is full. Let $t$ be the ring $a \to c \to b \to d \to a$ and take the full ring $c't$. As before, $c't\,s\,\pi'$ is, under other names, $(\pi'c')(ts)$. And $ts$ is the ring $a \to d \to b \to c \to a$, as one sees by following the four things. It has only $a$ in common with the full ring $\pi'c'$. So again the result is a full ring.
+:::try between
+Give the things other names, so that $\pi'$ and $c'$ come to stand side by side. Show that $c\pi$ is a full ring.
++++ A hint
+Renaming does not change the lengths of the rings. What is $\pi'(c's\,s\,\pi')\pi'^{-1}$?
++++ Ours
+It is $(\pi'c')(ss)$. So $c\pi$ has rings of the same lengths as this.
+
+What is $\pi'c'$? It is $\pi'(c'\pi')\pi'^{-1}$, that is $c'\pi'$ under other names. So it is a full ring of the $n - 2$ things. And $ss$ is $s$ backwards, a ring through $p$, $q$ and $r$. The two rings have only $r$ in common. So together they are one ring through all $n$ things.
+:::
+
+:::try swaps
+What is left if $\pi$ never takes $p$ to $q$ and $q$ to a third thing? Finish the proof of the law.
++++ A hint
+Then $\pi$ consists of swaps, an even number of them, or it is nothing. Take two swaps $a \leftrightarrow b$, $c \leftrightarrow d$ away together, as $s$.
++++ Another hint
+Now $s$ is not a ring. In the formula for $c$ take a ring $t$ through the four things, such that $ts$ is a ring through the four things as well.
++++ Ours
+If $\pi$ is nothing, any full ring will do. This also settles $n = 1$ and $n = 2$, where the law begins.
+
+If not, there are at least two swaps, $a \leftrightarrow b$ and $c \leftrightarrow d$. Let $s$ consist of these two, and let $\pi = s\pi'$. Then $\pi'$ leaves all four alone. Take a full ring $c'$ of the $n - 3$ things other than $b$, $c$, $d$, such that $c'\pi'$ is a full ring of them. Let $t$ be the ring $a \to c \to b \to d \to a$. It has only $a$ in common with $c'$, so $c't$ is a full ring. As before, $c't\,s\,\pi'$ is under other names $(\pi'c')(ts)$. And $ts$ is the ring $a \to d \to b \to c \to a$, as one sees by following the four things. It has only $a$ in common with the full ring $\pi'c'$. So the result is a full ring.
 :::
 
 The proof is also a recipe. Whoever follows it finds the two rings for any even shuffle by hand.
@@ -271,7 +304,9 @@ Prove it from the law on two full rings.
 Let $\pi = cd$ with full rings $c$ and $d$: first $d$, then $c$. The ring $c^{-1}$ is full, too, so it is $d$ under other names. There is an $h$ with $c^{-1} = h^{-1}dh$, that is, $c = h^{-1}d^{-1}h$. So $\pi = h^{-1}d^{-1}hd$. Take $g = d$.
 :::
 
-So the four moves, which looked like nothing, are already everything that is even. Øystein Ore asked in 1951 whether this is so in every finite group that is simple and not commutative. He could show it for the even shuffles, even with $g$ and $h$ among the even ones. In 2010 [Martin Liebeck, Eamonn O'Brien, Aner Shalev and Pham Huu Tiep](https://ems.press/journals/jems/articles/3979) finished the proof for all these groups.
+So the four moves, which looked like nothing, are already everything that is even.
+
+But all this needed new names. Without them the machine only repeats itself. *What if the numbers are painted on the slots?* Then a second machine is needed, and everything depends on which two one has.
 
 # Two at random
 @ How likely is it that two shuffles make everything?
@@ -281,9 +316,9 @@ So far the numbers on the slots could be changed at will. Take this freedom away
 :::piece random
 :::
 
-*Let chance choose the two shuffles, many times, and look at what they make together.* For three or four things it is a matter of luck. For ten or twelve something becomes visible.
+*Let chance choose the two shuffles, many times, and look at what they make together.* For three or four things it is a matter of luck. When a pair makes less than everything even, one can look at it and ask why. For ten or twelve something becomes visible.
 
-Nearly always the two make *everything*, or everything that is even. And when they do not, there is often the same reason.
+With ten or twelve things the two make *everything*, or everything that is even, in about nine cases of ten. Look at the pairs that make less. There is often the same reason.
 
 :::try bothstay
 What is the simplest way in which two shuffles can fail to make all even shuffles? On average, how many places are left alone by *both* of two random shuffles of $n$ things? Show that the chance that there is such a place lies between $\frac1n - \frac1{2n(n-1)}$ and $\frac1n$, for $n \ge 2$.
@@ -299,9 +334,9 @@ A random shuffle sends the thing at a given place to each of the $n$ places with
 A given *pair* of places is left alone by a random shuffle with the chance $\frac1{n(n-1)}$, and by both with the square of it. So the average number of pairs is $\frac{n(n-1)}2 \cdot \frac1{n^2(n-1)^2} = \frac1{2n(n-1)}$. Now $k - \binom k2$ is $0$ for $k = 0$, $1$ for $k = 1$ and $k = 2$, and at most $0$ for larger $k$. So it is at most $1$, and it is $0$ if there is no such place. So the chance of at least one is at least the average of $k - \binom k2$, and this is $\frac1n - \frac1{2n(n-1)}$.
 :::
 
-John Dixon proved in 1969 that this is, in the long run, nearly the only danger. The chance that two random shuffles of $n$ things make all shuffles or all even ones tends to $1$. He supposed that it is $1 - \frac1n$ up to something much smaller, and [László Babai confirmed this in 1989](https://arxiv.org/abs/1611.02501).
+John Dixon proved in 1969 that the chance that two random shuffles of $n$ things make all shuffles, or all even ones, tends to $1$. He supposed that it is $1 - \frac1n$ up to something much smaller. This would mean that a place left alone by both is, in the long run, nearly the only danger. László Babai confirmed it in 1989, [as one can read here](https://arxiv.org/abs/1611.02501).
 
-The proofs are long. But we can see where the small thing comes from without which nothing begins.
+The proofs are long. But we already know what would help: something small. Where could it come from?
 
 ## Repeating
 
@@ -325,7 +360,7 @@ Call two things *friends* if some ring of three in $G$ goes through both.
 If $g$ is in $G$ and $t$ is a ring of three in $G$, then $gtg^{-1}$ is in $G$, and it is the ring of three through the places to which $g$ carries those of $t$. So $g$ carries friends to friends. There is one pair of friends at least, because there is a ring of three. By the assumption this pair can be carried to every other pair. So any two things are friends. So the triangles of the rings of three hang together, and all even shuffles can be made of them.
 :::
 
-Much less is enough. Camille Jordan showed that two weaker things are enough beside the ring of three: each thing can be carried to each other thing, and [$G$ respects no division of the things into equal blocks](A:grp.permutation-groups.jordan). For this one has to look at what it means to respect a division, and there the magicians wait for us.
+Much less is enough. Camille Jordan showed that two weaker things are enough beside the ring of three: each thing can be carried to each other thing, and [$G$ respects no division of the things into equal blocks](A:grp.permutation-groups.jordan), except the two that say nothing, into single things and into one block. For this one has to look at what it means to respect a division, and there the magicians wait for us.
 
 ## Two riffles that are not free
 
@@ -341,14 +376,14 @@ Number the places from $0$ at the top to $51$ at the bottom. The outer riffle ca
 +++ Ours
 *Outer.* For the partners $0$ and $51$ it is clear. For $1 \le i \le 50$, the card at $51 - i$ goes to $102 - 2i$, which is $-2i$ modulo $51$. The partner of the place of $2i$ is $51 - 2i$, which is the same modulo $51$, and neither is $0$ modulo $51$, because $51$ is odd and does not divide $2i$ for $1 \le i \le 50$.
 
-*Inner.* The card at $51 - i$ goes to $103 - 2i$, which is $50 - 2i$ modulo $53$. The partner of $2i + 1$ is $51 - (2i + 1) = 50 - 2i$. It is the same place, since both numbers modulo $53$ belong to places from $0$ to $51$, and a sum of $51$ stays a sum of $51$ modulo $53$.
+*Inner.* The card at $51 - i$ goes to $2(51 - i) + 1 = 103 - 2i$ modulo $53$, and the card at $i$ to $2i + 1$ modulo $53$. The sum of the two new places leaves the same remainder as $104$ when it is divided by $53$, and this is $51$. The places lie between $0$ and $51$ and are different, so their sum lies between $1$ and $101$. So it is $51$, and they are partners.
 
-So whatever one makes of the two riffles carries partners to partners. If one swaps the top card with the second one and nothing else, the top card gets a new partner. So this can never be made, nor any ring of three.
+So whatever one makes of the two riffles carries partners to partners. If one swaps the top card with the second one and nothing else, the top card gets a new partner. So this can never be made. And if a card is moved, its partner is moved, too. So an even number of cards is moved, and a ring of three can never be made either.
 :::
 
-One can bring $26$ pairs of partners into any order in $26!$ ways, and turn each pair over or not in $2^{26}$ ways. So there are $2^{26} \cdot 26!$ shuffles that respect the partners. For $52$ cards the two riffles do make all of them, as [Persi Diaconis, Ronald Graham and William Kantor showed in 1983](https://arxiv.org/abs/2304.01037). This is a number with $35$ digits. All arrangements of the pack are a number with $68$ digits.
+One can bring $26$ pairs of partners into any order in $26!$ ways, and turn each pair over or not in $2^{26}$ ways. So there are $2^{26} \cdot 26!$ shuffles that respect the partners. For $52$ cards the two riffles do make all of them, as Persi Diaconis, Ronald Graham and William Kantor showed in 1983 ([told here](https://arxiv.org/abs/2304.01037)). This is a number with $35$ digits. All arrangements of the pack are a number with $68$ digits.
 
-How strange this is, if one compares it with the machine whose numbers could be changed. There a single riffle made everything, in two uses. Here two riffles are prisoners for ever. *Changing the names is not a small thing that one allows on the side. It breaks every pattern that a shuffle could respect.*
+How strange this is, if one compares it with the machine whose numbers could be changed. There a single riffle made every even order, in two uses. Here two riffles are prisoners for ever. *Changing the names is not a small thing that one allows on the side.* As soon as there are five things, it breaks every pattern that a shuffle could respect.
 
 # Small turns
 @ What if one measures how far things move, and not how many?
@@ -360,9 +395,63 @@ The four moves have nothing to do with cards. They can be done with any two thin
 
 *A ball is turned about one axis by $\alpha$ and about another by $\beta$.* We do the four moves. What is left is again a turn of the ball, with some angle. Then the second turn is replaced by what is left, and the four moves are done again, and again.
 
-If both angles are small, what is left is much smaller. Two turns by $25°$ about axes at a right angle leave a turn by $10.7°$. The next one is by $4.5°$, then $2.0°$, and so on.
+Two turns by $25°$ about axes at a right angle leave a turn by $10.7°$. The next one is by $4.5°$, then $2.0°$, and so on. But take two axes of the icosahedron and turn by $72°$ about each. What is left is again a turn by $72°$, and so on for ever.
 
-Let us say how large a turn is. Let $g$ be a linear map of $\mathbb R^d$ that does not change lengths. Its *size* $|g - 1|$ is the greatest distance $|gv - v|$ by which $g$ moves a vector $v$ of length $1$. For a turn of the ball by the angle $\theta \le 180°$ it is $2\sin\frac\theta2$.
+:::try border
+Look for the border. Keep the first turn fixed and change the second one and the axes. For which first turns does what is left *always* become smaller, whatever the second turn is?
++++ Ours
+For all first turns up to $60°$. We shall prove it. Above $60°$ it depends on the second turn and on the axes.
+:::
+
+To prove it one has to know how large the turn is that is left.
+
+:::try fourangle
+Let $g$ be the turn by $\alpha$ and $h$ the turn by $\beta$, both at most $180°$, and let $\varphi$ be the angle between their axes. Show that the four moves leave a turn by $\omega$, where
+$$\sin\frac\omega4 = \sin\frac\alpha2\,\sin\frac\beta2\,\sin\varphi .$$
+Take $\omega$ from this formula between $0°$ and $360°$. (If it is more than $180°$, one may turn by $360° - \omega$ in the other sense.)
++++ A hint
+As with the machine: $(h^{-1}g^{-1}h)\,g$ is a turn by $\alpha$ and then a turn by $-\alpha$ about another axis. How far is this axis from the first one?
++++ Another hint
+A turn by $\alpha$ about the axis with the direction $u$ of length $1$ has the matrix $\cos\alpha\,1 + \sin\alpha\,[u] + (1 - \cos\alpha)\,uu^T$, where $[u]v = u \times v$. The sum of the entries on the diagonal of a turn by $\omega$ is $1 + 2\cos\omega$. Which products of two of the three parts have a diagonal with a sum that is not $0$?
++++ Ours
+Let $u$ be the direction of the axis of $g$. Then $h^{-1}g^{-1}h$ is the turn by $-\alpha$ about $u' = h^{-1}u$. The point $u$ has the distance $\sin\varphi$ from the axis of $h$. So $|u' - u| = 2\sin\varphi\sin\frac\beta2$. If $\psi$ is the angle between $u$ and $u'$, then $|u' - u| = 2\sin\frac\psi2$, so $\sin\frac\psi2 = \sin\varphi\sin\frac\beta2$.
+
+Now multiply the two matrices and add up the diagonal. With $c = \cos\alpha$ and $t = u \cdot u' = \cos\psi$ the products of the parts give $3c^2$, twice $c(1 - c)$, then $(1 - c)^2t^2$, and from the two middle parts $\sin^2\alpha \cdot 2t$. The others give $0$. So
+$$1 + 2\cos\omega = 3c^2 + 2c(1 - c) + 2(1 - c^2)\,t + (1 - c)^2\,t^2 .$$
+Put $A = \sin^2\frac\alpha2$ and $B = \sin^2\frac\psi2$, so $c = 1 - 2A$ and $t = 1 - 2B$. Then the right side becomes $3 - 16AB + 16A^2B^2$, and with $X = AB$
+$$\cos\omega = 1 - 8X + 8X^2 .$$
+But $1 - 8\sin^2\theta + 8\sin^4\theta = \cos4\theta$. So $\omega = 4\theta$ with $\sin^2\theta = AB$, and this is the formula.
+:::
+
+It says at once what the four moves need. If one of the turns is small, or if the axes are nearly the same, little is left. And now $60°$ comes in, because $\sin 30° = \frac12$.
+
+:::try sixty
+Let $\alpha \le 60°$ and $\beta > 0°$. Show that $\omega < \beta$. Then let $g$ and $h$ belong to a *finite* group of turns of the ball. What must happen if one takes the four moves of $g$ with what is left, again and again?
++++ A hint
+$\sin\frac\beta2 = 2\sin\frac\beta4\cos\frac\beta4$.
++++ Another hint
+In a finite group there are only finitely many angles. So at some step nothing is left. Go back from there, step by step. If $k^{-1}g^{-1}kg$ is a turn about the axis of $g$, or nothing, what does $k$ do with this axis?
++++ Ours
+We have
+$$\sin\frac\omega4 \le \frac12\sin\frac\beta2 = \sin\frac\beta4\cos\frac\beta4 < \sin\frac\beta4 ,$$
+and both quarters are at most $90°$. So $\omega < \beta$.
+
+Let $h_0 = h$, and let $h_{i+1}$ be what the four moves of $g$ and $h_i$ leave. Everything stays in the group, and the angles become smaller at each step, as long as they are not $0$. There are only finitely many angles in the group. So some $h_m$ is nothing.
+
+Now go back. Let $h_{i+1}$ be nothing or a turn about the axis of $g$. Then $h_i^{-1}g^{-1}h_i = h_{i+1}g^{-1}$ is also a turn about the axis of $g$, or nothing. It is not nothing, because $g$ is not. So $h_i^{-1}$ carries the axis of $g$ to itself, and so does $h_i$. If it does not turn the axis upside down, it is itself a turn about this axis, or nothing, and one can go on. If it does, it is a turn by $180°$. As the angles become smaller at each step, this can only be $h_0$, and there we are at the end. So $h$ carries the axis of $g$ to itself.
+:::
+
+A turn that is back for the first time after $m$ repetitions is a turn by a multiple of $\frac{360°}m$, and one of its powers is the turn by exactly $\frac{360°}m$. For $m \ge 6$ this is at most $60°$.
+
+:::law Sixty degrees
+Let a finite group of turns of a ball contain a turn that is back for the first time after $6$ or more repetitions. Then every turn of the group carries the axis of this turn to itself, perhaps upside down.
+:::
+
+So such a group is that of a pyramid or of a prism. *Every other finite group of turns, and so every solid that is regular in more than one direction, has to do with $2$, $3$, $4$ and $5$ alone.* And $5$ does occur, in the icosahedron. Its turns by $72°$ are just large enough that what is left over never becomes smaller.
+
+## In more dimensions
+
+In $\mathbb R^d$ a turn has no single axis and no single angle. But one can still say how large it is. Let $g$ be a linear map of $\mathbb R^d$ that does not change lengths. Its *size* $|g - 1|$ is the greatest distance $|gv - v|$ by which $g$ moves a vector $v$ of length $1$. For a turn of the ball by the angle $\theta \le 180°$ it is $2\sin\frac\theta2$.
 
 :::law Small times small
 Let $g$ and $h$ be linear maps of $\mathbb R^d$ that do not change lengths. Then
@@ -381,10 +470,10 @@ $$hg - gh = (1 + b)(1 + a) - (1 + a)(1 + b) = ba - ab .$$
 For a vector $v$ of length $1$ we have $|bav| \le |b|\,|av| \le |b|\,|a|$, and in the same way $|abv| \le |a|\,|b|$. Together this is at most $2|a||b|$.
 :::
 
-With cards it was the same, if one looks at it in the right way. If $g$ moves a small part of the things and $h$ moves a small part, and the names are chosen by chance, then the part that both move is on average the *product* of the two parts. And the four moves disturb at most three times as many things as this.
+With cards it was the same, if one looks at it in the right way. Small means there that few things are moved.
 
 :::try overlap
-Let $a$ and $b$ be shuffles, and let $M$ be the set of the places whose things are moved by $a$ and also by $b$. Show that the four moves of $a$ and $b$ move at most three times as many things as $M$ has. For which number did we know this already?
+Let $a$ and $b$ be shuffles, and let $M$ be the set of the places whose things are moved by $a$ and also by $b$. Show that the four moves of $a$ and $b$ move at most three times as many things as $M$ has.
 +++ A hint
 Show: a thing that lies neither in $M$, nor is brought to $M$ by $a$, nor is brought to $M$ by $b$, comes home.
 +++ Ours
@@ -394,12 +483,14 @@ Let a thing lie at $p$, where $p$ is not in $M$, $a(p)$ is not in $M$ and $b(p)$
 
 *If $a$ does not move $p$*, the first move does nothing. If $b$ does not move $p$ either, the thing never moves. If $b$ moves $p$, the thing goes to $b(p)$. This is not in $M$ and is moved by $b$, so it is not moved by $a$. So the third move does nothing, and the fourth brings the thing home.
 
-So all things that do not come home lie in $M$, or $a$ brings them to $M$, or $b$ brings them to $M$. These are three sets with as many elements as $M$. If $M$ has one element, it is the law on one place in common.
+So all things that do not come home lie in $M$, or $a$ brings them to $M$, or $b$ brings them to $M$. These are three sets with as many elements as $M$. If $M$ has one element, this says at most three, and the law on one place in common says exactly three.
 :::
+
+If $a$ moves a small part of all things and $b$ moves a small part, and the names are chosen by chance, then the part that both move is on average the *product* of the two parts. So here, too, small times small is left.
 
 ## Finitely many turns
 
-Now something happens that cannot happen with cards. Among the shuffles of some things the gentlest one moves two things, and the next three, and one is glad to have it. But a size can become smaller and smaller without end. *If a collection of turns is finite, it cannot allow this.* There must be a smallest size, and the four moves always want to go below it. What saves the collection? There is only one way out: nothing at all is left over.
+Among the shuffles of some things the gentlest one moves two things, and the next three, and one is glad to have it. But a size can become smaller and smaller without end. *If a collection of turns is finite, it cannot allow this.* There must be a smallest size. If two small members did not commute, the four moves would go below it. So for the small ones nothing at all may be left over.
 
 :::law Small turns commute
 Let $G$ be a finite group of linear maps of $\mathbb R^d$ that do not change lengths. If $g$ and $h$ are in $G$ and $|g - 1| < \frac12$ and $|h - 1| < \frac12$, then $gh = hg$.
@@ -417,6 +508,8 @@ So $w$ is smaller than $h$, and it is in $G$. By the choice of $h$ it commutes w
 
 What is still missing is a contradiction. From $w = (h^{-1}g^{-1}h)\,g$ one sees that $g$ commutes also with $h^{-1}g^{-1}h$, and so with $g' = h^{-1}gh$. This is $g$ under other names. And $g' \ne g$, since $g$ and $h$ do not commute.
 
+For the ball one can see what is wrong. Two small turns that commute have the same axis. So $h$ carries the axis of $g$ to itself, and as $g' \ne g$, it turns it upside down. A map that does this moves the end of the axis by $2$, and is not small. In more dimensions the part of the axis is played by the spaces of eigenvectors.
+
 :::try eigen
 Show that then $h$ must move some vector of length $1$ by $\sqrt2$, which is more than $\frac12$. Work with vectors that have complex coordinates. You may use that a map that does not change lengths has a basis of eigenvectors, and that eigenvectors for different eigenvalues are at right angles.
 +++ A hint
@@ -431,11 +524,9 @@ Since $g$ and $g'$ commute, $g'$ carries each $V_\lambda$ to itself, and $V_\lam
 With complex coordinates the size of $h$ is the same as with real ones. For $v = x + iy$ with real $x$, $y$ we have $|hv - v|^2 = |hx - x|^2 + |hy - y|^2$, and this is at most $|h - 1|^2(|x|^2 + |y|^2)$. So $|h - 1| \ge \sqrt2$. This contradicts $|h - 1| < \frac12$.
 :::
 
-The ball above shows how a finite group defends itself. Take two axes of the icosahedron at the angle $63.4°$, and turn by $72°$ about each. What is left is again a turn by $72°$, and so on for ever. A turn by $72°$ has the size $1.18$. It is too large for our law, and it has to be.
-
 ## Room for the shuffles
 
-This is a law about *all* finite groups of matrices. It has a consequence that Camille Jordan found in 1878 in another way. Take all products of members of $G$ of size below $\frac12$. They form a commutative group $A$. And $A$ is closed under renaming by $G$, because $ghg^{-1}$ has the same size as $h$. On the other hand there is not much outside $A$.
+This is a law about *all* finite groups of matrices. Camille Jordan found in 1878, in another way, what follows from it. Take all products of members of $G$ of size below $\frac12$. They form a commutative group $A$. And $A$ is *normal*, which means closed under renaming by $G$, because $ghg^{-1}$ has the same size as $h$. For $g$ in $G$ let $gA$ be the *class* of all $ga$ with $a$ in $A$. Two members $g$ and $h$ are in the same class exactly if $g^{-1}h$ is in $A$. There are not many classes.
 
 :::law Jordan's theorem
 Let $G$ be a finite group of linear maps of $\mathbb R^d$ that do not change lengths. Then $G$ has a commutative normal subgroup $A$, such that $G$ consists of at most $(4d + 1)^{d^2}$ classes $gA$.
@@ -463,18 +554,18 @@ By the law on one shuffle, a normal subgroup of $A_n$ is everything or contains 
 $n - 1$ dimensions are enough. Let the shuffles permute the coordinates of $\mathbb R^n$. Then the vectors whose coordinates have the sum $0$ are carried to such vectors. They form a space of dimension $n - 1$, and only the shuffle that does nothing leaves all of them alone, for $n \ge 3$.
 :::
 
-So *shuffles need room*. For every fixed dimension there is a last $n$. In our space of three dimensions the bound gives $n \le 13$. The truth is $n = 5$: the turns of the icosahedron are the even shuffles of five things, and [there is no room for the even shuffles of six](A:grp.linear.finite-subgroups-of-so3). The bound is very crude. But it holds in every dimension, and it needed nothing but the four moves, once with cards and once with angles.
+So *shuffles need room*. For every fixed dimension there is a last $n$. In our space of three dimensions the bound gives $n \le 13$. The truth is $n = 5$: the turns of the icosahedron are the even shuffles of five things, and [there is no room for the even shuffles of six](A:grp.linear.finite-subgroups-of-so3). The bound is very crude, and it is not Jordan's, who gave no number. But it holds in every dimension, and at its heart stand the four moves, once with cards and once with distances.
 
 :::answer 2
-You have seen the four moves leave over something small in two ways, with few things and with small angles. In one case the small thing made everything. In the other it forced the large things to commute. **What can be made from a single shuffle?** What would you say now, and what has to be present for it?
+You have seen the four moves leave over something small in two ways, with few things and with small angles. In one case the small thing made everything. In the other there had to be a smallest one, and so the small turns had to commute. **What can be made from a single shuffle?** What would you say now, and what has to be present for it?
 :::
 
 # Nothing left
 @ When does the difference say nothing?
 
-The four moves are silent if $a$ and $b$ commute. Then $b^{-1}a^{-1}ba$ is nothing. So in a world in which the order never matters one shuffle makes only its repetitions. There renaming changes nothing, and each thing is alone with itself.
+The four moves are silent if $a$ and $b$ commute. Then $b^{-1}a^{-1}ba$ is nothing. So in a world in which the order never matters one shuffle makes only its repetitions. There $h^{-1}xh$ is $x$ for every $h$.
 
-But also where the order does matter, all this can fail. *Give the machine only four slots, and let it make two swaps, $1 \leftrightarrow 2$ and $3 \leftrightarrow 4$.* Whatever numbers one passes round, there are always two swaps left, or nothing.
+But also where the order does matter, all this can fail. *Give the machine only four slots, and let it make two swaps, $1 \leftrightarrow 2$ and $3 \leftrightarrow 4$.* Whatever numbers one passes round, there are always two swaps left.
 
 :::piece four
 :::
@@ -484,7 +575,7 @@ Explain this. Which shuffles of four things can be made by uses of $1 \leftright
 +++ A hint
 Four things can be divided into two pairs in three ways. What do two swaps do with these three divisions?
 +++ Ours
-There are three double swaps, one for each way to divide the four things into two pairs. Under other names a double swap is again one. Do two different ones one after the other: $1 \leftrightarrow 2$, $3 \leftrightarrow 4$ and then $1 \leftrightarrow 3$, $2 \leftrightarrow 4$ carries $1$ to $4$, $2$ to $3$, $3$ to $2$ and $4$ to $1$. This is the third. So one never gets anything except these three and nothing, four shuffles of the twelve even ones.
+There are three double swaps, one for each way to divide the four things into two pairs. Under other names a double swap is again one. Do two different ones one after the other: $1 \leftrightarrow 2$, $3 \leftrightarrow 4$ and then $1 \leftrightarrow 3$, $2 \leftrightarrow 4$ carries $1$ to $4$, $2$ to $3$, $3$ to $2$ and $4$ to $1$. This is the third. So one never gets anything except these three and nothing, four shuffles of the twelve even ones. All three do occur: if the numbers $1, 2, 3$ are passed round, one use of the machine makes another one of them.
 
 Another way to see it: each double swap leaves all three divisions into pairs as they are. Nothing that is made of them can ever change one of the divisions.
 
@@ -493,36 +584,38 @@ The proof goes well as far as $w$. The four moves give a $w$ that is not nothing
 
 So a shuffle of four things can have a *pattern that it respects under all names*. Four things carry with them the three divisions into pairs, and whoever renames the things only renames the divisions. For five things there is no such pattern. That is the content of our theorem, seen from the other side.
 
-:::try shadow
-Let $n \ge 5$ and $k < n$. Suppose that to each even shuffle of $n$ things there belongs a shuffle of $k$ other things, and that composition goes with composition. Show that nothing ever happens to the $k$ things.
-+++ A hint
-Look at the shuffles of the $n$ things for which nothing happens to the $k$ things. Is the part that they form closed under renaming?
-+++ Another hint
-If this part contains only the shuffle that does nothing, then different shuffles belong to different ones. Compare the numbers.
+:::try three
+Let $a, b, c, d$ be four numbers. Take the three numbers $ab + cd$, $ac + bd$, $ad + bc$, one for each division into pairs. Calculate them for $1, 2, 3, 4$. What happens to the three when the four numbers change places? Which rearrangements leave all three as they are?
 +++ Ours
-Let $N$ be the set of the even shuffles for which nothing happens to the $k$ things. With $x$ it contains $x^{-1}$ and each $h^{-1}xh$ with even $h$. For if $h$ belongs to $\eta$, then $h^{-1}xh$ belongs to $\eta^{-1}\eta$, which is nothing. And it is closed under composition. So if $N$ contains some $x$ that moves something, it contains all uses of $x$ and what is made of them. That is everything.
-
-If $N$ does not, then different even shuffles of the $n$ things belong to different shuffles of the $k$ things. For if $x$ and $y$ belong to the same, then $x^{-1}y$ is in $N$. So $\frac{n!}2 \le k! \le (n-1)!$. This gives $n \le 2$, but $n \ge 5$.
+For $1, 2, 3, 4$ one gets $2 + 12 = 14$, $3 + 8 = 11$ and $4 + 6 = 10$. If the four numbers change places, the three change places, or stay. For example $a \leftrightarrow b$ leaves $ab + cd$ alone and swaps the other two. As expressions all three are left alone by the double swaps and by nothing, and by no other shuffle: every other shuffle changes at least one of the divisions.
 :::
 
-For four things and $k = 3$ it is false. If one shuffles the four things, the three divisions into pairs are shuffled, and really so. This is why an equation of degree four can be brought back to one of degree three. For degree five the same way is closed.
+Suppose that $a, b, c, d$ are the unknown solutions of an equation of degree four. Whoever takes the three sums instead has to do with three things only, and they are the solutions of an equation of degree three. This is the first step on the old way to solve equations of degree four. With five solutions it is closed. For there *every* way to let the even shuffles of five things move three or four other things [moves nothing](A:grp.permutations.small-index-in-an): the shuffles that move nothing are closed under renaming, and if there is one of them besides the shuffle that does nothing, they are all. And if there is none, $60$ shuffles would act in $60$ different ways on four things, which have only $24$ shuffles.
 
-:::read R:dev.grp.renaming.values.three-values | Why is there no formula in five unknowns with exactly three or four values?
-Lagrange looked for a way to solve equations of degree five, and needed a formula with few values. There the last task becomes a statement about formulas.
+:::read R:dev.grp.renaming.values.three-values | How many values can a formula take when its unknowns change places?
+Lagrange counted such values when he looked for a way to solve equations of degree five. There one can see which numbers of values are possible.
 :::
 
 ## Without end
 
 What if there are infinitely many things? The first half of the proof does not mind. Let $x$ be a shuffle of infinitely many things that is not nothing. The task on five things works as before, so two uses give a $w$ that moves something and at most five things. Then infinitely many look on, and four uses make a ring of three. So one shuffle makes every even shuffle that moves only *finitely* many things.
 
-It may make much more. And there is something new. With finitely many things two uses are always even, since the machine runs once on and once back. With infinitely many things, and all renumberings allowed, two uses can leave a *single swap* over. Then the words even and odd have no meaning any more for all shuffles together.
+It may make much more. And there is something new. With finitely many things two uses are always even, since the machine runs once on and once back.
 
-:::read R:dev.grp.renaming.no-sign.endless-hotel | Can one say of a permutation of infinitely many things whether it is even?
-A hotel with a room for every whole number, and all guests change places in pairs. The same difference that gave us a ring of three gives a single swap there.
+:::try hotel
+A hotel has a room for every whole number, also for the negative ones. A shuffle lets the guests of the rooms $0$ and $1$ change places, those of $2$ and $3$, of $4$ and $5$, and so on without end. In the rooms before $0$ nothing happens. Now all renumberings are allowed. Find one such that two uses, one on and one back, leave a *single swap* over.
++++ Ours
+Give each room the number of the room two places further on. Under the new numbers the shuffle swaps $2 \leftrightarrow 3$, $4 \leftrightarrow 5$ and so on. Backwards it is the same. So after both uses all these swaps are undone, and $0 \leftrightarrow 1$ is left.
+:::
+
+One use on and one use back, and a swap is left. So the words even and odd have no meaning any more for all shuffles together. The swap is a gentle thing that no finite world would have given us in this way.
+
+:::read R:dev.grp.renaming.no-sign.endless-hotel | What becomes of even and odd when there are infinitely many points?
+The same hotel, and the question which part of the difference between even and odd can be saved.
 :::
 
 :::found
-What is left over after the four moves is small if the two shuffles have little in common, or if both are small. Small things make everything if nothing is respected under all names. Two things can spoil it: moves that commute, and a pattern that every renaming keeps.
+What is left over after the four moves is small if the two shuffles have little in common, or if both are small. A small thing that can be carried everywhere makes everything. Two things can spoil it: moves that commute, and a pattern that every renaming keeps.
 :::
 
 # Your turn
@@ -564,25 +657,25 @@ If one does two of the moves one after the other, the factors are multiplied. So
 Two steps, and all is silent. And there is no ring of three: a move that leaves two places $i \ne j$ alone has $ri + s = i$ and $rj + s = j$, so $r(i - j) = i - j$, so $r = 1$ and $s = 0$. So a move that is not nothing leaves at most one place alone. A ring of three would leave $p - 3 \ge 2$ places alone.
 :::
 
-:::try thirteen
-A finite group of turns of a ball contains a turn that has to be repeated at least $13$ times before the ball is back for the first time. Show that all turns of the group keep the axis of this turn, though they may turn it upside down.
+:::try share
+Let $G$ be a group of shuffles of $n$ things that can carry each thing to each other thing. Let $x$ be in $G$, and let it move $k$ things, where $k$ is the smallest number above $0$ that occurs in $G$. Suppose that $k < \frac n3$. Show that there is an $x'$ in $G$, namely $x$ under other names, that has less than $\frac k3$ things in common with $x$, and that every such $x'$ commutes with $x$. Find an example with the two riffles.
 +++ A hint
-Some power of the turn is small. How small, if the size is $2\sin\frac\theta2$?
+Let $M$ be the set of the things that $x$ moves. For $g$ in $G$ the shuffle $gxg^{-1}$ moves the things in $gM$. How many things have $M$ and $gM$ in common on average, over all $g$ in $G$?
 +++ Another hint
-Let $g$ be this small turn and $h$ any member of the group. Compare $g$ and $hgh^{-1}$.
+For two places $p$ and $q$, for how many $g$ in $G$ is $g(p) = q$?
 +++ Ours
-Let the turn have order $m \ge 13$. It is a turn by a multiple of $\frac{360°}m$, and since its order is $m$, some power $g$ of it is the turn by exactly $\frac{360°}m \le 27.7°$. Its size is $2\sin\frac{180°}m \le 2\sin 13.9° < 0.49$, so it is below $\frac12$.
+For given $p$ and $q$ the number of $g$ in $G$ with $g(p) = q$ is always the same. For if $h$ carries $q$ to $q'$, then $hg$ runs through those that carry $p$ to $q'$. So a given $p$ in $M$ is carried to a place in $M$ by the part $\frac kn$ of all $g$. So $M$ and $gM$ have on average $k \cdot \frac kn = \frac{k^2}n$ things in common. For some $g$ it is at most as many, and $\frac{k^2}n < \frac k3$. Take $x' = gxg^{-1}$.
 
-For every $h$ in the group $hgh^{-1}$ is a turn by the same angle, about the axis to which $h$ carries the axis of $g$. It has the same size. By the law, $g$ and $hgh^{-1}$ commute. So $hgh^{-1}$ carries the axis of $g$ to itself. (For a point $v$ with $gv = v$ also $g(hgh^{-1}v) = hgh^{-1}v$, and $g$ leaves only the points of its axis alone.) A turn by less than $90°$ that carries a line through the middle to itself has this line as its axis. So the axis of $hgh^{-1}$ is that of $g$, and $h$ carries the axis of $g$ to itself.
+If $x$ and $x'$ have fewer than $\frac k3$ things in common, then the four moves of $x$ and $x'$ move fewer than $k$ things, by the task on the set $M$ of the common places. They are in $G$. As $k$ is the smallest number, they move nothing. So $x$ and $x'$ commute.
 
-So such a group is that of a pyramid or of a prism. In truth already the order $6$ is enough for this, but for that one has to count.
+It is the law on small turns once more, told for cards. In the group of the two riffles with $52$ cards one can swap two partners and leave everything else alone. This moves $k = 2$ things, the fewest that a shuffle can move, and $2 < \frac{52}3$. Two such swaps always commute.
 :::
 
 ## Still open
 
-**How long is the way?** Two machines with fixed numbers make, as a rule, all even shuffles. How often must one press the buttons at most? László Babai and Ákos Seress supposed in 1992 that there is a fixed power $n^c$ which is always enough, whatever the shuffles are, if they make all even ones at all. Harald Helfgott and Seress showed in 2014 that a number is enough that [grows faster than every power of $n$, but only a little](https://annals.math.princeton.edu/wp-content/uploads/annals-v179-n2-p04-p.pdf). In December 2026 [a preprint](https://hexagonmath.org/2612.04299v2) by Matija Bucić, Fankang He and Filip Kučerák appeared that claims the full answer. The proof was found by a machine, and the authors say that they have not yet checked it in detail. So at the end of 2026 the question is open, or it is not, and nobody can say it with certainty.
+**How long is the way?** Two machines with fixed numbers make, as a rule, all even shuffles. How often must one press the buttons at most? László Babai and Ákos Seress wrote down in 1992 what many had supposed: there is a fixed power $n^c$ which is always enough, whatever the shuffles are, if they make all even ones at all. Harald Helfgott and Seress showed in 2014 that a number is enough that [grows faster than every power of $n$, but only a little](https://annals.math.princeton.edu/wp-content/uploads/annals-v179-n2-p04-p.pdf). In December 2026 [a preprint](https://hexagonmath.org/2612.04299v2) by Matija Bucić, Fankang He and Filip Kučerák appeared that claims the full answer. The proof was found by a machine, and the authors say that they have not yet checked it in detail. So at the end of 2026 the question is open, or it is not, and nobody can say it with certainty.
 
-**One sort of shuffle, twice.** The inner riffle makes every even order in two uses. Is there in every finite simple group that is not commutative one element which can do this, so that every element is made of two uses of it? John Thompson supposed so. For the even shuffles of $n \ge 5$ things it was known for a long time. In August 2026 [Jun Liao, Lizhong Wang and Jiping Zhang](https://arxiv.org/abs/2608.17891) put a paper on the net that treats the last missing groups. It has $69$ pages and builds on the work of many people.
+**One sort of shuffle, twice.** Every even shuffle is a single difference. Øystein Ore asked in 1951 whether this is so in every finite group that is simple and not commutative, with both moves taken from the group. He showed it himself for the even shuffles of five or more things. In 2010 [Martin Liebeck, Eamonn O'Brien, Aner Shalev and Pham Huu Tiep](https://ems.press/journals/jems/articles/3979) finished the proof for all these groups. John Thompson supposed more, something like what the inner riffle does: in each of these groups there is one element such that every element is made of two uses of it. For the even shuffles of $n \ge 5$ things it was known for a long time. In August 2026 [Jun Liao, Lizhong Wang and Jiping Zhang](https://arxiv.org/abs/2608.17891) put a paper on the net that treats the last missing groups. It has $69$ pages and builds on the work of many people.
 
 :::answer 3
 **What can be made from a single shuffle?** Write down the answer that you would give now to somebody who has a machine and a handful of numbered labels.
@@ -593,5 +686,5 @@ Everything, except that it cannot hide whether it is even.
 
 This is so if there are at least five things and if one may change the names. For then one can do the shuffle and undo it under slightly different names, and what is left over is only the difference of the names. It is small, however wild the shuffle was. And something small can be carried everywhere.
 
-It needs both. Without new names two shuffles may respect a pattern together, as the two riffles do, and then they never leave it. With only four things there is a pattern that survives all names. Where the order never matters, nothing is left over at all. And where things are not counted but measured, the same difference becomes smaller and smaller, and a finite world can only endure this if its small movements commute.
+It needs both. Without new names two shuffles may respect a pattern together, as the two riffles do, and then they never leave it. With only four things there is a pattern that survives all names. Where the order never matters, nothing is left over at all. And where things are not counted but measured, the difference of two small movements is smaller than both, and a finite world can only endure this if its small movements commute.
 :::

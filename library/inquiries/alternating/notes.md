@@ -8,17 +8,17 @@ Opened on 29 December 2026. The papers of Ore, Dixon, Babai, Jordan, Diaconis, G
 
 | Sentence | Source |
 |---|---|
-| Ore 1951, and the proof of 2010 | [The Ore conjecture](https://ems.press/journals/jems/articles/3979), abstract. That Ore settled the even shuffles himself: a search summary of the introduction of the same paper and of the [Bourbaki lecture 1069](https://bourbaki.fr/TEXTES/1069.pdf), not read in full |
+| Ore 1951, who settled the even shuffles in the same paper, and the proof of 2010 | Liebeck, O'Brien, Shalev and Tiep, [The Ore conjecture](https://ems.press/journals/jems/articles/3979), abstract, and the introduction in the authors' [version on the net](https://www.ma.ic.ac.uk/~mwl/ORECOMPLETESUBMIT.PDF). Noboru Ito had the even shuffles in the same year ([Malle's lecture](https://bourbaki.fr/TEXTES/1069.pdf)) |
 | Dixon 1969, his conjecture $1 - \frac1n$, Babai 1989 | Eberhard and Virchow, [arXiv 1611.02501](https://arxiv.org/abs/1611.02501), introduction |
 | The two riffles of 52 cards make $2^{26} \cdot 26!$ shuffles | Theorem 1.1 (c) in Xia, Zhang, Zhang and Zhu, [arXiv 2304.01037](https://arxiv.org/abs/2304.01037), quoting Diaconis, Graham and Kantor 1983. `check.mjs` counts the same number |
-| Jordan 1878 | Müller, [arXiv 2603.15813](https://arxiv.org/abs/2603.15813) |
-| Babai and Seress 1992; Helfgott and Seress 2014 | [Annals 179 (2014)](https://annals.math.princeton.edu/2014/179-2/p04), abstract; the year 1992 from summaries of later papers |
+| Jordan 1878, without a number for the bound | Müller, [arXiv 2603.15813](https://arxiv.org/abs/2603.15813) |
+| Babai and Seress 1992, who call the case of the even shuffles folklore; Helfgott and Seress 2014 | Helfgott and Seress, [arXiv 1109.3550](https://arxiv.org/abs/1109.3550), introduction |
 | The preprint of December 2026 | [hexagonmath 2612.04299](https://hexagonmath.org/2612.04299v2), abstract and the remark on how it was made |
 | Thompson's conjecture, August 2026 | [arXiv 2608.17891](https://arxiv.org/abs/2608.17891), abstract |
 
 **Look again before this goes online:** the two sentences on papers of 2026. As far as was seen neither has passed a review.
 
-The proof that small turns commute is the usual one after Frobenius and Bieberbach, with a simple count of matrices in place of a volume. The proof of the law on two full rings, the bound for a common fixed place, and the way through five moved things were worked out for this text. None of them is claimed to be new.
+The proof that small turns commute is the usual one after Frobenius and Bieberbach, with a simple count of matrices in place of a volume. The proof of the law on two full rings, the bound for a common fixed place, the way through five moved things, the way to $60°$ by the four moves and the task on the smallest share were worked out for this text. None of them is claimed to be new. The idea to look for the border at $60°$ came from the first reviewer, an Opus 5.6 subagent.
 
 ## On trust
 
@@ -31,7 +31,7 @@ Nothing in the main line. Reported without proof, and said so: the results of Or
 | One place in common gives a ring of three | `grp.permutations.commutator-shrinks-support` |
 | The even shuffles are made of rings of three, and are simple for $n \ge 5$ | `grp.renaming.three-cycle`, `grp.permutations.an-simple` |
 | Even shuffles as single differences | `grp.permutations.commutators-in-sn` |
-| No shadow on fewer things | `grp.permutations.small-index-in-an` |
+| The even shuffles of five things on fewer things | `grp.permutations.small-index-in-an` |
 | A ring of three and no blocks | `grp.permutation-groups.jordan` |
 | Finite groups of turns of space | `grp.linear.finite-subgroups-of-so3` |
 
@@ -39,8 +39,8 @@ These atoms say something near to a claim of the text. The claims that differ fr
 
 ## Neighbours
 
-The readings of the same inquiry have the hundred cards, the parcel in a circle, the values of formulas and the hotel without end. Two of them are linked and not told again. New here: puzzles with rings, the count of uses, two full rings, two shuffles at random, the riffles that keep partners, and the second half on turns of space. "The price of a turn" has the finite groups of turns by counting; here only the bound that the four moves give. The long pages "cycles" and "homs" have the sign and the solution of equations.
+The readings of the same inquiry have the hundred cards, the parcel in a circle, the values of formulas and the hotel without end. Two of them are linked and not told again. New here: puzzles with rings, the count of uses, two full rings, two shuffles at random, the riffles that keep partners, the border at $60°$ and the finite groups in more dimensions. "The price of a turn" has the finite groups of turns by counting; here one part of them comes from the four moves, without counting. The long pages "cycles" and "homs" have the sign and the solution of equations.
 
 ## Checked, and not
 
-`check.mjs` tests by numbers: the rings that cross once for all sizes from 2 to 7; the bound of three times the overlap for 4000 pairs; the way to a ring of three for every shuffle of five, six and seven things; two full rings for every even shuffle of up to seven things and for 200 packs of 52 cards; the riffles and their count; the common fixed place for up to five things; the 140 repetitions; small times small for 3000 pairs of turns; the numbers on the ball; the table, the cube, and the slides. It proves none of the general statements.
+`check.mjs` tests by numbers: the rings that cross once for all sizes from 2 to 7; the bound of three times the overlap for 4000 pairs; the way to a ring of three for every shuffle of five, six and seven things; two full rings for every even shuffle of up to seven things and for 200 packs of 52 cards; the riffles and their count; the common fixed place for up to five things; the 140 repetitions; small times small for 3000 pairs of turns; the formula for the angle, that less is left up to $60°$, and all sentences of the ball on a grid of angles; the uses that the machine counts; the table, the cube, and the slides. It proves none of the general statements.

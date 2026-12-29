@@ -148,6 +148,20 @@ export const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`
 const words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 export const word = (n) => words[n] ?? String(n);
 
+/** The uses of the machine of which x is made: each is [on or back, the renumbering]. The first is done first. */
+export const useAgain = (uses, h) => [...uses, ...uses.toReversed().map(([on, k]) => [!on, after(k, h)])];
+const names = (p) => rings(p).map((r) => `(${r.map((i) => i + 1).join(" ")})`).join("");
+export const sayUses = (uses) => (uses.length > 4 ? `${uses.length} uses, half of them on and half back.` : uses.map(([on, k]) => `${on ? "on" : "back"}${names(k) ? ` under ${names(k)}` : ""}`).join(", then ").replace(/^./, (c) => c.toUpperCase()) + ".");
+
+/** What the ball says. `list` comes from shrink. */
+export function sayBall(alpha, list) {
+  const end = list.at(-1).angle;
+  if (list.some((r) => r.angle < 1e-9)) return "Now nothing is left.";
+  if (alpha <= 60) return "Each time less is left, but never nothing.";
+  return `After five times ${showAngle(end)} are left.`;
+}
+export const showAngle = (d) => (d < 1e-9 ? "0°" : d < 0.1 ? "< 0.1°" : `${d.toFixed(1)}°`);
+
 /** What the machine says about what is left. */
 export function sayLeft(p, uses) {
   const k = moved(p).length, s = shape(p).join(" + ");

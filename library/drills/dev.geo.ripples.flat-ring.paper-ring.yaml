@@ -23,8 +23,10 @@ piles:
     - The direction swings ten times as often, but not farther.
     explanation: The width $\alpha$ of the swing is fixed by the condition that the mean of $\cos(\alpha \cos 2\pi s)$ is $\frac12$. The number of ripples does not occur in it. Only the distance from the circle becomes ten times as small.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoRipplesFlatRingPaperRing2/Swing.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoRipplesFlatRingPaperRing2.Swing.ten_times_as_many
+      scope: "The prescribed mean fixes one swing width, and the maximum relative angles for twenty and two hundred ripples are equal."
   - id: dev.geo.ripples.flat-ring.paper-ring/lengths-of-near-curves
     marks: {purpose: near-points-are-not-near-lengths, capability: explain, about: [geo.ripples.longer-curve], needs: [], world: plane, load: 2, belief: Curves that converge uniformly have converging lengths.}
     form: fault
@@ -37,8 +39,10 @@ piles:
     answer: 1
     explanation: The first line is what uniform convergence means. It says nothing about the derivatives. Rippled circles come as near to a circle as one likes and can still be twice as long, so their velocities do not tend to that of the circle.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoRipplesFlatRingPaperRing2/Counterexample.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoRipplesFlatRingPaperRing2.Counterexample.lengths_of_near_curves
+      scope: "The maximum point distance tends to zero under uniform convergence; continuous velocities need not converge uniformly."
 - name: missing
   title: Write what is missing as ripples
   show: 2
@@ -59,8 +63,10 @@ piles:
     - 1
     explanation: 'Compare the coefficients. For $xy$ this gives $4\mu - 4\nu = 8$, and for $y^2$ it gives $4\mu + 4\nu = 16$. So $\mu = 3$ and $\nu = 1$. For $x^2$ we need $\lambda + \mu + \nu = 10$, so $\lambda = 6$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoRipplesFlatRingPaperRing2/Computations.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoRipplesFlatRingPaperRing2.Computations.three_strengths
+      scope: "The quadratic identity for every real pair determines all three coefficients uniquely."
   - id: dev.geo.ripples.flat-ring.paper-ring/that-does-not-fit
     marks: {purpose: ripples-must-close-up, capability: recognise, about: [geo.ripples.ripple], needs: [], world: ring, load: 2}
     form: choice
@@ -78,8 +84,10 @@ piles:
     - They fit if $N$ is a multiple of $6$.
     explanation: Glued points differ by $(1, 0)$ or $(0, 1)$ or sums of these, so $N p_1$ and $N p_2$ must be whole numbers. For $p = (1, \sqrt 2)$ this would make $\sqrt 2$ a fraction.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoRipplesFlatRingPaperRing2/Computations.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoRipplesFlatRingPaperRing2.Computations.that_does_not_fit
+      scope: "Positive witnesses for the three rational directions and no positive whole ripple count for the irrational direction."
 - name: rounds
   title: Round after round
   show: 2
@@ -98,8 +106,10 @@ piles:
     answer: 2
     explanation: The root of $c\,q^k$ is $\sqrt c\,(\sqrt q)^k$, and $\sqrt{\frac14} = \frac12$. So the bounds are again a geometric series, and their sum is finite.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGeoRipplesFlatRingPaperRing2/Computations.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGeoRipplesFlatRingPaperRing2.Computations.a_quarter_is_left
+      scope: "Exact factor one-half between successive positive round bounds, and summability."
   - id: dev.geo.ripples.flat-ring.paper-ring/what-it-cannot-have
     marks: {purpose: one-derivative-and-not-three, capability: recognise, about: [geo.ripples.flat-ring, geo.ripples.no-smooth], needs: [], world: ring, load: 2, belief: A surface with a tangent plane everywhere is smooth.}
     form: choice

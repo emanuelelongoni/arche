@@ -87,7 +87,7 @@ Now polynomials can be counted by counting elements. For our field with $64$ ele
 $\frac{64}6=10.67$, and there are $9$. The mistake is that elements of smaller fields have shorter rings. One must take them away first: $\frac{64-10}6=9$.
 :::
 
-In general let $N_d$ be the number of monic irreducible polynomials of degree $d$ over a field with $q$ elements. In $K$ they account for $dN_d$ elements, if $d$ divides $n$. Every element of $K$ lies in exactly one ring. (The same numbers count [chains of beads][^beads].) So:
+In general let $N_d$ be the number of monic irreducible polynomials of degree $d$ over a field with $q$ elements. In $K$ they account for $dN_d$ elements, if $d$ divides $n$. Every element of $K$ lies in exactly one ring. (The number $N_d$ also counts the [necklaces][^beads] with $d$ beads in $q$ colours that look different after each of the $d$ turns.) So:
 
 [^beads]: [Why are there as many irreducible polynomials as necklaces?](/read/dev.fld.power.digits.beads-on-a-ring)
 

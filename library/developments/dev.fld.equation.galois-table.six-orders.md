@@ -129,7 +129,7 @@ For [your equation][^own] of degree four there are $24$ orders of the roots. In 
 :::pause
 Take $x^4-2$, so $p=q=0$ and $r=-2$. Which relation between its roots is destroyed by some of the $24$ orders? How many orders are left?
 +++
-The roots are $\pm\sqrt[4]2$ and $\pm i\sqrt[4]2$. Two of them are opposite if their sum is $0$. This is a relation with rational coefficients, so each row of the table respects it: opposite roots stay opposite. For the first place there are four choices. The place of its opposite root is then settled, and for the other two roots two choices are left. So at most $8$ orders are allowed. As the group has $8$ elements, all of them occur.
+The roots are $\pm\sqrt[4]2$ and $\pm i\sqrt[4]2$. Two of them are opposite if their sum is $0$. This is a relation with rational coefficients, so each row of the table respects it: opposite roots stay opposite. For the first place there are four choices. The place of its opposite root is then settled, and for the other two roots two choices are left. So at most $8$ orders are allowed. The field of all roots is $\mathbb{Q}(\sqrt[4]2,i)$, of degree $4\cdot2=8$. So the group has $8$ elements, and all of these orders occur.
 :::
 
 ::live fld-ask/own show=table

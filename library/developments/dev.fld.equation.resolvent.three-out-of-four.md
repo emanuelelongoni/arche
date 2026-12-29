@@ -102,6 +102,7 @@ Let $P$ be a polynomial in $x_1,\dots,x_n$ with coefficients in $K$. Let $P_1,\d
 In (b) one uses that [what all symmetries fix][^fixed] lies in $K$. In (c) the group moves the values as it moves the expressions, and [the elements of an orbit][^orbit] are the roots of one irreducible polynomial.
 
 [^fixed]: [When are there as many symmetries as the degree?](/read/dev.fld.symmetry.torsor.as-many-as-the-degree)
+
 [^orbit]: The polynomial with these roots has coefficients that $G$ fixes. And a polynomial over $K$ that has one of these roots has all of them.
 
 ::live fld-ask/expression

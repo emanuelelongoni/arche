@@ -138,6 +138,7 @@ The size of the group is the degree of the field of all roots. But the picture s
 And why does it end with the degree four? One can put questions for five roots too. But there a question with few answers other than "even or odd?" does not exist: [a subgroup of the permutations of five things][^index] that does not contain all even ones has at least the index $5$. So the polynomials of the values are as large as the equation, or larger. For the degree five one needs [a cheaper way][^next].
 
 [^index]: The subgroup that fixes one letter has index $5$. There is also one of index $6$. This is a known theorem, and only quoted here.
+
 [^next]: [What does an equation modulo $2$ know about its complex roots?](/read/dev.fld.equation.prime-shows-element.two-discs)
 
 ## An equation of your own
@@ -149,7 +150,7 @@ Now the group of [your equation][^own] can be found. There are only five possibi
 :::pause
 Find the group of your equation. Then hunt: change the coefficients until you have found an equation with $12$ symmetries, one with $8$ and one with $4$.
 +++
-Begin with the cubic $y^3-py^2-4ry+(4pr-q^2)$ and look for rational roots. For the hunt it helps to take $q=0$. Then $p$ is a rational root of the cubic, so an irreducible polynomial of this kind has $8$ or $4$ symmetries. For $12$ the cubic must have no rational root and $D$ must be a square, and this is hard to meet by chance. Among the $13572$ irreducible polynomials with coefficients from $-12$ to $12$, a computer finds $12724$ with $24$ symmetries, $28$ with $12$, $748$ with $8$ and $72$ with $4$. In $12$ of these $72$ the symmetries are the quarter turns.
+Begin with the cubic $y^3-py^2-4ry+(4pr-q^2)$ and look for rational roots. For the hunt it helps to take $q=0$. Then $p$ is a rational root of the cubic, so an irreducible polynomial of this kind has $8$ or $4$ symmetries. For $12$ the cubic must have no rational root and $D$ must be a square, and this is hard to meet by chance. Among the $13572$ irreducible polynomials $x^4+px^2+qx+r$ with $p$, $q$ and $r$ from $-12$ to $12$, a computer finds $12724$ with $24$ symmetries, $28$ with $12$, $748$ with $8$ and $72$ with $4$. In $12$ of these $72$ the symmetries are the quarter turns.
 :::
 
 ::live fld-ask/own show=group

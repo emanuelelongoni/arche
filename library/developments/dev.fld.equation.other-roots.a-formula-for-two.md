@@ -154,12 +154,14 @@ Take the equation $x^4+px^2+qx+r$ that you chose [when we added powers of the ro
 
 $$D=16p^4r-4p^3q^2-128p^2r^2+144pq^2r-27q^4+256r^3 .$$
 
+[^twelve]: [What does a cubic know about an equation of degree four?](/read/dev.fld.inverse-galois.resolvent.three-colours)
+
 [^own]: [What can one know about the roots of an equation without finding them?](/read/dev.fld.equation.symmetric.whole-sums) If you come from there in the same browser, your equation is still here.
 
 :::pause
 Do you expect a square? Change the coefficients until $D$ is one. What do you then know about the symmetries, and what do you not know?
 +++
-Squares are rare. For $p$, $q$ and $r$ from $-12$ to $12$ there are $13572$ irreducible polynomials of this kind, and only $88$ of them have a square discriminant. (A computer counted them.) $x^4+8x+12$ and $x^4+1$ are two of them. For such an equation all symmetries are even. The first one has $12$ symmetries and the second one has $4$, so the number is still open.
+Squares are rare. For $p$, $q$ and $r$ from $-12$ to $12$ there are $13572$ irreducible polynomials of this kind, and only $88$ of them have a square discriminant. (A computer counted them.) $x^4+8x+12$ and $x^4+1$ are two of them. For such an equation all symmetries are even. The first one has $12$ symmetries, as [the three pairings of its roots][^twelve] show, and the second one has $4$. So a square does not settle the number.
 :::
 
 ::live fld-ask/own show=even

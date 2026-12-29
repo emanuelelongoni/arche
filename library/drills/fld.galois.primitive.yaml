@@ -32,8 +32,8 @@ piles:
     answer:
     - 0
     - 2
-    explanation: Let $a=\sqrt[4]3$, with the images $i^ka$. For $a+a^2$ the images are $a+a^2$, $-a+a^2$, $ia-a^2$ and $-ia-a^2$. The first two are real and different.
-      The last two are not real, and they are different too. For $a^3$ they are $i^{3k}a^3$. The second and the fourth number lie in $\mathbb{Q}(\sqrt3)$.
+    explanation: Let $a=\sqrt[4]3$, with the images $i^ka$. For $a+a^2$ the images are $a+a^2$, $-a+a^2$, $ia-a^2$ and $-ia-a^2$. The first two are real
+      and different. The last two are not real, and they are different too. For $a^3$ they are $i^{3k}a^3$. The second and the fourth number lie in $\mathbb{Q}(\sqrt3)$.
     lean:
       status: open
   - id: fld.galois.primitive/bad-c
@@ -53,8 +53,8 @@ piles:
     - $c$
     answer:
     - -1
-    explanation: $\alpha+c\beta=\sqrt2+(1+c)\sqrt3$. This generates the field exactly if $1+c\neq0$. For $c=0$ one gets $\sqrt2+\sqrt3$, and this generates the whole
-      field. The bad number is the one for which two images of the sum are equal, and here it is $-1$.
+    explanation: $\alpha+c\beta=\sqrt2+(1+c)\sqrt3$. This generates the field exactly if $1+c\neq0$. It is tempting to answer $c=0$, because then $\beta$
+      disappears. But $\alpha$ alone already generates the field. The bad number is the one that removes $\sqrt3$.
     lean:
       status: open
   - id: fld.galois.primitive/finite-sum
@@ -68,8 +68,8 @@ piles:
       load: 2
       belief: Over a finite field the theorem fails.
     form: choice
-    question: The field $\mathbb{F}_{64}$ contains $\mathbb{F}_4$ and $\mathbb{F}_8$. Let $\alpha$ generate $\mathbb{F}_4$ and $\beta$ generate $\mathbb{F}_8$ over
-      $\mathbb{F}_2$. What is true of $\alpha+\beta$?
+    question: The field $\mathbb{F}_{64}$ contains $\mathbb{F}_4$ and $\mathbb{F}_8$. Let $\alpha$ generate $\mathbb{F}_4$ and $\beta$ generate $\mathbb{F}_8$
+      over $\mathbb{F}_2$. What is true of $\alpha+\beta$?
     options:
     - It generates $\mathbb{F}_{64}$.
     - It lies in $\mathbb{F}_4$ or $\mathbb{F}_8$.
@@ -79,9 +79,9 @@ piles:
     - Then both would lie in the same small field.
     - Count the images.
     answer: 0
-    explanation: 'Its images are $\alpha^{2^k}+\beta^{2^k}$. If two agree, a difference of images of $\alpha$ equals one of images of $\beta$. It lies in $\mathbb{F}_4\cap\mathbb{F}_8=\mathbb{F}_2$.
-      It cannot be $1$ for both: for $\alpha$ it can, but $\beta''=\beta+1$ is impossible, since $\beta$ has degree $3$ and the step $x\mapsto x+1$ has order $2$.
-      So both differences are $0$, and there are $2\cdot3=6$ images.'
+    explanation: 'Its images are $\alpha^{2^k}+\beta^{2^k}$. If two agree, a difference of images of $\alpha$ equals one of images of $\beta$. It lies in
+      $\mathbb{F}_4\cap\mathbb{F}_8=\mathbb{F}_2$. It cannot be $1$ for both: for $\alpha$ it can, but $\beta''=\beta+1$ is impossible, since $\beta$ has
+      degree $3$ and the step $x\mapsto x+1$ has order $2$. So both differences are $0$, and there are $2\cdot3=6$ images.'
     lean:
       status: open
 - name: use
@@ -101,16 +101,16 @@ piles:
       load: 1
       belief: The number of embeddings depends on the generator.
     form: numbers
-    question: A number field $L$ has the degree $6$. The polynomial of one generator has exactly two real roots. How many embeddings of $L$ into $\mathbb{C}$ are
-      there, and how many of them have only real values?
+    question: A number field $L$ has the degree $6$. The polynomial of one generator has exactly two real roots. How many embeddings of $L$ into $\mathbb{C}$
+      are there, and how many of them have only real values?
     rows:
     - all
     - real
     answer:
     - 6
     - 2
-    explanation: The embeddings of $\mathbb{Q}(\gamma)$ correspond to the roots of the minimal polynomial. The values are real exactly if $\gamma$ is sent to a real
-      root. So the number of real roots is the same for every generator.
+    explanation: The embeddings of $\mathbb{Q}(\gamma)$ correspond to the roots of the minimal polynomial. The values are real exactly if $\gamma$ is sent
+      to a real root. So the number of real roots is the same for every generator.
     lean:
       status: open
   - id: fld.galois.primitive/wrong-argument
@@ -130,8 +130,8 @@ piles:
     - For any finitely many elements of $L$ there is one $\gamma$ that generates the same field.
     - So $L=\mathbb{Q}(\gamma)$ for some $\gamma\in L$.
     answer: 2
-    explanation: Then $L$ would have a finite degree. But $\sqrt[n]2\in L$ has degree $n$ for every $n$. The $\gamma$ in the second line depends on the finitely many
-      elements.
+    explanation: Then $L$ would have a finite degree. But $\sqrt[n]2\in L$ has degree $n$ for every $n$. The $\gamma$ in the second line depends on the
+      finitely many elements.
     lean:
       status: open
   - id: fld.galois.primitive/factor-to-field

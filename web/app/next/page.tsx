@@ -11,6 +11,7 @@ export default function NextPage() {
       <Header />
       <main className="page page--desk">
         <h1 className="t-h1">What next?</h1>
+        <p><a href="/way">Find your way</a> · <a href="/way#journey">Your journey</a></p>
         <Next />
         <p className="quiet">
           Between two readings: <Link href="/techniques/practice">look at a theorem and say what you would try</Link>.

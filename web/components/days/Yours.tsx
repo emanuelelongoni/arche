@@ -81,6 +81,7 @@ export function Yours({ were = true }: { were?: boolean }) {
                 What do you want to understand?
               </h2>
               <p>Say how far you have come and where you want to go, and answer some questions. Then your way there will stand here, with what to do today.</p>
+              <Link href="/way#journey" prefetch={false}>Your journey</Link>
               <Link href="/next" className="yours__go">
                 Begin
               </Link>
@@ -108,6 +109,7 @@ export function Yours({ were = true }: { were?: boolean }) {
                   Before it, {[back > 0 && `${COUNT[back] ?? `${back} questions`} about what you learned earlier`, asks && "a short look at where you stand"].filter(Boolean).join(" and ")}: about {day.minutes} minutes.
                 </p>
               )}
+              <Link href="/way#journey" prefetch={false}>Your journey</Link>
               <Link href="/next" className="yours__go">
                 {back > 0 || asks ? "Begin today’s work" : "All of today"}
               </Link>

@@ -9,7 +9,7 @@ set_option autoImplicit false
 Which distances come from lengths, and the words about norms that the other files of this folder use.
 
 A norm on a given vector space is here a function `N : V → ℝ` with the three laws, and a distance on
-a given set is a function `d : X → X → ℝ`. So two of them on one set can be compared. No instance of
+a given set is a function `d : X → X → ℝ` that satisfies `IsDistance`. So two of them on one set can be compared. No instance of
 Mathlib's classes for norms or metrics on `V` or `X` is used. An affine space is `AddTorsor V X`,
 and Mathlib writes the point `P + v` of the prose as `v +ᵥ P`.
 -/

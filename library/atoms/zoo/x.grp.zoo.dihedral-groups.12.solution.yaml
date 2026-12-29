@@ -25,9 +25,9 @@ source:
 solves: x.grp.zoo.dihedral-groups.12
 techniques:
 - atom: tech.distinguish-by-an-invariant
-  citation: '(a) None from the registry: it finds two normal subgroups with trivial intersection whose
-    orders multiply to the order of the group, and applies the criterion [[grp.products.internal-direct-product]]
-    directly. (b) [[tech.distinguish-by-an-invariant]]: the largest order of an element.'
+  citation: '(a) None from the registry: it finds two normal subgroups with trivial intersection whose orders multiply
+    to the order of the group, and applies the criterion [[grp.products.internal-direct-product]] directly. (b)
+    [[tech.distinguish-by-an-invariant]]: the largest order of an element.'
 references:
 - grp.classification.order-8
 - grp.cosets.index-two-normal
@@ -39,10 +39,16 @@ references:
 - tech.distinguish-by-an-invariant
 annotations:
   technique_note:
-  - '(a) None from the registry: it finds two normal subgroups with trivial intersection whose orders
-    multiply to the order of the group, and applies the criterion [[grp.products.internal-direct-product]]
-    directly. (b) [[tech.distinguish-by-an-invariant]]: the largest order of an element.'
+  - '(a) None from the registry: it finds two normal subgroups with trivial intersection whose orders multiply to
+    the order of the group, and applies the criterion [[grp.products.internal-direct-product]] directly. (b) [[tech.distinguish-by-an-invariant]]:
+    the largest order of an element.'
   related_uses:
-  - '(b): telling $C_4 \times C_2$ from $C_2 \times C_2 \times C_2$ and $Q_8$ from $D_4$ by counting elements
-    of each order ([[grp.classification.order-8]]). (a): the splitting $C_{2m} \cong C_m \times C_2$ for
-    odd $m$ ([[grp.products.crt]]) is the same decomposition inside the rotations.'
+  - '(b): telling $C_4 \times C_2$ from $C_2 \times C_2 \times C_2$ and $Q_8$ from $D_4$ by counting elements of
+    each order ([[grp.classification.order-8]]). (a): the splitting $C_{2m} \cong C_m \times C_2$ for odd $m$ ([[grp.products.crt]])
+    is the same decomposition inside the rotations.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B18.lean
+  declaration: Arche.Lessons.Sol.L8.B18.split_or_not
+  scope: 'All odd m: the subgroup H, its elements and order, normality of H and Z, trivial intersection, product
+    and both isomorphisms; all even m at least 2: no isomorphism; and the cases m = 1 and m = 3 with C_2 x C_2 and
+    S_3 x C_2.'

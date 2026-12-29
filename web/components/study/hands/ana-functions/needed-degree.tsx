@@ -6,8 +6,8 @@ import { needed, SPEEDS, type Curve } from "./speeds";
 import "./functions.css";
 
 const CURVES: { id: Curve; name: string; says: string }[] = [
-  { id: "corner", name: "|x|, a corner", says: "The slope jumps. Twice the degree leaves about half of the error." },
-  { id: "bend", name: "x|x|, the corner in the slope", says: "The slope is a corner. Twice the degree leaves about a quarter of the error." },
+  { id: "corner", name: "|x|, a corner", says: "The slope jumps. For large degrees, twice the degree leaves about half of the error." },
+  { id: "bend", name: "x|x|, the corner in the slope", says: "The slope is a corner. For large degrees, twice the degree leaves about a quarter of the error." },
   { id: "growth", name: "eˣ, smooth", says: "All derivatives exist and stay below 3. Here each degree more divides the error by more than 4, and soon by more than 10." },
   { id: "hill", name: "1/(1 + 25x²), a smooth hill", says: "All derivatives exist, but the higher ones are huge. From degree 2 to degree 17 the hill is harder than the corner, and from degree 18 to 31 it is easier." },
 ];

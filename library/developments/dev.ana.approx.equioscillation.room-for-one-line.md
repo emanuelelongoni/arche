@@ -39,7 +39,7 @@ Use the same idea for $x^2$ on the interval from $0$ to $1$. Which line is best,
 The line $x$ joins the ends and is too high in between. The gap is $x - x^2 = \frac14 - (x - \frac12)^2$, at most $\frac14$. Push the line *down* by half of this. For $x - \frac18$ the errors at $0$, $\frac12$ and $1$ are $\frac18$, $-\frac18$ and $\frac18$. A better line would have to cross it twice.
 :::
 
-This works for every curve that is bent in one direction only. Let $f$ be continuous and convex or concave on $[a, b]$. Join the ends of the curve by a line. The curve stays on one side of it, and somewhere in between it is furthest away, by some $h$. Push the line towards the curve by $\frac h2$. The errors at $a$, at this place and at $b$ are then $\frac h2$ in size, with alternating signs, and no line is better.
+This works for every curve that is bent in one direction only. Let $f$ be continuous and convex or concave on $[a, b]$. Join the ends of the curve by a line. If the curve is this line, there is no error at all. Otherwise it stays on one side of it, and somewhere in between it is furthest away, by some $h$. Push the line towards the curve by $\frac h2$. The errors at $a$, at this place and at $b$ are then $\frac h2$ in size, with alternating signs, and no line is better.
 
 ## When nothing can be improved
 
@@ -63,7 +63,7 @@ You have the line $x + \frac18$ for $\sqrt x$ on $[0, 1]$. What does it say abou
 For $x$ from $-1$ to $1$ we get $\bigl||x| - (x^2 + \frac18)\bigr| \le \frac18$, since $|x| = \sqrt{x^2}$. The error is alternately $-\frac18$ and $\frac18$ at the five points $-1, -\frac12, 0, \frac12, 1$. Five is $3 + 2$. So $x^2 + \frac18$ is best not only among the polynomials of degree at most $2$, but even among those of degree at most $3$.
 :::
 
-*Too few changes can be repaired.* Let $e = f - p$ be the error of some $p$, with the greatest size $E > 0$. Call a point *worst* if $|e| = E$ there. Go through the worst points from left to right and suppose that the sign of $e$ changes only $r$ times, with $r \le n$. (It does not change infinitely often: the points with $e = E$ and those with $e = -E$ form two closed bounded sets without a common point, so there is a least distance between them.) Choose a point $c_i$ inside each gap where it changes. Then
+*Too few changes can be repaired.* Let $e = f - p$ be the error of some $p$, with the greatest size $E > 0$. Call a point *worst* if $|e| = E$ there. Go through the worst points from left to right and suppose that the sign of $e$ changes only $r$ times, with $r \le n$. (It does not change infinitely often. If both signs occur, the points with $e = E$ and those with $e = -E$ form two closed bounded sets without a common point, so there is a least distance between them. If only one sign occurs, $r = 0$, and $q$ is the constant $1$ or $-1$.) Choose a point $c_i$ inside each gap where it changes. Then
 
 $$q(x) = \pm(x - c_1)(x - c_2)\cdots(x - c_r)$$
 
@@ -174,7 +174,7 @@ Its error is at most $L$ times the average size of the shift $s$. A good weight 
 
 $$J(s) = c\left(\frac{\sin\frac{ms}2}{\sin\frac s2}\right)^4 ,\qquad m = \Bigl\lfloor\frac n2\Bigr\rfloor + 1 ,$$
 
-where $c$ makes the total weight $1$. The square of the quotient is $m + 2\sum_{k=1}^{m-1}(m - k)\cos ks$, so $J$ is of the kind that is needed, with multiples up to $2m - 2 \le n$. On average the shift is [at most $\frac7m$ of the whole circle](/atom/ana.approx.jackson), that is, $\frac{14\pi}m$, and $\frac1m \le \frac2n$. So the error is at most $\frac{28\pi L}n$, which is less than $\frac{88L}n$.
+where $c$ makes the total weight $1$, and the quotient has the value $m$ at $s = 0$, its limit there. The square of the quotient is $m + 2\sum_{k=1}^{m-1}(m - k)\cos ks$, so $J$ is of the kind that is needed, with multiples up to $2m - 2 \le n$. On average the shift is [at most $\frac7m$ of the whole circle](/atom/ana.approx.jackson), that is, $\frac{14\pi}m$, and $\frac1m \le \frac2n$. So the error is at most $\frac{28\pi L}n$, which is at most $\frac{88L}n$.
 
 The number $88$ is generous. What matters is that $n$ stands below it and not $\sqrt n$.
 
@@ -182,7 +182,7 @@ The number $88$ is generous. What matters is that $n$ stands below it and not $\
 
 $$E_n(f) \le \frac{88}n\,E_{n-1}(f') .$$
 
-If $f'$ has a bounded slope, $E_{n-1}(f')$ is again at most a constant times $\frac1{n-1}$, and $E_n(f)$ falls at least like $\frac1{n^2}$. One derivative more, and it is $\frac1{n^3}$. *Smoothness is speed.*
+If the slopes of $f'$ are bounded, $E_{n-1}(f')$ is for $n \ge 2$ again at most a constant times $\frac1{n-1}$, and $E_n(f)$ falls at least like $\frac1{n^2}$. If there is a second derivative and *its* slopes are bounded, one can do the step twice, and it is $\frac1{n^3}$ for $n \ge 3$. And so on: what counts is up to which derivative the slopes stay bounded. *Smoothness is speed.*
 
 ::live ana-functions/needed-degree
 
@@ -205,7 +205,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To show that nothing better exists, count the zeros of a difference.
 - If the errors of any polynomial of degree at most $n$ alternate at $n + 2$ points, the smallest of them in size is a lower bound for the best error.
 - $2^{1-n}T_n$ stays smallest on $[-1, 1]$ among the polynomials of degree $n \ge 1$ with the leading coefficient $1$.
-- On $[-1, 1]$ bounded slopes give an error of the order $\frac1n$ at worst, and each further derivative a further factor of this kind.
+- On $[-1, 1]$ bounded slopes of $f$ give an error of the order $\frac1n$ at worst. Each further derivative whose slopes are bounded too gives a further factor of this kind.
 :::
 
 ## Problems
@@ -227,11 +227,11 @@ Let $p$ be a polynomial of degree $n \ge 1$ with the leading coefficient $1$. Pr
 +++ hint
 Stretch the interval to $[-1, 1]$. What happens to the leading coefficient?
 +++
-Let the interval have the middle $c$ and the length $\ell$. Then $q(y) = p\bigl(c + \frac\ell2y\bigr)$ for $-1 \le y \le 1$ has the leading coefficient $\bigl(\frac\ell2\bigr)^n$. By Chebyshev's theorem it reaches the size
+Let the interval have the middle $c$ and the length $\ell > 0$. Then $q(y) = p\bigl(c + \frac\ell2y\bigr)$ for $-1 \le y \le 1$ has the leading coefficient $\bigl(\frac\ell2\bigr)^n$. By Chebyshev's theorem its greatest size is at least
 
 $$\Bigl(\frac\ell2\Bigr)^n\cdot2^{1-n} = 2\Bigl(\frac\ell4\Bigr)^n ,$$
 
-and a multiple of $T_n$, stretched back to the interval, does not exceed it. For $\ell = 4$ this is $2$ for every degree. For $\ell < 4$ it tends to $0$ as $n$ grows, so there one can go as low as one likes. For $\ell > 4$ it is always more than $2$.
+and it is exactly this number if $q$ is the right multiple of $T_n$. For $\ell = 4$ the number is $2$ for every degree. For $\ell < 4$ it tends to $0$ as $n$ grows, so there one can go as low as one likes. For $\ell > 4$ it is always more than $2$.
 :::
 
 :::write mirror proof | The same on both sides

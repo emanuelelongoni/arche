@@ -79,7 +79,7 @@ export default function Updates() {
             {makers === "bound"
               ? "No weight is ever shown wrongly by more than 100 / √n grams, and this goes to 0."
               : end.kind === "same"
-                ? "Let it wear off faster or more slowly, and the tent loses it."
+                ? "Let it wear off faster or more slowly, and the mistake for it goes to 0."
                 : c === 0
                   ? "A weight that stays at 500 grams never meets the tent."
                   : wear === "slow"

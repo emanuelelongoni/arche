@@ -25,13 +25,13 @@ What should the makers have promised, so that the cook can rely on the scale? Gu
 
 ## A promise for things that move
 
-Let $f_n(x)$ be what the scale shows in the year $n$ if the weight is $x$, and let $f(x)$ be what it ought to show. Here $f(x) = x$, but we shall want other functions soon. The makers have promised that $f_n(x) \to f(x)$ for each $x$. This is called convergence *at each point*. The cook needs something else:
+Let $f_n(x)$ be what the scale shows in the year $n$ if the weight is $x$, and let $f(x)$ be what it ought to show. Here $f(x) = x$, but we shall want other functions soon. The makers have promised that for each $x$ there is a year from which on $f_n(x) = f(x)$. We keep only a part of this: that $f_n(x) \to f(x)$ for each $x$. This is called convergence *at each point*, and from now on it is what we mean by the makers' promise. The cook needs something else:
 
 $$\text{whenever } x_n \to x, \text{ then } f_n(x_n) \to f(x) .$$
 
 One hardly ever has a number exactly. A weight wears off, a length is measured better and better, a solution is calculated with more and more digits. If one puts better and better values $x_n$ into better and better functions $f_n$, one would like to come close to $f(x)$. Whoever uses a function works like the cook.
 
-There is a promise that is enough. Let $M_n$ be the greatest mistake of the year $n$, taken over all weights, or more exactly the least number that no mistake $|f_n(x) - f(x)|$ exceeds. (There must be one, at least from some year on.) If $M_n \to 0$, the functions converge *uniformly*: [one bound for all the weights][^syrup]. Suppose this, and suppose that $f$ is continuous. Then
+There is a promise that is enough. Let $M_n$ be the greatest mistake of the year $n$, taken over all weights, or more exactly the least number that no mistake $|f_n(x) - f(x)|$ exceeds. (If the mistakes of a year have no bound, there is no such number for this year. When we write $M_n \to 0$, we also mean that there is one from some year on.) If $M_n \to 0$, the functions converge *uniformly*: [one bound for all the weights][^syrup]. Suppose this, and suppose that $f$ is continuous. Then
 
 $$\begin{aligned}|f_n(x_n) - f(x)| &\le |f_n(x_n) - f(x_n)| + |f(x_n) - f(x)| \\ &\le M_n + |f(x_n) - f(x)| .\end{aligned}$$
 
@@ -53,7 +53,7 @@ The new promise is stronger than the old one. Perhaps it is stronger than necess
 
 We have just seen that the second gives the first. Now suppose the first, for all sequences in $[a, b]$ that converge.
 
-A weight may also stay as it is. With $x_n = x$ for all $n$ the assumption says that $f_n(x) \to f(x)$, so the old promise is contained in it.
+A weight may also stay as it is. With $x_n = x$ for all $n$ the assumption says that $f_n(x) \to f(x)$, so convergence at each point is contained in it. (That the scale is *exact* from some year on is not. With $f_n(x) = x + \frac1n$ every cook is served, and no weight is ever shown exactly.)
 
 *The function $f$ is continuous.* Let $y_k \to x$. We want $f(y_k) \to f(x)$, and we only know something about the $f_n$. But at the single point $y_k$ the numbers $f_n(y_k)$ come close to $f(y_k)$. So one can choose years $n_1 < n_2 < n_3 < \cdots$ with $|f_{n_k}(y_k) - f(y_k)| < \frac1k$. Now make a weight out of all this: in the year $n_k$ it is $y_k$, and in all other years it is $x$. This sequence converges to $x$. So $f_{n_k}(y_k) \to f(x)$, and $f(y_k)$ is always closer to that than $\frac1k$. Hence $f(y_k) \to f(x)$.
 
@@ -97,7 +97,7 @@ This is why one can look for unknown functions as one looks for unknown numbers,
 
 ## When the weaker promise is enough
 
-The makers have heard the cook's complaint, and they do not want to promise a common bound. They keep the old promise and add two things. The mistake will always be a continuous function of the weight. And *no update makes any weight worse*: the mistake at each weight stays the same or becomes smaller, from year to year. Is this enough?
+The makers have heard the cook's complaint, and they do not want to promise a common bound. They keep to convergence at each point and add two things. The mistake will always be a continuous function of the weight. And *no update makes any weight worse*: the mistake at each weight stays the same or becomes smaller, from year to year. Is this enough?
 
 :::pause
 Which of the two did the scale of the story break?
@@ -111,13 +111,13 @@ This time it is enough. So write $e_n(x) = |f_n(x) - f(x)|$ for the mistakes and
 Let $e_1 \ge e_2 \ge e_3 \ge \cdots$ be continuous functions on a closed bounded interval with $e_n(x) \to 0$ for each $x$. Then the greatest value of $e_n$ goes to $0$. The same holds on every compact space that is not empty.
 :::
 
-*Follow the worst weight.* Let $x_n$ be a weight with the greatest mistake $M_n$ in the year $n$. The numbers $M_n$ never grow, so they tend to a number $M \ge 0$, and $M_n \ge M$. Some of the $x_n$, in infinitely many years, converge to a weight $x$. Now stop at a fixed year $m$. For each later year $n$ among these,
+*Follow the worst weight.* This is a proof for the interval. Let $x_n$ be a weight with the greatest mistake $M_n$ in the year $n$. The numbers $M_n$ never grow, so they tend to a number $M \ge 0$, and $M_n \ge M$. Some of the $x_n$, in infinitely many years, converge to a weight $x$. Now stop at a fixed year $m$. For each later year $n$ among these,
 
 $$e_m(x_n) \;\ge\; e_n(x_n) \;=\; M_n \;\ge\; M ,$$
 
-because the mistakes never grow. Let $n$ go to infinity. As $e_m$ is continuous, $e_m(x) \ge M$. This holds for every year $m$. But at the single weight $x$ the mistakes go to $0$. So $M = 0$.
+because the mistakes never grow. Let $n$ go to infinity. As $e_m$ is continuous, $e_m(x) \ge M$. This holds for every year $m$. But at the single weight $x$ the mistakes go to $0$. So $M = 0$. (The proof works in every space that is not empty and in which each sequence has a subsequence that converges. There are compact spaces in which this is false. For them there is the second proof.)
 
-*Collect the good weights.* Let $\varepsilon > 0$, and call a weight good in the year $n$ if $e_n(x) < \varepsilon$. A weight that is good stays good. Since $e_n$ is continuous, with each good weight those close by are good as well, so the good weights form an open set $U_n$, and $U_1 \subseteq U_2 \subseteq \cdots$. Each weight is good some time, so these sets cover the interval. On a closed bounded interval [finitely many of them are enough](/read/dev.ana.line.equivalent-forms.six-promises). But the sets grow, so the largest of the finitely many contains the others. In that year all weights are good.
+*Collect the good weights.* Let $\varepsilon > 0$, and call a weight good in the year $n$ if $e_n(x) < \varepsilon$. A weight that is good stays good. Since $e_n$ is continuous, with each good weight those close by are good as well, so the good weights form an open set $U_n$, and $U_1 \subseteq U_2 \subseteq \cdots$. Each weight is good some time, so these sets cover the interval. On a closed bounded interval [finitely many of them are enough](/read/dev.ana.line.equivalent-forms.six-promises). But the sets grow, so the largest of the finitely many contains the others. In that year all weights are good. Nothing else was used of the interval than that finitely many of the open sets are enough, and this is what *compact* means.
 
 ::proofs worst-or-good
 
@@ -163,7 +163,7 @@ Cut $[0, 1]$ into $2^k$ equal pieces. Let $g_{k,n}$ be [the comb][^comb] that ha
 
 So $d(h_k, 0) \to 0$, and hence $h_k(x) \to 0$ for each $x$. But this is false. Take a tooth of $h_1$. The part of it where $h_1 \ge \frac12$ is a closed interval $I_1$ with a positive length. The pieces of level $k$ become as short as one likes, so for some later $k$ a whole piece lies in $I_1$. It has a tooth of $h_k$, and there is a closed interval $I_2$ inside $I_1$ on which $h_k \ge \frac12$. Go on in this way for ever. The closed intervals $I_1 \supseteq I_2 \supseteq \cdots$ have [a point in common](/read/dev.ana.line.supremum.the-missing-border). At this point infinitely many of the $h_k$ are at least $\frac12$.
 
-What makes this work is the order of choice. For each $k$ separately the comb was harmless, and $n_k$ was chosen for this $k$ only. The point that suffers from infinitely many of them is found at the end. The brass did the same: for each fixed weight the mistake goes away, but the brass changes with the year.
+What makes this work is the order of choice. For each $k$ separately the comb was harmless, and $n_k$ was chosen for this $k$ only. The point that suffers from infinitely many of them is found at the end. So one point that does not move is hit again and again, and the $h_k$ do not converge there. With the scale it was the other way round: each weight that stays the same is safe in the end, and only one that changes with the years, like the brass, keeps meeting the mistake.
 
 :::recall guess
 This was your guess about the promise that the makers should have given.
@@ -210,7 +210,7 @@ $$\begin{aligned}|f_n(x_n) - f(x)| &\le |f_n(x_n) - f_n(x)| + |f_n(x) - f(x)| \\
 
 and both parts go to $0$. So $f_n(x_n) \to f(x)$ whenever $x_n \to x$. So every cook is served, and therefore the limit $f$ is continuous and the convergence is uniform.
 
-The tents of the scale rise by $100$ grams over a way of $\frac{100}n$ grams. So their slope is $n$, and no $L$ is good for all of them.
+The tents of the scale rise by $100$ grams over a way of $\frac{100}n$ grams. So their slope is $n$. The scale shows the weight and the mistake together, so $f_n$ rises there with the slope $1 + n$, and no $L$ is good for all $n$.
 :::
 
 :::write survives short | What does a limit at each point keep?

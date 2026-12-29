@@ -36,7 +36,7 @@ export default function Waiting() {
   const steps = xs.map((v) => [v, waits(key, v)] as const).filter(([v]) => v > 0);
   const curve =
     key === "blocks"
-      ? `M${X(0)} ${Y(1)}H${X(1 / n).toFixed(1)}M${X(1 / n).toFixed(1)} ${Y(0)}H${X(1)}`
+      ? `M${X(0)} ${Y(1)}H${X(1 / n).toFixed(1)}${n > 1 ? `M${X(1 / n).toFixed(1)} ${Y(0)}H${X(1)}` : ""}`
       : key === "tents"
         ? `M${X(0)} ${Y(0)}L${X(1 / n).toFixed(1)} ${Y(1)}L${X(Math.min(1, 2 / n)).toFixed(1)} ${Y(error(key, n, Math.min(1, 2 / n))).toFixed(1)}H${X(1)}`
         : `M${[...xs, ...(key === "powers" ? [1] : [])].map((v) => `${X(v).toFixed(1)} ${Y(error(key, n, v)).toFixed(1)}`).join("L")}`;

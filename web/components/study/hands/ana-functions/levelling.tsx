@@ -30,14 +30,17 @@ export default function Levelling() {
   const [at, setAt] = useState(equal(1));
   const svg = useRef<SVGSVGElement>(null);
   const n = at.length - 2;
-  const { h, high, path, next } = useMemo(() => {
+  const { h, high, path, next, better } = useMemo(() => {
     const f = CURVES[c].f;
     const { h, p } = levelled(f, at);
     const e = (x: number) => f(x) - p(x);
     const all = tops(e, ON);
     const high = Math.max(1e-12, ...all.map((t) => Math.abs(t.e)));
     const path = Array.from({ length: 401 }, (_, i) => `${X(i / 400).toFixed(1)} ${(MID - (e(i / 400) / high) * HALF).toFixed(1)}`).join("L");
-    return { h: Math.abs(h), high, path, next: choose(all, at.length) };
+    const next = choose(all, at.length);
+    // The bound that the new points would give is larger, by more than the calculation can blur.
+    const better = next !== null && Math.abs(levelled(f, next).h) > Math.abs(h) + 1e-12;
+    return { h: Math.abs(h), high, path, next, better };
   }, [c, at]);
   const done = high - h < 0.005 * high;
   const none = h < 1e-9;
@@ -50,7 +53,7 @@ export default function Levelling() {
         <Choose names={DEGREES} at={n} on={(m) => setAt(equal(m))} label="The greatest degree" />
       </div>
       <div className="duo">
-        <svg ref={svg} viewBox="0 0 460 330" className="art art--square" role="group" aria-label={`The error over the interval from 0 to 1. At ${n + 2} points it has the size ${dec(h, 4)}, and its greatest size is ${dec(high, 4)}`}>
+        <svg ref={svg} viewBox="0 0 460 330" className="art art--square" role="group" aria-label={`The error over the interval from 0 to 1. At ${n + 2} points it has ${none ? "a size too small to show" : `about the size ${dec(h, places(h))}`}, and its greatest size is about ${dec(high, places(high))}`}>
           <rect className="af-field" x={L} y={MID - y} width={R - L} height={2 * y} />
           <path className="axis" d={`M${L} ${MID}H${R}`} />
           <path className="af-goal" d={`M${L} ${MID - HALF}H${R}M${L} ${MID + HALF}H${R}`} />
@@ -68,13 +71,13 @@ export default function Levelling() {
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as React.CSSProperties}>
           {none ? (
-            <p className="big">A polynomial of this degree meets the curve at all your points. They give no bound.</p>
+            <p className="big">At all your points together the error is 0, or too small to calculate here. They give no useful bound.</p>
           ) : (
-            <p className="big">{done ? `The best error is about ${dec(h, places(h))}.` : `The best error is at least ${down(h)} and at most ${up(high)}.`}</p>
+            <p className="big">{done ? `The best error is about ${dec(h, places(h))}.` : `The best error lies between about ${down(h)} and about ${up(high)}.`}</p>
           )}
-          <p>{none ? "Move one of the points." : done ? "The errors at your points are, as nearly as one can see, the greatest ones, and they alternate. Nothing can be improved." : "At your points the error has the size of the light band. Elsewhere it goes further, up to the dashed lines."}</p>
+          <p>{none ? "Move one of the points." : done ? "The errors at your points are, as nearly as one can see, the greatest ones, and they alternate. So this polynomial is the best one, or very nearly." : "At your points the error has the size of the light band. Elsewhere it goes further, up to the dashed lines."}</p>
           <p>
-            <button type="button" className="drill__link" disabled={done || !next} onClick={() => next && setAt(next)}>
+            <button type="button" className="drill__link" disabled={!next || (done && !better)} onClick={() => next && setAt(next)}>
               Move the points to the tops
             </button>
           </p>

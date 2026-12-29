@@ -4,7 +4,7 @@ piles:
   title: Follow the mistake
   show: 2
   place: after the scale with the reader's own weight
-  note: '*Move with it.* For a fixed point almost every mistake disappears in the end. Ask where the mistake of the step $n$
+  note: '*Move with it.* At a fixed point the mistakes here become as small as one likes. Ask where the mistake of the step $n$
     is largest, and what happens to somebody who stands just there in every step.'
   items:
   - id: dev.ana.contract.sup-norm.right-for-every-weight/along-one-over-n
@@ -93,7 +93,7 @@ piles:
     form: yesno
     question: Let $f$ and $g$ be continuous on $[0, 1]$. They are equal outside of an interval of length one millionth. Must their distance, the greatest value of $|f(x) - g(x)|$, be less than $\frac1{10}$?
     answer: false
-    explanation: No. On a very short interval a continuous function can still have a peak of the height $1000$. This distance looks at the height of the gap alone. A distance that adds up the gap, as an integral does, would find the two functions close.
+    explanation: No. On a very short interval the gap can still be a peak of the height $1000$. This distance looks at the height of the gap alone. A distance that adds up the gap, as an integral does, would find these two functions close. A triangle of this height over one millionth has the area $0.0005$. (With a peak that is a million times as high, they would be far apart in that sense too.)
     lean: {status: open, scope: To be written.}
 - name: promises
   title: Which condition fails?
@@ -157,6 +157,6 @@ piles:
     - ''
     - If there were such an $N$, this would be right.
     - This follows from the line before.
-    explanation: There are infinitely many points $x$, and infinitely many numbers need not have a largest one. For the tents over the intervals from $0$ to $\frac2n$ the numbers $N_x$ have no bound. For continuous errors that never grow, a covering replaces
+    explanation: There are infinitely many points $x$, and infinitely many numbers need not have a largest one. For the tents over the intervals from $0$ to $\frac2n$ and $\varepsilon = \frac12$ the numbers $N_x$ have no bound. For at $x = \frac1n$ the value in step $n$ is $1$, so $N_x > n$ there. For continuous errors that never grow, a covering replaces
       the infinitely many points by finitely many.
     lean: {status: open, scope: To be written.}

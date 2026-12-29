@@ -109,7 +109,7 @@ test("the best line is found by hand, the errors are levelled, and a tolerance a
   await expect(line.locator(".big")).toHaveText("The greatest error is 0.125.");
   await expect(line).toContainText("It is reached at three places.");
   const level = page.locator(".plate", { has: page.getByRole("group", { name: "The greatest degree" }) });
-  await expect(level.locator(".big")).toHaveText("The best error is at least 0.1035 and at most 0.1465.");
+  await expect(level.locator(".big")).toHaveText("The best error lies between about 0.1035 and about 0.1465.");
   await level.getByRole("button", { name: "Move the points to the tops" }).click();
   await expect(level.locator(".big")).toHaveText("The best error is about 0.1250.");
   const degree = page.locator(".plate", { hasText: "The error may be at most" });

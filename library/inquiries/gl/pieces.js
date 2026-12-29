@@ -58,9 +58,10 @@ export const pieces = {
       if (busy) return;
       busy = true;
       const from = X.on(q, X.chart[i]), start = q, to = X.chart[i], w = X.wanting(i, q), axis = [from[1] * to[2] - from[2] * to[1], from[2] * to[0] - from[0] * to[2], from[0] * to[1] - from[1] * to[0]], far = Math.acos(Math.min(1, from.reduce((s, x, k) => s + x * to[k], 0)));
-      held = i;
       two = false;
-      if (far > 1e-6) await glide(700, (u) => ((q = X.mul(X.turn(axis, u * far), start)), draw()));
+      (held = null), (says.textContent = "");
+      if (far > 1e-6) await glide(700, (u) => ((q = X.mul(X.turn(axis, u * far), start)), draw(), (says.textContent = "")));
+      held = i;
       base = w.m;
       want = Math.round(w.phi / 2) * 2;
       off = w.phi - want;
@@ -177,6 +178,42 @@ export const pieces = {
     };
     const go = (k) => ((list = [...list, ...X.range(k).map(() => X.extra(n))]), draw());
     box.append(side(says, buttons([["Once", () => go(1)], ["100 times", () => go(100)]]), el('<p class="quiet">Places in each arrow</p>'), choice([[5, "5"], [20, "20"], [60, "60"], [100, "100"]], n, (v) => ((n = v), (list = []), draw()))));
+    draw();
+  },
+
+  five(box) {
+    const plane = (label) => {
+      const d = el(`<div class="five__plane"><p class="quiet">${label}</p></div>`), svg = picture(d, "-6 -6 212 212", label);
+      const dots = X.range(16).map((i) => dot(svg, [25 + 50 * (i % 4), 175 - 50 * Math.floor(i / 4)], 18, "five__zero"));
+      return { d, dots };
+    };
+    const a = plane("Before"), b = plane("After"), both = el('<div class="five__both"></div>'), says = line(), points = X.range(16).map((i) => [i % 4, Math.floor(i / 4)]);
+    both.append(a.d, b.d);
+    let first = [], swapped = false;
+    points.forEach((p, i) => a.dots[i].setAttribute("class", `five__l${X.lineOf(p)}`));
+    const draw = () => {
+      let way = null;
+      if (first.length === 3) {
+        way = X.lastTwo(first);
+        if (swapped) way = [...way.slice(0, 3), way[4], way[3]];
+      }
+      const from = points.map(() => null);
+      if (way) for (const p of points) {
+        const [x, y] = X.fiveWays.get(way.join("")).go(p);
+        from[4 * y + x] = X.lineOf(p);
+      }
+      points.forEach((p, i) => {
+        const now = first.indexOf(X.lineOf(p));
+        b.dots[i].setAttribute("class", way ? `five__l${from[i]}` : now >= 0 && (p[0] || p[1]) ? `five__l${now}` : i ? "five__open" : "five__l-1");
+      });
+      pick.forEach((n, i) => (n.disabled = first.includes(i) || first.length === 3));
+      other.disabled = first.length < 3;
+      say(says, X.fiveWords(first, swapped));
+    };
+    const row = buttons(X.range(5).map((i) => [`Line ${i + 1}`, () => ((first = [...first, i]), draw())])), pick = [...row.children];
+    pick.forEach((n, i) => n.prepend(el(`<span class="five__chip five__l${i}"></span>`)));
+    const act = buttons([["Exchange the last two", () => ((swapped = !swapped), draw())], ["Begin again", () => ((first = []), (swapped = false), draw())]]), other = act.children[0];
+    box.append(both, side(says, row, act));
     draw();
   },
 

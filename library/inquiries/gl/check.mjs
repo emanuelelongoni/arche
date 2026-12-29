@@ -62,6 +62,24 @@ assert(X.expected(50) < 1.607 && X.expected(50) > 1.6066);
   const swap = [0, 1, 3, 2], frob = reps.map(([x, y]) => lineOf([swap[x], swap[y]])).join("");
   assert(!perms.has(frob) && frob === "01243");
 }
+// the piece: three lines may go anywhere, the last two follow, and the way is even; the exchange is odd
+{
+  const odd = (p) => X.range(5).reduce((s, i) => s + X.range(i).filter((j) => p[j] > p[i]).length, 0) % 2;
+  assert.equal(X.fiveWays.size, 120);
+  let n = 0;
+  for (const a of X.range(5)) for (const b of X.range(5)) for (const d of X.range(5)) if (a !== b && a !== d && b !== d) {
+    const w = X.lastTwo([a, b, d]);
+    assert(!odd(w) && X.fiveWays.get([...w.slice(0, 3), w[4], w[3]].join("")).swap);
+    n++;
+  }
+  assert.equal(n, 60);
+}
+// the three pairs with the same five numbers
+{
+  const A = [[1, 0], [0, 2]], five = (B) => [X.trace(A), X.det2(A), X.trace(B), X.det2(B), X.trace(X.mul(A, B))].join();
+  assert(five([[1, 1], [0, 1]]) === "3,2,2,1,3" && five([[1, 0], [1, 1]]) === "3,2,2,1,3" && five([[1, 0], [0, 1]]) === "3,2,2,1,3");
+}
+assert(1 / 1.60670 > 0.5 && (4 / 3) / 1.60669 > 0.8);
 // keyhole
 for (const room of X.rooms) {
   const s = X.shown(room, 12), all = X.rules.filter((r) => X.fits(s.slice(0, 4), ...r));

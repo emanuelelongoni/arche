@@ -23,6 +23,12 @@
   lean:
     status: open
     scope: To be written.
+- id: cards-growth
+  place: 'Under Cards are arrows, and try growth'
+  claim: 'Let $K$ be a non-empty subset of $\mathbb F_3^n$ that contains $-x-y$ for any two different elements $x, y$. Then $K$ is a translate of a linear subspace. If $p$ is not in $K$, the smallest such set that contains $K$ and $p$ has three times as many elements as $K$.'
+  lean:
+    status: open
+    scope: To be written.
 - id: cards-stay
   place: 'Try stay'
   claim: 'A bijection of $\mathbb F_3^4$ that sends any three different elements with sum $0$ to three elements with sum $0$, and is not the identity, moves at least $54$ elements. There is one that moves exactly $54$.'
@@ -56,6 +62,12 @@
 - id: exact-chance
   place: 'Try exact'
   claim: 'Let $m \ge n \ge 1$. The chance that $m$ independent uniform random vectors of $\mathbb F_2^n$ span $\mathbb F_2^n$ is $\prod_{i=0}^{n-1}(1 - 2^{i-m})$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: close-stars
+  place: 'Try close'
+  claim: 'Let $a, b$ be unit vectors of real space with the angle $\theta$, $0 < \theta < \pi$, and let $b''$ be the image of $b$ under the rotation about $a$ by the angle $\varphi$. Then $|b'' - b| = 2 \sin\theta\,|\sin\frac\varphi2|$.'
   lean:
     status: open
     scope: To be written.
@@ -101,15 +113,33 @@
   lean:
     status: open
     scope: To be written.
+- id: rules-are-machines
+  place: 'Try sharp'
+  claim: 'Let $F$ be a field, $n \ge 1$, and $q_1, \dots, q_n, a_0, \dots, a_{n-1}$ in $F$. The sequence with these first values and $a_{k+n} = q_1a_{k+n-1} + \dots + q_na_k$ has the form $c(g^kv)$ with an $n \times n$ matrix $g$ over $F$, $v$ in $F^n$ and a linear map $c$ from $F^n$ to $F$. If $q_n \ne 0$, one may take $g$ invertible.'
+  lean:
+    status: open
+    scope: To be written.
 - id: rule-from-four
   place: 'Try four'
   claim: 'Let $a_0, a_1, a_2, a_3$ be elements of a field with $D = a_1^2 - a_0a_2 \ne 0$. Then $a_2 = pa_1 + qa_0$ and $a_3 = pa_2 + qa_1$ hold exactly for $p = \frac{a_1a_2 - a_0a_3}D$ and $q = \frac{a_1a_3 - a_2^2}D$.'
   lean:
     status: open
     scope: To be written.
+- id: rule-not-unique
+  place: 'Try four'
+  claim: 'Let $a_0, a_1, \dots$ be a sequence of real numbers that satisfies $a_{k+2} = pa_{k+1} + qa_k$ for some real $p, q$ and all $k$, with $a_1^2 = a_0a_2$. Then infinitely many pairs $(p, q)$ have this property.'
+  lean:
+    status: open
+    scope: To be written.
 - id: names
   place: 'Try names'
   claim: 'Let $F$ be a field and $g, g''$ $n \times n$ matrices over $F$, $v, v''$ in $F^n$, $c, c''$ linear maps from $F^n$ to $F$. Suppose that $v, gv, \dots, g^{n-1}v$ is a basis and that $c(g^kx) = 0$ for all $k \ge 0$ only for $x = 0$, and the same for $g'', v'', c''$. If $c(g^kv) = c''(g''^kv'')$ for all $k \ge 0$, there is exactly one invertible $P$ with $Pv = v''$, $Pg = g''P$ and $c''(Px) = c(x)$ for all $x$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: film
+  place: 'Under The keyhole'
+  claim: 'Let $g$ be a linear map of a space of dimension $n$ into itself and $v$ a vector for which $v, gv, \dots, g^{n-1}v$ is a basis. Then $g$ is determined by the $n + 1$ vectors $v, gv, \dots, g^nv$.'
   lean:
     status: open
     scope: To be written.
@@ -155,6 +185,12 @@
   lean:
     status: open
     scope: To be written.
+- id: five-numbers-fail
+  place: 'After try common'
+  claim: 'Let $A = \begin{pmatrix}1&0\\0&2\end{pmatrix}$. For $B = \begin{pmatrix}1&1\\0&1\end{pmatrix}$, $\begin{pmatrix}1&0\\1&1\end{pmatrix}$ and $1$ over the real numbers the five numbers are the same, and no invertible $P$ carries one of the three pairs $(A, B)$ to another by $g \mapsto PgP^{-1}$.'
+  lean:
+    status: open
+    scope: To be written.
 - id: mirror-triple
   place: 'Try triple'
   claim: 'For $2 \times 2$ matrices over a field $\operatorname{tr}ABC + \operatorname{tr}ACB = \operatorname{tr}C\operatorname{tr}AB + \operatorname{tr}B\operatorname{tr}AC + \operatorname{tr}A(\operatorname{tr}BC - \operatorname{tr}B\operatorname{tr}C)$. The triples $(E_{11}, E_{12}, E_{21})$ and $(E_{11}, E_{21}, E_{12})$ agree in the traces and determinants of the three matrices and in the traces of the products of any two, but not in the trace of the product of all three.'
@@ -173,9 +209,9 @@
   lean:
     status: open
     scope: To be written.
-- id: only-the-trace
-  place: 'Try blind'
-  claim: 'Let $n \ge 1$ and let $f$ be a linear map from the real $n \times n$ matrices to $\mathbb R$ with $f(PgP^{-1}) = f(g)$ for all $g$ and all invertible $P$. Then $f$ is a multiple of the trace.'
+- id: mirror
+  place: 'Try mirror'
+  claim: 'Let $n \ge 2$, and let $v_1, \dots, v_{n-1}$ be linearly independent vectors of $\mathbb R^n$. A reflection in a hyperplane through $0$ is determined by the images of these $n - 1$ vectors. For any $n - 2$ vectors there are two different such reflections that agree on them. If $v \ne sv$ for a reflection $s$, then $s$ is determined by $v$ and $sv$.'
   lean:
     status: open
     scope: To be written.

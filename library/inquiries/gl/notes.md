@@ -8,7 +8,7 @@ Looked up on 29 and 30 December 2026. "Search" means that only the summary of a 
 
 | Sentence | Source |
 |---|---|
-| Harold Black's recipe for two stars, said to be the earliest published | [Triad method](https://en.wikipedia.org/wiki/Triad_method), which gives 1964 |
+| Harold Black's recipe for two stars | [Triad method](https://en.wikipedia.org/wiki/Triad_method), which gives 1964 |
 | Marsha Falco, the game Set, 1974, dogs with epilepsy | [Set (card game)](https://en.wikipedia.org/wiki/Set_(card_game)); the dogs: search |
 | Jordan 1872; Tits and Hall for infinitely many things | K. Tent, [Infinite sharply multiply transitive groups](https://arxiv.org/abs/1603.02112), introduction |
 | Mathieu, twelve things, 95040 movements | [Mathieu group](https://en.wikipedia.org/wiki/Mathieu_group), which gives 1861 for the group on twelve things |
@@ -38,7 +38,7 @@ These atoms say something near to a claim of the text.
 | Fractions, three places to three places | `grp.linear.pgl2-sharply-three-transitive` |
 | Frames of lines | `grp.linear.projective-frames` |
 | Slides make every matrix of determinant one | `grp.linear.transvections-generate` |
-| A number that respects products sees only the determinant | `grp.invertible.abelian-image` |
+| A number that respects products sees only the determinant; the witness over the field with two elements | `grp.invertible.abelian-image` |
 | Cayley and Hamilton | `lin.charpoly.cayley-hamilton` |
 | The groups on eleven and twelve things | `grp.small-simple.mathieu` |
 
@@ -50,6 +50,6 @@ Everything else that the text states and proves is in `mathematics.yaml`, withou
 
 ## Checked, and not
 
-`check.mjs` tests by numbers: that the slider of the stars reaches the right turn from every star and passes it once; that every renaming of the 27 cards respects sets and grows 1, 3, 9, 27; the mean delay and the chances of random arrows by 6000 trials; the 60 rearrangements of the five lines by all matrices over the field with four elements; that rules which fit four numbers agree for ever; the squares of the Fibonacci numbers; the three slides exactly and on squares; the trace of random words from the five numbers, the formula for $\det(AB - BA)$, and the equation for three matrices.
+`check.mjs` tests by numbers: that the slider of the stars reaches the right turn from every star and passes it once; that every renaming of the 27 cards respects sets and grows 1, 3, 9, 27; the mean delay and the chances of random arrows by 6000 trials; the 60 rearrangements of the five lines by all matrices over the field with four elements, and that the last two lines follow from three; that rules which fit four numbers agree for ever; the squares of the Fibonacci numbers; the three slides exactly and on squares; the trace of random words from the five numbers, the formula for $\det(AB - BA)$, and the equation for three matrices.
 
 All chapters were opened in Chromium at 1280 and 390 pixels with every answer unfolded, and a script brought every piece to its goal at both widths. No Lean, and no review by Astra yet.

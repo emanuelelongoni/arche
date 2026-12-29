@@ -37,7 +37,7 @@ Let $a$ and $b$ be two directions that are neither the same nor opposite, and le
 There is no other. A turn that carries $a$ to $a'$ and $b$ to $b'$ keeps lengths and angles, so it must carry $u$ to $u'$. And it cannot turn a right hand into a left one, so $n$ goes to $n'$. $\square$
 :::
 
-The proof is a recipe, and probes have used it. It is Harold Black's, and it is said to be the first of its kind that was published.
+The proof is a recipe, and probes have used it. It is Harold Black's, from 1964.
 
 ## One number too many
 
@@ -113,11 +113,11 @@ How do the known cards grow in number, if you ask as well as you can? Why always
 +++ A hint
 Suppose you know the names in a collection $K$ of cards, and nothing else follows any more. Now you ask for one more card $p$. Take any $k$ in $K$, and complete $p$ and $k$ to a set.
 +++ Another hint
-The new cards that you find in this way, one for each $k$, are different from each other. And then there are sets with one card from each of the three groups.
+The new cards that you find in this way, one for each $k$, are different from each other. Now take one card from $K$ and one of the new ones. What is the third card of their set?
 +++ Ours
 The numbers are $1, 3, 9, 27$, so $27$ cards need four questions and $81$ need five.
 
-Let $K$ be a collection that is closed: for any two of its cards the third card of their set is in $K$ too. Let $p$ be a card outside. For each $k$ in $K$ let $k'$ be the third card with $p$ and $k$. It is not in $K$, for otherwise $p$ would be. So we have $K$, and the cards $k'$, which are as many as $K$, and they become known. The same can be done once more: for a $k'$ and a $k$ take the third card. All that arises is written most easily with coordinates, and this is what we do now.
+Let $K$ be a collection that is closed: for any two of its cards the third card of their set is in $K$ too. Let $p$ be a card outside. For each $k$ in $K$ let $k'$ be the third card with $p$ and $k$. It is not in $K$, for otherwise $p$ would be. So we have $K$, and the cards $k'$, which are as many as $K$, and they become known. The same can be done once more: for a $k'$ and a $k$ take the third card. It seems that each question makes the known cards three times as many. To see that these are all, and that nothing more follows, one needs coordinates.
 :::
 
 ## Cards are arrows
@@ -140,6 +140,8 @@ As $g(0) = 0$, the choice $y = 0$ gives $g(-x) = -g(x)$ for every $x$. So the le
 
 So the promise about sets hides a linear movement $g$ and a shift. (The multiples come for free, since the only numbers are $0$, $1$ and $1 + 1$.) To know $f$ one asks for the card $0$ and for four cards that make a basis. Any five cards will do, if none of them follows from the others.
 
+Now the growth can be proved, too. Shift the coordinates so that $0$ is in the closed collection $K$. With $x$ also $-x$ is in $K$, the third card with $0$. With $x \neq y$ also $-x-y$ is in $K$, and so $x + y$. And $x + x = -x$. So $K$ is a space of some dimension $k$, with $3^k$ cards. Now ask for a card $p$ outside. The third cards of $p$ and the $k'$ in $K$ are the cards $-p - k'$. They make up a second group, $K - p$. The third cards of these with $K$ make up a third one, $K + p$. The three groups have no card in common, and together they are again closed. So each good question makes the known cards three times as many, and none can do more. Nothing else follows either: the cards asked for can be completed to a basis, and the names of the other basis cards are still free.
+
 :::try howmany
 How many renamings are there that keep the promise?
 +++ A hint
@@ -155,13 +157,13 @@ Almost two thousand million, and five answers tell which one it is.
 What has happened in this count is worth a sentence of its own. We did not count movements. We counted lists of answers, and used that each list belongs to exactly one movement.
 
 :::law Movements are lists
-Let a group of movements act on some things, and choose a kind of list such that between any two lists of this kind there is exactly one movement in the group. Then there are as many movements as lists.
+Take a collection of movements that contains, with any two, the one after the other, and with each one its undoing. (This is called a *group*.) Choose a kind of list such that there is at least one, every movement of the group carries lists of this kind to lists of this kind, and between any two of them there is exactly one movement of the group. Then there are as many movements as lists.
 
 For the invertible matrices with $n$ rows over a field with $q$ elements the lists are the bases, and there are
 $$(q^n - 1)(q^n - q)(q^n - q^2) \cdots (q^n - q^{n-1})$$
 of them.
 
-*Proof.* Fix one list. Send each movement to the list to which it carries the fixed one. Every list is reached, and by one movement only. For the bases choose one arrow after the other. When $k$ arrows are chosen that make no detour, their combinations are $q^k$ arrows, and the next one must avoid them. $\square$
+*Proof.* Fix one list. Send each movement to the list to which it carries the fixed one. Every list is reached, and by one movement only. For the bases choose one arrow after the other. When $k$ arrows are chosen, none of which is a combination of the others, their combinations are $q^k$ arrows, and the next one must avoid them. $\square$
 :::
 
 :::read R:dev.grp.linear.count.coin-tosses | How many invertible matrices are there?
@@ -230,10 +232,10 @@ $$n + \frac11 + \frac13 + \frac17 + \frac1{15} + \dots + \frac1{2^n - 1} .$$
 :::
 
 :::law Hardly a delay
-Let arrows with $n$ places, each $0$ or $1$, arrive at random. Until they contain a basis, one waits on the average for $n + \frac11 + \frac13 + \frac17 + \dots + \frac1{2^n - 1}$ arrows. This is less than $n + 1.607$, for every $n$.
+Let arrows with $n$ places, each $0$ or $1$, arrive at random, each of the $2^n$ with the same chance, and independently of the others. Until they contain a basis, one waits on the average for $n + \frac11 + \frac13 + \frac17 + \dots + \frac1{2^n - 1}$ arrows. This is less than $n + 1.607$, for every $n$.
 :::
 
-A hundred places or a million: chance needs fewer than two arrows more than the best plan in the world. Nearly all the waiting is for the very last dimension. There every second arrow is useless.
+A hundred places or a million: chance needs fewer than two arrows more than the best plan in the world. More than half of this delay comes from the very last dimension, where every second arrow is useless. The last two dimensions together make up more than four fifths of it.
 
 The sum $1 + \frac13 + \frac17 + \frac1{15} + \cdots$ is $1.60669\dots$ Paul Erdős proved in 1948 that it is not a fraction.
 
@@ -297,7 +299,7 @@ Choose arrows $v$ and $w$ on the first two lines such that $v + w$ lies on the t
 Let $v$ and $w$ lie on the first two lines. The third line contains some $xv + yw$, and neither $x$ nor $y$ is $0$. So we may take $xv$ and $yw$ instead, and call them $v$ and $w$. Now $gv = \lambda v$, $gw = \mu w$, and $g(v + w) = \nu(v + w)$. Compare: $\lambda = \nu = \mu$. So $g$ multiplies every arrow by the same number $\lambda$.
 :::
 
-So one learns the movement *up to one number*, by which all arrows are multiplied together. In dimension $n$ one needs $n + 1$ lines, of which [every $n$ span the space](A:grp.linear.projective-frames). The missing number can never be found, from no line whatever.
+So one learns the movement *up to one number*, by which all arrows are multiplied together. In dimension $n \ge 2$ it is enough to see $n + 1$ lines, of which [every $n$ span the space](A:grp.linear.projective-frames). With fewer it cannot be done, as soon as there are numbers other than $0$ and $1$. The missing number can never be found, from no line whatever.
 
 :::read R:dev.grp.linear.lines.fourth-line | How much of a matrix can be read off from lines?
 There the same is done in space, where a fourth line may be of no use, and it leads to the movements that commute with all others.
@@ -306,6 +308,11 @@ There the same is done in space, where a fourth line may be of no use, and it le
 ## Five lines
 
 Lines through $0$ are few if there are few numbers. There is a field with four elements, $0, 1, \omega, \omega + 1$. In it $1 + 1 = 0$ and $\omega^2 = \omega + 1$. Its plane has $16$ points, and $15$ of them are not $0$. Each line through $0$ has three of these, so there are *five* lines.
+
+:::piece five
+:::
+
+*Choose where the first three lines go.* The colours show the lines, and the last two follow.
 
 :::try fivelines
 What can the invertible matrices do to these five lines? Which of the $120$ rearrangements of five things do they make?
@@ -321,7 +328,7 @@ They form a group $H$. We show that it consists of the even ones. If $s$ is not 
 
 So here both kinds of "exactly once" fall together: the fractions with three places, and the even rearrangements of five things, with $5 - 2 = 3$ places.
 
-What about the other $60$? One of them exchanges two lines and leaves three in place. No matrix does that. But there is a movement of the plane that does: exchange $\omega$ and $\omega + 1$ in both coordinates. It respects sums, and it sends lines to lines. It does not respect multiples, for it changes the numbers themselves. *Whoever sees only lines cannot be sure that the movement is linear.* For the real plane one can be sure, and this is a small miracle.
+What about the other $60$? One of them exchanges two lines and leaves three in place. No matrix does that. But there is a movement of the plane that does (the last button shows it): exchange $\omega$ and $\omega + 1$ in both coordinates. It respects sums, and it sends lines to lines. It does not respect multiples, for it changes the numbers themselves. *Whoever sees only lines cannot be sure that the movement is linear, even if it respects sums.* In the real plane something else is true. If all straight lines go to straight lines there, also those beside $0$, and $0$ stays in its place, then the movement is linear, and nobody has to promise anything about sums. This is a small miracle.
 
 :::read R:dev.geo.affine.lines.where-did-it-go | Where did it go?
 Somebody rearranges all points of the real plane and promises only that lines go to lines. Three points then tell everything.
@@ -334,7 +341,7 @@ Let us go to the end of this road. Now one sees no arrow and no line. One gets o
 Is the space lost?
 
 :::try minimal
-Suppose you may only add and multiply the movements, and take multiples. (Those that cannot be undone are included.) How can you recognise the ones that press the whole space flat onto a line and leave this line as it is?
+Suppose you may only add and multiply the movements, and take multiples. (From here on the matrices that cannot be undone are included.) How can you recognise the ones that press the whole space flat onto a line and leave this line as it is?
 +++ A hint
 Such an $E$ satisfies $E^2 = E$ and $E \neq 0$. But so does the identity. What does $EXE$ look like for an arbitrary $X$?
 +++ Ours
@@ -358,14 +365,14 @@ So $Pg = \varphi(g)P$ for all $g$.
 Can $P$ be undone? Suppose that $Pv = 0$ with $v \neq 0$. Then $P(gv) = \varphi(g)Pv = 0$ for every $g$. But some $g$ carries $v$ to $e_1$, and $Pe_1 = \varphi(E)\,w \neq 0$. So $Pv = 0$ only for $v = 0$. Such a square matrix is invertible, and $\varphi(g) = PgP^{-1}$. $\square$
 :::
 
-The trick deserves a second look. *An arrow is a movement*, namely the one that sends $e_1$ there and everything else to $0$. So the space was never lost. It stands in the table, once for each column.
+The trick deserves a second look. *An arrow is a movement*, namely the one that sends $e_1$ there and the other basis arrows to $0$. So the space was never lost. It stands in the table, once for each column.
 
 Thoralf Skolem and Emmy Noether proved a much more general theorem of this kind. For us it says: whoever knows how the movements calculate with each other knows them completely, except for the names of the arrows. If two people use different bases, their matrices for the same movement are $g$ and $PgP^{-1}$, and this is the only freedom that there is.
 
 :::try twice
 How many matrices $P$ belong to the same renaming $\varphi$?
 +++ Ours
-If $PgP^{-1} = QgQ^{-1}$ for all $g$, then $z = Q^{-1}P$ satisfies $zg = gz$ for all $g$. We show that $z$ is a multiple of the identity. Take $g = [v]$ with $v \neq 0$. The first column of $z[v]$ is $zv$, and the first column of $[v]z$ is $z_{11}v$, where $z_{11}$ is the corner entry of $z$. So $zv = z_{11}v$ for every $v$. So $P$ is a multiple of $Q$, and $P$ is unique up to a factor.
+If $PgP^{-1} = QgQ^{-1}$ for all $g$, then $z = Q^{-1}P$ satisfies $zg = gz$ for all $g$. We show that $z$ is a multiple of the identity. Take $g = [v]$ with $v \neq 0$. The first column of $z[v]$ is $zv$, and the first column of $[v]z$ is $z_{11}v$, where $z_{11}$ is the corner entry of $z$. So $zv = z_{11}v$ for every $v$. So $P$ is a multiple of $Q$. Conversely each multiple $cP$ with $c \neq 0$ gives the same renaming. So there are as many as there are numbers other than $0$.
 :::
 
 Once again there is one number that nobody can see, and it is the same one that was hidden behind the glass.
@@ -388,7 +395,7 @@ an eighth of a full turn, with a stretching by $\sqrt2$.
 In dimension $n$ this takes $n + 1$ pictures, if $v, gv, \dots, g^{n-1}v$ is a basis. For the pictures $gv, g^2v, \dots, g^nv$ are then the answers for this basis. One question, and one keeps looking, instead of $n$ questions. It does not work for every movement and every arrow. If $g$ is the identity, the film is dull, whichever arrow one takes.
 
 :::read R:dev.grp.linear.commuting.three-lamps | What commutes with a movement?
-If one arrow and its images span the space, the movements that commute with $g$ are easy to list. There is one for each picture.
+If one arrow and its images span the space, the movements that commute with $g$ are easy to list. There is exactly one for each arrow whose images span the space as well.
 :::
 
 ## One number at a time
@@ -402,10 +409,10 @@ There are $n$ unknowns in $v$, $n$ in $c$ and $n^2$ in $g$. That sounds hopeless
 :::piece keyhole
 :::
 
-*There are two hidden numbers.* In such a room each number is made from the two before it by a fixed rule, as you will see in a moment. Move $p$ and $q$ until the rule fits all numbers that you have seen. Then look once more. After how many numbers can the rule no longer be wrong?
+*There are two hidden numbers.* In such a room each number is made from the two before it by a fixed rule. Move $p$ and $q$ until the rule fits all numbers that you have seen. Then look once more. After how many numbers can the rule no longer be wrong?
 
 :::try rule
-Why is there such a rule? Let $g$ be a movement of the plane with the trace $t$ and the determinant $d$. Show that $a_{k+2} = t\,a_{k+1} - d\,a_k$ for all $k$.
+Why is there such a rule? Let $g$ be a movement of the plane. Let $t$ be its trace, the sum of the two numbers on the diagonal, and $d$ its determinant. Show that $a_{k+2} = t\,a_{k+1} - d\,a_k$ for all $k$.
 +++ A hint
 Calculate $g^2$ for $g = \begin{pmatrix} a & b\\ c & e\end{pmatrix}$, and compare it with $(a + e)\,g$.
 +++ Ours
@@ -444,7 +451,7 @@ Now find the rule for $n = 2$. The numbers $a_0, a_1, a_2, a_3$ are given. When 
 +++ Ours
 There are two equations, $p\,a_1 + q\,a_0 = a_2$ and $p\,a_2 + q\,a_1 = a_3$. They have exactly one solution if $D = a_1^2 - a_0a_2$ is not $0$. Then
 $$p = \frac{a_1a_2 - a_0a_3}{D}, \qquad q = \frac{a_1a_3 - a_2^2}{D} .$$
-If $D = 0$, several rules fit, or infinitely many. But by the law all of them that fit the first four numbers continue in the same way. For example $1, 2, 4, 8$ fits $a_{k+2} = 2a_{k+1}$ and also $a_{k+2} = a_{k+1} + 2a_k$, and each of these rules goes on with $16$. In such a room one hidden number would have been enough. What one does not know has no consequences.
+The numbers come from the room, so at least one rule fits. If $D = 0$, infinitely many real rules fit. But by the law all of them continue in the same way. For example $1, 2, 4, 8$ fits $a_{k+2} = 2a_{k+1}$ and also $a_{k+2} = a_{k+1} + 2a_k$, and each of these rules goes on with $16$. In such a room one hidden number would have been enough. What one does not know has no consequences.
 :::
 
 The thought is old. Gaspard de Prony used it in 1795, when he wanted to describe how vapours expand and had measured only a few values at equal distances. Today one finds in this way the hidden decays in a fading signal. One must be careful with it: if $D$ is nearly $0$, a tiny error in the numbers becomes a large one in the rule, just as with the two close stars.
@@ -468,6 +475,8 @@ If $x = 0$, the left sides are all $0$, and so $x'$ stays invisible for ever. So
 :::
 
 Unless a part of the machine is never reached or never seen, one knows it completely, up to the names. Through a keyhole, from $2n$ numbers.
+
+Now count again. There were $n^2 + 2n$ unknown numbers, and it seemed hopeless. But nobody at the keyhole can see the names, and a change of names has $n^2$ numbers. What is left is $2n$. This is no proof, but it is a good way to remember the theorem, and to guess others: *count the freedom, and take away the names.*
 
 :::answer 2
 Arrows, lines, a table, a keyhole. **How much must one see of a movement to know all of it?** What could never be seen, whatever one did?
@@ -556,7 +565,7 @@ The proof needed a matrix $D$ with a number other than $0$ and $1$ on the diagon
 
 One number is too little. So let there be several, and give up the demand that products go to products. One thing they should still do: they must not depend on the names. If one person writes the movement as $g$ and another as $PgP^{-1}$, both should get the same numbers.
 
-For one movement of the plane this is a known story. The trace and the determinant do not depend on the names. And if a matrix with two rows is not a multiple of the identity, [these two numbers tell everything](R:dev.grp.linear.normal-form.moved-off-its-line): two such matrices with the same two numbers are the same movement in two bases.
+For one movement of the plane this is a known story. The determinant does not depend on the names, because it respects products. Nor does the trace, the sum of the numbers on the diagonal. For in $\operatorname{tr}XY$ and in $\operatorname{tr}YX$ the same products $x_{ij}y_{ji}$ are added. So $\operatorname{tr}XY = \operatorname{tr}YX$, and $\operatorname{tr}(Pg)P^{-1} = \operatorname{tr}P^{-1}(Pg) = \operatorname{tr}g$. And if a matrix with two rows is not a multiple of the identity, [these two numbers tell everything](R:dev.grp.linear.normal-form.moved-off-its-line): two such matrices with the same two numbers are the same movement in two bases.
 
 Now take *two* movements $A$ and $B$ at once. Another person has $A'$ and $B'$. Is there *one* change of names that carries $A$ to $A'$ and also $B$ to $B'$?
 
@@ -637,7 +646,7 @@ So $\varphi$ *renames all the matrices with two rows, and respects how they calc
 
 Here the table without a space has come back, and it does the whole work. Nobody had to look for $P$. It had to exist.
 
-A pair of real matrices with two rows has eight entries, and the change of names takes three away, four minus the factor that nobody sees. Eight minus three is five.
+A pair of real matrices with two rows has eight entries, and the change of names takes three away, four minus the factor that nobody sees. Eight minus three is five. The freedom without the names, once again.
 
 And if $\Delta = 0$? Then, unless $AB = BA$, there is a line that both movements keep.
 
@@ -653,7 +662,9 @@ $$AC + CA = tC .$$
 Let $Cv = 0$. Then $C(Av) = t\,Cv - A\,Cv = 0$. So $Av$ is on the same line. In the same way $BC + CB = sC$, because $\operatorname{tr}BC = \operatorname{tr}BAB - \operatorname{tr}B^2A = 0$, and $Bv$ is on the line as well.
 :::
 
-In this case the numbers are not enough. Take $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $B = 1$. The five numbers are the same as for the pair $1, 1$, and it is another pair.
+If $\Delta = 0$, the numbers are not enough. Take $A = \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$, and for $B$ one after the other
+$$\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \quad \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}, \quad \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} .$$
+The five numbers are the same all three times. But the first pair keeps only the line on which $A$ does nothing, the second only the line on which $A$ doubles, and the third keeps both. So no two of the three pairs are the same.
 
 That such numbers know the trace of every word is a theorem of Henri Vogt and Robert Fricke, from the end of the nineteenth century.
 
@@ -679,6 +690,8 @@ The two triples are mirror images, in the sense that rows and columns are exchan
 And in larger spaces? For two real or complex matrices with three rows one needs eleven numbers to calculate the traces of all words, and for four rows thirty-two. Beyond that the lists soon become unmanageable. And even all of them together cannot see everything. They cannot tell a slide from the identity.
 
 So one road ends here. There is another one, the road of the chosen basis, on which one looks for a normal form as one does for a single movement. For pairs it ends as well. People call the problem of the pairs *wild*: whoever could sort all pairs of large matrices up to names could also sort all triples, all quadruples, and in fact all representations of any finite list of rules. Nobody expects a readable list.
+
+For two *given* pairs one can still decide it. The equations $PA = A'P$ and $PB = B'P$ are linear in the entries of $P$, and among their solutions one looks for one that can be undone. What is missing is the catalogue.
 
 # Your turn
 @ How much do you need to see?
@@ -727,16 +740,20 @@ and these are combinations of $x^2, xy, y^2$ with fixed numbers in front. So a m
 A second machine with three hidden numbers starts with $0, 1, 1$ and follows the rule $b_{k+3} = 2b_{k+2} + 2b_{k+1} - b_k$. By the law it is enough to compare the first $2 \cdot 3 = 6$ numbers. The rule gives $2 + 2 - 0 = 4$, then $8 + 2 - 1 = 9$, then $18 + 8 - 1 = 25$. So both show $0, 1, 1, 4, 9, 25$, and they agree for ever.
 :::
 
-:::try blind
-**A number that respects sums.** In the sixth part a number had to respect products, and only the determinant was left. Now let $f$ give each real matrix with $n$ rows and columns a number such that $f(g + h) = f(g) + f(h)$ and $f(cg) = c\,f(g)$. And let it not depend on names: $f(PgP^{-1}) = f(g)$ for every invertible $P$. Show that $f$ is a fixed multiple of the trace.
+:::try mirror
+**What did you know before?** Somebody has reflected space in a plane through $0$, and you know this, but not which plane. How many arrows must you ask for? Answer it also for the plane, where one reflects in a line, and for dimension $n$, where one reflects in a part of dimension $n - 1$.
 +++ A hint
-Show first that $f(XY) = f(YX)$ if $X$ is invertible. What if it is not?
+Let $u$ be an arrow at a right angle to the mirror. How do $v$ and its image differ?
 +++ Another hint
-$X + c$ is invertible for all but finitely many numbers $c$. Then use $E_{ij}$, the matrix with a single $1$ in row $i$ and column $j$, and write it as a product.
+If you are unlucky, the arrow that you ask for lies in the mirror. What do you know then?
 +++ Ours
-Let $X$ be invertible. Then $XY = X(YX)X^{-1}$, so $f(XY) = f(YX)$. For any $X$ choose a number $c$ for which $X + c$ is invertible. Then $f((X + c)Y) = f(Y(X + c))$, and if one takes away $c\,f(Y)$ on both sides, $f(XY) = f(YX)$.
+A reflection moves each arrow at a right angle to the mirror. So if $v$ goes to $v' \neq v$, then $v - v'$ is a multiple of $u$, and the mirror is known: it consists of all arrows at a right angle to $v - v'$. *One arrow is enough, if it moves.*
 
-For $i \neq j$ we have $E_{ij} = E_{ii}E_{ij}$ and $E_{ij}E_{ii} = 0$, so $f(E_{ij}) = 0$. And $E_{ii} = E_{ij}E_{ji}$, $E_{jj} = E_{ji}E_{ij}$, so $f(E_{ii}) = f(E_{jj})$. Call this number $r$. Each matrix $g$ is the sum of all $g_{ij}E_{ij}$, so $f(g) = r\,(g_{11} + \dots + g_{nn}) = r\operatorname{tr}g$.
+If $v$ stays, it lies in the mirror. In the plane the mirror is a line, and so one knows it as well. There one arrow is always enough.
+
+In space a $v \neq 0$ that stays leaves all planes through $v$ possible. Then ask for a second arrow that is no multiple of $v$. If it moves, the mirror is known. If it stays, the mirror contains both arrows, and it is known too. So two are always enough, and one question that always succeeds does not exist.
+
+In dimension $n$, ask for $n - 1$ arrows of which none follows from the others. As soon as one moves, all is known. If all stay, they span the mirror. With $n - 2$ questions it can go wrong: whatever one asks, there are two different mirrors that contain all $n - 2$ arrows.
 :::
 
 ## Still open
@@ -750,22 +767,22 @@ And how many things may one prescribe? Which groups send any two different thing
 :::
 
 :::ours
-**Our answer.** As much as it has freedom, and the freedom can be measured. A linear movement in dimension $n$ is known from $n$ arrows, if none of them follows from the others, and nothing about these $n$ answers is settled beforehand. A turn is known from two directions, and one of the four numbers seen was known already. For $81$ cards that keep their sets five answers are enough. If one can count the lists of answers, one has counted the movements.
+**Our answer.** As much as it has freedom, and the freedom can be measured. A linear movement in dimension $n$ is known from $n$ arrows of which none follows from the others. The new arrows must have the same property, and nothing else about these $n$ answers is settled beforehand. A turn is known from two directions, and one of the four numbers seen was known already. For $81$ cards that keep their sets five answers are enough. If one can count the lists of answers, one has counted the movements.
 
 One need not even choose well. Over the numbers $0$ and $1$, random arrows are as good as chosen ones, except for fewer than two on the average. One need not see different arrows either. A film of a single one is often enough. And one need not see arrows at all: if a machine has $n$ hidden numbers, $2n$ glances through a keyhole tell all that will ever be seen there.
 
-What can never be seen is always of the same kind. Behind the glass it is a common factor. In a table, or through a keyhole, it is the names of the arrows, the $P$ in $PgP^{-1}$. So the best that one can hope for are numbers that do not depend on names. For one movement of the plane two are enough, unless it is a multiple of the identity. For two movements with $\Delta \neq 0$ five are enough, because they already know how all matrices calculate with each other, and whoever knows this knows the space. One single number that respects products sees only the determinant.
+What can never be seen is always of the same kind. Behind the glass it is a common factor. In a table, or through a keyhole, it is the names of the arrows, the $P$ in $PgP^{-1}$. So the best that one can hope for are numbers that do not depend on names. For one movement of the plane two are enough, unless it is a multiple of the identity. For two movements with $\Delta \neq 0$ five are enough, because they already know how all matrices calculate with each other, and whoever knows this knows the space. One single number that respects products sees only the determinant of a real matrix.
 
 And it ends. If one asks for pairs in large spaces, neither lists of numbers nor chosen bases give a catalogue that anybody could read.
 :::
 
 :::found
-- Two stars tell a turn, and their angle tells which stars they are
+- Two stars that are neither the same nor opposite tell a turn, and their angle tells which stars they are
 - Five cards tell what happens to eighty-one, and there are $1\,965\,150\,720$ ways
-- Why "exactly once" ends at three, with two famous exceptions for four and for five
-- Random arrows need fewer than two more than the best plan, however large the space
+- What is known of movements that carry any four or more things to any others in exactly one way: all rearrangements, the even ones, and two famous groups
+- Random arrows of zeros and ones need on the average fewer than two more than the best plan, however large the space
 - Every renaming of the matrices that respects their calculation is a change of basis
-- A machine with $n$ hidden numbers is found out after $2n$ glances
-- A turn is three slides, and one number sees only the determinant
-- A pair of movements of the plane is caught by five numbers
+- After $2n$ glances at a machine with $n$ hidden numbers, all that it will ever show is known
+- Every turn except half a turn is three slides, and one number that respects products sees only the determinant of a real matrix
+- A pair of movements of the plane is caught by five numbers, if no line is kept by both and $AB \neq BA$
 :::

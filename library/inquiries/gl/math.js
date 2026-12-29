@@ -113,6 +113,30 @@ export const expected = (n) => range(n).reduce((s, j) => s + 1 / (2 ** (j + 1) -
 export const chanceWords = (list, n) =>
   !list.length ? `The arrows have $${n}$ places. At least $${n}$ of them are needed.` : list.length === 1 ? `This time $${n + list[0]}$ arrows came until a basis was there. ${list[0] ? `So $${list[0]}$ ${list[0] === 1 ? "was" : "were"} too many.` : "None was too many."}` : `Tried $${list.length}$ times with $${n}$ places. On the average $${(list.reduce((s, x) => s + x, 0) / list.length).toFixed(2)}$ arrows were too many. At worst it was $${Math.max(...list)}$.`;
 
+// The plane over the field with four elements 0, 1, 2 = ω, 3 = ω + 1
+const TIMES = [[0, 0, 0, 0], [0, 1, 2, 3], [0, 2, 3, 1], [0, 3, 1, 2]];
+const LINES = [[1, 0], [0, 1], [1, 1], [1, 2], [1, 3]];
+/** The number of the line through 0 on which a point lies, −1 for the point 0. */
+export const lineOf = ([x, y]) => (x || y ? LINES.findIndex(([a, b]) => TIMES[x][b] === TIMES[y][a]) : -1);
+const four = ([a, b, c, d], [x, y]) => [TIMES[a][x] ^ TIMES[b][y], TIMES[c][x] ^ TIMES[d][y]];
+const exchange = [0, 1, 3, 2];
+/** Every rearrangement of the lines that a matrix makes, with the exchange of ω and ω + 1 before it or not. */
+export const fiveWays = (() => {
+  const all = new Map();
+  for (let i = 0; i < 256; i++) {
+    const m = [i & 3, (i >> 2) & 3, (i >> 4) & 3, i >> 6];
+    if (!(TIMES[m[0]][m[3]] ^ TIMES[m[1]][m[2]])) continue;
+    for (const swap of [false, true]) {
+      const go = (p) => four(m, swap ? p.map((x) => exchange[x]) : p), key = LINES.map((l) => lineOf(go(l))).join("");
+      if (!all.has(key)) all.set(key, { go, swap });
+    }
+  }
+  return all;
+})();
+/** The lines 0, 1, 2 go to the three given ones. Where do 3 and 4 go, by a matrix? */
+export const lastTwo = (first) => range(5).filter((x) => !first.includes(x)).map((x, _, two) => [...first, x, two.find((y) => y !== x)]).find((p) => !fiveWays.get(p.join("")).swap);
+export const fiveWords = (first, swapped) => (first.length < 3 ? `Press the line to which line $${first.length + 1}$ goes.` : swapped ? "The last two have changed places. No matrix does this. It is done by first exchanging $\\omega$ and $\\omega + 1$ in both coordinates, and then a matrix." : "The last two lines had no choice. A matrix does this, and the rearrangement is even.");
+
 // The keyhole. A room is a start and a rule a(k+2) = p a(k+1) + q a(k)
 export const rooms = [{ a: [2, 1], p: 1, q: 1 }, { a: [3, 1], p: 2, q: -3 }, { a: [0, 1], p: -1, q: -1 }, { a: [1, 3], p: 3, q: 1 }, { a: [1, 2], p: 2, q: 0 }, { a: [1, -1], p: -2, q: 1 }];
 export const shown = ({ a, p, q }, n) => {

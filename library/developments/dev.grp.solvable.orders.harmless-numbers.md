@@ -123,6 +123,12 @@ Suppose not, and among the groups with order in $D$ that are not solvable let $G
 The numbers $|N|$ and $|G/N|$ divide $|G|$, so they lie in $D$. Both are smaller than $|G|$. By the choice of $G$ the groups $N$ and $G/N$ are solvable. But then $G$ is solvable. This is a contradiction.
 :::
 
+:::recall guess
+This was your guess about the share:
+:::
+
+Six groups of $6065$ are about one in a thousand. And only the multiples of $60$ and of $168$ can have one at all, up to $1000$. How many numbers are these?
+
 ## What to take with you
 
 :::pause

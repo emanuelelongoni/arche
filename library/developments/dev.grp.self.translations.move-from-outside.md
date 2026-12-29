@@ -23,7 +23,7 @@ Which one is it? And what do you get if you put another of the eight motions in 
 
 Call the turn by $45°$ to the left $t$ and the reflection $s$. We have made $t\,s\,t^{-1}$, with $t^{-1}$ first. This is the reflection in the line that $t$ makes from the diagonal. The line goes through the middles of two sides.
 
-If one puts the quarter turn $r$ in the place of $s$, one gets $trt^{-1} = r$ again. And for every motion $g$ of the square $tgt^{-1}$ is a motion of the square. So $g \mapsto tgt^{-1}$ is a symmetry of the group of the square. It [exchanges the two kinds of reflections](/read/dev.grp.zoo.d4-automorphisms.corners-and-sides).
+If one puts the quarter turn $r$ in the place of $s$, one gets $trt^{-1} = r$ again. And for every motion $g$ of the square $tgt^{-1}$ is a motion of the square. So $g \mapsto tgt^{-1}$ is a symmetry, or *automorphism*, of the group of the square. It [exchanges the two kinds of reflections](/read/dev.grp.zoo.d4-automorphisms.corners-and-sides).
 
 Is it a [conjugation](/read/dev.grp.self.no-three.exactly-three) by an element of the group itself?
 
@@ -121,7 +121,7 @@ Look at a single element $x$ of this group. It moves only numbers up to some $2k
 If one is interested only in what a group cannot do by itself, one counts two symmetries as equal if they differ by a conjugation from inside. The conjugations are a normal subgroup $\operatorname{Inn}(G)$ of the group $\operatorname{Aut}(G)$ of all symmetries, so one can [divide by it](/read/dev.grp.cosets.quotient-group.cosets-form-a-group).
 
 :::atom grp.homs.outer-automorphism-group | What comes from outside
-$\operatorname{Out}(G) = \operatorname{Aut}(G)/\operatorname{Inn}(G)$.
+$\operatorname{Out}(G) = \operatorname{Aut}(G)/\operatorname{Inn}(G)$. It is called the group of *outer* automorphisms.
 :::
 
 :::atom grp.homs.outer-automorphism-group-properties | When is it trivial?

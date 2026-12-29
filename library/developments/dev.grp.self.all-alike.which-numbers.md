@@ -9,7 +9,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-Call two elements of a group *alike* if some symmetry of the group carries the one to the other.
+Call two elements of a group *alike* if some symmetry of the group, that is, some automorphism, carries the one to the other.
 
 In $V_4$ the three elements $a$, $b$, $c$ are alike. In $C_5$ the elements $1, 2, 3, 4$ are alike as well, because $x \mapsto 2x$ is a symmetry, and it leads from $1$ to $2$ to $4$ to $3$.
 
@@ -39,6 +39,10 @@ Being alike divides a group into parts. For each group [draw one bead for each p
 The identity is alike only to itself, because every symmetry leaves it alone. So there are at least two beads if the group is not trivial. *When are there exactly two?*
 
 ::live grp-aut/beads
+
+:::write own short | Beads for a group of your own
+Take a group that is not among these. Name two of its elements that are certainly not alike, and say what tells them apart.
+:::
 
 :::pause
 Why are there more than two beads for every group with six elements?
@@ -75,6 +79,10 @@ Let $G$ be a finite group with more than one element. Any two elements other tha
 What is left of the proof? The group is commutative, and with a plus sign we have $px = 0$ for all $x$. So one can multiply elements by the numbers modulo $p$, and the group is a vector space over the field with $p$ elements. It has a basis, and so it is $C_p^n$.
 
 And in $C_p^n$ all elements other than $0$ are indeed alike. Let $x$ and $y$ be two of them. Each vector other than $0$ [is part of a basis](/atom/grp.order.basis-exists). So take a basis that begins with $x$ and another that begins with $y$. The linear map that carries the first to the second is a symmetry, and it carries $x$ to $y$.
+
+:::recall own
+These were your two elements. The theorem says that such a pair exists in every finite group that is not a product of copies of one $C_p$. Did the order tell them apart, or the centre, or something else?
+:::
 
 So the possible numbers of elements are $1$ and the powers of primes, $2, 3, 4, 5, 7, 8, 9, 11, 13, 16, \dots$
 

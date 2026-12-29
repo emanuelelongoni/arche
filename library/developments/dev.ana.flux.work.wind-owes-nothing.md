@@ -196,7 +196,7 @@ We have $\frac{\partial|x|}{\partial x_i} = \frac{x_i}{|x|}$. Let $H$ be a funct
 
 For $h(r) = -\frac1{r^3}$ we need $H'(r) = -\frac1{r^2}$, so $H(r) = \frac1r$. The hill is $\frac1{|x|}$.
 
-There is no contradiction. A hole makes it possible that a field passes the test without having a hill. It does not force it. The work of $F$ on a circle round the origin is $0$, because the arrows are at a right angle to it.
+There is no contradiction. In the plane a hole makes it possible that a field passes the test without having a hill. It does not force it. The work of $F$ on a circle round the origin is $0$, because the arrows are at a right angle to it.
 :::
 
 :::write scaling proof | A hill without an integral

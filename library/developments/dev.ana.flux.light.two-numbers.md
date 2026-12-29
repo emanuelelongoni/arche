@@ -12,7 +12,7 @@ mathematics-changed: yes
 
 In the 1850s Wilhelm Weber and Rudolf Kohlrausch charged a glass jar. They measured how strongly its charge pushes another charge. Then they let the charge flow off through a wire and measured how strongly this current turns a magnet. From the two results they found a number, and this number was a speed.
 
-There was no lamp in this experiment. In 1862 James Clerk Maxwell wrote the number down in a paper on electric and magnetic forces. It was $193\,088$ miles per second. Beside it he put another speed, which Fizeau had measured with a beam of light and a toothed wheel. It was about $193\,118$ miles per second.
+There was no lamp in this experiment. In 1862 James Clerk Maxwell wrote the number down in a paper on electric and magnetic forces. It was $193\,088$ miles per second. Then he compared it with another speed, which Fizeau had measured with a beam of light and a toothed wheel. In a footnote he gave this as $193\,118$ miles per second.
 
 :::write guess line
 How can charges on a table know anything about light?
@@ -94,7 +94,7 @@ $$0 = \mu_0\operatorname{div}j + \varepsilon_0\mu_0\frac\partial{\partial t}\ope
 
 This says that no charge is lost. What flows out of a region is missing inside.
 
-The missing term is tiny in all experiments with wires. But it changes everything. Now a changing electric field makes a magnetic one, as a changing magnetic field makes an electric one. The two can keep each other going, with no charge anywhere.
+Around ordinary wires with currents that change slowly the missing term is tiny. But it changes everything. Now a changing electric field makes a magnetic one, as a changing magnetic field makes an electric one. The two can keep each other going, with no charge anywhere.
 
 ::drills missing
 
@@ -118,7 +118,7 @@ And on the other hand
 
 $$\operatorname{curl}\operatorname{curl}E = -\frac\partial{\partial t}\operatorname{curl}B = -\varepsilon_0\mu_0\frac{\partial^2E}{\partial t^2} .$$
 
-So each component $u$ of $E$ satisfies $\Delta u = \varepsilon_0\mu_0\frac{\partial^2u}{\partial t^2}$. This is [the equation of a string](/atom/ana.pde.wave), of sound, of every wave in which nothing is lost. The number in it is $\frac1{c^2}$, where $c$ is the speed.
+So each component $u$ of $E$ satisfies $\Delta u = \varepsilon_0\mu_0\frac{\partial^2u}{\partial t^2}$. This is [the equation of a string](/atom/ana.pde.wave) and of sound, of waves that all travel with one speed, whatever their shape. The number in it is $\frac1{c^2}$, where $c$ is the speed.
 
 :::atom ana.flux.light | Waves of the two fields
 Where there are neither charges nor currents, each component $u$ of $E$ and of $B$ satisfies
@@ -140,9 +140,9 @@ Calculate $\frac1{\sqrt{\varepsilon_0\mu_0}}$.
 The product is about $1.1126 \cdot 10^{-17}$, and its root about $3.3356 \cdot 10^{-9}$. So $c$ is about $2.998 \cdot 10^8$ metres per second. This is the speed of light.
 :::
 
-Maxwell wrote that [we can scarcely avoid the inference][^maxwell] that light consists of waves of the same medium that is the cause of electric and magnetic phenomena. The two numbers that he compared were both about $3.7$ percent too large, so it was partly luck that they agreed so well. The conclusion was right. Heinrich Hertz made such waves with sparks some 25 years later. And the medium has turned out not to be needed.
+Maxwell wrote that [we can scarcely avoid the inference][^maxwell] that light consists of waves of the same medium that is the cause of electric and magnetic phenomena. The two numbers from the beginning are both about $3.7$ percent too large, so it was partly luck that they agree so well. The conclusion was right. Heinrich Hertz made such waves with sparks some 25 years later. And the medium has turned out not to be needed.
 
-[^maxwell]: J. C. Maxwell, [*On Physical Lines of Force*](https://en.wikisource.org/wiki/On_Physical_Lines_of_Force), part III, 1862. The numbers above are those of the paper and of its footnote on Fizeau.
+[^maxwell]: J. C. Maxwell, [*On Physical Lines of Force*](https://en.wikisource.org/wiki/On_Physical_Lines_of_Force), part III, 1862. The text itself gives $195\,647$ miles for Fizeau’s speed, and a footnote corrects it to $193\,118$.
 
 ::drills numbers
 

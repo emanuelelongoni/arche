@@ -40,11 +40,11 @@ neighbours:
       - atom: phys.force.energy
         name: Energy
         how: what it means for a force
-        says: 'If a force is minus the gradient of $V$, the sum of the energy of the motion and $V$ does not change.'
+        says: 'On a line, with the force $-V''$: the sum of the energy of the motion and $V$ does not change.'
       - atom: ana.flux.region
         name: Green’s theorem
         how: how much is missing
-        says: 'If the work on a closed way in the plane is not $0$, it is the sum of the curl inside.'
+        says: 'The field is smooth on the whole plane. Then the work on a closed way without crossings, counterclockwise, is the sum of the curl inside.'
       - atom: ana.forms.winding
         name: One number for a hole
         how: what else there is

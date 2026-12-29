@@ -7,7 +7,7 @@ reading:
 says: |-
   Let $\gamma$ be a closed way in the plane that consists of finitely many smooth pieces and does not cross itself. Let $D$ be its inside, and let $D$ lie on the left of the way. If $P$ and $Q$ are smooth on an open set that contains $D$ and the way, then
   $$\int_\gamma P\,dx + Q\,dy = \int_D\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy .$$
-  If the way crosses itself, each place counts as often as the way [winds round it](/atom/ana.forms.winding), and the field must be smooth on the whole plane.
+  A way may also cross itself if the field is smooth on the whole plane. Then each place counts as often as the way [winds round it](/atom/ana.forms.winding).
 needs: 'The [work of a field along a way](/atom/ana.flux.work), $\int P\,dx + Q\,dy = \int\bigl(P\,x''(t) + Q\,y''(t)\bigr)\,dt$. The function $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$ is called the *curl* of the field $(P, Q)$.'
 techniques:
   - name: Close the way
@@ -42,7 +42,7 @@ neighbours:
       - atom: ana.flux.eg-planimeter
         name: The planimeter
         how: an instrument that uses it
-        says: 'A wheel adds up the work of a field with the curl $1$, up to terms that vanish on a closed way.'
+        says: 'A wheel adds up the work of a field with the curl $1$, up to terms that vanish on a closed way if the pole lies outside.'
       - name: The fundamental theorem
         how: the same on a line
         says: 'The sum of the slope between $a$ and $b$ is the difference of the values at the border, $f(b) - f(a)$.'

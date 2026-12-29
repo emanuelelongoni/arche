@@ -99,7 +99,7 @@ Calculate the area inside the ellipse $\gamma(t) = (a\cos t, b\sin t)$. Then exp
 +++
 The third formula gives $\frac12\int_0^{2\pi}(a\cos t \cdot b\cos t + b\sin t \cdot a\sin t)\,dt = \pi ab$.
 
-For a step from $(x, y)$ to $(x + dx, y + dy)$ it is the area of the thin triangle with these two corners and the origin. It counts with the sign $+$ if one turns counterclockwise. So somebody who walks round the shore sweeps the lake with a line to the origin. What lies outside is swept once forwards and once backwards.
+For a step from $(x, y)$ to $(x + dx, y + dy)$ it is the area of the thin triangle with these two corners and the origin. It counts with the sign $+$ if one turns counterclockwise. So somebody who walks round the shore sweeps the lake with a line to the origin. What lies outside is swept as often forwards as backwards.
 :::
 
 A surveyor who writes down the corners $(x_i, y_i)$ of a field gets its area as $\frac12\sum(x_iy_{i+1} - x_{i+1}y_i)$. So they need not enter the field.
@@ -168,7 +168,7 @@ On the lower side $dy = 0$. The vertical side is walked upwards and the slanted 
 $$\int_{\partial D}Q\,dy = \int_0^h\left(Q(b, y) - Q\left(\tfrac bhy, y\right)\right)dy = \int_0^h\int_{by/h}^b\frac{\partial Q}{\partial x}\,dx\,dy = \int_D\frac{\partial Q}{\partial x} .$$
 Add both.
 
-A right-angled triangle in another position becomes $D$ if one turns, shifts and perhaps reflects the axes. The work is a sum of products $\langle F, h\rangle$ and does not change if one turns or shifts them. Neither does the curl, since it is the limit of the work round small squares divided by their area, and by continuity these may have any position. A reflection changes the sign of both. Every triangle is cut by a height into two right-angled ones, and a polygon is cut into triangles. Along each cut the two works cancel.
+A right-angled triangle in another position becomes $D$ if one turns, shifts and perhaps reflects the axes. The work is a sum of products $\langle F, h\rangle$ and does not change if one turns or shifts them. Neither does the curl. Near a point $z_0$ the field is $F(z_0) + A(z - z_0)$ with the matrix $A$ of the partial derivatives, up to an error that is small compared with $|z - z_0|$. In axes with the directions $e$ and $e'$, where $e'$ is $e$ turned to the left by a right angle, the curl is $\langle Ae, e'\rangle - \langle Ae', e\rangle$. For $e = (\cos s, \sin s)$ and $e' = (-\sin s, \cos s)$ this is $A_{21} - A_{12}$, whatever $s$ is. A reflection changes the sign of both. Every triangle is cut by a height into two right-angled ones, and a polygon is cut into triangles. Along each cut the two works cancel.
 :::
 
 ## What to take with you

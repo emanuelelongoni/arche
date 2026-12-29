@@ -6,16 +6,16 @@ import { and, upTo } from "../ring-quotient/integers";
 import { recover, sums } from "./count";
 import "../ring-quotient/cells.css";
 
-/** The six faces of the reader's own die. */
-const own = kept({ die: [2, 2, 3, 5, 5, 9] });
+/** The six faces of the reader's own die, and how many steps of finding it are done. Every change of the die begins again at step 0. */
+const own = kept({ die: [2, 2, 3, 5, 5, 9], k: 0 });
 const ORDINARY = [1, 2, 3, 4, 5, 6];
 const DICE = { "2, 2, 3, 5, 5, 9": [2, 2, 3, 5, 5, 9], "an ordinary die": ORDINARY, "only fours": [4, 4, 4, 4, 4, 4], "only 1 and 9": [1, 1, 1, 9, 9, 9] };
 const sorted = (d: number[]) => [...d].sort((a, b) => a - b);
 const cases = (n: number) => (n === 1 ? "1 case" : `${n} cases`);
 
-const Mine = ({ change }: { change?: () => void }) => {
+const Mine = () => {
   const { die } = own.use();
-  const put = (d: number[]) => (own.set({ die: d }), change?.());
+  const put = (d: number[]) => own.set({ die: d, k: 0 });
   return (
     <>
       <p>
@@ -35,8 +35,8 @@ const Mine = ({ change }: { change?: () => void }) => {
 
 /** Only the sums are told, and the die is found from them, the largest sum first. */
 function Recover() {
-  const { die } = own.use();
-  const [k, go] = useState(0);
+  const { die, k } = own.use();
+  const go = (step: number) => own.set({ k: step });
   const told = sums(ORDINARY, die);
   const steps = recover(told);
   const left = k ? steps[k - 1].left : told;
@@ -44,7 +44,7 @@ function Recover() {
   const found = steps.slice(0, k).flatMap((s) => Array(s.cases).fill(s.face));
   return (
     <>
-      <Mine change={() => go(0)} />
+      <Mine />
       <div className="places" style={{ "--n": 14, "--few": 7 } as React.CSSProperties}>
         {upTo(14).map((i) => {
           const c = left[i + 2] ?? 0;
@@ -65,14 +65,14 @@ function Recover() {
             The largest sum {k ? "that is left" : ""} is {next.sum}, in {cases(next.cases)}. So {next.face} stands on {next.cases === 1 ? "one face" : `${next.cases} faces`}.
           </p>
         ) : (
-          <p className="big">Nothing is left, and I know your die.</p>
+          <p className="big">Nothing is left, and I know the six numbers on your die.</p>
         )}
         {next && (
           <p>
             Together with the ordinary die {next.cases === 1 ? "this face gives" : "these faces give"} each sum from {next.face + 1} to {next.sum} in {cases(next.cases)}. Take these away.
           </p>
         )}
-        {!next && <p>{steps.length === 1 ? "One step was enough, since all faces are the same." : `It took ${steps.length} steps, one for each number on the die. Each time nothing else could have made the largest sum. So no other die gives this row.`}</p>}
+        {!next && <p>{steps.length === 1 ? "One step was enough, since all faces show the same number." : `It took ${steps.length} steps, one for each number on the die. Each time nothing else could have made the largest sum. So the row that I was told at the beginning belongs to these numbers only. On which face each of them stands it does not say.`}</p>}
       </div>
       <p className="hands__acts">
         {next && (
@@ -102,7 +102,7 @@ function Parity() {
   return (
     <>
       <Mine />
-      <p>The other die is known. Choose one:</p>
+      <p>The other die is known. We see all the sums here, but I am told only how many of them are even. Choose the known die:</p>
       <Choose names={KNOWN.map((d) => d.join(" "))} at={at} on={set} label="The known die" />
       <div className="places" style={{ "--n": 7 } as React.CSSProperties}>
         <span className="places__name">+</span>

@@ -1,0 +1,28 @@
+id: ana.flux.region
+kind: statement
+cluster: ana-flux
+status: draft
+title: Green's theorem for a closed curve
+gist: The work of a field round a closed curve is the sum of its curl, each place counted as often as the curve winds
+  round it.
+body: |
+  Let $\gamma:[0,1]\to\mathbb R^2$ be continuous and closed, consisting of finitely many smooth pieces. (A piece is smooth if it is the restriction to a closed interval of a smooth map on an open one.) Let $\Gamma$ be its image, and for $z\notin\Gamma$ let $w(z)$ be the winding number of $\gamma$ around $z$. For smooth functions $P,Q$ write $\operatorname{curl}(P,Q)=\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}$.
+
+  (a) The set $\Gamma$ has the area $0$, the function $w$ is integrable, and $w=0$ outside of every disc that contains $\Gamma$. If $P$ and $Q$ are smooth on $\mathbb R^2$, then
+  $$\int_\gamma P\,dx+Q\,dy=\int_{\mathbb R^2}w(z)\,\operatorname{curl}(P,Q)(z)\,dz.$$
+
+  (b) Suppose that $\gamma$ does not cross itself: $\gamma(s)\ne\gamma(t)$ for $0\le s<t<1$. Let $D$ be the bounded component of $\mathbb R^2\setminus\Gamma$. Then $w$ is constant on $D$ with the value $1$ or $-1$, and $0$ in the other component. The value is $1$ if and only if $D$ *lies on the left*: at each point in the interior of a piece where $\gamma'\ne0$, all sufficiently small steps to the left, at a right angle to $\gamma'$, lead into $D$. In this case
+  $$\int_\gamma P\,dx+Q\,dy=\int_D\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)dx\,dy$$
+  for all functions $P$ and $Q$ that are smooth on an open set containing $D\cup\Gamma$. For instance the area of $D$ is $\int_\gamma x\,dy=\frac12\int_\gamma(x\,dy-y\,dx)$.
+source:
+  path: docs/proposals/levels/designs/flux.yaml
+  original: true
+references: []
+requires:
+- atom: ana.forms.winding
+  capability: read
+  reason: The winding number of the curve is an integral along it.
+relations:
+- relation: generalises
+  target: ana.forms.green
+  reason: A circle that is run through once has the winding number one inside and zero outside.

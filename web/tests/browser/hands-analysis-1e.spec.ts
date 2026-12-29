@@ -47,6 +47,8 @@ test("syrup and water: ways to the corner, and one number for all places", async
   await expect(jug).toContainText("you bring 1/4 to the corner");
   for (let i = 0; i < 3; i++) await jug.getByRole("button", { name: "Double the water" }).click();
   await expect(jug).toContainText("the share goes to 0");
+  for (let i = 0; i < 18; i++) await jug.getByRole("button", { name: "Double the syrup" }).click();
+  await expect(jug).toContainText("The share of syrup is 32768/32771.");
   const all = plate(page, "Your place");
   await expect(all).toContainText("At 0.25 you are in the strip for good from number 8 on.");
   await pull(all, "Your place", "ArrowLeft", 24);

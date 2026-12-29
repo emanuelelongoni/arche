@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The $L_n$ form a Cauchy sequence, so they converge to some $L\in Y$. Let $\varepsilon>0$, and choose $N$ with $d(f_n(x),f(x))<\varepsilon$ for all $n\ge N$ and $x\in D$. For $m,n\ge N$ we have $d(f_m(x),f_n(x))<2\varepsilon$ for all $x\in D$. For a point $x\in D$ close enough to $a$ also $d(f_m(x),L_m)<\varepsilon$ and $d(f_n(x),L_n)<\varepsilon$. So $d(L_m,L_n)<4\varepsilon$.
+  *Step 1.* The $L_n$ form a Cauchy sequence, so they converge to some $L\in Y$. Let $\varepsilon>0$, and choose $N$ with $d(f_n(x),f(x))<\varepsilon$ for all $n\ge N$ and $x\in D$. For $m,n\ge N$ we have $d(f_m(x),f_n(x))<2\varepsilon$ for all $x\in D$. Some point $x\in D$ is so close to $a$ that also $d(f_m(x),L_m)<\varepsilon$ and $d(f_n(x),L_n)<\varepsilon$. So $d(L_m,L_n)<4\varepsilon$, and $\varepsilon$ was arbitrary.
 
   *Step 2.* We have $\lim_{x\to a}f(x)=L$. Let $\varepsilon>0$. Choose $n$ so large that $d(f_n(x),f(x))<\varepsilon$ for all $x\in D$, and $d(L_n,L)<\varepsilon$. For this $n$ choose $\delta>0$ with $d(f_n(x),L_n)<\varepsilon$ for all $x\in D$ with $d(x,a)<\delta$. For these $x$
   $$d(f(x),L)\le d(f(x),f_n(x))+d(f_n(x),L_n)+d(L_n,L)<3\varepsilon.$$
@@ -19,7 +19,7 @@ body: |-
 
   *Remarks*
 
-  The order of the choices matters. If $n$ depended on $x$, one would have to choose $\delta$ after $n$, and $n$ after $x$, and $x$ after $\delta$.
+  The order of the choices matters in this proof. If the convergence is only pointwise, $n$ may depend on $x$. Then one would have to choose $\delta$ after $n$, and $n$ after $x$, and $x$ after $\delta$.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -37,7 +37,7 @@ requires:
   reason: Distances pass to the limit, and limits are unique.
 - atom: ana.exchange.uniform
   capability: apply
-  reason: One index serves for all points of the domain.
+  reason: One index serves for all points of the domain, and so does every later one.
 parts:
 - id: idea
   title: The idea
@@ -56,6 +56,10 @@ steps:
   - s1
 hypotheses:
 - hypothesis: The convergence is uniform on $D$
+  used_in:
+  - s1
+  - s2
+- hypothesis: Each $f_n$ has the limit $L_n$ at $a$
   used_in:
   - s1
   - s2

@@ -65,7 +65,7 @@ theorem pointwise_limit_not_continuous :
     powerLimit_jumps (claim _ _ (fun n _ => c n) power_tendsto).continuousAt⟩
 
 /-- Two limits in two orders. For `x → 1` from below and then `n → ∞` the result is `1`; for
-`n → ∞` and then `x → 1` it is `0`. -/
+`n → ∞` and then `x → 1` from below it is `0`. -/
 theorem two_orders :
     (∀ n : ℕ, Tendsto (fun x : ℝ => x ^ n) (𝓝[<] 1) (𝓝 1)) ∧
     Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1) ∧

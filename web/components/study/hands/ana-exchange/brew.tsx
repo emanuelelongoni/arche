@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { dec } from "../numbers";
+
 import { share } from "./pace";
 import "./exchange.css";
 
@@ -14,6 +14,7 @@ const cells = Array.from({ length: G * G }, (_, i) => {
   return { r, c, share: b / (a + b) };
 });
 const MOST = 24;
+const HINT = 6;
 
 /** The reader pours. Each way to the corner brings its own number, or none. */
 export default function Brew() {
@@ -25,20 +26,20 @@ export default function Brew() {
   const last = way.slice(-4);
   const same = (f: (p: Jug, q: Jug) => boolean) => last.length === 4 && last.slice(1).every((q, i) => f(last[i], q));
   const said = same((p, q) => q[0] === p[0])
-    ? "You pour only water. If you go on like this, the share goes to 0, and you walk along a row to the right edge."
+    ? "The last three times you doubled only the water. If you go on like this, the share goes to 0, and you walk along a row to the right edge."
     : same((p, q) => q[1] === p[1])
-      ? "You pour only syrup. If you go on like this, the share goes to 1, and you walk down a column."
+      ? "The last three times you doubled only the syrup. If you go on like this, the share goes to 1, and you walk down a column."
       : same((p, q) => q[0] > p[0] && q[1] > p[1])
-        ? `You keep the mixture. If you go on like this, you bring ${a}/${b} to the corner.`
-        : "Which number do you want to bring to the corner? Or can you come to the corner without bringing any number?";
+        ? `The last three times you kept the mixture. If you go on like this, you bring ${a}/${b} to the corner.`
+        : "Which number do you want to bring to the corner? Or can you come to the corner without bringing any number?" + (way.length > HINT ? " Doubling does not lead to every number: only to 0 and 1, to 1/4, 1/7, 1/13 and so on, and to 2/5, 4/7, 8/11 and so on. And if you double one and the other in turn, for ever, you bring none." : "");
   return (
     <>
-      <p>Pour as you like. Always double one of the two, or both.</p>
+      <p>Pour as you like. Always double one of the two, or both. (The dots are your mixtures. The shades between them are only a rough guide.)</p>
       <p className="hands__acts">
         <button type="button" className="drill__link" disabled={full} onClick={() => pour(2, 1)}>Double the syrup</button>
         <button type="button" className="drill__link" disabled={full} onClick={() => pour(1, 2)}>Double the water</button>
         <button type="button" className="drill__link" disabled={full} onClick={() => pour(2, 2)}>Double both</button>
-        <button type="button" className="drill__link" disabled={way.length === 1} onClick={() => set([[1, 3]])}>Empty the jug</button>
+        <button type="button" className="drill__link" disabled={way.length === 1} onClick={() => set([[1, 3]])}>Begin again</button>
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label="The table with its two edges, and your way through it">
@@ -54,8 +55,8 @@ export default function Brew() {
           <p>
             {m} {m === 1 ? "part" : "parts"} of syrup, {n} parts of water.
           </p>
-          <p className="big">The share of syrup is {b < 10000 ? `${a}/${b}` : dec(m / (m + n), 6)}.</p>
-          <p>{full ? "The page stops pouring here, very close to the corner or to an edge. Empty the jug and try another way." : said}</p>
+          <p className="big">The share of syrup is {a}/{b}.</p>
+          <p>{full ? "The page stops pouring here, but one could go on for ever. Begin again and try another way." : said}</p>
         </div>
       </div>
     </>

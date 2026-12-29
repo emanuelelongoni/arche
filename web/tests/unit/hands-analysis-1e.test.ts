@@ -80,8 +80,8 @@ test("how long one must wait at each place, and whether one number serves for al
       const last = r.name.startsWith("x") ? 99 : 100;
       for (let i = 0; i <= last; i++) {
         const [x, N] = [i / 100, r.here(i / 100, eps)];
-        for (let n = N; n < N + 300; n++) assert.ok(r.f(n, x) < eps, `${r.name} ${x} ${eps} ${n}`);
-        if (N > 2) assert.ok(r.f(N - 1, x) >= eps - 1e-9, `${r.name} ${x} ${eps} ${N}`);
+        for (let n = N; n < N + 300; n++) assert.ok(r.f(n, x) < eps && r.low(n, x, eps), `${r.name} ${x} ${eps} ${n}`);
+        if (N > 2) assert.ok(r.f(N - 1, x) >= eps - 1e-9 && !r.low(N - 1, x, eps), `${r.name} ${x} ${eps} ${N}`);
         if (r.all) assert.ok(N <= r.all(eps));
       }
       if (r.all) for (let i = 0; i <= 1000; i++) assert.ok(r.f(r.all(eps), i / 1000) < eps);
@@ -93,4 +93,11 @@ test("how long one must wait at each place, and whether one number serves for al
       }
     }
   assert.deepEqual(share(1024, 3072), [1, 4]);
+});
+
+test("the upper border of the strip does not count", () => {
+  const [tents, sunk] = ROWS;
+  // The value is exactly 0.1 there, though the calculation with fractions gives a little less.
+  assert.ok(!tents.low(38, 0.05, 0.1) && tents.low(39, 0.05, 0.1));
+  assert.ok(!sunk.low(8, 0.2, 0.1) && sunk.low(9, 0.2, 0.1));
 });

@@ -824,3 +824,126 @@ def test_a_certificate_that_is_enough_spares_the_review(desk, github):
     both, records = ["atom:grp.a.p", "atom:grp.b.p"], ([], {"atom:grp.a.p", "atom:grp.b.p"}, [])
     assert w.to_review(w.Library(), [], records, both)["units"] == both
     assert w.to_review(w.Library(enough=["lean/Arche/Lessons/Sol/"]), [], records, both)["units"] == ["atom:grp.b.p"]
+
+
+def test_desk_plan_reserves_276_distinct_titles_and_their_drills():
+    plan = json.loads((Path(__file__).parents[1] / w.NOTES / "plan.json").read_text())
+    titles = plan["lanes"]["desk-276"]
+    assert len(set(titles)) == len(titles) == 276
+    assert {k: sum(u.startswith(k + ":") for u in titles) for k in astra.KINDS if any(
+        u.startswith(k + ":") for u in titles)} == {
+            "atlas": 1, "arc": 2, "subject": 1, "treatise": 2, "inquiry": 60, "reading": 173, "page": 37}
+    for lane, others in plan["lanes"].items():
+        if lane != "desk-276":
+            assert set(w.with_drills(others)).isdisjoint(w.with_drills(titles))
+    assert len(plan["inquiry_sources"]) == 34
+    assert all(k.startswith("inquiry:") and k in titles for k in plan["inquiry_sources"])
+
+
+def test_desk_lane_keeps_a_previous_course_reply_and_skips_proof_work(desk, github):
+    plan = {"first": ["reading:dev.a"], "asked": [], "lanes": {"courses": [], "desk-276": ["reading:dev.a"]}}
+    done = dict(kind="review", state="done", name="ReadPast1", units=["reading:dev.a"], lane="courses",
+                at=w.now().isoformat(), comment=8, turn=w.ASTRA)
+    lib, records = w.Library(), ([], set(), [])
+    assert w.choose("review", [done], lib, plan, records, "courses")["name"] == "ReadPast1"
+    assert w.choose("review", [done], lib, plan, records, "desk-276") is None
+    assert w.choose("review", [], lib, plan, records) is None
+    first = w.choose("review", [], lib, plan, records, "desk-276")
+    assert first["kind"] == "review" and first["units"] == ["reading:dev.a", "drills:dev.a"]
+    first.update(comment=9, at=w.now().isoformat(), state="working")
+    assert w.choose("review", [first], lib, plan, records, "desk-276") is None
+
+
+def test_desk_split_inquiry_records_both_sources_and_rechecks_after_answer(desk, github, tmp_path, capsys):
+    unit, assignment, chapter = "inquiry:one", "library/inquiries/one.yaml", "library/inquiries/one/text.md"
+    plan = {"skip": [], "asked": [], "lanes": {"desk-276": [unit]}, "inquiry_sources": {unit: [30, 20]}}
+    (desk / w.NOTES / "plan.json").write_text(json.dumps(plan))
+    git(desk, "commit", "-qam", "reserve")
+    git(desk, "push", "-q", "origin", "main")
+    for branch, path in (("assignment", assignment), ("chapter", chapter)):
+        git(desk, "checkout", "-qb", "claude/" + branch, "main")
+        (desk / path).parent.mkdir(parents=True, exist_ok=True)
+        (desk / path).write_text("A " + branch + ".\n")
+        git(desk, "add", path)
+        git(desk, "commit", "-qm", branch)
+        git(desk, "push", "-q", "origin", "HEAD")
+    git(desk, "checkout", "-q", "main")
+    github["pulls"] = [pull(20, "claude/assignment"), pull(30, "claude/chapter")]
+    capsys.readouterr()
+    w.main(["next", "--lane", "desk-276"])
+    out = capsys.readouterr().out
+    claim, = w.board()
+    assert claim["place"] == 30
+    assert claim["assignment_sha"] == git(desk, "rev-parse", "claude/assignment")
+    assert claim["shas"][unit] == git(desk, "rev-parse", "claude/chapter")
+    assert all(x in out for x in (assignment, chapter, claim["assignment_sha"], claim["shas"][unit]))
+    with pytest.raises(SystemExit, match="still holds"):
+        w.main(["next", "--lane", "desk-276"])
+    git(desk, "checkout", "-qb", "check", "claude/chapter")
+    git(desk, "checkout", "claude/assignment", "--", assignment)
+    git(desk, "commit", "-qm", "both")
+    target = astra.Tree("check").fingerprint(unit)
+    report = tmp_path / "report"
+    name = claim["name"]
+    report.write_text(f"## {astra.NAME} review of {name}\nBoth parts.\n")
+    w.main(["post", name, "--report", str(report)])
+    record, = astra.records()[0]
+    assert record["text"] == target
+    assert record["assignment_sha"] == claim["assignment_sha"]
+    assert record["text"] != astra.Tree("claude/chapter").fingerprint(unit)
+    reply = tmp_path / "reply"
+    reply.write_text("## Opus 5.6 answer\n")
+    with pytest.raises(SystemExit, match="no assignment"):
+        w.main(["answer", name, "--report", str(reply), "--assignment-sha", claim["shas"][unit]])
+    w.main(["answer", name, "--report", str(reply), "--sha", claim["shas"][unit],
+            "--assignment-sha", claim["assignment_sha"]])
+    w.main(["next", "--lane", "desk-276"])
+    assert w.board()[-1]["round"] == 2 and w.board()[-1]["assignment_sha"] == claim["assignment_sha"]
+    w.main(["renew", name])
+    w.main(["post", name, "--settled", "--report", str(report)])
+    w.main(["next", "--lane", "desk-276"])
+    assert len(w.board()) == 2
+
+
+def test_desk_lane_never_falls_through_to_another_reader_after_a_wait(desk, github):
+    plan = {"first": [], "asked": [], "lanes": {"desk-276": ["reading:dev.a"]}}
+    answer = dict(kind="review", state="done", name="ReadPast1", units=["reading:dev.a"], lane="desk-276",
+                  at=(w.now() - datetime.timedelta(hours=4)).isoformat(), comment=8, turn=w.ASTRA)
+    lib, records = w.Library(), ([], set(), [])
+    assert w.choose("review", [answer], lib, plan, records) is None
+    assert w.choose("review", [answer], lib, plan, records, "desk-276")["after"] == 8
+    assert w.choose("review", [], lib, plan | {"lanes": {"desk-276": []}}, records, "desk-276") is None
+
+
+def test_a_desk_claim_cannot_be_renewed_or_posted_after_expiry(desk, github, tmp_path, monkeypatch):
+    plan = {"skip": [], "asked": [], "lanes": {"desk-276": ["reading:dev.a"]}}
+    monkeypatch.setattr(w, "plan", lambda: plan)
+    monkeypatch.setattr(w, "note_same", lambda *args: pytest.fail("unrelated equivalence updates"))
+    w.main(["next", "--lane", "desk-276"])
+    claim, = w.board()
+    name = claim["name"]
+    base = w.now()
+    monkeypatch.setattr(w, "now", lambda: base + datetime.timedelta(hours=2))
+    w.main(["renew", name])
+    renewed, = w.board()
+    assert renewed["comment"] == claim["comment"] and renewed["at"] != claim["at"]
+    assert json.loads(w.desk(name).read_text())["at"] == renewed["at"]
+    monkeypatch.setattr(w, "now", lambda: base + datetime.timedelta(hours=6))
+    with pytest.raises(SystemExit, match="live review"):
+        w.main(["renew", name])
+    with pytest.raises(SystemExit, match="expired"):
+        w.main(["post", name, "--report", str(tmp_path / "not-read")])
+    assert not astra.records()[0]
+
+
+def test_an_incomplete_inquiry_is_not_offered_even_if_one_part_is_in_the_queue(desk, github):
+    unit = "inquiry:orphan"
+    path = desk / "library/inquiries/orphan/text.md"
+    path.parent.mkdir(parents=True)
+    path.write_text("A chapter.\n")
+    git(desk, "add", "-A")
+    git(desk, "commit", "-qm", "chapter only")
+    git(desk, "push", "-q", "origin", "main", f"main:{astra.AHEAD.removeprefix('origin/')}")
+    library = w.Library()
+    assert w.to_review(library, [], ([], set(), []), [unit])["units"] == [unit]
+    assert w.to_review(library, [], ([], set(), []), [unit], inquiry_sources={unit: [30, 20]}) is None

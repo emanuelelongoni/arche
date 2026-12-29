@@ -7,7 +7,9 @@ test("the saved journey follows a reader to Home and What next on a second devic
   const b = await device(browser);
   const who = "journey" + Date.now();
   await signIn(a, who);
-  await a.goto("/way#subjects");
+  await a.getByRole("link", { name: "Your journey", exact: true }).click();
+  await a.getByRole("link", { name: "Subjects", exact: true }).click();
+  await expect(a).toHaveURL(/\/way#subjects$/);
   for (const id of ["analysis", "rings", "groups"]) await a.locator('[data-pick="subject-' + id + '"]').click();
   await a.locator("[data-together]").click();
   await a.locator('[data-order="one"]').click();
@@ -15,9 +17,10 @@ test("the saved journey follows a reader to Home and What next on a second devic
   await a.locator(".next [data-know]").first().click();
   const next = await a.locator(".next h2 a").first().innerText();
   await settled(a);
-  await signIn(b, who);
   await b.setViewportSize({ width: 390, height: 844 });
-  await b.goto("/");
+  await signIn(b, who);
+  await b.getByRole("link", { name: "Archē, to the front page" }).click();
+  await expect(b).toHaveURL("/");
   await expect(b.locator("#main h1")).toHaveText("Go on", { timeout: 20000 });
   await expect(b.locator(".next h2 a")).toHaveText(next);
   await b.getByRole("link", { name: "Your 3 journeys" }).click();

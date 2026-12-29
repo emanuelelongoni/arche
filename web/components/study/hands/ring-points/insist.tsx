@@ -51,11 +51,11 @@ export default function Insist() {
                 : k === 1
                   ? `${s} kills every hour.`
                   : `${Array(k).fill(s).join(" · ")} is 0 on the clock, so this denominator kills every hour.`
-              : `${Array(k).fill(s).join(" · ")} · ${left} is 0 on the clock. So ${left} becomes zero, with all its multiples.`}
+              : `${Array(k).fill(s).join(" · ")} · ${left} is 0 on the clock. So ${left} becomes zero, with all its multiples. Nothing else does, for on the clock with ${left} hours ${s} has an inverse already.`}
         </p>
         <p>
-          {gone.length ? `${s} is zero at ${and(gone)}, and ${gone.length > 1 ? "these places go" : "this place goes"}. ` : ""}
-          {stay.length ? `${gone.length ? "What stays is" : "All places stay:"} ${and(stay)}.` : "No place stays."}
+          Look at the prime divisors of {n}. {gone.length ? `${s} is a multiple of ${and(gone)}, so ${gone.length > 1 ? "these primes go" : "this prime goes"}. ` : ""}
+          {stay.length ? `${gone.length ? "What stays is" : "All stay:"} ${and(stay)}, with the full power that divides ${n}. A map to a field is still possible if one of the primes that stay is 0 in the field.` : "None stays, and no map to a field is possible any more."}
         </p>
       </div>
     </>

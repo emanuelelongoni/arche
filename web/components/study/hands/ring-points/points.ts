@@ -13,7 +13,8 @@ export function alike(x: number, n: number) {
 /** The value of a polynomial with integer coefficients, the constant one first, at x + iy. */
 export const complexValue = (c: number[], x: number, y: number) => c.reduceRight<[number, number]>(([u, v], k) => [u * x - v * y + k, u * y + v * x], [0, 0]);
 
-/** ℤ/n with an inverse for s: how many hours are left, the least number of factors s that kill their multiples, and one s-th. */
+/** ℤ/n with an inverse for s: how many hours are left, the least number of factors s that kill their multiples, and one s-th.
+ * Dividing by a common factor with s loses no divisor of n that is coprime to s, so the largest one is left in the end. */
 export function insist(n: number, s: number) {
   let left = n;
   for (let g = gcd(left, s); left > 1 && g > 1; g = gcd(left, s)) left /= g;

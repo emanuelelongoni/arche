@@ -298,7 +298,7 @@ theorem withSixth_of (b : ℤ) (n : ℕ) : WithSixth (b / 6 ^ n) := by
   simp [div_eq_mul_inv]
 
 /-- `dev.ring.points.fractions.in-a-denominator/numbers-made-with-a-sixth`. The numbers `1/4`, `5/9` and `7/12` can be
-written in this way, and `1/10` cannot, because a prime factor of the denominator in lowest terms is `2` or `3`. -/
+written in this way, and `1/10` cannot, because every prime factor of the denominator in lowest terms is `2` or `3`. -/
 theorem numbers_made_with_a_sixth :
     (WithSixth (1 / 4) ∧ WithSixth (5 / 9) ∧ ¬ WithSixth (1 / 10) ∧ WithSixth (7 / 12)) ∧
     -- the explanation

@@ -27,7 +27,7 @@ export default function Fraction() {
   return (
     <>
       <p>
-        My fraction is <Scrub value={a} min={-60} max={60} label="The numerator" on={(v) => set({ a: v, b })} /> / <Scrub value={b} min={1} max={60} label="The denominator" on={(v) => set({ a, b: v })} />. Press a prime number:
+        My fraction is <Scrub value={a} min={-60} max={60} label="The numerator" on={(v) => set({ a: v, b })} /> / <Scrub value={b} min={1} max={60} label="The denominator" on={(v) => set({ a, b: v })} />. I write it in lowest terms, x/y. The fractions with powers of y as denominators form a ring. For a prime number p that does not divide y it has exactly one map to ℤ/p, and this gives the value at p. Press a prime number:
       </p>
       <Choose names={GIVEN.map((q) => `${minus(q.a)}/${q.b}`)} at={GIVEN.findIndex((q) => q.a === a && q.b === b)} on={(i) => set(GIVEN[i])} label="A fraction to begin with" />
       <div className="places" style={{ "--n": 6, "--few": 3 } as React.CSSProperties}>

@@ -7,8 +7,9 @@ import Mathlib.Tactic
 
 Certificates for `ring.points.fractions-universal.proof` and `ring.points.false-cross.witness`.
 The ring `S⁻¹R` is Mathlib's `Localization S`, the ring of classes `Localization.mk a s` of pairs.
-Only the equality of two classes and the formulas for sums and products are taken from Mathlib;
-its universal property (`IsLocalization.lift`) is not used. The inverse of a unit `u` is written
+The equality of two classes, the formulas for sums and products, how a map is defined on classes and
+general facts on units and injective homomorphisms are taken from Mathlib; the universal property
+(`IsLocalization.lift`) is not used. The inverse of a unit `u` is written
 `Ring.inverse u`.
 -/
 

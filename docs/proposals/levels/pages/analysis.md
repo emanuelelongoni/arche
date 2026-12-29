@@ -1687,7 +1687,7 @@ A sum over the edge, with its direction, counts something inside. On a line this
 
 *What belongs here.* A reading belongs if it calculates something about a region from its border, or a border from its region, with arrows in the plane and in space. Forms on manifolds and what they detect stand in *What can integrals of differential forms detect?* Functions of a complex number stand in the inquiry on residues.
 
-1. **When does the work depend on the way?** 2 atoms.
+1. **When does the work depend on the way?** **Exists:** `dev.ana.flux.work.wind-owes-nothing`. 2 atoms.
    - *Answer:* For a continuous field on an open region in one piece it does not if the arrows are the slope of a hill, and only then. Then every closed walk brings the work 0, and one can build the hill by walking. To look at each small piece is not enough: round a hole the pieces can all be right and the whole wrong.
    - *Opening:* Cycle round a lake and come back to your door. The road has gone up exactly as much as it has gone down. The wind owes you no such balance: with bad luck you have it in your face all the way round. What is the difference between the slope and the wind?
    - *Afterwards the reader can* calculate the work of a field along a path
@@ -1698,7 +1698,7 @@ A sum over the edge, with its direction, counts something inside. On a line this
    - *Leads to* [What does a walk round a field know about its inside?](#flux): How much is missing on a closed way.
    - *Leads to* [What can integrals of differential forms detect?](topology.md#cohomology): What the holes of a region do to this question.
    - *For the writer:* Begin the definition of the integral along a path here. It is in no other reading.
-2. **What does a walk round a field know about its inside?** 1 atoms.
+2. **What does a walk round a field know about its inside?** **Exists:** `dev.ana.flux.region.wheel-that-knows`. 2 atoms.
    - *Answer:* Its area, for one thing. Walk once round a border that does not cross itself, with the inside on your left. If a field is smooth on the border and in all of the inside, the work is the sum of all the small circulations inside, because along every inner line two neighbours cancel. For a field whose curl is 1 everywhere this sum is the area. A planimeter uses this and measures an area by running along its border.
    - *Opening:* There is an instrument with two arms and a small wheel. You lead a pin once round a lake on a map, and the wheel shows the area of the lake. The pin has never been inside. How does the wheel know?
    - *Afterwards the reader can* calculate an area from its border, with a field of curl 1 such as (0, x)
@@ -1707,10 +1707,8 @@ A sum over the edge, with its direction, counts something inside. On a line this
    - *Needs* [When does the work depend on the way?](#flux): Work along a path.
    - *Leads to* [Why does the Earth pull as if it were a point?](#flux): The same one dimension higher.
    - *Leads to* [What can integrals of differential forms detect?](topology.md#cohomology): One theorem for all dimensions.
-   - *Missing, statement:* Green's theorem for a region bounded by one simple closed curve of finitely many smooth pieces, run through with the inside on the left, and a field that is smooth near the region. The library proves it for a disc. The page needs rectangles, and the planimeter needs the border of a lake.
-   - *Missing, example:* The polar planimeter measures the area of a region if its pole lies outside, the whole border is within reach and its two arms are never in one line. The opening promises it, and the page has to prove it. The travel of the wheel counts with its sign and a fixed factor.
    - *For the writer:* The reader can build a crude planimeter, the hatchet planimeter of Prytz, from a bent wire. It measures only approximately, so say how well. The field of the hole in the reading before has curl 0 wherever it is defined and still work round the circle, so the condition on the inside must be said with the theorem.
-3. **Why does the Earth pull as if it were a point?** 2 atoms.
+3. **Why does the Earth pull as if it were a point?** **Exists:** `dev.ana.flux.shell.far-stones`. 2 atoms.
    - *Answer:* Because the pull that passes through a sphere depends only on the mass inside, and because all directions are alike, if the Earth is made of even shells round one centre. At each distance from the centre only the mass that is nearer to it counts, as if it sat at the centre. Outside that is the whole mass. In the empty inside of an even hollow ball there is no pull at all, and in a mine only the ball below counts.
    - *Opening:* An apple that comes loose high up in a tall tree falls about 4.9 metres in the first second, if the air hardly matters. The nearest stone of the Earth is some ten metres away from it, and the farthest nearly thirteen thousand kilometres. Newton calculated with the distance to the centre alone, about 6371 kilometres. By what right?
    - *Afterwards the reader can* find a field that looks the same from all sides by counting its flux
@@ -1721,7 +1719,7 @@ A sum over the edge, with its direction, counts something inside. On a line this
    - *Leads to* [What does the boundary know about the inside?](#heat-wave): A function without sources, a harmonic one, on a bounded region and continuous up to the edge is decided by its values on the edge.
    - *Leads to* [Why do planets move on ellipses?](physics.md#conserved): There the Sun is a point.
    - *For the writer:* Assumed are the law div g = -4πGρ and the symmetry. Counting alone does not find the field: a constant field can be added, and the symmetry excludes it. The atom has sources that push outwards, so gravity is -G times its field. On the way down the pull grows where the density is less than two thirds of the mean density of all that lies deeper. That the Earth is denser inside is not enough. For the real Earth cite a measured profile of its density. Newton's own theorem is in the *Principia*, book I, propositions 70 and 71. Read them before quoting. Problems x.ana.forms.point-charge and x.phys.force.tunnel.
-4. **How do four laws about edges give a wave?** 1 atoms.
+4. **How do four laws about edges give a wave?** **Exists:** `dev.ana.flux.light.two-numbers`. 3 atoms.
    - *Answer:* Each of Maxwell's laws says what a surface or a loop counts. In a region without charges and without currents the curl of each of the two fields gives the rate of change of the other, and each component obeys the equation of a wave. The speed in it is fixed by two numbers that are measured on a table with charges and currents, and it is the speed of light.
    - *Opening:* In 1862 one could measure the force between charges and the force between wires with a current. Two numbers, found with things that do not shine. Maxwell calculated a speed from them, and it was the speed of light. How can two numbers from a table know anything about light?
    - *Afterwards the reader can* read each of the four laws as a statement about an edge
@@ -1731,8 +1729,6 @@ A sum over the edge, with its direction, counts something inside. On a line this
    - *Needs* [What does a walk round a field know about its inside?](#flux): The work round a loop.
    - *Leads to* [Why do velocities not add?](physics.md#relativity): These equations have one speed in them, and no observer to whom it belongs.
    - *Leads to* [What does parallel transport measure?](physics.md#gauge): The same field as a curvature.
-   - *Missing, statement:* Where the density of charge and the density of current are both 0, each component of a twice continuously differentiable solution of Maxwell's equations satisfies the wave equation with the speed c, where c² = 1/(ε₀μ₀). The library holds Maxwell's equations as forms with all constants 1, without the wave.
-   - *Missing, statement:* For smooth fields the four differential laws are equivalent to four integral laws, for closed surfaces that bound a space and for fixed surfaces with a direction and the loops around them, with the direction that belongs to it. The page reads the laws as statements about edges, and the library has only the differential form.
    - *For the writer:* The laws themselves are measured and not proved. Without charges but with a current the fields need not be a wave, so name both conditions. If a loop moves, as a growing circle in a constant magnetic field, the law for it needs a further term. So keep the surfaces fixed. The date and the numbers are from memory and must be read in Maxwell's *On Physical Lines of Force* before the page is written.
 
 <a id="heat-wave"></a>

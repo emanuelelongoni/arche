@@ -1,0 +1,30 @@
+id: ana.flux.eg-planimeter
+kind: example
+cluster: ana-flux
+status: draft
+title: The polar planimeter
+gist: A wheel on an arm turns by an amount that is proportional to the area round which the end of the arm is led.
+body: |
+  *The instrument.* An arm of the length $a$ turns around a fixed pole $O=0$. At its end, the elbow $E$, a second arm of the length $b$ is hinged, and at the end of that is a pin $p$. On the second arm, at the point $E+mu$, a wheel is mounted, where $u$ is the unit vector from $E$ to $p$. The axis of the wheel is parallel to the arm. So it does not turn if it is moved in the direction $u$, and if it is moved in the direction $n$, which is $u$ turned by a right angle to the left, it rolls. Its *roll* is the way that it travels in the direction $n$, with its sign.
+
+  *The claim.* Let the pin be led once along a closed curve $\gamma$ as in [[ana.flux.region]] (b), with the region $D$ on its left. Suppose that $|a-b|<|p|<a+b$ for each point $p$ of the curve, and that the pole $O$ does not lie in $D$. The elbow starts on one side of the line $Op$ and stays there. Then
+  $$\text{area of }D=b\cdot\text{roll}.$$
+
+  *The calculation.* For vectors of the plane let $v\times w=v_1w_2-v_2w_1$. Let $\psi$ and $\varphi$ be the angles of the two arms, so that $E=a(\cos\psi,\sin\psi)$, $u=(\cos\varphi,\sin\varphi)$ and $p=E+bu$. Because the three lengths $a$, $b$, $|p|$ are the sides of a triangle that is nowhere flat, $E$ and the angles are, along the curve, continuous and smooth on each piece. We have $u'=\varphi'n$, $n'=-\varphi'u$ and $u\times v=\langle n,v\rangle$, $v\times n=\langle v,u\rangle$. So
+  $$p\times p'=E\times E'+b\varphi'\langle E,u\rangle+b\langle n,E'\rangle+b^2\varphi'=a^2\psi'+2b\langle n,E'\rangle-b\langle E,n\rangle'+b^2\varphi',$$
+  because $\langle E,n\rangle'=\langle E',n\rangle-\varphi'\langle E,u\rangle$. The wheel travels at the speed $\langle E'+m\varphi'n,n\rangle=\langle E',n\rangle+m\varphi'$ in the direction $n$.
+
+  Since $O$ does not lie in $D$ and not on the curve, the curve has the winding number $0$ around $O$. So the angle of $p$ comes back to its first value. The angles $\psi$ and $\varphi$ differ from it by the angles of the triangle, up to a sign and multiples of $\pi$ that stay the same. So they come back too, $\int\psi'=\int\varphi'=0$, and so does $E$. By [[ana.flux.region]]
+  $$\text{area of }D=\frac12\int_\gamma p\times p'=b\int\langle n,E'\rangle=b\cdot\text{roll}.$$
+
+  *If the pole lies inside.* Then the angle of $p$ grows by $2\pi$, and so do $\psi$ and $\varphi$. The same formula gives
+  $$\text{area of }D=b\cdot\text{roll}+\pi(a^2+b^2-2bm).$$
+  The last term is the same for all regions around the pole.
+source:
+  path: docs/proposals/levels/designs/flux.yaml
+  original: true
+references: []
+requires:
+- atom: ana.flux.region
+  capability: apply
+  reason: The area is an integral along the border.

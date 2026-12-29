@@ -139,11 +139,13 @@ Take [Cantor's set $C$](/read/dev.ana.length.dust.half-a-stick): remove from $[0
 
 And yet $e$ is not a limit of continuous functions. For forget the interval and look at $C$ alone. As a closed set it is a complete space of its own. If continuous functions converged to $e$ on $[0, 1]$, they would do so on $C$, and by the theorem $e$ would be continuous at some point *of the space $C$*. But close to every point of $C$ there are ends of gaps in $C$, and also points of $C$ that are no ends. On $C$ the function $e$ is as bad as $D$ is on the line.
 
-The theorem can be used for every closed subset. That is worth remembering: *when you have found what is good at most points, go to the bad points and begin again*.
+The theorem can be used for every closed subset. That is worth remembering: *when you have found what is good at most points, go to the bad points and begin again*. In this way one can even find out that [a function is a polynomial](/read/dev.top.most.vanishing-derivative.name-a-point).
 
 :::recall guess
 This was your guess.
 :::
+
+Two jumps are easy, and a jump at every fraction is possible, with smaller and smaller ramps. A jump at every point is not. If you guessed that the fractions are already too many, look at the staircase again and say which line of the theorem it obeys.
 
 :::write whole-proof proof | The theorem, with nothing in front of you
 Let $X$ be a complete metric space, not empty, and let continuous functions $f_n : X \to \mathbb R$ converge to $f(x)$ at each $x$. Prove that $f$ is continuous at some point of $X$. Say where Baire's theorem is used, and in which form.

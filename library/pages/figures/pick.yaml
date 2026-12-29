@@ -1,0 +1,43 @@
+# Three proofs of Pick's formula (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Three proofs of Pick's formula, drawn as three stems. The left one cuts the polygon into empty triangles and counts them by angles. The
+  middle one doubles a triangle to a tile and counts the lattice points in it. The right one counts lattice points in enlarged copies. The
+  left and the middle one stand on whole steps along two vectors.
+caption: 'The left proof counts triangles, the middle one counts points in a tile, and the right one counts points in larger and larger copies.'
+height: {wide: 600, narrow: 760}
+ground: {wide: 450, narrow: 596}
+rooms:
+  goal:
+    text: '**Pick**<br>$I + \frac B2 - 1$ is the area'
+    wide: [50, 58, 40, 88]
+    narrow: [50, 56, 78, 88]
+    tone: goal
+  angles:
+    text: '**Count the triangles**<br>$2I + B - 2$ by angles'
+    wide: [17, 246, 31, 96]
+    narrow: [18, 260, 33, 150]
+  tile:
+    text: '**One large tile**<br>twice a triangle'
+    wide: [50, 246, 27, 96]
+    narrow: [50, 260, 27, 150]
+  large:
+    text: '**Enlarge it**<br>$\alpha t^2 + \beta t + 1$ points'
+    wide: [83, 246, 31, 96]
+    narrow: [83, 260, 32, 150]
+  steps:
+    text: '**Whole steps**<br>determinant and lattice points<br>of a parallelogram'
+    wide: [33, 526, 44, 106]
+    narrow: [31, 678, 56, 140]
+    tone: ground
+  polynomial:
+    text: '**A polynomial**<br>also at $t = -1$'
+    wide: [82, 526, 32, 106]
+    narrow: [81, 678, 36, 140]
+    tone: ground
+struts:
+  - [angles, goal, 13, -30]
+  - [tile, goal, 13, 0]
+  - [large, goal, 13, 30]
+  - [steps, angles, 12, 0]
+  - [steps, tile, 12, 0]
+  - [polynomial, large, 12, 0]

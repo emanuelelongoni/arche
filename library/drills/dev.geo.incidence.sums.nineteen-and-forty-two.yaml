@@ -1,0 +1,104 @@
+owner: dev.geo.incidence.sums.nineteen-and-forty-two
+piles:
+- name: lines
+  title: From pairs to lines
+  show: 3
+  note: '*What do you fix, and what runs?* Fix $a$ and $b$, and let $c$ run through the set. Then eliminate $c$.'
+  items:
+  - id: dev.geo.incidence.sums.nineteen-and-forty-two/count-small
+    marks: {purpose: count-sums, capability: apply, about: [geo.incidence.sums-products], needs: [], world: three numbers, load: 1}
+    form: numbers
+    question: Let $A = \{1, 2, 4\}$. Equal numbers may be taken twice.
+    rows:
+    - the number of different sums
+    - the number of different products
+    answer:
+    - 6
+    - 5
+    explanation: The sums are $2, 3, 4, 5, 6, 8$, and the products are $1, 2, 4, 8, 16$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.sums.nineteen-and-forty-two/read-the-pair
+    marks: {purpose: numbers-into-lines, capability: apply, about: [geo.incidence.sums-products.proof], needs: [], world: a set of numbers, load: 1}
+    form: choice
+    question: The line $y = 6x - 12$ belongs to a pair $a, b$ of the proof. Which one?
+    options:
+    - $a = 6$, $b = 2$
+    - $a = 6$, $b = 12$
+    - $a = 2$, $b = 6$
+    - $a = 6$, $b = -12$
+    notes:
+    - ''
+    - Where does the line cross the first axis?
+    - Which of the two is the slope?
+    - Write the line as $y = a(x - b)$.
+    answer: 0
+    explanation: $6x - 12 = 6(x - 2)$. For $c$ in the set the line contains the point $(2 + c, 6c)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.sums.nineteen-and-forty-two/other-operations
+    marks: {purpose: numbers-into-lines, capability: apply, about: [geo.incidence.sums-products.proof], needs: [], world: differences and quotients, load: 2,
+      belief: The method needs the sum and the product.}
+    form: choice
+    question: You want to show that a set of positive numbers cannot have both few *differences* $c - b$ and few *products*. Which lines do you take, for
+      $a, b$ in the set?
+    options:
+    - $y = a(x + b)$
+    - $y = a(x - b)$
+    - $y = x + ab$
+    - $y = \frac{x + b}{a}$
+    notes:
+    - ''
+    - Put $x = c - b$. What is $c$?
+    - Put $x = c - b$ and $y = ac$, and eliminate $c$.
+    - This would fit differences and quotients $\frac ca$.
+    answer: 0
+    explanation: With $x = c - b$ and $y = ac$ one has $c = x + b$, so $y = a(x + b)$. Different pairs give different lines, and the rest of the proof stays
+      as it is.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.sums.nineteen-and-forty-two/zero-in-the-set
+    marks: {purpose: numbers-into-lines, capability: explain, about: [geo.incidence.sums-products.proof], needs: [], world: a set with zero, load: 2}
+    form: choice
+    question: $A$ has ten numbers, and one of them is $0$. How many different lines $y = a(x - b)$ with $a, b \in A$ and $a \ne 0$ are there?
+    options:
+    - $90$
+    - $100$
+    - $81$
+    - $45$
+    notes:
+    - ''
+    - Is $a = 0$ allowed?
+    - Is $b = 0$ allowed?
+    - Is the line of $a, b$ the same as the line of $b, a$?
+    answer: 0
+    explanation: There are nine choices for $a$ and ten for $b$. For $a = 0$ one would get the same line $y = 0$ for each $b$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.sums.nineteen-and-forty-two/does-it-carry-over
+    marks: {purpose: which-rule-is-used, capability: recognise, about: [geo.incidence.sums-products], needs: [], world: other sets of numbers, load: 2,
+      belief: A theorem on real numbers holds for remainders if only sums and products occur in it.}
+    form: choice
+    many: true
+    question: For which sets does the theorem of the reading say something directly?
+    options:
+    - a set of whole numbers
+    - a set of numbers $a + b\sqrt2$ with whole $a$ and $b$
+    - a set of remainders modulo a prime
+    - the set of all real numbers between $0$ and $1$
+    notes:
+    - ''
+    - ''
+    - Can one draw the lines?
+    - How many numbers has this set?
+    answer:
+    - 0
+    - 1
+    explanation: The numbers must be real, and there must be finitely many of them. Modulo a large prime the statement is false for the set of all remainders.
+    lean:
+      status: open
+      scope: To be written.

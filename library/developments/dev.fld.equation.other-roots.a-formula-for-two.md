@@ -148,6 +148,22 @@ The polynomial $x^4+1$ has the discriminant $256=16^2$. Its roots are the four p
 
 [^ask]: [What does an expression in the roots tell about the group?](/read/dev.fld.equation.resolvent.three-out-of-four)
 
+## An equation of your own
+
+Take the equation $x^4+px^2+qx+r$ that you chose [when we added powers of the roots][^own], or choose one now. Its discriminant is a symmetric expression in the roots too, so it can be written with the coefficients:
+
+$$D=16p^4r-4p^3q^2-128p^2r^2+144pq^2r-27q^4+256r^3 .$$
+
+[^own]: [What can one know about the roots of an equation without finding them?](/read/dev.fld.equation.symmetric.whole-sums) If you come from there in the same browser, your equation is still here.
+
+:::pause
+Do you expect a square? Change the coefficients until $D$ is one. What do you then know about the symmetries, and what do you not know?
++++
+Squares are rare. For $p$, $q$ and $r$ from $-12$ to $12$ there are $13572$ irreducible polynomials of this kind, and only $88$ of them have a square discriminant. (A computer counted them.) $x^4+8x+12$ and $x^4+1$ are two of them. For such an equation all symmetries are even. The first one has $12$ symmetries and the second one has $4$, so the number is still open.
+:::
+
+::live fld-ask/own show=even
+
 :::recall guess
 This was your first idea. Try the discriminant on $x^3-9x+9$. (For $x^3-7x-6$ look for a whole root first.)
 :::

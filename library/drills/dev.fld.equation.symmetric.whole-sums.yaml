@@ -65,7 +65,8 @@ piles:
     - $u$
     answer:
     - -3
-    explanation: '$s_1s_2$ contains $t_1t_2t_3$ three times: once for each letter that is taken from $s_1$.'
+    explanation: '$s_1s_2$ contains $t_1t_2t_3$ three times: once for each letter that is taken from $s_1$. It is tempting to write $u=0$, since $s_1s_2$
+      contains all the six terms. But it contains something more, and this must be taken away.'
     lean:
       status: open
   - id: dev.fld.equation.symmetric.whole-sums/why-ends
@@ -118,7 +119,8 @@ piles:
     answer:
     - 3
     - 4
-    explanation: $s_1=4$, $s_2=6$, $s_3=2$. The first is $\frac{s_2}{s_3}$, and the second $s_1^2-2s_2=16-12$.
+    explanation: '$s_1=4$, $s_2=6$, $s_3=2$. The first is $\frac{s_2}{s_3}$, and the second $s_1^2-2s_2=16-12$. One could look for the three roots first,
+      but none of them is rational. The sums do not need them: $\frac1a+\frac1b+\frac1c=\frac{bc+ac+ab}{abc}$.'
     lean:
       status: open
   - id: dev.fld.equation.symmetric.whole-sums/sums-of-pairs
@@ -162,7 +164,8 @@ piles:
     - degree
     answer:
     - 6
-    explanation: There are $\binom42=6$ products, and the permutations exchange them.
+    explanation: There are $\binom42=6$ products, and the permutations exchange them. It is tempting to answer $4$, the degree of the given equation. But
+      the new polynomial has one root for each value, and four roots have six products of pairs.
     lean:
       status: open
   - id: dev.fld.equation.symmetric.whole-sums/whole-needed

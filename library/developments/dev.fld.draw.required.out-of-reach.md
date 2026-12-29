@@ -105,7 +105,7 @@ A rational root of $X^3-3X-1$ would be [a whole number that divides $1$][^ration
 "With ruler and compass one can divide an angle of $60°$ into three equal parts." This is false, since $\cos20°$ has degree $3$ over the rational numbers.
 :::
 
-*Squaring the circle.* To draw a square with the area of the unit circle one needs the side $\sqrt\pi$, and with it one could draw $\pi$. But $\pi$ satisfies no rational equation at all. This is a theorem of Lindemann, and it is [much deeper][^lindemann] than anything on this page. If one believes it, nothing remains to be done.
+*Squaring the circle.* To draw a square with the area of the unit circle one needs the side $\sqrt\pi$, and with it one could draw $\pi$. But $\pi$ satisfies no rational equation other than $0=0$. Such a number is called *transcendental*. This is a theorem of Lindemann, and it is [much deeper][^lindemann] than anything on this page. If one believes it, nothing remains to be done.
 
 [^lindemann]: [The numbers $e$ and $\pi$](/atom/nt.transc.values)
 

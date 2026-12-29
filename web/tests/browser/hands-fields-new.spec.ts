@@ -123,3 +123,17 @@ test("the group of an equation: a term is subtracted, and other choices redraw t
   await page.getByRole("group", { name: "The group" }).getByRole("button", { name: "even ones" }).click();
   await expect(page.getByRole("button", { name: "even ones" })).toHaveAttribute("aria-pressed", "true");
 });
+
+test("the reader's own equation goes along from one reading to the next", async ({ page }) => {
+  await open(page, "/read/dev.fld.equation.symmetric.whole-sums");
+  for (const [name, key, n] of [["The coefficient q", "ArrowRight", 9], ["The coefficient r", "ArrowRight", 13]] as const) {
+    const at = page.getByRole("slider", { name });
+    await at.focus();
+    for (let i = 0; i < n; i++) await at.press(key);
+  }
+  await expect(page.getByRole("slider", { name: "The coefficient r" })).toHaveAttribute("aria-valuenow", "12");
+  await open(page, "/read/dev.fld.inverse-galois.resolvent.three-colours");
+  await expect(page.getByRole("slider", { name: "The coefficient q" })).toHaveAttribute("aria-valuenow", "8");
+  await page.getByRole("button", { name: "Show", exact: true }).click();
+  await expect(page.getByText("12 symmetries: the even permutations.")).toBeVisible();
+});

@@ -24,7 +24,8 @@ piles:
     answer:
     - 8
     - 3
-    explanation: $[L:M]=|H|=8$, and $[M:K]$ is the index $\frac{24}8=3$.
+    explanation: $[L:M]=|H|=8$, and $[M:K]$ is the index $\frac{24}8=3$. It is tempting to exchange the two numbers, because the group with $8$ elements belongs to
+      $M$. But its elements fix $M$ and move $L$. So they measure the part above $M$.
     lean:
       status: open
   - id: fld.galois.correspondence/cyclic-twelve
@@ -43,7 +44,8 @@ piles:
     - fields
     answer:
     - 6
-    explanation: The group is cyclic of order $12$. It has one subgroup for each of the divisors $1,2,3,4,6,12$.
+    explanation: The group is cyclic of order $12$. It has one subgroup for each of the divisors $1,2,3,4,6,12$. A group with $12$ elements can have several subgroups
+      with the same number of elements, and then there are more fields. In a cyclic group there is only one of each size.
     lean:
       status: open
   - id: fld.galois.correspondence/inclusion
@@ -81,8 +83,8 @@ piles:
       load: 2
       belief: A field belongs to the automorphisms that move its generator.
     form: choice
-    question: Let $L=\mathbb{Q}(\sqrt2,\sqrt3,\sqrt5)$. Its $8$ automorphisms change the signs of the three roots independently. Which signs may an automorphism
-      change that belongs to the group of $\mathbb{Q}(\sqrt6,\sqrt{10})$?
+    question: Let $L=\mathbb{Q}(\sqrt2,\sqrt3,\sqrt5)$. Its $8$ automorphisms change the signs of the three roots independently. Which signs may an automorphism change
+      that belongs to the group of $\mathbb{Q}(\sqrt6,\sqrt{10})$?
     options:
     - None or all three
     - Only the sign of $\sqrt2$, or none
@@ -92,8 +94,8 @@ piles:
     - Then $\sqrt6$ changes its sign.
     - If the signs of $\sqrt2$ and $\sqrt3$ change, $\sqrt6$ stays, but $\sqrt{10}$ does not.
     answer: 0
-    explanation: $\sqrt6$ is fixed if the signs of $\sqrt2$ and $\sqrt3$ change together, and $\sqrt{10}$ if those of $\sqrt2$ and $\sqrt5$ do. So this
-      group has two elements, and the field has the degree $4$.
+    explanation: $\sqrt6$ is fixed if the signs of $\sqrt2$ and $\sqrt3$ change together, and $\sqrt{10}$ if those of $\sqrt2$ and $\sqrt5$ do. So this group has
+      two elements, and the field has the degree $4$.
     lean:
       status: open
 - name: use
@@ -129,8 +131,8 @@ piles:
     - 0
     - 1
     - 3
-    explanation: The group of $\mathbb{Q}(a)$ consists of the identity and the exchange of $b$ and $c$. So $\mathbb{Q}(a)$ consists of exactly those numbers
-      of the large field that this exchange fixes.
+    explanation: The group of $\mathbb{Q}(a)$ consists of the identity and the exchange of $b$ and $c$. So $\mathbb{Q}(a)$ consists of exactly those numbers of the
+      large field that this exchange fixes.
     lean:
       status: open
   - id: fld.galois.correspondence/no-field
@@ -144,8 +146,8 @@ piles:
       load: 3
       belief: For every divisor of the degree there is a field of this degree.
     form: choice
-    question: The group of $L$ over $K$ consists of the $12$ even permutations of four things. For which divisor $d$ of $12$ is there *no* field of degree
-      $d$ over $K$ between $K$ and $L$?
+    question: The group of $L$ over $K$ consists of the $12$ even permutations of four things. For which divisor $d$ of $12$ is there *no* field of degree $d$ over
+      $K$ between $K$ and $L$?
     options:
     - $2$
     - $3$
@@ -177,8 +179,8 @@ piles:
     - A group with two elements has only two subgroups.
     - So between $\mathbb{Q}$ and $\mathbb{Q}(\sqrt[4]2)$ lie only these two fields themselves.
     answer: 2
-    explanation: $\mathbb{Q}(\sqrt2)$ lies strictly between. The extension is not Galois, and the group of two elements fixes $\mathbb{Q}(\sqrt2)$. The
-      theorem holds between $\mathbb{Q}(\sqrt2)$ and $\mathbb{Q}(\sqrt[4]2)$.
+    explanation: $\mathbb{Q}(\sqrt2)$ lies strictly between. The extension is not Galois, and the group of two elements fixes $\mathbb{Q}(\sqrt2)$. The theorem holds
+      between $\mathbb{Q}(\sqrt2)$ and $\mathbb{Q}(\sqrt[4]2)$.
     lean:
       status: open
   - id: fld.galois.correspondence/order-proof

@@ -24,7 +24,8 @@ piles:
     answer:
     - 5
     - 9
-    explanation: All exponents are divisible by $9$ and not by $27$. With $Y=X^9$ one gets $Y^5+tY+t$, whose derivative is $5Y^4+t\neq0$.
+    explanation: All exponents are divisible by $9$ and not by $27$. With $Y=X^9$ one gets $Y^5+tY+t$, whose derivative is $5Y^4+t\neq0$. The derivative is $0$, and
+      it is tempting to take out one factor $3$ and to stop. But the polynomial in $X^3$ still has the derivative $0$. One goes on until the derivative is not $0$.
     lean:
       status: open
   - id: fld.layers.two-layers/two-generators
@@ -38,16 +39,15 @@ piles:
       load: 3
       belief: The visible degree of a field is the largest one of its generators.
     form: numbers
-    question: Let $K=\mathbb{F}_2(s,t)$ and $L=K(b,c)$ with $b^2=s$ and $c^2+c=t$. Find the number of embeddings of $L$ over $K$ into an algebraic closure,
-      and $[L:S]$.
+    question: Let $K=\mathbb{F}_2(s,t)$ and $L=K(b,c)$ with $b^2=s$ and $c^2+c=t$. Find the number of embeddings of $L$ over $K$ into an algebraic closure, and $[L:S]$.
     rows:
     - embeddings
     - $[L:S]$
     answer:
     - 2
     - 2
-    explanation: The derivative of $X^2+X+t$ is $1$, so $c$ is separable and has two places. $b$ has one place. The degree is $4$, since $b$ is not separable
-      and so does not lie in $K(c)$.
+    explanation: The derivative of $X^2+X+t$ is $1$, so $c$ is separable and has two places. $b$ has one place. The degree is $4$, since $b$ is not separable and
+      so does not lie in $K(c)$.
     lean:
       status: open
   - id: fld.layers.two-layers/which-separable
@@ -78,8 +78,8 @@ piles:
     answer:
     - 0
     - 2
-    explanation: $S=K(a^2)$ has the basis $1,a^2,a^4$. The odd powers of $a$ do not lie in it. The sum of a separable element and one that is not separable
-      is never separable, because $S$ is a field.
+    explanation: $S=K(a^2)$ has the basis $1,a^2,a^4$. The odd powers of $a$ do not lie in it. The sum of a separable element and one that is not separable is never
+      separable, because $S$ is a field.
     lean:
       status: open
 - name: use
@@ -117,8 +117,7 @@ piles:
     - 0
     - 2
     - 4
-    explanation: If $p$ does not divide the degree, the hidden degree is $1$. For $p=2$ and $p=5$ the polynomial $X^{10}-t$ gives extensions that are not
-      separable.
+    explanation: If $p$ does not divide the degree, the hidden degree is $1$. For $p=2$ and $p=5$ the polynomial $X^{10}-t$ gives extensions that are not separable.
     lean:
       status: open
   - id: fld.layers.two-layers/one-embedding
@@ -165,6 +164,7 @@ piles:
     - So $S=M$.
     - So there is an $x\in L$ with $x\notin K$ and $x^p\in K$.
     answer: 3
-    explanation: For $L=\mathbb{F}_2(s,t)(a)$ with $a^4+sa^2+t=0$ and $M=K(a^2)$ the first three lines are true and the last one is false.
+    explanation: For $L=\mathbb{F}_2(s,t)(a)$ with $a^4+sa^2+t=0$ and $M=K(a^2)$ the first three lines are true and the last one is false. The first three lines describe
+      where $M$ lies. It is tempting to believe that the two steps can always be exchanged. This is possible, for example, if $L$ is normal over $K$, and not in general.
     lean:
       status: open

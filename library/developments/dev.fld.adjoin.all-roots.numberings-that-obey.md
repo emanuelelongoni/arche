@@ -145,7 +145,9 @@ You now know this in two ways. How do the two proofs hang together?
 
 ## Islands of numberings
 
-Now the discount. Let $L$ be a splitting field, and let the $n$ roots of $f$ in $L$ be *different*. Then there are $n!$ ways to number them, and each gives a map $A\to L$. Say that two numberings [belong together][^islands] if they have the same kernel, that is, if in both of them the roots satisfy exactly the same equations with coefficients in $K$.
+Now the discount. Let $L$ be a splitting field, and let the $n$ roots of $f$ in $L$ be *different*. (One can even find [one field for all polynomials][^all-at-once].) Then there are $n!$ ways to number them, and each gives a map $A\to L$. Say that two numberings [belong together][^islands] if they have the same kernel, that is, if in both of them the roots satisfy exactly the same equations with coefficients in $K$.
+
+[^all-at-once]: [Is there a field where nothing is missing?](/read/dev.fld.adjoin.one-root-each.one-round)
 
 [^islands]: ![islands]
   The six numberings of three roots. For $X^3-2$ all belong together. For $X^3-3X+1$ there are two islands: on one of them $x_2=x_1^2-2$ is true, on the other $x_3=x_1^2-2$.

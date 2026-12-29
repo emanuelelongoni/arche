@@ -145,6 +145,20 @@ The sums are $0$ twice and $\pm(1+i)c$, $\pm(1-i)c$. The fourth power of each of
 
 ::drills read
 
+## An equation of your own
+
+Put the question of the three pairings to [the equation that you chose][^own], $x^4+px^2+qx+r$. Here $s_1=0$, $s_2=p$, $s_3=-q$ and $s_4=r$.
+
+[^own]: If you have not chosen one yet, do it here. It is kept in this browser, for the other pages about the group of an equation as well.
+
+:::pause
+Find the cubic with the roots $\beta_1,\beta_2,\beta_3$ for your equation. Does it have a rational root? What do you conclude?
++++
+The sum of the $\beta_i$ is $s_2=p$. The sum of the products of pairs is $s_1s_3-4s_4=-4r$. The product is $s_3^2+s_1^2s_4-4s_2s_4=q^2-4pr$. So the cubic is $y^3-py^2-4ry+(4pr-q^2)$. If $q=0$, then $p$ is a root. A rational root must divide the last coefficient, if this is not $0$. If the three values are different, a rational one is kept by every symmetry.
+:::
+
+::live fld-ask/own show=three
+
 :::recall guess
 These were your thoughts about the angle and the three numbers. What do the three numbers say about the group?
 :::

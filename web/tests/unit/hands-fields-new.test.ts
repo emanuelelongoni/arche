@@ -13,6 +13,7 @@ import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands
 import { common, left, sizes } from "../../components/study/hands/fld-finite/sizes.ts";
 import { coordinates, exponentDigits, fromCoordinates, fromExponentDigits, normalExponent } from "../../components/study/hands/fld-finite/words.ts";
 import { ELEMENTARY, EQUATIONS as ASKED, EXPRESSIONS, GROUPS, PERMUTATIONS, ask, even, heads, orbit, others, pattern, reduction, shadow } from "../../components/study/hands/fld-ask/ask.ts";
+import { type Own, discriminant, factors as ownFactors, roots as ownRoots, sums, symmetries, which } from "../../components/study/hands/fld-ask/own.ts";
 
 type C = [number, number];
 const mul = ([a, b]: C, [c, d]: C): C => [a * c - b * d, a * d + b * c];
@@ -316,4 +317,29 @@ test("primes: degrees of the factors, and multiple roots are refused", () => {
   assert.equal(pattern([1, 0, 0, 0, 1], 2), null);
   for (const p of [3, 5, 7, 11, 13, 17]) assert.deepEqual(pattern([1, 0, 0, 0, 1], p), p % 8 === 1 ? [1, 1, 1, 1] : [2, 2]);
   assert.deepEqual(pattern([-2, 0, 0, 0, 0, 1], 7), [4, 1]);
+});
+
+test("an equation of the reader's own: its group, its powers and its table", () => {
+  const all: [Own, number, number][] = [[{ p: 0, q: -1, r: -1 }, 0, 24], [{ p: 0, q: 8, r: 12 }, 1, 12], [{ p: 0, q: 0, r: -2 }, 2, 8], [{ p: -5, q: 0, r: 5 }, 3, 4], [{ p: 0, q: 0, r: 1 }, 4, 4]];
+  for (const [f, g, n] of all) {
+    assert.equal(ownFactors(f), null);
+    assert.equal(which(f), g);
+    const at = ownRoots(f);
+    for (const [x, y] of at) {
+      const [u, v] = [x * x - y * y, 2 * x * y];
+      assert.ok(Math.hypot(u * u - v * v + f.p * u + f.q * x + f.r, 2 * u * v + f.p * v + f.q * y) < 1e-6);
+    }
+    const G = symmetries(f, at);
+    assert.equal(G.length, n);
+    // The table is a group.
+    for (const s of G) for (const t of G) assert.ok(G.some((u) => u.join() === s.map((i) => t[i]).join()));
+  }
+  // Opposite roots of x⁴ − 2 stay opposite.
+  const at = ownRoots({ p: 0, q: 0, r: -2 });
+  const opposite = (i: number, k: number) => Math.hypot(at[i][0] + at[k][0], at[i][1] + at[k][1]) < 1e-9;
+  for (const s of symmetries({ p: 0, q: 0, r: -2 }, at)) for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) assert.equal(opposite(i, k), opposite(s[i], s[k]));
+  assert.equal(ownFactors({ p: 0, q: 0, r: 4 })?.length, 2);
+  assert.equal(discriminant({ p: 0, q: 8, r: 12 }), 576 ** 2);
+  const P = sums({ p: 2, q: -3, r: 5 }, 13);
+  for (const p of [2, 3, 5, 7, 11, 13]) assert.equal(Math.abs(P[p] % p), 0);
 });

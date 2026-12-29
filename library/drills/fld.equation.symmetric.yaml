@@ -58,7 +58,8 @@ piles:
     - 2
     - 1
     - 4
-    explanation: The coefficients are $-s_1,s_2,-s_3,s_4$. So $s_1=2$, $s_2=0$, $s_3=1$, and $\sum\alpha_i^2=s_1^2-2s_2$.
+    explanation: The coefficients are $-s_1,s_2,-s_3,s_4$. So $s_1=2$, $s_2=0$, $s_3=1$, and $\sum\alpha_i^2=s_1^2-2s_2$. The signs alternate, and it is tempting
+      to write $-2$ and $-1$ for the first two answers. The product $(x-\alpha_1)\cdots(x-\alpha_4)$ shows that each root brings a minus sign with it.
     lean:
       status: open
   - id: fld.equation.symmetric/symmetric-or-not
@@ -107,13 +108,14 @@ piles:
       load: 2
       belief: The degree of a sum is the sum of the degrees.
     form: numbers
-    question: $\alpha$ is a root of $x^3-x-1$ and $\beta$ a root of $x^2-2$. The polynomial $\prod_{i,j}(x-\alpha_i-\beta_j)$ has whole coefficients. What
-      is its degree?
+    question: $\alpha$ is a root of $x^3-x-1$ and $\beta$ a root of $x^2-2$. The polynomial $\prod_{i,j}(x-\alpha_i-\beta_j)$ has whole coefficients. What is its
+      degree?
     rows:
     - degree
     answer:
     - 6
-    explanation: There are three $\alpha_i$ and two $\beta_j$.
+    explanation: There are three $\alpha_i$ and two $\beta_j$. So there are $3\cdot2$ factors. It is tempting to add the degrees, as one adds the roots. But every
+      root of the one polynomial meets every root of the other.
     lean:
       status: open
   - id: fld.equation.symmetric/ring-matters
@@ -127,8 +129,8 @@ piles:
       load: 3
       belief: The theorem over the rationals gives whole coefficients too.
     form: choice
-    question: $f$ has whole coefficients and leading coefficient $1$, and $p$ is symmetric with whole coefficients. Why is the value of $p$ at the roots
-      whole, and not only rational?
+    question: $f$ has whole coefficients and leading coefficient $1$, and $p$ is symmetric with whole coefficients. Why is the value of $p$ at the roots whole, and
+      not only rational?
     options:
     - Because the roots are whole
     - Because the theorem holds over $\mathbb{Z}$, and nothing is divided

@@ -144,6 +144,18 @@ The proof shows: if $n$ is a prime, $n$ divides $P(n)$. In the table the convers
 No, and one can search for a long time before one notices it. The smallest exception with $n>1$ is $271441=521^2$. It divides $P(271441)$ and is not a prime. (This was found by a computer and is only reported here.) The proof goes in one direction, and nothing in it can be read backwards.
 :::
 
+## An equation of your own
+
+Choose an equation $x^4+px^2+qx+r$ with whole coefficients. It is kept in this browser, and the other pages about the group of an equation come back to it.
+
+:::pause
+Let $P(n)$ be the sum of the $n$th powers of its four roots. Find $P(2)$, $P(3)$ and $P(4)$ for your equation before you let the page show them.
++++
+Here $s_1=0$, $s_2=p$, $s_3=-q$ and $s_4=r$. So $P(2)=s_1^2-2s_2=-2p$. In the formula for the cubes, $s_1^3-3s_1s_2+3s_3$, only the last summand is left, so $P(3)=-3q$. (With a fourth letter the formula stays the same.) And if one adds the four equations $\alpha^4=-p\alpha^2-q\alpha-r$, one gets $P(4)=-pP(2)-qP(1)-4r=2p^2-4r$.
+:::
+
+::live fld-ask/own show=sums
+
 :::recall guess
 These were your thoughts about the two riddles. Which of them needed the theorem?
 :::

@@ -166,6 +166,24 @@ The two bounds have met. This is how one finds a group: from below with primes, 
 No. It is a good reason for a guess, and it tells one which expression to ask. (With the exact form of Chebotarev's theorem one could turn a long enough search into a proof. The number of primes that one then needs is large.) Here the discriminant gives the proof in one line.
 :::
 
+## An equation of your own
+
+The primes can speak about [your equation][^own] as well. The list shows the degrees of its factors modulo the primes below $100$.
+
+[^own]: The equation $x^4+px^2+qx+r$ that you chose on another page about the group of an equation, if you did it in this browser. You can also choose one here.
+
+:::pause
+Suppose that the list contains $4$ and also $3+1$. Why does the group then consist of all $24$ permutations? And what do you know if after $25$ primes neither of the two has appeared?
++++
+A cycle of length four gives $4\mid|G|$, and one of length three gives $3\mid|G|$. So $G$ has $12$ or $24$ elements. A cycle of length four is odd. The only group with $12$ permutations of four things consists of the even ones. So $G$ has $24$ elements.
+
+If the two have not appeared, nothing is proved. It makes one suspect that $G$ contains no such cycle. But a proof must come from above, for example from [the cubic][^cubic].
+:::
+
+[^cubic]: [What does a cubic know about an equation of degree four?](/read/dev.fld.inverse-galois.resolvent.three-colours)
+
+::live fld-ask/own show=primes
+
 :::recall guess
 This was your question. Is it answered? How do the remainders come to the complex numbers?
 :::

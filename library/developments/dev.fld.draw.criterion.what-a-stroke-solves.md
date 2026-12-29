@@ -62,7 +62,9 @@ At the beginning two points are marked, $(0,0)$ and $(1,0)$. Then one may
 After finitely many moves one stops. A real number $z$ *can be drawn* if the point $(z,0)$ can be marked.
 :::
 
-The ruler has no scale, and one may not guess or slide. A point becomes two numbers, and one can always draw the [perpendiculars][^perpendicular] to the axes. So a point can be marked exactly if both its coordinates can be drawn.
+The usual word for such a number is *constructible*. The ruler [has no scale][^scale], and one may not guess or slide. A point becomes two numbers, and one can always draw the [perpendiculars][^perpendicular] to the axes. So a point can be marked exactly if both its coordinates can be drawn.
+
+[^scale]: If only one length were marked on it, how much could one still draw, even without a compass? [Can a stick of length one replace the compass?](/read/dev.fld.reach.totally-real.the-other-picture)
 
 [^perpendicular]: The circles around two points $A,B$ through each other meet in two points. The line through these is perpendicular to $AB$. From this one gets perpendiculars and parallels through any mark.
 

@@ -28,7 +28,8 @@ piles:
     - 3
     - 4
     - 2
-    explanation: $X^{12}-t=g(X^4)$ with $g=Y^3-t$, and $g'=Y^2\neq0$ modulo $2$. So $S=K(a^4)$ has degree $3$.
+    explanation: $X^{12}-t=g(X^4)$ with $g=Y^3-t$, and $g'=Y^2\neq0$ modulo $2$. So $S=K(a^4)$ has degree $3$. The hidden degree is $12:3=4$, and not $2$.
+      The characteristic can divide the exponent several times, and each time adds a hidden step.
     lean:
       status: open
   - id: dev.fld.layers.two-layers.the-hidden-half/embeddings-of-pair
@@ -167,6 +168,7 @@ piles:
     - 6
     - 9
     - 0
-    explanation: $[S:K]=|G|=6$ and $[L:P]=6$, so $[P:K]=9$. And $S\cap P=K$.
+    explanation: $[S:K]=|G|=6$ and $[L:P]=6$, so $[P:K]=9$. And $S\cap P=K$. It is tempting to take $[P:K]=3$, the characteristic. But the hidden degree
+      can be any power of $3$, and here $54:6=3^2$ is left for it.
     lean:
       status: open

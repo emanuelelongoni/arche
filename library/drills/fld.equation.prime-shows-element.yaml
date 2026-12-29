@@ -17,13 +17,14 @@ piles:
       load: 1
       belief: The order of the symmetry is the largest degree.
     form: numbers
-    question: Modulo a prime a polynomial of degree $9$ has irreducible factors of the degrees $4$, $3$ and $2$, and no multiple root. What is the order
-      of the symmetry that belongs to it?
+    question: Modulo a prime a polynomial of degree $9$ has irreducible factors of the degrees $4$, $3$ and $2$, and no multiple root. What is the order of the symmetry
+      that belongs to it?
     rows:
     - order
     answer:
     - 12
-    explanation: The least common multiple of the lengths of the cycles.
+    explanation: 'The least common multiple of the lengths of the cycles. It is $12$, and not the largest length $4$: after four steps the cycle of length $3$ has
+      gone round once and one step further, so it is not at rest.'
     lean:
       status: open
   - id: fld.equation.prime-shows-element/roots-of-unity
@@ -44,7 +45,9 @@ piles:
     answer:
     - 3
     - 3
-    explanation: Doubling modulo $7$ has the orbits $\{0\}$, $\{1,2,4\}$ and $\{3,6,5\}$. So the degrees are $1,3,3$.
+    explanation: Doubling modulo $7$ has the orbits $\{0\}$, $\{1,2,4\}$ and $\{3,6,5\}$. So the degrees are $1,3,3$. The six roots other than $1$ look alike, and
+      it is tempting to expect one factor of degree $6$. Over $\mathbb{Q}$ this is right. Modulo $2$ only doubling is left, and it returns after three steps, since
+      $2^3=8$ leaves $1$.
     lean:
       status: open
   - id: fld.equation.prime-shows-element/parity
@@ -88,8 +91,8 @@ piles:
       load: 3
       belief: One needs one prime for each element of the group.
     form: choice
-    question: A polynomial $f$ of degree $5$ is irreducible modulo $p$, and modulo $q$ it has the degrees $1,4$ without multiple roots. What does one know
-      about the group?
+    question: A polynomial $f$ of degree $5$ is irreducible modulo $p$, and modulo $q$ it has the degrees $1,4$ without multiple roots. What does one know about the
+      group?
     options:
     - It consists of all $120$ permutations.
     - The number of its elements is divisible by $20$.
@@ -119,7 +122,8 @@ piles:
     - If the group contained an exchange, a prime with the degrees $1,2$ would have to be among the first fifty.
     - If the group contains no exchange, it has three elements.
     answer: 1
-    explanation: Such a prime exists, by Chebotarev's theorem, but it need not come early. The discriminant decides the question without any search.
+    explanation: Such a prime exists, by Chebotarev's theorem, but it need not come early. The discriminant decides the question without any search. Fifty primes
+      without an exchange make it very likely that there is none, and this is why the line sounds convincing. But it is no proof.
     lean:
       status: open
   - id: fld.equation.prime-shows-element/bad-prime
@@ -143,7 +147,7 @@ piles:
     - ''
     - ''
     answer: 2
-    explanation: 'The two roots have the same image. (With another polynomial for the same field, $x^2-x-1$, the prime $2$ can be used: it is irreducible
-      there, so the exchange belongs to it.)'
+    explanation: 'The two roots have the same image. (With another polynomial for the same field, $x^2-x-1$, the prime $2$ can be used: it is irreducible there, so
+      the exchange belongs to it.)'
     lean:
       status: open

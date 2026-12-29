@@ -1,0 +1,158 @@
+owner: dev.alg.corners.lists.in-the-long-run
+piles:
+- name: lists
+  title: In the long run
+  show: 2
+  place: before "Repair a proof"
+  note: '*Forget every beginning.* Only what holds from some point on counts.'
+  items:
+  - id: dev.alg.corners.lists.in-the-long-run/first-from-when
+    marks:
+      purpose: apply-an-endless-list
+      capability: apply
+      about:
+      - alg.corners.eg-lists
+      needs: []
+      world: groups whose order is a power of 2
+      load: 2
+      belief: A group with $n$ elements obeys from the $n$-th law on.
+    form: numbers
+    question: The list is $x^2 = e$, $x^4 = e$, $x^8 = e$, $x^{16} = e$, … How many of its laws fail in the group?
+    rows:
+    - the cyclic group with $16$ elements
+    - the symmetries of a square
+    - $C_2 \times C_2 \times C_2$
+    answer:
+    - 3
+    - 1
+    - 0
+    explanation: The law $x^{2^k} = e$ holds as soon as $2^k$ is a multiple of every order. In a cyclic group with $16$ elements
+      the orders go up to $16$. In the symmetries of a square they go up to $4$. In a product of groups with two elements
+      all orders are $1$ or $2$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.alg.corners.lists.in-the-long-run/has-a-list
+    marks:
+      purpose: which-classes-have-a-list
+      capability: recognise
+      about:
+      - alg.corners.finite-members
+      needs: []
+      world: finite groups
+      load: 2
+      belief: Every class of finite groups has a list.
+    form: choice
+    many: true
+    question: Which classes of finite groups have an endless list of laws, in the sense of the theorem?
+    options:
+    - the commutative ones
+    - the cyclic ones
+    - those with an odd number of elements
+    - those with at most $100$ elements
+    notes:
+    - ''
+    - Take $C_2 \times C_2$.
+    - ''
+    - Take products.
+    answer:
+    - 0
+    - 2
+    explanation: 'Commutative groups are closed under parts, images and products of two, and so are the groups with an odd
+      number of elements. Cyclic groups are not: $C_2 \times C_2$. Groups with at most $100$ elements are not closed under
+      products.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.alg.corners.lists.in-the-long-run/repeat-the-laws
+    marks:
+      purpose: why-laws-are-repeated
+      capability: explain
+      about:
+      - alg.corners.eg-lists
+      needs: []
+      world: finite groups
+      load: 2
+      belief: A law at the beginning of the list must always hold.
+    form: choice
+    question: A list begins with $xy = yx$, and after that this law does not occur again. Each group whose order is a power
+      of $2$ satisfies all but finitely many of the other laws. What does $xy = yx$ do?
+    options:
+    - Nothing. The list describes the same class without it.
+    - It allows only commutative groups.
+    - It allows only commutative groups with a power of $2$ as order.
+    notes:
+    - ''
+    - A group may break finitely many laws of the list.
+    - A group may break finitely many laws of the list.
+    answer: 0
+    explanation: All but finitely many laws must hold. One single law may always fail, so it excludes nothing.
+    lean:
+      scope: To be written.
+      status: open
+- name: machines
+  title: Monoids of languages
+  show: 2
+  place: before "What to take with you"
+  note: '*When do two words behave alike in every surrounding?* Count these kinds.'
+  items:
+  - id: dev.alg.corners.lists.in-the-long-run/how-many-classes
+    marks:
+      purpose: compute-a-syntactic-monoid
+      capability: apply
+      about:
+      - logic.finite.syntactic
+      needs: []
+      world: languages over two letters
+      load: 3
+      belief: The monoid has as many elements as the machine has states.
+    form: numbers
+    question: How many elements has the monoid of the language? The letters are $a$ and $b$.
+    rows:
+    - words whose length is a multiple of $3$
+    - words that end with $a$
+    - words that begin with $a$
+    answer:
+    - 3
+    - 3
+    - 3
+    explanation: 'For the first only the number of letters modulo $3$ matters. In the second a nonempty word is known by its
+      last letter, and the empty word is a class of its own: $a$ belongs to the language and $\epsilon$ does not. And after
+      an $a$ the empty word gives $a$, which belongs to it, while $b$ gives $ab$, which does not. In the third a word matters
+      by its first letter, and the empty word is again alone.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.alg.corners.lists.in-the-long-run/which-cycle
+    marks:
+      purpose: which-languages-need-repetition
+      capability: apply
+      about:
+      - alg.corners.eg-lists
+      - logic.finite.syntactic
+      needs: []
+      world: languages over two letters
+      load: 3
+      belief: A finite language and its monoid tell nothing about cycles.
+    form: choice
+    many: true
+    question: For which languages does the law $x^{n+1} = x^n$ hold in the monoid from some $n$ on?
+    options:
+    - words of even length
+    - words that end with $a$
+    - words in which the number of $a$ is a multiple of $3$
+    - a finite language
+    notes:
+    - The class of $a$ has order $2$.
+    - ''
+    - The class of $a$ has order $3$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: In the monoid of the first and the third the powers of the class of $a$ go round a cycle with $2$ and with
+      $3$ members. For words that end with $a$ every class satisfies $x^2 = x$. If the language is finite, all long words
+      form one class.
+    lean:
+      scope: To be written.
+      status: open

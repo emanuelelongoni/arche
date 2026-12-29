@@ -1,0 +1,116 @@
+owner: dev.grp.zoo.gl2-f3-acts-on-four-lines.one-of-two
+piles:
+- name: choose
+  title: One of two
+  show: 2
+  place: after the theorem that it is no product
+  note: '*Square it.* The square does not depend on the sign.'
+  items:
+  - id: dev.grp.zoo.gl2-f3-acts-on-four-lines.one-of-two/orders
+    marks:
+      purpose: orders-of-a-pair
+      capability: apply
+      about:
+      - grp.zoo.gl2-f3-acts-on-four-lines
+      needs: []
+      world: matrices over F3
+      load: 2
+      belief: A and −A always have the same order.
+    form: numbers
+    question: What is the order?
+    rows:
+    - $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} -1 & 0 \\ -1 & -1 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$
+    answer:
+    - 3
+    - 6
+    - 2
+    - 4
+    explanation: The first is $I + N$ with $N^2 = 0$, and its third power is $I + 3N = I$. The second is its negative. The third exchanges the coordinates, and the fourth has the square $-I$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.zoo.gl2-f3-acts-on-four-lines.one-of-two/which-permutation
+    marks:
+      purpose: permutation-of-lines
+      capability: apply
+      about:
+      - grp.zoo.gl2-f3-acts-on-four-lines
+      needs: []
+      world: four lines over F3
+      load: 2
+      belief: A matrix that keeps two lines keeps all.
+    form: choice
+    question: How does the matrix $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ permute the lines through $(1,0)$, $(0,1)$, $(1,1)$ and $(1,-1)$?
+    options:
+    - It keeps all four.
+    - It keeps the first two and exchanges the others.
+    - It exchanges the first two and keeps the others.
+    - It moves all four.
+    answer: 1
+    notes:
+    - It sends $(1, 1)$ to $(1, -1)$.
+    - ''
+    - $(1, 0)$ goes to itself.
+    - ''
+    explanation: $(1,0) \mapsto (1,0)$, $(0,1) \mapsto (0,-1)$, which is on the same line, and $(1,1)$ and $(1,-1)$ change places.
+    lean:
+      status: open
+      scope: To be written.
+- name: relatives
+  title: Relatives
+  show: 2
+  place: after the quaternions modulo three
+  note: '*Count elements of order two.* Then look at what commutes with everything.'
+  items:
+  - id: dev.grp.zoo.gl2-f3-acts-on-four-lines.one-of-two/tell-apart
+    marks:
+      purpose: invariants-of-three-groups
+      capability: select
+      about:
+      - grp.linear.sl2-f3-structure
+      needs: []
+      world: three groups of order 24
+      load: 3
+      belief: Groups with equally many elements of order three are isomorphic.
+    form: choice
+    question: A group is $S_4$, $A_4 \times C_2$ or $SL_2(\mathbb F_3)$. Which single piece of information always decides which one it is?
+    options:
+    - the number of elements of order three
+    - the number of elements of order two
+    - the number of elements that commute with everything
+    - whether there is an element of order four
+    answer: 1
+    notes:
+    - It is $8$ in all three.
+    - $9$, $7$ or $1$.
+    - It is $1$ for $S_4$ and $2$ for both others.
+    - $S_4$ and $SL_2(\mathbb F_3)$ both have one.
+    explanation: The numbers $9$, $7$ and $1$ are different.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.zoo.gl2-f3-acts-on-four-lines.one-of-two/six-in-sl2
+    marks:
+      purpose: lifting-a-subgroup
+      capability: reconstruct
+      about:
+      - grp.zoo.sl2-f3-quaternion-subgroup
+      needs: []
+      world: subgroups of SL2(F3)
+      load: 3
+      belief: Every subgroup of a quotient is isomorphic to a subgroup of the group.
+    form: fault
+    question: Somebody shows that $SL_2(\mathbb F_3)$ contains a copy of $V$. Where is the mistake?
+    options:
+    - $SL_2(\mathbb F_3)$ maps onto $A_4$ with the kernel $\lbrace I, -I \rbrace$.
+    - $V$ is a subgroup of $A_4$, and over it lie eight matrices.
+    - They form a subgroup with eight elements.
+    - Choose from each pair the matrix of order two. These form a copy of $V$ with $I$.
+    answer: 3
+    explanation: Over the three elements of $V$ other than $e$ no matrix has order two. All six have order four. A copy of $V$ would need three elements of order two, and there is only one.
+    lean:
+      status: open
+      scope: To be written.

@@ -32,13 +32,19 @@ A treatise is the one page with a style of its own: its subject chooses paper, i
 
 A chapter of an inquiry has white paper and one colour, which is that of its inquiry. The reader does something before a sentence says it. Hints and our answer are folded, and the place for the reader's own answer is open where the question of the whole inquiry is asked. What one wrote the last time stands above it. The pieces are plain scripts (`library/inquiries/<name>/pieces.js`), each in a shadow tree, so that the style of thirty inquiries and that of the site never meet (`inquiry/index.js`).
 
-The front page is for beginning, the map for finding one's place, and the others are for reading. The reading pages have no graph. Their header has the way home, where one is, **Go to…** (Command or Control with K, or a slash), the map opened at this place, and the desk. Both forms of the front page have an account link at the top right.
+The front page is for beginning, the map for finding one's place, and the others are for reading. The reading pages have no graph. Their header has the way home, where one is, **Go to…** (Command or Control with K, or a slash), the map opened at this place, and the desk. The account icon at the top right goes straight to the account until there is a path. Then it opens a small panel with each goal and its progress, a link back to the tree and a link to the account. Escape returns focus to the icon.
 
 ## Find your way
 
-The signed-in front page and `/way` are the same page. Until somebody chooses a goal, it asks what they want to understand and shows the landscape. Once they have a journey it opens with **Go on**, using the same progress and order as **What next?**. The map, all five views, the catalogue, plan, techniques, search, and today's picture and story are together under **Look around → Pictures and stories**. The same names appear on a phone, with **Look around** in the bottom row.
+The signed-in front page and `/way` are the same page. Until somebody chooses a goal, it asks what they want to understand and shows the landscape. The search field and the magnifying glass both open **Reference**, where one can type, browse by theme or look through the alphabetical index. A result opens the work. **Get here** shows the preparation it needs.
 
-[Phone and desktop screenshots](../docs/screenshots/home/) show the signed-out page, choosing a goal, resuming a journey and looking around.
+Once a reader chooses a goal, the next question, its place in the journey and the tree appear together. **Where this leads** shows a later question that uses this reading and the reason recorded in the plan. Choosing a stage shows its readings. The list, or strands for several subjects, remains available. The subject choices and **Look around** are on this same page. **Pictures and stories** brings together the map, the five views, the catalogue, the plan, techniques, search and today's picture and story. Earlier links such as `/way#subjects` and `/way#more` lead to those sections.
+
+**Read** opens the text in the same tab. On scrolling up and at the end of the text, a green bar offers the way back to the tree, the neighbouring steps and a reversible mark of completion. It gives way to the pencil while writing. The question at the end draws on the reading's own stated aim. Only a deliberate mark records completion. Opening a text or following a link says nothing about what the reader knows.
+
+The planner and **What next?** use the same order and the same record. A single journey keeps the order of its stages when revisiting pages. For several journeys the planner orders the work ahead, with the completed readings behind in order of completion. Resting goals take no turns. Entries still needed after the readings are steps too. An inquiry, chapter or higher overview has a mark of its own. Reading an overview leaves the marks of its individual readings alone.
+
+[Phone and desktop screenshots](../docs/screenshots/home/) show the signed-out page, choosing a goal, Reference, returning to a tree, looking around and reading.
 
 ## The page of the day
 

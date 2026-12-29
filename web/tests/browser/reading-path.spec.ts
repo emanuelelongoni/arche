@@ -101,6 +101,14 @@ test("on narrow screens the controls clear the pencil, the header and the edge, 
   await expect(controls(page)).toBeInViewport();
 });
 
+test("the account icon follows the light lettering on a dark subject page", async ({ page }) => {
+  await page.goto("/subject/linear");
+  const link = page.getByRole("link", { name: "Your account", exact: true });
+  await expect(link).toHaveAttribute("href", "/account");
+  const lettering = await page.locator(".treatise").first().evaluate((node) => getComputedStyle(node).color);
+  await expect(link.locator("svg")).toHaveCSS("stroke", lettering);
+});
+
 test("an old bookmark leads to the text, and higher pages have independent marks", async ({ page }) => {
   const { readings } = await (await page.request.get("/way-data.json")).json();
   await page.goto("/way#read-1");

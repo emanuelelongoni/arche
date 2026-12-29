@@ -494,7 +494,7 @@ export function mountWay(root) {
   function last(o) {
     if (o.entry === undefined) return "";
     const steps = finalSteps(o);
-    if (!steps.length) return `<p><a href="#entry-${o.entry}">Open the entry</a></p>`;
+    if (!steps.length) return `<p><a href="/atom/${D.entries[o.entry][0]}">Open the entry</a></p>`;
     const todo = pending(o);
     return `<p>${todo.length ? "After the readings, continue in the library." : "You have read the entries too."}</p>
       <details ${!left(o).length ? "open" : ""}><summary>${steps.length === 1 ? "One entry" : steps.length + " entries in order"}</summary>

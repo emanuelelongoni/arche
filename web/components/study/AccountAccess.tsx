@@ -46,7 +46,13 @@ export function AccountAccess({ slot }: { slot?: string }) {
       document.removeEventListener("keydown", close);
     };
   }, [open]);
-  const icon = <img src="/account.svg" alt="" width={26} height={26} />;
+  const icon = (
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+      <circle cx="14" cy="14" r="12" />
+      <circle cx="14" cy="10.5" r="4" />
+      <path d="M5.5 22.4c1.2-3.4 4.4-5.3 8.5-5.3s7.3 1.9 8.5 5.3" />
+    </svg>
+  );
   return (
     <div slot={slot} className="profile" ref={box}>
       {hasGoal ? (

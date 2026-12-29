@@ -193,7 +193,8 @@ theorem not_maximal : ¬ (⊥ : Ideal ℤ).IsMaximal := fun h =>
 theorem not_claim : ¬ Claim := fun H =>
   not_maximal (comap_bot ▸ H ℤ ℚ (Int.castRingHom ℚ) ⊥ bot_maximal)
 
-/-- The composite `R → T → K` has the kernel `f⁻¹(M)`. -/
+/-- If `M` is the kernel of `g : T → K`, then `g ∘ f : R → K` has the kernel `f⁻¹(M)`, since `g (f a) = 0` means
+`f a ∈ M`. -/
 theorem ker_comp {R : Type u} {T : Type v} {K : Type w} [CommRing R] [CommRing T] [Field K]
     (f : R →+* T) (g : T →+* K) : RingHom.ker (g.comp f) = (RingHom.ker g).comap f := rfl
 

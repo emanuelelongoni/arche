@@ -30,7 +30,7 @@ export default function SameValues() {
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
         <p>
-          {at.length > 1 ? `There are ${at.length} points, one for each prime number that divides ${n}: the ideals (${at.join("), (")}) of all multiples.` : `There is one point, the ideal (${at[0]}) of all multiples of ${at[0]}.`} The value of {x} is {and(at.map((p) => `${mod(x, p)} at (${p})`))}.
+          {at.length > 1 ? `There are ${at.length} points, one for each prime number that divides ${n}: the ideals (${at.join("), (")}) of all multiples. For a map to a field sends ${n} = 0 to 0, and so it sends one of the prime factors to 0.` : `There is one point, the ideal (${at[0]}) of all multiples of ${at[0]}.`} The value of {x} is {and(at.map((p) => `${mod(x, p)} at (${p})`))}.
         </p>
         <p className="big">{more ? `${same.length} elements have ${at.length > 1 ? "these values" : "this value"}.` : `Only ${x} has ${at.length > 1 ? "these values" : "this value"}.`}</p>
         <p>

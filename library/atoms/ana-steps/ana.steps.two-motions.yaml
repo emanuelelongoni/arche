@@ -1,0 +1,25 @@
+id: ana.steps.two-motions
+kind: statement
+cluster: ana-steps
+status: draft
+title: Two motions that take turns
+gist: If two linear motions act in short turns, the result comes near to their common motion, and the error is measured
+  by their commutator.
+body: |-
+  Let $A,B$ be real or complex $d$ by $d$ matrices, $[A,B]=AB-BA$, and $\|\cdot\|$ the operator norm.
+
+  (a) For $h\ge0$
+  $$\bigl\|e^{h(A+B)}-e^{hA}e^{hB}\bigr\|\le\frac{h^2}2\,\|[A,B]\|\,e^{h(\|A\|+\|B\|)}.$$
+
+  (b) For $n\ge1$
+  $$\bigl\|e^{A+B}-\bigl(e^{A/n}e^{B/n}\bigr)^n\bigr\|\le\frac1{2n}\,\|[A,B]\|\,e^{\|A\|+\|B\|}.$$
+
+  (c) If $e^{hA}e^{hB}=e^{h(A+B)}$ for all $h$ in an interval $(0,\delta)$ with $\delta>0$, then $AB=BA$.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ode.exponential
+  capability: prove
+  reason: Know the exponential of a matrix and its derivative.

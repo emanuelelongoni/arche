@@ -1,0 +1,30 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: "Again and again"
+  ask: >-
+    Multiplying again and again finds the strongest direction. How do you make another eigenvector the strongest one?
+  say: >-
+    Multiply by $(A - \mu I)^{-1}$ with a guess $\mu$ that is not an eigenvalue. An eigenvector for $\lambda$ now has the number
+    $\frac{1}{\lambda - \mu}$. If one eigenvalue is a simple zero of the characteristic polynomial and nearer to $\mu$ than all others, its line wins, from
+    every start that has a part in its direction.
+- part: "A line, a plane, and all the rest"
+  ask: >-
+    Several vectors multiplied again and again run into the same line. What does one follow instead, and what does the triangle $R$ have to
+    do with it?
+  say: >-
+    One follows the line, the plane, the space of dimension three, and so on. $A = QR$ with an invertible $A$ says that the first $j$
+    columns of $Q$ span the same space as those of $A$. So taking orthonormal columns again after each step keeps all these spaces and
+    forgets the vectors.
+- part: "Why not solve the equation?"
+  ask: >-
+    Name two reasons why programs usually do not find eigenvalues as the zeros of the characteristic polynomial.
+  say: >-
+    For degree five or more there is no general formula with the four operations and roots, so the polynomial does not give one, and programs come near by repetition. And
+    the zeros can be far more sensitive to the coefficients than the eigenvalues are to the entries of the matrix. The detour makes an easy
+    question difficult.
+- part: "Which eigenvalues can be trusted?"
+  ask: >-
+    Which condition number belongs to the eigenvalues? For which matrices are they safe?
+  say: >-
+    That of a matrix $X$ whose columns are a basis of eigenvectors. A change $E$ moves the eigenvalues by at most $\kappa(X)\,\|E\|$, in the
+    sense that each new one has an old one so near. For a real symmetric matrix this is at most $\|E\|$. Without a basis of eigenvectors a
+    tiny change can move them far.

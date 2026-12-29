@@ -1,0 +1,26 @@
+id: x.ana.steps.half-step
+kind: problem
+cluster: ana-steps
+status: draft
+title: Two poor answers make a good one
+gist: The errors with n and with 2n steps are known to be nearly in the proportion two to one.
+body: |-
+  Let $z_n=\bigl(1+\frac1n\bigr)^n$, the result of Euler's method with $n$ steps for $y'=y$, $y(0)=1$ at the time $1$.
+
+  (a) Show that $z_n=e\bigl(1-\frac1{2n}\bigr)+O\bigl(\frac1{n^2}\bigr)$.
+
+  (b) How can one combine $z_n$ and $z_{2n}$ so that the error becomes $O\bigl(\frac1{n^2}\bigr)$?
+
+  (c) Calculate $z_1$, $z_2$ and $z_4$ and combine them. Compare with $e=2.718\ldots$
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+exercises:
+- atom: ana.steps.one-step
+  capability: apply
+- atom: ana.steps.eg-growth
+  capability: apply
+cue: hinted
+difficulty:
+- idea

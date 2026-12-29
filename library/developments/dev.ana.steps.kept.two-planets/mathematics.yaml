@@ -1,0 +1,130 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"With h = 1/10 it is after a hundred turns"'
+  claim: (1.01)^3141 > 10^13. So after 6283 steps of Euler's method with h = 1/10 the distance from 0 is multiplied by more
+    than 10^13.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets1/Euler.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets1.Euler.m1
+    scope: "Exact numerical inequality and the norm multiplier for any initial point after 6283 Euler steps."
+- id: m2
+  place: Pause on the six points
+  claim: The step p1 = p - q, q1 = q + p1 leads from (1,0) through (0,-1), (-1,-1), (-1,0), (0,1), (1,1) back to (1,0).
+    The form q^2+p^2+c qp has the same value at all six points if and only if c = -1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets1/Swing.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets1.Swing.six
+    scope: "All six transitions and the necessary and sufficient coefficient minus one."
+- id: m3
+  place: '"the calculated points stay for ever on an ellipse"'
+  claim: For 0 < h < 2 the form q^2+p^2-hqp is positive definite.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets1/Swing.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets1.Swing.positive
+    scope: "Positive definite on the stated interval, with equality to zero precisely at the origin."
+- id: m4
+  place: '"So a calculation cannot stay on a closed curve"'
+  claim: Euler's step for the swing is linear with the determinant 1+h^2. For h != 0 there is no bounded set of positive
+    area that it maps onto itself.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets1/Euler.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets1.Euler.m4
+    scope: "Real-linear Euler map on the complex plane, coordinates and determinant, no invariant bounded set of positive area for nonzero step."
+- id: m5
+  place: '"one can still go back exactly"'
+  claim: For a bijection of a set, a path that stays in a finite subset returns to its first point, and the first point
+    that comes twice is the start.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets1/Paths.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets1.Paths.returns
+    scope: "First repeat is the initial state for any bijection and orbit confined to a finite subset, with no earlier collision."
+- id: m6
+  place: '"From (1000, 0) the calculation is back"'
+  claim: On pairs of integers let p1 = p - r(q), q1 = q + r(p1), where r(x) is the integer nearest to x/10, ties going to
+    the even number. The path from (1000,0) returns for the first time after 1068 steps.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets1/Rounded.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets1.Rounded.certificate
+    scope: "Nearest integer rule with even ties for all integers and exact first return at step 1068, by kernel reduction in blocks."
+- id: m7
+  place: '"a thousand steps forward and a thousand back"'
+  claim: A step of Euler's method for the swing with h followed by one with -h multiplies by 1+h^2, and 1.105 < (1+10^-4)^1000
+    < 1.1052.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets1/Euler.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets1.Euler.m7
+    scope: "Both the single and repeated forward-backward multipliers, including the strict numerical bounds."
+- id: m8
+  place: '"Leapfrog"'
+  claim: For any maps a and b the leapfrog step with -h is inverse to the leapfrog step with h.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets1/Paths.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets1.Paths.reversible
+    scope: "Both inverse identities for any two maps on a real module and every real step size."
+- id: m9
+  place: '"Look at the triangle"'
+  claim: In the plane let each step be a change of speed by a multiple of the place followed by a drift, possibly in two
+    halves as in leapfrog. Every drift lasts the same time h and adds h times the speed to the place. Then all triangles with the corners 0, q_k, q_(k+1) have the same area.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets1/Areas.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets1.Areas.equal_areas
+    scope: "With one fixed drift time h as in equal time steps, arbitrary radial kicks before and after each drift preserve the cross product and all triangle areas."
+- id: m10
+  place: Problem "Back after six steps"
+  claim: 'For M with the rows (1-h^2, h), (-h, 1): M^6 = 1 for h = 1 and M^4 = 1 for h = sqrt 2.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets1/Swing.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets1.Swing.back
+    scope: "Both matrix power identities, the matrix action and corresponding iterated step identities."
+- id: m11
+  place: >-
+    What the tool "own-swing" says for long steps, under "A swing"
+  claim: >-
+    Let h > 0, (q_0, p_0) = (1, 0), p_(k+1) = p_k - h q_k and q_(k+1) = q_k + h p_(k+1). Then q_k^2 + p_k^2 - h q_k p_k = 1 for every k. If h < 2, the points stay in a bounded set, and if h >= 2, then q_k^2 + p_k^2 tends to infinity.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets3/LongSteps.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets3.LongSteps.certificate
+    scope: "For every positive real step and the prescribed start, conservation at all indices, a uniform squared radius bound below step two and divergence of squared radius to infinity at and above two."
+- id: m12
+  place: '"the true motion keeps volumes too"'
+  claim: >-
+    Let a, b from R^n to R^n be continuously differentiable and let phi_t(q, p) be the solution of q' = a(p), p' = b(q) at the time t with the
+    value (q, p) at the time 0. Wherever phi_t exists, its derivative with respect to (q, p) has the determinant 1, and phi_t keeps the
+    volume of every measurable set on which it exists.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets4/Volume.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets4.Volume.certificate
+    scope: "For all dimensions and both signs of time, proves differentiability and determinant one wherever the solution exists and volume preservation for every Lebesgue measurable set of such starts."
+- id: m13
+  place: '"It is still only of order 1"'
+  claim: >-
+    For the step p1 = p - hq, q1 = q + h p1 and the true motion (q cos h + p sin h, p cos h - q sin h) there is a constant C such that for
+    0 <= h <= 1 the two differ by at most C h^2 (|q| + |p|). From (1, 0) the quotient (q1 - cos h)/h^2 tends to -1/2 for h tending to 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets4/Order.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets4.Order.certificate
+    scope: "Bounds the sum of the two absolute errors with C = 2 on the full step interval and gives the two-sided local error limit at the stated start."
+- id: m14
+  place: '"its path has gone round (0, 0) clockwise 17 times"'
+  claim: >-
+    On pairs of integers let p1 = p - r(q), q1 = q + r(p1), where r(x) is the integer nearest to x/10, ties going to the even number. The closed
+    polygon through the points of the path from (1000, 0) to its first return after 1068 steps does not pass through (0, 0) and winds around it 17 times
+    clockwise. The time 1068/10 is less than 34 pi, and the difference is less than 1/50.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaStepsKeptTwoPlanets4/Winding.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaStepsKeptTwoPlanets4.Winding.certificate
+    scope: "Kernel checks the first return, origin avoidance on every segment, clockwise winding by signed positive-ray crossings and both time inequalities."

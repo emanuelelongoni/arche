@@ -1,0 +1,29 @@
+id: ana.steps.one-step
+kind: statement
+cluster: ana-steps
+status: draft
+title: Many small errors stay small
+gist: The errors that a method makes in single steps are added up, and old ones grow at most like an exponential.
+body: |-
+  Let $T>0$, let $V$ be a real or complex normed space, let $h=\frac TN$ with an integer $N\ge1$, and $t_k=kh$. For $0\le k<N$ let $\varphi_k:V\to V$ be a map with
+  $$|\varphi_k(x)-\varphi_k(w)|\le L|x-w|\qquad\text{for all }x,w\in V,$$
+  where $L>0$. Let $y_0,\ldots,y_N\in V$ and $z_0,\ldots,z_N\in V$ with
+  $$y_{k+1}=y_k+h\varphi_k(y_k)+d_k,\qquad z_{k+1}=z_k+h\varphi_k(z_k)+r_k,$$
+  $$|d_k|\le Ch^{p+1},\qquad|r_k|\le\rho .$$
+  Then for all $k$
+  $$|y_k-z_k|\le e^{Lt_k}|y_0-z_0|+\frac{e^{Lt_k}-1}L\Bigl(Ch^p+\frac\rho h\Bigr).$$
+
+  *How it is used*
+
+  Let $y_k$ be the values $y(t_k)$ of a solution of $y'=f(t,y)$. The map $x\mapsto x+h\varphi_k(x)$ is one step of a method, $d_k$ is the error of a single step that begins on the solution, and $r_k$ is what rounding adds. If $|d_k|\le Ch^{p+1}$ with the same $C$ for all $N$ and $k$, one says that the method has the *order* $p$ for this solution. The method of Euler has $\varphi_k(x)=f(t_k,x)$ and the order $1$, if $y''$ is continuous.
+source:
+  path: docs/proposals/levels/units/15-computation.yaml
+  original: true
+references: []
+requires:
+- atom: ana.approx.euler-method
+  capability: read
+  reason: Euler's method is the first case.
+parts:
+- id: how-it-is-used
+  title: How it is used

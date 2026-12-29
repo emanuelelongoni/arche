@@ -1,0 +1,97 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Table at the beginning
+  claim: Let y_0 = 0, x_k = (9 - y_(k-1))/4, y_k = (5 - x_k)/3. Then x_k = 2 + (1/4)(1/12)^(k-1) and y_k = 1 - (1/12)^k.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericRepetitionTwoPeople1/Pair.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople1.Pair.table
+    scope: "Closed forms for y starting at zero and x starting at k=1."
+- id: m2
+  place: '"A slow pair"'
+  claim: For x+0.99y=1.98, 0.99x+y=2 the only solution is (0,2). From (0,0) 757 rounds of Jacobi and 379 rounds of Gauss
+    and Seidel are the first with both unknowns within 0.001 of the solution.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericRepetitionTwoPeople1/Pair.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople1.Pair.slow
+    scope: "Unique solution, exact first strict maximum error crossings at 757 and 379 rounds from zero."
+- id: m3
+  place: Pause on exchanged roles
+  claim: If Clara solves x+0.99y=1.98 for y and Hugo 0.99x+y=2 for x, an error d of x becomes d/0.9801 after one round.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericRepetitionTwoPeople1/Pair.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople1.Pair.exchange
+    scope: "Signed errors after both exchanged updates for arbitrary input error."
+- id: m4
+  place: '"For the slow pair G has the eigenvalues"'
+  claim: For the matrix with rows (1, 0.99), (0.99, 1) the matrix of Jacobi has the eigenvalues 0.99 and -0.99, and that
+    of Gauss and Seidel has 0.9801 and 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericRepetitionTwoPeople1/Matrices.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople1.Matrices.slow_pair
+    scope: "Derive both affine updates and characterize all complex eigenvalues of their iteration matrices."
+- id: m5
+  place: '"Take G = ..."'
+  claim: For G with rows (1/2, 100), (0, 1/2) the images of (0,1) under G, G^2, G^3 are (100,1/2), (100,1/4), (75,1/8),
+    and |G^20 (0,1)| < 0.004.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericRepetitionTwoPeople1/Matrices.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople1.Matrices.hump
+    scope: "First three images and strict Euclidean norm estimate after twenty steps."
+- id: m6
+  place: '"A walk between two doors"'
+  claim: The system x1=x2/2, x2=(x1+x3)/2, x3=(x2+8)/2 has exactly the solution (2,4,6). For G with rows (0,1/2,0), (1/2,0,1/2),
+    (0,1/2,0) each row of G^2 has the sum 1/2, and so the largest absolute value of an entry of G^2 z is at most half of
+    that of z.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericRepetitionTwoPeople1/Matrices.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople1.Matrices.walk
+    scope: "Unique solution, all row sums of the square and sup norm contraction by a half."
+- id: m7
+  place: '"The entries of G^k are the chances for k steps"'
+  claim: Let a finite set of inner places and nonnegative step chances g_ij with row sums at most 1 be given. The entry
+    (i,j) of G^k is the probability that the walk that starts at i is after k steps at j without having left the inner places
+    before.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericRepetitionTwoPeople1/Paths.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople1.Paths.certificate
+    scope: "Nonnegative normalized finite path law including absorbing exit, with the exact survival and endpoint event for each matrix power."
+- id: m8
+  place: Problem "How often does a round halve the error?"
+  claim: For n >= 1 let G be the n by n matrix with 1/2 next to the diagonal and 0 elsewhere. The vector with entries sin(i
+    pi/(n+1)) is an eigenvector for cos(pi/(n+1)).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericRepetitionTwoPeople1/Sine.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople1.Sine.certificate
+    scope: "For every positive dimension the explicit sine vector is nonzero and has eigenvalue cosine of pi over n plus one."
+- id: m9
+  place: >-
+    What the tool "two-people" says about the reader's own two lines, under "A slow pair"
+  claim: >-
+    Let a_1 x + b_1 y = c_1 and a_2 x + b_2 y = c_2 be real equations with a_1 b_2 - a_2 b_1 not 0 and a_1, b_2 not 0. In one round x is calculated from the first equation with the old y, and then y from the second one with the new x. Then after the first round each round multiplies the error of the point by q = a_2 b_1/(a_1 b_2). If q is not 0 and the unknowns are exchanged (y from the first equation, then x from the second), the factor is 1/q.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericRepetitionTwoPeople3/Rounds.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericRepetitionTwoPeople3.Rounds.certificate
+    scope: "Unique solution for arbitrary nonsingular real systems with the indicated pivots. For every starting pair the error vector after two rounds is q times the error after one, hence the law holds after every completed round. Includes the exchanged update when q is nonzero."
+- id: m10
+  place: The note to "a mistake leaves no trace", under "A mistake fades"
+  claim: >-
+    For x + 0.99y = 1.98, 0.99x + y = 2 let x be calculated from the first equation and rounded to the nearest multiple of 0.01, and then y from the second one exactly. The pair (0, 2) goes to itself, and so does the pair (0.01, 1.9901). From y = 1.9901 one round leads to (0.01, 1.9901).
+  lean:
+    scope: To be written.
+    status: open
+- id: m11
+  place: The end of the problem "How often does a round halve the error?"
+  claim: >-
+    For n >= 2 let k(n) be the least natural number k with cos(pi/(n+1))^k <= 1/2. Then k(n)/(n+1)^2 tends to 2 log(2)/pi^2 as n tends to infinity.
+  lean:
+    scope: To be written.
+    status: open

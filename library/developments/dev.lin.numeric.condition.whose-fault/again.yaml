@@ -1,0 +1,33 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: "Two directions"
+  ask: >-
+    Why is the condition number a quotient of two stretchings, and not just the largest one?
+  say: >-
+    Let $Ax = b \ne 0$ with an invertible $A$. An error $e$ of the right side can become an error of the answer that is
+    $\frac{1}{\sigma_{\min}}$ times as long. But we compare it with the answer, and the answer itself is at least
+    $\frac{\|b\|}{\sigma_{\max}}$ long. The worst case joins the two: $b$ on the long axis and $e$ on the short one.
+- part: "Put it in and look"
+  ask: >-
+    How can an answer be far from the truth and still satisfy the equations very well?
+  say: >-
+    The error may lie in a direction that the matrix hardly sees. If $A(y - x)$ is tiny although $y - x$ is not, the residual is tiny too,
+    because $b - Ay = -A(y - x)$. So of two answers the one with the smaller residual need not be the nearer one.
+- part: "A different question, answered exactly"
+  ask: >-
+    What does the residual measure, if not the distance to the true answer?
+  say: >-
+    How little the *question* has to be changed so that this answer is exactly right. Relative to the sizes of $A$ and $b \ne 0$, the
+    smallest change is $\frac{\|r\|}{\|A\|\,\|y\| + \|b\|}$, the backward error.
+- part: "Two numbers that must not be mixed up"
+  ask: >-
+    Which number speaks about the work, and which about the problem? What do they say together?
+  say: >-
+    The backward error $\varepsilon$ speaks about the work, and the condition number $\kappa$ about the problem. If $A$ is invertible, $b
+    \ne 0$ and $\varepsilon\kappa < 1$, the relative error of the answer is at most $\frac{2\varepsilon\kappa}{1 - \varepsilon\kappa}$.
+- part: "How near is disaster?"
+  ask: >-
+    Why does the determinant not tell you how near an invertible matrix is to one without an inverse? What does?
+  say: >-
+    The determinant changes with the units. The matrix $\frac{1}{1000}$ times the identity has a tiny determinant and is as good as a matrix
+    can be. The relative distance to the nearest matrix without an inverse is $\frac{1}{\kappa(A)}$: one undoes what $A$ makes of the vector
+    that it squeezes most.

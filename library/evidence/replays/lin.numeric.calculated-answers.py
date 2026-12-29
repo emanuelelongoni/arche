@@ -205,6 +205,26 @@ out["rate at which the zero z moves when the coefficient of x^19 changes"] = rat
 roots = np.roots([float(c) for c in coef])
 out["zeros found from the rounded coefficients"] = sorted([round(float(z.real), 4) for z in roots])
 
+
+def exact_zero(p, lo, hi):
+    """A zero of the polynomial between two points where its signs differ, by bisection in exact fractions."""
+    def value(t):
+        s = Fraction(0)
+        for a in p:
+            s = s * t + a
+        return s
+    below = value(lo) > 0
+    assert (value(hi) > 0) != below
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if (value(mid) > 0) == below else (lo, mid)
+    return float(lo)
+
+
+rounded = [Fraction(float(c)) for c in coef]
+out["true zeros 13, 14, 15 of the polynomial with the rounded coefficients"] = [
+    round(exact_zero(rounded, z - Fraction(1, 2), z + Fraction(1, 2)), 5) for z in (13, 14, 15)]
+
 A = np.array([[2., 1.], [1., 2.]])
 hist = [A.tolist()]
 for k in range(4):

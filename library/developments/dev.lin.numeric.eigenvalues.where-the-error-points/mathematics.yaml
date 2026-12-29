@@ -1,0 +1,113 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: For A with rows (1, 0.99), (0.99, 1) the solution of Av=(1,0) is (100/1.99, -99/1.99). The quotient of the second
+    and the first entry of A^(-k)(1,0) is for k = 1, 2, 3 within 10^(-8) of -0.99, -0.99994950, -0.99999975.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1/Inverse.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.Inverse.opening
+    scope: "Unique real solution and all three ratios with nonzero denominators and strict absolute errors below 10⁻⁸."
+- id: m2
+  place: '"But is it not foolish"'
+  claim: Let A be real symmetric and mu a real number that is not an eigenvalue. The greatest stretching of (A - mu I)^(-1)
+    is 1/|lambda - mu| for an eigenvalue lambda nearest to mu, and it is reached on the eigenvectors for lambda.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1/Stretch.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.Stretch.m2
+    scope: "For symmetric maps on nonzero finite-dimensional real inner product spaces, proves shifted invertibility, existence of a nearest eigenvalue, the sharp inverse norm bound and equality on every nearest eigenspace including ties."
+- id: m3
+  place: '"And where are the powers of A?"'
+  claim: Let A be an invertible complex matrix, A_1 = A, A_k = Q_k R_k with unitary Q_k and upper triangular R_k, A_(k+1)
+    = R_k Q_k. Then A^k = (Q_1...Q_k)(R_k...R_1), A_(k+1) = (Q_1...Q_k)^(-1) A (Q_1...Q_k), and the first j columns of Q_1...Q_k
+    span the image of the first j axes under A^k.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1/QR.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.QR.m3
+    scope: "With A 0 denoting the initial matrix, proves the ordered product and similarity formulas and all initial column spans for arbitrary unitary and upper triangular QR factors of invertible complex matrices."
+- id: m4
+  place: The example with three matrices
+  claim: Let every R_k have a positive diagonal. For A with rows (2,1),(1,2) the next matrices are (1/5)(14,3;3,6), (1/41)(122,9;9,42), and the entry beside the
+    diagonal of the one after that is 27/365.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1/Steps.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.Steps.example_steps
+    scope: "Existence and all three exact iterates for every QR iteration with the reading’s positive diagonal convention on R, which fixes the off-diagonal signs."
+- id: m5
+  place: Margin note on the order
+  claim: For the diagonal matrix with the entries 1 and 2 every A_k is equal to A.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1/Steps.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.Steps.diagonal
+    scope: "Existence and constancy at every step for the diagonal example under the QR theorem’s positive diagonal convention."
+- id: m6
+  place: Margin note on companion matrices
+  claim: The matrix with rows (0,-q), (1,-p) has the characteristic polynomial t^2+pt+q. The matrix with rows (0,0,-c),
+    (1,0,-b), (0,1,-a) has t^3+at^2+bt+c.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1/Polynomials.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.Polynomials.companions
+    scope: "Both companion characteristic polynomials by determinant expansion over every commutative ring."
+- id: m7
+  place: '"the zero 16 moves by about"'
+  claim: Let P(t) = (t-1)(t-2)...(t-20). Its coefficient of t^19 is -210. There is a differentiable function z near e=0
+    with z(0)=16 and P(z(e)) + e z(e)^19 = 0, and |z'(0)| = 16^19/(15! 4!), which lies between 2.40*10^9 and 2.41*10^9.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1/Root.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.Root.certificate
+    scope: "Proves the coefficient and a differentiable local root through 16 by inverting −P(t)/t^19, with signed derivative, absolute value and both strict bounds."
+- id: m8
+  place: Solution of "A test for a calculated eigenvalue"
+  claim: For e > 0 let A be diagonal with entries 1 and 1+e, y=(1,1). Then |Ay-y| = e <= e|y|, and y is at the angle of
+    45 degrees to each of the two lines of eigenvectors of A.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1/Angle.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.Angle.certificate
+    scope: "Euclidean residual equals e and meets the stated bound. The eigenvectors are exactly the nonzero axis vectors, and the unoriented angle to either line is pi/4 via absolute normalized dot product."
+- id: m9
+  place: Problem "Two eigenvalues from two steps"
+  claim: Let a real symmetric matrix with rows (a,c),(c,d), a >= d, have the eigenvalues l1 > l2. Then a > l2 and l1-a =
+    d-l2 = c^2/(a-l2).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1/Polynomials.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints1.Polynomials.diagonalError
+    scope: "For the two ordered real eigenvalues and a ≥ d, derives the trace relation, strict positivity of a minus the smaller eigenvalue and both error identities."
+- id: m10
+  place: '"it turns, for nearly all pairs of vectors, into", with its picture'
+  claim: >-
+    Let A be a complex n by n matrix, n >= 2, whose eigenvalues satisfy |l1| > |l2| > ... > |ln| > 0, with the basis v1, ..., vn of eigenvectors.
+    Let the projections of x and y onto the coordinates of v1 and v2 be linearly independent. Then for large k the vectors A^k x and A^k y span a plane, and
+    these planes converge to the plane of v1 and v2 (the orthogonal projections onto them converge). The pairs (x, y) without the condition
+    have the measure zero.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints3/Iteration.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints3.Iteration.certificate
+    scope: "Eventual dimension two and operator norm convergence of orthogonal projections for independent leading eigenbasis coordinates. Proves the exceptional pairs have product Haar measure zero. Only the two leading gaps are needed."
+- id: m11
+  place: Problem "Two eigenvalues from two steps", the last question
+  claim: >-
+    Let a real symmetric matrix with rows (a,c),(c,d), a >= d, have the eigenvalues l1 > l2, and g = l1 - l2. Then c^2/g <= l1 - a <= 2c^2/g.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints3/Gap.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints3.Gap.certificate
+    scope: "Both inclusive bounds for arbitrary real symmetric two by two matrices with distinct ordered eigenvalues and a ≥ d, including c = 0."
+- id: m12
+  place: Solution of "A polynomial as a matrix"
+  claim: >-
+    Let A_1 be a real invertible matrix with an eigenvalue that is not real, and A_(k+1) = R_k Q_k, where A_k = Q_k R_k with orthogonal real Q_k and
+    real upper triangular R_k. Then the diagonal entries of A_k do not converge to the eigenvalues of A_1, in any order.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints3/RealQR.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevLinNumericEigenvaluesWhereTheErrorPoints3.RealQR.certificate
+    scope: "For any real matrix sequence starting at A₁, excludes diagonal convergence to every ordering covering its complex eigenvalues if one is nonreal. This includes all the stated QR iterations."

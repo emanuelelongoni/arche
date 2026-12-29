@@ -52,7 +52,7 @@ A walker who surely comes home again and again is home infinitely often on avera
 :::pause no
 Does this settle the question? Must something that happens infinitely often on average surely happen infinitely often?
 +++
-No. Toss a coin until it shows heads for the first time. If this takes $k$ tosses, you get $2^k$ presents. This has the chance $\tfrac1{2^k}$, so each $k$ contributes one present to the average, and the average is infinite. But every time you get only finitely many presents.
+No. Toss a coin until it shows heads for the first time. If this takes $k$ tosses, you get $2^k$ presents. This has the chance $\tfrac1{2^k}$, so each $k$ contributes one present to the average, and the average is infinite. But the chance that heads comes up at some time is $1$, and then you get only finitely many presents.
 :::
 
 ::drills mean

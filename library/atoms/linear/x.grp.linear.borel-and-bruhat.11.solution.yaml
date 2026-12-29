@@ -20,8 +20,14 @@ references:
 - grp.linear.false-double-cosets-multiply
 annotations:
   technique_note:
-  - None from the registry. Part (a) counts the solutions $y$ of $xy \in B$ as a coset; part (c) uses
-    that a set stable under $B$ on both sides is a union of double cosets.
+  - None from the registry. Part (a) counts the solutions $y$ of $xy \in B$ as a coset; part (c) uses that a set
+    stable under $B$ on both sides is a union of double cosets.
   related_uses:
-  - '[[grp.linear.false-double-cosets-multiply]]; the same computation for a subgroup $H$ of index $2$
-    in place of $B$, where the product of two elements outside $H$ always lies in $H$, is [[grp.cosets.index-two-parity]].'
+  - '[[grp.linear.false-double-cosets-multiply]]; the same computation for a subgroup $H$ of index $2$ in place
+    of $B$, where the product of two elements outside $H$ always lies in $H$, is [[grp.cosets.index-two-parity]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B16.lean
+  declaration: Arche.Lessons.Sol.L4.B16.productsInBigCell
+  scope: Every element of GL_2 over any field is a product of two matrices with non-zero lower left entry; over
+    a finite field with q elements the number of pairs with product in B is q^3(q-1)^4 and the probability is 1/q.
+    The identification of that set with BwB is taken from the wording of the exercise and not re-proved.

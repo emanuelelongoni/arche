@@ -5,7 +5,7 @@ status: draft
 body: |-
   $G = S_3$ and $x = (1\,2)$. Then $C_{S_3}((1\,2)) = \lbrace e, (1\,2) \rbrace$, and $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$ is not in it. No smaller group will do: every group of order less than $6$ is abelian ([[grp.zoo.smallest-nonabelian-group]]), and there every centraliser is the whole group.
 
-  *Where the argument fails.* Conjugating $C_G(x)$ by $g$ gives the centraliser of a different element: $g C_G(x) g^{-1} = C_G(g x g^{-1})$ ([[grp.cosets.centraliser-of-conjugate]]). Here $(1\,3) C(1\,2) (1\,3)^{-1} = C((2\,3)) = \lbrace e, (2\,3) \rbrace$. The centraliser of $x$ is normal when $x$ is fixed by every conjugation, and more generally the centraliser of a normal subgroup is normal (Exercise 15).
+  *Where the argument fails.* Conjugating $C_G(x)$ by $g$ gives the centraliser of the conjugate $g x g^{-1}$, which may be a different element: $g C_G(x) g^{-1} = C_G(g x g^{-1})$ ([[grp.cosets.centraliser-of-conjugate]]). Here $(1\,3) C(1\,2) (1\,3)^{-1} = C((2\,3)) = \lbrace e, (2\,3) \rbrace$. The centraliser of $x$ is normal when $x$ is fixed by every conjugation, and more generally the centraliser of a normal subgroup is normal (Exercise 15).
 source:
   path: lessons/groups/cosets/12-centre-and-centralisers.md
   first: 419
@@ -21,3 +21,8 @@ requires:
 - atom: grp.zoo.smallest-nonabelian-group
   capability: apply
   reason: Smaller groups are abelian, so there each centraliser is the whole group.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B29.lean
+  declaration: Arche.Lessons.Sol.L1.B29.centraliserIsNormal
+  scope: The centraliser of (12) in S_3 is not normal, no group of order below 6 is a witness, and the false claim
+    is false. The closing general remarks on when a centraliser is normal are left out.

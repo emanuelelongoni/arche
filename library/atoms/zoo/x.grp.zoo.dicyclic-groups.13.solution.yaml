@@ -21,8 +21,8 @@ source:
 solves: x.grp.zoo.dicyclic-groups.13
 techniques:
 - atom: tech.let-the-group-act
-  citation: '[[tech.let-the-group-act]]: the question about subgroups of $S_m$ is turned into one about
-    orbits and stabilisers.'
+  citation: '[[tech.let-the-group-act]]: the question about subgroups of $S_m$ is turned into one about orbits and
+    stabilisers.'
 references:
 - grp.actions.cauchy
 - grp.actions.coset-action
@@ -33,9 +33,14 @@ references:
 - tech.let-the-group-act
 annotations:
   technique_note:
-  - '[[tech.let-the-group-act]]: the question about subgroups of $S_m$ is turned into one about orbits
-    and stabilisers.'
+  - '[[tech.let-the-group-act]]: the question about subgroups of $S_m$ is turned into one about orbits and stabilisers.'
   related_uses:
-  - 'The same argument shows that $Q_8$ is not a subgroup of $S_7$: every subgroup other than $\lbrace
-    e \rbrace$ contains $-1$, so a faithful action has an orbit of size $8$ ([[grp.zoo.q8]]). The kernel
-    of the action on the cosets of $H$ is the core of $H$ ([[grp.cosets.core]], [[grp.actions.coset-action]]).'
+  - 'The same argument shows that $Q_8$ is not a subgroup of $S_7$: every subgroup other than $\lbrace e \rbrace$
+    contains $-1$, so a faithful action has an orbit of size $8$ ([[grp.zoo.q8]]). The kernel of the action on the
+    cosets of $H$ is the core of $H$ ([[grp.cosets.core]], [[grp.actions.coset-action]]).'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B15.lean
+  declaration: Arche.Lessons.Sol.L8.B15.smallest_symmetric_group_with_dic3
+  scope: 7 is the least m such that Dic_3 embeds in S_m, with the given permutations x and y of 7 points, their
+    orders and relations, the subgroup they generate being the image, and its orbits of sizes 3 and 4. The orbit
+    lower bound uses the point stabilisers directly, not their conjugates.

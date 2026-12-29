@@ -3,8 +3,8 @@ kind: proof
 cluster: prob-walks
 status: draft
 title: Give each meeting a weight
-gist: Each meeting counts with one divided by its height. The mean of the total weight is finite, but every meeting promises
-  more meetings with a total weight above a fixed bound.
+gist: Each meeting counts with one divided by its height. The mean of the total weight is finite, but every meeting
+  promises more meetings with a total weight above a fixed bound.
 body: |-
   *The idea*
 
@@ -132,9 +132,15 @@ hypotheses:
   - s7
 techniques:
 - atom: tech.compute-one-thing-in-two-ways
-  citation: The mean weight of all late meetings is small because the chances are small, and it is at least a fixed part
-    of the chance of a late meeting.
+  citation: The mean weight of all late meetings is small because the chances are small, and it is at least a fixed
+    part of the chance of a late meeting.
   distance: 3
   span:
   - s4
   - s6
+lean:
+  path: lean/Arche/Lessons/Astra/ProbWalksChanceAndNets1/Comb.lean
+  declaration: Arche.Lessons.Astra.ProbWalksChanceAndNets1.Comb.certificate
+  scope: All three parts for simple walks on the integer comb, with independence of the two paths. Uses Pólya and
+    the energy comparison, the gate and weighted meetings, and reversal. Proves a stronger gate count bound directly,
+    uses the finite quadratic Doob estimate and stops a finite search at the first late meeting before taking limits.

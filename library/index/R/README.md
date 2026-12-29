@@ -35,9 +35,9 @@ passage carries the link.
 | [6. Polynomials](chapter-6.md) | 149 | 140 | 9 | 0 | 0 | 35 of 35 | 0 of 0 | 58 of 67 | 25 of 34 | 119 of 149 | 0 of 149 | 61 |
 | [7. Chain conditions](chapter-7.md) | 52 | 46 | 6 | 0 | 0 | 12 of 12 | 0 of 0 | 28 of 28 | 10 of 11 | 43 of 52 | 0 of 52 | 17 |
 | [Appendix A. Background](chapter-A.md) | 29 | 26 | 3 | 0 | 0 | 0 of 0 | 0 of 0 | 7 of 7 | 0 of 0 | 16 of 29 | 0 of 29 | 5 |
-| [Appendix B. Ordered sets](chapter-B.md) | 67 | 60 | 7 | 0 | 0 | 20 of 20 | 0 of 0 | 16 of 16 | 0 of 0 | 20 of 67 | 2 of 67 | 17 |
+| [Appendix B. Ordered sets](chapter-B.md) | 67 | 60 | 7 | 0 | 0 | 20 of 20 | 0 of 0 | 16 of 16 | 0 of 0 | 21 of 67 | 2 of 67 | 17 |
 | [Front and back matter](chapter-F.md) | 7 | 7 | 0 | 0 | 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 1 of 7 | 0 of 7 | 3 |
-| **Whole book** | 839 | 764 | 75 | 0 | 0 | 217 of 217 | 3 of 3 | 274 of 291 | 160 of 181 | 653 of 839 | 3 of 839 | 286 |
+| **Whole book** | 839 | 764 | 75 | 0 | 0 | 217 of 217 | 3 of 3 | 274 of 291 | 160 of 181 | 654 of 839 | 3 of 839 | 286 |
 <!-- /table -->
 
 ## Conventions

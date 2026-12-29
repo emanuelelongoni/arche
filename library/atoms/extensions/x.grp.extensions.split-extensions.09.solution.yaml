@@ -29,6 +29,11 @@ annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'
   related_uses:
-  - The case $g = 1$ is the splitting $C_n \cong C_d \times C_m$ of [[grp.products.crt]]. Coprime orders
-    guarantee a complement in general by [[grp.extensions.schur-zassenhaus-abelian-kernel]]; here, conversely,
-    without coprimality there is none.
+  - The case $g = 1$ is the splitting $C_n \cong C_d \times C_m$ of [[grp.products.crt]]. Coprime orders guarantee
+    a complement in general by [[grp.extensions.schur-zassenhaus-abelian-kernel]]; here, conversely, without coprimality
+    there is none.
+lean:
+  path: lean/Arche/Lessons/Sol/First/B04.lean
+  declaration: Arche.Lessons.Sol.First.B04.cyclic_complement_solution
+  scope: In every finite cyclic group, a subgroup of order d has a complement iff gcd(d, n/d) = 1; a complement
+    must be the unique subgroup of order n/d, which meets it in gcd(d, n/d) elements; the C_4 and C_6 examples.

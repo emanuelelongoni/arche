@@ -17,3 +17,10 @@ relations:
   reason: An upper bound of a maximal chain is a maximal element (the first proof of Zorn's lemma), and
     Zorn's lemma applied to the chains containing a given chain gives a maximal chain (the second proof
     of Hausdorff's principle); both directions use no choice.
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: It defines chains and maximal chains.
+- atom: grp.order.axiom-of-choice
+  capability: state
+  reason: The theorem assumes it.

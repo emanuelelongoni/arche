@@ -32,8 +32,8 @@ annotations:
   technique_note:
   - '[[tech.rule-out-cyclic-central-quotient]], [[tech.act-by-conjugation-on-elements]].'
   related_uses:
-  - '[[grp.classification.order-up-to-7]] identifies $G$ as $S_3$; [[grp.actions.class-equation]] is the
-    general form of the sum used here.'
+  - '[[grp.classification.order-up-to-7]] identifies $G$ as $S_3$; [[grp.actions.class-equation]] is the general
+    form of the sum used here.'
 requires:
 - atom: grp.cosets.central-quotient-not-prime
   capability: apply
@@ -47,3 +47,8 @@ requires:
 - atom: grp.actions.class-size-finite-order
   capability: apply
   reason: The class size from the order of the centraliser.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B46.lean
+  declaration: Arche.Lessons.Sol.L1.B46.q10
+  scope: Every non-abelian group of order 6 has trivial centre, centralisers of order 2 or 3 and one class of each
+    size 1, 2, 3; in S3 the classes of the 3-cycles and transpositions.

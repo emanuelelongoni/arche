@@ -4,8 +4,8 @@ cluster: linear
 status: draft
 refutes: grp.linear.false-special-orthogonal-matrices-fix-a-vector
 title: Minus the identity in even dimension
-gist: In even dimension its determinant is 1 and it moves every non-zero vector, and a quarter turn of
-  the plane does the same.
+gist: In even dimension its determinant is 1 and it moves every non-zero vector, and a quarter turn of the plane
+  does the same.
 body: |-
   *The witness*
 
@@ -28,11 +28,17 @@ parts:
 requires:
 - atom: grp.linear.fixed-vectors-of-orthogonal-matrices
   capability: apply
-  reason: Part 1 shows that the claim does hold in every odd dimension, so the even dimensions are exactly
-    where it fails.
+  reason: Part 1 shows that the claim does hold in every odd dimension, so the even dimensions are exactly where
+    it fails.
 references:
 - grp.linear.fixed-vectors-of-orthogonal-matrices
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 667
   last: 667
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B13.lean
+  declaration: Arche.Lessons.Sol.L4.B13.minusIdentity
+  scope: -I in SO(n) fixes only 0 for every even n, the quarter turn and its 4 by 4 block version fix only 0 and
+    the latter is neither I nor -I, det(A-I) = (-1)^n det(A-I) on SO(n), and for n at least 1 every element of SO(n)
+    has a fixed vector exactly when n is odd, so the claim is false.

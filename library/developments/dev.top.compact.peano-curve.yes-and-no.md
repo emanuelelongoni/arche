@@ -41,7 +41,7 @@ For $y = 0$ all answers are no. For $x = \frac12$ there are the lists $1, 0, 0, 
 
 ## When are two lists near?
 
-It remains to see that the walk does not jump. For this we look at the lists themselves. Let $S$ be the set of all endless lists of zeros and ones. Two lists are *near* if they agree in many places at the beginning. As a distance we may take
+It remains to see that the walk does not jump. For this we look at the lists themselves. Let $S$ be the set of all endless lists of zeros and ones, the *Cantor space*. Two lists are *near* if they agree in many places at the beginning. As a distance we may take
 $$d(a, b) = \sum_{n \ge 1} \frac{|a_n - b_n|}{2^n}.$$
 
 If two lists agree in the first $n$ places, their distance is at most $2^{-n}$. If the distance is less than $2^{-n}$, they agree in the first $n$ places. So [a sequence of lists converges exactly if each single place finally stands still][^coordinate].
@@ -92,7 +92,7 @@ No. A continuous bijection from a compact space to a Hausdorff space is [a homeo
 :::
 
 :::recall guess
-This was your guess. Which half of it was right?
+The walk comes to every point, and it does not jump. If you called a path thin, you were right about every early stage of it, for these consist of finitely many segments. Only the whole walk fills the square.
 :::
 
 ## Any shape will do
@@ -108,7 +108,7 @@ Can this be done with a circle, a ball, or a crooked compact thing? One needs on
 Let $X$ be a nonempty compact space with a distance. There is a continuous map from the space $S$ of all endless lists of zeros and ones to $X$ that reaches every point of $X$.
 :::
 
-*The pieces.* [For every size there are finitely many closed sets](/read/dev.top.compact.three-forms.one-more-axis) of at most this diameter that together make up $X$. Take such sets with diameters of at most $\frac12$. If there are, say, $5$ of them, three answers are enough to name them, for there are $8$ lists of three answers. The remaining names are given a second time. *Every list must name some piece, and every piece must have a name. Nobody asks for only one name.*
+*The pieces.* [For every radius finitely many balls make up $X$](/read/dev.top.compact.three-forms.one-more-axis). The closure of a ball of radius $r$ has a diameter of at most $2r$. So for every size there are finitely many closed sets of at most this diameter that together make up $X$. Take such sets with diameters of at most $\frac12$. If there are, say, $5$ of them, three answers are enough to name them, for there are $8$ lists of three answers. The remaining names are given a second time. *Every list must name some piece, and every piece must have a name. Nobody asks for only one name.*
 
 Now cut each piece $P$ again. Take finitely many closed sets with diameters of at most $\frac14$ that make up $X$, and use their intersections with $P$, as far as these are not empty. Name them by the next few answers. And so on.
 

@@ -105,7 +105,7 @@ The box of all $x \in \ell^2$ with $0 \le x_n \le a_n$ for all $n$ is compact if
 So the box with the edges $1, \frac12, \frac13, \dots$ is compact. It has infinitely many directions, and still it is small. The box with the edges $\frac1{\sqrt n}$ is not.
 
 :::recall box
-This was your guess.
+That the edges tend to $0$ is not enough. The sum of their squares must be finite. In the box with the edges $\frac1{\sqrt n}$ there is room for infinitely many points that stay apart.
 :::
 
 ## A net that covers its own errors
@@ -138,7 +138,7 @@ Nothing against it: three vectors may span the plane. But it cannot be true. Thr
 :::
 
 :::recall guess
-This was your first guess.
+No limit point is missing, for the ball is complete. What is missing is a finite net: for small radii finitely many balls are not enough. In a space of finite dimension they always are.
 :::
 
 ::drills nets

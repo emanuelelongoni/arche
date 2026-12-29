@@ -1,0 +1,42 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$\varphi$ has continuous derivatives'
+- id: B
+  says: '$\varphi$ is one to one'
+- id: C
+  says: '$\varphi^{-1}$ has continuous derivatives'
+lines:
+- says: 'For each closed cube $Q$ in $U$ we have $|\varphi(Q)| \le \int_Q|\det D\varphi|$. One cuts $Q$ into small cubes, on which $D\varphi$ is almost constant.'
+  uses: [A, C]
+- says: 'So $|\varphi(E)| \le \int_E|\det D\varphi|$ for each Borel set $E \subseteq U$, first for open sets, then from outside.'
+  uses: [1]
+- says: 'For a Borel set $F \subseteq V$ the set $E = \varphi^{-1}(F)$ has the image $F$. This is the inequality $\int_Vg \le \int_U(g \circ \varphi)\,|\det D\varphi|$ for the function $g$ that is $1$ on $F$ and $0$ elsewhere.'
+  uses: [2]
+- says: 'So this inequality holds for all Borel functions $g \ge 0$, by sums and increasing limits.'
+  uses: [3]
+- says: 'It holds for the inverse map too, and for the function $k = (g \circ \varphi)\,|\det D\varphi|$ on $U$: $\int_Uk \le \int_V(k \circ \varphi^{-1})\,|\det D(\varphi^{-1})|$.'
+  uses: [4, A, B, C]
+- says: 'The two determinants cancel, by the chain rule. So the right side is $\int_Vg$.'
+  uses: [5]
+- says: 'Both inequalities together give the formula.'
+  uses: [4, 6]
+without:
+  A:
+    instead: '$\varphi$ is only continuous'
+    stands: []
+    why: 'Line 1 falls. There need not be a derivative, and where it exists it need not tell how sets grow.'
+    still: All other lines rest on the first.
+    example: 'Let $K$ be a dust of the length $\frac12$ in $[0, 1]$, and let $\psi(t)$ be the integral from $0$ to $t$ of the distance from $K$. Then $\psi$ is strictly increasing on $(0, 1)$, with a continuous derivative. Let $\varphi$ be its inverse. It has a derivative except on $\psi(K)$, and this set has the length $0$. For $g = 1$ the left side is $1$, and the right side is the length of what lies outside of $K$, so $\frac12$.'
+  B:
+    instead: '$\varphi$ may take values several times'
+    stands: [1, 2, 3, 4]
+    why: 'Line 5 falls: there is no inverse map. Here one needs that each point of $U$ has a small open set around it on which $\varphi$ has an inverse with continuous derivatives.'
+    still: The inequality of line 4 holds. An image that is covered several times is counted on the left only once.
+    example: 'Let $\varphi(x) = x^2$ on the set of all $x$ with $0 < |x| < 1$, and $g = 1$. The left side is $1$, and the right side is $2$.'
+  C:
+    instead: '$\varphi^{-1}$ is only continuous'
+    stands: []
+    why: 'Line 1 falls: the estimate with $D\varphi(a)^{-1}$ is not possible where the determinant is $0$. And line 5 has no derivative of the inverse.'
+    still: 'The formula remains true, but it needs one step more: the image of the set where $\det D\varphi = 0$ has the volume $0$. This is Sard’s theorem in its simplest case.'
+    example: 'Let $\varphi(x) = x^3$ on the line. The inverse is not differentiable at $0$. One may remove the point $0$ on both sides.'

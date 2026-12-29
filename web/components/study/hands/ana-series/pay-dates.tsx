@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Grip } from "../kit";
 import { clamp, dec } from "../numbers";
-import { coin } from "./bank";
+import { coin, coins } from "./bank";
 import "./series.css";
 
 const [L, S, B, H] = [50, 860, 330, 180];
@@ -22,6 +22,7 @@ export default function PayDates() {
   const way = levels.map((v, i) => `${i ? "V" : `M${X(0)} `}${Y(v)}H${X(times[i] ?? 1)}`).join("") + `V${Y(end)}`;
   const best = coin(EVEN.map((v) => v / 100));
   const gaps = [...d, 100].map((v, i) => v - (d[i - 1] ?? 0));
+  const money = coins(gaps);
   return (
     <>
       <p>This bank pays three times in the year and once at the end. For each part of the year it pays the same part of the hundred per cent. Pull the three dates.</p>
@@ -39,8 +40,8 @@ export default function PayDates() {
         <p>
           The coin is multiplied by {gaps.map((g, i) => `${i === 0 ? "" : i === 3 ? " and " : ", "}${dec(1 + g / 100, 2)}`).join("")}. These four always add up to 5.
         </p>
-        <p className="big">After the year you have {dec(end, 4)} coins.</p>
-        <p>{gaps.every((g) => g === 25) ? "This is the most that four payments can bring. Every step to other dates loses something." : gaps.some((g, i) => i > 0 && Math.abs(g - gaps[i - 1]) > 1) ? "The dotted line shows the most that four payments can bring. Take two neighbouring factors that are different, make them more alike, and you gain." : "You are nearly at the dotted line, the most that four payments can bring. No single step of a hundredth gains anything now, but one that loses nothing can open the way."}</p>
+        <p className="big">After the year you have {money.exact ? "" : "about "}{dec(money.v, 4)} coins.</p>
+        <p>{gaps.every((g) => g === 25) ? "This is the most that four payments can bring. Every step to other dates loses something." : gaps.some((g, i) => i > 0 && Math.abs(g - gaps[i - 1]) > 1) ? "The dotted line shows the most that four payments can bring. Take two neighbouring factors that differ by at least 0.02, move the date between them by one step, so that they come closer, and you gain." : "You are nearly at the dotted line, the most that four payments can bring. No single step of a hundredth gains anything now. But a step that only exchanges two neighbouring factors loses nothing, and one or two such steps open the way."}</p>
       </div>
     </>
   );

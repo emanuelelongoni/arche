@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Scrub } from "../kit";
-import { clamp, dec } from "../numbers";
+import { about, clamp } from "../numbers";
 import { fact, rest, whole } from "./bank";
 import "./series.css";
 
@@ -37,7 +37,7 @@ export default function YourFraction() {
           Your fraction becomes {big(yours)}, a whole number.
         </p>
         <p>
-          But <i>e</i> becomes {big(W)} and a bit more: {dec(r, 4)}, which is less than 1/{q}. There is no whole number between {big(W)} and {big(W + 1)}, so {p}/{q} is not <i>e</i>.
+          But <i>e</i> becomes {big(W)} and a bit more, {about(r, 4)}. As the text shows, this is more than 0 and less than 1/{q}. There is no whole number between {big(W)} and {big(W + 1)}, so {p}/{q} is not <i>e</i>.
         </p>
         <p>{near < 0 ? "Yours lies to the left." : near > 1 ? "Yours lies to the right." : near === 0 ? "Yours is the left one of the two. It misses." : "Yours is the right one of the two. It misses."} Try another one.</p>
       </div>

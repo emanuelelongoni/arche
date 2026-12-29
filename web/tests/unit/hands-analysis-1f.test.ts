@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { coin, fact, rest, whole } from "../../components/study/hands/ana-series/bank.ts";
+import { coin, coins, fact, rest, whole } from "../../components/study/hands/ana-series/bank.ts";
 import { block, ends, tips } from "../../components/study/hands/ana-series/books.ts";
 import { faded, fate, partial, plain, point, seen, share } from "../../components/study/hands/ana-series/border.ts";
 import { GAMMA, PIECES, between, blocks, estimate, over, quotient } from "../../components/study/hands/ana-series/factorials.ts";
@@ -41,6 +41,9 @@ test("blocks lie between their bounds", () => {
 test("equal dates are the best, and no fraction is e", () => {
   near(coin([0.25, 0.5, 0.75]), 1.25 ** 4);
   for (let a = 1; a < 98; a += 3) for (let b = a + 1; b < 99; b += 2) for (let c = b + 1; c < 100; c += 2) assert.ok(coin([a / 100, b / 100, c / 100]) <= 1.25 ** 4 + 1e-12);
+  assert.deepEqual(coins([6, 24, 25, 45]), coins([6, 25, 24, 45]));
+  assert.deepEqual(coins([25, 25, 25, 25]), { v: 2.4414, exact: false });
+  assert.deepEqual(coins([50, 50, 0, 0]), { v: 2.25, exact: true });
   assert.equal(whole(7), 13700);
   for (let q = 1; q <= 9; q++) {
     assert.ok(Number.isInteger(whole(q)));

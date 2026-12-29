@@ -4,16 +4,18 @@
     Why do the numbers $\left(1 + \frac1n\right)^n$ have a limit?
   say: >-
     They rise: put a factor $1$ to the $n$ equal factors, and make all $n + 1$ factors equal without changing
-    their sum. The product grows. In the same way $\left(1 + \frac1n\right)^{n + 1}$ falls. Each number of the
-    first kind is smaller than each of the second, so both sequences settle, and at the same number, $e$.
+    their sum. The product grows. For the same reason the numbers $1 / \left(1 + \frac1n\right)^{n + 1}$ rise, so the numbers
+    $\left(1 + \frac1n\right)^{n + 1}$ fall. Each number of the
+    first kind is smaller than each of the second, so both sequences have a limit. The two numbers with the same $n$
+    differ by less than $\frac4n$, so it is the same limit, $e$.
 - part: 'The interest and its interest'
   ask: >-
     How does the bank lead to $1 + \frac1{1!} + \frac1{2!} + \cdots$, and where must one be careful?
   say: >-
     Sort the money into the coin, its interest, the interest on the interest, and so on. The heap number $k$ is
     $\binom nk\frac1{n^k}$, never more than $\frac1{k!}$, and it goes to $\frac1{k!}$. The number of heaps grows
-    with $n$, so a limit in every heap is not enough. That no heap is larger than $\frac1{k!}$ closes the gap from
-    above, and finitely many heaps close it from below.
+    with $n$, so a limit in every heap is not enough. Let $s$ be the sum of all $\frac1{k!}$. No heap is larger than $\frac1{k!}$, so
+    the money is never more than $s$. And for every number below $s$ finitely many heaps are enough to get above it, if $n$ is large.
 - part: 'How little is missing'
   ask: >-
     Why is $e$ not a fraction?

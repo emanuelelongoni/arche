@@ -1,0 +1,32 @@
+id: ana.flux.four-laws
+kind: statement
+cluster: ana-flux
+status: draft
+title: Four laws about edges
+gist: Maxwell's equations at each point say the same as four laws about the flux through closed surfaces and the work
+  round loops.
+body: |
+  Let $I\subseteq\mathbb R$ be an open interval, let $U\subseteq\mathbb R^3$ be open, and let $E,B,j:I\times U\to\mathbb R^3$ and $\rho:I\times U\to\mathbb R$ be smooth. Let $\varepsilon_0,\mu_0>0$. Divergence and curl are taken for the variables in $U$, at a fixed time.
+
+  A *patch* is a smooth map $c$ from an open neighbourhood of the closed unit disc $\overline{\mathbb D}\subseteq\mathbb R^2$ to $U$. Its *loop* is $\partial c(s)=c(\cos s,\sin s)$ for $0\le s\le2\pi$. The *flux* of a field $F$ through it is $\int_cF=\int_{\overline{\mathbb D}}\langle F(c),\frac{\partial c}{\partial x}\times\frac{\partial c}{\partial y}\rangle\,dx\,dy$. For a closed ball $K$ in $U$ the flux of $F$ out of it, $\int_{\partial K}F$, is the integral of $\langle F,\nu\rangle$ over the sphere, where $\nu$ is the unit vector outwards. The patches and balls do not move.
+
+  Each of the four equations on the left holds on $I\times U$ if and only if the law on the right holds at each time, for all closed balls $K\subseteq U$ or for all patches $c$ in $U$.
+
+  1. $\operatorname{div}E=\frac\rho{\varepsilon_0}$; $\quad\int_{\partial K}E=\frac1{\varepsilon_0}\int_K\rho$.
+  2. $\operatorname{div}B=0$; $\quad\int_{\partial K}B=0$.
+  3. $\operatorname{curl}E=-\frac{\partial B}{\partial t}$; $\quad\int_{\partial c}E=-\frac d{dt}\int_cB$.
+  4. $\operatorname{curl}B=\mu_0j+\varepsilon_0\mu_0\frac{\partial E}{\partial t}$; $\quad\int_{\partial c}B=\mu_0\int_cj+\varepsilon_0\mu_0\frac d{dt}\int_cE$.
+
+  For the laws 3 and 4 it is enough that they hold for all flat round discs, $c(x,y)=a+r(xe+yf)$ with $r>0$ and orthonormal vectors $e,f$.
+source:
+  path: docs/proposals/levels/designs/flux.yaml
+  original: true
+references: []
+requires:
+- atom: ana.forms.vector-fields
+  capability: read
+  reason: The curl and the divergence of a field in space.
+relations:
+- relation: illuminates
+  target: ana.forms.maxwell
+  reason: There the same equations are two equations between forms, in units in which the constants are one.

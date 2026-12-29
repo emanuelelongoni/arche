@@ -1,0 +1,149 @@
+owner: dev.ana.flux.light.two-numbers
+piles:
+- name: laws
+  title: Which law?
+  show: 2
+  place: after the charged ball
+  note: '*Closed surface or loop?* Then ask what is inside, or what changes.'
+  items:
+  - id: dev.ana.flux.light.two-numbers/which-law
+    marks:
+      purpose: read-an-integral-law
+      capability: recognise
+      about:
+      - ana.flux.four-laws
+      needs: []
+      world: space
+      load: 1
+      belief: The magnet carries a charge into the ring.
+    form: choice
+    question: A bar magnet is pushed quickly into a ring of copper wire, and a current flows in the ring. Which law speaks about this?
+    options:
+    - 'the first: charges and the flux of $E$'
+    - 'the second: no magnetic charge'
+    - 'the third: the change of the flux of $B$'
+    - 'the fourth: currents and the work of $B$'
+    notes:
+    - There is no charge in the magnet.
+    - It says nothing about time.
+    - ''
+    - It would give a magnetic field.
+    answer: 2
+    explanation: The flux of $B$ through the ring grows. So the work of $E$ round the ring is not $0$, and this drives the charges in the wire.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.flux.light.two-numbers/field-of-wire
+    marks:
+      purpose: work-round-a-wire
+      capability: apply
+      about:
+      - ana.flux.four-laws
+      needs: []
+      world: space
+      load: 1
+      belief: It decreases with the square of the distance.
+    form: numbers
+    question: A long straight wire carries a steady current $I$. The magnetic field goes round it in circles and depends only on the distance $r$. At the
+      distance $1$ it has the strength $6$. How strong is it at the distance $3$?
+    answer: 2
+    explanation: The work round the circle is $2\pi r \cdot h(r) = \mu_0I$, for each $r$. So $h(r)$ is proportional to $\frac1r$.
+    lean:
+      status: open
+      scope: To be written.
+- name: missing
+  title: What is forced
+  show: 2
+  place: after the two fields that keep each other going
+  note: '*The divergence of a curl is $0$.* So the divergence of the other side must be $0$ too.'
+  items:
+  - id: dev.ana.flux.light.two-numbers/possible-magnetic
+    marks:
+      purpose: field-without-sources
+      capability: apply
+      about:
+      - ana.flux.four-laws
+      needs: []
+      world: space
+      load: 1
+      belief: Every field can be a magnetic field.
+    form: numbers
+    question: For which number $a$ can $(ax, 2y, -5z)$ be a magnetic field?
+    answer: 3
+    explanation: The divergence $a + 2 - 5$ must be $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.flux.light.two-numbers/changing-field
+    marks:
+      purpose: curl-from-the-rate
+      capability: apply
+      about:
+      - ana.flux.four-laws
+      needs: []
+      world: space
+      load: 1
+      belief: The field is the same at each place, so there is no work.
+    form: numbers
+    question: At some place the magnetic field is $(0, 0, 4t)$ near a flat circular loop with the radius $1$ in the plane $z = 0$. The work of $E$ round
+      the loop, counterclockwise seen from above, is $c\pi$. What is $c$?
+    answer: -4
+    explanation: The flux through the disc is $4\pi t$, and it grows at the rate $4\pi$. The third law has a minus sign.
+    lean:
+      status: open
+      scope: To be written.
+- name: numbers
+  title: Speeds and lengths
+  show: 2
+  place: after the numbers of today
+  note: '*The speed is one over the root of the product.*'
+  items:
+  - id: dev.ana.flux.light.two-numbers/in-glass
+    marks:
+      purpose: speed-from-constants
+      capability: apply
+      about:
+      - ana.flux.light
+      needs: []
+      world: space
+      load: 1
+      belief: It is $\frac c{2.25}$.
+    form: numbers
+    question: In a kind of glass the laws hold with $2.25\,\varepsilon_0$ in place of $\varepsilon_0$, and the same $\mu_0$. Which part of the speed $c$
+      has light in this glass?
+    answer: 2/3
+    explanation: The speed is $\frac1{\sqrt{2.25\,\varepsilon_0\mu_0}} = \frac c{1.5}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.flux.light.two-numbers/which-waves
+    marks:
+      purpose: solutions-of-the-laws
+      capability: recognise
+      about:
+      - ana.flux.light
+      needs: []
+      world: space
+      load: 2
+      belief: Each solution of the wave equation is one.
+    form: choice
+    question: No charges, no currents, $c = 1$. Which of these electric fields can belong to a solution of the four laws, for a smooth $f$ that is $0$ outside an interval, but not everywhere?
+    many: true
+    options:
+    - $(f(x - t), 0, 0)$
+    - $(0, 0, f(x - t))$
+    - $(0, f(x - 2t), 0)$
+    - $(f(z + t), 0, 0)$
+    notes:
+    - What is its divergence?
+    - ''
+    - What is its speed?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: The divergence must be $0$, and each component must satisfy the wave equation. The first field has the divergence $f'(x - t)$. The third
+      one moves with the speed $2$. It would need $4f'' = f''$, so $f'' = 0$, and then $f$ would be $0$ everywhere. The last one moves in the direction $z$.
+    lean:
+      status: open
+      scope: To be written.

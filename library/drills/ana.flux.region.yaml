@@ -1,0 +1,97 @@
+owner: ana.flux.region
+piles:
+- name: first
+  title: Inside and border
+  show: 2
+  place: after the table of fields
+  note: '*Take the curl first.* If it is constant, the area is all that you need.'
+  items:
+  - id: ana.flux.region/ellipse
+    marks:
+      purpose: work-round-an-ellipse
+      capability: apply
+      about:
+      - ana.flux.region
+      needs: []
+      world: plane
+      load: 1
+      belief: One must put in a parametrisation.
+    form: numbers
+    question: What is the work of $(3y, 5x)$ round the ellipse $\frac{x^2}{25} + \frac{y^2}4 = 1$, counterclockwise, divided by $\pi$?
+    answer: 20
+    explanation: The curl is $5 - 3 = 2$, and the ellipse has the area $10\pi$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.flux.region/mean-of-x
+    marks:
+      purpose: work-with-a-variable-curl
+      capability: apply
+      about:
+      - ana.flux.region
+      needs: []
+      world: plane
+      load: 2
+      belief: It is $0$ on every circle, by symmetry.
+    form: numbers
+    question: What is the work of $(0, x^2)$ round the circle with the centre $(3, 1)$ and the radius $2$, counterclockwise, divided by $\pi$?
+    answer: 24
+    explanation: The curl is $2x$, and the mean of $x$ on the disc is $3$. So the work is $2 \cdot 3 \cdot 4\pi$.
+    lean:
+      status: open
+      scope: To be written.
+- name: use
+  title: Close it, turn it, cut it out
+  show: 2
+  place: after the way that is not closed
+  note: '*Is the way closed, is the inside on the left, is the field smooth inside?*'
+  items:
+  - id: ana.flux.region/clockwise
+    marks:
+      purpose: orientation-of-the-border
+      capability: apply
+      about:
+      - ana.flux.region
+      needs: []
+      world: plane
+      load: 1
+      belief: The order of the corners does not matter.
+    form: numbers
+    question: A triangle has the corners $(0, 0)$, $(0, 2)$, $(4, 0)$, and one walks through them in this order and back to the first. What is the work
+      of $(-y, 0)$?
+    answer: -4
+    explanation: The order is clockwise, so the inside is on the right. The curl is $1$ and the area is $4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.flux.region/which-hypothesis
+    marks:
+      purpose: hypotheses-of-green
+      capability: recognise
+      about:
+      - ana.flux.region
+      needs: []
+      world: plane
+      load: 1
+      belief: It is enough that the field is defined on the circle.
+    form: choice
+    question: For which of these fields may one use the theorem on the unit disc?
+    many: true
+    options:
+    - $(e^{xy}, \sin x)$
+    - $\frac1{x^2 + y^2}(x, y)$
+    - $\left(\ln(x^2 + y^2), 0\right)$
+    - $\frac1{(x - 2)^2 + y^2}(-y, x - 2)$
+    notes:
+    - ''
+    - Look at the origin.
+    - Look at the origin.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The second and the third field are not defined at the origin, which lies inside. The fourth one is not defined at $(2, 0)$, and this point
+      lies outside.
+    lean:
+      status: open
+      scope: To be written.

@@ -1,0 +1,52 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: own-planimeter
+  title: Build a planimeter
+  question: |-
+    Bend a stiff wire of about thirty centimetres into a flat U with a long middle part. Sharpen the one end to a point, and flatten the other one to a small blade that lies in the direction of the middle part. This is the planimeter of Prytz. The blade can move only in the direction in which it points.
+
+    1. Lead the point from the middle of a region to its border, once round it and back. Mark where the blade was at the beginning and at the end. Compare the length of the wire times the distance of the two marks with the area, for some figures whose area you know.
+    2. The two ends sweep an area between them. Write down how a small motion of the wire changes this area. Which part is missing, compared with the instrument with a wheel?
+    3. Derive an approximate formula for the area. Say exactly what you neglect.
+    4. Make the wire twice as long, or the figure half as large. How does the error change? Does it help to begin near the centre of mass?
+    5. Walk round the figure clockwise. Can one combine the two results into a better one?
+  good:
+    - "The measurements are given with an estimate of how exactly one can read the marks."
+    - "The formula is derived from the motion of the wire, and the neglected terms are written down."
+    - "The error is studied by changing one thing at a time."
+    - "What you have proved and what you have only seen are kept apart."
+  why: |-
+    *Geometry and craft.* The theorem is exact, the instrument is not. The interesting part lies between them.
+- id: inside-of-a-planet
+  title: What is inside a planet?
+  question: |-
+    One can measure the mass of a planet, its radius, and how it resists a change of its rotation. Nobody has looked inside.
+
+    1. A planet consists of even shells. What can one find out about the densities from the pull outside? Construct two planets with the same radius and the same pull everywhere outside, and with quite different insides.
+    2. How does the pull change along a mine shaft in each of them? What would one have to measure to tell them apart, and how deep must the shaft be?
+    3. The moment of inertia is $\frac{8\pi}3\int_0^Rr^4\varrho(r)\,dr$. Which additional knowledge does it give? For a planet with a core and a mantle of constant densities, how many numbers are unknown, and how many are measured?
+    4. For the Earth the moment of inertia is about $0.33\,MR^2$. Compare it with a ball with the same density everywhere. What do you conclude?
+    5. The surface of a real planet is not a sphere, and the pull outside is not quite that of a point. Why is this good news for somebody who wants to know the inside?
+  good:
+    - "The two planets in the first part are given with numbers, and both have positive densities."
+    - "It is said which quantity cannot be determined, and by which argument."
+    - "The comparison in the fourth part is a calculation, and it is said what it does not show."
+    - "The last part names one thing that can be measured from a satellite."
+  why: |-
+    *Mathematics and the Earth.* The theorem that makes the calculation easy is the same one that hides the inside.
+- id: laws-on-a-net
+  title: The laws on a net
+  question: |-
+    Draw a net of squares. Put a number on each side: the work of a field along this side, to the right or upwards. Put nothing else.
+
+    1. When do the numbers come from heights at the corners? Formulate a condition on the single squares, and prove that it is enough for a rectangle of squares. What happens if one square is missing in the middle?
+    2. Now let the sides be wires. The numbers are currents. What does the first law of Kirchhoff say, that no charge piles up at a corner? Can each such current be written as a sum of currents round single squares?
+    3. Which currents are both: without a pile at any inner corner, and with heights? Calculate them for a net with a given height at the border. How many are there?
+    4. Continue the net into space, with cubes. Put numbers on the sides for $E$ and on the squares for $B$. Write the third of Maxwell's laws as a rule for a computer: how do the numbers on a square change in a short time step?
+    5. Show that with this rule the flux of $B$ out of each cube never changes, exactly and not only approximately. Why?
+  good:
+    - "The condition in the first part is proved by building the heights, and the hole is treated with one additional number."
+    - "It is counted how many independent conditions there are."
+    - "The rule in the fourth part has a definite sign for each side of each square."
+    - "The last part uses only that each side belongs to two squares of a cube."
+  why: |-
+    *Analysis, networks and computers.* Neighbours cancel. This is true before any limit, and a good calculation keeps it.

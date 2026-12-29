@@ -130,3 +130,30 @@ for (const [gens, n] of [[["1230", "3210"], 1], [["120", "102"], 0], [["1230", "
   const G = X.generated(gens);
   eq(G.filter((k) => k !== G[0] && G.every((g) => X.after(g, k) === X.after(k, g))).length, n);
 }
+// ties when rounding: the border s + t = -1/2 is right, and s + t = 1/2 is wrong
+eq([[100, 105, 795], [101, 104, 795]].map((v) => v.reduce((n, t) => n + X.rounded(t), 0)), [101, 100]);
+// the squares with their numbers add up to A for every walk, closed or not
+for (let k = 0; k < 300; k++) {
+  const w = any(14);
+  let sum = 0;
+  for (let i = -16; i < 16; i++) for (let j = -16; j < 16; j++) sum += X.around(w, i, j);
+  assert(sum === X.triple(w)[2]);
+}
+eq(X.around("abAB".repeat(10), 0, 0), 10), eq(X.short("abAB", 1), []);
+// a division of the clock with six hours whose lot of 0 is good and which does not fit
+{
+  const lot = [0, 1, 1, 0, 2, 2];
+  assert(lot[0] === lot[3] && lot[1] !== lot[4]);
+}
+// even and odd shifts: which moves come back, and what they make
+{
+  const V = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], mul = ([v, g], [w, h]) => [v.map((x, i) => x + g[i] * w[i]), g.map((x, i) => x * h[i])];
+  const one = ([v, g]) => v.every((x) => x === 0) && g.every((x) => x === 1), R = [-2, -1, 0, 1, 2];
+  const all = R.flatMap((a) => R.flatMap((b) => R.map((c) => [a, b, c]))).filter((v) => v.every((x) => (x - v[0]) % 2 === 0)).flatMap((v) => V.map((g) => [v, g]));
+  const back = all.filter((m) => one(m) || one(mul(m, m)) || one(mul(m, mul(m, m))) || one(mul(mul(m, m), mul(m, m))));
+  assert(back.length > 1 && back.every(([v]) => v.every((x) => x % 2 === 0)));
+  for (const i of upto(3)) {
+    const e = [0, 0, 0].map((_, j) => (j === i ? 2 : 0)), g = V.find((h) => h[i] === -1), p = [e, g], q = [[0, 0, 0], g];
+    assert(one(mul(p, p)) && one(mul(q, q))), eq(mul(p, q)[0], e);
+  }
+}

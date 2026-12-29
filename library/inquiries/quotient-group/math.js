@@ -54,11 +54,12 @@ export const border = (floor) => {
   while (p !== start);
   return w.length === all.length ? w : null;
 };
-/** Letters put together and threes struck out: a list of [letter, 1 or 2]. */
+/** Letters put together and every m equal ones struck out: a list of [letter, 1 to m - 1]. */
 export const short = (word, m = 3) => {
   const out = [];
   for (const l of word) {
-    const k = l.toLowerCase(), e = l === k ? 1 : m - 1, last = out.at(-1);
+        const k = l.toLowerCase(), e = (l === k ? 1 : m - 1) % m, last = out.at(-1);
+    if (!e) continue; // m = 1: every letter is nothing
     if (last?.[0] !== k) out.push([k, e]);
     else if (!(last[1] = (last[1] + e) % m)) out.pop();
   }
@@ -92,7 +93,8 @@ export const triple = (word) => {
   return [x, y, A];
 };
 export const together = ([x, y, A], [u, v, B]) => [x + u, y + v, A + B + x * v];
-/** How often the walk, closed by going down or up and then along the lowest line to the beginning, goes round the square with the lower left corner (i, j). */
+/** The steps upwards less those downwards that the walk makes to the right of the square with the lower left corner (i, j), in its row.
+ *  For a closed walk this says how often it goes round the square, counted with the square on the left. */
 export const round = (word, i, j) => {
   let x = 0, y = 0, n = 0;
   for (const l of word) {
@@ -102,6 +104,9 @@ export const round = (word, i, j) => {
   }
   return n;
 };
+
+/** The same for any walk, closed by going right or left to the line x = 0 and then along it to the beginning. Together these numbers are A. */
+export const around = (word, i, j) => round(word, i, j) - (i < 0 ? round(word, -Infinity, j) : 0);
 
 // games: a heap is ["h", n], a row of pins is ["p", n], and a position is a list of them
 const moves = ([kind, n]) => {

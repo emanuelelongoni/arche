@@ -20,11 +20,13 @@ Nobody has made a mistake. The newspaper has put the numbers into heaps. All sha
 :::try thirds
 How often does it go wrong with three parties? Suppose that the parts of the first two shares behind the point are independent of each other and anything at all, each with the same chance.
 +++ A hint
-Let $s$ and $t$ be the errors that rounding makes in the first and the second share. They lie between $-\frac12$ and $\frac12$. What is the error in the third share, if the sum comes out right?
+Let $s$ and $t$ be the errors that rounding makes in the first and the second share, rounded less exact. As halves are rounded up, an error is greater than $-\frac12$ and at most $\frac12$. What is the error in the third share, if the sum comes out right?
 +++ Another hint
 Draw a square with the side $1$ for all pairs $(s, t)$.
 +++ Ours
-All three errors together are the error of the sum. If the sum is right, the third error is $-s - t$, and that lies between $-\frac12$ and $\frac12$. If on the other hand $-s-t$ lies there, then $-s-t$ really is the third error, because it leads from the third share to a whole number, and the sum is right. So all depends on whether $s + t$ lies between $-\frac12$ and $\frac12$. In the square of all pairs this cuts off two corners. Each is a triangle, half of a square with the side $\frac12$, and has the area $\frac18$. So the sum is right with the chance $\frac34$.
+An error is greater than $-\frac12$ and at most $\frac12$. All three errors together are the error of the sum. If the sum is right, the third error is $-s - t$, so $-\frac12 < -s-t \le \frac12$. If on the other hand $-s-t$ lies within these limits, then it really is the third error, because it leads from the third share to a whole number, and the sum is right. So the sum is right exactly if $-\frac12 \le s + t < \frac12$.
+
+In the square of all pairs this cuts off two corners. Each is a triangle, half of a square with the side $\frac12$, and has the area $\frac18$. The borders have no area, so for the chance it does not matter which of them are included. The sum is right with the chance $\frac34$.
 :::
 
 One time in four the names do not add up. Could the newspaper have chosen better heaps?
@@ -34,13 +36,13 @@ Look at a case in which everything goes well. Throw all whole numbers with the s
 Now do the opposite. Forget the last digit and keep the others: $140, 141, \dots, 149$ are one heap. Then $142 + 153 = 295$, but $149 + 158 = 307$. The first summands are from one heap, and so are the second ones, and the sums are from different heaps. Rounding is of this kind. *The last digit may be kept and the others forgotten. The other way round it does not work.* Why?
 
 :::try step
-Divide the numbers, whole or not, into heaps in any way. Suppose that the heap of a sum depends only on the heaps of the two summands. Suppose that two numbers $u$ and $u + d$ lie in one heap. Show that then *every* number $x$ lies in one heap with $x + d$. What follows for rounding?
+Divide all numbers, whole or not, positive or negative, into heaps in any way. Suppose that the heap of a sum depends only on the heaps of the two summands. Suppose that two numbers $u$ and $u + d$ lie in one heap. Show that then *every* number $x$ lies in one heap with $x + d$. What follows for rounding?
 +++ A hint
 How does one come from $u$ to $x$?
 +++ Ours
 Add the number $x - u$ to both. From $u$ and $u + d$ one gets $x$ and $x + d$. The summands lay in one heap, and the second summand was the same. So the sums lie in one heap.
 
-If one rounds, $34.0$ and $34.3$ lie in one heap. If the heaps could be added, every number would lie in one heap with the number that is $0.3$ larger, and so with that which is $0.6$ larger, and so on. So $34$ would lie in one heap with $64$. Rounded shares must fail, however one places the borders, and rounding to tenths does not help either.
+If one rounds all numbers, $34.0$ and $34.3$ lie in one heap. If the heaps could be added, every number would lie in one heap with the number that is $0.3$ larger, and so with that which is $0.6$ larger, and so on. So $34$ would lie in one heap with $64$. Rounded shares must fail, however one places the borders, and rounding to tenths does not help either.
 :::
 
 So a heap cannot be a small region with borders. As soon as two things are the same, all things that differ by the same amount are the same.
@@ -59,7 +61,7 @@ Otherwise let $m$ be the smallest positive difference in a heap. Each $x$ lies i
 Let the whole numbers be divided into heaps, so that the heap of a sum depends only on the heaps of the summands. Then either each number is alone, or there is an $m \ge 1$ such that two numbers lie in one heap exactly if their difference is a multiple of $m$.
 :::
 
-There is nothing else. Whoever divides the whole numbers into heaps and wants to go on adding has only to say *which number counts as nothing*. If $m$ is to count as nothing, the rest follows.
+There is nothing else. To count as nothing means here to lie in the heap of $0$. Whoever divides the whole numbers into heaps and wants to go on adding has only to say *which is the smallest positive number that counts as nothing*, or that there is none. The rest follows. (It is not enough to say that $6$ counts as nothing. This is also so on the clocks with $1$, $2$ and $3$ hours.)
 
 :::answer 0
 **When can one calculate with heaps instead of things?** A first answer, however rough. You may think of the newspaper and of the last digit.
@@ -97,7 +99,7 @@ As an element $k$ of $K$ may be replaced by $1$, the product $kk'$ lies in the l
 The product $xk$ lies in the lot of $x \cdot 1 = x$. If on the other hand $y$ lies in the lot of $x$, then $x^{-1}y$ lies in the lot of $x^{-1}x = 1$. So $k = x^{-1}y$ is in $K$, and $y = xk$.
 :::
 
-So the whole division is known when one lot is known, the one with $1$. The element $gkg^{-1}$ is a **look** of $k$: undo $g$, do $k$, do $g$ again. The lot of $1$ must contain all looks of its elements. And this is enough.
+So if a division fits, all of it is known when one lot is known, the one with $1$. The element $gkg^{-1}$ is a **look** of $k$: undo $g$, do $k$, do $g$ again. The lot of $1$ must contain all looks of its elements. And from every set with these properties one can make a division that fits.
 
 :::try enough
 Let $K$ contain $1$, with two elements also their product, with each element what undoes it, and all its looks. Put $x$ and $y$ into one lot if $y = xk$ with a $k$ in $K$. Show that the lots can be multiplied and form a group.
@@ -111,12 +113,14 @@ Now $xk \cdot yk' = xy \cdot (y^{-1}ky)\,k'$. The bracket is a look of $k$, so i
 That brackets do not matter is taken over from the group. The lot of $1$ changes nothing, and the lot of $x^{-1}$ undoes the lot of $x$.
 :::
 
+If a division is given already, it is not enough to look at the lot of $1$. One must also see that the other lots are the sets $xK$. Divide the clock with six hours into the lots $\{0, 3\}$, $\{1, 2\}$ and $\{4, 5\}$. The first one has all the properties, and all are equally large. But $0 + 1 = 1$ and $3 + 1 = 4$ lie in different lots, although $0$ and $3$ lie in the same one.
+
 :::law Lots that multiply
 Let a group be divided into lots. The lot of a product depends only on the lots of its factors exactly if there is a set $K$, which contains $1$, all products, inverses and looks of its elements, such that the lots are the sets $xK$. Then the lots form a group.
 :::
 
 :::read R:dev.grp.cosets.quotient-group.cosets-form-a-group | When do the lots form a group?
-Tables with six and eight elements, and what one can read off a block that is mixed.
+The group that the lots form, how one calculates in it, and why $K$ and the group of the lots together do not yet tell which group one began with.
 :::
 
 A set $K$ with the first three properties, not necessarily with the looks, is a **subgroup**. From it too one can make lots $xK$ of equal size. But the blocks may be mixed. How badly?
@@ -151,11 +155,11 @@ They can. None and a heap give this heap, one and one are many, and many with an
 But two of the heaps hold one number each, and the third holds infinitely many. And the heap of $0$ decides nothing. Here it is $0$ alone. It is also $0$ alone if each number has its own heap, or if there are the two heaps *none* and *some*. These too can be added.
 :::
 
-So the step from $u$ to $x$, which made everything equal, was the undoing. In a group whatever happens at one place happens everywhere. That is why one may say so briefly what a division does: *these things here count as nothing.* All else follows.
+So the step from $u$ to $x$, which made everything equal, was the undoing. In a group whatever happens at one place happens everywhere. That is why one may say so briefly what a division that fits does: *these things here, and no others, count as nothing.* All else follows.
 
 :::found
 - A division fits exactly if its table falls into blocks of one colour
-- The lot of $1$ decides everything: it needs products, inverses and looks
+- If a division fits, the lot of $1$ decides the others. It has products, inverses and looks, and every set $K$ that has them gives the lots $xK$, which fit
 - Without undoing there are "none, one and many"
 :::
 
@@ -272,19 +276,21 @@ Three equal steps do not count as nothing now. Take all walks with steps to the 
 
 If one lets $a$ and $b$ change places, very much is lost. Of a walk only the end remains: how many steps to the right altogether, how many upwards. Each closed walk is nothing. Let us forget a little less. The word
 $$c = a\,b\,a^{-1}b^{-1}$$
-is the smallest closed walk, round a single square. We do not say that it is nothing. We only say: *it may change places with everything.*
+is the shortest closed walk on which no step is taken back at once, apart from standing still. It goes round a single square. We do not say that it is nothing. We only say: *it may change places with everything.*
 
 :::piece walk
 :::
 
-*Walk.* The line gives the end and one more number, $A$. It counts the coloured squares, the orange ones as negative, and a darker square more than once. Find a second walk with the same end and the same $A$, then one with the same end and another $A$.
+*Walk.* The line gives the end and one more number, $A$. It counts the coloured squares, the orange ones as negative. A number in a square says how many times it counts. (If the walk is not closed, think of it as closed in this way: first go right or left until the beginning is straight above or below, and then go there.) Find a second walk with the same end and the same $A$, then one with the same end and another $A$.
 
 :::try collect
 Among the words in which $c$ may change places with everything, show: $ab = c\,ba$. Use this to bring every word into the form $c^A\,b^y\,a^x$. What are $x$ and $y$?
 +++ A hint
 From $c = aba^{-1}b^{-1}$ follows $c\,ba = ab$. Which letters must be moved to the left?
 +++ Ours
-$c\,ba = aba^{-1}b^{-1}ba = ab$. In the same way one finds $a\,b^{-1} = c^{-1}\,b^{-1}a$ and $a^{-1}b = c^{-1}\,b\,a^{-1}$ and $a^{-1}b^{-1} = c\,b^{-1}a^{-1}$, by multiplying the first equation with what undoes $a$ or $b$. Each time a step $b$ or $b^{-1}$ goes past a step $a$ or $a^{-1}$ to the left, there appears a $c$ or a $c^{-1}$. These may be brought to the front at once. At last all $b$ stand before all $a$. No step to the right or upwards has been lost, so $x$ is the number of steps to the right less those to the left, and $y$ is the same for up and down. So $(x, y)$ is the end of the walk.
+$c\,ba = aba^{-1}b^{-1}ba = ab$. In the same way one finds $a\,b^{-1} = c^{-1}\,b^{-1}a$ and $a^{-1}b = c^{-1}\,b\,a^{-1}$ and $a^{-1}b^{-1} = c\,b^{-1}a^{-1}$, by multiplying the first equation with what undoes $a$ or $b$. Each time a step $b$ or $b^{-1}$ goes past a step $a$ or $a^{-1}$ to the left, there appears a $c$ or a $c^{-1}$. These may be brought to the front at once. At last all $b$ stand before all $a$, and what stands side by side and undoes each other is struck out.
+
+In all this one thing has not changed: the number of letters $a$ less the number of letters $a^{-1}$, if one also counts those inside of $c$. For $c$ contains one of each, and one strikes out one of each. So $x$ is the number of steps to the right less those to the left, and $y$ is the same for up and down. So $(x, y)$ is the end of the walk.
 :::
 
 :::try area
@@ -317,7 +323,7 @@ So one letter more is kept than if all things may change places, and this letter
 ## Long numbers in short words
 
 :::try shorthand
-How can one write $c^{100}$ with $40$ letters $a^{\pm1}$, $b^{\pm1}$? Show that $c^m$, for $m \ge 1$, can be written with at most $4s$ letters, where $s$ is the smallest whole number with $s^2 \ge m$.
+How can one write $c^{100}$ with $40$ letters $a^{\pm1}$, $b^{\pm1}$? Show that $c^m$, for $m \ge 1$, can be written with at most $4s$ letters, where $s$ is the smallest positive whole number with $s^2 \ge m$.
 +++ Ours
 $c^{100}$ is a closed walk with the area $100$. A square with sides of ten steps does it: $a^{10}b^{10}a^{-10}b^{-10}$.
 
@@ -347,7 +353,7 @@ Queen Dido's problem, how much land one can enclose with a given fence, has beco
 
 Until now it was clear what is to be put together, and we chose what counts as nothing. Here is a case in which it is given what counts as nothing, and the group has to be found.
 
-Two people play a game with things on a table. They move in turn, the same moves are allowed to both, and every play comes to an end. Who cannot move has lost. In one game there is a heap of stones, and one takes as many as one likes from it, at least one. In another one there are pins in a row, close together, and with a ball one knocks over one pin or two that stand side by side. (Pins with a gap between them do not stand side by side.)
+Two people play a game with things on a table. They move in turn, and the same moves are allowed to both. At each time there are only finitely many moves, and for each game there is a number of moves that no play of it exceeds. Who cannot move has lost. From here on, *game* always means a game of this kind. In one game there is a heap of stones, and one takes as many as one likes from it, at least one. In another one there are pins in a row, close together, and with a ball one knocks over one pin or two that stand side by side. (Pins with a gap between them do not stand side by side.)
 
 In each such game one of the two can force a win. Let us call a game **won** if this is the one who moves first, and **lost** if it is the second. A game is won if some move leads to a lost one. It is lost if every move leads to a won one. An empty table is lost.
 
@@ -386,10 +392,10 @@ If $G$ and $G'$ are worth the same, so are $G + H$ and $G' + H$: this is the def
 
 Look at what has happened. Games cannot be undone. A game that lies on the table does not go away if one adds another one. But if one looks only at worth, everything can be undone, and we have a group. There was no group before we made the heaps.
 
-What are the elements of this group? Take the heaps of stones. Two heaps with different numbers $m > k$ are not worth the same. The first player takes stones from the larger heap until both are equal, so the two together are won. So there are at least the lots of $0, 1, 2, 3, \dots$ stones. The surprise is that there are no others.
+What are the elements of this group? Take the heaps of stones. Two heaps with different numbers $m > k$ are not worth the same. The first player takes stones from the larger heap until both are equal, so the two together are won. So there are at least the lots of $0, 1, 2, 3, \dots$ stones. The surprise is that for our games there are no others.
 
 :::try heap
-A game $G$ allows only finitely many moves, and suppose that each of them leads to a game that is worth a heap. Let $m$ be the smallest of the numbers $0, 1, 2, \dots$ that does *not* occur as such a heap. Show that $G$ is worth a heap of $m$ stones. What follows for all games with finitely many moves at each time in which every play has at most a certain number of moves?
+A game $G$ allows only finitely many moves, and suppose that each of them leads to a game that is worth a heap. Let $m$ be the smallest of the numbers $0, 1, 2, \dots$ that does *not* occur as such a heap. Show that $G$ is worth a heap of $m$ stones. What follows for all our games?
 +++ A hint
 You have to show that $G$ together with a heap of $m$ is lost. So you are second. Answer every move.
 +++ Ours
@@ -404,6 +410,8 @@ So $G$ with a heap of $m$ is lost, and they are worth the same. For all games it
 Take games in which both players have the same moves, finitely many at each time, in which every play has at most a certain number of moves, and in which who cannot move has lost. Each of them is worth a heap of stones, and just one size of heap.
 :::
 
+That there are only finitely many moves at each time is needed. Take a game that begins like this: one names any number $n$, and then a heap of $n$ stones lies there. Every play comes to an end. But together with a heap of $m$ stones the first player wins, for they name $m$, and then two equal heaps lie there. So this game is not worth any heap of finitely many stones. There is no smallest missing number.
+
 :::try pins
 Which heaps are rows of $1, 2, 3, 4, 5, 6$ pins worth? First you need sums of small heaps. Find $1 + 2$ and $1 + 3$, and $1 + 4$, with the rule of the smallest missing number. Then find out who wins with rows of $3$, $4$ and $5$ pins together.
 +++ A hint
@@ -416,7 +424,9 @@ One pin: $1$. Two pins: one reaches $0$ and $1$, so $2$. Three pins: one reaches
 Rows of $3$, $4$ and $5$ are worth $3 + 1 + 4 = 2 + 4$. As $2$ and $4$ are different heaps, this is won.
 :::
 
-In general one adds heaps by writing the numbers in binary and [adding without carrying](A:comb.games.nim). Roland Sprague and Patrick Grundy discovered this law, one after the other and without knowing of each other, in the nineteen-thirties. Somebody who has a very complicated game before them need not remember it. They remember one number.
+In general one adds heaps by writing the numbers in binary and adding without carrying. Charles Bouton proved in 1901 that heaps of stones together are lost [exactly if this sum is $0$](A:comb.games.nim). Now let $s$ be the sum of $a$ and $b$ without carrying. Then the sum of $a$, $b$ and $s$ is $0$, so heaps of $a$, $b$ and $s$ stones together are lost. So the first two together are worth the third.
+
+That not only heaps of stones but all our games can be calculated in this way was discovered by Roland Sprague and Patrick Grundy, one after the other and without knowing of each other, in the nineteen-thirties. Somebody who has a very complicated game before them need not remember it. They remember one number.
 
 :::answer 2
 **When can one calculate with heaps instead of things?** Newspapers, tables, floors, walks and games. In which of these was there a group before, and in which only afterwards? What had to be shown in each case, so that it was allowed?
@@ -446,19 +456,35 @@ An element $xyx^{-1}y^{-1}$ is undone by $yxy^{-1}x^{-1}$, which has the same fo
 
 If in some group of lots all things can change places, then the lot of $xyx^{-1}y^{-1}$ is that of $xx^{-1}yy^{-1} = 1$. So all these elements, and their products, must be in the lot of $1$.
 
-With three cards the elements $xyx^{-1}y^{-1}$ are moves with an even number of exchanges, so $1$ and the two rounds, and a round really occurs. So two lots are left, and what remains of a move is whether it is even or odd. Of a walk only the end is left, as we have seen.
+With three cards the elements $xyx^{-1}y^{-1}$ are moves with an even number of exchanges, so only $1$ and the two rounds are possible. And a round really occurs. Let $x$ exchange the first two places and $y$ the last two. Then $x^{-1} = x$ and $y^{-1} = y$, so $xyx^{-1}y^{-1} = (xy)^2$. Here $xy$ is a round, and a round done twice is the other round. So $K$ consists of $1$ and both rounds. Two lots are left, and what remains of a move is whether it is even or odd. Of a walk only the end is left, as we have seen.
 :::
 
 ## What comes back at some time
 
 :::try comesback
-In a group in which all things can change places, let $T$ be the set of the elements $t$ with $t^n = 1$ for some $n \ge 1$. If one lets $T$ count as nothing, is there then no such element left, except $1$? And is this also true if the order matters? Take the moves of the whole numbers $z \mapsto z + k$ and $z \mapsto k - z$.
+In a group in which all things can change places, let $T$ be the set of the elements $t$ with $t^n = 1$ for some $n \ge 1$. Show that $T$ can be made to count as nothing, and that among the lots only $1$ comes back in this way. If the order matters, can $T$ always be the lot of $1$? Take the moves of the whole numbers $z \mapsto z + k$ and $z \mapsto k - z$.
 +++ A hint
 A reflection of the row of numbers, done twice, is nothing. What do two different reflections make, one after the other?
 +++ Ours
-If $s^m = 1$ and $t^n = 1$, then $(st)^{mn} = 1$, as they can change places. So $T$ is a subgroup, and looks are no question here. Let the lot of $x$ be such that $x^n$ is in $T$. Then $(x^n)^m = 1$ for some $m \geq 1$, so $x^{nm} = 1$, and $x$ was in $T$ already. So nothing is left but $1$.
+If $s^m = 1$ and $t^n = 1$, then $(st)^{mn} = 1$, as they can change places. And $(s^{-1})^m = 1$. So $T$ has products and inverses, and looks are no question here, as $gtg^{-1} = t$. Let the lot of $x$ be such that $x^n$ is in $T$. Then $(x^n)^m = 1$ for some $m \geq 1$, so $x^{nm} = 1$, and $x$ was in $T$ already. So of the elements that come back only $1$ is left.
 
-For the moves of the whole numbers it is different. Each reflection $z \mapsto k - z$ is nothing if done twice. So all of them would have to count as nothing. But two reflections, $z \mapsto -z$ and then $z \mapsto 1 - z$, make $z \mapsto z + 1$. This one never comes back. It must go too, and so everything goes. The set of those that come back is not a subgroup.
+For the moves of the whole numbers it is different. Each reflection $z \mapsto k - z$ is nothing if done twice. So all of them would have to count as nothing. But two reflections, $z \mapsto -z$ and then $z \mapsto 1 - z$, make $z \mapsto z + 1$. This one never comes back. It must go too, and so everything goes. The set $T$ of those that come back is not a subgroup, and it cannot be the lot of $1$.
+:::
+
+If the order matters, one can still let everything count as nothing that $T$ makes necessary: all products of elements of $T$. (A look of an element that comes back comes back too.) Are at least then no elements left that come back? Not even this is true. New ones can appear.
+
+:::try again
+Take the points $(p, q, r)$ of space, and call a shift by $(u, v, w)$ *good* if $u, v, w$ are whole numbers that are all even or all odd. The group consists of all moves that change the signs of none or of two of the three coordinates, and then make a good shift. Find all elements that come back. Which lots remain if one lets all products of them count as nothing?
++++ A hint
+A move that changes two signs leaves the direction of one coordinate. What does it do to this coordinate, if it is done twice?
++++ Another hint
+Which shifts are products of two elements that come back?
++++ Ours
+These moves form a group, because a good shift remains good if signs are changed. A shift comes back only if it is $1$. Now take a move that keeps the sign of one coordinate, say the first, and changes the other two. It takes $(p, q, r)$ to $(p + u, v - q, w - r)$. Twice, it is the shift by $(2u, 0, 0)$. So it comes back exactly if $u = 0$. As $u$ is even, $v$ and $w$ are even too.
+
+So all products of elements that come back have even shifts. And all moves with even shifts occur. For $(p, q, r) \mapsto (p, -q, -r)$ and $(p, q, r) \mapsto (p, 2 - q, -r)$ come back, and one after the other they make the shift by $2$ in the second direction. In the same way one gets the other directions. All even shifts are made of these, and the changes of signs come back themselves.
+
+So there are two lots, the moves with even shifts and those with odd shifts. The shift by $(1, 1, 1)$ never comes back. But its lot does: done twice, it is the shift by $(2, 2, 2)$, and this counts as nothing.
 :::
 
 ## Dust
@@ -471,7 +497,7 @@ And now a division that is quite correct, and in which one can see nothing at al
 *Look at two of the lots through a magnifying glass.* The upper row shows points of the one, the lower row points of the other, and only those whose fraction has a small denominator.
 
 :::try between
-Show that in every interval, however short, there are points of every lot. Then show: if a *continuous* function on the line has the same value at all points of a lot, for each lot, it is constant.
+Show that in every interval of positive length, however short, there are points of every lot. Then show: if a *continuous* function on the line has the same value at all points of a lot, for each lot, it is constant.
 +++ A hint
 Choose a denominator $n$ with $\frac1n$ smaller than the length of the interval.
 +++ Ours
@@ -494,7 +520,7 @@ The group itself is no clock, because it is infinite. A clock with finitely many
 
 :::found
 - The least one must forget, so that the order does not matter
-- Where the elements that come back can count as nothing, and where this destroys all
+- Where the elements that come back can count as nothing, where this destroys all, and where new ones appear
 - A group of lots that no continuous function can see
 :::
 
@@ -523,6 +549,20 @@ There are $27$ triples $(x, y, A)$ of remainders on division by $3$, with the ru
 But $(1,0,0)(0,1,0) = (1,1,1)$ and $(0,1,0)(1,0,0) = (1,1,0)$. The order matters.
 :::
 
+:::try atmost
+**And no more than that.** Let a group consist of all words in two of its elements $a$ and $b$ and what undoes them, and let each of its elements done three times be nothing. Show that it has at most $27$ elements.
++++ A hint
+Take the three looks $u = b$, $v = aba^{-1}$ and $w = a^2ba^{-2}$ of $b$. What is $uvw$?
++++ Another hint
+Write out $(ba)^3$, and then $(b^{-1}a)^3$.
++++ Ours
+Since $a^3 = 1$, we have $uvw = b \cdot aba^{-1} \cdot a^2ba^{-2} = bababa = (ba)^3 = 1$. In the same way $u^{-1}v^{-1}w^{-1} = (b^{-1}a)^3 = 1$. The first equation gives $w = (uv)^{-1} = v^{-1}u^{-1}$, and the second one gives $w = u^{-1}v^{-1}$. So $u^{-1}$ and $v^{-1}$ can change places, and so can $u$ and $v$.
+
+Let $M$ be the set of all $u^iv^j$. As $u^3 = v^3 = 1$, it has at most $9$ elements. It contains products and inverses, and also $w$. A look by $a$ takes $u$ to $v$ and $v$ to $w$. So it takes $M$ into $M$, and the look by $a^{-1} = a^2$ does so too. So in each word one can bring all letters $a^{\pm1}$ to the end. Then an element of $M$ stands before a power of $a$. For this there are at most $9 \cdot 3 = 27$ possibilities.
+:::
+
+The $27$ triples are made of $(1,0,0)$ and $(0,1,0)$, for these give also $(0,0,1)$. So the largest group of this kind has exactly $27$ elements.
+
 :::try only
 **There is just one.** Let $G$ be a finite group and $K$ a subgroup that contains all looks of its elements. Let $K$ have $k$ elements, and let there be $m$ lots, where $k$ and $m$ have no common divisor except $1$. Show that $K$ consists exactly of the elements $x$ with $x^k = 1$. So $K$ is the only subgroup with $k$ elements.
 +++ A hint
@@ -530,7 +570,7 @@ In a group with $N$ elements $x^N = 1$ holds for all $x$. Use this in $K$ and in
 +++ Ours
 In $K$ we have $x^k = 1$ [for each $x$](A:grp.cosets.order-of-element-divides).
 
-Let $x$ be any element of $G$ with $x^k = 1$. Look at its lot $u$ in the group of the $m$ lots. There $u^k = 1$ and $u^m = 1$. As $k$ and $m$ have no common divisor, there are whole numbers $r$ and $s$ with $rk + sm = 1$. So $u = (u^k)^r(u^m)^s = 1$, and $x$ lies in the lot of $1$, in $K$.
+Let $x$ be any element of $G$ with $x^k = 1$. Look at its lot $u$ in the group of the $m$ lots. There $u^k = 1$ and $u^m = 1$. Let $d$ be the smallest positive number of the form $rk + sm$ with whole $r$ and $s$. If one divides $k$ by $d$, the remainder is again of this form and smaller than $d$, so it is $0$. So $d$ divides $k$, and in the same way it divides $m$. As $k$ and $m$ have no common divisor except $1$, we have $rk + sm = 1$ for some $r$ and $s$. So $u = (u^k)^r(u^m)^s = 1$, and $x$ lies in the lot of $1$, in $K$.
 
 Another subgroup with $k$ elements would consist of elements with $x^k = 1$. So it would lie in $K$, and it has as many elements as $K$.
 :::
@@ -549,7 +589,7 @@ With $n \ge 3$ cards let $k$ take the card on the place $p$ to $q \neq p$. Take 
 
 ## Still open
 
-**Five times is nothing.** Take all words in two letters, and let every word that is written five times in succession count as nothing: $aaaaa$, but also $ababababab$, and so on. Which group is left? Is it finite? If one takes three times instead of five, [the group is finite](A:grp.geometric.exponent-three), and it has $27$ elements. For four and for six times it is finite too, and for very large numbers it can be infinite. For five times [nobody knows](https://en.wikipedia.org/wiki/Burnside_problem). William Burnside asked this in 1902.
+**Five times is nothing.** Take all words in two letters, and let every word that is written five times in succession count as nothing: $aaaaa$, but also $ababababab$, and so on. Which group is left? Is it finite? If one takes three times instead of five, [the group is finite](A:grp.geometric.exponent-three), and it has $27$ elements, as we have just seen. For four and for six times it is finite too, and for very large numbers it can be infinite. For five times [nobody knows](https://en.wikipedia.org/wiki/Burnside_problem). William Burnside asked this in 1902.
 
 **Unequal parts.** In Patrick Grundy's own game there are heaps, and a move divides one heap into two of *different* sizes. A heap of $1$ or $2$ is stuck. By our law each heap is worth a number, and the numbers begin $0, 0, 1, 0, 2, 1, 0, 2, 1$ for heaps of $1$ to $9$. More than thirty thousand millions of them [have been calculated](https://en.wikipedia.org/wiki/Grundy%27s_game). Nobody knows whether from some point on they repeat.
 
@@ -558,7 +598,7 @@ With $n \ge 3$ cards let $k$ take the card on the place $p$ to $q \neq p$. Take 
 :::
 
 :::ours
-**Our answer.** One can do it if the heap of a result depends only on the heaps of what is put together. In a group this is a hard condition, because every change at one place appears at all others. So the heaps are all moved copies of a single one, the heap of $1$. It must contain the products of its elements, their inverses, and all their looks. And if it does, everything is all right.
+**Our answer.** One can do it if the heap of a result depends only on the heaps of what is put together. In a group this is a hard condition, because every change at one place appears at all others. So the heaps are all moved copies of a single one, the heap of $1$. It must contain the products of its elements, their inverses, and all their looks. And if a set has all this and one takes as heaps exactly its moved copies, one can calculate with them.
 
 So one is free to choose what shall count as nothing, and one must take what follows. With a bar it is three equal steps, and a floor becomes a short word. With a walk it is the difference between $cx$ and $xc$, and an area is left. If one chooses the lost games, a group appears where there was none.
 
@@ -567,6 +607,6 @@ If one chooses badly, too much follows, or so much that no one can see what is l
 
 :::found
 - Rectangles and bars, by a walk round the floor
-- A group in which three times is nothing and the order matters
+- A group with $27$ elements in which three times is nothing and the order matters, and why there is no larger one with two letters
 - What a smallest choice looks like, and two questions that nobody can answer yet
 :::

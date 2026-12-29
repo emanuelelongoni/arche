@@ -103,10 +103,9 @@ export const pieces = {
       svg.replaceChildren();
       const [x, y, A] = X.triple(word), closed = !x && !y;
       for (let i = -R; i < R; i++) for (let j = -R; j < R; j++) {
-        const n = X.round(word, i, j), [px, py] = at([i, j + 1]);
-        // between the walk and the line x = 0 each square counts once for each time the walk passes
-        const m = i >= 0 ? n : n - extra(j);
-        S("rect", { x: px, y: py, width: u, height: u, class: `field ${m > 0 ? "field--plus" : m < 0 ? "field--minus" : ""}`, style: m ? `fill-opacity:${Math.min(0.75, 0.25 * Math.abs(m))}` : "" }, svg);
+                const m = X.around(word, i, j), [px, py] = at([i, j + 1]);
+        S("rect", { x: px, y: py, width: u, height: u, class: `field ${m > 0 ? "field--plus" : m < 0 ? "field--minus" : ""}`, style: m ? `fill-opacity:${Math.min(0.55, 0.15 + 0.1 * Math.abs(m))}` : "" }, svg);
+        if (Math.abs(m) > 1) label(svg, px + u / 2, py + u / 2 + 7, Math.abs(m), "times");
       }
       const p = X.path(word).map(at);
       S("polyline", { points: p.map((q) => q.join()).join(" "), class: "track" }, svg);
@@ -119,18 +118,9 @@ export const pieces = {
         text += `${word[i].toLowerCase()}${e === 1 ? "" : `^{${e}}`}\\,`;
       }
       say(spelt, word ? `$${text}$` : "Nothing yet");
-      say(says, `${note}$${word.length}$ steps. The end is $(${x}, ${y})$, and $A = ${A}$.${closed && word ? " The walk is closed, and $A$ is its area, with a minus sign if one walks round clockwise." : ""}`);
+      say(says, `${note}$${word.length}$ steps. The end is $(${x}, ${y})$, and $A = ${A}$.${closed && word ? " The walk is closed. $A$ is the number of squares inside, each counted as often as one goes round it, and with a minus sign if one goes round it clockwise." : ""}`);
     };
-    // squares left of the line x = 0 are counted from the other side
-    const extra = (j) => {
-      let y = 0, n = 0;
-      for (const l of word) {
-        if (l === "b" && y === j) n++;
-        if (l === "B" && y - 1 === j) n--;
-        y += X.STEP[l][1];
-      }
-      return n;
-    };
+    
     const add = (l) => {
       if (word.at(-1) === (l === l.toLowerCase() ? l.toUpperCase() : l.toLowerCase())) return (word = word.slice(0, -1)), draw("Taken back. ");
       const [x, y] = X.path(word + l).at(-1);
@@ -172,7 +162,7 @@ export const pieces = {
     };
     const all = () => {
       for (const g of order) for (const h of order) asked.add(`${g},${h}`);
-      say(says, "The filled places are lost for the first player. Two games with a filled place are worth the same.");
+      say(says, "The golden places with a dark edge are lost for the first player. Two games with such a place are worth the same. The pale places are won.");
       draw();
     };
     const arrange = () => {

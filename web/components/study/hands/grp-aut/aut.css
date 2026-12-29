@@ -1,0 +1,131 @@
+.images,
+.shelf,
+.beads,
+.tower,
+.turns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 12px 0;
+}
+.images > span {
+  display: grid;
+  justify-items: center;
+  min-width: 34px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: var(--air);
+  line-height: 1.35;
+}
+.images > span[data-on] {
+  background: var(--canopy);
+  color: var(--air);
+}
+.images small {
+  opacity: 0.6;
+}
+.shelf {
+  margin: 6px 0;
+}
+.shelf > small {
+  width: 1.8em;
+  opacity: 0.7;
+}
+.shelf > span {
+  padding: 5px 10px;
+  border: 1.5px solid var(--canopy);
+  border-radius: 9px;
+  background: var(--air);
+}
+.shelf > span[data-safe] {
+  background: var(--canopy);
+  color: var(--air);
+}
+.shelf em {
+  color: var(--other);
+  font-style: normal;
+}
+.beads {
+  align-items: flex-end;
+  gap: 18px;
+}
+.beads > span {
+  display: grid;
+  justify-items: center;
+  max-width: 190px;
+  text-align: center;
+}
+.beads b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--canopy);
+  color: var(--air);
+  font-weight: 500;
+}
+.tower > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tower i {
+  color: var(--other);
+  font-style: normal;
+  font-size: 1.3em;
+}
+.tower button,
+.turns button {
+  padding: 8px 14px;
+  border: 1.5px solid var(--canopy);
+  border-radius: 9px;
+  background: var(--air);
+}
+.tower button[data-done] {
+  border-style: double;
+  border-width: 4px;
+}
+.tower button[aria-pressed="true"] {
+  background: var(--canopy);
+  color: var(--air);
+}
+.quarter {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--air);
+  overflow: hidden;
+}
+.quarter i {
+  display: block;
+  height: 100%;
+  background: var(--canopy);
+}
+.quarter b {
+  position: absolute;
+  inset: 0 auto 0 75%;
+  width: 3px;
+  background: var(--other);
+}
+.stretch path {
+  stroke: var(--canopy);
+  stroke-width: 2.5;
+}
+.stretch circle {
+  fill: var(--canopy);
+}
+.page .plate .stretch text {
+  font-size: 20px;
+  text-anchor: middle;
+}
+.names-cube path {
+  fill: var(--air);
+  stroke: var(--canopy);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.page .plate .names-cube text {
+  font-size: 30px;
+  font-style: italic;
+  text-anchor: middle;
+}

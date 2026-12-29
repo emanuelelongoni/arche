@@ -1,0 +1,181 @@
+owner: dev.grp.linear.pole-counting-equation.two-more
+piles:
+- name: pins
+  title: Pins
+  show: 2
+  place: after the count for the cube
+  note: '*Look along every axis.* It may come out at a corner, at an edge or in a face.'
+  items:
+  - id: dev.grp.linear.pole-counting-equation.two-more/five-prism
+    marks:
+      purpose: poles-of-a-prism
+      capability: apply
+      about:
+      - grp.linear.poles-of-a-finite-rotation-group
+      needs: []
+      world: prism over a pentagon
+      load: 1
+      belief: Every axis has two poles of the same kind.
+    form: numbers
+    question: Take a prism over a regular pentagon. Count.
+    rows:
+    - Rotations, with the identity
+    - Poles
+    - Kinds of poles
+    answer:
+    - 10
+    - 12
+    - 3
+    explanation: There are five turns about the axis of the prism and five half turns. The poles are two on the axis and ten round the equator. An axis round the equator goes through the middle of an upright edge and the middle of the opposite side face. No rotation of the prism carries the one to the other, so these ten poles are of two kinds.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.pole-counting-equation.two-more/opposite-poles
+    marks:
+      purpose: are-opposite-poles-alike
+      capability: recognise
+      about:
+      - grp.linear.poles-of-a-finite-rotation-group
+      needs: []
+      world: solids
+      load: 2
+      belief: The two ends of an axis are always of one kind.
+    form: choice
+    many: true
+    question: For which figures is there a rotation of the figure that exchanges the two ends of the axis described?
+    options:
+    - a cube, axis through two opposite corners
+    - a pyramid over a regular hexagon, axis through the tip
+    - a tetrahedron, axis through a corner
+    - a brick, axis through the middles of two opposite faces
+    answer:
+    - 0
+    - 3
+    notes:
+    - ''
+    - The tip can go nowhere else.
+    - The other end lies over the middle of a face, and a rotation carries corners to corners.
+    - A half turn about another axis does it.
+    explanation: The two ends are of one kind exactly if some rotation of the figure exchanges them.
+    lean:
+      status: open
+      scope: To be written.
+- name: solve
+  title: Whole numbers
+  show: 2
+  place: after the table
+  note: '*Each bracket is at least one half.* Begin with the smallest order.'
+  items:
+  - id: dev.grp.linear.pole-counting-equation.two-more/how-many-poles
+    marks:
+      purpose: possible-numbers-of-poles
+      capability: apply
+      about:
+      - grp.linear.pole-counting-equation
+      needs: []
+      world: finite groups of rotations
+      load: 2
+      belief: Every even number of poles is possible.
+    form: choice
+    many: true
+    question: Which of these can be the number of all poles of a finite group of rotations?
+    options:
+    - $2$
+    - $4$
+    - $6$
+    - $8$
+    answer:
+    - 0
+    - 2
+    - 3
+    notes:
+    - All turns about one axis.
+    - With three kinds $N + 2 = 4$, so $N = 2$. But a group with three kinds has at least four elements.
+    - The brick.
+    - The prism over a triangle.
+    explanation: There are $2$ or $N + 2$ poles. In the second case $N$ is even and at least $4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.pole-counting-equation.two-more/largest-solid
+    marks:
+      purpose: inequality-the-wrong-way
+      capability: reconstruct
+      about:
+      - grp.linear.pole-counting-equation
+      needs: []
+      world: stabilisers of orders 2, 3, n
+      load: 3
+      belief: If a sum is bounded, every part of it can be as large as one likes.
+    form: fault
+    question: Somebody shows that there is a group of rotations with the orders $2, 3, 7$. Where is the mistake?
+    options:
+    - The equation is $\frac12 + \frac13 + \frac17 = 1 + \frac2N$.
+    - The left side is $\frac{41}{42}$.
+    - So $\frac2N = \frac{41}{42} - 1 = \frac1{42}$.
+    - So $N = 84$.
+    answer: 2
+    explanation: $\frac{41}{42} - 1$ is negative, namely $-\frac1{42}$. So there is no such group. On other surfaces $84$ does play a part, but not on the sphere.
+    lean:
+      status: open
+      scope: To be written.
+- name: groups
+  title: Which group is it?
+  show: 2
+  place: after the theorem on the solids
+  note: '*Number and highest order.* These two decide.'
+  items:
+  - id: dev.grp.linear.pole-counting-equation.two-more/thirty
+    marks:
+      purpose: thirty-rotations
+      capability: apply
+      about:
+      - grp.linear.finite-subgroups-of-so3
+      needs: []
+      world: order 30
+      load: 2
+      belief: A group with a composite number of elements belongs to a solid.
+    form: numbers
+    question: A group of $30$ rotations has more than one axis.
+    rows:
+    - Highest order of an element
+    - Number of half turns
+    - Number of poles
+    answer:
+    - 15
+    - 15
+    - 32
+    explanation: It can only be the group of a prism over a regular polygon with $15$ corners. There are $15$ turns about the axis, and $15$ half turns. The number of poles is $30 + 2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.pole-counting-equation.two-more/prove-icosahedron
+    marks:
+      purpose: recognise-icosahedron
+      capability: select
+      about:
+      - grp.linear.finite-subgroups-of-so3
+      needs: []
+      world: order 60
+      load: 3
+      belief: Elements of the orders 3 and 5 prove that it is the icosahedron.
+    form: choice
+    many: true
+    question: A group of rotations has $60$ elements. Which facts prove that it is the group of an icosahedron?
+    options:
+    - It has elements of the orders $3$ and $5$.
+    - It has two different axes for turns of order $5$.
+    - No element has order $10$.
+    - It has $62$ poles.
+    answer:
+    - 1
+    - 2
+    notes:
+    - The turns of a pyramid over a polygon with $60$ corners have them too.
+    - The other two groups have only one axis for turns of an order above $2$.
+    - ''
+    - So has the prism over a polygon with $30$ corners.
+    explanation: The three groups with $60$ elements belong to a pyramid, to a prism over a polygon with $30$ corners, and to the icosahedron. The first two contain a turn of order $30$, and so one of order $10$.
+    lean:
+      status: open
+      scope: To be written.

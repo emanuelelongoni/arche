@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-potential
 status: draft
 title: A potential that is large on the set and small elsewhere
-gist: 'Thicken the set a little: the potential of its equilibrium measure is enormous on the set and stays bounded elsewhere,
-  so it crushes every difference.'
+gist: 'Thicken the set a little: the potential of its equilibrium measure is enormous on the set and stays bounded
+  elsewhere, so it crushes every difference.'
 body: |-
   *The idea*
 
@@ -46,14 +46,14 @@ relations:
   reason: A disc has positive capacity, so the thickened sets have equilibrium measures.
 techniques:
 - atom: tech.compare-with-a-known-one
-  citation: The unknown difference of two solutions is put below a small multiple of a potential that is enormous near
-    the set and bounded elsewhere.
+  citation: The unknown difference of two solutions is put below a small multiple of a potential that is enormous
+    near the set and bounded elsewhere.
   distance: 1
   span:
   - s4
 - atom: tech.agree-on-overlaps-and-glue
-  citation: The solutions in single discs agree where the discs overlap, because the set has area zero, and so they form
-    one function.
+  citation: The solutions in single discs agree where the discs overlap, because the set has area zero, and so they
+    form one function.
   distance: 1
   span:
   - s5
@@ -99,11 +99,12 @@ parts:
 steps:
 - id: s1
   title: Potentials
-  output: The function $-p_\nu$ is subharmonic in $\mathbb R^2$, and $p_\nu$ is harmonic outside of the compact set.
+  output: The function $-p_\nu$ is subharmonic in $\mathbb R^2$, and $p_\nu$ is harmonic outside of the compact
+    set.
 - id: s2
   title: Thicker sets
-  output: If $\operatorname{cap}K=0$, the least energies $V_n$ of the sets $K_n$ of all points at a distance at most
-    $\frac1n$ from $K$ tend to $\infty$.
+  output: If $\operatorname{cap}K=0$, the least energies $V_n$ of the sets $K_n$ of all points at a distance at
+    most $\frac1n$ from $K$ tend to $\infty$.
 - id: s3
   title: Large on the set
   output: We have $p_{\mu_n}(z)\ge V_n$ for every $z$ at a distance less than $\frac1n$ from $K$.
@@ -112,8 +113,8 @@ steps:
   - s2
 - id: s4
   title: One disc
-  output: If a disc $B$ with $\overline B\subseteq U$ has its centre in $E$ and its circle misses $E$, there is a harmonic
-    function in $B$ that agrees with $u$ in $B\setminus E$.
+  output: If a disc $B$ with $\overline B\subseteq U$ has its centre in $E$ and its circle misses $E$, there is
+    a harmonic function in $B$ that agrees with $u$ in $B\setminus E$.
   after:
   - s1
   - s2
@@ -125,7 +126,8 @@ steps:
   - s4
 - id: s6
   title: A bounded potential
-  output: Under the conditions of (b) there is a finite measure $\nu\ne0$ on $K$ for which $p_\nu$ is bounded in $U$.
+  output: Under the conditions of (b) there is a finite measure $\nu\ne0$ on $K$ for which $p_\nu$ is bounded in
+    $U$.
   after:
   - s1
 - id: s7
@@ -152,3 +154,10 @@ hypotheses:
 - hypothesis: $U$ is bounded, in (b).
   used_in:
   - s6
+lean:
+  path: lean/Arche/Lessons/Astra/AnaPotentialHeatAndGrids1/SmallSet.lean
+  declaration: Arche.Lessons.Astra.AnaPotentialHeatAndGrids1.SmallSet.certificate
+  scope: Both parts on arbitrary open plane sets, with relative closedness, uniqueness on U and the specified compact
+    K in (b). Uses increasing continuous truncations through the disc mean, first variation and barrier comparisons.
+    Proves the needed missing-circle case by lifting grids of radii and density by positive disc capacity. Includes
+    the full extended potentials, the nonzero bounded restriction and the logarithmic test-function obstruction.

@@ -229,3 +229,45 @@ test("node titles appear over a preview and the full tree without selecting a st
   await expect(title).toHaveCount(0);
   await expect(stage).toBeFocused();
 });
+
+for (const width of [390, 1290]) {
+  test(`two unfinished entries share progress and a prerequisite warning at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const catalogue = await (await page.request.get("/way-data.json")).json();
+    const entries = catalogue.entries.filter((e: unknown[]) =>
+      !e[4] && !(e[5] as number[]).length && !(e[6] as number[]).length && e[9]
+    ).slice(0, 2);
+    expect(entries).toHaveLength(2);
+    await page.addInitScript(([goal, other]) => {
+      if (!localStorage.getItem("arche-next"))
+        localStorage.setItem("arche-next", JSON.stringify({ v: 1, goal, journey: goal, also: [other] }));
+    }, entries.map((e: string[]) => "atom:" + e[0]));
+    await page.goto("/way#journey");
+    const journey = page.locator("#main .journey.several");
+    const warning = journey.locator(".missing");
+    const progress = journey.locator(".bar");
+    await expect(progress).toHaveAccessibleName("0 of 2 steps done");
+    await expect(warning).toHaveCount(1);
+    await expect(warning.locator("li")).toHaveCount(2);
+    await journey.locator("[data-rest]").first().click();
+    await expect(progress).toHaveAccessibleName("0 of 1 steps done");
+    await expect(warning.locator("li")).toHaveCount(1);
+    await journey.locator("[data-wake]").click();
+    await expect(progress).toHaveAccessibleName("0 of 2 steps done");
+    await journey.locator(".next [data-know]").click();
+    await page.reload();
+    await expect(progress).toHaveAccessibleName("1 of 2 steps done");
+    await expect(warning.locator("li")).toHaveCount(1);
+    const next = await journey.locator(".next a.btn").getAttribute("href");
+    const account = page.getByRole("button", { name: "Your journey and account" });
+    await account.click();
+    const panel = page.getByRole("group", { name: "Journey tree" });
+    await panel.locator(".stage.now").first().click();
+    await expect(panel.locator(".pocket-stage a").filter({ hasText: "Next" })).toHaveAttribute("href", next!);
+    await account.click();
+    await expect(panel).toBeHidden();
+    await journey.locator(".next [data-know]").click();
+    await expect(progress).toHaveAccessibleName("2 of 2 steps done");
+    await expect(warning).toHaveCount(0);
+  });
+}

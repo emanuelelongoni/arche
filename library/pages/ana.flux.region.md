@@ -116,6 +116,6 @@ Let $u$ be a smooth function on the plane with $\frac{\partial^2u}{\partial x^2}
 Differentiate $m(r) = \frac1{2\pi}\int_0^{2\pi}u(r\cos t, r\sin t)\,dt$. Which field has this work on the circle?
 +++
 We have
-$$m'(r) = \frac1{2\pi}\int_0^{2\pi}\left(\frac{\partial u}{\partial x}\cos t + \frac{\partial u}{\partial y}\sin t\right)dt = \frac1{2\pi r}\int_\gamma-\frac{\partial u}{\partial y}\,dx + \frac{\partial u}{\partial x}\,dy ,$$
+$$\begin{aligned}m'(r) &= \frac1{2\pi}\int_0^{2\pi}\left(\frac{\partial u}{\partial x}\cos t + \frac{\partial u}{\partial y}\sin t\right)dt \\[2pt] &= \frac1{2\pi r}\int_\gamma-\frac{\partial u}{\partial y}\,dx + \frac{\partial u}{\partial x}\,dy ,\end{aligned}$$
 because $dx = -r\sin t\,dt$ and $dy = r\cos t\,dt$ on the circle. The curl of this field is $\frac{\partial^2u}{\partial x^2} + \frac{\partial^2u}{\partial y^2} = 0$. So $m'(r) = 0$, and $m$ is constant. For $r \to 0$ it tends to $u(0, 0)$, since $u$ is continuous.
 :::

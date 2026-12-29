@@ -1,0 +1,154 @@
+owner: dev.ana.ends.basis.tones-nobody-heard
+piles:
+- name: shares
+  title: Find the shares
+  show: 2
+  place: after the tool
+  note: '*Multiply with the tone and integrate.* If $f$ fits both ends, you may take $-f^{\prime\prime}$ in its place and divide by $n^2\pi^2$.'
+  items:
+  - id: dev.ana.ends.basis.tones-nobody-heard/load-to-shape
+    marks:
+      purpose: inverse-divides-the-shares
+      capability: apply
+      about:
+      - ana.ends.basis
+      needs: []
+      world: functions
+      load: 1
+      belief: One has to integrate twice.
+    form: numbers
+    question: The even string with held ends carries the load $3\sin\pi x - 2\sin3\pi x$. How far does its middle move, times $\pi^2$?
+    answer: 29/9
+    explanation: 'Each share is divided by its tone: $u = \frac3{\pi^2}\sin\pi x - \frac2{9\pi^2}\sin3\pi x$. At $x = \frac12$ the sines are $1$ and $-1$.
+      So $\pi^2u = 3 + \frac29$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.ends.basis.tones-nobody-heard/of-one
+    marks:
+      purpose: shares-of-a-constant
+      capability: apply
+      about:
+      - ana.ends.basis
+      needs: []
+      world: functions
+      load: 2
+      belief: A constant has no share in any wave.
+    form: numbers
+    question: Write $1 = \sum_{n \ge 1}a_n\sin n\pi x$ in the mean on $[0, 1]$. What are $\pi a_1$, $\pi a_2$ and $\pi a_3$?
+    rows:
+    - $\pi a_1$
+    - $\pi a_2$
+    - $\pi a_3$
+    answer:
+    - 4
+    - 0
+    - 4/3
+    explanation: $a_n = 2\int_0^1\sin n\pi x\,dx$, and the integral is $\frac2{n\pi}$ for odd $n$ and $0$ for even $n$.
+    lean:
+      status: open
+      scope: To be written.
+- name: sense
+  title: In the mean, or evenly?
+  show: 2
+  place: after the proof of the even convergence
+  note: '*Does the function fit both ends?*'
+  items:
+  - id: dev.ana.ends.basis.tones-nobody-heard/evenly
+    marks:
+      purpose: even-convergence-needs-the-ends
+      capability: recognise
+      about:
+      - ana.ends.basis
+      needs: []
+      world: functions
+      load: 1
+      belief: Smooth is enough.
+    form: choice
+    question: For which of these functions does the series in the tones of the even string, held at both ends, converge evenly to the function on $[0, 1]$?
+    many: true
+    options:
+    - $x(1 - x)$
+    - $1$
+    - $x^2$
+    - $\sin^2\pi x$
+    notes:
+    - ''
+    - What are the sums at the ends?
+    - What are the sums at $1$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: Every finite sum is $0$ at both ends, and an even limit too. This excludes $1$ and $x^2$. The other two have continuous second derivatives
+      and are $0$ at both ends.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.ends.basis.tones-nobody-heard/energy
+    marks:
+      purpose: sum-of-the-squares-of-the-shares
+      capability: apply
+      about:
+      - ana.ends.basis
+      needs: []
+      world: functions
+      load: 2
+      belief: One cannot know it without $f$.
+    form: numbers
+    question: A function $f$ on $[0, 1]$ has $\int_0^1f^2 = 1$. Its shares in the first three tones, each with $\int_0^1u_n^2 = 1$, are $\frac23$, $\frac12$
+      and $\frac13$. How large is the mean square of the error after three tones?
+    answer: 7/36
+    explanation: $1 - \frac49 - \frac14 - \frac19 = \frac{36 - 16 - 9 - 4}{36} = \frac7{36}$.
+    lean:
+      status: open
+      scope: To be written.
+- name: sum
+  title: All tones at once
+  show: 2
+  place: after the numbers for the rope
+  note: '*Add the diagonal of Green’s function.*'
+  items:
+  - id: dev.ana.ends.basis.tones-nobody-heard/soft-rope
+    marks:
+      purpose: sum-of-reciprocal-tones
+      capability: apply
+      about:
+      - ana.ends.trace
+      needs: []
+      world: functions
+      load: 2
+      belief: One needs all tones.
+    form: numbers
+    question: The rope with the pull $p(x) = \frac1{1 + 2x}$ on $[0, 1]$ and held ends has $G(x, x) = \frac{y(2 - y)}2$ with $y = x + x^2$. What is the
+      sum of $\frac1{\lambda_n}$ over all tones? (The weight is $1$.)
+    answer: 19/60
+    explanation: $\int_0^1y\,dx = \frac56$ and $\int_0^1y^2\,dx = \frac13 + \frac12 + \frac15 = \frac{31}{30}$. So the sum is $\frac56 - \frac{31}{60} =
+      \frac{19}{60}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.ends.basis.tones-nobody-heard/caught
+    marks:
+      purpose: bounds-for-the-lowest-tone
+      capability: apply
+      about:
+      - ana.ends.trace
+      needs: []
+      world: functions
+      load: 2
+      belief: A trial shape gives a lower bound.
+    form: numbers
+    question: Catch the lowest tone of the even string without the sine. Which lower bound does the sum of all $\frac1{\lambda_n}$ give? Which upper bound
+      does the trial shape $x(1 - x)$ give?
+    rows:
+    - lower bound
+    - upper bound
+    answer:
+    - 6
+    - 10
+    explanation: The sum is $\int_0^1x(1 - x)\,dx = \frac16$, so $\lambda_1 > 6$. And $\int_0^1(1 - 2x)^2 = \frac13$, $\int_0^1x^2(1 - x)^2 = \frac1{30}$,
+      so $\lambda_1 \le 10$. The true value is $\pi^2 = 9.87$.
+    lean:
+      status: open
+      scope: To be written.

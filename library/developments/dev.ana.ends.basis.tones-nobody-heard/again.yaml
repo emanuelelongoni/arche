@@ -1,0 +1,23 @@
+# For somebody who comes back: one question for each part, and what to compare with.
+- part: Looking for the greatest stretch
+  ask: Why can one not look for the first tone as for the first eigenvector of a matrix?
+  say: The equation stretches $\sin n\pi x$ by $n^2\pi^2$, and there is no greatest stretch.
+- part: Upside down
+  ask: What does the inverse of the equation do with the shape of a tone?
+  say: It is integration against Green’s function and multiplies the shape by $\frac1{\lambda_n}$. It is compact and its own adjoint, and sends only $0$
+    to $0$. So its eigenvectors are a basis.
+- part: The shares
+  ask: What is the share of a function in a tone?
+  say: $c_n = \int wfu_n$, if $\int wu_n^2 = 1$.
+- part: In which sense
+  ask: In which sense is a function the sum of its shares?
+  say: In the mean, always. Evenly, if it has a continuous second derivative and fits both ends.
+- part: The sum over all tones
+  ask: How do pushes know the sum of $\frac1{\lambda_n}$?
+  say: $G(x, x) = \sum\frac{u_n(x)^2}{\lambda_n}$. Integrated along the rope each $u_n^2$ gives $1$.
+- part: Catching the lowest tone
+  ask: How does one catch the lowest tone between two bounds?
+  say: From below with $\frac1{\lambda_1} < \int G(x, x)$, from above with $\frac{\int pf'^2}{\int f^2}$ for any trial shape.
+- part: A problem without a single tone
+  ask: When is there no tone at all?
+  say: For instance if place and slope are both held at the same end. The inverse exists, but it is not symmetric.

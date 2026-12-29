@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { T, digits, near, slopes, wave } from "../../components/study/hands/ana-second-proofs/zigzags.ts";
+import * as ends from "../../components/study/hands/ana-ends/ends.ts";
 import * as flux from "../../components/study/hands/ana-flux/fields.ts";
 import * as mass from "../../components/study/hands/ana-averages/mass.ts";
 import * as climbs from "../../components/study/hands/ana-implicit/climbs.ts";
@@ -279,4 +280,25 @@ test("the planet, the hollow ball and the pulse", () => {
   close(Math.hypot(0.3 - s * Math.cos(0.7), 0.4 - s * Math.sin(0.7)), 1);
   close(flux.gathered(-1), 0);
   for (const x of [-0.8, 0, 0.5]) close((flux.gathered(x + 1e-5) - flux.gathered(x - 1e-5)) / 2e-5, flux.pulse(x), 1e-8);
+});
+
+test("a push, the tones of a rope, and the hanging chain", () => {
+  close(ends.gives(0, 1 / 7, 3 / 7), Math.log(2) / 3);
+  close(ends.gives(0, 3 / 7, 1 / 7), Math.log(2) / 3);
+  close(ends.gives(1, 0.25, 0.5), 0.125);
+  for (const [n, t] of [[1, 5.0346], [2, 20.5187], [3, 46.3462], [4, 82.509]]) close(ends.tone(0, n), t, 2e-3);
+  for (const n of [1, 2, 3, 4]) close(ends.tone(1, n), (n * Math.PI) ** 2, 1e-3);
+  const run = ends.shot(1, 30);
+  close(run[400].u, Math.sin(Math.sqrt(30) / 2) / Math.sqrt(30), 1e-4);
+  for (const z of ends.ZEROS) close(ends.chain(z), 0, 1e-6);
+});
+
+test("shares in the tones", () => {
+  for (const [k, { at, share, square }] of ends.SHAPES.entries()) {
+    const N = 4000;
+    const mean = (f: (x: number) => number) => Array.from({ length: N }, (_, i) => f((i + 0.5) / N)).reduce((a, b) => a + b, 0) / N;
+    close(mean((x) => at(x) ** 2), square, 1e-6);
+    for (const n of [1, 2, 3, 4, 5]) close(2 * mean((x) => at(x) * Math.sin(n * Math.PI * x)), share(n), 1e-5);
+    assert.ok(ends.left(k, 25) < 0.02 && ends.left(k, 25) >= 0);
+  }
 });

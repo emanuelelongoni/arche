@@ -120,7 +120,7 @@ This is easy to check. For $(-y, x)$ it fails, since $1 \ne -1$. So this wind ha
 Conversely let $\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y}$ on the whole plane, for smooth $P$ and $Q$. Walk to each point $(x, y)$ straight from the origin. Which formula for $f$ does this give? Check that $\frac{\partial f}{\partial x} = P$.
 +++
 On the way $t \mapsto (tx, ty)$ we get $f(x, y) = \int_0^1\bigl(x\,P(tx, ty) + y\,Q(tx, ty)\bigr)\,dt$. Differentiate under the integral, and replace $\frac{\partial Q}{\partial x}$ by $\frac{\partial P}{\partial y}$. At the point $(tx, ty)$
-$$\frac{\partial f}{\partial x} = \int_0^1\left(P + tx\frac{\partial P}{\partial x} + ty\frac{\partial P}{\partial y}\right)dt = \int_0^1\frac d{dt}\bigl(t\,P(tx, ty)\bigr)\,dt = P(x, y) .$$
+$$\begin{aligned}\frac{\partial f}{\partial x} &= \int_0^1\left(P + tx\frac{\partial P}{\partial x} + ty\frac{\partial P}{\partial y}\right)dt \\[2pt] &= \int_0^1\frac d{dt}\bigl(t\,P(tx, ty)\bigr)\,dt = P(x, y) .\end{aligned}$$
 :::
 
 This needs only that the straight way from the origin to each point lies in the region. It works in every dimension.

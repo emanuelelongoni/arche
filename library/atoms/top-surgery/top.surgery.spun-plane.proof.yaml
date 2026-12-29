@@ -54,17 +54,18 @@ parts:
 steps:
 - id: s1
   title: Round the corners
-  output: There are a compact set $Q\subseteq\mathbb R^2$ with $P_1\subseteq Q$ and a smooth function $h:\mathbb R^2\to\mathbb
-    R$ with $Q=\{h\ge0\}$, $h=1$ on $P_1$, and $dh\ne0$ at all points with $h=0$.
+  output: There are a compact set $Q\subseteq\mathbb R^2$ with $P_1\subseteq Q$ and a smooth function $h:\mathbb
+    R^2\to\mathbb R$ with $Q=\{h\ge0\}$, $h=1$ on $P_1$, and $dh\ne0$ at all points with $h=0$.
 - id: s2
   title: One equation
-  output: The set $X=\{(q,y)\in\mathbb R^2\times\mathbb R^3:|y|^2=h(q)\}$, with the euclidean length $|y|$, is a compact
-    smooth manifold of dimension $4$.
+  output: The set $X=\{(q,y)\in\mathbb R^2\times\mathbb R^3:|y|^2=h(q)\}$, with the euclidean length $|y|$, is a
+    compact smooth manifold of dimension $4$.
   after:
   - s1
 - id: s3
   title: The two spaces agree
-  output: There is a homeomorphism $\Theta:X_n\to X$ with $\Theta(q,w)=(q,w/|w|)$ for $q\in P_1$ and $w\in\partial C$.
+  output: There is a homeomorphism $\Theta:X_n\to X$ with $\Theta(q,w)=(q,w/|w|)$ for $q\in P_1$ and $w\in\partial
+    C$.
   after:
   - s1
   - s2
@@ -86,9 +87,16 @@ steps:
   - s5
 techniques:
 - atom: tech.choose-coordinates-that-fit
-  citation: The equation shows that the space is smooth, and the border of a product shows how to divide it into straight
-    pieces.
+  citation: The equation shows that the space is smooth, and the border of a product shows how to divide it into
+    straight pieces.
   distance: 2
   span:
   - s1
   - s4
+lean:
+  path: lean/Arche/Lessons/Astra/TopSurgeryFourDimensions1/SpunPlane.lean
+  declaration: Arche.Lessons.Astra.TopSurgeryFourDimensions1.SpunPlane.certificate
+  scope: Both parts for every n, including zero. The smooth equation and ray coordinates give the homeomorphism
+    and the stated open face chart. Step 5 uses van Kampen on the same cover in cube coordinates, with all collars
+    at once. Both retractions are explicit. A spanning tree cover proves freeness on the ladder and homotopies within
+    the strips identify the specified polygons, with the change of base point.

@@ -71,12 +71,12 @@ steps:
     for $t\ge\frac23$.
 - id: s2
   title: Motions in all directions
-  output: There are $N\ge1$, a smooth map $\Phi:\mathbb R^N\times Y\to Y$ with $\Phi(0,y)=y$ and a number $\rho>0$ such
-    that for $|x|<\rho$ and $y\in Y$ the derivative of $x\mapsto\Phi(x,y)$ is surjective onto the tangent space.
+  output: There are $N\ge1$, a smooth map $\Phi:\mathbb R^N\times Y\to Y$ with $\Phi(0,y)=y$ and a number $\rho>0$
+    such that for $|x|<\rho$ and $y\in Y$ the derivative of $x\mapsto\Phi(x,y)$ is surjective onto the tangent space.
 - id: s3
   title: No double points
-  output: There is a smooth homotopy $G:S^1\times[0,1]\to Y$, equal to $c_0$ for $t$ near $0$ and to $c_1$ for $t$ near
-    $1$, such that each $G(\cdot,t)$ is injective with a derivative that is nowhere $0$.
+  output: There is a smooth homotopy $G:S^1\times[0,1]\to Y$, equal to $c_0$ for $t$ near $0$ and to $c_1$ for $t$
+    near $1$, such that each $G(\cdot,t)$ is injective with a derivative that is nowhere $0$.
   after:
   - s1
   - s2
@@ -115,3 +115,10 @@ techniques:
   span:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Astra/TopSurgeryFourDimensions1/MoveCurves.lean
+  declaration: Arche.Lessons.Astra.TopSurgeryFourDimensions1.MoveCurves.certificate
+  scope: The full parametrized conclusion. Smooth the cylinder chart by chart with Stone–Weierstrass, flow along
+    linear combinations of spanning fields, remove both exceptional sets in angle coordinates by the submersion
+    form and the lower-dimensional Sard theorem, and extend the resulting isotopy by flow. Compact patch neighborhoods
+    can have any shape. The dimension-three discussion is outside the theorem.

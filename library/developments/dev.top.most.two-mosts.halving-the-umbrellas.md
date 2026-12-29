@@ -131,6 +131,8 @@ So *most numbers are normal* is a theorem, and *most numbers are not normal* is 
 This was your guess about the game.
 :::
 
+You can bring the share back to $\frac12$ as often as you like, but you cannot hold it there against me. When nobody interferes and only the coin decides, the law holds with probability $1$. So the law speaks about chance, and the game about what can still happen after any beginning.
+
 :::write whole-proof proof | The two heaps, with nothing in front of you
 Cut the line into two sets $A$ and $B$ such that $A$ is meagre and $B$ has length zero. Prove both.
 +++ hint

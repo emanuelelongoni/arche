@@ -9,7 +9,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-Somebody tells you about a group with $80$ elements and a symmetry of this group. It turns $61$ of the elements into their inverses. About the other $19$ you hear nothing.
+Somebody tells you about a group with $80$ elements and a symmetry of this group, that is, an automorphism. It turns $61$ of the elements into their inverses. About the other $19$ you hear nothing.
 
 :::write guess line
 What does the symmetry do with the other $19$? And what could you say if it had been $60$?

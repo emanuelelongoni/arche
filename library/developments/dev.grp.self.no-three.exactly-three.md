@@ -9,7 +9,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-Rename the elements of a group so that the table of products stays correct. Such a renaming is called a *symmetry* of the group. The one that changes nothing counts, too.
+Rename the elements of a group so that the table of products stays correct. The usual name of such a renaming is *automorphism*. We say *symmetry* of the group. The one that changes nothing counts, too.
 
 The group with two elements has one symmetry. $C_3$ has two, $C_5$ has four, and $S_3$ has six.
 
@@ -25,9 +25,13 @@ You will not find one. But how can one know this about *all* groups? We have not
 
 ## The first gift
 
+:::write own short | A group of your own
+Choose one group that you know well, and keep it: a group of remainders, of a figure, of permutations, of matrices. Which symmetries of it can you name now?
+:::
+
 Choose an element $g$ and send every $x$ to $gxg^{-1}$. This respects products, because the inner $g^{-1}g$ cancels:
 $$gxg^{-1} \cdot gyg^{-1} = g\,xy\,g^{-1} .$$
-And it can be undone, with $g^{-1}$ in place of $g$. So it is a symmetry. It is called *conjugation by $g$*, and we write $c_g$.
+And it can be undone, with $g^{-1}$ in place of $g$. So it is a symmetry. It is called *conjugation by $g$*, and we write $c_g$. The symmetries of this kind come from inside the group, and in books they are the *inner* automorphisms.
 
 :::pause
 When do $g$ and $h$ give the same conjugation?
@@ -104,6 +108,10 @@ Let $G$ be a group, finite or infinite. If $\operatorname{Aut}(G)$ is cyclic and
 :::
 
 ::drills which-gift
+
+:::recall own
+This was your group. Which gift does it get? If two of its elements do not commute, conjugation by one of them is a symmetry that moves the other. If all commute and some $x$ is not its own inverse, it gets the inversion. If neither is so and it has at least four elements, it gets the shear. And if it gets nothing, it has at most two elements.
+:::
 
 :::recall guess
 There is none, neither small nor infinite. A group with three symmetries would have to do without three gifts at the same time: conjugation, inversion and the shear.

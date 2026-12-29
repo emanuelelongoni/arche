@@ -9,7 +9,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-There are five groups with eight elements. How many symmetries have they, renamings that respect all products?
+There are five groups with eight elements. How many symmetries have they, renamings that respect all products? Books call them *automorphisms*.
 
 | group | symmetries |
 |---|---|

@@ -12,6 +12,7 @@ import astra_acceptance as check  # noqa: E402
 import astra_work as work  # noqa: E402
 
 
+HEADS = {"codex/cert-p": "proposal", "writer": "base", "writer/attach": "attached"}
 PATH = "lean/Arche/Lessons/Astra/P/Numbers.lean"
 DECL = "Arche.Lessons.Astra.P.Numbers.whatIsLeft"
 FILE = "library/drills/test.yaml"
@@ -61,6 +62,7 @@ def case(monkeypatch):
 
 def test_board_reads_without_refresh_or_claim(case, monkeypatch, capsys):
     claim, pr = case
+    monkeypatch.setattr(check, "remote_heads", lambda: HEADS)
     monkeypatch.setattr(work, "board", lambda: [claim])
     monkeypatch.setattr(work, "pulls_open", lambda: [pr])
     monkeypatch.setattr(work, "refresh", lambda: pytest.fail("unexpected fetch"))
@@ -72,22 +74,41 @@ def test_board_reads_without_refresh_or_claim(case, monkeypatch, capsys):
 
 def test_live_turns_are_separate(case):
     claim, pr = case
-    assert check.report([dict(claim, turn="Opus 5.6")], [pr]) == []
+    assert check.report([dict(claim, turn="Opus 5.6")], [pr], HEADS) == []
     active = dict(claim, after=1, comment=2, state="working")
-    assert check.report([claim, active], [pr]) == []
+    assert check.report([claim, active], [pr], HEADS) == []
 
 
 def test_dedicated_pr_and_ambiguous_sources(case):
     claim, pr = case
     other = dict(pr, number=3193, head=dict(ref="writer/attach", sha="attached"))
-    row, = check.report([claim], [pr, other])
+    row, = check.report([claim], [pr, other], HEADS)
     assert (row["receiving_pr"], row["source"]) == (3193, "attached")
-    row, = check.report([claim], [pr, other, dict(other, number=3194)])
+    row, = check.report([claim], [pr, other, dict(other, number=3194)], HEADS)
     assert row["unknown"] == "multiple receiving PRs"
     assert not row["targets"]
 
 
 def test_unavailable_revision_is_incomplete(case):
     claim, pr = case
-    pr["base"]["sha"] = "missing"
-    assert check.show([claim], [pr]) == 2
+    assert check.show([claim], [pr], dict(HEADS, writer="missing")) == 2
+
+
+def test_receiving_branch_advanced_since_pr_base(case, monkeypatch):
+    claim, pr = case
+    def tree(revision):
+        assert revision == "with-attachments"
+        return source()
+    monkeypatch.setattr(check.astra, "Tree", tree)
+    row, = check.report([claim], [pr], dict(HEADS, writer="with-attachments"))
+    assert row["source"] == "with-attachments"
+    assert row["targets"][TARGET] == "linked"
+
+
+def test_unchecked_followup_does_not_create_false_backlog(case, capsys):
+    claim, pr = case
+    other = dict(pr, number=3193, head=dict(ref="unavailable", sha="missing"))
+    assert check.show([claim], [pr, other], HEADS) == 2
+    data = json.loads(capsys.readouterr().out)
+    assert data["outstanding_targets"] == 0
+    assert data["checked"][0]["unchecked_prs"] == [3193]

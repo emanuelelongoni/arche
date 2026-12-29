@@ -58,8 +58,15 @@ def object_at(sha, path):
     return astra.git("rev-parse", "--verify", "--quiet", sha + ":" + path, fails=True).strip()
 
 
-def report(claims, pulls):
-    """Use GitHub's pinned base and head SHAs. Never refresh, take claims or write comments."""
+def remote_heads():
+    # A PR's base.sha can be the commit from before the writer attached evidence.
+    refs = astra.git("ls-remote", "--heads", "origin")
+    pairs = (line.split("\t", 1) for line in refs.splitlines())
+    return {ref.removeprefix("refs/heads/"): sha for sha, ref in pairs}
+
+
+def report(claims, pulls, heads):
+    """Use a single branch snapshot. Never fetch, take claims or write comments."""
     superseded = {c.get("after") for c in claims}
     settled = {c.get("place"): c for c in claims if c["comment"] not in superseded
                and c["kind"] == "certify" and c["state"] == "done" and c.get("turn") == "closed"}
@@ -71,33 +78,39 @@ def report(claims, pulls):
         claim = settled.get(pr["number"])
         if not claim or not pr["head"]["ref"].startswith("codex/cert-"):
             continue
-        name, tip, base = claim["name"], pr["head"]["sha"], pr["base"]
-        row = dict(pr=pr["number"], name=name, proposal=tip, branch=base["ref"], base=base["sha"], source=base["sha"],
+        name, base = claim["name"], pr["base"]
+        tip = heads.get(pr["head"]["ref"], "")
+        receiving = heads.get(base["ref"], "")
+        row = dict(pr=pr["number"], name=name, proposal=tip, branch=base["ref"], base=base["sha"], source=receiving,
                    discussion=claim.get("said"), targets={})
         results.append(row)
         manifest = f"{ROOT}/{name}/certificates.txt"
         if not present(tip) or not re.fullmatch(r"[\w.-]+", name) or not object_at(tip, manifest):
             row["unknown"] = "proposal or manifest unavailable"
             continue
-        if not present(base["sha"]):
+        if not present(receiving):
             row["unknown"] = "base unavailable"
             continue
         # A separate attachment PR can carry evidence intended for a shared base.
         alternatives = []
-        previous = object_at(base["sha"], manifest)
+        previous = object_at(receiving, manifest)
         for other in pulls:
             head = other["head"]
             if other["base"]["ref"] != base["ref"] or head["ref"].startswith("codex/cert-"):
                 continue
             if head.get("repo") and base.get("repo") and head["repo"]["id"] != base["repo"]["id"]:
                 continue
-            if not present(head["sha"]):
+            sha = heads.get(head["ref"], "")
+            if not present(sha):
                 row.setdefault("unchecked_prs", []).append(other["number"])
-            elif (entry := object_at(head["sha"], manifest)) and entry != previous:
-                alternatives.append((other["number"], head["sha"]))
+            elif (entry := object_at(sha, manifest)) and entry != previous:
+                alternatives.append((other["number"], sha))
         if len(alternatives) > 1:
             row["unknown"] = "multiple receiving PRs"
             row["alternatives"] = alternatives
+            continue
+        if row.get("unchecked_prs"):
+            row["unknown"] = "possible receiving PRs unavailable"
             continue
         if alternatives:
             row["receiving_pr"], row["source"] = alternatives[0]
@@ -117,8 +130,8 @@ def report(claims, pulls):
     return results
 
 
-def show(claims, pulls):
-    rows = report(claims, pulls)
+def show(claims, pulls, heads):
+    rows = report(claims, pulls, heads)
     missing = {"module absent", "link absent or different", "import missing"}
     pending = {r["pr"]: [k for k, s in r["targets"].items() if s in missing] for r in rows}
     pending = {n: keys for n, keys in pending.items() if keys}

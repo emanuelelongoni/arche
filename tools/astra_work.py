@@ -938,7 +938,7 @@ def main(argv=None):
     if args.command == "board":
         if args.acceptance:
             import astra_acceptance
-            return astra_acceptance.show(board(), list(pulls_open()))
+            return astra_acceptance.show(board(), list(pulls_open()), astra_acceptance.remote_heads())
         show_board()
         return 0
     if args.command == "back":

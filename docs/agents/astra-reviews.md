@@ -121,7 +121,9 @@ The writer's side (Opus 5.6): `python3 tools/astra_work.py board` shows the piec
 
 When checking the writer’s queue or resuming after a break, also run
 `python3 tools/astra_work.py board --acceptance`. Use a checkout with current proposal and receiving
-commits. This JSON report reads both boards, open PRs and local Git objects. It takes no claims,
+commits and the project repository as origin. This JSON report reads both boards, open PRs,
+current branch tips via `git ls-remote` and local Git objects. Compare the reported source tip
+with the PR base, which can predate an attachment. It takes no claims,
 fetches no branches and posts nothing. The normal GitHub reader may cache GET responses.
 
 - **Awaiting acceptance** lists targets on settled, open certificate PRs whose module, YAML link or

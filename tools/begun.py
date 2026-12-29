@@ -11,11 +11,13 @@ question, and the atom named in the ID. The first two are certain. "near" means 
 the same question: open that text and compare what it answers before you write.
 
 It needs `gh`. It cannot see work that is not pushed, so open a draft pull request with your first page.
-Exit code 1 if something asked for has been begun.
+The designs are read as they stand on the integration branch now, not in your checkout, which may be behind.
+Exit code 1 if something asked for has been begun, 2 if that could not be found out.
 """
 import argparse
 import difflib
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -25,17 +27,39 @@ from concurrent.futures import ThreadPoolExecutor
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-DESIGNS = ROOT / "docs/proposals/levels/designs"
+DESIGNS = "docs/proposals/levels/designs"
+BASE = "claude/inquiry-uniform-fibres"
 REPO = "repos/emanuelelongoni/arche"
 PAGE = re.compile(r"library/developments/(dev\.[^/]+)\.md")
 NAMED = re.compile(r'reading "([^"]+)" of the inquiry "([^"]+)"')
 
 
+def unknown(why):
+    print(f"Nothing is known: {why}", file=sys.stderr)
+    # Threads may be running, so an ordinary exit would wait for the others.
+    os._exit(2)
+
+
+def run(*command):
+    try:
+        return subprocess.run(command, capture_output=True, text=True, cwd=ROOT)
+    except FileNotFoundError:
+        unknown(f"{command[0]} is not installed.")
+
+
 def api(path):
-    done = subprocess.run(["gh", "api", f"{REPO}/{path}"], capture_output=True, text=True)
+    done = run("gh", "api", f"{REPO}/{path}")
     if done.returncode:
-        raise SystemExit(f"GitHub did not answer, so nothing is known: {done.stderr.strip()}")
+        unknown(f"GitHub did not answer. {done.stderr.strip()}")
     return json.loads(done.stdout)
+
+
+def design(name):
+    """The design on the integration branch, or the one in this checkout if it is new here. None if there is neither."""
+    there = run("git", "show", f"origin/{BASE}:{DESIGNS}/{name}.yaml")
+    here = ROOT / DESIGNS / f"{name}.yaml"
+    text = there.stdout if not there.returncode else here.read_text(encoding="utf-8") if here.exists() else None
+    return text and yaml.safe_load(text)
 
 
 def pages(path):
@@ -64,6 +88,8 @@ def added(pull):
     for f in pages(f"pulls/{pull['number']}/files"):
         page = PAGE.fullmatch(f["filename"])
         if page and f["status"] == "added":
+            if "patch" not in f:
+                print(f"#{pull['number']}: GitHub does not show {page.group(1)}, so look at it yourself.", file=sys.stderr)
             out.append({"id": page.group(1), "pull": pull["number"], **head(f.get("patch", ""))})
     return out
 
@@ -95,18 +121,21 @@ def main():
     args = parser.parse_args()
     if not args.inquiry and not args.all:
         parser.error("name an inquiry, or say --all")
-    unknown = [name for name in args.inquiry if not (DESIGNS / f"{name}.yaml").exists()]
-    if unknown:
-        parser.error(f"no design of this name: {', '.join(unknown)}")
+    fetched = run("git", "fetch", "-q", "origin", f"+refs/heads/{BASE}:refs/remotes/origin/{BASE}")
+    if fetched.returncode:
+        unknown(f"the integration branch could not be fetched. {fetched.stderr.strip()}")
+    designs = {name: design(name) for name in args.inquiry}
+    if missing := [name for name, found in designs.items() if not found]:
+        parser.error(f"no design of this name: {', '.join(missing)}")
     with ThreadPoolExecutor(8) as pool:
         begun = [text for texts in pool.map(added, pages("pulls?state=open")) for text in texts]
     if args.all:
         for text in sorted(begun, key=lambda t: (-t["pull"], t["id"])):
             print(f"#{text['pull']}  {text['inquiry'] or '-':22} {text['id']}  {text['title']}")
     found = False
-    for name in args.inquiry:
+    for name, plan in designs.items():
         print(f"\n{name}")
-        for entry in yaml.safe_load((DESIGNS / f"{name}.yaml").read_text(encoding="utf-8"))["readings"]:
+        for entry in plan["readings"]:
             hits = compare(entry, name, entry["question"], begun)
             word = "written" if entry.get("exists") else hits[0][0] if hits else "free"
             found |= word == "begun"

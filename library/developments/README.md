@@ -61,7 +61,7 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 - End with what to take away, as habits and not as a summary.
 - Aim at half the length of the old form.
 
-**Before you write**, run `python3 tools/begun.py <inquiry>`. It compares each question of the design with the readings in all open pull requests. What it calls begun you do not write; what it calls near you open and compare first. Then open a draft pull request with your first page, because work that is not pushed is invisible to the next writer. On 29 December 2026 eighteen readings were written twice.
+**Before you write**, run `python3 tools/begun.py <inquiry>`. It compares each question of the design with the readings in all open pull requests. What it calls begun in a pull request that is not yours you do not write; if that one seems abandoned, ask the owner. What it calls near you open and compare first. Then open a draft pull request with your first page, because work that is not pushed is invisible to the next writer. On 29 December 2026 eighteen readings were written twice.
 
 **What good readings most often lacked.** The first comparison of 132 new readings with the 473 before them, on 29 December 2026, found these gaps:
 
@@ -69,7 +69,7 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 - *The standard name.* A page may find an idea in its own words, but once it says how everybody else calls it: "automorphism", "path lifting", "associated prime". Without the name a student cannot look it up.
 - *An example of the reader's own that returns.* Most pages had exactly one tool, met once. There is no such quota: none may be right, and one example met three times is worth more than three tools. A tool opens on a state in which something happens, and not on the picture that the text has just shown.
 - *Explanations of drills.* "Wrong, because the order is 4" is not enough. Say what makes the wrong answer tempting, and what to look at next time.
-- *A way in and a way out.* Link at least one reading in the text where the thought touches it, and see to it that one other reading links here.
+- *A way in and a way out.* Link at least one reading in the text where the thought touches it, and see to it that one other reading links here. If you add such a link to a text that is not yours, nothing else in it changes, and you record it with `tools/astra.py same`, as `AGENTS.md` says.
 
 **Check the reading, not only the mathematics.**
 

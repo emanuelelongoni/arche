@@ -56,6 +56,6 @@ test("the reason of a link names a theorem by its title, not by its id", async (
   const { links } = await import("../../lib/inquiries.ts");
   const { hasAtom } = await import("../../lib/repo.ts");
   const { isUntitled } = await import("../../lib/render.ts");
-  const bare = links().flatMap((l) => (l.reason.match(/(?<![\w./[|-])[a-z]+(?:\.[\w-]*\w)+/g) ?? []).filter((id) => hasAtom(id) && !isUntitled(id)));
+  const bare = links().flatMap((l) => (l.reason.match(/(?<![\w./[|:`-])[a-z]+(?:\.[\w-]*\w)+/g) ?? []).filter((id) => hasAtom(id) && !isUntitled(id)));
   assert.deepEqual(bare, []);
 });

@@ -92,8 +92,10 @@ def guess(source):
     if not back:
         return "asked for, and never met again"
     text = MATHS.sub("M", back[1]).strip()
+    if text.endswith(":") and not re.match(r"#|::|\Z", source[back.end():].lstrip()):
+        return None  # What comes next is the comparison.
     # One sentence that only names the guess, with no question and nothing after it, answers nothing.
-    if not text or re.match(r"This (?:was|is) ", text) and "?" not in text and not re.search(r"[.!:] \S", text):
+    if not text or re.match(r"This (?:was|is) ", text) and "?" not in text and not re.search(r"[.!:,] \S", text):
         return "shown again with nothing to compare it with"
     return None
 

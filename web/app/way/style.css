@@ -1796,3 +1796,115 @@ details > summary {
     overflow: auto;
   }
 }
+
+.find[hidden] {
+  display: none;
+}
+.find.exit {
+  min-width: 0;
+  width: auto;
+  padding: 8px 14px;
+}
+.find:hover {
+  border-color: var(--moss);
+  color: var(--ink);
+}
+.mini [data-node-title]:hover :is(.fruit, .leaf) {
+  stroke: var(--sign);
+  stroke-width: 2;
+}
+
+/* A narrow, tall window on the same journey beside the reading. */
+.pocket {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.pocket .tree-pane {
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+  padding: 14px 6px;
+  border-radius: 14px;
+  overscroll-behavior: contain;
+}
+.pocket .stage {
+  padding: 5px 4px;
+  scroll-margin: 12px;
+}
+.pocket .stage b {
+  font-size: 16px;
+  hyphens: auto;
+}
+.pocket .stage.here:not(.now) {
+  border: 2px solid var(--canopy);
+}
+.pocket-stage {
+  overflow: auto;
+  max-height: 47%;
+  padding: 8px 9px 0;
+  overscroll-behavior: contain;
+}
+.pocket-stage > div, .pocket-stage > a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+.pocket-stage h2 {
+  font-size: 20px;
+}
+.pocket-stage button {
+  margin-left: auto;
+  text-decoration: none;
+  font: 24px/1 var(--font-body, serif);
+  min-width: 44px;
+  height: 44px;
+}
+.pocket-stage a {
+  text-decoration: none;
+  border-top: 1px solid var(--rule);
+  padding: 8px 2px;
+}
+.pocket-stage a:hover, .pocket-stage a:focus-visible {
+  text-decoration: underline;
+}
+.pocket-stage a[aria-current] {
+  font-style: italic;
+}
+.pocket-stage small {
+  margin-left: auto;
+  flex: none;
+  color: var(--ink-3);
+}
+.pocket-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 10px;
+  color: var(--ink-3);
+}
+.pocket-tools button {
+  min-height: 44px;
+  padding: 8px 10px;
+  color: var(--sign);
+}
+.pocket:has(.pocket-stage:not([hidden])) .pocket-tools, .pocket [hidden] {
+  display: none;
+}
+.pocket .mini {
+  margin: 0;
+  height: 100%;
+}
+.pocket .mini [role="button"] {
+  cursor: pointer;
+}
+.pocket .mini [role="button"]:focus-visible {
+  outline: 0;
+}
+.pocket .mini [role="button"]:focus-visible circle:first-child {
+  stroke: var(--canopy);
+  stroke-width: 2;
+}

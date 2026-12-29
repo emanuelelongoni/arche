@@ -215,3 +215,86 @@ test("a shared plan skips a resting subject and keeps the previous item after ma
   await expect(card.locator("h2 a")).toHaveAttribute("href", second!);
   await expect(card.locator("li").nth(1)).toContainText("Resting");
 });
+
+for (const width of [320, 390, 1440]) {
+  test(`the account tree opens beside a text and can take you to another reading at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const first = await start(page);
+    const second = await next(page).getAttribute("href");
+    await account(page).click();
+    const panel = page.getByRole("navigation", { name: "Journey and account" });
+    const tree = panel.getByRole("group", { name: "Journey tree" });
+    const stage = tree.locator(".stage.now");
+    await expect(stage).toBeInViewport({ ratio: 0.99 });
+    await expect(tree).toBeInViewport({ ratio: 0.99 });
+    expect((await tree.boundingBox())!.height).toBeGreaterThan(400);
+    await stage.hover();
+    await expect(page.getByRole("tooltip")).toHaveText(await stage.locator("b").innerText());
+    await stage.click();
+    await expect(page).toHaveURL(first);
+    await expect(tree.locator('[aria-current="page"]')).toHaveAttribute("href", first);
+    await expect(panel.getByRole("link", { name: "Read the inquiry" })).toBeVisible();
+    await tree.locator(`a[href="${second}"]`).click();
+    await expect(page).toHaveURL(second!);
+    await account(page).click();
+    await expect(tree.locator(".stage.here")).toBeInViewport();
+    await expect(panel).toContainText("0 of");
+    await page.keyboard.press("Escape");
+    await expect(panel).toHaveCount(0);
+    await expect(account(page)).toBeFocused();
+  });
+}
+
+test("the account overview locates a stage without leaving a combined journey", async ({ page }) => {
+  await page.goto("/way#subjects");
+  for (const id of ["groups", "linear"]) await page.locator(`[data-pick="subject-${id}"]`).click();
+  await page.locator("[data-together]").click();
+  const next = await read(page).getAttribute("href");
+  const title = await page.locator("#pane .stage.now b").innerText();
+  await account(page).click();
+  const tree = page.getByRole("group", { name: "Journey tree" });
+  await expect(tree.locator(".stage.now b")).toHaveText(title);
+  const number = await tree.locator(".stage").count();
+  const whole = tree.getByRole("button", { name: "Whole tree" });
+  await whole.click();
+  const buds = tree.locator(".mini [role=button]");
+  await expect(buds).toHaveCount(number);
+  const bud = tree.locator(".mini [tabindex='0']");
+  await expect(bud).toHaveAccessibleName(title);
+  await bud.hover();
+  await expect(page.getByRole("tooltip")).toHaveText(title);
+  await bud.click();
+  await expect(tree.locator(".stage[aria-pressed=true] b")).toHaveText(title);
+  await expect(tree.locator(`a[href="${next}"]`)).toBeVisible();
+  await tree.getByRole("button", { name: "Close stage" }).click();
+  await whole.click();
+  await tree.getByRole("button", { name: "My place" }).click();
+  await expect(tree.locator(".stage.now")).toBeInViewport();
+  await account(page).click();
+  await expect(tree).toHaveCount(0);
+  await expect(read(page)).toHaveAttribute("href", next!);
+});
+
+test("arrow keys move through the panel and Escape closes one level at a time", async ({ page }) => {
+  await start(page);
+  await account(page).click();
+  const tree = page.getByRole("group", { name: "Journey tree" });
+  const first = tree.locator(".stage.now");
+  await first.focus();
+  await page.keyboard.press("ArrowUp");
+  await expect(tree.locator(".stage").nth(1)).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(first).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(tree.getByRole("button", { name: "Whole tree" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Shift+Tab");
+  await expect(tree.locator(".mini [tabindex='0']")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(tree.getByRole("button", { name: "Close stage" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(first).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(account(page)).toBeFocused();
+  await expect(tree).toHaveCount(0);
+});

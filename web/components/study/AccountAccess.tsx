@@ -1,21 +1,43 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useHasGoal, useJourney } from "./useJourney";
 
 function PathPreview() {
   const value = useJourney();
   const saved = value && typeof value === "object" ? value : null;
+  const host = useRef<HTMLDivElement>(null);
+  const path = usePathname();
+  useEffect(() => {
+    const node = host.current;
+    if (!saved || !node) return;
+    const controller = new AbortController();
+    void saved.mountTree(node, controller.signal).catch(() => {
+      if (!controller.signal.aborted) node.textContent = "Open your journey to see the tree.";
+    });
+    return () => controller.abort();
+  }, [saved, path]);
   return (
-    <a className="profile__path" href="/way#journey">
-      <span>Your journey <span aria-hidden="true">→</span></span>
-      {saved?.goals.map((goal, i) => (
-        <span key={i}>
-          <em dangerouslySetInnerHTML={{ __html: goal.title }} />
-          {goal.rest ? <small>Resting</small> : goal.total ? <small>{goal.done} of {goal.total}</small> : null}
-        </span>
-      ))}
-    </a>
+    <>
+      <div className="profile__links">
+        <a href="/way#journey">Your journey <span aria-hidden="true">→</span></a>
+        <a href="/account">Your account</a>
+      </div>
+      {saved && (
+        <>
+          <div className="profile__goals">
+            {saved.goals.map((goal, i) => (
+              <div key={i}>
+                <em dangerouslySetInnerHTML={{ __html: goal.title }} />
+                {goal.rest ? <small>Resting</small> : goal.total ? <small>{goal.done} of {goal.total}</small> : null}
+              </div>
+            ))}
+          </div>
+          <div ref={host} className="profile__tree" role="group" aria-label="Journey tree">Drawing your journey…</div>
+        </>
+      )}
+    </>
   );
 }
 
@@ -34,6 +56,7 @@ export function AccountAccess({ slot }: { slot?: string }) {
     };
     const close = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
+      e.preventDefault();
       setOpen(false);
       control.current?.focus();
     };
@@ -64,9 +87,10 @@ export function AccountAccess({ slot }: { slot?: string }) {
         <a href="/account" className="top__account" aria-label="Your account" title="Your account">{icon}</a>
       )}
       {open && hasGoal && (
-        <nav id={id} className="profile__panel" aria-label="Journey and account" onClick={() => setOpen(false)}>
+        <nav id={id} className="profile__panel" aria-label="Journey and account" onClick={(event) => {
+          if (event.nativeEvent.composedPath().some((el) => el instanceof HTMLAnchorElement)) setOpen(false);
+        }}>
           <PathPreview />
-          <a href="/account">Your account</a>
         </nav>
       )}
     </div>

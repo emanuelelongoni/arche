@@ -1081,7 +1081,17 @@ export class Grove {
           if (e.pointerType !== "mouse") return;
           const p = this.pick(now.x, now.y);
           canvas.style.cursor = p ? "pointer" : this.level < 2 ? "grab" : "default";
-          if (String(p) !== String(this.over)) ((this.over = p), this.stir());
+          if (String(p) !== String(this.over)) {
+            this.over = p;
+            this.stir();
+            // The painted names have to fit in their columns. A long name
+            // that has been cut short is still available in full on hover.
+            const tree = p && this.F.trees[p[0]];
+            const bough = tree?.boughs[p[1]];
+            const twig = bough?.twigs[p[2]];
+            const title = p?.length === 4 ? this.D.entries[twig.leaves[p[3]]][1] : (twig ?? bough ?? tree)?.text;
+            this.hooks.hover?.(title, e);
+          }
           return;
         }
         const dx = now.x - was.x;
@@ -1113,6 +1123,7 @@ export class Grove {
     canvas.addEventListener(
       "pointerleave",
       () => {
+        this.hooks.hover?.(null);
         if (this.over) ((this.over = null), this.stir());
       },
       o,

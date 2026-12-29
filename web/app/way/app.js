@@ -1,4 +1,5 @@
 import { Way } from "./way.js";
+import { centreTree, nodeTitle, treeTools, watchTitles } from "./tree.js";
 import { Plan } from "./plan.js";
 import { Ref } from "./ref.js";
 import { Grove, plant } from "./grove.js";
@@ -36,6 +37,8 @@ export function mountWay(root) {
     placement,
     from = null;
   let S, has, keep, restore, goal, planOf, plan, finalSteps, pending;
+  let left, next, css, ink, dot, LEAF, leaves, state, tree, name, united;
+  const titles = watchTitles(root, signal);
   function mark(indices, value) {
     const at = Date.now();
     say((s) => {
@@ -57,8 +60,6 @@ export function mountWay(root) {
     mark(gone, false);
   }
   // ── Goals: subject-x, question-x, idea-x, reading-12, entry-345 ────────
-  const left = (o) => o.order.filter((i) => !has(i));
-  const next = (o) => o.id === "all" ? o.next : left(o)[0];
   /** Everything that could be read now, one from each stage. */
   const open = (o) =>
     o.stages.flatMap((s) => {
@@ -72,25 +73,8 @@ export function mountWay(root) {
   const n = (k, w) => `${k} ${w}${k === 1 ? "" : "s"}`;
   const cur = () => S.goals[0] && goal(S.goals[0]);
   // ── Several goals in one plan ──────────────────────────────────────────
-  const INKS = [
-    [201, 118, 28],
-    [44, 104, 156],
-    [140, 66, 128],
-    [186, 66, 48],
-    [40, 130, 128],
-    [96, 92, 176],
-  ];
-  const css = (c) => `rgb(${c.join(" ")})`;
-  const ink = (g) => {
-    if (S.inks[g] === undefined) {
-      const used = S.goals.map((x) => S.inks[x]);
-      S.inks[g] = [...INKS.keys()].find((k) => !used.includes(k)) ?? S.goals.length % INKS.length;
-    }
-    return INKS[S.inks[g]];
-  };
   const short = (g) => goal(g).h;
   const list = (l) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} and ${l.at(-1)}`);
-  const dot = (g) => `<i class="dot" style="background:${css(ink(g))}"></i>`;
   /** What the goals have to do with one another, in a sentence or two. */
   const relate = (p) => {
     const out = p.lanes
@@ -129,52 +113,6 @@ export function mountWay(root) {
       }),
     );
   let picked = [];
-  const LEAF = (c = "") =>
-    `<svg class="leaf ${c}" viewBox="-5 -8 10 16" aria-hidden="true"><path d="M0-7.4A8.5 8.5 0 0 1 0 7.4A8.5 8.5 0 0 1 0-7.4Z"/></svg>`;
-  const leaves = (l, nx) =>
-    `<span class="leaves" role="img" aria-label="${l.filter(has).length} of ${l.length} readings done">${l.map((i) => LEAF(has(i) ? "has" : i === nx ? "now" : "")).join("")}</span>`;
-  const state = (s, nx) =>
-    s.fruit && !s.read.length ? "" : s.read.every(has) ? "has" : s.read.includes(nx) ? "now" : s.read.some(has) ? "part" : "";
-
-  // ── The picture ────────────────────────────────────────────────────────
-  function tree(o, { small, chosen, room } = {}) {
-    const wide = Math.max(...levels(o)),
-      W = small ? 12 : Math.max(118, Math.min(172, room ? room / Math.max(wide, 3) - 18 : 160)),
-      H = small ? 12 : 66;
-    const L = Way.layout(o.needs, small ? { w: 16, h: 16, gap: 20, row: 38 } : { w: W, h: H, gap: 16, row: 116 });
-    const nx = next(o),
-      done = o.stages.map((s) => state(s, nx) === "has");
-    const held = o.stages.map((_, k) => {
-      let c = 0;
-      const seen = new Set();
-      const go = (j) => o.needs.forEach((l, i) => l.includes(j) && !seen.has(i) && (seen.add(i), c++, go(i)));
-      go(k);
-      return c;
-    });
-    const line = L.lines
-      .map(
-        (e) =>
-          `<path data-e="${e.from}-${e.to}" class="${done[e.from] ? "has" : ""}" style="stroke-width:${(small ? 1.4 : 1.6) + Math.sqrt(held[e.from]) * (small ? 0.35 : 0.6)}" d="${Way.curve(e.pts, small ? 0 : H)}"/>`,
-      )
-      .join("");
-    if (small) {
-      const p = 14;
-      return `<svg class="mini" viewBox="${-p} ${-p} ${L.width + 2 * p} ${L.height + 2 * p}" role="img" aria-label="${o.stages.length - 1} stages lead to the goal"><g class="lines">${line}</g>${o.stages.map((s, k) => (s.fruit ? `<circle class="fruit" cx="${L.at[k][0]}" cy="${L.at[k][1]}" r="8"/>` : `<path class="leaf ${state(s, nx)}" transform="translate(${L.at[k]}) scale(1.15)" d="M0-7.4A8.5 8.5 0 0 1 0 7.4A8.5 8.5 0 0 1 0-7.4Z"/>`)).join("")}</svg>`;
-    }
-    const fit = room && room > 300 ? Math.max(0.88, Math.min(1, room / (L.width + 8))) : 1;
-    return `<div class="tree" style="zoom:${fit.toFixed(3)};width:${L.width}px;height:${L.height}px"><svg class="lines" width="${L.width}" height="${L.height}" aria-hidden="true">${line}</svg>${o.stages.map((s, k) => `<button type="button" class="stage ${state(s, nx)} ${s.fruit ? "goal" : ""}" data-k="${k}"${state(s, nx) === "now" ? ' aria-current="step"' : ""} aria-pressed="${k === chosen}" style="${s.fruit && s.for ? `background:${css(ink(s.for[0]))};border-color:${css(ink(s.for[0]))};color:#fff;` : ""}left:${L.at[k][0] - W / 2}px;top:${L.at[k][1] - H / 2}px;width:${W}px;min-height:${H}px"><b>${name(s)}</b>${s.fruit ? "" : s.for ? `<span class="dots2">${s.for.map(dot).join("")}</span>` : s.read.length ? leaves(s.read, nx) : ""}</button>`).join("")}</div>`;
-  }
-  const levels = (o) => {
-    const lv = [],
-      c = {};
-    o.needs.forEach((l, k) => {
-      lv[k] = l.length ? 1 + Math.max(...l.map((j) => lv[j])) : 0;
-      c[lv[k]] = (c[lv[k]] ?? 0) + 1;
-    });
-    return Object.values(c);
-  };
-  const name = (s) => s.h + (s.part ? `, part ${s.part}` : "");
-
   // ── Frame ──────────────────────────────────────────────────────────────
   const MARK = `<svg viewBox="-3 -4.4 7 7" width="27" height="27" aria-hidden="true"><path d="M-0.5 2.2L-0.5 1A0.5 0.5 0 0 0 -1 0.5A1.5 1.5 0 0 1 -2.5 -1A3 3 0 0 1 3.5 -1A2.5 2.5 0 0 1 1 1.5A0.5 0.5 0 0 1 0.5 1A0.5 0.5 0 0 1 1 0.5A1.5 1.5 0 0 0 2.5 -1A2 2 0 0 0 -1.5 -1A0.5 0.5 0 0 0 -1 -0.5A0.5 0.5 0 0 0 -0.5 -1A1 1 0 0 1 1.5 -1A0.5 0.5 0 0 1 1 -0.5A0.5 0.5 0 0 1 0.5 -1" fill="none" stroke="var(--sign)" stroke-width=".56" stroke-linecap="round" stroke-linejoin="round"/><circle cx=".5" cy="-1" r=".42" fill="var(--fruit)"/></svg>`;
   const GLASS = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16.5 10.5a6 6 0 1 1-12 0a6 6 0 0 1 12 0M15 15l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
@@ -182,6 +120,7 @@ export function mountWay(root) {
   $("#top").innerHTML =
     `<a class="mark" href="#start" aria-label="Archē, to the start">${MARK}<i>Archē</i></a>
      <a class="find" href="#reference" aria-label="Find anything">${GLASS}<span>Find anything</span></a>
+     <button type="button" class="find exit" hidden aria-label="Close Reference">Close <svg viewBox="0 0 18 18" width="17" height="17" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
      <slot name="account"></slot>`;
 
   // ── Search ─────────────────────────────────────────────────────────────
@@ -339,6 +278,7 @@ export function mountWay(root) {
     mount = new Grove($("canvas", box), D, (wood ??= plant(D)), {
       pick: (g) => choose(g),
       moved: said,
+      hover: (title, e) => title ? titles.show(title, new DOMRect(e.clientX, e.clientY, 0, 0)) : titles.hide(),
       keep: () => {
         const b = $("canvas", box).getBoundingClientRect();
         return $$(".where,.wood .icon", box)
@@ -554,7 +494,7 @@ export function mountWay(root) {
         .map((l) => strand(l, m ? "0" : "27px", "0"))
         .join("");
       out.push(
-        `<li class="${m ? "" : "now"}">${lines}${on.length > 1 ? `<i class="tie" style="left:${Math.min(...xs) - 9}px;width:${Math.max(...xs) - Math.min(...xs) + 18}px"></i>` : ""}${on.map((l) => `<i class="knob" style="left:${X(l)}px;border-color:${css(ink(l.id))}${m ? "" : `;background:${css(ink(l.id))}`}"></i>`).join("")}<details${m ? "" : " open"}><summary><b>${D.inquiries[r.q].h}</b><span class="sr">for ${list(r.for.map(short))}</span><span class="num">${n(r.read.length, "reading")}</span></summary><ul class="reads">${r.read.map((i) => `<li>${LEAF(i === p.order[0] ? "now" : "")}<a href="${readHref(i)}">${R[i].h}${r.for.length > 1 ? ` <span class="serves">${p.serves(i).map(dot).join("")}</span>` : ""}</a><span>${R[i].m} min</span></li>`).join("")}</ul></details></li>`,
+        `<li class="${m ? "" : "now"}">${lines}${on.length > 1 ? `<i class="tie" style="left:${Math.min(...xs) - 9}px;width:${Math.max(...xs) - Math.min(...xs) + 18}px"></i>` : ""}${on.map((l) => `<i class="knob" data-node-title="${nodeTitle(D.inquiries[r.q].h)}" style="left:${X(l)}px;border-color:${css(ink(l.id))}${m ? "" : `;background:${css(ink(l.id))}`}"></i>`).join("")}<details${m ? "" : " open"}><summary><b>${D.inquiries[r.q].h}</b><span class="sr">for ${list(r.for.map(short))}</span><span class="num">${n(r.read.length, "reading")}</span></summary><ul class="reads">${r.read.map((i) => `<li>${LEAF(i === p.order[0] ? "now" : "")}<a href="${readHref(i)}">${R[i].h}${r.for.length > 1 ? ` <span class="serves">${p.serves(i).map(dot).join("")}</span>` : ""}</a><span>${R[i].m} min</span></li>`).join("")}</ul></details></li>`,
       );
       L.filter((l) => l.after > first && l.after <= k).forEach((l) =>
         out.push(
@@ -562,41 +502,13 @@ export function mountWay(root) {
             .map((x) => strand(x, "0", "0"))
             .join(
               "",
-            )}${strand(l, "0", "50%")}<i class="ripe" style="left:${X(l)}px;background:${css(ink(l.id))}"></i><p><b>${l.h}</b> <span>reached after ${n(l.after, "reading")}, ${hours(p.order.slice(0, l.after))}</span></p></li>`,
+            )}${strand(l, "0", "50%")}<i class="ripe" data-node-title="${nodeTitle(l.h)}" style="left:${X(l)}px;background:${css(ink(l.id))}"></i><p><b>${l.h}</b> <span>reached after ${n(l.after, "reading")}, ${hours(p.order.slice(0, l.after))}</span></p></li>`,
         ),
       );
     });
     const few = 14,
       cut = !whole && out.length > few + 4;
     return `<ol class="strands" style="--wide:${wide + 14}px">${(cut ? out.slice(0, few) : out).join("")}</ol>${cut ? `<p><button type="button" class="btn" data-whole>Show all the way, ${n(rows.length - few, "more stage")}</button></p>` : ""}`;
-  }
-  /** All goals in one tree: each stage once, with the colours of the goals that it serves. */
-  function united(p) {
-    const L = p.lanes.filter((l) => l.state === "open" || l.state === "within"),
-      want = new Set(L.flatMap((l) => l.order)),
-      aims = L.flatMap((l) => l.aims);
-    const st = Way.stages(R, want, aims).map((s) => ({
-        ...s,
-        h: D.inquiries[s.q].h,
-        for: L.filter((l) => s.read.some((i) => l.want.has(i))).map((l) => l.id),
-      })),
-      part = {};
-    st.forEach((s) => {
-      const k = (part[s.q] = (part[s.q] ?? 0) + 1);
-      if (k > 1) s.part = k;
-    });
-    const N = st.length;
-    L.forEach((l) =>
-      st.push({
-        fruit: true,
-        q: null,
-        h: l.h,
-        read: [],
-        for: [l.id],
-        on: st.slice(0, N).flatMap((s, k) => (s.read.some((i) => l.aims.includes(i)) ? [k] : [])),
-      }),
-    );
-    return { id: "all", next: p.order[0], aims, want, stages: st, needs: Way.edges(R, st), order: st.flatMap((s) => s.read) };
   }
   function journeys() {
     if (shown !== "all") ((chosen = null), (shape = null), (shown = "all"));
@@ -699,14 +611,7 @@ export function mountWay(root) {
         about.insertAdjacentHTML("afterbegin", `<button type="button" class="link close-stage" data-close-stage>Close stage</button>`);
       }
     }
-    const node = pane.querySelector('.stage[aria-pressed="true"]') ?? pane.querySelector(".stage.now");
-    if (!node) {
-      pane.scrollLeft = (pane.scrollWidth - pane.clientWidth) / 2;
-      return;
-    }
-    const box = node.getBoundingClientRect(), frame = pane.getBoundingClientRect();
-    pane.scrollLeft += box.left + box.width / 2 - frame.left - pane.clientWidth / 2;
-    pane.scrollTop += box.top + box.height / 2 - frame.top - pane.clientHeight / 2;
+    centreTree(pane);
   }
   /** What the chosen stage stands on, and what stands on it, in a stronger line. */
   function lit(o, k) {
@@ -753,7 +658,7 @@ export function mountWay(root) {
         }
       return p;
     };
-    return `<ol class="rails" style="--rail:${wide * LW + 14}px">${o.stages.map((s, k) => `<li class="${state(s, nx)} ${s.fruit ? "goal" : ""}"><svg viewBox="0 0 ${wide * LW + 14} 100" preserveAspectRatio="none" aria-hidden="true">${row(k)}</svg><span class="knot" style="left:${X(k)}px"></span><button type="button" data-k="${k}" aria-expanded="${k === k0}"><b>${name(s)}</b><span>${s.read.length ? leaves(s.read, nx) : ""}</span></button>${k === k0 ? stage(o, k) : ""}</li>`).join("")}</ol>`;
+    return `<ol class="rails" style="--rail:${wide * LW + 14}px">${o.stages.map((s, k) => `<li class="${state(s, nx)} ${s.fruit ? "goal" : ""}"><svg viewBox="0 0 ${wide * LW + 14} 100" preserveAspectRatio="none" aria-hidden="true">${row(k)}</svg><span class="knot" data-node-title="${nodeTitle(name(s))}" style="left:${X(k)}px"></span><button type="button" data-node-title="${nodeTitle(name(s))}" data-k="${k}" aria-expanded="${k === k0}"><b>${name(s)}</b><span>${s.read.length ? leaves(s.read, nx) : ""}</span></button>${k === k0 ? stage(o, k) : ""}</li>`).join("")}</ol>`;
   }
 
   function subject(id) {
@@ -978,7 +883,23 @@ export function mountWay(root) {
     main.innerHTML = '<section><h1>There is nothing here</h1><p><a href="#start">Back to the start</a></p></section>';
   };
 
+  // Reference can be many pages deep. Closing it returns to the exact
+  // starting point, even when it was a tree scrolled in two directions.
+  const exit = $("#top .exit"), search = $("#top a.find");
+  let page, origin;
+  function closeReference() {
+    const index = window.navigation?.currentEntry?.index;
+    if (origin && origin.index >= 0 && origin.index < index) {
+      history.go(origin.index - index);
+    } else {
+      history.replaceState(history.state, "", origin?.href ?? location.pathname + location.search);
+      go();
+    }
+  }
+  exit.onclick = closeReference;
+
   function go() {
+    titles.hide();
     if (dailyStory()) return;
     let h = location.hash.slice(1) || "start";
     // Links from the library survive changes to the order of the catalogue.
@@ -1004,11 +925,31 @@ export function mountWay(root) {
       read: () => read(+id),
       to: () => journey(id, true),
     };
+    const reference = ["reference", "find", "az", "themes", "theme", "entry"].includes(a);
+    if (reference && exit.hidden && page) {
+      const pane = $("#pane");
+      origin = {
+        ...page, y: scrollY, top: pane?.scrollTop, left: pane?.scrollLeft,
+        hero: root.getRootNode().activeElement?.matches("a.ask"), preview: $(".mini-a") && held,
+      };
+    }
+    const back = !reference && origin?.href === location.href ? origin : null;
+    if (!reference) {
+      origin = null;
+      page = { href: location.href, index: window.navigation?.currentEntry?.index };
+    }
+    exit.hidden = !reference;
+    search.hidden = reference;
     close();
     if (!/^[a-zA-Z0-9._-]+$/.test(h) || !Object.hasOwn(routes, a)) return lost();
     tray();
     routes[a]();
-    if (h !== from) {
+    if (back) {
+      if (back.preview && $("#demo")) choose(back.preview);
+      $("#pane")?.scrollTo(back.left, back.top);
+      scrollTo(0, back.y);
+      ((back.hero && $("a.ask")) || search).focus({ preventScroll: true });
+    } else if (h !== from) {
       const jump = a === "subjects" || a === "more" ? $("#" + a) : null;
       if (jump) {
         jump.scrollIntoView();
@@ -1056,6 +997,12 @@ export function mountWay(root) {
     }
   });
   listen("keydown", (e) => {
+    if (e.defaultPrevented || e.isComposing) return;
+    if (e.key === "Escape" && !exit.hidden) {
+      e.preventDefault();
+      closeReference();
+      return;
+    }
     if (
       ((e.metaKey || e.ctrlKey) && e.key === "k") ||
       (e.key === "/" && !/INPUT|TEXTAREA/.test(root.getRootNode().activeElement?.tagName))
@@ -1199,6 +1146,7 @@ export function mountWay(root) {
       if (signal.aborted) return;
       R = D.readings;
       ({ S, has, keep, restore, goal, planOf, plan, finalSteps, pending } = makeJourney(D, placement));
+      ({ left, next, css, ink, dot, LEAF, leaves, state, tree, name, united } = treeTools(D, S, has));
       Ref.made = Ref.sizes = null;
       Grove.last = null;
       const e = (w) => D.entries.findIndex((x) => x[4] && w.test(x[1]));

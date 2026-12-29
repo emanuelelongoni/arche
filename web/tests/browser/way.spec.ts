@@ -151,3 +151,71 @@ test("long combined journeys and phone journeys default to the tree and can swit
   await page.locator('[data-shape="tree"]').click();
   await expect(page.locator(".tree")).toBeVisible();
 });
+
+test("Close Reference returns to the opener, including from the alphabetical index", async ({ page }) => {
+  await page.goto("/way");
+  const open = page.getByRole("link", { name: "Search the reference" });
+  const close = page.getByRole("button", { name: "Close Reference" });
+  await open.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#q")).toBeFocused();
+  await page.getByRole("link", { name: "A to Z", exact: true }).click();
+  await page.locator('[data-shelf="az"]').selectOption("groups");
+  await expect(page).toHaveURL(/#az-groups-/);
+  await close.click();
+  await expect(open).toBeFocused();
+  await expect(page).toHaveURL("/way");
+  await expect(close).toHaveCount(0);
+  await page.goto("/way#reference");
+  await page.locator("#q").fill("Sylow");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#main canvas")).toBeVisible();
+  await expect(page).toHaveURL("/way");
+});
+
+test("dismissing Reference preserves a scrolled journey and its tree", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/way#subjects");
+  await page.locator('[data-go="subject-groups"]').click();
+  const pane = page.locator("#pane");
+  await expect(pane.locator(".stage.now")).toBeInViewport();
+  const before = await pane.evaluate((el) => {
+    el.scrollTop = 67;
+    el.scrollLeft = 100;
+    window.scrollTo(0, 170);
+    return [window.scrollY, el.scrollTop, el.scrollLeft];
+  });
+  const search = page.getByRole("link", { name: "Find anything" });
+  // A locator click auto-scrolls the sticky header's original position into view.
+  const box = (await search.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await page.locator("#q").fill("group");
+  await page.getByRole("button", { name: "Your journey and account" }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#q")).toHaveValue("group");
+  await page.keyboard.press("Escape");
+  await expect(search).toBeFocused();
+  await expect(page).toHaveURL("/way#journey");
+  await expect.poll(() => pane.evaluate((el) => [window.scrollY, el.scrollTop, el.scrollLeft])).toEqual(before);
+});
+
+test("node titles appear over a preview and the full tree without selecting a stage", async ({ page }) => {
+  await page.goto("/way#subject-groups");
+  const title = page.getByRole("tooltip");
+  const bud = page.locator(".mini [data-node-title]").first();
+  await bud.hover();
+  await expect(title).toHaveText((await bud.getAttribute("data-node-title"))!);
+  await page.locator('[data-go="subject-groups"]').click();
+  const stage = page.locator(".stage.now");
+  await stage.hover();
+  await expect(title).toHaveText(await stage.locator("b").innerText());
+  await expect(stage).toHaveAttribute("aria-pressed", "false");
+  await page.mouse.move(5, 5);
+  await expect(title).toHaveCount(0);
+  await page.keyboard.press("Tab");
+  await stage.focus();
+  await expect(title).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(title).toHaveCount(0);
+  await expect(stage).toBeFocused();
+});

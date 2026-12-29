@@ -39,6 +39,9 @@
 .top__map:hover {
   color: var(--canopy);
 }
+.top:has(.profile__panel) {
+  z-index: 10;
+}
 .profile {
   flex: none;
   position: relative;
@@ -49,49 +52,70 @@
   z-index: 1;
   top: calc(100% + 6px);
   right: 0;
-  width: min(300px, calc(100vw - 40px));
-  max-height: calc(100dvh - 90px);
+  display: flex;
+  flex-direction: column;
+  width: min(414px, calc(100vw - 40px));
+  max-height: calc(100dvh - 86px - env(safe-area-inset-bottom, 0px));
   overflow: auto;
+  overscroll-behavior: contain;
   box-sizing: border-box;
   background: var(--air);
   border: 1px solid var(--rule-strong);
-  border-radius: 16px;
-  padding: 6px;
+  border-radius: 20px;
+  padding: 8px;
   color: var(--ink);
   font: 17px/1.3 var(--font-body);
   box-shadow: 0 16px 55px -22px rgb(21 36 27 / 42%);
 }
-.profile__panel a {
-  display: block;
-  padding: 12px 14px;
-  border-radius: 11px;
-  color: inherit;
-  text-decoration: none;
-}
-.profile__panel a:hover, .profile__panel a:focus-visible {
-  background: var(--air-3);
-}
-.profile__path > span {
+.profile__links, .profile__goals > div {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 6px;
 }
-.profile__path > span + span {
-  padding-top: 8px;
-  color: var(--ink-3);
+.profile__links {
+  flex-wrap: wrap;
+  gap: 0;
 }
-.profile__path em {
+.profile__links a {
+  box-sizing: border-box;
+  display: block;
+  padding: 12px;
+  min-height: 44px;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.profile__links a:hover, .profile__links a:focus-visible {
+  background: var(--air-3);
+}
+.profile__goals {
+  border-top: 1px solid var(--rule);
+  margin: 3px 12px 0;
+  padding: 9px 0;
+  flex: none;
+  max-height: min(160px, 20dvh);
+  overflow: auto;
+}
+.profile__goals em {
   min-width: 0;
   overflow-wrap: anywhere;
+  font-size: 22px;
 }
-.profile__path small {
+.profile__goals small {
   flex: none;
-  font-size: 15px;
+  font-size: 16px;
+  color: var(--ink-3);
 }
-.profile__path + a {
-  margin-top: 5px;
-  box-shadow: 0 -7px 0 -6px var(--rule-strong);
+.profile__tree {
+  height: clamp(320px, 69dvh, 700px);
+  min-height: 155px;
+}
+@media (max-width: 375px) {
+  .profile__links a {
+    padding-inline: 7px;
+    font-size: 16px;
+  }
 }
 .top__account {
   color: var(--sign);
@@ -174,4 +198,21 @@
     gap: 8px;
     padding: 0 14px;
   }
+}
+
+/* The full name of a node may be wider than the tree's scroll area. */
+.journey-tip {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 20px));
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: #1b3a2b;
+  color: #fafcf7;
+  box-shadow: 0 6px 20px rgb(21 36 27 / 15%);
+  font: 16px/1.3 var(--font-body);
+  overflow-wrap: anywhere;
+  text-align: center;
 }

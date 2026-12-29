@@ -29,7 +29,8 @@ export function library(progress) {
 
 export async function resume(path) {
   const [D, placement] = await library();
-  const { S, has, goal, itinerary } = makeJourney(D, placement);
+  const journey = makeJourney(D, placement);
+  const { S, has, goal, itinerary } = journey;
   if (!S.goals.length) return null;
   const { readings, entries } = itinerary();
   const r = D.readings[readings.find((i) => !has(i))];
@@ -51,6 +52,11 @@ export async function resume(path) {
   }
   return {
     step,
+    // Fetch the drawing code only if the reader opens the account panel.
+    async mountTree(host, signal) {
+      const { mountPanel } = await import("./panel.js");
+      if (!signal.aborted) mountPanel(host, D, journey, signal);
+    },
     goals: S.goals.map((g) => {
       const o = goal(g);
       return { title: o.h, rest: S.rest.includes(g), total: o.order.length, done: o.order.filter(has).length };

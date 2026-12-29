@@ -138,4 +138,3 @@ theorem smallPrime {P : Ideal (𝓞 K)} (pri : P.IsPrime) (ne : P ≠ ⊥)
 
 end
 end Arche.Lessons.Astra.NtUnitsNumbers1.Small
-

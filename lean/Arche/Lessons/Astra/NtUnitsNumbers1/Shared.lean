@@ -165,4 +165,3 @@ theorem signature : nrRealPlaces K = 1 ∧ nrComplexPlaces K = 1 := by
   omega
 end
 end Arche.Lessons.Astra.NtUnitsNumbers1.Shared
-

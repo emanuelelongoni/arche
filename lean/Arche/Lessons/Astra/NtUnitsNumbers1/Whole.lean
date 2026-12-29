@@ -205,4 +205,3 @@ theorem whole (z : ℝ) : z ∈ Z ↔ z ∈ K ∧ IsIntegral ℤ z := by
 
 end
 end Arche.Lessons.Astra.NtUnitsNumbers1.Whole
-

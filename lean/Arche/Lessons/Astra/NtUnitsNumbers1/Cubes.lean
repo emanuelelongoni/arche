@@ -98,4 +98,3 @@ theorem classes (η : (𝓞 K)ˣ) :
   simp only [mul_comm, mul_left_comm, mul_assoc]
 end
 end Arche.Lessons.Astra.NtUnitsNumbers1.Cubes
-

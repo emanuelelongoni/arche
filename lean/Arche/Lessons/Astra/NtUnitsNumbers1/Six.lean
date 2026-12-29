@@ -83,4 +83,3 @@ theorem certificate :
   · simpa only [map_sub, map_one, iso_root] using uniqueZ primeFive.1 primeFive.2 onlyFive P
 end
 end Arche.Lessons.Astra.NtUnitsNumbers1.Six
-

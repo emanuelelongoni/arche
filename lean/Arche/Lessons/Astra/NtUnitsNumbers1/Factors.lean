@@ -150,4 +150,3 @@ lemma seven {P : Ideal (𝓞 K)} (H : P.IsPrime) (hm : (7 : 𝓞 K) ∈ P) :
 
 end
 end Arche.Lessons.Astra.NtUnitsNumbers1.Factors
-

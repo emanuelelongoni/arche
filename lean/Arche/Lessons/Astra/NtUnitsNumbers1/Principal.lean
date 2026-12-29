@@ -68,4 +68,3 @@ theorem principalZ (I : Ideal Z) : I.IsPrincipal := by
   exact this.principal I
 end
 end Arche.Lessons.Astra.NtUnitsNumbers1.Principal
-

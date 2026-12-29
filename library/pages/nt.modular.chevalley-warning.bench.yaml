@@ -1,0 +1,48 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: 'no $f_i$ has a constant term'
+- id: B
+  says: 'the degrees add up to less than $n$'
+- id: C
+  says: '$K$ is a field with finitely many elements'
+lines:
+- says: 'Let $K$ have $q$ elements. Then $c^{q-1} = 1$ for every $c \ne 0$ in $K$.'
+  uses: [C]
+- says: 'So $P = (1 - f_1^{q-1}) \cdots (1 - f_r^{q-1})$ is $1$ at the common zeros and $0$ at all other points.'
+  uses: [1]
+- says: 'The sum of all values of $P$ is the number $N$ of common zeros, taken in $K$.'
+  uses: [2, C]
+- says: 'The degree of $P$ is smaller than $n(q-1)$.'
+  uses: [B, C]
+- says: 'So in each term of $P$ some unknown has an exponent smaller than $q - 1$.'
+  uses: [4]
+- says: 'For $0 \le k < q - 1$ the sum of $c^k$ over all $c$ in $K$ is $0$.'
+  uses: [C]
+- says: 'The sum of a term over all points is a product of such sums, one for each unknown. So it is $0$.'
+  uses: [5, 6]
+- says: 'So $N$ is $0$ in $K$. The characteristic $p$ divides $N$.'
+  uses: [3, 7]
+- says: 'The origin is a common zero, so $N \ge 1$.'
+  uses: [A]
+- says: 'So $N \ge p \ge 2$, and there is another common zero.'
+  uses: [8, 9]
+without:
+  A:
+    instead: 'constant terms are allowed'
+    stands: [1, 2, 3, 4, 5, 6, 7, 8]
+    why: 'Line 9 falls. The number is still a multiple of $p$, but it may be $0$.'
+    still: The first eight lines count the common zeros. They do not ask whether there are any.
+    example: 'Take $x^2 - 3$ modulo $7$, read as a polynomial in the three unknowns $x, y, z$. The squares modulo $7$ are $0, 1, 2, 4$. So there is no zero at all.'
+  B:
+    instead: 'the degrees may add up to $n$'
+    stands: [1, 2, 3, 6, 9]
+    why: 'Line 4 falls. Now $P$ may contain the term in which every unknown has the exponent $q - 1$, and its sum is not $0$.'
+    still: Lines 1, 2, 3 and 6 do not speak of the number of unknowns, and line 9 needs only the constant terms.
+    example: 'Take $x^2 + y^2$ modulo $3$. A square is $0$ or $1$, so the sum is $0$ only at the origin.'
+  C:
+    instead: '$K$ is any field'
+    stands: [9]
+    why: 'The very first line falls. In an infinite field there is no number $q$, and no single power that turns everything except $0$ into $1$.'
+    still: Line 9 stands, since the origin is a zero over every field.
+    example: 'Take $x^2 + y^2 + z^2$ over the real numbers. It has degree two and three unknowns, and it is $0$ only at the origin.'

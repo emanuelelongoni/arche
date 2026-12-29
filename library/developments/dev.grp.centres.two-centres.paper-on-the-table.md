@@ -79,7 +79,7 @@ Let a group $\Gamma$ of motions of the plane contain a rotation $g \ne 1$ about 
 
 (b) If $g$ is not a half turn, $\Gamma$ contains shifts by two linearly independent vectors.
 
-(c) If in addition $\Gamma$ is discrete, it is a crystallographic group, and each rotation in $\Gamma$ has the order $1$, $2$, $3$, $4$ or $6$.
+(c) If $g$ is not a half turn and $\Gamma$ is discrete, then $\Gamma$ is a crystallographic group, and each rotation in $\Gamma$ has the order $1$, $2$, $3$, $4$ or $6$.
 :::
 
 The two new words come at once. First the exception.
@@ -118,7 +118,7 @@ The screw does not satisfy the second condition. It leaves most of space empty. 
 In a crystallographic group of dimension $n$ the vectors of the shifts form a lattice with a basis of $n$ vectors, and the linear parts of all elements form a finite group.
 :::
 
-We quote this theorem for all dimensions. In the plane, *with a turn that is not a half turn*, one can see it directly. We have two independent shifts already. It remains to show that few shifts suffice to make all of them.
+We quote this theorem for all dimensions. In the plane, *with two centres, one of them not only for half turns*, one can see it directly. We have two independent shifts already. First we show that few shifts suffice to make all of them.
 
 :::write basis proof | A shortest shift and a next one
 Let $L$ be the set of all vectors of shifts in a discrete group of motions of the plane, and let $L$ contain two linearly independent vectors. Choose $a$ in $L$ as short as possible, but not $0$. Then choose $b$ in $L$ as short as possible, but not on the line of $a$. Show that $L$ consists of all $ma + nb$ with whole numbers $m$ and $n$.
@@ -136,7 +136,7 @@ If $y' \ne 0$, then $w'$ is not on the line of $a$. If $x' = 0$, its length is a
 So $y' = 0$, and $|w'| \le \frac12|a|$. By the choice of $a$ this means $w' = 0$. So $w$ is a whole combination of $a$ and $b$.
 :::
 
-If $\Gamma$ contains a motion with the linear part $A$, then $A$ carries $L$ to itself, because $g\tau_vg^{-1} = \tau_{Av}$. So [the rotations of a lattice](/read/dev.grp.reflections.crystal.five-arrows) come in. Only the orders $1, 2, 3, 4, 6$ remain.
+If $\Gamma$ contains a motion with the linear part $A$, then $A$ carries $L$ to itself, because $g\tau_vg^{-1} = \tau_{Av}$. So $A$ carries $a$ and $b$ to vectors of $L$ of the same lengths. There are only finitely many of these, and $A$ is known from the images of $a$ and $b$. So there are only finitely many linear parts. And [the rotations of a lattice](/read/dev.grp.reflections.crystal.five-arrows) come in. Only the orders $1, 2, 3, 4, 6$ remain.
 
 Let us go back to the question. *Two centres, one of them not only for half turns, and few motions near each point: then the pattern repeats in two directions, and only four kinds of turns are possible.* Nobody has asked for the repetition. It comes by itself.
 

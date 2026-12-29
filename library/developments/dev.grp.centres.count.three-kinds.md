@@ -44,10 +44,10 @@ When do the centres for $b$ and $b'$ differ by a vector of $L$?
 Exactly if $(1 - A)^{-1}(b - b')$ lies in $L$, that is, if $b - b'$ lies in $(1 - A)L$.
 :::
 
-So the number of classes is [the index](/read/dev.grp.cosets.lagrange.equal-cosets) of $(1 - A)L$ in $L$. The map $1 - A$ carries a cell of the lattice to a larger, slanted one, and [the index says][^slant] how many cells of the first kind have room in it. By the size of [the areas](/read/dev.lin.det.maps.same-factor) this is $\det(1 - A)$.
+So the number of classes is [the index](/read/dev.grp.cosets.lagrange.equal-cosets) of $(1 - A)L$ in $L$. The map $1 - A$ carries a cell of the lattice to another cell, often a larger and slanted one, and [the index says][^slant] how many times the area of the first it has. By the size of [the areas](/read/dev.lin.det.maps.same-factor) this is $\det(1 - A)$.
 
 [^slant]: ![slant]
-  For a quarter turn of squared paper. The slanted cell belongs to $(1 - A)L$. It has twice the area, and $L$ has two classes, the dark points and the light ones. We quote [the general statement](/atom/grp.abelian.index-is-determinant), that the index of the image of a whole-number matrix is its determinant without the sign.
+  For a quarter turn of squared paper. The slanted cell belongs to $(1 - A)L$. It has twice the area, and $L$ has two classes, the dark points and the light ones. We quote [the general statement](/atom/grp.abelian.index-is-determinant), that the index of the image of a whole-number matrix with a determinant other than $0$ is this determinant without the sign.
 
 :::write how-many proof | Four, three, two, one
 Let $A$ be the turn by the angle $t$. Calculate $\det(1 - A)$. What do you get for a half, a third, a quarter and a sixth of a full turn?
@@ -127,7 +127,7 @@ So again only turns of the orders $2$, $3$, $4$ and $6$ are left. This is a seco
 | pairs | $2(N - 1)$ | $2n$ |
 | sum of the $1 - \frac1m$ | $2 - \frac2N$ | $2$ |
 
-*The whole difference is one missing pair of poles.* On the sphere the identity had to be left out, and it would have had too many poles. In the plane it costs nothing: a shift has no centre, and $\det(1 - 1) = 0$. If $N$ grows, the equation of the sphere comes closer and closer to the one of the plane, as a large ball looks flat to somebody who stands on it.
+*The whole difference is one missing pair of poles.* On the sphere the identity had to be left out, and it would have had too many poles. In the plane one leaves out the linear part $1$, too. But in the sum it costs nothing: a shift other than the identity has no centre, and $\det(1 - 1) = 0$. If $N$ grows, the equation of the sphere comes closer and closer to the one of the plane, as a large ball looks flat to somebody who stands on it.
 
 ::drills lists
 

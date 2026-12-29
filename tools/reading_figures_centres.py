@@ -51,21 +51,13 @@ if reading("dev.grp.linear.su2-covers-so3.half-the-angle"):
     with Fig("twice", 216) as f:
         cx, cy = 128, 108
         f.raw(f'<circle class="l" cx="{cx}" cy="{cy}" r="46" fill="none"/>')
-        # The outer line runs round twice, a little further out in the second round.
-        path = []
-        for t in range(0, 721, 6):
-            R = 78 + 11 * math.cos(rad(t / 2))
-            path.append((cx + R * math.sin(rad(t)), cy - R * math.cos(rad(t))))
-        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in path), "l")
-        for t, name in ((0, "1"), (360, "−1")):
-            R = 78 + 11 * math.cos(rad(t / 2))
-            f.dot(cx, cy - R, "a")
-            f.text(cx, cy - R + 17, name, size=13)
-        for t, name, dx in ((180, "_u_", 0), (540, "−_u_", 0)):
-            R = 78 + 11 * math.cos(rad(t / 2))
-            f.dot(cx, cy + R, "b")
-        f.text(cx - 20, cy + 95, "_u_", size=13)
-        f.text(cx + 22, cy + 95, "−_u_", size=13)
+        # The outer line runs round twice. It crosses itself on the left, away from the marked turns.
+        R = lambda t: 78 + 11 * math.cos(rad(t / 2 - 45))
+        f.path("M" + "L".join(f"{n1(cx + R(t) * math.sin(rad(t)))} {n1(cy - R(t) * math.cos(rad(t)))}" for t in range(0, 721, 6)), "l")
+        for t, name, up, off in ((0, "1", -1, -7), (360, "−1", -1, 16), (180, "_u_", 1, 17), (540, "−_u_", 1, -8)):
+            y = cy + up * R(t)
+            f.dot(cx, y, "a" if up < 0 else "b")
+            f.text(cx, y + off, name, size=13)
         f.dot(cx, cy - 46, "a"); f.dot(cx, cy + 46, "b")
         f.text(cx, cy - 26, "0°", size=13); f.text(cx, cy + 36, "180°", size=13)
 

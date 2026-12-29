@@ -107,11 +107,13 @@ If $n_2 = 3$, then $\frac1{n_3} = \frac16 + \frac2N > \frac16$, so $n_3$ is $3$,
 
 | kinds | orders of the stabilisers | $N$ | a figure |
 |---|---|---|---|
-| $2$ | $N, N$ | any $N \ge 2$ | pyramid over a regular polygon |
+| $2$ | $N, N$ | any $N \ge 2$ | [pyramid][^pyramid] over a regular polygon |
 | $3$ | $2, 2, n$ | $2n$ | [prism][^prism] over a regular polygon with $n$ corners |
 | $3$ | $2, 3, 3$ | $12$ | tetrahedron |
 | $3$ | $2, 3, 4$ | $24$ | cube, octahedron |
 | $3$ | $2, 3, 5$ | $60$ | dodecahedron, icosahedron |
+
+[^pyramid]: For $N = 3$ its height must be such that it is no regular tetrahedron. For $N = 2$ take a pyramid over a rectangle that is no square.
 
 [^prism]: If $n = 4$, its height must be different from the edges of the square, since otherwise it is a cube. A polygon with two corners does not exist. For $n = 2$ take the brick.
 
@@ -143,7 +145,7 @@ Every finite group of rotations about a point is one of these:
 If two finite groups of rotations are isomorphic, some rotation of space carries one to the other.
 :::
 
-The last sentence is remarkable. *Whoever knows only the multiplication table of such a group knows how it sits in space.* For the table tells the number of elements and the highest order of an element, and these two numbers differ for all groups in the list.
+The last sentence is remarkable. *Whoever knows only the multiplication table of such a group knows how it sits in space.* For the table tells the number of elements and the highest order of an element, and no two groups in the list agree in both numbers.
 
 For [the five regular solids](/read/dev.geo.motions.solids.three-pentagons) there are only three groups, because a cube and the octahedron with corners at the middles of its faces have the same rotations. The same is true for the dodecahedron and the icosahedron.
 
@@ -167,13 +169,13 @@ There are two more pins than rotations exactly if there are three kinds of pins.
 ## Problems
 
 :::write odd-order proof | An odd number of rotations
-(a) Show with the equation: a finite group of rotations with an odd number of elements has only one axis.
+(a) Show with the equation: a finite group of rotations with an odd number $N \ge 3$ of elements has only one axis.
 
 (b) Show that a finite group of rotations with more than one axis contains a half turn.
 +++ hint
 If $N$ is odd, which orders can a stabiliser have? How large are the brackets then?
 +++
-(a) Let $N \ge 3$ be odd. The order $n_i$ divides $N$, so it is odd and at least $3$. Each bracket is at least $\frac23$. Three of them would make at least $2$, but the right side is less than $2$. So $k = 2$ and $n_1 = n_2 = N$. A stabiliser of order $N$ is the whole group, so all elements leave the same pole alone.
+(a) The order $n_i$ divides $N$, so it is odd and at least $3$. Each bracket is at least $\frac23$. Three of them would make at least $2$, but the right side is less than $2$. So $k = 2$ and $n_1 = n_2 = N$. A stabiliser of order $N$ is the whole group, so all elements leave the same pole alone.
 
 (b) If the group has more than one axis, then $k = 3$, for with $k = 2$ all rotations have the same axis. In every solution with $k = 3$ we found $n_1 = 2$. So at some pole the stabiliser has two elements, and the one other than $e$ is a half turn.
 :::

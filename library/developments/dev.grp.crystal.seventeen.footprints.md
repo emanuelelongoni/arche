@@ -20,11 +20,11 @@ Each left foot becomes the next right foot by a reflection in the middle line of
 Look for such a line. And how many different ways are there to fill the plane, if one looks only at the symmetries? Give a number.
 :::
 
-The answer to the last question is seventeen. To keep things apart: *eight of the seventeen are within reach, and we find them. The other nine are quoted.*
+The answer to the last question is seventeen. To keep things apart: *we find eight of the seventeen, with the help of one quoted theorem. The other nine are quoted altogether.*
 
 ## Which part is new?
 
-Let $\Gamma$ be the group of all motions that carry a pattern to itself, and let it be [crystallographic](/read/dev.grp.centres.two-centres.paper-on-the-table). The shifts in $\Gamma$ form a lattice $L$. The linear parts of its elements form a finite group $P$, the *point group*. If one forgets the shifts, $\Gamma$ becomes $P$.
+Let $\Gamma$ be the group of all motions that carry a pattern to itself, and let it be [crystallographic](/read/dev.grp.centres.two-centres.paper-on-the-table). The shifts in $\Gamma$ form a lattice $L$. The linear parts of its elements form a finite group $P$, the *point group*. Both facts are Bieberbach's theorem, which we quote. If one forgets the shifts, $\Gamma$ becomes $P$.
 
 Now $P$ may contain reflections. A motion with a reflection as its linear part turns the plane over. It is a reflection in a line, or [a *glide*](/read/dev.geo.motions.centre.impossible-brooch): a reflection in a line, followed by a shift along this line.
 
@@ -146,7 +146,7 @@ pg, with rectangles and without a mirror,
 cm, with a rhombus and mirrors.
 :::
 
-They are really different. Only pg has no element of order $2$. And in pm the lattice has a basis of one shift that the reflection keeps and one that it reverses. In cm it has none, by the last proof but one. [All three occur][^three].
+They are really different. Here we quote [one more part of Bieberbach's theorem](/atom/grp.crystal.bieberbach): an isomorphism between two such groups carries shifts to shifts. So it also keeps the point group and the way in which it acts on the shifts. This separates the three from the five groups without reflections, too. Only pg has no element of order $2$. And in pm the lattice has a basis of one shift that the reflection keeps and one that it reverses. In cm it has none, by the last proof but one. [All three occur][^three].
 
 [^three]: ![three]
   Three patterns of flags, from left to right with the groups pm, pg and cm. Only the mirrors are drawn. In the third the rows are moved against each other.
@@ -172,7 +172,7 @@ Up to isomorphism there are exactly $17$ crystallographic groups of the plane.
 | $D_6$ | $1$ |
 :::
 
-The first two rows, $5 + 3 = 8$ groups, are proved. The last four, $4 + 2 + 2 + 1 = 9$ groups, are quoted here. Evgraf Fedorov proved the list in 1891, and George Pólya found it again in 1924.
+The first two rows, $5 + 3 = 8$ groups, are proved, if one grants Bieberbach's theorem. The last four, $4 + 2 + 2 + 1 = 9$ groups, are quoted here. Evgraf Fedorov proved the list in 1891, and George Pólya found it again in 1924.
 
 "Seventeen patterns" means that two patterns count as one if their groups are isomorphic. The flags may be exchanged for lilies or lizards. So there are infinitely many wallpapers, and seventeen ways to repeat them.
 
@@ -186,7 +186,7 @@ No line of the field is a mirror. The motion that carries a left foot to a right
 - Half of it, or all, does not turn the plane over. For this half there are five groups, one for each order of a turn.
 - A reflection in the point group need not come from a reflection of the pattern. It may come from glides only.
 - With one reflection there are two lattices and three groups. The square of a motion decides.
-- Eight of the seventeen are proved here. Nine are quoted.
+- Eight of the seventeen are derived here from Bieberbach's theorem. Nine are quoted.
 
 ## Problems
 

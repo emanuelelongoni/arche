@@ -153,7 +153,7 @@ test("a proof added through full-text search stays on the path on a second devic
   const b = await device(browser);
   const who = "proofs" + Date.now();
   await signIn(a, who);
-  await a.goto("/find");
+  await search(a).click();
   const href = "/atom/grp.cosets.lagrange.proof-free-action";
   const { link, add } = await result(a, "proof of lagrange theorem", href);
   await add.click();
@@ -164,9 +164,10 @@ test("a proof added through full-text search stays on the path on a second devic
   await expect(bar(a).getByRole("link", { name: /step 1 of 1/ })).toBeVisible();
   await settled(a);
   await signIn(b, who);
-  await b.goto("/");
+  await b.getByRole("link", { name: "Archē, to the front page" }).click();
   await expect(b.locator(".next h2 a")).toHaveAttribute("href", href);
-  await b.goto("/next");
+  await b.getByRole("link", { name: "What next?", exact: true }).click();
+  await expect(b).toHaveURL("/next");
   await expect(b.locator("[data-journey] h2 a")).toHaveAttribute("href", href);
   await a.context().close();
   await b.context().close();

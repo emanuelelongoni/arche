@@ -118,33 +118,3 @@ if reading("dev.grp.centres.count.three-kinds"):
         for x in range(5):
             for y in range(4):
                 f.dot(*P(x, y), "a" if (x + y - sum(o)) % 2 == 0 else "b")
-
-if reading("dev.grp.crystal.seventeen.footprints"):
-    with Fig("field", 172) as f:
-        for row in range(3):
-            y = 30 + 56 * row
-            for i in range(6):
-                x, up = 24 + 42 * i, 1 if i % 2 else -1
-                # A sole and a heel. The sole bends towards the middle line.
-                f.raw(f'<g transform="translate({n1(x)} {n1(y + up * 9)}) scale(1 {up})"><ellipse class="a" cx="5" cy="0" rx="8" ry="4.4" transform="rotate(8)"/><circle class="a" cx="-8" cy="-1" r="3.6"/></g>')
-    with Fig("three", 132) as f:
-        for g, (ox, name) in enumerate(((10, "pm"), (94, "pg"), (178, "cm"))):
-            U, w, h = 34, 68, 102
-            f.raw(f'<clipPath id="fp{g}"><rect x="{ox}" y="6" width="{w}" height="{h}"/></clipPath><g clip-path="url(#fp{g})">')
-            at = lambda z: (ox + U * z.real, 6 + h - U * z.imag)
-            for i in range(-2, 7):
-                for j in range(-2, 9):
-                    x, y = i / 2, j / 2
-                    whole = i % 2 == 0 and j % 2 == 0
-                    half = i % 2 == 1 and j % 2 == 1
-                    foot, k = (.14, .1), .3
-                    if whole or (name == "cm" and half):
-                        flag(f, lambda z: z, at, (x + foot[0], y + foot[1]), "l", k)
-                    # The elements that turn over are (x + s, c − y).
-                    if (name == "pm" and whole) or (name == "pg" and i % 2 == 1 and j % 2 == 0) or (name == "cm" and (whole or half)):
-                        flag(f, lambda z: z, at, (x + foot[0], y - foot[1]), "l", k, over=-1)
-            if name != "pg":
-                for j in range(0, 7):
-                    f.path(f"M{ox} {n1(6 + h - U * j / 2)}H{ox + w}", "h")
-            f.raw("</g>")
-            f.text(ox + w / 2, 126, name, size=13)

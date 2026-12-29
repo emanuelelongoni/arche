@@ -144,7 +144,7 @@ The sum has $0.62$ times the length of the arrows. So it leads to a point that i
 ## Problems
 
 :::write pyrite proof | The false dodecahedron
-Pyrite, fool's gold, often forms crystals with twelve faces, each with five sides. They look like regular dodecahedra. The atoms of a crystal repeat like a lattice in space, and every rotation of the crystal carries the lattice to itself.
+Pyrite, fool's gold, often forms crystals with twelve faces, each with five sides. They look like regular dodecahedra. A crystal is built so that its pattern repeats like a lattice in space, and every rotation of the crystal carries the lattice to itself.
 
 (a) Why can no crystal have the rotations of a regular dodecahedron?
 
@@ -152,7 +152,7 @@ Pyrite, fool's gold, often forms crystals with twelve faces, each with five side
 
 (c) In a regular dodecahedron the arrows of two neighbouring faces always have the same angle. Is this so for pyrite? Take $(2, 1, 0)$, $(2, -1, 0)$ and $(0, 2, 1)$.
 
-(d) In 1982 Dan Shechtman saw pictures of an alloy in which sharp points were arranged with fivefold symmetry. Which sentence of this page did his colleagues hold against him? What did one have to give up in the end, the theorem or something else?
+(d) In 1982 Dan Shechtman saw pictures of an alloy in which sharp points were arranged with fivefold symmetry. Which theorem did his colleagues hold against him? What did one have to give up in the end, the theorem or something else?
 +++ hint
 For (c) compare the inner products. All the arrows have the same length.
 +++
@@ -162,7 +162,7 @@ For (c) compare the inner products. All the arrows have the same length.
 
 (c) No. All arrows have the length $\sqrt5$. The inner products are $(2, 1, 0) \cdot (2, -1, 0) = 3$ and $(2, 1, 0) \cdot (0, 2, 1) = 2$. So the angles have the cosines $\frac35$ and $\frac25$. In the regular dodecahedron all neighbours have the cosine $\frac1{\sqrt5} \approx 0.45$. Pyrite comes close to it and misses it.
 
-(d) The sentence was: a lattice in space has only rotations of the orders $1, 2, 3, 4, 6$. The theorem stayed. One had to give up the belief that every solid with sharp points in such pictures repeats like a lattice. Today such solids are called quasicrystals, and Shechtman received the Nobel Prize in 2011.
+(d) The theorem was: a lattice in space has only rotations of the orders $1, 2, 3, 4, 6$. It stayed. One had to give up the belief that every solid with sharp points in such pictures repeats like a lattice. Today such solids are called quasicrystals, and Shechtman received the Nobel Prize in 2011.
 :::
 
 ::problem x.grp.centres.order-five

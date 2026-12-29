@@ -127,7 +127,7 @@ $q^2 = 1$ means $(q - 1)(q + 1) = 0$. Lengths multiply, so $|q - 1|\,|q + 1| = 0
 Suppose that such a choice were possible, and let $c(d)$ be the quaternion chosen for the rotation $d$. The chosen quaternions are closed under products, so $c(d)c(d')$ is the chosen one of $dd'$. Hence $c(dd') = c(d)c(d')$. For the identity $e$ we get $c(e) = c(e)c(e)$, so $c(e) = 1$. Now let $d$ be a half turn. Then $c(d)^2 = c(d^2) = c(e) = 1$, so $c(d) = \pm1$. But both of these give the identity and not a half turn.
 :::
 
-Compare this with the group of the square, which [contains no copy of a quotient](/read/dev.grp.products.complements.no-copy-inside) in some cases and does contain one in others. Here the answer is no, and one half turn is enough to see it. *The sign cannot be split off.*
+A quotient of a group [sometimes sits inside the group and sometimes not](/read/dev.grp.products.complements.no-copy-inside). Here it does not, and one half turn is enough to see it. *The sign cannot be split off.*
 
 This has a consequence for finite groups. Each finite group $K$ of rotations gives a group of $2|K|$ quaternions, all the $q$ with $\rho_q$ in $K$. For the four rotations of a brick these are the eight quaternions $\pm1, \pm i, \pm j, \pm k$. For the cube there are $48$, for the icosahedron $120$.
 

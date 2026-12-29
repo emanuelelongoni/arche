@@ -2,14 +2,46 @@
 import { apply, det, exp, times, trace, type Four, type Pair } from "../ana-plane/two.ts";
 
 export const DOOR = (c: number): Four => [0, 1, -1, -2 * c];
-export const doorAt = (c: number, start: Pair, t: number) => apply(exp(times(t, DOOR(c))), start)[0];
+/** The angle at the time t ≥ 0, from the roots, so that no number becomes too large on the way. For c > 0. */
+export function doorAt(c: number, [y, v]: Pair, t: number) {
+  const w = Math.sqrt(Math.abs(c * c - 1));
+  if (c === 1) return Math.exp(-t) * (y + (v + y) * t);
+  if (c < 1) return Math.exp(-c * t) * (y * Math.cos(w * t) + ((v + c * y) / w) * Math.sin(w * t));
+  // The slower root is −1/(c + w), the other one −(c + w).
+  const [p, q] = [-1 / (c + w), -(c + w)];
+  return ((v - q * y) * Math.exp(p * t) - (v - p * y) * Math.exp(q * t)) / (p - q);
+}
+/** The times t ≥ 0 at which the door turns round, in order: at most one for c ≥ 1, and those up to `until` for c < 1. */
+function turns(c: number, [y, v]: Pair, until: number) {
+  const w = Math.sqrt(Math.abs(c * c - 1));
+  if (c < 1) {
+    // The speed is e^(−ct) times v·cos wt − (y + cv)/w · sin wt.
+    const first = ((Math.atan2(v * w, y + c * v) % Math.PI) + Math.PI) % Math.PI;
+    return Array.from({ length: Math.max(0, Math.floor((until * w - first) / Math.PI) + 1) }, (_, j) => (first + j * Math.PI) / w);
+  }
+  const t = c === 1 ? v / (v + y) : Math.log(((v - slow(c) * y) * fast(c)) / ((v - fast(c) * y) * slow(c))) / (slow(c) - fast(c));
+  return t >= 0 && Number.isFinite(t) ? [t] : [];
+}
+const slow = (c: number) => -1 / (c + Math.sqrt(c * c - 1));
+const fast = (c: number) => -(c + Math.sqrt(c * c - 1));
 /** How fast the slowest solution of the door dies out: like e to the power of −rt. */
 export const slowest = (c: number) => (c <= 1 ? c : 1 / (c + Math.sqrt(c * c - 1)));
-/** The time after which the door stays within `tiny` of shut, found from the last moment at which it is further away. */
+/** The time after which the door stays within `tiny` of shut. It lies after the last turning point that is further away, and before the next one. */
 export function shutAfter(c: number, start: Pair, tiny: number) {
-  let last = 0;
-  for (let i = 0; i <= 20000; i++) if (Math.abs(doorAt(c, start, i / 100)) > tiny) last = i / 100;
-  return last;
+  const far = (t: number) => Math.abs(doorAt(c, start, t)) > tiny;
+  // From here on every solution with such a start is small enough: its size is at most (|y| + max(1, c)|y| + |v|)(1 + t) e^(−rt).
+  let end = 1;
+  while (((1 + Math.max(1, c)) * Math.abs(start[0]) + Math.abs(start[1])) * (1 + end) * Math.exp(-slowest(c) * end) > tiny || (1 + end) * slowest(c) < 1) end *= 2;
+  const at = [0, ...turns(c, start, end), end];
+  const i = at.findLastIndex(far);
+  if (i < 0) return 0;
+  let [from, to] = [at[i], at[i + 1] ?? end];
+  for (let k = 0; k < 60; k++) {
+    const mid = (from + to) / 2;
+    if (far(mid)) from = mid;
+    else to = mid;
+  }
+  return to;
 }
 /** The swing at rest that is pushed with cos ωt. */
 export const pushed = (w: number, t: number) => (Math.abs(w - 1) < 1e-9 ? (t / 2) * Math.sin(t) : (2 / (1 - w * w)) * Math.sin(((1 + w) * t) / 2) * Math.sin(((1 - w) * t) / 2));

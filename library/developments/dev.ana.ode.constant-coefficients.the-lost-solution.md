@@ -139,7 +139,11 @@ Which polynomial in $D$ turns the push $\cos t$ into $0$? So which one turns $y$
 $(D^2 + 1)\cos t = 0$. So $(D^2 + 1)^2y = (D^2 + 1)\cos t = 0$. The polynomial $(X^2 + 1)^2$ has the roots $i$ and $-i$, *each of them twice*. That is where the factor $t$ comes from.
 :::
 
-If the push has another rhythm, $g = \cos\omega t$ with $\omega > 0$ and $\omega \ne 1$, then $y$ is killed by $(D^2 + \omega^2)(D^2 + 1)$. All four roots are different. So no factor $t$ occurs, and the swing stays bounded. *In resonance a root of the swing and a root of the push are the same, so it counts twice.* In general, if some polynomial in $D$ other than $0$ kills the push, take one of the smallest degree. For a common root the two multiplicities are added. (Not every push is killed by such a polynomial: $e^{t^2}$ is not.)
+If the push has another rhythm, $g = \cos\omega t$ with $\omega > 0$ and $\omega \ne 1$, then $y$ is killed by $(D^2 + \omega^2)(D^2 + 1)$. All four roots are different. So no factor $t$ occurs, and the swing stays bounded. *In resonance a root of the swing and a root of the push are the same, so it counts twice.* In general, if some polynomial in $D$ other than $0$ kills the push, take one of the smallest degree. For a common root the two multiplicities $a$ and $b$ are added, and the power $t^{a + b - 1}$ [really occurs][^power]. (Not every push is killed by such a polynomial: [$e^{t^2}$ is not][^square].)
+
+[^power]: Let $\lambda$ be the common root, $a$ times a root of the equation and $b$ times one of the push. The part of $y$ that belongs to $\lambda$ is $e^{\lambda t}u$ with a polynomial $u$. A factor $D - \mu$ with $\mu \ne \lambda$ does not change the degree of $u$, and $(D - \lambda)^a$ lowers it by $a$, or gives $0$. What comes out is the part of the push that belongs to $\lambda$. Its polynomial has the degree $b - 1$, for otherwise fewer factors would kill the push. So $u$ has the degree $a + b - 1$.
+
+[^square]: Its $n$-th derivative is $P_ne^{t^2}$ with $P_0 = 1$ and $P_{n + 1} = P_n' + 2tP_n$. So $P_n$ has the degree $n$. A combination of finitely many of them in which not all coefficients are $0$ has a term of highest degree, so it is not $0$.
 
 ::drills pushes
 

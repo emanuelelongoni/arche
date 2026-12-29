@@ -6,9 +6,9 @@ import { LARGEST, ONE, STRAIGHT, SUM, add, apply, best, det, edge, exp, inverse,
 import { FNS, at, long, seen, twoParts } from "../../components/study/hands/ana-complex/steps.ts";
 import { speedAt, steady, sums, way } from "../../components/study/hands/ana-integral/speed.ts";
 import { PROFILES, areaOf, edgeOf, onCircle, peakArea, peaks, sumOf } from "../../components/study/hands/ana-integral/areas.ts";
-import { areas, block, limit, over, roof, roofed } from "../../components/study/hands/ana-measure/blocks.ts";
+import { areas, block, limit, over, pieces as roofPieces, roof, roofed } from "../../components/study/hands/ana-measure/blocks.ts";
 import { GROWING, layers, mixed, sorted, total, under } from "../../components/study/hands/ana-measure/coins.ts";
-import { MACHINE, border, doorAt, future, kept as keptBy, kinds, longest, nearly, pushed, ruler, slowest } from "../../components/study/hands/ana-ode/laws.ts";
+import { MACHINE, border, doorAt, future, kept as keptBy, kinds, longest, nearly, pushed, ruler, shutAfter, slowest } from "../../components/study/hands/ana-ode/laws.ts";
 import { law, looks } from "../../components/study/hands/ana-ode/logs.ts";
 import { loss, missing, stacked, type End } from "../../components/study/hands/phys-observers/collisions.ts";
 import { FALLS, G, MOTIONS, ROUNDS, fromLift, joined } from "../../components/study/hands/phys-observers/falls.ts";
@@ -242,6 +242,35 @@ test("moving blocks: limits, areas and roofs are what the steps show", () => {
         const grows = (r3 - r2) / Math.max(r2 - r1, 1e-9);
         assert.equal(roofed(k), r3 - r2 < 1e-9 || grows < 0.8, `${a} ${b} ${goes} ${grows}`);
       }
+});
+
+test("the drawn roof is the lowest one over all steps", () => {
+  for (const a of [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2])
+    for (const b of [-2, -1.5, -1, -0.5, 0, 0.5, 1])
+      for (const goes of [false, true]) {
+        const [k, all] = [{ a, b, goes }, roofPieces({ a, b, goes }, 11, 7)];
+        assert.equal(all[0].from, 0);
+        assert.equal(all.at(-1)!.to, 11);
+        all.forEach((o, i) => {
+          assert.ok(o.to > o.from && (!i || o.from === all[i - 1].to));
+          const h = roof(k, (o.from + o.to) / 2, 4000);
+          if (o.height === Infinity) assert.ok(h > 7, `${a} ${b} ${goes}`);
+          else near(h, o.height, 1e-9, `${a} ${b} ${goes}`);
+        });
+      }
+  assert.ok(roofPieces({ a: 0, b: -2, goes: true }, 11, 7).some((o) => o.from === 8 && o.to === 8 + 1 / 64 && o.height === 1));
+});
+
+test("the door stays within the bound from the time that is told, and not earlier", () => {
+  near(shutAfter(4, [1, 0], 0.01), 36.38448058, 1e-6);
+  near(shutAfter(1, [1, 0], 0.01), 6.638352, 1e-5);
+  for (let i = 1; i <= 80; i++)
+    for (const start of [[1, 0], [0, 1]] as [number, number][]) {
+      const [c, t] = [i / 20, shutAfter(i / 20, start, 0.01)];
+      assert.ok(Math.abs(doorAt(c, start, t - 1e-4)) > 0.01, `${c} ${start}`);
+      for (let s = t; s < t + 100; s += 0.05) assert.ok(Math.abs(doorAt(c, start, s)) <= 0.01 + 1e-12, `${c} ${start} ${s}`);
+    }
+  for (let i = 25; i <= 75; i++) if (i !== 50) for (let t = 0; t < 130; t += 0.1) assert.ok(Math.abs(pushed(i / 50, t)) <= Math.ceil((2 / Math.abs(1 - (i / 50) ** 2)) * 10) / 10);
 });
 
 test("coins in three orders, and functions that grow over cs", () => {

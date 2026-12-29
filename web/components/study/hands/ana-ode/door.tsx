@@ -20,7 +20,8 @@ export default function Door() {
   const [top, low] = [useRef<SVGSVGElement>(null), useRef<SVGSVGElement>(null)];
   const start = START[s].of;
   const curve = (k: number) => `M${Array.from({ length: 281 }, (_, i) => `${X(i / 20)} ${Y(doorAt(k, start, i / 20))}`).join("L")}`;
-  const [shut, best] = [shutAfter(c, start, 0.01), shutAfter(1, start, 0.01)];
+    // Rounded up, so that the sentence below is true.
+  const [shut, best] = [c, 1].map((k) => Math.ceil(shutAfter(k, start, 0.01) * 10) / 10);
   const r = slowest(c);
   const go = (v: number) => set((o) => ({ ...o, c: clamp(Math.round(v * 20) / 20, 0.05, 4) }));
   return (
@@ -48,7 +49,7 @@ export default function Door() {
           {c < 1 ? `c = ${num(c)}: the door swings through, again and again.` : c === 1 ? "c = 1: the best door, and the lost solution." : `c = ${num(c)}: the door creeps.`}
         </p>
         <p>
-          The slowest solution dies out like {c === 1 && <>t </>}<i>e</i><sup>{c === 1 ? "−t" : `−${num(r, 3)}t`}</sup>. Your door stays within a hundredth of shut from t = {dec(shut, 1)} on
+                    {c < 1 ? "The swings get smaller like " : "The slowest solution dies out like "}{c === 1 && <>t </>}<i>e</i><sup>{c === 1 ? "−t" : c < 1 ? `−${num(c)}t` : "−rt"}</sup>{c > 1 && <>, where <i>r</i> is about {num(r, 3)}</>}. Your door stays within a hundredth of shut from t = {dec(shut, 1)} on
           {c === 1 ? "." : `, and the door with c = 1 from t = ${dec(best, 1)} on.`}{" "}
           {c < 1 && shut < best ? "So yours is quicker here! That is luck with this bound. Ask for a small enough distance, and c = 1 wins, for its rate is the largest." : c === 1 ? "On both sides of c = 1 the lower curve falls. At c = 1 it has a corner, for there the two roots meet." : ""}
         </p>

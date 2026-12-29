@@ -17,8 +17,9 @@ export default function GiveIn() {
   const f = GROWING[g];
   const from = Math.min(1, f.since(n, c));
   const unit = 240 / TOPS[g];
-  const [X, Y] = [(x: number) => n1(30 + x * 400), (y: number) => n1(270 - Math.min(y, TOPS[g] * 1.1) * unit)];
-  const curve = (h: (x: number) => number) => `M${Array.from({ length: 201 }, (_, i) => `${X(Math.max(i / 200, 0.001))} ${Y(h(Math.max(i / 200, 0.001)))}`).join("L")}`;
+  const [X, Y] = [(x: number) => n1(30 + x * 400), (y: number) => n1(270 - Math.min(y, TOPS[g] * 1.3) * unit)]; // What is higher than the picture leaves it at the top.
+    const places = [...Array.from({ length: 201 }, (_, i) => Math.max(i / 200, 0.0002)), f.corner?.(n) ?? 1].sort((x, y) => x - y);
+  const curve = (h: (x: number) => number) => `M${places.map((x) => `${(30 + x * 400).toFixed(2)} ${Y(h(x))}`).join("L")}`;
   const steps = (k: number) => `M${f.simple.map(({ to, value }, i) => `${X(i ? f.simple[i - 1].to : 0)} ${Y(k * value)}H${X(to)}`).join("L")}`;
   const got = under(f, c, from);
   const [whole, none] = [from === 0, from === 1];
@@ -33,7 +34,8 @@ export default function GiveIn() {
           <path className="pl-line pl-line--b" d={steps(c)} />
           <path className="pl-line pl-line--a" d={curve((x) => f.of(n, x))} />
           <path className="pl-axes" d="M20 270H440" />
-          {!none && <path className="msr-set" d={`M${X(from)} 270H${X(1)}`} />}
+                    {!none && <path className="msr-set" d={`M${X(from)} 270H${X(1)}`} />}
+          {none && g === 1 && <circle className="msr-dot" cx={X(1)} cy={270} r={6} />}
           <text x={X(0)} y={292}>0</text>
           <text x={X(1)} y={292}>1</text>
         </Board>

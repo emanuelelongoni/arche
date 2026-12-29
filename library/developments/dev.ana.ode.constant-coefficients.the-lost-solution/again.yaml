@@ -6,16 +6,18 @@
     of degree less than $m$.'
 - part: The best door
   ask: Why does the door shut fastest in the long run with $c = 1$, just where two solutions become one?
-  say: The product of the two roots is always $1$. For $c < 1$ both die out like $e^{-ct}$, and for $c > 1$ the slower one has the rate
-    $\frac1{c + \sqrt{c^2 - 1}} < 1$. Only at $c = 1$ is the rate $1$. The factor $t$ of the second solution costs less than any smaller
-    rate. And this solution is the limit of the differences of the two, divided by the distance of the roots.
+  say: The product of the two roots is always $1$. For $c < 1$ both have the real part $-c$, and the swings get smaller like $e^{-ct}$.
+    For $c > 1$ the slower solution has the rate $\frac1{c + \sqrt{c^2 - 1}} < 1$. Only at $c = 1$ is the rate $1$. The factor $t$ of
+    the second solution costs less than any smaller rate. And this solution is the limit of $\frac{e^{\mu t} - e^{\lambda t}}{\mu -
+    \lambda}$ when the two roots $\lambda$ and $\mu$ come together.
 - part: Somebody pushes
   ask: What is the state of a linear law with a push, told in words?
   say: For $t \ge t_0$ it is what has become of the beginning, plus what has become of all pushes since then. A push $g(s)\,ds$ at the
     time $s$ has moved on by itself for the time $t - s$, so it is now $e^{(t - s)A}g(s)\,ds$. One finds this from the slope of $e^{-tA}x(t)$,
     which without a push is $0$.
 - part: A push in its own time
-  ask: Why does a swing without friction go higher without end if it is pushed in its own rhythm, and only then?
+  ask: A swing without friction, $y'' + y = 0$, gets the push $\cos\omega t$ with $\omega > 0$. Why does it go higher without end for $\omega
+    = 1$, and for no other $\omega$?
   say: The push $\cos\omega t$ is turned into $0$ by $D^2 + \omega^2$, so the motion is turned into $0$ by $(D^2 + \omega^2)(D^2 + 1)$.
-    For $\omega = 1$ the roots $\pm i$ occur twice, and there is a factor $t$. For $\omega > 0$ with $\omega \ne 1$ the four roots are
-    different, and all solutions are bounded.
+        For $\omega = 1$ the roots $\pm i$ occur twice, and a factor $t$ is possible. It must occur, for without it the motion would be turned
+    into $0$ by $D^2 + 1$ alone, and not into $\cos t$. For $\omega \ne 1$ the four roots are different, and all solutions are bounded.

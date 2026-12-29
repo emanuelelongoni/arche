@@ -31,11 +31,11 @@ export default function Rhythm() {
         <p>
           <i>ω</i> = <Scrub value={w} min={0.5} max={1.5} step={0.02} px={10} label="The rhythm of the push" show={(v) => dec(v)} on={(v) => set(Math.round(v * 50) / 50)} />
         </p>
-        <p className="big">{own ? "The swing goes higher without end." : `The swing never goes beyond ${num(bound, 1)}.`}</p>
+        <p className="big">{own ? "The swing goes higher without end." : `The swing never goes beyond ${num(Math.ceil(bound * 10) / 10, 1)}.`}</p>
         <p>
           {own
-            ? "After the time t it reaches about t/2, and the broken lines never close. The push and the swing have the same roots, so each of them counts twice."
-            : `The broken lines mark this height, and the picture is scaled to it. For the time ${num(turn, 0)} the push comes more and more out of step, and then the swing gets lower again. ${Math.abs(w - 1) <= 0.1 ? "The nearer ω is to 1, the longer it goes well and the higher the swing gets. But as long as ω is not 1, there is a bound." : "The four roots are different, so no factor t occurs."}`}
+            ? "The height stays between −t/2 and t/2, on or between the broken lines, and it touches them again and again. They never close. The push and the swing have the same roots, so each of them counts twice."
+            : `The broken lines mark 2/|1 − ω²|, and this number is rounded up here. The picture is scaled to it. The push comes more and more out of step. The swings get larger up to about the time ${num(turn, 0)}, and then smaller again. ${Math.abs(w - 1) <= 0.1 ? "The nearer ω is to 1, the longer it goes well and the higher the swing gets. But as long as ω is not 1, there is a bound." : "The four roots are different, so no factor t occurs."}`}
         </p>
       </div>
     </>

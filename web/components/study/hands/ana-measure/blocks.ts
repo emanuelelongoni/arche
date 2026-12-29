@@ -7,7 +7,7 @@ export interface Block {
   goes: boolean;
 }
 export const block = ({ a, b, goes }: Block, n: number) => ({ from: goes ? n : 0, to: (goes ? n : 0) + n ** b, height: n ** a });
-/** The place x lies under the block. The left end 0 is left out, so that the place is always to the right of it. */
+/** The place x lies under the block. The right end is left out, and the left end too if it is 0. */
 export const over = (k: Block, n: number, x: number) => {
   const { from, to } = block(k, n);
   return x > 0 && x >= from && x < to;
@@ -24,6 +24,39 @@ export const areas = ({ a, b }: Block) => (a + b < 0 ? 0 : a + b === 0 ? 1 : Inf
 export function roofed({ a, b, goes }: Block) {
   if (goes) return b <= 0 ? a + b < -1 : a < -1;
   return (a <= 0 && b <= 0) || a + b < 0;
+}
+/**
+ * The lowest roof over *all* steps, for places from 0 to `end`: level pieces from left to right. A piece on which the
+ * roof is higher than `cap`, or infinite, has the height Infinity. (With b ≤ 1, as everywhere here.)
+ */
+export function pieces(k: Block, end: number, cap: number): { from: number; to: number; height: number }[] {
+  const { a, b, goes } = k;
+  const cut = (h: number) => (h > cap ? Infinity : h);
+  if (goes) {
+    // Only the steps up to `end` reach a place before it.
+    const steps = Array.from({ length: Math.floor(end) }, (_, i) => block(k, i + 1));
+    const ends = [...new Set([0, end, ...steps.flatMap((o) => [o.from, o.to])])].filter((x) => x <= end).sort((x, y) => x - y);
+    return ends.slice(1).map((to, i) => ({ from: ends[i], to, height: cut(Math.max(0, ...steps.filter((o) => o.from <= ends[i] && o.to >= to).map((o) => o.height))) }));
+  }
+  if (b > 0) {
+    if (a >= 0) return [{ from: 0, to: end, height: a > 0 ? Infinity : 1 }];
+    // The first step that reaches a place is the highest one there.
+    const out: { from: number; to: number; height: number }[] = [];
+    for (let n = 1, from = 0; from < end; n++) {
+      const to = Math.min(end, n ** b);
+      if (to > from) out.push({ from, to, height: n ** a });
+      from = to;
+    }
+    return out;
+  }
+  const rest = { from: 1, to: end, height: 0 };
+  if (b === 0) return [{ from: 0, to: 1, height: a > 0 ? Infinity : 1 }, rest];
+  if (a <= 0) return [{ from: 0, to: 1, height: 1 }, rest];
+  // Higher and higher towards 0: the last step that still reaches a place is the highest one there.
+  const out = [rest];
+  let n = 1;
+  for (; n ** a <= cap; n++) out.unshift({ from: (n + 1) ** b, to: n ** b, height: n ** a });
+  return [{ from: 0, to: n ** b, height: Infinity }, ...out];
 }
 /** The height of the lowest roof over the steps up to N, at the place x. */
 export function roof(k: Block, x: number, N: number) {

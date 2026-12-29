@@ -5,7 +5,7 @@ import { Choose, Grip, Scrub, kept } from "../kit";
 import { clamp } from "../numbers";
 import { Board, n1 } from "../ana-plane/parts";
 import { num } from "../ana-plane/two";
-import { areas, block, limit, limitArea, over, roof, roofed, type Block } from "./blocks";
+import { areas, block, limit, limitArea, over, pieces, roofed, type Block } from "./blocks";
 import "./measure.css";
 
 const GIVEN: (Block & { name: string })[] = [
@@ -16,7 +16,11 @@ const GIVEN: (Block & { name: string })[] = [
 ];
 /** The reader's own block: how its height and its width go with the number of the step, and whether it goes away. */
 const own = kept({ k: { a: 1, b: -1, goes: false } as Block, n: 3, x: 0.3 });
+// The picture ends at the height 5.6; what is higher leaves it at the top.
 const [X, Y] = [(x: number) => n1(40 + Math.min(11, x) * 60), (y: number) => n1(270 - Math.min(7, y) * 48)];
+/** A number that is not 0 is never shown as 0. */
+const seen = (v: number) => num(v, v > 0 && v < 0.1 ? Math.ceil(-Math.log10(v)) + 1 : 3);
+const about = (v: number) => (Math.abs(Number(seen(v)) - v) > 1e-12 ? `about ${seen(v)}` : seen(v));
 const power = (e: number): ReactNode =>
   e === 0 ? "1" : (
     <>
@@ -35,7 +39,7 @@ export default function OwnBlock({ show = "wait" }: { show?: "wait" | "roof" }) 
   const here = over(k, n, x);
   const far = k.b === 0 && !k.goes && x >= 1 ? 0 : limit(k);
   const set = (c: Partial<Block>) => own.set({ k: { ...k, ...c } });
-  const edge = Array.from({ length: 331 }, (_, i) => 0.0167 + i / 30);
+    const top = pieces(k, 11, 7);
   const lost = L > M;
   const good = roofed(k);
   const fate =
@@ -49,20 +53,20 @@ export default function OwnBlock({ show = "wait" }: { show?: "wait" | "roof" }) 
   const shade = (o: ReturnType<typeof block>) => ({ x: X(o.from), y: Y(o.height), width: n1(Math.max(1.5, X(o.to) - X(o.from))), height: n1(270 - Y(o.height)) });
   return (
     <>
-      <p>{roofs ? "Your block again. The brown line is the lowest roof over all its steps, not only over those that you have seen." : "Your own block. Say how high and how wide it is in step n, put yourself under it with the point, and let the steps go by."}</p>
+      <p>{roofs ? "Your block again. The brown line is the lowest roof over all its steps, not only over those that you have seen. Where it leaves the picture at the top, the roof is higher than the picture, or infinite." : "Your own block. Say how high and how wide it is in step n, put yourself under it with the point, and let the steps go by."}</p>
       <Choose names={GIVEN.map((g) => g.name)} at={GIVEN.findIndex((g) => g.a === k.a && g.b === k.b && g.goes === k.goes)} on={(i) => own.set({ k: { a: GIVEN[i].a, b: GIVEN[i].b, goes: GIVEN[i].goes } })} label="A block to begin with" />
       <Board
         w={700}
         h={300}
         box={box}
-        label={`Step ${n}: the block is ${num(now.height, 3)} high and ${num(now.to - now.from, 3)} wide`}
+        label={`Step ${n}: the block is ${about(now.height)} high and ${about(now.to - now.from)} wide`}
         over={!roofs && <Grip svg={box} x={X(x)} y={270} now={x} min={0} max={10.8} says={`x = ${num(x, 1)}`} kind="b" label="Your place" move={(u) => own.set({ x: clamp(Math.round((u - 40) / 6) / 10, 0, 10.8) })} nudge={(d) => own.set({ x: clamp(Math.round(x * 10 + d) / 10, 0, 10.8) })} />}
       >
         {Array.from({ length: Math.min(n - 1, 30) }, (_, i) => (
           <rect key={i} className="msr-past" {...shade(block(k, i + 1))} />
         ))}
         <rect className="msr-now" {...shade(now)} />
-        {roofs && <path className="pl-line pl-line--b" d={`M${edge.map((u) => `${X(u)} ${Y(roof(k, u, 400))}`).join("L")}`} />}
+        {roofs && <path className="pl-line pl-line--b" d={`M${X(0)} ${Y(0)}${top.map((o) => `V${Y(o.height)}H${X(o.to)}`).join("")}`} />}
         <path className="pl-axes" d="M0 270H700" />
         {[0, 1, 5, 10].map((v) => (
           <text key={v} x={X(v)} y={294}>
@@ -92,14 +96,17 @@ export default function OwnBlock({ show = "wait" }: { show?: "wait" | "roof" }) 
         ) : (
           <>
             <p className="big">
-              The area is {num(A, 3)}. Over you the height is {here ? num(now.height, 3) : 0}.
+                            The area is {about(A)}. Over you the height is {here ? about(now.height) : 0}.
             </p>
             <p>
-              {x === 0 ? "At 0 itself no block counts, for its left end is left out. Move a little to the right." : far === 0 ? "" : `At your place the height ${far === 1 ? (k.b > 0 ? "is 1 from some step on" : "is always 1") : "passes every bound"}. `}
+              {x === 0 ? `${k.goes ? "No block ever comes to 0, for they all stand further to the right." : "At 0 itself no block counts, for here its left end is left out."} Move a little to the right.` : far === 0 ? "" : `At your place the height ${far === 1 ? (k.b > 0 ? "is 1 from some step on" : "is always 1") : "passes every bound"}. `}
               {x > 0 && fate}
             </p>
           </>
         )}
+        <p className="lab">
+                    Here a block that stands at 0 is without its two ends, and one that stands at n is without its right end. On the page the blocks that go away or become flat have their ends. That changes the height at single places in single steps, but no area and no limit.
+        </p>
         <p className="lab">
           The area is {power(k.a)} · {power(k.b)}{k.a !== 0 && k.b !== 0 && <> = {power(k.a + k.b)}</>}.
         </p>

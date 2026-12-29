@@ -66,7 +66,7 @@ export default function Plan() {
         ) : (
           <>
             <p className="big">The two primes must be different.</p>
-            <p>A group of order p³ is its own Sylow p-subgroup. It has no second part, and the plan has nothing to put together.</p>
+            <p>A group of order p³ is its own Sylow p-subgroup. There is no second prime, so the plan, which puts together Sylow subgroups for two primes, does not apply.</p>
           </>
         )}
       </div>

@@ -4,6 +4,7 @@ import { GROUP, POLYNOMIALS, colours, move, pieces } from "../../components/stud
 import { lineOf, missed, on } from "../../components/study/hands/fld-adjoin/cover-lines.ts";
 import { factors, roots } from "../../components/study/hands/fld-adjoin/quartic-roots.ts";
 import { EXAMPLES, islands } from "../../components/study/hands/fld-adjoin/numberings.ts";
+import { TARGETS, cubic, family, mirror, pair, realRoots, sum, wholeRoots } from "../../components/study/hands/fld-draw/draw.ts";
 import { FIELDS, gap, gcd, mul as times, orbits, polynomial, power, powers, size, solutions } from "../../components/study/hands/fld-finite/gf.ts";
 import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands/fld-finite/rules.ts";
 import { common, left, sizes } from "../../components/study/hands/fld-finite/sizes.ts";
@@ -145,4 +146,32 @@ test("classes: the common divisor of the sizes never divides what is to be used 
     assert.notEqual((q ** n - q) % common(q, n), 0);
     assert.equal(left(q, n, []), q ** n - q);
   }
+});
+
+test("drawing: one circle, three procedures, the cubic of a quartic", () => {
+  assert.deepEqual(pair(5, 6), [2, 3]);
+  for (const t of TARGETS) assert.ok(Math.abs(t.at(8) - t.goal) < 1e-4);
+  assert.deepEqual([0, 1, 2, 3].map(TARGETS[0].degree), [1, 4, 16, 64]);
+  for (let n = 0; n <= 8; n++) assert.equal(Math.log2(TARGETS[1].degree(n)) % 1, 0); // always a power of 2
+  assert.equal(TARGETS[1].degree(1), 4); // cos 15°
+  assert.deepEqual(cubic(-2, -5, 10, -5), [20, 0, 5, 1]);
+  assert.deepEqual(wholeRoots(cubic(-2, -5, 10, -5)), []);
+  assert.deepEqual(wholeRoots(cubic(0, 0, 0, -2)), [0]);
+  // If f is a product of two quadratic polynomials with whole coefficients, the sum of their constant terms is a root.
+  for (const [p, q, r, s] of [[1, 2, 3, 4], [-2, 3, 0, -5], [1, -1, 1, 1]]) assert.ok(wholeRoots(cubic(p + r, q + s + p * r, p * s + q * r, q * s)).includes(q + s));
+  const ladders = realRoots([-5, 10, -5, -2, 1]);
+  assert.ok(ladders.some((x) => Math.abs(x - 2.73572) < 1e-4));
+});
+
+test("polygons and folds", () => {
+  assert.deepEqual(family(17, 2), [1, 2, 4, 8, 9, 13, 15, 16]);
+  assert.ok(Math.abs(sum(17, family(17, 2)) - (Math.sqrt(17) - 1) / 2) < 1e-9);
+  assert.equal(family(13, 2).length, 12);
+  assert.ok(Math.abs(sum(13, family(13, 3)) - (Math.sqrt(13) - 1) / 2) < 1e-9);
+  for (const [a, b, c] of [[1, -2, -1], [0, 0, -2], [0, -3, 1]])
+    for (const t of [...realRoots([c, b, a, 1]), 0.3]) {
+      const u = -a * t - t * t;
+      assert.ok(Math.abs(mirror([a, 1], t, u)[1] + 1) < 1e-9);
+      assert.equal(Math.abs(mirror([c, b], t, u)[0] + c) < 1e-6, t !== 0.3);
+    }
 });

@@ -87,7 +87,7 @@ In the last row $c = 0$ if $k$ is a multiple of $\pi$. Then the rope can stand o
 Here is a use that needs no calculation of a new Green’s function. Tie a spring to the rope at one place $s$. It pulls back with the force $k\,u(s)$, $k > 0$.
 
 :::pause
-Without the spring the load $f$ gives the shape $u_0$. What is the shape $u$ with the spring? (The spring is one more push at $s$. Assume $G(s, s) > 0$.)
+Without the spring the load $f$ gives the shape $u_0$. What is the shape $u$ with the spring? (The spring is one more push at $s$. Assume $G(s, s) \ge 0$.)
 +++
 The spring pushes at $s$ with $-k\,u(s)$. So $u(x) = u_0(x) - k\,u(s)\,G(x, s)$. Put $x = s$: $u(s) = u_0(s) - k\,u(s)\,G(s, s)$, so
 $$\begin{aligned}u(s) &= \frac{u_0(s)}{1 + k\,G(s, s)} ,\\[2pt] u(x) &= u_0(x) - \frac{k\,u_0(s)}{1 + k\,G(s, s)}\,G(x, s) .\end{aligned}$$

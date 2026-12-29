@@ -47,7 +47,7 @@ export default function Shoot() {
           </p>
           <p className="big">{hit < 0 ? "The shot misses the right end." : `The shot hits the right end. This is tone ${hit + 1}, λ = ${tones[hit].toFixed(2)}.`}</p>
           <p>
-            It arrives after {hit < 0 ? turns.toFixed(3) : hit + 1} half {hit === 0 ? "turn" : "turns"}. Between the ends it has {zeros === 0 ? "no zero" : zeros === 1 ? "one zero" : `${zeros} zeros`}.
+            It arrives after {hit < 0 ? turns.toFixed(2) : hit + 1} half {hit === 0 ? "turn" : "turns"}. Between the ends it has {zeros === 0 ? "no zero" : zeros === 1 ? "one zero" : `${zeros} zeros`}.
           </p>
           <p>
             <Act on={() => setK(Math.round(2 * tones[next]))} off={next < 0 || tones[next] > 90}>

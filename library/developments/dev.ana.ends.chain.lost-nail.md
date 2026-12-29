@@ -141,7 +141,7 @@ The lowest power is $x^r$, with the coefficient $r(r - 1) + b(0)\,r + c(0)$. Thi
 Let $b$ and $c$ be power series that converge for $|x| < R$, and let $r_1, r_2$ be the roots of $r(r - 1) + b(0)r + c(0) = 0$, with $\operatorname{Re}r_1 \ge \operatorname{Re}r_2$. On $(0, R)$ there is a solution $u_1 = x^{r_1}(1 + a_1x + a_2x^2 + \cdots)$. If $r_1 - r_2$ is not an integer, there is a second one of the same form with $r_2$. If it is an integer, there is a second one of the form $u_2 = K\,u_1\ln x + x^{r_2}(d_0 + d_1x + \cdots)$, and $K \ne 0$ if $r_1 = r_2$. All these series converge for $|x| < R$.
 :::
 
-Why do they converge? In the recursion for $a_n$ one divides by a number that grows like $n^2$, while $b$ and $c$ add up at most $n$ earlier coefficients with factors up to about $n$. Take any $\varrho < R$. The coefficients of $b$ and $c$ are at most $M\varrho^{-n}$ with some $M$, and one finds $|a_n| \le Cn^B\varrho^{-n}$, with numbers $B$ and $C$ that depend on $\varrho$. So the series converges for $|x| < \varrho$, and this for each $\varrho < R$.
+Why do they converge? In the recursion for $a_n$ one divides by a number that grows like $n^2$, while $b$ and $c$ add up at most $n$ earlier coefficients with factors up to about $n$. So the $a_n$ grow at most a little faster than the coefficients of $b$ and $c$, by a power of $n$. This does not change the radius.
 
 The logarithm *can* be missing. The equation $x^2u'' + 2xu' + x^2u = 0$ has $r = 0$ and $r = -1$, and the two solutions $\frac{\sin x}x$ and $\frac{\cos x}x$.
 
@@ -188,7 +188,7 @@ So a bounded solution $u \ne 0$ is $\alpha B(\lambda x)$ with $\alpha \ne 0$, an
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Where the pull dies away like the height, as at the lower end of a chain, one cannot hold the end. The condition is lost, and that the solution stays bounded takes its place.
+- Where the pull dies away, one cannot hold an end. The condition is lost, and that the solution stays bounded takes its place.
 - One solution comes from a recursion. The other one comes from the constant $x(yu' - y'u)$, and it has a logarithm.
 - All tones of the chain are one function $B$, cut at its zeros. The threads of all tones are together as long as the chain.
 - At a mild breakdown, $x^2u'' + xb(x)u' + c(x)u = 0$, a solution is a power times a power series, and a quadratic equation gives the power.

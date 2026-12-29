@@ -50,7 +50,7 @@ The permutations of the seven points that carry lines to lines are the invertibl
 
 Why $168$? Choose where $1$, $2$ and $4$ go. For $1$ there are seven places, for $2$ six, and for $4$ only four, since it may not land on the line through the first two. After that everything is fixed. This makes $7 \cdot 6 \cdot 4 = 168$.
 
-The same group appears [in quite another place](/read/dev.grp.zoo.psl2-f7-fano-model.two-models), among the $2 \times 2$ matrices modulo $7$, where it moves eight points.
+The same group appears [in quite another place](/read/dev.grp.zoo.psl2-f7-fano-model.two-models). There it is made of the $2 \times 2$ matrices modulo $7$ with determinant $1$, where $A$ and $-A$ count as one, and it moves eight points.
 
 ::live grp-solids/committees
 

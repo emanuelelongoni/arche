@@ -6,7 +6,7 @@ import { Images, Pick } from "./row";
 /** All symmetries of a small group, one after the other, and which of them are conjugations. */
 export default function Symmetries() {
   return (
-    <Pick groups={[C5, C6, V4, S3, D4, Q8, A4]}>
+    <Pick first={2} groups={[V4, C5, C6, S3, D4, Q8, A4]}>
       {(g, f, many) => {
         const by = inside(g, f);
         const still = f.every((y, x) => x === y);

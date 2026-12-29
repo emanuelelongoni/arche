@@ -93,7 +93,7 @@ Do two rotations, one after the other. Which axis has the result, and which angl
 
 A ball gets a quarter turn about the axis $j$, and then one about $i$. Quarter turns have $\frac\theta2 = 45°$, so with $\cos 45° = \sin 45° = \frac1{\sqrt2}$ the product is
 $$\frac{1 + i}{\sqrt2} \cdot \frac{1 + j}{\sqrt2} = \frac{1 + i + j + k}2 = \cos 60° + \sin 60° \cdot \frac{i + j + k}{\sqrt3} .$$
-So it is a third of a full turn about the axis $(1, 1, 1)$. [A result of the same kind](/read/dev.lin.spectral.orthogonal.two-turns), for two other quarter turns, costs a page with matrices.
+So it is a third of a full turn about the axis $(1, 1, 1)$. [A result of the same kind](/read/dev.lin.spectral.orthogonal.two-turns), for another pair of quarter turns, costs a page with matrices.
 
 :::pause
 Which rotation do you get in the other order?

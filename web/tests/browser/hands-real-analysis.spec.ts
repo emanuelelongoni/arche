@@ -44,7 +44,7 @@ test("a sequence that runs into a hole does not come together any more", async (
   await expect(wall).toContainText("Along the line 0.125, up the wall 4.000.");
   await press(page, wall.getByRole("slider", { name: "The first point" }), "Home", 1);
   await expect(wall).not.toContainText("NaN");
-  await press(page, holes.getByRole("slider", { name: "The step of the sequence" }), "End", 1);
+  await press(page, holes.getByRole("slider", { name: "The step of the sequence" }), "ArrowRight", 24);
   await expect(holes).toContainText("adds its full share at every step, 1 part in 8");
   await holes.getByRole("button", { name: "the root of one half" }).click();
   await expect(holes).toContainText("Each single wall becomes quiet");

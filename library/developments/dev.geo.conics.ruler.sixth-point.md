@@ -159,7 +159,7 @@ At $p_i$ we have $h = 0$ and $m \ne 0$, so $Q(p_i) = 0$.
 :::
 
 :::recall guess
-This was your guess about the ruler:
+The ruler draws hexagons: the three points in which opposite sides meet must be on one line. So five points and one line through one of them give the sixth. This was your guess about the ruler:
 :::
 
 ## What to take with you

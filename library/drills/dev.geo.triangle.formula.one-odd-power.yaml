@@ -1,0 +1,157 @@
+owner: dev.geo.triangle.formula.one-odd-power
+piles:
+- name: line
+  title: On the line or not?
+  show: 2
+  note: '*Fixed weights stay on the line.*'
+  items:
+  - id: dev.geo.triangle.formula.one-odd-power/weight-half
+    marks: {purpose: use-fixed-weights, capability: apply, about: [geo.shapes.fixed-weights], needs: [], world: a triangle around the origin, load: 1}
+    form: numbers
+    question: The circumcentre of a triangle is $(0, 0)$ and its centroid is $(2, 1)$. Find the centre of the circle of the nine points.
+    rows:
+    - the first coordinate
+    - the second coordinate
+    answer:
+    - 3
+    - 1.5
+    explanation: $a + b + c = 3 \cdot (2, 1) = (6, 3)$, and the point is half of this. All three corners have the weight $\frac12$, so the weights add up
+      to $\frac32$. The rest $-\frac12$ belongs to the circumcentre, and one does not see it, because this is the origin. The average of the corners would
+      be $(2, 1)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.formula.one-odd-power/which-incentres
+    marks: {purpose: decide-by-equal-sides, capability: recognise, about: [geo.shapes.incentre-line], needs: [], world: triangles by their sides, load: 1}
+    form: choice
+    many: true
+    question: The sides of a triangle are given. In which of them is the incentre on the line through the circumcentre and the orthocentre?
+    options:
+    - $5, 5, 6$
+    - $3, 4, 5$
+    - $7, 8, 9$
+    - $10, 10, 3$
+    notes:
+    - ''
+    - Are two sides equal?
+    - Nearly equal is not enough.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: This happens exactly if two sides are equal. If two sides are equal, all three points lie on the axis. For $7, 8, 9$ the incentre is only
+      about $0.1$ away from the line, and a drawing would say yes. Only the proof says no.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.formula.one-odd-power/names-exchanged
+    marks: {purpose: use-fixed-weights, capability: explain, about: [geo.shapes.fixed-weights], needs: [], world: weights for the corners, load: 2, belief: The
+        weights of a centre are always equal.}
+    form: choice
+    question: The incentre has the weights $\frac a{a + b + c}$, $\frac b{a + b + c}$, $\frac c{a + b + c}$ on the corners, where $a, b, c$ are the lengths
+      of the opposite sides. Why does this not contradict the theorem on fixed weights?
+    options:
+    - These weights are different for different triangles.
+    - Because their sum is $1$.
+    - Because the circumcentre has the weight $0$.
+    - It does, one of the two is wrong.
+    notes:
+    - ''
+    - The weights in the theorem have a sum of $1$ as well, if one counts the circumcentre.
+    - This is allowed in the theorem.
+    - Look at the word 'fixed'.
+    answer: 0
+    explanation: If one exchanges two names, the weights are exchanged with them. The theorem speaks of numbers that are chosen once for all triangles.
+      A centre may well prefer the longer side, as long as it asks for the length and not for the name. The weights here do so, and that is why they are
+      not fixed.
+    lean:
+      status: open
+      scope: To be written.
+- name: parity
+  title: Even or odd?
+  show: 2
+  note: '*What do all formulas have in common?*'
+  items:
+  - id: dev.geo.triangle.formula.one-odd-power/even-powers
+    marks: {purpose: look-for-odd-powers, capability: recognise, about: [geo.shapes.no-formula], needs: [], world: expressions in u, load: 1}
+    form: choice
+    many: true
+    question: Let $b = 1$, $c = -1$ and $a = u^2$ on the unit circle. Which of these can be the values of a polynomial in $a, b, c, \bar a, \bar b, \bar
+      c$?
+    options:
+    - $u^4 - 3u^{-2}$
+    - $u^2 + u$
+    - $7$
+    - $u^{-1}$
+    notes:
+    - ''
+    - Where does the $u$ come from?
+    - ''
+    - The number $\bar a$ is $u^{-2}$.
+    answer:
+    - 0
+    - 2
+    explanation: $u^4 - 3u^{-2} = a^2 - 3\bar a$. Odd powers cannot occur, because a polynomial with infinitely many zeros has only zero coefficients. One
+      looks for signs or fractions, but negative powers are allowed, since $\bar a = u^{-2}$. Only the parity counts. A single odd power is enough to exclude
+      a formula.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.formula.one-odd-power/compass
+    marks: {purpose: say-what-is-excluded, capability: explain, about: [geo.shapes.no-formula], needs: [], world: a construction, load: 1, belief: What
+        is no polynomial cannot be constructed.}
+    form: choice
+    question: The incentre is no polynomial in the corners and their mirror images. What follows for the construction with ruler and compass?
+    options:
+    - 'Nothing: the compass can take square roots, and the incentre can be constructed.'
+    - The incentre cannot be constructed.
+    - The incentre can be constructed only for triangles with two equal sides.
+    - The incentre is not determined by the corners.
+    notes:
+    - ''
+    - One halves two angles.
+    - Halving an angle always works.
+    - It is, but not by a polynomial.
+    answer: 0
+    explanation: '$-(uv + vw + wu)$ is a formula with square roots. A polynomial is a formula without roots. The compass can do more than that: it bisects
+      angles, and this takes square roots. So the incentre is harder than the orthocentre, but not out of reach.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.formula.one-odd-power/cube-root-walk
+    marks: {purpose: follow-a-root, capability: apply, about: [geo.shapes.no-formula], needs: [], world: a walk around the circle, load: 2}
+    form: numbers
+    question: The point $a$ walks around the unit circle, and a number $u$ with $u^3 = a$ goes along without a jump. After how many rounds of $a$ is $u$
+      back for the first time?
+    rows:
+    - the number of rounds
+    answer:
+    - 3
+    explanation: In one round of $a$ the number $u$ makes only a third of a round. After one round $u$ has the right cube again, and still it is another
+      number. So one must follow the walk and not only look at $a$. For a square root it would be two rounds.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.formula.one-odd-power/through-one-corner
+    marks: {purpose: follow-the-root, capability: recognise, about: [geo.shapes.no-formula], needs: [], world: a walk around the circle, load: 2, belief: A
+        point that moves without a jump stays the same kind of point.}
+    form: choice
+    question: The corner $a$ walks around the circle, and $u$ with $u^2 = a$ goes along without a jump. At the beginning $-(uv + vw + wu)$ is the incentre.
+      Now $a$ has just passed through $b$, but not yet through $c$. Which point is it now?
+    options:
+    - an excentre
+    - still the incentre
+    - the orthocentre
+    - none of the special points
+    notes:
+    - ''
+    - The incentre turns a corner at $b$, and this point does not.
+    - The orthocentre is $u^2 + v^2 + w^2$.
+    - It still has the same distance from the three side lines.
+    answer: 0
+    explanation: It is the excentre opposite to $c$. At the moment when $a$ is at $b$ both points are at $b$, so one cannot see from their places who is
+      who afterwards. One sees it from the way in which they go on. After $a$ has passed through $c$, too, the point is the excentre opposite to $a$, and
+      so it is at the end of the round.
+    lean:
+      status: open
+      scope: To be written.

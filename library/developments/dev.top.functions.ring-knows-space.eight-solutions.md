@@ -105,7 +105,7 @@ Every bounded function on $\mathbb N$ extends in exactly one way to [the largest
 :::
 
 :::recall guess
-This was the property that you wanted to find.
+One can find the whole space, if it is a compact Hausdorff space. So whatever property of such an $X$ you wrote down, if it can be said with points and closed sets, the ring knows it. Can you now say how?
 :::
 
 ::drills which-spaces

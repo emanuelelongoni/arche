@@ -4,7 +4,7 @@ status: draft
 reading:
 - id: dev.top.loops.degree-homotopy.four-bearings
   says: How one counts turns from single directions, when this is allowed, and why the number does not change.
-- id: dev.top.turns.zero-inside.dog-at-the-tree
+- id: dev.top.turns.zero-inside.five-rounds
   says: 'What follows if the number is not 0: roots, fixed points, points of rest.'
 says: |-
   Write $e(t) = \cos 2 \pi t + i \sin 2 \pi t$. Let $\alpha$ be a loop on the circle $S^1$, a continuous map from $[0, 1]$ to $S^1$ with $\alpha(0) = \alpha(1)$. There is a continuous real function $\tilde \alpha$ with $e(\tilde\alpha(s)) = \alpha(s)$ for all $s$. The **degree** of $\alpha$, or its *number of turns*, is

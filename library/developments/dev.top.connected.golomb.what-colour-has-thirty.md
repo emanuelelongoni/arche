@@ -105,7 +105,7 @@ Every continuous map from the space of rows to a space with a distance is consta
 So we have an answer to the question whether countably many points can hold together. They can.
 
 :::recall guess
-This was your guess.
+There is no such painting. What stops you is not a lack of small steps: however a blue number and a red one choose, the product of their steps would have to have both colours.
 :::
 
 :::pause

@@ -114,7 +114,7 @@ For (c) use the remark from before: a loop that brings back one point of a norma
 
 ## The same thing with roots
 
-The points over $w$ were roots of a polynomial. A list of all points is a list of all roots. *To add all lists is to add all roots at once*, and not only one. For fields this is what one does too: one takes one root after the other into the field, until the polynomial falls into linear factors. For degree $n$ [the degree of the new field is at most $n!$](/atom/fld.embeddings.factorial). The first root costs at most the degree $n$, the next one at most $n - 1$, and so on. If the roots are all different, the degree is the number of shuffles of the roots that come from the field, just as the number of sheets is the number of shuffles that come from loops.
+The points over $w$ were roots of a polynomial. A list of all points is a list of all roots. *To add all lists is to add all roots at once*, and not only one. For fields this is what one does too: one takes one root after the other into the field, until the polynomial falls into linear factors. For degree $n$ [the degree of the new field is at most $n!$](/atom/fld.embeddings.factorial). The first root costs at most the degree $n$, the next one at most $n - 1$, and so on. If the roots are all different, the degree is the number of shuffles of the roots that come from the field, just as the number of sheets is the number of shuffles that come from loops. The new field is called the *splitting field*. [Is this more than a likeness?](/read/dev.top.coverings.equivalence.two-lists)
 
 :::recall guess
 This was your calculation. Six values of $u$: each stands for one list of the three roots, $r(u), r(\omega u), r(\omega^2 u)$ in this order.

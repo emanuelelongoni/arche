@@ -79,7 +79,7 @@ In this space the pieces are all the same, single points. The space with the poi
 What went wrong? The piece $\lbrace 0 \rbrace$ is not *open*. Suppose that all pieces are open. Then everything is fine: around each point there is a neighbourhood that lies in its piece, and what the other pieces do does not matter. So we must ask when the pieces are open.
 
 :::recall guess
-This was your guess.
+It need not be continuous. It is, whatever its values are, if all pieces are open. Which of the two cases did you have in mind when you gave your reason?
 :::
 
 ## If one can walk near every point

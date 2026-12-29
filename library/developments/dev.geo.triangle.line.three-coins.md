@@ -104,7 +104,7 @@ It becomes a line through $\sigma(a)$, the middle of the side $bc$, perpendicula
 
 ::proofs altitudes
 
-There is also a test for any three lines from the corners, [the theorem of Ceva](/read/dev.geo.affine.ceva.masses-and-water). Each line cuts the opposite side into two pieces. Go around the triangle and multiply the three quotients, the first piece by the second. The lines meet if the product is $1$.
+There is also a test for three lines from the corners that meet the opposite sides between their ends, [the theorem of Ceva](/read/dev.geo.affine.ceva.masses-and-water). Each line cuts the opposite side into two pieces. Go around the triangle and multiply the three quotients, the first piece by the second. The lines meet if the product is $1$.
 
 :::pause
 Test it for the medians, for the bisectors, and for the altitudes of a triangle with acute angles. (The bisector from $A$ cuts the side $a$ in the ratio $c : b$.) Let the sides be $a, b, c$ and the angles $\alpha, \beta, \gamma$.

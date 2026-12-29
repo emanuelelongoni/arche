@@ -80,7 +80,7 @@ When the third town moves out along its road, the directions of the three roads 
 
 The proof was too easy, so let us try it where it may fail. Three towns are given. Is there a place from which one sees them under equal angles?
 
-Two of the towns, $b$ and $c$, are seen under $120^\circ$ from the points of two arcs, one on each side of the line. Take a triangle that is very flat, with a town $a$ just beside the middle of the segment from $b$ to $c$. Then all places at which $b$ and $c$ appear under $120^\circ$ are beyond $a$ or on the other side of the segment, and from there one sees $a$ between $b$ and $c$. *There is no place with equal angles.*
+Two of the towns, $b$ and $c$, are seen under $120^\circ$ from the points of two arcs, one on each side of the line. Take a triangle that is very flat, with a town $a$ just beside the middle of the segment from $b$ to $c$. Then all places at which $b$ and $c$ appear under $120^\circ$ are beyond $a$ or on the other side of the segment. From there one sees $a$ between $b$ and $c$, or beside one of them by less than $60^\circ$. *In neither case are the three angles equal.*
 
 So the existence needs an argument, and it must use the angles of the triangle. Let $S(p) = |p - a| + |p - b| + |p - c|$.
 
@@ -140,7 +140,7 @@ So one can say how long the roads are without knowing where the well is. In the 
 
 ## Find the well
 
-We know when there is a well, and how long the roads are. *But where is it?* So far we have only a smallest value of a function, and nobody can dig there.
+Let all angles be smaller than $120^\circ$ from here on. (Otherwise the well is in a town.) We know how long the roads are. *But where is the well?* So far we have only a smallest value of a function, and nobody can dig there.
 
 Look at the bound once more: $3Q = a + \omega^2b + \omega c$. Write it as an arrow, $3Q = a - t$ with $t = -\omega^2b - \omega c$.
 

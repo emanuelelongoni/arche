@@ -95,7 +95,7 @@ A triangle with $x$, $y$, $z$ in space filled [a round cone](/read/dev.geo.trian
 :::pause
 Where are the triangles with two equal sides? Compare $y$ and $z$. They have formulas like that for $x$, only with $\zeta$ turned by a third of a turn, forwards and backwards.
 +++
-$y = z$ holds exactly if $\zeta$ is real, because turned forwards and backwards by the same angle a number has the same real part only if it is real. So these shapes form a circle through both poles, and through the point of the equator where $b = c$. For the two other pairs of sides one gets two more such circles.
+$y = z$ holds exactly if $\zeta$ is real, because turned forwards and backwards by a third of a turn a number has the same real part only if it is real. So these shapes form a circle through both poles, and through the point of the equator where $b = c$. For the two other pairs of sides one gets two more such circles.
 :::
 
 These three circles and the equator cut the sphere into *twelve* equal triangles. In each of them the sides have a fixed order of length and the corners a fixed sense of turning, and $6 \cdot 2 = 12$. If one forgets the names and the mirror image, one twelfth of the sphere is enough for all shapes.

@@ -5,6 +5,7 @@ import { lineOf, missed, on } from "../../components/study/hands/fld-adjoin/cove
 import { factors, roots } from "../../components/study/hands/fld-adjoin/quartic-roots.ts";
 import { EXAMPLES, islands } from "../../components/study/hands/fld-adjoin/numberings.ts";
 import { TARGETS, cubic, digits, family, mirror, pair, realRoots, sum, wholeRoots } from "../../components/study/hands/fld-draw/draw.ts";
+import { ELEMENTS, POLYNOMIALS as SEVERAL, afterPowers, derivative, different, images, packed, parts, repeated } from "../../components/study/hands/fld-layers/layers.ts";
 import { FIELDS, gap, gcd, mul as times, orbits, polynomial, power, powers, size, solutions } from "../../components/study/hands/fld-finite/gf.ts";
 import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands/fld-finite/rules.ts";
 import { common, left, sizes } from "../../components/study/hands/fld-finite/sizes.ts";
@@ -175,4 +176,45 @@ test("polygons and folds", () => {
       assert.ok(Math.abs(mirror([a, 1], t, u)[1] + 1) < 1e-9);
       assert.equal(Math.abs(mirror([c, b], t, u)[0] + c) < 1e-6, t !== 0.3);
     }
+});
+
+test("layers: how often a root is repeated, and which power is separable", () => {
+  assert.deepEqual([0, 2, 3, 5].map((p) => repeated(SEVERAL[0], p)), [1, 2, 3, 1]);
+  assert.deepEqual([2, 3].map((p) => repeated(SEVERAL[2], p)), [1, 3]);
+  assert.deepEqual([2, 3].map((p) => repeated(SEVERAL[4], p)), [2, 1]);
+  for (const f of SEVERAL) assert.equal(f[f.length - 1].t, 1);
+  const f = [{ x: 4 }, { x: 2, s: 1 }, { x: 0, t: 1 }];
+  assert.deepEqual(afterPowers(f, 2, 1).map((c) => c.x), [2, 1, 0]);
+  assert.deepEqual(afterPowers(f, 2, 2).map((c) => [c.x, c.s ?? 0, c.t ?? 0]), [[2, 0, 0], [1, 2, 0], [0, 0, 2]]);
+});
+
+test("layers: the digits decide how many images are different", () => {
+  let good = 0;
+  for (let b = 0; b < 10; b++)
+    for (let c = 0; c < 10; c++)
+      for (let d = 0; d < 10; d++) {
+        const n = new Set(images(b, c, d).map((z) => z.at.toFixed(9).replace("-0.000000000", "0.000000000"))).size;
+        assert.equal(n, different(b, c, d));
+        good += n === 4 ? 1 : 0;
+      }
+  assert.equal(good, 972);
+});
+
+test("layers: derivatives modulo 3 read off the coordinates", () => {
+  for (let k = 0; k < 3 ** 7; k += 5) {
+    const f = Array.from({ length: 7 }, (_, i) => Math.floor(k / 3 ** i) % 3);
+    const [, v, w] = parts(f);
+    const [f1, f2] = [derivative(f), derivative(derivative(f))];
+    assert.deepEqual(w.slice(2), f2.map((c) => (3 - c) % 3)); // w = −f″
+    const x = [0, ...w.slice(2)].map((c) => (2 * c) % 3); // 2wx
+    assert.deepEqual(v.slice(1), f1.map((c, i) => (c - (x[i] ?? 0) + 3) % 3)); // v = f′ − 2wx
+  }
+});
+
+test("layers: generators of a field with two cube roots and i", () => {
+  const at = (...names: string[]) => packed(names.map((n) => ELEMENTS.findIndex((e) => e.name === n)));
+  assert.deepEqual(at("b", "i"), { n: 1, i: true, degree: 6, few: ["b + i"] });
+  assert.deepEqual(at("b", "bc", "c + i"), { n: 2, i: true, degree: 18, few: ["b + i", "bc"] });
+  assert.equal(at("b", "b + i").n, 1);
+  assert.deepEqual(at().few, []);
 });

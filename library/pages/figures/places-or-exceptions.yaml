@@ -1,0 +1,35 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs that one element generates a separable extension of an infinite field. The left one avoids finitely many subspaces, one for each pair of embeddings. The right one avoids finitely many coefficients and calculates a greatest common divisor.
+caption: 'The left way treats all generators at once and calculates nothing. The right way puts two generators into one and can be carried out. For it only *one* of the two has to be separable. Both need an infinite field.'
+height: {wide: 540, narrow: 660}
+ground: {wide: 400, narrow: 504}
+rooms:
+  goal:
+    text: 'A single $\gamma$ generates<br>the extension'
+    wide: [50, 62, 46, 90]
+    narrow: [50, 62, 84, 96]
+    tone: goal
+  places:
+    text: '**All images different**<br>$\gamma$ outside the subspaces<br>where two embeddings<br>agree'
+    wide: [25, 244, 42, 140]
+    narrow: [24, 276, 46, 176]
+  exceptions:
+    text: '**$\alpha+c\beta$**<br>$X-\beta$ is a greatest<br>common divisor, except<br>for finitely many $c$'
+    wide: [76, 244, 42, 140]
+    narrow: [76, 276, 46, 176]
+  union:
+    text: 'A space over an infinite<br>field is no finite union of<br>smaller subspaces'
+    wide: [25, 468, 42, 110]
+    narrow: [24, 582, 46, 126]
+    tone: ground
+  euclid:
+    text: 'Euclid&#8217;s algorithm stays<br>in the field of the<br>coefficients'
+    wide: [76, 468, 42, 110]
+    narrow: [76, 582, 46, 126]
+    tone: ground
+struts:
+  - [places, goal, 14, -20]
+  - [exceptions, goal, 14, 20]
+  - [union, places, 14, 0]
+  - [euclid, exceptions, 14, 0]

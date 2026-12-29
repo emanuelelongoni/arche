@@ -1,7 +1,7 @@
 /** A rule modulo 2: the next term is the sum of the terms that lie `back` places before it. The largest one is always used. */
 export const run = (back: number[]) => {
   const n = Math.max(...back);
-  const u = Array.from({ length: n }, (_, i) => (i === n - 1 ? 1 : 0));
+  const u: number[] = Array.from({ length: n }, (_, i) => (i === n - 1 ? 1 : 0));
   const first = u.join("");
   do u.push(back.reduce((s, b) => s + u[u.length - b], 0) % 2);
   while (u.slice(-n).join("") !== first);

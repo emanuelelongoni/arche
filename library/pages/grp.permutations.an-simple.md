@@ -41,7 +41,7 @@ neighbours:
       - atom: grp.homs.simple-abelian
         name: Groups of prime order
         how: only alike
-        says: They are the only commutative simple groups, and they are simple because they have no subgroups at all. $A_n$ has very many.
+        says: They are the only commutative simple groups, and they are simple because they have no subgroups except $\lbrace e \rbrace$ and themselves. $A_n$ with $n \ge 5$ has very many.
   confused:
     items:
       - atom: grp.permutations.false-an-simple-iff-n-at-least-5

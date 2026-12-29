@@ -149,7 +149,7 @@ The number of exchanges matters only up to an even number. What decided was not 
 
 ## What the count could not see
 
-For $n = 5, 6, 7, 8$ one can prove that $A_n$ is simple by [adding up class sizes](/read/dev.grp.renaming.three-cycle.hundred-cards). A normal subgroup consists of whole classes, and no sum of sizes that contains $1$ is a proper divisor of the order. Now you can write down all sizes for nine points yourself. The only shapes that fall into two are $9$ and $5, 3, 1$. And here the method ends.
+For $n = 5, 6, 7, 8$ one can prove that $A_n$ is simple by [adding up class sizes](/read/dev.grp.renaming.three-cycle.hundred-cards). A normal subgroup consists of whole classes, and no sum of sizes that contains the $1$ of $e$ divides the order, except $1$ and the order itself. Now you can write down all sizes for nine points yourself. The only shapes that fall into two are $9$ and $5, 3, 1$. And here the method ends.
 
 :::atom grp.renaming.false-class-sums | Is counting always enough?
 "Let $n \ge 5$. If a union of classes of $A_n$ contains $e$, and its number of elements divides the order of $A_n$, then it is $\lbrace e \rbrace$ or $A_n$."
@@ -183,7 +183,7 @@ As $n \ge 2$ there is an odd $t$. Let $y = txt^{-1}$, which has the shape of $x$
 - "In the smaller group" is a real condition. What is one class in $S_n$ may be two in $A_n$.
 - Count those who do nothing. A point that stays is a cycle of length $1$.
 - A rule that is true for three and four points has been tested on two cases.
-- A count can exclude something. It can never show that something is there.
+- Adding up the sizes of classes can exclude a normal subgroup. That a sum fits does not show that there is one.
 
 ## Problems
 

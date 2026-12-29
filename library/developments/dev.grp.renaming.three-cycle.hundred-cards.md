@@ -155,7 +155,7 @@ Our way did not need to know the shape of $x$, nor the case of five points.
 ::proofs three-ways
 
 :::note
-*What they share.* All three need an even permutation that is a product of uses and moves few points, and they get it in the same way. They differ in what they do with it.
+*What they share.* All three need an even permutation that is a product of uses and moves few points, and, except where $x^2$ is already a circle of three, they get it in the same way. They differ in what they do with it.
 :::
 
 ## Four points

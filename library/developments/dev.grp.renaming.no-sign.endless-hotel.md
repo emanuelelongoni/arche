@@ -120,7 +120,7 @@ Think of two mirrors. Let $r(k) = -k$ and $r'(k) = 1 - k$. Then $r'(r(k)) = 1 + 
 :::
 
 [^mirrors]: ![mirrors]
-  The reflection $r$ above, $r'$ below. Starting with any number, go along an arc above and then along one below: you have moved on by one.
+  The reflection $r$ above, $r'$ below. Starting with any number, go along an arc above and then along one below: you have moved on by one. The number $0$ has no arc above, because $r$ leaves it where it is.
 
 Every permutation of an infinite set moves its points in separate cycles. Some have finite length, others are endless in both directions. On an endless one do as in the pause, and on [a circle do the same with its turns and reflections](/read/dev.grp.permutations.class-splitting-in-an.parcel-in-a-circle). Do it on all cycles at once. So $\rho = r'r$, both factors lie in $N$ by the third step, and $\rho$ lies in $N$. So $N$ is everything.
 

@@ -126,7 +126,7 @@ Let us look at all numbers of values for five unknowns. They divide $120$, and t
 [^sixteen]: ![sixteen]
   The divisors of $120$, each with a drawn formula that has this number of values. In two squares a drawing with lines and arrows is not enough. Three squares stay empty.
 
-The number $2$ belongs to the product of the differences. For $6$ one multiplies [the ring of five and its star][^ring]. They are the subject of the first problem at the end. The remaining eleven can be drawn.
+The number $2$ belongs to the product of the differences. For $6$ one multiplies [the ring of five and its star][^ring]. Why neither $2$ nor $6$ can be drawn is the second problem at the end. The remaining eleven can be drawn.
 
 [^ring]: $x_1x_2 + x_2x_3 + x_3x_4 + x_4x_5 + x_5x_1$ is the ring, and $x_1x_3 + x_3x_5 + x_5x_2 + x_2x_4 + x_4x_1$ is the star. Each of them alone has twelve values.
 
@@ -172,7 +172,7 @@ The products $p = \alpha_1\alpha_2$ and $q = \alpha_3\alpha_4$ have the sum $14$
 
 So one equation of degree four is replaced by one of degree three and some of degree two. This is what a formula with *few* values does: it leads to an equation of *low* degree.
 
-For an equation of degree five one would look for a formula in five unknowns with two, three or four values. [There are only those with two][^two-values], and they see nothing but the sign. All others have at least five values, and so lead to an equation of degree five or more. So this way stops.
+For an equation of degree five one would look for a formula in five unknowns with two, three or four values. [There are only those with two][^two-values], and they see nothing but the sign. All others, except those with a single value, have at least five values, and so lead to an equation of degree five or more. So this way stops.
 
 [^two-values]: Let $f$ have two values, and let the other one be $f'$. Then $\tfrac12(f - f')$ changes its sign under every exchange. It is the product of all differences, times something that no permutation changes. Part (d) of the last problem shows this.
 

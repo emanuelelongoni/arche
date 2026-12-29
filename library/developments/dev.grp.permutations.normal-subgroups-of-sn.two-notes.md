@@ -140,7 +140,7 @@ No. For $n \ge 5$ the image of $S_n$ under a homomorphism has $n!$, $2$ or $1$ e
 Where does the idea with the teams fail? Among five teams two disjoint matches leave one team out. There are fifteen such pairs of matches, and not four. One can note how they are shuffled. But then one has noted everything: a note about $S_5$ that sees more than the sign sees all.
 
 :::recall guess
-Whatever you tried: if Clara succeeds with it, it is the sign in disguise, or it contains the whole shuffle.
+Whatever you tried: if Clara succeeds with it, it says nothing at all, or it is the sign in disguise, or it contains the whole shuffle.
 :::
 
 One should not conclude that the sign is behind every homomorphism that forgets something.

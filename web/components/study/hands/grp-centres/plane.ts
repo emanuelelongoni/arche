@@ -41,22 +41,3 @@ export const PATTERNS: Pattern[] = [
   make("Honeycomb", [1.5, 0], [0.75, 1.5 * H], [[6, [[0, 0]]], [3, [[T, T], [2 * T, 2 * T]]], [2, [[0.5, 0], [0, 0.5], [0.5, 0.5]]]], [[[T, T], [2 * T, 2 * T]], [[T, T], [2 * T, -T]], [[T, T], [-T, 2 * T]]]),
   make("Slanted cells", [1.2, 0], [0.45, 0.95], [[2, [[0, 0]]], [2, [[0.5, 0]]], [2, [[0, 0.5]]], [2, [[0.5, 0.5]]]], [[[0, 0], [1, 0]], [[0, 0], [0, 1]]]),
 ];
-
-/** The three groups with one reflection. An element that turns over is (x, y) ↦ (x + s, 2h − y): a reflection in the level line at the height h, then a shift by s. */
-export const GROUPS = ["pm", "pg", "cm"] as const;
-export type Name = (typeof GROUPS)[number];
-const whole = (x: number) => Math.abs(x - Math.round(x)) < 1e-9;
-const odd = (x: number) => whole(x) && Math.abs(Math.round(x)) % 2 === 1;
-export const shifts = (g: Name, x: number, y: number) => (g === "cm" ? whole(2 * x) && whole(2 * y) && odd(2 * x) === odd(2 * y) : whole(x) && whole(y));
-export const turnsOver = (g: Name, h: number, s: number) => (g === "pg" ? odd(2 * s) && whole(2 * h) : shifts(g, s, 2 * h));
-/** The places of the flags: where the foot stands, and whether the flag is turned over. */
-export const flags = (g: Name, x0: number, y0: number, w: number, h: number): { at: P2; over: boolean }[] => {
-  const out: { at: P2; over: boolean }[] = [];
-  for (let i = -2; i <= 2 * w + 2; i++)
-    for (let j = -2; j <= 2 * h + 2; j++) {
-      const [x, y] = [i / 2, j / 2];
-      if (shifts(g, x, y)) out.push({ at: [x0 + x, y0 + y], over: false });
-      if (turnsOver(g, y / 2, x)) out.push({ at: [x0 + x, y - y0], over: true });
-    }
-  return out;
-};

@@ -44,13 +44,3 @@ test("the kinds of centres of squared paper add up to two", async ({ page }) => 
   }
   await expect(plate).toContainText("= 2. These are all kinds.");
 });
-
-test("the tracks have no mirror, but a reflection with a step", async ({ page }) => {
-  await open(page, "/read/dev.grp.crystal.seventeen.footprints");
-  const plate = page.locator(".plate").first();
-  await expect(plate).toContainText("The line is a mirror.");
-  await plate.getByRole("button", { name: "Tracks" }).click();
-  await expect(plate).toContainText("do not cover the flags");
-  await plate.getByRole("slider", { name: "Shift along the line" }).press("ArrowRight");
-  await expect(plate).toContainText("Done twice, this is a shift by 1.");
-});

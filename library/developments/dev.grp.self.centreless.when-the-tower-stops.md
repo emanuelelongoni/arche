@@ -143,7 +143,7 @@ An element of $N$ that also lies in $C$ commutes with everything in $N$, so it i
 The map $N \times C \to G$, $(n, c) \mapsto nc$, is therefore bijective. It respects products, because $c$ commutes with $n'$: $nc \cdot n'c' = nn' \cdot cc'$.
 :::
 
-This is [a theorem of the library](/atom/grp.series.complete-normal-subgroup-is-a-direct-factor). Whoever builds a larger group around $S_3$ or $S_5$ gets only a product. *A complete group cannot be entangled with anything.*
+This, too, is [a theorem with a name of its own: a complete normal subgroup is a direct factor](/atom/grp.series.complete-normal-subgroup-is-a-direct-factor). Whoever builds a larger group around $S_3$ or $S_5$ gets only a product. *A complete group cannot be entangled with anything.*
 
 ## What to take with you
 

@@ -109,3 +109,17 @@ test("galois: the ten fields answer to a number and to a symmetry, and an order 
   await page.getByRole("button", { name: "Corner 4" }).click();
   await expect(page.getByText("The sum has 6 different images, so the degree 6.")).toBeVisible();
 });
+
+test("the group of an equation: a term is subtracted, and other choices redraw the plates", async ({ page }) => {
+  await open(page, "/read/dev.fld.equation.symmetric.whole-sums");
+  const back = page.getByRole("button", { name: "From the beginning" });
+  await expect(back).toBeDisabled();
+  await page.getByRole("button", { name: "Subtract it" }).click();
+  await expect(back).toBeEnabled();
+  await open(page, "/read/dev.fld.equation.galois-table.six-orders");
+  await page.getByRole("button", { name: "Value 2", exact: true }).press("Enter");
+  await expect(page.getByRole("button", { name: "Value 2", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await open(page, "/read/dev.fld.inverse-galois.resolvent.three-colours");
+  await page.getByRole("group", { name: "The group" }).getByRole("button", { name: "even ones" }).click();
+  await expect(page.getByRole("button", { name: "even ones" })).toHaveAttribute("aria-pressed", "true");
+});

@@ -12,6 +12,7 @@ import { FIELDS, gap, gcd, mul as times, orbits, polynomial, power, powers, size
 import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands/fld-finite/rules.ts";
 import { common, left, sizes } from "../../components/study/hands/fld-finite/sizes.ts";
 import { coordinates, exponentDigits, fromCoordinates, fromExponentDigits, normalExponent } from "../../components/study/hands/fld-finite/words.ts";
+import { ELEMENTARY, EQUATIONS as ASKED, EXPRESSIONS, GROUPS, PERMUTATIONS, ask, even, heads, orbit, others, pattern, reduction, shadow } from "../../components/study/hands/fld-ask/ask.ts";
 
 type C = [number, number];
 const mul = ([a, b]: C, [c, d]: C): C => [a * c - b * d, a * d + b * c];
@@ -274,4 +275,45 @@ test("lines of derivations: D(c) in characteristic 2", () => {
   assert.deepEqual(D([[2, 0]]), []);
   assert.deepEqual(D([[0, 0], [0, 0]]), []);
   assert.equal(DIRECTIONS.length, 6);
+});
+
+test("stairs: the leading term is removed until nothing is left", () => {
+  const cubes = reduction(orbit([3, 0, 0]));
+  assert.deepEqual(cubes.map((r) => [r.c, r.s.join()]), [[1, "3,0,0"], [-3, "1,1,0"], [3, "0,0,1"]]);
+  assert.equal(heads(cubes[2].left).length, 0);
+  assert.equal(ELEMENTARY.length, 3);
+});
+
+test("cubics: with a square discriminant the formula gives the other two roots", () => {
+  assert.equal(others(-7, 7).D, 49);
+  assert.equal(others(0, -2).square, false);
+  for (const [p, r] of [[-7, 7], [-3, 1]]) {
+    const { square, b } = others(p, r);
+    assert.ok(square);
+    let [low, high] = [-5, -Math.sqrt(-p / 3)];
+    for (let k = 0; k < 80; k++) { const m = (low + high) / 2; if (m ** 3 + p * m + r < 0) low = m; else high = m; }
+    const roots = [low, ...b.map((c) => c.reduce((v, [n, d]) => v * low + n / d, 0))];
+    for (const x of roots) assert.ok(Math.abs(x ** 3 + p * x + r) < 1e-6);
+    assert.ok(Math.abs(roots[0] + roots[1] + roots[2]) < 1e-6 && Math.abs(roots[1] - roots[2]) > 0.1);
+  }
+});
+
+test("four roots: groups, their shadows on the pairings, and the values of expressions", () => {
+  const sizes = GROUPS.map((g) => PERMUTATIONS.filter(g.has).length);
+  assert.deepEqual(sizes, [24, 12, 8, 4, 4]);
+  assert.deepEqual(GROUPS.map((g) => new Set(PERMUTATIONS.filter(g.has).map((s) => shadow(s).join())).size), [6, 3, 2, 2, 1]);
+  const after = (s: number[], t: number[]) => t.map((i) => s[i]);
+  for (const g of GROUPS) for (const s of PERMUTATIONS.filter(g.has)) for (const t of PERMUTATIONS.filter(g.has)) assert.ok(g.has(after(s, t)));
+  assert.equal(PERMUTATIONS.filter(even).length, 12);
+  const free: [number, number][] = [[0.3, 1.1], [2.7, -0.4], [-1.9, 0.6], [0.8, -2.3]];
+  assert.deepEqual(EXPRESSIONS.map((_, i) => ask(i, free, () => true).values), [3, 6, 6, 12]);
+  assert.deepEqual(ask(0, free, GROUPS[4].has).orbits, [1, 1, 1]);
+});
+
+test("primes: degrees of the factors, and multiple roots are refused", () => {
+  assert.deepEqual(pattern(ASKED[0].f, 2), [3, 2]);
+  assert.deepEqual(pattern(ASKED[0].f, 5), [5]);
+  assert.equal(pattern([1, 0, 0, 0, 1], 2), null);
+  for (const p of [3, 5, 7, 11, 13, 17]) assert.deepEqual(pattern([1, 0, 0, 0, 1], p), p % 8 === 1 ? [1, 1, 1, 1] : [2, 2]);
+  assert.deepEqual(pattern([-2, 0, 0, 0, 0, 1], 7), [4, 1]);
 });

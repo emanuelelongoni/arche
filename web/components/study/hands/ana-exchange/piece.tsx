@@ -24,7 +24,7 @@ export default function Piece({ show = "coins" }: { show?: "coins" | "less" }) {
   const { worth, sizes } = piece(m, n, less);
   return (
     <>
-      <p>{less ? "Here the coin in row 1 is one half and its debt is one half, in row 2 both are one quarter, and so on, always half as much. (The smallest circles are drawn larger than they should be.)" : "Pull the corner of the piece, higher and wider."}{less && " Pull the corner again."}</p>
+      <p>{less ? "Here row 1 holds a coin of +1/2 and a debt of −1/2, row 2 holds +1/4 and −1/4, and so on, always half as much. (The smallest circles are drawn larger than they should be.)" : "Pull the corner of the piece, higher and wider."}{less && " Pull the corner again."}</p>
       <div className="duo">
         <svg ref={svg} viewBox="0 0 460 460" className="art art--square" role="group" aria-label={`The first ${m} rows and ${n} columns of the table`}>
           <rect className="cut-out" x={L} y={L} width={n * C} height={m * C} />
@@ -52,14 +52,14 @@ export default function Piece({ show = "coins" }: { show?: "coins" | "less" }) {
           {less ? (
             <>
               <p>
-                The sizes in it add up to <Bin v={sizes} />. All sizes together are worth 2, so outside of it lies no more than <Bin v={2 - sizes} />.
+                The sizes in it add up to <Bin v={sizes} />. Row 1 has sizes of 1 in all, row 2 of 1/2, and so on. All sizes together are worth 2, so outside of the piece there remains <Bin v={2 - sizes} />.
               </p>
-              <p>If you only add new places, in whatever order, your result will never move by more than that. In every row the coin and its debt cancel. So the total is 0 for everybody.</p>
+              <p>If you only add new places, in whatever order, your result will never move by more than that. In every row the coin and its debt cancel, and the sizes have a finite sum. So whoever lets every place have its turn exactly once ends at the same number as by rows. So the total is 0 for everybody.</p>
             </>
           ) : (
             <>
               <p>{m >= n ? `It is at least as high as wide. The debt of row ${n} lies just outside, to the right.` : `It is wider than high. Every coin in it has its debt beside it.`}</p>
-              <p>{m >= n ? "Make it higher, and nothing changes. So does your brother." : "Make it wider, and nothing changes. So does your sister."} Inside there are {sizes === 1 ? "one coin and no debt" : `${sizes} coins and debts together`}, and outside endlessly many.</p>
+              <p>{m >= n ? "Make it higher, and nothing changes. That is what your brother does." : "Make it wider, and nothing changes. That is what your sister does."} Inside there are {sizes === 1 ? "one coin and no debt" : `${sizes} coins and debts together`}, and outside endlessly many.</p>
             </>
           )}
         </div>

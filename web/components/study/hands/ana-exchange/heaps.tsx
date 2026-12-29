@@ -18,7 +18,9 @@ export default function Heaps() {
   const M = x < 0 ? 190 : 345;
   const Y = (v: number) => M - (v / top) * (x < 0 ? 150 : 310);
   const total = (1 + x / n) ** n;
-  // The heaps after number 10 are no farther from their limits. For k ≥ 2 the gap is at most |x|^k/k! · (0 + 1 + ... + (k-1))/n, and
+  // The heaps after number 10 are no farther from their limits. The heap k is x^k/k! times the product of the 1 - t_j for j < k, with
+  // t_j = min(j/n, 1); so it is 0 for k > n. By induction such a product is at least 1 minus the sum of the t_j, for 0 ≤ t_j ≤ 1.
+  // So for k ≥ 2 the gap is at most |x|^k/k! · (0 + 1 + ... + (k-1))/n, and
   // this is |x|²/(2n) · |x|^(k-2)/(k-2)!. For |x| ≤ 4 the last factor is less than 1 from k = 11 on, and |x|²/(2n) is the gap of k = 2.
   const gap = Math.max(...KS.map((k) => Math.abs(goal(k, x) - heap(n, k, x))));
   return (
@@ -45,7 +47,7 @@ export default function Heaps() {
           All the heaps 0 to <i>n</i> together make (1 + <i>x</i>/<i>n</i>)<sup><i>n</i></sup>. This is {about(total, 4)}. The limits of all heaps, for <i>k</i> = 0, 1, 2, … without end, together make {about(Math.exp(x), 4)}.
         </p>
         <p className="big">{x === 0 ? "Without interest there is only the first heap." : n === 1 ? "Two heaps, and no others yet." : `No heap is farther than ${atMost(gap, gap < 0.01 ? 4 : 2)} from its limit.`}</p>
-        <p>{x === 0 ? "Take another x." : x < 0 ? "The heaps are positive and negative in turn, and the ceiling is one for the sizes. Each heap has a limit if n grows, and the ceiling has a finite sum. The theorem does not ask for more." : "If n grows, no heap shrinks, and each stays under its ceiling. The ceiling has a finite sum. So nothing can walk away."}</p>
+        <p>{x === 0 ? "Take another x." : x < 0 ? "The heaps are positive and negative in turn, from number 0 to number n, and the ceiling is one for the sizes. Each heap has a limit if n grows, and the ceiling has a finite sum. The theorem does not ask for more." : "If n grows, the factors 1 − j/n of the heaps grow, so no heap shrinks, and each stays under its ceiling. So each has a limit. The ceiling has a finite sum. So nothing can walk away."}</p>
       </div>
     </>
   );

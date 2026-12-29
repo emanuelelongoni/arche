@@ -4,8 +4,7 @@ piles:
   title: One total
   show: 2
   place: after "This is the common bound"
-  note: '*First the sizes.* Drop the signs and add the sizes in the way that is easiest. Is the total finite? Then all orders
-    give one and the same value. If not, look at each order by itself.'
+  note: '*First the sizes.* Drop the signs and add the sizes in the way that is easiest: by rows, by columns, or in one order that comes to every place. Is the total finite? Then rows, columns and all orders in which each place has its turn exactly once give one and the same value. If not, look at each order by itself.'
   items:
   - id: dev.ana.exchange.double-sum.coins-and-debts/two-totals
     marks: {purpose: rows-and-columns, capability: apply, about: [ana.exchange.false-double-sum], needs: [], world: numbers,
@@ -50,11 +49,10 @@ piles:
     - 0
     - 2
     explanation: In the first the sizes are the entries. The row $j$ is worth $\frac1{2^j}$, and all rows together $1$.
-      In the third the sizes have the row sums $\frac C{j^2}$ with $C = 1 + \frac14 + \frac19 + \cdots$, and together $C^2$.
+      In the third the sizes have the row sums $\frac C{j^2}$ with $C = 1 + \frac14 + \frac19 + \cdots$, and $C$ is finite because $\frac1{j^2} \le \frac1{j - 1} - \frac1j$ for $j \ge 2$. Together this is $C^2$, a bound for all finite sums of sizes.
       In the second the entry is $1$ in infinitely many places, so an order that gives a value does not exist, since the terms of a sum with a value go to $0$. In the last
       the sizes in the first row alone are $\frac12, \frac13, \frac14, \dots$, and their sum passes every bound. This is a warning, but not yet a proof. Look at the positive entries
-      $\frac12, \frac14, \frac16, \dots$ of this row. Their sum passes every bound too. So go through a list of all places. After each step take so many of these entries, from the
-      places not yet visited, that the sum passes $1$, then $2$, then $3$, and so on. Every place has its turn, and there is no value.
+      $\frac12, \frac14, \frac16, \dots$ of this row. Their sum passes every bound too. So make a list of all places. In step $i$ take the first place of the list that has not had its turn yet, and then so many of these positive entries, from places that have not had their turn, that the whole sum passes $i$. That is always possible, since only finitely many of them are used up. Every place has its turn exactly once, and the sum passes every bound, so there is no value.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/CoinsAndDebts.lean
@@ -63,8 +61,7 @@ piles:
         do not. An order is a bijection from 0, 1, 2, ... to all the places; for the first and the third table rows first
         and columns first give the same value too. The reasons are proved: the row sums 1/2^j with the total 1; the row
         sums C/j^2 of the sizes with the total C^2; the entry 1 in infinitely many places, where no order at all has a value;
-        the sizes 1/2, 1/3, 1/4, ... in the first row, whose sum passes every bound, and an order without a value for the
-        last table.'
+        the sizes 1/2, 1/3, 1/4, ... in the first row, whose sum passes every bound. That the last table has an order without a value is derived from these sizes with a theorem on rearrangements; the order that the explanation builds step by step is not formalised.'
 - name: turn
   title: The other way round
   show: 2
@@ -83,9 +80,9 @@ piles:
     answer:
     - 6
     - 4
-    explanation: Write the term number $n$ as a row of $n$ equal numbers, and add by columns. This is allowed, since no number is negative. With $q = \frac23$ the column
+    explanation: Write the term number $n$ as a row, with $n$ equal numbers in the places $1$ to $n$ and $0$ after them, and add by columns. This is allowed, since no number is negative. With $q = \frac23$ the column
       $k$ is $q^k + q^{k + 1} + \cdots = 3q^k$, and all columns give $3 \cdot 2 = 6$. In the second sum number the rows
-      and the columns from $0$. Then row $n$ has $n + 1$ numbers $\frac1{2^n}$. The columns give $2, 1, \frac12, \dots$,
+      and the columns from $0$. Then row $n$ has $\frac1{2^n}$ in the places $0$ to $n$ and $0$ after them. The columns give $2, 1, \frac12, \dots$,
       together $4$.
     lean:
       status: certified
@@ -102,8 +99,7 @@ piles:
       row sums add up to $5$. Must every column have a finite sum, and must the column sums add up to $5$ as well?
     answer: true
     explanation: Finitely many entries lie in finitely many rows, so together they are at most $5$. This is a bound for
-      all finite parts. So every column has a finite sum. Take some columns and let the height go to infinity. Then we see that finitely many column sums add up to at most $5$, and so do all of them. The same argument with
-      rows and columns exchanged shows that they cannot add up to less.
+      all finite parts. So every column has a finite sum. Take some columns and let the height go to infinity. Then we see that finitely many column sums add up to at most $5$. So the sums of the first column sums grow and never pass $5$, and they have a limit $C \le 5$. The same argument with rows and columns exchanged shows that $5 \le C$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/CoinsAndDebts.lean
@@ -117,7 +113,7 @@ piles:
   show: 2
   place: after "For the slopes"
   note: '*Look for a ceiling.* For each place $k$ find a number that no size there passes, whatever the row or the point
-    is. These numbers must have a finite sum. If there are none like this, a value can still get lost, and you must look
+    is. These numbers must have a finite sum. For a limit in every term, each single term must have a limit too. If there are none like this, a value can still get lost, and you must look
     for yourself.'
   items:
   - id: dev.ana.exchange.double-sum.coins-and-debts/limit-inside
@@ -171,7 +167,7 @@ piles:
     answer:
     - 0
     - 3
-    explanation: In the first and in the last $M_k = \frac1{k^2}$ will do. In the second $f_k(0) = \frac1k$, so $M_k \ge
+    explanation: In the first and in the last $M_k = \frac1{k^2}$ will do, and these have a finite sum, because $\frac1{k^2} \le \frac1{k - 1} - \frac1k$ for $k \ge 2$. In the second $f_k(0) = \frac1k$, so $M_k \ge
       \frac1k$, and these have no finite sum. In the third $f_k(x)$ passes every bound if $x$ goes to infinity, so there is no $M_k$
       at all. For $0 \le x \le 1$ the numbers $\frac1{2^k}$ would do.
     lean:

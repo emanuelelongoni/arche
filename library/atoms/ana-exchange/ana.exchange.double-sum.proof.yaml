@@ -3,7 +3,8 @@ kind: proof
 cluster: ana-exchange
 status: draft
 title: A finite part that holds almost everything
-gist: One finite set of pairs carries all but a small part of the total length, and every list of all the pairs soon contains it.
+gist: One finite set of pairs carries all but a small part of the total length, and every list that has each pair exactly once
+  contains it from some moment on.
 body: |-
   *The idea*
 
@@ -25,8 +26,7 @@ references: []
 proves: ana.exchange.double-sum
 techniques:
 - atom: tech.split-into-few-and-small
-  citation: Finitely many entries of the table carry all but $\varepsilon$ of the total length. Every list of all the entries, and every
-    large rectangle, contains these entries, and any finitely many others have a total length of less than $\varepsilon$.
+  citation: Finitely many entries of the table carry all but $\varepsilon$ of the total length. Every list that has each place exactly once contains these entries from some moment on, and so do the first $J$ rows and first $K$ columns if $J$ and $K$ are both large enough. Any finitely many others have a total length of less than $\varepsilon$.
   distance: 1
   span: whole
 requires:

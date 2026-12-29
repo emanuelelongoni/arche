@@ -7,13 +7,13 @@ gist: Each term of the binomial expansion is at most a reciprocal factorial and 
 body: |-
   *The idea*
 
-  By the binomial theorem the $k$-th term of $\bigl(1+\frac1n\bigr)^n$ is $\frac1{k!}$ times a product of $k$ factors that are at most $1$ and tend to $1$.
+  By the binomial theorem the $k$-th term of $\bigl(1+\frac1n\bigr)^n$ is $\frac1{k!}$ times the product of the $k$ factors $1-\frac jn$ with $0\le j<k$. They are at most $1$ and tend to $1$.
 
   *The argument*
 
   Let $x$ be the limit on the left, and let $s_m=\sum_{k=0}^m\frac1{k!}$. For $k\ge1$ we have $k!\ge2^{k-1}$, so $s_m\le3$, and the series converges to a number $s$.
 
-  *Step 1.* We have $\bigl(1+\frac1n\bigr)^n=\sum_{k=0}^n\frac1{k!}\bigl(1-\frac1n\bigr)\bigl(1-\frac2n\bigr)\cdots\bigl(1-\frac{k-1}n\bigr)$. The term $\binom nk\frac1{n^k}$ is $\frac1{k!}\cdot\frac{n(n-1)\cdots(n-k+1)}{n^k}$.
+  *Step 1.* We have $\bigl(1+\frac1n\bigr)^n=\sum_{k=0}^n\frac1{k!}\bigl(1-\frac1n\bigr)\bigl(1-\frac2n\bigr)\cdots\bigl(1-\frac{k-1}n\bigr)$. The term $\binom nk\frac1{n^k}$ is $\frac1{k!}\cdot\frac{n(n-1)\cdots(n-k+1)}{n^k}$. The factor $\frac nn=1$ is left out, so for $k=0$ and $k=1$ no factor stands behind $\frac1{k!}$, and the product is $1$.
 
   *Step 2.* We have $x\le s$. All factors in the first step lie between $0$ and $1$, so $\bigl(1+\frac1n\bigr)^n\le s_n\le s$.
 

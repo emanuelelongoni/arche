@@ -12,12 +12,15 @@ export function piece(m: number, n: number, less: boolean) {
     }
   return { worth, sizes };
 }
-/** The chance that the game ends with the throw n. The throws are independent, each with the chance h for heads. */
+// The game, for 0 < h ≤ 1 and q = 1 - h (with q^0 = 1): whatever came before, a throw shows heads with the chance h. So the first
+// k - 1 throws all show tails with the chance q^(k-1), and a game without end has at most the chance q^n for every n, so 0.
+/** The chance that the game ends with the throw n: first n - 1 tails, then heads. */
 export const lasts = (h: number, n: number) => h * (1 - h) ** (n - 1);
-/** The chance that the throw k takes place. */
+/** The chance that the throw k takes place: the k - 1 throws before it show tails. It is also the sum of h q^(n-1) for n ≥ k. */
 export const takes = (h: number, k: number) => (1 - h) ** (k - 1);
 
-/** The strips after number i, all together: by rows n h q^(n-1) for n > i, by columns q^(k-1) for k > i, with q = 1 - h. */
+/** The strips after number i, all together: by rows n h q^(n-1) for n > i, by columns q^(k-1) for k > i, with q = 1 - h.
+ *  The columns give q^i/h. The rows give this too, and in addition the i first euros of every game with more than i throws, i q^i. */
 export const rest = (h: number, i: number, rows: boolean) => (1 - h) ** i * (rows ? i + 1 / h : 1 / h);
 
 /** The heap number k in (1 + x/n)^n. */

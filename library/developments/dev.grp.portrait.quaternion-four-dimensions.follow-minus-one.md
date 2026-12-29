@@ -30,8 +30,8 @@ The coset $g\lbrace \pm1, \pm i \rbrace$ contains with every element also its ne
 The eight elements $\pm1, \pm i, \pm j, \pm k$ form a group. The element $-1$ commutes with all others. Write $i, j, k$ round a circle in this order. The product of two different ones, taken in the order of the circle, is the third, and taken against it, minus the third. The square of each of them is $-1$.
 :::
 
-:::note Where do they come from?
-That these rules fit together, so that $(xy)z = x(yz)$ always holds, needs a reason. One way is to give eight matrices that are multiplied like this:
+:::note
+*Where do they come from?* That these rules fit together, so that $(xy)z = x(yz)$ always holds, needs a reason. One way is to give eight matrices that are multiplied like this:
 $$i \to \begin{pmatrix} \mathrm i & 0 \\ 0 & -\mathrm i \end{pmatrix}, \quad j \to \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \quad k \to \begin{pmatrix} 0 & \mathrm i \\ \mathrm i & 0 \end{pmatrix} .$$
 Here the upright $\mathrm i$ is the complex number. Products of matrices always satisfy the rule.
 :::

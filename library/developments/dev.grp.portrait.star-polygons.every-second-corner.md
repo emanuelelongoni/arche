@@ -96,8 +96,8 @@ For [eight points][^eight] the remainders with an inverse are $1, 3, 5, 7$. So t
 [^eight]: ![eight]
   Eight corners, steps of length one and of length three. The two figures have the same sixteen motions.
 
-:::note Three, four and six
-When is $\varphi(n) = 2$? The remainders $1$ and $n - 1$ always have an inverse, and for $n = 3, 4, 6$ there are no others. These are the same numbers that occur if one asks for which $n \ge 3$ the cosine of the $n$-th part of a turn is a rational number, and also for [the turns that carry a lattice in the plane to itself](/atom/grp.linear.crystallographic-restriction). Each time $\varphi(n) \le 2$ is behind it.
+:::note
+*Three, four and six.* When is $\varphi(n) = 2$? The remainders $1$ and $n - 1$ always have an inverse, and for $n = 3, 4, 6$ there are no others. These are the same numbers that occur if one asks for which $n \ge 3$ the cosine of the $n$-th part of a turn is a rational number, and also for [the turns that carry a lattice in the plane to itself](/atom/grp.linear.crystallographic-restriction). Each time $\varphi(n) \le 2$ is behind it.
 :::
 
 :::recall guess

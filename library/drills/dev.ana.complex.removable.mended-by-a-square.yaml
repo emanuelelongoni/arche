@@ -1,0 +1,144 @@
+owner: dev.ana.complex.removable.mended-by-a-square
+piles:
+- name: mend
+  title: Is there a hole at all?
+  show: 2
+  place: after the section on two factors
+  note: '*Which bound do you need?* Look at the size of the function on all ways to the hole. If you only know a bound that
+    grows, ask how many factors calm it.'
+  items:
+  - id: dev.ana.complex.removable.mended-by-a-square/which-can-be-mended
+    marks: {purpose: decide-whether-a-hole-can-be-mended, capability: recognise, about: [ana.complex.removable], needs: [],
+      world: the plane, load: 2, belief: A factor z calms the function as it does on the line.}
+    form: choice
+    many: true
+    question: Each of these functions is holomorphic for $z \ne 0$ near $0$. For which of them is there a value at $0$ that
+      makes it holomorphic near $0$?
+    options:
+    - $\dfrac{\sin z}z$
+    - $\dfrac{\cos z}z$
+    - $\dfrac{1 - \cos z}{z^2}$
+    - $z\sin\dfrac1z$
+    answer:
+    - 0
+    - 2
+    explanation: 'The power series of $\sin z$ begins with $z$, so $\frac{\sin z}z = 1 - \frac{z^2}6 + \cdots$ And $1 -
+      \cos z = \frac{z^2}2 - \cdots$, so the third function tends to $\frac12$. The second function behaves like $\frac1z$
+      and is not bounded. For the last one take $z = iy$: the size of $z\sin\frac1z$ is there $\frac y2(e^{1/y} - e^{-1/y})$,
+      which tends to infinity for $y \to 0$ from above.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare2/Trig.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Trig.which_can_be_mended
+      scope: "Analytic germs representing the punctured functions with the two given extension values, and nonexistence for every proposed value in both other cases."
+  - id: dev.ana.complex.removable.mended-by-a-square/how-little-is-enough
+    marks: {purpose: use-the-proof-with-less, capability: explain, about: [ana.complex.removable], needs: [], world: the
+        plane, load: 3, belief: A function whose bound tends to infinity may tend to infinity.}
+    form: yesno
+    question: Let $f$ be holomorphic for $0 < |z| < 1$ and $|f(z)| \le \dfrac1{\sqrt{|z|}}$ there. Does it follow that $f$
+      is bounded near $0$?
+    answer: true
+    explanation: 'Let $h(z) = z^2f(z)$ and $h(0) = 0$. Then $\left|\frac{h(z)}z\right| \le \sqrt{|z|}$, so $h''(0) = 0$.
+      The proof for bounded functions goes on without a change: $h$ is a power series without a constant and without a linear
+      term, so it can be divided by $z^2$, and $f$ can be mended. So there is no holomorphic function that grows like $\frac1{\sqrt{|z|}}$ near a hole.'
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare2/Holes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Holes.little
+      scope: "The square times f has derivative zero at zero. The holomorphic extension on the unit disc and boundedness near zero both follow."
+- name: kinds
+  title: Which of the three?
+  show: 2
+  place: after the list of the three kinds
+  note: '*First ask for a power that calms it.* Write down the beginning of a power series in the numerator and count how
+    many factors of the denominator are left over.'
+  items:
+  - id: dev.ana.complex.removable.mended-by-a-square/order-of-the-pole
+    marks: {purpose: find-the-order-of-a-pole, capability: apply, about: [ana.complex.removable], needs: [], world: the
+        plane, load: 2, belief: The power in the denominator is the order.}
+    form: numbers
+    question: What is the order of the pole at $0$ of these three functions?
+    rows:
+    - $\frac{\sin z}{z^3}$
+    - $\frac1{e^z - 1}$
+    - $\frac{1 - \cos z}{z^5}$
+    answer:
+    - 2
+    - 1
+    - 3
+    explanation: In the first $\sin z = z - \cdots$ takes away one factor of $z^3$. In the second $e^z - 1 = z + \cdots$
+      stands in the denominator, with a zero of order $1$. In the third $1 - \cos z = \frac{z^2}2 - \cdots$ takes away two
+      of five factors.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare2/Trig.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Trig.order_of_the_pole
+      scope: "All three pole orders via meromorphic orders minus two, minus one and minus three at zero."
+  - id: dev.ana.complex.removable.mended-by-a-square/which-kind
+    marks: {purpose: recognise-the-kind-of-a-hole, capability: recognise, about: [ana.complex.removable], needs: [], world: the
+        plane, load: 2, belief: A function that is not bounded near a point has a pole there.}
+    form: choice
+    question: A function $f$ is holomorphic for $0 < |z| < 1$. For $n = 1, 2, 3, \dots$ one has $f\bigl(\frac1{n + 1}\bigr)
+      = 0$ and $f\bigl(\frac i{n + 1}\bigr) = n$. What is at $0$?
+    options:
+    - a hole that can be mended
+    - a pole
+    - an essential singularity
+    - This cannot be decided.
+    answer: 2
+    explanation: The values $n$ are not bounded, so $f$ is not bounded near $0$. At a pole $|f|$ would tend to infinity
+      on every way, but at the points $\frac1{n + 1}$ the value is always $0$. Only the third kind is left.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare2/Holes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Holes.kind
+      scope: "Under the two prescribed sequences of values, no power makes the function bounded near zero. Also proves approximation to every complex value in every punctured neighbourhood."
+- name: residue
+  title: One number is left
+  show: 2
+  place: after the section on round trips
+  note: '*Do not divide by habit.* At a pole of order $1$ the limit of $(z - a)f(z)$ is the residue. At a hole that can be
+    mended both are $0$. At a pole of higher order write out as many terms as are needed to see the coefficient of $\frac1{z - a}$.'
+  items:
+  - id: dev.ana.complex.removable.mended-by-a-square/three-residues
+    marks: {purpose: find-a-residue, capability: apply, about: [ana.complex.residue], needs: [], world: the plane, load: 2,
+      belief: A pole always leaves something.}
+    form: numbers
+    question: Find the residues of these functions at the given points.
+    rows:
+    - $\frac{\sin z}{z^4}$ at $0$
+    - $\frac1{z^2 - 1}$ at $-1$
+    - $\frac{\cos z}{z^2}$ at $0$
+    answer:
+    - -1/6
+    - -1/2
+    - 0
+    explanation: We have $\frac{\sin z}{z^4} = \frac1{z^3} - \frac1{6z} + \cdots$, so the first residue is $-\frac16$. For
+      the second the denominator $z^2 - 1$ has the slope $-2$ at $-1$. For the third $\cos z$ has only even powers, so $\frac{\cos
+      z}{z^2}$ has no term with $\frac1z$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare2/Residues.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Residues.three_residues
+      scope: "All three residues via normalized integrals around sufficiently small positively oriented circles, computed by the Cauchy derivative formula."
+  - id: dev.ana.complex.removable.mended-by-a-square/two-circles
+    marks: {purpose: use-the-residue-theorem, capability: apply, about: [ana.complex.residue], needs: [], world: the plane,
+      load: 1, belief: The integral depends on the size of the circle even if no pole is crossed.}
+    form: numbers
+    question: Let $f(z) = \dfrac{3z - 4}{z(z - 2)}$. Find $\displaystyle\frac1{2\pi i}\int f(z)\,dz$, once round counterclockwise,
+      for the circles $|z| = 1$, $|z - 2| = 1$ and $|z| = 5$.
+    rows:
+    - $|z| = 1$
+    - $|z - 2| = 1$
+    - $|z| = 5$
+    answer:
+    - 2
+    - 1
+    - 3
+    explanation: At $0$ the residue is $\frac{-4}{-2} = 2$. At $2$ it is $\frac{6 - 4}2 = 1$. The first circle contains
+      only $0$, the second only $2$, the third contains both.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevAnaComplexRemovableMendedByASquare2/Residues.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevAnaComplexRemovableMendedByASquare2.Residues.two_circles
+      scope: "Normalized counterclockwise circle integrals for all three specified centres and radii via partial fractions."

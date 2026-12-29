@@ -22,12 +22,11 @@ references:
 - x.grp.cosets.index.10
 annotations:
   technique_note:
-  - None from the registry. Part (a) applies the theorem on squares, and (b) and (c) compute squares in
-    each group.
+  - None from the registry. Part (a) applies the theorem on squares, and (b) and (c) compute squares in each group.
   related_uses:
-  - '[[grp.cosets.eg-every-element-a-square]] is (a) for $\mathbb{C}^\times$, and [[x.grp.cosets.index.10]]
-    for $\mathbb{Q}$. The exact condition is in Exercise 20: a finite group has a subgroup of index $2$
-    exactly when its squares do not generate it. That the squares need not form a subgroup is [[grp.foundations.false-squares-form-subgroup]].'
+  - '[[grp.cosets.eg-every-element-a-square]] is (a) for $\mathbb{C}^\times$, and [[x.grp.cosets.index.10]] for
+    $\mathbb{Q}$. The exact condition is in Exercise 20: a finite group has a subgroup of index $2$ exactly when
+    its squares do not generate it. That the squares need not form a subgroup is [[grp.foundations.false-squares-form-subgroup]].'
 requires:
 - atom: grp.cosets.lagrange
   capability: apply
@@ -35,3 +34,8 @@ requires:
 - atom: grp.cosets.false-even-order-has-index-two.witness
   capability: apply
   reason: A_4 has no subgroup of index 2.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B39.lean
+  declaration: Arche.Lessons.Sol.L1.B39.ex13
+  scope: All three parts, including the rotation group as real special orthogonal 2 by 2 matrices, the reals under
+    addition and the list of squares of A4.

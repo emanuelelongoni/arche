@@ -27,9 +27,16 @@ references:
 - grp.linear.unitriangular-group
 annotations:
   technique_note:
-  - None from the registry. Both centres are computed entry by entry, using elements of the group that
-    are easy to multiply by.
+  - None from the registry. Both centres are computed entry by entry, using elements of the group that are easy
+    to multiply by.
   related_uses:
   - The centre of $U_n(F)$ is the set of matrices $I + a\, e_{1n}$, as part of [[grp.linear.unitriangular-group]];
-    for $n = 3$ this is the centre of the Heisenberg group [[grp.linear.heisenberg-group]]. Which group
-    of order $8$ the group $B_3(\mathbb{F}_2)$ is, is settled in [[grp.linear.false-heisenberg-over-f2-is-q8]].
+    for $n = 3$ this is the centre of the Heisenberg group [[grp.linear.heisenberg-group]]. Which group of order
+    $8$ the group $B_3(\mathbb{F}_2)$ is, is settled in [[grp.linear.false-heisenberg-over-f2-is-q8]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B18.lean
+  declaration: Arche.Lessons.Sol.L4.B18.sol10
+  scope: For n >= 2 and a field with at least three elements the centre of B_n(F) is the scalars; over ZMod 2 the
+    group B_2 is {I, E_12(1)} and equals its centre, the centre of B_3 is {I, E_13(1)}, diagonal entries of B_n
+    are 1 and invertible diagonal matrices are trivial. The multiplication rule for 3 by 3 unitriangular matrices
+    is not stated as a claim.

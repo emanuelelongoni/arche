@@ -1,3 +1,17 @@
+# Inquiries
+
+An inquiry that is written has a folder here, named as its design: `<inquiry>/text.md` holds its chapters. How to write one is in the [guide](../../docs/proposals/inquiries/GUIDE.md).
+
+| File | Holds |
+|---|---|
+| `text.md` | The head (`title`, `question`, `design`, `needs`, `colour`, `form`) and the chapters with their tasks. `needs` is not shown: it is for recommendations. |
+| `pieces.js`, `math.js`, `style.css` | What the reader works with, and what it computes. `draw.js` beside the folders is what all of them draw with; it stands in `web/inquiry/`. |
+| `check.mjs` | Tests by numbers of what the text and the pieces say. Run `node docs/proposals/inquiries/workshop/check.mjs <inquiry>`. |
+| `mathematics.yaml` | The claims of the text that no atom holds, each with its `id`, its `place`, the `claim` and `lean`, `open` or with its certificate, as for a reading. What the text says and the claim change together. |
+| `notes.md` | Sources, the nearest atom for each theorem, what is taken on trust and what is not checked |
+
+The name after `:::try` and the stage after `:::answer` are part of the names under which readers' own texts are kept (`inquiry.<inquiry>/<name>`, `inquiry.<inquiry>/answer0`). So they never change once the text is online, and no task has the name of an assignment of the same inquiry.
+
 # The end of an inquiry
 
 A reading answers a question. An inquiry should leave the reader able to work alone, so it ends with two or three assignments that have no single right answer. `<inquiry>.yaml` here holds them, named as the design of the inquiry in `docs/proposals/levels/designs`, and the page of the inquiry shows them after its readings.

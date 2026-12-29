@@ -1,0 +1,21 @@
+id: phys.force.rocket
+kind: statement
+cluster: phys-force
+status: draft
+title: How fast a rocket gets
+gist: If a rocket on a line throws gas backwards at a constant speed as seen from it, and nothing acts from outside, its
+  velocity grows by this speed times the logarithm of the ratio of its masses.
+body: |-
+  Let $m:[0,T]\to(0,\infty)$ and $v:[0,T]\to\mathbb R$ be differentiable: the mass of a rocket and its velocity on a line. Let $u>0$. The mass changes only by the gas that is thrown out. The gas leaves with the velocity $v-u$ and then flies on freely, and no force acts from outside. So the gas takes momentum away at the rate $(-m')(v-u)$, and since the total momentum is kept, that of the rocket satisfies
+  $$(m\,v)'=m'\,(v-u)\qquad\text{on }[0,T].$$
+  Then
+  $$v(T)-v(0)=u\,\log\frac{m(0)}{m(T)}.$$
+  For a given $u$ and given masses at the beginning and at the end it has no influence how much gas is thrown out in each second.
+source:
+  path: docs/proposals/physics/README.md
+  original: true
+references: []
+requires:
+- atom: phys.observers.energy-momentum
+  capability: read
+  reason: Know the momentum and when it is kept.

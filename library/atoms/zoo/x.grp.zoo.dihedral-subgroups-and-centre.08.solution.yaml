@@ -15,8 +15,8 @@ source:
 solves: x.grp.zoo.dihedral-subgroups-and-centre.08
 techniques:
 - atom: tech.build-normal-subgroups-from-classes
-  citation: '[[tech.build-normal-subgroups-from-classes]]: the proof uses that a normal subgroup containing
-    an element contains its conjugates.'
+  citation: '[[tech.build-normal-subgroups-from-classes]]: the proof uses that a normal subgroup containing an element
+    contains its conjugates.'
 references:
 - grp.permutations.a5-simple
 - grp.permutations.normal-subgroups-of-sn
@@ -24,9 +24,15 @@ references:
 - tech.build-normal-subgroups-from-classes
 annotations:
   technique_note:
-  - '[[tech.build-normal-subgroups-from-classes]]: the proof uses that a normal subgroup containing an
-    element contains its conjugates.'
+  - '[[tech.build-normal-subgroups-from-classes]]: the proof uses that a normal subgroup containing an element contains
+    its conjugates.'
   related_uses:
-  - '[[grp.zoo.dn-normal-subgroups.proof-unions-of-classes]]; the normal subgroups of $S_n$, where a normal
-    subgroup containing a transposition contains all of them ([[grp.permutations.normal-subgroups-of-sn]]);
-    the simplicity of $A_5$ ([[grp.permutations.a5-simple]]).'
+  - '[[grp.zoo.dn-normal-subgroups.proof-unions-of-classes]]; the normal subgroups of $S_n$, where a normal subgroup
+    containing a transposition contains all of them ([[grp.permutations.normal-subgroups-of-sn]]); the simplicity
+    of $A_5$ ([[grp.permutations.a5-simple]]).'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B20.lean
+  declaration: Arche.Lessons.Sol.L8.B20.normal_with_reflection
+  scope: For odd n at least 3, every line C, B, E, A, D, F of the proof is proved, ending in N = D_n; the refutations
+    of G and H are given by the normal subgroup D_n of order not dividing n (all orders divide 2n) and by the subgroup
+    {e, s} of even order.

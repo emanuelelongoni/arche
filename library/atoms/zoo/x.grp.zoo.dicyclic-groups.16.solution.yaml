@@ -23,13 +23,13 @@ source:
 solves: x.grp.zoo.dicyclic-groups.16
 techniques:
 - atom: tech.rewrite-to-a-normal-form
-  citation: '[[tech.rewrite-to-a-normal-form]] for the description of $H_{d,i}$. The organising step,
-    intersecting an arbitrary subgroup with the cyclic subgroup of index $2$ and then looking at one element
-    outside, is the move of [[tech.take-an-outside-element-and-find-its-relations]] applied to a subgroup.'
+  citation: '[[tech.rewrite-to-a-normal-form]] for the description of $H_{d,i}$. The organising step, intersecting
+    an arbitrary subgroup with the cyclic subgroup of index $2$ and then looking at one element outside, is the
+    move of [[tech.take-an-outside-element-and-find-its-relations]] applied to a subgroup.'
 - atom: tech.take-an-outside-element-and-find-its-relations
-  citation: '[[tech.rewrite-to-a-normal-form]] for the description of $H_{d,i}$. The organising step,
-    intersecting an arbitrary subgroup with the cyclic subgroup of index $2$ and then looking at one element
-    outside, is the move of [[tech.take-an-outside-element-and-find-its-relations]] applied to a subgroup.'
+  citation: '[[tech.rewrite-to-a-normal-form]] for the description of $H_{d,i}$. The organising step, intersecting
+    an arbitrary subgroup with the cyclic subgroup of index $2$ and then looking at one element outside, is the
+    move of [[tech.take-an-outside-element-and-find-its-relations]] applied to a subgroup.'
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.pgroups.unique-subgroup-of-order-p
@@ -40,10 +40,17 @@ references:
 - tech.take-an-outside-element-and-find-its-relations
 annotations:
   technique_note:
-  - '[[tech.rewrite-to-a-normal-form]] for the description of $H_{d,i}$. The organising step, intersecting
-    an arbitrary subgroup with the cyclic subgroup of index $2$ and then looking at one element outside,
-    is the move of [[tech.take-an-outside-element-and-find-its-relations]] applied to a subgroup.'
+  - '[[tech.rewrite-to-a-normal-form]] for the description of $H_{d,i}$. The organising step, intersecting an arbitrary
+    subgroup with the cyclic subgroup of index $2$ and then looking at one element outside, is the move of [[tech.take-an-outside-element-and-find-its-relations]]
+    applied to a subgroup.'
   related_uses:
-  - The subgroups of a dihedral group are found by the same two steps, and $D_m$ has $\tau(m) + \sigma(m)$
-    of them ([[grp.zoo.dn]]). Part (b) for $n$ a power of $2$ is the reason the generalised quaternion
-    groups are the exceptions in [[grp.pgroups.unique-subgroup-of-order-p]].
+  - The subgroups of a dihedral group are found by the same two steps, and $D_m$ has $\tau(m) + \sigma(m)$ of them
+    ([[grp.zoo.dn]]). Part (b) for $n$ a power of $2$ is the reason the generalised quaternion groups are the exceptions
+    in [[grp.pgroups.unique-subgroup-of-order-p]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B15.lean
+  declaration: Arche.Lessons.Sol.L8.B15.subgroups_of_dicyclic
+  scope: 'For every n at least 1: the subgroups outside <a> are exactly the distinct H_{d,i}, each dicyclic of order
+    4n/d; there are tau(2n) + sigma(n) subgroups, all cyclic or dicyclic; the normal ones are those in <a>, H_{1,0}
+    and for even n H_{2,0} and H_{2,1}, numbering tau(2n)+1 or tau(2n)+3. The numerical checks for particular groups
+    are not restated.'

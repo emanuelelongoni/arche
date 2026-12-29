@@ -19,11 +19,11 @@ source:
 solves: x.grp.zoo.quaternion-group.13
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: '[[tech.define-on-generators-and-check-relations]]; [[tech.compare-sizes-to-force-equality]]
-    for the last step and for $\langle a, b \rangle = G$.'
+  citation: '[[tech.define-on-generators-and-check-relations]]; [[tech.compare-sizes-to-force-equality]] for the
+    last step and for $\langle a, b \rangle = G$.'
 - atom: tech.define-on-generators-and-check-relations
-  citation: '[[tech.define-on-generators-and-check-relations]]; [[tech.compare-sizes-to-force-equality]]
-    for the last step and for $\langle a, b \rangle = G$.'
+  citation: '[[tech.define-on-generators-and-check-relations]]; [[tech.compare-sizes-to-force-equality]] for the
+    last step and for $\langle a, b \rangle = G$.'
 references:
 - grp.classification.order-8
 - grp.cosets.index-two-normal
@@ -35,9 +35,14 @@ references:
 - tech.define-on-generators-and-check-relations
 annotations:
   technique_note:
-  - '[[tech.define-on-generators-and-check-relations]]; [[tech.compare-sizes-to-force-equality]] for the
-    last step and for $\langle a, b \rangle = G$.'
+  - '[[tech.define-on-generators-and-check-relations]]; [[tech.compare-sizes-to-force-equality]] for the last step
+    and for $\langle a, b \rangle = G$.'
   related_uses:
-  - The same route, picking an element of largest order and an element outside its subgroup and finding
-    their relations, classifies all groups of order $8$ ([[grp.classification.order-8]]) and of order
-    $p^3$ ([[grp.pgroups.order-p-cubed]]).
+  - The same route, picking an element of largest order and an element outside its subgroup and finding their relations,
+    classifies all groups of order $8$ ([[grp.classification.order-8]]) and of order $p^3$ ([[grp.pgroups.order-p-cubed]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B27.lean
+  declaration: Arche.Lessons.Sol.L8.B27.q8_unique_involution
+  scope: Every non-abelian group of order 8 with exactly one element of order 2 (any type) is isomorphic to Mathlib
+    QuaternionGroup 2, which Arche.Lessons.Astra.ZooQuaternionGroup1.Generators identifies with the matrix group
+    Q_8.

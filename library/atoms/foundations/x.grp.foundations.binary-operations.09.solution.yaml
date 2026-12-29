@@ -15,8 +15,8 @@ source:
 solves: x.grp.foundations.binary-operations.09
 techniques:
 - atom: tech.ask-what-the-proof-used
-  citation: '[[tech.ask-what-the-proof-used]]: noticing that the hypothesis of associativity is never
-    used points to the step where it should have been.'
+  citation: '[[tech.ask-what-the-proof-used]]: noticing that the hypothesis of associativity is never used points
+    to the step where it should have been.'
 references:
 - grp.actions.false-monoid-orbit-stabiliser
 - grp.foundations.false-inverses-agree-without-associativity
@@ -24,9 +24,14 @@ references:
 - tech.ask-what-the-proof-used
 annotations:
   technique_note:
-  - '[[tech.ask-what-the-proof-used]]: noticing that the hypothesis of associativity is never used points
-    to the step where it should have been.'
+  - '[[tech.ask-what-the-proof-used]]: noticing that the hypothesis of associativity is never used points to the
+    step where it should have been.'
   related_uses:
-  - The same test, "which hypothesis did the proof use, and does the conclusion fail without it?", is
-    applied to the orbit–stabiliser theorem with inverses dropped ([[grp.actions.false-monoid-orbit-stabiliser]])
-    and in [[grp.foundations.false-inverses-agree-without-associativity]].
+  - The same test, "which hypothesis did the proof use, and does the conclusion fail without it?", is applied to
+    the orbit–stabiliser theorem with inverses dropped ([[grp.actions.false-monoid-orbit-stabiliser]]) and in [[grp.foundations.false-inverses-agree-without-associativity]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B10.lean
+  declaration: Arche.Lessons.Sol.L1.B10.ex09_wrong_step_is_three
+  scope: 'Bracketed products are modelled by free magma words: there is only one word with at most two given factors,
+    step (5) follows from the form in step (3), step (3) fails for a1(a2 a3), and the claim is false for subtraction
+    of integers. The pointer to the correct proof is left out.'

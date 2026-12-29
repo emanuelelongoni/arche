@@ -33,8 +33,8 @@ annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'
   related_uses:
-  - Part (c) is the place where cardinal arithmetic differs from the arithmetic of positive integers;
-    the same failure of cancellation appears in [[grp.products.cancellation]] and in [[grp.foundations.false-not-isomorphic-to-proper-subgroup]].
+  - Part (c) is the place where cardinal arithmetic differs from the arithmetic of positive integers; the same failure
+    of cancellation appears in [[grp.products.cancellation]] and in [[grp.foundations.false-not-isomorphic-to-proper-subgroup]].
 requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
@@ -45,3 +45,8 @@ requires:
 - atom: grp.products.direct-product
   capability: read
   reason: The witness for (c) is Z x Z.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B40.lean
+  declaration: Arche.Lessons.Sol.L1.B40.index03
+  scope: 'All four verdicts: (a), (b) with the subgroups of Z as nZ of index n, the witness Z x Z for (c) with both
+    coset sets and equal cardinals, the finite-index case, and (d) with the tower law.'

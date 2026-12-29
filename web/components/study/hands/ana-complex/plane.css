@@ -1,0 +1,62 @@
+.art :is(.pl-way, .pl-dog, .pl-ray, .pl-thin) {
+  fill: none;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.art .pl-way {
+  stroke: var(--canopy);
+  stroke-width: 2.6;
+}
+.art .pl-dog {
+  stroke: var(--other);
+  stroke-width: 2.4;
+}
+.art .pl-ray {
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.art .pl-thin {
+  stroke: var(--ink-5);
+  stroke-width: 1.4;
+}
+.art .pl-fill {
+  fill: var(--air-2);
+  stroke: none;
+}
+.art .pl-tip {
+  fill: var(--canopy);
+  pointer-events: none;
+}
+.art .pl-post {
+  fill: var(--ink);
+  pointer-events: none;
+}
+.art .pl-ring {
+  fill: var(--field);
+  stroke: var(--other);
+  stroke-width: 3;
+  pointer-events: none;
+}
+.art text.pl-num {
+  font-size: 24px;
+  fill: var(--ink);
+  pointer-events: none;
+}
+/* A ring that hides nothing of what lies under it. */
+.art .pl-open .dot-b {
+  r: 13px;
+  fill: transparent;
+}
+.page .plate dl.pl-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35em 1.2em;
+  margin: 0 0 0.7em;
+}
+.pl-list dt {
+  font-style: italic;
+  color: var(--ink-3);
+}
+.pl-list dd {
+  margin: 0;
+}

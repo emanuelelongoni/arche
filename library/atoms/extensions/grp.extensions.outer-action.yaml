@@ -22,3 +22,13 @@ relations:
   target: grp.homs.inner-automorphisms
   reason: Changing the lift of q by an element m of N changes the automorphism of N by the inner automorphism
     c_m, so only the class modulo Inn(N) is defined.
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The action is defined for an extension.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: The values of the action lie in this group.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Conjugation gives a homomorphism into this group.

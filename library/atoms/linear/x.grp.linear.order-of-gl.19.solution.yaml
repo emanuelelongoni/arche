@@ -27,18 +27,22 @@ references:
 - grp.linear.bruhat-cell-size
 annotations:
   technique_note:
-  - None from the registry. Each subspace is given one normal form, and the normal forms are counted by
-    their shape.
+  - None from the registry. Each subspace is given one normal form, and the normal forms are counted by their shape.
   related_uses:
-  - 'The pieces of this sum, the sets of subspaces with a given pivot set, are the orbits on $k$-dimensional
-    subspaces of the lower triangular group $B_n^-(\mathbb{F}_q)$, not of $B_n(\mathbb{F}_q)$: the pivot
-    set records the dimensions of $W \cap \langle e_j, \dots, e_n \rangle$, and $B_n^-(\mathbb{F}_q)$
-    is the stabiliser of the flag of these subspaces. It is the conjugate of $B_n(\mathbb{F}_q)$ by the
-    permutation matrix that reverses $e_1, \dots, e_n$, so its orbits are the $B_n(\mathbb{F}_q)$-orbits
-    after the coordinates are read in reverse order, and they have the same sizes. For $n = 2$, $k = 1$,
-    $q = 2$ the pieces are $\lbrace \langle e_1 \rangle, \langle e_1 + e_2 \rangle \rbrace$ and $\lbrace
-    \langle e_2 \rangle \rbrace$, while the $B_2(\mathbb{F}_2)$-orbits are $\lbrace \langle e_1 \rangle
-    \rbrace$ and $\lbrace \langle e_2 \rangle, \langle e_1 + e_2 \rangle \rbrace$. This is a case of the
-    Bruhat decomposition [[grp.linear.bruhat]] with the cell sizes of [[grp.linear.bruhat-cell-size]];
-    the symmetry of Exercise 8 is the reflection of a $k \times (n-k)$ box of squares to an $(n-k) \times
-    k$ one.'
+  - 'The pieces of this sum, the sets of subspaces with a given pivot set, are the orbits on $k$-dimensional subspaces
+    of the lower triangular group $B_n^-(\mathbb{F}_q)$, not of $B_n(\mathbb{F}_q)$: the pivot set records the dimensions
+    of $W \cap \langle e_j, \dots, e_n \rangle$, and $B_n^-(\mathbb{F}_q)$ is the stabiliser of the flag of these
+    subspaces. It is the conjugate of $B_n(\mathbb{F}_q)$ by the permutation matrix that reverses $e_1, \dots, e_n$,
+    so its orbits are the $B_n(\mathbb{F}_q)$-orbits after the coordinates are read in reverse order, and they have
+    the same sizes. For $n = 2$, $k = 1$, $q = 2$ the pieces are $\lbrace \langle e_1 \rangle, \langle e_1 + e_2
+    \rangle \rbrace$ and $\lbrace \langle e_2 \rangle \rbrace$, while the $B_2(\mathbb{F}_2)$-orbits are $\lbrace
+    \langle e_1 \rangle \rbrace$ and $\lbrace \langle e_2 \rangle, \langle e_1 + e_2 \rangle \rbrace$. This is a
+    case of the Bruhat decomposition [[grp.linear.bruhat]] with the cell sizes of [[grp.linear.bruhat-cell-size]];
+    the symmetry of Exercise 8 is the reflection of a $k \times (n-k)$ box of squares to an $(n-k) \times k$ one.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B29.lean
+  declaration: Arche.Lessons.Sol.L4.B29.order19
+  scope: 'Proved by the Pascal recursion for the Gaussian polynomial (TauCeti), not by echelon forms: the identity,
+    the count of subspaces over finite fields, the product formula with denominators cleared, coefficients, value
+    at 1, leading term and the case n=4, k=2. Left out: the count of echelon matrices for one pivot set, the bijection
+    between pivot sets and sequences, and the remark on complements and Exercise 12.'

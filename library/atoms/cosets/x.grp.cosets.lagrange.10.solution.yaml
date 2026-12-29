@@ -28,9 +28,9 @@ annotations:
   technique_note:
   - '[[tech.split-cases-by-largest-element-order]].'
   related_uses:
-  - '$S_3$, of order $6$, is not abelian, so $5$ is the largest bound for which the statement holds; the
-    groups of order up to $7$ are listed in [[grp.classification.order-up-to-7]]. The case of order $4$
-    is the case $p = 2$ of [[grp.pgroups.order-p-squared]]: every group of order $p^2$ is abelian.'
+  - '$S_3$, of order $6$, is not abelian, so $5$ is the largest bound for which the statement holds; the groups
+    of order up to $7$ are listed in [[grp.classification.order-up-to-7]]. The case of order $4$ is the case $p
+    = 2$ of [[grp.pgroups.order-p-squared]]: every group of order $p^2$ is abelian.'
 requires:
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
@@ -44,3 +44,7 @@ requires:
 - atom: grp.foundations.exponent-two-abelian
   capability: apply
   reason: A group in which every element squares to e is abelian.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B41.lean
+  declaration: Arche.Lessons.Sol.L1.B41.order_at_most_five
+  scope: Every finite group of order at most 5 is commutative.

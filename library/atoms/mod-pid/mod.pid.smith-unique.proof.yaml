@@ -45,3 +45,10 @@ lean:
   scope: Row multilinearity and transposition give invariance, sorted minor indices give the prefix ideal and cancellation
     or a zero prefix determines each entry ideal. Ordered selections allow repeated indices, whose determinants
     vanish.
+requires:
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: The minors of a product are combinations of minors, because a determinant is linear in each row.
+- atom: ring.ideals.linear
+  capability: read
+  reason: The ideal of the minors consists of their combinations.

@@ -17,3 +17,13 @@ source:
   first: 170
   last: 180
 references: []
+requires:
+- atom: grp.permutations.inversions
+  capability: read
+  reason: It defines the number of inversions of a permutation.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The permutation matrices lie in this group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The rule from permutations to matrices is an injective homomorphism.

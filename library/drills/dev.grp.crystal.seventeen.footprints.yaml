@@ -28,7 +28,10 @@ piles:
     explanation: An isomorphism of the groups is a change of coordinates $x \mapsto Fx + c$. It carries mirrors to mirrors, glides to glides, and centres to centres of the same order. Lengths and right
       angles need not be kept. The groups of the shifts by whole vectors and of the shifts by $(4k, l)$ are isomorphic, and in the second all shortest shifts are parallel.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGrpCrystalSeventeenFootprints2/Survives.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGrpCrystalSeventeenFootprints2.Survives.certificate
+      scope: "An isomorphism preserves the presence of a mirror, a quarter turn and a glide whose axis is no mirror. Translation groups on the doubled square and on the 4 by 1 grid refute the two other implications."
   - id: dev.grp.crystal.seventeen.footprints/parts-of-a-stretched-net
     marks: {purpose: same-kind, capability: apply, about: [grp.crystal.affine], needs: [], world: plane, load: 2,
       belief: Stretching a pattern in one direction keeps its kind.}
@@ -173,7 +176,10 @@ piles:
     answer: [0, 2]
     explanation: The point $\gamma(0, 0)$ must be a centre for quarter turns, too. These are the points with two whole coordinates, and the points for which both coordinates are a whole number and a half. Both sorts occur, the first in p4m and the second in p4g.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGrpCrystalSeventeenFootprints2/Pin.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGrpCrystalSeventeenFootprints2.Pin.certificate
+      scope: "The images are precisely the quarter-turn centres, with both coordinates integral or both half-integral. Every point in the first class occurs in p4m, every point in the second in p4g, and the four options are decided."
   - id: dev.grp.crystal.seventeen.footprints/half-turns-and-a-glide
     marks: {purpose: where-the-pin-goes, capability: apply, about: [grp.crystal.rotations-and-mirrors], needs: [], world: plane, load: 3,
       belief: A pattern with a glide in one direction and turns has no mirror in the other.}
@@ -221,7 +227,10 @@ piles:
     answer: 2
     explanation: Only the kinds p3, p3m1 and p31m have thirds and no other turns, and p3 has no mirrors. In p3m1 a mirror goes through each centre. In p31m only one third of the centres lie on mirrors.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGrpCrystalSeventeenFootprints2/Thirds.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGrpCrystalSeventeenFootprints2.Thirds.certificate
+      scope: "The only groups with centres exclusively of order three are p3, p3m1 and p31m. The mirror clues characterize p31m. In p3m1 all centres lie on mirrors, in p31m one of three translation classes does."
   - id: dev.grp.crystal.seventeen.footprints/no-mirror-at-all
     marks: {purpose: name-the-kind, capability: apply, about: [grp.crystal.seventeen, grp.crystal.folding], needs: [], world: plane, load: 3,
       belief: A pattern without mirrors is never turned over.}
@@ -235,4 +244,7 @@ piles:
     - 2
     explanation: Without mirrors are p1, p2, p3, p4 and p6, in which nothing is turned over, and pg and pgg, which have glides. All other ten kinds have mirrors.
     lean:
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGrpCrystalSeventeenFootprints2/Mirrorless.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGrpCrystalSeventeenFootprints2.Mirrorless.certificate
+      scope: "The seventeen representatives are exhaustive and inequivalent. Exactly p1, p2, p3, p4, p6, pg and pgg lack mirrors. Only pg and pgg among these seven reverse orientation, and both have glides."

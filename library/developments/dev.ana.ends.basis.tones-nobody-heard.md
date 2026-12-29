@@ -146,11 +146,11 @@ This is also useful. All $\lambda_n$ of the rope are positive, so $\frac1{\lambd
 
 $$\lambda_1 > \frac1{0.3240} > 3.08 .$$
 
-And from above? If $f$ is $0$ at both ends and has the shares $c_n$, then
+And from above? If $f$ has a continuous second derivative, is $0$ at both ends and has the shares $c_n$, then
 
 $$\begin{aligned}\int_0^1pf'^2\,dx &= \int_0^1f\,Lf\,dx \\[2pt] &= \sum_n\lambda_nc_n^2 \ge \lambda_1\sum_nc_n^2 = \lambda_1\int_0^1f^2\,dx .\end{aligned}$$
 
-So *every* trial shape gives an upper bound.
+So *every* such trial shape $f \ne 0$ gives an upper bound.
 
 :::pause
 Try $f(x) = x(1 - x)$ with $p = \frac17 + x$.

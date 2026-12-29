@@ -44,7 +44,7 @@ test("a sequence that runs into a hole does not come together any more", async (
   await expect(wall).toContainText("Along the line 0.125, up the wall 4.000.");
   await press(page, wall.getByRole("slider", { name: "The first point" }), "Home", 1);
   await expect(wall).not.toContainText("NaN");
-  await press(page, holes.getByRole("slider", { name: "The step of the sequence" }), "End", 1);
+  await press(page, holes.getByRole("slider", { name: "The step of the sequence" }), "ArrowRight", 24);
   await expect(holes).toContainText("adds its full share at every step, 1 part in 8");
   await holes.getByRole("button", { name: "the root of one half" }).click();
   await expect(holes).toContainText("Each single wall becomes quiet");
@@ -62,4 +62,26 @@ test("every tool of these readings bears its ends", async ({ page }) => {
           for (const d of await plate.locator("svg path").evaluateAll((all) => all.map((p) => p.getAttribute("d") ?? ""))) expect(d).not.toMatch(/NaN|Infinity/);
         }
   }
+});
+
+test("the arm finds its target, and a path is highest where it only touches", async ({ page }) => {
+  await open(page, "/read/dev.ana.contract.inverse-function.arm-on-a-table");
+  const arm = page.locator(".plate").filter({ has: page.getByRole("slider", { name: "The target" }) });
+  await expect(arm).toContainText("The hand is off by");
+  for (let i = 0; i < 30; i++) {
+    if (await arm.getByText("The hand is there.").count()) break;
+    await arm.getByRole("button", { name: /^Correct/ }).first().click();
+  }
+  await expect(arm).toContainText("The hand is there.");
+
+  await open(page, "/read/dev.ana.contract.implicit-function.where-the-line-crosses");
+  const curve = page.locator(".plate").filter({ has: page.getByRole("slider", { name: "The point on the curve" }) });
+  await expect(curve).toContainText("Here one can solve for y, and also for x.");
+  await curve.getByRole("button", { name: "the loop" }).click();
+  await press(page, curve.getByRole("slider", { name: "The point on the curve" }), "ArrowLeft", 10);
+  await expect(curve).toContainText("The ground is level here.");
+
+  await open(page, "/read/dev.ana.contract.lagrange.path-touches-the-line");
+  const map = page.locator(".plate").filter({ has: page.getByRole("slider", { name: "The walker on the path" }) });
+  await expect(map).toContainText("The path crosses your contour line at an angle of");
 });

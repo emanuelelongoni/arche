@@ -1,0 +1,41 @@
+# The mathematics stated here in its own prose that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"Correct, and correct again": the arm'
+  claim: For f(a, b) = (cos a + cos(a+b), sin a + sin(a+b)) the matrix of Df(0, pi/2) has the rows (-1, -1) and (1, 0), with the inverse with rows (0, 1)
+    and (-1, -1). Starting at (0, pi/2), three corrections x -> x + A^-1(y - f(x)) with y = (1.1, 1) give a point with |f(x) - y| < 0.000002.
+  lean:
+    status: open
+    scope: To be written.
+- id: m2
+  place: '"The stretched arm"'
+  claim: det Df(a, b) = sin b. |f(a, b)| = 2 |cos(b/2)|. If 2 - 2 cos(b/2) = 1/250 with 0 < b < pi, then b is between 0.126 and 0.127, more than 7 degrees.
+    If the distance is to shrink from sqrt 2 by 1/250, beginning with b = pi/2, the angle b grows by less than 0.34 and more than 0.31 degrees.
+  lean:
+    status: open
+    scope: To be written.
+- id: m3
+  place: '"The stretched arm": the exact condition'
+  claim: If f has near a an inverse g, f is differentiable at a and g at f(a), then Df(a) is invertible.
+  lean:
+    status: open
+    scope: To be written.
+- id: m4
+  place: The problem "One slope is not enough"
+  claim: f(x) = x + 2 x^2 sin(1/x), f(0) = 0, is differentiable on R with f'(0) = 1 and is injective on no interval (-d, d), d > 0.
+  lean:
+    status: open
+    scope: To be written.
+- id: m5
+  place: The problem "Square roots of matrices"
+  claim: There are open sets W and V of real n x n matrices around the unit matrix such that X -> X^2 maps W bijectively onto V. The matrices with rows
+    (1, t) and (0, -1) have the square 1.
+  lean:
+    status: open
+    scope: To be written.
+- id: m6
+  place: The problem "When nearby is everywhere"
+  claim: 'If u : R^n -> R^n is continuously differentiable with |Du(x)| <= q < 1 for all x, then x -> x + u(x) is a bijection of R^n with a continuously
+    differentiable inverse.'
+  lean:
+    status: open
+    scope: To be written.

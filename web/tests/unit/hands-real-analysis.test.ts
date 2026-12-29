@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { T, digits, near, slopes, wave } from "../../components/study/hands/ana-second-proofs/zigzags.ts";
+import * as climbs from "../../components/study/hands/ana-implicit/climbs.ts";
+import * as joints from "../../components/study/hands/ana-implicit/joints.ts";
+import * as lands from "../../components/study/hands/ana-implicit/lands.ts";
 import { GOALS, climb, member, terms, usual } from "../../components/study/hands/top-most/climbs.ts";
 import { closes, steps } from "../../components/study/hands/top-most/crowd.ts";
 import { answer, balance, fractions, over, sums, way, type Turn } from "../../components/study/hands/top-most/shares.ts";
@@ -100,4 +103,42 @@ test("walls: halving doubles the way up, and only the wall at the hole goes on",
     late.forEach((t) => (Math.abs(t.p / t.q - goal.x) < 1e-9 ? assert.equal(t.jump, 1) : assert.ok(t.jump < 0.001)));
     assert.equal(late.some((t) => t.jump === 1), goal.hole);
   }
+});
+
+test("the arm: slopes, corrections with one matrix, and the stretched arm", () => {
+  const at: joints.P = [0.3, 1.1];
+  const m = joints.slope(at);
+  for (const i of [0, 1]) {
+    const by = joints.hand([at[0] + (i ? 0 : 1e-6), at[1] + (i ? 1e-6 : 0)]);
+    [0, 1].forEach((r) => close((by[r] - joints.hand(at)[r]) / 1e-6, m[r][i], 1e-5));
+  }
+  let x: joints.P = [0, Math.PI / 2];
+  const begin = x;
+  for (let i = 0; i < 40; i++) x = joints.correct(x, begin, [1.1, 1])!;
+  assert.ok(joints.off(x, [1.1, 1]) < 1e-9);
+  assert.equal(joints.correct([0, 0], [0, 0], [1.9, 0]), null);
+  close(joints.bend(0, 1 / 250), 7.25, 0.02);
+});
+
+test("curves: the way runs along the zeros, and the slope is right", () => {
+  for (const land of lands.LANDS)
+    for (let i = 0; i <= 50; i++) {
+      const [x, y] = land.way(land.from + ((land.to - land.from) * i) / 50);
+      close(land.f(x, y), 0, 1e-9);
+      const [p, q] = land.slope(x, y);
+      close((land.f(x + 1e-6, y) - land.f(x - 1e-6, y)) / 2e-6, p, 1e-6);
+      close((land.f(x, y + 1e-6) - land.f(x, y - 1e-6)) / 2e-6, q, 1e-6);
+    }
+  const v = lands.beside(lands.LANDS[0], 0.6, 0.8, 0.01)!;
+  close(v, Math.sqrt(1 - 0.61 ** 2));
+  assert.deepEqual([lands.roots(-4, 3), lands.roots(-4, 4), lands.roots(-4, 5)], [[1, 3], [2], []]);
+});
+
+test("the path is highest where it touches, and a price is the gain for a small step of the fence", () => {
+  const all = Array.from({ length: 4001 }, (_, i) => -2 + i / 1000);
+  const top = all.reduce((a, b) => (climbs.height(b, climbs.path(b)) > climbs.height(a, climbs.path(a)) ? b : a));
+  assert.ok(climbs.angle(top) < 0.2 && Math.abs(climbs.steep(top)) < 2);
+  const [now, wider] = [climbs.meadow([3, 1], 2, 2), climbs.meadow([3, 1], 2.0001, 2)];
+  assert.deepEqual([now.at, now.prices, now.least], [[2, 1], [2, 0], 1]);
+  close((now.least - wider.least) / 0.0001, now.prices[0], 1e-3);
 });

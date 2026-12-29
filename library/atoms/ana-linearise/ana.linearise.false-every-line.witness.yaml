@@ -1,0 +1,31 @@
+id: ana.linearise.false-every-line.witness
+kind: witness
+cluster: ana-linearise
+status: draft
+title: Between two parabolas
+gist: Near the point each line stays out of the region between the two parabolas, but no disc does.
+body: |
+  Let $f(x,y)=(y-x^2)(y-2x^2)$. So $f(0,0)=0$.
+
+  *It rises along every line*
+
+  Along $x=0$ the function is $y^2$, and along $y=0$ it is $2x^4$. Along $y=mx$ with $m\ne0$ it is $x^2(m-x)(m-2x)$, which is positive for $0<|x|<\frac{|m|}2$. So on every line through $(0,0)$ there is a strict local minimum at this point.
+
+  *What fails*
+
+  For $x\ne0$ we have $f\bigl(x,\frac32x^2\bigr)=\frac12x^2\cdot\bigl(-\frac12x^2\bigr)=-\frac14x^4<0$. These points come as near to $(0,0)$ as one likes. The bound $\frac{|m|}2$ shrinks to $0$ when the line turns towards the axis, and no disc serves for all lines.
+source:
+  path: docs/proposals/levels/designs/second-order.yaml
+  original: true
+references: []
+refutes: ana.linearise.false-every-line
+requires:
+- atom: ana.linearise.level-point
+  capability: read
+  reason: There the least value on all directions gives one disc for all of them. Here the form is zero in the direction
+    of the axis.
+parts:
+- id: it-rises-along-every-line
+  title: It rises along every line
+- id: what-fails
+  title: What fails

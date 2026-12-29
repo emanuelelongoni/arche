@@ -1,0 +1,15 @@
+# For somebody who comes back: one question for each part, and what to compare with.
+- part: Correct, and correct again
+  ask: How does one solve $f(x) = y$ if $y$ is near $f(a)$?
+  say: Look at the error $y - f(x)$, multiply it by the inverse of $Df(a)$, and add the result to $x$. Repeat. The same matrix serves each time.
+- part: Why it comes to rest
+  ask: Why does the correction with one fixed matrix come to rest, and why at only one point?
+  say: Its derivative is $A^{-1}(A - Df(x))$, which is $0$ at $a$ and at most $\frac12$ near $a$. So it is a contraction of a closed ball, if $y$ is near
+    enough to $f(a)$.
+- part: Only nearby
+  ask: The derivative can be inverted at each point of the plane. What follows, and what does not?
+  say: Around each point there is an open set on which no value is taken twice. On the whole plane values can be repeated, as by $(e^x\cos y, e^x\sin y)$.
+- part: The stretched arm
+  ask: What happens at a position where the determinant is $0$?
+  say: Some directions cannot be reached by small turns in proportion. The arm needs an angle of about $2\sqrt\varepsilon$ for the distance $\varepsilon$.
+    And there is no differentiable inverse near such a position.

@@ -89,6 +89,13 @@ def holds(claim, claims):
     return claim["state"] == "working" and age(claim) < (STILL if later else STALE)
 
 
+def held_for_review(claim):
+    """Units a live claim keeps from a reviewer. A settled certificate still needs an independent reading."""
+    if claim["kind"] == "certify" and claim["state"] == "done" and claim.get("turn") == CLOSED:
+        return ()
+    return claim["units"]
+
+
 def written(claim, text):
     kept = {k: v for k, v in claim.items() if k not in ("comment", "url")}
     hidden = json.dumps(kept).replace("<", "\\u003c").replace(">", "\\u003e")
@@ -107,9 +114,12 @@ def take(claim):
     claim.update(comment=posted["id"], url=posted["html_url"])
     time.sleep(SETTLE)
     claims = board()
+    units = set(claim["units"])
     for other in claims:
-        if other["comment"] < claim["comment"] and holds(other, claims) and (
-                taken([other])[0] & set(claim["units"]) or other["name"] == claim["name"]):
+        if other["comment"] >= claim["comment"] or not holds(other, claims):
+            continue
+        busy = held_for_review(other) if claim["kind"] == "review" else taken([other])[0]
+        if other["name"] == claim["name"] or not units.isdisjoint(busy):
             astra.gh(f"issues/comments/{claim['comment']}", method="DELETE")
             return False
     return True
@@ -340,9 +350,7 @@ def to_review(library, claims, records, only=None, without=()):
 
     There "pull:<number>" stands for all texts that this open pull request changes.
     """
-    # a proof whose certificate is settled still has to be read
-    busy = {u for c in claims if holds(c, claims) and (c["kind"] == "review" or c.get("turn") != CLOSED)
-            for u in c["units"]} | set(without)
+    busy = {u for c in claims if holds(c, claims) for u in held_for_review(c)} | set(without)
     read, wanted, _ = records
     changed, kept = [], []  # (unit, tree), the most important first
     for _, _, tree, units in library.pulls:

@@ -331,7 +331,43 @@ def test_a_proof_with_a_settled_certificate_is_still_read(desk, github):
     piece = {"name": "COne1", "kind": "certify", "units": ["atom:grp.a.p"], "state": "done", "comment": 1,
              "at": w.now().isoformat()}
     assert w.to_review(library, [{**piece, "turn": w.OPUS}], records, ["atom:grp.a.p"]) is None
-    assert w.to_review(library, [{**piece, "turn": w.CLOSED}], records, ["atom:grp.a.p"])["units"] == ["atom:grp.a.p"]
+    astra.gh(f"issues/{w.BOARD}/comments", {"body": w.written({**piece, "turn": w.CLOSED}, "settled")})
+    review = w.to_review(library, w.board(), records, ["atom:grp.a.p"])
+    assert review["units"] == ["atom:grp.a.p"]
+    assert w.take({**review, "state": "working", "at": w.now().isoformat()})
+    assert [c["name"] for c in w.board()] == ["COne1", review["name"]]
+
+
+@pytest.mark.parametrize("kind, name, accepted", [
+    ("review", "Read1", True),
+    ("review", "COne1", False),
+    ("certify", "CTwo1", False),
+])
+def test_closed_certificate_releases_only_review_work(desk, github, kind, name, accepted):
+    piece = {"name": "COne1", "kind": "certify", "units": ["atom:grp.a.p"], "state": "done",
+             "turn": w.CLOSED, "at": w.now().isoformat()}
+    astra.gh(f"issues/{w.BOARD}/comments", {"body": w.written(piece, "settled")})
+    claim = {"name": name, "kind": kind, "units": ["atom:grp.a", "atom:grp.a.p"],
+             "state": "working", "at": w.now().isoformat()}
+    assert w.take(claim) is accepted
+    expected = ["COne1", name] if accepted else ["COne1"]
+    assert [c["name"] for c in w.board()] == expected
+
+
+@pytest.mark.parametrize("kind, state, turn", [
+    ("certify", "working", None),
+    ("certify", "done", w.OPUS),
+    ("certify", "done", w.ASTRA),
+    ("review", "working", None),
+])
+def test_new_conflict_on_any_unit_still_blocks_a_review(desk, github, kind, state, turn):
+    prior = {"name": "First", "kind": kind, "units": ["atom:grp.b.p"], "at": w.now().isoformat(),
+             "state": state, "turn": turn}
+    astra.gh(f"issues/{w.BOARD}/comments", {"body": w.written(prior, "first")})
+    review = {"name": "Second", "kind": "review", "units": ["atom:grp.a.p", "atom:grp.b.p"],
+              "state": "working", "at": w.now().isoformat()}
+    assert not w.take(review)
+    assert [c["name"] for c in w.board()] == ["First"]
 
 
 def test_the_plan_can_put_a_whole_pull_request_first(desk, github):

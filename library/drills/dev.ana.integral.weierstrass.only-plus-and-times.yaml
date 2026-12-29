@@ -1,0 +1,113 @@
+owner: dev.ana.integral.weierstrass.only-plus-and-times
+piles:
+- name: tosses
+  title: Paid by the share of heads
+  show: 2
+  place: after the average over tosses
+  note: '*First the results, then the chances.* Write down what each possible number of heads pays. The chance $x$ stays a letter, and only at the end do you
+    put in a number for it. At $x = 0$ and $x = 1$ there is no chance left.'
+  items:
+  - id: dev.ana.integral.weierstrass.only-plus-and-times/two-tosses-valley
+    marks: {purpose: average-over-tosses, capability: apply, about: [ana.integral.weierstrass], needs: [], world: polynomials, load: 2,
+      belief: The polynomial from n tosses meets the function at the points k/n.}
+    form: numbers
+    question: A coin shows heads with the chance $x$. It is tossed $n$ times, and $k$ heads pay $f(\frac kn)$, where $f(0) = f(1) = 1$ and $f(\frac12) = 0$. Let $p_n(x)$ be the average payment. What are these values?
+    rows:
+    - $p_1(\frac12)$
+    - $p_2(\frac12)$
+    - $p_2(0)$
+    answer:
+    - '1'
+    - 1/2
+    - '1'
+    explanation: One toss pays $1$ for heads and $1$ for tails. Two tosses pay $1$ for two heads or two tails, together with the chance $\frac12$, and otherwise $0$. So $p_2(\frac12) = \frac12$, although $f(\frac12) = 0$. With the chance $0$
+      for heads there are no heads, and one is paid $f(0) = 1$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.integral.weierstrass.only-plus-and-times/reproduced-exactly
+    marks: {purpose: average-over-tosses, capability: recognise, about: [ana.integral.weierstrass], needs: [], world: polynomials, load: 2,
+      belief: The average over tosses gives back every polynomial.}
+    form: choice
+    many: true
+    question: Let $p_n(x)$ be the average of $f(\frac kn)$, where $k$ is the number of heads in $n$ tosses and $x$ the chance for heads. For which $f$ is $p_n = f$ on $[0, 1]$ for all $n \ge 1$?
+    options:
+    - $f(x) = 3$
+    - $f(x) = 2x - 1$
+    - $f(x) = x^2$
+    - $f(x) = |x - \frac12|$
+    answer:
+    - 0
+    - 1
+    notes:
+    - ''
+    - ''
+    - One toss pays $0$ or $1$, just as for $f(x) = x$. So $p_1(x) = x$.
+    - At $\frac12$ the function is $0$, but one toss always pays $\frac12$.
+    explanation: On average the share of heads is $x$. So a payment that is a multiple of the share plus a constant has the average $f(x)$. For $x^2$ the average is $x^2 + \frac1nx(1 - x)$, which is larger inside the interval.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.integral.weierstrass.only-plus-and-times/spread-of-share
+    marks: {purpose: spread-of-the-share, capability: apply, about: [ana.integral.weierstrass], needs: [], world: coins, load: 1,
+      belief: Twice as many tosses halve the typical distance.}
+    form: numbers
+    question: A coin shows heads with the chance $\frac12$. The share of heads after $n$ tosses has a distance from $\frac12$. What is the average of the *square* of this distance?
+    rows:
+    - for $n = 25$
+    - for $n = 100$
+    answer:
+    - 1/100
+    - 1/400
+    explanation: The average is $\frac{x(1 - x)}n$, here $\frac1{4n}$. Four times as many tosses divide the average of the square by $4$, and so its root by $2$ only, from $\frac1{10}$ to $\frac1{20}$.
+    lean: {status: open, scope: To be written.}
+- name: families
+  title: Is this family rich enough?
+  show: 2
+  place: after the theorem of Stone and Weierstrass
+  note: '*Three questions.* May one add and multiply inside the family? Are the constants there? And is there, for any two different points of the domain, a function that tells them apart? The domain matters
+    as much as the formula.'
+  items:
+  - id: dev.ana.integral.weierstrass.only-plus-and-times/which-families
+    marks: {purpose: tell-points-apart, capability: recognise, about: [top.compact.stone-weierstrass], needs: [], world: functions-on-an-interval, load: 3,
+      belief: All powers of x are needed to reach every continuous function.}
+    form: choice
+    many: true
+    question: Let $q$ run through all real polynomials. For which of these families is every continuous real function on the given interval a uniform limit of functions of the family?
+    options:
+    - $q(x^3)$ on $[-1, 1]$
+    - $q(x - x^2)$ on $[0, 1]$
+    - $q(\cos x)$ on $[0, \pi]$
+    - $x\,q(x)$ on $[0, 1]$
+    answer:
+    - 0
+    - 2
+    notes:
+    - ''
+    - The points $x$ and $1 - x$ have the same value of $x - x^2$. So $0$ and $1$ are never told apart.
+    - ''
+    - All these functions are $0$ at $0$, and so are their limits. The constant $1$ cannot be reached.
+    explanation: Each family is closed under sums and products. In the first and in the third the constants are present, and $x^3$ on $[-1, 1]$ and $\cos x$ on $[0, \pi]$ take no value twice, so all points are told apart. In the second two points are never told apart, and in the last all functions are $0$ at $0$, and so are their limits.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.integral.weierstrass.only-plus-and-times/bounded-degree
+    marks: {purpose: tell-points-apart, capability: recognise, about: [top.compact.stone-weierstrass], needs: [], world: functions-on-an-interval, load: 2,
+      belief: Polynomials of a high fixed degree can come close to everything.}
+    form: choice
+    question: The polynomials of degree at most $100$ contain the constants and tell all points of $[0, 1]$ apart. Not every continuous function is a uniform limit of them. Which condition of the theorem of Stone and Weierstrass do they fail?
+    options:
+    - The interval is not compact.
+    - A sum of two of them need not be one of them.
+    - A product of two of them need not be one of them.
+    - They are not continuous.
+    answer: 2
+    notes:
+    - A closed bounded interval is compact.
+    - The degree of a sum is at most the larger of the two degrees.
+    - ''
+    - Every polynomial is continuous.
+    explanation: The product of $x^{60}$ and $x^{60}$ has the degree $120$. That the limits are again polynomials of degree at most $100$ one can see at $101$ points, whose values determine such a polynomial.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.integral.weierstrass.only-plus-and-times/moments-from-one
+    marks: {purpose: choose-a-close-polynomial, capability: apply, about: [ana.integral.moments], needs: [], world: functions-on-an-interval, load: 2,
+      belief: 'One missing moment leaves room for a function that is not 0.'}
+    form: yesno
+    question: Let $f$ be continuous on $[0, 1]$ with $\int_0^1x^nf(x)\,dx = 0$ for $n = 1, 2, 3, \dots$ Nothing is said about $n = 0$. Must $f$ be $0$?
+    answer: true
+    explanation: Yes. Put $g(x) = x\,f(x)$. Then $\int_0^1x^ng(x)\,dx = 0$ for all $n = 0, 1, 2, \dots$, so $g = 0$. Hence $f(x) = 0$ for all $x > 0$, and at $0$ as well, because $f$ is continuous.
+    lean: {status: open, scope: To be written.}

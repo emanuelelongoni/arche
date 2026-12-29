@@ -1,0 +1,45 @@
+# How the two proofs of Dini's theorem hang together (web/lib/proofmap.ts). A strut from below says that the statement above
+# uses the one below.
+alt: >-
+  Two proofs of Dini's theorem, drawn as two stems. The left one follows the worst weight of each year, and these weights gather at a point.
+  The right one collects the good weights of each year, and finitely many of these open sets cover the interval. Both use that the mistakes
+  are continuous, that they never grow, and that they go to 0 at each point, and each uses the closed bounded interval in its own way.
+caption: 'The same three conditions carry both proofs. The interval comes in twice: on the left bad points must gather, on the right finitely many good sets must be enough.'
+height: {wide: 660, narrow: 760}
+ground: {wide: 510, narrow: 594}
+rooms:
+  goal:
+    text: 'the greatest mistake $M_n$<br>goes to $0$'
+    wide: [50, 50, 44, 84]
+    narrow: [50, 50, 78, 84]
+    tone: goal
+  worst:
+    text: '**The worst weights**<br>at a point $x$ where they<br>gather, all mistakes<br>are at least $\lim M_n$'
+    wide: [23, 216, 38, 140]
+    narrow: [24, 216, 45, 176]
+  good:
+    text: '**The good weights**<br>the open sets $U_n$ grow,<br>so one of them<br>is everything'
+    wide: [77, 216, 38, 140]
+    narrow: [76, 216, 45, 176]
+  gather:
+    text: 'some of the points<br>converge'
+    wide: [20, 400, 30, 88]
+    narrow: [23, 440, 42, 88]
+  cover:
+    text: 'finitely many sets<br>are enough'
+    wide: [80, 400, 30, 88]
+    narrow: [77, 440, 42, 88]
+  ground:
+    text: 'a closed bounded interval, and mistakes that are<br>continuous, never grow, and go to $0$ at each point'
+    wide: [50, 584, 66, 90]
+    narrow: [50, 676, 92, 116]
+    tone: ground
+struts:
+  - [worst, goal, 14, -20]
+  - [good, goal, 14, 20]
+  - [gather, worst, 12, 0]
+  - [cover, good, 12, 0]
+  - [ground, gather, 12, -110]
+  - [ground, cover, 12, 110]
+  - [ground, worst, 12, -40]
+  - [ground, good, 12, 40]

@@ -1,0 +1,53 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening, the pause "Which of the two did the scale of the story break?" and the last answer of "One bound for all slopes"
+  claim: For n >= 1 and real x let t(n, x) = 100 max(0, 1 - |(x - 500) n / 100 - 1|). For each x there is N with t(n, x) = 0 for all n >= N, and t(n, 500 + 100/n)
+    = 100 for every n, which is the greatest value of t(n, .). At x = 510 the values for n = 1, 5, 10 are 10, 50, 100, and t(n, 510) = 0 for all n >= 20. For
+    no L is |t(n, x) - t(n, y)| <= L |x - y| for all n, x and y.
+  lean: {status: open, scope: To be written.}
+- id: m2
+  place: '"Has the cook asked for too much?"'
+  claim: Let a <= b, and let f_1, f_2, ... and f be any functions from [a, b] to the real numbers. Then f_n(x_n) -> f(x) for every sequence x_n in [a, b] that converges
+    to a point x, if and only if f is continuous and the f_n converge to f uniformly.
+  lean: {status: open, scope: To be written.}
+- id: m3
+  place: The pause "Where was it used that the interval is closed?"
+  claim: On (0, 1] let e_n(x) = max(0, 1 - |n x - 1|). If x_n -> x with all x_n and x in (0, 1], then e_n(x_n) = 0 for all large n. But e_n(1/n) = 1 for every n.
+  lean: {status: open, scope: To be written.}
+- id: m4
+  place: '"Climbing to a corner"'
+  claim: Let r_0 = 0 and r_{n+1}(x) = r_n(x) + (x^2 - r_n(x)^2)/2 for -1 <= x <= 1. Then |x| - r_{n+1} = (|x| - r_n)(1 - (|x| + r_n)/2) and 0 <= r_n <= r_{n+1}
+    <= |x| for all n, and r_n converges to |x| uniformly on [-1, 1]. Each r_n is a polynomial, with r_1 = x^2/2 and r_2 = x^2 - x^4/8.
+  lean: {status: open, scope: To be written.}
+- id: m5
+  place: '"No distance for the first promise"'
+  claim: There is no metric d on the set of all continuous functions from [0, 1] to the real numbers such that, for all continuous g_1, g_2, ... and g, d(g_n, g) ->
+    0 if and only if g_n(x) -> g(x) for every x in [0, 1].
+  lean: {status: open, scope: To be written.}
+- id: m6
+  place: The problem "Functions that only climb"
+  claim: Let f_n be nondecreasing functions on [a, b] that converge at each point to a continuous function f. Then they converge uniformly. On [0, 1] the functions x^n
+    are nondecreasing and converge at each point, and the difference from the limit at 2^(-1/n) is 1/2 for every n >= 1.
+  lean: {status: open, scope: To be written.}
+- id: m7
+  place: The problem "One bound for all slopes"
+  claim: Let |f_n(x) - f_n(y)| <= L |x - y| for all n and all x, y in [a, b], and let f_n(x) -> f(x) for each x. Then the convergence is uniform.
+  lean: {status: open, scope: To be written.}
+- id: m8
+  place: The problem "What does a limit at each point keep?"
+  claim: A limit at each point of nondecreasing functions on an interval is nondecreasing, of convex functions is convex, and of functions with values at most 1 has values
+    at most 1. The functions x/n climb strictly and tend to 0. The functions min(n, 1/x) on (0, 1] are bounded and tend to 1/x, which is not. If bounded functions
+    converge uniformly to f, then f is bounded.
+  lean: {status: open, scope: To be written.}
+- id: m9
+  place: The tool "Your own weight wears off"
+  claim: Let c > 0, and let e_n(x) = H_n max(0, 1 - |(x - 500) n / 100 - 1|). For H_n = 100 and x_n = 500 + c/n the value e_n(x_n) is the same for all n, namely c for c
+    <= 100, 200 - c for 100 <= c <= 200, and 0 for c >= 200. For x_n = 500 + c/n^2 it is positive for all large n and tends to 0. For x_n = 500 + c/sqrt(n) it is 0
+    exactly for n >= (200/c)^2. For H_n = 100/sqrt(n) it is at most H_n for every sequence x_n, and so tends to 0.
+  lean: {status: open, scope: To be written.}
+- id: m10
+  place: The tool "Each point has its own waiting time"
+  claim: Let e_n >= 0 be functions on a set such that for each x there is an N with e_n(x) < 1/10 for all n >= N. Let N(x) be the least N >= 1 with e_n(x) < 1/10 for all n >= N. For x(1 - x)^n on [0, 1] we have N(x) <= 4 for all x, and N(x) = 4 for some x.
+    For the tents max(0, 1 - |n x - 1|) on [0, 1], for x^n on [0, 1) and for the functions that are 1 on (0, 1/n] and 0 elsewhere in [0, 1], N(x) is finite for each x
+    and not bounded.
+  lean: {status: open, scope: To be written.}

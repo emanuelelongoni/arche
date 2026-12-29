@@ -1,0 +1,147 @@
+title: Inequalities by heart
+question: Which inequalities are worth knowing by heart?
+answer: >-
+  Three, and with each of them the case of equality. A convex curve lies above its tangents, so the mean of the values is at least the value at the mean. Two lists have the largest sum of products when they are sorted alike, and if only their sizes are known, the product of the sizes is the bound. And a function that begins at 0 is under the control of its slope.
+  Most of the other famous inequalities are one of these for a well-chosen curve, or for lists that have been scaled first. The case of equality tells which one: whoever knows for which numbers there is equality knows which proofs cannot work.
+belongs: >-
+  A reading belongs if it bounds one quantity by another for all numbers, lists or functions of a kind, and asks when the bound is reached. Inequalities that come from lengths and angles have their place under *Perpendicular and nearest*. That several linear inequalities have or have not a common solution is another subject. Bounds for chances belong to probability, and best curves and surfaces to the inquiry on best functions.
+readings:
+  - id: what-convexity-give-for-nothing
+    question: What does convexity give for nothing?
+    role: spine
+    exists: dev.ana.ineq.jensen.same-money-every-month
+    answer: >-
+      Every comparison between means. If the graph of a function lies below its chords, then beads put on the graph have their centre of mass on or above it. So the function at a mean is at most the mean of its values, whatever the points and the weights are. With the exponential function this is the inequality of the arithmetic and the geometric mean, and with powers it puts all the means with an exponent in one order. How large the difference is can be bounded from both sides by the second derivative and the spread of the points, which is their mean squared distance from the mean.
+    opening: >-
+      Two neighbours drink the same coffee. Anna buys one kilogram every month. Ben spends the same money every month and takes home as much as it buys. In March a kilogram costs 10, and in April it costs 20. Anna has paid 30 for two kilograms, so 15 for each. Ben spends 60 each time, and he has nine kilograms for 120. That is only 13.33 for each. Was it luck? No. Whatever the prices do, Ben never pays more for a kilogram than Anna.
+    able:
+      - prove Jensen's inequality by joining beads two at a time, and by one tangent line
+      - see in a question about averages which function is applied before and which after taking the mean
+      - derive the inequality of the arithmetic and the geometric mean from the exponential function, with weights
+      - put the harmonic, geometric, arithmetic and quadratic mean in order, and say when they agree
+      - bound the difference between the two sides by the spread of the numbers
+    needs:
+      derivative-first/what-sign-say: Convex functions, their slopes, and that a function with a second derivative that is never negative is convex.
+    helps:
+      series/what-e: The exponential function and its tangent at 0.
+    atoms: [ana.ineq.jensen, ana.ineq.amgm, ana.ineq.amgm-two, ana.ineq.young, ana.inequalities-two.power-means, ana.inequalities-two.jensen-gap]
+    shows:
+      proofs: [ana.ineq.jensen.proof-by-induction, ana.ineq.amgm.proof-by-the-exponential, ana.ineq.amgm.proof-doubling-and-stepping-back, ana.ineq.amgm.proof-replacing-two-numbers, ana.ineq.young.proof, ana.inequalities-two.power-means.proof, ana.inequalities-two.jensen-gap.proof]
+      compares: [ana.ineq.amgm.comparison]
+    leaves:
+      ana.ineq.power-convex: The case of a power and two points. The page has convex functions in general and does not need it.
+    leads:
+      inequalities-ana/how-product-sums-bounded: The inequality for one product, $xy\le\frac{x^p}p+\frac{y^q}q$, added over two lists of the size 1, bounds a sum of products.
+      inequalities-ana/how-many-inequalities-jensen-s: If one may choose the positions, the weights and the curve, how much more does the one inequality give?
+      second-order/when-local-minimum-global: For a convex function each lowest point nearby is lowest of all. This too comes from comparing a curve with its chords.
+      helly/what-few-points-decide: The centre of mass of beads in the plane is a point of the smallest convex set that holds them.
+    note: >-
+      For $n$ months with the prices $p_i>0$ Anna pays the arithmetic mean and Ben the harmonic one. In terms of the curve $\frac1p$: a unit of money buys on average the mean of the $\frac1{p_i}$, and this is at least 1 divided by the mean price. Say *for each kilogram*; the two do not take home the same amount, so the page must not say that Ben is the cleverer buyer. The other wrong turn is worth a paragraph: 50 per cent up in one year and 40 per cent down in the next is 5 per cent up on average, and one has lost a tenth.
+      The first proof joins two beads into one at their centre of mass, which lies on a chord and so on or above the curve. The second puts the tangent (or any line that touches the graph from below) at the mean. For an inner point $m$ of the interval such a line exists for every convex function, since the slopes of the chords to the left of $m$ are at most those to the right; the atom proves the inequality without it. If the mean is an end of the interval, all points with a positive weight sit there, and nothing is to be shown. The second proof gives the case of equality for a strictly convex function: all points with a positive weight coincide. This is a claim of its own, for no atom states it. Put both proofs on a map.
+      Then the exponential function, positions $\ln a_i$, for positive numbers; a zero among them is treated apart. The atom has three proofs without Jensen's inequality, and they stand beside this one on a map, each with the thing it does best. The means with an exponent are a ladder. Numbers: for 1 and 4 the steps are 1.6, 2, 2.5 and about 2.92. The gap for the prices 10 and 20: the spread is 25, the second derivative of $\frac1p$ lies between 0.00025 and 0.002, so the gap lies between 0.003125 and 0.025, and it is about 0.0083. Close with the inequality of Young for one product, and say what is still missing: a sum. Problems: the box with the largest volume for a given surface; the fair wage of a cyclist who rides there at 10 and back at 30 kilometres an hour. Pictures: beads on the curve $\frac1p$ with their centre of mass; the tangent at the mean; the ladder.
+
+  - id: how-product-sums-bounded
+    question: How is a product of sums bounded?
+    role: spine
+    exists: dev.ana.ineq.rearrangement.wet-receipt
+    answer: >-
+      It depends on what one knows. If the entries of two lists are known and only the pairing is not, then the sum of the products is largest when both lists are sorted alike, and smallest when they are sorted in opposite directions. If only the sizes of the lists are known, measured with exponents $p$ and $q$ for which $\frac1p+\frac1q=1$, then the bound is the product of the sizes. It is reached, by lists of which one is made to fit the other. So the size of a list is the largest sum of products that it has with a list of size 1, and that sizes of sums are at most sums of sizes follows in one line.
+    opening: >-
+      A receipt has been in the rain. One can still read the four prices, 2, 3, 5 and 9, and the four quantities, 1, 2, 4 and 6. Which belongs to which has been washed out, and so has the total. How much can the bill have been at most, and how much at least? There are 24 ways to pair them. One needs only two of them.
+    able:
+      - prove the rearrangement inequality by exchanging partners, with the case of equality
+      - derive Chebyshev's inequality by adding up the pairings
+      - prove the inequalities of Cauchy and Schwarz and of Hölder by scaling both lists to size 1
+      - find for a given list the list of size 1 that makes the sum of products largest
+      - derive the inequality for the size of a sum from this
+      - explain why the two exponents must satisfy $\frac1p+\frac1q=1$ if the bound is to hold for all lists and be reached for each
+    needs:
+      inequalities-ana/what-convexity-give-for-nothing: The bound for one product, and convex functions.
+    helps:
+      nearest/what-does-positivity-add: The inequality of Cauchy and Schwarz as a statement on lengths and shadows.
+      nearness/what-lengths-say: Lengths for lists that are not the usual one.
+    atoms: [ana.inequalities-two.rearrangement, ana.ineq.rearrangement, ana.ineq.chebyshev-sum, ana.ineq.cauchy-schwarz, ana.ineq.holder, ana.ineq.minkowski, ana.ineq.nesbitt]
+    shows:
+      proofs: [ana.ineq.rearrangement.proof-by-exchanges, ana.inequalities-two.rearrangement.proof, ana.ineq.chebyshev-sum.proof-by-cyclic-shifts, ana.ineq.cauchy-schwarz.proof-by-normalising, ana.ineq.holder.proof, ana.ineq.minkowski.proof-by-a-convex-ball, ana.ineq.minkowski.proof-by-holder, ana.ineq.nesbitt.proof-by-cauchy-schwarz]
+      compares: [ana.ineq.cauchy-schwarz.comparison]
+    leaves:
+      ana.inequalities-two.hoelder: The same inequality for integrals. The proof is the same word for word, and measure is not known here.
+      ana.inequalities-two.reverse-hoelder: For exponents below 1 the inequality turns round. This is a remark for those who use such spaces.
+    leads:
+      inequalities-ana/what-derivative-control: A sum of products with the list $1,1,1,\ldots$ bounds a sum, and so a function by its slope.
+      inequalities-ana/how-many-inequalities-jensen-s: Both inequalities for sizes are also Jensen's, with weights that one of the lists supplies.
+      nearest/what-does-positivity-add: For $p=q=2$ the size comes from a product, and then equality means that two vectors lie on one line.
+      nearness/what-lengths-say: The lists of size at most 1 form a convex body, and each exponent has its own.
+    note: >-
+      The bill lies between 43 and 82, and the mean over all 24 pairings is $\frac{19\cdot13}4=61.75$. So a pairing in the same order gives at least the product of the sums divided by $n$, which is the inequality of Chebyshev; the four shifts of one list show it without all 24. With the prices in increasing order, a pairing that is strictly better than each one with two neighbours exchanged is best, since then the partners increase as well. With *not worse* this fails if prices are equal. Equality in the atom's form: there is no pair with $a_i<a_j$ whose partners stand the wrong way round.
+      Then the receipt is worse: only the sum of the squares of each list can be read. Prove the bound by scaling, with $xy\le\frac12(x^2+y^2)$, and give equality with its sign: for the squares it means proportional, and for the sum itself that one list is a multiple of the other by a number that is at least 0. A list of zeros cannot be scaled and is treated apart. Finish the exponent 2, with the best partner, before other exponents appear. For other exponents use Young's inequality. Why $\frac1p+\frac1q=1$: for two lists of $n$ ones the claim is $n\le n^{1/p+1/q}$, which fails for large $n$ if the sum is below 1; if it is above 1, the claim holds, but a list with at least two entries that are not 0 has no partner that reaches it. The bound is reached for $b_i=a_i^{p-1}$ divided by its size, for a list $a\ne0$ of numbers at least 0. This gives $\|a\|_p=\max\sum a_ib_i$ over the lists with $\|b\|_q=1$, and with it the inequality of Minkowski in one line. Both facts are claims, for the atoms do not contain them. Put the proofs of Minkowski's inequality on a map.
+      Problems: Nesbitt's inequality from two orders, with a picture of shares; currents that divide themselves among resistors so that the heat $\sum r_ii_i^2$ is least for a given total: $i_i$ is proportional to $\frac1{r_i}$; a bound for $\sum\frac{a_i^2}{b_i}$. Pictures: the receipt as a staircase of rectangles; the curves of size 1 for several exponents with the best partner where a line touches.
+
+  - id: what-derivative-control
+    question: What does a derivative control?
+    role: tangent
+    exists: dev.ana.inequalities-two.hardy-series.one-day-of-rain
+    answer: >-
+      The function itself, as soon as one knows where it begins. If $F(0)=0$ and the squares of the slope have a finite integral, then $F(x)^2$ is at most $x$ times this integral, and moreover the average slopes $\frac{F(x)}x$ have squares with a finite integral. It is at most four times as large. The four cannot be improved, and only the function 0 reaches it. For lists the same holds with the averages of the first terms: they may have an infinite sum when the list itself has a finite one, but their squares do not behave so badly.
+    opening: >-
+      On the first day of the month one litre of rain falls on each square metre, and then it stays dry. The gardener writes down every evening the average for a day since the first: 1, a half, a third, a quarter. The rain is over, and the averages add up beyond every bound. The gardener squares them, and now the sum stays below 1.65. Can a careful choice of the rain make the sum of the squares of the averages a hundred times as large as the sum of the squares of the rain?
+    able:
+      - bound a function by the integral of the square of its slope and the way from a zero
+      - prove Hardy's inequality for lists with a sum in which neighbours cancel
+      - show with a slowly fading list that the constant four cannot be improved
+      - prove the inequality for integrals by parts, and say why only the function 0 gives equality
+      - use the zeros at both ends to halve a bound
+    needs:
+      inequalities-ana/how-product-sums-bounded: The inequality of Cauchy and Schwarz for sums. For integrals it is proved in the same way.
+      riemann-integral/why-area-slope-inverse-each: A function is the integral of its slope, and integration by parts.
+      series/which-tests-decide: The sum of the $\frac1n$ is infinite, and that of the $\frac1{n^2}$ is finite.
+    helps:
+      series/what-e: The number $e$ as a limit, for the last inequality.
+    atoms: [ana.inequalities-two.hardy-series, ana.inequalities-two.hardy, ana.inequalities-two.opial, ana.inequalities-two.carleman]
+    shows:
+      proofs: [ana.inequalities-two.hardy-series.proof, ana.inequalities-two.opial.proof, ana.inequalities-two.carleman.proof]
+      examples: [ana.inequalities-two.eg-hardy]
+      refutes: [ana.inequalities-two.false-equality]
+    leaves:
+      ana.inequalities-two.hilbert: Its sum has two indices, and its best constant needs an integral that is calculated elsewhere.
+      ana.ineq.bernoulli: Used in many proofs, and told there.
+    leads:
+      fourier-series/why-is-the-circle-best: A periodic function with the mean value 0 is controlled by its slope too. The best constant there belongs to the pure waves, and it gives the circle its largest area.
+      inequalities-ana/what-convexity-give-for-nothing: Means with exponents near 0 are nearly geometric means. So Hardy's inequality for large exponents turns into one for geometric means, with the constant $e$.
+    note: >-
+      Work with $p=2$ throughout, and name the general exponent in one sentence. Let $\alpha_n=\frac{a_1+\cdots+a_n}n$. From $a_n=n\alpha_n-(n-1)\alpha_{n-1}$ and $2\alpha_n\alpha_{n-1}\le\alpha_n^2+\alpha_{n-1}^2$ one gets $\alpha_n^2-2\alpha_na_n\le(n-1)\alpha_{n-1}^2-n\alpha_n^2$. The sum on the right collapses. The page begins with the wrong turn: for each day $\alpha_n^2\le\frac1n\sum_{k\le n} a_k^2$, and adding this up gives a factor $\sum\frac1n$ that grows without end. It misses by very little, and so the proof must lose less.
+      The rain that fades like $\frac1{\sqrt n}$ up to the day $N$ gives a quotient that tends to 4 very slowly: for 8 days with rain about 2.37, for 1000 days about 3.19. The best quotient with rain on at most 8 days is about 2.45, and the tail of dry days belongs to the sum. Say *about*. For integrals and a continuous slope $f$ with $F(0)=0$: $\int_\varepsilon^R\frac{F^2}{x^2}\,dx=\frac{F(\varepsilon)^2}\varepsilon-\frac{F(R)^2}R+2\int_\varepsilon^R\frac{F}xf\,dx$, and the first term tends to 0. This is a proof of its own, and a claim. Zeros at both ends: start from the nearer one, and the constant is halved, in Opial's inequality from $\frac h2$ to $\frac h4$.
+      At the end the geometric means. Put $a_k^{1/p}$ in the place of $a_k$: the sum of the means with the exponent $\frac1p$ is at most $(\frac p{p-1})^p\sum a_n$, the geometric mean is at most each of these means, and the constants fall to $e$. So Carleman's inequality without the strict sign comes from Hardy's. This needs the inequality for all exponents, as the atom has it. Let $p$ grow for the first $N$ terms only, and let $N$ grow afterwards. Pictures: eight days of rain with the averages; the slope and the average slope of a climb.
+
+  - id: how-many-inequalities-jensen-s
+    question: How many inequalities are Jensen's in disguise?
+    role: bridge
+    exists: dev.ana.ineq.jensen.one-face-many-masks
+    joins: [entropy]
+    answer: >-
+      Many of those that carry other names. One takes off the disguise with three questions: at which points, with which weights, on which curve? The logarithm gives that no stated chances earn more than the true ones, and that the greatest uncertainty belongs to equal chances. A square gives the inequality of Cauchy and Schwarz, and a power gives Hölder's. The case of equality tells whether to look at all: for one strictly convex curve all points with weight must coincide. If an inequality is an equation in other cases, one use of Jensen's inequality for such a curve, with positive weights at these points, cannot be its proof.
+      There is an exact answer to a related question. For two lists of the same length the first has at most as large a sum as the second for every convex curve if and only if it arises from the second, up to the order, by taking from a larger entry and giving to a smaller one, again and again, each time at most the difference of the two.
+    opening: >-
+      Three questions that have nothing to do with each other. Which polygon with seven corners on a given circle has the largest area? Which seven positive numbers with the sum 21 have the largest product? A weather service is paid by the logarithm of the chance that it had stated for what then happens; should it say what it believes? In each case the answer is the dullest one possible: equal sides, equal numbers, and yes.
+    able:
+      - look for points, weights and a curve that turn a given inequality into Jensen's
+      - prove that honest chances earn most on average under the logarithm, and that uncertainty is largest for equal chances
+      - derive the inequalities of Cauchy and Schwarz and of Hölder from one convex curve
+      - use the case of equality to exclude a proof
+      - decide with partial sums whether one list lies below another for all convex curves
+    needs:
+      inequalities-ana/what-convexity-give-for-nothing: Jensen's inequality with weights, and the case of equality.
+      inequalities-ana/how-product-sums-bounded: The inequalities of Cauchy and Schwarz and of Hölder. They are proved a second time.
+    helps:
+      entropy/how-uncertainty-measured: Uncertainty as an average surprise. The page defines the sum that it needs.
+    atoms: [ana.ineq.jensen, prob.codes.divergence, prob.finite.entropy, ana.ineq.cauchy-schwarz, ana.ineq.holder, ana.ineq.schur, lin.inequalities.majorisation]
+    shows:
+      proofs: [prob.codes.divergence.proof, prob.finite.entropy.proof, ana.ineq.schur.proof, lin.inequalities.majorisation.proof]
+    leads:
+      entropy/what-does-wrong-belief-cost: What the weather service loses by stating wrong chances is itself a measure of how wrong they are.
+      second-order/when-local-minimum-global: The dullest answer is the best one because a convex function has no second lowest place.
+      entropy/how-uncertainty-measured: Taking from the larger and giving to the smaller never lowers the uncertainty, if one gives at most the difference of the two.
+    note: >-
+      The polygon: with angles $\theta_i$ at the centre and the sum $2\pi$ the area is $\frac12\sum\sin\theta_i$ for radius 1. The sine is concave only up to $\pi$. If one angle is larger than $\pi$, the centre lies outside. For $n\ge4$ the tangent of the sine at $\frac{2\pi}n$ rises or is level, and it is above the sine up to $2\pi$. For $n=3$ such a triangle has at most the area 1, and the equilateral one has $\frac{3\sqrt3}4$. So the claim holds for all polygons with corners on the circle; it is a claim of its own.
+      Weather: with the true chances $p_i$ and the stated ones $q_i$, positive where $p_i$ is, the mean of $\ln\frac{q_i}{p_i}$ over the $i$ with $p_i>0$ is at most $\ln\sum q_i\le0$. Points $\frac{q_i}{p_i}$, weights $p_i$. Cauchy and Schwarz: weights $\frac{b_i^2}B$ and points $\frac{a_i}{b_i}$ for $b_i\ne0$, with the square. Hölder: weights $\frac{b_i^q}B$ and points $a_ib_i^{1-q}$ with the power $p$, for the $i$ with $b_i>0$. Let the reader find the masks before they are shown. Then the test by equality: Schur's inequality is an equation for $1,1,1$ and also for $1,1,0$. So it is not Jensen's inequality for a strictly convex curve with positive weights at these three numbers. State this carefully; it excludes one kind of proof, not all.
+      The exact answer is the theorem on majorisation. One transfer is Jensen's inequality used twice. Say what the partial sums of the sorted lists are on a small case before the theorem. Show a small case with bars, and prove that transfers are enough in words, with the link. Problem: the square roots from the sides of a triangle, where $a+b-c$ and the other two arise less evenly spread than $a,b,c$. Pictures: the same beads as on the first page with other labels; the three partial sums as a curve that lies below another.

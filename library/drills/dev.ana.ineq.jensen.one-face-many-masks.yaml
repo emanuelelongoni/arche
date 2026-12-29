@@ -1,0 +1,121 @@
+owner: dev.ana.ineq.jensen.one-face-many-masks
+piles:
+- name: masks
+  title: Where are the beads?
+  show: 2
+  place: after the reader's three masks
+  note: '*Begin with equality.* Which numbers must agree, if both sides are equal? Put the beads there. The weights then follow from what has to come out as the average. Check at
+    the end that they are at least 0 and add up to 1.'
+  items:
+  - id: dev.ana.ineq.jensen.one-face-many-masks/beads-for-shares
+    marks: {purpose: find-the-points, capability: recognise, about: [ana.ineq.jensen], needs: [], world: lists, load: 3,
+      belief: The points of Jensen's inequality are always the numbers that are given.}
+    form: choice
+    question: For real $a_i$ and $b_i > 0$ we have $\sum_i\frac{a_i^2}{b_i} \ge \frac{(\sum a_i)^2}{\sum b_i}$. This is Jensen's inequality for $x^2$. Where are the beads, and which weights do they have, if $B = \sum b_i$?
+    options:
+    - at $a_i$, with the weights $\frac{b_i}B$
+    - at $\frac{a_i}{b_i}$, with the weights $\frac{b_i}B$
+    - at $\frac{a_i}{b_i}$, with equal weights
+    - at $\frac{a_i^2}{b_i}$, with the weights $\frac{b_i}B$
+    answer: 1
+    notes:
+    - Then the average would be $\frac1B\sum a_ib_i$, and this sum does not occur.
+    - ''
+    - The average of the $\frac{a_i}{b_i}$ with equal weights is in general not a multiple of $\sum a_i$.
+    - The square already belongs to the curve, not to the place of the bead.
+    explanation: The average of the beads is $\frac1B\sum a_i$, and the average of the squares is $\frac1B\sum b_i\frac{a_i^2}{b_i^2} = \frac1B\sum\frac{a_i^2}{b_i}$. Multiply Jensen's inequality by $B$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.ineq.jensen.one-face-many-masks/false-forecast
+    marks: {purpose: loss-of-a-false-forecast, capability: recognise, about: [prob.codes.divergence], needs: [], world: forecasts, load: 2,
+      belief: Stating more than one believes for the likeliest weather pays, since it comes most often.}
+    form: choice
+    question: Two kinds of weather have the chances $\frac12$ and $\frac12$, and the service knows this. It gets $\ln q$, if it had stated the chance $q$ for what comes. It states $\frac14$ and $\frac34$. How much less does it get on average than for the truth?
+    options:
+    - Nothing, since the two errors cancel.
+    - $\frac12\ln\frac43$
+    - $\ln2$
+    - It even gets more.
+    answer: 1
+    notes:
+    - The logarithm punishes the small number more than it rewards the large one.
+    - ''
+    - This is the whole amount that it loses with the truth, compared with $0$.
+    - Nothing pays better than the truth.
+    explanation: The difference is $\frac12\ln\frac{1/2}{1/4} + \frac12\ln\frac{1/2}{3/4} = \frac12\ln\bigl(2\cdot\frac23\bigr) = \frac12\ln\frac43$, about $0.14$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.ineq.jensen.one-face-many-masks/which-is-not
+    marks: {purpose: exclude-by-equality, capability: recognise, about: [ana.ineq.schur], needs: [], world: inequalities, load: 3,
+      belief: Every inequality with equality for equal numbers is Jensen's for them.}
+    form: choice
+    question: Each of these inequalities holds for all $x, y \ge 0$. Which one cannot be Jensen's inequality for a strictly convex function with beads at $x$ and $y$ and positive weights?
+    options:
+    - $\bigl(\frac{x + y}2\bigr)^2 \le \frac{x^2 + y^2}2$
+    - $\bigl(\frac{x + 2y}3\bigr)^4 \le \frac{x^4 + 2y^4}3$
+    - $xy\,(x - y)^2 \ge 0$
+    answer: 2
+    notes:
+    - This is Jensen's inequality for $x^2$ with equal weights.
+    - This is Jensen's inequality for $x^4$ with the weights $\frac13$ and $\frac23$.
+    - ''
+    explanation: In the last inequality there is equality also for $x = 0$ and $y = 1$. For a strictly convex function and positive weights there would be equality only for $x = y$.
+    lean: {status: open, scope: To be written.}
+- name: spread
+  title: Which list is spread less?
+  show: 2
+  place: after the reader's own transfers
+  note: '*Sort, and add up from the largest.* Compare the sums for one number, for two, and so on. All must point the same way, and the last ones must be equal. One sum that
+    points the other way is enough to say no.'
+  items:
+  - id: dev.ana.ineq.jensen.one-face-many-masks/below-six-four-two
+    marks: {purpose: decide-by-partial-sums, capability: apply, about: [lin.inequalities.majorisation], needs: [], world: coins, load: 2,
+      belief: It is enough to compare the largest numbers.}
+    form: choice
+    many: true
+    question: From $6, 4, 2$ one may take from a larger number and give to a smaller one, each time at most the difference. Which lists can one reach, in some order?
+    options:
+    - $4, 4, 4$
+    - $5, 5, 2$
+    - $6, 3, 3$
+    - $5, 6, 1$
+    answer:
+    - 0
+    - 1
+    - 2
+    notes:
+    - ''
+    - ''
+    - ''
+    - The two largest have $11$ together, and in the first list only $10$. The poorest one has lost something.
+    explanation: The sums from the largest on are $6, 10, 12$. For the first three lists they are $4, 8, 12$ and $5, 10, 12$ and $6, 9, 12$, and none of these numbers is larger.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.ineq.jensen.one-face-many-masks/same-squares
+    marks: {purpose: one-curve-is-not-enough, capability: recognise, about: [lin.inequalities.majorisation], needs: [], world: lists, load: 3,
+      belief: A smaller sum of squares means that a list is spread less for every convex function.}
+    form: choice
+    question: Two lists $x$ and $y$ of $n$ real numbers have the same sum, and the squares of $x$ have a smaller sum than those of $y$. What follows?
+    options:
+    - One gets from $y$ to $x$ by transfers.
+    - $\sum f(x_i) \le \sum f(y_i)$ for every convex $f$.
+    - One does not get from $x$ to $y$ by transfers.
+    - The largest number of $x$ is smaller than that of $y$.
+    answer: 2
+    notes:
+    - Take $5, 5, 2$ for $x$ and $6.1, 3, 2.9$ for $y$. The squares have the sums $54$ and $54.62$. But the two largest of $x$ have $10$ together, and those of $y$ only $9.1$.
+    - This would mean that one gets from $y$ to $x$ by transfers.
+    - ''
+    - Take $4, 0, 0, 0$ for $x$ and $3, 3, -2, 0$ for $y$. The sums are both $4$, the squares have the sums $16$ and $22$, and the largest number of $x$ is larger.
+    explanation: A transfer never makes the sum of the squares larger. For $y$ it is larger than for $x$, so no transfers lead from $x$ to $y$. The other direction may be closed as well.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.ineq.jensen.one-face-many-masks/how-many-transfers
+    marks: {purpose: find-transfers, capability: apply, about: [lin.inequalities.majorisation], needs: [], world: coins, load: 2,
+      belief: Every step moves one coin only.}
+    form: numbers
+    question: Five people have $9, 4, 3, 3, 1$ coins, and in the end each is to have $4$. In one transfer any number of coins may go from a richer one to a poorer one, at most their difference. How many
+    rows:
+    - transfers are needed at least
+    - coins does the first one give away in total, if there are no more transfers than needed
+    answer:
+    - '3'
+    - '5'
+    explanation: Three people have too little, and in each transfer only one of them can get something. Three are also enough. The first one gives $3$, $1$ and $1$ coins, and these are never more than the difference.
+    lean: {status: open, scope: To be written.}

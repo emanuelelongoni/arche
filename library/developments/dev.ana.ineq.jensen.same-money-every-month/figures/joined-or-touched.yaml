@@ -1,0 +1,37 @@
+# How the two proofs of Jensen's inequality hang together (web/lib/proofmap.ts). A strut from below says that the statement above
+# uses the one below.
+alt: >-
+  Two proofs of Jensen's inequality, drawn as two stems. The left one joins the beads two at a time, and each time uses a chord. The right one uses one line
+  that touches the graph over the mean. Both stand on the definition: a chord is nowhere below the graph.
+caption: 'The left proof uses a chord each time that two beads are joined. The right one uses chords only to find the line, and then takes a single average.'
+height: {wide: 620, narrow: 720}
+ground: {wide: 490, narrow: 570}
+rooms:
+  goal:
+    text: 'the centre of mass of the beads<br>is not below the curve'
+    wide: [50, 50, 54, 84]
+    narrow: [50, 50, 86, 84]
+    tone: goal
+  joined:
+    text: '**Join the beads**<br>two become one, on<br>a chord, again<br>and again'
+    wide: [23, 214, 38, 130]
+    narrow: [24, 214, 45, 146]
+  touched:
+    text: '**Touch the curve**<br>one line over the mean,<br>and all beads are<br>on it or above'
+    wide: [77, 214, 38, 130]
+    narrow: [76, 214, 45, 146]
+  slopes:
+    text: 'slopes to the left of $m$<br>are at most those<br>to the right'
+    wide: [80, 392, 36, 108]
+    narrow: [76, 430, 45, 116]
+  ground:
+    text: '$f$ is convex: a chord is<br>nowhere below the graph'
+    wide: [50, 566, 48, 90]
+    narrow: [50, 652, 80, 96]
+    tone: ground
+struts:
+  - [joined, goal, 14, -20]
+  - [touched, goal, 14, 20]
+  - [slopes, touched, 12, 0]
+  - [ground, joined, 14, -60]
+  - [ground, slopes, 12, 60]

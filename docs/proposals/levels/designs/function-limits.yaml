@@ -1,0 +1,110 @@
+title: Limits of functions
+question: What survives when functions converge, and what is lost?
+answer: >-
+  If a sequence of functions converges at each point separately, almost nothing survives. Continuous functions may have a limit that jumps, and the errors may stay large for ever, each time at another point. If one bound holds for the errors at all points, and the bounds tend to 0, then the limit of continuous functions is continuous, and one may look at the functions along points that move.
+  On a closed bounded interval the two demands, a continuous limit and one bound for all points, are together the same as the demand that the limit can be read off along every sequence of points that converges. This makes the continuous functions into a space in which nothing is missing. In this space the polynomials come close to every function, and so does every other family that can be added and multiplied, contains the constants and tells the points apart.
+belongs: >-
+  A reading belongs if its objects are sequences or families of functions on a closed bounded interval, or on a compact space, and if closeness means that the greatest gap is small. Whether an integral, a derivative or an infinite sum may be exchanged with a limit is asked under *Two limits, one after the other*. Which families of functions have convergent subsequences, and which topology a set of maps should have, is asked under *Spaces of maps*. Approximation by waves belongs to *Pure waves*.
+readings:
+  - id: why-uniform-convergence-right-notion
+    question: Why is uniform convergence the right notion?
+    role: spine
+    exists: dev.ana.contract.sup-norm.right-for-every-weight
+    answer: >-
+      Because a function is used at points that are themselves only known approximately. Suppose one wants the values $f_n(x_n)$ to tend to $f(x)$ whenever the points $x_n$ tend to $x$. On a closed bounded interval this holds if and only if the limit $f$ is continuous and one bound serves for all points at once. The functions $f_n$ need not be continuous for this.
+      The greatest gap between two continuous functions is a distance, and for this distance nothing is missing. For convergence at each point separately there is no distance at all. In one case the weaker promise is enough. If the errors are continuous, never grow, and tend to 0 at each point of a closed bounded interval, then they tend to 0 uniformly.
+    opening: >-
+      A kitchen scale receives an update every year. Its makers promise that each weight up to one kilogram will be shown exactly from some year on, and they keep the promise. A cook has a brass weight, and its brass wears off. In the year $n$ it weighs $500+\frac{100}n$ grams, and so it tends to 500 grams. Every single year the scale shows 100 grams too much. Nobody has broken a promise. What should the makers have promised?
+    able:
+      - find for a sequence of functions the points that move and spoil the limit, or prove that there are none
+      - prove that on a closed bounded interval the limit can be read off along all convergent sequences of points if and only if the limit is continuous and the convergence is uniform
+      - decide whether convergence at each point is already uniform, by looking at a compact domain, continuous errors and errors that never grow, and say what goes wrong without each of them
+      - prove Dini's theorem with a worst point and with a covering
+      - show that no distance describes convergence at each point
+    needs:
+      exchange/which-limit-first: Convergence at each point, and convergence with one bound for all points. The page repeats both in a sentence.
+      continuity/what-closed-interval-give: A sequence in a closed bounded interval has a subsequence that converges there, finitely many out of a covering by open sets are enough, and a continuous function has a largest value.
+    helps:
+      nearness/what-is-complete: Spaces in which nothing is missing. The page needs only the sentence for functions.
+    atoms: [ana.contract.sup-norm, ana.exchange.along-sequences, top.compact.dini]
+    shows:
+      terms: [ana.exchange.uniform]
+      proofs: [ana.contract.sup-norm.proof, ana.exchange.along-sequences.proof, top.compact.dini.proof]
+      refutes: [ana.exchange.false-pointwise, ana.exchange.false-continuous-limit]
+    leaves:
+      ana.integral.uniform-limit: That integrals converge with uniformly convergent functions is told under *May one differentiate a limit?*, where it is used. The present page mentions it as one more thing that survives.
+    leads:
+      function-limits/can-polynomials-imitate-every-function: The polynomials that climb to $|x|$ need only plus and times. With this one corner every curve on a closed interval can be reached.
+      function-spaces/what-mean-for-family-maps: Reading off a limit along points that move is a demand that can be made for maps between any two spaces. It leads to the topology in which evaluation is continuous.
+      compact/how-local-facts-become-finite: Each weight has its own year. That one year serves for all of them is the same step as from many small margins to one margin.
+      statistics/what-many-observations-tell: The staircase of the observations only climbs, and so does the curve that it tends to. If the curve is continuous, finitely many posts hold all the points between them.
+      baire/how-broken-can-a-limit-be: A limit of continuous functions at each point may jump. It cannot jump everywhere, and this needs another idea.
+    note: >-
+      In the year $n$ the error of the scale is a tent of the height 100 grams over the interval from 500 to $500+\frac{200}n$ grams, with its top at $500+\frac{100}n$. So each fixed weight is exact from some year on, and 500 grams is exact always. The scale shows sensible things: the shown weight is a continuous function of the true one. Let the reader propose the promise before it is stated.
+      The first theorem has to be proved in full. One direction is in [[ana.exchange.along-sequences]], the other in no atom. Prove it on a closed bounded interval and say afterwards what was used. Let $K$ be a compact metric space, $f_n$ and $f$ any real functions on $K$. The claim is that $f_n(x_n)\to f(x)$ for all convergent sequences $x_n\to x$ if and only if $f$ is continuous and $f_n\to f$ uniformly. From left to right: constant sequences give convergence at each point. For the continuity of $f$ let $y_k\to x$, and choose indices $n_1<n_2<\cdots$ with $|f_{n_k}(y_k)-f(y_k)|<\frac1k$. Put $y_k$ at the place $n_k$ of a sequence and $x$ at all other places. If the convergence is not uniform, there are $\varepsilon>0$ and points $z_k$ with $|f_{n_k}(z_k)-f(z_k)|\ge\varepsilon$; a subsequence of the $z_k$ converges to a point $z$, and the values of $f$ and of $f_{n_k}$ there both tend to $f(z)$. On $(0,1]$ the tents that run towards 0 satisfy the left side and are not uniform.
+      Convergence at each point comes from no distance on the set of the continuous functions on $[0,1]$. Let $g_{k,n}$ have in each of the $2^k$ equal pieces of $[0,1]$ a tent of height 1 on the first $\frac1n$ of the piece, and be 0 elsewhere. For fixed $k$ and $n\to\infty$ it tends to 0 at each point. If there were a distance, one could choose $n_k$ with $g_{k,n_k}$ closer than $\frac1k$ to the function 0, so these functions would tend to 0 at each point. But in each piece the part where the function is at least $\frac12$ is a closed interval, and it contains whole pieces of later levels. So one finds nested intervals and a point at which infinitely many of the functions are at least $\frac12$. This is a claim of its own. It stands at the end of the page, so that it does not interrupt the way from the scale to Dini's theorem.
+      Dini's theorem is told as a promise that no update makes any weight worse. Give two proofs. In the year $n$ take the weight $x_n$ with the greatest error; some of these gather at $x$; for fixed $m$ the error in the year $m$ at $x$ is at least the limit of the greatest errors, and this holds for all $m$. The other proof is the covering in the atom. Then drop one condition at a time: the tents grow again at some weights; $x^n$ on $[0,1)$ lacks an end; the function that is 1 on $(0,\frac1n]$ and 0 elsewhere is not continuous. In contrast $x(1-x)^n$ keeps all of them.
+      The last example leads on. Let $r_0=0$ and $r_{n+1}=r_n+\frac12(x^2-r_n^2)$ on $[-1,1]$. From $|x|-r_{n+1}=(|x|-r_n)(1-\frac{|x|+r_n}2)$ one sees $0\le r_n\le|x|$. So the polynomials never fall, and their limit is a number $r\ge0$ with $r^2=x^2$. The function $|x|$ is continuous, so the convergence is uniform, and one need not know how fast it is. Problems: nondecreasing functions with a continuous limit on a closed interval converge uniformly; so do functions with one common bound for their slopes; a limit at each point of convex functions is convex. Pictures: the tents that run; the combs; the climbing polynomials.
+
+  - id: can-polynomials-imitate-every-function
+    question: Can polynomials imitate every function?
+    role: spine
+    exists: dev.ana.integral.weierstrass.only-plus-and-times
+    answer: >-
+      On a closed bounded interval, yes. For every continuous function and every tolerance there is a polynomial that stays within this tolerance everywhere. To demand that the polynomial meets the function at more and more points in equal steps does not lead there, since between the points it may swing out further and further. It helps to demand less. The average of the function over the results of $n$ tosses of a coin that shows heads with the chance $x$ is a polynomial in $x$, and it comes close.
+      What was used of the polynomials is little. One can add and multiply them, the constants are among them, and they tell any two points apart. On a compact space every family of continuous real functions with these three properties comes close to every continuous real function.
+    opening: >-
+      A machine knows only plus and times, and it can store a few numbers. Draw any curve over the interval from 0 to 1, without lifting the pen. Can the machine imitate your curve so well that the eye sees no difference? At first one lets the machine pass through more and more points of the curve. For a harmless bell-shaped hill it goes wrong: with thirty points in equal steps it hits all of them, and near the ends it swings out more than three hundred times as high as the hill.
+    able:
+      - calculate the polynomial that belongs to $n$ tosses for a simple function, and say how far it is from the function
+      - prove Weierstrass's theorem with the average over coin tosses
+      - prove it again from the one corner $|x|$ and say what each proof gives
+      - decide with the points that a family tells apart whether it can come close to every continuous function
+      - show that a continuous function on a closed bounded interval is determined by its moments
+    needs:
+      function-limits/why-uniform-convergence-right-notion: The greatest gap between two functions, and the polynomials that climb to $|x|$.
+      continuity/what-closed-interval-give: A continuous function on a closed bounded interval has one tolerance for all points.
+    helps:
+      averages-settle/what-variance-promise: The spread of the share of heads. The page calculates the one number that it needs.
+      riemann-integral/why-area-slope-inverse-each: Integrals, for the moments.
+    atoms: [ana.integral.weierstrass, top.compact.stone-weierstrass, ana.integral.moments, ana.approx.runge]
+    shows:
+      proofs: [ana.integral.weierstrass.proof-by-coin-tosses, ana.integral.weierstrass.proof-by-absolute-values, top.compact.stone-weierstrass.proof, ana.integral.moments.proof]
+      refutes: [ana.approx.false-interpolation]
+      compares: [ana.integral.weierstrass.comparison]
+    leads:
+      function-limits/how-close-can-degree-come: There is a polynomial within every tolerance. How small a degree is enough?
+      fourier-series/why-coefficients-determine-function: The moments of a function are its shares of the powers. No continuous function except 0 hides from all powers, and none except 0 hides from all waves.
+      baire/what-exists-because-most-things: If polynomials come close to everything, then so do polynomials with a small and very steep zigzag added. So most continuous functions have a slope nowhere.
+      averages-settle/what-variance-promise: The polynomial is close because the share of heads is rarely far from the chance. The same estimate gives the law of large numbers.
+    note: >-
+      Runge's function is $\frac1{1+25x^2}$ on $[-1,1]$. The largest gap for 10, 14, 20 and 30 points in equal steps is about 0.30, 1.07, 8.6 and 330. Say that it is not the fault of this one choice of points. For every rule that fixes the points in advance some continuous function goes wrong ([[ana.approx.false-interpolation]]), and this may be told with a link. Do not claim that passing through points always fails.
+      Coin tosses: $p_n(x)=\sum_kf(\frac kn)\binom nkx^k(1-x)^{n-k}$. The proof needs only that the mean square of the distance between the share of heads and $x$ is $\frac{x(1-x)}n\le\frac1{4n}$. Examples: a straight line is reproduced exactly; $x^2$ becomes $x^2+\frac{x(1-x)}n$. For $|x-\frac12|$ and even $n$ the error at $\frac12$ is $\binom n{n/2}2^{-n-1}$, so $\frac14$ for $n=2$, $\frac3{16}$ for $n=4$ and about 0.04 for $n=100$. The reader should see that the method is safe and slow.
+      Second proof: a polygon is a straight line and a sum of multiples of $|x-c|$, and $|x|$ was reached on the page before. Put both proofs on a map. Then ask what was used. Give the proof of Stone's generalisation with two points, maximum and minimum, in full, first for a closed bounded interval, and then say that only the finite coverings were used. Three tests. The polynomials in $x^2$ come close to every continuous function on $[0,1]$. On $[-1,1]$ they do not, since they cannot tell $x$ from $-x$. For complex functions on the circle the polynomials in $z$ tell the points apart and never come close to $\overline z$, so there one needs the conjugates too.
+      A warning at the end: on the whole line a uniform limit of polynomials is a polynomial. If two polynomials differ by a bounded function, they differ by a constant. This is a problem for the reader, and it shows where the closed interval was used. Pictures: the reader's own curve with both imitations; the weights of the tosses as a hill that becomes narrow over $x$; the corners of a polygon.
+
+  - id: how-close-can-degree-come
+    question: How close can a polynomial of a given degree come?
+    role: tangent
+    exists: dev.ana.approx.equioscillation.room-for-one-line
+    answer: >-
+      Among the polynomials of degree at most $n$ there is exactly one that is closest to a given continuous function on a closed interval. One recognises it by its errors. Unless the function is itself such a polynomial, the greatest error is reached at least $n+2$ times, with signs that alternate. The smoother the function is, the faster the best errors fall as $n$ grows. A bound for its slopes gives a rate of the order of $\frac1n$.
+    opening: >-
+      A pocket calculator should show the square roots of the numbers from 0 to 1, and there is room for one straight line. Which line has the smallest greatest error? The chord from corner to corner lies below the curve everywhere, and at worst by $\frac14$. Push it up by $\frac18$. Now the error is $\frac18$ at both ends, and it is $\frac18$ in the other direction above $\frac14$. Can another line do better?
+    able:
+      - recognise a best approximation by its alternating errors, and find the best straight line for a convex or concave function
+      - prove by counting zeros that a polynomial with enough alternating errors cannot be improved
+      - prove that the best polynomial is unique
+      - say what a bound for the slopes gives for the error of the best polynomial of degree $n$
+    needs:
+      function-limits/can-polynomials-imitate-every-function: Polynomials come close to every continuous function on a closed interval, so the best errors tend to 0.
+    helps:
+      nearest/which-solution-best-when-none: Another meaning of best, with squares in the place of the greatest error.
+    atoms: [ana.approx.equioscillation, ana.approx.jackson, ana.approx.chebyshev]
+    shows:
+      proofs: [ana.approx.equioscillation.proof, ana.approx.jackson.proof, ana.approx.chebyshev.proof]
+    leads:
+      nearest/which-solution-best-when-none: With squares the best solution comes from a system of linear equations. With the greatest error it is found by pushing down the largest errors, again and again.
+      fourier-series/what-smoothness-coefficients: For smooth functions the best errors fall fast, and so do the shares of the waves.
+    note: >-
+      For $\sqrt x$ on $[0,1]$ the best line is $x+\frac18$. The gap $\sqrt x-x$ is largest at $x=\frac14$, where it is $\frac14$. There are three alternating errors, as $n+2=3$ demands. Prove in full that enough alternating errors make a polynomial best, and that the best one is unique. The other half and Jackson's theorem are the hard steps.

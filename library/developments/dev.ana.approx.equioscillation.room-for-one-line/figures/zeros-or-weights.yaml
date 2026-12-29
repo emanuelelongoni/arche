@@ -1,0 +1,43 @@
+# Two ways to see that no polynomial of degree at most n is better (web/lib/proofmap.ts). A strut from below says that the statement above
+# uses the one below.
+alt: >-
+  Two proofs that no polynomial of degree at most n is better than one whose greatest error E is reached with alternating signs at n + 2 points, drawn as two stems. The left one counts the zeros of a difference.
+  The right one adds the values at the points with positive weights and alternating signs. Both rest on n + 2 points and on the zeros that a polynomial can have.
+caption: 'On the left one supposes a better polynomial and gets too many zeros. On the right one calculates a bound from the values of $f$ alone, and the errors of $p$, alternately $E$ and $-E$ for its greatest error $E$, show that $p$ reaches it.'
+height: {wide: 660, narrow: 780}
+ground: {wide: 530, narrow: 630}
+rooms:
+  goal:
+    text: 'no polynomial of degree at<br>most $n$ has a smaller error'
+    wide: [50, 50, 52, 84]
+    narrow: [50, 50, 84, 84]
+    tone: goal
+  zeros:
+    text: '**Count zeros**<br>a better one would differ<br>by a polynomial with<br>$n + 1$ zeros'
+    wide: [23, 206, 40, 130]
+    narrow: [25, 206, 47, 146]
+  weights:
+    text: '**Weigh the values**<br>one number bounds<br>the errors of all'
+    wide: [77, 206, 38, 120]
+    narrow: [76, 206, 45, 130]
+  signs:
+    text: 'the errors of $p$ are<br>$E, -E, E, \dots$'
+    wide: [20, 400, 32, 88]
+    narrow: [24, 440, 42, 92]
+  unseen:
+    text: 'the weighted sum of<br>the $\pm q(t_k)$ is $0$'
+    wide: [80, 400, 36, 92]
+    narrow: [76, 440, 44, 98]
+  ground:
+    text: '$n + 2$ points, and at most<br>$n$ zeros for degree $n$'
+    wide: [50, 606, 50, 90]
+    narrow: [50, 710, 80, 96]
+    tone: ground
+struts:
+  - [zeros, goal, 14, -20]
+  - [weights, goal, 14, 20]
+  - [signs, zeros, 12, 0]
+  - [signs, weights, 12, 0]
+  - [unseen, weights, 12, 0]
+  - [ground, zeros, 14, -40]
+  - [ground, unseen, 14, 40]

@@ -1,0 +1,18 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Swapping two partners
+  ask: Two lists of real numbers are to be paired so that the sum of the products is as large as possible. Why should both stand in the same order?
+  say: 'If $a < a''$ stand with $b > b''$, a swap changes the sum by $(a'' - a)(b - b'')$, which is positive. So a largest sum has no such pair. Swaps that bring the largest numbers together lead to the same order after finitely many
+    steps, and the sum never goes down.'
+- part: The bill on average
+  ask: For two lists of $n$ real numbers in the same order, how does the sum of the products compare with the product of the two sums?
+  say: 'It is at least the product of the sums divided by $n$. For this is the average of the sums over all pairings, since each number of the one list meets each number of the other equally often, and the same order gives the largest sum.'
+- part: Only two numbers are left
+  ask: How does one prove $\sum a_ib_i \le \|a\|\,\|b\|$ from $xy \le \frac12x^2 + \frac12y^2$, and when is there equality?
+  say: 'If one list has only zeros, both sides are $0$. Otherwise divide each list by its size. Now both have the size $1$, and adding up the small inequality gives at most $1$. For lists that are not only zeros there is equality exactly if one is a positive multiple of the
+    other.'
+- part: Other ways to measure
+  ask: Which list $b$ with $\|b\|_q = 1$ makes $\sum a_ib_i$ largest, for $p, q > 1$ with $\frac1p + \frac1q = 1$ and numbers $a_i \ge 0$ that are not all $0$?
+  say: 'The numbers $b_i = a_i^{p - 1}$, divided by $\|a\|_p^{p - 1}$. Then the sum is exactly $\|a\|_p$, and by Hölder''s inequality it cannot be larger. So a size is a largest sum of products.'
+- part: The size of a sum
+  ask: How does the inequality $\|a + b\|_p \le \|a\|_p + \|b\|_p$ follow in one line, for $p > 1$ and numbers at least $0$?
+  say: 'If $a + b$ is not only zeros, take its best partner $c$ of size $1$. Then $\|a + b\|_p$ is the sum of the products of $a + b$ with $c$, and this splits into two sums. Each is at most the size of its list, by Hölder''s inequality.'

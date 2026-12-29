@@ -1,0 +1,22 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: One evening at a time
+  ask: For the averages $\alpha_n$ of a list each bound $\alpha_n^2 \le \frac1n\sum_{k \le n}a_k^2$ is the best possible. Why does adding them up give no bound for all $n$ together?
+  say: 'The factors $\frac1n$ have an infinite sum. Each bound is reached only if the first $n$ numbers are equal, and for a list whose squares have a finite sum this cannot be so for all $n$, unless all numbers are $0$. So something is lost
+    nearly everywhere.'
+- part: Two evenings together
+  ask: What is the idea of the proof that the squares of the averages $\alpha_n$ have a sum of at most $4\sum a_n^2$?
+  say: 'Write $a_n = n\alpha_n - (n - 1)\alpha_{n - 1}$. Then $\alpha_n^2 - 2\alpha_na_n$ is at most $(n - 1)\alpha_{n - 1}^2 - n\alpha_n^2$, and in the sum neighbours cancel. This leaves $\sum\alpha_n^2 \le 2\sum\alpha_na_n$, and
+    the inequality of Cauchy and Schwarz is used only once, at the end.'
+- part: How near to four?
+  ask: How does one see that no constant below $4$ is enough in $\sum\alpha_n^2 \le 4\sum a_n^2$?
+  say: 'Take $a_n = \frac1{\sqrt n}$ up to a day $N$, and $0$ afterwards. The averages are nearly $\frac2{\sqrt n}$, so their squares are nearly four times as large. The quotient is at least $4 - \frac{24}{H_N}$ with
+    $H_N = 1 + \frac12 + \cdots + \frac1N$, and this comes as close to $4$ as one likes.'
+- part: Slopes instead of days
+  ask: A function $F$ has a continuous slope $f$ on $[0, \infty)$ and $F(0) = 0$, and $\int_0^\infty f^2$ is finite. What follows for $F(x)$ and for the average slope $\frac{F(x)}x$?
+  say: '$F(x)^2$ is at most $x\int_0^xf^2$, so $F$ grows at most like $\sqrt x$. And $\int_0^\infty\bigl(\frac Fx\bigr)^2dx$ is at most $4\int_0^\infty f^2\,dx$. The proof uses the slope of $-\frac{F^2}x$, which is $\frac{F^2}{x^2} - \frac{2Ff}x$.'
+- part: Held at both ends
+  ask: Why does a second zero, at the other end of the interval, halve the constant in $\int_0^h|Ff| \le \frac h2\int_0^hf^2$?
+  say: 'Up to a point $a$ the factor is $\frac a2$, half the length of the way from the zero. With a zero at each end one starts from the nearer one, so each half of the interval has the factor $\frac h4$.'
+- part: Multiplying instead of adding
+  ask: How does Hardy's inequality bound the sum of the geometric means of the first $n$ numbers of a list $a_1, a_2, \dots \ge 0$ with a finite sum?
+  say: 'Use it with a large exponent $p$ for the numbers $a_k^{1/p}$. On the left stand means of the $a_k$ with the exponent $\frac1p$, and they are at least the geometric means. The constant $\bigl(\frac p{p - 1}\bigr)^p$ goes to $e$.'

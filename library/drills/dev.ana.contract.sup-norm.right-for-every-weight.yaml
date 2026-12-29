@@ -1,0 +1,162 @@
+owner: dev.ana.contract.sup-norm.right-for-every-weight
+piles:
+- name: moving
+  title: Follow the mistake
+  show: 2
+  place: after the scale with the reader's own weight
+  note: '*Move with it.* At a fixed point the mistakes here become as small as one likes. Ask where the mistake of the step $n$
+    is largest, and what happens to somebody who stands just there in every step.'
+  items:
+  - id: dev.ana.contract.sup-norm.right-for-every-weight/along-one-over-n
+    marks: {purpose: follow-the-moving-point, capability: apply, about: [ana.exchange.along-sequences], needs: [], world: functions-on-an-interval,
+      load: 2, belief: 'If the functions tend to 0 at each point, they tend to 0 along every sequence.'}
+    form: numbers
+    question: All these functions tend to $0$ at each point of $[0, 1]$ as $n \to \infty$. What is the limit of $f_n(\frac1n)$?
+    rows:
+    - $f_n(x) = \dfrac{2nx}{1 + n^2x^2}$
+    - $f_n(x) = \dfrac x n$
+    - $f_n(x) = \dfrac{6\,n^2x}{1 + n^3x^2 + n^2x}$
+    answer:
+    - '1'
+    - '0'
+    - '3'
+    explanation: Put $x = \frac1n$. The first value is $\frac{2}{1 + 1} = 1$ in every step. The second is $\frac1{n^2}$. The third is $\frac{6n}{1 + n + n} =
+      \frac{6n}{2n + 1}$, which tends to $3$. So the first and the third do not tend to $0$ uniformly, although for each fixed $x$ the values become as small as one likes.
+      The second do, since $\frac xn \le \frac1n$ everywhere.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.contract.sup-norm.right-for-every-weight/which-serve-the-cook
+    marks: {purpose: follow-the-moving-point, capability: recognise, about: [ana.exchange.along-sequences], needs: [], world: functions-on-an-interval,
+      load: 2, belief: Functions that jump cannot be approached well along moving points.}
+    form: choice
+    many: true
+    question: On $[0, 1]$ each of these sequences converges to a function $f$ at each point. For which of them does $f_n(x_n) \to f(x)$ hold whenever $x_n \to x$ in $[0, 1]$?
+    options:
+    - $f_n(x) = x^n$
+    - $f_n(x) = \sqrt{x + \frac1n}$
+    - $f_n(x) = \frac1n$ if $x$ is rational, and $0$ if not
+    - $f_n(x) = 1$ if $0 < x < \frac1n$, and $0$ elsewhere
+    answer:
+    - 1
+    - 2
+    notes:
+    - Its limit is $1$ at $1$, and $0$ below. Try points that go to $1$ slowly, such as $x_n = 1 - \frac1{\sqrt n}$. There the values tend to $0$.
+    - ''
+    - ''
+    - Stand at $\frac1{2n}$ in the step $n$. The value there is always $1$, and $\frac1{2n} \to 0$.
+    explanation: 'On a closed bounded interval this holds if and only if the limit is continuous and the convergence is uniform. For $\sqrt{x + \frac1n}$ the limit is $\sqrt x$, and the difference is
+      at most $\frac1{\sqrt n}$. The third function is nowhere continuous, but it is never larger than $\frac1n$, so it tends to $0$ uniformly. The limit of $x^n$ jumps. In the last case the limit $0$ is continuous, and the greatest difference is $1$ in every step.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.contract.sup-norm.right-for-every-weight/keep-pace
+    marks: {purpose: follow-the-moving-point, capability: apply, about: [ana.exchange.along-sequences], needs: [], world: functions-on-an-interval,
+      load: 2, belief: Any sequence that tends to the critical point shows the mistake.}
+    form: choice
+    question: Let $f_n(x) = n\,x$ for $0 \le x \le \frac1n$, let $f_n(x) = 2 - n\,x$ for $\frac1n \le x \le \frac2n$, and let $f_n(x) = 0$ for $x \ge \frac2n$. For which of these sequences does $f_n(x_n)$ not tend to $0$?
+    options:
+    - $x_n = \frac1{n^2}$
+    - $x_n = \frac3{2n}$
+    - $x_n = \frac1{\sqrt n}$
+    - $x_n = \frac2n$
+    answer: 1
+    notes:
+    - This one is too fast. Here $f_n(x_n) = \frac1n$.
+    - ''
+    - This one is too slow. As soon as $\sqrt n \ge 2$, it lies outside the tent.
+    - It has the right pace and stands exactly at the foot of the tent, where the value is $0$.
+    explanation: Everything depends on $n\,x_n$. For $x_n = \frac3{2n}$ it is $\frac32$, and the value is $2 - \frac32 = \frac12$ in every step.
+    lean: {status: open, scope: To be written.}
+- name: gap
+  title: One number for two functions
+  show: 1
+  place: after the greatest gap
+  note: '*Where are they farthest apart?* The distance between two functions is a greatest value. It may be reached at an end of the interval or
+    inside, and the sign of the difference does not matter.'
+  items:
+  - id: dev.ana.contract.sup-norm.right-for-every-weight/greatest-gap
+    marks: {purpose: calculate-the-greatest-gap, capability: apply, about: [ana.contract.sup-norm], needs: [], world: functions-on-an-interval, load: 2,
+      belief: The distance of two functions is the gap at the ends of the interval.}
+    form: numbers
+    question: How far apart are the two functions on $[0, 1]$, if the distance is the greatest value of $|f(x) - g(x)|$?
+    rows:
+    - $x$ and $x^2$
+    - $x^2$ and $x + 1$
+    - $4x^3$ and $3x$
+    answer:
+    - 1/4
+    - 5/4
+    - '1'
+    explanation: The difference $x - x^2$ is largest at $\frac12$, with the value $\frac14$. The difference $x + 1 - x^2$ is larger by $1$ everywhere, so $\frac54$. For $4x^3 - 3x$ the slope $12x^2 - 3$ is $0$ at $x = \frac12$, where
+      the value is $-1$, and at the ends the values are $0$ and $1$. So the greatest size is $1$, and it is reached twice.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.contract.sup-norm.right-for-every-weight/in-the-band
+    marks: {purpose: calculate-the-greatest-gap, capability: recognise, about: [ana.contract.sup-norm], needs: [], world: functions-on-an-interval, load: 1,
+      belief: Two functions are close if they differ much only on a very short interval.}
+    form: yesno
+    question: Let $f$ and $g$ be continuous on $[0, 1]$. They are equal outside of an interval of length one millionth. Must their distance, the greatest value of $|f(x) - g(x)|$, be less than $\frac1{10}$?
+    answer: false
+    explanation: No. On a very short interval the gap can still be a peak of the height $1000$. This distance looks at the height of the gap alone. A distance that adds up the gap, as an integral does, would find these two functions close. A triangle of this height over one millionth has the area $0.0005$. (With a peak that is a million times as high, they would be far apart in that sense too.)
+    lean: {status: open, scope: To be written.}
+- name: promises
+  title: Which condition fails?
+  show: 2
+  place: after the waiting times
+  note: '*Four conditions, one at a time.* The mistakes go to $0$ at each point. The interval is closed and bounded. Each mistake is continuous. No mistake ever
+    grows. Check them in some fixed order.'
+  items:
+  - id: dev.ana.contract.sup-norm.right-for-every-weight/dini-which-missing
+    marks: {purpose: check-the-conditions-of-dini, capability: recognise, about: [top.compact.dini], needs: [], world: functions-on-an-interval, load: 2,
+      belief: Dini's theorem holds for any continuous functions that tend to 0 at each point.}
+    form: choice
+    question: Let $e_n(x) = n\,x\,(1 - x)^n$ on $[0, 1]$. At each point $e_n(x) \to 0$, and yet $e_n(\frac1n)$ does not tend to $0$. Which condition of Dini's theorem fails?
+    options:
+    - The interval is not closed and bounded.
+    - The functions are not continuous.
+    - At some points the values grow in some steps.
+    - None. The convergence is uniform.
+    answer: 2
+    notes:
+    - The interval $[0, 1]$ has both its ends.
+    - Each $e_n$ is a polynomial.
+    - ''
+    - It is not, since $e_n(\frac1n) = (1 - \frac1n)^n$ tends to $\frac1e$, about $0.37$.
+    explanation: At $x = \frac1{10}$ the first values are $0.09$, then $0.162$. So the values grow at first. The factor $n$ makes them grow, and near $0$ they grow for a long time.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.contract.sup-norm.right-for-every-weight/dini-applies
+    marks: {purpose: check-the-conditions-of-dini, capability: recognise, about: [top.compact.dini], needs: [], world: functions-on-an-interval, load: 2,
+      belief: A formula with a limit 0 at each point is enough for Dini's theorem.}
+    form: choice
+    many: true
+    question: In which cases do the $e_n$ satisfy all conditions of Dini's theorem on the given interval, so that they tend to $0$ uniformly?
+    options:
+    - $e_n(x) = \dfrac{x}{1 + n x}$ on $[0, 5]$
+    - $e_n(x) = \dfrac x n$ on $[0, \infty)$
+    - $e_n(x) = \dfrac1{1 + n x}$ on $(0, 1]$
+    - $e_n(x) = (\cos x)^{2n}$ on $[1, 2]$
+    answer:
+    - 0
+    - 3
+    notes:
+    - ''
+    - The interval is not bounded. At $x = n$ the value is $1$.
+    - The left end is missing. At $x = \frac1n$ the value is $\frac12$.
+    - ''
+    explanation: In the first case the values are continuous and never grow, and they tend to $0$ at each point, at $0$ as well. In the last case $\cos^2x < 1$ on $[1, 2]$, so the powers fall to $0$. On $[0, 2]$ this would be different, since at $0$ the value is $1$ for ever.
+    lean: {status: open, scope: To be written.}
+  - id: dev.ana.contract.sup-norm.right-for-every-weight/fault-each-has-its-n
+    marks: {purpose: check-the-conditions-of-dini, capability: explain, about: [top.compact.dini], needs: [], world: functions-on-an-interval, load: 2,
+      belief: Infinitely many numbers N have a largest one.}
+    form: fault
+    question: Let $e_n \ge 0$ be functions on $[0, 1]$ with $e_n(x) \to 0$ for each $x$. Somebody proves that they tend to $0$ uniformly. Which is the first line that does not follow?
+    options:
+    - Let $\varepsilon > 0$. For each $x$ there is a number $N_x$ with $e_n(x) < \varepsilon$ for all $n \ge N_x$.
+    - Let $N$ be the largest of all the numbers $N_x$.
+    - Then $e_n(x) < \varepsilon$ for all $n \ge N$ and all $x$.
+    - So the $e_n$ tend to $0$ uniformly.
+    answer: 1
+    notes:
+    - This is what it means that $e_n(x) \to 0$ at the single point $x$.
+    - ''
+    - If there were such an $N$, this would be right.
+    - This follows from the line before.
+    explanation: There are infinitely many points $x$, and infinitely many numbers need not have a largest one. For the tents over the intervals from $0$ to $\frac2n$ and $\varepsilon = \frac12$ the numbers $N_x$ have no bound. For at $x = \frac1n$ the value in step $n$ is $1$, so $N_x > n$ there. For continuous errors that never grow, a covering replaces
+      the infinitely many points by finitely many.
+    lean: {status: open, scope: To be written.}

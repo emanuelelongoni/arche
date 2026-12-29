@@ -1,0 +1,44 @@
+# How three proofs of Minkowski's inequality hang together (web/lib/proofmap.ts). A strut from below says that the statement above
+# uses the one below.
+alt: >-
+  Three proofs of Minkowski's inequality, drawn as three stems. The first shows that the lists of size at most 1 form a convex body. The second takes one factor
+  out of the power. The third uses the best partner of the sum. The second and the third stand on Hölder's inequality, and this one stands on Young's.
+  All rests on convex curves.
+caption: 'The left stem needs only the curve $t^p$. The other two go through Hölder''s inequality. The last one uses it once for each list, with the same partner.'
+height: {wide: 680, narrow: 800}
+ground: {wide: 550, narrow: 650}
+rooms:
+  goal:
+    text: '$\lVert a + b\rVert_p \le \lVert a\rVert_p + \lVert b\rVert_p$'
+    wide: [50, 46, 44, 70]
+    narrow: [50, 46, 74, 70]
+    tone: goal
+  ball:
+    text: '**No dents**<br>a mean of two<br>lists of size 1<br>has size<br>at most 1'
+    wide: [15, 216, 27, 146]
+    narrow: [17, 216, 31, 160]
+  factor:
+    text: '**One factor out**<br>$s^p = as^{p - 1} + bs^{p - 1}$<br>for $s = a + b$'
+    wide: [50, 216, 33, 124]
+    narrow: [50, 216, 32, 160]
+  partner:
+    text: '**One partner**<br>the best one for<br>$a + b$ serves<br>both lists'
+    wide: [85, 216, 27, 136]
+    narrow: [83, 216, 31, 160]
+  holder:
+    text: '$\sum a_ib_i \le \lVert a\rVert_p\,\lVert b\rVert_q$'
+    wide: [66, 400, 40, 76]
+    narrow: [66, 440, 60, 80]
+  ground:
+    text: 'the curves $t^p$ and $e^u$<br>are convex'
+    wide: [50, 622, 48, 86]
+    narrow: [50, 732, 76, 92]
+    tone: ground
+struts:
+  - [ball, goal, 13, -40]
+  - [factor, goal, 13, 0]
+  - [partner, goal, 13, 40]
+  - [holder, factor, 12, -40]
+  - [holder, partner, 12, 40]
+  - [ground, ball, 13, -60]
+  - [ground, holder, 13, 40]

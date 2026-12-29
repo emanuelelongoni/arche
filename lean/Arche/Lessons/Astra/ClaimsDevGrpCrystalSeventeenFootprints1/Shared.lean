@@ -165,4 +165,45 @@ theorem movement {g : Motion} (sg : dt (lin g) = 1) (u : lin g ≠ 1) :
   obtain ⟨z,e,h⟩ := Count.step1 sg u
   exact ⟨z,e,h⟩
 
+/-- The fibre of the linear-part map through a given motion. -/
+theorem fibre {g y : Motion} (m : y ∈ Γ) (e : lin g = lin y) :
+    g ∈ Γ ↔ ∃ z ∈ lattice Γ, g = tr z * y := by
+  constructor
+  · intro mg
+    have d := eq_tr (γ := g*y⁻¹) (by rw [map_mul,map_inv,e,mul_inv_cancel])
+    refine ⟨(g*y⁻¹) 0,?_,by rw [← d,inv_mul_cancel_right]⟩
+    rw [mem_lattice,← d]
+    exact mul_mem mg (inv_mem m)
+  · rintro ⟨z,mz,rfl⟩
+    exact mul_mem mz m
+
+theorem two_parts (s : dt σ = -1) (e : pointGroup Γ = Subgroup.zpowers σ)
+    {g : Motion} (m : g ∈ Γ) : lin g = 1 ∨ lin g = σ := by
+  obtain ⟨j,hj⟩ : lin g ∈ Subgroup.zpowers σ := e ▸ ⟨g,m,rfl⟩
+  change σ ^ j = _ at hj
+  have two : σ^2 = 1 := by rw [pow_two,refl_sq s]
+  rcases Int.even_or_odd' j with ⟨k, rfl|rfl⟩
+  · left; rw [← hj,zpow_mul]; norm_cast; rw [two,one_zpow]
+  · right; rw [← hj,zpow_add,zpow_mul]; norm_cast; rw [two,one_zpow,one_mul,pow_one]
+
+theorem rev_part (s : dt σ = -1) (e : pointGroup Γ = Subgroup.zpowers σ)
+    {g : Motion} (m : g ∈ Γ) (u : dt (lin g) = -1) : lin g = σ := by
+  refine (two_parts s e m).resolve_left fun x => ?_
+  have one : dt (1 : Orth) = 1 := LinearMap.det_id
+  rw [x,one] at u; norm_num at u
+
+theorem square_shift {g : Motion} (s : dt (lin g) = -1) :
+    g ^ 2 = tr (g 0 + lin g (g 0)) := by
+  rw [pow_two]
+  have v := eq_tr (γ := g*g) (by rw [map_mul,refl_sq s])
+  rwa [mul_zero'] at v
+
+theorem sq_change {g : Motion} {e : ℂ} (sq : g ^ 2 = tr e) (v : ℂ) :
+    (tr v * g) ^ 2 = tr (e + v + lin g v) := by
+  rw [show (tr v * g) ^ 2 = tr v * (g * tr v * g⁻¹) * g^2 by
+    simp only [pow_two,mul_assoc,inv_mul_cancel_left],conj_tr,sq,
+    tr_mul,tr_mul]
+  congr 1
+  abel
+
 end Arche.Lessons.Astra.ClaimsDevGrpCrystalSeventeenFootprints1.Shared

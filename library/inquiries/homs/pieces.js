@@ -93,12 +93,11 @@ export const pieces = {
       point.setAttribute("x", 26 + 100 * (h % 4));
       point.setAttribute("y", 26 + 100 * Math.floor(h / 4));
       const n = turned.length;
-      say(says, `Your friend points to $${h}$, the square with the dashed line. ${!n ? "You have not turned a coin yet." : n === 1 ? (h === secret ? "One coin, and it is the secret." : `One coin turned, and the secret is $${secret}$.`) : `You have turned $${n}$ coins. Only one is allowed, but look around as long as you like.`}`);
+            say(says, `Your friend points to $${h}$, the square with the dashed line. ${!n ? `All coins lie as they did at the beginning.${h === secret ? " This is the secret already, but you must turn over one coin." : ""}` : n === 1 ? `The coin on $${turned[0]}$ lies differently from the beginning, no other. ${h === secret ? "And your friend is right." : `But the secret is $${secret}$.`}` : `$${n}$ coins lie differently from the beginning. Only one is allowed, but look around as long as you like.`}`);
     };
     const begin = () => {
       board = Array.from({ length: 16 }, () => Math.random() < 0.5);
-      do secret = any(16);
-      while (secret === X.heard(board));
+            secret = any(16);
       start = [...board];
       turned = [];
       draw();
@@ -113,9 +112,9 @@ export const pieces = {
     let c, faults, f, x = 0, asked, bare;
     const cells = Array.from({ length: N }, (_, r) => S("rect", { x: 22 + 40 * (r % 10), y: 22 + 40 * Math.floor(r / 10), width: 36, height: 36, rx: 5, class: "cell" }, svg));
     const paint = () => {
-      const best = asked.size ? X.elected(asked.values()) : null;
-      cells.forEach((k, r) => k.setAttribute("class", `cell ${asked.has(r) ? (asked.get(r) === best[0] ? "cell--most" : "cell--other") : ""} ${bare && faults.has(r) ? "cell--fault" : ""}`));
-      say(tally, best ? `Detours so far: $${asked.size}$. Most say $${best[0]}$, namely $${best[1]}$.` : "No detour yet. Each square is a number $r$.");
+            const best = asked.size ? X.standing(asked.values()) : null;
+      cells.forEach((k, r) => k.setAttribute("class", `cell ${asked.has(r) ? (asked.get(r) === best.value ? "cell--most" : "cell--other") : ""} ${bare && faults.has(r) ? "cell--fault" : ""}`));
+      say(tally, !best ? "No detour yet. Each square is a number $r$." : `Detours so far: $${best.total}$. ${best.value === null ? "No value leads: several are equally frequent." : best.majority ? `More than half say $${best.value}$, namely $${best.count}$.` : `$${best.value}$ is the most frequent value, with $${best.count}$ detours, but these are not more than half.`}`);
     };
     const direct = () => say(says, `Asked directly, the machine says $f(${x}) = ${f[x]}$. It will say so each time.`);
     const over = (r) => {
@@ -149,13 +148,13 @@ export const pieces = {
     };
     const every = () => {
       for (let r = 0; r < N; r++) asked.set(r, X.detour(f, x, r));
-      say(says, "All hundred detours. The light squares do not say what most of them say.");
+            say(says, "All hundred detours. The light squares do not say what more than half of them say.");
       paint();
     };
     const truth = () => {
       bare = true;
       paint();
-      say(says, `The machine multiplies by $${c}$, so $f(${x})$ should be $${(c * x) % N}$. It is wrong at the five numbers with a dark frame.`);
+      say(says, `The machine multiplies by $${c}$, so $h(${x}) = ${(c * x) % N}$. It is wrong at the five numbers with a dark frame.`);
     };
     box.append(says, tally, dial, buttons([["A detour", one], ["All detours", every], ["Show the truth", truth], ["Another machine", begin]]));
     begin();
@@ -178,8 +177,9 @@ export const pieces = {
         b.innerHTML = `<small>f(${i})</small> ${f[i]}`;
         b.className = `v${f[i]}`;
       });
-      const n = X.failures(f), { d, c } = X.nearest(f), name = ["0", "x", "2x"][c];
-      say(says, n ? `The test fails for $${n}$ of $81$ pairs. The nearest homomorphism, $${name}$, differs at $${d}$ of $9$ places.` : `No failure. This is the homomorphism $${name}$.`);
+            const n = X.failures(f), { d, all } = X.nearest(f), names = all.map((c) => `$${["0", "x", "2x"][c]}$`);
+      const near = all.length === 1 ? `The nearest homomorphism, ${names[0]}, differs` : `The homomorphisms ${all.length === 2 ? names.join(" and ") : "$0$, $x$ and $2x$"} are equally near. Each differs`;
+      say(says, n ? `The test fails for $${n}$ of $81$ pairs. ${near} at $${d}$ of $9$ places.` : `No failure. This is the homomorphism ${names[0]}.`);
     };
     box.append(says, row, buttons([["All $0$", () => ((f = Array(9).fill(0)), draw())], ["$f(x) = x$", () => ((f = f.map((_, x) => x % 3)), draw())], ["By chance", () => ((f = f.map(() => any(3))), draw())]]));
     draw();
@@ -222,7 +222,7 @@ export const pieces = {
       say(list, `Moves that count as nothing, found with $${n}$ cards: ${found[n].size ? [...found[n]].sort((a, b) => a - b).map((s) => `$${s}$`).join(", ") : "none yet"}.`);
     };
     const go = () => {
-      if (!X.cycles(p).length) return say(says, "This is the move that does nothing. Whoever forgets it forgets only what is nothing. Press two cards first.");
+      if (!X.cycles(p).length) return say(says, "This is the move that does nothing. It always counts as nothing, and nothing else has to go with it. Press two cards first.");
       if (!stage) (seen = X.looks(p, group_[n])), (stage = 1);
       else if (stage === 1) (whole = X.products(seen, n)), found[n].add(whole.size), (stage = 2);
       talk();

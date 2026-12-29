@@ -48,6 +48,12 @@ for (let k = 0; k < 200; k++) {
   }
 }
 
+// the votes may be even, and the one in front need not have more than half
+eq(X.standing([4, 3]), { value: null, count: 1, total: 2, majority: false });
+eq(X.standing([4, 4, 3, 2, 1]), { value: 4, count: 2, total: 5, majority: false });
+eq(X.standing([4, 4, 3]), { value: 4, count: 2, total: 3, majority: true });
+eq(X.nearest(X.ROUND), { d: 6, all: [0, 1, 2] });
+
 // every map from nine hours to three: the law, and the example at the border
 {
   let far = 0;
@@ -88,7 +94,22 @@ eq(X.products(X.looks(X.round(6, [0, 1, 2]), X.all(6)), 6).size, 360);
   const E = X.all(5).filter(X.even);
   for (const p of E) if (X.cycles(p).length) eq(X.products(X.looks(p, E), 5).size, 60);
 }
+{
+  // four cards and the three ways to make two pairs of them
+  const ways = [[0, 1, 2, 3], [0, 2, 1, 3], [0, 3, 1, 2]], name = ([a, b, c, d]) => [[a, b], [c, d]].map((q) => q.sort().join("")).sort().join("|");
+  const names = ways.map(name), on = (g) => ways.map((w) => names.indexOf(name(w.map((i) => g[i])))).join("");
+  const G = X.all(4);
+  eq(new Set(G.map(on)).size, 6);
+  eq(G.filter((g) => on(g) === "012").map((g) => X.cycles(g).length).sort(), [0, 2, 2, 2]);
+  eq(on(X.swap(4, 0, 1)), "021"), eq(on(X.swap(4, 1, 2)), "102");
+  eq(X.after(X.round(4, [0, 1, 2, 3]), X.after(X.swap(4, 0, 1), X.swap(4, 2, 3))), X.swap(4, 0, 2));
+  // an exchange changes the number of pairs in the wrong order by an odd number
+  for (const g of G) for (const i of upto(4)) for (const j of upto(i)) assert(X.even(g) !== X.even(X.after(X.swap(4, i, j), g)));
+}
 const r = (...c) => X.round(5, c.map((i) => i - 1)), swap = (a, b) => X.swap(5, a - 1, b - 1);
+eq(X.commutator(r(1, 2, 3), r(1, 2, 4)), X.after(swap(1, 2), swap(3, 4)));
+eq(X.commutator(r(1, 2, 3), r(1, 4, 2)), X.after(swap(1, 4), swap(2, 3)));
+eq(X.cycles(X.commutator(swap(1, 2), swap(2, 3))).map((c) => c.length), [3]);
 eq(X.after(swap(1, 2), swap(2, 3)), r(1, 2, 3)); // (a b)(b c) is the round (a b c)
 eq(X.after(swap(1, 2), swap(3, 4)), X.after(r(1, 2, 3), r(2, 3, 4)));
 eq(X.commutator(X.after(swap(1, 2), swap(3, 4)), r(1, 2, 5)), r(1, 2, 5));

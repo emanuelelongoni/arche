@@ -8,8 +8,8 @@
   claim: 'Let $n \geq 2$. Patterns are elements of $\mathbb{F}_2^n$ on a circle of $n$ places. A finite list $m_1, \dots, m_l$ of patterns is certain if for every pattern $x_0$ and all rotations $t_i$ some $x_i = t_i(x_{i-1} + m_i)$ with $0 \le i \le l$ is constant. If $n = 2^k$, there is a certain list with $l = 2^{n-1} - 1$, and none that is shorter. If $n$ is not a power of $2$, there is no certain list.'
   lean: {status: open}
 - id: any-table
-  place: 'The law "Any table"'
-  claim: 'Let a finite group $G$ act faithfully on a set of $n \geq 2$ places. A finite list $m_1, \dots, m_l$ in $\mathbb{F}_2^n$ is certain if for every pattern $x_0$ and all $t_i \in G$ some $x_i = t_i(x_{i-1} + m_i)$ with $0 \le i \le l$ is constant. There is a certain list if and only if the order of $G$ is a power of $2$ (including $1$).'
+  place: 'The law "Any table", try anytable'
+  claim: 'Let $p$ be a prime and let a finite group $G$ act faithfully on a set of $n \geq 2$ places. A finite list $m_1, \dots, m_l$ in $\mathbb{F}_p^n$ is certain if for every pattern $x_0 \in \mathbb{F}_p^n$ and all $t_i \in G$ some $x_i = t_i(x_{i-1} + m_i)$ with $0 \le i \le l$ is constant. There is a certain list if and only if the order of $G$ is a power of $p$ (including $1$).'
   lean: {status: open}
 - id: sum-with-the-turned
   place: 'Try power, try survive'
@@ -25,7 +25,7 @@
   lean: {status: open}
 - id: tables-of-three
   place: 'Try nine'
-  claim: 'Seat nine people at three round tables with three places each, the tables standing in a circle, and count seatings as equal if they differ by rotating single tables or the circle of tables. There are $4480$ seatings, and every subgroup of $S_9$ whose order is a power of $3$ fixes one of them.'
+  claim: 'Seat nine people at three round tables with three places each, the tables standing in a circle, and count seatings as equal if they differ by rotating single tables or the circle of tables. There are $4480$ seatings, and every subgroup of $S_9$ whose order is a power of $3$ fixes one of them. For each seating there are exactly four, itself included, with the same stabiliser in $S_9$.'
   lean: {status: open}
 - id: parts-of-an-element
   place: 'Try parts'

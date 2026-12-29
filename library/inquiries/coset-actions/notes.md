@@ -13,7 +13,7 @@ Opened on 28 December 2026, unless marked.
 | Moulin: when a fair rule with one winner exists; the correction | [errata of Brandt, Conitzer and Endriss](https://staff.fnwi.uva.nl/u.endriss/pubs/errata/BrandtEtAlMAS2013-errata.txt). That the stricter condition concerns the primes up to $m$: core.ac.uk 287660569, as search result; the text claims and proves only that it is necessary |
 | Kac 1966; Gordon, Webb and Wolpert 1992 | [Hearing the shape of a drum](https://en.wikipedia.org/wiki/Hearing_the_shape_of_a_drum), and the atom |
 | No drums with smooth border known | [project description of the European Research Council](https://cordis.europa.eu/project/id/885707) |
-| Corners can be heard | [arXiv 2012.06465](https://arxiv.org/abs/2012.06465), abstract. The domains there have a piecewise smooth border |
+| Corners can be heard | [arXiv 2012.06465](https://arxiv.org/abs/2012.06465), Theorem 1.1: a simply connected domain with piecewise smooth Lipschitz boundary and at least one corner does not have the tones of a bounded domain with smooth boundary |
 | $95\,040$ orders by reversal and turned shuffle; Mathieu's group | our calculation; [arXiv 2611.03074](https://arxiv.org/abs/2611.03074), as search result. The year 1861 is from memory |
 | Sims 1970 | [Schreier–Sims algorithm](https://en.wikipedia.org/wiki/Schreier%E2%80%93Sims_algorithm) |
 | Positions of the cube of Rubik | from memory |

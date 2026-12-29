@@ -68,7 +68,7 @@ export const pieces = {
         const [x, y] = round(n, i, 112, 320, 165), g = group(svg, { class: `bead ${v % 2 ? "bead--odd" : ""}` });
         S("circle", { cx: x, cy: y, r: 34, class: "disc" }, g);
         label(g, x, y + 9, v, "tag big");
-        press(g, `Number ${i + 1}`, () => ((ring = ring.map((w, k) => (k === i ? (w + 1) % 100 : w))), (steps = 0), draw()));
+        press(g, `Number ${i + 1}`, () => ((ring = ring.map((w, k) => (k === i ? w + 1 : w))), (steps = 0), draw()));
       });
       const zero = ring.every((v) => v === 0), even = ring.every((v) => v % 2 === 0);
       say(says, `${steps ? `$${steps}$ ${steps === 1 ? "step" : "steps"}.` : "Press a number to raise it by one."} The largest number is $${Math.max(...ring)}$. ${zero ? "Only zeros are left." : even ? "All are even." : "The odd numbers are filled."}`);

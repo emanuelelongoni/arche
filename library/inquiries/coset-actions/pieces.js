@@ -24,11 +24,13 @@ export const pieces = {
     const at = (i) => [160 + 118 * Math.sin((Math.PI * i) / 3), 165 - 118 * Math.cos((Math.PI * i) / 3)];
     const taken = () => list.slice(0, 3 * Math.floor(list.length / 3));
     const today = () => (list.length === 15 ? [] : list.slice(3 * Math.floor(list.length / 3)));
+        // the last day with a match, full or not: its matches can be taken away again
+    const lastDay = () => 3 * Math.floor((list.length - 1) / 3);
     const play = (x, y) => {
-      const m = X.match(x, y), k = today().indexOf(m);
+      const m = X.match(x, y), k = list.indexOf(m);
       note = "";
-      if (k >= 0) list.splice(list.length - today().length + k, 1);
-      else if (list.includes(m)) note = `The match $${named(m)}$ has taken place already.`;
+      if (k >= 0 && k >= lastDay()) list.splice(k, 1);
+      else if (list.includes(m)) note = `The match $${named(m)}$ has taken place already, on an earlier day.`;
       else if (list.length < 15) {
         const busy = today().join("");
         if (busy.includes(x) || busy.includes(y)) note = "Each team plays only once a day.";

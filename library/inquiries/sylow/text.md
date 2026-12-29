@@ -48,9 +48,11 @@ Now take three glasses. Then the list S, S, S, ... may go on for ever.
 :::try three
 Show that for three glasses no list is certain.
 +++ A hint
-Let the glasses not all stand alike, and let the waiter's next move be fixed. In how many positions of the table does the bell ring?
+Let the glasses not all stand alike, and let the waiter's next move be fixed. In how many of the three positions of the table does the bell ring?
 +++ Ours
-If the glasses do not all stand alike, one of them stands differently from the other two. The three positions of the table give three different patterns. The next move wins in only two cases: if the pattern is just the set of the places that are turned over, or if it is the set of the other places. That is at most two of the three positions. The host takes the third, and after the move the glasses again do not all stand alike.
+If the glasses do not all stand alike, one of them stands differently from the other two. The three positions of the table give three different patterns. The next move wins in only two cases: if the pattern is just the set of the places that are turned over, or if it is the set of the other places. That is at most two of the three positions. In the third one the glasses again do not all stand alike after the move.
+
+Now let any list be given. The host cannot turn the table before the first move. But the list must work for every beginning, and so there is a beginning in which the first move does not win. After that the host turns the table after each move so that the next move of the list does not win either. So the list is not certain.
 :::
 
 Four glasses, yes. Three glasses, no. For how many glasses does it work?
@@ -61,7 +63,7 @@ Four glasses, yes. Three glasses, no. For how many glasses does it work?
 
 :::found
 - Seven moves for four glasses, and none can be spared
-- With three glasses the host can always escape
+- With three glasses every list fails for some beginning and some turns of the table
 :::
 
 # Differences in a ring
@@ -74,9 +76,9 @@ Here is another game with a ring. Write four whole numbers in a circle. Between 
 
 *Change the numbers, and let the game run.* With four numbers one always comes to four zeros, and mostly quite soon. With three numbers this hardly ever happens. The game is named after Enrico Ducci.
 
-What has this to do with glasses? Let us look only at whether the numbers are even or odd. Then the sign of a difference does not matter, and each place gets the *sum* of itself and its neighbour, modulo $2$. A pattern of even and odd numbers is a pattern of glasses.
+What has this to do with glasses? Let us look only at whether the numbers are even or odd. Then the sign of a difference does not matter, and each place gets the *sum* of itself and one of its neighbours, modulo $2$. A pattern of even and odd numbers is a pattern of glasses.
 
-We write this as a calculation with patterns $x$ of $n$ zeros and ones in a circle, modulo $2$. Let $Tx$ be the pattern turned by one place, and let $Dx = x + Tx$. So $Dx = 0$ means that all glasses stand alike.
+We write this as a calculation with patterns $x$ of $n$ zeros and ones in a circle, modulo $2$. Let $Tx$ be the pattern turned by one place, so that at each place there stands now what stood at the place before it. Let $Dx = x + Tx$. So $Dx = 0$ means that all glasses stand alike.
 
 :::try power
 Show that $D^2x = x + T^2x$, that $D^4x = x + T^4x$, and in general $D^nx = 0$ if $n = 2^k$.
@@ -135,25 +137,39 @@ Look only at $m$ glasses, evenly spaced.
 +++ Another hint
 Let the host only use the $m$ turns that lead these glasses to one another. How many of these turns can leave a pattern of the $m$ glasses alone, if they do not all stand alike?
 +++ Ours
-Look at the places $0, 2^k, 2 \cdot 2^k, \dots$. These are $m$ places, and there are $m$ turns that lead them to one another. Let the glasses on them not all stand alike. We show that the host can always keep it so.
+Look at the places $0, 2^k, 2 \cdot 2^k, \dots$. These are $m$ places, and there are $m$ turns that lead them to one another. Let the glasses on them not all stand alike. We show that for each move of the waiter one of the $m$ positions of the table keeps it so. For the first move this position is a matter of the beginning, and for every later move the host brings it about. So for each list there are a beginning and turns of the table for which the bell never rings.
 
-Let $s$ be the set of places that the waiter turns over next. On the $m$ places the glasses will stand alike only if the turned pattern $x$ is equal to $s$ there, or to its opposite. The turns that leave $x$ alone form a subgroup of the $m$ turns, and it is not everything, since $x$ is not the same in all places. So it has at most $\frac m3$ elements, because $m$ is odd. If two turns both lead $x$ to $s$, they differ by a turn that leaves $x$ alone. So at most $\frac m3$ turns lead $x$ to $s$, and at most $\frac m3$ lead it to the opposite. At least $\frac m3$ turns are left for the host.
+Let $s$ be the set of places that the waiter turns over next. On the $m$ places the glasses will stand alike only if the turned pattern $x$ is equal to $s$ there, or to its opposite. The turns that leave $x$ alone form a subgroup of the $m$ turns, and it is not everything, since $x$ is not the same in all places. So it has at most $\frac m3$ elements, because $m$ is odd. If two turns both lead $x$ to $s$, they differ by a turn that leaves $x$ alone. So at most $\frac m3$ turns lead $x$ to $s$, and at most $\frac m3$ lead it to the opposite. At least $\frac m3$ turns are left.
 :::
 
-What matters is not that a table is round. The host could have any group of moves of the places.
+What matters is not that a table is round. The host could have any group of moves of the places. Nor does it matter that a glass has two positions. Take a prime $p$, and let a dial stand at each place, with the positions $0, 1, \dots, p - 1$ in a circle. In a move the waiter turns each dial by as many steps as they like. The bell rings when all dials show the same. For $p = 2$ these are the glasses.
 
 :::law Any table
-Let the host have a finite group $G$ of moves of $n \geq 2$ places, where different elements move the places differently. There is a certain list for the waiter if and only if the number of elements of $G$ is a power of $2$.
+Let $p$ be a prime, and let the things on the table have $p$ positions. Let the host have a finite group $G$ of moves of $n \geq 2$ places, where different elements move the places differently. There is a certain list for the waiter if and only if the number of elements of $G$ is a power of $p$.
 :::
 
-If the number is a power of $2$, there are such stairs too: one goes up by patterns that [the whole group leaves alone](A:tech.count-fixed-points-mod-p.eg-fixed-vector-and-flag), up to what is lower. And if it is not, there is an odd prime $q$ that divides the number, and then [an element $g$](A:grp.actions.cauchy) with $g^q = 1$, $g \neq 1$. It moves $q$ places in a circle, and as with three glasses the host needs only the powers of $g$.
+:::try anytable
+Prove it.
++++ A hint
+Let the number be a power of $p$. Build stairs $V_1, V_2, \dots$ again, beginning with the $p$ patterns in which all dials show the same. For the next stair count two patterns as equal if they differ by a pattern in $V_j$, and let $G$ move what is left.
++++ Another hint
+If the number is not a power of $p$, another prime $q$ divides it, and some $g$ in $G$ moves $q$ places in a circle. In how many of the $q$ positions that the powers of $g$ give can the next move win?
++++ Ours
+Calculate with patterns modulo $p$.
 
-So whether the waiter can win depends on one property of the group: whether it belongs to the prime $2$. If one replaces the glasses by dials with $p$ positions, it depends in the same way on the prime $p$. This is what it means to look at a group *at one prime*. But many groups are not made of one prime. What does one see of them?
+*The number is a power of $p$.* Let $V_1$ consist of the $p$ patterns in which all dials show the same, and $L_1$ be the empty list. Suppose that we have a set $V_j$ of patterns which contains all sums of its patterns, which $G$ leads to itself, and a certain list $L_j$ for the patterns in $V_j$, with moves in $V_j$. If $V_j$ is not everything, count two patterns as equal if they differ by a pattern in $V_j$. The number of the classes is a power of $p$ greater than $1$, and $G$ moves the classes. It divides them into kinds whose sizes are powers of $p$. So the number of classes that [the whole group leaves alone](A:tech.count-fixed-points-mod-p.eg-fixed-vector-and-flag) is divisible by $p$. The class $V_j$ is one of them, so there is another one, the class of some $w$. Let $V_{j+1}$ consist of all patterns $cw + v$ with a number $c$ and $v$ in $V_j$. An element of $G$ makes from $cw + v$ again $cw$ plus something in $V_j$. Take the list
+$$L_{j+1} = L_j, w, L_j, w, \dots, w, L_j$$
+in which $L_j$ occurs $p$ times. The moves in $L_j$ and the turns of the table do not change $c$, and each $w$ makes it greater by $1$. So before one of the $p$ lists $L_j$ we have $c = 0$, the pattern lies in $V_j$, and this $L_j$ wins. After finitely many steps $V_j$ is everything.
+
+*The number is not a power of $p$.* Then a prime $q \ne p$ divides it, and there is [an element $g$](A:grp.actions.cauchy) with $g^q = 1$, $g \neq 1$. It moves some $q$ places in a circle. We look only at them, and let the dials there not all show the same. The powers of $g$ give $q$ positions. Suppose that the next move wins in two of them. Then two patterns $x$ and $g^ix$ on the circle, with $0 < i < q$, differ by a pattern in which all dials show the same number $c$. Do this turn $q$ times. Then $x$ comes back and $qc$ has been added, so $qc = 0$ modulo $p$. As $q \ne p$, $c = 0$. So $x$ does not change under $g^i$, and as $q$ is a prime, the powers of $g^i$ lead each place of the circle to every other. So all dials there show the same, and this is not so. So the next move wins in at most one of the $q \ge 2$ positions. As with three glasses there are a beginning and moves of the host for which the bell never rings.
+:::
+
+So whether the waiter can win depends on one property of the group: whether it belongs to the prime $p$, for glasses to the prime $2$. This is what it means to look at a group *at one prime*. But many groups are not made of one prime. What does one see of them?
 
 :::found
 - Differences in a ring of $2^k$ numbers come to zero
 - Stairs of patterns, and a list with $2^{n-1} - 1$ moves
-- The waiter can win if and only if the group has $2^k$ elements
+- With glasses the waiter has a certain list if and only if the group has $2^k$ elements, and with dials of $p$ positions if and only if it has $p^k$
 :::
 
 # Brackets
@@ -228,7 +244,7 @@ Here one has to find in every group something that plays the role of the bracket
 If one of them is known, it can serve as a bracket for all the others.
 :::
 
-For eight teams and $p = 2$ the number is $315 = 2 \cdot 157 + 1$. For nine people and $p = 3$ it is $1120 = 3 \cdot 373 + 1$. These are fewer than the $4480$ seatings, for always four seatings have the same symmetries: one can reverse all three tables at once, and also the order of the tables.
+For eight teams and $p = 2$ the number is $315 = 2 \cdot 157 + 1$. For nine people and $p = 3$ it is $1120 = 3 \cdot 373 + 1$. These are fewer than the $4480$ seatings, for always exactly four seatings have the same symmetries. One can reverse all three tables at once, and also the order of the tables, and the symmetries remain the same. That makes four. There are no more, because one can read nearly everything off from the symmetries. Some of them move only three people. A symmetry that leads a table to another one moves all nine, so these three people sit at one table. So one knows the three tables. And some symmetry leads the tables round in a circle, and it carries the order in which people sit from each table to the next. So whoever reverses one table must reverse all three. There remain two choices for the tables and two for their order.
 
 :::found
 - $315$ brackets, an odd number
@@ -253,11 +269,11 @@ Let $p$ be a prime. Show that each element $g$ of a finite group can be written 
 +++ A hint
 Let $g$ have the order $p^a m$, where $p$ does not divide $m$. Look for $u$ and $v$ among the powers of $g$.
 +++ Another hint
-There is a number $s$ that is divisible by $m$ and leaves the remainder $1$ on division by $p^a$.
+There is a number $s$ such that $s$ is divisible by $m$ and $s - 1$ by $p^a$.
 +++ Ours
 Since $p^a$ and $m$ have no common divisor except $1$, there is such an $s$. Let $u = g^s$ and $v = g^{1-s}$. Then $uv = vu = g$. As $s$ is divisible by $m$, $u^{p^a} = 1$. As $1 - s$ is divisible by $p^a$, $v^m = 1$.
 
-Only one way: let $g = u'v'$ be another one. Let $p^b$ be a power of $p$, at least $p^a$, with $u'^{p^b} = 1$, and let $m'$ be a multiple of $m$, not divisible by $p$, with $v'^{m'} = 1$. Choose $t$ divisible by $m'$ and with the remainder $1$ on division by $p^b$. As $u'$ and $v'$ commute, $g^t = u'^tv'^t = u'$. In the same way $g^t = u^tv^t = u$. So $u = u'$, and then $v = v'$.
+Only one way: let $g = u'v'$ be another one. Let $p^b$ be a power of $p$, at least $p^a$, with $u'^{p^b} = 1$, and let $m'$ be a multiple of $m$, not divisible by $p$, with $v'^{m'} = 1$. Choose $t$ such that $t$ is divisible by $m'$ and $t - 1$ by $p^b$. As $u'$ and $v'$ commute, $g^t = u'^tv'^t = u'$. In the same way $g^t = u^tv^t = u$. So $u = u'$, and then $v = v'$.
 :::
 
 Now count, for a given group and a given prime, the $p$-elements. In the group of all moves of four things there are $16$ whose order is $1$, $2$ or $4$, and $9$ whose order is $1$ or $3$. For five things there are $56$, $21$ and $25$ for $p = 2, 3, 5$. For eight things there are $11\,264$ for $p = 2$. What do these numbers have in common?
@@ -284,7 +300,7 @@ Now take the $v$ that commute with everything. For each of them $C(v) = G$, so i
 So $p^km = z \cdot a(G) + (\text{a multiple of } p^k)$. So $p^k$ divides $z \cdot a(G)$, and as $p$ does not divide $z$, it divides $a(G)$.
 :::
 
-It is worth looking at what happened. The whole group was divided among the elements that have nothing to do with $p$, and each of them got a smaller group to look after. What was left over had to be divisible as well.
+It is worth looking at what happened. The whole group was divided among the elements whose order is not divisible by $p$. Each of them that does not commute with everything got a smaller group to look after, and there the theorem was known already. For the others the group did not become smaller. But their number $z$ is not divisible by $p$, and so what was left over for them had to be divisible as well.
 
 :::try unique
 Show that a finite group with $p^km$ elements as above has *only one* Sylow subgroup for $p$ exactly if it has exactly $p^k$ $p$-elements.
@@ -332,9 +348,9 @@ A map $x \mapsto ax + b$ with $a \ne 1$ leaves exactly one $x$ alone.
 +++ Another hint
 Among the remainders modulo $q$ other than $0$ there is an $a \neq 1$ with $a^p = 1$, since $p$ divides $q - 1$.
 +++ Ours
-We do it for $q$. The remainders other than $0$ form a group with $q - 1$ elements under multiplication, and $p$ divides $q - 1$. So [there is an $a$](A:grp.actions.cauchy) with $a^p = 1$ and $a \neq 1$. Let $A$ be the set of its $p$ powers. The maps $x \mapsto cx + b$ with $c$ in $A$ form a group with $pq$ elements. A Sylow subgroup for $p$ has $p$ elements, and apart from $1$ these are maps with $c \neq 1$, for a shift $x \mapsto x + b$ has the order $q$.
+We do it for $q$. The remainders other than $0$ form a group with $q - 1$ elements under multiplication, and $p$ divides $q - 1$. So [there is an $a$](A:grp.actions.cauchy) with $a^p = 1$ and $a \neq 1$. Let $A$ be the set of its $p$ powers. The maps $x \mapsto cx + b$ with $c$ in $A$ form a group with $pq$ elements. A Sylow subgroup for $p$ has $p$ elements, and apart from $1$ these are maps with $c \neq 1$, for a shift $x \mapsto x + b$ with $b \ne 0$ has the order $q$.
 
-Each map with $c \ne 1$ leaves exactly one $x$ alone, its centre. The powers of the map have the same centre. The maps with the centre $x$, together with $1$, are $p$ maps and form a subgroup. So there is exactly one Sylow subgroup for each of the $q$ centres. With $p = 3$, $q = 7$, $a = 2$ this is the group above.
+Each map with $c \ne 1$ leaves exactly one $x$ alone, its centre. The powers of the map that are not $1$ have the same centre. The maps with the centre $x$, together with $1$, are $p$ maps and form a subgroup. So there is exactly one Sylow subgroup for each of the $q$ centres. With $p = 3$, $q = 7$, $a = 2$ this is the group above.
 :::
 
 So $7, 13, 19, 31, \dots$ occur for $p = 3$. And one can multiply.
@@ -348,7 +364,7 @@ Take the pairs $(g, g')$ with $g$ in $G$ and $g'$ in $G'$, and calculate in each
 :::piece numbers
 :::
 
-*Choose the prime and press a number.* Those that come from our construction are marked, where instead of primes $q$ we also allow powers of primes with the remainder $1$, for instance $4$ for $p = 3$. (For $4$ take the even moves of four things. In general one replaces the remainders modulo $q$ by a field with $q^r$ elements.)
+*Choose the prime and press a number.* Those that come from our construction are marked, where instead of primes $q$ we also allow powers of primes with the remainder $1$, for instance $4$ for $p = 3$. (For $4$ take the even moves of four things. In general one replaces the remainders modulo $q$ by a field with $q^r$ elements. There a shift other than $1$ still has the order $q$, which is not $p$.)
 
 For $p = 3$ the first number without a mark is $10$. For $p = 5$ it is $6$. Do they occur?
 
@@ -373,7 +389,7 @@ How frequent are the numbers that occur? For $p = 2$ all odd numbers do. For eve
 # From the outside and from within
 @ What does a Sylow subgroup know about the group around it?
 
-Two groups with six elements: the turns of a hexagon, and all moves of three things. For $p = 2$ both have Sylow subgroups with two elements, and for $p = 3$ both have one with three elements. If one takes out the Sylow subgroups and looks at them by themselves, one sees no difference. And yet in the first group everything commutes and in the second not.
+Two groups with six elements: the turns of a hexagon, and all moves of three things. For $p = 2$ both have Sylow subgroups with two elements, and for $p = 3$ both have one with three elements. If one takes out one Sylow subgroup for each prime and looks at it by itself, one sees no difference. And yet in the first group everything commutes and in the second not.
 
 So the Sylow subgroups alone do not know how the group is put together. What a subgroup $P$ cannot know by itself is which of its elements are *looks of each other in* $G$. For this one has to go out into $G$, and come back.
 
@@ -417,7 +433,7 @@ $x$ exchanges $1, 3$ and $2, 4$. So both exchange things in two couples, and a n
 $x$ commutes with all elements of $P$, and $y$ does not, for it does not commute with the quarter turn. If $n$ is in $N(P)$, then $nxn^{-1}$ commutes with all elements of $nPn^{-1} = P$. So it cannot be $y$.
 :::
 
-In general one needs not only $N(P)$, but also the surroundings of smaller subgroups of $P$. How much the surroundings of $P$ know about $G$ is one of the great questions in the theory of finite groups. John McKay conjectured around 1970 that certain numbers belonging to $G$ and to $N(P)$ are equal, the numbers of the irreducible pictures by complex matrices whose size is not divisible by $p$. Marc Cabanes and Britta Späth [have proved it](https://annals.math.princeton.edu/2026/203-3/p05), half a century later.
+In general one needs not only $N(P)$, but also the surroundings of smaller subgroups of $P$. How much the surroundings of $P$ know about $G$ is one of the great questions in the theory of finite groups. John McKay conjectured around 1970 that certain numbers belonging to $G$ and to $N(P)$ are equal, the numbers of the irreducible pictures by complex matrices whose size is not divisible by $p$. (Pictures that become one another by a change of basis are counted only once.) Marc Cabanes and Britta Späth [have proved it](https://annals.math.princeton.edu/2026/203-3/p05), half a century later.
 
 ## Almost everything is two
 
@@ -432,7 +448,7 @@ So if somebody has built a table and has chosen its group by chance from a long 
 :::
 
 :::found
-- Two groups with the same Sylow subgroups
+- Two different groups whose Sylow subgroups for each prime look the same, taken by themselves
 - If $P$ commutes, one need not go farther than $N(P)$
 - Of the groups with at most $2000$ elements, more than $99$ in $100$ belong to the prime $2$
 :::
@@ -451,7 +467,7 @@ Now a stair is three times as large as the one below it. So one needs $L_j, w, L
 +++ Ours
 $D^3x = T^3x - 3T^2x + 3Tx - x$, and modulo $3$ this is $T^3x - x = 0$. So there are the stairs $V_1 \subset V_2 \subset V_3$ with $3$, $9$ and $27$ patterns, and the dials show the same exactly in $V_1$. As before turning the table moves a pattern on a stair only by something that is lower.
 
-If a pattern lies in $V_{j+1}$, it is $v$, $w + v$ or $2w + v$ with $v$ in $V_j$. So in $L_j, w, L_j, w, L_j$ one of the three $L_j$ is right. In $V_2$ one can take $w = (0, 1, 2)$, since $Dw = (1, 1, 1)$. In $V_3$ one can take $u = (0, 0, 1)$. With $L_1$ empty we get $L_2 = w, w$ and $L_3 = w, w, u, w, w, u, w, w$. These are eight moves.
+If a pattern lies in $V_{j+1}$, it is $v$, $w + v$ or $2w + v$ with $v$ in $V_j$. So in $L_j, w, L_j, w, L_j$ one of the three $L_j$ is right. In $V_2$ one can take $w = (0, 1, 2)$, since $Tw = (2, 0, 1)$ and so $Dw = Tw - w = (2, 2, 2)$, modulo $3$. In $V_3$ one can take $u = (0, 0, 1)$. With $L_1$ empty we get $L_2 = w, w$ and $L_3 = w, w, u, w, w, u, w, w$. These are eight moves.
 :::
 
 :::try thirteen
@@ -494,22 +510,22 @@ For $m = 1$ every pattern dies out. For $n = 6$ only the patterns do that repeat
 
 ## Still open
 
-**Stranger switches.** Let the positions of the switches be the elements of any finite group $S$ with more than one element, and let the waiter multiply by elements of $S$. If in $S$ the order does not matter, [one knows the answer](https://arxiv.org/abs/2210.09408): the waiter can win if and only if $S$ and the group of the table belong to the same prime, provided the table can be turned at all. What if the order matters? The article of 2022 in which Peter Kagey asked this contains a list for our two stranger switches. It took three years until somebody noticed that it does not work. In November 2026 [a manuscript was announced](https://github.com/6/clank-lab/pull/220) which claims that the answer is the same for all $S$. It says itself that no expert has reviewed it yet.
+**Stranger switches.** Let the positions of the switches be the elements of any finite group $S$ with more than one element, and let the waiter multiply by elements of $S$. If in $S$ the order does not matter, [one knows the answer](https://arxiv.org/abs/2210.09408): the waiter can win if and only if $S$ and the group of the table belong to the same prime, provided the table can be turned at all. (There the bell rings only if all switches show one prescribed position, and not any common one. Whether there is a certain list does not depend on this. For let a list for our bell be given. Before its first move and after each of its moves insert a walk: multiply all switches from the left by the same element, again and again, so that the product of these elements runs through all of $S$ and is $1$ at the end. Such a walk changes nothing in the end, whatever the host does, apart from the turns. But if all switches show the same before it, they come to the prescribed position on the way.) What if the order matters? The article of 2022 in which Peter Kagey asked this contains a list for our two stranger switches. It took three years until somebody noticed that it does not work. In November 2026 [a manuscript was announced](https://github.com/6/clank-lab/pull/220) which claims that the answer is the same for all $S$. It says itself that no expert has reviewed it yet.
 
-**How many?** The groups with $1024$ elements have been counted. How many groups have $2048$ elements? [Nobody knows the exact number](https://www.math.auckland.ac.nz/~obrien/research/gnu.pdf), only that it is larger than $1\,774\,274\,116\,992\,170$. That so many groups belong to the prime $2$ does not mean that we know them.
+**How many?** The groups with $1024$ elements have been counted. How many groups have $2048$ elements? [Nobody knows the exact number](https://www.math.auckland.ac.nz/~obrien/research/gnu.pdf). The authors of this article have counted those of one simple sort, and these alone are $1\,774\,274\,116\,992\,170$. That so many groups belong to the prime $2$ does not mean that we know them.
 
 :::answer 3
 **How much of a finite group can be read off at one prime?** Give your answer for the last time. What always exists, what can be counted, and what remains hidden?
 :::
 
 :::ours
-**Our answer.** For each prime $p$ there is a subgroup that has the full power of $p$ as its size, and up to looks there is only one. All that belongs to $p$ in the group lies in one of these subgroups: every element whose order is a power of $p$, and every subgroup whose size is one. For eight teams and the prime $2$ one can see them. They are the symmetries of brackets.
+**Our answer.** For each prime $p$ there is a subgroup that has the full power of $p$ as its size, and up to looks there is only one. Every element whose order is a power of $p$ lies in such a subgroup, and so does every subgroup whose size is a power of $p$. But different elements may need different ones. For eight teams and the prime $2$ one can see them. They are the symmetries of brackets.
 
 Groups that belong to one prime have stairs, on which everything moves only by what is lower. That is why a blind waiter can win against them if the things on the table have $p$ positions. With glasses this is the prime $2$. Against other groups no list is certain.
 
 Also numbers can be read off. The number of the Sylow subgroups leaves the remainder $1$, and the number of the elements that belong to $p$ is divisible by the full power. But if $p$ is odd, not every number with the remainder $1$ occurs.
 
-What one cannot see from $P$ alone is how the primes work together. The turns of a hexagon and the moves of three things have the same Sylow subgroups. To know which elements of $P$ are looks of each other in the group, one has to look at the surroundings of $P$. If everything in $P$ commutes, the nearest ones are enough.
+What one cannot see from $P$ alone is how the primes work together. The turns of a hexagon and the moves of three things have Sylow subgroups that look the same, for each prime. To know which elements of $P$ are looks of each other in the group, one has to look at the surroundings of $P$. If everything in $P$ commutes, the nearest ones are enough.
 :::
 
 :::found

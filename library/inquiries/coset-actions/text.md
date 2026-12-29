@@ -13,7 +13,7 @@ Six teams want to play, each against each. On one day all six can play, in three
 :::piece days
 :::
 
-*Press two teams, and they play. Press them again to take the match away.* Fill five days, so that every match takes place once. The piece keeps the schedules that you have found. The order of the days does not matter.
+*Press two teams, and they play. Press them again to take the match away, as long as no match of a later day has been set.* Fill five days, so that every match takes place once. The piece keeps the schedules that you have found. The order of the days does not matter.
 
 A **day** is a way to divide the six teams into three matches. A **schedule** consists of five days in which each of the $15$ matches occurs exactly once. If you begin at random, you will find that there is not much freedom.
 
@@ -164,21 +164,21 @@ First, different moves of the things give different moves of the stars. The move
 The simplest moves are the **swaps**, which exchange two things and leave the others alone. What do the stars do then?
 
 :::try swaps
-Show that for a certain $k \geq 1$ every swap of two things exchanges the stars in exactly $k$ separate couples, and that conversely each move of the stars with $k$ such couples comes from a swap.
+Show that for a certain $k \geq 1$ every swap of two things exchanges the stars in exactly $k$ separate couples and leaves all other stars alone. Show conversely that each move of the stars that exchanges $k$ separate couples and leaves all others alone comes from a swap.
 +++ A hint
 A swap done twice is $1$. And any two swaps $s$ and $s'$ are looks of each other: $s' = gsg^{-1}$.
 +++ Ours
 A swap $s$ is not $1$, and $ss = 1$. This also holds for the stars. So the stars move in couples, say $k \ge 1$ of them, and the rest stays. For another swap $s' = gsg^{-1}$ the couples of the stars are those of $s$, moved by $g$. So their number is the same.
 
-Now let a move of the stars with $k$ couples be given. It becomes the move of $s$ if one gives the stars other names. All moves of the stars occur, also the change of names, let us say through $g$. So the given move belongs to $gsg^{-1}$, and that is a swap.
+Now let a move $u$ of the stars be given that exchanges $k$ couples and leaves all others alone. The swap $s$ does the same with its own $k$ couples. So one can move the stars in such a way that the couples of $s$ come to the places of the couples of $u$, and the other stars to the places of the others. All moves of the stars occur, so this is the move of some $g$. The couples of $gsg^{-1}$ are those of $s$, moved by $g$, and these are the couples of $u$. So $u$ belongs to $gsg^{-1}$, and that is a swap.
 :::
 
-So there are exactly as many swaps as there are moves with $k$ couples. That can be counted.
+So there are exactly as many swaps as there are moves of the stars that exchange $k$ couples and leave the others alone. That can be counted.
 
 :::try count
 There are $\frac{n(n-1)}{2}$ swaps, and there are
 $$\frac{n!}{2^k\, k!\,(n - 2k)!}$$
-moves of $n$ stars with $k$ couples. Show that the two numbers are equal only for $k = 1$, or for $k = 3$ and $n = 6$. Here $n \geq 5$ and $2k \leq n$.
+moves of $n$ stars that exchange $k$ couples and leave the others alone. Show that the two numbers are equal only for $k = 1$, or for $k = 3$ and $n = 6$. Here $n \geq 5$ and $2k \leq n$.
 +++ A hint
 Divide both sides by $\frac{n(n-1)}2$.
 +++ Another hint
@@ -449,13 +449,13 @@ since between two brackets $t_p$ and $t_p^{-1}$ cancel, and at the ends there st
 So from two moves of twelve cards one gets up to $24$ for $G_1$, or $48$ with the inverses, from these up to eleven times as many for $G_2$, and so on. That would become too many. But most of them are superfluous.
 
 :::try sieve
-Let a list of moves of $n$ things be given. One may replace a move $h$ by $g^{-1}h$ if $g$ is another move of the list, for the group that is made of them remains the same. Show that in this way one can always come to a list with at most $\frac{n(n-1)}{2}$ moves.
+Let a list of moves of $n$ things be given. One may replace a move $h$ by $g^{-1}h$ if $g$ stands at another place of the list, and one may strike out a move that is $1$. The group that is made of the moves remains the same. Show that in this way one can always come to a list with at most $\frac{n(n-1)}{2}$ moves.
 +++ A hint
 For a move $g \neq 1$ let $i$ be the first thing that it does not leave alone, and $j$ the place to which it leads $i$.
 +++ Another hint
 What can one do if two moves have the same $i$ and the same $j$?
 +++ Ours
-Call $(i, j)$ the mark of $g$. As the things before $i$ stay, $j > i$. So there are at most $\frac{n(n-1)}2$ marks. If $g$ and $h$ have the same mark, replace $h$ by $g^{-1}h$. This leaves the things before $i$ alone, and also $i$, because $h$ leads $i$ to $j$ and $g^{-1}$ leads $j$ to $i$. So it is $1$ and can be left out, or its first moved thing comes later than $i$. This can happen only finitely often, for the first moved thing moves on each time. In the end all marks are different.
+Strike out every $1$. For a move $g \ne 1$ call $(i, j)$ the mark of $g$. As the things before $i$ stay, $j > i$. So there are at most $\frac{n(n-1)}2$ marks. If $g$ and $h$ have the same mark, replace $h$ by $g^{-1}h$. This leaves the things before $i$ alone, and also $i$, because $h$ leads $i$ to $j$ and $g^{-1}$ leads $j$ to $i$. So it is $1$ and is struck out, or its first moved thing comes later than $i$. This can happen only finitely often, for the first moved thing moves on each time. In the end all marks are different.
 :::
 
 With this one can calculate from step to step without the list of generators ever becoming long: if each new one is sieved at once, there are never more than $\frac{n(n-1)}2$ in it. For twelve cards that is $66$. Charles Sims used it in 1970, and [the whole method](A:grp.permutation-groups.schreier-sims) is named after him and Otto Schreier. A computer needs only moments to find that the coloured cube of Ernő Rubik has $43\,252\,003\,274\,489\,856\,000$ positions.
@@ -515,7 +515,7 @@ So no schedule stays. If one makes the change three times, everything is as befo
 
 ## Still open
 
-**A drum with a smooth border.** The two drums have corners. Are there two different pieces of the plane with a *smooth* border and the same tones? [This is not known.](https://cordis.europa.eu/project/id/885707) Nor do the known pairs made of tiles help, for they have corners. For drums without holes one can even hear [whether there are corners](https://arxiv.org/abs/2012.06465).
+**A drum with a smooth border.** The two drums have corners. Are there two connected pieces of the plane with a *smooth* border that have different shapes and the same tones? [This is not known.](https://cordis.europa.eu/project/id/885707) Nor do the known pairs made of tiles help, for they have corners. And corners can be heard, at least in this sense. Take the bounded drums without holes whose border consists of finitely many smooth arcs that meet in corners, but not in cusps. Such a drum with a corner [never has the same tones](https://arxiv.org/abs/2012.06465) as one whose whole border is smooth.
 
 **Two groups, one picture?** Two groups are given, each by a few moves of $n$ things. Can one give the things of the first other names, so that it becomes the second? The method of Schreier and Sims tells quickly how large the two groups are. But for this question the best way that we have found described [needs a number of steps that grows exponentially with $n$](https://arxiv.org/abs/1904.10454). Whether there is a much faster one is not known.
 

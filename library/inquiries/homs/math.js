@@ -21,13 +21,20 @@ export const elected = (votes) => {
   return [...count].sort((a, b) => b[1] - a[1])[0];
 };
 
+/** What the votes say: the value in front, or none if two values are equally frequent at the top. */
+export const standing = (votes) => {
+  const list = [...votes], [value, count] = elected(list);
+  const top = new Set(list.filter((v) => list.filter((w) => w === v).length === count));
+  return { value: top.size > 1 ? null : value, count, total: list.length, majority: 2 * count > list.length };
+};
+
 // maps from a clock with nine hours to one with three
 export const fails = (f, x, y) => (f[x] + f[y]) % 3 !== f[(x + y) % 9];
 export const failures = (f) => upto(81).filter((i) => fails(f, Math.floor(i / 9), i % 9)).length;
 export const nearest = (f) => {
   const off = [0, 1, 2].map((c) => f.filter((v, x) => v !== (c * x) % 3).length);
   const d = Math.min(...off);
-  return { d, c: off.indexOf(d) };
+    return { d, all: [0, 1, 2].filter((c) => off[c] === d) };
 };
 export const ROUND = upto(9).map((x) => Math.round(x / 3) % 3);
 

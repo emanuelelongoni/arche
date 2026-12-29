@@ -39,6 +39,19 @@ for (const n of [3, 5, 6]) {
     assert(t !== 0n), seen.add(t);
   }
 }
+// dials with three positions on a table with two places: no list, though two is smaller than three
+{
+  const P = all(2, 3), start = P.filter((x) => !X.alike(x)), seen = new Map([[start.map(String).sort().join(";"), start]]);
+  for (const S of seen.values()) for (const m of P) {
+    const N = new Map();
+    for (const x of S) {
+      const y = X.plus(x, m, 3);
+      if (!X.alike(y)) for (const i of [0, 1]) N.set(String(X.turned(y, i)), X.turned(y, i));
+    }
+    assert(N.size > 0), seen.set([...N.keys()].sort().join(";"), [...N.values()]);
+  }
+}
+eq(X.D([0, 1, 2], 3), [2, 2, 2]);
 // stairs
 for (const n of [2, 4, 8]) {
   const depth = (x) => { let j = 0; while (x.some(Boolean)) (x = X.D(x)), j++; return j; };
@@ -50,7 +63,7 @@ for (const n of [2, 4, 8]) {
   }
   eq(at.slice(1).map((_, j) => at.slice(0, j + 2).reduce((a, b) => a + b)), upto(n).map((j) => 2 ** (j + 1)));
 }
-for (const n of [3, 5, 6, 7, 10, 12]) for (const x of all(n)) {
+for (const n of [3, 5, 6, 7, 9, 10, 11, 12]) for (const x of all(n)) {
   let y = x;
   for (let i = 0; i < 16; i++) y = X.D(y);
   eq(y.every((v) => v === 0), String(X.turned(x, X.full(n, 2))) === String(x));
@@ -83,7 +96,14 @@ eq([S8.length, some(names).size], [40320, 315]);
 {
   const seen = new Set();
   for (const g of X.permutations(9)) seen.add(X.seating(g));
-  eq([seen.size, 4480 % 3, 315 % 2], [4480, 1, 1]);
+    eq([seen.size, 4480 % 3, 315 % 2], [4480, 1, 1]);
+  // a turn of the first table and a turn of the circle generate the 81 symmetries of the first seating
+  const one = [1, 2, 0, 3, 4, 5, 6, 7, 8], round = [3, 4, 5, 6, 7, 8, 0, 1, 2], group = new Map([[String(upto(9)), upto(9)]]);
+  for (const g of group.values()) for (const h of [one, round]) group.set(String(X.after(h, g)), X.after(h, g));
+  eq(group.size, 81);
+  const same = new Set();
+  for (const g of X.permutations(9)) if ([one, round].every((h) => X.seating(X.after(h, g)) === X.seating(g))) same.add(X.seating(g));
+  eq(same.size, 4);
 }
 
 // elements that belong to a prime
@@ -130,6 +150,6 @@ eq(marked(2, 40).length, 20);
   let f = 1n;
   for (let i = 1n; i <= 13n; i++) f *= i;
   assert(f % 1024n === 0n && f % 2048n !== 0n);
-  assert(49487367289 / 49910529484 > 0.99);
+  assert(49487367289 / 49910531351 > 0.99);
 }
 console.log("sylow: all right");

@@ -32,9 +32,9 @@ if one calculates on the right with remainders. The map $f$ is a poor picture of
 It can be. Which mistakes are not seen?
 
 :::try blind
-A clerk writes $y$ instead of the right result $x$. When does the check say nothing? Suppose that the wrong result is anything at all, with no reason behind it. How often does the check fail?
+A clerk writes $y$ instead of the right result $x$. When does the check say nothing? Suppose that there is no reason behind the mistake, so that $x - y$ leaves each of the nine remainders on division by $9$ with the same chance. How often does the check say nothing?
 +++ Ours
-It says nothing exactly if $x$ and $y$ leave the same remainder, that is, if $x - y$ is a multiple of $9$. What $x$ is does not matter. Of every nine numbers in a row, one is not told apart from $x$. So a mistake without any reason gets through in one case out of nine.
+It says nothing exactly if $x$ and $y$ leave the same remainder, that is, if $x - y$ is a multiple of $9$. What $x$ is does not matter. Of every nine numbers in a row, one is not told apart from $x$. So the check says nothing in one case out of nine.
 :::
 
 Look at this answer once more. One might have expected that the check is sharp for some numbers and dull for others. It is not. What it confuses with $0$ is $9, 18, 27, \dots$ and also $-9, -18, \dots$ What it confuses with $x$ is the same row, moved to $x$. *It is equally blind everywhere.* So one has to ask only once.
@@ -56,15 +56,15 @@ If the digits $a$ and $b$ stand side by side and change places, then one of them
 :::
 
 :::try both
-Now use both checks. Which mistakes are still not seen? How often does a mistake without any reason get through?
+Now use both checks. Which mistakes are still not seen? How often do both checks say nothing, if $x - y$ leaves each of the $99$ remainders on division by $99$ with the same chance?
 +++ Ours
-Those by a multiple of $9$ and of $11$. As the two have no common divisor except $1$, these are the multiples of $99$. So one in $99$ gets through. Two poor pictures together are as good as one picture with $99$ values, and nobody had to divide by $99$.
+Those by a multiple of $9$ and of $11$. As the two have no common divisor except $1$, these are the multiples of $99$. So both say nothing in one case out of $99$. Two poor pictures together are as good as one picture with $99$ values, and nobody had to divide by $99$.
 :::
 
 :::piece both
 :::
 
-*Here a result has been spoilt. Say which check will notice it.*
+*Here a result has been spoilt. Say which check will notice it.* The mistakes are chosen for practice: the four answers are equally frequent. So here one mistake in four gets past both checks, and not one in $99$.
 
 All this uses little about numbers. Let us say what it uses. We have a collection of things that one can put together, such as numbers that one adds. Let us call it a **group** if the following holds. Putting together $x$ and $y$ gives a thing $xy$ of the collection. Brackets do not matter. There is a thing that changes nothing, called $1$. And each $x$ can be undone by some $x^{-1}$, so that $x\,x^{-1} = x^{-1}x = 1$. The order may matter, $xy$ and $yx$ may be different. The whole numbers are a group if "put together" means *add*. Then the thing that changes nothing is $0$, and $-x$ undoes $x$.
 
@@ -92,7 +92,7 @@ A first answer, however rough. **What does a homomorphism forget, and what does 
 :::
 
 :::found
-- The sum of the digits as a map that goes along with adding and multiplying
+- The remainder on division by $9$, which one reads from the digits, as a map that goes along with adding and multiplying
 - Two poor checks that are together a good one
 - The kernel, and why a homomorphism is equally blind everywhere
 :::
@@ -174,7 +174,7 @@ The friend learns the sum $i + j$ of the two numbers, without carrying, and noth
 :::
 
 :::found
-- A map that keeps $4$ bits of $16$ and is made so that each smallest change shows
+- A map that keeps $4$ bits of $16$ and is made so that the sixteen smallest changes lead to sixteen different answers
 - Why the board must have $1, 2, 4, 8, 16, \dots$ squares, whatever one invents
 - What a homomorphism keeps is known when one knows what it forgets
 :::
@@ -184,21 +184,21 @@ The friend learns the sum $i + j$ of the two numbers, without carrying, and noth
 
 Up to now the rule $f(xy) = f(x)f(y)$ held without exception. Who would promise us that? Imagine a machine that somebody has built. You type in $x$, and it gives $f(x)$. The builder says that it is a homomorphism. You can ask it some questions, but not all of them, for there are too many.
 
-Here is a small one. On a clock with $100$ hours, from $0$ to $99$, it is to multiply by a fixed number, which you do not know. Some of its answers are wrong, and nobody knows which.
+Here is a small one. On a clock with $100$ hours, from $0$ to $99$, it is to multiply by a fixed number, which you do not know. We write $h(x)$ for the number that it should give, and $f(x)$ for the one that it gives. Some of its answers are wrong, and nobody knows which.
 
 :::piece faulty
 :::
 
-*Choose an $x$. The machine says what $f(x)$ is, and it may be wrong. Now ask by detours.* A detour goes over a number $r$ taken by chance: ask for $f(x + r)$ and for $f(r)$, and subtract.
+*Choose an $x$. The machine gives $f(x)$, and this may be different from $h(x)$. Now ask by detours.* A detour goes over a number $r$ taken by chance: ask for $f(x + r)$ and for $f(r)$, and subtract. (The piece takes each $r$ only once.)
 
 :::try detour
-Why is a detour better than the direct question? Suppose that $5$ of the $100$ answers are wrong. You ask the direct question for an $x$ that somebody else has chosen, perhaps out of malice. Or you take a detour. How likely is it in both cases that you hear the truth?
+Why is a detour better than the direct question? Suppose that $5$ of the $100$ answers are wrong. You ask the direct question for an $x$ that somebody else has chosen, perhaps out of malice. Or you take a detour. How likely is it in both cases that you learn $h(x)$?
 +++ A hint
 If $r$ is any of the $100$ numbers with the same chance, what about $x + r$?
 +++ Ours
 With the direct question it is not a matter of chance. If the machine is wrong at $x$, it is always wrong there, however often you ask.
 
-On a detour $r$ is any number with the same chance, and so is $x + r$. The machine is wrong at $r$ with the chance $\frac5{100}$, and at $x + r$ too. So with a chance of at least $\frac{90}{100}$ both answers are right, and then their difference is $f(x + r) - f(r) = f(x)$. And this holds for *every* $x$, also for one where the machine itself is wrong. If one takes several detours and believes the majority, one is nearly sure.
+On a detour $r$ is any number with the same chance, and so is $x + r$. The machine is wrong at $r$ with the chance $\frac5{100}$, and at $x + r$ too. So with a chance of at least $\frac{90}{100}$ both answers are right, and then their difference is $f(x + r) - f(r) = h(x + r) - h(r) = h(x)$. And this holds for *every* $x$, also for one where the machine itself is wrong, so that $f(x) \ne h(x)$. If one takes many detours, each with a new $r$, and believes the majority, one is nearly sure.
 :::
 
 So the rule repairs the machine. What stands at one place is also written everywhere else, in other words: at $r$ and at $x + r$. A homomorphism is so rigid that it is not lost when some of its values are.
@@ -208,11 +208,11 @@ But wait. Here we have *assumed* that a homomorphism stands behind the machine, 
 Say the test nearly always succeeds. Does it follow that there is a true homomorphism that nearly always agrees with the machine? That is not obvious at all. The answers might fit together in small groups and still have nothing to do with one another as a whole.
 
 :::try votes
-Let $G$ be a finite group and $H$ any group. Let $f$ be any map from $G$ to $H$, and let the test $f(x)f(y) = f(xy)$ fail for a share $\varepsilon$ of all pairs $(x, y)$. Fix an $x$. Each $r$ in $G$ gives a *vote* for the value at $x$, namely $f(xr)f(r)^{-1}$. Show that two votes, taken by chance, agree with a chance of at least $1 - 2\varepsilon$.
+Let $G$ be a finite group and $H$ any group. Let $f$ be any map from $G$ to $H$, and let the test $f(x)f(y) = f(xy)$ fail for a share $\varepsilon$ of all pairs $(x, y)$. Fix an $x$. Each $r$ in $G$ gives a *vote* for the value at $x$, namely $f(xr)f(r)^{-1}$. Take two votes by chance: from $r$ and from $s$, where each of the pairs $(r, s)$ has the same chance, also those with $r = s$. Show that the two votes agree with a chance of at least $1 - 2\varepsilon$.
 +++ A hint
 Let the votes come from $r$ and $s$. Write $s = r\,t$, so $t = r^{-1}s$. Which two tests have to do with $f(xr)$, $f(xs)$, $f(r)$, $f(s)$ and $f(t)$?
 +++ Ours
-Let $r$ and $s$ be taken by chance, and $t = r^{-1}s$. The first test is $f(r)f(t) = f(s)$, and the second is $f(xr)f(t) = f(xs)$. In the first one the pair $(r, t)$ is any pair with the same chance, so it fails with the chance $\varepsilon$. In the second one the pair $(xr, t)$ is any pair with the same chance too. So with a chance of at least $1 - 2\varepsilon$ both succeed. Then
+Let $t = r^{-1}s$. The first test is $f(r)f(t) = f(s)$, and the second is $f(xr)f(t) = f(xs)$. Different pairs $(r, s)$ give different pairs $(r, t)$. So in the first test $(r, t)$ is any pair with the same chance, and the test fails with the chance $\varepsilon$. In the second one the pair $(xr, t)$ is any pair with the same chance too. So with a chance of at least $1 - 2\varepsilon$ both succeed. Then
 $$f(xs)f(s)^{-1} = f(xr)f(t)f(t)^{-1}f(r)^{-1} = f(xr)f(r)^{-1} ,$$
 and the two votes agree.
 :::
@@ -245,7 +245,7 @@ Suppose that $f(x) \ne \varphi(x)$. How many $r$ can vote for $f(x)$? And what d
 That $r$ votes for $f(x)$ means $f(xr)f(r)^{-1} = f(x)$, so that the test for the pair $(x, r)$ succeeds. If $f(x) \neq \varphi(x)$, at most the share $2\varepsilon$ of all $r$ does so, because at least $1 - 2\varepsilon$ vote for $\varphi(x)$. So for such an $x$ the test fails for at least the share $1 - 2\varepsilon$ of all $r$. If $\delta$ is the share of these $x$, then the share of the failures among all pairs is at least $\delta(1 - 2\varepsilon)$. So $\delta(1 - 2\varepsilon) \leq \varepsilon$.
 :::
 
-Manuel Blum, Michael Luby and Ronitt Rubinfeld had this idea around 1990. They wanted programs that check and repair themselves. One need not know what the program does. It is enough to know that it *ought to be* a homomorphism.
+Manuel Blum, Michael Luby and Ronitt Rubinfeld had this idea around 1990. They wanted programs that check and repair themselves. One need not know how the program works. If the test says that it seldom fails, there is a homomorphism near to the program, and the detours find it. Only one thing the test cannot tell: whether this is the homomorphism that the builder had in mind. A machine that multiplies by the wrong number, always by the same one, passes every test.
 
 ## Where it breaks
 
@@ -265,7 +265,7 @@ A homomorphism is known if one knows $f(1) = c$, for then $f(x) = cx$. There are
 
 Rounding gives $f(0), \dots, f(8) = 0, 0, 1, 1, 1, 2, 2, 2, 0$, where $\frac83$ is rounded to $3$, and $3$ hours are $0$ on the small clock. Let $x = 3a + i$ and $y = 3b + j$. Then $f(x) + f(y) = a + b$, and $f(x + y)$ is the same unless $i + j$ is $2$ or $-2$. This happens for two of the nine pairs $(i, j)$. So the test fails for $18$ of $81$ pairs, for the share $\frac29$.
 
-And it agrees with each of the three homomorphisms at exactly three of the nine places. So it is far from all of them, as far as something that has been written down at random.
+And it agrees with each of the three homomorphisms at exactly three of the nine places. So it is far from all of them. If the nine values are chosen purely by chance, they agree with a given homomorphism at three places on average, too.
 :::
 
 So rounding nearly goes along with addition. It succeeds in seven cases out of nine, and there is no homomorphism behind it. The faults are not faults of a machine. They come back in the same pattern all over the table, and no majority can remove them. (Between $\frac16$ and $\frac29$ our proof says nothing. The example goes back to Don Coppersmith, and [with Michael Ben-Or, Michael Luby and Ronitt Rubinfeld](https://eccc.weizmann.ac.il/report/2004/052/) he studied by a finer proof how far one can go. We shall not need it.)
@@ -300,7 +300,9 @@ $f(gkg^{-1}) = f(g) \cdot 1 \cdot f(g)^{-1} = 1$.
 The move $gkg^{-1}$ undoes $g$, does $k$, and does $g$ again. If $g$ carries the first place to the place $p$ and the second to the place $q$, then it is the exchange of $p$ and $q$. So whoever counts one exchange as nothing counts them all as nothing. And as every move can be made of exchanges, nothing is left at all.
 :::
 
-We call $gkg^{-1}$ a **look** of $k$: the same move, done at other places. A homomorphism that forgets a move forgets all its looks, and all products of what it forgets. That is a first bond between things that seemed to be independent. For four cards there are just four possibilities. One can forget nothing; or the three double exchanges, with "nothing" these are $4$ moves; or the $12$ moves that are made of an even number of exchanges; or all $24$. In the second case six values are left, and they multiply like the moves of *three* things. (The three things are the three ways to divide four cards into two pairs.)
+We call $gkg^{-1}$ a **look** of $k$: the same move, done at other places. A homomorphism that forgets a move forgets all its looks, and all products of what it forgets. That is a first bond between things that seemed to be independent. For four cards there are just four possibilities. One can forget nothing; or the three double exchanges, with "nothing" these are $4$ moves; or the $12$ moves that are made of an even number of exchanges; or all $24$. In the second case six values are left, and they multiply like the moves of *three* things. The three things are the three ways to divide four cards into two pairs. We shall soon see why there are no other possibilities.
+
+We call a move **even** if it can be made of an even number of exchanges, and **odd** if it can be made of an odd number. No move is both. To see this, count the pairs of cards that stand in the wrong order. If two neighbours change places, only their own pair changes, and the count goes up or down by $1$. If the cards on two places at the distance $d$ change places, one can do it by $2d - 1$ exchanges of neighbours, and this number is odd. So each exchange changes the count by an odd number, and the count says whether the number of exchanges was even or odd. One more exchange makes an odd move of each even one, and the other way round. So exactly half of all moves are even. The map that says only "even" or "odd" is a homomorphism with two values.
 
 :::read R:dev.grp.homs.kernel.which-subgroups | Which subgroups are kernels?
 Those that contain all looks of their elements, and only those. There one also sees how to find the homomorphism.
@@ -309,13 +311,29 @@ Those that contain all looks of their elements, and only those. There one also s
 With five cards one of the four possibilities is missing. Whatever move one begins with, one ends with $1$, $60$ or $120$.
 
 :::try three
-Let there be at least three cards, and let a homomorphism forget one *round of three*, a move that takes the card on $a$ to $b$, that on $b$ to $c$ and that on $c$ to $a$. We write $(a\,b\,c)$ for it. Show that it forgets every even move, that is, every move made of an even number of exchanges.
+Let there be at least three cards, and let a homomorphism forget one *round of three*, a move that takes the card on $a$ to $b$, that on $b$ to $c$ and that on $c$ to $a$. We write $(a\,b\,c)$ for it. Show that it forgets every even move.
 +++ A hint
 Which product of two exchanges is a round of three? And how does one make two exchanges that share no card out of rounds of three?
 +++ Ours
 All rounds of three are looks of one another: choose a $g$ that carries $a, b, c$ to the wanted places. So all of them are forgotten.
 
 An even move is a product of pairs of exchanges. The pair $(a\,b)(b\,c)$ does this: the card on $c$ goes to $b$ and then to $a$, the one on $b$ to $c$, the one on $a$ to $b$. So it is the round $(a\,b\,c)$. And for four different places $(a\,b)(c\,d) = (a\,b)(b\,c) \cdot (b\,c)(c\,d)$, two rounds. Twice the same exchange is nothing. So every even move is a product of rounds of three.
+:::
+
+And whoever forgets all even moves and a single odd move $k$ forgets everything. For any other odd move $m$ the move $mk^{-1}$ is even, and $m$ is the product of $mk^{-1}$ and $k$.
+
+:::try pairings
+Now four cards. Show that each move rearranges the three ways to divide the cards into two pairs, that all six orders of these three things occur, and which moves are forgotten. Then show that there are only the four possibilities.
++++ A hint
+What do the exchanges $(1\,2)$ and $(2\,3)$ do to the three ways? For the second part take a forgotten move other than $1$, and ask of which sort it is.
++++ Another hint
+The square of a round of four is a double exchange. What is $(a\,b\,c\,d)$ times $(a\,b)(c\,d)$?
++++ Ours
+A move carries two pairs to two pairs, and to do one move after the other means the same for the three ways. So we have a homomorphism to the moves of three things. $(1\,2)$ keeps $12|34$ and exchanges the other two ways. $(2\,3)$ keeps $14|23$ and exchanges the other two. From two different exchanges of three things one can make all six moves. So there are six values, and by the law $24 : 6 = 4$ moves are forgotten. The move $1$ and the three double exchanges keep all three ways, so they are these four.
+
+Now let any homomorphism forget a move $k \ne 1$. There are four sorts. If $k$ is an exchange, everything is forgotten, as we have seen. If it is a round of three, all even moves are forgotten, and then either no odd one or everything. If it is a double exchange, its looks are the other double exchanges, so all three are forgotten. If it is a round of four, $k = (a\,b\,c\,d)$, then its square $(a\,c)(b\,d)$ is forgotten, so all double exchanges are, and also $k \cdot (a\,b)(c\,d) = (a\,c)$. So everything is.
+
+So if anything is forgotten and it is not everything, it is the three double exchanges with $1$, or all even moves.
 :::
 
 So everything depends on this: does one get a round of three from *any* move other than $1$? The way is a trick that will be useful again. If $k$ is forgotten, then so is its look $gkg^{-1}$, and so is
@@ -344,6 +362,8 @@ Let $k = (a\,b)(c\,d)$ and $g = (a\,b\,e)$. Then $kgk^{-1} = (b\,a\,e)$, and thi
 Let $k = (a\,b\,c\,d\,e)$ and $g = (a\,b\,c)$. Then $kgk^{-1} = (b\,c\,d)$, and $kgk^{-1}g^{-1} = (b\,c\,d)(a\,c\,b)$. First $(a\,c\,b)$, then $(b\,c\,d)$: from $a$ to $c$ to $d$, from $d$ to $b$, from $b$ to $a$, and from $c$ to $b$ and back to $c$. It is the round $(a\,d\,b)$.
 :::
 
+So whoever forgets any move other than $1$ forgets a round of three, hence all even moves, and with one odd move everything.
+
 :::law All or nothing
 Let $n \ge 5$. A homomorphism from the group of all moves of $n$ cards to any group forgets nothing, or exactly the even moves, or everything. The group of the even moves has only homomorphisms that forget nothing or everything.
 :::
@@ -353,7 +373,7 @@ For the second sentence one has to see that in our proof only even moves were us
 :::try images
 Somebody has a machine with four lamps that change places when one presses a button, and there are $120$ buttons. Pressing them follows exactly the moves of five cards: the button of $gh$ has the effect of the button of $h$ and then that of $g$. In how many ways, at most, can the four lamps be rearranged by it?
 +++ Ours
-This is a homomorphism from the $120$ moves of five cards to the $24$ moves of four lamps. It has at least $5$ elements in its kernel, so it does forget something. So it forgets all even moves or all moves, and takes at most two values. So the machine knows two arrangements at most, although five is only one more than four. The four lamps cannot give a picture of the five cards.
+This is a homomorphism from the $120$ moves of five cards to the $24$ moves of four lamps. It has at least $5$ elements in its kernel, so it does forget something. So it forgets all even moves or all moves, and takes at most two values. So the machine knows two arrangements at most, although five is only one more than four. Two are possible: let every button of an odd move exchange the first two lamps, and let the other buttons do nothing. The four lamps cannot give a picture of the five cards.
 
 With four cards and three lamps it is different. There a homomorphism takes all six values, as we have seen.
 :::
@@ -371,14 +391,14 @@ With whole numbers one may forget as much or as little as one likes: multiples o
 
 It seems a weakness that five cards have no simple pictures. We shall see now that it is a power.
 
-You have four switches, and they stand far apart. A messenger walks from one to another. They cannot remember anything, not even what they have just seen. But they carry a tray with five cups in a row, and under one cup there is a ball. At each switch they look, and rearrange the cups by a rule that depends on whether this switch is on or off. The list of the switches and of the rules is written down before, and it is the same whatever the switches show. At the end somebody looks where the ball is, and they know where it was at the beginning. *Can one tell from it whether all switches are on?*
+You have four switches, and they stand far apart. A messenger walks from one to another. They cannot remember anything, not even what they have just seen. But they carry a tray with five cups in a row, each of another colour. At each switch they look, and rearrange the cups by a rule that depends on whether this switch is on or off. The list of the switches and of the rules is written down before, and it is the same whatever the switches show. At the end somebody looks how the cups stand, and they know how the cups stood at the beginning. *Can one tell from it whether all switches are on?*
 
-To the messenger every rule is a move of the five cups, and the walk makes one product of moves. We want this product to be some fixed $\sigma \ne 1$ if all switches are on, and $1$ in all other cases, whatever they are.
+To the messenger every rule is a move of the five cups, and the walk makes one product of moves. We demand more than the question does. This product is to be some fixed $\sigma \ne 1$ if all switches are on, and $1$ in all other cases, whatever they are. We shall need this in order to use one walk as a part of another. (If it is so, a single ball is enough. Put it under a cup that $\sigma$ moves, and look at the end whether it is still at its place.)
 
 :::try one
 For one switch this is easy. How? And why does it not simply work to go to the switches one after the other in this way?
 +++ Ours
-"If it is on, do $\sigma$, otherwise do nothing." For two switches one after the other the product would be $\sigma\tau$ if both are on, but it would be $\sigma$ if only the first is on, and not $1$. The messenger cannot know at the second switch what was the matter at the first one.
+"If it is on, do $\sigma$, otherwise do nothing." For two switches one after the other, first with $\sigma$ and then with $\tau$, the product would be $\tau\sigma$ if both are on, but it would be $\sigma$ if only the first is on, and not $1$. The messenger cannot know at the second switch what was the matter at the first one.
 :::
 
 Now remember the commutator. If one of $a$ and $b$ is $1$, then $aba^{-1}b^{-1}$ is $1$ too. Only if both of them do something can something remain.
@@ -395,7 +415,10 @@ How many cups can the two rounds have in common?
 +++ Ours
 If only one switch is on, $a$ and $a^{-1}$ cancel, or $b$ and $b^{-1}$ do. If both are on, the commutator remains.
 
-Two rounds of three among five cups share at least one cup. If they share all three, then $b$ is $a$ or $a^{-1}$, they can change places, and nothing remains. If they share two, only four cups are moved, and two exchanges remain, whatever the directions are. If they share exactly one cup, a round of three always remains. For $a = (1\,2\,3)$ and $b = (3\,4\,5)$, for example, the commutator is $(1\,4\,3)$.
+Two rounds of three among five cups share at least one cup. If they share all three, then $b$ is $a$ or $a^{-1}$, they can change places, and nothing remains. 
+If they share two, call these two $1$ and $2$, so that $a$ carries $1$ to $2$, and call the third cup of $a$ $3$ and the third cup of $b$ $4$. Then $a = (1\,2\,3)$, and $b$ is $(1\,2\,4)$ or $(1\,4\,2)$. The commutator is $(1\,2)(3\,4)$ in the first case and $(1\,4)(2\,3)$ in the second. So two exchanges remain, whatever the directions are.
+
+If they share exactly one cup, call it $3$, and give the other numbers along the two rounds, so that $a = (1\,2\,3)$ and $b = (3\,4\,5)$. This is always possible. The commutator is $(1\,4\,3)$, a round of three.
 :::
 
 :::try four
@@ -419,7 +442,7 @@ Let $n = 2^k$. There is a fixed list of $n^2$ visits to $n$ switches, with a mov
 ## Why four cups are worse
 
 :::try calm
-Suppose that the messenger has instead of cups a dial, and the moves are turns of it. Or anything else for which $ab = ba$ always holds. Show that then no walk works for two switches, however long it is and whatever its rules are.
+Suppose that the messenger has instead of cups a dial, and the moves are turns of it. Or anything else for which $ab = ba$ always holds. Show that then no walk meets our demand for two switches, however long it is and whatever its rules are.
 +++ A hint
 The order of the visits does not matter now. So collect all that is done at the switch $x$, and all that is done at $y$.
 +++ Ours
@@ -428,18 +451,20 @@ $$u_1v_1 \cdot u_0v_0 = u_1v_0 \cdot u_0v_1 .$$
 On the right both products are to be $1$, and so is $u_0v_0$. So $u_1v_1 = 1$. If the walk says nothing in the three other cases, it says nothing if both are on.
 :::
 
-So the messenger needs moves that cannot change places. And here a homomorphism comes into the matter. From *every* group there is a homomorphism to a group in which all things can change places. (At worst it forgets everything.) It sends every commutator $aba^{-1}b^{-1}$ to $1$. Turn this round: whatever is made by "and" can be seen in *no* such picture.
+Here the demand matters, that the product is $1$ in all other cases. If one only wants to tell whether both switches are on, a dial with three positions is enough. Turn it by one position at each switch that is on. It has gone on by two positions exactly if both are on. But with one switch on it does not stand still, and so this walk cannot be put into another one like a commutator.
+
+So for our demand the messenger needs moves that cannot change places. And here a homomorphism comes into the matter. From *every* group there is a homomorphism to a group in which all things can change places. (At worst it forgets everything.) It sends every commutator $aba^{-1}b^{-1}$ to $1$. Turn this round: whatever is made by "and" can be seen in *no* such picture.
 
 :::try fewercups
-Do the trick of the last pages with four cups, and with three. How often can one put a walk into a walk?
+Do the trick of the last pages with four cups, and with three. Begin with any moves for a single switch, not only with rounds of three. How often can one put a walk into a walk, and for how many switches does this give what we demand?
 +++ A hint
 A commutator is an even move. Which moves are commutators of even moves of four cups?
 +++ Another hint
 Remember what one could forget with four cards.
 +++ Ours
-*Three cups.* Commutators are even moves, and the three even moves of three cups are nothing but turns, which can all change places. So their commutators are $1$. One can treat two switches in this way, and not four.
+*Three cups.* For two switches take the exchanges $a = (1\,2)$ and $b = (2\,3)$. Their commutator is a round of three. But commutators are always even, and the three even moves of three cups are nothing but turns, which can all change places. So the commutators of the next step are $1$. One can treat two switches in this way, and not four.
 
-*Four cups.* Commutators are among the $12$ even moves. There is a homomorphism that forgets the three double exchanges, and the values that the even moves have there are $12 : 4 = 3$ turns, which can change places. So the commutator of two even moves is forgotten by it. It is a double exchange or $1$. And double exchanges can change places with one another. So one can treat two switches, and four, and with eight nothing is left.
+*Four cups.* With two exchanges that share a cup one gets a round of three for two switches, and by other names for the cups any round of three. Two rounds of three that share two cups leave a double exchange, as we have seen. So one can treat four switches. With eight it ends. The walks for two switches leave even moves. There is a homomorphism that forgets the three double exchanges, and the values that the even moves have there are $12 : 4 = 3$ turns, which can change places. So it forgets the commutator of two even moves, and what the walks for four switches leave is a double exchange or $1$. And double exchanges can change places with one another. So for eight switches nothing is left.
 
 *Five cups.* Every round of three is a commutator of two rounds of three. So the trick never ends. A homomorphism that forgets all commutators forgets every even move here.
 :::
@@ -453,7 +478,7 @@ So the row of pictures decides. With four cups one finds a picture in which the 
 :::found
 - "And", made of moves, by a commutator
 - Five cups that answer a question about any number of switches
-- Why nothing in which all moves can change places can do this
+- Why the same demand cannot be met where all moves can change places
 :::
 
 # Shadows
@@ -461,7 +486,7 @@ So the row of pictures decides. With four cups one finds a picture in which the 
 
 Until now the picture was given, and we asked what is lost in it. Now take the thing that might be lost, and ask for a picture that shows it.
 
-A whole number other than $0$ always shows somewhere. The number $90$ is $0$ on a clock with $9$ hours, and with $10$. On a clock with $91$ hours it is not. A clock that is large enough shows every number that is not $0$, and so finitely many hours are enough. Let us call a homomorphism to a *finite* group a **shadow**. Does everything that is not $1$ have a shadow that is not $1$?
+A whole number other than $0$ always shows somewhere. The number $90$ is $0$ on a clock with $9$ hours, and with $10$. On a clock with $91$ hours it is not. No single clock shows every number, for one with $N$ hours shows $0$ for the number $N$. But for each number other than $0$ there is a clock that shows it: take one with more hours than the number has, without its sign. So finitely many hours are enough for each. Let us call a homomorphism to a *finite* group a **shadow**. Does everything that is not $1$ have a shadow that is not $1$?
 
 :::try fractions
 Take the fractions, all of them, positive and negative, with addition. Show that every one of their shadows is dark: a homomorphism from this group to a finite group sends every fraction to the thing that changes nothing.
@@ -479,14 +504,14 @@ Now to the opposite end, to a group in which there are no rules at all.
 
 ## Words
 
-Take two letters $a$ and $b$, and two more that undo them, $a^{-1}$ and $b^{-1}$. Write words, such as $a\,b\,a^{-1}b^{-1}$. If $a$ and $a^{-1}$ stand side by side, or $b$ and $b^{-1}$, they may be struck out, and that is the *only* rule. Two words are put together by writing them one after the other. This is a group. Undone is a word by reading it backwards and replacing each letter by its opposite. A word in which nothing can be struck out, and which is not empty, is not $1$ here.
+Take two letters $a$ and $b$, and two more that undo them, $a^{-1}$ and $b^{-1}$. Write words, such as $a\,b\,a^{-1}b^{-1}$. If $a$ and $a^{-1}$ stand side by side, in either order, or $b$ and $b^{-1}$, they may be struck out, and such a pair may also be put in anywhere. That is the *only* rule. Two words that become one another by such steps count as the same. Words are put together by writing them one after the other. This is a group, and the empty word is its $1$. A word is undone by reading it backwards and replacing each letter by its opposite. We shall see below that a word in which nothing can be struck out, and which is not empty, is not $1$ here.
 
 If somebody chooses two elements in any group, and calls them $a$ and $b$, there is a homomorphism from this group to that one. It sends each word to what the word gives there. So the question becomes: *is there an equation in two letters that holds in all finite groups, apart from those that hold by striking out?* It might be $abab = baba$, or something with a thousand letters.
 
 :::piece word
 :::
 
-*Write a word, from right to left.* Each new letter leads one step on, from the last point to a new one.
+*Write a word, from right to left.* Each new letter leads one step on, from the last point to a new one. Only if it is the opposite of the letter before it, both are struck out, and the way becomes one step shorter.
 
 :::try path
 Explain the picture. For a word with $n$ letters in which nothing can be struck out, find a move $a$ and a move $b$ of the $n + 1$ points $0, 1, \dots, n$, such that the word carries the point $0$ to the point $n$.
@@ -506,7 +531,7 @@ So $a$ is told where some points go, and they go to different points. As many po
 For each word in $a$ and $b$ with $n \ge 1$ letters, in which nothing can be struck out, there are two moves of $n + 1$ cards for which this word does not give $1$.
 :::
 
-So the group with no rules is seen completely by its shadows. Each single word is seen by some finite group, and a small one at that. No single finite group sees them all. If it has $N$ elements, the word $a^N$ gives $1$ in it, whatever $a$ is.
+If a pair is struck out of a word or put in, the move that the word gives does not change. So such a word is not $1$ in the group of words either, and the group is seen completely by its shadows. Each word that is not $1$ there is seen by some finite group, and a small one at that. No single finite group sees them all. If it has $N$ elements, the word $a^N$ gives $1$ in it, whatever $a$ is.
 
 There is a use for this. Suppose that a group is given by letters and by a finite list of rules, words that shall be $1$. Somebody asks whether a certain word is $1$ in it. One person begins to write down everything that follows from the rules. If the word is $1$, this will come to light some day. A second person goes through all finite groups and all ways to choose elements that obey the rules, and looks for one in which the word is not $1$. If every element of the group other than $1$ has a shadow that is not $1$, then one of the two will be finished some day, and the question is decided. For groups in general there is [no method at all](A:grp.undecidable.novikov-boone).
 
@@ -538,8 +563,8 @@ A prime is chased round the circle, and with each step it must become smaller.
 Then perhaps the four are always $1$, in every group? No. [Graham Higman showed in 1951](https://en.wikipedia.org/wiki/Higman_group) that there is an infinite group in which these rules hold and the four elements are not $1$. It was the first infinite group, given by finitely many letters and rules, that has only dark shadows. There it is, and seen from any finite world there is nothing. With *three* in a circle, by the way, the elements are always $1$, [also in infinite groups](A:grp.free.higman-three-generators-trivial).
 
 :::found
-- Whole numbers, and words without rules, are seen by finite pictures, each by some
-- Fractions are seen by none
+- Each whole number other than $0$, and each word that cannot be struck out completely, is seen by some finite picture
+- No fraction is seen by any
 - Two searches of which one must end, if the shadows show everything
 - Four elements in a circle that are all $1$ in every finite group
 :::
@@ -560,19 +585,19 @@ Take a column $r$ by chance and compare $A(Br)$ with $Cr$. For which $r$ does on
 +++ Ours
 Choose the $n$ entries of a column $r$ by chance. Calculate $Br$, then $A(Br)$, and $Cr$. Each takes $n^2$ multiplications. If $C = AB$, then $A(Br) = Cr$.
 
-Let $C \neq AB$, and let $D = AB - C$. One sees nothing if $Dr = 0$. The columns are a group with $p^n$ elements, by addition, and $r \mapsto Dr$ is a homomorphism. As $D$ is not $0$, some column $r$ has $Dr \ne 0$. So the kernel is not everything. By the law the number of its elements divides $p^n$, so it is at most $p^{n-1}$. So at most the share $\frac1p$ of all $r$ overlooks the mistake. If one repeats the check with another $r$, it is $\frac1{p^2}$.
+Let $C \neq AB$, and let $D = AB - C$. One sees nothing if $Dr = 0$. The columns are a group with $p^n$ elements, by addition, and $r \mapsto Dr$ is a homomorphism. As $D$ is not $0$, some column $r$ has $Dr \ne 0$. So the kernel is not everything. By the law the number of its elements divides $p^n$, so it is at most $p^{n-1}$. So at most the share $\frac1p$ of all $r$ overlooks the mistake. If one repeats the check with a new $r$, chosen without regard to the first, the chance to overlook it twice is at most $\frac1{p^2}$.
 
 This idea of Rūsiņš Freivalds is the clerk again. The map $D \mapsto Dr$ goes along with adding tables, and it forgets much. But a table other than $0$ is forgotten for at most the share $\frac1p$ of all $r$.
 :::
 
 :::try squares
-**Two that are not, and their product.** Let $p$ be an odd prime. Show that exactly half of the remainders $1, \dots, p - 1$ are squares, and that the product of two of them that are not squares is a square. Now let $N = pq$ with two different odd primes, and take the remainders on division by $N$ that have no common divisor with $N$. Which part of them are squares? Find two that are not squares and whose product is not a square either, for $N = 15$.
+**Two that are not, and their product.** Let $p$ be an odd prime. Show that exactly half of the remainders $1, \dots, p - 1$ are squares, and that the product of two of them that are not squares is a square. Now let $N = pq$ with two different odd primes, and take the remainders on division by $N$ that have no common divisor with $N$ except $1$. Which part of them are squares? Find two that are not squares and whose product is not a square either, for $N = 15$.
 +++ A hint
 $x \mapsto x^2$ is a homomorphism of the group of these remainders with multiplication. What is its kernel?
 +++ Ours
 The remainders $1, \dots, p-1$ are a group with multiplication: if $x$ is one of them, the products of $x$ with $1, \dots, p-1$ are all different and not $0$, so one of them is $1$, and $x$ can be undone. And $f(x) = x^2$ is a homomorphism. $x^2 = 1$ means that $p$ divides $(x - 1)(x + 1)$, so $x$ is $1$ or $-1$. So the kernel has two elements, and by the law there are $\frac{p-1}2$ values. The squares cut the group into two lots, the squares and the others. Let $u$ be no square. The products of $u$ with the squares are no squares, and they are half of all, so they are *all* that are not. So another one is $uv$ with a square $v$, and $u \cdot uv = u^2v$ is a square.
 
-On division by $N$ a remainder is known by its remainders $r$ on division by $p$ and $s$ on division by $q$, and all pairs occur. So $x^2 = 1$ has four solutions, $r = \pm1$ and $s = \pm1$, and only a quarter are squares. Now there are four lots, and two lots that are not the squares need not give the squares. For $N = 15$ the remainders without a common divisor are $1, 2, 4, 7, 8, 11, 13, 14$, and the squares are $1$ and $4$. The product $2 \cdot 7 = 14$ is no square.
+On division by $N$ a remainder is known by its remainders $r$ on division by $p$ and $s$ on division by $q$, and all pairs occur. So $x^2 = 1$ has four solutions, $r = \pm1$ and $s = \pm1$, and only a quarter are squares. Now there are four lots, and two lots that are not the squares need not give the squares. For $N = 15$ these remainders are $1, 2, 4, 7, 8, 11, 13, 14$, and the squares are $1$ and $4$. The product $2 \cdot 7 = 14$ is no square.
 :::
 
 :::try threequarters
@@ -596,18 +621,18 @@ For a polynomial of degree $1$ one has $P(x) = 2P(x + r) - P(x + 2r)$. What is i
 +++ Another hint
 Take the differences of the values at $x, x + r, x + 2r, x + 3r$, then the differences of the differences, and once more.
 +++ Ours
-With each step of taking differences the degree in $x$ becomes smaller by one, so the third differences are $0$:
+With each step of taking differences the degree in $x$ becomes smaller by at least one, or nothing but $0$ is left. A polynomial of degree at most $2$ has first differences of degree at most $1$, constant second differences, and third differences $0$:
 $$P(x + 3r) - 3P(x + 2r) + 3P(x + r) - P(x) = 0 .$$
 So $P(x) = 3P(x + r) - 3P(x + 2r) + P(x + 3r)$. Take $r$ by chance among all $p$ remainders. As $p > 3$, the numbers $1$, $2$ and $3$ have inverses, and so $x + r$, $x + 2r$ and $x + 3r$ are, each for itself, any number with the same chance. Each is one of the wrong places with a chance of at most $\frac1{20}$. So with a chance of at least $1 - \frac3{20}$ all three answers are right.
 
-For degree $d$ one needs $d + 1$ questions, and a prime $p > d + 1$. A homomorphism on a clock is the case of degree $1$ with $\gamma = 0$. What makes the repair possible is a law that binds few values together and holds everywhere.
+For a degree of at most $d$ the same detour takes $d + 1$ questions and a prime $p > d + 1$, and it succeeds with a chance of at least $1 - \frac{d + 1}{20}$. The homomorphisms of the clock with $p$ hours to itself are among these polynomials: they are $x \mapsto \beta x$. What makes the repair possible is a law that binds few values together and holds everywhere.
 :::
 
 ## Still open
 
-**Four cups.** With four cups one can also find out whether all $n$ switches are on. One must walk differently, and longer. [Armin Weiß has shown](https://arxiv.org/abs/2002.10145) that a number of visits of the size $2^{c\sqrt n}$ is enough, with some constant $c$. For three cups David Barrington, Howard Straubing and Denis Thérien had shown in 1990 that there the number must grow like a power $2^{cn}$ with a $c > 0$. They conjectured that with every group that can be calmed step by step the number of visits must grow faster than any power of $n$. For four cups, as far as we know, this is not proved.
+**Four cups.** With four cups one can also find out whether all $n$ switches are on. One must walk differently, and longer. [Armin Weiß has shown](https://arxiv.org/abs/2002.10145) that a number of visits of the size $2^{c\sqrt n}$ is enough, with some constant $c$. For three cups David Barrington, Howard Straubing and Denis Thérien had shown in 1990 that there the number must grow like a power $2^{cn}$ with a $c > 0$. This holds even if one drops our demand and only wants to tell from the cups, in any way, whether all switches are on. In this sense they conjectured that with every group that can be calmed step by step the number of visits must grow faster than any power of $n$. For four cups, as far as we know, this is not proved.
 
-**When the test mostly fails.** We needed a test that nearly always succeeds. Suppose that it succeeds only in one case out of a hundred, for a map from boards to boards such as those with the coins. Is there a homomorphism behind it? There is one that agrees with the map on a share of the places, and this share depends only on the hundred. How large it is was a famous question of Katalin Marton. Timothy Gowers, Ben Green, Freddie Manners and Terence Tao [answered it in 2023](https://arxiv.org/abs/2311.05762): if the test succeeds for the share $\frac1K$, the agreement is at least of the size $\frac1{K^C}$, with a fixed power $C$. What the best power is remains open.
+**When the test mostly fails.** We needed a test that nearly always succeeds. Suppose that we only know that it succeeds for at least one pair in a hundred, for a map from boards to boards such as those with the coins. Is there a homomorphism behind it? There is one that agrees with the map on a share of the places, and how small this share can be depends only on the hundred, and not on the size of the boards. Katalin Marton had a famous conjecture on sets of boards that give few new boards when they are put together. Timothy Gowers, Ben Green, Freddie Manners and Terence Tao [proved it in 2023](https://arxiv.org/abs/2311.05762), and they deduce this: if the test succeeds for at least the share $\frac1K$ of all pairs, some homomorphism agrees with the map on at least the share $\frac1{(2K)^C}$ of all places, with a fixed power $C$. What the best power is remains open.
 
 :::answer 3
 **What does a homomorphism forget, and what does it keep?** Give your answer for the last time. Say what decides it, what must be forgotten together, and what happens to a rule that is only nearly kept.

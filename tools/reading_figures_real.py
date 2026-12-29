@@ -286,3 +286,35 @@ with Fig("scales", 190) as f:
             f.path(f"M{x - 17} {n1(y + 26)}H{x + 17}Q{x} {n1(y + 40)} {x - 17} {n1(y + 26)}Z", "wash")
             f.text(x, y + 22, t, size=14)
         f.text(186, oy + 40, s, "start", 14)
+
+# ---------------------------------------------------------------- Walls at the holes
+reading("dev.top.metrisation.polish.walls-at-the-holes")
+
+with Fig("wall", 176) as f:
+    X, Y = lambda x: 128 + 104 * x, lambda h: 158 - 13 * h
+    f.line(X(-1.1), Y(0), X(1.1), Y(0), "h")
+    for s in (-1, 1):
+        curve(f, lambda x: 1 / abs(x), X, Y, s * 1.1, s * .087)
+        for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10):
+            if s > 0: f.dot(X(1 / n), Y(n), "a", 3.4); f.dot(X(1 / n), Y(0), "b", 2.2)
+    f.dot(X(0), Y(0), "o", 4)
+
+with Fig("walls", 150) as f:
+    X = lambda x: 14 + 228 * x
+    f.line(X(0), 138, X(1), 138, "h")
+    for k, q in enumerate([0, 1, .5, 1 / 3, 2 / 3, .25, .75, .2, .4, .6, .8]):
+        h = 118 * .8 ** k; w = .055 * .9 ** k
+        for s in (-1, 1):
+            # The wall at q: steep near q, flat at the foot.
+            pts = [(q + s * w * t / 10, h * (1 / (1 + .9 * t) - .1) / .9) for t in range(0, 11)]
+            pts = [(X(x), 138 - max(y, 0)) for x, y in pts if -.0001 <= x <= 1.0001]
+            if len(pts) > 1: f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in pts), "l" if k < 3 else "h")
+
+with Fig("axis", 130) as f:
+    f.box(12, 8, 232, 96, "wash", r=2)
+    from math import gcd
+    f.line(12, 108, 244, 108, "h")
+    for q in range(1, 9):
+        for p in range(-q, q + 1):
+            if gcd(abs(p), q) == 1: f.dot(128 + 110 * p / q, 108, "b", max(3.6 - .35 * q, 1.2))
+    f.text(128, 60, "all points", size=14); f.text(128, 128, "only the fractions", size=13)

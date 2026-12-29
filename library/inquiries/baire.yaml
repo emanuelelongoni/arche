@@ -1,0 +1,54 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: each-way
+  title: A polynomial in each direction
+  question: |-
+    Let $f$ be a function of two real numbers. For each fixed $y$ let $f(x, y)$ be a polynomial in $x$, and for each fixed $x$ a polynomial in $y$. The degrees may depend on the number that is fixed. Nothing else is known, not even that $f$ is continuous. Is $f$ a polynomial in $x$ and $y$?
+
+    1. Look for a counterexample first. What would the degrees have to do?
+    2. How does one see from the values of a function at $n + 2$ points that it is no polynomial of degree at most $n$? Use this to sort the numbers $y$ by the degree in $x$. Which sets do you get, and are they closed?
+    3. Answer the question.
+    4. Now let $x$ and $y$ be rational numbers only, and let the polynomials have rational coefficients. Answer the question again. Where does your proof of the third part fail, and can you use exactly this place?
+    5. For which other fields can you decide the question? Begin with finite fields and with the complex numbers. Is a distance needed at all, or would it be enough to know how many elements the field has?
+  good:
+    - "The degree is described by a condition on values, so that it is clear why the sets are closed."
+    - "It is said how one passes from an interval to the whole line, and this step is proved."
+    - "The example over the rational numbers is written down, and it is shown that each value is a finite sum."
+    - "The last part separates what is proved from what is a guess."
+  why: |-
+    *Algebra and analysis.* The question speaks of polynomials only. The answer depends on whether the numbers fit on a list.
+- id: two-verdicts
+  title: Two verdicts on the same numbers
+  question: |-
+    A property of numbers can hold for *most* numbers, in the sense that the others form a meagre set, and it can hold for *almost all*, in the sense that the others have length zero. Make a table with both verdicts.
+
+    1. Choose at least eight properties of a number between $0$ and $1$. Some should speak of its decimal digits: a digit is missing, a digit has a certain share, some block of digits occurs, longer and longer blocks of zeros occur. Some should speak of how well fractions come near to the number. Decide each of them in both senses. Prove what you can, and say what you take from elsewhere.
+    2. When do the two verdicts agree? Look for a rule that decides it from the form of the property, and test it on your table.
+    3. Let a computer choose numbers at random and look at their first thousand digits. Which of the two verdicts does it confirm? Could any experiment confirm the other one?
+    4. A friend proves that numbers with some property exist, because most numbers have it. Another friend proves it because almost all have it. What does each of them know that the other does not? Give an example in which only one of the two proofs is possible.
+  good:
+    - "For each property the open dense sets, or the covers by short intervals, are written down."
+    - "There are properties for which the two verdicts are opposite, and others for which they agree."
+    - "The rule is stated so exactly that it could be refuted."
+    - "The experiment is described, and it is said what it cannot show."
+  note: |-
+    A property that every number has or loses by changing finitely many digits is never undecided for chance: it holds with probability $0$ or $1$, if it is of a reasonable kind. For the other sense there is a similar law. You may look up both, under the names of Kolmogorov and of Baire.
+  why: |-
+    *Chance and topology.* Both are ways to neglect something. One sees what each of them is only beside the other.
+- id: moves
+  title: A game against thin sets
+  question: |-
+    Two players have a set $A$ of real numbers before them. The first chooses an interval of positive length, with its ends. The second chooses one inside it, the first one inside this, and so on. The second player wins if no number of $A$ lies in all the intervals.
+
+    1. Play with $A$ the rational numbers, with $A$ the irrational numbers, and with $A$ Cantor's dust. Who can always win, and how?
+    2. Show that the second player can always win if $A$ is meagre.
+    3. Suppose that $A$ contains all points of some interval except a meagre set. Show that the first player can always win.
+    4. Now suppose that the second player has a plan that always wins. Must $A$ be meagre? Think of all that can happen while the second player follows the plan, and try to choose countably many families of intervals that do not overlap.
+    5. Change the rules. The players write digits in turn, and the number that arises lies in $A$ or not. For which sets does the second player win now? Or let each player choose intervals only from a given family. What is still true?
+  good:
+    - "A plan is a rule that gives an answer to every position, and it is written down as such."
+    - "In the third and the fourth part it is said which intervals are considered, and why countably many are enough."
+    - "One changed game has an answer that differs from the first, with a proof."
+  note: |-
+    The first three parts need only what you know. The fourth is a theorem of Banach, and it is hard to find alone. There are sets for which neither player has a plan. To find one you need a choice for uncountably many plans at once.
+  why: |-
+    *Games and analysis.* In the proof of Baire's theorem one gives way at each step and keeps some room. The game says that this is not only a proof of it but what the word *meagre* means.

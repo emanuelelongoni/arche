@@ -135,7 +135,7 @@ export const fiveWays = (() => {
 })();
 /** The lines 0, 1, 2 go to the three given ones. Where do 3 and 4 go, by a matrix? */
 export const lastTwo = (first) => range(5).filter((x) => !first.includes(x)).map((x, _, two) => [...first, x, two.find((y) => y !== x)]).find((p) => !fiveWays.get(p.join("")).swap);
-export const fiveWords = (first, swapped) => (first.length < 3 ? `Press the line to which line $${first.length + 1}$ goes.` : swapped ? "The last two have changed places. No matrix does this. It is done by first exchanging $\\omega$ and $\\omega + 1$ in both coordinates, and then a matrix." : "The last two lines had no choice. A matrix does this, and the rearrangement is even.");
+export const fiveWords = (first, swapped) => (first.length < 3 ? `Press the line to which line $${first.length + 1}$ goes.` : swapped ? "The last two have changed places. No matrix does this, but the picture still sends lines to lines." : "The last two lines had no choice. A matrix does this.");
 
 // The keyhole. A room is a start and a rule a(k+2) = p a(k+1) + q a(k)
 export const rooms = [{ a: [2, 1], p: 1, q: 1 }, { a: [3, 1], p: 2, q: -3 }, { a: [0, 1], p: -1, q: -1 }, { a: [1, 3], p: 3, q: 1 }, { a: [1, 2], p: 2, q: 0 }, { a: [1, -1], p: -2, q: 1 }];

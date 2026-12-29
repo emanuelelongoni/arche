@@ -160,6 +160,8 @@ So $\ell$ contains exactly two points of $M$.
 The place does not matter, as long as there are finitely many points and they are not all on one line. The pair of a point and a line with the smallest distance shows it. What would you say about infinitely many points? This was your guess about points that lie anywhere:
 :::
 
+Here one line with two points was enough. [How many meetings of points and lines](/read/dev.geo.incidence.meet.thousand-and-nine) there can be altogether is another question, and there the plane of the paper differs from other planes even more.
+
 ## What to take with you
 
 :::pause

@@ -140,7 +140,7 @@ As $g(0) = 0$, the choice $y = 0$ gives $g(-x) = -g(x)$ for every $x$. So the le
 
 So the promise about sets hides a linear movement $g$ and a shift. (The multiples come for free, since the only numbers are $0$, $1$ and $1 + 1$.) To know $f$ one asks for the card $0$ and for four cards that make a basis. Any five cards will do, if none of them follows from the others.
 
-Now the growth can be proved, too. Shift the coordinates so that $0$ is in the closed collection $K$. With $x$ also $-x$ is in $K$, the third card with $0$. With $x \neq y$ also $-x-y$ is in $K$, and so $x + y$. And $x + x = -x$. So $K$ is a space of some dimension $k$, with $3^k$ cards. Now ask for a card $p$ outside. The third cards of $p$ and the $k'$ in $K$ are the cards $-p - k'$. They make up a second group, $K - p$. The third cards of these with $K$ make up a third one, $K + p$. The three groups have no card in common, and together they are again closed. So each good question makes the known cards three times as many, and none can do more. Nothing else follows either: the cards asked for can be completed to a basis, and the names of the other basis cards are still free.
+Now the growth can be proved, too. Shift the coordinates so that $0$ is in the closed collection $K$. With $x$ also $-x$ is in $K$, the third card with $0$. With $x \neq y$ also $-x-y$ is in $K$, and so $x + y$. And $x + x = -x$. So $K$ is a space of some dimension $k$, with $3^k$ cards. Now ask for a card $p$ outside. The third cards of $p$ and the $k'$ in $K$ are the cards $-p - k'$. They make up a second group, $K - p$. The third cards of these with $K$ make up a third one, $K + p$. The three groups have no card in common, and together they are again closed. So each good question makes the known cards three times as many, and none can do more. Nothing else follows either: apart from the card $0$, the cards asked for can be completed to a basis, and the next basis card can still have any name that is not among the known ones.
 
 :::try howmany
 How many renamings are there that keep the promise?
@@ -328,7 +328,7 @@ They form a group $H$. We show that it consists of the even ones. If $s$ is not 
 
 So here both kinds of "exactly once" fall together: the fractions with three places, and the even rearrangements of five things, with $5 - 2 = 3$ places.
 
-What about the other $60$? One of them exchanges two lines and leaves three in place. No matrix does that. But there is a movement of the plane that does (the last button shows it): exchange $\omega$ and $\omega + 1$ in both coordinates. It respects sums, and it sends lines to lines. It does not respect multiples, for it changes the numbers themselves. *Whoever sees only lines cannot be sure that the movement is linear, even if it respects sums.* In the real plane something else is true. If all straight lines go to straight lines there, also those beside $0$, and $0$ stays in its place, then the movement is linear, and nobody has to promise anything about sums. This is a small miracle.
+What about the other $60$? One of them exchanges two lines and leaves three in place. No matrix does that. But there is a movement of the plane that does: exchange $\omega$ and $\omega + 1$ in both coordinates. (In the picture above send the lines 1, 2 and 3 to themselves, and then press "Exchange the last two".) It respects sums, and it sends lines to lines. It does not respect multiples, for it changes the numbers themselves. *Whoever sees only lines cannot be sure that the movement is linear, even if it respects sums.* In the real plane something else is true. If all straight lines go to straight lines there, also those beside $0$, and $0$ stays in its place, then the movement is linear, and nobody has to promise anything about sums. This is a small miracle.
 
 :::read R:dev.geo.affine.lines.where-did-it-go | Where did it go?
 Somebody rearranges all points of the real plane and promises only that lines go to lines. Three points then tell everything.
@@ -341,7 +341,7 @@ Let us go to the end of this road. Now one sees no arrow and no line. One gets o
 Is the space lost?
 
 :::try minimal
-Suppose you may only add and multiply the movements, and take multiples. (From here on the matrices that cannot be undone are included.) How can you recognise the ones that press the whole space flat onto a line and leave this line as it is?
+Suppose you may only add and multiply the movements, and take multiples. (In this section the matrices that cannot be undone are included.) How can you recognise the ones that press the whole space flat onto a line and leave this line as it is?
 +++ A hint
 Such an $E$ satisfies $E^2 = E$ and $E \neq 0$. But so does the identity. What does $EXE$ look like for an arbitrary $X$?
 +++ Ours
@@ -395,7 +395,7 @@ an eighth of a full turn, with a stretching by $\sqrt2$.
 In dimension $n$ this takes $n + 1$ pictures, if $v, gv, \dots, g^{n-1}v$ is a basis. For the pictures $gv, g^2v, \dots, g^nv$ are then the answers for this basis. One question, and one keeps looking, instead of $n$ questions. It does not work for every movement and every arrow. If $g$ is the identity, the film is dull, whichever arrow one takes.
 
 :::read R:dev.grp.linear.commuting.three-lamps | What commutes with a movement?
-If one arrow and its images span the space, the movements that commute with $g$ are easy to list. There is exactly one for each arrow whose images span the space as well.
+If one arrow and its images span the space, the movements that commute with $g$ and can be undone are easy to list. There is exactly one for each arrow that spans the space together with its images.
 :::
 
 ## One number at a time
@@ -476,7 +476,7 @@ If $x = 0$, the left sides are all $0$, and so $x'$ stays invisible for ever. So
 
 Unless a part of the machine is never reached or never seen, one knows it completely, up to the names. Through a keyhole, from $2n$ numbers.
 
-Now count again. There were $n^2 + 2n$ unknown numbers, and it seemed hopeless. But nobody at the keyhole can see the names, and a change of names has $n^2$ numbers. What is left is $2n$. This is no proof, but it is a good way to remember the theorem, and to guess others: *count the freedom, and take away the names.*
+Now count again. There were $n^2 + 2n$ unknown numbers, and it seemed hopeless. But nobody at the keyhole can see the names, and a change of names has $n^2$ numbers. (Here even the common factor counts, for it changes the arrow $v$.) What is left is $2n$. This is no proof, but it is a good way to remember the theorem, and to guess others: *count the freedom, and take away the names.*
 
 :::answer 2
 Arrows, lines, a table, a keyhole. **How much must one see of a movement to know all of it?** What could never be seen, whatever one did?
@@ -747,9 +747,9 @@ Let $u$ be an arrow at a right angle to the mirror. How do $v$ and its image dif
 +++ Another hint
 If you are unlucky, the arrow that you ask for lies in the mirror. What do you know then?
 +++ Ours
-A reflection moves each arrow at a right angle to the mirror. So if $v$ goes to $v' \neq v$, then $v - v'$ is a multiple of $u$, and the mirror is known: it consists of all arrows at a right angle to $v - v'$. *One arrow is enough, if it moves.*
+A reflection changes an arrow only by a multiple of $u$. So if $v$ goes to $v' \neq v$, then $v - v'$ is a multiple of $u$, and the mirror is known: it consists of all arrows at a right angle to $v - v'$. *One arrow is enough, if it moves.*
 
-If $v$ stays, it lies in the mirror. In the plane the mirror is a line, and so one knows it as well. There one arrow is always enough.
+If $v \neq 0$ stays, it lies in the mirror. In the plane the mirror is a line, and so one knows it as well. There one arrow other than $0$ is always enough.
 
 In space a $v \neq 0$ that stays leaves all planes through $v$ possible. Then ask for a second arrow that is no multiple of $v$. If it moves, the mirror is known. If it stays, the mirror contains both arrows, and it is known too. So two are always enough, and one question that always succeeds does not exist.
 

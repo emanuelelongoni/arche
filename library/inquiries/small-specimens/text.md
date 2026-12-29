@@ -14,7 +14,6 @@ Now somebody writes a strange letter on each motion, and then takes the paper aw
 
 Could you find the paper again?
 
-
 :::try twice
 Begin with the motions that undo themselves: done twice, they are nothing, but once they are not. Which ones are they?
 +++ A hint
@@ -329,7 +328,13 @@ It forgets nothing more. Lines, points, midpoints, right angles and equal distan
 
 So gaps alone do no harm. Now let us fill some of them. We allow all numbers $a + b\sqrt2$ with fractions $a$ and $b$. They can be added, subtracted, multiplied and divided, and one stays among them, because $\frac1{a + b\sqrt2} = \frac{a - b\sqrt2}{a^2 - 2b^2}$. The new paper consists of the points $(x, y)$ whose coordinates are both such numbers. It has more points than the last one, and all its points with fractions are still there. The dictionary is right again, for the same reasons.
 
-One would think that a fuller paper is remembered better. *But now there is a new renaming.* To see it, change the sign of $\sqrt2$ everywhere:
+:::try more
+The new paper has more points than the last one, and fewer gaps. Will its group remember more, less, or the same? Guess, and give a reason.
++++ Ours
+The paper with the fractions has already forgotten nothing but its size, so more is not possible. "The same" seems a safe guess, for why should new points harm the old ones? The next picture decides.
+:::
+
+Change the sign of $\sqrt2$ everywhere:
 $$\sigma(a + b\sqrt2) = a - b\sqrt2 .$$
 
 :::piece other
@@ -363,7 +368,7 @@ It is the law on "between". One needs a point $S = (r, h)$ with $h^2 = r(1 - r)$
 A positive number need not be a square here, so our sentence for "between" is no longer right. And no other sentence can take its place, for $\Sigma$ keeps every sentence about products and does not keep "between".
 :::
 
-The paper with fractions forgets only its size, the paper with $\sqrt2$ forgets much more, and the whole plane again only its size. So the gaps do not decide it. What decides is whether *the numbers themselves* can be renamed so that sums and products are kept. The fractions cannot: $1$ stays, and with it everything. The numbers $a + b\sqrt2$ can, because nothing in their sums and products distinguishes $\sqrt2$ from $-\sqrt2$. In the full plane this is distinguished: $\sqrt2$ is a square there, and $-\sqrt2$ is not.
+The paper with fractions forgets only its size, the paper with $\sqrt2$ forgets much more, and the whole plane again only its size. So the gaps do not decide it. What decides is whether *the numbers themselves* can be renamed so that sums and products are kept. The fractions cannot: $1$ stays, and with it everything. The numbers $a + b\sqrt2$ can, because nothing in their sums and products distinguishes $\sqrt2$ from $-\sqrt2$. In the full plane this is distinguished: $\sqrt2$ is a square there, and $-\sqrt2$ is not. That nothing but a renaming of the numbers can make a freedom beyond the size is shown in the reading that follows.
 
 :::read R:dev.geo.affine.lines.where-did-it-go | Must a map that keeps straight lines be linear?
 There one asks for less, only that lines go to lines, and nothing about right angles. The answer shows that every freedom beyond the affine maps comes from a renaming of the numbers.
@@ -454,7 +459,7 @@ If one doubles all turns, the half turn goes to nothing. So we double only a par
 
 Every number $x$ is a fraction $r$ plus a sum $v$ of fractions times chosen numbers other than $1$. And every fraction can be written as $r = \frac u{5^k} + \frac mn$, where $5$ does not divide $n$. (If the denominator of $r$ is $5^kn$, write the numerator as $un + m5^k$.) Up to whole numbers there is only one way to do this. For if $\frac u{5^k} + \frac mn$ is a whole number, then $\frac u{5^k}$ has a denominator that divides $n$, so both parts are whole numbers.
 
-Our rule carries the turn by $\frac u{5^k} + \frac mn + v$ to the turn by $2\frac u{5^k} + \frac mn + v$. It respects sums. If the result is a whole number, then $v = 0$ and $2\frac u{5^k}$ is a whole number, and since $5^k$ is odd, $\frac u{5^k}$ is one, too. So only nothing goes to nothing, and the rule is one to one. Every turn is reached, because $\frac u{5^k}$ is up to a whole number the double of $\frac{5^k + 1}2 \cdot \frac u{5^k}$. And $\frac15$ goes to $\frac25$.
+Our rule carries the turn by $\frac u{5^k} + \frac mn + v$ to the turn by $2\frac u{5^k} + \frac mn + v$. It respects sums. If the result is a whole number, then $v = 0$, and by what we have just seen $2\frac u{5^k}$ and $\frac mn$ are whole numbers. Since $5^k$ is odd, $\frac u{5^k}$ is one, too. So only nothing goes to nothing, and the rule is one to one. Every turn is reached, because $\frac u{5^k}$ is up to a whole number the double of $\frac{5^k + 1}2 \cdot \frac u{5^k}$. And $\frac15$ goes to $\frac25$.
 
 It can be extended to the reflections as before, because $-x$ goes to minus the image of $x$.
 :::
@@ -496,7 +501,7 @@ For the last one find two planes in which $[0, 1, -1]$ lies.
 +++ Ours
 The first three axes are perpendicular to each other, and so are their images. Some turn carries the images back.
 
-The half turn about $[1,1,0]$ is perpendicular to $[0,0,1]$ and exchanges $[1,0,0]$ and $[0,1,0]$. Only one other axis does both, $[1,-1,0]$. So $[1,1,0]$ goes to itself or to $[1,-1,0]$. In the second case we do the half turn about $[1,0,0]$ afterwards. It carries $[1,-1,0]$ to $[1,1,0]$ and leaves the first three axes alone. In the same way $[1,0,1]$ goes to itself or to $[1,0,-1]$, and here the half turn about $[0,0,1]$ helps, which also leaves $[1,1,0]$ alone.
+The half turn about $[1,1,0]$ is perpendicular to $[0,0,1]$ and exchanges $[1,0,0]$ and $[0,1,0]$. Only one other axis does both, $[1,-1,0]$. So $[1,1,0]$ goes to itself or to $[1,-1,0]$. In the second case we do the half turn about $[0,1,0]$ afterwards. It carries $[1,-1,0]$ to $[1,1,0]$ and leaves the first three axes alone. In the same way $[1,0,1]$ goes to itself or to $[1,0,-1]$, and here the half turn about $[0,0,1]$ helps, which also leaves $[1,1,0]$ alone.
 
 The axis $[0,1,-1]$ lies in the plane of $[0,1,0]$ and $[0,0,1]$ and in the plane of $[1,1,0]$ and $[1,0,1]$. These are different planes, so it is the only one, and it stays where it is.
 :::
@@ -504,9 +509,16 @@ The axis $[0,1,-1]$ lies in the plane of $[0,1,0]$ and $[0,0,1]$ and in the plan
 :::piece ball
 :::
 
-*On the left are five axes, on the right the axes to which a renaming carries them, after the first three have been laid back.* Only half turns about the first three axes are allowed now. Can you bring the last two home? When all five are home, the sixth follows, and you can move the number $x$.
+*On the left are five axes, on the right the axes to which a renaming carries them, after the first three have been laid back.* Only the half turns about axis 2 and axis 3 are allowed now. Can you bring the last two home? When all five are home, the sixth follows, and you can move the number $x$.
 
 The axis $[1, x, 0]$ lies in the plane of the first two, and is not the second. So its image has the form $[1, f(x), 0]$, with a map $f$ of the numbers, and $f(0) = 0$, $f(1) = 1$. The half turn about $[0,1,-1]$ carries $[1,x,0]$ to $[1,0,x]$. It stays, so $[1,0,x]$ goes to $[1,0,f(x)]$ with the same $f$.
+
+So a renaming of the ball, too, has become a map of the numbers. Which numbers can a ball calculate with?
+
+:::piece reckon
+:::
+
+*Choose $x$ and $x'$, and move $y'$ until the two axes are perpendicular.* Each success is written down. Begin with $x = 2$, $x' = 1$, then take $x = 2$, $x' = -1.5$. By which rule does $y'$ come from the other two?
 
 :::try ballnumbers
 Show that $[1, x, y]$ goes to $[1, f(x), f(y)]$. Then use a right angle, to show that $f(xy) = f(x)f(y)$ and $f(x + y) = f(x) + f(y)$.
@@ -539,7 +551,7 @@ So the axes $[1, x, y]$ stay where they are. The other axes lie in the plane tha
 Here even the size is not lost. If the ball is enlarged from its centre, every turn stays the turn that it was, so the table has no size that it could lose. *The group of the ball knows every angle.* On the pinned paper $72°$ and $144°$ could not be told apart. As turns of a ball they can, although each axis for itself has the same turns as the pinned paper has. A wild renaming of one pinned paper cannot be extended to the whole ball. What makes the difference is that the axes can be compared with each other.
 
 :::found
-Points and lines stand in the group as the elements that are nothing if they are done twice, and right angles are what commutes. The right angle brings in the square, the square brings in the order, and the order holds every number fast. Then only the size can be lost. Where the numbers themselves can be renamed, the group confuses near and far, and the pentagon with its star. Where there is only one centre in the plane, it does not even know the products of numbers, and forgets nearly every angle.
+Points and lines stand in the group as the elements that are nothing if they are done twice, and right angles are what commutes. The right angle brings in the square, the square brings in the order, and the order holds every number fast. Then only the size can be lost. Where the numbers themselves can be renamed, the group confuses near and far, and on one such paper even the pentagon with its star. Where there is only one centre in the plane, it does not even know the products of numbers, and forgets nearly every angle.
 :::
 
 # Your turn
@@ -603,9 +615,9 @@ The swap $(i\,j)$ is the only one in $T_i$ and $T_j$. A renaming that carries sw
 
 ## Still open
 
-**How hard is it to compare two tables?** Two finite groups are given by their tables, each with $n$ letters. Are they the same but for the names? One can try all images of a few elements from which everything can be made, and there are never more than about $\log_2 n$ of them. So about $n^{\log n}$ steps are enough. Nobody knows whether a fixed power of $n$ is enough. In 2023 [Xiaorui Sun](https://arxiv.org/abs/2303.15412) found a faster way for a class of groups that had long stood in the way of every improvement of this kind. It still needs more steps than any fixed power of $n$. The question itself is open.
+**How hard is it to compare two tables?** Two finite groups are given by their tables, each with $n$ letters. Are they the same but for the names? One can try all images of a few elements from which everything can be made, and there are never more than about $\log_2 n$ of them. So about $n^{\log n}$ steps are enough. Nobody knows whether a fixed power of $n$ is enough. In 2023 [Xiaorui Sun](https://arxiv.org/abs/2303.15412) found a faster way for a class of groups that had long been regarded as a main obstacle to a much faster way. The bound for its steps is still larger than any fixed power of $n$. The question itself is open.
 
-**Numbers from a group.** Take all numbers that satisfy an equation with fractions as coefficients, and all renamings of this set of numbers that respect sums and products. They form a group. If one begins with a larger field, made from the fractions and finitely many such numbers, one gets another group in the same way. Jürgen Neukirch and Kôji Uchida showed that [this group still tells which field was taken](https://arxiv.org/abs/1909.08829), if one is also told which of its elements are near each other. Alexander Grothendieck asked for much more. For certain curves even the points with coordinates in the field should be found again in a group that belongs to the curve. This is his *section conjecture*, and [in 2026 it is still open](https://jtnb.centre-mersenne.org/articles/10.5802/jtnb.1362/).
+**Numbers from a group.** Take all numbers that satisfy an equation with fractions as coefficients, and all renamings of this set of numbers that respect sums and products. They form a group. Now take a larger field, made from the fractions and finitely many such numbers, and only those renamings that leave every number *of this field* where it is. They form a smaller group. Jürgen Neukirch and Kôji Uchida showed that [this group still tells which field was taken](https://arxiv.org/abs/1909.08829), up to a renaming of the numbers, if one is also told which of its elements are near each other. Alexander Grothendieck asked for much more. For certain curves even the points with coordinates in the field should be found again in a group that belongs to the curve. This is his *section conjecture*, and [in 2026 it is still open](https://jtnb.centre-mersenne.org/articles/10.5802/jtnb.1362/).
 
 :::answer 3
 **What can be found again if only the group is left?** Somebody gives you a table of products and says that it comes from a figure. What would you do first, and what would you never ask?
@@ -616,5 +628,5 @@ Everything that can be said with products, and nothing that a renaming changes. 
 
 How much is lost is decided by the renamings. For the plane they are the similarities, and only the size is lost. For the ball nothing is. What holds the numbers fast is that they can be multiplied and that every positive one has a root. Then there is an order, and between the fractions there is no room.
 
-Where the numbers can be renamed, the group is a bad witness. It sees every line and every right angle, and it takes a star for a pentagon.
+Where the numbers can be renamed, the group is a bad witness. It sees every line and every right angle, and on the right paper it takes a star for a pentagon.
 :::

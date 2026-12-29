@@ -96,9 +96,9 @@ export const sayDials = (d, k) => {
   const [l, r] = d.home.map((h) => isHome(h, k)), one = `After ${k} ${k === 1 ? "step" : "steps"}`;
   if (!k) return "Both pointers are home.";
   if (k === 60 && !d.home[0]) return "After 60 steps neither pointer is home. We stop here, but it would go on like this for ever, for √2 and √3 are not fractions.";
-  if (l && r) return `${one} both pointers are home.`;
-  if (l || r) return `${one} only the ${l ? "left" : "right"} pointer is home. The table can tell the two turns apart.`;
-  return `${one} neither pointer is home.`;
+  if (l && r) return `${one} both pointers are home.${k === 60 ? " We stop here." : ""}`;
+  if (l || r) return `${one} only the ${l ? "left" : "right"} pointer is home. The table can tell the two turns apart.${k === 60 ? " We stop here." : ""}`;
+  return `${one} neither pointer is home.${k === 60 ? " We stop here." : ""}`;
 };
 
 // ---- The ball. The images of [1,0,0], [0,1,0], [0,0,1] are at home; the other two are [1, a, 0] and [1, 0, b] with a, b = 1 or -1.

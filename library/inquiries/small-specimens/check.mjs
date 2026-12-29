@@ -84,6 +84,7 @@ for (let k = 0; k < 50; k++) { const p = pt(), a = 3 * rnd(), d = 360 * rnd(), q
   assert.equal(mod(f([1, 5])), "2/5"); assert.equal(mod(f([1, 2])), "1/2");
   for (const b of [5, 15, 50, 60, 75]) { const seen = new Set(); for (let a = 0; a < b; a++) { seen.add(mod(f([a, b]))); assert.equal(whole(f([a, b])), a === 0); for (let c = 0; c < b; c++) { const [p, q] = [f([a, b]), f([c, b])]; assert.equal(mod(f([a + c, b])), mod([p[0] * q[1] + q[0] * p[1], p[1] * q[1]])); } } assert.equal(seen.size, b); }
 }
+for (const x of [-2, 0.5, 2]) for (const u of [-1.5, 1]) near([1, x, 1].reduce((s, v, i) => s + v * [1, u, -1 - x * u][i], 0), 0);
 // the ball piece: from each start the half turns lead home, and the sixth axis exchanges the two thin ones
 for (const f of [[1, -1], [-1, -1], [-1, 1]]) assert([1, 2, 3].some((i) => X.ballHome(X.ballTurn(f, i))));
 for (const x of [-3, 0.4, 2]) X.halfTurn([0, 1, -1])([1, x, 0]).forEach((v, i) => near(-v, [1, 0, x][i]));

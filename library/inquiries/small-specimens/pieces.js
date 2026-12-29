@@ -18,6 +18,11 @@ const long = (parent, [p, d], cls) => {
 const poly = (parent, list, cls) => S("polyline", { points: list.map((p) => p.map((x) => x.toFixed(1)).join()).join(" "), class: cls }, parent);
 const held = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
+/** An axis of the ball, seen from a place in front: right, up, towards the eye. */
+const see = (v) => {
+  const l = Math.hypot(...v), [a, b, c] = v.map((t) => t / l);
+  return [-0.42 * a + 0.9 * b - 0.09 * c, -0.27 * a - 0.03 * b + 0.96 * c, 0.866 * a + 0.43 * b + 0.26 * c];
+};
 /** One button that stays pressed. */
 const toggle = (words, act) => {
   let on = false;
@@ -98,7 +103,7 @@ export const pieces = {
       poly(under, [P, Q, R, P], "tri");
       const flat = !O || Math.hypot(O[0] - 360, O[1] - 220) > 6000;
       if (apart) long(under, u, "mid mid--u"), long(under, v, "mid mid--v"), third && long(under, X.middleLine(P, R), "mid mid--w");
-      if (apart && !flat) way && X.far(O, P) > 1 && long(under, [O, [P[0] - O[0], P[1] - O[1]]], "mid mid--d"), spot(under, O, 9, "centre");
+      if (apart && !flat) way && X.far(O, P) > 1 && long(under, [O, [P[0] - O[0], P[1] - O[1]]], "mid mid--d"), spot(under, O, 9, "centre"), text(under, [O[0] + 24, O[1] + 34], "mid__name mid__name--o", "O");
       const name = (l, w, p, q) => {
         const d = Math.hypot(...l[1]) || 1, s = (l[1][0] * ((p[0] + q[0]) / 2 - 360) + l[1][1] * ((p[1] + q[1]) / 2 - 220)) > 0 ? 1 : -1;
         text(under, [held(l[0][0] + (s * 34 * l[1][0]) / d + 14, 14, 700), held(l[0][1] + (s * 34 * l[1][1]) / d, 24, 430)], "mid__name", w);
@@ -106,7 +111,7 @@ export const pieces = {
       if (apart) name(u, "u", P, Q), name(v, "v", Q, R), third && name(X.middleLine(P, R), "w", P, R);
       grips.forEach((g) => g.draw());
       const out = !flat && (O[0] < 0 || O[0] > 720 || O[1] < 0 || O[1] > 440) ? " O lies outside the picture." : "";
-      says.textContent = !apart ? "Two corners lie on each other." : flat ? "The corners lie on one line, or so nearly that the folds meet very far away, if at all." : (third ? "u carries P to Q, v carries Q to R, and w carries P to R. The three folds meet in O." : "u carries P to Q, and v carries Q to R. They meet in O.") + out;
+      says.textContent = !apart ? "Two corners lie almost on each other." : flat ? "The corners lie on one line, or so nearly that the folds meet very far away, if at all." : (third ? "u carries P to Q, v carries Q to R, and w carries P to R. The three folds meet in O." : "u carries P to Q, and v carries Q to R. They meet in O.") + out;
     };
     for (const k of ["P", "Q", "R"]) {
       const g = grip(svg, { cls: "grip--corner", step: 12, label: () => `Corner ${k}`, at: () => at[k], to: ([x, y]) => ((at[k] = [held(x, 20, 700), held(y, 20, 420)]), draw()) });
@@ -201,11 +206,7 @@ export const pieces = {
 
   ball(box) {
     const svg = picture(box, "0 0 760 400", "Two balls with numbered axes, on the left as they were and on the right after a renaming"), says = line();
-    let flips = [-1, 1], turn = 0, x = 0.4;
-    const see = (v) => {
-      const l = Math.hypot(...v), [a, b, c] = v.map((t) => t / l);
-      return [-0.42 * a + 0.9 * b - 0.09 * c, -0.27 * a - 0.03 * b + 0.96 * c, 0.866 * a + 0.43 * b + 0.26 * c];
-    };
+    let flips = [-1, -1], turn = 0, x = 0.4;
     const draw = () => {
       svg.replaceChildren();
       const home = X.ballHome(flips);
@@ -228,7 +229,7 @@ export const pieces = {
       says.textContent = home ? "All five are home, and so axis 6 = [0, 1, −1] stays too. The two thin axes on the left are [1, x, 0] and [1, 0, x]. The half turn about axis 6 exchanges them." : `${flips[0] < 0 && flips[1] < 0 ? "Axes 4 and 5 are" : flips[0] < 0 ? "Axis 4 is" : "Axis 5 is"} not yet at home.`;
     };
     const range = slider("$x$", -3, 3, 0.1, x, (v) => ((x = v), draw()));
-    box.append(side(says, buttons([1, 2, 3].map((i) => [`Half turn about ${i}`, () => ((flips = X.ballTurn(flips, i)), draw())])), buttons([["Another renaming", () => ((flips = [[1, -1], [-1, -1], [-1, 1]][turn++ % 3]), draw())]]), range));
+    box.append(side(says, buttons([2, 3].map((i) => [`Half turn about ${i}`, () => ((flips = X.ballTurn(flips, i)), draw())])), buttons([["Another renaming", () => ((flips = [[-1, 1], [1, -1], [-1, -1]][turn++ % 3]), draw())]]), range));
     draw();
   },
 
@@ -312,6 +313,32 @@ export const pieces = {
       says.textContent = X.sayDials(d, k);
     };
     box.append(side(says, buttons([["One step", () => ((k = Math.min(k + 1, 60)), draw())], ["Back to the start", () => ((k = 0), draw())]]), choice([["fifth", "1/5 and 2/5"], ["sixth", "1/6 and 1/3"], ["mixed", "1/8 and 3/8"], ["root", "√2 and √3"]], "fifth", (x) => ((d = X.dials[x]), (k = 0), draw()))));
+    draw();
+  },
+
+  reckon(box) {
+    const svg = picture(box, "0 0 760 400", "A ball with two axes, and the angle between them"), says = line(), found = el('<p class="found-list" aria-live="polite"></p>');
+    let x = 1, u = 0.5, y = 1, list = [];
+    const draw = () => {
+      svg.replaceChildren();
+      const c = [220, 200], right = Math.abs(1 + x * u + y) < 1e-9, a = [1, x, 1], b = [1, u, y], dot = 1 + x * u + y, angle = (Math.acos(Math.abs(dot) / Math.hypot(...a) / Math.hypot(...b)) * 180) / Math.PI;
+      spot(svg, c, 178, "dial");
+      for (const v of [[1, 0, 0], [0, 1, 0], [0, 0, 1]]) {
+        const [p, q] = see(v);
+        seg(svg, [c[0] - 178 * p, c[1] + 178 * q], [c[0] + 178 * p, c[1] - 178 * q], "axis axis--back");
+      }
+      for (const [v, cls] of [[a, "axis axis--four"], [b, "axis axis--six"]]) {
+        const [p, q, d] = see(v).map((t) => t * (see(v)[2] < 0 ? -1 : 1));
+        seg(svg, c, [c[0] - 178 * p, c[1] + 178 * q], `${cls} axis--back`), seg(svg, c, [c[0] + 178 * p, c[1] - 178 * q], cls), spot(svg, [c[0] + 178 * p, c[1] - 178 * q], 13, `knob ${cls}`);
+      }
+      text(svg, [580, 110], "axis__name axis__name--four", `[1, ${num(x, 1)}, 1]`), text(svg, [580, 170], "axis__name axis__name--six", `[1, ${num(u, 1)}, ${num(y, 2)}]`);
+      text(svg, [580, 262], "axis__angle", right ? "90°" : `${num(Math.min(angle, 89.9), 1)}°`), text(svg, [580, 302], "axis__name", "between the axes");
+      if (right && !list.some(([p, q]) => p === x && q === u)) list = [...list.slice(-3), [x, u, y]];
+      found.textContent = `Found: ${list.map(([p, q, r]) => `x = ${num(p, 1)}, x′ = ${num(q, 1)}, y′ = ${num(r, 2)}`).join("; ") || "nothing yet"}.`;
+      says.textContent = right ? "The two axes are perpendicular. Their half turns commute." : "The two axes are not perpendicular.";
+    };
+    const round = (v, k) => Math.round(v * k) / k;
+    box.append(side(says, slider("$x$", -2, 2, 0.5, x, (v) => ((x = round(v, 2)), draw())), slider("$x'$", -2, 2, 0.5, u, (v) => ((u = round(v, 2)), draw())), slider("$y'$", -5, 3, 0.25, y, (v) => ((y = round(v, 4)), draw())), found));
     draw();
   },
 };

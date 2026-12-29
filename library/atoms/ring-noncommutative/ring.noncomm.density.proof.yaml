@@ -49,3 +49,10 @@ lean:
   scope: Induction on finite subsets factors the omitted coordinate through the other coordinates under the contrary
     kernel inclusion. Decomposition into coordinate endomorphisms contradicts independence, so simplicity gives
     the individual interpolators to sum.
+requires:
+- atom: ring.noncomm.simple-module
+  capability: apply
+  reason: A submodule of a simple module that is not zero is everything.
+- atom: ring.noncomm.schur
+  capability: state
+  reason: The linear maps from the module to itself form a division ring.

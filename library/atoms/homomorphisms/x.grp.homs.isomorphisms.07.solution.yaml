@@ -17,14 +17,11 @@ source:
 solves: x.grp.homs.isomorphisms.07
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]],
-    [[tech.compare-sizes-to-force-equality]].'
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]].'
 - atom: tech.define-on-generators-and-check-relations
-  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]],
-    [[tech.compare-sizes-to-force-equality]].'
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]].'
 - atom: tech.pin-down-a-map-by-generator-images
-  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]],
-    [[tech.compare-sizes-to-force-equality]].'
+  citation: '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]].'
 references:
 - grp.cosets.lagrange
 - grp.free.von-dyck
@@ -42,6 +39,12 @@ annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]], [[tech.compare-sizes-to-force-equality]].'
   related_uses:
-  - Composing one fixed isomorphism with each automorphism of $S_3$ gives the six; so this count is the
-    order of the automorphism group of $S_3$, studied in [[grp.homs.automorphism-group]] and [[grp.permutations.aut-of-sn]].
+  - Composing one fixed isomorphism with each automorphism of $S_3$ gives the six; so this count is the order of
+    the automorphism group of $S_3$, studied in [[grp.homs.automorphism-group]] and [[grp.permutations.aut-of-sn]].
     Counting homomorphisms by the images of generators is the subject of [[grp.free.von-dyck]].
+lean:
+  path: lean/Arche/Lessons/Sol/First/B02.lean
+  declaration: Arche.Lessons.Sol.First.B02.isomorphismsD3S3
+  scope: There are exactly six isomorphisms from D3 to S3, and each pair of a 3-cycle for r and a transposition
+    for s is realised by exactly one. The alternative construction by numbering the corners of the triangle is left
+    out.

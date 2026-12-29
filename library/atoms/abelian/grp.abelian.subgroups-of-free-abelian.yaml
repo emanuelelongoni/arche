@@ -22,3 +22,10 @@ relations:
   reason: The last-coordinate proof here and the lifting proof of the theorem of lesson 02 run the same induction, projecting a subgroup
     of Z^n onto the last coordinate; here the splitting theorem is applied to that projection, which adds
     the independence of the generators found there.
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The group and its subgroups are free abelian.
+- atom: grp.abelian.rank-well-defined
+  capability: state
+  reason: It makes the rank of such a group a definite number.

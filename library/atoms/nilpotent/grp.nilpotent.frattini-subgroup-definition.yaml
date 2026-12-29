@@ -15,3 +15,10 @@ source:
 references:
 - grp.foundations.q-no-maximal-subgroup
 - grp.pgroups.frattini-of-p-group
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The Frattini subgroup is the intersection of these subgroups.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The intersection is characteristic.

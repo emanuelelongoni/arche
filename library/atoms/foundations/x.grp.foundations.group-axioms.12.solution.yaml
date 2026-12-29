@@ -42,7 +42,12 @@ annotations:
   - '[[tech.transport-structure-along-an-isomorphism]] to get the axioms from the classes; [[tech.drop-a-hypothesis]]
     for the last paragraph.'
   related_uses:
-  - Replacing classes by chosen representatives and carrying the operation across is also how the residues
-    $0, \dots, n-1$ with addition mod $n$ are made into a group that is not a subgroup of $\mathbb{Z}$,
-    in lesson 5 (`grp.foundations.eg-residues-are-not-a-subgroup-of-z`). The same choice of representatives
-    defines the quotient group [[grp.cosets.quotient-group]] in coordinates.
+  - Replacing classes by chosen representatives and carrying the operation across is also how the residues $0, \dots,
+    n-1$ with addition mod $n$ are made into a group that is not a subgroup of $\mathbb{Z}$, in lesson 5 (`grp.foundations.eg-residues-are-not-a-subgroup-of-z`).
+    The same choice of representatives defines the quotient group [[grp.cosets.quotient-group]] in coordinates.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B22.lean
+  declaration: Arche.Lessons.Sol.L1.B22.coprimeResidues
+  scope: For every n at least 2 the coprime residues with multiplication mod n form an abelian group with identity
+    1 and order phi(n), and for n = 1 the set is empty. The commentary on where n at least 2 is used in the proof
+    is left out.

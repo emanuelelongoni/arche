@@ -42,3 +42,13 @@ relations:
   target: grp.zoo.v4
   reason: The copy of V_4 made of the identity and the three double transpositions is a normal subgroup
     of S_4 with quotient S_3 (Exercise 14).
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It defines the group for any set.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The even permutations form this subgroup.
+- atom: grp.permutations.sign
+  capability: read
+  reason: The even permutations are those of sign 1.

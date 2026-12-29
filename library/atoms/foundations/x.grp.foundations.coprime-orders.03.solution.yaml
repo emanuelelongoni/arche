@@ -19,9 +19,8 @@ source:
 solves: x.grp.foundations.coprime-orders.03
 techniques:
 - atom: tech.drop-a-hypothesis
-  citation: '[[tech.drop-a-hypothesis]]: (a) drops coprimality and (d) drops commutativity from the theorem
-    on coprime orders, and each has a witness; (c) shows that for commuting elements coprimality is necessary
-    as well as sufficient.'
+  citation: '[[tech.drop-a-hypothesis]]: (a) drops coprimality and (d) drops commutativity from the theorem on coprime
+    orders, and each has a witness; (c) shows that for commuting elements coprimality is necessary as well as sufficient.'
 references:
 - grp.cosets.lagrange
 - grp.foundations.false-commuting-product-order-is-lcm
@@ -31,9 +30,14 @@ references:
 - tech.drop-a-hypothesis
 annotations:
   technique_note:
-  - '[[tech.drop-a-hypothesis]]: (a) drops coprimality and (d) drops commutativity from the theorem on
-    coprime orders, and each has a witness; (c) shows that for commuting elements coprimality is necessary
-    as well as sufficient.'
+  - '[[tech.drop-a-hypothesis]]: (a) drops coprimality and (d) drops commutativity from the theorem on coprime orders,
+    and each has a witness; (c) shows that for commuting elements coprimality is necessary as well as sufficient.'
   related_uses:
   - '[[grp.foundations.false-commuting-product-order-is-lcm]]; [[grp.foundations.false-order-of-product-divides-lcm]],
     which is (b) without commutativity; [[grp.cosets.lagrange]] and its converse.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B11.lean
+  declaration: Arche.Lessons.Sol.L1.B11.true_or_false_on_product_orders
+  scope: 'The four verdicts: (a) and (d) are refuted, (b) is proved for every commutative group and (c) for every
+    group with commuting elements of finite order. The counterexamples are stated: a = b = 1 in Z/2 with sum 0 of
+    order 1 and not 4, and (12), (123) in S3 of orders 2 and 3 with product (23) of order 2.'

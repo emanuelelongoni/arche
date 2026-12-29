@@ -41,8 +41,8 @@ references:
 - x.grp.cosets.poincare.14.solution
 annotations:
   related_uses:
-  - '[[grp.cosets.false-proper-subgroup-infinite-index]], which contrasts $2\mathbb{Z}$ in $\mathbb{Z}$ with
-    $\mathbb{Q}$; [[grp.foundations.q-no-maximal-subgroup]].'
+  - '[[grp.cosets.false-proper-subgroup-infinite-index]], which contrasts $2\mathbb{Z}$ in $\mathbb{Z}$ with $\mathbb{Q}$;
+    [[grp.foundations.q-no-maximal-subgroup]].'
 title: Finite residuals of three groups
 gist: The residuals of the integers, the rationals and their product are zero, all the rationals and the rational
   factor respectively.
@@ -84,7 +84,13 @@ requires:
 relations:
 - relation: uses
   target: x.grp.cosets.poincare.14.solution
-  reason: It proves that every subgroup of finite index contains a normal subgroup of finite index, which the closing remark uses to take the subgroups normal.
+  reason: It proves that every subgroup of finite index contains a normal subgroup of finite index, which the closing
+    remark uses to take the subgroups normal.
 - relation: uses
   target: grp.cosets.false-infinite-intersection-finite-index.witness
-  reason: It carries out the calculation that the subgroups $n\mathbb{Z}$ with $n\ge1$ meet only in $0$, which the first step quotes.
+  reason: It carries out the calculation that the subgroups $n\mathbb{Z}$ with $n\ge1$ meet only in $0$, which the
+    first step quotes.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B53.lean
+  declaration: Arche.Lessons.Sol.L1.B53.residuals
+  scope: The three finite residuals. The closing remarks on residual finiteness are left out.

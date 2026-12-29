@@ -18,3 +18,10 @@ relations:
   target: grp.extensions.maschke
   reason: The averaging operator whose trace is taken is the one that the projection-averaging proof of Maschke's theorem applies
     to a projection; here it is applied to vectors.
+requires:
+- atom: grp.extensions.character
+  capability: read
+  reason: The average is taken of the values of the character.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: It defines the action whose fixed vectors are counted.

@@ -38,10 +38,10 @@ annotations:
   technique_note:
   - '[[tech.count-elements-by-order]], in (c).'
   related_uses:
-  - 'The same group and a close count appear in [[x.grp.cosets.lagrange.18]], where it shows that $24$
-    is not an order for which the converse of Lagrange''s theorem holds; the data sheet is [[grp.zoo.sl2-f3]].
-    Part (a) shows that the hypothesis of [[grp.actions.smallest-prime-index]] cannot be dropped: $3$
-    is not the smallest prime dividing $12$, and this subgroup of index $3$ is not normal.'
+  - 'The same group and a close count appear in [[x.grp.cosets.lagrange.18]], where it shows that $24$ is not an
+    order for which the converse of Lagrange''s theorem holds; the data sheet is [[grp.zoo.sl2-f3]]. Part (a) shows
+    that the hypothesis of [[grp.actions.smallest-prime-index]] cannot be dropped: $3$ is not the smallest prime
+    dividing $12$, and this subgroup of index $3$ is not normal.'
 requires:
 - atom: grp.zoo.dn
   capability: read
@@ -52,3 +52,8 @@ requires:
 - atom: grp.cosets.index-two-contains-squares
   capability: apply
   reason: A subgroup of index 2 contains every element of odd order and every square.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B39.lean
+  declaration: Arche.Lessons.Sol.L1.B39.ex14
+  scope: All three examples with their subgroups, conjugates and element orders in SL2 over F3, and the remark that
+    S4 and A4 times C2 each have exactly one subgroup of index two.

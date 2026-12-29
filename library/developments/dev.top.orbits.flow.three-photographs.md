@@ -99,7 +99,7 @@ Let $\varphi$ be a flow on a Hausdorff space and $x$ a point. Exactly one of the
 
 That the space is a *Hausdorff space* means that two different places have neighbourhoods without a common point. We need it so that a sequence cannot have two limits. In a metric space this is always so.
 
-In the third case the lamp never comes back *exactly*. It may still come as close as one likes, again and again. Compare [the walk with short steps](/read/dev.top.orbits.limit-set.short-steps-for-ever).
+In the third case the lamp never comes back *exactly*. It may still come as close as one likes, again and again. For example, on the surface of a ring one can go round in both directions at once, with speeds whose quotient is not a fraction. Such a way comes near every place of the surface.
 
 ## Which steps are photographs of a flow?
 
@@ -114,7 +114,7 @@ No. Under the flow $x$ is back after $2$ seconds, and it is not at rest. So its 
 :::
 
 :::atom top.orbits.step-of-a-flow | What the steps of a flow have in common
-Let $\varphi$ be a flow on a Hausdorff space and $T = \varphi_1$. For every $m \ge 1$ there is a homeomorphism $S$ with $S^m = T$. If $T$ has a point with the least period $n \ge 2$, it has infinitely many of them, and they fill a circle.
+Let $\varphi$ be a flow on a Hausdorff space and $T = \varphi_1$. For every $m \ge 1$ there is a homeomorphism $S$ with $S^m = T$. If $T$ has a point with the least period $n \ge 2$, then the orbit of this point under the flow is a circle, and all points of the circle have the least period $n$ under $T$. So there are infinitely many of them.
 :::
 
 So a step with exactly one cycle of two points does not come from a flow, however smooth it is.

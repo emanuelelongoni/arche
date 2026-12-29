@@ -45,7 +45,7 @@ export default function Means() {
           <p>
             Their product is {Number((u * v).toFixed(9))}. Their difference is {Math.abs(u - v) < 1e-9 ? "smaller than a thousand-millionth" : Number(Math.abs(u - v).toPrecision(3)).toString().replace(/e-(\d+)/, " · 10^−$1")}.
           </p>
-          <p>{a === b ? "This pair stays where it is." : n === 0 ? "Where on the curve will it end? Say it before you take a step." : n < 4 ? "Compare the difference with the one before." : "The numbers agree as far as they are shown. Which number is this? Only the first pair was needed."}</p>
+          <p>{a === b ? "This pair stays where it is." : n === 0 ? "Where on the curve will it end? Say it before you take a step." : u.toFixed(9) !== v.toFixed(9) ? "Compare the difference with the one before." : "The numbers agree as far as they are shown. Which number is this? Only the first pair was needed."}</p>
           <p className="hands__acts">
             <Act on={() => setN(n + 1)} off={n > 5 || a === b}>
               Take a step

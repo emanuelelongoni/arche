@@ -19,7 +19,7 @@ $$128\,t^8 - 256\,t^6 + 160\,t^4 - 32\,t^2 - t + 1 = 0 .$$
 How many real solutions would you expect, and how would you look for them?
 :::
 
-Nobody has a formula for equations of degree eight. And yet the solutions of this one fit on one line, and one can find them without looking at the equation at all. One only has to notice that $c$ is a very simple motion with inconvenient names.
+For equations of degree eight there is no general formula with roots, as there is for degree two. And yet the solutions of this one fit on one line, and one can find them without looking at the equation at all. One only has to notice that $c$ is a very simple motion with inconvenient names.
 
 ## Other names
 
@@ -178,7 +178,7 @@ There is none. $R$ commutes with $T$, for $R(T(x)) = R(R(R(x))) = T(R(x))$. And 
 In general there is a root exactly if for each even $p$ the number of cycles with $p$ points is even. If $p$ is odd, $R(k) = k + \frac{p+1}2$ is a root on a cycle. Two cycles with $p$ points each are joined by a root that jumps to and fro between them: from $k$ in the first to $k$ in the second, and from there to $k + 1$ in the first. Conversely let $p$ be even. As above, no cycle with $p$ points is sent onto itself. $R$ sends cycles onto cycles of the same length, and $R \circ R = T$ sends each to itself. So the cycles with $p$ points fall into pairs.
 :::
 
-:::write factor-of-doubling proof | A step that three divides
+:::write factor-of-doubling proof | Multiplying by three
 Let $h(x) = 3x$ on the circle. Show that $h$ is a map of systems from doubling to doubling. Find a point with a cycle of length $6$ whose image has a cycle of length $3$, and one with a cycle of length $2$ whose image is fixed. Can the image of a point with a tail lose its tail?
 +++
 $h(2x) = 6x = 2h(x)$. The least $p$ for which $q$ divides $2^p - 1$ is $6$ for $q = 9$, $3$ for $q = 7$ and $6$ for $q = 21$. So $\frac1{21}$ has a cycle of the length $6$, and its image $\frac17$ one of the length $3$. And $\frac13$ has a cycle of the length $2$, while its image is $0$.

@@ -21,7 +21,7 @@ test("doubling separates two starts, and turning does not", async ({ page }) => 
   await expect(plate).toContainText("They are 0.2000 apart.");
   await plate.getByRole("button", { name: "doubling" }).or(plate.getByText("doubling", { exact: true })).first().click();
   await expect(plate).toContainText("A quarter apart after 18 steps.");
-  await plate.getByRole("button", { name: "turning" }).or(plate.getByText("turning", { exact: true })).first().click();
+  await plate.getByRole("button", { name: "turning by √2" }).or(plate.getByText("turning by √2", { exact: true })).first().click();
   await expect(plate).toContainText("They stay as close as they were.");
 });
 

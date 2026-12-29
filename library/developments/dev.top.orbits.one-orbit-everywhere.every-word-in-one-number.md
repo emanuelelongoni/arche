@@ -84,7 +84,7 @@ It is enough to visit a list of small balls. Let $z_1, z_2, \dots$ be points tha
 Let $X$ be a metric space that is not empty, and $T : X \to X$ continuous. If $X$ is complete and has a countable dense subset, and if one can get from everywhere to everywhere, then some orbit is dense, and the points with a dense orbit are themselves dense. Conversely, if $X$ has no isolated point and some orbit is dense, one can get from everywhere to everywhere.
 :::
 
-For doubling we knew such a point already. The theorem needs no digits and names no point. Under doubling it says that *most* points of the circle have a dense orbit, all but a meagre set. The points with a cycle or a tail are the exceptions, though one meets them in every interval.
+For doubling we knew such a point already. The theorem needs no digits and names no point. Under doubling it says that *most* points of the circle have a dense orbit, all but a meagre set. The points with a cycle or a tail are among the exceptions, and one meets them in every interval. They are not the only ones: one of the problems below has an orbit that never repeats and is still not dense.
 
 :::pause same
 Is there also a dense orbit under $c(t) = 2t^2 - 1$ on the interval from $-1$ to $1$?

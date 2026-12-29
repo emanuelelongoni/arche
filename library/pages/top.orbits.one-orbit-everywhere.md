@@ -75,7 +75,7 @@ The step behind it is $x \mapsto 10x$ without the whole part. It moves the digit
 | the plane | any linear map | no | none |
 | the sequences whose squares have a finite sum | leave out the first member and double the others | yes, see the first problem | those of most sequences |
 
-The last two rows belong together. In the plane, and in every space of finite dimension, no linear map has a dense orbit. In a space of infinitely many dimensions it can happen.
+The last two rows belong together. In the plane no linear map has a dense orbit, as the last problem shows. In a space of infinitely many dimensions it can happen.
 
 ::drills get-there
 

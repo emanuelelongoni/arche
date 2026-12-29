@@ -18,7 +18,7 @@ The numbers do not repeat, and they do not seem to settle either. Start with $2$
 What will become of the numbers that began with $0.5$? And if numbers cannot run away, must they come close to something?
 :::
 
-[In a finite set](/read/dev.top.orbits.tail-and-cycle.one-by-fifty-six) an orbit has no choice: it must come back to a place where it was. In an interval there are infinitely many places. So it may avoid all places that it has visited. The question is whether it can also avoid coming *near* to them.
+[In a finite set](/read/dev.top.orbits.tail-and-cycle.one-by-fifty-six) an orbit has no choice: it must come back to a place where it was. In an interval there are infinitely many places. So it may never come back to a place that it has visited. The question is whether there must still be places to which it comes *near* again and again.
 
 ## Every second number
 

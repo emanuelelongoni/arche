@@ -183,9 +183,9 @@ The map $T^n$ sends each point into its cycle and leaves every periodic point wh
 :::write one-arrival proof | How many arrows arrive?
 A set $X$ is infinite, and $T : X \to X$ is a map such that at every point exactly one arrow arrives. Must every point be periodic? What if every point is periodic: must the lengths of the cycles be bounded?
 +++
-*No.* On the whole numbers let $T(n) = n + 1$. At each number exactly one arrow arrives, and no orbit repeats. The theorem speaks about orbits that repeat, and in an infinite set none need do so.
+*No.* On the whole numbers, with the negative ones, let $T(n) = n + 1$. At each number exactly one arrow arrives, and no orbit repeats. The theorem speaks about orbits that repeat, and in an infinite set none need do so.
 
-*No again.* Put the whole numbers $1, 2, 3, \dots$ into blocks of the lengths $1, 2, 3, \dots$, and let $T$ run round each block. Every point is periodic, and there are cycles of every length.
+*No again.* Put the numbers $1, 2, 3, \dots$ into blocks of the lengths $1, 2, 3, \dots$, and let $T$ run round each block. Every point is periodic, and there are cycles of every length.
 :::
 
 ::problem x.top.orbits.two-runners

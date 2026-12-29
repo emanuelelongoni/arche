@@ -46,7 +46,7 @@ export default function Where() {
         <Said tall="13em">
           <p className="big">{p === 0 ? "No end in sight." : p === 1 ? "It settles." : `It approaches ${p} places in turns.`}</p>
           <p>{p === 1 ? `The orbit converges to ${dec(at[0], 3)}.` : p > 1 && p <= 4 ? `They are ${[...at].sort((x, y) => x - y).map((v) => dec(v, 3)).join(", ")}, and the step moves them round.` : p > 4 ? "They form one cycle." : "After forty thousand steps nothing has repeated as far as the computer can tell. The marks at the edge show places that it still visits."}</p>
-          <p>{p === 0 ? "Change the start a little. Do the places at the edge change?" : "Look for a factor with four places, and for one with three."}</p>
+          <p>{a === 75 || a === 125 ? "It comes near very slowly here. For a slightly larger factor there are twice as many places." : p === 0 ? "Change the start a little. Do the places at the edge change?" : "Look for a factor with four places, and for one with three."}</p>
         </Said>
       </div>
     </>

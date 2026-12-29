@@ -13,7 +13,7 @@ says: |-
 
   (b) If the orbit converges to a point, this point is fixed.
 
-  (c) **If $X$ is compact, $\omega(x)$ is not empty, and the step maps it *onto* itself.** Every distance from $\omega(x)$, however small, is kept by the orbit from some time on.
+  (c) **If $X$ is compact, $\omega(x)$ is not empty, and the step maps it *onto* itself.** However small $\varepsilon > 0$ is, from some time on the orbit stays nearer than $\varepsilon$ to $\omega(x)$.
 needs: 'What it means that a map is [continuous](/atom/ana.near.sequences), said with sequences. A space is *compact* here if every sequence in it has a subsequence that converges in it. On the line these are the closed bounded sets.'
 techniques:
   - name: Take a limit along late times
@@ -87,7 +87,7 @@ A limit is easier to talk about than a sequence, because one can *put it into th
 
 For example, let $T(x) = x^2$ on $[0, 1]$, and let a start $x < 1$ be given. The orbit falls, so all points of $\omega(x)$ are at most $x$. Let $q$ be the greatest of them. It exists, since $\omega(x)$ is closed and not empty. As the step maps $\omega(x)$ onto itself, $q = r^2$ for some $r$ in $\omega(x)$. Now $r \le q$, so $q = r^2 \le q^2$. With $q < 1$ this leaves only $q = 0$. So the orbit tends to $0$. Here one could have seen this more simply. But the argument used of the rule only that $T(x) < x$ for $0 < x < 1$ and that $T$ never decreases.
 
-**Look at the limit set in place of the orbit, and use that nothing in it is lost under the step.** The greatest point, the point farthest from a given one, the point with the least energy: they all exist in $\omega(x)$, though not in the orbit.
+**Look at the limit set in place of the orbit, and use that nothing in it is lost under the step.** The greatest point, the point farthest from a given one, the point with the least energy: they all exist in $\omega(x)$, though the orbit need not have them.
 
 ::drills use-the-set
 
@@ -119,16 +119,18 @@ Suppose that there are infinitely many times at which the distance from every po
 
 ## Problems
 
-:::write decreasing proof | A step that turns the order round
-Let $T$ be a continuous map of the interval $[0, 1]$ to itself with $T(x) \ge T(y)$ for all $x < y$. Show that every limit set has one or two points.
+:::write minimal proof | Nothing smaller
+Let $X$ be compact. Call a closed set $K$ that is not empty and with $T(K) \subseteq K$ *minimal* if it contains no other set of this kind. Show that $K$ is minimal exactly if every point $x$ of $K$ has the limit set $\omega(x) = K$. Which finite sets are minimal?
 +++ hint
-What does the step $T \circ T$ do with the order? Look at every second point of the orbit.
+Where does $\omega(x)$ lie if $x$ belongs to $K$?
 +++
-Let $S = T \circ T$. If $x \le y$, then $T(x) \ge T(y)$ and $S(x) \le S(y)$. So $S$ keeps the order.
+Let $K$ be closed and not empty with $T(K) \subseteq K$, and let $x$ belong to $K$. The orbit of $x$ stays in $K$. As $K$ is closed, $\omega(x)$ lies in $K$. It is closed and not empty, and the step maps it into itself.
 
-Look at the points $x, S(x), S(S(x)), \dots$ If $x \le S(x)$, apply $S$ again and again: $S(x) \le S(S(x))$, and so on. So these points never fall, and they converge. If $x \ge S(x)$, they never rise, and they converge as well. Let $p$ be the limit. These are the points of the orbit of $x$ at the even times. Those at the odd times are their images under $T$, and they converge to $T(p)$.
+So if $K$ is minimal, $\omega(x) = K$.
 
-So late points of the orbit are near $p$ or near $T(p)$, and $\omega(x) = \lbrace p, T(p) \rbrace$. If $T(p) = p$, it is one point.
+Conversely, let $\omega(x) = K$ for every $x$ in $K$. Let $L \subseteq K$ be closed and not empty with $T(L) \subseteq L$. Take $x$ in $L$. As before, $\omega(x)$ lies in $L$. So $K \subseteq L$, and $L = K$.
+
+A finite minimal set is the limit set of one of its points, so it is a cycle. And a cycle is minimal, since every point of it gets to all others. In general a minimal set need not be finite: for $x \mapsto x + \sqrt2$ on the circle it is the whole circle.
 :::
 
 :::write connected proof | Small steps cannot jump

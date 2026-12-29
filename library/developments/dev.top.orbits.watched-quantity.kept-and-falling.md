@@ -57,7 +57,7 @@ Both numbers are positive and their product is $2$. So $\sqrt2$ lies between the
 Let $a_0, b_0 > 0$, and let $a_{n+1} = \frac{a_n + b_n}2$ and $b_{n+1} = \frac{2a_nb_n}{a_n + b_n}$. Then $a_nb_n$ does not change, and both sequences converge to $\sqrt{a_0b_0}$. The new difference is at most $\frac{(a_n - b_n)^2}{4\sqrt{a_0b_0}}$.
 :::
 
-The last line says how fast. When the difference is a thousandth, the next one is about a millionth, so the number of correct digits doubles. As $b_n = \frac2{a_n}$, the first number of the pair follows the rule $a \mapsto \frac12\bigl(a + \frac2a\bigr)$. This is [Newton's way](/read/dev.ana.deriv.newton.what-was-dropped) to $\sqrt2$.
+The last line says how fast. When the difference is a thousandth, the next one is less than a millionth. Roughly speaking, the number of correct digits at least doubles. As $b_n = \frac2{a_n}$, the first number of the pair follows the rule $a \mapsto \frac12\bigl(a + \frac2a\bigr)$. This is [Newton's way](/read/dev.ana.deriv.newton.what-was-dropped) to $\sqrt2$.
 
 ::drills means
 
@@ -91,6 +91,12 @@ A finite limit set in a compact space is a single cycle, and the orbit runs besi
 
 No speed is needed, no formula for the orbit, and no idea of the way.
 
+:::pause many-ends
+Do we need that only finitely many resting points lie on one level? Think of [the point that sinks to the rim of a cylinder](/read/dev.top.orbits.limit-set.short-steps-for-ever), and let $V$ be its height.
++++
+The height $s$ becomes $\frac s{1 + s}$. So it falls at every point that moves, and the cylinder with its rim is compact. Yet the orbit does not converge: it goes round for ever, and its limit set is the whole rim. The rim consists of resting points, infinitely many on the level $0$. So $V$ says that the orbit approaches resting points, but it cannot choose one of them.
+:::
+
 :::pause restrict
 Use the theorem for the two means, with $V(u, v) = (u - v)^2$. On which space? What goes wrong if one takes all pairs of numbers from $1$ to $2$?
 +++
@@ -101,12 +107,12 @@ That is the right order in general. *First what is kept, to make the space small
 
 ## A quantity that stands still too early
 
-The word *strictly* in the theorem is needed. Take the step $T(x, y) = (-x, \frac y2)$ in the plane and $V(x, y) = x^2 + y^2$. This never rises.
+It is needed, too, that the quantity *really falls* at every point that moves. Take the step $T(x, y) = (-x, \frac y2)$ in the plane and $V(x, y) = x^2 + y^2$. This never rises.
 
 :::pause stands-still
 Where does $V$ stand still? What is the limit set of $(1, 1)$? What does the first half of the theorem still tell you?
 +++
-$V(T(x, y)) = x^2 + \frac{y^2}4$. So $V$ stands still on the line $y = 0$, and there the points $(x, 0)$ and $(-x, 0)$ change places. The orbit of $(1, 1)$ is $(-1, \frac12), (1, \frac14), (-1, \frac18), \dots$, and its limit set consists of $(1, 0)$ and $(-1, 0)$. The first half of the theorem says that the limit set lies where a step does not change $V$, so on the line $y = 0$. This is right, and it is all that one can get from this $V$.
+$V(T(x, y)) = x^2 + \frac{y^2}4$. So $V$ stands still on the line $y = 0$, and there the points $(x, 0)$ and $(-x, 0)$ change places. The orbit of $(1, 1)$ is $(-1, \frac12), (1, \frac14), (-1, \frac18), \dots$, and its limit set consists of $(1, 0)$ and $(-1, 0)$. The first half of the theorem says that a step does not change $V$ on the limit set, so this set lies on the line $y = 0$. It also says that $V$ has only one value there. Along the orbit $V$ tends to $1$, so only $(1, 0)$ and $(-1, 0)$ are left. But $V$ cannot show that the orbit comes to rest, and it does not.
 :::
 
 So a quantity that never rises tells *where* the end lies. That the orbit comes to rest there is a second question.
@@ -141,8 +147,8 @@ The numbers $V(T^n(x))$ never rise, since at a fixed point $V$ does not change a
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Look for a quantity that is kept. It chooses the end.
-- Look for a quantity that falls. It shows that the end is reached.
-- In a compact space it is enough that it falls wherever something still moves. How much it falls does not matter.
+- Look for a quantity that falls. It shows where the orbit can end.
+- In a compact space, if it falls wherever something still moves, the orbit can only approach resting points. If there are only finitely many of these on each level, it converges to one. How much the quantity falls does not matter.
 - If it stands still at a point that moves, the orbit may go round for ever at this level.
 :::
 

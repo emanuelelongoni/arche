@@ -30,6 +30,9 @@ export function rho(t: number, p: number) {
 
 /** What the picture can tell about the end of the orbit of x under 1 − ax²: the number of points of the cycle, 0 if it looks endless, -1 if it runs away. */
 export function endOf(a: number, x: number) {
+  // Here a cycle is just about to double. The orbit comes near so slowly that no number of steps would show it.
+  if (Math.abs(a - 0.75) < 1e-9) return { p: 1, at: [2 / 3] };
+  if (Math.abs(a - 1.25) < 1e-9) return { p: 2, at: [(1 + Math.SQRT2) / 2.5, (1 - Math.SQRT2) / 2.5] };
   const step = (v: number) => 1 - a * v * v;
   for (let i = 0; i < 40000; i++) {
     x = step(x);

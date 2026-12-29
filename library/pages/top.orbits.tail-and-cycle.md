@@ -35,7 +35,7 @@ neighbours:
   weaker:
     items:
       - name: The powers of a group element
-        says: 'Multiplying by $g$ can be undone. So there is no tail, and $p$ is the order of $g$: $g^i = g^j$ exactly if $p$ divides $j - i$.'
+        says: 'Multiplying by $g$ can be undone. So if two powers are equal, there is no tail, and $p$ is the order of $g$: $g^i = g^j$ exactly if $p$ divides $j - i$.'
       - atom: top.orbits.fractions
         name: Digits of fractions
         says: 'For $\frac km$ in lowest terms the tail in base two is as long as the exponent of $2$ in $m$. The odd part of $m$ decides the cycle.'
@@ -77,7 +77,7 @@ Which one comes first? Not $01$, for all later powers are even. The first to com
 | the last two digits of a number, first $01$ | double | $2$ | $20$ |
 | the remainder modulo $17$, first $3$ | square | $4$ | $1$: $3, 9, 13, 16, 1, 1, \dots$ |
 | two last digits side by side, first $(0, 1)$ | from $(a, b)$ to $(b, a + b)$ | $0$ | $60$ |
-| a whole number, first $0$ | add $1$ | — | nothing repeats |
+| a whole number, first $0$ | add $1$ | none | nothing repeats |
 
 In the third row the state is a *pair*. The last digits of Fibonacci’s numbers $0, 1, 1, 2, 3, 5, 8, 3, 1, 4, \dots$ show $1$ three times within the first nine places, and each time something else follows. A single digit is not enough to go on.
 
@@ -129,14 +129,18 @@ Let the state at the time $n$ be the pair of the remainders of $F_n$ and $F_{n+1
 So the first state $(0, 1)$ comes back after $p$ steps, with $1 \le p \le m^2$. Then the remainder of $F_p$ is $0$.
 :::
 
-:::write idempotent proof | A step that has done all it can
-Let $T$ be a map of a finite set to itself. Show that for some $n \ge 1$ the map $E = T^n$ satisfies $E(E(x)) = E(x)$ for all $x$. Which points does $E$ leave where they are?
+:::write shrinking proof | The picture shrinks
+Let $T$ be a map of a finite set $X$ to itself, and let $X_k = T^k(X)$ be the set of all places that can be reached in exactly $k$ steps, with $X_0 = X$. Show that each $X_{k+1}$ is a part of $X_k$. From which $k$ on do these sets not change any more, and what is left?
 +++ hint
-For a single $x$, what must be true of $n$ so that the times $n$ and $2n$ show the same point? Now take one $n$ for all points.
+A point $y$ in $X_k$ has a past of $k$ steps: $y = T^k(x)$. When is the time $k$ on the cycle of $x$?
 +++
-Let $X$ have $N$ points, and let $x$ have the tail $t$ and the cycle $p$. The times $n$ and $2n$ show the same point exactly if $n \ge t$ and $p$ divides $n$. As $t + p \le N$ and $p \ge 1$, we have $t < N$ and $p \le N$. So $n = N!$ is good for every $x$, since $N!$ is a multiple of $p$ and at least $N$.
+A place that is reached from $x$ in $k + 1$ steps is reached from $T(x)$ in $k$ steps. So $X_{k+1} \subseteq X_k$.
 
-If $E(x) = x$, then $x$ is back after $n$ steps, so it is periodic. Conversely, if $x$ is periodic with the period $p \le N$, then $p$ divides $n$ and $E(x) = x$. So $E$ keeps exactly the periodic points, and it carries every other point onto one of them.
+A periodic point belongs to every $X_k$: if it has the period $p$, go round so often that at least $k$ steps are made, and begin $k$ steps before the end.
+
+Let $m$ be the length of the longest tail in $X$. If $k \ge m$, then for every $x$ the time $k$ is not in the tail, so $T^k(x)$ is on the cycle. So $X_k$ consists of the periodic points only. If $k < m$, take an $x$ whose tail has the length $m$. The point $T^k(x)$ lies in $X_k$ and is still in the tail, so it is not periodic.
+
+So the sets shrink until $k = m$, and what is left are exactly the periodic points. As a tail has at most $N - 1$ points, this has happened after $N - 1$ steps at the latest.
 :::
 
 ::problem x.top.orbits.two-runners

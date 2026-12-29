@@ -32,6 +32,12 @@ test("what the picture says about the end of an orbit", () => {
   assert.equal(endOf(1.3, 0.5).p, 4);
   assert.equal(endOf(1.76, 0.5).p, 3);
   assert.equal(endOf(2, 0.37).p, 0);
+  // Where a cycle is about to double.
+  assert.deepEqual(endOf(0.75, 0.5), { p: 1, at: [2 / 3] });
+  const { p, at } = endOf(1.25, 0.5);
+  assert.equal(p, 2);
+  close(1 - 1.25 * at[0] ** 2, at[1]);
+  close(1 - 1.25 * at[1] ** 2, at[0]);
 });
 
 test("the point on the cylinder, and what is kept and falls", () => {

@@ -28,7 +28,7 @@ export default function Twins() {
   const [p, r] = [at(part(u[n])), at(part(v[n]))];
   return (
     <>
-      <Choose names={["¹⁄₁₀ and the computer", "doubling", "turning"]} at={kind} on={setKind} label="The rule and the two starts" />
+      <Choose names={["¹⁄₁₀ and the computer", "doubling", "turning by √2"]} at={kind} on={setKind} label="The rule and the two starts" />
       <p>
         {kind > 0 && (
           <>

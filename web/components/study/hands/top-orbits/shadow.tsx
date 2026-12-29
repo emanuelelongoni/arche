@@ -59,7 +59,7 @@ export default function Shadow() {
             On the circle: {all.slice(0, 10).map(named).join(", ")}
             {all.length > 10 ? ", …" : ""} {up.tail.length > 0 && `(a tail of ${up.tail.length})`}
           </p>
-          <p>{q === p ? "No point of the cycle is the mirror image of another one." : `After ${q} ${q === 1 ? "step" : "steps"} the point on the circle is at its own mirror image, and the shadow is back.`}</p>
+          <p>{q === p ? "No point of the cycle is the mirror image of another one." : `From each point of the cycle ${q} ${q === 1 ? "step leads" : "steps lead"} to its own mirror image, and the shadow is back.`}</p>
           <p>{q === p ? "Find a point whose shadow is back in half the time." : "Can the shadow ever need less than half the time?"}</p>
         </Said>
       </div>

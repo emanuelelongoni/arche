@@ -58,9 +58,9 @@ The time depends on the point and on the error. The size $c$ does not.
 It is worth noticing how little one gains by measuring better. If the start is known ten times as exactly, one can see $\log_210 \approx 3.3$ steps further. To see twice as far one needs twice as many digits.
 
 :::pause weather
-Two kinds of statement about the future have to be told apart here. Which statements about the orbit of a measured point are safe, although one cannot say where it is after a hundred steps?
+Which statements about the future of a measured point are safe, although one cannot say where it is after a hundred steps?
 +++
-For instance those that hold for all points near the measured one, or for most of them. By [the theorem on dense orbits](/read/dev.top.orbits.one-orbit-everywhere.every-word-in-one-number) most starts will visit each interval at some time. When this happens cannot be known.
+Those that hold for all points near the measured one. A statement that holds for *most* of them can be expected, but it is not certain for this one point. By [the theorem on dense orbits](/read/dev.top.orbits.one-orbit-everywhere.every-word-in-one-number) most starts visit each interval at some time. When this happens cannot be known.
 :::
 
 ::drills growth
@@ -69,8 +69,10 @@ For instance those that hold for all points near the measured one, or for most o
 
 Doubling stretches all small distances, so the result is no wonder. Now comes a theorem in which no distance appears among the assumptions. Suppose of a continuous map $T$ on an infinite metric space only this:
 
-- one can get from every region to every other region, and
+- one can get from every [region][^region] to every other region, and
 - each region contains a point that lies on a cycle.
+
+[^region]: A *region* is here an open set that is not empty. One can get from $U$ to $V$ if some $T^n$ sends some point of $U$ into $V$. More on this under [dense orbits](/read/dev.top.orbits.one-orbit-everywhere.every-word-in-one-number).
 
 *Then $T$ depends sensitively on the start.* The assumptions speak of motions that are perfectly regular, the cycles. Yet they lead to a motion that cannot be predicted.
 
@@ -119,7 +121,7 @@ Let $X$ be a metric space with infinitely many points and $T : X \to X$ continuo
 
 ## Are the cycles needed?
 
-Take a step around the circle by an irrational part of it, $x \mapsto x + \sqrt2$. Its multiples [come near every point](/read/dev.top.sheets.rotations.belt), so every orbit is dense, and one can get from everywhere to everywhere.
+Take a step around the circle by an irrational part of it, $x \mapsto x + \sqrt2$. Its multiples [come near every point](/atom/nt.approx.kronecker), so every orbit is dense, and one can get from everywhere to everywhere.
 
 :::pause turning
 Can one predict this motion?
@@ -169,7 +171,7 @@ Someone doubles on the circle and makes a small error in every step. So they get
 Begin at the end, with $y_N = x_N$, and go backwards. What does halving do to a distance?
 +++
 Let $y_N = x_N$. Suppose that $y_{n+1}$ has been found, with $d(y_{n+1}, x_{n+1}) \le \varepsilon$. Then
-$$\begin{aligned} d(y_{n+1}, 2x_n) &\le d(y_{n+1}, x_{n+1}) + d(x_{n+1}, 2x_n) \\ &\le 2\varepsilon. \end{aligned}$$
+$$\begin{aligned} & d(y_{n+1}, 2x_n) \\ & \le d(y_{n+1}, x_{n+1}) + d(x_{n+1}, 2x_n) \\ & \le 2\varepsilon. \end{aligned}$$
 So $y_{n+1} = 2x_n + r$ on the circle for a number $r$ with $|r| \le 2\varepsilon$. Let $y_n = x_n + \frac r2$. Then $2y_n = y_{n+1}$ and $d(y_n, x_n) \le \varepsilon$. In this way one comes back to $y_0$.
 
 So the wrong orbit is close to a true one, though in general not to the one that begins at $x_0$. Forwards the errors grow, backwards they shrink. This is why pictures made by a computer can be trusted in some respects, even where a single prediction cannot.

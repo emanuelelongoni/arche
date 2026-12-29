@@ -45,7 +45,7 @@ export default function Table() {
             The sum is {sum}, as before. The sum of the squares is {dec(squares(x), 2)}
             {n > 0 && `, and it was ${dec(squares(first), 0)} at the start`}.
           </p>
-          <p>{n === 0 ? <>You may change the numbers: {first.map((v, i) => <span key={i}><Scrub value={v} min={0} max={9} px={16} label={`Number ${i + 1}`} on={(w) => setFirst(first.map((y, k) => (k === i ? w : y)))} />{i < 5 ? ", " : ""}</span>)}.</> : spread < 0.005 ? "All numbers agree now, as far as they are shown." : both === 1 && n > 30 && odd > 0.005 ? "The sum of the squares has stopped falling, but the numbers have not come to rest. Every second person has the same number, and at each step the two numbers change places." : "Go on. What will be the end?"}</p>
+          <p>{n === 0 ? <>You may change the numbers: {first.map((v, i) => <span key={i}><Scrub value={v} min={0} max={9} px={16} label={`Number ${i + 1}`} on={(w) => setFirst(first.map((y, k) => (k === i ? w : y)))} />{i < 5 ? ", " : ""}</span>)}.</> : spread < 0.005 ? "All numbers agree now, as far as they are shown." : both === 1 && n > 30 && odd > 0.005 ? "As far as it is shown, the sum of the squares has stopped falling, but the numbers have not come to rest. Every second person has the same number, and at each step the two numbers change places." : "Go on. What will be the end?"}</p>
           <p className="hands__acts">
             <Act on={() => setN(n + 1)}>One step</Act>
             <Act on={() => setN(n + 20)} off={n > 400}>

@@ -20,6 +20,15 @@ export const corner = (G, r, c) => {
 };
 // The letters that do not yet stand in the row or the column.
 export const free = (G, r, c) => [...Array(G.length).keys()].filter((x) => !G[r].includes(x) && !G.some((row) => row[c] === x));
+// The letter that finds no other place in the row or in the column of the empty field (r, c), and which of the two it is.
+export const only = (G, r, c) => {
+  const at = [...Array(G.length).keys()];
+  for (const x of free(G, r, c)) {
+    if (!at.some((v) => v !== c && G[r][v] < 0 && free(G, r, v).includes(x))) return [x, "row"];
+    if (!at.some((u) => u !== r && G[u][c] < 0 && free(G, u, c).includes(x))) return [x, "column"];
+  }
+  return null;
+};
 // What can be filled in with both rules, or with the lines alone.
 export const solve = (G0, corners = true) => {
   const G = G0.map((r) => [...r]);
@@ -27,7 +36,7 @@ export const solve = (G0, corners = true) => {
     on = false;
     G.forEach((row, r) => row.forEach((x, c) => {
       if (x >= 0) return;
-      const f = free(G, r, c), y = f.length === 1 ? f[0] : corners ? corner(G, r, c)?.letter : undefined;
+      const f = free(G, r, c), y = f.length === 1 ? f[0] : (only(G, r, c)?.[0] ?? (corners ? corner(G, r, c)?.letter : undefined));
       if (y !== undefined) (G[r][c] = y), (on = true);
     }));
   }

@@ -65,8 +65,9 @@ export const pieces = {
     };
     const show = () => {
       if (!at) return say(says, "Choose an empty field first.");
-      lit = X.corner(G, ...at);
-      say(says, lit ? "The two marked rectangles agree in three corners. One has its fourth corner in your field." : X.free(G, ...at).length === 1 ? "No rectangles help here, but only one letter is still missing in this row and column." : "Nothing decides this field yet. Fill in others first.");
+            lit = X.corner(G, ...at);
+      const one = X.only(G, ...at);
+      say(says, lit ? "The two marked rectangles agree in three corners. One has its fourth corner in your field." : X.free(G, ...at).length === 1 ? "No rectangles help here, but only one letter is still missing in this row and column." : one ? `No rectangles help here, but the letter ${L[one[0]]} has no other place in this ${one[1]}.` : "No two rectangles help here yet, and neither do the row and the column alone. Try another field first.");
       board.draw();
     };
     const begin = () => ((G = X.TORN.map((r) => [...r])), (at = lit = null), say(says, "Choose an empty field."), board.draw());
@@ -84,7 +85,7 @@ export const pieces = {
     const draw = () => {
       const q = sq(), n = q.length;
       board.draw();
-      if (!at) return say(says, "Press a field. Its letter becomes $1$."), say(more, "");
+      if (!at) return say(says, "Press a field. Its letter becomes $1$, wherever it stands."), say(more, "");
       const bad = X.wrong(X.named(q, ...at)), l = (x) => (x === q[at[0]][at[1]] ? "1" : `\\mathrm{${L[x]}}`);
       say(says, bad.length ? `With this choice $${bad.length}$ of the $${n ** 3}$ triples have $(xy)z \\ne x(yz)$, for example $x = ${l(bad[0][0])}$, $y = ${l(bad[0][1])}$, $z = ${l(bad[0][2])}$.` : `With this choice all $${n ** 3}$ triples have $(xy)z = x(yz)$.`);
       say(more, `The gold row names the columns and the gold column names the rows. Fields tried: $${tried.size}$ of $${n * n}$.`);
@@ -94,8 +95,8 @@ export const pieces = {
       tried = new Set();
       const q = sq();
       board = square(q.length, (r, c) => {
-        const here = at && at[0] === r && at[1] === c, on = at && (at[0] === r || at[1] === c);
-        return [here ? "1" : L[q[r][c]], here ? "one" : on ? "head" : "", `row ${r + 1}, column ${c + 1}: ${here ? "1" : L[q[r][c]]}`];
+                const here = at && at[0] === r && at[1] === c, on = at && (at[0] === r || at[1] === c), text = at && q[r][c] === q[at[0]][at[1]] ? "1" : L[q[r][c]];
+        return [text, here ? "one" : on ? "head" : "", `row ${r + 1}, column ${c + 1}: ${text}`];
       }, (r, c) => ((at = [r, c]), tried.add(`${r}${c}`), draw()));
       place.replaceChildren(board);
       draw();

@@ -89,7 +89,7 @@ A whole number $x$ is the first one from $\frac{in}k$ on exactly if $\frac{in}k 
 Now $x = jt$ gives $kx = j \cdot kt$, which leaves $j$. As $k$ and $n$ have no common divisor, each remainder comes from only one place $x$. So the chosen places are $0, t, \dots, (k - 1)t$.
 :::
 
-So a choice that is spread as evenly as possible is at the same time a row of steps of *one* length. It is even because it is bunched, if one looks at it with the right step.
+So if $k$ and $n$ have no common divisor but $1$, a choice that is spread as evenly as possible is at the same time a row of steps of *one* length. It is even because it is bunched, if one looks at it with the right step.
 
 In music theory such choices are called maximally even. John Clough and Jack Douthett [described them in 1991](https://en.wikipedia.org/wiki/Maximal_evenness). They appear in time as well. Three beats spread on eight places give the rhythm $x..x..x.$, which one knows from Cuba under the name *tresillo*. In 2005 Godfried Toussaint [showed](https://en.wikipedia.org/wiki/Euclidean_rhythm) that many traditional rhythms have this form.
 
@@ -100,7 +100,9 @@ Write down both rows, $0, t, \dots, (k - 1)t$ and $t, 2t, \dots, kt$.
 +++ Ours
 The two rows have all but one place in common. The place $0$ goes out, and $kt$ comes in. But $kt$ is $1$. So a single thing moves, and only by one place.
 
-If one plays the white keys a fifth higher, all remain but one tone, and this one is raised by the smallest step: F becomes F sharp. A fifth higher again a second tone is raised. This is why the signs at the beginning of a line of music come one after the other, up to seven, and always in the same order.
+The white keys are an even choice, turned round. For $k = 7$ the even choice is $0, 2, 4, 6, 7, 9, 11$, and if one adds $5$ to each, one gets $5, 7, 9, 11, 0, 2, 4$. With C as $0$ these are the white keys, and F stands in the place of $0$.
+
+If one plays the white keys a fifth higher, all remain but one tone, and this one is raised by the smallest step: F becomes F sharp. A fifth higher again a second tone is raised. This is why the signs at the beginning of a line of music come one after the other, and always in the same order. There are up to seven, because there are seven letters, and each is raised once.
 :::
 
 :::try twosizes
@@ -194,7 +196,7 @@ For the fifth power we need that $5y$ leaves $1$. This has the one solution $y =
 :::
 
 :::try roots
-In a ring of $n$ places, how many places $y$ are there for which $dy$ is the place $0$?
+Let $d \ge 1$. In a ring of $n$ places, how many places $y$ are there for which $dy$ is the place $0$?
 +++ Ours
 Let $e$ be the greatest common divisor of $d$ and $n$. The number $n$ divides $dy$ exactly if $\frac ne$ divides $\frac de y$. As $\frac ne$ and $\frac de$ have no common divisor, this says that $\frac ne$ divides $y$. There are $e$ such places: $0, \frac ne, \frac{2n}e, \dots$ So there are $e$ of them, and never more than $d$.
 :::
@@ -225,7 +227,7 @@ A radar sends out a row of short tones and listens for the echo. The echo is del
 
 *Shift the copy.* Time goes to the right and pitch upwards. The piece counts how many tones of the copy fall on tones of the row. Try the choice "one step up each time" first. A copy shifted by one in both directions agrees in nine tones of ten. Then try "powers of $2$".
 
-In the second row, however one shifts, at most *one* tone agrees. Only the true position gives all ten.
+With the powers of $2$, however one shifts, at most *one* tone agrees. Only the true position gives all ten.
 
 This says that all arrows from one tone to another are different. If two arrows had the same length and direction, a shift by this arrow would bring two tones onto tones.
 
@@ -243,7 +245,7 @@ $$g^{i+h} - g^i = g^i(g^h - 1) \qquad \text{and} \qquad g^j(g^h - 1) .$$
 As $h$ is smaller than $p - 1$ and positive, $g^h$ does not leave $1$. So $p$ divides $g^i - g^j$. As $i$ and $j$ lie between $1$ and $p - 1$, they are equal. So the two arrows are the same arrow.
 :::
 
-John P. Costas asked for such arrangements [in 1965](https://en.wikipedia.org/wiki/Costas_array), for sonar. Lloyd Welch found the construction with the powers of $g$.
+John P. Costas asked for such arrangements [in 1965](https://en.wikipedia.org/wiki/Costas_array), for sonar. In the same year Edgar Gilbert published the construction with the powers of $g$, with rows and columns exchanged. Lloyd Welch found it again later, and it is often called by his name.
 
 :::try corner
 A square of $10$ by $10$ is filled in this way, with $p = 11$ and $g = 2$. Find from it such arrangements of $9$ and of $8$ points, again with one point in each row and each column.
@@ -257,7 +259,7 @@ If the point lies in a corner, one takes away the first column and the lowest ro
 Begin with $i = 0$. The first point has the height $1$, so it lies in the corner. If one takes it away, $9$ points remain. The next is $i = 1$ with the height $2$. It now lies in the corner of what is left. Take it away too, and $8$ points remain. This works for every prime for which $g = 2$ can be used.
 :::
 
-Each arrangement of this kind comes from a ring that one element fills. Is there one for every size? With tricks of this sort, and with others that use other rings, one finds one for each size up to $31$. For $32$ and for $33$ nobody knows. We found no report of one in December 2026. In all that time no size has been proved to be impossible either.
+Our arrangements come from a ring that one element fills. Not all arrangements with different arrows are of this kind. Is there one for every size? With tricks of this sort, with others that use other rings, and by trying, one finds one for each size up to $31$. For $32$ and for $33$ nobody knows. We found no report of one in December 2026. In all that time no size has been proved to be impossible either.
 
 # One ring for all words
 @ Can five colours tell which card you hold?
@@ -293,7 +295,7 @@ Suppose the rule uses an odd number of cells. Show that it never gives a ring of
 +++ A hint
 Begin with $11111$.
 +++ Ours
-The sum of an odd number of ones is $1$. So $11111$ is followed by $11111$. This word stands alone, and no other word leads to it. So the other rings contain at most $30$ words.
+The sum of an odd number of ones is $1$. So $11111$ is followed by $11111$. This word stands alone, and no other word leads to it. The same is true of $00000$, with every rule. So of the $32$ words at most $30$ can lie in any other ring.
 :::
 
 Of the sixteen rules, six give the full ring. The ring above comes from the simplest one: *the new digit is the first plus the third.* This is a computation that one can do in one's head while the audience sits down.
@@ -334,7 +336,9 @@ The rule only adds. So if two rows of digits follow it, their sum follows it too
 The two differ where the sum has a $1$. The number of ones in the ring is the number of its words that begin with $1$, and there are $2^{k-1}$ of these.
 :::
 
-So a turned copy agrees in $2^{k-1} - 1$ places and differs in $2^{k-1}$, however one turns it. This is as undecided as it can be with an odd number of places. Only the true position agrees everywhere. That is why such rings are used for measuring time. The satellites by which a telephone finds its place send codes of [$1023$ digits](https://en.wikipedia.org/wiki/GPS_signals). They are made from two registers with ten cells each, and repeat every thousandth of a second. The receiver turns its own copy until it fits.
+So a turned copy agrees in $2^{k-1} - 1$ places and differs in $2^{k-1}$, however one turns it. This is as undecided as it can be with an odd number of places. Only the true position agrees everywhere. This makes it easy to find, and so one can measure time with such rings.
+
+The satellites by which a telephone finds its place send codes of [$1023$ digits](https://en.wikipedia.org/wiki/GPS_signals), which repeat every thousandth of a second. Each code is the sum of two different full rings, from two registers with ten cells each, and for each satellite the second ring is turned by another number of places. Such a sum is not a full ring itself, and its turned copies do not all differ from it in the same number of places. For the first satellite they differ in $480$, $512$ or $544$ places. But this is always about one half. So here too the true position stands out clearly, and the receiver turns its own copy until it fits.
 
 :::try sevenring
 Three cells and the rule "first plus second" give the ring $1001011$ of seven digits. Number the places from $0$ to $6$. On which places stand the zeros? What differences do these places have?
@@ -346,12 +350,12 @@ Each occurs once. This is what the count of agreements says: ring and copy have 
 Turned seven times, the three places give seven sets with three elements, and any two of these sets have exactly one element in common. One step makes all of them from one.
 :::
 
-Rings with *all* words, $0 \dots 0$ included, are called de Bruijn rings. One gets one from a full ring, if one puts one more $0$ into the longest row of zeros. Nicolaas de Bruijn counted them in 1946. For words of five digits there are $2048$. It turned out later that Camille Flye Sainte-Marie had [found the same number](https://en.wikipedia.org/wiki/De_Bruijn_sequence) in 1894.
+Rings in which *all* words, $0 \dots 0$ included, occur exactly once are called de Bruijn rings. One gets one from a full ring, if one puts one more $0$ into the longest row of zeros. Nicolaas de Bruijn counted them in 1946. For words of five digits there are $2048$. It turned out later that Camille Flye Sainte-Marie had [found the same number](https://en.wikipedia.org/wiki/De_Bruijn_sequence) in 1894.
 
 # Shares of the clock
 @ Can a clock be divided among steps that are all different?
 
-A step that does not reach everything reaches a part. Divide the hours of a clock among several such parts. One takes the even hours. Another one takes every fourth hour from $1$ on. A third takes every fourth hour from $3$ on. Now each hour belongs to exactly one.
+A step that does not reach everything reaches a part. (On a clock with $12$ hours the step $10$ reaches the same as the step $2$. For each part we take the smallest step that reaches it. This one divides the number of hours.) Divide the hours of a clock among several such parts. One takes the even hours. Another one takes every fourth hour from $1$ on. A third takes every fourth hour from $3$ on. Now each hour belongs to exactly one.
 
 Two of the steps are equal here, $4$ and $4$. Can one do it with steps that are all different?
 
@@ -366,13 +370,13 @@ Now with more behind it. **When is one element enough?** And what do you see in 
 
 It never works. One does not have to try all clocks for this.
 
-:::law The largest step comes twice
+:::law The largest step comes at least twice
 Let all whole numbers be divided into finitely many shares, at least two. Let each share consist of all numbers that one reaches from one of them by going forward and back in steps of a fixed length. Then the largest step occurs at least twice.
 :::
 
-For a clock with $N$ hours, whose steps divide $N$, the same follows, if one unrolls it into the row of all whole numbers.
+For a clock with $N$ hours, if all steps divide $N$, the same follows, if one unrolls it into the row of all whole numbers.
 
-The proof needs a small wonder. Place $n$ equal weights at the corners of a polygon with $n$ equal sides. Their centre is the middle. Now wind a longer walk round the polygon, always with the same step. As long as the step does not bring you back at once, you load some of the corners evenly, and the centre is again the middle.
+The proof needs a small wonder. Place $n$ equal weights at the corners of a regular polygon with $n \ge 2$ corners. Their centre is the middle. Now walk round the polygon, always with the same step, and put a weight on each corner that you reach, until you are back at the beginning, or several times so. If the step does not bring you back at once, the corners that you have loaded are again those of a regular polygon (perhaps with only two corners), and all have the same load. So the centre is again the middle.
 
 :::try centre
 Prove the law. Use complex numbers of the size $1$: put $\omega = e^{2\pi i/m}$, where $m$ is the largest step, and give the place $x$ the weight $\omega^x$.
@@ -433,18 +437,30 @@ Prove it. Number the places $0, 1, \dots, N - 1$ in the order in which they were
 +++ A hint
 Take a gap, from place $i$ to place $j$, and turn it by one step. When is the result a gap again?
 +++ Another hint
-What can go wrong? There are just three possibilities, and each happens for only one gap.
+What can go wrong? There are just three possibilities, and each happens for at most one gap.
 +++ Ours
-Turn the gap from $i$ to $j$ by one step. Its ends come to the places $i + 1$ and $j + 1$. The result is again a gap, of the same length, except in three cases.
+Turn the gap from $i$ to $j$ by one step. Its ends come to the places $i + 1$ and $j + 1$. The result is again a gap, of the same length, except perhaps in three cases.
 
 - $i = N - 1$, for then there is no place $i + 1$. This happens for one gap only, the one that follows the place $N - 1$.
 - $j = N - 1$. This too happens for one gap only.
-- A place $k$ lies inside the turned gap. If $k \ge 1$, then the place $k - 1$ would have lain inside the first gap, which is empty. So $k = 0$. The turned gap contains the place $0$ inside, so the first gap contained the place that lies one step *before* $0$. This place lies in one gap only.
+- A place $k$ lies inside the turned gap. If $k \ge 1$, then the place $k - 1$ would have lain inside the first gap, which is empty. So $k = 0$. The turned gap contains the place $0$ inside, so the first gap contained inside it the point that lies one step *before* $0$. At most one gap does this. (None does it if this point is itself one of the marked places.)
 
 Now begin with any gap and turn it step by step. As long as none of the three cases happens, one gets gaps of the same length, with larger and larger numbers. This must end. So every gap has the same length as one of the three exceptional ones.
 :::
 
-If there are three lengths, the largest is [the sum of the two others](A:nt.equidistribution.three-gaps).
+If there are three lengths, the largest is [the sum of the two others](A:nt.equidistribution.three-gaps). This is also true if the step is a fraction of the circle.
+
+:::try sumgap
+Prove this too.
++++ A hint
+If there are three lengths, there is a gap of the third sort. Turned by one step, it is divided by the place $0$ into two parts.
++++ Another hint
+Take the gap that begins at $0$ and turn it step by step. Where does it end?
++++ Ours
+If there are three lengths, all three cases happen, for different gaps. Turn the gap of the third sort by one step. Only the place $0$ lies inside, so $0$ divides it into two gaps, one that ends at $0$ and one that begins at $0$. Its length is the sum of these two, and it is longer than each of them.
+
+Turn the gap from $0$ to a place $j$ step by step. After $s$ steps it goes from $s$ to $j + s$. It can never become the gap of the third sort, which is longer. As $j > 0$, the end reaches the place $N - 1$ before the beginning does. So this gap is as long as the one that ends at $N - 1$. In the same way the gap that ends at $0$ is as long as the one that begins at $N - 1$. So the third length is the sum of the two others.
+:::
 
 Now the seven white keys come back. A pure fifth, the interval of the first tones of a trumpet, multiplies the frequency by $\frac32$, and an octave by $2$. In the circle of the octave it is a turn by $\alpha = \log_2\frac32 = 0.58496\dots$
 
@@ -541,29 +557,29 @@ For $31$ the places are $0, 18, 5, 23, 10, 28, 15$, in order $0, 5, 10, 15, 18, 
 
 *Odd steps.* Can one cover all whole numbers by finitely many shares with different odd steps larger than $1$? By a [manuscript](https://arxiv.org/abs/2607.25628) of July 2026 the least common multiple of the steps would have to be larger than $10000$.
 
-*Shares of a group.* Let a group be divided into finitely many shares, at least two, each of the form $aH$ with a subgroup $H$. Must two of the subgroups have the same index? For the whole numbers this is the law on the largest step. M. Herzog and J. Schönheim conjectured it for all groups in 1974. In November 2026 a [manuscript](https://arxiv.org/abs/2611.11002) by Murali Menon announced a proof for all solvable groups. For all groups together it is open.
+*Shares of a group.* Let a group be divided into finitely many shares, at least two, each of the form $aH$ with a subgroup $H$. Must two of the subgroups have the same index? For the whole numbers this follows from the law on the largest step, for there the index is the step. M. Herzog and J. Schönheim conjectured it for all groups in 1974. In November 2026 a [manuscript](https://arxiv.org/abs/2611.11002) by Murali Menon announced a proof for all solvable groups. For all groups together it is open.
 
 :::answer 3
 **When is one element enough?** Give your answer for the last time. A good one says how one recognises it, what one gains from it, and in which ways one element can be nearly enough.
 :::
 
 :::ours
-**Our answer.** One element is enough if its steps meet everything before they come back. For wheels that turn together this means that their sizes have no common divisor. For a finite group it means that never more than $d$ elements satisfy $x^d = 1$. If one element does it, there are often others, and it can be worth while to change from one to another. The white keys are scattered for one step and stand together for the other.
+**Our answer.** In a finite group one element is enough if its steps meet everything before they come back. For wheels that all turn by one place at each press this means that no two of their sizes have a common divisor except $1$. For a finite group it means that for each $d \ge 1$ never more than $d$ elements satisfy $x^d = 1$. In an infinite group nothing comes back. There one element is enough if its steps forward and back meet everything, as the step $1$ does among the whole numbers. If one element does it, there are often others, and it can be worth while to change from one to another. The white keys are scattered for one step and stand together for the other.
 
-What does one gain? A whole that is filled by one element can be written on a ring. Then the hard operation becomes a turn. Multiplication becomes a slide rule. And as every turn looks like every other, one has to check a property only once. That is why no two arrows are alike, and why a ring differs from each of its copies in the same number of places.
+What does one gain? A finite whole that is filled by one element can be written on a ring. Then the hard operation becomes a turn. Multiplication becomes a slide rule. And something that is known about the element tells something about all places at once. The powers of $g$ are all different up to $g^{p-1}$, and so no two arrows are alike. The sum of a full ring and its turned copy is the same ring again, and so all copies differ from it in the same number of places.
 
-If one element is not enough, it still divides the whole into equal parts. And these parts cannot be mixed as one likes: the largest step always comes twice.
+If one element is not enough, it still divides the whole into equal parts. And if one divides a clock completely among parts of different elements, at least two, one cannot mix them as one likes: the largest step comes at least twice.
 
 One element can also fail and be nearly enough. On a circle it can come near to every point without ever being back, and it leaves gaps of at most three lengths. Among the fractions one element is enough for any finite number of them, but none is enough for all.
 :::
 
 :::found
-- Two wheels with $m$ and $n$ places and one button reach all settings exactly if $m$ and $n$ have no common divisor but $1$
+- Two wheels with $m$ and $n$ places and one button that moves both by one place reach all settings exactly if $m$ and $n$ have no common divisor but $1$
 - If $k < n$ have no common divisor but $1$, an even choice of $k$ places among $n$ is a row of steps of one length, and a move by this step changes one place only
 - On a ring of $2k$ places, a choice of $k$ places and the other half have the same distances, equally often
-- For a prime $p$ the numbers $1, \dots, p - 1$ can be written on a ring so that a turn multiplies, and the powers of $g$ give points among which all arrows are different
-- For every $k$ there is a rule with $k$ cells that meets all words of $k$ digits but $0 \dots 0$, and its ring differs from each turned copy in exactly $2^{k-1}$ places
-- If a clock is divided into at least two shares by steps, the largest step occurs at least twice
-- The first $N \ge 2$ places of a walk round a circle, if they are different, leave gaps of at most three lengths
+- For a prime $p$ the numbers $1, \dots, p - 1$ can be written on a ring so that a turn multiplies, and if $g$ fills this ring, its first $p - 1$ powers give points among which all arrows are different
+- For every $k$ there is a rule with $k$ cells that meets all words of $k$ digits but $0 \dots 0$, and its ring differs from each copy that is not turned all the way round in exactly $2^{k-1}$ places
+- If a clock is divided into at least two shares whose steps divide the number of hours, the largest step occurs at least twice
+- The first $N \ge 2$ places of a walk round a circle, if they are different, leave gaps of at most three lengths, and if there are three, the largest is the sum of the others
 - If in a finite group any two elements are powers of one, one element is enough for the whole
 :::

@@ -49,7 +49,7 @@ The margins are not needed. This is the odd thing: the elements $r, s, c, d$ hav
 :::try overlapping
 In the table of a group stand somewhere the two rectangles
 $$\begin{array}{cc} A & B \\ C & D \end{array} \qquad \begin{array}{cc} D & C \\ E & A \end{array}$$
-In a third one the letters $E$ and $A$ stand above, and $B$ stands below $E$. Which letter stands below $A$?
+Somebody says that they have seen a third one in the same table. There $E$ and $A$ stood above, and $B$ stood below $E$. They have forgotten which letter stood below $A$. Which would it have to be? And can they be right?
 +++ A hint
 Write down three equations, and express everything by few letters.
 +++ Another hint
@@ -59,7 +59,9 @@ We look for $w = BE^{-1}A$. The second rectangle says $A = ED^{-1}C$, so $E^{-1}
 
 The first says $D = CA^{-1}B$, so $D^{-1} = B^{-1}AC^{-1}$. Then
 $$w = B\,B^{-1}AC^{-1}\,C = A .$$
-The letter is $A$ again. But $A$ stands above it in the same column, and in a column no letter comes twice. So the two rows are one and the same row, and $E = B$. *Two of the letters were the same thing.* Letters can be forced to coincide, and we shall meet that again.
+The letter would be $A$ again. But $A$ stands above it in the same column, and in a column no letter comes twice. So the two rows would be one and the same row. There is no such third rectangle.
+
+The first two rectangles say this already. From the first one $B = AC^{-1}D$, and from the second one $E = AC^{-1}D$. So $E = B$. *Two of the letters are the same thing.* Letters can be forced to coincide, and we shall meet that again.
 :::
 
 :::read R:dev.grp.foundations.cayley-table-latin.each-once | Why does each element stand once in every row of a group table?
@@ -99,7 +101,7 @@ The two rectangles agree in three corners. So they agree in the fourth. (If $x =
 :::
 
 :::law Corners are enough
-A finite square of letters in which every letter stands once in each row and once in each column is the table of a group, for some names of its rows and columns, if and only if two rectangles that agree in three corners always agree in the fourth. Then every field may be chosen as the place of $1$.
+A finite square with at least one field, in which every letter stands once in each row and once in each column, is the table of a group, for some names of its rows and columns, if and only if two rectangles that agree in three corners always agree in the fourth. Then every field may be chosen as the place of $1$.
 :::
 
 The law that seems the least visible of the three, the one about brackets, is a statement about rectangles. Mathematicians have known it [for more than a century](https://arxiv.org/abs/math/0701697).
@@ -122,7 +124,7 @@ You will not succeed. Exchanging rows, exchanging columns and renaming letters d
 The first is the table of two switches, the second that of a clock with four hours. Both are groups. *With four letters the rule of the corners costs nothing.*
 :::
 
-With five letters it costs a lot. If one keeps the first row and the first column in order, there are $56$ squares with five letters, and $6$ of them obey the rule. With six letters there are $9408$, and only $80$ obey. Groups are rare among squares. But a group is never spoiled by a different choice of the field for $1$, and never by losing its margins.
+With five letters it costs a lot. If one keeps the first row and the first column in order, there are $56$ squares with five letters, and $6$ of them obey the rule. With six letters there are $9408$, and only $80$ obey. Groups are rare among squares. But a group is never spoiled by a different choice of the field for $1$, and never by losing its margins. (Only the names must be chosen as we did it, by the row and the column of $1$. With other names in the margins the same square need not obey the law of the brackets.)
 
 :::read R:dev.grp.actions.torsor.points-without-origin | What is left of a group when nobody knows where the origin is?
 The square without names is one side of this. The hours of the day are another.
@@ -219,12 +221,12 @@ Let $a$ be good. The products $a, a^2, a^3, \dots$ are all good, and there are o
 
 ## Less than reading everything
 
-There is a quicker way for people who can live with a small doubt. It was found by [Sridhar Rajagopalan and Leonard Schulman](https://en.wikipedia.org/wiki/Light%27s_associativity_test).
+There is a quicker way to test the brackets, for people who can live with a small doubt. It was found by [Sridhar Rajagopalan and Leonard Schulman](https://en.wikipedia.org/wiki/Light%27s_associativity_test).
 
-Take a random *crowd* of elements: toss a coin for each element whether it comes. The product of two crowds $X$ and $Y$ is again a crowd. One forms all products $xy$ with $x$ in $X$ and $y$ in $Y$, and keeps the elements that come an odd number of times. For this one reads each field of the table at most once.
+Take a random *crowd* of elements: toss a coin for each element whether it comes, for each crowd anew. The product of two crowds $X$ and $Y$ is again a crowd. One forms all products $xy$ with $x$ in $X$ and $y$ in $Y$, and keeps the elements that come an odd number of times. For this one reads each field of the table at most once.
 
 :::try crowds
-Choose three crowds $X, Y, Z$ by tossing coins, and compare $(XY)Z$ with $X(YZ)$. If the table is honest, the two are equal. Show: if one triple is wrong, then they differ with a chance of at least $\frac18$.
+Choose three crowds $X, Y, Z$ by tossing coins, and compare $(XY)Z$ with $X(YZ)$. If $(xy)z = x(yz)$ holds for all triples, the two are equal. Show: if one triple is wrong, then they differ with a chance of at least $\frac18$.
 +++ A hint
 Fix all coins but one. Suppose the crowds differ if one takes a certain element $x$ alone for $X$. What does it change in general whether $x$ belongs to $X$?
 +++ Another hint
@@ -237,7 +239,9 @@ First toss for $Z$, with $\{x\}$ and $\{y\}$ instead of $X$ and $Y$. Leave the c
 If this has happened, toss for $Y$ in the same way, and then for $X$. Each time the chance to keep a difference is at least $\frac12$. Together it is at least $\frac12 \cdot \frac12 \cdot \frac12 = \frac18$.
 :::
 
-If one repeats this forty times and never sees a difference, then either the table is honest or something has happened whose chance is at most $\left(\frac78\right)^{40}$, less than one in two hundred. Each round reads the table four times. For a thousand elements that is four million fields instead of a thousand million triples.
+If there is a wrong triple, one can repeat this forty times with new coins and never see a difference. But the chance for this is at most $\left(\frac78\right)^{40}$, less than one in two hundred. Each round reads the table at most four times. For a thousand elements that is at most four million fields in a round, and at most $160$ million in all, instead of a thousand million triples.
+
+This tests only the brackets. That there is a $1$, and that each letter stands once in every line, must be checked too. A table in which all fields hold the same letter passes the test of the crowds each time.
 
 ## Almost a group
 
@@ -313,7 +317,7 @@ The first, the third and the last hold. In the first $ab\,b^{-1}a^{-1}$ can be s
 The second does not hold. From $abab = aabb$ one can strike out the first $a$ and the last $b$. There remains $ba = ab$. That is a word with four letters, $bab^{-1}a^{-1} = 1$, and nothing more can be struck out. The law gives shuffles of five cards that break it, but three cards are enough. Let $a$ exchange the cards $1$ and $2$, and $b$ the cards $2$ and $3$. First $a$, then $b$ sends $1$ to $3$. In the other order $1$ goes to $2$.
 :::
 
-One might fear that such a question has a third outcome: that nobody finds a derivation and nobody finds an example against it. For equations that are to hold in all groups this cannot happen. Striking out decides.
+One might fear that such a question has a third outcome: that nobody finds a derivation and nobody finds an example against it. For equations between words that are to hold in all groups, for all choices of their elements, this cannot happen. Striking out decides. (It does not decide sentences with "if". That $xy = xz$ always gives $y = z$ is true in every group, but not because $yz^{-1}$ can be struck out.)
 
 :::try onlyclocks
 For clocks the list is not complete. On every clock, and with whole numbers, $ab = ba$ holds as well. Show that this is the only thing that is missing: a word that is $1$ on all clocks, whatever hours one takes for the letters, can be made empty if one may also exchange neighbouring letters.
@@ -438,7 +442,7 @@ With $x \cdot y = x * y = xy$ this is the law of the square. So $bc = cb$ for al
 
 Fill a square with a movement that keeps its border still: every point inside may wander over some space, but on the border of the square nothing happens, all of it rests at one point. Two such squares can be put side by side and shrunk, or one above the other. The empty square, on which everything rests, is neutral, if one regards two squares as the same when one can be deformed into the other. And the four squares of a large one may be put together in both orders. So everything that is done with squares commutes. That is why the higher groups of a space are commutative, while loops, which have only one direction in which to follow each other, need not commute.
 
-It also happens to loops, if the space itself has a product. [In a space with a continuous group law the loops commute](A:top.loops.topological-group). They can be put one after the other, and they can be multiplied point by point: two products, one square.
+It also happens to loops, if the space itself has a product. Take a space with a continuous group law, and the loops in it that begin and end at $1$. Again two loops count as the same if one can be deformed into the other while both ends rest at $1$. [Then the loops commute](A:top.loops.topological-group). They can be put one after the other, and they can be multiplied point by point: two products, one square.
 
 :::answer 2
 **What do the laws of a group already force?** You have now seen rules that forced too much. Can one see from the rules beforehand what they will force?
@@ -464,7 +468,7 @@ The line can, with addition. The circle can, by adding angles.
 
 The stick cannot. If an inner point is taken away, it falls into two pieces, and if an end is taken away, it remains one piece. A continuous map with a continuous way back preserves the number of pieces. So no such map carries an end to an inner point.
 
-The figure eight falls into two pieces if its crossing is taken away, and remains one piece without any other point. The T falls into three pieces at one point and into two at others. So both cannot.
+The figure eight falls into two pieces if its crossing is taken away, and remains one piece without any other point. The T falls into three pieces at the point where its lines meet, into two at the other inner points, and remains one piece without one of its three ends. So both cannot.
 :::
 
 And the surface of a ball? There all points look alike. One can turn any point to any other. So the argument says nothing, and one has to look for a better one.
@@ -481,7 +485,7 @@ For $g \neq 1$ every point is moved, since $gx = x$ would give $g = 1$. If $g$ i
 So $gx$ is neither $x$ nor the point opposite to $x$. Let the arrow at $x$ point from $x$ towards $gx$, flattened onto the surface: with the centre as origin and the radius $1$ it is $gx - (gx \cdot x)\,x$, where the dot is the product of arrows. It lies flat, depends continuously on $x$, and is not $0$, because $gx$ does not lie on the line through $x$ and the centre. Such a field does not exist.
 :::
 
-The same proof works for every closed and bounded surface that cannot be combed. The ring, the surface of a tyre, can be combed, and it carries a group: two angles, added.
+For other smooth surfaces that are closed and bounded and cannot be combed, the idea is the same. But there one still has to show that the flattened arrow is not $0$. This is true for $g$ near enough to $1$, for on a smooth surface the direction from a point to a very near one is almost flat. The surface of a tyre can be combed, and it carries a group: two angles, added.
 
 ## Is looking alike enough?
 
@@ -492,7 +496,7 @@ Points that look alike do not make a group. Here is a small example, with ten pl
 
 *Exchange letters.* Each shuffle of the five letters moves the places, and the roads go with them. So any place can be carried to any other. All ten look alike.
 
-If the places were the elements of a group and the roads were the same from everywhere, there would be ten moves of the net, and all of them but one would leave *no* place where it is. The group has an even number of elements, so [one of its elements other than $1$ is its own inverse](R:dev.grp.foundations.even-order-has-involution.left-alone). *Look for it: a move that done twice is nothing, and that keeps no place.*
+Suppose that the places were the elements of a group, and that the roads fitted it: each move $u \mapsto gu$ leads roads to roads. Then these would be ten moves of the net, and all of them but one would leave *no* place where it is. The group has an even number of elements, so [one of its elements other than $1$ is its own inverse](R:dev.grp.foundations.even-order-has-involution.left-alone). *Look for it: a move that done twice is nothing, and that keeps no place.*
 
 :::try petersen
 Show that there is no such move of this net, whatever way one may find to move it. You may check first that two places without a road between them always have exactly one common neighbour.
@@ -505,10 +509,10 @@ So every $x$ would be joined to $tx$. Now take a road from $x$ to another place 
 
 *The move.* Let $t$ move every place, and let it be nothing if done twice. If $x$ and $tx$ are not joined, they have exactly one common neighbour $u$. The move $t$ exchanges $x$ and $tx$. So it carries $u$ to a common neighbour of $tx$ and $x$, that is to $u$. But $t$ was to keep no place.
 
-So $x$ is joined to $tx$ for each $x$. The place $x$ has three neighbours. Let $y$ be one that is not $tx$. Then $tx$ is joined to $ty$, and $y$ to $ty$. So $y$ and $tx$ are both neighbours of $x$ and of $ty$, and $ty$ is not $x$. If $x$ and $ty$ are not joined, they have two common neighbours, one too many. If they are joined, they have one, and that is also too many.
+So $x$ is joined to $tx$ for each $x$. The place $x$ has three neighbours. Let $y$ be one that is not $tx$. Then $tx$ is joined to $ty$, and $y$ to $ty$. So $y$ and $tx$ are both neighbours of $x$ and of $ty$, and $ty$ is not $x$. So $x$ and $ty$ have two different common neighbours. But if they are not joined, they have only one, and if they are joined, they have none.
 :::
 
-So a group is more than a place where nobody stands out. In a group there is for any two elements *exactly one* move that carries the one to the other. Here there are always several, and no choice of ten fits together.
+So a group is more than a place where nobody stands out. In a group there is for any two elements *exactly one* $g$ whose move $u \mapsto gu$ carries the one to the other, and these moves fit together. The net has several moves from each place to each other one, and no choice of ten of them fits together. (Ten places alone can of course carry a group, for instance that of a clock with ten hours. But its moves do not keep the roads.)
 
 # Your turn
 @ What else is already decided?
@@ -570,29 +574,29 @@ For four cards let $a^2$ send $1 \to 2 \to 3 \to 1$, and let $b^2$ send $1 \to 2
 
 *One from each line, for any square.* Forget groups, and take any square of $n$ letters in which each letter stands once in every line. Can one mark $n$ fields with $n$ different letters, one in each row and one in each column? For even $n$ not always, as we have seen. Herbert Ryser supposed that for odd $n$ it is always possible, and others that one can always mark at least $n - 1$. In 2023 Richard Montgomery [proved the second part for all large $n$](https://arxiv.org/abs/2310.19779). For odd $n$ the full number was still open when we looked for it in December 2026.
 
-*Almost right shuffles.* The ring of four rules cannot be obeyed by finitely many cards. But perhaps nearly: for almost all of the cards, with an error as small as one likes, so that different elements are still seen to be different? Mikhail Gromov studied such groups in 1999, and for a long time nobody knew a group that cannot be approached in this way. In September 2026 [a manuscript published by OpenAI](https://github.com/openai/math/blob/main/CONTENTS.md) (number 197 of their list) announced one. We know of no judgment by independent experts yet. Whether the ring of four can be approached is another matter.
+*Almost right shuffles.* The ring of four rules cannot be obeyed by shuffles of finitely many cards, unless all of them do nothing. But perhaps nearly: for almost all of the cards, with an error as small as one likes, and so that any finitely many different elements that one has chosen are still seen to be different? Mikhail Gromov studied such groups in 1999, and for a long time nobody knew a group that cannot be approached in this way. In September 2026 [a manuscript published by OpenAI](https://github.com/openai/math/blob/main/CONTENTS.md) (number 197 of their list) announced one. We know of no judgment by independent experts yet. Whether the ring of four can be approached is another matter.
 
 :::answer 3
 **What do the laws of a group already force?** Give your answer for the last time. A good one says what the laws force, how one can be sure that they force nothing else, and what changes when a rule is added.
 :::
 
 :::ours
-**Our answer.** The laws of a group force the fourth corner: three products know the next one, and need no names for it. In a finite square of letters this *is* the law of the group, together with the rule that each letter stands once in every line. All the rest hangs on it. That is why a few middles are enough for a test, why any field can be the place of $1$, and why a group looks the same from each of its points.
+**Our answer.** The laws of a group force the fourth corner: three products know the next one, and need no names for it. In a finite square of letters that is not empty this *is* the law of the group, together with the rule that each letter stands once in every line, if one names the rows and columns by the row and the column of $1$. All the rest hangs on it. That is why a few middles are enough for a test, why any field can be the place of $1$, and why a group looks the same from each of its points.
 
-And they force nothing else. If a word cannot be made empty by striking out, then a few cards can be shuffled so that it moves one of them. The list of laws is complete, and what follows from it for all groups can be decided by striking out.
+And they force nothing else. If a word cannot be made empty by striking out, then a few cards can be shuffled so that it moves one of them. The list of laws is complete, and which equations between words hold for all elements of all groups can be decided by striking out.
 
-A rule for particular elements is another thing. A harmless rule and its mirror image can destroy everything. Four rules in a ring define something infinite of which finite sets of cards show nothing. And there are finite lists of rules whose consequences no program can decide. Two products that get along are in truth one, and it commutes.
+A rule for particular elements is another thing. A harmless rule and its mirror image can destroy everything. Four rules in a ring define something infinite of which finite sets of cards show nothing. And there are finite lists of rules whose consequences no program can decide. Two products with a common neutral element that satisfy the law of the square are in truth one, and it commutes.
 
 So the laws are weak enough to hold for shuffles, numbers and movements alike, and strong enough that a torn table can be filled in again. What they allow one can find out only by looking for examples: a square, a net, a surface.
 :::
 
 :::found
-- Three corners determine the fourth, and for finite squares this replaces the law of the brackets
-- With up to four letters every such square is the table of a group; with five $6$ of $56$, with six $80$ of $9408$
+- Three corners determine the fourth, and for finite squares in which each letter stands once in every line this replaces the law of the brackets
+- With up to four letters every such square is the table of a group. If the first row and the first column are kept in order, it is $6$ of $56$ with five letters, and $80$ of $9408$ with six
 - Division with three rules is enough for a group
-- It is enough to test the brackets with generators in the middle, and three random crowds find a mistake with a chance of at least $\frac18$
+- It is enough to test the brackets with generators in the middle, and if some triple is wrong, three crowds from independent coins show it with a chance of at least $\frac18$
 - An equation that holds for all shuffles of finite sets follows by striking out
 - In a finite group a ring of the rules $aba^{-1} = b^2$ leaves only $1$
 - Two products that satisfy the law of the square, with a common neutral element, are one, and it commutes
-- A stick, a figure eight and the surface of a ball carry no continuous group, and the net of ten places is no group although all places look alike
+- A stick, a figure eight and the surface of a ball carry no continuous group, and the net of ten places has no group whose moves keep the roads, although all places look alike
 :::

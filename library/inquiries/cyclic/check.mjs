@@ -75,3 +75,30 @@ eq(from(2, 60).filter((N) => { const s = upto(N).map((i) => (i * f) % 1).sort((a
 { const M = 143 * 12; let bad = 0; for (const j of upto(143)) if ((11 * j) % 143) bad++; eq(bad, 132), eq(143, 11 * 13), eq((12 * 12 * 1) % 143, 1), assert(M); }
 eq(from(5, 400).filter((n) => from(1, n - 1).filter((k) => gcd(k, n) === 1).length === 4), [5, 8, 10, 12]);
 console.log("cyclic: right");
+
+// Gilbert's and Welch's rows of tones: at most one tone agrees after a shift of the third row, and more for the second
+{
+  let most = { three: 0, powers: 0 };
+  for (const k of ["three", "powers"]) for (let dx = -9; dx <= 9; dx++) for (let dy = -9; dy <= 9; dy++) if (dx || dy) most[k] = Math.max(most[k], X.meet(X.TONES[k], dx, dy));
+  assert(most.powers === 1 && most.three > 1);
+}
+// three gaps: the largest is the sum of the two others, also for fractions
+for (const N of [97, 360, 1000]) for (let a = 1; a < N; a++) {
+  const period = N / X.gcd(a, N);
+  for (let n = 2; n <= Math.min(40, period); n++) {
+    const l = [...new Set(X.gaps(X.row(n, a, N), N))].sort((x, y) => x - y);
+    assert(l.length < 3 || (l.length === 3 && l[2] === l[0] + l[1]));
+  }
+}
+// the code of the first satellite: the sum of two full rings with 1023 digits
+{
+  const run = (taps) => {
+    const r = Array(10).fill(1), out = [];
+    for (let i = 0; i < 1023; i++) out.push(r[9]), r.unshift(taps.reduce((a, t) => a ^ r[t - 1], 0)), r.pop();
+    return out;
+  };
+  const one = run([3, 10]), two = run([2, 3, 6, 8, 9, 10]), code = one.map((d, i) => d ^ two[X.mod(i - 5, 1023)]);
+  assert(code.slice(0, 10).join("") === "1100100000");
+  const differ = (c) => new Set(Array.from({ length: 1022 }, (_, s) => c.filter((d, i) => d !== c[(i + s + 1) % 1023]).length));
+  assert([...differ(one)].join() === "512" && [...differ(code)].sort().join() === "480,512,544");
+}

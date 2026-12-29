@@ -121,3 +121,15 @@ for (const n of [2, 4, 6, 8]) {
   eq(sig, [[8, true], [4, true], [6, false]]);
 }
 console.log("group-laws: right");
+
+// the letter with only one place left in its row or column is the right one, in every state that the two rules give
+{
+  const G = X.TORN.map((r) => [...r]);
+  assert(X.only(G, 4, 1)?.[0] === 0 && !X.corner(G, 4, 1));
+  G.forEach((r, i) => r.forEach((x, j) => x < 0 && X.only(G, i, j) && assert(X.only(G, i, j)[0] === X.FULL[i][j])));
+}
+// with other names in the margins the rule of the corners does not give the law of the brackets: x - y modulo 3
+{
+  const m = (x, y) => (x - y + 3) % 3;
+  assert(m(m(0, 0), 1) !== m(0, m(0, 1)));
+}

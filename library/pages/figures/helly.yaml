@@ -1,0 +1,42 @@
+# Two proofs of Helly's theorem (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs of Helly's theorem, drawn as two stems. The left one chooses points that each may miss one set, and finds a common point by
+  Radon's theorem. The right one looks for the place whose greatest distance to the sets is smallest. Both stand on the fact that
+  n plus two points satisfy a relation.
+caption: 'The left proof combines points until one of them lies in every set. The right proof begins at the best place and asks what could still be wrong there. Both owe the number $n + 1$ to the same relation.'
+height: {wide: 620, narrow: 760}
+ground: {wide: 470, narrow: 602}
+rooms:
+  goal:
+    text: '**Helly**<br>$n + 1$ at a time decide'
+    wide: [50, 56, 40, 84]
+    narrow: [50, 54, 74, 84]
+    tone: goal
+  leave:
+    text: '**Leave one out**<br>$x_i$ may miss only $C_i$'
+    wide: [23, 230, 36, 100]
+    narrow: [24, 240, 45, 120]
+  best:
+    text: '**Stand at the best place**<br>the sets to blame<br>pull from all sides'
+    wide: [76, 230, 40, 120]
+    narrow: [75, 240, 47, 150]
+  radon:
+    text: '**Radon**<br>two groups, one point'
+    wide: [23, 396, 36, 84]
+    narrow: [24, 460, 45, 110]
+  few:
+    text: '**Carathéodory**<br>$n + 1$ points are enough<br>for an average'
+    wide: [77, 396, 38, 110]
+    narrow: [76, 460, 46, 140]
+  ground:
+    text: '$n + 2$ points of $\mathbb{R}^n$ satisfy a relation<br>whose coefficients have the sum $0$'
+    wide: [50, 548, 60, 88]
+    narrow: [50, 686, 90, 92]
+    tone: ground
+struts:
+  - [leave, goal, 14, -20]
+  - [best, goal, 14, 20]
+  - [radon, leave, 13, 0]
+  - [few, best, 13, 0]
+  - [ground, radon, 11, 60]
+  - [ground, few, 11, -60]

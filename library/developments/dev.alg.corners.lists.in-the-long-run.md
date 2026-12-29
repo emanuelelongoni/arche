@@ -167,7 +167,7 @@ Let $A$ have at least one and at most $n$ elements, and let the laws hold in $A$
 This was your answer about the groups with $32$ and with $3$ elements:
 :::
 
-A group with $32$ elements breaks at most the first four laws. The group with $3$ breaks them all. A finite algebra that obeys every second law and breaks the others is outside as well. *Only the long run counts.*
+A group with $32$ elements breaks at most the first four laws. The group with $3$ breaks them all. With this list a group that obeys one law obeys all later ones. With other lists an algebra may obey every second law and break the others. It is then outside as well. *Only the long run counts.*
 
 ## What to take with you
 

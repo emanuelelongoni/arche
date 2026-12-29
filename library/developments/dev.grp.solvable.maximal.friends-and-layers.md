@@ -32,7 +32,7 @@ Let $G$ act on at least two points and bring each to every other one. The points
 
 [^maximal]: A subgroup $M \ne G$ is maximal if no subgroup lies strictly between $M$ and $G$.
 
-Such an action, on at least two points, is called *primitive*.
+If only the two trivial ways exist, the action is called *primitive*.
 
 So the question is: *how large can the index of a maximal subgroup of a finite solvable group be?*
 

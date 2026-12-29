@@ -158,7 +158,7 @@ If $DL = DL'$, then $L = DL \cap E = DL' \cap E = L'$.
 These were your groups with at most $24$ elements:
 :::
 
-Exactly four of them fail: $A_4$, $S_4$, $A_4 \times C_2$, and the $24$ matrices with entries modulo $3$ and determinant $1$. In each of them there is a layer with four elements that no normal subgroup divides.
+Exactly four of them fail: $A_4$, $S_4$, $A_4 \times C_2$, and the $24$ matrices with two rows, entries modulo $3$ and determinant $1$. In each of them there is a layer with four elements that no normal subgroup divides.
 
 ## What to take with you
 

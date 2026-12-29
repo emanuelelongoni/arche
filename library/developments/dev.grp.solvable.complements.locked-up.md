@@ -143,7 +143,7 @@ Let $g$ be in $G$, and write $g = ba$ with $b$ in $B$ and $a$ in $A$. As $N$ is 
 This was what you expected of a group with a complement for every prime:
 :::
 
-It is solvable. And more: by Hall's theorem it then has a subgroup not only for each prime but for each set of primes.
+It is solvable. And more: by intersecting the complements one gets a Hall subgroup for every set of primes.
 
 ## What to take with you
 

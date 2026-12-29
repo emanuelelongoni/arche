@@ -19,7 +19,7 @@ For the ideals of $K[x, y]$ [the answer is no](/read/dev.ring.noether.hilbert.th
 Which elements of $A$ would you put on the list?
 :::
 
-There are two questions here. One can keep the ring and ask for smaller modules. Or one can take a smaller ring. The answers are very different. All rings on this page are commutative and have a $1$. A ring is *Noetherian* if every ideal has a finite list of generators. [The same is said by][^climb]: no climb of ideals goes on for ever.
+There are two questions here. One can keep the ring and ask for smaller modules. Or one can take a smaller ring. The answers are very different. All rings here are commutative and have a $1$. A ring is *Noetherian* if every ideal has a finite list of generators. [The same is said by][^climb]: no climb of ideals goes on for ever.
 
 [^climb]: [Why the two are the same](/read/dev.ring.noether.finish.what-is-missing)
 

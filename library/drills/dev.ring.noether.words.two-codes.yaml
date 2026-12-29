@@ -135,29 +135,28 @@ piles:
       needs: []
       world: two codes
       load: 3
-      belief: Codes that agree on $ab$ and on $ba$ agree on all words with as many $a$ as $b$.
+      belief: Two words never determine the codes.
     form: choice
     many: true
-    question: Two codes agree on $ab$ and on $ba$. On which words must they agree?
+    question: Two codes agree on $ab$ and on $aab$. On which words must they agree?
     options:
-    - $abba$
-    - $aabb$
-    - $baab$
-    - $baba$
     - $a$
+    - $b$
+    - $ba$
+    - $aabb$
     notes:
     - ''
-    - Take the codes $1, 010$ and $101, 0$.
     - ''
     - ''
-    - Take the codes $1, 010$ and $101, 0$.
+    - ''
     answer:
     - 0
+    - 1
     - 2
     - 3
-    explanation: 'Whoever knows the pictures of $ab$ and of $ba$ can put them together: $abba$, $baab$ and $baba$ are made
-      of these two pieces. $aabb$ is not. The codes with $1, 010$ and with $101, 0$ for $a, b$ agree on $ab$ and on $ba$,
-      and they write $11010010$ and $10110100$ for $aabb$.'
+    explanation: 'The code of $aab$ is the code of $a$ followed by the code of $ab$. Both codes write the same for $aab$,
+      and the same for $ab$ at its end. So they write the same in front of it, for $a$. Now take $a$ away from the beginning
+      of $ab$: they agree on $b$. So they agree on every word. With $ab$ and $ba$ it was different.'
     lean:
       scope: To be written.
       status: open

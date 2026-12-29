@@ -73,18 +73,20 @@ piles:
     options:
     - $(1\,2\,3)$ and $(1\,4\,5)$
     - $(1\,2\,3)$ and $(1\,3\,2)$
-    - $(1\,2)$ and $(2\,3)$
-    - $(1\,2)$ and $(3\,4)$
+    - $(1\,2)(3\,4)$ and $(1\,2)(3\,5)$
+    - $(1\,2)(3\,4)$ and $(1\,3)(2\,4)$
     notes:
     - ''
     - These are inverse to each other.
     - ''
-    - They move different books.
+    - These two commute, although they move the same books.
     answer:
     - 0
     - 2
-    explanation: The result is the commutator of the two values, and it must not be $e$. So the values must not commute. A
-      cycle commutes with its inverse, and rearrangements that move different books commute as well.
+    explanation: 'The result is the commutator of the two values, and it must not be $e$. So the values must not commute.
+      A cycle commutes with its inverse. The three rearrangements that exchange four given books in two pairs commute with
+      each other as well. But $(1\,2)(3\,4)$ and $(1\,2)(3\,5)$ do not: one product is a cycle of $3, 4, 5$, and the other
+      product is its inverse.'
     lean:
       scope: To be written.
       status: open

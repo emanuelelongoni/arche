@@ -33,7 +33,7 @@ What do $(8)$ and $(9)$ have that $(72)$ does not? Calculate modulo $8$. An odd 
 
 And modulo $(4, X)$? There $X$ is $0$ and $4$ is $0$, so one calculates modulo $4$. Again each element has an inverse or a power that is $0$.
 
-So here is a reasonable demand. *If something kills an element other than $0$, one of its powers is $0$.*
+So here is a reasonable demand. *If something kills an element other than $0$, one of its powers is $0$.* An element with a power that is $0$ is called *nilpotent*, and one that kills something other than $0$ is a *zero divisor*. So every zero divisor shall be nilpotent.
 
 :::pause
 Say this for an ideal $Q$ of a ring $R$, without speaking of calculation modulo $Q$.
@@ -86,7 +86,7 @@ Emanuel Lasker, who was world champion in chess, proved (a) for polynomials in 1
 The prime ideals in (b) are called the *associated prime ideals* of $I$. They are old friends. They are [the prime annihilators](/read/dev.ring.noether.killers.one-partner) of elements in $R/I$. For $(72)$ they are $(2) = (72 : 36)$ and $(3) = (72 : 24)$.
 
 :::pause
-Let $P_1$ contain no other $P_j$. Then for each $j \ne 1$ there is an $s_j$ that lies in $P_j$ and not in $P_1$. How can one say which $a$ lie in $Q_1$, using only $I$?
+Let $P_1$ contain no other $P_j$. Then for each $j \ne 1$ there is an $s_j$ that lies in $P_j$ and not in $P_1$. How can one say which $a$ lie in $Q_1$, using only $I$ and $P_1$?
 +++
 Those $a$ for which some $s$ outside $P_1$ satisfies $sa \in I$.
 
@@ -118,7 +118,7 @@ The ideal $(x^2, y)$ asks that $f$ is $0$ at the origin and does not begin to gr
 
 ::live ring-noether/thick-point
 
-So $I = (x) \cap (x^2, y + cx)$ for every $c$ in $K$. The component $(x)$ is always there. The radical $(x, y)$ of the other component is always the same. But the component itself is not determined. A point at which an ideal asks for more than the value $0$ may be called *thick*. *One sees where the thick point is, and not in which direction it is thick.*
+So $I = (x) \cap (x^2, y + cx)$ for every $c$ in $K$. The component $(x)$ is always there. The radical $(x, y)$ of the other component is always the same. But the component itself is not determined. A point at which an ideal asks for more than being $0$ on its zeros may be called *thick*. *One sees where the thick point is, and not in which direction it is thick.*
 
 ::drills components
 
@@ -169,7 +169,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - In a Noetherian ring every ideal other than the whole ring is a finite intersection of primary ideals. Modulo such an ideal whatever kills something other than $0$ has a power that is $0$.
 - An ideal other than the whole ring that cannot be split is primary. The reason is that the elements killed by $b$, $b^2$, $b^3$ and so on cannot go on growing.
 - Everybody finds the same prime ideals, and the same components for those that contain no other.
-- The remaining components are embedded: their zeros lie within those of others. They are not determined.
+- The remaining components are embedded: their zeros lie within those of others. They need not be determined, as $(x^2, xy)$ shows.
 - A primary ideal need not be a power of a prime ideal, and a power of a prime ideal need not be primary.
 :::
 

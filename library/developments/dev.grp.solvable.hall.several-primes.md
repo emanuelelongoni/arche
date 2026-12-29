@@ -110,7 +110,7 @@ Philip Hall proved it in $1928$. For the second part let $H$ and $K$ be two of t
 
 [^image]: $HM/M$ has $|H| / |H \cap M|$ elements, so only primes in $\pi$ occur. Its index in $G/M$ is that of $HM$ in $G$, and it divides the index of $H$, so no prime of $\pi$ occurs in it.
 
-So one can also count. [The number of subgroups conjugate to $H$](/read/dev.grp.actions.coset-spaces.conjugate-subgroups) is the index of its normaliser. In the group of the $42$ maps there are seven Hall subgroups with six elements, one for each point, but only one with $14$ and one with $21$ elements.
+So one can also count. The elements $g$ with $gHg^{-1} = H$ form a subgroup, the *normaliser* $N_G(H)$. [The number of subgroups conjugate to $H$](/read/dev.grp.actions.coset-spaces.conjugate-subgroups) is its index. In the group of the $42$ maps there are seven Hall subgroups with six elements, one for each point, but only one with $14$ and one with $21$ elements.
 
 ::drills hall
 
@@ -134,7 +134,7 @@ Let $G$ be a finite solvable group and $K$ a subgroup such that all prime factor
 Every finite group has a Hall subgroup for every set of primes.
 :::
 
-This is false, as $A_5$ shows with $15$ and $20$. [And it is false for every group that is not solvable](/read/dev.grp.solvable.complements.locked-up). For one prime it is true in every finite group, but our proof shows this only for solvable ones.
+This is false, as $A_5$ shows with $15$ and $20$. [And it is false for every finite group that is not solvable](/read/dev.grp.solvable.complements.locked-up). For one prime it is true in every finite group, but our proof shows this only for solvable ones.
 
 ## What the conjugacy is good for
 

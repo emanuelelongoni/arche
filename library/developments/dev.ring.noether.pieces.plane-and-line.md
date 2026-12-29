@@ -16,7 +16,7 @@ The equations $xy = 0$ and $xz = 0$ in space have two kinds of solutions. Either
 
 The equation $\sin t = 0$ has infinitely many solutions, and each is a piece of its own. No polynomial equations in one unknown have exactly these solutions, for a polynomial other than $0$ has only finitely many zeros. But in space polynomial equations can have infinitely many solutions. Can one need infinitely many pieces for them?
 
-What is a piece? Let us say: a set of solutions of polynomial equations, not empty, that is not made up of two smaller sets of this kind. The plane is one piece. The plane and the line together are not. Sets of solutions are called *closed* in the *Zariski topology*, and a piece is an *irreducible* closed set.
+What is a piece? Let us say: a set of solutions of polynomial equations, not empty, that is not made up of two smaller sets of this kind. The plane is one piece. The plane and the line together are not. Sets of solutions are called *closed* in the *Zariski topology*, and a piece is an *irreducible* closed set. If we count the pieces of a set, we mean the largest ones, those that lie in no other piece. They are its *irreducible components*.
 
 :::write guess line
 What do you expect? Is there always a finite number of pieces, or can one build an example with infinitely many?

@@ -139,7 +139,7 @@ If all switches are on, its product is $\alpha\beta\alpha^{-1}\beta^{-1} = \sigm
 This was your plan for two switches:
 :::
 
-If it works, both switches occur in it twice, and three books would have been enough. Take it as the plan $P$ for the first two switches, and look for a plan $Q$ for the other two. When can you join them?
+If it works, both switches occur in it twice. For a switch that you ask only once would move the books alone, or do nothing at all. Three books would have been enough. Take it as the plan $P$ for the first two switches, and look for a plan $Q$ for the other two. When can you join them?
 
 ## What to take with you
 

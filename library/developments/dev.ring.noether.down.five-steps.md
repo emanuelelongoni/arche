@@ -166,7 +166,7 @@ Let $I_1 \subseteq I_2 \subseteq \cdots$ be ideals. For each $k$ the subspaces $
 This was your guess about a ring in which every way down ends and some way up does not:
 :::
 
-There is no such ring, as long as it has a $1$. Suppose somebody brings you the example without a $1$ from the beginning and says that the theorem is false. Which line of the proof would you show them?
+There is no such ring, as long as it has a $1$. Suppose somebody brings you the example without a $1$ from the beginning and says that the theorem is false. Which assumption is missing, and which is the first step of the proof that fails?
 
 ## What to take with you
 

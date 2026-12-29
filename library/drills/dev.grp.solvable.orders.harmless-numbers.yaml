@@ -104,23 +104,24 @@ piles:
       about:
       - grp.solvable.false-one-p-complement-implies-solvable
       needs: []
-      world: numbers up to 1000
+      world: numbers up to 500
       load: 2
       belief: One adds the two numbers of multiples.
     form: numbers
-    question: Count the numbers up to $1000$.
+    question: Count the numbers up to $500$.
     rows:
     - multiples of $60$
     - multiples of $168$
     - multiples of both
     - numbers for which some group is not solvable
     answer:
-    - 16
-    - 5
-    - 1
-    - 20
-    explanation: '$1000 = 16 \cdot 60 + 40$ and $1000 = 5 \cdot 168 + 160$. The multiples of both are the multiples of $840$,
-      and there is one. It must not be counted twice: $16 + 5 - 1 = 20$. So $980$ of the first thousand numbers are harmless.'
+    - 8
+    - 2
+    - 0
+    - 10
+    explanation: $500 = 8 \cdot 60 + 20$ and $500 = 2 \cdot 168 + 164$. The smallest multiple of both is $840$, and it is
+      larger than $500$. So nothing is counted twice, and there are $8 + 2 = 10$. One number in fifty, and the other $490$
+      allow only solvable groups.
     lean:
       scope: To be written.
       status: open
@@ -143,7 +144,7 @@ piles:
     notes:
     - ''
     - $S_5$ is not.
-    - The $120$ matrices with entries modulo $5$ and determinant $1$ have none.
+    - The $120$ matrices with two rows, entries modulo $5$ and determinant $1$ have none.
     answer: 0
     explanation: If one refines a chain of normal subgroups until all layers are simple, one layer does not commute. Its order
       divides $120$, and only $60$ is possible. So this layer is $A_5$, and the other one has two elements. $S_5$ and $A_5

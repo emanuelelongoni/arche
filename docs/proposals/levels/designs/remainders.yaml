@@ -9,6 +9,7 @@ readings:
   - id: when-one-clock-forbids
     question: Which modulus shows that an equation has no solution?
     role: spine
+    exists: dev.nt.remainders.power-classes.eleven-hours
     answer: >-
       Often one for which the powers in the equation take few values. Modulo a prime $p$ there are $\frac{p-1}{\gcd(n,p-1)}$ nonzero classes that are $n$-th powers. So one tries the primes $p$ for which $p-1$ is a small multiple of $n$, and also powers of the primes that divide $n$, such as $9$ for cubes. A modulus with several prime factors forbids nothing that one of its prime powers does not forbid.
     opening: >-
@@ -39,6 +40,7 @@ readings:
   - id: when-every-clock-agrees
     question: If an equation has a solution modulo every number, has it one in integers?
     role: spine
+    exists: dev.nt.remainders.every-clock.half-and-third
     answer: >-
       For a linear equation yes, and if not all coefficients are $0$, one modulus is enough to know it. In general no. Remainders do not know which numbers are negative, and they cannot see that a solution is a fraction if its denominator has an inverse.
     opening: >-
@@ -70,6 +72,7 @@ readings:
   - id: what-powers-modulo-n
     question: For which moduli does the $n$-th power give every number back?
     role: spine
+    exists: dev.nt.remainders.power-fixes-all.two-test-numbers
     answer: >-
       Let $n\ge2$. Modulo $m$ the congruence $a^n\equiv a$ holds for every integer $a$ exactly if $m$ is a product of different primes $p$ for which $p-1$ divides $n-1$. So there is a largest such $m$, and the others are its divisors. Whether $n$ is a prime does not matter.
     opening: >-
@@ -100,6 +103,7 @@ readings:
   - id: what-sum-over-all
     question: Which polynomials cannot shuffle the remainders?
     role: spine
+    exists: dev.nt.remainders.no-permutation.seven-against-three
     answer: >-
       At least those whose degree $d\ge2$ divides $p-1$. The reason is a sum over all classes. In a field with $q$ elements the sum of all $k$-th powers is $0$, unless $k\ge1$ and $q-1$ divides $k$. Then it is $-1$. So the sum of all values of a polynomial of degree smaller than $q-1$ is $0$, whichever polynomial it is.
     opening: >-
@@ -129,6 +133,7 @@ readings:
   - id: which-congruences-hold-better-than
     question: Why does $p^2$ divide the numerator of $1+\frac12+\cdots+\frac1{p-1}$ for a prime $p\ge5$?
     role: tangent
+    exists: dev.nt.remainders.negative-powers.second-factor
     answer: >-
       Let $p$ be an odd prime. The first term and the last have the sum $\frac p{p-1}$, and every other pair behaves in the same way. This gives one factor $p$. What remains is, modulo $p$ and up to a factor, the sum of all squares, and for $p\ge5$ that sum is $0$. This gives the second factor. For $p\ge5$ the same reason makes $\binom{2p}p-2$ divisible by $p^3$.
     opening: >-
@@ -159,6 +164,7 @@ readings:
   - id: how-many-solutions-must-there
     question: How many solutions must an equation have modulo $p$?
     role: spine
+    exists: dev.nt.remainders.warning.never-fifty
     answer: >-
       If the degrees of the equations add up to less than the number of unknowns, the number of solutions is a multiple of $p$. It can be $0$. But if one solution is known, for example the origin, then there are at least $p-1$ others. With as many unknowns as the degree this can fail, in every degree.
     opening: >-
@@ -191,6 +197,7 @@ readings:
   - id: what-sum-n-them-know
     question: How many integers must there be so that a hundred of them have a whole average?
     role: tangent
+    exists: dev.nt.remainders.selections.a-whole-average
     answer: >-
       $199$. Among any $2n-1$ integers there are $n$ whose sum is divisible by $n$, and $2n-2$ integers need not be enough. If $n$ is a prime, this is a system of two equations of degree $n-1$ in $2n-1$ unknowns.
     opening: >-

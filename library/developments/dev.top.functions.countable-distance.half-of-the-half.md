@@ -37,6 +37,8 @@ $$d(x, y) = \sum_{n \ge 1} \frac{|f_n(x) - f_n(y)|}{2^n}.$$
 The topology of a compact Hausdorff space comes from a distance if and only if there is a list of continuous functions $f_1, f_2, \dots$ from $X$ to $[0, 1]$ that tell any two points apart.
 :::
 
+A space whose open sets come from a distance is called *metrisable*.
+
 For the other direction let a distance be given, on a space with at least one point. For each $k$ [finitely many balls of radius $\frac1k$](/read/dev.top.compact.three-forms.one-more-axis) cover $X$. Let $q_1, q_2, \dots$ be a list of all their centres, for all $k$. The functions $f_n(x) = \min(1, d(x, q_n))$ tell points apart: if $x \ne y$, some centre $q_n$ is nearer to $x$ than $\frac12 d(x, y)$ and nearer than $1$, and it is farther from $y$ than from $x$.
 
 :::pause

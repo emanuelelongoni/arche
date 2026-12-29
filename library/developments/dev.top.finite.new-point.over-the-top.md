@@ -63,6 +63,8 @@ Let $X$ be a Hausdorff space and $X^* = X \cup \lbrace \infty \rbrace$ with the 
 - $X$ comes as near to $\infty$ as one likes if and only if $X$ is not compact.
 :::
 
+If $X$ is locally compact and not compact, $X^*$ is called the *one-point compactification* of $X$.
+
 :::pause
 Add one point to the fractions, regarded as a part of the line. Which fractions can be separated from $\infty$ by disjoint open sets?
 +++
@@ -98,7 +100,7 @@ So to find $X^*$, *one needs only one compact Hausdorff space that becomes $X$ i
 - An interval $[0, 1]$ without the end $1$ is $[0, 1)$.
 
 [^project]: ![project]
-  Each line through the top point meets the circle and the horizontal line in one point each. Far away on the line means near the top.
+  Each line through the top point that is not horizontal meets the circle in one more point, and it meets the horizontal line in one point. Far away on the line means near the top.
 
 :::atom geo.inversion.stereographic | The plane becomes a sphere
 Let $N = (0, 0, 1)$ be the north pole of the unit sphere. The line from $N$ through another point $(x, y, t)$ of the sphere meets the plane of the equator in $\frac{1}{1 - t} (x, y)$. Conversely the point $z$ of the plane belongs to the point of the sphere with the coordinates
@@ -127,7 +129,7 @@ And which functions can be continued to the new point? Let $f$ be a continuous r
 For the numbers $1, 2, 3, \dots$, each of them open by itself, the compact sets are the finite ones. So a sequence of real numbers $f(1), f(2), \dots$ can be continued to $\infty$ exactly if it converges, and its value there is its limit. *A convergent sequence is a continuous function on a compact space.*
 
 :::recall guess
-This was your line about "near".
+Near the new point means outside a large compact set. If you wrote "far away", this is right for the plane. In the open disc it means near the rim, and in both cases the compact sets say it.
 :::
 
 ::drills to-infinity

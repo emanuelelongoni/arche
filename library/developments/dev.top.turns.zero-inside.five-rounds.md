@@ -1,27 +1,25 @@
 ---
-id: dev.top.turns.zero-inside.dog-at-the-tree
+id: dev.top.turns.zero-inside.five-rounds
 title: What can a turning number prove?
 status: draft
 commission: the reading "what-can-turning-number-prove" of the inquiry "loops-first" in docs/proposals/levels
-mathematics: dev.top.turns.zero-inside.dog-at-the-tree/mathematics.yaml
+mathematics: dev.top.turns.zero-inside.five-rounds/mathematics.yaml
 raised: 2026-12-29
 mathematics-changed: yes
 assumes: []
 ---
 
-Let $p(z) = z^5 + z + 1$, and let $z$ walk once around the circle $|z| = 3$. Then $z^5$ walks five times around $0$, at the distance $3^5 = 243$. And $p(z)$ is like a dog that belongs to $z^5$, on a leash $z + 1$ that is never longer than $4$. At $0$ stands a tree. How often does the dog run around it?
+Let $p(z) = z^5 + z + 1$, and let $z$ walk once around the circle $|z| = 3$. Then $z^5$ goes five times around $0$, at the distance $3^5 = 243$. The rest, $z + 1$, is never longer than $4$, so it cannot carry $p(z)$ to the other side of $0$. *So $p(z)$ goes around $0$ five times too.*
 
-Five times, as its owner does. A leash of length $4$ does not reach the tree.
-
-Now shrink the walk of $z$, from the radius $3$ down to $0$. In the end nothing moves, and the dog sits at $p(0) = 1$. *Five rounds have become none.*
+Now shrink the walk of $z$, from the radius $3$ down to $0$. In the end nothing moves, and $p(z)$ stands still at $p(0) = 1$. *Five rounds have become none.*
 
 :::write guess line | How can a whole number do that?
 The number of turns does not change if a loop is deformed. And here it has changed. What must have happened on the way?
 :::
 
-## The dog at the tree
+## The moment of the change
 
-As long as the dog is not at the tree, it has a direction, and [the number of its turns](/read/dev.top.loops.degree-homotopy.four-bearings) is defined. It is a whole number that changes continuously with the radius, so it does not change at all. There is only one way out: *at some moment the dog was at the tree*. This means that $p(z) = 0$ for some $z$.
+As long as $p(z)$ is not $0$, it has a direction, and [the number of its turns](/read/dev.top.loops.degree-homotopy.four-bearings) is defined. It is a whole number that changes continuously with the radius, so it does not change at all. There is only one way out: *at some moment the image passed through $0$*. This means that $p(z) = 0$ for some $z$.
 
 So the polynomial has a root, and we have found it without looking for it. For the opening example one can [follow the number of turns][^radii] from circle to circle.
 
@@ -48,7 +46,7 @@ Which part of this has to do with polynomials? Almost none. Let $D$ be the close
 (c) Let $n \ge 1$ and $c \ne 0$, and let $g$ be a continuous map of the plane to itself with $\frac{g(z)}{|z|^n} \to 0$ for $|z| \to \infty$. Then $c z^n + g(z) = 0$ for some $z$.
 :::
 
-*(a) is the leash.* Make it longer little by little. The map $f + tg$ is never $0$, for $|f + tg| \ge |f| - |g| > 0$. So its direction is defined for all $t$ from $0$ to $1$, and this is a homotopy.
+*(a) is the argument of the beginning.* Add the disturbance $g$ little by little. The map $f + tg$ is never $0$, for $|f + tg| \ge |f| - |g| > 0$. So its direction is defined for all $t$ from $0$ to $1$, and this is a homotopy. For differentiable complex functions this is *Rouché's theorem*. [There an integral counts the zeros](/read/dev.ana.complex.argument.dog-on-a-leash), and the number of turns says how many there are. Here we know only that the functions do not jump, and we learn only that there is a zero.
 
 *(b) is the shrinking.* If $F$ had no zero, the maps $z \mapsto F(tz)$ on the rim would be a homotopy, through maps without a zero, from a constant to $F$. A constant makes no turns.
 
@@ -112,7 +110,7 @@ Every continuous map from the closed disc to itself has a fixed point.
 The word *closed* cannot be left out. On the disc without its rim the map $z \mapsto \frac{z + 1}2$ has no fixed point, for $z = 1$ is missing. And on a ring one can turn everything by a quarter. *The proof needs that the disc has no hole and that its rim belongs to it.*
 
 :::recall guess
-This was your answer to the question what must have happened on the way.
+The image must have passed through $0$, for only there is the number of turns not defined. All three theorems of this kind, on roots, on the drum and on the fixed point, use nothing else.
 :::
 
 ::drills something-exists
@@ -124,7 +122,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - The number of turns can change only at a moment at which the loop passes the point around which one counts.
 - If a continuous map on a disc goes round zero on the rim, it is zero somewhere inside. This gives a root of every polynomial that is not constant.
-- A disturbance that is always smaller than the main term does not change the number of turns. This is the dog on the leash.
+- A disturbance that is always smaller than the main term does not change the number of turns. This is part (a).
 - A disc cannot be pulled to its rim, and so every continuous map of a closed disc to itself has a fixed point.
 - All this says that something exists. It does not say how many, and it gives no formula.
 :::

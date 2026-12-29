@@ -65,7 +65,7 @@ A space is compact if and only if every nonempty family of closed subsets, any f
 
 So there is an attempt that grants *all* the wishes. It is a colouring of the plane.
 
-Nothing in this proof was special to the plane. The points may be the points of any [graph](/read/dev.comb.graphs.colouring.how-few-colours), with finitely or infinitely many edges.
+Nothing in this proof was special to the plane. The points may be the points of any [graph](/read/dev.comb.graphs.colouring.how-few-colours), and here a graph may have infinitely many points and edges.
 
 :::atom logic.models.colouring | Finite parts decide
 Let $G$ be a graph, as large as you like, and let $k \ge 1$ be a whole number. If every finite part of $G$ can be coloured with $k$ colours so that the ends of each edge differ, then all of $G$ can.
@@ -83,7 +83,7 @@ Compactness must not be forgotten. Among the numbers $1, 2, 3, \dots$ any finite
 
 ## Backwards
 
-Let us read the theorem in the other direction. If a graph *cannot* be coloured with $k$ colours, then some finite part of it cannot.
+The theorem is due to Nicolaas de Bruijn and Paul Erdős. Let us read it in the other direction. If a graph *cannot* be coloured with $k$ colours, then some finite part of it cannot.
 
 :::atom top.finite.eg-plane-colouring | It was no luck
 If $k$ colours are too few for the plane, then they are too few for some finite set of points. For three colours seven points are such a set. Nine colours are enough for the plane.
@@ -98,7 +98,7 @@ Two points of one square are closer than $\frac35 \sqrt2 = 0.84\dots$ Two differ
 :::
 
 :::recall guess
-This was your guess.
+It was no luck. If the plane cannot be coloured, a finite part of it already shows this. But the proof does not name such a part, and to find one was the work of many years.
 :::
 
 ## Everybody finds a partner

@@ -14,7 +14,7 @@ Walk to the left along the curve $y = \sin \frac1x$. Between $x = 0.02$ and $x =
 [^curve]: ![curve]
   The curve for $0 < x \le 1$, and the wall. Near the wall no pen can follow.
 
-Now add a wall: all points $(0, y)$ with $-1 \le y \le 1$. Let $K$ consist of the curve for $0 < x \le 1$ and of the wall.
+Now add a wall: all points $(0, y)$ with $-1 \le y \le 1$. Let $K$ consist of the curve for $0 < x \le 1$ and of the wall. This space is known as the *topologist's sine curve*.
 
 Is $K$ in one piece? One can walk along the curve, so in a painting without borders the curve has only one colour, say blue. Can a point of the wall be red? It would need a disc in which all points of $K$ are red. But every disc around it contains points of the curve. So the wall is blue too, and $K$ is [in one piece][^piece].
 
@@ -86,7 +86,7 @@ The proof did not use which point of the wall it was, nor which point of the cur
 So being in one piece is less than being crossed by paths. A space is *path connected* if it has a point and a path leads between any two of its points. Then it is connected, since along a path [the colour cannot change](/read/dev.top.connected.countable-holes.more-routes-than-holes). But a connected space need not be path connected.
 
 :::recall guess
-This was your guess.
+There is no such path. It would have to leave the wall at a last moment, and shortly after this moment it would already have passed infinitely many whole waves. If you looked for a first step, you have seen that there is none.
 :::
 
 :::pause

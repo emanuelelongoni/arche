@@ -46,16 +46,16 @@ Now walk once along the equator, and watch $g$. After half of the way the direct
 If a continuous map of the circle to itself sends opposite points to opposite points, its number of turns is odd.
 :::
 
-*An odd number is not $0$.* But the equator is the rim of the northern hemisphere, and this is a disc. On all of it $g$ is defined, with values in the circle. [Pull the equator over the hemisphere to the pole](/read/dev.top.turns.zero-inside.dog-at-the-tree), and you see that $g$ makes no turns on the equator. This is a contradiction.
+*An odd number is not $0$.* But the equator is the rim of the northern hemisphere, and this is a disc. On all of it $g$ is defined, with values in the circle. [Pull the equator over the hemisphere to the pole](/read/dev.top.turns.zero-inside.five-rounds), and you see that $g$ makes no turns on the equator. This is a contradiction.
 
 :::atom top.loops.borsuk-ulam | Two quantities
 Let $f$ be a continuous map from the surface of a ball to the plane. There is a point $x$ with $f(x) = f(-x)$.
 :::
 
-So at every moment there are two opposite places on the earth with the same temperature and the same pressure. Nobody can say where.
+So at every moment there are two opposite places on the earth with the same temperature and the same pressure. Nobody can say where. (Opposite points of a sphere are also called *antipodal*. The theorem is named after Karol Borsuk and Stanisław Ulam.)
 
 :::recall guess
-This was your guess.
+There is such a place at every moment. One circle is enough for one quantity. For two quantities one needs the whole sphere, because the hemisphere is what makes the turns on the equator impossible.
 :::
 
 ## No map without a mistake
@@ -89,7 +89,7 @@ Suppose that the wind is never $0$. Make all arrows of length $1$. We draw [two 
 [^two]: ![wind]
   The wind at eight places of the equator, blowing north everywhere. On the left the northern picture, where north is inwards. On the right the southern picture, seen from the north through the earth. There north is outwards.
 
-In each picture the arrows are never $0$ on the whole disc. So their direction [makes no turns](/read/dev.top.turns.zero-inside.dog-at-the-tree) along the rim. Both rims show the same places, the equator, and the same wind. How do the two pictures differ there?
+In each picture the arrows are never $0$ on the whole disc. So their direction [makes no turns](/read/dev.top.turns.zero-inside.five-rounds) along the rim. Both rims show the same places, the equator, and the same wind. How do the two pictures differ there?
 
 A place $z$ of the equator is a complex number with $|z| = 1$. East is the direction $iz$ in both pictures. North is $-z$ in the northern one, inwards, and $z$ in the southern one, outwards. Let the wind have the part $a$ to the east and the part $b$ to the north. Then the two pictures show
 $$\begin{aligned} a \, iz - b \, z &= z \, (ia - b) \\ \text{and} \quad a \, iz + b \, z &= z \, (ia + b). \end{aligned}$$

@@ -38,7 +38,7 @@ So the numbers of turns cannot decide. They would be the same for $ab$ and for $
 
 There are spaces in which the cord comes off. On a torus a point *is* a pair of angles, and one may average both. There is a more general reason, and it is a picture of a square.
 
-Let $G$ be a *topological group*: a space that is also a group, such that product and inverse are continuous. Examples are the circle, the torus, and the invertible matrices. Let $\alpha$ and $\beta$ be loops at the neutral element $1$. For each point $(s, t)$ of the square take
+Let $G$ be a [*topological group*](/read/dev.top.connected.group.small-steps): a space that is also a group, such that product and inverse are continuous. Examples are the circle, the torus, and the invertible matrices. Let $\alpha$ and $\beta$ be loops at the neutral element $1$. For each point $(s, t)$ of the square take
 $$F(s, t) = \alpha(s) \, \beta(t).$$
 On the lower side, where $t = 0$, one sees $\alpha$. On the right side one sees $\beta$. On the left side it is $\beta$, and above $\alpha$.
 
@@ -104,10 +104,12 @@ Suppose that the cord could be pulled off. Then there would be a homotopy $H$ fr
 The loop $a \, b \, a^{-1} b^{-1}$ can be pulled to a point in the plane without $2$, and in the plane without $-2$, but not in the plane without both. So the group of the plane without two points is not commutative. And this plane is not homeomorphic to any topological group.
 :::
 
+The product $a \, b \, a^{-1} b^{-1}$ is called the *commutator* of $a$ and $b$. It is the neutral element exactly if $ab = ba$. In fact no word in $a$ and $b$ can be pulled to a point, unless it can be cancelled letter by letter: they generate a *free group*. [How many loops does a net of wires have?](/read/dev.top.coverings.graph-free.spider-on-a-cube)
+
 *No number of attempts was needed.* One witness is enough, if no deformation can deceive it.
 
 :::recall guess
-This was your guess, and what you would have told somebody who asks you to go on trying.
+The picture hangs. To somebody who asks you to go on trying you can now show three roots and a calculation with four steps. It speaks about all attempts at once.
 :::
 
 :::note

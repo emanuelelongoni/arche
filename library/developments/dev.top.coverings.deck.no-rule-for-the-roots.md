@@ -58,12 +58,16 @@ How often does $12 - 3z^2$ turn around $0$ meanwhile? What follows?
 The factor $z - 2$ makes one turn, and $z + 2$ makes none. So the product makes *one turn*. A function with a continuous square root on this circle [must make an even number of turns](/read/dev.top.coverings.criterion.two-impossible-roots). So there is no such root.
 :::
 
+So there are two proofs that no rule exists. *The first looks at the loops of $w$, and it needs no formula. The second looks at a walk of $z$, and it needs the formula, but it finds the place where the rule breaks.*
+
+::proofs no-rule
+
 :::note
 *Did $z^2 - 4$ not have a root?* It has one outside the segment from $-2$ to $2$. There $z$ can go only around both points at once, and this gives two turns. Here only single points are missing, so $z$ may go around $2$ alone.
 :::
 
 :::recall guess
-This was your guess about the sign.
+One cannot. A walk of $z$ around $2$ brings the root back with the other sign, and the formula alone does not show this. The formula names two roots at each place, but it does not say which is which on the way.
 :::
 
 :::atom top.sheets.false-alike | Is it true?

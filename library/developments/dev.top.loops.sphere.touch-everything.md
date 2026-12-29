@@ -54,6 +54,8 @@ Finitely many arcs do not cover the sphere. Each arc lies in a plane through the
 For $n \ge 2$ the sphere $S^n$, the set of all $x$ in $\mathbb R^{n + 1}$ with $|x| = 1$, is *simply connected*: any two points are joined by a path, and every loop can be pulled to its base point.
 :::
 
+A loop that can be pulled to its base point is also called *null-homotopic*.
+
 :::pause
 Where does the proof fail for the circle? Go through the steps.
 +++

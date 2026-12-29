@@ -65,7 +65,7 @@ $D^{p-1}$ turns $x^m$ into $m(m-1) \cdots (m-p+2)\,x^{m-p+1}$. These are $p - 1$
 
 So $x^{p-1}$ is the first one without an antiderivative. That is an old acquaintance. Among the ordinary fractions $\frac1x$ has no antiderivative, for there one needs the logarithm. And $x^{p-1} = x^p \cdot \frac1x$, where $x^p$ behaves like a constant.
 
-What behaves like a constant deserves the name. Nothing so far has used more than that $p$ ones add up to $0$. So let $K$ be any field in which they do, for instance the remainders modulo $p$, and let $K(x)$ be the field of all fractions of polynomials with coefficients in $K$. Call an element with the derivative $0$ a **constant of $D$**.
+What behaves like a constant deserves the name. Only one step so far has used more than that $p$ ones add up to $0$: that each coefficient is a $p$th power. We do not need it now. So let $K$ be any field in which $p$ ones add up to $0$, for instance the remainders modulo $p$, and let $K(x)$ be the field of all fractions of polynomials with coefficients in $K$. Call an element with the derivative $0$ a **constant of $D$**.
 
 :::try constants
 Show that the constants of $D$ in $K(x)$ are exactly the fractions in $x^p$. Show also that each element of $K(x)$ is
@@ -218,7 +218,7 @@ So $\deg c \le N - 1$. With the other two expressions for $W$ one gets the same 
 Let $a + b = c$ with polynomials other than $0$, no two of which have a common root in a larger field, and let their derivatives not all be $0$. If the product $abc$ has $N$ different roots in a large enough field, then $a$, $b$ and $c$ have at most the degree $N - 1$.
 :::
 
-Walter Stothers found this in 1981, and it became known through Richard Mason's book of 1984. In words: *if a sum has to come out right, one cannot repeat roots as one likes.* Cubes and squares do nothing but repeat roots.
+Walter Stothers published this in 1981, and Richard Mason found it again shortly afterwards. In words: *if a sum has to come out right, one cannot repeat roots as one likes.* Cubes and squares do nothing but repeat roots.
 
 :::try cubes
 Let $f$ and $g$ be complex polynomials without a common root, $f$ not constant, and $h = f^3 - g^2 \ne 0$. Show that $\deg h \ge \frac12\deg f + 1$.
@@ -230,9 +230,9 @@ $$3\deg f \le \deg f + \deg g + \deg h - 1 , \qquad 2\deg g \le \deg f + \deg g 
 The sum is $3\deg f + 2\deg g \le 2\deg f + 2\deg g + 2\deg h - 2$. So $\deg f \le 2\deg h - 2$.
 :::
 
-For $\deg f = 2$ this gives $\deg h \ge 2$. If $f$ and $g$ have a common root $r$, then $(x-r)^2$ divides $h$, and the degree is at least $2$ as well. With $f = x^2 + 2$ and $g = x^3 + 3x$ all that is left is $3x^2 + 8$. Nothing comes closer. *Large polynomials do not come nearer than small ones, they stay further away.*
+For $\deg f = 2$ this gives $\deg h \ge 2$. If $f$ and $g$ have a common root $r$, then $(x-r)^2$ divides $h$, and the degree is at least $2$ as well. With $f = x^2 + 2$ and $g = x^3 + 3x$ all that is left is $3x^2 + 8$. Nothing comes closer, unless $f$ and $g$ are both constant. *Without a common root, large polynomials stay further away than small ones.*
 
-And whole numbers? Put prime factors in place of roots. As it stands the bound is false there: in $1 + 8 = 9$ only $2$ and $3$ occur. The abc conjecture of 1985 says that something a little weaker is true. In December 2026 proofs of it were published, and [the computer version of one of them has been checked](https://math.mit.edu/~drew/abc/).
+And whole numbers? Put prime factors in place of roots. For $a + b = c$ without a common factor one would expect that $c$ is at most the product of the different primes in $abc$. This is false: for $1 + 8 = 9$ the product is only $2 \cdot 3 = 6$. The abc conjecture of 1985 says that something a little weaker is true. In December 2026 proofs of it were published, and [the computer version of one of them has been checked](https://math.mit.edu/~drew/abc/).
 
 And where the derivatives *are* all $0$? Modulo $p$ we have
 $$x^p + 1 = (x + 1)^p ,$$
@@ -321,7 +321,7 @@ and this is where $uv$ goes. For $z^p - t$ one sees it at once: $(a + w\varepsil
 :::piece places
 :::
 
-*This is $x^n - t$ modulo $p$, over the fractions in $t$. It is [irreducible](R:dev.fld.layers.equal-multiplicity.six-three-two) for each $n$. Choose $n$ and $p$.* How many different roots are there, and when can a root glide?
+*This is $x^n - t$ modulo $p$, over the fractions in $t$. It is irreducible for each $n$, [since it has the degree $1$ in $t$](R:dev.fld.layers.equal-multiplicity.six-three-two). Choose $n$ and $p$.* How many different roots are there, and when can a root glide?
 
 :::try places
 Let $n = p^dm$, where $p$ does not divide $m$. Show that $x^n - t$ has exactly $m$ different roots, each $p^d$ times.
@@ -427,12 +427,12 @@ $$\frac{Y'}Y = m\,\frac{c'}c = mda = a .$$
 
 *So $e^x$ is not algebraic, for modulo no prime can $y' = y$ be solved.* And $e^{\arctan x}$ is not algebraic, because infinitely many primes leave the remainder $3$ on division by $4$. One learns something about functions on the real line by asking all primes, one after the other.
 
-Does the way back work too? Suppose that $y' = ay$ can be solved modulo nearly all primes. One needs a fact about numbers: *an irreducible polynomial with rational coefficients and a degree of at least $2$ has no root modulo $p$ for infinitely many primes $p$.* It is proved [by counting prime ideals](A:x.nt.dedekind-zeta.roots).
+Does the way back work too? Suppose that $y' = ay$ can be solved modulo nearly all primes. One needs a fact about numbers: *an irreducible polynomial with rational coefficients and a degree of at least $2$ has no root modulo $p$ for infinitely many primes $p$.* It is proved [by counting prime ideals](A:x.nt.dedekind-zeta.roots) for whole coefficients and the leading coefficient $1$. That is enough: if $g$ of degree $n$ has the leading coefficient $1$ and $k$ is a common denominator of the others, take $k^n g\left(\frac zk\right)$.
 
 :::try wayhome
-Let $a$ be in $\mathbb{Q}(x)$, and let $y' = ay$ have a solution other than $0$ modulo $p$ for all primes $p$ with finitely many exceptions. Show that
+Let $a$ be in $\mathbb{Q}(x)$, and let $y' = ay$ have a solution other than $0$ in $\mathbb{F}_p(x)$ for all primes $p$ with finitely many exceptions. Show that
 $$a = \frac{c_1}{x - r_1} + \dots + \frac{c_m}{x - r_m}$$
-with complex numbers $r_i$ and *rational* $c_i$. So $y = (x - r_1)^{c_1} \cdots (x - r_m)^{c_m}$ is an algebraic solution.
+with *different* complex numbers $r_i$ and *rational* $c_i$. So $y = (x - r_1)^{c_1} \cdots (x - r_m)^{c_m}$ is an algebraic solution.
 +++ A hint
 Modulo $p$ let $y = \prod (x - r)^{m_r}$. What is $\frac{y'}y$?
 +++ Another hint
@@ -442,9 +442,9 @@ Modulo $p$ a solution $y$ is, in a large enough field, a constant times a produc
 
 Write $a = \frac uv$ with polynomials without a common factor. If $v$ had a multiple root, $v$ and $v'$ would have a common divisor of degree at least $1$. This would remain so modulo nearly all $p$, while $u$ and $v$ remain without a common factor. So a higher power would occur in the denominator, and that is impossible. If the degree of $u$ were not smaller than that of $v$, this also would remain so modulo nearly all $p$. So $a = \sum \frac{c_i}{x - r_i}$ with the different roots $r_i$ of $v$ and, as one finds by multiplying with $x - r_i$, $c_i = \frac{u(r_i)}{v'(r_i)}$.
 
-The polynomial $R(z) = (z - c_1) \cdots (z - c_m)$ does not change if one permutes the $r_i$. So its coefficients are rational. The same calculation can be done modulo nearly all $p$, and there all roots of $R$ are remainders modulo $p$. So each irreducible factor of $R$ over $\mathbb{Q}$ has a root modulo nearly all $p$. By the fact about numbers its degree is $1$. So all $c_i$ are rational.
+The polynomial $R(z) = (z - c_1) \cdots (z - c_m)$ does not change if one permutes the $r_i$, since each $c_i$ is the same fraction in its $r_i$. The $r_i$ are all the roots of $v$, and $v$ has rational coefficients. So the coefficients of $R$ are rational. The same calculation can be done modulo nearly all $p$, and there all roots of $R$ are remainders modulo $p$. So each irreducible factor of $R$ over $\mathbb{Q}$ has a root modulo nearly all $p$. By the fact about numbers its degree is $1$. So all $c_i$ are rational.
 
-Finally $y = \prod (x - r_i)^{c_i}$ satisfies $\frac{y'}y = a$. If $n$ is a common denominator of the $c_i$, then $y^n$ is a fraction with coefficients that are algebraic numbers. So $y$ is algebraic.
+Finally $y = \prod (x - r_i)^{c_i}$ satisfies $\frac{y'}y = a$. If $n$ is a common denominator of the $c_i$, then $y^n$ is a fraction with coefficients that are algebraic numbers. These numbers satisfy equations with rational coefficients themselves, and so $y$ satisfies one with coefficients in $\mathbb{Q}(x)$. So $y$ is algebraic.
 :::
 
 So for these equations the primes decide everything. In 1969 Alexander Grothendieck asked whether this is so for *all* linear differential equations, also for several unknown functions at once. It has become [one of the great questions of the subject](https://en.wikipedia.org/wiki/Grothendieck%E2%80%93Katz_p-curvature_conjecture).
@@ -453,7 +453,7 @@ So for these equations the primes decide everything. In 1969 Alexander Grothendi
 - Three cases for a slope: one, any, none
 - An operation with derivatives that becomes a multiplication if one repeats it $p$ times
 - A proof that $e^x$ is not algebraic, by asking the primes
-- For $y' = ay$ the primes know whether the solution is algebraic
+- For $y' = ay$ the primes know whether there is an algebraic solution other than $0$
 :::
 
 # A sharper eye

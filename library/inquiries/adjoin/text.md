@@ -259,7 +259,7 @@ By completing the square each quadratic equation becomes $(x - m)^2 = e$ (here o
 
 In this shop there is only one article of price $2$. Whoever has one root has them all. It is so for each degree: [all fields with the same finite number of elements are the same](A:fld.power.one-field). So whether one purchase helps with another says something about the numbers with which one began.
 
-:::read R:dev.fld.power.one-field.eight-elements
+:::read R:dev.fld.power.one-field.eight-elements | Is there a field with $8$ elements, and is there only one?
 Here one looks for a field with $8$ elements. There are two polynomials that would do, and one finds a root of the one among the numbers of the other.
 :::
 
@@ -437,7 +437,7 @@ The price of all roots of a polynomial over $\mathbb{Q}$ with $n$ different root
 
 *One pays for what cannot be told apart.* If the roots satisfy no equations except those that every polynomial of degree $n$ has, all numberings obey, and the full price $n!$ is due. This happens [for $x^5 - x - 1$](A:fld.equation.eg-all-permutations). Every further equation makes the bill smaller. Two roots of $x^4 - 2$ whose sum is $0$ leave only $8$ of $24$ numberings.
 
-:::read R:dev.fld.adjoin.all-roots.numberings-that-obey
+:::read R:dev.fld.adjoin.all-roots.numberings-that-obey | What do all the roots cost together?
 The same count from another side: calculate with all roots at once in a ring in which nothing is lost, and see how equations make a field of it.
 :::
 
@@ -509,7 +509,7 @@ Pierre-Simon Laplace gave a proof of this kind in 1795. In those days [it had a 
 
 Could everything cost $3$ in some other world, or $10$? No. If over some field all roots of all polynomials together have a finite price, then it is $1$ or $2$, and in the second case one root of $x^2 + 1$ is all that one has to buy. Emil Artin and Otto Schreier proved this in 1926 and 1927 ([a proof](https://kconrad.math.uconn.edu/blurbs/galoistheory/artinschreier.pdf)).
 
-:::read R:dev.ana.complex.fundamental-algebra.unseen-roots
+:::read R:dev.ana.complex.fundamental-algebra.unseen-roots | Why does one square root pay for all real equations?
 The same idea at a single equation, $x^4 + x + 1 = 0$: one finds the sum of two roots before one knows whether there are any, and then the roots themselves.
 :::
 

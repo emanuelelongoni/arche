@@ -10,7 +10,11 @@
 - id: m3
   place: '"A hill that costs nothing"'
   claim: 'For n > 0 the function u(x) = max(0, 1 - |x|/n) on R^2 has the energy pi. A function on R that is 1 on [-1,1], falls linearly to 0 over a length n on each side and is 0 farther out has the energy 2/n.'
-  lean: {status: open, scope: To be written.}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsTwoMeansFlatHills1/Cutoff.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills1.Cutoff.certificate
+    scope: "For every positive width n the planar cone has gradient energy pi and the one-dimensional hill with flat top on [-1,1] and two linear tails of width n has gradient energy 2/n."
 - id: m4
   place: '"Nothing for two", the last pause'
   claim: 'Let d = 3, and let G be the gain (for variance 1) of a rule that is never worse than X. Then the integral of G over the unit ball is at most 16 pi.'
@@ -22,7 +26,11 @@
 - id: m6
   place: '"A walker and a guesser"'
   claim: 'Let G be an infinite connected graph with finite degrees and a a vertex. A return to a is certain if and only if for every e > 0 there is a real function f on the vertices with f(a) = 1, f = 0 outside a finite set, and the sum of (f(x)-f(y))^2 over the edges less than e. Such functions exist on the square grid Z^2 and not on the grid Z^3.'
-  lean: {status: open, scope: 'To be written. It follows from prob.walks.fewer-streets, prob.walks.closed-streets and prob.finite.polya.'}
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevProbStatisticsTwoMeansFlatHills1/WalkEnergy.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevProbStatisticsTwoMeansFlatHills1.WalkEnergy.certificate
+    scope: "For an infinite connected locally finite graph, almost-sure positive-time return is equivalent to arbitrarily small energy of a finitely supported function equal to one at the start. All square-grid vertices have arbitrarily small cutoff energy and all cubic-grid vertices fail that property."
 - id: m7
   place: '"The case of the plane", part (b), and the sentences on corners'
   claim: 'For every k >= 1 and e > 0 there is a function on R^2 with continuous partial derivatives that is 1 on the unit disc and 0 outside a bounded set, with values from 0 to 1 and an energy less than 3 pi/k + e.'

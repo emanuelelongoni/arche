@@ -3,8 +3,8 @@ kind: proof
 cluster: grp-crystal
 status: draft
 title: Let the mirror half act on the centres of the other half
-gist: The rotations and translations have known classes of centres. An element with a reflection exchanges some of them,
-  and leaves in place exactly those that lie on mirrors.
+gist: The rotations and translations have known classes of centres. An element with a reflection exchanges some
+  of them, and leaves in place exactly those that lie on mirrors.
 body: |-
   *The idea*
 
@@ -77,8 +77,8 @@ steps:
   output: Part (a) holds.
 - id: s2
   title: Two orbits or a mirror
-  output: Let $\gamma\in\Gamma$ be outside $\Gamma^+$. An orbit of $\Gamma^+$ on the centres that $\gamma$ maps to itself
-    consists of corners, and two orbits that $\gamma$ exchanges form one orbit of free centres.
+  output: Let $\gamma\in\Gamma$ be outside $\Gamma^+$. An orbit of $\Gamma^+$ on the centres that $\gamma$ maps
+    to itself consists of corners, and two orbits that $\gamma$ exchanges form one orbit of free centres.
 - id: s3
   title: Groups without reflections
   output: The rows of p1, p2, p3, p4 and p6 are right.
@@ -119,7 +119,13 @@ hypotheses:
   - s4
 techniques:
 - atom: tech.distinguish-by-an-invariant
-  citation: The marks are defined by the group and do not change under isomorphisms. They differ for any two of the seventeen
-    groups except p1 and pg, and these are told apart by the space of their orbits.
+  citation: The marks are defined by the group and do not change under isomorphisms. They differ for any two of
+    the seventeen groups except p1 and pg, and these are told apart by the space of their orbits.
   distance: 1
   span: whole
+lean:
+  path: lean/Arche/Lessons/Astra/GrpCrystalPatterns1/Folding.lean
+  declaration: Arche.Lessons.Astra.GrpCrystalPatterns1.Folding.certificate
+  scope: All seventeen tables of orbit-order multiplicities and linked mirror counts, classification by marks and
+    orbit spaces, explicit torus and Klein bottle edge gluings, the double Möbius band and separation by fundamental
+    groups. Extra counts are treated as homeomorphism invariants distinguishing these two surfaces.

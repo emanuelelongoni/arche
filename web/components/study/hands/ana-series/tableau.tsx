@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Choose, Scrub } from "../kit";
-import { dec } from "../numbers";
+import { about, some } from "../numbers";
 import { PAIRS, shapes } from "./orders";
 import "./series.css";
 
@@ -35,12 +35,12 @@ export default function Tableau() {
           <p>
             {i === 0 ? "Here both sums are 1 + ½ + ¼ + ⋯" : i === 1 ? <>One sum is 1 − ½ + ¼ − ⋯, the other 1 − 1/√2 + 1/√3 − ⋯</> : <>Here both sums are 1 − 1/√2 + 1/√3 − ⋯</>}
           </p>
-          <p>The square has {dec(square, 4)}, the triangle {dec(triangle, 4)}.</p>
-          <p className="big">The dark cells are worth {dec(rest, 4)}.</p>
-          <p>{i === 0 ? "Many cells, but the square’s corner is almost empty." : i === 1 ? "With growing n they lose their worth, and the triangle comes to the same number as the square." : "They jump between two sides and do not become small. The square settles down, and the triangle never does."}</p>
+          <p>The square has {about(square, 4)}, the triangle {about(triangle, 4)}.</p>
+          <p className="big">{n === 0 ? "There are no dark cells yet." : <>The dark cells are worth {rest > 0 ? some(rest, 4) : about(rest, 4)}.</>}</p>
+          <p>{i === 0 ? "If n is large, there are many dark cells, but together they are worth almost nothing." : i === 1 ? "Not at every step, but in the long run they lose their worth, and the triangle comes to the same number as the square." : "However large n is, their worth does not go to 0. The square settles down, and the triangle never does."}</p>
         </div>
       </div>
-      <p className="cap">The area of a cell is the size of the product. Hollow cells are negative.</p>
+      <p className="cap">The larger the product, the larger the cell. Very small cells are drawn larger than they are. Hollow cells are negative and count with a minus.</p>
     </>
   );
 }

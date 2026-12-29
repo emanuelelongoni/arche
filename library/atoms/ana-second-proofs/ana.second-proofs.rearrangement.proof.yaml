@@ -3,11 +3,11 @@ kind: proof
 cluster: ana-second-proofs
 status: draft
 title: Add when below, subtract when above
-gist: The positive terms alone have an infinite sum and so do the negative ones, so one can steer the partial sums.
+gist: The positive terms alone have an infinite sum and so do the absolute values of the negative ones, so one can steer the partial sums.
 body: |-
   *The idea*
 
-  There is an unlimited supply of positive terms and an unlimited supply of negative terms. Add positive terms until the sum is too large, then negative ones until it is too small, and so on. The terms tend to $0$, so the errors do too.
+  The positive terms add up to more than any bound, and so do the absolute values of the negative terms. Add positive terms until the sum is larger than $S$, then negative ones until it is at most $S$, and so on. The terms tend to $0$, so the errors do too.
 
   *The argument*
 
@@ -17,7 +17,7 @@ body: |-
 
   *Step 2.* The following rule defines a bijection $\sigma$. Let $s_0=0$ and $s_n=a_{\sigma(1)}+\cdots+a_{\sigma(n)}$. If $s_{n-1}\le S$, let $\sigma(n)$ be the smallest positive index not yet used. If $s_{n-1}>S$, let $\sigma(n)$ be the smallest negative index not yet used. No index is used twice. Suppose that from some $n$ on only positive indices are used. Then $s_n\le S$ for all these $n$, but by the first step the sums grow without bound. In the same way it is impossible that from some $n$ on only negative indices are used. So both kinds are used infinitely often, each in its order, and every index occurs.
 
-  *Step 3.* We have $s_n\to S$. Let $\varepsilon>0$. As $a_n\to0$, there is $m$ such that $|a_{\sigma(n)}|\le\varepsilon$ for all $n\ge m$. By the second step there is $n_0\ge m$ with $s_{n_0-1}\le S<s_{n_0}$. Then $|s_{n_0}-S|\le|a_{\sigma(n_0)}|\le\varepsilon$. If $|s_{n-1}-S|\le\varepsilon$ with $n>n_0$, then $|s_n-S|\le\varepsilon$: the new term has a size of at most $\varepsilon$ and leads towards $S$ or from one side of $S$ to the other. So $|s_n-S|\le\varepsilon$ for all $n\ge n_0$. This proves (a).
+  *Step 3.* We have $s_n\to S$. Let $\varepsilon>0$. As $a_n\to0$, there is $m$ such that $|a_{\sigma(n)}|\le\varepsilon$ for all $n\ge m$. By the second step there is $n_0\ge m$ with $s_{n_0-1}\le S<s_{n_0}$. Then $|s_{n_0}-S|\le|a_{\sigma(n_0)}|\le\varepsilon$. If $|s_{n-1}-S|\le\varepsilon$ with $n>n_0$, then $|s_n-S|\le\varepsilon$: the new term is $0$, or it has a size of at most $\varepsilon$ and leads towards $S$ or from one side of $S$, or from $S$ itself, to the other side. So $|s_n-S|\le\varepsilon$ for all $n\ge n_0$. This proves (a).
 
   *Step 4.* Part (b) holds. For $k=1,2,3,\ldots$ do the following in turn. Take positive indices in their order, at least one, until the partial sum is greater than $k$. Then take the next negative index. By the first step this is always possible, and every index is used once. Let $|a_n|\le M$ for all $n$. From the end of round $k$ on all partial sums are greater than $k-M$: at the end of a round $l\ge k$ the sum is greater than $l-M$, and inside a round it does not decrease until the last term. So the partial sums tend to $\infty$. $\blacksquare$
 source:

@@ -45,7 +45,7 @@ test("the head start: it stays, it melts, one steers, one multiplies", async ({ 
   await open(page, "/read/dev.ana.series.rearrangement.the-head-start");
   const start = plate(page, "The number of rounds");
   await pull(start, "The number of rounds", "ArrowRight", 30);
-  await expect(start).toContainText("Together they are worth 0.3466.");
+  await expect(start).toContainText("Together they are worth about 0.3466.");
   await start.getByRole("button", { name: "1/16" }).click();
   await expect(start).toContainText("the head start melts away");
   const steer = plate(page, "The amount in the end");
@@ -53,7 +53,7 @@ test("the head start: it stays, it melts, one steers, one multiplies", async ({ 
   await pull(steer, "The amount in the end", "ArrowDown", 25);
   await expect(steer).toContainText("gives back first");
   const table = plate(page, "The last number n");
-  await expect(table).toContainText("The dark cells are worth 0.1260.");
+  await expect(table).toContainText("The dark cells are worth about 0.1260.");
   await table.getByRole("button", { name: "neither absolutely" }).click();
   await expect(table).toContainText("the triangle never does");
 });

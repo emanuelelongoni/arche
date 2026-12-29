@@ -2,14 +2,14 @@
 
 import { useMemo, useRef, useState } from "react";
 import { Grip } from "../kit";
-import { clamp, dec } from "../numbers";
+import { about, clamp, dec } from "../numbers";
 import { steer } from "./orders";
 import "./series.css";
 
 const [L, S, B, U, SHOWN] = [50, 840, 330, 75, 120];
 const Y = (v: number) => B - 90 - v * U;
 
-/** The reader names any amount, and the same payments lead there. */
+/** The reader names an amount, in tenths from -1 to 3, and the same payments lead there. */
 export default function Steering() {
   const [t, set] = useState(20);
   const svg = useRef<SVGSVGElement>(null);
@@ -32,11 +32,11 @@ export default function Steering() {
         <text x={L - 12} y={Y(0) + 6} textAnchor="end">0</text>
         <Grip svg={svg} x={L + S + 24} y={Y(goal)} now={goal} min={-1} max={3} kind="b" label="The amount in the end" move={(_, y) => put((Y(0) - y) / U)} nudge={(d) => put((t + d) / 10)} />
       </svg>
-      <p className="cap">The first {SHOWN} payments, from left to right.</p>
+      <p className="cap">The first {SHOWN} payments, from left to right.{runs.slice(0, 6).reduce((a, b) => a + b, 0) > SHOWN ? " What is named below goes on beyond them." : ""}</p>
       <div className="duo__say" aria-live="polite" style={{ "--say": "8em" } as React.CSSProperties}>
         <p>The way begins with {said.join(", ")}, and so on.</p>
-        <p className="big">After {SHOWN} payments your friend has {dec(sums[SHOWN], 3)}, after 5000 {dec(sums[5000], 4)}.</p>
-        <p>The goal is {dec(goal, 1)}. {goal >= 2.5 ? "The way up is long, for the payments become small. But their supply never ends." : goal < 0 ? "Here your friend gives back first, and only then takes." : "The same payments as yours, each of them once, only in another order."}</p>
+        <p className="big">After {SHOWN} payments your friend has {about(sums[SHOWN], 3)}, after 5000 {about(sums[5000], 4)}.</p>
+        <p>The goal is {dec(goal, 1)}. The rule looks at the exact amount, not at the rounded one. {goal >= 2.5 ? "The way up is long, for the payments become small. But their supply never ends." : goal < 0 ? "Here your friend gives back first, and only then takes." : "The same payments as yours, each of them once, only in another order."}</p>
       </div>
     </>
   );

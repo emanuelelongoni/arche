@@ -1569,3 +1569,124 @@ if reading("dev.ana.ode.logarithm.wheels-that-turn-back"):
             else:
                 f.dot(cx, cy - r, "a", 4)
         f.arrow(112, 62, 144, 62)
+
+if reading("dev.lin.perturb.extremal.one-cut-two-numbers"):
+    # The ellipse with the half-axes 3 and 2, the circle with the radius 2, and a line through the centre.
+    with Fig("share", 168) as f:
+        cx, cy, u, a = 128, 84, 36, math.radians(35)
+        f.raw(f'<ellipse class="wash" cx="{cx}" cy="{cy}" rx="{3 * u}" ry="{2 * u}"/>')
+        f.raw(f'<ellipse class="l" fill="none" cx="{cx}" cy="{cy}" rx="{3 * u}" ry="{2 * u}"/>')
+        f.raw(f'<circle class="h" fill="none" cx="{cx}" cy="{cy}" r="{2 * u}"/>')
+        r = 1 / math.sqrt(math.cos(a) ** 2 / 9 + math.sin(a) ** 2 / 4)
+        assert 2 < r < 3
+        x, y = math.cos(a) * u, math.sin(a) * u
+        f.line(cx - 3.2 * x, cy + 3.2 * y, cx + 3.2 * x, cy - 3.2 * y)
+        f.dot(cx, cy, "c", 3)
+        for s in (1, -1): f.dot(cx + s * r * x, cy - s * r * y, "a", 4.4)
+
+    # The number line with one eigenvalue; bounds from both sides.
+    with Fig("bounds", 112) as f:
+        y, x0 = 56, 128
+        f.line(14, y, 242, y, "h")
+        for x in (40, 74, 106): f.arrow(x, y - 24, x, y, k="a", cut=(0, 5)); f.dot(x, y, "a", 3.6)
+        for x in (150, 190, 224): f.arrow(x, y + 24, x, y, k="b", cut=(0, 5)); f.dot(x, y, "b", 3.6)
+        f.dot(x0, y, "c", 5.5); f.text(x0, y - 16, "_λ_ₖ")
+        f.text(70, 22, "least on _U_", size=12); f.text(188, 98, "largest on _W_", size=12)
+
+if reading("dev.lin.perturb.sum.no-further-than-the-push"):
+    # The arrows of two symmetric matrices of size two and of their sum.
+    with Fig("arrows", 132) as f:
+        u, a = 78, math.radians(50)
+        P, Q = (34, 104), (34 + 1.25 * u, 104)
+        R = (Q[0] + u * math.cos(a), Q[1] - u * math.sin(a))
+        f.arrow(*P, *Q, cut=(0, 0)); f.arrow(*Q, *R, cut=(0, 0)); f.arrow(*P, *R, k="h", cut=(0, 0))
+        f.text(82, 122, "_A_"); f.text(172, 82, "_B_", "start"); f.text(92, 62, "_A_ + _B_", "end")
+
+if reading("dev.lin.perturb.diagonal.six-corners"):
+    # Three lists with the sum 9 as bars, and what one entry gives to another.
+    with Fig("bars", 124) as f:
+        h, y0 = 14, 104
+        for k, (x0, l) in enumerate(((22, (6, 2, 1)), (102, (5, 3, 1)), (182, (3, 3, 3)))):
+            assert sum(l) == 9
+            for i, v in enumerate(l):
+                f.raw(f'<rect class="a" x="{x0 + 18 * i}" y="{y0 - h * v}" width="13" height="{h * v}"/>')
+            f.text(x0 + 24.5, y0 + 16, ", ".join(map(str, l)), size=12)
+            if k: f.arrow(x0 - 22, 66, x0 - 6, 66, cut=(0, 0))
+        f.line(14, y0, 242, y0, "h")
+
+if reading("dev.lin.perturb.discs.where-to-look"):
+    # The two discs of the rows (0, 1) and (4, 0), the eigenvalues 2 and -2, and the common disc after stretching.
+    with Fig("empty", 196) as f:
+        cx, cy, u = 128, 98, 22
+        f.raw(f'<circle class="wash" cx="{cx}" cy="{cy}" r="{4 * u}"/><circle class="h" fill="none" cx="{cx}" cy="{cy}" r="{4 * u}"/>')
+        f.raw(f'<circle class="a" fill-opacity="0.35" cx="{cx}" cy="{cy}" r="{u}"/>')
+        f.raw(f'<circle class="l" fill="none" stroke-dasharray="3 5" cx="{cx}" cy="{cy}" r="{2 * u}"/>')
+        f.line(20, cy, 236, cy, "h")
+        for s in (1, -1): f.dot(cx + 2 * u * s, cy, "b", 4.4)
+        f.text(cx + 2 * u + 12, cy + 18, "2"); f.text(cx - 2 * u - 14, cy + 18, "−2")
+
+if reading("dev.lin.several.shared.four-numbers-of-yours"):
+    # The space, cut by P into two planes and by Q into four lines.
+    with Fig("descend", 172) as f:
+        f.box(34, 12, 188, 34, "wash", r=10); f.text(128, 34, "dimension 4", size=12)
+        for x, s in ((34, "_P_ = 1"), (134, "_P_ = −1")):
+            f.arrow(128, 46, x + 44, 70, cut=(3, 3), k="h"); f.box(x, 70, 88, 30, "wash", r=10); f.text(x + 44, 90, s, size=12)
+            for i, t in enumerate(("_Q_ = 1", "−1")):
+                u = x + 22 + 44 * i
+                f.arrow(x + 44, 100, u, 126, cut=(3, 3), k="h"); f.line(u - 15, 130, u + 15, 130); f.text(u, 150, t, size=12)
+
+if reading("dev.lin.several.size.five-of-size-four"):
+    def cells(f, x0, y0, n, c, on, cls="a"):
+        for i in range(n):
+            for j in range(n):
+                k = cls if on(i, j) else "wash"
+                f.raw(f'<rect class="{k}" x="{n1(x0 + j * c)}" y="{n1(y0 + i * c)}" width="{n1(c - 3)}" height="{n1(c - 3)}" rx="3"/>')
+    with Fig("corner", 130) as f:
+        cells(f, 18, 14, 4, 24, lambda i, j: i < 2 <= j); cells(f, 138, 14, 5, 19.2, lambda i, j: i < 2 <= j)
+        f.text(66, 126, "2 · 2 + 1 = 5", size=12); f.text(186, 126, "2 · 3 + 1 = 7", size=12)
+    with Fig("delete", 130) as f:
+        cells(f, 18, 14, 4, 24, lambda i, j: i == 0); cells(f, 140, 14, 4, 24, lambda i, j: j == 3, "b")
+        f.text(66, 126, "in _R_", size=12); f.text(188, 126, "in _C_", size=12)
+
+if reading("dev.lin.inequalities.none.zero-below-minus-two"):
+    # A cone with three generators, a vector outside and a line through 0 between them.
+    with Fig("cone", 168) as f:
+        o, u = (92, 128), 30
+        at = lambda x, y: (o[0] + u * x, o[1] - u * y)
+        gens, b, w = ((4.2, 1.0), (3.2, 2.0), (1.8, 3.4)), (-0.9, 2.9), (0.5, 3.7)
+        side = lambda v: w[1] * v[0] - w[0] * v[1]
+        assert all(side(g) > 0 for g in gens) and side(b) < 0
+        P = [at(0, 0), at(4.7, 4.7 / 4.2), at(4.2, 3.6), at(1.95, 1.95 * 3.4 / 1.8)]
+        f.raw('<path class="wash" d="M' + "L".join(f"{x:.1f} {y:.1f}" for x, y in P) + 'Z"/>')
+        for g in gens: f.arrow(*o, *at(*g), cut=(0, 0))
+        f.line(*at(-0.18 * w[0], -0.18 * w[1]), *at(*w), "h")
+        f.arrow(*o, *at(*b), cut=(0, 0), k="l"); f.dot(*at(*b), "b", 4)
+        x, y = at(*b); f.text(x - 12, y + 2, "_b_")
+
+if reading("dev.lin.inequalities.best.two-offers"):
+    # Values of plans from below, bounds of prices from above, and 14 where they meet.
+    with Fig("gap", 112) as f:
+        X = lambda v: 128 + (v - 14) * 9
+        y = 56
+        f.line(14, y, 242, y, "h")
+        for a, b in ((2, 1), (1, 1.5), (4, 0)):
+            assert a + b <= 4 and a + 3 * b <= 6; f.arrow(X(3 * a + 5 * b), y - 24, X(3 * a + 5 * b), y, k="a", cut=(0, 5)); f.dot(X(3 * a + 5 * b), y, "a", 3.6)
+        for p, q in ((1, 2), (3, 1), (5, 0)):
+            assert p + q >= 3 and p + 3 * q >= 5; f.arrow(X(4 * p + 6 * q), y + 24, X(4 * p + 6 * q), y, k="b", cut=(0, 5)); f.dot(X(4 * p + 6 * q), y, "b", 3.6)
+        f.dot(X(14), y, "c", 5.5); f.text(X(14), y - 14, "14")
+        f.text(62, 22, "plans", size=12); f.text(196, 98, "prices", size=12)
+
+if reading("dev.lin.inequalities.game.left-or-right"):
+    # The two lists (2, 0) and (0, 1), the segment between them, and the corner that comes along the diagonal.
+    with Fig("wall", 172) as f:
+        o, u = (62, 142), 84
+        at = lambda x, y: (o[0] + u * x, o[1] - u * y)
+        v = 2 / 3
+        assert abs(v / 3 + 2 * v / 3 - 2 / 3) < 1e-12
+        x, y = at(v, v)
+        f.box(o[0] - 34, y, x - o[0] + 34, o[1] + 24 - y, "wash", r=0)
+        f.line(*at(-0.42, 0), *at(2.2, 0), "h"); f.line(*at(0, -0.3), *at(0, 1.4), "h")
+        f.line(*at(-0.4, 1.2), *at(2.2, -0.1), "h")
+        f.line(*at(2, 0), *at(0, 1)); f.line(*at(-0.35, -0.35), *at(v, v), "l")
+        f.dot(*at(2, 0), "a", 4.4); f.dot(*at(0, 1), "a", 4.4); f.dot(x, y, "b", 5)
+        f.text(at(2, 0)[0], o[1] + 20, "left"); f.text(at(0, 1)[0] + 10, at(0, 1)[1] - 12, "right", "start")

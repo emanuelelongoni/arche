@@ -1,0 +1,28 @@
+.cells {
+  display: grid;
+  gap: 5px;
+  width: max-content;
+  margin-block: 14px;
+}
+.plate .cells button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font: inherit;
+  font-size: 17px;
+  font-feature-settings: "lnum";
+  color: var(--ink-4);
+  background: var(--air-2);
+  border: 1px solid var(--ink-5);
+  border-radius: 7px;
+  cursor: pointer;
+}
+.plate .cells button[aria-pressed="true"] {
+  color: var(--field);
+  background: var(--canopy);
+  border-color: var(--canopy);
+}
+.plate .cells button[data-bad] {
+  background: var(--other);
+  border-color: var(--other);
+}

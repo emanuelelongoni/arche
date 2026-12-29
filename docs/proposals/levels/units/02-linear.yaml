@@ -26,22 +26,6 @@ treatises:
       - id: annihilate
       - id: canonical
       - id: several
-        question: When can several operators be made simple at once?
-        readings:
-          - id: what-commuting-operators-share
-            question: What do commuting operators share?
-            role: spine
-            atoms:
-              - lin.operator.simultaneous
-              - lin.second.flag
-              - lin.spectral.commuting
-              - lin.spectral.normal-commuting
-          - id: how-large-can-commuting-family
-            question: How large can a commuting family be?
-            role: tangent
-            atoms:
-              - lin.operator.commutant
-              - lin.further.commuting-bound
       - id: exponential
   - id: lengths
     title: Lengths and angles
@@ -51,31 +35,6 @@ treatises:
       - id: spectral
       - id: svd
       - id: perturb
-        question: How far can eigenvalues move when a matrix moves?
-        readings:
-          - id: how-extremal-principle-find-eigenvalue
-            question: How does an extremal principle find an eigenvalue?
-            role: spine
-            atoms:
-              - lin.spectral.courant-fischer
-              - lin.spectral.interlacing
-              - lin.inequalities.ky-fan
-              - lin.inequalities.weyl
-          - id: which-diagonals-can-symmetric-matrix
-            question: Which diagonals can a symmetric matrix have?
-            role: spine
-            atoms:
-              - lin.inequalities.schur-horn
-              - lin.inequalities.majorisation
-              - lin.inequalities.trace
-          - id: where-must-eigenvalues-lie
-            question: Where must the eigenvalues lie?
-            role: spine
-            atoms:
-              - lin.positive.gershgorin
-              - lin.positive.dominant
-              - lin.inequalities.hoffman-wielandt
-              - lin.inequalities.numerical-range
   - id: forms
     title: Forms
     about: 'Pairings without length: squares, signs and symplectic pairs.'
@@ -172,40 +131,6 @@ treatises:
     about: Linear algebra over an ordered field.
     inquiries:
       - id: inequalities
-        question: When does a system of linear inequalities have a solution?
-        readings:
-          - id: what-certifies-there-none
-            question: What certifies that there is none?
-            role: spine
-            atoms:
-              - geo.convex.farkas
-              - geo.convex.infeasible
-              - geo.convex.cone-closed
-          - id: what-best-value-linear-function
-            question: What is the best value of a linear function?
-            role: spine
-            atoms:
-              - geo.convex.duality
-              - geo.convex.minimax
-              - ana.optimisation.simplex
-              - ana.optimisation.ellipsoid
-          - id: how-often-best-value-certified
-            question: How often is a best value certified by a wall?
-            role: bridge
-            joins:
-              - helly
-              - network
-              - matching-c
-              - banach
-              - together-c
-            atoms:
-              - geo.convex.separation
-              - geo.convex.farkas
-              - geo.convex.duality
-              - comb.order.max-flow
-              - comb.order.hall
-              - ana.duality.separation
-              - comb.cooperation.core
       - id: positive-matrices
         question: What does a matrix with positive entries do in the long run?
         readings:

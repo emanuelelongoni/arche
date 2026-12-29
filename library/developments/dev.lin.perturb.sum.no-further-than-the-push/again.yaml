@@ -1,0 +1,16 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Size two is a triangle
+  ask: 'Two real symmetric matrices of size two have known eigenvalues. Which pairs of eigenvalues can their sum have, and where is the triangle?'
+  say: 'A matrix is a number $m$ and an arrow $(x, y)$, and its eigenvalues are $m \pm r$, where $r$ is the length of the arrow. The numbers $m$ add, and the arrows add as vectors. So the $r$ of the sum can be any number between the difference and the sum of the two lengths.'
+- part: One line for every size
+  ask: 'Why does the $k$-th eigenvalue of a Hermitian matrix $A$ rise by at most $\lambda_1(B)$ when a Hermitian matrix $B$ is added?'
+  say: 'At each unit vector the value rises by at most $\lambda_1(B)$, because $\langle Bu, u \rangle$ is an average of the eigenvalues of $B$. So the least value on each subspace rises by at most that, and also the largest of the least values on the subspaces of dimension $k$. This one is the $k$-th eigenvalue.'
+- part: Three subspaces
+  ask: 'Hermitian matrices of size $n$: which eigenvalue of $A + B$ is at most $\lambda_i(A) + \lambda_j(B)$, and by which count?'
+  say: 'The one with the number $i + j - 1$, if this is at most $n$. The spans of the last $n - i + 1$ eigenvectors of $A$, the last $n - j + 1$ of $B$ and the first $i + j - 1$ of $A + B$ have dimensions with the sum $2n + 1$. So they share a unit vector.'
+- part: Where the symmetry was needed
+  ask: 'Give a matrix in which a change of $10^{-16}$ in one entry moves all eigenvalues by $\frac1{10}$. Which step of the proof fails for it?'
+  say: 'Sixteen rows, ones directly above the diagonal and zeros elsewhere. With $10^{-16}$ in the lower left corner the eigenvalues satisfy $\lambda^{16} = 10^{-16}$. For this matrix the value at a unit vector is not an average of the eigenvalues.'
+- part: Follow the number, not the vector
+  ask: 'What happens to the eigenvalues and to the eigenvectors of $\begin{pmatrix} t & c \\ c & -t \end{pmatrix}$, with a small $c > 0$, when $t$ passes through $0$?'
+  say: 'The eigenvalues $\pm\sqrt{t^2 + c^2}$ come close to each other and part again, without a jump and never faster than $t$. The eigenvectors turn through almost a right angle, most of it near $t = 0$.'

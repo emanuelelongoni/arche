@@ -1,0 +1,41 @@
+.away {
+  display: grid;
+  grid-template-columns: repeat(3, 2.9em) auto;
+  gap: 6px;
+  align-items: center;
+  width: max-content;
+  text-align: center;
+}
+.away > span {
+  padding-block: 7px;
+  border-radius: 5px;
+}
+.away [data-off] {
+  opacity: 0.32;
+}
+.away .away__same {
+  color: var(--ink-3);
+  font-feature-settings: "lnum";
+}
+.plate .away button {
+  min-height: 40px;
+  padding: 2px 10px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink-3);
+  background: none;
+  border: 1px solid var(--ink-5);
+  border-radius: 20px;
+  cursor: pointer;
+}
+.plate .away button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--air-2);
+}
+.away__line {
+  margin-top: 14px;
+}
+.away__line .away__tie {
+  stroke: var(--ink-5);
+  stroke-width: 1.2;
+}

@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Adding with weights
+  ask: 'Show with one line that $x_1 + 2x_2 \le 4$, $-x_1 + x_2 \le -3$, $-x_2 \le -1$ have no common solution.'
+  say: 'The first plus the second plus three times the third is $0 \le -2$. The weights $1, 1, 3$ are not negative, and that is all one has to check besides the sum.'
+- part: Getting rid of one unknown
+  ask: 'How does one remove an unknown from a system of linear inequalities, and why does this lead to weights if there is no solution?'
+  say: 'Every lower bound for it must be at most every upper bound. Each of these new conditions is a sum of old ones with positive factors. At the end only $0 \le c$ remains. If there is no solution, some $c$ is negative, and its factors are the weights.'
+- part: A vector outside a cone
+  ask: 'What does the lemma of Farkas say, and which two ways lead to it?'
+  say: 'Either $Ax = b$ has a solution $x \ge 0$, or there is a $y$ with $A^{\mathsf T}y \ge 0$ and $y \cdot b < 0$, never both. One can write the first as inequalities and use the weights. Or one looks for a wall between $b$ and the cone of the columns, which is convex and closed.'
+- part: Fractions and whole numbers
+  ask: 'Do weights always exist if a system has no solution in whole numbers?'
+  say: 'No. $2x \le 1$ and $-2x \le -1$ have the real solution $\frac12$ and no whole one. Weights would exclude the real solution too.'

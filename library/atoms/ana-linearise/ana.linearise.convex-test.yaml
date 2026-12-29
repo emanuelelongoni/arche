@@ -1,0 +1,26 @@
+id: ana.linearise.convex-test
+kind: statement
+cluster: ana-linearise
+status: draft
+title: Convex functions and the second derivative
+gist: A twice differentiable function on an open convex set is convex exactly if its second derivative is nowhere negative
+  in any direction.
+body: |
+  Let $n\ge1$, and let $U\subseteq\mathbb R^n$ be open and convex, that is, with two points it contains the segment between them. Let $f:U\to\mathbb R$ be differentiable at every point, and let $Df$ be differentiable at every point. The function $f$ is *convex* if
+  $$f((1-t)x+ty)\le(1-t)f(x)+tf(y)\qquad\text{for all }x,y\in U\text{ and }0\le t\le1.$$
+
+  The function $f$ is convex if and only if $D^2f(x)(h,h)\ge0$ for all $x\in U$ and all $h\in\mathbb R^n$.
+
+  It is not enough that $f$ is convex in each variable. The function $xy$ is linear in $x$ and in $y$, and $D^2f(h,h)=2h_1h_2$ takes both signs.
+source:
+  path: docs/proposals/levels/designs/second-order.yaml
+  original: true
+references: []
+requires:
+- atom: ana.linearise.symmetric
+  capability: read
+  reason: The second derivative at a point as a symmetric form.
+relations:
+- relation: generalises
+  target: ana.deriv.convex
+  reason: There the function has one variable.

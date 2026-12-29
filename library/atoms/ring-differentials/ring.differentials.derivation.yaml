@@ -33,3 +33,10 @@ parts:
   title: Dual numbers
 - id: liftings
   title: Liftings
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: A derivation has its values in a module.
+- atom: ring.split.ideals
+  capability: read
+  reason: A lifting is taken along an ideal whose square is zero.

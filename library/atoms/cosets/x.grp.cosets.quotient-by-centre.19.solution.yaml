@@ -32,8 +32,8 @@ annotations:
   technique_note:
   - '[[tech.count-two-ways]].'
   related_uses:
-  - '[[grp.cosets.commuting-probability]] is the case $p = 2$; [[grp.pgroups.centre-nontrivial]] uses
-    divisibility by $p$ of noncentral class sizes in a $p$-group.'
+  - '[[grp.cosets.commuting-probability]] is the case $p = 2$; [[grp.pgroups.centre-nontrivial]] uses divisibility
+    by $p$ of noncentral class sizes in a $p$-group.'
 requires:
 - atom: x.grp.cosets.centre-and-centralisers.22.solution
   capability: apply
@@ -44,3 +44,9 @@ requires:
 - atom: grp.cosets.central-quotient-not-prime
   capability: apply
   reason: The index of the centre is neither 1 nor a prime.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B46.lean
+  declaration: Arche.Lessons.Sol.L1.B46.q19c
+  scope: 'Parts (b) and (c) with the equality case, order p^3, and monotonicity of the bound. Part (a) is the companion
+    theorem Arche.Lessons.Sol.L1.B46.q19a: 11/27 for the unitriangular group over F3 and 5/21 for every non-abelian
+    group of order 21, one of which is exhibited. The checks by script are left out.'

@@ -28,3 +28,13 @@ relations:
   reason: In a finite non-empty poset every chain is finite and non-empty, so it has a greatest element,
     which is an upper bound; Zorn's lemma then gives a maximal element, as the finite statement does without
     any choice principle.
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The hypothesis is about chains, which are not empty here.
+- atom: grp.order.supremum
+  capability: read
+  reason: It defines the upper bounds that the chains must have.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The conclusion is a maximal element.

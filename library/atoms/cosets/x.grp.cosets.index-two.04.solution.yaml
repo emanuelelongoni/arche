@@ -20,12 +20,11 @@ references:
 - grp.permutations.sign
 annotations:
   technique_note:
-  - None from the registry. Each part applies the parity rule to a subgroup already known to have index
-    $2$.
+  - None from the registry. Each part applies the parity rule to a subgroup already known to have index $2$.
   related_uses:
-  - The rule (R2) of [[grp.linear.rotation-reflection-rules]] gives the angle of the product, which the
-    parity rule cannot; the same parity argument shows that a product of an odd number of transpositions
-    is never the identity, from [[grp.permutations.sign]].
+  - The rule (R2) of [[grp.linear.rotation-reflection-rules]] gives the angle of the product, which the parity rule
+    cannot; the same parity argument shows that a product of an odd number of transpositions is never the identity,
+    from [[grp.permutations.sign]].
 requires:
 - atom: grp.cosets.index-two-parity
   capability: apply
@@ -33,3 +32,8 @@ requires:
 - atom: grp.linear.rotation-reflection-rules
   capability: apply
   reason: SO_2 has index 2 in O_2 and its other coset is the reflections.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B38.lean
+  declaration: Arche.Lessons.Sol.L1.B38.index_two_04
+  scope: All three parts, with reflections of the plane given as the matrices of reflection in a line through 0,
+    which are shown to be the orthogonal matrices outside SO2.

@@ -23,3 +23,10 @@ relations:
   target: grp.sylow.frattini-argument
   reason: Both correct an arbitrary element of G by an element of a transitive subgroup so that it fixes
     a chosen point; there the points are the Sylow subgroups of a normal subgroup.
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The subgroup is transitive.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The second factor is the stabiliser of a point.

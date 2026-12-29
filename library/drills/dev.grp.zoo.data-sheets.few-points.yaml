@@ -4,8 +4,7 @@ piles:
   title: Carry the picture along
   show: 2
   place: after the class equation of the group with twenty elements
-  note: '*Conjugation is a change of names.* If $f$ does something at the point $z$, then $gfg^{-1}$ does the same at the
-    point $g(z)$. Use this instead of multiplying out three maps.'
+  note: '*Conjugation is a change of names.* If $f$ sends $z$ to $w$, then $gfg^{-1}$ sends $g(z)$ to $g(w)$. So if $f$ leaves $z$ in its place, $gfg^{-1}$ leaves $g(z)$ in its place. Use this instead of multiplying out three maps.'
   items:
   - id: dev.grp.zoo.data-sheets.few-points/conjugate-a-map
     marks: {purpose: conjugate-by-renaming, capability: apply, about: [grp.zoo.f20-data-sheet.proof-fixed-points-of-affine-maps],
@@ -23,16 +22,13 @@ piles:
     - 2
     - 3
     - 2
-    explanation: From $2x + 1 = x$ one gets $x = -1 = 4$. The factors are multiplied, and those of $g$ and $g^{-1}$ cancel,
-      so $h$ has the factor $2$. Its fixed point is $g(4) = 13 = 3$. So $h(x) = 2x + k$ with $6 + k = 3$, which gives $k
+    explanation: From $2x + 1 = x$ one gets $x = -1 = 4$. The factors are multiplied, so $h$ has the factor $3 \cdot 2 \cdot 3^{-1} = 2$. Its fixed point is $g(4) = 13 = 3$. So $h(x) = 2x + k$ with $6 + k = 3$, which gives $k
       = -3 = 2$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/FewPoints.lean
       declaration: Arche.Drills.Items.FewPoints.conjugate_a_map
-      scope: The four numbers are proved, and that f and h leave no other point in its place. For all permutations f and
-        g of any set, gfg^-1 does at g(z) what f does at z, and it leaves g(z) in its place exactly if f leaves z. Over
-        every field gfg^-1 has the factor of f.
+      scope: The four numbers are proved, and that f and h leave no other point in its place. For all permutations f and g of any set, gfg^-1 sends g(z) to g(f(z)), and it leaves g(z) in its place exactly if f leaves z in its place. For permutations f(x) = cx + k and g(x) = dx + l of any field, gfg^-1 has the factor c.
   - id: dev.grp.zoo.data-sheets.few-points/possible-class-equations
     marks: {purpose: check-a-class-equation, capability: recognise, about: [grp.actions.orbit-stabiliser-finite-count],
       needs: [], world: small, load: 2, belief: Each sum of divisors belongs to a group.}
@@ -49,23 +45,20 @@ piles:
     - ''
     - ''
     - Does $6$ divide $20$?
-    - The classes with one element form a subgroup.
+    - The elements that form a class of their own form a subgroup.
     - ''
     answer:
     - 0
     - 1
     - 4
-    explanation: 'Each size divides the order of the group, and $6$ does not divide $20$. The classes with one element form
-      the centre, which is a subgroup, and $5$ does not divide $12$. The other three occur: for the even permutations of
-      four things, for the symmetries of a regular pentagon, and for the symmetries of a square.'
+    explanation: 'Each size divides the order of the group, and $6$ does not divide $20$. An element $f$ forms a class of its own exactly when $gfg^{-1} = f$ for all $g$, that is, when it lies in the centre. The centre is a subgroup, and $5$ does not divide $12$. The other three occur. In $A_4$ the four elements $e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)$ commute with $(1\,2)(3\,4)$ and no others do, so its class has $3$ elements. With a three-cycle only its three powers commute, so the eight three-cycles form two classes of $4$. For the symmetries of a regular pentagon, each rotation is conjugate only to itself and its inverse, which gives $1, 2, 2$, and the five reflections form one class. For a square the rotations give $1, 1, 2$, since the half turn is its own inverse, and the four reflections form two classes of $2$, those through corners and those through midpoints of sides.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/FewPoints.lean
       declaration: Arche.Drills.Items.FewPoints.possible_class_equations
       scope: The first, second and fifth sums are proved to be the class sizes of the even permutations of four things,
         of the symmetries of a regular pentagon and of those of a square. No group has the class sizes of the third or the
-        fourth. In every group each class size divides the order and the classes with one element correspond to the elements
-        of the centre, so 6 is no class size in a group with 20 elements, and no group with 12 elements has exactly five
+        fourth. In every finite group each class size divides the order. In every group the classes with one element correspond to the elements of the centre, so 6 is no class size in a group with 20 elements, and no group with 12 elements has exactly five
         classes with one element.
 - name: unions
   title: What the sizes allow
@@ -80,8 +73,7 @@ piles:
       needs: [], world: any, load: 2, belief: Every group has a normal subgroup between the trivial ones.}
     form: numbers
     question: The sizes of the conjugacy classes of a group $G$ are given. A union of classes passes the test if it contains
-      the class $\lbrace e \rbrace$ and its number of elements divides the order of $G$. Except for $G$ itself, how many
-      elements has the largest union that passes?
+      the class $\lbrace e \rbrace$ and its number of elements divides the order of $G$. Leave out $G$ itself. How many elements has the largest of the other unions that pass?
     rows:
     - $12 = 1 + 3 + 4 + 4$
     - $10 = 1 + 2 + 2 + 5$
@@ -92,9 +84,7 @@ piles:
     - 5
     - 12
     - 1
-    explanation: For $12$ the sums with the $1$ are $1, 4, 5, 8, 9, 12$. Of these $1$, $4$ and $12$ divide $12$. For $10$
-      only $1$, $5 = 1 + 2 + 2$ and $10$ do. For $24$ one finds $4 = 1 + 3$ and $12 = 1 + 3 + 8$. For $168$ no sum that
-      contains the $1$ divides $168$, except $1$ and $168$. So a group with these classes has no normal subgroups but the
+    explanation: For $12$ the sums with the $1$ are $1, 4, 5, 8, 9, 12$. Of these $1$, $4$ and $12$ divide $12$. For $10$ the sums are $1, 3, 5, 6, 8, 10$, and only $1$, $5 = 1 + 2 + 2$ and $10$ divide $10$. For $24$ one finds $12 = 1 + 3 + 8$, and no larger number but $24$ itself divides $24$. For $168$ a sum other than $1$ and $168$ is at least $22$, so it would have to be $24$, $28$, $42$, $56$ or $84$. Then the sizes other than $1$ would have to give $23$, $27$, $41$, $55$ or $83$. The sizes $21, 24, 24, 42$ are multiples of $3$. So without the $56$ only $27$ is possible, but $27$ is no size and is smaller than $21 + 24$. With the $56$ only $83 = 56 + 27$ is left, and this fails for the same reason. So no sum divides $168$, except $1$ and $168$. So a group with these classes has no normal subgroups but the
       two trivial ones.
     lean:
       status: certified
@@ -135,8 +125,7 @@ piles:
     - 1
     - 2
     - 4
-    explanation: If $g$ has the factor $c$, then $gfg^{-1}$ is $x \mapsto x + c$ for $f(x) = x + 1$. So one gets the shifts
-      by $1, 3, 4, 5$ and $9$. The shifts by $2, 6, 7, 8$ and $10$ form a second class. In particular the shift by $10 =
+    explanation: The powers of $3$ modulo $11$ are $3, 9, 5, 4, 1$. So the five factors are closed under products and inverses, and the maps do form a group. If $g$ has the factor $c$, then $gfg^{-1}$ is $x \mapsto x + c$ for $f(x) = x + 1$. So one gets the shifts by $1, 3, 4, 5$ and $9$. From the shift by $2$ one gets those by $2, 6, 8, 10$ and $7$, the products of $2$ with the factors. They form a second class. In particular the shift by $10 =
       -1$, which is the inverse of $f$, is not conjugate to $f$.
     lean:
       status: certified
@@ -169,10 +158,9 @@ piles:
     - 6
     - 8
     - 5
-    explanation: 'Two permutations are conjugate in this group exactly when their cycles have the same lengths. There are
+    explanation: 'Two permutations are conjugate in this group exactly when their cycles have the same lengths, where the cycles have no numbers in common. There are
       $10$ exchanges of two things, $20$ permutations like $(1\,2\,3)(4\,5)$, $15$ like $(1\,2)(3\,4)$ and $24$ five-cycles.
-      So the numbers are $120 : 10$, $120 : 20$, $120 : 15$ and $120 : 24$. In the second and the fourth case only the powers
-      of the permutation commute with it.'
+      So the numbers are $120 : 10$, $120 : 20$, $120 : 15$ and $120 : 24$. The powers of a permutation always commute with it. In the second and the fourth case it has order $6$ and $5$, so nothing but its powers commutes with it. In the first and the third case it has only two powers, $e$ and itself.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/FewPoints.lean
@@ -188,9 +176,7 @@ piles:
     question: In the group $S_4$ of all permutations of $1, 2, 3, 4$ the permutations $(1\,2\,3)$ and $(1\,3\,2)$ are conjugate.
       Are they also conjugate in the group $A_4$ of the even permutations?
     answer: false
-    explanation: If $g(1\,2\,3)g^{-1} = (1\,3\,2)$, then $g$ leaves $4$ in its place and carries the cycle $1, 2, 3$ to
-      the cycle $1, 3, 2$. So $g$ is $(2\,3)$, $(1\,2)$ or $(1\,3)$, and all these are odd. With a fifth number at hand
-      one could take $(2\,3)(4\,5)$, which is even. So in the group $A_5$ of the even permutations of $1, 2, 3, 4, 5$ the
+    explanation: If $g(1\,2\,3)g^{-1} = (1\,3\,2)$, then $g$ leaves $4$ in its place, since $4$ is the only number that either permutation leaves in its place. And $(g(1)\,g(2)\,g(3))$ is the cycle $(1\,3\,2)$. This cycle can be written with $1$, $3$ or $2$ in front, so $g(1), g(2), g(3)$ are $1, 3, 2$ or $3, 2, 1$ or $2, 1, 3$. So $g$ is $(2\,3)$, $(1\,3)$ or $(1\,2)$, and all these are odd. With a fifth number at hand one can take $(2\,3)(4\,5)$. The factor $(4\,5)$ commutes with $(1\,2\,3)$ and makes the permutation even. So in the group $A_5$ of the even permutations of $1, 2, 3, 4, 5$ the
       two are conjugate.
     lean:
       status: certified

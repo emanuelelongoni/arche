@@ -8,10 +8,10 @@ import { affine, classOf, stays } from "./few";
 import "./few.css";
 
 const GIVEN = [
-  { name: "modulo 5, all factors", p: 5, H: [1, 2, 3, 4] },
+  { name: "modulo 5, all factors but 0", p: 5, H: [1, 2, 3, 4] },
   { name: "modulo 7, factors 1, 2, 4", p: 7, H: [1, 2, 4] },
   { name: "modulo 7, factors 1, 6", p: 7, H: [1, 6] },
-  { name: "modulo 7, all factors", p: 7, H: [1, 2, 3, 4, 5, 6] },
+  { name: "modulo 7, all factors but 0", p: 7, H: [1, 2, 3, 4, 5, 6] },
 ];
 const rule = (c: number, k: number) => `${c === 1 ? "" : c}x${k ? ` + ${k}` : ""}`;
 
@@ -42,16 +42,16 @@ export default function Shifts() {
           ])}
         </div>
         <div className="duo__say" aria-live="polite" style={{ "--say": "14em" } as React.CSSProperties}>
-          <p className="lab">In each cell stands the point that stays</p>
+          <p className="lab">In each cell: the only point that stays, “all” or “–” for none</p>
           <p className="big">
             x ↦ {rule(c, k)}, in a class of {its.length}.
           </p>
           <p>
             {c > 1
-              ? `It leaves ${stays(p, c, k)} in its place and has order ${order(affine(p, c, k))}. The shifts carry ${stays(p, c, k)} to every other point, so the whole row belongs to it.`
+              ? `It leaves ${stays(p, c, k)} in its place and has order ${order(affine(p, c, k))}. The shifts carry ${stays(p, c, k)} to every other point, and for each point there is one map with the factor ${c} that leaves it in its place. So the class is the whole row.`
               : !k
                 ? "The identity is conjugate only to itself."
-                : `It moves every point. The factors turn the shift ${k} into ${list(its.map(([, b]) => b).filter((b) => b !== k))}. ${its.some(([, b]) => b === back) ? `So it is conjugate to its inverse, the shift ${back}.` : `Its inverse, the shift ${back}, is not among them.`}`}
+                : `It moves every point. Conjugation by a map with the factor c turns the shift by ${k} into the shift by c · ${k}. This gives the shifts by ${list(its.map(([, b]) => b))}. ${its.some(([, b]) => b === back) ? `So it is conjugate to its inverse, the shift ${back}.` : `Its inverse, the shift ${back}, is not among them.`}`}
           </p>
           <p>
             {p * H.length} = {sizes.join(" + ")}, {count(sizes.length, "class", "classes")}.

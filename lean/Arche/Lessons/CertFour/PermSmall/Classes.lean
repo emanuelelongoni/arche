@@ -20,7 +20,8 @@ theorem complete {n : ℕ} (hn : n ≤ 7) (ms : List (Multiset ℕ))
   fun m s two e => h m (le_parts7 m (s.trans hn) two) s e
 
 /-- The types whose parts, fixed points included, are odd and pairwise distinct are `3` for
-`n = 3`, `3, 1` for `n = 4`, `5, 1` for `n = 6` and `7` for `n = 7`: exactly these split. -/
+`n = 3`, `3, 1` for `n = 4`, `5, 1` for `n = 6` and `7` for `n = 7`. In these four degrees exactly
+these split. In degree `5`, which is not treated here, the type `5` splits. -/
 theorem split_types :
     (∀ m ∈ ([0, {3}] : List (Multiset ℕ)), DistinctOdd 3 m ↔ m = {3}) ∧
     (∀ m ∈ ([0, {2, 2}, {3}] : List (Multiset ℕ)), DistinctOdd 4 m ↔ m = {3}) ∧

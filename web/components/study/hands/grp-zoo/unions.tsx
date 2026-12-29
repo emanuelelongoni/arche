@@ -45,7 +45,7 @@ export default function Unions({ of = "s5 a5" }: { of?: string }) {
       <div className="duo__say" aria-live="polite" style={{ "--say": "7.5em" } as React.CSSProperties}>
         <p className="big">
           {chosen.size > 1 && `${[...chosen].sort((a, b) => a - b).map((i) => sizes[i]).join(" + ")} = `}
-          {size}. {size === 1 ? "The identity alone is a normal subgroup." : all % size ? `This does not divide ${all}.` : out ? `This divides ${all}, and still it is no subgroup.` : size === all ? "The whole group, which is normal in itself." : "A normal subgroup."}
+          {size}. {size === 1 ? "The set {e} is a normal subgroup." : all % size ? `This does not divide ${all}.` : out ? `This divides ${all}, and still it is no subgroup.` : size === all ? "The whole group, which is normal in itself." : "A normal subgroup."}
         </p>
         <p>
           {all % size
@@ -54,7 +54,7 @@ export default function Unions({ of = "s5 a5" }: { of?: string }) {
               ? `${say(out[0])} and ${say(out[1])} belong to it, and their product ${say(after(out[0], out[1]))} does not.`
               : size === 1 || size === all
                 ? `Every group has ${size === 1 ? "this one" : "it"}. What about something in between?`
-                : `Every product of two of its ${size} elements belongs to it again.`}{" "}
+                : `Every product of two of its ${size} elements belongs to it again. As the group is finite, the inverses do too, since they are powers.`}{" "}
           In all there are {2 ** (sizes.length - 1)} ways to choose, and in {pass} of them the size divides {all}.
         </p>
       </div>

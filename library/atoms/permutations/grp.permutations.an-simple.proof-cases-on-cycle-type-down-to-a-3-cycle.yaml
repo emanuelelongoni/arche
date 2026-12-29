@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof that $A_n$ is simple for $n \ge 5$: cases on the cycle type, down to a $3$-cycle.**
 
-  *Idea.* Take any $x \ne e$ in a normal subgroup $N$. For a $3$-cycle $g$, the element $g x g^{-1} x^{-1}$ lies in $N$, and it is the product of $g$ and one other $3$-cycle whose entries can be read off from $x$. Sorting $x$ by its longest cycles leaves four cases, and in each a suitable $g$ leads to a $3$-cycle in $N$. A normal subgroup of $A_n$ containing a $3$-cycle is $A_n$.
+  *Idea.* Take any $x \ne e$ in a normal subgroup $N$. For a $3$-cycle $g$, the element $g x g^{-1} x^{-1}$ lies in $N$, and it is the product of $g$ and one other $3$-cycle whose entries can be read off from $x$. Sorting $x$ by its longest cycles leaves four cases. In three of them one or two such elements lead to a $3$-cycle in $N$, and in the case of a single $3$-cycle and transpositions the square of $x$ is one. A normal subgroup of $A_n$ containing a $3$-cycle is $A_n$.
 
   Throughout, products of permutations are composed from right to left.
 
@@ -143,7 +143,7 @@ steps:
   inputs:
   - x ≠ e in N, sorted by its longest cycles into four cases
   - a fifth point, in the case of transpositions only
-  output: N contains a 3-cycle, obtained from x by one or two elements w and, in one case, a square.
+  output: N contains a 3-cycle, obtained from x by one or two elements w in Cases 1, 2 and 4, and as the square of x in Case 3.
   after:
   - membership
   - formula

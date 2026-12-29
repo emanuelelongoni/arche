@@ -73,23 +73,23 @@ test("no classes use up a division ring with 64 elements", async ({ page }) => {
 });
 
 test("ruler and compass: the circle answers to the keyboard, and doubling joins corners", async ({ page }) => {
-  await page.goto("/read/dev.fld.draw.criterion.what-a-stroke-solves");
+  await open(page, "/read/dev.fld.draw.criterion.what-a-stroke-solves");
   await page.getByRole("button", { name: "x² − 2x + 1 = 0" }).click();
   await expect(page.getByText("The circle touches the axis at 1.")).toBeVisible();
   await page.getByRole("slider", { name: "The end of the diameter" }).press("ArrowUp");
   await expect(page.getByText("The circle misses the axis. There is no real solution.")).toBeVisible();
-  await page.goto("/read/dev.geo.constructions.seventeen.which-corners-belong-together");
+  await open(page, "/read/dev.geo.constructions.seventeen.which-corners-belong-together");
   await expect(page.getByText("8 of 16 corners belong together.")).toBeVisible();
   await page.getByRole("button", { name: "13 corners" }).click();
   await expect(page.getByText("12 of 12 corners belong together.")).toBeVisible();
 });
 
 test("separable: one polynomial in several characteristics, and generators that are packed", async ({ page }) => {
-  await page.goto("/read/dev.fld.layers.equal-multiplicity.six-three-two");
+  await open(page, "/read/dev.fld.layers.equal-multiplicity.six-three-two");
   await expect(page.getByText("Three different roots, each twice.")).toBeVisible();
   await page.getByRole("button", { name: "modulo 3" }).click();
   await expect(page.getByText("Two different roots, each three times.")).toBeVisible();
-  await page.goto("/read/dev.fld.layers.generators.one-number-for-two");
+  await open(page, "/read/dev.fld.layers.generators.one-number-for-two");
   await expect(page.getByText("2 chosen, 1 necessary.")).toBeVisible();
   await page.getByRole("button", { name: "c + i" }).click();
   await expect(page.getByText("3 chosen, 2 necessary.")).toBeVisible();

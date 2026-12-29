@@ -79,8 +79,107 @@ def one_number_for_two():
     save(me, "nine", 164, out)
 
 
+def two_lists():
+    me = "dev.fld.layers.rings-of-maps.two-lists"
+    out = []
+    for x, top, how in ((66, "automorphisms", "σ"), (190, "derivations", "D")):
+        out += [text(x, 18, top), path("l", (x, 30), (x, 62)), path("l", (x - 5, 55), (x, 62), (x + 5, 55)), text(x + 16, 51, how, "i")]
+    out += ['<rect class="wash" x="20" y="68" width="216" height="40" rx="12"/>', text(128, 93, "rings of maps, with all multiplications", size=12.5)]
+    out += [path("l", (128, 116), (128, 148)), path("l", (123, 141), (128, 148), (133, 141)), text(128, 168, "fields below"), text(128, 186, "degree = dimension", size=12.5)]
+    save(me, "columns", 196, out)
+
+
+# The readings on groups and fields.
+
+
+def six_numbers():
+    me = "dev.fld.galois.artin.six-numbers"
+    j = lambda x: (x * x - x + 1) ** 3 / (x * x * (x - 1) ** 2)
+    at = lambda x, y: (108 + 26 * x, 178 - 11.5 * y)
+    out = [path("h", (4, 178), (252, 178)), path("h", (108, 8), (108, 184))]
+    for a, b in ((-4, -0.02), (0.02, 0.98), (1.02, 5.5)):
+        pts = [a + (b - a) * k / 160 for k in range(161)]
+        out.append(path("l", *[at(x, j(x)) for x in pts if j(x) < 14.4]))
+    out += [path("h", at(-4, 6.75), at(5.5, 6.75), dashed=True), path("h", at(-4, j(3)), at(5.5, j(3)))]
+    out += [dot("a", *at(x, j(3)), 4) for x in (3, -2, 1 / 3, -1 / 2, 2 / 3, 3 / 2)] + [dot("c", *at(x, 6.75), 4) for x in (-1, 0.5, 2)]
+    out += [text(*at(x, -1.35), str(x).replace("-", "−")) for x in (-2, -1, 1, 2, 3)]
+    save(me, "six-points", 200, out)
+
+
+TEN = {"L": (128, 14), "c": (22, 74), "ic": (70, 74), "√2, i": (128, 74), "(1+i)c": (188, 74), "(1−i)c": (238, 74), "√2": (58, 134), "i": (128, 134), "i√2": (200, 134), "ℚ": (128, 194)}
+TENLINES = [("L", k) for k in ("c", "ic", "√2, i", "(1+i)c", "(1−i)c")] + [("c", "√2"), ("ic", "√2"), ("√2, i", "√2"), ("√2, i", "i"), ("√2, i", "i√2"), ("(1+i)c", "i√2"), ("(1−i)c", "i√2"), ("√2", "ℚ"), ("i", "ℚ"), ("i√2", "ℚ")]
+
+
+def lattice(marked):
+    out = []
+    for a, b in TENLINES:
+        (x, y), (u, v) = TEN[a], TEN[b]
+        t = 15 / (v - y)
+        out.append(path("h", (x + (u - x) * t, y + 15), (u - (u - x) * t, v - 15)))
+    for k, (x, y) in TEN.items():
+        if k in marked:
+            w = 9 + 6.6 * len(k)
+            out.append(f'<rect class="wash" x="{x - w / 2:.1f}" y="{y - 11}" width="{w:.1f}" height="22" rx="8"/>')
+        out.append(text(x, y + 5, k, "" if k in "Lℚ" else "i", size=13))
+    return out
+
+
+def two_missing_fields():
+    save("dev.fld.galois.correspondence.two-missing-fields", "ten", 210, lattice(("(1+i)c", "(1−i)c")))
+
+
+def twins():
+    out = ['<g transform="translate(0 6)">'] + lattice(("c", "ic", "(1+i)c", "(1−i)c"))
+    for a, b in (("c", "ic"), ("(1+i)c", "(1−i)c")):
+        (x, y), (u, _) = TEN[a], TEN[b]
+        out += [f'<path class="l" fill="none" d="M{x + 2} {y - 15}Q{(x + u) / 2} {y - 34} {u - 2} {y - 15}"/>', path("l", (u - 11, y - 18), (u - 2, y - 15), (u - 4, y - 24)), path("l", (x + 11, y - 18), (x + 2, y - 15), (x + 4, y - 24))]
+    save("dev.fld.between.middle-symmetries.twins", "pairs", 220, out + ["</g>"])
+
+
+def three_corners():
+    me = "dev.fld.between.one-square-root.three-corners"
+    at = lambda k, n, c, r: (c[0] + r * math.cos(2 * math.pi * k / n), c[1] - r * math.sin(2 * math.pi * k / n))
+    c, r = (128, 96), 70
+    corner = [at(k, 7, c, r) for k in range(7)]
+    out = [path("h", *corner, corner[0]), path("l", *[corner[k] for k in (1, 2, 4, 1)]), path("l", *[corner[k] for k in (3, 5, 6, 3)], dashed=True)]
+    out += [dot("a" if k in (1, 2, 4) else "b" if k else "c", *corner[k]) for k in range(7)]
+    out += [text(p[0], p[1] + 5, k) for k, p in enumerate(at(k, 7, c, r + 17) for k in range(7))]
+    save(me, "triangles", 194, out)
+    out = []
+    for x, other in ((44, 7), (128, 5), (212, 3)):
+        eight = [at(k, 8, (x, 46), 32) for k in range(8)]
+        rest = [k for k in (3, 5, 7) if k != other]
+        out += [path("h", *eight, eight[0]), path("l", eight[1], eight[other]), path("l", eight[rest[0]], eight[rest[1]])]
+        out += [dot("a", *eight[k], 4) for k in (1, other)] + [dot("b", *eight[k], 4) for k in rest]
+    out += [text(44, 104, "√2"), text(128, 104, "i", "i"), text(212, 104, "√−2")]
+    save(me, "pairings", 114, out)
+
+
+def no_room_for_fields():
+    me = "dev.ana.complex.fundamental-algebra.no-room-for-fields"
+    x = 80
+    out = [text(x, 196, "ℝ"), text(x, 116, "ℂ"), text(x, 26, "E", "i"), path("l", (x, 180), (x, 124)), path("l", (x, 100), (x, 34)), text(x - 14, 156, "2")]
+    for y, foot, name in ((146, 190, "odd"), (62, 110, "2")):
+        out += [path("l", (x + 12, foot - 4), (176, y + 7), dashed=True), f'<circle class="l" fill="none" stroke-dasharray="3 4" cx="187" cy="{y}" r="11"/>', text(140, (foot + y) / 2 + 18, name)]
+    out += [path("l", (178, 137), (90, 32), dashed=True), path("l", (177, 57), (92, 26), dashed=True)]
+    save(me, "tower", 206, out)
+
+
+def one_step_as_good_as_all():
+    me = "dev.fld.between.closed-steps.one-step-as-good-as-all"
+    out = []
+    left, right = [168, 112, 34], [34, 90, 168]
+    for x, ys, ns, side in ((74, left, ("M", "M′", "L"), -1), (182, right, ("M*", "M′*", "1"), 1)):
+        out += [path("l", (x - 14, min(ys) - 14), (x - 14, max(ys) + 14)), path("l", (x + 14, min(ys) - 14), (x + 14, max(ys) + 14))]
+        for y, n in zip(ys, ns):
+            out += [thick((x - 14, y), (x + 14, y)), text(x + side * 32, y + 5, n, "" if n == "1" else "i")]
+    out += [path("h", (92, a), (164, b), dashed=True) for a, b in zip(left, right)]
+    out += [text(74, 145, "n", "i"), text(182, 67, "≤ n", "i", size=12)]
+    save(me, "ladders", 204, out)
+
+
 if __name__ == "__main__":
     chosen = sys.argv[1:]
     for name, draw in list(globals().items()):
-        if callable(draw) and getattr(draw, "__module__", "") == "__main__" and name not in ("thick",) and (not chosen or name.replace("_", "-") in chosen):
+        if callable(draw) and getattr(draw, "__module__", "") == "__main__" and name not in ("thick", "lattice") and (not chosen or name.replace("_", "-") in chosen):
             draw()

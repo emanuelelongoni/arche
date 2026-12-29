@@ -57,7 +57,7 @@ $$M(f) = \frac1{2\pi}\int_0^{2\pi} f(t)\,dt .$$
 It is defined for all continuous functions, and it does not change if one turns. This is no privilege of the circle.
 
 :::atom top.haar.mean | The mean on a compact group
-On each compact group $G$ there is exactly one linear map $M$ from the continuous functions to the complex numbers with $M(1) = 1$, $M(f) \ge 0$ for $f \ge 0$, and $M(f_h) = M(f)$ for all $h \in G$. If $f \ge 0$ is not zero everywhere, then $M(f) > 0$.
+On each compact group $G$ (here: with a metric) there is exactly one linear map $M$ from the continuous functions to the complex numbers with $M(1) = 1$, $M(f) \ge 0$ for $f \ge 0$, and $M(f_h) = M(f)$ for all $h \in G$. If $f \ge 0$ is not zero everywhere, then $M(f) > 0$.
 :::
 
 Alfred Haar found it in 1933, in a more general form.
@@ -159,11 +159,13 @@ Fill the table for yourself, before you look: for a finite group, a compact grou
 | a [compact group](/atom/top.haar.mean) | continuous functions | a theorem | yes |
 | a [solvable infinite group](/atom/grp.amenable.solvable) | bounded functions | a choice | no |
 | a [continuous map of a compact space](/atom/ana.ergodic.invariant-mean) | continuous functions, along the path of a point | a limit along chosen times | sometimes |
+
+That an infinite solvable group has more than one mean we only state.
 :::
 
 In the last row there is a wonderful case. If there is only one mean, the averages along *every* path have the same limit. A point that goes around a circle in steps of an irrational part of the round visits each arc as often as its length demands.
 
-The first row has relatives, too. In the group algebra the sum of all elements plays the part of the average. For the rings that are called Hopf algebras there is an element of this kind, and [everything splits exactly if a certain number of it is not zero](/atom/ring.hopf.maschke). For a group algebra this number is the order of the group.
+The first row has relatives, too. In the group algebra the sum of all elements plays the part of the average. For Hopf algebras of finite dimension there is an element of this kind, it is unique up to a factor, and [everything splits exactly if a certain number of it is not zero](/atom/ring.hopf.maschke). For the group algebra of a finite group and the sum of all elements this number is the order of the group.
 
 ::drills which-mean
 
@@ -182,7 +184,7 @@ So $\ker \pi$ is kept, and $V = W \oplus \ker \pi$.
 :::
 
 :::recall guess
-This was your guess:
+For periodic sequences the averages settle down. For sequences that wait longer and longer they need not, and then a mean has to be chosen. The proof breaks where something is not bounded, as in the shears. This was your guess:
 :::
 
 ## What to take with you
@@ -191,7 +193,7 @@ This was your guess:
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A proof by averaging uses three things: the average is linear, the average of $1$ is $1$, and it does not notice the group. Positivity is needed, if something shall stay positive.
-- For compact groups there is exactly one such mean for continuous functions. For solvable groups there are means for bounded functions, but one has to choose.
+- For compact groups there is exactly one such mean for continuous functions. For infinite solvable groups there are means for bounded functions, but one has to choose.
 - Before you average, ask whether what you average stays bounded. The whole numbers have a mean, and the shears still do not split.
 - A free group on two letters has no mean at all.
 :::
@@ -203,7 +205,7 @@ Let $\mathcal A$ be the family of all subsets of $\mathbb Z$ that are finite or 
 
 (a) Show that the union of two sets of $\mathcal A$ is in $\mathcal A$, that $\mu(A \cup B) = \mu(A) + \mu(B)$ for disjoint $A, B \in \mathcal A$, and that $\mu(n + A) = \mu(A)$.
 
-(b) Why is this no mean on $\mathbb Z$? Could one extend it to all subsets by using only the values $0$ and $1$?
+(b) Why is this no mean on $\mathbb Z$? Could one extend it to a mean on $\mathbb Z$ that has only the values $0$ and $1$?
 +++ hint
 (a) Can two disjoint sets both have a finite complement?
 +++ hint
@@ -211,7 +213,7 @@ Let $\mathcal A$ be the family of all subsets of $\mathbb Z$ that are finite or 
 +++
 (a) If $A$ and $B$ are finite, so is $A \cup B$, and $0 = 0 + 0$. If one of them has a finite complement, so has $A \cup B$. If $A$ and $B$ are disjoint, $B$ lies in the complement of $A$. So not both have a finite complement, since then $\mathbb Z$ would be finite. So the equation is $1 = 1 + 0$. Moving a set by $n$ moves its complement, and finite sets stay finite.
 
-(b) It says nothing about most sets, for example the even numbers, and a mean must be defined for all subsets. If one extends it, the even numbers and the odd ones get the same value, as they are moved to each other, and the sum of both is $1$. So the value is $\frac12$, and $0$ and $1$ are not enough.
+(b) It says nothing about most sets, for example the even numbers, and a mean must be defined for all subsets. If a mean extends it, the even numbers and the odd ones get the same value, as they are moved to each other, and the sum of both is $1$. So the value is $\frac12$, and $0$ and $1$ are not enough.
 :::
 
 :::write bounded-powers proof | Matrices whose powers stay bounded

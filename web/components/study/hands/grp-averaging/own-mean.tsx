@@ -43,7 +43,7 @@ export default function OwnMean() {
         </Sheet>
         <div className="duo__say" aria-live="polite">
           <p className="big">The average is {dec(now, 3)}.</p>
-          <p>{["It comes near to 0, wherever the stretch begins.", "It swings between one third and two thirds, and does not settle down.", "It grows without end. And if the stretch begins one place later, the average grows by one."][k]}</p>
+          <p>{["It comes near to 0, wherever the stretch begins.", "For longer and longer stretches it goes back and forth, near to one third and near to two thirds, and does not settle down.", "It grows without end. And if the stretch begins one place later, the average grows by one."][k]}</p>
           <p>Each doubling of the length is one step of the same width to the right.</p>
         </div>
       </div>

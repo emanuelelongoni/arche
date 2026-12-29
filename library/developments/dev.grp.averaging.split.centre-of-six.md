@@ -85,7 +85,7 @@ Take any projection $\pi_0$ onto $W$. There is one, for a basis of $W$ can be co
 Let $G$ be a finite group and $F$ a field in which $|G|$ is not zero. Let $G$ act linearly on a space $V$ over $F$ of finite dimension, and let $W$ be a kept subspace. Then there is a kept subspace $U$ with $V = W \oplus U$.
 :::
 
-Heinrich Maschke proved this in 1898.
+Heinrich Maschke proved this in 1899 for complex matrices.
 
 :::pause
 Write down the average $\pi$ of all $\rho(g)\,\pi_0\,\rho(g)^{-1}$ and show that $\rho(h)\,\pi\,\rho(h)^{-1} = \pi$. In which places of the whole argument is the group finite? Where do you divide?
@@ -143,12 +143,12 @@ For real or complex numbers there is a second way. If the group kept lengths and
 But a group need not keep angles. Take $M(x, y) = (-y, \, x - y)$. Then $M^3$ is the identity, and $M$ carries $(1, 0)$ to $(0, 1)$ and this to $(-1, -1)$. These three vectors have not even the same length.
 
 :::pause
-Average the *length*: calculate the sum of $|v|^2$, $|Mv|^2$ and $|M^2v|^2$ for $v = (x, y)$. Why does $M$ keep this number?
+Average the square of the *length*: calculate the sum of $|v|^2$, $|Mv|^2$ and $|M^2v|^2$ for $v = (x, y)$. Why does $M$ keep this number?
 +++
 $M^2(x, y) = (y - x, -x)$. The sum is $(x^2 + y^2) + (y^2 + (x - y)^2) + ((x - y)^2 + x^2) = 4\,(x^2 - xy + y^2)$. If one puts $Mv$ in place of $v$, the three terms change their places, for $M^3v = v$.
 :::
 
-So $M$ turns [this ellipse][^ellipse] in itself. For the new scalar product it is a circle, and $M$ is a turn by $120^\circ$. The same can be done with any finite group.
+So $M$ turns [this ellipse][^ellipse] in itself. For the new scalar product it is a circle, and $M$ is a turn by $120^\circ$. The same can be done with any finite group of real matrices. Take a basis of vectors of length one at right angles to each other, for the new scalar product. In this basis the matrices of the group are orthogonal.
 
 [^ellipse]: ![ellipse]
   The ellipse $x^2 - xy + y^2 = 1$. The map $M$ carries the three marked points around.
@@ -178,7 +178,7 @@ Let $\pi_0$ be a linear map with $\pi_0(V) \subseteq W$ and $\pi_0(w) = w$ for $
 :::
 
 :::recall guess
-This was your guess:
+If one may divide by the number of elements of the group, there always is one: the centre of all the moved complements. Modulo $2$ a group with an even number of elements has no such centre in general. This was your guess:
 :::
 
 ## What to take with you

@@ -23,11 +23,11 @@ neighbours:
   same:
     items:
       - name: In the language of matrices
-        says: 'If the matrices $\rho(g)$ keep no common subspace of $\mathbb C^n$, only the numbers commute with all of them.'
+        says: 'If the matrices $\rho(g)$ keep no common subspace besides $0$ and $\mathbb C^n$, only the numbers commute with all of them.'
   stronger:
     items:
       - name: All matrices are combinations
-        says: 'If the complex matrices $\rho(g)$ keep no common subspace, each $n \times n$ matrix is a linear combination of them. This is Burnside''s theorem. For finite groups it is a claim below.'
+        says: 'If the complex $n \times n$ matrices $\rho(g)$ keep no common subspace besides $0$ and $\mathbb C^n$, each $n \times n$ matrix is a linear combination of them. This is Burnside''s theorem. For finite groups it is a claim below.'
   weaker:
     items:
       - atom: grp.extensions.schur-nonzero-intertwiner-is-isomorphism
@@ -41,7 +41,7 @@ neighbours:
         says: 'Over the complex numbers the irreducible representations of a finite abelian group have dimension one.'
       - name: Quantum mechanics
         how: symmetry and energy
-        says: 'The operator of the energy commutes with the symmetries of an atom. So all states of one irreducible representation have the same energy.'
+        says: 'The operator of the energy commutes with the symmetries of an atom. So the states of one energy form a kept subspace. If it contains one state other than zero of an irreducible subspace, it contains all of them.'
   confused:
     items:
       - atom: grp.extensions.false-schur-scalar-over-any-field
@@ -78,7 +78,7 @@ $TM = MT$ says that $T$ keeps the axes, so it is diagonal, with entries $a$ and 
 
 *So $T$ is a number.* The heat flows straight along the difference, equally strong in every direction, also along the diagonal. The square has only four mirrors, and yet the plate conducts as if it were a round disc. One has to measure one number.
 
-Schur's lemma says that this is no accident of the square. It happens whenever the symmetries keep no line, no plane and so on.
+Schur's lemma says that this is no accident of the square. *Over the complex numbers* it happens whenever the symmetries keep no line, no plane and so on. Over the real numbers one has to be careful: the turns by $90^\circ$ alone keep no line, and they leave two free numbers.
 
 ::drills symmetric-laws
 

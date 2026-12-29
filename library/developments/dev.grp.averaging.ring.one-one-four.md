@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: [dev.grp.averaging.split.centre-of-six, dev.grp.averaging.commute.two-numbers, dev.grp.actions.class-equation.conjugating-itself, dev.ring.splitting.idempotent.one-element]
 ---
 
-Take the six permutations of three things. Now allow sums, such as $2g - 3h$, with complex numbers in front. Two such sums are multiplied by multiplying out, and $gh$ is the product in the group. This gives a ring. It has the dimension six, and it is not easy to calculate in: $gh$ and $hg$ are different, and a product may be zero without a reason that one can see.
+Take the six permutations of three things. Now allow sums, such as $2g - 3h$, with complex numbers in front. Two such sums are multiplied by multiplying out, and $gh$ is the product in the group. This gives a ring. It has the dimension six, and it is not easy to calculate in: $gh$ and $hg$ may be different, and a product may be zero without a reason that one can see.
 
 There are other rings of dimension six. Take a number, another number, and a matrix with two rows and two columns. Add and multiply each of the three by itself. The dimension is $1 + 1 + 4 = 6$.
 
@@ -148,7 +148,7 @@ So $m_i = d_i$. Each $V_i$ occurs, and each irreducible subspace is isomorphic t
 :::
 
 :::recall guess
-This was your guess:
+One can find the coefficients again, because a sum that acts as zero on all pieces is zero. For eight elements the squares of the sizes have the sum $8$: eight blocks of size $1$, or four of size $1$ and one of size $2$. This was your guess:
 :::
 
 ## What to take with you
@@ -202,5 +202,5 @@ $$e_\chi = \frac1{|G|}\sum_{g \in G} \chi(g)^{-1}\,g \ \in \mathbb C[G] .$$
 
 (b) Let $x$ and $y$ be not zero. Let $at^m$ be the term of $x$ with the largest exponent, and $bt^k$ that of $y$, with $a, b \ne 0$. Then $xy$ has the term $ab\,t^{m+k}$, and all other products of terms have smaller exponents. As $ab \ne 0$, $xy \ne 0$.
 
-*For infinite groups without elements of finite order it is an old question of Kaplansky whether this is always so.*
+*For infinite groups without elements of finite order other than $1$ it is an old question of Kaplansky whether this is always so.*
 :::

@@ -61,7 +61,7 @@ So between two pieces there is nothing in between. A map that commutes with the 
 Now let $V = V'$. Numbers commute with everything, so each $\lambda\,\mathrm{id}$ is allowed. Is there more?
 
 :::pause
-Let $T$ commute with the group on a piece $V$ over the complex numbers, of finite dimension. $T$ has [an eigenvalue](/read/dev.lin.invariant.lines.ten-times) $\lambda$. Which map would you look at now?
+Let $T$ commute with the group on a piece $V$ over the complex numbers, of finite dimension. $T$ has [an eigenvalue](/atom/grp.linear.eigenvalue-over-algebraically-closed-field) $\lambda$. Which map would you look at now?
 +++
 $T - \lambda\,\mathrm{id}$. It commutes with the group, too. It has a kernel, so it is not one-to-one. So it is zero, and $T = \lambda\,\mathrm{id}$.
 :::
@@ -88,7 +88,7 @@ A list $x \ne 0$ with the sum zero is not constant, for $nc = 0$ gives $c = 0$. 
 
 So there are two pieces, $L$ and $S$. For $n \ge 3$ they have different dimensions. For $n = 2$ both are lines, but the exchange is $1$ on one of them and $-1$ on the other. So there are no maps between them, and on each of them there are only numbers. *These are the two free numbers, for a hundred towns as well.*
 
-If a kind of piece occurs more than once, there is more freedom. Let $V$ consist of pieces of $r$ different kinds, the $i$-th kind $m_i$ times. Then a map that commutes with the group is given by a matrix of $m_i^2$ numbers for each kind. So the number of free numbers is
+If a kind of piece occurs more than once, there is more freedom. Let $V$ be a complex space of finite dimension that consists of pieces of $r$ different kinds, the $i$-th kind $m_i$ times. Then a map that commutes with the group is given by a matrix of $m_i^2$ numbers for each kind. So the number of free numbers is
 
 $$m_1^2 + \dots + m_r^2 .$$
 
@@ -121,7 +121,7 @@ What if the group itself is abelian? Then each $\rho(g)$ commutes with all other
 :::pause
 Finish the thought. What does a piece look like?
 +++
-On a piece over the complex numbers each $\rho(g)$ is a number. Then *every* line in it is kept. So the piece is a line.
+On a piece of finite dimension over the complex numbers each $\rho(g)$ is a number. Then *every* line in it is kept. So the piece is a line.
 :::
 
 :::atom grp.extensions.irreducibles-of-abelian-groups | Abelian groups have only lines
@@ -134,7 +134,7 @@ Let $A_1, \dots, A_k$ be complex $n \times n$ matrices that commute, and let som
 The products of the $A_i$ form a finite abelian group. By [the page before](/read/dev.grp.averaging.split.centre-of-six) the space is a sum of pieces, for over $\mathbb C$ one may divide by any order. Each piece is a line. A vector on each line gives the basis.
 :::
 
-For the towns on a circle this basis can be written down. Let $\omega = e^{2\pi i/n}$. The list $v_m = (1, \omega^m, \omega^{2m}, \dots)$ is multiplied by $\omega^m$, if everybody takes the number of the next town. So it is an eigenvector of *every* rule that respects the turns, with $m = 0, \dots, n - 1$. [These lists][^waves] are waves around the circle. Whoever sharpens a picture or cleans a sound from noise uses this basis.
+For the towns on a circle this basis can be written down. Let $\omega = e^{2\pi i/n}$. The list $v_m = (1, \omega^m, \omega^{2m}, \dots)$ is multiplied by $\omega^m$, if everybody takes the number of the next town. The $n$ numbers $\omega^m$, for $m = 0, \dots, n - 1$, are different. So the lists that are multiplied by $\omega^m$ form only a line, and each rule that commutes with the turns keeps this line. So each $v_m$ is an eigenvector of *every* rule that respects the turns. [These lists][^waves] are waves around the circle. Whoever sharpens a picture or cleans a sound from noise uses this basis.
 
 [^waves]: ![waves]
   The real parts of $v_1$, $v_2$ and $v_3$ for twelve towns on a circle.
@@ -151,7 +151,7 @@ By $2 + i^m + i^{-m}$, so by $4, 2, 0, 2$. The list $v_2 = (1, -1, 1, -1)$ is wi
 
 Two of the four numbers were equal. The same happens in chemistry. A molecule vibrates, and its frequencies are found from a matrix. If the molecule has a symmetry, this matrix commutes with the group.
 
-Each eigenspace of such a matrix $T$ is kept by the group, for it is the kernel of $T - \lambda\,\mathrm{id}$. So it is a sum of pieces. *If a piece of dimension two occurs, two frequencies are equal*, and no change of the masses or springs that respects the symmetry can separate them. If one sees two frequencies move apart, the symmetry is broken.
+Each eigenspace of such a matrix $T$ is kept by the group, for it is the kernel of $T - \lambda\,\mathrm{id}$. So it is a sum of pieces. *If a piece of dimension two occurs, two frequencies are equal*, and no change of the masses or springs that respects the symmetry can separate them. If one sees *these* two frequencies move apart, the symmetry is broken.
 
 :::write whole-proof proof | Schur's lemma, from memory
 Let a group act irreducibly on complex spaces $V$ and $V'$ of finite dimension. Show without looking back: a linear map $T : V \to V'$ that commutes with the group is zero or an isomorphism, and for $V = V'$ (with the same action) it is a number times the identity.
@@ -166,7 +166,7 @@ For the second part make a map that commutes with the group and has a kernel.
 :::
 
 :::recall guess
-This was your guess about the towns:
+There are two free numbers for three towns and for a hundred, one for each piece. If only the turns of a circle are allowed, there are as many as towns. This was your guess about the towns:
 :::
 
 ## What to take with you
@@ -175,8 +175,8 @@ This was your guess about the towns:
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The kernel and the image of a map that commutes with a group are kept. So between pieces it is zero or perfect.
-- If there is an eigenvalue $\lambda$, look at $T - \lambda$. It commutes with the group, too, and it has a kernel. So a piece allows only numbers.
-- A rule with much symmetry has as many free numbers as the group has orbits on pairs. This is also the sum of the squares $m_i^2$.
+- If there is an eigenvalue $\lambda$, look at $T - \lambda$. It commutes with the group, too, and it has a kernel. So over the complex numbers a piece of finite dimension allows only numbers.
+- A rule with much symmetry has as many free numbers as the group has orbits on pairs. Over the complex numbers this is also the sum of the squares $m_i^2$.
 - Over the complex numbers a finite abelian group has only pieces of dimension one. So operators of finite order that commute have a common basis of eigenvectors.
 :::
 

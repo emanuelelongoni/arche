@@ -29,7 +29,7 @@ neighbours:
     items:
       - atom: comb.algebraic.lines
         name: At least as many lines as points
-        says: 'If the points do not all lie on one line, this is true in every plane. It is even true for clubs, if any two people are in exactly one common club and no club has everybody.'
+        says: 'If the points do not all lie on one line, this is true in every plane. It is even true for clubs with at least two people in all, if any two of them are in exactly one common club and no club has everybody.'
   elsewhere:
     items:
       - name: Circles through exactly three points

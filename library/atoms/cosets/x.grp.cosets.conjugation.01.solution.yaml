@@ -21,20 +21,25 @@ source:
 solves: x.grp.cosets.conjugation.01
 techniques:
 - atom: tech.conjugate-by-relabelling
-  citation: '[[tech.conjugate-by-relabelling]], in (a) and (b). Parts (c) to (e) multiply out with the
-    relations of each group.'
+  citation: '[[tech.conjugate-by-relabelling]], in (a) and (b). Parts (c) to (e) multiply out with the relations
+    of each group.'
 references:
 - grp.cosets.eg-similar-matrices
 - grp.permutations.conjugacy-is-cycle-type
 - tech.conjugate-by-relabelling
 annotations:
   technique_note:
-  - '[[tech.conjugate-by-relabelling]], in (a) and (b). Parts (c) to (e) multiply out with the relations
-    of each group.'
+  - '[[tech.conjugate-by-relabelling]], in (a) and (b). Parts (c) to (e) multiply out with the relations of each
+    group.'
   related_uses:
-  - Relabelling is the method of [[grp.permutations.conjugacy-is-cycle-type]] and of the pair of this
-    lesson. The matrix in (e) reappears in [[grp.cosets.eg-similar-matrices]] and Exercise 17.
+  - Relabelling is the method of [[grp.permutations.conjugacy-is-cycle-type]] and of the pair of this lesson. The
+    matrix in (e) reappears in [[grp.cosets.eg-similar-matrices]] and Exercise 17.
 requires:
 - atom: grp.permutations.conjugation-relabels
   capability: apply
   reason: Conjugating a permutation applies the conjugator to the entries of its cycles.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B35.lean
+  declaration: Arche.Lessons.Sol.L1.B35.conjugation01
+  scope: All five computations, with the points 1 to 4 written as 0 to 3 in Fin 4 and Q_8 as the quaternion group
+    of Mathlib.

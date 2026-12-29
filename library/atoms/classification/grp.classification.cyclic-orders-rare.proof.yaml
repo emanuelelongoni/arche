@@ -3,8 +3,8 @@ kind: proof
 cluster: classification
 status: draft
 title: A small prime factor is a danger
-gist: Almost every number has some small prime factor p, and almost every number has a prime factor that leaves the remainder
-  one on division by p.
+gist: Almost every number has some small prime factor p, and almost every number has a prime factor that leaves
+  the remainder one on division by p.
 body: |-
   *The idea*
 
@@ -66,7 +66,12 @@ steps:
   - s2
 techniques:
 - atom: tech.split-into-few-and-small
-  citation: The numbers without a prime factor in $T$ are a small share, and the finitely many primes of $T$ are treated
-    one by one.
+  citation: The numbers without a prime factor in $T$ are a small share, and the finitely many primes of $T$ are
+    treated one by one.
   distance: 2
   span: whole
+lean:
+  path: lean/Arche/Lessons/Astra/ClassificationChanceAndNets1/Rare.lean
+  declaration: Arche.Lessons.Astra.ClassificationChanceAndNets1.Rare.certificate
+  scope: The share of all positive integer orders at most a real cutoff for which every group is cyclic tends to
+    zero, via the prime-modulus totient bound and finite avoidance.

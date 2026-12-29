@@ -16,3 +16,10 @@ source:
   last: 188
 references:
 - grp.nilpotent.eg-three-in-c6-is-not-a-non-generator
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: It defines the subgroup by maximal subgroups.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: A non-generator can be left out of every generating set.

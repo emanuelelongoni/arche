@@ -20,3 +20,10 @@ relations:
   reason: The conditions of the internal direct product theorem (two normal subgroups that meet only in
     the identity and together give the whole group) are exactly the properties of G x 1 and 1 x H proved
     here.
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The two subgroups lie in the direct product of two groups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The last part is about the quotients by the two factors.

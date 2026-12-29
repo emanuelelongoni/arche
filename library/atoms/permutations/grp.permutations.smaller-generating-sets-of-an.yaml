@@ -16,3 +16,13 @@ source:
   last: 177
 references:
 - grp.permutations.false-double-transpositions-generate-a4
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: It defines the group that is generated.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The generators are given as cycles and products of transpositions.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The theorem is about generating a group.

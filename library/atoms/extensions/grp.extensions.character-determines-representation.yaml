@@ -27,3 +27,13 @@ relations:
   target: grp.extensions.complete-reducibility
   reason: The multiplicities are read off a decomposition into irreducible invariant subspaces, which
     complete reducibility supplies; orthogonality then shows that they do not depend on the decomposition.
+requires:
+- atom: grp.extensions.complete-reducibility
+  capability: state
+  reason: It splits a representation into irreducible parts.
+- atom: grp.extensions.character
+  capability: read
+  reason: The multiplicities are computed from characters.
+- atom: grp.extensions.character-orthogonality
+  capability: state
+  reason: It gives the inner products of the irreducible characters.

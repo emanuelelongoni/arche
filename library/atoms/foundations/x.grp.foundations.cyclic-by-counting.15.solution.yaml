@@ -15,8 +15,8 @@ source:
 solves: x.grp.foundations.cyclic-by-counting.15
 techniques:
 - atom: tech.polynomial-root-bound
-  citation: '[[tech.polynomial-root-bound]], by its failure: the bound needs the identity $f(x) - f(c)
-    = (x - c)\,q(x)$, which uses commutativity.'
+  citation: '[[tech.polynomial-root-bound]], by its failure: the bound needs the identity $f(x) - f(c) = (x - c)\,q(x)$,
+    which uses commutativity.'
 references:
 - grp.abelian.false-finite-subgroup-of-division-ring-cyclic
 - grp.foundations.false-finite-subgroup-of-division-ring
@@ -24,8 +24,14 @@ references:
 - tech.polynomial-root-bound
 annotations:
   technique_note:
-  - '[[tech.polynomial-root-bound]], by its failure: the bound needs the identity $f(x) - f(c) = (x -
-    c)\,q(x)$, which uses commutativity.'
+  - '[[tech.polynomial-root-bound]], by its failure: the bound needs the identity $f(x) - f(c) = (x - c)\,q(x)$,
+    which uses commutativity.'
   related_uses:
   - '[[grp.foundations.false-finite-subgroup-of-division-ring]]; [[grp.abelian.false-finite-subgroup-of-division-ring-cyclic]];
     [[grp.zoo.q8]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B13.lean
+  declaration: Arche.Lessons.Sol.L1.B13.sol15
+  scope: 'In the real quaternions: step (1), step (2) false at x=j, steps (3) and (4) valid, step (2) holds exactly
+    when the j and k parts vanish, for such x the only roots are i and -i, and every other square root of -1 does
+    not commute with i.'

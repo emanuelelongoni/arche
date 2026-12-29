@@ -35,3 +35,10 @@ relations:
   reason: A group with a cyclic normal subgroup A and cyclic quotient of order p is an extension with
     cyclic quotient; the data (r, s) with s fixed by the action, taken up to the change s -> s + c sigma,
     is the description of such extensions given there.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The cyclic subgroup has index equal to the prime.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The subgroup is cyclic.

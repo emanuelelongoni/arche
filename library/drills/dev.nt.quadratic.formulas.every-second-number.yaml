@@ -41,8 +41,7 @@ piles:
   title: Inside or outside?
   show: 1
   place: after the proof that the index is two
-  note: '*A rule like that of signs.* Give each number $n$ the sign $(a, n)$. The sign of a product is the product of the
-    signs. Do not forget that $-a$ has a sign too.'
+  note: '*A rule like that of signs.* Fix a number $a$ other than $0$, and give each number $n$ other than $0$ the sign $(a, n)$. The sign of a product is the product of the signs. Do not forget that $-a$ has a sign too.'
   items:
   - id: dev.nt.quadratic.formulas.every-second-number/products-of-two
     marks: {purpose: use-the-subgroup, capability: apply, about: [nt.quadratic.formulas], needs: [], world: equations of
@@ -62,7 +61,7 @@ piles:
     - 0
     - 2
     - 3
-    explanation: 'This is the Hilbert symbol, and it respects products: $(a, nm) = (a, n)(a, m)$. So $(a, bc) = (-1)(-1)
+    explanation: 'This is the Hilbert symbol, and it respects products: $(a, nm) = (a, n)(a, m)$ for $n$ and $m$ other than $0$. So $(a, bc) = (-1)(-1)
       = 1$ and $(a, bcd) = 1$, but $(a, bd) = -1$. Since $\frac bc$ is $bc$ divided by the square $c^2$, we have $(a, \frac
       bc) = 1$. And $(a, -a) = 1$, because $x = y = 1$ and $z = 0$ is a solution. So $(a, -ab) = (a, b) = -1$.'
     lean:
@@ -112,7 +111,7 @@ piles:
     form: choice
     many: true
     question: In $\mathbb{Q}_2$ let $(a, b)$ be $1$ if $z^2 = ax^2 + by^2$ has a solution other than zero, and $-1$ if not.
-      Among the numbers $-1$, $2$ and $5$ only $(-1, -1)$ and $(2, 5)$ are $-1$. An odd number that leaves the remainder
+      Among the numbers $-1$, $2$ and $5$ only $(-1, -1)$ and $(2, 5)$ are $-1$, up to exchanging the two entries. An odd number that leaves the remainder
       $1$ modulo $8$ is a square in $\mathbb{Q}_2$. Which of these symbols are $-1$?
     options:
     - $(3, 3)$

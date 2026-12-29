@@ -15,8 +15,8 @@ source:
 solves: x.grp.cosets.cosets.09
 techniques:
 - atom: tech.check-well-definedness
-  citation: '[[tech.check-well-definedness]]: the solution tests the rule on two representatives of one
-    coset, $(1\,3)$ and $(1\,2\,3)$, and finds two different outputs.'
+  citation: '[[tech.check-well-definedness]]: the solution tests the rule on two representatives of one coset, $(1\,3)$
+    and $(1\,2\,3)$, and finds two different outputs.'
 references:
 - grp.cosets.coset-equality
 - grp.cosets.false-gh-to-hg-well-defined
@@ -26,11 +26,11 @@ references:
 - tech.check-well-definedness
 annotations:
   technique_note:
-  - '[[tech.check-well-definedness]]: the solution tests the rule on two representatives of one coset,
-    $(1\,3)$ and $(1\,2\,3)$, and finds two different outputs.'
+  - '[[tech.check-well-definedness]]: the solution tests the rule on two representatives of one coset, $(1\,3)$
+    and $(1\,2\,3)$, and finds two different outputs.'
   related_uses:
-  - '[[grp.cosets.false-gh-to-hg-well-defined]] records the same failure; the corrected rule $aH \mapsto
-    H a^{-1}$ is [[grp.cosets.left-right-bijection]]. The same order-reversal is behind [[grp.foundations.false-inverse-of-product-keeps-the-order]].'
+  - '[[grp.cosets.false-gh-to-hg-well-defined]] records the same failure; the corrected rule $aH \mapsto H a^{-1}$
+    is [[grp.cosets.left-right-bijection]]. The same order-reversal is behind [[grp.foundations.false-inverse-of-product-keeps-the-order]].'
 requires:
 - atom: grp.foundations.inverse-of-product
   capability: apply
@@ -44,3 +44,8 @@ requires:
 - atom: grp.permutations.cycle
   capability: read
   reason: The witness against the conclusion is in S_3.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B37.lean
+  declaration: Arche.Lessons.Sol.L1.B37.cosets09
+  scope: For every group, the reversed-order inverse and the sound steps, the criterion for left cosets, the abelian
+    case, and the S3 witness with both right cosets and both products computed.

@@ -26,3 +26,16 @@ references:
 - grp.series.subnormal-subgroup
 - grp.solvable.false-solvable-has-composition-series
 - grp.solvable.solvable-equivalent-definitions
+requires:
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The first form of the condition says that this series ends.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The second form uses a series in which each term is normal in the one before.
+- atom: grp.solvable.solvable-equivalent-definitions
+  capability: state
+  reason: It shows that the forms of the condition agree.
+- atom: grp.series.composition-series
+  capability: read
+  reason: For finite groups the third form uses a composition series.

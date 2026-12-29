@@ -3,8 +3,8 @@ kind: witness
 cluster: prob-entropy
 status: draft
 title: Sets of one size and all large sets
-gist: Two sets with a little more than thirty-eight per cent of all elements almost always have a union with more than
-  sixty-one per cent.
+gist: Two sets with a little more than thirty-eight per cent of all elements almost always have a union with more
+  than sixty-one per cent.
 body: |-
   Let $\varphi=\frac{\sqrt5-1}2$ and $\psi=1-\varphi=0.3819\ldots$ Then $\varphi^2=\psi$. For a large number $n$ let $a$ be the least integer with $a\ge\psi n+n^{2/3}$ and $b$ the least integer with $b\ge(1-\psi)n$. Let $\mathcal F_1$ consist of all subsets of $\{1,\ldots,n\}$ with $a$ elements, $\mathcal F_2$ of all subsets with at least $b$ elements, and $\mathcal F=\mathcal F_1\cup\mathcal F_2$. For large $n$ we have $a\le\frac25n$, and so $a<b$.
 
@@ -54,3 +54,10 @@ parts:
   title: No element lies in half of the members
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Astra/ProbEntropyChanceAndNets1/NearlyClosed.lean
+  declaration: Arche.Lessons.Astra.ProbEntropyChanceAndNets1.NearlyClosed.example_claims
+  scope: The explicit family of size-a sets and sets of size at least b, with the original rounded golden-ratio
+    thresholds. For every positive tolerance and all sufficiently large n, a nonempty member, the lower bound on
+    ordered union pairs, and equal element shares within tolerance of psi and strictly below one half. Uses the
+    finite variance bound and the original size-layer comparison.

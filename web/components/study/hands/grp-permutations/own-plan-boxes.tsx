@@ -62,7 +62,7 @@ function Verdict({ plan }: { plan: Plan }) {
           The arrangement {spared.join(", ")} makes a difference: every turn is short, but if the boxes are closed again, {miss(losers(plan, spared))}.
         </p>
       ) : (
-        <p>So no plan is better than this one. Only six of all 1728 plans are as good.</p>
+        <p>So no plan is better than this one. Only six of the 1728 plans of this form are as good.</p>
       )}
     </>
   );

@@ -12,7 +12,7 @@ piles:
     form: numbers
     question: The boxes $1, 2, 3, 4$ contain the numbers $3, 1, 4, 2$, in this order. Boxes that have been opened stay open.
       It is always the turn of the person with the smallest number that is not visible yet, and they open boxes until they
-      see their own number. Each begins with the box that has their own number and goes on to the next box on the right. After
+      see their own number. Each begins with the box labelled with their own number and goes on to the next box on the right. After
       box $4$ comes box $1$. Boxes that are open already are passed over. In which order do the numbers become visible?
     rows:
     - first
@@ -40,8 +40,8 @@ piles:
       open for those who come later. Do they then also succeed with this plan and this arrangement if every box is closed
       again?
     answer: false
-    explanation: Let everybody open box $1$ and then box $2$, passing over boxes that are open, and let the boxes contain $1,
-      2, 3$. If they stay open, person $1$ opens the first, person $2$ the second and person $3$ the third. If they are closed
+    explanation: Let everybody open box $1$ and then box $2$. Boxes that are open are passed over, and whoever has come to the end of
+      the plan goes on, as in the reading, with the closed box that has the smallest number. Let the boxes contain $1, 2, 3$. If they stay open, person $1$ opens the first, person $2$ the second and person $3$ the third. If they are closed
       again, person $3$ finds only $1$ and $2$.
     lean:
       status: certified
@@ -84,7 +84,7 @@ piles:
     marks: {purpose: boxes-from-the-row, capability: apply, about: [grp.permutations.best-plan], needs: [], world: boxes, load: 2}
     form: numbers
     question: Four people look for their numbers in the boxes $1, 2, 3, 4$, and opened boxes stay open. It is always the turn
-      of the person with the smallest number that is not visible yet. They begin with the box that has their own number, always
+      of the person with the smallest number that is not visible yet. They begin with the box labelled with their own number, always
       go on to the box whose number they have just found, and stop when they find their own. The numbers became visible in
       the order $3, 1, 4, 2$. What lies in the boxes?
     rows:
@@ -108,8 +108,8 @@ piles:
   title: Where the argument would break
   show: 2
   place: before "How good the best plan is"
-  note: '*Change one rule.* All plans were equally good because of two facts: the row determines the boxes, and the row determines
-    the turns. For each new rule ask about both of them, one after the other.'
+  note: '*Change one rule.* All plans were equally good because of two facts: the row and the plan together determine
+    the boxes, and the row alone determines the turns. For each new rule ask about both of them, one after the other.'
   items:
   - id: dev.grp.permutations.best-plan.open-boxes/with-help
     marks: {purpose: which-rule-is-used, capability: explain, about: [grp.permutations.false-open-boxes], needs: [], world: boxes,

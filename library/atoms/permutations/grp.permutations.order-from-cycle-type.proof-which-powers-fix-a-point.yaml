@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* A permutation is the identity when it fixes every point. A point in a cycle of length $k$ comes back to itself under $\sigma^m$ exactly when $k$ divides $m$.
 
-  Let $y$ be any point, and let $c = (a_0\,a_1\,\dots\,a_{k-1})$ be the cycle of $\sigma$ containing it, with $y = a_0$ (for a fixed point, $k = 1$ and $c$ is the point alone). On the set $\lbrace a_0, \dots, a_{k-1} \rbrace$ the permutation $\sigma$ agrees with $c$: $\sigma(a_i) = a_{i+1}$. So $\sigma$ maps this set to itself, and by the induction of part 1 of [[grp.permutations.power-of-a-cycle]], run with $\sigma$ in place of $c$, $\sigma^m(a_0) = a_m$ for every integer $m$, indices modulo $k$. Hence $\sigma^m(y) = y$ exactly when $k$ divides $m$.
+  Let $y$ be any point, and let $c = (a_0\,a_1\,\dots\,a_{k-1})$ be the cycle of $\sigma$ containing it, with $y = a_0$ (for a fixed point, $k = 1$ and $c$ is the point alone). On the set $\lbrace a_0, \dots, a_{k-1} \rbrace$ the permutation $\sigma$ agrees with $c$: $\sigma(a_i) = a_{i+1}$. So $\sigma$ maps this set to itself, and applying this rule $m$ times for $m \ge 0$, and the rule $\sigma^{-1}(a_{i+1}) = a_i$ as often as needed for $m < 0$, gives $\sigma^m(a_0) = a_m$ for every integer $m$, indices modulo $k$. (For a cycle of length at least $2$ this is part 1 of [[grp.permutations.power-of-a-cycle]].) Hence $\sigma^m(y) = y$ exactly when $k$ divides $m$.
 
   Now $\sigma^m = e$ exactly when $\sigma^m$ fixes every point, that is, exactly when $m$ is divisible by the length of the cycle through every point, which is to say by every $k_i$. The least positive such $m$ is $\operatorname{lcm}(k_1, \dots, k_r)$, and that is $|\sigma|$ by [[grp.foundations.order-of-element]]. $\blacksquare$
 source:

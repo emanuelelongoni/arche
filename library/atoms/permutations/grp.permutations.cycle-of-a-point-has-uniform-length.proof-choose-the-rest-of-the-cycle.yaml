@@ -73,11 +73,11 @@ steps:
 - id: walk
   inputs:
   - the least m at least 1 with the m-th power fixing a is the size of the orbit of a, and the points met before are distinct
-  output: a permutation whose cycle through a has length k determines the list of the k - 1 points met from a before the return, and it sends each point of the walk to the next and the last back to a
+  output: a permutation whose cycle through a has length k determines the list of the k - 1 points met from a before the return, and on the list that begins with a and goes on with these points it sends each entry to the next and the last to a; for k = 1 it fixes a
 - id: completions
   inputs:
   - a set of n - k points has (n-k)! permutations
-  output: 'core step: for a given list of k - 1 distinct points other than a, the permutations with that walk are those sending each point to the next and the last back to a, and there are exactly (n-k)! of them'
+  output: 'core step: for a given list of k - 1 distinct points other than a, the permutations with that walk are those which, on the list with a put in front, send each entry to the next and the last to a, and there are exactly (n-k)! of them'
   after:
   - walk
 - id: count-walks

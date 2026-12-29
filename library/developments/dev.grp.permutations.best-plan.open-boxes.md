@@ -11,17 +11,17 @@ assumes: []
 
 The names of a hundred people lie in a hundred closed boxes, one in each, placed at random. One after another the people go in. Each may open fifty boxes, one at a time, and must leave the room as they found it, without a word to the others. They win if *every one* of them finds their own name.
 
-If they open boxes at random, they have practically no chance. But they may agree on a plan before the game, and [there is one][^loops] with which they win in more than three games out of ten. Give everybody a number, open the box with your own number, then the box whose number you have found in it, and go on like this.
+If each of them opens fifty boxes at random, independently of the others, they have practically no chance. But they may agree on a plan before the game, and [there is one][^loops] with which they win in more than three games out of ten. Give everybody a number, open the box with your own number, then the box whose number you have found in it, and go on like this.
 
 [^loops]: ![loop]
   Each box leads to the box whose number lies in it. So the boxes fall into loops, the cycles of a permutation. All find their numbers exactly when no loop is longer than fifty. The chance of this is $0.3118\ldots$ See [How many cycles has a permutation on average?](/read/dev.grp.permutations.average-number-of-cycles.hundred-boxes)
 
 The plan is clever. Is it the best there is? A plan may be much more complicated. What somebody opens next may depend on who they are and on everything they have found so far.
 
-One could try all of them. Take four people and four boxes, and let each open two. A person can choose the first box in four ways. If it holds the name of one of the three others, there are three boxes left to choose from, and the choice may be different for each of the three names. This makes $4 \cdot 3 \cdot 3 \cdot 3 = 108$ plans for one person, and $108^4 = 136\,048\,896$ for the team. With a hundred people nobody will ever go through the list.
+One could try all of them. Take four people and four boxes, and let each open two. A person can choose the first box in four ways. If it holds their own name, they are done. If it holds the name of one of the three others, there are three boxes left to choose from, and the choice may be different for each of the three names. This makes $4 \cdot 3 \cdot 3 \cdot 3 = 108$ plans for one person, and $108^4 = 136\,048\,896$ for the team. We have left out the plans that give up after one box or look into the same box twice, since these cannot win more often. With a hundred people nobody will ever go through the list.
 
 :::write guess line
-Could another plan win more often than three games out of ten? What is the most that you would believe? Guess in one line, and say why.
+Could another plan win more often than the loops? What is the most that you would believe? Guess in one line, and say why.
 :::
 
 ## One person alone
@@ -29,11 +29,11 @@ Could another plan win more often than three games out of ten? What is the most 
 :::pause
 Look at one person only. Can a clever plan give this person a better chance than one half?
 +++
-No. Whatever has been found so far, their own name is equally likely to lie in each of the boxes that they have not opened. So they miss it in the first box with the chance $\tfrac{99}{100}$, then in the second with the chance $\tfrac{98}{99}$, and so on. They miss it in all fifty with the chance
+No. As long as their own name has not appeared, it is equally likely to lie in each of the boxes that they have not opened. They do best if after each miss they go on to a new box, until they have opened fifty. Then they miss it in the first box with the chance $\tfrac{99}{100}$. If they do, they miss it in the second with the chance $\tfrac{98}{99}$, and so on. They miss it in all fifty with the chance
 $$\frac{99}{100}\cdot\frac{98}{99}\cdots\frac{50}{51} = \frac{50}{100} .$$
 :::
 
-So the team cannot win more often than in half of the games, for the first person alone fails in the other half. Between $0.3118$ and $0.5$ there is a lot of room, and looking at single persons will not make it smaller. With *every* plan each of them has the chance one half, as long as they go on opening boxes until they find their name or have opened fifty. What a plan can change is only which people fail in the same games.
+So the team cannot win more often than in half of the games, for with every plan the first person alone fails in at least the other half. Between $0.3118$ and $0.5$ there is a lot of room, and looking at single persons will not make it smaller. With *every* plan each of them has the chance one half, as long as they go on to a new box until they find their name or have opened fifty. What a plan can change is only which people fail in the same games.
 
 ## An easier game
 
@@ -44,7 +44,7 @@ What makes the game hard is that nobody learns what the others have found. So le
 :::pause
 Four people, two boxes each, and opened boxes stay open. How should they play? How often do they win?
 +++
-The first person opens box $1$ and box $2$, the second one even if their name was in the first. With the chance $\tfrac12$ they have found their name. Then two boxes are closed. The next person who does not see their name yet opens these two, and all four names are visible. So they win with [the chance $\tfrac12$][^helper], and they cannot do better, since the first person alone fails in half of the games.
+The first person opens box $1$ and box $2$, the second one even if their name was in the first. With the chance $\tfrac12$ they have found their name. Then two boxes are closed. The next person who does not see their name yet opens these two, and all four names are visible. So they win with [the chance $\tfrac12$][^helper], and they cannot do better, since with every plan the first person alone fails in at least half of the games.
 :::
 
 [^helper]: ![helper]
@@ -56,7 +56,7 @@ Still, the attempt was useful. It shows where the extra chance comes from: a per
 
 This is the *open game*. The boxes stay open. It is always the turn of the person with the smallest number among those who do not see their own name. They open boxes until they see it, and then they must stop. The next turn begins, and so it goes on until all boxes are open. If a turn needs more than fifty boxes, the game goes on all the same, but the team has lost. Everybody keeps to the plan of the old game. If the plan names a box that is open already, they only look into it, and this does not count. If the plan has come to its end, they go on in some way that has been agreed on before, and open, say, the closed box with the smallest number.
 
-Has the team lost anything by our prohibition, compared with the old game? Take a plan and an arrangement with which they win the old game. What the plan tells a person depends only on the names that this person has found in the boxes of the plan, and there the same names lie in both games. So everybody goes the same way as before. Their name lies within the first fifty boxes of this way. So nobody has to open more than fifty.
+Has the team lost anything by our prohibition, compared with the old game? Take a plan and an arrangement with which they win the old game. What the plan tells a person depends only on the names that this person has found in the boxes of the plan, and there the same names lie in both games. Whoever sees their own name before they begin has nothing to do. Everybody else goes the same way as before, up to the box with their own name. This box is one of the first fifty on the way, and those that are open already cost nothing. So nobody has to open more than fifty.
 
 *Whenever a plan wins the old game, it wins the open game too.*
 
@@ -95,12 +95,12 @@ We were looking for a game in which we could find the best plan. We have found o
 
 ## The loops lose nothing
 
-How many good rows are there? Any plan will tell us, so let us take the one that we know best. In the open game person $1$ follows the loop from box $1$ until their number appears, if need be also beyond the box where the old game would have ended. Their number appears where the loop closes. So the boxes of this loop are open, and no others. Now the next person begins at the box with their own number. It is closed, for the open boxes form a whole loop, and this person's number is not among those that can be seen. So they too go once around their own loop. Each turn opens exactly one loop.
+How many good rows are there? Any plan will tell us, so let us take the one that we know best. How do people go on in the open game when this plan has come to its end? We agree that they keep following their loop. So person $1$ follows the loop from box $1$ until their number appears, even if this takes more than $m$ boxes and the game is lost. Their number appears where the loop closes. So the boxes of this loop are open, and no others. Now the next person begins at the box with their own number. It is closed, for the open boxes form a whole loop, and this person's number is not among those that can be seen. So they too go once around their own loop. Each turn opens exactly one loop.
 
 So with the loops the open game is won exactly when no loop has more than $m$ boxes, if each person may open $m$. But then the old game is won, too. The open boxes were of no use to anybody.
 
 :::figure square
-Four numbers of arrangements. Above, the boxes are closed again; below, they stay open. On the left stands any plan, on the right the loops.
+Four numbers of arrangements. Above, the boxes are closed again; below, they stay open. On the left stands any plan, on the right the loops, with everybody going around their loop until it closes.
 :::
 
 We go from an arbitrary plan down into the open game, across to the loops, and up again. On the way the number of arrangements that are won can only grow.
@@ -120,14 +120,14 @@ This was your guess. If you thought of a bound, was it one that comes from singl
 :::pause no
 The team tosses a coin before the game and chooses one of two plans by it. Or somebody tosses coins in the room to choose the next box. Can this help?
 +++
-However the coins fall, a plan without coins is left over, and the coins know nothing about the boxes. So for each result of the coins the chance is at most that of the loops. The chance of the whole is an average of such numbers, and so it is not greater either.
+Let all coins be tossed before the game, one for every decision that might come up, also for those that will never be needed. The boxes do not depend on them. Once the results are written down, a plan without coins is left over. So for each list of results the chance is at most that of the loops. The chance of the whole is an average of such numbers, and so it is not greater either.
 :::
 
 ::drills helpers
 
 ## How good the best plan is
 
-Now the known number gets a new meaning. If each may open at least half of the boxes, at most one loop can be too long. A loop of length $k > m$ is there with the chance $\tfrac1k$. So the loops win with the chance $1 - \left(\tfrac1{m+1} + \dots + \tfrac1n\right)$, and this is now a bound for all plans.
+Now the known number gets a new meaning. If each may open at least half of the boxes, at most one loop can be too long. For $m < k \le n$ there is a loop of length $k$ with the chance $\tfrac1k$. So the loops win with the chance $1 - \left(\tfrac1{m+1} + \dots + \tfrac1n\right)$, and this is now a bound for all plans.
 
 :::atom grp.permutations.no-long-cycle | The best chance with half of the boxes
 For $2m$ people who may open $m$ boxes each, the best chance is
@@ -155,11 +155,11 @@ Write the numbers in a row, in the order in which they become visible. What does
 +++
 In the open game the boxes stay open. It is the turn of the person with the smallest number that is not visible. This person opens boxes in the order of the plan, and in some fixed way after its end, until their own number is visible. A turn is good if it opens at most $m$ boxes.
 
-*From the old game to the open one.* Suppose that a plan wins the old game for some arrangement. In the open game everybody finds the same numbers in the same boxes of the plan, so everybody goes the same way and sees their number within $m$ boxes. So all turns are good.
+*From the old game to the open one.* Suppose that a plan wins the old game for some arrangement. In the open game the same numbers lie in the same boxes. So everybody who has a turn goes the same way as in the old game, up to the box with their own number. Boxes that are open already do not count. So each turn opens at most $m$ boxes, and all turns are good.
 
 *All plans are equal in the open game.* Write the numbers in a row in the order in which they become visible. Who knows the plan can find out the arrangement from the row, box by box. So different arrangements give different rows, and since there are $n!$ of both, each row appears exactly once. The turns can be read from the row alone: each ends with the smallest number that had not appeared when it began. So the number $N$ of arrangements for which all turns are good is the number of rows with good turns, and it is the same for every plan.
 
-*The loops.* With the plan of the loops each turn opens the boxes of one cycle. For the open boxes form whole cycles when a turn begins, so the cycle of the next person is still closed, and the person goes around it once. So all turns are good exactly when no cycle is longer than $m$, and then the loops win the old game. So they win it for $N$ arrangements, and every other plan wins it for at most $N$.
+*The loops.* With the plan of the loops let everybody go on along their loop until their number appears, also after $m$ boxes. Then each turn opens the boxes of one cycle. For the open boxes form whole cycles when a turn begins, so the cycle of the next person is still closed, and the person goes around it once. So all turns are good exactly when no cycle is longer than $m$, and then the loops win the old game. So they win it for $N$ arrangements, and every other plan wins it for at most $N$.
 :::
 
 ## What to take with you
@@ -170,7 +170,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To show that nothing can be better, look for an easier game whose best chance you can find. If it is too easy, find out where the extra chance comes from, and forbid exactly that.
 - Sometimes the right change makes all possibilities equal. Then there is nothing to compare any more, and you may compute with the one you know best.
 - Write down what happens as a row of signs. If the row and the rules give back the beginning, the rows count the beginnings.
-- What holds for each person alone says little about all of them together. The best plan lets them fail in the same games.
+- What holds for each person alone says little about all of them together. With the best plan the people on one loop find their names together or miss them together.
 :::
 
 ## Problems
@@ -184,7 +184,7 @@ Does the number of turns depend on the arrangement, or on the row?
 +++ hint
 You may choose the plan.
 +++
-The turns can be read from the row alone, and with every plan each row appears for exactly one arrangement. So the average number of turns is the same for all plans. With the plan of the loops, if everybody goes on until their number appears, each turn opens one cycle, and the number of turns is the number of cycles. [On average a permutation has][^average] $1 + \tfrac12 + \dots + \tfrac1n$ cycles. So this is the answer for every plan. For a hundred people it is a little more than five.
+The turns can be read from the row alone, and with every plan each row appears for exactly one arrangement. So the average number of turns is the same for all plans. With the plan of the loops, if everybody goes on along their loop until their number appears, each turn opens one cycle, and the number of turns is the number of cycles. [On average a permutation has][^average] $1 + \tfrac12 + \dots + \tfrac1n$ cycles. So this is the answer for every plan. For a hundred people it is a little more than five.
 :::
 
 [^average]: Two reasons for this are in [How many cycles has a permutation on average?](/read/dev.grp.permutations.average-number-of-cycles.hundred-boxes)
@@ -192,7 +192,7 @@ The turns can be read from the row alone, and with every plan each row appears f
 :::write half-of-them proof | If half of them are enough
 A hundred people play the old game, and each may open fifty boxes. This time they win if *at least fifty* of them find their own names. Is there a plan with which they always win?
 +++ hint
-With the loops everybody fails in the same games. Now you want the opposite.
+When the loops lose, at least fifty-one people fail at once, and when they win, nobody fails. Now you want the number of those who succeed to be the same in every game.
 +++
 Yes. All open the same fifty boxes, say those with the numbers from $1$ to $50$. In them lie the names of exactly fifty people, and exactly these fifty find their names. This is so for every arrangement.
 

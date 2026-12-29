@@ -3,11 +3,11 @@ question: What does the shape of a permutation decide?
 answer: >-
   A permutation of finitely many points falls apart into cycles in one way only, and the list of their lengths, its
   shape, decides everything that does not depend on the names of the points: the order, the conjugates, how many
-  exchanges are needed to make it, and whether their number is even or odd. Two permutations of the same points have the
+  exchanges are needed at least to make it, and whether their number is even or odd. Two permutations of the same points have the
   same shape exactly when one becomes the other by renaming.
 belongs: >-
   A reading belongs if it reads something off the cycles of a permutation of finitely many points, or says how all
-  permutations are made from simple ones. Why the alternating group is simple, and which subgroups a symmetric group
+  permutations are made from simple ones. Why the alternating group $A_n$ is simple for $n\ge5$, and which subgroups a symmetric group
   has, belongs to the next inquiry. How a group permutes the points of an action belongs to orbits and coset actions.
 readings:
   - id: how-permutation-cut-into-cycles
@@ -15,8 +15,8 @@ readings:
     question: How is a permutation cut into cycles?
     role: spine
     answer: >-
-      Follow a point until it comes back. Its journey is a cycle, different journeys never meet, and together they are the
-      permutation. So the permutation can be cut into disjoint cycles in one way only, and it is back at the start
+      Follow a point until it comes back. Its journey is a cycle. Begin the next journey at a point that has not been met. It never meets the earlier ones, and together the journeys are the
+      permutation. So the permutation can be cut into disjoint cycles in one way only, if we do not count the order of the cycles or the point at which each is begun, and it is back at the start
       after $m$ steps exactly when each length divides $m$.
     opening: >-
       Cut a deck of 52 cards into exact halves and interleave them perfectly, so that the top card stays on top. After
@@ -24,14 +24,14 @@ readings:
       shuffles. How can one know this without shuffling?
     able:
       - write a permutation, also one given as a product, as disjoint cycles, reading a product from right to left
-      - find the order of a permutation from its cycles, and the least number of points on which an order is possible (the page derives it)
+      - find the order of a permutation from its cycles, and the least number of points on which an order greater than one is possible (the page derives it)
       - describe the cycles of a power of a cycle
       - say why the cycles must be disjoint before their lengths decide the order
     needs:
       group-laws/doing-and-undoing: Permutations are composed and undone, and the right one acts first.
       order-of-element/come-back: The steps after which something is back are the multiples of the first such step. Here it is used for one point at a time.
     helps:
-      maps/forget: An equivalence relation cuts a set into classes. For a permutation $\sigma$ of a finite set, relate $x$ to $y$ if some power of $\sigma$ sends $x$ to $y$. The classes are the cycles of $\sigma$, and each fixed point is a class by itself.
+      maps/forget: An equivalence relation cuts a set into classes. For a permutation $\sigma$ of a finite set, relate $x$ to $y$ if some power of $\sigma$ sends $x$ to $y$. The classes are the sets of points on the cycles of $\sigma$, and each fixed point is a class by itself.
     atoms: [grp.permutations.orbits-of-a-permutation, grp.permutations.cycle-decomposition, grp.permutations.disjoint-permutations-commute,
       grp.permutations.order-from-cycle-type, grp.permutations.power-of-a-cycle]
     shows:
@@ -46,35 +46,34 @@ readings:
       grp.permutations.squares-in-sn: A good problem once the powers of a cycle are known.
       grp.permutations.cycle-type-of-a-translation: Multiplication by one element of a finite group has cycles of one length. A problem.
     leads:
-      order-of-element/commuting: Disjoint cycles commute, and their orders combine to the least common multiple. For commuting elements in general the order of the product divides it, and may be smaller.
+      order-of-element/commuting: Disjoint cycles commute, and their orders combine to the least common multiple. For commuting elements of finite order in general the order of the product divides it, and may be smaller.
       orbit-counting/colourings: A colouring is left alone by a permutation exactly when each cycle has one colour. So with $k$ colours the number of these colourings is $k$ to the number of cycles, fixed points counted.
     note: >-
       The wrong turn is to take the least common multiple of the lengths of any cycles whose product is given. $(1\,2)(2\,3)$ breaks it:
       two exchanges, and order three. Begin with the deck of eight cards, where the cycles can be drawn, and come back to
-      52 and 54 at the end. In these shuffles the cycle of $1$ alone gives the order, so they never need the least common multiple:
+      52 and 54 at the end. In these shuffles the cycle through position $1$, the second card from the top, alone gives the order, so they never need the least common multiple:
       bring $(1\,2)(3\,4\,5)$ against the belief that the longest cycle decides. On the positions $0,\dots,n-2$ of a deck of $n$ cards, $n$ even, the shuffle is doubling modulo
-      $n-1$, and the last card stays. The order is therefore the least $m$ for which $n-1$ divides $2^m-1$: it is $8$ for $51$ and
-      $52$ for $53$. The page may leave this to a computation of the longest cycle, since the cycle of $1$ alone decides the
-      order: if $2^m\cdot1$ is $1$, then $2^m x$ is $x$ for every $x$. For an infinite set a cycle need not close,
-      and a product of infinitely many cycles has no meaning yet. One line says this.
+      $n-1$, and the last card stays. The order is therefore the least positive $m$ for which $n-1$ divides $2^m-1$: it is $8$ for $51$ and
+      $52$ for $53$. The page may leave this to a computation of the longest cycle, since the cycle through position $1$ alone decides the
+      order: if $2^m\cdot1$ is $1$, then $2^m x$ is $x$ for every $x$. On an infinite set a point need not come back,
+      as under $x\mapsto x+1$ on the integers, and then its journey is no cycle. Even if every point comes back, there may be infinitely many cycles, and their product has no meaning yet. One line says this.
 
   - id: when-two-permutations-conjugate
     exists: dev.grp.permutations.conjugacy-is-cycle-type.other-names
     question: When are two permutations conjugate?
     role: spine
     answer: >-
-      Exactly when they have equally many cycles of each length. The permutation $\sigma\tau\sigma^{-1}$ is $\tau$ with every point renamed by
+      In the group of all permutations of the points: exactly when they have equally many cycles of each length. The permutation $\sigma\tau\sigma^{-1}$ is $\tau$ with every point renamed by
       $\sigma$, and a renaming can carry the cycles of one onto those of the other as soon as the lengths agree.
     opening: >-
-      Two people watch the same shuffle, but they have numbered the places differently. How can they find out that it is the same
-      one? Then the Enigma machine: a board of cables exchanged letters before they entered the wheels, and exchanged them again on
+      Two people have each written down a shuffle of the same deck, but they may have numbered the places differently. How can they find out whether it can be the same shuffle, and which renumberings fit? Then the Enigma machine: a board of cables exchanged letters before they entered the wheels, and exchanged them again on
       the way out. With the six cables of 1932 there are more than a hundred thousand million ways to plug them. Marian Rejewski and his
       colleagues later found the daily settings with the help of something that the cables cannot change.
     able:
       - compute a conjugate by renaming, without multiplying
       - find one permutation that carries a given one to another, and then all of them
       - count the permutations of a given shape, and those that commute with a given one
-      - see that the shapes on $n$ points are the ways to write $n$ as a sum
+      - see that the shapes on $n$ points are the ways to write $n$ as a sum of positive whole numbers, where the order of the summands does not count
     needs:
       cycles/how-permutation-cut-into-cycles: The cut into cycles is unique, so the list of lengths belongs to the permutation.
     helps:
@@ -92,7 +91,7 @@ readings:
       grp.permutations.centraliser-of-n-cycle: The case of one long cycle. A drill or a problem.
       grp.permutations.conjugate-to-coprime-powers: Follows from the cycles of a power. A problem.
     leads:
-      invariant/what-eigenvalue-depend-on: If the points get new names by $\sigma$, a permutation $\tau$ becomes $\sigma\tau\sigma^{-1}$, and the lengths of its cycles stay the same. If the basis is changed, the matrix $A$ of an operator becomes $SAS^{-1}$, and its eigenvalues stay the same.
+      invariant/what-eigenvalue-depend-on: If the points get new names by $\sigma$, a permutation $\tau$ becomes $\sigma\tau\sigma^{-1}$, and the lengths of its cycles stay the same. If the basis is changed, the matrix $A$ of an operator becomes $SAS^{-1}$, where $S$ takes the old coordinates of a vector to the new ones, and its eigenvalues stay the same.
       coset-actions/conjugate-subgroups: If a group moves points, the elements that keep one point and those that keep its image are conjugate subgroups. This is the same renaming.
       fixed-points/conjugating-itself: In a finite group the sizes of the classes add up to the order of the group, and each divides it.
     note: >-
@@ -113,7 +112,7 @@ readings:
     question: What is the sign of a permutation?
     role: spine
     answer: >-
-      Every permutation of finitely many points can be made by exchanging two points at a time, in many ways. The number of exchanges is not
+      Every permutation of finitely many points can be made by exchanging two points at a time. If there are at least two points, there are many ways, and the number of exchanges is not
       determined, but whether it is even or odd is. The sign is $+1$ or $-1$ accordingly. It respects
       products, and for two or more points it is the only map onto $\lbrace1,-1\rbrace$ that does.
     opening: >-
@@ -123,14 +122,14 @@ readings:
       - write a permutation as a product of exchanges, with as few as possible
       - find the sign from the cycles, and from the pairs that stand in the wrong order
       - prove that no product of an odd number of exchanges is the identity, and say which quantity the proof watches
-      - decide whether an arrangement can be reached by moves of known sign, and say what a sign alone does not prove
+      - rule out arrangements by their sign, and say why the right sign alone does not prove that an arrangement can be reached
       - show that the even permutations are a normal subgroup, and that for $n\ge2$ they are half of all
     needs:
       cycles/how-permutation-cut-into-cycles: The proof counts cycles, fixed points included.
       cycles/when-two-permutations-conjugate: All exchanges are conjugate, so a homomorphism into a commutative group cannot tell them apart. Only the last part, on uniqueness, uses it.
       homs/kernels: The even permutations are the kernel of a homomorphism, and therefore normal.
     helps:
-      index/index-two: The even permutations are the first example of a subgroup with one other coset that is worth knowing by heart.
+      index/index-two: For $n\ge2$ the even permutations are the first example of a subgroup with one other coset that is worth knowing by heart.
     atoms: [grp.permutations.cycle-as-transpositions, grp.permutations.transposition-merges-or-splits, grp.permutations.sign,
       grp.permutations.minimal-transposition-length, grp.permutations.sign-formulas, grp.permutations.sign-is-unique, grp.permutations.alternating-group]
     shows:
@@ -165,7 +164,8 @@ readings:
       The fifteen puzzle ([[comb.games.fifteen]]) is the best use: a sign and the place of the empty cell forbid that
       the tiles 14 and 15 alone be exchanged. That everything the sign allows can be reached is a second theorem, which this page does not prove.
       Another wrong turn: every exchange must be undone by the same exchange, so they pair off. But $(1\,2)(2\,3)(1\,2)(1\,3)$ is the identity, and
-      $(2\,3)$ and $(1\,3)$ occur once each. Uniqueness comes last, and needs only that a cycle is a product of exchanges.
+      $(2\,3)$ and $(1\,3)$ occur once each. Uniqueness comes last. It needs that every permutation is a product of cycles and every cycle a product of exchanges, and that all exchanges have the same image,
+      because they are conjugate and the target is commutative.
       In the uniqueness say: onto $\lbrace1,-1\rbrace$, for $n\ge2$. For $n\le1$ all permutations are even.
 
   - id: what-generates-symmetric-group
@@ -173,7 +173,7 @@ readings:
     question: Which few permutations give all of them?
     role: spine
     answer: >-
-      A set of exchanges gives all permutations exactly when the lines that they draw between the points connect them. So $n-1$
+      Let there be $n\ge2$ points. A set of exchanges gives all permutations exactly when the lines that they draw between the points connect them. So $n-1$
       well-chosen exchanges are enough, and fewer never are. If other permutations are allowed, two are enough. The even permutations are given by the
       cycles of length three.
     opening: >-
@@ -182,7 +182,7 @@ readings:
     able:
       - decide from a drawing whether a set of exchanges generates $S_n$, and describe what it generates if not
       - turn a product of exchanges of neighbours into sorting, and back
-      - show that an exchange and a full cycle generate everything, or find the pattern that they keep
+      - show that an exchange and a full cycle generate everything, or find the pattern that they keep (what counts is how far apart the two points stand in the cycle)
       - write an even permutation as a product of cycles of length three
     needs:
       cycles/how-permutation-cut-into-cycles: Each permutation is a product of cycles.
@@ -199,30 +199,35 @@ readings:
       refutes: [grp.permutations.false-any-transposition-with-an-n-cycle, grp.permutations.false-any-n-minus-one-transpositions]
     leaves:
       grp.permutations.standard-transpositions-generate-sn: The first three generating sets of the general theorem. All three are connected drawings.
-      grp.permutations.two-standard-generators-for-sn: The exchange of two neighbours with the full cycle, a case of the theorem on an exchange and a full cycle.
+      grp.permutations.two-standard-generators-for-sn: Its first claim, the exchange of two neighbours with the full cycle, is a case of the theorem on an exchange and a full cycle. The second pair, $(1\,k)$ with $(2\,3\,\cdots\,n)$, is not. There the powers of the shorter cycle turn $(1\,k)$ into all exchanges with the point $1$.
       grp.permutations.smaller-generating-sets-of-an: Smaller sets of cycles of length three. A problem.
     leads:
       graph-means/what-holds-together: The smallest sets of exchanges that give all permutations are the trees on the points.
       radicals/why-fifth-degree-fail: Take an irreducible polynomial of prime degree $p$ over the rationals with exactly two roots that are not real. Its group contains an exchange, by complex conjugation, and a cycle of length $p$, so it contains every permutation of the roots.
     note: >-
-      The two openings are one theorem: the exchange of $a$ and $b$ with the full cycle of $n$ points gives everything exactly when $b-a$ and $n$ have no common divisor but one.
+      The two openings are one theorem: the exchange of $a$ and $b$ with the cycle $(1\,2\,\cdots\,n)$ gives everything exactly when $b-a$ and $n$ have no common divisor but one. For another full cycle
+      take the difference of the places of $a$ and $b$ in that cycle, not of their names: in $(1\,3\,2\,4)$ the points $1$ and $2$ are opposite. If $n$ is a prime, this difference never shares a divisor with $n$.
       Let the reader find the pattern that the four people keep: who sits opposite whom. The wrong turn is that any $n-1$ exchanges are enough; three
       exchanges that close a triangle among four points leave the fourth alone.
       Say chairs and not people: if two fixed persons exchange wherever they sit, the exchange commutes with moving on, and five people reach only ten seatings.
-      The full theorem on the fifteen puzzle can be a last problem here: round trips of the empty cell give cycles of length three, and those of consecutive places
-      generate all even permutations ([[grp.permutations.smaller-generating-sets-of-an]]).
+      The full theorem on the fifteen puzzle can be a last problem here ([[comb.games.fifteen.proof]]). Number the cells along a snake: the first row from left to right, the second from right to left,
+      and so on. Read the tiles along the snake and leave the empty cell out. A move along the snake does not change this list. So bring the empty cell to one end of a vertical edge, cross
+      the edge, and go back along the snake. In the first two rows the edge between the cells 3 and 6 turns the places 3, 4, 5 of the list, and the edge between 1 and 8 turns the places 1 to 7. Conjugating
+      the first by the powers of the second gives the turns of all three consecutive places from 1 to 7. The same two rows lower, shifted by four and by eight places, gives the others, and the turns of
+      three consecutive places generate all even permutations ([[grp.permutations.smaller-generating-sets-of-an]]). A round trip of the empty cell alone need not turn three tiles: the way
+      16, 15, 14, 10, 11, 12, 16, with the cells numbered by rows, turns five.
 
   - id: how-many-cycles-has-permutation
     exists: dev.grp.permutations.average-number-of-cycles.hundred-boxes
     question: How many cycles has a permutation on average?
     role: spine
     answer: >-
-      On $n$ points it has $1+\tfrac12+\dots+\tfrac1n$ on average, fixed points counted. A cycle of length $k$ is met $\tfrac1k$ times on average, for every $n\ge k$, because the length of
+      On $n$ points it has $1+\tfrac12+\dots+\tfrac1n$ on average, fixed points counted. If all permutations are equally likely and $1\le k\le n$, there are on average $\tfrac1k$ cycles of length $k$, because the length of
       the cycle through a given point takes each value from $1$ to $n$ equally often.
     opening: >-
       The names of a hundred people lie in a hundred closed boxes, one in each, placed at random. One after another, each may open fifty boxes, and closes them again without
-      a word to the others. Before the first one begins they may agree on a plan. All win if everybody finds their own name. If they open boxes at random, each has a chance of one half, and
-      all together practically none. There is a plan with which they win in more than three cases out of ten.
+      a word to the others. Before the first one begins they may agree on a plan. All win if everybody finds their own name. If each of them opens fifty boxes at random, independently of the others, each has a chance of one half, and
+      all together practically none, $2^{-100}$. There is a plan with which they win in more than three cases out of ten.
     able:
       - count the permutations in which a given point lies in a cycle of a given length
       - find an average by counting pairs of a permutation and a point in two ways
@@ -231,8 +236,8 @@ readings:
       cycles/how-permutation-cut-into-cycles: Each point lies in exactly one cycle.
     helps:
       orbit-counting/average: The average number of fixed points is the number of orbits. For all permutations of $n\ge1$ points it is one.
-      counting-means/what-counting-twice-gives: List all pairs of a permutation of $n$ points and a point on one of its cycles of length $k$. Counted by points there are $n!$ pairs. Each cycle gives $k$ pairs. So all permutations together have $n!/k$ cycles of length $k$.
-      cycles/what-sign: For two of the problems. An exchange cuts a cycle into two, and one half of all permutations are even.
+      counting-means/what-counting-twice-gives: Let $1\le k\le n$. List all pairs of a permutation of $n$ points and a point on one of its cycles of length $k$. Counted by points there are $n!$ pairs. Each cycle gives $k$ pairs. So all permutations together have $n!/k$ cycles of length $k$.
+      cycles/what-sign: For two of the problems. An exchange cuts a cycle into two if both points lie on it, and joins two cycles otherwise. For $n\ge2$ one half of all permutations are even.
       cycles/when-two-permutations-conjugate: The number of cycles of length $k$ gives a second way to the average.
     atoms: [grp.permutations.cycle-of-a-point-has-uniform-length, grp.permutations.average-number-of-cycles]
     shows:
@@ -244,15 +249,15 @@ readings:
       prob.finite.fixed-points: The average number of fixed points in the language of chance, with its variance. The page counts and needs no chance beyond equally likely cases.
       grp.permutations.involution-recurrence: The permutations that undo themselves, counted by the fate of the last point. A problem.
     leads:
-      independence/why-may-expectations-always-added: 'In a random permutation of $n\ge1$ points each point stays in its place with the chance $\frac1n$. So on average exactly one point stays. The averages may be added although the points influence each other: if all others stay, the last one must.'
+      independence/why-may-expectations-always-added: 'In a random permutation of $n\ge1$ points each point stays in its place with the chance $\frac1n$. So on average exactly one point stays. The averages may be added although for $n\ge2$ the points influence each other: if all others stay, the last one must.'
       series/which-tests-decide: The sum $1+\tfrac12+\tfrac13+\dots$ passes every bound, but slowly. A permutation of a million points has on average between fourteen and fifteen cycles.
     note: >-
       The plan: open the box with your own number, then the box with the number found there, and go on. Everybody wins exactly when no
       cycle is longer than fifty. At most one cycle can be longer than half of all points, so the chance of a long one is the average number of long ones,
       $\tfrac1{51}+\dots+\tfrac1{100}$, about $0.688$. This needs the names numbered as the boxes are, and all arrangements equally likely. The step is the reading's own and
       belongs in its mathematics. That the plan is the best possible is a theorem: E. Curtin and M. Warshauer, The locker puzzle, Mathematical Intelligencer 28 (2006).
-      Each person still wins with chance one half. The plan only makes the wins happen together. An average number is a chance only where there can be at most one:
-      on three points there is one fixed point on average, and the chance of having any is $\tfrac46$.
+      Each person still finds their own name with chance one half. But those on the same cycle find their names together or miss them together. The average of a number $C$ of things is the chance that there is at least one
+      exactly if there is never more than one: on three points there is one fixed point on average, and the chance of having any is $\tfrac46$.
       The page needs only the first reading of this inquiry, except for two closing problems, which use the third.
 
   - id: can-another-plan-be-better
@@ -260,12 +265,13 @@ readings:
     question: Can another plan for the boxes be better?
     role: tangent
     answer: >-
-      No. Let opened boxes stay open, and let everybody stop at their own name. Then no plan loses anything, all plans win equally often, and
-      following the names from box to box still wins the old game whenever it wins the new one. For $2m$ people with $m$ boxes each the best chance
+      No. Let opened boxes stay open. It is always the turn of the person with the smallest number whose name is not visible. They follow their plan until they see their name, and then they stop. Open boxes cost nothing,
+      and if the plan ends too early they go on with the closed box that has the smallest number. A turn is good if it needs at most as many new boxes as the old game allows. Then no plan loses anything, and all plans win equally often. Following the names from box to box
+      still wins the old game whenever it wins the new one. For $2m$ people with $m$ boxes each the best chance
       is $1-(\tfrac1{m+1}+\dots+\tfrac1{2m})$, which falls towards $1-\log2$.
     opening: >-
       A hundred people may agree on a plan and then win with the chance $0.3118\ldots$ by following the names from box to box. A plan may be much more complicated.
-      Already four people with two boxes each have $108^4$ plans. How can one know that none of them is better, if nobody can try them all?
+      Already four people with two boxes each have $108^4$ plans, if everybody stops at their own name and always tries a second, different box after a miss. A machine can still try these. How can one know for a hundred people that no plan is better?
     able:
       - find a bound for all plans by changing the game
       - say why a row of numbers and a plan determine the arrangement, and why the row alone determines the turns
@@ -279,6 +285,6 @@ readings:
       refutes: [grp.permutations.false-open-boxes]
     note: >-
       The wrong turn is the game with open boxes in which people may help each other. It is easier than the old one, but too easy: four people win it with the chance $\tfrac12$,
-      and that no plan beats one half was clear from the first person alone. What has to be forbidden is exactly the help. The tool lets the reader put a plan for three people together.
-      Every plan wins the open game for four of the six arrangements, and only six of the $1728$ plans keep all four when the boxes are closed again. The idea is that of
+      and that no plan beats one half was clear from the first person alone. What has to be forbidden is exactly the help. The tool lets the reader put a plan for three people with two openings each together. There are $(3\cdot2^2)^3=1728$ plans in which everybody stops at their own name and tries a second, different box after a miss.
+      Each of them wins the open game for four of the six arrangements, and only six keep all four when the boxes are closed again. The idea is that of
       E. Curtin and M. Warshauer.

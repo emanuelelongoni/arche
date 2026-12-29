@@ -54,8 +54,8 @@ parts:
 steps:
 - id: s1
   title: One length for a compact set
-  output: Let $K\subseteq U$ be compact and not empty, and let $a\le c<b$; then there is $h>0$ such that for each $s\in[a,c]$
-    and each $y\in K$ there is a solution on $[s,s+h]$ with the value $y$ at $s$.
+  output: Let $K\subseteq U$ be compact and not empty, and let $a\le c<b$; then there is $h>0$ such that for each
+    $s\in[a,c]$ and each $y\in K$ there is a solution on $[s,s+h]$ with the value $y$ at $s$.
 - id: s2
   title: No two futures
   output: Two solutions $y,z:I\to U$ with $y(a)=z(a)$ are equal.
@@ -97,3 +97,9 @@ hypotheses:
 - hypothesis: The equation in (c) is linear
   used_in:
   - s5
+lean:
+  path: lean/Arche/Lessons/Astra/AnaContractionOSmallGapsAnalysis1/Continuation.lean
+  declaration: Arche.Lessons.Astra.AnaContractionOSmallGapsAnalysis1.Continuation.continuation
+  scope: All three parts and the coordinate-partial criterion on any finite-dimensional real inner product space,
+    including an infinite time endpoint. Maximality includes restriction from arbitrary intervals starting at a
+    and uniqueness on the actual domain. The reversal and blow-up remarks are also proved in Remarks.

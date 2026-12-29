@@ -62,3 +62,25 @@ test("an entry outside the readings can be a goal and keeps its own progress", a
   await page.reload();
   await expect(page.locator("[data-met]").first()).toHaveText("Mark unread");
 });
+
+test("long combined journeys and phone journeys can switch to a prerequisite tree", async ({ page }) => {
+  await page.goto("/way#subjects");
+  for (const id of ["analysis", "rings", "groups"]) await page.locator('[data-pick="subject-' + id + '"]').click();
+  await page.locator("[data-together]").click();
+  await page.locator('[data-shape="tree"]').click();
+  await expect(page.locator(".tree .stage").first()).toBeVisible();
+  expect(await page.locator(".tree path[data-e]").count()).toBeGreaterThan(0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('[data-shape="strands"]').click();
+  await expect(page.locator(".strands")).toBeVisible();
+  await page.locator('[data-shape="tree"]').click();
+  await page.locator(".tree .stage.now").first().click();
+  await expect(page.locator(".view .about .reads")).toBeVisible();
+  await expect(page.locator(".tree .lit").first().or(page.locator('.tree .stage[aria-pressed="true"]')).first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  for (const id of ["rings", "groups"]) await page.locator('[data-drop="subject-' + id + '"]').click();
+  await page.locator('[data-shape="list"]').click();
+  await expect(page.locator(".rails")).toBeVisible();
+  await page.locator('[data-shape="tree"]').click();
+  await expect(page.locator(".tree")).toBeVisible();
+});

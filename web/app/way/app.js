@@ -707,9 +707,7 @@ export function mountWay(root) {
   }
   function journeys() {
     const p = plan(),
-      many = innerWidth >= 860,
-      u = many ? united(p) : null,
-      how = !many ? "strands" : shape === "tree" ? "tree" : "strands",
+      how = shape === "tree" ? "tree" : "strands",
       total = new Set(p.lanes.filter((l) => l.state !== "rest").flatMap((l) => l.order)),
       d = [...total].filter(has).length;
     const says = {
@@ -737,7 +735,7 @@ export function mountWay(root) {
                   .join("")}</span>`
               : ""
           }${
-            many && u.stages.length <= 44
+            p.order.length
               ? `<span role="group" aria-label="Show as">${[
                   ["strands", "Strands"],
                   ["tree", "Tree"],
@@ -750,11 +748,12 @@ export function mountWay(root) {
     }<div class="pane" id="pane"></div><p><a class="btn" href="#subjects">Add something beside them</a></p></div></div></section>`;
     const pane = $("#pane");
     if (!p.order.length) return;
-    if (how === "tree" && u.stages.length <= 44) {
+    if (how === "tree") {
+      const u = united(p);
+      if (!u.stages[chosen]) chosen = null;
       pane.innerHTML = tree(u, { chosen, room: pane.clientWidth });
       lit(u, chosen);
-      pane.scrollLeft = (pane.scrollWidth - pane.clientWidth) / 2;
-      if (chosen !== null && u.stages[chosen]?.read.length) $("aside").insertAdjacentHTML("beforeend", stage(u, chosen));
+      placeTree(pane, u);
     } else pane.innerHTML = strands(p);
   }
   let chosen = null,
@@ -768,16 +767,14 @@ export function mountWay(root) {
       d = o.order.length - l.length,
       nx = next(o),
       narrow = innerWidth < 860;
-    const how = narrow ? "list" : (shape ?? (o.stages.length > 24 ? "list" : "tree"));
+    const how = shape === "tree" || shape === "list" ? shape : narrow || o.stages.length > 24 ? "list" : "tree";
     if (chosen !== null && !o.stages[chosen]) chosen = null;
     const at = chosen ?? o.stages.findIndex((s) => s.read.includes(nx));
     const side = draft
       ? `<div class="next"><h2>${o.order.length ? `${n(l.length, "reading")}, ${hours(l)}` : "No reading leads here yet"}</h2><p>${d ? `You have ${d} of the ${o.order.length} already.` : `These are the steps recorded in the library.`} ${l.length ? "Do you know some of it? Choose a stage and say so: what it stands on then counts too." : ""}</p>${l.length || o.entry !== undefined ? `<p>${begin(g, l)}</p>${joins(g) ? `<p>${joins(g)}</p>` : ""}` : ""}${last(o)}</div>`
       : card(o);
-    main.innerHTML = `<section class="journey"><div class="cols"><aside><header><div><small>${draft ? "I want to get here" : "Your journey to"}</small><h1>${o.h}</h1></div><div class="bar" role="img" aria-label="${d} of ${o.order.length} readings done"><span><i style="width:${(100 * d) / Math.max(1, o.order.length)}%"></i></span>${d} of ${o.order.length} done${l.length ? `, ${hours(l)} left` : ""}</div></header>${warning(o)}${side}${at >= 0 && (chosen !== null || draft) && !narrow ? stage(o, at) : ""}${!draft ? `<div class="others"><p><a href="#subjects">Study something beside it</a></p><p><button type="button" class="link" data-drop="${g}">Leave this journey</button></p></div>` : ""}</aside><div class="view">${
-      narrow
-        ? ""
-        : `<div class="shape" role="group" aria-label="Show as">${[
+    main.innerHTML = `<section class="journey"><div class="cols"><aside><header><div><small>${draft ? "I want to get here" : "Your journey to"}</small><h1>${o.h}</h1></div><div class="bar" role="img" aria-label="${d} of ${o.order.length} readings done"><span><i style="width:${(100 * d) / Math.max(1, o.order.length)}%"></i></span>${d} of ${o.order.length} done${l.length ? `, ${hours(l)} left` : ""}</div></header>${warning(o)}${side}${at >= 0 && (chosen !== null || draft) && !narrow && how !== "tree" ? stage(o, at) : ""}${!draft ? `<div class="others"><p><a href="#subjects">Study something beside it</a></p><p><button type="button" class="link" data-drop="${g}">Leave this journey</button></p></div>` : ""}</aside><div class="view">${
+      `<div class="shape" role="group" aria-label="Show as">${[
             ["tree", "Tree"],
             ["list", "List"],
           ]
@@ -788,14 +785,24 @@ export function mountWay(root) {
     pane.innerHTML = how === "tree" ? tree(o, { chosen, room: pane.clientWidth }) : rails(o, narrow ? chosen : (chosen ?? -1));
     if (how === "tree") {
       lit(o, chosen);
-      const y = pane.querySelector(".stage.now");
-      if (y && !journey.kept)
-        requestAnimationFrame(() => {
-          const b = y.getBoundingClientRect();
-          if (b.bottom > innerHeight - 40) scrollBy(0, b.bottom - innerHeight + 90);
-          pane.scrollLeft += b.left + b.width / 2 - pane.getBoundingClientRect().left - pane.clientWidth / 2;
-        });
+      placeTree(pane, o, draft ? at : null);
     }
+  }
+  function placeTree(pane, o, fallback = null) {
+    pane.classList.add("tree-pane");
+    const at = chosen ?? fallback;
+    if (at !== null && (o.id !== "all" || o.stages[at]?.read.length)) {
+      if (innerWidth < 860) pane.insertAdjacentHTML("beforebegin", stage(o, at));
+      else $("aside").insertAdjacentHTML("beforeend", stage(o, at));
+    }
+    const node = pane.querySelector('.stage[aria-pressed="true"]') ?? pane.querySelector(".stage.now");
+    if (!node) {
+      pane.scrollLeft = (pane.scrollWidth - pane.clientWidth) / 2;
+      return;
+    }
+    const box = node.getBoundingClientRect(), frame = pane.getBoundingClientRect();
+    pane.scrollLeft += box.left + box.width / 2 - frame.left - pane.clientWidth / 2;
+    pane.scrollTop += box.top + box.height / 2 - frame.top - pane.clientHeight / 2;
   }
   /** What the chosen stage stands on, and what stands on it, in a stronger line. */
   function lit(o, k) {
@@ -1204,6 +1211,7 @@ export function mountWay(root) {
       chosen = chosen === +d.k ? null : +d.k;
       again();
       $(`button[data-k="${d.k}"]`)?.focus({ preventScroll: true });
+      if (innerWidth < 860 && $(".tree-pane")) $(".view .shape")?.scrollIntoView({ block: "start" });
     }
     if (d.jump) {
       const h = $(`#syl-${d.jump}`);
@@ -1214,6 +1222,8 @@ export function mountWay(root) {
       shape = d.shape;
       chosen = null;
       again();
+      $(`[data-shape="${shape}"]`)?.focus({ preventScroll: true });
+      $(".view .shape")?.scrollIntoView({ block: "nearest" });
     }
     const to = () => {
       keep();

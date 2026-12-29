@@ -12,8 +12,8 @@ const S = Array.from({ length: 481 }, (_, i) => i / 480);
 
 /** Notes of the direction on a voyage, and the angle that one gets from them. */
 export default function Bearings() {
-  const [v, setV] = useState(0);
-  const [n, setN] = useState(3);
+  const [v, setV] = useState(1);
+  const [n, setN] = useState(0);
   const { angle, far } = VOYAGES[v];
   const at = (s: number) => {
     const a = 2 * Math.PI * angle(s);

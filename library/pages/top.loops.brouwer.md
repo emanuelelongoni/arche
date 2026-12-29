@@ -2,8 +2,8 @@
 id: top.loops.brouwer
 status: draft
 reading:
-- id: dev.top.turns.zero-inside.dog-at-the-tree
-  says: From a dog on a leash to roots, to a drum that cannot be pulled to its rim, and to this theorem.
+- id: dev.top.turns.zero-inside.five-rounds
+  says: From rounds that vanish to roots, to a drum that cannot be pulled to its rim, and to this theorem.
 says: |-
   Let $D$ be the closed unit disc in the plane. Every continuous map $f$ from $D$ to $D$ has a **fixed point**: there is a point $x$ in $D$ with $f(x) = x$.
 

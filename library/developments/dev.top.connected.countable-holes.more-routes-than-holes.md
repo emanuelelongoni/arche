@@ -88,7 +88,7 @@ That there are many routes. On the line there is no direction besides the one fr
 :::
 
 :::recall guess
-This was your guess.
+No finite number is enough, and no list of holes either. On the line one hole blocks all routes at once. In the plane it blocks at most one of ours.
 :::
 
 We did not find the free route. We only know that the holes cannot spoil them all. Remember this kind of proof. It asks for no knowledge of the enemy, except that he is countable.

@@ -167,6 +167,12 @@ If $p$ divides $d$, then $d/p$ divides $|G|/p = |G/N|$. So $G/N$ has a subgroup 
 If $p$ does not divide $d$, then $d$ divides $|G|/p$, because $d$ divides $p \cdot |G|/p$ and has no common factor with $p$. So $G/N$ has a subgroup $L/N$ with $d$ elements, and $|L| = dp$. The normal subgroup $N$ of $L$ is commutative, and $|N| = p$ and its index $d$ in $L$ have no common factor. So there is a subgroup $H$ with $L = NH$ and $N \cap H = \{e\}$. It has $d$ elements.
 :::
 
+:::recall guess
+This was your guess about the groups that pass the test together with all their subgroups:
+:::
+
+They are exactly the supersolvable groups. That these pass, we have seen. [That no others do](/read/dev.grp.solvable.every-divisor.diamond) is harder.
+
 ## What to take with you
 
 :::pause

@@ -171,7 +171,7 @@ Which parts of all this are theorems?
 - For other spaces, such as nets of wires, there is no such field. There the two sides are only alike.
 
 :::recall guess
-These were your lists. Which one did you trust?
+Each list has six entries, if one counts the largest and the smallest. Did you find the two that belong to $\omega u + \frac1{\omega u}$ and $\omega^2 u + \frac1{\omega^2 u}$? And which list did you trust?
 :::
 
 ## What to take with you

@@ -119,7 +119,7 @@ The two ways to such a product are only half a mirror image.
 | What does one do with it? | cut it once, $ab \in I$ | show that it reproduces itself, $a = ab$ |
 | What finishes the proof? | the parts are larger | $1 - b$ has an inverse |
 
-The last line on the right uses the $1$. For the group with the products $0$ the proof fails even earlier. The group has no maximal ideal, so $I$ is the whole group, and $I^2 = 0$ is not $I$.
+The last line on the right uses the $1$. For the group with the products $0$ the proof fails even earlier. The group has no maximal ideal. So there is only the product of no factors, which is the whole group. This is $I$, and $I^2 = 0$ is not $I$.
 
 :::atom ring.artinian.when | Down and up
 For a commutative ring $R$ with $1$ the following are equivalent.

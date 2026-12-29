@@ -11,7 +11,7 @@ mathematics-changed: yes
 
 Let $K$ be a field. The ring $K[x, y]$ is generated as an ideal by the single element $1$. The ideal of all polynomials without terms of degree less than $100$ lies inside, and it needs [$101$ generators][^many]. So a part can need more than the whole. Can it be so bad that no finite number is enough?
 
-[^many]: One for each of $x^{100}, x^{99}y, \dots, y^{100}$. No other list is shorter. This is a problem in [an earlier reading](/read/dev.ring.noether.hilbert.the-lowest-first).
+[^many]: One for each of $x^{100}, x^{99}y, \dots, y^{100}$. [No other list is shorter.](/read/dev.ring.noether.hilbert.the-lowest-first) The terms of degree $100$ of the elements of any list must span all of them.
 
 For the ideals of $K[x, y]$ [the answer is no](/read/dev.ring.noether.hilbert.the-lowest-first). But take a smaller ring. Let $A$ consist of the polynomials in $x$ and $y$ that become a constant if one puts $x = 0$. For example $3 + xy^7$ lies in $A$, and $y$ does not. In $A$ look at the ideal of all polynomials that become $0$. Every one of them is a multiple of $x$. Is $x$ a generator?
 

@@ -18,7 +18,7 @@ A *prime* ideal is one that contains a product only if it contains a factor. Whi
 :::pause
 Can $(4, X)$ be a product of prime ideals? Can it be an intersection of powers of prime ideals?
 +++
-All prime ideals that occur would contain $(4, X)$, so all would be equal to $P$. A product is then a power of $P$, and an intersection of finitely many powers of $P$ is a power of $P$ too. But $P$ is too large. And $P^2, P^3, \dots$ do not contain $X$. So neither is possible.
+All prime ideals that occur would contain $(4, X)$, so all would be equal to $P$. A product is then a power of $P$, and an intersection of powers of $P$ is $P$ itself or lies in $P^2$. But $P$ is too large, and $P^2$ does not contain $X$. So neither is possible.
 :::
 
 :::write guess line

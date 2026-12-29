@@ -119,7 +119,7 @@ What follows for this ring?
 It has an ideal over which infinitely many prime ideals are minimal. In a Noetherian ring there are only finitely many. So this ring is not Noetherian. One can even name a climb: the functions that are $0$ at $k\pi$ for all $k \ge n$ form an ideal $I_n$, and these grow with $n$.
 :::
 
-*Where infinitely many prime ideals are minimal over one ideal, some climb never ends.* The converse is false. Take infinitely many variables, and let every product of two of them be $0$. Then there is only one prime ideal, but $(x_1) \subset (x_1, x_2) \subset \cdots$ climbs for ever.
+*Where infinitely many prime ideals are minimal over one ideal, some climb never ends.* The converse is false. Take the polynomials in infinitely many variables over a field, and let every product of two variables be $0$, squares included. Then there is only one prime ideal, but $(x_1) \subset (x_1, x_2) \subset \cdots$ climbs for ever.
 
 ::drills count
 

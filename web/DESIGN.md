@@ -6,9 +6,10 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 
 | Page | What it is for |
 |---|---|
-| `/` | The page of the day, with what Archē is for a visitor, and with the next step and the way for somebody who studies here; or the reader's own work alone, as they like. |
+| `/` | Signed out, the page of the day or the reader's own work as they chose. Signed in, Find your way. |
+| `/way` | Choose a goal or continue a saved journey. Open to everyone, including visitors. |
 | `/about` | What Archē is, the same for everybody: what a visitor finds under the page of the day. |
-| `/day/<date>` | The page of a day that has been. |
+| `/day`, `/day/<date>` | Today's picture and story, or the page of a particular day. |
 | `/map` | The crown: all of mathematics in the plan as one plant seen from above, from the atlas down to a single reading. |
 | `/views/<view>` | The whole catalogue in one order, five times: what rests on what, what throws light on what, what is a case of what, what is made of what, and what is proved by what. |
 | `/read/<development>` | One development, to be read like a chapter; or, while it is only gathered, its question and the atoms it will be built from. |
@@ -31,7 +32,13 @@ A treatise is the one page with a style of its own: its subject chooses paper, i
 
 A chapter of an inquiry has white paper and one colour, which is that of its inquiry. The reader does something before a sentence says it. Hints and our answer are folded, and the place for the reader's own answer is open where the question of the whole inquiry is asked. What one wrote the last time stands above it. The pieces are plain scripts (`library/inquiries/<name>/pieces.js`), each in a shadow tree, so that the style of thirty inquiries and that of the site never meet (`inquiry/index.js`).
 
-The front page is for beginning, the map for finding one's place, and the others are for reading. The reading pages have no graph. Every page has the same line at the top: home, where one is, **Go to…** (Command or Control with K, or a slash), the map opened at this place, and the desk.
+The front page is for beginning, the map for finding one's place, and the others are for reading. The reading pages have no graph. Their header has the way home, where one is, **Go to…** (Command or Control with K, or a slash), the map opened at this place, and the desk. Both forms of the front page have an account link at the top right.
+
+## Find your way
+
+The signed-in front page and `/way` are the same page. Until somebody chooses a goal, it asks what they want to understand and shows the landscape. Once they have a journey it opens with **Go on**, using the same progress and order as **What next?**. The map, all five views, the catalogue, plan, techniques, search, and today's picture and story are together under **Look around → Pictures and stories**. The same names appear on a phone, with **Look around** in the bottom row.
+
+[Phone and desktop screenshots](../docs/screenshots/home/) show the signed-out page, choosing a goal, resuming a journey and looking around.
 
 ## The page of the day
 
@@ -48,13 +55,13 @@ One thing to do, large, that opens a reading. A new one comes at midnight where 
 - A new post needs an entry in `POSTS`, a component, its story, its rules in `app/days.css`, its pictures (`node scripts/day-art.mjs`, then `node scripts/day-posters.mjs <site> <id>`) and a line in `PLAN`. `tests/unit/days.test.ts` checks its links, titles and pictures.
 - **Midnight.** The server guesses the date from where a request comes from, and the browser puts it right. An open page turns by itself, unless somebody has touched it: then it offers to.
 
-**Focus.** A reader chooses what Archē opens with, at the foot of the front page: the page of the day, their own work first with the day's in one line below, or only their own work. The choice works without an account; with one it goes to all devices (`lib/study/door.ts`, the record `set:door`). With the first choice, one line under the picture leads back to where they were reading. The day never appears on a reading, nothing counts days seen or missed, and nobody is asked to sign in to see it. What was read last, and how far, is kept in this browser only (`lib/study/trail.ts`).
+**Focus.** At the foot of the signed-out front page a reader can choose the page of the day, their own work first with the day's in one line below, or only their own work. The saved choice (`lib/study/door.ts`, the record `set:door`) applies only here. It cannot hide the picture at `/day` or change the signed-in front page. With the first choice, one line under the picture leads back to where they were reading. The day never appears on a reading, nothing counts days seen or missed, and nobody is asked to sign in to see it. What was read last, and how far, is kept in this browser only (`lib/study/trail.ts`).
 
-## The front page for a visitor, and for somebody who studies here
+## The signed-out front page
 
 The picture of the day is the same for both. Below it the page answers a different question: "what is this?" or "what do I do now?".
 
-- **Who has begun.** Somebody with an account signed in, who has said something at `/next` or answered a question, or who has read three pages in this browser (`begun` in `lib/study/trail.ts`). Signing in alone does not divide the two, since everything works without it. A line in the head of the page decides before anything is drawn (`FIRST_LOOK`), so nothing jumps.
+- **Who has begun.** Somebody who has said something at `/next` or answered a question, or who has read three pages in this browser (`begun` in `lib/study/trail.ts`). A line in the head of the page decides before anything is drawn (`FIRST_LOOK`), so nothing jumps.
 - **A visitor sees the present**, not a promise (`components/Welcome.tsx`). One sentence on what this is and what the name means; then what can be used today, each shown by the thing itself: a question to answer on the spot, one theorem with its proofs side by side, what finds out where one stands, the desk. Subjects still to come have half a sentence. The numbers are counted at each build (`lib/welcome.ts`) and never written by hand. The page says that the texts are drafts written by AI (the owner, 25 December 2026). No praise from others, no pictures of people, no request to sign up before something has been read.
 - **Somebody who has begun** sees no advertisement (`components/days/Yours.tsx`): where they were reading, one next step with its reason and its time, and the way to what they chose, as a line of stations that ends in a golden fruit. The step is the one that `/next` proposes, never another. The picture is lower on a large screen, so that the step is seen without scrolling. Whoever has not said what they want is asked that, once, in this place.
 - **The way** is the path of `/next/path` (`lib/study/path.ts`), drawn from top to bottom, since the name of a station is often a whole question. Of its stations the front page shows the last one behind, where one is with its reason, the next two and the goal (`lib/study/near.ts`). Without a goal three are offered here, and one press chooses.

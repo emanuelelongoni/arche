@@ -16,7 +16,6 @@ export default function Staircase() {
   const h = tenth / 10;
   const steps = Array.from({ length: N }, (_, k) => k + 1);
   const Y = (v: number) => B - v * H;
-  
   return (
     <>
       <p>

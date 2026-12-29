@@ -16,7 +16,7 @@ export const off = ([x, y]: P) => Math.abs(y - x) / Math.SQRT2;
 export const height = (p: number, n: number) => n ** -p;
 export const steep = (p: number, q: number, n: number) => n ** (q - p);
 
-/** Two differences f_m - f_n that are nowhere larger than 0.3. */
+/** Two differences f_m - f_n whose size is nowhere larger than 0.3, and the largest size of their slopes. */
 export const GAPS = [
   { name: "the slopes are close", d: (x: number) => 0.3 * Math.sin(x), most: 0.3 },
   { name: "only the heights are close", d: (x: number) => 0.3 * Math.sin(9 * x), most: 2.7 },

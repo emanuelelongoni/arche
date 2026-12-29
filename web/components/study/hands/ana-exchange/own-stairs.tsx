@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { Grip, Scrub } from "../kit";
-import { clamp, dec } from "../numbers";
+import { atMost } from "../at-most";
+import { about, clamp, dec } from "../numbers";
 import { long, off, zigzag, type P } from "./ways";
 import "./exchange.css";
 
@@ -31,14 +32,14 @@ export default function OwnStairs() {
           <Grip svg={svg} x={L + p[0] * S} y={B - p[1] * S} now={p[0]} min={0} max={1} says={`${dec(p[0])} to the right, ${dec(p[1])} upwards`} kind="b" label="The corner of the way" move={(x, y) => put((x - L) / S, (B - y) / S)} nudge={(d, up) => (up ? put(p[0], p[1] + d / 20) : put(p[0] + d / 20, p[1]))} />
         </svg>
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
-          <p>Your way is nowhere farther from the diagonal than {dec(off(p) / n, 4)}.</p>
-          <p className="big">Its length is {dec(long(p), 3)}{k ? ", as before" : ""}.</p>
+          <p>Your way is nowhere farther from the diagonal than {atMost(off(p) / n, 4)}.</p>
+          <p className="big">Its length is {about(long(p), 3)}{k ? ", as before" : ""}.</p>
           <p>
             {flat
-              ? "You go along the diagonal itself."
-              : "The distance goes to 0 with more and more copies. But each piece keeps its direction, and so the length stays what it is. The diagonal has the length 1.414."}
+              ? "You go along the diagonal itself. It has the length √2, about 1.414."
+              : "The distance goes to 0 with more and more copies. But with n copies each piece is n times shorter, and there are n times as many. So the length stays what it is, and it is more than that of the diagonal, √2, about 1.414."}
           </p>
-          {!flat && <p>Which lengths can you bring to the diagonal in this way?</p>}
+          
         </div>
       </div>
     </>

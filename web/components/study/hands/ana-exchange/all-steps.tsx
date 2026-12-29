@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Choose, Grip } from "../kit";
-import { clamp, dec } from "../numbers";
+import { about, clamp, dec } from "../numbers";
 import { GAPS, quotient } from "./ways";
 import "./exchange.css";
 
@@ -12,7 +12,7 @@ const X = (x: number) => L + x * S;
 const Y = (y: number) => M - y * U;
 const XS = Array.from({ length: 601 }, (_, i) => i / 150);
 
-/** Two points on the graph of a difference. If its slope is bounded, so is every quotient, for long and for short steps. */
+/** Two points on the graph of a difference. A bound for the size of its slope bounds every quotient, for long and for short steps. */
 export default function AllSteps() {
   const [i, setI] = useState(0);
   const [c, setC] = useState(1.5);
@@ -26,7 +26,7 @@ export default function AllSteps() {
   return (
     <>
       <p>
-        The curve is the difference <i>f</i><sub>m</sub> − <i>f</i><sub>n</sub> of two functions. In both cases it is nowhere larger than 0.3. Pull <i>c</i> and <i>x</i>, close together and far apart.
+        The curve is the difference <i>f</i><sub>m</sub> − <i>f</i><sub>n</sub> of two functions. In both cases its size is nowhere larger than 0.3. Pull <i>c</i> and <i>x</i>, close together and far apart.
       </p>
       <Choose names={GAPS.map((g) => g.name)} at={i} on={setI} label="What is close" />
       <svg ref={svg} viewBox="0 0 960 340" className="art" role="group" aria-label="The difference of two functions, and a chord of it">
@@ -43,14 +43,14 @@ export default function AllSteps() {
           <p>Here <i>x</i> = <i>c</i>, and there is no quotient. Pull one of the two away.</p>
         ) : (
           <>
-            <p>The step from <i>c</i> to <i>x</i> is {dec(x - c, 2)} long.</p>
-            <p className="big">The quotients of the two functions differ by {dec(Math.abs(q), 3)}.</p>
+            <p>The step from <i>c</i> to <i>x</i> goes {dec(Math.abs(x - c), 2)} to the {x > c ? "right" : "left"}.</p>
+            <p className="big">Over this step the quotients of the two functions differ by {about(Math.abs(q), 3)}.</p>
           </>
         )}
         <p>
           {i === 0
-            ? "The slopes differ nowhere by more than 0.3. So the curve never leaves the dotted wedge, and no two quotients differ by more than 0.3, however short the step is."
-            : `The heights are as close as before, but the slopes differ by up to ${dec(most, 1)}. ${inside ? "Over a long step nobody notices. Now try short ones." : "The curve leaves the dotted wedge: over short steps the quotients are not close."}`}
+            ? "The slopes differ nowhere by more than 0.3. So the curve never leaves the dotted wedge, and over the same step the two quotients never differ by more than 0.3, however short the step is."
+            : `The heights are as close as before, but the slopes differ by up to ${dec(most, 1)}. ${x === c ? "" : inside ? "At this x the curve lies in the dotted wedge, and the quotients differ by no more than 0.3." : "At this x the curve lies outside the dotted wedge, and the quotients differ by more than 0.3."} Now look at the short step from 0 to 0.05.`}
         </p>
       </div>
     </>

@@ -19,7 +19,7 @@
 - id: m2
   place: '''Areas are easy'', areas and the corner'
   claim: >
-    If |f - g| <= r on [a, b], f and g integrable, their integrals differ by at most r (b - a). The functions sqrt(x^2 +
+    If |f - g| <= r on [a, b], a <= b, f and g integrable, their integrals differ by at most r (b - a). The functions sqrt(x^2 +
     1/n^2) lie between |x| and |x| + 1/n, have the slope 0 at 0, and |x| has no slope at 0.
   lean:
     path: lean/Arche/Developments/StairsAndDiagonal/Claim2.lean
@@ -54,7 +54,7 @@
   place: Exercise 'All steps at once'
   claim: >
     For f_n with a slope at every point of a bounded interval, values in a complete normed space, f_n' uniformly convergent
-    to g, f_n(x_0) convergent: |q_m - q_n| <= sup |f_m' - f_n'| for all x != c; f_n converges uniformly to some f, and f
+    to g, f_n(x_0) convergent: |q_m - q_n| <= sup |f_m' - f_n'| for all x != c, for all m, n where this sup is finite, and so for all large m, n; f_n converges uniformly to some f, and f
     has at every point c of the interval the slope g(c). Follow the page: difference quotients, then the exchange of two
     limits.
   lean:
@@ -73,7 +73,7 @@
 - id: m5
   place: '''Term by term'', the geometric series'
   claim: >
-    For |x| < 1: the sum of k x^(k-1) over k >= 1 is 1/(1-x)^2; for 0 <= q < 1 and |x| <= q the terms are bounded by k q^(k-1),
+    For |x| < 1: the sum of k x^(k-1) over k >= 1 is 1/(1-x)^2; for 0 <= q < 1 and |x| <= q the sizes of these terms are at most k q^(k-1),
     whose sum converges. The sum of k/3^k is 3/4.
   lean:
     path: lean/Arche/Developments/StairsAndDiagonal/Claim5.lean
@@ -109,7 +109,7 @@
 - id: m7
   place: Problem 'The length of a limit', 1 and 2
   claim: >-
-    If f_n, f have continuous slopes on [0, 1] and f_n' goes to f' uniformly, the integrals of sqrt(1 + f_n'^2) go to that of sqrt(1 + f'^2). For f_n(x)
+    If the real functions f_n, f have continuous slopes on [0, 1] and f_n' goes to f' uniformly, the integrals of sqrt(1 + f_n'^2) go to that of sqrt(1 + f'^2). For f_n(x)
     = x + sin(n^2 x)/n: uniform limit x, and the lengths are not bounded (they go to infinity). The average of |cos| over any interval of length y > 0 differs
     from 2/pi by at most 2/y, and the integral of |cos(n^2 x)| over [0, 1] goes to 2/pi.
   lean:
@@ -128,7 +128,7 @@
 - id: m8
   place: Problem 'The length of a limit', 3
   claim: >
-    If f_n goes to f at every point of [0, 1], f_n and f with continuous slopes, and every length L(f_n) <= K, then L(f)
+    If f_n goes to f at every point of [0, 1], f_n and f real functions with continuous slopes, and every length L(f_n) <= K, then L(f)
     <= K. (Prove also, if within reach, the two facts that the problem allows: a chord is at most as long as the curve,
     and L(f) is the least upper bound of the chord ways.)
   lean:
@@ -164,7 +164,7 @@
 - id: m10
   place: '''Term by term'', power series'
   claim: >
-    Let the real or complex series of c_k r^k converge, r > 0. For real x with |x| <= q < r: |k c_k x^(k-1)| <= (M/r) k
+    Let the real or complex series of c_k r^k converge, r > 0. For real x with |x| <= q < r and k >= 1: |k c_k x^(k-1)| <= (M/r) k
     (q/r)^(k-1) with M a bound of |c_k| r^k, and these numbers have a finite sum. So on -r < x < r the sum of c_k x^k has
     the slope given by the sum of k c_k x^(k-1), and has derivatives of all orders, each given term by term.
   lean:

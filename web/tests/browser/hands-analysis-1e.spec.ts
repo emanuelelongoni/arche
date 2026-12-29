@@ -10,17 +10,17 @@ const pull = async (at: ReturnType<typeof plate>, name: string, key: string, tim
 test("stairs and diagonal: waves, quotients and a way of the reader's own", async ({ page }) => {
   await open(page, "/read/dev.ana.exchange.derivative.stairs-and-diagonal");
   const waves = plate(page, "The number n of the wave");
-  await expect(waves).toContainText("The slopes do not.");
+  await expect(waves).toContainText("The slope at 0 is always 1.");
   await pull(waves, "The power with which the waves become narrow", "ArrowRight", 2);
   await expect(waves).toContainText("the slope at 0 grows beyond every bound");
   const steps = plate(page, "The place c");
   await steps.getByRole("button", { name: "only the heights are close" }).click();
   await pull(steps, "The place x", "ArrowLeft", 28);
-  await expect(steps).toContainText("The curve leaves the dotted wedge");
+  await expect(steps).toContainText("the curve lies outside the dotted wedge");
   const way = plate(page, "The corner of the way");
-  await expect(way).toContainText("Its length is 1.539");
+  await expect(way).toContainText("Its length is about 1.539");
   await pull(way, "How often the copies were halved", "ArrowRight", 6);
-  await expect(way).toContainText("Its length is 1.539, as before.");
+  await expect(way).toContainText("Its length is about 1.539, as before.");
 });
 
 test("coins and debts: a piece of the table, the staircase, the heaps", async ({ page }) => {

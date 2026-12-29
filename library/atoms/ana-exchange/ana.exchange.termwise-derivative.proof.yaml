@@ -3,7 +3,7 @@ kind: proof
 cluster: ana-exchange
 status: draft
 title: Apply the theorem to the partial sums
-gist: The bounds make the derivatives of the partial sums converge at one pace, and this is all that is needed.
+gist: The bounds make the derivatives of the partial sums converge at one pace, and one point where the series converges does the rest.
 body: |-
   *The idea*
 
@@ -43,7 +43,7 @@ steps:
   after:
   - s1
 hypotheses:
-- hypothesis: The derivatives are bounded by $M_k$
+- hypothesis: The norms of the derivatives are at most $M_k$, and $\sum M_k<\infty$
   used_in:
   - s1
 - hypothesis: The series converges at $x_0$

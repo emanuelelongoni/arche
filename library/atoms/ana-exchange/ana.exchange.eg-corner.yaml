@@ -3,7 +3,7 @@ kind: example
 cluster: ana-exchange
 status: draft
 title: Smooth curves that approach a corner
-gist: The hyperbolas above the absolute value approach it at one pace, and their slopes do not.
+gist: Upper branches of hyperbolas approach the absolute value at one pace, but their slopes converge only at each point.
 body: |-
   For $n\ge1$ and $x\in\mathbb R$ let $f_n(x)=\sqrt{x^2+\frac1{n^2}}$.
 
@@ -13,11 +13,11 @@ body: |-
 
   *The slopes converge at each point only*
 
-  The slope is $f_n'(x)=\dfrac x{\sqrt{x^2+1/n^2}}$. For $x>0$ it tends to $1$, for $x<0$ to $-1$, and $f_n'(0)=0$ for all $n$. This limit is not continuous at $0$, although every $f_n'$ is continuous. So the convergence of the slopes is not uniform. At the moving point $x_n=\frac1n$ the slope is always $\frac1{\sqrt2}$, and the limit there is $1$.
+  The slope is $f_n'(x)=\dfrac x{\sqrt{x^2+1/n^2}}$. For $x>0$ it tends to $1$, for $x<0$ to $-1$, and $f_n'(0)=0$ for all $n$. This limit is not continuous at $0$, although every $f_n'$ is continuous. So the convergence of the slopes is not uniform. At the moving point $x_n=\frac1n$ the slope $f_n'(x_n)$ is always $\frac1{\sqrt2}$, and the limit function has the value $1$ at every $x_n$.
 
   *What one sees*
 
-  Uniform convergence controls heights and gives no bound for the slopes. A curve that stays within $\frac1n$ of another may still turn quickly.
+  Uniform convergence controls heights, and not slopes. A curve that stays within $\frac1n$ of another may still turn quickly. The slopes here are at most $1$ in size. But the curves $\frac1n\sin(n^2x)$ stay within $\frac1n$ of the line, and at $0$ they have the slope $n$.
 source:
   path: docs/commissions/first-words/README.md
   original: true

@@ -3,8 +3,8 @@ kind: proof
 cluster: geo-polytopes
 status: draft
 title: Walk on both solids at once
-gist: Walking on both solids with the same exchanges draws a third surface over both, and the count of its corners, edges
-  and sides shows that it covers each of them only once.
+gist: Walking on both solids with the same exchanges draws a third surface over both, and the count of its corners,
+  edges and sides shows that it covers each of them only once.
 body: |-
   *The idea*
 
@@ -93,3 +93,11 @@ hypotheses:
   - s3
   - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/Astra/GeoPolytopesOSmallGapsAnalysis1/Pattern.lean
+  declaration: Arche.Lessons.Astra.GeoPolytopesOSmallGapsAnalysis1.Pattern.certificate
+  scope: For arbitrary three-dimensional polytopes in finite-dimensional real normed spaces, the vertex bijection
+    carrying the specified flag and preserving the edge and facet vertex sets separately in both directions exists
+    and is unique. The number of network symmetries equals the number of flags. The proof constructs the exchanges,
+    counts paired walks by their periods, grows a spanning tree and a disjoint dual tree, and applies Euler to both
+    projections. No part omitted.

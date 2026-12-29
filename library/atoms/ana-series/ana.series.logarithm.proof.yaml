@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-series
 status: draft
 title: Divide with a remainder before integrating
-gist: A finite geometric sum with its remainder is integrated, and the integral of the remainder is small also at the
-  end of the interval.
+gist: A finite geometric sum with its remainder is integrated, and the integral of the remainder is small also at
+  the end of the interval.
 body: |-
   *The idea*
 
@@ -41,7 +41,8 @@ requires:
 relations:
 - relation: contrasts-with
   target: ana.series.abel
-  reason: That theorem reaches the end of the interval by a general reason, and here the remainder is bounded there directly.
+  reason: That theorem reaches the end of the interval by a general reason, and here the remainder is bounded there
+    directly.
 parts:
 - id: idea
   title: The idea
@@ -69,3 +70,9 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Astra/AnaSeriesOSmallGapsAnalysis1/Logarithm.lean
+  declaration: Arche.Lessons.Astra.AnaSeriesOSmallGapsAnalysis1.Logarithm.logarithmSeries
+  scope: The ordered partial sums tend to log(1+x) for -1 < x ≤ 1 and admit the stated error bound on [0,1] for
+    every partial sum, including n = 0. They give log 2 at x = 1 and have no real limit elsewhere. The argument
+    integrates the finite geometric remainder.

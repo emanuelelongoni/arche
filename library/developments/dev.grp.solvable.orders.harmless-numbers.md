@@ -148,7 +148,7 @@ The divisors of $pqr$ are $1$, the primes, the products of two of them and $pqr$
 
 The number of subgroups with $r$ elements is not $1$, it divides $pq$, and it is $1$ more than a multiple of $r$. As $p, q < r$, it is $pq$. These subgroups meet only in $e$, so they contain $pq(r - 1)$ elements of order $r$. The number of subgroups with $q$ elements is not $1$, it divides $pr$, and it is $1$ more than a multiple of $q$. As $p < q$, it is at least $r$. This gives at least $r(q - 1)$ elements of order $q$. The number of subgroups with $p$ elements is not $1$ and divides $qr$, so it is at least $q$. This gives at least $q(p - 1)$ elements of order $p$. Together with $e$ there are at least
 
-$$\begin{aligned} & pq(r-1) + r(q-1) + q(p-1) + 1 \\ & \quad = pqr + qr - r - q + 1 = pqr + (q-1)(r-1) \end{aligned}$$
+$$\begin{aligned} & pq(r-1) + r(q-1) + q(p-1) + 1 \\ & \quad = pqr + qr - r - q + 1 \\ & \quad = pqr + (q-1)(r-1) \end{aligned}$$
 
 elements. This is more than $pqr$. So such a simple group does not exist, and the theorem applies.
 :::

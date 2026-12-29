@@ -1,0 +1,190 @@
+owner: dev.top.turns.moebius-rim.which-strip
+piles:
+- name: pull-together
+  title: Pull it together
+  show: 2
+  place: after the first examples of deformations
+  note: '*Every point needs a way, and all ways together must be continuous.* Points of the part stay where they are. Nobody
+    may cross a missing point.'
+  items:
+  - id: dev.top.turns.moebius-rim.which-strip/to-a-point
+    marks:
+      purpose: deformation-retract
+      capability: recognise
+      about:
+      - top.homotopy.deformation
+      needs: []
+      world: plane figures
+      load: 1
+      belief: A connected space can be pulled to a point.
+    form: choice
+    many: true
+    question: Which spaces can be pulled together to one of their points?
+    options:
+    - a closed disc
+    - a circle
+    - three segments with a common end
+    - two separate points
+    - the plane without all points $x \le 0$ of the real line
+    notes:
+    - ''
+    - What is its group?
+    - ''
+    - Can one of them move?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'In the disc and in the star go straight to the centre. In the last space go straight to the point $1$: from
+      there every other point of the space can be seen.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.turns.moebius-rim.which-strip/retract-or-deformation
+    marks:
+      purpose: deformation-retract
+      capability: recognise
+      about:
+      - top.homotopy.false-retract
+      - top.turns.homotopy-invariance
+      needs: []
+      world: circle
+      load: 1
+      belief: Every retract is a deformation retract.
+    form: fault
+    question: Someone shows that the circle can be pulled together to its point $1$. Which is the first line that does not
+      follow?
+    lines:
+    - Let $r(z) = 1$ for all $z$. This is continuous.
+    - $r$ leaves the point $1$ where it is. So $\lbrace 1 \rbrace$ is a retract of the circle.
+    - So $\lbrace 1 \rbrace$ is a deformation retract of the circle.
+    answer: 2
+    explanation: One has said where the points arrive, but not how they move there. In fact they cannot. Otherwise the group
+      of the circle would have only one element.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.turns.moebius-rim.which-strip/sphere-minus-point
+    marks:
+      purpose: deformation-retract
+      capability: apply
+      about:
+      - top.homotopy.deformation
+      needs: []
+      world: sphere
+      load: 1
+      belief: Taking out a point always makes a hole.
+    form: yesno
+    question: Take one point out of the surface of a ball. Can the rest be pulled together to the opposite point?
+    answer: true
+    explanation: Let each point walk along the arc of a great circle to the opposite pole. The rest is homeomorphic to the
+      plane, and there one goes straight to $0$.
+    lean:
+      status: open
+      scope: To be written.
+- name: where-does-it-lie
+  title: Where does the loop lie?
+  show: 2
+  place: after the comparison of the two rims
+  note: '*Not only which group, but which element.* Pull the space together and count how often the loop then runs around.'
+  items:
+  - id: dev.top.turns.moebius-rim.which-strip/half-twists
+    marks:
+      purpose: class-of-rim
+      capability: apply
+      about:
+      - top.turns.moebius-rim
+      needs: []
+      world: strips
+      load: 1
+      belief: Each half twist adds a round.
+    form: numbers
+    question: A strip is glued with $n$ half twists. How often does one round along its rim, until one is home, go around
+      the middle?
+    rows:
+    - $n = 0$
+    - $n = 1$
+    - $n = 2$
+    - $n = 5$
+    answer:
+    - '1'
+    - '2'
+    - '1'
+    - '2'
+    explanation: With an odd number of half twists the upper side is glued to the lower one, and one is home after two rounds.
+      With an even number there are two rims, and each closes after one round.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.turns.moebius-rim.which-strip/not-a-retract
+    marks:
+      purpose: retract-of-loops
+      capability: recognise
+      about:
+      - top.turns.moebius-rim
+      - top.turns.homotopy-invariance
+      needs: []
+      world: surfaces
+      load: 2
+      belief: A circle in a space with the group of whole numbers is always a retract.
+    form: choice
+    many: true
+    question: In which cases is the loop, as a part of the space, *not* a retract?
+    options:
+    - the rim of a closed disc
+    - one of the two rims of a ring
+    - the rim of a Möbius band
+    - the middle circle of a Möbius band
+    - a small circle on the plane without $0$ that does not go around $0$
+    notes:
+    - ''
+    - Move everything to this rim.
+    - ''
+    - Move everything to the middle.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: In the first and the last case the loop can be pulled to a point in the space, but not in itself. In the
+      third it becomes twice another loop. A retraction would carry this over to the circle.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.turns.moebius-rim.which-strip/same-group-same-space
+    marks:
+      purpose: homotopy-equivalence
+      capability: recognise
+      about:
+      - top.homotopy.equivalence
+      needs: []
+      world: plane figures
+      load: 1
+      belief: Spaces that are equal up to deformation are homeomorphic.
+    form: yesno
+    question: Two connected spaces can both be pulled together to a circle. Must they be homeomorphic?
+    answer: false
+    explanation: 'For example, a ring and a circle are not: taking two points out of the circle breaks it, and the ring stays
+      in one piece. Being equal up to deformation is much less than being homeomorphic.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.turns.moebius-rim.which-strip/retract-injective
+    marks:
+      purpose: retract-of-loops
+      capability: apply
+      about:
+      - top.homotopy.deformation-retract
+      needs: []
+      world: any space
+      load: 2
+      belief: In the smaller space there is always less room.
+    form: yesno
+    question: $A$ is a retract of $X$, and a loop in $A$ can be pulled to its base point within $X$. Can it be pulled to its
+      base point within $A$?
+    answer: true
+    explanation: Follow the homotopy in $X$ by the retraction. It becomes a homotopy in $A$, and the loop has not changed.
+    lean:
+      status: open
+      scope: To be written.

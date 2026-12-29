@@ -1,0 +1,178 @@
+owner: dev.ana.flux.shell.far-stones
+piles:
+- name: sources
+  title: Count the sources
+  show: 2
+  place: after the theorem for the ball
+  note: '*Add how each component grows in its own direction.* Then multiply with the volume, or integrate.'
+  items:
+  - id: dev.ana.flux.shell.far-stones/divergences
+    marks:
+      purpose: divergence-of-a-field
+      capability: apply
+      about:
+      - ana.forms.divergence
+      needs: []
+      world: space
+      load: 1
+      belief: A field with long arrows has a large divergence.
+    form: numbers
+    question: What is the divergence of $(x, y, z)$, of $(-y, x, 0)$ and of $(x^2, -2xy, 5)$?
+    rows:
+    - $(x, y, z)$
+    - $(-y, x, 0)$
+    - $(x^2, -2xy, 5)$
+    answer:
+    - 3
+    - 0
+    - 0
+    explanation: The first field flows outwards from the origin, and there is a source at each point. The second one goes in circles. For the third one
+      $2x - 2x + 0 = 0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.flux.shell.far-stones/flux-of-ball
+    marks:
+      purpose: flux-through-a-sphere
+      capability: apply
+      about:
+      - ana.forms.divergence
+      needs: []
+      world: space
+      load: 2
+      belief: One must find the unit vector outwards at each point.
+    form: numbers
+    question: The flux of $(2x, y, z^2)$ out through the sphere with the radius $3$ around the origin is $c\pi$. What is $c$?
+    answer: 108
+    explanation: The divergence is $3 + 2z$. By symmetry $2z$ gives $0$. The ball has the volume $36\pi$, so the flux is $108\pi$.
+    lean:
+      status: open
+      scope: To be written.
+- name: shells
+  title: As if it sat in the centre
+  show: 2
+  place: after the constant field that is excluded
+  note: '*Which mass is nearer to the centre?* Put it into the centre and forget the rest.'
+  items:
+  - id: dev.ana.flux.shell.far-stones/two-shells
+    marks:
+      purpose: field-of-shells
+      capability: apply
+      about:
+      - ana.flux.shell
+      needs: []
+      world: space
+      load: 1
+      belief: All of the mass counts everywhere.
+    form: numbers
+    question: A thin even sphere with the mass $6$ and the radius $1$ stands in a thin even sphere with the mass $12$ and the radius $2$, with the same
+      centre. In units with $G = 1$, how strong is the pull at the distances $\frac12$, $\sqrt2$ and $3$ from the centre?
+    rows:
+    - at $\frac12$
+    - at $\sqrt2$
+    - at $3$
+    answer:
+    - 0
+    - 3
+    - 2
+    explanation: Inside of both there is no mass nearer to the centre. At $\sqrt2$ only the inner sphere counts, $\frac6{2}$. At $3$ both count, $\frac{18}9$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.flux.shell.far-stones/assumed
+    marks:
+      purpose: symmetry-as-assumption
+      capability: explain
+      about:
+      - ana.flux.shell
+      needs: []
+      world: space
+      load: 1
+      belief: It holds for each body, if one takes the centre of mass.
+    form: choice
+    question: What is used when one finds the pull of the Earth by counting?
+    many: true
+    options:
+    - The pull satisfies $\operatorname{div}g = -4\pi G\varrho$.
+    - The density is the same everywhere.
+    - The pull looks the same from all sides.
+    - The apple is far away.
+    notes:
+    - ''
+    - It may depend on the distance from the centre.
+    - ''
+    - The formula holds directly at the surface.
+    answer:
+    - 0
+    - 2
+    explanation: The law gives the flux, and the symmetry turns the flux into a strength. The density may change with the depth, even in jumps.
+    lean:
+      status: open
+      scope: To be written.
+- name: mine
+  title: On the way down
+  show: 2
+  place: after the model of the Earth
+  note: '*Compare the density here with two thirds of the mean density below.*'
+  items:
+  - id: dev.ana.flux.shell.far-stones/half-way
+    marks:
+      purpose: pull-in-an-even-ball
+      capability: apply
+      about:
+      - ana.flux.shell
+      needs: []
+      world: space
+      load: 1
+      belief: Half way down it is four times as strong.
+    form: numbers
+    question: A planet has the same density everywhere. At its surface the pull is $8$. How strong is it half way to the centre? How strong is it at twice
+      the radius from the centre?
+    rows:
+    - half way
+    - outside
+    answer:
+    - 4
+    - 2
+    explanation: Inside, the pull is proportional to the distance from the centre. Outside it decreases with the square of the distance.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.flux.shell.far-stones/heavy-core
+    marks:
+      purpose: pull-with-a-core
+      capability: apply
+      about:
+      - ana.flux.shell
+      needs: []
+      world: space
+      load: 2
+      belief: Deeper down the pull is always weaker.
+    form: numbers
+    question: A planet with the radius $2$ consists of a core with the radius $1$ and the density $9$ and a mantle with the density $1$. What is the pull
+      at the border of the core, divided by the pull at the surface?
+    answer: 9/4
+    explanation: Up to the factor $\frac{4\pi}3G$ the masses are $9$ for the core and $9 + (8 - 1) = 16$ for all. So the pulls are $\frac91$ and $\frac{16}4
+      = 4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.flux.shell.far-stones/grows-everywhere
+    marks:
+      purpose: density-that-keeps-the-pull
+      capability: apply
+      about:
+      - ana.flux.shell
+      needs: []
+      world: space
+      load: 2
+      belief: The density must be constant.
+    form: numbers
+    question: In a planet the pull is the same at each distance from the centre, except in the centre itself. By which factor does the density decrease
+      if the distance is doubled?
+    answer: 2
+    explanation: We need $M(r) = kr^2$, so $4\pi r^2\varrho = 2kr$ and $\varrho = \frac k{2\pi r}$. This is everywhere two thirds of the mean density $\frac{3k}{4\pi
+      r}$ of the ball below.
+    lean:
+      status: open
+      scope: To be written.

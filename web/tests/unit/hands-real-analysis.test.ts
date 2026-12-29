@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { T, digits, near, slopes, wave } from "../../components/study/hands/ana-second-proofs/zigzags.ts";
+import * as flux from "../../components/study/hands/ana-flux/fields.ts";
 import * as mass from "../../components/study/hands/ana-averages/mass.ts";
 import * as climbs from "../../components/study/hands/ana-implicit/climbs.ts";
 import * as joints from "../../components/study/hands/ana-implicit/joints.ts";
@@ -245,4 +246,37 @@ test("the staircase, the shade and the bent square", () => {
   }
   assert.equal(mass.shade(mass.climb, 6.4).length, 0);
   close(mass.image(0.3, 1e-4) / 1e-8, Math.exp(0.6), 1e-3);
+});
+
+test("work along a way, and the sum over cells", () => {
+  const [a, b]: flux.P[] = [[-1.8, -0.8], [1.8, -0.8]];
+  const on = (k: number, m: flux.P) => flux.work(flux.FIELDS[k].at, flux.through(a, m, b));
+  close(on(0, [0.3, 1.5]), 2.16, 1e-6);
+  assert.ok(Math.abs(on(1, [0, 1.2]) - on(1, [0, -1.6])) > 1);
+  close(on(2, [0, -1.6]) - on(2, [0, 1.2]), 2 * Math.PI, 1e-4);
+  close(on(2, [0.4, 0.9]), on(2, [0, 1.2]), 1e-4);
+  for (const cells of [[5], [0, 1, 4], [0, 1, 2, 4, 6, 8, 9, 10], [3, 12], Array.from({ length: 16 }, (_, i) => i)]) {
+    const inside = cells.reduce((s, c) => s + flux.turn(c % 4, Math.floor(c / 4)), 0);
+    assert.equal(flux.border(new Set(cells)).reduce((s, e) => s + e.work, 0), inside);
+  }
+});
+
+test("the planimeter measures a lake if the pole stands outside", () => {
+  const { A, B, M } = flux;
+  for (const { shore } of flux.LAKES) for (let t = 0; t < 1; t += 0.01) assert.ok(Math.hypot(...shore(t)) < A + B && Math.hypot(...shore(t)) > B - A);
+  for (const { shore } of flux.LAKES.slice(0, 2)) close(B * flux.roll(shore, 1), flux.area(shore), 1e-3);
+  const { shore } = flux.LAKES[2];
+  close(B * flux.roll(shore, 1) + Math.PI * (A * A + B * B - 2 * B * M), flux.area(shore), 1e-3);
+});
+
+test("the planet, the hollow ball and the pulse", () => {
+  close(flux.pull(1, 0.55, 4), 1);
+  close(flux.pull(2, 0.55, 4), 0.25);
+  close(flux.pull(0.5, 0.55, 1), 0.5);
+  assert.ok(flux.pull(0.55, 0.55, 3) > 1);
+  const [r, s] = flux.chord([0.3, 0.4], 0.7);
+  close(Math.hypot(0.3 + r * Math.cos(0.7), 0.4 + r * Math.sin(0.7)), 1);
+  close(Math.hypot(0.3 - s * Math.cos(0.7), 0.4 - s * Math.sin(0.7)), 1);
+  close(flux.gathered(-1), 0);
+  for (const x of [-0.8, 0, 0.5]) close((flux.gathered(x + 1e-5) - flux.gathered(x - 1e-5)) / 2e-5, flux.pulse(x), 1e-8);
 });

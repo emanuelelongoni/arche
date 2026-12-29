@@ -1,0 +1,42 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$\gamma$ is closed'
+- id: B
+  says: '$\gamma$ does not cross itself, and $D$ is on its left'
+- id: C
+  says: 'the field is smooth in all of $D$ and on $\gamma$'
+lines:
+- says: 'We may suppose that the field $F$ is smooth on the whole plane and $0$ far away. One changes it only outside of $D$ and $\gamma$.'
+  uses: [C]
+- says: 'The work of the whirl $V_\zeta$ along $\gamma$ is the number of turns of $\gamma$ around $\zeta$, for each $\zeta$ not on $\gamma$.'
+  uses: [A]
+- says: 'This number is $1$ for $\zeta$ in $D$ and $0$ outside.'
+  uses: [2, B]
+- says: 'Let $c$ be the curl of $F$. The sum of whirls $G = \int c(\zeta)\,V_\zeta\,d\zeta$ is a smooth field with the curl $c$.'
+  uses: [1]
+- says: '$F - G$ has the curl $0$ on the whole plane, so it is the slope of a hill. Its work along $\gamma$ is $0$.'
+  uses: [4, A]
+- says: 'The work of $G$ is $\int c(\zeta)$ times the number of turns around $\zeta$. One may exchange the two integrals.'
+  uses: [2, 4]
+- says: 'So the work of $G$ is $\int_Dc$, and so is that of $F$.'
+  uses: [3, 5, 6]
+without:
+  A:
+    instead: '$\gamma$ ends at another point'
+    stands: [1, 4]
+    why: 'Line 2 falls. The angle that $\gamma$ sweeps around $\zeta$ is no whole number of turns.'
+    still: Lines 1 and 4 speak only about the field.
+    example: 'The field $(1, 0)$ has the curl $0$. On the upper half of the unit circle, from $(1, 0)$ to $(-1, 0)$, its work is $-2$.'
+  B:
+    instead: '$\gamma$ may cross itself'
+    stands: [1, 2, 4, 5, 6]
+    why: 'Line 3 falls. The number of turns can be any whole number.'
+    still: 'Lines 1, 2, 4, 5 and 6 give the general theorem, if the field is smooth on the whole plane: each place counts as often as $\gamma$ goes round it.'
+    example: 'Let $\gamma$ go twice counterclockwise round the unit circle, and let $F = \frac12(-y, x)$, with the curl $1$. The work is $2\pi$, and the disc has the area $\pi$.'
+  C:
+    instead: 'the field is smooth except at one point of $D$'
+    stands: [2, 3]
+    why: Line 1 falls. The field cannot be continued smoothly to this point.
+    still: Lines 2 and 3 speak only about $\gamma$.
+    example: 'The whirl $\frac1{x^2 + y^2}(-y, x)$ has the curl $0$ except at the origin. Its work on the unit circle is $2\pi$.'

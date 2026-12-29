@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { fromFile, merge, toFile, VERSION } from "../../lib/study/backup.ts";
 import { joinDone, type Done } from "../../lib/study/done.ts";
-import type { Logged } from "../../lib/study/drilled.ts";
+import { atHand, WHOLE, type Logged } from "../../lib/study/drilled.ts";
 import type { Said } from "../../lib/study/next.ts";
 import type { Paper } from "../../lib/study/store.ts";
 
@@ -73,4 +73,18 @@ test("nothing makes no records, and what is not sound is passed over", () => {
   const [p] = joinDone(done([answer(T, "d.a")]), [], VERSION).store;
   const bad = { ...p, things: [...p.things, ...[{ drill: 4 }, null, { drill: "x", result: "right", at: 1e300 }].map((state, i) => ({ id: `b${i}`, at: "", x: 0, y: 0, type: "object" as const, name: "answer", state }))] };
   assert.equal(joinDone(nothing, [bad], VERSION).kept.log.length, 1);
+});
+
+test("all answers are kept at hand, the old ones in brief, and the records keep them whole", () => {
+  const log = Array.from({ length: WHOLE + 500 }, (_, i) => ({ drill: `d${i % 7}`, case: String(i), result: "right" as const, given: [i], at: 1e12 + i, p: 0.5, ...(i % 2 ? { by: "next" as const } : {}) }));
+  const near = atHand(log);
+  assert.equal(near.length, log.length);
+  assert.deepEqual(near.slice(500), log.slice(500));
+  near.slice(0, 500).forEach((l, i) => assert.deepEqual([l.drill, l.case, l.result, l.at, l.by, "given" in l], [log[i].drill, log[i].case, "right", log[i].at, log[i].by, false]));
+  // Keeping them again changes nothing, and joining gives back what was given.
+  assert.deepEqual(atHand(near), near);
+  const { store } = joinDone({ kept: { v: 1, piles: {}, met: {}, log }, said: null }, [], VERSION);
+  const back = joinDone({ kept: { v: 1, piles: {}, met: {}, log: near }, said: null }, store, VERSION);
+  assert.deepEqual(back.kept.log, log);
+  assert.deepEqual(back.store, []);
 });

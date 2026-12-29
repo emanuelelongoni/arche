@@ -53,3 +53,10 @@ relations:
   target: grp.zoo.dn
   reason: D_3 acts faithfully on the three vertices of a triangle and has 6 = 3! elements, so it is all
     of S_3.
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It defines the group for any set.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements are written as cycles.

@@ -34,7 +34,7 @@ body: |-
 
   *Reduction mod $m$.* The map $s \mapsto s \bmod m$ sends $G_e$ into $(\mathbb{Z}/m)^\times$ and respects multiplication. It is injective, because two elements of $G_e$ agree mod $k$ (both are $0$), so if they agree mod $m$ they are equal. It is surjective: for $u$ coprime to $m$, the class $eu$ lies in $G_e$ and is $u$ mod $m$. So $|G_e| = \varphi(m)$, and $G_e$ is $(\mathbb{Z}/m)^\times$ carried across a bijection. $\blacksquare$
 
-  *What else a reader might find.* The idempotents of $\mathbb{Z}/n$ correspond to the ways of splitting the prime powers of $n$ into two coprime groups, so there are $2^r$ of them when $n$ has $r$ different prime factors. The sets $G_e$ are disjoint, but they do not cover $\mathbb{Z}/n$: for $n = 10$ they miss nothing, while for $n = 4$ the class $2$ lies in none of them. The same phenomenon, a group sitting inside a monoid with an identity of its own, occurs in matrices: the $2 \times 2$ matrices whose only non-zero entry is a non-zero top-left corner form a group with identity the matrix with rows $(1, 0)$ and $(0, 0)$.
+  *What else a reader might find.* The idempotents of $\mathbb{Z}/n$ correspond to the ways of splitting the prime powers of $n$ into two coprime groups, so there are $2^r$ of them when $n$ has $r$ different prime factors. The sets $G_e$ are disjoint, but they need not cover $\mathbb{Z}/n$: for $n = 10$ they miss nothing, while for $n = 4$ the class $2$ lies in none of them. The same phenomenon, a group sitting inside a monoid with an identity of its own, occurs in matrices: the $2 \times 2$ matrices whose only non-zero entry is a non-zero top-left corner form a group with identity the matrix with rows $(1, 0)$ and $(0, 0)$.
 source:
   path: lessons/groups/foundations/02-group-axioms.md
   first: 813
@@ -42,8 +42,8 @@ source:
 solves: x.grp.foundations.group-axioms.15
 techniques:
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.tabulate-and-guess]]: the conjecture in (c) is read off the case $n = 10$ and tested
-    on $n = 15$, where $e = 6$ gives $3, 6, 9, 12$ and $e = 10$ gives $5, 10$.'
+  citation: '[[tech.tabulate-and-guess]]: the conjecture in (c) is read off the case $n = 10$ and tested on $n =
+    15$, where $e = 6$ gives $3, 6, 9, 12$ and $e = 10$ gives $5, 10$.'
 references:
 - grp.foundations.subgroup
 - grp.foundations.units-mod-n-form-a-group
@@ -53,9 +53,16 @@ references:
 - tech.tabulate-and-guess
 annotations:
   technique_note:
-  - '[[tech.tabulate-and-guess]]: the conjecture in (c) is read off the case $n = 10$ and tested on $n
-    = 15$, where $e = 6$ gives $3, 6, 9, 12$ and $e = 10$ gives $5, 10$.'
+  - '[[tech.tabulate-and-guess]]: the conjecture in (c) is read off the case $n = 10$ and tested on $n = 15$, where
+    $e = 6$ gives $3, 6, 9, 12$ and $e = 10$ gives $5, 10$.'
   related_uses:
   - 'The splitting $n = km$ with $\gcd(k, m) = 1$ is the Chinese remainder theorem in disguise, [[grp.products.crt]].
     Groups with the same identity as a monoid, sitting inside it, are subgroups of its unit group: [[grp.foundations.units-of-a-monoid]]
     and [[grp.foundations.subgroup]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B22.lean
+  declaration: Arche.Lessons.Sol.L1.B22.groupsInsideResidues
+  scope: Parts (a) to (c), including the four idempotents mod 10 with their largest groups and, for every n at least
+    1 and idempotent e, n = km coprime, G_e a group of order phi(m) matched with the units mod m and containing
+    every group with identity e. Also the sets G_e for distinct idempotents are disjoint, they cover Z/10, and the
+    class 2 of Z/4 lies in none. Closing remarks on the number of idempotents and matrices are left out.

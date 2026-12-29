@@ -17,3 +17,10 @@ relations:
   reason: It is Zorn's lemma for a family of subsets of a set ordered by inclusion, where the union of
     a chain, when it lies in the family, is the upper bound; its proof applies Zorn's lemma to the members
     containing a given one.
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The family is closed under unions of chains.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The conclusion is a maximal member of the family.

@@ -21,12 +21,18 @@ references:
 - grp.linear.unitriangular-normal-in-triangular
 annotations:
   technique_note:
-  - None from the registry. Each step is tested against what it claims, and a witness refutes the false
-    one.
+  - None from the registry. Each step is tested against what it claims, and a witness refutes the false one.
   related_uses:
-  - 'Step (2) is the true and useful fact that conjugation preserves nilpotency, so the unipotent matrices
-    form a union of conjugacy classes. For $n \ge 2$ they do not form a subgroup: $E_{12}(1)$ and $E_{21}(1)$
-    are unipotent, but their product $I + e_{12} + e_{21} + e_{11}$ has trace $n + 1$, while a unipotent
-    matrix has trace $n$, since a nilpotent matrix has trace $0$ (linear algebra: its only eigenvalue
-    is $0$). That $U_n(F)$ is normal in $B_n(F)$, but not in $GL_n(F)$, is [[grp.linear.unitriangular-normal-in-triangular]];
-    that $B_n(F)$ is exactly its normaliser is Exercise 16.'
+  - 'Step (2) is the true and useful fact that conjugation preserves nilpotency, so the unipotent matrices form
+    a union of conjugacy classes. For $n \ge 2$ they do not form a subgroup: $E_{12}(1)$ and $E_{21}(1)$ are unipotent,
+    but their product $I + e_{12} + e_{21} + e_{11}$ has trace $n + 1$, while a unipotent matrix has trace $n$,
+    since a nilpotent matrix has trace $0$ (linear algebra: its only eigenvalue is $0$). That $U_n(F)$ is normal
+    in $B_n(F)$, but not in $GL_n(F)$, is [[grp.linear.unitriangular-normal-in-triangular]]; that $B_n(F)$ is exactly
+    its normaliser is Exercise 16.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B23.lean
+  declaration: Arche.Lessons.Sol.L4.B23.solution12
+  scope: 'Over any field and n at least 2: steps (1) and (2) are true, step (3) is false (witness e_21), the swap
+    conjugate of E12(1) is E21(1) and is not unitriangular, conjugates of unitriangular matrices are unipotent,
+    and step (4) follows from (2) and (3). The remark that a nilpotent matrix is conjugate to a strictly upper triangular
+    one is left out.'

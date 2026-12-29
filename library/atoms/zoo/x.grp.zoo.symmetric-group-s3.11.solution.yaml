@@ -13,8 +13,7 @@ source:
 solves: x.grp.zoo.symmetric-group-s3.11
 techniques:
 - atom: tech.act-by-conjugation-on-subgroups
-  citation: '[[tech.act-by-conjugation-on-subgroups]]: the number of conjugates of $L$ is the index of
-    its normaliser.'
+  citation: '[[tech.act-by-conjugation-on-subgroups]]: the number of conjugates of $L$ is the index of its normaliser.'
 references:
 - grp.sylow.conjugacy
 - grp.zoo.s3-subgroup-lattice
@@ -23,5 +22,11 @@ annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]]: the number of conjugates of $L$ is the index of its normaliser.'
   related_uses:
-  - The count of Sylow subgroups as the index of a normaliser ([[grp.sylow.conjugacy]]); the subgroups
-    of order $2$ here are exactly the Sylow $2$-subgroups of $S_3$, and $3$ is their number.
+  - The count of Sylow subgroups as the index of a normaliser ([[grp.sylow.conjugacy]]); the subgroups of order
+    $2$ here are exactly the Sylow $2$-subgroups of $S_3$, and $3$ is their number.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B32.lean
+  declaration: Arche.Lessons.Sol.L8.B32.s3_11
+  scope: The list of the six subgroups of S_3, stabiliser equals normaliser, conjugation keeps the order, the three
+    fixed normal subgroups, the single orbit of size 3 of the subgroups of order 2, and each of their stabilisers
+    is the subgroup itself.
